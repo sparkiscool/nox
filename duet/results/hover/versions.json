@@ -9,7 +9,8 @@
   "tw": 4.33,
   "source": "T7 downwash 7.58 % (measured, scout_v5.mesh.json): 1 / (1 - loss)",
   "frame": "duet/baseline/scout_v5.frame.json",
-  "assembly": "duet/baseline/scout_v5.assembly.json"
+  "assembly": "duet/baseline/scout_v5.assembly.json",
+  "cage": null
  },
  "scout_duet_prev": {
   "mass": 826.5,
@@ -21,7 +22,8 @@
   "tw": 4.39,
   "source": "T7 downwash 6.88 % (measured, scout_duet.mesh.json): 1 / (1 - loss)",
   "frame": "duet/scout/scout_duet.frame.json",
-  "assembly": "duet/scout/scout_duet.assembly.json"
+  "assembly": "duet/scout/scout_duet.assembly.json",
+  "cage": 294.7
  },
  "overseer": {
   "mass": 2907.8,
@@ -33,7 +35,8 @@
   "tw": 1.73,
   "source": "T7 downwash 10.21 % (measured, overseer.mesh.json): 1 / (1 - loss)",
   "frame": "duet/baseline/overseer.frame.json",
-  "assembly": "duet/baseline/overseer.assembly.json"
+  "assembly": "duet/baseline/overseer.assembly.json",
+  "cage": null
  },
  "overseer_duet_prev": {
   "mass": 2870.2,
@@ -45,6 +48,8 @@
   "tw": 1.79,
   "source": "T7 downwash 8.27 % (measured, overseer_duet.mesh.json): 1 / (1 - loss)",
   "frame": "duet/overseer/overseer_duet.frame.json",
-  "assembly": "duet/overseer/overseer_duet.assembly.json"
- }
+  "assembly": "duet/overseer/overseer_duet.assembly.json",
+  "cage": 1233.7
+ },
+ "_cage_note": "cage = parts with role cage (nodes, cage rods or tubes, crush domes); the current designs count their nodes elsewhere, so no cage figure for them"
 }

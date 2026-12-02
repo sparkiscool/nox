@@ -728,11 +728,12 @@ def weight_block(wt):
         return '<p class="muted">Not run yet.</p>'
     cards = []
     for it in wt.get("items") or []:
-        head = "".join(f'<th scope="col">{E(h)}</th>' for h in ("Version", "Weight", "Hover", "Thrust blocked", "Crash, worst / mean"))
+        head = "".join(f'<th scope="col">{E(h)}</th>' for h in ("Version", "Weight", "Cage", "Hover", "Thrust blocked", "Survives impacts up to, worst / mean"))
         rows = []
         for r in it["rows"]:
             cr = "-" if r.get("crash_min") is None else f'{r["crash_min"]:.2f} / {r["crash_mean"]:.2f} m/s'
-            rows.append(f'<tr><td data-l="Version"><b>{T(r["label"])}</b></td><td data-l="Weight">{r["mass"]:.0f} g</td>'
+            cg = "-" if r.get("cage") is None else f'{r["cage"]:.0f} g'
+            rows.append(f'<tr><td data-l="Version"><b>{T(r["label"])}</b></td><td data-l="Weight">{r["mass"]:.0f} g</td><td data-l="Cage">{cg}</td>'
                         f'<td data-l="Hover">{r["hover"]:.1f} min</td><td data-l="Thrust blocked">{r["wash"]:.1f} %</td>'
                         f'<td data-l="Crash">{cr}</td></tr>')
         lad = ""
@@ -741,12 +742,13 @@ def weight_block(wt):
             for st in it["ladder"]:
                 cr = "-" if st.get("crash_min") is None else f'{st["crash_min"]:.2f} / {st["crash_mean"]:.2f}'
                 dg = "" if st.get("dg") is None else f' ({st["dg"]:+.0f})'
-                lr.append(f'<tr><td data-l="Step">{T(st["step"])}</td><td data-l="Weight">{st["mass"]:.0f} g{dg}</td>'
+                cgl = "-" if st.get("cage_mass") is None else f'{st["cage_mass"]:.0f} g'
+                lr.append(f'<tr><td data-l="Step">{T(st["step"])}</td><td data-l="Weight">{st["mass"]:.0f} g{dg}</td><td data-l="Cage">{cgl}</td>'
                           f'<td data-l="Hover">{"-" if st.get("hover") is None else format(st["hover"], ".1f") + " min"}</td>'
                           f'<td data-l="Blocked">{"-" if st.get("wash") is None else format(st["wash"], ".1f") + " %"}</td>'
                           f'<td data-l="Crash">{cr}</td><td data-l="Kept">{T(st.get("kept") or "")}</td></tr>')
             lad = (f'<h4 style="margin:16px 0 6px">Every cut and what it costs in crash speed</h4><div class="scroll"><table class="up stack">'
-                   f'<thead><tr><th scope="col">Cut</th><th scope="col">Weight</th><th scope="col">Hover</th><th scope="col">Blocked</th>'
+                   f'<thead><tr><th scope="col">Cut</th><th scope="col">Weight</th><th scope="col">Cage</th><th scope="col">Hover</th><th scope="col">Blocked</th>'
                    f'<th scope="col">Crash, worst / mean (m/s)</th><th scope="col">Kept</th></tr></thead><tbody>{"".join(lr)}</tbody></table></div>')
         cards.append(f'<div class="col"><h3>{T(it["name"])}: {T(it.get("answer"))}</h3>{weight_svg(it)}'
                      f'<p class="muted" style="font-size:13px;margin:6px 0 12px">Grey: your current design. Blue: the Duet version before this pass. Pink: the Duet version now. All E, the same tests on every design.</p>'
@@ -803,6 +805,69 @@ def sensors_block(sn):
             f'<p class="lede" style="margin-top:18px"><b>Recommendation</b> {T(sn.get("recommendation"))}</p>')
 
 
+def mount_svg():
+    """section through one motor mount: motor base, G10 plate, PCTG pod, wide washer, bolt (not to scale)"""
+    o = ['<svg viewBox="0 0 330 170" role="img" aria-label="Section through a motor mount: motor, thin G10 plate, printed pod, wide washer under the bolt head" style="width:100%;max-width:420px;height:auto;display:block">']
+    o.append('<rect x="70" y="14" width="150" height="40" rx="4" fill="var(--bg3)" stroke="var(--ink)" stroke-width="1.2"/>')
+    o.append('<text x="145" y="39" fill="var(--ink)" font-size="12" text-anchor="middle">motor base (metal)</text>')
+    o.append('<rect x="62" y="56" width="166" height="7" fill="var(--sky)" opacity=".85"/>')
+    o.append('<rect x="40" y="65" width="210" height="44" fill="none" stroke="var(--mut)" stroke-width="1.2"/>')
+    for x in range(44, 250, 9):
+        o.append(f'<line x1="{x}" y1="107" x2="{x + 8}" y2="67" stroke="var(--mut)" stroke-width=".6" opacity=".6"/>')
+    for bx in (100, 190):
+        o.append(f'<rect x="{bx - 3}" y="40" width="6" height="80" fill="var(--ink)" opacity=".85"/>')
+        o.append(f'<rect x="{bx - 14}" y="111" width="28" height="5" fill="var(--pink)"/>')
+        o.append(f'<rect x="{bx - 7}" y="116" width="14" height="9" rx="1.5" fill="var(--ink)"/>')
+    o.append('<text x="10" y="148" fill="var(--sky)" font-size="11">G10 plate: spreads the clamp and keeps motor heat off the print</text>')
+    o.append('<text x="10" y="163" fill="var(--pink)" font-size="11">Wide washer: about 3.5 x less pressure on the print under each bolt head</text>')
+    o.append("</svg>")
+    return "".join(o)
+
+
+def swap_svg(sw):
+    """three steps of the battery swap, seen from the side: squeeze, pull down, push up until it clicks"""
+    o = ['<svg viewBox="0 0 450 170" role="img" aria-label="Battery swap in three steps: squeeze the latch, pull the pack down, push a new one up until it clicks" style="width:100%;max-width:560px;height:auto;display:block">']
+    steps = [("1 squeeze the tabs", 0, True), ("2 pull the pack down", 26, True), ("3 push a new one up: click", 0, False)]
+    for i, (lab, drop, open_) in enumerate(steps):
+        x0 = 10 + i * 148
+        o.append(f'<rect x="{x0 + 10}" y="12" width="110" height="30" rx="5" fill="var(--bg3)" stroke="var(--ink)" stroke-width="1"/>')
+        o.append(f'<text x="{x0 + 65}" y="31" fill="var(--ink)" font-size="11" text-anchor="middle">core</text>')
+        o.append(f'<rect x="{x0 + 98}" y="40" width="14" height="8" fill="var(--sky)"/>')
+        y = 50 + drop
+        o.append(f'<rect x="{x0 + 18}" y="{y}" width="94" height="40" rx="4" fill="none" stroke="var(--pink)" stroke-width="1.6"/>')
+        o.append(f'<text x="{x0 + 62}" y="{y + 24}" fill="var(--pink)" font-size="11" text-anchor="middle">pack + cartridge</text>')
+        o.append(f'<rect x="{x0 + 98}" y="{y - 6}" width="14" height="7" fill="var(--pink)"/>')
+        for sx, d in ((x0 + 14, -1), (x0 + 116, 1)):
+            off = 6 * d if open_ and i == 0 else 0
+            o.append(f'<path d="M{sx},{40} v{y - 34} l{-4 * d + off},{-6}" fill="none" stroke="var(--ink)" stroke-width="2"/>')
+        if i == 0:
+            o.append(f'<text x="{x0 + 3}" y="{y + 55}" fill="var(--mut)" font-size="10">tabs in</text>')
+        if i == 1:
+            o.append(f'<path d="M{x0 + 65},{y + 46} v14" stroke="var(--mut)" stroke-width="1.4" marker-end="url(#ar)"/>')
+        if i == 2:
+            o.append(f'<path d="M{x0 + 65},{y + 60} v-14" stroke="var(--mut)" stroke-width="1.4" marker-end="url(#ar)"/>')
+        o.append(f'<text x="{x0 + 65}" y="162" fill="var(--ink)" font-size="11" text-anchor="middle">{E(lab)}</text>')
+    o.insert(1, '<defs><marker id="ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--mut)"/></marker></defs>')
+    o.append('<text x="10" y="148" fill="var(--sky)" font-size="10">blue: the XT60 on the drone; pink: the pack\'s own XT60 in the cartridge wall</text>')
+    o.append("</svg>")
+    return "".join(o)
+
+
+def fixes_block(fx):
+    if not fx:
+        return '<p class="muted">Not done yet.</p>'
+    cards = []
+    for it in fx.get("items") or []:
+        pic = swap_svg(it) if it.get("pic") == "swap" else mount_svg() if it.get("pic") == "mount" else ""
+        rows = "".join(f'<tr><td data-l="Drone"><b>{T(r["drone"])}</b></td><td data-l="Grams">{T(r["grams"])}</td><td data-l="What">{T(r["what"])}</td></tr>'
+                       for r in it.get("rows") or [])
+        tbl = (f'<div class="scroll"><table class="up stack"><thead><tr><th scope="col">Drone</th><th scope="col">Grams</th>'
+               f'<th scope="col">What</th></tr></thead><tbody>{rows}</tbody></table></div>') if rows else ""
+        cards.append(f'<div class="col"><h3>{T(it["title"])}</h3>{pic}<p>{T(it.get("what"))}</p>{tbl}'
+                     f'<p class="muted">{T(it.get("note"))}</p></div>')
+    return f'<p class="lede">{T(fx.get("lede"))}</p><div class="cols">{"".join(cards)}</div>'
+
+
 def render(metrics, content, mans, cur_mans, cfg, problems):
     srcs = content.get("sources") or []
     srcmap = {}
@@ -837,6 +902,7 @@ def render(metrics, content, mans, cur_mans, cfg, problems):
     hd["SIZE"] = size_block(content.get("size"))
     hd["WEIGHT"] = weight_block(content.get("weight"))
     hd["SENSORS"] = sensors_block(content.get("sensors"))
+    hd["FIXES"] = fixes_block(content.get("fixes"))
     hd["PARTS"] = "".join(parts_block(d, mans.get(d["key"]), cur_mans.get(d["key"]), dcs.get(d["key"]) or {}) for d in DRONES)
     def wiring_block(drone, dc):
         rows = dc.get("wiring") or []
