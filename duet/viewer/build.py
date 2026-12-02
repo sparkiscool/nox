@@ -697,6 +697,112 @@ def parts_block(drone, man, cur_man, dc):
             f'{oth}{cut_tbl}</div>')
 
 
+def weight_svg(it):
+    """three bar groups (weight, hover, thrust blocked by the frame): Spark's current, the previous Duet, the new Duet (E)"""
+    rows = it["rows"]
+    col = {"current": "var(--cur)", "prev": "var(--sky)", "new": "var(--pink)"}
+    metrics = [("Weight, g", "mass", "lower"), ("Hover, min", "hover", "higher"), ("Thrust blocked, %", "wash", "lower")]
+    W = 460.0; gh = 74.0; pad = 8.0; lab = 150.0
+    out = [f'<svg viewBox="0 0 {W:.0f} {gh * len(metrics) + 10:.0f}" role="img" aria-label="{E(it["name"])}: weight, hover time and '
+           f'thrust blocked, current against Duet" style="width:100%;max-width:520px;height:auto;display:block">']
+    for gi, (title, key, _) in enumerate(metrics):
+        y0 = gi * gh + 4
+        vals = [r.get(key) for r in rows]
+        top = max(v for v in vals if v is not None) or 1.0
+        out.append(f'<text x="{pad}" y="{y0 + 12}" fill="var(--mut)" font-size="12">{E(title)}</text>')
+        for i, r in enumerate(rows):
+            v = r.get(key)
+            if v is None:
+                continue
+            y = y0 + 18 + i * 17; w = (W - lab - 60) * v / top; c = col.get(r.get("kind"), "var(--sky)")
+            out.append(f'<text x="{pad}" y="{y + 11}" fill="var(--ink)" font-size="11">{E(r["short"])}</text>')
+            out.append(f'<rect x="{lab}" y="{y}" width="{w:.1f}" height="12" rx="2" fill="{c}" opacity="{0.95 if r.get("kind") == "new" else 0.7}"/>')
+            fmtv = f"{v:.0f}" if key == "mass" else f"{v:.1f}"
+            out.append(f'<text x="{lab + w + 6:.1f}" y="{y + 11}" fill="{c}" font-size="12">{fmtv}</text>')
+    out.append("</svg>")
+    return "".join(out)
+
+
+def weight_block(wt):
+    if not wt:
+        return '<p class="muted">Not run yet.</p>'
+    cards = []
+    for it in wt.get("items") or []:
+        head = "".join(f'<th scope="col">{E(h)}</th>' for h in ("Version", "Weight", "Hover", "Thrust blocked", "Crash, worst / mean"))
+        rows = []
+        for r in it["rows"]:
+            cr = "-" if r.get("crash_min") is None else f'{r["crash_min"]:.2f} / {r["crash_mean"]:.2f} m/s'
+            rows.append(f'<tr><td data-l="Version"><b>{T(r["label"])}</b></td><td data-l="Weight">{r["mass"]:.0f} g</td>'
+                        f'<td data-l="Hover">{r["hover"]:.1f} min</td><td data-l="Thrust blocked">{r["wash"]:.1f} %</td>'
+                        f'<td data-l="Crash">{cr}</td></tr>')
+        lad = ""
+        if it.get("ladder"):
+            lr = []
+            for st in it["ladder"]:
+                cr = "-" if st.get("crash_min") is None else f'{st["crash_min"]:.2f} / {st["crash_mean"]:.2f}'
+                dg = "" if st.get("dg") is None else f' ({st["dg"]:+.0f})'
+                lr.append(f'<tr><td data-l="Step">{T(st["step"])}</td><td data-l="Weight">{st["mass"]:.0f} g{dg}</td>'
+                          f'<td data-l="Hover">{"-" if st.get("hover") is None else format(st["hover"], ".1f") + " min"}</td>'
+                          f'<td data-l="Blocked">{"-" if st.get("wash") is None else format(st["wash"], ".1f") + " %"}</td>'
+                          f'<td data-l="Crash">{cr}</td><td data-l="Kept">{T(st.get("kept") or "")}</td></tr>')
+            lad = (f'<h4 style="margin:16px 0 6px">Every cut and what it costs in crash speed</h4><div class="scroll"><table class="up stack">'
+                   f'<thead><tr><th scope="col">Cut</th><th scope="col">Weight</th><th scope="col">Hover</th><th scope="col">Blocked</th>'
+                   f'<th scope="col">Crash, worst / mean (m/s)</th><th scope="col">Kept</th></tr></thead><tbody>{"".join(lr)}</tbody></table></div>')
+        cards.append(f'<div class="col"><h3>{T(it["name"])}: {T(it.get("answer"))}</h3>{weight_svg(it)}'
+                     f'<p class="muted" style="font-size:13px;margin:6px 0 12px">Grey: your current design. Blue: the Duet version before this pass. Pink: the Duet version now. All E, the same tests on every design.</p>'
+                     f'<div class="scroll"><table class="up stack"><thead><tr>{head}</tr></thead><tbody>{"".join(rows)}</tbody></table></div>'
+                     f'{lad}<p>{T(it.get("note"))}</p></div>')
+    rec = f'<p class="lede" style="margin-top:22px"><b>Recommendation</b> {T(wt.get("recommendation"))}</p>' if wt.get("recommendation") else ""
+    return f'<p class="lede">{T(wt.get("lede"))}</p><div class="cols">{"".join(cards)}</div>{rec}'
+
+
+def cams_svg(lay):
+    """top view of one camera layout: each camera's horizontal field as a wedge, forward up, the L2's forward field faint"""
+    import math
+    S = 190.0; c = S / 2; R = 78.0
+    out = [f'<svg viewBox="0 0 {S:.0f} {S + 18:.0f}" role="img" aria-label="{E(lay["name"])}: camera fields seen from above, forward up" '
+           f'style="width:100%;max-width:230px;height:auto;display:block;margin:0 auto">']
+    out.append(f'<circle cx="{c}" cy="{c}" r="{R}" fill="none" stroke="var(--line2)" stroke-width="1"/>')
+    def pt(az, r):                                   # az: deg from forward (up), positive to the left
+        a = math.radians(az); return c - r * math.sin(a), c - r * math.cos(a)
+    if lay.get("l2"):
+        h = lay["l2"]
+        x1, y1 = pt(h, R * 0.55); x2, y2 = pt(-h, R * 0.55)
+        out.append(f'<path d="M{c},{c} L{x1:.1f},{y1:.1f} A{R * 0.55},{R * 0.55} 0 0 1 {x2:.1f},{y2:.1f} Z" fill="var(--sky)" opacity=".18"/>')
+    for yaw, hf, blocked in lay["cams"]:
+        x1, y1 = pt(yaw + hf / 2, R); x2, y2 = pt(yaw - hf / 2, R)
+        col = "var(--cur)" if blocked else "var(--pink)"
+        out.append(f'<path d="M{c},{c} L{x1:.1f},{y1:.1f} A{R},{R} 0 0 1 {x2:.1f},{y2:.1f} Z" fill="{col}" opacity="{0.25 if blocked else 0.55}" stroke="{col}" stroke-width="1"/>')
+    out.append(f'<rect x="{c - 9}" y="{c - 12}" width="18" height="24" rx="4" fill="var(--bg3)" stroke="var(--ink)" stroke-width="1"/>')
+    out.append(f'<path d="M{c},{c - 20} l-5,8 h10 z" fill="var(--ink)"/>')
+    out.append(f'<text x="{c}" y="{S + 12}" fill="var(--mut)" font-size="11" text-anchor="middle">{E(lay.get("short") or lay["name"])}</text>')
+    out.append("</svg>")
+    return "".join(out)
+
+
+def sensors_block(sn):
+    if not sn:
+        return '<p class="muted">Not checked yet.</p>'
+    fr = "".join(f'<tr><td data-l="Sensor"><b>{T(f["sensor"])}</b></td><td data-l="Before">{T(f["before"])}</td><td data-l="Now">{T(f["now"])}</td></tr>'
+                 for f in sn.get("findings") or [])
+    lays = sn.get("layouts") or []
+    pics = "".join(f'<div>{cams_svg(l)}</div>' for l in lays)
+    lr = "".join(f'<tr><td data-l="Layout"><b>{T(l["name"])}</b></td><td data-l="Horizon">{l["horizon"]:.0f} %</td>'
+                 f'<td data-l="Band">{l["band"]:.0f} %</td><td data-l="Gap">{l["gap"]:.0f} deg</td><td data-l="Cameras">{T(l["cost"])}</td></tr>'
+                 for l in lays)
+    return (f'<p class="lede">{T(sn.get("lede"))}</p>'
+            f'<div class="scroll"><table class="up stack"><thead><tr><th scope="col">Sensor</th><th scope="col">Duet before</th>'
+            f'<th scope="col">Duet now</th></tr></thead><tbody>{fr}</tbody></table></div>'
+            f'<h3 style="margin-top:22px">Two cameras, three cameras, or three spaced 120 degrees</h3>'
+            f'<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:10px 0">{pics}</div>'
+            f'<p class="muted" style="font-size:13px">Seen from above, forward up. Pink: what each camera sees across its 89 degree width. '
+            f'Grey: a field the drone itself blocks. Faint blue: the L2 lidar\'s forward field.</p>'
+            f'<div class="scroll"><table class="up stack"><thead><tr><th scope="col">Layout</th><th scope="col">Horizon seen</th>'
+            f'<th scope="col">Within 30 deg of level</th><th scope="col">Largest blind gap at the horizon</th><th scope="col">Cameras, grams, watts, ports</th></tr></thead>'
+            f'<tbody>{lr}</tbody></table></div>'
+            f'<p class="lede" style="margin-top:18px"><b>Recommendation</b> {T(sn.get("recommendation"))}</p>')
+
+
 def render(metrics, content, mans, cur_mans, cfg, problems):
     srcs = content.get("sources") or []
     srcmap = {}
@@ -729,6 +835,8 @@ def render(metrics, content, mans, cur_mans, cfg, problems):
         f'<article class="inn"><h3>{T(i.get("title"))}</h3><p>{T(i.get("what"))}</p>'
         f'<p class="muted"><b>Why</b> {T(i.get("why"))}</p></article>' for i in dec) or '<p class="muted">None listed yet.</p>'
     hd["SIZE"] = size_block(content.get("size"))
+    hd["WEIGHT"] = weight_block(content.get("weight"))
+    hd["SENSORS"] = sensors_block(content.get("sensors"))
     hd["PARTS"] = "".join(parts_block(d, mans.get(d["key"]), cur_mans.get(d["key"]), dcs.get(d["key"]) or {}) for d in DRONES)
     def wiring_block(drone, dc):
         rows = dc.get("wiring") or []
