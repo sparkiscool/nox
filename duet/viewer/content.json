@@ -84,18 +84,18 @@
     "Every crash and vibration number comes from a beam model of the frame with estimated masses (tag E). Nothing has been drop tested.",
     "Motor KV is assumed 3000 for both designs; the maker's table at that KV sets the propulsion numbers.",
     "The TPU domes' stiffness (120 N/mm over a 3.5 mm stroke) is a design target. One squash test on a printed dome before flight would confirm it.",
-    "Behind v5 on Frame modes the 1P band sweeps through: Duet 3 count, v5 2 count. The stiffer frame lifts three modes into the band the props sweep between hover and full throttle (v5 has two); none sits on hover's own 1P, and the FC's soft mount is unchanged.",
-    "Behind v5 on Largest cage opening: Duet 85.8, v5 73.5. The flat roof's corner triangles are the largest openings; splitting them takes four more nodes and eight more rods, which would lose more on mass, print count and carbon than it gains here.",
-    "Behind v5 on Smallest ball that reaches a motor: Duet 39.79 mm, v5 39.18 mm. Under 1 mm apart; the ball that reaches a motor comes through the side band between the top and bottom rings.",
-    "Behind v5 on Smallest ball that reaches a prop: Duet 55.37 mm, v5 47.87 mm. Same cause: the largest ball that reaches a prop comes in through a roof corner triangle. v5's smaller number is through an open cage (its shell is not closed, and probes reach its parts).",
-    "Behind v5 on Hull volume: Duet 10.044 L, v5 8.134 L. The cage keeps every prop 12 mm from its rods (the repo rule) and closes underneath, so the hull is bigger than v5's open cage.",
-    "Behind v5 on Downwash blocked by the frame: Duet 9.94, v5 7.584. A closed floor and three-rod pods put more carbon under the props than v5's open frame (estimate; the thrust numbers above already carry it).",
-    "Behind v5 on Print time, every part: Duet 30.26 h, v5 25.13 h. The 20 TPU domes and the extra cage nodes; the domes print as one plate.",
-    "Behind v5 on Overhang area past 45 deg: Duet 28111.0 mm2, v5 15569.0 mm2. Mostly the core (a closed box with a deck and floor) and the node sockets.",
-    "Behind v5 on Support volume: Duet 84.64 cm3, v5 27.58 cm3. Mostly inside the core; tree supports.",
-    "Behind v5 on Printed parts: Duet 54 instances, v5 32 instances. The 20 TPU domes. Without them the Duet Scout is 34 prints against 32, and the domes come from 3 files.",
-    "Behind v5 on Carbon pieces to cut: Duet 90 pieces, v5 79 pieces. A closed cage (65 shell rods) where v5's is open.",
-    "Behind v5 on Carbon length: Duet 9.422 m, v5 7.161 m. Same: the closed cage and the three-rod pods."
+    "Behind v5 on frame modes the 1P band sweeps through: Duet 3, v5 2. The stiffer frame lifts three modes (226, 270 and 396 Hz) into the band the props sweep between hover and full throttle; v5 has two. The FC sits on soft grommets either way, and the camera mount's own mode (160 Hz) is below the band.",
+    "Behind v5 on largest cage opening: Duet 85.8 mm, v5 73.5 mm. The four big roof triangles along the cage's flat sides are the largest openings; splitting them takes four more nodes and eight more rods, which would cost about 30 g and the mass win. A crossed Kevlar line in each of those four triangles (see the upgrades) would close them for about a gram.",
+    "Behind v5 on largest ball (radius) that can reach a motor: Duet 39.79 mm, v5 39.18 mm. Under 1 mm apart: the ball comes up through the front floor triangle, under a front pod.",
+    "Behind v5 on largest ball (radius) that can reach a prop: Duet 55.37 mm, v5 47.87 mm. Same cause: the largest ball that reaches a prop comes in through one of those four roof triangles. v5's smaller number is through an open cage (its shell is not closed, and probes reach its parts). The Kevlar cross in the upgrades fixes this one too.",
+    "Behind v5 on hull volume: Duet 10.044 L, v5 8.134 L. The cage keeps every prop 12 mm from its rods (the repo rule) and closes underneath, so the hull is bigger than v5's open cage.",
+    "Behind v5 on downwash blocked by the frame: Duet 9.94 %, v5 7.584 %. A closed floor and three-rod pods put more carbon under the props than v5's open frame (estimate; the thrust numbers above already carry it).",
+    "Behind v5 on print time, every part: Duet 30.26 h, v5 25.13 h. The 24 cage nodes take 15 h and the 20 TPU domes 4 h (one plate); v5's open cage has fewer, simpler nodes.",
+    "Behind v5 on overhang area past 45 deg: Duet 28111 mm\u00b2, v5 15569 mm\u00b2. Almost half is the cage nodes: each prints standing on one socket end (the repo's largest face down), so the other sockets overhang. The core's deck and floor are most of the rest.",
+    "Behind v5 on support volume: Duet 84.64 cm\u00b3, v5 27.58 cm\u00b3. The cage nodes (40 cm3, tree supports under their sockets) and the core's closed box (26 cm3).",
+    "Behind v5 on printed parts: Duet 54 instances, v5 32 instances. The 20 TPU domes. Without them the Duet Scout is 34 prints against 32, and the domes come from 3 files.",
+    "Behind v5 on carbon pieces to cut: Duet 90 pieces, v5 79 pieces. A closed cage (65 shell rods) where v5's is open.",
+    "Behind v5 on carbon length: Duet 9.422 m, v5 7.161 m. Same: the closed cage and the three-rod pods."
    ],
    "parts_note": "Rods are 3 mm carbon except four 6 x 4 tubes and the 6 x 4 camera boom; nodes, core, pods and head print in PCTG; the 20 domes and the two pack slings print in TPU 95A (3 dome files).",
    "wiring": [
@@ -239,6 +239,7 @@
  "method": [
   "The current Scout v5 and Overseer were exported read-only from your noxen repo; nothing of yours was changed.",
   "The same test code runs on both designs: T1 mass and CG from the assembly manifest, T2 propulsion from the motor table, T3 the 14 crash directions at 35 g, flat, rough and side landings at 6 g and a single-node corner hit on every outer node, T4 impact energy (the speed at which the first rod buckles, a socket lets go or a rod breaks), T5 vibration modes against the rotor bands.",
+  "T6 to T8 run on the meshes in pose, on both designs: how far the cage reaches past every part it guards and whether probes from outside reach a part, the largest ball that can touch a prop, motor or board through the cage, every part's gap to the props' swept bands (the 12 mm rule), the share of prop wash the frame blocks, and printability (bed fit, overhang, support, print time, and Spark's solid check on every print file).",
   "The frame model is a 3D beam model: carbon rods and tubes as beams, glued sockets with their measured bores, printed parts as rigid bodies with their own masses, TPU caps and pack bands as nonlinear springs.",
   "Total node motion in a crash is not compared: the Duet hull is meant to move on its TPU caps. The frame's own strain (rigid motion taken out) is compared instead, on both designs.",
   "Every printed part is built as a closed solid so the repo's solid check runs on exactly what would be sliced."
@@ -375,5 +376,5 @@
    "url": "https://ntrs.nasa.gov/api/citations/20205002854/downloads/ASC2020%2020205002854%20Paper%20Final.pdf"
   }
  ],
- "updated": "2026-12-02T13:08:28Z"
+ "updated": "2026-12-02T13:14:22Z"
 }
