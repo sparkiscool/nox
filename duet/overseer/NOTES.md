@@ -20,7 +20,22 @@ Tags:
 - **E** estimate
 - **F** frame model
 
-## Round 3 (this build)
+## Round 4 (this build)
+
+What changed from r3, for the domes study (2 Dec) and a smaller drone:
+
+1. **Gyroid-filled crush domes.** Every hull node's dome is now a solid TPU 95A dome with a gyroid core (the domes study, `duet/lib/domes.py`), not a hollow windowed shell: a hollow shell only resists by bending and carries little force per gram, a gyroid core crushes at a plateau over most of its depth. Sphere R 31 about the node, a 45 deg chamfer down to a 2 mm foot ring, a 45 deg cone pocket over the node's PCTG cone boss (seat sphere 12), printed crown up with no supports. Roof domes 20 % infill, 1 wall; rim domes 25 %, 1 wall; feet 20 %, 2 walls (landings). Laws: the study's gyroid crush model at impact rate, last point the stop (E: the drop test, DROP_TEST.md, sets the infill on the real spool). Half-angle: the node's own, at most 70, stepped down 1 deg until the dome's underside clears every socket collar by 0.5 mm: roof domes 64, rim B1 / B3 / B5 64, feet 61, rim B0 / B2 / B4 / B6 70. B7 under the L2 keeps its small turned-down shell (half-angle 20) with the study's thin-shell law and mass (0.8 g, about 20 N over 3.7 mm: it barely acts as a crusher).
+2. **Prop gap 0.05 D.** Motor offset A 139.5 -> 133.35 (tip gap 25 -> 12.7 mm). Every octagon flat 6.15 in (front 278.45, side and rear 279.45, diagonal A sqrt 2 + 142 = 330.58) and the L2 base with them (x 293.85), so the head keeps its place on the front flat: the L2 field, the camera fields and the probes all hold.
+3. **Roof spine in.** With the props 12.7 apart the free cross along the x axis is narrow beside the motors, so the ties that cross the prop plane there were 6.0 to 9.8 mm from the swept bands. R0 moved from x 105 to 65 and R2 from -105 to -50, the rear roof tie's core hub CTR from x -107.5 to -97 and 1.3 mm deeper (10.5 under the core's top, so its R2 socket's top stands 12.1 mm off band 2), and the front one CTF from 10 mm behind the core's front to 4 mm ahead of it (on the nose over CBF), so the V R2-CTF / R2-CTR still opens 25 deg at R2 (at 14 deg R2's tie sockets ran down into the core). Every rod is 12.9 mm or more from the bands (12 mm rule).
+4. **Front foot-tie hubs CKF+- 3 mm lower** (6 under the core's top, was 3): the rear props' discs now pass over the core's front corners, and the hubs' tops stood 9.6 mm off band 2 (12 mm rule). The 12 V buck under the CKF- hub sits 1 mm lower (1 mm over the FC stack; at the shelf it met the hub, 0.9 mm3).
+5. **Dome seats from `domes.seat` (4cdaa82):** a 2.2 mm foot ring on a 45 deg cone root (the 1.6 mm ring left a 1.58 mm wall: solid check FAIL on 8 node files). A node whose cone root leaves a sealed sliver (`domes.inner_shells`) is rebuilt on a sphere root; none needed it.
+6. **Pack x re-solved:** -132.03 (was -133.83), held in P.
+
+Results (struct F / E, mesh M): all-up 2873.4 g (r3 2870.2), CG 0.07 mm off pack in, 28.6 pack out. T3 worst 0.974. T4 worst face 2.70 m/s (nose-on, the pack's bands reach their stop), mean 3.86, single-node corner 1.69 (B7: its thin shell bottoms out and the keel tie B7-BM buckles; every other corner is 2.59 m/s or more). L2 mount mode 79.9 Hz (r3 78.0). Prop keep-out: body 12.1 mm (the core's rear corner), cage 12.88 (node R0), rods 12.9. Downwash 8.12 % of hover (r3 8.27). Cage first 23.3 mm, probes 16.8, fit 0.0 mm3, solid check 0 fails, every print on the bed. Extents 677 x 621 x 217 mm (r3 689 x 633 x 219). The metrics table and the carbon cut list below are r3's: `duet/results/compare.json` has r4's metrics, and the assembly's `carbon` list r4's cuts (94 pieces, 16.54 m, shortest 39.5).
+
+Against r3 in `compare.py`: the filled domes are stiffer and shorter than the hollow shells, so at 3 m/s the worst hit reads 175.6 g and 3262 N peak (r3 52.5 g, 642 N; struct F / E). The frame's own first mode is unchanged (146.3 Hz); the 11 new modes at 186 to 190 Hz that the 1P band flags are each dome's own mass on its law's first slope (the frame model lumps the dome at its tip node). Printed mass and print time read high because the harness counts each dome as a solid mesh: the 20 domes are 652.9 g solid against 194.0 g printed at their infill (M / E), so the real printed mass is about 1135 g.
+
+## Round 3
 
 What changed from r2 (commit 33e266b), each for one of the coordinator's round-3 targets:
 
@@ -57,11 +72,11 @@ Kept from r2: the truss pods, the crush domes, the floating pack and its XP (-13
    - Swap from below: push the bands off the hook tips, and the pack, cartridge and bands drop out of the floor opening.
    - The pack x (-133.83) is solved for balance: CG 0.13 mm off the thrust axis, pack in (E), against 3.31.
 4. **Crushers.**
-   - Every hull node carries a TPU 95A crush dome centred on it: 8 roof domes, 8 rim domes and 4 feet, all with 20 mm of stroke.
-   - Each dome is glued on a conical seat printed with its node, so a wall or floor hit strokes TPU before any node or tube takes the load. Because the dome is centred on its node, the push passes through the node centre with no lever.
+   - Every hull node carries a gyroid-filled TPU 95A crush dome centred on it: 8 roof domes, 8 rim domes and 4 feet, about 13 mm of crush each (r4; r3 had hollow shells with a credited 20 mm stroke).
+   - Each dome is glued and snapped on a 45 deg cone boss printed with its node, so a wall or floor hit crushes TPU before any node or tube takes the load. Because the dome is centred on its node, the push passes through the node centre with no lever.
    - The research found that a rigidly mounted cage does not survive even 1 m/s without compliance between the cage and what it hits.
-   - Results (E): the lowest survivable speed rises from 0.80 to 2.72 m/s, and the peak deceleration at 3 m/s falls from 112 to 52.5 g.
-   - Four dome files serve the 20 crushers.
+   - Results (E, r4): the lowest survivable speed is 2.69 m/s (0.80 for the current Overseer), the mean 3.86.
+   - Five dome files serve the 20 crushers (one per distinct radius, half-angle and infill).
 5. **L2 on a braced head truss, outside the cage.**
    - The L2 sits at the nose, ahead of the front flat and tilted 15 deg, with nothing of the drone in its field.
    - Its printed head mount is held by 12 tubes, none of them a stalk: 2 to the core, 2 to the keel node BM, and 8 to the cage's front nodes (B0, B6, B7, T0, T7, R0). The keel diagonal and the front-feet ties keep the cage from pitching on the core under it (L2 mode 78.5 Hz, F).
@@ -211,30 +226,31 @@ The exact cut of every member is in the assembly's `carbon` list (`cut_mm`).
 
 ## Printed parts
 
-There are 53 printed parts in 30 print files. Every file reads PASS on Spark's `tools/solid_check.py`, run on the exact file. Masses are C / E (mesh volume x density).
+There are 53 printed parts in 29 print files. Every file reads PASS on Spark's `tools/solid_check.py`, run on the exact file. Masses are C / E (mesh volume x density).
 
 | Part | Qty | Material | g each | File |
 |---|---|---|---|---|
-| core (spine, FC and Pi posts, cone seat, band hooks, tie hubs) | 1 | PCTG | 142.6 | core.stl |
+| core (spine, FC and Pi posts, cone seat, band hooks, tie hubs) | 1 | PCTG | 140.9 | core.stl |
 | head mount (L2 and front cameras) | 1 | PCTG | 64.8 | head_mount.stl |
 | pack cartridge | 1 | PCTG | 31.8 | pack_cartridge.stl |
 | rear camera plate | 1 | PCTG | 2.9 | rear_camera_plate.stl |
 | motor pods 1 and 4 | 2 | PCTG | 15.6 | motor_pod_1.stl, motor_pod_4.stl |
 | motor pods 2 and 3 | 2 | PCTG | 15.0 | motor_pod_2.stl, motor_pod_3.stl |
-| roof nodes T0 to T7 | 8 | PCTG | 22.8 to 26.9 | node_t0..t3.stl (T4 to T7 are mirrors) |
-| rim nodes B0, B1, B2, B3, B7 (+ mirrors B4, B5, B6) | 8 | PCTG | 22.4 to 41.3 | node_b0, b1, b2, b3, b7.stl |
-| roof diamond nodes R0, R2 | 2 | PCTG | 34.5, 32.2 | node_r0.stl, node_r2.stl |
-| foot nodes K0 to K3 | 4 | PCTG | 22.7 to 26.6 | node_k0..k3.stl |
+| roof nodes T0 to T7 | 8 | PCTG | 21.6 to 27.4 | node_t0..t3.stl (T4 to T7 are mirrors) |
+| rim nodes B0, B1, B2, B3, B7 (+ mirrors B4, B5, B6) | 8 | PCTG | 21.4 to 40.1 | node_b0, b1, b2, b3, b7.stl |
+| roof spine nodes R0, R2 | 2 | PCTG | 34.7, 32.3 | node_r0.stl, node_r2.stl |
+| foot nodes K0 to K3 | 4 | PCTG | 24.5, 21.0 | node_k0.stl, node_k1.stl (K3, K2 are mirrors) |
 | keel node BM (with the flow sensor tray and skirt) | 1 | PCTG | 41.4 | node_bm.stl |
-| roof crush domes | 8 | TPU 95A | 7.5 | dome_r31_w2p4_t70_win0p50.stl |
-| rim crush domes | 7 | TPU 95A | 9.2 | dome_r31_w3p0_t70_win0p30.stl |
-| nose rim dome (B7, under the L2 field) | 1 | TPU 95A | 1.2 | dome_r31_w3p0_t20_win0p30.stl |
-| foot crushers | 4 | TPU 95A | 8.5 | foot_r33_w2p4_t70_win0p40.stl |
+| roof crush domes (gyroid 20 %, 1 wall) | 8 | TPU 95A | 9.1 | dome_r31_t64_g20.stl |
+| rim crush domes B0, B2, B4, B6 (gyroid 25 %, 1 wall) | 4 | TPU 95A | 11.6 | dome_r31_t70_g25.stl |
+| rim crush domes B1, B3, B5 (gyroid 25 %, 1 wall) | 3 | TPU 95A | 10.6 | dome_r31_t64_g25.stl |
+| nose rim dome (B7, under the L2 field, hollow shell) | 1 | TPU 95A | 0.8 | dome_r31_w3p0_t20_win0p30.stl |
+| foot crushers (gyroid 20 %, 2 walls) | 4 | TPU 95A | 10.6 | foot_r31_t61_g20.stl |
 | pack bands, fore and aft | 2 | TPU 95A | 5.5 | tpu_band_fore.stl, tpu_band_aft.stl |
 
-Printed total: 952 g PCTG + 170 g TPU (C, E). Epoxy in the sockets is an extra 15 g (E).
+Printed total: 930 g PCTG + 205 g TPU (C, E; r4). Epoxy in the sockets is an extra 15 g (E).
 
-All-up mass is 2870.2 g with the pack (E), against 2907.8 g (r2: 2826.2).
+All-up mass is 2873.4 g with the pack (E, r4), against 2907.8 g (r3: 2870.2).
 
 ## Wiring and electronics
 
@@ -248,7 +264,7 @@ All-up mass is 2870.2 g with the pack (E), against 2907.8 g (r2: 2826.2).
 
 ## What could not be verified here
 
-- **TPU dome, foot and band laws are estimates (E).** These are the snap-through loads, plateaus, 20 mm stroke, and the band preload and stroke. Every crash-energy number (T4) rests on them, so drop-test one coupon of each dome size before trusting T4.
+- **TPU dome, foot and band laws are estimates (E).** These are the gyroid crush laws from the domes study (plateau and crush depth at impact rate) and the band preload and stroke. Every crash-energy number (T4) rests on them, so drop-test one coupon of each dome size before trusting T4 (DROP_TEST.md sets the infill on the real spool). The seat is modeled as the cone boss and foot ring; the snap lip is not modeled.
 - **Glue joints.** Socket pull-out, side bearing and moment use the default epoxy and socket data (24 mm = 4 d). The 12 mm (floor ties, keel diagonal, front-feet ties, R2 to CTR), 15 mm (R2 to CTF) and 22 mm (rear legs) sockets have no coupon yet.
 - **Hole patterns and boards.** The FC 30.5 posts, Pi 58 x 49 posts, power shelf, L2 base and camera mounts are drawn to datasheet numbers, not fitted to the parts.
 - **Fit.** Every pair passes. The core no longer touches the Pi 5 + cooler envelope (0 mm3; it was 394): the rear end panel's window is 58.4 wide, and the rear foot-tie hubs (CKR) sit 6 mm aft of the core, 28 mm out and 7 mm under its top. The envelope itself is an E box. The head mount's lower middle is notched where the two HU to B7 booms pass, and B7 sits 0.75 mm aft so those booms clear the L2's envelope. The other overlaps are the declared mount seats (L2, cameras, rear camera plate), each under its allowance.
@@ -262,7 +278,8 @@ All-up mass is 2870.2 g with the pack (E), against 2907.8 g (r2: 2826.2).
 - **Stiffer ties and booms.** Thicker-wall 6 mm tubes, or 8 x 6 tubes where Spark allows them (the rule says 6 and 3 mm only), on the keel diagonal, the front-feet ties and the head booms would raise the L2 mode past 78.5 Hz (E). Getting to 100 Hz also needs the L2 closer to the core.
 - **Coupons first.** One printed TPU 95A dome of each size, drop-tested at 3 m/s, would turn every T4 number from E to P.
 - **Thin-wall 6 mm tubes** for the lightly loaded cage members would save mass (E).
-- **One dome size** for the roof and rim would cut the dome files from 3 to 2, if a coupon shows the softer law holds the rim hits.
+- **One dome size** for the roof and rim would cut the dome files from 5 to 3, if a coupon shows the 20 % infill holds the rim hits.
+- **A filled B7.** A gyroid B7 at its 20 deg half-angle (25 %, 4.5 g) lifts the corner minimum from 1.69 to 2.47 m/s and the face minimum from 2.69 to 3.25 (F, E, struct only; its mesh, the L2 field and the fit not yet checked).
 
 ## Research used
 

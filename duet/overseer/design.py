@@ -17,9 +17,9 @@ The idea (the Scout Duet's, sized up):
   3. Floating pack. The 475 g pack rides in a cartridge whose cone boss sits in a cone seat under the core, pulled up by two
      closed TPU 95A bands over hooks on the core (rigid below PRELOAD_G x its weight, then soft for STROKE mm, then a stop);
      swapped from below: push the bands off the hook tips and the pack, cartridge and bands drop out of the floor opening.
-  4. Crushers. Every hull node carries a TPU 95A crush dome centred on it (20 mm of stroke), glued on a conical seat printed
-     with the node, so a wall or floor hit strokes TPU before any carbon or node takes the load (research: rigid 6 x 4 cages
-     are too stiff to be springs). One file per dome size (four files for 20 domes).
+  4. Crushers. Every hull node carries a gyroid-filled TPU 95A crush dome centred on it (R 31, about 13 mm of crush), glued
+     and snapped on a 45 deg cone boss printed with the node, so a wall or floor hit crushes TPU before any carbon or node takes
+     the load (the domes study, 2 Dec: a hollow shell carries little force per gram; E until the drop test). One file per size.
   5. L2 at the nose, outside the cage, nothing of the drone in its 75 deg field; its mount is a braced truss (12 tubes: 2 to
      the core, 2 to the keel node BM, 8 to the cage's front nodes), never a stalk. The body (core and pack) sits behind the thrust centre to balance it,
      inside the wash-free strip along the x axis. The flow sensor hangs under node BM, ahead of the pack, looking down, inside
@@ -38,9 +38,10 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(os.path.dirname(HERE)))
 from duet.lib import geom as G                                   # noqa: E402
 from duet.lib.design import Design, SECTIONS, PCTG_RHO, TPU_RHO   # noqa: E402
+from duet.lib import domes as DD, dome_model as DM   # noqa: E402
 
 DEG = np.pi / 180.0
-# the two short roof ties (R2 to the core's CTR / CTF hubs, 55 to 59 mm between node centres): 15 mm (2.5 d) sockets, so the
+# the two short roof ties (R2 to the core's CTR / CTF hubs, 81 and 65 mm between node centres in r4): 15 mm (2.5 d) sockets, so the
 # node's and the core's socket bodies never meet on the tube (with 24 mm sockets they overlapped by 15 mm: fit FAIL R2 / core)
 SECTIONS.setdefault("tube64s", dict(SECTIONS["tube64"], depth=15.0))
 # the rear legs (pod to foot, 68 mm): 22 mm sockets, so the pod's and the foot node's socket bodies do not meet (24: 0.8 mm overlap)
@@ -49,49 +50,57 @@ SECTIONS.setdefault("tube64m", dict(SECTIONS["tube64"], depth=22.0))
 # point fore and aft along the spine, keep the core inside the A1 mini's 180 bed (with 24 mm sockets it was 199.7 long)
 SECTIONS.setdefault("tube64t", dict(SECTIONS["tube64"], depth=12.0))
 P = dict(
-    A=139.5,                     # motor offset on x and y: the 279 square kept (tip gap 25 = 0.1 D, research 2)
+    A=133.35,                    # motor offset on x and y: tip gap 12.7 = 0.05 D (was 139.5, 0.1 D; r4: smaller, 2 Dec)
     R=127.0, HALF_T=7.0,         # 1045 swept radius, band half thickness (overseer.cage.json, the baseline's protected disc)
     CLR=12.0,                    # rod surface to swept band (the repo's 12 mm rule)
     MOTOR_H=26.0, MOTOR_R=13.85, PROP_GAP=11.0,   # X2216 II body (baseline mesh M): base z -37, top -11, prop plane 0
     PAD_T=5.0, PAD_R=16.0,
-    FLAT=284.6, DIAG=339.5,      # cage octagon: front flat / diagonal flats (>= 139.5 + 127 + 12 + 3 and 197.3 + 142). The front
-    # flat stops at 284.6: past it the head's booms to T0 / T7 clip the L2's envelope (284.8: 0.99 mm3) and the cameras' fields
-    # close in (285: 0.36 mm out). DIAG at its floor: the roof's 392 mm side edges are the members nearest buckling (T3)
-    FLAT_Y=285.6, FLAT_R=285.6,  # side and rear flats: 1 mm wider than the front, so a crash probe meets the cage 16.75 mm or more
+    FLAT=278.45, DIAG=330.58,    # cage octagon: front flat / diagonal flats (>= A + 127 + 12 + 3 and A sqrt 2 + 142). r4: every
+    # flat 6.15 in with A, the L2 base with them (293.85), so the head keeps its place on the front flat (was 284.6 / 339.5 / 300:
+    # past 284.6 the head's booms to T0 / T7 clipped the L2's envelope). DIAG at its floor A sqrt 2 + 142
+    FLAT_Y=279.45, FLAT_R=279.45,  # side and rear flats: 1 mm wider than the front, so a crash probe meets the cage 16.75 mm or more
     # before any prop disc's rim (16.5 is the baseline's; at 284.6 all round prop 1 read 16.49)
     ZT=37.0, ZB=-100.0,          # roof ring (over the props) and rim ring (low: the floor ring is then nearly flat, so the
                                  # one bottom opening has no side slots, and a side hit splits 60 / 40 rim / roof, not 80 / 20).
     # The roof at 37 (26 before): an up-and-forward hit meets the front roof domes 23.5 mm before the L2's top (22.3 is the baseline's)
-    RD=105.0,                    # roof diamond on the axes (its ties drop to the core inside the free cross)
+    RD=65.0, RD_R=50.0,          # roof spine nodes R0 (x +RD) and R2 (x -RD_R): their ties drop to the core and the keel inside the
+    # free cross. r4 (props 12.7 apart): the cross is narrow by the motors, so R0 came in from 105 (BM-R0 6.6 -> 14.7 mm to the
+    # swept band) and R2 from -105 (R2-CTR 6.0 -> 12.8, R2-CTF 9.8 -> 18.4); the 12 mm rule holds on every rod
     ZP=-50.0,                    # pod node centre (pad -42..-37 under the motor)
     CBF_DX=4.0,                  # front floor-tie hub 4 ahead of the core's front, over the pack's front edge (its hub 3.3 over the
     # pack's top): with the keel diagonal's sleeve on it the core is 179.4 long (16 made it 198, over the bed)
     ZK=-118.0,                   # foot node centre; its crusher reaches FOOT_L lower
     CORE=dict(L=130.0, w=34.0, z0=-66.0, z1=-20.0),   # printed core (spine in the wash-free strip)
     PACK=dict(L=138.0, W=47.0, H=48.0, m=475.0, ztop=-72.0),       # Zeee 4S 5200 (brief E)
-    XP=-133.83,                  # pack centre x: solved for balance by balanced() with XP None (-133.83 on this build); held
-    # here so the print files stay the solid-checked ones (round 3 build: CG 0.12 mm off the thrust axis, pack in)
+    XP=-132.03,                  # pack centre x: solved for balance by balanced() with XP None (-132.03 on the r4 build: domes
+    # and the 0.05 D gap; -133.83 before); held here so the print files stay the solid-checked ones (CG 0.07 mm off, pack in)
     PRELOAD_G=10.0, STROKE=12.0, K_AFTER=9.0,                      # floating seat (E): two closed bands 2.4 x 8, 250 long, 5 % pre-stretch
-    L2=dict(base=(300.0, 0.0, -20.0), tilt=15.0, side=75.0, h=65.0, m=230.0, half=75.0),   # base 17 mm ahead of the front
+    L2=dict(base=(293.85, 0.0, -20.0), tilt=15.0, side=75.0, h=65.0, m=230.0, half=75.0),   # base 17 mm ahead of the front
     # flat: the front rim node B7 (283) then sits clear behind the field cone and carries its own dome
     # TPU 95A crush domes, one round every hull node, centred on it: a wall's push on a sphere passes through its centre, so a
-    # dome loads its node with no lever (a cup sticking out would bend the node's members in every oblique hit). E numbers:
-    # k to the dome's snap-through load (preload), then the inverting dome's plateau (k_after) for its stroke; drop-test a coupon.
-    # Laws sized by the faces they serve (a side hit puts 60 % of its load on the one rim dome below the CG and 20 % on each
-    # roof dome above it; a ceiling hit spreads over the eight roof domes): at 35 g both reach their stops together (the frame
-    # translates, no tip-over), a side face holds 14.6 J on its plateaus (3 m/s is 12.5 J), and a roof dome stays rigid
-    # under the ~85 N a corner hit's far nodes see.
-    DOME_T=dict(R=31.0, wall=2.4, theta=70.0, k=145.0, preload=145.0, k_after=2.0, stroke=20.0, cap=2000.0, win=0.50),  # roof:
-    # light and open: snaps at ~145 N, 185 N at the end of its 20 mm (3.3 J); 145 holds a corner hit's far nodes (142 N)
-    DOME_B=dict(R=31.0, wall=3.0, theta=70.0, k=200.0, preload=400.0, k_after=5.0, stroke=20.0, cap=2500.0, win=0.30),  # rim:
-    # thick: snaps at ~400 N, 500 N at the end of its 20 mm (9 J)
-    DOME_K=dict(R=33.0, wall=2.4, theta=70.0, k=150.0, preload=300.0, k_after=4.0, stroke=20.0, cap=2500.0),   # feet
+    # dome loads its node with no lever. Gyroid filled, not hollow (the domes study, 2 Dec, noxen/duet/domes/README.md): a
+    # hollow TPU 95A shell only resists by bending and carries little force per gram; a gyroid core crushes at a plateau over
+    # most of its depth. Sphere R about the node, a 45 deg chamfer down to a 2 mm foot ring, a 45 deg cone pocket over the
+    # node's PCTG boss (seat sphere rs), printed crown up with no supports. Laws: the study's gyroid crush model at impact rate
+    # (E: the drop test, DROP_TEST.md, sets the infill on the real spool), last point the stop. Half-angle: the node's own,
+    # at most theta, stepped down until the dome's underside clears every socket collar by 0.5 mm.
+    DOME_T=dict(R=31.0, theta=70.0, infill=0.20, walls=1, rs=12.0, wall=2.4, win=0.50),   # roof: 9.9 g, ~830 N at 11 mm
+    DOME_B=dict(R=31.0, theta=70.0, infill=0.25, walls=1, rs=12.0, wall=3.0, win=0.30),   # rim: 11.6 g, ~1300 N at 11 mm
+    DOME_K=dict(R=31.0, theta=70.0, infill=0.20, walls=2, rs=12.0, wall=2.4, win=0.0),    # feet: 12.1 g (two walls: landings)
+    # wall / win: only for a dome turned down out of the L2's field (B7), which keeps the hollow shell it had (its law and mass
+    # from the study's thin-shell model, not the old credited law)
     WIN=0.40,                    # share of each dome cut away in six windows (mass; the apex stays whole)
     NECK=4.5,
     CKR=(-6.0, 28.0, 7.0),        # rear foot-tie hub: x from the core's rear face, |y|, depth under the core's top. Aft, wide and
     # low: clear of the Pi 5 + cooler's rear top corners and 12 mm or more from prop bands 2 and 3 (at (3, 20, 3) it clipped the
     # Pi by 76 mm3 a side and stood 10.1 mm from the band); its bore axis stays 8.6 mm off the CRU pod-arm bore's (2.4 mm of wall)
-    CTR=(-107.5, 9.2), CTF_D=7.0,           # rear roof tie's core node: x, depth under the core's top (over the Pi, beside the power shelf)
+    CKF_D=6.0,                   # front foot tie hubs CKF+-: depth under the core's top (r4: 3 -> 6; the rear props' discs now pass
+    # over the core's front corners, and at 3 the hubs' tops stood 9.6 mm off band 2, under the 12 mm rule)
+    CTR=(-97.0, 10.5), CTF_D=7.0, CTF_DX=4.0,   # rear roof tie's core node: x, depth under the core's top (beside the power
+    # shelf); r4: -107.5 -> -97 so R2-CTR crosses the prop plane inside the narrower free cross (12 mm rule), and 9.2 -> 10.5 deep
+    # so its R2 socket's top stands 12.1 mm off band 2 (11.2 at 9.2; at 11.5 the hub meets the RX). CTF_DX: the front
+    # roof tie's hub from the core's front (r4: -10 -> +4, on the nose over CBF), so the V R2-CTF / R2-CTR opens 25 deg at R2
+    # (with CTF at -10 it was 14 deg and R2's tie sockets ran down into the core: fit 512 mm3)
     SEC=dict(brace="tube64", tie="tube64"),    # frame model (T3): 3 mm rods buckle in every crash case they carry
     KEEL_DIAG=True, KEEL_SEC="tube64t",       # keel diagonal R0-CBF (12 mm sockets: the core stays in the bed)
     FOOT_TIE="CBR", FOOT_SEC="tube64t",       # front feet to the core's rear floor hubs (12 mm sockets: 5 g lighter)
@@ -216,6 +225,28 @@ def seat_local(q, t=3.0):
     return G.diff(ring, cuts)
 
 
+def dome_clear_theta(D, n, v, q, air=0.5, step=1.0):
+    """the dome's half-angle: q["theta"] at most, stepped down until its underside (foot ring, chamfer, pocket rim) sits
+    `air` mm or more off every socket collar (bore / 2 + wall, out to the socket's bottom + depth) and the rod beyond it"""
+    c = np.asarray(D.nodes[n]["p"], float); Rm = dome_frame(v)
+    stops = D.socket_stops(n, gap=3.0)
+    segs = []
+    for k, w, sec in D.dirs_at(n, printed=False):
+        L = stops[k] + sec["depth"]
+        segs.append((w, 0.0, L, sec["bore"] / 2 + sec["wall"]))
+        segs.append((w, L, q["R"] + 15.0, sec.get("d_out", sec["bore"]) / 2))
+    for th in np.arange(q["theta"], 19.9, -step):
+        P = DD.profile_points(q["R"], float(th), q["rs"]) @ Rm.T
+        ok = True
+        for w, a, b, r in segs:
+            t = np.clip(P @ w, a, b)
+            if float(np.min(np.linalg.norm(P - t[:, None] * w[None, :], axis=1))) - r < air:
+                ok = False; break
+        if ok:
+            return float(th)
+    return None
+
+
 def placed(local, c, v):
     """(world solid, 4x4 pose) of a local dome-frame solid at node c on axis v"""
     Rm = dome_frame(v); T = np.eye(4); T[:3, :3] = Rm; T[:3, 3] = c
@@ -279,7 +310,7 @@ def build(p=P, outdir=HERE):
     for k, (x, y) in enumerate(mids):
         D.node(f"B{k}", [x - (p.get("B7_IN", 0.0) if k == 7 else 0.0), y, p["ZB"]], "cage")
     rd = p["RD"]
-    for k, (x, y) in ((0, (rd, 0)), (2, (-rd, 0))):                      # roof spine nodes on the mirror plane
+    for k, (x, y) in ((0, (rd, 0)), (2, (-p.get("RD_R", rd), 0))):       # roof spine nodes on the mirror plane
         D.node(f"R{k}", [x, y, p["ZT"]], "cage")
     for k, (sx, sy) in enumerate(QUADS):
         D.node(f"K{k}", [sx * A, sy * A, p["ZK"]], "cage")            # feet, under the motors
@@ -294,9 +325,9 @@ def build(p=P, outdir=HERE):
         D.node(f"CRU{s}", [x0, sy * w, zu], "core", body="core")        # rear upper: pod arm
         D.node(f"CSL{s}", [x1 - 45.0, sy * w, zl], "core", body="core")  # side floor tie
         D.node(f"CHL{s}", [x1 - 20.0, sy * 25.0, zl], "core", body="core")  # head boom
-        D.node(f"CKF{s}", [x1 - 3.0, sy * 20.0, z1 - 3.0], "core", body="core")  # front foot tie, top corner (steep)
+        D.node(f"CKF{s}", [x1 - 3.0, sy * 20.0, z1 - p["CKF_D"]], "core", body="core")  # front foot tie, top corner (steep)
         D.node(f"CKR{s}", [x0 + p["CKR"][0], sy * p["CKR"][1], z1 - p["CKR"][2]], "core", body="core")  # rear foot tie (steep)
-    D.node("CTF", [x1 - 10.0, 0.0, z1 - p["CTF_D"]], "core", body="core")   # front roof tie (7 mm under the top: both its
+    D.node("CTF", [x1 + p.get("CTF_DX", -10.0), 0.0, z1 - p["CTF_D"]], "core", body="core")   # front roof tie (7 mm under the top: both its
     # tubes 33 mm or longer, so carbon earns its length)
     D.node("CTR", [max(p["CTR"][0], x0 + 12.0), 0.0, z1 - p["CTR"][1]], "core", body="core")   # rear roof tie (in the rear free cross,
     # x > -113), 9 mm down in the core so its tube is 33 mm or longer (carbon where its length earns it), clear over the Pi
@@ -414,7 +445,18 @@ def build(p=P, outdir=HERE):
                 break
         if not ok:
             continue                                         # no dome here: a bare node
-        q["theta"] = float(th)
+        turned = th < q["theta"] or float(np.dot(w, v)) < 0.9999
+        if turned:                                           # turned down out of the L2's field: today's hollow shell, its law and
+            q["theta"] = float(th); q["shell"] = True        # mass from the study's thin-shell model (Reissner, then Pogorelov)
+            cv, ms = DM.shell(q["R"], q["theta"], q["wall"], win=q["win"], r_hub=10.0)
+            q["curve"] = [list(x) for x in DM.thin(cv, 12)]; q["mass"] = round(float(ms), 2)
+        else:                                                # gyroid filled: the node's own half-angle, collar-clear
+            tc_ = dome_clear_theta(D, n, w, q)
+            if tc_ is None:
+                continue
+            q["theta"] = tc_
+            q["curve"] = DD.law(q["R"], tc_, q["rs"], q["infill"]); q["mass"] = round(DD.mass(q["R"], tc_, q["rs"], q["infill"], q["walls"]), 2)
+        q["stroke"] = float(q["curve"][-1][0])               # the stop: the core crushed to the pocket
         D.node(f"X{n}", c.copy(), "tip")                     # the dome's spring acts at the node centre (no lever)
         D.extra["tips"][n] = dict(v=w.round(4).tolist(), **q)
 
@@ -499,27 +541,44 @@ def make_parts(D, props, p):
                              [G.box([c[0] - 7.6, -7.6, zt_ - 11.0], [c[0] + 7.6, 7.6, zt_ - 3.0]),
                               G.box([c[0] - 11.0, -2.5, zt_ - 6.5], [c[0] - 7.0, 2.5, zt_ - 3.0])])     # lead notch, aft wall
                 extra += [G.cyl(c, [c[0], c[1], zt_ - 1.0], 5.0), G.rbox([c[0] - 10.0, -10.0, zt_ - 4.0], [c[0] + 10.0, 10.0, zt_], 1.0), lip]
+        root = None
         if n in tips:
-            q = tips[n]; key = (q["R"], q["wall"], q["theta"])
+            q = tips[n]; key = (q["R"], q["theta"], q.get("shell", False), "cone")
+            if key not in seats:                             # filled: the 45 deg cone boss and foot ring; shell: the conical flange
+                seats[key] = seat_local(q) if q.get("shell") else DD.seat(q["theta"], q["rs"])
+            root = placed(seats[key], v["p"], q["v"])[0]
+        s = D.build_node(n, extra=extra + ([root] if root is not None else []), neck_r=p["NECK"])
+        if root is not None and not q.get("shell") and DD.inner_shells(s):   # the cone root grazed a socket collar: sealed
+            key = (q["R"], q["theta"], False, "sphere")                        # slivers; a sphere root leaves every collar square on
             if key not in seats:
-                seats[key] = seat_local(q)
-            extra.append(placed(seats[key], v["p"], q["v"])[0])
-        s = D.build_node(n, extra=extra, neck_r=p["NECK"])
+                seats[key] = DD.seat(q["theta"], q["rs"], root="sphere")
+            s = D.build_node(n, extra=extra + [placed(seats[key], v["p"], q["v"])[0]], neck_r=p["NECK"])
+            D.extra.setdefault("sphere_root", []).append(n)
         D.part(f"node {n}", s, role="cage", material="pctg", printed=True, group="cage nodes", color="#e8e4da",
                note="moment-free socket node (concurrent axes)" + (", dome seat" if n in tips else "")
                     + (", with the flow sensor's guard skirt under it (not a dome seat: the sensor looks down through it, and a "
                        "rod or post from below meets its rim 16.5 mm before the sensor)" if n == "BM" and p.get("SKIRT", True) else ""))
     for n, q in tips.items():
         c = D.nodes[n]["p"]; foot = n.startswith("K")
-        win = q.get("win", p["WIN"])
-        key = f"{'foot' if foot else 'dome'}_r{q['R']:.0f}_w{q['wall']:.1f}_t{q['theta']:.0f}_win{win:.2f}".replace(".", "p")
-        if key not in domes:
-            domes[key] = dome_local(q, win)
+        if q.get("shell"):
+            win = q.get("win", p["WIN"])
+            key = f"{'foot' if foot else 'dome'}_r{q['R']:.0f}_w{q['wall']:.1f}_t{q['theta']:.0f}_win{win:.2f}".replace(".", "p")
+            if key not in domes:
+                domes[key] = dome_local(q, win)
+            note = (f"TPU 95A hollow crush dome R {q['R']:.0f}, wall {q['wall']}, {q['theta']:.0f} deg cap, turned down out of the "
+                    f"L2's field (a filled dome there would reach into it); law from the thin-shell model (E)")
+        else:
+            key = f"{'foot' if foot else 'dome'}_r{q['R']:.0f}_t{q['theta']:.0f}_g{q['infill'] * 100:.0f}".replace(".", "p")
+            if key not in domes:
+                domes[key] = DD.solid(q["R"], q["theta"], q["rs"])
+            note = (f"TPU 95A crush dome, gyroid filled {q['infill'] * 100:.0f} %, {q['walls']} wall{'s' if q['walls'] > 1 else ''}: "
+                    f"sphere R {q['R']:.0f} round the node, {q['theta']:.0f} deg, 45 deg chamfer to a 2 mm foot ring, cone pocket "
+                    f"over the node's boss; prints crown up, no supports (TPU dried 70 C 8 h, 0.2 mm, 220-230 C, 20-30 mm/s). "
+                    f"Glued (sanded, IPA, 770 primer, CA) and held by the boss lip. Crushes {q['stroke']:.0f} mm (E: the drop "
+                    f"test sets the infill); one file per size")
         world, T = placed(domes[key], c, q["v"])
         D.part(f"{'foot' if foot else 'dome'} {n}", world, role="cage", material="tpu", printed=True, share=(key, domes[key], T),
-               group="crushers", color="#3a7bd5",
-               note=f"TPU 95A crush dome R {q['R']:.0f}, wall {q['wall']}, {q['theta']:.0f} deg cap round the node: stiff to "
-                    f"{q['preload']:.0f} N, then inverts {q['stroke']:.0f} mm (E: drop-test a coupon); one file per dome size")
+               group="crushers", color="#3a7bd5", mass_g=q["mass"], note=note)
     # ---- pods: motor pad on three members (arm, brace, leg)
     zb = -p["PROP_GAP"] - p["MOTOR_H"]                       # motor base z (-37)
     for k in range(4):
@@ -649,7 +708,8 @@ def make_parts(D, props, p):
     zs = zf + 16.0                                                                        # power and radio on a shelf over the FC
     D.bought_box("UBEC 5 V", [xf - 17, -24, zs], [xf + 1, -8, zs + 8], MASS["ubec"], color="#6c757d", group="core")   # outboard:
     # the two roof-tie hubs drop into the shelf's middle
-    D.bought_box("buck 12 V", [xf + 2, -24, zs], [xf + 16, -10, zs + 6], MASS["buck"], color="#6c757d", group="core")
+    D.bought_box("buck 12 V", [xf + 2, -24, zs - 1.0], [xf + 16, -10, zs + 5.0], MASS["buck"], color="#6c757d", group="core")
+    # r4: 1 mm lower than the shelf (1 mm over the FC stack), under the CKF- hub that now sits 3 mm deeper (fit 0.9 mm3 at zs)
     D.bought_box("RX XR2", [xf - 6, 4, zs], [xf + 6, 14, zs + 3], MASS["rx"], color="#6c757d", group="core")
     cbm = D.nodes["BM"]["p"]; zfl = cbm[2] - 13.0
     D.bought_box("flow MTF-02P", [cbm[0] - 7.0, -7.0, zfl - 3.0], [cbm[0] + 7.0, 7.0, zfl], MASS["flow"], color="#2a9d8f", group="core",
@@ -795,11 +855,14 @@ def bodies(D, p):
                           note="floating pack: cone seat preloaded by two TPU 95A bands (E): rigid to PRELOAD_G x its weight, "
                                "then soft for its stroke, then the cartridge's frame lands on the core floor"))
     for n, q in D.extra["tips"].items():
-        D.springs.append(dict(i=n, j=f"X{n}", role="bumper", isotropic=True, k_rigid=q["k"], k_rot=1.0e7, preload_N=q["preload"],
-                              k_after=q["k_after"], stroke_mm=q["stroke"], capacity_N=q["cap"], axis=q["v"],
-                              note=f"TPU 95A crush dome (E), centred on its node (a sphere: the push passes through the centre, "
-                                   f"no lever): {q['k']:.0f} N/mm to {q['preload']:.0f} N (snap-through), then {q['k_after']} N/mm "
-                                   f"for {q['stroke']:.0f} mm, then it lies flat on its ring"))
+        cv = q["curve"]
+        D.springs.append(dict(i=n, j=f"X{n}", role="bumper", isotropic=True, curve=cv, k_rigid=round(cv[0][1] / cv[0][0], 2),
+                              k_rot=1.0e7, axis=q["v"],
+                              note=(f"TPU 95A hollow dome (E, thin-shell model), " if q.get("shell") else
+                                    f"TPU 95A crush dome, gyroid {q['infill'] * 100:.0f} % (E, the domes study's crush model at impact "
+                                    f"rate), ") + f"centred on its node (the push passes through the centre, no lever): "
+                                   f"{cv[len(cv) // 2][1]:.0f} N at {cv[len(cv) // 2][0]:.1f} mm, stop at {cv[-1][0]:.1f} mm. No "
+                                   f"force limit of its own: past the stop the node and its rods take it (their checks)"))
     return dict(head=(head_m, head_cg), core=(core_m, core_cg), pack=(pk_m, pk_cg))
 
 
