@@ -1,6 +1,6 @@
 {
- "headline": "The Duet Scout survives over three times the crash speed of Scout v5 in its worst direction (2.3 vs 0.7 m/s), is 25 g lighter and hovers longer, and wins 34 of 46 tests.",
- "subtitle": "Both drones are redesigned with only the parts on hand, then put through the same simulated tests as the current designs. The Scout is through its fifth round: rod stress, prop clearance and every crash and vibration test now beat v5; the 12 it still loses are size, print and carbon costs of a closed cage, each explained below. The Overseer is in its tests and lands in the next update.",
+ "headline": "Both Duet drones survive over three times the crash speed of the current ones in their worst direction (Scout 2.3 vs 0.7 m/s, Overseer 2.9 vs 0.8 m/s), weigh less and hover longer. The Scout wins 34 of 46 tests, the Overseer 33 of 44.",
+ "subtitle": "Both drones are redesigned with only the parts on hand, then put through the same simulated tests as the current designs. Every crash, mass and hover test is won, and every vibration test but one on the Scout. The tests still lost are mostly the size, print and carbon costs of a closed cage with crush domes, plus two clearance margins on the Overseer; each one is explained under its drone.",
  "drones": {
   "scout": {
    "name": "Scout",
@@ -139,26 +139,147 @@
   },
   "overseer": {
    "name": "Overseer",
-   "summary": "Being finished now. The 3D view shows the working draft; its tests and the side-by-side table with the current Overseer land in the next update.",
-   "changes": [],
-   "unverified": [
-    "The Duet Overseer is not finished yet."
+   "summary": "One carbon space frame round a printed core: a closed, mirror-symmetric disk cage over and round the props, every motor pod held by three 6 x 4 tubes, a floating pack placed for balance and swapped from below, the L2 outside the cage on a braced head truss that closes the cage's front cell, and a TPU crush dome on every outer node.",
+   "changes": [
+    {
+     "rank": 1,
+     "title": "Truss pods and an all 6 x 4 space frame",
+     "why": "Each motor pod is a small printed node on three tubes: an arm in to the core, a brace out to the rim and a leg down to its foot. The current printed arms are cantilevers of 86 to 97 g (one snapped a motor off on 9 Nov); here every pod is held in three directions and loads travel as push and pull along tubes. As 3 mm rods the ties and braces buckled in the 35 g crash cases, so every member is a 6 x 4 tube.",
+     "gain": "First frame mode 77 to 144 Hz, motor mounts 126 to 220 Hz, worst load ratio in the 35 g crashes 14.0 to 0.99 (1.0 = something fails), frame modes in the prop band 5 to 1.",
+     "sources": [
+      "tubes",
+      "mintchev",
+      "vib"
+     ]
+    },
+    {
+     "rank": 2,
+     "title": "A TPU crush dome centred on every outer node",
+     "why": "Eight roof domes, eight rim domes and four foot crushers, each with 20 mm of stroke, glued on a cone seat printed with its node. A wall or floor hit squashes TPU before any node or tube takes the load, and because the dome is centred on its node the push goes through the node centre with no lever. The research found that a rigid cage does not survive even 1 m/s without something soft between it and what it hits.",
+     "gain": "Survivable impact speed in the worst direction 0.80 to 2.88 m/s, mean 1.45 to 4.25 m/s, corner hit 0.79 to 2.05 m/s; at 3 m/s peak deceleration 112 to 48 g and contact force 1653 to 579 N (frame model, E).",
+     "sources": [
+      "euler",
+      "gimball",
+      "tpuhc",
+      "bates",
+      "tputds"
+     ]
+    },
+    {
+     "rank": 3,
+     "title": "A floating pack, placed for balance",
+     "why": "The 475 g Zeee 4S 5200 rides in a printed cartridge whose cone boss is pulled up into a cone seat under the core by two TPU bands. It is rigid in flight, then gives 12 mm in a crash, so the heaviest part stops on its bands and not on the frame. Its fore and aft position is solved so the CG lands on the thrust axis. Swap: unplug, push the bands off their hooks, and it drops out of the floor opening.",
+     "gain": "CG 3.31 to 0.31 mm off the thrust axis with the pack in; socket pull-out ratio 0.71 to 0.28.",
+     "sources": [
+      "gimball"
+     ]
+    },
+    {
+     "rank": 4,
+     "title": "The L2 outside the cage on a braced head truss",
+     "why": "The L2 sits at the nose, 17 mm ahead of the front flat and tilted 15 deg, with nothing of the drone in its field. Its printed head mount is held by 12 tubes, none of them a stalk: two to the core, two to the keel and eight to the cage's front nodes. The head's plate and booms are the edges of the cage's front cell, so the payload's mount is part of the cage.",
+     "gain": "L2 mount first mode 44.5 to 45.9 Hz; the repo's system check gates (cage first, probes, shell, balance) now pass, where the current Overseer fails them.",
+     "sources": [
+      "l2",
+      "elios3",
+      "vib"
+     ]
+    },
+    {
+     "rank": 5,
+     "title": "Lighter, longer hover, every print passes",
+     "why": "The space frame does with tubes what printed arms and plates did, the core is a 4 to 5 mm frame round the boards, and the pack position is solved instead of fixed.",
+     "gain": "All-up 2908 to 2827 g, hover 6.68 to 6.95 min, hover power 553 to 532 W, printed plastic 1493 to 1100 g, print time 96.5 to 92.5 h, solid check fails 2 to 0.",
+     "sources": [
+      "pctgtds",
+      "pctgck"
+     ]
+    },
+    {
+     "rank": 6,
+     "title": "Props kept clear of the body",
+     "why": "The pods sit out on their trusses and the core stays well inside them, so the boards keep clear of the props' swept bands. The core's nearest corner is still under the repo's 12 mm rule.",
+     "gain": "Body to prop gap 2.09 to 10.14 mm (rule: 12); downwash blocked by the frame 10.2 to 8.4 % of hover thrust.",
+     "sources": [
+      "flypat"
+     ]
+    }
    ],
-   "parts_note": ""
+   "unverified": [
+    "Every crash and vibration number comes from a beam model of the frame with estimated masses (tag E). Nothing has been drop tested.",
+    "The TPU dome, foot and band behaviour is a design estimate, and every crash-speed number rests on it. One printed dome of each size, dropped at 3 m/s, would confirm it.",
+    "The short sockets (12, 15 and 22 mm) have no glue coupon yet; the 24 mm ones use the repo's default joint data.",
+    "Hole patterns, the power shelf and the mounts are drawn to datasheet numbers, not fitted to the real boards.",
+    "With the pack out, the CG moves 29 mm off the thrust axis: the L2 at the nose has only the pack to balance it, and there is no ballast.",
+    "The L2 mount's first mode beats the current design but both miss the 100 Hz rule: the 230 g L2 rocks on its head truss.",
+    "The bottom opening and the new cage were not checked against the box's funnel.",
+    "Behind the current Overseer on cage ahead of the electronics and camera: Duet 13.25 mm, current 22.28 mm. The least margin is at the L2, which sits outside the cage by rule so nothing of the drone is in its field. The nearest cage member is the roof's front edge, beyond the L2's top and just outside its field cone, so it still holds the 3 mm rule.",
+    "Behind the current Overseer on crash probes: cage ahead of every protected part: Duet 2.83 mm, current 16.49 mm. Set by the flow sensor, which has to hang under the keel node to see the ground, so its tray lip sits only a few mm ahead of it. Both designs pass: no probe reaches a protected part.",
+    "Behind the current Overseer on largest ball (radius) that can reach the body: Duet 105.5 mm, current 93.3 mm. The pack drops out through one large opening in the floor. The probe counts only cage members as shields, not the pack hanging in that opening, so the ball comes up through it to the Pi's underside.",
+    "Behind the current Overseer on hull volume: Duet 71.71 L, current 68.899 L. The disk cage spans the props with the 12 mm keep-out and the L2 stands ahead of the front flat, so the hull is a little bigger even though the drone is 24 mm lower (208 against 232 mm).",
+    "Behind the current Overseer on overhang area past 45 deg: Duet 84430 mm\u00b2, current 74497 mm\u00b2. The 20 TPU crush domes and the round socket hubs on every node have downward faces.",
+    "Behind the current Overseer on support volume: Duet 359.44 cm\u00b3, current 140.56 cm\u00b3. Same cause: the domes and the node hubs print on tree supports (this one is an estimate).",
+    "Behind the current Overseer on printed parts: Duet 53, current 34. The 20 crushers are separate TPU prints, and the space frame has 23 printed nodes where the current Overseer has printed arms and plates.",
+    "Behind the current Overseer on distinct print files: Duet 30, current 23. Four crusher files plus the nodes; every left node prints from its right twin's file (mirror in the slicer).",
+    "Behind the current Overseer on carbon pieces to cut: Duet 92, current 77. Tubes do the work the current printed arms do: pod braces, legs, ties and the 12 head booms. The drone is still lighter.",
+    "Behind the current Overseer on carbon length: Duet 18.822 m, current 16.018 m. Same cause. This counts node centre to node centre; the tubes as cut total 16.1 m.",
+    "Behind the current Overseer on cage to prop keep-out, least gap: Duet 10.09 mm, current 14.53 mm. The roof sits low over the props to keep the drone 24 mm shorter, and the roof diamond's two nodes reach out over the props. The body's own gap is the win above."
+   ],
+   "parts_note": "Every carbon member is a 6 x 4 tube (92 pieces, 16.1 m cut). The core, head mount, pack cartridge, pods and 23 nodes print in PCTG; the 20 crushers and the two pack bands print in TPU 95A.",
+   "wiring": [
+    {
+     "what": "Flight controller stack",
+     "how": "The MicoAir743-Lite on the 55 A 4-in-1 ESC, on 30.5 mm M3 posts at the core's front, with the ESC cap beside it. The 5 V UBEC, 12 V buck and XR2 receiver sit on a shelf over the stack."
+    },
+    {
+     "what": "Pi 5",
+     "how": "On 58 x 49 mm M2.5 posts in the aft core. Its Active Cooler draws air through the windows in the core's side panels."
+    },
+    {
+     "what": "Power",
+     "how": "The pack lead runs up past the cartridge to the ESC with a service loop, so the pack can float 12 mm on its bands. Unplug it before pushing the bands off for a swap."
+    },
+    {
+     "what": "Motor leads",
+     "how": "Along each pod's arm tube into the core, cable-tied to the tube, so nothing crosses the prop wash except along a tube."
+    },
+    {
+     "what": "L2 and front cameras",
+     "how": "12 V from the buck. Their cables run along the two lower head booms into the core."
+    },
+    {
+     "what": "Rear camera",
+     "how": "On its plate 15 mm aft of the core, with a short lead in."
+    },
+    {
+     "what": "Flow sensor (MTF-02P)",
+     "how": "Under the keel node's tray, looking down through the floor opening; its lead runs along the keel tie into the core's nose."
+    },
+    {
+     "what": "Wire bundle",
+     "how": "The core's bundle runs in the 8 mm space under the boards."
+    }
+   ]
   }
  },
  "innovations": [
   {
    "title": "Crush caps as the fuse for an Euler spring cage",
-   "status": "In the Scout, simulated",
+   "status": "In both drones, simulated",
    "what": "Each outer node carries a printed TPU cap with a set stroke and stiffness. The carbon behind it is sized so the cap always gives first: the cap absorbs the hit, then springs back for the next one.",
    "why_new": "Euler spring cages (EPFL) let the rods themselves buckle; GimBall and Elios use a rotating or coated cage. A replaceable printed spring on every node, matched to the rods' buckling load, was not found in the research."
   },
   {
    "title": "A floating pack that brakes itself",
-   "status": "In the Scout, simulated",
+   "status": "In both drones, simulated",
    "what": "The pack sits in a cone seat held by TPU bands with 12 g of preload and 7 mm of travel, so in a crash a quarter of the drone's mass slows down over its own stroke instead of hammering the frame.",
    "why_new": "Packs are normally strapped rigid to the frame; here the heaviest part is its own shock absorber, and it still drops out from below for the swap."
+  },
+  {
+   "title": "The payload's mount is a face of the cage",
+   "status": "In the Overseer, simulated",
+   "what": "The L2's printed plate and its 12 braced tubes are the edges of the cage's front cell, so the heaviest sensor is carried by the cage itself, outside it, with its field clear and no stalk.",
+   "why_new": "Caged inspection drones normally carry the payload inside the cage or hang it from the body on a bracket; here the payload mount does double duty as structure."
   }
  ],
  "decisions": [
@@ -176,6 +297,11 @@
    "title": "Kevlar line not used",
    "what": "Thread bracing and a spoked wheel cage need Kevlar or Vectran line, which is not on hand, so they are only in the upgrades.",
    "why": "The build uses only parts on hand."
+  },
+  {
+   "title": "Every Overseer member a 6 x 4 tube",
+   "what": "As 3 mm rods the Overseer's ties and braces buckled in the frame model's 35 g crash cases, so every member is a 6 x 4 tube. That adds carbon pieces and length against the current design.",
+   "why": "It is what turns the worst crash ratio from failing to passing, and the drone still comes out lighter."
   }
  ],
  "upgrades": [
@@ -202,9 +328,9 @@
   },
   {
    "part": "Kevlar or Vectran line",
-   "replaces": "Some diagonal rods (thread X bracing) and the Overseer's spokes",
+   "replaces": "Some diagonal rods (thread X bracing)",
    "why": "Line only carries tension, so a crossed pair braces a panel for a few grams.",
-   "gain": "About 30 g off the Scout cage (estimate); enables a spoked wheel cage on the Overseer.",
+   "gain": "Closes the Scout's four big roof triangles for about a gram each, or about 30 g off its cage as X bracing (estimate).",
    "price_note": "about $10"
   },
   {
@@ -234,6 +360,13 @@
    "why": "Same buckling load at about 28 % less mass per metre.",
    "gain": "Lighter Overseer cage.",
    "price_note": "about $19 per metre"
+  },
+  {
+   "part": "Thicker-wall 6 mm tubes (or 8 x 6, if you allow it) for the Overseer's 12 head booms",
+   "replaces": "6 x 4 tube on the head truss",
+   "why": "The L2 mount's first mode is set by the head booms' bending stiffness.",
+   "gain": "About 1.6 times the L2 mode with 8 x 6 (estimate, about 75 Hz); 100 Hz also needs the L2 closer to the core.",
+   "price_note": "price not checked"
   }
  ],
  "method": [
@@ -376,5 +509,5 @@
    "url": "https://ntrs.nasa.gov/api/citations/20205002854/downloads/ASC2020%2020205002854%20Paper%20Final.pdf"
   }
  ],
- "updated": "2026-12-02T13:14:22Z"
+ "updated": "2026-12-02T14:43:53Z"
 }
