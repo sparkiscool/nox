@@ -9,7 +9,8 @@ The idea, three parts:
      the keel), so the pod is a node of a truss, not the end of a cantilever: no bending at a root, nothing for a motor to snap
      off with (Overseer arm, 9 Nov), and the arm's first mode is far over blade-pass.
   2. One frame. The cage is triangulated straight into the core and the keel: the roof hangs on four ties to the core through
-     the free cross between the props, the floor's four keel nodes are the feet and the basket round the pack. Every node has
+     the free cross between the props, the floor's four keel nodes are the feet and the basket round the pack. Split nodes (M on
+     three long ring edges, Q0 on the nose line, F under the front pods) keep every cage cell under v5's largest opening. Every node has
      concurrent socket axes (moment-free) and is sized to the most its members can push (capacity design, borrowed from
      earthquake engineering: strong node, weak member; a 3 mm rod's force in compression is capped by its own Euler load).
   3. Floating pack. The heaviest single mass (the pack, ~30 % of the drone) sits in a cone seat under the core, pulled up into
@@ -28,6 +29,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(HERE)))
 from duet.lib import geom as G                                   # noqa: E402
 import manifold3d as mf                                           # noqa: E402
 from duet.lib.design import Design, SECTIONS, PCTG_RHO, TPU_RHO   # noqa: E402
+SECTIONS.setdefault("rod3x", dict(SECTIONS["rod3"], depth=12.0))   # Scout-local: a 3 mm rod in a 12 mm (4 d) socket, for lightly loaded cage rods
 
 P = dict(
     A=72.0,             # motor offset on x and y (wheelbase 203.6; prop tips 14.6 apart)
@@ -41,7 +43,14 @@ P = dict(
     POD_OUT=False,
     SPOKES=False,       # floor spokes: the rear and side bottom-centre nodes straight in to the core (a hit there goes in as push)      # a fourth arm rod from each pod out to its bottom-ring corner (ties the pod into the cage)
     R_RISE=0.0,         # roof diamond nodes raised above the top ring (a shallow pyramid roof: out-of-plane stiffness)
-    RD=42.0, RD_REAR=48.0,  # roof diamond nodes on the axes: each tie crosses the prop plane inside the free cross (>= 12 + rod)
+    R_RISE_REAR=6.0,    # the rear diamond node raised on its own: a longer, steeper rear tie (bends less in a nose hit) whose
+                        # socket collar stays clear of the rear props' bands; still under the T domes' crowns
+    ROOF_Q=((90.0, 0.0),),         # roof split node on the nose line (Q0, between R0 and the front edge; no rod in the camera's view)
+    RING_M=(1, 3, 5),   # the left, rear and right long ring edges (T_k to T_k+1) split by a node M_k, tied down to B_k: no roof
+                        # cell over 73.5 (v5's largest opening) and no ball from above to the props
+    FLOOR_F=((62.0, 68.0, -45.0),),   # floor split node under each front pod (left, mirrored): splits the long front floor cells
+    CAGE_SECTION="rod3x",  # cage rods in 12 mm (4 d) sockets: pull-out and socket moment keep wide margins, 19 g off the nodes
+    RD=42.0, RD_REAR=50.0,  # roof diamond nodes on the axes: each tie crosses the prop plane inside the free cross (>= 12 + rod)
     TIE_Z=8.0, TIE_X_REAR=-23.0,   # roof ties land on bosses on the core's deck (the rear one just behind the FC)
     TIE_Z_REAR=7.0,     # the rear tie's boss on the deck's cross bar, 0.3 over the Radxa (a longer tie)
     TIE_Z_AX=2.0,       # the front tie lands in the deck's front frame bar (a longer tie: a corner hit's racking bends it less);
@@ -60,8 +69,8 @@ P = dict(
     CAP=dict(k=120.0, stroke=3.5, ri=7.5, ro=12.5, mass=0.7),   # TPU 95A crush domes on every hull node (E): a spherical shell
                                                   # centred on the node (any hit's force passes through the node centre: no
                                                   # moment), 5 mm of 30 % gyroid TPU, ~120 N/mm, 3.5 mm stroke in every direction
-    FLOOR_TUBES=(("B0", "K0"), ("B6", "K3"), ("K1", "CB1"), ("K2", "CB2")),   # 6 x 4 tube where the frame model needs it: the two long
-                                                  # front floor diagonals (nose-down corner crash), the two rear keel ties (rear-foot hit)
+    FLOOR_TUBES=(("K1", "CB1"), ("K2", "CB2")),   # 6 x 4 tube where the frame model needs it: the two rear keel ties (rear-foot hit);
+                                                  # the floor nodes F carry the nose-down corner crash the old front floor tubes took
 )
 QUADS = ((1, 1), (-1, 1), (-1, -1), (1, -1))     # pod k sits at (sx A, sy A): 0 front left, 1 rear left, 2 rear right, 3 front right
 
@@ -111,10 +120,21 @@ def build(p=P, outdir=HERE):
     rd = p["RD"]
     xr2 = -p["RD_REAR"]                          # the rear tie: CR2 to R2 >= 33 mm of carbon, through the free cross
     for k, (x, y) in enumerate([(rd, 0), (0, rd), (xr2, 0), (0, -rd)]):
-        D.node(f"R{k}", [x, y, p["ZT"] + p["R_RISE"]], "cage")
+        D.node(f"R{k}", [x, y, p["ZT"] + p["R_RISE"] + (p.get("R_RISE_REAR", 0.0) if k == 2 else 0.0)], "cage")
+    for k, (x, y) in enumerate(p.get("ROOF_Q") or []):   # roof split nodes (left half or on the centre line; mirrored)
+        D.node(f"Q{2 * k}", [x, y, p["ZT"]], "cage")
+        if abs(y) > 1e-6:
+            D.node(f"Q{2 * k + 1}", [x, -y, p["ZT"]], "cage")
+    for k in p.get("RING_M") or ():                     # a node mid-way along a long ring edge (splits the roof's and the side's cells)
+        q = (oc[k] + oc[(k + 1) % 8]) / 2
+        D.node(f"M{k}", [q[0], q[1], p["ZT"]], "cage")
     kf, kr = PK["x"] + PK["L"] / 2 + K["gap"], PK["x"] - PK["L"] / 2 - K["gap"]
     for k, (sx, sy) in enumerate(QUADS):
         D.node(f"K{k}", [kf if sx > 0 else kr, sy * K["y"], K["z"]], "cage")
+    for k, f in enumerate(p.get("FLOOR_F") or []):
+        D.node(f"F{2 * k}", f, "cage")
+        if abs(f[1]) > 1e-6:
+            D.node(f"F{2 * k + 1}", [f[0], -f[1], f[2]], "cage")
 
     # ---- core attachment points (slaved to the core body) and pods
     cy, z0, z1 = C["y"], C["z0"], C["z1"]
@@ -168,24 +188,29 @@ def build(p=P, outdir=HERE):
         for a_, b_ in sorted(edges):
             if a_[0] == "B" and b_[0] == "B":
                 continue
-            D.member(a_, b_, "rod3", role)
-            D.member(mirror[a_], mirror[b_], "rod3", role)
-    roof = [f"T{k}" for k in range(8)] + [f"R{k}" for k in range(4)]
+            D.member(a_, b_, p["CAGE_SECTION"], role)
+            D.member(mirror[a_], mirror[b_], p["CAGE_SECTION"], role)
+    roof = [n for n in D.nodes if n[0] in "TRQM" and n[1:].isdigit()]
     add_sym(half_mirror(roof))
     for k in range(8):
-        D.member(f"T{k}", f"T{(k + 1) % 8}", "rod3", "cage")
+        if f"M{k}" in D.nodes:                          # the long edge in two, and the split node down to its bottom-ring node
+            D.member(f"T{k}", f"M{k}", p["CAGE_SECTION"], "cage")
+            D.member(f"M{k}", f"T{(k + 1) % 8}", p["CAGE_SECTION"], "cage")
+            D.member(f"M{k}", f"B{k}", p["CAGE_SECTION"], "cage")
+        else:
+            D.member(f"T{k}", f"T{(k + 1) % 8}", p["CAGE_SECTION"], "cage")
     # side band (antiprism): T_k - B_k - T_k+1, B_k - B_k+1
     for k in range(8):
-        D.member(f"T{k}", f"B{k}", "rod3", "cage")
-        D.member(f"B{k}", f"T{(k + 1) % 8}", "rod3", "cage")
-        D.member(f"B{k}", f"B{(k + 1) % 8}", "rod3", "cage")
+        D.member(f"T{k}", f"B{k}", p["CAGE_SECTION"], "cage")
+        D.member(f"B{k}", f"T{(k + 1) % 8}", p["CAGE_SECTION"], "cage")
+        D.member(f"B{k}", f"B{(k + 1) % 8}", p["CAGE_SECTION"], "cage")
     # floor: the band between the bottom ring and the keel rectangle (the keel ring stays open for the pack's swap)
     kx = sorted({float(D.nodes[f"K{k}"]["p"][0]) for k in range(4)})
     ky = abs(float(D.nodes["K0"]["p"][1]))
     outside_keel = lambda q: not (kx[0] < q[0] < kx[1] and -ky < q[1] < ky)
-    add_sym(half_mirror([f"B{k}" for k in range(8)] + [f"K{k}" for k in range(4)], keep=outside_keel))
+    add_sym(half_mirror([n for n in D.nodes if n[0] in "BKF" and n[1:].isdigit()], keep=outside_keel))
     for k in range(4):
-        D.member(f"K{k}", f"K{(k + 1) % 4}", "rod3", "cage")
+        D.member(f"K{k}", f"K{(k + 1) % 4}", p["CAGE_SECTION"], "cage")
     # ties: each roof diamond node straight down to the core in its own axis plane (the free cross: clear of every prop),
     # each keel node up to the core's bottom corner
     for k in range(4):
