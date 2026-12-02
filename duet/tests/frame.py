@@ -247,6 +247,21 @@ class Law:
 
 
 
+class CurveLaw(Law):
+    """a law from points [(d, f), ...] ascending from (0, 0); the last point is the stop (the gyroid crush domes)"""
+
+    def __init__(self, pts):
+        pts = [(float(a), float(b)) for a, b in pts]
+        if pts[0] != (0.0, 0.0):
+            pts = [(0.0, 0.0)] + pts
+        segs = []
+        for (d0, f0), (d1, f1) in zip(pts[:-1], pts[1:]):
+            segs.append((d0, f0, (f1 - f0) / (d1 - d0)))
+        ds, fs = pts[-1]
+        segs.append((ds, fs, K_STOP)); self.stop_d, self.stop_f = ds, fs
+        self.segs = segs
+
+
 def spring_D(s, st):
     """a spring's 6 x 6 global stiffness on [du, dtheta] at its midpoint and its offset force for state st"""
     D = np.zeros((6, 6)); off = np.zeros(6)
@@ -351,7 +366,7 @@ class Model:
             B[3:6, 3:6] = -np.eye(3); B[3:6, 9:12] = np.eye(3)
             if iso:                                                # 3-DOF translational, any direction (the pack's crash seat)
                 k0 = float(s.get("k_rigid", K_RIGID_ISO))
-                laws = [Law(k0, s.get("preload_N", 0.0) or 0.0, s.get("k_after"), s.get("stroke_mm"))]
+                laws = [CurveLaw(s["curve"]) if s.get("curve") else Law(k0, s.get("preload_N", 0.0) or 0.0, s.get("k_after"), s.get("stroke_mm"))]
                 kr = float(s.get("k_rot", K_ROT_RIGID))
             else:
                 ka = float(s.get("k_axial", 0.0)); kl_ = float(s.get("k_lateral", ka)); kr = float(s.get("k_rot", 0.0))
