@@ -404,7 +404,8 @@ class Model:
                 sk = m["sock"][e]
                 if sk:
                     L = float(sk["depth_mm"]); d = m["dout"]
-                    cp[k, e] = math.pi * d * L * tau; cs[k, e] = sb * d * L; cm[k, e] = sb * d * L * L / 6.0
+                    b = float(sk.get("bearing_MPa") or sb)          # the socket's own print material (materials.py), else the frame's
+                    cp[k, e] = math.pi * d * L * tau; cs[k, e] = b * d * L; cm[k, e] = b * d * L * L / 6.0
         self.v_cap_pull, self.v_cap_side, self.v_cap_mom = cp, cs, cm
         rows, P = [], []
         nd = 6 * self.n
