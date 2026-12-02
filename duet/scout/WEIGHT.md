@@ -14,21 +14,21 @@ Every row is built by `duet/scout/design.py` with `DUET_LADDER=<n>` (the first n
 | 2 Cage v2: one roof hub, pods in the floor, 68 rods | 723.7 | -75.1 | 6.19 | 4.19 | 1.50 / 3.49 / 1.52 | 82.0 | 1.08 | 225.8 | yes |
 | 3 Lighter pods and parts | 711.1 | -12.6 | 6.38 | 3.83 | 1.50 / 3.50 / 1.52 | 82.6 | 1.07 | 226.3 | yes |
 | 4 Cage tune: taller hub with its own dome, side diagonals | 715.0 | +3.9 | 6.34 | 3.72 | 3.19 / 3.65 / 2.84 | 189.3 | 0.96 | 225.8 | yes |
-| 5 Carbon tube 3.175 x 1.83 everywhere, boss wall 3.0 | 748.3 | +33.3 | 5.91 | 4.09 | 3.10 / 3.55 / 2.65 | 186.2 | 0.86 | 246.8 | yes (the pick, with the 3.0 boss wall) |
-| Same tube on 2.0 boss walls (reference) | 699.1 | -15.9 vs 4 | 6.52 | 3.94 | 2.95 / 3.67 / 2.73 | 189.0 | 0.80 | 210.4 | no, breaks the 3.0 boss wall rule |
-| 6 Fast swap: snap-latch cartridge, panel XT60 (final) | **767.3** | +19.0 | **5.69** | **4.22** | **2.89 / 3.31 / 2.43** | 186.4 | 0.90 | **246.8** | yes |
+| 5 Carbon tube 3.175 x 1.83 everywhere, 2.0 socket walls | 699.1 | -15.9 | 6.52 | 3.94 | 2.95 / 3.67 / 2.73 | 189.0 | 0.80 | 210.4 | yes (the pick; 2.0 round every bore, DEFAULT) |
+| Same tube on 3.0 socket walls (reference) | 748.3 | +49.2 vs 5 | 5.91 | 4.09 | 3.10 / 3.55 / 2.65 | 186.2 | 0.86 | 246.8 | no, 49 g for a boss rule meant for counterbores and access cuts |
+| 6 Fast swap: snap-latch cartridge, panel XT60 (final) | **717.9** | +18.8 | **6.27** | **4.07** | **2.79 / 3.38 / 2.50** | 189.3 | 0.83 | **210.3** | yes |
 
-Final against the baseline: 59 g lighter, hover 4.92 to 5.69 min (+16 %), downwash 6.88 to 4.22 %, T4 worst 3.01 to 2.89 m/s, mean 3.32 to 3.31, worst corner 2.55 to 2.43. The first elastic mode goes from 156 to 186 Hz. The camera mount is at 161 Hz.
+Final against the baseline: 108.6 g lighter, hover 4.92 to 6.27 min (+27 %), downwash 6.88 to 4.07 %, T4 worst 3.01 to 2.79 m/s, mean 3.32 to 3.38, worst corner 2.55 to 2.50. The first elastic mode goes from 156 to 189 Hz. The camera mount is at 161 Hz.
 
-**The 3.0 boss wall costs 49 g.** Asked for with the tube pick, it puts 3.0 of PCTG round every socket bore. It costs 49 g on the tube cage (699.1 to 748.3) and 0.6 min of hover. If it is waived for cage sockets (one line: `SOCKET_WALL=2.0`), the same final build is **717.9 g, 6.27 min, 4.07 % wash, T4 2.79 / 3.38 / 2.50** (measured, `DUET_LADDER=6` with `SOCKET_WALL` 2.0). The tube's thin wall carries no hoop fibres, which may be the reason for the 3.0 wall. A bonded split coupon (tube in a 2.0 and a 3.0 PCTG socket, pulled and bent) is the first test before Spark buys tube. It settles both questions.
+**Socket walls are 2.0 (DEFAULT).** The print rule is nothing under 2.0; the 3.0 boss wall rule is for counterbores and access cuts, not tube sockets. A 3.0 wall round every bore would cost 49 g (699.1 to 748.3 on the tube cage) and 0.6 min of hover; it stays in `design.py` as a comment. Nothing is thicker than 2.0 unless the solid check or the frame model asked for it (list below). The tube's thin wall carries no hoop fibres, so a bonded split coupon (tube in a 2.0 and a 3.0 PCTG socket, pulled and bent) is the first test before Spark buys tube.
 
 ## Cage mass (nodes + cage rods + domes; the seats are printed into the nodes)
 
 | | Nodes and seats | Cage rods | Domes | Cage total |
 |---|---|---|---|---|
 | Baseline | 159.0 | 82.5 (80 rods 3.0) | 53.1 (20) | **294.7** |
-| Final | 140.1 | 55.9 (68 tubes 3.175 x 1.83) | 50.8 (21, one on the roof hub) | **246.8** |
-| Final, 2.0 boss walls | 98.5 | 55.9 | 55.9 | 210.3 |
+| Final | 98.5 | 55.9 (68 tubes 3.175 x 1.83) | 55.9 (21, one on the roof hub) | **210.3** |
+| Final on 3.0 socket walls (reference) | 140.1 | 55.9 | 50.8 | 246.8 |
 
 ## Crash cost of each kept step (T4 worst / mean / corner, m/s)
 
@@ -36,28 +36,28 @@ Final against the baseline: 59 g lighter, hover 4.92 to 5.69 min (+16 %), downwa
 - **Cage v2:** -1.56 / +0.12 / -1.07. A top hit lands on the bare roof hub and buckles its two 3 mm ties to the core.
 - **Lighter parts:** 0.00 / +0.01 / 0.00.
 - **Cage tune:** +1.69 / +0.15 / +1.32. A 17.5 mm dome on the roof hub (+3 g) takes the top hit.
-- **Carbon tube with 3.0 walls:** -0.09 / -0.10 / -0.19. The heavier nodes cost more than the stiffer tube gives back.
-- **Fast swap:** -0.20 / -0.24 / -0.22.
-  - About -0.14 of it is the floating seat given up: the same build with the float made rigid read 3.05 against 3.19.
+- **Carbon tube (2.0 walls):** -0.24 / +0.02 / -0.11. The lighter tube buckles a little sooner on the floor rods. On 3.0 walls it read -0.09 / -0.10 / -0.19.
+- **Fast swap:** -0.16 / -0.29 / -0.23.
+  - About -0.14 of the worst is the floating seat given up: the same build with the float made rigid read 3.05 against 3.19.
   - The rest is the 19 g, at the rear.
 
 T4 survivable speed by direction (final; baseline in brackets):
 
 | Direction | m/s |
 |---|---|
-| +x nose | 3.21 (3.07) |
-| -x tail | 3.10 (3.14) |
-| +y | 2.95 (3.01) |
-| -y | 2.95 (3.01) |
-| +z top | 3.21 (3.09) |
-| -z keel | 3.00 (3.20) |
-| Down diagonal +x+y | 3.23 (3.83) |
-| Down diagonal +x-y | 3.23 (3.79) |
-| Down diagonal -x+y | 3.86 (3.98) |
-| Down diagonal -x-y | 2.89 (3.98) |
-| Up diagonals | 3.60 to 3.78 (the baseline does not list them) |
+| +x nose | 2.79 (3.07) |
+| -x tail | 3.23 (3.14) |
+| +y | 3.03 (3.01) |
+| -y | 3.03 (3.01) |
+| +z top | 3.30 (3.09) |
+| -z keel | 3.18 (3.20) |
+| Down diagonal +x+y | 3.39 (3.83) |
+| Down diagonal +x-y | 3.39 (3.79) |
+| Down diagonal -x+y | 3.32 (3.98) |
+| Down diagonal -x-y | 3.38 (3.98) |
+| Up diagonals | 3.73 to 3.92 (the baseline does not list them) |
 
-The worst corner is 2.43 (2.55), on B0 alone. The -x-y down diagonal reads below its mirror because the contact solver picks a different set of nodes (UB5-UK2-UK3 against UB1-UK0-UK1). The frame is mirror symmetric.
+The worst is the nose, on B7-K3 (a buckled floor rod). The worst corner is 2.50 (2.55), on B0 alone, with B7-B0 buckling. The -x down diagonals differ by 0.05 because the contact solver picks different node sets (UK1-UK0-UB1 against UK3-UK2-UB5). The frame is mirror symmetric.
 
 ## What changed, step by step
 
@@ -82,13 +82,13 @@ The worst corner is 2.43 (2.55), on B0 alone. The -x-y down diagonal reads below
 5. **Carbon tube.** Every carbon member except the head's 6 x 4 boom is the DragonPlate pultruded 3.175 x 1.83:
    - 8.2 g/m (against the rod's 11.4).
    - A 5.29, I 4.44, E 125 GPa, 800 MPa compressive (typical).
-   - Bore 3.38 (OD + 0.2), boss wall 3.0.
+   - Bore 3.38 (OD + 0.2), socket wall 2.0 (`SOCKET_WALL`, DEFAULT; 3.0 is the commented option, +49 g).
    - Socket depth 3 d (9.5) for the cage and 3.33 d (10.6) for the ties and head rods.
 
-   No member fails with the tube (T3 worst 0.86, T4 plateaus only), so the runner-up (3.96 x 2.64) is not used. One line swaps either: `P["CARBON"]` per class, cage and struct, in `design.py`; `carbon_sections` builds the section.
+   No member fails with the tube (T3 worst 0.80, T4 plateaus only), so the runner-up (3.96 x 2.64) is not used. One line swaps either: `P["CARBON"]` per class, cage and struct, in `design.py`; `carbon_sections` builds the section.
 
    Two side fixes:
-   - The rear tie boss is 1 mm up (`TIE_Z_REAR` 8) so its 3.0 wall clears the Radxa.
+   - The rear tie boss is 1 mm up (`TIE_Z_REAR` 8) so its wall clears the Radxa.
    - The pods carry 1 mm of hub over the collars, so no sliver void forms between the 3.38 bores (solid check).
 6. **Fast swap.** See below.
 
@@ -104,10 +104,10 @@ Still open:
 | Top ring | T0-T1, T2-T3, T4-T5, T6-T7: 54 each; T1-T2, T3-T4, T5-T6: 187 each; T7-T0: 190 | 8 |
 | Sides | T-B diagonals: 57 x 8, 100 x 4, 111 x 2 | 14 |
 | Bottom ring | B-B: 113 x 6, 114 x 2 | 8 |
-| Floor fans (pods) | P0-B7 / P3-B7 97, P0-B0 / P3-B6 67, P0-B1 / P3-B5 93, P0-K0 / P3-K3 80, P1-B1 / P2-B5 93, P1-B2 / P2-B4 67, P1-B3 / P2-B3 91, P1-K1 / P2-K2 64, P1-K0 / P2-K3 97 | 18 |
+| Floor fans (pods) | P0-B7 / P3-B7 97, P0-B0 / P3-B6 67, P0-B1 / P3-B5 93, P0-K0 / P3-K3 80, P1-B1 / P2-B5 93, P1-B2 / P2-B4 67, P1-B3 / P2-B3 91, P1-K1 / P2-K2 64, P1-K0 / P2-K3 98 | 18 |
 | Floor between the discs | B1-K0 / B5-K3 118, B7-K0 / B7-K3 119, B3-K1 / B3-K2 64 | 6 |
 | Keel ring | K0-K1 / K2-K3 91, K1-K2 33, K3-K0 42 | 4 |
-| Ties | R0-CR0 75, R0-CR2 70, K0-CB1 / K3-CB2 76, K1-CB1 / K2-CB2 59, K0-CB0 / K3-CB3 28, K0-CM / K3-CM 31 | 10 |
+| Ties | R0-CR0 75, R0-CR2 70, K0-CB1 / K3-CB2 77, K1-CB1 / K2-CB2 59, K0-CB0 / K3-CB3 27, K0-CM / K3-CM 31 | 10 |
 | Head | CB0-HL / CB3-HR 66; boom CH-HB 69 (6 x 4 tube, unchanged) | 3 |
 
 The baseline had 105 pieces:
@@ -117,7 +117,7 @@ The baseline had 105 pieces:
 - 2 rear keel ties in 6 x 4 tube (107)
 - 2 head rods (133) and the boom (69)
 
-The final has 81 pieces, 7557 mm. Four ties (K0-CB0, K3-CB3 28, K0-CM, K3-CM 31) and K1-K2 (33) are at or under the 33 mm break-even length. They were short in the baseline too. They are open for printing into their nodes.
+The final has 81 pieces, 7557 mm. Four ties (K0-CB0, K3-CB3 27, K0-CM, K3-CM 31) and K1-K2 (33) are at or under the 33 mm break-even length. They were short in the baseline too. They are open for printing into their nodes.
 
 ## Fast swap (step 6)
 
@@ -143,9 +143,9 @@ The XT60E1-M sits rigid. The pack plug's face is 1.5 under the flange at seat, w
 
 Time: about 5 to 10 s (E), against roughly 30 to 60 s (E) for two slings and a strap.
 
-**Grams against the band design: +19.0 g** (748.3 to 767.3):
+**Grams against the band design: +18.8 g** (699.1 to 717.9):
 - Cartridge +6.6
-- Printed core +11.4: holder, keepers, fins
+- Printed core about +11.2: holder, keepers, fins
 - XT60E1-M with cups +8 (E)
 - Two TPU slings -7.0
 
@@ -167,7 +167,7 @@ The arm strain to release is 0.9 %. The mate push of 18 to 44 N goes into the ho
 - Keel nodes 7 (front) and 3 (rear) further out, so the arms' paths clear the keel.
 - Fits 0 over tolerance.
 - Solid check 0 fails.
-- Prop keep-out: body 12.05, cage 12.22.
+- Prop keep-out: body 12.05, cage 12.23.
 
 ## Final checks (`duet/results/scout_duet.mesh.json`, `scout_duet.json`)
 
@@ -175,9 +175,9 @@ The arm strain to release is 0.9 %. The mate push of 18 to 44 N goes into the ho
 
 **Gates (`system_check` t6) pass:**
 - Shell closed: 68 rods, mirror symmetric.
-- Cage first: 25.8 mm.
+- Cage first: 23.9 mm.
 - Probes: 11.3 mm.
-- CG: 0.14 mm off the thrust axis, pack in.
+- CG: 0.15 mm off the thrust axis, pack in.
 - Camera field cone open.
 
 **Fits:** 0 over tolerance (0.1 mm³ strap and pack).
@@ -185,8 +185,16 @@ The arm strain to release is 0.9 %. The mate push of 18 to 44 N goes into the ho
 **Swap path:** clear (swapcheck on the cartridge outline).
 
 **Frame model:**
-- T3 worst 0.90: R0-T7, Euler, in the Duet-only corner case.
-- T5 first mode 186 Hz; camera 161 Hz; FC 3600 Hz.
+- T3 worst 0.835: R0-T7, Euler, in the Duet-only corner case.
+- T5 first mode 189 Hz; camera 161 Hz; FC 3600 Hz.
+
+**Thicker than 2.0, and why** (everything else is 2.0):
+- Snap arms 3.4 x 10 with a 3.5 tall root block: the solid check's neck test.
+- Cartridge top plate 2.5: the neck test.
+- Rear holder plate 3.0, webs and keeper posts 3.5: the neck test (posts) and the pack's crash load (plate, webs).
+- Keeper bars 5.5 x 7: the keel-first crash load (40 MPa at the worst survivable hit).
+- Pod hub +1.0 over the collars: the solid check (sliver void between bores).
+- Domes stay on (Spark).
 
 **Unverified (E):**
 - The XT60 and XT60E1-M envelopes and the 6.0 engagement.

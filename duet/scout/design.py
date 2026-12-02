@@ -130,8 +130,8 @@ if V2 and "cage_tune" in STEPS:                    # the v2 cage tuned on the fr
 if V2 and "carbon_tube" in STEPS:                  # the research pick (duet/research/carbon_tubes.json, picks.scout): DragonPlate
     TUBE = dict(od=3.175, id=1.83, E=125e3, strength_MPa=800.0, g_per_m=8.2)   # pultruded 3.175 x 1.83, 8.2 g/m (computed),
     P.update(CARBON=dict(cage=TUBE, struct=TUBE),  # E 125 GPa, 800 MPa compressive (typical); A 5.29, I 4.44 (3.0 rod: 11.4 g/m)
-             SOCKET_WALL=3.0,                      # boss wall >= 3 round every bore (2 Dec); 2.0 would save 49 g (WEIGHT.md)
-             TIE_Z_REAR=8.0,                       # the rear tie boss 1 mm up: its 3.0 wall clears the Radxa
+             SOCKET_WALL=2.0,                      # DEFAULT: 2.0 round every bore (the print rule); 3.0 here costs 49 g (WEIGHT.md)
+             TIE_Z_REAR=8.0,                       # the rear tie boss 1 mm up: its wall clears the Radxa at either boss wall
              POD_HUB_EXTRA=1.0)                    # pods: 1 mm of hub over the collars (no sliver void between the 3.38 bores)
 FAST_SWAP = "fast_swap" in STEPS
 if FAST_SWAP:                                      # Spark 2 Dec: "a way for a new battery to swap in fast", the XT60 kept
