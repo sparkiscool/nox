@@ -801,7 +801,30 @@ def removed_block(it):
             f'<th scope="col">Removed</th><th scope="col">Grams</th><th scope="col">Why it can go</th></tr></thead><tbody>{rows}</tbody></table></div>')
 
 
-def weight_block(wt):
+def research_block(rs, srcmap):
+    """what the cage research found: a few rules, each with its sources, and proven cages' weight share against ours"""
+    if not rs:
+        return ""
+    li = []
+    for r in rs.get("rules") or []:
+        links = []
+        for sid in r.get("sources") or []:
+            s = srcmap.get(sid)
+            if not s:
+                continue
+            u = safe_url(s.get("url"))
+            lab = f'[{T(s["n"])}]'
+            links.append(f'<a class="src" href="{E(u)}" rel="noopener" title="{E(s.get("title") or sid)}">{lab}</a>' if u else f'<span class="src">{lab}</span>')
+        li.append(f'<li>{T(r["text"])} {" ".join(links)}</li>')
+    rows = "".join(f'<tr><td data-l="Drone"><b>{T(x["drone"])}</b></td><td data-l="Cage">{T(x["cage"])}</td><td data-l="Take-off">{T(x["takeoff"])}</td>'
+                   f'<td data-l="Share">{T(x["share"])}</td><td data-l="How">{T(x["how"])}</td></tr>' for x in rs.get("table") or [])
+    tab = (f'<div class="scroll"><table class="up stack"><thead><tr><th scope="col">Drone</th><th scope="col">Cage</th><th scope="col">Take-off</th>'
+           f'<th scope="col">Cage share</th><th scope="col">How it protects</th></tr></thead><tbody>{rows}</tbody></table></div>') if rows else ""
+    return (f'<div class="col" style="margin-bottom:18px"><h3>{T(rs.get("title"))}</h3><ul style="margin:0 0 12px;padding-left:20px">{"".join(li)}</ul>'
+            f'{tab}<p class="muted" style="font-size:13px;margin-top:6px">{T(rs.get("note"))}</p></div>')
+
+
+def weight_block(wt, srcmap=None):
     if not wt:
         return '<p class="muted">Not run yet.</p>'
     cards = []
@@ -833,7 +856,7 @@ def weight_block(wt):
                      f'<div class="scroll"><table class="up stack"><thead><tr>{head}</tr></thead><tbody>{"".join(rows)}</tbody></table></div>'
                      f'{plans_block(it)}{removed_block(it)}{lad}<p>{T(it.get("note"))}</p></div>')
     rec = f'<p class="lede" style="margin-top:22px"><b>Recommendation</b> {T(wt.get("recommendation"))}</p>' if wt.get("recommendation") else ""
-    return f'<p class="lede">{T(wt.get("lede"))}</p><div class="cols">{"".join(cards)}</div>{rec}'
+    return f'<p class="lede">{T(wt.get("lede"))}</p>{research_block(wt.get("research"), srcmap or {})}<div class="cols">{"".join(cards)}</div>{rec}'
 
 
 def cams_svg(lay):
@@ -1015,7 +1038,7 @@ def render(metrics, content, mans, cur_mans, cfg, problems):
         f'<article class="inn"><h3>{T(i.get("title"))}</h3><p>{T(i.get("what"))}</p>'
         f'<p class="muted"><b>Why</b> {T(i.get("why"))}</p></article>' for i in dec) or '<p class="muted">None listed yet.</p>'
     hd["SIZE"] = size_block(content.get("size"))
-    hd["WEIGHT"] = weight_block(content.get("weight"))
+    hd["WEIGHT"] = weight_block(content.get("weight"), srcmap)
     hd["SENSORS"] = sensors_block(content.get("sensors"))
     hd["FIXES"] = fixes_block(content.get("fixes"))
     hd["CARBON"] = carbon_block(content.get("carbon"))

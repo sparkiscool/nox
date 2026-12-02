@@ -85,11 +85,51 @@ for drone, name, cur, cur_label in (("scout", "Scout", "scout_v5", "Your Scout v
     rf = f"/home/user/nox/duet/{drone}/removed.json"
     removed = json.load(open(rf)) if os.path.exists(rf) else []
     items.append(dict(name=name, answer=answer, rows=rows, ladder=ladder(drone), note=note, plans=plans, removed=removed))
+# the cage research (duet/research/cage_structure.md, 2 Dec): rules in my words, proven cages' share against ours
+CS = {x["n"]: x for x in json.load(open("/home/user/nox/duet/research/cage_structure.json"))["sources"]}
+USE = (2, 4, 7, 8, 9, 10, 14, 16, 17)
+have = {x.get("id") for x in C.get("sources") or []}
+C.setdefault("sources", []).extend(dict(id=f"cage_s{n}", title=CS[n]["title"], url=CS[n]["url"]) for n in USE if f"cage_s{n}" not in have)
+share = lambda r: f'{100 * r["cage"] / r["mass"]:.0f} %'
+ours = []
+for it in items:
+    for r in it["rows"]:
+        if r["kind"] in ("current", "new"):
+            ours.append(dict(drone=f'Duet {it["name"]} now' if r["kind"] == "new" else r["label"], cage=f'{r["cage"]:.0f} g',
+                             takeoff=f'{r["mass"]:.0f} g', share=share(r),
+                             how="cage and TPU crush domes" if r["kind"] == "new" else "cage only, no domes"))
+research = dict(
+    title="What the cage research says",
+    rules=[
+        dict(text="Proven caged drones keep the cage at 14 to 22 % of take-off weight: thin carbon, few joints, members allowed to flex.",
+             sources=["cage_s8", "cage_s9", "cage_s7"]),
+        dict(text="On a printed cage the nodes weigh more than the tubes, so the cut starts with fewer, lighter nodes and longer members (bigger cells).",
+             sources=[]),
+        dict(text="One tube across a prop disc covers about 3 % of it. Above the props, anything half a prop diameter or more upstream costs "
+                  "almost nothing; below, the jet stays fast at any distance, so members under the props cost the most.",
+             sources=["cage_s14", "cage_s16"]),
+        dict(text="Keep members out of each disc from a third of its radius to the tip. One that must cross runs straight over the motor, "
+                  "where the blade roots do little work.", sources=["cage_s17"]),
+        dict(text="Let a few soft parts take the hit, not a heavier cage: one thin carbon rod that buckles elastically takes about 1.5 J, and "
+                  "the Scout hitting at 2 m/s carries about 1.4 J. No gimbal: the EPFL one cost 56 g, 15 % of take-off.",
+             sources=["cage_s8", "cage_s7"]),
+        dict(text="Elios 3 uses a fixed carbon cage with a soft coating on elastomer mounts, rated for 100 or more hits under 2 m/s. "
+                  "Its cage weight and rod count are not published.", sources=["cage_s2", "cage_s4"]),
+    ],
+    table=[dict(drone="EPFL Euler-spring cage", cage="40 g", takeoff="282 g", share="14 %", how="24 thin rods that buckle and spring back"),
+           dict(drone="EPFL origami cage", cage="150 g", takeoff="1034 g", share="15 %", how="16 segments of 1.5 mm carbon tube"),
+           dict(drone="EPFL Gimball", cage="84 g", takeoff="385 g", share="22 %", how="carbon cage on a 56 g gimbal"),
+           dict(drone="Tensegrity drone", cage="95 g", takeoff="300 g", share="32 %", how="6 carbon rods on strings, survived 7.8 m/s"),
+           dict(drone="Elios 3", cage="not published", takeoff="1900 g", share="not published", how="fixed carbon cage, elastomer mounts")] + ours,
+    note=("Cage share = cage over take-off weight. Ours count nodes, tubes and domes. The research found no measured test of a thin tube above "
+          "versus below a small prop, so the blocked thrust on this page comes from the repo's actuator-disc model (E)."),
+)
 C["weight"] = dict(
     lede=("Weight and hover time now come first, the thrust the frame blocks second, crash survival third. The crush domes stay "
           "and take the crash energy, so the cage is sized for occasional hits only, with no constant load on it. Every cut below "
           "was built and run through the same tests; the survivable impact speed is what to set the speed limit under."),
     items=items,
+    research=research,
     recommendation=C.get("weight", {}).get("recommendation"),
 )
 json.dump(C, open(P, "w"), indent=1)
