@@ -50,7 +50,10 @@ P = dict(
     FLAT=150.5, DIAG=180.0, ZT=43.0, ZB=-18.0,   # cage octagon flats, corner line, top and bottom ring heights (top: 12 + rod over
                                                   # the swept bands)
     ARM_SECTION="rod3", TIE_SECTION="rod3s",   # arm rods (pods) and roof ties: 3 mm rod unless the modes need tube
-    POD_OUT=False,
+    STRUCT_SECTION=None,   # v2: every structure rod (ties, arms, head rods) in this section (None: the old per-member names)
+    CARBON=dict(cage=dict(od=3.0, id=0.0), struct=dict(od=3.0, id=0.0)),   # carbon per class (carbon_sections): one line per swap
+    SOCKET_WALL=2.4,       # printed wall round every carbon socket bore
+    POD_OUT=False, V2_ARMS=(),
     SPOKES=False,       # floor spokes: the rear and side bottom-centre nodes straight in to the core (a hit there goes in as push)      # a fourth arm rod from each pod out to its bottom-ring corner (ties the pod into the cage)
     R_RISE=0.0,         # roof diamond nodes raised above the top ring (a shallow pyramid roof: out-of-plane stiffness)
     R_RISE_REAR=6.0,    # the rear diamond node raised on its own: a longer, steeper rear tie (bends less in a nose hit) whose
@@ -97,6 +100,73 @@ P = dict(
     FLOOR_TUBES=(("K1", "CB1"), ("K2", "CB2")),   # 6 x 4 tube where the frame model needs it: the two rear keel ties (rear-foot hit);
                                                   # the floor nodes F carry the nose-down corner crash the old front floor tubes took
 )
+# weight ladder (Spark 2 Dec: "massive weight reductions", hover time first, as little blocking thrust as possible; then "with the
+# new bumpers can we reduce the cage weight ... no constant stress just some collisions ... we will set a speed limit"): the domes
+# stay and take the crash energy, the cage is sized for occasional collisions. Each step is one switch, on in this order;
+# DUET_LADDER=<n> builds with the first n steps only, DUET_NO_DOMES=1 the domes-off reference (duet/scout/WEIGHT.md, weight_ladder.json)
+LADDER = ("slim_nodes", "cage_v2", "light_parts", "cage_tune", "carbon_tube", "fast_swap")
+STEPS = set(LADDER[:int(os.environ.get("DUET_LADDER", len(LADDER)))])
+if "slim_nodes" in STEPS:                          # the least wall the print rule allows round every socket bore
+    P.update(SOCKET_WALL=2.0)
+V2 = "cage_v2" in STEPS
+if V2:                                             # the cage redrawn for weight and clear air (WEIGHT.md): one roof hub, pods in the floor
+    P.update(ROOF_Q=(), RING_M=(), FLOOR_F=(), MERGE=(), HUB_X=0.0, HUB_RISE=20.0, TIE_X_REAR=-32.0,
+             KEEL=dict(P["KEEL"], y_rear=23.0, gap_rear=16.0),   # rear keel nodes behind the pack and inboard: out of the rear props' streams
+             CB_REAR=dict(dx=0.0, y=17.5, z=2.0), FLOOR_TUBES=(),   # rear ties (3 mm rods) from the core's rear top corners, clear of the pack's sides
+             CAGE_SECTION="c_cage", STRUCT_SECTION="c_struct", ARM_SECTION="c_struct")   # the carbon per class (P CARBON)
+LIGHT = "light_parts" in STEPS
+if LIGHT:                                          # pods: a 4 mm pad inside the bell's own footprint (r 12, no ring in the slipstream),
+    P.update(PAD_T=4.0, PAD_R=12.0)                # slim sockets as the cage nodes
+if V2 and "cage_tune" in STEPS:                    # the v2 cage tuned on the frame model and the downwash (WEIGHT.md):
+    P.update(HUB_RISE=40.0,                        # a taller roof hub: shorter, steeper spokes (corner hit T3 under 1)
+             R_S=7.0,                              # seats sized to the domes (half-angles kept 47 to 60 deg; 5.0 tried, too narrow)
+             B7_Z=-36.0,                           # the nose's bottom node 2 mm lower: its floor rods clear the camera
+             KEEL=dict(P["KEEL"], y_rear=22.0, gap_rear=16.0),   # rear keel nodes inboard, out of the rear streams
+             CB_REAR=dict(dx=0.0, y=22.0, z=0.5),  # rear tie lugs outboard of the pack slings, 12 under the rear discs
+             EXTRA_TIES=(("K0", "CB1"), ("K3", "CB2")),   # a side diagonal each side, front keel to rear lug: the core's
+                                                   # pitch mode 82 to 190 Hz for two 3 mm rods (6 x 4 rear tubes did 145 Hz, +8 g)
+             DOMES=dict(P["DOMES"], R=dict(R=17.5, rho=0.25, walls=1, th_max=60.0)))   # a dome on the roof hub: the top
+                                                   # hit lands on TPU, not on the hub's two ties (T4 worst 2.0 to 3.2 m/s for 3 g)
+if V2 and "carbon_tube" in STEPS:                  # the research pick (duet/research/carbon_tubes.json, picks.scout): DragonPlate
+    TUBE = dict(od=3.175, id=1.83, E=125e3, strength_MPa=800.0, g_per_m=8.2)   # pultruded 3.175 x 1.83, 8.2 g/m (computed),
+    P.update(CARBON=dict(cage=TUBE, struct=TUBE),  # E 125 GPa, 800 MPa compressive (typical); A 5.29, I 4.44 (3.0 rod: 11.4 g/m)
+             SOCKET_WALL=3.0,                      # boss wall >= 3 round every bore (2 Dec); 2.0 would save 49 g (WEIGHT.md)
+             TIE_Z_REAR=8.0,                       # the rear tie boss 1 mm up: its 3.0 wall clears the Radxa
+             POD_HUB_EXTRA=1.0)                    # pods: 1 mm of hub over the collars (no sliver void between the 3.38 bores)
+FAST_SWAP = "fast_swap" in STEPS
+if FAST_SWAP:                                      # Spark 2 Dec: "a way for a new battery to swap in fast", the XT60 kept
+    P.update(SWAP=dict(arm_t=3.4, arm_w=10.0, gap=2.5, barb=2.5, catch=2.0, z_catch=-19.5, barb_h=3.0, keep_h=7.0, tab=3.5,
+                       plug=(8.1, 15.5, 16.0), xt_flange=(12.1, 27.1, 3.0), xt_screws=20.5, engaged=6.0),
+             PRELOAD_G=400.0, STROKE=0.5,          # the latch holds the pack rigidly (a float would work the mated XT60)
+             CORE_X0=-53.5,                        # the core's rear plate stays behind the Radxa as the pack moves forward
+             KEEL=dict(P["KEEL"], gap=16.0, gap_rear=19.0))   # keel nodes 7 and 3 mm out: the arms' drop paths clear the keel
+if os.environ.get("DUET_P"):                       # a variant: JSON of P keys to override (experiments only)
+    P.update(json.loads(os.environ["DUET_P"]))
+if os.environ.get("DUET_NO_DOMES"):
+    P["DOMES"] = None                              # the 20 TPU crush domes and their seats off: 65 g, the hull nodes take the hits
+NODE_KW = dict(neck_r=3.0, gap=2.5)              # cage nodes: sockets' own wall (2.4), hub 0.5 over the collars, 2.5 between bores
+if "slim_nodes" in STEPS:                          # the least hub that holds the sockets: SOCKET_WALL round every bore, no hub over the
+    NODE_KW = dict(neck_r=3.0, gap=2.0, wall_override=P["SOCKET_WALL"], hub_extra=0.0)   # collars, 2.0 between bores (depths kept)
+
+
+def carbon_sections(p):
+    """the carbon member sections per class (P CARBON): cage rods and structure (ties, arms, head rods). Socket bore OD + 0.2,
+    wall SOCKET_WALL round it, depth 3 d (cage) and 3.33 d (structure, the 3 mm rods' 9 and 10 mm). Swapping a rod or tube is one
+    line in P CARBON: od, id, E (MPa), strength_MPa, and g_per_m when the supplier gives it (else from the area at 1.6 g/cm3)."""
+    for cls, depth_d in (("cage", 3.0), ("struct", 10.0 / 3.0)):
+        c = p["CARBON"][cls]
+        od, di = float(c["od"]), float(c.get("id", 0.0))
+        sec = dict(d_out=od, d_in=di, bore=round(od + 0.2, 2), wall=p["SOCKET_WALL"], depth=round(depth_d * od, 1),
+                   E=float(c.get("E", 120e3)), strength_MPa=float(c.get("strength_MPa", 1000.0 if di == 0 else 600.0)),
+                   material="carbon tube" if di > 0 else "carbon rod")
+        ro, ri = od / 2, di / 2
+        sec["A"] = float(np.pi * (ro ** 2 - ri ** 2)); sec["I"] = float(np.pi / 4 * (ro ** 4 - ri ** 4)); sec["J"] = 2 * sec["I"]
+        sec["G"] = sec["E"] / 2.6
+        sec["g_per_mm"] = float(c["g_per_m"]) / 1000.0 if c.get("g_per_m") else sec["A"] * 1.6e-3
+        SECTIONS[f"c_{cls}"] = sec
+
+
+carbon_sections(P)
 QUADS = ((1, 1), (-1, 1), (-1, -1), (1, -1))     # pod k sits at (sx A, sy A): 0 front left, 1 rear left, 2 rear right, 3 front right
 
 
@@ -112,6 +182,8 @@ KEEL_TILT = 22.0                                  # deg: the keel domes lean out
 def cap_dir(n, q):
     """outward axis of a hull node's crush cap: the top ring up and out, the bottom ring down and out, the keel straight down"""
     r = np.hypot(q[0], q[1])
+    if n == "R0":
+        return np.array([0.0, 0.0, 1.0])
     if n[0] == "T":
         u = np.array([q[0] / r, q[1] / r, 0.7])
     elif n[0] == "B":
@@ -123,12 +195,14 @@ def cap_dir(n, q):
 
 
 def capped(n):
-    return n[0] in "TBK" and n[1:].isdigit()
+    if n == "R0":                                 # the v2 roof hub: the highest point, so it carries a dome of its own (P DOMES "R")
+        return bool(P.get("DOMES")) and "R" in P["DOMES"]
+    return bool(P.get("DOMES")) and n[0] in "TBK" and n[1:].isdigit()
 
 
 def core_x0(p):
     """the core's rear face: far enough aft to carry the floating seat under the pack's centre"""
-    return min(-30.0, p["PACK"]["x"] - 14.0)
+    return min(-30.0, p["PACK"]["x"] - 14.0, p.get("CORE_X0", 0.0))
 
 
 OUT = os.environ.get("DUET_SCOUT_OUT", HERE)     # a variant build writes elsewhere
@@ -152,7 +226,9 @@ def build(p=P, outdir=None):
         D.node(f"B{k}", [x, y, p["B7_Z"] if k == 7 else p["ZB"]], "cage")
     rd = p["RD"]
     xr2 = -p["RD_REAR"]                          # the rear tie: CR2 to R2 >= 33 mm of carbon, through the free cross
-    for k, (x, y) in enumerate([(rd, 0), (0, rd), (xr2, 0), (0, -rd)]):
+    if V2:                                       # one roof hub on the thrust axis, raised (a shallow pyramid roof)
+        D.node("R0", [p["HUB_X"], 0.0, p["ZT"] + p["HUB_RISE"]], "cage")
+    for k, (x, y) in enumerate([] if V2 else [(rd, 0), (0, rd), (xr2, 0), (0, -rd)]):
         D.node(f"R{k}", [x, y, p["ZT"] + p["R_RISE"] + (p.get("R_RISE_REAR", 0.0) if k == 2 else 0.0)], "cage")
     for k, (x, y) in enumerate(p.get("ROOF_Q") or []):   # roof split nodes (left half or on the centre line; mirrored)
         D.node(f"Q{2 * k}", [x, y, p["ZT"]], "cage")
@@ -161,9 +237,9 @@ def build(p=P, outdir=None):
     for k in p.get("RING_M") or ():                     # a node mid-way along a long ring edge (splits the roof's and the side's cells)
         q = (oc[k] + oc[(k + 1) % 8]) / 2
         D.node(f"M{k}", [q[0], q[1], p["ZT"]], "cage")
-    kf, kr = PK["x"] + PK["L"] / 2 + K["gap"], PK["x"] - PK["L"] / 2 - K["gap"]
+    kf, kr = PK["x"] + PK["L"] / 2 + K["gap"], PK["x"] - PK["L"] / 2 - K.get("gap_rear", K["gap"])
     for k, (sx, sy) in enumerate(QUADS):
-        D.node(f"K{k}", [kf if sx > 0 else kr, sy * K["y"], K["z"]], "cage")
+        D.node(f"K{k}", [kf if sx > 0 else kr, sy * (K["y"] if sx > 0 else K.get("y_rear", K["y"])), K["z"]], "cage")
     for k, f in enumerate(p.get("FLOOR_F") or []):
         D.node(f"F{2 * k}", f, "cage")
         if abs(f[1]) > 1e-6:
@@ -174,14 +250,18 @@ def build(p=P, outdir=None):
     zu = z0 + 8.0
     for k, (sx, sy) in enumerate(QUADS):
         xf = x1 if sx > 0 else x0
-        D.node(f"CA{k}", [xf, sy * 6.0, zu], "core", body="core")                          # arm socket, end face
-        D.node(f"CS{k}", [(x1 - 20.0) if sx > 0 else (x0 + 20.0), sy * cy, p["CS_Z"]], "core", body="core")   # arm socket, side face
+        if not V2 or "CA" in p["V2_ARMS"]:        # v2: the pods hang in the floor (V2_ARMS: rods back to the core)
+            D.node(f"CA{k}", [xf, sy * 6.0, zu], "core", body="core")                          # arm socket, end face
+        if not V2 or "CS" in p["V2_ARMS"]:
+            D.node(f"CS{k}", [(x1 - 20.0) if sx > 0 else (x0 + 20.0), sy * cy, p["CS_Z"]], "core", body="core")   # arm socket, side face
         if sx > 0:
             D.node(f"CB{k}", [xf, sy * cy, z0 - 2.0], "core", body="core")                  # keel tie, under the bottom corner
         else:
             D.node(f"CB{k}", [xf + p["CB_REAR"]["dx"], sy * p["CB_REAR"]["y"], p["CB_REAR"]["z"]], "core", body="core")   # on a lug
     for k, (x, y, z) in enumerate([(x1 - 2.0, 0.0, p["TIE_Z_AX"]), (0.0, cy + 6.0, p["TIE_Z"]), (p["TIE_X_REAR"], 0.0, p["TIE_Z_REAR"]),
                                    (0.0, -cy - 6.0, p["TIE_Z"])]):
+        if V2 and k in (1, 3):
+            continue
         D.node(f"CR{k}", [x, y, z], "core", body="core")      # roof tie bosses on the core's top (the side ones on lugs past the FC)
     D.node("CM", [x1, 0.0, z0 - 2.0], "core", body="core")
     if p["SPOKES"]:
@@ -190,7 +270,7 @@ def build(p=P, outdir=None):
             D.node(f"CW{k}", [6.0, sy * cy, z0 - 2.0], "core", body="core")  # under the side edge, ahead of the pack   # front V brace: both front keel nodes to the core's bottom centre
     zpod = p["PROP_Z"] - p["MOTOR_H"] - p["PAD_T"] - 4.0
     for k, (sx, sy) in enumerate(QUADS):
-        D.node(f"P{k}", [sx * A, sy * A, zpod], "pod")
+        D.node(f"P{k}", [sx * A, sy * A, zpod], "cage" if V2 else "pod")   # v2: each pod is a floor node of the cage
     # camera head: a 6 x 4 tube from the core's nose plus two 3 mm rods from the core's bottom corners, a braced truss (no
     # cantilever): the tube's top chord and the rods' bottom chords turn the head's pitch and yaw into axial loads
     H = p["HEAD"]
@@ -224,7 +304,11 @@ def build(p=P, outdir=None):
             D.member(a_, b_, p["CAGE_SECTION"], role)
             D.member(mirror[a_], mirror[b_], p["CAGE_SECTION"], role)
     roof = [n for n in D.nodes if n[0] in "TRQM" and n[1:].isdigit()]
-    add_sym(half_mirror(roof))
+    if V2:                                      # v2 roof: eight spokes from the raised hub to the top ring
+        for k in range(8):
+            D.member("R0", f"T{k}", p["CAGE_SECTION"], "cage")
+    else:
+        add_sym(half_mirror(roof))
     for k in range(8):
         if f"M{k}" in D.nodes:                          # the long edge in two, and the split node down to its bottom-ring node
             D.member(f"T{k}", f"M{k}", p["CAGE_SECTION"], "cage")
@@ -241,24 +325,41 @@ def build(p=P, outdir=None):
     kx = sorted({float(D.nodes[f"K{k}"]["p"][0]) for k in range(4)})
     ky = abs(float(D.nodes["K0"]["p"][1]))
     outside_keel = lambda q: not (kx[0] < q[0] < kx[1] and -ky < q[1] < ky)
-    add_sym(half_mirror([n for n in D.nodes if n[0] in "BKF" and n[1:].isdigit()], keep=outside_keel))
+    if V2:
+        # v2 floor: each pod (on its motor's axis, in the bell's shadow) is the hub of a fan out to the bottom ring and in to the
+        # keel, so every floor rod under a disc leaves it radially from the bell (the shortest path through the slipstream) and the
+        # fan's rods are the motor's arms too; the rest of the floor runs between the discs (B1-K0, B7-K0, B3-K1 and mirrors)
+        for a_, b_ in (("P0", "B7"), ("P0", "B0"), ("P0", "B1"), ("P0", "K0"),
+                       ("P1", "B1"), ("P1", "B2"), ("P1", "B3"), ("P1", "K1"), ("P1", "K0"),
+                       ("B1", "K0"), ("B7", "K0"), ("B3", "K1")):
+            D.member(a_, b_, p["CAGE_SECTION"], "cage")
+            D.member(mirror[a_], mirror[b_], p["CAGE_SECTION"], "cage")
+    else:
+        add_sym(half_mirror([n for n in D.nodes if n[0] in "BKF" and n[1:].isdigit()], keep=outside_keel))
     for k in range(4):
         D.member(f"K{k}", f"K{(k + 1) % 4}", p["CAGE_SECTION"], "cage")
     # ties: each roof diamond node straight down to the core in its own axis plane (the free cross: clear of every prop),
     # each keel node up to the core's bottom corner
     for k in range(4):
-        D.member(f"R{k}", f"CR{k}", p["TIE_SECTION"], "tie")
-        D.member(f"K{k}", f"CB{k}", "rod3s", "tie")              # the rear two become tubes (FLOOR_TUBES)
+        if not V2:
+            D.member(f"R{k}", f"CR{k}", p["TIE_SECTION"], "tie")
+        D.member(f"K{k}", f"CB{k}", p["STRUCT_SECTION"] or "rod3s", "tie")
+    st = p["STRUCT_SECTION"] or "rod3"
+    if V2:                                      # the hub down to the deck's front and rear tie bosses (a V in the centre plane)
+        D.member("R0", "CR0", st, "tie")
+        D.member("R0", "CR2", st, "tie")
+        for a_, b_ in p.get("EXTRA_TIES", ()):
+            D.member(a_, b_, st, "tie")
     # front V brace (the keel's side racking into axial load; ahead of the pack, so the swap opening stays clear)
     if p["SPOKES"]:
         D.member("B3", "CQ", "rod3", "tie")
         D.member("B1", "CW1", "rod3", "tie")
         D.member("B5", "CW3", "rod3", "tie")
-    D.member("K0", "CM", "rod3", "tie")
-    D.member("K3", "CM", "rod3", "tie")
+    D.member("K0", "CM", st, "tie")
+    D.member("K3", "CM", st, "tie")
     D.member("CH", "HB", "tube64", "boom")
-    D.member("CB0", "HL", "rod3", "head")
-    D.member("CB3", "HR", "rod3", "head")
+    D.member("CB0", "HL", st, "head")
+    D.member("CB3", "HR", st, "head")
     for n in ("HB", "HL", "HR"):
         D.set_stop(n, 0.0)
     for m in D.members:                         # capacity where the nose-down corner crash puts it
@@ -277,6 +378,9 @@ def build(p=P, outdir=None):
         D.node(f"U{n}", q + cap_dir(n, q) * 0.2, "bumper")
     # truss arms: each pod on three rods
     for k in range(4):
+        for c_ in [c_ for c_ in p["V2_ARMS"] if V2]:
+            D.member(f"P{k}", f"{c_}{k}", p["ARM_SECTION"], "arm")
+    for k in ([] if V2 else range(4)):
         D.member(f"P{k}", f"CA{k}", p["ARM_SECTION"], "arm")
         D.member(f"P{k}", f"CS{k}", p["ARM_SECTION"], "arm")
         D.member(f"P{k}", f"K{k}", p["ARM_SECTION"], "arm")
@@ -295,7 +399,7 @@ def build(p=P, outdir=None):
             continue
         pa, pb = D.nodes[m["a"]]["p"], D.nodes[m["b"]]["p"]
         sec = SECTIONS[m["section"]]
-        rr = np.hypot(sec["w"], sec["h"]) / 2 if sec.get("printed") else 1.5
+        rr = np.hypot(sec["w"], sec["h"]) / 2 if sec.get("printed") else sec["d_out"] / 2
         d = min(G.seg_to_disc(pa, pb, c, R, HT) for c in props) - rr
         clear.append((d, m["name"]))
     clear.sort()
@@ -303,6 +407,95 @@ def build(p=P, outdir=None):
     lens = sorted((float(np.linalg.norm(D.nodes[m["a"]]["p"] - D.nodes[m["b"]]["p"])), m["name"]) for m in D.members)
     D.extra["shortest_members"] = [(round(L, 1), n) for L, n in lens[:4]]
     return D, props, p
+
+
+def swap_plug_x(p):
+    """the pack's XT60 stands on the cartridge's top plate over the pack's rear end, 2 mm in from the end wall"""
+    PK = p["PACK"]
+    return PK["x"] - PK["L"] / 2 + 2.0 + p["SWAP"]["plug"][0] / 2
+
+
+def swap_geom(p):
+    PK, S = p["PACK"], p["SWAP"]
+    xs, L, W, zt = PK["x"], PK["L"], PK["W"], PK["ztop"]
+    zb = zt - PK["H"]
+    walls = {sx: xs + sx * (L / 2 + 2.0) for sx in (1, -1)}          # each end wall's outer face
+    return xs, L, W, zt, zb, walls, S
+
+
+def swap_cartridge(p):
+    """the cartridge's half of the fast swap: the plug pocket and two PCTG snap arms (one on each end wall).
+    Each arm is a 2.4 x 10 cantilever 3.0 off its end wall, rooted at the soles; a barb at its tip (flat catch face down, a ramp
+    on top) snaps over the drone's keeper as the cartridge goes up; a thumb tab low on the arm releases it (push toward the pack)."""
+    xs, L, W, zt, zb, walls, S = swap_geom(p)
+    t, w, g, b = S["arm_t"], S["arm_w"] / 2, S["gap"], S["barb"]
+    zc, bh = S["z_catch"], S["barb_h"]
+    out = []
+    for sx, xw in walls.items():
+        xa, xb = xw + sx * g, xw + sx * (g + t)                         # the arm's inner and outer faces
+        lo, hi = min(xa, xb), max(xa, xb)
+        out.append(G.box([lo, -w, zb - 2.0], [hi, w, zc + bh]))                                       # the arm
+        out.append(G.box([min(xw - sx * 2.0, xb), -w, zb - 2.0], [max(xw - sx * 2.0, xb), w, zb + 1.5]))   # its root on the sole
+        xt = xb + sx * b
+        out.append(G.hull([G.box([min(xb, xt), -w, zc], [max(xb, xt), w, zc + 1.0]),                  # the barb: catch face at zc,
+                           G.box([min(xb, xb - sx * 0.6), -w, zc + bh - 0.6], [max(xb, xb - sx * 0.6), w, zc + bh])]))   # ramp
+        xtab = xb + sx * S["tab"]
+        out.append(G.box([min(xb - sx * 0.5, xtab), -w, -33.0], [max(xb - sx * 0.5, xtab), w, -30.6]))   # the thumb tab: a 2.4 fin, 3.5 proud
+    xp, (px, py, pz) = swap_plug_x(p), S["plug"]
+    xe = xs - L / 2
+    out.append(G.box([xe - 2.0, -py / 2 - 2.0, zt + 2.0], [xp + px / 2 + 2.0, py / 2 + 2.0, zt + 2.0 + 10.0]))   # the plug's pocket
+    return out
+
+
+def swap_cartridge_cuts(p):
+    xs, L, W, zt, zb, walls, S = swap_geom(p)
+    xp, (px, py, pz) = swap_plug_x(p), S["plug"]
+    return [G.box([xp - px / 2 - 0.1, -py / 2 - 0.1, zt + 2.0], [xp + px / 2 + 0.1, py / 2 + 0.1, zt + 30.0]),   # the plug, 0.1 a side
+            G.box([xp - px / 2 + 1.0, -py / 2 + 2.0, zt - 1.0], [xp + px / 2 - 1.0, py / 2 - 2.0, zt + 2.1])]     # its leads down to the pack
+
+
+def swap_drone_side(p, x0, x1, cy, z0):
+    """the core's half: a holder off the rear plate that carries the XT60E1-M (flange down, two screws into bosses) and the rear
+    keeper; the front keeper hung from the rails; four short guide fins (lead-ins) on the rails' outer faces"""
+    xs, L, W, zt, zb, walls, S = swap_geom(p)
+    t, g, b, c = S["arm_t"], S["gap"], S["barb"], S["catch"]
+    zc, kh = S["z_catch"], S["keep_h"]
+    out = []
+    keep = {}
+    for sx, xw in walls.items():
+        xi = xw + sx * (g + t + 0.5)                                    # the keeper's inner edge: 0.5 clear of the arm
+        xo = xi + sx * (b - 0.5 + 3.5)                                  # 2.0 under the barb, 3.5 beyond its tip (a 5.5 x 7 bar)
+        keep[sx] = (min(xi, xo), max(xi, xo))
+    # front keeper: a bar under the core across the rails, on two posts from the rails
+    ka, kb = keep[1]
+    out.append(G.box([ka, -cy + 1.0, zc - kh], [kb, cy - 1.0, zc]))
+    for sy in (1, -1):
+        out.append(G.box([ka, min(sy * (cy - 4.5), sy * (cy - 1.0)), zc - kh], [kb, max(sy * (cy - 4.5), sy * (cy - 1.0)), z0 + 2.0]))
+    # rear holder: plate (z_plate) with the XT60E1-M cutout and two screw bosses, side webs to the rear plate, the rear keeper
+    xp, (px, py, pz) = swap_plug_x(p), S["plug"]
+    fx, fy, fz = S["xt_flange"]
+    zface = zt + 2.0 + pz
+    zf = zface + S["engaged"] - 4.5
+    zp0, zp1 = zf + fz, zf + fz + 3.0
+    ra, rb = keep[-1]
+    plate = G.rbox([ra, -17.3, zp0], [x0 + 2.0, 17.3, zp1], 1.0)
+    bosses = [G.cyl([xp, sy * S["xt_screws"] / 2, zp0], [xp, sy * S["xt_screws"] / 2, zp1 + 1.0], 3.2) for sy in (1, -1)]
+    webs = [G.hull([G.box([x0, min(sy * 13.8, sy * 17.3), z0], [x0 + 2.0, max(sy * 13.8, sy * 17.3), zp1]),      # 3 thick, 18 deep at
+                    G.box([ra, min(sy * 13.8, sy * 17.3), zp0 - 4.0], [ra + 2.0, max(sy * 13.8, sy * 17.3), zp1])]) for sy in (1, -1)]   # the root
+    rkeep = [G.box([ra, -17.3, zc - kh], [rb, 17.3, zc])] + [G.box([ra, min(sy * 13.8, sy * 17.3), zc - kh], [rb, max(sy * 13.8, sy * 17.3), zp1])
+                                                            for sy in (1, -1)]   # the bar on two posts under the webs (3.5 thick)
+    holder = G.diff(G.union([plate] + bosses + webs + rkeep),
+                    [G.box([xp - px / 2 - 0.3, -py / 2 - 0.3, zp0 - 1.0], [xp + px / 2 + 0.3, py / 2 + 0.3, zp1 + 3.0])]
+                    + [G.cyl([xp, sy * S["xt_screws"] / 2, zp0 - 1.0], [xp, sy * S["xt_screws"] / 2, zp1 + 3.0], 1.1) for sy in (1, -1)])
+    out.append(holder)
+    # guide fins: the cartridge's top plate (y +-(W/2 + 2)) slides between them for the last 10 mm; 1 mm lead-in
+    yg = W / 2 + 2.0 + 0.2
+    for xa_, xb_ in ((xs + 15.0, xs + 25.0), (x0, x0 + 10.0)):
+        for sy in (1, -1):
+            out.append(G.hull([G.box([xa_, min(sy * yg, sy * (yg + 2.0)), zt - 1.0], [xb_, max(sy * yg, sy * (yg + 2.0)), z0 + 3.0]),
+                               G.box([xa_, min(sy * (yg + 1.0), sy * (yg + 2.0)), zt - 3.0], [xb_, max(sy * (yg + 1.0), sy * (yg + 2.0)), zt - 1.0])]))
+            out.append(G.box([xa_, min(sy * (cy - 1.0), sy * (yg + 2.0)), z0], [xb_, max(sy * (cy - 1.0), sy * (yg + 2.0)), z0 + 3.0]))
+    return out
 
 
 def make_parts(D, props, p):
@@ -329,7 +522,7 @@ def make_parts(D, props, p):
                 out.append(c + R * (np.cos(t) * u + np.sin(t) * (np.cos(ph) * e1 + np.sin(ph) * e2)))
         return np.array(out)
     for n, v in D.nodes.items():
-        if v["kind"] == "cage":
+        if v["kind"] == "cage" and not n.startswith("P"):
             extra = []
             if capped(n):
                 c = v["p"]; u = cap_dir(n, c); g = dict(p["DOMES"][n[0]]); Rm = G._rot_z_to(u)
@@ -366,11 +559,11 @@ def make_parts(D, props, p):
                 key = f"tpu_dome_R{g['R']:.1f}_{th:.0f}deg_{g['rho'] * 100:.0f}pct".replace(".", "_")   # one file per print
                 local = DD.solid(g["R"], th, rs)
                 caps.append((n, local.transform(T4[:3, :]), (key, local, T4), g))
-            s = D.build_node(n, extra=extra, neck_r=3.0, gap=2.5)
+            s = D.build_node(n, extra=extra, **NODE_KW)
             if capped(n) and DD.inner_shells(s):                 # the cone root grazes a collar: a sphere root meets them all square
                 D.extra.setdefault("seat_sphere_root", []).append(n)
                 extra[-1] = DD.seat(th, rs, root="sphere").transform(seat_T[:3, :])
-                s = D.build_node(n, extra=extra, neck_r=3.0, gap=2.5)
+                s = D.build_node(n, extra=extra, **NODE_KW)
                 left = DD.inner_shells(s)
                 assert not left, f"{n}: seat still leaves a sealed sliver {left}"
             if any(n in g[1] for g in p.get("MERGE") or ()):
@@ -418,7 +611,8 @@ def make_parts(D, props, p):
         pad_top = p["PROP_Z"] - p["MOTOR_H"]
         pad = G.cyl([c[0], c[1], pad_top - p["PAD_T"]], [c[0], c[1], pad_top], p["PAD_R"])
         web = G.cyl(c, [c[0], c[1], pad_top - p["PAD_T"] + 0.5], 6.0)
-        s = D.build_node(n, extra=[pad, web])
+        s = D.build_node(n, extra=[pad, web], **(dict(NODE_KW, hub_extra=p.get("POD_HUB_EXTRA", NODE_KW.get("hub_extra", 0.5)))
+                                                  if LIGHT else {}))
         cuts = [G.cyl([c[0], c[1], pad_top - 3.0], [c[0], c[1], pad_top + 1], 3.6)]
         for a in range(4):
             ang = np.pi / 4 + a * np.pi / 2
@@ -459,13 +653,13 @@ def make_parts(D, props, p):
     rails = [G.rbox([x0, sy * cy - (4.0 if sy > 0 else 0), z0], [x1, sy * cy + (0 if sy > 0 else 4.0), z0 + 6.0], 1.0) for sy in (1, -1)]
     cs_pads = [G.rbox([D.nodes[f"CS{k}"]["p"][0] - 5, sy * cy - (4.5 if sy > 0 else 0), z0],
                       [D.nodes[f"CS{k}"]["p"][0] + 5, sy * cy + (0 if sy > 0 else 4.5), z0 + 11], 1.0)
-               for k, (sx, sy) in enumerate(QUADS)]
+               for k, (sx, sy) in enumerate(QUADS) if f"CS{k}" in D.nodes]
     fc_posts = [G.cyl([sx * 12.75, sy * 12.75, z1 - 2], [sx * 12.75, sy * 12.75, z1 + 2], 4.0) for sx in (1, -1) for sy in (1, -1)]
     # roof tie bosses: drawn posts (6 x 6) from the grid up to each boss
-    cr = [D.nodes[f"CR{k}"]["p"] for k in range(4)]
+    cr = [D.nodes[f"CR{k}"]["p"] if f"CR{k}" in D.nodes else None for k in range(4)]
     tie_posts = [G.rbox([cr[0][0] - 3, -3, min(z1 - 4, cr[0][2] - 3)], [cr[0][0] + 3, 3, max(z1, cr[0][2])], 1.0),
                  G.rbox([cr[2][0] - 3, -3, min(z1 - 2, cr[2][2] - 3)], [cr[2][0] + 3, 3, max(z1, cr[2][2])], 1.0)]
-    for k in (1, 3):
+    for k in [k for k in (1, 3) if cr[k] is not None]:
         sy = np.sign(cr[k][1])
         lo_y, hi_y = sorted([sy * 4.0, cr[k][1] + sy * 3])
         tie_posts.append(G.rbox([-3, lo_y, z1 - 2], [3, hi_y, zg], 1.0))                         # lug out from the grid past the FC
@@ -474,7 +668,8 @@ def make_parts(D, props, p):
     # the floating seat's male cone under the floor (the cartridge carries the female cone)
     zh0 = PK["ztop"] + 2.0; slope = 2.8 / 2.6
     rm = lambda z: 5.6 + (z - zh0) * slope - 0.2
-    cone = G.cyl([xs, 0, zh0 + 0.3], [xs, 0, z0 + 1.0], rm(zh0 + 0.3), rm(z0 + 1.0))   # up into the floor
+    zct = zh0 + (0.8 if FAST_SWAP else 0.3)                        # the cone's tip (0.3 over the fast swap's 2.5 top plate)
+    cone = G.cyl([xs, 0, zct], [xs, 0, z0 + 1.0], rm(zct), rm(z0 + 1.0))   # up into the floor
     flow_land = G.union([G.rbox([x1 - 4, -9, z0 - 3.5], [x1 + 29, 9, z0 - 1.5], 1.0),
                          G.rbox([x1 - 4, -9, z0 - 3.5], [x1, 9, z0 + 2], 1.0)])            # the flow sensor's shelf off the floor
     cbz, cby = p["CB_REAR"]["z"], p["CB_REAR"]["y"]
@@ -482,6 +677,8 @@ def make_parts(D, props, p):
     lugs = [G.rbox([cbx - 4.0, min(sy * (cy - 4.0), sy * cby), cbz - 4.0], [cbx + 4.0, max(sy * (cy - 4.0), sy * cby), cbz + 4.0], 1.0)
             for sy in (1, -1)]                                          # 8 x 8 lugs off the rear corner columns to the keel ties
     sol += [deck, floor, seat_bar, cone, flow_land] + deck_ties + grid + rails + cs_pads + fc_posts + tie_posts + lugs
+    if FAST_SWAP:
+        sol += swap_drone_side(p, x0, x1, cy, z0)
     for n, v in D.nodes.items():
         if v["body"] == "core":
             sol.append(D.build_node(n))
@@ -507,7 +704,7 @@ def make_parts(D, props, p):
     hub = G.diff(G.cyl([xs, 0, zt], [xs, 0, zt + 4.5], 12.0),
                  [G.cyl([xs, 0, zh0], [xs, 0, zt + 4.6], 5.6, 5.6 + (zt + 4.6 - zh0) * slope)])
     cart = G.union([
-        G.diff(G.rbox([xs - L / 2 - 2, -W / 2 - 2, zt], [xs + L / 2 + 2, W / 2 + 2, zt + 2.0], 1.0),
+        G.diff(G.rbox([xs - L / 2 - 2, -W / 2 - 2, zt], [xs + L / 2 + 2, W / 2 + 2, zt + (2.5 if FAST_SWAP else 2.0)], 1.0),
                [G.rbox([xs + sx * 13, -W / 2 + 6, zt - 1], [xs + sx * (L / 2 - 6), W / 2 - 6, zt + 3], 3) if sx > 0 else
                 G.rbox([xs - L / 2 + 6, -W / 2 + 6, zt - 1], [xs - 13, W / 2 - 6, zt + 3], 3) for sx in (1, -1)]),
         hub,
@@ -515,10 +712,17 @@ def make_parts(D, props, p):
         G.box([xs + L / 2 - 8, -W / 2 - 2, zb - 2.0], [xs + L / 2 + 2, W / 2 + 2, zb]),
     ] + [G.box([xs + sx * L / 2 + (0 if sx > 0 else -2.0), -W / 2 - 2, zb - 2], [xs + sx * L / 2 + (2.0 if sx > 0 else 0), W / 2 + 2, zt + 2])
          for sx in (1, -1)])
+    if LIGHT:                                    # a window in each end wall (a 4 mm frame left round it)
+        cart = G.diff(cart, [G.rbox([xs + sx * L / 2 - 3.0, -W / 2 + 4.0, zb + 4.0], [xs + sx * L / 2 + 3.0, W / 2 - 4.0, zt - 4.0], 1.5)
+                             for sx in (1, -1)])
+    if FAST_SWAP:
+        cart = G.diff(G.union([cart] + swap_cartridge(p)), swap_cartridge_cuts(p))
     D.part("pack cartridge", cart, role="structure", material="pctg", printed=True, group="pack", color="#d9d2c3", swap=True,
-           note="the pack's sled: top plate with the female cone hub, two end walls, soles; one hook-and-loop strap round it")
+           note=("the pack's sled, on the pack through its charges: female cone hub, the pack's XT60 clamped in a pocket on the rear "
+                 "end, a snap arm with a thumb tab on each end wall (squeeze the two tabs, pull down; push up until both click)")
+           if FAST_SWAP else "the pack's sled: top plate with the female cone hub, two end walls, soles; one hook-and-loop strap round it")
     slings = []
-    for sx in (1, -1):
+    for sx in ([] if FAST_SWAP else (1, -1)):
         xc = xs + sx * 9.0                       # both inside the core's length (they hook over its rails)
         slings.append(G.union([G.rbox([xc - 5, sy * (W / 2 + 2) - (0 if sy > 0 else 2.4), zb - 4.4],
                                       [xc + 5, sy * (W / 2 + 2) + (2.4 if sy > 0 else 0), z0 - 0.5], 0.6) for sy in (1, -1)]
@@ -531,7 +735,8 @@ def make_parts(D, props, p):
                  note="70 x 33 x 32, 165 g + lead 10 (dimensions.md A)")
     D.parts[-1]["swap"] = True
     D.part("hook-and-loop strap (E)", None, role="bought", material="bought", mass_g=5.0, cg=[xs, 0.0, (zb + zt) / 2], tag="E",
-           group="pack", note="one strap round the pack and its sled (as v5: 5 g)")
+           group="pack", note="one strap round the pack and its sled (as v5: 5 g)" + ("; stays on through charges, never threaded at "
+                                                                                     "the drone" if FAST_SWAP else ""))
     # ---- electronics, v5's board sizes (dimensions.md H): FC on the deck, the Radxa and the UBEC stacked in the core
     D.bought_box("FC MicoAir743 AIO", [-18, -18, z1 + 2], [18, 18, z1 + 10], 10.0, color="#1b4332",
                  note="36 x 36 x 8 on four M3 posts (2 mm), USB-C at the tail: reached over the rear deck")
@@ -541,8 +746,22 @@ def make_parts(D, props, p):
                  note="17 x 61 x 8 (v5's envelope), taped to the floor")
     D.bought_box("XR2 receiver", [x0 + 5.5, 9.0, z0 + 2.5], [x0 + 19.5, 13.4, z0 + 5.5], 1.0, color="#6c757d",
                  note="antennas out of the rear plate's window, clear of the carbon")
-    D.bought_box("XT60 plug", [x0 - 10, -4, PK["ztop"] + 2.5], [x0, 4, PK["ztop"] + 9.5], 4.0, color="#f4a261",
-                 note="on the pack's lead behind the rear face, under the rear arm sockets")
+    if FAST_SWAP:
+        xp, (px, py, pz) = swap_plug_x(p), p["SWAP"]["plug"]
+        zface = PK["ztop"] + 2.0 + pz                                    # the pack plug's face (it stands on the cartridge's top plate)
+        D.bought_box("XT60 plug", [xp - px / 2, -py / 2, PK["ztop"] + 2.0], [xp + px / 2, py / 2, zface], 4.0, color="#f4a261",
+                     group="pack", note="the pack's own XT60 (female), clamped upright in the cartridge's pocket, face up")
+        D.parts[-1]["swap"] = True
+        fx, fy, fz = p["SWAP"]["xt_flange"]
+        zf = zface + p["SWAP"]["engaged"] - 4.5                          # flange underside: the plug's face 1.5 under it, 6.0 engaged
+        D.bought_box("XT60E1-M (drone side)", [xp - fx / 2, -fy / 2, zf], [xp + fx / 2, fy / 2, zf + fz], 6.0, color="#f4a261",
+                     group="core", note="panel XT60E1-M (dimensions.md M: flange 27.1 x 12.1 x 3.0, screws 20.5 apart), facing down "
+                                        "on the core's rear holder; pigtail through the rear plate's slot")
+        D.bought_box("XT60E1-M pins and cups", [xp - px / 2, -py / 2, zf + fz], [xp + px / 2, py / 2, zf + fz + 5.0], 2.0,
+                     color="#f4a261", group="core", note="behind the flange: solder cups and the pigtail's ends (E)")
+    else:
+        D.bought_box("XT60 plug", [x0 - 10, -4, PK["ztop"] + 2.5], [x0, 4, PK["ztop"] + 9.5], 4.0, color="#f4a261",
+                     note="on the pack's lead behind the rear face, under the rear arm sockets")
     # the same allowances v5's manifest carries (its mass_extras), so the two masses compare like for like
     D.part("screws, inserts, tape (E)", None, role="bought", material="bought", mass_g=9.0, cg=[(x0 + x1) / 2, 0.0, (z0 + z1) / 2],
            tag="E", group="core", note="M2 / M3 screws and inserts, tape (as v5: 9 g)")
@@ -559,7 +778,7 @@ def make_parts(D, props, p):
     def collar(n, other, sec):
         c = D.nodes[n]["p"]; o = D.nodes[other]["p"]; u = (o - c) / np.linalg.norm(o - c); S = SECTIONS[sec]
         return (G.cyl(c - u * 1.5, c + u * S["depth"], S["bore"] / 2 + S["wall"]), G.cyl(c, c + u * (S["depth"] + 1.0), S["bore"] / 2))
-    cols = [collar("HB", "CH", "tube64"), collar("HL", "CB0", "rod3"), collar("HR", "CB3", "rod3")]
+    cols = [collar("HB", "CH", "tube64"), collar("HL", "CB0", p["STRUCT_SECTION"] or "rod3"), collar("HR", "CB3", p["STRUCT_SECTION"] or "rod3")]
     xr = H["xr"]
     head = G.union([c for c, _ in cols] + [
         G.rbox([xr, -12.0, zc - 26.0], [tx + 4.0, 12.0, zc - 22.0], 1.5),             # the servo's saddle (under it)
@@ -577,7 +796,8 @@ def make_parts(D, props, p):
         G.rbox([tx - 4.0, 18.6, zc - 6.0], [cx0 + 12.0, 20.6, zc + 6.0], 1.0),         # left arm: on the servo horn
         G.rbox([tx - 4.0, -20.6, zc - 6.0], [cx0 + 12.0, -18.6, zc + 6.0], 1.0),       # right arm: on the pivot pin
     ])
-    cradle = G.diff(cradle, [G.cyl([tx, -21.0, zc], [tx, -18.0, zc], 1.1)])
+    cradle = G.diff(cradle, [G.cyl([tx, -21.0, zc], [tx, -18.0, zc], 1.1)]
+                    + ([G.rbox([cx0 - 4.5, -12.0, zc - 7.0], [cx0 + 0.5, 12.0, zc + 7.0], 1.5)] if LIGHT else []))   # back plate window
     D.part("camera cradle", cradle, role="structure", material="pctg", printed=True, group="head", color="#d9d2c3",
            note="tilts on the servo's horn (left) and an M2 pin in the head frame (right)")
     D.bought_box("camera Arducam 12MP (metal case)", [cx0, -CAM["W"] / 2, zc - CAM["H"] / 2], [cx1, CAM["W"] / 2, zc + CAM["H"] / 2],
@@ -606,6 +826,10 @@ def make_parts(D, props, p):
     D.bought_box("light switch", [x0 + 2.5, -13, z0 + 12.2], [x0 + 6.5, -5, z0 + 16.7], 2.0, color="#6c757d")
     # ---- carbon (rods trimmed to their socket bottoms)
     rows = D.carbon()
+    st_sec = SECTIONS[p["STRUCT_SECTION"] or "rod3"]
+    rsec = lambda role: SECTIONS[p["CAGE_SECTION"]] if role == "cage" else st_sec
+    rlabel = lambda role: (f"tubes {rsec(role)['d_out']:.3g} x {rsec(role)['d_in']:.3g}" if rsec(role)["d_in"] > 0
+                           else f"rods {rsec(role)['d_out']:.3g}")
     for role in ("cage", "tie", "arm", "boom", "head"):
         segs = [r["ends"] for r in rows if r["role"] == role]
         mass = sum(r["mass_g"] for r in rows if r["role"] == role)
@@ -614,13 +838,13 @@ def make_parts(D, props, p):
                    group="head", color="#222222", note=f"6 x 4 tube, {rows[-1]['cut_mm'] if False else sum(r['cut_mm'] for r in rows if r['role'] == 'boom'):.0f} mm")
             continue
         if role == "head" and segs:
-            D.part(f"head truss rods ({len(segs)})", G.carbon_mesh(segs, 1.5), role="structure", material="carbon", mass_g=mass,
-                   group="head", color="#222222", note=f"{len(segs)} rods 3.0, {sum(r['cut_mm'] for r in rows if r['role'] == role):.0f} mm")
+            D.part(f"head truss rods ({len(segs)})", G.carbon_mesh(segs, rsec(role)["d_out"] / 2), role="structure", material="carbon",
+                   mass_g=mass, group="head", color="#222222", note=f"{len(segs)} {rlabel(role)}, {sum(r['cut_mm'] for r in rows if r['role'] == role):.0f} mm")
             continue
         if segs:
-            D.part(f"carbon rods: {role} ({len(segs)})", G.carbon_mesh(segs, 1.5), role="cage" if role == "cage" else "structure",
-                   material="carbon", mass_g=mass, group="carbon", color="#222222",
-                   note=f"{len(segs)} rods 3.0, {sum(r['cut_mm'] for r in rows if r['role'] == role):.0f} mm")
+            D.part(f"carbon rods: {role} ({len(segs)})", G.carbon_mesh(segs, rsec(role)["d_out"] / 2),
+                   role="cage" if role == "cage" else "structure", material="carbon", mass_g=mass, group="carbon", color="#222222",
+                   note=f"{len(segs)} {rlabel(role)}, {sum(r['cut_mm'] for r in rows if r['role'] == role):.0f} mm")
     for r in D.parts:                     # T7: the frame's members already carry every carbon rod and tube (the test drops only the
         if r["material"] == "carbon" and r["role"] != "cage":   # role-cage meshes), so these meshes would count each rod twice
             r["downwash"] = False
@@ -681,7 +905,8 @@ def bodies(D, p):
     F0 = p["PRELOAD_G"] * pack_m * 9.81e-3
     D.springs.append(dict(i="SEAT", j="PACK", role="seat", isotropic=True, k_axial=1e5, k_lateral=1e5, k_rot=1e9,
                           preload_N=round(F0, 2), k_after=p["K_AFTER"], stroke_mm=p["STROKE"],
-                          note="floating pack: cone seat preloaded by two TPU 95A bands (E)"))
+                          note="pack held rigidly by the snap latch on its cone (E)" if FAST_SWAP else
+                          "floating pack: cone seat preloaded by two TPU 95A bands (E)"))
     return pack_m, core_m
 
 
@@ -709,7 +934,7 @@ def main():
     tc = [0.0, 0.0, 0.0]
     cnodes = [n for n, v in D.nodes.items() if v["kind"] == "bumper"] + [n for n, v in D.nodes.items() if v["kind"] == "cage" and not capped(n)]
     frame_extra = dict(
-        landing_nodes=[f"UK{k}" for k in range(4)],
+        landing_nodes=[f"UK{k}" if P.get("DOMES") else f"K{k}" for k in range(4)],
         contact_nodes=cnodes,
         contact_reach=[(cap_dir(n[1:], D.nodes[n[1:]]["p"]) * (D.extra["domes"][n[1:]]["R"] - 0.2)).round(3).tolist() if D.nodes[n]["kind"] == "bumper"
                        else [0.0, 0.0, 0.0] for n in cnodes],      # each dome's crown (the face a crash touches); loads go in at the nodes
