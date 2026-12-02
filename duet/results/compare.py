@@ -41,9 +41,35 @@ LABELS = {
     "T5 modes_in_rotor_bands": ("Frame modes inside the rotor bands", "Stiffness and vibration", "1P and blade pass, hover to full"),
     "T5 modes_in_1P_band": ("Frame modes the 1P band sweeps through", "Stiffness and vibration", "hover to full throttle, 15 % margin"),
     "T5 pod_thrust_defl_max_mm_per_N": ("Motor mount flex under thrust", "Stiffness and vibration", "mm per N of thrust"),
+    "M cage_first_margin_mm": ("Cage ahead of the electronics and camera", "Protection (meshes)", "least margin over 2000 directions; rule: 3 mm"),
+    "M probe_margin_mm": ("Crash probes: cage ahead of every protected part", "Protection (meshes)", "edge and post probes; negative = a part is hit first"),
+    "M probe_failures": ("Crash probe hits on a protected part", "Protection (meshes)", ""),
+    "M shell_closed": ("Cage shell closed", "Protection (meshes)", ""),
+    "M shell_largest_cell_mm": ("Largest cage opening", "Protection (meshes)", "inscribed circle between rod surfaces"),
+    "M sphere_probe_r_mm": ("Smallest ball that reaches anything inside", "Protection (meshes)", "capped at 120 mm"),
+    "M sphere_probe_body_r_mm": ("Smallest ball that reaches the body", "Protection (meshes)", ""),
+    "M sphere_probe_motors_r_mm": ("Smallest ball that reaches a motor", "Protection (meshes)", ""),
+    "M sphere_probe_props_r_mm": ("Smallest ball that reaches a prop", "Protection (meshes)", "a branch or a hand"),
+    "M prop_clearance_body_mm": ("Body to prop keep-out, least gap", "Protection (meshes)", "repo rule: 12 mm"),
+    "M prop_clearance_cage_mm": ("Cage to prop keep-out, least gap", "Protection (meshes)", ""),
+    "M t6_gates_pass": ("Repo system check gates", "Protection (meshes)", "cage first, probes, shell, balance"),
+    "M hull_L": ("Hull volume", "Size", "convex hull"),
+    "M downwash_loss_pct": ("Downwash blocked by the frame", "Propulsion", "share of hover thrust lost on parts under the props"),
+    "M print_mass_g": ("Printed mass (solid meshes)", "Printing", ""),
+    "M print_time_h": ("Print time, every part", "Printing", "estimate"),
+    "M overhang_45_mm2": ("Overhang area past 45 deg", "Printing", ""),
+    "M support_volume_cm3": ("Support volume", "Printing", "estimate"),
+    "M printed_parts": ("Printed parts", "Printing", ""),
+    "M distinct_printed_files": ("Distinct print files", "Printing", ""),
+    "M all_fit_bed": ("Every part fits the A1 mini bed", "Printing", "180 x 180 x 180"),
+    "M solid_check_fails": ("Repo solid check fails", "Printing", "the hard gate"),
+    "M carbon_cuts": ("Carbon pieces to cut", "Build", ""),
+    "M carbon_length_m": ("Carbon length", "Build", ""),
 }
 SKIP = {"T3 spring",      # a spring utilisation (v5 has no spring: not a like-for-like metric)
-        "T3 deflection_max_mm"}  # total node motion: the Duet hull moves on its TPU caps by design; frame strain is compared instead
+        "T3 deflection_max_mm",  # total node motion: the Duet hull moves on its TPU caps by design; frame strain is compared instead
+        "M mass_g_system_check", "M cg_off_thrust_axis_mm",   # the same numbers as T1, from the repo check
+        "M distinct_prints", "M all_parts"}                    # counts with no better direction
 
 
 def load(name, kind=""):
@@ -91,7 +117,7 @@ def main():
         for name, h in ((cn, hc), (dn, hd)):
             m = load(name, ".mesh")
             if m:
-                h.update(m.get("headline", {}))
+                h.update({("M " + k): v for k, v in (m.get("headline") or m.get("metrics") or {}).items()})
         rows = rows_for(dict(headline=hc) if hc else None, dict(headline=hd) if hd else None)
         comp[drone] = dict(current=cn, duet=dn, rows=rows,
                            wins=sum(1 for r in rows if r["duet_wins"] is True), losses=sum(1 for r in rows if r["duet_wins"] is False),

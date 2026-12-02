@@ -19,6 +19,8 @@ SECTIONS = {
     # crash-loaded mouths for the rod (2.4), 0.5 x bore for the tube (3.1); E as the repo uses, so both sides of every comparison match
     "rod3":   dict(d_out=3.0, d_in=0.0, bore=3.2, wall=2.4, depth=15.0, E=120e3, strength_MPa=1000.0, material="carbon rod"),
     "tube64": dict(d_out=6.0, d_in=4.0, bore=6.2, wall=3.1, depth=24.0, E=120e3, strength_MPa=600.0, material="carbon tube"),
+    # a short tie (33 to 36 mm between bosses): 4 d sockets, so the two socket bodies never meet on the rod
+    "rod3s":  dict(d_out=3.0, d_in=0.0, bore=3.2, wall=2.4, depth=12.0, E=120e3, strength_MPa=1000.0, material="carbon rod"),
 }
 for s in SECTIONS.values():
     ro, ri = s["d_out"] / 2, s["d_in"] / 2
@@ -27,6 +29,41 @@ for s in SECTIONS.values():
     s["J"] = 2 * s["I"]
     s["G"] = s["E"] / 2.6              # as the repo (tools/cage_loads.py), so baseline and Duet use the same carbon
     s["g_per_mm"] = s["A"] * CARBON_RHO
+
+
+def _drop_null_shells(t, min_mm3=0.01):
+    """a boolean can leave a closed shell of zero volume (a folded sliver) inside a part; the solid check counts it as an inner
+    shell. Drop shells under min_mm3, keep every real one (an inner void's shell has a real negative volume)."""
+    try:
+        parts = t.split(only_watertight=False)
+    except Exception:
+        return t
+    if len(parts) <= 1:
+        return t
+    keep = [q for q in parts if abs(q.volume) >= min_mm3]
+    if len(keep) == len(parts) or not keep:
+        return t
+    return trimesh.util.concatenate(keep)
+
+
+def _same_or_mirror(t, written, tol=0.02):
+    """(file, mirrored) of an earlier printed solid that t equals, or equals mirrored left-right (y -> -y), else None.
+    Volume and bounds first, then every vertex of t within tol of the other's surface (and the other's vertices of t's)."""
+    import trimesh as _tm
+    for fn, w in written:
+        if abs(abs(w.volume) - abs(t.volume)) > 1e-4 * max(abs(t.volume), 1.0):
+            continue
+        for mirrored in (False, True):
+            ww = w.copy()
+            if mirrored:
+                ww.apply_transform(np.diag([1.0, -1.0, 1.0, 1.0]))
+            if not np.allclose(ww.bounds, t.bounds, atol=tol):
+                continue
+            d1 = np.abs(_tm.proximity.signed_distance(ww, t.vertices)).max()
+            d2 = np.abs(_tm.proximity.signed_distance(t, ww.vertices)).max()
+            if max(d1, d2) < tol:
+                return fn, mirrored
+    return None
 
 
 class Design:
@@ -42,6 +79,9 @@ class Design:
         self.extra = {}
         self.node_solids = {}    # node name -> manifold (printed socket nodes)
         self.stops = {}          # (member index, end) -> socket bottom distance from node centre
+        self.shared = {}         # part name -> (file key, local manifold / trimesh, 4x4 pose): one file, many instances
+        self.dedupe = False      # write(): a printed part that is an exact copy or left-right mirror of an earlier one reuses
+                                 # its file with a pose (one file to slice; the manifest's `pose`, as Spark's own assemblies do)
 
     # ---------------- topology
     def node(self, name, p, kind="cage", body=None, mass_g=0.0):
@@ -123,13 +163,17 @@ class Design:
 
     # ---------------- parts
     def part(self, name, solid=None, role="structure", material="pctg", mass_g=None, printed=False, protect=False,
-             group=None, color=None, note="", tag="M", box=None, cyl=None, cg=None, swap=False):
+             group=None, color=None, note="", tag="M", box=None, cyl=None, cg=None, swap=False, share=None):
         row = dict(name=name, role=role, material=material, printed=printed, protect=protect, tag=tag,
                    group=group or role, color=color, note=note)
+        if share is not None:                       # (key, local solid, 4x4 pose): the file holds the local solid
+            key, local, T = share
+            self.shared[name] = (key, local if isinstance(local, trimesh.Trimesh) else G.to_trimesh(local), np.asarray(T, float))
         if swap:
             row["swap"] = True
         if solid is not None:
             t = solid if isinstance(solid, trimesh.Trimesh) else G.to_trimesh(solid)
+            t = _drop_null_shells(t)
             self.solids[name] = t
             if mass_g is None:
                 rho = TPU_RHO if material == "tpu" else PCTG_RHO
@@ -165,19 +209,46 @@ class Design:
     # ---------------- write
     def write(self, thrust_centre, propulsion, sensors, cage_open=None, openings=None, frame_extra=None, cg_tol=3.0):
         os.makedirs(os.path.join(self.outdir, "meshes"), exist_ok=True)
-        rows = []
+        rows, written, keys = [], [], {}
+        MIR = np.diag([1.0, -1.0, 1.0, 1.0])
         for r in self.parts:
             r = dict(r)
-            if r["name"] in self.solids:
-                fn = "meshes/" + "".join(c if c.isalnum() else "_" for c in r["name"].lower()).strip("_")[:60] + ".stl"
-                self.solids[r["name"]].export(os.path.join(self.outdir, fn))
-                r["mesh"] = os.path.abspath(os.path.join(self.outdir, fn))
-            elif not any(k in r for k in ("mesh", "box", "cylinder", "sphere")):   # mass-only rows (epoxy): a 1 mm ball at the cg
-                r["sphere"] = dict(center=list(map(float, r.get("cg", [0, 0, 0]))), r=1.0)
+            if r["name"] in self.shared:
+                key, local, T = self.shared[r["name"]]
+                fn = "meshes/" + key + ".stl"
+                if key not in keys:
+                    local.export(os.path.join(self.outdir, fn)); keys[key] = fn
+                r["mesh"] = os.path.abspath(os.path.join(self.outdir, fn)); r["pose"] = T.round(9).tolist()
+            elif r["name"] in self.solids:
+                t = self.solids[r["name"]]
+                hit = _same_or_mirror(t, written) if (self.dedupe and r.get("printed")) else None
+                if hit is not None:
+                    fn, mirrored = hit
+                    r["mesh"] = os.path.abspath(os.path.join(self.outdir, fn))
+                    if mirrored:
+                        r["pose"] = MIR.tolist()
+                else:
+                    fn = "meshes/" + "".join(c if c.isalnum() else "_" for c in r["name"].lower()).strip("_")[:60] + ".stl"
+                    t.export(os.path.join(self.outdir, fn))
+                    r["mesh"] = os.path.abspath(os.path.join(self.outdir, fn))
+                    if r.get("printed"):
+                        written.append((fn, t))
+            elif not any(k in r for k in ("mesh", "box", "cylinder", "sphere")):   # mass-only rows (epoxy): a 0.3 mm ball at the cg (no fit volume)
+                r["sphere"] = dict(center=list(map(float, r.get("cg", [0, 0, 0]))), r=0.3)
+            if "pose" in r and "cg" in r:              # a posed row's cg is in its file's frame (system_check applies the pose)
+                Ti = np.linalg.inv(np.asarray(r["pose"], float))
+                r["cg"] = [round(float(v), 3) for v in (Ti @ np.r_[np.asarray(r["cg"], float), 1.0])[:3]]
             rows.append(r)
+        if self.dedupe:                                   # files an earlier build wrote that no part uses now
+            used = {os.path.basename(r["mesh"]) for r in rows if "mesh" in r}
+            for f in os.listdir(os.path.join(self.outdir, "meshes")):
+                if f.endswith(".stl") and f not in used:
+                    os.remove(os.path.join(self.outdir, "meshes", f))
         cage_names = [n for n, v in self.nodes.items() if v["kind"] == "cage"]
         idx = {n: i for i, n in enumerate(cage_names)}
         shell_rods = [[idx[m["a"]], idx[m["b"]]] for m in self.members if m["role"] == "cage" and m["a"] in idx and m["b"] in idx]
+        cage_open = [dict(o, ring=[idx[q] if isinstance(q, str) else int(q) for q in o["ring"]]) if "ring" in o else o
+                     for o in (cage_open or [])]
         m_all, cg_all = self.mass_cg()
         manifest = dict(
             name=self.name, machine=self.machine, title=f"{self.name} (Duet)",
