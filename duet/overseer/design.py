@@ -78,6 +78,9 @@ P = dict(
     DOME_K=dict(R=33.0, wall=2.4, theta=70.0, k=150.0, preload=300.0, k_after=4.0, stroke=20.0, cap=2500.0),   # feet
     WIN=0.40,                    # share of each dome cut away in six windows (mass; the apex stays whole)
     NECK=4.5,
+    CKR=(-6.0, 28.0, 7.0),        # rear foot-tie hub: x from the core's rear face, |y|, depth under the core's top. Aft, wide and
+    # low: clear of the Pi 5 + cooler's rear top corners and 12 mm or more from prop bands 2 and 3 (at (3, 20, 3) it clipped the
+    # Pi by 76 mm3 a side and stood 10.1 mm from the band); its bore axis stays 8.6 mm off the CRU pod-arm bore's (2.4 mm of wall)
     CTR=(-107.5, 9.2), CTF_D=7.0,           # rear roof tie's core node: x, depth under the core's top (over the Pi, beside the power shelf)
     SEC=dict(brace="tube64", tie="tube64"),    # frame model (T3): 3 mm rods buckle in every crash case they carry
 )
@@ -275,7 +278,7 @@ def build(p=P, outdir=HERE):
         D.node(f"CSL{s}", [x1 - 45.0, sy * w, zl], "core", body="core")  # side floor tie
         D.node(f"CHL{s}", [x1 - 20.0, sy * 25.0, zl], "core", body="core")  # head boom
         D.node(f"CKF{s}", [x1 - 3.0, sy * 20.0, z1 - 3.0], "core", body="core")  # front foot tie, top corner (steep)
-        D.node(f"CKR{s}", [x0 + 3.0, sy * 20.0, z1 - 3.0], "core", body="core")  # rear foot tie, top corner (steep)
+        D.node(f"CKR{s}", [x0 + p["CKR"][0], sy * p["CKR"][1], z1 - p["CKR"][2]], "core", body="core")  # rear foot tie (steep)
     D.node("CTF", [x1 - 10.0, 0.0, z1 - p["CTF_D"]], "core", body="core")   # front roof tie (7 mm under the top: both its
     # tubes 33 mm or longer, so carbon earns its length)
     D.node("CTR", [max(p["CTR"][0], x0 + 12.0), 0.0, z1 - p["CTR"][1]], "core", body="core")   # rear roof tie (in the rear free cross,
@@ -336,7 +339,7 @@ def build(p=P, outdir=HERE):
         # triangle (pod, foot, core) is closed and steep, and the cage's pitch is held at +-139.5; under the arm (its shadow)
     # roof ties (through the free cross) and floor ties (along the axes, wash-free under the props)
     st = p["SEC"]["tie"]
-    D.member("R0", "CTF", st, "tie"); D.member("R2", "CTR", "tube64s", "tie")
+    D.member("R0", "CTF", st, "tie"); D.member("R2", "CTR", "tube64t", "tie")
     D.member("R2", "CTF", "tube64s", "tie")                                    # the roof's V into the core (pitch); as a 3 mm rod it
     # halves the ties' socket side load but drops the L2 head mode under 44.5 Hz (T5), so it stays a tube
     D.member(B(7), "BM", st, "tie"); D.member("BM", "R0", st, "tie")
@@ -505,8 +508,9 @@ def make_parts(D, props, p):
         sol.append(G.rbox([xc - 3.0, -w, z1 - tr], [xc + 3.0, w, z1], 1.0))
     for xe, sx in ((x0, 1), (x1, -1)):                                                   # end panels
         lo, hi = min(xe, xe + sx * tp), max(xe, xe + sx * tp)
+        yw = 29.2 if sx > 0 else w - 9                                                  # the rear window clears the Pi 5 (56 wide)
         sol.append(G.diff(G.rbox([lo, -w, z0], [hi, w, z1], 0.8),
-                          [G.rbox([lo - 1, -w + 9, z0 + t + 5], [hi + 1, w - 9, z1 - tr - 5], 4.0)]))
+                          [G.rbox([lo - 1, -yw, z0 + t + 5], [hi + 1, yw, z1 - tr - 5], 4.0)]))
     xf = x1 - 20.5                                                                       # FC stack centre (30.5 pattern)
     posts = [G.cyl([xf + sx * 15.25, sy * 15.25, z0 + t - 0.5], [xf + sx * 15.25, sy * 15.25, z0 + t + 8.0], 3.8)
              for sx in (1, -1) for sy in (1, -1)]
@@ -531,6 +535,10 @@ def make_parts(D, props, p):
     core = G.union(sol)
     cuts = [G.cyl([xf + sx * 15.25, sy * 15.25, z0 - 1], [xf + sx * 15.25, sy * 15.25, z0 + t + 9.0], 1.6) for sx in (1, -1) for sy in (1, -1)]
     cuts += [G.cyl([xpi + sx * 29.0, sy * 24.5, z0 - 1], [xpi + sx * 29.0, sy * 24.5, z0 + t + 9.0], 1.25) for sx in (1, -1) for sy in (1, -1)]
+    for n in ("CFU+", "CFU-", "CRU+", "CRU-"):            # the pod-arm hubs' tops and collars trimmed level 12 mm under the prop
+        c = D.nodes[n]["p"]                                 # bands (z -19.1; they stood 10.1 mm off bands 2 and 3); 2.1 mm or more of
+        xa_ = 16.0 if n.startswith("CFU") else 8.0         # wall left over the bores (the CFU collars run shallow toward the nose)
+        cuts.append(G.box([c[0] - 8.0, c[1] - 8.0, -7.0 - p["CLR"] - 0.1], [c[0] + xa_, c[1] + 8.0, z1 + 10.0]))
     for k, m in enumerate(D.members):                                                     # re-bore every socket the walls crossed
         for end in ("a", "b"):
             n = m[end]
