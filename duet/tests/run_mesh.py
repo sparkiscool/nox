@@ -91,6 +91,8 @@ def main(argv=None):
     if "t6" in only:
         import protection
         res["t6"] = protection.run(a.manifest, ov, a.fit, False if a.no_probes else None, not a.no_sphere)
+        import clearance
+        res["clearance"] = clearance.run(a.manifest, ov)
     if "t7" in only:
         import downwash
         res["t7"] = downwash.run(a.manifest, ov, a.frame, a.mass_g)
@@ -98,6 +100,9 @@ def main(argv=None):
         import printability
         res["t8"] = printability.run(a.manifest, ov, a.frame, not a.no_solid, a.jobs, a.solid_max_gb)
     res["metrics"] = headline(res)
+    if res.get("clearance"):
+        import clearance
+        res["metrics"].update(clearance.metrics(res["clearance"]))
     res["seconds"] = round(time.time() - t0, 1)
     os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
     json.dump(mc.to_jsonable(res), open(a.out, "w"), indent=1)

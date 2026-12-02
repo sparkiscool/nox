@@ -364,6 +364,10 @@ class Model:
         # the reduced dof map
         self._build_T()
         self.contact_nodes = [int(i) for i in data.get("contact_nodes") or []]
+        # where each contact node's outer surface sits (a crush dome's crown, mm offsets in contact_nodes order): the touching
+        # face of a crash is found on these points, the loads still go in at the nodes. No offsets: the node centres (as before)
+        reach = data.get("contact_reach")
+        self.contact_X = self.X[self.contact_nodes] + (np.asarray(reach, float) if reach else 0.0)
         self.landing_nodes = [int(i) for i in data.get("landing_nodes") or []]
         self.protected = data.get("protected") or []
         self.sensors = data.get("sensors") or []
@@ -646,7 +650,7 @@ def clearance_check(model, u, Ppts=None, Dpts=None):
 
 # ------------------------------------------------------------------------------------------------------------ cases
 def build_cases(model, case_set="full"):
-    N = model.X[model.contact_nodes]; cg = model.cg; cases = []; seen = {}
+    N = model.contact_X; cg = model.cg; cases = []; seen = {}
     for d in crash_dirs():
         touch, nrm = contact(N, d, cg); key = tuple(sorted(touch))
         if key in seen:
@@ -677,7 +681,7 @@ def build_cases(model, case_set="full"):
 
 
 def case_constraints(model, c, touch):
-    N = model.X[model.contact_nodes]
+    N = model.contact_X
     if c.get("single"):
         cons = single_supports(N, touch[0], c["single"], c["n"])
     else:

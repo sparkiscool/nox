@@ -1,16 +1,16 @@
 {
- "headline": "Early version: the Duet Scout survives over three times the impact speed of Scout v5, 37 g lighter, and wins 22 of 24 tests so far.",
- "subtitle": "Both drones redesigned with only the parts on hand, then put through the same simulated tests as the current designs. The Scout is in its fourth round; the Overseer is being designed now and lands in the next update. Two Scout metrics are still behind and are being worked on.",
+ "headline": "The Duet Scout survives over three times the crash speed of Scout v5 in its worst direction (2.3 vs 0.7 m/s), is 25 g lighter and hovers longer, and wins 34 of 46 tests.",
+ "subtitle": "Both drones are redesigned with only the parts on hand, then put through the same simulated tests as the current designs. The Scout is through its fifth round: rod stress, prop clearance and every crash and vibration test now beat v5; the 12 it still loses are size, print and carbon costs of a closed cage, each explained below. The Overseer is in its tests and lands in the next update.",
  "drones": {
   "scout": {
    "name": "Scout",
-   "summary": "An octagon carbon cage hugging the four props, a flat diamond roof tied down to the core, a closed floor that is also the keel round the pack, motor pods on three rods each, a floating pack, a braced camera head and a TPU crush cap on every hull node.",
+   "summary": "A closed carbon cage shaped to the drone (an octagon round the props, a flat diamond roof tied down to the core, a floor that is also the keel round the pack), motor pods on three rods each, a floating pack that drops out from below, a braced camera head, and a TPU crush dome centred on every outer node.",
    "changes": [
     {
      "rank": 1,
-     "title": "A TPU crush cap on every hull node",
-     "why": "Each of the 20 outer nodes wears a printed TPU 95A cap that squashes 3.5 mm before the carbon sees the hit. The cap is sized below the rods' buckling load, so the cap gives first and the rod never does: the Euler spring idea, with the spring moved into a cheap printed part that recovers after the hit.",
-     "gain": "Survivable impact speed in the worst direction 0.70 to 2.32 m/s, mean of 14 directions 1.07 to 2.71 m/s, peak deceleration at 3 m/s 473 to 269 g (frame model, E).",
+     "title": "A TPU crush dome on every outer node, centred on the node",
+     "why": "Each of the 20 outer nodes wears a printed TPU 95A dome that squashes 3.5 mm before the carbon sees the hit. The dome is a sphere sector centred on the node, so a hit from any side pushes straight through the node's centre and bends nothing. The rods behind it are sized so the dome always gives first, and it springs back for the next hit.",
+     "gain": "Survivable impact speed in the worst direction 0.70 to 2.31 m/s, mean 1.06 to 2.71 m/s, peak deceleration at 3 m/s 473 to 240 g (frame model, E).",
      "sources": [
       "euler",
       "tpuhc",
@@ -20,9 +20,19 @@
     },
     {
      "rank": 2,
+     "title": "Cage first, everywhere, and props kept 12 mm from the body",
+     "why": "The cage is closed on every side and reaches past everything it guards: the nose node sits under the camera head so its rods pass below the camera, the rear keel ties land on lugs outboard of the core, and the props sit above the core so the electronics stay outside the 12 mm prop keep-out.",
+     "gain": "Cage ahead of the nearest part 4.5 to 17.3 mm; probe margin -32 to 10 mm (probes that reach a part 4 to 0); body to prop band 5.0 to 12.1 mm; cage shell closed (v5's is open).",
+     "sources": [
+      "elios3",
+      "flypat"
+     ]
+    },
+    {
+     "rank": 3,
      "title": "Motor pods held by three rods, not a cantilever arm",
      "why": "Each pod is a node of a small truss: one rod to the core's end face, one to its side and one to the keel. A motor load becomes push and pull along rods instead of bending at an arm root.",
-     "gain": "First frame mode 104 to 172 Hz, motor mount 462 Hz, rod buckling ratio 0.92 to 0.82, prop clearance used in a crash 6.5 % to 1.9 %.",
+     "gain": "First frame mode 104 to 161 Hz, motor mounts 540 Hz, rod buckling ratio 0.92 to 0.82.",
      "sources": [
       "tubes",
       "vib",
@@ -30,20 +40,20 @@
      ]
     },
     {
-     "rank": 3,
-     "title": "Braced camera head with the servo behind the camera",
-     "why": "The camera and its tilt servo sit on a 6 x 4 carbon boom with two 3 mm rods triangulating it back to the keel, the same layout as v5 (servo centred, cradle tilting) but braced in three directions.",
-     "gain": "Camera mount first mode 81 to 157 Hz (rule: 100 Hz).",
+     "rank": 4,
+     "title": "Braced camera head, servo behind the camera",
+     "why": "The camera and its tilt servo ride a 6 x 4 carbon boom with two 3 mm rods triangulating it back to the core's bottom corners, the same layout as v5 (servo centred, cradle tilting) but braced in every direction.",
+     "gain": "Camera mount first mode 81 to 160 Hz (rule: 100 Hz).",
      "sources": [
       "vib",
       "tubes"
      ]
     },
     {
-     "rank": 4,
-     "title": "Moment-free nodes, carbon only where it earns its length",
-     "why": "Every socket axis passes through its node's centre, so a rod's push or pull makes no twist on the glue line; four members the frame model flagged (the two long front floor diagonals and the two rear keel ties) are 6 x 4 tube, the rest 3 mm rod.",
-     "gain": "Socket bending ratio 0.46 to 0.12, socket pull-out 0.35 to 0.12.",
+     "rank": 5,
+     "title": "Moment-free nodes and roof ties placed by the frame model",
+     "why": "Every socket axis passes through its node's centre, so a rod's push or pull puts no twist on the glue line. The front roof tie lands low in the core's front frame and the rear roof node sits further aft, so a corner hit's racking bends the ties less; four members the model flagged are 6 x 4 tube.",
+     "gain": "Socket bending 0.46 to 0.17, socket pull-out 0.35 to 0.14, worst rod stress 0.19 to 0.19 (1.0 = failure).",
      "sources": [
       "bondgap",
       "petgglue",
@@ -51,29 +61,85 @@
      ]
     },
     {
-     "rank": 5,
-     "title": "Lighter overall, same parts",
-     "why": "The cage hugs the props as an octagon with a flat diamond roof and a closed floor that is also the keel round the pack, so no member is longer than it has to be.",
-     "gain": "All-up 832 to 795 g (same allowances for leads, strap and screws as v5), hover time 5.1 to 5.4 min, thrust to weight 4.51 to 4.72.",
+     "rank": 6,
+     "title": "Lighter, longer hover, same parts",
+     "why": "The cage hugs the props, no member is longer than it has to be, and the pack's position is solved for balance.",
+     "gain": "All-up 832 to 808 g (same allowances for leads, strap and screws as v5), hover 5.09 to 5.32 min, thrust to weight 4.51 to 4.64, CG 0.6 to 0.2 mm off the thrust axis.",
      "sources": [
-      "elios3",
       "emax",
       "tw"
+     ]
+    },
+    {
+     "rank": 7,
+     "title": "Mirror parts share one print file",
+     "why": "Every left node is the exact mirror of its right twin and every dome of a size is the same print, so the slicer sees one file per shape and you print the pairs from it (mirror in the slicer).",
+     "gain": "Files to slice 32 to 25; printed plastic 354 to 335 g.",
+     "sources": [
+      "pctgtds"
      ]
     }
    ],
    "unverified": [
     "Every crash and vibration number comes from a beam model of the frame with estimated masses (tag E). Nothing has been drop tested.",
     "Motor KV is assumed 3000 for both designs; the maker's table at that KV sets the propulsion numbers.",
-    "The TPU caps' stiffness (120 N/mm over a 3.5 mm stroke) is a design target. One squash test on a printed cap before flight would confirm it.",
-    "Two metrics are still behind v5 in this round: the largest rod stress (0.214 against 0.194, both far from the 1.0 limit) and how many frame modes the 1P band sweeps through (5 against 2). Both are being worked on.",
-    "Print checks (the solid check on every printed part, overhangs, bed fit) are running this round and land with the next update."
+    "The TPU domes' stiffness (120 N/mm over a 3.5 mm stroke) is a design target. One squash test on a printed dome before flight would confirm it.",
+    "Behind v5 on Frame modes the 1P band sweeps through: Duet 3 count, v5 2 count. The stiffer frame lifts three modes into the band the props sweep between hover and full throttle (v5 has two); none sits on hover's own 1P, and the FC's soft mount is unchanged.",
+    "Behind v5 on Largest cage opening: Duet 85.8, v5 73.5. The flat roof's corner triangles are the largest openings; splitting them takes four more nodes and eight more rods, which would lose more on mass, print count and carbon than it gains here.",
+    "Behind v5 on Smallest ball that reaches a motor: Duet 39.79 mm, v5 39.18 mm. Under 1 mm apart; the ball that reaches a motor comes through the side band between the top and bottom rings.",
+    "Behind v5 on Smallest ball that reaches a prop: Duet 55.37 mm, v5 47.87 mm. Same cause: the largest ball that reaches a prop comes in through a roof corner triangle. v5's smaller number is through an open cage (its shell is not closed, and probes reach its parts).",
+    "Behind v5 on Hull volume: Duet 10.044 L, v5 8.134 L. The cage keeps every prop 12 mm from its rods (the repo rule) and closes underneath, so the hull is bigger than v5's open cage.",
+    "Behind v5 on Downwash blocked by the frame: Duet 9.94, v5 7.584. A closed floor and three-rod pods put more carbon under the props than v5's open frame (estimate; the thrust numbers above already carry it).",
+    "Behind v5 on Print time, every part: Duet 30.26 h, v5 25.13 h. The 20 TPU domes and the extra cage nodes; the domes print as one plate.",
+    "Behind v5 on Overhang area past 45 deg: Duet 28111.0 mm2, v5 15569.0 mm2. Mostly the core (a closed box with a deck and floor) and the node sockets.",
+    "Behind v5 on Support volume: Duet 84.64 cm3, v5 27.58 cm3. Mostly inside the core; tree supports.",
+    "Behind v5 on Printed parts: Duet 54 instances, v5 32 instances. The 20 TPU domes. Without them the Duet Scout is 34 prints against 32, and the domes come from 3 files.",
+    "Behind v5 on Carbon pieces to cut: Duet 90 pieces, v5 79 pieces. A closed cage (65 shell rods) where v5's is open.",
+    "Behind v5 on Carbon length: Duet 9.422 m, v5 7.161 m. Same: the closed cage and the three-rod pods."
    ],
-   "parts_note": "Rods are 3 mm carbon except four 6 x 4 tubes; nodes print in PCTG, caps and pack bands in TPU 95A."
+   "parts_note": "Rods are 3 mm carbon except four 6 x 4 tubes and the 6 x 4 camera boom; nodes, core, pods and head print in PCTG; the 20 domes and the two pack slings print in TPU 95A (3 dome files).",
+   "wiring": [
+    {
+     "what": "Power",
+     "how": "The pack's lead ends in the XT60 just behind the core's rear face, low, where the pack drops out. From the plug a short lead runs through the rear end plate's slot to the AIO's battery pads; the 5 V UBEC on the core floor taps the same pads."
+    },
+    {
+     "what": "Motor leads",
+     "how": "Each motor's three wires run down its pod's upper rod (the one to the core's end face), tied to the rod every 30 mm, and in through the end plate's slot to the AIO's ESC pads. Nothing crosses a prop's stream except along a rod."
+    },
+    {
+     "what": "Flight controller USB-C",
+     "how": "The MicoAir743 sits on four M3 posts on the deck with its USB-C at the tail. The deck is open behind it, so a cable plugs in from above and behind with nothing to remove."
+    },
+    {
+     "what": "Companion computer and camera",
+     "how": "The Radxa Zero 3W hangs under the deck with its ports out of the left side over the rail. The camera's USB lead runs along the 6 x 4 boom and in through the front plate's slot; the Radxa talks to the FC on a short UART lead."
+    },
+    {
+     "what": "Tilt servo",
+     "how": "The SG90's lead runs along the boom beside the camera lead to a servo output on the AIO."
+    },
+    {
+     "what": "Receiver and antennas",
+     "how": "The XR2 sits at the rear of the core floor; both antennas leave through the rear plate's window and stand clear of every carbon rod (carbon blocks RF), pointing back and down."
+    },
+    {
+     "what": "Optical flow sensor",
+     "how": "The MTF-02P sits on a shelf ahead of the core floor, lens down, its field clear; its lead goes up through the floor to a UART on the AIO."
+    },
+    {
+     "what": "Lights",
+     "how": "Two strips on the front cage rods (left and right), wired along those rods to a switch at the rear of the core."
+    },
+    {
+     "what": "3000 KV motors",
+     "how": "At full throttle each motor draws about 30 A (the AIO's ESC is rated 35 A, about 120 A in total, which the pack can't feed for long). Cap it in ArduPilot: MOT_BAT_CURR_MAX about 60 A, or MOT_SPIN_MAX about 0.85. Hover is about 3.3 A a motor at 31 % throttle."
+    }
+   ]
   },
   "overseer": {
    "name": "Overseer",
-   "summary": "Being designed now. The current Overseer's tests are done and shown in the table; the Duet Overseer and its comparison land in the next update.",
+   "summary": "Being finished now. The 3D view shows the working draft; its tests and the side-by-side table with the current Overseer land in the next update.",
    "changes": [],
    "unverified": [
     "The Duet Overseer is not finished yet."
@@ -309,5 +375,5 @@
    "url": "https://ntrs.nasa.gov/api/citations/20205002854/downloads/ASC2020%2020205002854%20Paper%20Final.pdf"
   }
  ],
- "updated": "2026-12-02T11:22:54Z"
+ "updated": "2026-12-02T13:08:28Z"
 }

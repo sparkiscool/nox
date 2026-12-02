@@ -283,7 +283,7 @@ def run_case(model, case, k_factor="pinned", v_ref=3.0, max_events=500):
 
 def t4(model, k_factor="pinned", v_ref=3.0, corners=True, log=None):
     """test T4 over the 14 crash directions (one solve per contact face) and, reported apart, the corner hits"""
-    N = model.X[model.contact_nodes]; cg = model.cg
+    N = model.contact_X; cg = model.cg
     per_dir, faces = [], {}
     for d in F.crash_dirs():
         touch, nrm = F.contact(N, d, cg); key = tuple(sorted(touch))

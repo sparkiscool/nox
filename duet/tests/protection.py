@@ -81,7 +81,9 @@ def disc_parts(M):
 
 def t6_manifest(M):
     names = {p["name"] for p in M["parts"]}
-    return dict(M, parts=M["parts"] + [d for d in disc_parts(M) if d["name"] not in names])
+    # a design that already carries its swept prop as a part (Duet: "prop k (...)") gets no second disc on top of it
+    have = lambda d: d["name"] in names or any(n.startswith(d["name"].replace(" swept disc", " (")) for n in names)
+    return dict(M, parts=M["parts"] + [d for d in disc_parts(M) if not have(d)])
 
 
 def summarize_sc(res):

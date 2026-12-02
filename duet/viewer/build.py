@@ -660,6 +660,12 @@ def render(metrics, content, mans, cur_mans, cfg, problems):
         f'<article class="inn"><h3>{T(i.get("title"))}</h3><p>{T(i.get("what"))}</p>'
         f'<p class="muted"><b>Why</b> {T(i.get("why"))}</p></article>' for i in dec) or '<p class="muted">None listed yet.</p>'
     hd["PARTS"] = "".join(parts_block(d, mans.get(d["key"]), cur_mans.get(d["key"]), dcs.get(d["key"]) or {}) for d in DRONES)
+    def wiring_block(drone, dc):
+        rows = dc.get("wiring") or []
+        items = "".join(f'<li><div class="rb"><h4>{T(w.get("what"))}</h4><p>{T(w.get("how"))}</p></div></li>' for w in rows)
+        return (f'<div class="col"><h3>{T(dc.get("name") or drone["name"])}</h3>'
+                f'<ol class="ranked">{items or "<li class=muted>Not listed yet.</li>"}</ol></div>')
+    hd["WIRING"] = "".join(wiring_block(d, dcs.get(d["key"]) or {}) for d in DRONES)
     ups = content.get("upgrades") or []
     hd["UPGRADES"] = ('<div class="scroll"><table class="up stack"><thead><tr><th scope="col">Part</th><th scope="col">Replaces</th>'
                       '<th scope="col">Why</th><th scope="col">Gain</th><th scope="col">Price</th></tr></thead><tbody>' +

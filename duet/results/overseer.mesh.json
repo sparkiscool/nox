@@ -3289,7 +3289,835 @@
    "tag": "M",
    "better": "lower",
    "unit": "m"
+  },
+  "prop_clearance_body_mm": {
+   "value": 2.09,
+   "tag": "M",
+   "better": "higher",
+   "unit": "mm (least body part to a swept band; rule 12)",
+   "part": "top cover (translucent PCTG, N logo)",
+   "under_rule": 1
+  },
+  "prop_clearance_cage_mm": {
+   "value": 14.53,
+   "tag": "M",
+   "better": "higher",
+   "unit": "mm (least cage part to a swept band)",
+   "part": "spokes, ties, head rods"
   }
  },
- "seconds": 905.2
+ "seconds": 905.2,
+ "clearance": {
+  "test": "T6 prop keep-out",
+  "rule_mm": 12.0,
+  "manifest": {
+   "manifest": "/home/claude/sparkiscool/noxen/systems/overseer.assembly.json",
+   "overlay": "duet/tests/baselines/overseer.overlay.json",
+   "overlay_note": "Overseer baseline overlay (Duet harness): only the props list (the swept discs r 127 at z 82 over each motor, tools/props.py, overseer.cage.json motors_xy); the manifest's protect flags, openings, cg_ref and cage_shell are Spark's own. T6 adds the swept discs as protected parts (the blade meshes are the look, not the keep-out: tools/props.py). CG fix: in Spark's manifest arm_3 and arm_4_pad carry their cg already mirrored to -y AND a mirror pose, and system_check maps cg through the pose (cg is in the part frame), so both land at +y and the CG reads 14.2 mm left (declared run); here their cg is given in the part frame (+y) so the pose puts them at -y (t6 run)."
+  },
+  "seconds": 6.5,
+  "body": {
+   "min_mm": 2.09,
+   "part": "top cover (translucent PCTG, N logo)",
+   "under_rule": [
+    [
+     "top cover (translucent PCTG, N logo)",
+     2.09
+    ]
+   ],
+   "worst5": [
+    [
+     "top cover (translucent PCTG, N logo)",
+     2.09
+    ],
+    [
+     "head mount (L2 + both cameras + node 17)",
+     12.09
+    ],
+    [
+     "FC stack (MicoAir743-Lite on 55A 4-in-1)",
+     14.58
+    ],
+    [
+     "wires (red leads)",
+     17.29
+    ],
+    [
+     "camera left",
+     21.31
+    ]
+   ]
+  },
+  "cage": {
+   "min_mm": 14.53,
+   "part": "spokes, ties, head rods",
+   "under_rule": [],
+   "worst5": [
+    [
+     "spokes, ties, head rods",
+     14.53
+    ],
+    [
+     "cage shell tubes",
+     21.17
+    ],
+    [
+     "cage node 20",
+     26.26
+    ],
+    [
+     "cage node 7",
+     29.16
+    ],
+    [
+     "cage node 15",
+     33.67
+    ]
+   ]
+  },
+  "rows": [
+   {
+    "part": "cage shell tubes",
+    "category": "cage",
+    "clearance_mm": 21.17,
+    "at": {
+     "prop": 3,
+     "at": [
+      352.5,
+      -124.1,
+      91.9
+     ]
+    },
+    "tag": "M"
+   },
+   {
+    "part": "cage node 0",
+    "category": "cage",
+    "clearance_mm": 134.65,
+    "at": {
+     "prop": 2,
+     "at": [
+      -92.9,
+      -155.4,
+      -56.7
+     ]
+    },
+    "tag": "M"
+   },
+   {
+    "part": "cage node 1",
+    "category": "cage",
+    "clearance_mm": 136.35,
+    "at": {
+     "prop": 2,
+     "at": [
+      37.1,
+      -148.2,
+      -58.4
+     ]
+    },
+    "tag": "M"
+   },
+   {
+    "part": "cage node 2",
+    "category": "cage",
+    "clearance_mm": 134.63,
+    "at": {
+     "prop": 3,
+     "at": [
+      164.4,
+      -27.0,
+      -56.6
+     ]
+    },
+    "tag": "M"
+   },
+   {
+    "part": "cage node 3",
+    "category": "cage",
+    "clearance_mm": 136.35,
+    "at": {
+     "prop": 1,
+     "at": [
+      37.1,
+      148.2,
+      -58.4
+     ]
+    },
+    "tag": "M"
+   },
+   {
+    "part": "cage node 4",
+    "category": "cage",
+    "clearance_mm": 134.65,
+    "at": {
+     "prop": 1,
+     "at": [
+      -92.9,
+      155.4,
+      -56.7
+     ]
+    },
+    "tag": "M"
+   },
+   {
+    "part": "cage node 5",
+    "category": "cage",
+    "clearance_mm": 145.47,
+    "at": {
+     "prop": 1,
+     "at": [
+      -218.0,
+      45.0,
+      -60.0
+     ]
+    },
+    "tag": "M"
+   },
+   {
+    "part": "cage node 6",
+    "category": "cage",
+    "clearance_mm": 42.14,
+    "at": {
+     "prop": 0,
+     "at": [
+      187.9,
+      305.6,
+      98.9
+     ]
+    },
+    "tag": "M"
+   },
+   {
+    "part": "cage node 7",
+    "category": "cage",
+    "clearance_mm": 29.16,
+    "at": {
+     "prop": 0,
+     "at": [
+      187.5,
+      2.9,
+      113.1
+     ]
+    },
+    "tag": "M"
+   },
+   {
+    "part": "cage node 8",
+    "category": "cage",
+    "clearance_mm": 42.14,
+    "at": {
+     "prop": 3,
+     "at": [
+      187.9,
+      -305.6,
+      98.9
+     ]
+    },
+    "tag": "M"
+   },
+   {
+    "part": "cage node 9",
+    "category": "cage",
+    "clearance_mm": 45.54,
+    "at": {
+     "prop": 2,
+     "at": [
+      -63.4,
+      -297.9,
+      118.7
+     ]
+    },
+    "tag": "M"
+   },
+   {
+    "part": "cage node 10",
+    "category": "cage",
+    "clearance_mm": 45.54,
+    "at": {
+     "prop": 1,
+     "at": [
+      -63.4,
+      297.9,
+      118.7
+     ]
+    },
+    "tag": "M"
+   },
+   {
+    "part": "cage node 11",
+    "category": "cage",
+    "clearance_mm": 73.56,
+    "at": {
+     "prop": 1,
+     "at": [
+      -63.6,
+      321.3,
+      29.2
+     ]
+    },
+    "tag": "M"
+   },
+   {
+    "part": "cage node 12",
+    "category": "cage",
+    "clearance_mm": 73.56,
+    "at": {
+     "prop": 2,
+     "at": [
+      -63.6,
+      -321.3,
+      29.2
+     ]
+    },
+    "tag": "M"
+   },
+   {
+    "part": "cage node 13",
+    "category": "cage",
+    "clearance_mm": 77.69,
+    "at": {
+     "prop": 1,
+     "at": [
+      -277.7,
+      143.3,
+      78.6
+     ]
+    },
+    "tag": "M"
+   },
+   {
+    "part": "cage node 14",
+    "category": "cage",
+    "clearance_mm": 77.69,
+    "at": {
+     "prop": 2,
+     "at": [
+      -277.7,
+      -143.3,
+      78.6
+     ]
+    },
+    "tag": "M"
+   },
+   {
+    "part": "cage node 15",
+    "category": "cage",
+    "clearance_mm": 33.67,
+    "at": {
+     "prop": 0,
+     "at": [
+      349.9,
+      183.1,
+      110.2
+     ]
+    },
+    "tag": "M"
+   },
+   {
+    "part": "cage node 16",
+    "category": "cage",
+    "clearance_mm": 33.67,
+    "at": {
+     "prop": 3,
+     "at": [
+      349.9,
+      -183.1,
+      110.2
+     ]
+    },
+    "tag": "M"
+   },
+   {
+    "part": "cage node 18",
+    "category": "cage",
+    "clearance_mm": 84.79,
+    "at": {
+     "prop": 0,
+     "at": [
+      334.5,
+      217.5,
+      -3.5
+     ]
+    },
+    "tag": "M"
+   },
+   {
+    "part": "cage node 19",
+    "category": "cage",
+    "clearance_mm": 84.79,
+    "at": {
+     "prop": 3,
+     "at": [
+      334.5,
+      -217.5,
+      -3.5
+     ]
+    },
+    "tag": "M"
+   },
+   {
+    "part": "cage node 20",
+    "category": "cage",
+    "clearance_mm": 26.26,
+    "at": {
+     "prop": 2,
+     "at": [
+      -162.0,
+      -23.1,
+      103.6
+     ]
+    },
+    "tag": "M"
+   },
+   {
+    "part": "cage node 21 (rear camera node)",
+    "category": "cage",
+    "clearance_mm": 83.33,
+    "at": {
+     "prop": 2,
+     "at": [
+      -228.2,
+      -3.8,
+      51.7
+     ]
+    },
+    "tag": "M"
+   },
+   {
+    "part": "spokes, ties, head rods",
+    "category": "cage",
+    "clearance_mm": 14.53,
+    "at": {
+     "prop": 0,
+     "at": [
+      161.7,
+      5.3,
+      88.4
+     ]
+    },
+    "tag": "M"
+   },
+   {
+    "part": "head mount (L2 + both cameras + node 17)",
+    "category": "body",
+    "clearance_mm": 12.09,
+    "at": {
+     "prop": 0,
+     "at": [
+      308.1,
+      45.6,
+      88.7
+     ]
+    },
+    "tag": "M"
+   },
+   {
+    "part": "Unitree L2",
+    "category": "body",
+    "clearance_mm": 52.43,
+    "at": {
+     "prop": 0,
+     "at": [
+      332.4,
+      28.2,
+      45.9
+     ]
+    },
+    "tag": "M"
+   },
+   {
+    "part": "camera left",
+    "category": "body",
+    "clearance_mm": 21.31,
+    "at": {
+     "prop": 0,
+     "at": [
+      319.2,
+      43.7,
+      83.0
+     ]
+    },
+    "tag": "M"
+   },
+   {
+    "part": "camera right",
+    "category": "body",
+    "clearance_mm": 21.31,
+    "at": {
+     "prop": 3,
+     "at": [
+      319.2,
+      -43.7,
+      83.0
+     ]
+    },
+    "tag": "M"
+   },
+   {
+    "part": "top plate",
+    "category": "body",
+    "clearance_mm": 31.5,
+    "at": {
+     "prop": 1,
+     "at": [
+      -44.7,
+      51.7,
+      46.5
+     ]
+    },
+    "tag": "M"
+   },
+   {
+    "part": "bottom plate",
+    "category": "body",
+    "clearance_mm": 78.07,
+    "at": {
+     "prop": 1,
+     "at": [
+      -86.1,
+      9.8,
+      0.0
+     ]
+    },
+    "tag": "M"
+   },
+   {
+    "part": "arm 1 root",
+    "category": "body",
+    "clearance_mm": 32.99,
+    "at": {
+     "prop": 1,
+     "at": [
+      30.9,
+      50.6,
+      46.5
+     ]
+    },
+    "tag": "M"
+   },
+   {
+    "part": "arm 1 pad",
+    "category": "body",
+    "clearance_mm": 33.0,
+    "at": {
+     "prop": 0,
+     "at": [
+      187.0,
+      139.3,
+      45.0
+     ]
+    },
+    "tag": "M"
+   },
+   {
+    "part": "arm 2",
+    "category": "body",
+    "clearance_mm": 31.5,
+    "at": {
+     "prop": 1,
+     "at": [
+      -51.1,
+      31.5,
+      46.5
+     ]
+    },
+    "tag": "M"
+   },
+   {
+    "part": "arm 3",
+    "category": "body",
+    "clearance_mm": 31.5,
+    "at": {
+     "prop": 2,
+     "at": [
+      -51.1,
+      -31.5,
+      46.5
+     ]
+    },
+    "tag": "M"
+   },
+   {
+    "part": "arm 4 root",
+    "category": "body",
+    "clearance_mm": 32.99,
+    "at": {
+     "prop": 2,
+     "at": [
+      30.9,
+      -50.6,
+      46.5
+     ]
+    },
+    "tag": "M"
+   },
+   {
+    "part": "arm 4 pad",
+    "category": "body",
+    "clearance_mm": 33.0,
+    "at": {
+     "prop": 3,
+     "at": [
+      187.0,
+      -139.3,
+      45.0
+     ]
+    },
+    "tag": "M"
+   },
+   {
+    "part": "FC mount",
+    "category": "body",
+    "clearance_mm": 24.11,
+    "at": {
+     "prop": 1,
+     "at": [
+      -2.5,
+      25.3,
+      55.0
+     ]
+    },
+    "tag": "M"
+   },
+   {
+    "part": "FC stack (MicoAir743-Lite on 55A 4-in-1)",
+    "category": "body",
+    "clearance_mm": 14.58,
+    "at": {
+     "prop": 1,
+     "at": [
+      0.0,
+      25.5,
+      66.1
+     ]
+    },
+    "tag": "M"
+   },
+   {
+    "part": "ESC cap",
+    "category": "body",
+    "clearance_mm": 24.41,
+    "at": {
+     "prop": 1,
+     "at": [
+      -62.0,
+      1.9,
+      56.2
+     ]
+    },
+    "tag": "M"
+   },
+   {
+    "part": "Pi 5 + Active Cooler",
+    "category": "body",
+    "clearance_mm": 52.8,
+    "at": {
+     "prop": 1,
+     "at": [
+      -56.5,
+      25.5,
+      25.2
+     ]
+    },
+    "tag": "M"
+   },
+   {
+    "part": "Pi 5 Active Cooler (fins and fan)",
+    "category": "body",
+    "clearance_mm": 54.69,
+    "at": {
+     "prop": 1,
+     "at": [
+      -37.0,
+      21.2,
+      23.3
+     ]
+    },
+    "tag": "M"
+   },
+   {
+    "part": "UBEC 5 V",
+    "category": "body",
+    "clearance_mm": 72.91,
+    "at": {
+     "prop": 2,
+     "at": [
+      34.0,
+      -18.0,
+      14.0
+     ]
+    },
+    "tag": "M"
+   },
+   {
+    "part": "buck 12 V",
+    "category": "body",
+    "clearance_mm": 76.66,
+    "at": {
+     "prop": 1,
+     "at": [
+      35.0,
+      18.0,
+      10.1
+     ]
+    },
+    "tag": "M"
+   },
+   {
+    "part": "RX XR2",
+    "category": "body",
+    "clearance_mm": 25.4,
+    "at": {
+     "prop": 1,
+     "at": [
+      -24.4,
+      39.8,
+      52.6
+     ]
+    },
+    "tag": "M"
+   },
+   {
+    "part": "flow MTF-02P",
+    "category": "body",
+    "clearance_mm": 91.31,
+    "at": {
+     "prop": 0,
+     "at": [
+      104.8,
+      8.0,
+      -4.6
+     ]
+    },
+    "tag": "M"
+   },
+   {
+    "part": "wires (black leads)",
+    "category": "body",
+    "clearance_mm": 23.0,
+    "at": {
+     "prop": 2,
+     "at": [
+      -74.2,
+      -36.9,
+      55.0
+     ]
+    },
+    "tag": "M"
+   },
+   {
+    "part": "wires (red leads)",
+    "category": "body",
+    "clearance_mm": 17.29,
+    "at": {
+     "prop": 2,
+     "at": [
+      -0.3,
+      -26.9,
+      62.2
+     ]
+    },
+    "tag": "M"
+   },
+   {
+    "part": "hub deck",
+    "category": "body",
+    "clearance_mm": 69.02,
+    "at": {
+     "prop": 3,
+     "at": [
+      102.0,
+      -2.7,
+      25.5
+     ]
+    },
+    "tag": "M"
+   },
+   {
+    "part": "base",
+    "category": "body",
+    "clearance_mm": 68.9,
+    "at": {
+     "prop": 2,
+     "at": [
+      -109.9,
+      -21.5,
+      9.1
+     ]
+    },
+    "tag": "M"
+   },
+   {
+    "part": "flow clip",
+    "category": "body",
+    "clearance_mm": 86.87,
+    "at": {
+     "prop": 0,
+     "at": [
+      98.5,
+      20.1,
+      -2.1
+     ]
+    },
+    "tag": "M"
+   },
+   {
+    "part": "camera rear (floor and behind)",
+    "category": "body",
+    "clearance_mm": 101.81,
+    "at": {
+     "prop": 2,
+     "at": [
+      -244.5,
+      -19.0,
+      18.5
+     ]
+    },
+    "tag": "M"
+   },
+   {
+    "part": "top cover (translucent PCTG, N logo)",
+    "category": "body",
+    "clearance_mm": 2.09,
+    "at": {
+     "prop": 1,
+     "at": [
+      -15.6,
+      24.8,
+      76.4
+     ]
+    },
+    "tag": "M"
+   },
+   {
+    "part": "battery tray (zip ties, on the base's 4 M3)",
+    "category": "body",
+    "clearance_mm": 86.1,
+    "at": {
+     "prop": 1,
+     "at": [
+      -85.0,
+      27.5,
+      -8.1
+     ]
+    },
+    "tag": "M"
+   },
+   {
+    "part": "battery: Zeee 4S 5200 (138 x 47 x 48 E, 475 g E)",
+    "category": "body",
+    "clearance_mm": 92.1,
+    "at": {
+     "prop": 1,
+     "at": [
+      -78.0,
+      23.5,
+      -14.1
+     ]
+    },
+    "tag": "E"
+   }
+  ]
+ }
 }
