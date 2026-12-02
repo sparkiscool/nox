@@ -49,6 +49,15 @@ SECTIONS.setdefault("tube64m", dict(SECTIONS["tube64"], depth=22.0))
 # the three floor ties (BM to the nose hub CBF, B3 to the rear hubs CBR+-): 12 mm (2 d) sockets, so the core's hub sleeves, which
 # point fore and aft along the spine, keep the core inside the A1 mini's 180 bed (with 24 mm sockets it was 199.7 long)
 SECTIONS.setdefault("tube64t", dict(SECTIONS["tube64"], depth=12.0))
+# socket depths from the system model (r4, 2 Dec): at the 35 g crash the worst socket reads moment util 0.09 (3.6 MPa at the mouth,
+# p = 6M / (d L^2), against the research's 20 MPa, util 0.5) and pullout 0.19, so the 24 and 22 mm sleeves were far deeper than
+# the loads need; both go to 3 d (18 mm), the research's bond floor (materials_and_joints.md rule 24). tube64s (15) and tube64t
+# (12) stay under it as before (fit R2 / core and the core's 180 bed). DUET_DEPTHS="tube64=18,tube64m=18" overrides (variants).
+DEPTHS = dict(tube64=18.0, tube64m=18.0)
+if os.environ.get("DUET_DEPTHS"):
+    DEPTHS.update({k.strip(): float(v) for k, v in (kv.split("=") for kv in os.environ["DUET_DEPTHS"].split(",") if kv.strip())})
+for _k, _v in DEPTHS.items():
+    SECTIONS[_k]["depth"] = _v
 P = dict(
     A=133.35,                    # motor offset on x and y: tip gap 12.7 = 0.05 D (was 139.5, 0.1 D; r4: smaller, 2 Dec)
     R=127.0, HALF_T=7.0,         # 1045 swept radius, band half thickness (overseer.cage.json, the baseline's protected disc)
@@ -72,8 +81,8 @@ P = dict(
     ZK=-118.0,                   # foot node centre; its crusher reaches FOOT_L lower
     CORE=dict(L=130.0, w=34.0, z0=-66.0, z1=-20.0),   # printed core (spine in the wash-free strip)
     PACK=dict(L=138.0, W=47.0, H=48.0, m=475.0, ztop=-72.0),       # Zeee 4S 5200 (brief E)
-    XP=-132.03,                  # pack centre x: solved for balance by balanced() with XP None (-132.03 on the r4 build: domes
-    # and the 0.05 D gap; -133.83 before); held here so the print files stay the solid-checked ones (CG 0.07 mm off, pack in)
+    XP=-129.02,                  # pack centre x: solved for balance by balanced() with XP None (-129.02 on the r4 build: domes,
+    # the 0.05 D gap and 18 mm sockets; -132.03 with 24 mm, -133.83 in r3); held here so the print files stay the solid-checked ones
     PRELOAD_G=10.0, STROKE=12.0, K_AFTER=9.0,                      # floating seat (E): two closed bands 2.4 x 8, 250 long, 5 % pre-stretch
     L2=dict(base=(293.85, 0.0, -20.0), tilt=15.0, side=75.0, h=65.0, m=230.0, half=75.0),   # base 17 mm ahead of the front
     # flat: the front rim node B7 (283) then sits clear behind the field cone and carries its own dome

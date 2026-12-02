@@ -29,11 +29,12 @@ What changed from r3, for the domes study (2 Dec) and a smaller drone:
 3. **Roof spine in.** With the props 12.7 apart the free cross along the x axis is narrow beside the motors, so the ties that cross the prop plane there were 6.0 to 9.8 mm from the swept bands. R0 moved from x 105 to 65 and R2 from -105 to -50, the rear roof tie's core hub CTR from x -107.5 to -97 and 1.3 mm deeper (10.5 under the core's top, so its R2 socket's top stands 12.1 mm off band 2), and the front one CTF from 10 mm behind the core's front to 4 mm ahead of it (on the nose over CBF), so the V R2-CTF / R2-CTR still opens 25 deg at R2 (at 14 deg R2's tie sockets ran down into the core). Every rod is 12.9 mm or more from the bands (12 mm rule).
 4. **Front foot-tie hubs CKF+- 3 mm lower** (6 under the core's top, was 3): the rear props' discs now pass over the core's front corners, and the hubs' tops stood 9.6 mm off band 2 (12 mm rule). The 12 V buck under the CKF- hub sits 1 mm lower (1 mm over the FC stack; at the shelf it met the hub, 0.9 mm3).
 5. **Dome seats from `domes.seat` (4cdaa82):** a 2.2 mm foot ring on a 45 deg cone root (the 1.6 mm ring left a 1.58 mm wall: solid check FAIL on 8 node files). A node whose cone root leaves a sealed sliver (`domes.inner_shells`) is rebuilt on a sphere root; none needed it.
-6. **Pack x re-solved:** -132.03 (was -133.83), held in P.
+6. **Pack x re-solved:** -129.02 (-132.03 with the 24 mm sockets, -133.83 in r3), held in P.
+7. **Socket depths from the system model.** At the 35 g crash the worst 6 x 4 socket read moment util 0.09 (3.6 MPa at the mouth, p = 6M / (d L^2), against the research's 20 MPa = util 0.5) and pullout 0.19 with 24 mm sleeves, far deeper than the loads need (about 9 mm). `tube64` (24) and `tube64m` (22) go to 3 d, 18 mm, the research's bond floor (materials_and_joints.md rule 24), set Overseer-local by `DEPTHS` in design.py (env `DUET_DEPTHS` for variants). `tube64s` (15) and `tube64t` (12) stay under the floor as before (fit R2 / core, the core's 180 bed). At 18 mm the worst socket reads moment 0.11 (4.5 MPa) and pullout 0.23. Variants (build + struct, E / F): 24 mm 2873.4 g, 22 mm 2835.8, 20 mm 2797.2, 18 mm 2757.7 g (-115.7 g); every corner goes up (B7 1.69 -> 1.74, the roof corners 2.59 -> 2.64), the L2 mode 79.9 -> 85.1 Hz and T3 0.974 -> 0.934, but the face minimum drops 2.70 -> 2.62 m/s (22 mm already 2.68): it is the nose-on hit where the floating pack's bands reach their stop, set by how hard the lighter frame stops on the same domes, not by a socket (a tighter band, 11 g preload, gives 2.63).
 
-Results (struct F / E, mesh M): all-up 2873.4 g (r3 2870.2), CG 0.07 mm off pack in, 28.6 pack out. T3 worst 0.974. T4 worst face 2.70 m/s (nose-on, the pack's bands reach their stop), mean 3.86, single-node corner 1.69 (B7: its thin shell bottoms out and the keel tie B7-BM buckles; every other corner is 2.59 m/s or more). L2 mount mode 79.9 Hz (r3 78.0). Prop keep-out: body 12.1 mm (the core's rear corner), cage 12.88 (node R0), rods 12.9. Downwash 8.12 % of hover (r3 8.27). Cage first 23.3 mm, probes 16.8, fit 0.0 mm3, solid check 0 fails, every print on the bed. Extents 677 x 621 x 217 mm (r3 689 x 633 x 219). The metrics table and the carbon cut list below are r3's: `duet/results/compare.json` has r4's metrics, and the assembly's `carbon` list r4's cuts (94 pieces, 16.54 m, shortest 39.5).
+Results (struct F / E, mesh M; 18 mm sockets): all-up 2757.7 g (r3 2870.2), T/W 1.97, hover 514 W, 7.19 min. CG 0.08 mm off pack in, 29.4 pack out. T3 worst 0.934. T4 worst face 2.62 m/s (nose-on, the pack's bands reach their stop), mean 3.84, single-node corner 1.74 (B7: its thin shell bottoms out and the keel tie B7-BM buckles; every other corner is 2.64 m/s or more). L2 mount mode 85.1 Hz (r3 78.0). Prop keep-out: body 12.1 mm (the core's rear corner), cage 12.95, rods 12.9. Downwash 7.89 % of hover (r3 8.27). Cage first 23.3 mm, probes pass, fit 0.0 mm3, solid check 0 fails, every print on the bed. Extents 677 x 621 x 217 mm (r3 689 x 633 x 219). The metrics table and the carbon cut list below are r3's: `duet/results/compare.json` has r4's metrics, and the assembly's `carbon` list r4's cuts (94 pieces, 16.54 m, shortest 39.5).
 
-Against r3 in `compare.py`: the filled domes are stiffer and shorter than the hollow shells, so at 3 m/s the worst hit reads 175.6 g and 3262 N peak (r3 52.5 g, 642 N; struct F / E). The frame's own first mode is unchanged (146.3 Hz); the 11 new modes at 186 to 190 Hz that the 1P band flags are each dome's own mass on its law's first slope (the frame model lumps the dome at its tip node). Printed mass and print time read high because the harness counts each dome as a solid mesh: the 20 domes are 652.9 g solid against 194.0 g printed at their infill (M / E), so the real printed mass is about 1135 g.
+Against r3 in `compare.py` (24 mm socket build): the filled domes are stiffer and shorter than the hollow shells, so at 3 m/s the worst hit reads 175.6 g and 3262 N peak (r3 52.5 g, 642 N; struct F / E). The frame's own first mode is unchanged (146.3 Hz); the 11 new modes at 186 to 190 Hz that the 1P band flags are each dome's own mass on its law's first slope (the frame model lumps the dome at its tip node). Printed mass and print time read high because the harness counts each dome as a solid mesh: the 20 domes are 652.9 g solid against 194.0 g printed at their infill (M / E), so the real printed mass is about 1135 g.
 
 ## Round 3
 
@@ -230,17 +231,17 @@ There are 53 printed parts in 29 print files. Every file reads PASS on Spark's `
 
 | Part | Qty | Material | g each | File |
 |---|---|---|---|---|
-| core (spine, FC and Pi posts, cone seat, band hooks, tie hubs) | 1 | PCTG | 140.9 | core.stl |
-| head mount (L2 and front cameras) | 1 | PCTG | 64.8 | head_mount.stl |
+| core (spine, FC and Pi posts, cone seat, band hooks, tie hubs) | 1 | PCTG | 133.0 | core.stl |
+| head mount (L2 and front cameras) | 1 | PCTG | 57.7 | head_mount.stl |
 | pack cartridge | 1 | PCTG | 31.8 | pack_cartridge.stl |
 | rear camera plate | 1 | PCTG | 2.9 | rear_camera_plate.stl |
-| motor pods 1 and 4 | 2 | PCTG | 15.6 | motor_pod_1.stl, motor_pod_4.stl |
-| motor pods 2 and 3 | 2 | PCTG | 15.0 | motor_pod_2.stl, motor_pod_3.stl |
-| roof nodes T0 to T7 | 8 | PCTG | 21.6 to 27.4 | node_t0..t3.stl (T4 to T7 are mirrors) |
-| rim nodes B0, B1, B2, B3, B7 (+ mirrors B4, B5, B6) | 8 | PCTG | 21.4 to 40.1 | node_b0, b1, b2, b3, b7.stl |
-| roof spine nodes R0, R2 | 2 | PCTG | 34.7, 32.3 | node_r0.stl, node_r2.stl |
-| foot nodes K0 to K3 | 4 | PCTG | 24.5, 21.0 | node_k0.stl, node_k1.stl (K3, K2 are mirrors) |
-| keel node BM (with the flow sensor tray and skirt) | 1 | PCTG | 41.4 | node_bm.stl |
+| motor pods 1 and 4 | 2 | PCTG | 13.6 | motor_pod_1.stl, motor_pod_4.stl |
+| motor pods 2 and 3 | 2 | PCTG | 13.2 | motor_pod_2.stl, motor_pod_3.stl |
+| roof nodes T0 to T7 | 8 | PCTG | 18.3 to 23.4 | node_t0..t3.stl (T4 to T7 are mirrors) |
+| rim nodes B0, B1, B2, B3, B7 (+ mirrors B4, B5, B6) | 8 | PCTG | 18.1 to 33.5 | node_b0, b1, b2, b3, b7.stl |
+| roof spine nodes R0, R2 | 2 | PCTG | 29.3, 27.4 | node_r0.stl, node_r2.stl |
+| foot nodes K0 to K3 | 4 | PCTG | 21.2, 17.9 | node_k0.stl, node_k1.stl (K3, K2 are mirrors) |
+| keel node BM (with the flow sensor tray and skirt) | 1 | PCTG | 38.3 | node_bm.stl |
 | roof crush domes (gyroid 20 %, 1 wall) | 8 | TPU 95A | 9.1 | dome_r31_t64_g20.stl |
 | rim crush domes B0, B2, B4, B6 (gyroid 25 %, 1 wall) | 4 | TPU 95A | 11.6 | dome_r31_t70_g25.stl |
 | rim crush domes B1, B3, B5 (gyroid 25 %, 1 wall) | 3 | TPU 95A | 10.6 | dome_r31_t64_g25.stl |
@@ -248,9 +249,9 @@ There are 53 printed parts in 29 print files. Every file reads PASS on Spark's `
 | foot crushers (gyroid 20 %, 2 walls) | 4 | TPU 95A | 10.6 | foot_r31_t61_g20.stl |
 | pack bands, fore and aft | 2 | TPU 95A | 5.5 | tpu_band_fore.stl, tpu_band_aft.stl |
 
-Printed total: 930 g PCTG + 205 g TPU (C, E; r4). Epoxy in the sockets is an extra 15 g (E).
+Printed total: 815 g PCTG + 205 g TPU (C, E; r4, 18 mm sockets; 930 + 205 with the 24 mm ones). Epoxy in the sockets is an extra 15 g (E).
 
-All-up mass is 2873.4 g with the pack (E, r4), against 2907.8 g (r3: 2870.2).
+All-up mass is 2757.7 g with the pack (E, r4), against 2907.8 g (r3: 2870.2).
 
 ## Wiring and electronics
 
