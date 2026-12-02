@@ -187,6 +187,15 @@ STEPS = [
               "pillar feet (KF's two ties then have their core sockets to themselves: the sleeves met on 36 mm tubes, fit core / carrier)",
          kept="yes", set=dict(PACK=dict(ztop=-80.0), CARRIER_DZ=22.0, PLUG_END="rear", KR_Y=24.0, CORE_T=4.0, CORE5=dict(z1=-21.0),
                               POD_WEB=8.0, CAM_Z=-18.0, KM_TO="CA", KC_TO="CKD", XP=None)),
+    dict(step="dome-first cage (Spark 2 Dec, the research rules): the 8 pod braces to the axis rim nodes (under the discs, across "
+              "the annulus) become 4 radial spokes, pod to its diagonal rim dome under the hub, and 4 chords in the arm's shadow "
+              "to the core's pillar feet: each rim dome's hit runs dome, spoke, pod, chord, core on one line",
+         kept="yes", set=dict(BRACE="spoke", XP=None)),
+    dict(step="materials (Spark 2 Dec): motor pods and the core (it holds the arm roots) in PCTG-CF, domes from the foaming TPU "
+              "spool printed unfoamed (the TPU 95A law), cage nodes, carrier, head, cartridge PCTG",
+         kept="yes", set=dict(POD_MAT="pctg_cf", CORE_MAT="pctg_cf", DOME_MAT="tpu_foam", XP=None)),
+    dict(step="PCTG-CF thinning: motor pads 5.0 to 3.0, pad R 16 to 14 (the M3 holes keep 2.0 round them), pod webs 8 to 6",
+         kept="yes", set=dict(PAD_T=3.0, PAD_R=14.0, POD_WEB=6.0, XP=None)),
 ]
 
 
