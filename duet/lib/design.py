@@ -15,15 +15,17 @@ PCTG_RHO, TPU_RHO = 1.23e-3, 1.21e-3
 EPOXY_G = 0.08                         # per socket joint (E)
 
 SECTIONS = {
-    "rod3":   dict(d_out=3.0, d_in=0.0, bore=3.2, wall=2.0, depth=10.0, E=120e3, strength_MPa=1000.0, material="carbon rod"),
-    "tube64": dict(d_out=6.0, d_in=4.0, bore=6.2, wall=2.4, depth=18.0, E=120e3, strength_MPa=600.0, material="carbon tube"),
+    # sockets per the joints research (materials_and_joints.md): depth >= 5 d for the rod, 4 d for the tube; wall 0.75 x bore at
+    # crash-loaded mouths for the rod (2.4), 0.5 x bore for the tube (3.1); E as the repo uses, so both sides of every comparison match
+    "rod3":   dict(d_out=3.0, d_in=0.0, bore=3.2, wall=2.4, depth=15.0, E=120e3, strength_MPa=1000.0, material="carbon rod"),
+    "tube64": dict(d_out=6.0, d_in=4.0, bore=6.2, wall=3.1, depth=24.0, E=120e3, strength_MPa=600.0, material="carbon tube"),
 }
 for s in SECTIONS.values():
     ro, ri = s["d_out"] / 2, s["d_in"] / 2
     s["A"] = float(np.pi * (ro ** 2 - ri ** 2))
     s["I"] = float(np.pi / 4 * (ro ** 4 - ri ** 4))
     s["J"] = 2 * s["I"]
-    s["G"] = 5.0e3                     # in-plane shear modulus of UD / wound carbon (E)
+    s["G"] = s["E"] / 2.6              # as the repo (tools/cage_loads.py), so baseline and Duet use the same carbon
     s["g_per_mm"] = s["A"] * CARBON_RHO
 
 
@@ -64,8 +66,8 @@ class Design:
                 out.append((k, (q - p) / np.linalg.norm(q - p), SECTIONS[m["section"]]))
         return out
 
-    def socket_stops(self, n, min_stop=3.0, gap=0.5):
-        """distance from the node centre to each socket's bottom so no two bores meet (and no carbon ends clash)"""
+    def socket_stops(self, n, min_stop=3.0, gap=3.0):
+        """distance from the node centre to each socket's bottom so no two bores come closer than `gap` (research: >= 3 mm of wall between bores)"""
         ds = self.dirs_at(n)
         stops = {}
         for k, u, s in ds:
@@ -84,9 +86,9 @@ class Design:
         return stops
 
     # ---------------- printed nodes
-    def build_node(self, n, extra=None, hub_extra=0.5, depth_scale=1.0, wall_override=None):
+    def build_node(self, n, extra=None, hub_extra=0.5, depth_scale=1.0, wall_override=None, neck_r=None, gap=3.0):
         ds = self.dirs_at(n)
-        stops = self.socket_stops(n)
+        stops = self.socket_stops(n, gap=gap)
         dirs = [u for _, u, _ in ds]
         bore = [s["bore"] for _, _, s in ds]
         depth = [s["depth"] * depth_scale for _, _, s in ds]
@@ -95,7 +97,7 @@ class Design:
         for k, _, _ in ds:
             self.stops[(k, n)] = stops[k]
         hub_r = max(b / 2 + w for b, w in zip(bore, wall)) + hub_extra
-        solid = G.node(self.nodes[n]["p"], dirs, bore, depth, wall, rs, hub_r=hub_r, extra=extra)
+        solid = G.node(self.nodes[n]["p"], dirs, bore, depth, wall, rs, hub_r=hub_r, extra=extra, neck_r=neck_r)
         self.node_solids[n] = solid
         return solid
 
@@ -228,8 +230,8 @@ class Design:
             for p in out["protected"]:
                 if "node" in p:
                     p["node"] = idx[p["node"]]
-        if "sensors" in out:
-            for p in out["sensors"]:
+        for key in ("sensors", "pods"):
+            for p in out.get(key, []):
                 if "node" in p:
                     p["node"] = idx[p["node"]]
         return out

@@ -80,7 +80,7 @@ def volume(m):
     return float(m.volume())
 
 
-def node(center, dirs, bore, depth, wall, r_stop, hub_r=None, extra=None, seg=28):
+def node(center, dirs, bore, depth, wall, r_stop, hub_r=None, extra=None, seg=28, neck_r=None, floor=2.4):
     """moment-free socket node: every socket axis passes through `center` (concurrent axes, so a member's axial force makes
     no moment on the node). dirs: unit vectors from the centre toward each member; bore / depth / wall / r_stop per socket
     (scalars or lists). The socket bottom sits r_stop from the centre, its mouth r_stop + depth. A sphere hub of hub_r ties
@@ -93,7 +93,11 @@ def node(center, dirs, bore, depth, wall, r_stop, hub_r=None, extra=None, seg=28
     for d, b, L, w, rs in zip(dirs, bore, depth, wall, r_stop):
         d = np.asarray(d, float); d = d / np.linalg.norm(d)
         ro = b / 2 + w
-        collars.append(cyl(c, c + d * (rs + L), ro, seg=seg))
+        if neck_r is None or rs - floor <= 0.5:
+            collars.append(cyl(c, c + d * (rs + L), ro, seg=seg))
+        else:   # a slim neck from the hub to the socket's floor, then the full collar (the plug under a deep socket is dead weight)
+            collars.append(cyl(c + d * (rs - floor), c + d * (rs + L), ro, seg=seg))
+            collars.append(cyl(c, c + d * (rs - floor + 0.5), neck_r, seg=seg))
         bores.append(cyl(c + d * rs, c + d * (rs + L + 1.0), b / 2, seg=seg))
     if hub_r is None:
         hub_r = max(b / 2 + w for b, w in zip(bore, wall)) + 1.0
