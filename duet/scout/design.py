@@ -48,7 +48,8 @@ P = dict(
     ROOF_Q=((90.0, 0.0),),         # roof split node on the nose line (Q0, between R0 and the front edge; no rod in the camera's view)
     RING_M=(1, 3, 5),   # the left, rear and right long ring edges (T_k to T_k+1) split by a node M_k, tied down to B_k: no roof
                         # cell over 73.5 (v5's largest opening) and no ball from above to the props
-    FLOOR_F=((62.0, 68.0, -45.0),),   # floor split node under each front pod (left, mirrored): splits the long front floor cells
+    FLOOR_F=((72.0, 72.0, -45.0),),   # floor split node under each front pod (left, mirrored): splits the long front floor cells;
+                                      # on the motor's axis, in the bell's own shadow (no slipstream on the node)
     CAGE_SECTION="rod3x",  # cage rods in 12 mm (4 d) sockets: pull-out and socket moment keep wide margins, 19 g off the nodes
     RD=42.0, RD_REAR=50.0,  # roof diamond nodes on the axes: each tie crosses the prop plane inside the free cross (>= 12 + rod)
     TIE_Z=8.0, TIE_X_REAR=-23.0,   # roof ties land on bosses on the core's deck (the rear one just behind the FC)
@@ -484,7 +485,8 @@ def make_parts(D, props, p):
                      group="motors")
         D.bought_cyl(f"prop {k + 1} (Gemfan 5125 swept)", c + [0, 0, -p["HALF_T"]], c + [0, 0, p["HALF_T"]], p["R"], 2.8,
                      color="#9aa5b1", group="props")
-        D.props.append(dict(centre=c.tolist(), axis=[0, 0, 1], r_mm=p["R"], half_t_mm=p["HALF_T"], motor=f"motor {k + 1} (ECO II 2004)"))
+        D.props.append(dict(centre=c.tolist(), axis=[0, 0, 1], r_mm=p["R"], half_t_mm=p["HALF_T"], motor=f"motor {k + 1} (ECO II 2004)",
+                             hub_r_mm=p["MOTOR_R"]))   # the bell's own footprint, as v5's overlay (12.3, same motor)
         # the prop's hub sits on the motor's bell: the bell's top 3 mm is inside the swept band's envelope by construction
         D.extra.setdefault("contact_pairs", []).append([f"motor {k + 1} (ECO II 2004)", f"prop {k + 1} (Gemfan 5125 swept)", 1500.0])
     # ---- lights (as v5: two COB strips on the front rods, on a 3-5 V switch)
@@ -512,6 +514,9 @@ def make_parts(D, props, p):
             D.part(f"carbon rods: {role} ({len(segs)})", G.carbon_mesh(segs, 1.5), role="cage" if role == "cage" else "structure",
                    material="carbon", mass_g=mass, group="carbon", color="#222222",
                    note=f"{len(segs)} rods 3.0, {sum(r['cut_mm'] for r in rows if r['role'] == role):.0f} mm")
+    for r in D.parts:                     # T7: the frame's members already carry every carbon rod and tube (the test drops only the
+        if r["material"] == "carbon" and r["role"] != "cage":   # role-cage meshes), so these meshes would count each rod twice
+            r["downwash"] = False
     n_joints = 2 * len(D.members) + 2
     D.part("epoxy (E)", None, role="structure", material="epoxy", mass_g=n_joints * 0.08, cg=[0, 0, -5], tag="E", group="carbon")
 
