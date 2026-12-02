@@ -29,6 +29,11 @@ for s in SECTIONS.values():
     s["J"] = 2 * s["I"]
     s["G"] = s["E"] / 2.6              # as the repo (tools/cage_loads.py), so baseline and Duet use the same carbon
     s["g_per_mm"] = s["A"] * CARBON_RHO
+# a printed PCTG bar (6 wide x 8 deep) inside one printed part: where close nodes are merged into one print (Spark's rule: a
+# member that only links printed parts close together is printed, never carbon). No sockets, no cut; E and strength (E).
+SECTIONS["bar68"] = dict(d_out=8.0, d_in=0.0, bore=0.0, wall=5.0, depth=0.0, E=1900.0, strength_MPa=40.0, material="pctg",
+                         printed=True, w=6.0, h=8.0, A=48.0, I=144.0, J=311.0, G=1900.0 / 2.7, g_per_mm=48.0 * PCTG_RHO)
+SECTIONS["bar66"] = dict(SECTIONS["bar68"], d_out=6.0, h=6.0, A=36.0, I=108.0, J=183.0, g_per_mm=36.0 * PCTG_RHO)   # 6 x 6 (Spark's least post)
 
 
 def _drop_null_shells(t, min_mm3=0.01):
@@ -97,10 +102,12 @@ class Design:
         self.members.append(m)
         return m
 
-    def dirs_at(self, n):
+    def dirs_at(self, n, printed=True):
         out = []
         p = self.nodes[n]["p"]
         for k, m in enumerate(self.members):
+            if not printed and SECTIONS[m["section"]].get("printed"):
+                continue
             if n in (m["a"], m["b"]):
                 q = self.nodes[m["b"] if m["a"] == n else m["a"]]["p"]
                 out.append((k, (q - p) / np.linalg.norm(q - p), SECTIONS[m["section"]]))
@@ -108,7 +115,7 @@ class Design:
 
     def socket_stops(self, n, min_stop=3.0, gap=3.0):
         """distance from the node centre to each socket's bottom so no two bores come closer than `gap` (research: >= 3 mm of wall between bores)"""
-        ds = self.dirs_at(n)
+        ds = self.dirs_at(n, printed=False)
         stops = {}
         for k, u, s in ds:
             r_i = s["bore"] / 2
@@ -127,7 +134,7 @@ class Design:
 
     # ---------------- printed nodes
     def build_node(self, n, extra=None, hub_extra=0.5, depth_scale=1.0, wall_override=None, neck_r=None, gap=3.0):
-        ds = self.dirs_at(n)
+        ds = self.dirs_at(n, printed=False)
         stops = self.socket_stops(n, gap=gap)
         dirs = [u for _, u, _ in ds]
         bore = [s["bore"] for _, _, s in ds]
@@ -141,6 +148,19 @@ class Design:
         self.node_solids[n] = solid
         return solid
 
+    def bar(self, a, b):
+        """the printed bar of a printed-section member, node centre to node centre (the hubs close its ends): w across,
+        h in the vertical plane through the member (printed flat, its w face on the bed)"""
+        s = SECTIONS[[m for m in self.members if {m["a"], m["b"]} == {a, b}][0]["section"]]
+        pa, pb = self.nodes[a]["p"], self.nodes[b]["p"]
+        ex = (pb - pa) / np.linalg.norm(pb - pa)
+        up = np.array([0.0, 0.0, 1.0]) - ex * ex[2]
+        ez = up / np.linalg.norm(up) if np.linalg.norm(up) > 1e-6 else np.array([1.0, 0.0, 0.0])
+        ey = np.cross(ez, ex)
+        L = float(np.linalg.norm(pb - pa))
+        local = G.box([0.0, -s["w"] / 2, -s["h"] / 2], [L, s["w"] / 2, s["h"] / 2])
+        return local.transform(G._affine(np.column_stack([ex, ey, ez]), pa))
+
     def set_stop(self, n, stop):
         """for member ends inside a printed body (core bosses): socket bottom distance"""
         for k, m in enumerate(self.members):
@@ -151,6 +171,8 @@ class Design:
     def carbon(self):
         rows = []
         for k, m in enumerate(self.members):
+            if SECTIONS[m["section"]].get("printed"):
+                continue
             pa, pb = self.nodes[m["a"]]["p"], self.nodes[m["b"]]["p"]
             sa = self.stops.get((k, m["a"]), 0.0); sb = self.stops.get((k, m["b"]), 0.0)
             ea, eb = G.member_ends(pa, pb, sa, sb)
@@ -277,6 +299,8 @@ class Design:
             s = SECTIONS[m["section"]]
             def sock(n):
                 v = self.nodes[n]
+                if s.get("printed"):
+                    return None
                 return dict(depth_mm=s["depth"], bore_mm=s["bore"], wall_mm=s["wall"], printed_body=v["body"] or n)
             mem.append(dict(i=idx[m["a"]], j=idx[m["b"]], section=m["section"], role=m["role"], name=m["name"],
                             socket_i=sock(m["a"]), socket_j=sock(m["b"])))

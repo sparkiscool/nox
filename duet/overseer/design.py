@@ -506,7 +506,9 @@ def make_parts(D, props, p):
             extra.append(placed(seats[key], v["p"], q["v"])[0])
         s = D.build_node(n, extra=extra, neck_r=p["NECK"])
         D.part(f"node {n}", s, role="cage", material="pctg", printed=True, group="cage nodes", color="#e8e4da",
-               note="moment-free socket node (concurrent axes)" + (", dome seat" if n in tips else ""))
+               note="moment-free socket node (concurrent axes)" + (", dome seat" if n in tips else "")
+                    + (", with the flow sensor's guard skirt under it (not a dome seat: the sensor looks down through it, and a "
+                       "rod or post from below meets its rim 16.5 mm before the sensor)" if n == "BM" and p.get("SKIRT", True) else ""))
     for n, q in tips.items():
         c = D.nodes[n]["p"]; foot = n.startswith("K")
         win = q.get("win", p["WIN"])
@@ -650,7 +652,7 @@ def make_parts(D, props, p):
     D.bought_box("buck 12 V", [xf + 2, -24, zs], [xf + 16, -10, zs + 6], MASS["buck"], color="#6c757d", group="core")
     D.bought_box("RX XR2", [xf - 6, 4, zs], [xf + 6, 14, zs + 3], MASS["rx"], color="#6c757d", group="core")
     cbm = D.nodes["BM"]["p"]; zfl = cbm[2] - 13.0
-    D.bought_box("flow MTF-02P", [cbm[0] - 7.0, -7.0, zfl - 3.0], [cbm[0] + 7.0, 7.0, zfl], MASS["flow"], color="#6c757d", group="core",
+    D.bought_box("flow MTF-02P", [cbm[0] - 7.0, -7.0, zfl - 3.0], [cbm[0] + 7.0, 7.0, zfl], MASS["flow"], color="#2a9d8f", group="core",
                  note="under node BM's tray (x 100), looking down through the floor opening; under the core the pack would fill its view")
     D.bought_box("wires and plugs", [x0 + 24, -11, z0 + t + 0.5], [x0 + 99, 11, zf - 0.5], MASS["wires"], color="#6c757d", group="core",
                  protect=False, note="80 g as the baseline (E): the core bundle in the 8 mm under the boards, between the posts and the tie hubs; motor leads along the arms")

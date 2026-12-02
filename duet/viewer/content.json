@@ -10,7 +10,7 @@
      "rank": 1,
      "title": "A TPU crush dome on every outer node, centred on the node",
      "why": "Each of the 20 outer nodes wears a printed TPU 95A dome that squashes 3.5 mm before the carbon sees the hit. The dome is a sphere sector centred on the node, so a hit from any side pushes straight through the node's centre and bends nothing. The rods behind it are sized so the dome always gives first, and it springs back for the next hit.",
-     "gain": "Survivable impact speed in the worst direction 0.70 to 2.54 m/s, mean 1.06 to 2.94 m/s, peak deceleration at 3 m/s 473 to 226 g (frame model, E).",
+     "gain": "Survivable impact speed in the worst direction 0.70 to 2.54 m/s, mean 1.06 to 2.95 m/s, peak deceleration at 3 m/s 473 to 226 g (frame model, E).",
      "sources": [
       "euler",
       "tpuhc",
@@ -43,7 +43,7 @@
      "rank": 4,
      "title": "Motor pods held by three rods, not a cantilever arm",
      "why": "Each pod is a node of a small truss: one rod to the core's end face, one to its side and one to the keel. A motor load becomes push and pull along rods instead of bending at an arm root.",
-     "gain": "First frame mode 104 to 158 Hz, motor mounts 538 Hz, rod buckling ratio 0.92 to 0.67.",
+     "gain": "First frame mode 104 to 158 Hz, motor mounts 538 Hz, rod buckling ratio 0.92 to 0.66.",
      "sources": [
       "tubes",
       "vib",
@@ -75,17 +75,27 @@
      "rank": 7,
      "title": "Lighter, longer hover, same parts",
      "why": "The cage hugs the props, no member is longer than it has to be, and the pack's position is solved for balance.",
-     "gain": "All-up 832 to 816 g (same allowances for leads, strap and screws as v5), hover 5.09 to 5.24 min, thrust to weight 4.51 to 4.60, CG 0.6 to 0.1 mm off the thrust axis.",
+     "gain": "All-up 832 to 814 g (same allowances for leads, strap and screws as v5), hover 5.09 to 5.26 min, thrust to weight 4.51 to 4.61, CG 0.6 to 0.1 mm off the thrust axis.",
      "sources": [
       "emax",
       "tw"
      ]
     },
     {
+     "rank": 9,
+     "title": "The close front roof nodes print as one piece",
+     "why": "The four front roof nodes, 48 and 59 mm apart, are one PCTG print with 6 x 6 bars between them, so three rods, six glue joints and three prints are gone. Every other close group was tried and kept apart: the keel's four nodes and the back roof node sit 54 to 92 mm apart, and a 6 x 6 PCTG bar is 12 times softer in tension than the 3 mm rod it replaces, so merging them softened the frame (worst rod stress 0.19 to 0.24, first mode 158 to 148 Hz). The two 99 mm roof ties stay carbon too: as bars they cross the front props' inflow.",
+     "gain": "Before the merge: 60 printed parts, 108 carbon pieces, 816 g. Now 57 printed parts, 105 carbon pieces, 814 g; worst crash ratio 0.668 to 0.66, survivable speed 2.54 m/s (was 2.54). The cost: the hub's bars need support, so support grows 77 to 89 cm\u00b3 and print time 30.4 to 30.8 h.",
+     "sources": [
+      "goodwinds",
+      "pctgtds"
+     ]
+    },
+    {
      "rank": 8,
      "title": "Mirror parts share one print file",
      "why": "Every left node is the exact mirror of its right twin and every dome of a size is the same print, so the slicer sees one file per shape and you print the pairs from it (mirror in the slicer).",
-     "gain": "Files to slice 32 to 28; printed plastic 354 to 336 g.",
+     "gain": "Files to slice 32 to 26; printed plastic 354 to 335 g.",
      "sources": [
       "pctgtds"
      ]
@@ -138,10 +148,10 @@
    "behind": {
     "Frame modes the 1P band sweeps through": "Can't be won without losing others: in the frame model, making any one group of members (arms, head, ties or cage) 100 times stiffer still leaves 4 or 5 modes in the band the props sweep; only the whole frame about 12 times stiffer clears it, which means an all-tube frame that gives up the mass, hover and 3 mm rod build. The FC sits on soft grommets either way, and the camera mount's own mode (160 Hz) is below the band.",
     "Hull volume": "The octagon is already as small as the 12 mm prop rule allows and the cage closes underneath, so a smaller hull needs a different cage shape than a closed one.",
-    "Print time, every part": "About 30 socket nodes and 20 TPU domes; v5's open cage has fewer, simpler nodes.",
+    "Print time, every part": "27 node prints and 20 TPU domes; v5's open cage has fewer, simpler nodes.",
     "Overhang area past 45 deg": "Mostly the cage nodes: each prints standing on one socket end (the repo's largest face down), so the other sockets overhang.",
     "Support volume": "The cage nodes (tree supports under their sockets) and the core's closed box.",
-    "Printed parts": "The 20 TPU domes and about 30 cage nodes. Fewer, bigger parts would reopen the large cage openings the Duet now wins on.",
+    "Printed parts": "The 20 TPU domes, 26 cage nodes and the roof hub (the four close front roof nodes in one print). The other nodes sit 54 mm or more apart, where a printed bar is far softer than the carbon rod (merging the keel softened the frame), so fewer, bigger parts would cost the crash and vibration wins.",
     "Carbon pieces to cut": "A closed cage with every long edge split. About 30 fewer rods would win this and reopen the big cells.",
     "Carbon length": "Same: the closed cage, the split edges and the three-rod pods."
    }
@@ -207,7 +217,7 @@
     {
      "rank": 7,
      "title": "Flow sensor in a skirt",
-     "why": "The optical flow sensor hangs under the keel node to see the ground. A 14 mm deep PCTG cone round it, flared outside its 40 deg view, takes the hit before the sensor does.",
+     "why": "The optical flow sensor hangs under the keel node to see the ground. A 14 mm deep PCTG cone round it, flared outside its 40 deg view, takes the hit before the sensor does. It looks like an empty dome seat, but a dome there would blind the sensor. A rod or post from below meets the cone's rim 16.5 mm or more before the sensor, against 2.8 mm with the plain 2.5 mm lip it replaced.",
      "gain": "Crash probe margin 16.5 to 17.5 mm; largest ball that reaches the body 93.3 to 86.4 mm radius.",
      "sources": [
       "elios3"
@@ -384,6 +394,13 @@
    "why": "The L2 mount's first mode is set by the head booms' bending stiffness.",
    "gain": "About 1.6 times the L2 mode with 8 x 6 (estimate, about 75 Hz); 100 Hz also needs the L2 closer to the core.",
    "price_note": "price not checked"
+  },
+  {
+   "part": "4 in props for the Scout",
+   "replaces": "Gemfan 5125 (5.1 in)",
+   "why": "The only way to a much smaller Scout: the props set its width.",
+   "gain": "About 266 mm wide instead of 326 (about 30 % less hull), for about a fifth less hover time (estimate; needs a thrust test on the 2004 motor).",
+   "price_note": "price not checked"
   }
  ],
  "method": [
@@ -527,5 +544,96 @@
    "url": "https://ntrs.nasa.gov/api/citations/20205002854/downloads/ASC2020%2020205002854%20Paper%20Final.pdf"
   }
  ],
- "updated": "2026-12-02T16:34:18Z"
+ "updated": "2026-12-02T18:36:59Z",
+ "size": {
+  "lede": "Spark asked whether the drones can shrink. This is a check on paper from today's assemblies and the rules they meet, nothing rebuilt or rerun. The props are not too close: the gap between tips is 0.11 of a prop diameter on the Scout and 0.1 on the Overseer, where the research measured no thrust loss (0.05 to 0.25 D).",
+  "items": [
+   {
+    "name": "Scout",
+    "answer": "a little taller than it needs to be, as wide as these props allow",
+    "now": {
+     "l": 326,
+     "w": 326,
+     "h": 132
+    },
+    "now_note": "5.1 in props, 14.6 mm between tips.",
+    "props": {
+     "c": 72.0,
+     "r": 64.7
+    },
+    "steps": [
+     {
+      "label": "Height trim, parts on hand",
+      "short": "trim",
+      "kind": "hand",
+      "l": 326,
+      "w": 326,
+      "h": 122,
+      "what": "Keel nodes up 7 mm (the pack still sits 12.5 mm above the lowest dome, rule 3) and the top ring down 3 mm (its rods still 12 mm over the props).",
+      "cost": "Expected to hold every test: same parts and domes, a few grams of rod less. Hull about 8 % smaller."
+     },
+     {
+      "label": "4 in props (upgrade)",
+      "short": "4 in",
+      "kind": "upgrade",
+      "l": 266,
+      "w": 266,
+      "h": 140,
+      "props": {
+       "c": 55.8,
+       "r": 50.8
+      },
+      "what": "With the height trim: pods 16 mm in on each axis at the same 0.1 D gap; the core then sits under the smaller discs and has to stay 12 mm below them, so the pods grow about 17 mm, and the camera head moves back about 15 mm.",
+      "cost": "Hull about 30 % smaller and the cage rods shorter (stiffer, lighter). Hover power up about 27 % (ideal rotor, same thrust), so about 4 min hover instead of 5.2; thrust to weight about 3.9. No maker table for 4 in on this motor: a thrust test first."
+     }
+    ],
+    "floor": "Width: the 5.1 in props at the research gap plus your 12 mm body rule, which the flight controller already sits on (12.05 mm). Closing the gap to 0.05 D saves 7 mm of width but moves the props over the core, which then drops 7 mm: no net gain. Height: the 12.5 mm crush domes top and bottom (v5 has none, which is most of its 102 mm against 132) and the pack's swap opening under the core."
+   },
+   {
+    "name": "Overseer",
+    "answer": "a little now, more once the domes are thinner",
+    "now": {
+     "l": 689,
+     "w": 633,
+     "h": 219,
+     "x0": 28
+    },
+    "now_note": "10 in props, 25 mm between tips.",
+    "props": {
+     "c": 139.5,
+     "r": 127.0
+    },
+    "steps": [
+     {
+      "label": "Prop gap 0.05 D, parts on hand",
+      "short": "gap",
+      "kind": "hand",
+      "l": 677,
+      "w": 621,
+      "h": 214,
+      "x0": 28,
+      "props": {
+       "c": 133.5,
+       "r": 127.0
+      },
+      "what": "Pods 6 mm in on each axis (25 to 13 mm between tips), the cage follows; bottom ring up 5 mm (the pack stays 23 mm over the lowest dome: the 20 mm stroke plus 3).",
+      "cost": "No thrust loss measured down to 0.05 D. About 2 % off length and width, a few grams of tube."
+     },
+     {
+      "label": "Plus domes 10 mm thinner",
+      "short": "domes",
+      "kind": "hand",
+      "l": 657,
+      "w": 601,
+      "h": 204,
+      "x0": 28,
+      "what": "Each 10 mm off the dome stack takes 20 mm off length and width and about 10 mm off the height.",
+      "cost": "Survivable speed falls roughly with the square root of the stroke at the same force: 20 to 10 mm takes the worst direction from 2.7 to about 1.9 m/s (the current Overseer: 0.8)."
+     }
+    ],
+    "floor": "The 10 in props: it already hovers at 59 % throttle, so nothing smaller lifts it on these motors. The L2 out front sets the length, the 5200 pack under the core the height, and the domes' 20 mm stroke about 30 mm on every side."
+   }
+  ],
+  "recommendation": "Scout: the height trim (132 to about 122 mm) is the free step; a real footprint cut needs 4 in props and a thrust test, and costs about a fifth of the hover time. Overseer: close the prop gap together with the new domes, since the domes are the bigger lever. Nothing is rebuilt smaller until you say go."
+ }
 }

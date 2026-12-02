@@ -70,6 +70,16 @@ P = dict(
     CAP=dict(k=120.0, stroke=3.5, ri=7.5, ro=12.5, mass=0.7),   # TPU 95A crush domes on every hull node (E): a spherical shell
                                                   # centred on the node (any hit's force passes through the node centre: no
                                                   # moment), 5 mm of 30 % gyroid TPU, ~120 N/mm, 3.5 mm stroke in every direction
+    BAR=os.environ.get("DUET_BAR", "bar66"),   # the merged groups' printed bars: 6 x 6 (6 x 8 tried: 11 g more, no test better)
+    MERGE=(("roof hub", ("R0", "R1", "R3", "Q0"), (("Q0", "R1"), ("Q0", "R3"))),),
+                        # close nodes printed as one part (Spark 2 Dec: "for nodes that close together, combine them"):
+                        # the links inside a group are printed bars (BAR), the rods out of it keep their sockets; the third item
+                        # keeps a link carbon. Merge test, 2 Dec (frame model, every case): the front roof four (links 48 and
+                        # 59 mm) hold or improve every result; the two 99 mm roof ties stay carbon (as bars they cross the front
+                        # props' inflow, +0.4 % hover thrust to downwash); R2 (66 and 92 mm away) and the keel ring (54 and 88 mm)
+                        # stay separate: a 6 x 6 PCTG bar is 12 x softer in tension (2.3 x in bending) than the 3 mm rod it replaces; merging the
+                        # keel put the worst rod stress to 0.235 (v5 0.194), cut the first frame mode 158 to 148 Hz and put two
+                        # more modes in the 1P band; adding R2 cut the mean survivable speed 2.94 to 2.87 m/s
     FLOOR_TUBES=(("K1", "CB1"), ("K2", "CB2")),   # 6 x 4 tube where the frame model needs it: the two rear keel ties (rear-foot hit);
                                                   # the floor nodes F carry the nose-down corner crash the old front floor tubes took
 )
@@ -103,7 +113,11 @@ def core_x0(p):
     return min(-30.0, p["PACK"]["x"] - 14.0)
 
 
-def build(p=P, outdir=HERE):
+OUT = os.environ.get("DUET_SCOUT_OUT", HERE)     # a variant build writes elsewhere
+
+
+def build(p=P, outdir=None):
+    outdir = outdir or OUT
     D = Design("scout_duet", "scout", outdir)
     D.dedupe = True                              # mirror pairs and copies share one print file (poses in the manifest)
     A, R, HT = p["A"], p["R"], p["HALF_T"]
@@ -232,6 +246,12 @@ def build(p=P, outdir=HERE):
     for m in D.members:                         # capacity where the nose-down corner crash puts it
         if tuple(sorted((m["a"], m["b"]))) in {tuple(sorted(t)) for t in p["FLOOR_TUBES"]}:
             m["section"] = "tube64"
+    # merged groups: every member with both ends in one group is a printed bar of that group's single print
+    for g in p.get("MERGE") or ():
+        names, keep = g[1], {tuple(sorted(t)) for t in (g[2] if len(g) > 2 else ())}
+        for m in D.members:
+            if m["a"] in names and m["b"] in names and tuple(sorted((m["a"], m["b"]))) not in keep:
+                m["section"] = p.get("BAR", "bar68")
     # crush domes: a bumper node at each hull node's centre (a dome's contact force passes through it), joined by the dome's
     # spring, the same in every direction (contact happens on the domes)
     for n in [n for n, v in D.nodes.items() if v["kind"] == "cage" and capped(n)]:
@@ -256,7 +276,9 @@ def build(p=P, outdir=HERE):
                 D.extra["boom_clearance_mm"] = round(min(G.seg_to_disc(pa, pb, c, R, HT) for c in props) - 3.0, 2)
             continue
         pa, pb = D.nodes[m["a"]]["p"], D.nodes[m["b"]]["p"]
-        d = min(G.seg_to_disc(pa, pb, c, R, HT) for c in props) - 1.5
+        sec = SECTIONS[m["section"]]
+        rr = np.hypot(sec["w"], sec["h"]) / 2 if sec.get("printed") else 1.5
+        d = min(G.seg_to_disc(pa, pb, c, R, HT) for c in props) - rr
         clear.append((d, m["name"]))
     clear.sort()
     D.extra["rod_clearance_min"] = dict(mm=round(clear[0][0], 2), rod=clear[0][1], worst5=[(round(d, 2), n) for d, n in clear[:5]])
@@ -288,7 +310,7 @@ def make_parts(D, props, p):
                 # the dome's half-angle: clear of every socket collar at the dome's inner radius (0.5 mm air)
                 ang = []
                 for _, w, sec in D.dirs_at(n):
-                    rc = sec["bore"] / 2 + sec["wall"]
+                    rc = np.hypot(sec["w"], sec["h"]) / 2 if sec.get("printed") else sec["bore"] / 2 + sec["wall"]   # a bar: its corner
                     ang.append(np.arccos(np.clip(np.dot(u, w), -1, 1)) - np.arcsin(min(1.0, (rc + 0.5) / ri)))
                 th = float(min(min(ang), np.radians(60.0)))
                 assert th >= np.radians(20.0), f"{n}: dome half-angle {np.degrees(th):.1f} < 20 deg (collars too close)"
@@ -298,7 +320,38 @@ def make_parts(D, props, p):
                 key = f"tpu_dome_{np.degrees(th):.1f}deg".replace(".", "_")         # one file per half-angle: every dome of it is the same print
                 caps.append((n, shell_sector(c, u, ri + 0.2, ro, th), (key, shell_sector([0, 0, 0], [0, 0, 1], ri + 0.2, ro, th), T4)))
             s = D.build_node(n, extra=extra, neck_r=3.0, gap=2.5)
+            if any(n in g[1] for g in p.get("MERGE") or ()):
+                continue                                         # printed with its group below
             D.part(f"node {n}", s, role="cage", material="pctg", printed=True, group="cage nodes", color="#e8e4da")
+    for g in p.get("MERGE") or ():
+        gname, names = g[0], g[1]
+        links = [m for m in D.members if m["a"] in names and m["b"] in names and SECTIONS[m["section"]].get("printed")]
+        bars = [D.bar(m["a"], m["b"]) for m in links]
+        solid = G.union([D.node_solids[n] for n in names] + bars)
+        bores = []                                               # re-cut every socket bore of the group (a bar may cross one)
+        for n in names:
+            c = D.nodes[n]["p"]
+            for k, u, sec in D.dirs_at(n, printed=False):
+                rs = D.stops[(k, n)]
+                bores.append(G.cyl(c + u * rs, c + u * (rs + sec["depth"] + 1.0), sec["bore"] / 2, seg=28))
+        solid = G.diff(solid, bores)
+        row = D.part(gname, solid, role="cage", material="pctg", printed=True, group="cage nodes", color="#e8e4da",
+                     note=f"one print for the close nodes {', '.join(names)}: {len(bars)} printed 6 x 6 bars between them in place "
+                          f"of rods; every rod out of it keeps its socket")
+        row["nodes"] = list(names)
+        # downwash Cd: the node bodies as every node (1.0), the bars' plan footprints as a sharp square bar face on (plate, 2.0)
+        sec = SECTIONS[p.get("BAR", "bar68")]; hw = sec["w"] / 2
+        polys = []
+        for m in links:
+            a, b = np.asarray(D.nodes[m["a"]]["p"], float), np.asarray(D.nodes[m["b"]]["p"], float)
+            d = (b - a)[:2]; L = float(np.hypot(*d))
+            if L < 1e-6:
+                continue
+            t = d / L; nrm = np.array([-t[1], t[0]]) * hw
+            polys.append([list(a[:2] + nrm), list(b[:2] + nrm), list(b[:2] - nrm), list(a[:2] - nrm)])
+        row["cd_kind"] = "node"; row["cd_rest_label"] = "node"
+        row["cd_regions"] = [dict(label="node bodies", kind="node", circles=[[float(D.nodes[n]["p"][0]), float(D.nodes[n]["p"][1]), 8.0] for n in names]),
+                             dict(label="printed bars", kind="plate", polygons=polys)]
     for n, dome, share in caps:
         D.part(f"dome {n}", dome, role="cage", material="tpu", printed=True, group="crush domes", color="#3a7bd5",
                mass_g=CP["mass"], share=share,
@@ -517,7 +570,7 @@ def make_parts(D, props, p):
     for r in D.parts:                     # T7: the frame's members already carry every carbon rod and tube (the test drops only the
         if r["material"] == "carbon" and r["role"] != "cage":   # role-cage meshes), so these meshes would count each rod twice
             r["downwash"] = False
-    n_joints = 2 * len(D.members) + 2
+    n_joints = 2 * len(rows) + 2                 # epoxied ends: carbon only (a printed bar has none)
     D.part("epoxy (E)", None, role="structure", material="epoxy", mass_g=n_joints * 0.08, cg=[0, 0, -5], tag="E", group="carbon")
 
 
@@ -537,13 +590,16 @@ def bodies(D, p):
     for r in D.parts:
         if r["name"].startswith("node "):
             D.nodes[r["name"][5:]]["mass_g"] += r["mass_g"]
+        elif r.get("nodes"):                       # a merged print: its mass shared by its nodes
+            for n in r["nodes"]:
+                D.nodes[n]["mass_g"] += r["mass_g"] / len(r["nodes"])
         if r["name"].startswith("motor pod"):
             D.nodes[f"P{int(r['name'].split()[-1]) - 1}"]["mass_g"] += r["mass_g"]
     for k in range(4):
         D.nodes[f"P{k}"]["mass_g"] += 18.0 + 2.8
     for k, m in enumerate(D.members):
         for e in ("a", "b"):
-            if D.nodes[m[e]]["body"] is None:
+            if D.nodes[m[e]]["body"] is None and k in rods:
                 D.nodes[m[e]]["mass_g"] += rods[k]["mass_g"] / 2
     for n, v in D.nodes.items():
         if v["kind"] == "bumper":

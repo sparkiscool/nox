@@ -558,6 +558,72 @@ def compare_table(drone, rows, behind=None):
             '<th scope="col">Result</th><th scope="col">Tag</th></tr></thead><tbody>' + "".join(body) + "</tbody></table></div>")
 
 
+def size_svg(it):
+    """plan (top) and side views of one drone: today's envelope solid, each smaller step dashed, props as circles (E numbers)"""
+    now = it["now"]; steps = it.get("steps") or []
+    W = 300.0; pad = 14.0
+    span = max(now["l"], now["w"]); k = (W - 2 * pad) / span
+    cx = cy = W / 2
+    col = {"now": "var(--ink)", "hand": "var(--sky)", "upgrade": "var(--pink)"}
+    out = [f'<svg viewBox="0 0 {W + 150:.0f} {W:.0f}" role="img" aria-label="{E(it["name"])}: top view and side view, today and smaller" '
+           f'style="width:100%;max-width:470px;height:auto;display:block">']
+    def rect(l, w, x0, c, dash, lab=None):
+        x = cx + x0 * k - l * k / 2; y = cy - w * k / 2
+        d = ' stroke-dasharray="6 5"' if dash else ""
+        out.append(f'<rect x="{x:.1f}" y="{y:.1f}" width="{l * k:.1f}" height="{w * k:.1f}" rx="{14 * k:.1f}" fill="none" stroke="{c}" stroke-width="1.6"{d}/>')
+    def props(pr, c, dash):
+        if not pr:
+            return
+        d = ' stroke-dasharray="3 4"' if dash else ""
+        for sx in (-1, 1):
+            for sy in (-1, 1):
+                out.append(f'<circle cx="{cx + (pr.get("x0", 0) + sx * pr["c"]) * k:.1f}" cy="{cy + sy * pr["c"] * k:.1f}" r="{pr["r"] * k:.1f}" '
+                           f'fill="none" stroke="{c}" stroke-width="1" opacity=".75"{d}/>')
+    props(it.get("props"), "var(--mut)", False)
+    rect(now["l"], now["w"], now.get("x0", 0), col["now"], False)
+    for st in steps:
+        c = col.get(st.get("kind"), "var(--sky)")
+        if st.get("props"):
+            props(st["props"], c, True)
+        if (st["l"], st["w"]) != (now["l"], now["w"]):
+            rect(st["l"], st["w"], st.get("x0", now.get("x0", 0)), c, True)
+    out.append(f'<text x="{pad}" y="{W - 4}" fill="var(--mut)" font-size="12">top view</text>')
+    # side view: heights as bars on a common scale
+    hx = W + 24; hk = (W - 2 * pad - 40) / max([now["h"]] + [s["h"] for s in steps])
+    bars = [("today", now["h"], col["now"], False)] + [(st.get("short") or st["label"], st["h"], col.get(st.get("kind"), "var(--sky)"), True) for st in steps]
+    bw = 30; base = W - pad - 16
+    for i, (lab, h, c, dash) in enumerate(bars):
+        x = hx + i * (bw + 10); d = ' stroke-dasharray="6 5"' if dash else ""
+        out.append(f'<rect x="{x}" y="{base - h * hk:.1f}" width="{bw}" height="{h * hk:.1f}" fill="none" stroke="{c}" stroke-width="1.6"{d}/>')
+        out.append(f'<text x="{x + bw / 2}" y="{base - h * hk - 5:.1f}" fill="{c}" font-size="12" text-anchor="middle">{h:.0f}</text>')
+        out.append(f'<text x="{x + bw / 2}" y="{base + 14:.1f}" fill="var(--mut)" font-size="11" text-anchor="middle">{E(lab)}</text>')
+    out.append(f'<text x="{hx}" y="14" fill="var(--mut)" font-size="12">height, mm</text>')
+    out.append("</svg>")
+    return "".join(out)
+
+
+def size_block(sz):
+    if not sz:
+        return '<p class="muted">Not checked yet.</p>'
+    cards = []
+    for it in sz.get("items") or []:
+        now = it["now"]
+        rows = [f'<tr><td data-l="Version">Today</td><td data-l="Size">{now["l"]:.0f} x {now["w"]:.0f} x {now["h"]:.0f}</td>'
+                f'<td data-l="How">{T(it.get("now_note") or "")}</td><td data-l="Cost">-</td></tr>']
+        for st in it.get("steps") or []:
+            sw = {"hand": "var(--sky)", "upgrade": "var(--pink)"}.get(st.get("kind"), "var(--sky)")
+            rows.append(f'<tr><td data-l="Version"><b style="color:{sw}">{T(st["label"])}</b></td>'
+                        f'<td data-l="Size">{st["l"]:.0f} x {st["w"]:.0f} x {st["h"]:.0f}</td>'
+                        f'<td data-l="How">{T(st.get("what"))}</td><td data-l="Cost">{T(st.get("cost"))}</td></tr>')
+        cards.append(f'<div class="col"><h3>{T(it["name"])}: {T(it["answer"])}</h3>{size_svg(it)}'
+                     f'<p class="muted" style="font-size:13px;margin:6px 0 12px">Solid: today. Dashed blue: parts on hand. Dashed pink: with an upgrade. Circles: the props. Sizes in mm, length x width x height (E).</p>'
+                     f'<div class="scroll"><table class="up stack"><thead><tr><th scope="col">Version</th><th scope="col">Size</th>'
+                     f'<th scope="col">How</th><th scope="col">What it costs in the tests</th></tr></thead><tbody>{"".join(rows)}</tbody></table></div>'
+                     f'<p><b>What sets the floor</b> {T(it.get("floor"))}</p></div>')
+    rec = f'<p class="lede" style="margin-top:22px"><b>Recommendation</b> {T(sz.get("recommendation"))}</p>' if sz.get("recommendation") else ""
+    return f'<p class="lede">{T(sz.get("lede"))}</p><div class="cols">{"".join(cards)}</div>{rec}'
+
+
 def changes_block(drone, dc, srcmap):
     ch = sorted(dc.get("changes") or [], key=lambda c: (num(c.get("rank")) or 99))
     items = []
@@ -662,6 +728,7 @@ def render(metrics, content, mans, cur_mans, cfg, problems):
     hd["DECISIONS"] = "".join(
         f'<article class="inn"><h3>{T(i.get("title"))}</h3><p>{T(i.get("what"))}</p>'
         f'<p class="muted"><b>Why</b> {T(i.get("why"))}</p></article>' for i in dec) or '<p class="muted">None listed yet.</p>'
+    hd["SIZE"] = size_block(content.get("size"))
     hd["PARTS"] = "".join(parts_block(d, mans.get(d["key"]), cur_mans.get(d["key"]), dcs.get(d["key"]) or {}) for d in DRONES)
     def wiring_block(drone, dc):
         rows = dc.get("wiring") or []

@@ -68,6 +68,18 @@ S["changes"] = [
               f"{f2(v('T2 thrust_to_weight','current'))} to {f2(v('T2 thrust_to_weight','duet'))}, CG {f1(v('T1 cg_offset_mm','current'))} "
               f"to {f1(v('T1 cg_offset_mm','duet'))} mm off the thrust axis.",
          sources=["emax", "tw"]),
+    dict(rank=9, title="The close front roof nodes print as one piece",
+         why="The four front roof nodes, 48 and 59 mm apart, are one PCTG print with 6 x 6 bars between them, so three rods, "
+             "six glue joints and three prints are gone. Every other close group was tried and kept apart: the keel's four nodes "
+             "and the back roof node sit 54 to 92 mm apart, and a 6 x 6 PCTG bar is 12 times softer in tension than the 3 mm "
+             "rod it replaces, so merging them softened the frame (worst rod stress 0.19 to 0.24, first mode 158 to 148 Hz). "
+             "The two 99 mm roof ties stay carbon too: as bars they cross the front props' inflow.",
+         gain=f"Before the merge: 60 printed parts, 108 carbon pieces, 816 g. Now {v('M printed_parts','duet')} printed parts, "
+              f"{v('M carbon_cuts','duet')} carbon pieces, {f0(v('T1 mass_g','duet'))} g; worst crash ratio 0.668 to "
+              f"{f2(v('T3 worst_util','duet'))}, survivable speed {f2(v('T4 v_survive_min_mps','duet'))} m/s (was 2.54). "
+              f"The cost: the hub's bars need support, so support grows 77 to {f0(v('M support_volume_cm3','duet'))} cm³ "
+              f"and print time 30.4 to {v('M print_time_h','duet'):.1f} h.",
+         sources=["goodwinds", "pctgtds"]),
     dict(rank=8, title="Mirror parts share one print file",
          why="Every left node is the exact mirror of its right twin and every dome of a size is the same print, so the slicer sees "
              "one file per shape and you print the pairs from it (mirror in the slicer).",
@@ -114,10 +126,10 @@ WHY = {
     "M sphere_probe_motors_r_mm": "Through the front floor triangle under a front pod.",
     "M hull_L": "The octagon is already as small as the 12 mm prop rule allows and the cage closes underneath, so a smaller hull needs a different cage shape than a closed one.",
     "M downwash_loss_pct": "The closed floor, the keel and the floor nodes under the front pods put more carbon under the props than v5's open frame. Winning it needs a floor that stays out from under the props, which reopens the floor (estimate; the thrust numbers above already carry it).",
-    "M print_time_h": "About 30 socket nodes and 20 TPU domes; v5's open cage has fewer, simpler nodes.",
+    "M print_time_h": "27 node prints and 20 TPU domes; v5's open cage has fewer, simpler nodes.",
     "M overhang_45_mm2": "Mostly the cage nodes: each prints standing on one socket end (the repo's largest face down), so the other sockets overhang.",
     "M support_volume_cm3": "The cage nodes (tree supports under their sockets) and the core's closed box.",
-    "M printed_parts": "The 20 TPU domes and about 30 cage nodes. Fewer, bigger parts would reopen the large cage openings the Duet now wins on.",
+    "M printed_parts": "The 20 TPU domes, 26 cage nodes and the roof hub (the four close front roof nodes in one print). The other nodes sit 54 mm or more apart, where a printed bar is far softer than the carbon rod (merging the keel softened the frame), so fewer, bigger parts would cost the crash and vibration wins.",
     "M carbon_cuts": "A closed cage with every long edge split. About 30 fewer rods would win this and reopen the big cells.",
     "M carbon_length_m": "Same: the closed cage, the split edges and the three-rod pods.",
 }

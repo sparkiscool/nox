@@ -80,7 +80,9 @@ O["changes"] = [
          sources=["pctgtds", "pctgck"]),
     dict(rank=7, title="Flow sensor in a skirt",
          why="The optical flow sensor hangs under the keel node to see the ground. A 14 mm deep PCTG cone round it, flared "
-             "outside its 40 deg view, takes the hit before the sensor does.",
+             "outside its 40 deg view, takes the hit before the sensor does. It looks like an empty dome seat, but a dome there "
+             "would blind the sensor. A rod or post from below meets the cone's rim 16.5 mm or more before the sensor, against "
+             "2.8 mm with the plain 2.5 mm lip it replaced.",
          gain=f"Crash probe margin {f1(v('M probe_margin_mm','current'))} to {f1(v('M probe_margin_mm','duet'))} mm; largest ball "
               f"that reaches the body {f1(v('M sphere_probe_body_r_mm','current'))} to {f1(v('M sphere_probe_body_r_mm','duet'))} mm radius.",
          sources=["elios3"]),
