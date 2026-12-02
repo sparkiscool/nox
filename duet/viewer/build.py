@@ -824,6 +824,40 @@ def research_block(rs, srcmap):
             f'{tab}<p class="muted" style="font-size:13px;margin-top:6px">{T(rs.get("note"))}</p></div>')
 
 
+def materials_block(mt, srcmap):
+    """the print materials: one row per material (what it is for, density, stiffness, strength, heat limit), each drone's
+    printed grams by material, and the dome finding"""
+    if not mt:
+        return '<p class="muted">Not run yet.</p>'
+    def src(ids):
+        out = []
+        for sid in ids or []:
+            s = srcmap.get(sid)
+            if s:
+                u = safe_url(s.get("url"))
+                out.append(f'<a class="src" href="{E(u)}" rel="noopener" title="{E(s.get("title") or sid)}">[{T(s["n"])}]</a>' if u else f'<span class="src">[{T(s["n"])}]</span>')
+        return " ".join(out)
+    rows = "".join(f'<tr><td data-l="Material"><b>{T(r["label"])}</b></td><td data-l="For">{T(r["use"])}</td><td data-l="Density">{T(r["rho"])}</td>'
+                   f'<td data-l="Stiffness">{T(r["E"])}</td><td data-l="Strength, in plane / across layers">{T(r["strength"])}</td>'
+                   f'<td data-l="Heat limit">{T(r["hdt"])}</td><td data-l="Source">{src(r.get("sources"))}</td></tr>' for r in mt.get("rows") or [])
+    tab = (f'<div class="scroll"><table class="up stack"><thead><tr><th scope="col">Material</th><th scope="col">For</th><th scope="col">Density</th>'
+           f'<th scope="col">Stiffness</th><th scope="col">Strength, in plane / across layers</th><th scope="col">Heat limit</th><th scope="col">Source</th>'
+           f'</tr></thead><tbody>{rows}</tbody></table></div>')
+    cards = []
+    for it in mt.get("drones") or []:
+        mats = it["by_material"]
+        tot = sum(m["grams"] for m in mats) or 1.0
+        bars = "".join(f'<div style="display:flex;align-items:center;gap:8px;margin:3px 0;font-size:13px"><span style="width:110px">{T(m["label"])}</span>'
+                       f'<span style="flex:1;background:var(--line);height:10px;border-radius:5px;overflow:hidden"><span style="display:block;height:100%;'
+                       f'width:{100 * m["grams"] / tot:.1f}%;background:var(--{m.get("color", "new")})"></span></span>'
+                       f'<span style="width:64px;text-align:right">{m["grams"]:.0f} g</span></div>' for m in mats)
+        cards.append(f'<div class="col"><h3>{T(it["name"])}: {T(it["answer"])}</h3>{bars}<p>{T(it.get("note"))}</p></div>')
+    dome = f'<p><b>Domes</b> {T(mt.get("dome"))}</p>' if mt.get("dome") else ""
+    notes = "".join(f"<li>{T(n)}</li>" for n in mt.get("notes") or [])
+    return (f'<p class="lede">{T(mt.get("lede"))}</p>{tab}<div class="cols" style="margin-top:16px">{"".join(cards)}</div>{dome}'
+            f'<ul style="padding-left:20px">{notes}</ul>')
+
+
 def weight_block(wt, srcmap=None):
     if not wt:
         return '<p class="muted">Not run yet.</p>'
@@ -1039,6 +1073,7 @@ def render(metrics, content, mans, cur_mans, cfg, problems):
         f'<p class="muted"><b>Why</b> {T(i.get("why"))}</p></article>' for i in dec) or '<p class="muted">None listed yet.</p>'
     hd["SIZE"] = size_block(content.get("size"))
     hd["WEIGHT"] = weight_block(content.get("weight"), srcmap)
+    hd["MATERIALS"] = materials_block(content.get("materials"), srcmap)
     hd["SENSORS"] = sensors_block(content.get("sensors"))
     hd["FIXES"] = fixes_block(content.get("fixes"))
     hd["CARBON"] = carbon_block(content.get("carbon"))
