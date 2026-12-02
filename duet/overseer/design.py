@@ -65,12 +65,13 @@ SEC0 = {k: dict(SECTIONS[k]) for k in ("tube64", "tube64s", "tube64m", "tube64t"
 KNOB = dict(gap=3.0, hub_extra=0.5)
 
 
-def carbon_section(od, id_=0.0, E_GPa=120.0, g_per_m=None, strength_MPa=None, depth_d=3.0, wall=3.0, depth_mm=None, A=None, I=None):
-    """a bought carbon rod or tube by its OD x ID (mm), E (GPa) and mass (g/m): socket bore OD + 0.2, depth 3 d, the node's boss
-    wall 3 or more round the bore (the research pick drops in here)"""
+def carbon_section(od, id_=0.0, E_GPa=120.0, g_per_m=None, strength_MPa=None, depth_d=3.0, wall=2.0, depth_mm=None, A=None, I=None):
+    """a bought carbon rod or tube by its OD x ID (mm), E (GPa) and mass (g/m): socket bore OD + 0.2, depth 3 d, the node's socket
+    wall 2.0 or more round the bore (Spark 2 Dec: nothing under 2.0; the 3.0 boss rule is for counterbores and access cuts, not
+    tube sockets). The research pick drops in here"""
     ro, ri = od / 2, id_ / 2
     A = A or float(np.pi * (ro ** 2 - ri ** 2)); I = I or float(np.pi / 4 * (ro ** 4 - ri ** 4)); E = E_GPa * 1e3
-    return dict(d_out=od, d_in=id_, bore=od + 0.2, wall=max(3.0, wall), depth=depth_mm or round(depth_d * od, 1), E=E, G=E / 2.6, A=A, I=I, J=2 * I,
+    return dict(d_out=od, d_in=id_, bore=od + 0.2, wall=max(2.0, wall), depth=depth_mm or round(depth_d * od, 1), E=E, G=E / 2.6, A=A, I=I, J=2 * I,
                 strength_MPa=strength_MPa or (1000.0 if id_ == 0 else 600.0), material="carbon rod" if id_ == 0 else "carbon tube",
                 g_per_mm=(g_per_m / 1000.0) if g_per_m else A * 1.6e-3)
 
@@ -168,16 +169,23 @@ STEPS = [
          set=dict(CORE_T=3.0, CORE_INS=7.0, CORE_TR=4.0, CORE_TOPW=6.0, XP=None)),
     dict(step="smaller crush domes R 26 (occasional, speed-limited hits): roof and rim", kept="yes",
          set=dict(DOME_T=dict(R=26.0), DOME_B=dict(R=26.0), XP=None)),
-    dict(step="carbon pick: Rock West 45099 7.24 x 6.35 tube for every 6 x 4 member (bore 7.44, boss wall 3)", kept="no, L2 62 Hz (< 85.1, EA 0.71 MN vs 1.88) and net +27 g: tubes -37 g, nodes, core and carrier grow +64 g round the 7.44 bore; core and carrier pass 180",
+    dict(step="socket walls 2.0 on every carbon socket (Spark 2 Dec: nothing under 2.0, the 3.0 boss is for counterbores), bore OD + 0.2",
+         kept="yes", set=dict(SOCK={k: dict(wall=2.0) for k in ("tube64", "tube64s", "tube64m", "tube64t", "rod3", "rod3d")}, XP=None)),
+    dict(step="carbon pick: Rock West 45099 7.24 x 6.35 tube for every 6 x 4 member (bore 7.44, socket wall 2.0)", kept="no, L2 61 Hz (< 85.1: EA 0.71 MN vs the 6 x 4's 1.88) and net -9 g only (< 40): tubes -37 g, printed parts +28 g round the 7.44 bore; core and carrier pass 180",
          set=dict(CARBON=dict(rw7=dict(od=7.24, id_=6.35, E_GPa=75.0, g_per_m=14.9, strength_MPa=450.0, A=9.50, I=55.06),
                               rw7t=dict(od=7.24, id_=6.35, E_GPa=75.0, g_per_m=14.9, strength_MPa=450.0, A=9.50, I=55.06, depth_mm=12.0)),
                   ARM_SEC="rw7", TIE_SEC="rw7t", CARRIER_SEC="rw7t", HEAD_SEC="rw7t", CMB_SEC="rw7", KR_SEC="rw7t", XP=None)),
-    dict(step="carbon runner-up: DragonPlate 6.27 x 4.75 roll-wrapped twill for every 6 x 4 member (bore 6.47, boss wall 3)", kept="no, L2 69 Hz (< 85.1) and net +18 g: tubes -17 g, printed bosses +35 g round the 6.47 bore; kept the 6 x 4",
+    dict(step="carbon runner-up: DragonPlate 6.27 x 4.75 roll-wrapped twill for every 6 x 4 member (bore 6.47, socket wall 2.0)", kept="no, L2 68 Hz (< 85.1) and net -11 g only (< 40): tubes -17 g, printed +6 g; core 180.1 long; kept the 6 x 4",
          set=dict(CARBON=dict(dp6=dict(od=6.27, id_=4.75, E_GPa=80.0, g_per_m=20.4, strength_MPa=600.0, A=13.16, I=50.88),
                               dp6t=dict(od=6.27, id_=4.75, E_GPa=80.0, g_per_m=20.4, strength_MPa=600.0, A=13.16, I=50.88, depth_mm=12.0)),
                   ARM_SEC="dp6", TIE_SEC="dp6t", CARRIER_SEC="dp6t", HEAD_SEC="dp6t", CMB_SEC="dp6", KR_SEC="dp6t", XP=None)),
     dict(step="fast swap: cartridge with the pack's XT60 clamped in, blind mate to an XT60E1-M, PCTG snap latch (no bands)",
          kept="yes", set=dict(SWAP="latch", KF_Y=22.0, XP=None)),
+    dict(step="mesh-check fixes: pack 16 mm lower under the carrier (the KC V and the KR-B3 sockets crossed its top), plug on the "
+              "rear wall, rear hubs out to y 24, core floor 4.0 and top 1 mm lower, pod webs 8, camera nodes 8 mm lower (prop keep-out), the carrier's KM ties to the rear arm hubs and its yaw V to the rear "
+              "pillar feet (KF's two ties then have their core sockets to themselves: the sleeves met on 36 mm tubes, fit core / carrier)",
+         kept="yes", set=dict(PACK=dict(ztop=-80.0), CARRIER_DZ=22.0, PLUG_END="rear", KR_Y=24.0, CORE_T=4.0, CORE5=dict(z1=-21.0),
+                              POD_WEB=8.0, CAM_Z=-18.0, KM_TO="CA", KC_TO="CKD", XP=None)),
 ]
 
 
@@ -321,13 +329,19 @@ def _topo_v5(D, p):
             D.node(f"CH{s}", [x1 - 3.0, sy * 16.0, z0 + 2.0], "core", body="core")
         D.node(f"CKT{s}", [x0 + 3.0, sy * 16.0, z1 - 3.0], "core", body="core")
         D.node(f"CKB{s}", [x0 + 3.0, sy * 16.0, z0 + 2.0], "core", body="core")
+        if p.get("KC_TO") == "CKS":           # the carrier's yaw V lands on a rear post, level with the carrier (no socket dips into the pack)
+            D.node(f"CKS{s}", [x0 + 3.0, sy * 16.0, p.get("KS_Z", -43.0)], "core", body="core")
+        if p.get("KC_TO") == "CKD":           # ... or on the rear corner pillar's foot, so CKB keeps one socket (KF's tie clears the core)
+            D.node(f"CKD{s}", [x0 + 3.0, sy * (w - 3.0), z0 + 2.0], "core", body="core")
     # pack carrier hubs (its own printed body over the pack)
-    PK = p["PACK"]; xp = p["XP"] if p["XP"] is not None else -190.0; zc0 = PK["ztop"] + 6.0
+    PK = p["PACK"]; xp = p["XP"] if p["XP"] is not None else -190.0
+    zc0 = PK["ztop"] + (p.get("CARRIER_DZ", 6.0) if p.get("SWAP") == "latch" else 6.0)   # the carrier's plate over the pack's top
     for s, sy in (("+", 1), ("-", -1)):
-        D.node(f"KF{s}", [xp + PK["L"] / 2 + p.get("KF_DX", 6.0), sy * p.get("KF_Y", 16.0), zc0 + 3.0], "core", body="carrier")
-        D.node(f"KR{s}", [xp - PK["L"] / 2 - p.get("KR_DX", 6.0), sy * 16.0, zc0 + 3.0], "core", body="carrier")
-        D.node(f"KM{s}", [xp + p.get("KM_DX", 20.0), sy * 16.0, zc0 + 3.0], "core", body="carrier")
-    D.node("KC", [xp + p.get("KC_DX", 30.0), 0.0, zc0 + 3.0], "core", body="carrier")
+        D.node(f"KF{s}", [xp + PK["L"] / 2 + p.get("KF_DX", 6.0), sy * p.get("KF_Y", 16.0), zc0 + p.get("KZ", 3.0)], "core", body="carrier")
+        D.node(f"KR{s}", [xp - PK["L"] / 2 - p.get("KR_DX", 6.0), sy * p.get("KR_Y", 16.0), zc0 + p.get("KZ", 3.0)], "core", body="carrier")
+        D.node(f"KM{s}", [xp + p.get("KM_DX", 20.0), sy * 16.0, zc0 + p.get("KZ", 3.0)], "core", body="carrier")
+    if p.get("KC_TO", "CKB") != "none":
+        D.node("KC", [xp + p.get("KC_DX", 30.0), 0.0, zc0 + p.get("KZ", 3.0)], "core", body="carrier")
     # head
     base, a, u, yv = l2_frame(p)
     hc = base - 16.0 * a
@@ -354,6 +368,8 @@ def _topo_v5(D, p):
     for nd, face in (("CML", ("T0", "T1", "B0")), ("CMR", ("T7", "T6", "B6")), ("CMB", ("T3", "T4", "B3"))):
         for q in face:
             D.member(nd, q, cs, "cage")
+    if "RB" in D.nodes:                       # the rear face's roof edge runs T3-RB-T4: CMB-RB closes the shell there (T6: 1 % gap)
+        D.member("CMB", "RB", cs, "cage")
     # pods: arm in to the core and two braces out to the two axis rim nodes beside it (a tripod: the arm and one brace alone were
     # nearly in line, the pod a hinge at 53 Hz)
     axis_b = {0: (7, 1), 1: (1, 3), 2: (3, 5), 3: (5, 7)}
@@ -371,13 +387,18 @@ def _topo_v5(D, p):
         D.member("RC", "CTF", ts, "tie"); D.member("RC", "CTR", ts, "tie")
     D.member("B1", "CS+", ts, "tie"); D.member("B5", "CS-", ts, "tie"); D.member("B7", "CF", ts, "tie")
     ks = p.get("CARRIER_SEC", "tube64t")
-    D.member("KC", "CKB+", ks, "tie"); D.member("KC", "CKB-", ks, "tie")   # a V in plan: the carrier cannot yaw on the core
+    kc = p.get("KC_TO", "CKB")                 # a V in plan: the carrier cannot yaw on the core (to CKT: its sockets rise, clear of the pack)
+    if kc == "none":                           # no KC (its sockets reached down into the pack's top)
+        pass
+    else:
+        D.member("KC", f"{kc}+", ks, "tie"); D.member("KC", f"{kc}-", ks, "tie")
     # the pack carrier: two triangles to the core's rear face, a V down to the rear rim node and up to the rear roof corners
     for s in ("+", "-"):
         # the carrier's ties to the core: a triangle in each side's vertical plane plus a
         D.member(f"KF{s}", f"CKT{s}", ks, "tie"); D.member(f"KF{s}", f"CKB{s}", ks, "tie")   # back diagonal, so the carrier
-        D.member(f"KM{s}", f"CKT{s}", ks, "tie")                                              # cannot pitch on the core (52 Hz)
-        D.member(f"KR{s}", "B3", p.get("KR_SEC", "rod3d"), "tie"); D.member(f"KR{s}", "RB", p.get("KR_SEC", "rod3d"), "tie")
+        km_to = dict(CKT=f"CKT{s}", CA=("CA1" if s == "+" else "CA2"))[p.get("KM_TO", "CKT")]   # cannot pitch on the core (52 Hz);
+        D.member(f"KM{s}", km_to, ks, "tie")     # KM_TO "CA": to the rear arm hub, so CKT's two sockets no longer crowd (fit core / carrier)
+        D.member(f"KR{s}", "B3", p.get("KRB_SEC", p.get("KR_SEC", "rod3d")), "tie"); D.member(f"KR{s}", "RB", p.get("KR_SEC", "rod3d"), "tie")
         D.member("CMB", f"KR{s}", p.get("CMB_SEC", "tube64"), "tie")   # the rear camera's mount braced in x (73.7 Hz on its face alone)
     # head truss
     bs = p.get("BOOM_SEC", "rod3d")
@@ -858,8 +879,8 @@ def make_parts(D, props, p):
     for k in range(4):
         n = f"P{k}"; c = D.nodes[n]["p"]
         pad = G.cyl([c[0], c[1], zb - p["PAD_T"]], [c[0], c[1], zb], p["PAD_R"])
-        web = G.cyl(c, [c[0], c[1], zb - 1.0], 5.0)
-        s = bn(D, n, p, extra=[pad, web])
+        web = G.cyl(c, [c[0], c[1], zb - 1.0], p.get("POD_WEB", 5.0))
+        s = bn(D, n, p, extra=[pad, web], wall_override=p.get("POD_WALL"))
         cuts = [G.cyl([c[0], c[1], zb - 3.0], [c[0], c[1], zb + 1.0], 4.0)]          # shaft and circlip relief, blind
         for j, (r_, ang) in enumerate(((8.0, 0.0), (9.5, 90.0), (8.0, 180.0), (9.5, 270.0))):   # X2216: 16 / 19 mm, M3
             q = [c[0] + r_ * np.cos((ang + 45.0) * DEG), c[1] + r_ * np.sin((ang + 45.0) * DEG)]
@@ -1090,6 +1111,8 @@ def _core_v5(D, p):
         for sy in (1, -1):
             xa_ = x1 - 6.0 if sx > 0 else x0; ya_ = w - 6.0 if sy > 0 else -w
             sol.append(G.rbox([xa_, ya_, z0], [xa_ + 6.0, ya_ + 6.0, z1], 1.0))               # corner pillars
+    if "CKS+" in D.nodes:                                                                  # rear posts under CKT, through CKS, to CKB
+        sol += [G.rbox([x0, sy * 16.0 - 3.0, z0], [x0 + 6.0, sy * 16.0 + 3.0, z1], 1.0) for sy in (1, -1)]
     sol += [G.cyl([xpi + sx * 29.0, sy * 24.5, z0 + t - 0.5], [xpi + sx * 29.0, sy * 24.5, zf], 3.6) for sx in (1, -1) for sy in (1, -1)]
     sol += [G.cyl([xf + sx * 15.25, sy * 15.25, zsh + 2.5], [xf + sx * 15.25, sy * 15.25, zsh + 9.0], 3.8) for sx in (1, -1) for sy in (1, -1)]
     for n, v in D.nodes.items():
@@ -1176,8 +1199,8 @@ def _elec_pack_v5(D, p):
     D.parts[-1]["swap"] = True
 
 
-LATCH = dict(arm_x=6.0, arm_y0=26.5, arm_t=3.0, lip=1.8, lip_z=-106.0, gap=0.4, cheek_t=2.4, cheek_x=9.0, cheek_z1=-110.5,
-             tab_z=-118.4, xt_h=16.0, xt_w=8.2, xt_l=15.6, flange=(12.1, 27.1, 3.0), screw=20.5)
+LATCH = dict(arm_x=6.0, arm_y0=26.5, arm_t=3.0, lip=1.8, lip_dz=-42.0, gap=0.4, cheek_t=2.4, cheek_x=9.0, cheek_dz=-46.5,
+             tab_dz=-54.4, xt_h=16.0, xt_w=8.2, xt_l=15.6, flange=(12.1, 27.1, 3.0), screw=20.5)   # *_dz: from the pack's top
 
 
 def _latch_pack_v5(D, p):
@@ -1187,12 +1210,14 @@ def _latch_pack_v5(D, p):
     arms on the cartridge snap their lips into the cheeks' windows. Swap: squeeze the two thumb tabs under the pack, pull down;
     push the next one up until both click. A rigid latch: no float (a floating pack would pull its own plug)."""
     PK = p["PACK"]; xp = p["XP"]; L, W, H, zt = PK["L"], PK["W"], PK["H"], PK["ztop"]
-    zc0 = zt + 6.0; ct = 4.0; tc = 2.4; Wo = W / 2 + tc; zbk = zt - H; Q = LATCH
+    zc0 = zt + p.get("CARRIER_DZ", 6.0); ct = 4.0; tc = 2.4; Wo = W / 2 + tc; zbk = zt - H; Q = LATCH
     ax, ay0, at, lip = Q["arm_x"], Q["arm_y0"], Q["arm_t"], Q["lip"]
     ay1 = ay0 + at; cy0 = ay1 + Q["gap"]; cy1 = cy0 + Q["cheek_t"]; cx = Q["cheek_x"]
-    zl = Q["lip_z"]; zw0, zw1 = zl - 0.3, zl + 5.0                    # the lip's flat catch face, the cheek's window
-    xe = xp + L / 2 + tc                                                # front end wall's outer face
-    xc = xe + 2.4 + Q["xt_w"] / 2                                       # the plug's centre (long side along y)
+    zl = zt + Q["lip_dz"]; zw0, zw1 = zl - 0.3, zl + 5.0               # the lip's flat catch face, the cheek's window
+    zch, ztb = zt + Q["cheek_dz"], zt + Q["tab_dz"]                     # cheeks' bottom, thumb tabs' bottom
+    se = -1.0 if p.get("PLUG_END", "front") == "rear" else 1.0          # the end wall that carries the plug
+    xe = xp + se * (L / 2 + tc)                                         # that end wall's outer face
+    xc = xe + se * (2.4 + Q["xt_w"] / 2)                                # the plug's centre (long side along y)
     zm = zc0 - Q["flange"][2]                                           # the mating plane: the panel flange's underside
     fx, fy, ft = Q["flange"]
     # ---- carrier: spine plate, cone seat, the cheek yoke, the front tab with the panel mount, its rod hubs
@@ -1200,27 +1225,32 @@ def _latch_pack_v5(D, p):
                   [G.rbox([xp - L / 2 + 4.0, -12.0, zc0 - 1], [xp - cx - 6.0, 12.0, zc0 + ct + 1], 3.0),
                    G.rbox([xp + cx + 6.0, -12.0, zc0 - 1], [xp + L / 2 - 4.0, 12.0, zc0 + ct + 1], 3.0)]),
            G.rbox([xp - cx, -cy1, zc0], [xp + cx, cy1, zc0 + ct], 1.0),                                          # yoke over the cheeks
-           G.rbox([xp + p.get("KC_DX", 30.0) - 4.0, -20.0, zc0], [xp + p.get("KC_DX", 30.0) + 4.0, 20.0, zc0 + ct], 1.0),   # KC's bar
            G.diff(G.cyl([xp, 0, zc0 - 3.4], [xp, 0, zc0 + ct], 13.0, 9.0), [G.cyl([xp, 0, zc0 - 3.8], [xp, 0, zc0 - 0.5], 9.75, 5.0)])]
-    tab = G.diff(G.rbox([xp + L / 2 - 2.0, -16.0, zc0], [xc + fx / 2 + 3.0, 16.0, zc0 + ct], 1.0),
+    if "KC" in D.nodes:
+        sol.append(G.rbox([xp + p.get("KC_DX", 30.0) - 4.0, -20.0, zc0], [xp + p.get("KC_DX", 30.0) + 4.0, 20.0, zc0 + ct], 1.0))   # KC's bar
+    ta0, tb0 = sorted((xp + se * (L / 2 - 2.0), xc + se * (fx / 2 + 3.0)))
+    tab = G.diff(G.rbox([ta0, -16.0, zc0], [tb0, 16.0, zc0 + ct], 1.0),
                  [G.rbox([xc - Q["xt_w"] / 2 - 0.2, -Q["xt_l"] / 2 - 0.2, zc0 - 1], [xc + Q["xt_w"] / 2 + 0.2, Q["xt_l"] / 2 + 0.2, zc0 + ct + 1], 0.5)]
                  + [G.cyl([xc, sy * Q["screw"] / 2, zc0 - 1], [xc, sy * Q["screw"] / 2, zc0 + ct + 1], 1.6) for sy in (1, -1)])
     sol.append(tab)
     for sy in (1, -1):
         ya, yb_ = sorted((sy * cy0, sy * cy1))
-        cheek = G.diff(G.rbox([xp - cx, ya, Q["cheek_z1"]], [xp + cx, yb_, zc0 + 1.0], 1.0),
+        cheek = G.diff(G.rbox([xp - cx, ya, zch], [xp + cx, yb_, zc0 + 1.0], 1.0),
                        [G.box([xp - ax - 0.5, ya - 1, zw0], [xp + ax + 0.5, yb_ + 1, zw1])])                   # the catch window
         ra, rb = sorted((sy * (ay0 + 0.3), sy * cy0))
-        ribs = [G.rbox([xp + sx * (ax + Q["gap"]) + (0 if sx > 0 else -2.4), ra, Q["cheek_z1"]],
+        ribs = [G.rbox([xp + sx * (ax + Q["gap"]) + (0 if sx > 0 else -2.4), ra, zch],
                        [xp + sx * (ax + Q["gap"]) + (2.4 if sx > 0 else 0), rb + (0.5 if sy > 0 else 0), zt - 0.5], 0.5) for sx in (1, -1)]
         sol += [cheek] + ribs
     for n, v in D.nodes.items():
         if v["body"] == "carrier":
             sol.append(bn(D, n, p))
+            q = D.nodes[n]["p"]
+            if abs(q[1]) > 18.0:                                        # a hub out past the plate's rail: a lug back to it
+                sol.append(G.rbox([q[0] - 6.0, min(q[1], np.sign(q[1]) * 14.0), zc0], [q[0] + 6.0, max(q[1], np.sign(q[1]) * 14.0), zc0 + ct], 1.0))
     D.part("pack carrier", G.diff(G.union(sol), _rebore(D, "carrier", [])), role="structure", material="pctg", printed=True,
            group="carrier", color="#e8e4da",
            note="the pack's carrier behind the core: cone seat, two cheeks with catch windows and guide ribs (the short rails), the "
-                "front tab with the XT60E1-M panel mount (2 x M3, 20.5 apart), four rod hubs")
+                f"{'rear' if se < 0 else 'front'} tab with the XT60E1-M panel mount (2 x M3, 20.5 apart), its rod hubs")
     D.bought_box("XT60E1-M panel mount", [xc - fx / 2, -fy / 2, zm], [xc + fx / 2, fy / 2, zc0], 5.0, color="#e9c46a", group="carrier",
                  protect=False, note="male panel mount (dimensions.md M: flange 27.1 x 12.1 x 3.0, screws 20.5): flange under the tab")
     D.bought_box("XT60E1-M cups and leads", [xc - Q["xt_w"] / 2, -Q["xt_l"] / 2, zc0], [xc + Q["xt_w"] / 2, Q["xt_l"] / 2, zc0 + 9.0], 0.0,
@@ -1229,30 +1259,33 @@ def _latch_pack_v5(D, p):
     cart = [G.diff(G.rbox([xp - L / 2 - tc, -Wo, zt], [xp + L / 2 + tc, Wo, zt + tc], 1.0),
                    [G.rbox([xa_, -W / 2 + 7, zt - 1], [xb_, W / 2 - 7, zt + tc + 1], 3.0) for xa_, xb_ in
                     ((xp - L / 2 + 8, xp - 16.0), (xp + 16.0, xp + L / 2 - 8))]),
-            G.cyl([xp, 0, zt], [xp, 0, zc0 - 1.0], 12.5, 5.2),
+            G.diff(G.cyl([xp, 0, zt + 1.0], [xp, 0, zc0 - 3.7], 9.0, 9.0), [G.cyl([xp, 0, zt + tc], [xp, 0, zc0 - 3.6], 6.6, 6.6)]),
+            G.cyl([xp, 0, zc0 - 3.7], [xp, 0, zc0 - 1.0], 9.2, 5.2),   # the boss: a 2.4-wall column up to a 2.7 cone cap in the
+                                                                       # carrier's seat (no lump on the 2.4 frame: solid check)
             G.diff(G.rbox([xp - L / 2 - tc, -Wo, zbk - tc], [xp + L / 2 + tc, Wo, zbk], 1.0),
                    [G.rbox([xp - L / 2 + 10, -W / 2 + 7, zbk - tc - 1], [xp + L / 2 - 10, W / 2 - 7, zbk + 1], 3.0)])]
     cart += [G.rbox([xp + sx * (L / 2) + (0 if sx > 0 else -tc), -Wo, zbk - tc], [xp + sx * (L / 2) + (tc if sx > 0 else 0), Wo, zt + tc], 0.8)
              for sx in (1, -1)]
     zpk0 = zm - Q["xt_h"]                                               # plug: z zm - 16 .. zm, its mating face up
-    clamp = G.diff(G.rbox([xe - 0.5, -Q["xt_l"] / 2 - 2.4, zpk0 - 2.4], [xc + Q["xt_w"] / 2 + 2.4, Q["xt_l"] / 2 + 2.4, zm - 5.0], 0.8),
+    ca0, cb0 = sorted((xe - se * tc, xc + se * (Q["xt_w"] / 2 + 2.4)))   # over the end wall's full thickness, 12 mm down its face
+    clamp = G.diff(G.rbox([ca0, -Q["xt_l"] / 2 - 2.4, min(zpk0 - 2.4, zt - 12.0)], [cb0, Q["xt_l"] / 2 + 2.4, zm - 5.0], 0.8),
                    [G.box([xc - Q["xt_w"] / 2 - 0.15, -Q["xt_l"] / 2 - 0.15, zpk0], [xc + Q["xt_w"] / 2 + 0.15, Q["xt_l"] / 2 + 0.15, zm]),
-                    G.box([xc - 3.0, -5.5, zpk0 - 3.0], [xc + 3.0, 5.5, zpk0 + 0.1])])                       # pocket, lead slot
+                    G.box([xc - 3.0, -5.5, min(zpk0 - 2.4, zt - 12.0) - 1.0], [xc + 3.0, 5.5, zpk0 + 0.1])])   # pocket, lead slot
     cart.append(clamp)
     for sy in (1, -1):
         ya, yb_ = sorted((sy * ay0, sy * ay1))
         la, lb = sorted((sy * (Wo - 1.0), sy * ay1))
         cart.append(G.rbox([xp - ax, la, zt], [xp + ax, lb, zt + tc], 0.8))                                        # root lug
-        cart.append(G.rbox([xp - ax, ya, Q["tab_z"] + 7.0], [xp + ax, yb_, zt + tc], 0.8))                          # the arm
+        cart.append(G.rbox([xp - ax, ya, ztb + 2.0], [xp + ax, yb_, zt + tc], 0.8))                                 # the arm
         l0, l1 = sorted((sy * ay1, sy * (ay1 + lip)))
         cart.append(G.hull([G.box([xp - ax, ya, zl], [xp + ax, l1 if sy > 0 else yb_, zl + 1.4]) if sy > 0 else
                             G.box([xp - ax, l0, zl], [xp + ax, yb_, zl + 1.4]),
                             G.box([xp - ax, ya, zl + 1.4 + lip - 0.1], [xp + ax, yb_, zl + 1.4 + lip])]))            # lip, 45 deg lead-in
-        ta, tb = sorted((sy * ay0, sy * (ay1 + 1.0)))
-        cart.append(G.rbox([xp - ax - 2.0, ta, Q["tab_z"]], [xp + ax + 2.0, tb, Q["tab_z"] + 7.0], 1.0))           # thumb tab
+        ta, tb = sorted((sy * ay0, sy * ay1))                                                                     # as thick as the arm
+        cart.append(G.rbox([xp - ax - 2.0, ta, ztb], [xp + ax + 2.0, tb, ztb + 7.0], 1.0))                         # thumb tab
     D.part("pack cartridge", G.union(cart), role="structure", material="pctg", printed=True, group="pack", color="#d9d2c3", swap=True,
            note="the pack's own sled (one per pack, stays on through charges): top frame with the cone boss, sole, end walls, the "
-                "plug clamp on the front wall (the pack's XT60 pressed in, mating face up, lead out the slot), two 3.0 x 12 PCTG snap "
+                f"plug clamp on the {'rear' if se < 0 else 'front'} wall (the pack's XT60 pressed in, mating face up, lead out the slot), two 3.0 x 12 PCTG snap "
                 "arms with 1.8 mm lips and thumb tabs under the sole; one strap holds the pack in it")
     D.bought_box("XT60 plug (pack's own)", [xc - Q["xt_w"] / 2, -Q["xt_l"] / 2, zpk0], [xc + Q["xt_w"] / 2, Q["xt_l"] / 2, zm], 0.0,
                  color="#e9c46a", group="pack", protect=False, note="the pack's own XT60 (in its 475 g), in the cartridge's clamp")
