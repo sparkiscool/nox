@@ -19,7 +19,12 @@ NOX = os.path.dirname(DUET)                                                  # .
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 DENSITY = {"pctg": 1.23, "petg": 1.27, "tpu": 1.21, "pla": 1.24, "carbon": 1.6}   # g/cm^3 (PCTG 1.23 / TPU 1.21: SPEC; PETG: system_check)
-PRINTABLE = ("pctg", "petg", "tpu", "pla", "asa", "abs", "pa", "nylon")
+try:                                    # the Duet materials (Spark 2 Dec): PCTG-CF, PCTG, foaming TPU and PLA (duet/lib/materials.py)
+    sys.path.insert(0, os.path.dirname(DUET)); from duet.lib import materials as _M
+    DENSITY.update({k: v["rho"] for k, v in _M.MAT.items() if k in ("pctg", "pctg_cf", "tpu_foam", "pla_foam")})   # his PETG, TPU kept
+except Exception:
+    pass
+PRINTABLE = ("pctg", "petg", "tpu", "pla", "asa", "abs", "pa", "nylon", "pctg_cf", "tpu_foam", "pla_foam")
 
 
 def ensure_copy():

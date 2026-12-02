@@ -27,14 +27,14 @@ def revolve_VA(p):
 def shape(R, th, r_s):
     p, info = profile(R, th, r_s); V, A = revolve_VA(p); info.update(V=V, A=A); return info
 
-def mass(R, th, r_s, rho, skin=0.85):
+def mass(R, th, r_s, rho, skin=0.85, wall_rho=DM.WALL_SOLID):
     s = shape(R, th, r_s); v_skin = s['A'] * skin
-    return DM.RHO_TPU * (v_skin + rho * (s['V'] - v_skin))
+    return wall_rho * 1e-3 * (v_skin + rho * (s['V'] - v_skin))
 
-def law(R, th, r_s, rho, rate=DM.RATE):
+def law(R, th, r_s, rho, rate=DM.RATE, wall_rho=DM.WALL_SOLID):
     """gyroid crush law with the pocket radius half way between the sphere r_s and the cone apex (E)"""
     s = shape(R, th, r_s); r_eff = 0.5 * (r_s + s['apex'])
-    c, _, _ = DM.lattice(R, min(th, s['cover_deg']), r_eff, rho, rate=rate)
+    c, _, _ = DM.lattice(R, min(th, s['cover_deg']), r_eff, rho, rate=rate, wall_rho=wall_rho)
     return c
 
 if __name__ == '__main__':
