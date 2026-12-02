@@ -50,7 +50,7 @@ def bands_check(freqs, ex, margin=0.15):
     return out
 
 
-def run(frame_path, assembly_path, log=print, chart=True):
+def run(frame_path, assembly_path, log=print, chart=True, wash=None):
     t0 = time.time()
     data = json.load(open(frame_path)); man = json.load(open(assembly_path))
     model = F.Model(data)
@@ -61,7 +61,13 @@ def run(frame_path, assembly_path, log=print, chart=True):
     # T1, T2
     r1 = PR.t1(assembly_path, man); res["T1"] = r1
     mass = r1["mass_g"]["value"]
+    if wash:                                      # the measured T7 downwash loss replaces the fixed cage factor (2 Dec: hover counts
+        W = json.load(open(wash))                 # the thrust each design's own frame blocks, the same model on every design)
+        loss = float(W["t7"]["loss_pct"]["value"]) / 100.0
+        man.setdefault("propulsion", {})["cage_thrust_factor"] = round(1.0 / (1.0 - loss), 4)
     r2 = PR.t2(man, mass); res["T2"] = r2
+    if wash:
+        r2["cage_thrust_factor_source"] = f"T7 downwash {100 * loss:.2f} % (measured, {os.path.basename(wash)}): 1 / (1 - loss)"
     res["frame_model_mass_g"] = dict(value=round(model.total_mass, 1), tag="E", vs_T1_pct=round(100 * (model.total_mass / mass - 1), 1),
                                      note="the frame model's own lumped masses (T3 to T5 load with these)")
     log(f"  T1 {mass:.0f} g, CG {r1['cg_offset_horizontal_mm']['value']} mm off; T2 T/W {r2.get('thrust_to_weight', {}).get('value')}, "
@@ -142,8 +148,9 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("frame"); ap.add_argument("assembly"); ap.add_argument("--out", required=True)
     ap.add_argument("--no-chart", action="store_true", help="skip the T4 alignment-chart info run")
+    ap.add_argument("--wash", help="a run_mesh result (.mesh.json): T2 hover uses its measured T7 downwash loss")
     a = ap.parse_args()
-    r = run(a.frame, a.assembly, chart=not a.no_chart)
+    r = run(a.frame, a.assembly, chart=not a.no_chart, wash=a.wash)
     os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
     json.dump(r, open(a.out, "w"), indent=1, default=float)
     print(f"wrote {a.out} ({r['seconds']} s)")
