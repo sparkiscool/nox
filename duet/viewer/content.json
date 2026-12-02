@@ -4,117 +4,103 @@
  "drones": {
   "scout": {
    "name": "Scout",
-   "summary": "A closed carbon cage shaped to the drone (an octagon round the props, a flat roof tied down to the core, a floor that is also the keel round the pack, every long edge split so no opening is bigger than v5's), motor pods on three rods each, a floating pack that drops out from below, a braced camera head, and a TPU crush dome centred on every outer node.",
+   "summary": "Weight first: a lighter closed cage of thin carbon tubes shaped to the drone (one domed roof hub over an octagon round the props, the motor pods built into the floor, nothing under the props but the pods' own tubes), a TPU crush dome on every outer node to take the hits, a pack in a click-in cartridge that swaps in seconds, and a braced camera head.",
    "changes": [
     {
      "rank": 1,
-     "title": "A gyroid-filled TPU crush dome on every outer node, centred on the node",
-     "why": "Each of the 20 outer nodes wears a TPU 95A dome filled with gyroid infill (R 20 on the two rings, 17.5 on the keel, 15 under the camera so it stays out of its view), from the domes study. A filled dome crushes at a near-steady force over most of its depth, where a hollow shell only bends: the thin 5 mm domes this build had first were credited with a spring law they could not reach (1.83 m/s worst case under the study's physics, not 2.09). The dome is a sphere centred on the node, so a hit from any side pushes straight through the node and bends nothing; it prints crown up with no supports and snaps over a cone on the node. The four keel domes lean out 22 deg so the pack still drops past them (1.3 mm a side). They cost 39 g of TPU and 12 g of seats; the shorter sockets (rank 7) pay that back.",
-     "gain": "Survivable impact speed in the worst direction 0.70 to 3.01 m/s, mean 1.06 to 3.32 m/s, peak deceleration at 3 m/s 473 to 159 g (frame model, E).",
-     "sources": [
-      "euler",
-      "tpuhc",
-      "bates",
-      "tputds"
-     ]
-    },
-    {
-     "rank": 2,
-     "title": "Cage first, everywhere, and props kept 12 mm from the body",
-     "why": "The cage is closed on every side and reaches past everything it guards: the nose node sits under the camera head so its rods pass below the camera, the rear keel ties land on lugs outboard of the core, and the props sit above the core so the electronics stay outside the 12 mm prop keep-out.",
-     "gain": "Cage ahead of the nearest part 4.5 to 20.8 mm; probe margin -32 to 10 mm (probes that reach a part 4 to 0); body to prop band 5.0 to 12.1 mm; cage shell closed (v5's is open).",
-     "sources": [
-      "elios3",
-      "flypat"
-     ]
-    },
-    {
-     "rank": 3,
-     "title": "Every long cage edge split, paid for with shorter sockets",
-     "why": "Three roof nodes sit at the middle of the long ring edges, one more on the nose line, and a pair of floor nodes under the front pods, each tied in with two rods. That closes the big roof and floor cells a ball or a branch could come through. The new nodes and rods cost about 27 g; 12 mm cage sockets instead of 15 mm take 19 g of it back, and the glue joints still carry about half v5's load ratio.",
-     "gain": "Largest cage opening 73.5 to 71.4 mm; largest ball that reaches a prop 47.9 to 40.9 mm radius, a motor 39.2 to 35.5 mm; socket pull-out 0.35 to 0.24.",
-     "sources": [
-      "euler",
-      "elios3",
-      "bondgap"
-     ]
-    },
-    {
-     "rank": 4,
-     "title": "Motor pods held by three rods, not a cantilever arm",
-     "why": "Each pod is a node of a small truss: one rod to the core's end face, one to its side and one to the keel. A motor load becomes push and pull along rods instead of bending at an arm root.",
-     "gain": "First frame mode 104 to 156 Hz, motor mounts 553 Hz, rod buckling ratio 0.92 to 0.69.",
-     "sources": [
-      "tubes",
-      "vib",
-      "mintchev"
-     ]
-    },
-    {
-     "rank": 5,
-     "title": "Braced camera head, servo behind the camera",
-     "why": "The camera and its tilt servo ride a 6 x 4 carbon boom with two 3 mm rods triangulating it back to the core's bottom corners, the same layout as v5 (servo centred, cradle tilting) but braced in every direction.",
-     "gain": "Camera mount first mode 81 to 160 Hz (rule: 100 Hz).",
-     "sources": [
-      "vib",
-      "tubes"
-     ]
-    },
-    {
-     "rank": 6,
-     "title": "Moment-free nodes and roof ties placed by the frame model",
-     "why": "Every socket axis passes through its node's centre, so a rod's push or pull puts no twist on the glue line. The front roof tie lands low in the core's front frame and the rear roof node sits further aft, so a corner hit's racking bends the ties less; four members the model flagged are 6 x 4 tube.",
-     "gain": "Socket bending 0.46 to 0.24, socket pull-out 0.35 to 0.24, worst rod stress 0.19 to 0.18 (1.0 = failure).",
-     "sources": [
-      "bondgap",
-      "petgglue",
-      "goodwinds"
-     ]
-    },
-    {
-     "rank": 7,
-     "title": "A lighter frame, with every socket only as deep as its load needs",
-     "why": "The cage hugs the props, no member is longer than it has to be, and the pack's position is solved for balance. Every socket is 3 d deep (9 to 10 mm for the 3 mm rod, 18 mm for the 6 x 4 tube) instead of 4 to 5 d: at the 35 g crash the frame model puts the worst socket mouth pressure at 9.6 MPa, under half the 20 MPa the joints research allows, and 3 d is where a glued rod's load transfer stops growing. That took 38 g off the nodes, more than the filled domes and their seats added (50 g).",
-     "gain": "All-up 832 to 826 g (same allowances for leads, strap and screws as v5), hover 5.09 to 5.15 min, thrust to weight 4.51 to 4.54, CG 0.6 to 0.1 mm off the thrust axis.",
+     "title": "Lighter: 718 g, and 30 % more hover time",
+     "why": "Every gram of cage was weighed against the crash it buys (the ladder in the weight section). The cage was redrawn: one roof hub with eight spokes replaces the split roof, the motor pods are nodes in the floor so their floor tubes double as motor arms (the 12 arm rods are gone), the nodes are only 2.0 mm round each socket, and the pods are a 4 mm pad inside the motor bell's own footprint. Cage (nodes, carbon, domes) 295 to 210 g against the Duet version before.",
+     "gain": "All-up 832 to 718 g, hover 4.81 to 6.27 min, hover power 221 to 170 W, thrust to weight 4.33 to 5.21 (each on its own measured downwash, E).",
      "sources": [
       "emax",
       "tw"
      ]
     },
     {
-     "rank": 9,
-     "title": "The close front roof nodes print as one piece",
-     "why": "The four front roof nodes, 48 and 59 mm apart, are one PCTG print with 6 x 6 bars between them, so three rods, six glue joints and three prints are gone. Every other close group was tried and kept apart: the keel's four nodes and the back roof node sit 54 to 92 mm apart, and a 6 x 6 PCTG bar is 12 times softer in tension than the 3 mm rod it replaces, so merging them softened the frame (worst rod stress 0.19 to 0.24, first mode 158 to 148 Hz). The two 99 mm roof ties stay carbon too: as bars they cross the front props' inflow.",
-     "gain": "Before the merge: 60 printed parts, 108 carbon pieces, 816 g. After it (with the first domes): 57 printed parts, 105 carbon pieces, 814 g; worst crash ratio 0.668 to 0.663, worst-direction speed held at 2.54 m/s. The cost: the hub's bars need support, so support grew 77 to 89 cm\u00b3 and print time 30.4 to 30.8 h.",
+     "rank": 2,
+     "title": "Almost nothing in the prop wash",
+     "why": "The rear keel nodes moved inboard behind the pack, the rear ties land 12 mm under the rear discs, the pods have no ring in the slipstream, and the floor tubes run between the discs. What is left under the props is the pods' own tubes.",
+     "gain": "Thrust blocked by the frame 7.6 to 4.1 % (actuator disc and slipstream model on the same mesh as everything else, E).",
      "sources": [
-      "goodwinds",
+      "tw"
+     ]
+    },
+    {
+     "rank": 3,
+     "title": "Thin carbon tube instead of 3 mm rod",
+     "why": "Every cage member is a 3.175 x 1.83 pultruded tube (the research pick, 8.2 g/m against the rod's 11.4): a tube puts its fibre where buckling needs it, so it buckles later than the solid rod at 72 % of its weight. Sockets are bored 3.38 (OD + 0.2). Thin pultruded walls can split, so a bonded coupon is the first test before you buy the lot.",
+     "gain": "Carbon per metre 28 % lighter, buckling at 100 mm 491 to 547 N (computed); the frame model finds no member that fails with it.",
+     "sources": [
+      "ctube_dp",
+      "ctube_ec",
+      "euler"
+     ]
+    },
+    {
+     "rank": 4,
+     "title": "Crush domes kept, cage sized for occasional hits",
+     "why": "The 21 gyroid-filled TPU domes (one now on the roof hub) take the impact energy, so the cage only has to survive the hit the domes pass on. That is what let the cage lose 85 g and still survive more than v5 in every direction. Dropping the domes would save 72 g but halves the survivable speed (ladder).",
+     "gain": "Survivable impact speed, worst direction 0.70 to 2.79 m/s, mean 1.06 to 3.38, worst corner 0.73 to 2.50 (frame model, E). A speed limit near 2.5 m/s indoors keeps every direction survivable.",
+     "sources": [
+      "tpuhc",
+      "bates",
+      "tputds",
+      "euler"
+     ]
+    },
+    {
+     "rank": 5,
+     "title": "Battery swap in seconds",
+     "why": "Each pack rides in a printed cartridge with its own XT60 in the top plate. It slides up on the cone and four guide fins into a panel-mount XT60 and two barbs click. Squeeze both tabs and pull down to take it out.",
+     "gain": "About 5 to 10 s a swap against 30 to 60 s for the slings and strap (E); +18.8 g, and 0.14 m/s off the worst crash speed because the pack no longer floats.",
+     "sources": [
       "pctgtds"
+     ]
+    },
+    {
+     "rank": 6,
+     "title": "Cage first, everywhere, props 12 mm from the body",
+     "why": "The cage is closed on every side and reaches past everything it guards; the props sit above the core so the electronics stay outside the 12 mm keep-out.",
+     "gain": "Cage ahead of the nearest part 4.5 to 23.9 mm; probes that reach a part 4 to 0; body to prop band 5.0 to 12.1 mm; cage shell closed (v5's is open).",
+     "sources": [
+      "elios3",
+      "flypat"
+     ]
+    },
+    {
+     "rank": 7,
+     "title": "Stiffer, with a braced camera head",
+     "why": "Two side diagonals from the front keel to the rear tie lugs lock the core's pitch, and the camera rides a 6 x 4 boom braced by two tubes to the core's bottom corners.",
+     "gain": "First frame mode 104 to 189 Hz, camera mount 81 to 161 Hz (rule: 100 Hz), worst load ratio in the 35 g crashes 0.92 to 0.83.",
+     "sources": [
+      "vib",
+      "tubes"
      ]
     },
     {
      "rank": 8,
      "title": "Mirror parts share one print file",
-     "why": "Every left node is the exact mirror of its right twin and every dome of a size is the same print, so the slicer sees one file per shape and you print the pairs from it (mirror in the slicer).",
-     "gain": "Files to slice 32 to 27; printed plastic 354 to 432 g.",
+     "why": "Every left node is the mirror of its right twin and every dome of a size is the same print, so the slicer sees one file per shape.",
+     "gain": "Files to slice 32 to 21.",
      "sources": [
       "pctgtds"
      ]
     }
    ],
    "unverified": [
-    "Every crash and vibration number comes from a beam model of the frame with estimated masses (tag E). Nothing has been drop tested.",
-    "Motor KV is assumed 3000 for both designs; the maker's table at that KV sets the propulsion numbers.",
-    "The domes' crush law is the domes study's gyroid model (0.27 MPa plateau at 20 %, 1.5 x at impact speed, E). Its drop test sets the infill on the real spool before the numbers count."
+    "Every crash and vibration number comes from a beam model of the frame with estimated masses (tag E). Nothing has been drop tested; the domes' crush law is the domes study's gyroid model.",
+    "The tube's E (125 GPa) and strength are typical values for pultruded carbon, not the seller's; its thin wall has no hoop fibres, so a bonded split coupon in a 2.0 mm PCTG socket comes before buying.",
+    "The swap's snap and keeper loads are hand calculations (worst piece about 40 MPa against PCTG's 45 at the worst survivable keel hit), and the XT60E1-M's envelope is from its drawing, not measured."
    ],
-   "parts_note": "Rods are 3 mm carbon except four 6 x 4 tubes and the 6 x 4 camera boom; nodes, core, pods and head print in PCTG; the 20 domes and the two pack slings print in TPU 95A (4 dome files).",
+   "parts_note": "Cage members are 3.175 x 1.83 carbon tube, the camera boom 6 x 4 tube; nodes, core, pods, cartridge and head print in PCTG; the 21 crush domes print in TPU 95A.",
    "wiring": [
     {
      "what": "Power",
-     "how": "The pack's lead ends in the XT60 just behind the core's rear face, low, where the pack drops out. From the plug a short lead runs through the rear end plate's slot to the AIO's battery pads; the 5 V UBEC on the core floor taps the same pads."
+     "how": "The pack's XT60 sits face up in its cartridge's top plate and meets a panel-mount XT60E1-M in a holder off the core's rear plate when the pack clicks in. From the panel plug a short pigtail runs through the rear plate's slot to the AIO's battery pads; the 5 V UBEC on the core floor taps the same pads."
     },
     {
      "what": "Motor leads",
-     "how": "Each motor's three wires run down its pod's upper rod (the one to the core's end face), tied to the rod every 30 mm, and in through the end plate's slot to the AIO's ESC pads. Nothing crosses a prop's stream except along a rod."
+     "how": "Each motor's three wires run along the floor tube from its pod to the core, tied every 30 mm, and in through the end plate's slot to the AIO's ESC pads. Nothing crosses a prop's stream except along a tube."
     },
     {
      "what": "Flight controller USB-C",
@@ -146,15 +132,18 @@
     }
    ],
    "behind": {
-    "Frame modes the 1P band sweeps through": "Can't be won without losing others: in the frame model, making any one group of members (arms, head, ties or cage) 100 times stiffer still leaves 4 or 5 modes in the band the props sweep; only the whole frame about 12 times stiffer clears it, which means an all-tube frame that gives up the mass, hover and 3 mm rod build. The FC sits on soft grommets either way, and the camera mount's own mode (160 Hz) is below the band.",
-    "Hull volume": "The octagon is already as small as the 12 mm prop rule allows and the cage closes underneath, so a smaller hull needs a different cage shape than a closed one.",
-    "Printed mass (solid meshes)": "The 20 TPU crush domes (53 g) and 57 printed parts against v5's 32; the all-up weight still comes in under v5's.",
-    "Print time, every part": "27 node prints and 20 filled TPU domes; v5's open cage has fewer, simpler nodes.",
-    "Overhang area past 45 deg": "Mostly the cage nodes: each prints standing on one socket end (the repo's largest face down), so the other sockets overhang.",
-    "Support volume": "The cage nodes (tree supports under their sockets) and the core's closed box.",
-    "Printed parts": "The 20 TPU domes, 26 cage nodes and the roof hub (the four close front roof nodes in one print). The other nodes sit 54 mm or more apart, where a printed bar is far softer than the carbon rod (merging the keel softened the frame), so fewer, bigger parts would cost the crash and vibration wins.",
-    "Carbon pieces to cut": "A closed cage with every long edge split. About 30 fewer rods would win this and reopen the big cells.",
-    "Carbon length": "Same: the closed cage, the split edges and the three-rod pods."
+    "Frame modes the 1P band sweeps through": "The props sweep 205 Hz at hover to 468 Hz at full throttle, and every one of the 12 modes the model computes (189 to 299 Hz) sits there; v5 is softer (first mode 104 Hz, under the band). Clearing it needs every mode under about 175 Hz (a softer frame) or over about 540 Hz (about 8 times stiffer, far heavier). The FC (3858 Hz) and camera mount (161 Hz) are outside it, and the FC sits on soft grommets.",
+    "Largest cage opening": "The lighter cage has fewer, longer members: the biggest cell is a top-ring triangle. Smaller cells cost members and grams.",
+    "Largest ball (radius) that can reach a motor": "Through the floor cells beside the pods, left open so the floor stays out from under the props.",
+    "Largest ball (radius) that can reach a prop": "Through the biggest top-ring cells; the domes and the hub still meet a hit first.",
+    "Hull volume": "A closed cage round the props, and the roof hub stands 40 mm over the ring (short, stiff spokes for a top hit), so the hull is bigger.",
+    "Printed mass (solid meshes)": "The 21 TPU domes (56 g) and the swap cartridge; the drone is still 114 g lighter than v5.",
+    "Print time, every part": "21 filled TPU domes and 29 PCTG parts; v5 has no domes.",
+    "Overhang area past 45 deg": "Mostly the cage nodes: each prints standing on one socket end, so the other sockets overhang.",
+    "Support volume": "The cage nodes (tree supports under their sockets), the core and the cartridge.",
+    "Printed parts": "The 21 TPU domes. Without them it is 29 printed parts against v5's 32.",
+    "Carbon pieces to cut": "A closed cage: 81 pieces against v5's 79, every one a stock tube cut.",
+    "Carbon length": "Same: the closed cage. The tube weighs 28 % less per metre, so the carbon still weighs less than v5's."
    }
   },
   "overseer": {
@@ -543,6 +532,26 @@
    "id": "cfrpcrush",
    "title": "NASA, crush behaviour of carbon tubes (ASC 2020)",
    "url": "https://ntrs.nasa.gov/api/citations/20205002854/downloads/ASC2020%2020205002854%20Paper%20Final.pdf"
+  },
+  {
+   "id": "ctube_ec",
+   "title": "Easy Composites, Carbon fibre tubes explained (pultruded vs roll-wrapped, bend and crush tests)",
+   "url": "https://www.easycomposites.co.uk/learning/carbon-fibre-tubes-explained"
+  },
+  {
+   "id": "ctube_nitpro",
+   "title": "Nitpro Composites, Is pultruded or roll-wrapped carbon fiber better for your application",
+   "url": "https://www.nitprocomposites.com/blog/is-pultruded-or-roll-wrapped-carbon-fiber-better-for-your-application"
+  },
+  {
+   "id": "ctube_rw",
+   "title": "Rock West Composites 45099, 0.250 in ID roll-wrapped tube (plies, modulus, weight)",
+   "url": "https://www.rockwestcomposites.com/45099"
+  },
+  {
+   "id": "ctube_dp",
+   "title": "DragonPlate pultruded carbon tube 0.125 OD x 0.072 ID x 48 in",
+   "url": "https://dragonplate.com/dragonplate-carbon-tube-125od-x-072id-x-48"
   }
  ],
  "updated": "2026-12-02T20:25:05Z",
@@ -636,5 +645,114 @@
    }
   ],
   "recommendation": "Scout: the height trim (132 to about 122 mm) is the free step; a real footprint cut needs 4 in props and a thrust test, and costs about a fifth of the hover time. Overseer: close the prop gap together with the new domes, since the domes are the bigger lever. Nothing is rebuilt smaller until you say go."
+ },
+ "carbon": {
+  "lede": "A thin tube beats a solid rod on stiffness per gram, because a rod's middle carries almost nothing in buckling. These are the lightest tubes sold in the US that buckle no sooner than what each cage uses today (buying is your call).",
+  "items": [
+   {
+    "title": "Scout: 3.17 x 1.83 tube, 28 % lighter per metre",
+    "pair": {
+     "drone": "Scout",
+     "L": 100,
+     "today": {
+      "label": "3.0 solid rod",
+      "od": 3.0,
+      "id": 0.0,
+      "g_per_m": 11.4,
+      "buckle": 491
+     },
+     "pick": {
+      "label": "3.17 x 1.83 tube",
+      "od": 3.175,
+      "id": 1.83,
+      "g_per_m": 8.2,
+      "buckle": 547.0
+     }
+    },
+    "what": "7.5 m of carbon in the Duet Scout. In today's 3.0 solid rod it weighs 85 g; in the pick it weighs 61 g, so the tube saves 24 g and buckles no sooner (E). Sockets are bored to the tube's OD + 0.2.",
+    "rows": [
+     {
+      "name": "Today",
+      "size": "3.0 solid",
+      "gpm": "11.4",
+      "buckle": "491 N at 100 mm",
+      "price": "on hand",
+      "note": "pultruded solid rod"
+     },
+     {
+      "name": "Pick: DragonPlate",
+      "size": "3.17 x 1.83",
+      "gpm": "8.2",
+      "buckle": "547 N",
+      "price": "$6.08/m, about $52 for 7 sticks",
+      "note": "pultruded UD epoxy"
+     },
+     {
+      "name": "Runner-up: DragonPlate",
+      "size": "3.96 x 2.64",
+      "gpm": "10.6",
+      "buckle": "1195 N",
+      "price": "$6.03/m, about $51 for 7 sticks",
+      "note": "pultruded UD epoxy"
+     }
+    ],
+    "note": "Thin pultruded wall with no hoop fibres, so it can split if a socket squeezes it: bond one into a printed node and hit it before buying for the whole cage. The runner-up's 4 mm tube is the safe fallback for the longest members.",
+    "saved": 24.0,
+    "metres": 7.49,
+    "cost": 52
+   },
+   {
+    "title": "Overseer: 7.24 x 6.35 tube, 39 % lighter per metre",
+    "pair": {
+     "drone": "Overseer",
+     "L": 200,
+     "today": {
+      "label": "6 x 4 tube",
+      "od": 6.0,
+      "id": 4.0,
+      "g_per_m": 24.3,
+      "buckle": 1008
+     },
+     "pick": {
+      "label": "7.24 x 6.35 tube",
+      "od": 7.24,
+      "id": 6.35,
+      "g_per_m": 14.9,
+      "buckle": 1019.0
+     }
+    },
+    "what": "16.5 m of carbon in the Duet Overseer. In today's 6 x 4 tube it weighs 401 g; in the pick it weighs 415 g, so the tube saves -14 g and buckles no sooner (E). Sockets are bored to the tube's OD + 0.2.",
+    "rows": [
+     {
+      "name": "Today",
+      "size": "6 x 4",
+      "gpm": "24.3",
+      "buckle": "1008 N at 200 mm",
+      "price": "on hand",
+      "note": "roll-wrapped tube"
+     },
+     {
+      "name": "Pick: Rock West",
+      "size": "7.24 x 6.35",
+      "gpm": "14.9",
+      "buckle": "1019 N",
+      "price": "$42.64/m, about $780 for 10 sticks",
+      "note": "roll-wrapped prepreg, ply 1 0/90 inside, ply 2 0 outside (wall 0.45)"
+     },
+     {
+      "name": "Runner-up: DragonPlate",
+      "size": "6.27 x 4.75",
+      "gpm": "20.4",
+      "buckle": "1004 N",
+      "price": "$73.07/m, about $1337 for 30 sticks",
+      "note": "roll-wrapped twill, 0.03 in wall"
+     }
+    ],
+    "note": "Wall 0.45 mm, under the 0.5 mm I aimed for, though it has a 0/90 inner ply for hoop strength: bond one stick into a node and crash-test it before buying the lot. The runner-up has a 0.76 wall at 20.4 g/m.",
+    "saved": -13.7,
+    "metres": 16.52,
+    "cost": 780
+   }
+  ]
  }
 }

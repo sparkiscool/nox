@@ -18,7 +18,7 @@ def carbon(drone):
     A = json.load(open(f"{ROOT}/{drone}/{drone}_duet.assembly.json"))
     mm = g = 0.0
     for p in A["parts"]:
-        if p.get("material") != "carbon":
+        if p.get("material") != "carbon" or "head boom" in p["name"]:     # the Scout's 6 x 4 camera boom stays a 6 x 4 tube
             continue
         m = re.search(r"([\d.]+)\s*mm", p.get("note") or "")
         if m:
@@ -51,7 +51,7 @@ def item(drone, name, today, L, kind):
     ]
     saved = g_today - g_now
     what = (f'{m:.1f} m of carbon in the Duet {name}. In today\'s {today["short"]} it weighs {g_today:.0f} g; in the pick it weighs '
-            f'{g_now:.0f} g, so the tube saves {saved:.0f} g and buckles no sooner (E). Sockets are bored to the tube\'s OD + 0.2.')
+            f'{g_now:.0f} g, so the tube saves {saved:.0f} g of carbon and buckles no sooner (E). Sockets are bored to the tube\'s OD + 0.2.')
     pair = dict(drone=name, L=L,
                 today=dict(label=today["short"], od=today["od"], id=today["id"], g_per_m=today["g_per_m"], buckle=today["buckle"]),
                 pick=dict(label=pick_label, od=pk["od"], id=pk["id"], g_per_m=pk["g_per_m"], buckle=pk["buckle_%d_N" % L]))
@@ -67,6 +67,18 @@ over = item("overseer", "Overseer", dict(size="6 x 4", short="6 x 4 tube", od=6.
                                          note="roll-wrapped tube"), 200, "tube")
 over["note"] = ("Wall 0.45 mm, under the 0.5 mm I aimed for, though it has a 0/90 inner ply for hoop strength: bond one stick "
                 "into a node and crash-test it before buying the lot. The runner-up has a 0.76 wall at 20.4 g/m.")
+SRC = [
+    dict(id="ctube_ec", title="Easy Composites, Carbon fibre tubes explained (pultruded vs roll-wrapped, bend and crush tests)",
+         url="https://www.easycomposites.co.uk/learning/carbon-fibre-tubes-explained"),
+    dict(id="ctube_nitpro", title="Nitpro Composites, Is pultruded or roll-wrapped carbon fiber better for your application",
+         url="https://www.nitprocomposites.com/blog/is-pultruded-or-roll-wrapped-carbon-fiber-better-for-your-application"),
+    dict(id="ctube_rw", title="Rock West Composites 45099, 0.250 in ID roll-wrapped tube (plies, modulus, weight)",
+         url="https://www.rockwestcomposites.com/45099"),
+    dict(id="ctube_dp", title="DragonPlate pultruded carbon tube 0.125 OD x 0.072 ID x 48 in",
+         url="https://dragonplate.com/dragonplate-carbon-tube-125od-x-072id-x-48"),
+]
+have = {x.get("id") for x in C.get("sources") or []}
+C.setdefault("sources", []).extend(x for x in SRC if x["id"] not in have)
 C["carbon"] = dict(
     lede=("A thin tube beats a solid rod on stiffness per gram, because a rod's middle carries almost nothing in buckling. "
           "These are the lightest tubes sold in the US that buckle no sooner than what each cage uses today (buying is your call)."),
