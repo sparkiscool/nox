@@ -34,19 +34,37 @@ def solid(R, th, r_s, seg=72):
     return mf.Manifold.revolve(mf.CrossSection([prof[::-1]]), seg, 360.0)
 
 
-def seat(th, r_s, t=1.6, seg=72):
-    """the PCTG seat in the dome's frame: the 45 deg cone boss the pocket sits on, from the node centre out, plus the flat
-    ring under the dome's foot (t thick). The bores are cut after (the node builder cuts every socket)"""
+def seat(th, r_s, t=2.2, seg=72, root="cone"):
+    """the PCTG seat in the dome's frame: the 45 deg cone boss the pocket sits on, plus the flat ring under the dome's foot
+    (t thick, >= 2.0 so no wall is under the 2.0 minimum), on a 45 deg cone root that runs into the node's hub (no flat disc
+    at the node centre: its underside met the socket collars edge-on and left sealed slivers, 2 Dec). The bores are cut after
+    (the node builder cuts every socket)"""
     s = DG.shape(1.0e3, th, r_s)                                 # zb, xb, apex depend on th and r_s only
     zb, xb, ap = s["zb"], s["xb"], s["apex"]
     xf = xb + FOOT
-    prof = [(0.0, 0.0), (xf, 0.0), (xf, zb), (xb, zb), (0.0, ap)]
-    if zb - t > 0.5:
-        prof = [(0.0, 0.0), (xb, 0.0), (xb, zb - t), (xf, zb - t), (xf, zb), (xb, zb), (0.0, ap)]
+    zr = max(zb - t, 0.5)
+    xr = xb if zr < zb - 0.5 else xf
+    if root == "sphere":                                        # a sphere about the node centre: every socket collar leaves it
+        bot = [(xr * np.sin(a), -xr * np.cos(a)) for a in np.linspace(0.0, np.pi / 2, 13)]    # square on, so none grazes it
+    else:
+        bot = [(0.0, -xr), (xr, 0.0)]
+    prof = bot + [(xb, zr), (xf, zr), (xf, zb), (xb, zb), (0.0, ap)]
+    if xr == xf:                                                # a thin seat: the ring is the whole boss height
+        prof = bot + [(xf, zb), (xb, zb), (0.0, ap)]
     cs = mf.CrossSection([prof])
     if cs.area() < 0 or mf.Manifold.revolve(cs, 8, 360.0).volume() <= 0:
         cs = mf.CrossSection([prof[::-1]])
     return mf.Manifold.revolve(cs, seg, 360.0)
+
+
+def inner_shells(m, where=False, min_mm3=0.01):
+    """volumes (mm3) of a solid's sealed inward-facing shells (the gate's inner_shells rule): slivers where two surfaces graze.
+    Shells under min_mm3 are a boolean's folded zero-volume faces, which the part writer drops (design._drop_null_shells)"""
+    import io, trimesh
+    from duet.lib import geom as G
+    t = trimesh.load(io.BytesIO(G.to_trimesh(m).export(file_type="stl")), file_type="stl", force="mesh")   # as the file is read
+    out = [(round(float(-b.volume), 3), np.round(b.centroid, 2).tolist()) for b in t.split(only_watertight=False) if b.is_watertight and -b.volume >= min_mm3]
+    return out if where else [v for v, _ in out]
 
 
 def profile_points(R, th, r_s, n_phi=24):

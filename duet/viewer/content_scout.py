@@ -15,10 +15,14 @@ S["summary"] = ("A closed carbon cage shaped to the drone (an octagon round the 
                 "rods each, a floating pack that drops out from below, a braced camera head, and a TPU crush dome centred on every "
                 "outer node.")
 S["changes"] = [
-    dict(rank=1, title="A TPU crush dome on every outer node, centred on the node",
-         why="Each of the 20 outer nodes wears a printed TPU 95A dome that squashes 3.5 mm before the carbon sees the hit. The dome is a "
-             "sphere sector centred on the node, so a hit from any side pushes straight through the node's centre and bends nothing. "
-             "The rods behind it are sized so the dome always gives first, and it springs back for the next hit.",
+    dict(rank=1, title="A gyroid-filled TPU crush dome on every outer node, centred on the node",
+         why="Each of the 20 outer nodes wears a TPU 95A dome filled with gyroid infill (R 20 on the two rings, 17.5 on the keel, 15 "
+             "under the camera so it stays out of its view), from the domes study. A filled dome crushes at a near-steady force over "
+             "most of its depth, where a hollow shell only bends: the thin 5 mm domes this build had first were credited with a "
+             "spring law they could not reach (1.83 m/s worst case under the study's physics, not 2.09). The dome is a sphere "
+             "centred on the node, so a hit from any side pushes straight through the node and bends nothing; it prints crown up "
+             "with no supports and snaps over a cone on the node. The four keel domes lean out 22 deg so the pack still drops "
+             "past them (1.3 mm a side). They cost 39 g of TPU and 12 g of seats, which is what puts the Scout over v5's weight.",
          gain=f"Survivable impact speed in the worst direction {f2(v('T4 v_survive_min_mps','current'))} to {f2(v('T4 v_survive_min_mps','duet'))} m/s, "
               f"mean {f2(v('T4 v_survive_mean_mps','current'))} to {f2(v('T4 v_survive_mean_mps','duet'))} m/s, peak deceleration at 3 m/s "
               f"{f0(v('T4 decel_g_max_at_3mps','current'))} to {f0(v('T4 decel_g_max_at_3mps','duet'))} g (frame model, E).",
@@ -61,8 +65,10 @@ S["changes"] = [
               f"{f2(v('T3 socket_pullout','current'))} to {f2(v('T3 socket_pullout','duet'))}, worst rod stress {f2(v('T3 stress','current'))} "
               f"to {f2(v('T3 stress','duet'))} (1.0 = failure).",
          sources=["bondgap", "petgglue", "goodwinds"]),
-    dict(rank=7, title="Lighter, longer hover, same parts",
-         why="The cage hugs the props, no member is longer than it has to be, and the pack's position is solved for balance.",
+    dict(rank=7, title="A lighter frame; the domes take it over v5's weight",
+         why="The cage hugs the props, no member is longer than it has to be, and the pack's position is solved for balance. With "
+             "the first thin domes the Scout weighed 814 g, 18 g under v5; the filled crush domes and their seats add 50 g for the "
+             "crash speed, so it now weighs more and hovers a little less than v5.",
          gain=f"All-up {f0(v('T1 mass_g','current'))} to {f0(v('T1 mass_g','duet'))} g (same allowances for leads, strap and screws as "
               f"v5), hover {f2(v('T2 hover_time_min','current'))} to {f2(v('T2 hover_time_min','duet'))} min, thrust to weight "
               f"{f2(v('T2 thrust_to_weight','current'))} to {f2(v('T2 thrust_to_weight','duet'))}, CG {f1(v('T1 cg_offset_mm','current'))} "
@@ -74,11 +80,9 @@ S["changes"] = [
              "and the back roof node sit 54 to 92 mm apart, and a 6 x 6 PCTG bar is 12 times softer in tension than the 3 mm "
              "rod it replaces, so merging them softened the frame (worst rod stress 0.19 to 0.24, first mode 158 to 148 Hz). "
              "The two 99 mm roof ties stay carbon too: as bars they cross the front props' inflow.",
-         gain=f"Before the merge: 60 printed parts, 108 carbon pieces, 816 g. Now {v('M printed_parts','duet')} printed parts, "
-              f"{v('M carbon_cuts','duet')} carbon pieces, {f0(v('T1 mass_g','duet'))} g; worst crash ratio 0.668 to "
-              f"{f2(v('T3 worst_util','duet'))}, survivable speed {f2(v('T4 v_survive_min_mps','duet'))} m/s (was 2.54). "
-              f"The cost: the hub's bars need support, so support grows 77 to {f0(v('M support_volume_cm3','duet'))} cm³ "
-              f"and print time 30.4 to {v('M print_time_h','duet'):.1f} h.",
+         gain="Before the merge: 60 printed parts, 108 carbon pieces, 816 g. After it (with the first domes): 57 printed parts, 105 "
+              "carbon pieces, 814 g; worst crash ratio 0.668 to 0.663, worst-direction speed held at 2.54 m/s. The cost: the hub's "
+              "bars need support, so support grew 77 to 89 cm³ and print time 30.4 to 30.8 h.",
          sources=["goodwinds", "pctgtds"]),
     dict(rank=8, title="Mirror parts share one print file",
          why="Every left node is the exact mirror of its right twin and every dome of a size is the same print, so the slicer sees "
@@ -112,21 +116,28 @@ behind = [r for r in cmp_["rows"] if r.get("duet_wins") is False]
 S["unverified"] = [
     "Every crash and vibration number comes from a beam model of the frame with estimated masses (tag E). Nothing has been drop tested.",
     "Motor KV is assumed 3000 for both designs; the maker's table at that KV sets the propulsion numbers.",
-    "The TPU domes' stiffness (120 N/mm over a 3.5 mm stroke) is a design target. One squash test on a printed dome before flight would confirm it.",
+    "The domes' crush law is the domes study's gyroid model (0.27 MPa plateau at 20 %, 1.5 x at impact speed, E). Its drop test sets the infill on the real spool before the numbers count.",
+    "The dome seat in these files is the cone boss and a 2.2 mm foot ring on a 45 deg cone root (a sphere root on B0 and B6, where the cone grazed a socket collar and left a sealed sliver); the study's windowed collar and 1 mm snap lip are not modelled yet (the seat pull test checks them).",
 ]
 S["parts_note"] = ("Rods are 3 mm carbon except four 6 x 4 tubes and the 6 x 4 camera boom; nodes, core, pods and head print in PCTG; "
-                   "the 20 domes and the two pack slings print in TPU 95A (3 dome files).")
+                   "the 20 domes and the two pack slings print in TPU 95A (4 dome files).")
 json.dump(C, open("/home/user/nox/duet/viewer/content.json", "w"), indent=1)
 print("behind:", [(r["key"], r["current"], r["duet"]) for r in behind])
 
 WHY = {
+    "T1 mass_g": "The gyroid crush domes (39 g of TPU) and their seats (12 g). They take the worst-case crash speed from 1.83 to 2.49 m/s under the same physics; with the old thin domes the Scout was 814 g, 18 g under v5. Lighter domes (16 to 20 % infill) save about 8 g and give back about 0.3 m/s; none gets under v5.",
+    "T2 thrust_to_weight": "The domes' 50 g (see weight).",
+    "T2 hover_throttle": "The domes' 50 g (see weight).",
+    "T2 hover_power_W": "The domes' 50 g (see weight).",
+    "T2 hover_current_A": "The domes' 50 g (see weight).",
+    "T2 hover_time_min": "The domes' 50 g: about 0.25 min of hover (see weight).",
     "T5 modes_in_1P_band": "Can't be won without losing others: in the frame model, making any one group of members (arms, head, ties or cage) 100 times stiffer still leaves 4 or 5 modes in the band the props sweep; only the whole frame about 12 times stiffer clears it, which means an all-tube frame that gives up the mass, hover and 3 mm rod build. The FC sits on soft grommets either way, and the camera mount's own mode (160 Hz) is below the band.",
     "M shell_largest_cell_mm": "The biggest roof triangles along the flat sides.",
     "M sphere_probe_props_r_mm": "Through the biggest roof triangles.",
     "M sphere_probe_motors_r_mm": "Through the front floor triangle under a front pod.",
     "M hull_L": "The octagon is already as small as the 12 mm prop rule allows and the cage closes underneath, so a smaller hull needs a different cage shape than a closed one.",
     "M downwash_loss_pct": "The closed floor, the keel and the floor nodes under the front pods put more carbon under the props than v5's open frame. Winning it needs a floor that stays out from under the props, which reopens the floor (estimate; the thrust numbers above already carry it).",
-    "M print_time_h": "27 node prints and 20 TPU domes; v5's open cage has fewer, simpler nodes.",
+    "M print_time_h": "27 node prints and 20 filled TPU domes; v5's open cage has fewer, simpler nodes.",
     "M overhang_45_mm2": "Mostly the cage nodes: each prints standing on one socket end (the repo's largest face down), so the other sockets overhang.",
     "M support_volume_cm3": "The cage nodes (tree supports under their sockets) and the core's closed box.",
     "M printed_parts": "The 20 TPU domes, 26 cage nodes and the roof hub (the four close front roof nodes in one print). The other nodes sit 54 mm or more apart, where a printed bar is far softer than the carbon rod (merging the keel softened the frame), so fewer, bigger parts would cost the crash and vibration wins.",

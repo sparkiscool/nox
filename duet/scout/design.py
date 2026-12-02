@@ -29,6 +29,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(HERE)))
 from duet.lib import geom as G                                   # noqa: E402
 import manifold3d as mf                                           # noqa: E402
 from duet.lib.design import Design, SECTIONS, PCTG_RHO, TPU_RHO   # noqa: E402
+from duet.lib import domes as DD                                   # noqa: E402
 SECTIONS.setdefault("rod3x", dict(SECTIONS["rod3"], depth=12.0))   # Scout-local: a 3 mm rod in a 12 mm (4 d) socket, for lightly loaded cage rods
 
 P = dict(
@@ -67,9 +68,13 @@ P = dict(
     CAM=dict(x1=145.0, L=19.5, W=36.0, H=36.0, zc=-8.0),   # Arducam case (v5's numbers): its nose 5.5 mm behind the cage's front face (the nose node's sockets)
     HEAD=dict(xr=98.0, zb=-16.0, zl=-28.0, yl=12.0, tilt_x=117.5),  # head frame rear face, boom and truss-rod sockets, tilt axis
     BOOM_Z0=-12.0,                                # the boom's core end (inside the core, under the deck)
-    CAP=dict(k=120.0, stroke=3.5, ri=7.5, ro=12.5, mass=0.7),   # TPU 95A crush domes on every hull node (E): a spherical shell
-                                                  # centred on the node (any hit's force passes through the node centre: no
-                                                  # moment), 5 mm of 30 % gyroid TPU, ~120 N/mm, 3.5 mm stroke in every direction
+    # crush domes on every hull node (the domes study, 2 Dec, noxen/duet/domes): TPU 95A spheres centred on the node (a hit's
+    # force passes through the node centre: no moment), filled with gyroid, printed crown up on a 2 mm foot ring over a 45 deg
+    # cone boss. R, infill and walls per ring; the half-angle is the node's own (collars, 0.5 mm air) up to th_max; laws and
+    # masses from its crush model (E: the drop test sets the infill). A dome in the camera's field drops in R until clear (B7).
+    DOMES=dict(T=dict(R=20.0, rho=0.20, walls=1, th_max=60.0), B=dict(R=20.0, rho=0.25, walls=1, th_max=60.0),
+               K=dict(R=17.5, rho=0.25, walls=1, th_max=53.0)),
+    R_S=7.7,                                      # the seat sphere under every dome (the pocket's cone sits on it)
     BAR=os.environ.get("DUET_BAR", "bar66"),   # the merged groups' printed bars: 6 x 6 (6 x 8 tried: 11 g more, no test better)
     MERGE=(("roof hub", ("R0", "R1", "R3", "Q0"), (("Q0", "R1"), ("Q0", "R3"))),),
                         # close nodes printed as one part (Spark 2 Dec: "for nodes that close together, combine them"):
@@ -92,6 +97,9 @@ def octagon(flat, diag):
     return np.array(v)
 
 
+KEEL_TILT = 22.0                                  # deg: the keel domes lean out so the pack drops past them with 1.3 mm a side (0: 18 mm3 in its path)
+
+
 def cap_dir(n, q):
     """outward axis of a hull node's crush cap: the top ring up and out, the bottom ring down and out, the keel straight down"""
     r = np.hypot(q[0], q[1])
@@ -99,8 +107,9 @@ def cap_dir(n, q):
         u = np.array([q[0] / r, q[1] / r, 0.7])
     elif n[0] == "B":
         u = np.array([q[0] / r, q[1] / r, -0.5])
-    else:
-        u = np.array([0.0, 0.0, -1.0])
+    else:                                         # keel: down, tilted out by KEEL_TILT so the dome clears the pack's drop path
+        b = np.radians(float(os.environ.get("DUET_KEEL_TILT", KEEL_TILT)))
+        u = np.array([0.0, np.sign(q[1]) * np.sin(b), -np.cos(b)])
     return u / np.linalg.norm(u)
 
 
@@ -293,33 +302,68 @@ def make_parts(D, props, p):
     A = p["A"]
     x0, x1 = core_x0(p), C["x1"]
     # ---- printed cage nodes; every hull node carries a spherical seat for its TPU crush dome
-    caps, CP = [], p["CAP"]
-    ri, ro = CP["ri"], CP["ro"]
-    D.extra["dome_half_angle_deg"] = {}
-    def shell_sector(c, u, r_in, r_out, th, seg=64):
-        """the spherical shell r_in..r_out about axis u, half-angle th (rad), revolved from its exact profile (no facet slivers)"""
-        a = np.linspace(0.0, th, 25)
-        prof = [(r_out * np.sin(t), r_out * np.cos(t)) for t in a] + [(r_in * np.sin(t), r_in * np.cos(t)) for t in a[::-1]]
-        m = mf.Manifold.revolve(mf.CrossSection([prof[::-1]]), seg, 360.0)
-        return m.transform(G._affine(G._rot_z_to(u), np.asarray(c, float)))
+    caps, rs = [], p["R_S"]
+    D.extra["dome_half_angle_deg"] = {}; D.extra["domes"] = {}
+    CAMP = p["CAM"]
+    cam_apex = np.array([CAMP["x1"] - CAMP["L"] / 2, 0.0, CAMP["zc"]]); cam_cos = np.cos(np.radians(30.0))
+
+    def in_cam(pts):
+        w = pts - cam_apex; L = np.linalg.norm(w, axis=1)
+        return bool(np.any(w[:, 0] > L * cam_cos))
+
+    def sector(c, u, R, th, n_th=10, n_ph=24):
+        e1 = np.cross(u, [0, 0, 1.0])
+        e1 = e1 / np.linalg.norm(e1) if np.linalg.norm(e1) > 1e-6 else np.array([1.0, 0, 0])
+        e2 = np.cross(u, e1); out = [c + u * R]
+        for t in np.linspace(0, np.radians(th), n_th)[1:]:
+            for ph in np.linspace(0, 2 * np.pi, n_ph, endpoint=False):
+                out.append(c + R * (np.cos(t) * u + np.sin(t) * (np.cos(ph) * e1 + np.sin(ph) * e2)))
+        return np.array(out)
     for n, v in D.nodes.items():
         if v["kind"] == "cage":
             extra = []
             if capped(n):
-                c = v["p"]; u = cap_dir(n, c)
-                # the dome's half-angle: clear of every socket collar at the dome's inner radius (0.5 mm air)
-                ang = []
-                for _, w, sec in D.dirs_at(n):
-                    rc = np.hypot(sec["w"], sec["h"]) / 2 if sec.get("printed") else sec["bore"] / 2 + sec["wall"]   # a bar: its corner
-                    ang.append(np.arccos(np.clip(np.dot(u, w), -1, 1)) - np.arcsin(min(1.0, (rc + 0.5) / ri)))
-                th = float(min(min(ang), np.radians(60.0)))
-                assert th >= np.radians(20.0), f"{n}: dome half-angle {np.degrees(th):.1f} < 20 deg (collars too close)"
-                D.extra["dome_half_angle_deg"][n] = round(float(np.degrees(th)), 1)
-                extra.append(shell_sector(c, u, 4.0, ri, th))                         # the PCTG seat the dome sits on (3.5 shell into the hub)
-                T4 = np.eye(4); T4[:3, :3] = G._rot_z_to(u); T4[:3, 3] = c
-                key = f"tpu_dome_{np.degrees(th):.1f}deg".replace(".", "_")         # one file per half-angle: every dome of it is the same print
-                caps.append((n, shell_sector(c, u, ri + 0.2, ro, th), (key, shell_sector([0, 0, 0], [0, 0, 1], ri + 0.2, ro, th), T4)))
+                c = v["p"]; u = cap_dir(n, c); g = dict(p["DOMES"][n[0]]); Rm = G._rot_z_to(u)
+                coll = []                                           # socket collars: (axis, radius, length from the centre)
+                for k, w, sec in D.dirs_at(n):
+                    rc = np.hypot(sec["w"], sec["h"]) / 2 if sec.get("printed") else sec["bore"] / 2 + sec["wall"]
+                    L = D.stops.get((k, n), 3.0) + sec.get("depth", 12.0) if not sec.get("printed") else 30.0
+                    coll.append((w, rc, L))
+                # the half-angle: the dome and its foot ring clear of every socket collar by 0.5 mm, up to the ring's th_max
+                th = g["th_max"]
+                while True:
+                    ok = all(np.arccos(np.clip(np.dot(u, w), -1, 1)) - np.arcsin(min(1.0, (rc + 0.5) / rs)) >= np.radians(th) - 1e-9
+                             for w, rc, _ in coll)
+                    if ok:
+                        Pd = DD.profile_points(g["R"], th, rs) @ Rm.T
+                        for w, rc, L in coll:
+                            t = Pd @ w; perp = np.linalg.norm(Pd - np.outer(t, w), axis=1)
+                            if np.any((t > -0.5) & (t < L) & (perp < rc + 0.5)):
+                                ok = False; break
+                    if ok:
+                        break
+                    th -= 1.0
+                    assert th >= 20.0, f"{n}: dome half-angle under 20 deg (collars too close)"
+                # a dome in the camera's field drops in R until its crown sector is clear of it
+                while in_cam(sector(c, u, g["R"], DD.shape(g["R"], th, rs)["cover_deg"])):
+                    g["R"] -= 2.5
+                    assert g["R"] >= 12.5, f"{n}: no dome clears the camera field"
+                g.update(th=th, mass=round(DD.mass(g["R"], th, rs, g["rho"], g["walls"]), 2), law=DD.law(g["R"], th, rs, g["rho"]))
+                D.extra["dome_half_angle_deg"][n] = round(float(th), 1)
+                D.extra["domes"][n] = g
+                T4 = np.eye(4); T4[:3, :3] = Rm; T4[:3, 3] = c
+                extra.append(DD.seat(th, rs).transform(T4[:3, :]))               # the PCTG cone boss and foot ring the dome sits on
+                seat_T = T4
+                key = f"tpu_dome_R{g['R']:.1f}_{th:.0f}deg_{g['rho'] * 100:.0f}pct".replace(".", "_")   # one file per print
+                local = DD.solid(g["R"], th, rs)
+                caps.append((n, local.transform(T4[:3, :]), (key, local, T4), g))
             s = D.build_node(n, extra=extra, neck_r=3.0, gap=2.5)
+            if capped(n) and DD.inner_shells(s):                 # the cone root grazes a collar: a sphere root meets them all square
+                D.extra.setdefault("seat_sphere_root", []).append(n)
+                extra[-1] = DD.seat(th, rs, root="sphere").transform(seat_T[:3, :])
+                s = D.build_node(n, extra=extra, neck_r=3.0, gap=2.5)
+                left = DD.inner_shells(s)
+                assert not left, f"{n}: seat still leaves a sealed sliver {left}"
             if any(n in g[1] for g in p.get("MERGE") or ()):
                 continue                                         # printed with its group below
             D.part(f"node {n}", s, role="cage", material="pctg", printed=True, group="cage nodes", color="#e8e4da")
@@ -352,12 +396,13 @@ def make_parts(D, props, p):
         row["cd_kind"] = "node"; row["cd_rest_label"] = "node"
         row["cd_regions"] = [dict(label="node bodies", kind="node", circles=[[float(D.nodes[n]["p"][0]), float(D.nodes[n]["p"][1]), 8.0] for n in names]),
                              dict(label="printed bars", kind="plate", polygons=polys)]
-    for n, dome, share in caps:
+    for n, dome, share, g in caps:
         D.part(f"dome {n}", dome, role="cage", material="tpu", printed=True, group="crush domes", color="#3a7bd5",
-               mass_g=CP["mass"], share=share,
-               note="TPU 95A dome centred on the node (a hit's force passes through the node centre, so it bends nothing): 5 mm "
-                    "shell of 30 % gyroid, crushes ~3.5 mm and springs back; pressed over the node's spherical seat with a drop "
-                    "of CA (E: drop-test a coupon). All 20 print on one plate")
+               mass_g=g["mass"], share=share,
+               note=f"TPU 95A crush dome R {g['R']:.1f}, {g['th']:.0f} deg, {g['rho'] * 100:.0f} % gyroid, {g['walls']} wall: a sphere "
+                    "centred on the node (a hit's force passes through the node centre, so it bends nothing), printed crown up on its "
+                    "foot ring with no supports, snapped over the node's cone boss and bonded (770 primer + 401 CA). Crush law and "
+                    "mass from the domes study (E: the drop test sets the infill)")
     # ---- pods: solid motor pad + three sockets under it
     for k in range(4):
         n = f"P{k}"; c = D.nodes[n]["p"]
@@ -603,12 +648,12 @@ def bodies(D, p):
                 D.nodes[m[e]]["mass_g"] += rods[k]["mass_g"] / 2
     for n, v in D.nodes.items():
         if v["kind"] == "bumper":
-            v["mass_g"] = p["CAP"]["mass"]
-            CP = p["CAP"]
-            D.springs.append(dict(i=n[1:], j=n, role="bumper", k_axial=CP["k"], k_lateral=CP["k"], k_rot=1.0e8, preload_N=0.0,
-                                  stroke_mm=CP["stroke"], stroke_lateral_mm=CP["stroke"],
-                                  note="TPU 95A crush dome (E): centred on the node, the same in every direction; linear to its "
-                                       "stroke, then the dome bottoms on the node's seat"))
+            g = D.extra["domes"][n[1:]]
+            v["mass_g"] = g["mass"]
+            D.springs.append(dict(i=n[1:], j=n, role="bumper", isotropic=True, curve=g["law"], k_rigid=g["law"][0][1] / g["law"][0][0],
+                                  k_rot=1.0e8,
+                                  note=f"gyroid TPU 95A crush dome R {g['R']:.1f} ({g['rho'] * 100:.0f} %), the domes study's impact-rate "
+                                       "law (E), the same in every direction; the last point is the dome bottomed on its seat"))
     head_parts = lambda r: r["group"] == "head" and not r["name"].startswith(("head boom", "head truss"))
     head_m, head_cg = mass_of(head_parts)
     head_m += sum(rods[k]["mass_g"] / 2 for k, m in enumerate(D.members) for e in ("a", "b") if D.nodes[m[e]]["body"] == "head")
@@ -657,7 +702,7 @@ def main():
     frame_extra = dict(
         landing_nodes=[f"UK{k}" for k in range(4)],
         contact_nodes=cnodes,
-        contact_reach=[(cap_dir(n[1:], D.nodes[n[1:]]["p"]) * (p["CAP"]["ro"] - 0.2)).round(3).tolist() if D.nodes[n]["kind"] == "bumper"
+        contact_reach=[(cap_dir(n[1:], D.nodes[n[1:]]["p"]) * (D.extra["domes"][n[1:]]["R"] - 0.2)).round(3).tolist() if D.nodes[n]["kind"] == "bumper"
                        else [0.0, 0.0, 0.0] for n in cnodes],      # each dome's crown (the face a crash touches); loads go in at the nodes
         protected=[dict(name=f"prop {k + 1}", node=f"P{k}", clearance_mm=p["CLR"]) for k in range(4)],
         sensors=[dict(name="FC", body="core", min_hz=100), dict(name="camera", body="head", min_hz=100)],
