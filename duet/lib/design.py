@@ -9,9 +9,12 @@ import json, os
 import numpy as np
 import trimesh
 from . import geom as G
+from . import materials as MATS
 
 CARBON_RHO = 1.6e-3                    # g/mm3 (pultruded / roll-wrapped, E; research may refine)
-PCTG_RHO, TPU_RHO = 1.23e-3, 1.21e-3
+# printed densities per material (duet/lib/materials.py, Spark 2 Dec: PCTG-CF arms and mounts, PCTG cage, foaming TPU domes,
+# foaming PLA covers); PCTG 1.21 (Push Plastic TDS), was 1.23
+PCTG_RHO, TPU_RHO = MATS.rho("pctg"), MATS.rho("tpu")
 EPOXY_G = 0.08                         # per socket joint (E)
 
 SECTIONS = {
@@ -31,9 +34,14 @@ for s in SECTIONS.values():
     s["g_per_mm"] = s["A"] * CARBON_RHO
 # a printed PCTG bar (6 wide x 8 deep) inside one printed part: where close nodes are merged into one print (Spark's rule: a
 # member that only links printed parts close together is printed, never carbon). No sockets, no cut; E and strength (E).
-SECTIONS["bar68"] = dict(d_out=8.0, d_in=0.0, bore=0.0, wall=5.0, depth=0.0, E=1900.0, strength_MPa=40.0, material="pctg",
-                         printed=True, w=6.0, h=8.0, A=48.0, I=144.0, J=311.0, G=1900.0 / 2.7, g_per_mm=48.0 * PCTG_RHO)
+_EP, _SP = MATS.MAT["pctg"]["E"], MATS.MAT["pctg"]["strength_xy"]
+SECTIONS["bar68"] = dict(d_out=8.0, d_in=0.0, bore=0.0, wall=5.0, depth=0.0, E=_EP, strength_MPa=_SP, material="pctg",
+                         printed=True, w=6.0, h=8.0, A=48.0, I=144.0, J=311.0, G=_EP / 2.7, g_per_mm=48.0 * PCTG_RHO)
 SECTIONS["bar66"] = dict(SECTIONS["bar68"], d_out=6.0, h=6.0, A=36.0, I=108.0, J=183.0, g_per_mm=36.0 * PCTG_RHO)   # 6 x 6 (Spark's least post)
+# the same bars in PCTG-CF (arms, pods, motor mounts): stiffer and stronger in plane, a little denser
+_EC, _SC, _RC = MATS.MAT["pctg_cf"]["E"], MATS.MAT["pctg_cf"]["strength_xy"], MATS.rho("pctg_cf")
+SECTIONS["bar68cf"] = dict(SECTIONS["bar68"], E=_EC, strength_MPa=_SC, material="pctg_cf", G=_EC / 2.7, g_per_mm=48.0 * _RC)
+SECTIONS["bar66cf"] = dict(SECTIONS["bar66"], E=_EC, strength_MPa=_SC, material="pctg_cf", G=_EC / 2.7, g_per_mm=36.0 * _RC)
 
 
 def _drop_null_shells(t, min_mm3=0.01):
@@ -89,8 +97,9 @@ class Design:
                                  # its file with a pose (one file to slice; the manifest's `pose`, as Spark's own assemblies do)
 
     # ---------------- topology
-    def node(self, name, p, kind="cage", body=None, mass_g=0.0):
-        self.nodes[name] = dict(p=np.asarray(p, float), kind=kind, body=body, mass_g=mass_g)
+    def node(self, name, p, kind="cage", body=None, mass_g=0.0, material="pctg"):
+        """material: the printed part that holds this node's sockets (its bearing capacity in the frame model)"""
+        self.nodes[name] = dict(p=np.asarray(p, float), kind=kind, body=body, mass_g=mass_g, material=material)
         return name
 
     def member(self, a, b, section="rod3", role="cage", name=None):
@@ -198,7 +207,7 @@ class Design:
             t = _drop_null_shells(t)
             self.solids[name] = t
             if mass_g is None:
-                rho = TPU_RHO if material == "tpu" else PCTG_RHO
+                rho = MATS.rho(material)
                 mass_g = abs(float(t.volume)) * rho
             if cg is None:
                 cg = t.center_mass.tolist() if t.is_volume else t.centroid.tolist()
@@ -301,7 +310,9 @@ class Design:
                 v = self.nodes[n]
                 if s.get("printed"):
                     return None
-                return dict(depth_mm=s["depth"], bore_mm=s["bore"], wall_mm=s["wall"], printed_body=v["body"] or n)
+                mat = v.get("material", "pctg")
+                return dict(depth_mm=s["depth"], bore_mm=s["bore"], wall_mm=s["wall"], printed_body=v["body"] or n,
+                            material=mat, bearing_MPa=MATS.bearing(mat))
             mem.append(dict(i=idx[m["a"]], j=idx[m["b"]], section=m["section"], role=m["role"], name=m["name"],
                             socket_i=sock(m["a"]), socket_j=sock(m["b"])))
         bodies = []

@@ -1,0 +1,61 @@
+{
+  "materials": {
+    "pctg": {
+      "density_g_cm3": 1.21, "E_xy_MPa": 1722, "strength_xy_MPa": 35.9, "strength_z_MPa": 21,
+      "elongation_pct": 4.8, "hdt_c": 70,
+      "tag": "density, strength_xy, elongation spec; E is flexural modulus (tensile not found); strength_z est (0.6 x XY); hdt est (sheet says 108, doubtful)",
+      "source": "[1] Push Plastic PCTG TDS"
+    },
+    "pctg_cf": {
+      "density_g_cm3": 1.28, "E_xy_MPa": 2460, "strength_xy_MPa": 59, "strength_z_MPa": 38,
+      "elongation_pct": 5, "hdt_c": 64,
+      "tag": "density, elongation, hdt spec (Fiberlogy PCTG+CF); E, strength_xy, strength_z are PETG-CF spec used as proxy (no PCTG-CF modulus or Z found)",
+      "source": "[2][3] Fiberlogy / Spectrum PCTG-CF; [6] Bambu PETG-CF"
+    },
+    "tpu_foam": {
+      "density_g_cm3": 0.55, "E_xy_MPa": null, "strength_xy_MPa": null, "strength_z_MPa": null,
+      "elongation_pct": null, "hdt_c": null,
+      "shore_a_at_220c": 65,
+      "setting": "220 C nozzle, 57 % extrusion multiplier",
+      "compression": {
+        "plateau_stress_quasi_static_MPa": 0.5,
+        "impact_rate_factor": 1.5,
+        "densification_strain": 0.4,
+        "E_impact_MPa": 7,
+        "tag": "est (no foam compression data found; scaled from solid TPU 50 % grid lattice and a Gibson-Ashby densification rule)"
+      },
+      "tag": "density and Shore meas (CNC Kitchen hobby test); other fields not found",
+      "source": "[5] CNC Kitchen; [9] Leon-Calero 2021; [10] colorFabb TDS"
+    },
+    "pla_foam": {
+      "density_g_cm3": 0.9, "E_xy_MPa": 1688, "strength_xy_MPa": 24.4, "strength_z_MPa": 20.8,
+      "elongation_pct": 8.8, "hdt_c": 50,
+      "tag": "spec (Polymaker LW-PLA, printed 210 C); colorFabb LW-PLA-HT foamed (235 C, 60 % flow) is much weaker: E 1050, 9 MPa, 1.8 %",
+      "source": "[7] Polymaker LW-PLA TDS; [13] colorFabb LW-PLA-HT TDS"
+    },
+    "tpu95a": {
+      "density_g_cm3": 1.20, "E_xy_MPa": 9.2, "strength_xy_MPa": 29.6, "strength_z_MPa": 23.2,
+      "elongation_pct": 700, "hdt_c": null,
+      "tag": "spec; hdt not found",
+      "source": "[15] Bambu TPU 95A TDS"
+    }
+  },
+  "sources": [
+    {"n": 1, "title": "Push Plastic PCTG TDS v1.0", "url": "https://cdn.shopify.com/s/files/1/0260/7421/files/Push_Plastic_PCTG_TDS.pdf"},
+    {"n": 2, "title": "Spectrum PCTG-CF10 TDS", "url": "https://polyalkemi.no/wp-content/uploads/2023/03/en_tds_spectrum_pctg_cf10.pdf"},
+    {"n": 3, "title": "Fiberlogy PCTG+CF product page", "url": "https://fiberlogy.com/en_US/c/PCTG-CF/165"},
+    {"n": 4, "title": "3D-Fuel Pro PCTG-CF10", "url": "https://shop3duniverse.com/collections/all-filaments-no-bundles/products/pro-pctg-cf10-10-carbon-fiber-pctg-1-75mm"},
+    {"n": 5, "title": "CNC Kitchen: Testing colorFabb varioShore TPU", "url": "https://www.cnckitchen.com/blog/testing-colorfabb-varioshore-tpu-foaming-3d-printing-filament"},
+    {"n": 6, "title": "Bambu PETG-CF TDS", "url": "https://cdn.shopify.com/s/files/1/0380/5149/files/Bambu_PETG-CF_Technical_Data_Sheet.pdf"},
+    {"n": 7, "title": "Polymaker PolyLite LW-PLA TDS v7.0", "url": "https://polymaker.com/wp-content/uploads/TDS_PolyLite_LW-PLA_v7.0_2026-04-09.pdf"},
+    {"n": 8, "title": "3djake Fiberlogy PCTG+CF", "url": "https://3djake.com/fiberlogy/fiberlogy-pctgcf-filament"},
+    {"n": 9, "title": "Leon-Calero et al., Polymers 2021, printed TPU energy absorption", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8540301"},
+    {"n": 10, "title": "colorFabb varioShore TPU TDS", "url": "https://www.3dprintergear.com.au/assets/files/TDS_E_ColorFabb_varioShore_TPU.pdf"},
+    {"n": 11, "title": "colorFabb varioShore print guide", "url": "https://support.colorfabb.com/hc/en-150/articles/360003021858-VarioShore-TPU"},
+    {"n": 12, "title": "Wu et al., Sci Rep 2026, TPU lattice (solid)", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12992627/"},
+    {"n": 13, "title": "colorFabb LW-PLA-HT TDS", "url": "https://colorfabb.com/media/datasheets/tds/colorfabb/TDS_E%20ColorFabb%20LW-PLA-HT.pdf"},
+    {"n": 14, "title": "Bambu PLA Aero TDS", "url": "https://cdn.shopify.com/s/files/1/0574/3116/2995/files/Bambu_PLA_Aero_Technical_Data_Sheet.pdf"},
+    {"n": 15, "title": "Bambu TPU 95A TDS", "url": "https://cdn.shopify.com/s/files/1/0645/5876/0155/files/Bambu_TPU_95A_Technical_Data_Sheet.pdf"},
+    {"n": 16, "title": "Miele et al., Materials & Design 2026, CO2 foaming of TPU", "url": "https://iris.unina.it/retrieve/e5d0136f-d2bc-46eb-a36f-27b0432032f3/1-s2.0-S0264127526004259-main.pdf"}
+  ]
+}

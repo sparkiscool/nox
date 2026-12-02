@@ -701,7 +701,7 @@ def weight_svg(it):
     """three bar groups (weight, hover, thrust blocked by the frame): Spark's current, the previous Duet, the new Duet (E)"""
     rows = it["rows"]
     col = {"current": "var(--cur)", "prev": "var(--sky)", "new": "var(--pink)"}
-    metrics = [("Weight, g", "mass", "lower"), ("Hover, min", "hover", "higher"), ("Thrust blocked, %", "wash", "lower")]
+    metrics = [("Weight, g", "mass", "lower"), ("Cage, g", "cage", "lower"), ("Hover, min", "hover", "higher"), ("Thrust blocked, %", "wash", "lower")]
     W = 460.0; gh = 74.0; pad = 8.0; lab = 150.0
     out = [f'<svg viewBox="0 0 {W:.0f} {gh * len(metrics) + 10:.0f}" role="img" aria-label="{E(it["name"])}: weight, hover time and '
            f'thrust blocked, current against Duet" style="width:100%;max-width:520px;height:auto;display:block">']
@@ -717,23 +717,159 @@ def weight_svg(it):
             y = y0 + 18 + i * 17; w = (W - lab - 60) * v / top; c = col.get(r.get("kind"), "var(--sky)")
             out.append(f'<text x="{pad}" y="{y + 11}" fill="var(--ink)" font-size="11">{E(r["short"])}</text>')
             out.append(f'<rect x="{lab}" y="{y}" width="{w:.1f}" height="12" rx="2" fill="{c}" opacity="{0.95 if r.get("kind") == "new" else 0.7}"/>')
-            fmtv = f"{v:.0f}" if key == "mass" else f"{v:.1f}"
+            fmtv = f"{v:.0f}" if key in ("mass", "cage") else f"{v:.1f}"
             out.append(f'<text x="{lab + w + 6:.1f}" y="{y + 11}" fill="{c}" font-size="12">{fmtv}</text>')
     out.append("</svg>")
     return "".join(out)
 
 
-def weight_block(wt):
+def wsplit(r):
+    if r.get("wash_below") is None:
+        return ""
+    return f'<br><span class="muted" style="font-size:12px">{r["wash_below"]:.1f} below the props, {r["wash_above"]:.1f} above</span>'
+
+
+def plan_svg(pl, view):
+    """one cage seen from above (view "top", nose up) or from the side (view "side", nose right): members (pink where they
+    cross under a prop's disc, faint where over it), domes as circles, prop discs as dashed outlines"""
+    L = pl["lines"]; D = pl["domes"]; P = pl["discs"]
+    if view == "top":
+        pt = lambda x, y, z: (-y, -x)
+    else:
+        pt = lambda x, y, z: (x, -z)
+    xs = []; ys = []
+    for l in L:
+        for a in (pt(*l[0:3]), pt(*l[3:6])):
+            xs.append(a[0]); ys.append(a[1])
+    for d in D:
+        a = pt(*d[0:3]); xs += [a[0] - d[3], a[0] + d[3]]; ys += [a[1] - d[3], a[1] + d[3]]
+    for d in P:
+        a = pt(*d[0:3])
+        if view == "top":
+            xs += [a[0] - d[3], a[0] + d[3]]; ys += [a[1] - d[3], a[1] + d[3]]
+        else:
+            xs += [a[0] - d[3], a[0] + d[3]]; ys.append(a[1])
+    x0, x1, y0, y1 = min(xs), max(xs), min(ys), max(ys)
+    pad = 0.04 * max(x1 - x0, y1 - y0)
+    vb = f"{x0 - pad:.0f} {y0 - pad:.0f} {x1 - x0 + 2 * pad:.0f} {y1 - y0 + 2 * pad:.0f}"
+    sw = 0.006 * max(x1 - x0, y1 - y0)
+    o = [f'<svg viewBox="{vb}" role="img" aria-label="{E(pl["label"])}, {"from above" if view == "top" else "from the side"}" '
+         f'style="width:100%;height:auto;display:block;max-height:{220 if view == "top" else 120}px">']
+    for d in P:
+        a = pt(*d[0:3])
+        if view == "top":
+            o.append(f'<circle cx="{a[0]:.1f}" cy="{a[1]:.1f}" r="{d[3]:.1f}" fill="var(--sky)" fill-opacity=".08" stroke="var(--sky)" stroke-width="{sw:.2f}" stroke-dasharray="{3 * sw:.1f} {2 * sw:.1f}"/>')
+        else:
+            o.append(f'<line x1="{a[0] - d[3]:.1f}" y1="{a[1]:.1f}" x2="{a[0] + d[3]:.1f}" y2="{a[1]:.1f}" stroke="var(--sky)" stroke-width="{2 * sw:.2f}" stroke-dasharray="{3 * sw:.1f} {2 * sw:.1f}"/>')
+    for l in sorted(L, key=lambda l: l[6] == "below"):
+        a = pt(*l[0:3]); b = pt(*l[3:6])
+        col = "var(--pink)" if l[6] == "below" else "var(--ink)"
+        op = "1" if l[6] == "below" else ".55"
+        o.append(f'<line x1="{a[0]:.1f}" y1="{a[1]:.1f}" x2="{b[0]:.1f}" y2="{b[1]:.1f}" stroke="{col}" stroke-opacity="{op}" stroke-width="{(1.6 if l[6] == "below" else 1) * sw:.2f}" stroke-linecap="round"/>')
+    for d in D:
+        a = pt(*d[0:3])
+        o.append(f'<circle cx="{a[0]:.1f}" cy="{a[1]:.1f}" r="{d[3]:.1f}" fill="var(--cur)" fill-opacity=".35" stroke="var(--cur)" stroke-width="{0.7 * sw:.2f}"/>')
+    o.append("</svg>")
+    return "".join(o)
+
+
+def plans_block(it):
+    pls = it.get("plans") or []
+    if not pls:
+        return ""
+    cols = []
+    for pl in pls:
+        sp = f' ({pl["wash_below"]:.1f} below the props)' if pl.get("wash_below") is not None else ""
+        cols.append(f'<div><p style="margin:0 0 4px;font-size:13px"><b>{T(pl["label"])}</b><br>cage {pl["cage"]:.0f} g, thrust blocked '
+                    f'{pl["wash"]:.1f} %{sp}<br>{pl["members"]} members, {pl["below"]} under a prop besides its arms, {len(pl["domes"])} domes</p>'
+                    f'{plan_svg(pl, "top")}<div style="margin-top:6px">{plan_svg(pl, "side")}</div></div>')
+    return (f'<h4 style="margin:16px 0 6px">The cage from above and from the side</h4>'
+            f'<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px">{"".join(cols)}</div>'
+            f'<p class="muted" style="font-size:13px;margin-top:6px">Nose up in the top views, nose right in the side views. Pink: members '
+            f'that cross under a prop\'s blades besides its own arms (they cost the most thrust). Dashed blue: prop discs. Brown circles: '
+            f'TPU crush domes. Cage = nodes, tubes and domes.</p>')
+
+
+def removed_block(it):
+    rs = it.get("removed") or []
+    if not rs:
+        return ""
+    tot = sum(float(r.get("grams") or 0) for r in rs)
+    rows = "".join(f'<tr><td data-l="Removed"><b>{T(r["what"])}</b></td><td data-l="Grams">{float(r.get("grams") or 0):.1f} g</td>'
+                   f'<td data-l="Why">{T(r.get("why"))}</td></tr>' for r in rs)
+    return (f'<h4 style="margin:16px 0 6px">Removed, {tot:.0f} g in all</h4><div class="scroll"><table class="up stack"><thead><tr>'
+            f'<th scope="col">Removed</th><th scope="col">Grams</th><th scope="col">Why it can go</th></tr></thead><tbody>{rows}</tbody></table></div>')
+
+
+def research_block(rs, srcmap):
+    """what the cage research found: a few rules, each with its sources, and proven cages' weight share against ours"""
+    if not rs:
+        return ""
+    li = []
+    for r in rs.get("rules") or []:
+        links = []
+        for sid in r.get("sources") or []:
+            s = srcmap.get(sid)
+            if not s:
+                continue
+            u = safe_url(s.get("url"))
+            lab = f'[{T(s["n"])}]'
+            links.append(f'<a class="src" href="{E(u)}" rel="noopener" title="{E(s.get("title") or sid)}">{lab}</a>' if u else f'<span class="src">{lab}</span>')
+        li.append(f'<li>{T(r["text"])} {" ".join(links)}</li>')
+    rows = "".join(f'<tr><td data-l="Drone"><b>{T(x["drone"])}</b></td><td data-l="Cage">{T(x["cage"])}</td><td data-l="Take-off">{T(x["takeoff"])}</td>'
+                   f'<td data-l="Share">{T(x["share"])}</td><td data-l="How">{T(x["how"])}</td></tr>' for x in rs.get("table") or [])
+    tab = (f'<div class="scroll"><table class="up stack"><thead><tr><th scope="col">Drone</th><th scope="col">Cage</th><th scope="col">Take-off</th>'
+           f'<th scope="col">Cage share</th><th scope="col">How it protects</th></tr></thead><tbody>{rows}</tbody></table></div>') if rows else ""
+    return (f'<div class="col" style="margin-bottom:18px"><h3>{T(rs.get("title"))}</h3><ul style="margin:0 0 12px;padding-left:20px">{"".join(li)}</ul>'
+            f'{tab}<p class="muted" style="font-size:13px;margin-top:6px">{T(rs.get("note"))}</p></div>')
+
+
+def materials_block(mt, srcmap):
+    """the print materials: one row per material (what it is for, density, stiffness, strength, heat limit), each drone's
+    printed grams by material, and the dome finding"""
+    if not mt:
+        return '<p class="muted">Not run yet.</p>'
+    def src(ids):
+        out = []
+        for sid in ids or []:
+            s = srcmap.get(sid)
+            if s:
+                u = safe_url(s.get("url"))
+                out.append(f'<a class="src" href="{E(u)}" rel="noopener" title="{E(s.get("title") or sid)}">[{T(s["n"])}]</a>' if u else f'<span class="src">[{T(s["n"])}]</span>')
+        return " ".join(out)
+    rows = "".join(f'<tr><td data-l="Material"><b>{T(r["label"])}</b></td><td data-l="For">{T(r["use"])}</td><td data-l="Density">{T(r["rho"])}</td>'
+                   f'<td data-l="Stiffness">{T(r["E"])}</td><td data-l="Strength, in plane / across layers">{T(r["strength"])}</td>'
+                   f'<td data-l="Heat limit">{T(r["hdt"])}</td><td data-l="Source">{src(r.get("sources"))}</td></tr>' for r in mt.get("rows") or [])
+    tab = (f'<div class="scroll"><table class="up stack"><thead><tr><th scope="col">Material</th><th scope="col">For</th><th scope="col">Density</th>'
+           f'<th scope="col">Stiffness</th><th scope="col">Strength, in plane / across layers</th><th scope="col">Heat limit</th><th scope="col">Source</th>'
+           f'</tr></thead><tbody>{rows}</tbody></table></div>')
+    cards = []
+    for it in mt.get("drones") or []:
+        mats = it["by_material"]
+        tot = sum(m["grams"] for m in mats) or 1.0
+        bars = "".join(f'<div style="display:flex;align-items:center;gap:8px;margin:3px 0;font-size:13px"><span style="width:110px">{T(m["label"])}</span>'
+                       f'<span style="flex:1;background:var(--line);height:10px;border-radius:5px;overflow:hidden"><span style="display:block;height:100%;'
+                       f'width:{100 * m["grams"] / tot:.1f}%;background:var(--{m.get("color", "new")})"></span></span>'
+                       f'<span style="width:64px;text-align:right">{m["grams"]:.0f} g</span></div>' for m in mats)
+        cards.append(f'<div class="col"><h3>{T(it["name"])}: {T(it["answer"])}</h3>{bars}<p>{T(it.get("note"))}</p></div>')
+    dome = f'<p><b>Domes</b> {T(mt.get("dome"))}</p>' if mt.get("dome") else ""
+    notes = "".join(f"<li>{T(n)}</li>" for n in mt.get("notes") or [])
+    return (f'<p class="lede">{T(mt.get("lede"))}</p>{tab}<div class="cols" style="margin-top:16px">{"".join(cards)}</div>{dome}'
+            f'<ul style="padding-left:20px">{notes}</ul>')
+
+
+def weight_block(wt, srcmap=None):
     if not wt:
         return '<p class="muted">Not run yet.</p>'
     cards = []
     for it in wt.get("items") or []:
-        head = "".join(f'<th scope="col">{E(h)}</th>' for h in ("Version", "Weight", "Hover", "Thrust blocked", "Crash, worst / mean"))
+        head = "".join(f'<th scope="col">{E(h)}</th>' for h in ("Version", "Weight", "Cage", "Hover", "Thrust blocked", "Survives impacts up to, worst / mean"))
         rows = []
         for r in it["rows"]:
             cr = "-" if r.get("crash_min") is None else f'{r["crash_min"]:.2f} / {r["crash_mean"]:.2f} m/s'
-            rows.append(f'<tr><td data-l="Version"><b>{T(r["label"])}</b></td><td data-l="Weight">{r["mass"]:.0f} g</td>'
-                        f'<td data-l="Hover">{r["hover"]:.1f} min</td><td data-l="Thrust blocked">{r["wash"]:.1f} %</td>'
+            cg = "-" if r.get("cage") is None else f'{r["cage"]:.0f} g'
+            rows.append(f'<tr><td data-l="Version"><b>{T(r["label"])}</b></td><td data-l="Weight">{r["mass"]:.0f} g</td><td data-l="Cage">{cg}</td>'
+                        f'<td data-l="Hover">{r["hover"]:.1f} min</td><td data-l="Thrust blocked">{r["wash"]:.1f} %{wsplit(r)}</td>'
                         f'<td data-l="Crash">{cr}</td></tr>')
         lad = ""
         if it.get("ladder"):
@@ -741,19 +877,20 @@ def weight_block(wt):
             for st in it["ladder"]:
                 cr = "-" if st.get("crash_min") is None else f'{st["crash_min"]:.2f} / {st["crash_mean"]:.2f}'
                 dg = "" if st.get("dg") is None else f' ({st["dg"]:+.0f})'
-                lr.append(f'<tr><td data-l="Step">{T(st["step"])}</td><td data-l="Weight">{st["mass"]:.0f} g{dg}</td>'
+                cgl = "-" if st.get("cage_mass") is None else f'{st["cage_mass"]:.0f} g'
+                lr.append(f'<tr><td data-l="Step">{T(st["step"])}</td><td data-l="Weight">{st["mass"]:.0f} g{dg}</td><td data-l="Cage">{cgl}</td>'
                           f'<td data-l="Hover">{"-" if st.get("hover") is None else format(st["hover"], ".1f") + " min"}</td>'
                           f'<td data-l="Blocked">{"-" if st.get("wash") is None else format(st["wash"], ".1f") + " %"}</td>'
                           f'<td data-l="Crash">{cr}</td><td data-l="Kept">{T(st.get("kept") or "")}</td></tr>')
             lad = (f'<h4 style="margin:16px 0 6px">Every cut and what it costs in crash speed</h4><div class="scroll"><table class="up stack">'
-                   f'<thead><tr><th scope="col">Cut</th><th scope="col">Weight</th><th scope="col">Hover</th><th scope="col">Blocked</th>'
+                   f'<thead><tr><th scope="col">Cut</th><th scope="col">Weight</th><th scope="col">Cage</th><th scope="col">Hover</th><th scope="col">Blocked</th>'
                    f'<th scope="col">Crash, worst / mean (m/s)</th><th scope="col">Kept</th></tr></thead><tbody>{"".join(lr)}</tbody></table></div>')
         cards.append(f'<div class="col"><h3>{T(it["name"])}: {T(it.get("answer"))}</h3>{weight_svg(it)}'
                      f'<p class="muted" style="font-size:13px;margin:6px 0 12px">Grey: your current design. Blue: the Duet version before this pass. Pink: the Duet version now. All E, the same tests on every design.</p>'
                      f'<div class="scroll"><table class="up stack"><thead><tr>{head}</tr></thead><tbody>{"".join(rows)}</tbody></table></div>'
-                     f'{lad}<p>{T(it.get("note"))}</p></div>')
+                     f'{plans_block(it)}{removed_block(it)}{lad}<p>{T(it.get("note"))}</p></div>')
     rec = f'<p class="lede" style="margin-top:22px"><b>Recommendation</b> {T(wt.get("recommendation"))}</p>' if wt.get("recommendation") else ""
-    return f'<p class="lede">{T(wt.get("lede"))}</p><div class="cols">{"".join(cards)}</div>{rec}'
+    return f'<p class="lede">{T(wt.get("lede"))}</p>{research_block(wt.get("research"), srcmap or {})}<div class="cols">{"".join(cards)}</div>{rec}'
 
 
 def cams_svg(lay):
@@ -803,6 +940,106 @@ def sensors_block(sn):
             f'<p class="lede" style="margin-top:18px"><b>Recommendation</b> {T(sn.get("recommendation"))}</p>')
 
 
+def mount_svg():
+    """section through one motor mount: motor base, G10 plate, PCTG pod, wide washer, bolt (not to scale)"""
+    o = ['<svg viewBox="0 0 330 170" role="img" aria-label="Section through a motor mount: motor, thin G10 plate, printed pod, wide washer under the bolt head" style="width:100%;max-width:420px;height:auto;display:block">']
+    o.append('<rect x="70" y="14" width="150" height="40" rx="4" fill="var(--bg3)" stroke="var(--ink)" stroke-width="1.2"/>')
+    o.append('<text x="145" y="39" fill="var(--ink)" font-size="12" text-anchor="middle">motor base (metal)</text>')
+    o.append('<rect x="62" y="56" width="166" height="7" fill="var(--sky)" opacity=".85"/>')
+    o.append('<rect x="40" y="65" width="210" height="44" fill="none" stroke="var(--mut)" stroke-width="1.2"/>')
+    for x in range(44, 250, 9):
+        o.append(f'<line x1="{x}" y1="107" x2="{x + 8}" y2="67" stroke="var(--mut)" stroke-width=".6" opacity=".6"/>')
+    for bx in (100, 190):
+        o.append(f'<rect x="{bx - 3}" y="40" width="6" height="80" fill="var(--ink)" opacity=".85"/>')
+        o.append(f'<rect x="{bx - 14}" y="111" width="28" height="5" fill="var(--pink)"/>')
+        o.append(f'<rect x="{bx - 7}" y="116" width="14" height="9" rx="1.5" fill="var(--ink)"/>')
+    o.append('<text x="10" y="148" fill="var(--sky)" font-size="11">G10 plate: spreads the clamp and keeps motor heat off the print</text>')
+    o.append('<text x="10" y="163" fill="var(--pink)" font-size="11">Wide washer: about 3.5 x less pressure on the print under each bolt head</text>')
+    o.append("</svg>")
+    return "".join(o)
+
+
+def swap_svg(sw):
+    """three steps of the battery swap, seen from the side: squeeze, pull down, push up until it clicks"""
+    o = ['<svg viewBox="0 0 450 170" role="img" aria-label="Battery swap in three steps: squeeze the latch, pull the pack down, push a new one up until it clicks" style="width:100%;max-width:560px;height:auto;display:block">']
+    steps = [("1 squeeze the tabs", 0, True), ("2 pull the pack down", 26, True), ("3 push a new one up: click", 0, False)]
+    for i, (lab, drop, open_) in enumerate(steps):
+        x0 = 10 + i * 148
+        o.append(f'<rect x="{x0 + 10}" y="12" width="110" height="30" rx="5" fill="var(--bg3)" stroke="var(--ink)" stroke-width="1"/>')
+        o.append(f'<text x="{x0 + 65}" y="31" fill="var(--ink)" font-size="11" text-anchor="middle">core</text>')
+        o.append(f'<rect x="{x0 + 98}" y="40" width="14" height="8" fill="var(--sky)"/>')
+        y = 50 + drop
+        o.append(f'<rect x="{x0 + 18}" y="{y}" width="94" height="40" rx="4" fill="none" stroke="var(--pink)" stroke-width="1.6"/>')
+        o.append(f'<text x="{x0 + 62}" y="{y + 24}" fill="var(--pink)" font-size="11" text-anchor="middle">pack + cartridge</text>')
+        o.append(f'<rect x="{x0 + 98}" y="{y - 6}" width="14" height="7" fill="var(--pink)"/>')
+        for sx, d in ((x0 + 14, -1), (x0 + 116, 1)):
+            off = 6 * d if open_ and i == 0 else 0
+            o.append(f'<path d="M{sx},{40} v{y - 34} l{-4 * d + off},{-6}" fill="none" stroke="var(--ink)" stroke-width="2"/>')
+        if i == 0:
+            o.append(f'<text x="{x0 + 3}" y="{y + 55}" fill="var(--mut)" font-size="10">tabs in</text>')
+        if i == 1:
+            o.append(f'<path d="M{x0 + 65},{y + 46} v14" stroke="var(--mut)" stroke-width="1.4" marker-end="url(#ar)"/>')
+        if i == 2:
+            o.append(f'<path d="M{x0 + 65},{y + 60} v-14" stroke="var(--mut)" stroke-width="1.4" marker-end="url(#ar)"/>')
+        o.append(f'<text x="{x0 + 65}" y="162" fill="var(--ink)" font-size="11" text-anchor="middle">{E(lab)}</text>')
+    o.insert(1, '<defs><marker id="ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--mut)"/></marker></defs>')
+    o.append('<text x="10" y="148" fill="var(--sky)" font-size="10">blue: the XT60 on the drone; pink: the pack\'s own XT60 in the cartridge wall</text>')
+    o.append("</svg>")
+    return "".join(o)
+
+
+def fixes_block(fx):
+    if not fx:
+        return '<p class="muted">Not done yet.</p>'
+    cards = []
+    for it in fx.get("items") or []:
+        pic = swap_svg(it) if it.get("pic") == "swap" else mount_svg() if it.get("pic") == "mount" else ""
+        rows = "".join(f'<tr><td data-l="Drone"><b>{T(r["drone"])}</b></td><td data-l="Grams">{T(r["grams"])}</td><td data-l="What">{T(r["what"])}</td></tr>'
+                       for r in it.get("rows") or [])
+        tbl = (f'<div class="scroll"><table class="up stack"><thead><tr><th scope="col">Drone</th><th scope="col">Grams</th>'
+               f'<th scope="col">What</th></tr></thead><tbody>{rows}</tbody></table></div>') if rows else ""
+        cards.append(f'<div class="col"><h3>{T(it["title"])}</h3>{pic}<p>{T(it.get("what"))}</p>{tbl}'
+                     f'<p class="muted">{T(it.get("note"))}</p></div>')
+    return f'<p class="lede">{T(fx.get("lede"))}</p><div class="cols">{"".join(cards)}</div>'
+
+
+def tube_svg(pair):
+    """two cross-sections to scale (today's member and the pick) with g/m and buckling under each"""
+    S = 9.0                                            # px per mm
+    W = 300.0; H = 150.0
+    o = [f'<svg viewBox="0 0 {W:.0f} {H:.0f}" role="img" aria-label="{E(pair["drone"])}: cross-section of today\'s carbon member and the pick, to scale" '
+         f'style="width:100%;max-width:340px;height:auto;display:block">']
+    for i, t in enumerate((pair["today"], pair["pick"])):
+        cx = 75 + i * 150; cy = 52
+        col = "var(--cur)" if i == 0 else "var(--pink)"
+        ro = t["od"] / 2 * S; ri = (t.get("id") or 0) / 2 * S
+        if ri > 0:
+            o.append(f'<path d="M{cx - ro:.1f},{cy} a{ro:.1f},{ro:.1f} 0 1,0 {2 * ro:.1f},0 a{ro:.1f},{ro:.1f} 0 1,0 {-2 * ro:.1f},0 '
+                     f'M{cx - ri:.1f},{cy} a{ri:.1f},{ri:.1f} 0 1,1 {2 * ri:.1f},0 a{ri:.1f},{ri:.1f} 0 1,1 {-2 * ri:.1f},0 z" fill="{col}" fill-rule="evenodd"/>')
+        else:
+            o.append(f'<circle cx="{cx}" cy="{cy}" r="{ro:.1f}" fill="{col}"/>')
+        o.append(f'<text x="{cx}" y="{cy + 50}" fill="var(--ink)" font-size="12" text-anchor="middle">{E(t["label"])}</text>')
+        o.append(f'<text x="{cx}" y="{cy + 66}" fill="{col}" font-size="12" text-anchor="middle">{t["g_per_m"]:.1f} g/m</text>')
+        o.append(f'<text x="{cx}" y="{cy + 82}" fill="var(--mut)" font-size="11" text-anchor="middle">buckles at {t["buckle"]:.0f} N ({pair["L"]} mm)</text>')
+    o.append('</svg>')
+    return "".join(o)
+
+
+def carbon_block(cb):
+    if not cb:
+        return '<p class="muted">Not picked yet.</p>'
+    cards = []
+    for it in cb.get("items") or []:
+        rows = "".join(f'<tr><td data-l="Option"><b>{T(r["name"])}</b></td><td data-l="Size">{T(r["size"])}</td><td data-l="g/m">{T(r["gpm"])}</td>'
+                       f'<td data-l="Buckling">{T(r["buckle"])}</td><td data-l="Price">{T(r["price"])}</td><td data-l="Note">{T(r["note"])}</td></tr>'
+                       for r in it.get("rows") or [])
+        cards.append(f'<div class="col"><h3>{T(it["title"])}</h3>{tube_svg(it["pair"])}<p>{T(it.get("what"))}</p>'
+                     f'<div class="scroll"><table class="up stack"><thead><tr><th scope="col">Option</th><th scope="col">OD x ID</th>'
+                     f'<th scope="col">g/m</th><th scope="col">Buckling</th><th scope="col">Price</th><th scope="col">Note</th></tr></thead>'
+                     f'<tbody>{rows}</tbody></table></div><p class="muted">{T(it.get("note"))}</p></div>')
+    return f'<p class="lede">{T(cb.get("lede"))}</p><div class="cols">{"".join(cards)}</div>'
+
+
 def render(metrics, content, mans, cur_mans, cfg, problems):
     srcs = content.get("sources") or []
     srcmap = {}
@@ -835,8 +1072,11 @@ def render(metrics, content, mans, cur_mans, cfg, problems):
         f'<article class="inn"><h3>{T(i.get("title"))}</h3><p>{T(i.get("what"))}</p>'
         f'<p class="muted"><b>Why</b> {T(i.get("why"))}</p></article>' for i in dec) or '<p class="muted">None listed yet.</p>'
     hd["SIZE"] = size_block(content.get("size"))
-    hd["WEIGHT"] = weight_block(content.get("weight"))
+    hd["WEIGHT"] = weight_block(content.get("weight"), srcmap)
+    hd["MATERIALS"] = materials_block(content.get("materials"), srcmap)
     hd["SENSORS"] = sensors_block(content.get("sensors"))
+    hd["FIXES"] = fixes_block(content.get("fixes"))
+    hd["CARBON"] = carbon_block(content.get("carbon"))
     hd["PARTS"] = "".join(parts_block(d, mans.get(d["key"]), cur_mans.get(d["key"]), dcs.get(d["key"]) or {}) for d in DRONES)
     def wiring_block(drone, dc):
         rows = dc.get("wiring") or []

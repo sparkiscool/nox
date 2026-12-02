@@ -2,7 +2,7 @@
  "design": "overseer_baseline_current",
  "frame": "/home/user/nox/duet/baseline/overseer.frame.json",
  "assembly": "/home/user/nox/duet/baseline/overseer.assembly.json",
- "generated": "2026-12-02 11:11",
+ "generated": "2026-12-02 22:08",
  "tags": "M mesh, C CAD, E estimate; frame-model results E (the repo's F), on C geometry and E masses",
  "frame_note": "Spark's Overseer frame model, exported from tools/cage_loads.py build() (repo commit 3390ad1), masses: [{'node': 0, 'mass_g': 18.5379, 'what': 'lumped (repo cage_loads.build)'}, {'node': 1, 'mass_g': 26.2898, 'what': 'lumped (repo cage_loads.build)'}, {'node': 2, 'mass_g': 25.9034, 'what': 'lumped (repo cage_loads.build)'}, {'node': 3, 'mass_g': 26.2898, 'what': 'lumped (repo cage_loads.build)'}, {'node': 4, 'mass_g': 18.5379, 'what': 'lumped (repo cage_loads.build)'}, {'node': 5, 'mass_g': 31.3604, 'what': 'lumped (repo cage_loads.build)'}, {'node': 6, 'mass_g': 26.6881, 'what': 'lumped (repo cage_loads.build)'}, {'node': 7, 'mass_g': 45.9228, 'what': 'lumped (repo cage_loads.build)'}, {'node': 8, 'mass_g': 26.6881, 'what': 'lumped (repo cage_loads.build)'}, {'node': 9, 'mass_g': 30.4267, 'what': 'lumped (repo cage_loads.build)'}, {'node': 10, 'mass_g': 30.4267, 'what': 'lumped (repo cage_loads.build)'}, {'node': 11, 'mass_g': 50.0651, 'what': 'lumped (repo cage_loads.build)'}, {'node': 12, 'mass_g': 50.0651, 'what': 'lumped (repo cage_loads.build)'}, {'node': 13, 'mass_g': 44.163, 'what': 'lumped (repo cage_loads.build)'}, {'node': 14, 'mass_g': 44.163, 'what': 'lumped (repo cage_loads.build)'}, {'node': 15, 'mass_g': 31.1386, 'what': 'lumped (repo cage_loads.build)'}, {'node': 16, 'mass_g': 31.1386, 'what': 'lumped (repo cage_loads.build)'}, {'node': 17, 'mass_g': 15.949, 'what': 'lumped (repo cage_loads.build)'}, {'node': 18, 'mass_g': 44.6233, 'what': 'lumped (repo cage_loads.build)'}, {'node': 19, 'mass_g': 44.6233, 'what': 'lumped (repo cage_loads.build)'}, {'node': 20, 'mass_g': 27.6996, 'what': 'lumped (repo cage_loads.build)'}, {'node': 21, 'mass_g': 31.4007, 'what': 'lumped (repo cage_loads.build)'}, {'node': 22, 'mass_g': 11.0334, 'what': 'lumped (repo cage_loads.build)'}, {'node': 23, 'mass_g': 11.0334, 'what': 'lumped (repo cage_loads.build)'}, {'node': 24, 'mass_g': 2.475, 'what': 'lumped (repo cage_loads.build)'}, {'node': 25, 'mass_g': 3.9759, 'what': 'lumped (repo cage_loads.build)'}, {'node': 26, 'mass_g': 3.9222, 'what': 'lumped (repo cage_loads.build)'}, {'node': 27, 'mass_g': 3.9222, 'what': 'lumped (repo cage_loads.build)'}, {'node': 28, 'mass_g': 8.836, 'what': 'lumped (repo cage_loads.build)'}, {'node': 29, 'mass_g': 8.836, 'what': 'lumped (repo cage_loads.build)'}, {'node': 30, 'mass_g': 2.3102, 'what': 'lumped (repo cage_loads.build)'}, {'node': 31, 'mass_g': 2.3102, 'what': 'lumped (repo cage_loads.build)'}, {'node': 32, 'mass_g': 2.492, 'what': 'lumped (repo cage_loads.build)'}, {'node': 33, 'mass_g': 2.492, 'what': 'lumped (repo cage_loads.build)'}, {'node': 34, 'mass_g': 2.1804, 'what': 'lumped (repo cage_loads.build)'}, {'node': 35, 'mass_g': 2.1804, 'what': 'lumped (repo cage_loads.build)'}, {'node': 37, 'mass_g': 6.0, 'what': 'lumped (repo cage_loads.build)'}, {'node': 38, 'mass_g': 91.0, 'what': 'lumped (repo cage_loads.build)'}, {'node': 39, 'mass_g': 20.0, 'what': 'lumped (repo cage_loads.build)'}, {'node': 40, 'mass_g': 111.0, 'what': 'lumped (repo cage_loads.build)'}, {'node': 41, 'mass_g': 20.0, 'what': 'lumped (repo cage_loads.build)'}, {'node': 42, 'mass_g': 111.0, 'what': 'lumped (repo cage_loads.build)'}, {'node': 43, 'mass_g': 6.0, 'what': 'lumped (repo cage_loads.build)'}, {'node': 44, 'mass_g': 91.0, 'what': 'lumped (repo cage_loads.build)'}]. Repo assumptions kept: links 3.0 rods, rigid joints, rigid core and head, rotary inertia m x 25 (r 5), sockets 15 / 10 deep.",
  "T1": {
@@ -148,41 +148,41 @@
    "tag": "E"
   },
   "V_nominal": 14.8,
-  "cage_thrust_factor": 1.03,
+  "cage_thrust_factor": 1.1137,
   "avionics_W": 24.0,
   "auw_g": 2907.8,
   "hover_thrust_g_per_motor": {
-   "value": 748.8,
+   "value": 809.6,
    "tag": "E"
   },
   "hover_W_per_motor": {
-   "value": 132.2,
+   "value": 148.0,
    "tag": "E"
   },
   "hover_power_W": {
-   "value": 552.8,
+   "value": 615.8,
    "tag": "E"
   },
   "hover_current_A": {
-   "value": 37.35,
+   "value": 41.61,
    "tag": "E",
-   "per_motor_A": 8.93
+   "per_motor_A": 10.0
   },
   "hover_time_min": {
-   "value": 6.68,
+   "value": 6.0,
    "tag": "E",
    "usable": 0.8
   },
   "hover_rpm": {
-   "value": 7390,
+   "value": 7685,
    "tag": "E"
   },
   "hover_throttle": {
-   "value": 0.597,
+   "value": 0.621,
    "tag": "E"
   },
   "hover_g_per_W": {
-   "value": 5.66,
+   "value": 5.47,
    "tag": "E"
   },
   "hover_below_table": false,
@@ -194,23 +194,23 @@
    "rel_err": 0.07
   },
   "thrust_to_weight": {
-   "value": 1.87,
+   "value": 1.73,
    "tag": "E",
-   "low": 1.74,
-   "high": 2.0
+   "low": 1.61,
+   "high": 1.85
   },
   "max_auw_g_TW2": {
-   "value": 2718,
+   "value": 2514,
    "tag": "E"
   },
   "max_auw_g_TW2_5": {
-   "value": 2175,
+   "value": 2011,
    "tag": "E"
   },
   "excitation_hz": {
    "value": {
-    "hover_1P": 123.2,
-    "hover_blade_pass": 246.3,
+    "hover_1P": 128.1,
+    "hover_blade_pass": 256.2,
     "max_1P": 168.4,
     "max_blade_pass": 336.8,
     "blades": 2,
@@ -231,7 +231,8 @@
     }
    },
    "tag": "E"
-  }
+  },
+  "cage_thrust_factor_source": "T7 downwash 10.21 % (measured, overseer.mesh.json): 1 / (1 - loss)"
  },
  "frame_model_mass_g": {
   "value": 2951.7,
@@ -301,6 +302,11 @@
    "case": "corner hit 35 g on N2 alone, dir (+0.75 -0.01 -0.66)",
    "node": "N14"
   },
+  "deformation_max_mm": {
+   "value": 3.386,
+   "case": "corner hit 35 g on N2 alone, dir (+0.75 -0.01 -0.66)",
+   "note": "largest hull-node motion after the best-fit rigid motion is taken out (frame strain only)"
+  },
   "bad_reactions": [],
   "springs_not_converged": [],
   "springs": {},
@@ -326,6 +332,7 @@
     },
     "reactions_ok": true,
     "deflection_mm": 1.26,
+    "deformation_mm": 0.176,
     "worst_node": "N14",
     "max_node_disp_mm": 1.26,
     "member_max_abs_N": 424.6,
@@ -387,6 +394,7 @@
     },
     "reactions_ok": true,
     "deflection_mm": 2.275,
+    "deformation_mm": 1.185,
     "worst_node": "N7",
     "max_node_disp_mm": 2.275,
     "member_max_abs_N": 316.8,
@@ -448,6 +456,7 @@
     },
     "reactions_ok": true,
     "deflection_mm": 0.23,
+    "deformation_mm": 0.187,
     "worst_node": "N7",
     "max_node_disp_mm": 0.7,
     "member_max_abs_N": 394.0,
@@ -509,6 +518,7 @@
     },
     "reactions_ok": true,
     "deflection_mm": 0.217,
+    "deformation_mm": 0.177,
     "worst_node": "N7",
     "max_node_disp_mm": 0.709,
     "member_max_abs_N": 394.6,
@@ -570,6 +580,7 @@
     },
     "reactions_ok": true,
     "deflection_mm": 0.55,
+    "deformation_mm": 0.349,
     "worst_node": "N3",
     "max_node_disp_mm": 1.083,
     "member_max_abs_N": 572.5,
@@ -635,6 +646,7 @@
     },
     "reactions_ok": true,
     "deflection_mm": 2.385,
+    "deformation_mm": 1.141,
     "worst_node": "N7",
     "max_node_disp_mm": 2.58,
     "member_max_abs_N": 407.7,
@@ -696,6 +708,7 @@
     },
     "reactions_ok": true,
     "deflection_mm": 0.783,
+    "deformation_mm": 0.557,
     "worst_node": "N20",
     "max_node_disp_mm": 0.881,
     "member_max_abs_N": 433.3,
@@ -757,6 +770,7 @@
     },
     "reactions_ok": true,
     "deflection_mm": 2.076,
+    "deformation_mm": 0.773,
     "worst_node": "N8",
     "max_node_disp_mm": 2.158,
     "member_max_abs_N": 501.1,
@@ -818,6 +832,7 @@
     },
     "reactions_ok": true,
     "deflection_mm": 0.803,
+    "deformation_mm": 0.557,
     "worst_node": "N20",
     "max_node_disp_mm": 0.847,
     "member_max_abs_N": 438.7,
@@ -879,6 +894,7 @@
     },
     "reactions_ok": true,
     "deflection_mm": 2.248,
+    "deformation_mm": 0.814,
     "worst_node": "N6",
     "max_node_disp_mm": 2.268,
     "member_max_abs_N": 488.5,
@@ -942,6 +958,7 @@
     },
     "reactions_ok": true,
     "deflection_mm": 1.483,
+    "deformation_mm": 0.787,
     "worst_node": "N7",
     "max_node_disp_mm": 1.595,
     "member_max_abs_N": 526.9,
@@ -1007,6 +1024,7 @@
     },
     "reactions_ok": true,
     "deflection_mm": 0.409,
+    "deformation_mm": 0.196,
     "worst_node": "N7",
     "max_node_disp_mm": 0.442,
     "member_max_abs_N": 69.9,
@@ -1072,6 +1090,7 @@
     },
     "reactions_ok": true,
     "deflection_mm": 0.419,
+    "deformation_mm": 0.203,
     "worst_node": "N15",
     "max_node_disp_mm": 0.419,
     "member_max_abs_N": 92.6,
@@ -1137,6 +1156,7 @@
     },
     "reactions_ok": true,
     "deflection_mm": 0.368,
+    "deformation_mm": 0.165,
     "worst_node": "N7",
     "max_node_disp_mm": 0.437,
     "member_max_abs_N": 95.8,
@@ -1200,6 +1220,7 @@
     },
     "reactions_ok": true,
     "deflection_mm": 0.638,
+    "deformation_mm": 0.276,
     "worst_node": "N15",
     "max_node_disp_mm": 0.674,
     "member_max_abs_N": 93.4,
@@ -1265,6 +1286,7 @@
     },
     "reactions_ok": true,
     "deflection_mm": 0.183,
+    "deformation_mm": 0.096,
     "worst_node": "N7",
     "max_node_disp_mm": 0.212,
     "member_max_abs_N": 64.5,
@@ -1326,6 +1348,7 @@
     },
     "reactions_ok": true,
     "deflection_mm": 0.039,
+    "deformation_mm": 0.032,
     "worst_node": "N7",
     "max_node_disp_mm": 0.12,
     "member_max_abs_N": 67.5,
@@ -1387,6 +1410,7 @@
     },
     "reactions_ok": true,
     "deflection_mm": 0.037,
+    "deformation_mm": 0.03,
     "worst_node": "N7",
     "max_node_disp_mm": 0.122,
     "member_max_abs_N": 67.6,
@@ -1444,6 +1468,7 @@
     },
     "reactions_ok": true,
     "deflection_mm": 6.496,
+    "deformation_mm": 1.514,
     "worst_node": "N15",
     "max_node_disp_mm": 6.496,
     "member_max_abs_N": 725.8,
@@ -1501,6 +1526,7 @@
     },
     "reactions_ok": true,
     "deflection_mm": 6.142,
+    "deformation_mm": 1.772,
     "worst_node": "N10",
     "max_node_disp_mm": 6.142,
     "member_max_abs_N": 1274.2,
@@ -1558,6 +1584,7 @@
     },
     "reactions_ok": true,
     "deflection_mm": 105.571,
+    "deformation_mm": 3.386,
     "worst_node": "N14",
     "max_node_disp_mm": 105.571,
     "member_max_abs_N": 907.8,
@@ -1615,6 +1642,7 @@
     },
     "reactions_ok": true,
     "deflection_mm": 5.958,
+    "deformation_mm": 1.777,
     "worst_node": "N6",
     "max_node_disp_mm": 5.958,
     "member_max_abs_N": 1283.2,
@@ -1672,6 +1700,7 @@
     },
     "reactions_ok": true,
     "deflection_mm": 6.528,
+    "deformation_mm": 1.452,
     "worst_node": "N16",
     "max_node_disp_mm": 6.528,
     "member_max_abs_N": 740.9,
@@ -1729,6 +1758,7 @@
     },
     "reactions_ok": true,
     "deflection_mm": 3.129,
+    "deformation_mm": 2.207,
     "worst_node": "N7",
     "max_node_disp_mm": 3.129,
     "member_max_abs_N": 738.1,
@@ -1786,6 +1816,7 @@
     },
     "reactions_ok": true,
     "deflection_mm": 1.327,
+    "deformation_mm": 1.099,
     "worst_node": "N7",
     "max_node_disp_mm": 1.535,
     "member_max_abs_N": 674.9,
@@ -1843,6 +1874,7 @@
     },
     "reactions_ok": true,
     "deflection_mm": 2.478,
+    "deformation_mm": 1.387,
     "worst_node": "N17",
     "max_node_disp_mm": 2.7,
     "member_max_abs_N": 799.5,
@@ -1900,6 +1932,7 @@
     },
     "reactions_ok": true,
     "deflection_mm": 1.336,
+    "deformation_mm": 1.108,
     "worst_node": "N7",
     "max_node_disp_mm": 1.602,
     "member_max_abs_N": 674.9,
@@ -1957,6 +1990,7 @@
     },
     "reactions_ok": true,
     "deflection_mm": 0.839,
+    "deformation_mm": 0.842,
     "worst_node": "N20",
     "max_node_disp_mm": 0.993,
     "member_max_abs_N": 439.5,
@@ -2014,6 +2048,7 @@
     },
     "reactions_ok": true,
     "deflection_mm": 0.832,
+    "deformation_mm": 0.836,
     "worst_node": "N20",
     "max_node_disp_mm": 0.993,
     "member_max_abs_N": 439.3,
@@ -2071,6 +2106,7 @@
     },
     "reactions_ok": true,
     "deflection_mm": 0.259,
+    "deformation_mm": 0.154,
     "worst_node": "N20",
     "max_node_disp_mm": 0.643,
     "member_max_abs_N": 506.4,
@@ -2128,6 +2164,7 @@
     },
     "reactions_ok": true,
     "deflection_mm": 0.255,
+    "deformation_mm": 0.154,
     "worst_node": "N20",
     "max_node_disp_mm": 0.644,
     "member_max_abs_N": 506.8,
@@ -2185,6 +2222,7 @@
     },
     "reactions_ok": true,
     "deflection_mm": 0.54,
+    "deformation_mm": 0.522,
     "worst_node": "N20",
     "max_node_disp_mm": 0.715,
     "member_max_abs_N": 256.0,
@@ -2242,6 +2280,7 @@
     },
     "reactions_ok": true,
     "deflection_mm": 0.533,
+    "deformation_mm": 0.517,
     "worst_node": "N20",
     "max_node_disp_mm": 0.738,
     "member_max_abs_N": 257.6,
@@ -2299,6 +2338,7 @@
     },
     "reactions_ok": true,
     "deflection_mm": 1.477,
+    "deformation_mm": 1.315,
     "worst_node": "N7",
     "max_node_disp_mm": 1.477,
     "member_max_abs_N": 626.1,
@@ -2356,6 +2396,7 @@
     },
     "reactions_ok": true,
     "deflection_mm": 1.481,
+    "deformation_mm": 1.319,
     "worst_node": "N7",
     "max_node_disp_mm": 1.481,
     "member_max_abs_N": 623.6,
@@ -2413,6 +2454,7 @@
     },
     "reactions_ok": true,
     "deflection_mm": 0.439,
+    "deformation_mm": 0.353,
     "worst_node": "N21",
     "max_node_disp_mm": 0.503,
     "member_max_abs_N": 867.9,
@@ -2470,6 +2512,7 @@
     },
     "reactions_ok": true,
     "deflection_mm": 0.2,
+    "deformation_mm": 0.224,
     "worst_node": "N7",
     "max_node_disp_mm": 0.461,
     "member_max_abs_N": 280.3,
@@ -2527,6 +2570,7 @@
     },
     "reactions_ok": true,
     "deflection_mm": 0.203,
+    "deformation_mm": 0.228,
     "worst_node": "N3",
     "max_node_disp_mm": 0.461,
     "member_max_abs_N": 279.6,
@@ -6275,25 +6319,6 @@
    ]
   }
  },
- "T4_chart_info": {
-  "note": "every member's Euler load from its alignment-chart K (rigid sockets K 0.5, soft sockets from k_theta); info only, the gate is the pinned run",
-  "v_survive_min_mps": {
-   "value": 0.456,
-   "dir": [
-    1.0,
-    0.0,
-    0.0
-   ],
-   "case": "impact dir (+1.00 +0.00 +0.00) on N18-N19-N17",
-   "failure": {
-    "lam": 26.541,
-    "check": "buckled rod stress",
-    "where": "core tie front.2",
-    "util": 1.0
-   }
-  },
-  "v_survive_mean_mps": 0.861
- },
  "T5": {
   "free_free_hz": [
    77.2,
@@ -6407,7 +6432,7 @@
     "hz": 109.7,
     "band": "1P",
     "band_hz": [
-     123.2,
+     128.1,
      168.4
     ]
    },
@@ -6415,7 +6440,7 @@
     "hz": 150.1,
     "band": "1P",
     "band_hz": [
-     123.2,
+     128.1,
      168.4
     ]
    },
@@ -6423,7 +6448,7 @@
     "hz": 155.1,
     "band": "1P",
     "band_hz": [
-     123.2,
+     128.1,
      168.4
     ]
    },
@@ -6431,7 +6456,7 @@
     "hz": 178.8,
     "band": "1P",
     "band_hz": [
-     123.2,
+     128.1,
      168.4
     ]
    },
@@ -6439,7 +6464,7 @@
     "hz": 191.0,
     "band": "1P",
     "band_hz": [
-     123.2,
+     128.1,
      168.4
     ]
    },
@@ -6447,7 +6472,7 @@
     "hz": 218.0,
     "band": "blade pass",
     "band_hz": [
-     246.3,
+     256.2,
      336.8
     ]
    },
@@ -6455,7 +6480,7 @@
     "hz": 218.1,
     "band": "blade pass",
     "band_hz": [
-     246.3,
+     256.2,
      336.8
     ]
    },
@@ -6463,7 +6488,7 @@
     "hz": 252.9,
     "band": "blade pass",
     "band_hz": [
-     246.3,
+     256.2,
      336.8
     ]
    },
@@ -6471,14 +6496,14 @@
     "hz": 363.7,
     "band": "blade pass",
     "band_hz": [
-     246.3,
+     256.2,
      336.8
     ]
    }
   ],
   "rotor_bands": {
-   "hover_1P": 123.2,
-   "hover_blade_pass": 246.3,
+   "hover_1P": 128.1,
+   "hover_blade_pass": 256.2,
    "max_1P": 168.4,
    "max_blade_pass": 336.8,
    "blades": 2,
@@ -6514,31 +6539,31 @@
    "tol": 3.0
   },
   "T2 thrust_to_weight": {
-   "value": 1.87,
+   "value": 1.73,
    "tag": "E",
    "better": "higher",
    "unit": ""
   },
   "T2 hover_throttle": {
-   "value": 0.597,
+   "value": 0.621,
    "tag": "E",
    "better": "lower",
    "unit": ""
   },
   "T2 hover_power_W": {
-   "value": 552.8,
+   "value": 615.8,
    "tag": "E",
    "better": "lower",
    "unit": "W"
   },
   "T2 hover_current_A": {
-   "value": 37.35,
+   "value": 41.61,
    "tag": "E",
    "better": "lower",
    "unit": "A"
   },
   "T2 hover_time_min": {
-   "value": 6.68,
+   "value": 6.0,
    "tag": "E",
    "better": "higher",
    "unit": "min"
@@ -6620,6 +6645,14 @@
    "force_N": 0,
    "spring": "",
    "case": ""
+  },
+  "T3 deformation_max_mm": {
+   "value": 3.386,
+   "tag": "E",
+   "better": "lower",
+   "unit": "mm",
+   "case": "corner hit 35 g on N2 alone, dir (+0.75 -0.01 -0.66)",
+   "note": "largest hull-node motion after the best-fit rigid motion is taken out (frame strain only)"
   },
   "T3 deflection_max_mm": {
    "value": 105.571,
@@ -6712,5 +6745,5 @@
    "note": "free-free modes within 15 % of the 1P band (hover to full thrust, T2's rpm)"
   }
  },
- "seconds": 8.7
+ "seconds": 6.9
 }
