@@ -31,6 +31,15 @@ import manifold3d as mf                                           # noqa: E402
 from duet.lib.design import Design, SECTIONS, PCTG_RHO, TPU_RHO   # noqa: E402
 from duet.lib import domes as DD                                   # noqa: E402
 SECTIONS.setdefault("rod3x", dict(SECTIONS["rod3"], depth=12.0))   # Scout-local: a 3 mm rod in a 12 mm (4 d) socket, for lightly loaded cage rods
+# socket depths for this build (Scout process only), from the system model (2 Dec): at the 35 g design crash the worst socket
+# mouth pressure is 9.6 MPa (rule 24 in research/materials_and_joints.md: <= 20 MPa) and the worst pull-out 25 % of capacity,
+# so every socket drops to 3 d, the bond's shear-lag floor (the 6 x 4 tube to 18 mm, the K-to-core rods keep 10 mm and the short
+# roof ties 10 mm, the most loaded of each). 864 to 826 g, every crash number up. DUET_DEPTHS="rod3x=9,tube64=18" for a variant
+DEPTHS = dict(rod3x=9.0, rod3=10.0, rod3s=10.0, tube64=18.0)
+for _kv in filter(None, os.environ.get("DUET_DEPTHS", "").split(",")):
+    _k, _v = _kv.split("="); DEPTHS[_k.strip()] = float(_v)
+for _k, _v in DEPTHS.items():
+    SECTIONS[_k]["depth"] = _v
 
 P = dict(
     A=72.0,             # motor offset on x and y (wheelbase 203.6; prop tips 14.6 apart)

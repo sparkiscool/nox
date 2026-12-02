@@ -1,5 +1,5 @@
 {
- "headline": "Both Duet drones survive over three times the crash speed of the current ones in their worst direction (Scout 2.5 vs 0.7 m/s, Overseer 2.7 vs 0.8 m/s), weigh less and hover longer. The Scout wins 38 of 46 tests, the Overseer 36 of 44.",
+ "headline": "Both Duet drones survive over three times the crash speed of the current ones in their worst direction (Scout 3.0 vs 0.7 m/s, Overseer 2.7 vs 0.8 m/s), weigh less and hover longer. The Scout wins 37 of 46 tests, the Overseer 36 of 44.",
  "subtitle": "Both drones are redesigned with only the parts on hand, then put through the same simulated tests as the current designs. Every crash, mass, hover and clearance-to-the-body test is won, and every vibration test but one on the Scout. What is still lost is mostly the size, print and carbon cost of a closed cage with crush domes; the table says for each one why, and what winning it would cost.",
  "drones": {
   "scout": {
@@ -8,9 +8,9 @@
    "changes": [
     {
      "rank": 1,
-     "title": "A TPU crush dome on every outer node, centred on the node",
-     "why": "Each of the 20 outer nodes wears a printed TPU 95A dome that squashes 3.5 mm before the carbon sees the hit. The dome is a sphere sector centred on the node, so a hit from any side pushes straight through the node's centre and bends nothing. The rods behind it are sized so the dome always gives first, and it springs back for the next hit.",
-     "gain": "Survivable impact speed in the worst direction 0.70 to 2.54 m/s, mean 1.06 to 2.95 m/s, peak deceleration at 3 m/s 473 to 226 g (frame model, E).",
+     "title": "A gyroid-filled TPU crush dome on every outer node, centred on the node",
+     "why": "Each of the 20 outer nodes wears a TPU 95A dome filled with gyroid infill (R 20 on the two rings, 17.5 on the keel, 15 under the camera so it stays out of its view), from the domes study. A filled dome crushes at a near-steady force over most of its depth, where a hollow shell only bends: the thin 5 mm domes this build had first were credited with a spring law they could not reach (1.83 m/s worst case under the study's physics, not 2.09). The dome is a sphere centred on the node, so a hit from any side pushes straight through the node and bends nothing; it prints crown up with no supports and snaps over a cone on the node. The four keel domes lean out 22 deg so the pack still drops past them (1.3 mm a side). They cost 39 g of TPU and 12 g of seats; the shorter sockets (rank 7) pay that back.",
+     "gain": "Survivable impact speed in the worst direction 0.70 to 3.01 m/s, mean 1.06 to 3.32 m/s, peak deceleration at 3 m/s 473 to 159 g (frame model, E).",
      "sources": [
       "euler",
       "tpuhc",
@@ -22,7 +22,7 @@
      "rank": 2,
      "title": "Cage first, everywhere, and props kept 12 mm from the body",
      "why": "The cage is closed on every side and reaches past everything it guards: the nose node sits under the camera head so its rods pass below the camera, the rear keel ties land on lugs outboard of the core, and the props sit above the core so the electronics stay outside the 12 mm prop keep-out.",
-     "gain": "Cage ahead of the nearest part 4.5 to 17.3 mm; probe margin -32 to 10 mm (probes that reach a part 4 to 0); body to prop band 5.0 to 12.1 mm; cage shell closed (v5's is open).",
+     "gain": "Cage ahead of the nearest part 4.5 to 20.8 mm; probe margin -32 to 10 mm (probes that reach a part 4 to 0); body to prop band 5.0 to 12.1 mm; cage shell closed (v5's is open).",
      "sources": [
       "elios3",
       "flypat"
@@ -32,7 +32,7 @@
      "rank": 3,
      "title": "Every long cage edge split, paid for with shorter sockets",
      "why": "Three roof nodes sit at the middle of the long ring edges, one more on the nose line, and a pair of floor nodes under the front pods, each tied in with two rods. That closes the big roof and floor cells a ball or a branch could come through. The new nodes and rods cost about 27 g; 12 mm cage sockets instead of 15 mm take 19 g of it back, and the glue joints still carry about half v5's load ratio.",
-     "gain": "Largest cage opening 73.5 to 71.2 mm; largest ball that reaches a prop 47.9 to 40.5 mm radius, a motor 39.2 to 34.8 mm; socket pull-out 0.35 to 0.18.",
+     "gain": "Largest cage opening 73.5 to 71.4 mm; largest ball that reaches a prop 47.9 to 40.9 mm radius, a motor 39.2 to 35.5 mm; socket pull-out 0.35 to 0.24.",
      "sources": [
       "euler",
       "elios3",
@@ -43,7 +43,7 @@
      "rank": 4,
      "title": "Motor pods held by three rods, not a cantilever arm",
      "why": "Each pod is a node of a small truss: one rod to the core's end face, one to its side and one to the keel. A motor load becomes push and pull along rods instead of bending at an arm root.",
-     "gain": "First frame mode 104 to 158 Hz, motor mounts 538 Hz, rod buckling ratio 0.92 to 0.66.",
+     "gain": "First frame mode 104 to 156 Hz, motor mounts 553 Hz, rod buckling ratio 0.92 to 0.69.",
      "sources": [
       "tubes",
       "vib",
@@ -64,7 +64,7 @@
      "rank": 6,
      "title": "Moment-free nodes and roof ties placed by the frame model",
      "why": "Every socket axis passes through its node's centre, so a rod's push or pull puts no twist on the glue line. The front roof tie lands low in the core's front frame and the rear roof node sits further aft, so a corner hit's racking bends the ties less; four members the model flagged are 6 x 4 tube.",
-     "gain": "Socket bending 0.46 to 0.17, socket pull-out 0.35 to 0.18, worst rod stress 0.19 to 0.19 (1.0 = failure).",
+     "gain": "Socket bending 0.46 to 0.24, socket pull-out 0.35 to 0.24, worst rod stress 0.19 to 0.18 (1.0 = failure).",
      "sources": [
       "bondgap",
       "petgglue",
@@ -73,9 +73,9 @@
     },
     {
      "rank": 7,
-     "title": "Lighter, longer hover, same parts",
-     "why": "The cage hugs the props, no member is longer than it has to be, and the pack's position is solved for balance.",
-     "gain": "All-up 832 to 814 g (same allowances for leads, strap and screws as v5), hover 5.09 to 5.26 min, thrust to weight 4.51 to 4.61, CG 0.6 to 0.1 mm off the thrust axis.",
+     "title": "A lighter frame, with every socket only as deep as its load needs",
+     "why": "The cage hugs the props, no member is longer than it has to be, and the pack's position is solved for balance. Every socket is 3 d deep (9 to 10 mm for the 3 mm rod, 18 mm for the 6 x 4 tube) instead of 4 to 5 d: at the 35 g crash the frame model puts the worst socket mouth pressure at 9.6 MPa, under half the 20 MPa the joints research allows, and 3 d is where a glued rod's load transfer stops growing. That took 38 g off the nodes, more than the filled domes and their seats added (50 g).",
+     "gain": "All-up 832 to 826 g (same allowances for leads, strap and screws as v5), hover 5.09 to 5.15 min, thrust to weight 4.51 to 4.54, CG 0.6 to 0.1 mm off the thrust axis.",
      "sources": [
       "emax",
       "tw"
@@ -85,7 +85,7 @@
      "rank": 9,
      "title": "The close front roof nodes print as one piece",
      "why": "The four front roof nodes, 48 and 59 mm apart, are one PCTG print with 6 x 6 bars between them, so three rods, six glue joints and three prints are gone. Every other close group was tried and kept apart: the keel's four nodes and the back roof node sit 54 to 92 mm apart, and a 6 x 6 PCTG bar is 12 times softer in tension than the 3 mm rod it replaces, so merging them softened the frame (worst rod stress 0.19 to 0.24, first mode 158 to 148 Hz). The two 99 mm roof ties stay carbon too: as bars they cross the front props' inflow.",
-     "gain": "Before the merge: 60 printed parts, 108 carbon pieces, 816 g. Now 57 printed parts, 105 carbon pieces, 814 g; worst crash ratio 0.668 to 0.66, survivable speed 2.54 m/s (was 2.54). The cost: the hub's bars need support, so support grows 77 to 89 cm\u00b3 and print time 30.4 to 30.8 h.",
+     "gain": "Before the merge: 60 printed parts, 108 carbon pieces, 816 g. After it (with the first domes): 57 printed parts, 105 carbon pieces, 814 g; worst crash ratio 0.668 to 0.663, worst-direction speed held at 2.54 m/s. The cost: the hub's bars need support, so support grew 77 to 89 cm\u00b3 and print time 30.4 to 30.8 h.",
      "sources": [
       "goodwinds",
       "pctgtds"
@@ -95,7 +95,7 @@
      "rank": 8,
      "title": "Mirror parts share one print file",
      "why": "Every left node is the exact mirror of its right twin and every dome of a size is the same print, so the slicer sees one file per shape and you print the pairs from it (mirror in the slicer).",
-     "gain": "Files to slice 32 to 26; printed plastic 354 to 335 g.",
+     "gain": "Files to slice 32 to 27; printed plastic 354 to 432 g.",
      "sources": [
       "pctgtds"
      ]
@@ -104,9 +104,9 @@
    "unverified": [
     "Every crash and vibration number comes from a beam model of the frame with estimated masses (tag E). Nothing has been drop tested.",
     "Motor KV is assumed 3000 for both designs; the maker's table at that KV sets the propulsion numbers.",
-    "The TPU domes' stiffness (120 N/mm over a 3.5 mm stroke) is a design target. One squash test on a printed dome before flight would confirm it."
+    "The domes' crush law is the domes study's gyroid model (0.27 MPa plateau at 20 %, 1.5 x at impact speed, E). Its drop test sets the infill on the real spool before the numbers count."
    ],
-   "parts_note": "Rods are 3 mm carbon except four 6 x 4 tubes and the 6 x 4 camera boom; nodes, core, pods and head print in PCTG; the 20 domes and the two pack slings print in TPU 95A (3 dome files).",
+   "parts_note": "Rods are 3 mm carbon except four 6 x 4 tubes and the 6 x 4 camera boom; nodes, core, pods and head print in PCTG; the 20 domes and the two pack slings print in TPU 95A (4 dome files).",
    "wiring": [
     {
      "what": "Power",
@@ -148,7 +148,8 @@
    "behind": {
     "Frame modes the 1P band sweeps through": "Can't be won without losing others: in the frame model, making any one group of members (arms, head, ties or cage) 100 times stiffer still leaves 4 or 5 modes in the band the props sweep; only the whole frame about 12 times stiffer clears it, which means an all-tube frame that gives up the mass, hover and 3 mm rod build. The FC sits on soft grommets either way, and the camera mount's own mode (160 Hz) is below the band.",
     "Hull volume": "The octagon is already as small as the 12 mm prop rule allows and the cage closes underneath, so a smaller hull needs a different cage shape than a closed one.",
-    "Print time, every part": "27 node prints and 20 TPU domes; v5's open cage has fewer, simpler nodes.",
+    "Printed mass (solid meshes)": "The 20 TPU crush domes (53 g) and 57 printed parts against v5's 32; the all-up weight still comes in under v5's.",
+    "Print time, every part": "27 node prints and 20 filled TPU domes; v5's open cage has fewer, simpler nodes.",
     "Overhang area past 45 deg": "Mostly the cage nodes: each prints standing on one socket end (the repo's largest face down), so the other sockets overhang.",
     "Support volume": "The cage nodes (tree supports under their sockets) and the core's closed box.",
     "Printed parts": "The 20 TPU domes, 26 cage nodes and the roof hub (the four close front roof nodes in one print). The other nodes sit 54 mm or more apart, where a printed bar is far softer than the carbon rod (merging the keel softened the frame), so fewer, bigger parts would cost the crash and vibration wins.",
@@ -544,7 +545,7 @@
    "url": "https://ntrs.nasa.gov/api/citations/20205002854/downloads/ASC2020%2020205002854%20Paper%20Final.pdf"
   }
  ],
- "updated": "2026-12-02T18:36:59Z",
+ "updated": "2026-12-02T20:25:05Z",
  "size": {
   "lede": "Spark asked whether the drones can shrink. This is a check on paper from today's assemblies and the rules they meet, nothing rebuilt or rerun. The props are not too close: the gap between tips is 0.11 of a prop diameter on the Scout and 0.1 on the Overseer, where the research measured no thrust loss (0.05 to 0.25 D).",
   "items": [

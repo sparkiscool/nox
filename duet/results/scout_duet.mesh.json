@@ -2,7 +2,7 @@
  "manifest": "/home/user/nox/duet/scout/scout_duet.assembly.json",
  "overlay": null,
  "frame": "duet/scout/scout_duet.frame.json",
- "started": "2026-12-02 19:41:07",
+ "started": "2026-12-02 20:20:11",
  "tags": "P measured, M mesh, C CAD / manifest, E estimate (CLAUDE.md)",
  "t6": {
   "test": "T6 protection",
@@ -13,7 +13,7 @@
   },
   "declared": {
    "pass_gates": true,
-   "summary": "System: scout_duet, cage first 20.8 mm (E) at (+0.86, +0.16, -0.48) (camera Arducam 12MP (metal case)) (field cones open: camera Arducam 12MP (metal case) 30 deg, out 0 mm), shell 83 rods closed, h/w 0.38, fit 4.3 mm\u00b3 (E) (core/Radxa Zero 3W) FAIL, bbox 16.8 L (E), extents 341 x 341 x 144 mm (E), mass 864 g (E), CG 0.1 mm off thrust axis (E) [+0.1, -0.1, -9.2], 10.8 mm without swap parts (reported, L exception), probes 10.4 mm (E) edge at (+0.31, -0.05, -0.95) (tilt servo SG90)",
+   "summary": "System: scout_duet, cage first 20.8 mm (E) at (+0.86, +0.16, -0.48) (camera Arducam 12MP (metal case)) (field cones open: camera Arducam 12MP (metal case) 30 deg, out 0 mm), shell 83 rods closed, h/w 0.38, fit 1.4 mm\u00b3 (E) (core/Radxa Zero 3W) FAIL, bbox 16.8 L (E), extents 341 x 341 x 144 mm (E), mass 826 g (E), CG 0.1 mm off thrust axis (E) [+0.0, -0.1, -9.5], 11.5 mm without swap parts (reported, L exception), probes 10.4 mm (E) edge at (+0.32, -0.05, -0.95) (tilt servo SG90)",
    "cage_first": {
     "pass_": true,
     "margin_mm": {
@@ -35,8 +35,8 @@
      "XR2 receiver": 68.0,
      "XT60 plug": 61.0,
      "camera Arducam 12MP (metal case)": 20.14,
-     "tilt servo SG90": 25.26,
-     "flow MTF-02P": 43.81,
+     "tilt servo SG90": 25.17,
+     "flow MTF-02P": 43.71,
      "motor 1 (ECO II 2004)": 42.0,
      "prop 1 (Gemfan 5125 swept)": 30.91,
      "motor 2 (ECO II 2004)": 42.0,
@@ -48,14 +48,14 @@
      "light switch": 62.3
     },
     "per_part_min_outside_openings_mm": {
-     "battery 4S 1500": 35.63,
+     "battery 4S 1500": 35.37,
      "FC MicoAir743 AIO": 48.0,
      "Radxa Zero 3W": 60.3,
      "UBEC 5 V": 65.88,
      "XR2 receiver": 68.0,
      "XT60 plug": 61.0,
      "camera Arducam 12MP (metal case)": 20.8,
-     "tilt servo SG90": 25.26,
+     "tilt servo SG90": 25.17,
      "flow MTF-02P": 51.48,
      "motor 1 (ECO II 2004)": 42.0,
      "prop 1 (Gemfan 5125 swept)": 30.91,
@@ -77,21 +77,21 @@
      "margin_mm": 10.44,
      "unshielded": false,
      "dir": [
-      0.314,
-      -0.055,
-      -0.948
+      0.323,
+      -0.046,
+      -0.945
      ],
-     "dir_label": "(+0.31, -0.05, -0.95)",
+     "dir_label": "(+0.32, -0.05, -0.95)",
      "axis": [
-      0.701,
-      0.686,
-      0.193
+      0.48,
+      -0.853,
+      0.205
      ],
-     "roll_deg": 165.0,
-     "lateral_mm": -64.5,
+     "roll_deg": 195.0,
+     "lateral_mm": 88.5,
      "contact": [
       121.5,
-      9.4,
+      -11.4,
       -30.0
      ],
      "pass_": true
@@ -107,21 +107,21 @@
      "margin_mm": 10.44,
      "unshielded": false,
      "dir": [
-      0.314,
-      -0.055,
-      -0.948
+      0.323,
+      -0.046,
+      -0.945
      ],
-     "dir_label": "(+0.31, -0.05, -0.95)",
+     "dir_label": "(+0.32, -0.05, -0.95)",
      "axis": [
-      0.701,
-      0.686,
-      0.193
+      0.48,
+      -0.853,
+      0.205
      ],
-     "roll_deg": 165.0,
-     "lateral_mm": -64.5,
+     "roll_deg": 195.0,
+     "lateral_mm": 88.5,
      "contact": [
       121.5,
-      9.4,
+      -11.4,
       -30.0
      ],
      "pass_": true
@@ -133,21 +133,21 @@
      "margin_mm": 11.0,
      "unshielded": false,
      "dir": [
-      0.154,
-      -0.172,
-      -0.973
+      0.188,
+      0.141,
+      -0.972
      ],
-     "dir_label": "(+0.15, -0.17, -0.97)",
+     "dir_label": "(+0.19, +0.14, -0.97)",
      "axis": [
-      0.648,
-      -0.726,
-      0.231
+      0.779,
+      0.581,
+      0.235
      ],
      "roll_deg": 180.0,
-     "lateral_mm": 81.0,
+     "lateral_mm": -64.5,
      "contact": [
       121.5,
-      -11.4,
+      11.4,
       -30.0
      ],
      "pass_": true
@@ -161,7 +161,7 @@
     "pass_": true,
     "closed": true,
     "gap_share": 0.0,
-    "open_share": 0.0525,
+    "open_share": 0.0515,
     "mirror": {
      "plane": "y",
      "node_err_mm": 0.0,
@@ -188,14 +188,14 @@
      "tag": "E"
     },
     "cg_offset": [
-     0.05,
-     -0.12,
-     -9.24
+     0.04,
+     -0.13,
+     -9.51
     ],
-    "no_swap_off_axis_mm": 10.77
+    "no_swap_off_axis_mm": 11.52
    },
    "mass_g": {
-    "value": 864.3,
+    "value": 826.5,
     "tag": "E"
    },
    "extents_mm": {
@@ -211,13 +211,13 @@
     "tag": "E"
    },
    "hull_L": {
-    "value": 12.12,
+    "value": 12.121,
     "tag": "E"
    }
   },
   "t6": {
    "pass_gates": true,
-   "summary": "System: scout_duet, cage first 20.8 mm (E) at (+0.86, +0.16, -0.48) (camera Arducam 12MP (metal case)) (field cones open: camera Arducam 12MP (metal case) 30 deg, out 0 mm), shell 83 rods closed, h/w 0.38, fit 4.3 mm\u00b3 (E) (core/Radxa Zero 3W) FAIL, bbox 16.8 L (E), extents 341 x 341 x 144 mm (E), mass 864 g (E), CG 0.1 mm off thrust axis (E) [+0.1, -0.1, -9.2], 10.8 mm without swap parts (reported, L exception), probes 10.4 mm (E) edge at (+0.31, -0.05, -0.95) (tilt servo SG90)",
+   "summary": "System: scout_duet, cage first 20.8 mm (E) at (+0.86, +0.16, -0.48) (camera Arducam 12MP (metal case)) (field cones open: camera Arducam 12MP (metal case) 30 deg, out 0 mm), shell 83 rods closed, h/w 0.38, fit 1.4 mm\u00b3 (E) (core/Radxa Zero 3W) FAIL, bbox 16.8 L (E), extents 341 x 341 x 144 mm (E), mass 826 g (E), CG 0.1 mm off thrust axis (E) [+0.0, -0.1, -9.5], 11.5 mm without swap parts (reported, L exception), probes 10.4 mm (E) edge at (+0.32, -0.05, -0.95) (tilt servo SG90)",
    "cage_first": {
     "pass_": true,
     "margin_mm": {
@@ -239,8 +239,8 @@
      "XR2 receiver": 68.0,
      "XT60 plug": 61.0,
      "camera Arducam 12MP (metal case)": 20.14,
-     "tilt servo SG90": 25.26,
-     "flow MTF-02P": 43.81,
+     "tilt servo SG90": 25.17,
+     "flow MTF-02P": 43.71,
      "motor 1 (ECO II 2004)": 42.0,
      "prop 1 (Gemfan 5125 swept)": 30.91,
      "motor 2 (ECO II 2004)": 42.0,
@@ -252,14 +252,14 @@
      "light switch": 62.3
     },
     "per_part_min_outside_openings_mm": {
-     "battery 4S 1500": 35.63,
+     "battery 4S 1500": 35.37,
      "FC MicoAir743 AIO": 48.0,
      "Radxa Zero 3W": 60.3,
      "UBEC 5 V": 65.88,
      "XR2 receiver": 68.0,
      "XT60 plug": 61.0,
      "camera Arducam 12MP (metal case)": 20.8,
-     "tilt servo SG90": 25.26,
+     "tilt servo SG90": 25.17,
      "flow MTF-02P": 51.48,
      "motor 1 (ECO II 2004)": 42.0,
      "prop 1 (Gemfan 5125 swept)": 30.91,
@@ -281,21 +281,21 @@
      "margin_mm": 10.44,
      "unshielded": false,
      "dir": [
-      0.314,
-      -0.055,
-      -0.948
+      0.323,
+      -0.046,
+      -0.945
      ],
-     "dir_label": "(+0.31, -0.05, -0.95)",
+     "dir_label": "(+0.32, -0.05, -0.95)",
      "axis": [
-      0.701,
-      0.686,
-      0.193
+      0.48,
+      -0.853,
+      0.205
      ],
-     "roll_deg": 165.0,
-     "lateral_mm": -64.5,
+     "roll_deg": 195.0,
+     "lateral_mm": 88.5,
      "contact": [
       121.5,
-      9.4,
+      -11.4,
       -30.0
      ],
      "pass_": true
@@ -311,21 +311,21 @@
      "margin_mm": 10.44,
      "unshielded": false,
      "dir": [
-      0.314,
-      -0.055,
-      -0.948
+      0.323,
+      -0.046,
+      -0.945
      ],
-     "dir_label": "(+0.31, -0.05, -0.95)",
+     "dir_label": "(+0.32, -0.05, -0.95)",
      "axis": [
-      0.701,
-      0.686,
-      0.193
+      0.48,
+      -0.853,
+      0.205
      ],
-     "roll_deg": 165.0,
-     "lateral_mm": -64.5,
+     "roll_deg": 195.0,
+     "lateral_mm": 88.5,
      "contact": [
       121.5,
-      9.4,
+      -11.4,
       -30.0
      ],
      "pass_": true
@@ -337,21 +337,21 @@
      "margin_mm": 11.0,
      "unshielded": false,
      "dir": [
-      0.154,
-      -0.172,
-      -0.973
+      0.188,
+      0.141,
+      -0.972
      ],
-     "dir_label": "(+0.15, -0.17, -0.97)",
+     "dir_label": "(+0.19, +0.14, -0.97)",
      "axis": [
-      0.648,
-      -0.726,
-      0.231
+      0.779,
+      0.581,
+      0.235
      ],
      "roll_deg": 180.0,
-     "lateral_mm": 81.0,
+     "lateral_mm": -64.5,
      "contact": [
       121.5,
-      -11.4,
+      11.4,
       -30.0
      ],
      "pass_": true
@@ -365,7 +365,7 @@
     "pass_": true,
     "closed": true,
     "gap_share": 0.0,
-    "open_share": 0.0525,
+    "open_share": 0.0515,
     "mirror": {
      "plane": "y",
      "node_err_mm": 0.0,
@@ -392,14 +392,14 @@
      "tag": "E"
     },
     "cg_offset": [
-     0.05,
-     -0.12,
-     -9.24
+     0.04,
+     -0.13,
+     -9.51
     ],
-    "no_swap_off_axis_mm": 10.77
+    "no_swap_off_axis_mm": 11.52
    },
    "mass_g": {
-    "value": 864.3,
+    "value": 826.5,
     "tag": "E"
    },
    "extents_mm": {
@@ -415,7 +415,7 @@
     "tag": "E"
    },
    "hull_L": {
-    "value": 12.12,
+    "value": 12.121,
     "tag": "E"
    },
    "protected": [
@@ -549,7 +549,7 @@
       "where": {
        "part": "battery 4S 1500",
        "contact": [
-        -36.1,
+        -36.5,
         -0.2,
         -55.0
        ],
@@ -564,7 +564,7 @@
         -0.709
        ],
        "nearest_cage_point": [
-        -37.0,
+        -36.2,
         -26.2,
         -65.3
        ],
@@ -584,14 +584,14 @@
      },
      "motors": {
       "r_mm": {
-       "value": 35.33,
+       "value": 35.48,
        "tag": "M",
        "note": ""
       },
       "unbounded": false,
-      "r_grid_mm": 34.26,
+      "r_grid_mm": 34.15,
       "exact": {
-       "r_mm": 35.33,
+       "r_mm": 35.48,
        "centre": [
         -75.4,
         99.9,
@@ -616,11 +616,11 @@
         -0.895
        ],
        "nearest_cage_point": [
-        -108.1,
+        -108.3,
         88.1,
         -36.1
        ],
-       "cage_distance_from_centre_mm": 35.57
+       "cage_distance_from_centre_mm": 35.72
       },
       "parts": [
        "motor 1 (ECO II 2004)",
@@ -728,20 +728,20 @@
      "FC MicoAir743 AIO": 27.4,
      "Radxa Zero 3W": 29.4,
      "UBEC 5 V": 26.5,
-     "XR2 receiver": 27.3,
-     "XT60 plug": 24.5,
+     "XR2 receiver": 26.5,
+     "XT60 plug": 25.9,
      "camera Arducam 12MP (metal case)": 0.0,
      "tilt servo SG90": 30.0,
      "flow MTF-02P": 31.5,
      "motor 1 (ECO II 2004)": 31.9,
      "prop 1 (Gemfan 5125 swept)": 38.0,
-     "motor 2 (ECO II 2004)": 34.0,
+     "motor 2 (ECO II 2004)": 33.9,
      "prop 2 (Gemfan 5125 swept)": 33.1,
-     "motor 3 (ECO II 2004)": 34.0,
+     "motor 3 (ECO II 2004)": 33.9,
      "prop 3 (Gemfan 5125 swept)": 33.3,
      "motor 4 (ECO II 2004)": 31.9,
      "prop 4 (Gemfan 5125 swept)": 37.5,
-     "light switch": 25.6
+     "light switch": 28.5
     },
     "groups": [
      {
@@ -818,7 +818,7 @@
      }
     ],
     "blockers": "role cage parts + protected parts exempt in that direction",
-    "seconds": 169.6
+    "seconds": 158.1
    }
   }
  },
@@ -830,7 +830,7 @@
    "overlay": null,
    "overlay_note": null
   },
-  "seconds": 1.2,
+  "seconds": 0.8,
   "body": {
    "min_mm": 12.05,
    "part": "FC MicoAir743 AIO",
@@ -859,70 +859,34 @@
    ]
   },
   "cage": {
-   "min_mm": 11.59,
+   "min_mm": 11.54,
    "part": "roof hub",
    "under_rule": [
     [
      "roof hub",
-     11.59
-    ],
-    [
-     "node T1",
-     11.81
-    ],
-    [
-     "node T2",
-     11.81
-    ],
-    [
-     "node T3",
-     11.81
-    ],
-    [
-     "node T4",
-     11.81
-    ],
-    [
-     "node T5",
-     11.81
-    ],
-    [
-     "node T6",
-     11.81
-    ],
-    [
-     "node R2",
-     11.91
-    ],
-    [
-     "node T0",
-     11.95
-    ],
-    [
-     "node T7",
-     11.95
+     11.54
     ]
    ],
    "worst5": [
     [
      "roof hub",
-     11.59
+     11.54
+    ],
+    [
+     "carbon rods: cage (80)",
+     12.31
+    ],
+    [
+     "node R2",
+     12.44
     ],
     [
      "node T1",
-     11.81
+     12.87
     ],
     [
      "node T2",
-     11.81
-    ],
-    [
-     "node T3",
-     11.81
-    ],
-    [
-     "node T4",
-     11.81
+     12.87
     ]
    ]
   },
@@ -930,13 +894,13 @@
    {
     "part": "node T0",
     "category": "cage",
-    "clearance_mm": 11.95,
+    "clearance_mm": 13.05,
     "at": {
      "prop": 0,
      "at": [
       146.6,
-      87.2,
-      29.4
+      89.7,
+      31.2
      ]
     },
     "tag": "M"
@@ -944,13 +908,13 @@
    {
     "part": "node T1",
     "category": "cage",
-    "clearance_mm": 11.81,
+    "clearance_mm": 12.87,
     "at": {
      "prop": 0,
      "at": [
-      84.4,
+      87.0,
       146.6,
-      30.5
+      32.0
      ]
     },
     "tag": "M"
@@ -958,13 +922,13 @@
    {
     "part": "node T2",
     "category": "cage",
-    "clearance_mm": 11.81,
+    "clearance_mm": 12.87,
     "at": {
      "prop": 1,
      "at": [
-      -84.4,
+      -87.0,
       146.6,
-      30.5
+      32.0
      ]
     },
     "tag": "M"
@@ -972,13 +936,13 @@
    {
     "part": "node T3",
     "category": "cage",
-    "clearance_mm": 11.81,
+    "clearance_mm": 12.87,
     "at": {
      "prop": 1,
      "at": [
       -146.6,
-      84.4,
-      30.5
+      87.0,
+      32.0
      ]
     },
     "tag": "M"
@@ -986,13 +950,13 @@
    {
     "part": "node T4",
     "category": "cage",
-    "clearance_mm": 11.81,
+    "clearance_mm": 12.87,
     "at": {
      "prop": 2,
      "at": [
       -146.6,
-      -84.4,
-      30.5
+      -87.0,
+      32.0
      ]
     },
     "tag": "M"
@@ -1000,13 +964,13 @@
    {
     "part": "node T5",
     "category": "cage",
-    "clearance_mm": 11.81,
+    "clearance_mm": 12.87,
     "at": {
      "prop": 2,
      "at": [
-      -84.4,
+      -87.0,
       -146.6,
-      30.5
+      32.0
      ]
     },
     "tag": "M"
@@ -1014,13 +978,13 @@
    {
     "part": "node T6",
     "category": "cage",
-    "clearance_mm": 11.81,
+    "clearance_mm": 12.87,
     "at": {
      "prop": 3,
      "at": [
-      84.4,
+      87.0,
       -146.6,
-      30.5
+      32.0
      ]
     },
     "tag": "M"
@@ -1028,13 +992,13 @@
    {
     "part": "node T7",
     "category": "cage",
-    "clearance_mm": 11.95,
+    "clearance_mm": 13.05,
     "at": {
      "prop": 3,
      "at": [
       146.6,
-      -87.2,
-      29.4
+      -89.7,
+      31.2
      ]
     },
     "tag": "M"
@@ -1042,13 +1006,13 @@
    {
     "part": "node B0",
     "category": "cage",
-    "clearance_mm": 21.12,
+    "clearance_mm": 23.37,
     "at": {
      "prop": 0,
      "at": [
-      129.8,
-      120.7,
-      -0.1
+      128.8,
+      121.7,
+      -2.7
      ]
     },
     "tag": "M"
@@ -1056,13 +1020,13 @@
    {
     "part": "node B1",
     "category": "cage",
-    "clearance_mm": 35.6,
+    "clearance_mm": 37.74,
     "at": {
      "prop": 0,
      "at": [
-      18.8,
+      16.2,
       146.9,
-      -5.0
+      -6.5
      ]
     },
     "tag": "M"
@@ -1070,13 +1034,13 @@
    {
     "part": "node B2",
     "category": "cage",
-    "clearance_mm": 21.12,
+    "clearance_mm": 23.37,
     "at": {
      "prop": 1,
      "at": [
-      -120.7,
-      129.8,
-      -0.1
+      -121.7,
+      128.8,
+      -2.7
      ]
     },
     "tag": "M"
@@ -1084,13 +1048,13 @@
    {
     "part": "node B3",
     "category": "cage",
-    "clearance_mm": 35.6,
+    "clearance_mm": 37.74,
     "at": {
      "prop": 1,
      "at": [
       -146.9,
-      18.8,
-      -5.0
+      16.2,
+      -6.5
      ]
     },
     "tag": "M"
@@ -1098,13 +1062,13 @@
    {
     "part": "node B4",
     "category": "cage",
-    "clearance_mm": 21.12,
+    "clearance_mm": 23.37,
     "at": {
      "prop": 2,
      "at": [
-      -120.7,
-      -129.8,
-      -0.1
+      -121.7,
+      -128.8,
+      -2.7
      ]
     },
     "tag": "M"
@@ -1112,13 +1076,13 @@
    {
     "part": "node B5",
     "category": "cage",
-    "clearance_mm": 35.6,
+    "clearance_mm": 37.74,
     "at": {
      "prop": 2,
      "at": [
-      -18.8,
+      -16.2,
       -146.9,
-      -5.0
+      -6.5
      ]
     },
     "tag": "M"
@@ -1126,13 +1090,13 @@
    {
     "part": "node B6",
     "category": "cage",
-    "clearance_mm": 21.12,
+    "clearance_mm": 23.37,
     "at": {
      "prop": 3,
      "at": [
-      129.8,
-      -120.7,
-      -0.1
+      128.8,
+      -121.7,
+      -2.7
      ]
     },
     "tag": "M"
@@ -1140,13 +1104,13 @@
    {
     "part": "node B7",
     "category": "cage",
-    "clearance_mm": 46.16,
+    "clearance_mm": 48.45,
     "at": {
      "prop": 0,
      "at": [
       147.4,
-      17.1,
-      -18.3
+      14.7,
+      -20.0
      ]
     },
     "tag": "M"
@@ -1154,13 +1118,13 @@
    {
     "part": "node R2",
     "category": "cage",
-    "clearance_mm": 11.91,
+    "clearance_mm": 12.44,
     "at": {
      "prop": 1,
      "at": [
-      -41.8,
+      -42.9,
       3.1,
-      31.6
+      33.3
      ]
     },
     "tag": "M"
@@ -1168,12 +1132,12 @@
    {
     "part": "node M1",
     "category": "cage",
-    "clearance_mm": 31.74,
+    "clearance_mm": 33.57,
     "at": {
      "prop": 0,
      "at": [
       3.1,
-      134.4,
+      137.4,
       40.5
      ]
     },
@@ -1182,13 +1146,13 @@
    {
     "part": "node M3",
     "category": "cage",
-    "clearance_mm": 32.13,
+    "clearance_mm": 33.84,
     "at": {
      "prop": 1,
      "at": [
-      -134.3,
+      -137.3,
       3.1,
-      41.5
+      41.3
      ]
     },
     "tag": "M"
@@ -1196,12 +1160,12 @@
    {
     "part": "node M5",
     "category": "cage",
-    "clearance_mm": 31.74,
+    "clearance_mm": 33.57,
     "at": {
      "prop": 2,
      "at": [
       -3.1,
-      -134.4,
+      -137.4,
       40.5
      ]
     },
@@ -1210,13 +1174,13 @@
    {
     "part": "node K0",
     "category": "cage",
-    "clearance_mm": 53.88,
+    "clearance_mm": 55.73,
     "at": {
      "prop": 0,
      "at": [
-      17.2,
-      24.1,
-      -35.3
+      16.1,
+      24.4,
+      -37.0
      ]
     },
     "tag": "M"
@@ -1224,13 +1188,13 @@
    {
     "part": "node K1",
     "category": "cage",
-    "clearance_mm": 48.77,
+    "clearance_mm": 53.91,
     "at": {
      "prop": 1,
      "at": [
-      -70.0,
+      -73.5,
       27.5,
-      -30.8
+      -35.9
      ]
     },
     "tag": "M"
@@ -1238,13 +1202,13 @@
    {
     "part": "node K2",
     "category": "cage",
-    "clearance_mm": 48.77,
+    "clearance_mm": 53.91,
     "at": {
      "prop": 2,
      "at": [
-      -70.0,
+      -73.5,
       -27.5,
-      -30.8
+      -35.9
      ]
     },
     "tag": "M"
@@ -1252,13 +1216,13 @@
    {
     "part": "node K3",
     "category": "cage",
-    "clearance_mm": 53.88,
+    "clearance_mm": 55.73,
     "at": {
      "prop": 3,
      "at": [
-      17.2,
-      -24.1,
-      -35.3
+      16.1,
+      -24.4,
+      -37.0
      ]
     },
     "tag": "M"
@@ -1266,13 +1230,13 @@
    {
     "part": "node F0",
     "category": "cage",
-    "clearance_mm": 53.45,
+    "clearance_mm": 54.43,
     "at": {
      "prop": 0,
      "at": [
-      83.3,
-      82.6,
-      -35.5
+      81.3,
+      80.6,
+      -36.4
      ]
     },
     "tag": "M"
@@ -1280,13 +1244,13 @@
    {
     "part": "node F1",
     "category": "cage",
-    "clearance_mm": 53.45,
+    "clearance_mm": 54.43,
     "at": {
      "prop": 3,
      "at": [
-      83.3,
-      -82.6,
-      -35.5
+      81.3,
+      -80.6,
+      -36.4
      ]
     },
     "tag": "M"
@@ -1294,13 +1258,13 @@
    {
     "part": "roof hub",
     "category": "cage",
-    "clearance_mm": 11.59,
+    "clearance_mm": 11.54,
     "at": {
      "prop": 0,
      "at": [
-      38.7,
-      3.4,
-      27.0
+      38.5,
+      3.6,
+      27.4
      ]
     },
     "tag": "M"
@@ -1532,11 +1496,11 @@
    {
     "part": "dome K0",
     "category": "cage",
-    "clearance_mm": 83.95,
+    "clearance_mm": 83.99,
     "at": {
      "prop": 0,
      "at": [
-      7.8,
+      7.3,
       36.0,
       -65.5
      ]
@@ -1550,7 +1514,7 @@
     "at": {
      "prop": 1,
      "at": [
-      -82.3,
+      -82.8,
       36.3,
       -65.4
      ]
@@ -1564,7 +1528,7 @@
     "at": {
      "prop": 2,
      "at": [
-      -82.3,
+      -82.8,
       -36.3,
       -65.4
      ]
@@ -1574,11 +1538,11 @@
    {
     "part": "dome K3",
     "category": "cage",
-    "clearance_mm": 83.95,
+    "clearance_mm": 83.99,
     "at": {
      "prop": 3,
      "at": [
-      7.8,
+      7.3,
       -36.0,
       -65.5
      ]
@@ -1592,8 +1556,8 @@
     "at": {
      "prop": 0,
      "at": [
-      62.5,
-      62.5,
+      60.8,
+      64.5,
       2.8
      ]
     },
@@ -1606,8 +1570,8 @@
     "at": {
      "prop": 1,
      "at": [
-      -81.5,
-      62.5,
+      -83.2,
+      64.5,
       2.8
      ]
     },
@@ -1620,8 +1584,8 @@
     "at": {
      "prop": 2,
      "at": [
-      -81.5,
-      -62.5,
+      -83.2,
+      -64.5,
       2.8
      ]
     },
@@ -1634,8 +1598,8 @@
     "at": {
      "prop": 3,
      "at": [
-      62.5,
-      -62.5,
+      60.8,
+      -64.5,
       2.8
      ]
     },
@@ -1648,7 +1612,7 @@
     "at": {
      "prop": 1,
      "at": [
-      -48.5,
+      -51.8,
       15.0,
       5.0
      ]
@@ -1658,11 +1622,11 @@
    {
     "part": "pack cartridge",
     "category": "body",
-    "clearance_mm": 36.61,
+    "clearance_mm": 36.59,
     "at": {
      "prop": 1,
      "at": [
-      -42.9,
+      -43.4,
       11.1,
       -18.5
      ]
@@ -1676,7 +1640,7 @@
     "at": {
      "prop": 1,
      "at": [
-      -33.7,
+      -34.2,
       20.3,
       -16.5
      ]
@@ -1690,7 +1654,7 @@
     "at": {
      "prop": 1,
      "at": [
-      -51.7,
+      -52.2,
       19.1,
       -16.5
      ]
@@ -1704,7 +1668,7 @@
     "at": {
      "prop": 1,
      "at": [
-      -73.3,
+      -73.8,
       16.5,
       -23.0
      ]
@@ -1714,11 +1678,11 @@
    {
     "part": "hook-and-loop strap (E)",
     "category": "body",
-    "clearance_mm": 58.59,
+    "clearance_mm": 58.54,
     "at": {
      "prop": 1,
      "at": [
-      -38.4,
+      -38.8,
       0.1,
       -38.7
      ]
@@ -1756,11 +1720,11 @@
    {
     "part": "UBEC 5 V",
     "category": "body",
-    "clearance_mm": 23.78,
+    "clearance_mm": 23.75,
     "at": {
      "prop": 1,
      "at": [
-      -46.8,
+      -47.3,
       8.5,
       -5.5
      ]
@@ -1774,7 +1738,7 @@
     "at": {
      "prop": 1,
      "at": [
-      -46.8,
+      -47.3,
       13.4,
       -10.5
      ]
@@ -1784,11 +1748,11 @@
    {
     "part": "XT60 plug",
     "category": "body",
-    "clearance_mm": 31.75,
+    "clearance_mm": 31.74,
     "at": {
      "prop": 1,
      "at": [
-      -62.3,
+      -62.8,
       4.0,
       -13.5
      ]
@@ -1798,11 +1762,11 @@
    {
     "part": "screws, inserts, tape (E)",
     "category": "body",
-    "clearance_mm": 37.47,
+    "clearance_mm": 37.35,
     "at": {
      "prop": 1,
      "at": [
-      -11.3,
+      -11.5,
       0.2,
       -5.3
      ]
@@ -1942,7 +1906,7 @@
     "at": {
      "prop": 2,
      "at": [
-      -49.8,
+      -50.3,
       -13.0,
       0.7
      ]
@@ -1954,9 +1918,9 @@
     "category": "cage",
     "clearance_mm": 12.31,
     "at": {
-     "prop": 3,
+     "prop": 2,
      "at": [
-      72.4,
+      -72.4,
       -149.0,
       24.5
      ]
@@ -1966,13 +1930,13 @@
    {
     "part": "carbon rods: tie (10)",
     "category": "cage",
-    "clearance_mm": 14.05,
+    "clearance_mm": 14.06,
     "at": {
      "prop": 3,
      "at": [
-      37.8,
+      37.9,
       -1.3,
-      28.4
+      28.8
      ]
     },
     "tag": "M"
@@ -1996,10 +1960,10 @@
     "category": "cage",
     "clearance_mm": 29.93,
     "at": {
-     "prop": 3,
+     "prop": 0,
      "at": [
-      58.4,
-      -0.8,
+      57.4,
+      0.9,
       -10.9
      ]
     },
@@ -2044,147 +2008,147 @@
    "overlay_note": null
   },
   "loss_pct": {
-   "value": 7.522,
+   "value": 6.878,
    "tag": "E",
    "note": "hover thrust lost to parts in the slipstream (actuator disc, Cd E)"
   },
   "hover_power_increase_pct": {
-   "value": 11.28,
+   "value": 10.32,
    "tag": "E"
   },
   "detail": {
-   "loss_pct": 7.522,
-   "loss_below_pct": 6.389,
-   "loss_above_pct": 1.132,
-   "drag_mN": 637.7,
-   "hover_T_per_prop_N": 2.1197,
-   "hover_power_increase_pct": 11.28,
-   "mass_g": 864.29,
+   "loss_pct": 6.878,
+   "loss_below_pct": 5.788,
+   "loss_above_pct": 1.089,
+   "drag_mN": 557.7,
+   "hover_T_per_prop_N": 2.027,
+   "hover_power_increase_pct": 10.32,
+   "mass_g": 826.49,
    "rows": [
     {
      "item": "rod",
      "where": "below",
-     "area_mm2": 1697.2,
-     "mean_depth_mm": 55.1,
-     "v_ms": 13.37,
-     "drag_mN": 192.65,
-     "pct_hover": 2.272
+     "area_mm2": 2014.4,
+     "mean_depth_mm": 54.1,
+     "v_ms": 13.01,
+     "drag_mN": 210.06,
+     "pct_hover": 2.591
     },
     {
      "item": "node",
      "where": "below",
-     "area_mm2": 950.4,
-     "mean_depth_mm": 68.9,
-     "v_ms": 14.13,
-     "drag_mN": 113.93,
-     "pct_hover": 1.344
+     "area_mm2": 671.3,
+     "mean_depth_mm": 71.8,
+     "v_ms": 13.94,
+     "drag_mN": 78.33,
+     "pct_hover": 0.966
     },
     {
      "item": "rod",
      "where": "above",
-     "area_mm2": 3507.2,
+     "area_mm2": 3652.1,
      "mean_depth_mm": -22.4,
-     "v_ms": 5.51,
-     "drag_mN": 76.77,
-     "pct_hover": 0.905
+     "v_ms": 5.39,
+     "drag_mN": 76.4,
+     "pct_hover": 0.942
     },
     {
      "item": "core",
      "where": "below",
-     "area_mm2": 499.0,
-     "mean_depth_mm": 29.6,
-     "v_ms": 11.55,
-     "drag_mN": 52.1,
-     "pct_hover": 0.614
-    },
-    {
-     "item": "motor pod 4",
-     "where": "below",
-     "area_mm2": 460.1,
-     "mean_depth_mm": 26.0,
-     "v_ms": 11.23,
-     "drag_mN": 45.33,
-     "pct_hover": 0.535
+     "area_mm2": 415.1,
+     "mean_depth_mm": 27.6,
+     "v_ms": 11.13,
+     "drag_mN": 40.19,
+     "pct_hover": 0.496
     },
     {
      "item": "motor pod 1",
      "where": "below",
-     "area_mm2": 460.1,
-     "mean_depth_mm": 26.0,
-     "v_ms": 11.23,
-     "drag_mN": 45.33,
-     "pct_hover": 0.535
+     "area_mm2": 371.0,
+     "mean_depth_mm": 25.3,
+     "v_ms": 10.92,
+     "drag_mN": 34.55,
+     "pct_hover": 0.426
+    },
+    {
+     "item": "motor pod 4",
+     "where": "below",
+     "area_mm2": 371.0,
+     "mean_depth_mm": 25.3,
+     "v_ms": 10.92,
+     "drag_mN": 34.55,
+     "pct_hover": 0.426
     },
     {
      "item": "motor pod 3",
      "where": "below",
-     "area_mm2": 356.4,
-     "mean_depth_mm": 26.2,
-     "v_ms": 11.24,
-     "drag_mN": 35.21,
-     "pct_hover": 0.415
+     "area_mm2": 270.0,
+     "mean_depth_mm": 24.6,
+     "v_ms": 10.85,
+     "drag_mN": 24.82,
+     "pct_hover": 0.306
     },
     {
      "item": "motor pod 2",
      "where": "below",
-     "area_mm2": 356.4,
-     "mean_depth_mm": 26.2,
-     "v_ms": 11.24,
-     "drag_mN": 35.21,
-     "pct_hover": 0.415
+     "area_mm2": 270.0,
+     "mean_depth_mm": 24.6,
+     "v_ms": 10.85,
+     "drag_mN": 24.82,
+     "pct_hover": 0.306
     },
     {
      "item": "node",
      "where": "above",
-     "area_mm2": 1192.7,
-     "mean_depth_mm": -25.7,
-     "v_ms": 5.18,
-     "drag_mN": 19.25,
-     "pct_hover": 0.227
+     "area_mm2": 783.5,
+     "mean_depth_mm": -26.0,
+     "v_ms": 5.03,
+     "drag_mN": 11.93,
+     "pct_hover": 0.147
     },
     {
      "item": "dome K1",
      "where": "below",
-     "area_mm2": 63.3,
-     "mean_depth_mm": 92.4,
-     "v_ms": 14.91,
-     "drag_mN": 10.98,
-     "pct_hover": 0.129
+     "area_mm2": 66.4,
+     "mean_depth_mm": 92.3,
+     "v_ms": 14.57,
+     "drag_mN": 11.0,
+     "pct_hover": 0.136
     },
     {
      "item": "dome K2",
      "where": "below",
-     "area_mm2": 63.3,
-     "mean_depth_mm": 92.4,
-     "v_ms": 14.91,
-     "drag_mN": 10.98,
-     "pct_hover": 0.129
+     "area_mm2": 66.4,
+     "mean_depth_mm": 92.3,
+     "v_ms": 14.57,
+     "drag_mN": 11.0,
+     "pct_hover": 0.136
     }
    ],
    "per_prop": [
     {
      "prop": 1,
-     "drag_mN": 130.1,
-     "loss_pct": 6.139,
-     "v_h": 8.195
+     "drag_mN": 113.7,
+     "loss_pct": 5.611,
+     "v_h": 8.014
     },
     {
      "prop": 2,
-     "drag_mN": 188.7,
-     "loss_pct": 8.904,
-     "v_h": 8.195
+     "drag_mN": 165.1,
+     "loss_pct": 8.145,
+     "v_h": 8.014
     },
     {
      "prop": 3,
-     "drag_mN": 188.7,
-     "loss_pct": 8.904,
-     "v_h": 8.195
+     "drag_mN": 165.1,
+     "loss_pct": 8.145,
+     "v_h": 8.014
     },
     {
      "prop": 4,
-     "drag_mN": 130.1,
-     "loss_pct": 6.139,
-     "v_h": 8.195
+     "drag_mN": 113.7,
+     "loss_pct": 5.611,
+     "v_h": 8.014
     }
    ]
   },
@@ -2248,7 +2212,7 @@
     "hub_r_mm": 12.3
    }
   ],
-  "seconds": 2.3
+  "seconds": 2.0
  },
  "t8": {
   "test": "T8 printability",
@@ -2279,25 +2243,25 @@
    "tag": "C"
   },
   "print_mass_g": {
-   "value": 469.7,
+   "value": 431.9,
    "tag": "M",
    "note": "mesh volume x density, solid"
   },
   "manifest_printed_mass_g": {
-   "value": 363.0,
+   "value": 325.1,
    "tag": "C"
   },
   "print_time_h_E": {
-   "value": 38.25,
+   "value": 35.03,
    "tag": "E",
    "note": "(volume + support) / 4.0 mm3/s + 6 min a print, every instance printed on its own"
   },
   "overhang_45_mm2": {
-   "value": 28610.0,
+   "value": 24706.0,
    "tag": "M"
   },
   "support_volume_cm3_E": {
-   "value": 84.68,
+   "value": 68.98,
    "tag": "E"
   },
   "all_fit_bed": true,
@@ -2310,19 +2274,19 @@
   "carbon_cuts": {
    "source": "frame members node to node (C)",
    "count": 105,
-   "total_m": 10.36,
+   "total_m": 10.362,
    "by_section": {
-    "rod3s": {
-     "count": 6,
-     "total_m": 0.278
-    },
     "rod3": {
      "count": 16,
      "total_m": 1.195
     },
+    "rod3s": {
+     "count": 6,
+     "total_m": 0.278
+    },
     "rod3x": {
      "count": 80,
-     "total_m": 8.681
+     "total_m": 8.682
     },
     "tube64": {
      "count": 3,
@@ -2336,407 +2300,407 @@
    {
     "part": "node T0",
     "name": "node T0",
-    "sha": "e17b538072cb4205",
+    "sha": "4810f279a5a79be4",
     "mirrored": false,
     "material": "pctg",
     "density": 1.23,
-    "manifest_mass_g": 5.63,
-    "print_mass_g": 5.63,
+    "manifest_mass_g": 4.86,
+    "print_mass_g": 4.86,
     "fits": true,
     "solid_ok": true,
     "stored_solid_ok": null,
-    "print_time_min_E": 27.8,
-    "overhang_45_mm2": 420.2
+    "print_time_min_E": 24.7,
+    "overhang_45_mm2": 352.5
    },
    {
     "part": "node T1",
     "name": "node T1",
-    "sha": "04cc95b211e8fba6",
+    "sha": "7887a866c6261d7f",
     "mirrored": false,
     "material": "pctg",
     "density": 1.23,
-    "manifest_mass_g": 6.47,
-    "print_mass_g": 6.47,
+    "manifest_mass_g": 5.55,
+    "print_mass_g": 5.55,
     "fits": true,
     "solid_ok": true,
     "stored_solid_ok": null,
-    "print_time_min_E": 31.0,
-    "overhang_45_mm2": 458.3
+    "print_time_min_E": 27.2,
+    "overhang_45_mm2": 383.1
    },
    {
     "part": "node T2",
     "name": "node T2",
-    "sha": "00bf5f033e5ff0ec",
+    "sha": "c01737bf4598df13",
     "mirrored": false,
     "material": "pctg",
     "density": 1.23,
-    "manifest_mass_g": 6.7,
-    "print_mass_g": 6.7,
+    "manifest_mass_g": 5.77,
+    "print_mass_g": 5.77,
     "fits": true,
     "solid_ok": true,
     "stored_solid_ok": null,
-    "print_time_min_E": 31.8,
-    "overhang_45_mm2": 460.1
+    "print_time_min_E": 28.1,
+    "overhang_45_mm2": 384.9
    },
    {
     "part": "node T3",
     "name": "node T3",
-    "sha": "01778cac4e385326",
+    "sha": "ca39deb51e28d9c2",
     "mirrored": false,
     "material": "pctg",
     "density": 1.23,
-    "manifest_mass_g": 5.61,
-    "print_mass_g": 5.61,
+    "manifest_mass_g": 4.84,
+    "print_mass_g": 4.84,
     "fits": true,
     "solid_ok": true,
     "stored_solid_ok": null,
-    "print_time_min_E": 27.9,
-    "overhang_45_mm2": 443.2
+    "print_time_min_E": 24.7,
+    "overhang_45_mm2": 368.0
    },
    {
     "part": "node T4",
     "name": "node T4",
-    "sha": "01778cac4e385326",
+    "sha": "ca39deb51e28d9c2",
     "mirrored": true,
     "material": "pctg",
     "density": 1.23,
-    "manifest_mass_g": 5.61,
-    "print_mass_g": 5.61,
+    "manifest_mass_g": 4.84,
+    "print_mass_g": 4.84,
     "fits": true,
     "solid_ok": true,
     "stored_solid_ok": null,
-    "print_time_min_E": 27.9,
-    "overhang_45_mm2": 443.2
+    "print_time_min_E": 24.7,
+    "overhang_45_mm2": 368.0
    },
    {
     "part": "node T5",
     "name": "node T5",
-    "sha": "00bf5f033e5ff0ec",
+    "sha": "c01737bf4598df13",
     "mirrored": true,
     "material": "pctg",
     "density": 1.23,
-    "manifest_mass_g": 6.7,
-    "print_mass_g": 6.7,
+    "manifest_mass_g": 5.77,
+    "print_mass_g": 5.77,
     "fits": true,
     "solid_ok": true,
     "stored_solid_ok": null,
-    "print_time_min_E": 31.8,
-    "overhang_45_mm2": 460.1
+    "print_time_min_E": 28.1,
+    "overhang_45_mm2": 384.9
    },
    {
     "part": "node T6",
     "name": "node T6",
-    "sha": "04cc95b211e8fba6",
+    "sha": "7887a866c6261d7f",
     "mirrored": true,
     "material": "pctg",
     "density": 1.23,
-    "manifest_mass_g": 6.47,
-    "print_mass_g": 6.47,
+    "manifest_mass_g": 5.55,
+    "print_mass_g": 5.55,
     "fits": true,
     "solid_ok": true,
     "stored_solid_ok": null,
-    "print_time_min_E": 31.0,
-    "overhang_45_mm2": 458.3
+    "print_time_min_E": 27.2,
+    "overhang_45_mm2": 383.1
    },
    {
     "part": "node T7",
     "name": "node T7",
-    "sha": "e17b538072cb4205",
+    "sha": "4810f279a5a79be4",
     "mirrored": true,
     "material": "pctg",
     "density": 1.23,
-    "manifest_mass_g": 5.63,
-    "print_mass_g": 5.63,
+    "manifest_mass_g": 4.86,
+    "print_mass_g": 4.86,
     "fits": true,
     "solid_ok": true,
     "stored_solid_ok": null,
-    "print_time_min_E": 27.8,
-    "overhang_45_mm2": 420.2
+    "print_time_min_E": 24.7,
+    "overhang_45_mm2": 352.5
    },
    {
     "part": "node B0",
     "name": "node B0",
-    "sha": "c20bf73f017ad360",
+    "sha": "b1fcb3503099e296",
     "mirrored": false,
     "material": "pctg",
     "density": 1.23,
-    "manifest_mass_g": 5.39,
-    "print_mass_g": 5.39,
+    "manifest_mass_g": 4.62,
+    "print_mass_g": 4.62,
     "fits": true,
     "solid_ok": true,
     "stored_solid_ok": null,
-    "print_time_min_E": 27.3,
-    "overhang_45_mm2": 536.2
+    "print_time_min_E": 23.9,
+    "overhang_45_mm2": 441.1
    },
    {
     "part": "node B1",
     "name": "node B1",
-    "sha": "4227ff4a957ff128",
+    "sha": "cad03bbe2c413680",
     "mirrored": false,
     "material": "pctg",
     "density": 1.23,
-    "manifest_mass_g": 8.17,
-    "print_mass_g": 8.17,
+    "manifest_mass_g": 6.94,
+    "print_mass_g": 6.94,
     "fits": true,
     "solid_ok": true,
     "stored_solid_ok": null,
-    "print_time_min_E": 39.9,
-    "overhang_45_mm2": 949.4
+    "print_time_min_E": 34.3,
+    "overhang_45_mm2": 772.6
    },
    {
     "part": "node B2",
     "name": "node B2",
-    "sha": "71f7c9946b824cd6",
+    "sha": "47d2479f90cdae33",
     "mirrored": false,
     "material": "pctg",
     "density": 1.23,
-    "manifest_mass_g": 5.45,
-    "print_mass_g": 5.45,
+    "manifest_mass_g": 4.68,
+    "print_mass_g": 4.68,
     "fits": true,
     "solid_ok": true,
     "stored_solid_ok": null,
-    "print_time_min_E": 27.4,
-    "overhang_45_mm2": 568.7
+    "print_time_min_E": 24.1,
+    "overhang_45_mm2": 467.6
    },
    {
     "part": "node B3",
     "name": "node B3",
-    "sha": "6325cda5b897b1b3",
+    "sha": "87de0bfa97e7f5ac",
     "mirrored": false,
     "material": "pctg",
     "density": 1.23,
-    "manifest_mass_g": 7.39,
-    "print_mass_g": 7.39,
+    "manifest_mass_g": 6.31,
+    "print_mass_g": 6.31,
     "fits": true,
     "solid_ok": true,
     "stored_solid_ok": null,
-    "print_time_min_E": 36.7,
-    "overhang_45_mm2": 890.0
+    "print_time_min_E": 31.8,
+    "overhang_45_mm2": 724.2
    },
    {
     "part": "node B4",
     "name": "node B4",
-    "sha": "71f7c9946b824cd6",
+    "sha": "47d2479f90cdae33",
     "mirrored": true,
     "material": "pctg",
     "density": 1.23,
-    "manifest_mass_g": 5.45,
-    "print_mass_g": 5.45,
+    "manifest_mass_g": 4.68,
+    "print_mass_g": 4.68,
     "fits": true,
     "solid_ok": true,
     "stored_solid_ok": null,
-    "print_time_min_E": 27.4,
-    "overhang_45_mm2": 568.7
+    "print_time_min_E": 24.1,
+    "overhang_45_mm2": 467.6
    },
    {
     "part": "node B5",
     "name": "node B5",
-    "sha": "4227ff4a957ff128",
+    "sha": "cad03bbe2c413680",
     "mirrored": true,
     "material": "pctg",
     "density": 1.23,
-    "manifest_mass_g": 8.17,
-    "print_mass_g": 8.17,
+    "manifest_mass_g": 6.94,
+    "print_mass_g": 6.94,
     "fits": true,
     "solid_ok": true,
     "stored_solid_ok": null,
-    "print_time_min_E": 39.9,
-    "overhang_45_mm2": 949.4
+    "print_time_min_E": 34.3,
+    "overhang_45_mm2": 772.6
    },
    {
     "part": "node B6",
     "name": "node B6",
-    "sha": "c20bf73f017ad360",
+    "sha": "b1fcb3503099e296",
     "mirrored": true,
     "material": "pctg",
     "density": 1.23,
-    "manifest_mass_g": 5.39,
-    "print_mass_g": 5.39,
+    "manifest_mass_g": 4.62,
+    "print_mass_g": 4.62,
     "fits": true,
     "solid_ok": true,
     "stored_solid_ok": null,
-    "print_time_min_E": 27.3,
-    "overhang_45_mm2": 536.2
+    "print_time_min_E": 23.9,
+    "overhang_45_mm2": 441.1
    },
    {
     "part": "node B7",
     "name": "node B7",
-    "sha": "a8ede13de2f6a25d",
+    "sha": "47ef234a7668b07c",
     "mirrored": false,
     "material": "pctg",
     "density": 1.23,
-    "manifest_mass_g": 8.71,
-    "print_mass_g": 8.71,
+    "manifest_mass_g": 7.47,
+    "print_mass_g": 7.47,
     "fits": true,
     "solid_ok": true,
     "stored_solid_ok": null,
-    "print_time_min_E": 43.4,
-    "overhang_45_mm2": 864.9
+    "print_time_min_E": 37.3,
+    "overhang_45_mm2": 729.4
    },
    {
     "part": "node R2",
     "name": "node R2",
-    "sha": "ffeb33b8a0305e93",
+    "sha": "621f4bb137b52a7e",
     "mirrored": false,
     "material": "pctg",
     "density": 1.23,
-    "manifest_mass_g": 8.26,
-    "print_mass_g": 8.26,
+    "manifest_mass_g": 6.92,
+    "print_mass_g": 6.92,
     "fits": true,
     "solid_ok": true,
     "stored_solid_ok": null,
-    "print_time_min_E": 37.2,
-    "overhang_45_mm2": 406.2
+    "print_time_min_E": 35.1,
+    "overhang_45_mm2": 517.7
    },
    {
     "part": "node M1",
     "name": "node M1",
-    "sha": "cd14f2da289bb4be",
+    "sha": "7c8acb3af5b0c08c",
     "mirrored": false,
     "material": "pctg",
     "density": 1.23,
-    "manifest_mass_g": 3.07,
-    "print_mass_g": 3.07,
+    "manifest_mass_g": 2.45,
+    "print_mass_g": 2.45,
     "fits": true,
     "solid_ok": true,
     "stored_solid_ok": null,
-    "print_time_min_E": 18.7,
-    "overhang_45_mm2": 294.1
+    "print_time_min_E": 15.7,
+    "overhang_45_mm2": 224.2
    },
    {
     "part": "node M3",
     "name": "node M3",
-    "sha": "570847edc49a5563",
+    "sha": "3459a53c699eed54",
     "mirrored": false,
     "material": "pctg",
     "density": 1.23,
-    "manifest_mass_g": 3.07,
-    "print_mass_g": 3.07,
+    "manifest_mass_g": 2.45,
+    "print_mass_g": 2.45,
     "fits": true,
     "solid_ok": true,
     "stored_solid_ok": null,
-    "print_time_min_E": 18.7,
-    "overhang_45_mm2": 290.3
+    "print_time_min_E": 15.7,
+    "overhang_45_mm2": 221.7
    },
    {
     "part": "node M5",
     "name": "node M5",
-    "sha": "cd14f2da289bb4be",
+    "sha": "7c8acb3af5b0c08c",
     "mirrored": true,
     "material": "pctg",
     "density": 1.23,
-    "manifest_mass_g": 3.07,
-    "print_mass_g": 3.07,
+    "manifest_mass_g": 2.45,
+    "print_mass_g": 2.45,
     "fits": true,
     "solid_ok": true,
     "stored_solid_ok": null,
-    "print_time_min_E": 18.7,
-    "overhang_45_mm2": 294.1
+    "print_time_min_E": 15.7,
+    "overhang_45_mm2": 224.2
    },
    {
     "part": "node K0",
     "name": "node K0",
-    "sha": "102068d2fa942f63",
+    "sha": "9934f54b1b48a0e3",
     "mirrored": false,
     "material": "pctg",
     "density": 1.23,
-    "manifest_mass_g": 8.74,
-    "print_mass_g": 8.74,
+    "manifest_mass_g": 7.35,
+    "print_mass_g": 7.35,
     "fits": true,
     "solid_ok": true,
     "stored_solid_ok": null,
-    "print_time_min_E": 40.3,
-    "overhang_45_mm2": 763.2
+    "print_time_min_E": 34.5,
+    "overhang_45_mm2": 601.8
    },
    {
     "part": "node K1",
     "name": "node K1",
-    "sha": "f028b2ae62e1de6a",
+    "sha": "42f6cad330d96ad6",
     "mirrored": false,
     "material": "pctg",
     "density": 1.23,
-    "manifest_mass_g": 9.57,
-    "print_mass_g": 9.57,
+    "manifest_mass_g": 7.88,
+    "print_mass_g": 7.88,
     "fits": true,
     "solid_ok": true,
     "stored_solid_ok": null,
-    "print_time_min_E": 49.1,
-    "overhang_45_mm2": 685.4
+    "print_time_min_E": 39.8,
+    "overhang_45_mm2": 565.3
    },
    {
     "part": "node K2",
     "name": "node K2",
-    "sha": "f028b2ae62e1de6a",
+    "sha": "42f6cad330d96ad6",
     "mirrored": true,
     "material": "pctg",
     "density": 1.23,
-    "manifest_mass_g": 9.57,
-    "print_mass_g": 9.57,
+    "manifest_mass_g": 7.88,
+    "print_mass_g": 7.88,
     "fits": true,
     "solid_ok": true,
     "stored_solid_ok": null,
-    "print_time_min_E": 49.1,
-    "overhang_45_mm2": 685.4
+    "print_time_min_E": 39.8,
+    "overhang_45_mm2": 565.3
    },
    {
     "part": "node K3",
     "name": "node K3",
-    "sha": "102068d2fa942f63",
+    "sha": "9934f54b1b48a0e3",
     "mirrored": true,
     "material": "pctg",
     "density": 1.23,
-    "manifest_mass_g": 8.74,
-    "print_mass_g": 8.74,
+    "manifest_mass_g": 7.35,
+    "print_mass_g": 7.35,
     "fits": true,
     "solid_ok": true,
     "stored_solid_ok": null,
-    "print_time_min_E": 40.3,
-    "overhang_45_mm2": 763.2
+    "print_time_min_E": 34.5,
+    "overhang_45_mm2": 601.8
    },
    {
     "part": "node F0",
     "name": "node F0",
-    "sha": "eedd09bdaddd69d4",
+    "sha": "cddf2ccbf0a5afe7",
     "mirrored": false,
     "material": "pctg",
     "density": 1.23,
-    "manifest_mass_g": 3.43,
-    "print_mass_g": 3.43,
+    "manifest_mass_g": 2.81,
+    "print_mass_g": 2.81,
     "fits": true,
     "solid_ok": true,
     "stored_solid_ok": null,
-    "print_time_min_E": 20.0,
-    "overhang_45_mm2": 264.3
+    "print_time_min_E": 17.0,
+    "overhang_45_mm2": 199.5
    },
    {
     "part": "node F1",
     "name": "node F1",
-    "sha": "eedd09bdaddd69d4",
+    "sha": "cddf2ccbf0a5afe7",
     "mirrored": true,
     "material": "pctg",
     "density": 1.23,
-    "manifest_mass_g": 3.43,
-    "print_mass_g": 3.43,
+    "manifest_mass_g": 2.81,
+    "print_mass_g": 2.81,
     "fits": true,
     "solid_ok": true,
     "stored_solid_ok": null,
-    "print_time_min_E": 20.0,
-    "overhang_45_mm2": 264.3
+    "print_time_min_E": 17.0,
+    "overhang_45_mm2": 199.5
    },
    {
     "part": "roof hub",
     "name": "roof hub",
-    "sha": "ed63ae6f27a817fc",
+    "sha": "35a558a9f00df87f",
     "mirrored": false,
     "material": "pctg",
     "density": 1.23,
-    "manifest_mass_g": 23.3,
-    "print_mass_g": 23.3,
+    "manifest_mass_g": 20.39,
+    "print_mass_g": 20.39,
     "fits": true,
     "solid_ok": true,
     "stored_solid_ok": null,
-    "print_time_min_E": 145.7,
-    "overhang_45_mm2": 1645.5
+    "print_time_min_E": 119.2,
+    "overhang_45_mm2": 1203.8
    },
    {
     "part": "dome T0",
@@ -3041,82 +3005,82 @@
    {
     "part": "motor pod 1",
     "name": "motor pod 1",
-    "sha": "38ee9bd8ef16f608",
+    "sha": "69f08a401607c903",
     "mirrored": false,
     "material": "pctg",
     "density": 1.23,
-    "manifest_mass_g": 8.97,
-    "print_mass_g": 8.97,
+    "manifest_mass_g": 8.2,
+    "print_mass_g": 8.2,
     "fits": true,
     "solid_ok": true,
     "stored_solid_ok": null,
-    "print_time_min_E": 39.2,
-    "overhang_45_mm2": 566.0
+    "print_time_min_E": 35.8,
+    "overhang_45_mm2": 447.0
    },
    {
     "part": "motor pod 2",
     "name": "motor pod 2",
-    "sha": "d8e6fc36c59a18a6",
+    "sha": "d133379e6dfc0a00",
     "mirrored": false,
     "material": "pctg",
     "density": 1.23,
-    "manifest_mass_g": 8.57,
-    "print_mass_g": 8.57,
+    "manifest_mass_g": 7.79,
+    "print_mass_g": 7.79,
     "fits": true,
     "solid_ok": true,
     "stored_solid_ok": null,
-    "print_time_min_E": 36.9,
-    "overhang_45_mm2": 444.0
+    "print_time_min_E": 33.8,
+    "overhang_45_mm2": 355.8
    },
    {
     "part": "motor pod 3",
     "name": "motor pod 3",
-    "sha": "d8e6fc36c59a18a6",
+    "sha": "d133379e6dfc0a00",
     "mirrored": true,
     "material": "pctg",
     "density": 1.23,
-    "manifest_mass_g": 8.57,
-    "print_mass_g": 8.57,
+    "manifest_mass_g": 7.79,
+    "print_mass_g": 7.79,
     "fits": true,
     "solid_ok": true,
     "stored_solid_ok": null,
-    "print_time_min_E": 36.9,
-    "overhang_45_mm2": 444.0
+    "print_time_min_E": 33.8,
+    "overhang_45_mm2": 355.8
    },
    {
     "part": "motor pod 4",
     "name": "motor pod 4",
-    "sha": "38ee9bd8ef16f608",
+    "sha": "69f08a401607c903",
     "mirrored": true,
     "material": "pctg",
     "density": 1.23,
-    "manifest_mass_g": 8.97,
-    "print_mass_g": 8.97,
+    "manifest_mass_g": 8.2,
+    "print_mass_g": 8.2,
     "fits": true,
     "solid_ok": true,
     "stored_solid_ok": null,
-    "print_time_min_E": 39.2,
-    "overhang_45_mm2": 566.0
+    "print_time_min_E": 35.8,
+    "overhang_45_mm2": 447.0
    },
    {
     "part": "core",
     "name": "core",
-    "sha": "34bc65ff083931b1",
+    "sha": "42ada082f28eaca7",
     "mirrored": false,
     "material": "pctg",
     "density": 1.23,
-    "manifest_mass_g": 52.46,
-    "print_mass_g": 52.46,
+    "manifest_mass_g": 47.06,
+    "print_mass_g": 47.06,
     "fits": true,
     "solid_ok": true,
     "stored_solid_ok": null,
-    "print_time_min_E": 290.7,
-    "overhang_45_mm2": 6461.0
+    "print_time_min_E": 252.7,
+    "overhang_45_mm2": 6011.8
    },
    {
     "part": "pack cartridge",
     "name": "pack cartridge",
-    "sha": "b20fac478340eaed",
+    "sha": "ed936a74254db230",
     "mirrored": false,
     "material": "pctg",
     "density": 1.23,
@@ -3131,7 +3095,7 @@
    {
     "part": "TPU sling front (floating seat)",
     "name": "TPU sling front (floating seat)",
-    "sha": "ddde603940937dd1",
+    "sha": "fe41f527b900ddb5",
     "mirrored": false,
     "material": "tpu",
     "density": 1.21,
@@ -3146,7 +3110,7 @@
    {
     "part": "TPU sling rear (floating seat)",
     "name": "TPU sling rear (floating seat)",
-    "sha": "8c174afdbbe101b0",
+    "sha": "d60b8c2d7d7a0a25",
     "mirrored": false,
     "material": "tpu",
     "density": 1.21,
@@ -3161,17 +3125,17 @@
    {
     "part": "head frame",
     "name": "head frame",
-    "sha": "4b31c0b674948db8",
+    "sha": "4fb6c9b0bacb7fa4",
     "mirrored": false,
     "material": "pctg",
     "density": 1.23,
-    "manifest_mass_g": 9.8,
-    "print_mass_g": 9.8,
+    "manifest_mass_g": 8.62,
+    "print_mass_g": 8.62,
     "fits": true,
     "solid_ok": true,
     "stored_solid_ok": null,
-    "print_time_min_E": 43.0,
-    "overhang_45_mm2": 689.3
+    "print_time_min_E": 37.9,
+    "overhang_45_mm2": 513.9
    },
    {
     "part": "camera cradle",
@@ -3190,12 +3154,12 @@
    }
   ],
   "files": {
-   "e17b538072cb4205": {
+   "4810f279a5a79be4": {
     "mesh": "/home/user/nox/duet/scout/meshes/node_t0.stl",
-    "sha256": "e17b538072cb42051541aee1ee04efd7d3e20fe7dbeec7761e3042081ad79787",
+    "sha256": "4810f279a5a79be4e4b795e5f640c80ad5e59329e2fca61044c91d23d24ce47d",
     "faces": 2442,
     "watertight": true,
-    "volume_mm3": 4581.1,
+    "volume_mm3": 3953.1,
     "largest_face_mm2": 96.2,
     "largest_face_fits": true,
     "fits": true,
@@ -3207,18 +3171,258 @@
      0.5735
     ],
     "print_extents_mm": [
-     40.7,
-     24.7,
-     30.5
+     35.4,
+     22.4,
+     28.3
     ],
-    "bed_margin_mm": 139.3,
+    "bed_margin_mm": 144.6,
     "bed_contact_mm2": 0.0,
-    "overhang_45_mm2": 420.2,
-    "overhang_40_mm2": 303.3,
-    "support_volume_mm3_E": 654.6,
-    "print_time_min_E": 27.8,
-    "cells_raw": 1908816.0,
-    "cells_oriented": 2184527.0,
+    "overhang_45_mm2": 352.5,
+    "overhang_40_mm2": 254.4,
+    "support_volume_mm3_E": 524.0,
+    "print_time_min_E": 24.7,
+    "cells_raw": 1407744.0,
+    "cells_oriented": 1619432.0,
+    "stored": null,
+    "solid_check": {
+     "ok": true,
+     "info": {
+      "bodies_plain": 1,
+      "specks_plain": 0,
+      "bodies_eroded": 1,
+      "sealed_voids": [],
+      "inner_shells": [],
+      "necks": [],
+      "drawn_not_in_main": [],
+      "thin_walls": [],
+      "acute_edges": 0
+     },
+     "seconds": 1.9,
+     "frame": "file",
+     "est_gb": 0.06
+    }
+   },
+   "7887a866c6261d7f": {
+    "mesh": "/home/user/nox/duet/scout/meshes/node_t1.stl",
+    "sha256": "7887a866c6261d7fa5b3844f2e17a765f26adc921fd3745b7f3a447282327704",
+    "faces": 2780,
+    "watertight": true,
+    "volume_mm3": 4510.5,
+    "largest_face_mm2": 96.2,
+    "largest_face_fits": true,
+    "fits": true,
+    "fits_repo_margin": true,
+    "orientation_face_mm2": 96.2,
+    "down_normal": [
+     0.4659,
+     0.6739,
+     0.5735
+    ],
+    "print_extents_mm": [
+     36.3,
+     25.5,
+     27.6
+    ],
+    "bed_margin_mm": 143.7,
+    "bed_contact_mm2": 0.0,
+    "overhang_45_mm2": 383.1,
+    "overhang_40_mm2": 272.6,
+    "support_volume_mm3_E": 579.5,
+    "print_time_min_E": 27.2,
+    "cells_raw": 1695408.0,
+    "cells_oriented": 1845750.0,
+    "stored": null,
+    "solid_check": {
+     "ok": true,
+     "info": {
+      "bodies_plain": 1,
+      "specks_plain": 0,
+      "bodies_eroded": 1,
+      "sealed_voids": [],
+      "inner_shells": [],
+      "necks": [],
+      "drawn_not_in_main": [],
+      "thin_walls": [],
+      "acute_edges": 0
+     },
+     "seconds": 2.1,
+     "frame": "file",
+     "est_gb": 0.07
+    }
+   },
+   "c01737bf4598df13": {
+    "mesh": "/home/user/nox/duet/scout/meshes/node_t2.stl",
+    "sha256": "c01737bf4598df13c11141fad3e6c01c016dd6c0c55a94937120e0d685b49e52",
+    "faces": 2738,
+    "watertight": true,
+    "volume_mm3": 4692.1,
+    "largest_face_mm2": 96.2,
+    "largest_face_fits": true,
+    "fits": true,
+    "fits_repo_margin": true,
+    "orientation_face_mm2": 96.2,
+    "down_normal": [
+     -0.4659,
+     0.6738,
+     0.5735
+    ],
+    "print_extents_mm": [
+     35.4,
+     28.6,
+     31.4
+    ],
+    "bed_margin_mm": 144.6,
+    "bed_contact_mm2": 0.0,
+    "overhang_45_mm2": 384.9,
+    "overhang_40_mm2": 287.0,
+    "support_volume_mm3_E": 602.4,
+    "print_time_min_E": 28.1,
+    "cells_raw": 1935648.0,
+    "cells_oriented": 2258620.0,
+    "stored": null,
+    "solid_check": {
+     "ok": true,
+     "info": {
+      "bodies_plain": 1,
+      "specks_plain": 0,
+      "bodies_eroded": 1,
+      "sealed_voids": [],
+      "inner_shells": [],
+      "necks": [],
+      "drawn_not_in_main": [],
+      "thin_walls": [],
+      "acute_edges": 0
+     },
+     "seconds": 2.3,
+     "frame": "file",
+     "est_gb": 0.08
+    }
+   },
+   "ca39deb51e28d9c2": {
+    "mesh": "/home/user/nox/duet/scout/meshes/node_t3.stl",
+    "sha256": "ca39deb51e28d9c29043dce4ef32278a5909c3c90ea979b32f73e4fbc1d018c8",
+    "faces": 2440,
+    "watertight": true,
+    "volume_mm3": 3933.2,
+    "largest_face_mm2": 96.2,
+    "largest_face_fits": true,
+    "fits": true,
+    "fits_repo_margin": true,
+    "orientation_face_mm2": 96.2,
+    "down_normal": [
+     -0.6738,
+     0.4659,
+     0.5735
+    ],
+    "print_extents_mm": [
+     35.4,
+     23.0,
+     27.4
+    ],
+    "bed_margin_mm": 144.6,
+    "bed_contact_mm2": 0.0,
+    "overhang_45_mm2": 368.0,
+    "overhang_40_mm2": 270.1,
+    "support_volume_mm3_E": 554.8,
+    "print_time_min_E": 24.7,
+    "cells_raw": 1466400.0,
+    "cells_oriented": 1614468.0,
+    "stored": null,
+    "solid_check": {
+     "ok": true,
+     "info": {
+      "bodies_plain": 1,
+      "specks_plain": 0,
+      "bodies_eroded": 1,
+      "sealed_voids": [],
+      "inner_shells": [],
+      "necks": [],
+      "drawn_not_in_main": [],
+      "thin_walls": [],
+      "acute_edges": 0
+     },
+     "seconds": 1.9,
+     "frame": "file",
+     "est_gb": 0.06
+    }
+   },
+   "b1fcb3503099e296": {
+    "mesh": "/home/user/nox/duet/scout/meshes/node_b0.stl",
+    "sha256": "b1fcb3503099e2960e92e8f84f30a037b1e23509399bc73ae69413234021c0bf",
+    "faces": 2608,
+    "watertight": true,
+    "volume_mm3": 3754.4,
+    "largest_face_mm2": 96.2,
+    "largest_face_fits": true,
+    "fits": true,
+    "fits_repo_margin": true,
+    "orientation_face_mm2": 96.2,
+    "down_normal": [
+     -0.6325,
+     -0.6325,
+     0.4472
+    ],
+    "print_extents_mm": [
+     29.7,
+     29.3,
+     24.5
+    ],
+    "bed_margin_mm": 150.3,
+    "bed_contact_mm2": 0.0,
+    "overhang_45_mm2": 441.1,
+    "overhang_40_mm2": 363.1,
+    "support_volume_mm3_E": 540.5,
+    "print_time_min_E": 23.9,
+    "cells_raw": 1202252.0,
+    "cells_oriented": 1545618.0,
+    "stored": null,
+    "solid_check": {
+     "ok": true,
+     "info": {
+      "bodies_plain": 1,
+      "specks_plain": 0,
+      "bodies_eroded": 1,
+      "sealed_voids": [],
+      "inner_shells": [],
+      "necks": [],
+      "drawn_not_in_main": [],
+      "thin_walls": [],
+      "acute_edges": 0
+     },
+     "seconds": 1.7,
+     "frame": "file",
+     "est_gb": 0.05
+    }
+   },
+   "cad03bbe2c413680": {
+    "mesh": "/home/user/nox/duet/scout/meshes/node_b1.stl",
+    "sha256": "cad03bbe2c413680da21c6a69e0e08bda5f9dc73d06fd7ef828449571a76c65a",
+    "faces": 3450,
+    "watertight": true,
+    "volume_mm3": 5641.3,
+    "largest_face_mm2": 96.2,
+    "largest_face_fits": true,
+    "fits": true,
+    "fits_repo_margin": true,
+    "orientation_face_mm2": 96.2,
+    "down_normal": [
+     -0.0,
+     0.8944,
+     -0.4472
+    ],
+    "print_extents_mm": [
+     40.2,
+     32.0,
+     26.4
+    ],
+    "bed_margin_mm": 139.8,
+    "bed_contact_mm2": 0.0,
+    "overhang_45_mm2": 772.6,
+    "overhang_40_mm2": 597.3,
+    "support_volume_mm3_E": 1156.2,
+    "print_time_min_E": 34.3,
+    "cells_raw": 2153186.0,
+    "cells_oriented": 2395800.0,
     "stored": null,
     "solid_check": {
      "ok": true,
@@ -3235,38 +3439,38 @@
      },
      "seconds": 2.6,
      "frame": "file",
-     "est_gb": 0.08
+     "est_gb": 0.09
     }
    },
-   "04cc95b211e8fba6": {
-    "mesh": "/home/user/nox/duet/scout/meshes/node_t1.stl",
-    "sha256": "04cc95b211e8fba69c0e79513fdd9ac566b17e2482fa82d0fac6195f2302d6d5",
-    "faces": 2780,
+   "47d2479f90cdae33": {
+    "mesh": "/home/user/nox/duet/scout/meshes/node_b2.stl",
+    "sha256": "47d2479f90cdae3312e3ae3d6d640dbafa11c90dab20d29f637a9827db0071a2",
+    "faces": 2402,
     "watertight": true,
-    "volume_mm3": 5264.1,
+    "volume_mm3": 3803.9,
     "largest_face_mm2": 96.2,
     "largest_face_fits": true,
     "fits": true,
     "fits_repo_margin": true,
     "orientation_face_mm2": 96.2,
     "down_normal": [
-     0.4659,
-     0.6738,
-     0.5735
+     0.6325,
+     -0.6325,
+     0.4472
     ],
     "print_extents_mm": [
-     41.5,
-     28.8,
-     30.0
+     32.1,
+     28.4,
+     24.4
     ],
-    "bed_margin_mm": 138.5,
+    "bed_margin_mm": 147.9,
     "bed_contact_mm2": 0.0,
-    "overhang_45_mm2": 458.3,
-    "overhang_40_mm2": 321.5,
-    "support_volume_mm3_E": 729.8,
-    "print_time_min_E": 31.0,
-    "cells_raw": 2355696.0,
-    "cells_oriented": 2544480.0,
+    "overhang_45_mm2": 467.6,
+    "overhang_40_mm2": 361.3,
+    "support_volume_mm3_E": 533.1,
+    "print_time_min_E": 24.1,
+    "cells_raw": 1304160.0,
+    "cells_oriented": 1600788.0,
     "stored": null,
     "solid_check": {
      "ok": true,
@@ -3281,40 +3485,136 @@
       "thin_walls": [],
       "acute_edges": 0
      },
-     "seconds": 3.0,
+     "seconds": 1.8,
      "frame": "file",
-     "est_gb": 0.09
+     "est_gb": 0.05
     }
    },
-   "00bf5f033e5ff0ec": {
-    "mesh": "/home/user/nox/duet/scout/meshes/node_t2.stl",
-    "sha256": "00bf5f033e5ff0eccfe9fdad6f4df232b173f3c94498bd0927eacbbcdc7f4b8a",
-    "faces": 2738,
+   "87de0bfa97e7f5ac": {
+    "mesh": "/home/user/nox/duet/scout/meshes/node_b3.stl",
+    "sha256": "87de0bfa97e7f5ac9cfe04841f8795a4bf285215cadd287a098237a9251d3886",
+    "faces": 3088,
     "watertight": true,
-    "volume_mm3": 5445.8,
+    "volume_mm3": 5126.9,
     "largest_face_mm2": 96.2,
     "largest_face_fits": true,
     "fits": true,
     "fits_repo_margin": true,
     "orientation_face_mm2": 96.2,
     "down_normal": [
-     -0.4659,
-     0.6739,
-     0.5735
+     -0.8944,
+     0.0,
+     -0.4472
     ],
     "print_extents_mm": [
-     40.7,
-     31.9,
-     33.8
+     40.3,
+     33.4,
+     22.7
     ],
-    "bed_margin_mm": 139.3,
+    "bed_margin_mm": 139.7,
     "bed_contact_mm2": 0.0,
-    "overhang_45_mm2": 460.1,
-    "overhang_40_mm2": 335.9,
-    "support_volume_mm3_E": 752.3,
+    "overhang_45_mm2": 724.2,
+    "overhang_40_mm2": 639.6,
+    "support_volume_mm3_E": 1061.1,
     "print_time_min_E": 31.8,
-    "cells_raw": 2642976.0,
-    "cells_oriented": 3086160.0,
+    "cells_raw": 2191200.0,
+    "cells_oriented": 2176260.0,
+    "stored": null,
+    "solid_check": {
+     "ok": true,
+     "info": {
+      "bodies_plain": 1,
+      "specks_plain": 0,
+      "bodies_eroded": 1,
+      "sealed_voids": [],
+      "inner_shells": [],
+      "necks": [],
+      "drawn_not_in_main": [],
+      "thin_walls": [],
+      "acute_edges": 0
+     },
+     "seconds": 2.3,
+     "frame": "file",
+     "est_gb": 0.09
+    }
+   },
+   "47ef234a7668b07c": {
+    "mesh": "/home/user/nox/duet/scout/meshes/node_b7.stl",
+    "sha256": "47ef234a7668b07c1f6a6970af80bf44fc2fdfd04bd06fe95d39d4b272d8fa6b",
+    "faces": 3562,
+    "watertight": true,
+    "volume_mm3": 6076.4,
+    "largest_face_mm2": 96.2,
+    "largest_face_fits": true,
+    "fits": true,
+    "fits_repo_margin": true,
+    "orientation_face_mm2": 96.2,
+    "down_normal": [
+     -0.8944,
+     0.0,
+     0.4472
+    ],
+    "print_extents_mm": [
+     41.0,
+     32.5,
+     32.5
+    ],
+    "bed_margin_mm": 139.0,
+    "bed_contact_mm2": 0.0,
+    "overhang_45_mm2": 729.4,
+    "overhang_40_mm2": 620.0,
+    "support_volume_mm3_E": 1445.0,
+    "print_time_min_E": 37.3,
+    "cells_raw": 2474472.0,
+    "cells_oriented": 3061800.0,
+    "stored": null,
+    "solid_check": {
+     "ok": true,
+     "info": {
+      "bodies_plain": 1,
+      "specks_plain": 0,
+      "bodies_eroded": 1,
+      "sealed_voids": [],
+      "inner_shells": [],
+      "necks": [],
+      "drawn_not_in_main": [],
+      "thin_walls": [],
+      "acute_edges": 0
+     },
+     "seconds": 2.9,
+     "frame": "file",
+     "est_gb": 0.1
+    }
+   },
+   "621f4bb137b52a7e": {
+    "mesh": "/home/user/nox/duet/scout/meshes/node_r2.stl",
+    "sha256": "621f4bb137b52a7e67a06bd74c2aaca62cf43a9ed4e9240f03e3d23423789e31",
+    "faces": 3178,
+    "watertight": true,
+    "volume_mm3": 5629.0,
+    "largest_face_mm2": 41.9,
+    "largest_face_fits": true,
+    "fits": true,
+    "fits_repo_margin": true,
+    "orientation_face_mm2": 41.9,
+    "down_normal": [
+     -0.3378,
+     0.9405,
+     -0.0375
+    ],
+    "print_extents_mm": [
+     40.3,
+     20.4,
+     43.0
+    ],
+    "bed_margin_mm": 137.0,
+    "bed_contact_mm2": 41.9,
+    "overhang_45_mm2": 517.7,
+    "overhang_40_mm2": 472.6,
+    "support_volume_mm3_E": 1359.1,
+    "print_time_min_E": 35.1,
+    "cells_raw": 2543264.0,
+    "cells_oriented": 2526852.0,
     "stored": null,
     "solid_check": {
      "ok": true,
@@ -3331,134 +3631,38 @@
      },
      "seconds": 3.3,
      "frame": "file",
-     "est_gb": 0.11
+     "est_gb": 0.1
     }
    },
-   "01778cac4e385326": {
-    "mesh": "/home/user/nox/duet/scout/meshes/node_t3.stl",
-    "sha256": "01778cac4e385326a3469853e7df0e2ee96f498565099ea822e5cbdea31a0831",
-    "faces": 2440,
+   "7c8acb3af5b0c08c": {
+    "mesh": "/home/user/nox/duet/scout/meshes/node_m1.stl",
+    "sha256": "7c8acb3af5b0c08c0c4a790c7cca450f9eeb019debcb2864a856dd2de1516d22",
+    "faces": 982,
     "watertight": true,
-    "volume_mm3": 4561.3,
-    "largest_face_mm2": 96.2,
+    "volume_mm3": 1989.8,
+    "largest_face_mm2": 41.9,
     "largest_face_fits": true,
     "fits": true,
     "fits_repo_margin": true,
-    "orientation_face_mm2": 96.2,
-    "down_normal": [
-     -0.6738,
-     0.4659,
-     0.5735
-    ],
-    "print_extents_mm": [
-     40.7,
-     25.7,
-     29.5
-    ],
-    "bed_margin_mm": 139.3,
-    "bed_contact_mm2": 0.0,
-    "overhang_45_mm2": 443.2,
-    "overhang_40_mm2": 319.0,
-    "support_volume_mm3_E": 704.7,
-    "print_time_min_E": 27.9,
-    "cells_raw": 1982232.0,
-    "cells_oriented": 2180018.0,
-    "stored": null,
-    "solid_check": {
-     "ok": true,
-     "info": {
-      "bodies_plain": 1,
-      "specks_plain": 0,
-      "bodies_eroded": 1,
-      "sealed_voids": [],
-      "inner_shells": [],
-      "necks": [],
-      "drawn_not_in_main": [],
-      "thin_walls": [],
-      "acute_edges": 0
-     },
-     "seconds": 2.7,
-     "frame": "file",
-     "est_gb": 0.08
-    }
-   },
-   "c20bf73f017ad360": {
-    "mesh": "/home/user/nox/duet/scout/meshes/node_b0.stl",
-    "sha256": "c20bf73f017ad360506bd020095450ab214384477fb37950e3af9b95ca62190a",
-    "faces": 2608,
-    "watertight": true,
-    "volume_mm3": 4382.4,
-    "largest_face_mm2": 96.2,
-    "largest_face_fits": true,
-    "fits": true,
-    "fits_repo_margin": true,
-    "orientation_face_mm2": 96.2,
-    "down_normal": [
-     -0.6325,
-     -0.6325,
-     0.4472
-    ],
-    "print_extents_mm": [
-     34.5,
-     33.9,
-     26.6
-    ],
-    "bed_margin_mm": 145.5,
-    "bed_contact_mm2": 0.0,
-    "overhang_45_mm2": 536.2,
-    "overhang_40_mm2": 434.5,
-    "support_volume_mm3_E": 739.6,
-    "print_time_min_E": 27.3,
-    "cells_raw": 1741916.0,
-    "cells_oriented": 2206680.0,
-    "stored": null,
-    "solid_check": {
-     "ok": true,
-     "info": {
-      "bodies_plain": 1,
-      "specks_plain": 0,
-      "bodies_eroded": 1,
-      "sealed_voids": [],
-      "inner_shells": [],
-      "necks": [],
-      "drawn_not_in_main": [],
-      "thin_walls": [],
-      "acute_edges": 0
-     },
-     "seconds": 2.5,
-     "frame": "file",
-     "est_gb": 0.07
-    }
-   },
-   "4227ff4a957ff128": {
-    "mesh": "/home/user/nox/duet/scout/meshes/node_b1.stl",
-    "sha256": "4227ff4a957ff128f51eb2a6f7306ad1173e6db71bd652989d003a6fb9d1e33e",
-    "faces": 3450,
-    "watertight": true,
-    "volume_mm3": 6646.2,
-    "largest_face_mm2": 96.2,
-    "largest_face_fits": true,
-    "fits": true,
-    "fits_repo_margin": true,
-    "orientation_face_mm2": 96.2,
+    "orientation_face_mm2": 41.9,
     "down_normal": [
      0.0,
-     0.8944,
-     -0.4472
+     0.0,
+     -1.0
     ],
     "print_extents_mm": [
-     46.0,
-     36.7,
-     28.5
+     26.2,
+     17.6,
+     17.6
     ],
-    "bed_margin_mm": 134.0,
-    "bed_contact_mm2": 0.0,
-    "overhang_45_mm2": 949.4,
-    "overhang_40_mm2": 729.0,
-    "support_volume_mm3_E": 1492.0,
-    "print_time_min_E": 39.9,
-    "cells_raw": 3071250.0,
-    "cells_oriented": 3349784.0,
+    "bed_margin_mm": 153.8,
+    "bed_contact_mm2": 41.9,
+    "overhang_45_mm2": 224.2,
+    "overhang_40_mm2": 217.7,
+    "support_volume_mm3_E": 336.6,
+    "print_time_min_E": 15.7,
+    "cells_raw": 613125.0,
+    "cells_oriented": 613125.0,
     "stored": null,
     "solid_check": {
      "ok": true,
@@ -3473,40 +3677,40 @@
       "thin_walls": [],
       "acute_edges": 0
      },
-     "seconds": 3.5,
+     "seconds": 1.1,
      "frame": "file",
-     "est_gb": 0.12
+     "est_gb": 0.02
     }
    },
-   "71f7c9946b824cd6": {
-    "mesh": "/home/user/nox/duet/scout/meshes/node_b2.stl",
-    "sha256": "71f7c9946b824cd613533d57fe1a516b31e7cfa8476752de773d5bec06e6b0ed",
-    "faces": 2402,
+   "3459a53c699eed54": {
+    "mesh": "/home/user/nox/duet/scout/meshes/node_m3.stl",
+    "sha256": "3459a53c699eed543001fd24dcd6560b08262f3ba2fa4e02ef1892fbede2dc4e",
+    "faces": 1012,
     "watertight": true,
-    "volume_mm3": 4430.8,
-    "largest_face_mm2": 96.2,
+    "volume_mm3": 1991.1,
+    "largest_face_mm2": 41.9,
     "largest_face_fits": true,
     "fits": true,
     "fits_repo_margin": true,
-    "orientation_face_mm2": 96.2,
+    "orientation_face_mm2": 41.9,
     "down_normal": [
-     0.6325,
-     -0.6325,
-     0.4472
+     0.0,
+     0.0,
+     -1.0
     ],
     "print_extents_mm": [
-     36.9,
-     32.9,
-     26.2
+     26.2,
+     17.8,
+     17.9
     ],
-    "bed_margin_mm": 143.1,
-    "bed_contact_mm2": 0.0,
-    "overhang_45_mm2": 568.7,
-    "overhang_40_mm2": 432.4,
-    "support_volume_mm3_E": 710.6,
-    "print_time_min_E": 27.4,
-    "cells_raw": 1918875.0,
-    "cells_oriented": 2253248.0,
+    "bed_margin_mm": 153.8,
+    "bed_contact_mm2": 41.9,
+    "overhang_45_mm2": 221.7,
+    "overhang_40_mm2": 218.9,
+    "support_volume_mm3_E": 336.2,
+    "print_time_min_E": 15.7,
+    "cells_raw": 629584.0,
+    "cells_oriented": 629584.0,
     "stored": null,
     "solid_check": {
      "ok": true,
@@ -3521,40 +3725,88 @@
       "thin_walls": [],
       "acute_edges": 0
      },
-     "seconds": 2.5,
+     "seconds": 1.0,
      "frame": "file",
-     "est_gb": 0.08
+     "est_gb": 0.03
     }
    },
-   "6325cda5b897b1b3": {
-    "mesh": "/home/user/nox/duet/scout/meshes/node_b3.stl",
-    "sha256": "6325cda5b897b1b349de47501ac85366cb4cb1017a4ae535a05cff14a89a8462",
-    "faces": 3088,
+   "9934f54b1b48a0e3": {
+    "mesh": "/home/user/nox/duet/scout/meshes/node_k0.stl",
+    "sha256": "9934f54b1b48a0e31e88487f715b827c32c0d06d1305029563e577db8932da64",
+    "faces": 3346,
     "watertight": true,
-    "volume_mm3": 6007.9,
-    "largest_face_mm2": 96.2,
+    "volume_mm3": 5975.2,
+    "largest_face_mm2": 88.7,
     "largest_face_fits": true,
     "fits": true,
     "fits_repo_margin": true,
-    "orientation_face_mm2": 96.2,
+    "orientation_face_mm2": 88.7,
     "down_normal": [
-     -0.8944,
-     -0.0,
-     -0.4472
+     0.0,
+     0.3746,
+     -0.9272
     ],
     "print_extents_mm": [
-     46.2,
-     38.6,
-     24.1
+     38.1,
+     30.1,
+     38.5
     ],
-    "bed_margin_mm": 133.8,
+    "bed_margin_mm": 141.5,
     "bed_contact_mm2": 0.0,
-    "overhang_45_mm2": 890.0,
-    "overhang_40_mm2": 782.9,
-    "support_volume_mm3_E": 1366.6,
-    "print_time_min_E": 36.7,
-    "cells_raw": 3129840.0,
-    "cells_oriented": 3035151.0,
+    "overhang_45_mm2": 601.8,
+    "overhang_40_mm2": 563.2,
+    "support_volume_mm3_E": 872.7,
+    "print_time_min_E": 34.5,
+    "cells_raw": 3188214.0,
+    "cells_oriented": 3120375.0,
+    "stored": null,
+    "solid_check": {
+     "ok": true,
+     "info": {
+      "bodies_plain": 1,
+      "specks_plain": 0,
+      "bodies_eroded": 1,
+      "sealed_voids": [],
+      "inner_shells": [],
+      "necks": [],
+      "drawn_not_in_main": [],
+      "thin_walls": [],
+      "acute_edges": 0
+     },
+     "seconds": 3.2,
+     "frame": "file",
+     "est_gb": 0.13
+    }
+   },
+   "42f6cad330d96ad6": {
+    "mesh": "/home/user/nox/duet/scout/meshes/node_k1.stl",
+    "sha256": "42f6cad330d96ad6c151f3cfe00e8c3e78c14e0f0e9b997cfa1e15e0ee1b1206",
+    "faces": 3030,
+    "watertight": true,
+    "volume_mm3": 6407.7,
+    "largest_face_mm2": 89.8,
+    "largest_face_fits": true,
+    "fits": true,
+    "fits_repo_margin": true,
+    "orientation_face_mm2": 89.8,
+    "down_normal": [
+     0.5057,
+     0.0149,
+     0.8626
+    ],
+    "print_extents_mm": [
+     33.0,
+     31.9,
+     37.6
+    ],
+    "bed_margin_mm": 142.4,
+    "bed_contact_mm2": 89.8,
+    "overhang_45_mm2": 565.3,
+    "overhang_40_mm2": 431.6,
+    "support_volume_mm3_E": 1700.9,
+    "print_time_min_E": 39.8,
+    "cells_raw": 3027745.0,
+    "cells_oriented": 2782560.0,
     "stored": null,
     "solid_check": {
      "ok": true,
@@ -3571,329 +3823,38 @@
      },
      "seconds": 3.1,
      "frame": "file",
-     "est_gb": 0.13
+     "est_gb": 0.12
     }
    },
-   "a8ede13de2f6a25d": {
-    "mesh": "/home/user/nox/duet/scout/meshes/node_b7.stl",
-    "sha256": "a8ede13de2f6a25d2b8266dcec1f489eab8441cb85c9fd916be77c3f36af157a",
-    "faces": 3562,
-    "watertight": true,
-    "volume_mm3": 7079.7,
-    "largest_face_mm2": 96.2,
-    "largest_face_fits": true,
-    "fits": true,
-    "fits_repo_margin": true,
-    "orientation_face_mm2": 96.2,
-    "down_normal": [
-     -0.8944,
-     -0.0,
-     0.4472
-    ],
-    "print_extents_mm": [
-     46.8,
-     36.0,
-     34.8
-    ],
-    "bed_margin_mm": 133.2,
-    "bed_contact_mm2": 0.0,
-    "overhang_45_mm2": 864.9,
-    "overhang_40_mm2": 725.4,
-    "support_volume_mm3_E": 1906.5,
-    "print_time_min_E": 43.4,
-    "cells_raw": 3273600.0,
-    "cells_oriented": 4091904.0,
-    "stored": null,
-    "solid_check": {
-     "ok": true,
-     "info": {
-      "bodies_plain": 1,
-      "specks_plain": 0,
-      "bodies_eroded": 1,
-      "sealed_voids": [],
-      "inner_shells": [],
-      "necks": [],
-      "drawn_not_in_main": [],
-      "thin_walls": [],
-      "acute_edges": 0
-     },
-     "seconds": 4.0,
-     "frame": "file",
-     "est_gb": 0.13
-    }
-   },
-   "ffeb33b8a0305e93": {
-    "mesh": "/home/user/nox/duet/scout/meshes/node_r2.stl",
-    "sha256": "ffeb33b8a0305e93445cdd86dd1e9871341ca10d01aedb5e722b82f206cf42d0",
-    "faces": 3178,
-    "watertight": true,
-    "volume_mm3": 6717.6,
-    "largest_face_mm2": 41.9,
-    "largest_face_fits": true,
-    "fits": true,
-    "fits_repo_margin": true,
-    "orientation_face_mm2": 41.9,
-    "down_normal": [
-     -0.9982,
-     0.0,
-     -0.0596
-    ],
-    "print_extents_mm": [
-     51.4,
-     23.1,
-     42.1
-    ],
-    "bed_margin_mm": 128.6,
-    "bed_contact_mm2": 0.0,
-    "overhang_45_mm2": 406.2,
-    "overhang_40_mm2": 246.0,
-    "support_volume_mm3_E": 761.1,
-    "print_time_min_E": 37.2,
-    "cells_raw": 3431400.0,
-    "cells_oriented": 3524010.0,
-    "stored": null,
-    "solid_check": {
-     "ok": true,
-     "info": {
-      "bodies_plain": 1,
-      "specks_plain": 0,
-      "bodies_eroded": 1,
-      "sealed_voids": [],
-      "inner_shells": [],
-      "necks": [],
-      "drawn_not_in_main": [],
-      "thin_walls": [],
-      "acute_edges": 0
-     },
-     "seconds": 4.3,
-     "frame": "file",
-     "est_gb": 0.14,
-     "cached": true
-    }
-   },
-   "cd14f2da289bb4be": {
-    "mesh": "/home/user/nox/duet/scout/meshes/node_m1.stl",
-    "sha256": "cd14f2da289bb4bef64c850fde3d08d90e9771aebaa4d0b555e42011c799c312",
-    "faces": 982,
-    "watertight": true,
-    "volume_mm3": 2492.2,
-    "largest_face_mm2": 41.9,
-    "largest_face_fits": true,
-    "fits": true,
-    "fits_repo_margin": true,
-    "orientation_face_mm2": 41.9,
-    "down_normal": [
-     0.0,
-     -0.0,
-     -1.0
-    ],
-    "print_extents_mm": [
-     32.2,
-     20.6,
-     20.6
-    ],
-    "bed_margin_mm": 147.8,
-    "bed_contact_mm2": 41.9,
-    "overhang_45_mm2": 294.1,
-    "overhang_40_mm2": 285.5,
-    "support_volume_mm3_E": 564.5,
-    "print_time_min_E": 18.7,
-    "cells_raw": 1006677.0,
-    "cells_oriented": 1006677.0,
-    "stored": null,
-    "solid_check": {
-     "ok": true,
-     "info": {
-      "bodies_plain": 1,
-      "specks_plain": 0,
-      "bodies_eroded": 1,
-      "sealed_voids": [],
-      "inner_shells": [],
-      "necks": [],
-      "drawn_not_in_main": [],
-      "thin_walls": [],
-      "acute_edges": 0
-     },
-     "seconds": 1.2,
-     "frame": "file",
-     "est_gb": 0.04,
-     "cached": true
-    }
-   },
-   "570847edc49a5563": {
-    "mesh": "/home/user/nox/duet/scout/meshes/node_m3.stl",
-    "sha256": "570847edc49a5563abb0f4f7d9b5daf40e8dbe202c86e51ebc5b3bf8d5ac1b26",
-    "faces": 1012,
-    "watertight": true,
-    "volume_mm3": 2493.5,
-    "largest_face_mm2": 41.9,
-    "largest_face_fits": true,
-    "fits": true,
-    "fits_repo_margin": true,
-    "orientation_face_mm2": 41.9,
-    "down_normal": [
-     0.0,
-     0.0,
-     -1.0
-    ],
-    "print_extents_mm": [
-     32.2,
-     20.8,
-     21.1
-    ],
-    "bed_margin_mm": 147.8,
-    "bed_contact_mm2": 41.9,
-    "overhang_45_mm2": 290.3,
-    "overhang_40_mm2": 286.6,
-    "support_volume_mm3_E": 563.3,
-    "print_time_min_E": 18.7,
-    "cells_raw": 1041656.0,
-    "cells_oriented": 1041656.0,
-    "stored": null,
-    "solid_check": {
-     "ok": true,
-     "info": {
-      "bodies_plain": 1,
-      "specks_plain": 0,
-      "bodies_eroded": 1,
-      "sealed_voids": [],
-      "inner_shells": [],
-      "necks": [],
-      "drawn_not_in_main": [],
-      "thin_walls": [],
-      "acute_edges": 0
-     },
-     "seconds": 1.5,
-     "frame": "file",
-     "est_gb": 0.04,
-     "cached": true
-    }
-   },
-   "102068d2fa942f63": {
-    "mesh": "/home/user/nox/duet/scout/meshes/node_k0.stl",
-    "sha256": "102068d2fa942f632b76f733076923487712b3f1becfc6f7751fa441f3033af2",
-    "faces": 3346,
-    "watertight": true,
-    "volume_mm3": 7101.7,
-    "largest_face_mm2": 88.7,
-    "largest_face_fits": true,
-    "fits": true,
-    "fits_repo_margin": true,
-    "orientation_face_mm2": 88.7,
-    "down_normal": [
-     -0.0,
-     0.3746,
-     -0.9272
-    ],
-    "print_extents_mm": [
-     44.8,
-     34.6,
-     43.0
-    ],
-    "bed_margin_mm": 135.2,
-    "bed_contact_mm2": 0.0,
-    "overhang_45_mm2": 763.2,
-    "overhang_40_mm2": 713.3,
-    "support_volume_mm3_E": 1140.4,
-    "print_time_min_E": 40.3,
-    "cells_raw": 4375336.0,
-    "cells_oriented": 4657224.0,
-    "stored": null,
-    "solid_check": {
-     "ok": true,
-     "info": {
-      "bodies_plain": 1,
-      "specks_plain": 0,
-      "bodies_eroded": 1,
-      "sealed_voids": [],
-      "inner_shells": [],
-      "necks": [],
-      "drawn_not_in_main": [],
-      "thin_walls": [],
-      "acute_edges": 0
-     },
-     "seconds": 4.1,
-     "frame": "file",
-     "est_gb": 0.18
-    }
-   },
-   "f028b2ae62e1de6a": {
-    "mesh": "/home/user/nox/duet/scout/meshes/node_k1.stl",
-    "sha256": "f028b2ae62e1de6a5ffd4bd017d5ba3f46b70ad34d06c33562491187978b75e0",
-    "faces": 3030,
-    "watertight": true,
-    "volume_mm3": 7781.0,
-    "largest_face_mm2": 89.8,
-    "largest_face_fits": true,
-    "fits": true,
-    "fits_repo_margin": true,
-    "orientation_face_mm2": 89.8,
-    "down_normal": [
-     0.5057,
-     0.0149,
-     0.8626
-    ],
-    "print_extents_mm": [
-     38.0,
-     36.7,
-     43.5
-    ],
-    "bed_margin_mm": 136.5,
-    "bed_contact_mm2": 89.8,
-    "overhang_45_mm2": 685.4,
-    "overhang_40_mm2": 529.1,
-    "support_volume_mm3_E": 2559.9,
-    "print_time_min_E": 49.1,
-    "cells_raw": 4581645.0,
-    "cells_oriented": 4216524.0,
-    "stored": null,
-    "solid_check": {
-     "ok": true,
-     "info": {
-      "bodies_plain": 1,
-      "specks_plain": 0,
-      "bodies_eroded": 1,
-      "sealed_voids": [],
-      "inner_shells": [],
-      "necks": [],
-      "drawn_not_in_main": [],
-      "thin_walls": [],
-      "acute_edges": 0
-     },
-     "seconds": 4.5,
-     "frame": "file",
-     "est_gb": 0.18
-    }
-   },
-   "eedd09bdaddd69d4": {
+   "cddf2ccbf0a5afe7": {
     "mesh": "/home/user/nox/duet/scout/meshes/node_f0.stl",
-    "sha256": "eedd09bdaddd69d4a568de70ba04759ec1f1efc88eeb84d2e5c61845f6f13e6a",
-    "faces": 1996,
+    "sha256": "cddf2ccbf0a5afe72e397677b5b0dc10bcefdb607c7cab2ba43d345204e84dbf",
+    "faces": 1998,
     "watertight": true,
-    "volume_mm3": 2785.5,
+    "volume_mm3": 2283.1,
     "largest_face_mm2": 41.9,
     "largest_face_fits": true,
     "fits": true,
     "fits_repo_margin": true,
     "orientation_face_mm2": 41.9,
     "down_normal": [
-     -0.8052,
-     -0.5463,
-     -0.2307
+     0.7331,
+     -0.6724,
+     0.1027
     ],
     "print_extents_mm": [
-     36.3,
-     11.2,
-     35.9
+     30.3,
+     12.6,
+     29.9
     ],
-    "bed_margin_mm": 143.7,
+    "bed_margin_mm": 149.7,
     "bed_contact_mm2": 41.9,
-    "overhang_45_mm2": 264.3,
-    "overhang_40_mm2": 226.8,
-    "support_volume_mm3_E": 581.0,
-    "print_time_min_E": 20.0,
-    "cells_raw": 1266300.0,
-    "cells_oriented": 1087800.0,
+    "overhang_45_mm2": 199.5,
+    "overhang_40_mm2": 181.3,
+    "support_volume_mm3_E": 356.2,
+    "print_time_min_E": 17.0,
+    "cells_raw": 852380.0,
+    "cells_oriented": 859320.0,
     "stored": null,
     "solid_check": {
      "ok": true,
@@ -3908,17 +3869,17 @@
       "thin_walls": [],
       "acute_edges": 0
      },
-     "seconds": 2.5,
+     "seconds": 1.7,
      "frame": "file",
-     "est_gb": 0.05
+     "est_gb": 0.03
     }
    },
-   "ed63ae6f27a817fc": {
+   "35a558a9f00df87f": {
     "mesh": "/home/user/nox/duet/scout/meshes/roof_hub.stl",
-    "sha256": "ed63ae6f27a817fc405d5b24789b1d48cb69972ec584bf2e99397220200f3be4",
-    "faces": 8628,
+    "sha256": "35a558a9f00df87f7a4ec9a0d869c0ea84e1ffcb3961f083f6c4947bd0519d09",
+    "faces": 8354,
     "watertight": true,
-    "volume_mm3": 18940.1,
+    "volume_mm3": 16581.3,
     "largest_face_mm2": 288.3,
     "largest_face_fits": true,
     "fits": true,
@@ -3930,18 +3891,18 @@
      0.0
     ],
     "print_extents_mm": [
-     139.4,
-     23.7,
-     139.4
+     133.5,
+     21.6,
+     133.5
     ],
-    "bed_margin_mm": 40.6,
+    "bed_margin_mm": 46.5,
     "bed_contact_mm2": 0.0,
-    "overhang_45_mm2": 1645.5,
-    "overhang_40_mm2": 1288.7,
-    "support_volume_mm3_E": 14589.2,
-    "print_time_min_E": 145.7,
-    "cells_raw": 24949400.0,
-    "cells_oriented": 31268556.0,
+    "overhang_45_mm2": 1203.8,
+    "overhang_40_mm2": 1112.7,
+    "support_volume_mm3_E": 10579.9,
+    "print_time_min_E": 119.2,
+    "cells_raw": 21009534.0,
+    "cells_oriented": 26339404.0,
     "stored": null,
     "solid_check": {
      "ok": true,
@@ -3956,10 +3917,9 @@
       "thin_walls": [],
       "acute_edges": 0
      },
-     "seconds": 29.7,
+     "seconds": 23.5,
      "frame": "file",
-     "est_gb": 1.0,
-     "cached": true
+     "est_gb": 0.84
     }
    },
    "aaae24924c06f6bc": {
@@ -4109,12 +4069,12 @@
      "cached": true
     }
    },
-   "38ee9bd8ef16f608": {
+   "69f08a401607c903": {
     "mesh": "/home/user/nox/duet/scout/meshes/motor_pod_1.stl",
-    "sha256": "38ee9bd8ef16f608d34ab047450caa307bc1e195234936aec32a967205414736",
+    "sha256": "69f08a401607c903f25b26996ccc965e9758d884c7570c0de8df390b62c4dbca",
     "faces": 1914,
     "watertight": true,
-    "volume_mm3": 7292.0,
+    "volume_mm3": 6664.6,
     "largest_face_mm2": 513.3,
     "largest_face_fits": true,
     "fits": true,
@@ -4122,22 +4082,22 @@
     "orientation_face_mm2": 513.3,
     "down_normal": [
      0.0,
-     -0.0,
+     0.0,
      1.0
     ],
     "print_extents_mm": [
-     50.5,
+     45.4,
      26.9,
-     28.2
+     25.3
     ],
-    "bed_margin_mm": 129.5,
+    "bed_margin_mm": 134.6,
     "bed_contact_mm2": 513.3,
-    "overhang_45_mm2": 566.0,
-    "overhang_40_mm2": 495.5,
-    "support_volume_mm3_E": 667.3,
-    "print_time_min_E": 39.2,
-    "cells_raw": 4022460.0,
-    "cells_oriented": 2699424.0,
+    "overhang_45_mm2": 447.0,
+    "overhang_40_mm2": 395.2,
+    "support_volume_mm3_E": 489.0,
+    "print_time_min_E": 35.8,
+    "cells_raw": 3060750.0,
+    "cells_oriented": 2208192.0,
     "stored": null,
     "solid_check": {
      "ok": true,
@@ -4152,17 +4112,17 @@
       "thin_walls": [],
       "acute_edges": 0
      },
-     "seconds": 5.2,
+     "seconds": 3.8,
      "frame": "file",
-     "est_gb": 0.16
+     "est_gb": 0.12
     }
    },
-   "d8e6fc36c59a18a6": {
+   "d133379e6dfc0a00": {
     "mesh": "/home/user/nox/duet/scout/meshes/motor_pod_2.stl",
-    "sha256": "d8e6fc36c59a18a6de8c16a8c7e619bcf5cf562a51cab9c53adbc6f1ebd5c84f",
-    "faces": 1892,
+    "sha256": "d133379e6dfc0a00e13ee2df69fdc257077c7dab407ed4c31cf6099117350a86",
+    "faces": 1886,
     "watertight": true,
-    "volume_mm3": 6963.6,
+    "volume_mm3": 6332.6,
     "largest_face_mm2": 513.3,
     "largest_face_fits": true,
     "fits": true,
@@ -4170,22 +4130,22 @@
     "orientation_face_mm2": 513.3,
     "down_normal": [
      0.0,
-     -0.0,
+     0.0,
      1.0
     ],
     "print_extents_mm": [
-     47.0,
+     41.8,
      26.9,
-     30.0
+     26.1
     ],
-    "bed_margin_mm": 133.0,
+    "bed_margin_mm": 138.2,
     "bed_contact_mm2": 513.3,
-    "overhang_45_mm2": 444.0,
-    "overhang_40_mm2": 382.9,
-    "support_volume_mm3_E": 440.7,
-    "print_time_min_E": 36.9,
-    "cells_raw": 3552600.0,
-    "cells_oriented": 2680384.0,
+    "overhang_45_mm2": 355.8,
+    "overhang_40_mm2": 307.4,
+    "support_volume_mm3_E": 340.4,
+    "print_time_min_E": 33.8,
+    "cells_raw": 2587224.0,
+    "cells_oriented": 2099776.0,
     "stored": null,
     "solid_check": {
      "ok": true,
@@ -4200,17 +4160,17 @@
       "thin_walls": [],
       "acute_edges": 0
      },
-     "seconds": 4.0,
+     "seconds": 3.2,
      "frame": "file",
-     "est_gb": 0.14
+     "est_gb": 0.1
     }
    },
-   "34bc65ff083931b1": {
+   "42ada082f28eaca7": {
     "mesh": "/home/user/nox/duet/scout/meshes/core.stl",
-    "sha256": "34bc65ff083931b1dbe5302a3357c1ed99f86a5b9c7578ae7aa544962249b197",
-    "faces": 28542,
+    "sha256": "42ada082f28eaca76888a462d79392fbd7283be1579e31cd65b7b809220d3938",
+    "faces": 28276,
     "watertight": true,
-    "volume_mm3": 42654.2,
+    "volume_mm3": 38261.7,
     "largest_face_mm2": 1431.3,
     "largest_face_fits": true,
     "fits": true,
@@ -4222,18 +4182,18 @@
      -1.0
     ],
     "print_extents_mm": [
-     126.3,
-     69.7,
-     61.4
+     123.7,
+     69.4,
+     55.6
     ],
-    "bed_margin_mm": 53.7,
+    "bed_margin_mm": 56.3,
     "bed_contact_mm2": 0.0,
-    "overhang_45_mm2": 6461.0,
-    "overhang_40_mm2": 5975.9,
-    "support_volume_mm3_E": 25682.2,
-    "print_time_min_E": 290.7,
-    "cells_raw": 36082500.0,
-    "cells_oriented": 36082500.0,
+    "overhang_45_mm2": 6011.8,
+    "overhang_40_mm2": 5575.2,
+    "support_volume_mm3_E": 20950.8,
+    "print_time_min_E": 252.7,
+    "cells_raw": 31942986.0,
+    "cells_oriented": 31942986.0,
     "stored": null,
     "solid_check": {
      "ok": true,
@@ -4248,14 +4208,14 @@
       "thin_walls": [],
       "acute_edges": 0
      },
-     "seconds": 40.7,
+     "seconds": 31.7,
      "frame": "file",
-     "est_gb": 1.44
+     "est_gb": 1.28
     }
    },
-   "b20fac478340eaed": {
+   "ed936a74254db230": {
     "mesh": "/home/user/nox/duet/scout/meshes/pack_cartridge.stl",
-    "sha256": "b20fac478340eaede65717f0f50649e8d50c8bb297640b50a12e3d3de7f3adef",
+    "sha256": "ed936a74254db230e9b5164ecc316277da4a5d2c74dd4f81ef89a5ed9ca4c4f7",
     "faces": 734,
     "watertight": true,
     "volume_mm3": 11060.1,
@@ -4296,15 +4256,15 @@
       "thin_walls": [],
       "acute_edges": 0
      },
-     "seconds": 6.5,
+     "seconds": 6.2,
      "frame": "file",
      "est_gb": 0.29
     }
    },
-   "ddde603940937dd1": {
+   "fe41f527b900ddb5": {
     "mesh": "/home/user/nox/duet/scout/meshes/tpu_sling_front__floating_seat.stl",
-    "sha256": "ddde603940937dd169ff2e4bd73a7cb7f61b57313490293d75fe8fb31e3425c7",
-    "faces": 880,
+    "sha256": "fe41f527b900ddb5ca8db131bccef7ba5eb98bcf3bb96d1aac92380ed13dc4a6",
+    "faces": 874,
     "watertight": true,
     "volume_mm3": 2902.4,
     "largest_face_mm2": 367.0,
@@ -4315,7 +4275,7 @@
     "down_normal": [
      0.0,
      1.0,
-     -0.0
+     0.0
     ],
     "print_extents_mm": [
      42.9,
@@ -4328,8 +4288,8 @@
     "overhang_40_mm2": 409.3,
     "support_volume_mm3_E": 2299.7,
     "print_time_min_E": 27.7,
-    "cells_raw": 1362240.0,
-    "cells_oriented": 1362240.0,
+    "cells_raw": 1331968.0,
+    "cells_oriented": 1331968.0,
     "stored": null,
     "solid_check": {
      "ok": true,
@@ -4344,15 +4304,15 @@
       "thin_walls": [],
       "acute_edges": 0
      },
-     "seconds": 1.5,
+     "seconds": 1.4,
      "frame": "file",
      "est_gb": 0.05
     }
    },
-   "8c174afdbbe101b0": {
+   "d60b8c2d7d7a0a25": {
     "mesh": "/home/user/nox/duet/scout/meshes/tpu_sling_rear__floating_seat.stl",
-    "sha256": "8c174afdbbe101b05712895e2b982bbdc9784436429065fc4d04aae91487846a",
-    "faces": 868,
+    "sha256": "d60b8c2d7d7a0a25a2a109a1f6bbbdeda188d3d8910f1ece0d04d74565e3a720",
+    "faces": 884,
     "watertight": true,
     "volume_mm3": 2902.4,
     "largest_face_mm2": 367.0,
@@ -4363,7 +4323,7 @@
     "down_normal": [
      0.0,
      1.0,
-     -0.0
+     0.0
     ],
     "print_extents_mm": [
      42.9,
@@ -4392,17 +4352,17 @@
       "thin_walls": [],
       "acute_edges": 0
      },
-     "seconds": 1.5,
+     "seconds": 1.3,
      "frame": "file",
      "est_gb": 0.05
     }
    },
-   "4b31c0b674948db8": {
+   "4fb6c9b0bacb7fa4": {
     "mesh": "/home/user/nox/duet/scout/meshes/head_frame.stl",
-    "sha256": "4b31c0b674948db85e37acfcb979dc1993d6fa390d24c1b16d23732f6c5102f0",
+    "sha256": "4fb6c9b0bacb7fa42420f1e85592bc6c45fe16592aaa6c2b70aecaeae1ba8272",
     "faces": 2544,
     "watertight": true,
-    "volume_mm3": 7969.5,
+    "volume_mm3": 7010.1,
     "largest_face_mm2": 430.5,
     "largest_face_fits": true,
     "fits": true,
@@ -4414,18 +4374,18 @@
      -1.0
     ],
     "print_extents_mm": [
-     50.2,
-     36.0,
+     41.3,
+     38.2,
      32.0
     ],
-    "bed_margin_mm": 129.8,
+    "bed_margin_mm": 138.7,
     "bed_contact_mm2": 490.5,
-    "overhang_45_mm2": 689.3,
-    "overhang_40_mm2": 657.4,
-    "support_volume_mm3_E": 915.8,
-    "print_time_min_E": 43.0,
-    "cells_raw": 4094640.0,
-    "cells_oriented": 4031940.0,
+    "overhang_45_mm2": 513.9,
+    "overhang_40_mm2": 493.0,
+    "support_volume_mm3_E": 656.6,
+    "print_time_min_E": 37.9,
+    "cells_raw": 3550272.0,
+    "cells_oriented": 3523080.0,
     "stored": null,
     "solid_check": {
      "ok": true,
@@ -4440,10 +4400,9 @@
       "thin_walls": [],
       "acute_edges": 0
      },
-     "seconds": 3.8,
+     "seconds": 3.1,
      "frame": "file",
-     "est_gb": 0.16,
-     "cached": true
+     "est_gb": 0.14
     }
    },
    "f75e7648d105ec34": {
@@ -4496,7 +4455,7 @@
     }
    }
   },
-  "seconds": 50.9
+  "seconds": 54.8
  },
  "metrics": {
   "cage_first_margin_mm": {
@@ -4567,7 +4526,7 @@
    "part": "battery 4S 1500"
   },
   "sphere_probe_motors_r_mm": {
-   "value": 35.33,
+   "value": 35.48,
    "tag": "M",
    "better": "lower",
    "unit": "mm",
@@ -4583,43 +4542,43 @@
    "part": "prop 1 (Gemfan 5125 swept)"
   },
   "mass_g_system_check": {
-   "value": 864.3,
+   "value": 826.5,
    "tag": "E",
    "better": "lower",
    "unit": "g"
   },
   "hull_L": {
-   "value": 12.12,
+   "value": 12.121,
    "tag": "E",
    "better": "lower",
    "unit": "L"
   },
   "downwash_loss_pct": {
-   "value": 7.522,
+   "value": 6.878,
    "tag": "E",
    "better": "lower",
    "unit": "% of hover thrust"
   },
   "print_mass_g": {
-   "value": 469.7,
+   "value": 431.9,
    "tag": "M",
    "better": "lower",
    "unit": "g (solid mesh volume x density)"
   },
   "print_time_h": {
-   "value": 38.25,
+   "value": 35.03,
    "tag": "E",
    "better": "lower",
    "unit": "h"
   },
   "overhang_45_mm2": {
-   "value": 28610.0,
+   "value": 24706.0,
    "tag": "M",
    "better": "lower",
    "unit": "mm2"
   },
   "support_volume_cm3": {
-   "value": 84.68,
+   "value": 68.98,
    "tag": "E",
    "better": "lower",
    "unit": "cm3"
@@ -4670,7 +4629,7 @@
    "unit": "pieces"
   },
   "carbon_length_m": {
-   "value": 10.36,
+   "value": 10.362,
    "tag": "C",
    "better": "lower",
    "unit": "m"
@@ -4684,12 +4643,12 @@
    "under_rule": 0
   },
   "prop_clearance_cage_mm": {
-   "value": 11.59,
+   "value": 11.54,
    "tag": "M",
    "better": "higher",
    "unit": "mm (least cage part to a swept band)",
    "part": "roof hub"
   }
  },
- "seconds": 277.4
+ "seconds": 267.1
 }
