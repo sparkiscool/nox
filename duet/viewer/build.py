@@ -701,7 +701,7 @@ def weight_svg(it):
     """three bar groups (weight, hover, thrust blocked by the frame): Spark's current, the previous Duet, the new Duet (E)"""
     rows = it["rows"]
     col = {"current": "var(--cur)", "prev": "var(--sky)", "new": "var(--pink)"}
-    metrics = [("Weight, g", "mass", "lower"), ("Hover, min", "hover", "higher"), ("Thrust blocked, %", "wash", "lower")]
+    metrics = [("Weight, g", "mass", "lower"), ("Cage, g", "cage", "lower"), ("Hover, min", "hover", "higher"), ("Thrust blocked, %", "wash", "lower")]
     W = 460.0; gh = 74.0; pad = 8.0; lab = 150.0
     out = [f'<svg viewBox="0 0 {W:.0f} {gh * len(metrics) + 10:.0f}" role="img" aria-label="{E(it["name"])}: weight, hover time and '
            f'thrust blocked, current against Duet" style="width:100%;max-width:520px;height:auto;display:block">']
@@ -717,10 +717,88 @@ def weight_svg(it):
             y = y0 + 18 + i * 17; w = (W - lab - 60) * v / top; c = col.get(r.get("kind"), "var(--sky)")
             out.append(f'<text x="{pad}" y="{y + 11}" fill="var(--ink)" font-size="11">{E(r["short"])}</text>')
             out.append(f'<rect x="{lab}" y="{y}" width="{w:.1f}" height="12" rx="2" fill="{c}" opacity="{0.95 if r.get("kind") == "new" else 0.7}"/>')
-            fmtv = f"{v:.0f}" if key == "mass" else f"{v:.1f}"
+            fmtv = f"{v:.0f}" if key in ("mass", "cage") else f"{v:.1f}"
             out.append(f'<text x="{lab + w + 6:.1f}" y="{y + 11}" fill="{c}" font-size="12">{fmtv}</text>')
     out.append("</svg>")
     return "".join(out)
+
+
+def wsplit(r):
+    if r.get("wash_below") is None:
+        return ""
+    return f'<br><span class="muted" style="font-size:12px">{r["wash_below"]:.1f} below the props, {r["wash_above"]:.1f} above</span>'
+
+
+def plan_svg(pl, view):
+    """one cage seen from above (view "top", nose up) or from the side (view "side", nose right): members (pink where they
+    cross under a prop's disc, faint where over it), domes as circles, prop discs as dashed outlines"""
+    L = pl["lines"]; D = pl["domes"]; P = pl["discs"]
+    if view == "top":
+        pt = lambda x, y, z: (-y, -x)
+    else:
+        pt = lambda x, y, z: (x, -z)
+    xs = []; ys = []
+    for l in L:
+        for a in (pt(*l[0:3]), pt(*l[3:6])):
+            xs.append(a[0]); ys.append(a[1])
+    for d in D:
+        a = pt(*d[0:3]); xs += [a[0] - d[3], a[0] + d[3]]; ys += [a[1] - d[3], a[1] + d[3]]
+    for d in P:
+        a = pt(*d[0:3])
+        if view == "top":
+            xs += [a[0] - d[3], a[0] + d[3]]; ys += [a[1] - d[3], a[1] + d[3]]
+        else:
+            xs += [a[0] - d[3], a[0] + d[3]]; ys.append(a[1])
+    x0, x1, y0, y1 = min(xs), max(xs), min(ys), max(ys)
+    pad = 0.04 * max(x1 - x0, y1 - y0)
+    vb = f"{x0 - pad:.0f} {y0 - pad:.0f} {x1 - x0 + 2 * pad:.0f} {y1 - y0 + 2 * pad:.0f}"
+    sw = 0.006 * max(x1 - x0, y1 - y0)
+    o = [f'<svg viewBox="{vb}" role="img" aria-label="{E(pl["label"])}, {"from above" if view == "top" else "from the side"}" '
+         f'style="width:100%;height:auto;display:block;max-height:{220 if view == "top" else 120}px">']
+    for d in P:
+        a = pt(*d[0:3])
+        if view == "top":
+            o.append(f'<circle cx="{a[0]:.1f}" cy="{a[1]:.1f}" r="{d[3]:.1f}" fill="var(--sky)" fill-opacity=".08" stroke="var(--sky)" stroke-width="{sw:.2f}" stroke-dasharray="{3 * sw:.1f} {2 * sw:.1f}"/>')
+        else:
+            o.append(f'<line x1="{a[0] - d[3]:.1f}" y1="{a[1]:.1f}" x2="{a[0] + d[3]:.1f}" y2="{a[1]:.1f}" stroke="var(--sky)" stroke-width="{2 * sw:.2f}" stroke-dasharray="{3 * sw:.1f} {2 * sw:.1f}"/>')
+    for l in sorted(L, key=lambda l: l[6] == "below"):
+        a = pt(*l[0:3]); b = pt(*l[3:6])
+        col = "var(--pink)" if l[6] == "below" else "var(--ink)"
+        op = "1" if l[6] == "below" else ".55"
+        o.append(f'<line x1="{a[0]:.1f}" y1="{a[1]:.1f}" x2="{b[0]:.1f}" y2="{b[1]:.1f}" stroke="{col}" stroke-opacity="{op}" stroke-width="{(1.6 if l[6] == "below" else 1) * sw:.2f}" stroke-linecap="round"/>')
+    for d in D:
+        a = pt(*d[0:3])
+        o.append(f'<circle cx="{a[0]:.1f}" cy="{a[1]:.1f}" r="{d[3]:.1f}" fill="var(--cur)" fill-opacity=".35" stroke="var(--cur)" stroke-width="{0.7 * sw:.2f}"/>')
+    o.append("</svg>")
+    return "".join(o)
+
+
+def plans_block(it):
+    pls = it.get("plans") or []
+    if not pls:
+        return ""
+    cols = []
+    for pl in pls:
+        sp = f' ({pl["wash_below"]:.1f} below the props)' if pl.get("wash_below") is not None else ""
+        cols.append(f'<div><p style="margin:0 0 4px;font-size:13px"><b>{T(pl["label"])}</b><br>cage {pl["cage"]:.0f} g, thrust blocked '
+                    f'{pl["wash"]:.1f} %{sp}<br>{pl["members"]} members, {pl["below"]} under a prop besides its arms, {len(pl["domes"])} domes</p>'
+                    f'{plan_svg(pl, "top")}<div style="margin-top:6px">{plan_svg(pl, "side")}</div></div>')
+    return (f'<h4 style="margin:16px 0 6px">The cage from above and from the side</h4>'
+            f'<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px">{"".join(cols)}</div>'
+            f'<p class="muted" style="font-size:13px;margin-top:6px">Nose up in the top views, nose right in the side views. Pink: members '
+            f'that cross under a prop\'s blades besides its own arms (they cost the most thrust). Dashed blue: prop discs. Brown circles: '
+            f'TPU crush domes. Cage = nodes, tubes and domes.</p>')
+
+
+def removed_block(it):
+    rs = it.get("removed") or []
+    if not rs:
+        return ""
+    tot = sum(float(r.get("grams") or 0) for r in rs)
+    rows = "".join(f'<tr><td data-l="Removed"><b>{T(r["what"])}</b></td><td data-l="Grams">{float(r.get("grams") or 0):.1f} g</td>'
+                   f'<td data-l="Why">{T(r.get("why"))}</td></tr>' for r in rs)
+    return (f'<h4 style="margin:16px 0 6px">Removed, {tot:.0f} g in all</h4><div class="scroll"><table class="up stack"><thead><tr>'
+            f'<th scope="col">Removed</th><th scope="col">Grams</th><th scope="col">Why it can go</th></tr></thead><tbody>{rows}</tbody></table></div>')
 
 
 def weight_block(wt):
@@ -734,7 +812,7 @@ def weight_block(wt):
             cr = "-" if r.get("crash_min") is None else f'{r["crash_min"]:.2f} / {r["crash_mean"]:.2f} m/s'
             cg = "-" if r.get("cage") is None else f'{r["cage"]:.0f} g'
             rows.append(f'<tr><td data-l="Version"><b>{T(r["label"])}</b></td><td data-l="Weight">{r["mass"]:.0f} g</td><td data-l="Cage">{cg}</td>'
-                        f'<td data-l="Hover">{r["hover"]:.1f} min</td><td data-l="Thrust blocked">{r["wash"]:.1f} %</td>'
+                        f'<td data-l="Hover">{r["hover"]:.1f} min</td><td data-l="Thrust blocked">{r["wash"]:.1f} %{wsplit(r)}</td>'
                         f'<td data-l="Crash">{cr}</td></tr>')
         lad = ""
         if it.get("ladder"):
@@ -753,7 +831,7 @@ def weight_block(wt):
         cards.append(f'<div class="col"><h3>{T(it["name"])}: {T(it.get("answer"))}</h3>{weight_svg(it)}'
                      f'<p class="muted" style="font-size:13px;margin:6px 0 12px">Grey: your current design. Blue: the Duet version before this pass. Pink: the Duet version now. All E, the same tests on every design.</p>'
                      f'<div class="scroll"><table class="up stack"><thead><tr>{head}</tr></thead><tbody>{"".join(rows)}</tbody></table></div>'
-                     f'{lad}<p>{T(it.get("note"))}</p></div>')
+                     f'{plans_block(it)}{removed_block(it)}{lad}<p>{T(it.get("note"))}</p></div>')
     rec = f'<p class="lede" style="margin-top:22px"><b>Recommendation</b> {T(wt.get("recommendation"))}</p>' if wt.get("recommendation") else ""
     return f'<p class="lede">{T(wt.get("lede"))}</p><div class="cols">{"".join(cards)}</div>{rec}'
 

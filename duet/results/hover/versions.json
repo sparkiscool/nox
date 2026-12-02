@@ -8,9 +8,11 @@
   "crash_mean": 1.065,
   "tw": 4.33,
   "source": "T7 downwash 7.58 % (measured, scout_v5.mesh.json): 1 / (1 - loss)",
-  "frame": "duet/baseline/scout_v5.frame.json",
+  "frame": "/home/user/nox/duet/baseline/scout_v5.frame.json",
   "assembly": "duet/baseline/scout_v5.assembly.json",
-  "cage": null
+  "cage": 199.1,
+  "wash_below": 6.75,
+  "wash_above": 0.83
  },
  "scout_duet_prev": {
   "mass": 826.5,
@@ -23,7 +25,10 @@
   "source": "T7 downwash 6.88 % (measured, scout_duet.mesh.json): 1 / (1 - loss)",
   "frame": "duet/scout/scout_duet.frame.json",
   "assembly": "duet/scout/scout_duet.assembly.json",
-  "cage": 294.7
+  "cage": 294.7,
+  "wash_below": 5.79,
+  "wash_above": 1.09,
+  "plan_frame": "/home/user/nox/duet/results/top/scout_v10.frame.json"
  },
  "overseer": {
   "mass": 2907.8,
@@ -34,9 +39,11 @@
   "crash_mean": 1.448,
   "tw": 1.73,
   "source": "T7 downwash 10.21 % (measured, overseer.mesh.json): 1 / (1 - loss)",
-  "frame": "duet/baseline/overseer.frame.json",
+  "frame": "/home/user/nox/duet/baseline/overseer.frame.json",
   "assembly": "duet/baseline/overseer.assembly.json",
-  "cage": null
+  "cage": 763.1,
+  "wash_below": 9.5,
+  "wash_above": 0.71
  },
  "overseer_duet_prev": {
   "mass": 2870.2,
@@ -49,7 +56,10 @@
   "source": "T7 downwash 8.27 % (measured, overseer_duet.mesh.json): 1 / (1 - loss)",
   "frame": "duet/overseer/overseer_duet.frame.json",
   "assembly": "duet/overseer/overseer_duet.assembly.json",
-  "cage": 1233.7
+  "cage": 1233.7,
+  "wash_below": 7.2,
+  "wash_above": 1.07,
+  "plan_frame": "/home/user/nox/duet/results/top/overseer_prev.frame.json"
  },
- "_cage_note": "cage = parts with role cage (nodes, cage rods or tubes, crush domes); the current designs count their nodes elsewhere, so no cage figure for them"
+ "_cage_note": "cage = the cage's nodes, tubes or rods and crush domes. Yours: Scout v5 the 25 cage nodes and the 78 rods; Overseer the cage nodes, shell tubes and the spokes, ties and head rods (its assembly lumps them). Your designs have no crush domes."
 }

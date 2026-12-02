@@ -1,0 +1,313 @@
+{
+ "rules": [
+  {
+   "rule": "Cage mass share target near proven builds",
+   "number": "14 % Euler spring, 14.5 % origami, 22 % Gimball hull; Scout 29 %, Overseer 44 % (calc)",
+   "source": "S8,S9,S7"
+  },
+  {
+   "rule": "Count nodes first; they dominate small and large cages",
+   "number": "Overseer ~42 nodes x 23 g ~ 970 g of 1200 g (calc, node count assumed)",
+   "source": "brief"
+  },
+  {
+   "rule": "Fewer, larger cells; members scale with f^2",
+   "number": "f1 30/12, f2 120/42, f3 270/92 edges/nodes (calc)",
+   "source": "calc"
+  },
+  {
+   "rule": "One tube across a disc is a large blocked area",
+   "number": "3.2 % Scout, 3.3 % Overseer (calc)",
+   "source": "calc"
+  },
+  {
+   "rule": "Keep members out of the column above each disc",
+   "number": "effect negligible at ~0.5 D upstream (meas)",
+   "source": "S14"
+  },
+  {
+   "rule": "Below the disc members see more dynamic pressure",
+   "number": "q/DL 0.25 at disc, ~1.0 far wake (calc)",
+   "source": "calc"
+  },
+  {
+   "rule": "Hide members over or under the hub",
+   "number": "root cutout 0.33 R (spec)",
+   "source": "S17"
+  },
+  {
+   "rule": "No plates or webbing over a disc",
+   "number": "0.8 to 1.0 % thrust per 1 % disc area, solid sector (calc from meas)",
+   "source": "S16"
+  },
+  {
+   "rule": "Keep nodes and domes small, between discs",
+   "number": "blunt bodies up to D/3 small loss (meas, 1924)",
+   "source": "S15"
+  },
+  {
+   "rule": "No decoupling gimbal",
+   "number": "gimbal 56 g = 14.5 % of take-off (meas)",
+   "source": "S7"
+  },
+  {
+   "rule": "Absorb energy in few elastic members",
+   "number": "1.5 J per 1 mm radius carbon rod; KE 1.4 J at 0.72 kg 2 m/s (calc)",
+   "source": "S8"
+  },
+  {
+   "rule": "Rings and ducts only with tip gap ~1 % R",
+   "number": "duct 38 % of thrust at 1 % R gap (meas)",
+   "source": "S17"
+  }
+ ],
+ "drones": [
+  {
+   "name": "Elios 3",
+   "cage_mass_g": null,
+   "takeoff_mass_g": 1900,
+   "share": null,
+   "members": null,
+   "section": "carbon fibre, soft coating, TPE suspensions",
+   "shape": "fixed closed cage, 48x38 cm",
+   "source": "S1,S2"
+  },
+  {
+   "name": "Gimball (EPFL)",
+   "cage_mass_g": 84,
+   "takeoff_mass_g": 385,
+   "share": "22 % (36 % with 56 g gimbal)",
+   "members": null,
+   "section": "carbon beams",
+   "shape": "polyhedron radius 17 cm, gimbal decoupled",
+   "source": "S7"
+  },
+  {
+   "name": "Euler-spring cage (EPFL)",
+   "cage_mass_g": 40,
+   "takeoff_mass_g": 282,
+   "share": "14 %",
+   "members": 24,
+   "section": "carbon rod 1 mm radius",
+   "shape": "8 tetrahedra, 3 Euler springs each",
+   "source": "S8"
+  },
+  {
+   "name": "Origami cage (EPFL)",
+   "cage_mass_g": 150,
+   "takeoff_mass_g": 1034,
+   "share": "14.5 %",
+   "members": 16,
+   "section": "carbon tube 1.5 mm, 0.5 mm wall",
+   "shape": "foldable, 65x65x43 cm",
+   "source": "S9"
+  },
+  {
+   "name": "Icosahedron tensegrity",
+   "cage_mass_g": 95,
+   "takeoff_mass_g": 300,
+   "share": "32 %",
+   "members": 6,
+   "section": "carbon rod 6 mm OD + nylon strings",
+   "shape": "icosahedron tensegrity shell",
+   "source": "S10"
+  },
+  {
+   "name": "Flybotix ASIO",
+   "cage_mass_g": null,
+   "takeoff_mass_g": 1000,
+   "share": null,
+   "members": null,
+   "section": null,
+   "shape": "caged, 395 mm dia, 295 mm high",
+   "source": "S12"
+  },
+  {
+   "name": "Cleo Dronut X1",
+   "cage_mass_g": null,
+   "takeoff_mass_g": 425,
+   "share": null,
+   "members": null,
+   "section": "composite",
+   "shape": "ducted body, 165 mm tall",
+   "source": "S13"
+  },
+  {
+   "name": "Scout (given)",
+   "cage_mass_g": 210,
+   "takeoff_mass_g": 720,
+   "share": "29 % (calc)",
+   "members": 68,
+   "section": "carbon tube 3.175 x 1.83 mm",
+   "shape": "closed cage 300x300x120 mm",
+   "source": "brief"
+  },
+  {
+   "name": "Overseer (given)",
+   "cage_mass_g": 1200,
+   "takeoff_mass_g": 2700,
+   "share": "44 % (calc)",
+   "members": null,
+   "section": "carbon tube 6 to 7 mm",
+   "shape": "disk cage ~600 mm",
+   "source": "brief"
+  }
+ ],
+ "blockage": [
+  {
+   "position": "above",
+   "distance_over_D": "near disc",
+   "blocked_area_pct": 12.5,
+   "thrust_loss_pct": "~10 (meas, solid sector)",
+   "source": "S16"
+  },
+  {
+   "position": "above",
+   "distance_over_D": "near disc",
+   "blocked_area_pct": 75,
+   "thrust_loss_pct": "~75 (meas, solid sector)",
+   "source": "S16"
+  },
+  {
+   "position": "above",
+   "distance_over_D": "near disc",
+   "blocked_area_pct": "<25",
+   "thrust_loss_pct": "<5 (assumed in paper)",
+   "source": "S16"
+  },
+  {
+   "position": "above",
+   "distance_over_D": "0.5 and more",
+   "blocked_area_pct": "large obstruction",
+   "thrust_loss_pct": "negligible (meas)",
+   "source": "S14"
+  },
+  {
+   "position": "above",
+   "distance_over_D": "0.08 to 0.33",
+   "blocked_area_pct": "~11",
+   "thrust_loss_pct": "small efficiency loss (meas)",
+   "source": "S15"
+  },
+  {
+   "position": "above",
+   "distance_over_D": "0.08 to 0.33",
+   "blocked_area_pct": "25",
+   "thrust_loss_pct": "efficiency loss at high slip (meas)",
+   "source": "S15"
+  },
+  {
+   "position": "below",
+   "distance_over_D": "not stated",
+   "blocked_area_pct": "cross-arm in wake",
+   "thrust_loss_pct": "1.65 (CFD download, calc)",
+   "source": "S18"
+  },
+  {
+   "position": "below",
+   "distance_over_D": "wake, any",
+   "blocked_area_pct": "3.2 per tube across disc",
+   "thrust_loss_pct": "~1.2 per 1 % area at Cd 1.2 (calc)",
+   "source": "calc"
+  },
+  {
+   "position": "ring",
+   "distance_over_D": "gap 1 % R",
+   "blocked_area_pct": 0,
+   "thrust_loss_pct": "duct carries 38 % of thrust (meas)",
+   "source": "S17"
+  }
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "title": "Elios 3 technical specifications (Flyability)",
+   "url": "https://nexxis.com/wp-content/uploads/sites/3/2022/06/20220519_E3_Tech_Spec_web_version.pdf"
+  },
+  {
+   "n": 2,
+   "title": "ELIOS 3 Technical Specifications v1",
+   "url": "https://2602167.fs1.hubspotusercontent-na1.net/hubfs/2602167/Knowledge%20Base%20Files/Documents/Technical%20specifications/ELIOS%203%20Technical%20Specifications%20v1.pdf"
+  },
+  {
+   "n": 3,
+   "title": "Kopterflug Elios 3 specs",
+   "url": "https://kopterflug.de/en/knowledge-base/elios-3-technische-daten"
+  },
+  {
+   "n": 4,
+   "title": "Flyability, Ultimate guide to drone cages",
+   "url": "https://www.flyability.com/blog/drone-cage"
+  },
+  {
+   "n": 5,
+   "title": "Flyability patent US11708160B2",
+   "url": "https://patents.google.com/patent/US11708160"
+  },
+  {
+   "n": 6,
+   "title": "Robots guide, Elios",
+   "url": "https://robotsguide.com/robots/elios"
+  },
+  {
+   "n": 7,
+   "title": "Briod et al., A collision resilient flying robot (Gimball)",
+   "url": "https://infoscience.epfl.ch/record/190790/files/collision_resilient_flying_robots_LIS2014.pdf"
+  },
+  {
+   "n": 8,
+   "title": "Klaptocz et al., Euler spring collision protection",
+   "url": "https://infoscience.epfl.ch/record/187769/files/cage-IROS.pdf?version=1"
+  },
+  {
+   "n": 9,
+   "title": "Mintchev et al., foldable origami cage drone",
+   "url": "https://core.ac.uk/download/148032952.pdf"
+  },
+  {
+   "n": 10,
+   "title": "Design and control of a collision-resilient aerial vehicle with an icosahedron tensegrity structure",
+   "url": "https://arxiv.org/pdf/2211.12045"
+  },
+  {
+   "n": 11,
+   "title": "Collision-tolerant aerial robots: a survey",
+   "url": "https://arxiv.org/pdf/2212.03196"
+  },
+  {
+   "n": 12,
+   "title": "Flybotix ASIO Pro flyer",
+   "url": "https://cdn.shopify.com/s/files/1/0037/6635/3966/files/00000-Flybotix-Asio-Pro_flyer_int.pdf"
+  },
+  {
+   "n": 13,
+   "title": "New Atlas, Dronut X1",
+   "url": "https://newatlas.com/drones/dronut-x1-drone"
+  },
+  {
+   "n": 14,
+   "title": "Tang and Chung, large upstream obstructions on drone-scale propellers (abstract)",
+   "url": "https://authors.library.caltech.edu/records/zqdwv-3c566"
+  },
+  {
+   "n": 15,
+   "title": "NACA Report 177, obstructions in the slipstream",
+   "url": "https://ntrs.nasa.gov/api/citations/19930091242/downloads/19930091242.pdf"
+  },
+  {
+   "n": 16,
+   "title": "Geometry-aware compensation scheme for morphing drones",
+   "url": "https://arxiv.org/pdf/2003.03929"
+  },
+  {
+   "n": 17,
+   "title": "Wind tunnel investigation of duct and cross-flow on small propellers (Alberta)",
+   "url": "https://era.library.ualberta.ca/items/6b2fbd37-b8f7-48aa-9907-e76cb5952bc4/download/dc43d776-3eed-41e9-b9f5-e0b42f24298e"
+  },
+  {
+   "n": 18,
+   "title": "NASA, Conceptual design aspects (rotor download)",
+   "url": "https://rotorcraft.arc.nasa.gov/Publications/files/Young_1079_TN20401_16055_Conceptual_Design_Aspects.pdf"
+  }
+ ]
+}
