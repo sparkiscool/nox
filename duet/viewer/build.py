@@ -868,6 +868,43 @@ def fixes_block(fx):
     return f'<p class="lede">{T(fx.get("lede"))}</p><div class="cols">{"".join(cards)}</div>'
 
 
+def tube_svg(pair):
+    """two cross-sections to scale (today's member and the pick) with g/m and buckling under each"""
+    S = 9.0                                            # px per mm
+    W = 300.0; H = 150.0
+    o = [f'<svg viewBox="0 0 {W:.0f} {H:.0f}" role="img" aria-label="{E(pair["drone"])}: cross-section of today\'s carbon member and the pick, to scale" '
+         f'style="width:100%;max-width:340px;height:auto;display:block">']
+    for i, t in enumerate((pair["today"], pair["pick"])):
+        cx = 75 + i * 150; cy = 52
+        col = "var(--cur)" if i == 0 else "var(--pink)"
+        ro = t["od"] / 2 * S; ri = (t.get("id") or 0) / 2 * S
+        if ri > 0:
+            o.append(f'<path d="M{cx - ro:.1f},{cy} a{ro:.1f},{ro:.1f} 0 1,0 {2 * ro:.1f},0 a{ro:.1f},{ro:.1f} 0 1,0 {-2 * ro:.1f},0 '
+                     f'M{cx - ri:.1f},{cy} a{ri:.1f},{ri:.1f} 0 1,1 {2 * ri:.1f},0 a{ri:.1f},{ri:.1f} 0 1,1 {-2 * ri:.1f},0 z" fill="{col}" fill-rule="evenodd"/>')
+        else:
+            o.append(f'<circle cx="{cx}" cy="{cy}" r="{ro:.1f}" fill="{col}"/>')
+        o.append(f'<text x="{cx}" y="{cy + 50}" fill="var(--ink)" font-size="12" text-anchor="middle">{E(t["label"])}</text>')
+        o.append(f'<text x="{cx}" y="{cy + 66}" fill="{col}" font-size="12" text-anchor="middle">{t["g_per_m"]:.1f} g/m</text>')
+        o.append(f'<text x="{cx}" y="{cy + 82}" fill="var(--mut)" font-size="11" text-anchor="middle">buckles at {t["buckle"]:.0f} N ({pair["L"]} mm)</text>')
+    o.append('</svg>')
+    return "".join(o)
+
+
+def carbon_block(cb):
+    if not cb:
+        return '<p class="muted">Not picked yet.</p>'
+    cards = []
+    for it in cb.get("items") or []:
+        rows = "".join(f'<tr><td data-l="Option"><b>{T(r["name"])}</b></td><td data-l="Size">{T(r["size"])}</td><td data-l="g/m">{T(r["gpm"])}</td>'
+                       f'<td data-l="Buckling">{T(r["buckle"])}</td><td data-l="Price">{T(r["price"])}</td><td data-l="Note">{T(r["note"])}</td></tr>'
+                       for r in it.get("rows") or [])
+        cards.append(f'<div class="col"><h3>{T(it["title"])}</h3>{tube_svg(it["pair"])}<p>{T(it.get("what"))}</p>'
+                     f'<div class="scroll"><table class="up stack"><thead><tr><th scope="col">Option</th><th scope="col">OD x ID</th>'
+                     f'<th scope="col">g/m</th><th scope="col">Buckling</th><th scope="col">Price</th><th scope="col">Note</th></tr></thead>'
+                     f'<tbody>{rows}</tbody></table></div><p class="muted">{T(it.get("note"))}</p></div>')
+    return f'<p class="lede">{T(cb.get("lede"))}</p><div class="cols">{"".join(cards)}</div>'
+
+
 def render(metrics, content, mans, cur_mans, cfg, problems):
     srcs = content.get("sources") or []
     srcmap = {}
@@ -903,6 +940,7 @@ def render(metrics, content, mans, cur_mans, cfg, problems):
     hd["WEIGHT"] = weight_block(content.get("weight"))
     hd["SENSORS"] = sensors_block(content.get("sensors"))
     hd["FIXES"] = fixes_block(content.get("fixes"))
+    hd["CARBON"] = carbon_block(content.get("carbon"))
     hd["PARTS"] = "".join(parts_block(d, mans.get(d["key"]), cur_mans.get(d["key"]), dcs.get(d["key"]) or {}) for d in DRONES)
     def wiring_block(drone, dc):
         rows = dc.get("wiring") or []
