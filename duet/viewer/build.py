@@ -513,7 +513,8 @@ def key_figures(metrics, drones_present):
     return "".join(out)
 
 
-def compare_table(drone, rows):
+def compare_table(drone, rows, behind=None):
+    behind = behind or {}
     if not rows: return f'<p class="muted">No metrics for the {T(drone["name"])} yet.</p>'
     order = {}
     for r in rows: order.setdefault(r.get("group") or "", len(order))
@@ -540,6 +541,8 @@ def compare_table(drone, rows):
         mark = {"win": '<span class="mk win">Duet better</span>', "loss": '<span class="mk loss">Duet worse</span>',
                 "same": '<span class="mk same">Same</span>', "na": '<span class="mk na">Not measured</span>'}[v]
         note = f'<div class="mnote">{T(r.get("note"))}</div>' if r.get("note") else ""
+        if v == "loss" and behind.get(r.get("metric")):
+            note += f'<div class="mnote mwhy"><b>Why the Duet is behind:</b> {T(behind[r.get("metric")])}</div>'
         better = "lower is better" if r.get("better", "lower") == "lower" else "higher is better"
         body.append(
             f'<tr class="r-{v}"><td data-l="Metric"><div class="mname">{T(r.get("metric"))}</div><div class="mbetter">{better}</div>{note}</td>'
@@ -648,7 +651,7 @@ def render(metrics, content, mans, cur_mans, cfg, problems):
     hd["HEADLINE"] = T(content.get("headline") or "")
     hd["SUBTITLE"] = T(content.get("subtitle") or "")
     hd["KEYFIG"] = key_figures(metrics, mans)
-    hd["COMPARE"] = "".join(f'<div class="cmpd">{compare_table(d, metrics.get(d["key"]) or [])}</div>' for d in DRONES)
+    hd["COMPARE"] = "".join(f'<div class="cmpd">{compare_table(d, metrics.get(d["key"]) or [], ((content.get("drones") or {}).get(d["key"]) or {}).get("behind"))}</div>' for d in DRONES)
     hd["CHANGES"] = "".join(changes_block(d, dcs.get(d["key"]) or {}, srcmap) for d in DRONES)
     inn = content.get("innovations") or []
     hd["INNOV"] = "".join(

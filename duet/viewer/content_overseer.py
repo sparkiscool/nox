@@ -138,7 +138,7 @@ for r in lost:
     m = (r.get("metric") or r["key"]).rstrip(".")
     lines.append(f"Behind the current Overseer on {m[0].lower() + m[1:]}: Duet {fv(r['duet'])}{u}, current {fv(r['current'])}{u}. "
                  + WHY.get(r["key"], "Being worked on."))
-O["unverified"] = O["unverified"] + lines
+O["behind"] = {(r.get("metric") or r["key"]): WHY[r["key"]] for r in lost if r["key"] in WHY}
 
 sw, sl = score(CMP["scout"]["rows"])
 ow, ol = score(CMP["overseer"]["rows"])

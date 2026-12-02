@@ -120,6 +120,7 @@ for r in lost:
     u = f" {un}" if un and len(un) < 12 and un not in ("count",) else ""
     fv = lambda x: (f"{x:.0f}" if abs(x) >= 1000 else f"{x:g}") if isinstance(x, float) else str(x)
     lines.append(f"Behind v5 on {(r.get('metric') or r['key']).rstrip('.')[0].lower() + (r.get('metric') or r['key']).rstrip('.')[1:]}: Duet {fv(r['duet'])}{u}, v5 {fv(r['current'])}{u}. " + WHY.get(r["key"], "Being worked on."))
-S["unverified"] = S["unverified"][:3] + lines
+S["unverified"] = S["unverified"][:3]
+S["behind"] = {(r.get("metric") or r["key"]): WHY[r["key"]] for r in lost if r["key"] in WHY}
 json.dump(C, open("/home/user/nox/duet/viewer/content.json", "w"), indent=1)
 print(len(lines), "behind lines")

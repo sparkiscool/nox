@@ -83,19 +83,7 @@
    "unverified": [
     "Every crash and vibration number comes from a beam model of the frame with estimated masses (tag E). Nothing has been drop tested.",
     "Motor KV is assumed 3000 for both designs; the maker's table at that KV sets the propulsion numbers.",
-    "The TPU domes' stiffness (120 N/mm over a 3.5 mm stroke) is a design target. One squash test on a printed dome before flight would confirm it.",
-    "Behind v5 on frame modes the 1P band sweeps through: Duet 3, v5 2. The stiffer frame lifts three modes (226, 270 and 396 Hz) into the band the props sweep between hover and full throttle; v5 has two. The FC sits on soft grommets either way, and the camera mount's own mode (160 Hz) is below the band.",
-    "Behind v5 on largest cage opening: Duet 85.8 mm, v5 73.5 mm. The four big roof triangles along the cage's flat sides are the largest openings; splitting them takes four more nodes and eight more rods, which would cost about 30 g and the mass win. A crossed Kevlar line in each of those four triangles (see the upgrades) would close them for about a gram.",
-    "Behind v5 on largest ball (radius) that can reach a motor: Duet 39.79 mm, v5 39.18 mm. Under 1 mm apart: the ball comes up through the front floor triangle, under a front pod.",
-    "Behind v5 on largest ball (radius) that can reach a prop: Duet 55.37 mm, v5 47.87 mm. Same cause: the largest ball that reaches a prop comes in through one of those four roof triangles. v5's smaller number is through an open cage (its shell is not closed, and probes reach its parts). The Kevlar cross in the upgrades fixes this one too.",
-    "Behind v5 on hull volume: Duet 10.044 L, v5 8.134 L. The cage keeps every prop 12 mm from its rods (the repo rule) and closes underneath, so the hull is bigger than v5's open cage.",
-    "Behind v5 on downwash blocked by the frame: Duet 9.94 %, v5 7.584 %. A closed floor and three-rod pods put more carbon under the props than v5's open frame (estimate; the thrust numbers above already carry it).",
-    "Behind v5 on print time, every part: Duet 30.26 h, v5 25.13 h. The 24 cage nodes take 15 h and the 20 TPU domes 4 h (one plate); v5's open cage has fewer, simpler nodes.",
-    "Behind v5 on overhang area past 45 deg: Duet 28111 mm\u00b2, v5 15569 mm\u00b2. Almost half is the cage nodes: each prints standing on one socket end (the repo's largest face down), so the other sockets overhang. The core's deck and floor are most of the rest.",
-    "Behind v5 on support volume: Duet 84.64 cm\u00b3, v5 27.58 cm\u00b3. The cage nodes (40 cm3, tree supports under their sockets) and the core's closed box (26 cm3).",
-    "Behind v5 on printed parts: Duet 54 instances, v5 32 instances. The 20 TPU domes. Without them the Duet Scout is 34 prints against 32, and the domes come from 3 files.",
-    "Behind v5 on carbon pieces to cut: Duet 90 pieces, v5 79 pieces. A closed cage (65 shell rods) where v5's is open.",
-    "Behind v5 on carbon length: Duet 9.422 m, v5 7.161 m. Same: the closed cage and the three-rod pods."
+    "The TPU domes' stiffness (120 N/mm over a 3.5 mm stroke) is a design target. One squash test on a printed dome before flight would confirm it."
    ],
    "parts_note": "Rods are 3 mm carbon except four 6 x 4 tubes and the 6 x 4 camera boom; nodes, core, pods and head print in PCTG; the 20 domes and the two pack slings print in TPU 95A (3 dome files).",
    "wiring": [
@@ -135,7 +123,21 @@
      "what": "3000 KV motors",
      "how": "At full throttle each motor draws about 30 A (the AIO's ESC is rated 35 A, about 120 A in total, which the pack can't feed for long). Cap it in ArduPilot: MOT_BAT_CURR_MAX about 60 A, or MOT_SPIN_MAX about 0.85. Hover is about 3.3 A a motor at 31 % throttle."
     }
-   ]
+   ],
+   "behind": {
+    "Frame modes the 1P band sweeps through": "The stiffer frame lifts three modes (226, 270 and 396 Hz) into the band the props sweep between hover and full throttle; v5 has two. The FC sits on soft grommets either way, and the camera mount's own mode (160 Hz) is below the band.",
+    "Largest cage opening": "The four big roof triangles along the cage's flat sides are the largest openings; splitting them takes four more nodes and eight more rods, which would cost about 30 g and the mass win. A crossed Kevlar line in each of those four triangles (see the upgrades) would close them for about a gram.",
+    "Largest ball (radius) that can reach a motor": "Under 1 mm apart: the ball comes up through the front floor triangle, under a front pod.",
+    "Largest ball (radius) that can reach a prop": "Same cause: the largest ball that reaches a prop comes in through one of those four roof triangles. v5's smaller number is through an open cage (its shell is not closed, and probes reach its parts). The Kevlar cross in the upgrades fixes this one too.",
+    "Hull volume": "The cage keeps every prop 12 mm from its rods (the repo rule) and closes underneath, so the hull is bigger than v5's open cage.",
+    "Downwash blocked by the frame": "A closed floor and three-rod pods put more carbon under the props than v5's open frame (estimate; the thrust numbers above already carry it).",
+    "Print time, every part": "The 24 cage nodes take 15 h and the 20 TPU domes 4 h (one plate); v5's open cage has fewer, simpler nodes.",
+    "Overhang area past 45 deg": "Almost half is the cage nodes: each prints standing on one socket end (the repo's largest face down), so the other sockets overhang. The core's deck and floor are most of the rest.",
+    "Support volume": "The cage nodes (40 cm3, tree supports under their sockets) and the core's closed box (26 cm3).",
+    "Printed parts": "The 20 TPU domes. Without them the Duet Scout is 34 prints against 32, and the domes come from 3 files.",
+    "Carbon pieces to cut": "A closed cage (65 shell rods) where v5's is open.",
+    "Carbon length": "Same: the closed cage and the three-rod pods."
+   }
   },
   "overseer": {
    "name": "Overseer",
@@ -212,18 +214,7 @@
     "Hole patterns, the power shelf and the mounts are drawn to datasheet numbers, not fitted to the real boards.",
     "With the pack out, the CG moves 29 mm off the thrust axis: the L2 at the nose has only the pack to balance it, and there is no ballast.",
     "The L2 mount's first mode beats the current design but both miss the 100 Hz rule: the 230 g L2 rocks on its head truss.",
-    "The bottom opening and the new cage were not checked against the box's funnel.",
-    "Behind the current Overseer on cage ahead of the electronics and camera: Duet 13.25 mm, current 22.28 mm. The least margin is at the L2, which sits outside the cage by rule so nothing of the drone is in its field. The nearest cage member is the roof's front edge, beyond the L2's top and just outside its field cone, so it still holds the 3 mm rule.",
-    "Behind the current Overseer on crash probes: cage ahead of every protected part: Duet 2.83 mm, current 16.49 mm. Set by the flow sensor, which has to hang under the keel node to see the ground, so its tray lip sits only a few mm ahead of it. Both designs pass: no probe reaches a protected part.",
-    "Behind the current Overseer on largest ball (radius) that can reach the body: Duet 105.5 mm, current 93.3 mm. The pack drops out through one large opening in the floor. The probe counts only cage members as shields, not the pack hanging in that opening, so the ball comes up through it to the Pi's underside.",
-    "Behind the current Overseer on hull volume: Duet 71.71 L, current 68.899 L. The disk cage spans the props with the 12 mm keep-out and the L2 stands ahead of the front flat, so the hull is a little bigger even though the drone is 24 mm lower (208 against 232 mm).",
-    "Behind the current Overseer on overhang area past 45 deg: Duet 85882 mm\u00b2, current 74497 mm\u00b2. The 20 TPU crush domes and the round socket hubs on every node have downward faces.",
-    "Behind the current Overseer on support volume: Duet 364.12 cm\u00b3, current 140.56 cm\u00b3. Same cause: the domes and the node hubs print on tree supports (this one is an estimate).",
-    "Behind the current Overseer on printed parts: Duet 53, current 34. The 20 crushers are separate TPU prints, and the space frame has 23 printed nodes where the current Overseer has printed arms and plates.",
-    "Behind the current Overseer on distinct print files: Duet 30, current 23. Four crusher files plus the nodes; every left node prints from its right twin's file (mirror in the slicer).",
-    "Behind the current Overseer on carbon pieces to cut: Duet 92, current 77. Tubes do the work the current printed arms do: pod braces, legs, ties and the 12 head booms. The drone is still lighter.",
-    "Behind the current Overseer on carbon length: Duet 18.813 m, current 16.018 m. Same cause. This counts node centre to node centre; the tubes as cut total 16.1 m.",
-    "Behind the current Overseer on cage to prop keep-out, least gap: Duet 10.09 mm, current 14.53 mm. The roof sits low over the props to keep the drone 24 mm shorter, and the roof diamond's two nodes reach out over the props. The body's own gap is the win above."
+    "The bottom opening and the new cage were not checked against the box's funnel."
    ],
    "parts_note": "Every carbon member is a 6 x 4 tube (92 pieces, 16.1 m cut). The core, head mount, pack cartridge, pods and 23 nodes print in PCTG; the 20 crushers and the two pack bands print in TPU 95A.",
    "wiring": [
@@ -259,7 +250,20 @@
      "what": "Wire bundle",
      "how": "The core's bundle runs in the 8 mm space under the boards."
     }
-   ]
+   ],
+   "behind": {
+    "Cage ahead of the electronics and camera": "The least margin is at the L2, which sits outside the cage by rule so nothing of the drone is in its field. The nearest cage member is the roof's front edge, beyond the L2's top and just outside its field cone, so it still holds the 3 mm rule.",
+    "Crash probes: cage ahead of every protected part": "Set by the flow sensor, which has to hang under the keel node to see the ground, so its tray lip sits only a few mm ahead of it. Both designs pass: no probe reaches a protected part.",
+    "Largest ball (radius) that can reach the body": "The pack drops out through one large opening in the floor. The probe counts only cage members as shields, not the pack hanging in that opening, so the ball comes up through it to the Pi's underside.",
+    "Hull volume": "The disk cage spans the props with the 12 mm keep-out and the L2 stands ahead of the front flat, so the hull is a little bigger even though the drone is 24 mm lower (208 against 232 mm).",
+    "Overhang area past 45 deg": "The 20 TPU crush domes and the round socket hubs on every node have downward faces.",
+    "Support volume": "Same cause: the domes and the node hubs print on tree supports (this one is an estimate).",
+    "Printed parts": "The 20 crushers are separate TPU prints, and the space frame has 23 printed nodes where the current Overseer has printed arms and plates.",
+    "Distinct print files": "Four crusher files plus the nodes; every left node prints from its right twin's file (mirror in the slicer).",
+    "Carbon pieces to cut": "Tubes do the work the current printed arms do: pod braces, legs, ties and the 12 head booms. The drone is still lighter.",
+    "Carbon length": "Same cause. This counts node centre to node centre; the tubes as cut total 16.1 m.",
+    "Cage to prop keep-out, least gap": "The roof sits low over the props to keep the drone 24 mm shorter, and the roof diamond's two nodes reach out over the props. The body's own gap is the win above."
+   }
   }
  },
  "innovations": [
@@ -509,5 +513,5 @@
    "url": "https://ntrs.nasa.gov/api/citations/20205002854/downloads/ASC2020%2020205002854%20Paper%20Final.pdf"
   }
  ],
- "updated": "2026-12-02T15:09:38Z"
+ "updated": "2026-12-02T15:13:56Z"
 }
