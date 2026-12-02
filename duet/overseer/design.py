@@ -22,7 +22,11 @@ The idea (the Scout Duet's, sized up):
      are too stiff to be springs). One file per dome size (four files for 20 domes).
   5. L2 at the nose, outside the cage, nothing of the drone in its 75 deg field; its mount is a braced truss (12 tubes: 2 to
      the core, 2 to the keel node BM, 8 to the cage's front nodes), never a stalk. The body (core and pack) sits behind the thrust centre to balance it,
-     inside the wash-free strip along the x axis. The flow sensor hangs under node BM, ahead of the pack, looking down.
+     inside the wash-free strip along the x axis. The flow sensor hangs under node BM, ahead of the pack, looking down, inside
+     a printed skirt that stands 14 mm under its face (the crash probes reach it last).
+  6. Round 3: the L2 mode (the whole cage pitching on the core about the keel) is braced by a keel diagonal R0-CBF and two
+     front-feet ties K0-CBR+, K3-CBR- (45.8 -> 78.5 Hz, F); the roof ring is 37 mm up and the side and rear flats 1 mm wider
+     so the cage leads the L2 by 23.5 mm and every prop disc by 17 mm or more; DIAG sits at its buckling floor (0.982).
 Frame: x nose, y left, z up; prop plane z 0, thrust centre (0, 0, 0). Units mm, g, N.
 Run: python3 -m duet.overseer.design  (from /home/user/nox) -> duet/overseer/overseer_duet.assembly.json, .frame.json, meshes/
 """
@@ -50,17 +54,23 @@ P = dict(
     CLR=12.0,                    # rod surface to swept band (the repo's 12 mm rule)
     MOTOR_H=26.0, MOTOR_R=13.85, PROP_GAP=11.0,   # X2216 II body (baseline mesh M): base z -37, top -11, prop plane 0
     PAD_T=5.0, PAD_R=16.0,
-    FLAT=283.0, DIAG=341.0,      # cage octagon: axis flats / diagonal flats (>= 139.5 + 127 + 12 + 3 and 197.3 + 142)
-    ZT=26.0, ZB=-100.0,          # roof ring (over the props) and rim ring (low: the floor ring is then nearly flat, so the
-                                 # one bottom opening has no side slots, and a side hit splits 60 / 40 rim / roof, not 80 / 20)
+    FLAT=284.6, DIAG=339.5,      # cage octagon: front flat / diagonal flats (>= 139.5 + 127 + 12 + 3 and 197.3 + 142). The front
+    # flat stops at 284.6: past it the head's booms to T0 / T7 clip the L2's envelope (284.8: 0.99 mm3) and the cameras' fields
+    # close in (285: 0.36 mm out). DIAG at its floor: the roof's 392 mm side edges are the members nearest buckling (T3)
+    FLAT_Y=285.6, FLAT_R=285.6,  # side and rear flats: 1 mm wider than the front, so a crash probe meets the cage 16.75 mm or more
+    # before any prop disc's rim (16.5 is the baseline's; at 284.6 all round prop 1 read 16.49)
+    ZT=37.0, ZB=-100.0,          # roof ring (over the props) and rim ring (low: the floor ring is then nearly flat, so the
+                                 # one bottom opening has no side slots, and a side hit splits 60 / 40 rim / roof, not 80 / 20).
+    # The roof at 37 (26 before): an up-and-forward hit meets the front roof domes 23.5 mm before the L2's top (22.3 is the baseline's)
     RD=105.0,                    # roof diamond on the axes (its ties drop to the core inside the free cross)
     ZP=-50.0,                    # pod node centre (pad -42..-37 under the motor)
-    CBF_DX=16.0,                 # front floor-tie hub ahead of the core's front (the pack overhangs the core by 6.4)
+    CBF_DX=4.0,                  # front floor-tie hub 4 ahead of the core's front, over the pack's front edge (its hub 3.3 over the
+    # pack's top): with the keel diagonal's sleeve on it the core is 179.4 long (16 made it 198, over the bed)
     ZK=-118.0,                   # foot node centre; its crusher reaches FOOT_L lower
     CORE=dict(L=130.0, w=34.0, z0=-66.0, z1=-20.0),   # printed core (spine in the wash-free strip)
     PACK=dict(L=138.0, W=47.0, H=48.0, m=475.0, ztop=-72.0),       # Zeee 4S 5200 (brief E)
     XP=-133.83,                  # pack centre x: solved for balance by balanced() with XP None (-133.83 on this build); held
-    # here so the print files stay the solid-checked ones (the flow sensor, wire bundle, head notch and floor-tie sockets changed after: CG 0.31 mm off)
+    # here so the print files stay the solid-checked ones (round 3 build: CG 0.12 mm off the thrust axis, pack in)
     PRELOAD_G=10.0, STROKE=12.0, K_AFTER=9.0,                      # floating seat (E): two closed bands 2.4 x 8, 250 long, 5 % pre-stretch
     L2=dict(base=(300.0, 0.0, -20.0), tilt=15.0, side=75.0, h=65.0, m=230.0, half=75.0),   # base 17 mm ahead of the front
     # flat: the front rim node B7 (283) then sits clear behind the field cone and carries its own dome
@@ -83,13 +93,20 @@ P = dict(
     # Pi by 76 mm3 a side and stood 10.1 mm from the band); its bore axis stays 8.6 mm off the CRU pod-arm bore's (2.4 mm of wall)
     CTR=(-107.5, 9.2), CTF_D=7.0,           # rear roof tie's core node: x, depth under the core's top (over the Pi, beside the power shelf)
     SEC=dict(brace="tube64", tie="tube64"),    # frame model (T3): 3 mm rods buckle in every crash case they carry
+    KEEL_DIAG=True, KEEL_SEC="tube64t",       # keel diagonal R0-CBF (12 mm sockets: the core stays in the bed)
+    FOOT_TIE="CBR", FOOT_SEC="tube64t",       # front feet to the core's rear floor hubs (12 mm sockets: 5 g lighter)
+    SKIRT_D=14.0, SKIRT_R=40.0,               # flow sensor skirt: depth under the sensor's face, rim radius
+    B7_IN=0.75,                               # nose rim node 0.75 aft: the HU to B7 booms clear the L2 (0.35 mm3 clip at 0); probes hold 17.46
 )
 QUADS = ((1, 1), (-1, 1), (-1, -1), (1, -1))
 
 
-def octagon(flat, diag):
-    a = diag * np.sqrt(2) - flat
-    return np.array([(flat, a), (a, flat), (-a, flat), (-flat, a), (-flat, -a), (-a, -flat), (a, -flat), (flat, -a)])
+def octagon(flat, diag, fy=None, fr=None):
+    """the cage's octagon: front flat x = flat, side flats y = +-fy, rear flat x = -fr (each defaults to flat), the four diagonal
+    flats at diag; left-right mirror symmetric"""
+    fy = flat if fy is None else fy; fr = flat if fr is None else fr; d2 = diag * np.sqrt(2)
+    af, ay, ar = d2 - flat, d2 - fy, d2 - fr
+    return np.array([(flat, af), (ay, fy), (-ay, fy), (-fr, ar), (-fr, -ar), (-ay, -fy), (ay, -fy), (flat, -af)])
 
 
 def core_box(p):
@@ -255,12 +272,12 @@ def build(p=P, outdir=HERE):
     C = core_box(p)
 
     # ---- cage: roof ring T (octagon vertices), rim B (edge midpoints: B0 diag ++, B1 axis +y, ..., B7 axis +x), roof diamond R
-    oc = octagon(p["FLAT"], p["DIAG"])
+    oc = octagon(p["FLAT"], p["DIAG"], p.get("FLAT_Y"), p.get("FLAT_R"))
     for k, (x, y) in enumerate(oc):
         D.node(f"T{k}", [x, y, p["ZT"]], "cage")
     mids = (oc + np.roll(oc, -1, axis=0)) / 2
     for k, (x, y) in enumerate(mids):
-        D.node(f"B{k}", [x, y, p["ZB"]], "cage")
+        D.node(f"B{k}", [x - (p.get("B7_IN", 0.0) if k == 7 else 0.0), y, p["ZB"]], "cage")
     rd = p["RD"]
     for k, (x, y) in ((0, (rd, 0)), (2, (-rd, 0))):                      # roof spine nodes on the mirror plane
         D.node(f"R{k}", [x, y, p["ZT"]], "cage")
@@ -339,12 +356,23 @@ def build(p=P, outdir=HERE):
         # triangle (pod, foot, core) is closed and steep, and the cage's pitch is held at +-139.5; under the arm (its shadow)
     # roof ties (through the free cross) and floor ties (along the axes, wash-free under the props)
     st = p["SEC"]["tie"]
-    D.member("R0", "CTF", st, "tie"); D.member("R2", "CTR", "tube64t", "tie")
+    D.member("R2", "CTR", "tube64t", "tie")
     D.member("R2", "CTF", "tube64s", "tie")                                    # the roof's V into the core (pitch); as a 3 mm rod it
     # halves the ties' socket side load but drops the L2 head mode under 44.5 Hz (T5), so it stays a tube
     D.member(B(7), "BM", st, "tie"); D.member("BM", "R0", st, "tie")
+    # the keel's diagonal: R0 down to the nose hub CBF closes the keel quad (CBF, BM, R0 and the core) into two triangles. The
+    # old R0-CTF tie ran 16 deg off the spine R0-R2, so the roof's front and the head hung on a near-mechanism: the L2's first
+    # mode (T5) was the whole cage pitching on the core at 45.8 Hz; R0-CBF alone makes it 61.5, and the ties' socket loads drop
+    keel = "CBF" if p.get("FLOOR_TIES", True) and p.get("KEEL_DIAG", True) else "CTF"
+    D.member("R0", keel, p.get("KEEL_SEC", st), "tie")
     if p.get("FLOOR_TIES", True):
         D.member("BM", "CBF", "tube64t", "tie")
+        # the front feet to the core's rear floor hubs (K0-CBR+, K3-CBR-): the first ties off the cage's pitch pivot (every other tie
+        # points at the core). With the keel diagonal they lift the L2 mode from 45.8 to 78.5 Hz for 28 g and two carbon cuts
+        # (0.72 m); they run under the core's sides, above the pack's drop (|y| 35 or more)
+        if p.get("FOOT_TIE"):
+            fs = p.get("FOOT_SEC", "tube64")
+            D.member("K0", f"{p['FOOT_TIE']}+", fs, "tie"); D.member("K3", f"{p['FOOT_TIE']}-", fs, "tie")
         D.member(B(3), "CBR+", "tube64t", "tie"); D.member(B(3), "CBR-", "tube64t", "tie")
     D.member(B(1), "CSL+", st, "tie"); D.member(B(5), "CSL-", st, "tie")
     # head truss: 4 tubes back to the core's front corners, 4 to the cage's front nodes
@@ -446,12 +474,31 @@ def make_parts(D, props, p):
             continue
         extra = socket_webs(D, n)
         if n == "BM":                                   # flow sensor tray under the hub: clear view down through the floor opening
-            c = v["p"]; zt_ = c[2] - 9.0                 # tray 4 thick; a 2.4 lip round the sensor reaches 2.5 below its face, so
-            # every edge or post that could touch the sensor (outside the straight-down view) meets the lip (node = cage) first
-            lip = G.diff(G.rbox([c[0] - 10.0, -10.0, zt_ - 4.0 - 5.5], [c[0] + 10.0, 10.0, zt_ - 3.5], 1.0),
-                         [G.box([c[0] - 7.6, -7.6, zt_ - 11.0], [c[0] + 7.6, 7.6, zt_ - 3.0]),
-                          G.box([c[0] - 11.0, -2.5, zt_ - 6.5], [c[0] - 7.0, 2.5, zt_ - 3.0])])     # lead notch, aft wall
-            extra += [G.cyl(c, [c[0], c[1], zt_ - 1.0], 5.0), G.rbox([c[0] - 10.0, -10.0, zt_ - 4.0], [c[0] + 10.0, 10.0, zt_], 1.0), lip]
+            c = v["p"]; zt_ = c[2] - 9.0                 # tray 4 thick, the sensor's face 3 under it
+            if p.get("SKIRT", True):
+                # a conical skirt round the sensor (PCTG, 3.0 radial = 2.4 normal wall): SKIRT_D deep under the sensor's face, its
+                # inside 2.4 mm or more outside the sensor's 40 deg view cone (taken from the face's corners) down to its rim. Every edge
+                # or post outside that cone meets the rim 16.5 mm or more before the sensor (the 2.5 mm lip it replaces gave 2.8)
+                dk = p.get("SKIRT_D", 14.0); zr = zt_ - 7.0 - dk; tn = np.tan(40.0 * DEG)
+                ro = p.get("SKIRT_R", 40.0)                                                       # rim outside radius
+                k = (ro - 16.0) / dk; dz = 2.4 * np.hypot(1.0, k) / k                            # 2.4 normal wall
+                assert ro - 16.0 * 0 - k * dz >= 7.0 * np.sqrt(2) + tn * dk + 2.0, "skirt in the flow sensor's view"
+                collar = G.diff(G.cyl([c[0], 0.0, zt_ - 2.0], [c[0], 0.0, zt_ - 8.0], 16.0, seg=48),
+                                [G.cyl([c[0], 0.0, zt_ - 1.9], [c[0], 0.0, zt_ - 8.1], 11.0, seg=48)])
+                view = G.cyl([c[0], 0.0, zt_ - 6.9], [c[0], 0.0, zr - 1.0], 11.0, 7.0 * np.sqrt(2) + tn * (dk + 1.0) + 2.0, seg=48)
+                skirt = G.diff(G.cyl([c[0], 0.0, zt_ - 7.0], [c[0], 0.0, zr], 16.0, ro, seg=48),
+                               [G.cyl([c[0], 0.0, zt_ - 7.0 - dz], [c[0], 0.0, zr - dz], 16.0, ro, seg=48), view])
+                rim = G.diff(G.cyl([c[0], 0.0, zr], [c[0], 0.0, zr + 3.0], ro + 0.5, seg=48),
+                             [G.cyl([c[0], 0.0, zr - 0.1], [c[0], 0.0, zr + 3.1], ro - k * dz - 1.5, seg=48)])   # square bead: no knife rim
+                skirt = G.union([collar, skirt, rim])
+                skirt = G.diff(skirt, [G.box([c[0] - 18.0, -2.5, zt_ - 8.0], [c[0] - 9.0, 2.5, zt_ - 3.5])])   # lead notch, aft
+                extra += [G.cyl(c, [c[0], c[1], zt_ - 1.0], 5.0), G.cyl([c[0], 0.0, zt_ - 4.0], [c[0], 0.0, zt_], 16.0, seg=48),
+                          skirt]
+            else:
+                lip = G.diff(G.rbox([c[0] - 10.0, -10.0, zt_ - 4.0 - 5.5], [c[0] + 10.0, 10.0, zt_ - 3.5], 1.0),
+                             [G.box([c[0] - 7.6, -7.6, zt_ - 11.0], [c[0] + 7.6, 7.6, zt_ - 3.0]),
+                              G.box([c[0] - 11.0, -2.5, zt_ - 6.5], [c[0] - 7.0, 2.5, zt_ - 3.0])])     # lead notch, aft wall
+                extra += [G.cyl(c, [c[0], c[1], zt_ - 1.0], 5.0), G.rbox([c[0] - 10.0, -10.0, zt_ - 4.0], [c[0] + 10.0, 10.0, zt_], 1.0), lip]
         if n in tips:
             q = tips[n]; key = (q["R"], q["wall"], q["theta"])
             if key not in seats:
@@ -590,7 +637,8 @@ def make_parts(D, props, p):
                      group="motors", note="SunnySky X2216 II 880 KV with screws (M)")
         D.bought_cyl(f"prop {k + 1} (1045 swept)", c + [0, 0, -p["HALF_T"]], c + [0, 0, p["HALF_T"]], p["R"], MASS["prop"], color="#9aa5b1",
                      group="props", note="1045 swept disc")
-        D.props.append(dict(centre=c.tolist(), axis=[0, 0, 1], r_mm=p["R"], half_t_mm=p["HALF_T"], motor=f"motor {k + 1}"))
+        D.props.append(dict(centre=c.tolist(), axis=[0, 0, 1], r_mm=p["R"], half_t_mm=p["HALF_T"], motor=f"motor {k + 1}",
+                            hub_r_mm=p["MOTOR_R"]))   # T7: the bell's own footprint (13.85), as the baseline overlay declares
     # ---- electronics (core): FC stack ahead, Pi aft, power and radio between
     zf = z0 + t + 8.0
     D.bought_box("FC stack (MicoAir743-Lite on 55A 4-in-1)", [xf - 18, -18, zf], [xf + 18, 18, zf + 14], MASS["fc"], color="#1b4332", group="core")
@@ -660,6 +708,8 @@ def make_parts(D, props, p):
                    # one space frame (arms, ties and booms included); the frame's own members stand for them in T7
                    mass_g=sum(r["mass_g"] for r in sel), group="carbon", color="#222222",
                    note=f"{len(sel)} pieces, {sum(r['cut_mm'] for r in sel):.0f} mm", tag="C")
+            if role != "cage":            # T7: every tube is also one of the frame's members, so its mesh never counts twice
+                D.parts[-1]["downwash"] = False
     n_joints = 2 * len(D.members)
     D.part("epoxy (E)", None, role="structure", material="epoxy", mass_g=n_joints * 0.08, cg=[x1 / 2, 0, -20], tag="E", group="carbon")
 
