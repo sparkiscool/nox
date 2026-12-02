@@ -10,9 +10,10 @@ f2 = lambda x: f"{x:.2f}" if isinstance(x, (int, float)) else str(x)
 f0 = lambda x: f"{x:.0f}" if isinstance(x, (int, float)) else str(x)
 
 S = C["drones"]["scout"]
-S["summary"] = ("A closed carbon cage shaped to the drone (an octagon round the props, a flat diamond roof tied down to the core, a floor "
-                "that is also the keel round the pack), motor pods on three rods each, a floating pack that drops out from below, a "
-                "braced camera head, and a TPU crush dome centred on every outer node.")
+S["summary"] = ("A closed carbon cage shaped to the drone (an octagon round the props, a flat roof tied down to the core, a floor "
+                "that is also the keel round the pack, every long edge split so no opening is bigger than v5's), motor pods on three "
+                "rods each, a floating pack that drops out from below, a braced camera head, and a TPU crush dome centred on every "
+                "outer node.")
 S["changes"] = [
     dict(rank=1, title="A TPU crush dome on every outer node, centred on the node",
          why="Each of the 20 outer nodes wears a printed TPU 95A dome that squashes 3.5 mm before the carbon sees the hit. The dome is a "
@@ -31,18 +32,28 @@ S["changes"] = [
               f"{v('M probe_failures','current')} to {v('M probe_failures','duet')}); body to prop band {f1(v('M prop_clearance_body_mm','current'))} "
               f"to {f1(v('M prop_clearance_body_mm','duet'))} mm; cage shell closed (v5's is open).",
          sources=["elios3", "flypat"]),
-    dict(rank=3, title="Motor pods held by three rods, not a cantilever arm",
+    dict(rank=3, title="Every long cage edge split, paid for with shorter sockets",
+         why="Three roof nodes sit at the middle of the long ring edges, one more on the nose line, and a pair of floor nodes under "
+             "the front pods, each tied in with two rods. That closes the big roof and floor cells a ball or a branch could come "
+             "through. The new nodes and rods cost about 27 g; 12 mm cage sockets instead of 15 mm take 19 g of it back, and the "
+             "glue joints still carry about half v5's load ratio.",
+         gain=f"Largest cage opening {f1(v('M shell_largest_cell_mm','current'))} to {f1(v('M shell_largest_cell_mm','duet'))} mm; "
+              f"largest ball that reaches a prop {f1(v('M sphere_probe_props_r_mm','current'))} to {f1(v('M sphere_probe_props_r_mm','duet'))} mm "
+              f"radius, a motor {f1(v('M sphere_probe_motors_r_mm','current'))} to {f1(v('M sphere_probe_motors_r_mm','duet'))} mm; socket "
+              f"pull-out {f2(v('T3 socket_pullout','current'))} to {f2(v('T3 socket_pullout','duet'))}.",
+         sources=["euler", "elios3", "bondgap"]),
+    dict(rank=4, title="Motor pods held by three rods, not a cantilever arm",
          why="Each pod is a node of a small truss: one rod to the core's end face, one to its side and one to the keel. A motor load "
              "becomes push and pull along rods instead of bending at an arm root.",
          gain=f"First frame mode {f0(v('T5 first_elastic_hz','current'))} to {f0(v('T5 first_elastic_hz','duet'))} Hz, motor mounts "
               f"{f0(v('T5 pod_first_mode_min_hz','duet'))} Hz, rod buckling ratio {f2(v('T3 euler','current'))} to {f2(v('T3 euler','duet'))}.",
          sources=["tubes", "vib", "mintchev"]),
-    dict(rank=4, title="Braced camera head, servo behind the camera",
+    dict(rank=5, title="Braced camera head, servo behind the camera",
          why="The camera and its tilt servo ride a 6 x 4 carbon boom with two 3 mm rods triangulating it back to the core's bottom "
              "corners, the same layout as v5 (servo centred, cradle tilting) but braced in every direction.",
          gain=f"Camera mount first mode {f0(v('T5 sensor_first_mode_min_hz','current'))} to {f0(v('T5 sensor_first_mode_min_hz','duet'))} Hz (rule: 100 Hz).",
          sources=["vib", "tubes"]),
-    dict(rank=5, title="Moment-free nodes and roof ties placed by the frame model",
+    dict(rank=6, title="Moment-free nodes and roof ties placed by the frame model",
          why="Every socket axis passes through its node's centre, so a rod's push or pull puts no twist on the glue line. The front "
              "roof tie lands low in the core's front frame and the rear roof node sits further aft, so a corner hit's racking bends the "
              "ties less; four members the model flagged are 6 x 4 tube.",
@@ -50,14 +61,14 @@ S["changes"] = [
               f"{f2(v('T3 socket_pullout','current'))} to {f2(v('T3 socket_pullout','duet'))}, worst rod stress {f2(v('T3 stress','current'))} "
               f"to {f2(v('T3 stress','duet'))} (1.0 = failure).",
          sources=["bondgap", "petgglue", "goodwinds"]),
-    dict(rank=6, title="Lighter, longer hover, same parts",
+    dict(rank=7, title="Lighter, longer hover, same parts",
          why="The cage hugs the props, no member is longer than it has to be, and the pack's position is solved for balance.",
          gain=f"All-up {f0(v('T1 mass_g','current'))} to {f0(v('T1 mass_g','duet'))} g (same allowances for leads, strap and screws as "
               f"v5), hover {f2(v('T2 hover_time_min','current'))} to {f2(v('T2 hover_time_min','duet'))} min, thrust to weight "
               f"{f2(v('T2 thrust_to_weight','current'))} to {f2(v('T2 thrust_to_weight','duet'))}, CG {f1(v('T1 cg_offset_mm','current'))} "
               f"to {f1(v('T1 cg_offset_mm','duet'))} mm off the thrust axis.",
          sources=["emax", "tw"]),
-    dict(rank=7, title="Mirror parts share one print file",
+    dict(rank=8, title="Mirror parts share one print file",
          why="Every left node is the exact mirror of its right twin and every dome of a size is the same print, so the slicer sees "
              "one file per shape and you print the pairs from it (mirror in the slicer).",
          gain=f"Files to slice {v('M distinct_printed_files','current')} to {v('M distinct_printed_files','duet')}; printed plastic "
@@ -97,18 +108,18 @@ json.dump(C, open("/home/user/nox/duet/viewer/content.json", "w"), indent=1)
 print("behind:", [(r["key"], r["current"], r["duet"]) for r in behind])
 
 WHY = {
-    "T5 modes_in_1P_band": "The stiffer frame lifts three modes (226, 270 and 396 Hz) into the band the props sweep between hover and full throttle; v5 has two. The FC sits on soft grommets either way, and the camera mount's own mode (160 Hz) is below the band.",
-    "M shell_largest_cell_mm": "The four big roof triangles along the cage's flat sides are the largest openings; splitting them takes four more nodes and eight more rods, which would cost about 30 g and the mass win. A crossed Kevlar line in each of those four triangles (see the upgrades) would close them for about a gram.",
-    "M sphere_probe_props_r_mm": "Same cause: the largest ball that reaches a prop comes in through one of those four roof triangles. v5's smaller number is through an open cage (its shell is not closed, and probes reach its parts). The Kevlar cross in the upgrades fixes this one too.",
-    "M sphere_probe_motors_r_mm": "Under 1 mm apart: the ball comes up through the front floor triangle, under a front pod.",
-    "M hull_L": "The cage keeps every prop 12 mm from its rods (the repo rule) and closes underneath, so the hull is bigger than v5's open cage.",
-    "M downwash_loss_pct": "A closed floor and three-rod pods put more carbon under the props than v5's open frame (estimate; the thrust numbers above already carry it).",
-    "M print_time_h": "The 24 cage nodes take 15 h and the 20 TPU domes 4 h (one plate); v5's open cage has fewer, simpler nodes.",
-    "M overhang_45_mm2": "Almost half is the cage nodes: each prints standing on one socket end (the repo's largest face down), so the other sockets overhang. The core's deck and floor are most of the rest.",
-    "M support_volume_cm3": "The cage nodes (40 cm3, tree supports under their sockets) and the core's closed box (26 cm3).",
-    "M printed_parts": "The 20 TPU domes. Without them the Duet Scout is 34 prints against 32, and the domes come from 3 files.",
-    "M carbon_cuts": "A closed cage (65 shell rods) where v5's is open.",
-    "M carbon_length_m": "Same: the closed cage and the three-rod pods.",
+    "T5 modes_in_1P_band": "The closed, stiffer frame has more modes between hover and full-throttle prop speed than v5's open one. Moving them out of the band means retuning the whole frame's stiffness, not one part. The FC sits on soft grommets either way, and the camera mount's own mode (160 Hz) is below the band.",
+    "M shell_largest_cell_mm": "The biggest roof triangles along the flat sides.",
+    "M sphere_probe_props_r_mm": "Through the biggest roof triangles.",
+    "M sphere_probe_motors_r_mm": "Through the front floor triangle under a front pod.",
+    "M hull_L": "The octagon is already as small as the 12 mm prop rule allows and the cage closes underneath, so a smaller hull needs a different cage shape than a closed one.",
+    "M downwash_loss_pct": "The closed floor, the keel and the floor nodes under the front pods put more carbon under the props than v5's open frame. Winning it needs a floor that stays out from under the props, which reopens the floor (estimate; the thrust numbers above already carry it).",
+    "M print_time_h": "About 30 socket nodes and 20 TPU domes; v5's open cage has fewer, simpler nodes.",
+    "M overhang_45_mm2": "Mostly the cage nodes: each prints standing on one socket end (the repo's largest face down), so the other sockets overhang.",
+    "M support_volume_cm3": "The cage nodes (tree supports under their sockets) and the core's closed box.",
+    "M printed_parts": "The 20 TPU domes and about 30 cage nodes. Fewer, bigger parts would reopen the large cage openings the Duet now wins on.",
+    "M carbon_cuts": "A closed cage with every long edge split. About 30 fewer rods would win this and reopen the big cells.",
+    "M carbon_length_m": "Same: the closed cage, the split edges and the three-rod pods.",
 }
 C = json.load(open("/home/user/nox/duet/viewer/content.json"))
 S = C["drones"]["scout"]

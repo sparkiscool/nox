@@ -171,7 +171,7 @@ if not any(d["title"].startswith("Every Overseer member") for d in C["decisions"
 for u in C["upgrades"]:
     if u["part"].startswith("Kevlar"):
         u["replaces"] = "Some diagonal rods (thread X bracing)"
-        u["gain"] = "Closes the Scout's four big roof triangles for about a gram each, or about 30 g off its cage as X bracing (estimate)."
+        u["gain"] = "About 30 g off the Scout's cage as X bracing in place of some diagonal rods (estimate)."
 if not any(u["part"].startswith("Thicker-wall") for u in C["upgrades"]):
     C["upgrades"].append(dict(
         part="Thicker-wall 6 mm tubes (or 8 x 6, if you allow it) for the Overseer's 12 head booms",

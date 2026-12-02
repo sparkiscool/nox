@@ -1,16 +1,16 @@
 {
- "headline": "Both Duet drones survive over three times the crash speed of the current ones in their worst direction (Scout 2.3 vs 0.7 m/s, Overseer 2.9 vs 0.8 m/s), weigh less and hover longer. The Scout wins 34 of 46 tests, the Overseer 33 of 44.",
+ "headline": "Both Duet drones survive over three times the crash speed of the current ones in their worst direction (Scout 2.6 vs 0.7 m/s, Overseer 2.9 vs 0.8 m/s), weigh less and hover longer. The Scout wins 37 of 46 tests, the Overseer 33 of 44.",
  "subtitle": "Both drones are redesigned with only the parts on hand, then put through the same simulated tests as the current designs. Every crash, mass and hover test is won, and every vibration test but one on the Scout. The tests still lost are mostly the size, print and carbon costs of a closed cage with crush domes, plus two clearance margins on the Overseer; each one is explained under its drone.",
  "drones": {
   "scout": {
    "name": "Scout",
-   "summary": "A closed carbon cage shaped to the drone (an octagon round the props, a flat diamond roof tied down to the core, a floor that is also the keel round the pack), motor pods on three rods each, a floating pack that drops out from below, a braced camera head, and a TPU crush dome centred on every outer node.",
+   "summary": "A closed carbon cage shaped to the drone (an octagon round the props, a flat roof tied down to the core, a floor that is also the keel round the pack, every long edge split so no opening is bigger than v5's), motor pods on three rods each, a floating pack that drops out from below, a braced camera head, and a TPU crush dome centred on every outer node.",
    "changes": [
     {
      "rank": 1,
      "title": "A TPU crush dome on every outer node, centred on the node",
      "why": "Each of the 20 outer nodes wears a printed TPU 95A dome that squashes 3.5 mm before the carbon sees the hit. The dome is a sphere sector centred on the node, so a hit from any side pushes straight through the node's centre and bends nothing. The rods behind it are sized so the dome always gives first, and it springs back for the next hit.",
-     "gain": "Survivable impact speed in the worst direction 0.70 to 2.31 m/s, mean 1.06 to 2.71 m/s, peak deceleration at 3 m/s 473 to 240 g (frame model, E).",
+     "gain": "Survivable impact speed in the worst direction 0.70 to 2.65 m/s, mean 1.06 to 2.94 m/s, peak deceleration at 3 m/s 473 to 236 g (frame model, E).",
      "sources": [
       "euler",
       "tpuhc",
@@ -30,9 +30,20 @@
     },
     {
      "rank": 3,
+     "title": "Every long cage edge split, paid for with shorter sockets",
+     "why": "Three roof nodes sit at the middle of the long ring edges, one more on the nose line, and a pair of floor nodes under the front pods, each tied in with two rods. That closes the big roof and floor cells a ball or a branch could come through. The new nodes and rods cost about 27 g; 12 mm cage sockets instead of 15 mm take 19 g of it back, and the glue joints still carry about half v5's load ratio.",
+     "gain": "Largest cage opening 73.5 to 71.2 mm; largest ball that reaches a prop 47.9 to 40.5 mm radius, a motor 39.2 to 34.8 mm; socket pull-out 0.35 to 0.18.",
+     "sources": [
+      "euler",
+      "elios3",
+      "bondgap"
+     ]
+    },
+    {
+     "rank": 4,
      "title": "Motor pods held by three rods, not a cantilever arm",
      "why": "Each pod is a node of a small truss: one rod to the core's end face, one to its side and one to the keel. A motor load becomes push and pull along rods instead of bending at an arm root.",
-     "gain": "First frame mode 104 to 161 Hz, motor mounts 540 Hz, rod buckling ratio 0.92 to 0.82.",
+     "gain": "First frame mode 104 to 159 Hz, motor mounts 538 Hz, rod buckling ratio 0.92 to 0.67.",
      "sources": [
       "tubes",
       "vib",
@@ -40,7 +51,7 @@
      ]
     },
     {
-     "rank": 4,
+     "rank": 5,
      "title": "Braced camera head, servo behind the camera",
      "why": "The camera and its tilt servo ride a 6 x 4 carbon boom with two 3 mm rods triangulating it back to the core's bottom corners, the same layout as v5 (servo centred, cradle tilting) but braced in every direction.",
      "gain": "Camera mount first mode 81 to 160 Hz (rule: 100 Hz).",
@@ -50,10 +61,10 @@
      ]
     },
     {
-     "rank": 5,
+     "rank": 6,
      "title": "Moment-free nodes and roof ties placed by the frame model",
      "why": "Every socket axis passes through its node's centre, so a rod's push or pull puts no twist on the glue line. The front roof tie lands low in the core's front frame and the rear roof node sits further aft, so a corner hit's racking bends the ties less; four members the model flagged are 6 x 4 tube.",
-     "gain": "Socket bending 0.46 to 0.17, socket pull-out 0.35 to 0.14, worst rod stress 0.19 to 0.19 (1.0 = failure).",
+     "gain": "Socket bending 0.46 to 0.17, socket pull-out 0.35 to 0.18, worst rod stress 0.19 to 0.19 (1.0 = failure).",
      "sources": [
       "bondgap",
       "petgglue",
@@ -61,20 +72,20 @@
      ]
     },
     {
-     "rank": 6,
+     "rank": 7,
      "title": "Lighter, longer hover, same parts",
      "why": "The cage hugs the props, no member is longer than it has to be, and the pack's position is solved for balance.",
-     "gain": "All-up 832 to 808 g (same allowances for leads, strap and screws as v5), hover 5.09 to 5.32 min, thrust to weight 4.51 to 4.64, CG 0.6 to 0.2 mm off the thrust axis.",
+     "gain": "All-up 832 to 816 g (same allowances for leads, strap and screws as v5), hover 5.09 to 5.24 min, thrust to weight 4.51 to 4.60, CG 0.6 to 0.1 mm off the thrust axis.",
      "sources": [
       "emax",
       "tw"
      ]
     },
     {
-     "rank": 7,
+     "rank": 8,
      "title": "Mirror parts share one print file",
      "why": "Every left node is the exact mirror of its right twin and every dome of a size is the same print, so the slicer sees one file per shape and you print the pairs from it (mirror in the slicer).",
-     "gain": "Files to slice 32 to 25; printed plastic 354 to 335 g.",
+     "gain": "Files to slice 32 to 28; printed plastic 354 to 336 g.",
      "sources": [
       "pctgtds"
      ]
@@ -125,18 +136,15 @@
     }
    ],
    "behind": {
-    "Frame modes the 1P band sweeps through": "The stiffer frame lifts three modes (226, 270 and 396 Hz) into the band the props sweep between hover and full throttle; v5 has two. The FC sits on soft grommets either way, and the camera mount's own mode (160 Hz) is below the band.",
-    "Largest cage opening": "The four big roof triangles along the cage's flat sides are the largest openings; splitting them takes four more nodes and eight more rods, which would cost about 30 g and the mass win. A crossed Kevlar line in each of those four triangles (see the upgrades) would close them for about a gram.",
-    "Largest ball (radius) that can reach a motor": "Under 1 mm apart: the ball comes up through the front floor triangle, under a front pod.",
-    "Largest ball (radius) that can reach a prop": "Same cause: the largest ball that reaches a prop comes in through one of those four roof triangles. v5's smaller number is through an open cage (its shell is not closed, and probes reach its parts). The Kevlar cross in the upgrades fixes this one too.",
-    "Hull volume": "The cage keeps every prop 12 mm from its rods (the repo rule) and closes underneath, so the hull is bigger than v5's open cage.",
-    "Downwash blocked by the frame": "A closed floor and three-rod pods put more carbon under the props than v5's open frame (estimate; the thrust numbers above already carry it).",
-    "Print time, every part": "The 24 cage nodes take 15 h and the 20 TPU domes 4 h (one plate); v5's open cage has fewer, simpler nodes.",
-    "Overhang area past 45 deg": "Almost half is the cage nodes: each prints standing on one socket end (the repo's largest face down), so the other sockets overhang. The core's deck and floor are most of the rest.",
-    "Support volume": "The cage nodes (40 cm3, tree supports under their sockets) and the core's closed box (26 cm3).",
-    "Printed parts": "The 20 TPU domes. Without them the Duet Scout is 34 prints against 32, and the domes come from 3 files.",
-    "Carbon pieces to cut": "A closed cage (65 shell rods) where v5's is open.",
-    "Carbon length": "Same: the closed cage and the three-rod pods."
+    "Frame modes the 1P band sweeps through": "The closed, stiffer frame has more modes between hover and full-throttle prop speed than v5's open one. Moving them out of the band means retuning the whole frame's stiffness, not one part. The FC sits on soft grommets either way, and the camera mount's own mode (160 Hz) is below the band.",
+    "Hull volume": "The octagon is already as small as the 12 mm prop rule allows and the cage closes underneath, so a smaller hull needs a different cage shape than a closed one.",
+    "Downwash blocked by the frame": "The closed floor, the keel and the floor nodes under the front pods put more carbon under the props than v5's open frame. Winning it needs a floor that stays out from under the props, which reopens the floor (estimate; the thrust numbers above already carry it).",
+    "Print time, every part": "About 30 socket nodes and 20 TPU domes; v5's open cage has fewer, simpler nodes.",
+    "Overhang area past 45 deg": "Mostly the cage nodes: each prints standing on one socket end (the repo's largest face down), so the other sockets overhang.",
+    "Support volume": "The cage nodes (tree supports under their sockets) and the core's closed box.",
+    "Printed parts": "The 20 TPU domes and about 30 cage nodes. Fewer, bigger parts would reopen the large cage openings the Duet now wins on.",
+    "Carbon pieces to cut": "A closed cage with every long edge split. About 30 fewer rods would win this and reopen the big cells.",
+    "Carbon length": "Same: the closed cage, the split edges and the three-rod pods."
    }
   },
   "overseer": {
@@ -334,7 +342,7 @@
    "part": "Kevlar or Vectran line",
    "replaces": "Some diagonal rods (thread X bracing)",
    "why": "Line only carries tension, so a crossed pair braces a panel for a few grams.",
-   "gain": "Closes the Scout's four big roof triangles for about a gram each, or about 30 g off its cage as X bracing (estimate).",
+   "gain": "About 30 g off the Scout's cage as X bracing in place of some diagonal rods (estimate).",
    "price_note": "about $10"
   },
   {
@@ -513,5 +521,5 @@
    "url": "https://ntrs.nasa.gov/api/citations/20205002854/downloads/ASC2020%2020205002854%20Paper%20Final.pdf"
   }
  ],
- "updated": "2026-12-02T15:13:56Z"
+ "updated": "2026-12-02T15:53:14Z"
 }
