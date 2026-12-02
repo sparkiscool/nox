@@ -2,7 +2,7 @@
  "design": "scout_v5_baseline",
  "frame": "/home/user/nox/duet/baseline/scout_v5.frame.json",
  "assembly": "/home/user/nox/duet/baseline/scout_v5.assembly.json",
- "generated": "2026-12-02 11:14",
+ "generated": "2026-12-02 22:08",
  "tags": "M mesh, C CAD, E estimate; frame-model results E (the repo's F), on C geometry and E masses",
  "frame_note": "Spark's Scout v5 frame model, exported from tools/scout_v5_shape.py frame_check -> tools/scout_cage_loads.py build() (repo commit 3390ad1). Repo assumptions kept: 3.0 rods, rigid joints, rigid core (chassis, arms, keel, pack, head), rotary inertia m x 25 (r 5), head stays excluded (tools/scout_v5_head_mount.py's).",
  "T1": {
@@ -144,41 +144,41 @@
    "tag": "E"
   },
   "V_nominal": 14.8,
-  "cage_thrust_factor": 1.04,
+  "cage_thrust_factor": 1.0821,
   "avionics_W": 7.0,
   "auw_g": 832.4,
   "hover_thrust_g_per_motor": {
-   "value": 216.4,
+   "value": 225.2,
    "tag": "E"
   },
   "hover_W_per_motor": {
-   "value": 50.5,
+   "value": 53.6,
    "tag": "E"
   },
   "hover_power_W": {
-   "value": 209.2,
+   "value": 221.4,
    "tag": "E"
   },
   "hover_current_A": {
-   "value": 14.13,
+   "value": 14.96,
    "tag": "E",
-   "per_motor_A": 3.42
+   "per_motor_A": 3.62
   },
   "hover_time_min": {
-   "value": 5.09,
+   "value": 4.81,
    "tag": "E",
    "usable": 0.8
   },
   "hover_rpm": {
-   "value": 13242,
+   "value": 13507,
    "tag": "E"
   },
   "hover_throttle": {
-   "value": 0.314,
+   "value": 0.32,
    "tag": "E"
   },
   "hover_g_per_W": {
-   "value": 4.28,
+   "value": 4.2,
    "tag": "E"
   },
   "hover_below_table": true,
@@ -190,41 +190,41 @@
    "rel_err": 0.2
   },
   "thrust_to_weight": {
-   "value": 4.51,
+   "value": 4.33,
    "tag": "E",
-   "low": 3.6,
-   "high": 5.41
+   "low": 3.46,
+   "high": 5.2
   },
   "max_auw_g_TW2": {
-   "value": 1875,
+   "value": 1802,
    "tag": "E"
   },
   "max_auw_g_TW2_5": {
-   "value": 1500,
+   "value": 1442,
    "tag": "E"
   },
   "by_kv": {
    "1600": {
-    "thrust_to_weight": 1.73,
-    "hover_throttle": 0.589
+    "thrust_to_weight": 1.67,
+    "hover_throttle": 0.6
    },
    "2000": {
-    "thrust_to_weight": 2.45,
-    "hover_throttle": 0.471
+    "thrust_to_weight": 2.35,
+    "hover_throttle": 0.48
    },
    "2400": {
-    "thrust_to_weight": 3.23,
-    "hover_throttle": 0.392
+    "thrust_to_weight": 3.11,
+    "hover_throttle": 0.4
    },
    "3000": {
-    "thrust_to_weight": 4.51,
-    "hover_throttle": 0.314
+    "thrust_to_weight": 4.33,
+    "hover_throttle": 0.32
    }
   },
   "excitation_hz": {
    "value": {
-    "hover_1P": 220.7,
-    "hover_blade_pass": 662.1,
+    "hover_1P": 225.1,
+    "hover_blade_pass": 675.4,
     "max_1P": 468.4,
     "max_blade_pass": 1405.3,
     "blades": 3,
@@ -245,7 +245,8 @@
     }
    },
    "tag": "E"
-  }
+  },
+  "cage_thrust_factor_source": "T7 downwash 7.58 % (measured, scout_v5.mesh.json): 1 / (1 - loss)"
  },
  "frame_model_mass_g": {
   "value": 881.1,
@@ -5715,25 +5716,6 @@
    ]
   }
  },
- "T4_chart_info": {
-  "note": "every member's Euler load from its alignment-chart K (rigid sockets K 0.5, soft sockets from k_theta); info only, the gate is the pinned run",
-  "v_survive_min_mps": {
-   "value": 0.698,
-   "dir": [
-    1.0,
-    0.0,
-    0.0
-   ],
-   "case": "impact dir (+1.00 +0.00 +0.00) on R0-R7-K4",
-   "failure": {
-    "lam": 115.762,
-    "check": "moment_i",
-    "where": "BN0-K0",
-    "util": 1.0
-   }
-  },
-  "v_survive_mean_mps": 0.994
- },
  "T5": {
   "free_free_hz": [
    104.3,
@@ -5807,18 +5789,10 @@
   ],
   "modes_in_rotor_bands": [
    {
-    "hz": 190.8,
-    "band": "1P",
-    "band_hz": [
-     220.7,
-     468.4
-    ]
-   },
-   {
     "hz": 481.9,
     "band": "1P",
     "band_hz": [
-     220.7,
+     225.1,
      468.4
     ]
    },
@@ -5826,7 +5800,7 @@
     "hz": 828.3,
     "band": "blade pass",
     "band_hz": [
-     662.1,
+     675.4,
      1405.3
     ]
    },
@@ -5834,7 +5808,7 @@
     "hz": 899.2,
     "band": "blade pass",
     "band_hz": [
-     662.1,
+     675.4,
      1405.3
     ]
    },
@@ -5842,7 +5816,7 @@
     "hz": 1108.0,
     "band": "blade pass",
     "band_hz": [
-     662.1,
+     675.4,
      1405.3
     ]
    },
@@ -5850,14 +5824,14 @@
     "hz": 1178.9,
     "band": "blade pass",
     "band_hz": [
-     662.1,
+     675.4,
      1405.3
     ]
    }
   ],
   "rotor_bands": {
-   "hover_1P": 220.7,
-   "hover_blade_pass": 662.1,
+   "hover_1P": 225.1,
+   "hover_blade_pass": 675.4,
    "max_1P": 468.4,
    "max_blade_pass": 1405.3,
    "blades": 3,
@@ -5893,31 +5867,31 @@
    "tol": 3.0
   },
   "T2 thrust_to_weight": {
-   "value": 4.51,
+   "value": 4.33,
    "tag": "E",
    "better": "higher",
    "unit": ""
   },
   "T2 hover_throttle": {
-   "value": 0.314,
+   "value": 0.32,
    "tag": "E",
    "better": "lower",
    "unit": ""
   },
   "T2 hover_power_W": {
-   "value": 209.2,
+   "value": 221.4,
    "tag": "E",
    "better": "lower",
    "unit": "W"
   },
   "T2 hover_current_A": {
-   "value": 14.13,
+   "value": 14.96,
    "tag": "E",
    "better": "lower",
    "unit": "A"
   },
   "T2 hover_time_min": {
-   "value": 5.09,
+   "value": 4.81,
    "tag": "E",
    "better": "higher",
    "unit": "min"
@@ -6081,12 +6055,12 @@
    "pass_": false
   },
   "T5 modes_in_1P_band": {
-   "value": 2,
+   "value": 1,
    "tag": "E",
    "better": "lower",
    "unit": "count",
    "note": "free-free modes within 15 % of the 1P band (hover to full thrust, T2's rpm)"
   }
  },
- "seconds": 2.8
+ "seconds": 3.1
 }
