@@ -39,6 +39,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(HERE)))
 from duet.lib import geom as G                                   # noqa: E402
 from duet.lib.design import Design, SECTIONS, PCTG_RHO, TPU_RHO   # noqa: E402
 from duet.lib import domes as DD, dome_model as DM   # noqa: E402
+from duet.overseer import dome_solids as DDS   # noqa: E402
 
 DEG = np.pi / 180.0
 # the two short roof ties (R2 to the core's CTR / CTF hubs, 81 and 65 mm between node centres in r4): 15 mm (2.5 d) sockets, so the
@@ -331,8 +332,10 @@ def _topo_v5(D, p):
         D.node(f"CKB{s}", [x0 + 3.0, sy * 16.0, z0 + 2.0], "core", body="core")
         if p.get("KC_TO") == "CKS":           # the carrier's yaw V lands on a rear post, level with the carrier (no socket dips into the pack)
             D.node(f"CKS{s}", [x0 + 3.0, sy * 16.0, p.get("KS_Z", -43.0)], "core", body="core")
-        if p.get("KC_TO") == "CKD":           # ... or on the rear corner pillar's foot, so CKB keeps one socket (KF's tie clears the core)
-            D.node(f"CKD{s}", [x0 + 3.0, sy * (w - 3.0), z0 + 2.0], "core", body="core")
+        if p.get("KC_TO") == "CKD" or p.get("BRACE") == "spoke":   # ... or on the rear corner pillar's foot, so CKB keeps one socket
+            D.node(f"CKD{s}", [x0 + 3.0, sy * (w - 3.0), z0 + 2.0], "core", body="core")   # (KF's tie clears the core)
+        if p.get("BRACE") == "spoke":         # dome-first (v6): the front pillar feet take the front pods' chords
+            D.node(f"CQF{s}", [x1 - 3.0, sy * (w - 3.0), z0 + 2.0], "core", body="core")
     # pack carrier hubs (its own printed body over the pack)
     PK = p["PACK"]; xp = p["XP"] if p["XP"] is not None else -190.0
     zc0 = PK["ztop"] + (p.get("CARRIER_DZ", 6.0) if p.get("SWAP") == "latch" else 6.0)   # the carrier's plate over the pack's top
@@ -375,6 +378,12 @@ def _topo_v5(D, p):
     axis_b = {0: (7, 1), 1: (1, 3), 2: (3, 5), 3: (5, 7)}
     for k in range(4):
         D.member(f"P{k}", f"CA{k}", p.get("ARM_SEC", "tube64"), "arm")
+        if p.get("BRACE") == "spoke":         # dome-first (v6): one spoke straight out under the hub to the diagonal rim dome
+            # (radial, so it crosses the disc on one radius) and a chord in under the arm to the core's pillar foot (in the arm's
+            # shadow): the rim dome's hit runs dome, spoke, pod, chord, core on one near-straight line
+            D.member(f"P{k}", B(2 * k), p.get("BRACE_SEC", "rod3d"), "arm")
+            D.member(f"P{k}", {0: "CQF+", 1: "CKD+", 2: "CKD-", 3: "CQF-"}[k], p.get("CHORD_SEC", "tube64t"), "arm")
+            continue
         for j in axis_b[k]:
             D.member(f"P{k}", B(j), p.get("BRACE_SEC", "rod3d"), "arm")
     # ties along the axes (wash-free): roof node to the core (a V), the side rim nodes and the front rim node to the core floor
@@ -505,7 +514,7 @@ def dome_clear_theta(D, n, v, q, air=0.5, step=1.0):
         segs.append((w, 0.0, L, sec["bore"] / 2 + sec["wall"]))
         segs.append((w, L, q["R"] + 15.0, sec.get("d_out", sec["bore"]) / 2))
     for th in np.arange(q["theta"], 19.9, -step):
-        P = DD.profile_points(q["R"], float(th), q["rs"]) @ Rm.T
+        P = DDS.profile_points(q["R"], float(th), q["rs"]) @ Rm.T
         ok = True
         for w, a, b, r in segs:
             t = np.clip(P @ w, a, b)
@@ -838,15 +847,15 @@ def make_parts(D, props, p):
         if n in tips:
             q = tips[n]; key = (q["R"], q["theta"], q.get("shell", False), "cone")
             if key not in seats:                             # filled: the 45 deg cone boss and foot ring; shell: the conical flange
-                seats[key] = seat_local(q) if q.get("shell") else DD.seat(q["theta"], q["rs"])
+                seats[key] = seat_local(q) if q.get("shell") else DDS.seat(q["theta"], q["rs"])
             root = placed(seats[key], v["p"], q["v"])[0]
         if root is not None:                                 # the seat's own mass (an upper bound: it overlaps the hub)
             D.extra["seat_mass_g"] = round(D.extra.get("seat_mass_g", 0.0) + abs(float(G.to_trimesh(root).volume)) * PCTG_RHO, 1)
         s = bn(D, n, p, extra=extra + ([root] if root is not None else []))
-        if root is not None and not q.get("shell") and DD.inner_shells(s):   # the cone root grazed a socket collar: sealed
+        if root is not None and not q.get("shell") and DDS.inner_shells(s):   # the cone root grazed a socket collar: sealed
             key = (q["R"], q["theta"], False, "sphere")                        # slivers; a sphere root leaves every collar square on
             if key not in seats:
-                seats[key] = DD.seat(q["theta"], q["rs"], root="sphere")
+                seats[key] = DDS.seat(q["theta"], q["rs"], root="sphere")
             s = bn(D, n, p, extra=extra + [placed(seats[key], v["p"], q["v"])[0]])
             D.extra.setdefault("sphere_root", []).append(n)
         D.part(f"node {n}", s, role="cage", material="pctg", printed=True, group="cage nodes", color="#e8e4da",
@@ -865,19 +874,23 @@ def make_parts(D, props, p):
         else:
             key = f"{'foot' if foot else 'dome'}_r{q['R']:.0f}_t{q['theta']:.0f}_g{q['infill'] * 100:.0f}".replace(".", "p")
             if key not in domes:
-                domes[key] = DD.solid(q["R"], q["theta"], q["rs"])
+                domes[key] = DDS.solid(q["R"], q["theta"], q["rs"])
             note = (f"TPU 95A crush dome, gyroid filled {q['infill'] * 100:.0f} %, {q['walls']} wall{'s' if q['walls'] > 1 else ''}: "
                     f"sphere R {q['R']:.0f} round the node, {q['theta']:.0f} deg, 45 deg chamfer to a 2 mm foot ring, cone pocket "
                     f"over the node's boss; prints crown up, no supports (TPU dried 70 C 8 h, 0.2 mm, 220-230 C, 20-30 mm/s). "
                     f"Glued (sanded, IPA, 770 primer, CA) and held by the boss lip. Crushes {q['stroke']:.0f} mm (E: the drop "
                     f"test sets the infill); one file per size")
         world, T = placed(domes[key], c, q["v"])
-        D.part(f"{'foot' if foot else 'dome'} {n}", world, role="cage", material="tpu", printed=True, share=(key, domes[key], T),
+        if not foot and p.get("DOME_MAT") == "tpu_foam":           # Spark 2 Dec: domes from the foaming TPU spool, printed unfoamed
+            note = note.replace("TPU 95A", "Foaming TPU printed unfoamed (about 190 C, wall 1.20 g/cm3: the TPU 95A law, E)").replace(
+                "220-230 C", "190 C")
+        D.part(f"{'foot' if foot else 'dome'} {n}", world, role="cage", material=("tpu" if foot else p.get("DOME_MAT", "tpu")), printed=True, share=(key, domes[key], T),
                group="crushers", color="#3a7bd5", mass_g=q["mass"], note=note)
     # ---- pods: motor pad on three members (arm, brace, leg)
     zb = -p["PROP_GAP"] - p["MOTOR_H"]                       # motor base z (-37)
     for k in range(4):
         n = f"P{k}"; c = D.nodes[n]["p"]
+        D.nodes[n]["material"] = p.get("POD_MAT", "pctg")       # its sockets' bearing in the frame model (duet/lib/materials.py)
         pad = G.cyl([c[0], c[1], zb - p["PAD_T"]], [c[0], c[1], zb], p["PAD_R"])
         web = G.cyl(c, [c[0], c[1], zb - 1.0], p.get("POD_WEB", 5.0))
         s = bn(D, n, p, extra=[pad, web], wall_override=p.get("POD_WALL"))
@@ -885,7 +898,7 @@ def make_parts(D, props, p):
         for j, (r_, ang) in enumerate(((8.0, 0.0), (9.5, 90.0), (8.0, 180.0), (9.5, 270.0))):   # X2216: 16 / 19 mm, M3
             q = [c[0] + r_ * np.cos((ang + 45.0) * DEG), c[1] + r_ * np.sin((ang + 45.0) * DEG)]
             cuts.append(G.cyl([q[0], q[1], zb - p["PAD_T"] - 1.0], [q[0], q[1], zb + 1.0], 1.65))
-        D.part(f"motor pod {k + 1}", G.diff(s, cuts), role="structure", material="pctg", printed=True, group="pods",
+        D.part(f"motor pod {k + 1}", G.diff(s, cuts), role="structure", material=p.get("POD_MAT", "pctg"), printed=True, group="pods",
                color="#e8e4da", note="motor pad (X2216 16 / 19 mm M3) on three members: arm, brace, leg")
     if not V5:
         # ---- core: a frame of 4 to 5 mm stock (floor plate, top rails and cross bars, pillars) with 2.4 mm panels in its sides
@@ -950,7 +963,7 @@ def make_parts(D, props, p):
                     pa, pb = D.nodes[n]["p"], D.nodes[m["b" if end == "a" else "a"]]["p"]
                     u = (pb - pa) / np.linalg.norm(pb - pa); st = D.stops[(k, n)]; S = SECTIONS[m["section"]]
                     cuts.append(G.cyl(pa + u * st, pa + u * (st + S["depth"] + 8.0), S["bore"] / 2))
-        D.part("core", G.diff(core, cuts), role="structure", material="pctg", printed=True, group="core", color="#e8e4da",
+        D.part("core", G.diff(core, cuts), role="structure", material=p.get("CORE_MAT", "pctg"), printed=True, group="core", color="#e8e4da",
                note="frame of 4 to 5 mm stock round the FC stack and the Pi (floor, rails, cross bars, pillars, 2.4 panels): 16 socket "
                     "hubs on it, the pack's cone seat, two pairs of band hooks")
     else:
@@ -1117,10 +1130,11 @@ def _core_v5(D, p):
     sol += [G.cyl([xf + sx * 15.25, sy * 15.25, zsh + 2.5], [xf + sx * 15.25, sy * 15.25, zsh + 9.0], 3.8) for sx in (1, -1) for sy in (1, -1)]
     for n, v in D.nodes.items():
         if v["body"] == "core":
+            v["material"] = p.get("CORE_MAT", "pctg")
             sol.append(bn(D, n, p))
     cuts = [G.cyl([xpi + sx * 29.0, sy * 24.5, z0 - 1], [xpi + sx * 29.0, sy * 24.5, zf + 1.0], 1.25) for sx in (1, -1) for sy in (1, -1)]
     cuts += [G.cyl([xf + sx * 15.25, sy * 15.25, zsh - 1], [xf + sx * 15.25, sy * 15.25, zsh + 10.0], 1.6) for sx in (1, -1) for sy in (1, -1)]
-    D.part("core", G.diff(G.union(sol), _rebore(D, "core", cuts)), role="structure", material="pctg", printed=True, group="core",
+    D.part("core", G.diff(G.union(sol), _rebore(D, "core", cuts)), role="structure", material=p.get("CORE_MAT", "pctg"), printed=True, group="core",
            color="#e8e4da", note="open frame at the thrust centre (floor ring and cross, top ring, corner pillars, a shelf of bars over "
                                  "the Pi 5's cooler for the FC stack and power boards), its socket hubs on that stock")
     D.extra["core_v5"] = dict(zsh=zsh, xf=xf, xpi=xpi, zf=zf)
