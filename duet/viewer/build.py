@@ -1,0 +1,796 @@
+"""Duet version page generator.
+
+    cd /home/user/nox && python3 -m duet.viewer.build        (or python3 duet/viewer/build.py)
+    options: --budget N (triangles per drone version, default 90000), --no-cache, --jobs N
+
+Reads
+  duet/scout/scout_duet.assembly.json, duet/overseer/overseer_duet.assembly.json (skipped while missing)
+  /home/claude/sparkiscool/noxen/systems/scout_v5.assembly.json, .../overseer.assembly.json (read-only baselines)
+  duet/viewer/metrics.json, duet/viewer/content.json (placeholders written once if missing)
+  duet/viewer/template.html
+Writes (only under duet/viewer/)
+  site/index.html, site/data/<drone>_<version>.json (meshes), .cache/ (decimated meshes, safe to delete)
+
+Mesh file format: {"id", "drone", "version", "label", "tc": thrust centre [x,y,z], "props": [{"c", "r", "a"}],
+  "parts": [{"name", "g" (viewer group), "col", "op", "mass", "mat", "note", "tag", "role", "printed",
+             "mn", "sp" (bbox min and span: v = mn + (q + 32768) * sp / 65535), "p" (base64 int16 xyz),
+             "i" (base64 indices), "it" (16 | 32), "nv", "nt"}],
+  "undrawn": [{"name", "mass", "why"}], "mass_g", "ntris"}
+Frame: x forward, y left, z up, mm. The page aligns versions on "tc" (mean of the prop centres).
+"""
+import os, sys, json, re, html, base64, hashlib, time, argparse, math
+import numpy as np
+import trimesh
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.dirname(os.path.dirname(HERE))
+NOXEN = "/home/claude/sparkiscool/noxen"
+SITE = os.path.join(HERE, "site")
+DATA = os.path.join(SITE, "data")
+CACHE = os.path.join(HERE, ".cache")
+
+DRONES = [
+    {"key": "scout", "name": "Scout",
+     "duet": os.path.join(REPO, "duet/scout/scout_duet.assembly.json"),
+     "current": os.path.join(NOXEN, "systems/scout_v5.assembly.json"), "current_label": "Scout v5"},
+    {"key": "overseer", "name": "Overseer",
+     "duet": os.path.join(REPO, "duet/overseer/overseer_duet.assembly.json"),
+     "current": os.path.join(NOXEN, "systems/overseer.assembly.json"), "current_label": "Overseer (current)"},
+]
+GROUPS = [("cage", "Cage"), ("carbon", "Carbon"), ("pods", "Pods / arms"), ("core", "Core"),
+          ("pack", "Pack"), ("electronics", "Electronics"), ("sensors", "Sensors"), ("props", "Props")]
+GROUP_KEYS = [g for g, _ in GROUPS]
+PRINTED_MATS = {"petg", "pctg", "tpu", "pla", "asa", "abs", "pa", "pa-cf", "petg-cf"}
+DECIMATE_VERSION = 2                                      # bump when decimate() changes, so the cache is rebuilt
+KEY_FIGURES = [("all-up mass", "Mass"), ("survivable impact", "Survivable impact"), ("hover time", "Hover time")]
+
+
+def log(*a):
+    print(*a, flush=True)
+
+
+# ---------------------------------------------------------------- geometry
+def pose_matrix(p):
+    """Same convention as the repo's tools/system_check.py."""
+    if p is None: return np.eye(4)
+    if isinstance(p, dict):
+        r, pi, y = np.radians(p.get("rpy_deg", [0, 0, 0]))
+        cx, sx, cy, sy, cz, sz = np.cos(r), np.sin(r), np.cos(pi), np.sin(pi), np.cos(y), np.sin(y)
+        Rx = np.array([[1, 0, 0], [0, cx, -sx], [0, sx, cx]]); Ry = np.array([[cy, 0, sy], [0, 1, 0], [-sy, 0, cy]])
+        Rz = np.array([[cz, -sz, 0], [sz, cz, 0], [0, 0, 1]])
+        T = np.eye(4); T[:3, :3] = Rz @ Ry @ Rx; T[:3, 3] = p.get("t", [0, 0, 0]); return T
+    T = np.asarray(p, float)
+    return T if T.shape == (4, 4) else np.eye(4)
+
+
+def resolve(path, bases):
+    if os.path.isabs(path): return path if os.path.exists(path) else None
+    for b in bases:
+        q = os.path.join(b, path)
+        if os.path.exists(q): return q
+    return None
+
+
+def geom_source(p, bases):
+    """-> (kind, detail) or (None, why)."""
+    if p.get("mesh"):
+        f = resolve(p["mesh"], bases)
+        return ("mesh", f) if f else (None, "mesh file missing: " + os.path.basename(p["mesh"]))
+    for k in ("box", "cylinder", "sphere"):
+        if p.get(k) is not None: return (k, p[k])
+    return (None, "no geometry in the manifest")
+
+
+def build_mesh(kind, detail, pose):
+    if kind == "mesh":
+        m = trimesh.load(detail, force="mesh")
+    elif kind == "box":
+        x0, x1, y0, y1, z0, z1 = detail
+        m = trimesh.creation.box([x1 - x0, y1 - y0, z1 - z0]); m.apply_translation([(x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2])
+    elif kind == "cylinder":
+        c = detail
+        if "p0" in c:
+            m = trimesh.creation.cylinder(radius=c["r"], segment=[c["p0"], c["p1"]], sections=32)
+        else:
+            ax = {"x": [1, 0, 0], "y": [0, 1, 0], "z": [0, 0, 1]}.get(c.get("axis", "z"), c.get("axis"))
+            ax = np.asarray(ax, float); ax /= np.linalg.norm(ax); ctr = np.asarray(c.get("center", [0, 0, 0]), float)
+            m = trimesh.creation.cylinder(radius=c["r"], segment=[ctr - ax * c["h"] / 2, ctr + ax * c["h"] / 2], sections=32)
+    else:
+        m = trimesh.creation.icosphere(subdivisions=2, radius=detail["r"]); m.apply_translation(detail.get("center", [0, 0, 0]))
+    m.apply_transform(pose_matrix(pose))
+    return np.asarray(m.vertices, np.float64), np.asarray(m.faces, np.int64)
+
+
+def cluster(V, F, h):
+    mn = V.min(0)
+    k = np.floor((V - mn) / h).astype(np.int64)
+    key = (k[:, 0] * 1000003 + k[:, 1]) * 1000003 + k[:, 2]
+    _, inv, cnt = np.unique(key, return_inverse=True, return_counts=True)
+    inv = inv.ravel()
+    NV = np.zeros((len(cnt), 3))
+    for a in range(3): NV[:, a] = np.bincount(inv, V[:, a], minlength=len(cnt)) / cnt
+    NF = inv[F]
+    ok = (NF[:, 0] != NF[:, 1]) & (NF[:, 1] != NF[:, 2]) & (NF[:, 0] != NF[:, 2])
+    NF = NF[ok]
+    if len(NF):
+        _, u = np.unique(np.sort(NF, 1), axis=0, return_index=True); NF = NF[np.sort(u)]
+    used = np.unique(NF)
+    remap = -np.ones(len(NV), np.int64); remap[used] = np.arange(len(used))
+    return NV[used], remap[NF]
+
+
+def decimate_cluster(V, F, target):
+    diag = float(np.linalg.norm(V.max(0) - V.min(0))) or 1.0
+    lo, hi = diag / 4000, diag / 6
+    best = None
+    for _ in range(14):
+        h = math.sqrt(lo * hi)
+        NV, NF = cluster(V, F, h)
+        if len(NF) > target: lo = h
+        else:
+            hi = h
+            if best is None or len(NF) > len(best[1]): best = (NV, NF)
+    return best if best is not None and len(best[1]) >= 4 else cluster(V, F, lo)
+
+
+def decimate(V, F, target):
+    """Manifold edge-collapse (shape kept within a tolerance) when the mesh is a manifold, else vertex clustering."""
+    if len(F) <= target: return V, F, "kept"
+    try:
+        import manifold3d as mf
+        M = mf.Manifold(mf.Mesh(vert_properties=np.asarray(V, np.float32), tri_verts=np.asarray(F, np.uint32)))
+        if M.status() == mf.Error.NoError and M.num_tri() > 0:
+            diag = float(np.linalg.norm(V.max(0) - V.min(0))) or 1.0
+            # progressive passes: repeat a tolerance while it still removes triangles, then raise it
+            S, tol, n = M, diag * 2e-4, M.num_tri()
+            for _ in range(40):
+                if n <= target or tol > diag * 0.03: break
+                S2 = S.simplify(tol); n2 = S2.num_tri()
+                if n2 == 0: break
+                if n2 < target * 0.45 and n > target * 1.2: tol /= 1.3; continue       # one pass too far: smaller step
+                if n2 > n * 0.97: tol *= 1.6
+                if n2 < n: S, n = S2, n2
+            if n <= target * 1.6:
+                mm = S.to_mesh()
+                return np.asarray(mm.vert_properties[:, :3], np.float64), np.asarray(mm.tri_verts, np.int64), "simplify"
+    except Exception as e:  # noqa: BLE001
+        log("   manifold simplify failed:", e)
+    NV, NF = decimate_cluster(V, F, target)
+    return NV, NF, "cluster"
+
+
+def _job(args):
+    kind, detail, pose, target, ck = args
+    if ck and os.path.exists(ck):
+        z = np.load(ck); return z["V"], z["F"], str(z["how"])
+    V, F = build_mesh(kind, detail, pose)
+    V2, F2, how = decimate(V, F, target)
+    if ck:
+        os.makedirs(CACHE, exist_ok=True)
+        tmp = ck + ".tmp.npz"; np.savez(tmp, V=V2.astype(np.float32), F=F2.astype(np.int32), how=how); os.replace(tmp, ck)
+    return V2.astype(np.float32), F2.astype(np.int32), how
+
+
+def mesh_stats(kind, detail, pose):
+    """(triangle count, surface area) of the full mesh, cached by file identity."""
+    V, F = build_mesh(kind, detail, pose)
+    tri = V[F]; area = 0.5 * np.linalg.norm(np.cross(tri[:, 1] - tri[:, 0], tri[:, 2] - tri[:, 0]), axis=1).sum()
+    return len(F), float(area), V, F
+
+
+# ---------------------------------------------------------------- manifests
+def classify(p):
+    vg = p.get("viewer_group")
+    if vg in GROUP_KEYS: return vg
+    full = (p.get("name") or "").lower()
+    n = full.split(":")[0]                                 # long baseline names describe the part after a colon
+    g = (p.get("group") or "").lower(); mat = (p.get("material") or "").lower(); role = (p.get("role") or "").lower()
+    has = lambda *ks: any(k in n for k in ks)
+    if re.search(r"\bprops?\b", n) or g == "props": return "props"
+    if mat == "carbon" or g == "carbon" or has("carbon", "rods", "tubes", "spokes", "boom", "epoxy"): return "carbon"
+    if re.match(r"(cage )?nodes?\b", n) or has("carrier", "foot", "feet", "skid"): return "cage"
+    if has("camera", "lidar", "flow", "servo", "horn", "cradle", "head", "gimbal") or re.search(r"\bl2\b", n) \
+            or g in ("head", "camera", "sensors"): return "sensors"
+    if has("motor", "pod") or re.search(r"\barms?\b", n) or g in ("pods", "motors", "arms"): return "pods"
+    if has("battery", "pack", "plug", "xt60", "tray", "keel", "cartridge", "band") or g in ("pack", "battery"): return "pack"
+    if role != "bought" and has("mount", "deck", "plate", "base", "cover", "lid", "chassis", "core", "frame"): return "core"
+    if has("fc", "esc", "radxa", "pi 5", "ubec", "buck", "receiver", "rx ", "xr2", "wir", "lead", "switch", "light",
+           "cooler", "stack", "vtx", "gps") or g in ("electronics", "lights"): return "electronics"
+    if role == "cage" or "cage" in g or has("cage"): return "cage"
+    return "core"
+
+
+def is_printed(p):
+    if "printed" in p: return bool(p["printed"])
+    return (p.get("role") or "") != "bought" and (p.get("material") or "").lower() in PRINTED_MATS
+
+
+def is_disc(p, nt, V):
+    n = (p.get("name") or "").lower()
+    if classify(p) != "props": return False
+    if "disc" in n: return True
+    ext = V.max(0) - V.min(0)
+    flat = ext[2] < 0.15 * max(ext[0], ext[1]) and abs(ext[0] - ext[1]) < 0.08 * max(ext[0], ext[1])
+    return ("swept" in n and nt < 1500) or (flat and nt < 600 and "blade" not in n)
+
+
+def display_colour(c, group):
+    defaults = {"cage": "#e8e4da", "carbon": "#2b2b2b", "pods": "#d9d2c3", "core": "#d9d2c3", "pack": "#3a3f47",
+                "electronics": "#2b5d8a", "sensors": "#1d5e3a", "props": "#3b6ea8"}
+    c = c if isinstance(c, str) and re.fullmatch(r"#[0-9a-fA-F]{6}", c or "") else defaults[group]
+    rgb = np.array([int(c[i:i + 2], 16) for i in (1, 3, 5)], float) / 255
+    lum = 0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2]
+    floor = 0.16                                          # very dark parts would vanish on the deep blue ground
+    if lum < floor:
+        lift = np.array([0.36, 0.40, 0.46])
+        t = (floor - lum) / max(floor, 1e-6)
+        rgb = rgb * (1 - t) + lift * t
+    return "#" + "".join(f"{int(round(v * 255)):02x}" for v in np.clip(rgb, 0, 1))
+
+
+def mat_label(p):
+    m = str(p.get("material") or "")
+    if m.lower() in PRINTED_MATS: return m.upper()
+    return m or ("bought" if p.get("role") == "bought" else "")
+
+
+def nice_time(s):
+    try:
+        from datetime import datetime, timezone
+        t = datetime.fromisoformat(str(s).replace("Z", "+00:00"))
+        if t.tzinfo: t = t.astimezone(timezone.utc)
+        return f"{t.day} {t.strftime('%b %Y, %H:%M')} UTC"
+    except Exception:  # noqa: BLE001
+        return str(s or "")
+
+
+def b64(a):
+    return base64.b64encode(np.ascontiguousarray(a).tobytes()).decode("ascii")
+
+
+def num(v):
+    try:
+        f = float(v)
+        return f if math.isfinite(f) else None
+    except (TypeError, ValueError):
+        return None
+
+
+def export_version(drone, version, manifest_path, budget, jobs, use_cache):
+    man = json.load(open(manifest_path))
+    bases = [os.path.dirname(manifest_path), NOXEN if manifest_path.startswith(NOXEN) else REPO, REPO, os.getcwd()]
+    parts = man.get("parts", [])
+    rows, undrawn = [], []
+    for p in parts:
+        kind, detail = geom_source(p, bases)
+        if kind is None:
+            undrawn.append({"name": p.get("name", "?"), "mass": num(p.get("mass_g")), "why": detail}); continue
+        rows.append({"p": p, "kind": kind, "detail": detail})
+    # stats for budget allocation (full meshes; cached by file identity)
+    t0 = time.time()
+    for r in rows:
+        ident = r["detail"] if r["kind"] != "mesh" else [r["detail"], os.path.getmtime(r["detail"]), os.path.getsize(r["detail"])]
+        r["key"] = hashlib.sha1(json.dumps([r["kind"], ident, r["p"].get("pose")], default=str).encode()).hexdigest()[:20]
+        sk = os.path.join(CACHE, "stat_" + r["key"] + ".json")
+        st = None
+        if use_cache and os.path.exists(sk):
+            try: st = json.load(open(sk))
+            except Exception: st = None  # noqa: BLE001
+        if st is None:
+            nt, area, V, F = mesh_stats(r["kind"], r["detail"], r["p"].get("pose"))
+            ext = (V.max(0) - V.min(0)).tolist()
+            st = {"nt": nt, "area": area, "min": V.min(0).tolist(), "max": V.max(0).tolist(), "ext": ext,
+                  "disc": bool(is_disc(r["p"], nt, V))}
+            if classify(r["p"]) == "props":
+                ctr = (V.max(0) + V.min(0)) / 2
+                st["ctr"] = ctr.tolist(); st["r"] = float(np.max(np.linalg.norm(V[:, :2] - ctr[:2], axis=1)))
+                st["verts_xy"] = None
+            os.makedirs(CACHE, exist_ok=True); json.dump(st, open(sk, "w"))
+        r["st"] = st
+    # budget: proportional to surface area, every part keeps at least min(nt, 120)
+    draw = [r for r in rows if not r["st"]["disc"]]
+    tgt = {id(r): min(r["st"]["nt"], 120) for r in draw}
+    left = budget - sum(tgt.values())
+    for _ in range(4):
+        open_rows = [r for r in draw if tgt[id(r)] < r["st"]["nt"]]
+        A = sum(r["st"]["area"] for r in open_rows) or 1.0
+        if left <= 0 or not open_rows: break
+        spent = 0
+        for r in open_rows:
+            add = min(r["st"]["nt"] - tgt[id(r)], int(left * r["st"]["area"] / A))
+            tgt[id(r)] += add; spent += add
+        left -= spent
+        if spent == 0: break
+    jobs_in = []
+    for r in draw:
+        t = max(12, int(tgt[id(r)]))
+        ck = os.path.join(CACHE, f"m{DECIMATE_VERSION}_{r['key']}_{t}.npz") if use_cache else None
+        jobs_in.append((r["kind"], r["detail"], r["p"].get("pose"), t, ck))
+    if jobs > 1 and len(jobs_in) > 4:
+        from multiprocessing import Pool
+        with Pool(jobs) as pool: res = pool.map(_job, jobs_in, chunksize=1)
+    else:
+        res = [_job(j) for j in jobs_in]
+    out_parts, ntris, hows = [], 0, {}
+    for r, (V, F, how) in zip(draw, res):
+        p = r["p"]; g = classify(p)
+        if len(F):
+            tri = V[F].astype(np.float64)
+            area2 = np.linalg.norm(np.cross(tri[:, 1] - tri[:, 0], tri[:, 2] - tri[:, 0]), axis=1)
+            keep = area2 > 1e-9 * max(1.0, float(np.ptp(V, axis=0).max()) ** 2)
+            if keep.any(): F = F[keep]
+        mn = V.min(0).astype(np.float64); mx = V.max(0).astype(np.float64); sp = np.maximum(mx - mn, 1e-6)
+        q = np.clip(np.round((V - mn) / sp * 65535) - 32768, -32768, 32767).astype("<i2")
+        it = 16 if len(V) < 65536 else 32
+        idx = F.astype("<u2" if it == 16 else "<u4")
+        op = num(p.get("opacity")); op = 1.0 if op is None else op
+        out_parts.append({
+            "name": str(p.get("name", "?")), "g": g, "col": display_colour(p.get("color"), g), "op": round(op, 2),
+            "mass": num(p.get("mass_g")), "mat": mat_label(p),
+            "note": str(p.get("note") or "")[:400], "tag": p.get("tag") or "", "role": p.get("role") or "",
+            "printed": is_printed(p),
+            "mn": [round(float(v), 4) for v in mn], "sp": [round(float(v), 5) for v in sp],
+            "p": b64(q), "i": b64(idx), "it": it, "nv": int(len(V)), "nt": int(len(F))})
+        ntris += len(F); hows[how] = hows.get(how, 0) + 1
+    # props and thrust centre
+    props = []
+    if man.get("props"):
+        for pr in man["props"]:
+            props.append({"c": [float(v) for v in pr["centre"]], "r": float(pr.get("r_mm", 60)),
+                          "a": [float(v) for v in pr.get("axis", [0, 0, 1])]})
+    else:
+        discs = [r for r in rows if r["st"]["disc"]]
+        if discs:
+            for r in discs:
+                props.append({"c": r["st"]["ctr"], "r": max(r["st"]["ext"][0], r["st"]["ext"][1]) / 2, "a": [0, 0, 1]})
+        else:
+            motors = {re.sub(r"\D", "", r["p"]["name"].split("(")[0]): r for r in rows
+                      if re.match(r"\s*motor\s*\d", r["p"].get("name", "").lower())}
+            for r in rows:
+                if classify(r["p"]) != "props" or "ctr" not in r["st"]: continue
+                k = re.sub(r"\D", "", r["p"]["name"].split("(")[0])
+                c = list(r["st"]["ctr"])
+                if k in motors:
+                    mst = motors[k]["st"]; c[0] = (mst["min"][0] + mst["max"][0]) / 2; c[1] = (mst["min"][1] + mst["max"][1]) / 2
+                    V, F = build_mesh(r["kind"], r["detail"], r["p"].get("pose"))
+                    rad = float(np.max(np.linalg.norm(V[:, :2] - np.array(c[:2]), axis=1)))
+                else:
+                    rad = r["st"]["r"]
+                props.append({"c": c, "r": rad, "a": [0, 0, 1]})
+    if props:
+        tc = np.mean([pr["c"] for pr in props], 0).tolist()
+    else:
+        tc = man.get("cg_ref") or [0, 0, 0]
+    mass = num(man.get("mass_total_g"))
+    if mass is None: mass = sum(num(p.get("mass_g")) or 0 for p in parts)
+    label = man.get("title") or man.get("name") or version
+    data = {"id": f"{drone['key']}_{version}", "drone": drone["key"], "version": version, "label": label,
+            "tc": [round(float(v), 3) for v in tc], "props": props, "parts": out_parts, "undrawn": undrawn,
+            "mass_g": round(mass, 1), "ntris": int(ntris)}
+    fn = os.path.join(DATA, f"{drone['key']}_{version}.json")
+    with open(fn, "w") as f: json.dump(data, f, separators=(",", ":"))
+    log(f"  {drone['key']}_{version}: {len(out_parts)} parts drawn, {len(undrawn)} not drawn, {ntris} tris "
+        f"({', '.join(f'{k} {v}' for k, v in hows.items())}), {time.time() - t0:.1f} s")
+    return man, data, fn
+
+
+# ---------------------------------------------------------------- text inputs
+_PM = [  # (metric, unit, better, tag, group): every value below is a deliberately fake 100 / 90 / 110
+    ("All-up mass", "g", "lower", "E", "Mass and balance"), ("CG offset", "mm", "lower", "C", "Mass and balance"),
+    ("Thrust to weight", ":1", "higher", "E", "Propulsion"), ("Hover time", "min", "higher", "E", "Propulsion"),
+    ("Worst static utilisation", "%", "lower", "E", "Frame"), ("Survivable impact speed", "m/s", "higher", "E", "Frame"),
+    ("Peak g at 3 m/s", "g", "lower", "E", "Frame"), ("Motor pod first mode", "Hz", "higher", "E", "Stiffness"),
+    ("Camera / lidar mount first mode", "Hz", "higher", "E", "Stiffness"),
+    ("Sphere probe through the cage", "mm", "lower", "C", "Protection"), ("Downwash loss", "%", "lower", "E", "Protection"),
+    ("Printed parts", "", "lower", "C", "Build"), ("Print time", "h", "lower", "E", "Build")]
+_LOSSES = {"CG offset", "Print time"}                     # two rows lose, so the loss styling shows
+
+
+def _pm(scale):
+    out = []
+    for m, u, better, tag, grp in _PM:
+        win = (90 if better == "lower" else 110) if m not in _LOSSES else (110 if better == "lower" else 90)
+        out.append({"metric": m, "unit": u, "current": 100 * scale, "duet": win * scale, "better": better, "tag": tag,
+                    "group": grp, "note": "PLACEHOLDER: fake value"})
+    return out
+
+
+PLACE_METRICS = {"placeholder": True, "scout": _pm(1), "overseer": _pm(2)}
+
+PLACE_CONTENT = {
+    "placeholder": True,
+    "headline": "Placeholder: the Duet designs are lighter and survive faster crashes than the current ones.",
+    "subtitle": "Placeholder subtitle. Duet rebuilds Scout and Overseer; every number on this page is a placeholder until metrics.json and content.json are written.",
+    "drones": {
+        k: {"name": n, "summary": f"Placeholder summary for the Duet {n}.",
+            "changes": [{"rank": i + 1, "title": f"Placeholder change {i + 1}", "why": "Why it matters (placeholder).",
+                         "gain": "What it buys (placeholder).", "sources": ["s1"]} for i in range(3)],
+            "unverified": ["Placeholder: a claim that could not be checked."],
+            "parts_note": "Placeholder parts note."}
+        for k, n in (("scout", "Scout"), ("overseer", "Overseer"))},
+    "innovations": [{"title": "Placeholder innovation", "what": "What it is.", "why_new": "Why it is new.", "status": "placeholder"}],
+    "upgrades": [{"part": "Placeholder part", "replaces": "What it replaces", "why": "Why.", "gain": "Gain.", "price_note": "about $0 (placeholder)"}],
+    "method": ["Placeholder method step."],
+    "sources": [{"id": "s1", "title": "Placeholder source", "url": "https://example.com"}],
+    "updated": "2026-12-02T00:00:00Z",
+}
+
+
+def load_or_placeholder(path, placeholder):
+    if not os.path.exists(path):
+        with open(path, "w") as f: json.dump(placeholder, f, indent=1)
+        log(f"  wrote placeholder {os.path.relpath(path, REPO)}")
+    try:
+        return json.load(open(path)), None
+    except Exception as e:  # noqa: BLE001
+        log(f"  WARNING {path} does not parse ({e}); using the placeholder")
+        return dict(placeholder), f"{os.path.basename(path)} did not parse: {e}"
+
+
+# ---------------------------------------------------------------- html rendering
+E = lambda s: html.escape("" if s is None else str(s), quote=True)
+
+
+def clean(s):
+    """No em dashes in the page text."""
+    return "" if s is None else str(s).replace("—", ", ").replace("–", "-")
+
+
+def T(s):
+    return E(clean(s))
+
+
+NO_UNIT = {"", "count", "x", "-", "ratio"}
+
+
+def row_dec(*vals):
+    """One number of decimals for a row, so current, Duet and the change line up: about 3 significant figures."""
+    xs = [abs(v) for v in vals if isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v)]
+    if not xs: return None
+    if all(float(x).is_integer() for x in xs): return 0
+    m = max(xs)
+    if m >= 100: return 0
+    if m >= 10: return 1
+    if m >= 1: return 2
+    if m == 0: return 2
+    return int(min(4, 1 - math.floor(math.log10(m))))
+
+
+def fmt(v, unit="", dec=None):
+    if v is None: return "n/a"
+    if isinstance(v, bool): return "yes" if v else "no"
+    if not isinstance(v, (int, float)): return T(v)
+    if dec is None: dec = row_dec(v)
+    s = f"{v:,.{dec}f}".replace("-", "\u2212")
+    u = clean(unit or "").strip()
+    if u.lower() in NO_UNIT: return s
+    if u.startswith(":"): return s + u
+    if u == "%": return s + "\u2009%"
+    return f"{s}\u2009{E(u)}"
+
+
+def verdict(row):
+    c, d = num(row.get("current")), num(row.get("duet"))
+    if c is None or d is None: return "na", None, None
+    diff = d - c
+    pct = (diff / abs(c) * 100) if c else None
+    if abs(diff) <= 1e-9 * max(1, abs(c)): return "same", diff, pct
+    better = row.get("better", "lower")
+    win = diff < 0 if better == "lower" else diff > 0
+    return ("win" if win else "loss"), diff, pct
+
+
+def safe_url(u):
+    u = str(u or "")
+    return u if re.match(r"^https?://[^\s\"'<>]+$", u) else None
+
+
+def key_figures(metrics, drones_present):
+    out = []
+    for d in DRONES:
+        rows = metrics.get(d["key"]) or []
+        cells = []
+        for key, label in KEY_FIGURES:
+            r = next((x for x in rows if key in str(x.get("metric", "")).lower()), None)
+            if not r: continue
+            v, diff, pct = verdict(r)
+            ch = ""
+            if pct is not None and v != "same":
+                ch = f"{'+' if pct > 0 else '−'}{abs(pct):.0f} %"
+            elif v == "same": ch = "same"
+            if v == "loss": ch += " worse"
+            cls = {"win": "win", "loss": "loss"}.get(v, "")
+            cu, du = num(r.get("current")), num(r.get("duet"))
+            dec = row_dec(cu, du)
+            dv = fmt(du, r.get("unit"), dec) if du is not None else "not yet"
+            cv = fmt(cu, r.get("unit"), dec) if cu is not None else "n/a"
+            cells.append(f'<div class="kf {cls}{"" if du is not None else " na"}"><div class="kf-l">{T(label)}</div>'
+                         f'<div class="kf-v">{dv}</div>'
+                         f'<div class="kf-c"><span class="kf-was">from {cv}</span>'
+                         f'{f" <b>{ch}</b>" if ch else ""}</div></div>')
+        if cells:
+            out.append(f'<div class="kf-row"><div class="kf-d">{T(d["name"])}</div>{"".join(cells)}</div>')
+    return "".join(out)
+
+
+def compare_table(drone, rows):
+    if not rows: return f'<p class="muted">No metrics for the {T(drone["name"])} yet.</p>'
+    order = {}
+    for r in rows: order.setdefault(r.get("group") or "", len(order))
+    rows = sorted(rows, key=lambda r: order[r.get("group") or ""])            # stable: keeps the order inside a group
+    wins = sum(1 for r in rows if verdict(r)[0] == "win"); losses = sum(1 for r in rows if verdict(r)[0] == "loss")
+    scored = sum(1 for r in rows if verdict(r)[0] in ("win", "loss", "same"))
+    maxpct = max([abs(verdict(r)[2]) for r in rows if verdict(r)[2] is not None] + [1])
+    maxpct = min(maxpct, 100)
+    body, last_group = [], None
+    for r in rows:
+        g = r.get("group")
+        if g and g != last_group:
+            body.append(f'<tr class="grp"><th colspan="6" scope="rowgroup">{T(g)}</th></tr>'); last_group = g
+        v, diff, pct = verdict(r)
+        unit = r.get("unit") or ""
+        cur = num(r.get("current")); du = num(r.get("duet")); dec = row_dec(cur, du)
+        if diff is None: ch = "n/a"; bar = ""
+        else:
+            sgn = "+" if diff > 0 else "−" if diff < 0 else ""
+            ch = f"{sgn}{fmt(abs(diff), '' if unit.startswith(':') else unit, dec)}" if diff else "0"
+            if pct is not None and diff: ch += f' <span class="pct">{sgn}{abs(pct):.0f} %</span>'
+            w = 0 if pct is None else min(abs(pct), maxpct) / maxpct * 100
+            bar = f'<span class="cbar {v}"><i style="width:{w:.0f}%"></i></span>'
+        mark = {"win": '<span class="mk win">Duet better</span>', "loss": '<span class="mk loss">Duet worse</span>',
+                "same": '<span class="mk same">Same</span>', "na": '<span class="mk na">Not measured</span>'}[v]
+        note = f'<div class="mnote">{T(r.get("note"))}</div>' if r.get("note") else ""
+        better = "lower is better" if r.get("better", "lower") == "lower" else "higher is better"
+        body.append(
+            f'<tr class="r-{v}"><td data-l="Metric"><div class="mname">{T(r.get("metric"))}</div><div class="mbetter">{better}</div>{note}</td>'
+            f'<td data-l="Current" class="n cur">{fmt(cur if cur is not None else r.get("current"), unit, dec)}</td>'
+            f'<td data-l="Duet" class="n du">{fmt(du if du is not None else r.get("duet"), unit, dec)}</td>'
+            f'<td data-l="Change" class="n ch"><span>{ch}</span>{bar}</td>'
+            f'<td data-l="Result">{mark}</td><td data-l="Tag" class="tag">{T(r.get("tag"))}</td></tr>')
+    if scored: head = f'<h3>{T(drone["name"])}: Duet better on {wins} of {scored} measured, worse on {losses}</h3>'
+    else: head = f'<h3>{T(drone["name"])}: the Duet version is not measured yet</h3>'
+
+    return (head + '<div class="scroll"><table class="cmp stack"><thead><tr><th scope="col">Metric</th>'
+            '<th scope="col" class="n">Current</th><th scope="col" class="n">Duet</th><th scope="col" class="n">Change</th>'
+            '<th scope="col">Result</th><th scope="col">Tag</th></tr></thead><tbody>' + "".join(body) + "</tbody></table></div>")
+
+
+def changes_block(drone, dc, srcmap):
+    ch = sorted(dc.get("changes") or [], key=lambda c: (num(c.get("rank")) or 99))
+    items = []
+    for c in ch:
+        links = []
+        for sid in c.get("sources") or []:
+            s = srcmap.get(sid)
+            if not s: links.append(f'<span class="src">{T(sid)}</span>'); continue
+            u = safe_url(s.get("url"))
+            lab = f'[{T(s["n"])}] {T(s.get("title") or sid)}'
+            links.append(f'<a class="src" href="{E(u)}" rel="noopener">{lab}</a>' if u else f'<span class="src">{lab}</span>')
+        rank = num(c.get("rank"))
+        why = f"<p>{T(c.get('why'))}</p>" if c.get("why") else ""
+        gain = f"<p class='gain'><b>Gain</b> {T(c.get('gain'))}</p>" if c.get("gain") else ""
+        srcs = f"<p class='srcs'>{' '.join(links)}</p>" if links else ""
+        items.append(f'<li><div class="rk">{int(rank) if rank is not None else ""}</div><div class="rb">'
+                     f'<h4>{T(c.get("title"))}</h4>{why}{gain}{srcs}</div></li>')
+    summ = f'<p class="lede">{T(dc.get("summary"))}</p>' if dc.get("summary") else ""
+    return (f'<div class="col"><h3>{T(dc.get("name") or drone["name"])}</h3>{summ}'
+            f'<ol class="ranked">{"".join(items) or "<li class=muted>No changes listed yet.</li>"}</ol></div>')
+
+
+def parts_block(drone, man, cur_man, dc):
+    if man is None:
+        return (f'<div class="col"><h3>{T(drone["name"])}</h3><p class="muted">The Duet {T(drone["name"])} manifest '
+                f'is not written yet; its parts list appears on the next build.</p></div>')
+    parts = man.get("parts", [])
+    printed = [p for p in parts if is_printed(p)]
+    bought = [p for p in parts if not is_printed(p) and (p.get("role") == "bought" or (p.get("material") or "").lower() == "bought")]
+    other = [p for p in parts if p not in printed and p not in bought]
+    m = lambda ps: sum(num(p.get("mass_g")) or 0 for p in ps)
+    def table(ps, cols):
+        rows = []
+        for p in sorted(ps, key=lambda p: (classify(p), str(p.get("name")))):
+            mat = p.get("material") or ""
+            tg = "" if not p.get("tag") else f' <span class="tg">{T(p.get("tag"))}</span>'
+            cells = [f'<td data-l="Part">{T(p.get("name"))}</td>',
+                     f'<td data-l="Mass" class="n"><span>{fmt(num(p.get("mass_g")), "g")}{tg}</span></td>']
+            if "mat" in cols: cells.append(f'<td data-l="Material">{T(mat_label(p))}</td>')
+            rows.append("<tr>" + "".join(cells) + "</tr>")
+        head = '<th scope="col">Part</th><th scope="col" class="n">Mass</th>' + ('<th scope="col">Material</th>' if "mat" in cols else "")
+        return f'<div class="scroll"><table class="pl stack"><thead><tr>{head}</tr></thead><tbody>{"".join(rows)}</tbody></table></div>'
+    carbon = man.get("carbon") or []
+    cuts = {}
+    for c in carbon:
+        k = (c.get("role") or "", c.get("section") or "", round((num(c.get("cut_mm")) or 0) * 2) / 2)
+        e = cuts.setdefault(k, [0, 0.0]); e[0] += 1; e[1] += num(c.get("mass_g")) or 0
+    cut_rows = "".join(
+        f'<tr><td data-l="Count" class="n">{n} ×</td><td data-l="Cut length" class="n">{fmt(L, "mm")}</td>'
+        f'<td data-l="Rod">{T(sec)}</td><td data-l="Role">{T(role)}</td><td data-l="Mass" class="n">{fmt(mg, "g")}</td></tr>'
+        for (role, sec, L), (n, mg) in sorted(cuts.items(), key=lambda kv: (kv[0][0], kv[0][1], -kv[0][2])))
+    total_len = sum(num(c.get("cut_mm")) or 0 for c in carbon); total_cm = sum(num(c.get("mass_g")) or 0 for c in carbon)
+    allup = num(man.get("mass_total_g")) or m(parts)
+    cur_line = ""
+    if cur_man:
+        cp = cur_man.get("parts", []); cpr = [p for p in cp if is_printed(p)]
+        cur_line = (f'<p class="muted small">Current design for scale: {len(cpr)} printed parts, {fmt(m(cpr), "g")} printed, '
+                    f'{fmt(m(cp), "g")} all-up (sum of its manifest).</p>')
+    figs = (f'<div class="tot"><div><b>{fmt(allup, "g")}</b><span>all-up</span></div>'
+            f'<div><b>{len(printed)}</b><span>printed parts, {fmt(m(printed), "g")}</span></div>'
+            f'<div><b>{len(bought)}</b><span>bought parts, {fmt(m(bought), "g")}</span></div>'
+            f'<div><b>{len(carbon)}</b><span>carbon cuts, {fmt(total_len / 1000, "m")}, {fmt(total_cm, "g")}</span></div></div>')
+    note = f'<p>{T(dc.get("parts_note"))}</p>' if dc.get("parts_note") else ""
+    oth = (f'<h4>Other mass ({len(other)}, {fmt(m(other), "g")})</h4>' + table(other, ("mat",))) if other else ""
+    cut_tbl = (f'<h4>Carbon cut list ({len(carbon)} cuts, {fmt(total_len, "mm")} total)</h4><div class="scroll"><table class="pl stack">'
+               '<thead><tr><th scope="col" class="n">Count</th><th scope="col" class="n">Cut length</th><th scope="col">Rod</th>'
+               f'<th scope="col">Role</th><th scope="col" class="n">Mass</th></tr></thead><tbody>{cut_rows}</tbody></table></div>') if carbon else ""
+    return (f'<div class="col"><h3>{T(drone["name"])}</h3>{figs}{note}{cur_line}'
+            f'<details open><summary>Printed parts ({len(printed)}, {fmt(m(printed), "g")})</summary>{table(printed, ("mat",))}</details>'
+            f'<details open><summary>Bought parts ({len(bought)}, {fmt(m(bought), "g")})</summary>{table(bought, ())}</details>'
+            f'{oth}{cut_tbl}</div>')
+
+
+def render(metrics, content, mans, cur_mans, cfg, problems):
+    srcs = content.get("sources") or []
+    srcmap = {}
+    for i, s in enumerate(srcs):
+        if isinstance(s, dict) and s.get("id") is not None: srcmap[s["id"]] = dict(s, n=i + 1)
+    dcs = content.get("drones") or {}
+    placeholder = []
+    if metrics.get("placeholder"): placeholder.append("metrics.json")
+    if content.get("placeholder"): placeholder.append("content.json")
+    notice = ""
+    if placeholder or problems:
+        bits = []
+        if placeholder: bits.append(f"Placeholder text and numbers from {' and '.join(placeholder)}; not results.")
+        bits += problems
+        notice = f'<div class="notice" role="note">{T(" ".join(bits))}</div>'
+    hd = {}
+    hd["NOTICE"] = notice
+    hd["HEADLINE"] = T(content.get("headline") or "")
+    hd["SUBTITLE"] = T(content.get("subtitle") or "")
+    hd["KEYFIG"] = key_figures(metrics, mans)
+    hd["COMPARE"] = "".join(f'<div class="cmpd">{compare_table(d, metrics.get(d["key"]) or [])}</div>' for d in DRONES)
+    hd["CHANGES"] = "".join(changes_block(d, dcs.get(d["key"]) or {}, srcmap) for d in DRONES)
+    inn = content.get("innovations") or []
+    hd["INNOV"] = "".join(
+        f'<article class="inn"><div class="st">{T(i.get("status"))}</div><h3>{T(i.get("title"))}</h3>'
+        f'<p>{T(i.get("what"))}</p><p class="muted"><b>Why it is new</b> {T(i.get("why_new"))}</p></article>' for i in inn) \
+        or '<p class="muted">None listed yet.</p>'
+    dec = content.get("decisions") or []
+    hd["DECISIONS"] = "".join(
+        f'<article class="inn"><h3>{T(i.get("title"))}</h3><p>{T(i.get("what"))}</p>'
+        f'<p class="muted"><b>Why</b> {T(i.get("why"))}</p></article>' for i in dec) or '<p class="muted">None listed yet.</p>'
+    hd["PARTS"] = "".join(parts_block(d, mans.get(d["key"]), cur_mans.get(d["key"]), dcs.get(d["key"]) or {}) for d in DRONES)
+    ups = content.get("upgrades") or []
+    hd["UPGRADES"] = ('<div class="scroll"><table class="up stack"><thead><tr><th scope="col">Part</th><th scope="col">Replaces</th>'
+                      '<th scope="col">Why</th><th scope="col">Gain</th><th scope="col">Price</th></tr></thead><tbody>' +
+                      "".join(f'<tr><td data-l="Part"><b>{T(u.get("part"))}</b></td><td data-l="Replaces">{T(u.get("replaces"))}</td>'
+                              f'<td data-l="Why">{T(u.get("why"))}</td><td data-l="Gain">{T(u.get("gain"))}</td>'
+                              f'<td data-l="Price">{T(u.get("price_note"))}</td></tr>' for u in ups) +
+                      "</tbody></table></div>") if ups else '<p class="muted">None recommended yet.</p>'
+    unv = []
+    for d in DRONES:
+        items = (dcs.get(d["key"]) or {}).get("unverified") or []
+        if items:
+            unv.append(f'<div><h4>{T(d["name"])}</h4><ul>{"".join(f"<li>{T(x)}</li>" for x in items)}</ul></div>')
+    hd["UNVERIFIED"] = "".join(unv) or '<p class="muted">Nothing listed.</p>'
+    hd["METHOD"] = "".join(f"<li>{T(x)}</li>" for x in (content.get("method") or [])) or "<li>Not written yet.</li>"
+    sl = []
+    for i, s in enumerate(srcs):
+        if not isinstance(s, dict): continue
+        u = safe_url(s.get("url"))
+        t = T(s.get("title") or s.get("id"))
+        link = f'<a href="{E(u)}" rel="noopener">{t}</a> <span class="muted url">{E(u)}</span>' if u else t
+        sl.append(f'<li id="src-{E(s.get("id"))}">{link}</li>')
+    hd["SOURCES"] = "".join(sl) or "<li>None yet.</li>"
+    upd = content.get("updated") or ""
+    hd["UPDATED"] = T(nice_time(upd)) if upd else "not given"
+    hd["BUILT"] = T(nice_time(time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())))
+    hd["CFG"] = json.dumps(cfg, separators=(",", ":")).replace("</", "<\\/")
+    tpl = open(os.path.join(HERE, "template.html")).read()
+    for k, v in hd.items():
+        tpl = tpl.replace("{{" + k + "}}", v)
+    left = re.findall(r"\{\{[A-Z]+\}\}", tpl)
+    if left: log("  WARNING unfilled template keys:", left)
+    tpl = tpl.replace("—", ", ")
+    return tpl
+
+
+# ---------------------------------------------------------------- checks
+ALLOWED_HOSTS = {"cdnjs.cloudflare.com", "cdn.jsdelivr.net", "fonts.googleapis.com", "fonts.gstatic.com"}
+
+
+def check(site=None):
+    """Every JSON parses, the inline script passes node --check, only allowed hosts are loaded, no em dash, sizes."""
+    import subprocess, shutil, tempfile
+    site = site or SITE
+    ok = True
+    page = open(os.path.join(site, "index.html"), encoding="utf-8").read()
+    for fn in sorted(os.listdir(os.path.join(site, "data"))):
+        try: json.load(open(os.path.join(site, "data", fn)))
+        except Exception as e: ok = False; log(f"  FAIL data/{fn} does not parse: {e}")  # noqa: BLE001
+    cfgm = re.search(r'<script type="application/json" id="cfg">(.*?)</script>', page, re.S)
+    try:
+        cfg = json.loads(cfgm.group(1))
+        for d in cfg["drones"]:
+            for v in (d["v"] or {}).values():
+                if v and not os.path.exists(os.path.join(site, v["f"].split("?")[0])): ok = False; log(f"  FAIL cfg points at a missing {v['f']}")
+    except Exception as e: ok = False; log(f"  FAIL inline cfg JSON: {e}")  # noqa: BLE001
+    scripts = re.findall(r"<script>(.*?)</script>", page, re.S)
+    node = shutil.which("node")
+    if node and scripts:
+        with tempfile.NamedTemporaryFile("w", suffix=".js", delete=False) as t: t.write("\n;\n".join(scripts)); tp = t.name
+        r = subprocess.run([node, "--check", tp], capture_output=True, text=True); os.unlink(tp)
+        if r.returncode: ok = False; log("  FAIL node --check:\n" + r.stderr[-1500:])
+        else: log("  ok   inline script passes node --check")
+    else:
+        log("  skip node --check (node not found)")
+    loaded = re.findall(r'<script[^>]+src="([^"]+)"', page) + re.findall(r'<link[^>]+href="([^"]+)"', page) \
+        + re.findall(r'<img[^>]+src="([^"]+)"', page) + re.findall(r'url\((?:["\']?)(https?://[^)"\']+)', page) \
+        + re.findall(r'fetch\(\s*["\'](https?://[^"\']+)', page)
+    hosts = {re.sub(r"^https?://([^/]+).*$", r"\1", u) for u in loaded if re.match(r"^(https?:)?//", u)}
+    bad = hosts - ALLOWED_HOSTS
+    if bad: ok = False; log(f"  FAIL loads from hosts outside the allow list: {sorted(bad)}")
+    else: log(f"  ok   loads only from {sorted(hosts)}")
+    if "\u2014" in page: ok = False; log("  FAIL an em dash is in the page")
+    if re.search(r"\{\{[A-Z]+\}\}", page): ok = False; log("  FAIL unfilled template key")
+    total = sum(os.path.getsize(os.path.join(dp, f)) for dp, _, fs in os.walk(site) for f in fs)
+    log(f"  {'ok  ' if total < 10 * 2 ** 20 else 'WARN'} site total {total / 2 ** 20:.2f} MB (target under 10 MB)")
+    log("check: " + ("PASS" if ok else "FAIL"))
+    return ok
+
+
+# ---------------------------------------------------------------- main
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("--budget", type=int, default=110000, help="triangles per drone version")
+    ap.add_argument("--jobs", type=int, default=max(1, min(4, os.cpu_count() or 1)))
+    ap.add_argument("--no-cache", action="store_true")
+    a = ap.parse_args(argv)
+    t0 = time.time()
+    os.makedirs(DATA, exist_ok=True)
+    metrics, p1 = load_or_placeholder(os.path.join(HERE, "metrics.json"), PLACE_METRICS)
+    content, p2 = load_or_placeholder(os.path.join(HERE, "content.json"), PLACE_CONTENT)
+    problems = [p for p in (p1, p2) if p]
+    mans, cur_mans = {}, {}
+    cfg = {"groups": [{"k": k, "n": n} for k, n in GROUPS], "drones": []}
+    written = []
+    for d in DRONES:
+        entry = {"k": d["key"], "n": (content.get("drones") or {}).get(d["key"], {}).get("name") or d["name"], "v": {}}
+        for version, path in (("duet", d["duet"]), ("current", d["current"])):
+            if not os.path.exists(path):
+                log(f"  {d['key']}_{version}: manifest not found, skipped ({path})")
+                entry["v"][version] = None
+                if version == "duet": problems.append(f"The Duet {d['name']} is not built yet; the viewer shows its current design only.")
+                continue
+            try:
+                man, data, fn = export_version(d, version, path, a.budget, a.jobs, not a.no_cache)
+            except Exception as e:  # noqa: BLE001
+                log(f"  {d['key']}_{version}: FAILED {e!r}")
+                entry["v"][version] = None; problems.append(f"{d['name']} {version}: mesh export failed.")
+                continue
+            (mans if version == "duet" else cur_mans)[d["key"]] = man
+            sha = hashlib.sha1(open(fn, "rb").read()).hexdigest()[:10]       # cache-buster: a republish never shows stale meshes
+            entry["v"][version] = {"f": "data/" + os.path.basename(fn) + "?v=" + sha, "b": os.path.getsize(fn), "mass": data["mass_g"],
+                                   "label": d["current_label"] if version == "current" else f"{d['name']} Duet",
+                                   "nt": data["ntris"]}
+            written.append(fn)
+        cfg["drones"].append(entry)
+    page = render(metrics, content, mans, cur_mans, cfg, problems)
+    out = os.path.join(SITE, "index.html")
+    with open(out, "w") as f: f.write(page)
+    written.insert(0, out)
+    # stale data files from an earlier build of a drone that is now missing are left alone but listed
+    log("\nfiles:")
+    total = 0
+    for fn in written:
+        s = os.path.getsize(fn); total += s
+        log(f"  {s / 1024:9.1f} KB  {os.path.relpath(fn, REPO)}")
+    for fn in sorted(os.listdir(DATA)):
+        p = os.path.join(DATA, fn)
+        if p not in written: log(f"  {os.path.getsize(p) / 1024:9.1f} KB  {os.path.relpath(p, REPO)}  (not written by this build)")
+    log(f"  {total / 1024 / 1024:9.2f} MB  total written, {time.time() - t0:.0f} s\n")
+    return 0 if check() else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

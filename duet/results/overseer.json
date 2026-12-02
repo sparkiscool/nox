@@ -1,0 +1,6716 @@
+{
+ "design": "overseer_baseline_current",
+ "frame": "/home/user/nox/duet/baseline/overseer.frame.json",
+ "assembly": "/home/user/nox/duet/baseline/overseer.assembly.json",
+ "generated": "2026-12-02 11:11",
+ "tags": "M mesh, C CAD, E estimate; frame-model results E (the repo's F), on C geometry and E masses",
+ "frame_note": "Spark's Overseer frame model, exported from tools/cage_loads.py build() (repo commit 3390ad1), masses: [{'node': 0, 'mass_g': 18.5379, 'what': 'lumped (repo cage_loads.build)'}, {'node': 1, 'mass_g': 26.2898, 'what': 'lumped (repo cage_loads.build)'}, {'node': 2, 'mass_g': 25.9034, 'what': 'lumped (repo cage_loads.build)'}, {'node': 3, 'mass_g': 26.2898, 'what': 'lumped (repo cage_loads.build)'}, {'node': 4, 'mass_g': 18.5379, 'what': 'lumped (repo cage_loads.build)'}, {'node': 5, 'mass_g': 31.3604, 'what': 'lumped (repo cage_loads.build)'}, {'node': 6, 'mass_g': 26.6881, 'what': 'lumped (repo cage_loads.build)'}, {'node': 7, 'mass_g': 45.9228, 'what': 'lumped (repo cage_loads.build)'}, {'node': 8, 'mass_g': 26.6881, 'what': 'lumped (repo cage_loads.build)'}, {'node': 9, 'mass_g': 30.4267, 'what': 'lumped (repo cage_loads.build)'}, {'node': 10, 'mass_g': 30.4267, 'what': 'lumped (repo cage_loads.build)'}, {'node': 11, 'mass_g': 50.0651, 'what': 'lumped (repo cage_loads.build)'}, {'node': 12, 'mass_g': 50.0651, 'what': 'lumped (repo cage_loads.build)'}, {'node': 13, 'mass_g': 44.163, 'what': 'lumped (repo cage_loads.build)'}, {'node': 14, 'mass_g': 44.163, 'what': 'lumped (repo cage_loads.build)'}, {'node': 15, 'mass_g': 31.1386, 'what': 'lumped (repo cage_loads.build)'}, {'node': 16, 'mass_g': 31.1386, 'what': 'lumped (repo cage_loads.build)'}, {'node': 17, 'mass_g': 15.949, 'what': 'lumped (repo cage_loads.build)'}, {'node': 18, 'mass_g': 44.6233, 'what': 'lumped (repo cage_loads.build)'}, {'node': 19, 'mass_g': 44.6233, 'what': 'lumped (repo cage_loads.build)'}, {'node': 20, 'mass_g': 27.6996, 'what': 'lumped (repo cage_loads.build)'}, {'node': 21, 'mass_g': 31.4007, 'what': 'lumped (repo cage_loads.build)'}, {'node': 22, 'mass_g': 11.0334, 'what': 'lumped (repo cage_loads.build)'}, {'node': 23, 'mass_g': 11.0334, 'what': 'lumped (repo cage_loads.build)'}, {'node': 24, 'mass_g': 2.475, 'what': 'lumped (repo cage_loads.build)'}, {'node': 25, 'mass_g': 3.9759, 'what': 'lumped (repo cage_loads.build)'}, {'node': 26, 'mass_g': 3.9222, 'what': 'lumped (repo cage_loads.build)'}, {'node': 27, 'mass_g': 3.9222, 'what': 'lumped (repo cage_loads.build)'}, {'node': 28, 'mass_g': 8.836, 'what': 'lumped (repo cage_loads.build)'}, {'node': 29, 'mass_g': 8.836, 'what': 'lumped (repo cage_loads.build)'}, {'node': 30, 'mass_g': 2.3102, 'what': 'lumped (repo cage_loads.build)'}, {'node': 31, 'mass_g': 2.3102, 'what': 'lumped (repo cage_loads.build)'}, {'node': 32, 'mass_g': 2.492, 'what': 'lumped (repo cage_loads.build)'}, {'node': 33, 'mass_g': 2.492, 'what': 'lumped (repo cage_loads.build)'}, {'node': 34, 'mass_g': 2.1804, 'what': 'lumped (repo cage_loads.build)'}, {'node': 35, 'mass_g': 2.1804, 'what': 'lumped (repo cage_loads.build)'}, {'node': 37, 'mass_g': 6.0, 'what': 'lumped (repo cage_loads.build)'}, {'node': 38, 'mass_g': 91.0, 'what': 'lumped (repo cage_loads.build)'}, {'node': 39, 'mass_g': 20.0, 'what': 'lumped (repo cage_loads.build)'}, {'node': 40, 'mass_g': 111.0, 'what': 'lumped (repo cage_loads.build)'}, {'node': 41, 'mass_g': 20.0, 'what': 'lumped (repo cage_loads.build)'}, {'node': 42, 'mass_g': 111.0, 'what': 'lumped (repo cage_loads.build)'}, {'node': 43, 'mass_g': 6.0, 'what': 'lumped (repo cage_loads.build)'}, {'node': 44, 'mass_g': 91.0, 'what': 'lumped (repo cage_loads.build)'}]. Repo assumptions kept: links 3.0 rods, rigid joints, rigid core and head, rotary inertia m x 25 (r 5), sockets 15 / 10 deep.",
+ "T1": {
+  "mass_g": {
+   "value": 2907.8,
+   "tag": "E",
+   "note": "61 parts"
+  },
+  "cg": {
+   "value": [
+    63.17,
+    -0.14,
+    22.55
+   ],
+   "tag": "E"
+  },
+  "cg_ref": {
+   "value": [
+    66.47,
+    0.0,
+    82.0
+   ],
+   "tag": "C",
+   "source": "manifest cg_ref"
+  },
+  "thrust_axis": [
+   0.0,
+   0.0,
+   1.0
+  ],
+  "cg_offset_horizontal_mm": {
+   "value": 3.31,
+   "tag": "E",
+   "tol_mm": 3.0,
+   "pass_": false
+  },
+  "cg_offset_axial_mm": {
+   "value": -59.45,
+   "tag": "E"
+  },
+  "no_swap": null,
+  "cg_frame_fixes": [
+   "arm 3",
+   "arm 4 root",
+   "arm 4 pad"
+  ],
+  "repo_method": {
+   "mass_g": 2907.79,
+   "cg": [
+    63.17,
+    14.2,
+    22.55
+   ],
+   "horizontal_mm": 14.58,
+   "note": "tools/system_check.py mass_cg + balance as they stand (pose applied to every cg, no mass_extras)"
+  },
+  "heaviest": [
+   {
+    "name": "battery: Zeee 4S 5200 (138 x 47 x 48 E, 475 g E)",
+    "mass_g": 475.0,
+    "cg": [
+     -9.0,
+     0.0,
+     -38.1
+    ]
+   },
+   {
+    "name": "cage shell tubes",
+    "mass_g": 370.1,
+    "cg": [
+     56.7,
+     0.0,
+     49.7
+    ]
+   },
+   {
+    "name": "Unitree L2",
+    "mass_g": 230.0,
+    "cg": [
+     351.8,
+     0.0,
+     15.2
+    ]
+   },
+   {
+    "name": "spokes, ties, head rods",
+    "mass_g": 124.8,
+    "cg": [
+     20.3,
+     0.0,
+     10.6
+    ]
+   },
+   {
+    "name": "arm 2",
+    "mass_g": 96.9,
+    "cg": [
+     -60.0,
+     95.0,
+     22.5
+    ]
+   },
+   {
+    "name": "arm 3",
+    "mass_g": 96.9,
+    "cg": [
+     -60.0,
+     -95.0,
+     22.5
+    ]
+   },
+   {
+    "name": "base",
+    "mass_g": 88.5,
+    "cg": [
+     -30.0,
+     0.0,
+     -6.0
+    ]
+   },
+   {
+    "name": "arm 1 pad",
+    "mass_g": 86.3,
+    "cg": [
+     185.0,
+     128.0,
+     28.0
+    ]
+   }
+  ]
+ },
+ "T2": {
+  "table": "x2216_880_1045",
+  "motor": "SunnySky X2216 880 KV (II)",
+  "prop": "1045 (2 blades)",
+  "kv": 880,
+  "kv_assumed": false,
+  "cells": 4,
+  "chemistry": "lipo",
+  "n_motors": 4,
+  "pack_Wh": {
+   "value": 76.96,
+   "tag": "E"
+  },
+  "V_nominal": 14.8,
+  "cage_thrust_factor": 1.03,
+  "avionics_W": 24.0,
+  "auw_g": 2907.8,
+  "hover_thrust_g_per_motor": {
+   "value": 748.8,
+   "tag": "E"
+  },
+  "hover_W_per_motor": {
+   "value": 132.2,
+   "tag": "E"
+  },
+  "hover_power_W": {
+   "value": 552.8,
+   "tag": "E"
+  },
+  "hover_current_A": {
+   "value": 37.35,
+   "tag": "E",
+   "per_motor_A": 8.93
+  },
+  "hover_time_min": {
+   "value": 6.68,
+   "tag": "E",
+   "usable": 0.8
+  },
+  "hover_rpm": {
+   "value": 7390,
+   "tag": "E"
+  },
+  "hover_throttle": {
+   "value": 0.597,
+   "tag": "E"
+  },
+  "hover_g_per_W": {
+   "value": 5.66,
+   "tag": "E"
+  },
+  "hover_below_table": false,
+  "source": "propulsion_and_parts.md 1.2: proxy X2216 880 KV (V3) + APC 10x4.7 at 14.8 V [2]; rpm from T-Motor AIR2216 II + T1045 [13]",
+  "max_thrust_g_per_motor": {
+   "value": 1400.0,
+   "tag": "E",
+   "source": "table",
+   "rel_err": 0.07
+  },
+  "thrust_to_weight": {
+   "value": 1.87,
+   "tag": "E",
+   "low": 1.74,
+   "high": 2.0
+  },
+  "max_auw_g_TW2": {
+   "value": 2718,
+   "tag": "E"
+  },
+  "max_auw_g_TW2_5": {
+   "value": 2175,
+   "tag": "E"
+  },
+  "excitation_hz": {
+   "value": {
+    "hover_1P": 123.2,
+    "hover_blade_pass": 246.3,
+    "max_1P": 168.4,
+    "max_blade_pass": 336.8,
+    "blades": 2,
+    "research_bands": {
+     "hover_1P": [
+      100,
+      125
+     ],
+     "max_1P": [
+      165,
+      175
+     ],
+     "hover_blade_pass": [
+      205,
+      250
+     ],
+     "blades": 2
+    }
+   },
+   "tag": "E"
+  }
+ },
+ "frame_model_mass_g": {
+  "value": 2951.7,
+  "tag": "E",
+  "vs_T1_pct": 1.5,
+  "note": "the frame model's own lumped masses (T3 to T5 load with these)"
+ },
+ "T3": {
+  "case_set": "full",
+  "n_cases": 38,
+  "mass_g": 2951.7,
+  "cg": [
+   54.51,
+   0.98,
+   12.85
+  ],
+  "worst_util": {
+   "value": 14.023,
+   "check": "euler",
+   "detail": {
+    "value": 14.023,
+    "member": "core tie front.2",
+    "case": "corner hit 35 g on N17 alone, dir (+0.99 -0.00 +0.11)"
+   }
+  },
+  "worst": {
+   "euler": {
+    "value": 14.023,
+    "member": "core tie front.2",
+    "case": "corner hit 35 g on N17 alone, dir (+0.99 -0.00 +0.11)"
+   },
+   "socket_pullout": {
+    "value": 0.71,
+    "member": "core tie rear.2",
+    "case": "corner hit 35 g on N2 alone, dir (+0.75 -0.01 -0.66)"
+   },
+   "socket_side": {
+    "value": 0.013,
+    "member": "tube 2-3",
+    "case": "corner hit 35 g on N2 alone, dir (+0.75 -0.01 -0.66)"
+   },
+   "socket_moment": {
+    "value": 0.421,
+    "member": "tube 2-3",
+    "case": "corner hit 35 g on N2 alone, dir (+0.75 -0.01 -0.66)"
+   },
+   "stress": {
+    "value": 0.449,
+    "member": "tube 2-3",
+    "case": "corner hit 35 g on N2 alone, dir (+0.75 -0.01 -0.66)"
+   },
+   "clearance": {
+    "value": 0.082,
+    "approach_mm": 2.648,
+    "part": "prop 3",
+    "case": "corner hit 35 g on N0 alone, dir (-0.71 -0.56 -0.43)"
+   },
+   "spring": {
+    "value": 0,
+    "force_N": 0,
+    "spring": "",
+    "case": ""
+   }
+  },
+  "deflection_max_mm": {
+   "value": 105.571,
+   "case": "corner hit 35 g on N2 alone, dir (+0.75 -0.01 -0.66)",
+   "node": "N14"
+  },
+  "bad_reactions": [],
+  "springs_not_converged": [],
+  "springs": {},
+  "cases": [
+   {
+    "name": "crash 35 g dir (+1.00 +0.00 +0.00) on N18-N19-N17",
+    "kind": "crash",
+    "g": 35.0,
+    "d": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "touch": [
+     "N18",
+     "N19",
+     "N17"
+    ],
+    "reactions": {
+     "N18": -223.5,
+     "N19": -219.1,
+     "N17": -536.4
+    },
+    "reactions_ok": true,
+    "deflection_mm": 1.26,
+    "worst_node": "N14",
+    "max_node_disp_mm": 1.26,
+    "member_max_abs_N": 424.6,
+    "member_max_N_name": "core tie front.2",
+    "util": {
+     "euler": 6.86,
+     "pullout_i": 0.105,
+     "pullout_j": 0.105,
+     "side_i": 0.001,
+     "side_j": 0.001,
+     "moment_i": 0.022,
+     "moment_j": 0.023,
+     "stress": 0.062
+    },
+    "util_max": 6.86,
+    "clearance": [
+     {
+      "name": "prop 1",
+      "approach_mm": 0.26,
+      "util": 0.008
+     },
+     {
+      "name": "prop 2",
+      "approach_mm": 0.096,
+      "util": 0.002
+     },
+     {
+      "name": "prop 3",
+      "approach_mm": 0.113,
+      "util": 0.002
+     },
+     {
+      "name": "prop 4",
+      "approach_mm": 0.249,
+      "util": 0.007
+     }
+    ],
+    "springs": [],
+    "springs_converged": true
+   },
+   {
+    "name": "crash 35 g dir (-1.00 +0.00 +0.00) on N13-N14-N5",
+    "kind": "crash",
+    "g": 35.0,
+    "d": [
+     -1.0,
+     0.0,
+     0.0
+    ],
+    "touch": [
+     "N13",
+     "N14",
+     "N5"
+    ],
+    "reactions": {
+     "N13": -263.1,
+     "N14": -257.0,
+     "N5": -414.6
+    },
+    "reactions_ok": true,
+    "deflection_mm": 2.275,
+    "worst_node": "N7",
+    "max_node_disp_mm": 2.275,
+    "member_max_abs_N": 316.8,
+    "member_max_N_name": "tube 5-12",
+    "util": {
+     "euler": 4.673,
+     "pullout_i": 0.219,
+     "pullout_j": 0.219,
+     "side_i": 0.003,
+     "side_j": 0.003,
+     "moment_i": 0.129,
+     "moment_j": 0.108,
+     "stress": 0.118
+    },
+    "util_max": 4.673,
+    "clearance": [
+     {
+      "name": "prop 1",
+      "approach_mm": 0.433,
+      "util": 0.01
+     },
+     {
+      "name": "prop 2",
+      "approach_mm": 0.681,
+      "util": 0.017
+     },
+     {
+      "name": "prop 3",
+      "approach_mm": 0.714,
+      "util": 0.018
+     },
+     {
+      "name": "prop 4",
+      "approach_mm": 0.431,
+      "util": 0.01
+     }
+    ],
+    "springs": [],
+    "springs_converged": true
+   },
+   {
+    "name": "crash 35 g dir (+0.00 +1.00 +0.00) on N6-N11-N18",
+    "kind": "crash",
+    "g": 35.0,
+    "d": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "touch": [
+     "N6",
+     "N11",
+     "N18"
+    ],
+    "reactions": {
+     "N6": -129.3,
+     "N11": -579.0,
+     "N18": -192.9
+    },
+    "reactions_ok": true,
+    "deflection_mm": 0.23,
+    "worst_node": "N7",
+    "max_node_disp_mm": 0.7,
+    "member_max_abs_N": 394.0,
+    "member_max_N_name": "core tie left.1",
+    "util": {
+     "euler": 6.361,
+     "pullout_i": 0.155,
+     "pullout_j": 0.155,
+     "side_i": 0.002,
+     "side_j": 0.002,
+     "moment_i": 0.084,
+     "moment_j": 0.08,
+     "stress": 0.076
+    },
+    "util_max": 6.361,
+    "clearance": [
+     {
+      "name": "prop 1",
+      "approach_mm": 0.639,
+      "util": 0.018
+     },
+     {
+      "name": "prop 2",
+      "approach_mm": 0.185,
+      "util": 0.008
+     },
+     {
+      "name": "prop 3",
+      "approach_mm": 0.196,
+      "util": 0.006
+     },
+     {
+      "name": "prop 4",
+      "approach_mm": 0.412,
+      "util": 0.014
+     }
+    ],
+    "springs": [],
+    "springs_converged": true
+   },
+   {
+    "name": "crash 35 g dir (+0.00 -1.00 +0.00) on N12-N8-N19",
+    "kind": "crash",
+    "g": 35.0,
+    "d": [
+     0.0,
+     -1.0,
+     0.0
+    ],
+    "touch": [
+     "N12",
+     "N8",
+     "N19"
+    ],
+    "reactions": {
+     "N12": -579.0,
+     "N8": -129.3,
+     "N19": -192.9
+    },
+    "reactions_ok": true,
+    "deflection_mm": 0.217,
+    "worst_node": "N7",
+    "max_node_disp_mm": 0.709,
+    "member_max_abs_N": 394.6,
+    "member_max_N_name": "core tie right.1",
+    "util": {
+     "euler": 6.371,
+     "pullout_i": 0.154,
+     "pullout_j": 0.154,
+     "side_i": 0.002,
+     "side_j": 0.002,
+     "moment_i": 0.084,
+     "moment_j": 0.08,
+     "stress": 0.076
+    },
+    "util_max": 6.371,
+    "clearance": [
+     {
+      "name": "prop 1",
+      "approach_mm": 0.42,
+      "util": 0.014
+     },
+     {
+      "name": "prop 2",
+      "approach_mm": 0.199,
+      "util": 0.006
+     },
+     {
+      "name": "prop 3",
+      "approach_mm": 0.18,
+      "util": 0.008
+     },
+     {
+      "name": "prop 4",
+      "approach_mm": 0.643,
+      "util": 0.019
+     }
+    ],
+    "springs": [],
+    "springs_converged": true
+   },
+   {
+    "name": "crash 35 g dir (+0.00 +0.00 +1.00) on N7-N9-N10",
+    "kind": "crash",
+    "g": 35.0,
+    "d": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "touch": [
+     "N7",
+     "N9",
+     "N10"
+    ],
+    "reactions": {
+     "N7": -436.0,
+     "N9": -287.1,
+     "N10": -290.1
+    },
+    "reactions_ok": true,
+    "deflection_mm": 0.55,
+    "worst_node": "N3",
+    "max_node_disp_mm": 1.083,
+    "member_max_abs_N": 572.5,
+    "member_max_N_name": "core tie front.1",
+    "util": {
+     "euler": 5.874,
+     "pullout_i": 0.122,
+     "pullout_j": 0.122,
+     "side_i": 0.002,
+     "side_j": 0.002,
+     "moment_i": 0.05,
+     "moment_j": 0.059,
+     "stress": 0.094
+    },
+    "util_max": 5.874,
+    "clearance": [
+     {
+      "name": "prop 1",
+      "approach_mm": 0.379,
+      "util": 0.011
+     },
+     {
+      "name": "prop 2",
+      "approach_mm": 0.607,
+      "util": 0.019
+     },
+     {
+      "name": "prop 3",
+      "approach_mm": 1.471,
+      "util": 0.045
+     },
+     {
+      "name": "prop 4",
+      "approach_mm": 0.524,
+      "util": 0.017
+     }
+    ],
+    "springs": [],
+    "springs_converged": true
+   },
+   {
+    "name": "crash 35 g dir (+0.00 +0.00 -1.00) on N0-N1-N2-N3-N4-N5",
+    "kind": "crash",
+    "g": 35.0,
+    "d": [
+     0.0,
+     0.0,
+     -1.0
+    ],
+    "touch": [
+     "N0",
+     "N1",
+     "N2",
+     "N3",
+     "N4"
+    ],
+    "reactions": {
+     "N0": -95.3,
+     "N1": -268.8,
+     "N2": -276.9,
+     "N3": -270.7,
+     "N4": -101.8
+    },
+    "reactions_ok": true,
+    "deflection_mm": 2.385,
+    "worst_node": "N7",
+    "max_node_disp_mm": 2.58,
+    "member_max_abs_N": 407.7,
+    "member_max_N_name": "bay tie -1+1.2",
+    "util": {
+     "euler": 2.588,
+     "pullout_i": 0.277,
+     "pullout_j": 0.277,
+     "side_i": 0.002,
+     "side_j": 0.002,
+     "moment_i": 0.101,
+     "moment_j": 0.088,
+     "stress": 0.109
+    },
+    "util_max": 2.588,
+    "clearance": [
+     {
+      "name": "prop 1",
+      "approach_mm": 0.57,
+      "util": 0.018
+     },
+     {
+      "name": "prop 2",
+      "approach_mm": 0.799,
+      "util": 0.015
+     },
+     {
+      "name": "prop 3",
+      "approach_mm": 0.725,
+      "util": 0.015
+     },
+     {
+      "name": "prop 4",
+      "approach_mm": 0.533,
+      "util": 0.017
+     }
+    ],
+    "springs": [],
+    "springs_converged": true
+   },
+   {
+    "name": "crash 35 g dir (+0.58 +0.58 +0.58) on N7-N10-N15",
+    "kind": "crash",
+    "g": 35.0,
+    "d": [
+     0.577,
+     0.577,
+     0.577
+    ],
+    "touch": [
+     "N7",
+     "N10",
+     "N15"
+    ],
+    "reactions": {
+     "N7": -342.0,
+     "N10": -134.3,
+     "N15": -115.5
+    },
+    "reactions_ok": true,
+    "deflection_mm": 0.783,
+    "worst_node": "N20",
+    "max_node_disp_mm": 0.881,
+    "member_max_abs_N": 433.3,
+    "member_max_N_name": "core tie front.1",
+    "util": {
+     "euler": 2.89,
+     "pullout_i": 0.129,
+     "pullout_j": 0.129,
+     "side_i": 0.001,
+     "side_j": 0.001,
+     "moment_i": 0.058,
+     "moment_j": 0.047,
+     "stress": 0.079
+    },
+    "util_max": 2.89,
+    "clearance": [
+     {
+      "name": "prop 1",
+      "approach_mm": 0.737,
+      "util": 0.021
+     },
+     {
+      "name": "prop 2",
+      "approach_mm": 0.28,
+      "util": 0.008
+     },
+     {
+      "name": "prop 3",
+      "approach_mm": 0.894,
+      "util": 0.028
+     },
+     {
+      "name": "prop 4",
+      "approach_mm": 0.72,
+      "util": 0.024
+     }
+    ],
+    "springs": [],
+    "springs_converged": true
+   },
+   {
+    "name": "crash 35 g dir (+0.58 +0.58 -0.58) on N2-N18-N3",
+    "kind": "crash",
+    "g": 35.0,
+    "d": [
+     0.577,
+     0.577,
+     -0.577
+    ],
+    "touch": [
+     "N2",
+     "N18",
+     "N3"
+    ],
+    "reactions": {
+     "N2": -284.1,
+     "N18": -109.5,
+     "N3": -330.4
+    },
+    "reactions_ok": true,
+    "deflection_mm": 2.076,
+    "worst_node": "N8",
+    "max_node_disp_mm": 2.158,
+    "member_max_abs_N": 501.1,
+    "member_max_N_name": "bay tie -1+1.2",
+    "util": {
+     "euler": 3.181,
+     "pullout_i": 0.273,
+     "pullout_j": 0.273,
+     "side_i": 0.003,
+     "side_j": 0.003,
+     "moment_i": 0.097,
+     "moment_j": 0.093,
+     "stress": 0.112
+    },
+    "util_max": 3.181,
+    "clearance": [
+     {
+      "name": "prop 1",
+      "approach_mm": 0.381,
+      "util": 0.012
+     },
+     {
+      "name": "prop 2",
+      "approach_mm": 0.149,
+      "util": 0.003
+     },
+     {
+      "name": "prop 3",
+      "approach_mm": 1.101,
+      "util": 0.019
+     },
+     {
+      "name": "prop 4",
+      "approach_mm": 0.55,
+      "util": 0.015
+     }
+    ],
+    "springs": [],
+    "springs_converged": true
+   },
+   {
+    "name": "crash 35 g dir (+0.58 -0.58 +0.58) on N7-N9-N16",
+    "kind": "crash",
+    "g": 35.0,
+    "d": [
+     0.577,
+     -0.577,
+     0.577
+    ],
+    "touch": [
+     "N7",
+     "N9",
+     "N16"
+    ],
+    "reactions": {
+     "N7": -346.3,
+     "N9": -132.6,
+     "N16": -112.8
+    },
+    "reactions_ok": true,
+    "deflection_mm": 0.803,
+    "worst_node": "N20",
+    "max_node_disp_mm": 0.847,
+    "member_max_abs_N": 438.7,
+    "member_max_N_name": "core tie front.1",
+    "util": {
+     "euler": 4.637,
+     "pullout_i": 0.114,
+     "pullout_j": 0.114,
+     "side_i": 0.001,
+     "side_j": 0.001,
+     "moment_i": 0.058,
+     "moment_j": 0.047,
+     "stress": 0.077
+    },
+    "util_max": 4.637,
+    "clearance": [
+     {
+      "name": "prop 1",
+      "approach_mm": 0.128,
+      "util": 0.004
+     },
+     {
+      "name": "prop 2",
+      "approach_mm": 0.211,
+      "util": 0.007
+     },
+     {
+      "name": "prop 3",
+      "approach_mm": 0.84,
+      "util": 0.026
+     },
+     {
+      "name": "prop 4",
+      "approach_mm": 0.319,
+      "util": 0.013
+     }
+    ],
+    "springs": [],
+    "springs_converged": true
+   },
+   {
+    "name": "crash 35 g dir (+0.58 -0.58 -0.58) on N2-N19-N1",
+    "kind": "crash",
+    "g": 35.0,
+    "d": [
+     0.577,
+     -0.577,
+     -0.577
+    ],
+    "touch": [
+     "N2",
+     "N19",
+     "N1"
+    ],
+    "reactions": {
+     "N2": -292.8,
+     "N19": -106.8,
+     "N1": -324.5
+    },
+    "reactions_ok": true,
+    "deflection_mm": 2.248,
+    "worst_node": "N6",
+    "max_node_disp_mm": 2.268,
+    "member_max_abs_N": 488.5,
+    "member_max_N_name": "bay tie -1-1.2",
+    "util": {
+     "euler": 3.101,
+     "pullout_i": 0.281,
+     "pullout_j": 0.281,
+     "side_i": 0.003,
+     "side_j": 0.003,
+     "moment_i": 0.099,
+     "moment_j": 0.103,
+     "stress": 0.118
+    },
+    "util_max": 3.101,
+    "clearance": [
+     {
+      "name": "prop 1",
+      "approach_mm": 0.576,
+      "util": 0.015
+     },
+     {
+      "name": "prop 2",
+      "approach_mm": 1.151,
+      "util": 0.02
+     },
+     {
+      "name": "prop 3",
+      "approach_mm": 0.154,
+      "util": 0.003
+     },
+     {
+      "name": "prop 4",
+      "approach_mm": 0.367,
+      "util": 0.012
+     }
+    ],
+    "springs": [],
+    "springs_converged": true
+   },
+   {
+    "name": "crash 35 g dir (-0.58 +0.58 +0.58) on N13-N14-N10-N9-N20",
+    "kind": "crash",
+    "g": 35.0,
+    "d": [
+     -0.577,
+     0.577,
+     0.577
+    ],
+    "touch": [
+     "N13",
+     "N10",
+     "N9",
+     "N20"
+    ],
+    "reactions": {
+     "N13": -7.3,
+     "N10": -440.0,
+     "N9": -212.6,
+     "N20": -6.2
+    },
+    "reactions_ok": true,
+    "deflection_mm": 1.483,
+    "worst_node": "N7",
+    "max_node_disp_mm": 1.595,
+    "member_max_abs_N": 526.9,
+    "member_max_N_name": "tube 6-10",
+    "util": {
+     "euler": 3.927,
+     "pullout_i": 0.161,
+     "pullout_j": 0.161,
+     "side_i": 0.002,
+     "side_j": 0.002,
+     "moment_i": 0.072,
+     "moment_j": 0.064,
+     "stress": 0.073
+    },
+    "util_max": 3.927,
+    "clearance": [
+     {
+      "name": "prop 1",
+      "approach_mm": 0.514,
+      "util": 0.013
+     },
+     {
+      "name": "prop 2",
+      "approach_mm": 0.835,
+      "util": 0.026
+     },
+     {
+      "name": "prop 3",
+      "approach_mm": 1.187,
+      "util": 0.037
+     },
+     {
+      "name": "prop 4",
+      "approach_mm": 0.928,
+      "util": 0.022
+     }
+    ],
+    "springs": [],
+    "springs_converged": true
+   },
+   {
+    "name": "landing 6 g flat",
+    "kind": "landing",
+    "g": 6.0,
+    "d": [
+     0.0,
+     0.0,
+     -1.0
+    ],
+    "touch": [
+     "N0",
+     "N1",
+     "N2",
+     "N3",
+     "N4"
+    ],
+    "reactions": {
+     "N0": -16.3,
+     "N1": -46.1,
+     "N2": -47.5,
+     "N3": -46.4,
+     "N4": -17.5
+    },
+    "reactions_ok": true,
+    "deflection_mm": 0.409,
+    "worst_node": "N7",
+    "max_node_disp_mm": 0.442,
+    "member_max_abs_N": 69.9,
+    "member_max_N_name": "bay tie -1+1.2",
+    "util": {
+     "euler": 0.444,
+     "pullout_i": 0.047,
+     "pullout_j": 0.047,
+     "side_i": 0.0,
+     "side_j": 0.0,
+     "moment_i": 0.017,
+     "moment_j": 0.015,
+     "stress": 0.019
+    },
+    "util_max": 0.444,
+    "clearance": [
+     {
+      "name": "prop 1",
+      "approach_mm": 0.098,
+      "util": 0.003
+     },
+     {
+      "name": "prop 2",
+      "approach_mm": 0.137,
+      "util": 0.003
+     },
+     {
+      "name": "prop 3",
+      "approach_mm": 0.124,
+      "util": 0.003
+     },
+     {
+      "name": "prop 4",
+      "approach_mm": 0.091,
+      "util": 0.003
+     }
+    ],
+    "springs": [],
+    "springs_converged": true
+   },
+   {
+    "name": "rough landing 6 g dir (+0.00 +0.34 -0.94) on N0-N1-N2-N3-N4-N5",
+    "kind": "rough",
+    "g": 6.0,
+    "d": [
+     0.0,
+     0.342,
+     -0.94
+    ],
+    "touch": [
+     "N0",
+     "N1",
+     "N2",
+     "N3",
+     "N4"
+    ],
+    "reactions": {
+     "N0": -0.1,
+     "N1": -38.2,
+     "N2": -38.7,
+     "N3": -58.7,
+     "N4": -27.6
+    },
+    "reactions_ok": true,
+    "deflection_mm": 0.419,
+    "worst_node": "N15",
+    "max_node_disp_mm": 0.419,
+    "member_max_abs_N": 92.6,
+    "member_max_N_name": "bay tie -1+1.2",
+    "util": {
+     "euler": 0.588,
+     "pullout_i": 0.054,
+     "pullout_j": 0.054,
+     "side_i": 0.0,
+     "side_j": 0.0,
+     "moment_i": 0.019,
+     "moment_j": 0.017,
+     "stress": 0.02
+    },
+    "util_max": 0.588,
+    "clearance": [
+     {
+      "name": "prop 1",
+      "approach_mm": 0.07,
+      "util": 0.002
+     },
+     {
+      "name": "prop 2",
+      "approach_mm": 0.078,
+      "util": 0.003
+     },
+     {
+      "name": "prop 3",
+      "approach_mm": 0.258,
+      "util": 0.005
+     },
+     {
+      "name": "prop 4",
+      "approach_mm": 0.13,
+      "util": 0.004
+     }
+    ],
+    "springs": [],
+    "springs_converged": true
+   },
+   {
+    "name": "rough landing 6 g dir (+0.00 -0.34 -0.94) on N0-N1-N2-N3-N4-N5",
+    "kind": "rough",
+    "g": 6.0,
+    "d": [
+     0.0,
+     -0.342,
+     -0.94
+    ],
+    "touch": [
+     "N0",
+     "N1",
+     "N2",
+     "N3",
+     "N4"
+    ],
+    "reactions": {
+     "N0": -30.6,
+     "N1": -48.4,
+     "N2": -50.5,
+     "N3": -28.5,
+     "N4": -5.2
+    },
+    "reactions_ok": true,
+    "deflection_mm": 0.368,
+    "worst_node": "N7",
+    "max_node_disp_mm": 0.437,
+    "member_max_abs_N": 95.8,
+    "member_max_N_name": "bay tie -1-1.2",
+    "util": {
+     "euler": 0.608,
+     "pullout_i": 0.049,
+     "pullout_j": 0.049,
+     "side_i": 0.0,
+     "side_j": 0.0,
+     "moment_i": 0.017,
+     "moment_j": 0.014,
+     "stress": 0.018
+    },
+    "util_max": 0.608,
+    "clearance": [
+     {
+      "name": "prop 1",
+      "approach_mm": 0.132,
+      "util": 0.004
+     },
+     {
+      "name": "prop 2",
+      "approach_mm": 0.226,
+      "util": 0.004
+     },
+     {
+      "name": "prop 3",
+      "approach_mm": 0.115,
+      "util": 0.005
+     },
+     {
+      "name": "prop 4",
+      "approach_mm": 0.084,
+      "util": 0.002
+     }
+    ],
+    "springs": [],
+    "springs_converged": true
+   },
+   {
+    "name": "rough landing 6 g dir (+0.34 +0.00 -0.94) on N0-N1-N2-N3-N4-N5",
+    "kind": "rough",
+    "g": 6.0,
+    "d": [
+     0.342,
+     0.0,
+     -0.94
+    ],
+    "touch": [
+     "N0",
+     "N1",
+     "N2",
+     "N3"
+    ],
+    "reactions": {
+     "N0": -8.6,
+     "N1": -40.8,
+     "N2": -62.9,
+     "N3": -51.0
+    },
+    "reactions_ok": true,
+    "deflection_mm": 0.638,
+    "worst_node": "N15",
+    "max_node_disp_mm": 0.674,
+    "member_max_abs_N": 93.4,
+    "member_max_N_name": "bay tie -1-1.2",
+    "util": {
+     "euler": 0.627,
+     "pullout_i": 0.06,
+     "pullout_j": 0.06,
+     "side_i": 0.001,
+     "side_j": 0.001,
+     "moment_i": 0.026,
+     "moment_j": 0.022,
+     "stress": 0.025
+    },
+    "util_max": 0.627,
+    "clearance": [
+     {
+      "name": "prop 1",
+      "approach_mm": 0.081,
+      "util": 0.002
+     },
+     {
+      "name": "prop 2",
+      "approach_mm": 0.108,
+      "util": 0.002
+     },
+     {
+      "name": "prop 3",
+      "approach_mm": 0.184,
+      "util": 0.003
+     },
+     {
+      "name": "prop 4",
+      "approach_mm": 0.147,
+      "util": 0.005
+     }
+    ],
+    "springs": [],
+    "springs_converged": true
+   },
+   {
+    "name": "rough landing 6 g dir (-0.34 +0.00 -0.94) on N0-N1-N2-N3-N4-N5",
+    "kind": "rough",
+    "g": 6.0,
+    "d": [
+     -0.342,
+     0.0,
+     -0.94
+    ],
+    "touch": [
+     "N0",
+     "N1",
+     "N2",
+     "N3",
+     "N4"
+    ],
+    "reactions": {
+     "N0": -19.0,
+     "N1": -48.7,
+     "N2": -27.1,
+     "N3": -32.0,
+     "N4": -36.5
+    },
+    "reactions_ok": true,
+    "deflection_mm": 0.183,
+    "worst_node": "N7",
+    "max_node_disp_mm": 0.212,
+    "member_max_abs_N": 64.5,
+    "member_max_N_name": "tube 1-19",
+    "util": {
+     "euler": 0.347,
+     "pullout_i": 0.038,
+     "pullout_j": 0.038,
+     "side_i": 0.0,
+     "side_j": 0.0,
+     "moment_i": 0.011,
+     "moment_j": 0.009,
+     "stress": 0.011
+    },
+    "util_max": 0.347,
+    "clearance": [
+     {
+      "name": "prop 1",
+      "approach_mm": 0.106,
+      "util": 0.003
+     },
+     {
+      "name": "prop 2",
+      "approach_mm": 0.136,
+      "util": 0.003
+     },
+     {
+      "name": "prop 3",
+      "approach_mm": 0.104,
+      "util": 0.004
+     },
+     {
+      "name": "prop 4",
+      "approach_mm": 0.04,
+      "util": 0.001
+     }
+    ],
+    "springs": [],
+    "springs_converged": true
+   },
+   {
+    "name": "side landing 6 g dir (+0.00 +1.00 +0.00) on N6-N11-N18",
+    "kind": "side",
+    "g": 6.0,
+    "d": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "touch": [
+     "N6",
+     "N11",
+     "N18"
+    ],
+    "reactions": {
+     "N6": -22.2,
+     "N11": -99.3,
+     "N18": -33.1
+    },
+    "reactions_ok": true,
+    "deflection_mm": 0.039,
+    "worst_node": "N7",
+    "max_node_disp_mm": 0.12,
+    "member_max_abs_N": 67.5,
+    "member_max_N_name": "core tie left.1",
+    "util": {
+     "euler": 1.09,
+     "pullout_i": 0.027,
+     "pullout_j": 0.027,
+     "side_i": 0.0,
+     "side_j": 0.0,
+     "moment_i": 0.014,
+     "moment_j": 0.014,
+     "stress": 0.013
+    },
+    "util_max": 1.09,
+    "clearance": [
+     {
+      "name": "prop 1",
+      "approach_mm": 0.109,
+      "util": 0.003
+     },
+     {
+      "name": "prop 2",
+      "approach_mm": 0.032,
+      "util": 0.001
+     },
+     {
+      "name": "prop 3",
+      "approach_mm": 0.034,
+      "util": 0.001
+     },
+     {
+      "name": "prop 4",
+      "approach_mm": 0.071,
+      "util": 0.002
+     }
+    ],
+    "springs": [],
+    "springs_converged": true
+   },
+   {
+    "name": "side landing 6 g dir (+0.00 -1.00 +0.00) on N12-N8-N19",
+    "kind": "side",
+    "g": 6.0,
+    "d": [
+     0.0,
+     -1.0,
+     0.0
+    ],
+    "touch": [
+     "N12",
+     "N8",
+     "N19"
+    ],
+    "reactions": {
+     "N12": -99.3,
+     "N8": -22.2,
+     "N19": -33.1
+    },
+    "reactions_ok": true,
+    "deflection_mm": 0.037,
+    "worst_node": "N7",
+    "max_node_disp_mm": 0.122,
+    "member_max_abs_N": 67.6,
+    "member_max_N_name": "core tie right.1",
+    "util": {
+     "euler": 1.092,
+     "pullout_i": 0.026,
+     "pullout_j": 0.026,
+     "side_i": 0.0,
+     "side_j": 0.0,
+     "moment_i": 0.014,
+     "moment_j": 0.014,
+     "stress": 0.013
+    },
+    "util_max": 1.092,
+    "clearance": [
+     {
+      "name": "prop 1",
+      "approach_mm": 0.072,
+      "util": 0.002
+     },
+     {
+      "name": "prop 2",
+      "approach_mm": 0.034,
+      "util": 0.001
+     },
+     {
+      "name": "prop 3",
+      "approach_mm": 0.031,
+      "util": 0.001
+     },
+     {
+      "name": "prop 4",
+      "approach_mm": 0.11,
+      "util": 0.003
+     }
+    ],
+    "springs": [],
+    "springs_converged": true
+   },
+   {
+    "name": "corner hit 35 g on N0 alone, dir (-0.71 -0.56 -0.43)",
+    "kind": "corner",
+    "g": 35.0,
+    "d": [
+     -0.71,
+     -0.558,
+     -0.429
+    ],
+    "touch": [
+     "N0"
+    ],
+    "reactions": {
+     "N0": -1013.5
+    },
+    "reactions_ok": true,
+    "deflection_mm": 6.496,
+    "worst_node": "N15",
+    "max_node_disp_mm": 6.496,
+    "member_max_abs_N": 725.8,
+    "member_max_N_name": "bay tie +1-1.2",
+    "util": {
+     "euler": 6.689,
+     "pullout_i": 0.664,
+     "pullout_j": 0.664,
+     "side_i": 0.005,
+     "side_j": 0.005,
+     "moment_i": 0.201,
+     "moment_j": 0.148,
+     "stress": 0.248
+    },
+    "util_max": 6.689,
+    "clearance": [
+     {
+      "name": "prop 1",
+      "approach_mm": 2.173,
+      "util": 0.063
+     },
+     {
+      "name": "prop 2",
+      "approach_mm": 2.26,
+      "util": 0.053
+     },
+     {
+      "name": "prop 3",
+      "approach_mm": 2.648,
+      "util": 0.082
+     },
+     {
+      "name": "prop 4",
+      "approach_mm": 1.909,
+      "util": 0.063
+     }
+    ],
+    "springs": [],
+    "springs_converged": true
+   },
+   {
+    "name": "corner hit 35 g on N1 alone, dir (+0.01 -0.78 -0.62)",
+    "kind": "corner",
+    "g": 35.0,
+    "d": [
+     0.009,
+     -0.784,
+     -0.621
+    ],
+    "touch": [
+     "N1"
+    ],
+    "reactions": {
+     "N1": -1013.5
+    },
+    "reactions_ok": true,
+    "deflection_mm": 6.142,
+    "worst_node": "N10",
+    "max_node_disp_mm": 6.142,
+    "member_max_abs_N": 1274.2,
+    "member_max_N_name": "bay tie -1-1.2",
+    "util": {
+     "euler": 13.08,
+     "pullout_i": 0.365,
+     "pullout_j": 0.365,
+     "side_i": 0.009,
+     "side_j": 0.009,
+     "moment_i": 0.31,
+     "moment_j": 0.266,
+     "stress": 0.325
+    },
+    "util_max": 13.08,
+    "clearance": [
+     {
+      "name": "prop 1",
+      "approach_mm": 1.103,
+      "util": 0.032
+     },
+     {
+      "name": "prop 2",
+      "approach_mm": 1.272,
+      "util": 0.054
+     },
+     {
+      "name": "prop 3",
+      "approach_mm": 1.864,
+      "util": 0.08
+     },
+     {
+      "name": "prop 4",
+      "approach_mm": 2.268,
+      "util": 0.065
+     }
+    ],
+    "springs": [],
+    "springs_converged": true
+   },
+   {
+    "name": "corner hit 35 g on N2 alone, dir (+0.75 -0.01 -0.66)",
+    "kind": "corner",
+    "g": 35.0,
+    "d": [
+     0.754,
+     -0.007,
+     -0.656
+    ],
+    "touch": [
+     "N2"
+    ],
+    "reactions": {
+     "N2": -1013.5
+    },
+    "reactions_ok": true,
+    "deflection_mm": 105.571,
+    "worst_node": "N14",
+    "max_node_disp_mm": 105.571,
+    "member_max_abs_N": 907.8,
+    "member_max_N_name": "arm 1 inboard",
+    "util": {
+     "euler": 2.997,
+     "pullout_i": 0.71,
+     "pullout_j": 0.71,
+     "side_i": 0.013,
+     "side_j": 0.013,
+     "moment_i": 0.42,
+     "moment_j": 0.421,
+     "stress": 0.449
+    },
+    "util_max": 2.997,
+    "clearance": [
+     {
+      "name": "prop 1",
+      "approach_mm": 2.792,
+      "util": 0.069
+     },
+     {
+      "name": "prop 2",
+      "approach_mm": 1.532,
+      "util": 0.034
+     },
+     {
+      "name": "prop 3",
+      "approach_mm": 1.497,
+      "util": 0.033
+     },
+     {
+      "name": "prop 4",
+      "approach_mm": 2.779,
+      "util": 0.069
+     }
+    ],
+    "springs": [],
+    "springs_converged": true
+   },
+   {
+    "name": "corner hit 35 g on N3 alone, dir (+0.01 +0.78 -0.63)",
+    "kind": "corner",
+    "g": 35.0,
+    "d": [
+     0.009,
+     0.778,
+     -0.627
+    ],
+    "touch": [
+     "N3"
+    ],
+    "reactions": {
+     "N3": -1013.5
+    },
+    "reactions_ok": true,
+    "deflection_mm": 5.958,
+    "worst_node": "N6",
+    "max_node_disp_mm": 5.958,
+    "member_max_abs_N": 1283.2,
+    "member_max_N_name": "bay tie -1+1.2",
+    "util": {
+     "euler": 13.272,
+     "pullout_i": 0.363,
+     "pullout_j": 0.363,
+     "side_i": 0.009,
+     "side_j": 0.009,
+     "moment_i": 0.269,
+     "moment_j": 0.311,
+     "stress": 0.326
+    },
+    "util_max": 13.272,
+    "clearance": [
+     {
+      "name": "prop 1",
+      "approach_mm": 2.337,
+      "util": 0.067
+     },
+     {
+      "name": "prop 2",
+      "approach_mm": 1.845,
+      "util": 0.079
+     },
+     {
+      "name": "prop 3",
+      "approach_mm": 1.3,
+      "util": 0.056
+     },
+     {
+      "name": "prop 4",
+      "approach_mm": 1.054,
+      "util": 0.03
+     }
+    ],
+    "springs": [],
+    "springs_converged": true
+   },
+   {
+    "name": "corner hit 35 g on N4 alone, dir (-0.71 +0.55 -0.43)",
+    "kind": "corner",
+    "g": 35.0,
+    "d": [
+     -0.713,
+     0.552,
+     -0.431
+    ],
+    "touch": [
+     "N4"
+    ],
+    "reactions": {
+     "N4": -1013.5
+    },
+    "reactions_ok": true,
+    "deflection_mm": 6.528,
+    "worst_node": "N16",
+    "max_node_disp_mm": 6.528,
+    "member_max_abs_N": 740.9,
+    "member_max_N_name": "bay tie +1+1.2",
+    "util": {
+     "euler": 6.332,
+     "pullout_i": 0.633,
+     "pullout_j": 0.633,
+     "side_i": 0.004,
+     "side_j": 0.004,
+     "moment_i": 0.193,
+     "moment_j": 0.15,
+     "stress": 0.238
+    },
+    "util_max": 6.332,
+    "clearance": [
+     {
+      "name": "prop 1",
+      "approach_mm": 1.69,
+      "util": 0.056
+     },
+     {
+      "name": "prop 2",
+      "approach_mm": 2.484,
+      "util": 0.077
+     },
+     {
+      "name": "prop 3",
+      "approach_mm": 2.127,
+      "util": 0.05
+     },
+     {
+      "name": "prop 4",
+      "approach_mm": 2.062,
+      "util": 0.059
+     }
+    ],
+    "springs": [],
+    "springs_converged": true
+   },
+   {
+    "name": "corner hit 35 g on N5 alone, dir (-0.95 -0.00 -0.30)",
+    "kind": "corner",
+    "g": 35.0,
+    "d": [
+     -0.955,
+     -0.003,
+     -0.298
+    ],
+    "touch": [
+     "N5"
+    ],
+    "reactions": {
+     "N5": -1013.5
+    },
+    "reactions_ok": true,
+    "deflection_mm": 3.129,
+    "worst_node": "N7",
+    "max_node_disp_mm": 3.129,
+    "member_max_abs_N": 738.1,
+    "member_max_N_name": "tube 5-12",
+    "util": {
+     "euler": 4.513,
+     "pullout_i": 0.344,
+     "pullout_j": 0.344,
+     "side_i": 0.006,
+     "side_j": 0.006,
+     "moment_i": 0.251,
+     "moment_j": 0.211,
+     "stress": 0.236
+    },
+    "util_max": 4.513,
+    "clearance": [
+     {
+      "name": "prop 1",
+      "approach_mm": 0.664,
+      "util": 0.019
+     },
+     {
+      "name": "prop 2",
+      "approach_mm": 1.314,
+      "util": 0.028
+     },
+     {
+      "name": "prop 3",
+      "approach_mm": 1.35,
+      "util": 0.029
+     },
+     {
+      "name": "prop 4",
+      "approach_mm": 0.698,
+      "util": 0.02
+     }
+    ],
+    "springs": [],
+    "springs_converged": true
+   },
+   {
+    "name": "corner hit 35 g on N6 alone, dir (+0.32 +0.90 +0.29)",
+    "kind": "corner",
+    "g": 35.0,
+    "d": [
+     0.323,
+     0.902,
+     0.286
+    ],
+    "touch": [
+     "N6"
+    ],
+    "reactions": {
+     "N6": -1013.5
+    },
+    "reactions_ok": true,
+    "deflection_mm": 1.327,
+    "worst_node": "N7",
+    "max_node_disp_mm": 1.535,
+    "member_max_abs_N": 674.9,
+    "member_max_N_name": "tube 6-7",
+    "util": {
+     "euler": 3.151,
+     "pullout_i": 0.227,
+     "pullout_j": 0.227,
+     "side_i": 0.003,
+     "side_j": 0.003,
+     "moment_i": 0.105,
+     "moment_j": 0.088,
+     "stress": 0.11
+    },
+    "util_max": 3.151,
+    "clearance": [
+     {
+      "name": "prop 1",
+      "approach_mm": 0.606,
+      "util": 0.023
+     },
+     {
+      "name": "prop 2",
+      "approach_mm": 0.906,
+      "util": 0.028
+     },
+     {
+      "name": "prop 3",
+      "approach_mm": 0.828,
+      "util": 0.026
+     },
+     {
+      "name": "prop 4",
+      "approach_mm": 0.946,
+      "util": 0.024
+     }
+    ],
+    "springs": [],
+    "springs_converged": true
+   },
+   {
+    "name": "corner hit 35 g on N7 alone, dir (+0.77 -0.01 +0.64)",
+    "kind": "corner",
+    "g": 35.0,
+    "d": [
+     0.771,
+     -0.005,
+     0.637
+    ],
+    "touch": [
+     "N7"
+    ],
+    "reactions": {
+     "N7": -1013.5
+    },
+    "reactions_ok": true,
+    "deflection_mm": 2.478,
+    "worst_node": "N17",
+    "max_node_disp_mm": 2.7,
+    "member_max_abs_N": 799.5,
+    "member_max_N_name": "core tie front.1",
+    "util": {
+     "euler": 5.513,
+     "pullout_i": 0.127,
+     "pullout_j": 0.127,
+     "side_i": 0.003,
+     "side_j": 0.003,
+     "moment_i": 0.121,
+     "moment_j": 0.099,
+     "stress": 0.136
+    },
+    "util_max": 5.513,
+    "clearance": [
+     {
+      "name": "prop 1",
+      "approach_mm": 1.051,
+      "util": 0.03
+     },
+     {
+      "name": "prop 2",
+      "approach_mm": 0.23,
+      "util": 0.004
+     },
+     {
+      "name": "prop 3",
+      "approach_mm": 0.554,
+      "util": 0.017
+     },
+     {
+      "name": "prop 4",
+      "approach_mm": 0.488,
+      "util": 0.016
+     }
+    ],
+    "springs": [],
+    "springs_converged": true
+   },
+   {
+    "name": "corner hit 35 g on N8 alone, dir (+0.32 -0.90 +0.28)",
+    "kind": "corner",
+    "g": 35.0,
+    "d": [
+     0.322,
+     -0.903,
+     0.284
+    ],
+    "touch": [
+     "N8"
+    ],
+    "reactions": {
+     "N8": -1013.5
+    },
+    "reactions_ok": true,
+    "deflection_mm": 1.336,
+    "worst_node": "N7",
+    "max_node_disp_mm": 1.602,
+    "member_max_abs_N": 674.9,
+    "member_max_N_name": "tube 7-8",
+    "util": {
+     "euler": 3.16,
+     "pullout_i": 0.227,
+     "pullout_j": 0.227,
+     "side_i": 0.003,
+     "side_j": 0.003,
+     "moment_i": 0.102,
+     "moment_j": 0.087,
+     "stress": 0.11
+    },
+    "util_max": 3.16,
+    "clearance": [
+     {
+      "name": "prop 1",
+      "approach_mm": 0.984,
+      "util": 0.025
+     },
+     {
+      "name": "prop 2",
+      "approach_mm": 0.915,
+      "util": 0.028
+     },
+     {
+      "name": "prop 3",
+      "approach_mm": 0.81,
+      "util": 0.025
+     },
+     {
+      "name": "prop 4",
+      "approach_mm": 0.614,
+      "util": 0.022
+     }
+    ],
+    "springs": [],
+    "springs_converged": true
+   },
+   {
+    "name": "corner hit 35 g on N9 alone, dir (-0.30 -0.90 +0.31)",
+    "kind": "corner",
+    "g": 35.0,
+    "d": [
+     -0.298,
+     -0.902,
+     0.311
+    ],
+    "touch": [
+     "N9"
+    ],
+    "reactions": {
+     "N9": -1013.5
+    },
+    "reactions_ok": true,
+    "deflection_mm": 0.839,
+    "worst_node": "N20",
+    "max_node_disp_mm": 0.993,
+    "member_max_abs_N": 439.5,
+    "member_max_N_name": "tube 9-20",
+    "util": {
+     "euler": 3.756,
+     "pullout_i": 0.142,
+     "pullout_j": 0.142,
+     "side_i": 0.001,
+     "side_j": 0.001,
+     "moment_i": 0.079,
+     "moment_j": 0.071,
+     "stress": 0.076
+    },
+    "util_max": 3.756,
+    "clearance": [
+     {
+      "name": "prop 1",
+      "approach_mm": 0.593,
+      "util": 0.02
+     },
+     {
+      "name": "prop 2",
+      "approach_mm": 1.147,
+      "util": 0.049
+     },
+     {
+      "name": "prop 3",
+      "approach_mm": 1.159,
+      "util": 0.049
+     },
+     {
+      "name": "prop 4",
+      "approach_mm": 0.558,
+      "util": 0.016
+     }
+    ],
+    "springs": [],
+    "springs_converged": true
+   },
+   {
+    "name": "corner hit 35 g on N10 alone, dir (-0.30 +0.90 +0.31)",
+    "kind": "corner",
+    "g": 35.0,
+    "d": [
+     -0.3,
+     0.901,
+     0.312
+    ],
+    "touch": [
+     "N10"
+    ],
+    "reactions": {
+     "N10": -1013.5
+    },
+    "reactions_ok": true,
+    "deflection_mm": 0.832,
+    "worst_node": "N20",
+    "max_node_disp_mm": 0.993,
+    "member_max_abs_N": 439.3,
+    "member_max_N_name": "tube 10-20",
+    "util": {
+     "euler": 3.72,
+     "pullout_i": 0.143,
+     "pullout_j": 0.143,
+     "side_i": 0.001,
+     "side_j": 0.001,
+     "moment_i": 0.079,
+     "moment_j": 0.071,
+     "stress": 0.076
+    },
+    "util_max": 3.72,
+    "clearance": [
+     {
+      "name": "prop 1",
+      "approach_mm": 0.554,
+      "util": 0.016
+     },
+     {
+      "name": "prop 2",
+      "approach_mm": 1.16,
+      "util": 0.05
+     },
+     {
+      "name": "prop 3",
+      "approach_mm": 1.14,
+      "util": 0.049
+     },
+     {
+      "name": "prop 4",
+      "approach_mm": 0.601,
+      "util": 0.02
+     }
+    ],
+    "springs": [],
+    "springs_converged": true
+   },
+   {
+    "name": "corner hit 35 g on N11 alone, dir (-0.34 +0.94 -0.03)",
+    "kind": "corner",
+    "g": 35.0,
+    "d": [
+     -0.345,
+     0.938,
+     -0.025
+    ],
+    "touch": [
+     "N11"
+    ],
+    "reactions": {
+     "N11": -1013.5
+    },
+    "reactions_ok": true,
+    "deflection_mm": 0.259,
+    "worst_node": "N20",
+    "max_node_disp_mm": 0.643,
+    "member_max_abs_N": 506.4,
+    "member_max_N_name": "core tie left.1",
+    "util": {
+     "euler": 8.176,
+     "pullout_i": 0.129,
+     "pullout_j": 0.129,
+     "side_i": 0.001,
+     "side_j": 0.001,
+     "moment_i": 0.082,
+     "moment_j": 0.077,
+     "stress": 0.079
+    },
+    "util_max": 8.176,
+    "clearance": [
+     {
+      "name": "prop 1",
+      "approach_mm": 0.72,
+      "util": 0.021
+     },
+     {
+      "name": "prop 2",
+      "approach_mm": 0.358,
+      "util": 0.007
+     },
+     {
+      "name": "prop 3",
+      "approach_mm": 0.273,
+      "util": 0.006
+     },
+     {
+      "name": "prop 4",
+      "approach_mm": 0.265,
+      "util": 0.009
+     }
+    ],
+    "springs": [],
+    "springs_converged": true
+   },
+   {
+    "name": "corner hit 35 g on N12 alone, dir (-0.34 -0.94 -0.03)",
+    "kind": "corner",
+    "g": 35.0,
+    "d": [
+     -0.343,
+     -0.939,
+     -0.025
+    ],
+    "touch": [
+     "N12"
+    ],
+    "reactions": {
+     "N12": -1013.5
+    },
+    "reactions_ok": true,
+    "deflection_mm": 0.255,
+    "worst_node": "N20",
+    "max_node_disp_mm": 0.644,
+    "member_max_abs_N": 506.8,
+    "member_max_N_name": "core tie right.1",
+    "util": {
+     "euler": 8.182,
+     "pullout_i": 0.133,
+     "pullout_j": 0.133,
+     "side_i": 0.001,
+     "side_j": 0.001,
+     "moment_i": 0.082,
+     "moment_j": 0.077,
+     "stress": 0.079
+    },
+    "util_max": 8.182,
+    "clearance": [
+     {
+      "name": "prop 1",
+      "approach_mm": 0.262,
+      "util": 0.009
+     },
+     {
+      "name": "prop 2",
+      "approach_mm": 0.272,
+      "util": 0.006
+     },
+     {
+      "name": "prop 3",
+      "approach_mm": 0.349,
+      "util": 0.006
+     },
+     {
+      "name": "prop 4",
+      "approach_mm": 0.707,
+      "util": 0.02
+     }
+    ],
+    "springs": [],
+    "springs_converged": true
+   },
+   {
+    "name": "corner hit 35 g on N13 alone, dir (-0.91 +0.37 +0.18)",
+    "kind": "corner",
+    "g": 35.0,
+    "d": [
+     -0.91,
+     0.372,
+     0.183
+    ],
+    "touch": [
+     "N13"
+    ],
+    "reactions": {
+     "N13": -1013.5
+    },
+    "reactions_ok": true,
+    "deflection_mm": 0.54,
+    "worst_node": "N20",
+    "max_node_disp_mm": 0.715,
+    "member_max_abs_N": 256.0,
+    "member_max_N_name": "tube 13-20",
+    "util": {
+     "euler": 5.996,
+     "pullout_i": 0.131,
+     "pullout_j": 0.131,
+     "side_i": 0.001,
+     "side_j": 0.001,
+     "moment_i": 0.04,
+     "moment_j": 0.04,
+     "stress": 0.056
+    },
+    "util_max": 5.996,
+    "clearance": [
+     {
+      "name": "prop 1",
+      "approach_mm": 0.383,
+      "util": 0.012
+     },
+     {
+      "name": "prop 2",
+      "approach_mm": 0.643,
+      "util": 0.016
+     },
+     {
+      "name": "prop 3",
+      "approach_mm": 0.254,
+      "util": 0.005
+     },
+     {
+      "name": "prop 4",
+      "approach_mm": 0.523,
+      "util": 0.013
+     }
+    ],
+    "springs": [],
+    "springs_converged": true
+   },
+   {
+    "name": "corner hit 35 g on N14 alone, dir (-0.91 -0.38 +0.18)",
+    "kind": "corner",
+    "g": 35.0,
+    "d": [
+     -0.908,
+     -0.376,
+     0.183
+    ],
+    "touch": [
+     "N14"
+    ],
+    "reactions": {
+     "N14": -1013.5
+    },
+    "reactions_ok": true,
+    "deflection_mm": 0.533,
+    "worst_node": "N20",
+    "max_node_disp_mm": 0.738,
+    "member_max_abs_N": 257.6,
+    "member_max_N_name": "tube 14-20",
+    "util": {
+     "euler": 5.838,
+     "pullout_i": 0.135,
+     "pullout_j": 0.135,
+     "side_i": 0.001,
+     "side_j": 0.001,
+     "moment_i": 0.041,
+     "moment_j": 0.041,
+     "stress": 0.056
+    },
+    "util_max": 5.838,
+    "clearance": [
+     {
+      "name": "prop 1",
+      "approach_mm": 0.522,
+      "util": 0.013
+     },
+     {
+      "name": "prop 2",
+      "approach_mm": 0.259,
+      "util": 0.005
+     },
+     {
+      "name": "prop 3",
+      "approach_mm": 0.671,
+      "util": 0.017
+     },
+     {
+      "name": "prop 4",
+      "approach_mm": 0.405,
+      "util": 0.013
+     }
+    ],
+    "springs": [],
+    "springs_converged": true
+   },
+   {
+    "name": "corner hit 35 g on N15 alone, dir (+0.77 +0.57 +0.30)",
+    "kind": "corner",
+    "g": 35.0,
+    "d": [
+     0.767,
+     0.569,
+     0.297
+    ],
+    "touch": [
+     "N15"
+    ],
+    "reactions": {
+     "N15": -1013.5
+    },
+    "reactions_ok": true,
+    "deflection_mm": 1.477,
+    "worst_node": "N7",
+    "max_node_disp_mm": 1.477,
+    "member_max_abs_N": 626.1,
+    "member_max_N_name": "tube 6-15",
+    "util": {
+     "euler": 1.92,
+     "pullout_i": 0.161,
+     "pullout_j": 0.161,
+     "side_i": 0.003,
+     "side_j": 0.003,
+     "moment_i": 0.124,
+     "moment_j": 0.103,
+     "stress": 0.126
+    },
+    "util_max": 1.92,
+    "clearance": [
+     {
+      "name": "prop 1",
+      "approach_mm": 0.746,
+      "util": 0.027
+     },
+     {
+      "name": "prop 2",
+      "approach_mm": 0.808,
+      "util": 0.025
+     },
+     {
+      "name": "prop 3",
+      "approach_mm": 0.763,
+      "util": 0.024
+     },
+     {
+      "name": "prop 4",
+      "approach_mm": 0.978,
+      "util": 0.027
+     }
+    ],
+    "springs": [],
+    "springs_converged": true
+   },
+   {
+    "name": "corner hit 35 g on N16 alone, dir (+0.76 -0.57 +0.30)",
+    "kind": "corner",
+    "g": 35.0,
+    "d": [
+     0.765,
+     -0.572,
+     0.296
+    ],
+    "touch": [
+     "N16"
+    ],
+    "reactions": {
+     "N16": -1013.5
+    },
+    "reactions_ok": true,
+    "deflection_mm": 1.481,
+    "worst_node": "N7",
+    "max_node_disp_mm": 1.481,
+    "member_max_abs_N": 623.6,
+    "member_max_N_name": "tube 8-16",
+    "util": {
+     "euler": 1.914,
+     "pullout_i": 0.161,
+     "pullout_j": 0.161,
+     "side_i": 0.003,
+     "side_j": 0.003,
+     "moment_i": 0.123,
+     "moment_j": 0.103,
+     "stress": 0.126
+    },
+    "util_max": 1.914,
+    "clearance": [
+     {
+      "name": "prop 1",
+      "approach_mm": 0.985,
+      "util": 0.027
+     },
+     {
+      "name": "prop 2",
+      "approach_mm": 0.777,
+      "util": 0.024
+     },
+     {
+      "name": "prop 3",
+      "approach_mm": 0.788,
+      "util": 0.024
+     },
+     {
+      "name": "prop 4",
+      "approach_mm": 0.734,
+      "util": 0.027
+     }
+    ],
+    "springs": [],
+    "springs_converged": true
+   },
+   {
+    "name": "corner hit 35 g on N17 alone, dir (+0.99 -0.00 +0.11)",
+    "kind": "corner",
+    "g": 35.0,
+    "d": [
+     0.993,
+     -0.003,
+     0.114
+    ],
+    "touch": [
+     "N17"
+    ],
+    "reactions": {
+     "N17": -1013.5
+    },
+    "reactions_ok": true,
+    "deflection_mm": 0.439,
+    "worst_node": "N21",
+    "max_node_disp_mm": 0.503,
+    "member_max_abs_N": 867.9,
+    "member_max_N_name": "core tie front.2",
+    "util": {
+     "euler": 14.023,
+     "pullout_i": 0.11,
+     "pullout_j": 0.11,
+     "side_i": 0.001,
+     "side_j": 0.001,
+     "moment_i": 0.038,
+     "moment_j": 0.026,
+     "stress": 0.132
+    },
+    "util_max": 14.023,
+    "clearance": [
+     {
+      "name": "prop 1",
+      "approach_mm": 0.395,
+      "util": 0.01
+     },
+     {
+      "name": "prop 2",
+      "approach_mm": 0.073,
+      "util": 0.001
+     },
+     {
+      "name": "prop 3",
+      "approach_mm": 0.119,
+      "util": 0.002
+     },
+     {
+      "name": "prop 4",
+      "approach_mm": 0.369,
+      "util": 0.009
+     }
+    ],
+    "springs": [],
+    "springs_converged": true
+   },
+   {
+    "name": "corner hit 35 g on N18 alone, dir (+0.79 +0.61 -0.12)",
+    "kind": "corner",
+    "g": 35.0,
+    "d": [
+     0.786,
+     0.607,
+     -0.117
+    ],
+    "touch": [
+     "N18"
+    ],
+    "reactions": {
+     "N18": -1013.5
+    },
+    "reactions_ok": true,
+    "deflection_mm": 0.2,
+    "worst_node": "N7",
+    "max_node_disp_mm": 0.461,
+    "member_max_abs_N": 280.3,
+    "member_max_N_name": "arm 1 inboard",
+    "util": {
+     "euler": 1.811,
+     "pullout_i": 0.144,
+     "pullout_j": 0.144,
+     "side_i": 0.001,
+     "side_j": 0.001,
+     "moment_i": 0.057,
+     "moment_j": 0.051,
+     "stress": 0.055
+    },
+    "util_max": 1.811,
+    "clearance": [
+     {
+      "name": "prop 1",
+      "approach_mm": 0.39,
+      "util": 0.01
+     },
+     {
+      "name": "prop 2",
+      "approach_mm": 0.064,
+      "util": 0.002
+     },
+     {
+      "name": "prop 3",
+      "approach_mm": 0.272,
+      "util": 0.005
+     },
+     {
+      "name": "prop 4",
+      "approach_mm": 0.395,
+      "util": 0.013
+     }
+    ],
+    "springs": [],
+    "springs_converged": true
+   },
+   {
+    "name": "corner hit 35 g on N19 alone, dir (+0.78 -0.61 -0.12)",
+    "kind": "corner",
+    "g": 35.0,
+    "d": [
+     0.783,
+     -0.611,
+     -0.117
+    ],
+    "touch": [
+     "N19"
+    ],
+    "reactions": {
+     "N19": -1013.5
+    },
+    "reactions_ok": true,
+    "deflection_mm": 0.203,
+    "worst_node": "N3",
+    "max_node_disp_mm": 0.461,
+    "member_max_abs_N": 279.6,
+    "member_max_N_name": "arm 4 inboard",
+    "util": {
+     "euler": 1.802,
+     "pullout_i": 0.139,
+     "pullout_j": 0.139,
+     "side_i": 0.001,
+     "side_j": 0.001,
+     "moment_i": 0.057,
+     "moment_j": 0.052,
+     "stress": 0.056
+    },
+    "util_max": 1.802,
+    "clearance": [
+     {
+      "name": "prop 1",
+      "approach_mm": 0.403,
+      "util": 0.013
+     },
+     {
+      "name": "prop 2",
+      "approach_mm": 0.278,
+      "util": 0.005
+     },
+     {
+      "name": "prop 3",
+      "approach_mm": 0.072,
+      "util": 0.002
+     },
+     {
+      "name": "prop 4",
+      "approach_mm": 0.396,
+      "util": 0.01
+     }
+    ],
+    "springs": [],
+    "springs_converged": true
+   }
+  ],
+  "members": {
+   "tube 0-1": {
+    "N_max": 412.125,
+    "N_min": -610.01,
+    "side": 25.84,
+    "moment": 2398.26,
+    "case_N": "corner hit 35 g on N0 alone, dir (-0.71 -0.56 -0.43)",
+    "case_side": "corner hit 35 g on N1 alone, dir (+0.01 -0.78 -0.62)",
+    "case_moment": "corner hit 35 g on N1 alone, dir (+0.01 -0.78 -0.62)",
+    "side_i": 25.84,
+    "side_j": 25.84,
+    "moment_i": 1724.514,
+    "moment_j": 2398.26
+   },
+   "tube 0-5": {
+    "N_max": 361.907,
+    "N_min": -669.772,
+    "side": 22.18,
+    "moment": 2263.324,
+    "case_N": "corner hit 35 g on N0 alone, dir (-0.71 -0.56 -0.43)",
+    "case_side": "corner hit 35 g on N5 alone, dir (-0.95 -0.00 -0.30)",
+    "case_moment": "corner hit 35 g on N5 alone, dir (-0.95 -0.00 -0.30)",
+    "side_i": 22.18,
+    "side_j": 22.18,
+    "moment_i": 2263.324,
+    "moment_j": 1898.32
+   },
+   "tube 0-12": {
+    "N_max": 191.003,
+    "N_min": -212.774,
+    "side": 8.764,
+    "moment": 1062.585,
+    "case_N": "corner hit 35 g on N2 alone, dir (+0.75 -0.01 -0.66)",
+    "case_side": "corner hit 35 g on N5 alone, dir (-0.95 -0.00 -0.30)",
+    "case_moment": "corner hit 35 g on N5 alone, dir (-0.95 -0.00 -0.30)",
+    "side_i": 8.764,
+    "side_j": 8.764,
+    "moment_i": 1062.585,
+    "moment_j": 918.579
+   },
+   "tube 1-2": {
+    "N_max": 518.007,
+    "N_min": -727.714,
+    "side": 48.005,
+    "moment": 3777.502,
+    "case_N": "corner hit 35 g on N2 alone, dir (+0.75 -0.01 -0.66)",
+    "case_side": "corner hit 35 g on N2 alone, dir (+0.75 -0.01 -0.66)",
+    "case_moment": "corner hit 35 g on N2 alone, dir (+0.75 -0.01 -0.66)",
+    "side_i": 48.005,
+    "side_j": 48.005,
+    "moment_i": 3777.502,
+    "moment_j": 3753.89
+   },
+   "tube 1-12": {
+    "N_max": 521.748,
+    "N_min": -496.797,
+    "side": 11.2,
+    "moment": 1864.303,
+    "case_N": "corner hit 35 g on N5 alone, dir (-0.95 -0.00 -0.30)",
+    "case_side": "corner hit 35 g on N2 alone, dir (+0.75 -0.01 -0.66)",
+    "case_moment": "corner hit 35 g on N2 alone, dir (+0.75 -0.01 -0.66)",
+    "side_i": 11.2,
+    "side_j": 11.2,
+    "moment_i": 1864.303,
+    "moment_j": 1017.449
+   },
+   "tube 1-19": {
+    "N_max": 317.485,
+    "N_min": -423.836,
+    "side": 5.737,
+    "moment": 942.171,
+    "case_N": "crash 35 g dir (+0.58 -0.58 -0.58) on N2-N19-N1",
+    "case_side": "corner hit 35 g on N1 alone, dir (+0.01 -0.78 -0.62)",
+    "case_moment": "corner hit 35 g on N1 alone, dir (+0.01 -0.78 -0.62)",
+    "side_i": 5.737,
+    "side_j": 5.737,
+    "moment_i": 942.171,
+    "moment_j": 797.254
+   },
+   "tube 2-3": {
+    "N_max": 516.542,
+    "N_min": -730.696,
+    "side": 48.112,
+    "moment": 3788.144,
+    "case_N": "corner hit 35 g on N2 alone, dir (+0.75 -0.01 -0.66)",
+    "case_side": "corner hit 35 g on N2 alone, dir (+0.75 -0.01 -0.66)",
+    "case_moment": "corner hit 35 g on N2 alone, dir (+0.75 -0.01 -0.66)",
+    "side_i": 48.112,
+    "side_j": 48.112,
+    "moment_i": 3759.95,
+    "moment_j": 3788.144
+   },
+   "tube 2-18": {
+    "N_max": 612.238,
+    "N_min": -426.527,
+    "side": 14.42,
+    "moment": 2469.476,
+    "case_N": "corner hit 35 g on N5 alone, dir (-0.95 -0.00 -0.30)",
+    "case_side": "corner hit 35 g on N2 alone, dir (+0.75 -0.01 -0.66)",
+    "case_moment": "corner hit 35 g on N2 alone, dir (+0.75 -0.01 -0.66)",
+    "side_i": 14.42,
+    "side_j": 14.42,
+    "moment_i": 2469.476,
+    "moment_j": 1641.003
+   },
+   "tube 2-19": {
+    "N_max": 610.144,
+    "N_min": -426.212,
+    "side": 14.438,
+    "moment": 2473.627,
+    "case_N": "corner hit 35 g on N5 alone, dir (-0.95 -0.00 -0.30)",
+    "case_side": "corner hit 35 g on N2 alone, dir (+0.75 -0.01 -0.66)",
+    "case_moment": "corner hit 35 g on N2 alone, dir (+0.75 -0.01 -0.66)",
+    "side_i": 14.438,
+    "side_j": 14.438,
+    "moment_i": 2473.627,
+    "moment_j": 1642.038
+   },
+   "tube 3-4": {
+    "N_max": 421.664,
+    "N_min": -580.368,
+    "side": 26.1,
+    "moment": 2417.502,
+    "case_N": "corner hit 35 g on N4 alone, dir (-0.71 +0.55 -0.43)",
+    "case_side": "corner hit 35 g on N3 alone, dir (+0.01 +0.78 -0.63)",
+    "case_moment": "corner hit 35 g on N3 alone, dir (+0.01 +0.78 -0.63)",
+    "side_i": 26.1,
+    "side_j": 26.1,
+    "moment_i": 2417.502,
+    "moment_j": 1721.705
+   },
+   "tube 3-11": {
+    "N_max": 523.157,
+    "N_min": -500.838,
+    "side": 11.241,
+    "moment": 1869.954,
+    "case_N": "corner hit 35 g on N5 alone, dir (-0.95 -0.00 -0.30)",
+    "case_side": "corner hit 35 g on N2 alone, dir (+0.75 -0.01 -0.66)",
+    "case_moment": "corner hit 35 g on N2 alone, dir (+0.75 -0.01 -0.66)",
+    "side_i": 11.241,
+    "side_j": 11.241,
+    "moment_i": 1869.954,
+    "moment_j": 1022.336
+   },
+   "tube 3-18": {
+    "N_max": 335.57,
+    "N_min": -425.053,
+    "side": 5.787,
+    "moment": 951.525,
+    "case_N": "crash 35 g dir (+0.58 +0.58 -0.58) on N2-N18-N3",
+    "case_side": "corner hit 35 g on N3 alone, dir (+0.01 +0.78 -0.63)",
+    "case_moment": "corner hit 35 g on N3 alone, dir (+0.01 +0.78 -0.63)",
+    "side_i": 5.787,
+    "side_j": 5.787,
+    "moment_i": 951.525,
+    "moment_j": 802.854
+   },
+   "tube 4-5": {
+    "N_max": 370.916,
+    "N_min": -640.426,
+    "side": 22.14,
+    "moment": 2259.045,
+    "case_N": "corner hit 35 g on N4 alone, dir (-0.71 +0.55 -0.43)",
+    "case_side": "corner hit 35 g on N5 alone, dir (-0.95 -0.00 -0.30)",
+    "case_moment": "corner hit 35 g on N5 alone, dir (-0.95 -0.00 -0.30)",
+    "side_i": 22.14,
+    "side_j": 22.14,
+    "moment_i": 2259.045,
+    "moment_j": 1895.084
+   },
+   "tube 4-11": {
+    "N_max": 195.767,
+    "N_min": -210.887,
+    "side": 8.742,
+    "moment": 1059.666,
+    "case_N": "corner hit 35 g on N2 alone, dir (+0.75 -0.01 -0.66)",
+    "case_side": "corner hit 35 g on N5 alone, dir (-0.95 -0.00 -0.30)",
+    "case_moment": "corner hit 35 g on N5 alone, dir (-0.95 -0.00 -0.30)",
+    "side_i": 8.742,
+    "side_j": 8.742,
+    "moment_i": 1059.666,
+    "moment_j": 916.583
+   },
+   "tube 5-11": {
+    "N_max": 584.692,
+    "N_min": -738.109,
+    "side": 1.334,
+    "moment": 293.444,
+    "case_N": "corner hit 35 g on N5 alone, dir (-0.95 -0.00 -0.30)",
+    "case_side": "corner hit 35 g on N5 alone, dir (-0.95 -0.00 -0.30)",
+    "case_moment": "corner hit 35 g on N5 alone, dir (-0.95 -0.00 -0.30)",
+    "side_i": 1.334,
+    "side_j": 1.334,
+    "moment_i": 293.444,
+    "moment_j": 266.757
+   },
+   "tube 5-12": {
+    "N_max": 585.602,
+    "N_min": -738.133,
+    "side": 1.332,
+    "moment": 293.044,
+    "case_N": "corner hit 35 g on N5 alone, dir (-0.95 -0.00 -0.30)",
+    "case_side": "corner hit 35 g on N5 alone, dir (-0.95 -0.00 -0.30)",
+    "case_moment": "corner hit 35 g on N5 alone, dir (-0.95 -0.00 -0.30)",
+    "side_i": 1.332,
+    "side_j": 1.332,
+    "moment_i": 293.044,
+    "moment_j": 266.866
+   },
+   "tube 5-13": {
+    "N_max": 172.96,
+    "N_min": -320.605,
+    "side": 6.646,
+    "moment": 980.448,
+    "case_N": "corner hit 35 g on N0 alone, dir (-0.71 -0.56 -0.43)",
+    "case_side": "corner hit 35 g on N5 alone, dir (-0.95 -0.00 -0.30)",
+    "case_moment": "corner hit 35 g on N5 alone, dir (-0.95 -0.00 -0.30)",
+    "side_i": 6.646,
+    "side_j": 6.646,
+    "moment_i": 980.448,
+    "moment_j": 583.96
+   },
+   "tube 5-14": {
+    "N_max": 178.191,
+    "N_min": -304.395,
+    "side": 6.641,
+    "moment": 979.485,
+    "case_N": "corner hit 35 g on N4 alone, dir (-0.71 +0.55 -0.43)",
+    "case_side": "corner hit 35 g on N5 alone, dir (-0.95 -0.00 -0.30)",
+    "case_moment": "corner hit 35 g on N5 alone, dir (-0.95 -0.00 -0.30)",
+    "side_i": 6.641,
+    "side_j": 6.641,
+    "moment_i": 979.485,
+    "moment_j": 583.886
+   },
+   "tube 6-7": {
+    "N_max": 259.959,
+    "N_min": -674.918,
+    "side": 3.813,
+    "moment": 712.593,
+    "case_N": "corner hit 35 g on N6 alone, dir (+0.32 +0.90 +0.29)",
+    "case_side": "corner hit 35 g on N5 alone, dir (-0.95 -0.00 -0.30)",
+    "case_moment": "corner hit 35 g on N5 alone, dir (-0.95 -0.00 -0.30)",
+    "side_i": 3.813,
+    "side_j": 3.813,
+    "moment_i": 527.913,
+    "moment_j": 712.593
+   },
+   "tube 6-10": {
+    "N_max": 249.277,
+    "N_min": -526.901,
+    "side": 1.275,
+    "moment": 157.955,
+    "case_N": "crash 35 g dir (-0.58 +0.58 +0.58) on N13-N14-N10-N9-N20",
+    "case_side": "corner hit 35 g on N6 alone, dir (+0.32 +0.90 +0.29)",
+    "case_moment": "corner hit 35 g on N6 alone, dir (+0.32 +0.90 +0.29)",
+    "side_i": 1.275,
+    "side_j": 1.275,
+    "moment_i": 157.955,
+    "moment_j": 128.555
+   },
+   "tube 6-11": {
+    "N_max": 300.109,
+    "N_min": -330.218,
+    "side": 1.795,
+    "moment": 240.956,
+    "case_N": "corner hit 35 g on N6 alone, dir (+0.32 +0.90 +0.29)",
+    "case_side": "corner hit 35 g on N6 alone, dir (+0.32 +0.90 +0.29)",
+    "case_moment": "corner hit 35 g on N6 alone, dir (+0.32 +0.90 +0.29)",
+    "side_i": 1.795,
+    "side_j": 1.795,
+    "moment_i": 240.956,
+    "moment_j": 231.45
+   },
+   "tube 6-15": {
+    "N_max": 150.089,
+    "N_min": -626.061,
+    "side": 1.526,
+    "moment": 162.767,
+    "case_N": "corner hit 35 g on N15 alone, dir (+0.77 +0.57 +0.30)",
+    "case_side": "corner hit 35 g on N6 alone, dir (+0.32 +0.90 +0.29)",
+    "case_moment": "corner hit 35 g on N6 alone, dir (+0.32 +0.90 +0.29)",
+    "side_i": 1.526,
+    "side_j": 1.526,
+    "moment_i": 161.58,
+    "moment_j": 162.767
+   },
+   "tube 6-18": {
+    "N_max": 102.877,
+    "N_min": -360.471,
+    "side": 1.854,
+    "moment": 340.341,
+    "case_N": "corner hit 35 g on N6 alone, dir (+0.32 +0.90 +0.29)",
+    "case_side": "corner hit 35 g on N6 alone, dir (+0.32 +0.90 +0.29)",
+    "case_moment": "corner hit 35 g on N5 alone, dir (-0.95 -0.00 -0.30)",
+    "side_i": 1.854,
+    "side_j": 1.854,
+    "moment_i": 340.341,
+    "moment_j": 327.876
+   },
+   "tube 7-8": {
+    "N_max": 259.01,
+    "N_min": -674.932,
+    "side": 3.815,
+    "moment": 713.153,
+    "case_N": "corner hit 35 g on N8 alone, dir (+0.32 -0.90 +0.28)",
+    "case_side": "corner hit 35 g on N5 alone, dir (-0.95 -0.00 -0.30)",
+    "case_moment": "corner hit 35 g on N5 alone, dir (-0.95 -0.00 -0.30)",
+    "side_i": 3.815,
+    "side_j": 3.815,
+    "moment_i": 713.153,
+    "moment_j": 527.786
+   },
+   "tube 7-9": {
+    "N_max": 356.205,
+    "N_min": -425.089,
+    "side": 2.188,
+    "moment": 492.804,
+    "case_N": "corner hit 35 g on N9 alone, dir (-0.30 -0.90 +0.31)",
+    "case_side": "corner hit 35 g on N5 alone, dir (-0.95 -0.00 -0.30)",
+    "case_moment": "corner hit 35 g on N5 alone, dir (-0.95 -0.00 -0.30)",
+    "side_i": 2.188,
+    "side_j": 2.188,
+    "moment_i": 492.804,
+    "moment_j": 411.632
+   },
+   "tube 7-10": {
+    "N_max": 357.585,
+    "N_min": -424.484,
+    "side": 2.187,
+    "moment": 492.404,
+    "case_N": "corner hit 35 g on N10 alone, dir (-0.30 +0.90 +0.31)",
+    "case_side": "corner hit 35 g on N5 alone, dir (-0.95 -0.00 -0.30)",
+    "case_moment": "corner hit 35 g on N5 alone, dir (-0.95 -0.00 -0.30)",
+    "side_i": 2.187,
+    "side_j": 2.187,
+    "moment_i": 492.404,
+    "moment_j": 411.523
+   },
+   "tube 7-15": {
+    "N_max": 252.401,
+    "N_min": -343.031,
+    "side": 7.695,
+    "moment": 1097.788,
+    "case_N": "corner hit 35 g on N15 alone, dir (+0.77 +0.57 +0.30)",
+    "case_side": "corner hit 35 g on N5 alone, dir (-0.95 -0.00 -0.30)",
+    "case_moment": "corner hit 35 g on N5 alone, dir (-0.95 -0.00 -0.30)",
+    "side_i": 7.695,
+    "side_j": 7.695,
+    "moment_i": 1097.788,
+    "moment_j": 996.289
+   },
+   "tube 7-16": {
+    "N_max": 256.546,
+    "N_min": -343.236,
+    "side": 7.701,
+    "moment": 1098.833,
+    "case_N": "corner hit 35 g on N16 alone, dir (+0.76 -0.57 +0.30)",
+    "case_side": "corner hit 35 g on N5 alone, dir (-0.95 -0.00 -0.30)",
+    "case_moment": "corner hit 35 g on N5 alone, dir (-0.95 -0.00 -0.30)",
+    "side_i": 7.701,
+    "side_j": 7.701,
+    "moment_i": 1098.833,
+    "moment_j": 996.932
+   },
+   "tube 7-20": {
+    "N_max": 197.264,
+    "N_min": -266.339,
+    "side": 3.566,
+    "moment": 711.866,
+    "case_N": "corner hit 35 g on N2 alone, dir (+0.75 -0.01 -0.66)",
+    "case_side": "corner hit 35 g on N7 alone, dir (+0.77 -0.01 +0.64)",
+    "case_moment": "corner hit 35 g on N7 alone, dir (+0.77 -0.01 +0.64)",
+    "side_i": 3.566,
+    "side_j": 3.566,
+    "moment_i": 610.116,
+    "moment_j": 711.866
+   },
+   "tube 8-9": {
+    "N_max": 247.339,
+    "N_min": -486.875,
+    "side": 1.279,
+    "moment": 158.43,
+    "case_N": "corner hit 35 g on N8 alone, dir (+0.32 -0.90 +0.28)",
+    "case_side": "corner hit 35 g on N8 alone, dir (+0.32 -0.90 +0.28)",
+    "case_moment": "corner hit 35 g on N8 alone, dir (+0.32 -0.90 +0.28)",
+    "side_i": 1.279,
+    "side_j": 1.279,
+    "moment_i": 158.43,
+    "moment_j": 128.94
+   },
+   "tube 8-12": {
+    "N_max": 249.77,
+    "N_min": -328.97,
+    "side": 1.788,
+    "moment": 241.053,
+    "case_N": "corner hit 35 g on N8 alone, dir (+0.32 -0.90 +0.28)",
+    "case_side": "corner hit 35 g on N8 alone, dir (+0.32 -0.90 +0.28)",
+    "case_moment": "corner hit 35 g on N8 alone, dir (+0.32 -0.90 +0.28)",
+    "side_i": 1.788,
+    "side_j": 1.788,
+    "moment_i": 241.053,
+    "moment_j": 229.659
+   },
+   "tube 8-16": {
+    "N_max": 151.129,
+    "N_min": -623.618,
+    "side": 1.529,
+    "moment": 163.192,
+    "case_N": "corner hit 35 g on N16 alone, dir (+0.76 -0.57 +0.30)",
+    "case_side": "corner hit 35 g on N8 alone, dir (+0.32 -0.90 +0.28)",
+    "case_moment": "corner hit 35 g on N8 alone, dir (+0.32 -0.90 +0.28)",
+    "side_i": 1.529,
+    "side_j": 1.529,
+    "moment_i": 161.725,
+    "moment_j": 163.192
+   },
+   "tube 8-19": {
+    "N_max": 102.638,
+    "N_min": -359.426,
+    "side": 1.868,
+    "moment": 339.918,
+    "case_N": "corner hit 35 g on N8 alone, dir (+0.32 -0.90 +0.28)",
+    "case_side": "corner hit 35 g on N8 alone, dir (+0.32 -0.90 +0.28)",
+    "case_moment": "corner hit 35 g on N5 alone, dir (-0.95 -0.00 -0.30)",
+    "side_i": 1.868,
+    "side_j": 1.868,
+    "moment_i": 339.918,
+    "moment_j": 328.534
+   },
+   "tube 9-12": {
+    "N_max": 74.579,
+    "N_min": -250.785,
+    "side": 7.334,
+    "moment": 544.418,
+    "case_N": "crash 35 g dir (+0.00 +0.00 +1.00) on N7-N9-N10",
+    "case_side": "corner hit 35 g on N5 alone, dir (-0.95 -0.00 -0.30)",
+    "case_moment": "corner hit 35 g on N2 alone, dir (+0.75 -0.01 -0.66)",
+    "side_i": 7.334,
+    "side_j": 7.334,
+    "moment_i": 449.495,
+    "moment_j": 544.418
+   },
+   "tube 9-14": {
+    "N_max": 234.181,
+    "N_min": -289.154,
+    "side": 0.559,
+    "moment": 113.647,
+    "case_N": "corner hit 35 g on N8 alone, dir (+0.32 -0.90 +0.28)",
+    "case_side": "corner hit 35 g on N5 alone, dir (-0.95 -0.00 -0.30)",
+    "case_moment": "corner hit 35 g on N5 alone, dir (-0.95 -0.00 -0.30)",
+    "side_i": 0.559,
+    "side_j": 0.559,
+    "moment_i": 97.182,
+    "moment_j": 113.647
+   },
+   "tube 9-20": {
+    "N_max": 183.183,
+    "N_min": -439.519,
+    "side": 1.827,
+    "moment": 354.497,
+    "case_N": "corner hit 35 g on N9 alone, dir (-0.30 -0.90 +0.31)",
+    "case_side": "corner hit 35 g on N7 alone, dir (+0.77 -0.01 +0.64)",
+    "case_moment": "corner hit 35 g on N16 alone, dir (+0.76 -0.57 +0.30)",
+    "side_i": 1.827,
+    "side_j": 1.827,
+    "moment_i": 300.111,
+    "moment_j": 354.497
+   },
+   "tube 10-11": {
+    "N_max": 74.184,
+    "N_min": -325.113,
+    "side": 7.319,
+    "moment": 548.157,
+    "case_N": "crash 35 g dir (-0.58 +0.58 +0.58) on N13-N14-N10-N9-N20",
+    "case_side": "corner hit 35 g on N5 alone, dir (-0.95 -0.00 -0.30)",
+    "case_moment": "corner hit 35 g on N2 alone, dir (+0.75 -0.01 -0.66)",
+    "side_i": 7.319,
+    "side_j": 7.319,
+    "moment_i": 449.93,
+    "moment_j": 548.157
+   },
+   "tube 10-13": {
+    "N_max": 232.119,
+    "N_min": -346.171,
+    "side": 0.56,
+    "moment": 113.716,
+    "case_N": "crash 35 g dir (-0.58 +0.58 +0.58) on N13-N14-N10-N9-N20",
+    "case_side": "corner hit 35 g on N5 alone, dir (-0.95 -0.00 -0.30)",
+    "case_moment": "corner hit 35 g on N5 alone, dir (-0.95 -0.00 -0.30)",
+    "side_i": 0.56,
+    "side_j": 0.56,
+    "moment_i": 97.205,
+    "moment_j": 113.716
+   },
+   "tube 10-20": {
+    "N_max": 181.818,
+    "N_min": -439.312,
+    "side": 1.809,
+    "moment": 355.663,
+    "case_N": "corner hit 35 g on N10 alone, dir (-0.30 +0.90 +0.31)",
+    "case_side": "corner hit 35 g on N7 alone, dir (+0.77 -0.01 +0.64)",
+    "case_moment": "corner hit 35 g on N15 alone, dir (+0.77 +0.57 +0.30)",
+    "side_i": 1.809,
+    "side_j": 1.809,
+    "moment_i": 297.396,
+    "moment_j": 355.663
+   },
+   "tube 11-13": {
+    "N_max": 456.49,
+    "N_min": -707.402,
+    "side": 0.818,
+    "moment": 151.168,
+    "case_N": "corner hit 35 g on N2 alone, dir (+0.75 -0.01 -0.66)",
+    "case_side": "corner hit 35 g on N7 alone, dir (+0.77 -0.01 +0.64)",
+    "case_moment": "corner hit 35 g on N4 alone, dir (-0.71 +0.55 -0.43)",
+    "side_i": 0.818,
+    "side_j": 0.818,
+    "moment_i": 151.168,
+    "moment_j": 137.814
+   },
+   "tube 11-18": {
+    "N_max": 642.714,
+    "N_min": -427.186,
+    "side": 0.741,
+    "moment": 182.396,
+    "case_N": "corner hit 35 g on N6 alone, dir (+0.32 +0.90 +0.29)",
+    "case_side": "corner hit 35 g on N2 alone, dir (+0.75 -0.01 -0.66)",
+    "case_moment": "corner hit 35 g on N2 alone, dir (+0.75 -0.01 -0.66)",
+    "side_i": 0.741,
+    "side_j": 0.741,
+    "moment_i": 182.396,
+    "moment_j": 152.584
+   },
+   "tube 12-14": {
+    "N_max": 421.653,
+    "N_min": -704.551,
+    "side": 0.779,
+    "moment": 155.322,
+    "case_N": "corner hit 35 g on N2 alone, dir (+0.75 -0.01 -0.66)",
+    "case_side": "corner hit 35 g on N0 alone, dir (-0.71 -0.56 -0.43)",
+    "case_moment": "corner hit 35 g on N0 alone, dir (-0.71 -0.56 -0.43)",
+    "side_i": 0.779,
+    "side_j": 0.779,
+    "moment_i": 155.322,
+    "moment_j": 127.982
+   },
+   "tube 12-19": {
+    "N_max": 641.547,
+    "N_min": -425.162,
+    "side": 0.74,
+    "moment": 181.8,
+    "case_N": "corner hit 35 g on N8 alone, dir (+0.32 -0.90 +0.28)",
+    "case_side": "corner hit 35 g on N2 alone, dir (+0.75 -0.01 -0.66)",
+    "case_moment": "corner hit 35 g on N2 alone, dir (+0.75 -0.01 -0.66)",
+    "side_i": 0.74,
+    "side_j": 0.74,
+    "moment_i": 181.8,
+    "moment_j": 152.544
+   },
+   "tube 13-14": {
+    "N_max": 467.425,
+    "N_min": -558.839,
+    "side": 0.22,
+    "moment": 97.374,
+    "case_N": "corner hit 35 g on N2 alone, dir (+0.75 -0.01 -0.66)",
+    "case_side": "corner hit 35 g on N0 alone, dir (-0.71 -0.56 -0.43)",
+    "case_moment": "corner hit 35 g on N7 alone, dir (+0.77 -0.01 +0.64)",
+    "side_i": 0.22,
+    "side_j": 0.22,
+    "moment_i": 90.253,
+    "moment_j": 97.374
+   },
+   "tube 13-20": {
+    "N_max": 201.946,
+    "N_min": -256.035,
+    "side": 5.449,
+    "moment": 644.87,
+    "case_N": "corner hit 35 g on N13 alone, dir (-0.91 +0.37 +0.18)",
+    "case_side": "corner hit 35 g on N7 alone, dir (+0.77 -0.01 +0.64)",
+    "case_moment": "corner hit 35 g on N7 alone, dir (+0.77 -0.01 +0.64)",
+    "side_i": 5.449,
+    "side_j": 5.449,
+    "moment_i": 485.722,
+    "moment_j": 644.87
+   },
+   "tube 14-20": {
+    "N_max": 196.737,
+    "N_min": -257.572,
+    "side": 5.275,
+    "moment": 640.254,
+    "case_N": "corner hit 35 g on N14 alone, dir (-0.91 -0.38 +0.18)",
+    "case_side": "corner hit 35 g on N7 alone, dir (+0.77 -0.01 +0.64)",
+    "case_moment": "corner hit 35 g on N7 alone, dir (+0.77 -0.01 +0.64)",
+    "side_i": 5.275,
+    "side_j": 5.275,
+    "moment_i": 485.911,
+    "moment_j": 640.254
+   },
+   "tube 15-16": {
+    "N_max": 376.067,
+    "N_min": -480.259,
+    "side": 0.44,
+    "moment": 100.171,
+    "case_N": "corner hit 35 g on N16 alone, dir (+0.76 -0.57 +0.30)",
+    "case_side": "crash 35 g dir (+0.00 -1.00 +0.00) on N12-N8-N19",
+    "case_moment": "crash 35 g dir (+0.00 +1.00 +0.00) on N6-N11-N18",
+    "side_i": 0.44,
+    "side_j": 0.44,
+    "moment_i": 100.171,
+    "moment_j": 100.041
+   },
+   "tube 15-17": {
+    "N_max": 248.747,
+    "N_min": -197.751,
+    "side": 5.206,
+    "moment": 781.57,
+    "case_N": "corner hit 35 g on N16 alone, dir (+0.76 -0.57 +0.30)",
+    "case_side": "corner hit 35 g on N8 alone, dir (+0.32 -0.90 +0.28)",
+    "case_moment": "corner hit 35 g on N8 alone, dir (+0.32 -0.90 +0.28)",
+    "side_i": 5.206,
+    "side_j": 5.206,
+    "moment_i": 458.971,
+    "moment_j": 781.57
+   },
+   "tube 15-18": {
+    "N_max": 68.715,
+    "N_min": -223.645,
+    "side": 5.125,
+    "moment": 543.528,
+    "case_N": "corner hit 35 g on N15 alone, dir (+0.77 +0.57 +0.30)",
+    "case_side": "corner hit 35 g on N5 alone, dir (-0.95 -0.00 -0.30)",
+    "case_moment": "corner hit 35 g on N5 alone, dir (-0.95 -0.00 -0.30)",
+    "side_i": 5.125,
+    "side_j": 5.125,
+    "moment_i": 543.528,
+    "moment_j": 464.115
+   },
+   "tube 16-17": {
+    "N_max": 249.223,
+    "N_min": -200.45,
+    "side": 5.199,
+    "moment": 780.675,
+    "case_N": "corner hit 35 g on N15 alone, dir (+0.77 +0.57 +0.30)",
+    "case_side": "corner hit 35 g on N6 alone, dir (+0.32 +0.90 +0.29)",
+    "case_moment": "corner hit 35 g on N6 alone, dir (+0.32 +0.90 +0.29)",
+    "side_i": 5.199,
+    "side_j": 5.199,
+    "moment_i": 458.138,
+    "moment_j": 780.675
+   },
+   "tube 16-19": {
+    "N_max": 68.819,
+    "N_min": -222.506,
+    "side": 5.122,
+    "moment": 542.806,
+    "case_N": "corner hit 35 g on N16 alone, dir (+0.76 -0.57 +0.30)",
+    "case_side": "corner hit 35 g on N5 alone, dir (-0.95 -0.00 -0.30)",
+    "case_moment": "corner hit 35 g on N5 alone, dir (-0.95 -0.00 -0.30)",
+    "side_i": 5.122,
+    "side_j": 5.122,
+    "moment_i": 542.806,
+    "moment_j": 465.812
+   },
+   "tube 17-18": {
+    "N_max": 275.217,
+    "N_min": -257.741,
+    "side": 5.553,
+    "moment": 874.639,
+    "case_N": "corner hit 35 g on N15 alone, dir (+0.77 +0.57 +0.30)",
+    "case_side": "corner hit 35 g on N3 alone, dir (+0.01 +0.78 -0.63)",
+    "case_moment": "corner hit 35 g on N8 alone, dir (+0.32 -0.90 +0.28)",
+    "side_i": 5.553,
+    "side_j": 5.553,
+    "moment_i": 874.639,
+    "moment_j": 487.663
+   },
+   "tube 17-19": {
+    "N_max": 274.409,
+    "N_min": -255.349,
+    "side": 5.56,
+    "moment": 875.876,
+    "case_N": "corner hit 35 g on N16 alone, dir (+0.76 -0.57 +0.30)",
+    "case_side": "corner hit 35 g on N1 alone, dir (+0.01 -0.78 -0.62)",
+    "case_moment": "corner hit 35 g on N6 alone, dir (+0.32 +0.90 +0.29)",
+    "side_i": 5.56,
+    "side_j": 5.56,
+    "moment_i": 875.876,
+    "moment_j": 487.931
+   },
+   "tube 18-19": {
+    "N_max": 325.049,
+    "N_min": -299.778,
+    "side": 0.292,
+    "moment": 143.843,
+    "case_N": "corner hit 35 g on N15 alone, dir (+0.77 +0.57 +0.30)",
+    "case_side": "corner hit 35 g on N1 alone, dir (+0.01 -0.78 -0.62)",
+    "case_moment": "corner hit 35 g on N2 alone, dir (+0.75 -0.01 -0.66)",
+    "side_i": 0.292,
+    "side_j": 0.292,
+    "moment_i": 142.791,
+    "moment_j": 143.843
+   },
+   "spoke 1.1": {
+    "N_max": 151.725,
+    "N_min": -477.314,
+    "side": 5.298,
+    "moment": 484.555,
+    "case_N": "corner hit 35 g on N2 alone, dir (+0.75 -0.01 -0.66)",
+    "case_side": "corner hit 35 g on N2 alone, dir (+0.75 -0.01 -0.66)",
+    "case_moment": "corner hit 35 g on N2 alone, dir (+0.75 -0.01 -0.66)",
+    "side_i": 5.298,
+    "side_j": 5.298,
+    "moment_i": 484.555,
+    "moment_j": 426.344
+   },
+   "spoke 1.3": {
+    "N_max": 646.935,
+    "N_min": -307.915,
+    "side": 3.008,
+    "moment": 333.262,
+    "case_N": "corner hit 35 g on N2 alone, dir (+0.75 -0.01 -0.66)",
+    "case_side": "corner hit 35 g on N2 alone, dir (+0.75 -0.01 -0.66)",
+    "case_moment": "corner hit 35 g on N2 alone, dir (+0.75 -0.01 -0.66)",
+    "side_i": 3.008,
+    "side_j": 3.008,
+    "moment_i": 333.262,
+    "moment_j": 216.287
+   },
+   "spoke 4.1": {
+    "N_max": 151.713,
+    "N_min": -474.553,
+    "side": 5.295,
+    "moment": 483.919,
+    "case_N": "corner hit 35 g on N2 alone, dir (+0.75 -0.01 -0.66)",
+    "case_side": "corner hit 35 g on N2 alone, dir (+0.75 -0.01 -0.66)",
+    "case_moment": "corner hit 35 g on N2 alone, dir (+0.75 -0.01 -0.66)",
+    "side_i": 5.295,
+    "side_j": 5.295,
+    "moment_i": 483.919,
+    "moment_j": 426.485
+   },
+   "spoke 4.3": {
+    "N_max": 648.05,
+    "N_min": -270.091,
+    "side": 2.996,
+    "moment": 331.913,
+    "case_N": "corner hit 35 g on N2 alone, dir (+0.75 -0.01 -0.66)",
+    "case_side": "corner hit 35 g on N2 alone, dir (+0.75 -0.01 -0.66)",
+    "case_moment": "corner hit 35 g on N2 alone, dir (+0.75 -0.01 -0.66)",
+    "side_i": 2.996,
+    "side_j": 2.996,
+    "moment_i": 331.913,
+    "moment_j": 230.064
+   },
+   "core tie front.1": {
+    "N_max": 60.523,
+    "N_min": -799.491,
+    "side": 1.311,
+    "moment": 140.278,
+    "case_N": "corner hit 35 g on N7 alone, dir (+0.77 -0.01 +0.64)",
+    "case_side": "corner hit 35 g on N0 alone, dir (-0.71 -0.56 -0.43)",
+    "case_moment": "corner hit 35 g on N0 alone, dir (-0.71 -0.56 -0.43)",
+    "side_i": 1.311,
+    "side_j": 1.311,
+    "moment_i": 140.278,
+    "moment_j": 85.027
+   },
+   "core tie front.2": {
+    "N_max": 115.336,
+    "N_min": -867.873,
+    "side": 0.933,
+    "moment": 132.699,
+    "case_N": "corner hit 35 g on N17 alone, dir (+0.99 -0.00 +0.11)",
+    "case_side": "corner hit 35 g on N5 alone, dir (-0.95 -0.00 -0.30)",
+    "case_moment": "corner hit 35 g on N5 alone, dir (-0.95 -0.00 -0.30)",
+    "side_i": 0.933,
+    "side_j": 0.933,
+    "moment_i": 124.719,
+    "moment_j": 132.699
+   },
+   "core tie rear.1": {
+    "N_max": 664.778,
+    "N_min": -831.819,
+    "side": 0.498,
+    "moment": 77.351,
+    "case_N": "corner hit 35 g on N1 alone, dir (+0.01 -0.78 -0.62)",
+    "case_side": "corner hit 35 g on N3 alone, dir (+0.01 +0.78 -0.63)",
+    "case_moment": "corner hit 35 g on N3 alone, dir (+0.01 +0.78 -0.63)",
+    "side_i": 0.498,
+    "side_j": 0.498,
+    "moment_i": 77.351,
+    "moment_j": 62.785
+   },
+   "core tie rear.2": {
+    "N_max": 669.288,
+    "N_min": -844.016,
+    "side": 0.502,
+    "moment": 78.257,
+    "case_N": "corner hit 35 g on N3 alone, dir (+0.01 +0.78 -0.63)",
+    "case_side": "corner hit 35 g on N1 alone, dir (+0.01 -0.78 -0.62)",
+    "case_moment": "corner hit 35 g on N1 alone, dir (+0.01 -0.78 -0.62)",
+    "side_i": 0.502,
+    "side_j": 0.502,
+    "moment_i": 78.257,
+    "moment_j": 62.459
+   },
+   "core tie left.1": {
+    "N_max": 624.894,
+    "N_min": -506.421,
+    "side": 0.591,
+    "moment": 101.837,
+    "case_N": "corner hit 35 g on N2 alone, dir (+0.75 -0.01 -0.66)",
+    "case_side": "corner hit 35 g on N4 alone, dir (-0.71 +0.55 -0.43)",
+    "case_moment": "corner hit 35 g on N4 alone, dir (-0.71 +0.55 -0.43)",
+    "side_i": 0.591,
+    "side_j": 0.591,
+    "moment_i": 101.837,
+    "moment_j": 61.117
+   },
+   "core tie left.2": {
+    "N_max": 344.029,
+    "N_min": -436.47,
+    "side": 0.24,
+    "moment": 46.848,
+    "case_N": "corner hit 35 g on N3 alone, dir (+0.01 +0.78 -0.63)",
+    "case_side": "corner hit 35 g on N2 alone, dir (+0.75 -0.01 -0.66)",
+    "case_moment": "corner hit 35 g on N3 alone, dir (+0.01 +0.78 -0.63)",
+    "side_i": 0.24,
+    "side_j": 0.24,
+    "moment_i": 46.848,
+    "moment_j": 41.833
+   },
+   "core tie right.1": {
+    "N_max": 620.674,
+    "N_min": -506.764,
+    "side": 0.626,
+    "moment": 108.0,
+    "case_N": "corner hit 35 g on N2 alone, dir (+0.75 -0.01 -0.66)",
+    "case_side": "corner hit 35 g on N0 alone, dir (-0.71 -0.56 -0.43)",
+    "case_moment": "corner hit 35 g on N0 alone, dir (-0.71 -0.56 -0.43)",
+    "side_i": 0.626,
+    "side_j": 0.626,
+    "moment_i": 108.0,
+    "moment_j": 64.63
+   },
+   "core tie right.2": {
+    "N_max": 341.904,
+    "N_min": -437.943,
+    "side": 0.238,
+    "moment": 47.587,
+    "case_N": "corner hit 35 g on N1 alone, dir (+0.01 -0.78 -0.62)",
+    "case_side": "corner hit 35 g on N2 alone, dir (+0.75 -0.01 -0.66)",
+    "case_moment": "corner hit 35 g on N1 alone, dir (+0.01 -0.78 -0.62)",
+    "side_i": 0.238,
+    "side_j": 0.238,
+    "moment_i": 47.587,
+    "moment_j": 42.016
+   },
+   "bay tie +1+1.2": {
+    "N_max": 238.632,
+    "N_min": -740.922,
+    "side": 1.619,
+    "moment": 155.544,
+    "case_N": "corner hit 35 g on N4 alone, dir (-0.71 +0.55 -0.43)",
+    "case_side": "corner hit 35 g on N4 alone, dir (-0.71 +0.55 -0.43)",
+    "case_moment": "corner hit 35 g on N4 alone, dir (-0.71 +0.55 -0.43)",
+    "side_i": 1.619,
+    "side_j": 1.619,
+    "moment_i": 155.544,
+    "moment_j": 116.554
+   },
+   "bay tie +1-1.2": {
+    "N_max": 239.962,
+    "N_min": -725.783,
+    "side": 1.711,
+    "moment": 164.224,
+    "case_N": "corner hit 35 g on N0 alone, dir (-0.71 -0.56 -0.43)",
+    "case_side": "corner hit 35 g on N0 alone, dir (-0.71 -0.56 -0.43)",
+    "case_moment": "corner hit 35 g on N0 alone, dir (-0.71 -0.56 -0.43)",
+    "side_i": 1.711,
+    "side_j": 1.711,
+    "moment_i": 164.224,
+    "moment_j": 117.126
+   },
+   "bay tie -1+1.2": {
+    "N_max": 239.175,
+    "N_min": -1283.24,
+    "side": 1.787,
+    "moment": 177.531,
+    "case_N": "corner hit 35 g on N3 alone, dir (+0.01 +0.78 -0.63)",
+    "case_side": "corner hit 35 g on N2 alone, dir (+0.75 -0.01 -0.66)",
+    "case_moment": "corner hit 35 g on N2 alone, dir (+0.75 -0.01 -0.66)",
+    "side_i": 1.787,
+    "side_j": 1.787,
+    "moment_i": 163.829,
+    "moment_j": 177.531
+   },
+   "bay tie -1-1.2": {
+    "N_max": 238.377,
+    "N_min": -1274.24,
+    "side": 1.778,
+    "moment": 176.952,
+    "case_N": "corner hit 35 g on N1 alone, dir (+0.01 -0.78 -0.62)",
+    "case_side": "corner hit 35 g on N2 alone, dir (+0.75 -0.01 -0.66)",
+    "case_moment": "corner hit 35 g on N2 alone, dir (+0.75 -0.01 -0.66)",
+    "side_i": 1.778,
+    "side_j": 1.778,
+    "moment_i": 162.012,
+    "moment_j": 176.952
+   },
+   "head rod +1": {
+    "N_max": 95.339,
+    "N_min": -95.426,
+    "side": 1.855,
+    "moment": 167.142,
+    "case_N": "crash 35 g dir (+0.00 +0.00 +1.00) on N7-N9-N10",
+    "case_side": "crash 35 g dir (+0.00 +1.00 +0.00) on N6-N11-N18",
+    "case_moment": "crash 35 g dir (+0.00 -1.00 +0.00) on N12-N8-N19",
+    "side_i": 1.855,
+    "side_j": 1.855,
+    "moment_i": 167.142,
+    "moment_j": 113.688
+   },
+   "head rod -1": {
+    "N_max": 95.113,
+    "N_min": -95.332,
+    "side": 1.856,
+    "moment": 167.222,
+    "case_N": "crash 35 g dir (+0.00 +0.00 +1.00) on N7-N9-N10",
+    "case_side": "crash 35 g dir (+0.00 -1.00 +0.00) on N12-N8-N19",
+    "case_moment": "crash 35 g dir (+0.00 +1.00 +0.00) on N6-N11-N18",
+    "side_i": 1.856,
+    "side_j": 1.856,
+    "moment_i": 167.222,
+    "moment_j": 113.75
+   },
+   "camera rod 13": {
+    "N_max": 12.6,
+    "N_min": -12.51,
+    "side": 0.271,
+    "moment": 29.495,
+    "case_N": "crash 35 g dir (+0.58 -0.58 -0.58) on N2-N19-N1",
+    "case_side": "corner hit 35 g on N5 alone, dir (-0.95 -0.00 -0.30)",
+    "case_moment": "corner hit 35 g on N1 alone, dir (+0.01 -0.78 -0.62)",
+    "side_i": 0.271,
+    "side_j": 0.271,
+    "moment_i": 29.495,
+    "moment_j": 18.014
+   },
+   "camera rod 14": {
+    "N_max": 12.631,
+    "N_min": -11.781,
+    "side": 0.27,
+    "moment": 29.725,
+    "case_N": "crash 35 g dir (+0.58 +0.58 -0.58) on N2-N18-N3",
+    "case_side": "corner hit 35 g on N5 alone, dir (-0.95 -0.00 -0.30)",
+    "case_moment": "corner hit 35 g on N3 alone, dir (+0.01 +0.78 -0.63)",
+    "side_i": 0.27,
+    "side_j": 0.27,
+    "moment_i": 29.725,
+    "moment_j": 18.002
+   },
+   "camera rod 20": {
+    "N_max": 8.817,
+    "N_min": -10.949,
+    "side": 1.419,
+    "moment": 110.665,
+    "case_N": "corner hit 35 g on N7 alone, dir (+0.77 -0.01 +0.64)",
+    "case_side": "corner hit 35 g on N7 alone, dir (+0.77 -0.01 +0.64)",
+    "case_moment": "corner hit 35 g on N7 alone, dir (+0.77 -0.01 +0.64)",
+    "side_i": 1.419,
+    "side_j": 1.419,
+    "moment_i": 110.665,
+    "moment_j": 30.356
+   },
+   "arm 1 inboard": {
+    "N_max": 907.803,
+    "N_min": -345.588,
+    "side": 218.446,
+    "moment": 34661.882,
+    "case_N": "corner hit 35 g on N2 alone, dir (+0.75 -0.01 -0.66)",
+    "case_side": "corner hit 35 g on N2 alone, dir (+0.75 -0.01 -0.66)",
+    "case_moment": "corner hit 35 g on N2 alone, dir (+0.75 -0.01 -0.66)",
+    "side_i": 218.446,
+    "side_j": 218.446,
+    "moment_i": 34661.882,
+    "moment_j": 1916.255
+   },
+   "arm 1 outboard": {
+    "N_max": 28.57,
+    "N_min": -27.516,
+    "side": 31.233,
+    "moment": 1844.18,
+    "case_N": "corner hit 35 g on N7 alone, dir (+0.77 -0.01 +0.64)",
+    "case_side": "corner hit 35 g on N10 alone, dir (-0.30 +0.90 +0.31)",
+    "case_moment": "corner hit 35 g on N10 alone, dir (-0.30 +0.90 +0.31)",
+    "side_i": 31.233,
+    "side_j": 31.233,
+    "moment_i": 1844.18,
+    "moment_j": 0.0
+   },
+   "arm 2 inboard": {
+    "N_max": 38.018,
+    "N_min": -35.476,
+    "side": 38.092,
+    "moment": 3928.209,
+    "case_N": "corner hit 35 g on N10 alone, dir (-0.30 +0.90 +0.31)",
+    "case_side": "corner hit 35 g on N7 alone, dir (+0.77 -0.01 +0.64)",
+    "case_moment": "corner hit 35 g on N7 alone, dir (+0.77 -0.01 +0.64)",
+    "side_i": 38.092,
+    "side_j": 38.092,
+    "moment_i": 3928.209,
+    "moment_j": 0.0
+   },
+   "arm 3 inboard": {
+    "N_max": 38.017,
+    "N_min": -35.389,
+    "side": 38.086,
+    "moment": 3927.581,
+    "case_N": "corner hit 35 g on N9 alone, dir (-0.30 -0.90 +0.31)",
+    "case_side": "corner hit 35 g on N13 alone, dir (-0.91 +0.37 +0.18)",
+    "case_moment": "corner hit 35 g on N13 alone, dir (-0.91 +0.37 +0.18)",
+    "side_i": 38.086,
+    "side_j": 38.086,
+    "moment_i": 3927.581,
+    "moment_j": 0.0
+   },
+   "arm 4 inboard": {
+    "N_max": 907.667,
+    "N_min": -328.198,
+    "side": 216.18,
+    "moment": 34284.368,
+    "case_N": "corner hit 35 g on N2 alone, dir (+0.75 -0.01 -0.66)",
+    "case_side": "corner hit 35 g on N2 alone, dir (+0.75 -0.01 -0.66)",
+    "case_moment": "corner hit 35 g on N2 alone, dir (+0.75 -0.01 -0.66)",
+    "side_i": 216.18,
+    "side_j": 216.18,
+    "moment_i": 34284.368,
+    "moment_j": 1926.916
+   },
+   "arm 4 outboard": {
+    "N_max": 28.53,
+    "N_min": -27.516,
+    "side": 31.233,
+    "moment": 1844.221,
+    "case_N": "corner hit 35 g on N7 alone, dir (+0.77 -0.01 +0.64)",
+    "case_side": "corner hit 35 g on N9 alone, dir (-0.30 -0.90 +0.31)",
+    "case_moment": "corner hit 35 g on N9 alone, dir (-0.30 -0.90 +0.31)",
+    "side_i": 31.233,
+    "side_j": 31.233,
+    "moment_i": 1844.221,
+    "moment_j": 0.0
+   }
+  },
+  "member_util": {
+   "tube 0-1": {
+    "euler": 0.241,
+    "pullout_i": 0.146,
+    "pullout_j": 0.146,
+    "side_i": 0.007,
+    "side_j": 0.007,
+    "moment_i": 0.192,
+    "moment_j": 0.266,
+    "stress": 0.271
+   },
+   "tube 0-5": {
+    "euler": 0.387,
+    "pullout_i": 0.128,
+    "pullout_j": 0.128,
+    "side_i": 0.006,
+    "side_j": 0.006,
+    "moment_i": 0.251,
+    "moment_j": 0.211,
+    "stress": 0.248
+   },
+   "tube 0-12": {
+    "euler": 0.18,
+    "pullout_i": 0.068,
+    "pullout_j": 0.068,
+    "side_i": 0.002,
+    "side_j": 0.002,
+    "moment_i": 0.118,
+    "moment_j": 0.102,
+    "stress": 0.112
+   },
+   "tube 1-2": {
+    "euler": 0.296,
+    "pullout_i": 0.183,
+    "pullout_j": 0.183,
+    "side_i": 0.013,
+    "side_j": 0.013,
+    "moment_i": 0.42,
+    "moment_j": 0.417,
+    "stress": 0.447
+   },
+   "tube 1-12": {
+    "euler": 0.543,
+    "pullout_i": 0.185,
+    "pullout_j": 0.185,
+    "side_i": 0.003,
+    "side_j": 0.003,
+    "moment_i": 0.207,
+    "moment_j": 0.113,
+    "stress": 0.235
+   },
+   "tube 1-19": {
+    "euler": 0.644,
+    "pullout_i": 0.112,
+    "pullout_j": 0.112,
+    "side_i": 0.002,
+    "side_j": 0.002,
+    "moment_i": 0.105,
+    "moment_j": 0.089,
+    "stress": 0.133
+   },
+   "tube 2-3": {
+    "euler": 0.297,
+    "pullout_i": 0.183,
+    "pullout_j": 0.183,
+    "side_i": 0.013,
+    "side_j": 0.013,
+    "moment_i": 0.418,
+    "moment_j": 0.421,
+    "stress": 0.449
+   },
+   "tube 2-18": {
+    "euler": 0.573,
+    "pullout_i": 0.217,
+    "pullout_j": 0.217,
+    "side_i": 0.004,
+    "side_j": 0.004,
+    "moment_i": 0.274,
+    "moment_j": 0.182,
+    "stress": 0.256
+   },
+   "tube 2-19": {
+    "euler": 0.573,
+    "pullout_i": 0.216,
+    "pullout_j": 0.216,
+    "side_i": 0.004,
+    "side_j": 0.004,
+    "moment_i": 0.275,
+    "moment_j": 0.182,
+    "stress": 0.256
+   },
+   "tube 3-4": {
+    "euler": 0.23,
+    "pullout_i": 0.149,
+    "pullout_j": 0.149,
+    "side_i": 0.007,
+    "side_j": 0.007,
+    "moment_i": 0.269,
+    "moment_j": 0.191,
+    "stress": 0.275
+   },
+   "tube 3-11": {
+    "euler": 0.548,
+    "pullout_i": 0.185,
+    "pullout_j": 0.185,
+    "side_i": 0.003,
+    "side_j": 0.003,
+    "moment_i": 0.208,
+    "moment_j": 0.114,
+    "stress": 0.236
+   },
+   "tube 3-18": {
+    "euler": 0.646,
+    "pullout_i": 0.119,
+    "pullout_j": 0.119,
+    "side_i": 0.002,
+    "side_j": 0.002,
+    "moment_i": 0.106,
+    "moment_j": 0.089,
+    "stress": 0.134
+   },
+   "tube 4-5": {
+    "euler": 0.371,
+    "pullout_i": 0.131,
+    "pullout_j": 0.131,
+    "side_i": 0.006,
+    "side_j": 0.006,
+    "moment_i": 0.251,
+    "moment_j": 0.211,
+    "stress": 0.238
+   },
+   "tube 4-11": {
+    "euler": 0.178,
+    "pullout_i": 0.069,
+    "pullout_j": 0.069,
+    "side_i": 0.002,
+    "side_j": 0.002,
+    "moment_i": 0.118,
+    "moment_j": 0.102,
+    "stress": 0.112
+   },
+   "tube 5-11": {
+    "euler": 1.774,
+    "pullout_i": 0.207,
+    "pullout_j": 0.207,
+    "side_i": 0.0,
+    "side_j": 0.0,
+    "moment_i": 0.033,
+    "moment_j": 0.03,
+    "stress": 0.107
+   },
+   "tube 5-12": {
+    "euler": 1.774,
+    "pullout_i": 0.207,
+    "pullout_j": 0.207,
+    "side_i": 0.0,
+    "side_j": 0.0,
+    "moment_i": 0.033,
+    "moment_j": 0.03,
+    "stress": 0.107
+   },
+   "tube 5-13": {
+    "euler": 0.294,
+    "pullout_i": 0.061,
+    "pullout_j": 0.061,
+    "side_i": 0.002,
+    "side_j": 0.002,
+    "moment_i": 0.109,
+    "moment_j": 0.065,
+    "stress": 0.101
+   },
+   "tube 5-14": {
+    "euler": 0.279,
+    "pullout_i": 0.063,
+    "pullout_j": 0.063,
+    "side_i": 0.002,
+    "side_j": 0.002,
+    "moment_i": 0.109,
+    "moment_j": 0.065,
+    "stress": 0.101
+   },
+   "tube 6-7": {
+    "euler": 1.181,
+    "pullout_i": 0.092,
+    "pullout_j": 0.092,
+    "side_i": 0.001,
+    "side_j": 0.001,
+    "moment_i": 0.059,
+    "moment_j": 0.079,
+    "stress": 0.11
+   },
+   "tube 6-10": {
+    "euler": 0.439,
+    "pullout_i": 0.088,
+    "pullout_j": 0.088,
+    "side_i": 0.0,
+    "side_j": 0.0,
+    "moment_i": 0.018,
+    "moment_j": 0.014,
+    "stress": 0.067
+   },
+   "tube 6-11": {
+    "euler": 0.37,
+    "pullout_i": 0.106,
+    "pullout_j": 0.106,
+    "side_i": 0.0,
+    "side_j": 0.0,
+    "moment_i": 0.027,
+    "moment_j": 0.026,
+    "stress": 0.059
+   },
+   "tube 6-15": {
+    "euler": 0.457,
+    "pullout_i": 0.053,
+    "pullout_j": 0.053,
+    "side_i": 0.0,
+    "side_j": 0.0,
+    "moment_i": 0.018,
+    "moment_j": 0.018,
+    "stress": 0.075
+   },
+   "tube 6-18": {
+    "euler": 0.354,
+    "pullout_i": 0.036,
+    "pullout_j": 0.036,
+    "side_i": 0.001,
+    "side_j": 0.001,
+    "moment_i": 0.038,
+    "moment_j": 0.036,
+    "stress": 0.065
+   },
+   "tube 7-8": {
+    "euler": 1.181,
+    "pullout_i": 0.092,
+    "pullout_j": 0.092,
+    "side_i": 0.001,
+    "side_j": 0.001,
+    "moment_i": 0.079,
+    "moment_j": 0.059,
+    "stress": 0.11
+   },
+   "tube 7-9": {
+    "euler": 1.201,
+    "pullout_i": 0.126,
+    "pullout_j": 0.126,
+    "side_i": 0.001,
+    "side_j": 0.001,
+    "moment_i": 0.055,
+    "moment_j": 0.046,
+    "stress": 0.064
+   },
+   "tube 7-10": {
+    "euler": 1.199,
+    "pullout_i": 0.126,
+    "pullout_j": 0.126,
+    "side_i": 0.001,
+    "side_j": 0.001,
+    "moment_i": 0.055,
+    "moment_j": 0.046,
+    "stress": 0.064
+   },
+   "tube 7-15": {
+    "euler": 0.42,
+    "pullout_i": 0.089,
+    "pullout_j": 0.089,
+    "side_i": 0.002,
+    "side_j": 0.002,
+    "moment_i": 0.122,
+    "moment_j": 0.111,
+    "stress": 0.126
+   },
+   "tube 7-16": {
+    "euler": 0.42,
+    "pullout_i": 0.091,
+    "pullout_j": 0.091,
+    "side_i": 0.002,
+    "side_j": 0.002,
+    "moment_i": 0.122,
+    "moment_j": 0.111,
+    "stress": 0.126
+   },
+   "tube 7-20": {
+    "euler": 0.605,
+    "pullout_i": 0.07,
+    "pullout_j": 0.07,
+    "side_i": 0.001,
+    "side_j": 0.001,
+    "moment_i": 0.068,
+    "moment_j": 0.079,
+    "stress": 0.081
+   },
+   "tube 8-9": {
+    "euler": 0.406,
+    "pullout_i": 0.087,
+    "pullout_j": 0.087,
+    "side_i": 0.0,
+    "side_j": 0.0,
+    "moment_i": 0.018,
+    "moment_j": 0.014,
+    "stress": 0.067
+   },
+   "tube 8-12": {
+    "euler": 0.369,
+    "pullout_i": 0.088,
+    "pullout_j": 0.088,
+    "side_i": 0.0,
+    "side_j": 0.0,
+    "moment_i": 0.027,
+    "moment_j": 0.026,
+    "stress": 0.059
+   },
+   "tube 8-16": {
+    "euler": 0.455,
+    "pullout_i": 0.053,
+    "pullout_j": 0.053,
+    "side_i": 0.0,
+    "side_j": 0.0,
+    "moment_i": 0.018,
+    "moment_j": 0.018,
+    "stress": 0.075
+   },
+   "tube 8-19": {
+    "euler": 0.353,
+    "pullout_i": 0.036,
+    "pullout_j": 0.036,
+    "side_i": 0.001,
+    "side_j": 0.001,
+    "moment_i": 0.038,
+    "moment_j": 0.037,
+    "stress": 0.065
+   },
+   "tube 9-12": {
+    "euler": 0.062,
+    "pullout_i": 0.026,
+    "pullout_j": 0.026,
+    "side_i": 0.002,
+    "side_j": 0.002,
+    "moment_i": 0.05,
+    "moment_j": 0.06,
+    "stress": 0.055
+   },
+   "tube 9-14": {
+    "euler": 0.476,
+    "pullout_i": 0.083,
+    "pullout_j": 0.083,
+    "side_i": 0.0,
+    "side_j": 0.0,
+    "moment_i": 0.011,
+    "moment_j": 0.013,
+    "stress": 0.038
+   },
+   "tube 9-20": {
+    "euler": 0.882,
+    "pullout_i": 0.065,
+    "pullout_j": 0.065,
+    "side_i": 0.001,
+    "side_j": 0.001,
+    "moment_i": 0.033,
+    "moment_j": 0.039,
+    "stress": 0.07
+   },
+   "tube 10-11": {
+    "euler": 0.08,
+    "pullout_i": 0.026,
+    "pullout_j": 0.026,
+    "side_i": 0.002,
+    "side_j": 0.002,
+    "moment_i": 0.05,
+    "moment_j": 0.061,
+    "stress": 0.073
+   },
+   "tube 10-13": {
+    "euler": 0.57,
+    "pullout_i": 0.082,
+    "pullout_j": 0.082,
+    "side_i": 0.0,
+    "side_j": 0.0,
+    "moment_i": 0.011,
+    "moment_j": 0.013,
+    "stress": 0.046
+   },
+   "tube 10-20": {
+    "euler": 0.882,
+    "pullout_i": 0.064,
+    "pullout_j": 0.064,
+    "side_i": 0.001,
+    "side_j": 0.001,
+    "moment_i": 0.033,
+    "moment_j": 0.04,
+    "stress": 0.07
+   },
+   "tube 11-13": {
+    "euler": 1.158,
+    "pullout_i": 0.161,
+    "pullout_j": 0.161,
+    "side_i": 0.0,
+    "side_j": 0.0,
+    "moment_i": 0.017,
+    "moment_j": 0.015,
+    "stress": 0.081
+   },
+   "tube 11-18": {
+    "euler": 1.23,
+    "pullout_i": 0.227,
+    "pullout_j": 0.227,
+    "side_i": 0.0,
+    "side_j": 0.0,
+    "moment_i": 0.02,
+    "moment_j": 0.017,
+    "stress": 0.071
+   },
+   "tube 12-14": {
+    "euler": 1.153,
+    "pullout_i": 0.149,
+    "pullout_j": 0.149,
+    "side_i": 0.0,
+    "side_j": 0.0,
+    "moment_i": 0.017,
+    "moment_j": 0.014,
+    "stress": 0.081
+   },
+   "tube 12-19": {
+    "euler": 1.224,
+    "pullout_i": 0.227,
+    "pullout_j": 0.227,
+    "side_i": 0.0,
+    "side_j": 0.0,
+    "moment_i": 0.02,
+    "moment_j": 0.017,
+    "stress": 0.071
+   },
+   "tube 13-14": {
+    "euler": 0.841,
+    "pullout_i": 0.165,
+    "pullout_j": 0.165,
+    "side_i": 0.0,
+    "side_j": 0.0,
+    "moment_i": 0.01,
+    "moment_j": 0.011,
+    "stress": 0.062
+   },
+   "tube 13-20": {
+    "euler": 0.182,
+    "pullout_i": 0.071,
+    "pullout_j": 0.071,
+    "side_i": 0.002,
+    "side_j": 0.002,
+    "moment_i": 0.054,
+    "moment_j": 0.072,
+    "stress": 0.071
+   },
+   "tube 14-20": {
+    "euler": 0.183,
+    "pullout_i": 0.07,
+    "pullout_j": 0.07,
+    "side_i": 0.001,
+    "side_j": 0.001,
+    "moment_i": 0.054,
+    "moment_j": 0.071,
+    "stress": 0.07
+   },
+   "tube 15-16": {
+    "euler": 1.58,
+    "pullout_i": 0.133,
+    "pullout_j": 0.133,
+    "side_i": 0.0,
+    "side_j": 0.0,
+    "moment_i": 0.011,
+    "moment_j": 0.011,
+    "stress": 0.059
+   },
+   "tube 15-17": {
+    "euler": 0.184,
+    "pullout_i": 0.088,
+    "pullout_j": 0.088,
+    "side_i": 0.001,
+    "side_j": 0.001,
+    "moment_i": 0.051,
+    "moment_j": 0.087,
+    "stress": 0.1
+   },
+   "tube 15-18": {
+    "euler": 0.094,
+    "pullout_i": 0.024,
+    "pullout_j": 0.024,
+    "side_i": 0.001,
+    "side_j": 0.001,
+    "moment_i": 0.06,
+    "moment_j": 0.052,
+    "stress": 0.069
+   },
+   "tube 16-17": {
+    "euler": 0.187,
+    "pullout_i": 0.088,
+    "pullout_j": 0.088,
+    "side_i": 0.001,
+    "side_j": 0.001,
+    "moment_i": 0.051,
+    "moment_j": 0.087,
+    "stress": 0.1
+   },
+   "tube 16-19": {
+    "euler": 0.093,
+    "pullout_i": 0.024,
+    "pullout_j": 0.024,
+    "side_i": 0.001,
+    "side_j": 0.001,
+    "moment_i": 0.06,
+    "moment_j": 0.052,
+    "stress": 0.069
+   },
+   "tube 17-18": {
+    "euler": 0.231,
+    "pullout_i": 0.097,
+    "pullout_j": 0.097,
+    "side_i": 0.002,
+    "side_j": 0.002,
+    "moment_i": 0.097,
+    "moment_j": 0.054,
+    "stress": 0.091
+   },
+   "tube 17-19": {
+    "euler": 0.229,
+    "pullout_i": 0.097,
+    "pullout_j": 0.097,
+    "side_i": 0.002,
+    "side_j": 0.002,
+    "moment_i": 0.097,
+    "moment_j": 0.054,
+    "stress": 0.091
+   },
+   "tube 18-19": {
+    "euler": 0.951,
+    "pullout_i": 0.115,
+    "pullout_j": 0.115,
+    "side_i": 0.0,
+    "side_j": 0.0,
+    "moment_i": 0.016,
+    "moment_j": 0.016,
+    "stress": 0.042
+   },
+   "spoke 1.1": {
+    "euler": 2.997,
+    "pullout_i": 0.161,
+    "pullout_j": 0.161,
+    "side_i": 0.004,
+    "side_j": 0.004,
+    "moment_i": 0.242,
+    "moment_j": 0.213,
+    "stress": 0.25
+   },
+   "spoke 1.3": {
+    "euler": 2.055,
+    "pullout_i": 0.686,
+    "pullout_j": 0.686,
+    "side_i": 0.003,
+    "side_j": 0.003,
+    "moment_i": 0.167,
+    "moment_j": 0.108,
+    "stress": 0.217
+   },
+   "spoke 4.1": {
+    "euler": 2.979,
+    "pullout_i": 0.161,
+    "pullout_j": 0.161,
+    "side_i": 0.004,
+    "side_j": 0.004,
+    "moment_i": 0.242,
+    "moment_j": 0.213,
+    "stress": 0.25
+   },
+   "spoke 4.3": {
+    "euler": 1.802,
+    "pullout_i": 0.688,
+    "pullout_j": 0.688,
+    "side_i": 0.002,
+    "side_j": 0.002,
+    "moment_i": 0.166,
+    "moment_j": 0.115,
+    "stress": 0.217
+   },
+   "core tie front.1": {
+    "euler": 5.006,
+    "pullout_i": 0.064,
+    "pullout_j": 0.064,
+    "side_i": 0.001,
+    "side_j": 0.001,
+    "moment_i": 0.07,
+    "moment_j": 0.043,
+    "stress": 0.135
+   },
+   "core tie front.2": {
+    "euler": 14.023,
+    "pullout_i": 0.122,
+    "pullout_j": 0.122,
+    "side_i": 0.001,
+    "side_j": 0.001,
+    "moment_i": 0.062,
+    "moment_j": 0.066,
+    "stress": 0.132
+   },
+   "core tie rear.1": {
+    "euler": 13.08,
+    "pullout_i": 0.705,
+    "pullout_j": 0.705,
+    "side_i": 0.0,
+    "side_j": 0.0,
+    "moment_i": 0.039,
+    "moment_j": 0.031,
+    "stress": 0.137
+   },
+   "core tie rear.2": {
+    "euler": 13.272,
+    "pullout_i": 0.71,
+    "pullout_j": 0.71,
+    "side_i": 0.0,
+    "side_j": 0.0,
+    "moment_i": 0.039,
+    "moment_j": 0.031,
+    "stress": 0.139
+   },
+   "core tie left.1": {
+    "euler": 8.176,
+    "pullout_i": 0.663,
+    "pullout_j": 0.663,
+    "side_i": 0.0,
+    "side_j": 0.0,
+    "moment_i": 0.051,
+    "moment_j": 0.031,
+    "stress": 0.101
+   },
+   "core tie left.2": {
+    "euler": 10.545,
+    "pullout_i": 0.365,
+    "pullout_j": 0.365,
+    "side_i": 0.0,
+    "side_j": 0.0,
+    "moment_i": 0.023,
+    "moment_j": 0.021,
+    "stress": 0.079
+   },
+   "core tie right.1": {
+    "euler": 8.182,
+    "pullout_i": 0.659,
+    "pullout_j": 0.659,
+    "side_i": 0.001,
+    "side_j": 0.001,
+    "moment_i": 0.054,
+    "moment_j": 0.032,
+    "stress": 0.1
+   },
+   "core tie right.2": {
+    "euler": 10.581,
+    "pullout_i": 0.363,
+    "pullout_j": 0.363,
+    "side_i": 0.0,
+    "side_j": 0.0,
+    "moment_i": 0.024,
+    "moment_j": 0.021,
+    "stress": 0.08
+   },
+   "bay tie +1+1.2": {
+    "euler": 4.042,
+    "pullout_i": 0.253,
+    "pullout_j": 0.253,
+    "side_i": 0.001,
+    "side_j": 0.001,
+    "moment_i": 0.078,
+    "moment_j": 0.058,
+    "stress": 0.163
+   },
+   "bay tie +1-1.2": {
+    "euler": 3.959,
+    "pullout_i": 0.255,
+    "pullout_j": 0.255,
+    "side_i": 0.001,
+    "side_j": 0.001,
+    "moment_i": 0.082,
+    "moment_j": 0.059,
+    "stress": 0.165
+   },
+   "bay tie -1+1.2": {
+    "euler": 8.146,
+    "pullout_i": 0.254,
+    "pullout_j": 0.254,
+    "side_i": 0.001,
+    "side_j": 0.001,
+    "moment_i": 0.082,
+    "moment_j": 0.089,
+    "stress": 0.243
+   },
+   "bay tie -1-1.2": {
+    "euler": 8.089,
+    "pullout_i": 0.253,
+    "pullout_j": 0.253,
+    "side_i": 0.001,
+    "side_j": 0.001,
+    "moment_i": 0.081,
+    "moment_j": 0.088,
+    "stress": 0.241
+   },
+   "head rod +1": {
+    "euler": 0.464,
+    "pullout_i": 0.101,
+    "pullout_j": 0.101,
+    "side_i": 0.002,
+    "side_j": 0.002,
+    "moment_i": 0.084,
+    "moment_j": 0.057,
+    "stress": 0.067
+   },
+   "head rod -1": {
+    "euler": 0.463,
+    "pullout_i": 0.101,
+    "pullout_j": 0.101,
+    "side_i": 0.002,
+    "side_j": 0.002,
+    "moment_i": 0.084,
+    "moment_j": 0.057,
+    "stress": 0.067
+   },
+   "camera rod 13": {
+    "euler": 0.079,
+    "pullout_i": 0.013,
+    "pullout_j": 0.013,
+    "side_i": 0.0,
+    "side_j": 0.0,
+    "moment_i": 0.015,
+    "moment_j": 0.009,
+    "stress": 0.013
+   },
+   "camera rod 14": {
+    "euler": 0.074,
+    "pullout_i": 0.013,
+    "pullout_j": 0.013,
+    "side_i": 0.0,
+    "side_j": 0.0,
+    "moment_i": 0.015,
+    "moment_j": 0.009,
+    "stress": 0.013
+   },
+   "camera rod 20": {
+    "euler": 0.023,
+    "pullout_i": 0.009,
+    "pullout_j": 0.009,
+    "side_i": 0.001,
+    "side_j": 0.001,
+    "moment_i": 0.055,
+    "moment_j": 0.015,
+    "stress": 0.043
+   },
+   "arm 1 inboard": {
+    "euler": 0.007,
+    "pullout_i": 0.0,
+    "pullout_j": 0.0,
+    "side_i": 0.0,
+    "side_j": 0.0,
+    "moment_i": 0.0,
+    "moment_j": 0.0,
+    "stress": 0.193
+   },
+   "arm 1 outboard": {
+    "euler": 0.0,
+    "pullout_i": 0.0,
+    "pullout_j": 0.0,
+    "side_i": 0.0,
+    "side_j": 0.0,
+    "moment_i": 0.0,
+    "moment_j": 0.0,
+    "stress": 0.008
+   },
+   "arm 2 inboard": {
+    "euler": 0.001,
+    "pullout_i": 0.0,
+    "pullout_j": 0.0,
+    "side_i": 0.0,
+    "side_j": 0.0,
+    "moment_i": 0.0,
+    "moment_j": 0.0,
+    "stress": 0.034
+   },
+   "arm 3 inboard": {
+    "euler": 0.001,
+    "pullout_i": 0.0,
+    "pullout_j": 0.0,
+    "side_i": 0.0,
+    "side_j": 0.0,
+    "moment_i": 0.0,
+    "moment_j": 0.0,
+    "stress": 0.034
+   },
+   "arm 4 inboard": {
+    "euler": 0.006,
+    "pullout_i": 0.0,
+    "pullout_j": 0.0,
+    "side_i": 0.0,
+    "side_j": 0.0,
+    "moment_i": 0.0,
+    "moment_j": 0.0,
+    "stress": 0.191
+   },
+   "arm 4 outboard": {
+    "euler": 0.0,
+    "pullout_i": 0.0,
+    "pullout_j": 0.0,
+    "side_i": 0.0,
+    "side_j": 0.0,
+    "moment_i": 0.0,
+    "moment_j": 0.0,
+    "stress": 0.008
+   }
+  }
+ },
+ "T4": {
+  "k_factor": "pinned",
+  "v_ref_mps": 3.0,
+  "mass_g": 2951.7,
+  "directions": [
+   {
+    "name": "impact dir (+1.00 +0.00 +0.00) on N18-N19-N17",
+    "d": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "touch": [
+     "N18",
+     "N19",
+     "N17"
+    ],
+    "energy_Nmm": 3844.97,
+    "lambda_fail_g": 46.4,
+    "v_survive_mps": 1.614,
+    "first_failure": {
+     "lam": 46.404,
+     "check": "moment_i",
+     "where": "tube 17-18",
+     "util": 1.0
+    },
+    "events": [
+     {
+      "lam": 5.1,
+      "what": "buckled core tie front.2",
+      "after_failure": false
+     },
+     {
+      "lam": 32.84,
+      "what": "buckled tube 15-17",
+      "after_failure": false
+     },
+     {
+      "lam": 33.25,
+      "what": "buckled tube 16-17",
+      "after_failure": false
+     },
+     {
+      "lam": 45.66,
+      "what": "buckled head rod +1",
+      "after_failure": false
+     },
+     {
+      "lam": 45.86,
+      "what": "buckled head rod -1",
+      "after_failure": false
+     },
+     {
+      "lam": 46.63,
+      "what": "buckled spoke 4.3",
+      "after_failure": true
+     },
+     {
+      "lam": 47.86,
+      "what": "buckled spoke 1.3",
+      "after_failure": true
+     }
+    ],
+    "n_events": 7,
+    "buckled": [
+     "core tie front.2",
+     "tube 15-17",
+     "tube 16-17",
+     "head rod +1",
+     "head rod -1"
+    ],
+    "joint_rotation_rad_at_failure": {},
+    "springs_at_failure": [],
+    "at_v_ref": {
+     "v_mps": 3.0,
+     "decel_g": 68.3,
+     "after_failure": true,
+     "body_decel_g": {
+      "core": 68.3,
+      "head": 68.3
+     },
+     "decoupled": {},
+     "peak_node_force_N": 1047.1,
+     "peak_member_force_N": 1074.0,
+     "peak_member": "tube 15-17",
+     "failed_before": true,
+     "springs": []
+    },
+    "dir": [
+     1.0,
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "name": "impact dir (-1.00 +0.00 +0.00) on N13-N14-N5",
+    "d": [
+     -1.0,
+     0.0,
+     0.0
+    ],
+    "touch": [
+     "N13",
+     "N14",
+     "N5"
+    ],
+    "energy_Nmm": 6023.39,
+    "lambda_fail_g": 83.69,
+    "v_survive_mps": 2.02,
+    "first_failure": {
+     "lam": 83.694,
+     "check": "moment_i",
+     "where": "tube 0-5",
+     "util": 1.0
+    },
+    "events": [
+     {
+      "lam": 7.49,
+      "what": "buckled core tie left.2",
+      "after_failure": false
+     },
+     {
+      "lam": 7.78,
+      "what": "buckled core tie right.2",
+      "after_failure": false
+     },
+     {
+      "lam": 13.87,
+      "what": "buckled core tie rear.2",
+      "after_failure": false
+     },
+     {
+      "lam": 13.95,
+      "what": "buckled core tie rear.1",
+      "after_failure": false
+     },
+     {
+      "lam": 36.76,
+      "what": "buckled tube 11-18",
+      "after_failure": false
+     },
+     {
+      "lam": 36.86,
+      "what": "buckled tube 12-19",
+      "after_failure": false
+     },
+     {
+      "lam": 42.05,
+      "what": "buckled spoke 4.1",
+      "after_failure": false
+     },
+     {
+      "lam": 42.08,
+      "what": "buckled spoke 1.1",
+      "after_failure": false
+     },
+     {
+      "lam": 59.87,
+      "what": "buckled tube 7-20",
+      "after_failure": false
+     },
+     {
+      "lam": 95.09,
+      "what": "buckled head rod -1",
+      "after_failure": true
+     },
+     {
+      "lam": 95.42,
+      "what": "buckled head rod +1",
+      "after_failure": true
+     },
+     {
+      "lam": 103.7,
+      "what": "buckled tube 10-13",
+      "after_failure": true
+     },
+     {
+      "lam": 105.99,
+      "what": "buckled tube 9-14",
+      "after_failure": true
+     },
+     {
+      "lam": 108.21,
+      "what": "buckled tube 16-17",
+      "after_failure": true
+     }
+    ],
+    "n_events": 14,
+    "buckled": [
+     "core tie left.2",
+     "core tie right.2",
+     "core tie rear.2",
+     "core tie rear.1",
+     "tube 11-18",
+     "tube 12-19",
+     "spoke 4.1",
+     "spoke 1.1",
+     "tube 7-20"
+    ],
+    "joint_rotation_rad_at_failure": {},
+    "springs_at_failure": [],
+    "at_v_ref": {
+     "v_mps": 3.0,
+     "decel_g": 112.0,
+     "after_failure": true,
+     "body_decel_g": {
+      "core": 112.0,
+      "head": 112.0
+     },
+     "decoupled": {},
+     "peak_node_force_N": 1327.1,
+     "peak_member_force_N": 1317.1,
+     "peak_member": "tube 15-16",
+     "failed_before": true,
+     "springs": []
+    },
+    "dir": [
+     -1.0,
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "name": "impact dir (+0.00 +1.00 +0.00) on N6-N11-N18",
+    "d": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "touch": [
+     "N6",
+     "N11",
+     "N18"
+    ],
+    "energy_Nmm": 3396.9,
+    "lambda_fail_g": 78.86,
+    "v_survive_mps": 1.517,
+    "first_failure": {
+     "lam": 78.856,
+     "check": "buckled rod stress",
+     "where": "tube 11-13",
+     "util": 1.0
+    },
+    "events": [
+     {
+      "lam": 5.5,
+      "what": "buckled core tie left.1",
+      "after_failure": false
+     },
+     {
+      "lam": 15.47,
+      "what": "buckled core tie rear.1",
+      "after_failure": false
+     },
+     {
+      "lam": 26.64,
+      "what": "buckled spoke 1.3",
+      "after_failure": false
+     },
+     {
+      "lam": 45.39,
+      "what": "buckled tube 5-11",
+      "after_failure": false
+     },
+     {
+      "lam": 63.21,
+      "what": "buckled tube 12-19",
+      "after_failure": false
+     },
+     {
+      "lam": 68.86,
+      "what": "buckled tube 11-13",
+      "after_failure": false
+     },
+     {
+      "lam": 84.46,
+      "what": "buckled core tie left.2",
+      "after_failure": true
+     },
+     {
+      "lam": 88.29,
+      "what": "buckled tube 2-18",
+      "after_failure": true
+     },
+     {
+      "lam": 95.36,
+      "what": "buckled tube 12-14",
+      "after_failure": true
+     }
+    ],
+    "n_events": 9,
+    "buckled": [
+     "core tie left.1",
+     "core tie rear.1",
+     "spoke 1.3",
+     "tube 5-11",
+     "tube 12-19",
+     "tube 11-13"
+    ],
+    "joint_rotation_rad_at_failure": {},
+    "springs_at_failure": [],
+    "at_v_ref": {
+     "v_mps": 3.0,
+     "decel_g": 99.9,
+     "after_failure": true,
+     "body_decel_g": {
+      "core": 99.9,
+      "head": 99.9
+     },
+     "decoupled": {},
+     "peak_node_force_N": 1652.8,
+     "peak_member_force_N": 968.8,
+     "peak_member": "core tie rear.2",
+     "failed_before": true,
+     "springs": []
+    },
+    "dir": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   {
+    "name": "impact dir (+0.00 -1.00 +0.00) on N12-N8-N19",
+    "d": [
+     0.0,
+     -1.0,
+     0.0
+    ],
+    "touch": [
+     "N12",
+     "N8",
+     "N19"
+    ],
+    "energy_Nmm": 3421.9,
+    "lambda_fail_g": 78.41,
+    "v_survive_mps": 1.523,
+    "first_failure": {
+     "lam": 78.406,
+     "check": "buckled rod stress",
+     "where": "tube 12-14",
+     "util": 1.0
+    },
+    "events": [
+     {
+      "lam": 5.49,
+      "what": "buckled core tie right.1",
+      "after_failure": false
+     },
+     {
+      "lam": 15.51,
+      "what": "buckled core tie rear.2",
+      "after_failure": false
+     },
+     {
+      "lam": 26.66,
+      "what": "buckled spoke 4.3",
+      "after_failure": false
+     },
+     {
+      "lam": 45.38,
+      "what": "buckled tube 5-12",
+      "after_failure": false
+     },
+     {
+      "lam": 62.92,
+      "what": "buckled tube 11-18",
+      "after_failure": false
+     },
+     {
+      "lam": 68.71,
+      "what": "buckled tube 12-14",
+      "after_failure": false
+     },
+     {
+      "lam": 84.84,
+      "what": "buckled core tie right.2",
+      "after_failure": true
+     },
+     {
+      "lam": 87.4,
+      "what": "buckled bay tie +1-1.2",
+      "after_failure": true
+     },
+     {
+      "lam": 88.04,
+      "what": "buckled tube 2-19",
+      "after_failure": true
+     },
+     {
+      "lam": 90.87,
+      "what": "buckled tube 11-13",
+      "after_failure": true
+     }
+    ],
+    "n_events": 10,
+    "buckled": [
+     "core tie right.1",
+     "core tie rear.2",
+     "spoke 4.3",
+     "tube 5-12",
+     "tube 11-18",
+     "tube 12-14"
+    ],
+    "joint_rotation_rad_at_failure": {},
+    "springs_at_failure": [],
+    "at_v_ref": {
+     "v_mps": 3.0,
+     "decel_g": 99.0,
+     "after_failure": true,
+     "body_decel_g": {
+      "core": 99.0,
+      "head": 99.0
+     },
+     "decoupled": {},
+     "peak_node_force_N": 1638.4,
+     "peak_member_force_N": 947.2,
+     "peak_member": "core tie rear.1",
+     "failed_before": true,
+     "springs": []
+    },
+    "dir": [
+     0.0,
+     -1.0,
+     0.0
+    ]
+   },
+   {
+    "name": "impact dir (+0.00 +0.00 +1.00) on N7-N9-N10",
+    "d": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "touch": [
+     "N7",
+     "N9",
+     "N10"
+    ],
+    "energy_Nmm": 941.24,
+    "lambda_fail_g": 18.37,
+    "v_survive_mps": 0.799,
+    "first_failure": {
+     "lam": 18.375,
+     "check": "buckled rod stress",
+     "where": "core tie front.1",
+     "util": 1.0
+    },
+    "events": [
+     {
+      "lam": 5.96,
+      "what": "buckled core tie rear.2",
+      "after_failure": false
+     },
+     {
+      "lam": 9.82,
+      "what": "buckled core tie front.1",
+      "after_failure": false
+     },
+     {
+      "lam": 11.91,
+      "what": "buckled core tie rear.1",
+      "after_failure": false
+     },
+     {
+      "lam": 16.66,
+      "what": "buckled core tie left.2",
+      "after_failure": false
+     },
+     {
+      "lam": 24.07,
+      "what": "buckled tube 7-20",
+      "after_failure": true
+     },
+     {
+      "lam": 24.19,
+      "what": "buckled spoke 1.3",
+      "after_failure": true
+     },
+     {
+      "lam": 25.17,
+      "what": "buckled core tie right.2",
+      "after_failure": true
+     },
+     {
+      "lam": 25.75,
+      "what": "buckled tube 7-16",
+      "after_failure": true
+     },
+     {
+      "lam": 26.2,
+      "what": "buckled spoke 4.3",
+      "after_failure": true
+     },
+     {
+      "lam": 27.84,
+      "what": "buckled core tie front.2",
+      "after_failure": true
+     },
+     {
+      "lam": 30.54,
+      "what": "buckled tube 7-15",
+      "after_failure": true
+     },
+     {
+      "lam": 40.6,
+      "what": "buckled tube 2-18",
+      "after_failure": true
+     },
+     {
+      "lam": 42.07,
+      "what": "buckled tube 2-19",
+      "after_failure": true
+     },
+     {
+      "lam": 42.94,
+      "what": "buckled core tie left.1",
+      "after_failure": true
+     }
+    ],
+    "n_events": 14,
+    "buckled": [
+     "core tie rear.2",
+     "core tie front.1",
+     "core tie rear.1",
+     "core tie left.2"
+    ],
+    "joint_rotation_rad_at_failure": {},
+    "springs_at_failure": [],
+    "at_v_ref": {
+     "v_mps": 3.0,
+     "decel_g": 44.5,
+     "after_failure": true,
+     "body_decel_g": {
+      "core": 44.5,
+      "head": 44.5
+     },
+     "decoupled": {},
+     "peak_node_force_N": 554.5,
+     "peak_member_force_N": 817.0,
+     "peak_member": "tube 7-16",
+     "failed_before": true,
+     "springs": []
+    },
+    "dir": [
+     0.0,
+     0.0,
+     1.0
+    ]
+   },
+   {
+    "name": "impact dir (+0.00 +0.00 -1.00) on N0-N1-N2-N3-N4-N5",
+    "d": [
+     0.0,
+     0.0,
+     -1.0
+    ],
+    "touch": [
+     "N0",
+     "N1",
+     "N2",
+     "N3",
+     "N4"
+    ],
+    "energy_Nmm": 3707.61,
+    "lambda_fail_g": 40.88,
+    "v_survive_mps": 1.585,
+    "first_failure": {
+     "lam": 40.878,
+     "check": "buckled rod stress",
+     "where": "spoke 1.1",
+     "util": 1.0
+    },
+    "events": [
+     {
+      "lam": 13.52,
+      "what": "buckled bay tie -1+1.2",
+      "after_failure": false
+     },
+     {
+      "lam": 13.69,
+      "what": "buckled bay tie -1-1.2",
+      "after_failure": false
+     },
+     {
+      "lam": 21.88,
+      "what": "buckled spoke 1.1",
+      "after_failure": false
+     },
+     {
+      "lam": 21.9,
+      "what": "buckled spoke 4.1",
+      "after_failure": false
+     },
+     {
+      "lam": 27.85,
+      "what": "buckled bay tie +1+1.2",
+      "after_failure": false
+     },
+     {
+      "lam": 28.23,
+      "what": "buckled bay tie +1-1.2",
+      "after_failure": false
+     },
+     {
+      "lam": 29.17,
+      "what": "buckled core tie right.2",
+      "after_failure": false
+     },
+     {
+      "lam": 29.56,
+      "what": "buckled core tie left.2",
+      "after_failure": false
+     },
+     {
+      "lam": 38.14,
+      "what": "buckled tube 7-20",
+      "after_failure": false
+     },
+     {
+      "lam": 45.56,
+      "what": "buckled tube 7-10",
+      "after_failure": true
+     },
+     {
+      "lam": 47.04,
+      "what": "buckled tube 7-9",
+      "after_failure": true
+     },
+     {
+      "lam": 53.76,
+      "what": "buckled tube 2-19",
+      "after_failure": true
+     },
+     {
+      "lam": 55.02,
+      "what": "buckled tube 2-18",
+      "after_failure": true
+     }
+    ],
+    "n_events": 13,
+    "buckled": [
+     "bay tie -1+1.2",
+     "bay tie -1-1.2",
+     "spoke 1.1",
+     "spoke 4.1",
+     "bay tie +1+1.2",
+     "bay tie +1-1.2",
+     "core tie right.2",
+     "core tie left.2",
+     "tube 7-20"
+    ],
+    "joint_rotation_rad_at_failure": {},
+    "springs_at_failure": [],
+    "at_v_ref": {
+     "v_mps": 3.0,
+     "decel_g": 57.8,
+     "after_failure": true,
+     "body_decel_g": {
+      "core": 57.8,
+      "head": 57.8
+     },
+     "decoupled": {},
+     "peak_node_force_N": 531.4,
+     "peak_member_force_N": 1517.9,
+     "peak_member": "tube 18-19",
+     "failed_before": true,
+     "springs": []
+    },
+    "dir": [
+     0.0,
+     0.0,
+     -1.0
+    ]
+   },
+   {
+    "name": "impact dir (+0.58 +0.58 +0.58) on N7-N10-N15",
+    "d": [
+     0.577,
+     0.577,
+     0.577
+    ],
+    "touch": [
+     "N7",
+     "N10",
+     "N15"
+    ],
+    "energy_Nmm": 945.8,
+    "lambda_fail_g": 24.17,
+    "v_survive_mps": 0.801,
+    "first_failure": {
+     "lam": 24.166,
+     "check": "buckled rod stress",
+     "where": "core tie front.1",
+     "util": 1.0
+    },
+    "events": [
+     {
+      "lam": 12.11,
+      "what": "buckled core tie rear.1",
+      "after_failure": false
+     },
+     {
+      "lam": 12.9,
+      "what": "buckled core tie front.1",
+      "after_failure": false
+     },
+     {
+      "lam": 17.8,
+      "what": "buckled core tie left.1",
+      "after_failure": false
+     },
+     {
+      "lam": 19.77,
+      "what": "buckled spoke 1.3",
+      "after_failure": false
+     },
+     {
+      "lam": 26.66,
+      "what": "buckled tube 7-9",
+      "after_failure": true
+     },
+     {
+      "lam": 28.3,
+      "what": "buckled tube 7-20",
+      "after_failure": true
+     },
+     {
+      "lam": 31.34,
+      "what": "buckled spoke 4.3",
+      "after_failure": true
+     },
+     {
+      "lam": 43.06,
+      "what": "buckled core tie rear.2",
+      "after_failure": true
+     },
+     {
+      "lam": 47.07,
+      "what": "buckled tube 2-18",
+      "after_failure": true
+     }
+    ],
+    "n_events": 9,
+    "buckled": [
+     "core tie rear.1",
+     "core tie front.1",
+     "core tie left.1",
+     "spoke 1.3"
+    ],
+    "joint_rotation_rad_at_failure": {},
+    "springs_at_failure": [],
+    "at_v_ref": {
+     "v_mps": 3.0,
+     "decel_g": 54.4,
+     "after_failure": true,
+     "body_decel_g": {
+      "core": 54.4,
+      "head": 54.4
+     },
+     "decoupled": {},
+     "peak_node_force_N": 531.8,
+     "peak_member_force_N": 746.5,
+     "peak_member": "tube 17-18",
+     "failed_before": true,
+     "springs": []
+    },
+    "dir": [
+     0.577,
+     0.577,
+     0.577
+    ]
+   },
+   {
+    "name": "impact dir (+0.58 +0.58 -0.58) on N2-N18-N3",
+    "d": [
+     0.577,
+     0.577,
+     -0.577
+    ],
+    "touch": [
+     "N2",
+     "N18",
+     "N3"
+    ],
+    "energy_Nmm": 3197.89,
+    "lambda_fail_g": 47.09,
+    "v_survive_mps": 1.472,
+    "first_failure": {
+     "lam": 47.095,
+     "check": "pullout_i",
+     "where": "core tie right.1",
+     "util": 1.0
+    },
+    "events": [
+     {
+      "lam": 11.0,
+      "what": "buckled bay tie -1+1.2",
+      "after_failure": false
+     },
+     {
+      "lam": 12.15,
+      "what": "buckled core tie left.2",
+      "after_failure": false
+     },
+     {
+      "lam": 18.89,
+      "what": "buckled spoke 4.1",
+      "after_failure": false
+     },
+     {
+      "lam": 38.83,
+      "what": "buckled bay tie +1-1.2",
+      "after_failure": false
+     },
+     {
+      "lam": 41.91,
+      "what": "buckled tube 12-19",
+      "after_failure": false
+     },
+     {
+      "lam": 43.11,
+      "what": "buckled tube 2-19",
+      "after_failure": false
+     },
+     {
+      "lam": 51.02,
+      "what": "buckled spoke 1.1",
+      "after_failure": true
+     },
+     {
+      "lam": 51.61,
+      "what": "buckled tube 12-14",
+      "after_failure": true
+     },
+     {
+      "lam": 55.66,
+      "what": "buckled tube 1-12",
+      "after_failure": true
+     },
+     {
+      "lam": 64.54,
+      "what": "buckled tube 3-18",
+      "after_failure": true
+     }
+    ],
+    "n_events": 10,
+    "buckled": [
+     "bay tie -1+1.2",
+     "core tie left.2",
+     "spoke 4.1",
+     "bay tie +1-1.2",
+     "tube 12-19",
+     "tube 2-19"
+    ],
+    "joint_rotation_rad_at_failure": {},
+    "springs_at_failure": [],
+    "at_v_ref": {
+     "v_mps": 3.0,
+     "decel_g": 64.6,
+     "after_failure": true,
+     "body_decel_g": {
+      "core": 64.6,
+      "head": 64.6
+     },
+     "decoupled": {},
+     "peak_node_force_N": 609.8,
+     "peak_member_force_N": 1020.6,
+     "peak_member": "core tie right.1",
+     "failed_before": true,
+     "springs": []
+    },
+    "dir": [
+     0.577,
+     0.577,
+     -0.577
+    ]
+   },
+   {
+    "name": "impact dir (+0.58 -0.58 +0.58) on N7-N9-N16",
+    "d": [
+     0.577,
+     -0.577,
+     0.577
+    ],
+    "touch": [
+     "N7",
+     "N9",
+     "N16"
+    ],
+    "energy_Nmm": 948.88,
+    "lambda_fail_g": 23.96,
+    "v_survive_mps": 0.802,
+    "first_failure": {
+     "lam": 23.965,
+     "check": "buckled rod stress",
+     "where": "core tie front.1",
+     "util": 1.0
+    },
+    "events": [
+     {
+      "lam": 7.55,
+      "what": "buckled core tie rear.2",
+      "after_failure": false
+     },
+     {
+      "lam": 12.82,
+      "what": "buckled core tie front.1",
+      "after_failure": false
+     },
+     {
+      "lam": 16.68,
+      "what": "buckled core tie right.1",
+      "after_failure": false
+     },
+     {
+      "lam": 21.51,
+      "what": "buckled spoke 4.3",
+      "after_failure": false
+     },
+     {
+      "lam": 26.44,
+      "what": "buckled tube 7-10",
+      "after_failure": true
+     },
+     {
+      "lam": 27.61,
+      "what": "buckled spoke 1.3",
+      "after_failure": true
+     },
+     {
+      "lam": 28.02,
+      "what": "buckled tube 7-20",
+      "after_failure": true
+     },
+     {
+      "lam": 46.52,
+      "what": "buckled core tie rear.1",
+      "after_failure": true
+     },
+     {
+      "lam": 48.02,
+      "what": "buckled tube 2-19",
+      "after_failure": true
+     }
+    ],
+    "n_events": 9,
+    "buckled": [
+     "core tie rear.2",
+     "core tie front.1",
+     "core tie right.1",
+     "spoke 4.3"
+    ],
+    "joint_rotation_rad_at_failure": {},
+    "springs_at_failure": [],
+    "at_v_ref": {
+     "v_mps": 3.0,
+     "decel_g": 54.1,
+     "after_failure": true,
+     "body_decel_g": {
+      "core": 54.1,
+      "head": 54.1
+     },
+     "decoupled": {},
+     "peak_node_force_N": 535.7,
+     "peak_member_force_N": 744.3,
+     "peak_member": "tube 2-19",
+     "failed_before": true,
+     "springs": []
+    },
+    "dir": [
+     0.577,
+     -0.577,
+     0.577
+    ]
+   },
+   {
+    "name": "impact dir (+0.58 -0.58 -0.58) on N2-N19-N1",
+    "d": [
+     0.577,
+     -0.577,
+     -0.577
+    ],
+    "touch": [
+     "N2",
+     "N19",
+     "N1"
+    ],
+    "energy_Nmm": 2727.07,
+    "lambda_fail_g": 45.86,
+    "v_survive_mps": 1.359,
+    "first_failure": {
+     "lam": 45.861,
+     "check": "pullout_i",
+     "where": "core tie left.1",
+     "util": 1.0
+    },
+    "events": [
+     {
+      "lam": 11.29,
+      "what": "buckled bay tie -1-1.2",
+      "after_failure": false
+     },
+     {
+      "lam": 11.92,
+      "what": "buckled core tie right.2",
+      "after_failure": false
+     },
+     {
+      "lam": 18.74,
+      "what": "buckled spoke 1.1",
+      "after_failure": false
+     },
+     {
+      "lam": 39.0,
+      "what": "buckled tube 11-18",
+      "after_failure": false
+     },
+     {
+      "lam": 41.85,
+      "what": "buckled bay tie +1+1.2",
+      "after_failure": false
+     },
+     {
+      "lam": 43.71,
+      "what": "buckled tube 2-18",
+      "after_failure": false
+     },
+     {
+      "lam": 50.47,
+      "what": "buckled spoke 4.1",
+      "after_failure": true
+     },
+     {
+      "lam": 50.93,
+      "what": "buckled tube 11-13",
+      "after_failure": true
+     },
+     {
+      "lam": 54.87,
+      "what": "buckled tube 3-11",
+      "after_failure": true
+     },
+     {
+      "lam": 63.75,
+      "what": "buckled tube 1-19",
+      "after_failure": true
+     }
+    ],
+    "n_events": 10,
+    "buckled": [
+     "bay tie -1-1.2",
+     "core tie right.2",
+     "spoke 1.1",
+     "tube 11-18",
+     "bay tie +1+1.2",
+     "tube 2-18"
+    ],
+    "joint_rotation_rad_at_failure": {},
+    "springs_at_failure": [],
+    "at_v_ref": {
+     "v_mps": 3.0,
+     "decel_g": 64.3,
+     "after_failure": true,
+     "body_decel_g": {
+      "core": 64.3,
+      "head": 64.3
+     },
+     "decoupled": {},
+     "peak_node_force_N": 596.5,
+     "peak_member_force_N": 1029.0,
+     "peak_member": "core tie left.1",
+     "failed_before": true,
+     "springs": []
+    },
+    "dir": [
+     0.577,
+     -0.577,
+     -0.577
+    ]
+   },
+   {
+    "name": "impact dir (-0.58 +0.58 +0.58) on N13-N14-N10-N9-N20",
+    "d": [
+     -0.577,
+     0.577,
+     0.577
+    ],
+    "touch": [
+     "N10",
+     "N9",
+     "N20"
+    ],
+    "energy_Nmm": 4820.58,
+    "lambda_fail_g": 75.17,
+    "v_survive_mps": 1.807,
+    "first_failure": {
+     "lam": 75.174,
+     "check": "buckled rod stress",
+     "where": "tube 2-19",
+     "util": 1.0
+    },
+    "events": [
+     {
+      "lam": 8.91,
+      "what": "buckled core tie rear.1",
+      "after_failure": false
+     },
+     {
+      "lam": 11.91,
+      "what": "buckled core tie left.2",
+      "after_failure": false
+     },
+     {
+      "lam": 12.89,
+      "what": "buckled core tie left.1",
+      "after_failure": false
+     },
+     {
+      "lam": 15.13,
+      "what": "buckled core tie right.2",
+      "after_failure": false
+     },
+     {
+      "lam": 39.27,
+      "what": "buckled core tie rear.2",
+      "after_failure": false
+     },
+     {
+      "lam": 42.82,
+      "what": "buckled core tie front.2",
+      "after_failure": false
+     },
+     {
+      "lam": 54.69,
+      "what": "buckled tube 10-13",
+      "after_failure": false
+     },
+     {
+      "lam": 60.85,
+      "what": "buckled tube 2-19",
+      "after_failure": false
+     },
+     {
+      "lam": 63.2,
+      "what": "buckled tube 2-18",
+      "after_failure": false
+     },
+     {
+      "lam": 69.14,
+      "what": "buckled tube 9-20",
+      "after_failure": false
+     },
+     {
+      "lam": 73.34,
+      "what": "buckled spoke 1.3",
+      "after_failure": false
+     },
+     {
+      "lam": 80.18,
+      "what": "buckled head rod +1",
+      "after_failure": true
+     },
+     {
+      "lam": 83.45,
+      "what": "lift-off N13",
+      "after_failure": true
+     },
+     {
+      "lam": 85.83,
+      "what": "buckled core tie front.1",
+      "after_failure": true
+     },
+     {
+      "lam": 93.99,
+      "what": "buckled tube 3-11",
+      "after_failure": true
+     }
+    ],
+    "n_events": 15,
+    "buckled": [
+     "core tie rear.1",
+     "core tie left.2",
+     "core tie left.1",
+     "core tie right.2",
+     "core tie rear.2",
+     "core tie front.2",
+     "tube 10-13",
+     "tube 2-19",
+     "tube 2-18",
+     "tube 9-20",
+     "spoke 1.3"
+    ],
+    "joint_rotation_rad_at_failure": {},
+    "springs_at_failure": [],
+    "at_v_ref": {
+     "v_mps": 3.0,
+     "decel_g": 95.4,
+     "after_failure": true,
+     "body_decel_g": {
+      "core": 95.4,
+      "head": 95.4
+     },
+     "decoupled": {},
+     "peak_node_force_N": 1191.8,
+     "peak_member_force_N": 1545.7,
+     "peak_member": "tube 6-10",
+     "failed_before": true,
+     "springs": []
+    },
+    "dir": [
+     -0.577,
+     0.577,
+     0.577
+    ]
+   },
+   {
+    "name": "impact dir (+0.00 +0.00 -1.00) on N0-N1-N2-N3-N4-N5",
+    "d": [
+     0.0,
+     0.0,
+     -1.0
+    ],
+    "touch": [
+     "N0",
+     "N1",
+     "N2",
+     "N3",
+     "N4"
+    ],
+    "energy_Nmm": 3707.61,
+    "lambda_fail_g": 40.88,
+    "v_survive_mps": 1.585,
+    "first_failure": {
+     "lam": 40.878,
+     "check": "buckled rod stress",
+     "where": "spoke 1.1",
+     "util": 1.0
+    },
+    "events": [
+     {
+      "lam": 13.52,
+      "what": "buckled bay tie -1+1.2",
+      "after_failure": false
+     },
+     {
+      "lam": 13.69,
+      "what": "buckled bay tie -1-1.2",
+      "after_failure": false
+     },
+     {
+      "lam": 21.88,
+      "what": "buckled spoke 1.1",
+      "after_failure": false
+     },
+     {
+      "lam": 21.9,
+      "what": "buckled spoke 4.1",
+      "after_failure": false
+     },
+     {
+      "lam": 27.85,
+      "what": "buckled bay tie +1+1.2",
+      "after_failure": false
+     },
+     {
+      "lam": 28.23,
+      "what": "buckled bay tie +1-1.2",
+      "after_failure": false
+     },
+     {
+      "lam": 29.17,
+      "what": "buckled core tie right.2",
+      "after_failure": false
+     },
+     {
+      "lam": 29.56,
+      "what": "buckled core tie left.2",
+      "after_failure": false
+     },
+     {
+      "lam": 38.14,
+      "what": "buckled tube 7-20",
+      "after_failure": false
+     },
+     {
+      "lam": 45.56,
+      "what": "buckled tube 7-10",
+      "after_failure": true
+     },
+     {
+      "lam": 47.04,
+      "what": "buckled tube 7-9",
+      "after_failure": true
+     },
+     {
+      "lam": 53.76,
+      "what": "buckled tube 2-19",
+      "after_failure": true
+     },
+     {
+      "lam": 55.02,
+      "what": "buckled tube 2-18",
+      "after_failure": true
+     }
+    ],
+    "n_events": 13,
+    "buckled": [
+     "bay tie -1+1.2",
+     "bay tie -1-1.2",
+     "spoke 1.1",
+     "spoke 4.1",
+     "bay tie +1+1.2",
+     "bay tie +1-1.2",
+     "core tie right.2",
+     "core tie left.2",
+     "tube 7-20"
+    ],
+    "joint_rotation_rad_at_failure": {},
+    "springs_at_failure": [],
+    "at_v_ref": {
+     "v_mps": 3.0,
+     "decel_g": 57.8,
+     "after_failure": true,
+     "body_decel_g": {
+      "core": 57.8,
+      "head": 57.8
+     },
+     "decoupled": {},
+     "peak_node_force_N": 531.4,
+     "peak_member_force_N": 1517.9,
+     "peak_member": "tube 18-19",
+     "failed_before": true,
+     "springs": []
+    },
+    "dir": [
+     -0.577,
+     0.577,
+     -0.577
+    ]
+   },
+   {
+    "name": "impact dir (-0.58 +0.58 +0.58) on N13-N14-N10-N9-N20",
+    "d": [
+     -0.577,
+     0.577,
+     0.577
+    ],
+    "touch": [
+     "N10",
+     "N9",
+     "N20"
+    ],
+    "energy_Nmm": 4820.58,
+    "lambda_fail_g": 75.17,
+    "v_survive_mps": 1.807,
+    "first_failure": {
+     "lam": 75.174,
+     "check": "buckled rod stress",
+     "where": "tube 2-19",
+     "util": 1.0
+    },
+    "events": [
+     {
+      "lam": 8.91,
+      "what": "buckled core tie rear.1",
+      "after_failure": false
+     },
+     {
+      "lam": 11.91,
+      "what": "buckled core tie left.2",
+      "after_failure": false
+     },
+     {
+      "lam": 12.89,
+      "what": "buckled core tie left.1",
+      "after_failure": false
+     },
+     {
+      "lam": 15.13,
+      "what": "buckled core tie right.2",
+      "after_failure": false
+     },
+     {
+      "lam": 39.27,
+      "what": "buckled core tie rear.2",
+      "after_failure": false
+     },
+     {
+      "lam": 42.82,
+      "what": "buckled core tie front.2",
+      "after_failure": false
+     },
+     {
+      "lam": 54.69,
+      "what": "buckled tube 10-13",
+      "after_failure": false
+     },
+     {
+      "lam": 60.85,
+      "what": "buckled tube 2-19",
+      "after_failure": false
+     },
+     {
+      "lam": 63.2,
+      "what": "buckled tube 2-18",
+      "after_failure": false
+     },
+     {
+      "lam": 69.14,
+      "what": "buckled tube 9-20",
+      "after_failure": false
+     },
+     {
+      "lam": 73.34,
+      "what": "buckled spoke 1.3",
+      "after_failure": false
+     },
+     {
+      "lam": 80.18,
+      "what": "buckled head rod +1",
+      "after_failure": true
+     },
+     {
+      "lam": 83.45,
+      "what": "lift-off N13",
+      "after_failure": true
+     },
+     {
+      "lam": 85.83,
+      "what": "buckled core tie front.1",
+      "after_failure": true
+     },
+     {
+      "lam": 93.99,
+      "what": "buckled tube 3-11",
+      "after_failure": true
+     }
+    ],
+    "n_events": 15,
+    "buckled": [
+     "core tie rear.1",
+     "core tie left.2",
+     "core tie left.1",
+     "core tie right.2",
+     "core tie rear.2",
+     "core tie front.2",
+     "tube 10-13",
+     "tube 2-19",
+     "tube 2-18",
+     "tube 9-20",
+     "spoke 1.3"
+    ],
+    "joint_rotation_rad_at_failure": {},
+    "springs_at_failure": [],
+    "at_v_ref": {
+     "v_mps": 3.0,
+     "decel_g": 95.4,
+     "after_failure": true,
+     "body_decel_g": {
+      "core": 95.4,
+      "head": 95.4
+     },
+     "decoupled": {},
+     "peak_node_force_N": 1191.8,
+     "peak_member_force_N": 1545.7,
+     "peak_member": "tube 6-10",
+     "failed_before": true,
+     "springs": []
+    },
+    "dir": [
+     -0.577,
+     -0.577,
+     0.577
+    ]
+   },
+   {
+    "name": "impact dir (+0.00 +0.00 -1.00) on N0-N1-N2-N3-N4-N5",
+    "d": [
+     0.0,
+     0.0,
+     -1.0
+    ],
+    "touch": [
+     "N0",
+     "N1",
+     "N2",
+     "N3",
+     "N4"
+    ],
+    "energy_Nmm": 3707.61,
+    "lambda_fail_g": 40.88,
+    "v_survive_mps": 1.585,
+    "first_failure": {
+     "lam": 40.878,
+     "check": "buckled rod stress",
+     "where": "spoke 1.1",
+     "util": 1.0
+    },
+    "events": [
+     {
+      "lam": 13.52,
+      "what": "buckled bay tie -1+1.2",
+      "after_failure": false
+     },
+     {
+      "lam": 13.69,
+      "what": "buckled bay tie -1-1.2",
+      "after_failure": false
+     },
+     {
+      "lam": 21.88,
+      "what": "buckled spoke 1.1",
+      "after_failure": false
+     },
+     {
+      "lam": 21.9,
+      "what": "buckled spoke 4.1",
+      "after_failure": false
+     },
+     {
+      "lam": 27.85,
+      "what": "buckled bay tie +1+1.2",
+      "after_failure": false
+     },
+     {
+      "lam": 28.23,
+      "what": "buckled bay tie +1-1.2",
+      "after_failure": false
+     },
+     {
+      "lam": 29.17,
+      "what": "buckled core tie right.2",
+      "after_failure": false
+     },
+     {
+      "lam": 29.56,
+      "what": "buckled core tie left.2",
+      "after_failure": false
+     },
+     {
+      "lam": 38.14,
+      "what": "buckled tube 7-20",
+      "after_failure": false
+     },
+     {
+      "lam": 45.56,
+      "what": "buckled tube 7-10",
+      "after_failure": true
+     },
+     {
+      "lam": 47.04,
+      "what": "buckled tube 7-9",
+      "after_failure": true
+     },
+     {
+      "lam": 53.76,
+      "what": "buckled tube 2-19",
+      "after_failure": true
+     },
+     {
+      "lam": 55.02,
+      "what": "buckled tube 2-18",
+      "after_failure": true
+     }
+    ],
+    "n_events": 13,
+    "buckled": [
+     "bay tie -1+1.2",
+     "bay tie -1-1.2",
+     "spoke 1.1",
+     "spoke 4.1",
+     "bay tie +1+1.2",
+     "bay tie +1-1.2",
+     "core tie right.2",
+     "core tie left.2",
+     "tube 7-20"
+    ],
+    "joint_rotation_rad_at_failure": {},
+    "springs_at_failure": [],
+    "at_v_ref": {
+     "v_mps": 3.0,
+     "decel_g": 57.8,
+     "after_failure": true,
+     "body_decel_g": {
+      "core": 57.8,
+      "head": 57.8
+     },
+     "decoupled": {},
+     "peak_node_force_N": 531.4,
+     "peak_member_force_N": 1517.9,
+     "peak_member": "tube 18-19",
+     "failed_before": true,
+     "springs": []
+    },
+    "dir": [
+     -0.577,
+     -0.577,
+     -0.577
+    ]
+   }
+  ],
+  "v_survive_min_mps": {
+   "value": 0.799,
+   "dir": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "case": "impact dir (+0.00 +0.00 +1.00) on N7-N9-N10",
+   "failure": {
+    "lam": 18.375,
+    "check": "buckled rod stress",
+    "where": "core tie front.1",
+    "util": 1.0
+   }
+  },
+  "v_survive_mean_mps": 1.448,
+  "at_v_ref_worst": {
+   "failed_dirs": 14,
+   "note": "past a failure the checks are off (the structure as modelled, elastic and plateaus)",
+   "decel_g_max": 112.0,
+   "peak_node_force_N_max": 1652.8,
+   "peak_member_force_N_max": 1545.7
+  },
+  "corners": {
+   "v_survive_min_mps": 0.786,
+   "case": "corner hit 35 g on N7 alone, dir (+0.77 -0.01 +0.64)",
+   "failure": {
+    "lam": 13.088,
+    "check": "buckled rod stress",
+    "where": "core tie front.1",
+    "util": 1.0
+   },
+   "v_survive_mean_mps": 1.403,
+   "cases": [
+    {
+     "name": "corner hit 35 g on N0 alone, dir (-0.71 -0.56 -0.43)",
+     "v": 0.973,
+     "failure": {
+      "lam": 22.342,
+      "check": "buckled rod stress",
+      "where": "bay tie +1-1.2",
+      "util": 1.0
+     }
+    },
+    {
+     "name": "corner hit 35 g on N1 alone, dir (+0.01 -0.78 -0.62)",
+     "v": 1.234,
+     "failure": {
+      "lam": 21.832,
+      "check": "moment_i",
+      "where": "tube 1-2",
+      "util": 1.0
+     }
+    },
+    {
+     "name": "corner hit 35 g on N2 alone, dir (+0.75 -0.01 -0.66)",
+     "v": 1.438,
+     "failure": {
+      "lam": 28.067,
+      "check": "pullout_i",
+      "where": "core tie left.1",
+      "util": 1.0
+     }
+    },
+    {
+     "name": "corner hit 35 g on N3 alone, dir (+0.01 +0.78 -0.63)",
+     "v": 1.25,
+     "failure": {
+      "lam": 21.771,
+      "check": "moment_j",
+      "where": "tube 2-3",
+      "util": 1.0
+     }
+    },
+    {
+     "name": "corner hit 35 g on N4 alone, dir (-0.71 +0.55 -0.43)",
+     "v": 0.973,
+     "failure": {
+      "lam": 22.383,
+      "check": "buckled rod stress",
+      "where": "bay tie +1+1.2",
+      "util": 1.0
+     }
+    },
+    {
+     "name": "corner hit 35 g on N5 alone, dir (-0.95 -0.00 -0.30)",
+     "v": 1.757,
+     "failure": {
+      "lam": 48.289,
+      "check": "buckled rod stress",
+      "where": "spoke 1.1",
+      "util": 1.0
+     }
+    },
+    {
+     "name": "corner hit 35 g on N6 alone, dir (+0.32 +0.90 +0.29)",
+     "v": 1.162,
+     "failure": {
+      "lam": 39.024,
+      "check": "buckled rod stress",
+      "where": "tube 6-7",
+      "util": 1.0
+     }
+    },
+    {
+     "name": "corner hit 35 g on N7 alone, dir (+0.77 -0.01 +0.64)",
+     "v": 0.786,
+     "failure": {
+      "lam": 13.088,
+      "check": "buckled rod stress",
+      "where": "core tie front.1",
+      "util": 1.0
+     }
+    },
+    {
+     "name": "corner hit 35 g on N8 alone, dir (+0.32 -0.90 +0.28)",
+     "v": 1.158,
+     "failure": {
+      "lam": 38.829,
+      "check": "buckled rod stress",
+      "where": "tube 7-8",
+      "util": 1.0
+     }
+    },
+    {
+     "name": "corner hit 35 g on N9 alone, dir (-0.30 -0.90 +0.31)",
+     "v": 1.537,
+     "failure": {
+      "lam": 44.695,
+      "check": "buckled rod stress",
+      "where": "tube 9-20",
+      "util": 1.0
+     }
+    },
+    {
+     "name": "corner hit 35 g on N10 alone, dir (-0.30 +0.90 +0.31)",
+     "v": 1.535,
+     "failure": {
+      "lam": 44.761,
+      "check": "buckled rod stress",
+      "where": "tube 10-20",
+      "util": 1.0
+     }
+    },
+    {
+     "name": "corner hit 35 g on N11 alone, dir (-0.34 +0.94 -0.03)",
+     "v": 1.572,
+     "failure": {
+      "lam": 55.331,
+      "check": "buckled rod stress",
+      "where": "tube 11-18",
+      "util": 1.0
+     }
+    },
+    {
+     "name": "corner hit 35 g on N12 alone, dir (-0.34 -0.94 -0.03)",
+     "v": 1.547,
+     "failure": {
+      "lam": 54.07,
+      "check": "buckled rod stress",
+      "where": "tube 12-19",
+      "util": 1.0
+     }
+    },
+    {
+     "name": "corner hit 35 g on N13 alone, dir (-0.91 +0.37 +0.18)",
+     "v": 1.609,
+     "failure": {
+      "lam": 69.758,
+      "check": "buckled rod stress",
+      "where": "tube 10-13",
+      "util": 1.0
+     }
+    },
+    {
+     "name": "corner hit 35 g on N14 alone, dir (-0.91 -0.38 +0.18)",
+     "v": 1.601,
+     "failure": {
+      "lam": 69.686,
+      "check": "buckled rod stress",
+      "where": "tube 9-14",
+      "util": 1.0
+     }
+    },
+    {
+     "name": "corner hit 35 g on N15 alone, dir (+0.77 +0.57 +0.30)",
+     "v": 1.54,
+     "failure": {
+      "lam": 67.527,
+      "check": "buckled rod stress",
+      "where": "tube 2-18",
+      "util": 1.0
+     }
+    },
+    {
+     "name": "corner hit 35 g on N16 alone, dir (+0.76 -0.57 +0.30)",
+     "v": 1.548,
+     "failure": {
+      "lam": 67.999,
+      "check": "buckled rod stress",
+      "where": "tube 2-19",
+      "util": 1.0
+     }
+    },
+    {
+     "name": "corner hit 35 g on N17 alone, dir (+0.99 -0.00 +0.11)",
+     "v": 1.7,
+     "failure": {
+      "lam": 23.543,
+      "check": "moment_i",
+      "where": "tube 17-19",
+      "util": 1.0
+     }
+    },
+    {
+     "name": "corner hit 35 g on N18 alone, dir (+0.79 +0.61 -0.12)",
+     "v": 1.583,
+     "failure": {
+      "lam": 75.437,
+      "check": "buckled rod stress",
+      "where": "tube 11-18",
+      "util": 1.0
+     }
+    },
+    {
+     "name": "corner hit 35 g on N19 alone, dir (+0.78 -0.61 -0.12)",
+     "v": 1.567,
+     "failure": {
+      "lam": 73.966,
+      "check": "buckled rod stress",
+      "where": "tube 12-19",
+      "util": 1.0
+     }
+    }
+   ]
+  }
+ },
+ "T4_chart_info": {
+  "note": "every member's Euler load from its alignment-chart K (rigid sockets K 0.5, soft sockets from k_theta); info only, the gate is the pinned run",
+  "v_survive_min_mps": {
+   "value": 0.456,
+   "dir": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "case": "impact dir (+1.00 +0.00 +0.00) on N18-N19-N17",
+   "failure": {
+    "lam": 26.541,
+    "check": "buckled rod stress",
+    "where": "core tie front.2",
+    "util": 1.0
+   }
+  },
+  "v_survive_mean_mps": 0.861
+ },
+ "T5": {
+  "free_free_hz": [
+   77.2,
+   100.9,
+   109.7,
+   150.1,
+   155.1,
+   178.8,
+   191.0,
+   201.4,
+   218.0,
+   218.1,
+   252.9,
+   363.7
+  ],
+  "first_elastic_hz": 77.2,
+  "base_body": "core",
+  "core_mode": {
+   "hz": 1601.8,
+   "ke_fraction": 0.267,
+   "note": "first free-free elastic mode with >= 25% of its kinetic energy in body core"
+  },
+  "held_hz": [
+   39.8,
+   44.5,
+   81.8,
+   97.0,
+   126.3,
+   128.6,
+   148.7,
+   185.8,
+   207.7,
+   207.7,
+   207.7,
+   207.7
+  ],
+  "pods": [
+   {
+    "first_mode_hz": 126.3,
+    "ke_fraction": 0.432,
+    "defl_per_N_mm": {
+     "x": 0.005,
+     "y": 0.013,
+     "z": 0.012
+    },
+    "sdof_hz": 146.6,
+    "name": "motor 1",
+    "thrust_defl_mm_per_N": 0.012
+   },
+   {
+    "first_mode_hz": 207.7,
+    "ke_fraction": 0.874,
+    "defl_per_N_mm": {
+     "x": 0.005,
+     "y": 0.001,
+     "z": 0.005
+    },
+    "sdof_hz": 215.1,
+    "name": "motor 2",
+    "thrust_defl_mm_per_N": 0.005
+   },
+   {
+    "first_mode_hz": 207.7,
+    "ke_fraction": 0.934,
+    "defl_per_N_mm": {
+     "x": 0.005,
+     "y": 0.001,
+     "z": 0.005
+    },
+    "sdof_hz": 215.1,
+    "name": "motor 3",
+    "thrust_defl_mm_per_N": 0.005
+   },
+   {
+    "first_mode_hz": 126.3,
+    "ke_fraction": 0.432,
+    "defl_per_N_mm": {
+     "x": 0.005,
+     "y": 0.013,
+     "z": 0.012
+    },
+    "sdof_hz": 146.5,
+    "name": "motor 4",
+    "thrust_defl_mm_per_N": 0.012
+   }
+  ],
+  "sensors": [
+   {
+    "first_mode_hz": 44.5,
+    "ke_fraction": 0.624,
+    "defl_per_N_mm": {
+     "x": 0.001,
+     "y": 0.013,
+     "z": 0.023
+    },
+    "sdof_hz": 57.8,
+    "name": "head (L2 + 2 cameras)",
+    "min_hz": 100,
+    "pass": false
+   },
+   {
+    "name": "FC (on the core)",
+    "note": "on the base body (rigid with it): its mode is the core mode",
+    "first_mode_hz": 1601.8,
+    "min_hz": 100,
+    "pass": true
+   }
+  ],
+  "modes_in_rotor_bands": [
+   {
+    "hz": 109.7,
+    "band": "1P",
+    "band_hz": [
+     123.2,
+     168.4
+    ]
+   },
+   {
+    "hz": 150.1,
+    "band": "1P",
+    "band_hz": [
+     123.2,
+     168.4
+    ]
+   },
+   {
+    "hz": 155.1,
+    "band": "1P",
+    "band_hz": [
+     123.2,
+     168.4
+    ]
+   },
+   {
+    "hz": 178.8,
+    "band": "1P",
+    "band_hz": [
+     123.2,
+     168.4
+    ]
+   },
+   {
+    "hz": 191.0,
+    "band": "1P",
+    "band_hz": [
+     123.2,
+     168.4
+    ]
+   },
+   {
+    "hz": 218.0,
+    "band": "blade pass",
+    "band_hz": [
+     246.3,
+     336.8
+    ]
+   },
+   {
+    "hz": 218.1,
+    "band": "blade pass",
+    "band_hz": [
+     246.3,
+     336.8
+    ]
+   },
+   {
+    "hz": 252.9,
+    "band": "blade pass",
+    "band_hz": [
+     246.3,
+     336.8
+    ]
+   },
+   {
+    "hz": 363.7,
+    "band": "blade pass",
+    "band_hz": [
+     246.3,
+     336.8
+    ]
+   }
+  ],
+  "rotor_bands": {
+   "hover_1P": 123.2,
+   "hover_blade_pass": 246.3,
+   "max_1P": 168.4,
+   "max_blade_pass": 336.8,
+   "blades": 2,
+   "research_bands": {
+    "hover_1P": [
+     100,
+     125
+    ],
+    "max_1P": [
+     165,
+     175
+    ],
+    "hover_blade_pass": [
+     205,
+     250
+    ],
+    "blades": 2
+   }
+  }
+ },
+ "headline": {
+  "T1 mass_g": {
+   "value": 2907.8,
+   "tag": "E",
+   "better": "lower",
+   "unit": "g"
+  },
+  "T1 cg_offset_mm": {
+   "value": 3.31,
+   "tag": "E",
+   "better": "lower",
+   "unit": "mm",
+   "tol": 3.0
+  },
+  "T2 thrust_to_weight": {
+   "value": 1.87,
+   "tag": "E",
+   "better": "higher",
+   "unit": ""
+  },
+  "T2 hover_throttle": {
+   "value": 0.597,
+   "tag": "E",
+   "better": "lower",
+   "unit": ""
+  },
+  "T2 hover_power_W": {
+   "value": 552.8,
+   "tag": "E",
+   "better": "lower",
+   "unit": "W"
+  },
+  "T2 hover_current_A": {
+   "value": 37.35,
+   "tag": "E",
+   "better": "lower",
+   "unit": "A"
+  },
+  "T2 hover_time_min": {
+   "value": 6.68,
+   "tag": "E",
+   "better": "higher",
+   "unit": "min"
+  },
+  "T3 worst_util": {
+   "value": 14.023,
+   "tag": "E",
+   "better": "lower",
+   "unit": "",
+   "check": "euler",
+   "detail": {
+    "value": 14.023,
+    "member": "core tie front.2",
+    "case": "corner hit 35 g on N17 alone, dir (+0.99 -0.00 +0.11)"
+   }
+  },
+  "T3 worst_util_crash_and_flat": {
+   "value": 6.86,
+   "tag": "E",
+   "better": "lower",
+   "unit": "",
+   "case": "crash 35 g dir (+1.00 +0.00 +0.00) on N18-N19-N17",
+   "note": "the 14 crash directions and the flat landing only (the case set both repo models run)"
+  },
+  "T3 euler": {
+   "value": 14.023,
+   "tag": "E",
+   "better": "lower",
+   "unit": "",
+   "member": "core tie front.2",
+   "case": "corner hit 35 g on N17 alone, dir (+0.99 -0.00 +0.11)"
+  },
+  "T3 socket_pullout": {
+   "value": 0.71,
+   "tag": "E",
+   "better": "lower",
+   "unit": "",
+   "member": "core tie rear.2",
+   "case": "corner hit 35 g on N2 alone, dir (+0.75 -0.01 -0.66)"
+  },
+  "T3 socket_side": {
+   "value": 0.013,
+   "tag": "E",
+   "better": "lower",
+   "unit": "",
+   "member": "tube 2-3",
+   "case": "corner hit 35 g on N2 alone, dir (+0.75 -0.01 -0.66)"
+  },
+  "T3 socket_moment": {
+   "value": 0.421,
+   "tag": "E",
+   "better": "lower",
+   "unit": "",
+   "member": "tube 2-3",
+   "case": "corner hit 35 g on N2 alone, dir (+0.75 -0.01 -0.66)"
+  },
+  "T3 stress": {
+   "value": 0.449,
+   "tag": "E",
+   "better": "lower",
+   "unit": "",
+   "member": "tube 2-3",
+   "case": "corner hit 35 g on N2 alone, dir (+0.75 -0.01 -0.66)"
+  },
+  "T3 clearance": {
+   "value": 0.082,
+   "tag": "E",
+   "better": "lower",
+   "unit": "",
+   "approach_mm": 2.648,
+   "part": "prop 3",
+   "case": "corner hit 35 g on N0 alone, dir (-0.71 -0.56 -0.43)"
+  },
+  "T3 spring": {
+   "value": 0,
+   "tag": "E",
+   "better": "lower",
+   "unit": "",
+   "force_N": 0,
+   "spring": "",
+   "case": ""
+  },
+  "T3 deflection_max_mm": {
+   "value": 105.571,
+   "tag": "E",
+   "better": "lower",
+   "unit": "mm"
+  },
+  "T4 v_survive_min_mps": {
+   "value": 0.799,
+   "tag": "E",
+   "better": "higher",
+   "unit": "m/s",
+   "case": "impact dir (+0.00 +0.00 +1.00) on N7-N9-N10",
+   "failure": {
+    "lam": 18.375,
+    "check": "buckled rod stress",
+    "where": "core tie front.1",
+    "util": 1.0
+   }
+  },
+  "T4 v_survive_mean_mps": {
+   "value": 1.448,
+   "tag": "E",
+   "better": "higher",
+   "unit": "m/s"
+  },
+  "T4 corner_v_survive_min_mps": {
+   "value": 0.786,
+   "tag": "E",
+   "better": "higher",
+   "unit": "m/s",
+   "case": "corner hit 35 g on N7 alone, dir (+0.77 -0.01 +0.64)"
+  },
+  "T4 decel_g_max_at_3mps": {
+   "value": 112.0,
+   "tag": "E",
+   "better": "lower",
+   "unit": "g",
+   "note": "quasi-static: the frame's load factor"
+  },
+  "T4 peak_node_force_N_at_3mps": {
+   "value": 1652.8,
+   "tag": "E",
+   "better": "lower",
+   "unit": "N"
+  },
+  "T4 body_decel_g_max_at_3mps core": {
+   "value": 112.0,
+   "tag": "E",
+   "better": "lower",
+   "unit": "g"
+  },
+  "T4 body_decel_g_max_at_3mps head": {
+   "value": 112.0,
+   "tag": "E",
+   "better": "lower",
+   "unit": "g"
+  },
+  "T5 first_elastic_hz": {
+   "value": 77.2,
+   "tag": "E",
+   "better": "higher",
+   "unit": "Hz"
+  },
+  "T5 pod_first_mode_min_hz": {
+   "value": 126.3,
+   "tag": "E",
+   "better": "higher",
+   "unit": "Hz"
+  },
+  "T5 pod_thrust_defl_max_mm_per_N": {
+   "value": 0.012,
+   "tag": "E",
+   "better": "lower",
+   "unit": "mm/N"
+  },
+  "T5 sensor_first_mode_min_hz": {
+   "value": 44.5,
+   "tag": "E",
+   "better": "higher",
+   "unit": "Hz",
+   "sensor": "head (L2 + 2 cameras)",
+   "pass_": false
+  },
+  "T5 modes_in_1P_band": {
+   "value": 5,
+   "tag": "E",
+   "better": "lower",
+   "unit": "count",
+   "note": "free-free modes within 15 % of the 1P band (hover to full thrust, T2's rpm)"
+  }
+ },
+ "seconds": 8.7
+}

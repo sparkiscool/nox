@@ -1,0 +1,313 @@
+{
+ "headline": "Early version: the Duet Scout survives over three times the impact speed of Scout v5, 37 g lighter, and wins 22 of 24 tests so far.",
+ "subtitle": "Both drones redesigned with only the parts on hand, then put through the same simulated tests as the current designs. The Scout is in its fourth round; the Overseer is being designed now and lands in the next update. Two Scout metrics are still behind and are being worked on.",
+ "drones": {
+  "scout": {
+   "name": "Scout",
+   "summary": "An octagon carbon cage hugging the four props, a flat diamond roof tied down to the core, a closed floor that is also the keel round the pack, motor pods on three rods each, a floating pack, a braced camera head and a TPU crush cap on every hull node.",
+   "changes": [
+    {
+     "rank": 1,
+     "title": "A TPU crush cap on every hull node",
+     "why": "Each of the 20 outer nodes wears a printed TPU 95A cap that squashes 3.5 mm before the carbon sees the hit. The cap is sized below the rods' buckling load, so the cap gives first and the rod never does: the Euler spring idea, with the spring moved into a cheap printed part that recovers after the hit.",
+     "gain": "Survivable impact speed in the worst direction 0.70 to 2.32 m/s, mean of 14 directions 1.07 to 2.71 m/s, peak deceleration at 3 m/s 473 to 269 g (frame model, E).",
+     "sources": [
+      "euler",
+      "tpuhc",
+      "bates",
+      "tputds"
+     ]
+    },
+    {
+     "rank": 2,
+     "title": "Motor pods held by three rods, not a cantilever arm",
+     "why": "Each pod is a node of a small truss: one rod to the core's end face, one to its side and one to the keel. A motor load becomes push and pull along rods instead of bending at an arm root.",
+     "gain": "First frame mode 104 to 172 Hz, motor mount 462 Hz, rod buckling ratio 0.92 to 0.82, prop clearance used in a crash 6.5 % to 1.9 %.",
+     "sources": [
+      "tubes",
+      "vib",
+      "mintchev"
+     ]
+    },
+    {
+     "rank": 3,
+     "title": "Braced camera head with the servo behind the camera",
+     "why": "The camera and its tilt servo sit on a 6 x 4 carbon boom with two 3 mm rods triangulating it back to the keel, the same layout as v5 (servo centred, cradle tilting) but braced in three directions.",
+     "gain": "Camera mount first mode 81 to 157 Hz (rule: 100 Hz).",
+     "sources": [
+      "vib",
+      "tubes"
+     ]
+    },
+    {
+     "rank": 4,
+     "title": "Moment-free nodes, carbon only where it earns its length",
+     "why": "Every socket axis passes through its node's centre, so a rod's push or pull makes no twist on the glue line; four members the frame model flagged (the two long front floor diagonals and the two rear keel ties) are 6 x 4 tube, the rest 3 mm rod.",
+     "gain": "Socket bending ratio 0.46 to 0.12, socket pull-out 0.35 to 0.12.",
+     "sources": [
+      "bondgap",
+      "petgglue",
+      "goodwinds"
+     ]
+    },
+    {
+     "rank": 5,
+     "title": "Lighter overall, same parts",
+     "why": "The cage hugs the props as an octagon with a flat diamond roof and a closed floor that is also the keel round the pack, so no member is longer than it has to be.",
+     "gain": "All-up 832 to 795 g (same allowances for leads, strap and screws as v5), hover time 5.1 to 5.4 min, thrust to weight 4.51 to 4.72.",
+     "sources": [
+      "elios3",
+      "emax",
+      "tw"
+     ]
+    }
+   ],
+   "unverified": [
+    "Every crash and vibration number comes from a beam model of the frame with estimated masses (tag E). Nothing has been drop tested.",
+    "Motor KV is assumed 3000 for both designs; the maker's table at that KV sets the propulsion numbers.",
+    "The TPU caps' stiffness (120 N/mm over a 3.5 mm stroke) is a design target. One squash test on a printed cap before flight would confirm it.",
+    "Two metrics are still behind v5 in this round: the largest rod stress (0.214 against 0.194, both far from the 1.0 limit) and how many frame modes the 1P band sweeps through (5 against 2). Both are being worked on.",
+    "Print checks (the solid check on every printed part, overhangs, bed fit) are running this round and land with the next update."
+   ],
+   "parts_note": "Rods are 3 mm carbon except four 6 x 4 tubes; nodes print in PCTG, caps and pack bands in TPU 95A."
+  },
+  "overseer": {
+   "name": "Overseer",
+   "summary": "Being designed now. The current Overseer's tests are done and shown in the table; the Duet Overseer and its comparison land in the next update.",
+   "changes": [],
+   "unverified": [
+    "The Duet Overseer is not finished yet."
+   ],
+   "parts_note": ""
+  }
+ },
+ "innovations": [
+  {
+   "title": "Crush caps as the fuse for an Euler spring cage",
+   "status": "In the Scout, simulated",
+   "what": "Each outer node carries a printed TPU cap with a set stroke and stiffness. The carbon behind it is sized so the cap always gives first: the cap absorbs the hit, then springs back for the next one.",
+   "why_new": "Euler spring cages (EPFL) let the rods themselves buckle; GimBall and Elios use a rotating or coated cage. A replaceable printed spring on every node, matched to the rods' buckling load, was not found in the research."
+  },
+  {
+   "title": "A floating pack that brakes itself",
+   "status": "In the Scout, simulated",
+   "what": "The pack sits in a cone seat held by TPU bands with 12 g of preload and 7 mm of travel, so in a crash a quarter of the drone's mass slows down over its own stroke instead of hammering the frame.",
+   "why_new": "Packs are normally strapped rigid to the frame; here the heaviest part is its own shock absorber, and it still drops out from below for the swap."
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Flat roof kept",
+   "what": "The Scout keeps a flat diamond roof. A domed shell that rights itself would add about 50 to 100 g and roughly triple the height (research calc), and the flat roof already passes every crash case in the tests.",
+   "why": "It wins the tests at less mass; a dome stays in the upgrades as an idea."
+  },
+  {
+   "title": "TPU between cage and body: yes",
+   "what": "TPU is used where it absorbs the most per gram: crush caps on the outside of every hull node and the pack's bands. The cage itself stays glued rigid to the core so the frame stays stiff for the flight controller.",
+   "why": "Rigid core plus soft outside won both the impact and the vibration tests."
+  },
+  {
+   "title": "Kevlar line not used",
+   "what": "Thread bracing and a spoked wheel cage need Kevlar or Vectran line, which is not on hand, so they are only in the upgrades.",
+   "why": "The build uses only parts on hand."
+  }
+ ],
+ "upgrades": [
+  {
+   "part": "Raspberry Pi Camera v2 (IMX219)",
+   "replaces": "Arducam 12 MP in its metal case (45 g)",
+   "why": "Officially supported on the Radxa Zero 3 MIPI port.",
+   "gain": "About 42 g off the Scout's nose.",
+   "price_note": "about $25 to $48"
+  },
+  {
+   "part": "4S1P Molicel P50B pack (21700)",
+   "replaces": "4S 1500 LiPo on the Scout",
+   "why": "About 226 Wh/kg against about 135.",
+   "gain": "About 8 to 16 min hover (estimate), for about 135 g more.",
+   "price_note": "about $40 in cells"
+  },
+  {
+   "part": "EMAX ES9051 micro servo",
+   "replaces": "SG90 camera tilt servo",
+   "why": "Same job at under half the mass.",
+   "gain": "About 5 g.",
+   "price_note": "about $11 to $16"
+  },
+  {
+   "part": "Kevlar or Vectran line",
+   "replaces": "Some diagonal rods (thread X bracing) and the Overseer's spokes",
+   "why": "Line only carries tension, so a crossed pair braces a panel for a few grams.",
+   "gain": "About 30 g off the Scout cage (estimate); enables a spoked wheel cage on the Overseer.",
+   "price_note": "about $10"
+  },
+  {
+   "part": "EPP foam caps",
+   "replaces": "TPU crush caps on the leading nodes",
+   "why": "Absorbs about 2 to 3 times more energy per gram than printed TPU and survives many hits.",
+   "gain": "Higher survivable speed at the same mass.",
+   "price_note": "about $15"
+  },
+  {
+   "part": "Toughened epoxy (3M DP420) and glass beads",
+   "replaces": "General epoxy in the sockets",
+   "why": "Better bond to PETG-family plastics; the beads set the bond line.",
+   "gain": "Stronger sockets.",
+   "price_note": "about $30 to $60"
+  },
+  {
+   "part": "Polyolefin heat-shrink on cage rods",
+   "replaces": "Bare rods",
+   "why": "A broken rod stays in its sleeve instead of splintering into a prop; Flyability's patent reports large gains in energy to failure from a thin soft layer.",
+   "gain": "Safer failures.",
+   "price_note": "about $10"
+  },
+  {
+   "part": "Wrapped carbon tube 7.2 / 6.2",
+   "replaces": "6 x 4 pultruded tube on the Overseer's long members",
+   "why": "Same buckling load at about 28 % less mass per metre.",
+   "gain": "Lighter Overseer cage.",
+   "price_note": "about $19 per metre"
+  }
+ ],
+ "method": [
+  "The current Scout v5 and Overseer were exported read-only from your noxen repo; nothing of yours was changed.",
+  "The same test code runs on both designs: T1 mass and CG from the assembly manifest, T2 propulsion from the motor table, T3 the 14 crash directions at 35 g, flat, rough and side landings at 6 g and a single-node corner hit on every outer node, T4 impact energy (the speed at which the first rod buckles, a socket lets go or a rod breaks), T5 vibration modes against the rotor bands.",
+  "The frame model is a 3D beam model: carbon rods and tubes as beams, glued sockets with their measured bores, printed parts as rigid bodies with their own masses, TPU caps and pack bands as nonlinear springs.",
+  "Total node motion in a crash is not compared: the Duet hull is meant to move on its TPU caps. The frame's own strain (rigid motion taken out) is compared instead, on both designs.",
+  "Every printed part is built as a closed solid so the repo's solid check runs on exactly what would be sliced."
+ ],
+ "sources": [
+  {
+   "id": "euler",
+   "title": "Klaptocz et al., Euler spring collision protection for flying robots (EPFL, IROS 2013)",
+   "url": "https://infoscience.epfl.ch/record/187769/files/cage-IROS.pdf?version=1"
+  },
+  {
+   "id": "gimball",
+   "title": "Briod et al., A collision-resilient flying robot (GimBall, EPFL LIS 2014)",
+   "url": "https://infoscience.epfl.ch/record/190790/files/collision_resilient_flying_robots_LIS2014.pdf"
+  },
+  {
+   "id": "mintchev",
+   "title": "Mintchev et al., Insect-inspired mechanical resilience for multicopters (EPFL)",
+   "url": "https://infoscience.epfl.ch/record/225943/files/Insect_inspired_resilinet_multicopters.pdf?version=1"
+  },
+  {
+   "id": "elios3",
+   "title": "Flyability Elios 3 technical specifications",
+   "url": "https://mfe-is.com/wp-content/uploads/2024/12/Elios-3_tech-specs.pdf"
+  },
+  {
+   "id": "flypat",
+   "title": "Flyability patent EP4008632B1 (protective cage, coated beams)",
+   "url": "https://patents.google.com/patent/EP4008632B1/en"
+  },
+  {
+   "id": "tpuhc",
+   "title": "3D printed TPU honeycombs under impact (Polymers 2025, MDPI)",
+   "url": "https://www.mdpi.com/2073-4360/17/22/3035"
+  },
+  {
+   "id": "bates",
+   "title": "Bates et al., 3D printed polyurethane honeycombs for repeated tailored energy absorption (Bristol 2016)",
+   "url": "https://research-information.bris.ac.uk/en/publications/3d-printed-polyurethane-honeycombs-for-repeated-tailored-energy-a/"
+  },
+  {
+   "id": "tputds",
+   "title": "Bambu Lab TPU 95A technical data sheet",
+   "url": "https://cdn.shopify.com/s/files/1/0645/5876/0155/files/Bambu_TPU_95A_Technical_Data_Sheet.pdf"
+  },
+  {
+   "id": "pctgtds",
+   "title": "Push Plastic PCTG technical data sheet",
+   "url": "https://cdn.shopify.com/s/files/1/0260/7421/files/Push_Plastic_PCTG_TDS.pdf"
+  },
+  {
+   "id": "pctgck",
+   "title": "CNC Kitchen, PCTG review (strength and layer adhesion)",
+   "url": "https://www.cnckitchen.com/blog/essentium-pctg-review"
+  },
+  {
+   "id": "tubes",
+   "title": "Easy Composites, carbon fibre tubes explained (stiffness per gram of tube against rod)",
+   "url": "https://www.easycomposites.co.uk/learning/carbon-fibre-tubes-explained"
+  },
+  {
+   "id": "goodwinds",
+   "title": "Goodwinds carbon rods and tubes specifications",
+   "url": "https://www.aircraftspruce.com/catalog/pdf/Goodwinds%20RodsTubes%20Specs.pdf"
+  },
+  {
+   "id": "bondgap",
+   "title": "Bond line thickness and adhesive joint strength (Materials 2021, MDPI)",
+   "url": "https://www.mdpi.com/1996-1944/14/8/1977/htm"
+  },
+  {
+   "id": "petgglue",
+   "title": "Hackaday, comparing adhesives for gluing PETG prints (2025)",
+   "url": "https://hackaday.com/2025/01/30/comparing-adhesives-for-gluing-petg-prints"
+  },
+  {
+   "id": "vib",
+   "title": "ArduPilot, vibration damping (keep frame modes off the rotor frequencies)",
+   "url": "https://ardupilot.org/copter/docs/common-vibration-damping.html"
+  },
+  {
+   "id": "emax",
+   "title": "EMAX ECO II 2004 motor manual (thrust table)",
+   "url": "https://www.rotorama.com/assets/docs/8d174e681997ba83d9a4f01c556df0d1/46711-1/emax-eco-ii-2004-3000kv-manual-en.pdf"
+  },
+  {
+   "id": "tw",
+   "title": "ArduPilot forum, minimum thrust to weight ratio",
+   "url": "https://discuss.ardupilot.org/t/minimum-thrust-to-weight-ratio/50980"
+  },
+  {
+   "id": "radxa",
+   "title": "Radxa Zero 3 camera support",
+   "url": "https://docs.radxa.com/zero/zero3/accessories/camera"
+  },
+  {
+   "id": "weeble",
+   "title": "King and Revzen, passive self-righting shells (ICRA 2024)",
+   "url": "https://www.birds.eecs.umich.edu/assets/pdf/2024-King-Revzen-ICRA.pdf"
+  },
+  {
+   "id": "epp",
+   "title": "EPP foam energy absorption (PMC10181497)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10181497/"
+  },
+  {
+   "id": "p50b",
+   "title": "Molicel P50B 21700 cell",
+   "url": "https://www.18650batterystore.com/products/molicel-21700-p50b-5000mah-50a-battery"
+  },
+  {
+   "id": "skyshark",
+   "title": "Prism SkyShark wrapped carbon tubes",
+   "url": "https://prismkites.com/products/sky-shark-straight-tubes"
+  },
+  {
+   "id": "dp420",
+   "title": "3M DP420 toughened epoxy data sheet",
+   "url": "https://multimedia.3m.com/mws/media/1235389O/dp420-technical-data-sheet.pdf"
+  },
+  {
+   "id": "l2",
+   "title": "Unitree 4D LiDAR L2 user manual",
+   "url": "https://oss-global-cdn.unitree.com/static/Unitree%204D%20LiDAR%20L2%20User%20Manual.pdf"
+  },
+  {
+   "id": "hovermap",
+   "title": "Emesent Hovermap protective cage",
+   "url": "https://www.emesent.com/emesent-product/hovermap-protective-cage/"
+  },
+  {
+   "id": "cfrpcrush",
+   "title": "NASA, crush behaviour of carbon tubes (ASC 2020)",
+   "url": "https://ntrs.nasa.gov/api/citations/20205002854/downloads/ASC2020%2020205002854%20Paper%20Final.pdf"
+  }
+ ],
+ "updated": "2026-12-02T11:22:54Z"
+}

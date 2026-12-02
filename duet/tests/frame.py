@@ -37,6 +37,10 @@ sensor: 1 N static deflection with the base body held and the first base-held mo
 kinetic energy (else its SDOF estimate sqrt(k / m)); the core body's first free-free mode with >= 25 % of the energy.
 Units: mm, g, N, MPa, s. Masses in g with K in N/mm: omega^2 = eig * 1e3 (rad/s)^2... see modes().
 """
+import os
+for _v in ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "MKL_NUM_THREADS"):
+    os.environ.setdefault(_v, "1")          # small dense solves: threaded BLAS is ~100x slower here
+
 import json, math
 import numpy as np
 
@@ -219,9 +223,11 @@ class Law:
         self.segs = segs
 
     def seg_of(self, d):
+        """the segment of |d|; a deflection within 1e-6 (relative) below a segment start counts in it: the solve's precision
+        next to a stop (K_STOP) is ~1e-7 mm, and a state iteration must not flip on that noise"""
         a = abs(d); s = 0
         for i, (d0, f0, k) in enumerate(self.segs):
-            if a >= d0 - 1e-12:
+            if a >= d0 - 1e-6 * max(1.0, d0):
                 s = i
         return s
 
@@ -328,7 +334,7 @@ class Model:
                                      strength=float(sec.get("strength_MPa") or 1000.0),
                                      sock=[m.get("socket_i"), m.get("socket_j")], material=sec.get("material", "carbon")))
         # springs
-        self.springs = []
+        self.springs = []; self.springs_raw = list(data.get("springs") or [])
         for k, s in enumerate(data.get("springs") or []):
             i, j = int(s["i"]), int(s["j"]); xi, xj = self.X[i], self.X[j]
             iso = bool(s.get("isotropic", False))
@@ -363,6 +369,62 @@ class Model:
         self.sensors = data.get("sensors") or []
         self.pods = data.get("pods") or []
         self.cg = (self.X.T @ self.mass + sum(b["mass"] * self.X[b["master"]] for b in self.bodies)) / self.total_mass
+        self._precompute()
+
+
+    def _precompute(self):
+        """vector data for the checks: member capacities, the cage sampling map H (u -> displacement of sample points along
+        every cage member, Hermite cubics on the beam side of any end springs) and each protected part's approach map"""
+        nm = len(self.members); inf = np.inf
+        self.v_Pcr = np.array([m["Pcr"] for m in self.members]); self.v_A = np.array([m["A"] for m in self.members])
+        self.v_Z = np.array([m["I"] / m["c"] for m in self.members]); self.v_str = np.array([m["strength"] for m in self.members])
+        tau, sb = self.cap["socket_shear_MPa"], self.cap["socket_bearing_MPa"]
+        cp = np.full((nm, 2), inf); cs = np.full((nm, 2), inf); cm = np.full((nm, 2), inf)
+        for k, m in enumerate(self.members):
+            for e in range(2):
+                sk = m["sock"][e]
+                if sk:
+                    L = float(sk["depth_mm"]); d = m["dout"]
+                    cp[k, e] = math.pi * d * L * tau; cs[k, e] = sb * d * L; cm[k, e] = sb * d * L * L / 6.0
+        self.v_cap_pull, self.v_cap_side, self.v_cap_mom = cp, cs, cm
+        rows, P = [], []
+        nd = 6 * self.n
+        for m in self.members:
+            if m["role"] != "cage":
+                continue
+            xi, xj = self.X[m["i"]], self.X[m["j"]]; R = m["R"]; L = m["L"]
+            Bm = np.eye(12)
+            for d, r in m["rcov"]:
+                Bm[d] = r
+            G = np.zeros((12, nd)); G[:6, 6 * m["i"]:6 * m["i"] + 6] = np.eye(6); G[6:, 6 * m["j"]:6 * m["j"] + 6] = np.eye(6)
+            G = Bm @ m["T"] @ G
+            for s in np.linspace(0, 1, 5):
+                h1, h2, h3, h4 = 1 - 3 * s * s + 2 * s ** 3, L * (s - 2 * s * s + s ** 3), 3 * s * s - 2 * s ** 3, L * (-s * s + s ** 3)
+                Ns = np.zeros((3, 12))
+                Ns[0, 0], Ns[0, 6] = 1 - s, s
+                if m["rel"]:
+                    Ns[1, 1], Ns[1, 7], Ns[2, 2], Ns[2, 8] = 1 - s, s, 1 - s, s
+                else:
+                    Ns[1, 1], Ns[1, 5], Ns[1, 7], Ns[1, 11] = h1, h2, h3, h4
+                    Ns[2, 2], Ns[2, 4], Ns[2, 8], Ns[2, 10] = h1, -h2, h3, -h4
+                rows.append(R.T @ Ns @ G); P.append(xi + s * (xj - xi))
+        self.H = np.vstack(rows) if rows else np.zeros((0, nd)); self.H_pts = np.array(P) if P else np.zeros((0, 3))
+        self.prot_maps = []
+        for p in self.protected:
+            if len(self.H_pts) == 0:
+                self.prot_maps.append(None); continue
+            ref, closest = protected_geom(self, p)
+            Q = np.array([closest(x) for x in self.H_pts]); vec = Q - self.H_pts; dist = np.linalg.norm(vec, axis=1)
+            nrm = vec / np.maximum(dist, 1e-9)[:, None]
+            cl = float(p.get("clearance_mm", 10.0))
+            gap = dist if p.get("disc") else dist - (dist.min() - cl)
+            band = np.where(gap <= max(3.0 * cl, gap.min() + 1e-6))[0]
+            A = np.zeros((len(band), nd))
+            for r_, b in enumerate(band):
+                Hb = self.H[3 * b:3 * b + 3]
+                Up = np.zeros((3, nd)); Up[:, 6 * ref:6 * ref + 3] = np.eye(3); Up[:, 6 * ref + 3:6 * ref + 6] = -skew(Q[b] - self.X[ref])
+                A[r_] = nrm[b] @ (Hb - Up)
+            self.prot_maps.append(dict(A=A, gap=np.maximum(gap[band], 1e-3)))
 
     # ---- dof bookkeeping
     def _build_T(self):
@@ -492,21 +554,15 @@ def end_checks(model, f):
 
 
 def member_utils(model, f):
-    """utilisation arrays (n_members, k): euler, pull_i, pull_j, side_i, side_j, mom_i, mom_j, stress"""
+    """utilisation arrays (n_members, 8): euler, pull_i, pull_j, side_i, side_j, mom_i, mom_j, stress"""
     N, Vi, Vj, Mi, Mj = end_checks(model, f)
-    nm = len(model.members); U = np.zeros((nm, 8))
-    tau, sb = model.cap["socket_shear_MPa"], model.cap["socket_bearing_MPa"]
-    for k, m in enumerate(model.members):
-        U[k, 0] = max(0.0, -N[k]) / m["Pcr"]
-        for e, (V, M) in enumerate(((Vi[k], Mi[k]), (Vj[k], Mj[k]))):
-            s = m["sock"][e]
-            if s:
-                L = float(s["depth_mm"]); d = m["dout"]
-                U[k, 1 + e] = max(0.0, N[k]) / (math.pi * d * L * tau)
-                U[k, 3 + e] = V / (sb * d * L)
-                U[k, 5 + e] = M / (sb * d * L * L / 6.0)
-        Z = m["I"] / m["c"]
-        U[k, 7] = (abs(N[k]) / m["A"] + max(Mi[k], Mj[k]) / Z) / m["strength"]
+    U = np.zeros((len(model.members), 8))
+    U[:, 0] = np.maximum(0.0, -N) / model.v_Pcr
+    pull = np.maximum(0.0, N)
+    U[:, 1] = pull / model.v_cap_pull[:, 0]; U[:, 2] = pull / model.v_cap_pull[:, 1]
+    U[:, 3] = Vi / model.v_cap_side[:, 0]; U[:, 4] = Vj / model.v_cap_side[:, 1]
+    U[:, 5] = Mi / model.v_cap_mom[:, 0]; U[:, 6] = Mj / model.v_cap_mom[:, 1]
+    U[:, 7] = (np.abs(N) / model.v_A + np.maximum(Mi, Mj) / model.v_Z) / model.v_str
     return U
 
 
@@ -577,24 +633,14 @@ def protected_geom(model, p):
 
 
 def clearance_check(model, u, Ppts=None, Dpts=None):
-    """per protected part: (approach mm of the worst cage point, utilisation = approach / initial gap); the gap of a point
-    part is measured so the nearest cage point sits at clearance_mm"""
-    if Ppts is None:
-        Ppts, Dpts = hermite_points(model, u)
-    out = []
-    for p in model.protected:
-        if len(Ppts) == 0:
+    """per protected part: (approach mm of the cage toward it, utilisation = the largest approach / initial gap over the cage
+    points within 3 clearances of it); the gap of a point part is measured so the nearest cage point sits at clearance_mm"""
+    uf = np.asarray(u).reshape(-1); out = []
+    for pm in model.prot_maps:
+        if pm is None:
             out.append((0.0, 0.0)); continue
-        ref, closest = protected_geom(model, p)
-        Q = np.array([closest(x) for x in Ppts]); vec = Q - Ppts; dist = np.linalg.norm(vec, axis=1)
-        nrm = vec / np.maximum(dist, 1e-9)[:, None]
-        cl = float(p.get("clearance_mm", 10.0))
-        gap = dist if p.get("disc") else dist - (dist.min() - cl)
-        band = gap <= max(3.0 * cl, gap.min() + 1e-6)
-        up = u[ref, :3][None, :] + np.cross(u[ref, 3:][None, :], Q - model.X[ref][None, :])
-        appr = np.einsum("ij,ij->i", Dpts - up, nrm)
-        a = np.where(band, appr, -np.inf); k = int(np.argmax(a / np.maximum(gap, 1e-3)))
-        out.append((float(max(appr[band].max(), 0.0)), float(max(a[k] / max(gap[k], 1e-3), 0.0))))
+        appr = pm["A"] @ uf
+        out.append((float(max(appr.max(), 0.0)), float(max((appr / pm["gap"]).max(), 0.0))))
     return out
 
 
@@ -697,31 +743,65 @@ def _same_state(a, b):
     return True
 
 
+def _stiffer(a, b):
+    """per spring the higher segment of two states (a 2-cycle across a segment boundary: the answer lies on the stiffer side)"""
+    out = {}
+    for k in a:
+        x, y = a[k], b.get(k) if b else None
+        if y is None:
+            out[k] = x
+        elif isinstance(x, tuple):
+            out[k] = x if x[0] >= y[0] else (y[0], x[1], y[2])
+        else:
+            out[k] = [xa if xa[0] >= ya[0] else ya for xa, ya in zip(x, y)]
+    return out
+
+
 def solve_nonlinear(model, c, max_it=40):
-    """the case with the springs' piecewise laws: iterate the segment states to a consistent set (secant on the laws)"""
+    """the case with the springs' piecewise laws: iterate the segment states to a consistent set (Newton on the laws: the iso
+    tangent k n n' + F(r)/r (I - n n')); a 2-cycle across a boundary takes the stiffer segment. r["spring_converged"]"""
     if not any(len(l.segs) > 1 for s in model.springs for l in s["laws"]):
-        return solve_case(model, c)
-    st = None
-    for _ in range(max_it):
-        K, F0 = model.assemble(spring_state=st)
-        r = solve_case(model, c, K, F0)
-        new = spring_states(model, r["u"])
-        if _same_state(new, st):
-            break
-        st = new
-    r["spring_state"] = st
+        r = solve_case(model, c); r["spring_state"] = None; r["spring_converged"] = True
+        return r
+    r, st, conv = iterate_springs(model, lambda K, F0: solve_case(model, c, K, F0), max_it)
+    r["spring_state"] = st; r["spring_converged"] = conv
     return r
 
 
-def spring_results(model, u):
+def iterate_springs(model, solve, max_it=40):
+    """the spring-state iteration for any linear solve(K, F0) -> dict with "u": (result, state, converged)"""
+    st, prev, conv = None, None, False
+    for _ in range(max_it):
+        K, F0 = model.assemble(spring_state=st)
+        r = solve(K, F0)
+        new = spring_states(model, r["u"])
+        if _same_state(new, st):
+            conv = True; break
+        if prev is not None and _same_state(new, prev):              # flipping between two states
+            new = _stiffer(new, st)
+            if _same_state(new, st):
+                conv = True; break
+        prev, st = st, new
+    return r, st, conv
+
+
+def spring_results(model, u, state=None):
+    """per spring: force, travel, past its preload, on its stop and the stop's share. With the state the solve used, the force
+    is that linearisation's (the one in equilibrium); without it, the law at the deflection (the same when they agree)."""
     D = model.spring_defl(u); out = []
     for s, d in zip(model.springs, D):
         dl = spring_local(s, d)
-        f = np.array([s["laws"][a].force(dl[a]) for a in range(len(s["laws"]))]); fm = float(np.linalg.norm(f))
-        on_stop = any(l.stop_f is not None and abs(dl[a]) >= l.stop_d - 1e-9 for a, l in enumerate(s["laws"]))
+        if state is not None and state.get(s["k"]) is not None:
+            Dm, off = spring_D(s, state[s["k"]]); fg = Dm[:3, :3] @ d[:3] + off[:3]
+            f = np.array([np.linalg.norm(fg), 0.0, 0.0]) if s["iso"] else s["R"] @ fg
+        else:
+            f = np.array([s["laws"][a].force(dl[a]) for a in range(len(s["laws"]))])
+        fm = float(np.linalg.norm(f))
+        at_stop = [l.stop_f is not None and l.seg_of(dl[a]) == len(l.segs) - 1 for a, l in enumerate(s["laws"])]
+        on_stop = any(at_stop)
         stop_N = 0.0
         for a, l in enumerate(s["laws"]):
-            if l.stop_f is not None and abs(dl[a]) >= l.stop_d - 1e-9:
+            if at_stop[a]:
                 stop_N = max(stop_N, abs(f[a]) - l.stop_f)
         slid = any(len(l.segs) > 1 and l.segs[1][2] != K_STOP and abs(dl[a]) > l.segs[1][0] + 1e-9 for a, l in enumerate(s["laws"]))
         cap = s["cap"]
@@ -729,6 +809,44 @@ def spring_results(model, u):
                         axial_mm=float(dl[0]), past_preload=bool(slid), on_stop=bool(on_stop), stop_force_N=float(stop_N),
                         util=(fm / cap if cap else 0.0)))
     return out
+
+
+def _spring_summary(res):
+    """per spring over the cases: the largest travel and force, how many cases put it on its stop, the stop's largest share"""
+    out = {}
+    for r_ in res:
+        for s_ in r_["springs"]:
+            o = out.setdefault(s_["name"], dict(role=s_["role"], travel_max_mm=0.0, force_max_N=0.0, cases_on_stop=0, stop_force_max_N=0.0,
+                                                case_travel_max="", cases_past_preload=0))
+            if s_["travel_mm"] > o["travel_max_mm"]:
+                o["travel_max_mm"] = s_["travel_mm"]; o["case_travel_max"] = r_["name"]
+            o["force_max_N"] = max(o["force_max_N"], s_["force_N"]); o["stop_force_max_N"] = max(o["stop_force_max_N"], s_["stop_force_N"])
+            o["cases_on_stop"] += int(s_["on_stop"]); o["cases_past_preload"] += int(s_["past_preload"])
+    return out
+
+
+def hull_nodes(model):
+    """the frame's hull nodes: the contact nodes, a bumper node replaced by the frame node its cap spring sits on"""
+    bump = {}
+    for s in getattr(model, "springs_raw", None) or []:
+        if s.get("role") == "bumper":
+            bump[int(s["j"])] = int(s["i"])
+    return sorted({bump.get(int(i), int(i)) for i in model.contact_nodes})
+
+
+def hull_deformation(model, u):
+    """largest hull-node displacement left after the best-fit rigid-body motion (translation t, small rotation w) is removed:
+    the cage's own deformation, the same measure for any support or contact compliance (Duet 2 Dec)"""
+    ids = hull_nodes(model)
+    X = np.asarray(model.X)[ids]; U = np.asarray(u)[ids, :3]
+    c = X.mean(0); R = X - c
+    A = np.zeros((3 * len(ids), 6)); b = U.reshape(-1)
+    for k, r_ in enumerate(R):
+        A[3 * k:3 * k + 3, :3] = np.eye(3)
+        A[3 * k:3 * k + 3, 3:] = -np.array([[0, -r_[2], r_[1]], [r_[2], 0, -r_[0]], [-r_[1], r_[0], 0]])   # w x r
+    sol, *_ = np.linalg.lstsq(A, b, rcond=None)
+    res_ = (b - A @ sol).reshape(-1, 3)
+    return float(np.linalg.norm(res_, axis=1).max())
 
 
 def t3(model, case_set="full", log=None):
@@ -762,13 +880,15 @@ def t3(model, case_set="full", log=None):
             worst_case[k][q] = c["name"]
         worst = np.maximum(worst, U)
         ux = r["u"][:, :3]; disp = np.linalg.norm(ux[model.contact_nodes], axis=1)
+        deform = hull_deformation(model, r["u"])
         cl = clearance_check(model, r["u"])
-        sp = spring_results(model, r["u"])
+        sp = spring_results(model, r["u"], r.get("spring_state"))
         um = U.max(0)
         res.append(dict(name=c["name"], kind=c["kind"], g=c["g"], d=np.round(c["d"], 4).tolist(),
                         touch=[model.node_names[model.contact_nodes[i]] for i in r["touch"]],
                         reactions={model.node_names[i]: round(v, 1) for i, v in r["reac"].items()}, reactions_ok=bool(r["ok"]),
                         deflection_mm=round(float(disp.max() - disp.min()), 3),
+                        deformation_mm=round(deform, 3),
                         worst_node=model.node_names[model.contact_nodes[int(np.argmax(disp))]],
                         max_node_disp_mm=round(float(np.linalg.norm(ux[:model.n_nodes], axis=1).max()), 3),
                         member_max_abs_N=round(float(np.abs(N).max()), 1),
@@ -776,7 +896,8 @@ def t3(model, case_set="full", log=None):
                         util={UTIL_NAMES[q]: round(float(um[q]), 3) for q in range(8)},
                         util_max=round(float(um.max()), 3),
                         clearance=[dict(name=p["name"], approach_mm=round(a, 3), util=round(x, 3)) for p, (a, x) in zip(model.protected, cl)],
-                        springs=[{k: (round(v, 3) if isinstance(v, float) else v) for k, v in s.items()} for s in sp]))
+                        springs=[{k: (round(v, 3) if isinstance(v, float) else v) for k, v in s.items()} for s in sp],
+                        springs_converged=bool(r.get("spring_converged", True))))
         if log:
             log(f"  {res[-1]['util_max']:6.3f} {res[-1]['deflection_mm']:6.2f} mm  {c['name']}")
     # summary
@@ -793,10 +914,15 @@ def t3(model, case_set="full", log=None):
     allu = {k: v["value"] for k, v in head.items()}
     wk = max(allu, key=allu.get)
     defl = max(res, key=lambda r_: r_["deflection_mm"])
+    dfm = max(res, key=lambda r_: r_["deformation_mm"])
     out = dict(case_set=case_set, n_cases=len(res), mass_g=round(model.total_mass, 1), cg=np.round(model.cg, 2).tolist(),
                worst_util=dict(value=allu[wk], check=wk, detail=head[wk]), worst=head,
                deflection_max_mm=dict(value=defl["deflection_mm"], case=defl["name"], node=defl["worst_node"]),
+               deformation_max_mm=dict(value=dfm["deformation_mm"], case=dfm["name"],
+                                       note="largest hull-node motion after the best-fit rigid motion is taken out (frame strain only)"),
                bad_reactions=[r_["name"] for r_ in res if not r_["reactions_ok"]],
+               springs_not_converged=[r_["name"] for r_ in res if not r_["springs_converged"]],
+               springs=_spring_summary(res),
                cases=res, members=per_member,
                member_util={m["name"]: {UTIL_NAMES[q]: round(float(worst[k, q]), 3) for q in range(8)} for k, m in enumerate(model.members)})
     return out
@@ -872,7 +998,6 @@ def t5(model, base_body=None, frac=0.25, n_modes=12):
             # static: 1 N at the item, base held
             defl = {}
             for nmd, dvec in (("x", [1, 0, 0]), ("y", [0, 1, 0]), ("z", [0, 0, 1])):
-                Fr = np.zeros(model.nr); c0 = model.col.get(ref, model.col.get(model.slave.get(ref, -1)))
                 Ff = np.zeros(6 * model.n); Ff[6 * ref:6 * ref + 3] = dvec; Fr = model.T.T @ Ff
                 ur = np.zeros(model.nr); ur[free] = np.linalg.solve(Kf + 1e-12 * np.eye(len(free)), Fr[free])
                 uu = (model.T @ ur).reshape(model.n, 6)
@@ -893,9 +1018,15 @@ def t5(model, base_body=None, frac=0.25, n_modes=12):
         out["pods"] = pods
         sens = []
         for s in model.sensors:
+            if s.get("first_mode_hz_external") is not None:                  # a mount the frame model holds rigid, its mode from another model
+                fx = float(s["first_mode_hz_external"])
+                sens.append(dict(name=s["name"], first_mode_hz=fx, min_hz=s.get("min_hz", 100), **{"pass": bool(fx >= s.get("min_hz", 100))},
+                                 source=s.get("external_source"), note="the frame model holds this mount rigid; its first mode from the source's own model"))
+                continue
             if "body" in s and s["body"] == base_body:
+                fc = out["core_mode"]["hz"]
                 sens.append(dict(name=s["name"], note="on the base body (rigid with it): its mode is the core mode",
-                                 first_mode_hz=out["core_mode"]["hz"], min_hz=s.get("min_hz", 100))); continue
+                                 first_mode_hz=fc, min_hz=s.get("min_hz", 100), **{"pass": bool(fc is not None and fc >= s.get("min_hz", 100))})); continue
             ref = int(s["node"]) if "node" in s else model.body_by_name[s["body"]]["master"]
             mg = model.mass[ref] if "node" in s else model.body_by_name[s["body"]]["mass"]
             r = item(ref, mg); r.update(name=s["name"], min_hz=s.get("min_hz", 100))

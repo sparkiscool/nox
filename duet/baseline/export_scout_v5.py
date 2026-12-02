@@ -12,6 +12,8 @@ loads), bore 3.2. Repo assumptions kept: rigid joints, rigid core (arms and moto
 rotary inertia m r^2 with r 5 at every mass and the core (I_gmm2 null), contact on the hull of every cage node (the printed
 sockets included), the landing on the hubs K0..K3.
 Protected: the four swept prop discs on the core (r 64.7, prop plane z 26.2 +- 4, the cage rule's band), 12 mm rule.
+Sensors: the camera head's first mode is the repo's own head mount model's (tools/scout_v5_head_mount.py, 81 Hz: the boom and
+ties, core clamped), carried as first_mode_hz_external since this frame model holds the head in the rigid core.
 Run: python3 duet/baseline/export_scout_v5.py [--out path]
 """
 import json, os, sys, argparse, io, contextlib
@@ -34,6 +36,20 @@ def setup():
     core = (rec["model"]["core_g"], np.asarray(rec["model"]["core_cg"], float))
     sl.core_mass = lambda: core
     return S5, sc, sl, core, rec
+
+
+def head_mode():
+    """the camera head's first mode from the repo's own head mount model (the frame model holds the head in the rigid core);
+    that module sets cage_loads.NU = 11 at import, so it is restored afterwards"""
+    import cage_loads as cl
+    nu = cl.NU
+    try:
+        with contextlib.redirect_stdout(io.StringIO()):
+            import scout_v5_head_mount as HM
+            r = HM.analyse()
+        return round(min(m["hz"] for m in r["modes"]), 1)
+    finally:
+        cl.NU = nu
 
 
 def export():
@@ -80,7 +96,9 @@ def export():
                 masses=masses, contact_nodes=contact, landing_nodes=landing, protected=protected,
                 capacities=dict(socket_shear_MPa=10.0, socket_bearing_MPa=40.0, node_MPa=40.0, decoupler_N=None),
                 pods=[dict(name=f"motor {n + 1}", body="core", axis=[0, 0, 1]) for n in range(4)],
-                sensors=[dict(name="camera head (on the core in this model)", body="core", min_hz=100), dict(name="FC (on the core)", body="core", min_hz=100)],
+                sensors=[dict(name="camera head (on the core in this model)", body="core", min_hz=100, first_mode_hz_external=head_mode(),
+                              external_source="tools/scout_v5_head_mount.py analyse(): boom + ties, core clamped (repo, E)"),
+                         dict(name="FC (on the core)", body="core", min_hz=100)],
                 tags=dict(geometry="C", masses="E", loads="F"))
     return data
 

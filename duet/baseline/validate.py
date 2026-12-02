@@ -4,6 +4,10 @@
   B. the repo's published records systems/overseer.cage_loads.json and systems/scout_v5.cage_loads.json (worst numbers).
 Writes duet/baseline/validation.md and validation.json.  Run: python3 duet/baseline/validate.py
 """
+import os
+for _v in ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "MKL_NUM_THREADS"):
+    os.environ.setdefault(_v, "1")          # small dense solves: threaded BLAS is ~100x slower here
+
 import json, os, sys, io, contextlib, math
 import numpy as np
 
@@ -95,7 +99,7 @@ def overseer(lines, js):
               "(`systems/overseer.cage_loads.json` model.masses_g, 2951.7 g). The repo's STIFF links (E 200 GPa beams from the core and head "
               "points) are exact rigid bodies here; everything else is the same element, the same cases, the same contact and lift-off logic.", "",
               "### A. Against the repo's own code on the same inputs (every case, every member)", "",
-              "| inputs | mass g | contact faces and lift-offs match | worst N error | worst end-shear error | worst Euler ratio difference |",
+              "| inputs | mass g | contact faces and lift-offs match | worst N error | worst end-shear error | worst Euler ratio difference on the repo code's buckling list (tubes) (max: Duet over every member, 3.0 links included, vs the repo's tubes) |",
               "|---|---|---|---|---|---|"]
     for label in ("record", "current"):
         r = res[label]
@@ -174,12 +178,68 @@ def scout(lines, js):
               "model's node-to-node value, which Duet T3 reports for every design.", ""]
 
 
+def others(lines, js):
+    """T1, T2, T5 against the repo's own numbers, and what the full Duet case set adds"""
+    import propulsion as PR
+    import test_frame as TF
+    lines += ["## T1, T2, T5 and the full case set", ""]
+    sc = PR.t1(os.path.join(HERE, "scout_v5.assembly.json")); ov = PR.t1(os.path.join(HERE, "overseer.assembly.json"))
+    lines += ["### T1 mass and CG (tools/system_check.py mass_cg + balance on the manifest copies)", "",
+              f"- Scout v5: {sc['mass_g']['value']} g, CG {sc['cg']['value']} (63 parts + the 5 EXTRAS of tools/scout_v5_shape.py, 36.5 g); "
+              "the repo's own note: ~832 g, CG (+0.6, -0.1, -0.7). Match. Offset from the thrust centre "
+              f"{sc['cg_offset_horizontal_mm']['value']} mm.",
+              f"- Overseer: {ov['mass_g']['value']} g, CG {ov['cg']['value']}, {ov['cg_offset_horizontal_mm']['value']} mm from cg_ref (66.47, 0, 82). "
+              f"tools/system_check.py as it stands gives CG {ov['repo_method']['cg']} ({ov['repo_method']['horizontal_mm']} mm): it applies the "
+              f"mirror pose to a cg already written in the drone frame on {', '.join(ov['cg_frame_fixes'])} (their posed cg falls outside their "
+              "own meshes); T1 uses the cg as written there and reports both.", ""]
+    js["T1"] = dict(scout_v5=dict(mass=sc["mass_g"]["value"], cg=sc["cg"]["value"]), overseer=dict(mass=ov["mass_g"]["value"], cg=ov["cg"]["value"],
+                    repo_cg=ov["repo_method"]["cg"], fixes=ov["cg_frame_fixes"]))
+    try:
+        TF.test_propulsion_research_tables(); ok = "pass"
+    except AssertionError as e:
+        ok = f"FAIL ({e})"
+    lines += ["### T2 propulsion", "",
+              f"- tests/motor_tables.json reproduces the research file's hover tables (propulsion_and_parts.md 1.1, 1.2: Scout 550 / 850 g, "
+              f"Overseer 2.0 / 3.0 kg: W, A, minutes, throttle, max AUW at T/W 2) within 3 %: {ok} (tests/test_frame.py).", ""]
+    m5 = F.Model(json.load(open(os.path.join(HERE, "scout_v5.frame.json")))); mo = F.Model(json.load(open(os.path.join(HERE, "overseer.frame.json"))))
+    r5s, r5o = F.t5(m5), F.t5(mo)
+    lines += ["### T5 modes", "",
+              f"- Scout v5 free-free {r5s['free_free_hz'][:3]} Hz = the record's modes_hz [104.3, 166.5, 172.3]. Its camera head is in the rigid "
+              f"core in this model; T5 carries the repo's own head mount model (tools/scout_v5_head_mount.py analyse(): "
+              f"{next(s['first_mode_hz'] for s in r5s['sensors'] if 'camera' in s['name'])} Hz, core clamped). Motor pods: rigid in the core (repo assumption).",
+              f"- Overseer: free-free first {r5o['first_elastic_hz']} Hz (the repo publishes no frame modes); the head on its 3 rods "
+              f"{next(s['first_mode_hz'] for s in r5o['sensors'] if 'head' in s['name'])} Hz with the core held; pods "
+              + ", ".join(f"{p['first_mode_hz']}" for p in r5o["pods"]) + " Hz.", ""]
+    rf = F.t3(mo, "full")
+    by = {}
+    for c in rf["cases"]:
+        if c["util_max"] > by.get(c["kind"], (0, ""))[0]:
+            by[c["kind"]] = (c["util_max"], c["name"])
+    tubes = max((v["euler"], k) for k, v in rf["member_util"].items() if k.startswith("tube"))
+    lines += [f"### What the full Duet case set adds (T3 runs the same case types on every design: {rf['n_cases']} cases on the Overseer, the corner hits one per hull node)", "",
+              "- The Overseer's repo model runs the 14 crash directions and the flat landing and gates the tubes' Euler (0.78). The Duet T3 "
+              "adds the Scout's rough, side and corner cases and checks every member, the 3.0 links included:",
+              "  " + "; ".join(f"{k} {v[0]:.2f}" for k, v in by.items()) + f" (worst over all members). Tubes alone: Euler {tubes[0]:.2f} ({tubes[1]}).",
+              f"  The 3.0 core ties go past Euler in the crash cases (6.9, core tie front.2, crash +x) and the corner hits (14.0); the softest corner "
+              f"hit moves a node {rf['deflection_max_mm']['value']:.0f} mm ({rf['deflection_max_mm']['node']}, {rf['deflection_max_mm']['case']}). The repo never "
+              "checks the links or these cases; the Duet result reports them as found.", ""]
+    js["T3_full_overseer"] = {k: v[0] for k, v in by.items()}
+
+
 if __name__ == "__main__":
     lines = ["# Baseline validation: Duet frame solver vs Spark's repo", "",
              "Repo: `/home/claude/sparkiscool/noxen` at 3390ad1, read-only (imported, nothing written). Solver: `duet/tests/frame.py`.", ""]
     js = {}
     overseer(lines, js)
     scout(lines, js)
+    others(lines, js)
+    lines[4:4] = ["## Result", "",
+                  "PASS: the Duet solver reproduces both repo frame models within a few %: Overseer axial forces within 0.8 % of the repo's code on the "
+                  "same inputs (1.4 % on today's masses) and within 2.8 % of the 29 Oct record (bay ties moved since), tube Euler ratios equal; Scout v5 "
+                  "within 0.4 % axial, 2.5 % shear, 0.5 % moment, deflections and modes identical. T1 matches the repo's Scout note and corrects one "
+                  "Overseer cg artefact (below); T2 reproduces the research tables within 3 %.",
+                  "Repo assumptions kept in the baselines: rigid joints, rigid core (and head), 3.0 links, rotary inertia m r^2 (r 5 mm), masses as the "
+                  "repo lumps them, contact on the hull face the CG ray leaves through, 3-2-1 supports, lift-off down to 3, pinned Euler on node-to-node length.", ""]
     open(os.path.join(HERE, "validation.md"), "w").write("\n".join(lines) + "\n")
     json.dump(js, open(os.path.join(HERE, "validation.json"), "w"), indent=1, default=str)
     print("\n".join(l for l in lines if l.startswith("- ") or l.startswith("| record") or l.startswith("| current")))

@@ -1,5 +1,5 @@
 {
- "note": "Overseer baseline overlay (Duet harness): only the props list (the swept discs r 127 at z 82 over each motor, tools/props.py, overseer.cage.json motors_xy); the manifest's protect flags, openings, cg_ref and cage_shell are Spark's own. T6 adds the swept discs as protected parts (the blade meshes are the look, not the keep-out: tools/props.py).",
+ "note": "Overseer baseline overlay (Duet harness): only the props list (the swept discs r 127 at z 82 over each motor, tools/props.py, overseer.cage.json motors_xy); the manifest's protect flags, openings, cg_ref and cage_shell are Spark's own. T6 adds the swept discs as protected parts (the blade meshes are the look, not the keep-out: tools/props.py). CG fix: in Spark's manifest arm_3 and arm_4_pad carry their cg already mirrored to -y AND a mirror pose, and system_check maps cg through the pose (cg is in the part frame), so both land at +y and the CG reads 14.2 mm left (declared run); here their cg is given in the part frame (+y) so the pose puts them at -y (t6 run).",
  "set": {
   "props": [
    {
@@ -75,5 +75,21 @@
     "src": "systems/overseer.cage.json motors_xy, tools/props.py R_TIP 127 / Z_PROP 82; hub r = motor_1 mesh radius (M)"
    }
   ]
+ },
+ "parts": {
+  "arm_3": {
+   "cg": [
+    -60.0,
+    95.0,
+    22.5
+   ]
+  },
+  "arm_4_pad": {
+   "cg": [
+    185.0,
+    128.0,
+    28.0
+   ]
+  }
  }
 }

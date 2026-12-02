@@ -1,5 +1,5 @@
 {
- "note": "Scout v5 baseline overlay (Duet harness, not Spark's): the repo's scout_v5.assembly.json declares no protected parts, openings, cg_ref or cage_shell, so T6 applies CLAUDE.md rule 3 here: protected = motors, FC, UBEC, Radxa, XR2, flow sensor, camera, pack (+ the 4 swept prop discs from props); the cage = the rods and the 26 printed cage nodes (role structure in the repo manifest, cage here); camera field cone +x 55 deg (the Overseer's camera value), flow sensor bottom 40 deg skip_probes (the Overseer's); cg_ref = the props' centre at the prop plane; cage_shell = tools/scout_v5_shape.py NODES / RODS (every rod, the chassis' and keel's printed sockets as nodes), mirror y; props from scout_v5_shape (C).",
+ "note": "Scout v5 baseline overlay (Duet harness, not Spark's): the repo's scout_v5.assembly.json declares no protected parts, openings, cg_ref or cage_shell, so T6 applies CLAUDE.md rule 3 here: protected = motors, FC, UBEC, Radxa, XR2, flow sensor, camera, pack (+ the 4 swept prop discs from props); the cage = the rods and the 26 printed cage nodes (role structure in the repo manifest, cage here); camera field cone +x 55 deg (the Overseer's camera value), flow sensor bottom 40 deg skip_probes (the Overseer's); cg_ref = the props' centre at the prop plane; cage_shell = tools/scout_v5_shape.py NODES / RODS (every rod, the chassis' and keel's printed sockets as nodes), mirror y; props from scout_v5_shape (C). Downwash: the chassis' pad / arm / tub Cd regions are tools/scout_v5_downwash.py arm_masks (pads r 15 at the motors, Cd 1.3; arms Cd 0.8, rounded nose rt 7; the rest tub 1.3).",
  "set": {
   "cg_ref": [
    0.0,
@@ -738,6 +738,147 @@
   },
   "scout_v5_pack": {
    "protect": true
+  },
+  "scout_v5_chassis": {
+   "cd_regions": [
+    {
+     "label": "pad",
+     "kind": "pad",
+     "circles": [
+      [
+       74.3,
+       -74.3,
+       15.0
+      ],
+      [
+       -74.3,
+       74.3,
+       15.0
+      ],
+      [
+       74.3,
+       74.3,
+       15.0
+      ],
+      [
+       -74.3,
+       -74.3,
+       15.0
+      ]
+     ]
+    },
+    {
+     "label": "arm",
+     "cd": 0.8,
+     "polygons": [
+      [
+       [
+        30.85143380812331,
+        -9.722761353749577
+       ],
+       [
+        44.89962493624173,
+        -32.365263551988484
+       ],
+       [
+        69.84634942193715,
+        -59.054836946476414
+       ],
+       [
+        59.14090422388806,
+        -69.56166535049861
+       ],
+       [
+        32.923136410498934,
+        -44.1195537748418
+       ],
+       [
+        10.54765573800706,
+        -29.649845953177213
+       ]
+      ],
+      [
+       [
+        -78.66916177453771,
+        28.80976229483169
+       ],
+       [
+        -75.35443739663467,
+        47.2928359925006
+       ],
+       [
+        -77.68843982887773,
+        58.90256594344125
+       ],
+       [
+        -63.68033784047563,
+        62.64730607895469
+       ],
+       [
+        -59.9098166955329,
+        51.421595981904034
+       ],
+       [
+        -47.81432234470181,
+        37.05808570676802
+       ]
+      ],
+      [
+       [
+        10.54765573800706,
+        29.649845953177213
+       ],
+       [
+        32.923136410498934,
+        44.1195537748418
+       ],
+       [
+        59.14090422388806,
+        69.56166535049861
+       ],
+       [
+        69.84634942193715,
+        59.054836946476414
+       ],
+       [
+        44.89962493624173,
+        32.365263551988484
+       ],
+       [
+        30.85143380812331,
+        9.722761353749577
+       ]
+      ],
+      [
+       [
+        -47.81432234470181,
+        -37.05808570676802
+       ],
+       [
+        -59.9098166955329,
+        -51.421595981904034
+       ],
+       [
+        -63.68033784047563,
+        -62.64730607895469
+       ],
+       [
+        -77.68843982887773,
+        -58.90256594344125
+       ],
+       [
+        -75.35443739663467,
+        -47.2928359925006
+       ],
+       [
+        -78.66916177453771,
+        -28.80976229483169
+       ]
+      ]
+     ]
+    }
+   ],
+   "cd_rest_label": "tub"
   }
  },
  "parts_match": {

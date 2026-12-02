@@ -1,0 +1,81 @@
+{
+ "note": "Validation of the Duet mesh tests (T6 protection, T7 downwash, T8 printability) against Spark's repo tools and stored results, 2026-12-02. Tags: M mesh, C CAD/manifest, E estimate.",
+ "t7_downwash": {
+  "method": "tools/scout_v5_downwash.py (repo, unmodified, run from the scratch copy) vs duet/tests/downwash.py fed the repo tool's own inputs (S.rod_ends rods, arm/pad regions, 837 g, z 45..-54), then the generic manifest path",
+  "repo_tool_pct": 7.57,
+  "repo_tool_line": "total 622 mN of 4 x 2053: 7.57 % of hover (below the disc 6.74, above 0.83); hover power +11.4 %, ~0.95 min of 8.4",
+  "this_tool_repo_inputs_pct": 7.574,
+  "rows_identical": true,
+  "generic_manifest_path_pct": 7.584,
+  "verdict": "exact match (every item row identical); generic path 7.584 % vs 7.574 % (+0.01 pt, mesh rods vs the repo's analytic rod ends)"
+ },
+ "t6_system_check": {
+  "method": "the repo's tools/system_check.py CLI, unmodified (fit and access included), on the Scout v5 T6 manifest (overlay + analytic prop discs) vs this wrapper (fit/access stubbed)",
+  "identical": true,
+  "cli": {
+   "cage_first_mm": 4.47,
+   "cage_first_part": "battery: 4S 1500 LiPo (70 x 33 x 32, 165 g) and its lead (10 g E)",
+   "cage_first_pass": true,
+   "probe_mm": -32.0,
+   "probe_part": "battery: 4S 1500 LiPo (70 x 33 x 32, 165 g) and its lead (10 g E)",
+   "probes_pass": false,
+   "shell_closed": false,
+   "shell_gap": 0.381,
+   "largest_cell_mm": 73.5,
+   "shell_pass": false,
+   "cg_off_mm": 0.91,
+   "balance_pass": true,
+   "mass_g": 795.9
+  },
+  "wrapper": {
+   "cage_first_mm": 4.47,
+   "cage_first_part": "battery: 4S 1500 LiPo (70 x 33 x 32, 165 g) and its lead (10 g E)",
+   "cage_first_pass": true,
+   "probe_mm": -32.0,
+   "probe_part": "battery: 4S 1500 LiPo (70 x 33 x 32, 165 g) and its lead (10 g E)",
+   "probes_pass": false,
+   "shell_closed": false,
+   "shell_gap": 0.381,
+   "largest_cell_mm": 73.5,
+   "shell_pass": false,
+   "cg_off_mm": 0.91,
+   "balance_pass": true,
+   "mass_g": 795.9
+  },
+  "cli_summary": "System: Scout v5, cage first 4.5 mm (E) at (-0.32, +0.01, -0.95) (battery: 4S 1500 LiPo (70 x 33 x 32, 165 g) and its lead (10 g E)) (field cones open: camera: Arducam 12MP autofocus USB in its metal case 55 deg, out 0 mm), shell 78 rods OPEN 38.1 %, h/w 0.28 FAIL, fit 10503.3 mm\u00b3 (E) (prop 1 disc (Gemfan 5125, O129.4, swept)/prop 1 swept disc) FAIL, bbox 10.9 L (E), extents 326 x 326 x 102 mm (E), mass 796 g (E), CG 0.9 mm off thrust axis (E) [+0.9, +0.1, -27.1], probes -32.0 mm (E) edge at (-0.36, -0.93, -0.00) (battery: 4S 1500 LiPo (70 x 33 x 32, 165 g) and its lead (10 g E)) FAIL",
+  "cli_fit_pass": false,
+  "cli_access_pass": true,
+  "fit_note": "CLI fit FAIL 10503 mm3 is T6's analytic 'prop k swept disc' overlapping Spark's own 'prop k disc' mesh (same disc, declared twice); not a design clash. T6 stubs fit; run_mesh --fit runs it.",
+  "stored_numbers": "no stored system_check result exists for the current scout_v5 / overseer manifests in Spark's repo (only older Overseer core v4 System lines), so the check is CLI vs wrapper on the same manifest"
+ },
+ "assembly_check": {
+  "scout_v5": {
+   "stored_ok": true,
+   "rerun": "PASS (63 parts, 23.1 s), exit 0",
+   "match": true
+  },
+  "overseer": {
+   "stored_ok": true,
+   "rerun": "PASS (56 parts, 5.2 s), exit 0; props skipped as non-manifold, pack has no mesh",
+   "match": true
+  }
+ },
+ "t8_printability": {
+  "printed_set": {
+   "scout_v5": "32 printed = the repo assembly_check printed list (32); the manifest has no printed flag: printed = material PETG/PCTG/TPU and role != bought",
+   "overseer": "34 printed = the repo's 13 printed parts + 21 cage nodes (role cage, material PETG) the repo list leaves out"
+  },
+  "carbon": {
+   "overseer": "77 pieces / 16.018 m = systems/overseer.rod_cuts.json exactly",
+   "scout_v5": "78 rods / 7.095 m = the manifest note (7.10 m) + the 66 mm boom = 79 / 7.161 m"
+  },
+  "solid_check": {
+   "scout_v5": "32 / 32 PASS at pitch 0.25 on the manifest meshes",
+   "overseer": "32 / 34 PASS; overseer_cage_node_21 and overseer_head_mount FAIL (thin walls 1.5 mm, head mount not watertight) on the 60k-face DECIMATED viewing meshes the manifest points at; the stored verdict on their print meshes (result.json solid_ok) is PASS for both. The print meshes live in a GitHub release that was not fetched (links read from files are not opened)."
+  },
+  "print_mass": {
+   "scout_v5": "354.5 g mesh (M) vs 354.3 g manifest (C): match",
+   "overseer": "1492.8 g mesh (M) vs 1026.4 g manifest (C): the manifest's cage-node and head-mount masses are stale; Spark's own parts/<part>/result.json agrees with the mesh (cage node 4: 57.67 g there and here, 9.0 g in the manifest). system_check mass and CG use the manifest masses, so the Overseer's 2908 g undercounts by about 466 g."
+  }
+ }
+}

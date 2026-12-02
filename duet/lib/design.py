@@ -172,6 +172,8 @@ class Design:
                 fn = "meshes/" + "".join(c if c.isalnum() else "_" for c in r["name"].lower()).strip("_")[:60] + ".stl"
                 self.solids[r["name"]].export(os.path.join(self.outdir, fn))
                 r["mesh"] = os.path.abspath(os.path.join(self.outdir, fn))
+            elif not any(k in r for k in ("mesh", "box", "cylinder", "sphere")):   # mass-only rows (epoxy): a 1 mm ball at the cg
+                r["sphere"] = dict(center=list(map(float, r.get("cg", [0, 0, 0]))), r=1.0)
             rows.append(r)
         cage_names = [n for n, v in self.nodes.items() if v["kind"] == "cage"]
         idx = {n: i for i, n in enumerate(cage_names)}
@@ -223,9 +225,9 @@ class Design:
                    contact_nodes=[idx[n] for n, v in self.nodes.items() if v["kind"] == "cage"],
                    capacities=dict(socket_shear_MPa=10.0, socket_bearing_MPa=40.0, node_MPa=40.0))
         out.update({k: v for k, v in extra.items()})
-        for key in ("landing_nodes",):
+        for key in ("landing_nodes", "contact_nodes"):
             if key in out:
-                out[key] = [idx[n] for n in out[key]]
+                out[key] = [idx[n] if isinstance(n, str) else n for n in out[key]]
         if "protected" in out:
             for p in out["protected"]:
                 if "node" in p:

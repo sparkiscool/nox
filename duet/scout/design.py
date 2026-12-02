@@ -43,6 +43,10 @@ P = dict(
     CAM=dict(x1=147.5, L=19.5, W=36.0, H=36.0, zc=-8.0),   # Arducam case (v5's numbers): its nose 3 mm behind the cage's front face
     HEAD=dict(xr=98.0, zb=-16.0, zl=-28.0, yl=12.0, tilt_x=120.0),  # head frame rear face, boom and truss-rod sockets, tilt axis
     BOOM_Z0=-12.0,                                # the boom's core end (inside the core, under the deck)
+    CAP=dict(k=120.0, stroke=3.5, k_lat=60.0, stroke_lat=2.5, out=11.0, mass=0.7),   # TPU 95A crush caps on every hull node (E):
+                                                  # 5 mm crown of 30 % gyroid TPU over a node boss, ~120 N/mm, 3.5 mm stroke
+    FLOOR_TUBES=(("B0", "K0"), ("B6", "K3"), ("K1", "CB1"), ("K2", "CB2")),   # 6 x 4 tube where the frame model needs it: the two long
+                                                  # front floor diagonals (nose-down corner crash), the two rear keel ties (rear-foot hit)
 )
 QUADS = ((1, 1), (-1, 1), (-1, -1), (1, -1))     # pod k sits at (sx A, sy A): 0 front left, 1 rear left, 2 rear right, 3 front right
 
@@ -51,6 +55,22 @@ def octagon(flat, diag):
     a = diag * np.sqrt(2) - flat
     v = [(flat, a), (a, flat), (-a, flat), (-flat, a), (-flat, -a), (-a, -flat), (a, -flat), (flat, -a)]
     return np.array(v)
+
+
+def cap_dir(n, q):
+    """outward axis of a hull node's crush cap: the top ring up and out, the bottom ring down and out, the keel straight down"""
+    r = np.hypot(q[0], q[1])
+    if n[0] == "T":
+        u = np.array([q[0] / r, q[1] / r, 0.7])
+    elif n[0] == "B":
+        u = np.array([q[0] / r, q[1] / r, -0.5])
+    else:
+        u = np.array([0.0, 0.0, -1.0])
+    return u / np.linalg.norm(u)
+
+
+def capped(n):
+    return n[0] in "TBK" and n[1:].isdigit()
 
 
 def core_x0(p):
@@ -156,6 +176,13 @@ def build(p=P, outdir=HERE):
     D.member("CB3", "HR", "rod3", "head")
     for n in ("HB", "HL", "HR"):
         D.set_stop(n, 0.0)
+    for m in D.members:                         # capacity where the nose-down corner crash puts it
+        if tuple(sorted((m["a"], m["b"]))) in {tuple(sorted(t)) for t in p["FLOOR_TUBES"]}:
+            m["section"] = "tube64"
+    # crush caps: a bumper node outside each hull node, joined to it by the cap's spring (contact happens on the caps)
+    for n in [n for n, v in D.nodes.items() if v["kind"] == "cage" and capped(n)]:
+        q = D.nodes[n]["p"]
+        D.node(f"U{n}", q + cap_dir(n, q) * p["CAP"]["out"], "bumper")
     # truss arms: each pod on three rods
     for k in range(4):
         D.member(f"P{k}", f"CA{k}", "rod3", "arm")
@@ -185,19 +212,21 @@ def make_parts(D, props, p):
     C, K, PK = p["CORE"], p["KEEL"], p["PACK"]
     A = p["A"]
     x0, x1 = core_x0(p), C["x1"]
-    # ---- printed cage nodes (keel nodes carry a boss for the TPU foot cap)
-    caps = []
+    # ---- printed cage nodes; every hull node carries a boss for its TPU crush cap
+    caps, CP = [], p["CAP"]
     for n, v in D.nodes.items():
         if v["kind"] == "cage":
             extra = []
-            if n.startswith("K"):
-                c = v["p"]
-                extra.append(G.cyl(c + [0, 0, -9.0], c + [0, 0, -2.0], 5.0))
-                caps.append(G.diff(G.cyl(c + [0, 0, -13.0], c + [0, 0, -5.0], 7.5), [G.cyl(c + [0, 0, -9.0], c + [0, 0, -4.0], 5.2)]))
+            if capped(n):
+                c = v["p"]; u = cap_dir(n, c)
+                extra.append(G.cyl(c + u * 2.0, c + u * 7.0, 5.0))
+                caps.append(G.diff(G.cyl(c + u * 3.0, c + u * CP["out"], 7.0), [G.cyl(c + u * 2.5, c + u * 7.2, 5.2)]))
             s = D.build_node(n, extra=extra, neck_r=3.0, gap=2.5)
             D.part(f"node {n}", s, role="cage", material="pctg", printed=True, group="cage nodes", color="#e8e4da")
-    D.part("TPU foot caps (4)", G.union(caps), role="cage", material="tpu", printed=True, group="cage nodes", color="#3a7bd5",
-           note="TPU 95A cups on the four keel nodes: the first thing to touch the floor, printed so landing compresses layers")
+    D.part(f"TPU crush caps ({len(caps)})", G.union(caps), role="cage", material="tpu", printed=True, group="cage nodes",
+           color="#3a7bd5", mass_g=len(caps) * CP["mass"],
+           note="TPU 95A cups on every hull node, crown printed as 30 % gyroid: the first thing to touch a wall or the floor, "
+                "they crush ~3.5 mm and spring back (reusable energy absorber, E: drop-test a coupon)")
     # ---- pods: solid motor pad + three sockets under it
     for k in range(4):
         n = f"P{k}"; c = D.nodes[n]["p"]
@@ -272,14 +301,20 @@ def make_parts(D, props, p):
     D.bought_box("battery 4S 1500", [xs - L / 2, -W / 2, zb], [xs + L / 2, W / 2, zt], PK["m"], color="#2d6a4f", group="pack",
                  note="70 x 33 x 32, 165 g + lead 10 (dimensions.md A)")
     D.parts[-1]["swap"] = True
+    D.bought_box("hook-and-loop strap (E)", [xs - 4, -W / 2 - 2.5, zb - 2.5], [xs + 4, W / 2 + 2.5, zt + 2.5], 5.0, color="#555555",
+                 group="pack", protect=False, note="one strap round the pack and its sled (as v5: 5 g)")
     # ---- electronics: FC over the thrust centre, the rest aft (they balance the camera head)
     D.bought_box("FC MicoAir743 AIO", [-18, -18, z1 + 4], [18, 18, z1 + 9], 10.0, color="#1b4332")
     D.bought_box("Radxa Zero 3W", [-34, -13, z0 + 3], [18, 13, z0 + 8], 10.0, color="#264653")
     D.bought_box("UBEC 5 V", [x0 + 4, -13, z0 + 9], [x0 + 26, 1, z0 + 15], 15.0, color="#6c757d")
     D.bought_box("XR2 receiver", [x0 + 4, 3, z0 + 9], [x0 + 22, 13, z0 + 12], 1.0, color="#6c757d")
     D.bought_box("XT60 plug", [x0 - 10, -4, z0 + 2], [x0, 4, z0 + 10], 4.0, color="#f4a261")
-    D.bought_box("wiring and hardware (E)", [x0 + 2, -10, z0 + 2], [x1 - 2, 10, z1 - 2], 12.0, color="#6c757d", protect=False,
-                 note="motor leads, USB, servo lead, M2 / M3 screws (E)")
+    # the same allowances v5's manifest carries (its mass_extras), so the two masses compare like for like
+    D.bought_box("screws, inserts, tape (E)", [x0 + 2, -10, z0 + 2], [x1 - 2, 10, z1 - 2], 9.0, color="#6c757d", protect=False,
+                 note="M2 / M3 screws and inserts, tape (as v5: 9 g)")
+    D.bought_box("camera USB lead and plug (E)", [-8, -3, z0 - 0.5], [p["CAM"]["x1"] - 19.5, 3, z0 + 1.5], 8.5, color="#6c757d",
+                 protect=False, note="along the boom to the Radxa (as v5: 8.5 g)")
+    D.bought_box("SG90 lead (E)", [x1, 4, z0 - 1], [p["HEAD"]["xr"], 6, z0 + 1], 1.5, color="#6c757d", protect=False)
     # ---- head (v5's layout: the servo behind the camera, the camera in a cradle that tilts on the servo's shaft): the head
     # frame carries the boom's and the two truss rods' sockets, the servo's saddle and the cradle's right-hand pivot
     H, CAM = p["HEAD"], p["CAM"]
@@ -374,12 +409,20 @@ def bodies(D, p):
         for e in ("a", "b"):
             if D.nodes[m[e]]["body"] is None:
                 D.nodes[m[e]]["mass_g"] += rods[k]["mass_g"] / 2
+    for n, v in D.nodes.items():
+        if v["kind"] == "bumper":
+            v["mass_g"] = p["CAP"]["mass"]
+            CP = p["CAP"]
+            D.springs.append(dict(i=n[1:], j=n, role="bumper", k_axial=CP["k"], k_lateral=CP["k_lat"], k_rot=1.0e8, preload_N=0.0,
+                                  stroke_mm=CP["stroke"], stroke_lateral_mm=CP["stroke_lat"],
+                                  note="TPU 95A crush cap (E): linear to its stroke, then the node's boss bottoms on it"))
     head_parts = lambda r: r["group"] == "head" and not r["name"].startswith(("head boom", "head truss"))
     head_m, head_cg = mass_of(head_parts)
     head_m += sum(rods[k]["mass_g"] / 2 for k, m in enumerate(D.members) for e in ("a", "b") if D.nodes[m[e]]["body"] == "head")
     D.bodies["head"] = dict(mass_g=head_m, cg=head_cg.tolist(), nodes=["HB", "HL", "HR"])
     core_parts = lambda r: (r["group"] in ("core", "lights") or r["name"] in (
-        "FC MicoAir743 AIO", "Radxa Zero 3W", "UBEC 5 V", "XR2 receiver", "XT60 plug", "light switch", "wiring and hardware (E)")
+        "FC MicoAir743 AIO", "Radxa Zero 3W", "UBEC 5 V", "XR2 receiver", "XT60 plug", "light switch", "screws, inserts, tape (E)",
+        "camera USB lead and plug (E)", "SG90 lead (E)")
         or r["name"].startswith("epoxy"))
     core_m, core_cg = mass_of(core_parts)
     core_m += sum(rods[k]["mass_g"] / 2 for k, m in enumerate(D.members) for e in ("a", "b") if D.nodes[m[e]]["body"] == "core")
@@ -418,7 +461,9 @@ def main():
     print(f"pack x {p['PACK']['x']}  core x0 {core_x0(p)}  CG pack out {np.round(cg_out, 2)}")
     tc = [0.0, 0.0, 0.0]
     frame_extra = dict(
-        landing_nodes=[f"K{k}" for k in range(4)],
+        landing_nodes=[f"UK{k}" for k in range(4)],
+        contact_nodes=[n for n, v in D.nodes.items() if v["kind"] == "bumper"] +
+                      [n for n, v in D.nodes.items() if v["kind"] == "cage" and not capped(n)],
         protected=[dict(name=f"prop {k + 1}", node=f"P{k}", clearance_mm=p["CLR"]) for k in range(4)],
         sensors=[dict(name="FC", body="core", min_hz=100), dict(name="camera", body="head", min_hz=100)],
         pods=[dict(name=f"motor {k + 1}", node=f"P{k}", axis=[0, 0, 1]) for k in range(4)],
@@ -427,7 +472,7 @@ def main():
     openings = [dict(part="battery 4S 1500", axis=[0, 0, -1], half_angle_deg=35.0, skip_probes=True),
                 dict(part="flow MTF-02P", axis=[0, 0, -1], half_angle_deg=20.0, skip_probes=True),
                 dict(part="camera Arducam 12MP (metal case)", axis=[1, 0, 0], half_angle_deg=30.0, field=True)]
-    man, fr = D.write(tc, dict(motor="EMAX ECO II 2004", kv=None, prop="Gemfan Hurricane SL 5125", cells=4, pack_mAh=1500, pack_Wh=22.2),
+    man, fr = D.write(tc, dict(motor="EMAX ECO II 2004", kv=3000, prop="Gemfan Hurricane SL 5125", cells=4, pack_mAh=1500, pack_Wh=22.2),
                       [dict(name="FC", part="core", min_hz=100), dict(name="camera", part="head frame", min_hz=100)],
                       cage_open=[dict(ring=[f"K{k}" for k in range(4)])], openings=openings, frame_extra=frame_extra)
     printed = sum(r["mass_g"] for r in D.parts if r.get("printed"))

@@ -1,0 +1,516 @@
+{
+ "scout": [
+  {
+   "metric": "All-up mass",
+   "unit": "g",
+   "current": 832.4,
+   "duet": 794.9,
+   "better": "lower",
+   "tag": "E",
+   "group": "Mass and balance",
+   "note": "pack in, every part and fastener in the manifest"
+  },
+  {
+   "metric": "CG off the thrust axis, pack in",
+   "unit": "mm",
+   "current": 0.6,
+   "duet": 0.21,
+   "better": "lower",
+   "tag": "E",
+   "group": "Mass and balance",
+   "note": "rule: 3 mm"
+  },
+  {
+   "metric": "Thrust to weight",
+   "unit": "",
+   "current": 4.51,
+   "duet": 4.72,
+   "better": "higher",
+   "tag": "E",
+   "group": "Propulsion",
+   "note": "maker table, 3000 KV assumed for both (KV unconfirmed)"
+  },
+  {
+   "metric": "Hover throttle",
+   "unit": "",
+   "current": 0.314,
+   "duet": 0.307,
+   "better": "lower",
+   "tag": "E",
+   "group": "Propulsion",
+   "note": ""
+  },
+  {
+   "metric": "Hover power",
+   "unit": "W",
+   "current": 209.2,
+   "duet": 195.9,
+   "better": "lower",
+   "tag": "E",
+   "group": "Propulsion",
+   "note": ""
+  },
+  {
+   "metric": "Hover current",
+   "unit": "A",
+   "current": 14.13,
+   "duet": 13.23,
+   "better": "lower",
+   "tag": "E",
+   "group": "Propulsion",
+   "note": ""
+  },
+  {
+   "metric": "Hover time (80 % of the pack)",
+   "unit": "min",
+   "current": 5.09,
+   "duet": 5.44,
+   "better": "higher",
+   "tag": "E",
+   "group": "Propulsion",
+   "note": ""
+  },
+  {
+   "metric": "Worst load ratio, 35 g crashes and 6 g landings",
+   "unit": "",
+   "current": 0.918,
+   "duet": 0.82,
+   "better": "lower",
+   "tag": "E",
+   "group": "Crash (static)",
+   "note": "1.0 = something breaks"
+  },
+  {
+   "metric": "Worst load ratio, 14 crash directions and the flat landing",
+   "unit": "",
+   "current": 0.651,
+   "duet": 0.607,
+   "better": "lower",
+   "tag": "E",
+   "group": "Crash (static)",
+   "note": "the case set both repo models run"
+  },
+  {
+   "metric": "Rod buckling ratio",
+   "unit": "",
+   "current": 0.918,
+   "duet": 0.82,
+   "better": "lower",
+   "tag": "E",
+   "group": "Crash (static)",
+   "note": "1.0 = a rod buckles"
+  },
+  {
+   "metric": "Socket pull-out ratio",
+   "unit": "",
+   "current": 0.347,
+   "duet": 0.118,
+   "better": "lower",
+   "tag": "E",
+   "group": "Crash (static)",
+   "note": "1.0 = a glued rod pulls out"
+  },
+  {
+   "metric": "Socket side-bearing ratio",
+   "unit": "",
+   "current": 0.028,
+   "duet": 0.007,
+   "better": "lower",
+   "tag": "E",
+   "group": "Crash (static)",
+   "note": ""
+  },
+  {
+   "metric": "Socket bending ratio",
+   "unit": "",
+   "current": 0.458,
+   "duet": 0.116,
+   "better": "lower",
+   "tag": "E",
+   "group": "Crash (static)",
+   "note": ""
+  },
+  {
+   "metric": "Rod / tube stress ratio",
+   "unit": "",
+   "current": 0.194,
+   "duet": 0.214,
+   "better": "lower",
+   "tag": "E",
+   "group": "Crash (static)",
+   "note": ""
+  },
+  {
+   "metric": "Prop clearance used in a crash",
+   "unit": "",
+   "current": 0.065,
+   "duet": 0.019,
+   "better": "lower",
+   "tag": "E",
+   "group": "Crash (static)",
+   "note": "share of the cage-to-prop gap the cage moves through"
+  },
+  {
+   "metric": "Cage deformation in a crash",
+   "unit": "mm",
+   "current": 1.136,
+   "duet": 0.236,
+   "better": "lower",
+   "tag": "E",
+   "group": "Crash (static)",
+   "note": "largest frame strain motion, the drone's own rigid motion taken out"
+  },
+  {
+   "metric": "Survivable impact speed, worst direction",
+   "unit": "m/s",
+   "current": 0.7,
+   "duet": 2.317,
+   "better": "higher",
+   "tag": "E",
+   "group": "Crash (impact energy)",
+   "note": "rigid wall, first part to fail"
+  },
+  {
+   "metric": "Survivable impact speed, mean of 14 directions",
+   "unit": "m/s",
+   "current": 1.065,
+   "duet": 2.707,
+   "better": "higher",
+   "tag": "E",
+   "group": "Crash (impact energy)",
+   "note": ""
+  },
+  {
+   "metric": "Survivable speed, single-node corner hit",
+   "unit": "m/s",
+   "current": 0.732,
+   "duet": 2.155,
+   "better": "higher",
+   "tag": "E",
+   "group": "Crash (impact energy)",
+   "note": ""
+  },
+  {
+   "metric": "Peak deceleration at 3 m/s",
+   "unit": "g",
+   "current": 473.0,
+   "duet": 268.5,
+   "better": "lower",
+   "tag": "E",
+   "group": "Crash (impact energy)",
+   "note": "what the electronics feel"
+  },
+  {
+   "metric": "Peak contact force at 3 m/s",
+   "unit": "N",
+   "current": 1795.2,
+   "duet": 989.0,
+   "better": "lower",
+   "tag": "E",
+   "group": "Crash (impact energy)",
+   "note": ""
+  },
+  {
+   "metric": "First frame mode",
+   "unit": "Hz",
+   "current": 104.3,
+   "duet": 172.4,
+   "better": "higher",
+   "tag": "E",
+   "group": "Stiffness and vibration",
+   "note": "higher keeps it out of the rotor bands"
+  },
+  {
+   "metric": "Motor mount first mode",
+   "unit": "Hz",
+   "current": null,
+   "duet": 462.0,
+   "better": "higher",
+   "tag": "E",
+   "group": "Stiffness and vibration",
+   "note": ""
+  },
+  {
+   "metric": "Camera / sensor mount first mode",
+   "unit": "Hz",
+   "current": 81.2,
+   "duet": 157.1,
+   "better": "higher",
+   "tag": "E",
+   "group": "Stiffness and vibration",
+   "note": "rule: 100 Hz"
+  },
+  {
+   "metric": "Frame modes the 1P band sweeps through",
+   "unit": "count",
+   "current": 2,
+   "duet": 5,
+   "better": "lower",
+   "tag": "E",
+   "group": "Stiffness and vibration",
+   "note": "hover to full throttle, 15 % margin"
+  },
+  {
+   "metric": "Motor mount flex under thrust",
+   "unit": "mm/N",
+   "current": null,
+   "duet": 0.003,
+   "better": "lower",
+   "tag": "E",
+   "group": "Stiffness and vibration",
+   "note": "mm per N of thrust"
+  }
+ ],
+ "overseer": [
+  {
+   "metric": "All-up mass",
+   "unit": "g",
+   "current": 2907.8,
+   "duet": null,
+   "better": "lower",
+   "tag": "E",
+   "group": "Mass and balance",
+   "note": "pack in, every part and fastener in the manifest"
+  },
+  {
+   "metric": "CG off the thrust axis, pack in",
+   "unit": "mm",
+   "current": 3.31,
+   "duet": null,
+   "better": "lower",
+   "tag": "E",
+   "group": "Mass and balance",
+   "note": "rule: 3 mm"
+  },
+  {
+   "metric": "Thrust to weight",
+   "unit": "",
+   "current": 1.87,
+   "duet": null,
+   "better": "higher",
+   "tag": "E",
+   "group": "Propulsion",
+   "note": "maker table, 3000 KV assumed for both (KV unconfirmed)"
+  },
+  {
+   "metric": "Hover throttle",
+   "unit": "",
+   "current": 0.597,
+   "duet": null,
+   "better": "lower",
+   "tag": "E",
+   "group": "Propulsion",
+   "note": ""
+  },
+  {
+   "metric": "Hover power",
+   "unit": "W",
+   "current": 552.8,
+   "duet": null,
+   "better": "lower",
+   "tag": "E",
+   "group": "Propulsion",
+   "note": ""
+  },
+  {
+   "metric": "Hover current",
+   "unit": "A",
+   "current": 37.35,
+   "duet": null,
+   "better": "lower",
+   "tag": "E",
+   "group": "Propulsion",
+   "note": ""
+  },
+  {
+   "metric": "Hover time (80 % of the pack)",
+   "unit": "min",
+   "current": 6.68,
+   "duet": null,
+   "better": "higher",
+   "tag": "E",
+   "group": "Propulsion",
+   "note": ""
+  },
+  {
+   "metric": "Worst load ratio, 35 g crashes and 6 g landings",
+   "unit": "",
+   "current": 14.023,
+   "duet": null,
+   "better": "lower",
+   "tag": "E",
+   "group": "Crash (static)",
+   "note": "1.0 = something breaks"
+  },
+  {
+   "metric": "Worst load ratio, 14 crash directions and the flat landing",
+   "unit": "",
+   "current": 6.86,
+   "duet": null,
+   "better": "lower",
+   "tag": "E",
+   "group": "Crash (static)",
+   "note": "the case set both repo models run"
+  },
+  {
+   "metric": "Rod buckling ratio",
+   "unit": "",
+   "current": 14.023,
+   "duet": null,
+   "better": "lower",
+   "tag": "E",
+   "group": "Crash (static)",
+   "note": "1.0 = a rod buckles"
+  },
+  {
+   "metric": "Socket pull-out ratio",
+   "unit": "",
+   "current": 0.71,
+   "duet": null,
+   "better": "lower",
+   "tag": "E",
+   "group": "Crash (static)",
+   "note": "1.0 = a glued rod pulls out"
+  },
+  {
+   "metric": "Socket side-bearing ratio",
+   "unit": "",
+   "current": 0.013,
+   "duet": null,
+   "better": "lower",
+   "tag": "E",
+   "group": "Crash (static)",
+   "note": ""
+  },
+  {
+   "metric": "Socket bending ratio",
+   "unit": "",
+   "current": 0.421,
+   "duet": null,
+   "better": "lower",
+   "tag": "E",
+   "group": "Crash (static)",
+   "note": ""
+  },
+  {
+   "metric": "Rod / tube stress ratio",
+   "unit": "",
+   "current": 0.449,
+   "duet": null,
+   "better": "lower",
+   "tag": "E",
+   "group": "Crash (static)",
+   "note": ""
+  },
+  {
+   "metric": "Prop clearance used in a crash",
+   "unit": "",
+   "current": 0.082,
+   "duet": null,
+   "better": "lower",
+   "tag": "E",
+   "group": "Crash (static)",
+   "note": "share of the cage-to-prop gap the cage moves through"
+  },
+  {
+   "metric": "Survivable impact speed, worst direction",
+   "unit": "m/s",
+   "current": 0.799,
+   "duet": null,
+   "better": "higher",
+   "tag": "E",
+   "group": "Crash (impact energy)",
+   "note": "rigid wall, first part to fail"
+  },
+  {
+   "metric": "Survivable impact speed, mean of 14 directions",
+   "unit": "m/s",
+   "current": 1.448,
+   "duet": null,
+   "better": "higher",
+   "tag": "E",
+   "group": "Crash (impact energy)",
+   "note": ""
+  },
+  {
+   "metric": "Survivable speed, single-node corner hit",
+   "unit": "m/s",
+   "current": 0.786,
+   "duet": null,
+   "better": "higher",
+   "tag": "E",
+   "group": "Crash (impact energy)",
+   "note": ""
+  },
+  {
+   "metric": "Peak deceleration at 3 m/s",
+   "unit": "g",
+   "current": 112.0,
+   "duet": null,
+   "better": "lower",
+   "tag": "E",
+   "group": "Crash (impact energy)",
+   "note": "what the electronics feel"
+  },
+  {
+   "metric": "Peak contact force at 3 m/s",
+   "unit": "N",
+   "current": 1652.8,
+   "duet": null,
+   "better": "lower",
+   "tag": "E",
+   "group": "Crash (impact energy)",
+   "note": ""
+  },
+  {
+   "metric": "First frame mode",
+   "unit": "Hz",
+   "current": 77.2,
+   "duet": null,
+   "better": "higher",
+   "tag": "E",
+   "group": "Stiffness and vibration",
+   "note": "higher keeps it out of the rotor bands"
+  },
+  {
+   "metric": "Motor mount first mode",
+   "unit": "Hz",
+   "current": 126.3,
+   "duet": null,
+   "better": "higher",
+   "tag": "E",
+   "group": "Stiffness and vibration",
+   "note": ""
+  },
+  {
+   "metric": "Motor mount flex under thrust",
+   "unit": "mm/N",
+   "current": 0.012,
+   "duet": null,
+   "better": "lower",
+   "tag": "E",
+   "group": "Stiffness and vibration",
+   "note": "mm per N of thrust"
+  },
+  {
+   "metric": "Camera / sensor mount first mode",
+   "unit": "Hz",
+   "current": 44.5,
+   "duet": null,
+   "better": "higher",
+   "tag": "E",
+   "group": "Stiffness and vibration",
+   "note": "rule: 100 Hz"
+  },
+  {
+   "metric": "Frame modes the 1P band sweeps through",
+   "unit": "count",
+   "current": 5,
+   "duet": null,
+   "better": "lower",
+   "tag": "E",
+   "group": "Stiffness and vibration",
+   "note": "hover to full throttle, 15 % margin"
+  }
+ ]
+}
