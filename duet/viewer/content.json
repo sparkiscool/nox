@@ -1,6 +1,6 @@
 {
- "headline": "Both Duet drones survive over three times the crash speed of the current ones in their worst direction (Scout 2.6 vs 0.7 m/s, Overseer 2.9 vs 0.8 m/s), weigh less and hover longer. The Scout wins 37 of 46 tests, the Overseer 33 of 44.",
- "subtitle": "Both drones are redesigned with only the parts on hand, then put through the same simulated tests as the current designs. Every crash, mass and hover test is won, and every vibration test but one on the Scout. The tests still lost are mostly the size, print and carbon costs of a closed cage with crush domes, plus two clearance margins on the Overseer; each one is explained under its drone.",
+ "headline": "Both Duet drones survive over three times the crash speed of the current ones in their worst direction (Scout 2.5 vs 0.7 m/s, Overseer 2.7 vs 0.8 m/s), weigh less and hover longer. The Scout wins 38 of 46 tests, the Overseer 36 of 44.",
+ "subtitle": "Both drones are redesigned with only the parts on hand, then put through the same simulated tests as the current designs. Every crash, mass, hover and clearance-to-the-body test is won, and every vibration test but one on the Scout. What is still lost is mostly the size, print and carbon cost of a closed cage with crush domes; the table says for each one why, and what winning it would cost.",
  "drones": {
   "scout": {
    "name": "Scout",
@@ -10,7 +10,7 @@
      "rank": 1,
      "title": "A TPU crush dome on every outer node, centred on the node",
      "why": "Each of the 20 outer nodes wears a printed TPU 95A dome that squashes 3.5 mm before the carbon sees the hit. The dome is a sphere sector centred on the node, so a hit from any side pushes straight through the node's centre and bends nothing. The rods behind it are sized so the dome always gives first, and it springs back for the next hit.",
-     "gain": "Survivable impact speed in the worst direction 0.70 to 2.65 m/s, mean 1.06 to 2.94 m/s, peak deceleration at 3 m/s 473 to 236 g (frame model, E).",
+     "gain": "Survivable impact speed in the worst direction 0.70 to 2.54 m/s, mean 1.06 to 2.94 m/s, peak deceleration at 3 m/s 473 to 226 g (frame model, E).",
      "sources": [
       "euler",
       "tpuhc",
@@ -43,7 +43,7 @@
      "rank": 4,
      "title": "Motor pods held by three rods, not a cantilever arm",
      "why": "Each pod is a node of a small truss: one rod to the core's end face, one to its side and one to the keel. A motor load becomes push and pull along rods instead of bending at an arm root.",
-     "gain": "First frame mode 104 to 159 Hz, motor mounts 538 Hz, rod buckling ratio 0.92 to 0.67.",
+     "gain": "First frame mode 104 to 158 Hz, motor mounts 538 Hz, rod buckling ratio 0.92 to 0.67.",
      "sources": [
       "tubes",
       "vib",
@@ -136,9 +136,8 @@
     }
    ],
    "behind": {
-    "Frame modes the 1P band sweeps through": "The closed, stiffer frame has more modes between hover and full-throttle prop speed than v5's open one. Moving them out of the band means retuning the whole frame's stiffness, not one part. The FC sits on soft grommets either way, and the camera mount's own mode (160 Hz) is below the band.",
+    "Frame modes the 1P band sweeps through": "Can't be won without losing others: in the frame model, making any one group of members (arms, head, ties or cage) 100 times stiffer still leaves 4 or 5 modes in the band the props sweep; only the whole frame about 12 times stiffer clears it, which means an all-tube frame that gives up the mass, hover and 3 mm rod build. The FC sits on soft grommets either way, and the camera mount's own mode (160 Hz) is below the band.",
     "Hull volume": "The octagon is already as small as the 12 mm prop rule allows and the cage closes underneath, so a smaller hull needs a different cage shape than a closed one.",
-    "Downwash blocked by the frame": "The closed floor, the keel and the floor nodes under the front pods put more carbon under the props than v5's open frame. Winning it needs a floor that stays out from under the props, which reopens the floor (estimate; the thrust numbers above already carry it).",
     "Print time, every part": "About 30 socket nodes and 20 TPU domes; v5's open cage has fewer, simpler nodes.",
     "Overhang area past 45 deg": "Mostly the cage nodes: each prints standing on one socket end (the repo's largest face down), so the other sockets overhang.",
     "Support volume": "The cage nodes (tree supports under their sockets) and the core's closed box.",
@@ -155,7 +154,7 @@
      "rank": 1,
      "title": "Truss pods and an all 6 x 4 space frame",
      "why": "Each motor pod is a small printed node on three tubes: an arm in to the core, a brace out to the rim and a leg down to its foot. The current printed arms are cantilevers of 86 to 97 g (one snapped a motor off on 9 Nov); here every pod is held in three directions and loads travel as push and pull along tubes. As 3 mm rods the ties and braces buckled in the 35 g crash cases, so every member is a 6 x 4 tube.",
-     "gain": "First frame mode 77 to 142 Hz, motor mounts 126 to 221 Hz, worst load ratio in the 35 g crashes 14.0 to 0.99 (1.0 = something fails), frame modes in the prop band 5 to 1.",
+     "gain": "First frame mode 77 to 146 Hz, motor mounts 126 to 217 Hz, worst load ratio in the 35 g crashes 14.0 to 0.98 (1.0 = something fails), frame modes in the prop band 5 to 1.",
      "sources": [
       "tubes",
       "mintchev",
@@ -166,7 +165,7 @@
      "rank": 2,
      "title": "A TPU crush dome centred on every outer node",
      "why": "Eight roof domes, eight rim domes and four foot crushers, each with 20 mm of stroke, glued on a cone seat printed with its node. A wall or floor hit squashes TPU before any node or tube takes the load, and because the dome is centred on its node the push goes through the node centre with no lever. The research found that a rigid cage does not survive even 1 m/s without something soft between it and what it hits.",
-     "gain": "Survivable impact speed in the worst direction 0.80 to 2.88 m/s, mean 1.45 to 4.25 m/s, corner hit 0.79 to 2.05 m/s; at 3 m/s peak deceleration 112 to 48 g and contact force 1653 to 580 N (frame model, E).",
+     "gain": "Survivable impact speed in the worst direction 0.80 to 2.72 m/s, mean 1.45 to 3.95 m/s, corner hit 0.79 to 2.03 m/s; at 3 m/s peak deceleration 112 to 52 g and contact force 1653 to 642 N (frame model, E).",
      "sources": [
       "euler",
       "gimball",
@@ -179,16 +178,16 @@
      "rank": 3,
      "title": "A floating pack, placed for balance",
      "why": "The 475 g Zeee 4S 5200 rides in a printed cartridge whose cone boss is pulled up into a cone seat under the core by two TPU bands. It is rigid in flight, then gives 12 mm in a crash, so the heaviest part stops on its bands and not on the frame. Its fore and aft position is solved so the CG lands on the thrust axis. Swap: unplug, push the bands off their hooks, and it drops out of the floor opening.",
-     "gain": "CG 3.31 to 0.34 mm off the thrust axis with the pack in; socket pull-out ratio 0.71 to 0.36.",
+     "gain": "CG 3.31 to 0.13 mm off the thrust axis with the pack in; socket pull-out ratio 0.71 to 0.18.",
      "sources": [
       "gimball"
      ]
     },
     {
      "rank": 4,
-     "title": "The L2 outside the cage on a braced head truss",
-     "why": "The L2 sits at the nose, 17 mm ahead of the front flat and tilted 15 deg, with nothing of the drone in its field. Its printed head mount is held by 12 tubes, none of them a stalk: two to the core, two to the keel and eight to the cage's front nodes. The head's plate and booms are the edges of the cage's front cell, so the payload's mount is part of the cage.",
-     "gain": "L2 mount first mode 44.5 to 45.8 Hz; the repo's system check gates (cage first, probes, shell, balance) now pass, where the current Overseer fails them.",
+     "title": "The L2 outside the cage on a braced head truss, and a cage that can't pitch",
+     "why": "The L2 sits at the nose, ahead of the front flat and tilted 15 deg, with nothing of the drone in its field. Its printed head mount is held by 12 tubes, none of them a stalk, and its plate and booms are the edges of the cage's front cell. The L2's low mode was the whole cage pitching on the core about the keel, because every tie pointed at that pivot: a keel diagonal and two ties from the front feet to the core's rear stop it. The roof ring sits high enough that the cage reaches past the L2's top.",
+     "gain": "L2 mount first mode 44.5 to 78.5 Hz; cage ahead of the L2 and electronics 22.3 to 23.5 mm; the repo's system check gates (cage first, probes, shell, balance) now pass, where the current Overseer fails them.",
      "sources": [
       "l2",
       "elios3",
@@ -199,10 +198,19 @@
      "rank": 5,
      "title": "Lighter, longer hover, every print passes",
      "why": "The space frame does with tubes what printed arms and plates did, the core is a 4 to 5 mm frame round the boards, and the pack position is solved instead of fixed.",
-     "gain": "All-up 2908 to 2826 g, hover 6.68 to 6.95 min, hover power 553 to 532 W, printed plastic 1493 to 1100 g, print time 96.5 to 92.9 h, solid check fails 2 to 0.",
+     "gain": "All-up 2908 to 2870 g, hover 6.68 to 6.80 min, hover power 553 to 543 W, printed plastic 1493 to 1123 g, print time 96.5 to 93.0 h, solid check fails 2 to 0.",
      "sources": [
       "pctgtds",
       "pctgck"
+     ]
+    },
+    {
+     "rank": 7,
+     "title": "Flow sensor in a skirt",
+     "why": "The optical flow sensor hangs under the keel node to see the ground. A 14 mm deep PCTG cone round it, flared outside its 40 deg view, takes the hit before the sensor does.",
+     "gain": "Crash probe margin 16.5 to 17.5 mm; largest ball that reaches the body 93.3 to 86.4 mm radius.",
+     "sources": [
+      "elios3"
      ]
     },
     {
@@ -220,11 +228,11 @@
     "The TPU dome, foot and band behaviour is a design estimate, and every crash-speed number rests on it. One printed dome of each size, dropped at 3 m/s, would confirm it.",
     "The short sockets (12, 15 and 22 mm) have no glue coupon yet; the 24 mm ones use the repo's default joint data.",
     "Hole patterns, the power shelf and the mounts are drawn to datasheet numbers, not fitted to the real boards.",
-    "With the pack out, the CG moves 29 mm off the thrust axis: the L2 at the nose has only the pack to balance it, and there is no ballast.",
-    "The L2 mount's first mode beats the current design but both miss the 100 Hz rule: the 230 g L2 rocks on its head truss.",
+    "With the pack out, the CG moves 29 mm off the thrust axis (rule: 3). The L2 at the nose has only the pack to balance it; holding 3 mm would take the pack at the thrust centre plus about 220 g of ballast at the rear (E), which gives up the mass win.",
+    "The L2 mount's first mode is 78.5 Hz against the current 44.5, still short of the 100 Hz rule. Reaching 100 needs 2 to 4 more long tubes to the core (about 40 g, E), which pushes the long roof edges past buckling and so also needs a re-split roof.",
     "The bottom opening and the new cage were not checked against the box's funnel."
    ],
-   "parts_note": "Every carbon member is a 6 x 4 tube (92 pieces, 16.1 m cut). The core, head mount, pack cartridge, pods and 23 nodes print in PCTG; the 20 crushers and the two pack bands print in TPU 95A.",
+   "parts_note": "Every carbon member is a 6 x 4 tube (94 pieces, 16.9 m cut). The core, head mount, pack cartridge, pods and 23 nodes print in PCTG; the 20 crushers and the two pack bands print in TPU 95A.",
    "wiring": [
     {
      "what": "Flight controller stack",
@@ -260,17 +268,14 @@
     }
    ],
    "behind": {
-    "Cage ahead of the electronics and camera": "The least margin is at the L2, which sits outside the cage by rule so nothing of the drone is in its field. The nearest cage member is the roof's front edge, beyond the L2's top and just outside its field cone, so it still holds the 3 mm rule.",
-    "Crash probes: cage ahead of every protected part": "Set by the flow sensor, which has to hang under the keel node to see the ground, so its tray lip sits only a few mm ahead of it. Both designs pass: no probe reaches a protected part.",
-    "Largest ball (radius) that can reach the body": "The pack drops out through one large opening in the floor. The probe counts only cage members as shields, not the pack hanging in that opening, so the ball comes up through it to the Pi's underside.",
-    "Hull volume": "The disk cage spans the props with the 12 mm keep-out and the L2 stands ahead of the front flat, so the hull is a little bigger even though the drone is 24 mm lower (208 against 232 mm).",
-    "Overhang area past 45 deg": "The 20 TPU crush domes and the round socket hubs on every node have downward faces.",
+    "Hull volume": "Can't be won without losing another: the roof ring sits high enough to reach past the L2, and lowering it again gives back the cage-ahead-of-the-L2 win (13 mm at the lower roof). The disk also spans the props with the 12 mm keep-out. The drone is still 13 mm lower (219 against 232 mm).",
+    "Overhang area past 45 deg": "The 20 TPU crush domes, the round socket hubs on every node and the flow sensor's skirt have downward faces. Flat-backed nodes and fewer domes would win it and cost the crash-survival wins.",
     "Support volume": "Same cause: the domes and the node hubs print on tree supports (this one is an estimate).",
-    "Printed parts": "The 20 crushers are separate TPU prints, and the space frame has 23 printed nodes where the current Overseer has printed arms and plates.",
-    "Distinct print files": "Four crusher files plus the nodes; every left node prints from its right twin's file (mirror in the slicer).",
-    "Carbon pieces to cut": "Tubes do the work the current printed arms do: pod braces, legs, ties and the 12 head booms. The drone is still lighter.",
-    "Carbon length": "Same cause. This counts node centre to node centre; the tubes as cut total 16.1 m.",
-    "Cage to prop keep-out, least gap": "The roof sits low over the props to keep the drone 24 mm shorter, and the roof diamond's two nodes reach out over the props. The body's own gap is the win above."
+    "Printed parts": "The 20 crushers are separate TPU prints and the space frame has 23 printed nodes. Dropping the crushers would win it and send the survivable speed back toward 0.8 m/s.",
+    "Distinct print files": "The crusher files plus the nodes; every left node prints from its right twin's file (mirror in the slicer).",
+    "Carbon pieces to cut": "Tubes do the work the current printed arms do: pod braces, legs, ties and the 12 head booms. Going back to printed arms and fewer ties would win it and lose the frame, pod and L2 mount wins. The drone is still lighter.",
+    "Carbon length": "Same cause. This counts node centre to node centre; the tubes as cut total 16.9 m.",
+    "Cage to prop keep-out, least gap": "The roof diamond's two nodes and the ties to the core pass close over the props. Winning it means moving those nodes about 15 mm inboard and re-routing the ties and pod arms, a re-layout of the roof and pods. The body's own gap (12.1 mm, the repo rule) is a win."
    }
   }
  },
@@ -385,6 +390,7 @@
   "The current Scout v5 and Overseer were exported read-only from your noxen repo; nothing of yours was changed.",
   "The same test code runs on both designs: T1 mass and CG from the assembly manifest, T2 propulsion from the motor table, T3 the 14 crash directions at 35 g, flat, rough and side landings at 6 g and a single-node corner hit on every outer node, T4 impact energy (the speed at which the first rod buckles, a socket lets go or a rod breaks), T5 vibration modes against the rotor bands.",
   "T6 to T8 run on the meshes in pose, on both designs: how far the cage reaches past every part it guards and whether probes from outside reach a part, the largest ball that can touch a prop, motor or board through the cage, every part's gap to the props' swept bands (the 12 mm rule), the share of prop wash the frame blocks, and printability (bed fit, overhang, support, print time, and Spark's solid check on every print file).",
+  "Downwash counts every carbon member once (from the frame model's rods) and leaves out the motor bell's own footprint, the same way the current designs are counted.",
   "The frame model is a 3D beam model: carbon rods and tubes as beams, glued sockets with their measured bores, printed parts as rigid bodies with their own masses, TPU caps and pack bands as nonlinear springs.",
   "Total node motion in a crash is not compared: the Duet hull is meant to move on its TPU caps. The frame's own strain (rigid motion taken out) is compared instead, on both designs.",
   "Every printed part is built as a closed solid so the repo's solid check runs on exactly what would be sliced."
@@ -521,5 +527,5 @@
    "url": "https://ntrs.nasa.gov/api/citations/20205002854/downloads/ASC2020%2020205002854%20Paper%20Final.pdf"
   }
  ],
- "updated": "2026-12-02T15:53:14Z"
+ "updated": "2026-12-02T16:34:18Z"
 }

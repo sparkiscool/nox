@@ -108,7 +108,7 @@ json.dump(C, open("/home/user/nox/duet/viewer/content.json", "w"), indent=1)
 print("behind:", [(r["key"], r["current"], r["duet"]) for r in behind])
 
 WHY = {
-    "T5 modes_in_1P_band": "The closed, stiffer frame has more modes between hover and full-throttle prop speed than v5's open one. Moving them out of the band means retuning the whole frame's stiffness, not one part. The FC sits on soft grommets either way, and the camera mount's own mode (160 Hz) is below the band.",
+    "T5 modes_in_1P_band": "Can't be won without losing others: in the frame model, making any one group of members (arms, head, ties or cage) 100 times stiffer still leaves 4 or 5 modes in the band the props sweep; only the whole frame about 12 times stiffer clears it, which means an all-tube frame that gives up the mass, hover and 3 mm rod build. The FC sits on soft grommets either way, and the camera mount's own mode (160 Hz) is below the band.",
     "M shell_largest_cell_mm": "The biggest roof triangles along the flat sides.",
     "M sphere_probe_props_r_mm": "Through the biggest roof triangles.",
     "M sphere_probe_motors_r_mm": "Through the front floor triangle under a front pod.",
