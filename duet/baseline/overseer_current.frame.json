@@ -1,0 +1,2106 @@
+{
+ "name": "overseer_baseline_current",
+ "note": "Spark's Overseer frame model, exported from tools/cage_loads.py build() (repo commit 3390ad1), masses: [{'node': 0, 'mass_g': 18.5377, 'what': 'lumped (repo cage_loads.build)'}, {'node': 1, 'mass_g': 26.2896, 'what': 'lumped (repo cage_loads.build)'}, {'node': 2, 'mass_g': 25.903, 'what': 'lumped (repo cage_loads.build)'}, {'node': 3, 'mass_g': 26.2896, 'what': 'lumped (repo cage_loads.build)'}, {'node': 4, 'mass_g': 18.5377, 'what': 'lumped (repo cage_loads.build)'}, {'node': 5, 'mass_g': 31.3604, 'what': 'lumped (repo cage_loads.build)'}, {'node': 6, 'mass_g': 26.6881, 'what': 'lumped (repo cage_loads.build)'}, {'node': 7, 'mass_g': 45.9226, 'what': 'lumped (repo cage_loads.build)'}, {'node': 8, 'mass_g': 26.6881, 'what': 'lumped (repo cage_loads.build)'}, {'node': 9, 'mass_g': 30.4267, 'what': 'lumped (repo cage_loads.build)'}, {'node': 10, 'mass_g': 30.4267, 'what': 'lumped (repo cage_loads.build)'}, {'node': 11, 'mass_g': 50.0648, 'what': 'lumped (repo cage_loads.build)'}, {'node': 12, 'mass_g': 50.0648, 'what': 'lumped (repo cage_loads.build)'}, {'node': 13, 'mass_g': 44.1621, 'what': 'lumped (repo cage_loads.build)'}, {'node': 14, 'mass_g': 44.1621, 'what': 'lumped (repo cage_loads.build)'}, {'node': 15, 'mass_g': 31.1384, 'what': 'lumped (repo cage_loads.build)'}, {'node': 16, 'mass_g': 31.1384, 'what': 'lumped (repo cage_loads.build)'}, {'node': 17, 'mass_g': 15.9487, 'what': 'lumped (repo cage_loads.build)'}, {'node': 18, 'mass_g': 44.6231, 'what': 'lumped (repo cage_loads.build)'}, {'node': 19, 'mass_g': 44.6231, 'what': 'lumped (repo cage_loads.build)'}, {'node': 20, 'mass_g': 27.6995, 'what': 'lumped (repo cage_loads.build)'}, {'node': 21, 'mass_g': 31.4002, 'what': 'lumped (repo cage_loads.build)'}, {'node': 22, 'mass_g': 11.033, 'what': 'lumped (repo cage_loads.build)'}, {'node': 23, 'mass_g': 11.033, 'what': 'lumped (repo cage_loads.build)'}, {'node': 24, 'mass_g': 2.4748, 'what': 'lumped (repo cage_loads.build)'}, {'node': 25, 'mass_g': 3.9756, 'what': 'lumped (repo cage_loads.build)'}, {'node': 26, 'mass_g': 3.9219, 'what': 'lumped (repo cage_loads.build)'}, {'node': 27, 'mass_g': 3.9219, 'what': 'lumped (repo cage_loads.build)'}, {'node': 28, 'mass_g': 8.8353, 'what': 'lumped (repo cage_loads.build)'}, {'node': 29, 'mass_g': 8.8353, 'what': 'lumped (repo cage_loads.build)'}, {'node': 30, 'mass_g': 2.31, 'what': 'lumped (repo cage_loads.build)'}, {'node': 31, 'mass_g': 2.31, 'what': 'lumped (repo cage_loads.build)'}, {'node': 32, 'mass_g': 2.4918, 'what': 'lumped (repo cage_loads.build)'}, {'node': 33, 'mass_g': 2.4918, 'what': 'lumped (repo cage_loads.build)'}, {'node': 34, 'mass_g': 2.1803, 'what': 'lumped (repo cage_loads.build)'}, {'node': 35, 'mass_g': 2.1803, 'what': 'lumped (repo cage_loads.build)'}, {'node': 37, 'mass_g': 6.0, 'what': 'lumped (repo cage_loads.build)'}, {'node': 38, 'mass_g': 91.0, 'what': 'lumped (repo cage_loads.build)'}, {'node': 39, 'mass_g': 48.45, 'what': 'lumped (repo cage_loads.build)'}, {'node': 40, 'mass_g': 139.45, 'what': 'lumped (repo cage_loads.build)'}, {'node': 41, 'mass_g': 48.45, 'what': 'lumped (repo cage_loads.build)'}, {'node': 42, 'mass_g': 139.45, 'what': 'lumped (repo cage_loads.build)'}, {'node': 43, 'mass_g': 6.0, 'what': 'lumped (repo cage_loads.build)'}, {'node': 44, 'mass_g': 91.0, 'what': 'lumped (repo cage_loads.build)'}]. Repo assumptions kept: links 3.0 rods, rigid joints, rigid core and head, rotary inertia m x 25 (r 5), sockets 15 / 10 deep.",
+ "source": "tools/cage_loads.py build(), systems/overseer.cage.json, systems/overseer.cage_loads.json (masses), systems/overseer.assembly.json",
+ "rot_r_mm": 5.0,
+ "nodes": [
+  [
+   -98.857,
+   -119.695,
+   -79.9
+  ],
+  [
+   55.805,
+   -116.056,
+   -79.9
+  ],
+  [
+   161.159,
+   0.0,
+   -79.9
+  ],
+  [
+   55.805,
+   116.056,
+   -79.9
+  ],
+  [
+   -98.857,
+   119.695,
+   -79.9
+  ],
+  [
+   -242.566,
+   0.0,
+   -79.9
+  ],
+  [
+   170.184,
+   323.658,
+   114.988
+  ],
+  [
+   198.139,
+   0.0,
+   131.482
+  ],
+  [
+   170.184,
+   -323.658,
+   114.988
+  ],
+  [
+   -53.997,
+   -327.4,
+   125.899
+  ],
+  [
+   -53.997,
+   327.4,
+   125.899
+  ],
+  [
+   -65.244,
+   326.855,
+   4.09
+  ],
+  [
+   -65.244,
+   -326.855,
+   4.09
+  ],
+  [
+   -312.468,
+   150.8,
+   86.788
+  ],
+  [
+   -312.468,
+   -150.8,
+   86.788
+  ],
+  [
+   353.976,
+   222.965,
+   128.718
+  ],
+  [
+   353.976,
+   -222.965,
+   128.718
+  ],
+  [
+   357.076,
+   0.0,
+   47.645
+  ],
+  [
+   336.454,
+   218.966,
+   -29.319
+  ],
+  [
+   336.454,
+   -218.966,
+   -29.319
+  ],
+  [
+   -171.791,
+   0.0,
+   107.927
+  ],
+  [
+   -243.8,
+   0.0,
+   39.41
+  ],
+  [
+   178.94,
+   146.7,
+   8.0
+  ],
+  [
+   178.94,
+   -146.7,
+   8.0
+  ],
+  [
+   86.0,
+   12.0,
+   2.0
+  ],
+  [
+   83.0,
+   0.0,
+   16.48
+  ],
+  [
+   -95.5,
+   12.0,
+   -1.0
+  ],
+  [
+   -95.5,
+   -12.0,
+   -1.0
+  ],
+  [
+   0.0,
+   59.0,
+   -1.0
+  ],
+  [
+   0.0,
+   -59.0,
+   -1.0
+  ],
+  [
+   30.0,
+   56.0,
+   -9.0
+  ],
+  [
+   30.0,
+   -56.0,
+   -9.0
+  ],
+  [
+   -90.0,
+   56.0,
+   -9.0
+  ],
+  [
+   -90.0,
+   -56.0,
+   -9.0
+  ],
+  [
+   398.3,
+   80.0,
+   150.7
+  ],
+  [
+   398.3,
+   -80.0,
+   150.7
+  ],
+  [
+   6.2919,
+   11.064,
+   -16.9997
+  ],
+  [
+   47.0226,
+   47.0226,
+   22.5
+  ],
+  [
+   205.9703,
+   139.5,
+   60.0
+  ],
+  [
+   -47.0226,
+   47.0226,
+   22.5
+  ],
+  [
+   -73.0297,
+   139.5,
+   60.0
+  ],
+  [
+   -47.0226,
+   -47.0226,
+   22.5
+  ],
+  [
+   -73.0297,
+   -139.5,
+   60.0
+  ],
+  [
+   47.0226,
+   -47.0226,
+   22.5
+  ],
+  [
+   205.9703,
+   -139.5,
+   60.0
+  ],
+  [
+   345.9393,
+   0.0205,
+   32.8929
+  ]
+ ],
+ "node_names": [
+  "N0",
+  "N1",
+  "N2",
+  "N3",
+  "N4",
+  "N5",
+  "N6",
+  "N7",
+  "N8",
+  "N9",
+  "N10",
+  "N11",
+  "N12",
+  "N13",
+  "N14",
+  "N15",
+  "N16",
+  "N17",
+  "N18",
+  "N19",
+  "N20",
+  "N21",
+  "p22",
+  "p23",
+  "p24",
+  "p25",
+  "p26",
+  "p27",
+  "p28",
+  "p29",
+  "p30",
+  "p31",
+  "p32",
+  "p33",
+  "p34",
+  "p35",
+  "core_cg",
+  "p37",
+  "motor1",
+  "p39",
+  "motor2",
+  "p41",
+  "motor3",
+  "p43",
+  "motor4",
+  "head_cg"
+ ],
+ "sections": {
+  "tube6x4": {
+   "E": 120000.0,
+   "A": 15.707963267948966,
+   "I": 51.050880620834135,
+   "J": 102.10176124166827,
+   "G": 46153.84615384615,
+   "g_per_mm": 0.02546,
+   "d_out": 6.0,
+   "d_in": 4.0,
+   "material": "carbon",
+   "strength_MPa": 600.0
+  },
+  "rod3": {
+   "E": 120000.0,
+   "A": 7.0685834705770345,
+   "I": 3.9760782021995817,
+   "J": 7.9521564043991635,
+   "G": 46153.84615384615,
+   "g_per_mm": 0.011,
+   "d_out": 3.0,
+   "d_in": 0.0,
+   "material": "carbon",
+   "strength_MPa": 1000.0
+  },
+  "arm_2tubes": {
+   "E": 120000.0,
+   "A": 31.41592653589793,
+   "I": 1200.0,
+   "J": 2400.0,
+   "G": 46153.84615384615,
+   "g_per_mm": null,
+   "d_out": 6.0,
+   "d_in": 4.0,
+   "material": "carbon",
+   "strength_MPa": 600.0
+  },
+  "arm_petg": {
+   "E": 2780.0,
+   "A": 300.0,
+   "I": 25000.0,
+   "J": 50000.0,
+   "G": 1069.2307692307693,
+   "g_per_mm": null,
+   "d_out": 19.5,
+   "d_in": 0.0,
+   "material": "petg",
+   "strength_MPa": 45.0
+  }
+ },
+ "members": [
+  {
+   "i": 0,
+   "j": 1,
+   "section": "tube6x4",
+   "role": "cage",
+   "name": "tube 0-1",
+   "socket_i": {
+    "depth_mm": 15.0,
+    "bore_mm": 6.2,
+    "wall_mm": 2.5
+   },
+   "socket_j": {
+    "depth_mm": 15.0,
+    "bore_mm": 6.2,
+    "wall_mm": 2.5
+   }
+  },
+  {
+   "i": 0,
+   "j": 5,
+   "section": "tube6x4",
+   "role": "cage",
+   "name": "tube 0-5",
+   "socket_i": {
+    "depth_mm": 15.0,
+    "bore_mm": 6.2,
+    "wall_mm": 2.5
+   },
+   "socket_j": {
+    "depth_mm": 15.0,
+    "bore_mm": 6.2,
+    "wall_mm": 2.5
+   }
+  },
+  {
+   "i": 0,
+   "j": 12,
+   "section": "tube6x4",
+   "role": "cage",
+   "name": "tube 0-12",
+   "socket_i": {
+    "depth_mm": 15.0,
+    "bore_mm": 6.2,
+    "wall_mm": 2.5
+   },
+   "socket_j": {
+    "depth_mm": 15.0,
+    "bore_mm": 6.2,
+    "wall_mm": 2.5
+   }
+  },
+  {
+   "i": 1,
+   "j": 2,
+   "section": "tube6x4",
+   "role": "cage",
+   "name": "tube 1-2",
+   "socket_i": {
+    "depth_mm": 15.0,
+    "bore_mm": 6.2,
+    "wall_mm": 2.5
+   },
+   "socket_j": {
+    "depth_mm": 15.0,
+    "bore_mm": 6.2,
+    "wall_mm": 2.5
+   }
+  },
+  {
+   "i": 1,
+   "j": 12,
+   "section": "tube6x4",
+   "role": "cage",
+   "name": "tube 1-12",
+   "socket_i": {
+    "depth_mm": 15.0,
+    "bore_mm": 6.2,
+    "wall_mm": 2.5
+   },
+   "socket_j": {
+    "depth_mm": 15.0,
+    "bore_mm": 6.2,
+    "wall_mm": 2.5
+   }
+  },
+  {
+   "i": 1,
+   "j": 19,
+   "section": "tube6x4",
+   "role": "cage",
+   "name": "tube 1-19",
+   "socket_i": {
+    "depth_mm": 15.0,
+    "bore_mm": 6.2,
+    "wall_mm": 2.5
+   },
+   "socket_j": {
+    "depth_mm": 15.0,
+    "bore_mm": 6.2,
+    "wall_mm": 2.5
+   }
+  },
+  {
+   "i": 2,
+   "j": 3,
+   "section": "tube6x4",
+   "role": "cage",
+   "name": "tube 2-3",
+   "socket_i": {
+    "depth_mm": 15.0,
+    "bore_mm": 6.2,
+    "wall_mm": 2.5
+   },
+   "socket_j": {
+    "depth_mm": 15.0,
+    "bore_mm": 6.2,
+    "wall_mm": 2.5
+   }
+  },
+  {
+   "i": 2,
+   "j": 18,
+   "section": "tube6x4",
+   "role": "cage",
+   "name": "tube 2-18",
+   "socket_i": {
+    "depth_mm": 15.0,
+    "bore_mm": 6.2,
+    "wall_mm": 2.5
+   },
+   "socket_j": {
+    "depth_mm": 15.0,
+    "bore_mm": 6.2,
+    "wall_mm": 2.5
+   }
+  },
+  {
+   "i": 2,
+   "j": 19,
+   "section": "tube6x4",
+   "role": "cage",
+   "name": "tube 2-19",
+   "socket_i": {
+    "depth_mm": 15.0,
+    "bore_mm": 6.2,
+    "wall_mm": 2.5
+   },
+   "socket_j": {
+    "depth_mm": 15.0,
+    "bore_mm": 6.2,
+    "wall_mm": 2.5
+   }
+  },
+  {
+   "i": 3,
+   "j": 4,
+   "section": "tube6x4",
+   "role": "cage",
+   "name": "tube 3-4",
+   "socket_i": {
+    "depth_mm": 15.0,
+    "bore_mm": 6.2,
+    "wall_mm": 2.5
+   },
+   "socket_j": {
+    "depth_mm": 15.0,
+    "bore_mm": 6.2,
+    "wall_mm": 2.5
+   }
+  },
+  {
+   "i": 3,
+   "j": 11,
+   "section": "tube6x4",
+   "role": "cage",
+   "name": "tube 3-11",
+   "socket_i": {
+    "depth_mm": 15.0,
+    "bore_mm": 6.2,
+    "wall_mm": 2.5
+   },
+   "socket_j": {
+    "depth_mm": 15.0,
+    "bore_mm": 6.2,
+    "wall_mm": 2.5
+   }
+  },
+  {
+   "i": 3,
+   "j": 18,
+   "section": "tube6x4",
+   "role": "cage",
+   "name": "tube 3-18",
+   "socket_i": {
+    "depth_mm": 15.0,
+    "bore_mm": 6.2,
+    "wall_mm": 2.5
+   },
+   "socket_j": {
+    "depth_mm": 15.0,
+    "bore_mm": 6.2,
+    "wall_mm": 2.5
+   }
+  },
+  {
+   "i": 4,
+   "j": 5,
+   "section": "tube6x4",
+   "role": "cage",
+   "name": "tube 4-5",
+   "socket_i": {
+    "depth_mm": 15.0,
+    "bore_mm": 6.2,
+    "wall_mm": 2.5
+   },
+   "socket_j": {
+    "depth_mm": 15.0,
+    "bore_mm": 6.2,
+    "wall_mm": 2.5
+   }
+  },
+  {
+   "i": 4,
+   "j": 11,
+   "section": "tube6x4",
+   "role": "cage",
+   "name": "tube 4-11",
+   "socket_i": {
+    "depth_mm": 15.0,
+    "bore_mm": 6.2,
+    "wall_mm": 2.5
+   },
+   "socket_j": {
+    "depth_mm": 15.0,
+    "bore_mm": 6.2,
+    "wall_mm": 2.5
+   }
+  },
+  {
+   "i": 5,
+   "j": 11,
+   "section": "tube6x4",
+   "role": "cage",
+   "name": "tube 5-11",
+   "socket_i": {
+    "depth_mm": 15.0,
+    "bore_mm": 6.2,
+    "wall_mm": 2.5
+   },
+   "socket_j": {
+    "depth_mm": 15.0,
+    "bore_mm": 6.2,
+    "wall_mm": 2.5
+   }
+  },
+  {
+   "i": 5,
+   "j": 12,
+   "section": "tube6x4",
+   "role": "cage",
+   "name": "tube 5-12",
+   "socket_i": {
+    "depth_mm": 15.0,
+    "bore_mm": 6.2,
+    "wall_mm": 2.5
+   },
+   "socket_j": {
+    "depth_mm": 15.0,
+    "bore_mm": 6.2,
+    "wall_mm": 2.5
+   }
+  },
+  {
+   "i": 5,
+   "j": 13,
+   "section": "tube6x4",
+   "role": "cage",
+   "name": "tube 5-13",
+   "socket_i": {
+    "depth_mm": 15.0,
+    "bore_mm": 6.2,
+    "wall_mm": 2.5
+   },
+   "socket_j": {
+    "depth_mm": 15.0,
+    "bore_mm": 6.2,
+    "wall_mm": 2.5
+   }
+  },
+  {
+   "i": 5,
+   "j": 14,
+   "section": "tube6x4",
+   "role": "cage",
+   "name": "tube 5-14",
+   "socket_i": {
+    "depth_mm": 15.0,
+    "bore_mm": 6.2,
+    "wall_mm": 2.5
+   },
+   "socket_j": {
+    "depth_mm": 15.0,
+    "bore_mm": 6.2,
+    "wall_mm": 2.5
+   }
+  },
+  {
+   "i": 6,
+   "j": 7,
+   "section": "tube6x4",
+   "role": "cage",
+   "name": "tube 6-7",
+   "socket_i": {
+    "depth_mm": 15.0,
+    "bore_mm": 6.2,
+    "wall_mm": 2.5
+   },
+   "socket_j": {
+    "depth_mm": 15.0,
+    "bore_mm": 6.2,
+    "wall_mm": 2.5
+   }
+  },
+  {
+   "i": 6,
+   "j": 10,
+   "section": "tube6x4",
+   "role": "cage",
+   "name": "tube 6-10",
+   "socket_i": {
+    "depth_mm": 15.0,
+    "bore_mm": 6.2,
+    "wall_mm": 2.5
+   },
+   "socket_j": {
+    "depth_mm": 15.0,
+    "bore_mm": 6.2,
+    "wall_mm": 2.5
+   }
+  },
+  {
+   "i": 6,
+   "j": 11,
+   "section": "tube6x4",
+   "role": "cage",
+   "name": "tube 6-11",
+   "socket_i": {
+    "depth_mm": 15.0,
+    "bore_mm": 6.2,
+    "wall_mm": 2.5
+   },
+   "socket_j": {
+    "depth_mm": 15.0,
+    "bore_mm": 6.2,
+    "wall_mm": 2.5
+   }
+  },
+  {
+   "i": 6,
+   "j": 15,
+   "section": "tube6x4",
+   "role": "cage",
+   "name": "tube 6-15",
+   "socket_i": {
+    "depth_mm": 15.0,
+    "bore_mm": 6.2,
+    "wall_mm": 2.5
+   },
+   "socket_j": {
+    "depth_mm": 15.0,
+    "bore_mm": 6.2,
+    "wall_mm": 2.5
+   }
+  },
+  {
+   "i": 6,
+   "j": 18,
+   "section": "tube6x4",
+   "role": "cage",
+   "name": "tube 6-18",
+   "socket_i": {
+    "depth_mm": 15.0,
+    "bore_mm": 6.2,
+    "wall_mm": 2.5
+   },
+   "socket_j": {
+    "depth_mm": 15.0,
+    "bore_mm": 6.2,
+    "wall_mm": 2.5
+   }
+  },
+  {
+   "i": 7,
+   "j": 8,
+   "section": "tube6x4",
+   "role": "cage",
+   "name": "tube 7-8",
+   "socket_i": {
+    "depth_mm": 15.0,
+    "bore_mm": 6.2,
+    "wall_mm": 2.5
+   },
+   "socket_j": {
+    "depth_mm": 15.0,
+    "bore_mm": 6.2,
+    "wall_mm": 2.5
+   }
+  },
+  {
+   "i": 7,
+   "j": 9,
+   "section": "tube6x4",
+   "role": "cage",
+   "name": "tube 7-9",
+   "socket_i": {
+    "depth_mm": 15.0,
+    "bore_mm": 6.2,
+    "wall_mm": 2.5
+   },
+   "socket_j": {
+    "depth_mm": 15.0,
+    "bore_mm": 6.2,
+    "wall_mm": 2.5
+   }
+  },
+  {
+   "i": 7,
+   "j": 10,
+   "section": "tube6x4",
+   "role": "cage",
+   "name": "tube 7-10",
+   "socket_i": {
+    "depth_mm": 15.0,
+    "bore_mm": 6.2,
+    "wall_mm": 2.5
+   },
+   "socket_j": {
+    "depth_mm": 15.0,
+    "bore_mm": 6.2,
+    "wall_mm": 2.5
+   }
+  },
+  {
+   "i": 7,
+   "j": 15,
+   "section": "tube6x4",
+   "role": "cage",
+   "name": "tube 7-15",
+   "socket_i": {
+    "depth_mm": 15.0,
+    "bore_mm": 6.2,
+    "wall_mm": 2.5
+   },
+   "socket_j": {
+    "depth_mm": 15.0,
+    "bore_mm": 6.2,
+    "wall_mm": 2.5
+   }
+  },
+  {
+   "i": 7,
+   "j": 16,
+   "section": "tube6x4",
+   "role": "cage",
+   "name": "tube 7-16",
+   "socket_i": {
+    "depth_mm": 15.0,
+    "bore_mm": 6.2,
+    "wall_mm": 2.5
+   },
+   "socket_j": {
+    "depth_mm": 15.0,
+    "bore_mm": 6.2,
+    "wall_mm": 2.5
+   }
+  },
+  {
+   "i": 7,
+   "j": 20,
+   "section": "tube6x4",
+   "role": "cage",
+   "name": "tube 7-20",
+   "socket_i": {
+    "depth_mm": 15.0,
+    "bore_mm": 6.2,
+    "wall_mm": 2.5
+   },
+   "socket_j": {
+    "depth_mm": 15.0,
+    "bore_mm": 6.2,
+    "wall_mm": 2.5
+   }
+  },
+  {
+   "i": 8,
+   "j": 9,
+   "section": "tube6x4",
+   "role": "cage",
+   "name": "tube 8-9",
+   "socket_i": {
+    "depth_mm": 15.0,
+    "bore_mm": 6.2,
+    "wall_mm": 2.5
+   },
+   "socket_j": {
+    "depth_mm": 15.0,
+    "bore_mm": 6.2,
+    "wall_mm": 2.5
+   }
+  },
+  {
+   "i": 8,
+   "j": 12,
+   "section": "tube6x4",
+   "role": "cage",
+   "name": "tube 8-12",
+   "socket_i": {
+    "depth_mm": 15.0,
+    "bore_mm": 6.2,
+    "wall_mm": 2.5
+   },
+   "socket_j": {
+    "depth_mm": 15.0,
+    "bore_mm": 6.2,
+    "wall_mm": 2.5
+   }
+  },
+  {
+   "i": 8,
+   "j": 16,
+   "section": "tube6x4",
+   "role": "cage",
+   "name": "tube 8-16",
+   "socket_i": {
+    "depth_mm": 15.0,
+    "bore_mm": 6.2,
+    "wall_mm": 2.5
+   },
+   "socket_j": {
+    "depth_mm": 15.0,
+    "bore_mm": 6.2,
+    "wall_mm": 2.5
+   }
+  },
+  {
+   "i": 8,
+   "j": 19,
+   "section": "tube6x4",
+   "role": "cage",
+   "name": "tube 8-19",
+   "socket_i": {
+    "depth_mm": 15.0,
+    "bore_mm": 6.2,
+    "wall_mm": 2.5
+   },
+   "socket_j": {
+    "depth_mm": 15.0,
+    "bore_mm": 6.2,
+    "wall_mm": 2.5
+   }
+  },
+  {
+   "i": 9,
+   "j": 12,
+   "section": "tube6x4",
+   "role": "cage",
+   "name": "tube 9-12",
+   "socket_i": {
+    "depth_mm": 15.0,
+    "bore_mm": 6.2,
+    "wall_mm": 2.5
+   },
+   "socket_j": {
+    "depth_mm": 15.0,
+    "bore_mm": 6.2,
+    "wall_mm": 2.5
+   }
+  },
+  {
+   "i": 9,
+   "j": 14,
+   "section": "tube6x4",
+   "role": "cage",
+   "name": "tube 9-14",
+   "socket_i": {
+    "depth_mm": 15.0,
+    "bore_mm": 6.2,
+    "wall_mm": 2.5
+   },
+   "socket_j": {
+    "depth_mm": 15.0,
+    "bore_mm": 6.2,
+    "wall_mm": 2.5
+   }
+  },
+  {
+   "i": 9,
+   "j": 20,
+   "section": "tube6x4",
+   "role": "cage",
+   "name": "tube 9-20",
+   "socket_i": {
+    "depth_mm": 15.0,
+    "bore_mm": 6.2,
+    "wall_mm": 2.5
+   },
+   "socket_j": {
+    "depth_mm": 15.0,
+    "bore_mm": 6.2,
+    "wall_mm": 2.5
+   }
+  },
+  {
+   "i": 10,
+   "j": 11,
+   "section": "tube6x4",
+   "role": "cage",
+   "name": "tube 10-11",
+   "socket_i": {
+    "depth_mm": 15.0,
+    "bore_mm": 6.2,
+    "wall_mm": 2.5
+   },
+   "socket_j": {
+    "depth_mm": 15.0,
+    "bore_mm": 6.2,
+    "wall_mm": 2.5
+   }
+  },
+  {
+   "i": 10,
+   "j": 13,
+   "section": "tube6x4",
+   "role": "cage",
+   "name": "tube 10-13",
+   "socket_i": {
+    "depth_mm": 15.0,
+    "bore_mm": 6.2,
+    "wall_mm": 2.5
+   },
+   "socket_j": {
+    "depth_mm": 15.0,
+    "bore_mm": 6.2,
+    "wall_mm": 2.5
+   }
+  },
+  {
+   "i": 10,
+   "j": 20,
+   "section": "tube6x4",
+   "role": "cage",
+   "name": "tube 10-20",
+   "socket_i": {
+    "depth_mm": 15.0,
+    "bore_mm": 6.2,
+    "wall_mm": 2.5
+   },
+   "socket_j": {
+    "depth_mm": 15.0,
+    "bore_mm": 6.2,
+    "wall_mm": 2.5
+   }
+  },
+  {
+   "i": 11,
+   "j": 13,
+   "section": "tube6x4",
+   "role": "cage",
+   "name": "tube 11-13",
+   "socket_i": {
+    "depth_mm": 15.0,
+    "bore_mm": 6.2,
+    "wall_mm": 2.5
+   },
+   "socket_j": {
+    "depth_mm": 15.0,
+    "bore_mm": 6.2,
+    "wall_mm": 2.5
+   }
+  },
+  {
+   "i": 11,
+   "j": 18,
+   "section": "tube6x4",
+   "role": "cage",
+   "name": "tube 11-18",
+   "socket_i": {
+    "depth_mm": 15.0,
+    "bore_mm": 6.2,
+    "wall_mm": 2.5
+   },
+   "socket_j": {
+    "depth_mm": 15.0,
+    "bore_mm": 6.2,
+    "wall_mm": 2.5
+   }
+  },
+  {
+   "i": 12,
+   "j": 14,
+   "section": "tube6x4",
+   "role": "cage",
+   "name": "tube 12-14",
+   "socket_i": {
+    "depth_mm": 15.0,
+    "bore_mm": 6.2,
+    "wall_mm": 2.5
+   },
+   "socket_j": {
+    "depth_mm": 15.0,
+    "bore_mm": 6.2,
+    "wall_mm": 2.5
+   }
+  },
+  {
+   "i": 12,
+   "j": 19,
+   "section": "tube6x4",
+   "role": "cage",
+   "name": "tube 12-19",
+   "socket_i": {
+    "depth_mm": 15.0,
+    "bore_mm": 6.2,
+    "wall_mm": 2.5
+   },
+   "socket_j": {
+    "depth_mm": 15.0,
+    "bore_mm": 6.2,
+    "wall_mm": 2.5
+   }
+  },
+  {
+   "i": 13,
+   "j": 14,
+   "section": "tube6x4",
+   "role": "cage",
+   "name": "tube 13-14",
+   "socket_i": {
+    "depth_mm": 15.0,
+    "bore_mm": 6.2,
+    "wall_mm": 2.5
+   },
+   "socket_j": {
+    "depth_mm": 15.0,
+    "bore_mm": 6.2,
+    "wall_mm": 2.5
+   }
+  },
+  {
+   "i": 13,
+   "j": 20,
+   "section": "tube6x4",
+   "role": "cage",
+   "name": "tube 13-20",
+   "socket_i": {
+    "depth_mm": 15.0,
+    "bore_mm": 6.2,
+    "wall_mm": 2.5
+   },
+   "socket_j": {
+    "depth_mm": 15.0,
+    "bore_mm": 6.2,
+    "wall_mm": 2.5
+   }
+  },
+  {
+   "i": 14,
+   "j": 20,
+   "section": "tube6x4",
+   "role": "cage",
+   "name": "tube 14-20",
+   "socket_i": {
+    "depth_mm": 15.0,
+    "bore_mm": 6.2,
+    "wall_mm": 2.5
+   },
+   "socket_j": {
+    "depth_mm": 15.0,
+    "bore_mm": 6.2,
+    "wall_mm": 2.5
+   }
+  },
+  {
+   "i": 15,
+   "j": 16,
+   "section": "tube6x4",
+   "role": "cage",
+   "name": "tube 15-16",
+   "socket_i": {
+    "depth_mm": 15.0,
+    "bore_mm": 6.2,
+    "wall_mm": 2.5
+   },
+   "socket_j": {
+    "depth_mm": 15.0,
+    "bore_mm": 6.2,
+    "wall_mm": 2.5
+   }
+  },
+  {
+   "i": 15,
+   "j": 17,
+   "section": "tube6x4",
+   "role": "cage",
+   "name": "tube 15-17",
+   "socket_i": {
+    "depth_mm": 15.0,
+    "bore_mm": 6.2,
+    "wall_mm": 2.5
+   },
+   "socket_j": {
+    "depth_mm": 15.0,
+    "bore_mm": 6.2,
+    "wall_mm": 2.5
+   }
+  },
+  {
+   "i": 15,
+   "j": 18,
+   "section": "tube6x4",
+   "role": "cage",
+   "name": "tube 15-18",
+   "socket_i": {
+    "depth_mm": 15.0,
+    "bore_mm": 6.2,
+    "wall_mm": 2.5
+   },
+   "socket_j": {
+    "depth_mm": 15.0,
+    "bore_mm": 6.2,
+    "wall_mm": 2.5
+   }
+  },
+  {
+   "i": 16,
+   "j": 17,
+   "section": "tube6x4",
+   "role": "cage",
+   "name": "tube 16-17",
+   "socket_i": {
+    "depth_mm": 15.0,
+    "bore_mm": 6.2,
+    "wall_mm": 2.5
+   },
+   "socket_j": {
+    "depth_mm": 15.0,
+    "bore_mm": 6.2,
+    "wall_mm": 2.5
+   }
+  },
+  {
+   "i": 16,
+   "j": 19,
+   "section": "tube6x4",
+   "role": "cage",
+   "name": "tube 16-19",
+   "socket_i": {
+    "depth_mm": 15.0,
+    "bore_mm": 6.2,
+    "wall_mm": 2.5
+   },
+   "socket_j": {
+    "depth_mm": 15.0,
+    "bore_mm": 6.2,
+    "wall_mm": 2.5
+   }
+  },
+  {
+   "i": 17,
+   "j": 18,
+   "section": "tube6x4",
+   "role": "cage",
+   "name": "tube 17-18",
+   "socket_i": {
+    "depth_mm": 15.0,
+    "bore_mm": 6.2,
+    "wall_mm": 2.5
+   },
+   "socket_j": {
+    "depth_mm": 15.0,
+    "bore_mm": 6.2,
+    "wall_mm": 2.5
+   }
+  },
+  {
+   "i": 17,
+   "j": 19,
+   "section": "tube6x4",
+   "role": "cage",
+   "name": "tube 17-19",
+   "socket_i": {
+    "depth_mm": 15.0,
+    "bore_mm": 6.2,
+    "wall_mm": 2.5
+   },
+   "socket_j": {
+    "depth_mm": 15.0,
+    "bore_mm": 6.2,
+    "wall_mm": 2.5
+   }
+  },
+  {
+   "i": 18,
+   "j": 19,
+   "section": "tube6x4",
+   "role": "cage",
+   "name": "tube 18-19",
+   "socket_i": {
+    "depth_mm": 15.0,
+    "bore_mm": 6.2,
+    "wall_mm": 2.5
+   },
+   "socket_j": {
+    "depth_mm": 15.0,
+    "bore_mm": 6.2,
+    "wall_mm": 2.5
+   }
+  },
+  {
+   "i": 22,
+   "j": 2,
+   "section": "rod3",
+   "role": "truss",
+   "name": "spoke 1.1",
+   "socket_i": {
+    "depth_mm": 10.0,
+    "bore_mm": 3.2,
+    "wall_mm": 2.5
+   },
+   "socket_j": {
+    "depth_mm": 10.0,
+    "bore_mm": 3.2,
+    "wall_mm": 2.5
+   }
+  },
+  {
+   "i": 22,
+   "j": 18,
+   "section": "rod3",
+   "role": "truss",
+   "name": "spoke 1.3",
+   "socket_i": {
+    "depth_mm": 10.0,
+    "bore_mm": 3.2,
+    "wall_mm": 2.5
+   },
+   "socket_j": {
+    "depth_mm": 10.0,
+    "bore_mm": 3.2,
+    "wall_mm": 2.5
+   }
+  },
+  {
+   "i": 23,
+   "j": 2,
+   "section": "rod3",
+   "role": "truss",
+   "name": "spoke 4.1",
+   "socket_i": {
+    "depth_mm": 10.0,
+    "bore_mm": 3.2,
+    "wall_mm": 2.5
+   },
+   "socket_j": {
+    "depth_mm": 10.0,
+    "bore_mm": 3.2,
+    "wall_mm": 2.5
+   }
+  },
+  {
+   "i": 23,
+   "j": 19,
+   "section": "rod3",
+   "role": "truss",
+   "name": "spoke 4.3",
+   "socket_i": {
+    "depth_mm": 10.0,
+    "bore_mm": 3.2,
+    "wall_mm": 2.5
+   },
+   "socket_j": {
+    "depth_mm": 10.0,
+    "bore_mm": 3.2,
+    "wall_mm": 2.5
+   }
+  },
+  {
+   "i": 24,
+   "j": 7,
+   "section": "rod3",
+   "role": "tie",
+   "name": "core tie front.1",
+   "socket_i": {
+    "depth_mm": 10.0,
+    "bore_mm": 3.2,
+    "wall_mm": 2.5
+   },
+   "socket_j": {
+    "depth_mm": 10.0,
+    "bore_mm": 3.2,
+    "wall_mm": 2.5
+   }
+  },
+  {
+   "i": 25,
+   "j": 17,
+   "section": "rod3",
+   "role": "tie",
+   "name": "core tie front.2",
+   "socket_i": {
+    "depth_mm": 10.0,
+    "bore_mm": 3.2,
+    "wall_mm": 2.5
+   },
+   "socket_j": {
+    "depth_mm": 10.0,
+    "bore_mm": 3.2,
+    "wall_mm": 2.5
+   }
+  },
+  {
+   "i": 26,
+   "j": 13,
+   "section": "rod3",
+   "role": "tie",
+   "name": "core tie rear.1",
+   "socket_i": {
+    "depth_mm": 10.0,
+    "bore_mm": 3.2,
+    "wall_mm": 2.5
+   },
+   "socket_j": {
+    "depth_mm": 10.0,
+    "bore_mm": 3.2,
+    "wall_mm": 2.5
+   }
+  },
+  {
+   "i": 27,
+   "j": 14,
+   "section": "rod3",
+   "role": "tie",
+   "name": "core tie rear.2",
+   "socket_i": {
+    "depth_mm": 10.0,
+    "bore_mm": 3.2,
+    "wall_mm": 2.5
+   },
+   "socket_j": {
+    "depth_mm": 10.0,
+    "bore_mm": 3.2,
+    "wall_mm": 2.5
+   }
+  },
+  {
+   "i": 28,
+   "j": 11,
+   "section": "rod3",
+   "role": "tie",
+   "name": "core tie left.1",
+   "socket_i": {
+    "depth_mm": 10.0,
+    "bore_mm": 3.2,
+    "wall_mm": 2.5
+   },
+   "socket_j": {
+    "depth_mm": 10.0,
+    "bore_mm": 3.2,
+    "wall_mm": 2.5
+   }
+  },
+  {
+   "i": 28,
+   "j": 13,
+   "section": "rod3",
+   "role": "tie",
+   "name": "core tie left.2",
+   "socket_i": {
+    "depth_mm": 10.0,
+    "bore_mm": 3.2,
+    "wall_mm": 2.5
+   },
+   "socket_j": {
+    "depth_mm": 10.0,
+    "bore_mm": 3.2,
+    "wall_mm": 2.5
+   }
+  },
+  {
+   "i": 29,
+   "j": 12,
+   "section": "rod3",
+   "role": "tie",
+   "name": "core tie right.1",
+   "socket_i": {
+    "depth_mm": 10.0,
+    "bore_mm": 3.2,
+    "wall_mm": 2.5
+   },
+   "socket_j": {
+    "depth_mm": 10.0,
+    "bore_mm": 3.2,
+    "wall_mm": 2.5
+   }
+  },
+  {
+   "i": 29,
+   "j": 14,
+   "section": "rod3",
+   "role": "tie",
+   "name": "core tie right.2",
+   "socket_i": {
+    "depth_mm": 10.0,
+    "bore_mm": 3.2,
+    "wall_mm": 2.5
+   },
+   "socket_j": {
+    "depth_mm": 10.0,
+    "bore_mm": 3.2,
+    "wall_mm": 2.5
+   }
+  },
+  {
+   "i": 30,
+   "j": 4,
+   "section": "rod3",
+   "role": "tie",
+   "name": "bay tie +1+1.2",
+   "socket_i": {
+    "depth_mm": 10.0,
+    "bore_mm": 3.2,
+    "wall_mm": 2.5
+   },
+   "socket_j": {
+    "depth_mm": 10.0,
+    "bore_mm": 3.2,
+    "wall_mm": 2.5
+   }
+  },
+  {
+   "i": 31,
+   "j": 0,
+   "section": "rod3",
+   "role": "tie",
+   "name": "bay tie +1-1.2",
+   "socket_i": {
+    "depth_mm": 10.0,
+    "bore_mm": 3.2,
+    "wall_mm": 2.5
+   },
+   "socket_j": {
+    "depth_mm": 10.0,
+    "bore_mm": 3.2,
+    "wall_mm": 2.5
+   }
+  },
+  {
+   "i": 32,
+   "j": 3,
+   "section": "rod3",
+   "role": "tie",
+   "name": "bay tie -1+1.2",
+   "socket_i": {
+    "depth_mm": 10.0,
+    "bore_mm": 3.2,
+    "wall_mm": 2.5
+   },
+   "socket_j": {
+    "depth_mm": 10.0,
+    "bore_mm": 3.2,
+    "wall_mm": 2.5
+   }
+  },
+  {
+   "i": 33,
+   "j": 1,
+   "section": "rod3",
+   "role": "tie",
+   "name": "bay tie -1-1.2",
+   "socket_i": {
+    "depth_mm": 10.0,
+    "bore_mm": 3.2,
+    "wall_mm": 2.5
+   },
+   "socket_j": {
+    "depth_mm": 10.0,
+    "bore_mm": 3.2,
+    "wall_mm": 2.5
+   }
+  },
+  {
+   "i": 34,
+   "j": 15,
+   "section": "rod3",
+   "role": "boom",
+   "name": "head rod +1",
+   "socket_i": {
+    "depth_mm": 10.0,
+    "bore_mm": 3.2,
+    "wall_mm": 2.5
+   },
+   "socket_j": {
+    "depth_mm": 10.0,
+    "bore_mm": 3.2,
+    "wall_mm": 2.5
+   }
+  },
+  {
+   "i": 35,
+   "j": 16,
+   "section": "rod3",
+   "role": "boom",
+   "name": "head rod -1",
+   "socket_i": {
+    "depth_mm": 10.0,
+    "bore_mm": 3.2,
+    "wall_mm": 2.5
+   },
+   "socket_j": {
+    "depth_mm": 10.0,
+    "bore_mm": 3.2,
+    "wall_mm": 2.5
+   }
+  },
+  {
+   "i": 13,
+   "j": 21,
+   "section": "rod3",
+   "role": "tie",
+   "name": "camera rod 13",
+   "socket_i": {
+    "depth_mm": 10.0,
+    "bore_mm": 3.2,
+    "wall_mm": 2.5
+   },
+   "socket_j": {
+    "depth_mm": 10.0,
+    "bore_mm": 3.2,
+    "wall_mm": 2.5
+   }
+  },
+  {
+   "i": 14,
+   "j": 21,
+   "section": "rod3",
+   "role": "tie",
+   "name": "camera rod 14",
+   "socket_i": {
+    "depth_mm": 10.0,
+    "bore_mm": 3.2,
+    "wall_mm": 2.5
+   },
+   "socket_j": {
+    "depth_mm": 10.0,
+    "bore_mm": 3.2,
+    "wall_mm": 2.5
+   }
+  },
+  {
+   "i": 20,
+   "j": 21,
+   "section": "rod3",
+   "role": "tie",
+   "name": "camera rod 20",
+   "socket_i": {
+    "depth_mm": 10.0,
+    "bore_mm": 3.2,
+    "wall_mm": 2.5
+   },
+   "socket_j": {
+    "depth_mm": 10.0,
+    "bore_mm": 3.2,
+    "wall_mm": 2.5
+   }
+  },
+  {
+   "i": 37,
+   "j": 22,
+   "section": "arm_2tubes",
+   "role": "arm",
+   "name": "arm 1 inboard",
+   "socket_i": null,
+   "socket_j": null
+  },
+  {
+   "i": 22,
+   "j": 38,
+   "section": "arm_2tubes",
+   "role": "arm",
+   "name": "arm 1 outboard",
+   "socket_i": null,
+   "socket_j": null
+  },
+  {
+   "i": 39,
+   "j": 40,
+   "section": "arm_petg",
+   "role": "arm",
+   "name": "arm 2 inboard",
+   "socket_i": null,
+   "socket_j": null
+  },
+  {
+   "i": 41,
+   "j": 42,
+   "section": "arm_petg",
+   "role": "arm",
+   "name": "arm 3 inboard",
+   "socket_i": null,
+   "socket_j": null
+  },
+  {
+   "i": 43,
+   "j": 23,
+   "section": "arm_2tubes",
+   "role": "arm",
+   "name": "arm 4 inboard",
+   "socket_i": null,
+   "socket_j": null
+  },
+  {
+   "i": 23,
+   "j": 44,
+   "section": "arm_2tubes",
+   "role": "arm",
+   "name": "arm 4 outboard",
+   "socket_i": null,
+   "socket_j": null
+  }
+ ],
+ "springs": [],
+ "rigid_bodies": [
+  {
+   "name": "core",
+   "mass_g": 1961.7,
+   "cg": [
+    6.2919,
+    11.064,
+    -16.9997
+   ],
+   "I_gmm2": null,
+   "nodes": [
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    36,
+    37,
+    39,
+    41,
+    43
+   ]
+  },
+  {
+   "name": "head",
+   "mass_g": 336.2,
+   "cg": [
+    345.9393,
+    0.0205,
+    32.8929
+   ],
+   "I_gmm2": null,
+   "nodes": [
+    17,
+    34,
+    35,
+    45
+   ]
+  }
+ ],
+ "masses": [
+  {
+   "node": 0,
+   "mass_g": 18.5377,
+   "what": "lumped (repo cage_loads.build)"
+  },
+  {
+   "node": 1,
+   "mass_g": 26.2896,
+   "what": "lumped (repo cage_loads.build)"
+  },
+  {
+   "node": 2,
+   "mass_g": 25.903,
+   "what": "lumped (repo cage_loads.build)"
+  },
+  {
+   "node": 3,
+   "mass_g": 26.2896,
+   "what": "lumped (repo cage_loads.build)"
+  },
+  {
+   "node": 4,
+   "mass_g": 18.5377,
+   "what": "lumped (repo cage_loads.build)"
+  },
+  {
+   "node": 5,
+   "mass_g": 31.3604,
+   "what": "lumped (repo cage_loads.build)"
+  },
+  {
+   "node": 6,
+   "mass_g": 26.6881,
+   "what": "lumped (repo cage_loads.build)"
+  },
+  {
+   "node": 7,
+   "mass_g": 45.9226,
+   "what": "lumped (repo cage_loads.build)"
+  },
+  {
+   "node": 8,
+   "mass_g": 26.6881,
+   "what": "lumped (repo cage_loads.build)"
+  },
+  {
+   "node": 9,
+   "mass_g": 30.4267,
+   "what": "lumped (repo cage_loads.build)"
+  },
+  {
+   "node": 10,
+   "mass_g": 30.4267,
+   "what": "lumped (repo cage_loads.build)"
+  },
+  {
+   "node": 11,
+   "mass_g": 50.0648,
+   "what": "lumped (repo cage_loads.build)"
+  },
+  {
+   "node": 12,
+   "mass_g": 50.0648,
+   "what": "lumped (repo cage_loads.build)"
+  },
+  {
+   "node": 13,
+   "mass_g": 44.1621,
+   "what": "lumped (repo cage_loads.build)"
+  },
+  {
+   "node": 14,
+   "mass_g": 44.1621,
+   "what": "lumped (repo cage_loads.build)"
+  },
+  {
+   "node": 15,
+   "mass_g": 31.1384,
+   "what": "lumped (repo cage_loads.build)"
+  },
+  {
+   "node": 16,
+   "mass_g": 31.1384,
+   "what": "lumped (repo cage_loads.build)"
+  },
+  {
+   "node": 17,
+   "mass_g": 15.9487,
+   "what": "lumped (repo cage_loads.build)"
+  },
+  {
+   "node": 18,
+   "mass_g": 44.6231,
+   "what": "lumped (repo cage_loads.build)"
+  },
+  {
+   "node": 19,
+   "mass_g": 44.6231,
+   "what": "lumped (repo cage_loads.build)"
+  },
+  {
+   "node": 20,
+   "mass_g": 27.6995,
+   "what": "lumped (repo cage_loads.build)"
+  },
+  {
+   "node": 21,
+   "mass_g": 31.4002,
+   "what": "lumped (repo cage_loads.build)"
+  },
+  {
+   "node": 22,
+   "mass_g": 11.033,
+   "what": "lumped (repo cage_loads.build)"
+  },
+  {
+   "node": 23,
+   "mass_g": 11.033,
+   "what": "lumped (repo cage_loads.build)"
+  },
+  {
+   "node": 24,
+   "mass_g": 2.4748,
+   "what": "lumped (repo cage_loads.build)"
+  },
+  {
+   "node": 25,
+   "mass_g": 3.9756,
+   "what": "lumped (repo cage_loads.build)"
+  },
+  {
+   "node": 26,
+   "mass_g": 3.9219,
+   "what": "lumped (repo cage_loads.build)"
+  },
+  {
+   "node": 27,
+   "mass_g": 3.9219,
+   "what": "lumped (repo cage_loads.build)"
+  },
+  {
+   "node": 28,
+   "mass_g": 8.8353,
+   "what": "lumped (repo cage_loads.build)"
+  },
+  {
+   "node": 29,
+   "mass_g": 8.8353,
+   "what": "lumped (repo cage_loads.build)"
+  },
+  {
+   "node": 30,
+   "mass_g": 2.31,
+   "what": "lumped (repo cage_loads.build)"
+  },
+  {
+   "node": 31,
+   "mass_g": 2.31,
+   "what": "lumped (repo cage_loads.build)"
+  },
+  {
+   "node": 32,
+   "mass_g": 2.4918,
+   "what": "lumped (repo cage_loads.build)"
+  },
+  {
+   "node": 33,
+   "mass_g": 2.4918,
+   "what": "lumped (repo cage_loads.build)"
+  },
+  {
+   "node": 34,
+   "mass_g": 2.1803,
+   "what": "lumped (repo cage_loads.build)"
+  },
+  {
+   "node": 35,
+   "mass_g": 2.1803,
+   "what": "lumped (repo cage_loads.build)"
+  },
+  {
+   "node": 37,
+   "mass_g": 6.0,
+   "what": "lumped (repo cage_loads.build)"
+  },
+  {
+   "node": 38,
+   "mass_g": 91.0,
+   "what": "lumped (repo cage_loads.build)"
+  },
+  {
+   "node": 39,
+   "mass_g": 48.45,
+   "what": "lumped (repo cage_loads.build)"
+  },
+  {
+   "node": 40,
+   "mass_g": 139.45,
+   "what": "lumped (repo cage_loads.build)"
+  },
+  {
+   "node": 41,
+   "mass_g": 48.45,
+   "what": "lumped (repo cage_loads.build)"
+  },
+  {
+   "node": 42,
+   "mass_g": 139.45,
+   "what": "lumped (repo cage_loads.build)"
+  },
+  {
+   "node": 43,
+   "mass_g": 6.0,
+   "what": "lumped (repo cage_loads.build)"
+  },
+  {
+   "node": 44,
+   "mass_g": 91.0,
+   "what": "lumped (repo cage_loads.build)"
+  }
+ ],
+ "contact_nodes": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17,
+  18,
+  19,
+  20,
+  21
+ ],
+ "landing_nodes": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5
+ ],
+ "protected": [
+  {
+   "name": "prop 1",
+   "node": 38,
+   "clearance_mm": 20.3,
+   "disc": {
+    "centre": [
+     205.9703444712057,
+     139.5,
+     82.0
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "r_mm": 127.0,
+    "half_h_mm": 7.0
+   }
+  },
+  {
+   "name": "prop 2",
+   "node": 40,
+   "clearance_mm": 20.3,
+   "disc": {
+    "centre": [
+     -73.02965552879432,
+     139.5,
+     82.0
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "r_mm": 127.0,
+    "half_h_mm": 7.0
+   }
+  },
+  {
+   "name": "prop 3",
+   "node": 42,
+   "clearance_mm": 20.3,
+   "disc": {
+    "centre": [
+     -73.02965552879432,
+     -139.5,
+     82.0
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "r_mm": 127.0,
+    "half_h_mm": 7.0
+   }
+  },
+  {
+   "name": "prop 4",
+   "node": 44,
+   "clearance_mm": 20.3,
+   "disc": {
+    "centre": [
+     205.9703444712057,
+     -139.5,
+     82.0
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "r_mm": 127.0,
+    "half_h_mm": 7.0
+   }
+  }
+ ],
+ "capacities": {
+  "socket_shear_MPa": 10.0,
+  "socket_bearing_MPa": 40.0,
+  "node_MPa": 40.0,
+  "decoupler_N": null
+ },
+ "pods": [
+  {
+   "name": "motor 1",
+   "node": 38,
+   "axis": [
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "name": "motor 2",
+   "node": 40,
+   "axis": [
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "name": "motor 3",
+   "node": 42,
+   "axis": [
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "name": "motor 4",
+   "node": 44,
+   "axis": [
+    0,
+    0,
+    1
+   ]
+  }
+ ],
+ "sensors": [
+  {
+   "name": "head (L2 + 2 cameras)",
+   "body": "head",
+   "min_hz": 100
+  },
+  {
+   "name": "FC (on the core)",
+   "body": "core",
+   "min_hz": 100
+  }
+ ],
+ "tags": {
+  "geometry": "C",
+  "masses": "E",
+  "loads": "F"
+ }
+}

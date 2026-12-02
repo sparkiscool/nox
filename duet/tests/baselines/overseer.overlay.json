@@ -1,0 +1,79 @@
+{
+ "note": "Overseer baseline overlay (Duet harness): only the props list (the swept discs r 127 at z 82 over each motor, tools/props.py, overseer.cage.json motors_xy); the manifest's protect flags, openings, cg_ref and cage_shell are Spark's own. T6 adds the swept discs as protected parts (the blade meshes are the look, not the keep-out: tools/props.py).",
+ "set": {
+  "props": [
+   {
+    "centre": [
+     205.9703444712057,
+     139.5,
+     82.0
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "r_mm": 127.0,
+    "h_mm": 1.0,
+    "motor": "motor_1",
+    "hub_r_mm": 13.85,
+    "tag": "C",
+    "src": "systems/overseer.cage.json motors_xy, tools/props.py R_TIP 127 / Z_PROP 82; hub r = motor_1 mesh radius (M)"
+   },
+   {
+    "centre": [
+     -73.02965552879432,
+     139.5,
+     82.0
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "r_mm": 127.0,
+    "h_mm": 1.0,
+    "motor": "motor_2",
+    "hub_r_mm": 13.85,
+    "tag": "C",
+    "src": "systems/overseer.cage.json motors_xy, tools/props.py R_TIP 127 / Z_PROP 82; hub r = motor_1 mesh radius (M)"
+   },
+   {
+    "centre": [
+     -73.02965552879432,
+     -139.5,
+     82.0
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "r_mm": 127.0,
+    "h_mm": 1.0,
+    "motor": "motor_3",
+    "hub_r_mm": 13.85,
+    "tag": "C",
+    "src": "systems/overseer.cage.json motors_xy, tools/props.py R_TIP 127 / Z_PROP 82; hub r = motor_1 mesh radius (M)"
+   },
+   {
+    "centre": [
+     205.9703444712057,
+     -139.5,
+     82.0
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "r_mm": 127.0,
+    "h_mm": 1.0,
+    "motor": "motor_4",
+    "hub_r_mm": 13.85,
+    "tag": "C",
+    "src": "systems/overseer.cage.json motors_xy, tools/props.py R_TIP 127 / Z_PROP 82; hub r = motor_1 mesh radius (M)"
+   }
+  ]
+ }
+}
