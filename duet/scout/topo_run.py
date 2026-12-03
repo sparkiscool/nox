@@ -26,8 +26,10 @@ import manifold3d as mf                  # noqa: E402
 # 09:20 (smokes on a box the other workers keep at a load of 6 on 4 cores): head at 1.6 read 40 s / it light and 125-180 held on 51k
 # dofs, B3 at 1.8 30 / 92 on 33k; the direct solve grows ~ dofs^2, so the big ones go to multigrid and a coarser h (DEFAULT).
 H_DEFAULT = dict(T0=1.25, T2=1.25, M1=1.1, M3=1.1, M7=1.0, B0=1.1, B1=1.5, B2=1.1, B3=2.0, B7=1.3, pod1=1.2, pod2=1.2,
-                 core=3.0, head=1.8, cradle=1.4)
-BACKEND = dict(core="mg", head="mg", B3="mg", B1="mg")
+                 core=3.0, head=2.0, cradle=1.4)
+# 10:40: multigrid off again (DEFAULT direct): on these grids (odd sizes, one level) its CG hit 300 iterations with residuals up to
+# 12 (B3 pass 1), 8.8 (B1 smoke), 5.0 (head), 2.3 (core), so those solves were wrong; direct splu is exact, B3 at h 2.0 is 24k dofs.
+BACKEND = {}
 # DEFAULT pass-1 time box (3 Dec): every part must end by 13:30 UTC on two or three shared cores, so each beta stage stops at 15
 # iterations (engine default min 10 / max 35) and each held stage at 20 (default 50; the engine notes a held run needs ~15 more).
 # A part whose field is still moving then is built as it stands and gated like any other; pass 2 lifts the caps where time allows.
@@ -136,7 +138,7 @@ def main():
         del p0
     # DEFAULT audit "warn" (3 Dec): the Duet's drawn bodies are interfaces only (collars, seats, pads, contact skins), yet on these small
     # nodes they are over the audit's 30 % drawn share (M7 61 %: the collars are most of a node); every audit finding stays in result.json
-    base = dict(audit="warn", backend=BACKEND.get(a.part, "auto"))
+    base = dict(audit="warn", backend=BACKEND.get(a.part, "direct"))
     if not a.smoke:
         base.update(PASS_CAPS)
     sets = dict(base, **parse_sets(a.set))

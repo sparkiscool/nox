@@ -50,7 +50,7 @@ def smoke_ok(p):
     s = json.load(open(sm))
     if s.get("status") == "refused" or not TE.estimate(os.path.dirname(sm)):     # a refused smoke has no rates: smoke again
         return False
-    return s.get("h") == H_DEFAULT.get(p, NODE_H) and (s.get("backend") or "auto") == BACKEND.get(p, "auto")
+    return s.get("h") == H_DEFAULT.get(p, NODE_H) and (s.get("backend") or "auto") != "mg"
 
 
 def main():
@@ -78,7 +78,7 @@ def main():
         while pgrep(f"topo_run.py {p} --pass pass1 --smoke"):      # a smoke an earlier queue started: wait for it
             time.sleep(20)
         if not smoke_ok(p):
-            log(f"{p}: smoke (h {H_DEFAULT.get(p, NODE_H)}, backend {BACKEND.get(p, 'auto')})")
+            log(f"{p}: smoke (h {H_DEFAULT.get(p, NODE_H)}, backend direct)")
             subprocess.run([sys.executable, os.path.join(HERE, "topo_run.py"), p, "--pass", "pass1", "--smoke"], cwd=ROOT, env=ENV,
                            stdout=subprocess.DEVNULL, stderr=open(os.path.join(RUNS, f"_{p}_smoke.err"), "w"))
         if not os.path.exists(os.path.join(sd, "summary.json")):
