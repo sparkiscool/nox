@@ -1281,8 +1281,9 @@ def _latch_pack_v5(D, p):
     # ---- cartridge: top frame with the cone boss, sole, end walls, the plug clamp, two snap arms
     cart = [G.diff(G.rbox([xp - L / 2 - tc, -Wo, zt], [xp + L / 2 + tc, Wo, zt + tc], 1.0),
                    [G.rbox([xa_, -W / 2 + 7, zt - 1], [xb_, W / 2 - 7, zt + tc + 1], 3.0) for xa_, xb_ in
-                    ((xp - L / 2 + 8, xp - 16.0), (xp + 16.0, xp + L / 2 - 8))]),
-            G.diff(G.cyl([xp, 0, zt + 1.0], [xp, 0, zc0 - 3.7], 9.0, 9.0), [G.cyl([xp, 0, zt + tc], [xp, 0, zc0 - 5.0], 6.6, 6.6)]),   # wall 2.4, the bore stops 1.3 under the cap
+                    ((xp - L / 2 + 8, xp - 16.0), (xp + 16.0, xp + L / 2 - 8))]
+                   + [G.cyl([xp, 0, zt - 1.0], [xp, 0, zt + tc + 1.0], 6.6, 6.6)]),     # the boss's bore opens through the frame
+            G.diff(G.cyl([xp, 0, zt + 1.0], [xp, 0, zc0 - 3.7], 9.0, 9.0), [G.cyl([xp, 0, zt - 1.0], [xp, 0, zc0 - 5.0], 6.6, 6.6)]),   # (no sealed void); wall 2.4, the bore stops 1.3 under the cap
             G.cyl([xp, 0, zc0 - 3.7], [xp, 0, zc0 - 1.0], 9.2, 5.2),   # the boss: a 2.4-wall column, closed 1.3 under a 2.7 cone cap in the
                                                                        # carrier's seat (no lump on the 2.4 frame: solid check)
             G.diff(G.rbox([xp - L / 2 - tc, -Wo, zbk - tc], [xp + L / 2 + tc, Wo, zbk], 1.0),
