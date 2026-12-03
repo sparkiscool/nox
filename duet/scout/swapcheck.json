@@ -1,48 +1,64 @@
 {
  "drop": {
-  "clear_mm": 14.75,
-  "part": "carbon rods: tie (6)",
+  "clear_mm": 16.45,
+  "part": "flow MTF-02P",
   "at": [
-   0.0,
-   33.3,
-   -20.6
+   37.0,
+   -7.0,
+   -26.0
   ],
   "z_from": -20.5,
   "outline": [
    [
-    -81.2,
-    5.0
+    -76.9,
+    -16.0
    ],
    [
-    -81.2,
-    -5.0
+    -6.9,
+    -16.0
    ],
    [
-    -71.8,
-    -18.5
+    -6.9,
+    16.0
    ],
    [
-    2.2,
-    -18.5
-   ],
-   [
-    11.6,
-    -5.0
-   ],
-   [
-    11.6,
-    5.0
-   ],
-   [
-    2.2,
-    18.5
-   ],
-   [
-    -71.8,
-    18.5
+    -76.9,
+    16.0
    ]
   ],
-  "pass_": true
+  "pass_": true,
+  "unplug_first": [
+   {
+    "clear_mm": 16.45,
+    "part": "flow MTF-02P",
+    "at": [
+     37.0,
+     -7.0,
+     -26.0
+    ],
+    "z_from": -22.5,
+    "outline": [
+     [
+      12.4,
+      -7.8
+     ],
+     [
+      20.5,
+      -7.8
+     ],
+     [
+      20.5,
+      7.8
+     ],
+     [
+      12.4,
+      7.8
+     ]
+    ],
+    "pass_": true,
+    "name": "XT60 plug"
+   }
+  ]
  },
  "feet": {
   "margin_mm": 9.81,
@@ -85,9 +101,9 @@
    274.1
   ],
   "footprint_area_cm2": 779.0,
-  "cg_height_mm": 57.7,
+  "cg_height_mm": 57.6,
   "cg_to_edge_mm": 136.9,
-  "tip_deg": 67.1
+  "tip_deg": 67.2
  },
  "contact": {
   "B0": {
@@ -134,9 +150,100 @@
  "flow_field": {
   "sensor": "flow MTF-02P",
   "half_angle_deg": 20.0,
-  "least_deg": 51.8,
-  "part": "pack cartridge",
-  "margin_deg": 31.8,
+  "least_deg": 61.1,
+  "part": "battery 4S 1500",
+  "margin_deg": 41.1,
   "pass_": true
+ },
+ "slide": {
+  "gap_mm": 1.0,
+  "at": [
+   -77.9,
+   12.0,
+   -35.0
+  ],
+  "from_z": -23.0,
+  "pass_": true
+ },
+ "envelope": {
+  "size_mm": [
+   70.0,
+   35.5,
+   36.5
+  ],
+  "src": "Amazon B07Y68JX7H listing (Zeee 4S 1500 120C), +-2 (listing)",
+  "slide": {
+   "gap_mm": 1.0,
+   "at": [
+    -62.9,
+    18.8,
+    -35.0
+   ],
+   "from_z": -23.0,
+   "pass_": true
+  },
+  "drop": {
+   "clear_mm": 16.45,
+   "part": "flow MTF-02P",
+   "at": [
+    37.0,
+    -7.0,
+    -26.0
+   ],
+   "z_from": -20.5,
+   "outline": [
+    [
+     -76.9,
+     -17.8
+    ],
+    [
+     -6.9,
+     -17.8
+    ],
+    [
+     -6.9,
+     17.8
+    ],
+    [
+     -76.9,
+     17.8
+    ]
+   ],
+   "pass_": true,
+   "unplug_first": [
+    {
+     "clear_mm": 16.45,
+     "part": "flow MTF-02P",
+     "at": [
+      37.0,
+      -7.0,
+      -26.0
+     ],
+     "z_from": -22.5,
+     "outline": [
+      [
+       12.4,
+       -7.8
+      ],
+      [
+       20.5,
+       -7.8
+      ],
+      [
+       20.5,
+       7.8
+      ],
+      [
+       12.4,
+       7.8
+      ]
+     ],
+     "pass_": true,
+     "name": "XT60 plug"
+    }
+   ]
+  },
+  "bottom_over_floor_mm": 13.57,
+  "bottom_z": -59.5
  }
 }

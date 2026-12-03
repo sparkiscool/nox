@@ -1052,11 +1052,11 @@
    "group": "pods",
    "color": "#e8e4da",
    "note": "motor pad 2.5 mm on its floor rods: M2 x 5 on the 16 mm diagonal, shaft relief",
-   "mass_g": 4.05,
+   "mass_g": 4.06,
    "cg": [
-    -71.82,
-    71.54,
-    -3.89
+    -71.87,
+    71.49,
+    -3.91
    ],
    "mesh": "/home/user/nox/.claude/worktrees/agent-ae5266402b326a21c/duet/scout/meshes/motor_pod_2.stl"
   },
@@ -1070,11 +1070,11 @@
    "group": "pods",
    "color": "#e8e4da",
    "note": "motor pad 2.5 mm on its floor rods: M2 x 5 on the 16 mm diagonal, shaft relief",
-   "mass_g": 4.05,
+   "mass_g": 4.06,
    "cg": [
-    -71.82,
-    71.54,
-    -3.89
+    -71.87,
+    71.49,
+    -3.91
    ],
    "mesh": "/home/user/nox/.claude/worktrees/agent-ae5266402b326a21c/duet/scout/meshes/motor_pod_2.stl",
    "pose": [
@@ -1157,33 +1157,125 @@
    "tag": "M",
    "group": "core",
    "color": "#e8e4da",
-   "note": "FC deck on M3 posts, UBEC floor, Radxa bay, end plates, the floating seat's cone, 16 sockets, boom socket",
-   "mass_g": 53.83,
+   "note": "FC deck on M3 posts, UBEC floor, Radxa bay, end plates, the pack's tray underneath (corner guides, ceiling bars, the strap's channel), the XT60's panel plate, 16 sockets, boom socket",
+   "mass_g": 59.1,
    "cg": [
-    -23.67,
-    -0.0,
-    -9.69
+    -24.77,
+    0.0,
+    -11.65
+   ],
+   "print_down": [
+    0.0,
+    0.0,
+    -1.0
    ],
    "mesh": "/home/user/nox/.claude/worktrees/agent-ae5266402b326a21c/duet/scout/meshes/core.stl"
   },
   {
-   "name": "pack cartridge",
-   "role": "structure",
-   "material": "pctg",
-   "printed": true,
+   "name": "hook-and-loop strap (E)",
+   "role": "bought",
+   "material": "bought",
+   "printed": false,
    "protect": false,
-   "tag": "M",
+   "tag": "E",
    "group": "pack",
-   "color": "#d9d2c3",
-   "note": "the pack's sled, on the pack through its charges: female cone hub, the pack's XT60 clamped in a pocket on the rear end, a snap arm with a thumb tab on each end wall (squeeze the two tabs, pull down; push up until both click)",
-   "swap": true,
-   "mass_g": 16.97,
+   "color": null,
+   "note": "20 x 450 mm hook-and-loop strap (parts list: to buy), a 221 mm loop: threaded once through the channel over the tray's bars, down both end faces of the pack, closed under it with its tail on itself (at least 150 mm of overlap); stays on the drone, opened for a swap",
+   "mass_g": 5.0,
    "cg": [
-    -37.67,
-    -0.0,
-    -31.03
+    -41.94,
+    0.0,
+    -37.5
    ],
-   "mesh": "/home/user/nox/.claude/worktrees/agent-ae5266402b326a21c/duet/scout/meshes/pack_cartridge.stl"
+   "sphere": {
+    "center": [
+     -41.94,
+     0.0,
+     -37.5
+    ],
+    "r": 0.3
+   }
+  },
+  {
+   "name": "anti-slip strip (E)",
+   "role": "bought",
+   "material": "bought",
+   "printed": false,
+   "protect": false,
+   "tag": "E",
+   "group": "core",
+   "color": null,
+   "note": "1 mm EVA or silicone strip under the three ceiling bars: the strap's preload presses the pack on it, so it does not rattle in the guides' clearance (2.75 a side for the measured pack)",
+   "mass_g": 1.0,
+   "cg": [
+    -41.94,
+    0.0,
+    -22.5
+   ],
+   "sphere": {
+    "center": [
+     -41.94,
+     0.0,
+     -22.5
+    ],
+    "r": 0.3
+   }
+  },
+  {
+   "name": "XT60E1-M (drone side)",
+   "role": "bought",
+   "material": "bought",
+   "printed": false,
+   "protect": true,
+   "tag": "E",
+   "group": "core",
+   "color": "#f4a261",
+   "note": "panel XT60E1-M (dimensions.md M: flange 27.1 x 12.1 x 3.0, screws 20.5 apart), facing down under the core's front floor on its panel plate (two M2.5), ahead of the UBEC; pigtail up into the core",
+   "mass_g": 6.0,
+   "cg": [
+    16.5,
+    0.0,
+    -20.0
+   ],
+   "mesh": "/home/user/nox/.claude/worktrees/agent-ae5266402b326a21c/duet/scout/meshes/xt60e1_m__drone_side.stl"
+  },
+  {
+   "name": "XT60E1-M pins and cups",
+   "role": "bought",
+   "material": "bought",
+   "printed": false,
+   "protect": true,
+   "tag": "E",
+   "group": "core",
+   "color": "#f4a261",
+   "note": "behind the flange: solder cups and the pigtail's ends (E)",
+   "mass_g": 2.0,
+   "cg": [
+    16.5,
+    0.0,
+    -16.05
+   ],
+   "mesh": "/home/user/nox/.claude/worktrees/agent-ae5266402b326a21c/duet/scout/meshes/xt60e1_m_pins_and_cups.stl"
+  },
+  {
+   "name": "XT60 plug",
+   "role": "bought",
+   "material": "bought",
+   "printed": false,
+   "protect": true,
+   "tag": "E",
+   "group": "core",
+   "color": "#f4a261",
+   "note": "the pack's own XT60 (female) on its lead, plugged up into the panel from below (6 mm engaged); the lead runs back to the pack's front face beside the strap. Unplugged first, then the strap opened; in flight the panel holds it, so it rides on the core",
+   "mass_g": 4.0,
+   "cg": [
+    16.5,
+    0.0,
+    -31.0
+   ],
+   "swap": true,
+   "unplug_first": true,
+   "mesh": "/home/user/nox/.claude/worktrees/agent-ae5266402b326a21c/duet/scout/meshes/xt60_plug.stl"
   },
   {
    "name": "battery 4S 1500",
@@ -1197,37 +1289,12 @@
    "note": "70 x 33 x 32, 165 g + lead 10 (dimensions.md A)",
    "mass_g": 175.0,
    "cg": [
-    -34.81,
+    -41.94,
     0.0,
-    -39.0
+    -39.5
    ],
    "swap": true,
    "mesh": "/home/user/nox/.claude/worktrees/agent-ae5266402b326a21c/duet/scout/meshes/battery_4s_1500.stl"
-  },
-  {
-   "name": "hook-and-loop strap (E)",
-   "role": "bought",
-   "material": "bought",
-   "printed": false,
-   "protect": false,
-   "tag": "E",
-   "group": "pack",
-   "color": null,
-   "note": "one strap round the pack and its sled (as v5: 5 g); stays on through charges, never threaded at the drone",
-   "mass_g": 5.0,
-   "cg": [
-    -34.81,
-    0.0,
-    -39.0
-   ],
-   "sphere": {
-    "center": [
-     -34.81,
-     0.0,
-     -39.0
-    ],
-    "r": 0.3
-   }
   },
   {
    "name": "FC MicoAir743 AIO",
@@ -1277,7 +1344,7 @@
    "note": "17 x 61 x 8 (v5's envelope), taped to the floor",
    "mass_g": 15.0,
    "cg": [
-    -16.0,
+    -19.94,
     0.0,
     -9.5
    ],
@@ -1295,66 +1362,11 @@
    "note": "antennas out of the rear plate's window, clear of the carbon",
    "mass_g": 1.0,
    "cg": [
-    -39.5,
+    -43.44,
     11.2,
     -12.0
    ],
    "mesh": "/home/user/nox/.claude/worktrees/agent-ae5266402b326a21c/duet/scout/meshes/xr2_receiver.stl"
-  },
-  {
-   "name": "XT60 plug",
-   "role": "bought",
-   "material": "bought",
-   "printed": false,
-   "protect": true,
-   "tag": "E",
-   "group": "pack",
-   "color": "#f4a261",
-   "note": "the pack's own XT60 (female), clamped upright in the cartridge's pocket, face up",
-   "mass_g": 4.0,
-   "cg": [
-    -63.76,
-    0.0,
-    -13.0
-   ],
-   "swap": true,
-   "mesh": "/home/user/nox/.claude/worktrees/agent-ae5266402b326a21c/duet/scout/meshes/xt60_plug.stl"
-  },
-  {
-   "name": "XT60E1-M (drone side)",
-   "role": "bought",
-   "material": "bought",
-   "printed": false,
-   "protect": true,
-   "tag": "E",
-   "group": "core",
-   "color": "#f4a261",
-   "note": "panel XT60E1-M (dimensions.md M: flange 27.1 x 12.1 x 3.0, screws 20.5 apart), facing down on the core's rear holder; pigtail through the rear plate's slot",
-   "mass_g": 6.0,
-   "cg": [
-    -63.76,
-    0.0,
-    -2.0
-   ],
-   "mesh": "/home/user/nox/.claude/worktrees/agent-ae5266402b326a21c/duet/scout/meshes/xt60e1_m__drone_side.stl"
-  },
-  {
-   "name": "XT60E1-M pins and cups",
-   "role": "bought",
-   "material": "bought",
-   "printed": false,
-   "protect": true,
-   "tag": "E",
-   "group": "core",
-   "color": "#f4a261",
-   "note": "behind the flange: solder cups and the pigtail's ends (E)",
-   "mass_g": 2.0,
-   "cg": [
-    -63.76,
-    0.0,
-    2.0
-   ],
-   "mesh": "/home/user/nox/.claude/worktrees/agent-ae5266402b326a21c/duet/scout/meshes/xt60e1_m_pins_and_cups.stl"
   },
   {
    "name": "screws, inserts, tape (E)",
@@ -1368,13 +1380,13 @@
    "note": "M2 / M3 screws and inserts, tape (as v5: 9 g)",
    "mass_g": 9.0,
    "cg": [
-    -11.0,
+    -12.97,
     0.0,
     -5.5
    ],
    "sphere": {
     "center": [
-     -11.0,
+     -12.97,
      0.0,
      -5.5
     ],
@@ -1713,7 +1725,7 @@
    "note": "",
    "mass_g": 2.0,
    "cg": [
-    -47.5,
+    -48.94,
     -9.0,
     -1.55
    ],
@@ -1765,10 +1777,10 @@
    "tag": "M",
    "group": "carbon",
    "color": "#222222",
-   "note": "4 tubes 3.17 x 1.83, 269 mm",
-   "mass_g": 2.2,
+   "note": "4 tubes 3.17 x 1.83, 264 mm",
+   "mass_g": 2.16,
    "cg": [
-    -0.51,
+    -0.49,
     0.0,
     -10.06
    ],
@@ -2287,11 +2299,11 @@
    "min_hz": 100
   }
  ],
- "mass_total_g": 668.6,
+ "mass_total_g": 657.9,
  "cg": [
-  -0.0,
+  0.0,
   -0.16,
-  -15.33
+  -15.52
  ],
  "carbon": [
   {
@@ -3430,9 +3442,9 @@
    "b": "B3",
    "ends": [
     [
-     -75.17270864066677,
-     68.31556415922569,
-     -6.478678696583962
+     -75.21804159751981,
+     68.26291943513829,
+     -6.518381592666543
     ],
     [
      -126.61349498154964,
@@ -3440,7 +3452,7 @@
      -51.530851249970084
     ]
    ],
-   "cut_mm": 90.8,
+   "cut_mm": 90.7,
    "centre_mm": 109.4,
    "mass_g": 0.74
   },
@@ -3453,9 +3465,9 @@
    "b": "B3",
    "ends": [
     [
-     -75.17270864066677,
-     -68.31556415922569,
-     -6.478678696583962
+     -75.21804159751981,
+     -68.26291943513829,
+     -6.518381592666543
     ],
     [
      -126.61349498154964,
@@ -3463,7 +3475,7 @@
      -51.530851249970084
     ]
    ],
-   "cut_mm": 90.8,
+   "cut_mm": 90.7,
    "centre_mm": 109.4,
    "mass_g": 0.74
   },
@@ -3706,19 +3718,19 @@
    "b": "CS1",
    "ends": [
     [
-     -68.72107956717007,
-     67.57345741567958,
-     -4.708268033095206
+     -68.90066614797415,
+     67.35873466418758,
+     -4.757177104268384
     ],
     [
-     -33.756502825928514,
-     20.371278815003496,
-     -15.459875381026981
+     -37.576910265504246,
+     20.451279931703528,
+     -15.441652904445307
     ]
    ],
-   "cut_mm": 59.7,
-   "centre_mm": 68.3,
-   "mass_g": 0.49
+   "cut_mm": 57.4,
+   "centre_mm": 66.1,
+   "mass_g": 0.47
   },
   {
    "k": 62,
@@ -3729,19 +3741,19 @@
    "b": "CS2",
    "ends": [
     [
-     -68.72107956717007,
-     -67.57345741567958,
-     -4.708268033095206
+     -68.90066614797415,
+     -67.35873466418758,
+     -4.757177104268384
     ],
     [
-     -33.756502825928514,
-     -20.371278815003496,
-     -15.459875381026981
+     -37.576910265504246,
+     -20.451279931703528,
+     -15.441652904445307
     ]
    ],
-   "cut_mm": 59.7,
-   "centre_mm": 68.3,
-   "mass_g": 0.49
+   "cut_mm": 57.4,
+   "centre_mm": 66.1,
+   "mass_g": 0.47
   },
   {
    "k": 63,
@@ -3804,11 +3816,11 @@
    "R0-CR2"
   ],
   [
-   68.3,
+   66.1,
    "P1-CS1"
   ],
   [
-   68.3,
+   66.1,
    "P2-CS2"
   ]
  ],
@@ -4732,10 +4744,769 @@
   "B5"
  ],
  "pack_mount": {
-  "kind": "snap cartridge",
-  "printed_g": 31.79,
-  "drone_side_g": 14.82,
-  "cartridge_g": 16.97
+  "pack_box": {
+   "min": [
+    -76.94,
+    -16.0,
+    -56.0
+   ],
+   "max": [
+    -6.94,
+    16.0,
+    -23.0
+   ]
+  },
+  "strap_paths": [
+   [
+    [
+     -77.7,
+     10.0,
+     -17.8
+    ],
+    [
+     -6.2,
+     10.0,
+     -17.8
+    ],
+    [
+     -6.2,
+     10.0,
+     -56.8
+    ],
+    [
+     -77.7,
+     10.0,
+     -56.8
+    ],
+    [
+     -77.7,
+     10.0,
+     -17.8
+    ]
+   ],
+   [
+    [
+     -77.7,
+     -10.0,
+     -17.8
+    ],
+    [
+     -6.2,
+     -10.0,
+     -17.8
+    ],
+    [
+     -6.2,
+     -10.0,
+     -56.8
+    ],
+    [
+     -77.7,
+     -10.0,
+     -56.8
+    ],
+    [
+     -77.7,
+     -10.0,
+     -17.8
+    ]
+   ]
+  ],
+  "tray_outlines": [
+   [
+    [
+     -55.9,
+     12.0
+    ],
+    [
+     -3.5,
+     12.0
+    ],
+    [
+     -3.5,
+     15.0
+    ],
+    [
+     -55.9,
+     15.0
+    ]
+   ],
+   [
+    [
+     -80.3,
+     12.0
+    ],
+    [
+     -55.4,
+     12.0
+    ],
+    [
+     -55.4,
+     15.0
+    ],
+    [
+     -80.3,
+     15.0
+    ]
+   ],
+   [
+    [
+     -55.9,
+     -15.0
+    ],
+    [
+     -3.5,
+     -15.0
+    ],
+    [
+     -3.5,
+     -12.0
+    ],
+    [
+     -55.9,
+     -12.0
+    ]
+   ],
+   [
+    [
+     -80.3,
+     -15.0
+    ],
+    [
+     -55.4,
+     -15.0
+    ],
+    [
+     -55.4,
+     -12.0
+    ],
+    [
+     -80.3,
+     -12.0
+    ]
+   ],
+   [
+    [
+     -76.9,
+     -21.1
+    ],
+    [
+     -66.9,
+     -21.1
+    ],
+    [
+     -66.9,
+     21.1
+    ],
+    [
+     -76.9,
+     21.1
+    ]
+   ],
+   [
+    [
+     -16.9,
+     -21.1
+    ],
+    [
+     -6.9,
+     -21.1
+    ],
+    [
+     -6.9,
+     21.1
+    ],
+    [
+     -16.9,
+     21.1
+    ]
+   ],
+   [
+    [
+     -44.9,
+     -15.0
+    ],
+    [
+     -38.9,
+     -15.0
+    ],
+    [
+     -38.9,
+     15.0
+    ],
+    [
+     -44.9,
+     15.0
+    ]
+   ],
+   [
+    [
+     -80.3,
+     12.0
+    ],
+    [
+     -77.9,
+     12.0
+    ],
+    [
+     -77.9,
+     21.1
+    ],
+    [
+     -80.3,
+     21.1
+    ]
+   ],
+   [
+    [
+     -80.3,
+     18.8
+    ],
+    [
+     -62.9,
+     18.8
+    ],
+    [
+     -62.9,
+     21.1
+    ],
+    [
+     -80.3,
+     21.1
+    ]
+   ],
+   [
+    [
+     -80.3,
+     12.0
+    ],
+    [
+     -76.9,
+     12.0
+    ],
+    [
+     -76.9,
+     21.1
+    ],
+    [
+     -80.3,
+     21.1
+    ]
+   ],
+   [
+    [
+     -5.9,
+     12.0
+    ],
+    [
+     -3.5,
+     12.0
+    ],
+    [
+     -3.5,
+     21.1
+    ],
+    [
+     -5.9,
+     21.1
+    ]
+   ],
+   [
+    [
+     -20.9,
+     18.8
+    ],
+    [
+     -3.5,
+     18.8
+    ],
+    [
+     -3.5,
+     21.1
+    ],
+    [
+     -20.9,
+     21.1
+    ]
+   ],
+   [
+    [
+     -6.9,
+     12.0
+    ],
+    [
+     -3.5,
+     12.0
+    ],
+    [
+     -3.5,
+     21.1
+    ],
+    [
+     -6.9,
+     21.1
+    ]
+   ],
+   [
+    [
+     -80.3,
+     -21.1
+    ],
+    [
+     -77.9,
+     -21.1
+    ],
+    [
+     -77.9,
+     -12.0
+    ],
+    [
+     -80.3,
+     -12.0
+    ]
+   ],
+   [
+    [
+     -80.3,
+     -21.1
+    ],
+    [
+     -62.9,
+     -21.1
+    ],
+    [
+     -62.9,
+     -18.8
+    ],
+    [
+     -80.3,
+     -18.8
+    ]
+   ],
+   [
+    [
+     -80.3,
+     -21.1
+    ],
+    [
+     -76.9,
+     -21.1
+    ],
+    [
+     -76.9,
+     -12.0
+    ],
+    [
+     -80.3,
+     -12.0
+    ]
+   ],
+   [
+    [
+     -5.9,
+     -21.1
+    ],
+    [
+     -3.5,
+     -21.1
+    ],
+    [
+     -3.5,
+     -12.0
+    ],
+    [
+     -5.9,
+     -12.0
+    ]
+   ],
+   [
+    [
+     -20.9,
+     -21.1
+    ],
+    [
+     -3.5,
+     -21.1
+    ],
+    [
+     -3.5,
+     -18.8
+    ],
+    [
+     -20.9,
+     -18.8
+    ]
+   ],
+   [
+    [
+     -6.9,
+     -21.1
+    ],
+    [
+     -3.5,
+     -21.1
+    ],
+    [
+     -3.5,
+     -12.0
+    ],
+    [
+     -6.9,
+     -12.0
+    ]
+   ]
+  ],
+  "tray_boxes": [
+   {
+    "name": "rib",
+    "min": [
+     -55.94,
+     12.0,
+     -22.0
+    ],
+    "max": [
+     -3.54,
+     15.0,
+     -15.5
+    ]
+   },
+   {
+    "name": "rib, rear web",
+    "min": [
+     -80.34,
+     12.0,
+     -22.0
+    ],
+    "max": [
+     -55.44,
+     15.0,
+     -5.0
+    ]
+   },
+   {
+    "name": "rib",
+    "min": [
+     -55.94,
+     -15.0,
+     -22.0
+    ],
+    "max": [
+     -3.54,
+     -12.0,
+     -15.5
+    ]
+   },
+   {
+    "name": "rib, rear web",
+    "min": [
+     -80.34,
+     -15.0,
+     -22.0
+    ],
+    "max": [
+     -55.44,
+     -12.0,
+     -5.0
+    ]
+   },
+   {
+    "name": "rear bar",
+    "min": [
+     -76.94,
+     -21.15,
+     -22.0
+    ],
+    "max": [
+     -66.94,
+     21.15,
+     -18.5
+    ]
+   },
+   {
+    "name": "front bar",
+    "min": [
+     -16.94,
+     -21.15,
+     -22.0
+    ],
+    "max": [
+     -6.94,
+     21.15,
+     -18.5
+    ]
+   },
+   {
+    "name": "middle bar",
+    "min": [
+     -44.94,
+     -15.0,
+     -22.0
+    ],
+    "max": [
+     -38.94,
+     15.0,
+     -18.5
+    ]
+   },
+   {
+    "name": "end guide",
+    "min": [
+     -80.34,
+     12.0,
+     -35.0
+    ],
+    "max": [
+     -77.94,
+     21.15,
+     -18.5
+    ]
+   },
+   {
+    "name": "side guide",
+    "min": [
+     -80.34,
+     18.75,
+     -35.0
+    ],
+    "max": [
+     -62.94,
+     21.15,
+     -18.5
+    ]
+   },
+   {
+    "name": "bar to guide",
+    "min": [
+     -80.34,
+     12.0,
+     -22.0
+    ],
+    "max": [
+     -76.94,
+     21.15,
+     -18.5
+    ]
+   },
+   {
+    "name": "end guide",
+    "min": [
+     -5.94,
+     12.0,
+     -35.0
+    ],
+    "max": [
+     -3.54,
+     21.15,
+     -18.5
+    ]
+   },
+   {
+    "name": "side guide",
+    "min": [
+     -20.94,
+     18.75,
+     -35.0
+    ],
+    "max": [
+     -3.54,
+     21.15,
+     -18.5
+    ]
+   },
+   {
+    "name": "bar to guide",
+    "min": [
+     -6.94,
+     12.0,
+     -22.0
+    ],
+    "max": [
+     -3.54,
+     21.15,
+     -18.5
+    ]
+   },
+   {
+    "name": "end guide",
+    "min": [
+     -80.34,
+     -21.15,
+     -35.0
+    ],
+    "max": [
+     -77.94,
+     -12.0,
+     -18.5
+    ]
+   },
+   {
+    "name": "side guide",
+    "min": [
+     -80.34,
+     -21.15,
+     -35.0
+    ],
+    "max": [
+     -62.94,
+     -18.75,
+     -18.5
+    ]
+   },
+   {
+    "name": "bar to guide",
+    "min": [
+     -80.34,
+     -21.15,
+     -22.0
+    ],
+    "max": [
+     -76.94,
+     -12.0,
+     -18.5
+    ]
+   },
+   {
+    "name": "end guide",
+    "min": [
+     -5.94,
+     -21.15,
+     -35.0
+    ],
+    "max": [
+     -3.54,
+     -12.0,
+     -18.5
+    ]
+   },
+   {
+    "name": "side guide",
+    "min": [
+     -20.94,
+     -21.15,
+     -35.0
+    ],
+    "max": [
+     -3.54,
+     -18.75,
+     -18.5
+    ]
+   },
+   {
+    "name": "bar to guide",
+    "min": [
+     -6.94,
+     -21.15,
+     -22.0
+    ],
+    "max": [
+     -3.54,
+     -12.0,
+     -18.5
+    ]
+   }
+  ],
+  "channel": {
+   "y": [
+    -12.0,
+    12.0
+   ],
+   "z": [
+    -18.5,
+    -16.0
+   ],
+   "x": [
+    -76.94,
+    -6.94
+   ]
+  },
+  "strap": {
+   "width_mm": 20.0,
+   "thickness_mm": 1.5,
+   "loop_mm": 221.0,
+   "closure_overlap_mm": 150.0,
+   "preload_N": 60.0,
+   "k_N_mm": 200.0,
+   "capacity_N": 420.0,
+   "capacity_basis": "E: two strands, each held by the hook-and-loop closure in shear, 2 cm x 15 cm at 7 N/cm2 (the low end of 7 to 15 for nylon hook-and-loop, worn and loaded fast)",
+   "preload_basis": "E: hand-cinched, about 30 N a strand",
+   "env": {
+    "L": 70.0,
+    "W": 35.5,
+    "H": 36.5,
+    "m": 176.7,
+    "src": "Amazon B07Y68JX7H listing (Zeee 4S 1500 120C), +-2 (listing)"
+   },
+   "guide_clear_y_mm": 2.75,
+   "guide_clear_x_mm": 1.0,
+   "guides_apart_mm": 37.5,
+   "pack_mm": [
+    70.0,
+    32.0,
+    33.0
+   ]
+  },
+  "xt_plate": {
+   "min": [
+    8.0,
+    -18.0,
+    -18.5
+   ],
+   "max": [
+    25.0,
+    18.0,
+    -15.5
+   ]
+  },
+  "kind": "velcro strap",
+  "printed_g": 20.7,
+  "drone_side_g": 20.7,
+  "cartridge_g": 0.0,
+  "xt60": [
+   16.5,
+   0.0,
+   -21.5
+  ],
+  "xt60_detail": {
+   "face": [
+    16.5,
+    0.0,
+    -21.5
+   ],
+   "facing": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "flange": {
+    "min": [
+     10.45,
+     -13.55,
+     -21.5
+    ],
+    "max": [
+     22.55,
+     13.55,
+     -18.5
+    ]
+   },
+   "plug": {
+    "min": [
+     12.45,
+     -7.75,
+     -39.0
+    ],
+    "max": [
+     20.55,
+     7.75,
+     -23.0
+    ]
+   },
+   "reach": "by hand from below, through the bottom ring's opening, ahead of the pack's front end"
+  },
+  "bought_g": {
+   "strap": 5.0,
+   "anti_slip_strip": 1.0
+  }
  },
  "contact_pairs": [
   [

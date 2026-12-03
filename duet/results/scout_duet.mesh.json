@@ -2,7 +2,7 @@
  "manifest": "/home/user/nox/.claude/worktrees/agent-ae5266402b326a21c/duet/scout/scout_duet.assembly.json",
  "overlay": null,
  "frame": "duet/scout/scout_duet.frame.json",
- "started": "2026-12-03 05:36:48",
+ "started": "2026-12-03 06:51:02",
  "tags": "P measured, M mesh, C CAD / manifest, E estimate (CLAUDE.md)",
  "t6": {
   "test": "T6 protection",
@@ -13,11 +13,11 @@
   },
   "declared": {
    "pass_gates": true,
-   "summary": "System: scout_duet, cage first 18.1 mm (E) at -Z (battery 4S 1500) (field cones open: camera Arducam 12MP (metal case) 30 deg, out 0 mm), shell 51 rods closed, h/w 0.33, fit 0.1 mm\u00b3 (E) (battery 4S 1500/hook-and-loop strap (E)), bbox 14.3 L (E), extents 336 x 326 x 130 mm (E), mass 669 g (E), CG 0.2 mm off thrust axis (E) [-0.0, -0.2, -15.3], 14.8 mm without swap parts (reported, L exception), probes 5.7 mm (E) edge at (-0.68, -0.19, -0.71) (battery 4S 1500)",
+   "summary": "System: scout_duet, cage first 17.1 mm (E) at -Z (battery 4S 1500) (field cones open: camera Arducam 12MP (metal case) 30 deg, out 0 mm), shell 51 rods closed, h/w 0.33, fit 0.1 mm\u00b3 (E) (hook-and-loop strap (E)/battery 4S 1500), bbox 14.3 L (E), extents 336 x 326 x 130 mm (E), mass 658 g (E), CG 0.2 mm off thrust axis (E) [+0.0, -0.2, -15.5], 15.2 mm without swap parts (reported, L exception), probes 4.2 mm (E) edge at (-0.68, -0.19, -0.71) (battery 4S 1500)",
    "cage_first": {
     "pass_": true,
     "margin_mm": {
-     "value": 18.07,
+     "value": 17.07,
      "tag": "E"
     },
     "required_mm": 0.0,
@@ -28,14 +28,14 @@
      -1.0
     ],
     "per_part_min_margin_mm": {
-     "battery 4S 1500": 18.07,
+     "XT60E1-M (drone side)": 51.57,
+     "XT60E1-M pins and cups": 54.57,
+     "XT60 plug": 34.07,
+     "battery 4S 1500": 17.07,
      "FC MicoAir743 AIO": 42.01,
      "Radxa Zero 3W": 54.31,
      "UBEC 5 V": 59.57,
      "XR2 receiver": 59.57,
-     "XT60 plug": 52.07,
-     "XT60E1-M (drone side)": 57.51,
-     "XT60E1-M pins and cups": 52.51,
      "camera Arducam 12MP (metal case)": 23.56,
      "tilt servo SG90": 43.07,
      "flow MTF-02P": 47.07,
@@ -50,14 +50,14 @@
      "light switch": 56.31
     },
     "per_part_min_outside_openings_mm": {
-     "battery 4S 1500": 58.8,
+     "XT60E1-M (drone side)": 51.57,
+     "XT60E1-M pins and cups": 54.57,
+     "XT60 plug": 34.07,
+     "battery 4S 1500": 53.75,
      "FC MicoAir743 AIO": 42.01,
      "Radxa Zero 3W": 54.31,
      "UBEC 5 V": 59.57,
      "XR2 receiver": 59.57,
-     "XT60 plug": 52.07,
-     "XT60E1-M (drone side)": 57.51,
-     "XT60E1-M pins and cups": 52.51,
      "camera Arducam 12MP (metal case)": 34.82,
      "tilt servo SG90": 43.07,
      "flow MTF-02P": 76.51,
@@ -78,7 +78,7 @@
      "probe": "edge",
      "r_mm": 0.0,
      "part": "battery 4S 1500",
-     "margin_mm": 5.66,
+     "margin_mm": 4.24,
      "unshielded": false,
      "dir": [
       -0.682,
@@ -92,23 +92,23 @@
       0.001
      ],
      "roll_deg": 135.0,
-     "lateral_mm": -14.4,
+     "lateral_mm": -15.9,
      "contact": [
-      -69.8,
-      11.5,
-      -55.0
+      -74.0,
+      16.0,
+      -56.0
      ],
      "pass_": true
     },
     "margin_mm": {
-     "value": 5.66,
+     "value": 4.24,
      "tag": "E"
     },
     "edge_worst": {
      "probe": "edge",
      "r_mm": 0.0,
      "part": "battery 4S 1500",
-     "margin_mm": 5.66,
+     "margin_mm": 4.24,
      "unshielded": false,
      "dir": [
       -0.682,
@@ -122,11 +122,11 @@
       0.001
      ],
      "roll_deg": 135.0,
-     "lateral_mm": -14.4,
+     "lateral_mm": -15.9,
      "contact": [
-      -69.8,
-      11.5,
-      -55.0
+      -74.0,
+      16.0,
+      -56.0
      ],
      "pass_": true
     },
@@ -134,7 +134,7 @@
      "probe": "post r10",
      "r_mm": 10.0,
      "part": "battery 4S 1500",
-     "margin_mm": 5.66,
+     "margin_mm": 4.24,
      "unshielded": false,
      "dir": [
       -0.682,
@@ -148,11 +148,11 @@
       0.001
      ],
      "roll_deg": 135.0,
-     "lateral_mm": 41.1,
+     "lateral_mm": -5.4,
      "contact": [
-      0.2,
-      16.5,
-      -55.0
+      -58.2,
+      -16.0,
+      -56.0
      ],
      "pass_": true
     },
@@ -192,14 +192,14 @@
      "tag": "E"
     },
     "cg_offset": [
-     -0.0,
+     0.0,
      -0.16,
-     -15.33
+     -15.52
     ],
-    "no_swap_off_axis_mm": 14.78
+    "no_swap_off_axis_mm": 15.19
    },
    "mass_g": {
-    "value": 668.6,
+    "value": 657.9,
     "tag": "E"
    },
    "extents_mm": {
@@ -221,11 +221,11 @@
   },
   "t6": {
    "pass_gates": true,
-   "summary": "System: scout_duet, cage first 18.1 mm (E) at -Z (battery 4S 1500) (field cones open: camera Arducam 12MP (metal case) 30 deg, out 0 mm), shell 51 rods closed, h/w 0.33, fit 0.1 mm\u00b3 (E) (battery 4S 1500/hook-and-loop strap (E)), bbox 14.3 L (E), extents 336 x 326 x 130 mm (E), mass 669 g (E), CG 0.2 mm off thrust axis (E) [-0.0, -0.2, -15.3], 14.8 mm without swap parts (reported, L exception), probes 5.7 mm (E) edge at (-0.68, -0.19, -0.71) (battery 4S 1500)",
+   "summary": "System: scout_duet, cage first 17.1 mm (E) at -Z (battery 4S 1500) (field cones open: camera Arducam 12MP (metal case) 30 deg, out 0 mm), shell 51 rods closed, h/w 0.33, fit 0.1 mm\u00b3 (E) (hook-and-loop strap (E)/battery 4S 1500), bbox 14.3 L (E), extents 336 x 326 x 130 mm (E), mass 658 g (E), CG 0.2 mm off thrust axis (E) [+0.0, -0.2, -15.5], 15.2 mm without swap parts (reported, L exception), probes 4.2 mm (E) edge at (-0.68, -0.19, -0.71) (battery 4S 1500)",
    "cage_first": {
     "pass_": true,
     "margin_mm": {
-     "value": 18.07,
+     "value": 17.07,
      "tag": "E"
     },
     "required_mm": 0.0,
@@ -236,14 +236,14 @@
      -1.0
     ],
     "per_part_min_margin_mm": {
-     "battery 4S 1500": 18.07,
+     "XT60E1-M (drone side)": 51.57,
+     "XT60E1-M pins and cups": 54.57,
+     "XT60 plug": 34.07,
+     "battery 4S 1500": 17.07,
      "FC MicoAir743 AIO": 42.01,
      "Radxa Zero 3W": 54.31,
      "UBEC 5 V": 59.57,
      "XR2 receiver": 59.57,
-     "XT60 plug": 52.07,
-     "XT60E1-M (drone side)": 57.51,
-     "XT60E1-M pins and cups": 52.51,
      "camera Arducam 12MP (metal case)": 23.56,
      "tilt servo SG90": 43.07,
      "flow MTF-02P": 47.07,
@@ -258,14 +258,14 @@
      "light switch": 56.31
     },
     "per_part_min_outside_openings_mm": {
-     "battery 4S 1500": 58.8,
+     "XT60E1-M (drone side)": 51.57,
+     "XT60E1-M pins and cups": 54.57,
+     "XT60 plug": 34.07,
+     "battery 4S 1500": 53.75,
      "FC MicoAir743 AIO": 42.01,
      "Radxa Zero 3W": 54.31,
      "UBEC 5 V": 59.57,
      "XR2 receiver": 59.57,
-     "XT60 plug": 52.07,
-     "XT60E1-M (drone side)": 57.51,
-     "XT60E1-M pins and cups": 52.51,
      "camera Arducam 12MP (metal case)": 34.82,
      "tilt servo SG90": 43.07,
      "flow MTF-02P": 76.51,
@@ -286,7 +286,7 @@
      "probe": "edge",
      "r_mm": 0.0,
      "part": "battery 4S 1500",
-     "margin_mm": 5.66,
+     "margin_mm": 4.24,
      "unshielded": false,
      "dir": [
       -0.682,
@@ -300,23 +300,23 @@
       0.001
      ],
      "roll_deg": 135.0,
-     "lateral_mm": -14.4,
+     "lateral_mm": -15.9,
      "contact": [
-      -69.8,
-      11.5,
-      -55.0
+      -74.0,
+      16.0,
+      -56.0
      ],
      "pass_": true
     },
     "margin_mm": {
-     "value": 5.66,
+     "value": 4.24,
      "tag": "E"
     },
     "edge_worst": {
      "probe": "edge",
      "r_mm": 0.0,
      "part": "battery 4S 1500",
-     "margin_mm": 5.66,
+     "margin_mm": 4.24,
      "unshielded": false,
      "dir": [
       -0.682,
@@ -330,11 +330,11 @@
       0.001
      ],
      "roll_deg": 135.0,
-     "lateral_mm": -14.4,
+     "lateral_mm": -15.9,
      "contact": [
-      -69.8,
-      11.5,
-      -55.0
+      -74.0,
+      16.0,
+      -56.0
      ],
      "pass_": true
     },
@@ -342,7 +342,7 @@
      "probe": "post r10",
      "r_mm": 10.0,
      "part": "battery 4S 1500",
-     "margin_mm": 5.66,
+     "margin_mm": 4.24,
      "unshielded": false,
      "dir": [
       -0.682,
@@ -356,11 +356,11 @@
       0.001
      ],
      "roll_deg": 135.0,
-     "lateral_mm": 41.1,
+     "lateral_mm": -5.4,
      "contact": [
-      0.2,
-      16.5,
-      -55.0
+      -58.2,
+      -16.0,
+      -56.0
      ],
      "pass_": true
     },
@@ -400,14 +400,14 @@
      "tag": "E"
     },
     "cg_offset": [
-     -0.0,
+     0.0,
      -0.16,
-     -15.33
+     -15.52
     ],
-    "no_swap_off_axis_mm": 14.78
+    "no_swap_off_axis_mm": 15.19
    },
    "mass_g": {
-    "value": 668.6,
+    "value": 657.9,
     "tag": "E"
    },
    "extents_mm": {
@@ -427,14 +427,14 @@
     "tag": "E"
    },
    "protected": [
+    "XT60E1-M (drone side)",
+    "XT60E1-M pins and cups",
+    "XT60 plug",
     "battery 4S 1500",
     "FC MicoAir743 AIO",
     "Radxa Zero 3W",
     "UBEC 5 V",
     "XR2 receiver",
-    "XT60 plug",
-    "XT60E1-M (drone side)",
-    "XT60E1-M pins and cups",
     "camera Arducam 12MP (metal case)",
     "tilt servo SG90",
     "flow MTF-02P",
@@ -494,14 +494,14 @@
     "where": {
      "part": "battery 4S 1500",
      "contact": [
-      -18.6,
-      16.5,
-      -55.0
+      -36.4,
+      16.0,
+      -56.0
      ],
      "ball_centre": [
-      -18.3,
-      41.0,
-      -181.7
+      -36.1,
+      44.7,
+      -184.4
      ],
      "approach_from": [
       0.965,
@@ -509,11 +509,11 @@
       -0.081
      ],
      "nearest_cage_point": [
-      -2.7,
-      121.3,
-      -69.3
+      -4.0,
+      121.6,
+      -69.2
      ],
-     "cage_distance_from_centre_mm": 139.02
+     "cage_distance_from_centre_mm": 142.14
     },
     "per_category": {
      "body": {
@@ -528,14 +528,14 @@
       "where": {
        "part": "battery 4S 1500",
        "contact": [
-        -26.1,
-        16.5,
-        -55.0
+        -15.5,
+        16.0,
+        -56.0
        ],
        "ball_centre": [
-        -26.4,
-        40.0,
-        -182.6
+        -15.2,
+        44.3,
+        -183.6
        ],
        "approach_from": [
         0.965,
@@ -543,65 +543,65 @@
         -0.081
        ],
        "nearest_cage_point": [
-        -2.7,
-        121.3,
-        -69.3
+        -1.3,
+        121.5,
+        -69.6
        ],
-       "cage_distance_from_centre_mm": 141.43
+       "cage_distance_from_centre_mm": 138.36
       },
       "parts": [
-       "battery 4S 1500",
+       "XT60E1-M (drone side)",
+       "XT60E1-M pins and cups",
+       "XT60 plug",
        "FC MicoAir743 AIO",
        "Radxa Zero 3W",
        "UBEC 5 V",
        "XR2 receiver",
-       "XT60 plug",
-       "XT60E1-M (drone side)",
-       "XT60E1-M pins and cups",
        "tilt servo SG90",
        "light switch",
+       "battery 4S 1500",
        "flow MTF-02P"
       ]
      },
      "motors": {
       "r_mm": {
-       "value": 79.83,
+       "value": 81.77,
        "tag": "M",
        "note": ""
       },
       "unbounded": false,
-      "r_grid_mm": 76.92,
+      "r_grid_mm": 79.35,
       "exact": {
-       "r_mm": 79.83,
+       "r_mm": 81.77,
        "centre": [
         27.9,
-        19.3,
-        -53.4
+        -17.6,
+        -54.9
        ]
       },
       "where": {
-       "part": "motor 1 (ECO II 2004)",
+       "part": "motor 4 (ECO II 2004)",
        "contact": [
-        63.3,
-        63.3,
+        64.2,
+        -62.5,
         2.8
        ],
        "ball_centre": [
         27.9,
-        19.3,
-        -53.4
+        -17.6,
+        -54.9
        ],
        "approach_from": [
-        -0.796,
-        0.023,
-        -0.605
+        0.111,
+        0.614,
+        -0.781
        ],
        "nearest_cage_point": [
-        55.4,
-        84.4,
-        -16.1
+        87.7,
+        -56.8,
+        -15.4
        ],
-       "cage_distance_from_centre_mm": 79.85
+       "cage_distance_from_centre_mm": 81.73
       },
       "parts": [
        "motor 1 (ECO II 2004)",
@@ -705,28 +705,43 @@
      }
     ],
     "per_part_lower_bound_mm": {
+     "XT60E1-M (drone side)": 68.6,
+     "XT60E1-M pins and cups": 44.5,
+     "XT60 plug": 108.1,
      "battery 4S 1500": 120.0,
      "FC MicoAir743 AIO": 43.3,
-     "Radxa Zero 3W": 59.0,
+     "Radxa Zero 3W": 57.0,
      "UBEC 5 V": 57.6,
      "XR2 receiver": 57.8,
-     "XT60 plug": 51.9,
-     "XT60E1-M (drone side)": 50.1,
-     "XT60E1-M pins and cups": 41.6,
      "camera Arducam 12MP (metal case)": 0.0,
      "tilt servo SG90": 85.3,
-     "flow MTF-02P": 93.8,
-     "motor 1 (ECO II 2004)": 42.3,
+     "flow MTF-02P": 95.8,
+     "motor 1 (ECO II 2004)": 42.1,
      "prop 1 (Gemfan 5125 swept)": 60.9,
      "motor 2 (ECO II 2004)": 38.3,
      "prop 2 (Gemfan 5125 swept)": 65.1,
      "motor 3 (ECO II 2004)": 38.7,
      "prop 3 (Gemfan 5125 swept)": 63.5,
-     "motor 4 (ECO II 2004)": 43.9,
+     "motor 4 (ECO II 2004)": 42.2,
      "prop 4 (Gemfan 5125 swept)": 64.5,
      "light switch": 50.4
     },
     "groups": [
+     {
+      "category": "body",
+      "parts": [
+       "XT60E1-M (drone side)",
+       "XT60E1-M pins and cups",
+       "XT60 plug",
+       "FC MicoAir743 AIO",
+       "Radxa Zero 3W",
+       "UBEC 5 V",
+       "XR2 receiver",
+       "tilt servo SG90",
+       "light switch"
+      ],
+      "exempt": []
+     },
      {
       "category": "body",
       "parts": [
@@ -742,21 +757,6 @@
         "half_angle_deg": 35.0
        }
       ]
-     },
-     {
-      "category": "body",
-      "parts": [
-       "FC MicoAir743 AIO",
-       "Radxa Zero 3W",
-       "UBEC 5 V",
-       "XR2 receiver",
-       "XT60 plug",
-       "XT60E1-M (drone side)",
-       "XT60E1-M pins and cups",
-       "tilt servo SG90",
-       "light switch"
-      ],
-      "exempt": []
      },
      {
       "category": "exempt",
@@ -803,7 +803,7 @@
      }
     ],
     "blockers": "role cage parts + protected parts exempt in that direction",
-    "seconds": 133.7
+    "seconds": 129.8
    }
   }
  },
@@ -815,7 +815,7 @@
    "overlay": null,
    "overlay_note": null
   },
-  "seconds": 0.9,
+  "seconds": 0.6,
   "body": {
    "min_mm": 12.05,
    "part": "FC MicoAir743 AIO",
@@ -830,27 +830,27 @@
      13.0
     ],
     [
-     "XT60E1-M pins and cups",
-     13.5
-    ],
-    [
      "camera Arducam 12MP (metal case)",
      13.86
     ],
     [
      "tilt servo SG90",
      13.97
+    ],
+    [
+     "motor pod 1",
+     15.2
     ]
    ]
   },
   "cage": {
-   "min_mm": 12.45,
+   "min_mm": 12.46,
    "part": "carbon rods: cage (51)",
    "under_rule": [],
    "worst5": [
     [
      "carbon rods: cage (51)",
-     12.45
+     12.46
     ],
     [
      "carbon rods: tie (6)",
@@ -1282,11 +1282,11 @@
     "category": "cage",
     "clearance_mm": 28.12,
     "at": {
-     "prop": 3,
+     "prop": 0,
      "at": [
-      14.9,
-      -9.1,
-      45.5
+      15.1,
+      9.2,
+      45.7
      ]
     },
     "tag": "M"
@@ -1354,23 +1354,79 @@
     "at": {
      "prop": 1,
      "at": [
-      -51.0,
-      17.0,
+      -52.1,
+      15.2,
       5.0
      ]
     },
     "tag": "M"
    },
    {
-    "part": "pack cartridge",
+    "part": "hook-and-loop strap (E)",
     "category": "body",
-    "clearance_mm": 29.0,
+    "clearance_mm": 56.78,
     "at": {
      "prop": 1,
      "at": [
-      -71.8,
-      9.8,
-      -11.0
+      -42.0,
+      0.1,
+      -37.2
+     ]
+    },
+    "tag": "E"
+   },
+   {
+    "part": "anti-slip strip (E)",
+    "category": "body",
+    "clearance_mm": 42.34,
+    "at": {
+     "prop": 1,
+     "at": [
+      -42.0,
+      0.1,
+      -22.2
+     ]
+    },
+    "tag": "E"
+   },
+   {
+    "part": "XT60E1-M (drone side)",
+    "category": "body",
+    "clearance_mm": 38.38,
+    "at": {
+     "prop": 0,
+     "at": [
+      22.5,
+      13.6,
+      -18.5
+     ]
+    },
+    "tag": "M"
+   },
+   {
+    "part": "XT60E1-M pins and cups",
+    "category": "body",
+    "clearance_mm": 36.18,
+    "at": {
+     "prop": 0,
+     "at": [
+      20.5,
+      7.8,
+      -13.6
+     ]
+    },
+    "tag": "M"
+   },
+   {
+    "part": "XT60 plug",
+    "category": "body",
+    "clearance_mm": 44.62,
+    "at": {
+     "prop": 0,
+     "at": [
+      20.5,
+      7.8,
+      -23.0
      ]
     },
     "tag": "M"
@@ -1382,26 +1438,12 @@
     "at": {
      "prop": 1,
      "at": [
-      -69.8,
-      16.5,
+      -76.9,
+      16.0,
       -23.0
      ]
     },
     "tag": "M"
-   },
-   {
-    "part": "hook-and-loop strap (E)",
-    "category": "body",
-    "clearance_mm": 59.0,
-    "at": {
-     "prop": 1,
-     "at": [
-      -34.8,
-      0.1,
-      -38.7
-     ]
-    },
-    "tag": "E"
    },
    {
     "part": "FC MicoAir743 AIO",
@@ -1434,11 +1476,11 @@
    {
     "part": "UBEC 5 V",
     "category": "body",
-    "clearance_mm": 23.79,
+    "clearance_mm": 23.62,
     "at": {
      "prop": 1,
      "at": [
-      -46.5,
+      -50.4,
       8.5,
       -5.5
      ]
@@ -1452,7 +1494,7 @@
     "at": {
      "prop": 1,
      "at": [
-      -46.5,
+      -50.4,
       13.4,
       -10.5
      ]
@@ -1460,55 +1502,13 @@
     "tag": "M"
    },
    {
-    "part": "XT60 plug",
-    "category": "body",
-    "clearance_mm": 23.0,
-    "at": {
-     "prop": 1,
-     "at": [
-      -67.8,
-      7.8,
-      -5.0
-     ]
-    },
-    "tag": "M"
-   },
-   {
-    "part": "XT60E1-M (drone side)",
-    "category": "body",
-    "clearance_mm": 18.5,
-    "at": {
-     "prop": 1,
-     "at": [
-      -69.8,
-      13.6,
-      -0.5
-     ]
-    },
-    "tag": "M"
-   },
-   {
-    "part": "XT60E1-M pins and cups",
-    "category": "body",
-    "clearance_mm": 13.5,
-    "at": {
-     "prop": 1,
-     "at": [
-      -67.8,
-      7.8,
-      4.5
-     ]
-    },
-    "tag": "M"
-   },
-   {
     "part": "screws, inserts, tape (E)",
     "category": "body",
-    "clearance_mm": 37.55,
+    "clearance_mm": 36.57,
     "at": {
      "prop": 1,
      "at": [
-      -11.2,
+      -13.1,
       0.2,
       -5.3
      ]
@@ -1648,7 +1648,7 @@
     "at": {
      "prop": 2,
      "at": [
-      -49.5,
+      -50.9,
       -13.0,
       0.7
      ]
@@ -1658,13 +1658,13 @@
    {
     "part": "carbon rods: cage (51)",
     "category": "cage",
-    "clearance_mm": 12.45,
+    "clearance_mm": 12.46,
     "at": {
-     "prop": 2,
+     "prop": 0,
      "at": [
-      -141.3,
-      -100.2,
-      10.8
+      101.6,
+      100.3,
+      38.5
      ]
     },
     "tag": "M"
@@ -1702,11 +1702,11 @@
     "category": "cage",
     "clearance_mm": 29.93,
     "at": {
-     "prop": 0,
+     "prop": 3,
      "at": [
-      57.1,
-      0.9,
-      -10.9
+      57.0,
+      -0.7,
+      -10.8
      ]
     },
     "tag": "M"
@@ -1750,75 +1750,75 @@
    "overlay_note": null
   },
   "loss_pct": {
-   "value": 2.474,
+   "value": 2.511,
    "tag": "E",
    "note": "hover thrust lost to parts in the slipstream (actuator disc, Cd E)"
   },
   "hover_power_increase_pct": {
-   "value": 3.71,
+   "value": 3.77,
    "tag": "E"
   },
   "detail": {
-   "loss_pct": 2.474,
-   "loss_below_pct": 2.103,
+   "loss_pct": 2.511,
+   "loss_below_pct": 2.14,
    "loss_above_pct": 0.371,
-   "drag_mN": 162.3,
-   "hover_T_per_prop_N": 1.6398,
-   "hover_power_increase_pct": 3.71,
-   "mass_g": 668.63,
+   "drag_mN": 162.0,
+   "hover_T_per_prop_N": 1.6135,
+   "hover_power_increase_pct": 3.77,
+   "mass_g": 657.91,
    "rows": [
     {
      "item": "rod",
      "where": "below",
-     "area_mm2": 1568.1,
-     "mean_depth_mm": 39.4,
-     "v_ms": 10.92,
-     "drag_mN": 109.72,
-     "pct_hover": 1.673
+     "area_mm2": 1558.7,
+     "mean_depth_mm": 39.5,
+     "v_ms": 10.84,
+     "drag_mN": 107.27,
+     "pct_hover": 1.662
     },
     {
      "item": "rod",
      "where": "above",
      "area_mm2": 1250.8,
      "mean_depth_mm": -18.8,
-     "v_ms": 5.2,
-     "drag_mN": 24.33,
+     "v_ms": 5.16,
+     "drag_mN": 23.94,
      "pct_hover": 0.371
     },
     {
      "item": "core",
      "where": "below",
-     "area_mm2": 94.7,
-     "mean_depth_mm": 21.3,
-     "v_ms": 9.46,
-     "drag_mN": 6.61,
-     "pct_hover": 0.101
+     "area_mm2": 109.1,
+     "mean_depth_mm": 31.9,
+     "v_ms": 10.27,
+     "drag_mN": 9.01,
+     "pct_hover": 0.14
     },
     {
      "item": "motor pod 2",
      "where": "below",
-     "area_mm2": 69.0,
+     "area_mm2": 72.5,
      "mean_depth_mm": 28.5,
-     "v_ms": 10.11,
-     "drag_mN": 5.5,
-     "pct_hover": 0.084
+     "v_ms": 10.03,
+     "drag_mN": 5.69,
+     "pct_hover": 0.088
     },
     {
      "item": "motor pod 3",
      "where": "below",
-     "area_mm2": 69.0,
+     "area_mm2": 72.5,
      "mean_depth_mm": 28.5,
-     "v_ms": 10.11,
-     "drag_mN": 5.5,
-     "pct_hover": 0.084
+     "v_ms": 10.03,
+     "drag_mN": 5.69,
+     "pct_hover": 0.088
     },
     {
      "item": "motor pod 1",
      "where": "below",
      "area_mm2": 66.7,
      "mean_depth_mm": 28.3,
-     "v_ms": 10.09,
-     "drag_mN": 5.31,
+     "v_ms": 10.01,
+     "drag_mN": 5.22,
      "pct_hover": 0.081
     },
     {
@@ -1826,35 +1826,35 @@
      "where": "below",
      "area_mm2": 66.7,
      "mean_depth_mm": 28.3,
-     "v_ms": 10.09,
-     "drag_mN": 5.31,
+     "v_ms": 10.01,
+     "drag_mN": 5.22,
      "pct_hover": 0.081
     }
    ],
    "per_prop": [
     {
      "prop": 1,
-     "drag_mN": 39.1,
+     "drag_mN": 38.5,
      "loss_pct": 2.383,
-     "v_h": 7.208
+     "v_h": 7.15
     },
     {
      "prop": 2,
-     "drag_mN": 42.1,
-     "loss_pct": 2.565,
-     "v_h": 7.208
+     "drag_mN": 42.6,
+     "loss_pct": 2.638,
+     "v_h": 7.15
     },
     {
      "prop": 3,
-     "drag_mN": 42.1,
-     "loss_pct": 2.565,
-     "v_h": 7.208
+     "drag_mN": 42.6,
+     "loss_pct": 2.638,
+     "v_h": 7.15
     },
     {
      "prop": 4,
-     "drag_mN": 39.1,
+     "drag_mN": 38.5,
      "loss_pct": 2.383,
-     "v_h": 7.208
+     "v_h": 7.15
     }
    ]
   },
@@ -1929,19 +1929,19 @@
   },
   "printed_rule": "the part's printed flag, else a printable material (pctg / petg / tpu) on a part whose role is not bought",
   "printed_parts": {
-   "value": 38,
+   "value": 37,
    "tag": "C"
   },
   "distinct_files": {
-   "value": 25,
+   "value": 24,
    "tag": "M"
   },
   "distinct_prints": {
-   "value": 38,
+   "value": 37,
    "tag": "M"
   },
   "bought_parts": {
-   "value": 26,
+   "value": 27,
    "tag": "C"
   },
   "all_parts": {
@@ -1949,25 +1949,25 @@
    "tag": "C"
   },
   "print_mass_g": {
-   "value": 267.2,
+   "value": 255.5,
    "tag": "M",
    "note": "mesh volume x density, solid"
   },
   "manifest_printed_mass_g": {
-   "value": 199.5,
+   "value": 187.8,
    "tag": "C"
   },
   "print_time_h_E": {
-   "value": 22.07,
+   "value": 21.07,
    "tag": "E",
    "note": "(volume + support) / 4.0 mm3/s + 6 min a print, every instance printed on its own"
   },
   "overhang_45_mm2": {
-   "value": 20692.0,
+   "value": 18961.0,
    "tag": "M"
   },
   "support_volume_cm3_E": {
-   "value": 42.38,
+   "value": 38.98,
    "tag": "E"
   },
   "all_fit_bed": true,
@@ -1976,23 +1976,23 @@
   "solid_check_fail": [],
   "solid_check_not_run": [],
   "stored_solid_fail": [],
-  "solid_pass_count": 38,
+  "solid_pass_count": 37,
   "carbon_cuts": {
    "source": "frame members node to node (C)",
    "count": 64,
-   "total_m": 8.077,
+   "total_m": 8.073,
    "by_section": {
-    "c_cage": {
-     "count": 51,
-     "total_m": 7.073
-    },
     "tube64": {
      "count": 5,
      "total_m": 0.466
     },
     "c_struct": {
      "count": 8,
-     "total_m": 0.538
+     "total_m": 0.534
+    },
+    "c_cage": {
+     "count": 51,
+     "total_m": 7.073
     }
    },
    "longest_mm": 210.8,
@@ -2467,32 +2467,32 @@
    {
     "part": "motor pod 2",
     "name": "motor pod 2",
-    "sha": "9820910f11e6d4f9",
+    "sha": "2982465bd66be66d",
     "mirrored": false,
     "material": "pctg_cf",
     "density": 1.28,
-    "manifest_mass_g": 4.05,
-    "print_mass_g": 4.05,
+    "manifest_mass_g": 4.06,
+    "print_mass_g": 4.06,
     "fits": true,
     "solid_ok": true,
     "stored_solid_ok": null,
-    "print_time_min_E": 20.6,
-    "overhang_45_mm2": 337.4
+    "print_time_min_E": 20.7,
+    "overhang_45_mm2": 338.3
    },
    {
     "part": "motor pod 3",
     "name": "motor pod 3",
-    "sha": "9820910f11e6d4f9",
+    "sha": "2982465bd66be66d",
     "mirrored": true,
     "material": "pctg_cf",
     "density": 1.28,
-    "manifest_mass_g": 4.05,
-    "print_mass_g": 4.05,
+    "manifest_mass_g": 4.06,
+    "print_mass_g": 4.06,
     "fits": true,
     "solid_ok": true,
     "stored_solid_ok": null,
-    "print_time_min_E": 20.6,
-    "overhang_45_mm2": 337.4
+    "print_time_min_E": 20.7,
+    "overhang_45_mm2": 338.3
    },
    {
     "part": "motor pod 4",
@@ -2512,32 +2512,17 @@
    {
     "part": "core",
     "name": "core",
-    "sha": "02f83c0dfbc38729",
+    "sha": "a8816973ab9bd2ec",
     "mirrored": false,
     "material": "pctg",
     "density": 1.21,
-    "manifest_mass_g": 53.83,
-    "print_mass_g": 53.83,
+    "manifest_mass_g": 59.1,
+    "print_mass_g": 59.1,
     "fits": true,
     "solid_ok": true,
     "stored_solid_ok": null,
-    "print_time_min_E": 261.2,
-    "overhang_45_mm2": 6920.2
-   },
-   {
-    "part": "pack cartridge",
-    "name": "pack cartridge",
-    "sha": "0282352b5b7346ee",
-    "mirrored": false,
-    "material": "pctg",
-    "density": 1.21,
-    "manifest_mass_g": 16.97,
-    "print_mass_g": 16.97,
-    "fits": true,
-    "solid_ok": true,
-    "stored_solid_ok": null,
-    "print_time_min_E": 109.1,
-    "overhang_45_mm2": 2138.4
+    "print_time_min_E": 309.8,
+    "overhang_45_mm2": 7326.2
    },
    {
     "part": "head frame",
@@ -2614,9 +2599,10 @@
       "thin_walls": [],
       "acute_edges": 0
      },
-     "seconds": 1.9,
+     "seconds": 1.7,
      "frame": "file",
-     "est_gb": 0.04
+     "est_gb": 0.04,
+     "cached": true
     }
    },
    "480b066afdab932e": {
@@ -2662,9 +2648,10 @@
       "thin_walls": [],
       "acute_edges": 0
      },
-     "seconds": 1.7,
+     "seconds": 1.9,
      "frame": "file",
-     "est_gb": 0.04
+     "est_gb": 0.04,
+     "cached": true
     }
    },
    "96cd2cf0f99f47f5": {
@@ -2710,9 +2697,10 @@
       "thin_walls": [],
       "acute_edges": 0
      },
-     "seconds": 1.2,
+     "seconds": 1.4,
      "frame": "file",
-     "est_gb": 0.03
+     "est_gb": 0.03,
+     "cached": true
     }
    },
    "96918d39e0964eba": {
@@ -2758,9 +2746,10 @@
       "thin_walls": [],
       "acute_edges": 0
      },
-     "seconds": 1.5,
+     "seconds": 1.3,
      "frame": "file",
-     "est_gb": 0.03
+     "est_gb": 0.03,
+     "cached": true
     }
    },
    "5e5e5154a6302329": {
@@ -2806,9 +2795,10 @@
       "thin_walls": [],
       "acute_edges": 0
      },
-     "seconds": 1.1,
+     "seconds": 0.9,
      "frame": "file",
-     "est_gb": 0.01
+     "est_gb": 0.01,
+     "cached": true
     }
    },
    "901aee0c18d53a3c": {
@@ -2854,9 +2844,10 @@
       "thin_walls": [],
       "acute_edges": 0
      },
-     "seconds": 1.6,
+     "seconds": 1.5,
      "frame": "file",
-     "est_gb": 0.03
+     "est_gb": 0.03,
+     "cached": true
     }
    },
    "5f997f46b06ef5ae": {
@@ -2902,9 +2893,10 @@
       "thin_walls": [],
       "acute_edges": 0
      },
-     "seconds": 2.8,
+     "seconds": 3.1,
      "frame": "file",
-     "est_gb": 0.08
+     "est_gb": 0.08,
+     "cached": true
     }
    },
    "290467dd2cfdeb7f": {
@@ -2950,9 +2942,10 @@
       "thin_walls": [],
       "acute_edges": 0
      },
-     "seconds": 1.8,
+     "seconds": 1.6,
      "frame": "file",
-     "est_gb": 0.03
+     "est_gb": 0.03,
+     "cached": true
     }
    },
    "c94c34482ac71259": {
@@ -2998,9 +2991,10 @@
       "thin_walls": [],
       "acute_edges": 0
      },
-     "seconds": 4.7,
+     "seconds": 5.0,
      "frame": "file",
-     "est_gb": 0.16
+     "est_gb": 0.16,
+     "cached": true
     }
    },
    "b02540d30abaa9cc": {
@@ -3046,9 +3040,10 @@
       "thin_walls": [],
       "acute_edges": 0
      },
-     "seconds": 2.4,
+     "seconds": 2.2,
      "frame": "file",
-     "est_gb": 0.05
+     "est_gb": 0.05,
+     "cached": true
     }
    },
    "79dedb4edf5197f4": {
@@ -3096,7 +3091,8 @@
      },
      "seconds": 3.3,
      "frame": "file",
-     "est_gb": 0.08
+     "est_gb": 0.08,
+     "cached": true
     }
    },
    "de642ee7c01e4049": {
@@ -3142,9 +3138,10 @@
       "thin_walls": [],
       "acute_edges": 0
      },
-     "seconds": 1.8,
+     "seconds": 2.4,
      "frame": "file",
-     "est_gb": 0.05
+     "est_gb": 0.05,
+     "cached": true
     }
    },
    "d803aec62af1cf3c": {
@@ -3192,7 +3189,8 @@
      },
      "seconds": 1.7,
      "frame": "file",
-     "est_gb": 0.05
+     "est_gb": 0.05,
+     "cached": true
     }
    },
    "243087152cbd2c33": {
@@ -3240,7 +3238,8 @@
      },
      "seconds": 2.0,
      "frame": "file",
-     "est_gb": 0.06
+     "est_gb": 0.06,
+     "cached": true
     }
    },
    "c4cbb134081658bf": {
@@ -3286,9 +3285,10 @@
       "thin_walls": [],
       "acute_edges": 0
      },
-     "seconds": 2.0,
+     "seconds": 2.1,
      "frame": "file",
-     "est_gb": 0.05
+     "est_gb": 0.05,
+     "cached": true
     }
    },
    "7c8951813b8e8754": {
@@ -3334,9 +3334,10 @@
       "thin_walls": [],
       "acute_edges": 0
      },
-     "seconds": 2.0,
+     "seconds": 2.1,
      "frame": "file",
-     "est_gb": 0.06
+     "est_gb": 0.06,
+     "cached": true
     }
    },
    "7bbadfdb16d9e6d5": {
@@ -3382,9 +3383,10 @@
       "thin_walls": [],
       "acute_edges": 0
      },
-     "seconds": 2.0,
+     "seconds": 2.2,
      "frame": "file",
-     "est_gb": 0.05
+     "est_gb": 0.05,
+     "cached": true
     }
    },
    "e77ad9bdadadb442": {
@@ -3430,9 +3432,10 @@
       "thin_walls": [],
       "acute_edges": 0
      },
-     "seconds": 1.9,
+     "seconds": 2.1,
      "frame": "file",
-     "est_gb": 0.05
+     "est_gb": 0.05,
+     "cached": true
     }
    },
    "bd69b8fe3d7614d0": {
@@ -3480,7 +3483,8 @@
      },
      "seconds": 1.6,
      "frame": "file",
-     "est_gb": 0.03
+     "est_gb": 0.03,
+     "cached": true
     }
    },
    "d265a13ce8ce89b1": {
@@ -3528,15 +3532,16 @@
      },
      "seconds": 2.2,
      "frame": "file",
-     "est_gb": 0.04
+     "est_gb": 0.04,
+     "cached": true
     }
    },
-   "9820910f11e6d4f9": {
+   "2982465bd66be66d": {
     "mesh": "/home/user/nox/.claude/worktrees/agent-ae5266402b326a21c/duet/scout/meshes/motor_pod_2.stl",
-    "sha256": "9820910f11e6d4f9010907d5e6968b265f5e5f6fe39ff72a72ca9d15b0e5de84",
-    "faces": 1964,
+    "sha256": "2982465bd66be66d8e83f44ec9ffa47e5873d0c63227073bfa410abee3245702",
+    "faces": 1978,
     "watertight": true,
-    "volume_mm3": 3165.8,
+    "volume_mm3": 3171.6,
     "largest_face_mm2": 393.9,
     "largest_face_fits": true,
     "fits": true,
@@ -3548,18 +3553,18 @@
      1.0
     ],
     "print_extents_mm": [
-     27.0,
+     27.2,
      24.6,
      17.5
     ],
-    "bed_margin_mm": 153.0,
+    "bed_margin_mm": 152.8,
     "bed_contact_mm2": 393.9,
-    "overhang_45_mm2": 337.4,
-    "overhang_40_mm2": 251.5,
-    "support_volume_mm3_E": 344.0,
-    "print_time_min_E": 20.6,
-    "cells_raw": 872925.0,
-    "cells_oriented": 865200.0,
+    "overhang_45_mm2": 338.3,
+    "overhang_40_mm2": 252.2,
+    "support_volume_mm3_E": 346.0,
+    "print_time_min_E": 20.7,
+    "cells_raw": 880650.0,
+    "cells_oriented": 872925.0,
     "stored": null,
     "solid_check": {
      "ok": true,
@@ -3574,17 +3579,17 @@
       "thin_walls": [],
       "acute_edges": 0
      },
-     "seconds": 2.1,
+     "seconds": 2.0,
      "frame": "file",
-     "est_gb": 0.03
+     "est_gb": 0.04
     }
    },
-   "02f83c0dfbc38729": {
+   "a8816973ab9bd2ec": {
     "mesh": "/home/user/nox/.claude/worktrees/agent-ae5266402b326a21c/duet/scout/meshes/core.stl",
-    "sha256": "02f83c0dfbc387291f4a17cf7ae2256f116c27aae5c4e4493a1d8aab447b5093",
-    "faces": 22248,
+    "sha256": "a8816973ab9bd2ec922f288287d789f9f0fa023f69c6e78f629194566da0bf09",
+    "faces": 22260,
     "watertight": true,
-    "volume_mm3": 44484.3,
+    "volume_mm3": 48839.8,
     "largest_face_mm2": 1391.3,
     "largest_face_fits": true,
     "fits": true,
@@ -3592,22 +3597,22 @@
     "orientation_face_mm2": 1391.3,
     "down_normal": [
      0.0,
-     -0.0,
+     0.0,
      -1.0
     ],
     "print_extents_mm": [
-     163.5,
-     78.3,
-     46.1
+     163.8,
+     78.5,
+     54.6
     ],
-    "bed_margin_mm": 16.5,
-    "bed_contact_mm2": 377.3,
-    "overhang_45_mm2": 6920.2,
-    "overhang_40_mm2": 6202.4,
-    "support_volume_mm3_E": 16759.5,
-    "print_time_min_E": 261.2,
-    "cells_raw": 40229973.0,
-    "cells_oriented": 39607218.0,
+    "bed_margin_mm": 16.2,
+    "bed_contact_mm2": 231.8,
+    "overhang_45_mm2": 7326.2,
+    "overhang_40_mm2": 6868.1,
+    "support_volume_mm3_E": 24080.1,
+    "print_time_min_E": 309.8,
+    "cells_raw": 47467111.0,
+    "cells_oriented": 46803240.0,
     "stored": null,
     "solid_check": {
      "ok": true,
@@ -3620,59 +3625,11 @@
       "necks": [],
       "drawn_not_in_main": [],
       "thin_walls": [],
-      "acute_edges": 6
+      "acute_edges": 2
      },
-     "seconds": 52.7,
+     "seconds": 62.5,
      "frame": "file",
-     "est_gb": 1.61
-    }
-   },
-   "0282352b5b7346ee": {
-    "mesh": "/home/user/nox/.claude/worktrees/agent-ae5266402b326a21c/duet/scout/meshes/pack_cartridge.stl",
-    "sha256": "0282352b5b7346eee9518f1678fb38102a41b02fbd853818dac2fc247114789b",
-    "faces": 1794,
-    "watertight": true,
-    "volume_mm3": 14027.1,
-    "largest_face_mm2": 1759.6,
-    "largest_face_fits": true,
-    "fits": true,
-    "fits_repo_margin": true,
-    "orientation_face_mm2": 1759.6,
-    "down_normal": [
-     0.0,
-     0.0,
-     -1.0
-    ],
-    "print_extents_mm": [
-     92.8,
-     37.0,
-     46.0
-    ],
-    "bed_margin_mm": 87.2,
-    "bed_contact_mm2": 858.0,
-    "overhang_45_mm2": 2138.4,
-    "overhang_40_mm2": 2138.4,
-    "support_volume_mm3_E": 10724.5,
-    "print_time_min_E": 109.1,
-    "cells_raw": 10744576.0,
-    "cells_oriented": 10815264.0,
-    "stored": null,
-    "solid_check": {
-     "ok": true,
-     "info": {
-      "bodies_plain": 1,
-      "specks_plain": 0,
-      "bodies_eroded": 1,
-      "sealed_voids": [],
-      "inner_shells": [],
-      "necks": [],
-      "drawn_not_in_main": [],
-      "thin_walls": [],
-      "acute_edges": 0
-     },
-     "seconds": 11.6,
-     "frame": "file",
-     "est_gb": 0.43
+     "est_gb": 1.9
     }
    },
    "e730509f49f04f75": {
@@ -3774,11 +3731,11 @@
     }
    }
   },
-  "seconds": 55.1
+  "seconds": 63.5
  },
  "metrics": {
   "cage_first_margin_mm": {
-   "value": 18.07,
+   "value": 17.07,
    "tag": "E",
    "better": "higher",
    "unit": "mm",
@@ -3786,7 +3743,7 @@
    "pass_": true
   },
   "probe_margin_mm": {
-   "value": 5.66,
+   "value": 4.24,
    "tag": "E",
    "better": "higher",
    "unit": "mm",
@@ -3845,12 +3802,12 @@
    "part": "battery 4S 1500"
   },
   "sphere_probe_motors_r_mm": {
-   "value": 79.83,
+   "value": 81.77,
    "tag": "M",
    "better": "lower",
    "unit": "mm",
    "unbounded": false,
-   "part": "motor 1 (ECO II 2004)"
+   "part": "motor 4 (ECO II 2004)"
   },
   "sphere_probe_props_r_mm": {
    "value": 65.58,
@@ -3861,7 +3818,7 @@
    "part": "prop 2 (Gemfan 5125 swept)"
   },
   "mass_g_system_check": {
-   "value": 668.6,
+   "value": 657.9,
    "tag": "E",
    "better": "lower",
    "unit": "g"
@@ -3873,49 +3830,49 @@
    "unit": "L"
   },
   "downwash_loss_pct": {
-   "value": 2.474,
+   "value": 2.511,
    "tag": "E",
    "better": "lower",
    "unit": "% of hover thrust"
   },
   "print_mass_g": {
-   "value": 267.2,
+   "value": 255.5,
    "tag": "M",
    "better": "lower",
    "unit": "g (solid mesh volume x density)"
   },
   "print_time_h": {
-   "value": 22.07,
+   "value": 21.07,
    "tag": "E",
    "better": "lower",
    "unit": "h"
   },
   "overhang_45_mm2": {
-   "value": 20692.0,
+   "value": 18961.0,
    "tag": "M",
    "better": "lower",
    "unit": "mm2"
   },
   "support_volume_cm3": {
-   "value": 42.38,
+   "value": 38.98,
    "tag": "E",
    "better": "lower",
    "unit": "cm3"
   },
   "printed_parts": {
-   "value": 38,
+   "value": 37,
    "tag": "C",
    "better": "lower",
    "unit": "instances"
   },
   "distinct_printed_files": {
-   "value": 25,
+   "value": 24,
    "tag": "M",
    "better": "lower",
    "unit": "files"
   },
   "distinct_prints": {
-   "value": 38,
+   "value": 37,
    "tag": "M",
    "better": "lower",
    "unit": "file x mirror"
@@ -3948,7 +3905,7 @@
    "unit": "pieces"
   },
   "carbon_length_m": {
-   "value": 8.077,
+   "value": 8.073,
    "tag": "C",
    "better": "lower",
    "unit": "m"
@@ -3962,12 +3919,12 @@
    "under_rule": 0
   },
   "prop_clearance_cage_mm": {
-   "value": 12.45,
+   "value": 12.46,
    "tag": "M",
    "better": "higher",
    "unit": "mm (least cage part to a swept band)",
    "part": "carbon rods: cage (51)"
   }
  },
- "seconds": 239.3
+ "seconds": 242.6
 }

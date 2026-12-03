@@ -7,7 +7,9 @@
          under the outline counts even with no vertex there. A swap part marked unplug_first (the strap build's XT60 plug, pulled
          down off the core's panel before the strap opens) leaves on its own path, from its own top, checked the same way.
   slide  the strap build (step 14): the pack slides up into the core's tray; the least plan distance from the pack's own outline
-         to the core under the tray's ceiling (the corner guides), the slide-in gap.
+         to the core under the tray's ceiling (the corner guides), the slide-in gap. Again for the listing's envelope
+         (pack_mount strap env: the largest pack the guides are drawn for), with its drop path and its bottom's height over a
+         flat floor.
   feet   it lands on its domes: for every direction within 20 deg of straight down, how far the domes reach past every other
          part (+: a dome touches the ground first). Reports the least margin, its direction and the part that comes closest,
          and the domes that touch a flat floor (within 1 mm of the lowest point).
@@ -72,6 +74,19 @@ def drop(parts):
             res.update(clear_mm=w["clear_mm"], part=w["part"], at=w["at"])
         res["pass_"] = bool(res["clear_mm"] >= 0.0)
     return res
+
+
+def envelope(parts, env):
+    """the parts with the pack swapped for the listing's envelope: env L x W x H, the same top face and plan centre"""
+    out = []
+    for p, m in parts:
+        if p.get("swap") and p["name"].startswith("battery"):
+            lo, hi = m.bounds; c = (lo + hi) / 2
+            box = trimesh.creation.box(extents=[env["L"], env["W"], env["H"]])
+            box.apply_translation([c[0], c[1], hi[2] - env["H"] / 2])
+            m = box
+        out.append((p, m))
+    return out
 
 
 def slide(parts):
@@ -196,6 +211,15 @@ if __name__ == "__main__":
     if A.get("pack_mount", {}).get("kind") == "velcro strap":
         res["slide"] = slide(parts)
         print(f"slide-in gap {res['slide']['gap_mm'] if res['slide'] else None} mm (the pack to the tray's guides)")
+        env = (A["pack_mount"].get("strap") or {}).get("env")
+        if env:
+            EP = envelope(parts, env)
+            eb = [m for p, m in EP if p["name"].startswith("battery")][0]
+            res["envelope"] = dict(size_mm=[env["L"], env["W"], env["H"]], src=env.get("src"), slide=slide(EP), drop=drop(EP),
+                                   bottom_over_floor_mm=round(float(eb.bounds[0][2]) - res["stance"]["floor_z"], 2),
+                                   bottom_z=round(float(eb.bounds[0][2]), 2))
+            print(f"listing envelope {env['L']} x {env['W']} x {env['H']}: slide-in gap {res['envelope']['slide']['gap_mm']} mm, "
+                  f"drop {res['envelope']['drop']['clear_mm']} mm, bottom {res['envelope']['bottom_over_floor_mm']} mm over a flat floor")
     print(f"stance: {res['stance']['feet_touching']} feet within 0.5 mm, footprint {res['stance']['footprint_mm']} mm, tip-over "
           f"{res['stance']['tip_deg']} deg; contact {res['contact']}; flow field {res['flow_field']}")
     print(f"drop path: {res['drop']['clear_mm']:+.2f} mm in plan ({res['drop']['part']}); feet: domes ahead by "

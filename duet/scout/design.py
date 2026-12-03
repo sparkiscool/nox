@@ -110,7 +110,8 @@ LADDER = ("slim_nodes", "cage_v2", "light_parts", "cage_tune", "carbon_tube", "f
           "top_square", "keel_back", "materials", "cf_pods",   # materials, cf_pods: Spark's cage pass (2 Dec, WEIGHT.md "Top"); DUET_DOME_FIRST=1 the dome-first concept
           "box_case",                                        # Spark 3 Dec: the box case, no keel, flat roof (WEIGHT.md "Box pass")
           "dome_feet",                                       # Spark 3 Dec: the bottom domes as feet, 75 down (WEIGHT.md "Feet")
-          "domes_sunk")                                      # Spark 3 Dec: domes sunk into the nodes, nodes pulled in (WEIGHT.md "Domes sunk")
+          "domes_sunk",                                      # Spark 3 Dec: domes sunk into the nodes, nodes pulled in (WEIGHT.md "Domes sunk")
+          "strap_pack")                                      # Spark 3 Dec: the pack on a velcro strap, slid in from below (WEIGHT.md "Strap")
 STEPS = set(LADDER[:int(os.environ.get("DUET_LADDER", len(LADDER)))])
 if "slim_nodes" in STEPS:                          # the least wall the print rule allows round every socket bore
     P.update(SOCKET_WALL=2.0)
@@ -250,18 +251,45 @@ if V2 and "domes_sunk" in STEPS and P.get("BOX"):
 # bars in a channel under the core's floor, down both end faces, under the pack, closed under the pack with its tail on itself
 # (no tools: peel, the pack drops into the hand). Lengthwise because a strap across the pack meets the rear arm sockets (CS1,
 # CS2 hubs reach 3.7 under the floor at y 14 to 22): the channel runs between two ribs at y +-12 to 15, clear of them. The XT60
-# stays: a panel XT60E1-M faces down under the core's front floor (x 18.8, ahead of the UBEC), the pack's lead plugs in from
-# below. The rear tie nodes CQ stand on 8 x 8 lugs from the core's rear face (the holder they sat on is gone); behind the core
-# the ribs run up into those lugs, so the tray's rear end hangs on a 17 mm web. Frame model: the tray holds the pack in every
-# direction but down and the strap's preload holds it down to 30 g, so the seat stays rigid (as the cartridge's); the strap's
-# own load per case is checked from the frame model's cases (duet/scout/packmount.py) against its closure (E)
+# stays: a panel XT60E1-M faces down under the core's front floor (x 16.5: ahead of the UBEC, its pins clear of the front
+# frame's bottom bar), the pack's lead plugs in from below. The rear tie nodes CQ stand on 8 x 8 lugs from the core's rear
+# face (the holder they sat on is gone); behind the core the ribs run up into those lugs, so the tray's rear end hangs on a
+# 17 mm web. Frame model: the tray holds the pack in every direction but down and the strap's preload holds it down to 30 g,
+# so the seat stays rigid (as the cartridge's); the strap's own load per case is checked from the frame model's cases
+# (duet/scout/packmount.py) against its closure (E).
+# The pack (3 Dec, the coordinator's note): Spark's Zeee 4S 1500 120C (Amazon B07Y68JX7H) lists 70 x 35.5 x 36.5 mm (L x W x
+# H, +-2) and 176.7 g; Spark measured 70 x 32 x 33 and 165 g (dimensions.md A, P), which stand. The listing puts the taller
+# side as the height, so the strap build takes it 32 wide and 33 tall (the cartridge took it 33 wide, 32 tall), and the side
+# guides stand for the listing's width: 35.5 + 1 a side (37.5 apart), so a pack up to the listing still slides in; the
+# measured one has 2.75 a side, held by the strap's preload on the anti-slip strip (the end guides keep 1.0, the length is
+# 70 either way). A taller pack (to 36.5) only takes more strap: the loop is closed on itself.
 STRAP = bool(V2 and "strap_pack" in STEPS and P.get("BOX"))
 if STRAP:
     P.update(STRAP=dict(c=1.0, t=2.4, strip=1.0, bar_t=3.5, rib_y=(12.0, 15.0), guide=12.0, guide_x=14.0, gap_y=12.0,
-                        end_bar=10.0, mid_bar=6.0, xt=18.8, w=20.0, s_t=1.5, preload_N=60.0, k_N_mm=200.0, closure_mm=150.0,
-                        hl_N_cm2=7.0, rib_top_rear=-5.0),
+                        end_bar=10.0, mid_bar=6.0, xt=16.5, w=20.0, s_t=1.5, preload_N=60.0, k_N_mm=200.0, closure_mm=150.0,
+                        hl_N_cm2=7.0, rib_top_rear=-5.0,
+                        c_y=round(35.5 / 2 + 1.0 - 32.0 / 2, 2),     # the side guides' clearance: the listing's width + 1 a side
+                        env=dict(L=70.0, W=35.5, H=36.5, m=176.7, src="Amazon B07Y68JX7H listing (Zeee 4S 1500 120C), +-2 (listing)")),
+             PACK=dict(P["PACK"], W=32.0, H=33.0),           # 32 wide, 33 tall (the listing's taller side is its height)
              CORE_TIES=tuple(tuple(t[:3]) + (True,) if t[0] == "CQ" else t for t in P["CORE_TIES"]))
     FAST_SWAP = False
+# short rods merged (step 15, Spark 3 Dec: "a ton of super short carbon rods ... those nodes that are so close together to be one
+# body"): duet/scout/rodspan.py measures every carbon member's exposed length on the posed meshes (centre to centre less what
+# either end's printed body holds). Under the 33 mm break-even (a 3 mm rod and its two sockets weigh a 6 x 6 PCTG strut there)
+# are only the roof hub's two ties to the core, R0-CR0 (13.4 exposed) and R0-CR2 (17.2): the roof hub R0 prints as part of the
+# core, its two ties 6 x 6 printed bars (BAR) up from the core's tie bosses, its spokes out to the top ring keep their sockets.
+# The next ones (33 to 50 exposed) stay carbon: the head boom and head rods (core to head frame; together over the 180 bed), the
+# rear arms P1-CS1 / P2-CS2 (core and a PCTG-CF pod: different materials, over the bed together) and the rear ties B3-CQ (core
+# and the rear foot node: over the bed together, and B3 is a foot) (WEIGHT.md "Merged rods", duet/results/scout_merged_rods.json)
+if V2 and "merge_rods" in STEPS and P.get("BOX"):
+    P.update(CORE_MERGE=(("R0", ("CR0", "CR2")),),   # the two bars land 10 and 4 higher on their posts (TIE_Z_AX 2 to 12, TIE_Z_REAR
+             TIE_Z_AX=12.0, TIE_Z_REAR=12.0,        # 8 to 12): a bar on the 3 mm rod's old line clipped the FC's front edge (2 clear now)
+             CORE_BAR="bar88")                       # 8 x 8 printed ties (below)
+# the roof hub's printed ties: a 6 x 6 PCTG bar has a third of the 3.175 carbon tube's bending stiffness (EI 186 against 555
+# N mm2 x 1e3: PCTG 1.72 GPa against carbon 125), so the top hit buckled R0-CR2 first (2.55 m/s; the carbon ties 3.29);
+# 8 x 8 (EI 588) gives the ties their stiffness back for about 2.9 g more than 6 x 6 over the two
+SECTIONS.setdefault("bar88", dict(SECTIONS["bar66"], d_out=8.0, w=8.0, h=8.0, A=64.0, I=64.0 ** 2 / 12.0, J=0.1406 * 8.0 ** 4,
+                                  g_per_mm=64.0 * PCTG_RHO))
 if os.environ.get("DUET_P"):                       # a variant: JSON of P keys to override (experiments only)
     P.update(json.loads(os.environ["DUET_P"]))
 if os.environ.get("DUET_NO_DOMES"):
@@ -610,6 +638,10 @@ def build(p=P, outdir=None):
         for m in D.members:
             if m["a"] in names and m["b"] in names and tuple(sorted((m["a"], m["b"]))) not in keep:
                 m["section"] = p.get("BAR", "bar68")
+    for n, to in p.get("CORE_MERGE") or ():       # a node printed with the core: its ties to the core's bosses are printed bars
+        for m in D.members:
+            if {m["a"], m["b"]} in [{n, t} for t in to]:
+                m["section"] = p.get("CORE_BAR", p.get("BAR", "bar68"))
     # crush domes: a bumper node at each hull node's centre (a dome's contact force passes through it), joined by the dome's
     # spring, the same in every direction (contact happens on the domes)
     hull_normals(D)
@@ -644,7 +676,8 @@ def build(p=P, outdir=None):
         clear.append((d, m["name"]))
     clear.sort()
     D.extra["rod_clearance_min"] = dict(mm=round(clear[0][0], 2), rod=clear[0][1], worst5=[(round(d, 2), n) for d, n in clear[:5]])
-    lens = sorted((float(np.linalg.norm(D.nodes[m["a"]]["p"] - D.nodes[m["b"]]["p"])), m["name"]) for m in D.members)
+    lens = sorted((float(np.linalg.norm(D.nodes[m["a"]]["p"] - D.nodes[m["b"]]["p"])), m["name"]) for m in D.members
+                  if not SECTIONS[m["section"]].get("printed"))                   # carbon only (a merged node's bars are printed)
     D.extra["shortest_members"] = [(round(L, 1), n) for L, n in lens[:4]]
     return D, props, p
 
@@ -747,7 +780,8 @@ def strap_tray(p, x0):
     X0, X1, Y = xs - L / 2, xs + L / 2, W / 2
     c, t, gy = S["c"], S["t"], S["gap_y"]
     zc = zt + S["strip"]; zbar = zc + S["bar_t"]; zin = z0 + 0.5; zg = zt - S["guide"]
-    yi, yo = Y + c, Y + c + t
+    cy_ = S.get("c_y", c)                                          # the side guides' clearance (the listing's width)
+    yi, yo = Y + cy_, Y + cy_ + t
     xro, xri, xfi, xfo = X0 - c - t, X0 - c, X1 + c, X1 + c + t
     boxes = []                                                     # (name, lo, hi)
     for sy in (1, -1):
@@ -783,7 +817,9 @@ def strap_tray(p, x0):
                            capacity_basis=(f"E: two strands, each held by the hook-and-loop closure in shear, {S['w'] / 10:g} cm x "
                                            f"{S['closure_mm'] / 10:g} cm at {S['hl_N_cm2']:g} N/cm2 (the low end of 7 to 15 for "
                                            "nylon hook-and-loop, worn and loaded fast)"),
-                           preload_basis="E: hand-cinched, about 30 N a strand"))
+                           preload_basis="E: hand-cinched, about 30 N a strand",
+                           env=S.get("env"), guide_clear_y_mm=cy_, guide_clear_x_mm=c,
+                           guides_apart_mm=round(2 * yi, 2), pack_mm=[PK["L"], PK["W"], PK["H"]]))
     return sol, info
 
 
@@ -799,7 +835,7 @@ def strap_pack(D, p, xs, z0, mount_g):
                                "for a swap"))
     D.part("anti-slip strip (E)", None, role="bought", material="bought", mass_g=1.0, cg=[xs, 0.0, zt + S["strip"] / 2], tag="E",
            group="core", note="1 mm EVA or silicone strip under the three ceiling bars: the strap's preload presses the pack on it, "
-                              "so it does not rattle in the guides' 1 mm")
+                              "so it does not rattle in the guides' clearance (2.75 a side for the measured pack)")
     D.bought_box("XT60E1-M (drone side)", [xt - 6.05, -13.55, z0 - 5.5], [xt + 6.05, 13.55, z0 - 2.5], 6.0, color="#f4a261",
                  group="core", note="panel XT60E1-M (dimensions.md M: flange 27.1 x 12.1 x 3.0, screws 20.5 apart), facing down "
                                     "under the core's front floor on its panel plate (two M2.5), ahead of the UBEC; pigtail up into "
@@ -951,8 +987,8 @@ def make_parts(D, props, p):
                     caps[-1][3]["mass"] = round(caps[-1][3]["mass"] * caps[-1][1].volume() / max(v0_, 1e-9), 2)
                     ov = float((caps[-1][1] ^ s).volume())
                 caps[-1][3]["node_overlap_mm3"] = round(ov, 2)
-            if any(n in g[1] for g in p.get("MERGE") or ()):
-                continue                                         # printed with its group below
+            if any(n in g[1] for g in p.get("MERGE") or ()) or any(n == g[0] for g in p.get("CORE_MERGE") or ()):
+                continue                                         # printed with its group below (or with the core)
             row = D.part(f"node {n}", s, role="cage", material="pctg", printed=True, group="cage nodes", color="#e8e4da")
             ld = [w for _, w, _ in D.dirs_at(n)] + ([cap_dir(n, v["p"])] if capped(n) else [])
             row["print_down"] = print_down(ld)                   # the rods' axes and the dome's crush axis along the layers
@@ -1094,13 +1130,28 @@ def make_parts(D, props, p):
         sol += tray + [xt_plate]
         D.extra["pack_mount"] = dict(tinfo, xt_plate=dict(min=[xt - 8.5, -cy, z0 - 2.5], max=[xt + 8.5, cy, z0 + 0.5]))
     for n, v in D.nodes.items():
-        if v["body"] == "core" and any(n in (m["a"], m["b"]) for m in D.members):   # (the box leaves the keel's lugs bare)
-            sol.append(D.build_node(n))
-    core = G.union(sol)
+        if v["body"] == "core" and D.dirs_at(n, printed=False):   # (the box leaves the keel's lugs bare; a boss whose only member
+            sol.append(D.build_node(n))                           # is a printed bar is that bar's end in the core)
+    merged, merged_bores, merged_g = [], [], {}
+    for n, to in p.get("CORE_MERGE") or ():                      # step 15: a cage node printed with the core, its ties as bars
+        bars_ = [D.bar(n, t) for t in to]
+        merged += [D.node_solids[n]] + bars_
+        merged_g[n] = round((float(D.node_solids[n].volume()) + 0.5 * sum(float(b_.volume()) for b_ in bars_)) * PCTG_RHO, 2)
+        D.extra.setdefault("core_merge", []).append(dict(
+            node=n, into="core", ties=list(to), bar=p.get("CORE_BAR", p.get("BAR", "bar68")), node_g=round(float(D.node_solids[n].volume()) * PCTG_RHO, 2),
+            bars_g=[round(float(b_.volume()) * PCTG_RHO, 2) for b_ in bars_],
+            bars_mm=[round(float(np.linalg.norm(D.nodes[n]["p"] - D.nodes[t]["p"])), 1) for t in to]))
+        c = D.nodes[n]["p"]
+        for k, u, sec in D.dirs_at(n, printed=False):            # its own sockets re-cut (a bar may cross one)
+            rs_ = D.stops[(k, n)]
+            merged_bores.append(G.cyl(c + u * rs_, c + u * (rs_ + sec["depth"] + 1.0), sec["bore"] / 2, seg=28))
+    core = G.union(sol + merged)
     cuts = [G.cyl([sx * 12.75, sy * 12.75, z1 - 3], [sx * 12.75, sy * 12.75, z1 + 4], 1.6) for sx in (1, -1) for sy in (1, -1)]
     core = G.diff(core, cuts + xt_cuts)
     rebore = []
     for k, m in enumerate(D.members):
+        if SECTIONS[m["section"]].get("printed"):
+            continue                                             # (a merged node's printed bar: no bore)
         for end in ("a", "b"):
             n = m[end]
             if D.nodes[n]["body"] == "core":
@@ -1109,11 +1160,16 @@ def make_parts(D, props, p):
                 u = (pb - pa) / np.linalg.norm(pb - pa)
                 st = D.stops.get((k, n), 4.0)
                 rebore.append(G.cyl(pa + u * st, pa + u * (st + SECTIONS[m["section"]]["depth"] + 6), SECTIONS[m["section"]]["bore"] / 2))
-    core = G.diff(core, rebore)
+    core = G.diff(core, rebore + merged_bores)
     row = D.part("core", core, role="structure", material="pctg", printed=True, group="core", color="#e8e4da",
                  note="FC deck on M3 posts, UBEC floor, Radxa bay, end plates, " + (
                      "the pack's tray underneath (corner guides, ceiling bars, the strap's channel), the XT60's panel plate, "
-                     if STRAP else "the floating seat's cone, ") + "16 sockets, boom socket")
+                     if STRAP else "the floating seat's cone, ") + "16 sockets, boom socket" + "".join(
+                     f"; the roof hub {n} printed with it on {len(to)} 6 x 6 bars up from the tie bosses {', '.join(to)} (step 15)"
+                     for n, to in p.get("CORE_MERGE") or ()))
+    if merged_g:                                                 # the merged nodes: their sockets and bars are this part's
+        row["nodes"] = [x for n, to in p["CORE_MERGE"] for x in (n,) + tuple(to)]   # (tests/layers.py), their own grams their
+        row["merged_g"] = merged_g                                                    # nodes' (bodies())
     if STRAP:
         row["print_down"] = [0.0, 0.0, -1.0]                     # tray and floor down: the guides, bars and ribs carry their loads in
         # bending along x and y, in the layers; the rear webs carry the CQ lugs' loads along x, in the layers
@@ -1251,7 +1307,8 @@ def make_parts(D, props, p):
         mid = mid + np.array([mid[0], mid[1], 0.0]) / np.hypot(mid[0], mid[1]) * 5.0     # on the rod's outer face
         D.bought_box(f"light strip {side}", mid - [1, 4, 4], mid + [1, 4, 4], 0.9 + 1.5, color="#ffd166", group="lights",
                      protect=False, note="Clearhill COB 75 x 8 on its rod, clipped; lead 1.5 g")
-    D.bought_box("light switch", [x0 + 2.5, -13, z0 + 12.2], [x0 + 6.5, -5, z0 + 16.7], 2.0, color="#6c757d")
+    xsw = x0 + (5.0 if STRAP else 2.5)                           # (the strap's CQ lugs reach 4 in from the rear face at |y| 9 to 17)
+    D.bought_box("light switch", [xsw, -13, z0 + 12.2], [xsw + 4.0, -5, z0 + 16.7], 2.0, color="#6c757d")
     # ---- carbon (rods trimmed to their socket bottoms)
     rows = D.carbon()
     st_sec = SECTIONS[p["STRUCT_SECTION"] or "rod3"]
@@ -1296,6 +1353,9 @@ def bodies(D, p):
     for r in D.parts:
         if r["name"].startswith("node "):
             D.nodes[r["name"][5:]]["mass_g"] += r["mass_g"]
+        elif r.get("merged_g"):                    # the core with a merged node: that node's own grams (its solid, half its bars)
+            for n, g_ in r["merged_g"].items():
+                D.nodes[n]["mass_g"] += g_
         elif r.get("nodes"):                       # a merged print: its mass shared by its nodes
             for n in r["nodes"]:
                 D.nodes[n]["mass_g"] += r["mass_g"] / len(r["nodes"])
@@ -1317,14 +1377,17 @@ def bodies(D, p):
                                        "law (E), the same in every direction; the last point is the dome bottomed on its seat"))
     head_parts = lambda r: r["group"] == "head" and not r["name"].startswith(("head boom", "head truss"))
     head_m, head_cg = mass_of(head_parts)
-    head_m += sum(rods[k]["mass_g"] / 2 for k, m in enumerate(D.members) for e in ("a", "b") if D.nodes[m[e]]["body"] == "head")
+    head_m += sum(rods[k]["mass_g"] / 2 for k, m in enumerate(D.members) for e in ("a", "b") if D.nodes[m[e]]["body"] == "head" and k in rods)
     D.bodies["head"] = dict(mass_g=head_m, cg=head_cg.tolist(), nodes=["HB", "HL", "HR"])
     core_parts = lambda r: (r["group"] in ("core", "lights") or r["name"] in (
         "FC MicoAir743 AIO", "Radxa Zero 3W", "UBEC 5 V", "XR2 receiver", "XT60 plug", "light switch", "screws, inserts, tape (E)",
         "camera USB lead and plug (E)", "SG90 lead (E)")
         or r["name"].startswith("epoxy"))
     core_m, core_cg = mass_of(core_parts)
-    core_m += sum(rods[k]["mass_g"] / 2 for k, m in enumerate(D.members) for e in ("a", "b") if D.nodes[m[e]]["body"] == "core")
+    for r in D.parts:                               # less the merged nodes' own grams (lumped at their nodes above)
+        for n, g_ in (r.get("merged_g") or {}).items():
+            core_cg = (core_m * core_cg - g_ * np.asarray(D.nodes[n]["p"])) / (core_m - g_); core_m -= g_
+    core_m += sum(rods[k]["mass_g"] / 2 for k, m in enumerate(D.members) for e in ("a", "b") if D.nodes[m[e]]["body"] == "core" and k in rods)
     D.bodies["core"] = dict(mass_g=core_m, cg=core_cg.tolist(), nodes=[n for n, v in D.nodes.items() if v["body"] == "core"])
     D.node("PACK", pack_cg, "pack", body="pack")
     D.node("SEAT", pack_cg, "core", body="core")

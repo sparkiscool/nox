@@ -97,22 +97,22 @@
    -18.0
   ],
   [
-   -32.0,
+   -35.94,
    18.0,
    -16.0
   ],
   [
-   -52.0,
+   -55.94,
    22.0,
    0.5
   ],
   [
-   -32.0,
+   -35.94,
    -18.0,
    -16.0
   ],
   [
-   -52.0,
+   -55.94,
    -22.0,
    0.5
   ],
@@ -267,14 +267,14 @@
    40.2
   ],
   [
-   -35.628,
+   -41.94,
    0.0,
-   -37.81
+   -39.444
   ],
   [
-   -35.628,
+   -41.94,
    0.0,
-   -37.81
+   -39.444
   ]
  ],
  "node_names": [
@@ -487,6 +487,18 @@
    "d_in": 0.0,
    "material": "carbon rod",
    "strength_MPa": 1000.0
+  },
+  "bar88": {
+   "E": 1722.0,
+   "G": 637.7777777777777,
+   "A": 64.0,
+   "I": 341.3333333333333,
+   "J": 575.8976,
+   "g_per_mm": 0.07744,
+   "d_out": 8.0,
+   "d_in": 0.0,
+   "material": "pctg",
+   "strength_MPa": 35.9
   },
   "c_cage": {
    "E": 125000.0,
@@ -2763,10 +2775,10 @@
    "k_axial": 100000.0,
    "k_lateral": 100000.0,
    "k_rot": 1000000000.0,
-   "preload_N": 788.61,
+   "preload_N": 706.32,
    "k_after": 6.0,
    "stroke_mm": 0.5,
-   "note": "pack held rigidly by the snap latch on its cone (E)"
+   "note": "pack held in the strap tray: the corner guides in x and y, the ceiling bars up, the preloaded strap down; rigid here, the strap's own load is this seat's force down (duet/scout/packmount.py) (E)"
   }
  ],
  "rigid_bodies": [
@@ -2787,11 +2799,11 @@
   },
   {
    "name": "core",
-   "mass_g": 144.84,
+   "mass_g": 151.09,
    "cg": [
-    -9.250953415924073,
-    -0.61073679634862,
-    -6.90728609722524
+    -4.3598752598752615,
+    -0.5841995841995843,
+    -9.417290367290365
    ],
    "I_gmm2": null,
    "nodes": [
@@ -2816,11 +2828,11 @@
   },
   {
    "name": "pack",
-   "mass_g": 200.97,
+   "mass_g": 180.0,
    "cg": [
-    -35.627705130118926,
+    -41.94,
     0.0,
-    -37.80951933124347
+    -39.44444444444444
    ],
    "I_gmm2": null,
    "nodes": [
