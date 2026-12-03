@@ -64,7 +64,7 @@ for it in items:
                 why += f' ({d["note"]})'
             missing.append(dict(part=d.get("part"), dimension=d.get("dimension"), value=d.get("value_mm"),
                                 why=why, coupon=it.get("name"),
-                                looked=("not on any listing or maker page found" if lk else None)))
+                                looked=((lk.get("found_note") or "not on any listing or maker page found") if lk else None)))
     cards.append(dict(
         file=os.path.basename(path), name=it.get("name"), checks=it.get("checks") or it.get("what"), mates=it.get("mates"),
         material=it.get("material"), size=it.get("size_mm") or it.get("print_size_mm"), grams=it.get("mass_g"),
@@ -76,7 +76,8 @@ C["coupons"] = dict(
           "find measured or on a datasheet: measure those first."),
     folder=SHARED, items=cards, missing=missing, found=found,
     looked=("Looked up on 3 Dec in your order emails, the listings and the makers' datasheets. Amazon's order emails since "
-            "August name only a category (\"Ordered 1 item: Electronics\"), never the item, so the exact listings could not be "
-            "found; retailer pages and maker sheets stood in. Only the motor bell turned up.") if LOOK else None)
+            "August name only a category (\"Ordered 1 item: Electronics\"), never the item, so the listings could not be "
+            "found there. Your Amazon order history (read 3 Dec) named the pack, camera, servo and XT60 listings; only the pack "
+            "listing gives a size, and only the motor bell is settled.") if LOOK else None)
 json.dump(C, open(P, "w"), indent=1)
 print("coupons:", len(cards), "not confirmed dims:", len(missing))

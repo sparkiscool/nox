@@ -961,7 +961,7 @@ def coupons_block(cp):
     if miss:
         rows = "".join(f'<tr><td data-l="Part"><b>{T(m["part"])}</b></td><td data-l="Size">{T(m["dimension"])}</td>'
                        f'<td data-l="Used">{T("n/a" if m["value"] is None else str(m["value"]) + " mm")}</td>'
-                       f'<td data-l="Why not confirmed">{T(m["why"])}{(". " + T(m["looked"].capitalize())) if m.get("looked") else ""}</td>'
+                       f'<td data-l="Why not confirmed">{T(m["why"])}{(". " + T(m["looked"][:1].upper() + m["looked"][1:])) if m.get("looked") else ""}</td>'
                        f'<td data-l="Coupon">{T(m["coupon"])}</td></tr>' for m in miss)
         fd = "".join(f'<li>{T(f["part"])}, {T(f["dimension"])}: {f["value"]} mm from the {T(f["tag"])}, the design used '
                      f'{f["used"]} mm' + (", close enough, so it is off the list" if f["used"] is not None and abs(f["value"] - f["used"]) <= 0.3
