@@ -20,7 +20,54 @@ Tags:
 - **E** estimate
 - **F** frame model
 
-## Weight pass v6 (this build, 3 Dec)
+## Sensors inside the cage (this build, Spark 3 Dec)
+
+Ask: cameras inside the cage so they are not the first thing hit, the L2 as far inside as it goes with no prop in its scan. Cage members may cross a sensor's field; props may not cross the L2's. Ladder row 15 (`STEPS` in design.py).
+
+| | v6 | now |
+|---|---|---|
+| all-up g | 2061.3 | 2095.3 (+34.0) |
+| hover min (measured wash) | 10.87 | 10.62 |
+| downwash % (below / above) | 1.52 (1.03 / 0.49) | 1.63 (1.17 / 0.47) |
+| CG off, pack in mm | 0.04 | 0.02 |
+| T4 worst / mean / corner m/s | 1.57 / 2.21 / 1.12 | 2.19 / 2.50 / 1.12 |
+| T5 first mode Hz | 56.9 | 65.4 |
+| T5 L2 mount Hz | 100.2 | 93.2 |
+| cage g (nodes / seats / members / domes) | 388.7 (170.7 / 92.4 / 113.8 / 104.3) | 408.8 (176.5 / 96.0 / 121.9 / 110.4) |
+
+Sensors (inside.py depth inside the hull of nodes, rods and domes; fields.py share of the field blocked):
+
+| sensor | depth v6 | depth now | props in field | cage in field |
+|---|---|---|---|---|
+| L2 (75 deg) | -64.0 | +9.5 | 0 % | 6.8 % (rods 3.5, node B7 1.9, dome B7 1.3, booms 0.2) |
+| camera left / right | -4.8 | +9.5 | 0 % | 0 % |
+| camera rear | -2.7 | +5.2 | 0 % | 0 % |
+| flow | +58.0 | +58.0 | 0 % | 0 % |
+
+L2, two ways weighed (E / F):
+- (a) L2 back to where the props reach its field edge: balancing it puts the pack at about x -88, inside the core, or needs about 78 g of ballast. Out.
+- (b) the cage's front run forward round it. Front flat 278 to 350 with the nose domes T0, T7, B7 whole (they now stand in the L2's field). Kept: +21 g for this step alone, 0 % props, 6.8 % cage. The other front shape tried blocked about 30 % of the field.
+
+What changed:
+1. **Front flat 278 to 350**, nose domes kept whole (`DOMES_IN_L2`).
+2. **Cameras sunk** 15 mm (rear 8) behind their wall nodes, along their axes, and 32 lower (z -18 to -50). Their rods re-anchored: CML to T0, B0, B1 and CMR to T7, B6, B5 (from T1 / T6 they ran 1.6 to 8.8 mm from the bands; now 12.8, 12 mm rule).
+3. **Head booms.** HL-B7 in place of HU-B7, which would cross the L2 at the new nose. HL-T0 / T7 closes the cell beside the L2 (shell closed). HL-B0 / B6 holds the head sideways: its lateral mode goes 79 to 93 Hz for about 7 g.
+4. **Rear flat 279.5 to 285.5.** The pack moved 3 to 4 mm back for balance, and the carrier's KR-B3 ties ran into the cartridge's rear wall (1.3 mm3). 6 mm back on the rear flat clears it (fit 0.3 mm3). The carrier is 179.2 on the bed (KR_DX -14).
+5. **Openings.** The sensors are no longer field-exempt. Cage first is gated for them everywhere (min 3.0), and the line probes skip only their own field cone.
+
+Checks: solid gate 0 fails on 45 prints, every print under 180, fit 0.3 mm3, shell closed (67 rods, mirror exact), cage first 5.2 mm (camera rear), rods to band 12.82, body to band 12.41, cage to band 12.86, CG 0.02 pack in (55.6 pack out, as v6: the pack is the swap).
+
+**Probes FAIL, reported.** With no exemption, an infinite-edge probe slides through the big frequency-2 cells (largest 197 mm) and reaches each sensor before any rod: L2 -103, cameras -58, rear -161 mm. With the exemption stripped the same way, v6 reads L2 -39, cameras -103, rear -108. Balls of 300 mm or more reach every sensor before and after. Inside the hull means a wall or a broad hit meets the cage first. A pole or a branch can still get through a cell. Closing that needs smaller cells round the sensors: more rods in the fields. Data in `duet/results/sensors/reach_overseer.json`.
+
+**L2 mount 93.2 Hz (T5), under 100.** T5 counts the first pack-held mode with at least 25 % of its energy in the head. A nose nod at about 71 Hz carries 25 % (the nose, its domes and the head bob together on the 72 mm longer front). It sits right on that line, so the metric can flip between 71 and 93 with small changes.
+
+Tried for the nod (F, `headke` on each build):
+- The core 12 to 18 back gave 82 to 94 Hz. It also put the core 10.3 mm from a band (rule 12), and that limit is hit by 1 mm back.
+- Not worth it: a KC-RC tie (+7 g, 82 Hz), a front roof edge (75 Hz), tube booms (75 to 78 Hz) and the HEAD_LOW CA X (69 Hz).
+
+Files: `duet/results/sensors/inside_overseer.json`, `fields_now.json` (with each blocker's role), `reach_overseer.json`; struct `duet/results/overseer_duet.json` (on the mesh run's measured wash); mesh `overseer_duet.mesh.json`.
+
+## Weight pass v6 (3 Dec)
 
 Goal: 2100 g or less, under 4 % downwash, three cameras 120 deg apart, the domes kept (sized for occasional hits), fast battery swap, a cage built round the domes (Spark 2 Dec), the new print materials. Drawn parts only, no topology run. The ladder, one row per step (mass, hover on the measured wash, crash, cage split, kept or why not): `duet/overseer/weight_ladder.json` (`python3 -m duet.overseer.ladder [outroot] [--only i,j]`; steps live in `STEPS` in design.py, only rows kept "yes" build the final). Rows 0 to 10 were measured before the mesh-check fixes and the materials lib (PCTG 1.23 g/cm3); rows 11 to 14 after both (1.21).
 
