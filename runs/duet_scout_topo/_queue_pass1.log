@@ -21,3 +21,45 @@
 10:36:57 queue ['head', 'B3', 'T0', 'T2', 'B7', 'pod1', 'pod2', 'B0', 'B2', 'M1', 'M3', 'M7', 'cradle', 'B1'], deadline 13:30 UTC, slots 2-3, memory budget 12.4 GB
 10:37:17 head: slot 2 of 2 (load 9.5)
 10:37:17 head: smoke (h 2.0, backend direct)
+10:40:12 head: smoke 153 s, 7.1 / 6.77 s per it, peak 0.73 GB, est {'low': 344, 'mid': 488, 'high': 611} s, smoke gate True accepted True 
+10:40:12 head: full run, time limit 300 s, ends by 10:57 UTC (waiting work 11.5 h on 1 slots, 2.6 h left)
+10:41:57 queue restarted: a shell holding the run's name counted as a slot (head's full run got 300 s); head re-queued
+10:41:58 queue ['head', 'B3', 'T0', 'T2', 'B7', 'pod1', 'pod2', 'B0', 'B2', 'M1', 'M3', 'M7', 'cradle', 'B1'], deadline 13:30 UTC, slots 2-3, memory budget 12.4 GB
+10:41:58 head: slot 1 of 2 (load 5.1)
+10:41:58 head: smoke 153 s, 7.1 / 6.77 s per it, peak 0.73 GB, est {'low': 344, 'mid': 488, 'high': 611} s, smoke gate True accepted True 
+10:41:58 head: full run, time limit 300 s, ends by 10:58 UTC (waiting work 5.1 h on 1 slots, 2.6 h left)
+10:42:28 B3: slot 2 of 2 (load 5.5)
+10:42:28 B3: smoke (h 2.0, backend direct)
+10:43:46 queue restarted: the time share counted only the busy slots (head got 300 s again); head re-queued
+10:43:47 queue ['head', 'B3', 'T0', 'T2', 'B7', 'pod1', 'pod2', 'B0', 'B2', 'M1', 'M3', 'M7', 'cradle', 'B1'], deadline 13:30 UTC, slots 2-3, memory budget 12.4 GB
+10:43:47 head: slot 2 of 2 (load 6.5)
+10:43:47 head: smoke 153 s, 7.1 / 6.77 s per it, peak 0.73 GB, est {'low': 344, 'mid': 488, 'high': 611} s, smoke gate True accepted True 
+10:43:47 head: full run, time limit 733 s, ends by 11:08 UTC (waiting work 5.1 h on 2 slots, 2.6 h left)
+10:53:10 head: ended rc 0, accepted True, mass 8.33 -> 8.95 g, worst 0.273 -> 0.123, 
+10:53:17 B3: slot 2 of 2 (load 6.7)
+10:53:17 B3: smoke 303 s, 13.4 / 15.43 s per it, peak 0.91 GB, est {'low': 727, 'mid': 1039, 'high': 1311} s, smoke gate True accepted True 
+10:53:17 B3: full run, time limit 1034 s, ends by 11:22 UTC (waiting work 4.8 h on 2 slots, 2.4 h left)
+11:07:27 B3: ended rc 0, accepted True, mass 8.63 -> 14.04 g, worst 2.776 -> 0.486, 
+11:07:28 T0: slot 2 of 2 (load 5.1)
+11:07:28 T0: smoke (h 1.25, backend direct)
+11:11:11 T0: smoke 202 s, 6.45 / 19.65 s per it, peak 0.7 GB, est {'low': 699, 'mid': 1033, 'high': 1347} s, smoke gate True accepted False 
+11:11:11 T0: full run, time limit 986 s, ends by 11:39 UTC (waiting work 4.4 h on 2 slots, 2.1 h left)
+11:18:01 T0: ended rc 0, accepted False, mass 3.96 -> 4.05 g, worst 0.455 -> 0.565, 
+11:18:19 T2: slot 2 of 2 (load 9.0)
+11:18:19 T2: smoke (h 1.25, backend direct)
+11:20:40 T2: smoke 119 s, 7.8 / 7.85 s per it, peak 0.73 GB, est {'low': 339, 'mid': 503, 'high': 644} s, smoke gate True accepted True 
+11:20:40 T2: full run, time limit 772 s, ends by 11:45 UTC (waiting work 3.9 h on 2 slots, 2.0 h left)
+11:28:46 T2: ended rc 0, accepted True, mass 3.95 -> 4.08 g, worst 8.998 -> 8.707, 
+11:28:50 B7: slot 2 of 2 (load 7.4)
+11:28:50 B7: smoke (h 1.3, backend direct)
+11:30:33 B7: smoke 87 s, 4.75 / 4.33 s per it, peak 1.05 GB, est {'low': 210, 'mid': 304, 'high': 383} s, smoke gate True accepted True 
+11:30:33 B7: full run, time limit 459 s, ends by 11:50 UTC (waiting work 3.4 h on 2 slots, 1.8 h left)
+11:35:12 B7: ended rc 0, accepted True, mass 4.21 -> 4.92 g, worst 0.669 -> 0.305, 
+11:35:20 pod1: slot 2 of 2 (load 9.9)
+11:35:20 pod1: smoke (h 1.2, backend direct)
+11:38:58 pod1: smoke 198 s, 5.8 / 17.47 s per it, peak 0.78 GB, est {'low': 640, 'mid': 937, 'high': 1217} s, smoke gate True accepted True 
+11:38:58 pod1: full run, time limit 1460 s, ends by 12:15 UTC (waiting work 3.1 h on 2 slots, 1.7 h left)
+11:50:51 pod2: slot 2 of 2 (load 6.5)
+11:50:51 pod2: smoke (h 1.2, backend direct)
+11:54:23 pod2: smoke 194 s, 5.5 / 18.38 s per it, peak 0.72 GB, est {'low': 657, 'mid': 966, 'high': 1258} s, smoke gate True accepted False 
+11:54:23 pod2: full run, time limit 1509 s, ends by 12:31 UTC (waiting work 2.7 h on 2 slots, 1.4 h left)

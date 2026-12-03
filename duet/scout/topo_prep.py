@@ -35,6 +35,7 @@ ROOM_GROW = 3.0
 CLR = 12.0
 CASES_PER_PART = 8
 SMALL_BORE = 3.2           # pass 1: 3.0 x 1.5 tube in a 3.2 bore
+SEAT_SUPPORT_T = 2.0    # the dome's crush reaction is held on the seat cells within this of the dome (DEFAULT 3 Dec, seat_face)
 SMALL_TUBE = (3.0, 1.5)
 MAX_THRUST_N = 9.6         # 975 g per motor (duet/results/scout_duet.json T2, E)
 YAW_NM = 0.12              # E: 5" prop at full thrust
@@ -212,6 +213,17 @@ def star_room(G, c, socks, drawn):
     return U(parts + [U([d, ball]).hull() for d in drawn])
 
 
+def seat_face(G, seat, dome, t=None):
+    """the seat cells within t of the dome: the seat intersected with the dome moved t along the 26 grid directions (an offset of
+    the dome; pass 1 scaled the dome about its centre, which grows the pocket away from the cone boss and moves no foot plane, so
+    the region held 11-12 design cells outside the seat and none of the seat: T2 read index 8.7 in its own corner hit, 3 Dec)"""
+    t = SEAT_SUPPORT_T if t is None else t
+    dirs = [np.array(v, float) for v in np.ndindex(3, 3, 3) if v != (1, 1, 1)]
+    moved = [dome] + [dome.translate(((np.asarray(v) - 1) / np.linalg.norm(np.asarray(v) - 1) * t).tolist()) for v in dirs]
+    face = seat ^ U(moved)
+    return U([b for b in face.decompose() if b.volume() > 1.0])     # a boolean's slivers dropped: the region file stays one closed shell
+
+
 def node_setup(DS, D, p, n, cases, keepout):
     from duet.lib import geom as G
     from duet.scout import domes_geo as DG2
@@ -236,8 +248,7 @@ def node_setup(DS, D, p, n, cases, keepout):
         seat = DG2.seat(th, rs, t=t_, root=root).transform(T4[:3, :])
         S.drawn.append(seat)
         dome = to_man(D.solids[f"dome {n}"])
-        Rg = g["R"]; sc = (Rg + 0.6) / Rg
-        S.region("seat", dome.translate((-cd).tolist()).scale([sc, sc, sc]).translate(cd.tolist()))   # the seat's face the dome bears on
+        S.region("seat", seat_face(G, seat, dome))                  # the seat's cells the dome bears on
         S.keep.append(dome)
         S.keep.append(U([dome, dome.translate((u * 40.0).tolist())]).hull() - G.sphere(c, 4.0))   # slide-on path (out along u)
         S.support = "seat"
