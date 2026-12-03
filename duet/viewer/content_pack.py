@@ -23,7 +23,7 @@ def cost(drone):
     if not os.path.exists(lf):
         return None
     L = json.load(open(lf))
-    r = [x for x in L if str(x.get("step", "")).lower().startswith("pack on a velcro strap")]
+    r = [x for x in L if "velcro" in str(x.get("step", "")).lower()]
     if not r:
         return None
     x = r[-1]; i = L.index(x)
