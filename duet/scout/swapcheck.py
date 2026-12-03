@@ -65,7 +65,9 @@ def drop(parts):
     sw = [m for p, m in parts if p.get("swap") and not p.get("unplug_first")]
     bat = [m for p, m in parts if p.get("swap") and p["name"].startswith("battery")][0]
     res = path(parts, sw, float(bat.vertices[:, 2].max()) + 2.5)    # from the cartridge's top plate (over the pack's top)
-    first = [dict(path(parts, [m], float(m.vertices[:, 2].max()) + 0.5), name=p["name"])
+    # an unplug_first part leaves downward off its mate: nothing at or over its own top can stand in its way (step 16's XT60W
+    # pair is mated face to face, the drone side's face on the plug's top; the old +0.5 read that face as in the path)
+    first = [dict(path(parts, [m], float(m.vertices[:, 2].max()) - 0.05), name=p["name"])
              for p, m in parts if p.get("swap") and p.get("unplug_first")]
     if first:
         res["unplug_first"] = first

@@ -1189,6 +1189,15 @@ def rear_foot(D, p):
                                                      "the four screws from outside (a 2.5 key, about 22 straight)")
 
 
+def cyl_facet(o, u, v, L, R, seg=32):
+    """a cylinder from o along u, L long, with a facet (not an edge) centred on v: no polygon crease in the plane of u and v.
+    That plane is a part's mirror plane for a socket on it (the pods' diagonals), where the solid gate's voxel rays run
+    exactly: a ray along a crease can miss both its faces and the gate reads the column as a loose body"""
+    c = mf.Manifold.cylinder(float(L), float(R), float(R), seg).rotate([0.0, 0.0, 180.0 / seg])
+    v = np.asarray(v, float) - np.asarray(u, float) * float(np.dot(v, u)); v /= np.linalg.norm(v)
+    return c.transform(G._affine(np.column_stack([v, np.cross(u, v), u]), np.asarray(o, float)))
+
+
 def socket_finish(D, p):
     """step 19 (Spark 3 Dec: "make sure the nodes are made so it's possible to slide in"): every carbon socket of every printed
     part re-cut: the bore from BORE (his fit coupons, axis vertical: P); +BORE_FLAT and a flat-topped teardrop (its flat at r + 0.1,
@@ -1228,8 +1237,8 @@ def socket_finish(D, p):
         pd = np.asarray(row.get("print_down") or [0.0, 0.0, -1.0], float); pd /= np.linalg.norm(pd)
         up = -pd
         rmi = RayMeshIntersector(mesh)
-        cuts, rec, pads = [], [], []
-        for i, s_ in enumerate(socks):
+        cuts, rec, pads, geo = [], [], [], []
+        for i, s_ in enumerate(socks):                                 # pass 1: bore, teardrop, lead-in, the pad over a teardrop
             u, c, rs, L = s_["u"], s_["c"], s_["rs"], s_["depth"]
             b0 = BORE.get(s_["od"], s_["sec"]["bore"])
             flat = abs(float(np.dot(u, pd))) < np.cos(np.radians(45.0))
@@ -1252,6 +1261,20 @@ def socket_finish(D, p):
                 cut.append(G.hull([G.cyl(a, c + u * (mouth + 1.0), r, seg=32),
                                    MT.obox(a, u, w_, v_, [0.0, -hw, r + 0.09], [mouth - rs + 1.0, hw, r + 0.1])]))
             cut.append(G.cyl(m_ - u * CHAMFER, m_ + u * 1.0, r, r + CHAMFER + 1.0, seg=32))   # the lead-in
+            if flat:                                                   # the collar's top 0.25 thicker over the teardrop, 45 deg each
+                R_ = r + (s_["sec"].get("wall") or 2.0) - BORE_FLAT / 2 + 0.25  # side of up (its flat's corners at 18): 2.0 of wall over
+                e1, e2 = (v_ - w_) / np.sqrt(2.0), (v_ + w_) / np.sqrt(2.0)   # them; radial edges (a flat edge left a wedge the voxel
+                pads.append(cyl_facet(a - u * 1.0, u, v_, mouth - rs + 1.0, R_) ^   # gate read as loose bodies)
+                            MT.obox(a, u, np.cross(u, e1), e1, [-1.0, -R_ - 1.0, 0.0], [mouth - rs + 0.01, R_ + 1.0, R_ + 1.0]) ^
+                            MT.obox(a, u, np.cross(u, e2), e2, [-1.0, -R_ - 1.0, 0.0], [mouth - rs + 0.01, R_ + 1.0, R_ + 1.0]))
+            geo.append((u, c, rs, r, a, v_, w_, flat, mouth, cut))
+        # pass 2: the vents, their rays on the part with its pads, through the hole's centre and four points round its rim (a vent
+        # whose centre ray ran clear grazed a neighbour's pad with its side and left a loose sliver)
+        rmi = RayMeshIntersector(G.to_trimesh(G.union([mf.Manifold(mf.Mesh(vert_properties=np.asarray(mesh.vertices, np.float32),
+                                                                           tri_verts=np.asarray(mesh.faces, np.uint32)))] + pads))) \
+            if pads else rmi
+        for i, s_ in enumerate(socks):
+            u, c, rs, r, a, v_, w_, flat, mouth, cut = geo[i]
             # the vent: square to the axis 0.6 above the floor, the clear side; else the groove
             others = [o for j, o in enumerate(socks) if j != i]
             cap = cap_dir(s_["n"], c) if capped(s_["n"]) else None
@@ -1260,11 +1283,18 @@ def socket_finish(D, p):
                 ang = 2 * np.pi * kk / 16
                 d_ = np.cos(ang) * v_ + np.sin(ang) * w_
                 p0 = a + u * 0.6
-                h_, _, _ = rmi.intersects_location([p0 + d_ * (r - 0.05)], [d_])
-                hs = sorted(float(np.dot(h - p0, d_)) for h in h_)
-                if len(hs) < 2 or hs[1] > r + 8.0 or (len(hs) > 2 and hs[2] < hs[1] + 1.5):
-                    continue                                          # the wall's exit within 8, nothing just past it
-                ex = hs[1]
+                t_ = np.cross(d_, u)
+                exits, okr = [], True
+                for e in (np.zeros(3), u * 0.55, -u * 0.55, t_ * 0.55, -t_ * 0.55):
+                    h_, _, _ = rmi.intersects_location([p0 + e], [d_])
+                    hs = sorted(float(np.dot(h - p0, d_)) for h in h_ if np.dot(h - p0, d_) > 0.0)
+                    if len(hs) < 2 or hs[1] > r + 8.0 or (len(hs) > 2 and hs[2] < hs[1] + 1.5):
+                        okr = False                                   # the wall's exit within 8, nothing just past it
+                        break
+                    exits.append(hs[1])
+                if not okr:
+                    continue
+                ex = max(exits)
                 q1 = p0 + d_ * (ex + 1.0)
                 ok, marg = True, 1e9
                 for o in others:                                      # clear of the other bores by 1.1
@@ -1292,10 +1322,6 @@ def socket_finish(D, p):
                 cut.append(MT.obox(a, u, w_, v_, [-0.2, -GROOVE / 2, r - 0.2], [mouth - rs + 1.0, GROOVE / 2, r + GROOVE]))
                 vent = dict(kind="groove", w=GROOVE, depth=GROOVE)
             cuts.append(G.union(cut))
-            if flat:                                                   # the collar's top 0.25 thicker over the teardrop (45 deg each
-                R_ = r + (s_["sec"].get("wall") or 2.0) - BORE_FLAT / 2 + 0.25  # side of up): 2.0 of wall over its flat and corners
-                pads.append(G.cyl(a - u * 1.0, c + u * mouth, R_, seg=32) ^
-                            MT.obox(a, u, w_, v_, [-1.0, -R_ - 1.0, 2.4], [mouth - rs + 0.01, R_ + 1.0, R_ + 1.0]))
             rec.append(dict(part=name, node=s_["n"], member=D.members[s_["k"]]["name"], tube_od=s_["od"], bore=round(2 * r, 2),
                             teardrop=bool(flat), axis_off_vertical_deg=round(float(np.degrees(np.arccos(min(1.0, abs(float(np.dot(u, pd))))))), 1),
                             depth=round(mouth - rs, 2), chamfer=CHAMFER, vent=vent, at=[round(float(v), 2) for v in a],
@@ -1345,6 +1371,10 @@ def em_parts(D, p, x0, x1, z0, z1):
     D.bought_box("Radxa heatsink 5519A (E)", sink[0], sink[1], 19.2, color="#b87333", group="core",
                  note="Heatsink 5519A: 55 x 19 x 2 copper plate and its pad (retailer listing), 18.7 g by its size in copper + 0.5 pad (E); "
                       f"its top {p['RADXA']['sink'][2]:g} over the PCB, {fp['z0'] - sink[1][2]:.1f} of air under the FC's posts")
+    # the two are envelopes that nest: the board's box holds its parts up to the USB-C's 3.16, and the heatsink sits on the SoC
+    # over them (its pad and plate, the 4.66 from the PCB up); the fit check takes exactly that shared volume as contact
+    nest = float(np.prod([max(0.0, min(board[1][i], sink[1][i]) - max(board[0][i], sink[0][i])) for i in range(3)]))
+    D.extra.setdefault("contact_pairs", []).append(["Radxa Zero 3W", "Radxa heatsink 5519A (E)", round(nest + 1.0, 1)])
     # UBEC on its edge in the core's tail channel (core_mounts)
     U = p["UBEC"]
     lo, hi = D.extra["ubec_box"]

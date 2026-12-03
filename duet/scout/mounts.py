@@ -81,6 +81,7 @@ SO = 20.6                               # the cradle's outer faces (the case 36 
 YS = SO - ARM_P + CH - HORN["reach"]    # 13.5: the SG90's output face
 YB = YS - SG["body_y"]                  # -9.3: its back
 CLR = 0.3
+RT = 3.6                                # the cradle's bar over the case and its two posts (the arms' joint), thick
 NOD = (-20.0, 45.0)                     # the camera's nod range (Spark's v5 head: -20 .. +45, + up, parked level)
 
 
@@ -145,10 +146,13 @@ def head(H, CAM, cols, rod_tie):
     slots = [G.hull([G.cyl([x_, sy * (yi - 0.5), zc], [x_, sy * (SO + 0.5), zc], 1.2) for x_ in (cx0 + 5.0, cx0 + 12.0)])
              for sy in (1, -1)]                                                                # the case's own side screws (E)
     tap = G.cyl([tx, -SO - 1.0, zc], [tx, -13.0, zc], 1.3)                                     # M3 tap 2.6 in the idler boss
-    zs = zc + CAM["H"] / 2 + 0.3                        # a strap over the case joins the two rails: one print, the tilt axis true
-    strap = [G.rbox([cx0 + 3.5, -SO, zs], [cx0 + 13.5, SO, zs + 2.0], 0.8)] + \
-            [G.rbox([cx0 + 3.5, lo_, zc + zr - 1.0], [cx0 + 13.5, hi_, zs + 2.0], 0.8) for lo_, hi_ in ((yi, SO), (-SO, -yi))]
-    # (over the case, not under it: under it the strap swung into the frame's floor past 25 deg nose down)
+    # a bar over the case's back end on two posts behind it joins the two arms: one print, the tilt axis true. Over the case, not
+    # under it (under it, it swung into the frame's floor past 25 deg nose down); behind the case's back the posts stand outside
+    # the SG90 and the frame (|y| over 16.7). RT thick, the posts in line with the arms: the 3.9 arms hang on them, and the gate's
+    # neck rule failed a 4.0 arm on the 2.0 rails (2.4 level)
+    zs = zc + CAM["H"] / 2 + 0.3
+    strap = [G.rbox([cx0 - RT, lo_, zc], [cx0, hi_, zs + RT], 1.0) for lo_, hi_ in ((SO - ARM_P, SO), (-SO, -(SO - ARM_P)))] + \
+            [G.rbox([cx0 - RT, -SO, zs], [cx0 + 4.0, SO, zs + RT], 1.0)]
     cradle = G.diff(G.union([plus, minus] + strap), chan + hs + slots + [tap])
     servo = sg90(t)
     hn = horn(t)
