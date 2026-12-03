@@ -34,6 +34,14 @@ def _ins(part, who):
     return "not measured" if d is None else (f"{d:.1f} mm inside" if d >= 0 else f"{-d:.1f} mm outside")
 
 
+def _lim():
+    T4 = json.load(open("/home/user/nox/duet/results/overseer_duet.json"))["T4"]
+    val = lambda x: x["value"] if isinstance(x, dict) else x
+    w, c = val(T4["v_survive_min_mps"]), val(T4["corners"]["v_survive_min_mps"])
+    lo = min(w, c); lim = int(lo * 2) / 2.0 if lo >= 1.0 else round(lo, 1); up = int(w * 2) / 2.0
+    return (f"{lim:.1f} m/s keeps every hit survivable" + (f"; up to {up:.1f} a corner hit can buckle one rod." if up > lim else "."))
+
+
 def _cam(name):
     R = json.load(open("/home/user/nox/duet/results/overseer_duet.json"))
     return next((x["first_mode_hz"] for x in R["T5"]["sensors"] if x["name"] == name), None)
@@ -77,8 +85,7 @@ O["changes"] = [
               f"{f2(v('T4 v_survive_mean_mps','duet'))}, corner {f2(v('T4 corner_v_survive_min_mps','current'))} to "
               f"{f2(v('T4 corner_v_survive_min_mps','duet'))}; at 3 m/s peak deceleration {f0(v('T4 decel_g_max_at_3mps','current'))} "
               f"to {f0(v('T4 decel_g_max_at_3mps','duet'))} g and contact force {f0(v('T4 peak_node_force_N_at_3mps','current'))} to "
-              f"{f0(v('T4 peak_node_force_N_at_3mps','duet'))} N (frame model, E). Speed limit near walls: 1.0 m/s keeps "
-              f"every hit survivable; up to 1.5 a corner hit can buckle one 3 mm spoke.",
+              f"{f0(v('T4 peak_node_force_N_at_3mps','duet'))} N (frame model, E). Speed limit near walls: {_lim()}",
          sources=["euler", "gimball", "tpuhc", "bates", "tputds"]),
     dict(rank=4, title="A pack that swaps in seconds and sits on the balance point",
          why="The pack lives in a PCTG cartridge that clamps its own XT60. It goes up from below, centred by a cone and two "
