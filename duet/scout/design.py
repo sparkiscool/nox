@@ -120,7 +120,8 @@ LADDER = ("slim_nodes", "cage_v2", "light_parts", "cage_tune", "carbon_tube", "f
           "rod_3mm",                                         # Spark 3 Dec: 3.0 x 1.5 tubes, sockets that slide (WEIGHT.md "3 mm tubes")
           "bumper_s2",                                       # Spark 3 Dec: the bumper study's pick, a centre M2 screw (WEIGHT.md "Bumpers")
           "floor_domes",                                     # the structure review (3 Dec): floor domes R 21, 20 % (WEIGHT.md "Structure review")
-          "arm_rear")                                        # the review's setup changes drawn (3 Dec): arm sockets 13, rear bars 12 x 12 (WEIGHT.md "Arm sockets and rear bars")
+          "arm_rear",                                        # the review's setup changes drawn (3 Dec): arm sockets 13, rear bars 12 x 12 (WEIGHT.md "Arm sockets and rear bars")
+          "rods_back")                                       # Spark 3 Dec: carbon back wherever it is lighter than the printed bar (WEIGHT.md "Rods back where lighter")
 STEPS = set(LADDER[:int(os.environ.get("DUET_LADDER", len(LADDER)))])
 if "slim_nodes" in STEPS:                          # the least wall the print rule allows round every socket bore
     P.update(SOCKET_WALL=2.0)
@@ -390,6 +391,31 @@ if "arm_rear" in STEPS:
 for _w in (10.0, 12.0):                           # printed struts (step 17): 10 x 10 and 12 x 12 PCTG
     SECTIONS.setdefault(f"bar{int(_w)}{int(_w)}", dict(SECTIONS["bar66"], d_out=_w, w=_w, h=_w, A=_w ** 2, I=_w ** 4 / 12.0,
                                                     J=0.1406 * _w ** 4, g_per_mm=_w ** 2 * PCTG_RHO))
+# Rods back where lighter (step 23, Spark 3 Dec: "Also I kinda take it back I think we should use rods wherever possible where it
+# saves weight"): it loosens step 15 (the roof hub merged into the core on two 8 x 8 bars) and step 17 (the rear foot's struts
+# printed). Every printed span that stands in for a rod gets carbon back where the rod and its two sockets weigh less than the
+# bar at the strength the frame model's cases need (WEIGHT.md "Rods back where lighter"). DUET_RODS_BACK picks per span:
+#   roof  the roof hub's two ties to the core, R0-CR0 and R0-CR2 (8 x 8 bars since step 15): bar (kept printed), c3 (3.0 x 1.5
+#         tube, the hub a node of its own again, the core's tie bosses where step 15 put them, z 12), c3lo (the same on step
+#         14's bosses, z 2 front and 8 rear: a longer rod)
+#   rear  the rear foot's two struts B3-CQ and B3-CQr (12 x 12 bars lapped onto the core since step 22): bar (kept), c3 (3.0 x
+#         1.5 tube), t64 (the 6 x 4 tube of step 16, bores 6.2), B3 a node again, the lap, its tongues, inserts and screws gone
+#   cq    the depth of the 6 x 4 ties' sockets in the core's CQ bosses: 18 (the section's own, step 16) or deeper. With the
+#         print-layer rule the rear face fails there first (socket moment, E 18 mm: 2.734 m/s F); 20 lifts it to the tube's own
+#         stress (2.895 F), 22 and 24 add nothing (F), so 20 (DEFAULT)
+RB = dict(roof="c3", rear="t64", cq="20")         # the pick (WEIGHT.md): every other set is a reference row
+if "rods_back" in STEPS:
+    RB.update(dict(kv.split("=") for kv in filter(None, os.environ.get("DUET_RODS_BACK", "").split(","))))
+    if RB["roof"] in ("c3", "c3lo") and P.get("CORE_MERGE"):
+        P["CORE_MERGE"] = ()                      # R0 its own node print, its ties the structure's tube in sockets
+        if RB["roof"] == "c3lo":
+            P.update(TIE_Z_AX=2.0, TIE_Z_REAR=8.0)
+    if RB["rear"] in ("c3", "t64") and P.get("REAR_PRINTED"):
+        P.pop("REAR_PRINTED")                     # B3 a cage node again, its ties carbon to the CQ nodes on their lugs (step 16)
+        if RB["rear"] == "c3":                    # (t64: FLOOR_TUBES keeps them 6 x 4, as step 16)
+            P["FLOOR_TUBES"] = tuple(t for t in P["FLOOR_TUBES"] if set(t) not in ({"B3", "CQ"}, {"B3", "CQr"}))
+        elif float(RB["cq"]) != 18.0:
+            P["CORE_TIE_DEPTH"] = {"B3-CQ": float(RB["cq"]), "B3-CQr": float(RB["cq"])}
 if os.environ.get("DUET_P"):                       # a variant: JSON of P keys to override (experiments only)
     P.update(json.loads(os.environ["DUET_P"]))
 if os.environ.get("DUET_NO_DOMES"):
@@ -1254,8 +1280,14 @@ def cyl_facet(o, u, v, L, R, seg=32):
 
 
 def arm_core_depth(D, p, k, n):
-    """step 22: the depth of member k's socket at node n when n is in the core and k is an arm (None: the section's own)"""
-    if not p.get("ARM_CORE_DEPTH") or D.nodes[n]["body"] != "core" or D.members[k]["role"] != "arm":
+    """step 22: the depth of member k's socket at node n when n is in the core and k is an arm (None: the section's own);
+    step 23: CORE_TIE_DEPTH, by member name, the same for a tie's socket in the core (the rear 6 x 4 ties at CQ)"""
+    if D.nodes[n]["body"] != "core":
+        return None
+    m = D.members[k]
+    if (p.get("CORE_TIE_DEPTH") or {}).get(m["name"]):
+        return float(p["CORE_TIE_DEPTH"][m["name"]])
+    if not p.get("ARM_CORE_DEPTH") or m["role"] != "arm":
         return None
     return float(p["ARM_CORE_DEPTH"])
 
@@ -1297,6 +1329,11 @@ def socket_finish(D, p):
         if not socks:
             continue
         mesh = D.solids[name]
+        if not mesh.is_watertight:                    # step 23: the trimesh of node B3 (two 6 x 4 necks 21 deg apart) carries one
+            bod_ = [q for q in mesh.split(only_watertight=False) if q.is_watertight]    # stray face off its closed body, and the
+            if bod_ and sum(len(q.faces) for q in bod_) < len(mesh.faces):           # Manifold re-read below broke the node on
+                import trimesh as tm_                                               # it (8 bodies): the closed bodies only
+                mesh = tm_.util.concatenate(bod_)
         pd = np.asarray(row.get("print_down") or [0.0, 0.0, -1.0], float); pd /= np.linalg.norm(pd)
         up = -pd
         rmi = RayMeshIntersector(mesh)
@@ -2378,10 +2415,14 @@ def main():
                           # its middle: the camera's view), so the shell check sees a 4-node ring there, not a rod triangle
                           [dict(ring=["T0", "M7", "T6", "B7"])] if "M7" in D.nodes and 7 in (p.get("TOP_NOPOST") or ()) else []),
                       openings=openings, frame_extra=frame_extra)
-    if p.get("ARM_CORE_DEPTH"):                   # step 22: the frame's arm sockets in the core at their drawn depth
-        for m_ in fr["members"]:
+    if p.get("ARM_CORE_DEPTH") or p.get("CORE_TIE_DEPTH"):   # step 22: the frame's arm sockets in the core at their drawn
+        for m_ in fr["members"]:                                # depth; step 23: the rear ties' too
             for e_ in ("socket_i", "socket_j"):
-                if m_["role"] == "arm" and m_.get(e_) and m_[e_]["printed_body"] == "core":
+                if not (m_.get(e_) and m_[e_]["printed_body"] == "core"):
+                    continue
+                if (p.get("CORE_TIE_DEPTH") or {}).get(m_["name"]):
+                    m_[e_] = dict(m_[e_], depth_mm=float(p["CORE_TIE_DEPTH"][m_["name"]]))
+                elif p.get("ARM_CORE_DEPTH") and m_["role"] == "arm":
                     m_[e_] = dict(m_[e_], depth_mm=float(p["ARM_CORE_DEPTH"]))
         with open(os.path.join(D.outdir, f"{D.name}.frame.json"), "w") as f_:
             json.dump(fr, f_, indent=1)
