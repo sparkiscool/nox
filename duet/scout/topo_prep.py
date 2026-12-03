@@ -56,12 +56,21 @@ def to_man(t):
 
 
 def to_tm(m):
-    """a manifold as a trimesh, its zero-area faces dropped: the merge of near-coincident vertices (a bumper seat's vent walls and
-    bores, 3 Dec) left 1- and 2-face slivers and an open main shell in the file"""
-    me = m.to_mesh()
-    t = trimesh.Trimesh(np.asarray(me.vert_properties)[:, :3], np.asarray(me.tri_verts), process=True)
-    if not t.is_watertight:
-        t.update_faces(t.nondegenerate_faces()); t.merge_vertices(); t.remove_unreferenced_vertices()
+    """a manifold as the trimesh its STL will load as, checked the way topo_run loads it (float32 vertices merged, then
+    manifold3d): where two of its vertices fall on one float32 point (a bumper seat's grazing collars, the rear foot's laps,
+    3 Dec: drawn read NotManifold, i.e. empty), the manifold is simplified by 0.005, then 0.02, then 0.05 mm until it loads"""
+    t = None
+    for eps in (0.0, 0.005, 0.02, 0.05):
+        mm = m if eps == 0.0 else m.simplify(eps)
+        me = mm.to_mesh()
+        v = np.asarray(me.vert_properties)[:, :3].astype(np.float32).astype(np.float64)
+        t = trimesh.Trimesh(v, np.asarray(me.tri_verts), process=True)
+        back = mf.Manifold(mf.Mesh(vert_properties=np.asarray(t.vertices, np.float32), tri_verts=np.asarray(t.faces, np.uint32)))
+        if back.status() == mf.Error.NoError and (m.is_empty() or back.volume() > 0.98 * m.volume()):
+            if eps:
+                print(f"  to_tm: simplified by {eps} mm to load ({m.volume():.0f} -> {back.volume():.0f} mm3)", flush=True)
+            return t
+    print(f"  to_tm: WARNING still not manifold after simplify ({m.volume():.0f} mm3)", flush=True)
     return t
 
 
