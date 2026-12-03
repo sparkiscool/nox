@@ -111,7 +111,8 @@ LADDER = ("slim_nodes", "cage_v2", "light_parts", "cage_tune", "carbon_tube", "f
           "box_case",                                        # Spark 3 Dec: the box case, no keel, flat roof (WEIGHT.md "Box pass")
           "dome_feet",                                       # Spark 3 Dec: the bottom domes as feet, 75 down (WEIGHT.md "Feet")
           "domes_sunk",                                      # Spark 3 Dec: domes sunk into the nodes, nodes pulled in (WEIGHT.md "Domes sunk")
-          "strap_pack")                                      # Spark 3 Dec: the pack on a velcro strap, slid in from below (WEIGHT.md "Strap")
+          "strap_pack",                                      # Spark 3 Dec: the pack on a velcro strap, slid in from below (WEIGHT.md "Strap")
+          "merge_rods")                                      # Spark 3 Dec: short rods merged into printed bodies (WEIGHT.md "Merged rods")
 STEPS = set(LADDER[:int(os.environ.get("DUET_LADDER", len(LADDER)))])
 if "slim_nodes" in STEPS:                          # the least wall the print rule allows round every socket bore
     P.update(SOCKET_WALL=2.0)
@@ -277,7 +278,7 @@ if STRAP:
 # body"): duet/scout/rodspan.py measures every carbon member's exposed length on the posed meshes (centre to centre less what
 # either end's printed body holds). Under the 33 mm break-even (a 3 mm rod and its two sockets weigh a 6 x 6 PCTG strut there)
 # are only the roof hub's two ties to the core, R0-CR0 (13.4 exposed) and R0-CR2 (17.2): the roof hub R0 prints as part of the
-# core, its two ties 6 x 6 printed bars (BAR) up from the core's tie bosses, its spokes out to the top ring keep their sockets.
+# core, its two ties printed bars (CORE_BAR, 8 x 8 below) up from the core's tie bosses, its spokes keep their sockets.
 # The next ones (33 to 50 exposed) stay carbon: the head boom and head rods (core to head frame; together over the 180 bed), the
 # rear arms P1-CS1 / P2-CS2 (core and a PCTG-CF pod: different materials, over the bed together) and the rear ties B3-CQ (core
 # and the rear foot node: over the bed together, and B3 is a foot) (WEIGHT.md "Merged rods", duet/results/scout_merged_rods.json)
@@ -1165,7 +1166,8 @@ def make_parts(D, props, p):
                  note="FC deck on M3 posts, UBEC floor, Radxa bay, end plates, " + (
                      "the pack's tray underneath (corner guides, ceiling bars, the strap's channel), the XT60's panel plate, "
                      if STRAP else "the floating seat's cone, ") + "16 sockets, boom socket" + "".join(
-                     f"; the roof hub {n} printed with it on {len(to)} 6 x 6 bars up from the tie bosses {', '.join(to)} (step 15)"
+                     f"; the roof hub {n} printed with it on {len(to)} {SECTIONS[p.get('CORE_BAR', p.get('BAR', 'bar66'))]['w']:g} x "
+                     f"{SECTIONS[p.get('CORE_BAR', p.get('BAR', 'bar66'))]['h']:g} bars up from the tie bosses {', '.join(to)} (step 15)"
                      for n, to in p.get("CORE_MERGE") or ()))
     if merged_g:                                                 # the merged nodes: their sockets and bars are this part's
         row["nodes"] = [x for n, to in p["CORE_MERGE"] for x in (n,) + tuple(to)]   # (tests/layers.py), their own grams their

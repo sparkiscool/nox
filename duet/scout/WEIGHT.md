@@ -1,8 +1,8 @@
-# Duet Scout weight pass (2 Dec; box pass, feet, sunk domes and the strap 3 Dec)
+# Duet Scout weight pass (2 Dec; box pass, feet, sunk domes, the strap and merged rods 3 Dec)
 
 Spark's order: weight and hover time first, then little prop-wash blockage, then crash survival, with each cut's crash cost shown. Then: keep the TPU crush domes and size the cage for occasional collisions under a speed limit. Then: the research carbon pick and a fast battery swap. Then: the top pass, the whole cage (count the domes as protection, fewest members below the props), and the materials (PCTG-CF, foaming TPU) thinned as far as the checks allow.
 
-Every row is built by `duet/scout/design.py` with `DUET_LADDER=<n>` (the first n steps on; the final build is all fourteen, `DUET_LADDER=10` the keel build). Every row was rebuilt on the merged materials lib (PCTG 1.21), so the baseline reads 822.1 g here, against 826.5 on the old density. Numbers come from the frame model (`duet/tests/run_struct.py --wash`, using T7 downwash measured on the same build). The rows, the reference tries included, are in `weight_ladder.json`, which the page reads. What left the 826 g build, item by item with grams and why, is in `removed.json` (109 items: 76 to step 10, 137.4 g of nodes, members and parts; 33 in the box pass, 45.6 g).
+Every row is built by `duet/scout/design.py` with `DUET_LADDER=<n>` (the first n steps on; the final build is all fifteen, `DUET_LADDER=10` the keel build). Every row was rebuilt on the merged materials lib (PCTG 1.21), so the baseline reads 822.1 g here, against 826.5 on the old density. Numbers come from the frame model (`duet/tests/run_struct.py --wash`, using T7 downwash measured on the same build). The rows, the reference tries included, are in `weight_ladder.json`, which the page reads. What left the 826 g build, item by item with grams and why, is in `removed.json` (109 items: 76 to step 10, 137.4 g of nodes, members and parts; 33 in the box pass, 45.6 g).
 
 ## Ladder
 
@@ -24,14 +24,35 @@ Every row is built by `duet/scout/design.py` with `DUET_LADDER=<n>` (the first n
 | 11 Box case, no keel (Spark 3 Dec): bottom ring under the pack, sides tapered 12 in, nose node out at x 156 under the camera, flat roof | 678.1 | -16.8 | 6.96 | 2.45 (2.12 / 0.33) | 3.14 / 3.40 / 2.77 / 3.32 | 161.8 | 0.76 | 161.6 | yes, Spark's box pass |
 | 12 Bottom domes as feet (Spark 3 Dec): the bottom ring's domes 75 deg down, a 15 deg outward splay | 677.5 | -0.6 | 6.97 | 2.45 (2.12 / 0.33) | 3.16 / 3.40 / 2.77 / 3.32 | 161.9 | 0.84 | 161.1 | yes, Spark's feet |
 | 13 Domes sunk into the nodes (Spark 3 Dec): every dome and seat half its height into its node, the nodes pulled in | 668.6 | -8.9 | 7.10 | 2.47 (2.10 / 0.37) | 3.01 / 3.32 / 2.79 / 3.27 | 162.4 | 0.79 | 152.3 | yes, Spark's sunk domes |
-| 14 Pack on a velcro strap, slides in from below (Spark 3 Dec): the cartridge gone, a tray in the core's underside, one 20 mm strap (final) | **657.9** | -10.7 | **7.26** | **2.51 (2.14 / 0.37)** | **3.05 / 3.34 / 2.83 / 3.29** | 161.7 | 0.77 | **152.3** | yes, Spark's strap |
+| 14 Pack on a velcro strap, slides in from below (Spark 3 Dec): the cartridge gone, a tray in the core's underside, one 20 mm strap | 657.9 | -10.7 | 7.26 | 2.51 (2.14 / 0.37) | 3.05 / 3.34 / 2.83 / 3.29 | 161.7 | 0.77 | 152.3 | yes, Spark's strap |
+| 15 Short rods merged into printed bodies (Spark 3 Dec): the roof hub prints with the core on two 8 x 8 bars (final) | **660.6** | +2.7 | **7.21** | **2.51 (2.14 / 0.37)** | **3.06 / 3.37 / 2.86 / 3.43** | 155.2 | 0.76 | **146.5** | yes, Spark's merge |
+| Same, 6 x 6 ties (reference) | 658.3 | -2.3 vs 15 | 7.25 | 2.51 | 2.58 / 3.26 / 2.58 / 2.58 | 149.0 | 0.73 | 146.5 | no, the top hit buckles a tie |
 | Dome-first concept (reference, beside 10) | 645.6 | -49.3 vs 10 | 7.50 | 2.11 (2.00 / 0.11) | 2.57 / 3.29 / 2.79 / 3.29 | 99.3 | 0.66 | 142.7 | no, shell open, probes reach the props, prop keep-out 6.75 |
 
-Final against the baseline: 164.2 g lighter, hover 4.95 to 7.26 min (+47 %), thrust blocked 6.88 to 2.51 % (below the discs 5.79 to 2.14, above 1.09 to 0.37), T4 worst 3.02 to 3.05 m/s, mean 3.32 to 3.34, worst corner 2.55 to 2.83, top 3.09 to 3.29. The first elastic mode is 162 Hz (156 before), the camera mount 162 Hz.
+Final against the baseline: 161.5 g lighter, hover 4.95 to 7.21 min (+46 %), thrust blocked 6.88 to 2.51 % (below the discs 5.79 to 2.14, above 1.09 to 0.37), T4 worst 3.02 to 3.06 m/s, mean 3.32 to 3.37, worst corner 2.55 to 2.86, top 3.09 to 3.43. The first elastic mode is 155 Hz (156 before), the camera mount 162 Hz.
 
-**Print layers (3 Dec).** Every number in this table is without the frame model's print-layer rule, as the baseline was run. With it on (`duet/tests/layers.py`: each printed part's sockets and bars take the between-layer strength along its own build direction) the final build reads T4 2.51 / 3.04 / 2.83 / 2.91 and T3 0.77 (step 13: 2.47 / 2.99 / 2.79 / 2.89, 0.79): the worst becomes the straight-down hit, the rear arm socket on the core (P3-CS3) bending across the core's layers. Every printed part stays under 1 between its layers (worst the core, 0.36, `duet/results/layers_scout.json`).
+**Print layers (3 Dec).** Every number in this table is without the frame model's print-layer rule, as the baseline was run. With it on (`duet/tests/layers.py`: each printed part's sockets and bars take the between-layer strength along its own build direction) the final build reads T4 2.41 / 2.98 / 2.86 / 3.02 and T3 0.76 (step 14: 2.51 / 3.04 / 2.83 / 2.91, 0.77; step 13: 2.47 / 2.99 / 2.79 / 2.89, 0.79): the worst becomes the straight-down hit, the rear arm socket on the core (P3-CS3) bending across the core's layers. Every printed part stays under 1 between its layers (worst the core, 0.36, `duet/results/layers_scout.json`). The merge (step 15) costs that worst 0.10 m/s (below).
 
-Cage (nodes, cage rods, domes): 292.1 to 152.3 g (191.2 at step 10), under Spark's 199 g. That is 23.1 % of the take-off mass, against the research's 20 % (about 136 g) target (`duet/research/cage_structure.md`). Only the dome-first concept reaches it, and it fails the gates (below).
+Cage (nodes, cage rods, domes): 292.1 to 146.5 g (191.2 at step 10; the roof hub counts with the core from step 15), under Spark's 199 g. That is 22.2 % of the take-off mass, against the research's 20 % (about 136 g) target (`duet/research/cage_structure.md`). Only the dome-first concept reaches it, and it fails the gates (below).
+
+## Merged rods (Spark 3 Dec)
+
+**Method.** `duet/scout/rodspan.py` measures every carbon member's exposed length on the posed meshes of the step 14 build (centre to centre, less what either end's printed body holds, M). Under the 33 mm break-even (a 3 mm rod and its two sockets weigh the same as a 6 x 6 PCTG strut there) are only the roof hub's two ties to the core: R0-CR0, 13.4 mm exposed, and R0-CR2, 17.2. Every rod under 50 mm exposed was looked at (`duet/results/scout_merged_rods.json`, "kept"):
+
+| Rod | Exposed mm | Merged? | Why |
+|---|---|---|---|
+| R0-CR0, R0-CR2 (roof hub to core) | 13.4, 17.2 | yes | the hub prints as part of the core |
+| CH-HB, CB0-HL, CB3-HR (core to head frame) | 33.1, 46.5 | no | 226 mm as one print, over the 180 bed |
+| P1-CS1, P2-CS2 (rear arms) | 35.6 | no | core in PCTG, pod in PCTG-CF |
+| B3-CQ, B3-CQr (rear ties) | 42.7 | no | 200 mm as one print, and B3 is a foot |
+
+**Merged body.** The roof hub R0 (its spoke sockets and its 17.5 mm dome seat) prints with the core, on two 8 x 8 PCTG bars up from the core's tie bosses (35.6 and 47.2 mm node to node, no sockets, no epoxy). The core is now 163.5 x 79.6 x 81.0 mm, 68.6 g, solid gate PASS, printed floor down like before. The tie bosses moved up (CR0 z 2 to 12, CR2 8 to 12) so the front bar clears the FC (2 mm). The hub's dome is still the drone's highest point and takes the top hit first (3.02 m/s with the layer rule, the head boom fails first).
+
+**Section.** A 6 x 6 bar has a third of the tube's bending stiffness (EI 186 against 555 N mm² x 1e3): the top hit buckles R0-CR2 at 2.58 m/s. 8 x 8 (EI 588) gives it back: top hit 3.29 to 3.43.
+
+**Grams: +2.7** (657.9 to 660.6): core +9.5 (the hub and the bars), node R0 -5.8, carbon -0.6, epoxy -0.3 (four socket ends). Two carbon rods fewer (64 to 62).
+
+**Crash cost.** Without the layer rule every T4 number rises: +0.01 / +0.03 / +0.03 / +0.14 m/s, T3 0.77 to 0.76. With it the straight-down hit falls 2.51 to 2.41 m/s (P3-CS3, the rear arm socket on the core). A printed tie is about 6 x softer along its length than the carbon tube (EA 110 against 661 kN), so less of the core's load goes up through the roof and more through the arms. The first mode falls 162 to 155 Hz (the hub on its softer ties). The two carbon ties back (`DUET_LADDER=14`) buy the 0.10 m/s back for 2.7 g less.
 
 ## Strap (Spark 3 Dec)
 
@@ -39,7 +60,7 @@ Spark: "also for the battgeries lets just make it use a valcro streap and slide 
 
 **Mount.** The snap cartridge, its cone, keepers, holder and guide fins are gone. The pack slides straight up into a tray printed into the core's underside: four corner guides 12 deep (a side and an end flange each, 1 mm lead-ins) locate it, three cross bars are its ceiling (a 1 mm anti-slip strip under them), and one 20 mm hook-and-loop strap runs lengthwise round it: over the bars in a channel between two ribs (y 12 to 15 a side, clear of the rear arm sockets' hubs), down both end faces, under the pack, closed on itself with 150 mm of overlap. A strap across the pack would meet the rear arm sockets. The panel XT60E1-M stays, facing down under the core's front floor (x 16.5, its pins clear of the front frame's bottom bar); the pack's plug comes off it first. The rear tie nodes CQ now stand on 8 x 8 lugs off the core's rear face, and the light switch moved 2.5 mm out to clear them.
 
-**Pack size.** Spark measured the Zeee 4S 1500 120C at 70 x 32 x 33 mm and 165 g (`nox/dimensions.md` A, P); those stand. Its Amazon listing gives 70 x 35.5 x 36.5 (L x W x H, +-2) and 176.7 g, the taller side as the height, so the cartridge's 33 wide, 32 tall was likely swapped: the tray takes the pack 32 wide and 33 tall. The side guides stand 37.5 apart, the listing's 35.5 + 1 a side, so a pack up to the listing still slides in: its box slides in with 1.0 mm a side, drops out with 16.45 mm clear, and its bottom stands 13.6 mm over a flat floor on the feet (`swapcheck.json` "envelope"). The measured pack has 2.75 a side, held by the strap's preload on the strip; a taller pack only takes more strap. The strap coupon (`duet/scout/coupons/`) checks how much it moves once strapped.
+**Pack size.** Spark measured the Zeee 4S 1500 120C at 70 x 32 x 33 mm and 165 g (`nox/dimensions.md` A, P); those stand. Its Amazon listing gives 70 x 35.5 x 36.5 (L x W x H, +-2) and 176.7 g, the taller side as the height, so the cartridge's 33 wide, 32 tall was likely swapped: the tray takes the pack 32 wide and 33 tall. The side guides stand 37.5 apart, the listing's 35.5 + 1 a side, so a pack up to the listing still slides in: its box slides in with 1.0 mm a side, drops out with 16.45 mm clear, and its bottom stands 13.6 mm over a flat floor on the feet (`swapcheck.json` "envelope"). The measured pack has 2.75 a side, held by the strap's preload on the strip; a taller pack only takes more strap. Coupon 06 (`duet/scout/coupons/06_strap_tray_xt60.stl`: the tray's front end, the channel and the XT60 panel plate, 8.7 g, solid gate PASS) checks the slide-in, how much the pack moves once strapped, and the strap through the channel. The cartridge's six coupons (old 06 to 11) are gone; the set is 01 to 09.
 
 **Load.** The frame model holds the pack rigidly (its springs act both ways); up and sideways the tray holds it, down only the strap does. So the strap's load in a case is the seat's force times the share of the case's direction that throws the pack down (`duet/scout/packmount.py`, E): 11 N in the worst 6 g landing (under the 60 N hand-cinched preload: no stretch), 62 N in the worst 35 g case, 296 N in the worst 3 m/s hit, 252 N at the frame's own failure. The closure holds about 420 N (E: two strands, 2 x 15 cm each at 7 N/cm², the low end for worn nylon hook-and-loop), so it runs at 0.60 to 0.70 of that with about 1 mm of stretch: the frame fails before the strap lets go.
 
@@ -210,8 +231,9 @@ It is 49 g lighter, blocks less and crashes about as well, but it fails the gate
 - **Feet (step 12):** +0.02 / 0.00 / 0.00.
 - **Sunk domes (step 13):** -0.16 / -0.08 / +0.03 (top -0.05).
 - **Strap (step 14):** +0.04 / +0.02 / +0.04 (top +0.02).
+- **Merged rods (step 15):** +0.01 / +0.03 / +0.03 (top +0.14); with the layer rule -0.10 / -0.06 / +0.03 (top +0.11).
 
-The worst is the rear face hit: the rear tie B3-CQr at 3.05 m/s (step 10: the nose-side top corner, T6-B7, at 2.80). With the print-layer rule on, the straight-down hit is the worst at 2.51 (the rear arm socket on the core, P3-CS3).
+The worst is the rear face hit: the rear tie B3-CQr at 3.06 m/s (step 10: the nose-side top corner, T6-B7, at 2.80). With the print-layer rule on, the straight-down hit is the worst at 2.41 (the rear arm socket on the core, P3-CS3).
 
 ## What changed, step by step (1 to 6)
 
@@ -238,9 +260,9 @@ Spark: "a quick way to connect and disconnect to switch new batteries, the xt60 
 
 **Holding** (hand calculations, E, PCTG yield about 45 MPa): at the worst survivable keel-first hit (about 480 N) each barb takes 240 N (8 MPa shear, 20 MPa root), the front keeper 40 MPa (the weakest piece), the rear webs 24 MPa.
 
-## Final checks (`duet/results/scout_duet.mesh.json`, `scout_duet.json`; step 14)
+## Final checks (`duet/results/scout_duet.mesh.json`, `scout_duet.json`; step 15)
 
-**Solid gate:** 0 fails on 37 printed parts (24 files), all on the 180 bed.
+**Solid gate:** 0 fails on 36 printed parts (23 files), all on the 180 bed.
 
 **Gates (`system_check` t6) pass:**
 - Shell closed: 51 cage rods, mirror symmetric.
@@ -248,27 +270,28 @@ Spark: "a quick way to connect and disconnect to switch new batteries, the xt60 
 - Probes: 4.24 mm, 0 failures.
 - CG: 0.16 mm off the thrust axis, pack in.
 - Camera field cone open; camera 20.8 mm and optical flow 47.1 mm inside the hull (`duet/results/sensors/inside_scout.json`).
-- Prop keep-out: body 12.05, cage 12.46 (rule 12).
+- Prop keep-out: body 12.05, cage 12.45 (rule 12).
 
 **Fits:** 0.1 mm³, under tolerance. **Swap path:** clear, 16.4 mm (`swapcheck.json`, the pack's plan outline down through the bottom ring, its plug pulled first). **Landing:** on the bottom domes, 9.8 mm ahead of the next part (node B5) on the worst tilt checked. **Stance:** 8 feet touch a flat floor within 0.5 mm, footprint 296 x 274 mm, tip-over 67.2 deg (pack in), the floor taken 15 deg off the feet's crowns at most, 4.2 to 5.9 mm of crush before the contact leaves a cap.
 
 **Frame model:**
-- T1 657.9 g, CG 0.16 mm; T2 T/W 5.78, hover 146.9 W, 7.26 min.
-- T3 worst 0.77: R0-T6, Euler, corner hit 35 g on UB7 alone.
-- T4 worst 2.51 m/s (P3-CS3, dir (+0.00 +0.00 -1.00)), mean 3.04, corners 2.83, top 2.91. Print-layer rule on (`duet/tests/layers.py`); without it 3.05 / 3.34 / 2.83 / 3.29. Every printed part under 1 between its layers: 0 fails on 23 checked, worst the core 0.36 (socket B3-CQr (j end) end moment).
-- T5 first mode 162 Hz; camera 162 Hz; FC 3696 Hz.
+- T1 660.6 g, CG 0.16 mm; T2 T/W 5.76, hover 147.7 W, 7.21 min.
+- T3 worst 0.76: R0-T6, Euler, corner hit 35 g on UB7 alone.
+- T4 worst 2.41 m/s (P3-CS3, dir (+0.00 +0.00 -1.00)), mean 2.98, corners 2.86, top 3.02. Print-layer rule on (`duet/tests/layers.py`); without it 3.06 / 3.37 / 2.86 / 3.43. Every printed part under 1 between its layers: 0 fails on 22 checked, worst the core 0.36 (socket B3-CQr (j end) end moment).
+- T5 first mode 155 Hz; camera 162 Hz; FC 4008 Hz.
 - Downwash 2.51 % of hover thrust (below the discs 2.14, above 0.37).
 
 **Ball probe** (`duet/results/sensors/ball_scout.json`): the largest ball that reaches the camera is 103 mm (step 10: 68).
 
 **Thicker than 2.0, and why** (everything else is 2.0):
 - The pack's tray: ceiling bars 3.5 thick, corner guides 2.4, ribs 3 wide: set for the pack's 165 g, which bears on them in every hit but straight down, and not thinned this pass (E). The rear tie nodes' lugs 8 x 8: the CQ sockets.
+- The roof hub's printed ties 8 x 8 (step 15): the carbon tube's bending stiffness (6 x 6 buckles in the top hit).
 - PCTG-CF motor pad 2.5: the motor screws (M2 x 5).
 - Pod hub +1.0 over the collars: the solid check (sliver void between bores).
 - Domes stay on (Spark).
 
 **Still open:**
-- Cage share 23.1 % against the research's 20 %: the next gram is the core and the nodes (72 g), not the rods.
-- Two carbon members stand under the 33 mm break-even (exposed, `duet/scout/rodspan.py`): the roof hub's ties to the core, R0-CR0 13.4 mm and R0-CR2 17.2 mm. Every other one is 33 mm or more.
+- Cage share 22.2 % against the research's 20 %: the next gram is the core and the nodes (72 g), not the rods.
+- The straight-down hit with the layer rule: 2.41 m/s at the rear arm socket on the core (P3-CS3), 0.10 under the carbon ties (Merged rods).
 
-**Unverified (E):** the XT60 envelopes and engagement; the strap's hold and stretch and the pack's real size (the coupon); the tube's properties and its bond; the dome crush law printed unfoamed.
+**Unverified (E):** the XT60 envelopes and engagement; the strap's hold and stretch and the pack's real size (coupon 06); the tube's properties and its bond; the dome crush law printed unfoamed.
