@@ -39,6 +39,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(HERE)))
 from duet.lib import geom as G                                   # noqa: E402
 from duet.lib.design import Design, SECTIONS, PCTG_RHO, TPU_RHO   # noqa: E402
 from duet.lib import domes as DD, dome_model as DM   # noqa: E402
+from duet.lib import bumper as BU   # noqa: E402
 
 DEG = np.pi / 180.0
 # the two short roof ties (R2 to the core's CTR / CTF hubs, 81 and 65 mm between node centres in r4): 15 mm (2.5 d) sockets, so the
@@ -241,6 +242,21 @@ STEPS = [
                                     "HL--B6": "rod3", "HL+-T0": "rod3", "HL--T7": "rod3", "T1-B1": "rod3", "B5-T6": "rod3",
                                     "T2-T3": "rod3", "T4-T5": "rod3"},
                               PRINT_DOWN={"node B7": (-0.3747, -0.9271, 0.0), "head mount": (-0.0087, 0.9112, -0.4119)})),
+    dict(step="Electronics mounts (Spark 3 Dec): every bought part held by a drawn mount (Pi 5 on M2.5 standoffs over floor pads, "
+              "FC stack on insert posts, a power deck with seats and zip-tie slots, capacitor saddles, a flow cup on insert bosses, "
+              "camera posts with self-tapping pilots, the L2 on its own 4 x M3 on Ø51); motors on bench-bolted PCTG-CF plates (16 of 16 "
+              "screws installable); the XT60W-M in a pocket; 4 LED head lights in two clips on the front diagonals; the top bumper's "
+              "four side roof domes off (T1, T2, T5, T6); the bumper study's OS1 domes (R 20 on an rs 7 boss, sunk 2.84, T 20 % / B "
+              "25 %, an M2 centre screw into a brass insert, slots over the collars; 135 g lighter in the study) with the cameras "
+              "moved in to stay 3 mm inside the cage and bumpers; 3.0 x 1.5 tubes in 3.2 bores (the head's HL-B7 and HL-B0 / B6 to "
+              "6 x 4 for the L2's mode); gluing sockets (teardrop, lead-in, vent)",
+         kept="yes (final)",
+         set=dict(ELEC=True, MOTOR_PLATE=True, LIGHTS=True, ZP=-52.0, NO_DOME=("T1", "T2", "T5", "T6"), XP=None,
+                  DOME_T=dict(R=20.0, rs=7.0, theta=70.0, infill=0.20, walls=1), DOME_B=dict(R=20.0, rs=7.0, theta=70.0, infill=0.25, walls=1),
+                  BUMPER=dict(sink=2.84, screw="M2", cb_node=5.0), CAM_IN=16.5, CAM_IN_R=14.0, KF_AT=24.0,
+                  CARBON=dict(rod3=dict(od=3.0, id_=1.5, strength_MPa=1000.0, depth_mm=15.0, wall=2.0),
+                              rod3d=dict(od=3.0, id_=1.5, strength_MPa=1000.0, depth_mm=9.0, wall=2.0)),
+                  MSEC={"HL+-B7": "tube64s", "HL--B7": "tube64s", "HL+-B0": "tube64s", "HL--B6": "tube64s"})),
 ]
 
 
@@ -258,7 +274,7 @@ def apply_step(p, st):
 def final_params():
     p = P_R4B
     for st in STEPS:
-        if st["kept"] == "yes":
+        if st["kept"].startswith("yes"):
             p = apply_step(p, st)
     return p
 
@@ -678,6 +694,43 @@ def tube_ring(c, v, r, n=12):
     return [c + r * (np.cos(t) * e1 + np.sin(t) * e2) for t in np.linspace(0, 2 * np.pi, n, endpoint=False)] + [c]
 
 
+# ---- BUMPER (the bumper study's pick OS1, 3 Dec; duet/bumpers/STUDY.md "Swap-in, Overseer"): the research dome R 20 on an rs 7
+# PCTG cone boss, sunk 2.84 mm into its node, held by a centre M2 button head (washer 8 x 0.6) into a brass heat-set insert 3.0
+# long in the boss, slotted over every socket collar it meets; geometry, law and mass from duet/lib/bumper.py
+def bumper_node(D, n, v, p=None):
+    """the node as duet/lib/bumper.py reads it (bumper frame: axis v, node centre at the origin): hub, collars, sockets. The
+    shared socket stops (the dome's slots clear the collars, so no socket moves); a horizontal socket's collar (within 45 deg
+    of the bed in the node's print pose, its PRINT_DOWN or -v; the gluing rule's teardrop) is redrawn grow + ecc (0.7) fatter
+    on its up side, so the dome's slot is cut round that (E)"""
+    stops = Design.socket_stops(D, n, gap=KNOB["gap"])
+    collars, socks, bars = [], [], []
+    vv = np.asarray(v, float) / np.linalg.norm(v)
+    up_ = vv if not p or f"node {n}" not in p.get("PRINT_DOWN", {}) else -np.asarray(p["PRINT_DOWN"][f"node {n}"], float)
+    up_ = up_ / np.linalg.norm(up_)
+    for k, w, sec in D.dirs_at(n, printed=True):
+        if sec.get("printed"):                              # a printed bar (MERGE): its half diagonal, out past the dome
+            m_ = D.members[k]; L_ = float(np.linalg.norm(D.nodes[m_["a"]]["p"] - D.nodes[m_["b"]]["p"]))
+            collars.append((w, 0.5 * float(np.hypot(sec["w"], sec["h"])), L_)); bars.append(collars[-1])
+            continue
+        horiz = abs(float(w @ up_)) < SOCKET_FX["horiz_cos"]
+        collars.append((w, sec["bore"] / 2 + sec["wall"] + (SOCKET_FX["ecc"] + SOCKET_FX["grow"] if horiz else 0.0),
+                        stops[k] + sec["depth"]))
+        socks.append((w, sec["bore"], sec["wall"], sec["depth"], stops[k]))
+    hub = max(b / 2 + wl for _, b, wl, _, _ in socks) + KNOB["hub_extra"]
+    nd = BU.local_node(D.nodes[n]["p"], vv, collars, hub)
+    nd.update(name=n, sockets=[(nd["Rm"].T @ w, b, wl, dp, st) for w, b, wl, dp, st in socks],
+              bars=[(nd["Rm"].T @ w, r, L) for w, r, L in bars])
+    return nd
+
+
+def bumper_spec(q):
+    return BU.dome(q["R"], q["theta"], q["rs"], q["infill"], sink=q["sink"], screw=q["screw"])
+
+
+def bumper_affine(nd):
+    return G._affine(nd["Rm"], np.asarray(nd["p"], float))
+
+
 class OverseerDesign(Design):
     """the shared Design, plus crusher tips as contact nodes (frame_json)"""
 
@@ -686,7 +739,7 @@ class OverseerDesign(Design):
         moved out past it (0.8 mm air): its rod ends there, shorter by as much"""
         st = super().socket_stops(n, min_stop, gap)
         q = self.extra.get("tips", {}).get(n)
-        if not q or not q.get("sink"):
+        if not q or not q.get("sink") or q.get("bumper"):
             return st
         Rm = dome_frame(q["v"]); P = dome_points(q) @ Rm.T - q["sink"] * np.asarray(q["v"], float)   # node-centred
         for k, u, sec in self.dirs_at(n, printed=False):
@@ -865,6 +918,8 @@ def build(p=P, outdir=HERE):
         n = cage[i]
         if n.startswith("CM"):                               # a camera mount: the camera itself sits out there, guarded from behind
             continue
+        if n in p.get("NO_DOME", ()):                        # NO_DOME (top bumper, Spark 3 Dec): a bare node, no dome or seat
+            continue
         q = dict(dome_of(n, p))
         if n.startswith("K"):
             v = np.array([0.0, 0.0, -1.0])
@@ -896,13 +951,22 @@ def build(p=P, outdir=HERE):
             cv, ms = DM.shell(q["R"], q["theta"], q["wall"], win=q["win"], r_hub=10.0)
             q["curve"] = [list(x) for x in DM.thin(cv, 12)]; q["mass"] = round(float(ms), 2)
         else:                                                # gyroid filled: the node's own half-angle, collar-clear
-            tc_ = dome_clear_theta(D, n, w, q)
+            tc_ = q["theta"] if p.get("BUMPER") else dome_clear_theta(D, n, w, q)   # BUMPER: slots clear the collars
             if tc_ is None:
                 continue
             q["theta"] = tc_
             q["curve"] = DD.law(q["R"], tc_, q["rs"], q["infill"]); q["mass"] = round(DD.mass(q["R"], tc_, q["rs"], q["infill"], q["walls"]), 2)
         q["stroke"] = float(q["curve"][-1][0])               # the stop: the core crushed to the pocket
-        f_ = p.get("DOME_SINK", 0.0)                         # DOME_SINK (domes study, Spark 3 Dec): the dome sunk into its node by
+        if p.get("BUMPER") and not q.get("shell"):           # BUMPER (bumper study OS1, 3 Dec): the full cap (its slots clear the
+            q["theta"] = float(dome_of(n, p)["theta"])       # collars), sunk BUMPER sink mm, the M2 centre screw; law, stroke and
+            q.update(sink=float(p["BUMPER"]["sink"]), screw=p["BUMPER"]["screw"], bumper=True)   # mass (+ the screw, washer and
+            nd_ = bumper_node(D, n, w, p); sp_ = bumper_spec(q)                               # insert) from duet/lib/bumper.py
+            q["curve"] = [[round(float(a_), 3), round(float(b_), 2)] for a_, b_ in BU.law(nd_, sp_)]
+            q["stroke"] = round(float(BU.stroke(nd_, sp_)), 3)
+            q["mass"] = round(float(BU.mass(nd_, sp_)) + BU.SCREWS[q["screw"]]["hw_g"], 2)
+            q["proud"] = round(float(BU.crown(sp_)) - nd_["hub"], 2)
+            q["hub"] = round(float(nd_["hub"]), 2)
+        f_ = 0.0 if q.get("bumper") else p.get("DOME_SINK", 0.0)                         # DOME_SINK (domes study, Spark 3 Dec): the dome sunk into its node by
         if f_ > 0 and not q.get("shell"):                    # this share of its height over its foot ring; the node grows a cup up
             h_ = q["R"] - q["rs"] * np.cos(q["theta"] * DEG)  # to where the foot was, so the crown stands (1 - f) h proud of the rim:
             q["sink"] = round(f_ * h_, 2)                    # past that the cup's rim stops the crush (the law cut there)
@@ -969,7 +1033,10 @@ def make_parts(D, props, p):
         if v["kind"] not in ("cage", "brace"):
             continue
         extra = socket_webs(D, n)
-        if n in camn:                                   # camera mount: a 2.4 plate behind the camera on a stem from the hub (v5)
+        pil_ = []
+        if n in camn and p.get("ELEC"):                 # ELEC (Spark 3 Dec): the 38 x 38 board on four posts, M2.5 from the front
+            ex_, pil_ = cam_mount(D, camn[n], p); extra += ex_
+        elif n in camn:                                 # camera mount: a 2.4 plate behind the camera on a stem from the hub (v5)
             cm = camn[n]; F_ = frame_of(cm["a"]); pc_ = cm["c"] - cm["a"] * (10.0 + 1.2)
             extra += [obox(pc_, F_, (1.2, 12.0, 12.0)), G.hull([G.sphere(v["p"], 4.0), G.sphere(pc_ - cm["a"] * 0.6, 4.0)])]
         if n == "BM":                                   # flow sensor tray under the hub: clear view down through the floor opening
@@ -998,8 +1065,11 @@ def make_parts(D, props, p):
                              [G.box([c[0] - 7.6, -7.6, zt_ - 11.0], [c[0] + 7.6, 7.6, zt_ - 3.0]),
                               G.box([c[0] - 11.0, -2.5, zt_ - 6.5], [c[0] - 7.0, 2.5, zt_ - 3.0])])     # lead notch, aft wall
                 extra += [G.cyl(c, [c[0], c[1], zt_ - 1.0], 5.0), G.rbox([c[0] - 10.0, -10.0, zt_ - 4.0], [c[0] + 10.0, 10.0, zt_], 1.0), lip]
-        root = None
-        if n in tips:
+        root = None; bq_ = tips[n] if n in tips and tips[n].get("bumper") else None
+        if bq_ is not None:                                  # BUMPER: the screwed seat (cone boss, foot ring, insert boss), node frame
+            q = bq_; nd_ = bumper_node(D, n, q["v"], p); sp_ = bumper_spec(q); A_ = bumper_affine(nd_)
+            root = BU.seat(nd_, sp_).transform(A_)
+        elif n in tips:
             q = tips[n]; key = (q["R"], q["theta"], q.get("shell", False), "cone")
             if key not in seats:                             # filled: the 45 deg cone boss and foot ring; shell: the conical flange
                 seats[key] = seat_local(q) if q.get("shell") else DD.seat(q["theta"], q["rs"])
@@ -1009,7 +1079,7 @@ def make_parts(D, props, p):
         if root is not None:                                 # the seat's own mass (an upper bound: it overlaps the hub)
             D.extra["seat_mass_g"] = round(D.extra.get("seat_mass_g", 0.0) + abs(float(G.to_trimesh(root).volume)) * PCTG_RHO, 1)
         s = bn(D, n, p, extra=extra + ([root] if root is not None else []))
-        if root is not None and not q.get("shell") and DD.inner_shells(s):   # the cone root grazed a socket collar: sealed
+        if root is not None and bq_ is None and not q.get("shell") and DD.inner_shells(s):   # the cone root grazed a socket collar: sealed
             key = (q["R"], q["theta"], False, "sphere")                        # slivers; a sphere root leaves every collar square on
             if key not in seats:
                 seats[key] = DD.seat(q["theta"], q["rs"], root="sphere")
@@ -1018,15 +1088,26 @@ def make_parts(D, props, p):
                 rt_ = G.union([rt_, placed(cup_local(q), dome_c(D, n, q), q["v"])[0]])
             s = bn(D, n, p, extra=extra + [rt_])
             D.extra.setdefault("sphere_root", []).append(n)
-        if root is not None and q.get("sink"):              # the dome's own room in the node (hub and necks inside it cut away)
+        if bq_ is not None:                                  # the dome's room: the hub and anything else over the boss's cone and
+            g_ = BU.screw_geo(sp_); zf_ = g_["z_face"] - sp_["sink"]   # foot ring cut away (every collar kept: the dome's slots
+            col_ = G.union([G.cyl([0.0, 0.0, 0.0], d_ * (st_ + dp_), b_ / 2 + wl_ - 0.05, seg=28)               # clear
+                            for d_, b_, wl_, dp_, st_ in nd_["sockets"]] +
+                           [G.cyl([0.0, 0.0, 0.0], d_ * s1_, c_ + 0.05, seg=24) for d_, c_, s1_ in nd_["bars"]])
+            room_ = G.diff(G.sphere([0.0, 0.0, -sp_["sink"]], sp_["R"] + 0.3, 64),                     # them), then the insert's
+                           [BU.under_boss(sp_).translate([0.0, 0.0, -0.05]), col_])                    # pilot and the counterbore
+            s = G.diff(s, [room_.transform(A_), BU.pilot(sp_).transform(A_),    # (the room 0.05 into the boss: no face shared)
+                           G.cyl([0.0, 0.0, zf_ - 0.05], [0.0, 0.0, zf_ + 60.0], p["BUMPER"].get("cb_node", g_["r_cb"]), seg=48).transform(A_)])
+        elif root is not None and q.get("sink"):            # the dome's own room in the node (hub and necks inside it cut away)
             s = G.diff(s, [placed(DD.solid(q["R"] + 0.3, q["theta"], q["rs"]), dome_c(D, n, q), q["v"])[0]])
+        if pil_:                                             # the camera posts' blind pilots
+            s = G.diff(s, pil_)
         mg_ = next((tuple(g_) for g_ in p.get("MERGE", ()) if n in g_), None)
         if mg_ is not None:                                  # MERGE (Spark 3 Dec): nodes close together are one printed body, the
             merged_.setdefault(mg_, {})[n] = s               # short rod between them a drawn PCTG bar (MSEC bar68, no sockets)
             if len(merged_[mg_]) == len(mg_):
                 bars_ = [D.bar(x_, y_) for x_, y_ in zip(mg_[:-1], mg_[1:])]
-                camc_ = ([obox(cm["c"], frame_of(cm["a"]), (10.3, 12.3, 12.3)) for cm in cams_v5(p) if cm["node"] in mg_]
-                         if p.get("TOPO") == "v5" else [])
+                camc_ = ([cam_env(cm, 0.3) if p.get("ELEC") else obox(cm["c"], frame_of(cm["a"]), (10.3, 12.3, 12.3))
+                          for cm in cams_v5(p) if cm["node"] in mg_] if p.get("TOPO") == "v5" else [])
                 if camc_:                                    # a camera on one of its nodes: the bar keeps 0.3 off the module
                     bars_ = [G.diff(b_, camc_) for b_ in bars_]
                 rodc_ = [G.cyl(D.nodes[x_]["p"], D.nodes[m_["b"] if m_["a"] == x_ else m_["a"]]["p"], SECTIONS[m_["section"]]["bore"] / 2 + 0.3)
@@ -1050,6 +1131,26 @@ def make_parts(D, props, p):
             row_["print_down"] = [round(-float(c), 3) for c in tips[n]["v"]]
     for n, q in tips.items():
         c = D.nodes[n]["p"]; foot = n.startswith("K")
+        if q.get("bumper"):                                  # BUMPER: its own slots, so one file per node
+            nd_ = bumper_node(D, n, q["v"], p); sp_ = bumper_spec(q); g_ = BU.screw_geo(sp_)
+            key = f"dome_{n}_r{q['R']:.0f}_t{q['theta']:.0f}_g{q['infill'] * 100:.0f}".replace(".", "p")
+            domes[key] = BU.solid(nd_, sp_)
+            T = np.eye(4); T[:3, :3] = nd_["Rm"]; T[:3, 3] = nd_["p"]
+            world = domes[key].transform(bumper_affine(nd_))
+            mat_ = p.get("DOME_MAT", "tpu")
+            note = (f"{'Foaming TPU printed unfoamed (about 190 C)' if mat_ == 'tpu_foam' else 'TPU 95A'} crush dome (bumper study OS1, "
+                    f"3 Dec): gyroid {q['infill'] * 100:.0f} %, 1 wall, sphere R {q['R']:.0f} sunk {q['sink']:.2f} mm into its node, "
+                    f"{q['theta']:.0f} deg cap on the node's PCTG cone boss (rs {q['rs']:.0f}), a slot over every socket collar it meets; "
+                    f"held by an M2 x {g_['screw_L']:g} button head and an M2 8 x 0.6 washer deep in its counterbore (Ø{2 * g_['r_cb']:.0f}) "
+                    f"into an M2 brass insert 3.0 long in the boss (all E). Prints crown up on its foot ring, no supports. Crushes "
+                    f"{q['stroke']:.1f} mm to the screw head (E: the drop test sets the infill)")
+            D.part(f"dome {n}", world, role="cage", material=mat_, printed=True, share=(key, domes[key], T), group="crushers",
+                   color="#3a7bd5", mass_g=q["mass"], note=note)
+            zf_ = g_["z_face"] - sp_["sink"]
+            add_screw(D, f"bumper {n}", "bumper", 0, np.asarray(nd_["p"]) + nd_["Rm"] @ np.array([0.0, 0.0, zf_]), q["v"],
+                      f"M2 x {g_['screw_L']:g}", "M2 brass insert 3.0 long in the node's boss", clamps=[f"dome {n}"], node=n,
+                      note="down the dome's counterbore, 1.3 hex key; washer 8 x 0.6 on the boss's face (E)")
+            continue
         if q.get("shell"):
             win = q.get("win", p["WIN"])
             key = f"{'foot' if foot else 'dome'}_r{q['R']:.0f}_w{q['wall']:.1f}_t{q['theta']:.0f}_win{win:.2f}".replace(".", "p")
@@ -1074,7 +1175,9 @@ def make_parts(D, props, p):
                group="crushers", color="#3a7bd5", mass_g=q["mass"], note=note)
     # ---- pods: motor pad on three members (arm, brace, leg)
     zb = -p["PROP_GAP"] - p["MOTOR_H"]                       # motor base z (-37)
-    for k in range(4):
+    if p.get("MOTOR_PLATE"):
+        _pods_plates(D, p, zb)
+    for k in (range(4) if not p.get("MOTOR_PLATE") else ()):
         n = f"P{k}"; c = D.nodes[n]["p"]
         D.nodes[n]["material"] = p.get("POD_MAT", "pctg")       # its sockets' bearing in the frame model (duet/lib/materials.py)
         pad = G.cyl([c[0], c[1], zb - p["PAD_T"]], [c[0], c[1], zb], p["PAD_R"])
@@ -1161,6 +1264,13 @@ def make_parts(D, props, p):
     plate_c = base - a * 2.0
     plate = obox(plate_c, Rm, (2.0, S / 2, S / 2))
     win = obox(plate_c, Rm, (3.0, S / 2 - 9.0, S / 2 - 9.0))
+    if p.get("ELEC"):                                    # ELEC: the window keeps four Ø12 pads under the L2's Ø51 bolt circle, each
+        pads_ = []                                       # run out into the plate's rim (web 4.3 round each Ø3.4 hole)
+        for k_ in range(4):
+            th = (22.5 + 90.0 * k_) * DEG; dvec = -u * np.cos(th) + yv * np.sin(th)
+            pads_.append(G.hull([G.cyl(plate_c + dvec * ELEC["l2_r"] - a * 3.5, plate_c + dvec * ELEC["l2_r"] + a * 3.5, 6.0, seg=40),
+                                 G.cyl(plate_c + dvec * (ELEC["l2_r"] + 12.0) - a * 3.5, plate_c + dvec * (ELEC["l2_r"] + 12.0) + a * 3.5, 6.0, seg=40)]))
+        win = G.diff(win, pads_)
     hs = [bn(D, n, p) for n in ("HU+", "HU-", "HL+", "HL-")]
     posts = [G.hull([G.sphere(D.nodes[n]["p"], 4.0), G.sphere(base - a * 2.0 + (D.nodes[n]["p"] - (base - 16.0 * a)), 4.0)])
              for n in ("HU+", "HU-", "HL+", "HL-")]
@@ -1170,8 +1280,16 @@ def make_parts(D, props, p):
         cam.append(G.hull([G.sphere(D.nodes[f"HU{'+' if sy > 0 else '-'}"]["p"], 3.5), G.sphere(cc - cam_axis(sy) * 12.0, 3.5)]))
         cam.append(obox(cc - cam_axis(sy) * 11.0, cam_frame(sy), (1.2, 12.0, 12.0)))     # camera back plate
     head = G.union([G.diff(plate, [win])] + posts + hs + cam)
-    cuts = [G.cyl(base - a * 6.0 + u * su * 26.0 + yv * sy * 26.0, base + a * 1.0 + u * su * 26.0 + yv * sy * 26.0, 1.7)
-            for su in (1, -1) for sy in (1, -1)]                                          # L2 screws (E: 52 mm square, M3)
+    if not p.get("ELEC"):
+        cuts = [G.cyl(base - a * 6.0 + u * su * 26.0 + yv * sy * 26.0, base + a * 1.0 + u * su * 26.0 + yv * sy * 26.0, 1.7)
+                for su in (1, -1) for sy in (1, -1)]                                      # L2 screws (E: 52 mm square, M3)
+    else:                                                # the L2's own pattern (spec): 4 x M3, 6 deep, on Ø51, 22.5 deg off its cable
+        cuts = []                                        # axis; the cable leaves its base on -u (down), so the holes sit at 22.5 + k 90
+        for k_ in range(4):                              # deg from -u; M3 x 10 from behind the 4 mm plate, washer: 5.2 in (<= 6)
+            th = (22.5 + 90.0 * k_) * DEG; dvec = -u * np.cos(th) + yv * np.sin(th); hq = base + dvec * ELEC["l2_r"]
+            cuts.append(G.cyl(hq - a * 6.0, hq + a * 1.0, 1.7, seg=24))
+            add_screw(D, f"L2 {k_ + 1}", "L2", 7, hq - a * 4.0, -a, "M3 x 10", "the L2's base, M3, 6 deep (spec)",
+                      note="from behind the head plate")
     for k, m in enumerate(D.members):
         for end in ("a", "b"):
             n = m[end]
@@ -1280,6 +1398,8 @@ def make_parts(D, props, p):
     D.part("epoxy (E)", None, role="structure", material="epoxy", mass_g=n_joints * 0.08,
            cg=np.mean([(D.nodes[m["a"]]["p"] + D.nodes[m["b"]]["p"]) / 2 for m in D.members], axis=0).round(1).tolist() if V5 else [x1 / 2, 0, -20],
            tag="E", group="carbon")
+    if p.get("ELEC"):
+        _finish_elec(D, p)
 
 
 def _rebore(D, body, cuts):
@@ -1306,7 +1426,9 @@ def _core_v5(D, p):
            G.rbox([xc - 3.0, -w, z0], [xc + 3.0, w, z0 + t], 1.0), G.rbox([x0, -3.0, z0], [x1, 3.0, z0 + t], 1.0),   # floor cross
            G.diff(G.rbox([x0, -w, z1 - tr], [x1, w, z1], 1.0), [G.rbox([x0 + tw, -w + tw, z1 - tr - 1], [x1 - tw, w - tw, z1 + 1], 3.0)]),
            G.diff(G.rbox([x0, -w, zsh], [x1, w, zsh + 3.0], 1.0), [G.rbox([x0 + 6, -w + 6, zsh - 1], [x1 - 6, w - 6, zsh + 4], 3.0)])]
-    for xb in (xf - 15.25, xf + 15.25, x0 + 16.0, x0 + 33.0):                              # shelf bars: FC posts, UBEC and buck, RX
+    if p.get("ELEC"):
+        xf = ELEC["fc_x"]
+    for xb in ((xf - 15.25, xf + 15.25, x0 + 16.0, x0 + 33.0) if not p.get("ELEC") else ()):   # shelf bars: FC posts, UBEC and buck, RX
         sol.append(G.rbox([xb - 3.5, -w, zsh], [xb + 3.5, w, zsh + 3.0], 1.0))
     for sx in (1, -1):
         for sy in (1, -1):
@@ -1314,14 +1436,18 @@ def _core_v5(D, p):
             sol.append(G.rbox([xa_, ya_, z0], [xa_ + 6.0, ya_ + 6.0, z1], 1.0))               # corner pillars
     if "CKS+" in D.nodes:                                                                  # rear posts under CKT, through CKS, to CKB
         sol += [G.rbox([x0, sy * 16.0 - 3.0, z0], [x0 + 6.0, sy * 16.0 + 3.0, z1], 1.0) for sy in (1, -1)]
-    sol += [G.cyl([xpi + sx * 29.0, sy * 24.5, z0 + t - 0.5], [xpi + sx * 29.0, sy * 24.5, zf], 3.6) for sx in (1, -1) for sy in (1, -1)]
-    sol += [G.cyl([xf + sx * 15.25, sy * 15.25, zsh + 2.5], [xf + sx * 15.25, sy * 15.25, zsh + 9.0], 3.8) for sx in (1, -1) for sy in (1, -1)]
+    if not p.get("ELEC"):
+        sol += [G.cyl([xpi + sx * 29.0, sy * 24.5, z0 + t - 0.5], [xpi + sx * 29.0, sy * 24.5, zf], 3.6) for sx in (1, -1) for sy in (1, -1)]
+        sol += [G.cyl([xf + sx * 15.25, sy * 15.25, zsh + 2.5], [xf + sx * 15.25, sy * 15.25, zsh + 9.0], 3.8) for sx in (1, -1) for sy in (1, -1)]
+        cuts = [G.cyl([xpi + sx * 29.0, sy * 24.5, z0 - 1], [xpi + sx * 29.0, sy * 24.5, zf + 1.0], 1.25) for sx in (1, -1) for sy in (1, -1)]
+        cuts += [G.cyl([xf + sx * 15.25, sy * 15.25, zsh - 1], [xf + sx * 15.25, sy * 15.25, zsh + 10.0], 1.6) for sx in (1, -1) for sy in (1, -1)]
+    else:
+        add_, cuts = _core_elec(D, p, C, zsh, zf)
+        sol += add_
     for n, v in D.nodes.items():
         if v["body"] == "core":
             v["material"] = p.get("CORE_MAT", "pctg")
             sol.append(bn(D, n, p))
-    cuts = [G.cyl([xpi + sx * 29.0, sy * 24.5, z0 - 1], [xpi + sx * 29.0, sy * 24.5, zf + 1.0], 1.25) for sx in (1, -1) for sy in (1, -1)]
-    cuts += [G.cyl([xf + sx * 15.25, sy * 15.25, zsh - 1], [xf + sx * 15.25, sy * 15.25, zsh + 10.0], 1.6) for sx in (1, -1) for sy in (1, -1)]
     D.part("core", G.diff(G.union(sol), _rebore(D, "core", cuts)), role="structure", material=p.get("CORE_MAT", "pctg"), printed=True, group="core",
            color="#e8e4da", note="open frame at the thrust centre (floor ring and cross, top ring, corner pillars, a shelf of bars over "
                                  "the Pi 5's cooler for the FC stack and power boards), its socket hubs on that stock")
@@ -1332,7 +1458,84 @@ def _elec_pack_v5(D, p):
     """v5 electronics in the core, the three cameras on their mounts, the pack's carrier behind the core and the floating pack"""
     C = core_v5(p); x0, x1, w, z0, z1 = C["x0"], C["x1"], C["w"], C["z0"], C["z1"]
     e = D.extra["core_v5"]; zsh, xf, xpi, zf = e["zsh"], e["xf"], e["xpi"], e["zf"]
-    t = p.get("CORE_T", 4.0); zs = zsh + 9.0
+    if p.get("ELEC"):
+        _elec_bought(D, p, C, zsh, zf)
+    else:
+        _elec_bought_old(D, p, C, zsh, zf, xf, xpi)
+    if p.get("SWAP") in ("latch", "strap"):
+        return _latch_pack_v5(D, p) if p.get("SWAP") == "latch" else _strap_pack_v5(D, p)
+    _float_pack_v5(D, p)
+
+
+def _elec_bought(D, p, C, zsh, zf):
+    """ELEC: the core's bought parts in their mounts (envelopes E from ELEC), the flow sensor's printed cup, the cameras"""
+    E_ = ELEC; x0, x1, w, z0 = C["x0"], C["x1"], C["w"], C["z0"]; t = p.get("CORE_T", 4.0); zt = zsh + 3.0
+    # Pi 5: board on four M2.5 x 8 F-F standoffs over the floor pads, Active Cooler, the USB / Ethernet block forward, GPIO on +y
+    xb0 = E_["pi_xh"] - E_["pi_dx"] / 2 - 3.5; L_, W_, T_ = E_["pi_board"]; zb1 = zf + T_
+    pi = [G.box([xb0, -W_ / 2, zf], [xb0 + L_, W_ / 2, zb1]),
+          G.box([E_["pi_xh"] - E_["pi_cooler"][0] / 2, -E_["pi_cooler"][1] / 2, zb1], [E_["pi_xh"] + E_["pi_cooler"][0] / 2, E_["pi_cooler"][1] / 2, zb1 + E_["pi_cooler"][2]]),
+          G.box([xb0 + L_ - E_["pi_ports"][0] + 2.0, -E_["pi_ports"][1] / 2, zb1], [xb0 + L_ + 2.0, E_["pi_ports"][1] / 2, zb1 + E_["pi_ports"][2]]),
+          G.box([xb0 + 7.0, 22.0, zb1], [xb0 + 58.0, 27.0, zb1 + 8.5])]
+    D.part("Pi 5 + Active Cooler", G.union(pi), role="bought", material="bought", mass_g=MASS["pi"], protect=True, group="core",
+           color="#264653", tag="E", note="85 x 56 board (holes 58 x 49, M), Active Cooler, ports 2 over its forward edge (E): on four "
+                                          "M2.5 x 8 F-F standoffs, slides in from the side between the corner pillars")
+    so = [G.cyl([q[0], q[1], z0 + t], [q[0], q[1], zf], 2.5, seg=6) for q in D.extra["core_elec"]["pi_holes"]]
+    D.part("Pi 5 standoffs", G.union(so), role="bought", material="bought", mass_g=4 * PART_G["standoff"], protect=False, group="core",
+           color="#c9a227", tag="E", note="4 x M2.5 x 8 F-F brass hex standoffs (to buy)")
+    # FC stack: ESC on the four posts (Ruthex inserts), the FC over it on the kit's grommets; M3 from above through both
+    xf = E_["fc_x"]; ztp = zt + E_["fc_post_h"]; ex_, ey_, eh_ = E_["esc"]; ztop = ztp + E_["stack_h"]
+    fc = [G.box([xf - ex_ / 2, -ey_ / 2, ztp], [xf + ex_ / 2, ey_ / 2, ztp + eh_]),
+          G.box([xf - 18.0, -18.0, ztop - 9.5], [xf + 18.0, 18.0, ztop - 5.5]),
+          G.box([xf - 12.0, -12.0, ztop - 5.5], [xf + 12.0, 12.0, ztop])]
+    fc += [G.cyl([xf + sx * 15.25, sy * 15.25, ztp + eh_], [xf + sx * 15.25, sy * 15.25, ztop - 9.5], 2.5, seg=16) for sx in (1, -1) for sy in (1, -1)]
+    D.part("FC stack (MicoAir743-Lite on 55A 4-in-1)", G.union(fc), role="bought", material="bought", mass_g=MASS["fc"], protect=True,
+           group="core", color="#1b4332", tag="E", note="ESC 44 x 43.5 x 5.2 (E) on the posts, FC 36 x 36 on the 30.5 pattern (spec), "
+                                                        "17.5 tall (E); 4 x M3 x 18 from above into the posts' inserts")
+    cx0, cy = E_["cap_at"]; cr, cl = E_["cap"]
+    D.bought_cyl("ESC cap", [cx0, cy, zt + cr], [cx0 + cl, cy, zt + cr], cr, MASS["esc_cap"], color="#1b4332", group="core",
+                 note="the ESC's low-ESR capacitor Ø10 x 18 (E) in two saddles on the shelf ring, a zip tie round each")
+    for key, nm, mass, col in (("ubec", "UBEC 5 V", MASS["ubec"], "#6c757d"), ("buck", "buck 12 V", MASS["buck"], "#6c757d"),
+                               ("rx", "RX XR2", MASS["rx"], "#6c757d"), ("sw", "light switch", 3.0, "#6c757d")):
+        bx0, by0 = E_[key + "_at"]; L_, W_, H_ = E_[key]
+        if key == "sw" and not p.get("LIGHTS"):
+            continue
+        D.bought_box(nm, [bx0, by0, zt], [bx0 + L_, by0 + W_, zt + H_], mass, color=col, group="core",
+                     note=f"on the power deck between its rims, held by zip ties through the deck's slots ({L_:g} x {W_:g} x {H_:g}, E)")
+    # flow sensor: a printed cup under the floor's centre cross, the lens on the thrust axis; two ears to the floor's insert bosses
+    fl, fw, fh = E_["flow"]; lx, ly = E_["flow_lens"]; bcx, bcy = -lx, -ly
+    pk = [bcx - fl / 2 - 0.2, bcy - fw / 2 - 0.2, z0 - fh - 0.2], [bcx + fl / 2 + 0.2, bcy + fw / 2 + 0.2, z0 + 0.1]
+    zc_ = pk[0][2] - 2.4
+    cup = [G.rbox([pk[0][0] - 2.0, pk[0][1] - 2.0, zc_], [pk[1][0] + 2.0, pk[1][1] + 2.0, z0], 1.0)]
+    for sy in (1, -1):
+        q = [0.0, sy * E_["flow_ear_y"]]
+        ye = pk[1][1] + 1.0 if sy > 0 else pk[0][1] - 1.0
+        cup.append(G.hull([G.cyl([0.0, q[1], z0 - 3.0], [0.0, q[1], z0], 6.0, seg=40), G.box([-6.0, ye - 0.5, z0 - 3.0], [6.0, ye + 0.5, z0])]))
+        ya_, yb_ = sorted((ye, q[1] - sy * 5.2))   # the gusset stops 5.2 off the screw axis (head room)
+        cup.append(G.hull([G.box([-1.5, ye - 0.5, zc_], [1.5, ye + 0.5, z0 - 2.9]), G.box([-1.5, ya_, z0 - 3.0], [1.5, yb_, z0 - 2.9])]))   # gusset
+    cut = [G.box(*pk), G.box([pk[0][0] - 3.0, bcy - 3.0, z0 - 4.5], [pk[0][0] + 0.5, bcy + 3.0, z0 + 1.0])]   # pocket, plug notch aft
+    cut.append(G.hull([G.box([-7.0, -5.0, pk[0][2] - 0.01], [7.0, 5.0, pk[0][2]]), G.box([-9.6, -7.6, zc_ - 0.1], [9.6, 7.6, zc_])]))   # window, 45 deg
+    for sy in (1, -1):
+        cut.append(G.cyl([0.0, sy * E_["flow_ear_y"], z0 - 4.0], [0.0, sy * E_["flow_ear_y"], z0 + 1.0], 1.7, seg=24))
+        add_screw(D, f"flow cup {sy:+d}", "flow", 5, [0.0, sy * E_["flow_ear_y"], z0 - 3.0], [0, 0, -1], "M3 x 8",
+                  "Ruthex M3 insert in the floor boss", note="up through the cup's ear")
+    D.part("flow cup", G.diff(G.union(cup), cut), role="structure", material="pctg", printed=True, group="core", color="#e8e4da",
+           note="the MTF-02P's cup: a 22.4 x 16.4 x 8.2 pocket (walls 2.0, floor 2.4) closed by the floor's centre cross, a 14 x 10 "
+                "window with a 45 deg chamfer under the lens, a plug notch aft, two ears to the floor's insert bosses (2 x M3 x 8 "
+                "from below)")["print_down"] = [0.0, 0.0, 1.0]
+    D.bought_box("flow MTF-02P", [bcx - fl / 2, bcy - fw / 2, z0 - fh - 0.1], [bcx + fl / 2, bcy + fw / 2, z0 - 0.1], MASS["flow"],
+                 color="#2a9d8f", group="core", note="MTF-02P (board 22 x 16, 8 tall, E) in its cup under the floor's centre cross, "
+                                                     "the lens on the thrust axis looking down through the open bottom")
+    D.bought_box("wires and plugs", [x0 + 12, -11, z0 + t + 0.5], [x1 - 12, 11, zf - 0.5], MASS["wires"], color="#6c757d", group="core",
+                 protect=False, note="80 g as the baseline (E): the core bundle under the Pi; motor leads along the arms")
+    for cm in cams_v5(p):
+        r = D.part(cm["name"], cam_env(cm), role="bought", material="bought", mass_g=MASS["cam"], protect=True, group="camera",
+                   color="#111111", tag="E", note=f"camera at {cm['yaw']:.0f} deg yaw, 10 deg down: the 38 x 38 board (DECXIN 2633V2, "
+                   f"P) on its mount's four posts, 4 x M2.5 x 6 self-tapping from the front, lens block 16 x 16 (E)")
+        r["at_node"] = cm["node"]
+
+
+def _elec_bought_old(D, p, C, zsh, zf, xf, xpi):
+    x0, x1, w, z0, z1 = C["x0"], C["x1"], C["w"], C["z0"], C["z1"]; t = p.get("CORE_T", 4.0); zs = zsh + 9.0
     D.bought_box("Pi 5 + Active Cooler", [xpi - 42.5, -28, zf], [xpi + 42.5, 28, zf + 21], MASS["pi"], color="#264653", group="core")
     D.bought_box("FC stack (MicoAir743-Lite on 55A 4-in-1)", [xf - 18, -18, zs], [xf + 18, 18, zs + 14], MASS["fc"], color="#1b4332", group="core")
     D.bought_box("ESC cap", [xf - 18, 19, zs], [xf - 6, 25, zs + 9], MASS["esc_cap"], color="#1b4332", group="core")
@@ -1349,14 +1552,13 @@ def _elec_pack_v5(D, p):
                    note=f"camera at {cm['yaw']:.0f} deg yaw, 10 deg down, on mount node {cm['node']} " + ("sunk inside the cage hull, looking out through its wall cell"
                         if p.get("SENSORS_IN") else "outside its wall face, guarded from behind"))
         r["at_node"] = cm["node"]
+
+
+def _float_pack_v5(D, p):
     # ---- the pack's carrier (behind the core, in the wash-free strip along x) and the floating pack under it: the cartridge's cone
     # boss sits in the carrier's cone seat, two closed TPU 95A bands over the carrier's hooks pull it up; swap: bands off, pack drops
     PK = p["PACK"]; xp = p["XP"]; L, W, H, zt = PK["L"], PK["W"], PK["H"], PK["ztop"]
     zc0 = zt + 6.0; ct = 4.0; tc = 2.4; Wo = W / 2 + tc; zbk = zt - H
-    if p.get("SWAP") == "latch":
-        return _latch_pack_v5(D, p)
-    if p.get("SWAP") == "strap":
-        return _strap_pack_v5(D, p)
     xa1, xa2 = xp - 36.0, xp + 32.0
     sol = [G.diff(G.rbox([xp - L / 2 - 9.0, -20.0, zc0], [xp + L / 2 + 9.0, 20.0, zc0 + ct], 1.0),
                   [G.rbox([xp - L / 2 + 4.0, -12.0, zc0 - 1], [xa1 - 12.0, 12.0, zc0 + ct + 1], 3.0),
@@ -1562,9 +1764,16 @@ def _strap_pack_v5(D, p):
     if "KC" in D.nodes:
         sol.append(G.rbox([xp + p.get("KC_DX", 30.0) - 4.0, -20.0, zc0], [xp + p.get("KC_DX", 30.0) + 4.0, 20.0, zc0 + ct], 1.0))
     ta0, tb0 = sorted((xp + L / 2 - 2.0, xc + fx / 2 + 3.0))
-    xwin = [G.rbox([xc - Q["xt_w"] / 2 - 0.2, -Q["xt_l"] / 2 - 0.2, zc0 - 1], [xc + Q["xt_w"] / 2 + 0.2, Q["xt_l"] / 2 + 0.2, zc0 + ct + 1], 0.5)]
-    sol.append(G.diff(G.rbox([ta0, -16.0, zc0], [tb0, 16.0, zc0 + ct], 1.0),
-                      xwin + [G.cyl([xc, sy * Q["screw"] / 2, zc0 - 1], [xc, sy * Q["screw"] / 2, zc0 + ct + 1], 1.6) for sy in (1, -1)]))
+    if not p.get("ELEC"):
+        xwin = [G.rbox([xc - Q["xt_w"] / 2 - 0.2, -Q["xt_l"] / 2 - 0.2, zc0 - 1], [xc + Q["xt_w"] / 2 + 0.2, Q["xt_l"] / 2 + 0.2, zc0 + ct + 1], 0.5)]
+        sol.append(G.diff(G.rbox([ta0, -16.0, zc0], [tb0, 16.0, zc0 + ct], 1.0),
+                          xwin + [G.cyl([xc, sy * Q["screw"] / 2, zc0 - 1], [xc, sy * Q["screw"] / 2, zc0 + ct + 1], 1.6) for sy in (1, -1)]))
+    else:                                                # ELEC (Spark bought Amass XT60W pairs, 3 Dec): no panel mount; the XT60W-M's
+        xw_, xl_, xh_ = ELEC["xt60w"]; dp_ = ELEC["xt60w_depth"]; ww_, wl_ = ELEC["xt60w_win"]   # body in a pocket sleeve under the tab
+        xwin = [G.box([xc - xw_ / 2, -xl_ / 2, zc0 - dp_ - 1.0], [xc + xw_ / 2, xl_ / 2, zc0]),    # (slide fit 8.7 x 16.1, E), bonded
+                G.rbox([xc - ww_ / 2, -wl_ / 2, zc0 - 1.0], [xc + ww_ / 2, wl_ / 2, zc0 + ct + 1.0], 1.0)]   # the solder cups' window
+        sol.append(G.rbox([ta0, -16.0, zc0], [tb0, 16.0, zc0 + ct], 1.0))
+        sol.append(G.rbox([xc - xw_ / 2 - 2.4, -xl_ / 2 - 2.4, zc0 - dp_], [xc + xw_ / 2 + 2.4, xl_ / 2 + 2.4, zc0 + 0.5], 1.0))
     for sy in (1, -1):
         ya, yb_ = sorted((sy * yi, sy * yo))
         ca = xp + L / 2 - S["claw"]
@@ -1610,14 +1819,24 @@ def _strap_pack_v5(D, p):
         D.part(f"anti-slip pad {nm}", G.box([fa, -W / 2 + 1.5, zt], [fa + S["foot"], W / 2 - 1.5, zt + S["pad"]]), role="structure",
                material="tpu", printed=True, group="carrier", color="#3a7bd5",
                note="TPU 95A strip 2 mm under a strap bar's foot: the pack's top grips it")["print_down"] = [0.0, 0.0, 1.0]
-    D.bought_box("XT60E1-M panel mount", [xc - fx / 2, -fy / 2, zm], [xc + fx / 2, fy / 2, zc0], 5.0, color="#e9c46a", group="carrier",
-                 protect=False, note="male panel mount (dimensions.md M: flange 27.1 x 12.1 x 3.0, screws 20.5): flange under the tab, "
-                                     "the pack's lead plugs in from below by hand")
-    D.bought_box("XT60E1-M cups and leads", [xc - Q["xt_w"] / 2, -Q["xt_l"] / 2, zc0], [xc + Q["xt_w"] / 2, Q["xt_l"] / 2, zc0 + 9.0], 0.0,
-                 color="#e9c46a", group="carrier", protect=False, note="solder cups through the tab's window; the 12 AWG pair runs forward to the core (mass in the wiring)")
-    zpk0 = zm - Q["xt_h"]
-    D.bought_box("XT60 plug (pack's own)", [xc - Q["xt_w"] / 2, -Q["xt_l"] / 2, zpk0], [xc + Q["xt_w"] / 2, Q["xt_l"] / 2, zm], 0.0,
-                 color="#e9c46a", group="pack", protect=False, note="the pack's own XT60 on its lead (in its 475 g), pushed up into the panel mount")
+    if not p.get("ELEC"):
+        D.bought_box("XT60E1-M panel mount", [xc - fx / 2, -fy / 2, zm], [xc + fx / 2, fy / 2, zc0], 5.0, color="#e9c46a", group="carrier",
+                     protect=False, note="male panel mount (dimensions.md M: flange 27.1 x 12.1 x 3.0, screws 20.5): flange under the tab, "
+                                         "the pack's lead plugs in from below by hand")
+        D.bought_box("XT60E1-M cups and leads", [xc - Q["xt_w"] / 2, -Q["xt_l"] / 2, zc0], [xc + Q["xt_w"] / 2, Q["xt_l"] / 2, zc0 + 9.0], 0.0,
+                     color="#e9c46a", group="carrier", protect=False, note="solder cups through the tab's window; the 12 AWG pair runs forward to the core (mass in the wiring)")
+        zpk0 = zm - Q["xt_h"]
+        D.bought_box("XT60 plug (pack's own)", [xc - Q["xt_w"] / 2, -Q["xt_l"] / 2, zpk0], [xc + Q["xt_w"] / 2, Q["xt_l"] / 2, zm], 0.0,
+                     color="#e9c46a", group="pack", protect=False, note="the pack's own XT60 on its lead (in its 475 g), pushed up into the panel mount")
+    else:
+        xw_, xl_, xh_ = ELEC["xt60w"]
+        D.bought_box("XT60W-M (drone side)", [xc - xw_ / 2, -xl_ / 2, zc0 - xh_], [xc + xw_ / 2, xl_ / 2, zc0], 4.5, color="#e9c46a",
+                     group="carrier", protect=False, note="Amass XT60W male (on hand): its body bonded (J-B Weld) 10 deep in the tab's "
+                                                          "pocket sleeve, open end down; the 12 AWG pair up through the window to the core")
+        D.bought_box("XT60W-F plug (pack's own)", [xc - xw_ / 2, -xl_ / 2, zc0 - xh_ - 12.0], [xc + xw_ / 2, xl_ / 2, zc0 - xh_], 0.0,
+                     color="#e9c46a", group="pack", protect=False, note="the pack's XT60W female on its lead (in its 475 g), pushed up "
+                                                                       "onto the drone's by hand")
+        zm = zc0 - xh_
     D.parts[-1]["swap"] = True
     D.bought_box("battery Zeee 4S 5200", [xp - L / 2, -W / 2, zbk], [xp + L / 2, W / 2, zt], MASS["pack"], color="#2d6a4f",
                  group="pack", tag="M", protect=False, note="138 x 47 x 48, 475 g (brief); the swap part: straps open, it drops out of the open bottom")
@@ -1641,6 +1860,544 @@ def _strap_pack_v5(D, p):
                                    for sy in (1, -1)],
                             returns=[[[xf, sy * (W / 2 - S["ret"])], [xf + S["gt"], sy * (W / 2 - S["ret"])], [xf + S["gt"], sy * yo], [xf, sy * yo]]
                                      for sy in (1, -1)])
+
+
+# ------------------------------------------------------------------------------------------------------------------ electronics mounts
+# Spark 3 Dec: "yes we need to make sure all the electronics are actually mountable". ELEC: every bought part gets a drawn mount
+# (screws with their head room, heat-set inserts or blind self-tapping pilots in PCTG, standoffs, clips, or a seat with zip-tie
+# slots). Every screw is listed in D.extra["screws"] with its seat, axis and assembly stage; duet/overseer/screws.py probes its head
+# room and a straight 60 mm tool path on the built meshes, with only the parts fitted before it in place. Maker numbers from
+# dimensions.md M / A (tag spec / P); the rest E and listed in NOTES.md "Electronics mounts (Spark 3 Dec)".
+SCREWS = {"M3": dict(head_d=5.5, head_h=3.0, washer_d=9.0, washer_t=0.8),       # ISO 4762 head; M3 x 9 x 0.8 washer (3 Dec)
+          "M2.5": dict(head_d=4.5, head_h=2.5, washer_d=6.0, washer_t=1.0),     # nylon washer Ø6 x 1.0 (parts list, E)
+          "M2": dict(head_d=3.5, head_h=1.3, washer_d=8.0, washer_t=0.6)}       # ISO 7380 button head, washer 8 x 0.6 (bumpers, E)
+SCREW_G = {"M3 x 6": 0.62, "M3 x 8": 0.75, "M3 x 10": 0.85, "M3 x 18": 1.25, "M3 x 20": 1.35, "M2.5 x 6": 0.40, "M2.5 x 8": 0.45, "M2 x 4": 0.15}   # E, steel
+PART_G = dict(insert=0.30, washer=0.30, tie=0.30, standoff=0.90)   # E: Ruthex M3, M3 washer, 100 mm zip tie, M2.5 x 8 F-F brass
+INS = dict(d=4.0, depth=6.7)            # Ruthex M3 (dimensions.md M: hole Ø4.0, OD 4.6 x 5.7, depth >= L + 1)
+PILOT25 = dict(d=2.2, depth=5.4)        # M2.5 self-tapping into PCTG, blind (E)
+MOTOR_PLATE = dict(t=3.0, r_disc=15.5, r_lug=21.0, lug_w=12.0, hole=3.4, r16=8.0, r19=9.5, shaft=10.0, boss_d=12.0, rib_d=6.0)
+ELEC = dict(
+    pi_xh=-11.0, pi_y=24.5, pi_dx=58.0, pi_so=8.0,          # Pi 5: holes 58 x 49 (parts list, M: Pi 5); board x -43.5 .. 41.5, USB end
+    # forward: the board and its ports pass between the corner pillars (x +-44) when it slides in from the side; M2.5 x 8 F-F standoffs
+    pi_board=(85.0, 56.0, 1.6), pi_cooler=(63.5, 42.5, 13.7), pi_ports=(22.0, 53.0, 16.0),   # E (Raspberry Pi drawing, typical)
+    fc_x=21.0, fc_pat=30.5, fc_post_d=10.0, fc_post_h=6.0,    # MicoAir743-Lite 30.5 (spec); posts on two 12 wide shelf bars
+    esc=(44.0, 43.5, 5.2), stack_h=17.5,                      # 55A 4-in-1 E; FC + ESC stack 17.5 tall (spec, MicoAir drawing)
+    deck_x=(-44.0, 0.75),                                     # power deck: the shelf between the rear ring and the FC's rear bar
+    ubec=(9.0, 45.0, 20.0), ubec_at=(-41.0, -22.5),           # UBEC 45 x 20 x 9 E (dimensions.md M: Q4, 43-50 x 17-25 x 7-10), on edge
+    buck=(15.2, 17.8, 4.0), buck_at=(-29.0, 6.0),             # Pololu D24V22F12 class 17.8 x 15.2 (parts list), 4 tall E
+    rx=(12.0, 16.0, 6.0), rx_at=(-29.0, -22.0),               # RadioMaster XR2 16 x 12 x 6 (spec)
+    sw=(10.0, 20.0, 10.0), sw_at=(-12.0, -10.0),              # light switch E (12 V, to buy)
+    cap=(5.0, 18.0), cap_at=(12.0, 27.5),                     # ESC capacitor E Ø10 x 18, along x on the shelf ring
+    flow=(22.0, 16.0, 8.0), flow_lens=(5.0, -2.0), flow_ear_y=18.0,   # MTF-02P board 22 x 16, 8 tall, lens 6 / 6 in (dimensions.md A, P)
+    cam_board=38.0, cam_pat=28.0, cam_front=8.0, cam_post_h=4.5, cam_post_d=8.5, cam_plate=3.0,   # DECXIN 2633V2 38 x 38, M2.5 on 28
+    # (P); lens block 16 x 16 x 18 to the field apex, back parts 20 x 20 x 3.5 behind the board (E: lens and thickness open, Q3)
+    l2_r=25.5, l2_win=19.5,                                   # L2: 4 x M3 6 deep on Ø51, 22.5 deg off the cable axis (spec)
+    xt60w=(8.7, 16.1, 16.0), xt60w_depth=10.0, xt60w_win=(6.0, 12.0),   # XT60W-M slide fit 16.1 x 8.7 (as the Scout, E), body 16 E
+    led_d=10.0, led_l=20.0, led_g=4.0, led_down=10.0, led_n=2,          # usmile 12 V 1.5 W head light, E Ø10 x 20, 4 g
+)
+SOCKET_FX = dict(horiz_cos=0.7071, horiz_add=0.1, chamfer=0.6, vent_d=1.0, tear_top=0.5, ecc=0.25, grow=0.45, lip=0.3, back=0.5)
+# Spark 3 Dec (J-B Weld Original): every tube slides in for gluing. Bores 3.2 (3.0 tube) and 6.2 (6 x 4), one constant each; a
+# socket whose axis lies within 45 deg of the bed +0.1 with a teardrop roof (flat-topped 0.5 over the bore, its collar 0.45
+# fatter and 0.25 off-centre toward the roof so no wall goes under 2.0); a 0.6 x 45 deg lead-in at every mouth; a 1.0 vent from
+# the bore's floor out through the collar for air and spare epoxy, left blind where it would leave a wall under 2.0 (the part's
+# solid check). Values other than 3.2 and 6.2 are E
+
+
+def add_screw(D, name, group, stage, seat, out, size, into, washer=True, bench=None, note="", clamps=None, node=None):
+    S = SCREWS[size.split(" x ")[0]]
+    o = np.asarray(out, float); o = o / np.linalg.norm(o)
+    D.extra.setdefault("screws", []).append(dict(
+        name=name, group=group, stage=stage, seat=[round(float(c), 3) for c in seat], out=[round(float(c), 4) for c in o], size=size,
+        head_d=S["head_d"], head_h=S["head_h"], washer_d=S["washer_d"] if washer else 0.0, washer_t=S["washer_t"] if washer else 0.0,
+        into=into, bench=bench, clamps=clamps or [], note=note, node=node))
+
+
+STAGES = ["frame: printed parts, carbon, epoxy, the XT60W-M bonded in its pocket", "Pi 5 on its standoffs (side slide, screws from "
+          "below)", "power deck: UBEC, buck, RX, light switch (zip ties)", "ESC capacitor (saddles, zip ties)", "FC stack (down through "
+          "the top ring, screws from above)", "flow sensor in its cup (screws from below)", "cameras (screws from the front)",
+          "L2 (screws from behind its plate)", "motors on their plates (bench), plates onto the pods (screws from above)",
+          "lights (clips snap on the rods)", "wiring", "pack (slides up, straps)", "props"]
+
+
+def stage_of(r):
+    nm, g = r["name"], r.get("group")
+    for key, st in (("Pi 5", 1), ("standoff", 1), ("UBEC", 2), ("buck", 2), ("RX", 2), ("light switch", 2), ("ESC cap", 3),
+                    ("FC stack", 4), ("flow", 5), ("camera", 6), ("Unitree L2", 7), ("motor plate", 8), ("LED", 9),
+                    ("wires", 10), ("XT60W-F", 11), ("battery", 11), ("velcro", 11), ("prop", 12)):
+        if key in nm:
+            return st
+    if g == "motors":
+        return 8
+    return 0
+
+
+def socket_parts(D, p):
+    """printed part -> the nodes whose sockets it holds"""
+    out = {}
+    for r in D.parts:
+        if not r.get("printed"):
+            continue
+        nm = r["name"]
+        if nm.startswith("node "):
+            out[nm] = nm[5:].split("+")
+        elif nm.startswith("motor pod"):
+            out[nm] = [f"P{int(nm.split()[-1]) - 1}"]
+        else:
+            b = {"core": "core", "pack carrier": "carrier", "head mount": "head"}.get(nm)
+            if b:
+                out[nm] = [n for n, v in D.nodes.items() if v.get("body") == b]
+    return out
+
+
+def socket_features(D, p, part_name, solid, nodes, down, no_vent=()):
+    """the gluing features (SOCKET_FX) on every carbon socket of these nodes: returns the new solid and one row per socket.
+    A horizontal socket's collar is redrawn 0.45 fatter and 0.25 off its axis toward the print's up (0.2 to 0.7 over the
+    collar, never on its face), so its +0.1 bore and teardrop roof keep 2.0 of wall all round; no_vent: (node, member) pairs left blind (their vent left a wall under 2.0)"""
+    F = SOCKET_FX
+    dn = np.asarray(down, float); dn = dn / np.linalg.norm(dn); up = -dn
+    socks = []
+    for n in nodes:
+        c = np.asarray(D.nodes[n]["p"], float)
+        for k, m in enumerate(D.members):
+            if n not in (m["a"], m["b"]) or (k, n) not in D.stops:
+                continue
+            S = SECTIONS[m["section"]]
+            if S.get("printed"):
+                continue
+            o_ = np.asarray(D.nodes[m["b"] if m["a"] == n else m["a"]]["p"], float); u = (o_ - c) / np.linalg.norm(o_ - c)
+            socks.append((n, m["name"], c, u, D.stops[(k, n)], S))
+    if not socks:
+        return solid, []
+    adds, cuts, rows = [], [], []
+    for n, mname, c, u, rs, S in socks:
+        R0, w, L = S["bore"] / 2, S["wall"], S["depth"]
+        horiz = abs(float(u @ dn)) < F["horiz_cos"]
+        pu = up - u * float(u @ up)
+        if np.linalg.norm(pu) < 0.3:                      # an upright socket: its vent toward the side away from the node's others
+            others = sum((u2 for n2, _, _, u2, _, _ in socks if n2 == n), np.zeros(3)) - u
+            pu = -(others - u * float(u @ others))
+            if np.linalg.norm(pu) < 1e-3:
+                pu = np.cross(u, [0.0, 0.0, 1.0]) if abs(u[2]) < 0.9 else np.cross(u, [1.0, 0.0, 0.0])
+        pu = pu / np.linalg.norm(pu)
+        a0, a1 = c + u * rs, c + u * (rs + L)
+        R = R0 + (F["horiz_add"] / 2 if horiz else 0.0)
+        if horiz:
+            adds.append(G.cyl(a0 - u * F["back"] + pu * F["ecc"], a1 - u * 0.1 + pu * F["ecc"], R0 + w + F["grow"], seg=32))
+            # 0.5 behind the floor and 0.1 short of the mouth, and the wider bore from 0.3 above the floor (lip): no face of the
+            # add or the cut shares a plane with the node's own floor or mouth (a shared face leaves zero-volume sheets the solid
+            # check's ray test trips on)
+            s0 = a0 + u * F["lip"]
+            hw = max(0.05, np.sqrt(2.0) * R - (R + F["tear_top"]))
+            sd = np.cross(pu, u); sd = sd / np.linalg.norm(sd)
+            slab = obox((s0 + a1 + u) / 2 + pu * (R + F["tear_top"] - 0.05), [u, sd, pu], ((L - F["lip"] + 1.0) / 2, hw, 0.05))
+            cuts.append(G.hull([G.cyl(s0, a1 + u * 1.0, R, seg=32), slab]))
+        cuts.append(G.cyl(a0 + u * (F["lip"] if horiz else 0.0), a1 + u * 1.0, R, seg=32))
+        cuts.append(G.cyl(a1 - u * F["chamfer"], a1 + u * 0.3, R, R + F["chamfer"] + 0.3, seg=32))   # lead-in 0.6 x 45 deg
+        rows.append(dict(node=n, member=mname, horizontal=bool(horiz), bore=round(2 * R, 2), vent=pu, a0=a0, u=u, R=R, w=w, L=L))
+    if adds:
+        solid = G.union([solid] + adds)
+    # vents: 1.0 from the bore's floor out through the collar, the first of 12 directions round the axis (print-up first) whose
+    # outer end is in free air
+    vents_ = []
+    for r in rows:
+        u, a0, pu = r["u"], r["a0"], r["vent"]; sd = np.cross(pu, u)
+        vb = a0 + u * (F["vent_d"] / 2 + 0.2)
+        best = None
+        for t in (np.radians([0, 30, -30, 60, -60, 90, -90, 120, -120, 150, -150, 180]) if (r["node"], r["member"]) not in no_vent else ()):
+            d = np.cos(t) * pu + np.sin(t) * sd
+            tip = vb + d * (r["R"] + r["w"] + F["ecc"] + 1.0)
+            if any(BU._seg_dist(vb, tip, o["a0"], o["a0"] + o["u"] * (o["L"] + 1.0)) < o["R"] + F["vent_d"] / 2 + 2.0
+                   for o in rows if o is not r) or any(BU._seg_dist(vb, tip, v0_, v1_) < F["vent_d"] + 2.0 for v0_, v1_ in vents_):
+                continue                                      # 2.0 of wall to every other bore and vent in the part
+            q_ = D.extra.get("tips", {}).get(r["node"])
+            if q_ and q_.get("bumper"):                        # a vent under a bumper's dome would fill it with epoxy: its exit
+                v_ = np.asarray(q_["v"], float); c_ = np.asarray(D.nodes[r["node"]]["p"], float)   # clear of the dome (R + 0.5
+                kc_ = c_ - v_ * q_["sink"]; zl_ = DD.DG.shape(q_["R"], q_["theta"], q_["rs"])["zb"] - q_["sink"] - 2.5   # round its
+                if np.linalg.norm(tip - kc_) < q_["R"] + 0.5 and float((tip - c_) @ v_) > zl_:       # centre, over its foot)
+                    continue
+            if float(G.mf.Manifold.batch_boolean([solid, G.sphere(tip, 0.4, 12)], G.mf.OpType.Intersect).volume()) < 1e-4:
+                best = d; break
+        r["vent_open"] = best is not None
+        if best is not None:
+            cuts.append(G.cyl(vb, vb + best * (r["R"] + r["w"] + F["ecc"] + 1.0), F["vent_d"] / 2, seg=16))
+            vents_.append((vb, vb + best * (r["R"] + r["w"] + F["ecc"] + 1.0)))
+    solid = G.diff(solid, cuts)
+    return solid, [dict(part=part_name, node=r["node"], member=r["member"], horizontal=r["horizontal"], bore=r["bore"],
+                        vent_at=np.round(r["a0"] + r["u"] * (F["vent_d"] / 2 + 0.2), 2).tolist(),
+                        vent=r["vent_open"]) for r in rows]
+
+
+def apply_socket_features(D, p):
+    """SOCKET_FX on every printed part that holds sockets, in its print orientation (its print_down, else the layer test's
+    pick recorded in print_down.json, else drone -z); masses and CGs updated"""
+    table = {}
+    fp = os.path.join(HERE, "print_down.json")
+    if p.get("PRINT_DOWN_FILE", True) and os.path.exists(fp):
+        table = json.load(open(fp))
+    rows = []
+    for nm, nodes in socket_parts(D, p).items():
+        r = next(x for x in D.parts if x["name"] == nm)
+        if nm in p.get("PRINT_DOWN", {}):
+            r["print_down"] = [float(c) for c in p["PRINT_DOWN"][nm]]
+        if r.get("print_down") is None and nm in table:
+            r["print_down"] = [float(c) for c in table[nm]]
+        dn = r.get("print_down") or [0.0, 0.0, -1.0]
+        t = D.solids[nm]
+        m0 = G.mf.Manifold(G.mf.Mesh(vert_properties=np.asarray(t.vertices, np.float32), tri_verts=np.asarray(t.faces, np.uint32)))
+        s, rr = socket_features(D, p, nm, m0, nodes, dn)
+        if nm.startswith(("node ", "motor pod")) and p.get("VENT_CHECK", True):   # the solid check on the part: a vent that left a wall
+            no_vent = set()                                                   # under 2.0 near it is left blind and the part recut
+            for _ in range(3):
+                ok_, info_ = _solid_check(G.to_trimesh(s))
+                if ok_:
+                    break
+                pts_ = [np.asarray(w_["at"], float) for w_ in info_.get("thin_walls", [])] + \
+                       [np.asarray(k_["at"], float) for k_ in info_.get("necks", [])]
+                near_ = {(x["node"], x["member"]) for x in rr if x["vent"] and pts_ and
+                         min(float(np.linalg.norm(np.asarray(D.nodes[x["node"]]["p"], float) - q_)) for q_ in pts_) < 40.0 and
+                         min(float(np.linalg.norm(np.asarray(x["vent_at"], float) - q_)) for q_ in pts_) < 4.0}
+                if not near_:
+                    break
+                no_vent |= near_
+                s, rr = socket_features(D, p, nm, m0, nodes, dn, no_vent=no_vent)
+            r["solid_check_fx"] = bool(ok_)
+        tt = G.to_trimesh(s)
+        D.solids[nm] = tt
+        r["mass_g"] = round(abs(float(tt.volume)) * MATS_RHO(r["material"]), 2)
+        r["cg"] = [round(float(v), 2) for v in tt.center_mass]
+        rows += rr
+    D.extra["socket_fx"] = dict(rule=SOCKET_FX, sockets=len(rows), horizontal=sum(r["horizontal"] for r in rows),
+                                vents_blind=[f"{r['part']}: {r['member']} at {r['node']}" for r in rows if not r["vent"]],
+                                note="bores 3.2 / 6.2 (one constant each), +0.1 teardrop on sockets within 45 deg of the bed, "
+                                     "0.6 lead-in, 1.0 vent from the floor; values other than 3.2 and 6.2 E")
+
+
+def _solid_check(t):
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(HERE)), "nox"))
+    from solid_check import solid_check
+    return solid_check(t)
+
+
+def MATS_RHO(material):
+    from duet.lib import materials as MATS
+    return MATS.rho(material)
+
+
+def oriented_cyl(c, a, r, h):
+    """a cylinder of radius r, height h, centred on c along a"""
+    a = np.asarray(a, float) / np.linalg.norm(a)
+    return G.cyl(np.asarray(c) - a * h / 2, np.asarray(c) + a * h / 2, r)
+
+
+def pod_frame(D, k):
+    """plan unit vectors at pod k: e1 toward its arm's core hub (the motor's leads go that way), e2 = e1 turned 90 deg"""
+    c = D.nodes[f"P{k}"]["p"]; q = D.nodes[f"CA{k}"]["p"]
+    e1 = np.array([q[0] - c[0], q[1] - c[1], 0.0]); e1 /= np.linalg.norm(e1)
+    return e1, np.array([-e1[1], e1[0], 0.0])
+
+
+def motor_plate_local():
+    """the motor plate in its own frame (x toward the core, z up, its underside at z 0): a disc under the motor, four lugs on the
+    diagonals out to the pod's insert bosses; four radial slots take the X2216's M3 pairs at 16 and 19 either way round"""
+    M = MOTOR_PLATE; t = M["t"]
+    body = [G.cyl([0, 0, 0], [0, 0, t], M["r_disc"], seg=64)]
+    holes = [G.cyl([0, 0, -1], [0, 0, t + 1], M["shaft"] / 2, seg=32)]
+    for ang in (45.0, 135.0, -135.0, -45.0):
+        e = np.array([np.cos(ang * DEG), np.sin(ang * DEG), 0.0])
+        body.append(G.hull([G.cyl(e * 8.0, e * 8.0 + [0, 0, t], M["lug_w"] / 2, seg=32),
+                            G.cyl(e * M["r_lug"], e * M["r_lug"] + [0, 0, t], M["lug_w"] / 2, seg=32)]))
+        holes.append(G.cyl(e * M["r_lug"] - [0, 0, 1], e * M["r_lug"] + [0, 0, t + 1], M["hole"] / 2, seg=24))
+        holes.append(G.hull([G.cyl(e * r_ - [0, 0, 1], e * r_ + [0, 0, t + 1], M["hole"] / 2, seg=24) for r_ in (M["r16"], M["r19"])]))
+    return G.diff(G.union(body), holes)
+
+
+def cam_env(cm, pad=0.0):
+    """the camera (board 38 x 38 x 1.6, lens block 16 x 16 to the field apex c + 10 a, parts behind the board 20 x 20 x 3.5: E)"""
+    E_ = ELEC; F_ = frame_of(cm["a"]); a = F_[0]; c = cm["c"]; h = E_["cam_board"] / 2 + pad; zf = E_["cam_front"]
+    board = obox(c - a * (zf + 0.8), F_, (0.8 + pad, h, h))
+    lens = obox(c + a * (10.0 - (10.0 + zf) / 2), F_, ((10.0 + zf) / 2 + pad, 8.0 + pad, 8.0 + pad))
+    back = obox(c - a * (zf + 1.6 + 1.75), F_, (1.75 + pad, 10.0 + pad, 10.0 + pad))
+    return G.union([board, lens, back])
+
+
+def cam_parts(cm):
+    """the camera's envelope and its four screw seats on the board's front (M2.5 on 28 x 28)"""
+    E_ = ELEC; F_ = frame_of(cm["a"]); a, s, up = F_[0], F_[1], F_[2]; c = cm["c"]; zf = E_["cam_front"]
+    seats = [c - a * zf + s * i * E_["cam_pat"] / 2 + up * j * E_["cam_pat"] / 2 for i in (1, -1) for j in (1, -1)]
+    return cam_env(cm), seats
+
+
+def _core_elec(D, p, C, zsh, zf):
+    """ELEC in the v5 core: the Pi's floor pads, the FC's shelf bars and insert posts, the power deck with its seats, the ESC
+    capacitor's saddles, the flow cup's insert bosses. Returns (solids to add, cuts)"""
+    E_ = ELEC; x0, x1, w, z0 = C["x0"], C["x1"], C["w"], C["z0"]; t = p.get("CORE_T", 4.0); zt = zsh + 3.0
+    add, cuts = [], []
+    # Pi 5: four Ø12 pads in the floor ring under its holes, through Ø2.9; on the bench four M2.5 x 8 F-F standoffs go on the Pi
+    # (M2.5 x 6 from above), it slides in from the side between the corner pillars and four M2.5 x 8 come up through the pads
+    for x_ in (E_["pi_xh"] - E_["pi_dx"] / 2, E_["pi_xh"] + E_["pi_dx"] / 2):
+        for sy in (1, -1):
+            q = [x_, sy * E_["pi_y"]]
+            add.append(G.cyl([q[0], q[1], z0], [q[0], q[1], z0 + t], 6.0, seg=40))
+            cuts.append(G.cyl([q[0], q[1], z0 - 1], [q[0], q[1], z0 + t + 1], 1.45, seg=20))
+            add_screw(D, f"Pi 5 floor {x_:+.0f} {sy:+d}", "Pi 5", 1, [q[0], q[1], z0], [0, 0, -1], "M2.5 x 8",
+                      "the standoff's lower thread (M2.5 x 8 F-F)", washer=False, note="up through the floor pad")
+            add_screw(D, f"Pi 5 board {x_:+.0f} {sy:+d}", "Pi 5", 1, [q[0], q[1], zf + E_["pi_board"][2]], [0, 0, 1], "M2.5 x 6",
+                      "the standoff's upper thread", washer=False, bench=["Pi 5 + Active Cooler", "Pi 5 standoffs"],
+                      note="on the bench: the standoffs onto the Pi")
+    # FC stack: two 12 wide shelf bars on its 30.5 pattern, Ø10 posts 6 tall with a cone gusset, Ruthex M3 inserts from the top
+    xf = E_["fc_x"]; pat = E_["fc_pat"] / 2
+    for sx in (1, -1):
+        xb = xf + sx * pat
+        add.append(G.rbox([xb - 6.0, -w, zsh], [min(xb + 6.0, x1 - 5.5), w, zt], 1.0))
+        for sy in (1, -1):
+            q = [xb, sy * pat]
+            add.append(G.cyl([q[0], q[1], zt - 0.5], [q[0], q[1], zt + E_["fc_post_h"]], E_["fc_post_d"] / 2, seg=40))
+            add.append(G.cyl([q[0], q[1], zt - 0.5], [q[0], q[1], zt + 2.0], E_["fc_post_d"] / 2 + 2.0, E_["fc_post_d"] / 2, seg=40))
+            cuts.append(G.cyl([q[0], q[1], zt + E_["fc_post_h"] - INS["depth"]], [q[0], q[1], zt + E_["fc_post_h"] + 1], INS["d"] / 2, seg=24))
+            zs_ = zt + E_["fc_post_h"] + E_["stack_h"] - 5.5                   # the FC board's top face (E)
+            add_screw(D, f"FC stack {sx:+d} {sy:+d}", "FC stack", 4, [q[0], q[1], zs_], [0, 0, 1], "M3 x 18",
+                      "Ruthex M3 insert in the shelf post", washer=False, clamps=["FC stack (MicoAir743-Lite on 55A 4-in-1)"],
+                      note="through the FC's and the ESC's grommets (Ø4 holes); length E: the stack's own kit decides")
+    # power deck: a 3 mm plate over the Pi's cooler, rear ring to the FC's rear bar; four seats (2.0 rims across their ends),
+    # zip-tie slots 3.2 x 1.6 beside each board (a tie up through one, over the board, down the other), a vent window
+    xd0, xd1 = E_["deck_x"]
+    deck = G.rbox([xd0 - 1.0, -w + 5.0, zsh], [xd1 + 0.25, w - 5.0, zt], 1.0)
+    dcut = [G.rbox([-27.0, -2.2, zsh - 1], [-16.0, 2.2, zt + 1], 1.0)]
+    for key, ties in (("ubec", (-11.0, 11.0)), ("buck", (None,)), ("rx", (None,)), ("sw", (None,))):
+        bx0, by0 = E_[key + "_at"]; L_, W_, H_ = E_[key]; bx1, by1 = bx0 + L_, by0 + W_
+        for ya, yb in ((by0 - 2.3, by0 - 0.3), (by1 + 0.3, by1 + 2.3)):
+            add.append(G.box([bx0 - 0.3, ya, zt - 0.5], [bx1 + 0.3, yb, zt + 3.0]))
+        for yc in ties:
+            yc = (by0 + by1) / 2 if yc is None else yc
+            for xa in (bx0 - 1.9, bx1 + 0.3):
+                dcut.append(G.box([xa, yc - 1.6, zsh - 1], [xa + 1.6, yc + 1.6, zt + 1]))
+    add.append(G.diff(deck, dcut)); cuts += dcut
+    # ESC capacitor: two saddles on the side ring, cradles r 5.3 (walls 2.0), one zip tie each round the cap and the ring
+    cx0, cy = E_["cap_at"]; cr, cl = E_["cap"]
+    for xa in (cx0 + 1.0, cx0 + cl - 7.0):
+        sad = G.box([xa, cy - cr - 2.3, zt - 0.5], [xa + 6.0, w, zt + cr])
+        add.append(G.diff(sad, [G.cyl([xa - 1, cy, zt + cr], [xa + 7, cy, zt + cr], cr + 0.3, seg=40)]))
+    # flow sensor: two Ø12 bosses on the floor's x = 0 bar with cone gussets, Ruthex M3 inserts from below for the cup's ears
+    for sy in (1, -1):
+        q = [0.0, sy * E_["flow_ear_y"]]
+        add.append(G.cyl([q[0], q[1], z0], [q[0], q[1], z0 + INS["depth"] + 2.0], 6.0, seg=40))
+        add.append(G.cyl([q[0], q[1], z0 + t - 0.5], [q[0], q[1], z0 + t + 2.0], 8.0, 6.0, seg=40))
+        cuts.append(G.cyl([q[0], q[1], z0 - 1.0], [q[0], q[1], z0 + INS["depth"]], INS["d"] / 2, seg=24))
+    D.extra["core_elec"] = dict(deck_top=zt, deck_x=[xd0, xd1], fc_x=xf, pi_holes=[[E_["pi_xh"] + sx * E_["pi_dx"] / 2, sy * E_["pi_y"]]
+                                                                                   for sx in (1, -1) for sy in (1, -1)])
+    return add, cuts
+
+
+def _pods_plates(D, p, zb):
+    """MOTOR_PLATE (Spark 3 Dec: "the motor mount screw orientation needs to be possible to install"). The X2216's four M3 go up
+    into its base from below, so on a pad over the pod's hub their heads and a driver met the hub, its necks and the arm (0 of 16
+    passed). Now each motor bolts to its own PCTG-CF plate on the bench (4 x M3 x 6 + washers from below, nothing round them), and
+    the plate drops onto four Ø12 insert bosses on the pod, 20 out on the diagonals, held by 4 x M3 x 8 + washers from above into
+    Ruthex M3 inserts: the driver comes straight down past the motor's side. The pod is its hub with the four bosses on Ø6 ribs."""
+    M = MOTOR_PLATE; zp = zb - M["t"]                            # plate underside (-40); motor base on its top (-37)
+    local = motor_plate_local()
+    for k in range(4):
+        n = f"P{k}"; c = D.nodes[n]["p"]
+        D.nodes[n]["material"] = p.get("POD_MAT", "pctg")
+        e1, e2 = pod_frame(D, k)
+        bosses, ribs, cuts = [], [], []
+        zbot = zp - INS["depth"] - 2.0
+        for ang in (45.0, 135.0, -135.0, -45.0):
+            e = np.cos(ang * DEG) * e1 + np.sin(ang * DEG) * e2
+            q = np.array([c[0], c[1], 0.0]) + e * M["r_lug"]
+            bosses.append(G.cyl([q[0], q[1], zbot], [q[0], q[1], zp], M["boss_d"] / 2, seg=40))
+            ribs.append(G.hull([G.cyl([q[0], q[1], zbot], [q[0], q[1], zbot + 4.1], M["rib_d"] / 2, seg=24), G.sphere(c, M["rib_d"] / 2 + 0.5, 24)]))
+            cuts.append(G.cyl([q[0], q[1], zp - INS["depth"]], [q[0], q[1], zp + 1.0], INS["d"] / 2, seg=24))
+            add_screw(D, f"plate {k + 1} to pod {ang:+.0f}", "motor plate", 8, [q[0], q[1], zb], [0, 0, 1], "M3 x 8",
+                      "Ruthex M3 insert in the pod boss", note="through the plate's lug, washer under the head", node=n)
+        for r_, a2 in ((M["r16"], 45.0), (M["r19"], 135.0), (M["r16"], -135.0), (M["r19"], -45.0)):
+            e = np.cos(a2 * DEG) * e1 + np.sin(a2 * DEG) * e2
+            q = np.array([c[0], c[1], 0.0]) + e * r_
+            add_screw(D, f"motor {k + 1} {'16' if r_ == M['r16'] else '19'} {a2:+.0f}", "motor", 8, [q[0], q[1], zp], [0, 0, -1],
+                      "M3 x 6", "the motor's base, M3 x 0.5, 2.8 deep (spec): 3.0 plate + 0.8 washer leave 2.2 in",
+                      bench=[f"motor plate {k + 1}", f"motor {k + 1}"], note="on the bench, plate off the drone", node=n)
+        s = bn(D, n, p, extra=bosses + ribs, wall_override=p.get("POD_WALL"))
+        D.part(f"motor pod {k + 1}", G.diff(s, cuts), role="structure", material=p.get("POD_MAT", "pctg"), printed=True, group="pods",
+               color="#e8e4da", note="the pod: hub on three members (arm, brace, leg) and four Ø12 boss on Ø6 ribs, 21 out on the "
+                                     "diagonals, Ruthex M3 inserts (Ø4.0 x 6.7) for the motor plate's screws")
+        T = np.eye(4); T[:3, 0], T[:3, 1], T[:3, 2], T[:3, 3] = e1, e2, [0, 0, 1.0], [c[0], c[1], zp]
+        world = local.transform(G._affine(np.column_stack([e1, e2, [0, 0, 1.0]]), np.array([c[0], c[1], zp])))
+        D.part(f"motor plate {k + 1}", world, role="structure", material="pctg_cf", printed=True, group="pods", color="#5a5a5a",
+               share=("motor_plate", local, T),
+               note="PCTG-CF motor plate, 3 thick: disc under the X2216, four lugs to the pod's bosses; radial slots take the "
+                    "16 / 19 mm M3 pairs either way round, so one file serves all four (printed flat)")["print_down"] = [0.0, 0.0, -1.0]
+
+
+def cam_mount(D, cm, p):
+    """the camera's mount on its node: a 2.4 plate behind the board, four Ø8.5 posts 4.5 tall with cone gussets and Ø2.2 pilots
+    through post and plate (M2.5 x 6 self-tapping from the front, through the board); the plate keeps 0.3 off every rod leaving
+    the node"""
+    E_ = ELEC; F_ = frame_of(cm["a"]); a = F_[0]; c = cm["c"]; h = E_["cam_board"] / 2 + 1.0
+    zb = E_["cam_front"] + 1.6                                            # the board's back face, behind c
+    z1 = zb + E_["cam_post_h"]; z2 = z1 + E_["cam_plate"]
+    _, seats = cam_parts(cm)
+    pc = c - a * (z1 + z2) / 2                                            # an X of four 8.5 wide arms, the stem at its centre
+    plate = G.union([G.hull([obox(pc, F_, (E_["cam_plate"] / 2, 4.25, 4.25)),   # each arm as wide as its post's gusset at the end
+                             G.cyl(q - a * (z1 - E_["cam_front"]), q - a * (z2 - E_["cam_front"]), E_["cam_post_d"] / 2 + 2.0, seg=32)])
+                     for q in seats])
+    n = cm["node"]; pn = D.nodes[n]["p"]
+    rodc = [G.cyl(pn, D.nodes[m["b"] if m["a"] == n else m["a"]]["p"], SECTIONS[m["section"]]["d_out"] / 2 + 0.3)
+            for m in D.members if n in (m["a"], m["b"]) and not SECTIONS[m["section"]].get("printed")]
+    plate = G.diff(plate, rodc)
+    posts, pilots = [], []
+    for q in seats:
+        qb = q - a * 1.6                                                 # the post's top, under the board
+        posts.append(G.cyl(qb, qb - a * (E_["cam_post_h"] + 0.5), E_["cam_post_d"] / 2, seg=32))
+        posts.append(G.cyl(qb - a * (E_["cam_post_h"] - 1.5), qb - a * (E_["cam_post_h"] + 0.5), E_["cam_post_d"] / 2, E_["cam_post_d"] / 2 + 2.0, seg=32))
+        pilots.append(G.cyl(qb + a * 0.1, qb - a * (E_["cam_post_h"] + E_["cam_plate"] + 1.0), PILOT25["d"] / 2, seg=16))   # through
+        # the plate: a blind floor there would be 1.5 (under 2.0); the M2.5 x 6 takes 4.4 of it
+        add_screw(D, f"{cm['name']} {len(pilots)}", "camera", 6, q, a, "M2.5 x 6", "blind Ø2.2 pilot, self-tapping (E)",
+                  note="through the board's corner hole into the post", node=n)
+    stem = G.hull([G.sphere(pn, 4.0), G.sphere(c - a * (z1 + z2) / 2, 4.0)])
+    return [plate, stem] + posts, pilots
+
+
+def led_layout(D, p):
+    """two usmile LEDs a side on the front diagonals (45 deg left and right of the nose): beside the cage member that crosses the
+    45 deg plane outside the prop discs (B0-T1 / T6-B6), in its cell, aimed out along the diagonal and 10 deg down, the front of
+    each 3 mm or more inside the cage hull. Returns [(side, member (a, b), rod point, ring centres, LED axis)]"""
+    E_ = ELEC; out = []
+    pts = [D.nodes[n]["p"] for n, v in D.nodes.items() if v["kind"] == "cage"]
+    for n, q in D.extra["tips"].items():
+        pts += cap_points(dome_c(D, n, q), q["v"], q["R"], q["theta"])
+    hq = ConvexHull(np.array(pts)).equations
+    for sy, (na, nb) in ((1, ("B0", "T1")), (-1, ("B6", "T6"))):
+        pa, pb = D.nodes[na]["p"], D.nodes[nb]["p"]
+        f = lambda t: (pa + t * (pb - pa))[1] - sy * (pa + t * (pb - pa))[0]   # on the 45 deg plane y = sy x
+        t0 = float(np.clip(-f(0.0) / (f(1.0) - f(0.0)), 0.1, 0.9)); Q = pa + t0 * (pb - pa)
+        m = (pb - pa) / np.linalg.norm(pb - pa)
+        ax = np.array([np.cos(45 * DEG) * np.cos(E_["led_down"] * DEG), sy * np.sin(45 * DEG) * np.cos(E_["led_down"] * DEG),
+                       -np.sin(E_["led_down"] * DEG)])
+        cell = D.nodes["T0" if sy > 0 else "T7"]["p"]                     # the LED sits beside the rod, toward this cell's apex
+        wv = (cell - Q) - m * float((cell - Q) @ m); wv = wv / np.linalg.norm(wv)
+        best = None
+        for depth in np.arange(8.0, 40.0, 0.5):
+            cs = [Q + m * j * (E_["led_d"] + 6.0) / 2 * (1 if E_["led_n"] > 1 else 0) + wv * 12.0 - ax * depth for j in ((-1, 1) if E_["led_n"] > 1 else (0,))]
+            ok = True
+            for cc in cs:
+                for z_ in (-E_["led_l"] / 2, E_["led_l"] / 2):
+                    for th in np.linspace(0, 2 * np.pi, 9)[:-1]:
+                        e1 = np.cross(ax, [0, 0, 1.0]); e1 /= np.linalg.norm(e1); e2 = np.cross(ax, e1)
+                        x = cc + ax * z_ + (np.cos(th) * e1 + np.sin(th) * e2) * (E_["led_d"] / 2 + 2.0)
+                        if -float(np.max(hq[:, :3] @ x + hq[:, 3])) < 3.5:
+                            ok = False
+            if ok:
+                best = (depth, cs); break
+        out.append(dict(side="left" if sy > 0 else "right", sy=sy, member=(na, nb), Q=Q, m=m, w=wv, ax=ax,
+                        depth=best[0], centres=best[1]))
+    return out
+
+
+def led_clip(L):
+    """the clip: a C-snap saddle on the 3.0 rod (bore 3.2, wall 2.0, open 2.6 toward the outside), an 8 x 6 arm, and one ring a
+    LED (its diameter + 0.3, wall 2.0, 10 long) aimed along the LED's axis; a zip tie round the saddle backs the snap"""
+    E_ = ELEC; Q, m, ax = L["Q"], L["m"], L["ax"]
+    sad = G.cyl(Q - m * 7.0, Q + m * 7.0, 1.6 + 2.0, seg=32)
+    rings, bores = [], []
+    for cc in L["centres"]:
+        rings.append(oriented_cyl(cc, ax, E_["led_d"] / 2 + 0.15 + 2.0, 10.0))
+        bores.append(oriented_cyl(cc, ax, E_["led_d"] / 2 + 0.15, 12.0))
+        rings.append(G.hull([G.sphere(Q + m * float((cc - Q) @ m) * 0.6, 3.0), G.sphere(cc - ax * 0.0, 3.0)]))
+    v = np.mean(L["centres"], axis=0) - Q; v = v - m * float(v @ m)
+    nrm = -v / np.linalg.norm(v)                                          # the snap opens away from the rings, across the rod
+    opening = obox(Q + nrm * 3.0, [m, np.cross(nrm, m), nrm], (8.0, 1.3, 3.0))
+    body = G.diff(G.union([sad] + rings), bores + [G.cyl(Q - m * 8.0, Q + m * 8.0, 1.6, seg=32), opening])
+    return body
+
+
+def carbon_cut_list(rows, stock=300.0, kerf=1.0):
+    """3 mm tube pieces (cut lengths) into stock lengths, first fit decreasing; the members longer than the stock"""
+    sel = sorted([r for r in rows if r["section"].startswith("rod3")], key=lambda r: -r["cut_mm"])
+    long_ = [dict(member=r["name"], cut_mm=r["cut_mm"]) for r in sel if r["cut_mm"] > stock]
+    bins = []
+    for r in sel:
+        L = r["cut_mm"]
+        if L > stock:
+            continue
+        for b in bins:
+            if b["left"] >= L + kerf:
+                b["pieces"].append([r["name"], L]); b["left"] = round(b["left"] - L - kerf, 1); break
+        else:
+            bins.append(dict(pieces=[[r["name"], L]], left=round(stock - L - kerf, 1)))
+    return dict(stock_mm=stock, kerf_mm=kerf, n_pieces=len(sel) - len(long_), total_mm=round(sum(r["cut_mm"] for r in sel), 1),
+                stock_needed=len(bins), over_stock=long_, bins=bins,
+                note="3.0 x 1.5 x 300 pultruded tube (listing); cut = socket bottom to socket bottom (both socket depths in); "
+                     "kerf 1.0 E; the members over 300 need splitting at a node (listed, not changed in this pass)")
+
+
+def _lights(D, p):
+    """LIGHTS (Spark 3 Dec, his 4 usmile 12 V 1.5 W head lights): two a side on the front diagonals in one drawn clip each"""
+    E_ = ELEC; rows = []
+    for L in led_layout(D, p):
+        r = D.part(f"LED clip {L['side']}", led_clip(L), role="structure", material="pctg", printed=True, group="lights", color="#e8e4da",
+                   note=f"PCTG clip on the {L['member'][0]}-{L['member'][1]} rod: a C-snap saddle (bore 3.2, walls 2.0, a zip tie round "
+                        f"it) and two rings Ø{E_['led_d'] + 0.3:g} (walls 2.0) aiming the LEDs out along the 45 deg diagonal, 10 deg down; "
+                        f"their fronts 3.5 or more inside the cage hull, out of every prop disc, its wash and the sensor fields")
+        r["at_nodes"] = list(L["member"])
+        for j, cc in enumerate(L["centres"]):
+            rr = D.bought_cyl(f"LED {L['side']} {j + 1}", cc - L["ax"] * E_["led_l"] / 2, cc + L["ax"] * E_["led_l"] / 2, E_["led_d"] / 2,
+                              E_["led_g"], color="#f1faee", group="lights",
+                              note="usmile 12 V 1.5 W RC LED head light (on hand), Ø10 x 20 E (measure: the clip's ring is the one size to change)")
+            rr["at_nodes"] = list(L["member"])
+        rows.append(dict(side=L["side"], member="-".join(L["member"]), rod_point=[round(float(c), 1) for c in L["Q"]],
+                         axis=[round(float(c), 3) for c in L["ax"]], inset_mm=float(L["depth"]),
+                         centres=[[round(float(c), 1) for c in cc] for cc in L["centres"]]))
+    D.part("LED leads (E)", None, role="bought", material="bought", mass_g=6.0, cg=[0.0, 0.0, -45.0], group="core", tag="E",
+           note="two 2-core 26 AWG leads along the front cage rods from the clips to the switch on the power deck (E)")
+    D.extra["lights"] = dict(rows=rows, n=2 * len(rows), note="usmile 12 V 1.5 W x 4 (on hand), 12 V from the buck through the switch; "
+                                                              "a COB strip (Clearhill COB 75 x 8) would have to be bought")
+
+
+def _fasteners(D, p):
+    """the screws, washers, inserts and zip ties of the mounts as mass (E), on the node or body they sit on"""
+    acc = {}
+    for s_ in D.extra.get("screws", []):
+        if s_["group"] == "bumper":                           # the bumpers' screw, washer and insert are in each dome's mass (+0.49)
+            continue
+        own = s_["group"] == "motor"                          # the X2216's own M3 screws are in its 81 g (M): their washers only
+        g = (0.0 if own else SCREW_G[s_["size"]]) + (PART_G["washer"] if s_["washer_d"] > 0 else 0.0) + (PART_G["insert"] if "insert" in s_["into"] else 0.0)
+        key = s_.get("node") or ("head" if s_["group"] == "L2" else "core")
+        a = acc.setdefault(key, [0.0, [], 0])
+        a[0] += g; a[1].append(s_["seat"]); a[2] += 1
+    if "core" in acc:
+        acc["core"][0] += 7 * PART_G["tie"]                    # zip ties: UBEC 2, buck, RX, switch, the capacitor's 2
+    for key, (g, seats, n) in acc.items():
+        cg = np.mean(np.asarray(seats, float), axis=0).tolist()
+        if key in ("core", "head"):
+            D.part(f"fasteners {key} (E)", None, role="bought", material="bought", mass_g=round(g, 2), cg=cg, group=key, tag="E",
+                   note=f"{n} screws with their washers and inserts" + (", 7 zip ties" if key == "core" else ""))
+        else:
+            r = D.part(f"fasteners at {key} (E)", None, role="bought", material="bought", mass_g=round(g, 2), cg=cg, group="fasteners",
+                       tag="E", note=f"{n} screws with their washers and inserts")
+            r["at_node"] = key
+
+
+def _finish_elec(D, p):
+    """ELEC: lights, fastener masses, assembly stages, the slide-in paths the screw probe sweeps, the gluing features, the cut list"""
+    if p.get("LIGHTS"):
+        _lights(D, p)
+    _fasteners(D, p)
+    for r in D.parts:
+        r["stage"] = stage_of(r)
+        if r["name"] == "pack carrier":
+            r["note"] = r["note"].replace("the front tab with the XT60E1-M panel mount (2 x M3, 20.5 apart)",
+                                          "the front tab with the XT60W-M's pocket sleeve (8.7 x 16.1, 10 deep, bonded) and its cups' window")
+    D.extra["stages"] = STAGES
+    D.extra["slides"] = [
+        dict(name="Pi 5 in from the side", parts=["Pi 5 + Active Cooler", "Pi 5 standoffs"], stage=1, lift=[0.0, 0.0, 1.0],
+             dirs=[[0.0, 1.0, 0.0], [0.0, -1.0, 0.0]], travel=75.0,
+             note="the standoffs on the Pi on the bench; it slides in 1 mm over the floor pads between the corner pillars"),
+        dict(name="FC stack in from above", parts=["FC stack (MicoAir743-Lite on 55A 4-in-1)"], stage=4, lift=[0.0, 0.0, 0.5],
+             dirs=[[0.0, 0.0, 1.0], [0.5, 0.0, 0.866], [-0.5, 0.0, 0.866], [0.0, 0.5, 0.866], [0.0, -0.5, 0.866], [0.707, 0.0, 0.707],
+                   [0.0, 0.707, 0.707], [0.0, -0.707, 0.707], [1.0, 0.0, 0.0]], travel=90.0,
+             note="the stack goes in assembled; the first clear direction is reported (E: a 5 mm board can also go in tilted)")]
+    apply_socket_features(D, p)
+    D.extra["carbon_cut"] = carbon_cut_list(D.carbon())
 
 
 def cam_axis(sy):
@@ -1698,8 +2455,13 @@ def bodies(D, p):
             D.nodes["X" + nm.split()[1]]["mass_g"] += r["mass_g"]
         elif nm.startswith("motor pod"):
             D.nodes[f"P{int(nm.split()[-1]) - 1}"]["mass_g"] += r["mass_g"]
+        elif nm.startswith("motor plate"):                    # ELEC: the motor plate on its pod
+            D.nodes[f"P{int(nm.split()[-1]) - 1}"]["mass_g"] += r["mass_g"]
         elif r.get("at_node"):                                # v5 cameras: on their mount nodes
             D.nodes[r["at_node"]]["mass_g"] += r["mass_g"]
+        elif r.get("at_nodes"):                               # the lights: split over their rod's two nodes
+            for x_ in r["at_nodes"]:
+                D.nodes[x_]["mass_g"] += r["mass_g"] / len(r["at_nodes"])
     for k in range(4):
         D.nodes[f"P{k}"]["mass_g"] += MASS["motor"] + MASS["prop"]
     for k, m in enumerate(D.members):
@@ -1870,11 +2632,23 @@ def self_checks(D, p, props):
         if not r.get("printed"):
             continue
         t = D.solids[r["name"]]
-        ext = sorted(t.bounding_box_oriented.primitive.extents)
+        ext = bed_box(t, r.get("print_down"))
         fits[r["name"]] = [round(e, 1) for e in ext]
     out["printed_over_180"] = {k: v for k, v in fits.items() if max(v) > 180.0}
     out["printed_largest_extent_mm"] = max((max(v), k) for k, v in fits.items())
     return out
+
+
+def bed_box(t, down=None):
+    """the part's box on the bed, sorted extents: in its print orientation (print_down to -z) with its footprint turned to the
+    least rectangle, or its oriented box where that is smaller (trimesh's oriented box is not the least-extent box)"""
+    import trimesh
+    best = sorted(float(e) for e in t.bounding_box_oriented.primitive.extents)
+    dn = np.asarray(down if down is not None else [0.0, 0.0, -1.0], float)
+    V = np.asarray(t.vertices) @ G._rot_z_to(-dn / np.linalg.norm(dn))     # print_down onto -z
+    _, rect = trimesh.bounds.oriented_bounds_2D(V[:, :2])
+    ext = sorted([float(rect[0]), float(rect[1]), float(np.ptp(V[:, 2]))])
+    return ext if max(ext) < max(best) else best
 
 
 def main(p=P, outdir=HERE, quiet=False):
