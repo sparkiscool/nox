@@ -125,7 +125,7 @@ def accept_v4(part, js, summ, out, t_print, t_drone):
     r = {}
     if js.get("pair"):
         mp = os.path.join(out, f"{part}_print_mirror.stl")
-        mm = t_print.copy(); mm.apply_transform(np.diag([-1.0, 1.0, 1.0, 1.0])); mm.apply_translation([0, 0, -mm.bounds[0][2]])
+        mm = t_print.copy(); mm.apply_transform(np.diag([-1.0, 1.0, 1.0, 1.0]))     # as printset.py writes the twin (still on the bed)
         if mm.volume < 0:
             mm.invert()
         mm.export(mp)
@@ -167,6 +167,8 @@ def main():
     ap.add_argument("--set", action="append", default=[])
     ap.add_argument("--tag", default="", help="suffix of the run folder (a variant of the same pass)")
     ap.add_argument("--gen-scale", type=float, default=None, help="pass 4: x the equal-mass generated volume")
+    ap.add_argument("--rebuild-from", default=None, help="build and check again from RUN_DIR/density.npz (its h and gen; the layout not rerun)")
+    ap.add_argument("--export-pose", default=None, help="the engine's export_pose (bed, bed_mirror); pass 5 sets it from the setup")
     a = ap.parse_args()
     from topo import Settings, optimise
     from topo.run import parse_sets, Tee
@@ -184,6 +186,9 @@ def main():
     setup, js = make_setup(sd, log=log)
     h = a.h or H_DEFAULT.get(a.part, NODE_H)
     gen = a.gen
+    if a.rebuild_from:                # the source run's grid and volume, so its density fits
+        s0 = json.load(open(os.path.join(a.rebuild_from, "summary.json")))
+        h, gen = s0["h"], s0["gen_cm3"]
     if not gen and js.get("v4"):      # pass 4: equal mass (the drawn part less its interfaces, exact), GEN_FLOOR at least; the drawn part
         ref = js.get("ref_mm3") or js["orig_mm3"]     # at the wall rule (ref) is the acceptance's mass limit only, never the target
         gen = round(max((js["orig_mm3"] - js["drawn_net_mm3"]) / 1000.0, GEN_FLOOR) * (a.gen_scale or GEN_SCALE), 3)
@@ -203,8 +208,12 @@ def main():
     base = dict(audit="warn", backend=BACKEND.get(a.part, "direct"))
     if js.get("v4"):                  # pass 4: engine stage limits (no caps), skins that keep the WALL_MIN collars whole
         base.update(skin_mm=SKIN_V4, near_sym=a.part in NEAR_SYM)
+        if js.get("v5"):              # pass 5: the engine cleans and writes the print pose (and the twin's mirror of it) itself
+            base.update(export_pose="bed_mirror" if js.get("pair") else "bed")
     elif not a.smoke:
         base.update(PASS_CAPS); base.update(PART_CAPS.get(a.part, {}))
+    if a.export_pose is not None:
+        base["export_pose"] = a.export_pose
     sets = dict(base, **parse_sets(a.set))
     if a.smoke:
         # 09:55: 2 iterations a stage (was 3): a node's smoke read 15 min (B3 947 s, B1 ~16 min) of which the held stages are most,
@@ -243,7 +252,12 @@ def main():
     max_worst = max(0.5, float(drawn["worst"] or 0.0)) if drawn.get("worst") else 1.0
     t0 = time.time()
     try:
-        res = optimise(setup, h, gen, out, js["key"], settings=s, coarse=True, git=False, log=log, extra=extra, max_worst=max_worst)
+        if a.rebuild_from:
+            from topo.run import rebuild
+            extra["rebuilt_from_run"] = os.path.relpath(a.rebuild_from, ROOT)
+            res = rebuild(setup, h, gen, a.rebuild_from, out, js["key"], settings=s, log=log, extra=extra)
+        else:
+            res = optimise(setup, h, gen, out, js["key"], settings=s, coarse=True, git=False, log=log, extra=extra, max_worst=max_worst)
     except Exception as e:                                        # noqa: BLE001  (an audit refusal, a reachability error)
         import traceback
         res = dict(name=js["key"], status="refused", fail=f"{type(e).__name__}: {str(e)[:2000]}", solid_ok=False, mass_g=None,
@@ -261,9 +275,19 @@ def main():
                 mass_ref_g=round(js["ref_mm3"] * RHO.get(a.part, 1.21) * 1e-3, 2) if js.get("ref_mm3") else None, total_s=round(time.time() - t0), peak_gb=res.get("peak_gb"),
                 iterations=len((res.get("layout") or {}).get("hist") or []) if isinstance(res.get("layout"), dict) else None)
     if os.path.exists(stl):
-        summ["gate"] = gate(stl)
+        import shutil
+        zs = ((res.get("export_cleanup") or {}) if isinstance(res.get("export_cleanup"), dict) else {}).get("z_shift")
+        pf = os.path.join(out, f"{a.part}_print.stl")
         t = trimesh.load(stl, force="mesh")
-        pp = t.copy(); pp.apply_translation([0, 0, -pp.bounds[0][2]]); pp.export(os.path.join(out, f"{a.part}_print.stl"))
+        if zs is not None:            # pass 5: the engine's file is the print pose (the one its cleanup read): copied byte for byte
+            shutil.copyfile(stl, pf)
+            pp = t
+            t = t.copy(); t.apply_translation([0, 0, -zs])            # back in the setup's print frame
+        else:
+            pp = t.copy(); pp.apply_translation([0, 0, -pp.bounds[0][2]]); pp.export(pf)
+        summ["gate"] = gate(pf)      # the exact print file (pass 4 and before: the engine's file, which the print file moved)
+        summ["gate_engine_file"] = gate(stl) if zs is None else "the print file"
+        summ["export_pose"] = (res.get("export_cleanup") or {}).get("posed") if isinstance(res.get("export_cleanup"), dict) else None
         R = np.asarray(js["R_drone_to_print"], float); T = np.eye(4); T[:3, :3] = R.T
         dd = t.copy(); dd.apply_transform(T); dd.export(os.path.join(out, f"{a.part}_drone.stl"))
         summ["print_extent_mm"] = np.round(pp.extents, 1).tolist()
@@ -272,7 +296,7 @@ def main():
         summ["accepted"] = bool(summ["gate"]["gate"]["ok"] and summ["gate"]["wall2"]["ok"] and wt is not None and
                                 ((wd is not None and wt <= wd + 1e-9) or (wd is None and wt < 1.0)) and max(summ["print_extent_mm"]) <= 180)
         if js.get("v4"):
-            summ.update(accept_v4(a.part, js, summ, out, t, dd))
+            summ.update(accept_v4(a.part, js, summ, out, trimesh.load(pf, force="mesh"), dd))
     else:
         summ["accepted"] = False
     json.dump(summ, open(os.path.join(out, "summary.json"), "w"), indent=1, default=str)

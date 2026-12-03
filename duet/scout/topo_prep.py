@@ -42,6 +42,7 @@ PASS_BUMPER = False      # pass 2 sets it (--bumper): the node seats from duet/l
 # construction, its index the drawn one's plus build noise. Pass 4 draws the interfaces only (collars, the seat, the pad) and the
 # engine grows the hub; the mass target is the drawn part's own (equal mass, topo_run.py); walls and the mirror below.
 V4 = False
+V5 = False               # pass 5 (3 Dec): v4 + the head and cradle from mounts.head, the core held to the bed, the print pose
 WALL_MIN = 2.6           # DEFAULT pass 4: every drawn collar / ring wall at least this (the 2.0 wall rule, read by solid_check at
 #                          erode 1.0, plus 0.6: a 2.4 wall keeps a 0.4 core there, 1.6 voxels, and parts of it split off)
 RING_MIN = 2.6           # ... and the bumper seat's foot ring under the dome
@@ -702,6 +703,8 @@ def write(S, outdir, mirror_note=""):
         js.update(v4=True, drawn_net_mm3=round(float((drawn - cuts).volume()), 1),
                   room_mm3=round(float(((env + drawn) - drawn - cuts).volume()), 1),
                   centre=S.key in CENTRE, pair=S.key in PAIRS, wall_min=WALL_MIN, ring_min=RING_MIN)
+    if V5:                     # topo_run.py: the engine cleans and writes the print pose (bed; bed_mirror for one of a pair)
+        js.update(v5=True)
     json.dump(js, open(os.path.join(outdir, "setup.json"), "w"), indent=1)
     return js
 
@@ -715,8 +718,12 @@ def main():
                     "and the straight-down hit kept as a core case (the domes' R 21 keep-out comes from the design's dome record)")
     ap.add_argument("--v4", action="store_true", help="pass 4 (3 Dec): --pass3, interfaces only (no drawn hub or node), walls WALL_MIN, "
                     "centre-line parts mirrored in a mirror-plane print frame, the four LED clips")
+    ap.add_argument("--v5", action="store_true", help="pass 5 (3 Dec): --v4, the head and cradle as mounts.head draws them, the core's "
+                    "drawn and room held inside its own x extent (the 180 bed), the engine's print-pose export")
     a = ap.parse_args()
-    global PASS_BUMPER, V4
+    global PASS_BUMPER, V4, V5
+    V5 = a.v5
+    a.v4 = a.v4 or a.v5
     V4 = a.v4
     PASS_BUMPER = a.bumper or a.pass3 or a.v4
     if a.v4:

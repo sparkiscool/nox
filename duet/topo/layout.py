@@ -145,6 +145,9 @@ class Settings:
     mem_limit_gb: float = 14.0         # memory gate (topo/audit.py memory_fit, build_fit: the solve and the build / gate): the GitHub runner has 16 GB and kills a run over it silently
     build_pitch: float = 0.0            # surface sampling pitch of the build (0: 0.3); the surface is capped at 60 M samples either way (topo/build.py surface: a 256,000-cell grid builds at 6 x per cell whatever is asked), so it only coarsens a small part
     checkpoint_every: int = 10
+    export_pose: str = ""               # "" as before; "bed": the export cleanup and the STL in the print pose (lowest point on z = 0),
+    #                                     "bed_mirror": also cleaned as its x-mirror (a left / right twin prints that file) (build.py
+    #                                     posed_cleanup; duet scout pass 5, 3 Dec)
 
 
 # --------------------------------------------------------------------------------------- length-scale calibration
