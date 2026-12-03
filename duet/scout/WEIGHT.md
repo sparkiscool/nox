@@ -1,8 +1,8 @@
-# Duet Scout weight pass (2 Dec; box pass, feet, sunk domes, the strap and merged rods 3 Dec)
+# Duet Scout weight pass (2 Dec; box pass, feet, sunk domes, the strap, merged rods, electronics mounts, the printed rear, 3 mm tubes and bumpers S2 3 Dec)
 
 Spark's order: weight and hover time first, then little prop-wash blockage, then crash survival, with each cut's crash cost shown. Then: keep the TPU crush domes and size the cage for occasional collisions under a speed limit. Then: the research carbon pick and a fast battery swap. Then: the top pass, the whole cage (count the domes as protection, fewest members below the props), and the materials (PCTG-CF, foaming TPU) thinned as far as the checks allow.
 
-Every row is built by `duet/scout/design.py` with `DUET_LADDER=<n>` (the first n steps on; the final build is all fifteen, `DUET_LADDER=10` the keel build). Every row was rebuilt on the merged materials lib (PCTG 1.21), so the baseline reads 822.1 g here, against 826.5 on the old density. Numbers come from the frame model (`duet/tests/run_struct.py --wash`, using T7 downwash measured on the same build). The rows, the reference tries included, are in `weight_ladder.json`, which the page reads. What left the 826 g build, item by item with grams and why, is in `removed.json` (109 items: 76 to step 10, 137.4 g of nodes, members and parts; 33 in the box pass, 45.6 g).
+Every row is built by `duet/scout/design.py` with `DUET_LADDER=<n>` (the first n steps on; the final build is all twenty, `DUET_LADDER=10` the keel build). Every row was rebuilt on the merged materials lib (PCTG 1.21), so the baseline reads 822.1 g here, against 826.5 on the old density. Numbers come from the frame model (`duet/tests/run_struct.py --wash`, using T7 downwash measured on the same build). The rows, the reference tries included, are in `weight_ladder.json`, which the page reads. What left the 826 g build, item by item with grams and why, is in `removed.json` (109 items: 76 to step 10, 137.4 g of nodes, members and parts; 33 in the box pass, 45.6 g).
 
 ## Ladder
 
@@ -25,15 +25,125 @@ Every row is built by `duet/scout/design.py` with `DUET_LADDER=<n>` (the first n
 | 12 Bottom domes as feet (Spark 3 Dec): the bottom ring's domes 75 deg down, a 15 deg outward splay | 677.5 | -0.6 | 6.97 | 2.45 (2.12 / 0.33) | 3.16 / 3.40 / 2.77 / 3.32 | 161.9 | 0.84 | 161.1 | yes, Spark's feet |
 | 13 Domes sunk into the nodes (Spark 3 Dec): every dome and seat half its height into its node, the nodes pulled in | 668.6 | -8.9 | 7.10 | 2.47 (2.10 / 0.37) | 3.01 / 3.32 / 2.79 / 3.27 | 162.4 | 0.79 | 152.3 | yes, Spark's sunk domes |
 | 14 Pack on a velcro strap, slides in from below (Spark 3 Dec): the cartridge gone, a tray in the core's underside, one 20 mm strap | 657.9 | -10.7 | 7.26 | 2.51 (2.14 / 0.37) | 3.05 / 3.34 / 2.83 / 3.29 | 161.7 | 0.77 | 152.3 | yes, Spark's strap |
-| 15 Short rods merged into printed bodies (Spark 3 Dec): the roof hub prints with the core on two 8 x 8 bars (final) | **660.6** | +2.7 | **7.21** | **2.51 (2.14 / 0.37)** | **3.06 / 3.37 / 2.86 / 3.43** | 155.2 | 0.76 | **146.5** | yes, Spark's merge |
+| 15 Short rods merged into printed bodies (Spark 3 Dec): the roof hub prints with the core on two 8 x 8 bars | 660.6 | +2.7 | 7.21 | 2.51 (2.14 / 0.37) | 3.06 / 3.37 / 2.86 / 3.43 | 155.2 | 0.76 | 146.5 | yes, Spark's merge |
 | Same, 6 x 6 ties (reference) | 658.3 | -2.3 vs 15 | 7.25 | 2.51 | 2.58 / 3.26 / 2.58 / 2.58 | 149.0 | 0.73 | 146.5 | no, the top hit buckles a tie |
+| 16 Electronics mounts (Spark 3 Dec): every board and bought part on a drawn mount from its maker's numbers, the heatsink, lights, leads and screws counted | 731.7 | +71.1 | 6.25 | 2.43 (2.06 / 0.37) | 2.90 / 3.27 / 2.72 / 3.50 | 145.9 | 0.73 | 146.1 | yes, Spark's mounts |
+| 17 Rear short rods printed (Spark 3 Dec): B3-CQ and B3-CQr 10 x 10 PCTG bars with the rear foot, lapped onto the core (2 M3 x 10 a side) | 744.1 | +12.4 | 6.11 | 2.40 (2.03 / 0.37) | 2.65 / 3.22 / 2.71 / 3.47 | 133.3 | 0.71 | 153.7 | yes, Spark's printed rear |
+| 18 Top bumper off (Spark 3 Dec): the roof hub's dome R0 and its seat removed | 742.4 | -1.7 | 6.13 | 2.40 (2.03 / 0.37) | 2.65 / 3.17 / 2.72 / 3.24 | 133.3 | 0.71 | 152.0 | yes, Spark's top |
+| 19 3 mm tubes (Spark 3 Dec): every cage rod 3.0 x 1.5, none over 300, slide-in sockets | 739.3 | -3.1 | 6.17 | 2.26 (1.91 / 0.35) | 2.56 / 3.00 / 2.65 / 2.99 | 130.7 | 0.88 | 150.0 | yes, Spark's rods |
+| 20 Bumpers S2 (Spark 3 Dec): domes R 18, gyroid 25 %, M2 centre screw into a brass insert (final) | **736.4** | -2.9 | **6.21** | **2.26 (1.91 / 0.35)** | **2.64 / 3.17 / 2.26 / 3.21** | 128.3 | 0.88 | **147.0** | yes (final) |
+| Same, carbon at 60 GPa (reference) | 736.4 | +0.0 vs 20 | 6.21 | 2.26 (1.91 / 0.35) | 2.44 / 3.36 / 2.35 / 3.24 | 101.2 | 1.82 | 147.0 | no, a reference: T3 over 1 below about 105 GPa |
+| Same, rear bars 12 x 12 (reference) | 739.0 | +2.6 vs 20 | 6.18 | 2.26 (1.91 / 0.35) | 2.95 / 3.19 / 2.24 / 3.23 | 136.7 | 0.90 | 149.6 | no, a reference (DEFAULT 10 x 10) |
 | Dome-first concept (reference, beside 10) | 645.6 | -49.3 vs 10 | 7.50 | 2.11 (2.00 / 0.11) | 2.57 / 3.29 / 2.79 / 3.29 | 99.3 | 0.66 | 142.7 | no, shell open, probes reach the props, prop keep-out 6.75 |
 
-Final against the baseline: 161.5 g lighter, hover 4.95 to 7.21 min (+46 %), thrust blocked 6.88 to 2.51 % (below the discs 5.79 to 2.14, above 1.09 to 0.37), T4 worst 3.02 to 3.06 m/s, mean 3.32 to 3.37, worst corner 2.55 to 2.86, top 3.09 to 3.43. The first elastic mode is 155 Hz (156 before), the camera mount 162 Hz.
+Final against the baseline: -85.7 g (822.1 to 736.4; step 15 was 660.6, and steps 16 to 20 add 75.8, most of it the electronics now counted at their own masses), hover 4.95 to 6.21 min, thrust blocked 6.88 to 2.26 % (below the discs 5.79 to 1.91, above 1.09 to 0.35), T4 worst 3.02 to 2.64 m/s, mean 3.32 to 3.17, worst corner 2.55 to 2.26, top 3.09 to 3.21. The first elastic mode is 128 Hz (step 15: 155), the camera mount 156 Hz.
 
-**Print layers (3 Dec).** Every number in this table is without the frame model's print-layer rule, as the baseline was run. With it on (`duet/tests/layers.py`: each printed part's sockets and bars take the between-layer strength along its own build direction) the final build reads T4 2.41 / 2.98 / 2.86 / 3.02 and T3 0.76 (step 14: 2.51 / 3.04 / 2.83 / 2.91, 0.77; step 13: 2.47 / 2.99 / 2.79 / 2.89, 0.79): the worst becomes the straight-down hit, the rear arm socket on the core (P3-CS3) bending across the core's layers. Every printed part stays under 1 between its layers (worst the core, 0.36, `duet/results/layers_scout.json`). The merge (step 15) costs that worst 0.10 m/s (below).
+**Print layers (3 Dec).** Every number in this table is without the frame model's print-layer rule, as the baseline was run. With it on (`duet/tests/layers.py`: each printed part's sockets and bars take the between-layer strength along its own build direction) the final build reads T4 2.04 / 2.54 / 2.26 / 2.44 and T3 0.88 (step 15: 2.41 / 2.98 / 2.86 / 3.02, 0.76; step 14: 2.51 / 3.04 / 2.83 / 2.91, 0.77): the worst is the straight-down hit, the rear arm socket on the core (P3-CS3) bending across the core's layers. Every printed part stays under 1 between its layers (0 fails on 22 checked; worst the rear foot B3, 0.55, its printed bar B3-CQr stress; `duet/results/layers_scout.json`). Steps 16 to 20 cost that worst 0.37 m/s, most of it the electronics' own mass (step 16, below).
 
-Cage (nodes, cage rods, domes): 292.1 to 146.5 g (191.2 at step 10; the roof hub counts with the core from step 15), under Spark's 199 g. That is 22.2 % of the take-off mass, against the research's 20 % (about 136 g) target (`duet/research/cage_structure.md`). Only the dome-first concept reaches it, and it fails the gates (below).
+Cage (nodes, cage rods, domes): 292.1 to 147.0 g (146.5 at step 15; nodes 64.1, the rear foot with them from step 17, rods 52.1, domes 31.1), under Spark's 199 g. That is 20.0 % of the take-off mass, against the research's 20 % target (`duet/research/cage_structure.md`); the share fell because the electronics, now counted, raised the mass, not because the cage lost grams. Only the dome-first concept reached 20 % on the old mass, and it fails the gates (below).
+
+## Bumpers S2 (Spark 3 Dec, the bumper study)
+
+The study's Scout pick (`duet/bumpers/STUDY.md`, "Swap-in, Scout"): every dome R 18, gyroid 25 % (rho 0.25), on the cone boss `duet/lib/bumper.py` draws in the node's own frame, sunk half its stroke, held by one M2 x 4 button head (ISO 7380) and an 8 x 0.6 washer into an M2 brass heat-set insert (3.0 long) in the boss (Spark: "design it so we can fit a screw in the middle", "sink it in a lot so the bumper is still able to flex"); no dome on the roof hub. The study's own coupons stay in `duet/bumpers/coupons/` (listed in the coupons README), and the build's own node and dome are coupons 11 and 12.
+
+**Grams: -2.9 g** (739.3 to 736.4): every dome now carries its M2 x 4 button head, 8 x 0.6 washer and brass insert in its own mass (0.49 g), and the R 18 domes still come out lighter on the floor (the eight floor domes -1.6, the four top ones +0.2); the floor nodes' bosses, with the dome sunk half its stroke, are 0.2 to 0.3 g lighter each (-1.5).
+
+**Checks** (step 19 to 20): T4 worst / mean / corner / top 2.56 / 3.00 / 2.65 / 2.99 to 2.64 / 3.17 / 2.26 / 3.21 m/s (with the layer rule 1.96 / 2.42 / 2.57 / 2.28 to 2.04 / 2.54 / 2.26 / 2.44); first mode 130.7 to 128.3 Hz; T3 0.88 to 0.88; hover 6.17 to 6.21.
+
+## 3 mm tubes and sockets that slide (Spark 3 Dec)
+
+Spark: "let's just resize it for the three millimeter then"; "make sure the nodes are made so it's possible to slide in". Every small rod is now a 3.0 x 1.5 x 300 pultruded tube (the listing he is looking at; 57 rods cut from 25 sticks, 5 packs of 8 to buy, the longest 195.7 mm, none over 300; the 6 x 4 tubes, 3 of them, stay: `duet/results/scout_cutlist.json`). Its modulus is not published: E 120 GPa is kept (E) and the frame checks are also run at 60 GPa (`duet/research/scout_parts_maker.md` 13: the sellers publish none, the distributors give 28 to 138 GPa for a 3 mm pultruded rod).
+
+**Sockets** (`socket_finish`, every carbon socket of every printed part, 120 sockets: `D.extra["sockets"]`):
+- Bore 3.2 for the 3 mm tube and 6.2 for the 6 mm (P: his PETG fit coupons, axis vertical: OD + 0.3 was loose, the largest v2 coupon fits). Coupon 00 checks it first, in the print's own directions.
+- +0.1 and a flat-topped teardrop where the bore lies 45 deg or more off the print's vertical (120 of the 120: on this build every socket lies about 50 to 90 deg off its part's vertical, the cage being a flat disk; E): a horizontal hole prints oval and droops at its top.
+- A 0.6 x 45 lead-in at the mouth (E).
+- A 1.0 vent from the blind end out through the collar, square to the axis, on the side away from the other sockets and the dome; a 0.8 x 0.8 groove along the bore to the mouth where no hole exits clean (none on this build: every vent exits; E): the epoxy and the air get out, so the tube goes to the bottom.
+- Glue: J-B Weld Original on scuffed tube (3 Dec).
+
+**Grams: -3.1 g** (742.4 to 739.3): the 3.0 x 1.5 tube is 8.22 g/m against the DragonPlate 3.175 x 1.83's 8.2, the bores and collars change with it.
+
+**Checks** (step 18 to 19): hover 6.13 to 6.17; T4 2.65 / 3.17 / 2.72 / 3.24 to 2.56 / 3.00 / 2.65 / 2.99; first mode 133.3 to 130.7 Hz; T3 0.71 to 0.88.
+
+**60 GPa margin** (`DUET_CARBON_E=60000`, on the final): T4 2.44 / 3.36 / 2.35 / 3.24 m/s against 2.64 / 3.17 / 2.26 / 3.21 (with the layer rule 2.25 / 2.48 / 2.35 / 2.29 against 2.04 / 2.54 / 2.26 / 2.44); first mode 101.2 Hz against 128.3; camera 110.0 Hz; T3 1.82 against 0.88. At 60 GPa the 3 mm members buckle in the 35 g corner hits: T3 1.82 (the roof spokes R0-T2 and R0-T4, Euler), 22 members over 1 (the four roof spokes, the side diagonals T2-B1 / T4-B5 / T2-B3 / T4-B3 / T0-B1 / T6-B5, the floor ring, the pods' floor rods); at 120 GPa the worst is 0.88. Euler load goes with E, so T3 holds down to about 105 GPa (R0-T2 and R0-T4 first; R0-T0 / R0-T6 at 94, the side diagonals at 88 to 90; E). The first mode (101 Hz) and the camera (110) still pass at 60. The tube's modulus is the number to measure before the cage is glued: one tube on a 250 mm span with 200 g hung at the middle sags 1.4 mm at 120 GPa, 1.6 at 105, 2.9 at 60 (C, d = F L^3 / 48 E I). If it reads over 1.6, the four roof spokes and those side diagonals go to the 6 x 4 tube (a plan, not built).
+
+## Top bumper (Spark 3 Dec)
+
+Spark: "what is the point of the top bumper on the scout it will never hit anything". The roof hub's dome R0 and its seat are off (step 18). **Grams: -1.7 g** (744.1 to 742.4). T4 top (straight up into a ceiling): with the dome 3.47 m/s, without it 3.24 (with the layer rule 2.89 and 2.62); T4 worst / mean / corner 2.65 / 3.22 / 2.71 to 2.65 / 3.17 / 2.72. The dome weighed 1.65 g. Without it the ceiling hit lands on the four top corner domes and fails the rear arm socket on the core (P3-CS3), where with it the hub dome took the hit and the roof hub's bar R0-CR2 failed first. Both readings stay above the worst (2.65 the rear face; 2.07 the floor hit with the layer rule). On the final build the top reads 3.21 m/s, 2.44 with the layer rule.
+
+## Rear short rods printed (Spark 3 Dec)
+
+Spark: "i also dont see the point of the carbon rod on the back of the scout where it really short and we should just use material there instead".
+
+**What.** The two 6 x 4 tubes from the rear foot B3 up to the core's rear tie nodes (B3-CQ, B3-CQr, 72.7 node to node, 42.7 exposed) are 10 x 10 PCTG bars printed with B3 as one piece. The core and B3 together are 200 long, over the 180 bed, so each bar ends in a lap joint 9 short of its tie node: the strut's outer tongue (6.0) on the core's inner tongue (7.0, grown from the CQ lug down the bar's axis), both 13 wide, 20 long, a 0.1 gap between the prints; two M3 x 10 SHCS a side from outside through 3.4 holes into M3 heat-set inserts in the core's tongue (on hand). Assembly: the inserts first (soldering iron), the tongues together, the four screws from outside with a 2.5 key (about 22 straight, every one passes the screw check). The rear foot prints as one piece (64 x 41 x 38 mm, 16.0 g, solid gate PASS).
+
+**Grams: +12.4 g** (731.7 to 744.1): the two tubes, their four sockets and epoxy out, the bars, tongues, inserts and screws in.
+
+**Checks** (step 16 to 17): hover 6.25 to 6.11 min; T4 worst / mean / corner / top 2.90 / 3.27 / 2.72 / 3.50 to 2.65 / 3.22 / 2.71 / 3.47 m/s; first mode 145.9 to 133.3 Hz; T3 0.73 to 0.71. With the layer rule: 2.09 / 2.84 / 2.72 / 2.92 to 2.06 / 2.74 / 2.58 / 2.89.
+
+**12 x 12 bars (reference, `DUET_REAR_BAR=bar1212`):** 739.0 g (+2.6 g against the final), T4 2.95 / 3.19 / 2.24 / 3.23, first mode 136.7 Hz, with the layer rule 2.04 / 2.56 / 2.24 / 2.44. With the layer rule the worst is the same (the floor hit on P3-CS3, 2.04 against 2.05), so the 10 x 10 stays (DEFAULT): the 12 x 12 buys the rear face hit (2.64 to 3.25 m/s, 2.41 to 2.93 with the layer rule, above the carbon's 2.92 / 2.75) and 8 Hz on the first mode for 2.6 g. The rear face's first failure is in the rear foot's own bar, the cheap replaceable part, which is the right order (rule 7). Spark can take the 12 x 12 with `DUET_REAR_BAR=bar1212`.
+
+## Electronics mounts (Spark 3 Dec)
+
+Spark: "i would like to print cfoupons for the scout camera and body stack so i can check fitting first"; "make sure all the electronics are actually mountable"; then: every electronic at the size its maker gives, every screw able to go in, the servo and the Arducam the ones he got, every hole lined up.
+
+**Method.** Every board and bought part sits on a drawn mount printed with its part (`duet/scout/mounts.py`, design.py `core_mounts`, `em_parts`, step 16), sized from the maker's own numbers where there are any (`nox/dimensions.md` H and M, research `scout_parts_maker`), else E and on the coupons' measure list. Every screw is listed with its head, washer and driver (`D.extra["screws"]`); `duet/scout/screwcheck.py` probes each on the posed meshes: room for the head (and washer) at its seat, and a straight key path along its axis, 4 across, 17 long over an M2 (22 over an M3, research 12), 60 long under the motors. Nothing is screwed into a part that is not drawn to take it. Posts, not standoffs: every board stands on posts printed with the core (6 x 6 and O10), so there is nothing to buy, lose or strip.
+
+| Part (maker size, source) | How it is held | Fasteners | Still guessed (E) | g |
+|---|---|---|---|---|
+| FC MicoAir743v2 AIO 35A, 36 x 36 x 8, holes 25.5 x 25.5 O3 (maker) | four O10 posts printed with the core, from z -0.5 up to the deck + 2, an M3 heat-set insert (O4 x 6) in each | 4 M3 x 8 SHCS (the FC's kit) from above, 4 inserts | the grommets' height (not published: none drawn) | 10.0 |
+| Radxa Zero 3W, 65 x 30, holes 57.85 x 22.85 O2.82 (its STEP, C) | four 6 x 6 posts with the core (pilots 2.2 x 5.5), parts up, the USB-C and HDMI out of the -y side over the rail | 4 M2.5 x 6 pan heads from above, driven through the deck's windows | the underside's clear 6.5 square round each hole; the card's reach | 10.0 |
+| Heatsink 5519A, 55 x 19 x 2 copper (retailer listing) | on its own pad on the Radxa's SoC, 2.2 mm of air under the FC's posts | its pad | its mass (18.7 g from its size in copper) | 19.2 |
+| UBEC ZTW 8A G2, 48 x 22 x 7 (listing, E) | flat in an open tray off the core's rear plate, on the CQ lugs, 0.15 a side | foam tape, 2 zip ties through the floor's slots | its size (the parts list's UBEC is not named) | 14.0, leads 2.5 |
+| RadioMaster XR2 Nano, 16 x 12 x 6 (maker) | an upright sleeve, 0.3 clear, two 0.6 lips over its top corners (snapped in), the tower antenna toward the rear plate's slot | none | the lips' snap | 0.8 |
+| MicoAir MTF-02P, 21.6 x 16 x 6.5 (maker) | face down in a drawer under the core's front shelf: two walls, a 1.0 lip under each long edge, a rear stop with the plug's lead slot | 1 zip tie at the front | the SH1.0-4P plug's place | 1.5, plug 0.2 |
+| XT60W-M drone side (the XT60W-F housing 20.2 x 15.5 x 8.1, Amass manual) | a pocket under the front floor, 0.2 a side, a 2.0 lip over the housing as its stop, two gussets into the floor | J-B Weld | the male's outline (not published) | 5.0 |
+| 4S 1500 pack, 70 x 33 x 32 (P) | the step 14 tray under the core and the velcro strap (unchanged) | 20 x 450 strap | the Zeee listing's 70 x 35.5 x 36.5 also fits | 175.0 |
+| 12 V step-down, Mini-360 class (E) | an open-top pocket on the core's front plate, 0.15 a side | 1 zip tie | its size; whether it is needed | 2.0 |
+| Light switch (not named, E) | a press-fit pocket under the UBEC tray's rear end, its lever out the back through a 3 x 2.5 slot | press fit | everything | 2.0 |
+| 4 usmile 12 V lights, O11 x 26 (listing, E) | a PCTG clip each on the front diagonals (below) | press fit (a drop of CA if loose) | their size | 20.0, clips 6.8 |
+| DORHEA SG90, 22.8 x 12.5, ears 27.7 apart (Spark's v5 head library, E) | the head frame's floor and two ear bosses, pilots 1.6 slotted +-0.5 | 2 ear self-tappers (its bag) | every size; the ears' spacing | 9.0 |
+| SG90 single-arm horn (E) | on the spline with its centre screw, its arm down in the cradle arm's channel | the horn screw (bag), 2 M1.6 x 6 self-tappers | the arm's width and length | 0.4 |
+| Arducam B030401, metal case 36 x 36 x 19.5 (E: not published) | between the cradle's rails (0.6 a side), the bar over it, its back on the arms' front ends | its own 2 side screws (M2 x 4, E) through the rails' slots | the case's size and its screw holes | 45.0; frame 10.8, cradle 5.1 |
+| 4 ECO II 2004, base holes 12 x 12 M2 (maker) | the PCTG-CF pods' 2.5 pads | 4 M2 x 6 SHCS and 6 x 0.5 washers each, up from below | the thread depth in the base | 4 x 18.0 |
+| Leads: camera USB, SG90, UBEC, lights | camera and SG90 along the boom into the core; UBEC over the rear plate into the deck's rear window; lights below | 2.5 mm zip ties | their lengths | 8.5, 1.5, 2.5, 1.8 |
+
+**Lights ("two strips on the front diagonals").** Read as the cage's two front-face diagonals, the rods from the top front corners down to the nose node (T0-B7 left, T6-B7 right): two usmile LEDs on each, at 0.32 and 0.62 of the rod from the corner, each in a printed C-clip on the rod (bore 3.1, 2.0 walls) with a ring round the light (O11.3, 2.0 wall), the light along +x, the ring outboard of the rod and away from the camera's window. They sit outside the prop discs (keep-out 13.7 mm against 12), out of the downwash (in front of the front discs) and outside the camera's and the flow sensor's view cones (the field checks pass). The other reading (the top deck's diagonals) puts the lights over the props, in the wash and in the keep-out. The LEDs are 12 V parts: the 4S pack is 14.8 to 16.8 V, so they run off a 12 V step-down (Mini-360 class, E, in a pocket on the core's front plate; DEFAULT, not needed if the FC has a 12 V pad: CHECK), through the light switch in its pocket under the UBEC tray's rear end; the leads run up each diagonal to the corner node, along the top of the roof rod to R0 and down into the core, a 2.5 mm zip tie every 60 or so. Cost: 32.6 g and the two pockets in the core (4 LEDs 20.0, 4 clips 6.8, leads 1.8, the buck 2.0, the switch 2.0).
+
+**Motor screws (all 16 holes pass).** Each ECO II 2004 is held by four M2 x 6 SHCS up from below through a 6 x 0.5 washer and the PCTG-CF pad (2.5) into the motor's base (the 12 x 12 square, 16.97 diagonal, dimensions.md M). The washer bears on the pad's underside, in an O6.6 recess cut 2.8 deep through whatever is under the pad (the head and washer, 0.3 round). To give every head a straight 1.5 key path from below, the side arm sockets moved onto the pods' diagonals and the rear pods' hubs 0.5 out; the pads' hole patterns turn to keep every hole inside the pad's plan (pod 1 2 deg, pod 4 88 deg, pods 2 and 3 0 deg; plan margin 0.15 / 0.36 / 0.36 / 0.15 mm). Per hole (`duet/results/scout_screws.json`, every one: key path 60 of 60 mm clear at 4 across, head and washer room clear, seat z 0.3 (the pad's underside; the pad's top, where the motor sits, at 2.8)):
+
+| Hole | Seat x, y, z (mm) | Up into | Head and washer room | Key path (4 across) | Pass |
+|---|---|---|---|---|---|
+| motor 1 screw 1 | 80.48, 72.30, 0.30 | motor pod 1 pad, motor base | clear (M2 x 6 washer 6 x 0.5) | 60 of 60 | yes |
+| motor 1 screw 2 | 71.70, 80.48, 0.30 | motor pod 1 pad, motor base | clear (M2 x 6 washer 6 x 0.5) | 60 of 60 | yes |
+| motor 1 screw 3 | 63.52, 71.70, 0.30 | motor pod 1 pad, motor base | clear (M2 x 6 washer 6 x 0.5) | 60 of 60 | yes |
+| motor 1 screw 4 | 72.30, 63.52, 0.30 | motor pod 1 pad, motor base | clear (M2 x 6 washer 6 x 0.5) | 60 of 60 | yes |
+| motor 2 screw 1 | -63.51, 72.00, 0.30 | motor pod 2 pad, motor base | clear (M2 x 6 washer 6 x 0.5) | 60 of 60 | yes |
+| motor 2 screw 2 | -72.00, 80.49, 0.30 | motor pod 2 pad, motor base | clear (M2 x 6 washer 6 x 0.5) | 60 of 60 | yes |
+| motor 2 screw 3 | -80.49, 72.00, 0.30 | motor pod 2 pad, motor base | clear (M2 x 6 washer 6 x 0.5) | 60 of 60 | yes |
+| motor 2 screw 4 | -72.00, 63.51, 0.30 | motor pod 2 pad, motor base | clear (M2 x 6 washer 6 x 0.5) | 60 of 60 | yes |
+| motor 3 screw 1 | -63.51, -72.00, 0.30 | motor pod 3 pad, motor base | clear (M2 x 6 washer 6 x 0.5) | 60 of 60 | yes |
+| motor 3 screw 2 | -72.00, -63.51, 0.30 | motor pod 3 pad, motor base | clear (M2 x 6 washer 6 x 0.5) | 60 of 60 | yes |
+| motor 3 screw 3 | -80.49, -72.00, 0.30 | motor pod 3 pad, motor base | clear (M2 x 6 washer 6 x 0.5) | 60 of 60 | yes |
+| motor 3 screw 4 | -72.00, -80.49, 0.30 | motor pod 3 pad, motor base | clear (M2 x 6 washer 6 x 0.5) | 60 of 60 | yes |
+| motor 4 screw 1 | 72.30, -63.52, 0.30 | motor pod 4 pad, motor base | clear (M2 x 6 washer 6 x 0.5) | 60 of 60 | yes |
+| motor 4 screw 2 | 63.52, -71.70, 0.30 | motor pod 4 pad, motor base | clear (M2 x 6 washer 6 x 0.5) | 60 of 60 | yes |
+| motor 4 screw 3 | 71.70, -80.48, 0.30 | motor pod 4 pad, motor base | clear (M2 x 6 washer 6 x 0.5) | 60 of 60 | yes |
+| motor 4 screw 4 | 80.48, -72.30, 0.30 | motor pod 4 pad, motor base | clear (M2 x 6 washer 6 x 0.5) | 60 of 60 | yes |
+
+How to install a motor: (1) set the pod on the bench pad down; (2) stand the motor on the pad, its leads toward the core, and turn it until its four threaded holes show through the pad's four holes; (3) from below, put a 6 x 0.5 washer on each M2 x 6 and push it up through its hole (the washer sits flat in its recess); (4) turn each in with a 1.5 hex key straight up from under the pod, two opposite first, snug, not tight (the thread depth in the motor's base is not published: M2 x 6 through 2.5 of pad and 0.5 of washer leaves 3.0 of thread, E: check the screw does not reach the windings before the first flight). Coupon 01 is pod 1's pad with its recesses and key paths.
+
+**Head.** Redrawn round the DORHEA SG90 Spark bought (Amazon B0DFKPVRC2, 2 pack; sizes from his v5 head library, E). Note: his v5 note and the parts list name a Miuzei B0FGQ432JP (CHECK which one goes in; the ear holes are slotted +-0.5 for clones 27.2 to 28 apart). The frame carries the boom and the two truss rods, the SG90 on two ear bosses (its bag's self-tappers into 1.6 pilots) and the idler's 3.3 journal; the cradle tilts on the horn (+y: the horn's arm in the arm's channel, two M1.6 x 6) and on an M3 x 6 idler (-y, threaded into the arm's boss). The camera (Arducam B030401 in its metal case, 36 x 36 x 19.5, E: not published) slides between the cradle's rails (0.6 a side) and takes its own two side screws through the rails' slots (E). The nod range is v5's: -20 (down) to +45 (up), + up; the nod sweep's sign was wrong in the first draw (it turned the head the other way) and is fixed (`mounts.nod_sweep`, a = -d). Swept through the range in 5 deg steps the cradle, camera and horn overlap the frame and the SG90 by 0 mm3 (0: clear); the least gap to any other part is 6.3 mm (the case's lower front corner to the floor rod P0-B7, at -20, nose down; 10.4 at +45). The cradle's two arms are one print: a bar over the case on two gusseted posts ties them, the tilt axis true. Two moves for the 12 mm prop keep-out: the horn's arm points down (up, its paddle stood 7.5 off the front prop discs), and the bar sits 7.5 ahead of the case's back (behind it, its top corners stood 8.8 off). Beside the case there is only the rail's 2.0, and the solid gate's neck rule failed a 3.9 arm hanging on it, so each arm reaches the bar through 4.0: a band along the rail's top, 2.0 outboard of it, from 8 behind the case's back over the arm to the post, and the post and the bar's ends 4.0 out (1.0 over the case's side screws and their drivers; that far forward they stay 14.4 off the discs). The case's back stops on the arms' front ends. +1.1 g.
+
+**Radxa fit.** The board from its STEP model (dimensions.md H: holes at 3.55 / 3.60, 3.60 / 26.45, 61.40 / 3.60, 61.40 / 26.50, O2.82), component side up, ports out of the -y side over the rail. With the UBEC out of the core the Radxa drops 4.8 onto four 6 x 6 posts (pilots 2.2 x 5.5) and the FC's four O10 posts reach under the deck for their inserts. The board's tail stays at x -39.5: at -44.5 the FC's front posts stood over the Radxa's front holes (their key paths 5.1 of 20 clear); at -39.5 the front holes are 4.2 ahead of the posts and every M2.5 is driven through the deck's windows. The boom node CH's hub was trimmed 0.5 off its front (it stood in those windows), the rails dropped 1 and the core's web CW moved to z -18. The Heatsink 5519A leaves 2.2 mm of air under the FC's posts.
+
+**UBEC.** The ZTW UBEC 8A G2 (48 x 22 x 7, 14 g, listing, E: the parts list's on-hand UBEC is not named, measure it) has no room in the core. It lies flat in an open tray off the rear plate, on top of the CQ lugs: 0.15 a side, 2.0 walls and floor, a web under the floor to the rear plate, foam tape under it and two zip ties round its rear end through slots in the floor; its leads out of its front end over the rear plate into the deck's rear window. On its edge (22 tall, as first drawn) its top stood 7.1 mm off the rear prop discs; lowering it on edge ran it into the strap's path over the tray's rear bar and into the rear struts, so it lies flat, its top at z 5.85 (12.15 under the discs' band). The ties sit at its rear end, where a tie's head stays 12 off the discs. The CQ lug cubes (and from step 17 the core's lap tongues) stop at the tray's floor: they stood up to 0.6 into the UBEC's bottom (the fit check read 65.2 mm3 at step 16, 16.6 at step 17).
+
+**Grams: +71.1 g** (660.6 to 731.7). Most of it is what was never counted: the Heatsink 5519A 19.2 (E, from its size in copper), four usmile LEDs 20.0 (E) where the two light strips were 4.8, the screws, inserts and ties 20.1 one by one (a 9.0 lump before), the UBEC's leads 2.5 and the 12 V step-down 2.0 (both E), the LEDs' leads and the flow sensor's plug 1.9; less the XT60W-M 5.0 against the XT60E1-M and its pins' 8.0, and the SG90 and the UBEC 1.0 each under the old lumps: +47.3 bought. Printed: the core +12.7 (the posts, the UBEC tray, the XR2 sleeve, the flow drawer, the XT60W and step-down pockets), the head frame +2.5 and the cradle +2.8 (redrawn round the SG90 and the Arducam case), four LED clips 6.8, the pods, nodes and domes -1.0: +23.8.
+
+**Checks** (step 15 to 16): hover 7.21 to 6.25 min; T4 worst / mean / corner / top 3.06 / 3.37 / 2.86 / 3.43 to 2.90 / 3.27 / 2.72 / 3.50 m/s (P3-CS3); first mode 155.2 to 145.9 Hz, camera 161.5 to 157.8; T3 0.76 to 0.73. With the layer rule 2.41 / 2.98 / 2.86 / 3.02 to 2.09 / 2.84 / 2.72 / 2.92. The mass is the cost: the same frame carries 71 g more, so every hit carries more energy into the same members.
+
+**Also fixed on the way.** A socket cut left zero-volume slivers inside pod 3 (the repo copy's solid check counted 11 inner shells): design.py drops components under 0.01 mm3 from the manifold after the socket cuts (dropped from the trimesh instead, as `duet/lib/design.py` does for the other parts, three nodes came out open and the fit check could not read them); the coupons do the same. The pods' socket pads have a facet, not an edge, on the mirror plane (the solid gate's voxel rays ran exactly along a polygon crease there and read a loose column). The swap check reads the XT60W pair's mating face as the unplug's start (it read the drone side's face as in the plug's path). The XR2's two 0.6 lips over its top corners are a designed overlap (snapped in): the fit check lists the pair with its volume. The rear foot's lap seam starts 1 into the taper (a face-to-face union kept it as an inner wall). The two ties B1-CW and B5-CWr are 6 x 4 tubes in the frame model and the cut list, but the assembly drew and labelled them as the small tube (at step 15 too): each rod group now takes its radius and label from its own rows (the final build only; the masses were always right).
 
 ## Merged rods (Spark 3 Dec)
 
@@ -232,8 +342,13 @@ It is 49 g lighter, blocks less and crashes about as well, but it fails the gate
 - **Sunk domes (step 13):** -0.16 / -0.08 / +0.03 (top -0.05).
 - **Strap (step 14):** +0.04 / +0.02 / +0.04 (top +0.02).
 - **Merged rods (step 15):** +0.01 / +0.03 / +0.03 (top +0.14); with the layer rule -0.10 / -0.06 / +0.03 (top +0.11).
+- **Electronics mounts (step 16):** -0.15 / -0.10 / -0.15 (top +0.06); with the layer rule -0.32 / -0.14 / -0.14 (top -0.10). Mass alone: the speed a joint survives goes as 1 / sqrt(m), and 3.06 x sqrt(660.6 / 731.7) = 2.90, the reading. With the layer rule the floor hit on the rear arm socket P3-CS3 falls 2.41 to 2.09, 0.20 more than the mass gives (2.29): most of the added grams ride in the core, the mass that socket stops.
+- **Rear printed (step 17):** -0.26 / -0.05 / 0.00 (top -0.02); with the layer rule -0.03 / -0.10 / -0.13 (top -0.03). The rear face hit becomes the worst without the layer rule: the printed bar B3-CQr at 2.65 (the carbon tie read 2.92 at step 16), 2.31 with the layer rule (2.75); with the layer rule the floor hit on P3-CS3 stays the worst. The first mode falls 146 to 133 Hz: a 10 x 10 PCTG bar is about 11 x softer along its length than the 6 x 4 tube (EA 172 against 1885 kN).
+- **Top bumper off (step 18):** 0.00 / -0.05 / 0.00 (top -0.23); with the layer rule 0.00 / -0.15 / 0.00 (top -0.27). Only the ceiling hit moves: it now lands on the four top corner domes and fails P3-CS3 (3.47 to 3.24; 2.89 to 2.62 with the layer rule), where the hub dome took it and the roof hub's bar R0-CR2 failed.
+- **3 mm tubes (step 19):** -0.09 / -0.17 / -0.07 (top -0.25); with the layer rule -0.11 / -0.17 / -0.02 (top -0.34). The 3.0 x 1.5 tube at 120 GPa (E) is 19 % less stiff in bending than the 3.175 x 1.83 at 125 (EI 0.447 against 0.555 N m2): T3 0.71 to 0.88 (the roof spoke R0-T2 in Euler, which goes as 1 / EI), the first mode 133 to 131 Hz.
+- **Bumpers S2 (step 20):** +0.08 / +0.16 / -0.39 (top +0.23); with the layer rule +0.08 / +0.11 / -0.31 (top +0.16). The S2 dome (R 18, 25 %) is softer and stores less before it bottoms than the R 20 domes it replaces (the study's law, E): a floor dome 1.9 J against 4.2, a top dome 1.4 against 2.2. Hits shared by several domes gain (mean +0.16, top +0.23), but a hit on one floor dome alone now bottoms it and buckles the floor ring rod B5-B6 at 2.26 (the worst corner was the top diagonal T6-B5 at 2.65).
 
-The worst is the rear face hit: the rear tie B3-CQr at 3.06 m/s (step 10: the nose-side top corner, T6-B7, at 2.80). With the print-layer rule on, the straight-down hit is the worst at 2.41 (the rear arm socket on the core, P3-CS3).
+The worst is the rear face hit: the printed rear bar B3-CQr at 2.64 m/s (step 15, the carbon tie in the same place: 3.06; step 10: the nose-side top corner, T6-B7, at 2.80). With the print-layer rule on, the straight-down hit is the worst at 2.04 (the rear arm socket on the core, P3-CS3).
 
 ## What changed, step by step (1 to 6)
 
@@ -260,38 +375,77 @@ Spark: "a quick way to connect and disconnect to switch new batteries, the xt60 
 
 **Holding** (hand calculations, E, PCTG yield about 45 MPa): at the worst survivable keel-first hit (about 480 N) each barb takes 240 N (8 MPa shear, 20 MPa root), the front keeper 40 MPa (the weakest piece), the rear webs 24 MPa.
 
-## Final checks (`duet/results/scout_duet.mesh.json`, `scout_duet.json`; step 15)
+## Hardware (step 20)
 
-**Solid gate:** 0 fails on 36 printed parts (23 files), all on the 180 bed.
+Every screw, insert, tie and small part the build lists (`duet/scout/coupons/coupons.json`, `hardware`; the coupons README has the same list), status from `nox/parts-list.md` and Spark's messages:
+
+| Item | Qty | Status | Note |
+|---|---|---|---|
+| M2 x 6 SHCS | 16 | CHECK on hand | nox/parts-list.md 'M2 / M3 screws ... on hand' (length not recorded); the motors' own bag may hold M2 x 6 |
+| M2 x 6 washer 6 x 0.5 | 16 | to buy | not in the parts list |
+| M2.5 x 6 pan head | 4 | CHECK on hand | nox/parts-list.md row 'M2.5 x 6 ... on hand / CHECK' |
+| M3 x 10 SHCS | 4 | on hand | nox/parts-list.md 'M3 screws ... on hand' |
+| M3 x 8 SHCS | 4 | on hand | the FC kit's |
+| SG90 ear self-tapper (bag) | 2 | on hand | the DORHEA SG90's bag (Spark bought it) |
+| SG90 horn screw (bag) | 1 | on hand | the SG90's bag |
+| M1.6 x 6 self-tapping | 2 | on hand | the SG90's bag (the horn screws) |
+| M3 x 6 SHCS | 1 | on hand | nox/parts-list.md 'M3 screws ... on hand' (length CHECK) |
+| M2 x 4 camera side screw | 2 | CHECK | the Arducam case's own screws (not published) |
+| M3 heat-set insert | 8 | on hand | nox/parts-list.md (Ruthex M3, on hand) |
+| 2.5 mm zip tie | 14 | CHECK on hand | nox/parts-list.md '2.5 mm cable ties ... to buy (CHECK on hand)' |
+| M2 x 4 button (ISO 7380) | 12 | to buy | duet/bumpers/STUDY.md: 12 on the Scout |
+| M2 washer 8 x 0.6 | 12 | to buy | duet/bumpers/STUDY.md |
+| M2 brass insert 3.0 | 12 | to buy | duet/bumpers/STUDY.md (only M3 / M5 inserts on hand) |
+| J-B Weld Original (rods in sockets, the XT60W in its pocket) | 1 | CHECK | not in the parts list |
+| 20 mm hook-and-loop strap, 450 (E) | 2 | to buy | nox/parts-list.md |
+| 1 mm anti-slip strip | 1 | to buy | E |
+| double-sided foam tape, a 40 x 20 strip | 1 | CHECK | the UBEC in its tray (E); not in the parts list |
+| DORHEA SG90 (Amazon B0DFKPVRC2, 2 pack) | 1 | on hand | Spark 3 Dec: the one he bought (his v5 note and the parts list name a Miuzei B0FGQ432JP: CHECK) |
+| Arducam 12MP USB B030401, metal case | 1 | on hand | Spark 3 Dec |
+| usmile 12 V 1.5 W LED O11 x 26 | 4 | CHECK | the lights Spark named; not in the parts list |
+| 12 V step-down, Mini-360 class | 1 | to buy | only if the FC has no 12 V pad |
+| light switch (not named) | 1 | to buy | 4 x 8 x 4.5 body (E) |
+| Heatsink 5519A | 1 | CHECK | retailer listing |
+| XT60W-M (drone side) | 1 | CHECK | not in the parts list |
+| carbon tube 3.0 x 1.5 x 300 pultruded | the cut list (duet/results/scout_cutlist.md) | CHECK | Spark 3 Dec: resized to 3 mm |
+| carbon tube 6 x 4 | the cut list | to buy | nox/parts-list.md |
+
+## Final checks (`duet/results/scout_duet.mesh.json`, `scout_duet.json`; step 20)
+
+**Solid gate:** 0 fails on 39 printed parts (28 files), all on the 180 bed. The coupons: 13 files, every one PASS (`duet/scout/coupons/`).
 
 **Gates (`system_check` t6) pass:**
 - Shell closed: 51 cage rods, mirror symmetric.
-- Cage first: 17.1 mm (the pack, straight down).
+- Cage first: 15.9 mm (the pack, straight down).
 - Probes: 4.24 mm, 0 failures.
-- CG: 0.16 mm off the thrust axis, pack in.
-- Camera field cone open; camera 20.8 mm and optical flow 47.1 mm inside the hull (`duet/results/sensors/inside_scout.json`).
-- Prop keep-out: body 12.05, cage 12.45 (rule 12).
+- CG: 0.13 mm off the thrust axis, pack in.
+- Camera field cone open; camera 19.3 mm and optical flow 45.9 mm inside the hull (`duet/results/sensors/inside_scout.json`); the flow sensor's cone clears everything by 29.5 deg (its half-angle 21; the nearest part, the XT60 plug, 50.5 off its axis).
+- Prop keep-out: body 12.05 (FC MicoAir743 AIO), cage 12.54 (rule 12).
 
-**Fits:** 0.1 mm³, under tolerance. **Swap path:** clear, 16.4 mm (`swapcheck.json`, the pack's plan outline down through the bottom ring, its plug pulled first). **Landing:** on the bottom domes, 9.8 mm ahead of the next part (node B5) on the worst tilt checked. **Stance:** 8 feet touch a flat floor within 0.5 mm, footprint 296 x 274 mm, tip-over 67.2 deg (pack in), the floor taken 15 deg off the feet's crowns at most, 4.2 to 5.9 mm of crush before the contact leaves a cap.
+**Fits:** 0.1 mm³ (hook-and-loop strap (E)/battery 4S 1500), under tolerance. **Screws:** 48 of 48 pass (`duet/results/scout_screws.json`), the 16 motor holes among them. **Swap path:** clear, 8.1 mm (the rear foot B3; 16.4 at step 15, the printed rear bars stand nearer the pack's path than the tubes did), the pack's plan outline down through the bottom ring, its plug pulled first (56.6 clear) (`swapcheck.json`). **Landing:** on the bottom domes, 9.8 mm ahead of the next part (node B7) on the worst tilt checked, 10.3 straight down (node B0). **Stance:** 8 feet touch a flat floor within 0.5 mm, footprint 293 x 273 mm, tip-over 67.2 deg (pack in), the floor taken 15 deg off the feet's crowns at most, 3.2 to 5.3 mm of crush before the contact leaves a cap.
 
 **Frame model:**
-- T1 660.6 g, CG 0.16 mm; T2 T/W 5.76, hover 147.7 W, 7.21 min.
-- T3 worst 0.76: R0-T6, Euler, corner hit 35 g on UB7 alone.
-- T4 worst 2.41 m/s (P3-CS3, dir (+0.00 +0.00 -1.00)), mean 2.98, corners 2.86, top 3.02. Print-layer rule on (`duet/tests/layers.py`); without it 3.06 / 3.37 / 2.86 / 3.43. Every printed part under 1 between its layers: 0 fails on 22 checked, worst the core 0.36 (socket B3-CQr (j end) end moment).
-- T5 first mode 155 Hz; camera 162 Hz; FC 4008 Hz.
-- Downwash 2.51 % of hover thrust (below the discs 2.14, above 0.37).
+- T1 736.4 g, CG 0.13 mm; T2 T/W 5.18, hover 171.6 W, 6.21 min.
+- T3 worst 0.88: R0-T2, Euler, corner hit 35 g on UT2 alone.
+- T4 worst 2.04 m/s (P3-CS3, dir (+0.00 +0.00 -1.00)), mean 2.54, corners 2.26, top 2.44. Print-layer rule on (`duet/tests/layers.py`); without it 2.64 / 3.17 / 2.26 / 3.21. Every printed part under 1 between its layers: 0 fails on 22 checked, worst the rear foot B3 0.55 (printed bar B3-CQr stress).
+- T5 first mode 128 Hz; camera 156 Hz; FC 520 Hz (the core's own mode: the FC is rigid with it).
+- Downwash 2.26 % of hover thrust (below the discs 1.91, above 0.35).
 
-**Ball probe** (`duet/results/sensors/ball_scout.json`): the largest ball that reaches the camera is 103 mm (step 10: 68).
+**Ball probe** (`duet/results/sensors/ball_scout.json`): the largest ball that reaches the camera is 107 mm.
 
 **Thicker than 2.0, and why** (everything else is 2.0):
-- The pack's tray: ceiling bars 3.5 thick, corner guides 2.4, ribs 3 wide: set for the pack's 165 g, which bears on them in every hit but straight down, and not thinned this pass (E). The rear tie nodes' lugs 8 x 8: the CQ sockets.
+- The pack's tray: ceiling bars 3.5 thick, corner guides 2.4, ribs 3 wide: set for the pack's 165 g, which bears on them in every hit but straight down (E). The rear tie nodes' lugs 8 x 8 (the CQ lap tongues' roots).
+- The rear foot's struts 10 x 10, the lap tongues 6.0 and 7.0 (step 17): the 6 x 4 tube's job in PCTG.
 - The roof hub's printed ties 8 x 8 (step 15): the carbon tube's bending stiffness (6 x 6 buckles in the top hit).
-- PCTG-CF motor pad 2.5: the motor screws (M2 x 5).
+- The FC's posts O10 (an M3 insert, 3 round it), the Radxa's 6 x 6 (the attachment rule's post), the head's ear bosses and the cradle's 4.0 bands (the solid gate's neck rule: a 3.9 part on a 2.0 neck reads as a sliver).
+- PCTG-CF motor pad 2.5: the motor screws (M2 x 6 and a washer).
 - Pod hub +1.0 over the collars: the solid check (sliver void between bores).
-- Domes stay on (Spark).
+- Domes stay on (Spark), but not on the roof hub (step 18).
 
 **Still open:**
-- Cage share 22.2 % against the research's 20 %: the next gram is the core and the nodes (72 g), not the rods.
-- The straight-down hit with the layer rule: 2.41 m/s at the rear arm socket on the core (P3-CS3), 0.10 under the carbon ties (Merged rods).
+- The straight-down hit with the layer rule: 2.04 m/s at the rear arm socket on the core (P3-CS3), 0.37 under step 15's 2.41. Most of it is the electronics now counted at their own masses (Crash cost, step 16), not a weaker joint.
+- The carbon's modulus: T3 goes over 1 below about 105 GPa (the roof spokes R0-T2 / R0-T4 first; at 60 GPa 1.82 and 22 members over). Bend one tube before the cage is glued (3 mm tubes, 60 GPa margin).
+- A hit on one floor dome alone: 2.26 m/s, the floor ring rod B5-B6 buckles once the S2 dome bottoms (step 20; 2.65 before).
+- The rear face hit on the printed rear bars: 2.64 m/s (2.41 with the layer rule) against 2.92 / 2.75 with the carbon ties; the 12 x 12 bars read 3.25 / 2.93 for 2.6 g (Rear short rods printed).
 
-**Unverified (E):** the XT60 envelopes and engagement; the strap's hold and stretch and the pack's real size (coupon 06); the tube's properties and its bond; the dome crush law printed unfoamed.
+**Unverified (E):** every bought-part size the coupons README lists under Measure these (the SG90 and Arducam case, the heatsink's pad, the UBEC, the XT60W-M, the strap, the step-down, the LEDs, the motor's thread depth); the 3.0 x 1.5 tube's modulus and its bond (J-B Weld Original); the bores and the teardrop's +0.1 until coupon 00 is printed; the dome crush law printed unfoamed; the lap joint's screws in PCTG inserts under a crash.
