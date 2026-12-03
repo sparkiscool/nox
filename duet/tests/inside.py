@@ -22,8 +22,16 @@ out = sys.argv[3] if len(sys.argv) > 3 else None
 
 def mesh(p):
     f = p.get("mesh")
-    if not f:
-        return None
+    if not f or isinstance(p.get("pose"), dict):                    # a primitive part or a named pose: the shared loader
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import mesh_common as mc
+        cwd = os.getcwd(); os.chdir(ROOT)
+        try:
+            return mc.load_mesh(p)
+        except Exception:
+            return None
+        finally:
+            os.chdir(cwd)
     if not os.path.exists(f) and "/duet/" in f:                     # meshes recorded with another worktree's path
         f = ROOT + f[f.rindex("/duet/"):]
     m = trimesh.load(f, force="mesh")

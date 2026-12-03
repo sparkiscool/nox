@@ -106,6 +106,23 @@ def load_mesh(r):
     return None
 
 
+# Spark 3 Dec, sensors inside the cage: the Duet's sensors are checked by the protection probes everywhere but their own field cone
+# (opening "min_mm"), while a current design's sensors are exempt ("field": true, they sit outside its cage). Rows that count the
+# sensors are then not like for like: they stay open, and the page's "Inside the cage" view compares the sensors on one rule.
+SENSOR_ROWS = ("M cage_first_margin_mm", "M probe_margin_mm", "M probe_failures", "M t6_gates_pass")
+ASSY = dict(scout=("duet/baseline/scout_v5.assembly.json", "duet/scout/scout_duet.assembly.json"),
+            overseer=("duet/baseline/overseer.assembly.json", "duet/overseer/overseer_duet.assembly.json"))
+
+
+def rules_differ(drone):
+    def gated(f, key):
+        f = os.path.join(REPO, f)
+        A = json.load(open(f)) if os.path.exists(f) else {}
+        return [o for o in A.get("openings", []) if o.get(key)]
+    a, d = ASSY.get(drone, ("", ""))
+    return bool(gated(d, "min_mm")) and bool(gated(a, "field"))
+
+
 def main():
     comp, page = {}, {}
     for drone, (cn, dn) in PAIRS.items():
@@ -119,6 +136,12 @@ def main():
             if m:
                 h.update({("M " + k): v for k, v in (m.get("headline") or m.get("metrics") or {}).items()})
         rows = rows_for(dict(headline=hc) if hc else None, dict(headline=hd) if hd else None)
+        if rules_differ(drone):
+            for r in rows:
+                if r["key"] in SENSOR_ROWS:
+                    r["duet_wins"] = None
+                    r["note"] = ("not like for like: the Duet's sensors sit inside its cage and are checked, yours are exempt "
+                                 "(outside the cage); see Inside the cage")
         comp[drone] = dict(current=cn, duet=dn, rows=rows,
                            wins=sum(1 for r in rows if r["duet_wins"] is True), losses=sum(1 for r in rows if r["duet_wins"] is False),
                            ties_or_open=sum(1 for r in rows if r["duet_wins"] is None))

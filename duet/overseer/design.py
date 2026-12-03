@@ -196,6 +196,13 @@ STEPS = [
          kept="yes", set=dict(POD_MAT="pctg_cf", CORE_MAT="pctg_cf", DOME_MAT="tpu_foam", XP=None)),
     dict(step="PCTG-CF thinning: motor pads 5.0 to 3.0, pad R 16 to 14 (the M3 holes keep 2.0 round them), pod webs 8 to 6",
          kept="yes", set=dict(PAD_T=3.0, PAD_R=14.0, POD_WEB=6.0, XP=None)),
+    dict(step="sensors inside the cage (Spark 3 Dec): front flat 278 to 350 so the L2 sits 9.5 inside the hull with no prop in "
+              "its 75 deg field (cage may cross it: 6.8 %), nose domes kept whole; cameras sunk 15 (rear 8) behind their wall "
+              "nodes, 32 lower, their rods re-anchored off the bands; HL-B7, HL-T0 / T7 (closes the cell beside the L2) and HL-B0 / B6 booms "
+              "(the head's sideways mode 79 to 93 Hz); rear flat 6 back (the carrier's KR-B3 ties cleared the cartridge)",
+         kept="yes", set=dict(SENSORS_IN=True, DOMES_IN_L2=True, FLAT=350.0, FLAT_R=285.5, HEAD_B7="L", HEAD_RIM=True, HEAD_LO_NOSE=True,
+                              CAM_IN=15.0, CAM_IN_R=8.0, CAM_Z=-50.0, CAM_RODS_L=("T0", "B0", "B1"), CAM_RODS_R=("T7", "B6", "B5"),
+                              KR_DX=-14.0, XP=None)),
 ]
 
 
@@ -281,7 +288,8 @@ def cams_v5(p):
     out = []
     for nm, node, yaw, xy, z in (("camera left", "CML", 60.0, mids[0], p["CAM_Z"]), ("camera right", "CMR", -60.0, mids[6], p["CAM_Z"]),
                                  ("camera rear", "CMB", 180.0, (-p["FLAT_R"], 0.0), p["CAM_RZ"])):
-        pos = np.array([xy[0], xy[1], z]); a = cam_axis_yp(yaw)
+        a = cam_axis_yp(yaw); pos = np.array([xy[0], xy[1], z]) - a * p.get("CAM_IN_R" if node == "CMB" else "CAM_IN", p.get("CAM_IN", 0.0))   # CAM_IN (Spark 3 Dec): the node and its
+        # camera sunk along the optical axis, so the camera sits inside the cage hull and looks out through its wall cell
         out.append(dict(name=nm, node=node, p=pos, a=a, c=pos + a * p["CAM_OUT"], yaw=yaw))
     return out
 
@@ -294,10 +302,10 @@ def in_cam_field(q, cam, margin_deg=2.0):
             and abs(float(d @ F[2])) / z <= np.tan((CAM_VF / 2 + margin_deg) * DEG))
 
 
-def in_fields(q, p):
+def in_fields(q, p, l2=False):
     """inside the L2's cone, or (v5) inside any camera's frame"""
-    if in_l2_field(q, p):
-        return True
+    if (l2 or not p.get("DOMES_IN_L2")) and in_l2_field(q, p):   # DOMES_IN_L2 (Spark 3 Dec: cage may cross the L2's field, props may not):
+        return True                                       # the front domes keep their full size and direction
     return p.get("TOPO") == "v5" and any(in_cam_field(q, c) for c in cams_v5(p))
 
 
@@ -373,11 +381,14 @@ def _topo_v5(D, p):
     for k in range(8):
         D.member("RC", T(k), cs, "cage")
     D.member("RC", "RB", cs, "cage")
+    if p.get("FRONT_EDGE"):                   # the front flat's own roof edge (the nose run forward, Spark 3 Dec)
+        D.member("T7", "T0", p.get("FRONT_EDGE_SEC", cs), "cage")
     # walls (vertical antiprism faces) and the rim
     for k in range(8):
         D.member(T(k), B(k), cs, "cage"); D.member(B(k), T(k + 1), cs, "cage"); D.member(B(k), B(k + 1), cs, "cage")
     # camera mount nodes: three rods each to their face's corners
-    for nd, face in (("CML", ("T0", "T1", "B0")), ("CMR", ("T7", "T6", "B6")), ("CMB", ("T3", "T4", "B3"))):
+    for nd, face in (("CML", p.get("CAM_RODS_L", ("T0", "T1", "B0"))), ("CMR", p.get("CAM_RODS_R", ("T7", "T6", "B6"))),
+                     ("CMB", ("T3", "T4", "B3"))):     # CAM_RODS (Spark 3 Dec): a sunk side camera's node, held clear of the bands
         for q in face:
             D.member(nd, q, cs, "cage")
     if "RB" in D.nodes:                       # the rear face's roof edge runs T3-RB-T4: CMB-RB closes the shell there (T6: 1 % gap)
@@ -404,6 +415,8 @@ def _topo_v5(D, p):
     else:
         D.member("RC", "CTF", ts, "tie"); D.member("RC", "CTR", ts, "tie")
     D.member("B1", "CS+", ts, "tie"); D.member("B5", "CS-", ts, "tie"); D.member("B7", "CF", ts, "tie")
+    for a_, b_, sec_ in p.get("EXTRA_TIES", ()):  # Spark 3 Dec: the nose run forward round the L2 and the pack 20 mm back softened
+        D.member(a_, b_, sec_, "tie")               # the core's pitch on the carrier (L2 mode 70 Hz); a tie up to the roof node holds it
     ks = p.get("CARRIER_SEC", "tube64t")
     kc = p.get("KC_TO", "CKB")                 # a V in plan: the carrier cannot yaw on the core (to CKT: its sockets rise, clear of the pack)
     if kc == "none":                           # no KC (its sockets reached down into the pack's top)
@@ -423,14 +436,18 @@ def _topo_v5(D, p):
     hb = p.get("HEAD_SEC", "tube64t")         # the head's three ties to the core (its stiffness: the L2 mode)
     for s, sy in (("+", 1), ("-", -1)):
         D.member(f"HU{s}", "RC", hb, "boom")
-        D.member(f"HU{s}", T(0) if sy > 0 else T(7), bs, "boom")
-        D.member(f"HU{s}", B(7), bs, "boom")
+        if p.get("HEAD_NOSE", True):          # the head's booms to the cage's nose (T0 / T7, B7)
+            D.member(f"HU{s}", T(0) if sy > 0 else T(7), bs, "boom")
+            D.member(f"H{p.get('HEAD_B7', 'U')}{s}", B(7), bs, "boom")   # HEAD_B7 "L" (Spark 3 Dec): with the nose rim node ahead of the
+        # L2's lower edge the HU-B7 booms ran through the L2; from the head's lower nodes they pass under it
         D.member(f"HU{s}", "CF", hb, "boom")    # the X in the head's vertical plane (HU to the core's floor, HL to its floor front):
         # with the HU-RC and HL-CH pairs alone the head slid up and down (13 Hz); HL to the core's top front corner, HU to its floor:
         # a true X in each side's vertical plane (HL to CH, both ends low, gave 79 Hz)
         D.member(f"HL{s}", (f"CA{0 if sy > 0 else 3}" if p.get("HEAD_LOW", "CH") == "CA" else f"CH{s}"), hb, "boom")
         if p.get("HEAD_RIM", False):
             D.member(f"HL{s}", B(0) if sy > 0 else B(6), bs, "boom")
+        if p.get("HEAD_LO_NOSE", False):      # Spark 3 Dec: with the B7 booms off the head's lower nodes, HL-T0 / T7 closes the
+            D.member(f"HL{s}", T(0) if sy > 0 else T(7), bs, "boom")   # quad T0, HU, HL, B7 beside the L2 (shell closed)
     return props
 
 
@@ -745,7 +762,7 @@ def build(p=P, outdir=HERE):
         for th in np.arange(q["theta"], 19.0, -5.0):         # a dome in the L2's field turns down and narrows until clear (B7)
             for t in np.linspace(0.0, 1.0, 21):              # (its seat's flange too: 6 deg wider than the cap at R + 1)
                 w = (1 - t) * v + t * np.array([0.0, 0.0, -1.0]); w = w / np.linalg.norm(w)
-                if not any(in_fields(x, p) for x in cap_points(c, w, q["R"] + 1.0, th + 6.0)):
+                if not any(in_fields(x, p, n in p.get("L2_SHELL", ())) for x in cap_points(c, w, q["R"] + 1.0, th + 6.0)):
                     ok = True; break
             if ok:
                 break
@@ -1002,14 +1019,16 @@ def make_parts(D, props, p):
                 pa, pb = D.nodes[n]["p"], D.nodes[m["b" if end == "a" else "a"]]["p"]
                 uu = (pb - pa) / np.linalg.norm(pb - pa); st = D.stops[(k, n)]; Sx = SECTIONS[m["section"]]
                 cuts.append(G.cyl(pa + uu * st, pa + uu * (st + Sx["depth"] + 8.0), Sx["bore"] / 2))
-    cuts.append(G.box([280.0, -20.0, -70.0], [296.0, 20.0, -44.0]))                     # notch in the plate's lower middle: the two
+    if p.get("HEAD_B7", "U") == "U":
+        cuts.append(G.box([280.0, -20.0, -70.0], [296.0, 20.0, -44.0]))                 # notch in the plate's lower middle: the two
     # HU to B7 booms pass there (through-bores left a necked blob between them)
     D.part("head mount", G.diff(head, cuts), role="structure", material="pctg", printed=True, group="head", color="#e8e4da",
            note="the L2's plate (behind its base plane), four tube sockets, the two front cameras' plates")
     # ---- bought: L2 and the cameras (head), motors and props
     c_, R_, h_ = l2_box(p)
     D.part("Unitree L2", obox(c_, R_, h_), role="bought", material="bought", mass_g=MASS["L2"], protect=True, group="head",
-           color="#111111", tag="M", note="75 x 75 x 65, 230 g; axis 15 deg down; nothing of the drone in its 75 deg field")
+           color="#111111", tag="M", note="75 x 75 x 65, 230 g; axis 15 deg down; " + ("inside the cage hull at the nose, no prop in its 75 deg field (cage "
+                     "members may cross it, Spark 3 Dec)" if p.get("SENSORS_IN") else "nothing of the drone in its 75 deg field"))
     for sy, nm in (((1, "camera left"), (-1, "camera right")) if not V5 else ()):
         D.part(nm, obox(cam_centre(p, sy), cam_frame(sy), (10.0, 12.0, 12.0)), role="bought", material="bought", mass_g=MASS["cam"],
                protect=True, group="head", color="#111111", tag="E", note="front camera, 30 deg out, 10 deg down")
@@ -1167,7 +1186,8 @@ def _elec_pack_v5(D, p):
     for cm in cams_v5(p):
         r = D.part(cm["name"], obox(cm["c"], frame_of(cm["a"]), (10.0, 12.0, 12.0)), role="bought", material="bought", mass_g=MASS["cam"],
                    protect=True, group="camera", color="#111111", tag="E",
-                   note=f"camera at {cm['yaw']:.0f} deg yaw, 10 deg down, on mount node {cm['node']} outside its wall face, guarded from behind")
+                   note=f"camera at {cm['yaw']:.0f} deg yaw, 10 deg down, on mount node {cm['node']} " + ("sunk inside the cage hull, looking out through its wall cell"
+                        if p.get("SENSORS_IN") else "outside its wall face, guarded from behind"))
         r["at_node"] = cm["node"]
     # ---- the pack's carrier (behind the core, in the wash-free strip along x) and the floating pack under it: the cartridge's cone
     # boss sits in the carrier's cone seat, two closed TPU 95A bands over the carrier's hooks pull it up; swap: bands off, pack drops
@@ -1473,7 +1493,7 @@ def self_checks(D, p, props):
     hull = ConvexHull(pts)
     worst = (1e9, None)
     for r in D.parts:
-        if not r.get("protect") or r["name"] in ("Unitree L2", "camera left", "camera right", "camera rear"):
+        if not r.get("protect") or (r["name"] in ("Unitree L2", "camera left", "camera right", "camera rear") and not p.get("SENSORS_IN")):
             continue
         t = D.solids.get(r["name"])
         if t is None:
@@ -1583,6 +1603,11 @@ def main(p=P, outdir=HERE, quiet=False):
                      if V5 else
                      [dict(part="camera left", axis=cam_axis(1).round(4).tolist(), half_angle_deg=55.0, field=True),
                       dict(part="camera right", axis=cam_axis(-1).round(4).tolist(), half_angle_deg=55.0, field=True)])
+    if p.get("SENSORS_IN"):                   # Spark 3 Dec: the L2 and the cameras sit inside the cage, so no field exemption: cage
+        openings = [dict(part=o["part"], axis=o["axis"], half_angle_deg=o["half_angle_deg"], min_mm=3.0, skip_probes=True,
+                         note="inside the cage hull (cage first gated everywhere, its field cone too); a sensor's view is a clear "
+                              "line out through a cell, so the line probes skip its field cone only")
+                    if o.get("field") else o for o in openings]
     prop_blk = dict(motor="SunnySky X2216 II 880KV", kv=880, prop="1045", cells=4, pack_mAh=5200, pack_Wh=76.96, chemistry="lipo")
     sensors = [dict(name="FC", part="core", min_hz=100), dict(name="L2", part="head mount", min_hz=100)]
     if V5:                                    # the one bottom opening: the whole rim octagon (flat, z ZB)
@@ -1596,14 +1621,20 @@ def main(p=P, outdir=HERE, quiet=False):
     # the head closes the cage's front cell (R0, T0, B7, T7): its plate's top edge (HU+ to HU-, printed, rigid) and the head's
     # booms to R0, T0 / T7 and B7 are that cell's edges, so the shell lists the two upper head nodes and those rods
     mp = os.path.join(outdir, f"{D.name}.assembly.json"); man = json.load(open(mp)); cs = man["cage_shell"]
-    for h in ("HU+", "HU-"):
-        cs["node_names"].append(h); cs["nodes"].append(D.nodes[h]["p"].round(3).tolist())
-    ix = {n: i for i, n in enumerate(cs["node_names"])}
-    cs["rods"].append([ix["HU+"], ix["HU-"]])
-    for mb in D.members:
-        if mb["role"] == "boom" and mb["a"] in ("HU+", "HU-") and mb["b"] in ix:
-            cs["rods"].append([ix[mb["a"]], ix[mb["b"]]])
-    cs["note"] = "cage nodes and rods, plus the head's two upper nodes: the L2 plate's top edge and its booms close the front cell"
+    if not p.get("FRONT_EDGE"):               # (with FRONT_EDGE the rod T0-T7 closes that cell itself: the head stays out of the shell)
+        hn = ("HU+", "HU-") + (("HL+", "HL-") if p.get("HEAD_B7", "U") == "L" else ())   # HEAD_B7 "L": the B7 booms leave the
+        for h in hn:                                                                    # plate's lower nodes, so its sides close it
+            cs["node_names"].append(h); cs["nodes"].append(D.nodes[h]["p"].round(3).tolist())
+        ix = {n: i for i, n in enumerate(cs["node_names"])}
+        cs["rods"].append([ix["HU+"], ix["HU-"]])
+        if len(hn) == 4:
+            cs["rods"] += [[ix["HL+"], ix["HL-"]], [ix["HU+"], ix["HL+"]], [ix["HU-"], ix["HL-"]],
+                           [ix["HU+"], ix["HL-"]], [ix["HU-"], ix["HL+"]]]     # the plate itself spans its four nodes
+        for mb in D.members:
+            if mb["role"] == "boom" and mb["a"] in hn and mb["b"] in ix:
+                cs["rods"].append([ix[mb["a"]], ix[mb["b"]]])
+        cs["note"] = ("cage nodes and rods, plus the head's plate nodes: the L2 plate's edges (printed, rigid) and its booms close the "
+                      "front cell")
     json.dump(man, open(mp, "w"), indent=1)
     printed = sum(r["mass_g"] for r in D.parts if r.get("printed"))
     carbon = sum(r["mass_g"] for r in D.parts if r["material"] == "carbon")

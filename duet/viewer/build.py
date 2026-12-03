@@ -941,6 +941,98 @@ def sensors_block(sn):
             f'<p class="lede" style="margin-top:18px"><b>Recommendation</b> {T(sn.get("recommendation"))}</p>')
 
 
+def coupon_svg(rings, label):
+    if not rings:
+        return ""
+    xs = [x for r in rings for x, _ in r["ext"]]; ys = [-y for r in rings for _, y in r["ext"]]
+    x0, x1, y0, y1 = min(xs), max(xs), min(ys), max(ys); pad = 2.0
+    path = "".join("M" + " L".join(f"{x:.1f} {-y:.1f}" for x, y in ring) + "Z"
+                   for r in rings for ring in [r["ext"]] + r["holes"])
+    return (f'<svg viewBox="{x0 - pad:.1f} {y0 - pad:.1f} {x1 - x0 + 2 * pad:.1f} {y1 - y0 + 2 * pad:.1f}" role="img" aria-label="{E(label)}" '
+            f'style="width:100%;height:auto;max-height:120px;display:block"><path d="{path}" fill="var(--sky)" fill-opacity=".22" '
+            f'fill-rule="evenodd" stroke="var(--ink)" stroke-width="{max(x1 - x0, y1 - y0) / 220:.2f}"/></svg>')
+
+
+def coupons_block(cp):
+    if not cp or not cp.get("items"):
+        return '<p class="muted">The coupons are still being made.</p>'
+    miss = cp.get("missing") or []
+    mt = ""
+    if miss:
+        rows = "".join(f'<tr><td data-l="Part"><b>{T(m["part"])}</b></td><td data-l="Size">{T(m["dimension"])}</td>'
+                       f'<td data-l="Used">{T("n/a" if m["value"] is None else str(m["value"]) + " mm")}</td>'
+                       f'<td data-l="Why not confirmed">{T(m["why"])}</td><td data-l="Coupon">{T(m["coupon"])}</td></tr>' for m in miss)
+        mt = (f'<h3>Not confirmed: measure these first</h3><div class="scroll"><table class="up stack"><thead><tr><th scope="col">Part</th>'
+              f'<th scope="col">Size</th><th scope="col">Used</th><th scope="col">Why not confirmed</th><th scope="col">Coupon</th></tr>'
+              f'</thead><tbody>{rows}</tbody></table></div>')
+    f1 = lambda v: "n/a" if v is None else (f"{v:.1f}" if isinstance(v, (int, float)) else str(v))
+    sz = lambda v: " x ".join(f"{x:.0f}" for x in v) + " mm" if isinstance(v, (list, tuple)) else f1(v)
+    cards = "".join(
+        f'<div style="border:1px solid var(--line, rgba(127,127,127,.3));border-radius:8px;padding:8px">'
+        f'<p style="font-size:13px;margin:0 0 4px"><b>{T(c["name"])}</b></p>'
+        f'<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;align-items:end">{coupon_svg(c["top"], c["name"] + " from above")}'
+        f'{coupon_svg(c["side"], c["name"] + " from the side")}</div>'
+        f'<p style="font-size:13px;margin:6px 0 2px">{T(c["checks"])}</p>'
+        f'<p class="muted" style="font-size:12px;margin:0">{T(c["material"])}, {sz(c["size"])}, {f1(c["grams"])} g, solid check '
+        f'{T(str(c["solid"]))}{"" if c.get("confirmed") else ", <b>sizes not all confirmed</b>"}. File {T(c["file"])}</p></div>'
+        for c in cp["items"])
+    return (f'<p class="lede">{T(cp.get("lede"))}</p>{mt}'
+            f'<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin-top:12px">{cards}</div>'
+            f'<p class="muted" style="font-size:13px">Each coupon from above (left) and the side (right), as it sits on the bed. '
+            f'The STLs are in the project folder, noxen/duet/scout_coupons.</p>')
+
+
+def shape_svg(it, view, box):
+    """one Scout shape's cage hull from the front (y across, z up) or the side (x across, nose right), all at one scale"""
+    Q = it.get(view) or []
+    if not Q:
+        return '<p class="muted">No outline.</p>'
+    x0, x1, y0, y1 = box
+    pad = 8.0; sw = 2.2
+    pt = (lambda a, b: (-a, -b)) if view == "front" else (lambda a, b: (a, -b))
+    poly = " ".join("%.1f,%.1f" % pt(a, b) for a, b in Q)
+    col = "var(--sky)" if it.get("picked") else "var(--mut)"
+    return (f'<svg viewBox="{x0 - pad:.0f} {y0 - pad:.0f} {x1 - x0 + 2 * pad:.0f} {y1 - y0 + 2 * pad:.0f}" role="img" '
+            f'aria-label="{E(it["name"])}, {"from the front" if view == "front" else "from the side"}" '
+            f'style="width:100%;height:auto;display:block">'
+            f'<line x1="{x0:.0f}" y1="0" x2="{x1:.0f}" y2="0" stroke="var(--pink)" stroke-opacity=".5" stroke-width="{sw:.1f}" stroke-dasharray="6 4"/>'
+            f'<polygon points="{poly}" fill="{col}" fill-opacity=".10" stroke="{col}" stroke-width="{sw:.1f}"/></svg>')
+
+
+def shape_block(sh):
+    if not sh or not sh.get("items"):
+        return '<p class="muted">The shape comparison is still being built.</p>'
+    its = sh["items"]
+    xs, ys = [], []
+    for it in its:
+        for v, f in (("front", lambda a, b: (-a, -b)), ("side", lambda a, b: (a, -b))):
+            for a, b in it.get(v) or []:
+                q = f(a, b); xs.append(q[0]); ys.append(q[1])
+    box = (min(xs), max(xs), min(ys), max(ys)) if xs else (0, 1, 0, 1)
+    f1 = lambda v, d=1: "n/a" if v is None else f"{v:.{d}f}"
+    cards = "".join(
+        f'<div class="{"pick" if it["picked"] else ""}" style="border:1px solid var(--line, rgba(127,127,127,.3));border-radius:8px;padding:8px">'
+        f'<p style="font-size:13px;margin:0 0 4px"><b>{T(it["name"])}</b>{" (picked)" if it["picked"] else ""}</p>'
+        f'<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">{shape_svg(it, "front", box)}{shape_svg(it, "side", box)}</div>'
+        f'<p class="muted" style="font-size:12px;margin:4px 0 0">{f1(it["mass"])} g, {f1(it["hover"], 2)} min</p></div>'
+        for it in its)
+    rows = "".join(
+        f'<tr><td data-l="Shape"><b>{T(it["name"])}</b></td><td data-l="Mass g">{f1(it["mass"])}</td>'
+        f'<td data-l="Hover min">{f1(it["hover"], 2)}</td>'
+        f'<td data-l="Thrust blocked % (below / above)">{f1(it["wash_below"], 2)} / {f1(it["wash_above"], 2)}</td>'
+        f'<td data-l="Crash m/s (worst / mean / corner / top)">{" / ".join(f1(c, 2) for c in it["crash"])}</td>'
+        f'<td data-l="Camera inside the cage">{"n/a" if it["cam"] is None else f1(it["cam"], 0) + " mm"}</td>'
+        f'<td data-l="Kept">{T(it["kept"])}</td></tr>' for it in its)
+    return (f'<p class="lede">{T(sh.get("lede"))}</p>'
+            f'<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:12px 0">{cards}</div>'
+            f'<p class="muted" style="font-size:13px">Each cage\'s outer skin, domes included, from the front (left) and the side '
+            f'(right, nose right), all at one scale. Dashed pink: the prop plane. Blue: the shape picked.</p>'
+            f'<div class="scroll"><table class="up stack"><thead><tr><th scope="col">Shape</th><th scope="col">Mass g</th>'
+            f'<th scope="col">Hover min</th><th scope="col">Thrust blocked % (below / above)</th>'
+            f'<th scope="col">Crash m/s (worst / mean / corner / top)</th><th scope="col">Camera inside the cage</th>'
+            f'<th scope="col">Kept</th></tr></thead><tbody>{rows}</tbody></table></div>')
+
+
 def inside_svg(it, view):
     """one drone from above (nose up) or the side (nose right): the cage's outer skin (hull, domes included) shaded, cage members
     faint, each sensor as a dot (green: 3 mm or more inside the skin, pink: can be hit first) with its axis; where it moved, its
@@ -992,7 +1084,8 @@ def inside_block(ins):
         return ""
     cols = []
     for it in ins.get("items") or []:
-        rows = "".join(f'<tr><td data-l="Sensor"><b>{T(r["sensor"])}</b></td><td data-l="Before">{T(r["before"])}</td>'
+        rows = "".join(f'<tr><td data-l="Sensor"><b>{T(r["sensor"])}</b></td><td data-l="Yours">{T(r.get("yours") or "not measured")}</td>'
+                       f'<td data-l="Duet before">{T(r["before"])}</td>'
                        f'<td data-l="Now">{T(r["now"])}, {T(r["first"])}</td>'
                        f'<td data-l="Largest ball that reaches it">{T(r.get("ball_now") or "not measured")}</td></tr>'
                        for r in it["rows"])
@@ -1000,13 +1093,175 @@ def inside_block(ins):
             '<p style="font-size:14px"><b>Cost</b> none: nothing moved.</p>' if not it.get("changed") else "")
         cols.append(f'<div><h3>{T(it["name"])}</h3>{inside_svg(it, "top")}<div style="margin-top:6px">{inside_svg(it, "side")}</div>'
                     f'<div class="scroll"><table class="up stack" style="margin-top:10px"><thead><tr><th scope="col">Sensor</th>'
-                    f'<th scope="col">Before</th><th scope="col">Now</th><th scope="col">Largest ball that reaches it</th></tr></thead>'
+                    f'<th scope="col">Yours</th><th scope="col">Duet before</th><th scope="col">Duet now</th><th scope="col">Largest ball that reaches it</th></tr></thead>'
                     f'<tbody>{rows}</tbody></table></div>{cost}</div>')
     return (f'<h3 style="margin-top:26px">Inside the cage</h3><p class="lede">{T(ins.get("lede"))}</p>'
             f'<div class="cols">{"".join(cols)}</div>'
             f'<p class="muted" style="font-size:13px">Nose up from above, nose right from the side. Blue: the cage\'s outer skin, domes '
             f'included (dashed grey: before). Green dot: 3 mm or more inside it, so the cage takes any hit first. Pink: can be hit '
             f'first; hollow pink: where a sensor was before. The short line is where it looks.</p>')
+
+
+def merged_svg(it, view):
+    """one drone from above (nose up) or the side (nose right): every cage member faint, each merged rod thick pink"""
+    pt = (lambda x, y, z: (-y, -x)) if view == "top" else (lambda x, y, z: (x, -z))
+    segs = [(pt(*l[0:3]), pt(*l[3:6])) for l in it["lines"]]
+    hot = [(pt(*r["ends"][0]), pt(*r["ends"][1])) for r in it["rods"] if r.get("ends")]
+    xs = [p[0] for s in segs + hot for p in s]; ys = [p[1] for s in segs + hot for p in s]
+    if not xs:
+        return ""
+    x0, x1, y0, y1 = min(xs), max(xs), min(ys), max(ys)
+    span = max(x1 - x0, y1 - y0); pad = 0.06 * span; sw = 0.006 * span
+    o = [f'<svg viewBox="{x0 - pad:.0f} {y0 - pad:.0f} {x1 - x0 + 2 * pad:.0f} {y1 - y0 + 2 * pad:.0f}" role="img" '
+         f'aria-label="{E(it["name"])} merged rods, {"from above" if view == "top" else "from the side"}" '
+         f'style="width:100%;height:auto;display:block;max-height:{260 if view == "top" else 150}px">']
+    for a, b in segs:
+        o.append(f'<line x1="{a[0]:.1f}" y1="{a[1]:.1f}" x2="{b[0]:.1f}" y2="{b[1]:.1f}" stroke="var(--ink)" stroke-opacity=".3" stroke-width="{0.8 * sw:.2f}"/>')
+    for a, b in hot:
+        o.append(f'<line x1="{a[0]:.1f}" y1="{a[1]:.1f}" x2="{b[0]:.1f}" y2="{b[1]:.1f}" stroke="var(--pink)" stroke-width="{4 * sw:.2f}" stroke-linecap="round" stroke-opacity=".85"/>')
+    o.append("</svg>")
+    return "".join(o)
+
+
+def merged_block(mg):
+    if not mg or not mg.get("items"):
+        return '<p class="muted">The merge is still being built.</p>'
+    f1 = lambda v, d=1: "n/a" if v is None else (f"{v:.{d}f}" if isinstance(v, (int, float)) else str(v))
+    sz = lambda v: " x ".join(f"{x:.0f}" for x in v) + " mm" if isinstance(v, (list, tuple)) else f1(v)
+    cols = []
+    for it in mg["items"]:
+        rr = "".join(f'<tr><td data-l="Rod"><b>{T(r["rod"])}</b></td><td data-l="Exposed carbon">{f1(r["exposed"])} mm</td>'
+                     f'<td data-l="Node to node">{f1(r["centre"])} mm</td><td data-l="Now part of">{T(r["into"])}</td>'
+                     f'<td data-l="Carbon saved">{f1(r["grams"], 2)} g</td></tr>' for r in it["rods"])
+        br = "".join(f'<tr><td data-l="Body"><b>{T(b["name"])}</b></td><td data-l="Printed size">{sz(b["size"])}</td>'
+                     f'<td data-l="Mass">{f1(b["grams"])} g</td><td data-l="Solid check">{T(str(b["solid"]))}</td>'
+                     f'<td data-l="At an impact point">{"yes" if b["impact"] else "no"}</td></tr>' for b in it["bodies"])
+        tot = (f'<p style="font-size:14px"><b>Whole drone</b> {f1(it["before"])} g to {f1(it["after"])} g'
+               f'{"" if it["before"] is None or it["after"] is None else f" ({it["after"] - it["before"]:+.1f} g)"}.</p>')
+        cst = f'<p style="font-size:14px"><b>Cost</b> {T(it["cost"])}</p>' if it.get("cost") else ""
+        nt = f'<p style="font-size:14px">{T(it["note"])}</p>' if it.get("note") else ""
+        cols.append(f'<div><h3>{T(it["name"])}</h3>{merged_svg(it, "top")}<div style="margin-top:6px">{merged_svg(it, "side")}</div>'
+                    f'<div class="scroll"><table class="up stack" style="margin-top:10px"><thead><tr><th scope="col">Rod</th>'
+                    f'<th scope="col">Exposed carbon</th><th scope="col">Node to node</th><th scope="col">Now part of</th>'
+                    f'<th scope="col">Carbon saved</th></tr></thead><tbody>{rr or "<tr><td>None merged.</td></tr>"}</tbody></table></div>'
+                    f'<div class="scroll"><table class="up stack" style="margin-top:10px"><thead><tr><th scope="col">Body</th>'
+                    f'<th scope="col">Printed size</th><th scope="col">Mass</th><th scope="col">Solid check</th>'
+                    f'<th scope="col">At an impact point</th></tr></thead><tbody>{br}</tbody></table></div>{tot}{cst}{nt}</div>')
+    return (f'<p class="lede">{T(mg.get("lede"))}</p><div class="cols">{"".join(cols)}</div>'
+            f'<p class="muted" style="font-size:13px">Nose up from above, nose right from the side. Thick pink: each short rod now '
+            f'printed as part of one body. Faint lines: the rest of the frame.</p>')
+
+
+def domes_block(dm):
+    if not dm or not dm.get("items"):
+        return '<p class="muted">The bumper study is still running.</p>'
+    f1 = lambda v, d=1: "n/a" if v is None else (f"{v:.{d}f}" if isinstance(v, (int, float)) else str(v))
+    sz = lambda v: " x ".join(f"{x:.0f}" for x in v) if isinstance(v, (list, tuple)) else f1(v)
+    out = []
+    for it in dm["items"]:
+        rs = it["rows"]
+        xs, ys = [], []
+        for r in rs:
+            for v, f in (("front", lambda a, b: (-a, -b)), ("side", lambda a, b: (a, -b))):
+                for a, b in r.get(v) or []:
+                    q = f(a, b); xs.append(q[0]); ys.append(q[1])
+        box = (min(xs), max(xs), min(ys), max(ys)) if xs else (0, 1, 0, 1)
+        cards = "".join(
+            f'<div style="border:1px solid var(--line, rgba(127,127,127,.3));border-radius:8px;padding:8px">'
+            f'<p style="font-size:13px;margin:0 0 4px"><b>{T(r["name"])}</b>{" (picked)" if r["picked"] else ""}</p>'
+            f'<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">{shape_svg(r, "front", box)}{shape_svg(r, "side", box)}</div>'
+            f'<p class="muted" style="font-size:12px;margin:4px 0 0">{f1(r["mass"])} g, {sz(r["size"])} mm</p></div>'
+            for r in rs if r.get("front") or r.get("side"))
+        rows = "".join(
+            f'<tr><td data-l="Try"><b>{T(r["name"])}</b></td><td data-l="Mass g">{f1(r["mass"])}</td>'
+            f'<td data-l="Hover min">{f1(r["hover"], 2)}</td><td data-l="Size mm">{sz(r["size"])}</td>'
+            f'<td data-l="Dome proud mm">{f1(r["proud"])}</td><td data-l="Rods shorter mm">{f1(r["rods"])}</td>'
+            f'<td data-l="Crash m/s (worst / mean / corner / top)">{" / ".join(f1(c, 2) for c in r["crash"])}</td>'
+            f'<td data-l="Feet footprint mm, tip-over deg">{sz(r["footprint"])}, {f1(r["tip"], 0)}</td>'
+            f'<td data-l="Prop margin mm">{f1(r["prop"])}</td>'
+            f'<td data-l="Sensors clear">{"yes" if r["sensors"] else ("no" if r["sensors"] is not None else "n/a")}</td>'
+            f'<td data-l="Kept">{T(r["kept"])}</td></tr>' for r in rs)
+        why = f'<p style="font-size:14px"><b>Pick</b> {T(it["reason"])}</p>' if it.get("reason") else ""
+        out.append(f'<h3>{T(it["name"])}</h3>{why}'
+                   + (f'<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:12px 0">{cards}</div>' if cards else "")
+                   + f'<div class="scroll"><table class="up stack"><thead><tr><th scope="col">Try</th><th scope="col">Mass g</th>'
+                   f'<th scope="col">Hover min</th><th scope="col">Size mm</th><th scope="col">Dome proud mm</th>'
+                   f'<th scope="col">Rods shorter mm</th><th scope="col">Crash m/s (worst / mean / corner / top)</th>'
+                   f'<th scope="col">Feet footprint mm, tip-over deg</th><th scope="col">Prop margin mm</th>'
+                   f'<th scope="col">Sensors clear</th><th scope="col">Kept</th></tr></thead><tbody>{rows}</tbody></table></div>')
+    return (f'<p class="lede">{T(dm.get("lede"))}</p>{"".join(out)}'
+            f'<p class="muted" style="font-size:13px">Each try\'s cage outer skin, domes included, from the front (left) and the side '
+            f'(right, nose right), at one scale per drone. Dashed pink: the prop plane. Blue: the pick.</p>')
+
+
+def pack_svg(it, view):
+    """one drone from below (nose up) or the side (nose right): cage faint, pack box, tray or rails, strap, feet, the XT60"""
+    if view == "bottom":
+        pt = lambda x, y, z: (y, -x)                                   # seen from below: left and right swap
+    else:
+        pt = lambda x, y, z: (x, -z)
+    segs = [(pt(*l[0:3]), pt(*l[3:6])) for l in it["lines"]]
+    lo, hi = it.get("lo"), it.get("hi")
+    rect = None
+    if lo and hi:
+        c = [pt(x, y, z) for x in (lo[0], hi[0]) for y in (lo[1], hi[1]) for z in (lo[2], hi[2])]
+        rect = (min(p[0] for p in c), min(p[1] for p in c), max(p[0] for p in c), max(p[1] for p in c))
+    xs = [p[0] for s in segs for p in s]; ys = [p[1] for s in segs for p in s]
+    if not xs:
+        return ""
+    x0, x1, y0, y1 = min(xs), max(xs), min(ys), max(ys)
+    span = max(x1 - x0, y1 - y0); pad = 0.06 * span; sw = 0.006 * span
+    o = [f'<svg viewBox="{x0 - pad:.0f} {y0 - pad:.0f} {x1 - x0 + 2 * pad:.0f} {y1 - y0 + 2 * pad:.0f}" role="img" '
+         f'aria-label="{E(it["name"])} pack mount, {"from below" if view == "bottom" else "from the side"}" '
+         f'style="width:100%;height:auto;display:block;max-height:{260 if view == "bottom" else 150}px">']
+    for a, b in segs:
+        o.append(f'<line x1="{a[0]:.1f}" y1="{a[1]:.1f}" x2="{b[0]:.1f}" y2="{b[1]:.1f}" stroke="var(--ink)" stroke-opacity=".22" stroke-width="{0.8 * sw:.2f}"/>')
+    if view == "bottom":
+        for poly in it.get("trays") or []:
+            q = " ".join("%.1f,%.1f" % pt(a, b, 0) for a, b in poly)
+            o.append(f'<polygon points="{q}" fill="var(--mut)" fill-opacity=".25" stroke="var(--mut)" stroke-width="{0.8 * sw:.2f}"/>')
+    if rect:
+        o.append(f'<rect x="{rect[0]:.1f}" y="{rect[1]:.1f}" width="{rect[2] - rect[0]:.1f}" height="{rect[3] - rect[1]:.1f}" '
+                 f'fill="var(--sky)" fill-opacity=".25" stroke="var(--sky)" stroke-width="{1.2 * sw:.2f}"/>')
+        if view == "side":                                             # the slide-in direction
+            cx = (rect[0] + rect[2]) / 2
+            o.append(f'<line x1="{cx:.1f}" y1="{rect[3] + 0.16 * span:.1f}" x2="{cx:.1f}" y2="{rect[3] + 0.03 * span:.1f}" '
+                     f'stroke="var(--sky)" stroke-width="{1.6 * sw:.2f}" marker-end="url(#pk)"/>')
+    for s in it.get("straps") or []:
+        q = " ".join("%.1f,%.1f" % pt(*p) for p in s)
+        o.append(f'<polyline points="{q}" fill="none" stroke="var(--pink)" stroke-width="{2.4 * sw:.2f}" stroke-linejoin="round"/>')
+    for f in it.get("feet") or []:
+        if f:
+            a = pt(*f)
+            o.append(f'<circle cx="{a[0]:.1f}" cy="{a[1]:.1f}" r="{0.02 * span:.1f}" fill="var(--good, #5fd38d)"/>')
+    if it.get("xt60"):
+        a = pt(*it["xt60"]); w = 0.03 * span
+        o.append(f'<rect x="{a[0] - w / 2:.1f}" y="{a[1] - w / 2:.1f}" width="{w:.1f}" height="{w:.1f}" fill="var(--amber, #e0a040)"/>')
+    o.append(f'<defs><marker id="pk" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse">'
+             f'<path d="M0,0 L10,5 L0,10 z" fill="var(--sky)"/></marker></defs></svg>')
+    return "".join(o)
+
+
+def pack_block(pk):
+    if not pk or not pk.get("items"):
+        return '<p class="muted">The strap mount is still being built.</p>'
+    f1 = lambda v, d=1: "n/a" if v is None else (f"{v:.{d}f}" if isinstance(v, (int, float)) else str(v))
+    cols = []
+    for it in pk["items"]:
+        facts = []
+        if it.get("before") is not None and it.get("after") is not None:
+            facts.append(f'<b>Mount mass</b> {f1(it["before"])} g to {f1(it["after"])} g ({it["after"] - it["before"]:+.1f} g)')
+        if it.get("gap") is not None:
+            facts.append(f'<b>Slide-in clearance</b> {f1(it["gap"])} mm at the tightest point, feet and cage')
+        if it.get("cost"):
+            facts.append(f'<b>Whole drone</b> {T(it["cost"])}')
+        if it.get("swap"):
+            facts.append(f'<b>Swap</b> {T(it["swap"])}')
+        cols.append(f'<div><h3>{T(it["name"])}</h3>{pack_svg(it, "bottom")}<div style="margin-top:6px">{pack_svg(it, "side")}</div>'
+                    + "".join(f'<p style="font-size:14px;margin:6px 0">{x}</p>' for x in facts) + '</div>')
+    return (f'<p class="lede">{T(pk.get("lede"))}</p><div class="cols">{"".join(cols)}</div>'
+            f'<p class="muted" style="font-size:13px">From below (nose up) and from the side (nose right). Blue: the pack, the arrow '
+            f'the way it slides in. Pink: the strap. Grey: the tray or rails. Green dots: the feet. Amber: the XT60.</p>')
 
 
 def mount_svg():
@@ -1142,6 +1397,11 @@ def render(metrics, content, mans, cur_mans, cfg, problems):
         f'<p class="muted"><b>Why</b> {T(i.get("why"))}</p></article>' for i in dec) or '<p class="muted">None listed yet.</p>'
     hd["SIZE"] = size_block(content.get("size"))
     hd["WEIGHT"] = weight_block(content.get("weight"), srcmap)
+    hd["SHAPE"] = shape_block(content.get("shape"))
+    hd["COUPONS"] = coupons_block(content.get("coupons"))
+    hd["MERGED"] = merged_block(content.get("merged"))
+    hd["PACK"] = pack_block(content.get("pack"))
+    hd["DOMES"] = domes_block(content.get("domes"))
     hd["MATERIALS"] = materials_block(content.get("materials"), srcmap)
     hd["SENSORS"] = sensors_block(content.get("sensors")) + inside_block(content.get("inside"))
     hd["FIXES"] = fixes_block(content.get("fixes"))
