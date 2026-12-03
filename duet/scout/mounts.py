@@ -19,6 +19,9 @@ HW = {
     "M2.5 x 6 pan head": (5.0, 1.75, 0.35),        # ISO 7045 (E)
     "M3 x 8 SHCS": (5.5, 3.0, 0.85),               # ISO 4762: O5.5 x 3.0, 2.5 key (research scout_parts_maker 12)
     "M3 x 10 button": (5.7, 1.65, 0.80),           # ISO 7380: O5.7 x 1.65, 2.0 key (the same)
+    "M2 x 4 button (ISO 7380)": (3.5, 1.3, 0.17),  # the domes' centre screw (bumper study S2): 1.3 key (E)
+    "M2 washer 8 x 0.6": (8.0, 0.6, 0.22),         # wide steel washer under it (E)
+    "M2 brass insert 3.0": (3.2, 3.0, 0.10),       # heat-set, 3.0 long, 3.2 x 4.0 pilot (E); the three 0.49 g (bumper.SCREWS)
 }
 TOOL_D, TOOL_L = 4.0, 60.0                # the motor screws' driver path: 4 across, 60 long (a 1.5 hex key, Spark 3 Dec)
 ACCESS = {"M1.6": 17.0, "M2": 17.0, "M2.5": 20.0, "M3": 22.0}   # straight key room over a head (research 12: about 17 over an M2,
@@ -78,7 +81,7 @@ SO = 20.6                               # the cradle's outer faces (the case 36 
 YS = SO - ARM_P + CH - HORN["reach"]    # 13.5: the SG90's output face
 YB = YS - SG["body_y"]                  # -9.3: its back
 CLR = 0.3
-NOD = (-20.0, 45.0)                     # the camera's nod range (Spark's v5 head: -20 .. +45, parked level)
+NOD = (-20.0, 45.0)                     # the camera's nod range (Spark's v5 head: -20 .. +45, + up, parked level)
 
 
 def sg90(t):
@@ -128,7 +131,8 @@ def head(H, CAM, cols, rod_tie):
     yi = SO - 2.0                                       # 18.6: the rails' inner faces (0.6 a side)
     zr = 7.0                                            # the rails' half height
     plus = G.union([G.rbox([tx - 6.0, SO - ARM_P, zc - 6.0], [cx0, SO, zc + 6.0], 1.0),         # +y arm, axis to the case's back
-                    G.rbox([tx - 5.0, SO - ARM_P, zc - 6.0], [tx + 5.0, SO, zc + HORN["arm_r"] + 2.5], 1.0),   # its paddle over the horn's arm
+                    G.rbox([tx - 6.5, SO - ARM_P, zc - 6.0], [tx + 6.5, SO, zc + HORN["arm_r"] + 2.5], 1.0),   # its paddle over the horn's
+                                                                   # arm (2.7 a side of the channel: at 1.2 the gate read a neck)
                     G.rbox([cx0 - 1.0, yi, zc - zr], [cx0 + 16.0, SO, zc + zr], 1.0)])          # +y rail along the case
     minus = G.union([G.rbox([tx - 6.0, -SO, zc - 6.0], [cx0, -(SO - ARM_P), zc + 6.0], 1.0),
                      G.cyl([tx, -(SO - ARM_P) + 0.01, zc], [tx, -13.9, zc], 6.0),              # idler boss, 0.5 off the journal wall
@@ -141,7 +145,11 @@ def head(H, CAM, cols, rod_tie):
     slots = [G.hull([G.cyl([x_, sy * (yi - 0.5), zc], [x_, sy * (SO + 0.5), zc], 1.2) for x_ in (cx0 + 5.0, cx0 + 12.0)])
              for sy in (1, -1)]                                                                # the case's own side screws (E)
     tap = G.cyl([tx, -SO - 1.0, zc], [tx, -13.0, zc], 1.3)                                     # M3 tap 2.6 in the idler boss
-    cradle = G.diff(G.union([plus, minus]), chan + hs + slots + [tap])
+    zs = zc + CAM["H"] / 2 + 0.3                        # a strap over the case joins the two rails: one print, the tilt axis true
+    strap = [G.rbox([cx0 + 3.5, -SO, zs], [cx0 + 13.5, SO, zs + 2.0], 0.8)] + \
+            [G.rbox([cx0 + 3.5, lo_, zc + zr - 1.0], [cx0 + 13.5, hi_, zs + 2.0], 0.8) for lo_, hi_ in ((yi, SO), (-SO, -yi))]
+    # (over the case, not under it: under it the strap swung into the frame's floor past 25 deg nose down)
+    cradle = G.diff(G.union([plus, minus] + strap), chan + hs + slots + [tap])
     servo = sg90(t)
     hn = horn(t)
     scr = [screw("SG90 ear, lower", "head frame", [tx, YS - SG["tab_y"][0], zc + hl], [0, -1, 0], "SG90 ear self-tapper (bag)",
@@ -173,8 +181,8 @@ def nod_sweep(frame, servo, cradle, camera, hn, t, rng=NOD, step=5.0):
     moving = G.union([cradle, camera, hn])
     out = []
     for d in np.arange(rng[0], rng[1] + 1e-6, step):
-        a = np.radians(d)
-        R = np.array([[np.cos(a), 0.0, np.sin(a)], [0.0, 1.0, 0.0], [-np.sin(a), 0.0, np.cos(a)]])   # about +y: nose down for d > 0
+        a = -np.radians(d)                               # v5's sign (tools/scout_v5_shape.NOD: + up): -20 nose down .. +45 nose up
+        R = np.array([[np.cos(a), 0.0, np.sin(a)], [0.0, 1.0, 0.0], [-np.sin(a), 0.0, np.cos(a)]])
         tt = np.asarray(t, float)
         m = moving.transform(G._affine(R, tt - R @ tt))
         out.append((round(float(d), 1), round(float((m ^ fixed).volume()), 2)))

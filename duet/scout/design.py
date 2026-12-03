@@ -117,7 +117,8 @@ LADDER = ("slim_nodes", "cage_v2", "light_parts", "cage_tune", "carbon_tube", "f
           "elec_mounts",                                     # Spark 3 Dec: every electronic part on a drawn mount (WEIGHT.md "Electronics mounts")
           "rear_printed",                                    # Spark 3 Dec: the rear foot's short tubes printed (WEIGHT.md "Rear short rods printed")
           "no_top_dome",                                     # Spark 3 Dec: the top bumper off (WEIGHT.md "Top bumper")
-          "rod_3mm")                                         # Spark 3 Dec: 3.0 x 1.5 tubes, sockets that slide (WEIGHT.md "3 mm tubes")
+          "rod_3mm",                                         # Spark 3 Dec: 3.0 x 1.5 tubes, sockets that slide (WEIGHT.md "3 mm tubes")
+          "bumper_s2")                                       # Spark 3 Dec: the bumper study's pick, a centre M2 screw (WEIGHT.md "Bumpers")
 STEPS = set(LADDER[:int(os.environ.get("DUET_LADDER", len(LADDER)))])
 if "slim_nodes" in STEPS:                          # the least wall the print rule allows round every socket bore
     P.update(SOCKET_WALL=2.0)
@@ -355,6 +356,16 @@ if os.environ.get("DUET_CARBON_E"):               # the frame check on a softer 
     _e = float(os.environ["DUET_CARBON_E"])
     P["CARBON"] = {k: dict(v, E=_e) for k, v in P["CARBON"].items()}
     SECTIONS["tube64"] = dict(SECTIONS["tube64"], E=_e)
+# Bumpers (step 20, the bumper study's Scout pick S2, duet/bumpers/STUDY.md "Swap-in, Scout"; Spark 3 Dec: "design it so we can
+# fit a screw in the middle", "sink it in a lot so the bumper is still able to flex"): every dome R 18, 25 % gyroid, on the
+# rs 7 cone boss drawn by duet/lib/bumper.py in the node's own frame at the node centre, sunk half its stroke (DOME_SINK 0.5 of
+# bumper.stroke), held by a centre M2 x 4 button head and an 8 x 0.6 washer into a 3.0 brass insert in the boss (E); the
+# node's hub kept only under the boss (bumper.under_boss), the insert's pilot and the counterbore cut; crush law, mass and
+# stroke from the bumper column model (E); no roof dome (DOME_SKIP R0)
+BUMP = bool(SOCK and "bumper_s2" in STEPS and P.get("DOMES"))
+if BUMP:
+    P.update(DOMES={k: (dict(v, R=18.0, rho=0.25) if k in "TB" else v) for k, v in P["DOMES"].items()}, DOME_SKIP=("R0",),
+             BUMPER_SCREW="M2")
 for _w in (10.0, 12.0):                           # printed struts (step 17): 10 x 10 and 12 x 12 PCTG
     SECTIONS.setdefault(f"bar{int(_w)}{int(_w)}", dict(SECTIONS["bar66"], d_out=_w, w=_w, h=_w, A=_w ** 2, I=_w ** 4 / 12.0,
                                                     J=0.1406 * _w ** 4, g_per_mm=_w ** 2 * PCTG_RHO))
@@ -1009,12 +1020,14 @@ def core_mounts(D, p, x0, x1, cy, z0, z1):
     gus = [G.hull([G.box([xt - hx_ - 2.0, sy * (hy_ + 1.0) - 1.0, z0 - 8.0], [xt + hx_ + 2.0, sy * (hy_ + 1.0) + 1.0, z0 - 7.9]),
                    G.box([xt - hx_ - 2.0, sy * (hy_ + 7.0) - 1.0, z0 - 0.1], [xt + hx_ + 2.0, sy * (hy_ + 7.0) + 1.0, z0 + 1.0])])
            for sy in (1, -1)]                                                                    # two gussets out under the floor
-    sol["xt60"] = [G.diff(G.union([G.rbox([xt - hx_ - 2.0, -hy_ - 2.0, zface], [xt + hx_ + 2.0, hy_ + 2.0, z0 + 1.0], 0.8)] + gus),
+    sol["xt60"] = [G.diff(G.union([G.rbox([xt - hx_ - 2.0, -hy_ - 2.0, zface], [xt + hx_ + 2.0, hy_ + 2.0, z0 + 1.7], 0.8)] + gus),
                           [G.box([xt - hx_, -hy_, zface - 1.0], [xt + hx_, hy_, z0 - 0.3])])]
-    cut.append(G.box([xt - 3.5, -6.5, z0 - 0.5], [xt + 3.5, 6.5, z0 + 3.0]))                   # the leads' slot up through the floor
+    cut.append(G.box([xt - hx_ + 2.0, -hy_ + 2.0, z0 - 0.5], [xt + hx_ - 2.0, hy_ - 2.0, z0 + 3.0]))   # the leads' slot up through the
+                                                                         # floor: a 2.0 lip round it over the housing (its stop)
     D.extra["xt60w"] = dict(face_z=round(zface, 2), box=[[xt - XW["T"] / 2, -XW["W"] / 2, zface], [xt + XW["T"] / 2, XW["W"] / 2, zface + XW["L"]]])
     info["xt60"] = dict(face_z=round(zface, 2), held="a pocket 0.2 a side under the floor, pressed in and bonded (J-B Weld), two gussets "
-                                                     "into the floor; leads up through a 7 x 13 slot", housing=[XW["L"], XW["W"], XW["T"]],
+                                                     "into the floor, a 2.0 lip over the housing (its stop up); leads up through a "
+                                                     f"{2 * hx_ - 4.0:.1f} x {2 * hy_ - 4.0:.1f} slot", housing=[XW["L"], XW["W"], XW["T"]],
                         pair_mm=XW["pair"], src="Amass XT60W-F manual (housing 20.2 x 15.5 x 8.1, pair 33.0); the XT60W-M: not published (E)")
     itf.append(dict(part="core", kind="pocket", lo=D.extra["xt60w"]["box"][0], hi=D.extra["xt60w"]["box"][1], what="XT60W drone side"))
     # flow MTF-02P: a drawer under its shelf: two side walls, a 1.0 lip under each long edge, a rear stop 1.3 behind the board
@@ -1155,12 +1168,13 @@ def rear_foot(D, p):
             c_ = b + u * dd
             seat = c_ - n_in * (ts + tc) / 2                           # the head bears on the strut tongue's outer face
             holes.append(G.cyl(seat - n_in * 1.0, c_ + n_in * (mid + 0.5), 1.7))                     # 3.4 through the strut tongue
-            core_cut.append(G.cyl(c_ + n_in * (mid - 0.5), c_ + n_in * (mid + 6.0), 2.0))           # O4.0 x 6: an M3 heat-set insert
+            core_cut.append(G.cyl(c_ + n_in * (mid - 0.5), c_ + n_in * (mid + tc + 1.0), 2.0))      # O4.0 through the tongue: an M3
+                                                                                                    # heat-set insert (a blind 6 left 0.5)
             scr.append(MT.screw(f"rear foot {t} {k_ + 1}", "rear foot B3", seat, n_in, "M3 x 10 SHCS",
-                                excl=["rear foot B3", "core"], length=MT.ACCESS["M3"],
+                                length=MT.ACCESS["M3"],
                                 note=f"from outside through the strut's tongue into the core's tongue's heat-set insert (lap {lap:g})"))
             itf.append(dict(part="core", kind="insert", at=[round(float(v), 2) for v in c_ + n_in * mid], axis=[round(float(v), 4) for v in n_in],
-                            d=4.0, depth=6.0, what=f"M3 heat-set insert, rear foot lap at {t}"))
+                            d=4.0, depth=tc, what=f"M3 heat-set insert, rear foot lap at {t} (through pilot)"))
             itf.append(dict(part="rear foot B3", kind="hole", at=[round(float(v), 2) for v in seat], axis=[round(float(v), 4) for v in n_in],
                             d=3.4, what=f"M3 clearance, lap at {t}"))
         joints.append(dict(tie=t, lap=[round(d0, 2), round(d1, 2)], n_in=[round(float(v), 4) for v in n_in],
@@ -1177,7 +1191,7 @@ def rear_foot(D, p):
 
 def socket_finish(D, p):
     """step 19 (Spark 3 Dec: "make sure the nodes are made so it's possible to slide in"): every carbon socket of every printed
-    part re-cut: the bore from BORE (his fit coupons, axis vertical: P); +BORE_FLAT and a flat-topped teardrop (its flat at r + 0.2,
+    part re-cut: the bore from BORE (his fit coupons, axis vertical: P); +BORE_FLAT and a flat-topped teardrop (its flat at r + 0.1,
     the 45 deg sides up in the print) where the axis lies 45 deg or more off the print's vertical (E); a CHAMFER x 45 lead-in at
     the mouth (E); a VENT_D hole from the blind end out through the collar, square to the axis, on the side farthest from the
     other sockets and the dome (E), or a GROOVE x GROOVE groove along the bore to the mouth where no hole exits clean (E).
@@ -1214,7 +1228,7 @@ def socket_finish(D, p):
         pd = np.asarray(row.get("print_down") or [0.0, 0.0, -1.0], float); pd /= np.linalg.norm(pd)
         up = -pd
         rmi = RayMeshIntersector(mesh)
-        cuts, rec = [], []
+        cuts, rec, pads = [], [], []
         for i, s_ in enumerate(socks):
             u, c, rs, L = s_["u"], s_["c"], s_["rs"], s_["depth"]
             b0 = BORE.get(s_["od"], s_["sec"]["bore"])
@@ -1234,9 +1248,9 @@ def socket_finish(D, p):
             m_ = c + u * mouth
             cut = [G.cyl(a, c + u * (mouth + 1.0), r, seg=32)]
             if flat:                                                   # the teardrop's flat top, up in the print
-                hw = max(r * (np.sqrt(2.0) - 1.0) - 0.2, 0.15)
+                hw = max(r * (np.sqrt(2.0) - 1.0) - 0.1, 0.15)
                 cut.append(G.hull([G.cyl(a, c + u * (mouth + 1.0), r, seg=32),
-                                   MT.obox(a, u, w_, v_, [0.0, -hw, r + 0.19], [mouth - rs + 1.0, hw, r + 0.2])]))
+                                   MT.obox(a, u, w_, v_, [0.0, -hw, r + 0.09], [mouth - rs + 1.0, hw, r + 0.1])]))
             cut.append(G.cyl(m_ - u * CHAMFER, m_ + u * 1.0, r, r + CHAMFER + 1.0, seg=32))   # the lead-in
             # the vent: square to the axis 0.6 above the floor, the clear side; else the groove
             others = [o for j, o in enumerate(socks) if j != i]
@@ -1278,12 +1292,16 @@ def socket_finish(D, p):
                 cut.append(MT.obox(a, u, w_, v_, [-0.2, -GROOVE / 2, r - 0.2], [mouth - rs + 1.0, GROOVE / 2, r + GROOVE]))
                 vent = dict(kind="groove", w=GROOVE, depth=GROOVE)
             cuts.append(G.union(cut))
+            if flat:                                                   # the collar's top 0.25 thicker over the teardrop (45 deg each
+                R_ = r + (s_["sec"].get("wall") or 2.0) - BORE_FLAT / 2 + 0.25  # side of up): 2.0 of wall over its flat and corners
+                pads.append(G.cyl(a - u * 1.0, c + u * mouth, R_, seg=32) ^
+                            MT.obox(a, u, w_, v_, [-1.0, -R_ - 1.0, 2.4], [mouth - rs + 0.01, R_ + 1.0, R_ + 1.0]))
             rec.append(dict(part=name, node=s_["n"], member=D.members[s_["k"]]["name"], tube_od=s_["od"], bore=round(2 * r, 2),
                             teardrop=bool(flat), axis_off_vertical_deg=round(float(np.degrees(np.arccos(min(1.0, abs(float(np.dot(u, pd))))))), 1),
                             depth=round(mouth - rs, 2), chamfer=CHAMFER, vent=vent, at=[round(float(v), 2) for v in a],
                             axis=[round(float(v), 4) for v in u]))
-        solid = G.diff(mf.Manifold(mf.Mesh(vert_properties=np.asarray(mesh.vertices, np.float32),
-                                           tri_verts=np.asarray(mesh.faces, np.uint32))), cuts)
+        solid = G.diff(G.union([mf.Manifold(mf.Mesh(vert_properties=np.asarray(mesh.vertices, np.float32),
+                                                    tri_verts=np.asarray(mesh.faces, np.uint32)))] + pads), cuts)
         t = G.to_trimesh(solid)
         D.solids[name] = t
         from duet.lib import materials as MATS_
@@ -1427,18 +1445,115 @@ def em_parts(D, p, x0, x1, z0, z1):
 
 def hardware_rows(D, p):
     """step 16: every screw, washer, insert and zip tie counted from the screw list (replaces v5's 9 g allowance)"""
-    cnt = {}
+    cnt, cnt_in = {}, {}
     for s in D.extra.get("screws", []):
-        cnt[s["kind"]] = cnt.get(s["kind"], 0) + 1
-        if s.get("washer"):
-            cnt[s["washer"]] = cnt.get(s["washer"], 0) + 1
+        t_ = cnt_in if s.get("mass_in") else cnt              # (a dome's screw, washer and insert: in the dome's mass)
+        for k_ in (s["kind"], s.get("washer"), s.get("insert")):
+            if k_:
+                t_[k_] = t_.get(k_, 0) + 1
     cnt["M3 heat-set insert"] = cnt.get("M3 heat-set insert", 0) + 4 + (4 if p.get("REAR_PRINTED") else 0)
     cnt["2.5 mm zip tie"] = cnt.get("2.5 mm zip tie", 0) + 2 + 1 + 1 + 10   # round the UBEC, the flow sensor, the buck, the leads
     g = sum(MT.HW[k][2] * n for k, n in cnt.items())
     D.part("screws, inserts, ties (counted)", None, role="bought", material="bought", mass_g=round(g + 1.0, 2), cg=[0.0, 0.0, -5.0],
            tag="E", group="core", note="the screw list (D.extra screws) counted, the inserts, the zip ties and 1 g of tape: " +
-           ", ".join(f"{n} x {k}" for k, n in sorted(cnt.items())))
-    D.extra["hardware"] = dict(counts=cnt, grams=round(g + 1.0, 2))
+           ", ".join(f"{n} x {k}" for k, n in sorted(cnt.items())) +
+           ("; in the domes' own mass: " + ", ".join(f"{n} x {k}" for k, n in sorted(cnt_in.items())) if cnt_in else ""))
+    D.extra["hardware"] = dict(counts=cnt, grams=round(g + 1.0, 2), in_domes=cnt_in,
+                               all={k: cnt.get(k, 0) + cnt_in.get(k, 0) for k in set(cnt) | set(cnt_in)})
+
+
+def bumper_dome(D, n, p, c, u, g, th, in_cam, sector):
+    """step 20 (the bumper study's Scout pick S2, duet/bumpers/STUDY.md "Swap-in, Scout"): node n's dome, its seat, the node's
+    clipped hub and its cuts from duet/lib/bumper.py, drawn in the node's own frame (axis u, origin the node centre c) and
+    placed at the node centre. The node record as duet/bumpers/drones.py load builds it (socket collars: bore / 2 + wall to
+    the mouth; a printed bar: a collar of its half-diagonal, at least 4.0, 15 long)"""
+    from duet.lib import bumper as BU
+    Rm = G._rot_z_to(u)
+    T = np.eye(4); T[:3, :3] = Rm; T[:3, 3] = c
+    stops = D.socket_stops(n, gap=NODE_KW.get("gap", 3.0))
+    collars, socks, ro = [], [], []
+    for k, w, sec in D.dirs_at(n):
+        w = np.asarray(w, float)
+        if sec.get("printed"):
+            collars.append((w, max(4.0, float(np.hypot(sec["w"], sec["h"])) / 2), 15.0))
+            continue
+        wall = NODE_KW.get("wall_override") or sec["wall"]
+        collars.append((w, sec["bore"] / 2 + wall, stops[k] + sec["depth"]))
+        socks.append((w, sec["bore"], wall, sec["depth"], stops[k]))
+        ro.append(sec["bore"] / 2 + wall)
+    hub = max(ro) + NODE_KW.get("hub_extra", 0.5)
+    nd = BU.local_node(c, u, collars, hub)
+    nd["sockets"] = [(Rm.T @ w, b, wl, dp, st) for w, b, wl, dp, st in socks]
+    fs, rs_ = float(p.get("DOME_SINK", 0.0)), p["R_S"]
+    scr = p.get("BUMPER_SCREW", "M2")
+
+    def mk(R):                                    # the study's rule: sink = DOME_SINK x the unsunk dome's stroke
+        return BU.dome(R, th, rs_, g["rho"], sink=fs * BU.stroke(nd, BU.dome(R, th, rs_, g["rho"])), screw=scr)
+    R = g["R"]; spec = mk(R)
+    while in_cam(sector(c - u * spec["sink"], u, R, DD.shape(R, th, rs_)["cover_deg"])):   # a dome in the camera's field
+        R -= 2.5                                                                           # drops in R until it clears
+        assert R >= 12.5, f"{n}: no dome clears the camera field"
+        spec = mk(R)
+    place = lambda m: m.transform(T[:3, :])
+    dome = place(BU.solid(nd, spec))              # the collar slots cut (open at the foot, 45 deg tent roofs)
+    v0 = dome.volume()
+    cut, Ls = [], R + 30.0                        # the build's rod sweep past each collar's mouth, along -u (it slides on along u)
+    for k, w, sec in D.dirs_at(n):
+        w = np.asarray(w, float)
+        if sec.get("printed"):
+            b_, r_ = c + w * 15.0, float(np.hypot(sec["w"], sec["h"])) / 2 + 0.3
+        else:
+            b_, r_ = c + w * (stops[k] + sec["depth"]), sec.get("d_out", sec["bore"] - 0.2) / 2 + 0.3
+        e_ = c + w * (R + 10.0)
+        cut.append(G.hull([G.cyl(b_, e_, r_, seg=24), G.cyl(b_ - u * Ls, e_ - u * Ls, r_, seg=24)]))
+    dome = G.diff(dome, cut)
+    sg = BU.screw_geo(spec)
+    zf = sg["z_face"] - spec["sink"]
+    hw = BU.SCREWS[scr]["hw_g"]
+    law = BU.law(nd, spec)
+    g = dict(g, R=round(float(R), 2), rs=rs_, th=th, kind="sunk dome on the cone boss, centre screw (bumper study S2)",
+             mass=round(BU.mass(nd, spec, dome) + hw, 2), hw_g=hw, law=law,
+             axis=[round(float(a), 4) for a in u],          # the crown's direction (swapcheck: the floor off it)
+             sink=round(float(spec["sink"]), 2), hub_r=round(float(hub), 2), crown=round(float(BU.crown(spec)), 2),
+             stroke=round(float(BU.stroke(nd, spec)), 2), proud_node=round(float(BU.crown(spec) - hub), 2),
+             slot_cut_pct=round(100.0 * (1 - dome.volume() / max(v0, 1e-9)), 1), peak_N=round(float(law[-1][1]), 0),
+             screw=BU.screw_report(nd, spec), insert_wall_overlap_mm3=BU.insert_check(nd, spec))
+    D.extra.setdefault("screws", []).append(MT.screw(
+        f"dome {n} centre screw", f"node {n}", c + u * (zf + BU.SHELF), -u, "M2 x 4 button (ISO 7380)", washer="M2 washer 8 x 0.6",
+        length=MT.ACCESS["M2"], note=f"through the dome's counterbore (d {2 * sg['r_cb']:.1f}) into an M2 brass insert 3.0 long in "
+        f"the boss's {sg['pilot_d']:.1f} pilot; washer on the PCTG face (the stop), its rim on the TPU shelf; 1.3 mm hex key down "
+        "the axis"))
+    D.extra["screws"][-1].update(mass_in=f"dome {n}", insert="M2 brass insert 3.0")
+    itf = BU.interface(nd, spec)
+    D.extra.setdefault("interfaces", []).append(dict(part=f"node {n}", kind="bumper seat", at=[round(float(v), 2) for v in c],
+                                                     axis=g["axis"], d=round(2 * sg["r_face"], 2),
+                                                     what=f"dome {n}: cone boss, insert face, M2 centre screw", detail=itf))
+    return dict(
+        nd=nd, spec=spec, g=g, dome=dome, T=T,
+        seat=lambda t=2.2: place(BU.seat(nd, spec, t=t)),
+        hub=place(G.sphere([0.0, 0.0, 0.0], hub, 28) ^ BU.under_boss(spec)),   # the hub only under the boss
+        ro_max=max(ro),
+        cuts=[place(BU.pilot(spec)), place(G.cyl([0.0, 0.0, zf], [0.0, 0.0, zf + 60.0], sg["r_cb"], seg=48)),
+              # a 45 deg flare from 0.3 over the face: a collar that stands over the face (B1's 6.2 tube) meets the counterbore
+              # at a grazing angle and left two crescent tips the solid gate reads as loose bodies; the flare cuts them away
+              place(G.cyl([0.0, 0.0, zf + 0.3], [0.0, 0.0, zf + 20.3], sg["r_cb"], sg["r_cb"] + 20.0, seg=48))])
+
+
+def bumper_node(D, n, b):
+    """the node under a step-20 dome: hub (clipped), collars, the seat; a sealed sliver among the collars retried with a
+    thicker foot ring, then with full collars (no necks), as the sunk seats were"""
+    sealed = lambda s_: DG2.inner_shells(s_) or DG2.sealed_voids(s_)
+    for t_, necks in ((2.2, True), (2.6, True), (3.0, True), (2.2, False)):
+        kw = dict(NODE_KW, hub_extra=0.3 - b["ro_max"])        # build_node's own hub: a 0.3 ball inside the necks
+        if not necks:
+            kw["neck_r"] = None
+        s = G.diff(D.build_node(n, extra=[b["hub"], b["seat"](t_)], **kw), b["cuts"])
+        D.node_solids[n] = s                                  # (a group, the core or the rear foot prints it with these cuts)
+        if not sealed(s):
+            if (t_, necks) != (2.2, True):
+                D.extra.setdefault("seat_ring_t", {})[n] = [t_, necks]
+            return s
+    raise AssertionError(f"{n}: bumper seat still leaves a sealed sliver")
 
 
 def make_parts(D, props, p):
@@ -1489,61 +1604,68 @@ def make_parts(D, props, p):
                         break
                     th -= 1.0
                     assert th >= 20.0, f"{n}: dome half-angle under 20 deg (collars too close)"
-                # DOME_SINK (the domes study, Spark 3 Dec: "the numper sink into the nodes more"): the dome and its seat move in
-                # along the axis by that share of the dome's height (crown to the seat's apex), so the crown stands that much
-                # less proud of the node. The dome then wraps the node's hub and collars: each collar and rod cuts a slot up into
-                # it, open at the dome's foot so it slides on along its axis (the cut below). The seat's apex stays the crush
-                # stop until it sinks under the hub (ap - sink < the hub's radius): there the hub takes over and the stroke
-                # shortens
-                fs = float(p.get("DOME_SINK", 0.0))
-                hsink = lambda R_: fs * (R_ - DD.shape(R_, th, rs)["apex"])
-                # a dome in the camera's field drops in R until its crown sector is clear of it
-                while in_cam(sector(c - u * hsink(g["R"]), u, g["R"], DD.shape(g["R"], th, rs)["cover_deg"])):
-                    g["R"] -= 2.5
-                    assert g["R"] >= 12.5, f"{n}: no dome clears the camera field"
-                sink = hsink(g["R"]); cd = c - u * sink
-                hub_r = max(rc for _, rc, _ in coll)
-                ap = DD.shape(g["R"], th, rs)["apex"]
-                stop = max(0.0, sink + hub_r - ap)                # how far the hub stands over the sunk seat's apex
-                law = DD.law(g["R"], th, rs, g["rho"])
-                if stop > 0:                                      # the lattice law with its core that much higher (E)
-                    r_eff = 0.5 * (rs + ap) + stop
-                    law = [list(q) for q in DM.thin(DM.lattice(g["R"], min(th, DD.shape(g["R"], th, rs)["cover_deg"]), r_eff, g["rho"])[0], 12)]
-                g.update(th=th, mass=round(DD.mass(g["R"], th, rs, g["rho"], g["walls"]), 2), law=law,
-                         axis=[round(float(a), 4) for a in u],           # the crown's direction (swapcheck: the floor off it)
-                         sink=round(float(sink), 2), hub_r=round(float(hub_r), 2),
-                         stroke=round(float(g["R"] - max(ap, sink + hub_r)), 2),   # crown to the hard stop under it
-                         proud_node=round(float(g["R"] - sink - hub_r), 2))      # crown over the node's hub
-                D.extra["dome_half_angle_deg"][n] = round(float(th), 1)
-                D.extra["domes"][n] = g
-                T4 = np.eye(4); T4[:3, :3] = Rm; T4[:3, 3] = cd
-                extra.append(DG2.seat(th, rs).transform(T4[:3, :]))               # the PCTG cone boss and foot ring the dome sits on
-                seat_T = T4
-                key = f"tpu_dome_R{g['R']:.1f}_{th:.0f}deg_{g['rho'] * 100:.0f}pct".replace(".", "_")   # one file per print
-                local = DG2.solid(g["R"], th, rs)
-                caps.append((n, local.transform(T4[:3, :]), (key, local, T4), g))
-                if sink > 0:                                      # the slots: every collar, the hub and every rod swept out
-                    Ls = g["R"] + 30.0                            # along -u past the dome's foot (the dome slides on along u)
-                    cut = [G.hull([G.sphere(c, hub_r + 0.3), G.sphere(c - u * Ls, hub_r + 0.3)])]
-                    for k_, w, sec in D.dirs_at(n):
-                        rc_ = np.hypot(sec["w"], sec["h"]) / 2 if sec.get("printed") else sec["bore"] / 2 + sec["wall"]
-                        L_ = D.stops.get((k_, n), 3.0) + sec.get("depth", 12.0) if not sec.get("printed") else 30.0
-                        a_, b_ = c, c + w * L_
-                        cut.append(G.hull([G.cyl(a_, b_, rc_ + 0.3, seg=28), G.cyl(a_ - u * Ls, b_ - u * Ls, rc_ + 0.3, seg=28)]))
-                        if not sec.get("printed"):
-                            ro = sec.get("d_out", sec["bore"] - 0.2) / 2 + 0.3
-                            e_ = c + w * (g["R"] + 10.0)
-                            cut.append(G.hull([G.cyl(b_, e_, ro, seg=24), G.cyl(b_ - u * Ls, e_ - u * Ls, ro, seg=24)]))
-                    dm = G.diff(caps[-1][1], cut)
-                    vol0 = caps[-1][1].volume()
-                    g["mass"] = round(g["mass"] * dm.volume() / max(vol0, 1e-9), 2)
-                    g["slot_cut_pct"] = round(100.0 * (1 - dm.volume() / max(vol0, 1e-9)), 1)
-                    caps[-1] = (n, dm, None, g)
-            s = D.build_node(n, extra=extra, **NODE_KW)
+                if BUMP:                                          # step 20: the bumper study's pick (bumper_dome)
+                    bump = bumper_dome(D, n, p, c, u, g, th, in_cam, sector)
+                    g = bump["g"]
+                    D.extra["dome_half_angle_deg"][n] = round(float(th), 1)
+                    D.extra["domes"][n] = g
+                    caps.append((n, bump["dome"], None, g))
+                else:
+                    # DOME_SINK (the domes study, Spark 3 Dec: "the numper sink into the nodes more"): the dome and its seat move in
+                    # along the axis by that share of the dome's height (crown to the seat's apex), so the crown stands that much
+                    # less proud of the node. The dome then wraps the node's hub and collars: each collar and rod cuts a slot up into
+                    # it, open at the dome's foot so it slides on along its axis (the cut below). The seat's apex stays the crush
+                    # stop until it sinks under the hub (ap - sink < the hub's radius): there the hub takes over and the stroke
+                    # shortens
+                    fs = float(p.get("DOME_SINK", 0.0))
+                    hsink = lambda R_: fs * (R_ - DD.shape(R_, th, rs)["apex"])
+                    # a dome in the camera's field drops in R until its crown sector is clear of it
+                    while in_cam(sector(c - u * hsink(g["R"]), u, g["R"], DD.shape(g["R"], th, rs)["cover_deg"])):
+                        g["R"] -= 2.5
+                        assert g["R"] >= 12.5, f"{n}: no dome clears the camera field"
+                    sink = hsink(g["R"]); cd = c - u * sink
+                    hub_r = max(rc for _, rc, _ in coll)
+                    ap = DD.shape(g["R"], th, rs)["apex"]
+                    stop = max(0.0, sink + hub_r - ap)                # how far the hub stands over the sunk seat's apex
+                    law = DD.law(g["R"], th, rs, g["rho"])
+                    if stop > 0:                                      # the lattice law with its core that much higher (E)
+                        r_eff = 0.5 * (rs + ap) + stop
+                        law = [list(q) for q in DM.thin(DM.lattice(g["R"], min(th, DD.shape(g["R"], th, rs)["cover_deg"]), r_eff, g["rho"])[0], 12)]
+                    g.update(th=th, mass=round(DD.mass(g["R"], th, rs, g["rho"], g["walls"]), 2), law=law,
+                             axis=[round(float(a), 4) for a in u],           # the crown's direction (swapcheck: the floor off it)
+                             sink=round(float(sink), 2), hub_r=round(float(hub_r), 2),
+                             stroke=round(float(g["R"] - max(ap, sink + hub_r)), 2),   # crown to the hard stop under it
+                             proud_node=round(float(g["R"] - sink - hub_r), 2))      # crown over the node's hub
+                    D.extra["dome_half_angle_deg"][n] = round(float(th), 1)
+                    D.extra["domes"][n] = g
+                    T4 = np.eye(4); T4[:3, :3] = Rm; T4[:3, 3] = cd
+                    extra.append(DG2.seat(th, rs).transform(T4[:3, :]))               # the PCTG cone boss and foot ring the dome sits on
+                    seat_T = T4
+                    key = f"tpu_dome_R{g['R']:.1f}_{th:.0f}deg_{g['rho'] * 100:.0f}pct".replace(".", "_")   # one file per print
+                    local = DG2.solid(g["R"], th, rs)
+                    caps.append((n, local.transform(T4[:3, :]), (key, local, T4), g))
+                    if sink > 0:                                      # the slots: every collar, the hub and every rod swept out
+                        Ls = g["R"] + 30.0                            # along -u past the dome's foot (the dome slides on along u)
+                        cut = [G.hull([G.sphere(c, hub_r + 0.3), G.sphere(c - u * Ls, hub_r + 0.3)])]
+                        for k_, w, sec in D.dirs_at(n):
+                            rc_ = np.hypot(sec["w"], sec["h"]) / 2 if sec.get("printed") else sec["bore"] / 2 + sec["wall"]
+                            L_ = D.stops.get((k_, n), 3.0) + sec.get("depth", 12.0) if not sec.get("printed") else 30.0
+                            a_, b_ = c, c + w * L_
+                            cut.append(G.hull([G.cyl(a_, b_, rc_ + 0.3, seg=28), G.cyl(a_ - u * Ls, b_ - u * Ls, rc_ + 0.3, seg=28)]))
+                            if not sec.get("printed"):
+                                ro = sec.get("d_out", sec["bore"] - 0.2) / 2 + 0.3
+                                e_ = c + w * (g["R"] + 10.0)
+                                cut.append(G.hull([G.cyl(b_, e_, ro, seg=24), G.cyl(b_ - u * Ls, e_ - u * Ls, ro, seg=24)]))
+                        dm = G.diff(caps[-1][1], cut)
+                        vol0 = caps[-1][1].volume()
+                        g["mass"] = round(g["mass"] * dm.volume() / max(vol0, 1e-9), 2)
+                        g["slot_cut_pct"] = round(100.0 * (1 - dm.volume() / max(vol0, 1e-9)), 1)
+                        caps[-1] = (n, dm, None, g)
+            s = bumper_node(D, n, bump) if capped(n) and BUMP else D.build_node(n, extra=extra, **NODE_KW)
             # a sunk seat's ring sits among the socket necks: under two necks it can close a pocket the outside reaches only
             # through a crack (the gate's voxels call it sealed, B1 and B5 at 1/2): checked as the gate checks it
             sealed = (lambda s_: DG2.inner_shells(s_) or DG2.sealed_voids(s_)) if p.get("DOME_SINK") else DG2.inner_shells
-            if capped(n) and sealed(s):                           # the cone root grazes a collar: a sphere root meets them all square
+            if capped(n) and not BUMP and sealed(s):              # the cone root grazes a collar: a sphere root meets them all square
                 D.extra.setdefault("seat_sphere_root", []).append(n)
                 extra[-1] = DG2.seat(th, rs, root="sphere").transform(seat_T[:3, :])
                 s = D.build_node(n, extra=extra, **NODE_KW)
@@ -1609,6 +1731,19 @@ def make_parts(D, props, p):
         row["cd_regions"] = [dict(label="node bodies", kind="node", circles=[[float(D.nodes[n]["p"][0]), float(D.nodes[n]["p"][1]), 8.0] for n in names]),
                              dict(label="printed bars", kind="plate", polygons=polys)]
     for n, dome, share, g in caps:
+        if BUMP:
+            sr = g["screw"]
+            row = D.part(f"dome {n}", dome, role="cage", material=p.get("DOME_MAT", "tpu"), printed=True, group="crush domes",
+                         color="#3a7bd5", mass_g=g["mass"], tag="E",
+                         note=("foaming TPU printed unfoamed (about 190 C, wall 1.20 g/cm3, E): " if p.get("DOME_MAT") == "tpu_foam" else "") +
+                         f"crush dome R {g['R']:.1f}, {g['th']:.0f} deg, {g['rho'] * 100:.0f} % gyroid, 1 wall, sunk {g['sink']:.2f} on the "
+                         f"node's rs {g['rs']:.0f} cone boss (the bumper study's pick S2): printed crown up on its foot ring, slid on "
+                         f"along its axis over the collars (slots), held by {sr['screw']} with a {sr['washer']} washer into the "
+                         f"boss's {sr['insert']} insert, no glue; the collars in its slots stop spin. Mass includes the screw, "
+                         f"washer and insert ({g['hw_g']:.2f} g). Crush law, stroke and mass from the bumper column model (E: the "
+                         "drop test sets the infill)")
+            row["print_down"] = [round(-float(c), 3) for c in g["axis"]]   # its foot ring on the bed, crown up
+            continue
         row = D.part(f"dome {n}", dome, role="cage", material=p.get("DOME_MAT", "tpu"), printed=True, group="crush domes", color="#3a7bd5",
                mass_g=g["mass"], share=share,
                note=("foaming TPU printed unfoamed (about 190 C, wall 1.20 g/cm3: the same crush law as TPU 95A, E): "
