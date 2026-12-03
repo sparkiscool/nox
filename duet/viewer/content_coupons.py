@@ -22,7 +22,8 @@ SHARED = "/mnt/project-files/noxen/duet/scout_coupons"
 def outline(m, ix, iy):
     """silhouette of a mesh on the (ix, iy) plane: outer rings and holes, simplified to 0.2 mm"""
     tris = m.vertices[m.faces][:, :, [ix, iy]]
-    a = np.abs(np.cross(tris[:, 1] - tris[:, 0], tris[:, 2] - tris[:, 0]))
+    u_, v_ = tris[:, 1] - tris[:, 0], tris[:, 2] - tris[:, 0]
+    a = np.abs(u_[:, 0] * v_[:, 1] - u_[:, 1] * v_[:, 0])
     polys = [Polygon(t) for t, s in zip(tris, a) if s > 1e-6]
     u = unary_union(polys).simplify(0.2)
     geoms = getattr(u, "geoms", [u])
@@ -42,9 +43,18 @@ for it in items:
     m = trimesh.load(path, force="mesh") if os.path.exists(path) else None
     dims = it.get("dims") or []
     for d in dims:
-        if str(d.get("tag", "")).upper() not in ("P", "D", "DATASHEET", "C") and not d.get("confirmed"):
+        if str(d.get("tag", "")).upper() not in ("P", "SPEC", "D", "DATASHEET", "C") and not d.get("confirmed"):
+            key = (d.get("part"), d.get("dimension"))
+            num = (it.get("name") or "").split(" ")[0]
+            hit = next((x for x in missing if (x["part"], x["dimension"]) == key), None)
+            if hit:                                                          # one row per size, every coupon that uses it
+                hit["coupon"] += ", " + (it.get("name") or "")
+                continue
+            why = d.get("source") or ""
+            if d.get("note"):
+                why += f' ({d["note"]})'
             missing.append(dict(part=d.get("part"), dimension=d.get("dimension"), value=d.get("value_mm"),
-                                why=d.get("source"), coupon=it.get("name")))
+                                why=why, coupon=it.get("name")))
     cards.append(dict(
         file=os.path.basename(path), name=it.get("name"), checks=it.get("checks") or it.get("what"), mates=it.get("mates"),
         material=it.get("material"), size=it.get("size_mm") or it.get("print_size_mm"), grams=it.get("mass_g"),

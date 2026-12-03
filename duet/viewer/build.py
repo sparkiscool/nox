@@ -1152,6 +1152,76 @@ def merged_block(mg):
             f'printed as part of one body. Faint lines: the rest of the frame.</p>')
 
 
+def pack_svg(it, view):
+    """one drone from below (nose up) or the side (nose right): cage faint, pack box, tray or rails, strap, feet, the XT60"""
+    if view == "bottom":
+        pt = lambda x, y, z: (y, -x)                                   # seen from below: left and right swap
+    else:
+        pt = lambda x, y, z: (x, -z)
+    segs = [(pt(*l[0:3]), pt(*l[3:6])) for l in it["lines"]]
+    lo, hi = it.get("lo"), it.get("hi")
+    rect = None
+    if lo and hi:
+        c = [pt(x, y, z) for x in (lo[0], hi[0]) for y in (lo[1], hi[1]) for z in (lo[2], hi[2])]
+        rect = (min(p[0] for p in c), min(p[1] for p in c), max(p[0] for p in c), max(p[1] for p in c))
+    xs = [p[0] for s in segs for p in s]; ys = [p[1] for s in segs for p in s]
+    if not xs:
+        return ""
+    x0, x1, y0, y1 = min(xs), max(xs), min(ys), max(ys)
+    span = max(x1 - x0, y1 - y0); pad = 0.06 * span; sw = 0.006 * span
+    o = [f'<svg viewBox="{x0 - pad:.0f} {y0 - pad:.0f} {x1 - x0 + 2 * pad:.0f} {y1 - y0 + 2 * pad:.0f}" role="img" '
+         f'aria-label="{E(it["name"])} pack mount, {"from below" if view == "bottom" else "from the side"}" '
+         f'style="width:100%;height:auto;display:block;max-height:{260 if view == "bottom" else 150}px">']
+    for a, b in segs:
+        o.append(f'<line x1="{a[0]:.1f}" y1="{a[1]:.1f}" x2="{b[0]:.1f}" y2="{b[1]:.1f}" stroke="var(--ink)" stroke-opacity=".22" stroke-width="{0.8 * sw:.2f}"/>')
+    if view == "bottom":
+        for poly in it.get("trays") or []:
+            q = " ".join("%.1f,%.1f" % pt(a, b, 0) for a, b in poly)
+            o.append(f'<polygon points="{q}" fill="var(--mut)" fill-opacity=".25" stroke="var(--mut)" stroke-width="{0.8 * sw:.2f}"/>')
+    if rect:
+        o.append(f'<rect x="{rect[0]:.1f}" y="{rect[1]:.1f}" width="{rect[2] - rect[0]:.1f}" height="{rect[3] - rect[1]:.1f}" '
+                 f'fill="var(--sky)" fill-opacity=".25" stroke="var(--sky)" stroke-width="{1.2 * sw:.2f}"/>')
+        if view == "side":                                             # the slide-in direction
+            cx = (rect[0] + rect[2]) / 2
+            o.append(f'<line x1="{cx:.1f}" y1="{rect[3] + 0.16 * span:.1f}" x2="{cx:.1f}" y2="{rect[3] + 0.03 * span:.1f}" '
+                     f'stroke="var(--sky)" stroke-width="{1.6 * sw:.2f}" marker-end="url(#pk)"/>')
+    for s in it.get("straps") or []:
+        q = " ".join("%.1f,%.1f" % pt(*p) for p in s)
+        o.append(f'<polyline points="{q}" fill="none" stroke="var(--pink)" stroke-width="{2.4 * sw:.2f}" stroke-linejoin="round"/>')
+    for f in it.get("feet") or []:
+        if f:
+            a = pt(*f)
+            o.append(f'<circle cx="{a[0]:.1f}" cy="{a[1]:.1f}" r="{0.02 * span:.1f}" fill="var(--good, #5fd38d)"/>')
+    if it.get("xt60"):
+        a = pt(*it["xt60"]); w = 0.03 * span
+        o.append(f'<rect x="{a[0] - w / 2:.1f}" y="{a[1] - w / 2:.1f}" width="{w:.1f}" height="{w:.1f}" fill="var(--amber, #e0a040)"/>')
+    o.append(f'<defs><marker id="pk" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse">'
+             f'<path d="M0,0 L10,5 L0,10 z" fill="var(--sky)"/></marker></defs></svg>')
+    return "".join(o)
+
+
+def pack_block(pk):
+    if not pk or not pk.get("items"):
+        return '<p class="muted">The strap mount is still being built.</p>'
+    f1 = lambda v, d=1: "n/a" if v is None else (f"{v:.{d}f}" if isinstance(v, (int, float)) else str(v))
+    cols = []
+    for it in pk["items"]:
+        facts = []
+        if it.get("before") is not None and it.get("after") is not None:
+            facts.append(f'<b>Mount mass</b> {f1(it["before"])} g to {f1(it["after"])} g ({it["after"] - it["before"]:+.1f} g)')
+        if it.get("gap") is not None:
+            facts.append(f'<b>Slide-in clearance</b> {f1(it["gap"])} mm at the tightest point, feet and cage')
+        if it.get("cost"):
+            facts.append(f'<b>Whole drone</b> {T(it["cost"])}')
+        if it.get("swap"):
+            facts.append(f'<b>Swap</b> {T(it["swap"])}')
+        cols.append(f'<div><h3>{T(it["name"])}</h3>{pack_svg(it, "bottom")}<div style="margin-top:6px">{pack_svg(it, "side")}</div>'
+                    + "".join(f'<p style="font-size:14px;margin:6px 0">{x}</p>' for x in facts) + '</div>')
+    return (f'<p class="lede">{T(pk.get("lede"))}</p><div class="cols">{"".join(cols)}</div>'
+            f'<p class="muted" style="font-size:13px">From below (nose up) and from the side (nose right). Blue: the pack, the arrow '
+            f'the way it slides in. Pink: the strap. Grey: the tray or rails. Green dots: the feet. Amber: the XT60.</p>')
+
+
 def mount_svg():
     """section through one motor mount: motor base, G10 plate, PCTG pod, wide washer, bolt (not to scale)"""
     o = ['<svg viewBox="0 0 330 170" role="img" aria-label="Section through a motor mount: motor, thin G10 plate, printed pod, wide washer under the bolt head" style="width:100%;max-width:420px;height:auto;display:block">']
@@ -1288,6 +1358,7 @@ def render(metrics, content, mans, cur_mans, cfg, problems):
     hd["SHAPE"] = shape_block(content.get("shape"))
     hd["COUPONS"] = coupons_block(content.get("coupons"))
     hd["MERGED"] = merged_block(content.get("merged"))
+    hd["PACK"] = pack_block(content.get("pack"))
     hd["MATERIALS"] = materials_block(content.get("materials"), srcmap)
     hd["SENSORS"] = sensors_block(content.get("sensors")) + inside_block(content.get("inside"))
     hd["FIXES"] = fixes_block(content.get("fixes"))
