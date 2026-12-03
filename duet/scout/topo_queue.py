@@ -46,8 +46,11 @@ def pgrep(pat):
     return [ln for ln in out if "pgrep" not in ln and len(ln.split()) > 1 and "python" in ln.split()[1]]
 
 
+SMOKE = "pass1"          # the pass whose smokes give the estimates (main sets it to the pass run: each pass smokes its own setups)
+
+
 def smoke_ok(p):
-    sm = os.path.join(RUNS, p, "pass1_smoke", "summary.json")
+    sm = os.path.join(RUNS, p, SMOKE + "_smoke", "summary.json")
     if not os.path.exists(sm):
         return False
     s = json.load(open(sm))
@@ -64,6 +67,8 @@ def main():
     ap.add_argument("--max-slots", type=int, default=3)
     ap.add_argument("--min-slots", type=int, default=2)
     a = ap.parse_args()
+    global SMOKE
+    SMOKE = a.pas
     now = datetime.datetime.now(datetime.timezone.utc)
     hh, mm = map(int, a.deadline.split(":"))
     deadline = now.replace(hour=hh, minute=mm, second=0, microsecond=0).timestamp()
@@ -73,16 +78,19 @@ def main():
     log(f"queue {queue}, deadline {a.deadline} UTC, slots {a.min_slots}-{a.max_slots}, memory budget {limit_gb:.1f} GB")
 
     def est_of(p):
-        f = os.path.join(RUNS, p, "pass1_smoke", "estimate.json")
-        return json.load(open(f)) if os.path.exists(f) and smoke_ok(p) else None
+        f = os.path.join(RUNS, p, SMOKE + "_smoke", "estimate.json")
+        if os.path.exists(f) and smoke_ok(p):
+            return json.load(open(f))
+        f1 = os.path.join(RUNS, p, "pass1_smoke", "estimate.json")       # not smoked in this pass yet: pass 1's smoke for the share
+        return json.load(open(f1)) if os.path.exists(f1) else None
 
     def worker(p):
-        sd = os.path.join(RUNS, p, "pass1_smoke")
-        while pgrep(f"topo_run.py {p} --pass pass1 --smoke"):      # a smoke an earlier queue started: wait for it
+        sd = os.path.join(RUNS, p, SMOKE + "_smoke")
+        while pgrep(f"topo_run.py {p} --pass {SMOKE} --smoke"):      # a smoke an earlier queue started: wait for it
             time.sleep(20)
         if not smoke_ok(p):
             log(f"{p}: smoke (h {H_DEFAULT.get(p, NODE_H)}, backend direct)")
-            subprocess.run([sys.executable, os.path.join(HERE, "topo_run.py"), p, "--pass", "pass1", "--smoke"], cwd=ROOT, env=ENV,
+            subprocess.run([sys.executable, os.path.join(HERE, "topo_run.py"), p, "--pass", SMOKE, "--smoke"], cwd=ROOT, env=ENV,
                            stdout=subprocess.DEVNULL, stderr=open(os.path.join(RUNS, f"_{p}_smoke.err"), "w"))
         if not os.path.exists(os.path.join(sd, "summary.json")):
             log(f"{p}: smoke wrote no summary, no full run"); return
