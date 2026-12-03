@@ -236,7 +236,7 @@ CORE_GRAB = 0.6       # a bought part within this of the core is held by it (the
 CORE_GRAB_PACK = 1.6  # the pack: its 1 mm anti-slip strip lies between it and the tray's ceiling bars
 CORE_CHUNK = 15.0     # the room outside the core's box: each 15 mm cube of the drawn core there, hulled and grown (a hull of the whole
                       # tray and lugs read 316 cm3, 3 Dec)
-CORE_THICK = 1.25     # each contact patch grown by this all round (a 2 mm wall reads 4.5 mm: two cells at h 2.2)
+CORE_THICK = 2.0      # each contact patch grown by this all round (pass 2, 3 Dec: 1.25 left drawn patch walls of 0.7 to 1.5 the gate failed, core pass 1 b)
 CORE_PART_SKIP = ("carbon", "head ", "dome ", "motor ", "prop ", "camera ", "tilt servo", "screws", "hook-and-loop", "anti-slip")
 
 

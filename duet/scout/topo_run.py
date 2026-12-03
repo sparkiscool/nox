@@ -34,6 +34,7 @@ BACKEND = {}
 # iterations (engine default min 10 / max 35) and each held stage at 20 (default 50; the engine notes a held run needs ~15 more).
 # A part whose field is still moving then is built as it stands and gated like any other; pass 2 lifts the caps where time allows.
 PASS_CAPS = dict(min_stage=6, max_stage=15, hold_stage=20)
+PART_CAPS = dict(core=dict(min_stage=10, max_stage=25, hold_stage=25))   # the core: pass 1 stopped at max_stage (it 60) unjoined (3 Dec)
 NODE_H = 1.0
 # g / cm3 of each part's manifest material (duet/lib/materials.py): the pods print in PCTG-CF, the rest in PCTG. The engine models every
 # part as PCTG (its material table), the drawn part's index on the same grid alike, so the comparison holds; masses use the real material.
@@ -140,7 +141,7 @@ def main():
     # nodes they are over the audit's 30 % drawn share (M7 61 %: the collars are most of a node); every audit finding stays in result.json
     base = dict(audit="warn", backend=BACKEND.get(a.part, "direct"))
     if not a.smoke:
-        base.update(PASS_CAPS)
+        base.update(PASS_CAPS); base.update(PART_CAPS.get(a.part, {}))
     sets = dict(base, **parse_sets(a.set))
     if a.smoke:
         # 09:55: 2 iterations a stage (was 3): a node's smoke read 15 min (B3 947 s, B1 ~16 min) of which the held stages are most,
