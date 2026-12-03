@@ -1,0 +1,52 @@
+{
+ "part": "M3",
+ "name": "node M3",
+ "pas": "pass2",
+ "smoke": true,
+ "h": 1.1,
+ "backend": "direct",
+ "caps": {
+  "min_stage": 2,
+  "max_stage": 2,
+  "hold_stage": 2
+ },
+ "time_limit_s": 14400,
+ "gen_cm3": 0.51,
+ "setup_hash": "6996af8a3465",
+ "fmm_path": "scipy_edt_fallback",
+ "factor": "splu (scipy; pypardiso not installed)",
+ "print_down_drone": [
+  -0.5559,
+  -0.5269,
+  -0.6429
+ ],
+ "status": "hold_released_fail",
+ "fail": "the hold was released for the gate and the part was built weaker than the checked design: 'corner hit 35 g on UB3 alone, dir (-0.93 +0.00 -0.37)' built 0.05, 1.56x its beta-4 0.03 (limit 0.03); over 1.05x is a FAIL: raise gen_cm3 or open the room so the budget buys the strength and the joints",
+ "engine_solid_ok": false,
+ "mass_topo_g": 1.93,
+ "mass_drawn_g": 2.0,
+ "mass_engine_g": 1.96,
+ "worst_topo": 0.05,
+ "worst_topo_case": "corner hit 35 g on UB3 alone, dir (-0.93 +0.00 -0.37)",
+ "worst_drawn": 0.048,
+ "worst_drawn_case": "corner hit 35 g on UB3 alone, dir (-0.93 +0.00 -0.37)",
+ "total_s": 268,
+ "peak_gb": 0.678252,
+ "iterations": 0,
+ "gate": {
+  "gate": {
+   "ok": false,
+   "line": "/home/user/nox/.claude/worktrees/agent-a9433f4ae804edcb2/runs/duet_scout_topo/M3/pass2_smoke/M3.stl FAIL {'bodies_plain': 1, 'bodies_eroded': 2, 'eroded_volumes_mm3': [406.5, 1.0], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 0, 'ok': False}"
+  },
+  "wall2": {
+   "ok": false,
+   "line": "/home/user/nox/.claude/worktrees/agent-a9433f4ae804edcb2/runs/duet_scout_topo/M3/pass2_smoke/M3.stl FAIL {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [254.7], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [{'kind': 'wall', 'thick_mm': 1.87, 'core_mm3': 17.77, 'at': [-133.3, 3.5, -47.3], 'span': [2.5, 1.0, 0.5]}], 'acute_edges': 12, 'ok': False}"
+  }
+ },
+ "print_extent_mm": [
+  19.4,
+  24.9,
+  21.8
+ ],
+ "accepted": false
+}

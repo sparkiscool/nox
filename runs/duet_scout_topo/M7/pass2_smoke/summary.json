@@ -1,0 +1,52 @@
+{
+ "part": "M7",
+ "name": "node M7",
+ "pas": "pass2",
+ "smoke": true,
+ "h": 1.0,
+ "backend": "direct",
+ "caps": {
+  "min_stage": 2,
+  "max_stage": 2,
+  "hold_stage": 2
+ },
+ "time_limit_s": 14400,
+ "gen_cm3": 0.43,
+ "setup_hash": "6edc03d408f6",
+ "fmm_path": "scipy_edt_fallback",
+ "factor": "splu (scipy; pypardiso not installed)",
+ "print_down_drone": [
+  -0.002,
+  0.032,
+  -0.9995
+ ],
+ "status": "hold_released_fail",
+ "fail": "the hold was released for the gate and the build has no strength index (no built cell away from the loads and supports to rate)",
+ "engine_solid_ok": false,
+ "mass_topo_g": 1.5,
+ "mass_drawn_g": 1.47,
+ "mass_engine_g": 1.52,
+ "worst_topo": null,
+ "worst_topo_case": null,
+ "worst_drawn": 0.016,
+ "worst_drawn_case": "corner hit 35 g on UB7 alone, dir (+0.95 +0.00 -0.32)",
+ "total_s": 211,
+ "peak_gb": 0.608492,
+ "iterations": 0,
+ "gate": {
+  "gate": {
+   "ok": false,
+   "line": "/home/user/nox/.claude/worktrees/agent-a9433f4ae804edcb2/runs/duet_scout_topo/M7/pass2_smoke/M7.stl FAIL {'bodies_plain': 1, 'bodies_eroded': 2, 'eroded_volumes_mm3': [378.3, 1.2], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 0, 'ok': False}"
+  },
+  "wall2": {
+   "ok": false,
+   "line": "/home/user/nox/.claude/worktrees/agent-a9433f4ae804edcb2/runs/duet_scout_topo/M7/pass2_smoke/M7.stl FAIL {'bodies_plain': 1, 'bodies_eroded': 3, 'eroded_volumes_mm3': [215.6, 1.8, 1.8], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 8, 'ok': False}"
+  }
+ },
+ "print_extent_mm": [
+  16.6,
+  25.4,
+  8.2
+ ],
+ "accepted": false
+}

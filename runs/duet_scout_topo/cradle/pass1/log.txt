@@ -1,0 +1,130 @@
+cradle: grid (24, 40, 24) h 1.4 = 23,040 cells; design 5,497 (15.1 cm3), drawn 1,048, void 16,495
+  support default: 148 cells, 324 nodes
+gen: drawn part 2858 mm3, interfaces 2876, room 15084 -> 0.45 cm3
+duet scout topo: cradle pass pass1 h 1.4 gen 0.45 cm3 fmm scipy_edt_fallback factor splu (scipy; pypardiso not installed) setup 4695131081f3
+drawn part on the same grid and cases: worst 0.059 in nod hard stop: SG90 stall 0.18 Nm into the stop + 6 g (ok)
+=== cradle: h 1.4, generated 0.45 cm3, min member 3.2 mm, cores 4
+cradle: grid (24, 40, 24) h 1.4 = 23,040 cells; design 5,497 (15.1 cm3), drawn 1,048, void 16,495
+  support default: 148 cells, 324 nodes
+layout: min member 3.20 -> 6.25 mm so members survive the solid gate's 2.0 mm erosion round the drawn bodies
+audit: FAIL drawn_thin: a drawn body at [8.0, -19.6, 117.5] (73 mm3) is 2.0 mm across its smallest extent (limit 2.5): a plate or sliver the gate's 2 mm erosion leaves no core (a 2 mm tape land, a collar sheared by a keep-out). Thicken it, move it out of the cut, or declare it thin_ok.
+audit: FAIL drawn_wall: a drawn body has a wall under 2 mm at [8.0, 19.6, 131.6] after its cuts (1.8 mm by the gate's rule, 146.5 mm3): the gate fails it wherever the engine leaves it exposed, and the cleanup may not cut drawn material (a 2.0 collar wall with 0.5 resin grooves is 1.5 at the grooves). Thicken the wall, shallow the cut, or declare it thin_ok.
+audit: FAIL cell_thick: 2 flat plates or walls are thicker in the grid than drawn, the worst 0.71 mm along y at [17.3, -23.1, 118.1] as 1.4 mm of cells over 196 mm2: the run reads 0.26 of the print's bending stress there. Draw it a whole number of cells thick (1.4 at this h) or move the grid so its cells round down; the model is never thicker than the print. 2.0 -> 2.8 along z at [17.1, -0.0, 124.1]
+cradle: grid (16, 24, 16) h 2.8 = 6,144 cells; design 564 (12.4 cm3), drawn 72, void 5,508
+  support default: no cell centre in the region at h 2.8; using the 42 cells it intersects (3 x 3 x 3 samples per cell)
+  support default: 42 cells, 119 nodes
+layout: organic finish: drawn bodies kept as 2.5 mm functional skins (1.58 cm3); 0.00 cm3 of drawn volume opened to the design
+layout: min member 6.25 mm (rods), plates 5.68 mm, filter radius 6.44 mm = 2.30 cells, erosion depth 1.71 mm; volfrac 0.036 of 564 design cells
+layout: WARNING nearly mirrored in x (0.9% of passive cells differ): no symmetry
+layout: WARNING nearly mirrored in y (0.5% of passive cells differ): no symmetry
+layout: WARNING nearly mirrored in z (6.8% of passive cells differ): no symmetry
+layout: 1 drawn bodies (72 cells), held solid in every realization; eroded filter: masked
+layout: 7 load cases + 0 tie cases (0 bodies tied, 1 held by support 'default') + 0 gate ties + 0 held ties
+layout: 0 tie cases dropped; 0 drawn bodies held to body 1 by the connectivity row instead (limit 20.0 x the all-solid measure)
+fem: grid (16, 24, 16) = 6,144 elements, 3,333 active dofs; backend direct (direct estimate 0.0 GB, budget 11.8 GB)
+audit: memory: estimated peak 0.2 GB (held 0.17, factor 0.01, assembly 0.01, block 0.03, energies 0.0) for 7 cases on 3,333 active dofs (direct), limit 14 GB
+audit: memory: build from the envelope: estimated peak 0.3 GB (held 0.17, gate 0.12, mesh 0.0) for a 30.0 x 47.2 x 30.0 mm part (3 M gate cells at 0.25 mm; held + the larger of gate and mesh, one after the other), limit 14 GB
+cavity: no-sealed-void constraint on 636 cells (265 free nodes), T0 6.164
+memory: peak 0.4 GB after the first iteration (estimate 0.22 GB, limit 14 GB)
+it   1 beta    1 J  10.0000 vol 0.0573 (dil 0.0697 g +0.575) grey 19.1% ch 0.036 worst crash 35 g +x: the camera on 9.74 cav 1.00 (off) 0.1s
+it   2 beta    1 J   9.8026 vol 0.0375 (dil 0.0454 g +0.027) grey 17.6% ch 0.000 worst crash 35 g +x: the camera on 9.57 cav 1.00 (off) 0.1s
+it   3 beta    1 J   9.8026 vol 0.0375 (dil 0.0454 g +0.027) grey 17.6% ch 0.000 worst crash 35 g +x: the camera on 9.57 cav 1.00 (off) 0.1s
+it   4 beta    1 J   9.8026 vol 0.0375 (dil 0.0454 g +0.027) grey 17.6% ch 0.000 worst crash 35 g +x: the camera on 9.57 cav 1.00 (off) 0.1s
+it   5 beta    1 J   9.8026 vol 0.0375 (dil 0.0454 g +0.027) grey 17.6% ch 0.000 worst crash 35 g +x: the camera on 9.57 cav 1.00 (off) 0.1s
+it   6 beta    1 J   9.8026 vol 0.0375 (dil 0.0454 g +0.028) grey 17.6% ch 0.000 worst crash 35 g +x: the camera on 9.57 cav 1.00 (off) 0.1s
+it   7 beta    1 J   9.8026 vol 0.0375 (dil 0.0454 g +0.028) grey 17.6% ch 0.000 worst crash 35 g +x: the camera on 9.57 cav 1.00 (off) 0.1s
+it   8 beta    1 J   9.8026 vol 0.0375 (dil 0.0454 g +0.028) grey 17.6% ch 0.000 worst crash 35 g +x: the camera on 9.57 cav 1.00 (off) 0.2s
+it   9 beta    1 J   9.8026 vol 0.0375 (dil 0.0454 g +0.028) grey 17.6% ch 0.000 worst crash 35 g +x: the camera on 9.57 cav 1.00 (off) 0.2s
+it  10 beta    1 J   9.8026 vol 0.0375 (dil 0.0454 g +0.028) grey 17.6% ch 0.000 worst crash 35 g +x: the camera on 9.57 cav 1.00 (off) 0.2s
+it  11 beta    1 J   9.8026 vol 0.0375 (dil 0.0454 g +0.029) grey 17.6% ch 0.000 worst crash 35 g +x: the camera on 9.57 cav 1.00 (off) 0.2s
+it  12 beta    1 J   9.8026 vol 0.0375 (dil 0.0454 g +0.029) grey 17.6% ch 0.000 worst crash 35 g +x: the camera on 9.57 cav 1.00 (off) 0.2s
+it  13 beta    1 J   9.8026 vol 0.0375 (dil 0.0454 g +0.029) grey 17.6% ch 0.000 worst crash 35 g +x: the camera on 9.57 cav 1.00 (off) 0.1s
+it  14 beta    1 J   9.8026 vol 0.0375 (dil 0.0454 g +0.029) grey 17.6% ch 0.000 worst crash 35 g +x: the camera on 9.57 cav 1.00 (off) 0.1s
+it  15 beta    1 J   9.8026 vol 0.0375 (dil 0.0454 g +0.029) grey 17.6% ch 0.000 worst crash 35 g +x: the camera on 9.57 cav 1.00 (off) 0.1s
+it  16 beta    1 J   9.8026 vol 0.0375 (dil 0.0454 g +0.029) grey 17.6% ch 0.000 worst crash 35 g +x: the camera on 9.57 cav 1.00 (off) 0.2s
+it  17 beta    1 J   9.8026 vol 0.0375 (dil 0.0454 g +0.029) grey 17.6% ch 0.000 worst crash 35 g +x: the camera on 9.57 cav 1.00 (off) 0.1s
+it  18 beta    1 J   9.8026 vol 0.0375 (dil 0.0454 g +0.029) grey 17.6% ch 0.000 worst crash 35 g +x: the camera on 9.57 cav 1.00 (off) 0.1s
+it  19 beta    1 J   9.8026 vol 0.0375 (dil 0.0454 g +0.029) grey 17.6% ch 0.000 worst crash 35 g +x: the camera on 9.57 cav 1.00 (off) 0.3s
+it  20 beta    1 J   9.8026 vol 0.0375 (dil 0.0454 g +0.029) grey 17.6% ch 0.000 worst crash 35 g +x: the camera on 9.57 cav 1.00 (off) 0.1s
+it  21 beta    1 J   9.8026 vol 0.0375 (dil 0.0454 g +0.030) grey 17.6% ch 0.000 worst crash 35 g +x: the camera on 9.57 cav 1.00 (off) 0.1s
+it  22 beta    1 J   9.8026 vol 0.0375 (dil 0.0454 g +0.030) grey 17.6% ch 0.000 worst crash 35 g +x: the camera on 9.57 cav 1.00 (off) 0.1s
+it  23 beta    1 J   9.8026 vol 0.0375 (dil 0.0454 g +0.030) grey 17.6% ch 0.000 worst crash 35 g +x: the camera on 9.57 cav 1.00 (off) 0.1s
+it  24 beta    1 J   9.8026 vol 0.0375 (dil 0.0454 g +0.030) grey 17.6% ch 0.000 worst crash 35 g +x: the camera on 9.57 cav 1.00 (off) 0.1s
+it  25 beta    1 J   9.8026 vol 0.0375 (dil 0.0454 g +0.030) grey 17.6% ch 0.000 worst crash 35 g +x: the camera on 9.57 cav 1.00 (off) 0.2s
+layout: beta 1 done: eroded design 1 bodies, main 100.0%; drawn bodies outside the main body: 0
+it  26 beta    2 J   9.8026 vol 0.0285 (dil 0.0531 g -0.217) grey 10.3% ch 0.100 worst crash 35 g +x: the camera on 9.57 cav 1.00 (off) 0.1s
+it  27 beta    2 J   9.8038 vol 0.0295 (dil 0.0549 g -0.190) grey 10.8% ch 0.100 worst crash 35 g +x: the camera on 9.57 cav 1.00 (off) 0.1s
+it  28 beta    2 J   9.8026 vol 0.0285 (dil 0.0531 g -0.217) grey 10.3% ch 0.100 worst crash 35 g +x: the camera on 9.57 cav 1.00 (off) 0.1s
+it  29 beta    2 J   9.8035 vol 0.0293 (dil 0.0546 g -0.194) grey 10.8% ch 0.100 worst crash 35 g +x: the camera on 9.57 cav 1.00 (off) 0.1s
+it  30 beta    2 J   9.8026 vol 0.0285 (dil 0.0531 g -0.217) grey 10.3% ch 0.097 worst crash 35 g +x: the camera on 9.57 cav 1.00 (off) 0.1s
+it  31 beta    2 J   9.8031 vol 0.0290 (dil 0.0541 g -0.202) grey 10.6% ch 0.096 worst crash 35 g +x: the camera on 9.57 cav 1.00 (off) 0.1s
+it  32 beta    2 J   9.8026 vol 0.0285 (dil 0.0531 g -0.217) grey 10.3% ch 0.047 worst crash 35 g +x: the camera on 9.57 cav 1.00 (off) 0.1s
+it  33 beta    2 J   9.8027 vol 0.0287 (dil 0.0535 g -0.210) grey 10.3% ch 0.045 worst crash 35 g +x: the camera on 9.57 cav 1.00 (off) 0.1s
+it  34 beta    2 J   9.8026 vol 0.0285 (dil 0.0531 g -0.217) grey 10.3% ch 0.022 worst crash 35 g +x: the camera on 9.57 cav 1.00 (off) 0.1s
+it  35 beta    2 J   9.8026 vol 0.0286 (dil 0.0533 g -0.214) grey 10.3% ch 0.020 worst crash 35 g +x: the camera on 9.57 cav 1.00 (off) 0.1s
+it  36 beta    2 J   9.8026 vol 0.0285 (dil 0.0531 g -0.216) grey 10.3% ch 0.010 worst crash 35 g +x: the camera on 9.57 cav 1.00 (off) 0.1s
+it  37 beta    2 J   9.8026 vol 0.0285 (dil 0.0532 g -0.215) grey 10.3% ch 0.008 worst crash 35 g +x: the camera on 9.57 cav 1.00 (off) 0.1s
+it  38 beta    2 J   9.8026 vol 0.0285 (dil 0.0532 g -0.216) grey 10.3% ch 0.004 worst crash 35 g +x: the camera on 9.57 cav 1.00 (off) 0.1s
+it  39 beta    2 J   9.8026 vol 0.0285 (dil 0.0532 g -0.215) grey 10.3% ch 0.003 worst crash 35 g +x: the camera on 9.57 cav 1.00 (off) 0.1s
+it  40 beta    2 J   9.8026 vol 0.0285 (dil 0.0532 g -0.215) grey 10.3% ch 0.004 worst crash 35 g +x: the camera on 9.57 cav 1.00 (off) 0.1s
+it  41 beta    2 J   9.8026 vol 0.0285 (dil 0.0532 g -0.215) grey 10.3% ch 0.002 worst crash 35 g +x: the camera on 9.57 cav 1.00 (off) 0.2s
+it  42 beta    2 J   9.8026 vol 0.0285 (dil 0.0532 g -0.215) grey 10.3% ch 0.001 worst crash 35 g +x: the camera on 9.57 cav 1.00 (off) 0.1s
+it  43 beta    2 J   9.8026 vol 0.0285 (dil 0.0532 g -0.215) grey 10.3% ch 0.001 worst crash 35 g +x: the camera on 9.57 cav 1.00 (off) 0.1s
+it  44 beta    2 J   9.8026 vol 0.0285 (dil 0.0532 g -0.215) grey 10.3% ch 0.001 worst crash 35 g +x: the camera on 9.57 cav 1.00 (off) 0.1s
+it  45 beta    2 J   9.8026 vol 0.0285 (dil 0.0532 g -0.215) grey 10.3% ch 0.001 worst crash 35 g +x: the camera on 9.57 cav 1.00 (off) 0.2s
+it  46 beta    2 J   9.8026 vol 0.0285 (dil 0.0532 g -0.215) grey 10.3% ch 0.001 worst crash 35 g +x: the camera on 9.57 cav 1.00 (off) 0.2s
+it  47 beta    2 J   9.8026 vol 0.0285 (dil 0.0532 g -0.215) grey 10.3% ch 0.002 worst crash 35 g +x: the camera on 9.57 cav 1.00 (off) 0.1s
+it  48 beta    2 J   9.8026 vol 0.0285 (dil 0.0532 g -0.215) grey 10.3% ch 0.002 worst crash 35 g +x: the camera on 9.57 cav 1.00 (off) 0.2s
+it  49 beta    2 J   9.8026 vol 0.0285 (dil 0.0532 g -0.215) grey 10.3% ch 0.005 worst crash 35 g +x: the camera on 9.57 cav 1.00 (off) 0.1s
+it  50 beta    2 J   9.8026 vol 0.0285 (dil 0.0532 g -0.215) grey 10.3% ch 0.006 worst crash 35 g +x: the camera on 9.57 cav 1.00 (off) 0.1s
+layout: beta 2 done: eroded design 1 bodies, main 100.0%; drawn bodies outside the main body: 0
+it  51 beta    4 J   9.8026 vol 0.0117 (dil 0.0595 g -0.454) grey  2.1% ch 0.085 worst crash 35 g +x: the camera on 9.57 cav 1.00 (off) 0.1s
+it  52 beta    4 J   9.8026 vol 0.0119 (dil 0.0602 g -0.448) grey  2.1% ch 0.037 worst crash 35 g +x: the camera on 9.57 cav 1.00 (off) 0.1s
+it  53 beta    4 J   9.8026 vol 0.0119 (dil 0.0601 g -0.449) grey  2.1% ch 0.058 worst crash 35 g +x: the camera on 9.57 cav 1.00 (off) 0.1s
+it  54 beta    4 J   9.8026 vol 0.0119 (dil 0.0603 g -0.447) grey  2.1% ch 0.044 worst crash 35 g +x: the camera on 9.57 cav 1.00 (off) 0.1s
+it  55 beta    4 J   9.8026 vol 0.0119 (dil 0.0604 g -0.446) grey  2.1% ch 0.044 worst crash 35 g +x: the camera on 9.57 cav 1.00 (off) 0.1s
+it  56 beta    4 J   9.8026 vol 0.0120 (dil 0.0605 g -0.445) grey  2.1% ch 0.020 worst crash 35 g +x: the camera on 9.57 cav 1.00 (off) 0.1s
+it  57 beta    4 J   9.8026 vol 0.0120 (dil 0.0606 g -0.444) grey  2.1% ch 0.022 worst crash 35 g +x: the camera on 9.57 cav 1.00 (off) 0.1s
+it  58 beta    4 J   9.8026 vol 0.0120 (dil 0.0607 g -0.443) grey  2.1% ch 0.017 worst crash 35 g +x: the camera on 9.57 cav 1.00 (off) 0.2s
+it  59 beta    4 J   9.8026 vol 0.0120 (dil 0.0607 g -0.443) grey  2.1% ch 0.018 worst crash 35 g +x: the camera on 9.57 cav 1.00 (off) 0.2s
+it  60 beta    4 J   9.8026 vol 0.0120 (dil 0.0608 g -0.443) grey  2.1% ch 0.017 worst crash 35 g +x: the camera on 9.57 cav 1.00 (off) 0.1s
+it  61 beta    4 J   9.8026 vol 0.0120 (dil 0.0608 g -0.442) grey  2.1% ch 0.016 worst crash 35 g +x: the camera on 9.57 cav 1.00 (off) 0.1s
+it  62 beta    4 J   9.8026 vol 0.0120 (dil 0.0608 g -0.442) grey  2.1% ch 0.014 worst crash 35 g +x: the camera on 9.57 cav 1.00 (off) 0.2s
+it  63 beta    4 J   9.8026 vol 0.0121 (dil 0.0609 g -0.442) grey  2.1% ch 0.012 worst crash 35 g +x: the camera on 9.57 cav 1.00 (off) 0.1s
+it  64 beta    4 J   9.8026 vol 0.0121 (dil 0.0609 g -0.442) grey  2.1% ch 0.010 worst crash 35 g +x: the camera on 9.57 cav 1.00 (off) 0.2s
+it  65 beta    4 J   9.8026 vol 0.0121 (dil 0.0609 g -0.441) grey  2.1% ch 0.005 worst crash 35 g +x: the camera on 9.57 cav 1.00 (off) 0.2s
+it  66 beta    4 J   9.8026 vol 0.0121 (dil 0.0609 g -0.441) grey  2.1% ch 0.005 worst crash 35 g +x: the camera on 9.57 cav 1.00 (off) 0.1s
+it  67 beta    4 J   9.8026 vol 0.0121 (dil 0.0609 g -0.441) grey  2.1% ch 0.005 worst crash 35 g +x: the camera on 9.57 cav 1.00 (off) 0.2s
+it  68 beta    4 J   9.8026 vol 0.0121 (dil 0.0609 g -0.441) grey  2.1% ch 0.005 worst crash 35 g +x: the camera on 9.57 cav 1.00 (off) 0.2s
+it  69 beta    4 J   9.8026 vol 0.0121 (dil 0.0609 g -0.441) grey  2.1% ch 0.005 worst crash 35 g +x: the camera on 9.57 cav 1.00 (off) 0.2s
+it  70 beta    4 J   9.8026 vol 0.0121 (dil 0.0609 g -0.441) grey  2.1% ch 0.005 worst crash 35 g +x: the camera on 9.57 cav 1.00 (off) 0.2s
+it  71 beta    4 J   9.8026 vol 0.0121 (dil 0.0609 g -0.441) grey  2.1% ch 0.004 worst crash 35 g +x: the camera on 9.57 cav 1.00 (off) 0.1s
+it  72 beta    4 J   9.8026 vol 0.0121 (dil 0.0609 g -0.441) grey  2.1% ch 0.004 worst crash 35 g +x: the camera on 9.57 cav 1.00 (off) 0.1s
+it  73 beta    4 J   9.8026 vol 0.0121 (dil 0.0609 g -0.441) grey  2.1% ch 0.003 worst crash 35 g +x: the camera on 9.57 cav 1.00 (off) 0.1s
+it  74 beta    4 J   9.8026 vol 0.0121 (dil 0.0609 g -0.441) grey  2.1% ch 0.009 worst crash 35 g +x: the camera on 9.57 cav 1.00 (off) 0.2s
+it  75 beta    4 J   9.8026 vol 0.0121 (dil 0.0609 g -0.441) grey  2.1% ch 0.064 worst crash 35 g +x: the camera on 9.57 cav 1.00 (off) 0.2s
+layout: stopped (beta_stop) at it 75, beta 4, 10 s
+layout: beta 4 done: eroded design 1 bodies, main 100.0%; drawn bodies outside the main body: 0
+coarse stage done: 75 iterations, 26 s, peak 0.372804 GB
+cradle: grid (24, 40, 24) h 1.4 = 23,040 cells; design 5,497 (15.1 cm3), drawn 1,048, void 16,495
+  support default: 148 cells, 324 nodes
+layout: organic finish: drawn bodies kept as 2.5 mm functional skins (2.88 cm3); 0.00 cm3 of drawn volume opened to the design
+layout: min member 6.25 mm (rods), plates 5.68 mm, filter radius 6.44 mm = 4.60 cells, erosion depth 1.71 mm; volfrac 0.030 of 5,497 design cells
+layout: WARNING nearly mirrored in x (2.7% of passive cells differ): no symmetry
+layout: WARNING nearly mirrored in y (1.2% of passive cells differ): no symmetry
+layout: 2 drawn bodies (1,048 cells), held solid in every realization; eroded filter: masked
+layout: 7 load cases + 0 tie cases (0 bodies tied, 2 held by support 'default') + 0 gate ties + 6 held ties
+layout: 6 tie cases dropped; 1 drawn bodies held to body 1 by the connectivity row instead (limit 20.0 x the all-solid measure)
+layout: reachability OK: every drawn body can be joined by members of 6.25 mm
+fem: grid (24, 40, 24) = 23,040 elements, 26,712 active dofs; backend direct (direct estimate 0.1 GB, budget 11.8 GB)
+audit: memory: estimated peak 0.6 GB (held 0.25, factor 0.14, assembly 0.07, block 0.12, energies 0.01) for 7 cases on 26,712 active dofs (direct), limit 14 GB
+audit: memory: build from the envelope: estimated peak 0.4 GB (held 0.25, gate 0.12, mesh 0.0) for a 30.0 x 47.2 x 30.0 mm part (3 M gate cells at 0.25 mm; held + the larger of gate and mesh, one after the other), limit 14 GB
+cavity: no-sealed-void constraint on 6,545 cells (4,426 free nodes), T0 8.727
+audit: room_full 0.009 filled solid ('nod hard stop: SG90 stall 0.18 Nm into the stop + 6 g'), budget 3% of the room, uniformly thinned ~0.3
+layout: warm start from a (16, 24, 16) grid (h 2.8): mean x 0.006
+connect: 1 drawn bodies must join the hub through material; 6,545 cells, 7,040 free nodes, T0 0.03693
+layout: connectivity 660.02 (limit 20.0); hottest body 2 at 660.02
+memory: peak 0.6 GB after the first iteration (estimate 0.58 GB, limit 14 GB)
+it   1 beta    4 J  10.0000 vol 0.0234 (dil 0.1034 g +0.155) grey  6.6% ch 0.100 worst crash 35 g +x: the camera on 1.06e+03 cav 1.00 (off) 7.5s
+it   2 beta    4 J   9.9999 vol 0.0232 (dil 0.1027 g +0.147) grey  6.3% ch 0.100 worst crash 35 g +x: the camera on 1.06e+03 cav 1.00 (off) 7.3s
+it   3 beta    4 J   9.9998 vol 0.0230 (dil 0.1021 g +0.141) grey  6.1% ch 0.100 worst crash 35 g +x: the camera on 1.06e+03 cav 1.00 (off) 7.4s
