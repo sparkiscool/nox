@@ -20,6 +20,60 @@ Tags:
 - **E** estimate
 - **F** frame model
 
+## Bottom domes as feet (ladder row 17, Spark 3 Dec)
+
+Ask: the eight rim domes meet the ground like feet. All of them touch at once, the footprint stays wide, and they keep their crash job.
+
+Row 16 set each rim dome on the hull's normal, 60 deg off straight down, so a flat floor met it near its rim. Now each one points straight down, tipped 15 deg out (`FEET_TILT`). The roof domes stay 45 deg up and out.
+
+| | row 16 | row 17 |
+|---|---|---|
+| all-up g | 2107.6 | 2107.1 (-0.5) |
+| hover min (measured wash) | 10.50 | 10.51 |
+| feet touching a flat floor (within 0.5 mm) | 8 of 8 | 8 of 8 |
+| where the floor meets a foot | 60 deg off its axis, near the rim | 15 deg off its axis, on the crown |
+| footprint mm (x by y) | 644.0 x 568.9 | 644.5 x 568.7 |
+| tip angle deg (CG 93 mm up) | 71.1 | 71.2 |
+| 6 g flat landing (worst use) | 0.614 | 0.615 |
+| rough / side landing (worst use) | 0.710 / 0.476 | 0.726 / 0.467 |
+| T4 worst / mean / corner m/s | 2.18 / 2.50 / 1.12 | 2.13 / 2.50 / 1.12 |
+| T4 side / bottom / bottom corner m/s | 2.18 / 2.43 / 1.12 | 2.13 / 2.44 / 1.12 |
+| first hits on a dome (worst angle off its axis) | 48 of 48 (63.3 deg) | 52 of 52 (60.5 deg) |
+| dome proud of its node, mm (max) | 26.6 (30.0) | 24.6 (28.1) |
+| T5 L2 mount Hz | 104.4 | 104.4 |
+| T3 flight / crash worst | 0.71 / 12.78 | 0.73 / 12.78 |
+
+What it changes in a crash:
+- A bottom-corner hit now lands 57 to 60 deg off a foot's axis (14 to 20 deg in row 16). That is still on the dome, inside its 70 deg rim, and the corner speed holds at 1.12 m/s.
+- Straight down (0 deg tilt) was tried: corner hits then land 72 to 75 deg off the axis, past the rim, on the seat. At 15 deg every corner hit stays on a dome (tilts between were not run).
+- Side hits now meet the roof domes first. The side speed falls 2 % (2.18 to 2.13 m/s, limited by prop 1's clearance), the price of feet that stand flat.
+
+Checks: solid gate 0 fails on 45 prints, every print under 180, fit 0.3 mm3 (row 16's, at node RC), shell closed and mirror, CG 0.02 mm pack in. Rods to the bands 12.82 mm, props 39.3 mm behind the cage. Sensors (the hull moved with the domes): L2 9.3 mm inside (9.5), front cameras 9.0 (9.5), rear camera 4.9 (5.2), flow 58.0; L2 field 6.4 % cage (6.8: dome B7's share 1.3 to 0.9 %), 0 % props. No prop and no new member in any field. Probes FAIL as in row 16 (-165.7, reported). The swap path through the bottom opening is unchanged: the feet are on the rim nodes, outside the receiver + 30.
+
+## Domes sunk into the nodes: the study (ladder row 18, Spark 3 Dec, not kept)
+
+Ask: the domes stick out too far. Test orientations, sinking each dome into its node (a third, a half, two thirds of its height) and shorter rods. Every variant is a full build of row 17 with one change, measured on its own downwash. Data: `duet/results/overseer_domes_study.json`.
+
+| variant | g | hover min | dome proud of node mm | T4 worst / corner m/s | side m/s | first hits on a dome | rear camera depth mm | solid |
+|---|---|---|---|---|---|---|---|---|
+| row 16 (rim domes on the hull normal) | 2107.6 | 10.50 | 26.6 | 2.18 / 1.12 | 2.18 | 48 of 48 | 5.2 | pass |
+| **row 17: roof 45 up-out, feet 15 (kept)** | 2107.1 | 10.51 | 24.6 | 2.13 / 1.12 | 2.13 | 52 of 52 | 5.1 | pass |
+| roof on the local surface normal | 2106.7 | 10.51 | 26.1 | 2.10 / 1.12 | 2.10 | 44 of 52 (76 deg) | 5.1 | pass |
+| snapped (roof straight up, rim straight down) | 2104.7 | 10.52 | 23.9 | 1.14 / 1.12 | 2.03 | 36 of 52 (90 deg) | 4.6 | pass |
+| sunk 1/3 in a cup | 2153.9 | 10.20 | 14.6 | 2.11 / 1.10 | 2.11 | 52 of 52 | 1.7 | 9 nodes fail |
+| sunk 1/2 | 2189.1 | 9.99 | 10.9 | 2.10 / 1.10 | 2.10 | 52 of 52 | -0.1 | 6 nodes fail |
+| sunk 2/3 | 2215.5 | 9.83 | 7.3 | 2.09 / 1.09 | 2.09 | 52 of 52 | -1.8 | 9 nodes fail |
+| side flats 4.45 in (shorter rods) | 2106.8 | 10.51 | 24.6 | 1.97 / 1.13 | 1.97 | 52 of 52 | 5.1 | pass |
+| side flats in, rear 2 in, roof 4 down | 2105.6 | 10.51 | 24.6 | 2.00 / 1.13 | 2.00 | 52 of 52 | 5.2 | pass |
+
+Why the domes stay proud:
+- **The stroke is the crash speed.** Each dome has an 11 mm crush stroke over its 26 mm radius. Sinking it into a cup does not shorten the stroke, it only grows the node round it: a 1/3 cup adds 47 g (seats 96 to 158 g) and costs 0.3 min of hover for the same crash speeds.
+- **The cups break the rest.** The cup pulls the hull in, so the rear camera ends 1.7 mm inside the cage at 1/3 (3 needed) and outside it from 1/2. Where the dome's room cuts through the socket collars the nodes fail the solid gate (fragments, 1.1 mm walls). At 2/3 the flat floor meets one node before the feet (1 contact, tip 11 deg).
+- **Shorter rods buy nothing.** The side rods sit 17 mm from the prop bands; that slack is the side crash's prop clearance. Pulling the side flats in 4.45 mm saves 0.5 g of rod for an 8 % slower side hit (2.13 to 1.97). Pulling the roof down too puts rods 11.5 mm from the bands (12 rule).
+- **Orientation.** On the local surface normal, 8 of 52 first hits land past a dome's rim (76 deg off its axis). Snapped straight up, more roof domes meet a top hit at once and stop it harder, so the pack's latch gives first (top 1.14 m/s against 2.56). Only the row 17 orientation puts every first hit on a dome.
+
+The ladder carries the 1/3 cup as row 18, kept "no".
+
 ## L2 mount stiffened (ladder row 16)
 
 Ask: the L2 (head) mount's first held mode back over 100 Hz with room to spare, not by sitting on the 25 % head-energy line. Row 15 read 93.2 Hz, with two lower modes at 24 and 25 % head energy (60.9, 71.3 Hz) only just under the line.
