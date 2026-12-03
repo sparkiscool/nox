@@ -1,0 +1,107 @@
+"""Scout box pass checks on one built assembly (M, meshes as posed):
+
+  drop   the pack's swap: the cartridge, the pack and its plug leave straight down. Their plan outline (convex hull in x, y; the
+         snap arms and barbs as drawn, unsqueezed, so the check is conservative) swept down from the cartridge's top plate must
+         meet no part but the core (its keepers are the latch). Reports the least plan distance from that outline to any other
+         part below the plate (+ clear, - in the path) and which part. Mesh edges are sampled every 1 mm, so a rod crossing
+         under the outline counts even with no vertex there.
+  feet   it lands on its domes: for every direction within 20 deg of straight down, how far the domes reach past every other
+         part (+: a dome touches the ground first). Reports the least margin, its direction and the part that comes closest,
+         and the domes that touch a flat floor (within 1 mm of the lowest point).
+
+usage: python3 duet/scout/swapcheck.py <assembly.json> [out.json]
+"""
+import json, os, sys
+import numpy as np, trimesh
+from scipy.spatial import ConvexHull
+
+
+def load(ap):
+    root = ap[:ap.rindex("/duet/")] if "/duet/" in ap else ""
+    A = json.load(open(ap))
+    out = []
+    for p in A["parts"]:
+        f = p.get("mesh")
+        if not f:
+            continue
+        if not os.path.exists(f) and "/duet/" in f:
+            f = root + f[f.rindex("/duet/"):]
+        m = trimesh.load(f, force="mesh")
+        if p.get("pose"):
+            m.apply_transform(np.asarray(p["pose"], float))
+        out.append((p, m))
+    return A, out
+
+
+def samples(m, step=1.0):
+    V = np.asarray(m.vertices, float); E = m.edges_unique; a, b = V[E[:, 0]], V[E[:, 1]]
+    n = np.maximum(1, np.ceil(np.linalg.norm(b - a, axis=1) / step).astype(int))
+    pts = [V]
+    for k in np.unique(n[n > 1]):
+        sel = n == k; t = (np.arange(1, k) / k)[None, :, None]
+        pts.append((a[sel][:, None] + (b[sel] - a[sel])[:, None] * t).reshape(-1, 3))
+    return np.vstack(pts)
+
+
+def seg_dist(P, poly):
+    """least distance from each 2D point to a closed polygon's edges, and inside (even-odd)"""
+    d = np.full(len(P), np.inf); inside = np.zeros(len(P), bool)
+    for i in range(len(poly)):
+        a, b = poly[i], poly[(i + 1) % len(poly)]
+        ab = b - a; t = np.clip(((P - a) @ ab) / (ab @ ab), 0, 1)
+        d = np.minimum(d, np.linalg.norm(P - (a + t[:, None] * ab), axis=1))
+        cr = (a[1] > P[:, 1]) != (b[1] > P[:, 1])
+        xi = a[0] + (P[:, 1] - a[1]) * (b[0] - a[0]) / (b[1] - a[1] + 1e-12)
+        inside ^= cr & (P[:, 0] < xi)
+    return d, inside
+
+
+def drop(parts):
+    sw = [m for p, m in parts if p.get("swap")]
+    V = np.vstack([m.vertices for m in sw])
+    poly = V[ConvexHull(V[:, :2]).vertices][:, :2]
+    bat = [m for p, m in parts if p.get("swap") and p["name"].startswith("battery")][0]
+    zcut = float(bat.vertices[:, 2].max()) + 2.5                    # the cartridge's top plate (over the pack's top)
+    best = (np.inf, None, None)
+    for p, m in parts:
+        if p.get("swap") or p["name"] == "core":
+            continue
+        S = samples(m); S = S[S[:, 2] < zcut]
+        if not len(S):
+            continue
+        d, ins = seg_dist(S[:, :2], poly)
+        s = np.where(ins, -d, d)
+        i = int(np.argmin(s))
+        if s[i] < best[0]:
+            best = (float(s[i]), p["name"], S[i].round(1).tolist())
+    return dict(clear_mm=round(best[0], 2), part=best[1], at=best[2], z_from=round(zcut, 1),
+                outline=poly.round(1).tolist(), pass_=bool(best[0] >= 0.0))
+
+
+def feet(parts, cone_deg=20.0, n=400):
+    k = np.arange(n) + 0.5; ph = np.arccos(1 - (1 - np.cos(np.radians(cone_deg))) * k / n); th = np.pi * (1 + 5 ** 0.5) * k
+    D = np.stack([np.sin(ph) * np.cos(th), np.sin(ph) * np.sin(th), -np.cos(ph)], 1)
+    D = np.vstack([[0, 0, -1.0], D])
+    domes = [(p, m) for p, m in parts if p["name"].startswith("dome ")]
+    other = [(p, m) for p, m in parts if not p["name"].startswith("dome ")]
+    hd = np.max(np.vstack([m.vertices for _, m in domes]) @ D.T, axis=0)
+    ho = np.full(len(D), -np.inf); who = np.empty(len(D), object)
+    for p, m in other:
+        h = np.max(m.vertices @ D.T, axis=0); up = h > ho
+        ho[up] = h[up]; who[up] = p["name"]
+    mg = hd - ho; i = int(np.argmin(mg))
+    zlow = min(float(m.vertices[:, 2].min()) for _, m in domes)
+    touch = [p["name"][5:] for p, m in domes if m.vertices[:, 2].min() <= zlow + 1.0]
+    return dict(margin_mm=round(float(mg[i]), 2), dir=D[i].round(3).tolist(), closest_part=who[i], down_margin_mm=round(float(mg[0]), 2),
+                down_closest=who[0], lowest_dome_z=round(zlow, 2), floor_domes=touch, pass_=bool(mg[i] >= 0.0))
+
+
+if __name__ == "__main__":
+    ap = os.path.abspath(sys.argv[1])
+    A, parts = load(ap)
+    res = dict(drop=drop(parts), feet=feet(parts))
+    print(f"drop path: {res['drop']['clear_mm']:+.2f} mm in plan ({res['drop']['part']}); feet: domes ahead by "
+          f"{res['feet']['margin_mm']:+.2f} mm within 20 deg of down ({res['feet']['closest_part']}), {res['feet']['down_margin_mm']:+.2f} "
+          f"straight down; floor domes {res['feet']['floor_domes']}")
+    if len(sys.argv) > 2:
+        json.dump(res, open(sys.argv[2], "w"), indent=1)

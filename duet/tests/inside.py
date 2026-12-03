@@ -4,7 +4,7 @@ thing that hits same thing with the lidar i want it to be as inside the cage as 
 For each sensor part: how far its outermost point sits inside the convex hull of the cage (every role "cage" part: nodes, rods,
 domes). A flat wall coming from any direction meets the hull first, so a sensor whose every point is d mm inside the hull is
 reached only after the cage gives d mm (d >= 3: cage first, the repo's DEFAULT margin). Negative d: the sensor pokes out of the
-hull by that much and is first contact from some direction. Also: the hull's outline seen from above and from the side, and each
+hull by that much and is first contact from some direction. Also: the hull's outline seen from above, from the side and from the front, and each
 sensor's centre, for the page's drawing. M (meshes as posed in the assembly).
 
 usage: python3 duet/tests/inside.py <assembly.json> '<["sensor part", ...]>' [out.json]
@@ -43,7 +43,7 @@ def outline(ix, iy):
     return [[round(float(hull.vertices[i, ix]), 1), round(float(hull.vertices[i, iy]), 1)] for i in h.vertices]
 
 
-res = dict(hull=dict(top=outline(0, 1), side=outline(0, 2), volume_L=round(hull.volume / 1e6, 3)), sensors={})
+res = dict(hull=dict(top=outline(0, 1), side=outline(0, 2), front=outline(1, 2), volume_L=round(hull.volume / 1e6, 3)), sensors={})
 for n in names:
     p = parts.get(n)
     m = mesh(p) if p else None

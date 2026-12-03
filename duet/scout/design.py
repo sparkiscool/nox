@@ -106,7 +106,8 @@ P = dict(
 # stay and take the crash energy, the cage is sized for occasional collisions. Each step is one switch, on in this order;
 # DUET_LADDER=<n> builds with the first n steps only, DUET_NO_DOMES=1 the domes-off reference (duet/scout/WEIGHT.md, weight_ladder.json)
 LADDER = ("slim_nodes", "cage_v2", "light_parts", "cage_tune", "carbon_tube", "fast_swap",
-          "top_square", "keel_back", "materials", "cf_pods")   # the last two: Spark's cage pass (2 Dec, WEIGHT.md "Top"); DUET_DOME_FIRST=1 the dome-first concept
+          "top_square", "keel_back", "materials", "cf_pods",   # materials, cf_pods: Spark's cage pass (2 Dec, WEIGHT.md "Top"); DUET_DOME_FIRST=1 the dome-first concept
+          "box_case")                                        # Spark 3 Dec: the box case, no keel, flat roof (WEIGHT.md "Box pass")
 STEPS = set(LADDER[:int(os.environ.get("DUET_LADDER", len(LADDER)))])
 if "slim_nodes" in STEPS:                          # the least wall the print rule allows round every socket bore
     P.update(SOCKET_WALL=2.0)
@@ -168,6 +169,54 @@ if V2 and os.environ.get("DUET_DOME_FIRST"):       # Spark 2 Dec: "structured in
              SPOKES=True,                          # each side and rear axis dome straight into the core (in the free cross)
              TOP_MID=(1, 3, 5, 7), TOP_NOPOST=(7,), # the front edge split too, its node on a spoke (no post: the camera's view)
              HUB_RISE=60.0, TOP_SPOKES=("T0", "T2", "T4", "T6", "M7"))
+# Box pass (Spark 3 Dec: "get rid of that bottom part and have the shape be more rectangular like the overseer ... no need for
+# taper unless it saves weight"; "the shape to be justified ... whatever is most friendly towards our goals"; "wtf is that cone
+# shaped head"). Step 11 drops the keel (its 4 nodes and domes, the keel ring, its ties and the floor band round it) and closes
+# the cage with a square bottom ring under the pack, the Overseer's way: the ring is the swap opening (the pack drops straight
+# down through it) and its 8 domes are the feet. DUET_SHAPE picks the body (keel = step 10, box = vertical sides, taper = the
+# pick), DUET_ROOF the roof (cone, lowhub, flat); every variant tried is a row of weight_ladder.json with its env (WEIGHT.md
+# "Box pass"). The pick, from those rows (Spark's order: weight and hover, thrust blocked, crash, sensor views):
+#   BOX     bs the ring's half size, zb its height, down the bottom domes' axis below the horizontal. zb -58: the ring under the
+#           pack (soles -57); at -40 the pack hangs 15 under it and the probes reach the battery past the bottom domes (-50 mm)
+#   taper   bs 136 (the top square 148): 2.7 g lighter than vertical sides, and the flat-drop worst hit 2.55 to 3.15 m/s (the pod
+#           fans to the bottom ring get shorter). 136 is the deepest that builds and keeps every rod 12 from the discs: 131 reads
+#           11.99, 132 to 135 leave a sealed sliver in a corner node's dome seat
+#   arms    the side arms only (CS, sockets 16 under the deck): the end-face arms (CA) put the pods' plan area under the discs
+#   ties    the core straight out to the side and rear bottom mids, 6 x 4 tube (3 mm: side hit 1.96 m/s, first mode 92 Hz with
+#           no rear ties): CW from the core's floor edge (z -13, over the cartridge's top plate) to B1 / B5; CQ from the rear
+#           holder to B3 (no lug: a lug from the core's box runs through the panel XT60), at y 13 where its node fuses into the
+#           rear keeper's 3.5 post (at y 10 it hangs on the 3.0 plate alone and the solid check reads a neck; y 18 on a lug:
+#           +0.4 % wash)
+#   fans    3 rods a pod out to the bottom ring (2 a pod: the corner hit falls to 1.3 m/s)
+#   top     the front edge split too (M7, no post: the camera's window, an opening of the shell), a spoke to every top node;
+#           HUB_X 6 so the flat hub's ties clear the FC
+#   roof    "flat": the hub in the top square's plane, its dome the one bump on it. On this body the 60 mm cone and a 25 mm hub
+#           buckle a spoke in the 35 g corner hit (T3 over 1: the ladder's reject rule), weigh more and crash worse
+BOX_BODY = dict(KEEL=None, EXTRA_TIES=(), V2_ARMS=("CS",), CS_Z=-16.0, HUB_X=6.0,
+                BOX=dict(bs=148.0, zb=-58.0, down=45.0),
+                FLOOR_FAN=(("P0", "B7"), ("P0", "B0"), ("P0", "B1"), ("P1", "B1"), ("P1", "B2"), ("P1", "B3")),
+                TOP_MID=(1, 3, 5, 7), TOP_NOPOST=(7,), TOP_SPOKES=("T0", "T2", "T4", "T6", "M1", "M3", "M5", "M7"),
+                CORE_TIES=(("CW", (0.0, 18.0, -13.0), "B1"), ("CQ", (-86.0, 13.0, -5.0), "B3", False)),
+                FLOOR_TUBES=(("B1", "CW"), ("B5", "CWr"), ("B3", "CQ"), ("B3", "CQr")))
+TAPER = dict(BOX_BODY, BOX=dict(BOX_BODY["BOX"], bs=136.0))
+# Options kept for later passes (each tried, WEIGHT.md "Box pass"): M7_Z drops the front top mid into a brow over the camera
+# (camera ball 110.7 to 49.7 mm, but the R0-M7 spoke comes 7.3 from the discs and R0-T6 buckles, T3 1.42); BOX x7 the nose
+# bottom node's own reach (148: the camera 23.0 deep against 14.8, ball 112 against 120+, for +0.3 g and -0.01 min; 156:
+# 25.6 and 89 for +0.6 g); BOX z7 its own height; ROOF_RODS extra roof rods; HUB_TIES False the hub not tied to the core
+# (first mode 67 Hz); KEEL_LUGS True keeps the keel's tie lugs on the core with no keel (+0.7 g, as the first box rows built).
+SHAPES = dict(
+    keel=None,                                                             # step 10, the keel build
+    box=BOX_BODY,                                                          # vertical sides (the ring 148)
+    taper=TAPER,                                                           # step 11, the pick: the ring 12 in a side
+    box0=dict(KEEL=None, BOX=dict(bs=148.0, zb=-40.0, down=45.0), EXTRA_TIES=(), V2_ARMS=("CA", "CS"),   # the first cut, on
+              FLOOR_FAN=(("P0", "B7"), ("P0", "B0"), ("P0", "B1"), ("P1", "B1"), ("P1", "B2"), ("P1", "B3"))),  # step 10's top
+)
+SHAPE = os.environ.get("DUET_SHAPE", "taper" if "box_case" in STEPS else "keel")
+if V2 and SHAPES.get(SHAPE):
+    P.update(SHAPES[SHAPE])
+ROOF = os.environ.get("DUET_ROOF", "flat" if V2 and SHAPES.get(SHAPE) and "box_case" in STEPS else "cone")
+if V2:                                             # cone: step 7's 60 mm hub; lowhub 25; flat 0 (the hub in the top's plane)
+    P.update(HUB_RISE=dict(cone=P["HUB_RISE"], lowhub=25.0, flat=0.0)[ROOF])
 if os.environ.get("DUET_P"):                       # a variant: JSON of P keys to override (experiments only)
     P.update(json.loads(os.environ["DUET_P"]))
 if os.environ.get("DUET_NO_DOMES"):
@@ -214,6 +263,9 @@ def cap_dir(n, q):
         return np.array([0.0, 0.0, 1.0])
     if n[0] == "T":
         u = np.array([q[0] / r, q[1] / r, 0.7])
+    elif n[0] == "B" and P.get("BOX"):            # box: the bottom ring's domes are the feet, down and out
+        b = np.radians(P["BOX"]["down"])
+        u = np.array([q[0] / r * np.cos(b), q[1] / r * np.cos(b), -np.sin(b)])
     elif n[0] == "B":
         u = np.array([q[0] / r, q[1] / r, -0.5])
     else:                                         # keel: down, tilted out by KEEL_TILT so the dome clears the pack's drop path
@@ -258,11 +310,21 @@ def build(p=P, outdir=None):
         D.node(f"T{k}", [x, y, p["ZT"]], "cage")
     tops = [f"T{k}" for k in range(8) if f"T{k}" in D.nodes]
     for b_ in (p.get("TOP_MID") or ()) if sq else ():   # a node mid-way on a square edge, over its flat's bottom node B_b
-        D.node(f"M{b_}", (D.nodes[f"T{b_ - 1}"]["p"] + D.nodes[f"T{(b_ + 1) % 8}"]["p"]) / 2, "cage")
+        q = (D.nodes[f"T{b_ - 1}"]["p"] + D.nodes[f"T{(b_ + 1) % 8}"]["p"]) / 2
+        if b_ == 7 and p.get("M7_Z") is not None:      # the front mid dropped (a brow over the camera)
+            q[2] = p["M7_Z"]
+        D.node(f"M{b_}", q, "cage")
     mids = (oc + np.roll(oc, -1, axis=0)) / 2
+    bx = p.get("BOX")
     for k, (x, y) in enumerate(mids):
         if p.get("BOT_AXIS") and k % 2 == 0:     # dome-first: the bottom ring's nodes on the axes only (between the discs);
             continue                             # the ring runs from axis node to axis node through the pods (FLOOR_FAN)
+        if bx:                                   # box: a square ring (corners B0 B2 B4 B6, mids on the axes) at zb
+            x, y = (np.sign(v) * bx["bs"] if abs(v) > 1.0 else 0.0 for v in (x, y))
+            if k == 7 and bx.get("x7") is not None:        # the nose mid's own reach (x7), out under the camera's window
+                x = bx["x7"]
+            D.node(f"B{k}", [x, y, bx.get("z7", bx["zb"]) if k == 7 else bx["zb"]], "cage")   # (z7: the front mid's own height)
+            continue
         D.node(f"B{k}", [x, y, p["B7_Z"] if k == 7 else p["ZB"]], "cage")
     rd = p["RD"]
     xr2 = -p["RD_REAR"]                          # the rear tie: CR2 to R2 >= 33 mm of carbon, through the free cross
@@ -277,8 +339,8 @@ def build(p=P, outdir=None):
     for k in p.get("RING_M") or ():                     # a node mid-way along a long ring edge (splits the roof's and the side's cells)
         q = (oc[k] + oc[(k + 1) % 8]) / 2
         D.node(f"M{k}", [q[0], q[1], p["ZT"]], "cage")
-    kf, kr = PK["x"] + PK["L"] / 2 + K["gap"], PK["x"] - PK["L"] / 2 - K.get("gap_rear", K["gap"])
-    for k, (sx, sy) in enumerate(QUADS):
+    for k, (sx, sy) in enumerate(QUADS if K else ()):   # no keel in the box pass (P KEEL None)
+        kf, kr = PK["x"] + PK["L"] / 2 + K["gap"], PK["x"] - PK["L"] / 2 - K.get("gap_rear", K["gap"])
         D.node(f"K{k}", [kf if sx > 0 else kr, sy * (K["y"] if sx > 0 else K.get("y_rear", K["y"])), K["z"]], "cage")
     for k, f in enumerate(p.get("FLOOR_F") or []):
         D.node(f"F{2 * k}", f, "cage")
@@ -309,6 +371,10 @@ def build(p=P, outdir=None):
             D.node("CQ", [x0, 0.0, z0 + 14.0], "core", body="core")      # rear face centre, above the rear arm sockets' line
         for k, sy in ((1, 1), (3, -1)):
             D.node(f"CW{k}", [6.0, sy * cy, z0 - 2.0], "core", body="core")  # under the side edge, ahead of the pack   # front V brace: both front keel nodes to the core's bottom centre
+    for nm, q, *_ in p.get("CORE_TIES") or ():      # box: the core's own ties out to the cage (left half and centre; mirrored)
+        D.node(nm, q, "core", body="core")
+        if abs(q[1]) > 1e-6:
+            D.node(nm + "r", [q[0], -q[1], q[2]], "core", body="core")
     zpod = p["PROP_Z"] - p["MOTOR_H"] - p["PAD_T"] - 4.0
     for k, (sx, sy) in enumerate(QUADS):
         D.node(f"P{k}", [sx * A, sy * A, zpod], "cage" if V2 else "pod", material=p.get("POD_MAT", "pctg"))   # v2: a floor node
@@ -349,6 +415,8 @@ def build(p=P, outdir=None):
         for n_ in tops + [n for n in D.nodes if n[0] == "M"]:
             if n_ in (p.get("TOP_SPOKES") or tops):
                 D.member("R0", n_, p["CAGE_SECTION"], "cage")
+        for a_, b_ in p.get("ROOF_RODS") or ():  # box pass: roof rods between top nodes (a diamond over the mids)
+            D.member(a_, b_, p["CAGE_SECTION"], "cage")
     else:
         add_sym(half_mirror(roof))
     if sq:                                      # four corner nodes: the top ring a square, each corner down to its chamfer's
@@ -380,9 +448,6 @@ def build(p=P, outdir=None):
         D.member(f"B{k}", f"T{(k + 1) % 8}", p["CAGE_SECTION"], "cage")
         D.member(f"B{k}", f"B{(k + 1) % 8}", p["CAGE_SECTION"], "cage")
     # floor: the band between the bottom ring and the keel rectangle (the keel ring stays open for the pack's swap)
-    kx = sorted({float(D.nodes[f"K{k}"]["p"][0]) for k in range(4)})
-    ky = abs(float(D.nodes["K0"]["p"][1]))
-    outside_keel = lambda q: not (kx[0] < q[0] < kx[1] and -ky < q[1] < ky)
     if V2:
         # v2 floor: each pod (on its motor's axis, in the bell's shadow) is the hub of a fan out to the bottom ring and in to the
         # keel, so every floor rod under a disc leaves it radially from the bell (the shortest path through the slipstream) and the
@@ -394,19 +459,24 @@ def build(p=P, outdir=None):
             D.member(a_, b_, p["CAGE_SECTION"], "cage")
             D.member(mirror[a_], mirror[b_], p["CAGE_SECTION"], "cage")
     else:
+        kx = sorted({float(D.nodes[f"K{k}"]["p"][0]) for k in range(4)})
+        ky = abs(float(D.nodes["K0"]["p"][1]))
+        outside_keel = lambda q: not (kx[0] < q[0] < kx[1] and -ky < q[1] < ky)
         add_sym(half_mirror([n for n in D.nodes if n[0] in "BKF" and n[1:].isdigit()], keep=outside_keel))
-    for k in range(4):
+    for k in range(4 if K else 0):
         D.member(f"K{k}", f"K{(k + 1) % 4}", p["CAGE_SECTION"], "cage")
     # ties: each roof diamond node straight down to the core in its own axis plane (the free cross: clear of every prop),
     # each keel node up to the core's bottom corner
     for k in range(4):
         if not V2:
             D.member(f"R{k}", f"CR{k}", p["TIE_SECTION"], "tie")
-        D.member(f"K{k}", f"CB{k}", p["STRUCT_SECTION"] or "rod3s", "tie")
+        if K:
+            D.member(f"K{k}", f"CB{k}", p["STRUCT_SECTION"] or "rod3s", "tie")
     st = p["STRUCT_SECTION"] or "rod3"
     if V2:                                      # the hub down to the deck's front and rear tie bosses (a V in the centre plane)
-        D.member("R0", "CR0", st, "tie")
-        D.member("R0", "CR2", st, "tie")
+        if p.get("HUB_TIES", True):             # (box pass: the roof as a cap only, its hub not tied down to the core)
+            D.member("R0", "CR0", st, "tie")
+            D.member("R0", "CR2", st, "tie")
         for a_, b_ in p.get("EXTRA_TIES", ()):
             D.member(a_, b_, st, "tie")
     # front V brace (the keel's side racking into axial load; ahead of the pack, so the swap opening stays clear)
@@ -415,8 +485,13 @@ def build(p=P, outdir=None):
             D.member("B3", "CQ", st, "tie")
         D.member("B1", "CW1", st, "tie")
         D.member("B5", "CW3", st, "tie")
-    D.member("K0", "CM", st, "tie")
-    D.member("K3", "CM", st, "tie")
+    if K:
+        D.member("K0", "CM", st, "tie")
+        D.member("K3", "CM", st, "tie")
+    for nm, q, to, *_ in p.get("CORE_TIES") or ():
+        D.member(to, nm, st, "tie")
+        if abs(q[1]) > 1e-6:
+            D.member(mirror[to], nm + "r", st, "tie")
     D.member("CH", "HB", "tube64", "boom")
     D.member("CB0", "HL", st, "head")
     D.member("CB3", "HR", st, "head")
@@ -719,7 +794,8 @@ def make_parts(D, props, p):
     # roof tie bosses: drawn posts (6 x 6) from the grid up to each boss
     cr = [D.nodes[f"CR{k}"]["p"] if f"CR{k}" in D.nodes else None for k in range(4)]
     tie_posts = [G.rbox([cr[0][0] - 3, -3, min(z1 - 4, cr[0][2] - 3)], [cr[0][0] + 3, 3, max(z1, cr[0][2])], 1.0),
-                 G.rbox([cr[2][0] - 3, -3, min(z1 - 2, cr[2][2] - 3)], [cr[2][0] + 3, 3, max(z1, cr[2][2])], 1.0)]
+                 G.rbox([cr[2][0] - 3, -3, min(z1 - 2, cr[2][2] - 3)], [cr[2][0] + 3, 3, max(z1, cr[2][2])], 1.0)] \
+        if p.get("HUB_TIES", True) else []
     for k in [k for k in (1, 3) if cr[k] is not None]:
         sy = np.sign(cr[k][1])
         lo_y, hi_y = sorted([sy * 4.0, cr[k][1] + sy * 3])
@@ -736,12 +812,22 @@ def make_parts(D, props, p):
     cbz, cby = p["CB_REAR"]["z"], p["CB_REAR"]["y"]
     cbx = x0 + p["CB_REAR"]["dx"]
     lugs = [G.rbox([cbx - 4.0, min(sy * (cy - 4.0), sy * cby), cbz - 4.0], [cbx + 4.0, max(sy * (cy - 4.0), sy * cby), cbz + 4.0], 1.0)
-            for sy in (1, -1)]                                          # 8 x 8 lugs off the rear corner columns to the keel ties
+            for sy in (1, -1)] if p.get("KEEL") or p.get("KEEL_LUGS", "box_case" not in STEPS) else []   # 8 x 8 lugs off
+                                                                        # the rear corner columns to the keel ties (step 11: none
+                                                                        # with no keel, 0.7 g; KEEL_LUGS true keeps them, as the
+                                                                        # box pass's first variant rows were built)
+    for nm, q, _, *lug in p.get("CORE_TIES") or ():   # box: a node off the core's faces stands on an 8 x 8 lug from the nearest
+        if lug and not lug[0]:                       # face of the core's box (a 4th item False: the node sits on a printed part of
+            continue                                 # the core outside that box, the rear holder's plate, and fuses into it)
+        for qq in ([q, [q[0], -q[1], q[2]]] if abs(q[1]) > 1e-6 else [q]):
+            qq = np.asarray(qq, float); c = np.clip(qq, [x0, -cy, z0], [x1, cy, z1])
+            if np.linalg.norm(qq - c) > 2.0:
+                lugs.append(G.hull([G.box(c - 4.0, c + 4.0), G.box(qq - 4.0, qq + 4.0)]))
     sol += [deck, floor, seat_bar, cone, flow_land] + deck_ties + grid + rails + cs_pads + fc_posts + tie_posts + lugs
     if FAST_SWAP:
         sol += swap_drone_side(p, x0, x1, cy, z0)
     for n, v in D.nodes.items():
-        if v["body"] == "core":
+        if v["body"] == "core" and any(n in (m["a"], m["b"]) for m in D.members):   # (the box leaves the keel's lugs bare)
             sol.append(D.build_node(n))
     core = G.union(sol)
     cuts = [G.cyl([sx * 12.75, sy * 12.75, z1 - 3], [sx * 12.75, sy * 12.75, z1 + 4], 1.6) for sx in (1, -1) for sy in (1, -1)]
@@ -995,7 +1081,8 @@ def main():
     tc = [0.0, 0.0, 0.0]
     cnodes = [n for n, v in D.nodes.items() if v["kind"] == "bumper"] + [n for n, v in D.nodes.items() if v["kind"] == "cage" and not capped(n)]
     frame_extra = dict(
-        landing_nodes=[f"UK{k}" if capped(f"K{k}") else f"K{k}" for k in range(4)],
+        landing_nodes=([f"UK{k}" if capped(f"K{k}") else f"K{k}" for k in range(4)] if p.get("KEEL") else
+                       [f"UB{k}" if capped(f"B{k}") else f"B{k}" for k in range(8)]),   # box: the bottom ring's domes are the feet
         contact_nodes=cnodes,
         contact_reach=[(cap_dir(n[1:], D.nodes[n[1:]]["p"]) * (D.extra["domes"][n[1:]]["R"] - 0.2)).round(3).tolist() if D.nodes[n]["kind"] == "bumper"
                        else [0.0, 0.0, 0.0] for n in cnodes],      # each dome's crown (the face a crash touches); loads go in at the nodes
@@ -1009,7 +1096,11 @@ def main():
                 dict(part="camera Arducam 12MP (metal case)", axis=[1, 0, 0], half_angle_deg=30.0, field=True)]
     man, fr = D.write(tc, dict(motor="EMAX ECO II 2004", kv=3000, prop="Gemfan Hurricane SL 5125", cells=4, pack_mAh=1500, pack_Wh=22.2),
                       [dict(name="FC", part="core", min_hz=100), dict(name="camera", part="head frame", min_hz=100)],
-                      cage_open=[dict(ring=[f"K{k}" for k in range(4)])], openings=openings, frame_extra=frame_extra)
+                      cage_open=[dict(ring=[f"K{k}" for k in range(4)] if p.get("KEEL") else [f"B{k}" for k in range(8)])] + (
+                          # the camera's window: the front face's top triangle T0 T6 B7, its top edge split at M7 (no post down
+                          # its middle: the camera's view), so the shell check sees a 4-node ring there, not a rod triangle
+                          [dict(ring=["T0", "M7", "T6", "B7"])] if "M7" in D.nodes and 7 in (p.get("TOP_NOPOST") or ()) else []),
+                      openings=openings, frame_extra=frame_extra)
     printed = sum(r["mass_g"] for r in D.parts if r.get("printed"))
     carbon = sum(r["mass_g"] for r in D.parts if r["material"] == "carbon")
     print(f"all-up {m:.1f} g  CG {np.round(cg, 2)}  printed {printed:.1f} g  carbon {carbon:.1f} g  pack {pack_m:.0f}  core {core_m:.0f}")
