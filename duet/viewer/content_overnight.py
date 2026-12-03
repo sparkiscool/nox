@@ -129,10 +129,14 @@ def main():
     n_topo = sum(1 for b in board if b[1] == "topology")
     swapped = sorted({s["part"] for s in sw.get("swapped", [])})
 
+    prs = ld("duet/scout/print/print.json") or {}
+    heavy = [r for r in prs.get("files", []) if r["support_g_E"] > 0.25 * r["grams"]]
+    hv = ", ".join(f'{r["name"]} (about {r["support_g_E"]:.0f} g of supports for {r["grams"]:.0f} g)' for r in heavy)
     lede = (f"The Scout is drawn and solid-checked, every printed part: {f1(F.get('mass'))} g, {f1(F.get('hover'), 2)} min hover, "
             f"every electronic on a drawn mount at its maker's size, every one of the {sc.get('n', 0)} screws with room for its head "
             f"and a straight key path ({sc.get('n_pass', 0)} of {sc.get('n', 0)}). Carbon to buy: {packs} packs of the 3 mm tube, "
-            f"the spare included. Nothing in the checks blocks printing; {n_np} part sizes are not published by the makers, so print "
+            f"the spare included. Nothing in the checks blocks printing"
+            + (f", but the slicer has to confirm the supports on {hv}" if heavy else "") + f"; {n_np} part sizes are not published by the makers, so print "
             f"the coupons first and measure. Topology: "
             + (f"{', '.join(swapped)} print as the topology result; the rest print as drawn, where the drawn part already passes and "
                f"the topology result only added grams." if swapped else "still running."))
@@ -146,7 +150,8 @@ def main():
         "120 GPa (as drawn), 1.6 means 105; more than 1.6 and the roof spokes and side diagonals go to 6 x 4.",
         "Does the FC have a 12 V pad? If it does, the step-down and its pocket come out.",
         "Socket bores: coupon 00 first; its answer sets the bore of every other print.",
-    ]))
+    ] + ([f"Supports (estimate, the slicer decides): {hv}. Each is already on its best print direction; slice these first, "
+          "and keep the supports out of the sockets."] if heavy else [])))
     groups.append(dict(title="Carbon to buy", headers=["Stock", "Rods", "Cut mm", "Sticks", "Packs"],
                        rows=[[rr.get("stock", "3 mm"), rr.get("count"), f1(rr.get("total_cut_mm"), 0), rr.get("sticks"),
                               f'{rr.get("packs_of_8")} + 1 spare = {packs}'],
