@@ -2012,9 +2012,9 @@ def make_parts(D, props, p):
     if p.get("REAR_PRINTED"):                    # step 17: the rear foot's struts printed, lapped onto the core's tongues
         rf = rear_foot(D, p)
         sol += rf[0]; em_cut = list(em_cut) + rf[1]
-        if D.extra.get("ubec_box"):              # the core's tongues and their lug cubes stop at the UBEC tray's floor (they stood
-            lo_, hi_ = D.extra["ubec_box"]       # 0.15 to 0.6 into the UBEC's bottom; the fit check read 16.6 mm3)
-            em_cut.append(G.box([lo_[0] - 0.15, lo_[1] - 0.15, lo_[2]], [hi_[0] + 0.15, hi_[1] + 0.15, hi_[2] + 2.0]))
+    if D.extra.get("ubec_box"):                  # the CQ lug cubes (and from step 17 the core's tongues) stop at the UBEC tray's
+        lo_, hi_ = D.extra["ubec_box"]           # floor: they stood up to 0.6 into the UBEC's bottom (fit 65.2 mm3 at step 16,
+        em_cut = list(em_cut) + [G.box([lo_[0] - 0.15, lo_[1] - 0.15, lo_[2]], [hi_[0] + 0.15, hi_[1] + 0.15, hi_[2] + 2.0])]   # 16.6 at 17)
     core = G.union(sol + merged)
     if EM:                                       # step 16: the M3 inserts' bores, O4.0 x 7 from the posts' tops (Ruthex, on hand)
         fp = p["FC_POST"]
@@ -2200,7 +2200,11 @@ def make_parts(D, props, p):
     # ---- carbon (rods trimmed to their socket bottoms)
     rows = D.carbon()
     st_sec = SECTIONS[p["STRUCT_SECTION"] or "rod3"]
-    rsec = lambda role: SECTIONS[p["CAGE_SECTION"]] if role == "cage" else st_sec
+    def rsec(role):                     # the role's own section, from its rows (the ties B1-CW / B5-CWr are 6 x 4 tubes: before
+        secs = {r["section"] for r in rows if r["role"] == role}      # 3 Dec they were labelled and drawn as the small tube)
+        if len(secs) == 1:
+            return SECTIONS[secs.pop()]
+        return SECTIONS[p["CAGE_SECTION"]] if role == "cage" else st_sec
     rlabel = lambda role: (f"tubes {rsec(role)['d_out']:.3g} x {rsec(role)['d_in']:.3g}" if rsec(role)["d_in"] > 0
                            else f"rods {rsec(role)['d_out']:.3g}")
     for role in ("cage", "tie", "arm", "boom", "head"):

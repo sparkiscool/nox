@@ -87,7 +87,7 @@
    40.0
   ],
   [
-   10.0,
+   18.0,
    18.0,
    -16.0
   ],
@@ -97,27 +97,27 @@
    -18.0
   ],
   [
-   -35.78,
+   -18.0,
    18.0,
    -16.0
   ],
   [
-   -55.78,
+   -62.85,
    22.0,
    0.5
   ],
   [
-   -35.78,
+   -18.0,
    -18.0,
    -16.0
   ],
   [
-   -55.78,
+   -62.85,
    -22.0,
    0.5
   ],
   [
-   10.0,
+   18.0,
    -18.0,
    -16.0
   ],
@@ -144,12 +144,12 @@
   [
    0.0,
    18.0,
-   -13.0
+   -18.0
   ],
   [
    0.0,
    -18.0,
-   -13.0
+   -18.0
   ],
   [
    -86.0,
@@ -167,13 +167,13 @@
    -3.7
   ],
   [
-   -72.0,
-   72.0,
+   -72.354,
+   72.354,
    -3.7
   ],
   [
-   -72.0,
-   -72.0,
+   -72.354,
+   -72.354,
    -3.7
   ],
   [
@@ -262,17 +262,12 @@
    -58.193
   ],
   [
-   6.0,
-   0.0,
-   40.2
-  ],
-  [
-   -41.78,
+   -48.85,
    0.0,
    -39.444
   ],
   [
-   -41.78,
+   -48.85,
    0.0,
    -39.444
   ]
@@ -330,7 +325,6 @@
   "UB5",
   "UB6",
   "UB7",
-  "UR0",
   "PACK",
   "SEAT"
  ],
@@ -375,7 +369,6 @@
   "head",
   "head",
   "head",
-  "bumper",
   "bumper",
   "bumper",
   "bumper",
@@ -500,27 +493,51 @@
    "material": "pctg",
    "strength_MPa": 35.9
   },
+  "bar1010": {
+   "E": 1722.0,
+   "G": 637.7777777777777,
+   "A": 100.0,
+   "I": 833.3333333333334,
+   "J": 1406.0,
+   "g_per_mm": 0.121,
+   "d_out": 10.0,
+   "d_in": 0.0,
+   "material": "pctg",
+   "strength_MPa": 35.9
+  },
+  "bar1212": {
+   "E": 1722.0,
+   "G": 637.7777777777777,
+   "A": 144.0,
+   "I": 1728.0,
+   "J": 2915.4816,
+   "g_per_mm": 0.17423999999999998,
+   "d_out": 12.0,
+   "d_in": 0.0,
+   "material": "pctg",
+   "strength_MPa": 35.9
+  },
   "c_cage": {
-   "E": 125000.0,
-   "G": 48076.92307692308,
-   "A": 5.287084451496686,
-   "I": 4.437689551155377,
-   "J": 8.875379102310754,
-   "g_per_mm": 0.008199999999999999,
-   "d_out": 3.175,
-   "d_in": 1.83,
+   "E": 120000.0,
+   "G": 46153.84615384615,
+   "A": 5.301437602932776,
+   "I": 3.727573314562108,
+   "J": 7.455146629124216,
+   "g_per_mm": 0.00822,
+   "d_out": 3.0,
+   "d_in": 1.5,
    "material": "carbon tube",
    "strength_MPa": 800.0
   },
   "c_struct": {
-   "E": 125000.0,
-   "G": 48076.92307692308,
-   "A": 5.287084451496686,
-   "I": 4.437689551155377,
-   "J": 8.875379102310754,
-   "g_per_mm": 0.008199999999999999,
-   "d_out": 3.175,
-   "d_in": 1.83,
+   "E": 120000.0,
+   "G": 46153.84615384615,
+   "A": 5.301437602932776,
+   "I": 3.727573314562108,
+   "J": 7.455146629124216,
+   "g_per_mm": 0.00822,
+   "d_out": 3.0,
+   "d_in": 1.5,
    "material": "carbon tube",
    "strength_MPa": 800.0
   }
@@ -533,16 +550,16 @@
    "role": "cage",
    "name": "R0-T0",
    "socket_i": {
-    "depth_mm": 9.5,
-    "bore_mm": 3.38,
+    "depth_mm": 9.0,
+    "bore_mm": 3.2,
     "wall_mm": 2.0,
     "printed_body": "R0",
     "material": "pctg",
     "bearing_MPa": 40.0
    },
    "socket_j": {
-    "depth_mm": 9.5,
-    "bore_mm": 3.38,
+    "depth_mm": 9.0,
+    "bore_mm": 3.2,
     "wall_mm": 2.0,
     "printed_body": "T0",
     "material": "pctg",
@@ -556,16 +573,16 @@
    "role": "cage",
    "name": "R0-T2",
    "socket_i": {
-    "depth_mm": 9.5,
-    "bore_mm": 3.38,
+    "depth_mm": 9.0,
+    "bore_mm": 3.2,
     "wall_mm": 2.0,
     "printed_body": "R0",
     "material": "pctg",
     "bearing_MPa": 40.0
    },
    "socket_j": {
-    "depth_mm": 9.5,
-    "bore_mm": 3.38,
+    "depth_mm": 9.0,
+    "bore_mm": 3.2,
     "wall_mm": 2.0,
     "printed_body": "T2",
     "material": "pctg",
@@ -579,16 +596,16 @@
    "role": "cage",
    "name": "R0-T4",
    "socket_i": {
-    "depth_mm": 9.5,
-    "bore_mm": 3.38,
+    "depth_mm": 9.0,
+    "bore_mm": 3.2,
     "wall_mm": 2.0,
     "printed_body": "R0",
     "material": "pctg",
     "bearing_MPa": 40.0
    },
    "socket_j": {
-    "depth_mm": 9.5,
-    "bore_mm": 3.38,
+    "depth_mm": 9.0,
+    "bore_mm": 3.2,
     "wall_mm": 2.0,
     "printed_body": "T4",
     "material": "pctg",
@@ -602,16 +619,16 @@
    "role": "cage",
    "name": "R0-T6",
    "socket_i": {
-    "depth_mm": 9.5,
-    "bore_mm": 3.38,
+    "depth_mm": 9.0,
+    "bore_mm": 3.2,
     "wall_mm": 2.0,
     "printed_body": "R0",
     "material": "pctg",
     "bearing_MPa": 40.0
    },
    "socket_j": {
-    "depth_mm": 9.5,
-    "bore_mm": 3.38,
+    "depth_mm": 9.0,
+    "bore_mm": 3.2,
     "wall_mm": 2.0,
     "printed_body": "T6",
     "material": "pctg",
@@ -625,16 +642,16 @@
    "role": "cage",
    "name": "R0-M1",
    "socket_i": {
-    "depth_mm": 9.5,
-    "bore_mm": 3.38,
+    "depth_mm": 9.0,
+    "bore_mm": 3.2,
     "wall_mm": 2.0,
     "printed_body": "R0",
     "material": "pctg",
     "bearing_MPa": 40.0
    },
    "socket_j": {
-    "depth_mm": 9.5,
-    "bore_mm": 3.38,
+    "depth_mm": 9.0,
+    "bore_mm": 3.2,
     "wall_mm": 2.0,
     "printed_body": "M1",
     "material": "pctg",
@@ -648,16 +665,16 @@
    "role": "cage",
    "name": "R0-M3",
    "socket_i": {
-    "depth_mm": 9.5,
-    "bore_mm": 3.38,
+    "depth_mm": 9.0,
+    "bore_mm": 3.2,
     "wall_mm": 2.0,
     "printed_body": "R0",
     "material": "pctg",
     "bearing_MPa": 40.0
    },
    "socket_j": {
-    "depth_mm": 9.5,
-    "bore_mm": 3.38,
+    "depth_mm": 9.0,
+    "bore_mm": 3.2,
     "wall_mm": 2.0,
     "printed_body": "M3",
     "material": "pctg",
@@ -671,16 +688,16 @@
    "role": "cage",
    "name": "R0-M5",
    "socket_i": {
-    "depth_mm": 9.5,
-    "bore_mm": 3.38,
+    "depth_mm": 9.0,
+    "bore_mm": 3.2,
     "wall_mm": 2.0,
     "printed_body": "R0",
     "material": "pctg",
     "bearing_MPa": 40.0
    },
    "socket_j": {
-    "depth_mm": 9.5,
-    "bore_mm": 3.38,
+    "depth_mm": 9.0,
+    "bore_mm": 3.2,
     "wall_mm": 2.0,
     "printed_body": "M5",
     "material": "pctg",
@@ -694,16 +711,16 @@
    "role": "cage",
    "name": "R0-M7",
    "socket_i": {
-    "depth_mm": 9.5,
-    "bore_mm": 3.38,
+    "depth_mm": 9.0,
+    "bore_mm": 3.2,
     "wall_mm": 2.0,
     "printed_body": "R0",
     "material": "pctg",
     "bearing_MPa": 40.0
    },
    "socket_j": {
-    "depth_mm": 9.5,
-    "bore_mm": 3.38,
+    "depth_mm": 9.0,
+    "bore_mm": 3.2,
     "wall_mm": 2.0,
     "printed_body": "M7",
     "material": "pctg",
@@ -717,16 +734,16 @@
    "role": "cage",
    "name": "T0-M1",
    "socket_i": {
-    "depth_mm": 9.5,
-    "bore_mm": 3.38,
+    "depth_mm": 9.0,
+    "bore_mm": 3.2,
     "wall_mm": 2.0,
     "printed_body": "T0",
     "material": "pctg",
     "bearing_MPa": 40.0
    },
    "socket_j": {
-    "depth_mm": 9.5,
-    "bore_mm": 3.38,
+    "depth_mm": 9.0,
+    "bore_mm": 3.2,
     "wall_mm": 2.0,
     "printed_body": "M1",
     "material": "pctg",
@@ -740,16 +757,16 @@
    "role": "cage",
    "name": "M1-T2",
    "socket_i": {
-    "depth_mm": 9.5,
-    "bore_mm": 3.38,
+    "depth_mm": 9.0,
+    "bore_mm": 3.2,
     "wall_mm": 2.0,
     "printed_body": "M1",
     "material": "pctg",
     "bearing_MPa": 40.0
    },
    "socket_j": {
-    "depth_mm": 9.5,
-    "bore_mm": 3.38,
+    "depth_mm": 9.0,
+    "bore_mm": 3.2,
     "wall_mm": 2.0,
     "printed_body": "T2",
     "material": "pctg",
@@ -763,16 +780,16 @@
    "role": "cage",
    "name": "M1-B1",
    "socket_i": {
-    "depth_mm": 9.5,
-    "bore_mm": 3.38,
+    "depth_mm": 9.0,
+    "bore_mm": 3.2,
     "wall_mm": 2.0,
     "printed_body": "M1",
     "material": "pctg",
     "bearing_MPa": 40.0
    },
    "socket_j": {
-    "depth_mm": 9.5,
-    "bore_mm": 3.38,
+    "depth_mm": 9.0,
+    "bore_mm": 3.2,
     "wall_mm": 2.0,
     "printed_body": "B1",
     "material": "pctg",
@@ -786,16 +803,16 @@
    "role": "cage",
    "name": "T0-B7",
    "socket_i": {
-    "depth_mm": 9.5,
-    "bore_mm": 3.38,
+    "depth_mm": 9.0,
+    "bore_mm": 3.2,
     "wall_mm": 2.0,
     "printed_body": "T0",
     "material": "pctg",
     "bearing_MPa": 40.0
    },
    "socket_j": {
-    "depth_mm": 9.5,
-    "bore_mm": 3.38,
+    "depth_mm": 9.0,
+    "bore_mm": 3.2,
     "wall_mm": 2.0,
     "printed_body": "B7",
     "material": "pctg",
@@ -809,16 +826,16 @@
    "role": "cage",
    "name": "T0-B0",
    "socket_i": {
-    "depth_mm": 9.5,
-    "bore_mm": 3.38,
+    "depth_mm": 9.0,
+    "bore_mm": 3.2,
     "wall_mm": 2.0,
     "printed_body": "T0",
     "material": "pctg",
     "bearing_MPa": 40.0
    },
    "socket_j": {
-    "depth_mm": 9.5,
-    "bore_mm": 3.38,
+    "depth_mm": 9.0,
+    "bore_mm": 3.2,
     "wall_mm": 2.0,
     "printed_body": "B0",
     "material": "pctg",
@@ -832,16 +849,16 @@
    "role": "cage",
    "name": "T0-B1",
    "socket_i": {
-    "depth_mm": 9.5,
-    "bore_mm": 3.38,
+    "depth_mm": 9.0,
+    "bore_mm": 3.2,
     "wall_mm": 2.0,
     "printed_body": "T0",
     "material": "pctg",
     "bearing_MPa": 40.0
    },
    "socket_j": {
-    "depth_mm": 9.5,
-    "bore_mm": 3.38,
+    "depth_mm": 9.0,
+    "bore_mm": 3.2,
     "wall_mm": 2.0,
     "printed_body": "B1",
     "material": "pctg",
@@ -855,16 +872,16 @@
    "role": "cage",
    "name": "B0-B1",
    "socket_i": {
-    "depth_mm": 9.5,
-    "bore_mm": 3.38,
+    "depth_mm": 9.0,
+    "bore_mm": 3.2,
     "wall_mm": 2.0,
     "printed_body": "B0",
     "material": "pctg",
     "bearing_MPa": 40.0
    },
    "socket_j": {
-    "depth_mm": 9.5,
-    "bore_mm": 3.38,
+    "depth_mm": 9.0,
+    "bore_mm": 3.2,
     "wall_mm": 2.0,
     "printed_body": "B1",
     "material": "pctg",
@@ -878,16 +895,16 @@
    "role": "cage",
    "name": "B1-B2",
    "socket_i": {
-    "depth_mm": 9.5,
-    "bore_mm": 3.38,
+    "depth_mm": 9.0,
+    "bore_mm": 3.2,
     "wall_mm": 2.0,
     "printed_body": "B1",
     "material": "pctg",
     "bearing_MPa": 40.0
    },
    "socket_j": {
-    "depth_mm": 9.5,
-    "bore_mm": 3.38,
+    "depth_mm": 9.0,
+    "bore_mm": 3.2,
     "wall_mm": 2.0,
     "printed_body": "B2",
     "material": "pctg",
@@ -901,16 +918,16 @@
    "role": "cage",
    "name": "T2-M3",
    "socket_i": {
-    "depth_mm": 9.5,
-    "bore_mm": 3.38,
+    "depth_mm": 9.0,
+    "bore_mm": 3.2,
     "wall_mm": 2.0,
     "printed_body": "T2",
     "material": "pctg",
     "bearing_MPa": 40.0
    },
    "socket_j": {
-    "depth_mm": 9.5,
-    "bore_mm": 3.38,
+    "depth_mm": 9.0,
+    "bore_mm": 3.2,
     "wall_mm": 2.0,
     "printed_body": "M3",
     "material": "pctg",
@@ -924,16 +941,16 @@
    "role": "cage",
    "name": "M3-T4",
    "socket_i": {
-    "depth_mm": 9.5,
-    "bore_mm": 3.38,
+    "depth_mm": 9.0,
+    "bore_mm": 3.2,
     "wall_mm": 2.0,
     "printed_body": "M3",
     "material": "pctg",
     "bearing_MPa": 40.0
    },
    "socket_j": {
-    "depth_mm": 9.5,
-    "bore_mm": 3.38,
+    "depth_mm": 9.0,
+    "bore_mm": 3.2,
     "wall_mm": 2.0,
     "printed_body": "T4",
     "material": "pctg",
@@ -947,16 +964,16 @@
    "role": "cage",
    "name": "M3-B3",
    "socket_i": {
-    "depth_mm": 9.5,
-    "bore_mm": 3.38,
+    "depth_mm": 9.0,
+    "bore_mm": 3.2,
     "wall_mm": 2.0,
     "printed_body": "M3",
     "material": "pctg",
     "bearing_MPa": 40.0
    },
    "socket_j": {
-    "depth_mm": 9.5,
-    "bore_mm": 3.38,
+    "depth_mm": 9.0,
+    "bore_mm": 3.2,
     "wall_mm": 2.0,
     "printed_body": "B3",
     "material": "pctg",
@@ -970,16 +987,16 @@
    "role": "cage",
    "name": "T2-B1",
    "socket_i": {
-    "depth_mm": 9.5,
-    "bore_mm": 3.38,
+    "depth_mm": 9.0,
+    "bore_mm": 3.2,
     "wall_mm": 2.0,
     "printed_body": "T2",
     "material": "pctg",
     "bearing_MPa": 40.0
    },
    "socket_j": {
-    "depth_mm": 9.5,
-    "bore_mm": 3.38,
+    "depth_mm": 9.0,
+    "bore_mm": 3.2,
     "wall_mm": 2.0,
     "printed_body": "B1",
     "material": "pctg",
@@ -993,16 +1010,16 @@
    "role": "cage",
    "name": "T2-B2",
    "socket_i": {
-    "depth_mm": 9.5,
-    "bore_mm": 3.38,
+    "depth_mm": 9.0,
+    "bore_mm": 3.2,
     "wall_mm": 2.0,
     "printed_body": "T2",
     "material": "pctg",
     "bearing_MPa": 40.0
    },
    "socket_j": {
-    "depth_mm": 9.5,
-    "bore_mm": 3.38,
+    "depth_mm": 9.0,
+    "bore_mm": 3.2,
     "wall_mm": 2.0,
     "printed_body": "B2",
     "material": "pctg",
@@ -1016,16 +1033,16 @@
    "role": "cage",
    "name": "T2-B3",
    "socket_i": {
-    "depth_mm": 9.5,
-    "bore_mm": 3.38,
+    "depth_mm": 9.0,
+    "bore_mm": 3.2,
     "wall_mm": 2.0,
     "printed_body": "T2",
     "material": "pctg",
     "bearing_MPa": 40.0
    },
    "socket_j": {
-    "depth_mm": 9.5,
-    "bore_mm": 3.38,
+    "depth_mm": 9.0,
+    "bore_mm": 3.2,
     "wall_mm": 2.0,
     "printed_body": "B3",
     "material": "pctg",
@@ -1039,16 +1056,16 @@
    "role": "cage",
    "name": "B2-B3",
    "socket_i": {
-    "depth_mm": 9.5,
-    "bore_mm": 3.38,
+    "depth_mm": 9.0,
+    "bore_mm": 3.2,
     "wall_mm": 2.0,
     "printed_body": "B2",
     "material": "pctg",
     "bearing_MPa": 40.0
    },
    "socket_j": {
-    "depth_mm": 9.5,
-    "bore_mm": 3.38,
+    "depth_mm": 9.0,
+    "bore_mm": 3.2,
     "wall_mm": 2.0,
     "printed_body": "B3",
     "material": "pctg",
@@ -1062,16 +1079,16 @@
    "role": "cage",
    "name": "B3-B4",
    "socket_i": {
-    "depth_mm": 9.5,
-    "bore_mm": 3.38,
+    "depth_mm": 9.0,
+    "bore_mm": 3.2,
     "wall_mm": 2.0,
     "printed_body": "B3",
     "material": "pctg",
     "bearing_MPa": 40.0
    },
    "socket_j": {
-    "depth_mm": 9.5,
-    "bore_mm": 3.38,
+    "depth_mm": 9.0,
+    "bore_mm": 3.2,
     "wall_mm": 2.0,
     "printed_body": "B4",
     "material": "pctg",
@@ -1085,16 +1102,16 @@
    "role": "cage",
    "name": "T4-M5",
    "socket_i": {
-    "depth_mm": 9.5,
-    "bore_mm": 3.38,
+    "depth_mm": 9.0,
+    "bore_mm": 3.2,
     "wall_mm": 2.0,
     "printed_body": "T4",
     "material": "pctg",
     "bearing_MPa": 40.0
    },
    "socket_j": {
-    "depth_mm": 9.5,
-    "bore_mm": 3.38,
+    "depth_mm": 9.0,
+    "bore_mm": 3.2,
     "wall_mm": 2.0,
     "printed_body": "M5",
     "material": "pctg",
@@ -1108,16 +1125,16 @@
    "role": "cage",
    "name": "M5-T6",
    "socket_i": {
-    "depth_mm": 9.5,
-    "bore_mm": 3.38,
+    "depth_mm": 9.0,
+    "bore_mm": 3.2,
     "wall_mm": 2.0,
     "printed_body": "M5",
     "material": "pctg",
     "bearing_MPa": 40.0
    },
    "socket_j": {
-    "depth_mm": 9.5,
-    "bore_mm": 3.38,
+    "depth_mm": 9.0,
+    "bore_mm": 3.2,
     "wall_mm": 2.0,
     "printed_body": "T6",
     "material": "pctg",
@@ -1131,16 +1148,16 @@
    "role": "cage",
    "name": "M5-B5",
    "socket_i": {
-    "depth_mm": 9.5,
-    "bore_mm": 3.38,
+    "depth_mm": 9.0,
+    "bore_mm": 3.2,
     "wall_mm": 2.0,
     "printed_body": "M5",
     "material": "pctg",
     "bearing_MPa": 40.0
    },
    "socket_j": {
-    "depth_mm": 9.5,
-    "bore_mm": 3.38,
+    "depth_mm": 9.0,
+    "bore_mm": 3.2,
     "wall_mm": 2.0,
     "printed_body": "B5",
     "material": "pctg",
@@ -1154,16 +1171,16 @@
    "role": "cage",
    "name": "T4-B3",
    "socket_i": {
-    "depth_mm": 9.5,
-    "bore_mm": 3.38,
+    "depth_mm": 9.0,
+    "bore_mm": 3.2,
     "wall_mm": 2.0,
     "printed_body": "T4",
     "material": "pctg",
     "bearing_MPa": 40.0
    },
    "socket_j": {
-    "depth_mm": 9.5,
-    "bore_mm": 3.38,
+    "depth_mm": 9.0,
+    "bore_mm": 3.2,
     "wall_mm": 2.0,
     "printed_body": "B3",
     "material": "pctg",
@@ -1177,16 +1194,16 @@
    "role": "cage",
    "name": "T4-B4",
    "socket_i": {
-    "depth_mm": 9.5,
-    "bore_mm": 3.38,
+    "depth_mm": 9.0,
+    "bore_mm": 3.2,
     "wall_mm": 2.0,
     "printed_body": "T4",
     "material": "pctg",
     "bearing_MPa": 40.0
    },
    "socket_j": {
-    "depth_mm": 9.5,
-    "bore_mm": 3.38,
+    "depth_mm": 9.0,
+    "bore_mm": 3.2,
     "wall_mm": 2.0,
     "printed_body": "B4",
     "material": "pctg",
@@ -1200,16 +1217,16 @@
    "role": "cage",
    "name": "T4-B5",
    "socket_i": {
-    "depth_mm": 9.5,
-    "bore_mm": 3.38,
+    "depth_mm": 9.0,
+    "bore_mm": 3.2,
     "wall_mm": 2.0,
     "printed_body": "T4",
     "material": "pctg",
     "bearing_MPa": 40.0
    },
    "socket_j": {
-    "depth_mm": 9.5,
-    "bore_mm": 3.38,
+    "depth_mm": 9.0,
+    "bore_mm": 3.2,
     "wall_mm": 2.0,
     "printed_body": "B5",
     "material": "pctg",
@@ -1223,16 +1240,16 @@
    "role": "cage",
    "name": "B4-B5",
    "socket_i": {
-    "depth_mm": 9.5,
-    "bore_mm": 3.38,
+    "depth_mm": 9.0,
+    "bore_mm": 3.2,
     "wall_mm": 2.0,
     "printed_body": "B4",
     "material": "pctg",
     "bearing_MPa": 40.0
    },
    "socket_j": {
-    "depth_mm": 9.5,
-    "bore_mm": 3.38,
+    "depth_mm": 9.0,
+    "bore_mm": 3.2,
     "wall_mm": 2.0,
     "printed_body": "B5",
     "material": "pctg",
@@ -1246,16 +1263,16 @@
    "role": "cage",
    "name": "B5-B6",
    "socket_i": {
-    "depth_mm": 9.5,
-    "bore_mm": 3.38,
+    "depth_mm": 9.0,
+    "bore_mm": 3.2,
     "wall_mm": 2.0,
     "printed_body": "B5",
     "material": "pctg",
     "bearing_MPa": 40.0
    },
    "socket_j": {
-    "depth_mm": 9.5,
-    "bore_mm": 3.38,
+    "depth_mm": 9.0,
+    "bore_mm": 3.2,
     "wall_mm": 2.0,
     "printed_body": "B6",
     "material": "pctg",
@@ -1269,16 +1286,16 @@
    "role": "cage",
    "name": "T6-M7",
    "socket_i": {
-    "depth_mm": 9.5,
-    "bore_mm": 3.38,
+    "depth_mm": 9.0,
+    "bore_mm": 3.2,
     "wall_mm": 2.0,
     "printed_body": "T6",
     "material": "pctg",
     "bearing_MPa": 40.0
    },
    "socket_j": {
-    "depth_mm": 9.5,
-    "bore_mm": 3.38,
+    "depth_mm": 9.0,
+    "bore_mm": 3.2,
     "wall_mm": 2.0,
     "printed_body": "M7",
     "material": "pctg",
@@ -1292,16 +1309,16 @@
    "role": "cage",
    "name": "M7-T0",
    "socket_i": {
-    "depth_mm": 9.5,
-    "bore_mm": 3.38,
+    "depth_mm": 9.0,
+    "bore_mm": 3.2,
     "wall_mm": 2.0,
     "printed_body": "M7",
     "material": "pctg",
     "bearing_MPa": 40.0
    },
    "socket_j": {
-    "depth_mm": 9.5,
-    "bore_mm": 3.38,
+    "depth_mm": 9.0,
+    "bore_mm": 3.2,
     "wall_mm": 2.0,
     "printed_body": "T0",
     "material": "pctg",
@@ -1315,16 +1332,16 @@
    "role": "cage",
    "name": "T6-B5",
    "socket_i": {
-    "depth_mm": 9.5,
-    "bore_mm": 3.38,
+    "depth_mm": 9.0,
+    "bore_mm": 3.2,
     "wall_mm": 2.0,
     "printed_body": "T6",
     "material": "pctg",
     "bearing_MPa": 40.0
    },
    "socket_j": {
-    "depth_mm": 9.5,
-    "bore_mm": 3.38,
+    "depth_mm": 9.0,
+    "bore_mm": 3.2,
     "wall_mm": 2.0,
     "printed_body": "B5",
     "material": "pctg",
@@ -1338,16 +1355,16 @@
    "role": "cage",
    "name": "T6-B6",
    "socket_i": {
-    "depth_mm": 9.5,
-    "bore_mm": 3.38,
+    "depth_mm": 9.0,
+    "bore_mm": 3.2,
     "wall_mm": 2.0,
     "printed_body": "T6",
     "material": "pctg",
     "bearing_MPa": 40.0
    },
    "socket_j": {
-    "depth_mm": 9.5,
-    "bore_mm": 3.38,
+    "depth_mm": 9.0,
+    "bore_mm": 3.2,
     "wall_mm": 2.0,
     "printed_body": "B6",
     "material": "pctg",
@@ -1361,16 +1378,16 @@
    "role": "cage",
    "name": "T6-B7",
    "socket_i": {
-    "depth_mm": 9.5,
-    "bore_mm": 3.38,
+    "depth_mm": 9.0,
+    "bore_mm": 3.2,
     "wall_mm": 2.0,
     "printed_body": "T6",
     "material": "pctg",
     "bearing_MPa": 40.0
    },
    "socket_j": {
-    "depth_mm": 9.5,
-    "bore_mm": 3.38,
+    "depth_mm": 9.0,
+    "bore_mm": 3.2,
     "wall_mm": 2.0,
     "printed_body": "B7",
     "material": "pctg",
@@ -1384,16 +1401,16 @@
    "role": "cage",
    "name": "B6-B7",
    "socket_i": {
-    "depth_mm": 9.5,
-    "bore_mm": 3.38,
+    "depth_mm": 9.0,
+    "bore_mm": 3.2,
     "wall_mm": 2.0,
     "printed_body": "B6",
     "material": "pctg",
     "bearing_MPa": 40.0
    },
    "socket_j": {
-    "depth_mm": 9.5,
-    "bore_mm": 3.38,
+    "depth_mm": 9.0,
+    "bore_mm": 3.2,
     "wall_mm": 2.0,
     "printed_body": "B7",
     "material": "pctg",
@@ -1407,16 +1424,16 @@
    "role": "cage",
    "name": "B7-B0",
    "socket_i": {
-    "depth_mm": 9.5,
-    "bore_mm": 3.38,
+    "depth_mm": 9.0,
+    "bore_mm": 3.2,
     "wall_mm": 2.0,
     "printed_body": "B7",
     "material": "pctg",
     "bearing_MPa": 40.0
    },
    "socket_j": {
-    "depth_mm": 9.5,
-    "bore_mm": 3.38,
+    "depth_mm": 9.0,
+    "bore_mm": 3.2,
     "wall_mm": 2.0,
     "printed_body": "B0",
     "material": "pctg",
@@ -1430,16 +1447,16 @@
    "role": "cage",
    "name": "P0-B7",
    "socket_i": {
-    "depth_mm": 9.5,
-    "bore_mm": 3.38,
+    "depth_mm": 9.0,
+    "bore_mm": 3.2,
     "wall_mm": 2.0,
     "printed_body": "P0",
     "material": "pctg_cf",
     "bearing_MPa": 65.7
    },
    "socket_j": {
-    "depth_mm": 9.5,
-    "bore_mm": 3.38,
+    "depth_mm": 9.0,
+    "bore_mm": 3.2,
     "wall_mm": 2.0,
     "printed_body": "B7",
     "material": "pctg",
@@ -1453,16 +1470,16 @@
    "role": "cage",
    "name": "P3-B7",
    "socket_i": {
-    "depth_mm": 9.5,
-    "bore_mm": 3.38,
+    "depth_mm": 9.0,
+    "bore_mm": 3.2,
     "wall_mm": 2.0,
     "printed_body": "P3",
     "material": "pctg_cf",
     "bearing_MPa": 65.7
    },
    "socket_j": {
-    "depth_mm": 9.5,
-    "bore_mm": 3.38,
+    "depth_mm": 9.0,
+    "bore_mm": 3.2,
     "wall_mm": 2.0,
     "printed_body": "B7",
     "material": "pctg",
@@ -1476,16 +1493,16 @@
    "role": "cage",
    "name": "P0-B0",
    "socket_i": {
-    "depth_mm": 9.5,
-    "bore_mm": 3.38,
+    "depth_mm": 9.0,
+    "bore_mm": 3.2,
     "wall_mm": 2.0,
     "printed_body": "P0",
     "material": "pctg_cf",
     "bearing_MPa": 65.7
    },
    "socket_j": {
-    "depth_mm": 9.5,
-    "bore_mm": 3.38,
+    "depth_mm": 9.0,
+    "bore_mm": 3.2,
     "wall_mm": 2.0,
     "printed_body": "B0",
     "material": "pctg",
@@ -1499,16 +1516,16 @@
    "role": "cage",
    "name": "P3-B6",
    "socket_i": {
-    "depth_mm": 9.5,
-    "bore_mm": 3.38,
+    "depth_mm": 9.0,
+    "bore_mm": 3.2,
     "wall_mm": 2.0,
     "printed_body": "P3",
     "material": "pctg_cf",
     "bearing_MPa": 65.7
    },
    "socket_j": {
-    "depth_mm": 9.5,
-    "bore_mm": 3.38,
+    "depth_mm": 9.0,
+    "bore_mm": 3.2,
     "wall_mm": 2.0,
     "printed_body": "B6",
     "material": "pctg",
@@ -1522,16 +1539,16 @@
    "role": "cage",
    "name": "P0-B1",
    "socket_i": {
-    "depth_mm": 9.5,
-    "bore_mm": 3.38,
+    "depth_mm": 9.0,
+    "bore_mm": 3.2,
     "wall_mm": 2.0,
     "printed_body": "P0",
     "material": "pctg_cf",
     "bearing_MPa": 65.7
    },
    "socket_j": {
-    "depth_mm": 9.5,
-    "bore_mm": 3.38,
+    "depth_mm": 9.0,
+    "bore_mm": 3.2,
     "wall_mm": 2.0,
     "printed_body": "B1",
     "material": "pctg",
@@ -1545,16 +1562,16 @@
    "role": "cage",
    "name": "P3-B5",
    "socket_i": {
-    "depth_mm": 9.5,
-    "bore_mm": 3.38,
+    "depth_mm": 9.0,
+    "bore_mm": 3.2,
     "wall_mm": 2.0,
     "printed_body": "P3",
     "material": "pctg_cf",
     "bearing_MPa": 65.7
    },
    "socket_j": {
-    "depth_mm": 9.5,
-    "bore_mm": 3.38,
+    "depth_mm": 9.0,
+    "bore_mm": 3.2,
     "wall_mm": 2.0,
     "printed_body": "B5",
     "material": "pctg",
@@ -1568,16 +1585,16 @@
    "role": "cage",
    "name": "P1-B1",
    "socket_i": {
-    "depth_mm": 9.5,
-    "bore_mm": 3.38,
+    "depth_mm": 9.0,
+    "bore_mm": 3.2,
     "wall_mm": 2.0,
     "printed_body": "P1",
     "material": "pctg_cf",
     "bearing_MPa": 65.7
    },
    "socket_j": {
-    "depth_mm": 9.5,
-    "bore_mm": 3.38,
+    "depth_mm": 9.0,
+    "bore_mm": 3.2,
     "wall_mm": 2.0,
     "printed_body": "B1",
     "material": "pctg",
@@ -1591,16 +1608,16 @@
    "role": "cage",
    "name": "P2-B5",
    "socket_i": {
-    "depth_mm": 9.5,
-    "bore_mm": 3.38,
+    "depth_mm": 9.0,
+    "bore_mm": 3.2,
     "wall_mm": 2.0,
     "printed_body": "P2",
     "material": "pctg_cf",
     "bearing_MPa": 65.7
    },
    "socket_j": {
-    "depth_mm": 9.5,
-    "bore_mm": 3.38,
+    "depth_mm": 9.0,
+    "bore_mm": 3.2,
     "wall_mm": 2.0,
     "printed_body": "B5",
     "material": "pctg",
@@ -1614,16 +1631,16 @@
    "role": "cage",
    "name": "P1-B2",
    "socket_i": {
-    "depth_mm": 9.5,
-    "bore_mm": 3.38,
+    "depth_mm": 9.0,
+    "bore_mm": 3.2,
     "wall_mm": 2.0,
     "printed_body": "P1",
     "material": "pctg_cf",
     "bearing_MPa": 65.7
    },
    "socket_j": {
-    "depth_mm": 9.5,
-    "bore_mm": 3.38,
+    "depth_mm": 9.0,
+    "bore_mm": 3.2,
     "wall_mm": 2.0,
     "printed_body": "B2",
     "material": "pctg",
@@ -1637,16 +1654,16 @@
    "role": "cage",
    "name": "P2-B4",
    "socket_i": {
-    "depth_mm": 9.5,
-    "bore_mm": 3.38,
+    "depth_mm": 9.0,
+    "bore_mm": 3.2,
     "wall_mm": 2.0,
     "printed_body": "P2",
     "material": "pctg_cf",
     "bearing_MPa": 65.7
    },
    "socket_j": {
-    "depth_mm": 9.5,
-    "bore_mm": 3.38,
+    "depth_mm": 9.0,
+    "bore_mm": 3.2,
     "wall_mm": 2.0,
     "printed_body": "B4",
     "material": "pctg",
@@ -1660,16 +1677,16 @@
    "role": "cage",
    "name": "P1-B3",
    "socket_i": {
-    "depth_mm": 9.5,
-    "bore_mm": 3.38,
+    "depth_mm": 9.0,
+    "bore_mm": 3.2,
     "wall_mm": 2.0,
     "printed_body": "P1",
     "material": "pctg_cf",
     "bearing_MPa": 65.7
    },
    "socket_j": {
-    "depth_mm": 9.5,
-    "bore_mm": 3.38,
+    "depth_mm": 9.0,
+    "bore_mm": 3.2,
     "wall_mm": 2.0,
     "printed_body": "B3",
     "material": "pctg",
@@ -1683,16 +1700,16 @@
    "role": "cage",
    "name": "P2-B3",
    "socket_i": {
-    "depth_mm": 9.5,
-    "bore_mm": 3.38,
+    "depth_mm": 9.0,
+    "bore_mm": 3.2,
     "wall_mm": 2.0,
     "printed_body": "P2",
     "material": "pctg_cf",
     "bearing_MPa": 65.7
    },
    "socket_j": {
-    "depth_mm": 9.5,
-    "bore_mm": 3.38,
+    "depth_mm": 9.0,
+    "bore_mm": 3.2,
     "wall_mm": 2.0,
     "printed_body": "B3",
     "material": "pctg",
@@ -1766,48 +1783,20 @@
   {
    "i": 11,
    "j": 30,
-   "section": "tube64",
+   "section": "bar1010",
    "role": "tie",
    "name": "B3-CQ",
-   "socket_i": {
-    "depth_mm": 18.0,
-    "bore_mm": 6.2,
-    "wall_mm": 3.1,
-    "printed_body": "B3",
-    "material": "pctg",
-    "bearing_MPa": 40.0
-   },
-   "socket_j": {
-    "depth_mm": 18.0,
-    "bore_mm": 6.2,
-    "wall_mm": 3.1,
-    "printed_body": "core",
-    "material": "pctg",
-    "bearing_MPa": 40.0
-   }
+   "socket_i": null,
+   "socket_j": null
   },
   {
    "i": 11,
    "j": 31,
-   "section": "tube64",
+   "section": "bar1010",
    "role": "tie",
    "name": "B3-CQr",
-   "socket_i": {
-    "depth_mm": 18.0,
-    "bore_mm": 6.2,
-    "wall_mm": 3.1,
-    "printed_body": "B3",
-    "material": "pctg",
-    "bearing_MPa": 40.0
-   },
-   "socket_j": {
-    "depth_mm": 18.0,
-    "bore_mm": 6.2,
-    "wall_mm": 3.1,
-    "printed_body": "core",
-    "material": "pctg",
-    "bearing_MPa": 40.0
-   }
+   "socket_i": null,
+   "socket_j": null
   },
   {
    "i": 36,
@@ -1839,16 +1828,16 @@
    "role": "head",
    "name": "CB0-HL",
    "socket_i": {
-    "depth_mm": 10.6,
-    "bore_mm": 3.38,
+    "depth_mm": 10.0,
+    "bore_mm": 3.2,
     "wall_mm": 2.0,
     "printed_body": "core",
     "material": "pctg",
     "bearing_MPa": 40.0
    },
    "socket_j": {
-    "depth_mm": 10.6,
-    "bore_mm": 3.38,
+    "depth_mm": 10.0,
+    "bore_mm": 3.2,
     "wall_mm": 2.0,
     "printed_body": "head",
     "material": "pctg",
@@ -1862,16 +1851,16 @@
    "role": "head",
    "name": "CB3-HR",
    "socket_i": {
-    "depth_mm": 10.6,
-    "bore_mm": 3.38,
+    "depth_mm": 10.0,
+    "bore_mm": 3.2,
     "wall_mm": 2.0,
     "printed_body": "core",
     "material": "pctg",
     "bearing_MPa": 40.0
    },
    "socket_j": {
-    "depth_mm": 10.6,
-    "bore_mm": 3.38,
+    "depth_mm": 10.0,
+    "bore_mm": 3.2,
     "wall_mm": 2.0,
     "printed_body": "head",
     "material": "pctg",
@@ -1885,16 +1874,16 @@
    "role": "arm",
    "name": "P0-CS0",
    "socket_i": {
-    "depth_mm": 10.6,
-    "bore_mm": 3.38,
+    "depth_mm": 10.0,
+    "bore_mm": 3.2,
     "wall_mm": 2.0,
     "printed_body": "P0",
     "material": "pctg_cf",
     "bearing_MPa": 65.7
    },
    "socket_j": {
-    "depth_mm": 10.6,
-    "bore_mm": 3.38,
+    "depth_mm": 10.0,
+    "bore_mm": 3.2,
     "wall_mm": 2.0,
     "printed_body": "core",
     "material": "pctg",
@@ -1908,16 +1897,16 @@
    "role": "arm",
    "name": "P1-CS1",
    "socket_i": {
-    "depth_mm": 10.6,
-    "bore_mm": 3.38,
+    "depth_mm": 10.0,
+    "bore_mm": 3.2,
     "wall_mm": 2.0,
     "printed_body": "P1",
     "material": "pctg_cf",
     "bearing_MPa": 65.7
    },
    "socket_j": {
-    "depth_mm": 10.6,
-    "bore_mm": 3.38,
+    "depth_mm": 10.0,
+    "bore_mm": 3.2,
     "wall_mm": 2.0,
     "printed_body": "core",
     "material": "pctg",
@@ -1931,16 +1920,16 @@
    "role": "arm",
    "name": "P2-CS2",
    "socket_i": {
-    "depth_mm": 10.6,
-    "bore_mm": 3.38,
+    "depth_mm": 10.0,
+    "bore_mm": 3.2,
     "wall_mm": 2.0,
     "printed_body": "P2",
     "material": "pctg_cf",
     "bearing_MPa": 65.7
    },
    "socket_j": {
-    "depth_mm": 10.6,
-    "bore_mm": 3.38,
+    "depth_mm": 10.0,
+    "bore_mm": 3.2,
     "wall_mm": 2.0,
     "printed_body": "core",
     "material": "pctg",
@@ -1954,16 +1943,16 @@
    "role": "arm",
    "name": "P3-CS3",
    "socket_i": {
-    "depth_mm": 10.6,
-    "bore_mm": 3.38,
+    "depth_mm": 10.0,
+    "bore_mm": 3.2,
     "wall_mm": 2.0,
     "printed_body": "P3",
     "material": "pctg_cf",
     "bearing_MPa": 65.7
    },
    "socket_j": {
-    "depth_mm": 10.6,
-    "bore_mm": 3.38,
+    "depth_mm": 10.0,
+    "bore_mm": 3.2,
     "wall_mm": 2.0,
     "printed_body": "core",
     "material": "pctg",
@@ -1979,57 +1968,57 @@
    "isotropic": true,
    "curve": [
     [
-     0.179,
-     1.73
+     0.147,
+     0.5
     ],
     [
-     1.073,
-     42.9
+     1.028,
+     13.9
     ],
     [
-     1.966,
-     89.43
+     1.91,
+     72.85
     ],
     [
-     2.86,
-     135.93
+     2.792,
+     116.33
     ],
     [
-     3.933,
-     189.69
+     3.673,
+     145.55
     ],
     [
-     4.827,
-     231.15
+     4.555,
+     172.86
     ],
     [
-     5.72,
-     271.42
+     5.583,
+     203.49
     ],
     [
-     6.614,
-     310.8
+     6.465,
+     227.02
     ],
     [
-     7.687,
-     356.81
+     7.346,
+     249.68
     ],
     [
-     8.581,
-     387.94
+     8.228,
+     260.67
     ],
     [
-     9.474,
-     629.52
+     9.109,
+     279.77
     ],
     [
-     10.547,
-     4710.25
+     10.138,
+     583.77
     ]
    ],
-   "k_rigid": 9.664804469273744,
+   "k_rigid": 3.4013605442176873,
    "k_rot": 100000000.0,
-   "note": "gyroid TPU 95A crush dome R 20.0 (20 %), the domes study's impact-rate law (E), the same in every direction; the last point is the dome bottomed on its seat"
+   "note": "gyroid TPU 95A crush dome R 18.0 (25 %), the domes study's impact-rate law (E), the same in every direction; the last point is the dome bottomed on its seat"
   },
   {
    "i": 1,
@@ -2038,57 +2027,57 @@
    "isotropic": true,
    "curve": [
     [
-     0.179,
-     1.73
+     0.147,
+     0.5
     ],
     [
-     1.073,
-     42.9
+     1.028,
+     13.9
     ],
     [
-     1.966,
-     89.43
+     1.91,
+     72.85
     ],
     [
-     2.86,
-     135.93
+     2.792,
+     116.33
     ],
     [
-     3.933,
-     189.69
+     3.673,
+     145.55
     ],
     [
-     4.827,
-     231.15
+     4.555,
+     172.86
     ],
     [
-     5.72,
-     271.42
+     5.583,
+     203.49
     ],
     [
-     6.614,
-     310.8
+     6.465,
+     227.02
     ],
     [
-     7.687,
-     356.81
+     7.346,
+     249.68
     ],
     [
-     8.581,
-     387.94
+     8.228,
+     260.67
     ],
     [
-     9.474,
-     629.52
+     9.109,
+     279.77
     ],
     [
-     10.547,
-     4710.25
+     10.138,
+     583.77
     ]
    ],
-   "k_rigid": 9.664804469273744,
+   "k_rigid": 3.4013605442176873,
    "k_rot": 100000000.0,
-   "note": "gyroid TPU 95A crush dome R 20.0 (20 %), the domes study's impact-rate law (E), the same in every direction; the last point is the dome bottomed on its seat"
+   "note": "gyroid TPU 95A crush dome R 18.0 (25 %), the domes study's impact-rate law (E), the same in every direction; the last point is the dome bottomed on its seat"
   },
   {
    "i": 2,
@@ -2097,57 +2086,57 @@
    "isotropic": true,
    "curve": [
     [
-     0.179,
-     1.73
+     0.147,
+     0.5
     ],
     [
-     1.073,
-     42.9
+     1.028,
+     13.9
     ],
     [
-     1.966,
-     89.43
+     1.91,
+     72.85
     ],
     [
-     2.86,
-     135.93
+     2.792,
+     116.33
     ],
     [
-     3.933,
-     189.69
+     3.673,
+     145.55
     ],
     [
-     4.827,
-     231.15
+     4.555,
+     172.86
     ],
     [
-     5.72,
-     271.42
+     5.583,
+     203.49
     ],
     [
-     6.614,
-     310.8
+     6.465,
+     227.02
     ],
     [
-     7.687,
-     356.81
+     7.346,
+     249.68
     ],
     [
-     8.581,
-     387.94
+     8.228,
+     260.67
     ],
     [
-     9.474,
-     629.52
+     9.109,
+     279.77
     ],
     [
-     10.547,
-     4710.25
+     10.138,
+     583.77
     ]
    ],
-   "k_rigid": 9.664804469273744,
+   "k_rigid": 3.4013605442176873,
    "k_rot": 100000000.0,
-   "note": "gyroid TPU 95A crush dome R 20.0 (20 %), the domes study's impact-rate law (E), the same in every direction; the last point is the dome bottomed on its seat"
+   "note": "gyroid TPU 95A crush dome R 18.0 (25 %), the domes study's impact-rate law (E), the same in every direction; the last point is the dome bottomed on its seat"
   },
   {
    "i": 3,
@@ -2156,57 +2145,57 @@
    "isotropic": true,
    "curve": [
     [
-     0.179,
-     1.73
+     0.147,
+     0.5
     ],
     [
-     1.073,
-     42.9
+     1.028,
+     13.9
     ],
     [
-     1.966,
-     89.43
+     1.91,
+     72.85
     ],
     [
-     2.86,
-     135.93
+     2.792,
+     116.33
     ],
     [
-     3.933,
-     189.69
+     3.673,
+     145.55
     ],
     [
-     4.827,
-     231.15
+     4.555,
+     172.86
     ],
     [
-     5.72,
-     271.42
+     5.583,
+     203.49
     ],
     [
-     6.614,
-     310.8
+     6.465,
+     227.02
     ],
     [
-     7.687,
-     356.81
+     7.346,
+     249.68
     ],
     [
-     8.581,
-     387.94
+     8.228,
+     260.67
     ],
     [
-     9.474,
-     629.52
+     9.109,
+     279.77
     ],
     [
-     10.547,
-     4710.25
+     10.138,
+     583.77
     ]
    ],
-   "k_rigid": 9.664804469273744,
+   "k_rigid": 3.4013605442176873,
    "k_rot": 100000000.0,
-   "note": "gyroid TPU 95A crush dome R 20.0 (20 %), the domes study's impact-rate law (E), the same in every direction; the last point is the dome bottomed on its seat"
+   "note": "gyroid TPU 95A crush dome R 18.0 (25 %), the domes study's impact-rate law (E), the same in every direction; the last point is the dome bottomed on its seat"
   },
   {
    "i": 8,
@@ -2215,57 +2204,57 @@
    "isotropic": true,
    "curve": [
     [
-     0.179,
-     2.71
+     0.147,
+     0.5
     ],
     [
-     1.073,
-     67.09
+     1.028,
+     14.95
     ],
     [
-     1.966,
-     140.06
+     1.91,
+     74.05
     ],
     [
-     2.86,
-     213.21
+     2.792,
+     121.69
     ],
     [
-     3.933,
-     298.1
+     3.673,
+     155.99
     ],
     [
-     4.827,
-     363.89
+     4.555,
+     184.47
     ],
     [
-     5.72,
-     428.02
+     5.583,
+     216.19
     ],
     [
-     6.614,
-     490.97
+     6.465,
+     240.65
     ],
     [
-     7.687,
-     565.32
+     7.346,
+     264.64
     ],
     [
-     8.581,
-     798.1
+     8.228,
+     347.01
     ],
     [
-     9.474,
-     2295.67
+     9.109,
+     1068.34
     ],
     [
-     10.547,
-     15744.71
+     10.138,
+     9116.03
     ]
    ],
-   "k_rigid": 15.139664804469275,
+   "k_rigid": 3.4013605442176873,
    "k_rot": 100000000.0,
-   "note": "gyroid TPU 95A crush dome R 20.0 (25 %), the domes study's impact-rate law (E), the same in every direction; the last point is the dome bottomed on its seat"
+   "note": "gyroid TPU 95A crush dome R 18.0 (25 %), the domes study's impact-rate law (E), the same in every direction; the last point is the dome bottomed on its seat"
   },
   {
    "i": 9,
@@ -2274,57 +2263,57 @@
    "isotropic": true,
    "curve": [
     [
-     0.154,
-     2.34
+     0.143,
+     0.5
     ],
     [
-     0.925,
-     57.86
+     0.998,
+     14.13
     ],
     [
-     1.695,
-     120.92
+     1.854,
+     71.87
     ],
     [
-     2.466,
-     184.6
+     2.709,
+     112.12
     ],
     [
-     3.391,
-     259.81
+     3.565,
+     145.2
     ],
     [
-     4.161,
-     319.24
+     4.42,
+     173.25
     ],
     [
-     4.932,
-     376.82
+     5.418,
+     203.64
     ],
     [
-     5.702,
-     433.82
+     6.274,
+     227.74
     ],
     [
-     6.627,
-     501.78
+     7.129,
+     238.71
     ],
     [
-     7.398,
-     716.88
+     7.985,
+     460.43
     ],
     [
-     8.168,
-     2022.09
+     8.84,
+     2690.23
     ],
     [
-     9.093,
-     13618.32
+     9.838,
+     33551.49
     ]
    ],
-   "k_rigid": 15.194805194805195,
+   "k_rigid": 3.4965034965034967,
    "k_rot": 100000000.0,
-   "note": "gyroid TPU 95A crush dome R 20.0 (25 %), the domes study's impact-rate law (E), the same in every direction; the last point is the dome bottomed on its seat"
+   "note": "gyroid TPU 95A crush dome R 18.0 (25 %), the domes study's impact-rate law (E), the same in every direction; the last point is the dome bottomed on its seat"
   },
   {
    "i": 10,
@@ -2333,57 +2322,57 @@
    "isotropic": true,
    "curve": [
     [
-     0.179,
-     2.71
+     0.147,
+     0.5
     ],
     [
-     1.073,
-     67.09
+     1.028,
+     14.9
     ],
     [
-     1.966,
-     140.06
+     1.91,
+     74.0
     ],
     [
-     2.86,
-     213.21
+     2.792,
+     121.58
     ],
     [
-     3.933,
-     298.1
+     3.673,
+     155.56
     ],
     [
-     4.827,
-     363.89
+     4.555,
+     183.73
     ],
     [
-     5.72,
-     428.02
+     5.583,
+     215.36
     ],
     [
-     6.614,
-     490.97
+     6.465,
+     239.76
     ],
     [
-     7.687,
-     565.32
+     7.346,
+     263.43
     ],
     [
-     8.581,
-     798.1
+     8.228,
+     332.27
     ],
     [
-     9.474,
-     2295.67
+     9.109,
+     931.88
     ],
     [
-     10.547,
-     15744.71
+     10.138,
+     7466.37
     ]
    ],
-   "k_rigid": 15.139664804469275,
+   "k_rigid": 3.4013605442176873,
    "k_rot": 100000000.0,
-   "note": "gyroid TPU 95A crush dome R 20.0 (25 %), the domes study's impact-rate law (E), the same in every direction; the last point is the dome bottomed on its seat"
+   "note": "gyroid TPU 95A crush dome R 18.0 (25 %), the domes study's impact-rate law (E), the same in every direction; the last point is the dome bottomed on its seat"
   },
   {
    "i": 11,
@@ -2392,57 +2381,57 @@
    "isotropic": true,
    "curve": [
     [
-     0.154,
-     2.34
+     0.144,
+     0.5
     ],
     [
-     0.925,
-     57.86
+     1.007,
+     14.09
     ],
     [
-     1.695,
-     120.92
+     1.869,
+     73.01
     ],
     [
-     2.466,
-     184.6
+     2.732,
+     116.64
     ],
     [
-     3.391,
-     259.81
+     3.595,
+     151.5
     ],
     [
-     4.161,
-     319.24
+     4.458,
+     181.88
     ],
     [
-     4.932,
-     376.82
+     5.465,
+     213.02
     ],
     [
-     5.702,
-     433.82
+     6.327,
+     238.16
     ],
     [
-     6.627,
-     501.78
+     7.19,
+     267.41
     ],
     [
-     7.398,
-     716.88
+     8.053,
+     567.91
     ],
     [
-     8.168,
-     2022.09
+     8.916,
+     3696.82
     ],
     [
-     9.093,
-     13618.32
+     9.922,
+     51432.04
     ]
    ],
-   "k_rigid": 15.194805194805195,
+   "k_rigid": 3.4722222222222223,
    "k_rot": 100000000.0,
-   "note": "gyroid TPU 95A crush dome R 20.0 (25 %), the domes study's impact-rate law (E), the same in every direction; the last point is the dome bottomed on its seat"
+   "note": "gyroid TPU 95A crush dome R 18.0 (25 %), the domes study's impact-rate law (E), the same in every direction; the last point is the dome bottomed on its seat"
   },
   {
    "i": 12,
@@ -2451,57 +2440,57 @@
    "isotropic": true,
    "curve": [
     [
-     0.179,
-     2.71
+     0.147,
+     0.5
     ],
     [
-     1.073,
-     67.09
+     1.028,
+     14.9
     ],
     [
-     1.966,
-     140.06
+     1.91,
+     74.0
     ],
     [
-     2.86,
-     213.21
+     2.792,
+     121.58
     ],
     [
-     3.933,
-     298.1
+     3.673,
+     155.56
     ],
     [
-     4.827,
-     363.89
+     4.555,
+     183.73
     ],
     [
-     5.72,
-     428.02
+     5.583,
+     215.36
     ],
     [
-     6.614,
-     490.97
+     6.465,
+     239.76
     ],
     [
-     7.687,
-     565.32
+     7.346,
+     263.43
     ],
     [
-     8.581,
-     798.1
+     8.228,
+     332.27
     ],
     [
-     9.474,
-     2295.67
+     9.109,
+     931.88
     ],
     [
-     10.547,
-     15744.71
+     10.138,
+     7466.37
     ]
    ],
-   "k_rigid": 15.139664804469275,
+   "k_rigid": 3.4013605442176873,
    "k_rot": 100000000.0,
-   "note": "gyroid TPU 95A crush dome R 20.0 (25 %), the domes study's impact-rate law (E), the same in every direction; the last point is the dome bottomed on its seat"
+   "note": "gyroid TPU 95A crush dome R 18.0 (25 %), the domes study's impact-rate law (E), the same in every direction; the last point is the dome bottomed on its seat"
   },
   {
    "i": 13,
@@ -2510,57 +2499,57 @@
    "isotropic": true,
    "curve": [
     [
-     0.154,
-     2.34
+     0.143,
+     0.5
     ],
     [
-     0.925,
-     57.86
+     0.998,
+     14.13
     ],
     [
-     1.695,
-     120.92
+     1.854,
+     71.87
     ],
     [
-     2.466,
-     184.6
+     2.709,
+     112.12
     ],
     [
-     3.391,
-     259.81
+     3.565,
+     145.2
     ],
     [
-     4.161,
-     319.24
+     4.42,
+     173.25
     ],
     [
-     4.932,
-     376.82
+     5.418,
+     203.64
     ],
     [
-     5.702,
-     433.82
+     6.274,
+     227.74
     ],
     [
-     6.627,
-     501.78
+     7.129,
+     238.71
     ],
     [
-     7.398,
-     716.88
+     7.985,
+     460.43
     ],
     [
-     8.168,
-     2022.09
+     8.84,
+     2690.23
     ],
     [
-     9.093,
-     13618.32
+     9.838,
+     33551.49
     ]
    ],
-   "k_rigid": 15.194805194805195,
+   "k_rigid": 3.4965034965034967,
    "k_rot": 100000000.0,
-   "note": "gyroid TPU 95A crush dome R 20.0 (25 %), the domes study's impact-rate law (E), the same in every direction; the last point is the dome bottomed on its seat"
+   "note": "gyroid TPU 95A crush dome R 18.0 (25 %), the domes study's impact-rate law (E), the same in every direction; the last point is the dome bottomed on its seat"
   },
   {
    "i": 14,
@@ -2569,57 +2558,57 @@
    "isotropic": true,
    "curve": [
     [
-     0.179,
-     2.71
+     0.147,
+     0.5
     ],
     [
-     1.073,
-     67.09
+     1.028,
+     14.95
     ],
     [
-     1.966,
-     140.06
+     1.91,
+     74.05
     ],
     [
-     2.86,
-     213.21
+     2.792,
+     121.69
     ],
     [
-     3.933,
-     298.1
+     3.673,
+     155.99
     ],
     [
-     4.827,
-     363.89
+     4.555,
+     184.47
     ],
     [
-     5.72,
-     428.02
+     5.583,
+     216.19
     ],
     [
-     6.614,
-     490.97
+     6.465,
+     240.65
     ],
     [
-     7.687,
-     565.32
+     7.346,
+     264.64
     ],
     [
-     8.581,
-     798.1
+     8.228,
+     347.01
     ],
     [
-     9.474,
-     2295.67
+     9.109,
+     1068.34
     ],
     [
-     10.547,
-     15744.71
+     10.138,
+     9116.03
     ]
    ],
-   "k_rigid": 15.139664804469275,
+   "k_rigid": 3.4013605442176873,
    "k_rot": 100000000.0,
-   "note": "gyroid TPU 95A crush dome R 20.0 (25 %), the domes study's impact-rate law (E), the same in every direction; the last point is the dome bottomed on its seat"
+   "note": "gyroid TPU 95A crush dome R 18.0 (25 %), the domes study's impact-rate law (E), the same in every direction; the last point is the dome bottomed on its seat"
   },
   {
    "i": 15,
@@ -2628,120 +2617,61 @@
    "isotropic": true,
    "curve": [
     [
-     0.177,
-     2.69
+     0.145,
+     0.5
     ],
     [
-     1.064,
-     66.56
+     1.013,
+     14.34
     ],
     [
-     1.951,
-     138.95
+     1.881,
+     72.83
     ],
     [
-     2.837,
-     211.57
+     2.749,
+     117.13
     ],
     [
-     3.901,
-     295.93
+     3.617,
+     151.87
     ],
     [
-     4.788,
-     361.36
+     4.485,
+     181.62
     ],
     [
-     5.675,
-     425.13
+     5.498,
+     212.82
     ],
     [
-     6.561,
-     487.76
+     6.366,
+     237.65
     ],
     [
-     7.626,
-     561.77
+     7.234,
+     265.05
     ],
     [
-     8.512,
-     771.91
+     8.102,
+     462.5
     ],
     [
-     9.399,
-     2256.95
+     8.97,
+     2404.54
     ],
     [
-     10.463,
-     15598.04
+     9.982,
+     28750.86
     ]
    ],
-   "k_rigid": 15.197740112994351,
+   "k_rigid": 3.4482758620689657,
    "k_rot": 100000000.0,
-   "note": "gyroid TPU 95A crush dome R 20.0 (25 %), the domes study's impact-rate law (E), the same in every direction; the last point is the dome bottomed on its seat"
+   "note": "gyroid TPU 95A crush dome R 18.0 (25 %), the domes study's impact-rate law (E), the same in every direction; the last point is the dome bottomed on its seat"
   },
   {
-   "i": 16,
+   "i": 53,
    "j": 52,
-   "role": "bumper",
-   "isotropic": true,
-   "curve": [
-    [
-     0.139,
-     1.84
-    ],
-    [
-     0.833,
-     45.59
-    ],
-    [
-     1.527,
-     95.26
-    ],
-    [
-     2.221,
-     145.36
-    ],
-    [
-     3.053,
-     204.35
-    ],
-    [
-     3.747,
-     250.76
-    ],
-    [
-     4.441,
-     295.81
-    ],
-    [
-     5.135,
-     340.33
-    ],
-    [
-     5.968,
-     393.33
-    ],
-    [
-     6.662,
-     562.29
-    ],
-    [
-     7.356,
-     1592.45
-    ],
-    [
-     8.189,
-     10730.06
-    ]
-   ],
-   "k_rigid": 13.237410071942445,
-   "k_rot": 100000000.0,
-   "note": "gyroid TPU 95A crush dome R 17.5 (25 %), the domes study's impact-rate law (E), the same in every direction; the last point is the dome bottomed on its seat"
-  },
-  {
-   "i": 54,
-   "j": 53,
    "role": "seat",
    "isotropic": true,
    "k_axial": 100000.0,
@@ -2756,11 +2686,11 @@
  "rigid_bodies": [
   {
    "name": "head",
-   "mass_g": 68.22,
+   "mass_g": 72.81,
    "cg": [
-    127.22213355292712,
-    -0.3029720017966762,
-    -10.7515915556221
+    126.18999299523676,
+    0.04939338750350238,
+    -9.897202297562341
    ],
    "I_gmm2": null,
    "nodes": [
@@ -2771,11 +2701,11 @@
   },
   {
    "name": "core",
-   "mass_g": 151.87,
+   "mass_g": 198.55,
    "cg": [
-    -4.417128903563075,
-    -0.5798596780850186,
-    -9.402265786215436
+    -15.390545002846643,
+    -0.5139050773769475,
+    -8.052948087573109
    ],
    "I_gmm2": null,
    "nodes": [
@@ -2795,192 +2725,187 @@
     30,
     31,
     36,
-    54
+    53
    ]
   },
   {
    "name": "pack",
    "mass_g": 180.0,
    "cg": [
-    -41.78,
+    -48.85,
     0.0,
     -39.44444444444444
    ],
    "I_gmm2": null,
    "nodes": [
-    53
+    52
    ]
   }
  ],
  "masses": [
   {
    "node": 0,
-   "mass_g": 7.45,
+   "mass_g": 14.3,
    "what": "cage"
   },
   {
    "node": 1,
-   "mass_g": 7.48,
+   "mass_g": 7.24,
    "what": "cage"
   },
   {
    "node": 2,
-   "mass_g": 7.48,
+   "mass_g": 7.24,
    "what": "cage"
   },
   {
    "node": 3,
-   "mass_g": 7.45,
+   "mass_g": 14.3,
    "what": "cage"
   },
   {
    "node": 4,
-   "mass_g": 4.18,
+   "mass_g": 4.06,
    "what": "cage"
   },
   {
    "node": 5,
-   "mass_g": 4.13,
+   "mass_g": 4.02,
    "what": "cage"
   },
   {
    "node": 6,
-   "mass_g": 4.18,
+   "mass_g": 4.06,
    "what": "cage"
   },
   {
    "node": 7,
-   "mass_g": 3.18,
+   "mass_g": 3.09,
    "what": "cage"
   },
   {
    "node": 8,
-   "mass_g": 4.49,
+   "mass_g": 4.18,
    "what": "cage"
   },
   {
    "node": 9,
-   "mass_g": 11.07,
+   "mass_g": 10.66,
    "what": "cage"
   },
   {
    "node": 10,
-   "mass_g": 4.5,
+   "mass_g": 4.19,
    "what": "cage"
   },
   {
    "node": 11,
-   "mass_g": 13.14,
+   "mass_g": 19.4,
    "what": "cage"
   },
   {
    "node": 12,
-   "mass_g": 4.5,
+   "mass_g": 4.19,
    "what": "cage"
   },
   {
    "node": 13,
-   "mass_g": 11.07,
+   "mass_g": 10.66,
    "what": "cage"
   },
   {
    "node": 14,
-   "mass_g": 4.49,
+   "mass_g": 4.18,
    "what": "cage"
   },
   {
    "node": 15,
-   "mass_g": 7.38,
+   "mass_g": 19.54,
    "what": "cage"
   },
   {
    "node": 16,
-   "mass_g": 13.41,
+   "mass_g": 12.72,
    "what": "cage"
   },
   {
    "node": 32,
-   "mass_g": 26.36,
+   "mass_g": 26.11,
    "what": "cage"
   },
   {
    "node": 33,
-   "mass_g": 26.23,
+   "mass_g": 26.05,
    "what": "cage"
   },
   {
    "node": 34,
-   "mass_g": 26.23,
+   "mass_g": 26.05,
    "what": "cage"
   },
   {
    "node": 35,
-   "mass_g": 26.36,
+   "mass_g": 26.11,
    "what": "cage"
   },
   {
    "node": 40,
-   "mass_g": 2.67,
+   "mass_g": 2.74,
    "what": "bumper"
   },
   {
    "node": 41,
-   "mass_g": 2.67,
+   "mass_g": 2.74,
    "what": "bumper"
   },
   {
    "node": 42,
-   "mass_g": 2.67,
+   "mass_g": 2.74,
    "what": "bumper"
   },
   {
    "node": 43,
-   "mass_g": 2.67,
+   "mass_g": 2.74,
    "what": "bumper"
   },
   {
    "node": 44,
-   "mass_g": 2.95,
+   "mass_g": 2.67,
    "what": "bumper"
   },
   {
    "node": 45,
-   "mass_g": 2.47,
+   "mass_g": 2.3,
    "what": "bumper"
   },
   {
    "node": 46,
-   "mass_g": 2.96,
+   "mass_g": 2.68,
    "what": "bumper"
   },
   {
    "node": 47,
-   "mass_g": 2.49,
+   "mass_g": 2.38,
    "what": "bumper"
   },
   {
    "node": 48,
-   "mass_g": 2.96,
+   "mass_g": 2.68,
    "what": "bumper"
   },
   {
    "node": 49,
-   "mass_g": 2.47,
+   "mass_g": 2.3,
    "what": "bumper"
   },
   {
    "node": 50,
-   "mass_g": 2.95,
+   "mass_g": 2.67,
    "what": "bumper"
   },
   {
    "node": 51,
-   "mass_g": 2.71,
-   "what": "bumper"
-  },
-  {
-   "node": 52,
-   "mass_g": 1.65,
+   "mass_g": 2.51,
    "what": "bumper"
   }
  ],
@@ -2997,11 +2922,11 @@
   49,
   50,
   51,
-  52,
   4,
   5,
   6,
   7,
+  16,
   32,
   33,
   34,
@@ -3024,69 +2949,69 @@
  ],
  "contact_reach": [
   [
-   8.446,
-   8.446,
-   8.361
+   7.786,
+   7.786,
+   7.707
   ],
   [
-   -8.446,
-   8.446,
-   8.361
+   -7.786,
+   7.786,
+   7.707
   ],
   [
-   -8.446,
-   -8.446,
-   8.361
+   -7.786,
+   -7.786,
+   7.707
   ],
   [
-   8.446,
-   -8.446,
-   8.361
+   7.786,
+   -7.786,
+   7.707
   ],
   [
-   2.668,
-   2.668,
-   -14.083
-  ],
-  [
-   0.0,
-   3.805,
-   -14.199
-  ],
-  [
-   -2.668,
-   2.668,
-   -14.083
-  ],
-  [
-   -3.805,
-   0.0,
-   -14.199
-  ],
-  [
-   -2.668,
-   -2.668,
-   -14.083
+   2.46,
+   2.46,
+   -12.982
   ],
   [
    0.0,
-   -3.805,
-   -14.199
+   3.517,
+   -13.127
   ],
   [
-   2.668,
-   -2.668,
-   -14.083
+   -2.46,
+   2.46,
+   -12.982
   ],
   [
-   3.797,
+   -3.507,
    0.0,
-   -14.17
+   -13.088
+  ],
+  [
+   -2.46,
+   -2.46,
+   -12.982
+  ],
+  [
+   0.0,
+   -3.517,
+   -13.127
+  ],
+  [
+   2.46,
+   -2.46,
+   -12.982
+  ],
+  [
+   3.499,
+   0.0,
+   -13.059
   ],
   [
    0.0,
    0.0,
-   13.45
+   0.0
   ],
   [
    0.0,

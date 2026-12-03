@@ -164,6 +164,9 @@ def orient(t, down=None):
     if ext[1] > ext[0]:                                # long side along x
         m.apply_transform(trimesh.transformations.rotation_matrix(np.pi / 2, [0, 0, 1]))
     m.apply_transform(trimesh.transformations.translation_matrix(-m.bounds[0]))
+    if down is not None:                               # the face it stands on, as printed (the given direction's own face)
+        on_bed = (m.face_normals[:, 2] < -0.999) & (m.triangles_center[:, 2] < 0.02)
+        area = float(m.area_faces[on_bed].sum())
     return m, n, area
 
 
@@ -199,7 +202,10 @@ def clearance_block(sockets):
     for od in BARS:
         ds = sorted(s["depth"] for s in sockets if abs(s["tube_od"] - od) < 0.1)
         depth[od] = round(float(np.median(ds)), 1) if ds else (12.0 if od < 4 else 18.0)
-    base_t, wall, gap, mark = 2.0, 2.0, 3.0, 9.0                  # plate, walls, between bores, the dots' strip
+    # plate, walls, between bores, the dots' strip. The plate is 3.5: on a 2.0 plate each lying bar's foot (plate + the 2.0 wall
+    # under its bore) splits off at the gate's 2.4 neck depth and hangs on 78 mm2 of plate (81 needed); at 3.5 the plate holds
+    # at every neck depth and the bars stand on it whole
+    base_t, wall, gap, mark = 3.5, 2.0, 3.0, 9.0
     pitch = {od: 2 * ((BARS[od] + 6 * STEP + S.BORE_FLAT) / 2 + wall + 0.25) + gap for od in BARS}
     width = max(7 * pitch[od] for od in BARS) + 2.0
     solids, cuts, dots, rows_ = [], [], [], []
@@ -339,11 +345,15 @@ def build_coupons():
     # pilots and webs, the heatsink's air, the FC's four O10 posts with the insert bores, the deck's windows over the Radxa's screws
     rbox = np.asarray(M["radxa"]["box"], float)
     flo, fhi = bought_box(rows, "FC MicoAir743 AIO")
-    xa_, xb_ = rbox[0][0] - 4.0, rbox[1][0] + 4.0
+    # Cut flat at the floor's underside, 6 behind the Radxa and 6.5 (or 9.5) ahead of it: 4 either side cut through a cross wall
+    # in front (a 1.5 slice) and the posts' joint. The cut floor alone (2.0) splits from the posts and rails at the gate's 3.0
+    # neck depth (in the core the tray's ribs and bars under it join them), so the coupon stands on a 2.0 base under the floor,
+    # coupon only: nothing of the fit is below the floor.
     variants = []
-    for zlo in (z0, z0 - 0.5, z0 + 0.5, z0 - 1.0):
-        region = G.box([xa_, -cy - 1.0, zlo], [xb_, cy + 1.0, flo[2] + 0.5])
-        variants.append((f"cut flat at z {zlo:g} (the floor's underside {z0:g})", intersect(core_m, region)))
+    for xa_, xb_ in ((rbox[0][0] - 6.0, rbox[1][0] + 6.5), (rbox[0][0] - 6.0, rbox[1][0] + 9.5)):
+        region = G.box([xa_, -cy - 1.0, z0], [xb_, cy + 1.0, flo[2] + 0.5])
+        base = G.box([xa_, -cy, z0 - 2.0], [xb_, cy, z0 + 0.01])
+        variants.append((f"x {xa_:g} to {xb_:g}, on a 2.0 base under the floor", G.union([intersect(core_m, region), base])))
     rad = M["radxa"]; fcm = M["fc"]
     out.append(dict(
         key="body_stack", name="Body stack: Radxa and FC (core)", parent="core", material="pctg", variants=variants, marked="body stack",
@@ -351,9 +361,10 @@ def build_coupons():
                "M2.5 x 6 pan heads down through its holes into the 2.2 pilots, driven through the deck's windows; the "
                "Heatsink 5519A on it leaves %.1f of air under the FC's posts; the MicoAir743 sits on the four O10 posts at 25.5 "
                "x 25.5, an M3 heat-set insert in each (set with the iron first), four M3 x 8 from above. Check the ports clear "
-               "the rail and the USB-C and microSD can be reached." % rad["air_over_heatsink_mm"],
+               "the rail and the USB-C and microSD can be reached. The 2.0 base under the floor is the coupon's own (in the core "
+               "the pack's tray hangs there)." % rad["air_over_heatsink_mm"],
         mates="Radxa Zero 3W + Heatsink 5519A, 4 x M2.5 x 6 pan head; MicoAir743 AIO, 4 x M3 x 8 SHCS, 4 x M3 heat-set insert (Ruthex)",
-        cut="the core between 4 behind the Radxa and 4 ahead of it, rail to rail, from the floor to the FC's post tops ({variant})",
+        cut="the core over the Radxa's length and a little more, rail to rail, from the floor to the FC's post tops ({variant})",
         measured=dict(radxa_holes=rad["holes"], radxa_board_underside_z=rad["board_underside_z"], radxa_posts=rad["posts"],
                       heatsink_air_mm=rad["air_over_heatsink_mm"], fc_posts=fcm["posts"], fc_pattern=fcm["pattern"]),
         dims=[dim("Radxa Zero 3W", "board 65 x 30, PCB 1.6", 65.0, SRC["dimH"] + " (Radxa STEP)", "spec"),
@@ -391,8 +402,10 @@ def build_coupons():
     zg = zt_ - ST["guide"]
     xw = a["xt60w"]; xlo, xhi = np.asarray(xw["box"][0], float), np.asarray(xw["box"][1], float)
     variants = []
-    for top in (3.0, 2.0, 4.0, 5.0):
-        region = G.box([X1 - ST["end_bar"] - 2.0, -cy - 3.0, min(zg, xlo[2]) - 2.5], [xhi[0] + 3.5, cy + 3.0, z0 + top])
+    # 8 (or 12) over the floor's underside: lower, the side walls go and each corner guide hangs on the 2.0 floor alone (a neck
+    # at the gate); 2.6 ahead of the pocket the cut falls in the gap before the next cross wall (3.5 sliced it to 1.0)
+    for top, fr in ((8.0, 2.6), (12.0, 2.6)):
+        region = G.box([X1 - ST["end_bar"] - 2.0, -cy - 3.0, min(zg, xlo[2]) - 2.5], [xhi[0] + fr, cy + 3.0, z0 + top])
         variants.append((f"cut {top:g} mm over the floor's underside", intersect(core_m, region)))
     XW = p["XT60W"]
     out.append(dict(
@@ -404,7 +417,7 @@ def build_coupons():
                "pack's XT60 plugs into it from below." % (ST.get("c_y", ST["c"]), 2 * ST["rib_y"][0]),
         mates="4S 1500 pack end, 20 mm hook-and-loop strap, 1 mm anti-slip strip, XT60W-M (drone side), the pack's XT60",
         cut="the core's underside from behind the front ceiling bar to past the XT60W pocket: the guides, the bar, the ribs and "
-            "the channel, the pocket and its gussets, the floor over them ({variant})",
+            "the channel, the pocket and its gussets, the floor over them and the side walls' foot ({variant})",
         measured=dict(xt60w_pocket=xw["box"], face_z=xw["face_z"], guide_gap_mm=ST.get("c_y", ST["c"]),
                       guides_apart_mm=round(2 * (PM["pack_box"]["max"][1] + ST.get("c_y", ST["c"])), 2), channel_mm=2 * ST["rib_y"][0]),
         dims=[dim("4S 1500 pack", "width (between the guides)", PM["pack_box"]["max"][1] * 2,
@@ -461,8 +474,10 @@ def build_coupons():
         d0, d1 = jt["lap"]; ts, tc, hw = jt["strut_tongue_mm"], jt["core_tongue_mm"], jt["width_mm"] / 2
         foot_m = to_mf(part_mesh(rows, "rear foot B3"))
         variants = []
-        for back in (14.0, 16.0, 12.0):
-            region = obox(b, u, n_in, ez, [d0 - back, -(ts + tc) / 2 - 6.0, -hw - 6.0], [d1 + 1.0, (ts + tc) / 2 + 6.0, hw + 6.0])
+        # inward (+n_in) only to 0.5 past the bar's face: the other strut (B3-CQr) leaves the same foot, its axis 0.345 x the
+        # distance along inward of this one's, so a wider box or a start more than 12 behind the lap takes a sliver of it (a neck)
+        for back in (12.0, 10.0, 9.0):
+            region = obox(b, u, n_in, ez, [d0 - back, -(ts + tc) / 2 - 6.0, -hw - 6.0], [d1 + 1.0, 5.5, hw + 6.0])
             variants.append((f"{back:g} of the strut behind the lap", intersect(foot_m, region)))
         out.append(dict(
             key="rear_joint_strut", name=f"Rear joint: strut tongue (rear foot, {jt['tie']} side)", parent="rear foot B3",
@@ -476,7 +491,8 @@ def build_coupons():
             dims=[dim("M3 x 10 SHCS", "head O5.5 x 3.0", 5.5, SRC["hw"], "spec")]))
         variants = []
         for fwd in (11.0, 12.0, 10.0):
-            region = obox(b, u, n_in, ez, [d0 - 1.0, -(ts + tc) / 2 - 1.0, -hw - 1.0], [L - fwd, (ts + tc) / 2 + 3.0, hw + 1.0])
+            # inward only to 0.45 past the tongue's face: further in, the box takes a corner of the core's other tongue (a second body)
+            region = obox(b, u, n_in, ez, [d0 - 1.0, -(ts + tc) / 2 - 1.0, -hw - 1.0], [L - fwd, 7.0, hw + 1.0])
             variants.append((f"the tongue to {fwd:g} short of {jt['tie']}", intersect(core_m, region)))
         out.append(dict(
             key="rear_joint_core", name=f"Rear joint: core tongue ({jt['tie']} side)", parent="core", material="pctg", variants=variants,
@@ -671,7 +687,8 @@ def readme(coupons, findings, not_made, num, hw, study):
             seen.setdefault(k, [d, []])[1].append(c["num"])
     for (part, dimension), (d, cs) in seen.items():
         v = "none drawn" if d["value_mm"] is None else f"{d['value_mm']:g}"
-        L.append(f"| {part} | {dimension} | {v} | {d['source']} ({d['tag']}) | {', '.join(cs)} |")
+        src_ = d["source"] if re.search(r"\(?\b%s\)?\s*$" % re.escape(d["tag"]), d["source"]) else f"{d['source']} ({d['tag']})"
+        L.append(f"| {part} | {dimension} | {v} | {src_} | {', '.join(cs)} |")
     L += ["", "## Hardware", "",
           f"From the build's own screw list (the assembly's `hardware`: {hw['grams_counted']} g counted outside the bumpers) and "
           "the bumpers; status from nox/parts-list.md and Spark's messages.", "",
