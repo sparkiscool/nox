@@ -3,9 +3,9 @@
   python3 duet/scout/topo_estimate.py [parts...]       (default: every part with a finished smoke)
 
 From the smoke's fine stage: s / iteration before the built hold (the beta-4 stage) and with it (beta 8, 16, 32), the coarse stage's
-seconds, the peak memory, and the time outside the iterations (drawn strength, build, gate). The full run (topo/layout.py Settings:
-stages of min_stage 10 .. max_stage 35 iterations, the held stages up to hold_stage 50) reads as a range: low = 10 light + 3 x 15 held,
-mid = 25 light + 3 x 30 held, high = 35 light + 3 x 50 held, each plus the coarse stage and the fixed time (E, measured rates M).
+seconds, the peak memory, and the time outside the iterations (drawn strength, build, gate). The pass-1 full run (topo_run.py
+PASS_CAPS: beta stages of 6 .. 15 iterations, the held stages (beta 8, 16, 32) up to 20) reads as a range: low = 6 light + 3 x 10 held,
+mid = 12 light + 3 x 15 held, high = 15 light + 3 x 20 held, each plus the coarse stage and the fixed time (E, measured rates M).
 """
 import os, re, sys, json, glob
 
@@ -36,7 +36,7 @@ def estimate(d):
     ht = sum(held) / len(held) if held else lt * 3
     fixed = max(0.0, float(sm.get("total_s") or 0) - coarse_s - sum(light) - sum(held))
     rng = {k: round(coarse_s + fixed + nl * lt + 3 * nh * ht) for k, (nl, nh) in
-           dict(low=(10, 15), mid=(25, 30), high=(35, 50)).items()}
+           dict(low=(6, 10), mid=(12, 15), high=(15, 20)).items()}
     peak = max(peak, float(sm.get("peak_gb") or 0))
     est = dict(part=sm.get("part") or d.split(os.sep)[-2], h=sm.get("h"), s_per_it_light=round(lt, 2), s_per_it_held=round(ht, 2),
                coarse_s=round(coarse_s, 1), fixed_s=round(fixed), peak_gb=round(peak, 2), wall_s=rng, smoke_total_s=sm.get("total_s"),

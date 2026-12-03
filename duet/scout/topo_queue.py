@@ -1,27 +1,34 @@
-"""Pass-N full runs of the Duet Scout parts on a few slots, each started once its smoke has an estimate, longest first, every one
-ending by the deadline (its time_limit_s set at start), detached:
+"""Pass-N runs of the Duet Scout parts on a few slots, detached, longest first, every one ending by the deadline:
 
-  nohup python3 duet/scout/topo_queue.py --pass pass1 --deadline 13:30 --slots 3 [parts...] > runs/duet_scout_topo/_queue_pass1.log &
+  nohup python3 duet/scout/topo_queue.py --pass pass1 --deadline 13:30 [parts...] > runs/duet_scout_topo/_queue_pass1.log 2>&1 &
 
-A slot is any topo_run.py process on the box (smokes included), so the queue never runs more than --slots at once (one core left
-free). A run starts only while the estimated peaks of the running ones and its own, x 1.15, stay under 75 % of the RAM. Its time
-limit: the time left to the deadline less a 12 min margin (build, gate, export after the limit), shared over the waiting work by
-each part's mid estimate (topo_estimate.py) when that work does not fit the slots, and never above the part's high estimate x 1.2.
+Each slot takes the next part and runs its smoke (topo_run.py --smoke, ~3 iterations a stage; skipped when a smoke at the part's
+current h and backend exists), writes its estimate (topo_estimate.py), then its full run with time_limit_s set at start: the time
+left to the deadline less a 12 min margin (build, gate and export after the limit), shared over the waiting work by each part's mid
+estimate (30 min for a part not smoked yet) when the work does not fit the slots, and never above 1.2 x the part's high estimate.
+
+Slots (DEFAULT): the box has 4 cores shared with other workers, and one core stays free: slots = 4 - 1 - the load the other
+workers put on it (1-min load average less this queue's own runs), between 2 and 3. A run starts only while the estimated peaks of
+the running ones and its own, x 1.15, stay under 75 % of the RAM.
 """
-import os, sys, json, time, argparse, subprocess, datetime
+import os, sys, json, time, argparse, subprocess, datetime, threading
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, HERE)
 import topo_estimate as TE                                        # noqa: E402
+from topo_run import H_DEFAULT, NODE_H, BACKEND                   # noqa: E402
 
-ORDER = ["core", "head", "B3", "cradle", "B1", "T0", "T2", "B7", "pod1", "pod2", "B0", "B2", "M1", "M3", "M7"]
+ORDER = ["core", "head", "B3", "B1", "T0", "T2", "B7", "pod1", "pod2", "B0", "B2", "M1", "M3", "M7", "cradle"]
 MARGIN_S = 12 * 60
+RUNS = os.path.join(ROOT, "runs", "duet_scout_topo")
+ENV = dict(os.environ, OMP_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1", MKL_NUM_THREADS="1")
+lock = threading.Lock()
 
 
-def running():
-    out = subprocess.run(["pgrep", "-af", "duet/scout/topo_run.py"], capture_output=True, text=True).stdout.splitlines()
-    return [ln for ln in out if "pgrep" not in ln]
+def log(s):
+    with lock:
+        print(time.strftime("%H:%M:%S", time.gmtime()), s, flush=True)
 
 
 def ram_gb():
@@ -31,55 +38,89 @@ def ram_gb():
     return 15.0
 
 
+def smoke_ok(p):
+    sm = os.path.join(RUNS, p, "pass1_smoke", "summary.json")
+    if not os.path.exists(sm):
+        return False
+    s = json.load(open(sm))
+    return s.get("h") == H_DEFAULT.get(p, NODE_H) and (s.get("backend") or "auto") == BACKEND.get(p, "auto")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("parts", nargs="*")
     ap.add_argument("--pass", dest="pas", default="pass1")
     ap.add_argument("--deadline", default="13:30", help="UTC hh:mm today")
-    ap.add_argument("--slots", type=int, default=3)
+    ap.add_argument("--max-slots", type=int, default=3)
+    ap.add_argument("--min-slots", type=int, default=2)
     a = ap.parse_args()
     now = datetime.datetime.now(datetime.timezone.utc)
     hh, mm = map(int, a.deadline.split(":"))
     deadline = now.replace(hour=hh, minute=mm, second=0, microsecond=0).timestamp()
     queue = [p for p in ORDER if not a.parts or p in a.parts]
-    runs = os.path.join(ROOT, "runs", "duet_scout_topo")
-    procs, peaks = {}, {}
+    active, peaks = {}, {}
     limit_gb = 0.75 * ram_gb()
+    log(f"queue {queue}, deadline {a.deadline} UTC, slots {a.min_slots}-{a.max_slots}, memory budget {limit_gb:.1f} GB")
 
-    def log(s):
-        print(time.strftime("%H:%M:%S", time.gmtime()), s, flush=True)
+    def est_of(p):
+        f = os.path.join(RUNS, p, "pass1_smoke", "estimate.json")
+        return json.load(open(f)) if os.path.exists(f) and smoke_ok(p) else None
 
-    log(f"queue {queue}, deadline {a.deadline} UTC, slots {a.slots}, memory budget {limit_gb:.1f} GB")
-    while queue or procs:
-        for p, pr in list(procs.items()):
-            if pr.poll() is not None:
-                log(f"{p} ended rc {pr.returncode}")
-                del procs[p]; peaks.pop(p, None)
-                subprocess.run([sys.executable, os.path.join(HERE, "topo_index.py")], cwd=ROOT, capture_output=True)
-        ests = {}
-        for p in queue:
-            sd = os.path.join(runs, p, "pass1_smoke")
-            if os.path.exists(os.path.join(sd, "summary.json")):
-                ests[p] = json.load(open(os.path.join(sd, "estimate.json"))) if os.path.exists(os.path.join(sd, "estimate.json")) else TE.estimate(sd)
-        ready = [p for p in queue if ests.get(p)]
-        if ready and len(running()) < a.slots and (time.sleep(4) or len(running()) < a.slots):   # twice: a smoke lane starts its next at once
-            p = ready[0]; e = ests[p]
-            if (sum(peaks.values()) + e["peak_gb"]) * 1.15 > limit_gb and procs:
-                time.sleep(20); continue
+    def worker(p):
+        sd = os.path.join(RUNS, p, "pass1_smoke")
+        if not smoke_ok(p):
+            log(f"{p}: smoke (h {H_DEFAULT.get(p, NODE_H)}, backend {BACKEND.get(p, 'auto')})")
+            subprocess.run([sys.executable, os.path.join(HERE, "topo_run.py"), p, "--pass", "pass1", "--smoke"], cwd=ROOT, env=ENV,
+                           stdout=subprocess.DEVNULL, stderr=open(os.path.join(RUNS, f"_{p}_smoke.err"), "w"))
+        if not os.path.exists(os.path.join(sd, "summary.json")):
+            log(f"{p}: smoke wrote no summary, no full run"); return
+        e = TE.estimate(sd)
+        s = json.load(open(os.path.join(sd, "summary.json")))
+        log(f"{p}: smoke {s.get('total_s')} s, {e['s_per_it_light']} / {e['s_per_it_held']} s per it, peak {e['peak_gb']} GB, "
+            f"est {e['wall_s']} s, smoke gate {e['smoke_gate']} accepted {e['smoke_accepted']} {str(s.get('fail') or '')[:120]}")
+        with lock:
+            peaks[p] = e["peak_gb"]
             left = deadline - time.time() - MARGIN_S
-            if left < 300:
-                log(f"{p}: no time left before the deadline, not started"); queue.remove(p); continue
-            waiting = sum(ests[q]["wall_s"]["mid"] if q in ests else 1800 for q in queue)   # a part still smoking counts 30 min (E)
-            free = a.slots - len(running())
-            share = e["wall_s"]["mid"] * min(1.0, (left * a.slots) / max(waiting, 1.0)) if waiting > left * a.slots else e["wall_s"]["high"] * 1.2
-            tl = int(max(300, min(share, e["wall_s"]["high"] * 1.2, left)))
-            env = dict(os.environ, OMP_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1", MKL_NUM_THREADS="1")
-            cmd = [sys.executable, os.path.join(HERE, "topo_run.py"), p, "--pass", a.pas, "--time-limit", str(tl)]
-            procs[p] = subprocess.Popen(cmd, cwd=ROOT, env=env, stdout=subprocess.DEVNULL, stderr=open(os.path.join(runs, f"_{p}_{a.pas}.err"), "w"))
-            peaks[p] = e["peak_gb"]; queue.remove(p)
-            log(f"{p}: started, time limit {tl} s (est {e['wall_s']}, peak {e['peak_gb']} GB), ends by "
-                f"{time.strftime('%H:%M', time.gmtime(time.time() + tl + MARGIN_S))} UTC; {free} slot(s) were free")
-            continue
+            waiting = e["wall_s"]["mid"] + sum((est_of(q) or {"wall_s": {"mid": 1800}})["wall_s"]["mid"] for q in queue)
+            slots = max(1, len(active))
+        if left < 300:
+            log(f"{p}: no time left before the deadline, no full run"); return
+        share = e["wall_s"]["high"] * 1.2 if waiting <= left * slots else e["wall_s"]["mid"] * (left * slots) / waiting
+        tl = int(max(300, min(share, e["wall_s"]["high"] * 1.2, left)))
+        log(f"{p}: full run, time limit {tl} s, ends by {time.strftime('%H:%M', time.gmtime(time.time() + tl + MARGIN_S))} UTC "
+            f"(waiting work {waiting / 3600:.1f} h on {slots} slots, {left / 3600:.1f} h left)")
+        r = subprocess.run([sys.executable, os.path.join(HERE, "topo_run.py"), p, "--pass", a.pas, "--time-limit", str(tl)], cwd=ROOT,
+                           env=ENV, stdout=subprocess.DEVNULL, stderr=open(os.path.join(RUNS, f"_{p}_{a.pas}.err"), "w"))
+        sm = os.path.join(RUNS, p, a.pas, "summary.json")
+        s = json.load(open(sm)) if os.path.exists(sm) else {}
+        log(f"{p}: ended rc {r.returncode}, accepted {s.get('accepted')}, mass {s.get('mass_drawn_g')} -> {s.get('mass_topo_g')} g, "
+            f"worst {s.get('worst_drawn')} -> {s.get('worst_topo')}, {str(s.get('fail') or '')[:160]}")
+        subprocess.run([sys.executable, os.path.join(HERE, "topo_index.py")], cwd=ROOT, capture_output=True)
+
+    def run(p):
+        try:
+            worker(p)
+        except Exception as ex:                                    # noqa: BLE001
+            log(f"{p}: queue worker error {type(ex).__name__}: {ex}")
+        finally:
+            with lock:
+                active.pop(p, None); peaks.pop(p, None)
+
+    while queue or active:
+        with lock:
+            n = len(active)
+        load = os.getloadavg()[0]
+        slots = max(a.min_slots, min(a.max_slots, int(4 - 1 - max(0.0, load - n) + 0.5)))
+        if queue and n < slots:
+            p = queue[0]
+            e = est_of(p)
+            if not (n and (sum(peaks.values()) + (e["peak_gb"] if e else 1.5)) * 1.15 > limit_gb):
+                with lock:
+                    queue.pop(0); active[p] = threading.Thread(target=run, args=(p,), daemon=True)
+                log(f"{p}: slot {n + 1} of {slots} (load {load:.1f})")
+                active[p].start()
+                time.sleep(30)                  # let the load average see the new run before the next slot decision
+                continue
         time.sleep(20)
     subprocess.run([sys.executable, os.path.join(HERE, "topo_index.py")], cwd=ROOT, capture_output=True)
     log("queue done")

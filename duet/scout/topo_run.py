@@ -23,8 +23,15 @@ import manifold3d as mf                  # noqa: E402
 # DEFAULT h (3 Dec, M7 smokes on this box, 3 runs sharing 4 cores, splu): h 0.8 read 25 s / it light and 75 s / it with the built hold on
 # (41.7k dofs), mg at 0.8 12 s light; h 1.0 read 5.6 / 16.5 s (21.9k dofs). Each part's h keeps (room + drawn) / h^3 near 8k cells (M7 at
 # 1.0) so a full pass-1 run fits by 13:30 UTC, clamped to 1.0 .. 2.5; the core takes 2.5 (860k mm3 of room) on its own lane.
-H_DEFAULT = dict(T0=1.25, T2=1.25, M1=1.1, M3=1.1, M7=1.0, B0=1.1, B1=1.5, B2=1.1, B3=1.8, B7=1.3, pod1=1.2, pod2=1.2,
-                 core=2.5, head=1.6, cradle=1.4)
+# 09:20 (smokes on a box the other workers keep at a load of 6 on 4 cores): head at 1.6 read 40 s / it light and 125-180 held on 51k
+# dofs, B3 at 1.8 30 / 92 on 33k; the direct solve grows ~ dofs^2, so the big ones go to multigrid and a coarser h (DEFAULT).
+H_DEFAULT = dict(T0=1.25, T2=1.25, M1=1.1, M3=1.1, M7=1.0, B0=1.1, B1=1.5, B2=1.1, B3=2.0, B7=1.3, pod1=1.2, pod2=1.2,
+                 core=3.0, head=1.8, cradle=1.4)
+BACKEND = dict(core="mg", head="mg", B3="mg", B1="mg")
+# DEFAULT pass-1 time box (3 Dec): every part must end by 13:30 UTC on two or three shared cores, so each beta stage stops at 15
+# iterations (engine default min 10 / max 35) and each held stage at 20 (default 50; the engine notes a held run needs ~15 more).
+# A part whose field is still moving then is built as it stands and gated like any other; pass 2 lifts the caps where time allows.
+PASS_CAPS = dict(min_stage=6, max_stage=15, hold_stage=20)
 NODE_H = 1.0
 # g / cm3 of each part's manifest material (duet/lib/materials.py): the pods print in PCTG-CF, the rest in PCTG. The engine models every
 # part as PCTG (its material table), the drawn part's index on the same grid alike, so the comparison holds; masses use the real material.
@@ -126,7 +133,10 @@ def main():
         del p0
     # DEFAULT audit "warn" (3 Dec): the Duet's drawn bodies are interfaces only (collars, seats, pads, contact skins), yet on these small
     # nodes they are over the audit's 30 % drawn share (M7 61 %: the collars are most of a node); every audit finding stays in result.json
-    sets = dict(dict(audit="warn"), **parse_sets(a.set))
+    base = dict(audit="warn", backend=BACKEND.get(a.part, "auto"))
+    if not a.smoke:
+        base.update(PASS_CAPS)
+    sets = dict(base, **parse_sets(a.set))
     if a.smoke:
         sets = dict(sets, **dict(min_stage=3, max_stage=3, hold_stage=3, early_beta=0))
     ds_path = os.path.join(sd, "drawn_strength.json")
@@ -165,7 +175,8 @@ def main():
         log("REFUSED: " + res["fail"]); log(traceback.format_exc()[-3000:])
         json.dump(res, open(os.path.join(out, "result.json"), "w"), indent=1, default=str)
     stl = os.path.join(out, f"{js['key']}.stl")
-    summ = dict(part=a.part, name=js["name"], pas=a.pas, smoke=a.smoke, h=h, gen_cm3=gen, setup_hash=shash, fmm_path=B.FMM_PATH,
+    summ = dict(part=a.part, name=js["name"], pas=a.pas, smoke=a.smoke, h=h, backend=s.backend, caps=dict(min_stage=s.min_stage,
+                max_stage=s.max_stage, hold_stage=s.hold_stage), time_limit_s=a.time_limit, gen_cm3=gen, setup_hash=shash, fmm_path=B.FMM_PATH,
                 factor=factor, print_down_drone=js["print_down_drone"], status=res.get("status"), fail=res.get("fail"),
                 engine_solid_ok=res.get("solid_ok"), mass_topo_g=res.get("mass_g"),
                 mass_drawn_g=round(js["orig_mm3"] * RHO.get(a.part, 1.21) * 1e-3, 2), mass_engine_g=res.get("mass_g"), worst_topo=(res.get("strength") or {}).get("worst"),
