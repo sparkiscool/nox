@@ -222,6 +222,11 @@ STEPS = [
               "crash and leave the rear camera 1.7 mm inside the cage (3 needed); pulling the side flats in saves 0.5 g of rod for an "
               "8 % slower side hit",
          kept="no", set=dict(DOME_SINK=1.0 / 3.0)),
+    dict(step="Pack on velcro straps, slides in from below (Spark 3 Dec): the snap-latch cartridge goes; the bare pack slides up "
+              "between the carrier's side guides until its top meets the two strap bars' feet (2 mm TPU pads), its front corners the "
+              "front claws' returns and its rear face a bonded rear stop; two 20 x 450 hook-and-loop straps (to buy) loop round the "
+              "bars and close under it; its lead plugs into the fixed XT60E1-M under the carrier's front tab by hand",
+         kept="yes", set=dict(SWAP="strap")),
 ]
 
 
@@ -639,7 +644,7 @@ def placed(local, c, v):
 def socket_webs(D, n, max_deg=30.0):
     """a solid web inside every cluster of three sockets whose axes lie within max_deg of each other (three collars that
     close round a channel leave a sealed pocket at the hub otherwise); the bores are cut after it"""
-    c = D.nodes[n]["p"]; ds = D.dirs_at(n); out = []
+    c = D.nodes[n]["p"]; ds = D.dirs_at(n, printed=False); out = []   # sockets only (a merged pair's printed bar has none)
     W = [w for _, w, _ in ds]
     stops = D.socket_stops(n, gap=KNOB["gap"])
     L = [stops[k] + sec["depth"] for k, _, sec in ds]
@@ -1008,15 +1013,12 @@ def make_parts(D, props, p):
                 D.part("node " + "+".join(mg_), G.union(list(merged_[mg_].values()) + [D.bar(x_, y_) for x_, y_ in zip(mg_[:-1], mg_[1:])]),
                        role="cage", material="pctg", printed=True, group="cage nodes", color="#e8e4da",
                        note="one printed body (Spark 3 Dec, short rods merged): the nodes " + ", ".join(mg_) + " and the drawn 6 x 8 "
-                            "bar between them, in place of a rod with under 33 mm of carbon showing; printed with the bar flat, so its "
-                            "push and pull run along the layers")
+                            "bar between them, in place of a rod with little carbon showing; printed with the bar flat (its 6 mm "
+                            "face on the bed, as D.bar draws it), so its push, pull and bending run along the layers")
                 ax_ = D.nodes[mg_[-1]]["p"] - D.nodes[mg_[0]]["p"]; ax_ = ax_ / np.linalg.norm(ax_)
-                dn_ = np.cross(ax_, [0.0, 0.0, 1.0]) if abs(ax_[2]) < 0.95 else np.cross(ax_, [1.0, 0.0, 0.0])
-                if np.linalg.norm(dn_) < 1e-6:
-                    dn_ = np.array([0.0, 1.0, 0.0])
-                if abs(ax_[1]) < 0.3:                        # a bar in the mirror plane: lay it on its side (y down)
-                    dn_ = np.array([0.0, 1.0, 0.0])
-                D.parts[-1]["print_down"] = [round(float(c), 3) for c in dn_ / np.linalg.norm(dn_)]
+                up_ = np.array([0.0, 0.0, 1.0]) - ax_ * ax_[2]          # the bar's own up (D.bar's ez): its lower face on the bed
+                dn_ = -up_ / np.linalg.norm(up_) if np.linalg.norm(up_) > 1e-6 else np.array([-1.0, 0.0, 0.0])
+                D.parts[-1]["print_down"] = [round(float(c), 3) + 0.0 for c in dn_]
             continue
         row_ = D.part(f"node {n}", s, role="cage", material="pctg", printed=True, group="cage nodes", color="#e8e4da",
                note="moment-free socket node (concurrent axes)" + (", dome seat" if n in tips else "")
@@ -1497,7 +1499,7 @@ def _latch_pack_v5(D, p):
 
 
 STRAP = dict(w=20.0, t=1.5, mass_g=8.0, at=(-46.0, -10.0), bar=24.0, wall=3.0, foot=8.0, gap=0.5, gt=4.0, gd=12.0,
-             claw=20.0, ret=6.0, ret_t=5.0, ret_top=4.0, pad=1.0, rs_x=10.0, rs_y=(14.0, 22.0), rs_lap=8.0, cap_N=450.0)
+             claw=20.0, ret=6.0, ret_t=5.0, ret_top=4.0, pad=2.0, rs_x=10.0, rs_y=(14.0, 22.0), rs_lap=8.0, cap_N=450.0, win_y=8.0)
 # x from the pack's centre, z from its top. The two straps sit clear of the KR lugs (x -34 .. -22) and the KC hub (x +6 on): one
 # behind the KR lugs, one between them and KC. The rear stop is its own small print bonded under the aft bar: on the carrier it
 # would take it to 187 mm (the bed is 180). Holds (E): guides 4 thick, about 300 N each off the wall's end; returns 5 thick,
@@ -1507,10 +1509,11 @@ STRAP = dict(w=20.0, t=1.5, mass_g=8.0, at=(-46.0, -10.0), bar=24.0, wall=3.0, f
 
 def _strap_pack_v5(D, p):
     """velcro pack (Spark 3 Dec: "lets just make it use a valcro streap and slide in from under"): the bare pack goes up from below
-    into the carrier, between side guides, until its top meets two TPU anti-slip pads under the saddle's walls and its front corners
-    meet the guides' returns; two 20 mm hook-and-loop straps (20 x 450, threaded once round the saddle, they stay on the drone)
-    close under it. The pack's own lead plugs into the XT60E1-M panel mount under the carrier's front tab by hand, from below.
-    Holds: up the saddle, sideways the guides, forward the returns, down the straps, back the straps' grip on the pads (E)."""
+    into the carrier, between side guides, until its top meets two TPU anti-slip pads under the strap bars' feet, its front corners
+    the front claws' returns and its rear face the bonded rear stop; two 20 mm hook-and-loop straps (20 x 450, threaded once round
+    the bars, they stay on the drone) close under it. The pack's own lead plugs into the XT60E1-M panel mount under the carrier's
+    front tab by hand, from below. Holds: up the bars' feet, sideways the guides, forward the returns, back the rear stop, down the
+    straps (E)."""
     PK = p["PACK"]; xp = p["XP"]; L, W, H, zt = PK["L"], PK["W"], PK["H"], PK["ztop"]
     zc0 = zt + p.get("CARRIER_DZ", 6.0); ct = 4.0; zbk = zt - H; Q = LATCH; S = STRAP
     yi = W / 2 + S["gap"]; yo = yi + S["gt"]                            # the guides' inner and outer faces
@@ -1521,9 +1524,10 @@ def _strap_pack_v5(D, p):
     xc = xe + 2.4 + Q["xt_w"] / 2
     zm = zc0 - Q["flange"][2]; fx, fy, ft = Q["flange"]
     xs0 = xp - L / 2 - p.get("SPINE_R", 9.0); xs1 = xp + L / 2 + 2.0
-    win = [G.rbox([xb + 4.0, -12.0, zc0 - 1], [xp + L / 2 - 4.0, 12.0, zc0 + ct + 1], 3.0)]
+    wy_ = S["win_y"]                                                    # the spine's windows stop short of the KM hubs (y 16)
+    win = [G.rbox([xb + 4.0, -wy_, zc0 - 1], [xp + L / 2 - 4.0, wy_, zc0 + ct + 1], 3.0)]
     if xa - 4.0 - max(xp - L / 2 + 4.0, xs0 + 5.0) > 8.0:
-        win.append(G.rbox([max(xp - L / 2 + 4.0, xs0 + 5.0), -12.0, zc0 - 1], [xa - 4.0, 12.0, zc0 + ct + 1], 3.0))
+        win.append(G.rbox([max(xp - L / 2 + 4.0, xs0 + 5.0), -wy_, zc0 - 1], [xa - 4.0, wy_, zc0 + ct + 1], 3.0))
     sol = [G.diff(G.rbox([xs0, -20.0, zc0], [xs1, 20.0, zc0 + ct], 1.0), win)]
     for b0_, b1_ in bars:                                              # each bar: its top, a wall down its middle with a foot (the
         xm_ = (b0_ + b1_) / 2                                          # pad under it), the side guides
@@ -1583,7 +1587,7 @@ def _strap_pack_v5(D, p):
         fa = (b0_ + b1_) / 2 - S["foot"] / 2
         D.part(f"anti-slip pad {nm}", G.box([fa, -W / 2 + 1.5, zt], [fa + S["foot"], W / 2 - 1.5, zt + S["pad"]]), role="structure",
                material="tpu", printed=True, group="carrier", color="#3a7bd5",
-               note="TPU 95A strip 1 mm under a strap bar's foot: the pack's top grips it")["print_down"] = [0.0, 0.0, 1.0]
+               note="TPU 95A strip 2 mm under a strap bar's foot: the pack's top grips it")["print_down"] = [0.0, 0.0, 1.0]
     D.bought_box("XT60E1-M panel mount", [xc - fx / 2, -fy / 2, zm], [xc + fx / 2, fy / 2, zc0], 5.0, color="#e9c46a", group="carrier",
                  protect=False, note="male panel mount (dimensions.md M: flange 27.1 x 12.1 x 3.0, screws 20.5): flange under the tab, "
                                      "the pack's lead plugs in from below by hand")
@@ -1600,13 +1604,13 @@ def _strap_pack_v5(D, p):
     for xs_, nm in zip(S["at"], ("aft", "fore")):
         x_ = xp + xs_; w2 = S["w"] / 2; ztop_ = zc0 + ct + t_ / 2 + 0.1; yo_ = yo + t_ / 2 + 0.1; ys_ = W / 2 + t_ / 2 + 0.1
         zg = zt - S["gd"]; zbt = zbk - t_ / 2 - 0.1
-        pts = [[x_, 0.0, ztop_], [x_, yo_, ztop_], [x_, yo_, zg], [x_, ys_, zg - 4.0], [x_, ys_, zbt], [x_, -ys_, zbt],
-               [x_, -ys_, zg - 4.0], [x_, -yo_, zg], [x_, -yo_, ztop_], [x_, 0.0, ztop_]]
+        pts = [[x_, 0.0, ztop_], [x_, yo_, ztop_], [x_, yo_, zg - 1.5], [x_, ys_, zg - 5.5], [x_, ys_, zbt], [x_, -ys_, zbt],
+               [x_, -ys_, zg - 5.5], [x_, -yo_, zg - 1.5], [x_, -yo_, ztop_], [x_, 0.0, ztop_]]       # past the guides' feet, then in
         segs = [G.hull([G.box([x_ - w2, a[1] - t_ / 2, a[2] - t_ / 2], [x_ + w2, a[1] + t_ / 2, a[2] + t_ / 2]),
                         G.box([x_ - w2, b[1] - t_ / 2, b[2] - t_ / 2], [x_ + w2, b[1] + t_ / 2, b[2] + t_ / 2])])
                 for a, b in zip(pts[:-1], pts[1:])]
         D.part(f"velcro strap {nm}", G.union(segs), role="bought", material="bought", mass_g=S["mass_g"], protect=False, group="carrier",
-               color="#555555", tag="E", note="20 x 450 hook-and-loop strap (to buy, E 8 g): threaded once round the saddle, it stays on the "
+               color="#555555", tag="E", note="20 x 450 hook-and-loop strap (to buy, E 8 g): threaded once round its bar, it stays on the "
                                                "drone; opened for a swap, closed under the pack with about 100 mm of overlap")
         paths[nm] = [[round(float(c), 2) for c in q] for q in pts]
     D.extra["strap"] = dict(paths=paths, pack=[[xp - L / 2, -W / 2, zbk], [xp + L / 2, W / 2, zt]], xt60=[round(float(xc), 2), 0.0, round(float(zm), 2)],
@@ -1677,6 +1681,8 @@ def bodies(D, p):
     for k in range(4):
         D.nodes[f"P{k}"]["mass_g"] += MASS["motor"] + MASS["prop"]
     for k, m in enumerate(D.members):
+        if k not in rods:                                     # a printed bar (merged pair): its mass is in its body's part
+            continue
         for e in ("a", "b"):
             if D.nodes[m[e]]["body"] is None:
                 D.nodes[m[e]]["mass_g"] += rods[k]["mass_g"] / 2
@@ -1687,7 +1693,7 @@ def bodies(D, p):
     def body(name, pred, extra_nodes=()):
         rows = [(r, sol.get(r["name"])) for r in D.parts if pred(r)]
         pts = [(rods[k]["mass_g"] / 2, D.nodes[m[e]]["p"]) for k, m in enumerate(D.members) for e in ("a", "b")
-               if D.nodes[m[e]]["body"] == name]
+               if D.nodes[m[e]]["body"] == name and k in rods]
         m = sum(r["mass_g"] for r, _ in rows) + sum(q for q, _ in pts)
         cg = (sum(r["mass_g"] * np.asarray(r["cg"]) for r, _ in rows) + sum(q * x for q, x in pts)) / m
         D.bodies[name] = dict(mass_g=m, cg=cg.tolist(), I=_inertia(rows, cg, pts),
@@ -1716,10 +1722,11 @@ def bodies(D, p):
     elif p.get("SWAP") == "strap":                # the velcro straps: rigid (pack against pads, guides, returns) up to the weakest hold
         D.springs.append(dict(i="SEAT", j="PACK", role="seat", isotropic=True, k_axial=1e5, k_lateral=1e5, k_rot=1e9,
                               preload_N=STRAP["cap_N"], k_after=1e4, stroke_mm=0.5, capacity_N=STRAP["cap_N"],
-                              note="velcro pack: up the saddle, sideways the guides, forward the claws' returns (PCTG), down the two "
-                                   "straps (E about 200 N a strap: 20 x 100 mm of hook-and-loop overlap); backward only the straps' "
-                                   "squeeze on the TPU pads (E: 2 straps x 2 legs x 80 N cinch, friction 0.8 = 256 N). The model "
-                                   "takes that weakest hold, 250 N, as the capacity in every direction (conservative)"))
+                              note="velcro pack: up the two strap bars' feet, sideways the guides (E about 300 N each off the wall's "
+                                   "end), forward the claws' returns (about 600 N each), back the bonded rear stop (two posts, about "
+                                   "260 N each), down the two straps (about 400 N each: 2 legs x 200 N, 20 x 100 mm of hook-and-loop "
+                                   "overlap). The model takes 450 N, under the rear stop's pair, the weakest, as the capacity in every "
+                                   "direction (conservative)"))
     else:
         F0 = p["PRELOAD_G"] * pk_m * 9.81e-3
         D.springs.append(dict(i="SEAT", j="PACK", role="seat", isotropic=True, k_axial=1e5, k_lateral=1e5, k_rot=1e9,
@@ -1902,6 +1909,9 @@ def main(p=P, outdir=HERE, quiet=False):
         # flat pieces, the feet's square and the four triangles on it, so the shell test reads the exact opening
         cage_open = [dict(ring=["K0", "K1", "K2", "K3"])] + [dict(ring=[a, b, c]) for a, b, c in
                                                              (("K0", "B1", "K1"), ("K1", "B3", "K2"), ("K2", "B5", "K3"), ("K3", "B7", "K0"))]
+    for r in D.parts:                         # print orientations set by name (the print-layer check, duet/tests/layers.py)
+        if r["name"] in p.get("PRINT_DOWN", {}):
+            r["print_down"] = [float(c) for c in p["PRINT_DOWN"][r["name"]]]
     D.write(tc, prop_blk, sensors, cage_open=cage_open, openings=openings, frame_extra=frame_extra)
     # the head closes the cage's front cell (R0, T0, B7, T7): its plate's top edge (HU+ to HU-, printed, rigid) and the head's
     # booms to R0, T0 / T7 and B7 are that cell's edges, so the shell lists the two upper head nodes and those rods

@@ -27,16 +27,6 @@
    "skip_probes": true
   },
   {
-   "part": "pack cartridge",
-   "axis": [
-    0,
-    0,
-    -1
-   ],
-   "half_angle_deg": 40.0,
-   "skip_probes": true
-  },
-  {
    "part": "flow MTF-02P",
    "axis": [
     0,
@@ -408,11 +398,11 @@
    "group": "cage nodes",
    "color": "#e8e4da",
    "note": "moment-free socket node (concurrent axes), dome seat",
-   "mass_g": 10.31,
+   "mass_g": 10.32,
    "cg": [
-    -282.54,
+    -282.42,
     -0.0,
-    -118.89
+    -118.94
    ],
    "mesh": "/home/user/nox/.claude/worktrees/agent-aa4203ab248364e7b/duet/overseer/meshes/node_b3.stl"
   },
@@ -594,11 +584,11 @@
    "group": "cage nodes",
    "color": "#e8e4da",
    "note": "moment-free socket node (concurrent axes)",
-   "mass_g": 6.28,
+   "mass_g": 6.31,
    "cg": [
-    -278.15,
+    -277.89,
     0.0,
-    29.82
+    29.91
    ],
    "mesh": "/home/user/nox/.claude/worktrees/agent-aa4203ab248364e7b/duet/overseer/meshes/node_rb.stl"
   },
@@ -674,11 +664,11 @@
    "group": "cage nodes",
    "color": "#e8e4da",
    "note": "moment-free socket node (concurrent axes)",
-   "mass_g": 7.41,
+   "mass_g": 7.44,
    "cg": [
-    -273.62,
+    -273.44,
     -0.0,
-    -30.15
+    -30.12
    ],
    "mesh": "/home/user/nox/.claude/worktrees/agent-aa4203ab248364e7b/duet/overseer/meshes/node_cmb.stl"
   },
@@ -1468,9 +1458,9 @@
    "group": "core",
    "color": "#e8e4da",
    "note": "open frame at the thrust centre (floor ring and cross, top ring, corner pillars, a shelf of bars over the Pi 5's cooler for the FC stack and power boards), its socket hubs on that stock",
-   "mass_g": 84.02,
+   "mass_g": 84.0,
    "cg": [
-    0.26,
+    0.28,
     0.0,
     -54.66
    ],
@@ -1866,12 +1856,12 @@
    "tag": "M",
    "group": "carrier",
    "color": "#e8e4da",
-   "note": "the pack's carrier behind the core: cone seat, two cheeks with catch windows and guide ribs (the short rails), the front tab with the XT60E1-M panel mount (2 x M3, 20.5 apart), its rod hubs. Printed on its side (y down): the spine's bending under the L2's nod, the KF rail and webs, and the cheeks' pull from the cartridge all run along the layers",
-   "mass_g": 60.47,
+   "note": "the pack's carrier behind the core: spine plate, two strap bars (each a wall with a foot over the pack's top and side guides) the straps loop round, front claws whose returns stop the pack's front corners, the front tab with the XT60E1-M panel mount (2 x M3, 20.5 apart), its rod hubs. Printed on its side (y down): the plate's bending under the L2's nod, the guides' and walls' bending and the straps' pull all run along the layers",
+   "mass_g": 93.91,
    "cg": [
-    -152.5,
-    -0.0,
-    -59.33
+    -155.82,
+    0.0,
+    -61.11
    ],
    "print_down": [
     0.0,
@@ -1879,6 +1869,75 @@
     0.0
    ],
    "mesh": "/home/user/nox/.claude/worktrees/agent-aa4203ab248364e7b/duet/overseer/meshes/pack_carrier.stl"
+  },
+  {
+   "name": "pack rear stop",
+   "role": "structure",
+   "material": "pctg",
+   "printed": true,
+   "protect": false,
+   "tag": "M",
+   "group": "carrier",
+   "color": "#e8e4da",
+   "note": "the pack's rear stop: two 10 x 8 posts on its rear face tied across their tops, their arms bonded (epoxy) 8 mm under the aft strap bar; its own print, since on the carrier it would make that 187 mm long. Printed on its side, so the posts' bending and the arms' pull run along the layers",
+   "mass_g": 9.22,
+   "cg": [
+    -231.02,
+    -0.0,
+    -70.54
+   ],
+   "print_down": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "mesh": "/home/user/nox/.claude/worktrees/agent-aa4203ab248364e7b/duet/overseer/meshes/pack_rear_stop.stl"
+  },
+  {
+   "name": "anti-slip pad aft",
+   "role": "structure",
+   "material": "tpu",
+   "printed": true,
+   "protect": false,
+   "tag": "M",
+   "group": "carrier",
+   "color": "#3a7bd5",
+   "note": "TPU 95A strip 2 mm under a strap bar's foot: the pack's top grips it",
+   "mass_g": 0.84,
+   "cg": [
+    -204.81,
+    0.0,
+    -79.0
+   ],
+   "print_down": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "mesh": "/home/user/nox/.claude/worktrees/agent-aa4203ab248364e7b/duet/overseer/meshes/anti_slip_pad_aft.stl"
+  },
+  {
+   "name": "anti-slip pad fore",
+   "role": "structure",
+   "material": "tpu",
+   "printed": true,
+   "protect": false,
+   "tag": "M",
+   "group": "carrier",
+   "color": "#3a7bd5",
+   "note": "TPU 95A strip 2 mm under a strap bar's foot: the pack's top grips it",
+   "mass_g": 0.84,
+   "cg": [
+    -168.81,
+    0.0,
+    -79.0
+   ],
+   "print_down": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "mesh": "/home/user/nox/.claude/worktrees/agent-aa4203ab248364e7b/duet/overseer/meshes/anti_slip_pad_fore.stl"
   },
   {
    "name": "XT60E1-M panel mount",
@@ -1889,10 +1948,10 @@
    "tag": "E",
    "group": "carrier",
    "color": "#e9c46a",
-   "note": "male panel mount (dimensions.md M: flange 27.1 x 12.1 x 3.0, screws 20.5): flange under the tab",
+   "note": "male panel mount (dimensions.md M: flange 27.1 x 12.1 x 3.0, screws 20.5): flange under the tab, the pack's lead plugs in from below by hand",
    "mass_g": 5.0,
    "cg": [
-    -85.64,
+    -80.91,
     0.0,
     -59.5
    ],
@@ -1910,30 +1969,11 @@
    "note": "solder cups through the tab's window; the 12 AWG pair runs forward to the core (mass in the wiring)",
    "mass_g": 0.0,
    "cg": [
-    -85.64,
+    -80.91,
     0.0,
     -53.5
    ],
    "mesh": "/home/user/nox/.claude/worktrees/agent-aa4203ab248364e7b/duet/overseer/meshes/xt60e1_m_cups_and_leads.stl"
-  },
-  {
-   "name": "pack cartridge",
-   "role": "structure",
-   "material": "pctg",
-   "printed": true,
-   "protect": false,
-   "tag": "M",
-   "group": "pack",
-   "color": "#d9d2c3",
-   "note": "the pack's own sled (one per pack, stays on through charges): top frame with the cone boss, sole, end walls, the plug clamp on the front wall (the pack's XT60 pressed in, mating face up, lead out the slot), two 3.0 x 12 PCTG snap arms with 1.8 mm lips and thumb tabs under the sole; one strap holds the pack in it",
-   "swap": true,
-   "mass_g": 50.98,
-   "cg": [
-    -154.47,
-    -0.0,
-    -98.1
-   ],
-   "mesh": "/home/user/nox/.claude/worktrees/agent-aa4203ab248364e7b/duet/overseer/meshes/pack_cartridge.stl"
   },
   {
    "name": "XT60 plug (pack's own)",
@@ -1944,10 +1984,10 @@
    "tag": "E",
    "group": "pack",
    "color": "#e9c46a",
-   "note": "the pack's own XT60 (in its 475 g), in the cartridge's clamp",
+   "note": "the pack's own XT60 on its lead (in its 475 g), pushed up into the panel mount",
    "mass_g": 0.0,
    "cg": [
-    -85.64,
+    -80.91,
     0.0,
     -69.0
    ],
@@ -1963,10 +2003,10 @@
    "tag": "M",
    "group": "pack",
    "color": "#2d6a4f",
-   "note": "138 x 47 x 48, 475 g (brief); the swap part: drops out of the open bottom",
+   "note": "138 x 47 x 48, 475 g (brief); the swap part: straps open, it drops out of the open bottom",
    "mass_g": 475.0,
    "cg": [
-    -163.54,
+    -158.81,
     0.0,
     -104.0
    ],
@@ -1974,23 +2014,40 @@
    "mesh": "/home/user/nox/.claude/worktrees/agent-aa4203ab248364e7b/duet/overseer/meshes/battery_zeee_4s_5200.stl"
   },
   {
-   "name": "pack strap",
+   "name": "velcro strap aft",
    "role": "bought",
    "material": "bought",
    "printed": false,
    "protect": false,
    "tag": "E",
-   "group": "pack",
+   "group": "carrier",
    "color": "#555555",
-   "note": "hook-and-loop strap round the pack and its sled (E): threaded once per pack, never on the drone",
-   "mass_g": 5.0,
+   "note": "20 x 450 hook-and-loop strap (to buy, E 8 g): threaded once round its bar, it stays on the drone; opened for a swap, closed under the pack with about 100 mm of overlap",
+   "mass_g": 8.0,
    "cg": [
-    -145.54,
-    -0.0,
-    -104.0
+    -204.81,
+    0.0,
+    -89.88
    ],
-   "swap": true,
-   "mesh": "/home/user/nox/.claude/worktrees/agent-aa4203ab248364e7b/duet/overseer/meshes/pack_strap.stl"
+   "mesh": "/home/user/nox/.claude/worktrees/agent-aa4203ab248364e7b/duet/overseer/meshes/velcro_strap_aft.stl"
+  },
+  {
+   "name": "velcro strap fore",
+   "role": "bought",
+   "material": "bought",
+   "printed": false,
+   "protect": false,
+   "tag": "E",
+   "group": "carrier",
+   "color": "#555555",
+   "note": "20 x 450 hook-and-loop strap (to buy, E 8 g): threaded once round its bar, it stays on the drone; opened for a swap, closed under the pack with about 100 mm of overlap",
+   "mass_g": 8.0,
+   "cg": [
+    -168.81,
+    0.0,
+    -89.88
+   ],
+   "mesh": "/home/user/nox/.claude/worktrees/agent-aa4203ab248364e7b/duet/overseer/meshes/velcro_strap_fore.stl"
   },
   {
    "name": "carbon rods 3.0: cage (51)",
@@ -2001,12 +2058,12 @@
    "tag": "C",
    "group": "carbon",
    "color": "#222222",
-   "note": "51 pieces, 10776 mm",
+   "note": "51 pieces, 10777 mm",
    "mass_g": 121.91,
    "cg": [
-    5.58,
+    5.55,
     -0.0,
-    -22.07
+    -22.08
    ],
    "mesh": "/home/user/nox/.claude/worktrees/agent-aa4203ab248364e7b/duet/overseer/meshes/carbon_rods_3_0__cage__51.stl"
   },
@@ -2022,7 +2079,7 @@
    "note": "8 pieces, 1078 mm",
    "mass_g": 12.22,
    "cg": [
-    7.19,
+    7.18,
     -0.0,
     -77.76
    ],
@@ -2041,8 +2098,8 @@
    "note": "4 pieces, 458 mm",
    "mass_g": 11.52,
    "cg": [
-    1.07,
-    0.0,
+    1.06,
+    -0.0,
     -36.2
    ],
    "downwash": false,
@@ -2057,12 +2114,12 @@
    "tag": "C",
    "group": "carbon",
    "color": "#222222",
-   "note": "21 pieces, 2080 mm",
-   "mass_g": 52.28,
+   "note": "21 pieces, 2082 mm",
+   "mass_g": 52.34,
    "cg": [
-    -61.06,
+    -61.29,
     0.0,
-    -62.65
+    -62.59
    ],
    "downwash": false,
    "mesh": "/home/user/nox/.claude/worktrees/agent-aa4203ab248364e7b/duet/overseer/meshes/carbon_tubes_6_x_4__tie__21.stl"
@@ -2117,13 +2174,13 @@
    "note": "",
    "mass_g": 15.68,
    "cg": [
-    16.7,
+    16.9,
     -0.0,
     -36.8
    ],
    "sphere": {
     "center": [
-     16.7,
+     16.9,
      -0.0,
      -36.8
     ],
@@ -2661,11 +2718,11 @@
    "min_hz": 100
   }
  ],
- "mass_total_g": 2107.1,
+ "mass_total_g": 2111.5,
  "cg": [
   -0.0,
   -0.02,
-  -53.96
+  -53.3
  ],
  "carbon": [
   {
@@ -2752,11 +2809,11 @@
     ],
     [
      -285.5,
-     7.1323918259529915,
+     7.1113724372820215,
      37.0
     ]
    ],
-   "cut_mm": 159.6,
+   "cut_mm": 159.7,
    "centre_mm": 182.0,
    "mass_g": 1.81
   },
@@ -2770,7 +2827,7 @@
    "ends": [
     [
      -285.5,
-     -7.1323918259529915,
+     -7.1113724372820215,
      37.0
     ],
     [
@@ -2779,7 +2836,7 @@
      37.0
     ]
    ],
-   "cut_mm": 159.6,
+   "cut_mm": 159.7,
    "centre_mm": 182.0,
    "mass_g": 1.81
   },
@@ -3050,14 +3107,14 @@
      37.0
     ],
     [
-     -276.46150064650385,
+     -276.25374370099456,
      0.0,
      37.0
     ]
    ],
-   "cut_mm": 266.8,
+   "cut_mm": 266.6,
    "centre_mm": 285.5,
-   "mass_g": 3.02
+   "mass_g": 3.01
   },
   {
    "k": 17,
@@ -3257,8 +3314,8 @@
      -121.0
     ],
     [
-     -283.7285625723184,
-     8.389314711863005,
+     -283.7437981181943,
+     8.317160998069621,
      -121.0
     ]
    ],
@@ -3281,11 +3338,11 @@
     ],
     [
      -285.5,
-     7.053824126235768,
-     -114.87671113373234
+     6.892798055626857,
+     -115.0164947642415
     ]
    ],
-   "cut_mm": 217.3,
+   "cut_mm": 217.6,
    "centre_mm": 241.0,
    "mass_g": 2.46
   },
@@ -3299,8 +3356,8 @@
    "ends": [
     [
      -285.5,
-     -7.053824126235768,
-     -114.87671113373234
+     -6.892798055626857,
+     -115.0164947642415
     ],
     [
      -285.5,
@@ -3308,7 +3365,7 @@
      27.598955463352645
     ]
    ],
-   "cut_mm": 217.3,
+   "cut_mm": 217.6,
    "centre_mm": 241.0,
    "mass_g": 2.46
   },
@@ -3321,8 +3378,8 @@
    "b": "B4",
    "ends": [
     [
-     -283.7285625723184,
-     -8.389314711863005,
+     -283.7437981181943,
+     -8.317160998069621,
      -121.0
     ],
     [
@@ -3758,9 +3815,9 @@
    "b": "T3",
    "ends": [
     [
-     -277.9092952937946,
-     6.64786049563721,
-     -26.21440878650139
+     -277.9079036165583,
+     6.6157095283228395,
+     -26.225998494851375
     ],
     [
      -284.8800442469055,
@@ -3768,7 +3825,7 @@
      31.837088528339358
     ]
    ],
-   "cut_mm": 171.3,
+   "cut_mm": 171.4,
    "centre_mm": 193.6,
    "mass_g": 1.94
   },
@@ -3781,9 +3838,9 @@
    "b": "T4",
    "ends": [
     [
-     -277.9092952937946,
-     -6.647860495637212,
-     -26.21440878650139
+     -277.9079036165583,
+     -6.615709528322841,
+     -26.225998494851375
     ],
     [
      -284.8800442469055,
@@ -3791,7 +3848,7 @@
      31.837088528339358
     ]
    ],
-   "cut_mm": 171.3,
+   "cut_mm": 171.4,
    "centre_mm": 193.6,
    "mass_g": 1.94
   },
@@ -3804,17 +3861,17 @@
    "b": "B3",
    "ends": [
     [
-     -278.20092499990955,
-     -8.938788835597296e-16,
-     -35.40517304964349
+     -278.1997533916443,
+     -8.940223641909157e-16,
+     -35.39143382834294
     ],
     [
-     -284.81232429886074,
-     -8.421598462516363e-17,
-     -112.93576136205583
+     -284.81850988763426,
+     -8.345846847592468e-17,
+     -113.00829855350172
     ]
    ],
-   "cut_mm": 77.8,
+   "cut_mm": 77.9,
    "centre_mm": 92.7,
    "mass_g": 0.88
   },
@@ -3832,14 +3889,14 @@
      -23.118151631568058
     ],
     [
-     -284.3265654322602,
-     -1.4370428873913858e-16,
-     27.2277884175004
+     -284.34893811450615,
+     -1.4096442536905499e-16,
+     27.414105226793406
     ]
    ],
-   "cut_mm": 50.7,
+   "cut_mm": 50.9,
    "centre_mm": 66.1,
-   "mass_g": 0.57
+   "mass_g": 0.58
   },
   {
    "k": 51,
@@ -3924,9 +3981,9 @@
      -47.006589267150225
     ],
     [
-     -53.15815988626371,
-     36.44185274037775,
-     -25.85422301149805
+     -53.133330394660916,
+     36.411847442766266,
+     -25.846746847263276
     ]
    ],
    "cut_mm": 112.2,
@@ -3970,9 +4027,9 @@
      -53.86598514597166
     ],
     [
-     -51.61334536398207,
-     34.57501550354985,
-     -82.18351195859421
+     -51.5898049509716,
+     34.54656799807628,
+     -82.1927809110245
     ]
    ],
    "cut_mm": 116.3,
@@ -3993,9 +4050,9 @@
      -47.006589267150225
     ],
     [
-     -53.15815988626371,
-     -36.44185274037775,
-     -25.85422301149805
+     -53.133330394660916,
+     -36.411847442766266,
+     -25.846746847263276
     ]
    ],
    "cut_mm": 112.2,
@@ -4039,9 +4096,9 @@
      -53.86598514597166
     ],
     [
-     -51.61334536398207,
-     -34.57501550354985,
-     -82.18351195859421
+     -51.5898049509716,
+     -34.54656799807628,
+     -82.1927809110245
     ]
    ],
    "cut_mm": 116.3,
@@ -4287,19 +4344,19 @@
    "b": "CKD+",
    "ends": [
     [
-     -133.65285520425624,
-     4.251794357657759,
-     -59.25179435765776
+     -129.57069284504257,
+     4.265467487798427,
+     -59.265467487798425
     ],
     [
-     -53.91782251925282,
-     27.024257897790704,
-     -82.0242578977907
+     -53.834709939345714,
+     26.9526227844125,
+     -81.9526227844125
     ]
    ],
-   "cut_mm": 86.0,
-   "centre_mm": 109.5,
-   "mass_g": 2.16
+   "cut_mm": 82.3,
+   "centre_mm": 105.1,
+   "mass_g": 2.07
   },
   {
    "k": 71,
@@ -4310,19 +4367,19 @@
    "b": "CKD-",
    "ends": [
     [
-     -133.65285520425624,
-     -4.251794357657759,
-     -59.25179435765776
+     -129.57069284504257,
+     -4.265467487798427,
+     -59.265467487798425
     ],
     [
-     -53.91782251925282,
-     -27.024257897790704,
-     -82.0242578977907
+     -53.834709939345714,
+     -26.9526227844125,
+     -81.9526227844125
     ]
    ],
-   "cut_mm": 86.0,
-   "centre_mm": 109.5,
-   "mass_g": 2.16
+   "cut_mm": 82.3,
+   "centre_mm": 105.1,
+   "mass_g": 2.07
   },
   {
    "k": 72,
@@ -4379,19 +4436,19 @@
    "b": "CA1",
    "ends": [
     [
-     -140.70684070100506,
-     16.38151098909192,
-     -54.09024302601157
+     -135.99289339038808,
+     16.39889321342942,
+     -54.048793106437536
     ],
     [
-     -56.28876183526614,
-     27.749182682220223,
-     -26.98271821932101
+     -56.19889191248164,
+     27.697466562877015,
+     -27.106041273139425
     ]
    ],
-   "cut_mm": 89.4,
-   "centre_mm": 102.2,
-   "mass_g": 2.25
+   "cut_mm": 85.0,
+   "centre_mm": 97.8,
+   "mass_g": 2.14
   },
   {
    "k": 75,
@@ -4402,19 +4459,19 @@
    "b": "B3",
    "ends": [
     [
-     -193.68430393156854,
-     62.53942686653484,
-     -56.50621604388595
+     -189.0051164725799,
+     62.57647731031396,
+     -56.46800777373873
     ],
     [
-     -278.6088249413476,
-     4.693861257489931,
-     -116.15945557821351
+     -278.3175883157413,
+     4.657760135703274,
+     -116.196684860056
     ]
    ],
-   "cut_mm": 118.8,
-   "centre_mm": 131.5,
-   "mass_g": 2.99
+   "cut_mm": 122.1,
+   "centre_mm": 134.9,
+   "mass_g": 3.07
   },
   {
    "k": 76,
@@ -4425,19 +4482,19 @@
    "b": "RB",
    "ends": [
     [
-     -204.02373580704275,
-     41.622612614537545,
-     -42.77667417786362
+     -199.87867416307128,
+     41.64376978592135,
+     -42.81722542301593
     ],
     [
-     -276.95629944818774,
-     4.3645979830458606,
-     28.634520532495436
+     -276.5526507527208,
+     4.351735372068103,
+     28.659173870202803
     ]
    ],
-   "cut_mm": 108.7,
-   "centre_mm": 140.0,
-   "mass_g": 2.73
+   "cut_mm": 111.3,
+   "centre_mm": 143.2,
+   "mass_g": 2.8
   },
   {
    "k": 77,
@@ -4448,19 +4505,19 @@
    "b": "KR+",
    "ends": [
     [
-     -269.2890976830351,
-     4.646259156865814,
-     -31.165210295458508
+     -268.9227296195956,
+     4.597904742165274,
+     -31.138626261802827
     ],
     [
-     -207.23157363736433,
-     39.25020820603441,
-     -50.18958587397839
+     -203.04817839142845,
+     39.417031578130576,
+     -50.2813011427046
     ]
    ],
-   "cut_mm": 73.6,
-   "centre_mm": 102.0,
-   "mass_g": 1.85
+   "cut_mm": 76.9,
+   "centre_mm": 106.1,
+   "mass_g": 1.93
   },
   {
    "k": 78,
@@ -4517,19 +4574,19 @@
    "b": "CA2",
    "ends": [
     [
-     -140.70684070100506,
-     -16.38151098909192,
-     -54.09024302601157
+     -135.99289339038808,
+     -16.39889321342942,
+     -54.048793106437536
     ],
     [
-     -56.28876183526614,
-     -27.749182682220223,
-     -26.98271821932101
+     -56.19889191248164,
+     -27.697466562877015,
+     -27.106041273139425
     ]
    ],
-   "cut_mm": 89.4,
-   "centre_mm": 102.2,
-   "mass_g": 2.25
+   "cut_mm": 85.0,
+   "centre_mm": 97.8,
+   "mass_g": 2.14
   },
   {
    "k": 81,
@@ -4540,19 +4597,19 @@
    "b": "B3",
    "ends": [
     [
-     -193.68430393156854,
-     -62.53942686653484,
-     -56.50621604388595
+     -189.0051164725799,
+     -62.57647731031396,
+     -56.46800777373873
     ],
     [
-     -278.6088249413476,
-     -4.693861257489931,
-     -116.15945557821351
+     -278.3175883157413,
+     -4.657760135703274,
+     -116.196684860056
     ]
    ],
-   "cut_mm": 118.8,
-   "centre_mm": 131.5,
-   "mass_g": 2.99
+   "cut_mm": 122.1,
+   "centre_mm": 134.9,
+   "mass_g": 3.07
   },
   {
    "k": 82,
@@ -4563,19 +4620,19 @@
    "b": "RB",
    "ends": [
     [
-     -204.02373580704275,
-     -41.622612614537545,
-     -42.77667417786362
+     -199.87867416307128,
+     -41.64376978592135,
+     -42.81722542301593
     ],
     [
-     -276.95629944818774,
-     -4.3645979830458606,
-     28.634520532495436
+     -276.5526507527208,
+     -4.351735372068103,
+     28.659173870202803
     ]
    ],
-   "cut_mm": 108.7,
-   "centre_mm": 140.0,
-   "mass_g": 2.73
+   "cut_mm": 111.3,
+   "centre_mm": 143.2,
+   "mass_g": 2.8
   },
   {
    "k": 83,
@@ -4586,19 +4643,19 @@
    "b": "KR-",
    "ends": [
     [
-     -269.2890976830351,
-     -4.646259156865816,
-     -31.165210295458508
+     -268.9227296195956,
+     -4.597904742165276,
+     -31.138626261802827
     ],
     [
-     -207.23157363736433,
-     -39.25020820603441,
-     -50.18958587397839
+     -203.04817839142845,
+     -39.417031578130576,
+     -50.2813011427046
     ]
    ],
-   "cut_mm": 73.6,
-   "centre_mm": 102.0,
-   "mass_g": 1.85
+   "cut_mm": 76.9,
+   "centre_mm": 106.1,
+   "mass_g": 1.93
   },
   {
    "k": 84,
@@ -6009,8 +6066,8 @@
     "HU--RC"
    ],
    [
-    14.48,
-    "RC-CA0"
+    13.95,
+    "KR+-RB"
    ]
   ]
  },
@@ -6021,9 +6078,248 @@
   "xpi": 0.0,
   "zf": -74.0
  },
+ "strap": {
+  "paths": {
+   "aft": [
+    [
+     -204.81,
+     0.0,
+     -53.15
+    ],
+    [
+     -204.81,
+     28.85,
+     -53.15
+    ],
+    [
+     -204.81,
+     28.85,
+     -93.5
+    ],
+    [
+     -204.81,
+     24.35,
+     -97.5
+    ],
+    [
+     -204.81,
+     24.35,
+     -128.85
+    ],
+    [
+     -204.81,
+     -24.35,
+     -128.85
+    ],
+    [
+     -204.81,
+     -24.35,
+     -97.5
+    ],
+    [
+     -204.81,
+     -28.85,
+     -93.5
+    ],
+    [
+     -204.81,
+     -28.85,
+     -53.15
+    ],
+    [
+     -204.81,
+     0.0,
+     -53.15
+    ]
+   ],
+   "fore": [
+    [
+     -168.81,
+     0.0,
+     -53.15
+    ],
+    [
+     -168.81,
+     28.85,
+     -53.15
+    ],
+    [
+     -168.81,
+     28.85,
+     -93.5
+    ],
+    [
+     -168.81,
+     24.35,
+     -97.5
+    ],
+    [
+     -168.81,
+     24.35,
+     -128.85
+    ],
+    [
+     -168.81,
+     -24.35,
+     -128.85
+    ],
+    [
+     -168.81,
+     -24.35,
+     -97.5
+    ],
+    [
+     -168.81,
+     -28.85,
+     -93.5
+    ],
+    [
+     -168.81,
+     -28.85,
+     -53.15
+    ],
+    [
+     -168.81,
+     0.0,
+     -53.15
+    ]
+   ]
+  },
+  "pack": [
+   [
+    -227.81,
+    -23.5,
+    -128.0
+   ],
+   [
+    -89.81,
+    23.5,
+    -80.0
+   ]
+  ],
+  "xt60": [
+   -80.91,
+   0.0,
+   -61.0
+  ],
+  "bars": [
+   [
+    [
+     -216.81,
+     -28.0
+    ],
+    [
+     -192.81,
+     -28.0
+    ],
+    [
+     -192.81,
+     28.0
+    ],
+    [
+     -216.81,
+     28.0
+    ]
+   ],
+   [
+    [
+     -180.81,
+     -28.0
+    ],
+    [
+     -156.81,
+     -28.0
+    ],
+    [
+     -156.81,
+     28.0
+    ],
+    [
+     -180.81,
+     28.0
+    ]
+   ]
+  ],
+  "claws": [
+   [
+    [
+     -109.81,
+     24.0
+    ],
+    [
+     -85.31,
+     24.0
+    ],
+    [
+     -85.31,
+     28.0
+    ],
+    [
+     -109.81,
+     28.0
+    ]
+   ],
+   [
+    [
+     -109.81,
+     -24.0
+    ],
+    [
+     -85.31,
+     -24.0
+    ],
+    [
+     -85.31,
+     -28.0
+    ],
+    [
+     -109.81,
+     -28.0
+    ]
+   ]
+  ],
+  "returns": [
+   [
+    [
+     -89.31,
+     17.5
+    ],
+    [
+     -85.31,
+     17.5
+    ],
+    [
+     -85.31,
+     28.0
+    ],
+    [
+     -89.31,
+     28.0
+    ]
+   ],
+   [
+    [
+     -89.31,
+     -17.5
+    ],
+    [
+     -85.31,
+     -17.5
+    ],
+    [
+     -85.31,
+     -28.0
+    ],
+    [
+     -89.31,
+     -28.0
+    ]
+   ]
+  ]
+ },
  "self_checks": {
   "cg_pack_in_mm": 0.02,
-  "cg_pack_out_mm": 54.74,
+  "cg_pack_out_mm": 46.09,
   "rod_clearance_min_mm": 12.82,
   "cage_first_hull_margin_mm": {
    "mm": 5.1,
@@ -6066,8 +6362,8 @@
   },
   "printed_over_180": {},
   "printed_largest_extent_mm": [
-   170.1,
-   "core"
+   171.4,
+   "pack carrier"
   ]
  },
  "contact_pairs": [
@@ -6126,7 +6422,7 @@
    "m": 475.0,
    "ztop": -80.0
   },
-  "XP": -163.54,
+  "XP": -158.81,
   "PRELOAD_G": 10.0,
   "STROKE": 12.0,
   "K_AFTER": 9.0,
@@ -6241,7 +6537,7 @@
   "CORE_INS": 7.0,
   "CORE_TR": 4.0,
   "CORE_TOPW": 6.0,
-  "SWAP": "latch",
+  "SWAP": "strap",
   "KF_Y": 22.0,
   "CARRIER_DZ": 22.0,
   "PLUG_END": "front",

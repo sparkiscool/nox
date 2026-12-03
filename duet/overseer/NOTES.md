@@ -20,6 +20,53 @@ Tags:
 - **E** estimate
 - **F** frame model
 
+## Pack on velcro straps, slides in from below (ladder row 19, Spark 3 Dec)
+
+Ask: the pack held by hook-and-loop straps and slid in from below. The XT60 is fixed and reachable by hand. Keep the feet, the flow sensor's field and the bottom opening clear, keep the CG, and put the strap load in the frame model. Data: `duet/results/overseer_pack_mount.json`.
+
+The snap-latch cartridge and its sled strap are gone. The bare pack now slides straight up into the carrier:
+- **Two strap bars** stand on the carrier's spine. Each bar has a wall down its middle with an 8 mm foot on the pack's top (a 2 mm TPU anti-slip pad under it) and a 4 mm side guide each side, 12 mm down the pack's flanks.
+- **Front claws.** The pack's front corners stop on their returns.
+- **A rear stop** (two 10 x 8 posts tied across) is bonded under the aft bar. It is its own small print, because on the carrier it would make that 187 mm long.
+- **Two 20 x 450 hook-and-loop straps** (to buy) loop once round the bars, stay on the drone and close under the pack.
+- **The pack's own XT60** plugs up into the fixed XT60E1-M under the carrier's front tab.
+
+Swap by hand: open both straps, pull the plug down, the pack drops out. Push the next one up between the guides to the claws, close the straps, plug in: about 20 s (E), against 5 s for the latch.
+
+All numbers in this table use the print-layer rule (`duet/tests/frame.py`, merged here), for both rows.
+
+| | row 17 (latch) | row 19 (straps) |
+|---|---|---|
+| all-up g | 2107.1 | 2111.5 (+4.4) |
+| pack hardware g (carrier, cartridge or stop, pads, straps, XT60) | 121.4 | 125.8 |
+| hover min (measured wash) | 10.51 | 10.47 |
+| T4 worst / mean / corner m/s | 1.98 / 2.35 / 1.12 | 1.97 / 2.31 / 1.12 |
+| T4 front / rear / bottom / top m/s | 3.17 / 2.06 / 2.19 / 2.56 | 2.92 / 2.04 / 2.14 / 2.55 |
+| T3 flight (6 g flat) / crash worst | 0.73 (0.62) / 12.78 | 0.77 (0.65) / 12.82 |
+| T5 L2 mount Hz | 104.4 | 104.5 |
+| CG off the thrust axis mm | 0.02 | 0.02 |
+
+**The holds (E).** Up: the bars' feet. Sideways: the guides, about 300 N each off the wall's end. Forward: the returns, about 600 N each. Back: the rear stop, about 260 N a post. Down: the straps, about 400 N each (2 legs x 200 N, 20 x 100 mm of overlap). The frame model takes 450 N every way, under the rear stop's pair, the weakest; the latch was 1200 N. That costs the front hit 8 % (3.17 to 2.92 m/s) and the bottom 2 %. The worst direction (the side hit, T1-B1's socket at B1) does not move.
+
+Clearances:
+- **The XT60.** The mating plane is at (-80.9, 0, -61.0), facing down. Beside the plug there is 6.8 mm each side to the claws' lugs; ahead it is clear for 121 mm (the core sits higher); behind is 4.8 mm to the pack's front face. You grip it from below and the front.
+- **The slide-in path.** The pack's plan swept straight down clears every foot, node, core part and cage member by 8.7 mm (KB+-B3). The feet and the flow sensor's field are untouched: flow +58.0 mm inside, 0 % blocked.
+
+Prints:
+- **Pack carrier:** 93.9 g, 171.4 x 138.2 x 64.7. It prints on its side (y down), so the spine's bending, the guides' and walls' bending and the straps' pull run along the layers.
+- **Rear stop:** 9.2 g, 29.5 x 44 x 34, also y down.
+- **Pads:** TPU, 8 x 44 x 2.
+
+The print-layer check (`duet/tests/layers.py`) puts the carrier and the stop at 0.36, the pack seat at its stated capacity.
+
+Checks:
+- Solid gate 0 fails on 47 prints, all on the 180 bed, fit 0.3 mm3 (row 16's, at node RC).
+- Shell closed and mirror; rods to the bands 12.82.
+- Sensors unchanged from row 17 (L2 +9.3, cameras +9.0, rear +4.9).
+- Probes FAIL as before (-165.7, reported).
+
+Still failing the layer check, fixed in row 21: node B7 1.13 and the head mount 1.24.
+
 ## Bottom domes as feet (ladder row 17, Spark 3 Dec)
 
 Ask: the eight rim domes meet the ground like feet. All of them touch at once, the footprint stays wide, and they keep their crash job.

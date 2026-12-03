@@ -217,17 +217,17 @@
    -55.0
   ],
   [
-   -191.54,
+   -186.81,
    48.0,
    -55.0
   ],
   [
-   -143.54,
+   -138.81,
    16.0,
    -55.0
   ],
   [
-   -191.54,
+   -186.81,
    64.0,
    -55.0
   ],
@@ -237,22 +237,22 @@
    -55.0
   ],
   [
-   -191.54,
+   -186.81,
    -48.0,
    -55.0
   ],
   [
-   -143.54,
+   -138.81,
    -16.0,
    -55.0
   ],
   [
-   -191.54,
+   -186.81,
    -64.0,
    -55.0
   ],
   [
-   -148.54,
+   -143.81,
    0.0,
    -55.0
   ],
@@ -357,14 +357,14 @@
    -121.0
   ],
   [
-   -162.5,
+   -158.81,
    0.0,
-   -103.434
+   -104.0
   ],
   [
-   -162.5,
+   -158.81,
    0.0,
-   -103.434
+   -104.0
   ]
  ],
  "node_names": [
@@ -2916,11 +2916,11 @@
    "k_axial": 100000.0,
    "k_lateral": 100000.0,
    "k_rot": 1000000000.0,
-   "preload_N": 1200.0,
+   "preload_N": 450.0,
    "k_after": 10000.0,
    "stroke_mm": 0.5,
-   "capacity_N": 1200.0,
-   "note": "fast-swap latch: cone boss in its seat, two PCTG snap arms in the cheeks' windows, rigid (E: two lips 12 x 3.2 in shear and the arms in tension, about 1200 N together across the layers)"
+   "capacity_N": 450.0,
+   "note": "velcro pack: up the two strap bars' feet, sideways the guides (E about 300 N each off the wall's end), forward the claws' returns (about 600 N each), back the bonded rear stop (two posts, about 260 N each), down the two straps (about 400 N each: 2 legs x 200 N, 20 x 100 mm of hook-and-loop overlap). The model takes 450 N, under the rear stop's pair, the weakest, as the capacity in every direction (conservative)"
   },
   {
    "i": 0,
@@ -3970,16 +3970,16 @@
   },
   {
    "name": "core",
-   "mass_g": 325.65,
+   "mass_g": 325.43,
    "cg": [
-    1.9148202057423616,
-    -0.12283126055581146,
-    -59.9207959465684
+    1.9597824416925296,
+    -0.12291429800571552,
+    -59.92660172694589
    ],
    "I_gmm2": [
-    248653.0,
-    517151.0,
-    469765.0
+    248190.0,
+    516387.0,
+    469027.0
    ],
    "nodes": [
     25,
@@ -4003,16 +4003,16 @@
   },
   {
    "name": "carrier",
-   "mass_g": 78.75,
+   "mass_g": 139.12,
    "cg": [
-    -150.1491326984127,
-    -1.804552979708191e-16,
-    -58.61060444444445
+    -162.47030980448534,
+    -1.5322226906845172e-16,
+    -64.61737277170786
    ],
    "I_gmm2": [
-    94205.0,
-    195447.0,
-    257929.0
+    144320.0,
+    375847.0,
+    438389.0
    ],
    "nodes": [
     42,
@@ -4029,16 +4029,16 @@
   },
   {
    "name": "pack",
-   "mass_g": 530.98,
+   "mass_g": 475.0,
    "cg": [
-    -162.49968096726806,
+    -158.81,
     0.0,
-    -103.43353421974462
+    -104.0
    ],
    "I_gmm2": [
-    225104.0,
-    1026842.0,
-    1011844.0
+    178640.0,
+    845025.0,
+    841265.0
    ],
    "nodes": [
     71
@@ -4103,7 +4103,7 @@
   },
   {
    "node": 11,
-   "mass_g": 18.7,
+   "mass_g": 18.79,
    "what": "cage"
   },
   {
@@ -4128,12 +4128,12 @@
   },
   {
    "node": 16,
-   "mass_g": 44.7,
+   "mass_g": 44.69,
    "what": "cage"
   },
   {
    "node": 17,
-   "mass_g": 12.62,
+   "mass_g": 12.71,
    "what": "cage"
   },
   {
@@ -4148,7 +4148,7 @@
   },
   {
    "node": 20,
-   "mass_g": 26.93,
+   "mass_g": 27.04,
    "what": "cage"
   },
   {
