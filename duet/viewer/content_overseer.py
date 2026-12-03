@@ -25,118 +25,110 @@ def score(rs):
 
 O = C["drones"]["overseer"]
 O["name"] = "Overseer"
-O["summary"] = ("One carbon space frame round a printed core: a closed, mirror-symmetric disk cage over and round the props, every "
-                "motor pod held by three 6 x 4 tubes, a floating pack placed for balance and swapped from below, the L2 outside the "
-                "cage on a braced head truss that closes the cage's front cell, and a TPU crush dome on every outer node.")
+O["summary"] = ("A light carbon disk round a PCTG-CF core on the thrust centre: a closed, mirror-symmetric cage of 3 mm rods over "
+                "and round the props, 6 x 4 tubes only where loads gather (arms, ties, the pack carrier, the head links), 16 foaming "
+                "TPU crush domes on the rim and roof with the cage drawn so every dome's hit runs straight into the core, the pack "
+                "behind the core in a cartridge that clicks in from below, and the L2 and three cameras outside the cage with clear "
+                "fields.")
 O["changes"] = [
-    dict(rank=1, title="Truss pods and an all 6 x 4 space frame",
-         why="Each motor pod is a small printed node on three tubes: an arm in to the core, a brace out to the rim and a leg down "
-             "to its foot. The current printed arms are cantilevers of 86 to 97 g (one snapped a motor off on 9 Nov); here every "
-             "pod is held in three directions and loads travel as push and pull along tubes. As 3 mm rods the ties and braces "
-             "buckled in the 35 g crash cases, so every member is a 6 x 4 tube.",
-         gain=f"First frame mode {f0(v('T5 first_elastic_hz','current'))} to {f0(v('T5 first_elastic_hz','duet'))} Hz, motor mounts "
-              f"{f0(v('T5 pod_first_mode_min_hz','current'))} to {f0(v('T5 pod_first_mode_min_hz','duet'))} Hz, worst load ratio in the "
-              f"35 g crashes {f1(v('T3 worst_util','current'))} to {f2(v('T3 worst_util','duet'))} (1.0 = something fails), frame "
-              f"modes in the prop band {v('T5 modes_in_1P_band','current')} to {v('T5 modes_in_1P_band','duet')}.",
-         sources=["tubes", "mintchev", "vib"]),
-    dict(rank=2, title="A TPU crush dome centred on every outer node",
-         why="Eight roof domes, eight rim domes and four foot crushers, each with 20 mm of stroke, glued on a cone seat printed "
-             "with its node. A wall or floor hit squashes TPU before any node or tube takes the load, and because the dome is "
-             "centred on its node the push goes through the node centre with no lever. The research found that a rigid cage does "
-             "not survive even 1 m/s without something soft between it and what it hits.",
-         gain=f"Survivable impact speed in the worst direction {f2(v('T4 v_survive_min_mps','current'))} to "
-              f"{f2(v('T4 v_survive_min_mps','duet'))} m/s, mean {f2(v('T4 v_survive_mean_mps','current'))} to "
-              f"{f2(v('T4 v_survive_mean_mps','duet'))} m/s, corner hit {f2(v('T4 corner_v_survive_min_mps','current'))} to "
-              f"{f2(v('T4 corner_v_survive_min_mps','duet'))} m/s; at 3 m/s peak deceleration {f0(v('T4 decel_g_max_at_3mps','current'))} "
-              f"to {f0(v('T4 decel_g_max_at_3mps','duet'))} g and contact force {f0(v('T4 peak_node_force_N_at_3mps','current'))} to "
-              f"{f0(v('T4 peak_node_force_N_at_3mps','duet'))} N (frame model, E).",
-         sources=["euler", "gimball", "tpuhc", "bates", "tputds"]),
-    dict(rank=3, title="A floating pack, placed for balance",
-         why="The 475 g Zeee 4S 5200 rides in a printed cartridge whose cone boss is pulled up into a cone seat under the core by "
-             "two TPU bands. It is rigid in flight, then gives 12 mm in a crash, so the heaviest part stops on its bands and not on "
-             "the frame. Its fore and aft position is solved so the CG lands on the thrust axis. Swap: unplug, push the bands off "
-             "their hooks, and it drops out of the floor opening.",
-         gain=f"CG {f2(v('T1 cg_offset_mm','current'))} to {f2(v('T1 cg_offset_mm','duet'))} mm off the thrust axis with the pack in; "
-              f"socket pull-out ratio {f2(v('T3 socket_pullout','current'))} to {f2(v('T3 socket_pullout','duet'))}.",
-         sources=["gimball"]),
-    dict(rank=4, title="The L2 outside the cage on a braced head truss, and a cage that can't pitch",
-         why="The L2 sits at the nose, ahead of the front flat and tilted 15 deg, with nothing of the drone in its field. Its "
-             "printed head mount is held by 12 tubes, none of them a stalk, and its plate and booms are the edges of the cage's "
-             "front cell. The L2's low mode was the whole cage pitching on the core about the keel, because every tie pointed at "
-             "that pivot: a keel diagonal and two ties from the front feet to the core's rear stop it. The roof ring sits high "
-             "enough that the cage reaches past the L2's top.",
-         gain=f"L2 mount first mode {f1(v('T5 sensor_first_mode_min_hz','current'))} to {f1(v('T5 sensor_first_mode_min_hz','duet'))} Hz; "
-              f"cage ahead of the L2 and electronics {f1(v('M cage_first_margin_mm','current'))} to {f1(v('M cage_first_margin_mm','duet'))} mm; "
-              f"the repo's system check gates (cage first, probes, shell, balance) now pass, where the current Overseer fails them.",
-         sources=["l2", "elios3", "vib"]),
-    dict(rank=5, title="Lighter, longer hover, every print passes",
-         why="The space frame does with tubes what printed arms and plates did, the core is a 4 to 5 mm frame round the boards, "
-             "and the pack position is solved instead of fixed.",
+    dict(rank=1, title=f"Lighter: {f0(v('T1 mass_g','duet'))} g, and {f0(100 * (v('T2 hover_time_min','duet') / v('T2 hover_time_min','current') - 1))} % more hover time",
+         why="Every gram was weighed against what it buys (the ladder in the weight section). The core moved onto the thrust "
+             "centre with the pack behind it on its own carrier; every cage member is a 3 mm rod, with 6 x 4 tubes kept for the "
+             "arms, ties, carrier and head links; the nodes are 2.0 mm round each socket; the domes went from R 31 to R 26; and "
+             "with PCTG-CF the motor pads went from 5 to 3 mm and the pod webs from 8 to 6.",
          gain=f"All-up {f0(v('T1 mass_g','current'))} to {f0(v('T1 mass_g','duet'))} g, hover {f2(v('T2 hover_time_min','current'))} to "
               f"{f2(v('T2 hover_time_min','duet'))} min, hover power {f0(v('T2 hover_power_W','current'))} to "
-              f"{f0(v('T2 hover_power_W','duet'))} W, printed plastic {f0(v('M print_mass_g','current'))} to "
-              f"{f0(v('M print_mass_g','duet'))} g, print time {f1(v('M print_time_h','current'))} to {f1(v('M print_time_h','duet'))} h, "
-              f"solid check fails {v('M solid_check_fails','current')} to {v('M solid_check_fails','duet')}.",
-         sources=["pctgtds", "pctgck"]),
-    dict(rank=7, title="Flow sensor in a skirt",
-         why="The optical flow sensor hangs under the keel node to see the ground. A 14 mm deep PCTG cone round it, flared "
-             "outside its 40 deg view, takes the hit before the sensor does. It looks like an empty dome seat, but a dome there "
-             "would blind the sensor. A rod or post from below meets the cone's rim 16.5 mm or more before the sensor, against "
-             "2.8 mm with the plain 2.5 mm lip it replaced.",
-         gain=f"Crash probe margin {f1(v('M probe_margin_mm','current'))} to {f1(v('M probe_margin_mm','duet'))} mm; largest ball "
-              f"that reaches the body {f1(v('M sphere_probe_body_r_mm','current'))} to {f1(v('M sphere_probe_body_r_mm','duet'))} mm radius.",
-         sources=["elios3"]),
-    dict(rank=6, title="Props kept clear of the body",
-         why=("The pods sit out on their trusses and the core stays well inside them, so the boards keep clear of the props' "
-             "swept bands. The core's hubs are trimmed so its nearest corner meets the repo's 12 mm rule." if v('M prop_clearance_body_mm','duet') >= 12 else
-             "The pods sit out on their trusses and the core stays well inside them, so the boards keep clear of the props' "
-             "swept bands. The core's nearest corner is still under the repo's 12 mm rule."),
-         gain=f"Body to prop gap {f2(v('M prop_clearance_body_mm','current'))} to {f2(v('M prop_clearance_body_mm','duet'))} mm (rule: 12); "
-              f"downwash blocked by the frame {f1(v('M downwash_loss_pct','current'))} to {f1(v('M downwash_loss_pct','duet'))} % of hover thrust.",
-         sources=["flypat"]),
+              f"{f0(v('T2 hover_power_W','duet'))} W, thrust to weight {f2(v('T2 thrust_to_weight','current'))} to "
+              f"{f2(v('T2 thrust_to_weight','duet'))}, printed plastic {f0(v('M print_mass_g','current'))} to "
+              f"{f0(v('M print_mass_g','duet'))} g, print time {f0(v('M print_time_h','current'))} to {f0(v('M print_time_h','duet'))} h "
+              f"(each on its own measured downwash, E).",
+         sources=["tubes", "tw"]),
+    dict(rank=2, title="A cage built round its bumpers, out of the props' air",
+         why="The pod braces that crossed under the props are gone. Each pod now runs a spoke out to its diagonal rim dome and a "
+             "chord in the arm's shadow back to the core, so a rim hit goes dome, spoke, pod, chord, core on one straight line, "
+             "and nothing but the arms sits in the blades' working band below the discs. The cage is a closed disk wrapped as "
+             "tight as the 12 mm prop keep-out allows.",
+         gain=f"Cage (nodes with their dome seats, rods, domes) 763 to 389 g; thrust blocked by the frame "
+              f"{f1(v('M downwash_loss_pct','current'))} to {f2(v('M downwash_loss_pct','duet'))} % (below the props 9.50 to 1.03, "
+              f"above 0.71 to 0.49); shell closed, mirror-symmetric, cage ahead of every protected part.",
+         sources=["elios3", "flypat"]),
+    dict(rank=3, title="Foaming TPU crush domes where the hits land",
+         why="Sixteen gyroid-cored domes, R 26, on the rim and roof nodes, printed from the foaming TPU spool without foaming "
+             "(about 190 C) so they crush like TPU 95A. A wall or floor hit squashes TPU before any node or rod takes the load. "
+             "The domes are sized for occasional hits at a speed limit, which is what let them shrink from R 31.",
+         gain=f"Survivable speed in the worst direction {f2(v('T4 v_survive_min_mps','current'))} to "
+              f"{f2(v('T4 v_survive_min_mps','duet'))} m/s, mean {f2(v('T4 v_survive_mean_mps','current'))} to "
+              f"{f2(v('T4 v_survive_mean_mps','duet'))}, corner {f2(v('T4 corner_v_survive_min_mps','current'))} to "
+              f"{f2(v('T4 corner_v_survive_min_mps','duet'))}; at 3 m/s peak deceleration {f0(v('T4 decel_g_max_at_3mps','current'))} "
+              f"to {f0(v('T4 decel_g_max_at_3mps','duet'))} g and contact force {f0(v('T4 peak_node_force_N_at_3mps','current'))} to "
+              f"{f0(v('T4 peak_node_force_N_at_3mps','duet'))} N (frame model, E). Speed limit near walls: 1.0 m/s keeps "
+              f"every hit survivable; up to 1.5 a corner hit can buckle one 3 mm spoke.",
+         sources=["euler", "gimball", "tpuhc", "bates", "tputds"]),
+    dict(rank=4, title="A pack that swaps in seconds and sits on the balance point",
+         why="The pack lives in a PCTG cartridge that clamps its own XT60. It goes up from below, centred by a cone and two "
+             "ribbed cheeks, mates blind with a panel XT60 under the carrier, and two snap arms click in. Swap: squeeze both "
+             "tabs, pull down, push the next one up until it clicks. Its fore and aft spot is solved so the CG lands on the "
+             "thrust axis.",
+         gain=f"About 5 s a swap against about 30 s for bands (E), +10.7 g; CG {f2(v('T1 cg_offset_mm','current'))} to "
+              f"{f2(v('T1 cg_offset_mm','duet'))} mm off the thrust axis with the pack in.",
+         sources=["gimball"]),
+    dict(rank=5, title="The L2 and three cameras outside the cage, braced from behind",
+         why="The L2 sits at the nose with nothing of the drone in its field, its head mount braced to the core and the roof "
+             "centre. Cameras face left and right at 60 deg beside it and straight back, each on its own node outside a wall "
+             "face, braced to the face's corners and guarded only from behind.",
+         gain=f"L2 mount first mode {f1(v('T5 sensor_first_mode_min_hz','current'))} to {f1(v('T5 sensor_first_mode_min_hz','duet'))} Hz "
+              f"(rule 100); side cameras 138 Hz, rear 2732 Hz; L2, all three cameras and the flow sensor 0 % blocked by the drone.",
+         sources=["l2", "elios3", "vib"]),
+    dict(rank=6, title="Props clear of the body, every print passes",
+         why="The core stays inside the pods' trusses so the boards keep clear of the props' swept bands, and every part was "
+             "drawn until the solid check passed.",
+         gain=f"Body to prop gap {f2(v('M prop_clearance_body_mm','current'))} to {f2(v('M prop_clearance_body_mm','duet'))} mm "
+              f"(rule 12); solid check fails {v('M solid_check_fails','current')} to {v('M solid_check_fails','duet')}; the repo's "
+              f"system check gates (cage first, probes, shell, balance) pass, where yours fails them.",
+         sources=["pctgtds", "pctgck", "flypat"]),
 ]
 O["wiring"] = [
-    dict(what="Flight controller stack", how="The MicoAir743-Lite on the 55 A 4-in-1 ESC, on 30.5 mm M3 posts at the core's front, "
-         "with the ESC cap beside it. The 5 V UBEC, 12 V buck and XR2 receiver sit on a shelf over the stack."),
-    dict(what="Pi 5", how="On 58 x 49 mm M2.5 posts in the aft core. Its Active Cooler draws air through the windows in the core's "
-         "side panels."),
-    dict(what="Power", how="The pack lead runs up past the cartridge to the ESC with a service loop, so the pack can float 12 mm on "
-         "its bands. Unplug it before pushing the bands off for a swap."),
-    dict(what="Motor leads", how="Along each pod's arm tube into the core, cable-tied to the tube, so nothing crosses the prop wash "
-         "except along a tube."),
-    dict(what="L2 and front cameras", how="12 V from the buck. Their cables run along the two lower head booms into the core."),
-    dict(what="Rear camera", how="On its plate 15 mm aft of the core, with a short lead in."),
-    dict(what="Flow sensor (MTF-02P)", how="Under the keel node's tray, looking down through the floor opening; its lead runs "
-         "along the keel tie into the core's nose."),
-    dict(what="Wire bundle", how="The core's bundle runs in the 8 mm space under the boards."),
+    dict(what="Flight controller stack", how="The MicoAir743-Lite on the 55 A 4-in-1 ESC at the core's front, with the ESC cap "
+         "beside it. The 5 V UBEC, 12 V buck and XR2 receiver sit in the core's aft half."),
+    dict(what="Pi 5", how="Low in the core, centred, with its Active Cooler."),
+    dict(what="Power", how="The pack's own XT60 is clamped in the cartridge and mates blind with a panel XT60E1-M under the "
+         "carrier's rear tab; its leads run along the carrier into the core. Nothing to unplug for a swap."),
+    dict(what="Motor leads", how="Along each pod's 6 x 4 arm into the core, tied to the tube, so nothing crosses the prop wash "
+         "except along an arm."),
+    dict(what="L2 and cameras", how="12 V from the buck. The L2's cable runs along its head links into the core, each camera's "
+         "along its bracing rods."),
+    dict(what="Flow sensor (MTF-02P)", how="Under the core's floor at its centre, looking straight down."),
+    dict(what="Wire bundle", how="Under the boards in the core."),
 ]
-O["parts_note"] = ("Every carbon member is a 6 x 4 tube (94 pieces, 16.9 m cut). The core, head mount, pack cartridge, pods and 23 "
-                   "nodes print in PCTG; the 20 crushers and the two pack bands print in TPU 95A.")
+O["parts_note"] = (f"{v('M carbon_cuts','duet')} carbon pieces ({f1(v('M carbon_length_m','duet'))} m centre to centre): 3 mm rods for the "
+                   "cage, 6 x 4 tubes for the arms, ties, carrier and head links. The core and the four motor pods print in "
+                   "PCTG-CF; the nodes, head mount, pack carrier and cartridge in PCTG; the 16 domes from the foaming TPU spool, "
+                   "unfoamed.")
 O["unverified"] = [
     "Every crash and vibration number comes from a beam model of the frame with estimated masses (tag E). Nothing has been drop tested.",
-    "The TPU dome, foot and band behaviour is a design estimate, and every crash-speed number rests on it. One printed dome of each size, dropped at 3 m/s, would confirm it.",
-    "The short sockets (12, 15 and 22 mm) have no glue coupon yet; the 24 mm ones use the repo's default joint data.",
-    "Hole patterns, the power shelf and the mounts are drawn to datasheet numbers, not fitted to the real boards.",
-    "With the pack out, the CG moves 29 mm off the thrust axis (rule: 3). The L2 at the nose has only the pack to balance it; holding 3 mm would take the pack at the thrust centre plus about 220 g of ballast at the rear (E), which gives up the mass win.",
-    "The L2 mount's first mode is 78.5 Hz against the current 44.5, still short of the 100 Hz rule. Reaching 100 needs 2 to 4 more long tubes to the core (about 40 g, E), which pushes the long roof edges past buckling and so also needs a re-split roof.",
+    "The foaming TPU dome law rests on one estimate; no crush test of printed foaming TPU exists. One printed dome dropped at 3 m/s (DROP_TEST.md) settles every crash-speed number.",
+    "The swap latch's 1200 N and the cartridge's hold on the plug are hand estimates; a pull and drop test on one printed pair comes first.",
+    "The PCTG-CF stiffness and strength are a PETG-CF sheet used as a stand-in: no PCTG-CF maker publishes them.",
+    "The free-free first mode (57 Hz) is the front pods on the 3 mm rod cage; the L2, FC and cameras all clear 100 Hz.",
+    "Hole patterns and mounts are drawn to datasheet numbers, not fitted to the real boards.",
     "The bottom opening and the new cage were not checked against the box's funnel.",
 ]
 
 WHY = {
-    "M cage_first_margin_mm": "The least margin is at the L2, which sits outside the cage by rule so nothing of the drone is in its field. The nearest cage member is the roof's front edge, beyond the L2's top and just outside its field cone, so it still holds the 3 mm rule.",
-    "M probe_margin_mm": "Set by the flow sensor, which has to hang under the keel node to see the ground, so its tray lip sits only a few mm ahead of it. Both designs pass: no probe reaches a protected part.",
-    "M sphere_probe_body_r_mm": "The pack drops out through one large opening in the floor. The probe counts only cage members as shields, not the pack hanging in that opening, so the ball comes up through it to the Pi's underside.",
-    "M hull_L": "Can't be won without losing another: the roof ring sits high enough to reach past the L2, and lowering it again gives back the cage-ahead-of-the-L2 win (13 mm at the lower roof). The disk also spans the props with the 12 mm keep-out. The drone is still 13 mm lower (219 against 232 mm).",
-    "M overhang_45_mm2": "The 20 TPU crush domes, the round socket hubs on every node and the flow sensor's skirt have downward faces. Flat-backed nodes and fewer domes would win it and cost the crash-survival wins.",
-    "M support_volume_cm3": "Same cause: the domes and the node hubs print on tree supports (this one is an estimate).",
-    "M printed_parts": "The 20 crushers are separate TPU prints and the space frame has 23 printed nodes. Dropping the crushers would win it and send the survivable speed back toward 0.8 m/s.",
-    "M distinct_printed_files": "The crusher files plus the nodes; every left node prints from its right twin's file (mirror in the slicer).",
-    "M carbon_cuts": "Tubes do the work the current printed arms do: pod braces, legs, ties and the 12 head booms. Going back to printed arms and fewer ties would win it and lose the frame, pod and L2 mount wins. The drone is still lighter.",
-    "M carbon_length_m": "Same cause. This counts node centre to node centre; the tubes as cut total 16.9 m.",
-    "M prop_clearance_cage_mm": "The roof diamond's two nodes and the ties to the core pass close over the props. Winning it means moving those nodes about 15 mm inboard and re-routing the ties and pod arms, a re-layout of the roof and pods. The body's own gap (12.1 mm, the repo rule) is a win.",
+    "T3 stress": "Both are far under 1 (1 = something yields). The 3 mm rods carry more stress each; 6 x 4 tubes back on the cage would win it and give back most of the 351 g the 3 mm rods saved.",
+    "T3 clearance": "Both are far under 1 (1 = a prop is touched). The cage is drawn tighter round the props for less weight and wash, so the same bend uses more of a smaller gap; the largest bend itself is 1.0 mm against your 3.4.",
+    "T5 first_elastic_hz": "The lowest mode is the front motor pods on the 3 mm rod cage. Fewer frame modes fall in the props' band (3 against 5), and the L2, FC and cameras all clear 100 Hz. Stiffening the pods means thicker members round them, part of the 351 g the 3 mm rods saved.",
+    "T5 pod_first_mode_min_hz": "Same cause: each pod hangs on its 6 x 4 arm, a 3 mm spoke and a 3 mm chord, where yours is a stiff printed arm. Under thrust the pod still bends 4 times less per newton (0.003 against 0.012 mm/N).",
+    "M cage_first_margin_mm": "The cage is drawn tight round the props for less weight and wash; 18 mm is still six times the 3 mm rule.",
+    "M probe_margin_mm": "Same cause, a tighter cage. No probe reaches a protected part in either.",
+    "M sphere_probe_body_r_mm": "The pack swaps from below through one floor opening, and the probe counts only cage members as shields, not the pack and cartridge that fill that opening in flight, so the largest ball reaches the core's underside through it.",
+    "M hull_L": "The closed disk spans all four props with the 12 mm keep-out, with the L2 and three cameras outside it. A smaller hull pulls cage members into the props' air.",
+    "M support_volume_cm3": "The 16 domes and the round socket hubs print on tree supports (an estimate). The overhang area itself is about half of yours.",
+    "M printed_parts": "The 16 domes are separate TPU prints. Dropping them would win this and send the survivable speed back toward your 0.8 m/s.",
+    "M carbon_cuts": "The cage is carbon rods where yours is printed plastic; that is what takes the printed plastic from about 1490 to 750 g.",
+    "M carbon_length_m": "Same cause, counted node centre to node centre.",
+    "M prop_clearance_cage_mm": "The nearest is a side camera's node at 11.9 mm; every rod keeps the 12 mm rule. Beating your 14.5 means a disk about 3 mm wider all round (E), more cage grams and more wash.",
     "M shell_largest_cell_mm": "The bottom swap opening.",
-    "M sphere_probe_motors_r_mm": "Through the side band.",
-    "T5 sensor_first_mode_min_hz": "The 230 g L2 rocks on its head truss.",
 }
 lost = [r for r in CMP["overseer"]["rows"] if r.get("duet_wins") is False]
 lines = []
@@ -153,42 +145,36 @@ O["behind"] = {(r.get("metric") or r["key"]): WHY[r["key"]] for r in lost if r["
 sw, sl = score(CMP["scout"]["rows"])
 ow, ol = score(CMP["overseer"]["rows"])
 sv = lambda k, s: srows[k][s]
-C["headline"] = (f"Both Duet drones survive over three times the crash speed of the current ones in their worst direction "
-                 f"(Scout {f1(sv('T4 v_survive_min_mps','duet'))} vs {f1(sv('T4 v_survive_min_mps','current'))} m/s, Overseer "
-                 f"{f1(v('T4 v_survive_min_mps','duet'))} vs {f1(v('T4 v_survive_min_mps','current'))} m/s), weigh less and hover "
-                 f"longer. The Scout wins {sw} of {sw + sl} tests, the Overseer {ow} of {ow + ol}.")
-C["subtitle"] = ("Both drones are redesigned with only the parts on hand, then put through the same simulated tests as the current "
-                 "designs. Every crash, mass, hover and clearance-to-the-body test is won, and every vibration test but one on the "
-                 "Scout. What is still lost is mostly the size, print and carbon cost of a closed cage with crush domes; the table "
-                 "says for each one why, and what winning it would cost.")
+sm, sh = sv('T1 mass_g', 'duet'), sv('T2 hover_time_min', 'duet')
+C["headline"] = (f"Both Duet drones are much lighter and hover longer: the Scout {f0(sm)} g and {f1(sh)} min (yours "
+                 f"{f0(sv('T1 mass_g','current'))} g, {f1(sv('T2 hover_time_min','current'))} min), the Overseer "
+                 f"{f0(v('T1 mass_g','duet'))} g and {f1(v('T2 hover_time_min','duet'))} min (yours {f0(v('T1 mass_g','current'))} g, "
+                 f"{f1(v('T2 hover_time_min','current'))} min). They block a fraction of the thrust and survive two to four times your "
+                 f"crash speed. The Scout wins {sw} of {sw + sl} tests, the Overseer {ow} of {ow + ol}.")
+C["subtitle"] = ("Both redesigned with only the parts on hand and the new print materials (PCTG-CF, PCTG, foaming TPU), then run "
+                 "through the same simulated tests as yours. Every weight, hover, thrust-blocked and crash-speed test is won. What "
+                 "is still lost is mostly print count, carbon pieces and some frame stiffness from the thin rods; the table says "
+                 "why for each one and what winning it would cost.")
 for it in C["innovations"]:
     if it["status"].startswith("In the Scout"):
         it["status"] = "In both drones, simulated"
-if not any(i["title"].startswith("The payload's mount") for i in C["innovations"]):
+C["innovations"] = [i for i in C["innovations"] if not i["title"].startswith(("The payload's mount", "A floating pack"))]
+if not any(i["title"].startswith("A cage built round its bumpers") for i in C["innovations"]):
     C["innovations"].append(dict(
-        title="The payload's mount is a face of the cage",
+        title="A cage built round its bumpers",
         status="In the Overseer, simulated",
-        what="The L2's printed plate and its 12 braced tubes are the edges of the cage's front cell, so the heaviest sensor is carried "
-             "by the cage itself, outside it, with its field clear and no stalk.",
-        why_new="Caged inspection drones normally carry the payload inside the cage or hang it from the body on a bracket; here the "
-                "payload mount does double duty as structure."))
-if not any(d["title"].startswith("Every Overseer member") for d in C["decisions"]):
+        what="The crush domes were placed first and the rods drawn after them, so a hit on a rim dome runs dome, spoke, pod, chord, "
+             "core on one straight line and the rods that used to brace the pods under the props are gone.",
+        why_new="Bumpers are usually added to a finished cage; here they set its layout, which took the thrust blocked to about "
+                "1.5 % and the cage to about half your grams."))
+C["decisions"] = [d for d in C["decisions"] if not d["title"].startswith("Every Overseer member")]
+if not any(d["title"].startswith("Overseer cage in 3 mm rods") for d in C["decisions"]):
     C["decisions"].append(dict(
-        title="Every Overseer member a 6 x 4 tube",
-        what="As 3 mm rods the Overseer's ties and braces buckled in the frame model's 35 g crash cases, so every member is a 6 x 4 "
-             "tube. That adds carbon pieces and length against the current design.",
-        why="It is what turns the worst crash ratio from failing to passing, and the drone still comes out lighter."))
-for u in C["upgrades"]:
-    if u["part"].startswith("Kevlar"):
-        u["replaces"] = "Some diagonal rods (thread X bracing)"
-        u["gain"] = "About 30 g off the Scout's cage as X bracing in place of some diagonal rods (estimate)."
-if not any(u["part"].startswith("Thicker-wall") for u in C["upgrades"]):
-    C["upgrades"].append(dict(
-        part="Thicker-wall 6 mm tubes (or 8 x 6, if you allow it) for the Overseer's 12 head booms",
-        replaces="6 x 4 tube on the head truss",
-        why="The L2 mount's first mode is set by the head booms' bending stiffness.",
-        gain="About 1.6 times the L2 mode with 8 x 6 (estimate, about 75 Hz); 100 Hz also needs the L2 closer to the core.",
-        price_note="price not checked"))
+        title="Overseer cage in 3 mm rods, 6 x 4 tubes only where loads gather",
+        what="Every cage member is a 3 mm rod; the arms, ties, pack carrier and head links stay 6 x 4 tubes.",
+        why="It took 351 g off and the crash cases still pass with the domes taking the hits first; the cost is a softer front "
+            "pod (57 Hz first mode), which the table shows."))
+C["upgrades"] = [u for u in C["upgrades"] if not u["part"].startswith("Thicker-wall")]
 ML = ("Downwash counts every carbon member once (from the frame model's rods) and leaves out the motor bell's own footprint, "
       "the same way the current designs are counted.")
 if ML not in C["method"]:

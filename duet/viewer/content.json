@@ -1,16 +1,16 @@
 {
- "headline": "Both Duet drones survive over three times the crash speed of the current ones in their worst direction (Scout 3.0 vs 0.7 m/s, Overseer 2.7 vs 0.8 m/s), weigh less and hover longer. The Scout wins 37 of 46 tests, the Overseer 36 of 44.",
- "subtitle": "Both drones are redesigned with only the parts on hand, then put through the same simulated tests as the current designs. Every crash, mass, hover and clearance-to-the-body test is won, and every vibration test but one on the Scout. What is still lost is mostly the size, print and carbon cost of a closed cage with crush domes; the table says for each one why, and what winning it would cost.",
+ "headline": "Both Duet drones are much lighter and hover longer: the Scout 695 g and 6.7 min (yours 832 g, 4.8 min), the Overseer 2061 g and 10.9 min (yours 2908 g, 6.0 min). They block a fraction of the thrust and survive two to four times your crash speed. The Scout wins 36 of 46 tests, the Overseer 31 of 44.",
+ "subtitle": "Both redesigned with only the parts on hand and the new print materials (PCTG-CF, PCTG, foaming TPU), then run through the same simulated tests as yours. Every weight, hover, thrust-blocked and crash-speed test is won. What is still lost is mostly print count, carbon pieces and some frame stiffness from the thin rods; the table says why for each one and what winning it would cost.",
  "drones": {
   "scout": {
    "name": "Scout",
-   "summary": "Weight first: a lighter closed cage of thin carbon tubes shaped to the drone (one domed roof hub over an octagon round the props, the motor pods built into the floor, nothing under the props but the pods' own tubes), a TPU crush dome on every outer node to take the hits, a pack in a click-in cartridge that swaps in seconds, and a braced camera head.",
+   "summary": "Weight first: a lighter closed cage of thin carbon tubes shaped round the props (a square top with a dome on each corner and one roof hub, the motor pods built into the floor in PCTG-CF, almost nothing under the props), crush domes where the hits land, a pack in a click-in cartridge that swaps in seconds, and a braced camera head.",
    "changes": [
     {
      "rank": 1,
-     "title": "Lighter: 718 g, and 30 % more hover time",
-     "why": "Every gram of cage was weighed against the crash it buys (the ladder in the weight section). The cage was redrawn: one roof hub with eight spokes replaces the split roof, the motor pods are nodes in the floor so their floor tubes double as motor arms (the 12 arm rods are gone), the nodes are only 2.0 mm round each socket, and the pods are a 4 mm pad inside the motor bell's own footprint. Cage (nodes, carbon, domes) 295 to 210 g against the Duet version before.",
-     "gain": "All-up 832 to 718 g, hover 4.81 to 6.27 min, hover power 221 to 170 W, thrust to weight 4.33 to 5.21 (each on its own measured downwash, E).",
+     "title": "Lighter: 695 g, and 40 % more hover time",
+     "why": "Every gram of cage was weighed against the crash it buys (the ladder in the weight section). The cage was redrawn: one roof hub replaces the split roof, the close top-ring pairs became one corner node each (a square top), the motor pods are nodes in the floor so their floor tubes double as motor arms, the nodes are only 2.0 mm round each socket, and the pods are PCTG-CF with a 2.5 mm pad. Cage (nodes, carbon, domes) 295 to 191 g against the Duet version before.",
+     "gain": "All-up 832 to 695 g, hover 4.81 to 6.72 min, hover power 221 to 158 W, thrust to weight 4.33 to 5.48 (each on its own measured downwash, E).",
      "sources": [
       "emax",
       "tw"
@@ -19,8 +19,8 @@
     {
      "rank": 2,
      "title": "Almost nothing in the prop wash",
-     "why": "The rear keel nodes moved inboard behind the pack, the rear ties land 12 mm under the rear discs, the pods have no ring in the slipstream, and the floor tubes run between the discs. What is left under the props is the pods' own tubes.",
-     "gain": "Thrust blocked by the frame 7.6 to 4.1 % (actuator disc and slipstream model on the same mesh as everything else, E).",
+     "why": "The rear keel nodes and their domes moved back behind the rear discs, the floor tubes run between the discs, the top spokes are steep enough to clear the discs' inflow, and the pods have no ring in the slipstream. What is left under the props is mostly the pods' own tubes.",
+     "gain": "Thrust blocked by the frame 7.6 to 2.4 % (actuator disc and slipstream model on the same mesh as everything else, E).",
      "sources": [
       "tw"
      ]
@@ -39,8 +39,8 @@
     {
      "rank": 4,
      "title": "Crush domes kept, cage sized for occasional hits",
-     "why": "The 21 gyroid-filled TPU domes (one now on the roof hub) take the impact energy, so the cage only has to survive the hit the domes pass on. That is what let the cage lose 85 g and still survive more than v5 in every direction. Dropping the domes would save 72 g but halves the survivable speed (ladder).",
-     "gain": "Survivable impact speed, worst direction 0.70 to 2.79 m/s, mean 1.06 to 3.38, worst corner 0.73 to 2.50 (frame model, E). A speed limit near 2.5 m/s indoors keeps every direction survivable.",
+     "why": "The 17 gyroid-filled domes (foaming TPU, printed unfoamed) sit where the hits land: the top corners, the roof hub, the bottom ring and the keel. They take the impact energy, so the cage only has to survive what they pass on. That let the cage lose 104 g and still survive more than v5 in every direction. Taking any group of domes off saves 5 to 15 g but drops that direction's survivable speed under 2 m/s (ladder).",
+     "gain": "Survivable impact speed, worst direction 0.70 to 2.80 m/s, mean 1.06 to 3.12, worst corner 0.73 to 2.62 (frame model, E). A speed limit of 2.5 m/s indoors keeps every direction survivable.",
      "sources": [
       "tpuhc",
       "bates",
@@ -61,7 +61,7 @@
      "rank": 6,
      "title": "Cage first, everywhere, props 12 mm from the body",
      "why": "The cage is closed on every side and reaches past everything it guards; the props sit above the core so the electronics stay outside the 12 mm keep-out.",
-     "gain": "Cage ahead of the nearest part 4.5 to 23.9 mm; probes that reach a part 4 to 0; body to prop band 5.0 to 12.1 mm; cage shell closed (v5's is open).",
+     "gain": "Cage ahead of the nearest part 4.5 to 24.3 mm; probes that reach a part 4 to 0; body to prop band 5.0 to 12.1 mm; cage shell closed (v5's is open).",
      "sources": [
       "elios3",
       "flypat"
@@ -71,7 +71,7 @@
      "rank": 7,
      "title": "Stiffer, with a braced camera head",
      "why": "Two side diagonals from the front keel to the rear tie lugs lock the core's pitch, and the camera rides a 6 x 4 boom braced by two tubes to the core's bottom corners.",
-     "gain": "First frame mode 104 to 189 Hz, camera mount 81 to 161 Hz (rule: 100 Hz), worst load ratio in the 35 g crashes 0.92 to 0.83.",
+     "gain": "First frame mode 104 to 157 Hz, camera mount 81 to 162 Hz (rule: 100 Hz), worst load ratio in the 35 g crashes 0.92 to 0.70.",
      "sources": [
       "vib",
       "tubes"
@@ -81,7 +81,7 @@
      "rank": 8,
      "title": "Mirror parts share one print file",
      "why": "Every left node is the mirror of its right twin and every dome of a size is the same print, so the slicer sees one file per shape.",
-     "gain": "Files to slice 32 to 21.",
+     "gain": "Files to slice 32 to 24.",
      "sources": [
       "pctgtds"
      ]
@@ -137,35 +137,42 @@
     "Largest ball (radius) that can reach a motor": "Through the floor cells beside the pods, left open so the floor stays out from under the props.",
     "Largest ball (radius) that can reach a prop": "Through the biggest top-ring cells; the domes and the hub still meet a hit first.",
     "Hull volume": "A closed cage round the props, and the roof hub stands 40 mm over the ring (short, stiff spokes for a top hit), so the hull is bigger.",
-    "Printed mass (solid meshes)": "The 21 TPU domes (56 g) and the swap cartridge; the drone is still 114 g lighter than v5.",
     "Print time, every part": "21 filled TPU domes and 29 PCTG parts; v5 has no domes.",
     "Overhang area past 45 deg": "Mostly the cage nodes: each prints standing on one socket end, so the other sockets overhang.",
     "Support volume": "The cage nodes (tree supports under their sockets), the core and the cartridge.",
     "Printed parts": "The 21 TPU domes. Without them it is 29 printed parts against v5's 32.",
-    "Carbon pieces to cut": "A closed cage: 81 pieces against v5's 79, every one a stock tube cut.",
     "Carbon length": "Same: the closed cage. The tube weighs 28 % less per metre, so the carbon still weighs less than v5's."
    }
   },
   "overseer": {
    "name": "Overseer",
-   "summary": "One carbon space frame round a printed core: a closed, mirror-symmetric disk cage over and round the props, every motor pod held by three 6 x 4 tubes, a floating pack placed for balance and swapped from below, the L2 outside the cage on a braced head truss that closes the cage's front cell, and a TPU crush dome on every outer node.",
+   "summary": "A light carbon disk round a PCTG-CF core on the thrust centre: a closed, mirror-symmetric cage of 3 mm rods over and round the props, 6 x 4 tubes only where loads gather (arms, ties, the pack carrier, the head links), 16 foaming TPU crush domes on the rim and roof with the cage drawn so every dome's hit runs straight into the core, the pack behind the core in a cartridge that clicks in from below, and the L2 and three cameras outside the cage with clear fields.",
    "changes": [
     {
      "rank": 1,
-     "title": "Truss pods and an all 6 x 4 space frame",
-     "why": "Each motor pod is a small printed node on three tubes: an arm in to the core, a brace out to the rim and a leg down to its foot. The current printed arms are cantilevers of 86 to 97 g (one snapped a motor off on 9 Nov); here every pod is held in three directions and loads travel as push and pull along tubes. As 3 mm rods the ties and braces buckled in the 35 g crash cases, so every member is a 6 x 4 tube.",
-     "gain": "First frame mode 77 to 146 Hz, motor mounts 126 to 217 Hz, worst load ratio in the 35 g crashes 14.0 to 0.98 (1.0 = something fails), frame modes in the prop band 5 to 1.",
+     "title": "Lighter: 2061 g, and 81 % more hover time",
+     "why": "Every gram was weighed against what it buys (the ladder in the weight section). The core moved onto the thrust centre with the pack behind it on its own carrier; every cage member is a 3 mm rod, with 6 x 4 tubes kept for the arms, ties, carrier and head links; the nodes are 2.0 mm round each socket; the domes went from R 31 to R 26; and with PCTG-CF the motor pads went from 5 to 3 mm and the pod webs from 8 to 6.",
+     "gain": "All-up 2908 to 2061 g, hover 6.00 to 10.87 min, hover power 616 to 340 W, thrust to weight 1.73 to 2.68, printed plastic 1493 to 752 g, print time 96 to 61 h (each on its own measured downwash, E).",
      "sources": [
       "tubes",
-      "mintchev",
-      "vib"
+      "tw"
      ]
     },
     {
      "rank": 2,
-     "title": "A TPU crush dome centred on every outer node",
-     "why": "Eight roof domes, eight rim domes and four foot crushers, each with 20 mm of stroke, glued on a cone seat printed with its node. A wall or floor hit squashes TPU before any node or tube takes the load, and because the dome is centred on its node the push goes through the node centre with no lever. The research found that a rigid cage does not survive even 1 m/s without something soft between it and what it hits.",
-     "gain": "Survivable impact speed in the worst direction 0.80 to 2.72 m/s, mean 1.45 to 3.95 m/s, corner hit 0.79 to 2.03 m/s; at 3 m/s peak deceleration 112 to 52 g and contact force 1653 to 642 N (frame model, E).",
+     "title": "A cage built round its bumpers, out of the props' air",
+     "why": "The pod braces that crossed under the props are gone. Each pod now runs a spoke out to its diagonal rim dome and a chord in the arm's shadow back to the core, so a rim hit goes dome, spoke, pod, chord, core on one straight line, and nothing but the arms sits in the blades' working band below the discs. The cage is a closed disk wrapped as tight as the 12 mm prop keep-out allows.",
+     "gain": "Cage (nodes with their dome seats, rods, domes) 763 to 389 g; thrust blocked by the frame 10.2 to 1.52 % (below the props 9.50 to 1.03, above 0.71 to 0.49); shell closed, mirror-symmetric, cage ahead of every protected part.",
+     "sources": [
+      "elios3",
+      "flypat"
+     ]
+    },
+    {
+     "rank": 3,
+     "title": "Foaming TPU crush domes where the hits land",
+     "why": "Sixteen gyroid-cored domes, R 26, on the rim and roof nodes, printed from the foaming TPU spool without foaming (about 190 C) so they crush like TPU 95A. A wall or floor hit squashes TPU before any node or rod takes the load. The domes are sized for occasional hits at a speed limit, which is what let them shrink from R 31.",
+     "gain": "Survivable speed in the worst direction 0.80 to 1.57 m/s, mean 1.45 to 2.21, corner 0.79 to 1.12; at 3 m/s peak deceleration 112 to 56 g and contact force 1653 to 679 N (frame model, E). Speed limit near walls: 1.0 m/s keeps every hit survivable; up to 1.5 a corner hit can buckle one 3 mm spoke.",
      "sources": [
       "euler",
       "gimball",
@@ -175,19 +182,19 @@
      ]
     },
     {
-     "rank": 3,
-     "title": "A floating pack, placed for balance",
-     "why": "The 475 g Zeee 4S 5200 rides in a printed cartridge whose cone boss is pulled up into a cone seat under the core by two TPU bands. It is rigid in flight, then gives 12 mm in a crash, so the heaviest part stops on its bands and not on the frame. Its fore and aft position is solved so the CG lands on the thrust axis. Swap: unplug, push the bands off their hooks, and it drops out of the floor opening.",
-     "gain": "CG 3.31 to 0.13 mm off the thrust axis with the pack in; socket pull-out ratio 0.71 to 0.18.",
+     "rank": 4,
+     "title": "A pack that swaps in seconds and sits on the balance point",
+     "why": "The pack lives in a PCTG cartridge that clamps its own XT60. It goes up from below, centred by a cone and two ribbed cheeks, mates blind with a panel XT60 under the carrier, and two snap arms click in. Swap: squeeze both tabs, pull down, push the next one up until it clicks. Its fore and aft spot is solved so the CG lands on the thrust axis.",
+     "gain": "About 5 s a swap against about 30 s for bands (E), +10.7 g; CG 3.31 to 0.04 mm off the thrust axis with the pack in.",
      "sources": [
       "gimball"
      ]
     },
     {
-     "rank": 4,
-     "title": "The L2 outside the cage on a braced head truss, and a cage that can't pitch",
-     "why": "The L2 sits at the nose, ahead of the front flat and tilted 15 deg, with nothing of the drone in its field. Its printed head mount is held by 12 tubes, none of them a stalk, and its plate and booms are the edges of the cage's front cell. The L2's low mode was the whole cage pitching on the core about the keel, because every tie pointed at that pivot: a keel diagonal and two ties from the front feet to the core's rear stop it. The roof ring sits high enough that the cage reaches past the L2's top.",
-     "gain": "L2 mount first mode 44.5 to 78.5 Hz; cage ahead of the L2 and electronics 22.3 to 23.5 mm; the repo's system check gates (cage first, probes, shell, balance) now pass, where the current Overseer fails them.",
+     "rank": 5,
+     "title": "The L2 and three cameras outside the cage, braced from behind",
+     "why": "The L2 sits at the nose with nothing of the drone in its field, its head mount braced to the core and the roof centre. Cameras face left and right at 60 deg beside it and straight back, each on its own node outside a wall face, braced to the face's corners and guarded only from behind.",
+     "gain": "L2 mount first mode 44.5 to 100.2 Hz (rule 100); side cameras 138 Hz, rear 2732 Hz; L2, all three cameras and the flow sensor 0 % blocked by the drone.",
      "sources": [
       "l2",
       "elios3",
@@ -195,87 +202,71 @@
      ]
     },
     {
-     "rank": 5,
-     "title": "Lighter, longer hover, every print passes",
-     "why": "The space frame does with tubes what printed arms and plates did, the core is a 4 to 5 mm frame round the boards, and the pack position is solved instead of fixed.",
-     "gain": "All-up 2908 to 2870 g, hover 6.68 to 6.80 min, hover power 553 to 543 W, printed plastic 1493 to 1123 g, print time 96.5 to 93.0 h, solid check fails 2 to 0.",
+     "rank": 6,
+     "title": "Props clear of the body, every print passes",
+     "why": "The core stays inside the pods' trusses so the boards keep clear of the props' swept bands, and every part was drawn until the solid check passed.",
+     "gain": "Body to prop gap 2.09 to 12.41 mm (rule 12); solid check fails 2 to 0; the repo's system check gates (cage first, probes, shell, balance) pass, where yours fails them.",
      "sources": [
       "pctgtds",
-      "pctgck"
-     ]
-    },
-    {
-     "rank": 7,
-     "title": "Flow sensor in a skirt",
-     "why": "The optical flow sensor hangs under the keel node to see the ground. A 14 mm deep PCTG cone round it, flared outside its 40 deg view, takes the hit before the sensor does. It looks like an empty dome seat, but a dome there would blind the sensor. A rod or post from below meets the cone's rim 16.5 mm or more before the sensor, against 2.8 mm with the plain 2.5 mm lip it replaced.",
-     "gain": "Crash probe margin 16.5 to 17.5 mm; largest ball that reaches the body 93.3 to 86.4 mm radius.",
-     "sources": [
-      "elios3"
-     ]
-    },
-    {
-     "rank": 6,
-     "title": "Props kept clear of the body",
-     "why": "The pods sit out on their trusses and the core stays well inside them, so the boards keep clear of the props' swept bands. The core's hubs are trimmed so its nearest corner meets the repo's 12 mm rule.",
-     "gain": "Body to prop gap 2.09 to 12.10 mm (rule: 12); downwash blocked by the frame 10.2 to 8.3 % of hover thrust.",
-     "sources": [
+      "pctgck",
       "flypat"
      ]
     }
    ],
    "unverified": [
     "Every crash and vibration number comes from a beam model of the frame with estimated masses (tag E). Nothing has been drop tested.",
-    "The TPU dome, foot and band behaviour is a design estimate, and every crash-speed number rests on it. One printed dome of each size, dropped at 3 m/s, would confirm it.",
-    "The short sockets (12, 15 and 22 mm) have no glue coupon yet; the 24 mm ones use the repo's default joint data.",
-    "Hole patterns, the power shelf and the mounts are drawn to datasheet numbers, not fitted to the real boards.",
-    "With the pack out, the CG moves 29 mm off the thrust axis (rule: 3). The L2 at the nose has only the pack to balance it; holding 3 mm would take the pack at the thrust centre plus about 220 g of ballast at the rear (E), which gives up the mass win.",
-    "The L2 mount's first mode is 78.5 Hz against the current 44.5, still short of the 100 Hz rule. Reaching 100 needs 2 to 4 more long tubes to the core (about 40 g, E), which pushes the long roof edges past buckling and so also needs a re-split roof.",
+    "The foaming TPU dome law rests on one estimate; no crush test of printed foaming TPU exists. One printed dome dropped at 3 m/s (DROP_TEST.md) settles every crash-speed number.",
+    "The swap latch's 1200 N and the cartridge's hold on the plug are hand estimates; a pull and drop test on one printed pair comes first.",
+    "The PCTG-CF stiffness and strength are a PETG-CF sheet used as a stand-in: no PCTG-CF maker publishes them.",
+    "The free-free first mode (57 Hz) is the front pods on the 3 mm rod cage; the L2, FC and cameras all clear 100 Hz.",
+    "Hole patterns and mounts are drawn to datasheet numbers, not fitted to the real boards.",
     "The bottom opening and the new cage were not checked against the box's funnel."
    ],
-   "parts_note": "Every carbon member is a 6 x 4 tube (94 pieces, 16.9 m cut). The core, head mount, pack cartridge, pods and 23 nodes print in PCTG; the 20 crushers and the two pack bands print in TPU 95A.",
+   "parts_note": "94 carbon pieces (17.0 m centre to centre): 3 mm rods for the cage, 6 x 4 tubes for the arms, ties, carrier and head links. The core and the four motor pods print in PCTG-CF; the nodes, head mount, pack carrier and cartridge in PCTG; the 16 domes from the foaming TPU spool, unfoamed.",
    "wiring": [
     {
      "what": "Flight controller stack",
-     "how": "The MicoAir743-Lite on the 55 A 4-in-1 ESC, on 30.5 mm M3 posts at the core's front, with the ESC cap beside it. The 5 V UBEC, 12 V buck and XR2 receiver sit on a shelf over the stack."
+     "how": "The MicoAir743-Lite on the 55 A 4-in-1 ESC at the core's front, with the ESC cap beside it. The 5 V UBEC, 12 V buck and XR2 receiver sit in the core's aft half."
     },
     {
      "what": "Pi 5",
-     "how": "On 58 x 49 mm M2.5 posts in the aft core. Its Active Cooler draws air through the windows in the core's side panels."
+     "how": "Low in the core, centred, with its Active Cooler."
     },
     {
      "what": "Power",
-     "how": "The pack lead runs up past the cartridge to the ESC with a service loop, so the pack can float 12 mm on its bands. Unplug it before pushing the bands off for a swap."
+     "how": "The pack's own XT60 is clamped in the cartridge and mates blind with a panel XT60E1-M under the carrier's rear tab; its leads run along the carrier into the core. Nothing to unplug for a swap."
     },
     {
      "what": "Motor leads",
-     "how": "Along each pod's arm tube into the core, cable-tied to the tube, so nothing crosses the prop wash except along a tube."
+     "how": "Along each pod's 6 x 4 arm into the core, tied to the tube, so nothing crosses the prop wash except along an arm."
     },
     {
-     "what": "L2 and front cameras",
-     "how": "12 V from the buck. Their cables run along the two lower head booms into the core."
-    },
-    {
-     "what": "Rear camera",
-     "how": "On its plate 15 mm aft of the core, with a short lead in."
+     "what": "L2 and cameras",
+     "how": "12 V from the buck. The L2's cable runs along its head links into the core, each camera's along its bracing rods."
     },
     {
      "what": "Flow sensor (MTF-02P)",
-     "how": "Under the keel node's tray, looking down through the floor opening; its lead runs along the keel tie into the core's nose."
+     "how": "Under the core's floor at its centre, looking straight down."
     },
     {
      "what": "Wire bundle",
-     "how": "The core's bundle runs in the 8 mm space under the boards."
+     "how": "Under the boards in the core."
     }
    ],
    "behind": {
-    "Hull volume": "Can't be won without losing another: the roof ring sits high enough to reach past the L2, and lowering it again gives back the cage-ahead-of-the-L2 win (13 mm at the lower roof). The disk also spans the props with the 12 mm keep-out. The drone is still 13 mm lower (219 against 232 mm).",
-    "Overhang area past 45 deg": "The 20 TPU crush domes, the round socket hubs on every node and the flow sensor's skirt have downward faces. Flat-backed nodes and fewer domes would win it and cost the crash-survival wins.",
-    "Support volume": "Same cause: the domes and the node hubs print on tree supports (this one is an estimate).",
-    "Printed parts": "The 20 crushers are separate TPU prints and the space frame has 23 printed nodes. Dropping the crushers would win it and send the survivable speed back toward 0.8 m/s.",
-    "Distinct print files": "The crusher files plus the nodes; every left node prints from its right twin's file (mirror in the slicer).",
-    "Carbon pieces to cut": "Tubes do the work the current printed arms do: pod braces, legs, ties and the 12 head booms. Going back to printed arms and fewer ties would win it and lose the frame, pod and L2 mount wins. The drone is still lighter.",
-    "Carbon length": "Same cause. This counts node centre to node centre; the tubes as cut total 16.9 m.",
-    "Cage to prop keep-out, least gap": "The roof diamond's two nodes and the ties to the core pass close over the props. Winning it means moving those nodes about 15 mm inboard and re-routing the ties and pod arms, a re-layout of the roof and pods. The body's own gap (12.1 mm, the repo rule) is a win."
+    "Rod / tube stress ratio": "Both are far under 1 (1 = something yields). The 3 mm rods carry more stress each; 6 x 4 tubes back on the cage would win it and give back most of the 351 g the 3 mm rods saved.",
+    "Prop clearance used in a crash": "Both are far under 1 (1 = a prop is touched). The cage is drawn tighter round the props for less weight and wash, so the same bend uses more of a smaller gap; the largest bend itself is 1.0 mm against your 3.4.",
+    "First frame mode": "The lowest mode is the front motor pods on the 3 mm rod cage. Fewer frame modes fall in the props' band (3 against 5), and the L2, FC and cameras all clear 100 Hz. Stiffening the pods means thicker members round them, part of the 351 g the 3 mm rods saved.",
+    "Motor mount first mode": "Same cause: each pod hangs on its 6 x 4 arm, a 3 mm spoke and a 3 mm chord, where yours is a stiff printed arm. Under thrust the pod still bends 4 times less per newton (0.003 against 0.012 mm/N).",
+    "Cage ahead of the electronics and camera": "The cage is drawn tight round the props for less weight and wash; 18 mm is still six times the 3 mm rule.",
+    "Crash probes: cage ahead of every protected part": "Same cause, a tighter cage. No probe reaches a protected part in either.",
+    "Largest ball (radius) that can reach the body": "The pack swaps from below through one floor opening, and the probe counts only cage members as shields, not the pack and cartridge that fill that opening in flight, so the largest ball reaches the core's underside through it.",
+    "Hull volume": "The closed disk spans all four props with the 12 mm keep-out, with the L2 and three cameras outside it. A smaller hull pulls cage members into the props' air.",
+    "Support volume": "The 16 domes and the round socket hubs print on tree supports (an estimate). The overhang area itself is about half of yours.",
+    "Printed parts": "The 16 domes are separate TPU prints. Dropping them would win this and send the survivable speed back toward your 0.8 m/s.",
+    "Carbon pieces to cut": "The cage is carbon rods where yours is printed plastic; that is what takes the printed plastic from about 1490 to 750 g.",
+    "Carbon length": "Same cause, counted node centre to node centre.",
+    "Cage to prop keep-out, least gap": "The nearest is a side camera's node at 11.9 mm; every rod keeps the 12 mm rule. Beating your 14.5 means a disk about 3 mm wider all round (E), more cage grams and more wash."
    }
   }
  },
@@ -287,16 +278,10 @@
    "why_new": "Euler spring cages (EPFL) let the rods themselves buckle; GimBall and Elios use a rotating or coated cage. A replaceable printed spring on every node, matched to the rods' buckling load, was not found in the research."
   },
   {
-   "title": "A floating pack that brakes itself",
-   "status": "In both drones, simulated",
-   "what": "The pack sits in a cone seat held by TPU bands with 12 g of preload and 7 mm of travel, so in a crash a quarter of the drone's mass slows down over its own stroke instead of hammering the frame.",
-   "why_new": "Packs are normally strapped rigid to the frame; here the heaviest part is its own shock absorber, and it still drops out from below for the swap."
-  },
-  {
-   "title": "The payload's mount is a face of the cage",
+   "title": "A cage built round its bumpers",
    "status": "In the Overseer, simulated",
-   "what": "The L2's printed plate and its 12 braced tubes are the edges of the cage's front cell, so the heaviest sensor is carried by the cage itself, outside it, with its field clear and no stalk.",
-   "why_new": "Caged inspection drones normally carry the payload inside the cage or hang it from the body on a bracket; here the payload mount does double duty as structure."
+   "what": "The crush domes were placed first and the rods drawn after them, so a hit on a rim dome runs dome, spoke, pod, chord, core on one straight line and the rods that used to brace the pods under the props are gone.",
+   "why_new": "Bumpers are usually added to a finished cage; here they set its layout, which took the thrust blocked to about 1.5 % and the cage to about half your grams."
   }
  ],
  "decisions": [
@@ -316,9 +301,9 @@
    "why": "The build uses only parts on hand."
   },
   {
-   "title": "Every Overseer member a 6 x 4 tube",
-   "what": "As 3 mm rods the Overseer's ties and braces buckled in the frame model's 35 g crash cases, so every member is a 6 x 4 tube. That adds carbon pieces and length against the current design.",
-   "why": "It is what turns the worst crash ratio from failing to passing, and the drone still comes out lighter."
+   "title": "Overseer cage in 3 mm rods, 6 x 4 tubes only where loads gather",
+   "what": "Every cage member is a 3 mm rod; the arms, ties, pack carrier and head links stay 6 x 4 tubes.",
+   "why": "It took 351 g off and the crash cases still pass with the domes taking the hits first; the cost is a softer front pod (57 Hz first mode), which the table shows."
   }
  ],
  "upgrades": [
@@ -379,17 +364,10 @@
    "price_note": "about $19 per metre"
   },
   {
-   "part": "Thicker-wall 6 mm tubes (or 8 x 6, if you allow it) for the Overseer's 12 head booms",
-   "replaces": "6 x 4 tube on the head truss",
-   "why": "The L2 mount's first mode is set by the head booms' bending stiffness.",
-   "gain": "About 1.6 times the L2 mode with 8 x 6 (estimate, about 75 Hz); 100 Hz also needs the L2 closer to the core.",
-   "price_note": "price not checked"
-  },
-  {
    "part": "4 in props for the Scout",
    "replaces": "Gemfan 5125 (5.1 in)",
    "why": "The only way to a much smaller Scout: the props set its width.",
-   "gain": "About 266 mm wide instead of 326 (about 30 % less hull), for about a fifth less hover time (estimate; needs a thrust test on the 2004 motor).",
+   "gain": "About 60 mm narrower each way (about 30 % less hull), for about a fifth less hover time (estimate; needs a thrust test on the 2004 motor).",
    "price_note": "price not checked"
   }
  ],
@@ -552,99 +530,187 @@
    "id": "ctube_dp",
    "title": "DragonPlate pultruded carbon tube 0.125 OD x 0.072 ID x 48 in",
    "url": "https://dragonplate.com/dragonplate-carbon-tube-125od-x-072id-x-48"
+  },
+  {
+   "id": "cage_s2",
+   "title": "ELIOS 3 Technical Specifications v1",
+   "url": "https://2602167.fs1.hubspotusercontent-na1.net/hubfs/2602167/Knowledge%20Base%20Files/Documents/Technical%20specifications/ELIOS%203%20Technical%20Specifications%20v1.pdf"
+  },
+  {
+   "id": "cage_s4",
+   "title": "Flyability, Ultimate guide to drone cages",
+   "url": "https://www.flyability.com/blog/drone-cage"
+  },
+  {
+   "id": "cage_s7",
+   "title": "Briod et al., A collision resilient flying robot (Gimball)",
+   "url": "https://infoscience.epfl.ch/record/190790/files/collision_resilient_flying_robots_LIS2014.pdf"
+  },
+  {
+   "id": "cage_s8",
+   "title": "Klaptocz et al., Euler spring collision protection",
+   "url": "https://infoscience.epfl.ch/record/187769/files/cage-IROS.pdf?version=1"
+  },
+  {
+   "id": "cage_s9",
+   "title": "Mintchev et al., foldable origami cage drone",
+   "url": "https://core.ac.uk/download/148032952.pdf"
+  },
+  {
+   "id": "cage_s10",
+   "title": "Design and control of a collision-resilient aerial vehicle with an icosahedron tensegrity structure",
+   "url": "https://arxiv.org/pdf/2211.12045"
+  },
+  {
+   "id": "cage_s14",
+   "title": "Tang and Chung, large upstream obstructions on drone-scale propellers (abstract)",
+   "url": "https://authors.library.caltech.edu/records/zqdwv-3c566"
+  },
+  {
+   "id": "cage_s16",
+   "title": "Geometry-aware compensation scheme for morphing drones",
+   "url": "https://arxiv.org/pdf/2003.03929"
+  },
+  {
+   "id": "cage_s17",
+   "title": "Wind tunnel investigation of duct and cross-flow on small propellers (Alberta)",
+   "url": "https://era.library.ualberta.ca/items/6b2fbd37-b8f7-48aa-9907-e76cb5952bc4/download/dc43d776-3eed-41e9-b9f5-e0b42f24298e"
+  },
+  {
+   "id": "mat_s1",
+   "title": "Push Plastic PCTG TDS v1.0",
+   "url": "https://cdn.shopify.com/s/files/1/0260/7421/files/Push_Plastic_PCTG_TDS.pdf"
+  },
+  {
+   "id": "mat_s2",
+   "title": "Spectrum PCTG-CF10 TDS",
+   "url": "https://polyalkemi.no/wp-content/uploads/2023/03/en_tds_spectrum_pctg_cf10.pdf"
+  },
+  {
+   "id": "mat_s3",
+   "title": "Fiberlogy PCTG+CF product page",
+   "url": "https://fiberlogy.com/en_US/c/PCTG-CF/165"
+  },
+  {
+   "id": "mat_s4",
+   "title": "3D-Fuel Pro PCTG-CF10",
+   "url": "https://shop3duniverse.com/collections/all-filaments-no-bundles/products/pro-pctg-cf10-10-carbon-fiber-pctg-1-75mm"
+  },
+  {
+   "id": "mat_s5",
+   "title": "CNC Kitchen: Testing colorFabb varioShore TPU",
+   "url": "https://www.cnckitchen.com/blog/testing-colorfabb-varioshore-tpu-foaming-3d-printing-filament"
+  },
+  {
+   "id": "mat_s6",
+   "title": "Bambu PETG-CF TDS",
+   "url": "https://cdn.shopify.com/s/files/1/0380/5149/files/Bambu_PETG-CF_Technical_Data_Sheet.pdf"
+  },
+  {
+   "id": "mat_s7",
+   "title": "Polymaker PolyLite LW-PLA TDS v7.0",
+   "url": "https://polymaker.com/wp-content/uploads/TDS_PolyLite_LW-PLA_v7.0_2026-04-09.pdf"
+  },
+  {
+   "id": "mat_s8",
+   "title": "3djake Fiberlogy PCTG+CF",
+   "url": "https://3djake.com/fiberlogy/fiberlogy-pctgcf-filament"
+  },
+  {
+   "id": "mat_s9",
+   "title": "Leon-Calero et al., Polymers 2021, printed TPU energy absorption",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8540301"
+  },
+  {
+   "id": "mat_s10",
+   "title": "colorFabb varioShore TPU TDS",
+   "url": "https://www.3dprintergear.com.au/assets/files/TDS_E_ColorFabb_varioShore_TPU.pdf"
+  },
+  {
+   "id": "mat_s11",
+   "title": "colorFabb varioShore print guide",
+   "url": "https://support.colorfabb.com/hc/en-150/articles/360003021858-VarioShore-TPU"
+  },
+  {
+   "id": "mat_s12",
+   "title": "Wu et al., Sci Rep 2026, TPU lattice (solid)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12992627/"
+  },
+  {
+   "id": "mat_s13",
+   "title": "colorFabb LW-PLA-HT TDS",
+   "url": "https://colorfabb.com/media/datasheets/tds/colorfabb/TDS_E%20ColorFabb%20LW-PLA-HT.pdf"
+  },
+  {
+   "id": "mat_s14",
+   "title": "Bambu PLA Aero TDS",
+   "url": "https://cdn.shopify.com/s/files/1/0574/3116/2995/files/Bambu_PLA_Aero_Technical_Data_Sheet.pdf"
+  },
+  {
+   "id": "mat_s15",
+   "title": "Bambu TPU 95A TDS",
+   "url": "https://cdn.shopify.com/s/files/1/0645/5876/0155/files/Bambu_TPU_95A_Technical_Data_Sheet.pdf"
+  },
+  {
+   "id": "mat_s16",
+   "title": "Miele et al., Materials & Design 2026, CO2 foaming of TPU",
+   "url": "https://iris.unina.it/retrieve/e5d0136f-d2bc-46eb-a36f-27b0432032f3/1-s2.0-S0264127526004259-main.pdf"
   }
  ],
- "updated": "2026-12-02T20:25:05Z",
+ "updated": "2026-12-03T00:48:26Z",
  "size": {
-  "lede": "Spark asked whether the drones can shrink. This is a check on paper from today's assemblies and the rules they meet, nothing rebuilt or rerun. The props are not too close: the gap between tips is 0.11 of a prop diameter on the Scout and 0.1 on the Overseer, where the research measured no thrust loss (0.05 to 0.25 D).",
+  "lede": "Whether the drones can shrink, from today's assemblies. Sizes are length x width x height in mm, props and domes included (E).",
   "items": [
    {
     "name": "Scout",
-    "answer": "a little taller than it needs to be, as wide as these props allow",
+    "answer": "as wide as these props allow; a smaller one needs 4 in props",
     "now": {
-     "l": 326,
-     "w": 326,
-     "h": 132
+     "l": 338,
+     "w": 341,
+     "h": 202
     },
-    "now_note": "5.1 in props, 14.6 mm between tips.",
+    "now_note": "Yours 326 x 326 x 102. 5.1 in props.",
     "props": {
      "c": 72.0,
      "r": 64.7
     },
     "steps": [
      {
-      "label": "Height trim, parts on hand",
-      "short": "trim",
-      "kind": "hand",
-      "l": 326,
-      "w": 326,
-      "h": 122,
-      "what": "Keel nodes up 7 mm (the pack still sits 12.5 mm above the lowest dome, rule 3) and the top ring down 3 mm (its rods still 12 mm over the props).",
-      "cost": "Expected to hold every test: same parts and domes, a few grams of rod less. Hull about 8 % smaller."
-     },
-     {
       "label": "4 in props (upgrade)",
       "short": "4 in",
       "kind": "upgrade",
-      "l": 266,
-      "w": 266,
-      "h": 140,
+      "l": 278,
+      "w": 281,
+      "h": 202,
       "props": {
        "c": 55.8,
        "r": 50.8
       },
-      "what": "With the height trim: pods 16 mm in on each axis at the same 0.1 D gap; the core then sits under the smaller discs and has to stay 12 mm below them, so the pods grow about 17 mm, and the camera head moves back about 15 mm.",
-      "cost": "Hull about 30 % smaller and the cage rods shorter (stiffer, lighter). Hover power up about 27 % (ideal rotor, same thrust), so about 4 min hover instead of 5.2; thrust to weight about 3.9. No maker table for 4 in on this motor: a thrust test first."
+      "what": "Pods 16 mm in on each axis at the same tip gap; the cage follows. Height not re-estimated.",
+      "cost": "About 30 % less hull, shorter (stiffer, lighter) rods. Hover power up about 27 %, so about 5.3 min instead of 6.7 (E). No maker thrust table for 4 in on this motor: a thrust test first."
      }
     ],
-    "floor": "Width: the 5.1 in props at the research gap plus your 12 mm body rule, which the flight controller already sits on (12.05 mm). Closing the gap to 0.05 D saves 7 mm of width but moves the props over the core, which then drops 7 mm: no net gain. Height: the 12.5 mm crush domes top and bottom (v5 has none, which is most of its 102 mm against 132) and the pack's swap opening under the core."
+    "floor": "Width: the 5.1 in props at the tip gap plus the 12 mm body rule. Height: the roof hub stands 40 mm over the top ring (short, stiff spokes for a top hit) and the domes sit top and bottom, which is most of the gap to your v5's height."
    },
    {
     "name": "Overseer",
-    "answer": "a little now, more once the domes are thinner",
+    "answer": "already smaller than yours; both shrink steps are in this build",
     "now": {
-     "l": 689,
-     "w": 633,
-     "h": 219,
+     "l": 674,
+     "w": 611,
+     "h": 210,
      "x0": 28
     },
-    "now_note": "10 in props, 25 mm between tips.",
+    "now_note": "Yours 709 x 668 x 232. 10 in props.",
     "props": {
-     "c": 139.5,
+     "c": 133.35,
      "r": 127.0
     },
-    "steps": [
-     {
-      "label": "Prop gap 0.05 D, parts on hand",
-      "short": "gap",
-      "kind": "hand",
-      "l": 677,
-      "w": 621,
-      "h": 214,
-      "x0": 28,
-      "props": {
-       "c": 133.5,
-       "r": 127.0
-      },
-      "what": "Pods 6 mm in on each axis (25 to 13 mm between tips), the cage follows; bottom ring up 5 mm (the pack stays 23 mm over the lowest dome: the 20 mm stroke plus 3).",
-      "cost": "No thrust loss measured down to 0.05 D. About 2 % off length and width, a few grams of tube."
-     },
-     {
-      "label": "Plus domes 10 mm thinner",
-      "short": "domes",
-      "kind": "hand",
-      "l": 657,
-      "w": 601,
-      "h": 204,
-      "x0": 28,
-      "what": "Each 10 mm off the dome stack takes 20 mm off length and width and about 10 mm off the height.",
-      "cost": "Survivable speed falls roughly with the square root of the stroke at the same force: 20 to 10 mm takes the worst direction from 2.7 to about 1.9 m/s (the current Overseer: 0.8)."
-     }
-    ],
-    "floor": "The 10 in props: it already hovers at 59 % throttle, so nothing smaller lifts it on these motors. The L2 out front sets the length, the 5200 pack under the core the height, and the domes' 20 mm stroke about 30 mm on every side."
+    "steps": [],
+    "floor": "The props are already at a 0.05 D tip gap and the domes down from R 31 to R 26. The 10 in props lift it at half throttle, so nothing smaller carries it on these motors; the L2 out front sets the length."
    }
   ],
-  "recommendation": "Scout: the height trim (132 to about 122 mm) is the free step; a real footprint cut needs 4 in props and a thrust test, and costs about a fifth of the hover time. Overseer: close the prop gap together with the new domes, since the domes are the bigger lever. Nothing is rebuilt smaller until you say go."
+  "recommendation": "Overseer: nothing more to take on parts on hand. Scout: a real footprint cut needs 4 in props and a thrust test, for about a fifth of the hover time. Nothing is rebuilt smaller until you say go."
  },
  "carbon": {
   "lede": "A thin tube beats a solid rod on stiffness per gram, because a rod's middle carries almost nothing in buckling. These are the lightest tubes sold in the US that buckle no sooner than what each cage uses today (buying is your call).",
@@ -669,7 +735,7 @@
       "buckle": 547.0
      }
     },
-    "what": "7.5 m of carbon in the Duet Scout. In today's 3.0 solid rod it weighs 85 g; in the pick it weighs 61 g, so the tube saves 24 g and buckles no sooner (E). Sockets are bored to the tube's OD + 0.2.",
+    "what": "7.9 m of carbon in the Duet Scout. In today's 3.0 solid rod it weighs 90 g; in the pick it weighs 64 g, so the tube saves 25 g of carbon and buckles no sooner (E). Sockets are bored to the tube's OD + 0.2.",
     "rows": [
      {
       "name": "Today",
@@ -684,7 +750,7 @@
       "size": "3.17 x 1.83",
       "gpm": "8.2",
       "buckle": "547 N",
-      "price": "$6.08/m, about $52 for 7 sticks",
+      "price": "$6.08/m, about $59 for 8 sticks",
       "note": "pultruded UD epoxy"
      },
      {
@@ -692,17 +758,17 @@
       "size": "3.96 x 2.64",
       "gpm": "10.6",
       "buckle": "1195 N",
-      "price": "$6.03/m, about $51 for 7 sticks",
+      "price": "$6.03/m, about $59 for 8 sticks",
       "note": "pultruded UD epoxy"
      }
     ],
     "note": "Thin pultruded wall with no hoop fibres, so it can split if a socket squeezes it: bond one into a printed node and hit it before buying for the whole cage. The runner-up's 4 mm tube is the safe fallback for the longest members.",
-    "saved": 24.0,
-    "metres": 7.49,
-    "cost": 52
+    "saved": 25.2,
+    "metres": 7.87,
+    "cost": 59
    },
    {
-    "title": "Overseer: 7.24 x 6.35 tube, 39 % lighter per metre",
+    "title": "Overseer: keep the 6 x 4 (both picks built in and measured)",
     "pair": {
      "drone": "Overseer",
      "L": 200,
@@ -721,7 +787,7 @@
       "buckle": 1019.0
      }
     },
-    "what": "16.5 m of carbon in the Duet Overseer. In today's 6 x 4 tube it weighs 401 g; in the pick it weighs 415 g, so the tube saves -14 g and buckles no sooner (E). Sockets are bored to the tube's OD + 0.2.",
+    "what": "The Overseer's cage is now 3 mm rods, so only 3.5 m of 6 x 4 tube is left (arms, ties, carrier, head links). Built into the drone, the pick saves only 9 g net (the bigger bores add printed grams) and drops the L2 mount from 86 to 61 Hz; the runner-up saves 11 g and drops it to 68 Hz. Neither is worth it.",
     "rows": [
      {
       "name": "Today",
@@ -736,7 +802,7 @@
       "size": "7.24 x 6.35",
       "gpm": "14.9",
       "buckle": "1019 N",
-      "price": "$42.64/m, about $780 for 10 sticks",
+      "price": "$42.64/m, about $234 for 3 sticks",
       "note": "roll-wrapped prepreg, ply 1 0/90 inside, ply 2 0 outside (wall 0.45)"
      },
      {
@@ -744,15 +810,7508 @@
       "size": "6.27 x 4.75",
       "gpm": "20.4",
       "buckle": "1004 N",
-      "price": "$73.07/m, about $1337 for 30 sticks",
+      "price": "$73.07/m, about $312 for 7 sticks",
       "note": "roll-wrapped twill, 0.03 in wall"
      }
     ],
-    "note": "Wall 0.45 mm, under the 0.5 mm I aimed for, though it has a 0/90 inner ply for hoop strength: bond one stick into a node and crash-test it before buying the lot. The runner-up has a 0.76 wall at 20.4 g/m.",
-    "saved": -13.7,
-    "metres": 16.52,
-    "cost": 780
+    "note": "The Scout's 3.17 x 1.83 pick would also fit the Overseer's 11.7 m of 3 mm cage rods, about 36 g lighter (E, not built). The same bonded-node coupon test comes first.",
+    "saved": 9.0,
+    "metres": 3.51,
+    "cost": 234
    }
   ]
+ },
+ "weight": {
+  "lede": "Weight and hover time now come first, the thrust the frame blocks second, crash survival third. The crush domes stay and take the crash energy, so the cage is sized for occasional hits only, with no constant load on it. Every cut below was built and run through the same tests; the survivable impact speed is what to set the speed limit under.",
+  "items": [
+   {
+    "name": "Scout",
+    "answer": "695 g and 6.7 min hover (yours 832 g, 4.8 min)",
+    "rows": [
+     {
+      "label": "Your Scout v5",
+      "short": "yours",
+      "kind": "current",
+      "mass": 832.4,
+      "cage": 199.1,
+      "hover": 4.81,
+      "wash": 7.59,
+      "wash_below": 6.75,
+      "wash_above": 0.83,
+      "crash_min": 0.7,
+      "crash_mean": 1.065
+     },
+     {
+      "label": "Duet before this pass",
+      "short": "Duet before",
+      "kind": "prev",
+      "mass": 826.5,
+      "cage": 294.7,
+      "hover": 4.92,
+      "wash": 6.88,
+      "wash_below": 5.79,
+      "wash_above": 1.09,
+      "crash_min": 3.011,
+      "crash_mean": 3.316
+     },
+     {
+      "label": "Duet now",
+      "short": "Duet now",
+      "kind": "new",
+      "mass": 694.9,
+      "cage": 191.2,
+      "hover": 6.72,
+      "wash": 2.439,
+      "wash_below": 2.33,
+      "wash_above": 0.1,
+      "crash_min": 2.8,
+      "crash_mean": 3.116
+     }
+    ],
+    "ladder": [
+     {
+      "step": "baseline (the 826 g build, domes on)",
+      "mass": 822.1,
+      "dg": null,
+      "hover": 4.95,
+      "wash": 6.878,
+      "crash_min": 3.019,
+      "crash_mean": 3.324,
+      "kept": "yes, the start",
+      "cage_mass": 292.1,
+      "wash_below": 5.788,
+      "wash_above": 1.089,
+      "crash_corner": 2.554,
+      "crash_top": 3.093,
+      "crash_up_diag": 3.093,
+      "first_mode_hz": 155.9,
+      "camera_hz": 160.7,
+      "t3_worst": 0.682,
+      "members": 108,
+      "cage_nodes": 30,
+      "domes": 20,
+      "top": {
+       "nodes": 15,
+       "members": 27,
+       "grams": 77.3,
+       "tube_g": 22.7
+      },
+      "cage_split": {
+       "cage nodes": 156.4,
+       "crush domes": 53.1,
+       "pods": 31.4,
+       "core": 65.3,
+       "cage rods": 82.5
+      }
+     },
+     {
+      "step": "domes dropped (reference only)",
+      "mass": 750.3,
+      "dg": -71.8,
+      "hover": 5.67,
+      "wash": 6.558,
+      "crash_min": 1.67,
+      "crash_mean": 1.936,
+      "kept": "no, reference: Spark keeps the domes for the crash energy",
+      "cage_mass": 220.1,
+      "wash_below": 5.468,
+      "wash_above": 1.089,
+      "crash_corner": 1.511,
+      "crash_top": 1.829,
+      "crash_up_diag": 1.674,
+      "first_mode_hz": 164.6,
+      "camera_hz": 160.7,
+      "t3_worst": 0.905,
+      "members": 108,
+      "cage_nodes": 30,
+      "domes": 0,
+      "top": {
+       "nodes": 15,
+       "members": 27,
+       "grams": 47.1,
+       "tube_g": 22.7
+      },
+      "cage_split": {
+       "cage nodes": 137.5,
+       "crush domes": 0,
+       "pods": 31.4,
+       "core": 65.5,
+       "cage rods": 82.6
+      }
+     },
+     {
+      "step": "slim nodes: 2.0 walls, no hub over the collars",
+      "mass": 794.9,
+      "dg": -27.2,
+      "hover": 5.21,
+      "wash": 6.778,
+      "crash_min": 3.066,
+      "crash_mean": 3.38,
+      "kept": "yes",
+      "cage_mass": 264.6,
+      "wash_below": 5.71,
+      "wash_above": 1.068,
+      "crash_corner": 2.562,
+      "crash_top": 3.141,
+      "crash_up_diag": 3.141,
+      "first_mode_hz": 157.0,
+      "camera_hz": 160.7,
+      "t3_worst": 0.665,
+      "members": 108,
+      "cage_nodes": 30,
+      "domes": 20,
+      "top": {
+       "nodes": 15,
+       "members": 27,
+       "grams": 67.4,
+       "tube_g": 22.7
+      },
+      "cage_split": {
+       "cage nodes": 127.6,
+       "crush domes": 53.1,
+       "pods": 31.5,
+       "core": 65.3,
+       "cage rods": 83.9
+      }
+     },
+     {
+      "step": "cage v2: one roof hub, pods in the floor, 68 rods out of the wash",
+      "mass": 720.7,
+      "dg": -74.2,
+      "hover": 6.22,
+      "wash": 4.19,
+      "crash_min": 1.501,
+      "crash_mean": 3.515,
+      "kept": "yes",
+      "cage_mass": 224.3,
+      "wash_below": 3.655,
+      "wash_above": 0.535,
+      "crash_corner": 1.515,
+      "crash_top": 1.501,
+      "crash_up_diag": 3.931,
+      "first_mode_hz": 82.1,
+      "camera_hz": 160.8,
+      "t3_worst": 1.08,
+      "members": 79,
+      "cage_nodes": 25,
+      "domes": 20,
+      "top": {
+       "nodes": 9,
+       "members": 16,
+       "grams": 60.4,
+       "tube_g": 20.4
+      },
+      "cage_split": {
+       "cage nodes": 94.1,
+       "crush domes": 53.2,
+       "pods": 27.1,
+       "core": 49.3,
+       "cage rods": 77.0
+      }
+     },
+     {
+      "step": "lighter pods and parts (4 mm pods, windows in cartridge and cradle)",
+      "mass": 708.4,
+      "dg": -12.3,
+      "hover": 6.41,
+      "wash": 3.826,
+      "crash_min": 1.502,
+      "crash_mean": 3.442,
+      "kept": "yes",
+      "cage_mass": 224.7,
+      "wash_below": 3.291,
+      "wash_above": 0.535,
+      "crash_corner": 1.515,
+      "crash_top": 1.502,
+      "crash_up_diag": 3.968,
+      "first_mode_hz": 82.7,
+      "camera_hz": 162.1,
+      "t3_worst": 1.065,
+      "members": 79,
+      "cage_nodes": 25,
+      "domes": 20,
+      "top": {
+       "nodes": 9,
+       "members": 16,
+       "grams": 60.4,
+       "tube_g": 20.4
+      },
+      "cage_split": {
+       "cage nodes": 94.1,
+       "crush domes": 53.2,
+       "pods": 18.4,
+       "core": 49.3,
+       "cage rods": 77.4
+      }
+     },
+     {
+      "step": "cage tune: taller hub with its own dome, side diagonals, smaller seats",
+      "mass": 712.2,
+      "dg": 3.8,
+      "hover": 6.37,
+      "wash": 3.723,
+      "crash_min": 3.191,
+      "crash_mean": 3.661,
+      "kept": "yes",
+      "cage_mass": 224.3,
+      "wash_below": 3.349,
+      "wash_above": 0.374,
+      "crash_corner": 2.847,
+      "crash_top": 3.4,
+      "crash_up_diag": 3.887,
+      "first_mode_hz": 189.5,
+      "camera_hz": 162.1,
+      "t3_worst": 0.954,
+      "members": 81,
+      "cage_nodes": 25,
+      "domes": 21,
+      "top": {
+       "nodes": 9,
+       "members": 16,
+       "grams": 61.0,
+       "tube_g": 20.9
+      },
+      "cage_split": {
+       "cage nodes": 90.7,
+       "crush domes": 56.0,
+       "pods": 18.4,
+       "core": 51.4,
+       "cage rods": 77.7
+      }
+     },
+     {
+      "step": "carbon tube 3.175 x 1.83 for every rod, 2.0 socket walls",
+      "mass": 696.2,
+      "dg": -16.0,
+      "hover": 6.56,
+      "wash": 3.939,
+      "crash_min": 2.959,
+      "crash_mean": 3.677,
+      "kept": "yes, the research pick; 2.0 round every bore (DEFAULT)",
+      "cage_mass": 208.8,
+      "wash_below": 3.544,
+      "wash_above": 0.395,
+      "crash_corner": 2.739,
+      "crash_top": 3.382,
+      "crash_up_diag": 3.996,
+      "first_mode_hz": 189.3,
+      "camera_hz": 161.6,
+      "t3_worst": 0.799,
+      "members": 81,
+      "cage_nodes": 25,
+      "domes": 21,
+      "top": {
+       "nodes": 9,
+       "members": 16,
+       "grams": 63.4,
+       "tube_g": 20.9
+      },
+      "cage_split": {
+       "cage nodes": 97.0,
+       "crush domes": 55.9,
+       "pods": 19.3,
+       "core": 52.1,
+       "cage rods": 55.9
+      }
+     },
+     {
+      "step": "fast swap: snap latch cartridge, panel XT60",
+      "mass": 714.8,
+      "dg": 18.6,
+      "hover": 6.31,
+      "wash": 4.072,
+      "crash_min": 2.796,
+      "crash_mean": 3.449,
+      "kept": "yes, Spark's fast swap",
+      "cage_mass": 208.7,
+      "wash_below": 3.676,
+      "wash_above": 0.395,
+      "crash_corner": 2.508,
+      "crash_top": 3.297,
+      "crash_up_diag": 3.739,
+      "first_mode_hz": 189.5,
+      "camera_hz": 161.6,
+      "t3_worst": 0.832,
+      "members": 81,
+      "cage_nodes": 25,
+      "domes": 21,
+      "top": {
+       "nodes": 9,
+       "members": 16,
+       "grams": 63.4,
+       "tube_g": 20.9
+      },
+      "cage_split": {
+       "cage nodes": 97.0,
+       "crush domes": 55.9,
+       "pods": 19.3,
+       "core": 71.3,
+       "cage rods": 55.9
+      }
+     },
+     {
+      "step": "top square: corner nodes and domes, mid nodes over the flats, 7 spokes, hub 60 up",
+      "mass": 696.3,
+      "dg": -18.5,
+      "hover": 6.62,
+      "wash": 3.332,
+      "crash_min": 2.783,
+      "crash_mean": 3.044,
+      "kept": "yes, Spark's top pass",
+      "cage_mass": 190.7,
+      "wash_below": 3.228,
+      "wash_above": 0.104,
+      "crash_corner": 2.568,
+      "crash_top": 3.047,
+      "crash_up_diag": 2.783,
+      "first_mode_hz": 191.2,
+      "camera_hz": 161.6,
+      "t3_worst": 0.707,
+      "members": 78,
+      "cage_nodes": 24,
+      "domes": 17,
+      "top": {
+       "nodes": 8,
+       "members": 14,
+       "grams": 45.0,
+       "tube_g": 20.9
+      },
+      "cage_split": {
+       "cage nodes": 89.0,
+       "crush domes": 43.9,
+       "pods": 19.3,
+       "core": 71.0,
+       "cage rods": 57.8
+      }
+     },
+     {
+      "step": "keel back: rear keel nodes and domes behind the rear discs",
+      "mass": 697.0,
+      "dg": 0.7,
+      "hover": 6.69,
+      "wash": 2.476,
+      "crash_min": 2.8,
+      "crash_mean": 3.046,
+      "kept": "yes, 0.8 % of thrust off below the rear discs",
+      "cage_mass": 191.1,
+      "wash_below": 2.372,
+      "wash_above": 0.104,
+      "crash_corner": 2.614,
+      "crash_top": 3.045,
+      "crash_up_diag": 2.8,
+      "first_mode_hz": 156.3,
+      "camera_hz": 161.6,
+      "t3_worst": 0.713,
+      "members": 78,
+      "cage_nodes": 24,
+      "domes": 17,
+      "top": {
+       "nodes": 8,
+       "members": 14,
+       "grams": 45.0,
+       "tube_g": 20.9
+      },
+      "cage_split": {
+       "cage nodes": 89.1,
+       "crush domes": 43.8,
+       "pods": 19.7,
+       "core": 70.4,
+       "cage rods": 58.2
+      }
+     },
+     {
+      "step": "materials: PCTG-CF pods, foaming TPU domes printed unfoamed, PCTG 1.21",
+      "mass": 698.1,
+      "dg": 1.1,
+      "hover": 6.68,
+      "wash": 2.476,
+      "crash_min": 2.798,
+      "crash_mean": 3.077,
+      "kept": "yes, Spark's materials",
+      "cage_mass": 191.1,
+      "wash_below": 2.372,
+      "wash_above": 0.104,
+      "crash_corner": 2.612,
+      "crash_top": 3.043,
+      "crash_up_diag": 2.798,
+      "first_mode_hz": 156.2,
+      "camera_hz": 161.6,
+      "t3_worst": 0.714,
+      "members": 78,
+      "cage_nodes": 24,
+      "domes": 17,
+      "top": {
+       "nodes": 8,
+       "members": 14,
+       "grams": 45.0,
+       "tube_g": 20.9
+      },
+      "cage_split": {
+       "cage nodes": 89.1,
+       "crush domes": 43.8,
+       "pods": 20.8,
+       "core": 70.3,
+       "cage rods": 58.2
+      }
+     },
+     {
+      "step": "PCTG-CF pods thinned: pad 4.0 to 2.5",
+      "mass": 694.9,
+      "dg": -3.2,
+      "hover": 6.72,
+      "wash": 2.439,
+      "crash_min": 2.8,
+      "crash_mean": 3.116,
+      "kept": "yes (final)",
+      "cage_mass": 191.2,
+      "wash_below": 2.335,
+      "wash_above": 0.104,
+      "crash_corner": 2.618,
+      "crash_top": 3.05,
+      "crash_up_diag": 2.8,
+      "first_mode_hz": 156.7,
+      "camera_hz": 161.6,
+      "t3_worst": 0.702,
+      "members": 78,
+      "cage_nodes": 24,
+      "domes": 17,
+      "top": {
+       "nodes": 8,
+       "members": 14,
+       "grams": 45.0,
+       "tube_g": 20.9
+      },
+      "cage_split": {
+       "cage nodes": 89.1,
+       "crush domes": 43.8,
+       "pods": 17.5,
+       "core": 70.3,
+       "cage rods": 58.3
+      }
+     },
+     {
+      "step": "dome-first concept: bottom ring through the pods, axis domes straight into the core (reference)",
+      "mass": 645.6,
+      "dg": -49.3,
+      "hover": 7.5,
+      "wash": 2.109,
+      "crash_min": 2.565,
+      "crash_mean": 3.285,
+      "kept": "no: lighter with less thrust blocked, but its shell is open (58 %) and probes reach the props (shell and probe gates fail)",
+      "cage_mass": 142.7,
+      "wash_below": 1.997,
+      "wash_above": 0.111,
+      "crash_corner": 2.79,
+      "crash_top": 3.287,
+      "crash_up_diag": 3.287,
+      "first_mode_hz": 99.3,
+      "camera_hz": 161.6,
+      "t3_worst": 0.662,
+      "members": 62,
+      "cage_nodes": 21,
+      "domes": 13,
+      "top": {
+       "nodes": 9,
+       "members": 13,
+       "grams": 42.1,
+       "tube_g": 17.4
+      },
+      "cage_split": {
+       "cage nodes": 68.9,
+       "crush domes": 32.2,
+       "pods": 14.4,
+       "core": 72.6,
+       "cage rods": 41.6
+      }
+     }
+    ],
+    "note": "Against yours: 138 g lighter, 40 % more hover, 7.6 to 2.4 % of the thrust blocked by the frame, crash survival 0.70 to 2.80 m/s worst case. Hover counts each design's own blocked thrust, so the numbers before this pass read a little lower than the page showed (it used a fixed 3 to 4 %).",
+    "plans": [
+     {
+      "label": "Your Scout v5",
+      "cage": 199.1,
+      "wash": 7.59,
+      "wash_below": 6.75,
+      "lines": [
+       [
+        155.0,
+        107.7,
+        42.5,
+        107.7,
+        155.0,
+        42.5,
+        ""
+       ],
+       [
+        -107.7,
+        155.0,
+        42.5,
+        -155.0,
+        107.7,
+        42.5,
+        ""
+       ],
+       [
+        -155.0,
+        -107.7,
+        42.5,
+        -107.7,
+        -155.0,
+        42.5,
+        ""
+       ],
+       [
+        107.7,
+        -155.0,
+        42.5,
+        155.0,
+        -107.7,
+        42.5,
+        ""
+       ],
+       [
+        130.0,
+        0.0,
+        42.5,
+        155.0,
+        107.7,
+        42.5,
+        ""
+       ],
+       [
+        130.0,
+        0.0,
+        42.5,
+        155.0,
+        -107.7,
+        42.5,
+        ""
+       ],
+       [
+        130.0,
+        0.0,
+        42.5,
+        0.0,
+        0.0,
+        42.5,
+        ""
+       ],
+       [
+        0.0,
+        0.0,
+        42.5,
+        -130.0,
+        0.0,
+        42.5,
+        ""
+       ],
+       [
+        -130.0,
+        0.0,
+        42.5,
+        -155.0,
+        107.7,
+        42.5,
+        ""
+       ],
+       [
+        -130.0,
+        0.0,
+        42.5,
+        -155.0,
+        -107.7,
+        42.5,
+        ""
+       ],
+       [
+        0.0,
+        0.0,
+        42.5,
+        0.0,
+        130.0,
+        42.5,
+        ""
+       ],
+       [
+        0.0,
+        0.0,
+        42.5,
+        0.0,
+        -130.0,
+        42.5,
+        ""
+       ],
+       [
+        0.0,
+        130.0,
+        42.5,
+        107.7,
+        155.0,
+        42.5,
+        ""
+       ],
+       [
+        0.0,
+        130.0,
+        42.5,
+        -107.7,
+        155.0,
+        42.5,
+        ""
+       ],
+       [
+        0.0,
+        -130.0,
+        42.5,
+        -107.7,
+        -155.0,
+        42.5,
+        ""
+       ],
+       [
+        0.0,
+        -130.0,
+        42.5,
+        107.7,
+        -155.0,
+        42.5,
+        ""
+       ],
+       [
+        130.0,
+        0.0,
+        42.5,
+        0.0,
+        130.0,
+        42.5,
+        "above"
+       ],
+       [
+        130.0,
+        0.0,
+        42.5,
+        0.0,
+        -130.0,
+        42.5,
+        "above"
+       ],
+       [
+        -130.0,
+        0.0,
+        42.5,
+        0.0,
+        130.0,
+        42.5,
+        "above"
+       ],
+       [
+        -130.0,
+        0.0,
+        42.5,
+        0.0,
+        -130.0,
+        42.5,
+        "above"
+       ],
+       [
+        0.0,
+        130.0,
+        42.5,
+        155.0,
+        107.7,
+        42.5,
+        "above"
+       ],
+       [
+        0.0,
+        -130.0,
+        42.5,
+        155.0,
+        -107.7,
+        42.5,
+        "above"
+       ],
+       [
+        0.0,
+        130.0,
+        42.5,
+        -155.0,
+        107.7,
+        42.5,
+        "above"
+       ],
+       [
+        0.0,
+        -130.0,
+        42.5,
+        -155.0,
+        -107.7,
+        42.5,
+        "above"
+       ],
+       [
+        155.0,
+        0.0,
+        -45.0,
+        155.0,
+        107.7,
+        42.5,
+        ""
+       ],
+       [
+        155.0,
+        0.0,
+        -45.0,
+        155.0,
+        -107.7,
+        42.5,
+        ""
+       ],
+       [
+        -155.0,
+        0.0,
+        -6.0,
+        -155.0,
+        107.7,
+        42.5,
+        ""
+       ],
+       [
+        -155.0,
+        0.0,
+        -6.0,
+        -155.0,
+        -107.7,
+        42.5,
+        ""
+       ],
+       [
+        0.0,
+        155.0,
+        -6.0,
+        107.7,
+        155.0,
+        42.5,
+        ""
+       ],
+       [
+        0.0,
+        155.0,
+        -6.0,
+        -107.7,
+        155.0,
+        42.5,
+        ""
+       ],
+       [
+        0.0,
+        -155.0,
+        -6.0,
+        107.7,
+        -155.0,
+        42.5,
+        ""
+       ],
+       [
+        0.0,
+        -155.0,
+        -6.0,
+        -107.7,
+        -155.0,
+        42.5,
+        ""
+       ],
+       [
+        -74.9,
+        30.0,
+        5.0,
+        -155.0,
+        0.0,
+        -6.0,
+        "below"
+       ],
+       [
+        -74.9,
+        -30.0,
+        5.0,
+        -155.0,
+        0.0,
+        -6.0,
+        "below"
+       ],
+       [
+        2.0,
+        22.4,
+        5.0,
+        0.0,
+        155.0,
+        -6.0,
+        ""
+       ],
+       [
+        -45.0,
+        35.9,
+        5.0,
+        0.0,
+        155.0,
+        -6.0,
+        "below"
+       ],
+       [
+        2.0,
+        -22.4,
+        5.0,
+        0.0,
+        -155.0,
+        -6.0,
+        ""
+       ],
+       [
+        -45.0,
+        -35.9,
+        5.0,
+        0.0,
+        -155.0,
+        -6.0,
+        "below"
+       ],
+       [
+        131.5,
+        131.5,
+        -7.0,
+        155.0,
+        107.7,
+        42.5,
+        ""
+       ],
+       [
+        131.5,
+        131.5,
+        -7.0,
+        107.7,
+        155.0,
+        42.5,
+        ""
+       ],
+       [
+        -131.5,
+        131.5,
+        -7.0,
+        -107.7,
+        155.0,
+        42.5,
+        ""
+       ],
+       [
+        -131.5,
+        131.5,
+        -7.0,
+        -155.0,
+        107.7,
+        42.5,
+        ""
+       ],
+       [
+        -131.5,
+        -131.5,
+        -7.0,
+        -155.0,
+        -107.7,
+        42.5,
+        ""
+       ],
+       [
+        -131.5,
+        -131.5,
+        -7.0,
+        -107.7,
+        -155.0,
+        42.5,
+        ""
+       ],
+       [
+        131.5,
+        -131.5,
+        -7.0,
+        107.7,
+        -155.0,
+        42.5,
+        ""
+       ],
+       [
+        131.5,
+        -131.5,
+        -7.0,
+        155.0,
+        -107.7,
+        42.5,
+        ""
+       ],
+       [
+        0.0,
+        155.0,
+        -6.0,
+        131.5,
+        131.5,
+        -7.0,
+        ""
+       ],
+       [
+        0.0,
+        155.0,
+        -6.0,
+        -131.5,
+        131.5,
+        -7.0,
+        ""
+       ],
+       [
+        -155.0,
+        0.0,
+        -6.0,
+        -131.5,
+        131.5,
+        -7.0,
+        ""
+       ],
+       [
+        -155.0,
+        0.0,
+        -6.0,
+        -131.5,
+        -131.5,
+        -7.0,
+        ""
+       ],
+       [
+        0.0,
+        -155.0,
+        -6.0,
+        -131.5,
+        -131.5,
+        -7.0,
+        ""
+       ],
+       [
+        0.0,
+        -155.0,
+        -6.0,
+        131.5,
+        -131.5,
+        -7.0,
+        ""
+       ],
+       [
+        155.0,
+        0.0,
+        -45.0,
+        131.5,
+        -131.5,
+        -7.0,
+        ""
+       ],
+       [
+        155.0,
+        0.0,
+        -45.0,
+        131.5,
+        131.5,
+        -7.0,
+        ""
+       ],
+       [
+        28.0,
+        21.7,
+        -38.5,
+        45.0,
+        46.0,
+        -45.0,
+        "below"
+       ],
+       [
+        23.8,
+        19.4,
+        -5.0,
+        45.0,
+        46.0,
+        -45.0,
+        "below"
+       ],
+       [
+        28.0,
+        -21.7,
+        -38.5,
+        45.0,
+        -46.0,
+        -45.0,
+        "below"
+       ],
+       [
+        23.8,
+        -19.4,
+        -5.0,
+        45.0,
+        -46.0,
+        -45.0,
+        "below"
+       ],
+       [
+        -43.0,
+        19.4,
+        -5.0,
+        -43.0,
+        46.0,
+        -45.0,
+        "below"
+       ],
+       [
+        -11.8,
+        19.4,
+        -38.5,
+        -43.0,
+        46.0,
+        -45.0,
+        "below"
+       ],
+       [
+        -43.0,
+        -19.4,
+        -5.0,
+        -43.0,
+        -46.0,
+        -45.0,
+        "below"
+       ],
+       [
+        -11.8,
+        -19.4,
+        -38.5,
+        -43.0,
+        -46.0,
+        -45.0,
+        "below"
+       ],
+       [
+        45.0,
+        46.0,
+        -45.0,
+        131.5,
+        131.5,
+        -7.0,
+        "below"
+       ],
+       [
+        45.0,
+        46.0,
+        -45.0,
+        155.0,
+        0.0,
+        -45.0,
+        "below"
+       ],
+       [
+        45.0,
+        46.0,
+        -45.0,
+        0.0,
+        155.0,
+        -6.0,
+        "below"
+       ],
+       [
+        45.0,
+        -46.0,
+        -45.0,
+        131.5,
+        -131.5,
+        -7.0,
+        "below"
+       ],
+       [
+        45.0,
+        -46.0,
+        -45.0,
+        155.0,
+        0.0,
+        -45.0,
+        "below"
+       ],
+       [
+        45.0,
+        -46.0,
+        -45.0,
+        0.0,
+        -155.0,
+        -6.0,
+        "below"
+       ],
+       [
+        -43.0,
+        46.0,
+        -45.0,
+        -131.5,
+        131.5,
+        -7.0,
+        "below"
+       ],
+       [
+        -43.0,
+        46.0,
+        -45.0,
+        -155.0,
+        0.0,
+        -6.0,
+        "below"
+       ],
+       [
+        -43.0,
+        46.0,
+        -45.0,
+        0.0,
+        155.0,
+        -6.0,
+        "below"
+       ],
+       [
+        -43.0,
+        -46.0,
+        -45.0,
+        -131.5,
+        -131.5,
+        -7.0,
+        "below"
+       ],
+       [
+        -43.0,
+        -46.0,
+        -45.0,
+        -155.0,
+        0.0,
+        -6.0,
+        "below"
+       ],
+       [
+        -43.0,
+        -46.0,
+        -45.0,
+        0.0,
+        -155.0,
+        -6.0,
+        "below"
+       ]
+      ],
+      "domes": [],
+      "discs": [
+       [
+        74.3,
+        -74.3,
+        26.2,
+        64.7
+       ],
+       [
+        -74.3,
+        74.3,
+        26.2,
+        64.7
+       ],
+       [
+        74.3,
+        74.3,
+        26.2,
+        64.7
+       ],
+       [
+        -74.3,
+        -74.3,
+        26.2,
+        64.7
+       ]
+      ],
+      "below": 24,
+      "above": 8,
+      "members": 74
+     },
+     {
+      "label": "Duet before this pass",
+      "cage": 294.7,
+      "wash": 6.88,
+      "wash_below": 5.79,
+      "lines": [
+       [
+        0.0,
+        150.5,
+        43.0,
+        0.0,
+        42.0,
+        43.0,
+        ""
+       ],
+       [
+        0.0,
+        -150.5,
+        43.0,
+        0.0,
+        -42.0,
+        43.0,
+        ""
+       ],
+       [
+        0.0,
+        150.5,
+        43.0,
+        104.1,
+        150.5,
+        43.0,
+        ""
+       ],
+       [
+        0.0,
+        -150.5,
+        43.0,
+        104.1,
+        -150.5,
+        43.0,
+        ""
+       ],
+       [
+        0.0,
+        150.5,
+        43.0,
+        -104.1,
+        150.5,
+        43.0,
+        ""
+       ],
+       [
+        0.0,
+        -150.5,
+        43.0,
+        -104.1,
+        -150.5,
+        43.0,
+        ""
+       ],
+       [
+        -150.5,
+        0.0,
+        43.0,
+        -50.0,
+        0.0,
+        49.0,
+        ""
+       ],
+       [
+        -150.5,
+        0.0,
+        43.0,
+        -150.5,
+        104.1,
+        43.0,
+        ""
+       ],
+       [
+        -150.5,
+        0.0,
+        43.0,
+        -150.5,
+        -104.1,
+        43.0,
+        ""
+       ],
+       [
+        90.0,
+        0.0,
+        43.0,
+        42.0,
+        0.0,
+        43.0,
+        ""
+       ],
+       [
+        90.0,
+        0.0,
+        43.0,
+        0.0,
+        42.0,
+        43.0,
+        "above"
+       ],
+       [
+        90.0,
+        0.0,
+        43.0,
+        0.0,
+        -42.0,
+        43.0,
+        "above"
+       ],
+       [
+        90.0,
+        0.0,
+        43.0,
+        150.5,
+        104.1,
+        43.0,
+        "above"
+       ],
+       [
+        90.0,
+        0.0,
+        43.0,
+        150.5,
+        -104.1,
+        43.0,
+        "above"
+       ],
+       [
+        90.0,
+        0.0,
+        43.0,
+        104.1,
+        150.5,
+        43.0,
+        "above"
+       ],
+       [
+        90.0,
+        0.0,
+        43.0,
+        104.1,
+        -150.5,
+        43.0,
+        "above"
+       ],
+       [
+        42.0,
+        0.0,
+        43.0,
+        0.0,
+        42.0,
+        43.0,
+        ""
+       ],
+       [
+        42.0,
+        0.0,
+        43.0,
+        0.0,
+        -42.0,
+        43.0,
+        ""
+       ],
+       [
+        42.0,
+        0.0,
+        43.0,
+        -50.0,
+        0.0,
+        49.0,
+        ""
+       ],
+       [
+        0.0,
+        42.0,
+        43.0,
+        -50.0,
+        0.0,
+        49.0,
+        ""
+       ],
+       [
+        0.0,
+        -42.0,
+        43.0,
+        -50.0,
+        0.0,
+        49.0,
+        ""
+       ],
+       [
+        0.0,
+        42.0,
+        43.0,
+        104.1,
+        150.5,
+        43.0,
+        "above"
+       ],
+       [
+        0.0,
+        -42.0,
+        43.0,
+        104.1,
+        -150.5,
+        43.0,
+        "above"
+       ],
+       [
+        0.0,
+        42.0,
+        43.0,
+        -104.1,
+        150.5,
+        43.0,
+        "above"
+       ],
+       [
+        0.0,
+        -42.0,
+        43.0,
+        -104.1,
+        -150.5,
+        43.0,
+        "above"
+       ],
+       [
+        -50.0,
+        0.0,
+        49.0,
+        -104.1,
+        150.5,
+        43.0,
+        "above"
+       ],
+       [
+        -50.0,
+        0.0,
+        49.0,
+        -104.1,
+        -150.5,
+        43.0,
+        "above"
+       ],
+       [
+        -50.0,
+        0.0,
+        49.0,
+        -150.5,
+        104.1,
+        43.0,
+        "above"
+       ],
+       [
+        -50.0,
+        0.0,
+        49.0,
+        -150.5,
+        -104.1,
+        43.0,
+        "above"
+       ],
+       [
+        150.5,
+        104.1,
+        43.0,
+        104.1,
+        150.5,
+        43.0,
+        ""
+       ],
+       [
+        150.5,
+        -104.1,
+        43.0,
+        104.1,
+        -150.5,
+        43.0,
+        ""
+       ],
+       [
+        -104.1,
+        150.5,
+        43.0,
+        -150.5,
+        104.1,
+        43.0,
+        ""
+       ],
+       [
+        -104.1,
+        -150.5,
+        43.0,
+        -150.5,
+        -104.1,
+        43.0,
+        ""
+       ],
+       [
+        0.0,
+        150.5,
+        43.0,
+        0.0,
+        150.5,
+        -18.0,
+        ""
+       ],
+       [
+        -150.5,
+        0.0,
+        43.0,
+        -150.5,
+        0.0,
+        -18.0,
+        ""
+       ],
+       [
+        0.0,
+        -150.5,
+        43.0,
+        0.0,
+        -150.5,
+        -18.0,
+        ""
+       ],
+       [
+        150.5,
+        -104.1,
+        43.0,
+        150.5,
+        104.1,
+        43.0,
+        ""
+       ],
+       [
+        150.5,
+        104.1,
+        43.0,
+        127.3,
+        127.3,
+        -18.0,
+        ""
+       ],
+       [
+        127.3,
+        127.3,
+        -18.0,
+        104.1,
+        150.5,
+        43.0,
+        ""
+       ],
+       [
+        127.3,
+        127.3,
+        -18.0,
+        0.0,
+        150.5,
+        -18.0,
+        ""
+       ],
+       [
+        104.1,
+        150.5,
+        43.0,
+        0.0,
+        150.5,
+        -18.0,
+        ""
+       ],
+       [
+        0.0,
+        150.5,
+        -18.0,
+        -104.1,
+        150.5,
+        43.0,
+        ""
+       ],
+       [
+        0.0,
+        150.5,
+        -18.0,
+        -127.3,
+        127.3,
+        -18.0,
+        ""
+       ],
+       [
+        -104.1,
+        150.5,
+        43.0,
+        -127.3,
+        127.3,
+        -18.0,
+        ""
+       ],
+       [
+        -127.3,
+        127.3,
+        -18.0,
+        -150.5,
+        104.1,
+        43.0,
+        ""
+       ],
+       [
+        -127.3,
+        127.3,
+        -18.0,
+        -150.5,
+        0.0,
+        -18.0,
+        ""
+       ],
+       [
+        -150.5,
+        104.1,
+        43.0,
+        -150.5,
+        0.0,
+        -18.0,
+        ""
+       ],
+       [
+        -150.5,
+        0.0,
+        -18.0,
+        -150.5,
+        -104.1,
+        43.0,
+        ""
+       ],
+       [
+        -150.5,
+        0.0,
+        -18.0,
+        -127.3,
+        -127.3,
+        -18.0,
+        ""
+       ],
+       [
+        -150.5,
+        -104.1,
+        43.0,
+        -127.3,
+        -127.3,
+        -18.0,
+        ""
+       ],
+       [
+        -127.3,
+        -127.3,
+        -18.0,
+        -104.1,
+        -150.5,
+        43.0,
+        ""
+       ],
+       [
+        -127.3,
+        -127.3,
+        -18.0,
+        0.0,
+        -150.5,
+        -18.0,
+        ""
+       ],
+       [
+        -104.1,
+        -150.5,
+        43.0,
+        0.0,
+        -150.5,
+        -18.0,
+        ""
+       ],
+       [
+        0.0,
+        -150.5,
+        -18.0,
+        104.1,
+        -150.5,
+        43.0,
+        ""
+       ],
+       [
+        0.0,
+        -150.5,
+        -18.0,
+        127.3,
+        -127.3,
+        -18.0,
+        ""
+       ],
+       [
+        104.1,
+        -150.5,
+        43.0,
+        127.3,
+        -127.3,
+        -18.0,
+        ""
+       ],
+       [
+        127.3,
+        -127.3,
+        -18.0,
+        150.5,
+        -104.1,
+        43.0,
+        ""
+       ],
+       [
+        127.3,
+        -127.3,
+        -18.0,
+        150.5,
+        0.0,
+        -34.0,
+        ""
+       ],
+       [
+        150.5,
+        -104.1,
+        43.0,
+        150.5,
+        0.0,
+        -34.0,
+        ""
+       ],
+       [
+        150.5,
+        0.0,
+        -34.0,
+        150.5,
+        104.1,
+        43.0,
+        ""
+       ],
+       [
+        150.5,
+        0.0,
+        -34.0,
+        127.3,
+        127.3,
+        -18.0,
+        ""
+       ],
+       [
+        127.3,
+        127.3,
+        -18.0,
+        72.0,
+        72.0,
+        -45.0,
+        "below"
+       ],
+       [
+        127.3,
+        -127.3,
+        -18.0,
+        72.0,
+        -72.0,
+        -45.0,
+        "below"
+       ],
+       [
+        0.0,
+        150.5,
+        -18.0,
+        72.0,
+        72.0,
+        -45.0,
+        "below"
+       ],
+       [
+        0.0,
+        -150.5,
+        -18.0,
+        72.0,
+        -72.0,
+        -45.0,
+        "below"
+       ],
+       [
+        0.0,
+        150.5,
+        -18.0,
+        5.2,
+        27.0,
+        -64.0,
+        ""
+       ],
+       [
+        0.0,
+        -150.5,
+        -18.0,
+        5.2,
+        -27.0,
+        -64.0,
+        ""
+       ],
+       [
+        0.0,
+        150.5,
+        -18.0,
+        -82.8,
+        27.0,
+        -64.0,
+        "below"
+       ],
+       [
+        0.0,
+        -150.5,
+        -18.0,
+        -82.8,
+        -27.0,
+        -64.0,
+        "below"
+       ],
+       [
+        -127.3,
+        127.3,
+        -18.0,
+        -82.8,
+        27.0,
+        -64.0,
+        "below"
+       ],
+       [
+        -127.3,
+        -127.3,
+        -18.0,
+        -82.8,
+        -27.0,
+        -64.0,
+        "below"
+       ],
+       [
+        -150.5,
+        0.0,
+        -18.0,
+        -82.8,
+        27.0,
+        -64.0,
+        "below"
+       ],
+       [
+        -150.5,
+        0.0,
+        -18.0,
+        -82.8,
+        -27.0,
+        -64.0,
+        "below"
+       ],
+       [
+        150.5,
+        0.0,
+        -34.0,
+        72.0,
+        72.0,
+        -45.0,
+        "below"
+       ],
+       [
+        150.5,
+        0.0,
+        -34.0,
+        72.0,
+        -72.0,
+        -45.0,
+        "below"
+       ],
+       [
+        150.5,
+        0.0,
+        -34.0,
+        5.2,
+        27.0,
+        -64.0,
+        "below"
+       ],
+       [
+        150.5,
+        0.0,
+        -34.0,
+        5.2,
+        -27.0,
+        -64.0,
+        "below"
+       ],
+       [
+        72.0,
+        72.0,
+        -45.0,
+        5.2,
+        27.0,
+        -64.0,
+        "below"
+       ],
+       [
+        72.0,
+        -72.0,
+        -45.0,
+        5.2,
+        -27.0,
+        -64.0,
+        "below"
+       ],
+       [
+        5.2,
+        27.0,
+        -64.0,
+        -82.8,
+        27.0,
+        -64.0,
+        "below"
+       ],
+       [
+        5.2,
+        -27.0,
+        -64.0,
+        -82.8,
+        -27.0,
+        -64.0,
+        "below"
+       ],
+       [
+        -82.8,
+        27.0,
+        -64.0,
+        -82.8,
+        -27.0,
+        -64.0,
+        "below"
+       ],
+       [
+        5.2,
+        -27.0,
+        -64.0,
+        5.2,
+        27.0,
+        -64.0,
+        ""
+       ],
+       [
+        42.0,
+        0.0,
+        43.0,
+        28.0,
+        0.0,
+        2.0,
+        ""
+       ],
+       [
+        5.2,
+        27.0,
+        -64.0,
+        30.0,
+        18.0,
+        -18.0,
+        ""
+       ],
+       [
+        0.0,
+        42.0,
+        43.0,
+        0.0,
+        24.0,
+        8.0,
+        ""
+       ],
+       [
+        -82.8,
+        27.0,
+        -64.0,
+        -48.8,
+        28.0,
+        -6.0,
+        "below"
+       ],
+       [
+        -50.0,
+        0.0,
+        49.0,
+        -23.0,
+        0.0,
+        7.0,
+        ""
+       ],
+       [
+        -82.8,
+        -27.0,
+        -64.0,
+        -48.8,
+        -28.0,
+        -6.0,
+        "below"
+       ],
+       [
+        0.0,
+        -42.0,
+        43.0,
+        0.0,
+        -24.0,
+        8.0,
+        ""
+       ],
+       [
+        5.2,
+        -27.0,
+        -64.0,
+        30.0,
+        -18.0,
+        -18.0,
+        ""
+       ],
+       [
+        5.2,
+        27.0,
+        -64.0,
+        30.0,
+        0.0,
+        -18.0,
+        ""
+       ],
+       [
+        5.2,
+        -27.0,
+        -64.0,
+        30.0,
+        0.0,
+        -18.0,
+        ""
+       ],
+       [
+        28.0,
+        0.0,
+        -12.0,
+        100.0,
+        0.0,
+        -16.0,
+        ""
+       ],
+       [
+        30.0,
+        18.0,
+        -18.0,
+        100.0,
+        12.0,
+        -28.0,
+        "below"
+       ],
+       [
+        30.0,
+        -18.0,
+        -18.0,
+        100.0,
+        -12.0,
+        -28.0,
+        "below"
+       ],
+       [
+        72.0,
+        72.0,
+        -7.2,
+        30.0,
+        6.0,
+        -8.0,
+        "arm"
+       ],
+       [
+        72.0,
+        72.0,
+        -7.2,
+        10.0,
+        18.0,
+        -9.0,
+        "arm"
+       ],
+       [
+        72.0,
+        72.0,
+        -7.2,
+        5.2,
+        27.0,
+        -64.0,
+        "arm"
+       ],
+       [
+        -72.0,
+        72.0,
+        -7.2,
+        -52.8,
+        6.0,
+        -8.0,
+        "arm"
+       ],
+       [
+        -72.0,
+        72.0,
+        -7.2,
+        -32.8,
+        18.0,
+        -9.0,
+        "arm"
+       ],
+       [
+        -72.0,
+        72.0,
+        -7.2,
+        -82.8,
+        27.0,
+        -64.0,
+        "arm"
+       ],
+       [
+        -72.0,
+        -72.0,
+        -7.2,
+        -52.8,
+        -6.0,
+        -8.0,
+        "arm"
+       ],
+       [
+        -72.0,
+        -72.0,
+        -7.2,
+        -32.8,
+        -18.0,
+        -9.0,
+        "arm"
+       ],
+       [
+        -72.0,
+        -72.0,
+        -7.2,
+        -82.8,
+        -27.0,
+        -64.0,
+        "arm"
+       ],
+       [
+        72.0,
+        -72.0,
+        -7.2,
+        30.0,
+        -6.0,
+        -8.0,
+        "arm"
+       ],
+       [
+        72.0,
+        -72.0,
+        -7.2,
+        10.0,
+        -18.0,
+        -9.0,
+        "arm"
+       ],
+       [
+        72.0,
+        -72.0,
+        -7.2,
+        5.2,
+        -27.0,
+        -64.0,
+        "arm"
+       ]
+      ],
+      "domes": [
+       [
+        150.5,
+        104.1,
+        43.0,
+        20.0
+       ],
+       [
+        104.1,
+        150.5,
+        43.0,
+        20.0
+       ],
+       [
+        -104.1,
+        150.5,
+        43.0,
+        20.0
+       ],
+       [
+        -150.5,
+        104.1,
+        43.0,
+        20.0
+       ],
+       [
+        -150.5,
+        -104.1,
+        43.0,
+        20.0
+       ],
+       [
+        -104.1,
+        -150.5,
+        43.0,
+        20.0
+       ],
+       [
+        104.1,
+        -150.5,
+        43.0,
+        20.0
+       ],
+       [
+        150.5,
+        -104.1,
+        43.0,
+        20.0
+       ],
+       [
+        127.3,
+        127.3,
+        -18.0,
+        20.0
+       ],
+       [
+        0.0,
+        150.5,
+        -18.0,
+        20.0
+       ],
+       [
+        -127.3,
+        127.3,
+        -18.0,
+        20.0
+       ],
+       [
+        -150.5,
+        0.0,
+        -18.0,
+        20.0
+       ],
+       [
+        -127.3,
+        -127.3,
+        -18.0,
+        20.0
+       ],
+       [
+        0.0,
+        -150.5,
+        -18.0,
+        20.0
+       ],
+       [
+        127.3,
+        -127.3,
+        -18.0,
+        20.0
+       ],
+       [
+        150.5,
+        0.0,
+        -34.0,
+        15.0
+       ],
+       [
+        5.2,
+        27.0,
+        -64.0,
+        17.5
+       ],
+       [
+        -82.8,
+        27.0,
+        -64.0,
+        17.5
+       ],
+       [
+        -82.8,
+        -27.0,
+        -64.0,
+        17.5
+       ],
+       [
+        5.2,
+        -27.0,
+        -64.0,
+        17.5
+       ]
+      ],
+      "discs": [
+       [
+        72.0,
+        72.0,
+        -7.2,
+        64.7
+       ],
+       [
+        -72.0,
+        72.0,
+        -7.2,
+        64.7
+       ],
+       [
+        -72.0,
+        -72.0,
+        -7.2,
+        64.7
+       ],
+       [
+        72.0,
+        -72.0,
+        -7.2,
+        64.7
+       ]
+      ],
+      "below": 23,
+      "above": 14,
+      "members": 108
+     },
+     {
+      "label": "Duet now",
+      "cage": 191.2,
+      "wash": 2.439,
+      "wash_below": 2.33,
+      "lines": [
+       [
+        0.0,
+        0.0,
+        103.0,
+        148.0,
+        148.0,
+        43.0,
+        "above"
+       ],
+       [
+        0.0,
+        0.0,
+        103.0,
+        -148.0,
+        148.0,
+        43.0,
+        "above"
+       ],
+       [
+        0.0,
+        0.0,
+        103.0,
+        -148.0,
+        -148.0,
+        43.0,
+        "above"
+       ],
+       [
+        0.0,
+        0.0,
+        103.0,
+        148.0,
+        -148.0,
+        43.0,
+        "above"
+       ],
+       [
+        0.0,
+        0.0,
+        103.0,
+        0.0,
+        148.0,
+        43.0,
+        ""
+       ],
+       [
+        0.0,
+        0.0,
+        103.0,
+        -148.0,
+        0.0,
+        43.0,
+        ""
+       ],
+       [
+        0.0,
+        0.0,
+        103.0,
+        0.0,
+        -148.0,
+        43.0,
+        ""
+       ],
+       [
+        148.0,
+        148.0,
+        43.0,
+        0.0,
+        148.0,
+        43.0,
+        ""
+       ],
+       [
+        0.0,
+        148.0,
+        43.0,
+        -148.0,
+        148.0,
+        43.0,
+        ""
+       ],
+       [
+        0.0,
+        148.0,
+        43.0,
+        0.0,
+        150.5,
+        -22.0,
+        ""
+       ],
+       [
+        148.0,
+        148.0,
+        43.0,
+        150.5,
+        0.0,
+        -36.0,
+        ""
+       ],
+       [
+        148.0,
+        148.0,
+        43.0,
+        127.3,
+        127.3,
+        -22.0,
+        ""
+       ],
+       [
+        148.0,
+        148.0,
+        43.0,
+        0.0,
+        150.5,
+        -22.0,
+        ""
+       ],
+       [
+        127.3,
+        127.3,
+        -22.0,
+        0.0,
+        150.5,
+        -22.0,
+        ""
+       ],
+       [
+        0.0,
+        150.5,
+        -22.0,
+        -127.3,
+        127.3,
+        -22.0,
+        ""
+       ],
+       [
+        -148.0,
+        148.0,
+        43.0,
+        -148.0,
+        0.0,
+        43.0,
+        ""
+       ],
+       [
+        -148.0,
+        0.0,
+        43.0,
+        -148.0,
+        -148.0,
+        43.0,
+        ""
+       ],
+       [
+        -148.0,
+        0.0,
+        43.0,
+        -150.5,
+        0.0,
+        -22.0,
+        ""
+       ],
+       [
+        -148.0,
+        148.0,
+        43.0,
+        0.0,
+        150.5,
+        -22.0,
+        ""
+       ],
+       [
+        -148.0,
+        148.0,
+        43.0,
+        -127.3,
+        127.3,
+        -22.0,
+        ""
+       ],
+       [
+        -148.0,
+        148.0,
+        43.0,
+        -150.5,
+        0.0,
+        -22.0,
+        ""
+       ],
+       [
+        -127.3,
+        127.3,
+        -22.0,
+        -150.5,
+        0.0,
+        -22.0,
+        ""
+       ],
+       [
+        -150.5,
+        0.0,
+        -22.0,
+        -127.3,
+        -127.3,
+        -22.0,
+        ""
+       ],
+       [
+        -148.0,
+        -148.0,
+        43.0,
+        0.0,
+        -148.0,
+        43.0,
+        ""
+       ],
+       [
+        0.0,
+        -148.0,
+        43.0,
+        148.0,
+        -148.0,
+        43.0,
+        ""
+       ],
+       [
+        0.0,
+        -148.0,
+        43.0,
+        0.0,
+        -150.5,
+        -22.0,
+        ""
+       ],
+       [
+        -148.0,
+        -148.0,
+        43.0,
+        -150.5,
+        0.0,
+        -22.0,
+        ""
+       ],
+       [
+        -148.0,
+        -148.0,
+        43.0,
+        -127.3,
+        -127.3,
+        -22.0,
+        ""
+       ],
+       [
+        -148.0,
+        -148.0,
+        43.0,
+        0.0,
+        -150.5,
+        -22.0,
+        ""
+       ],
+       [
+        -127.3,
+        -127.3,
+        -22.0,
+        0.0,
+        -150.5,
+        -22.0,
+        ""
+       ],
+       [
+        0.0,
+        -150.5,
+        -22.0,
+        127.3,
+        -127.3,
+        -22.0,
+        ""
+       ],
+       [
+        148.0,
+        -148.0,
+        43.0,
+        148.0,
+        148.0,
+        43.0,
+        ""
+       ],
+       [
+        148.0,
+        -148.0,
+        43.0,
+        0.0,
+        -150.5,
+        -22.0,
+        ""
+       ],
+       [
+        148.0,
+        -148.0,
+        43.0,
+        127.3,
+        -127.3,
+        -22.0,
+        ""
+       ],
+       [
+        148.0,
+        -148.0,
+        43.0,
+        150.5,
+        0.0,
+        -36.0,
+        ""
+       ],
+       [
+        127.3,
+        -127.3,
+        -22.0,
+        150.5,
+        0.0,
+        -36.0,
+        ""
+       ],
+       [
+        150.5,
+        0.0,
+        -36.0,
+        127.3,
+        127.3,
+        -22.0,
+        ""
+       ],
+       [
+        72.0,
+        72.0,
+        -3.7,
+        150.5,
+        0.0,
+        -36.0,
+        "arm"
+       ],
+       [
+        72.0,
+        -72.0,
+        -3.7,
+        150.5,
+        0.0,
+        -36.0,
+        "arm"
+       ],
+       [
+        72.0,
+        72.0,
+        -3.7,
+        127.3,
+        127.3,
+        -22.0,
+        "arm"
+       ],
+       [
+        72.0,
+        -72.0,
+        -3.7,
+        127.3,
+        -127.3,
+        -22.0,
+        "arm"
+       ],
+       [
+        72.0,
+        72.0,
+        -3.7,
+        0.0,
+        150.5,
+        -22.0,
+        "arm"
+       ],
+       [
+        72.0,
+        -72.0,
+        -3.7,
+        0.0,
+        -150.5,
+        -22.0,
+        "arm"
+       ],
+       [
+        72.0,
+        72.0,
+        -3.7,
+        20.6,
+        27.0,
+        -64.0,
+        "arm"
+       ],
+       [
+        72.0,
+        -72.0,
+        -3.7,
+        20.6,
+        -27.0,
+        -64.0,
+        "arm"
+       ],
+       [
+        -72.0,
+        72.0,
+        -3.7,
+        0.0,
+        150.5,
+        -22.0,
+        "arm"
+       ],
+       [
+        -72.0,
+        -72.0,
+        -3.7,
+        0.0,
+        -150.5,
+        -22.0,
+        "arm"
+       ],
+       [
+        -72.0,
+        72.0,
+        -3.7,
+        -127.3,
+        127.3,
+        -22.0,
+        "arm"
+       ],
+       [
+        -72.0,
+        -72.0,
+        -3.7,
+        -127.3,
+        -127.3,
+        -22.0,
+        "arm"
+       ],
+       [
+        -72.0,
+        72.0,
+        -3.7,
+        -150.5,
+        0.0,
+        -22.0,
+        "arm"
+       ],
+       [
+        -72.0,
+        -72.0,
+        -3.7,
+        -150.5,
+        0.0,
+        -22.0,
+        "arm"
+       ],
+       [
+        -72.0,
+        72.0,
+        -3.7,
+        -126.4,
+        22.0,
+        -64.0,
+        "arm"
+       ],
+       [
+        -72.0,
+        -72.0,
+        -3.7,
+        -126.4,
+        -22.0,
+        -64.0,
+        "arm"
+       ],
+       [
+        -72.0,
+        72.0,
+        -3.7,
+        20.6,
+        27.0,
+        -64.0,
+        "arm"
+       ],
+       [
+        -72.0,
+        -72.0,
+        -3.7,
+        20.6,
+        -27.0,
+        -64.0,
+        "arm"
+       ],
+       [
+        0.0,
+        150.5,
+        -22.0,
+        20.6,
+        27.0,
+        -64.0,
+        "below"
+       ],
+       [
+        0.0,
+        -150.5,
+        -22.0,
+        20.6,
+        -27.0,
+        -64.0,
+        "below"
+       ],
+       [
+        150.5,
+        0.0,
+        -36.0,
+        20.6,
+        27.0,
+        -64.0,
+        "below"
+       ],
+       [
+        150.5,
+        0.0,
+        -36.0,
+        20.6,
+        -27.0,
+        -64.0,
+        "below"
+       ],
+       [
+        -150.5,
+        0.0,
+        -22.0,
+        -126.4,
+        22.0,
+        -64.0,
+        ""
+       ],
+       [
+        -150.5,
+        0.0,
+        -22.0,
+        -126.4,
+        -22.0,
+        -64.0,
+        ""
+       ],
+       [
+        20.6,
+        27.0,
+        -64.0,
+        -126.4,
+        22.0,
+        -64.0,
+        "below"
+       ],
+       [
+        -126.4,
+        22.0,
+        -64.0,
+        -126.4,
+        -22.0,
+        -64.0,
+        ""
+       ],
+       [
+        -126.4,
+        -22.0,
+        -64.0,
+        20.6,
+        -27.0,
+        -64.0,
+        "below"
+       ],
+       [
+        20.6,
+        -27.0,
+        -64.0,
+        20.6,
+        27.0,
+        -64.0,
+        ""
+       ],
+       [
+        20.6,
+        27.0,
+        -64.0,
+        30.0,
+        18.0,
+        -18.0,
+        ""
+       ],
+       [
+        -126.4,
+        22.0,
+        -64.0,
+        -52.0,
+        22.0,
+        0.5,
+        "below"
+       ],
+       [
+        -126.4,
+        -22.0,
+        -64.0,
+        -52.0,
+        -22.0,
+        0.5,
+        "below"
+       ],
+       [
+        20.6,
+        -27.0,
+        -64.0,
+        30.0,
+        -18.0,
+        -18.0,
+        ""
+       ],
+       [
+        0.0,
+        0.0,
+        103.0,
+        28.0,
+        0.0,
+        2.0,
+        ""
+       ],
+       [
+        0.0,
+        0.0,
+        103.0,
+        -32.0,
+        0.0,
+        8.0,
+        ""
+       ],
+       [
+        20.6,
+        27.0,
+        -64.0,
+        -52.0,
+        22.0,
+        0.5,
+        "below"
+       ],
+       [
+        20.6,
+        -27.0,
+        -64.0,
+        -52.0,
+        -22.0,
+        0.5,
+        "below"
+       ],
+       [
+        20.6,
+        27.0,
+        -64.0,
+        30.0,
+        0.0,
+        -18.0,
+        ""
+       ],
+       [
+        20.6,
+        -27.0,
+        -64.0,
+        30.0,
+        0.0,
+        -18.0,
+        ""
+       ],
+       [
+        28.0,
+        0.0,
+        -12.0,
+        100.0,
+        0.0,
+        -16.0,
+        ""
+       ],
+       [
+        30.0,
+        18.0,
+        -18.0,
+        100.0,
+        12.0,
+        -28.0,
+        "below"
+       ],
+       [
+        30.0,
+        -18.0,
+        -18.0,
+        100.0,
+        -12.0,
+        -28.0,
+        "below"
+       ]
+      ],
+      "domes": [
+       [
+        148.0,
+        148.0,
+        43.0,
+        20.0
+       ],
+       [
+        -148.0,
+        148.0,
+        43.0,
+        20.0
+       ],
+       [
+        -148.0,
+        -148.0,
+        43.0,
+        20.0
+       ],
+       [
+        148.0,
+        -148.0,
+        43.0,
+        20.0
+       ],
+       [
+        127.3,
+        127.3,
+        -22.0,
+        20.0
+       ],
+       [
+        0.0,
+        150.5,
+        -22.0,
+        20.0
+       ],
+       [
+        -127.3,
+        127.3,
+        -22.0,
+        20.0
+       ],
+       [
+        -150.5,
+        0.0,
+        -22.0,
+        20.0
+       ],
+       [
+        -127.3,
+        -127.3,
+        -22.0,
+        20.0
+       ],
+       [
+        0.0,
+        -150.5,
+        -22.0,
+        20.0
+       ],
+       [
+        127.3,
+        -127.3,
+        -22.0,
+        20.0
+       ],
+       [
+        150.5,
+        0.0,
+        -36.0,
+        17.5
+       ],
+       [
+        0.0,
+        0.0,
+        103.0,
+        17.5
+       ],
+       [
+        20.6,
+        27.0,
+        -64.0,
+        17.5
+       ],
+       [
+        -126.4,
+        22.0,
+        -64.0,
+        17.5
+       ],
+       [
+        -126.4,
+        -22.0,
+        -64.0,
+        17.5
+       ],
+       [
+        20.6,
+        -27.0,
+        -64.0,
+        17.5
+       ]
+      ],
+      "discs": [
+       [
+        72.0,
+        72.0,
+        -3.7,
+        64.7
+       ],
+       [
+        -72.0,
+        72.0,
+        -3.7,
+        64.7
+       ],
+       [
+        -72.0,
+        -72.0,
+        -3.7,
+        64.7
+       ],
+       [
+        72.0,
+        -72.0,
+        -3.7,
+        64.7
+       ]
+      ],
+      "below": 12,
+      "above": 4,
+      "members": 78
+     },
+     {
+      "label": "Dome-first concept, not kept",
+      "cage": 142.7,
+      "wash": 2.109,
+      "wash_below": 1.997,
+      "why": "no: lighter with less thrust blocked, but its shell is open (58 %) and probes reach the props (shell and probe gates fail)",
+      "lines": [
+       [
+        0.0,
+        0.0,
+        103.0,
+        140.0,
+        140.0,
+        43.0,
+        "above"
+       ],
+       [
+        0.0,
+        0.0,
+        103.0,
+        -140.0,
+        140.0,
+        43.0,
+        "above"
+       ],
+       [
+        0.0,
+        0.0,
+        103.0,
+        -140.0,
+        -140.0,
+        43.0,
+        "above"
+       ],
+       [
+        0.0,
+        0.0,
+        103.0,
+        140.0,
+        -140.0,
+        43.0,
+        "above"
+       ],
+       [
+        0.0,
+        0.0,
+        103.0,
+        140.0,
+        0.0,
+        43.0,
+        ""
+       ],
+       [
+        140.0,
+        140.0,
+        43.0,
+        0.0,
+        140.0,
+        43.0,
+        ""
+       ],
+       [
+        0.0,
+        140.0,
+        43.0,
+        -140.0,
+        140.0,
+        43.0,
+        ""
+       ],
+       [
+        0.0,
+        140.0,
+        43.0,
+        0.0,
+        150.5,
+        -18.0,
+        ""
+       ],
+       [
+        140.0,
+        140.0,
+        43.0,
+        150.5,
+        0.0,
+        -36.0,
+        ""
+       ],
+       [
+        140.0,
+        140.0,
+        43.0,
+        0.0,
+        150.5,
+        -18.0,
+        ""
+       ],
+       [
+        -140.0,
+        140.0,
+        43.0,
+        -140.0,
+        0.0,
+        43.0,
+        ""
+       ],
+       [
+        -140.0,
+        0.0,
+        43.0,
+        -140.0,
+        -140.0,
+        43.0,
+        ""
+       ],
+       [
+        -140.0,
+        0.0,
+        43.0,
+        -150.5,
+        0.0,
+        -18.0,
+        ""
+       ],
+       [
+        -140.0,
+        140.0,
+        43.0,
+        0.0,
+        150.5,
+        -18.0,
+        ""
+       ],
+       [
+        -140.0,
+        140.0,
+        43.0,
+        -150.5,
+        0.0,
+        -18.0,
+        ""
+       ],
+       [
+        -140.0,
+        -140.0,
+        43.0,
+        0.0,
+        -140.0,
+        43.0,
+        ""
+       ],
+       [
+        0.0,
+        -140.0,
+        43.0,
+        140.0,
+        -140.0,
+        43.0,
+        ""
+       ],
+       [
+        0.0,
+        -140.0,
+        43.0,
+        0.0,
+        -150.5,
+        -18.0,
+        ""
+       ],
+       [
+        -140.0,
+        -140.0,
+        43.0,
+        -150.5,
+        0.0,
+        -18.0,
+        ""
+       ],
+       [
+        -140.0,
+        -140.0,
+        43.0,
+        0.0,
+        -150.5,
+        -18.0,
+        ""
+       ],
+       [
+        140.0,
+        -140.0,
+        43.0,
+        140.0,
+        0.0,
+        43.0,
+        ""
+       ],
+       [
+        140.0,
+        0.0,
+        43.0,
+        140.0,
+        140.0,
+        43.0,
+        ""
+       ],
+       [
+        140.0,
+        -140.0,
+        43.0,
+        0.0,
+        -150.5,
+        -18.0,
+        ""
+       ],
+       [
+        140.0,
+        -140.0,
+        43.0,
+        150.5,
+        0.0,
+        -36.0,
+        ""
+       ],
+       [
+        72.0,
+        72.0,
+        -3.7,
+        150.5,
+        0.0,
+        -36.0,
+        "arm"
+       ],
+       [
+        72.0,
+        -72.0,
+        -3.7,
+        150.5,
+        0.0,
+        -36.0,
+        "arm"
+       ],
+       [
+        72.0,
+        72.0,
+        -3.7,
+        0.0,
+        150.5,
+        -18.0,
+        "arm"
+       ],
+       [
+        72.0,
+        -72.0,
+        -3.7,
+        0.0,
+        -150.5,
+        -18.0,
+        "arm"
+       ],
+       [
+        72.0,
+        72.0,
+        -3.7,
+        20.0,
+        27.0,
+        -64.0,
+        "arm"
+       ],
+       [
+        72.0,
+        -72.0,
+        -3.7,
+        20.0,
+        -27.0,
+        -64.0,
+        "arm"
+       ],
+       [
+        -72.0,
+        72.0,
+        -3.7,
+        0.0,
+        150.5,
+        -18.0,
+        "arm"
+       ],
+       [
+        -72.0,
+        -72.0,
+        -3.7,
+        0.0,
+        -150.5,
+        -18.0,
+        "arm"
+       ],
+       [
+        -72.0,
+        72.0,
+        -3.7,
+        -150.5,
+        0.0,
+        -18.0,
+        "arm"
+       ],
+       [
+        -72.0,
+        -72.0,
+        -3.7,
+        -150.5,
+        0.0,
+        -18.0,
+        "arm"
+       ],
+       [
+        -72.0,
+        72.0,
+        -3.7,
+        -127.0,
+        22.0,
+        -64.0,
+        "arm"
+       ],
+       [
+        -72.0,
+        -72.0,
+        -3.7,
+        -127.0,
+        -22.0,
+        -64.0,
+        "arm"
+       ],
+       [
+        0.0,
+        150.5,
+        -18.0,
+        20.0,
+        27.0,
+        -64.0,
+        "below"
+       ],
+       [
+        0.0,
+        -150.5,
+        -18.0,
+        20.0,
+        -27.0,
+        -64.0,
+        "below"
+       ],
+       [
+        150.5,
+        0.0,
+        -36.0,
+        20.0,
+        27.0,
+        -64.0,
+        "below"
+       ],
+       [
+        150.5,
+        0.0,
+        -36.0,
+        20.0,
+        -27.0,
+        -64.0,
+        "below"
+       ],
+       [
+        -150.5,
+        0.0,
+        -18.0,
+        -127.0,
+        22.0,
+        -64.0,
+        ""
+       ],
+       [
+        -150.5,
+        0.0,
+        -18.0,
+        -127.0,
+        -22.0,
+        -64.0,
+        ""
+       ],
+       [
+        20.0,
+        27.0,
+        -64.0,
+        -127.0,
+        22.0,
+        -64.0,
+        "below"
+       ],
+       [
+        -127.0,
+        22.0,
+        -64.0,
+        -127.0,
+        -22.0,
+        -64.0,
+        ""
+       ],
+       [
+        -127.0,
+        -22.0,
+        -64.0,
+        20.0,
+        -27.0,
+        -64.0,
+        "below"
+       ],
+       [
+        20.0,
+        -27.0,
+        -64.0,
+        20.0,
+        27.0,
+        -64.0,
+        ""
+       ],
+       [
+        20.0,
+        27.0,
+        -64.0,
+        30.0,
+        18.0,
+        -18.0,
+        ""
+       ],
+       [
+        -127.0,
+        22.0,
+        -64.0,
+        -52.0,
+        22.0,
+        0.5,
+        "below"
+       ],
+       [
+        -127.0,
+        -22.0,
+        -64.0,
+        -52.0,
+        -22.0,
+        0.5,
+        "below"
+       ],
+       [
+        20.0,
+        -27.0,
+        -64.0,
+        30.0,
+        -18.0,
+        -18.0,
+        ""
+       ],
+       [
+        0.0,
+        0.0,
+        103.0,
+        28.0,
+        0.0,
+        2.0,
+        ""
+       ],
+       [
+        0.0,
+        0.0,
+        103.0,
+        -32.0,
+        0.0,
+        8.0,
+        ""
+       ],
+       [
+        20.0,
+        27.0,
+        -64.0,
+        -52.0,
+        22.0,
+        0.5,
+        "below"
+       ],
+       [
+        20.0,
+        -27.0,
+        -64.0,
+        -52.0,
+        -22.0,
+        0.5,
+        "below"
+       ],
+       [
+        -150.5,
+        0.0,
+        -18.0,
+        -52.0,
+        0.0,
+        -2.0,
+        ""
+       ],
+       [
+        0.0,
+        150.5,
+        -18.0,
+        6.0,
+        18.0,
+        -18.0,
+        ""
+       ],
+       [
+        0.0,
+        -150.5,
+        -18.0,
+        6.0,
+        -18.0,
+        -18.0,
+        ""
+       ],
+       [
+        20.0,
+        27.0,
+        -64.0,
+        30.0,
+        0.0,
+        -18.0,
+        ""
+       ],
+       [
+        20.0,
+        -27.0,
+        -64.0,
+        30.0,
+        0.0,
+        -18.0,
+        ""
+       ],
+       [
+        28.0,
+        0.0,
+        -12.0,
+        100.0,
+        0.0,
+        -16.0,
+        ""
+       ],
+       [
+        30.0,
+        18.0,
+        -18.0,
+        100.0,
+        12.0,
+        -28.0,
+        "below"
+       ],
+       [
+        30.0,
+        -18.0,
+        -18.0,
+        100.0,
+        -12.0,
+        -28.0,
+        "below"
+       ]
+      ],
+      "domes": [
+       [
+        140.0,
+        140.0,
+        43.0,
+        20.0
+       ],
+       [
+        -140.0,
+        140.0,
+        43.0,
+        20.0
+       ],
+       [
+        -140.0,
+        -140.0,
+        43.0,
+        20.0
+       ],
+       [
+        140.0,
+        -140.0,
+        43.0,
+        20.0
+       ],
+       [
+        0.0,
+        150.5,
+        -18.0,
+        20.0
+       ],
+       [
+        -150.5,
+        0.0,
+        -18.0,
+        20.0
+       ],
+       [
+        0.0,
+        -150.5,
+        -18.0,
+        20.0
+       ],
+       [
+        150.5,
+        0.0,
+        -36.0,
+        17.5
+       ],
+       [
+        0.0,
+        0.0,
+        103.0,
+        17.5
+       ],
+       [
+        20.0,
+        27.0,
+        -64.0,
+        17.5
+       ],
+       [
+        -127.0,
+        22.0,
+        -64.0,
+        17.5
+       ],
+       [
+        -127.0,
+        -22.0,
+        -64.0,
+        17.5
+       ],
+       [
+        20.0,
+        -27.0,
+        -64.0,
+        17.5
+       ]
+      ],
+      "discs": [
+       [
+        72.0,
+        72.0,
+        -3.7,
+        64.7
+       ],
+       [
+        -72.0,
+        72.0,
+        -3.7,
+        64.7
+       ],
+       [
+        -72.0,
+        -72.0,
+        -3.7,
+        64.7
+       ],
+       [
+        72.0,
+        -72.0,
+        -3.7,
+        64.7
+       ]
+      ],
+      "below": 12,
+      "above": 4,
+      "members": 62
+     }
+    ],
+    "removed": [
+     {
+      "what": "Cage v2: 2 nodes (F0, F1); 8 rods",
+      "grams": 13.1,
+      "why": "The pods are floor nodes; their rod fans split the front floor cells the F nodes split"
+     },
+     {
+      "what": "Cage v2: 1 node (R2); 20 rods",
+      "grams": 29.9,
+      "why": "One domed roof hub on the thrust axis replaces the roof diamond, its split node and their ties"
+     },
+     {
+      "what": "Top pass: 4 nodes (T1, T3, T5, T7); 4 domes (T1, T3, T5, T7); 6 rods",
+      "grams": 40.7,
+      "why": "Each close top-ring pair is one corner node now; the corner dome covers both old positions"
+     },
+     {
+      "what": "Cage v2: roof hub print (R0, R1, R3, Q0 merged, with three 6 x 6 bars)",
+      "grams": 20.1,
+      "why": "One domed roof hub node (6 g) replaces the merged roof print"
+     },
+     {
+      "what": "Top pass: 4 rods",
+      "grams": 5.3,
+      "why": "The top ring is a square, corner to corner, split at M over the flats"
+     },
+     {
+      "what": "Top pass: 4 rods",
+      "grams": 2.4,
+      "why": "The pair's link went with the pair (one corner node)"
+     },
+     {
+      "what": "Top pass: 8 rods",
+      "grams": 7.6,
+      "why": "The side band runs from each corner node to its three bottom nodes"
+     },
+     {
+      "what": "Cage v2: 4 rods",
+      "grams": 5.7,
+      "why": "Floor re-triangulated round the pods (rods between the discs, not under them)"
+     },
+     {
+      "what": "Cage v2: 8 rods",
+      "grams": 5.6,
+      "why": "The pods' floor fans are the motor arms; the truss arms back to the core went"
+     },
+     {
+      "what": "Fast swap: TPU sling front (floating seat); TPU sling rear (floating seat)",
+      "grams": 7.0,
+      "why": "The snap latch holds the pack, so the floating seat's bands went"
+     }
+    ]
+   },
+   {
+    "name": "Overseer",
+    "answer": "2061 g and 10.9 min hover (yours 2908 g, 6.0 min)",
+    "rows": [
+     {
+      "label": "Your Overseer",
+      "short": "yours",
+      "kind": "current",
+      "mass": 2907.8,
+      "cage": 763.1,
+      "hover": 6.0,
+      "wash": 10.21,
+      "wash_below": 9.5,
+      "wash_above": 0.71,
+      "crash_min": 0.799,
+      "crash_mean": 1.448
+     },
+     {
+      "label": "Duet before this pass",
+      "short": "Duet before",
+      "kind": "prev",
+      "mass": 2870.2,
+      "cage": 1233.7,
+      "hover": 6.29,
+      "wash": 8.27,
+      "wash_below": 7.2,
+      "wash_above": 1.07,
+      "crash_min": 2.719,
+      "crash_mean": 3.951
+     },
+     {
+      "label": "Duet now",
+      "short": "Duet now",
+      "kind": "new",
+      "mass": 2061.3,
+      "cage": 495.1,
+      "hover": 10.87,
+      "wash": 1.525,
+      "wash_below": 1.03,
+      "wash_above": 0.49,
+      "crash_min": 1.573,
+      "crash_mean": 2.206
+     }
+    ],
+    "ladder": [
+     {
+      "step": "r4b (start)",
+      "mass": 2757.7,
+      "dg": null,
+      "cage_mass": 991.4,
+      "cage_split": {
+       "total": 991.4,
+       "nodes": 536.2,
+       "seats": null,
+       "members": 261.2,
+       "domes": 194.0
+      },
+      "hover": 6.69,
+      "wash": 7.89,
+      "crash_min": 2.618,
+      "crash_mean": 3.84,
+      "crash_corner": 1.735,
+      "tw": 1.87,
+      "first_mode": 148.8,
+      "l2_mode": 85.1,
+      "t3_flight_worst": 0.934,
+      "t3_crash_worst": 0.478,
+      "kept": "yes"
+     },
+     {
+      "step": "slim nodes: socket walls 2.4, 2 mm between bores, hub no bigger than its collars",
+      "mass": 2628.1,
+      "dg": -129.6,
+      "cage_mass": 893.9,
+      "cage_split": {
+       "total": 893.9,
+       "nodes": 425.2,
+       "seats": 117.7,
+       "members": 265.6,
+       "domes": 203.2
+      },
+      "hover": 7.15,
+      "wash": 7.85,
+      "crash_min": 2.523,
+      "crash_mean": 3.831,
+      "crash_corner": 1.782,
+      "tw": 1.96,
+      "first_mode": 151.4,
+      "l2_mode": 90.6,
+      "t3_flight_worst": 0.08,
+      "t3_crash_worst": 0.889,
+      "kept": "yes"
+     },
+     {
+      "step": "3 mm rods (3.2 bore, 9 mm sockets) on every cage member and head boom; 6 x 4 tubes kept on arms, braces, ties",
+      "mass": 2277.1,
+      "dg": -351.0,
+      "cage_mass": 592.2,
+      "cage_split": {
+       "total": 592.2,
+       "nodes": 257.4,
+       "seats": 118.1,
+       "members": 124.9,
+       "domes": 209.8
+      },
+      "hover": 8.83,
+      "wash": 6.8,
+      "crash_min": 2.127,
+      "crash_mean": 2.448,
+      "crash_corner": 1.2,
+      "tw": 2.29,
+      "first_mode": 133.6,
+      "l2_mode": 101.1,
+      "t3_flight_worst": 0.403,
+      "t3_crash_worst": 9.874,
+      "kept": "yes"
+     },
+     {
+      "step": "v5: core at the thrust centre, pack behind it on its own carrier, open-bottom drum cage (no floor, no feet, no keel), ties only along the axes, three cameras on wall-face mounts",
+      "mass": 2147.7,
+      "dg": -129.4,
+      "cage_mass": 468.0,
+      "cage_split": {
+       "total": 468.0,
+       "nodes": 193.2,
+       "seats": 93.7,
+       "members": 113.3,
+       "domes": 161.4
+      },
+      "hover": 10.24,
+      "wash": 1.89,
+      "crash_min": 1.454,
+      "crash_mean": 2.331,
+      "crash_corner": 1.186,
+      "tw": 2.56,
+      "first_mode": 55.2,
+      "l2_mode": 87.0,
+      "t3_flight_worst": 0.786,
+      "t3_crash_worst": 13.787,
+      "kept": "yes"
+     },
+     {
+      "step": "lighter core: floor 3.0, rings 7 and 6 wide, top ring 4.0 deep",
+      "mass": 2139.3,
+      "dg": -8.4,
+      "cage_mass": 468.0,
+      "cage_split": {
+       "total": 468.0,
+       "nodes": 193.2,
+       "seats": 93.7,
+       "members": 113.3,
+       "domes": 161.4
+      },
+      "hover": 10.29,
+      "wash": 1.89,
+      "crash_min": 1.459,
+      "crash_mean": 2.336,
+      "crash_corner": 1.188,
+      "tw": 2.57,
+      "first_mode": 55.2,
+      "l2_mode": 87.0,
+      "t3_flight_worst": 0.783,
+      "t3_crash_worst": 13.725,
+      "kept": "yes"
+     },
+     {
+      "step": "smaller crush domes R 26 (occasional, speed-limited hits): roof and rim",
+      "mass": 2082.5,
+      "dg": -56.8,
+      "cage_mass": 410.8,
+      "cage_split": {
+       "total": 410.8,
+       "nodes": 193.2,
+       "seats": 93.9,
+       "members": 113.3,
+       "domes": 104.3
+      },
+      "hover": 10.67,
+      "wash": 1.9,
+      "crash_min": 1.826,
+      "crash_mean": 2.45,
+      "crash_corner": 1.206,
+      "tw": 2.64,
+      "first_mode": 56.7,
+      "l2_mode": 85.9,
+      "t3_flight_worst": 0.456,
+      "t3_crash_worst": 13.418,
+      "kept": "yes"
+     },
+     {
+      "step": "socket walls 2.0 on every carbon socket (Spark 2 Dec: nothing under 2.0, the 3.0 boss is for counterbores), bore OD + 0.2",
+      "mass": 2053.6,
+      "dg": -28.9,
+      "cage_mass": 396.1,
+      "cage_split": {
+       "total": 396.1,
+       "nodes": 178.6,
+       "seats": 93.9,
+       "members": 113.3,
+       "domes": 104.3
+      },
+      "hover": 10.88,
+      "wash": 1.89,
+      "crash_min": 1.838,
+      "crash_mean": 2.467,
+      "crash_corner": 1.214,
+      "tw": 2.68,
+      "first_mode": 57.1,
+      "l2_mode": 86.1,
+      "t3_flight_worst": 0.45,
+      "t3_crash_worst": 13.231,
+      "kept": "yes"
+     },
+     {
+      "step": "fast swap: cartridge with the pack's XT60 clamped in, blind mate to an XT60E1-M, PCTG snap latch (no bands)",
+      "mass": 2064.3,
+      "dg": 10.7,
+      "cage_mass": 396.2,
+      "cage_split": {
+       "total": 396.2,
+       "nodes": 178.7,
+       "seats": 93.9,
+       "members": 113.3,
+       "domes": 104.3
+      },
+      "hover": 10.8,
+      "wash": 1.91,
+      "crash_min": 1.471,
+      "crash_mean": 2.184,
+      "crash_corner": 1.209,
+      "tw": 2.66,
+      "first_mode": 57.3,
+      "l2_mode": 87.7,
+      "t3_flight_worst": 0.451,
+      "t3_crash_worst": 13.312,
+      "kept": "yes"
+     },
+     {
+      "step": "mesh-check fixes: pack 16 mm lower under the carrier (the KC V and the KR-B3 sockets crossed its top), plug on the rear wall, rear hubs out to y 24, core floor 4.0 and top 1 mm lower, pod webs 8, camera nodes 8 mm lower (prop keep-out), the carrier's KM ties to the rear arm hubs and its yaw V to the rear pillar feet (KF's two ties then have their core sockets to themselves: the sleeves met on 36 mm tubes, fit core / carrier)",
+      "mass": 2069.5,
+      "dg": 5.2,
+      "cage_mass": 392.4,
+      "cage_split": {
+       "total": 392.4,
+       "nodes": 174.4,
+       "seats": 92.4,
+       "members": 113.8,
+       "domes": 104.3
+      },
+      "hover": 10.76,
+      "wash": 1.92,
+      "crash_min": 1.438,
+      "crash_mean": 2.165,
+      "crash_corner": 1.188,
+      "tw": 2.65,
+      "first_mode": 58.1,
+      "l2_mode": 91.7,
+      "t3_flight_worst": 0.657,
+      "t3_crash_worst": 13.416,
+      "kept": "yes"
+     },
+     {
+      "step": "dome-first cage (Spark 2 Dec, the research rules): the 8 pod braces to the axis rim nodes (under the discs, across the annulus) become 4 radial spokes, pod to its diagonal rim dome under the hub, and 4 chords in the arm's shadow to the core's pillar feet (3 mm rods: 6 x 4 chords were 13 g more for pods at 64 to 72 Hz against 53 to 62): each rim dome's hit runs dome, spoke, pod, chord, core on one line",
+      "mass": 2067.5,
+      "dg": -2.0,
+      "cage_mass": 388.7,
+      "cage_split": {
+       "total": 388.7,
+       "nodes": 170.7,
+       "seats": 92.4,
+       "members": 113.8,
+       "domes": 104.3
+      },
+      "hover": 10.81,
+      "wash": 1.69,
+      "crash_min": 1.571,
+      "crash_mean": 2.131,
+      "crash_corner": 1.122,
+      "tw": 2.66,
+      "first_mode": 56.3,
+      "l2_mode": 100.1,
+      "t3_flight_worst": 0.535,
+      "t3_crash_worst": 12.497,
+      "kept": "yes"
+     },
+     {
+      "step": "materials (Spark 2 Dec): motor pods and the core (it holds the arm roots) in PCTG-CF, domes from the foaming TPU spool printed unfoamed (the TPU 95A law), cage nodes, carrier, head, cartridge PCTG",
+      "mass": 2074.3,
+      "dg": 6.8,
+      "cage_mass": 388.7,
+      "cage_split": {
+       "total": 388.7,
+       "nodes": 170.7,
+       "seats": 92.4,
+       "members": 113.8,
+       "domes": 104.3
+      },
+      "hover": 10.76,
+      "wash": 1.69,
+      "crash_min": 1.569,
+      "crash_mean": 2.199,
+      "crash_corner": 1.12,
+      "tw": 2.65,
+      "first_mode": 56.2,
+      "l2_mode": 100.1,
+      "t3_flight_worst": 0.538,
+      "t3_crash_worst": 12.543,
+      "kept": "yes"
+     },
+     {
+      "step": "PCTG-CF thinning: motor pads 5.0 to 3.0, pad R 16 to 14 (the M3 holes keep 2.0 round them), pod webs 8 to 6",
+      "mass": 2061.3,
+      "dg": -13.0,
+      "cage_mass": 388.7,
+      "cage_split": {
+       "total": 388.7,
+       "nodes": 170.7,
+       "seats": 92.4,
+       "members": 113.8,
+       "domes": 104.3
+      },
+      "hover": 10.87,
+      "wash": 1.52,
+      "crash_min": 1.573,
+      "crash_mean": 2.206,
+      "crash_corner": 1.123,
+      "tw": 2.68,
+      "first_mode": 56.9,
+      "l2_mode": 100.2,
+      "t3_flight_worst": 0.531,
+      "t3_crash_worst": 12.469,
+      "kept": "yes"
+     }
+    ],
+    "note": "Against yours: 846 g lighter, 81 % more hover, 10.2 to 1.5 % of the thrust blocked by the frame, crash survival 0.80 to 1.57 m/s worst case. Hover counts each design's own blocked thrust, so the numbers before this pass read a little lower than the page showed (it used a fixed 3 to 4 %).",
+    "plans": [
+     {
+      "label": "Your Overseer",
+      "cage": 763.1,
+      "wash": 10.21,
+      "wash_below": 9.5,
+      "lines": [
+       [
+        -98.9,
+        -119.7,
+        -79.9,
+        55.8,
+        -116.1,
+        -79.9,
+        "below"
+       ],
+       [
+        -98.9,
+        -119.7,
+        -79.9,
+        -242.6,
+        0.0,
+        -79.9,
+        "below"
+       ],
+       [
+        -98.9,
+        -119.7,
+        -79.9,
+        -65.2,
+        -326.9,
+        4.1,
+        "below"
+       ],
+       [
+        55.8,
+        -116.1,
+        -79.9,
+        161.2,
+        0.0,
+        -79.9,
+        ""
+       ],
+       [
+        55.8,
+        -116.1,
+        -79.9,
+        -65.2,
+        -326.9,
+        4.1,
+        "below"
+       ],
+       [
+        55.8,
+        -116.1,
+        -79.9,
+        336.5,
+        -219.0,
+        -29.3,
+        "below"
+       ],
+       [
+        161.2,
+        0.0,
+        -79.9,
+        55.8,
+        116.1,
+        -79.9,
+        ""
+       ],
+       [
+        161.2,
+        0.0,
+        -79.9,
+        336.5,
+        219.0,
+        -29.3,
+        "below"
+       ],
+       [
+        161.2,
+        0.0,
+        -79.9,
+        336.5,
+        -219.0,
+        -29.3,
+        "below"
+       ],
+       [
+        55.8,
+        116.1,
+        -79.9,
+        -98.9,
+        119.7,
+        -79.9,
+        "below"
+       ],
+       [
+        55.8,
+        116.1,
+        -79.9,
+        -65.2,
+        326.9,
+        4.1,
+        "below"
+       ],
+       [
+        55.8,
+        116.1,
+        -79.9,
+        336.5,
+        219.0,
+        -29.3,
+        "below"
+       ],
+       [
+        -98.9,
+        119.7,
+        -79.9,
+        -242.6,
+        0.0,
+        -79.9,
+        "below"
+       ],
+       [
+        -98.9,
+        119.7,
+        -79.9,
+        -65.2,
+        326.9,
+        4.1,
+        "below"
+       ],
+       [
+        -242.6,
+        0.0,
+        -79.9,
+        -65.2,
+        326.9,
+        4.1,
+        "below"
+       ],
+       [
+        -242.6,
+        0.0,
+        -79.9,
+        -65.2,
+        -326.9,
+        4.1,
+        "below"
+       ],
+       [
+        -242.6,
+        0.0,
+        -79.9,
+        -312.5,
+        150.8,
+        86.8,
+        ""
+       ],
+       [
+        -242.6,
+        0.0,
+        -79.9,
+        -312.5,
+        -150.8,
+        86.8,
+        ""
+       ],
+       [
+        170.2,
+        323.7,
+        115.0,
+        198.1,
+        0.0,
+        131.5,
+        "above"
+       ],
+       [
+        170.2,
+        323.7,
+        115.0,
+        -54.0,
+        327.4,
+        125.9,
+        ""
+       ],
+       [
+        170.2,
+        323.7,
+        115.0,
+        -65.2,
+        326.9,
+        4.1,
+        ""
+       ],
+       [
+        170.2,
+        323.7,
+        115.0,
+        354.0,
+        223.0,
+        128.7,
+        ""
+       ],
+       [
+        170.2,
+        323.7,
+        115.0,
+        336.5,
+        219.0,
+        -29.3,
+        ""
+       ],
+       [
+        198.1,
+        0.0,
+        131.5,
+        170.2,
+        -323.7,
+        115.0,
+        "above"
+       ],
+       [
+        198.1,
+        0.0,
+        131.5,
+        -54.0,
+        -327.4,
+        125.9,
+        "above"
+       ],
+       [
+        198.1,
+        0.0,
+        131.5,
+        -54.0,
+        327.4,
+        125.9,
+        "above"
+       ],
+       [
+        198.1,
+        0.0,
+        131.5,
+        354.0,
+        223.0,
+        128.7,
+        "above"
+       ],
+       [
+        198.1,
+        0.0,
+        131.5,
+        354.0,
+        -223.0,
+        128.7,
+        "above"
+       ],
+       [
+        198.1,
+        0.0,
+        131.5,
+        -171.8,
+        0.0,
+        107.9,
+        ""
+       ],
+       [
+        170.2,
+        -323.7,
+        115.0,
+        -54.0,
+        -327.4,
+        125.9,
+        ""
+       ],
+       [
+        170.2,
+        -323.7,
+        115.0,
+        -65.2,
+        -326.9,
+        4.1,
+        ""
+       ],
+       [
+        170.2,
+        -323.7,
+        115.0,
+        354.0,
+        -223.0,
+        128.7,
+        ""
+       ],
+       [
+        170.2,
+        -323.7,
+        115.0,
+        336.5,
+        -219.0,
+        -29.3,
+        ""
+       ],
+       [
+        -54.0,
+        -327.4,
+        125.9,
+        -65.2,
+        -326.9,
+        4.1,
+        ""
+       ],
+       [
+        -54.0,
+        -327.4,
+        125.9,
+        -312.5,
+        -150.8,
+        86.8,
+        ""
+       ],
+       [
+        -54.0,
+        -327.4,
+        125.9,
+        -171.8,
+        0.0,
+        107.9,
+        "above"
+       ],
+       [
+        -54.0,
+        327.4,
+        125.9,
+        -65.2,
+        326.9,
+        4.1,
+        ""
+       ],
+       [
+        -54.0,
+        327.4,
+        125.9,
+        -312.5,
+        150.8,
+        86.8,
+        ""
+       ],
+       [
+        -54.0,
+        327.4,
+        125.9,
+        -171.8,
+        0.0,
+        107.9,
+        "above"
+       ],
+       [
+        -65.2,
+        326.9,
+        4.1,
+        -312.5,
+        150.8,
+        86.8,
+        ""
+       ],
+       [
+        -65.2,
+        326.9,
+        4.1,
+        336.5,
+        219.0,
+        -29.3,
+        "below"
+       ],
+       [
+        -65.2,
+        -326.9,
+        4.1,
+        -312.5,
+        -150.8,
+        86.8,
+        ""
+       ],
+       [
+        -65.2,
+        -326.9,
+        4.1,
+        336.5,
+        -219.0,
+        -29.3,
+        "below"
+       ],
+       [
+        -312.5,
+        150.8,
+        86.8,
+        -312.5,
+        -150.8,
+        86.8,
+        ""
+       ],
+       [
+        -312.5,
+        150.8,
+        86.8,
+        -171.8,
+        0.0,
+        107.9,
+        ""
+       ],
+       [
+        -312.5,
+        -150.8,
+        86.8,
+        -171.8,
+        0.0,
+        107.9,
+        ""
+       ],
+       [
+        354.0,
+        223.0,
+        128.7,
+        354.0,
+        -223.0,
+        128.7,
+        ""
+       ],
+       [
+        354.0,
+        223.0,
+        128.7,
+        357.1,
+        0.0,
+        47.6,
+        ""
+       ],
+       [
+        354.0,
+        223.0,
+        128.7,
+        336.5,
+        219.0,
+        -29.3,
+        ""
+       ],
+       [
+        354.0,
+        -223.0,
+        128.7,
+        357.1,
+        0.0,
+        47.6,
+        ""
+       ],
+       [
+        354.0,
+        -223.0,
+        128.7,
+        336.5,
+        -219.0,
+        -29.3,
+        ""
+       ],
+       [
+        357.1,
+        0.0,
+        47.6,
+        336.5,
+        219.0,
+        -29.3,
+        ""
+       ],
+       [
+        357.1,
+        0.0,
+        47.6,
+        336.5,
+        -219.0,
+        -29.3,
+        ""
+       ],
+       [
+        336.5,
+        219.0,
+        -29.3,
+        336.5,
+        -219.0,
+        -29.3,
+        ""
+       ],
+       [
+        178.9,
+        146.7,
+        8.0,
+        161.2,
+        0.0,
+        -79.9,
+        "below"
+       ],
+       [
+        178.9,
+        146.7,
+        8.0,
+        336.5,
+        219.0,
+        -29.3,
+        "below"
+       ],
+       [
+        178.9,
+        -146.7,
+        8.0,
+        161.2,
+        0.0,
+        -79.9,
+        "below"
+       ],
+       [
+        178.9,
+        -146.7,
+        8.0,
+        336.5,
+        -219.0,
+        -29.3,
+        "below"
+       ],
+       [
+        86.0,
+        12.0,
+        2.0,
+        198.1,
+        0.0,
+        131.5,
+        ""
+       ],
+       [
+        83.0,
+        0.0,
+        16.5,
+        357.1,
+        0.0,
+        47.6,
+        ""
+       ],
+       [
+        -95.5,
+        12.0,
+        -1.0,
+        -312.5,
+        150.8,
+        86.8,
+        "below"
+       ],
+       [
+        -95.5,
+        -12.0,
+        -1.0,
+        -312.5,
+        -150.8,
+        86.8,
+        "below"
+       ],
+       [
+        0.0,
+        59.0,
+        -1.0,
+        -65.2,
+        326.9,
+        4.1,
+        "below"
+       ],
+       [
+        0.0,
+        59.0,
+        -1.0,
+        -312.5,
+        150.8,
+        86.8,
+        "below"
+       ],
+       [
+        0.0,
+        -59.0,
+        -1.0,
+        -65.2,
+        -326.9,
+        4.1,
+        "below"
+       ],
+       [
+        0.0,
+        -59.0,
+        -1.0,
+        -312.5,
+        -150.8,
+        86.8,
+        "below"
+       ],
+       [
+        30.0,
+        56.0,
+        -9.0,
+        -98.9,
+        119.7,
+        -79.9,
+        "below"
+       ],
+       [
+        30.0,
+        -56.0,
+        -9.0,
+        -98.9,
+        -119.7,
+        -79.9,
+        "below"
+       ],
+       [
+        -90.0,
+        56.0,
+        -9.0,
+        55.8,
+        116.1,
+        -79.9,
+        "below"
+       ],
+       [
+        -90.0,
+        -56.0,
+        -9.0,
+        55.8,
+        -116.1,
+        -79.9,
+        "below"
+       ],
+       [
+        398.3,
+        80.0,
+        150.7,
+        354.0,
+        223.0,
+        128.7,
+        ""
+       ],
+       [
+        398.3,
+        -80.0,
+        150.7,
+        354.0,
+        -223.0,
+        128.7,
+        ""
+       ],
+       [
+        -312.5,
+        150.8,
+        86.8,
+        -243.8,
+        0.0,
+        39.4,
+        ""
+       ],
+       [
+        -312.5,
+        -150.8,
+        86.8,
+        -243.8,
+        0.0,
+        39.4,
+        ""
+       ],
+       [
+        -171.8,
+        0.0,
+        107.9,
+        -243.8,
+        0.0,
+        39.4,
+        ""
+       ],
+       [
+        47.0,
+        47.0,
+        22.5,
+        178.9,
+        146.7,
+        8.0,
+        "below"
+       ],
+       [
+        178.9,
+        146.7,
+        8.0,
+        206.0,
+        139.5,
+        60.0,
+        "arm"
+       ],
+       [
+        -47.0,
+        47.0,
+        22.5,
+        -73.0,
+        139.5,
+        60.0,
+        "arm"
+       ],
+       [
+        -47.0,
+        -47.0,
+        22.5,
+        -73.0,
+        -139.5,
+        60.0,
+        "arm"
+       ],
+       [
+        47.0,
+        -47.0,
+        22.5,
+        178.9,
+        -146.7,
+        8.0,
+        "below"
+       ],
+       [
+        178.9,
+        -146.7,
+        8.0,
+        206.0,
+        -139.5,
+        60.0,
+        "arm"
+       ]
+      ],
+      "domes": [],
+      "discs": [
+       [
+        206.0,
+        139.5,
+        82.0,
+        127.0
+       ],
+       [
+        -73.0,
+        139.5,
+        82.0,
+        127.0
+       ],
+       [
+        -73.0,
+        -139.5,
+        82.0,
+        127.0
+       ],
+       [
+        206.0,
+        -139.5,
+        82.0,
+        127.0
+       ]
+      ],
+      "below": 32,
+      "above": 8,
+      "members": 81
+     },
+     {
+      "label": "Duet before this pass",
+      "cage": 1233.7,
+      "wash": 8.27,
+      "wash_below": 7.2,
+      "lines": [
+       [
+        105.0,
+        0.0,
+        37.0,
+        -105.0,
+        0.0,
+        37.0,
+        ""
+       ],
+       [
+        194.5,
+        285.6,
+        37.0,
+        -194.5,
+        285.6,
+        37.0,
+        ""
+       ],
+       [
+        -194.5,
+        285.6,
+        37.0,
+        -285.6,
+        194.5,
+        37.0,
+        ""
+       ],
+       [
+        -285.6,
+        194.5,
+        37.0,
+        -285.6,
+        -194.5,
+        37.0,
+        ""
+       ],
+       [
+        -285.6,
+        -194.5,
+        37.0,
+        -194.5,
+        -285.6,
+        37.0,
+        ""
+       ],
+       [
+        -194.5,
+        -285.6,
+        37.0,
+        194.5,
+        -285.6,
+        37.0,
+        ""
+       ],
+       [
+        284.6,
+        195.5,
+        37.0,
+        194.5,
+        285.6,
+        37.0,
+        ""
+       ],
+       [
+        284.6,
+        -195.5,
+        37.0,
+        194.5,
+        -285.6,
+        37.0,
+        ""
+       ],
+       [
+        105.0,
+        0.0,
+        37.0,
+        284.6,
+        195.5,
+        37.0,
+        "above"
+       ],
+       [
+        105.0,
+        0.0,
+        37.0,
+        284.6,
+        -195.5,
+        37.0,
+        "above"
+       ],
+       [
+        105.0,
+        0.0,
+        37.0,
+        194.5,
+        285.6,
+        37.0,
+        "above"
+       ],
+       [
+        105.0,
+        0.0,
+        37.0,
+        194.5,
+        -285.6,
+        37.0,
+        "above"
+       ],
+       [
+        194.5,
+        285.6,
+        37.0,
+        -105.0,
+        0.0,
+        37.0,
+        "above"
+       ],
+       [
+        194.5,
+        -285.6,
+        37.0,
+        -105.0,
+        0.0,
+        37.0,
+        "above"
+       ],
+       [
+        -105.0,
+        0.0,
+        37.0,
+        -194.5,
+        285.6,
+        37.0,
+        "above"
+       ],
+       [
+        -105.0,
+        0.0,
+        37.0,
+        -194.5,
+        -285.6,
+        37.0,
+        "above"
+       ],
+       [
+        -105.0,
+        0.0,
+        37.0,
+        -285.6,
+        194.5,
+        37.0,
+        "above"
+       ],
+       [
+        -105.0,
+        0.0,
+        37.0,
+        -285.6,
+        -194.5,
+        37.0,
+        "above"
+       ],
+       [
+        284.6,
+        195.5,
+        37.0,
+        239.6,
+        240.6,
+        -100.0,
+        ""
+       ],
+       [
+        239.6,
+        240.6,
+        -100.0,
+        194.5,
+        285.6,
+        37.0,
+        ""
+       ],
+       [
+        239.6,
+        240.6,
+        -100.0,
+        0.0,
+        285.6,
+        -100.0,
+        "below"
+       ],
+       [
+        194.5,
+        285.6,
+        37.0,
+        0.0,
+        285.6,
+        -100.0,
+        ""
+       ],
+       [
+        0.0,
+        285.6,
+        -100.0,
+        -194.5,
+        285.6,
+        37.0,
+        ""
+       ],
+       [
+        0.0,
+        285.6,
+        -100.0,
+        -240.1,
+        240.1,
+        -100.0,
+        "below"
+       ],
+       [
+        -194.5,
+        285.6,
+        37.0,
+        -240.1,
+        240.1,
+        -100.0,
+        ""
+       ],
+       [
+        -240.1,
+        240.1,
+        -100.0,
+        -285.6,
+        194.5,
+        37.0,
+        ""
+       ],
+       [
+        -240.1,
+        240.1,
+        -100.0,
+        -285.6,
+        0.0,
+        -100.0,
+        "below"
+       ],
+       [
+        -285.6,
+        194.5,
+        37.0,
+        -285.6,
+        0.0,
+        -100.0,
+        ""
+       ],
+       [
+        -285.6,
+        0.0,
+        -100.0,
+        -285.6,
+        -194.5,
+        37.0,
+        ""
+       ],
+       [
+        -285.6,
+        0.0,
+        -100.0,
+        -240.1,
+        -240.1,
+        -100.0,
+        "below"
+       ],
+       [
+        -285.6,
+        -194.5,
+        37.0,
+        -240.1,
+        -240.1,
+        -100.0,
+        ""
+       ],
+       [
+        -240.1,
+        -240.1,
+        -100.0,
+        -194.5,
+        -285.6,
+        37.0,
+        ""
+       ],
+       [
+        -240.1,
+        -240.1,
+        -100.0,
+        0.0,
+        -285.6,
+        -100.0,
+        "below"
+       ],
+       [
+        -194.5,
+        -285.6,
+        37.0,
+        0.0,
+        -285.6,
+        -100.0,
+        ""
+       ],
+       [
+        0.0,
+        -285.6,
+        -100.0,
+        194.5,
+        -285.6,
+        37.0,
+        ""
+       ],
+       [
+        0.0,
+        -285.6,
+        -100.0,
+        239.6,
+        -240.6,
+        -100.0,
+        "below"
+       ],
+       [
+        194.5,
+        -285.6,
+        37.0,
+        239.6,
+        -240.6,
+        -100.0,
+        ""
+       ],
+       [
+        239.6,
+        -240.6,
+        -100.0,
+        284.6,
+        -195.5,
+        37.0,
+        ""
+       ],
+       [
+        239.6,
+        -240.6,
+        -100.0,
+        283.9,
+        0.0,
+        -100.0,
+        "below"
+       ],
+       [
+        284.6,
+        -195.5,
+        37.0,
+        283.9,
+        0.0,
+        -100.0,
+        ""
+       ],
+       [
+        283.9,
+        0.0,
+        -100.0,
+        284.6,
+        195.5,
+        37.0,
+        ""
+       ],
+       [
+        283.9,
+        0.0,
+        -100.0,
+        239.6,
+        240.6,
+        -100.0,
+        "below"
+       ],
+       [
+        139.5,
+        139.5,
+        -118.0,
+        239.6,
+        240.6,
+        -100.0,
+        "below"
+       ],
+       [
+        139.5,
+        139.5,
+        -118.0,
+        283.9,
+        0.0,
+        -100.0,
+        "below"
+       ],
+       [
+        139.5,
+        139.5,
+        -118.0,
+        0.0,
+        285.6,
+        -100.0,
+        "below"
+       ],
+       [
+        -139.5,
+        139.5,
+        -118.0,
+        -240.1,
+        240.1,
+        -100.0,
+        "below"
+       ],
+       [
+        -139.5,
+        139.5,
+        -118.0,
+        0.0,
+        285.6,
+        -100.0,
+        "below"
+       ],
+       [
+        -139.5,
+        139.5,
+        -118.0,
+        -285.6,
+        0.0,
+        -100.0,
+        "below"
+       ],
+       [
+        -139.5,
+        -139.5,
+        -118.0,
+        -240.1,
+        -240.1,
+        -100.0,
+        "below"
+       ],
+       [
+        -139.5,
+        -139.5,
+        -118.0,
+        -285.6,
+        0.0,
+        -100.0,
+        "below"
+       ],
+       [
+        -139.5,
+        -139.5,
+        -118.0,
+        0.0,
+        -285.6,
+        -100.0,
+        "below"
+       ],
+       [
+        139.5,
+        -139.5,
+        -118.0,
+        239.6,
+        -240.6,
+        -100.0,
+        "below"
+       ],
+       [
+        139.5,
+        -139.5,
+        -118.0,
+        0.0,
+        -285.6,
+        -100.0,
+        "below"
+       ],
+       [
+        139.5,
+        -139.5,
+        -118.0,
+        283.9,
+        0.0,
+        -100.0,
+        "below"
+       ],
+       [
+        139.5,
+        139.5,
+        -50.0,
+        -83.8,
+        34.0,
+        -24.0,
+        "arm"
+       ],
+       [
+        139.5,
+        139.5,
+        -50.0,
+        0.0,
+        285.6,
+        -100.0,
+        "arm"
+       ],
+       [
+        139.5,
+        139.5,
+        -50.0,
+        139.5,
+        139.5,
+        -118.0,
+        "arm"
+       ],
+       [
+        139.5,
+        139.5,
+        -118.0,
+        -71.8,
+        20.0,
+        -23.0,
+        "below"
+       ],
+       [
+        -139.5,
+        139.5,
+        -50.0,
+        -198.8,
+        34.0,
+        -24.0,
+        "arm"
+       ],
+       [
+        -139.5,
+        139.5,
+        -50.0,
+        0.0,
+        285.6,
+        -100.0,
+        "arm"
+       ],
+       [
+        -139.5,
+        139.5,
+        -50.0,
+        -139.5,
+        139.5,
+        -118.0,
+        "arm"
+       ],
+       [
+        -139.5,
+        139.5,
+        -118.0,
+        -204.8,
+        28.0,
+        -27.0,
+        "below"
+       ],
+       [
+        -139.5,
+        -139.5,
+        -50.0,
+        -198.8,
+        -34.0,
+        -24.0,
+        "arm"
+       ],
+       [
+        -139.5,
+        -139.5,
+        -50.0,
+        0.0,
+        -285.6,
+        -100.0,
+        "arm"
+       ],
+       [
+        -139.5,
+        -139.5,
+        -50.0,
+        -139.5,
+        -139.5,
+        -118.0,
+        "arm"
+       ],
+       [
+        -139.5,
+        -139.5,
+        -118.0,
+        -204.8,
+        -28.0,
+        -27.0,
+        "below"
+       ],
+       [
+        139.5,
+        -139.5,
+        -50.0,
+        -83.8,
+        -34.0,
+        -24.0,
+        "arm"
+       ],
+       [
+        139.5,
+        -139.5,
+        -50.0,
+        0.0,
+        -285.6,
+        -100.0,
+        "arm"
+       ],
+       [
+        139.5,
+        -139.5,
+        -50.0,
+        139.5,
+        -139.5,
+        -118.0,
+        "arm"
+       ],
+       [
+        139.5,
+        -139.5,
+        -118.0,
+        -71.8,
+        -20.0,
+        -23.0,
+        "below"
+       ],
+       [
+        -105.0,
+        0.0,
+        37.0,
+        -107.5,
+        0.0,
+        -29.2,
+        ""
+       ],
+       [
+        -105.0,
+        0.0,
+        37.0,
+        -78.8,
+        0.0,
+        -27.0,
+        ""
+       ],
+       [
+        283.9,
+        0.0,
+        -100.0,
+        100.0,
+        0.0,
+        -93.0,
+        ""
+       ],
+       [
+        100.0,
+        0.0,
+        -93.0,
+        105.0,
+        0.0,
+        37.0,
+        ""
+       ],
+       [
+        105.0,
+        0.0,
+        37.0,
+        -64.8,
+        0.0,
+        -62.0,
+        ""
+       ],
+       [
+        100.0,
+        0.0,
+        -93.0,
+        -64.8,
+        0.0,
+        -62.0,
+        ""
+       ],
+       [
+        139.5,
+        139.5,
+        -118.0,
+        -198.8,
+        35.0,
+        -58.0,
+        "below"
+       ],
+       [
+        139.5,
+        -139.5,
+        -118.0,
+        -198.8,
+        -35.0,
+        -58.0,
+        "below"
+       ],
+       [
+        -285.6,
+        0.0,
+        -100.0,
+        -198.8,
+        35.0,
+        -58.0,
+        "below"
+       ],
+       [
+        -285.6,
+        0.0,
+        -100.0,
+        -198.8,
+        -35.0,
+        -58.0,
+        "below"
+       ],
+       [
+        0.0,
+        285.6,
+        -100.0,
+        -113.8,
+        34.0,
+        -62.0,
+        "below"
+       ],
+       [
+        0.0,
+        -285.6,
+        -100.0,
+        -113.8,
+        -34.0,
+        -62.0,
+        "below"
+       ],
+       [
+        292.3,
+        30.0,
+        13.1,
+        105.0,
+        0.0,
+        37.0,
+        ""
+       ],
+       [
+        276.8,
+        30.0,
+        -44.8,
+        -88.8,
+        25.0,
+        -62.0,
+        "below"
+       ],
+       [
+        292.3,
+        30.0,
+        13.1,
+        284.6,
+        195.5,
+        37.0,
+        ""
+       ],
+       [
+        276.8,
+        30.0,
+        -44.8,
+        239.6,
+        240.6,
+        -100.0,
+        "below"
+       ],
+       [
+        292.3,
+        30.0,
+        13.1,
+        283.9,
+        0.0,
+        -100.0,
+        ""
+       ],
+       [
+        276.8,
+        30.0,
+        -44.8,
+        100.0,
+        0.0,
+        -93.0,
+        ""
+       ],
+       [
+        292.3,
+        -30.0,
+        13.1,
+        105.0,
+        0.0,
+        37.0,
+        ""
+       ],
+       [
+        276.8,
+        -30.0,
+        -44.8,
+        -88.8,
+        -25.0,
+        -62.0,
+        "below"
+       ],
+       [
+        292.3,
+        -30.0,
+        13.1,
+        284.6,
+        -195.5,
+        37.0,
+        ""
+       ],
+       [
+        276.8,
+        -30.0,
+        -44.8,
+        239.6,
+        -240.6,
+        -100.0,
+        "below"
+       ],
+       [
+        292.3,
+        -30.0,
+        13.1,
+        283.9,
+        0.0,
+        -100.0,
+        ""
+       ],
+       [
+        276.8,
+        -30.0,
+        -44.8,
+        100.0,
+        0.0,
+        -93.0,
+        ""
+       ]
+      ],
+      "domes": [
+       [
+        284.6,
+        195.5,
+        37.0,
+        31.0
+       ],
+       [
+        194.5,
+        285.6,
+        37.0,
+        31.0
+       ],
+       [
+        -194.5,
+        285.6,
+        37.0,
+        31.0
+       ],
+       [
+        -285.6,
+        194.5,
+        37.0,
+        31.0
+       ],
+       [
+        -285.6,
+        -194.5,
+        37.0,
+        31.0
+       ],
+       [
+        -194.5,
+        -285.6,
+        37.0,
+        31.0
+       ],
+       [
+        194.5,
+        -285.6,
+        37.0,
+        31.0
+       ],
+       [
+        284.6,
+        -195.5,
+        37.0,
+        31.0
+       ],
+       [
+        239.6,
+        240.6,
+        -100.0,
+        31.0
+       ],
+       [
+        0.0,
+        285.6,
+        -100.0,
+        31.0
+       ],
+       [
+        -240.1,
+        240.1,
+        -100.0,
+        31.0
+       ],
+       [
+        -285.6,
+        0.0,
+        -100.0,
+        31.0
+       ],
+       [
+        -240.1,
+        -240.1,
+        -100.0,
+        31.0
+       ],
+       [
+        0.0,
+        -285.6,
+        -100.0,
+        31.0
+       ],
+       [
+        239.6,
+        -240.6,
+        -100.0,
+        31.0
+       ],
+       [
+        283.9,
+        0.0,
+        -100.0,
+        31.0
+       ],
+       [
+        139.5,
+        139.5,
+        -118.0,
+        31.0
+       ],
+       [
+        -139.5,
+        139.5,
+        -118.0,
+        31.0
+       ],
+       [
+        -139.5,
+        -139.5,
+        -118.0,
+        31.0
+       ],
+       [
+        139.5,
+        -139.5,
+        -118.0,
+        31.0
+       ]
+      ],
+      "discs": [
+       [
+        139.5,
+        139.5,
+        0.0,
+        127.0
+       ],
+       [
+        -139.5,
+        139.5,
+        0.0,
+        127.0
+       ],
+       [
+        -139.5,
+        -139.5,
+        0.0,
+        127.0
+       ],
+       [
+        139.5,
+        -139.5,
+        0.0,
+        127.0
+       ]
+      ],
+      "below": 34,
+      "above": 10,
+      "members": 94
+     },
+     {
+      "label": "Duet now",
+      "cage": 495.1,
+      "wash": 1.525,
+      "wash_below": 1.03,
+      "lines": [
+       [
+        278.4,
+        189.1,
+        37.0,
+        188.1,
+        279.4,
+        37.0,
+        ""
+       ],
+       [
+        188.1,
+        279.4,
+        37.0,
+        -188.1,
+        279.4,
+        37.0,
+        ""
+       ],
+       [
+        -188.1,
+        279.4,
+        37.0,
+        -279.4,
+        188.1,
+        37.0,
+        ""
+       ],
+       [
+        -279.4,
+        188.1,
+        37.0,
+        -279.4,
+        0.0,
+        37.0,
+        ""
+       ],
+       [
+        -279.4,
+        0.0,
+        37.0,
+        -279.4,
+        -188.1,
+        37.0,
+        ""
+       ],
+       [
+        -279.4,
+        -188.1,
+        37.0,
+        -188.1,
+        -279.4,
+        37.0,
+        ""
+       ],
+       [
+        -188.1,
+        -279.4,
+        37.0,
+        188.1,
+        -279.4,
+        37.0,
+        ""
+       ],
+       [
+        188.1,
+        -279.4,
+        37.0,
+        278.4,
+        -189.1,
+        37.0,
+        ""
+       ],
+       [
+        0.0,
+        0.0,
+        37.0,
+        278.4,
+        189.1,
+        37.0,
+        "above"
+       ],
+       [
+        0.0,
+        0.0,
+        37.0,
+        188.1,
+        279.4,
+        37.0,
+        "above"
+       ],
+       [
+        0.0,
+        0.0,
+        37.0,
+        -188.1,
+        279.4,
+        37.0,
+        "above"
+       ],
+       [
+        0.0,
+        0.0,
+        37.0,
+        -279.4,
+        188.1,
+        37.0,
+        "above"
+       ],
+       [
+        0.0,
+        0.0,
+        37.0,
+        -279.4,
+        -188.1,
+        37.0,
+        "above"
+       ],
+       [
+        0.0,
+        0.0,
+        37.0,
+        -188.1,
+        -279.4,
+        37.0,
+        "above"
+       ],
+       [
+        0.0,
+        0.0,
+        37.0,
+        188.1,
+        -279.4,
+        37.0,
+        "above"
+       ],
+       [
+        0.0,
+        0.0,
+        37.0,
+        278.4,
+        -189.1,
+        37.0,
+        "above"
+       ],
+       [
+        0.0,
+        0.0,
+        37.0,
+        -279.4,
+        0.0,
+        37.0,
+        ""
+       ],
+       [
+        278.4,
+        189.1,
+        37.0,
+        233.3,
+        234.3,
+        -121.0,
+        ""
+       ],
+       [
+        233.3,
+        234.3,
+        -121.0,
+        188.1,
+        279.4,
+        37.0,
+        ""
+       ],
+       [
+        233.3,
+        234.3,
+        -121.0,
+        0.0,
+        279.4,
+        -121.0,
+        "below"
+       ],
+       [
+        188.1,
+        279.4,
+        37.0,
+        0.0,
+        279.4,
+        -121.0,
+        ""
+       ],
+       [
+        0.0,
+        279.4,
+        -121.0,
+        -188.1,
+        279.4,
+        37.0,
+        ""
+       ],
+       [
+        0.0,
+        279.4,
+        -121.0,
+        -233.8,
+        233.8,
+        -121.0,
+        "below"
+       ],
+       [
+        -188.1,
+        279.4,
+        37.0,
+        -233.8,
+        233.8,
+        -121.0,
+        ""
+       ],
+       [
+        -233.8,
+        233.8,
+        -121.0,
+        -279.4,
+        188.1,
+        37.0,
+        ""
+       ],
+       [
+        -233.8,
+        233.8,
+        -121.0,
+        -279.4,
+        0.0,
+        -121.0,
+        "below"
+       ],
+       [
+        -279.4,
+        188.1,
+        37.0,
+        -279.4,
+        0.0,
+        -121.0,
+        ""
+       ],
+       [
+        -279.4,
+        0.0,
+        -121.0,
+        -279.4,
+        -188.1,
+        37.0,
+        ""
+       ],
+       [
+        -279.4,
+        0.0,
+        -121.0,
+        -233.8,
+        -233.8,
+        -121.0,
+        "below"
+       ],
+       [
+        -279.4,
+        -188.1,
+        37.0,
+        -233.8,
+        -233.8,
+        -121.0,
+        ""
+       ],
+       [
+        -233.8,
+        -233.8,
+        -121.0,
+        -188.1,
+        -279.4,
+        37.0,
+        ""
+       ],
+       [
+        -233.8,
+        -233.8,
+        -121.0,
+        0.0,
+        -279.4,
+        -121.0,
+        "below"
+       ],
+       [
+        -188.1,
+        -279.4,
+        37.0,
+        0.0,
+        -279.4,
+        -121.0,
+        ""
+       ],
+       [
+        0.0,
+        -279.4,
+        -121.0,
+        188.1,
+        -279.4,
+        37.0,
+        ""
+       ],
+       [
+        0.0,
+        -279.4,
+        -121.0,
+        233.3,
+        -234.3,
+        -121.0,
+        "below"
+       ],
+       [
+        188.1,
+        -279.4,
+        37.0,
+        233.3,
+        -234.3,
+        -121.0,
+        ""
+       ],
+       [
+        233.3,
+        -234.3,
+        -121.0,
+        278.4,
+        -189.1,
+        37.0,
+        ""
+       ],
+       [
+        233.3,
+        -234.3,
+        -121.0,
+        277.7,
+        0.0,
+        -121.0,
+        "below"
+       ],
+       [
+        278.4,
+        -189.1,
+        37.0,
+        277.7,
+        0.0,
+        -121.0,
+        ""
+       ],
+       [
+        277.7,
+        0.0,
+        -121.0,
+        278.4,
+        189.1,
+        37.0,
+        ""
+       ],
+       [
+        277.7,
+        0.0,
+        -121.0,
+        233.3,
+        234.3,
+        -121.0,
+        "below"
+       ],
+       [
+        233.3,
+        234.3,
+        -18.0,
+        278.4,
+        189.1,
+        37.0,
+        ""
+       ],
+       [
+        233.3,
+        234.3,
+        -18.0,
+        188.1,
+        279.4,
+        37.0,
+        ""
+       ],
+       [
+        233.3,
+        234.3,
+        -18.0,
+        233.3,
+        234.3,
+        -121.0,
+        ""
+       ],
+       [
+        233.3,
+        -234.3,
+        -18.0,
+        278.4,
+        -189.1,
+        37.0,
+        ""
+       ],
+       [
+        233.3,
+        -234.3,
+        -18.0,
+        188.1,
+        -279.4,
+        37.0,
+        ""
+       ],
+       [
+        233.3,
+        -234.3,
+        -18.0,
+        233.3,
+        -234.3,
+        -121.0,
+        ""
+       ],
+       [
+        -279.4,
+        0.0,
+        -30.0,
+        -279.4,
+        188.1,
+        37.0,
+        ""
+       ],
+       [
+        -279.4,
+        0.0,
+        -30.0,
+        -279.4,
+        -188.1,
+        37.0,
+        ""
+       ],
+       [
+        -279.4,
+        0.0,
+        -30.0,
+        -279.4,
+        0.0,
+        -121.0,
+        ""
+       ],
+       [
+        -279.4,
+        0.0,
+        -30.0,
+        -279.4,
+        0.0,
+        37.0,
+        ""
+       ],
+       [
+        133.3,
+        133.3,
+        -50.0,
+        47.0,
+        29.0,
+        -24.0,
+        "arm"
+       ],
+       [
+        133.3,
+        133.3,
+        -50.0,
+        233.3,
+        234.3,
+        -121.0,
+        "arm"
+       ],
+       [
+        133.3,
+        133.3,
+        -50.0,
+        47.0,
+        29.0,
+        -84.0,
+        "arm"
+       ],
+       [
+        -133.3,
+        133.3,
+        -50.0,
+        -47.0,
+        29.0,
+        -24.0,
+        "arm"
+       ],
+       [
+        -133.3,
+        133.3,
+        -50.0,
+        -233.8,
+        233.8,
+        -121.0,
+        "arm"
+       ],
+       [
+        -133.3,
+        133.3,
+        -50.0,
+        -47.0,
+        29.0,
+        -84.0,
+        "arm"
+       ],
+       [
+        -133.3,
+        -133.3,
+        -50.0,
+        -47.0,
+        -29.0,
+        -24.0,
+        "arm"
+       ],
+       [
+        -133.3,
+        -133.3,
+        -50.0,
+        -233.8,
+        -233.8,
+        -121.0,
+        "arm"
+       ],
+       [
+        -133.3,
+        -133.3,
+        -50.0,
+        -47.0,
+        -29.0,
+        -84.0,
+        "arm"
+       ],
+       [
+        133.3,
+        -133.3,
+        -50.0,
+        47.0,
+        -29.0,
+        -24.0,
+        "arm"
+       ],
+       [
+        133.3,
+        -133.3,
+        -50.0,
+        233.3,
+        -234.3,
+        -121.0,
+        "arm"
+       ],
+       [
+        133.3,
+        -133.3,
+        -50.0,
+        47.0,
+        -29.0,
+        -84.0,
+        "arm"
+       ],
+       [
+        0.0,
+        0.0,
+        37.0,
+        47.0,
+        29.0,
+        -24.0,
+        ""
+       ],
+       [
+        0.0,
+        0.0,
+        37.0,
+        -47.0,
+        29.0,
+        -24.0,
+        ""
+       ],
+       [
+        0.0,
+        0.0,
+        37.0,
+        -47.0,
+        -29.0,
+        -24.0,
+        ""
+       ],
+       [
+        0.0,
+        0.0,
+        37.0,
+        47.0,
+        -29.0,
+        -24.0,
+        ""
+       ],
+       [
+        0.0,
+        279.4,
+        -121.0,
+        0.0,
+        29.0,
+        -84.0,
+        ""
+       ],
+       [
+        0.0,
+        -279.4,
+        -121.0,
+        0.0,
+        -29.0,
+        -84.0,
+        ""
+       ],
+       [
+        277.7,
+        0.0,
+        -121.0,
+        47.0,
+        0.0,
+        -84.0,
+        ""
+       ],
+       [
+        -109.6,
+        0.0,
+        -55.0,
+        -47.0,
+        29.0,
+        -84.0,
+        ""
+       ],
+       [
+        -109.6,
+        0.0,
+        -55.0,
+        -47.0,
+        -29.0,
+        -84.0,
+        ""
+       ],
+       [
+        -68.6,
+        22.0,
+        -55.0,
+        -47.0,
+        16.0,
+        -24.0,
+        ""
+       ],
+       [
+        -68.6,
+        22.0,
+        -55.0,
+        -47.0,
+        16.0,
+        -84.0,
+        ""
+       ],
+       [
+        -119.6,
+        16.0,
+        -55.0,
+        -47.0,
+        29.0,
+        -24.0,
+        "below"
+       ],
+       [
+        -196.6,
+        24.0,
+        -55.0,
+        -279.4,
+        0.0,
+        -121.0,
+        ""
+       ],
+       [
+        -196.6,
+        24.0,
+        -55.0,
+        -279.4,
+        0.0,
+        37.0,
+        ""
+       ],
+       [
+        -279.4,
+        0.0,
+        -30.0,
+        -196.6,
+        24.0,
+        -55.0,
+        ""
+       ],
+       [
+        -68.6,
+        -22.0,
+        -55.0,
+        -47.0,
+        -16.0,
+        -24.0,
+        ""
+       ],
+       [
+        -68.6,
+        -22.0,
+        -55.0,
+        -47.0,
+        -16.0,
+        -84.0,
+        ""
+       ],
+       [
+        -119.6,
+        -16.0,
+        -55.0,
+        -47.0,
+        -29.0,
+        -24.0,
+        "below"
+       ],
+       [
+        -196.6,
+        -24.0,
+        -55.0,
+        -279.4,
+        0.0,
+        -121.0,
+        ""
+       ],
+       [
+        -196.6,
+        -24.0,
+        -55.0,
+        -279.4,
+        0.0,
+        37.0,
+        ""
+       ],
+       [
+        -279.4,
+        0.0,
+        -30.0,
+        -196.6,
+        -24.0,
+        -55.0,
+        ""
+       ],
+       [
+        286.7,
+        24.0,
+        15.1,
+        0.0,
+        0.0,
+        37.0,
+        ""
+       ],
+       [
+        286.7,
+        24.0,
+        15.1,
+        278.4,
+        189.1,
+        37.0,
+        ""
+       ],
+       [
+        286.7,
+        24.0,
+        15.1,
+        277.7,
+        0.0,
+        -121.0,
+        ""
+       ],
+       [
+        286.7,
+        24.0,
+        15.1,
+        47.0,
+        0.0,
+        -84.0,
+        ""
+       ],
+       [
+        270.6,
+        30.0,
+        -44.8,
+        47.0,
+        16.0,
+        -84.0,
+        "below"
+       ],
+       [
+        286.7,
+        -24.0,
+        15.1,
+        0.0,
+        0.0,
+        37.0,
+        ""
+       ],
+       [
+        286.7,
+        -24.0,
+        15.1,
+        278.4,
+        -189.1,
+        37.0,
+        ""
+       ],
+       [
+        286.7,
+        -24.0,
+        15.1,
+        277.7,
+        0.0,
+        -121.0,
+        ""
+       ],
+       [
+        286.7,
+        -24.0,
+        15.1,
+        47.0,
+        0.0,
+        -84.0,
+        ""
+       ],
+       [
+        270.6,
+        -30.0,
+        -44.8,
+        47.0,
+        -16.0,
+        -84.0,
+        "below"
+       ]
+      ],
+      "domes": [
+       [
+        278.4,
+        189.1,
+        37.0,
+        31.0
+       ],
+       [
+        188.1,
+        279.4,
+        37.0,
+        31.0
+       ],
+       [
+        -188.1,
+        279.4,
+        37.0,
+        31.0
+       ],
+       [
+        -279.4,
+        188.1,
+        37.0,
+        31.0
+       ],
+       [
+        -279.4,
+        -188.1,
+        37.0,
+        31.0
+       ],
+       [
+        -188.1,
+        -279.4,
+        37.0,
+        31.0
+       ],
+       [
+        188.1,
+        -279.4,
+        37.0,
+        31.0
+       ],
+       [
+        278.4,
+        -189.1,
+        37.0,
+        31.0
+       ],
+       [
+        233.3,
+        234.3,
+        -121.0,
+        31.0
+       ],
+       [
+        0.0,
+        279.4,
+        -121.0,
+        31.0
+       ],
+       [
+        -233.8,
+        233.8,
+        -121.0,
+        31.0
+       ],
+       [
+        -279.4,
+        0.0,
+        -121.0,
+        31.0
+       ],
+       [
+        -233.8,
+        -233.8,
+        -121.0,
+        31.0
+       ],
+       [
+        0.0,
+        -279.4,
+        -121.0,
+        31.0
+       ],
+       [
+        233.3,
+        -234.3,
+        -121.0,
+        31.0
+       ],
+       [
+        277.7,
+        0.0,
+        -121.0,
+        31.0
+       ]
+      ],
+      "discs": [
+       [
+        133.3,
+        133.3,
+        0.0,
+        127.0
+       ],
+       [
+        -133.3,
+        133.3,
+        0.0,
+        127.0
+       ],
+       [
+        -133.3,
+        -133.3,
+        0.0,
+        127.0
+       ],
+       [
+        133.3,
+        -133.3,
+        0.0,
+        127.0
+       ]
+      ],
+      "below": 12,
+      "above": 8,
+      "members": 94
+     }
+    ],
+    "removed": [
+     {
+      "what": "R4b's two roof nodes R0 / R2 and their 6 x 4 roof tubes: 1 rod",
+      "grams": 170.2,
+      "why": "One roof centre node RC on a fan of 3 mm rods (v5), fewer and lighter nodes"
+     },
+     {
+      "what": "R4b's four landing legs (K nodes, their TPU feet, legs and ties): 1 rod",
+      "grams": 224.5,
+      "why": "The bottom rim's domes take bottom hits (v5), nothing hangs under the discs"
+     },
+     {
+      "what": "R4b's arm and side-tie routes to the core's upper and side hubs: 1 rod",
+      "grams": 31.5,
+      "why": "Re-routed to the core's corner hubs (v5)"
+     },
+     {
+      "what": "Pod braces to the axis rim nodes: 1 rod",
+      "grams": 20.5,
+      "why": "Under the discs (8 x 0.07 % of hover thrust); the dome-first cage holds each pod by a radial spoke and a chord in the arm's shadow"
+     },
+     {
+      "what": "R4b's keel node under the core and its ties: 1 rod",
+      "grams": 55.9,
+      "why": "The front rim node ties straight to the core floor (v5)"
+     },
+     {
+      "what": "R4b's head booms to the cage rim and keel: 1 rod",
+      "grams": 28.6,
+      "why": "The head now braces to the core and the roof centre (v5, L2 mount 92 Hz)"
+     },
+     {
+      "what": "The rear camera's own plate: rear camera plate",
+      "grams": 2.9,
+      "why": "The camera sits on its cage node CMB"
+     },
+     {
+      "what": "TPU pack bands: TPU band fore, TPU band aft",
+      "grams": 10.9,
+      "why": "Replaced by the latched cartridge (fast swap, 5 s against 30 s, E)"
+     },
+     {
+      "what": "V5's pod braces to the front and rear rim nodes (added after r4b): 1 rod",
+      "grams": 9.5,
+      "why": "Under the discs (0.07 % of hover thrust each); the dome-first cage holds each pod by one radial spoke to its diagonal rim dome and a chord in the arm's shadow"
+     }
+    ]
+   }
+  ],
+  "research": {
+   "title": "What the cage research says",
+   "rules": [
+    {
+     "text": "Proven caged drones keep the cage at 14 to 22 % of take-off weight: thin carbon, few joints, members allowed to flex.",
+     "sources": [
+      "cage_s8",
+      "cage_s9",
+      "cage_s7"
+     ]
+    },
+    {
+     "text": "On a printed cage the nodes weigh more than the tubes, so the cut starts with fewer, lighter nodes and longer members (bigger cells).",
+     "sources": []
+    },
+    {
+     "text": "One tube across a prop disc covers about 3 % of it. Above the props, anything half a prop diameter or more upstream costs almost nothing; below, the jet stays fast at any distance, so members under the props cost the most.",
+     "sources": [
+      "cage_s14",
+      "cage_s16"
+     ]
+    },
+    {
+     "text": "Keep members out of each disc from a third of its radius to the tip. One that must cross runs straight over the motor, where the blade roots do little work.",
+     "sources": [
+      "cage_s17"
+     ]
+    },
+    {
+     "text": "Let a few soft parts take the hit, not a heavier cage: one thin carbon rod that buckles elastically takes about 1.5 J, and the Scout hitting at 2 m/s carries about 1.4 J. No gimbal: the EPFL one cost 56 g, 15 % of take-off.",
+     "sources": [
+      "cage_s8",
+      "cage_s7"
+     ]
+    },
+    {
+     "text": "Elios 3 uses a fixed carbon cage with a soft coating on elastomer mounts, rated for 100 or more hits under 2 m/s. Its cage weight and rod count are not published.",
+     "sources": [
+      "cage_s2",
+      "cage_s4"
+     ]
+    }
+   ],
+   "table": [
+    {
+     "drone": "EPFL Euler-spring cage",
+     "cage": "40 g",
+     "takeoff": "282 g",
+     "share": "14 %",
+     "how": "24 thin rods that buckle and spring back"
+    },
+    {
+     "drone": "EPFL origami cage",
+     "cage": "150 g",
+     "takeoff": "1034 g",
+     "share": "15 %",
+     "how": "16 segments of 1.5 mm carbon tube"
+    },
+    {
+     "drone": "EPFL Gimball",
+     "cage": "84 g",
+     "takeoff": "385 g",
+     "share": "22 %",
+     "how": "carbon cage on a 56 g gimbal"
+    },
+    {
+     "drone": "Tensegrity drone",
+     "cage": "95 g",
+     "takeoff": "300 g",
+     "share": "32 %",
+     "how": "6 carbon rods on strings, survived 7.8 m/s"
+    },
+    {
+     "drone": "Elios 3",
+     "cage": "not published",
+     "takeoff": "1900 g",
+     "share": "not published",
+     "how": "fixed carbon cage, elastomer mounts"
+    },
+    {
+     "drone": "Your Scout v5",
+     "cage": "199 g",
+     "takeoff": "832 g",
+     "share": "24 %",
+     "how": "cage only, no domes"
+    },
+    {
+     "drone": "Duet Scout now",
+     "cage": "191 g",
+     "takeoff": "695 g",
+     "share": "28 %",
+     "how": "cage and TPU crush domes"
+    },
+    {
+     "drone": "Your Overseer",
+     "cage": "763 g",
+     "takeoff": "2908 g",
+     "share": "26 %",
+     "how": "cage only, no domes"
+    },
+    {
+     "drone": "Duet Overseer now",
+     "cage": "495 g",
+     "takeoff": "2061 g",
+     "share": "24 %",
+     "how": "cage and TPU crush domes"
+    }
+   ],
+   "note": "Cage share = cage over take-off weight. Ours count nodes, tubes and domes. The research found no measured test of a thin tube above versus below a small prop, so the blocked thrust on this page comes from the repo's actuator-disc model (E)."
+  },
+  "recommendation": "Speed limit (E, until a drop test confirms the domes): Scout: 2.5 m/s near walls keeps every hit survivable, corners included (worst face 2.8, worst corner 2.6 m/s). Overseer: 1.0 m/s near walls keeps every hit survivable, corners included (worst face 1.6, worst corner 1.1 m/s); up to 1.5 a corner hit can buckle one rod, a cheap one to swap."
+ },
+ "fixes": {
+  "lede": "Two things for the bench: a pack that swaps in seconds with the XT60 you already use, and motor mounts that stay tight on a printed pod.",
+  "items": [
+   {
+    "title": "Battery swap: squeeze, pull, push, click",
+    "pic": "swap",
+    "what": "Each pack lives in its own printed cartridge, which stays on the pack through charges and holds the pack's own XT60 in its end wall. It slides up into the core along guides, the XT60 meets a panel-mount XT60 on the drone, and two printed hooks click over it. To swap: squeeze the two tabs, pull the pack down (the XT60 comes apart as it drops), push the next one up until it clicks. No straps on the drone, and the pack still leaves straight down, so the box's swap path is unchanged.",
+    "rows": [
+     {
+      "drone": "Scout",
+      "grams": "+18.8 g (about +15 like for like)",
+      "what": "Printed cartridge stays on each pack (its XT60 in the top plate, a snap arm with a thumb tab on each end); the core holds a panel XT60E1-M, keeper bars and guide fins. Squeeze both tabs, pull down, push the next pack up until it clicks: about 5 to 10 s against 30 to 60 s for the straps (E). Costs 0.14 m/s of worst-case crash speed because the pack no longer floats."
+     },
+     {
+      "drone": "Overseer",
+      "grams": "+10.7 g against the bands",
+      "what": "Printed PCTG cartridge stays on each pack and clamps the pack's own XT60 on its rear wall; it goes up from below, centred by a cone boss and two ribbed cheeks, mates blind with a panel XT60E1-M under the carrier's rear tab, and two snap arms click into the cheeks. Squeeze both tabs, pull down, push the next one up until both click: about 5 s against about 30 s for the bands (E). The rigid latch costs the bottom hit 1.84 to 1.47 m/s."
+     }
+    ],
+    "note": "The panel-mount XT60 (XT60E1-M) is already on your to-buy list for the box. One cartridge per pack you fly."
+   },
+   {
+    "title": "Motor mounts that stay tight (a recommendation)",
+    "pic": "mount",
+    "what": "A printed pod clamped between a motor and four bolt heads slowly creeps under the clamp, more so when the motor runs warm, and the bolts loosen. A wide steel washer under each bolt head spreads its load about 3.5 times wider, and a thin G10 plate under each motor spreads the motor's clamp and keeps its heat off the print. Not in the build: both are a few grams of hardware to buy.",
+    "rows": [
+     {
+      "drone": "Scout",
+      "grams": "3.5 g (washers 1.6, plates 1.9)",
+      "what": "16 M2 x 6 x 0.5 washers; four 19 x 19 x 0.8 G10 plates"
+     },
+     {
+      "drone": "Overseer",
+      "grams": "11.4 g (washers 5.6, plates 5.8)",
+      "what": "16 M3 x 9 x 0.8 washers; four 30 x 30 x 1.0 G10 plates"
+     }
+    ],
+    "note": "Washers alone take most of the benefit for under half the grams. Hover cost: under 0.05 min on either drone (E)."
+   }
+  ]
+ },
+ "materials": {
+  "lede": "Printed on the A1 mini with a hardened nozzle (PCTG-CF wears a brass one out). The stiff, light-for-its-stiffness PCTG-CF goes where stiffness matters (arms, motor mounts); plain PCTG stays on the cage nodes, which take the hits and need the toughness; the foaming materials go where nothing structural depends on them.",
+  "rows": [
+   {
+    "label": "PCTG-CF",
+    "use": "arms, pods, motor mounts, the sockets on the arm path",
+    "rho": "1.28 g/cm3",
+    "E": "2460 MPa, 1.4 x PCTG",
+    "strength": "59 / 38 MPa",
+    "hdt": "64 C",
+    "sources": [
+     "mat_s3",
+     "mat_s2",
+     "mat_s6"
+    ]
+   },
+   {
+    "label": "PCTG",
+    "use": "cage nodes, core and hubs (tougher in a hit than CF-filled)",
+    "rho": "1.21 g/cm3",
+    "E": "1722 MPa",
+    "strength": "36 / 21 MPa",
+    "hdt": "70 C",
+    "sources": [
+     "mat_s1"
+    ]
+   },
+   {
+    "label": "Foaming TPU",
+    "use": "crush domes",
+    "rho": "0.55 foamed to 1.20 unfoamed",
+    "E": "about 65A foamed, 92A unfoamed",
+    "strength": "not found",
+    "hdt": "not found",
+    "sources": [
+     "mat_s5",
+     "mat_s10"
+    ]
+   },
+   {
+    "label": "Foaming PLA",
+    "use": "covers and fairings with no load, under 45 C",
+    "rho": "0.90 g/cm3",
+    "E": "1688 MPa",
+    "strength": "24 / 21 MPa",
+    "hdt": "50 C",
+    "sources": [
+     "mat_s7",
+     "mat_s14"
+    ]
+   },
+   {
+    "label": "TPU 95A",
+    "use": "feet and skids (unchanged)",
+    "rho": "1.20 g/cm3",
+    "E": "9 MPa",
+    "strength": "30 / 23 MPa",
+    "hdt": "not found",
+    "sources": [
+     "mat_s15"
+    ]
+   }
+  ],
+  "drones": [
+   {
+    "name": "Scout",
+    "answer": "223 g printed, 66 g carbon",
+    "by_material": [
+     {
+      "key": "pctg_cf",
+      "label": "PCTG-CF",
+      "grams": 17.5,
+      "color": "pink"
+     },
+     {
+      "key": "pctg",
+      "label": "PCTG",
+      "grams": 161.2,
+      "color": "sky"
+     },
+     {
+      "key": "tpu_foam",
+      "label": "Foaming TPU",
+      "grams": 43.8,
+      "color": "cur"
+     },
+     {
+      "key": "carbon",
+      "label": "Carbon",
+      "grams": 66.2,
+      "color": "ink"
+     },
+     {
+      "key": "epoxy",
+      "label": "Epoxy",
+      "grams": 12.6,
+      "color": "mut"
+     }
+    ],
+    "note": "Grams from the assembly: each printed part's mesh volume times its material's density."
+   },
+   {
+    "name": "Overseer",
+    "answer": "514 g printed, 220 g carbon",
+    "by_material": [
+     {
+      "key": "pctg_cf",
+      "label": "PCTG-CF",
+      "grams": 112.4,
+      "color": "pink"
+     },
+     {
+      "key": "pctg",
+      "label": "PCTG",
+      "grams": 296.9,
+      "color": "sky"
+     },
+     {
+      "key": "tpu_foam",
+      "label": "Foaming TPU",
+      "grams": 104.3,
+      "color": "cur"
+     },
+     {
+      "key": "carbon",
+      "label": "Carbon",
+      "grams": 220.2,
+      "color": "ink"
+     },
+     {
+      "key": "epoxy",
+      "label": "Epoxy",
+      "grams": 15.0,
+      "color": "mut"
+     }
+    ],
+    "note": "Grams from the assembly: each printed part's mesh volume times its material's density."
+   }
+  ],
+  "dome": "Printed from the foaming TPU spool but not foamed (about 190 C). For the same crush force a foamed dome needs a denser core and loses stroke: the Scout's top dome weighs 2.74 g unfoamed and 3.16 g fully foamed, and its usable crush depth drops from 72 to 53 % (E). No crush test of printed foaming TPU exists, so the dome drop test in DROP_TEST.md settles it.",
+  "notes": [
+   "PCTG-CF is stiffer but more brittle (notched impact 4 kJ/m2), so it stays off the parts that take crash hits directly.",
+   "The PCTG-CF values are a PETG-CF sheet used as a stand-in: no PCTG-CF maker publishes a stiffness or a layer strength.",
+   "Foaming PLA softens near 50 C: no cover touches a motor, ESC or the pack's terminals.",
+   "Motor mounts get the wide steel washers from the swap and mounts section, so the bolts don't sink into the print."
+  ]
+ },
+ "sensors": {
+  "lede": "You were right: the rear camera sat inside the cage on the core's back wall, looking back and down through it, and a third of its picture was cage tubes and a node. Every sensor now has a ray check over its whole field, and each one sits outside the cage with nothing of the drone in view.",
+  "findings": [
+   {
+    "sensor": "Rear camera",
+    "before": "36 % of its field blocked (carbon tubes 6 x 4: cage (54), carbon tubes 6 x 4: tie (16), node B3)",
+    "now": "clear: nothing of the drone in its field"
+   },
+   {
+    "sensor": "Left camera",
+    "before": "clear: nothing of the drone in its field",
+    "now": "clear: nothing of the drone in its field"
+   },
+   {
+    "sensor": "Right camera",
+    "before": "clear: nothing of the drone in its field",
+    "now": "clear: nothing of the drone in its field"
+   },
+   {
+    "sensor": "L2 lidar",
+    "before": "clear: nothing of the drone in its field",
+    "now": "clear: nothing of the drone in its field"
+   },
+   {
+    "sensor": "Flow sensor",
+    "before": "clear: nothing of the drone in its field",
+    "now": "clear: nothing of the drone in its field"
+   }
+  ],
+  "layouts": [
+   {
+    "name": "Your Overseer: two cameras beside the L2, 45 deg out, 10 down",
+    "short": "yours: 2 at 45 out",
+    "horizon": 49.2,
+    "band": 45.0,
+    "sphere": 27.2,
+    "gap": 181.5,
+    "n": 2,
+    "cost": "2 cameras, 30 g, about 2 W, 2 of the Pi 5's 4 USB ports",
+    "cams": [
+     [
+      45,
+      89.0,
+      false
+     ],
+     [
+      -45,
+      89.0,
+      false
+     ]
+    ],
+    "l2": 60
+   },
+   {
+    "name": "Duet before: two 30 deg out, a third inside the cage looking back 40 deg down",
+    "short": "Duet before",
+    "horizon": 41.2,
+    "band": 49.5,
+    "sphere": 36.9,
+    "gap": 211.5,
+    "n": 3,
+    "cost": "3 cameras, 45 g, about 3 W, 3 of the Pi 5's 4 USB ports",
+    "cams": [
+     [
+      30,
+      89.0,
+      false
+     ],
+     [
+      -30,
+      89.0,
+      false
+     ],
+     [
+      180,
+      89.0,
+      true
+     ]
+    ],
+    "l2": 60
+   },
+   {
+    "name": "Duet now: three spaced 120 deg (two 60 deg out beside the L2, one at the tail), all 10 down, all outside the cage",
+    "short": "Duet now: 3 at 120",
+    "horizon": 73.8,
+    "band": 67.7,
+    "sphere": 41.0,
+    "gap": 31.5,
+    "n": 3,
+    "cost": "3 cameras, 45 g, about 3 W, 3 of the Pi 5's 4 USB ports",
+    "cams": [
+     [
+      60,
+      89.0,
+      false
+     ],
+     [
+      -60,
+      89.0,
+      false
+     ],
+     [
+      180,
+      89.0,
+      false
+     ]
+    ],
+    "l2": 60
+   },
+   {
+    "name": "Three at 120 deg the other way round (one on the nose, two rear quarters)",
+    "short": "3 at 120, nose one",
+    "horizon": 73.8,
+    "band": 67.7,
+    "sphere": 41.0,
+    "gap": 31.5,
+    "n": 3,
+    "cost": "3 cameras, 45 g, about 3 W, 3 of the Pi 5's 4 USB ports",
+    "cams": [
+     [
+      0,
+      89.0,
+      false
+     ],
+     [
+      120,
+      89.0,
+      false
+     ],
+     [
+      -120,
+      89.0,
+      false
+     ]
+    ],
+    "l2": 60
+   }
+  ],
+  "recommendation": "Three cameras spaced 120 degrees: two 60 degrees out beside the L2 and one at the tail, all outside the cage. It sees 74 % of the horizon against 41 % for the Duet layout before and 49 % for yours, and its largest blind gap shrinks from 212 to 32 degrees. It is the same three cameras, grams, watts and ports as the Duet layout before; against your two it adds one camera, 15 g, about 1 W and one USB port. The 31 degree gap dead ahead is the L2's field, so nothing is blind in the direction it flies. Flipping it (one camera on the nose) covers the same share but puts that camera in the L2's field."
  }
 }

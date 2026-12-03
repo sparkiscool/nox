@@ -14,11 +14,13 @@ R = json.load(open(f"{ROOT}/research/carbon_tubes.json"))
 PK, RU = R["picks"], R["runner_up"]
 
 
-def carbon(drone):
+def carbon(drone, only=None):
     A = json.load(open(f"{ROOT}/{drone}/{drone}_duet.assembly.json"))
     mm = g = 0.0
     for p in A["parts"]:
         if p.get("material") != "carbon" or "head boom" in p["name"]:     # the Scout's 6 x 4 camera boom stays a 6 x 4 tube
+            continue
+        if only and only not in p["name"]:                                  # the Overseer: only its 6 x 4 tubes take the pick
             continue
         m = re.search(r"([\d.]+)\s*mm", p.get("note") or "")
         if m:
@@ -32,9 +34,9 @@ def sticks(metres, t):
     return n, n * t["price_usd"]
 
 
-def item(drone, name, today, L, kind):
+def item(drone, name, today, L, kind, only=None):
     pk, ru = PK[drone], RU[drone]
-    m, g_now = carbon(drone)
+    m, g_now = carbon(drone, only)
     g_today = m * today["g_per_m"]
     n, cost = sticks(m, pk)
     nr, costr = sticks(m, ru)
@@ -64,9 +66,19 @@ scout = item("scout", "Scout", dict(size="3.0 solid", short="3.0 solid rod", od=
 scout["note"] = ("Thin pultruded wall with no hoop fibres, so it can split if a socket squeezes it: bond one into a printed node "
                  "and hit it before buying for the whole cage. The runner-up's 4 mm tube is the safe fallback for the longest members.")
 over = item("overseer", "Overseer", dict(size="6 x 4", short="6 x 4 tube", od=6.0, id=4.0, g_per_m=24.3, buckle=1008,
-                                         note="roll-wrapped tube"), 200, "tube")
-over["note"] = ("Wall 0.45 mm, under the 0.5 mm I aimed for, though it has a 0/90 inner ply for hoop strength: bond one stick "
-                "into a node and crash-test it before buying the lot. The runner-up has a 0.76 wall at 20.4 g/m.")
+                                         note="roll-wrapped tube"), 200, "tube", only="6 x 4")
+# both picks were built into the Overseer and measured (duet/overseer/weight_ladder.json, the two carbon rows): neither kept
+LD = {x["step"].split(":")[0]: x for x in json.load(open(f"{ROOT}/overseer/weight_ladder.json")) if x["step"].startswith("carbon")}
+base = [x for x in json.load(open(f"{ROOT}/overseer/weight_ladder.json")) if x["step"].startswith("socket walls")][-1]
+rw, dp = LD["carbon pick"], LD["carbon runner-up"]
+over["title"] = "Overseer: keep the 6 x 4 (both picks built in and measured)"
+over["what"] = (f'The Overseer\'s cage is now 3 mm rods, so only {over["metres"]:.1f} m of 6 x 4 tube is left (arms, ties, carrier, head '
+                f'links). Built into the drone, the pick saves only {-rw["dg"]:.0f} g net (the bigger bores add printed grams) and drops '
+                f'the L2 mount from {base["l2_mode"]:.0f} to {rw["l2_mode"]:.0f} Hz; the runner-up saves {-dp["dg"]:.0f} g and drops it '
+                f'to {dp["l2_mode"]:.0f} Hz. Neither is worth it.')
+over["saved"] = round(-rw["dg"], 1)
+over["note"] = ("The Scout's 3.17 x 1.83 pick would also fit the Overseer's 11.7 m of 3 mm cage rods, about 36 g lighter (E, not "
+                "built). The same bonded-node coupon test comes first.")
 SRC = [
     dict(id="ctube_ec", title="Easy Composites, Carbon fibre tubes explained (pultruded vs roll-wrapped, bend and crush tests)",
          url="https://www.easycomposites.co.uk/learning/carbon-fibre-tubes-explained"),

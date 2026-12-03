@@ -102,6 +102,24 @@ def ladder(drone, every=False):
     return [x for x in L if keep(x)]
 
 
+
+def speed_limit():
+    """the speed limit to fly under near walls: each drone's worst face and worst corner hit (T4, frame model, E)"""
+    out = []
+    for drone, name in (("scout", "Scout"), ("overseer", "Overseer")):
+        T4 = json.load(open(f"{R}/{drone}_duet.json"))["T4"]
+        w, c = v(T4["v_survive_min_mps"]), v(T4["corners"]["v_survive_min_mps"])
+        lo = min(w, c)
+        lim = int(lo * 2) / 2.0 if lo >= 1.0 else round(lo, 1)       # down to the half m/s under the worst hit
+        up = int(w * 2) / 2.0
+        if c < w:
+            out.append(f"{name}: {lim:.1f} m/s near walls keeps every hit survivable, corners included (worst face {w:.1f}, "
+                       f"worst corner {c:.1f} m/s)" + (f"; up to {up:.1f} a corner hit can buckle one rod, a cheap one to swap."
+                                                        if up > lim else "."))
+        else:
+            out.append(f"{name}: {lim:.1f} m/s near walls keeps every hit survivable (worst {lo:.1f} m/s).")
+    return "Speed limit (E, until a drop test confirms the domes): " + " ".join(out)
+
 items = []
 for drone, name, cur, cur_label in (("scout", "Scout", "scout_v5", "Your Scout v5"), ("overseer", "Overseer", "overseer", "Your Overseer")):
     c, p, n = V[cur], V[f"{drone}_duet_prev"], now(drone)
@@ -174,7 +192,7 @@ C["weight"] = dict(
           "was built and run through the same tests; the survivable impact speed is what to set the speed limit under."),
     items=items,
     research=research,
-    recommendation=C.get("weight", {}).get("recommendation"),
+    recommendation=speed_limit(),
 )
 json.dump(C, open(P, "w"), indent=1)
 print("weight block written:", [(i["name"], i["answer"]) for i in items])
