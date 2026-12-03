@@ -306,11 +306,16 @@ SECTIONS.setdefault("bar88", dict(SECTIONS["bar66"], d_out=8.0, w=8.0, h=8.0, A=
 # DORHEA SG90 Spark bought (tilt axis 6 aft, the case's back 14 off it, as his v5 head)
 EM = bool(V2 and STRAP and "elec_mounts" in STEPS)
 if EM:
-    P.update(CS_X=(18.0, -18.0),                   # the side arm sockets on the pods' diagonals (were x1 - 20 and x0 + 20)
+    P.update(CORE_TIES=tuple(("CW", (t[1][0], t[1][1], -18.0)) + tuple(t[2:]) if t[0] == "CW" else t for t in P["CORE_TIES"]),
+             # the side ties' core node CW 5 lower (z -13 to -18, as CB0 and CM): at -13 its hub stood 1.1 into the Radxa's
+             # board edge, and the cartridge it cleared is gone
+             CS_X=(18.0, -18.0),                   # the side arm sockets on the pods' diagonals (were x1 - 20 and x0 + 20)
              POD_HUB_OFF=(0.0, 0.5),               # front, rear pods: the hub moved out along the diagonal off the motor's axis
              PAD_WEB_R=5.0, PAD_RELIEF_R=3.0,      # the pad's web and shaft relief (the motor's shaft O3: 2.0 wall)
              HEAD=dict(P["HEAD"], tilt_x=111.5),   # the SG90's front 6.25 off its shaft: the case's back 14 off the axis
-             RADXA=dict(x0=-39.5, pcb_z=-9.0,      # its rear end and its board's underside (posts from the floor, 7 tall)
+             RADXA=dict(x0=-39.5, pcb_z=-9.0,      # its rear end and its board's underside (posts from the floor, 7 tall): its
+                                                   # front holes 4.2 ahead of the FC's front posts for the driver (at -44.5
+                                                   # the posts stood over them); the boom node CH's hub trimmed 0.5 off its front
                         sink=(55.0, 19.0, 4.66),   # Heatsink 5519A: 55 x 19 copper + pad, its top 1.5 over the 3.16 USB-C (E,
                         sink_air=2.0),             # research scout_parts_maker 4); at least 2.0 of air over it (E)
              FC_POST=dict(r=5.0, z0=-0.5, insert_d=4.0, insert_l=6.0),   # an M3 heat-set insert (5.7) in a 6 deep bore
@@ -923,6 +928,23 @@ def radxa_box(p):
     return board, sink
 
 
+def radxa_solid(p):
+    """the Radxa Zero 3W as its STEP has it (dimensions.md H, C; board X along drone x from its tail end x0, board Y = drone y +
+    15): PCB 1.6; parts on top 1.6; the two USB-C 3.16 tall (X 37.1 to 46.0, 49.6 to 58.5) and the micro HDMI 3.03 (X 9.2 to
+    15.7) over the Y 0 edge by 1.5 / 1.25, 7.5 deep (E); parts under it 1.55, but a 6.5 square round each hole (its pad, E,
+    CHECK); the microSD slot 2.86 under (X 0 to 4.9, Y 7.8 to 22.3) and the card 2.5 past X 0 (E)"""
+    R = p["RADXA"]
+    x0, pz = R["x0"], R["pcb_z"]
+    top = pz + 1.6
+    b = lambda X0, X1, Y0, Y1, z0, z1: G.box([x0 + X0, Y0 - 15.0, z0], [x0 + X1, Y1 - 15.0, z1])
+    under = G.diff(b(0.0, 65.0, 0.0, 30.0, pz - 1.55, pz + 0.01),
+                   [G.box([x0 + X - 3.25, Y - 15.0 - 3.25, pz - 2.0], [x0 + X + 3.25, Y - 15.0 + 3.25, pz + 0.02]) for X, Y in RADXA_HOLES])
+    return G.union([b(0.0, 65.0, 0.0, 30.0, pz, top + 1.6), under,
+                    b(37.1, 46.0, -1.5, 7.5, top - 0.01, top + 3.16), b(49.6, 58.5, -1.5, 7.5, top - 0.01, top + 3.16),
+                    b(9.2, 15.7, -1.25, 7.5, top - 0.01, top + 3.03),
+                    b(0.0, 4.9, 7.8, 22.3, pz - 2.86, pz + 0.01), b(-2.5, 0.01, 9.5, 20.5, pz - 2.0, pz - 1.0)])
+
+
 def core_mounts(D, p, x0, x1, cy, z0, z1):
     """step 16's drawn mounts printed with the core: the Radxa's four posts, the XR2's pocket, the UBEC's channel off the rear
     plate with the light switch's pocket under it, the 12 V step-down's pocket, the XT60W's pocket under the floor and the flow sensor's drawer under its shelf; returns (solids by
@@ -949,6 +971,10 @@ def core_mounts(D, p, x0, x1, cy, z0, z1):
                                  " ahead of the FC" if hx > 0 else " behind the FC")))
         itf.append(dict(part="core", kind="post", at=[round(hx, 2), round(hy, 2), round(pz, 2)], axis=[0, 0, 1], d=2.2, depth=5.5,
                         body="6 x 6 post, web to the rail"))
+    if "CH" in D.nodes:                          # the head boom node CH's hub reached 3.5 into the board's front end: its back
+        xf = R["x0"] + 65.0                      # trimmed 0.5 clear of it over the board's height (the boom's socket is all
+        cut.append(G.box([xf - 8.0, -8.0, pz - 1.9], [xf + 0.5, 8.0, pz + 1.6 + 3.5]))   # ahead of CH: its stop at x 31; the
+                                                 # box holds only the hub: the Radxa's posts stand at |y| 8.4 and out)
     board, sink = radxa_box(p)
     info["radxa"] = dict(holes=[[round(h[0], 2), round(h[1], 2)] for h in holes], board_underside_z=pz, posts="6 x 6, pilot 2.2 x 5.5",
                          box=[list(map(float, v)) for v in board], heatsink=[list(map(float, v)) for v in sink],
@@ -963,6 +989,7 @@ def core_mounts(D, p, x0, x1, cy, z0, z1):
                 [G.box([xa, ya, za], [xb, yb, zb + 3.0]), G.box([xa - 3.0, ya + 2.0, za + 3.0], [xa + 0.5, yb - 2.0, zb + 3.0])])
     lips = [G.box([xb - 0.6, ya, zb - 2.0], [xb, ya + 3.0, zb]), G.box([xb - 0.6, yb - 3.0, zb - 2.0], [xb, yb, zb])]
     sol["xr2"] = [G.union([sl] + lips)]
+    D.extra["xr2_lips"] = [[[xb - 0.6, ya, zb - 2.0], [xb, ya + 3.0, zb]], [[xb - 0.6, yb - 3.0, zb - 2.0], [xb, yb, zb]]]
     D.extra["xr2_box"] = [[xa + 0.15, ya + 0.15, za], [xa + 0.15 + X["H"], ya + 0.15 + X["L"], za + X["W"]]]
     info["xr2"] = dict(cavity=[[round(xa, 2), ya, za], [round(xb, 2), round(yb, 2), round(zb, 2)]],
                        held="an upright sleeve, 0.3 clear, its back wall 3 high so the tower antenna stands free toward the rear "
@@ -1157,13 +1184,16 @@ def rear_foot(D, p):
         mid = ts - (ts + tc) / 2                                   # the mating plane's offset along n_in from the strut's axis
         g = 0.1                                                    # (a 0.1 gap between the two prints' faces)
         bar = MT.obox(b, u, n_in, ez, [0.0, -sec["w"] / 2, -sec["h"] / 2], [d0, sec["w"] / 2, sec["h"] / 2])
-        tongue_s = MT.obox(b, u, n_in, ez, [d0, -(ts + tc) / 2, -hw_], [d1, mid - g, hw_])
+        tongue_s = MT.obox(b, u, n_in, ez, [d0 - 1.0, -(ts + tc) / 2, -hw_], [d1, mid - g, hw_])   # (1 into the taper's end:
+                                                                   # a face-to-face union kept the seam as an inner wall)
         taper = G.hull([MT.obox(b, u, n_in, ez, [d0 - 10.0, -sec["w"] / 2, -sec["h"] / 2], [d0 - 9.0, sec["w"] / 2, sec["h"] / 2]),
-                        MT.obox(b, u, n_in, ez, [d0, -(ts + tc) / 2, -hw_], [d0 + 1.0, mid - g, hw_])])
+                        MT.obox(b, u, n_in, ez, [d0 - 1.0, -(ts + tc) / 2, -hw_], [d0, mid - g, hw_])])   # (ending at d0: a
+                                                                   # hull reaching past it leaned 0.2 over the mating plane)
         piece += [bar, tongue_s, taper]
         tongue_c = MT.obox(b, u, n_in, ez, [d0, mid, -hw_], [L, (ts + tc) / 2, hw_])
-        core_add.append(G.union([tongue_c, G.hull([MT.obox(b, u, n_in, ez, [L - 12.0, mid, -hw_], [L - 11.0, (ts + tc) / 2, hw_]),
-                                                    G.box(q - 4.0, q + 4.0)])]))
+        core_add.append(G.union([tongue_c, G.hull([MT.obox(b, u, n_in, ez, [d1 + g, mid, -hw_], [d1 + 1.0, (ts + tc) / 2, hw_]),
+                                                    G.box(q - 4.0, q + 4.0)])]))   # (from the strut tongue's end: from L - 12
+                                                                   # the hull to the lug's cube crossed the plane over it)
         for k_, dd in enumerate((d0 + 5.0, d0 + 15.0)):
             c_ = b + u * dd
             seat = c_ - n_in * (ts + tc) / 2                           # the head bears on the strut tongue's outer face
@@ -1365,15 +1395,19 @@ def em_parts(D, p, x0, x1, z0, z1):
                     screws="4 x M3 x 8 SHCS (the FC kit's), from above", pattern=25.5)
     # Radxa and its heatsink: on the core's posts (core_mounts), M2.5 pan heads from above through the deck's windows
     board, sink = radxa_box(p)
-    D.bought_box("Radxa Zero 3W", board[0], board[1], 10.0, color="#264653",
-                 note="65 x 30, PCB 1.6, 6.31 thick (7.62 over the microSD), M2.5 holes on 57.85 x 22.85 (dimensions.md H, Radxa STEP); "
-                      "component side up, ports out of its -y edge; four M2.5 x 6 pan heads into the core's posts from above (E: mass)")
+    rx = radxa_solid(p)
+    D.part("Radxa Zero 3W", rx, role="bought", material="bought", mass_g=10.0, protect=True, group="bought", color="#264653", tag="E",
+           cg=((np.asarray(board[0]) + np.asarray(board[1])) / 2).tolist(),
+           note="65 x 30, PCB 1.6, drawn from Radxa's STEP as dimensions.md H reads it (C): parts on top 1.6, the two USB-C (3.16) "
+                "and the micro HDMI (3.03) over the ports edge (-y) by 1.5 / 1.25, parts under it 1.55, the microSD slot 2.86 under "
+                "at the tail end and the card 2.5 past it (E); the underside clear 6.5 square round each hole (E, CHECK); M2.5 holes "
+                "on 57.85 x 22.85; four M2.5 x 6 pan heads into the core's posts from above (E: mass)")
     D.bought_box("Radxa heatsink 5519A (E)", sink[0], sink[1], 19.2, color="#b87333", group="core",
                  note="Heatsink 5519A: 55 x 19 x 2 copper plate and its pad (retailer listing), 18.7 g by its size in copper + 0.5 pad (E); "
                       f"its top {p['RADXA']['sink'][2]:g} over the PCB, {fp['z0'] - sink[1][2]:.1f} of air under the FC's posts")
-    # the two are envelopes that nest: the board's box holds its parts up to the USB-C's 3.16, and the heatsink sits on the SoC
-    # over them (its pad and plate, the 4.66 from the PCB up); the fit check takes exactly that shared volume as contact
-    nest = float(np.prod([max(0.0, min(board[1][i], sink[1][i]) - max(board[0][i], sink[0][i])) for i in range(3)]))
+    # the heatsink sits on the SoC through its pad, the board's top parts under its plate: the fit check takes exactly the
+    # volume the two drawn envelopes share as contact
+    nest = float((rx ^ G.box(sink[0], sink[1])).volume())
     D.extra.setdefault("contact_pairs", []).append(["Radxa Zero 3W", "Radxa heatsink 5519A (E)", round(nest + 1.0, 1)])
     # UBEC on its edge in the core's tail channel (core_mounts)
     U = p["UBEC"]
@@ -1386,6 +1420,9 @@ def em_parts(D, p, x0, x1, z0, z1):
     D.bought_box("XR2 receiver", lo, hi, 0.8, color="#6c757d",
                  note="RadioMaster XR2 Nano 16 x 12 x 6, 0.8 g, tower antenna on the board (maker), upright in its sleeve, the tower "
                       "toward the rear plate's slot")
+    lip_ = sum(float(np.prod(np.clip(np.minimum(hi, q1) - np.maximum(lo, q0), 0.0, None)))      # the sleeve's two 0.6 lips over its
+               for q0, q1 in D.extra["xr2_lips"])                                                 # top corners: an overlap by design
+    D.extra.setdefault("contact_pairs", []).append(["core", "XR2 receiver", round(lip_ + 1.0, 1)])  # (it snaps in under them, E)
     lo, hi = D.extra["switch_box"]
     D.bought_box("light switch", lo, hi, 2.0, color="#6c757d", note="the lights' switch in its pocket on the rear plate (not named: E)")
     lo, hi = D.extra["buck_box"]
@@ -1857,9 +1894,10 @@ def make_parts(D, props, p):
     floor = G.diff(G.rbox([x0, -cy, z0], [x1, cy, z0 + 2.0], 1.0),
                    [G.rbox([xs + 16, -cy + 6, z0 - 1], [x1 - 7, cy - 6, z0 + 3], 3)])
     seat_bar = G.rbox([xs - 5, -cy, z0 - 2.0], [xs + 5, cy, z0 + 2.0], 1.0)   # under the floor, through the cone's root
-    rails = [G.rbox([x0, sy * cy - (4.0 if sy > 0 else 0), z0], [x1, sy * cy + (0 if sy > 0 else 4.0), z0 + 6.0], 1.0) for sy in (1, -1)]
+    zr_ = z0 + (5.0 if EM else 6.0)                # step 16: the rails' and the arm pads' tops 0.45 under the Radxa's underside parts
+    rails = [G.rbox([x0, sy * cy - (4.0 if sy > 0 else 0), z0], [x1, sy * cy + (0 if sy > 0 else 4.0), zr_], 1.0) for sy in (1, -1)]
     cs_pads = [G.rbox([D.nodes[f"CS{k}"]["p"][0] - 5, sy * cy - (4.5 if sy > 0 else 0), z0],
-                      [D.nodes[f"CS{k}"]["p"][0] + 5, sy * cy + (0 if sy > 0 else 4.5), z0 + (6.5 if EM else 11)], 1.0)
+                      [D.nodes[f"CS{k}"]["p"][0] + 5, sy * cy + (0 if sy > 0 else 4.5), zr_ if EM else z0 + 11], 1.0)
                for k, (sx, sy) in enumerate(QUADS) if f"CS{k}" in D.nodes]   # (step 16: under the Radxa's board)
     if EM:                                       # step 16: O10 posts down under the deck, an M3 heat-set insert in each from the top
         fp = p["FC_POST"]
