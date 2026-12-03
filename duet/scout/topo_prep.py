@@ -415,6 +415,9 @@ def main():
         summary[key] = dict(name=name, cases=len(js["cases"]), drawn_mm3=js["drawn_mm3"], env_mm3=js["env_mm3"], orig_mm3=js["orig_mm3"],
                             s=round(time.time() - t0, 1))
         print(key, summary[key], flush=True)
+    pj = os.path.join(out0, "prep.json")                   # --only: the other parts' rows stay
+    if only and os.path.exists(pj):
+        summary = dict(json.load(open(pj)).get("parts", {}), **summary)
     json.dump(dict(frame_worst=t3["worst_util"], n_cases=t3["n_cases"], parts=summary, twins=TWINS,
                    rods=dict(small=f"{SMALL_TUBE[0]} x {SMALL_TUBE[1]} tube, bore {SMALL_BORE}", tube64="as drawn")),
               open(os.path.join(out0, "prep.json"), "w"), indent=1)

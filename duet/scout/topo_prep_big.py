@@ -39,7 +39,9 @@ def setup(key, name, DS, D, p, cases, keepout, Setup):
     from duet.lib import geom as G
     from duet.scout import domes_geo as DG2
     orig = to_man(D.solids[name])
-    if key == "core":
+    if key == "core" and CORE_V2:
+        return core_setup(DS, D, p, cases, keepout, Setup)
+    if key == "core":                                  # v1 (kept for the record: failed at h 3.0, see core_setup)
         S = Setup("core", "core", print_down=[0, 0, -1.0])
         socks = {}
         core_nodes = [n for n, v in D.nodes.items() if v["body"] == "core"] + ["R0"]
@@ -214,3 +216,149 @@ def setup(key, name, DS, D, p, cases, keepout, Setup):
         S.notes.append("held at the servo horn and the pivot pin; the camera's inertia on its contact skins")
         return S
     raise KeyError(key)
+
+
+# ---------------------------------------------------------------------------------------------------------- the core, v2
+# 3 Dec (core v1 failed at h 3.0: the room was the core's whole bounding box with its lugs, 825 cm3, and the drawn interfaces were
+# 20 small bodies, every 2 mm contact skin under a cell, so the beta-16 field read 81 bodies with 80 drawn ones off the main body).
+# v2, read from design.py so the mounts pass (new UBEC / XR2 / XT60 clamp / heatsink / LED pockets) changes it by itself:
+#   drawn   each core node as design.py builds it (D.node_solids: hub + collars, one body each), the FC's four M3 posts, the XT60
+#           plate's M2.5 bosses, and per bought part the core holds (every non-printed part whose solid comes within GRAB of the
+#           core) its contact patches thickened by THICK all round (a Minkowski sum with a small ball), so no interface is under a cell
+#   room    the core's own box grown ROOM_GROW, plus the drawn core outside that box (lugs, the flow shelf, the tray, the roof hub
+#           and its bars) cube by cube (CORE_CHUNK), each cube's piece hulled and grown ROOM_GROW, never one hull of the whole
+#   loads   one region per node (its sockets' bore linings together) with the node's summed rod-end forces, and one per held part
+#           with its mass x the case's acceleration: ~25 regions (v1: 67); rod end moments left out (DEFAULT: 3 mm rods in epoxied
+#           sockets, the frame model's end moments are small beside the axial forces)
+#   support the node with the largest summed load over the kept cases
+CORE_V2 = True
+CORE_GRAB = 0.6       # a bought part within this of the core is held by it (the patch is the core's material this close to it)
+CORE_GRAB_PACK = 1.6  # the pack: its 1 mm anti-slip strip lies between it and the tray's ceiling bars
+CORE_CHUNK = 15.0     # the room outside the core's box: each 15 mm cube of the drawn core there, hulled and grown (a hull of the whole
+                      # tray and lugs read 316 cm3, 3 Dec)
+CORE_THICK = 1.25     # each contact patch grown by this all round (a 2 mm wall reads 4.5 mm: two cells at h 2.2)
+CORE_PART_SKIP = ("carbon", "head ", "dome ", "motor ", "prop ", "camera ", "tilt servo", "screws", "hook-and-loop", "anti-slip")
+
+
+def _ball(r):
+    return mf.Manifold.sphere(r, 8)
+
+
+def _hull_grow(m, g):
+    return m.hull().minkowski_sum(_ball(g))
+
+
+def core_setup(DS, D, p, cases, keepout, Setup):
+    from duet.lib import geom as G
+    from duet.scout.topo_prep import CASES_PER_PART, ROOM_GROW
+    orig = to_man(D.solids["core"])
+    S = Setup("core", "core", print_down=[0, 0, -1.0])
+    C = p["CORE"]; x0, x1 = DS.core_x0(p), C["x1"]; cy, z0, z1 = C["y"], C["z0"], C["z1"]
+    core_box = box([x0, -cy, z0], [x1, cy, z1])
+    # nodes
+    merged = [n for n, _ in (p.get("CORE_MERGE") or ())]
+    core_nodes = [n for n, v in D.nodes.items() if v["body"] == "core" and D.dirs_at(n, printed=False)] + merged
+    node_reg, socks = {}, {}
+    for n in core_nodes:
+        c = D.nodes[n]["p"]
+        S.drawn.append(to_man(D.node_solids[n]))
+        lin = []
+        for k, u, sec in D.dirs_at(n, printed=False):
+            m = D.members[k]; other = m["b"] if m["a"] == n else m["a"]
+            st = D.stops.get((k, n), 4.0)
+            bc = SMALL_BORE if sec["d_out"] < 3.3 else sec["bore"]
+            S.bores.append(G.cyl(c + u * st, c + u * (st + sec["depth"] + 60.0), bc / 2, seg=32))
+            lin.append(G.cyl(c + u * (st - 0.6), c + u * (st + sec["depth"]), bc / 2 + 1.0, seg=32))
+            socks[(n, other)] = n
+            mouth = c + u * (st + sec["depth"])
+            S.keep.append(G.cyl(mouth + u * 0.01, mouth + u * 40.0, bc / 2 + sec["wall"] + 2.0, seg=32))
+        node_reg[n] = S.region(f"node {n}", U(lin))
+    if DS.capped("R0") and "R0" in core_nodes:
+        g = D.extra["domes"]["R0"]; u = DS.cap_dir("R0", D.nodes["R0"]["p"]); c = D.nodes["R0"]["p"]
+        dome = to_man(D.solids["dome R0"])
+        S.keep += [dome, U([dome, dome.translate((u * 40.0).tolist())]).hull() - G.sphere(c, 4.0)]
+    # FC posts and the XT60 plate's bosses (design.py's own numbers)
+    for sx in (1, -1):
+        for sy in (1, -1):
+            q = [sx * 12.75, sy * 12.75]
+            S.drawn.append(G.cyl([q[0], q[1], z1 - 2], [q[0], q[1], z1 + 2], 4.0))
+            S.bores.append(G.cyl([q[0], q[1], z1 - 3], [q[0], q[1], z1 + 4], 1.6))
+            S.keep.append(G.cyl([q[0], q[1], z1 - 14], [q[0], q[1], z1 - 2.0], 3.0))
+    if DS.STRAP:
+        St = p["STRAP"]; xt = St["xt"]
+        for sy in (1, -1):
+            S.drawn.append(G.cyl([xt, sy * 10.25, z0 - 2.5], [xt, sy * 10.25, z0 + 0.5], 1.1 + 2.5))
+            S.bores.append(G.cyl([xt, sy * 10.25, z0 - 3.5], [xt, sy * 10.25, z0 + 1.5], 1.1))
+            S.keep.append(G.cyl([xt, sy * 10.25, z0 - 40], [xt, sy * 10.25, z0 - 2.5], 2.6))
+        S.keep.append(box([xt - 4.3, -8.0, z0 - 3.5], [xt + 4.3, 8.0, z0 + 1.5]))
+        PK = p["PACK"]; xs, L, zt = PK["x"], PK["L"], PK["ztop"]
+        X0, X1 = xs - L / 2, xs + L / 2; zbar = zt + St["strip"] + St["bar_t"]; zb = zt - PK["H"]
+        ry = St["rib_y"][0] - 0.2
+        S.keep.append(box([X0 - 4.0, -ry, zbar], [X1 + 4.0, ry, z0 - 0.01]))
+        for xe, sgn in ((X0, -1), (X1, 1)):
+            S.keep.append(box([min(xe, xe + sgn * 4.6), -11.0, zb - 6.0], [max(xe, xe + sgn * 4.6), 11.0, zbar + 0.5]))
+    # held parts: every bought part within CORE_GRAB of the core (read from design.py's rows)
+    held = {}
+    for row in D.parts:
+        nm = row["name"]
+        if row.get("printed") or nm not in D.solids or nm.lower().startswith(CORE_PART_SKIP) or not (row.get("mass_g") or 0) > 0.3:
+            continue
+        pm = to_man(D.solids[nm])
+        grab = CORE_GRAB_PACK if nm.startswith("battery") else CORE_GRAB
+        gb = grow_box_mesh(D.solids[nm], grab)
+        gb = gb if gb is not None else _hull_grow(pm, grab)
+        patch = orig ^ gb
+        if patch.is_empty() or patch.volume() < 2.0:
+            continue
+        pieces = [q for q in patch.decompose() if q.volume() > 5.0]
+        if not pieces:
+            continue
+        thick = U([q.minkowski_sum(_ball(CORE_THICK)) for q in pieces]) ^ gb.minkowski_sum(_ball(CORE_THICK))
+        clear = grow_box_mesh(D.solids[nm], 0.2)
+        clear = clear if clear is not None else _hull_grow(pm, 0.2)
+        thick = thick - clear
+        if thick.is_empty():
+            continue
+        S.drawn.append(thick)
+        S.keep.append(clear)
+        held[nm] = (S.region(f"held {nm}", thick), float(row["mass_g"]))
+        S.notes.append(f"held {nm}: {len(pieces)} patch(es), {thick.volume():.0f} mm3 drawn, {row['mass_g']} g")
+    # room: the core's box grown, and each drawn-core piece outside it as its hull grown
+    room = [box([x0 - ROOM_GROW, -cy - ROOM_GROW, z0 - ROOM_GROW], [x1 + ROOM_GROW, cy + ROOM_GROW, z1 + ROOM_GROW])]
+    out = orig - box([x0 - 0.5, -cy - 0.5, z0 - 0.5], [x1 + 0.5, cy + 0.5, z1 + 0.5])
+    bo = np.asarray(out.bounding_box(), float)
+    for xa in np.arange(bo[0], bo[3], CORE_CHUNK):
+        for ya in np.arange(bo[1], bo[4], CORE_CHUNK):
+            for za in np.arange(bo[2], bo[5], CORE_CHUNK):
+                q = out ^ box([xa, ya, za], [xa + CORE_CHUNK, ya + CORE_CHUNK, za + CORE_CHUNK])
+                if not q.is_empty() and q.volume() > 0.5:
+                    room.append(_hull_grow(q, ROOM_GROW))
+    S.env = U(room + S.drawn)
+    S.keep.append(keepout)
+    # loads
+    per = []
+    for cs in cases:
+        pieces, score = [], 0.0
+        for n in core_nodes:
+            F = np.zeros(3)
+            for other, fm in (cs["nodes"].get(n) or {}).items():
+                if (n, other) in socks:
+                    F += np.asarray(fm[0], float)
+            if np.linalg.norm(F) > 1e-6:
+                pieces.append((node_reg[n], F)); score += float(np.linalg.norm(F))
+        for nm, (rg, mass) in held.items():
+            pieces.append((rg, mass * G_ACC * cs["g"] * np.asarray(cs["d"], float)))
+        per.append((cs, pieces, score))
+    kept = _case_pick(per, CASES_PER_PART)
+    tot = {}
+    for cs, pcs, _ in kept:
+        for rg, F in pcs:
+            if rg.startswith("node "):
+                tot[rg] = tot.get(rg, 0.0) + float(np.linalg.norm(F))
+    S.support = max(tot, key=tot.get)
+    S.notes.append(f"support {S.support} (largest summed node load over the kept cases); {len(core_nodes)} nodes, {len(held)} held parts")
+    for cs, pcs, score in kept:
+        S.cases.append(dict(name=cs["name"][:90], cls="crash" if cs["kind"] in ("crash", "corner") else "misuse", support="default",
+                            pieces=[(rg, F) for rg, F in pcs if rg != S.support], accel=(np.asarray(cs["d"]) * cs["g"]).tolist(),
+                            score=round(score, 1)))
+    return S

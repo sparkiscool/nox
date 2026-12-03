@@ -26,7 +26,7 @@ import manifold3d as mf                  # noqa: E402
 # 09:20 (smokes on a box the other workers keep at a load of 6 on 4 cores): head at 1.6 read 40 s / it light and 125-180 held on 51k
 # dofs, B3 at 1.8 30 / 92 on 33k; the direct solve grows ~ dofs^2, so the big ones go to multigrid and a coarser h (DEFAULT).
 H_DEFAULT = dict(T0=1.25, T2=1.25, M1=1.1, M3=1.1, M7=1.0, B0=1.1, B1=1.5, B2=1.1, B3=2.0, B7=1.3, pod1=1.2, pod2=1.2,
-                 core=3.0, head=2.0, cradle=1.4)
+                 core=2.5, head=2.0, cradle=1.4)   # core v2 (shell room, 147 cm3 design): 11.6k cells at 2.5
 # 10:40: multigrid off again (DEFAULT direct): on these grids (odd sizes, one level) its CG hit 300 iterations with residuals up to
 # 12 (B3 pass 1), 8.8 (B1 smoke), 5.0 (head), 2.3 (core), so those solves were wrong; direct splu is exact, B3 at h 2.0 is 24k dofs.
 BACKEND = {}

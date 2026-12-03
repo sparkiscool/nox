@@ -20,7 +20,7 @@ import topo_estimate as TE                                        # noqa: E402
 from topo_run import H_DEFAULT, NODE_H, BACKEND                   # noqa: E402
 
 ORDER = ["core", "head", "B3", "T0", "T2", "B7", "pod1", "pod2", "B0", "B2", "M1", "M3", "M7", "cradle", "B1"]
-UNSMOKED_S = 3600       # a part not smoked yet counts an hour (a node's smoke and run read 50-90 min on this box, 3 Dec)
+UNSMOKED_S = 1500       # a part not smoked yet counts 25 min (direct, h as set: head smoke mid 8 min, M7 15 min; 3 Dec)
 MARGIN_S = 12 * 60
 RUNS = os.path.join(ROOT, "runs", "duet_scout_topo")
 ENV = dict(os.environ, OMP_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1", MKL_NUM_THREADS="1")
@@ -40,7 +40,10 @@ def ram_gb():
 
 
 def pgrep(pat):
-    return [ln for ln in subprocess.run(["pgrep", "-af", pat], capture_output=True, text=True).stdout.splitlines() if "pgrep" not in ln]
+    """python processes whose command line holds pat (a shell whose text only mentions it is not a run: 10:40 such a shell held a
+    slot and the head's full run got 300 s)"""
+    out = subprocess.run(["pgrep", "-af", pat], capture_output=True, text=True).stdout.splitlines()
+    return [ln for ln in out if "pgrep" not in ln and len(ln.split()) > 1 and "python" in ln.split()[1]]
 
 
 def smoke_ok(p):
@@ -91,7 +94,7 @@ def main():
             peaks[p] = e["peak_gb"]
             left = deadline - time.time() - MARGIN_S
             waiting = e["wall_s"]["mid"] + sum((est_of(q) or {"wall_s": {"mid": UNSMOKED_S}})["wall_s"]["mid"] for q in queue)
-            slots = max(1, len(pgrep("duet/scout/topo_run.py")))
+            slots = max(a.min_slots, len(pgrep("duet/scout/topo_run.py")))   # the slots the queue keeps, not only those busy now
         if left < 300:
             log(f"{p}: no time left before the deadline, no full run"); return
         share = e["wall_s"]["high"] * 1.2 if waiting <= left * slots else e["wall_s"]["mid"] * (left * slots) / waiting
