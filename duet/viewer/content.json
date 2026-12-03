@@ -1,5 +1,5 @@
 {
- "headline": "Both Duet drones are much lighter and hover longer: the Scout 745 g and 6.1 min (yours 832 g, 4.8 min), the Overseer 2172 g and 10.0 min (yours 2908 g, 6.0 min). They block a fraction of the thrust and survive two to four times your crash speed. The Scout wins 34 of 44 tests, the Overseer 29 of 42.",
+ "headline": "Both Duet drones are much lighter and hover longer: the Scout 728 g and 6.3 min (yours 832 g, 4.8 min), the Overseer 2169 g and 10.0 min (yours 2908 g, 6.0 min). They block a fraction of the thrust and survive two to four times your crash speed. The Scout wins 34 of 44 tests, the Overseer 28 of 40.",
  "subtitle": "Both redesigned with only the parts on hand and the new print materials (PCTG-CF, PCTG, foaming TPU), then run through the same simulated tests as yours. Every weight, hover, thrust-blocked and crash-speed test is won. What is still lost is mostly print count, carbon pieces and some frame stiffness from the thin rods; the table says why for each one and what winning it would cost.",
  "drones": {
   "scout": {
@@ -8,9 +8,9 @@
    "changes": [
     {
      "rank": 1,
-     "title": "Lighter: 745 g, and 27 % more hover time",
+     "title": "Lighter: 728 g, and 31 % more hover time",
      "why": "Every gram of cage was weighed against the crash it buys (the ladder in the weight section). The cage was redrawn: one roof hub replaces the split roof, the close top-ring pairs became one corner node each (a square top), the motor pods are nodes in the floor so their floor tubes double as motor arms, the nodes are only 2.0 mm round each socket, and the pods are PCTG-CF with a 2.5 mm pad. Cage (nodes, carbon, domes) 295 to 191 g against the Duet version before.",
-     "gain": "All-up 832 to 745 g, hover 4.81 to 6.11 min, hover power 221 to 174 W, thrust to weight 4.33 to 5.12 (each on its own measured downwash, E).",
+     "gain": "All-up 832 to 728 g, hover 4.81 to 6.30 min, hover power 221 to 169 W, thrust to weight 4.33 to 5.23 (each on its own measured downwash, E).",
      "sources": [
       "emax",
       "tw"
@@ -40,7 +40,7 @@
      "rank": 4,
      "title": "Crush domes kept, cage sized for occasional hits",
      "why": "The 17 gyroid-filled domes (foaming TPU, printed unfoamed) sit where the hits land: the top corners, the roof hub, the bottom ring and the keel. They take the impact energy, so the cage only has to survive what they pass on. That let the cage lose 104 g and still survive more than v5 in every direction. Taking any group of domes off saves 5 to 15 g but drops that direction's survivable speed under 2 m/s (ladder).",
-     "gain": "Survivable impact speed, worst direction 0.70 to 2.74 m/s, mean 1.06 to 3.11, worst corner 0.73 to 2.43 (frame model, E). A speed limit of 2.5 m/s indoors keeps every direction survivable.",
+     "gain": "Survivable impact speed, worst direction 0.70 to 2.80 m/s, mean 1.06 to 3.18, worst corner 0.73 to 2.46 (frame model, E). A speed limit of 2.5 m/s indoors keeps every direction survivable.",
      "sources": [
       "tpuhc",
       "bates",
@@ -71,7 +71,7 @@
      "rank": 7,
      "title": "Stiffer, with a braced camera head",
      "why": "Two side diagonals from the front keel to the rear tie lugs lock the core's pitch, and the camera rides a 6 x 4 boom braced by two tubes to the core's bottom corners.",
-     "gain": "First frame mode 104 to 130 Hz, camera mount 81 to 156 Hz (rule: 100 Hz), worst load ratio in the 35 g crashes 0.92 to 0.90.",
+     "gain": "First frame mode 104 to 135 Hz, camera mount 81 to 156 Hz (rule: 100 Hz), worst load ratio in the 35 g crashes 0.92 to 0.92.",
      "sources": [
       "vib",
       "tubes"
@@ -81,7 +81,7 @@
      "rank": 8,
      "title": "Mirror parts share one print file",
      "why": "Every left node is the mirror of its right twin and every dome of a size is the same print, so the slicer sees one file per shape.",
-     "gain": "Files to slice 32 to 28.",
+     "gain": "Files to slice 32 to 29.",
      "sources": [
       "pctgtds"
      ]
@@ -148,9 +148,9 @@
    "changes": [
     {
      "rank": 1,
-     "title": "Lighter: 2172 g, and 66 % more hover time",
+     "title": "Lighter: 2169 g, and 67 % more hover time",
      "why": "Every gram was weighed against what it buys (the ladder in the weight section). The core moved onto the thrust centre with the pack behind it on its own carrier; every cage member is a 3 mm rod, with 6 x 4 tubes kept for the arms, ties, carrier and head links; the nodes are 2.0 mm round each socket; the domes went from R 31 to R 26; and with PCTG-CF the motor pads went from 5 to 3 mm and the pod webs from 8 to 6.",
-     "gain": "All-up 2908 to 2172 g, hover 6.00 to 9.99 min, hover power 616 to 370 W, thrust to weight 1.73 to 2.51, printed plastic 1493 to 587 g, print time 96 to 51 h (each on its own measured downwash, E).",
+     "gain": "All-up 2908 to 2169 g, hover 6.00 to 10.00 min, hover power 616 to 370 W, thrust to weight 1.73 to 2.51, printed plastic 1493 to 583 g, print time 96 to 51 h (each on its own measured downwash, E).",
      "sources": [
       "tubes",
       "tw"
@@ -160,7 +160,7 @@
      "rank": 2,
      "title": "A cage built round its bumpers, out of the props' air",
      "why": "The pod braces that crossed under the props are gone. Each pod now runs a spoke out to its diagonal rim dome and a chord in the arm's shadow back to the core, so a rim hit goes dome, spoke, pod, chord, core on one straight line, and nothing but the arms sits in the blades' working band below the discs. The cage is a closed disk wrapped as tight as the 12 mm prop keep-out allows.",
-     "gain": "Cage (nodes with their dome seats, rods, domes) 763 to 389 g; thrust blocked by the frame 10.2 to 2.64 % (below the props 9.50 to 1.03, above 0.71 to 0.49); shell closed, mirror-symmetric, cage ahead of every protected part.",
+     "gain": "Cage (nodes with their dome seats, rods, domes) 763 to 389 g; thrust blocked by the frame 10.2 to 2.69 % (below the props 9.50 to 1.03, above 0.71 to 0.49); shell closed, mirror-symmetric, cage ahead of every protected part.",
      "sources": [
       "elios3",
       "flypat"
@@ -170,7 +170,7 @@
      "rank": 3,
      "title": "Foaming TPU crush domes where the hits land",
      "why": "Sixteen gyroid-cored domes, R 26, on the rim and roof nodes, printed from the foaming TPU spool without foaming (about 190 C) so they crush like TPU 95A. A wall or floor hit squashes TPU before any node or rod takes the load. The domes are sized for occasional hits at a speed limit, which is what let them shrink from R 31.",
-     "gain": "Survivable speed in the worst direction 0.80 to 2.12 m/s, mean 1.45 to 2.69, corner 0.79 to 1.22; at 3 m/s peak deceleration 112 to 107 g and contact force 1653 to 1397 N (frame model, E). Speed limit near walls: 1.0 m/s keeps every hit survivable; up to 2.0 a corner hit can buckle one rod.",
+     "gain": "Survivable speed in the worst direction 0.80 to 2.14 m/s, mean 1.45 to 2.61, corner 0.79 to 1.22; at 3 m/s peak deceleration 112 to 108 g and contact force 1653 to 1403 N (frame model, E). Speed limit near walls: 1.0 m/s keeps every hit survivable; up to 2.0 a corner hit can buckle one rod.",
      "sources": [
       "euler",
       "gimball",
@@ -183,7 +183,7 @@
      "rank": 4,
      "title": "A pack that swaps in seconds and sits on the balance point",
      "why": "The pack lives in a PCTG cartridge that clamps its own XT60. It goes up from below, centred by a cone and two ribbed cheeks, mates blind with a panel XT60 under the carrier, and two snap arms click in. Swap: squeeze both tabs, pull down, push the next one up until it clicks. Its fore and aft spot is solved so the CG lands on the thrust axis.",
-     "gain": "About 5 s a swap against about 30 s for bands (E), +10.7 g; CG 3.31 to 1.49 mm off the thrust axis with the pack in.",
+     "gain": "About 5 s a swap against about 30 s for bands (E), +10.7 g; CG 3.31 to 1.38 mm off the thrust axis with the pack in.",
      "sources": [
       "gimball"
      ]
@@ -192,7 +192,7 @@
      "rank": 5,
      "title": "The L2 and three cameras inside the cage, no prop in any field",
      "why": "Your ask on 3 Dec: a wall or a pole meets the cage before a sensor. The nose flat widened 278 to 350 mm so the L2 sits behind the nose domes; the cameras sit 15 mm behind their wall nodes (the rear one 8 mm) at 60 deg left and right and straight back. Head booms to the rim nodes close the cell beside the L2 and stiffen the head.",
-     "gain": "Against the cage's outer skin: L2 37.6 mm outside in yours, 3.6 mm inside in the Duet; side cameras 3.5 mm inside, rear 4.1 mm inside. L2 mount first mode 44.5 to 102.4 Hz (target 100: twice yours, still under it); side cameras 170 Hz, rear 3086 Hz. No prop in any field; the L2 sees 7 % cage (nose rods, node B7 and its dome).",
+     "gain": "Against the cage's outer skin: L2 37.6 mm outside in yours, 3.6 mm inside in the Duet; side cameras 3.5 mm inside, rear 4.1 mm inside. L2 mount first mode 44.5 to 102.9 Hz (target 100: twice yours, still under it); side cameras 130 Hz, rear 2973 Hz. No prop in any field; the L2 sees 7 % cage (nose rods, node B7 and its dome).",
      "sources": [
       "l2",
       "elios3",
@@ -220,7 +220,7 @@
     "Hole patterns and mounts are drawn to datasheet numbers, not fitted to the real boards.",
     "The bottom opening and the new cage were not checked against the box's funnel."
    ],
-   "parts_note": "96 carbon pieces (18.5 m centre to centre): 3 mm rods for the cage, 6 x 4 tubes for the arms, ties, carrier and head links. The core and the four motor pods print in PCTG-CF; the nodes, head mount, pack carrier and cartridge in PCTG; the 16 domes from the foaming TPU spool, unfoamed.",
+   "parts_note": "99 carbon pieces (18.8 m centre to centre): 3 mm rods for the cage, 6 x 4 tubes for the arms, ties, carrier and head links. The core and the four motor pods print in PCTG-CF; the nodes, head mount, pack carrier and cartridge in PCTG; the 16 domes from the foaming TPU spool, unfoamed.",
    "wiring": [
     {
      "what": "Flight controller stack",
@@ -256,7 +256,6 @@
     "Prop clearance used in a crash": "Both are far under 1 (1 = a prop is touched). The cage is drawn tighter round the props for less weight and wash, so the same bend uses more of a smaller gap; the largest bend itself is 1.0 mm against your 3.4.",
     "First frame mode": "The lowest mode is the front motor pods on the 3 mm rod cage. Fewer frame modes fall in the props' band (3 against 5), and the L2, FC and cameras all clear 100 Hz. Stiffening the pods means thicker members round them, part of the 351 g the 3 mm rods saved.",
     "Motor mount first mode": "Same cause: each pod hangs on its 6 x 4 arm, a 3 mm spoke and a 3 mm chord, where yours is a stiff printed arm. Under thrust the pod still bends 4 times less per newton (0.003 against 0.012 mm/N).",
-    "Largest ball (radius) that can reach the body": "The pack swaps from below through one floor opening, and the probe counts only cage members as shields, not the pack and cartridge that fill that opening in flight, so the largest ball reaches the core's underside through it.",
     "Support volume": "The 16 domes and the round socket hubs print on tree supports (an estimate). The overhang area itself is about half of yours.",
     "Printed parts": "The 16 domes are separate TPU prints. Dropping them would win this and send the survivable speed back toward your 0.8 m/s.",
     "Carbon pieces to cut": "The cage is carbon rods where yours is printed plastic; that is what takes the printed plastic from about 1490 to 750 g.",
@@ -652,7 +651,7 @@
    "url": "https://iris.unina.it/retrieve/e5d0136f-d2bc-46eb-a36f-27b0432032f3/1-s2.0-S0264127526004259-main.pdf"
   }
  ],
- "updated": "2026-12-03T17:07:20Z",
+ "updated": "2026-12-03T20:44:27Z",
  "size": {
   "lede": "Whether the drones can shrink, from today's assemblies. Sizes are length x width x height in mm, props and domes included (E).",
   "items": [
@@ -682,7 +681,7 @@
        "r": 50.8
       },
       "what": "Pods 16 mm in on each axis at the same tip gap; the cage follows. Height not re-estimated.",
-      "cost": "About 30 % less hull, shorter (stiffer, lighter) rods. Hover power up about 27 %, so about 4.8 min instead of 6.1 (E). No maker thrust table for 4 in on this motor: a thrust test first."
+      "cost": "About 30 % less hull, shorter (stiffer, lighter) rods. Hover power up about 27 %, so about 5.0 min instead of 6.3 (E). No maker thrust table for 4 in on this motor: a thrust test first."
      }
     ],
     "floor": "Width: the 5.1 in props at the tip gap plus the 12 mm body rule. Height: the roof hub stands 40 mm over the top ring (short, stiff spokes for a top hit) and the domes sit top and bottom, which is most of the gap to your v5's height."
@@ -730,7 +729,7 @@
       "buckle": 547.0
      }
     },
-    "what": "7.0 m of carbon in the Duet Scout. In today's 3.0 solid rod it weighs 79 g; in the pick it weighs 61 g, so the tube saves 18 g of carbon and buckles no sooner (E). Sockets are bored to the tube's OD + 0.2.",
+    "what": "7.1 m of carbon in the Duet Scout. In today's 3.0 solid rod it weighs 81 g; in the pick it weighs 64 g, so the tube saves 17 g of carbon and buckles no sooner (E). Sockets are bored to the tube's OD + 0.2.",
     "rows": [
      {
       "name": "Today",
@@ -758,8 +757,8 @@
      }
     ],
     "note": "Thin pultruded wall with no hoop fibres, so it can split if a socket squeezes it: bond one into a printed node and hit it before buying for the whole cage. The runner-up's 4 mm tube is the safe fallback for the longest members.",
-    "saved": 18.5,
-    "metres": 6.97,
+    "saved": 17.3,
+    "metres": 7.11,
     "cost": 52
    },
    {
@@ -821,7 +820,7 @@
   "items": [
    {
     "name": "Scout",
-    "answer": "745 g and 6.1 min hover (yours 832 g, 4.8 min)",
+    "answer": "728 g and 6.3 min hover (yours 832 g, 4.8 min)",
     "rows": [
      {
       "label": "Your Scout v5",
@@ -853,14 +852,14 @@
       "label": "Duet now",
       "short": "Duet now",
       "kind": "new",
-      "mass": 745.2,
-      "cage": 155.3,
-      "hover": 6.11,
-      "wash": 2.259,
-      "wash_below": 1.91,
+      "mass": 728.3,
+      "cage": 150.8,
+      "hover": 6.3,
+      "wash": 2.289,
+      "wash_below": 1.94,
       "wash_above": 0.35,
-      "crash_min": 2.741,
-      "crash_mean": 3.114
+      "crash_min": 2.804,
+      "crash_mean": 3.176
      }
     ],
     "ladder": [
@@ -2388,7 +2387,7 @@
       "ladder_21": true
      },
      {
-      "step": "Arm sockets 13 and rear bars 12 x 12 (the structure review's setup changes, drawn, 3 Dec): the four arms' sockets in the core 13 deep (were 10), the rear foot's struts 12 x 12 with the core's lap to match, the pack free (final)",
+      "step": "Arm sockets 13 and rear bars 12 x 12 (the structure review's setup changes, drawn, 3 Dec): the four arms' sockets in the core 13 deep (were 10), the rear foot's struts 12 x 12 with the core's lap to match, the pack free",
       "mass": 745.2,
       "hover": 6.11,
       "wash": 2.259,
@@ -2492,11 +2491,119 @@
        "part": "carbon rods: cage (51)",
        "under_rule": null
       },
-      "kept": "yes (final)",
+      "kept": "yes",
       "ladder_22": true
+     },
+     {
+      "step": "Rods back where lighter (Spark 3 Dec, \"rods wherever possible where it saves weight\"): the roof hub's ties R0-CR0 and R0-CR2 3.0 x 1.5 tubes again (were 8 x 8 bars, R0 its own node), the rear struts B3-CQ and B3-CQr 6 x 4 tubes again (were 12 x 12 bars lapped onto the core, B3 a node, the lap and its screws gone), the core's CQ sockets 20 deep (final)",
+      "mass": 728.3,
+      "hover": 6.3,
+      "wash": 2.289,
+      "wash_below": 1.936,
+      "wash_above": 0.353,
+      "crash_min": 2.882,
+      "crash_mean": 3.367,
+      "crash_corner": 2.457,
+      "crash_top": 3.352,
+      "crash_up_diag": 3.352,
+      "crash_worst_case": "B3-CQr",
+      "first_mode_hz": 135.4,
+      "camera_hz": 155.6,
+      "t3_worst": 0.915,
+      "members": 64,
+      "cage_nodes": 21,
+      "domes": 12,
+      "cage_mass": 150.8,
+      "cage_split": {
+       "cage nodes": 62.2,
+       "crush domes": 36.7,
+       "pods": 15.2,
+       "core": 151.0,
+       "cage rods": 52.0
+      },
+      "camera_inside_mm": 19.96,
+      "flow_inside_mm": 48.9,
+      "camera_ball_mm": 106.89,
+      "drop_clear_mm": 11.64,
+      "feet_margin_mm": 12.84,
+      "rod_clearance_mm": 12.5,
+      "cg_mm": 0.13,
+      "t6_gates": true,
+      "cage_first_mm": 18.93,
+      "probe_failures": 0,
+      "probe_margin_mm": 5.66,
+      "shell_closed": true,
+      "shell_mirror": true,
+      "fit_mm3": 0.1,
+      "fit_pass": true,
+      "landing_util": 0.188,
+      "crash_side": 2.882,
+      "crash_bottom": 3.337,
+      "crash_bottom_corner": 2.457,
+      "layer_rule": {
+       "crash_min": 2.804,
+       "crash_mean": 3.176,
+       "crash_corner": 2.457,
+       "crash_top": 3.352,
+       "crash_worst_case": "B5-CWr",
+       "worst_dir": [
+        0.0,
+        0.0,
+        -1.0
+       ],
+       "t3_worst": 0.915,
+       "first_mode_hz": 135.4,
+       "on": true
+      },
+      "env": {
+       "DUET_LADDER": "23"
+      },
+      "stance": {
+       "floor_z": -74.93,
+       "feet_touching": 8,
+       "feet": [
+        "dome B0",
+        "dome B1",
+        "dome B2",
+        "dome B3",
+        "dome B4",
+        "dome B5",
+        "dome B6",
+        "dome B7"
+       ],
+       "footprint_mm": [
+        293.7,
+        273.2
+       ],
+       "footprint_area_cm2": 773.9,
+       "cg_height_mm": 59.8,
+       "cg_to_edge_mm": 136.5,
+       "tip_deg": 66.3
+      },
+      "flow_field": {
+       "sensor": "flow MTF-02P",
+       "half_angle_deg": 21.0,
+       "least_deg": 50.5,
+       "part": "XT60 plug",
+       "margin_deg": 29.5,
+       "pass_": true
+      },
+      "dg": -16.9,
+      "prop_clearance_body_mm": {
+       "value": 12.05,
+       "part": "FC MicoAir743 AIO",
+       "under_rule": 0
+      },
+      "prop_clearance_cage_mm": {
+       "value": 12.54,
+       "part": "carbon rods: cage (51)",
+       "under_rule": null
+      },
+      "kept": "yes (final)",
+      "ladder_23": true
      }
     ],
-    "note": "Against yours: 87 g lighter, 27 % more hover, 7.6 to 2.3 % of the thrust blocked by the frame, crash survival 0.70 to 2.74 m/s worst case. Hover counts each design's own blocked thrust, so the numbers before this pass read a little lower than the page showed (it used a fixed 3 to 4 %).",
+    "note": "Against yours: 104 g lighter, 31 % more hover, 7.6 to 2.3 % of the thrust blocked by the frame, crash survival 0.70 to 2.80 m/s worst case. Hover counts each design's own blocked thrust, so the numbers before this pass read a little lower than the page showed (it used a fixed 3 to 4 %).",
     "plans": [
      {
       "label": "Your Scout v5",
@@ -4335,9 +4442,9 @@
      },
      {
       "label": "Duet now",
-      "cage": 155.3,
-      "wash": 2.259,
-      "wash_below": 1.91,
+      "cage": 150.8,
+      "wash": 2.289,
+      "wash_below": 1.94,
       "lines": [
        [
         6.0,
@@ -5767,7 +5874,7 @@
    },
    {
     "name": "Overseer",
-    "answer": "2172 g and 10.0 min hover (yours 2908 g, 6.0 min)",
+    "answer": "2169 g and 10.0 min hover (yours 2908 g, 6.0 min)",
     "rows": [
      {
       "label": "Your Overseer",
@@ -5799,14 +5906,14 @@
       "label": "Duet now",
       "short": "Duet now",
       "kind": "new",
-      "mass": 2171.7,
-      "cage": 429.7,
-      "hover": 9.99,
-      "wash": 2.638,
-      "wash_below": 2.17,
+      "mass": 2168.7,
+      "cage": 426.8,
+      "hover": 10.0,
+      "wash": 2.687,
+      "wash_below": 2.22,
       "wash_above": 0.47,
-      "crash_min": 2.116,
-      "crash_mean": 2.69
+      "crash_min": 2.141,
+      "crash_mean": 2.612
      }
     ],
     "ladder": [
@@ -6264,10 +6371,34 @@
       "l2_mode": 102.4,
       "t3_flight_worst": 0.533,
       "t3_crash_worst": 13.793,
+      "kept": "yes"
+     },
+     {
+      "step": "Rods back where lighter (Spark 3 Dec): row 20's three printed 6 x 8 bars go back to carbon, each lighter than its bar at the strength the frame's cases need: CML-B0 / CMR-B6 3.0 x 1.5 tubes in 9 mm sockets (rod3d), CMB-RB a 3.0 x 1.5 tube in 15 mm sockets (rod3: in 9 mm its socket in RB pulled out at 0.99 in the corner hit on XB3). The six nodes print on their own again, the front two 7 further in behind their cameras (CAM_OUT_F 24, plates kept 3.0, stems longer: the straight CML-B0 rod crossed the board's lower edge, which the bar had been notched round). No 6 x 4 needed: L2 and cameras stay over 100 Hz on 3 mm. Nothing else printed spans two cage nodes",
+      "mass": 2168.7,
+      "dg": -3.0,
+      "cage_mass": 302.7,
+      "cage_split": {
+       "total": 302.7,
+       "nodes": 155.8,
+       "seats": 14.4,
+       "members": 103.2,
+       "domes": 43.8
+      },
+      "hover": 10.0,
+      "wash": 2.69,
+      "crash_min": 2.141,
+      "crash_mean": 2.612,
+      "crash_corner": 1.215,
+      "tw": 2.51,
+      "first_mode": 62.0,
+      "l2_mode": 102.9,
+      "t3_flight_worst": 0.615,
+      "t3_crash_worst": 13.791,
       "kept": "yes (final)"
      }
     ],
-    "note": "Against yours: 736 g lighter, 66 % more hover, 10.2 to 2.6 % of the thrust blocked by the frame, crash survival 0.80 to 2.12 m/s worst case. Hover counts each design's own blocked thrust, so the numbers before this pass read a little lower than the page showed (it used a fixed 3 to 4 %).",
+    "note": "Against yours: 739 g lighter, 67 % more hover, 10.2 to 2.7 % of the thrust blocked by the frame, crash survival 0.80 to 2.14 m/s worst case. Hover counts each design's own blocked thrust, so the numbers before this pass read a little lower than the page showed (it used a fixed 3 to 4 %).",
     "plans": [
      {
       "label": "Your Overseer",
@@ -8043,9 +8174,9 @@
      },
      {
       "label": "Duet now",
-      "cage": 429.7,
-      "wash": 2.638,
-      "wash_below": 2.17,
+      "cage": 426.8,
+      "wash": 2.687,
+      "wash_below": 2.22,
       "lines": [
        [
         350.0,
@@ -8417,54 +8548,54 @@
         ""
        ],
        [
-        259.9,
-        182.7,
-        -46.8,
+        256.5,
+        176.7,
+        -45.6,
         350.0,
         117.5,
         37.0,
         ""
        ],
        [
-        259.9,
-        182.7,
-        -46.8,
+        256.5,
+        176.7,
+        -45.6,
         269.0,
         198.5,
         -121.0,
         ""
        ],
        [
-        259.9,
-        182.7,
-        -46.8,
+        256.5,
+        176.7,
+        -45.6,
         0.0,
         279.4,
         -121.0,
         "below"
        ],
        [
-        259.9,
-        -182.7,
-        -46.8,
+        256.5,
+        -176.7,
+        -45.6,
         350.0,
         -117.5,
         37.0,
         ""
        ],
        [
-        259.9,
-        -182.7,
-        -46.8,
+        256.5,
+        -176.7,
+        -45.6,
         269.0,
         -198.5,
         -121.0,
         ""
        ],
        [
-        259.9,
-        -182.7,
-        -46.8,
+        256.5,
+        -176.7,
+        -45.6,
         0.0,
         -279.4,
         -121.0,
@@ -9181,8 +9312,8 @@
     },
     {
      "drone": "Duet Scout now",
-     "cage": "155 g",
-     "takeoff": "745 g",
+     "cage": "151 g",
+     "takeoff": "728 g",
      "share": "21 %",
      "how": "cage and TPU crush domes"
     },
@@ -9195,15 +9326,15 @@
     },
     {
      "drone": "Duet Overseer now",
-     "cage": "430 g",
-     "takeoff": "2172 g",
+     "cage": "427 g",
+     "takeoff": "2169 g",
      "share": "20 %",
      "how": "cage and TPU crush domes"
     }
    ],
    "note": "Cage share = cage over take-off weight. Ours count nodes, tubes and domes. The research found no measured test of a thin tube above versus below a small prop, so the blocked thrust on this page comes from the repo's actuator-disc model (E)."
   },
-  "recommendation": "Speed limit (E, until a drop test confirms the domes): Scout: 2.0 m/s near walls keeps every hit survivable, corners included (worst face 2.7, worst corner 2.4 m/s); up to 2.5 a corner hit can buckle one rod, a cheap one to swap. Overseer: 1.0 m/s near walls keeps every hit survivable, corners included (worst face 2.1, worst corner 1.2 m/s); up to 2.0 a corner hit can buckle one rod, a cheap one to swap."
+  "recommendation": "Speed limit (E, until a drop test confirms the domes): Scout: 2.0 m/s near walls keeps every hit survivable, corners included (worst face 2.8, worst corner 2.5 m/s); up to 2.5 a corner hit can buckle one rod, a cheap one to swap. Overseer: 1.0 m/s near walls keeps every hit survivable, corners included (worst face 2.1, worst corner 1.2 m/s); up to 2.0 a corner hit can buckle one rod, a cheap one to swap."
  },
  "fixes": {
   "lede": "Two things for the bench: a pack that comes off by hand on a velcro strap with the XT60 you already use, and motor mounts that stay tight on a printed pod.",
@@ -9312,7 +9443,7 @@
   "drones": [
    {
     "name": "Scout",
-    "answer": "225 g printed, 63 g carbon",
+    "answer": "211 g printed, 65 g carbon",
     "by_material": [
      {
       "key": "pctg_cf",
@@ -9323,25 +9454,25 @@
      {
       "key": "pctg",
       "label": "PCTG",
-      "grams": 173.4,
+      "grams": 158.6,
       "color": "sky"
      },
      {
       "key": "tpu_foam",
       "label": "Foaming TPU",
-      "grams": 36.6,
+      "grams": 36.9,
       "color": "cur"
      },
      {
       "key": "carbon",
       "label": "Carbon",
-      "grams": 62.8,
+      "grams": 65.5,
       "color": "ink"
      },
      {
       "key": "epoxy",
       "label": "Epoxy",
-      "grams": 9.8,
+      "grams": 10.4,
       "color": "mut"
      }
     ],
@@ -9349,7 +9480,7 @@
    },
    {
     "name": "Overseer",
-    "answer": "525 g printed, 226 g carbon",
+    "answer": "520 g printed, 227 g carbon",
     "by_material": [
      {
       "key": "pctg_cf",
@@ -9360,7 +9491,7 @@
      {
       "key": "pctg",
       "label": "PCTG",
-      "grams": 315.2,
+      "grams": 310.8,
       "color": "sky"
      },
      {
@@ -9378,7 +9509,7 @@
      {
       "key": "carbon",
       "label": "Carbon",
-      "grams": 225.7,
+      "grams": 227.2,
       "color": "ink"
      },
      {
@@ -9421,7 +9552,7 @@
    {
     "sensor": "L2 lidar",
     "before": "clear: nothing of the drone in its field",
-    "now": "6 % of its field blocked (carbon tubes 3 x 1.5: cage (44), node B7, dome B7)"
+    "now": "6 % of its field blocked (carbon tubes 3 x 1.5: cage (47), node B7, dome B7)"
    },
    {
     "sensor": "Flow sensor",
@@ -10530,6 +10661,10 @@
       36.6
      ],
      [
+      -152.2,
+      -62.1
+     ],
+     [
       -152.1,
       -62.7
      ],
@@ -10650,8 +10785,8 @@
       -72.2
      ],
      [
-      -142.7,
-      -72.5
+      -142.9,
+      -72.4
      ],
      [
       -142.6,
@@ -10730,19 +10865,19 @@
       -74.6
      ],
      [
+      -135.7,
+      -74.6
+     ],
+     [
       -133.9,
       -74.9
      ],
      [
-      -133.7,
+      -133.5,
       -74.9
      ],
      [
-      -133.2,
-      -74.9
-     ],
-     [
-      -132.7,
+      -133.0,
       -74.9
      ],
      [
@@ -13496,7 +13631,7 @@
       "ball_now": null
      }
     ],
-    "cost": "-16.8 g, hover 6.72 to 6.96 min, worst crash 2.80 to 3.14 m/s, corner 2.62 to 2.77 m/s; peak deceleration in a 3 m/s hit 181 to 144 g; worst socket pull-out ratio 0.23 to 0.30 (holds under 1); lidar or camera mount first mode 161.6 to 155.6 Hz (target 100)"
+    "cost": "-16.8 g, hover 6.72 to 6.96 min, worst crash 2.80 to 3.14 m/s, corner 2.62 to 2.77 m/s; peak deceleration in a 3 m/s hit 181 to 145 g; worst socket pull-out ratio 0.23 to 0.30 (holds under 1); lidar or camera mount first mode 161.6 to 155.6 Hz (target 100)"
    },
    {
     "name": "Overseer",
@@ -16555,49 +16690,49 @@
       -121.0
      ],
      [
-      259.9,
-      182.7,
-      -46.8,
+      256.5,
+      176.7,
+      -45.6,
       350.0,
       117.5,
       37.0
      ],
      [
-      259.9,
-      182.7,
-      -46.8,
+      256.5,
+      176.7,
+      -45.6,
       269.0,
       198.5,
       -121.0
      ],
      [
-      259.9,
-      182.7,
-      -46.8,
+      256.5,
+      176.7,
+      -45.6,
       0.0,
       279.4,
       -121.0
      ],
      [
-      259.9,
-      -182.7,
-      -46.8,
+      256.5,
+      -176.7,
+      -45.6,
       350.0,
       -117.5,
       37.0
      ],
      [
-      259.9,
-      -182.7,
-      -46.8,
+      256.5,
+      -176.7,
+      -45.6,
       269.0,
       -198.5,
       -121.0
      ],
      [
-      259.9,
-      -182.7,
-      -46.8,
+      256.5,
+      -176.7,
+      -45.6,
       0.0,
       -279.4,
       -121.0
@@ -17173,7 +17308,7 @@
       "ball_now": null
      }
     ],
-    "cost": "+34.0 g, hover 10.87 to 10.62 min, worst crash 1.57 to 2.19 m/s, corner 1.12 to 1.12 m/s; peak deceleration in a 3 m/s hit 56 to 107 g; worst socket pull-out ratio 0.42 to 0.71 (holds under 1); lidar or camera mount first mode 100.2 to 102.4 Hz (target 100)"
+    "cost": "+34.0 g, hover 10.87 to 10.62 min, worst crash 1.57 to 2.19 m/s, corner 1.12 to 1.12 m/s; peak deceleration in a 3 m/s hit 56 to 108 g; worst socket pull-out ratio 0.42 to 0.77 (holds under 1); lidar or camera mount first mode 100.2 to 102.9 Hz (target 100)"
    }
   ]
  },
@@ -58016,49 +58151,49 @@
       -121.0
      ],
      [
-      259.9,
-      182.7,
-      -46.8,
+      256.5,
+      176.7,
+      -45.6,
       350.0,
       117.5,
       37.0
      ],
      [
-      259.9,
-      182.7,
-      -46.8,
+      256.5,
+      176.7,
+      -45.6,
       269.0,
       198.5,
       -121.0
      ],
      [
-      259.9,
-      182.7,
-      -46.8,
+      256.5,
+      176.7,
+      -45.6,
       0.0,
       279.4,
       -121.0
      ],
      [
-      259.9,
-      -182.7,
-      -46.8,
+      256.5,
+      -176.7,
+      -45.6,
       350.0,
       -117.5,
       37.0
      ],
      [
-      259.9,
-      -182.7,
-      -46.8,
+      256.5,
+      -176.7,
+      -45.6,
       269.0,
       -198.5,
       -121.0
      ],
      [
-      259.9,
-      -182.7,
-      -46.8,
+      256.5,
+      -176.7,
+      -45.6,
       0.0,
       -279.4,
       -121.0
@@ -58508,9 +58643,9 @@
       "grams": 0.69,
       "ends": [
        [
-        259.9,
-        182.7,
-        -46.8
+        256.5,
+        176.7,
+        -45.6
        ],
        [
         269.0,
@@ -58527,9 +58662,9 @@
       "grams": 0.69,
       "ends": [
        [
-        259.9,
-        -182.7,
-        -46.8
+        256.5,
+        -176.7,
+        -45.6
        ],
        [
         269.0,
@@ -59931,49 +60066,49 @@
       -121.0
      ],
      [
-      259.9,
-      182.7,
-      -46.8,
+      256.5,
+      176.7,
+      -45.6,
       350.0,
       117.5,
       37.0
      ],
      [
-      259.9,
-      182.7,
-      -46.8,
+      256.5,
+      176.7,
+      -45.6,
       269.0,
       198.5,
       -121.0
      ],
      [
-      259.9,
-      182.7,
-      -46.8,
+      256.5,
+      176.7,
+      -45.6,
       0.0,
       279.4,
       -121.0
      ],
      [
-      259.9,
-      -182.7,
-      -46.8,
+      256.5,
+      -176.7,
+      -45.6,
       350.0,
       -117.5,
       37.0
      ],
      [
-      259.9,
-      -182.7,
-      -46.8,
+      256.5,
+      -176.7,
+      -45.6,
       269.0,
       -198.5,
       -121.0
      ],
      [
-      259.9,
-      -182.7,
-      -46.8,
+      256.5,
+      -176.7,
+      -45.6,
       0.0,
       -279.4,
       -121.0
@@ -91756,13 +91891,23 @@
     "name": "Scout",
     "rows": [
      {
-      "part": "rear foot B3",
+      "part": "core",
       "material": "PCTG",
-      "face": "angled face down (+0.95, -0.03, -0.32)",
-      "inplane": 0.344,
-      "layer": 0.393,
+      "face": "bottom side down",
+      "inplane": 0.23,
+      "layer": 0.327,
       "ok": true,
-      "feature": "printed bar B3-CQr stress",
+      "feature": "socket B3-CQ (j end) end moment",
+      "fix": null
+     },
+     {
+      "part": "node B6",
+      "material": "PCTG",
+      "face": "angled face down (-0.60, +0.66, -0.44)",
+      "inplane": 0.244,
+      "layer": 0.303,
+      "ok": true,
+      "feature": "socket P3-B6 (j end) pull-out",
       "fix": null
      },
      {
@@ -91770,19 +91915,9 @@
       "material": "PCTG",
       "face": "angled face down (-0.60, -0.66, -0.44)",
       "inplane": 0.244,
-      "layer": 0.303,
+      "layer": 0.302,
       "ok": true,
       "feature": "socket P0-B0 (j end) pull-out",
-      "fix": null
-     },
-     {
-      "part": "node B6",
-      "material": "PCTG",
-      "face": "angled face down (-0.60, +0.66, -0.44)",
-      "inplane": 0.245,
-      "layer": 0.303,
-      "ok": true,
-      "feature": "socket P3-B6 (j end) pull-out",
       "fix": null
      },
      {
@@ -91799,10 +91934,30 @@
       "part": "motor pod 4",
       "material": "PCTG-CF",
       "face": "top side down",
-      "inplane": 0.245,
+      "inplane": 0.244,
       "layer": 0.288,
       "ok": true,
       "feature": "socket P3-B6 (i end) pull-out",
+      "fix": null
+     },
+     {
+      "part": "node R0",
+      "material": "PCTG",
+      "face": "angled face down (-0.11, +0.54, -0.83)",
+      "inplane": 0.205,
+      "layer": 0.265,
+      "ok": true,
+      "feature": "socket R0-CR2 (i end) pull-out",
+      "fix": null
+     },
+     {
+      "part": "node B5",
+      "material": "PCTG",
+      "face": "angled face down (-0.32, +0.79, -0.53)",
+      "inplane": 0.165,
+      "layer": 0.216,
+      "ok": true,
+      "feature": "socket T6-B5 (j end) pull-out",
       "fix": null
      },
      {
@@ -91816,21 +91971,21 @@
       "fix": null
      },
      {
-      "part": "node B5",
+      "part": "node B3",
       "material": "PCTG",
-      "face": "angled face down (-0.32, +0.79, -0.53)",
-      "inplane": 0.164,
-      "layer": 0.215,
+      "face": "angled face down (+0.95, -0.03, -0.32)",
+      "inplane": 0.14,
+      "layer": 0.191,
       "ok": true,
-      "feature": "socket T6-B5 (j end) pull-out",
+      "feature": "socket M3-B3 (j end) end moment",
       "fix": null
      },
      {
       "part": "motor pod 2",
       "material": "PCTG-CF",
       "face": "top side down",
-      "inplane": 0.16,
-      "layer": 0.189,
+      "inplane": 0.162,
+      "layer": 0.191,
       "ok": true,
       "feature": "socket P1-B2 (i end) pull-out",
       "fix": null
@@ -91839,28 +91994,18 @@
       "part": "motor pod 3",
       "material": "PCTG-CF",
       "face": "top side down",
-      "inplane": 0.16,
-      "layer": 0.189,
+      "inplane": 0.162,
+      "layer": 0.191,
       "ok": true,
       "feature": "socket P2-B4 (i end) pull-out",
-      "fix": null
-     },
-     {
-      "part": "core",
-      "material": "PCTG",
-      "face": "bottom side down",
-      "inplane": 0.148,
-      "layer": 0.187,
-      "ok": true,
-      "feature": "socket CH-HB (i end) end moment",
       "fix": null
      },
      {
       "part": "node B2",
       "material": "PCTG",
       "face": "angled face down (-0.55, -0.57, -0.61)",
-      "inplane": 0.16,
-      "layer": 0.174,
+      "inplane": 0.162,
+      "layer": 0.175,
       "ok": true,
       "feature": "socket P1-B2 (j end) pull-out",
       "fix": null
@@ -91869,20 +92014,10 @@
       "part": "node B4",
       "material": "PCTG",
       "face": "angled face down (-0.55, +0.57, -0.61)",
-      "inplane": 0.16,
-      "layer": 0.174,
+      "inplane": 0.162,
+      "layer": 0.175,
       "ok": true,
       "feature": "socket P2-B4 (j end) pull-out",
-      "fix": null
-     },
-     {
-      "part": "node T6",
-      "material": "PCTG",
-      "face": "angled face down (+0.32, -0.56, -0.76)",
-      "inplane": 0.164,
-      "layer": 0.167,
-      "ok": true,
-      "feature": "socket T6-B5 (i end) pull-out",
       "fix": null
      },
      {
@@ -91890,49 +92025,59 @@
       "material": "PCTG",
       "face": "angled face down (+0.32, +0.56, -0.76)",
       "inplane": 0.164,
-      "layer": 0.166,
+      "layer": 0.167,
       "ok": true,
       "feature": "socket T0-B1 (i end) pull-out",
       "fix": null
      },
      {
-      "part": "node B7",
+      "part": "node T6",
       "material": "PCTG",
-      "face": "angled face down (-0.82, -0.02, -0.57)",
-      "inplane": 0.145,
-      "layer": 0.156,
+      "face": "angled face down (+0.32, -0.56, -0.76)",
+      "inplane": 0.165,
+      "layer": 0.167,
       "ok": true,
-      "feature": "socket T0-B7 (j end) pull-out",
+      "feature": "socket T6-B5 (i end) pull-out",
       "fix": null
      },
      {
       "part": "node M3",
       "material": "PCTG",
       "face": "angled face down (-0.56, -0.53, -0.64)",
-      "inplane": 0.125,
-      "layer": 0.154,
+      "inplane": 0.129,
+      "layer": 0.16,
       "ok": true,
       "feature": "socket M3-T4 (i end) pull-out",
-      "fix": null
-     },
-     {
-      "part": "node T4",
-      "material": "PCTG",
-      "face": "angled face down (-0.41, -0.49, -0.77)",
-      "inplane": 0.153,
-      "layer": 0.153,
-      "ok": true,
-      "feature": "socket T4-B3 (i end) pull-out",
       "fix": null
      },
      {
       "part": "node T2",
       "material": "PCTG",
       "face": "angled face down (-0.41, +0.49, -0.77)",
-      "inplane": 0.152,
+      "inplane": 0.147,
+      "layer": 0.157,
+      "ok": true,
+      "feature": "socket T2-M3 (i end) pull-out",
+      "fix": null
+     },
+     {
+      "part": "node T4",
+      "material": "PCTG",
+      "face": "angled face down (-0.41, -0.49, -0.77)",
+      "inplane": 0.147,
+      "layer": 0.157,
+      "ok": true,
+      "feature": "socket M3-T4 (j end) pull-out",
+      "fix": null
+     },
+     {
+      "part": "node B7",
+      "material": "PCTG",
+      "face": "angled face down (-0.82, -0.02, -0.57)",
+      "inplane": 0.141,
       "layer": 0.152,
       "ok": true,
-      "feature": "socket T2-B3 (i end) pull-out",
+      "feature": "socket T0-B7 (j end) pull-out",
       "fix": null
      },
      {
@@ -91949,8 +92094,8 @@
       "part": "node M7",
       "material": "PCTG",
       "face": "bottom side down",
-      "inplane": 0.066,
-      "layer": 0.066,
+      "inplane": 0.075,
+      "layer": 0.075,
       "ok": true,
       "feature": "socket T6-M7 (j end) pull-out",
       "fix": null
@@ -91959,20 +92104,20 @@
       "part": "node M1",
       "material": "PCTG",
       "face": "angled face down (+0.56, +0.54, -0.62)",
-      "inplane": 0.033,
-      "layer": 0.045,
+      "inplane": 0.027,
+      "layer": 0.035,
       "ok": true,
-      "feature": "socket R0-M1 (j end) end moment",
+      "feature": "socket T0-M1 (j end) pull-out",
       "fix": null
      },
      {
       "part": "node M5",
       "material": "PCTG",
       "face": "angled face down (+0.56, -0.54, -0.62)",
-      "inplane": 0.033,
-      "layer": 0.045,
+      "inplane": 0.028,
+      "layer": 0.035,
       "ok": true,
-      "feature": "socket R0-M5 (j end) end moment",
+      "feature": "socket M5-T6 (i end) pull-out",
       "fix": null
      }
     ],
@@ -91994,30 +92139,30 @@
         ],
         "dir_print": [
          0.64,
-         -0.55,
+         -0.56,
          0.53
         ],
-        "value": 207.2,
+        "value": 207.1,
         "unit": "N"
        },
        {
         "dir": [
-         -0.67,
-         -0.72,
+         -0.68,
+         -0.71,
          -0.18
         ],
         "dir_print": [
-         -0.72,
-         0.67,
+         -0.73,
+         0.66,
          0.18
         ],
-        "value": 181.3,
+        "value": 181.9,
         "unit": "N"
        },
        {
         "dir": [
          -0.69,
-         0.57,
+         0.58,
          0.44
         ],
         "dir_print": [
@@ -92025,7 +92170,7 @@
          -0.62,
          -0.44
         ],
-        "value": 164.0,
+        "value": 160.2,
         "unit": "N"
        }
       ]
@@ -92050,7 +92195,7 @@
          -0.59,
          -0.53
         ],
-        "value": 164.4,
+        "value": 161.3,
         "unit": "N"
        },
        {
@@ -92064,7 +92209,7 @@
          0.68,
          -0.16
         ],
-        "value": 147.8,
+        "value": 144.8,
         "unit": "N"
        },
        {
@@ -92078,7 +92223,7 @@
          0.58,
          0.53
         ],
-        "value": 136.0,
+        "value": 137.0,
         "unit": "N"
        }
       ]
@@ -92103,7 +92248,7 @@
          0.59,
          -0.53
         ],
-        "value": 164.6,
+        "value": 161.4,
         "unit": "N"
        },
        {
@@ -92117,7 +92262,7 @@
          -0.68,
          -0.16
         ],
-        "value": 147.9,
+        "value": 144.9,
         "unit": "N"
        },
        {
@@ -92131,7 +92276,7 @@
          -0.58,
          0.53
         ],
-        "value": 136.0,
+        "value": 137.0,
         "unit": "N"
        }
       ]
@@ -92153,7 +92298,7 @@
         ],
         "dir_print": [
          0.64,
-         0.55,
+         0.56,
          0.53
         ],
         "value": 207.4,
@@ -92161,22 +92306,22 @@
        },
        {
         "dir": [
-         -0.67,
-         0.72,
+         -0.68,
+         0.71,
          -0.18
         ],
         "dir_print": [
-         -0.72,
-         -0.67,
+         -0.73,
+         -0.66,
          0.18
         ],
-        "value": 181.5,
+        "value": 182.1,
         "unit": "N"
        },
        {
         "dir": [
          -0.69,
-         -0.57,
+         -0.58,
          0.44
         ],
         "dir_print": [
@@ -92184,7 +92329,7 @@
          0.62,
          -0.44
         ],
-        "value": 164.2,
+        "value": 160.4,
         "unit": "N"
        }
       ]
@@ -92193,9 +92338,9 @@
       "part": "core",
       "face": "bottom side down",
       "size": [
-       178.0,
-       79.7,
-       80.3
+       182.4,
+       79.8,
+       60.9
       ],
       "loads": [
        {
@@ -92205,11 +92350,11 @@
          0.31
         ],
         "dir_print": [
-         0.21,
+         0.2,
          -0.93,
          0.31
         ],
-        "value": 247.9,
+        "value": 240.7,
         "unit": "N"
        },
        {
@@ -92219,25 +92364,25 @@
          0.31
         ],
         "dir_print": [
-         -0.21,
+         -0.2,
          0.93,
          0.31
         ],
-        "value": 247.9,
+        "value": 240.7,
         "unit": "N"
        },
        {
         "dir": [
-         0.67,
-         -0.72,
-         0.18
+         0.81,
+         -0.0,
+         0.59
         ],
         "dir_print": [
-         0.81,
-         -0.55,
-         0.18
+         0.79,
+         0.17,
+         0.59
         ],
-        "value": 181.5,
+        "value": 193.3,
         "unit": "N"
        }
       ]
@@ -92290,28 +92435,28 @@
          0.47,
          -0.47
         ],
-        "value": 22.3,
+        "value": 22.2,
         "unit": "N"
        }
       ]
      }
     ],
     "t3": [
-     0.245,
+     0.244,
      0.303
     ],
     "crash": [
      [
-      3.062,
-      3.32,
-      2.434,
-      3.222
+      2.882,
+      3.367,
+      2.457,
+      3.352
      ],
      [
-      2.741,
-      3.114,
-      2.434,
-      3.222
+      2.804,
+      3.176,
+      2.457,
+      3.352
      ]
     ],
     "fails": []
@@ -92320,11 +92465,21 @@
     "name": "Overseer",
     "rows": [
      {
+      "part": "node B3",
+      "material": "PCTG",
+      "face": "angled face down (+0.26, -0.00, +0.97)",
+      "inplane": 0.449,
+      "layer": 0.766,
+      "ok": true,
+      "feature": "socket CMB-B3 (j end) pull-out",
+      "fix": null
+     },
+     {
       "part": "head mount",
       "material": "PCTG",
       "face": "angled face down (-0.01, +0.91, -0.41)",
-      "inplane": 0.472,
-      "layer": 0.713,
+      "inplane": 0.443,
+      "layer": 0.67,
       "ok": true,
       "feature": "socket HU--T7 (i end) pull-out",
       "fix": null
@@ -92333,8 +92488,8 @@
       "part": "node T0",
       "material": "PCTG",
       "face": "angled face down (-0.67, -0.23, -0.71)",
-      "inplane": 0.472,
-      "layer": 0.654,
+      "inplane": 0.443,
+      "layer": 0.614,
       "ok": true,
       "feature": "socket HU+-T0 (j end) pull-out",
       "fix": null
@@ -92343,28 +92498,28 @@
       "part": "node T7",
       "material": "PCTG",
       "face": "angled face down (-0.67, +0.23, -0.71)",
-      "inplane": 0.472,
-      "layer": 0.654,
+      "inplane": 0.443,
+      "layer": 0.614,
       "ok": true,
       "feature": "socket HU--T7 (j end) pull-out",
       "fix": null
      },
      {
-      "part": "node B3",
+      "part": "node RB",
       "material": "PCTG",
-      "face": "angled face down (+0.26, -0.00, +0.97)",
-      "inplane": 0.309,
-      "layer": 0.528,
+      "face": "angled face down (+0.61, -0.37, -0.70)",
+      "inplane": 0.387,
+      "layer": 0.593,
       "ok": true,
-      "feature": "socket CMB-B3 (j end) pull-out",
+      "feature": "socket CMB-RB (j end) pull-out",
       "fix": null
      },
      {
       "part": "motor pod 2",
       "material": "PCTG-CF",
       "face": "angled face down (+0.62, -0.75, +0.20)",
-      "inplane": 0.346,
-      "layer": 0.526,
+      "inplane": 0.347,
+      "layer": 0.527,
       "ok": true,
       "feature": "socket P1-B2 (i end) pull-out",
       "fix": null
@@ -92373,38 +92528,58 @@
       "part": "motor pod 3",
       "material": "PCTG-CF",
       "face": "angled face down (+0.62, +0.75, +0.20)",
-      "inplane": 0.346,
-      "layer": 0.526,
+      "inplane": 0.347,
+      "layer": 0.527,
       "ok": true,
       "feature": "socket P2-B4 (i end) pull-out",
-      "fix": null
-     },
-     {
-      "part": "node B7",
-      "material": "PCTG",
-      "face": "angled face down (-0.37, -0.93, +0.00)",
-      "inplane": 0.307,
-      "layer": 0.521,
-      "ok": true,
-      "feature": "socket B6-B7 (j end) pull-out",
       "fix": null
      },
      {
       "part": "core",
       "material": "PCTG-CF",
       "face": "angled face down (+0.92, -0.09, +0.38)",
-      "inplane": 0.342,
-      "layer": 0.499,
+      "inplane": 0.357,
+      "layer": 0.521,
       "ok": true,
       "feature": "socket KF+-CKT+ (j end) pull-out",
+      "fix": null
+     },
+     {
+      "part": "node CMB",
+      "material": "PCTG",
+      "face": "tail side down",
+      "inplane": 0.449,
+      "layer": 0.5,
+      "ok": true,
+      "feature": "socket CMB-B3 (i end) pull-out",
+      "fix": null
+     },
+     {
+      "part": "node B7",
+      "material": "PCTG",
+      "face": "angled face down (-0.37, -0.93, +0.00)",
+      "inplane": 0.294,
+      "layer": 0.479,
+      "ok": true,
+      "feature": "socket B6-B7 (j end) pull-out",
+      "fix": null
+     },
+     {
+      "part": "node RC",
+      "material": "PCTG",
+      "face": "angled face down (-0.57, -0.35, -0.74)",
+      "inplane": 0.372,
+      "layer": 0.475,
+      "ok": true,
+      "feature": "socket RC-RB (i end) pull-out",
       "fix": null
      },
      {
       "part": "node B2",
       "material": "PCTG",
       "face": "angled face down (+0.18, -0.18, +0.97)",
-      "inplane": 0.346,
-      "layer": 0.467,
+      "inplane": 0.347,
+      "layer": 0.469,
       "ok": true,
       "feature": "socket P1-B2 (j end) pull-out",
       "fix": null
@@ -92413,40 +92588,10 @@
       "part": "node B4",
       "material": "PCTG",
       "face": "angled face down (+0.18, +0.18, +0.97)",
-      "inplane": 0.346,
-      "layer": 0.467,
+      "inplane": 0.347,
+      "layer": 0.469,
       "ok": true,
       "feature": "socket P2-B4 (j end) pull-out",
-      "fix": null
-     },
-     {
-      "part": "node CMB+RB",
-      "material": "PCTG",
-      "face": "angled face down (-0.96, +0.00, -0.27)",
-      "inplane": 0.41,
-      "layer": 0.463,
-      "ok": true,
-      "feature": "socket RC-RB (j end) pull-out",
-      "fix": null
-     },
-     {
-      "part": "node CML+B0",
-      "material": "PCTG",
-      "face": "angled face down (-0.49, -0.84, -0.24)",
-      "inplane": 0.305,
-      "layer": 0.396,
-      "ok": true,
-      "feature": "socket B7-B0 (j end) pull-out",
-      "fix": null
-     },
-     {
-      "part": "node CMR+B6",
-      "material": "PCTG",
-      "face": "angled face down (-0.49, +0.84, -0.24)",
-      "inplane": 0.305,
-      "layer": 0.396,
-      "ok": true,
-      "feature": "socket B6-B7 (i end) pull-out",
       "fix": null
      },
      {
@@ -92454,9 +92599,9 @@
       "material": "PCTG",
       "face": "left side down",
       "inplane": 0.362,
-      "layer": 0.362,
+      "layer": 0.364,
       "ok": true,
-      "feature": "seat latch (the build's own capacity, stated across the layers)",
+      "feature": "socket KF--CKT- (i end) pull-out",
       "fix": null
      },
      {
@@ -92470,41 +92615,51 @@
       "fix": null
      },
      {
-      "part": "node RC",
+      "part": "node B0",
       "material": "PCTG",
-      "face": "angled face down (-0.57, -0.35, -0.74)",
-      "inplane": 0.277,
+      "face": "angled face down (-0.18, -0.19, +0.97)",
+      "inplane": 0.28,
       "layer": 0.354,
       "ok": true,
-      "feature": "socket RC-RB (i end) pull-out",
+      "feature": "socket P0-B0 (j end) end moment",
+      "fix": null
+     },
+     {
+      "part": "node B6",
+      "material": "PCTG",
+      "face": "angled face down (-0.18, +0.19, +0.97)",
+      "inplane": 0.28,
+      "layer": 0.354,
+      "ok": true,
+      "feature": "socket P3-B6 (j end) end moment",
       "fix": null
      },
      {
       "part": "node T3",
       "material": "PCTG",
       "face": "angled face down (+0.60, -0.38, -0.71)",
-      "inplane": 0.24,
-      "layer": 0.319,
+      "inplane": 0.242,
+      "layer": 0.273,
       "ok": true,
-      "feature": "socket T3-B3 (i end) pull-out",
+      "feature": "socket T3-RB (i end) pull-out",
       "fix": null
      },
      {
       "part": "node T4",
       "material": "PCTG",
       "face": "angled face down (+0.60, +0.38, -0.71)",
-      "inplane": 0.24,
-      "layer": 0.319,
+      "inplane": 0.242,
+      "layer": 0.273,
       "ok": true,
-      "feature": "socket B3-T4 (j end) pull-out",
+      "feature": "socket RB-T4 (j end) pull-out",
       "fix": null
      },
      {
       "part": "motor pod 1",
       "material": "PCTG-CF",
       "face": "angled face down (-0.62, -0.75, +0.20)",
-      "inplane": 0.2,
-      "layer": 0.292,
+      "inplane": 0.187,
+      "layer": 0.272,
       "ok": true,
       "feature": "socket P0-B0 (i end) end moment",
       "fix": null
@@ -92513,8 +92668,8 @@
       "part": "motor pod 4",
       "material": "PCTG-CF",
       "face": "angled face down (-0.62, +0.75, +0.20)",
-      "inplane": 0.2,
-      "layer": 0.292,
+      "inplane": 0.187,
+      "layer": 0.272,
       "ok": true,
       "feature": "socket P3-B6 (i end) end moment",
       "fix": null
@@ -92523,8 +92678,8 @@
       "part": "node B1",
       "material": "PCTG",
       "face": "angled face down (-0.01, -0.26, +0.97)",
-      "inplane": 0.187,
-      "layer": 0.248,
+      "inplane": 0.183,
+      "layer": 0.242,
       "ok": true,
       "feature": "socket B1-T2 (i end) pull-out",
       "fix": null
@@ -92533,38 +92688,18 @@
       "part": "node B5",
       "material": "PCTG",
       "face": "angled face down (-0.01, +0.26, +0.97)",
-      "inplane": 0.187,
-      "layer": 0.248,
+      "inplane": 0.183,
+      "layer": 0.242,
       "ok": true,
       "feature": "socket T5-B5 (j end) pull-out",
-      "fix": null
-     },
-     {
-      "part": "node T2",
-      "material": "PCTG",
-      "face": "angled face down (-0.28, -0.28, -0.92)",
-      "inplane": 0.187,
-      "layer": 0.211,
-      "ok": true,
-      "feature": "socket B1-T2 (j end) pull-out",
-      "fix": null
-     },
-     {
-      "part": "node T5",
-      "material": "PCTG",
-      "face": "angled face down (-0.28, +0.28, -0.92)",
-      "inplane": 0.187,
-      "layer": 0.21,
-      "ok": true,
-      "feature": "socket T5-B5 (i end) pull-out",
       "fix": null
      },
      {
       "part": "node T1",
       "material": "PCTG",
       "face": "angled face down (+0.41, -0.41, -0.81)",
-      "inplane": 0.123,
-      "layer": 0.184,
+      "inplane": 0.137,
+      "layer": 0.234,
       "ok": true,
       "feature": "socket B0-T1 (j end) pull-out",
       "fix": null
@@ -92573,10 +92708,50 @@
       "part": "node T6",
       "material": "PCTG",
       "face": "angled face down (+0.41, +0.41, -0.81)",
-      "inplane": 0.123,
-      "layer": 0.184,
+      "inplane": 0.137,
+      "layer": 0.234,
       "ok": true,
       "feature": "socket T6-B6 (i end) pull-out",
+      "fix": null
+     },
+     {
+      "part": "node CML",
+      "material": "PCTG",
+      "face": "angled face down (+0.49, +0.85, -0.17)",
+      "inplane": 0.138,
+      "layer": 0.215,
+      "ok": true,
+      "feature": "socket CML-B0 (i end) end moment",
+      "fix": null
+     },
+     {
+      "part": "node CMR",
+      "material": "PCTG",
+      "face": "angled face down (+0.49, -0.85, -0.17)",
+      "inplane": 0.138,
+      "layer": 0.215,
+      "ok": true,
+      "feature": "socket CMR-B6 (i end) end moment",
+      "fix": null
+     },
+     {
+      "part": "node T2",
+      "material": "PCTG",
+      "face": "angled face down (-0.28, -0.28, -0.92)",
+      "inplane": 0.183,
+      "layer": 0.206,
+      "ok": true,
+      "feature": "socket B1-T2 (j end) pull-out",
+      "fix": null
+     },
+     {
+      "part": "node T5",
+      "material": "PCTG",
+      "face": "angled face down (-0.28, +0.28, -0.92)",
+      "inplane": 0.183,
+      "layer": 0.206,
+      "ok": true,
+      "feature": "socket T5-B5 (i end) pull-out",
       "fix": null
      }
     ],
@@ -92592,7 +92767,7 @@
       "loads": [
        {
         "dir": [
-         -0.65,
+         -0.64,
          -0.74,
          0.21
         ],
@@ -92601,13 +92776,13 @@
          -0.01,
          -1.0
         ],
-        "value": 187.4,
+        "value": 185.1,
         "unit": "N"
        },
        {
         "dir": [
          0.6,
-         0.78,
+         0.77,
          -0.2
         ],
         "dir_print": [
@@ -92615,21 +92790,21 @@
          0.0,
          1.0
         ],
-        "value": 142.8,
+        "value": 143.6,
         "unit": "N"
        },
        {
         "dir": [
          0.82,
-         0.34,
-         -0.46
+         0.37,
+         -0.44
         ],
         "dir_print": [
-         0.41,
-         0.29,
-         0.86
+         0.4,
+         0.27,
+         0.88
         ],
-        "value": 8.5,
+        "value": 9.7,
         "unit": "N"
        }
       ]
@@ -92654,7 +92829,7 @@
          0.0,
          1.0
         ],
-        "value": 602.0,
+        "value": 585.9,
         "unit": "N"
        },
        {
@@ -92668,21 +92843,21 @@
          -0.0,
          -1.0
         ],
-        "value": 452.8,
+        "value": 454.1,
         "unit": "N"
        },
        {
         "dir": [
-         -0.02,
-         0.99,
-         -0.15
+         -0.17,
+         0.97,
+         -0.17
         ],
         "dir_print": [
-         0.61,
+         0.49,
          -0.01,
-         0.79
+         0.87
         ],
-        "value": 43.9,
+        "value": 54.0,
         "unit": "N"
        }
       ]
@@ -92707,7 +92882,7 @@
          0.0,
          1.0
         ],
-        "value": 601.8,
+        "value": 585.8,
         "unit": "N"
        },
        {
@@ -92721,21 +92896,21 @@
          -0.0,
          -1.0
         ],
-        "value": 452.8,
+        "value": 454.1,
         "unit": "N"
        },
        {
         "dir": [
-         -0.02,
-         -0.99,
-         -0.15
+         -0.17,
+         -0.97,
+         -0.17
         ],
         "dir_print": [
-         -0.62,
+         -0.49,
          -0.01,
-         0.79
+         0.87
         ],
-        "value": 43.9,
+        "value": 53.9,
         "unit": "N"
        }
       ]
@@ -92751,7 +92926,7 @@
       "loads": [
        {
         "dir": [
-         -0.65,
+         -0.64,
          0.74,
          0.21
         ],
@@ -92760,13 +92935,13 @@
          -0.01,
          -1.0
         ],
-        "value": 187.3,
+        "value": 185.1,
         "unit": "N"
        },
        {
         "dir": [
          0.6,
-         -0.78,
+         -0.77,
          -0.2
         ],
         "dir_print": [
@@ -92774,21 +92949,21 @@
          0.0,
          1.0
         ],
-        "value": 142.8,
+        "value": 143.6,
         "unit": "N"
        },
        {
         "dir": [
          0.82,
-         -0.34,
-         -0.46
+         -0.37,
+         -0.44
         ],
         "dir_print": [
-         -0.41,
-         0.29,
-         0.86
+         -0.4,
+         0.27,
+         0.88
         ],
-        "value": 8.5,
+        "value": 9.7,
         "unit": "N"
        }
       ]
@@ -92813,7 +92988,7 @@
          -0.31,
          0.86
         ],
-        "value": 773.0,
+        "value": 807.8,
         "unit": "N"
        },
        {
@@ -92827,7 +93002,7 @@
          -0.01,
          -0.89
         ],
-        "value": 690.9,
+        "value": 723.5,
         "unit": "N"
        },
        {
@@ -92841,7 +93016,7 @@
          1.0,
          0.03
         ],
-        "value": 658.5,
+        "value": 638.1,
         "unit": "N"
        }
       ]
@@ -92866,7 +93041,7 @@
          -0.07,
          -0.68
         ],
-        "value": 1026.5,
+        "value": 974.0,
         "unit": "N"
        },
        {
@@ -92880,7 +93055,7 @@
          -0.02,
          1.0
         ],
-        "value": 1026.2,
+        "value": 973.7,
         "unit": "N"
        },
        {
@@ -92894,7 +93069,7 @@
          0.78,
          -0.0
         ],
-        "value": 868.6,
+        "value": 832.5,
         "unit": "N"
        }
       ]
@@ -92919,7 +93094,7 @@
          0.75,
          -0.16
         ],
-        "value": 773.0,
+        "value": 807.8,
         "unit": "N"
        },
        {
@@ -92933,21 +93108,21 @@
          -0.76,
          -0.17
         ],
-        "value": 690.9,
+        "value": 723.5,
         "unit": "N"
        },
        {
         "dir": [
-         -0.66,
-         -0.17,
-         0.73
+         0.67,
+         -0.52,
+         0.53
         ],
         "dir_print": [
-         -0.66,
-         0.73,
-         0.17
+         0.67,
+         0.53,
+         0.52
         ],
-        "value": 623.4,
+        "value": 616.5,
         "unit": "N"
        }
       ]
@@ -92961,20 +93136,6 @@
        44.0
       ],
       "loads": [
-       {
-        "dir": [
-         0.0,
-         0.96,
-         0.26
-        ],
-        "dir_print": [
-         -0.26,
-         0.0,
-         -0.96
-        ],
-        "value": 163.1,
-        "unit": "N"
-       },
        {
         "dir": [
          -0.78,
@@ -92991,13 +93152,27 @@
        },
        {
         "dir": [
-         -1.0,
-         0.0,
-         0.0
+         0.7,
+         -0.68,
+         0.23
         ],
         "dir_print": [
-         -0.0,
-         -1.0,
+         -0.23,
+         0.7,
+         0.68
+        ],
+        "value": 163.1,
+        "unit": "N"
+       },
+       {
+        "dir": [
+         -0.98,
+         0.0,
+         0.22
+        ],
+        "dir_print": [
+         -0.22,
+         -0.98,
          -0.0
         ],
         "value": 163.1,
@@ -93007,21 +93182,21 @@
      }
     ],
     "t3": [
-     0.472,
-     0.713
+     0.449,
+     0.766
     ],
     "crash": [
      [
-      2.199,
-      2.783,
-      1.217,
-      2.778
+      2.157,
+      2.812,
+      1.215,
+      2.777
      ],
      [
-      2.116,
-      2.69,
-      1.217,
-      2.727
+      2.141,
+      2.612,
+      1.215,
+      2.777
      ]
     ],
     "fails": []
@@ -93029,8 +93204,55 @@
   ]
  },
  "overnight": {
-  "lede": "The Scout is drawn and solid-checked, every printed part: 745.6 g, 6.10 min hover, every electronic on a drawn mount at its maker's size, every one of the 48 screws with room for its head and a straight key path (48 of 48). Carbon to buy: 5 packs of the 3 mm tube, the spare included. Nothing in the checks blocks printing, but the slicer has to confirm the supports on core (about 47 g of supports for 83 g), camera cradle (about 5 g of supports for 6 g), node B1 (about 2 g of supports for 6 g), node B5 (about 2 g of supports for 6 g); 29 part sizes are not published by the makers, so print the coupons first and measure. Topology: node B7 prints as the topology result; every other part stays drawn, because its topology result failed the solid check, had walls under 2 mm, broke the left-right mirror or was no stronger.",
+  "lede": "The Scout is drawn and solid-checked, every printed part: 745.6 g, 6.10 min hover, every electronic on a drawn mount at its maker's size, every one of the 44 screws with room for its head and a straight key path (44 of 44). Carbon to buy: 5 packs of the 3 mm tube, the spare included. Nothing in the checks blocks printing, but the slicer has to confirm the supports on core (about 47 g of supports for 83 g), camera cradle (about 5 g of supports for 6 g), node B1 (about 2 g of supports for 6 g), node B5 (about 2 g of supports for 6 g); 29 part sizes are not published by the makers, so print the coupons first and measure. Topology: node B7 prints as the topology result; every other part stays drawn, because its topology result failed the solid check, had walls under 2 mm, broke the left-right mirror or was no stronger.",
   "groups": [
+   {
+    "title": "Rods back where lighter (3 Dec)",
+    "wide": true,
+    "svg": "<div style=\"display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px\"><div><svg viewBox=\"0 0 340 485\" width=\"100%\" role=\"img\" aria-label=\"Scout frame, the spans now carbon in pink\" style=\"max-width:420px;display:block;margin:4px auto\"><text x=\"14\" y=\"11\" font-size=\"11\" fill=\"var(--mut)\">Scout: from above</text><line x1=\"171.1\" y1=\"170.9\" x2=\"315.6\" y2=\"20.1\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"171.1\" y1=\"170.9\" x2=\"14.1\" y2=\"20.1\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"171.1\" y1=\"170.9\" x2=\"14.1\" y2=\"321.6\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"171.1\" y1=\"170.9\" x2=\"315.6\" y2=\"321.6\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"171.1\" y1=\"170.9\" x2=\"164.9\" y2=\"20.1\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"171.1\" y1=\"170.9\" x2=\"14.1\" y2=\"170.9\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"171.1\" y1=\"170.9\" x2=\"164.9\" y2=\"321.6\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"171.1\" y1=\"170.9\" x2=\"315.6\" y2=\"170.9\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"315.6\" y1=\"20.1\" x2=\"164.9\" y2=\"20.1\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"164.9\" y1=\"20.1\" x2=\"14.1\" y2=\"20.1\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"164.9\" y1=\"20.1\" x2=\"164.9\" y2=\"32.5\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"315.6\" y1=\"20.1\" x2=\"325.9\" y2=\"170.9\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"315.6\" y1=\"20.1\" x2=\"303.2\" y2=\"32.5\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"315.6\" y1=\"20.1\" x2=\"164.9\" y2=\"32.5\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"303.2\" y1=\"32.5\" x2=\"164.9\" y2=\"32.5\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"164.9\" y1=\"32.5\" x2=\"26.5\" y2=\"32.5\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"14.1\" y1=\"20.1\" x2=\"14.1\" y2=\"170.9\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"14.1\" y1=\"170.9\" x2=\"14.1\" y2=\"321.6\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"14.1\" y1=\"170.9\" x2=\"26.5\" y2=\"170.9\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"14.1\" y1=\"20.1\" x2=\"164.9\" y2=\"32.5\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"14.1\" y1=\"20.1\" x2=\"26.5\" y2=\"32.5\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"14.1\" y1=\"20.1\" x2=\"26.5\" y2=\"170.9\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"26.5\" y1=\"32.5\" x2=\"26.5\" y2=\"170.9\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"26.5\" y1=\"170.9\" x2=\"26.5\" y2=\"309.2\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"14.1\" y1=\"321.6\" x2=\"164.9\" y2=\"321.6\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"164.9\" y1=\"321.6\" x2=\"315.6\" y2=\"321.6\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"164.9\" y1=\"321.6\" x2=\"164.9\" y2=\"309.2\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"14.1\" y1=\"321.6\" x2=\"26.5\" y2=\"170.9\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"14.1\" y1=\"321.6\" x2=\"26.5\" y2=\"309.2\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"14.1\" y1=\"321.6\" x2=\"164.9\" y2=\"309.2\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"26.5\" y1=\"309.2\" x2=\"164.9\" y2=\"309.2\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"164.9\" y1=\"309.2\" x2=\"303.2\" y2=\"309.2\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"315.6\" y1=\"321.6\" x2=\"315.6\" y2=\"170.9\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"315.6\" y1=\"170.9\" x2=\"315.6\" y2=\"20.1\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"315.6\" y1=\"321.6\" x2=\"164.9\" y2=\"309.2\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"315.6\" y1=\"321.6\" x2=\"303.2\" y2=\"309.2\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"315.6\" y1=\"321.6\" x2=\"325.9\" y2=\"170.9\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"303.2\" y1=\"309.2\" x2=\"325.9\" y2=\"170.9\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"325.9\" y1=\"170.9\" x2=\"303.2\" y2=\"32.5\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"239.2\" y1=\"96.5\" x2=\"325.9\" y2=\"170.9\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"239.2\" y1=\"245.2\" x2=\"325.9\" y2=\"170.9\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"239.2\" y1=\"96.5\" x2=\"303.2\" y2=\"32.5\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"239.2\" y1=\"245.2\" x2=\"303.2\" y2=\"309.2\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"239.2\" y1=\"96.5\" x2=\"164.9\" y2=\"32.5\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"239.2\" y1=\"245.2\" x2=\"164.9\" y2=\"309.2\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"90.2\" y1=\"96.2\" x2=\"164.9\" y2=\"32.5\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"90.2\" y1=\"245.6\" x2=\"164.9\" y2=\"309.2\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"90.2\" y1=\"96.2\" x2=\"26.5\" y2=\"32.5\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"90.2\" y1=\"245.6\" x2=\"26.5\" y2=\"309.2\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"90.2\" y1=\"96.2\" x2=\"26.5\" y2=\"170.9\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"90.2\" y1=\"245.6\" x2=\"26.5\" y2=\"170.9\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"164.9\" y1=\"32.5\" x2=\"164.9\" y2=\"152.3\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"164.9\" y1=\"309.2\" x2=\"164.9\" y2=\"189.5\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"193.8\" y1=\"170.9\" x2=\"268.1\" y2=\"170.9\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"195.8\" y1=\"152.3\" x2=\"268.1\" y2=\"158.5\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"195.8\" y1=\"189.5\" x2=\"268.1\" y2=\"183.3\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"239.2\" y1=\"96.5\" x2=\"183.5\" y2=\"152.3\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"90.2\" y1=\"96.2\" x2=\"146.3\" y2=\"152.3\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"90.2\" y1=\"245.6\" x2=\"146.3\" y2=\"189.5\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"239.2\" y1=\"245.2\" x2=\"183.5\" y2=\"189.5\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"171.1\" y1=\"170.9\" x2=\"193.8\" y2=\"170.9\" stroke=\"var(--pink)\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"171.1\" y1=\"170.9\" x2=\"131.8\" y2=\"170.9\" stroke=\"var(--pink)\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"26.5\" y1=\"170.9\" x2=\"76.1\" y2=\"157.4\" stroke=\"var(--pink)\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"26.5\" y1=\"170.9\" x2=\"76.1\" y2=\"184.3\" stroke=\"var(--pink)\" stroke-width=\"4\" stroke-linecap=\"round\"/><text x=\"187.4\" y=\"165.9\" font-size=\"10\" fill=\"var(--pink)\">R0-CR0</text><text x=\"156.4\" y=\"165.9\" font-size=\"10\" fill=\"var(--pink)\">R0-CR2</text><text x=\"56.3\" y=\"159.2\" font-size=\"10\" fill=\"var(--pink)\">B3-CQ</text><text x=\"56.3\" y=\"172.6\" font-size=\"10\" fill=\"var(--pink)\">B3-CQr</text><text x=\"14\" y=\"353\" font-size=\"11\" fill=\"var(--mut)\">from the side</text><line x1=\"171.1\" y1=\"365.9\" x2=\"315.6\" y2=\"365.9\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"171.1\" y1=\"365.9\" x2=\"14.1\" y2=\"365.9\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"171.1\" y1=\"365.9\" x2=\"14.1\" y2=\"365.9\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"171.1\" y1=\"365.9\" x2=\"315.6\" y2=\"365.9\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"171.1\" y1=\"365.9\" x2=\"164.9\" y2=\"365.9\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"171.1\" y1=\"365.9\" x2=\"14.1\" y2=\"365.9\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"171.1\" y1=\"365.9\" x2=\"164.9\" y2=\"365.9\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"171.1\" y1=\"365.9\" x2=\"315.6\" y2=\"365.9\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"315.6\" y1=\"365.9\" x2=\"164.9\" y2=\"365.9\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"164.9\" y1=\"365.9\" x2=\"14.1\" y2=\"365.9\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"164.9\" y1=\"365.9\" x2=\"164.9\" y2=\"467.0\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"315.6\" y1=\"365.9\" x2=\"325.9\" y2=\"467.0\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"315.6\" y1=\"365.9\" x2=\"303.2\" y2=\"467.0\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"315.6\" y1=\"365.9\" x2=\"164.9\" y2=\"467.0\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"303.2\" y1=\"467.0\" x2=\"164.9\" y2=\"467.0\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"164.9\" y1=\"467.0\" x2=\"26.5\" y2=\"467.0\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"14.1\" y1=\"365.9\" x2=\"14.1\" y2=\"365.9\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"14.1\" y1=\"365.9\" x2=\"14.1\" y2=\"365.9\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"14.1\" y1=\"365.9\" x2=\"26.5\" y2=\"467.0\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"14.1\" y1=\"365.9\" x2=\"164.9\" y2=\"467.0\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"14.1\" y1=\"365.9\" x2=\"26.5\" y2=\"467.0\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"14.1\" y1=\"365.9\" x2=\"26.5\" y2=\"467.0\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"26.5\" y1=\"467.0\" x2=\"26.5\" y2=\"467.0\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"26.5\" y1=\"467.0\" x2=\"26.5\" y2=\"467.0\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"14.1\" y1=\"365.9\" x2=\"164.9\" y2=\"365.9\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"164.9\" y1=\"365.9\" x2=\"315.6\" y2=\"365.9\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"164.9\" y1=\"365.9\" x2=\"164.9\" y2=\"467.0\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"14.1\" y1=\"365.9\" x2=\"26.5\" y2=\"467.0\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"14.1\" y1=\"365.9\" x2=\"26.5\" y2=\"467.0\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"14.1\" y1=\"365.9\" x2=\"164.9\" y2=\"467.0\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"26.5\" y1=\"467.0\" x2=\"164.9\" y2=\"467.0\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"164.9\" y1=\"467.0\" x2=\"303.2\" y2=\"467.0\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"315.6\" y1=\"365.9\" x2=\"315.6\" y2=\"365.9\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"315.6\" y1=\"365.9\" x2=\"315.6\" y2=\"365.9\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"315.6\" y1=\"365.9\" x2=\"164.9\" y2=\"467.0\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"315.6\" y1=\"365.9\" x2=\"303.2\" y2=\"467.0\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"315.6\" y1=\"365.9\" x2=\"325.9\" y2=\"467.0\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"303.2\" y1=\"467.0\" x2=\"325.9\" y2=\"467.0\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"325.9\" y1=\"467.0\" x2=\"303.2\" y2=\"467.0\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"239.2\" y1=\"411.0\" x2=\"325.9\" y2=\"467.0\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"239.2\" y1=\"411.0\" x2=\"325.9\" y2=\"467.0\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"239.2\" y1=\"411.0\" x2=\"303.2\" y2=\"467.0\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"239.2\" y1=\"411.0\" x2=\"303.2\" y2=\"467.0\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"239.2\" y1=\"411.0\" x2=\"164.9\" y2=\"467.0\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"239.2\" y1=\"411.0\" x2=\"164.9\" y2=\"467.0\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"90.2\" y1=\"411.0\" x2=\"164.9\" y2=\"467.0\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"90.2\" y1=\"411.0\" x2=\"164.9\" y2=\"467.0\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"90.2\" y1=\"411.0\" x2=\"26.5\" y2=\"467.0\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"90.2\" y1=\"411.0\" x2=\"26.5\" y2=\"467.0\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"90.2\" y1=\"411.0\" x2=\"26.5\" y2=\"467.0\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"90.2\" y1=\"411.0\" x2=\"26.5\" y2=\"467.0\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"164.9\" y1=\"467.0\" x2=\"164.9\" y2=\"425.7\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"164.9\" y1=\"467.0\" x2=\"164.9\" y2=\"425.7\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"193.8\" y1=\"419.6\" x2=\"268.1\" y2=\"423.7\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"195.8\" y1=\"425.7\" x2=\"268.1\" y2=\"436.1\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"195.8\" y1=\"425.7\" x2=\"268.1\" y2=\"436.1\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"239.2\" y1=\"411.0\" x2=\"183.5\" y2=\"423.7\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"90.2\" y1=\"411.0\" x2=\"146.3\" y2=\"423.7\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"90.2\" y1=\"411.0\" x2=\"146.3\" y2=\"423.7\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"239.2\" y1=\"411.0\" x2=\"183.5\" y2=\"423.7\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"171.1\" y1=\"365.9\" x2=\"193.8\" y2=\"394.8\" stroke=\"var(--pink)\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"171.1\" y1=\"365.9\" x2=\"131.8\" y2=\"394.8\" stroke=\"var(--pink)\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"26.5\" y1=\"467.0\" x2=\"76.1\" y2=\"412.3\" stroke=\"var(--pink)\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"26.5\" y1=\"467.0\" x2=\"76.1\" y2=\"412.3\" stroke=\"var(--pink)\" stroke-width=\"4\" stroke-linecap=\"round\"/><text x=\"187.4\" y=\"375.3\" font-size=\"10\" fill=\"var(--pink)\">R0-CR0</text><text x=\"156.4\" y=\"375.3\" font-size=\"10\" fill=\"var(--pink)\">R0-CR2</text><text x=\"56.3\" y=\"434.7\" font-size=\"10\" fill=\"var(--pink)\">B3-CQ</text><text x=\"56.3\" y=\"434.7\" font-size=\"10\" fill=\"var(--pink)\">B3-CQr</text></svg></div><div><svg viewBox=\"0 0 340 434\" width=\"100%\" role=\"img\" aria-label=\"Overseer frame, the spans now carbon in pink\" style=\"max-width:420px;display:block;margin:4px auto\"><text x=\"14\" y=\"11\" font-size=\"11\" fill=\"var(--mut)\">Overseer: from above</text><line x1=\"326.0\" y1=\"99.5\" x2=\"246.5\" y2=\"20.0\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"246.5\" y1=\"20.0\" x2=\"61.8\" y2=\"20.0\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"61.8\" y1=\"20.0\" x2=\"14.0\" y2=\"67.8\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"14.0\" y1=\"67.8\" x2=\"14.0\" y2=\"157.2\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"14.0\" y1=\"157.2\" x2=\"14.0\" y2=\"246.6\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"14.0\" y1=\"246.6\" x2=\"61.8\" y2=\"294.4\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"61.8\" y1=\"294.4\" x2=\"246.5\" y2=\"294.4\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"246.5\" y1=\"294.4\" x2=\"326.0\" y2=\"214.9\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"154.2\" y1=\"157.2\" x2=\"326.0\" y2=\"99.5\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"154.2\" y1=\"157.2\" x2=\"246.5\" y2=\"20.0\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"154.2\" y1=\"157.2\" x2=\"61.8\" y2=\"20.0\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"154.2\" y1=\"157.2\" x2=\"14.0\" y2=\"67.8\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"154.2\" y1=\"157.2\" x2=\"14.0\" y2=\"246.6\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"154.2\" y1=\"157.2\" x2=\"61.8\" y2=\"294.4\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"154.2\" y1=\"157.2\" x2=\"246.5\" y2=\"294.4\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"154.2\" y1=\"157.2\" x2=\"326.0\" y2=\"214.9\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"154.2\" y1=\"157.2\" x2=\"14.0\" y2=\"157.2\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"326.0\" y1=\"99.5\" x2=\"286.2\" y2=\"59.8\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"286.2\" y1=\"59.8\" x2=\"246.5\" y2=\"20.0\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"286.2\" y1=\"59.8\" x2=\"154.2\" y2=\"20.0\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"246.5\" y1=\"20.0\" x2=\"154.2\" y2=\"20.0\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"154.2\" y1=\"20.0\" x2=\"61.8\" y2=\"20.0\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"154.2\" y1=\"20.0\" x2=\"37.9\" y2=\"43.9\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"61.8\" y1=\"20.0\" x2=\"37.9\" y2=\"43.9\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"37.9\" y1=\"43.9\" x2=\"14.0\" y2=\"67.8\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"37.9\" y1=\"43.9\" x2=\"14.0\" y2=\"157.2\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"14.0\" y1=\"67.8\" x2=\"14.0\" y2=\"157.2\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"14.0\" y1=\"157.2\" x2=\"14.0\" y2=\"246.6\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"14.0\" y1=\"157.2\" x2=\"37.9\" y2=\"270.5\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"14.0\" y1=\"246.6\" x2=\"37.9\" y2=\"270.5\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"37.9\" y1=\"270.5\" x2=\"61.8\" y2=\"294.4\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"37.9\" y1=\"270.5\" x2=\"154.2\" y2=\"294.4\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"61.8\" y1=\"294.4\" x2=\"154.2\" y2=\"294.4\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"154.2\" y1=\"294.4\" x2=\"246.5\" y2=\"294.4\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"154.2\" y1=\"294.4\" x2=\"286.2\" y2=\"254.6\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"246.5\" y1=\"294.4\" x2=\"286.2\" y2=\"254.6\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"286.2\" y1=\"254.6\" x2=\"326.0\" y2=\"214.9\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"286.2\" y1=\"254.6\" x2=\"325.6\" y2=\"157.2\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"326.0\" y1=\"214.9\" x2=\"325.6\" y2=\"157.2\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"325.6\" y1=\"157.2\" x2=\"326.0\" y2=\"99.5\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"325.6\" y1=\"157.2\" x2=\"286.2\" y2=\"59.8\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"280.1\" y1=\"70.4\" x2=\"326.0\" y2=\"99.5\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"280.1\" y1=\"70.4\" x2=\"154.2\" y2=\"20.0\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"280.1\" y1=\"244.0\" x2=\"326.0\" y2=\"214.9\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"280.1\" y1=\"244.0\" x2=\"154.2\" y2=\"294.4\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"22.7\" y1=\"157.2\" x2=\"14.0\" y2=\"67.8\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"22.7\" y1=\"157.2\" x2=\"14.0\" y2=\"246.6\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"22.7\" y1=\"157.2\" x2=\"14.0\" y2=\"157.2\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"219.6\" y1=\"91.7\" x2=\"177.2\" y2=\"143.0\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"219.6\" y1=\"91.7\" x2=\"286.2\" y2=\"59.8\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"219.6\" y1=\"91.7\" x2=\"177.2\" y2=\"143.0\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"88.7\" y1=\"91.7\" x2=\"131.1\" y2=\"143.0\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"88.7\" y1=\"91.7\" x2=\"37.9\" y2=\"43.9\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"88.7\" y1=\"91.7\" x2=\"131.1\" y2=\"143.0\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"88.7\" y1=\"222.7\" x2=\"131.1\" y2=\"171.4\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"88.7\" y1=\"222.7\" x2=\"37.9\" y2=\"270.5\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"88.7\" y1=\"222.7\" x2=\"131.1\" y2=\"171.4\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"219.6\" y1=\"222.7\" x2=\"177.2\" y2=\"171.4\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"219.6\" y1=\"222.7\" x2=\"286.2\" y2=\"254.6\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"219.6\" y1=\"222.7\" x2=\"177.2\" y2=\"171.4\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"154.2\" y1=\"157.2\" x2=\"177.2\" y2=\"143.0\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"154.2\" y1=\"157.2\" x2=\"131.1\" y2=\"143.0\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"154.2\" y1=\"157.2\" x2=\"131.1\" y2=\"171.4\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"154.2\" y1=\"157.2\" x2=\"177.2\" y2=\"171.4\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"154.2\" y1=\"20.0\" x2=\"154.2\" y2=\"143.0\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"154.2\" y1=\"294.4\" x2=\"154.2\" y2=\"171.4\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"325.6\" y1=\"157.2\" x2=\"177.2\" y2=\"157.2\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"79.5\" y1=\"157.2\" x2=\"154.2\" y2=\"157.2\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"79.5\" y1=\"157.2\" x2=\"131.1\" y2=\"143.0\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"79.5\" y1=\"157.2\" x2=\"131.1\" y2=\"171.4\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"117.8\" y1=\"146.4\" x2=\"131.1\" y2=\"149.3\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"117.8\" y1=\"146.4\" x2=\"131.1\" y2=\"149.3\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"77.1\" y1=\"149.3\" x2=\"131.1\" y2=\"143.0\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"53.5\" y1=\"125.8\" x2=\"14.0\" y2=\"157.2\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"53.5\" y1=\"133.6\" x2=\"14.0\" y2=\"157.2\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"22.7\" y1=\"157.2\" x2=\"53.5\" y2=\"133.6\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"117.8\" y1=\"168.0\" x2=\"131.1\" y2=\"165.1\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"117.8\" y1=\"168.0\" x2=\"131.1\" y2=\"165.1\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"77.1\" y1=\"165.1\" x2=\"131.1\" y2=\"171.4\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"53.5\" y1=\"188.6\" x2=\"14.0\" y2=\"157.2\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"53.5\" y1=\"180.8\" x2=\"14.0\" y2=\"157.2\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"22.7\" y1=\"157.2\" x2=\"53.5\" y2=\"180.8\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"293.9\" y1=\"145.4\" x2=\"154.2\" y2=\"157.2\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"293.9\" y1=\"145.4\" x2=\"326.0\" y2=\"99.5\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"285.3\" y1=\"142.5\" x2=\"325.6\" y2=\"157.2\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"293.9\" y1=\"145.4\" x2=\"177.2\" y2=\"157.2\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"285.3\" y1=\"142.5\" x2=\"177.2\" y2=\"149.3\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"285.3\" y1=\"142.5\" x2=\"286.2\" y2=\"59.8\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"285.3\" y1=\"142.5\" x2=\"326.0\" y2=\"99.5\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"293.9\" y1=\"169.0\" x2=\"154.2\" y2=\"157.2\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"293.9\" y1=\"169.0\" x2=\"326.0\" y2=\"214.9\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"285.3\" y1=\"171.9\" x2=\"325.6\" y2=\"157.2\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"293.9\" y1=\"169.0\" x2=\"177.2\" y2=\"157.2\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"285.3\" y1=\"171.9\" x2=\"177.2\" y2=\"165.1\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"285.3\" y1=\"171.9\" x2=\"286.2\" y2=\"254.6\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"285.3\" y1=\"171.9\" x2=\"326.0\" y2=\"214.9\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"280.1\" y1=\"70.4\" x2=\"286.2\" y2=\"59.8\" stroke=\"var(--pink)\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"280.1\" y1=\"244.0\" x2=\"286.2\" y2=\"254.6\" stroke=\"var(--pink)\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"22.7\" y1=\"157.2\" x2=\"14.0\" y2=\"157.2\" stroke=\"var(--pink)\" stroke-width=\"4\" stroke-linecap=\"round\"/><text x=\"288.2\" y=\"60.1\" font-size=\"10\" fill=\"var(--pink)\">CML-B0</text><text x=\"288.2\" y=\"244.3\" font-size=\"10\" fill=\"var(--pink)\">CMR-B6</text><text x=\"23.4\" y=\"152.2\" font-size=\"10\" fill=\"var(--pink)\">CMB-RB</text><text x=\"14\" y=\"325\" font-size=\"11\" fill=\"var(--mut)\">from the side</text><line x1=\"326.0\" y1=\"338.4\" x2=\"246.5\" y2=\"338.4\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"246.5\" y1=\"338.4\" x2=\"61.8\" y2=\"338.4\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"61.8\" y1=\"338.4\" x2=\"14.0\" y2=\"338.4\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"14.0\" y1=\"338.4\" x2=\"14.0\" y2=\"338.4\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"14.0\" y1=\"338.4\" x2=\"14.0\" y2=\"338.4\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"14.0\" y1=\"338.4\" x2=\"61.8\" y2=\"338.4\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"61.8\" y1=\"338.4\" x2=\"246.5\" y2=\"338.4\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"246.5\" y1=\"338.4\" x2=\"326.0\" y2=\"338.4\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"154.2\" y1=\"338.4\" x2=\"326.0\" y2=\"338.4\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"154.2\" y1=\"338.4\" x2=\"246.5\" y2=\"338.4\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"154.2\" y1=\"338.4\" x2=\"61.8\" y2=\"338.4\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"154.2\" y1=\"338.4\" x2=\"14.0\" y2=\"338.4\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"154.2\" y1=\"338.4\" x2=\"14.0\" y2=\"338.4\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"154.2\" y1=\"338.4\" x2=\"61.8\" y2=\"338.4\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"154.2\" y1=\"338.4\" x2=\"246.5\" y2=\"338.4\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"154.2\" y1=\"338.4\" x2=\"326.0\" y2=\"338.4\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"154.2\" y1=\"338.4\" x2=\"14.0\" y2=\"338.4\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"326.0\" y1=\"338.4\" x2=\"286.2\" y2=\"416.0\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"286.2\" y1=\"416.0\" x2=\"246.5\" y2=\"338.4\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"286.2\" y1=\"416.0\" x2=\"154.2\" y2=\"416.0\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"246.5\" y1=\"338.4\" x2=\"154.2\" y2=\"416.0\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"154.2\" y1=\"416.0\" x2=\"61.8\" y2=\"338.4\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"154.2\" y1=\"416.0\" x2=\"37.9\" y2=\"416.0\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"61.8\" y1=\"338.4\" x2=\"37.9\" y2=\"416.0\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"37.9\" y1=\"416.0\" x2=\"14.0\" y2=\"338.4\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"37.9\" y1=\"416.0\" x2=\"14.0\" y2=\"416.0\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"14.0\" y1=\"338.4\" x2=\"14.0\" y2=\"416.0\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"14.0\" y1=\"416.0\" x2=\"14.0\" y2=\"338.4\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"14.0\" y1=\"416.0\" x2=\"37.9\" y2=\"416.0\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"14.0\" y1=\"338.4\" x2=\"37.9\" y2=\"416.0\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"37.9\" y1=\"416.0\" x2=\"61.8\" y2=\"338.4\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"37.9\" y1=\"416.0\" x2=\"154.2\" y2=\"416.0\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"61.8\" y1=\"338.4\" x2=\"154.2\" y2=\"416.0\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"154.2\" y1=\"416.0\" x2=\"246.5\" y2=\"338.4\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"154.2\" y1=\"416.0\" x2=\"286.2\" y2=\"416.0\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"246.5\" y1=\"338.4\" x2=\"286.2\" y2=\"416.0\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"286.2\" y1=\"416.0\" x2=\"326.0\" y2=\"338.4\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"286.2\" y1=\"416.0\" x2=\"325.6\" y2=\"416.0\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"326.0\" y1=\"338.4\" x2=\"325.6\" y2=\"416.0\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"325.6\" y1=\"416.0\" x2=\"326.0\" y2=\"338.4\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"325.6\" y1=\"416.0\" x2=\"286.2\" y2=\"416.0\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"280.1\" y1=\"378.9\" x2=\"326.0\" y2=\"338.4\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"280.1\" y1=\"378.9\" x2=\"154.2\" y2=\"416.0\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"280.1\" y1=\"378.9\" x2=\"326.0\" y2=\"338.4\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"280.1\" y1=\"378.9\" x2=\"154.2\" y2=\"416.0\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"22.7\" y1=\"369.8\" x2=\"14.0\" y2=\"338.4\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"22.7\" y1=\"369.8\" x2=\"14.0\" y2=\"338.4\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"22.7\" y1=\"369.8\" x2=\"14.0\" y2=\"416.0\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"219.6\" y1=\"382.1\" x2=\"177.2\" y2=\"368.3\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"219.6\" y1=\"382.1\" x2=\"286.2\" y2=\"416.0\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"219.6\" y1=\"382.1\" x2=\"177.2\" y2=\"397.8\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"88.7\" y1=\"382.1\" x2=\"131.1\" y2=\"368.3\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"88.7\" y1=\"382.1\" x2=\"37.9\" y2=\"416.0\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"88.7\" y1=\"382.1\" x2=\"131.1\" y2=\"397.8\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"88.7\" y1=\"382.1\" x2=\"131.1\" y2=\"368.3\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"88.7\" y1=\"382.1\" x2=\"37.9\" y2=\"416.0\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"88.7\" y1=\"382.1\" x2=\"131.1\" y2=\"397.8\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"219.6\" y1=\"382.1\" x2=\"177.2\" y2=\"368.3\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"219.6\" y1=\"382.1\" x2=\"286.2\" y2=\"416.0\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"219.6\" y1=\"382.1\" x2=\"177.2\" y2=\"397.8\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"154.2\" y1=\"338.4\" x2=\"177.2\" y2=\"368.3\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"154.2\" y1=\"338.4\" x2=\"131.1\" y2=\"368.3\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"154.2\" y1=\"338.4\" x2=\"131.1\" y2=\"368.3\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"154.2\" y1=\"338.4\" x2=\"177.2\" y2=\"368.3\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"154.2\" y1=\"416.0\" x2=\"154.2\" y2=\"397.8\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"154.2\" y1=\"416.0\" x2=\"154.2\" y2=\"397.8\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"325.6\" y1=\"416.0\" x2=\"177.2\" y2=\"397.8\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"79.5\" y1=\"383.6\" x2=\"154.2\" y2=\"338.4\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"79.5\" y1=\"383.6\" x2=\"131.1\" y2=\"397.8\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"79.5\" y1=\"383.6\" x2=\"131.1\" y2=\"397.8\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"117.8\" y1=\"383.6\" x2=\"131.1\" y2=\"368.3\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"117.8\" y1=\"383.6\" x2=\"131.1\" y2=\"397.8\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"77.1\" y1=\"383.6\" x2=\"131.1\" y2=\"368.3\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"53.5\" y1=\"383.6\" x2=\"14.0\" y2=\"416.0\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"53.5\" y1=\"383.6\" x2=\"14.0\" y2=\"338.4\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"22.7\" y1=\"369.8\" x2=\"53.5\" y2=\"383.6\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"117.8\" y1=\"383.6\" x2=\"131.1\" y2=\"368.3\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"117.8\" y1=\"383.6\" x2=\"131.1\" y2=\"397.8\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"77.1\" y1=\"383.6\" x2=\"131.1\" y2=\"368.3\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"53.5\" y1=\"383.6\" x2=\"14.0\" y2=\"416.0\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"53.5\" y1=\"383.6\" x2=\"14.0\" y2=\"338.4\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"22.7\" y1=\"369.8\" x2=\"53.5\" y2=\"383.6\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"293.9\" y1=\"349.2\" x2=\"154.2\" y2=\"338.4\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"293.9\" y1=\"349.2\" x2=\"326.0\" y2=\"338.4\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"285.3\" y1=\"381.4\" x2=\"325.6\" y2=\"416.0\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"293.9\" y1=\"349.2\" x2=\"177.2\" y2=\"397.8\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"285.3\" y1=\"381.4\" x2=\"177.2\" y2=\"397.8\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"285.3\" y1=\"381.4\" x2=\"286.2\" y2=\"416.0\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"285.3\" y1=\"381.4\" x2=\"326.0\" y2=\"338.4\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"293.9\" y1=\"349.2\" x2=\"154.2\" y2=\"338.4\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"293.9\" y1=\"349.2\" x2=\"326.0\" y2=\"338.4\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"285.3\" y1=\"381.4\" x2=\"325.6\" y2=\"416.0\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"293.9\" y1=\"349.2\" x2=\"177.2\" y2=\"397.8\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"285.3\" y1=\"381.4\" x2=\"177.2\" y2=\"397.8\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"285.3\" y1=\"381.4\" x2=\"286.2\" y2=\"416.0\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"285.3\" y1=\"381.4\" x2=\"326.0\" y2=\"338.4\" stroke=\"var(--line2)\" stroke-width=\"1.4\"/><line x1=\"280.1\" y1=\"378.9\" x2=\"286.2\" y2=\"416.0\" stroke=\"var(--pink)\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"280.1\" y1=\"378.9\" x2=\"286.2\" y2=\"416.0\" stroke=\"var(--pink)\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"22.7\" y1=\"369.8\" x2=\"14.0\" y2=\"338.4\" stroke=\"var(--pink)\" stroke-width=\"4\" stroke-linecap=\"round\"/><text x=\"288.2\" y=\"392.4\" font-size=\"10\" fill=\"var(--pink)\">CML-B0</text><text x=\"288.2\" y=\"392.4\" font-size=\"10\" fill=\"var(--pink)\">CMR-B6</text><text x=\"23.4\" y=\"349.1\" font-size=\"10\" fill=\"var(--pink)\">CMB-RB</text></svg></div></div><p class=\"muted\" style=\"font-size:12px\">Front to the right. Pink: the spans that are carbon again. Light lines: carbon already. Dashed: printed bars that stay.</p>",
+    "text": "Scout 745.2 to 728.3 g (M), hover about 6.1 to 6.3 min (E); every gate still passes. Overseer 2171.7 to 2168.7 g (M), hover about 10.0 min (E). Every other member on both drones was already carbon.",
+    "list": [
+     "Scout, better: first mode 129.6 to 135.4 Hz, FC mount 546 to 612 Hz, 4 fewer screws (44).",
+     "Scout, worse: straight-down crash worst without the layer rule 3.06 to 2.88 m/s (now a 6 x 4 tube at the rear), T3 0.90 to 0.92, rough landing 0.14 to 0.19 (F).",
+     "Overseer, worse: the front camera nodes move 7 mm back to clear the new CML-B0 rod, so the cameras drop 169.6 to 130.2 Hz (floor 100); crash mean 2.69 to 2.61 m/s (F).",
+     "Overseer alternative: only CMB-RB carbon is 2170.5 g and keeps the cameras at 170 Hz. Kept all three (DEFAULT).",
+     "Tried and not kept on the Scout: 3.0 x 1.5 rear tubes (8.7 g lighter, but T3 1.21 and first mode 107 Hz).",
+     "Carbon to buy unchanged: still 5 packs of 3 mm tube; the rear struts cut from the 6 x 4 tube you have (383 mm of cuts, fits the 1000 mm one).",
+     "The changed printed parts (Scout core, node R0, node B3) go through topology again."
+    ],
+    "headers": [
+     "Drone",
+     "Span",
+     "Change",
+     "Saves (M)"
+    ],
+    "rows": [
+     [
+      "Scout",
+      "R0-CR0, R0-CR2 (roof hub to core)",
+      "8 x 8 printed bars to 3.0 x 1.5 tubes, R0 its own node",
+      "-2.5 g"
+     ],
+     [
+      "Scout",
+      "B3-CQ, B3-CQr (rear struts)",
+      "12 x 12 printed bars with a 4-screw lap to 6 x 4 tubes, B3 a node, core sockets 20 deep",
+      "-14.4 g"
+     ],
+     [
+      "Overseer",
+      "CML-B0, CMR-B6",
+      "6 x 8 printed bars to 3.0 x 1.5 tubes in 9 mm sockets",
+      "-0.64 g each"
+     ],
+     [
+      "Overseer",
+      "CMB-RB",
+      "6 x 8 printed bar to a 3.0 x 1.5 tube in 15 mm sockets",
+      "-1.12 g"
+     ]
+    ]
+   },
    {
     "title": "Still open before the full print",
     "wide": true,
@@ -93055,15 +93277,15 @@
     "rows": [
      [
       "3.0 x 1.5 x 300 carbon tube (listing)",
-      57,
-      "6752",
+      59,
+      "6800",
       25,
       "4 + 1 spare = 5"
      ],
      [
       "6 x 4 carbon tube (on hand: 1000 and 400)",
-      3,
-      "290",
+      5,
+      "383",
       "from the 1000 on hand",
       "none"
      ]
@@ -93275,7 +93497,7 @@
     "note": "Every mismatch is redrawn in the mounts except the tube's stiffness (the bend test). To measure: the coupons' list (duet/scout/coupons/README.md)."
    },
    {
-    "title": "Every screw (48 of 48 pass)",
+    "title": "Every screw (44 of 44 pass)",
     "headers": [
      "Screw",
      "Count",
@@ -93292,19 +93514,13 @@
      [
       "M2 x 4 button (ISO 7380)",
       12,
-      "node B0, node B1, node B2, node B4, node B5, node B6, node B7, node T0, node T2, node T4, ",
+      "node B0, node B1, node B2, node B3, node B4, node B5, node B6, node B7, node T0, node T2, ",
       "clear"
      ],
      [
       "M2.5 x 6 pan head",
       4,
       "core",
-      "clear"
-     ],
-     [
-      "M3 x 10 SHCS",
-      4,
-      "rear foot B3",
       "clear"
      ],
      [
@@ -93454,7 +93670,47 @@
       "3.06 / 3.32 / 3.22",
       "0.90",
       "130",
+      "yes"
+     ],
+     [
+      "Rods back where lighter",
+      "728.3",
+      "2.88 / 3.37 / 3.35",
+      "0.92",
+      "135",
       "yes (final)"
+     ],
+     [
+      "Same, the roof ties only (reference",
+      "742.8",
+      "3.05 / 3.36 / 3.29",
+      "0.91",
+      "133",
+      "no, a reference: the roof's share, -2.5 g"
+     ],
+     [
+      "Same, the CQ sockets 18 (reference",
+      "727.9",
+      "2.88 / 3.37 / 3.35",
+      "0.91",
+      "135",
+      "no, a reference: 0.4 g lighter, worst with the layer rule 2."
+     ],
+     [
+      "Same, the rear struts 3.0 x 1.5 tubes (reference)",
+      "719.6",
+      "2.21 / 3.29 / 3.31",
+      "0.88",
+      "107",
+      "no, a reference: 8.7 g lighter, T3 1.21 (B3-CQ's core socket"
+     ],
+     [
+      "Same, the roof ties on step 14's bosses, z 2 front and 8 rear (referen",
+      "727.8",
+      "2.88 / 3.36 / 3.35",
+      "0.91",
+      "135",
+      "no, a reference: 0.5 g lighter, the fit fails (core / 12 V s"
      ]
     ],
     "note": "Crash speeds without the between-layer rule; with it the worst is the straight-down hit at the rear arm socket in the core."
@@ -93718,7 +93974,7 @@
      ],
      [
       "carbon tube 6 x 4",
-      "the cut list",
+      "the cut list (5 cuts, step 23)",
       "to buy"
      ]
     ],
