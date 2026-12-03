@@ -1,0 +1,195 @@
+{
+ "key": "LEDL2",
+ "name": "LED clip left 2",
+ "material": "PCTG",
+ "R_drone_to_print": [
+  [
+   0.0,
+   0.0,
+   -1.0
+  ],
+  [
+   0.0,
+   1.0,
+   0.0
+  ],
+  [
+   1.0,
+   0.0,
+   0.0
+  ]
+ ],
+ "print_down_drone": [
+  -1.0,
+  0.0,
+  0.0
+ ],
+ "build": "+z",
+ "support": "rod",
+ "supports_extra": {},
+ "regions": {
+  "rod": "regions/r00.stl",
+  "led": "regions/r01.stl"
+ },
+ "cases": [
+  {
+   "name": "crash 35 g +x: the LED on its clip",
+   "cls": "crash",
+   "support": "default",
+   "score": 0,
+   "pieces": [
+    [
+     "led",
+     [
+      0.0,
+      0.0,
+      1.7167
+     ]
+    ]
+   ],
+   "accel": [
+    0.0,
+    0.0,
+    35.0
+   ]
+  },
+  {
+   "name": "crash 35 g -x: the LED on its clip",
+   "cls": "crash",
+   "support": "default",
+   "score": 0,
+   "pieces": [
+    [
+     "led",
+     [
+      0.0,
+      0.0,
+      -1.7167
+     ]
+    ]
+   ],
+   "accel": [
+    0.0,
+    0.0,
+    -35.0
+   ]
+  },
+  {
+   "name": "crash 35 g +y: the LED on its clip",
+   "cls": "crash",
+   "support": "default",
+   "score": 0,
+   "pieces": [
+    [
+     "led",
+     [
+      0.0,
+      1.7167,
+      0.0
+     ]
+    ]
+   ],
+   "accel": [
+    0.0,
+    35.0,
+    0.0
+   ]
+  },
+  {
+   "name": "crash 35 g -y: the LED on its clip",
+   "cls": "crash",
+   "support": "default",
+   "score": 0,
+   "pieces": [
+    [
+     "led",
+     [
+      0.0,
+      -1.7167,
+      0.0
+     ]
+    ]
+   ],
+   "accel": [
+    0.0,
+    -35.0,
+    0.0
+   ]
+  },
+  {
+   "name": "crash 35 g +z: the LED on its clip",
+   "cls": "crash",
+   "support": "default",
+   "score": 0,
+   "pieces": [
+    [
+     "led",
+     [
+      -1.7167,
+      0.0,
+      0.0
+     ]
+    ]
+   ],
+   "accel": [
+    -35.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "crash 35 g -z: the LED on its clip",
+   "cls": "crash",
+   "support": "default",
+   "score": 0,
+   "pieces": [
+    [
+     "led",
+     [
+      1.7167,
+      0.0,
+      0.0
+     ]
+    ]
+   ],
+   "accel": [
+    35.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "lead snag 10 N along -x",
+   "cls": "misuse",
+   "support": "default",
+   "score": 0,
+   "pieces": [
+    [
+     "led",
+     [
+      0.0,
+      0.0,
+      -10.0
+     ]
+    ]
+   ],
+   "accel": null
+  }
+ ],
+ "notes": [
+  "LED clip on T0-B7 at s 0.62: the C-clip (bore 3.10, wall 2.6) held on the rod, the ring (bore 11.3, wall 2.6) loaded by the LED (35 g, six directions) and a 10 N pull; the snap opening and the rod's way in kept out"
+ ],
+ "bumper": null,
+ "drawn_mm3": 2986.6,
+ "env_mm3": 7267.5,
+ "v4": true,
+ "drawn_net_mm3": 1679.3,
+ "room_mm3": 3760.4,
+ "centre": false,
+ "pair": true,
+ "wall_min": 2.6,
+ "ring_min": 2.6,
+ "v5": true,
+ "orig_mm3": 1393.7,
+ "ref_mm3": 1770.4
+}

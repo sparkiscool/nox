@@ -25,8 +25,8 @@ def _rot_about(m, axis_pt, axis, deg):
 def _skin(orig, D, name, g=SKIN):
     t = D.solids[name]
     gb = grow_box_mesh(t, g)
-    if gb is None:
-        return None
+    if gb is None:                     # not a box (the SG90 with its tabs, pass 5): its hull grown, against the part's own material
+        gb = _hull_grow(to_man(t), g)
     s = orig ^ gb
     return None if s.is_empty() or s.volume() < 1.0 else s
 
