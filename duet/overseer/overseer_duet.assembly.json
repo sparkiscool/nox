@@ -60,22 +60,35 @@
   {
    "part": "camera left",
    "axis": [
-    0.8529,
     0.4924,
+    0.8529,
     -0.1736
    ],
    "half_angle_deg": 55.0,
-   "field": true
+   "field": true,
+   "note": "89 x 73 frame (its corners 51 deg off axis): outside the cage, guarded only from behind"
   },
   {
    "part": "camera right",
    "axis": [
-    0.8529,
-    -0.4924,
+    0.4924,
+    -0.8529,
     -0.1736
    ],
    "half_angle_deg": 55.0,
-   "field": true
+   "field": true,
+   "note": "89 x 73 frame (its corners 51 deg off axis): outside the cage, guarded only from behind"
+  },
+  {
+   "part": "camera rear",
+   "axis": [
+    -0.9848,
+    0.0,
+    -0.1736
+   ],
+   "half_angle_deg": 55.0,
+   "field": true,
+   "note": "89 x 73 frame (its corners 51 deg off axis): outside the cage, guarded only from behind"
   }
  ],
  "parts": [
@@ -89,13 +102,13 @@
    "group": "cage nodes",
    "color": "#e8e4da",
    "note": "moment-free socket node (concurrent axes), dome seat",
-   "mass_g": 18.96,
+   "mass_g": 8.37,
    "cg": [
-    275.16,
-    183.1,
-    32.82
+    278.09,
+    189.23,
+    36.25
    ],
-   "mesh": "/home/user/nox/duet/overseer/meshes/node_t0.stl"
+   "mesh": "/home/user/nox/.claude/worktrees/agent-ab9b44601a60735a8/duet/overseer/meshes/node_t0.stl"
   },
   {
    "name": "node T1",
@@ -107,13 +120,13 @@
    "group": "cage nodes",
    "color": "#e8e4da",
    "note": "moment-free socket node (concurrent axes), dome seat",
-   "mass_g": 23.39,
+   "mass_g": 8.24,
    "cg": [
-    180.27,
-    269.63,
-    34.41
+    188.48,
+    279.04,
+    36.41
    ],
-   "mesh": "/home/user/nox/duet/overseer/meshes/node_t1.stl"
+   "mesh": "/home/user/nox/.claude/worktrees/agent-ab9b44601a60735a8/duet/overseer/meshes/node_t1.stl"
   },
   {
    "name": "node T2",
@@ -125,13 +138,13 @@
    "group": "cage nodes",
    "color": "#e8e4da",
    "note": "moment-free socket node (concurrent axes), dome seat",
-   "mass_g": 18.31,
+   "mass_g": 7.4,
    "cg": [
-    -183.91,
-    275.69,
-    33.69
+    -187.74,
+    279.78,
+    37.45
    ],
-   "mesh": "/home/user/nox/duet/overseer/meshes/node_t2.stl"
+   "mesh": "/home/user/nox/.claude/worktrees/agent-ab9b44601a60735a8/duet/overseer/meshes/node_t2.stl"
   },
   {
    "name": "node T3",
@@ -143,13 +156,13 @@
    "group": "cage nodes",
    "color": "#e8e4da",
    "note": "moment-free socket node (concurrent axes), dome seat",
-   "mass_g": 18.42,
+   "mass_g": 8.44,
    "cg": [
-    -275.79,
-    183.34,
-    33.71
+    -279.74,
+    185.6,
+    36.63
    ],
-   "mesh": "/home/user/nox/duet/overseer/meshes/node_t3.stl"
+   "mesh": "/home/user/nox/.claude/worktrees/agent-ab9b44601a60735a8/duet/overseer/meshes/node_t3.stl"
   },
   {
    "name": "node T4",
@@ -161,13 +174,13 @@
    "group": "cage nodes",
    "color": "#e8e4da",
    "note": "moment-free socket node (concurrent axes), dome seat",
-   "mass_g": 18.42,
+   "mass_g": 8.44,
    "cg": [
-    -275.79,
-    183.34,
-    33.71
+    -279.74,
+    185.6,
+    36.63
    ],
-   "mesh": "/home/user/nox/duet/overseer/meshes/node_t3.stl",
+   "mesh": "/home/user/nox/.claude/worktrees/agent-ab9b44601a60735a8/duet/overseer/meshes/node_t3.stl",
    "pose": [
     [
      1.0,
@@ -205,13 +218,13 @@
    "group": "cage nodes",
    "color": "#e8e4da",
    "note": "moment-free socket node (concurrent axes), dome seat",
-   "mass_g": 18.31,
+   "mass_g": 7.4,
    "cg": [
-    -183.91,
-    275.69,
-    33.69
+    -187.74,
+    279.78,
+    37.45
    ],
-   "mesh": "/home/user/nox/duet/overseer/meshes/node_t2.stl",
+   "mesh": "/home/user/nox/.claude/worktrees/agent-ab9b44601a60735a8/duet/overseer/meshes/node_t2.stl",
    "pose": [
     [
      1.0,
@@ -249,13 +262,13 @@
    "group": "cage nodes",
    "color": "#e8e4da",
    "note": "moment-free socket node (concurrent axes), dome seat",
-   "mass_g": 23.39,
+   "mass_g": 8.24,
    "cg": [
-    180.27,
-    269.63,
-    34.41
+    188.48,
+    279.04,
+    36.41
    ],
-   "mesh": "/home/user/nox/duet/overseer/meshes/node_t1.stl",
+   "mesh": "/home/user/nox/.claude/worktrees/agent-ab9b44601a60735a8/duet/overseer/meshes/node_t1.stl",
    "pose": [
     [
      1.0,
@@ -293,13 +306,13 @@
    "group": "cage nodes",
    "color": "#e8e4da",
    "note": "moment-free socket node (concurrent axes), dome seat",
-   "mass_g": 18.96,
+   "mass_g": 8.37,
    "cg": [
-    275.16,
-    183.1,
-    32.82
+    278.09,
+    189.23,
+    36.25
    ],
-   "mesh": "/home/user/nox/duet/overseer/meshes/node_t0.stl",
+   "mesh": "/home/user/nox/.claude/worktrees/agent-ab9b44601a60735a8/duet/overseer/meshes/node_t0.stl",
    "pose": [
     [
      1.0,
@@ -337,13 +350,13 @@
    "group": "cage nodes",
    "color": "#e8e4da",
    "note": "moment-free socket node (concurrent axes), dome seat",
-   "mass_g": 23.64,
+   "mass_g": 8.34,
    "cg": [
-    232.5,
-    222.58,
-    -95.55
+    233.71,
+    234.7,
+    -118.68
    ],
-   "mesh": "/home/user/nox/duet/overseer/meshes/node_b0.stl"
+   "mesh": "/home/user/nox/.claude/worktrees/agent-ab9b44601a60735a8/duet/overseer/meshes/node_b0.stl"
   },
   {
    "name": "node B1",
@@ -355,13 +368,13 @@
    "group": "cage nodes",
    "color": "#e8e4da",
    "note": "moment-free socket node (concurrent axes), dome seat",
-   "mass_g": 33.55,
+   "mass_g": 7.82,
    "cg": [
-    -1.32,
-    267.57,
-    -97.02
+    -0.0,
+    279.58,
+    -120.92
    ],
-   "mesh": "/home/user/nox/duet/overseer/meshes/node_b1.stl"
+   "mesh": "/home/user/nox/.claude/worktrees/agent-ab9b44601a60735a8/duet/overseer/meshes/node_b1.stl"
   },
   {
    "name": "node B2",
@@ -373,13 +386,13 @@
    "group": "cage nodes",
    "color": "#e8e4da",
    "note": "moment-free socket node (concurrent axes), dome seat",
-   "mass_g": 18.1,
+   "mass_g": 7.36,
    "cg": [
-    -230.54,
-    230.54,
-    -96.13
+    -234.26,
+    234.26,
+    -120.69
    ],
-   "mesh": "/home/user/nox/duet/overseer/meshes/node_b2.stl"
+   "mesh": "/home/user/nox/.claude/worktrees/agent-ab9b44601a60735a8/duet/overseer/meshes/node_b2.stl"
   },
   {
    "name": "node B3",
@@ -391,13 +404,13 @@
    "group": "cage nodes",
    "color": "#e8e4da",
    "note": "moment-free socket node (concurrent axes), dome seat",
-   "mass_g": 25.74,
+   "mass_g": 10.61,
    "cg": [
-    -273.31,
+    -276.14,
     -0.0,
-    -97.08
+    -117.21
    ],
-   "mesh": "/home/user/nox/duet/overseer/meshes/node_b3.stl"
+   "mesh": "/home/user/nox/.claude/worktrees/agent-ab9b44601a60735a8/duet/overseer/meshes/node_b3.stl"
   },
   {
    "name": "node B4",
@@ -409,13 +422,13 @@
    "group": "cage nodes",
    "color": "#e8e4da",
    "note": "moment-free socket node (concurrent axes), dome seat",
-   "mass_g": 18.1,
+   "mass_g": 7.36,
    "cg": [
-    -230.54,
-    230.54,
-    -96.13
+    -234.26,
+    234.26,
+    -120.69
    ],
-   "mesh": "/home/user/nox/duet/overseer/meshes/node_b2.stl",
+   "mesh": "/home/user/nox/.claude/worktrees/agent-ab9b44601a60735a8/duet/overseer/meshes/node_b2.stl",
    "pose": [
     [
      1.0,
@@ -453,13 +466,13 @@
    "group": "cage nodes",
    "color": "#e8e4da",
    "note": "moment-free socket node (concurrent axes), dome seat",
-   "mass_g": 33.55,
+   "mass_g": 7.82,
    "cg": [
-    -1.32,
-    267.57,
-    -97.02
+    0.0,
+    279.58,
+    -120.92
    ],
-   "mesh": "/home/user/nox/duet/overseer/meshes/node_b1.stl",
+   "mesh": "/home/user/nox/.claude/worktrees/agent-ab9b44601a60735a8/duet/overseer/meshes/node_b1.stl",
    "pose": [
     [
      1.0,
@@ -497,13 +510,13 @@
    "group": "cage nodes",
    "color": "#e8e4da",
    "note": "moment-free socket node (concurrent axes), dome seat",
-   "mass_g": 23.64,
+   "mass_g": 8.34,
    "cg": [
-    232.5,
-    222.58,
-    -95.55
+    233.71,
+    234.7,
+    -118.68
    ],
-   "mesh": "/home/user/nox/duet/overseer/meshes/node_b0.stl",
+   "mesh": "/home/user/nox/.claude/worktrees/agent-ab9b44601a60735a8/duet/overseer/meshes/node_b0.stl",
    "pose": [
     [
      1.0,
@@ -541,16 +554,34 @@
    "group": "cage nodes",
    "color": "#e8e4da",
    "note": "moment-free socket node (concurrent axes), dome seat",
-   "mass_g": 28.52,
+   "mass_g": 7.71,
    "cg": [
-    272.71,
+    276.28,
+    -0.0,
+    -121.79
+   ],
+   "mesh": "/home/user/nox/.claude/worktrees/agent-ab9b44601a60735a8/duet/overseer/meshes/node_b7.stl"
+  },
+  {
+   "name": "node RC",
+   "role": "cage",
+   "material": "pctg",
+   "printed": true,
+   "protect": false,
+   "tag": "M",
+   "group": "cage nodes",
+   "color": "#e8e4da",
+   "note": "moment-free socket node (concurrent axes)",
+   "mass_g": 19.11,
+   "cg": [
+    12.17,
     0.0,
-    -95.02
+    33.21
    ],
-   "mesh": "/home/user/nox/duet/overseer/meshes/node_b7.stl"
+   "mesh": "/home/user/nox/.claude/worktrees/agent-ab9b44601a60735a8/duet/overseer/meshes/node_rc.stl"
   },
   {
-   "name": "node R0",
+   "name": "node RB",
    "role": "cage",
    "material": "pctg",
    "printed": true,
@@ -559,16 +590,16 @@
    "group": "cage nodes",
    "color": "#e8e4da",
    "note": "moment-free socket node (concurrent axes)",
-   "mass_g": 29.34,
+   "mass_g": 6.62,
    "cg": [
-    77.44,
+    -271.3,
     -0.0,
-    33.92
+    27.94
    ],
-   "mesh": "/home/user/nox/duet/overseer/meshes/node_r0.stl"
+   "mesh": "/home/user/nox/.claude/worktrees/agent-ab9b44601a60735a8/duet/overseer/meshes/node_rb.stl"
   },
   {
-   "name": "node R2",
+   "name": "node CML",
    "role": "cage",
    "material": "pctg",
    "printed": true,
@@ -577,16 +608,16 @@
    "group": "cage nodes",
    "color": "#e8e4da",
    "note": "moment-free socket node (concurrent axes)",
-   "mass_g": 27.44,
+   "mass_g": 3.26,
    "cg": [
-    -54.64,
-    -0.0,
-    33.13
+    234.84,
+    236.98,
+    -18.24
    ],
-   "mesh": "/home/user/nox/duet/overseer/meshes/node_r2.stl"
+   "mesh": "/home/user/nox/.claude/worktrees/agent-ab9b44601a60735a8/duet/overseer/meshes/node_cml.stl"
   },
   {
-   "name": "node K0",
+   "name": "node CMR",
    "role": "cage",
    "material": "pctg",
    "printed": true,
@@ -594,50 +625,14 @@
    "tag": "M",
    "group": "cage nodes",
    "color": "#e8e4da",
-   "note": "moment-free socket node (concurrent axes), dome seat",
-   "mass_g": 21.17,
+   "note": "moment-free socket node (concurrent axes)",
+   "mass_g": 3.26,
    "cg": [
-    126.41,
-    131.18,
-    -113.56
+    234.84,
+    236.98,
+    -18.24
    ],
-   "mesh": "/home/user/nox/duet/overseer/meshes/node_k0.stl"
-  },
-  {
-   "name": "node K1",
-   "role": "cage",
-   "material": "pctg",
-   "printed": true,
-   "protect": false,
-   "tag": "M",
-   "group": "cage nodes",
-   "color": "#e8e4da",
-   "note": "moment-free socket node (concurrent axes), dome seat",
-   "mass_g": 17.9,
-   "cg": [
-    -137.33,
-    131.77,
-    -113.65
-   ],
-   "mesh": "/home/user/nox/duet/overseer/meshes/node_k1.stl"
-  },
-  {
-   "name": "node K2",
-   "role": "cage",
-   "material": "pctg",
-   "printed": true,
-   "protect": false,
-   "tag": "M",
-   "group": "cage nodes",
-   "color": "#e8e4da",
-   "note": "moment-free socket node (concurrent axes), dome seat",
-   "mass_g": 17.9,
-   "cg": [
-    -137.33,
-    131.77,
-    -113.65
-   ],
-   "mesh": "/home/user/nox/duet/overseer/meshes/node_k1.stl",
+   "mesh": "/home/user/nox/.claude/worktrees/agent-ab9b44601a60735a8/duet/overseer/meshes/node_cml.stl",
    "pose": [
     [
      1.0,
@@ -666,7 +661,7 @@
    ]
   },
   {
-   "name": "node K3",
+   "name": "node CMB",
    "role": "cage",
    "material": "pctg",
    "printed": true,
@@ -674,76 +669,32 @@
    "tag": "M",
    "group": "cage nodes",
    "color": "#e8e4da",
-   "note": "moment-free socket node (concurrent axes), dome seat",
-   "mass_g": 21.17,
+   "note": "moment-free socket node (concurrent axes)",
+   "mass_g": 8.14,
    "cg": [
-    126.41,
-    131.18,
-    -113.56
+    -272.49,
+    -0.0,
+    -32.42
    ],
-   "mesh": "/home/user/nox/duet/overseer/meshes/node_k0.stl",
-   "pose": [
-    [
-     1.0,
-     0.0,
-     0.0,
-     0.0
-    ],
-    [
-     0.0,
-     -1.0,
-     0.0,
-     0.0
-    ],
-    [
-     0.0,
-     0.0,
-     1.0,
-     0.0
-    ],
-    [
-     0.0,
-     0.0,
-     0.0,
-     1.0
-    ]
-   ]
-  },
-  {
-   "name": "node BM",
-   "role": "cage",
-   "material": "pctg",
-   "printed": true,
-   "protect": false,
-   "tag": "M",
-   "group": "cage nodes",
-   "color": "#e8e4da",
-   "note": "moment-free socket node (concurrent axes), with the flow sensor's guard skirt under it (not a dome seat: the sensor looks down through it, and a rod or post from below meets its rim 16.5 mm before the sensor)",
-   "mass_g": 38.31,
-   "cg": [
-    106.64,
-    0.0,
-    -103.15
-   ],
-   "mesh": "/home/user/nox/duet/overseer/meshes/node_bm.stl"
+   "mesh": "/home/user/nox/.claude/worktrees/agent-ab9b44601a60735a8/duet/overseer/meshes/node_cmb.stl"
   },
   {
    "name": "dome T0",
    "role": "cage",
-   "material": "tpu",
+   "material": "tpu_foam",
    "printed": true,
    "protect": false,
    "tag": "M",
    "group": "crushers",
    "color": "#3a7bd5",
-   "note": "TPU 95A crush dome, gyroid filled 20 %, 1 wall: sphere R 31 round the node, 64 deg, 45 deg chamfer to a 2 mm foot ring, cone pocket over the node's boss; prints crown up, no supports (TPU dried 70 C 8 h, 0.2 mm, 220-230 C, 20-30 mm/s). Glued (sanded, IPA, 770 primer, CA) and held by the boss lip. Crushes 15 mm (E: the drop test sets the infill); one file per size",
-   "mass_g": 9.05,
+   "note": "Foaming TPU printed unfoamed (about 190 C, wall 1.20 g/cm3: the TPU 95A law, E) crush dome, gyroid filled 20 %, 1 wall: sphere R 26 round the node, 70 deg, 45 deg chamfer to a 2 mm foot ring, cone pocket over the node's boss; prints crown up, no supports (TPU dried 70 C 8 h, 0.2 mm, 190 C, 20-30 mm/s). Glued (sanded, IPA, 770 primer, CA) and held by the boss lip. Crushes 11 mm (E: the drop test sets the infill); one file per size",
+   "mass_g": 6.39,
    "cg": [
-    0.003,
-    -0.0,
-    18.031
+    0.001,
+    -0.002,
+    14.479
    ],
-   "mesh": "/home/user/nox/duet/overseer/meshes/dome_r31_t64_g20.stl",
+   "mesh": "/home/user/nox/.claude/worktrees/agent-ab9b44601a60735a8/duet/overseer/meshes/dome_r26_t70_g20.stl",
    "pose": [
     [
      0.561729649,
@@ -774,20 +725,20 @@
   {
    "name": "dome T1",
    "role": "cage",
-   "material": "tpu",
+   "material": "tpu_foam",
    "printed": true,
    "protect": false,
    "tag": "M",
    "group": "crushers",
    "color": "#3a7bd5",
-   "note": "TPU 95A crush dome, gyroid filled 20 %, 1 wall: sphere R 31 round the node, 64 deg, 45 deg chamfer to a 2 mm foot ring, cone pocket over the node's boss; prints crown up, no supports (TPU dried 70 C 8 h, 0.2 mm, 220-230 C, 20-30 mm/s). Glued (sanded, IPA, 770 primer, CA) and held by the boss lip. Crushes 15 mm (E: the drop test sets the infill); one file per size",
-   "mass_g": 9.05,
+   "note": "Foaming TPU printed unfoamed (about 190 C, wall 1.20 g/cm3: the TPU 95A law, E) crush dome, gyroid filled 20 %, 1 wall: sphere R 26 round the node, 70 deg, 45 deg chamfer to a 2 mm foot ring, cone pocket over the node's boss; prints crown up, no supports (TPU dried 70 C 8 h, 0.2 mm, 190 C, 20-30 mm/s). Glued (sanded, IPA, 770 primer, CA) and held by the boss lip. Crushes 11 mm (E: the drop test sets the infill); one file per size",
+   "mass_g": 6.39,
    "cg": [
+    -0.001,
     0.004,
-    -0.004,
-    18.027
+    14.485
    ],
-   "mesh": "/home/user/nox/duet/overseer/meshes/dome_r31_t64_g20.stl",
+   "mesh": "/home/user/nox/.claude/worktrees/agent-ab9b44601a60735a8/duet/overseer/meshes/dome_r26_t70_g20.stl",
    "pose": [
     [
      0.829605385,
@@ -818,20 +769,20 @@
   {
    "name": "dome T2",
    "role": "cage",
-   "material": "tpu",
+   "material": "tpu_foam",
    "printed": true,
    "protect": false,
    "tag": "M",
    "group": "crushers",
    "color": "#3a7bd5",
-   "note": "TPU 95A crush dome, gyroid filled 20 %, 1 wall: sphere R 31 round the node, 64 deg, 45 deg chamfer to a 2 mm foot ring, cone pocket over the node's boss; prints crown up, no supports (TPU dried 70 C 8 h, 0.2 mm, 220-230 C, 20-30 mm/s). Glued (sanded, IPA, 770 primer, CA) and held by the boss lip. Crushes 15 mm (E: the drop test sets the infill); one file per size",
-   "mass_g": 9.05,
+   "note": "Foaming TPU printed unfoamed (about 190 C, wall 1.20 g/cm3: the TPU 95A law, E) crush dome, gyroid filled 20 %, 1 wall: sphere R 26 round the node, 70 deg, 45 deg chamfer to a 2 mm foot ring, cone pocket over the node's boss; prints crown up, no supports (TPU dried 70 C 8 h, 0.2 mm, 190 C, 20-30 mm/s). Glued (sanded, IPA, 770 primer, CA) and held by the boss lip. Crushes 11 mm (E: the drop test sets the infill); one file per size",
+   "mass_g": 6.39,
    "cg": [
-    -0.004,
-    -0.004,
-    18.027
+    0.001,
+    0.004,
+    14.485
    ],
-   "mesh": "/home/user/nox/duet/overseer/meshes/dome_r31_t64_g20.stl",
+   "mesh": "/home/user/nox/.claude/worktrees/agent-ab9b44601a60735a8/duet/overseer/meshes/dome_r26_t70_g20.stl",
    "pose": [
     [
      0.829605385,
@@ -862,20 +813,20 @@
   {
    "name": "dome T3",
    "role": "cage",
-   "material": "tpu",
+   "material": "tpu_foam",
    "printed": true,
    "protect": false,
    "tag": "M",
    "group": "crushers",
    "color": "#3a7bd5",
-   "note": "TPU 95A crush dome, gyroid filled 20 %, 1 wall: sphere R 31 round the node, 64 deg, 45 deg chamfer to a 2 mm foot ring, cone pocket over the node's boss; prints crown up, no supports (TPU dried 70 C 8 h, 0.2 mm, 220-230 C, 20-30 mm/s). Glued (sanded, IPA, 770 primer, CA) and held by the boss lip. Crushes 15 mm (E: the drop test sets the infill); one file per size",
-   "mass_g": 9.05,
+   "note": "Foaming TPU printed unfoamed (about 190 C, wall 1.20 g/cm3: the TPU 95A law, E) crush dome, gyroid filled 20 %, 1 wall: sphere R 26 round the node, 70 deg, 45 deg chamfer to a 2 mm foot ring, cone pocket over the node's boss; prints crown up, no supports (TPU dried 70 C 8 h, 0.2 mm, 190 C, 20-30 mm/s). Glued (sanded, IPA, 770 primer, CA) and held by the boss lip. Crushes 11 mm (E: the drop test sets the infill); one file per size",
+   "mass_g": 6.39,
    "cg": [
+    -0.001,
     0.004,
-    -0.004,
-    18.027
+    14.485
    ],
-   "mesh": "/home/user/nox/duet/overseer/meshes/dome_r31_t64_g20.stl",
+   "mesh": "/home/user/nox/.claude/worktrees/agent-ab9b44601a60735a8/duet/overseer/meshes/dome_r26_t70_g20.stl",
    "pose": [
     [
      0.558350164,
@@ -906,20 +857,20 @@
   {
    "name": "dome T4",
    "role": "cage",
-   "material": "tpu",
+   "material": "tpu_foam",
    "printed": true,
    "protect": false,
    "tag": "M",
    "group": "crushers",
    "color": "#3a7bd5",
-   "note": "TPU 95A crush dome, gyroid filled 20 %, 1 wall: sphere R 31 round the node, 64 deg, 45 deg chamfer to a 2 mm foot ring, cone pocket over the node's boss; prints crown up, no supports (TPU dried 70 C 8 h, 0.2 mm, 220-230 C, 20-30 mm/s). Glued (sanded, IPA, 770 primer, CA) and held by the boss lip. Crushes 15 mm (E: the drop test sets the infill); one file per size",
-   "mass_g": 9.05,
+   "note": "Foaming TPU printed unfoamed (about 190 C, wall 1.20 g/cm3: the TPU 95A law, E) crush dome, gyroid filled 20 %, 1 wall: sphere R 26 round the node, 70 deg, 45 deg chamfer to a 2 mm foot ring, cone pocket over the node's boss; prints crown up, no supports (TPU dried 70 C 8 h, 0.2 mm, 190 C, 20-30 mm/s). Glued (sanded, IPA, 770 primer, CA) and held by the boss lip. Crushes 11 mm (E: the drop test sets the infill); one file per size",
+   "mass_g": 6.39,
    "cg": [
-    -0.004,
-    -0.004,
-    18.027
+    0.001,
+    0.004,
+    14.485
    ],
-   "mesh": "/home/user/nox/duet/overseer/meshes/dome_r31_t64_g20.stl",
+   "mesh": "/home/user/nox/.claude/worktrees/agent-ab9b44601a60735a8/duet/overseer/meshes/dome_r26_t70_g20.stl",
    "pose": [
     [
      -0.558350164,
@@ -950,20 +901,20 @@
   {
    "name": "dome T5",
    "role": "cage",
-   "material": "tpu",
+   "material": "tpu_foam",
    "printed": true,
    "protect": false,
    "tag": "M",
    "group": "crushers",
    "color": "#3a7bd5",
-   "note": "TPU 95A crush dome, gyroid filled 20 %, 1 wall: sphere R 31 round the node, 64 deg, 45 deg chamfer to a 2 mm foot ring, cone pocket over the node's boss; prints crown up, no supports (TPU dried 70 C 8 h, 0.2 mm, 220-230 C, 20-30 mm/s). Glued (sanded, IPA, 770 primer, CA) and held by the boss lip. Crushes 15 mm (E: the drop test sets the infill); one file per size",
-   "mass_g": 9.05,
+   "note": "Foaming TPU printed unfoamed (about 190 C, wall 1.20 g/cm3: the TPU 95A law, E) crush dome, gyroid filled 20 %, 1 wall: sphere R 26 round the node, 70 deg, 45 deg chamfer to a 2 mm foot ring, cone pocket over the node's boss; prints crown up, no supports (TPU dried 70 C 8 h, 0.2 mm, 190 C, 20-30 mm/s). Glued (sanded, IPA, 770 primer, CA) and held by the boss lip. Crushes 11 mm (E: the drop test sets the infill); one file per size",
+   "mass_g": 6.39,
    "cg": [
+    -0.001,
     0.004,
-    -0.004,
-    18.027
+    14.485
    ],
-   "mesh": "/home/user/nox/duet/overseer/meshes/dome_r31_t64_g20.stl",
+   "mesh": "/home/user/nox/.claude/worktrees/agent-ab9b44601a60735a8/duet/overseer/meshes/dome_r26_t70_g20.stl",
    "pose": [
     [
      -0.829605385,
@@ -994,20 +945,20 @@
   {
    "name": "dome T6",
    "role": "cage",
-   "material": "tpu",
+   "material": "tpu_foam",
    "printed": true,
    "protect": false,
    "tag": "M",
    "group": "crushers",
    "color": "#3a7bd5",
-   "note": "TPU 95A crush dome, gyroid filled 20 %, 1 wall: sphere R 31 round the node, 64 deg, 45 deg chamfer to a 2 mm foot ring, cone pocket over the node's boss; prints crown up, no supports (TPU dried 70 C 8 h, 0.2 mm, 220-230 C, 20-30 mm/s). Glued (sanded, IPA, 770 primer, CA) and held by the boss lip. Crushes 15 mm (E: the drop test sets the infill); one file per size",
-   "mass_g": 9.05,
+   "note": "Foaming TPU printed unfoamed (about 190 C, wall 1.20 g/cm3: the TPU 95A law, E) crush dome, gyroid filled 20 %, 1 wall: sphere R 26 round the node, 70 deg, 45 deg chamfer to a 2 mm foot ring, cone pocket over the node's boss; prints crown up, no supports (TPU dried 70 C 8 h, 0.2 mm, 190 C, 20-30 mm/s). Glued (sanded, IPA, 770 primer, CA) and held by the boss lip. Crushes 11 mm (E: the drop test sets the infill); one file per size",
+   "mass_g": 6.39,
    "cg": [
-    -0.004,
-    -0.004,
-    18.027
+    0.001,
+    0.004,
+    14.485
    ],
-   "mesh": "/home/user/nox/duet/overseer/meshes/dome_r31_t64_g20.stl",
+   "mesh": "/home/user/nox/.claude/worktrees/agent-ab9b44601a60735a8/duet/overseer/meshes/dome_r26_t70_g20.stl",
    "pose": [
     [
      -0.829605385,
@@ -1038,20 +989,20 @@
   {
    "name": "dome T7",
    "role": "cage",
-   "material": "tpu",
+   "material": "tpu_foam",
    "printed": true,
    "protect": false,
    "tag": "M",
    "group": "crushers",
    "color": "#3a7bd5",
-   "note": "TPU 95A crush dome, gyroid filled 20 %, 1 wall: sphere R 31 round the node, 64 deg, 45 deg chamfer to a 2 mm foot ring, cone pocket over the node's boss; prints crown up, no supports (TPU dried 70 C 8 h, 0.2 mm, 220-230 C, 20-30 mm/s). Glued (sanded, IPA, 770 primer, CA) and held by the boss lip. Crushes 15 mm (E: the drop test sets the infill); one file per size",
-   "mass_g": 9.05,
+   "note": "Foaming TPU printed unfoamed (about 190 C, wall 1.20 g/cm3: the TPU 95A law, E) crush dome, gyroid filled 20 %, 1 wall: sphere R 26 round the node, 70 deg, 45 deg chamfer to a 2 mm foot ring, cone pocket over the node's boss; prints crown up, no supports (TPU dried 70 C 8 h, 0.2 mm, 190 C, 20-30 mm/s). Glued (sanded, IPA, 770 primer, CA) and held by the boss lip. Crushes 11 mm (E: the drop test sets the infill); one file per size",
+   "mass_g": 6.39,
    "cg": [
-    -0.003,
-    -0.0,
-    18.031
+    -0.001,
+    -0.002,
+    14.479
    ],
-   "mesh": "/home/user/nox/duet/overseer/meshes/dome_r31_t64_g20.stl",
+   "mesh": "/home/user/nox/.claude/worktrees/agent-ab9b44601a60735a8/duet/overseer/meshes/dome_r26_t70_g20.stl",
    "pose": [
     [
      -0.561729649,
@@ -1082,38 +1033,38 @@
   {
    "name": "dome B0",
    "role": "cage",
-   "material": "tpu",
+   "material": "tpu_foam",
    "printed": true,
    "protect": false,
    "tag": "M",
    "group": "crushers",
    "color": "#3a7bd5",
-   "note": "TPU 95A crush dome, gyroid filled 25 %, 1 wall: sphere R 31 round the node, 70 deg, 45 deg chamfer to a 2 mm foot ring, cone pocket over the node's boss; prints crown up, no supports (TPU dried 70 C 8 h, 0.2 mm, 220-230 C, 20-30 mm/s). Glued (sanded, IPA, 770 primer, CA) and held by the boss lip. Crushes 16 mm (E: the drop test sets the infill); one file per size",
-   "mass_g": 11.62,
+   "note": "Foaming TPU printed unfoamed (about 190 C, wall 1.20 g/cm3: the TPU 95A law, E) crush dome, gyroid filled 25 %, 1 wall: sphere R 26 round the node, 70 deg, 45 deg chamfer to a 2 mm foot ring, cone pocket over the node's boss; prints crown up, no supports (TPU dried 70 C 8 h, 0.2 mm, 190 C, 20-30 mm/s). Glued (sanded, IPA, 770 primer, CA) and held by the boss lip. Crushes 11 mm (E: the drop test sets the infill); one file per size",
+   "mass_g": 7.41,
    "cg": [
-    -0.004,
-    0.002,
-    17.357
+    -0.0,
+    0.003,
+    14.482
    ],
-   "mesh": "/home/user/nox/duet/overseer/meshes/dome_r31_t70_g25.stl",
+   "mesh": "/home/user/nox/.claude/worktrees/agent-ab9b44601a60735a8/duet/overseer/meshes/dome_r26_t70_g25.stl",
    "pose": [
     [
-     0.706111558,
-     -0.465017308,
-     0.534008774,
+     0.706306823,
+     -0.342051063,
+     0.619783626,
      233.255359725
     ],
     [
-     -0.708100605,
-     -0.463711079,
-     0.532508749,
+     -0.707905836,
+     -0.34127844,
+     0.618383663,
      234.255359725
     ],
     [
      0.0,
-     -0.754142519,
-     -0.65671079,
-     -100.0
+     -0.875517045,
+     -0.483187234,
+     -121.0
     ],
     [
      0.0,
@@ -1126,38 +1077,38 @@
   {
    "name": "dome B1",
    "role": "cage",
-   "material": "tpu",
+   "material": "tpu_foam",
    "printed": true,
    "protect": false,
    "tag": "M",
    "group": "crushers",
    "color": "#3a7bd5",
-   "note": "TPU 95A crush dome, gyroid filled 25 %, 1 wall: sphere R 31 round the node, 64 deg, 45 deg chamfer to a 2 mm foot ring, cone pocket over the node's boss; prints crown up, no supports (TPU dried 70 C 8 h, 0.2 mm, 220-230 C, 20-30 mm/s). Glued (sanded, IPA, 770 primer, CA) and held by the boss lip. Crushes 15 mm (E: the drop test sets the infill); one file per size",
-   "mass_g": 10.59,
+   "note": "Foaming TPU printed unfoamed (about 190 C, wall 1.20 g/cm3: the TPU 95A law, E) crush dome, gyroid filled 25 %, 1 wall: sphere R 26 round the node, 70 deg, 45 deg chamfer to a 2 mm foot ring, cone pocket over the node's boss; prints crown up, no supports (TPU dried 70 C 8 h, 0.2 mm, 190 C, 20-30 mm/s). Glued (sanded, IPA, 770 primer, CA) and held by the boss lip. Crushes 11 mm (E: the drop test sets the infill); one file per size",
+   "mass_g": 7.41,
    "cg": [
     -0.003,
     0.001,
-    18.022
+    14.485
    ],
-   "mesh": "/home/user/nox/duet/overseer/meshes/dome_r31_t64_g25.stl",
+   "mesh": "/home/user/nox/.claude/worktrees/agent-ab9b44601a60735a8/duet/overseer/meshes/dome_r26_t70_g25.stl",
    "pose": [
     [
-     0.999999832,
-     0.000419245,
-     -0.000400007,
+     0.999999844,
+     0.000247634,
+     -0.000500012,
      0.0
     ],
     [
-     0.000579458,
-     -0.723511997,
-     0.690311563,
+     0.000557973,
+     -0.443810161,
+     0.896120656,
      279.45
     ],
     [
      -0.0,
-     -0.690311679,
-     -0.723512119,
-     -100.0
+     -0.896120795,
+     -0.44381023,
+     -121.0
     ],
     [
      0.0,
@@ -1170,38 +1121,38 @@
   {
    "name": "dome B2",
    "role": "cage",
-   "material": "tpu",
+   "material": "tpu_foam",
    "printed": true,
    "protect": false,
    "tag": "M",
    "group": "crushers",
    "color": "#3a7bd5",
-   "note": "TPU 95A crush dome, gyroid filled 25 %, 1 wall: sphere R 31 round the node, 70 deg, 45 deg chamfer to a 2 mm foot ring, cone pocket over the node's boss; prints crown up, no supports (TPU dried 70 C 8 h, 0.2 mm, 220-230 C, 20-30 mm/s). Glued (sanded, IPA, 770 primer, CA) and held by the boss lip. Crushes 16 mm (E: the drop test sets the infill); one file per size",
-   "mass_g": 11.62,
+   "note": "Foaming TPU printed unfoamed (about 190 C, wall 1.20 g/cm3: the TPU 95A law, E) crush dome, gyroid filled 25 %, 1 wall: sphere R 26 round the node, 70 deg, 45 deg chamfer to a 2 mm foot ring, cone pocket over the node's boss; prints crown up, no supports (TPU dried 70 C 8 h, 0.2 mm, 190 C, 20-30 mm/s). Glued (sanded, IPA, 770 primer, CA) and held by the boss lip. Crushes 11 mm (E: the drop test sets the infill); one file per size",
+   "mass_g": 7.41,
    "cg": [
     0.0,
-    0.003,
-    17.357
+    0.001,
+    14.482
    ],
-   "mesh": "/home/user/nox/duet/overseer/meshes/dome_r31_t70_g25.stl",
+   "mesh": "/home/user/nox/.claude/worktrees/agent-ab9b44601a60735a8/duet/overseer/meshes/dome_r26_t70_g25.stl",
    "pose": [
     [
      0.707106781,
-     0.464340152,
-     -0.533280624,
+     0.341761644,
+     -0.619030677,
      -233.755359725
     ],
     [
      0.707106781,
-     -0.464340152,
-     0.533280624,
+     -0.341761644,
+     0.619030677,
      233.755359725
     ],
     [
      -0.0,
-     -0.75417269,
-     -0.65667614,
-     -100.0
+     -0.875441579,
+     -0.483323952,
+     -121.0
     ],
     [
      0.0,
@@ -1214,25 +1165,25 @@
   {
    "name": "dome B3",
    "role": "cage",
-   "material": "tpu",
+   "material": "tpu_foam",
    "printed": true,
    "protect": false,
    "tag": "M",
    "group": "crushers",
    "color": "#3a7bd5",
-   "note": "TPU 95A crush dome, gyroid filled 25 %, 1 wall: sphere R 31 round the node, 64 deg, 45 deg chamfer to a 2 mm foot ring, cone pocket over the node's boss; prints crown up, no supports (TPU dried 70 C 8 h, 0.2 mm, 220-230 C, 20-30 mm/s). Glued (sanded, IPA, 770 primer, CA) and held by the boss lip. Crushes 15 mm (E: the drop test sets the infill); one file per size",
-   "mass_g": 10.59,
+   "note": "Foaming TPU printed unfoamed (about 190 C, wall 1.20 g/cm3: the TPU 95A law, E) crush dome, gyroid filled 25 %, 1 wall: sphere R 26 round the node, 70 deg, 45 deg chamfer to a 2 mm foot ring, cone pocket over the node's boss; prints crown up, no supports (TPU dried 70 C 8 h, 0.2 mm, 190 C, 20-30 mm/s). Glued (sanded, IPA, 770 primer, CA) and held by the boss lip. Crushes 11 mm (E: the drop test sets the infill); one file per size",
+   "mass_g": 7.41,
    "cg": [
     0.0,
-    0.002,
-    18.029
+    0.005,
+    14.481
    ],
-   "mesh": "/home/user/nox/duet/overseer/meshes/dome_r31_t64_g25.stl",
+   "mesh": "/home/user/nox/.claude/worktrees/agent-ab9b44601a60735a8/duet/overseer/meshes/dome_r26_t70_g25.stl",
    "pose": [
     [
      0.0,
-     0.723754966,
-     -0.690057063,
+     0.444411333,
+     -0.895822844,
      -279.45
     ],
     [
@@ -1243,9 +1194,9 @@
     ],
     [
      -0.0,
-     -0.690057063,
-     -0.723754966,
-     -100.0
+     -0.895822844,
+     -0.444411333,
+     -121.0
     ],
     [
      0.0,
@@ -1258,38 +1209,38 @@
   {
    "name": "dome B4",
    "role": "cage",
-   "material": "tpu",
+   "material": "tpu_foam",
    "printed": true,
    "protect": false,
    "tag": "M",
    "group": "crushers",
    "color": "#3a7bd5",
-   "note": "TPU 95A crush dome, gyroid filled 25 %, 1 wall: sphere R 31 round the node, 70 deg, 45 deg chamfer to a 2 mm foot ring, cone pocket over the node's boss; prints crown up, no supports (TPU dried 70 C 8 h, 0.2 mm, 220-230 C, 20-30 mm/s). Glued (sanded, IPA, 770 primer, CA) and held by the boss lip. Crushes 16 mm (E: the drop test sets the infill); one file per size",
-   "mass_g": 11.62,
+   "note": "Foaming TPU printed unfoamed (about 190 C, wall 1.20 g/cm3: the TPU 95A law, E) crush dome, gyroid filled 25 %, 1 wall: sphere R 26 round the node, 70 deg, 45 deg chamfer to a 2 mm foot ring, cone pocket over the node's boss; prints crown up, no supports (TPU dried 70 C 8 h, 0.2 mm, 190 C, 20-30 mm/s). Glued (sanded, IPA, 770 primer, CA) and held by the boss lip. Crushes 11 mm (E: the drop test sets the infill); one file per size",
+   "mass_g": 7.41,
    "cg": [
-    -0.0,
-    0.003,
-    17.357
+    0.0,
+    0.001,
+    14.482
    ],
-   "mesh": "/home/user/nox/duet/overseer/meshes/dome_r31_t70_g25.stl",
+   "mesh": "/home/user/nox/.claude/worktrees/agent-ab9b44601a60735a8/duet/overseer/meshes/dome_r26_t70_g25.stl",
    "pose": [
     [
      -0.707106781,
-     0.464340152,
-     -0.533280624,
+     0.341761644,
+     -0.619030677,
      -233.755359725
     ],
     [
      0.707106781,
-     0.464340152,
-     -0.533280624,
+     0.341761644,
+     -0.619030677,
      -233.755359725
     ],
     [
      0.0,
-     -0.75417269,
-     -0.65667614,
-     -100.0
+     -0.875441579,
+     -0.483323952,
+     -121.0
     ],
     [
      0.0,
@@ -1302,38 +1253,38 @@
   {
    "name": "dome B5",
    "role": "cage",
-   "material": "tpu",
+   "material": "tpu_foam",
    "printed": true,
    "protect": false,
    "tag": "M",
    "group": "crushers",
    "color": "#3a7bd5",
-   "note": "TPU 95A crush dome, gyroid filled 25 %, 1 wall: sphere R 31 round the node, 64 deg, 45 deg chamfer to a 2 mm foot ring, cone pocket over the node's boss; prints crown up, no supports (TPU dried 70 C 8 h, 0.2 mm, 220-230 C, 20-30 mm/s). Glued (sanded, IPA, 770 primer, CA) and held by the boss lip. Crushes 15 mm (E: the drop test sets the infill); one file per size",
-   "mass_g": 10.59,
+   "note": "Foaming TPU printed unfoamed (about 190 C, wall 1.20 g/cm3: the TPU 95A law, E) crush dome, gyroid filled 25 %, 1 wall: sphere R 26 round the node, 70 deg, 45 deg chamfer to a 2 mm foot ring, cone pocket over the node's boss; prints crown up, no supports (TPU dried 70 C 8 h, 0.2 mm, 190 C, 20-30 mm/s). Glued (sanded, IPA, 770 primer, CA) and held by the boss lip. Crushes 11 mm (E: the drop test sets the infill); one file per size",
+   "mass_g": 7.41,
    "cg": [
     0.003,
     0.001,
-    18.022
+    14.485
    ],
-   "mesh": "/home/user/nox/duet/overseer/meshes/dome_r31_t64_g25.stl",
+   "mesh": "/home/user/nox/.claude/worktrees/agent-ab9b44601a60735a8/duet/overseer/meshes/dome_r26_t70_g25.stl",
    "pose": [
     [
-     -0.999999832,
-     0.000419245,
-     -0.000400007,
+     -0.999999844,
+     0.000247634,
+     -0.000500012,
      0.0
     ],
     [
-     0.000579458,
-     0.723511997,
-     -0.690311563,
+     0.000557973,
+     0.443810161,
+     -0.896120656,
      -279.45
     ],
     [
      0.0,
-     -0.690311679,
-     -0.723512119,
-     -100.0
+     -0.896120795,
+     -0.44381023,
+     -121.0
     ],
     [
      0.0,
@@ -1346,38 +1297,38 @@
   {
    "name": "dome B6",
    "role": "cage",
-   "material": "tpu",
+   "material": "tpu_foam",
    "printed": true,
    "protect": false,
    "tag": "M",
    "group": "crushers",
    "color": "#3a7bd5",
-   "note": "TPU 95A crush dome, gyroid filled 25 %, 1 wall: sphere R 31 round the node, 70 deg, 45 deg chamfer to a 2 mm foot ring, cone pocket over the node's boss; prints crown up, no supports (TPU dried 70 C 8 h, 0.2 mm, 220-230 C, 20-30 mm/s). Glued (sanded, IPA, 770 primer, CA) and held by the boss lip. Crushes 16 mm (E: the drop test sets the infill); one file per size",
-   "mass_g": 11.62,
+   "note": "Foaming TPU printed unfoamed (about 190 C, wall 1.20 g/cm3: the TPU 95A law, E) crush dome, gyroid filled 25 %, 1 wall: sphere R 26 round the node, 70 deg, 45 deg chamfer to a 2 mm foot ring, cone pocket over the node's boss; prints crown up, no supports (TPU dried 70 C 8 h, 0.2 mm, 190 C, 20-30 mm/s). Glued (sanded, IPA, 770 primer, CA) and held by the boss lip. Crushes 11 mm (E: the drop test sets the infill); one file per size",
+   "mass_g": 7.41,
    "cg": [
-    0.004,
-    0.002,
-    17.357
+    0.0,
+    0.003,
+    14.482
    ],
-   "mesh": "/home/user/nox/duet/overseer/meshes/dome_r31_t70_g25.stl",
+   "mesh": "/home/user/nox/.claude/worktrees/agent-ab9b44601a60735a8/duet/overseer/meshes/dome_r26_t70_g25.stl",
    "pose": [
     [
-     -0.706111558,
-     -0.465017308,
-     0.534008774,
+     -0.706306823,
+     -0.342051063,
+     0.619783626,
      233.255359725
     ],
     [
-     -0.708100605,
-     0.463711079,
-     -0.532508749,
+     -0.707905836,
+     0.34127844,
+     -0.618383663,
      -234.255359725
     ],
     [
      0.0,
-     -0.754142519,
-     -0.65671079,
-     -100.0
+     -0.875517045,
+     -0.483187234,
+     -121.0
     ],
     [
      0.0,
@@ -1390,214 +1341,38 @@
   {
    "name": "dome B7",
    "role": "cage",
-   "material": "tpu",
+   "material": "tpu_foam",
    "printed": true,
    "protect": false,
    "tag": "M",
    "group": "crushers",
    "color": "#3a7bd5",
-   "note": "TPU 95A hollow crush dome R 31, wall 3.0, 20 deg cap, turned down out of the L2's field (a filled dome there would reach into it); law from the thin-shell model (E)",
-   "mass_g": 0.83,
+   "note": "Foaming TPU printed unfoamed (about 190 C, wall 1.20 g/cm3: the TPU 95A law, E) hollow crush dome R 26, wall 3.0, 30 deg cap, turned down out of the L2's field (a filled dome there would reach into it); law from the thin-shell model (E)",
+   "mass_g": 1.27,
    "cg": [
     0.0,
-    -0.001,
-    28.662
+    0.0,
+    22.92
    ],
-   "mesh": "/home/user/nox/duet/overseer/meshes/dome_r31_w3p0_t20_win0p30.stl",
+   "mesh": "/home/user/nox/.claude/worktrees/agent-ab9b44601a60735a8/duet/overseer/meshes/dome_r26_w3p0_t30_win0p30.stl",
    "pose": [
     [
+     1.0,
      0.0,
-     -0.997490579,
-     0.070799331,
+     0.0,
      277.7
     ],
     [
+     0.0,
      -1.0,
-     -0.0,
      0.0,
      0.0
     ],
     [
      0.0,
-     -0.070799331,
-     -0.997490579,
-     -100.0
-    ],
-    [
-     0.0,
-     0.0,
-     0.0,
-     1.0
-    ]
-   ]
-  },
-  {
-   "name": "foot K0",
-   "role": "cage",
-   "material": "tpu",
-   "printed": true,
-   "protect": false,
-   "tag": "M",
-   "group": "crushers",
-   "color": "#3a7bd5",
-   "note": "TPU 95A crush dome, gyroid filled 20 %, 2 walls: sphere R 31 round the node, 61 deg, 45 deg chamfer to a 2 mm foot ring, cone pocket over the node's boss; prints crown up, no supports (TPU dried 70 C 8 h, 0.2 mm, 220-230 C, 20-30 mm/s). Glued (sanded, IPA, 770 primer, CA) and held by the boss lip. Crushes 15 mm (E: the drop test sets the infill); one file per size",
-   "mass_g": 10.62,
-   "cg": [
-    0.0,
-    0.0,
-    18.36
-   ],
-   "mesh": "/home/user/nox/duet/overseer/meshes/foot_r31_t61_g20.stl",
-   "pose": [
-    [
-     1.0,
-     0.0,
-     0.0,
-     133.35
-    ],
-    [
      0.0,
      -1.0,
-     0.0,
-     133.35
-    ],
-    [
-     0.0,
-     0.0,
-     -1.0,
-     -118.0
-    ],
-    [
-     0.0,
-     0.0,
-     0.0,
-     1.0
-    ]
-   ]
-  },
-  {
-   "name": "foot K1",
-   "role": "cage",
-   "material": "tpu",
-   "printed": true,
-   "protect": false,
-   "tag": "M",
-   "group": "crushers",
-   "color": "#3a7bd5",
-   "note": "TPU 95A crush dome, gyroid filled 20 %, 2 walls: sphere R 31 round the node, 61 deg, 45 deg chamfer to a 2 mm foot ring, cone pocket over the node's boss; prints crown up, no supports (TPU dried 70 C 8 h, 0.2 mm, 220-230 C, 20-30 mm/s). Glued (sanded, IPA, 770 primer, CA) and held by the boss lip. Crushes 15 mm (E: the drop test sets the infill); one file per size",
-   "mass_g": 10.62,
-   "cg": [
-    0.0,
-    0.0,
-    18.36
-   ],
-   "mesh": "/home/user/nox/duet/overseer/meshes/foot_r31_t61_g20.stl",
-   "pose": [
-    [
-     1.0,
-     0.0,
-     0.0,
-     -133.35
-    ],
-    [
-     0.0,
-     -1.0,
-     0.0,
-     133.35
-    ],
-    [
-     0.0,
-     0.0,
-     -1.0,
-     -118.0
-    ],
-    [
-     0.0,
-     0.0,
-     0.0,
-     1.0
-    ]
-   ]
-  },
-  {
-   "name": "foot K2",
-   "role": "cage",
-   "material": "tpu",
-   "printed": true,
-   "protect": false,
-   "tag": "M",
-   "group": "crushers",
-   "color": "#3a7bd5",
-   "note": "TPU 95A crush dome, gyroid filled 20 %, 2 walls: sphere R 31 round the node, 61 deg, 45 deg chamfer to a 2 mm foot ring, cone pocket over the node's boss; prints crown up, no supports (TPU dried 70 C 8 h, 0.2 mm, 220-230 C, 20-30 mm/s). Glued (sanded, IPA, 770 primer, CA) and held by the boss lip. Crushes 15 mm (E: the drop test sets the infill); one file per size",
-   "mass_g": 10.62,
-   "cg": [
-    0.0,
-    0.0,
-    18.36
-   ],
-   "mesh": "/home/user/nox/duet/overseer/meshes/foot_r31_t61_g20.stl",
-   "pose": [
-    [
-     1.0,
-     0.0,
-     0.0,
-     -133.35
-    ],
-    [
-     0.0,
-     -1.0,
-     0.0,
-     -133.35
-    ],
-    [
-     0.0,
-     0.0,
-     -1.0,
-     -118.0
-    ],
-    [
-     0.0,
-     0.0,
-     0.0,
-     1.0
-    ]
-   ]
-  },
-  {
-   "name": "foot K3",
-   "role": "cage",
-   "material": "tpu",
-   "printed": true,
-   "protect": false,
-   "tag": "M",
-   "group": "crushers",
-   "color": "#3a7bd5",
-   "note": "TPU 95A crush dome, gyroid filled 20 %, 2 walls: sphere R 31 round the node, 61 deg, 45 deg chamfer to a 2 mm foot ring, cone pocket over the node's boss; prints crown up, no supports (TPU dried 70 C 8 h, 0.2 mm, 220-230 C, 20-30 mm/s). Glued (sanded, IPA, 770 primer, CA) and held by the boss lip. Crushes 15 mm (E: the drop test sets the infill); one file per size",
-   "mass_g": 10.62,
-   "cg": [
-    0.0,
-    0.0,
-    18.36
-   ],
-   "mesh": "/home/user/nox/duet/overseer/meshes/foot_r31_t61_g20.stl",
-   "pose": [
-    [
-     1.0,
-     0.0,
-     0.0,
-     133.35
-    ],
-    [
-     0.0,
-     -1.0,
-     0.0,
-     -133.35
-    ],
-    [
-     0.0,
-     0.0,
-     -1.0,
-     -118.0
+     -121.0
     ],
     [
      0.0,
@@ -1610,92 +1385,92 @@
   {
    "name": "motor pod 1",
    "role": "structure",
-   "material": "pctg",
+   "material": "pctg_cf",
    "printed": true,
    "protect": false,
    "tag": "M",
    "group": "pods",
    "color": "#e8e4da",
    "note": "motor pad (X2216 16 / 19 mm M3) on three members: arm, brace, leg",
-   "mass_g": 13.58,
+   "mass_g": 7.19,
    "cg": [
-    128.73,
-    134.23,
-    -49.77
+    129.19,
+    128.25,
+    -45.62
    ],
-   "mesh": "/home/user/nox/duet/overseer/meshes/motor_pod_1.stl"
+   "mesh": "/home/user/nox/.claude/worktrees/agent-ab9b44601a60735a8/duet/overseer/meshes/motor_pod_1.stl"
   },
   {
    "name": "motor pod 2",
    "role": "structure",
-   "material": "pctg",
+   "material": "pctg_cf",
    "printed": true,
    "protect": false,
    "tag": "M",
    "group": "pods",
    "color": "#e8e4da",
    "note": "motor pad (X2216 16 / 19 mm M3) on three members: arm, brace, leg",
-   "mass_g": 13.21,
+   "mass_g": 7.19,
    "cg": [
-    -132.51,
-    133.64,
-    -49.64
+    -129.19,
+    128.25,
+    -45.62
    ],
-   "mesh": "/home/user/nox/duet/overseer/meshes/motor_pod_2.stl"
+   "mesh": "/home/user/nox/.claude/worktrees/agent-ab9b44601a60735a8/duet/overseer/meshes/motor_pod_2.stl"
   },
   {
    "name": "motor pod 3",
    "role": "structure",
-   "material": "pctg",
+   "material": "pctg_cf",
    "printed": true,
    "protect": false,
    "tag": "M",
    "group": "pods",
    "color": "#e8e4da",
    "note": "motor pad (X2216 16 / 19 mm M3) on three members: arm, brace, leg",
-   "mass_g": 13.21,
+   "mass_g": 7.19,
    "cg": [
-    -132.51,
-    -133.64,
-    -49.64
+    -129.19,
+    -128.25,
+    -45.62
    ],
-   "mesh": "/home/user/nox/duet/overseer/meshes/motor_pod_3.stl"
+   "mesh": "/home/user/nox/.claude/worktrees/agent-ab9b44601a60735a8/duet/overseer/meshes/motor_pod_3.stl"
   },
   {
    "name": "motor pod 4",
    "role": "structure",
-   "material": "pctg",
+   "material": "pctg_cf",
    "printed": true,
    "protect": false,
    "tag": "M",
    "group": "pods",
    "color": "#e8e4da",
    "note": "motor pad (X2216 16 / 19 mm M3) on three members: arm, brace, leg",
-   "mass_g": 13.58,
+   "mass_g": 7.19,
    "cg": [
-    128.73,
-    -134.23,
-    -49.77
+    129.19,
+    -128.25,
+    -45.62
    ],
-   "mesh": "/home/user/nox/duet/overseer/meshes/motor_pod_4.stl"
+   "mesh": "/home/user/nox/.claude/worktrees/agent-ab9b44601a60735a8/duet/overseer/meshes/motor_pod_4.stl"
   },
   {
    "name": "core",
    "role": "structure",
-   "material": "pctg",
+   "material": "pctg_cf",
    "printed": true,
    "protect": false,
    "tag": "M",
    "group": "core",
    "color": "#e8e4da",
-   "note": "frame of 4 to 5 mm stock round the FC stack and the Pi (floor, rails, cross bars, pillars, 2.4 panels): 16 socket hubs on it, the pack's cone seat, two pairs of band hooks",
-   "mass_g": 133.01,
+   "note": "open frame at the thrust centre (floor ring and cross, top ring, corner pillars, a shelf of bars over the Pi 5's cooler for the FC stack and power boards), its socket hubs on that stock",
+   "mass_g": 83.66,
    "cg": [
-    -124.23,
-    -0.0,
-    -47.91
+    0.6,
+    0.0,
+    -54.54
    ],
-   "mesh": "/home/user/nox/duet/overseer/meshes/core.stl"
+   "mesh": "/home/user/nox/.claude/worktrees/agent-ab9b44601a60735a8/duet/overseer/meshes/core.stl"
   },
   {
    "name": "head mount",
@@ -1707,13 +1482,13 @@
    "group": "head",
    "color": "#e8e4da",
    "note": "the L2's plate (behind its base plane), four tube sockets, the two front cameras' plates",
-   "mass_g": 57.72,
+   "mass_g": 24.5,
    "cg": [
-    270.66,
+    282.54,
     0.0,
-    -20.19
+    -7.09
    ],
-   "mesh": "/home/user/nox/duet/overseer/meshes/head_mount.stl"
+   "mesh": "/home/user/nox/.claude/worktrees/agent-ab9b44601a60735a8/duet/overseer/meshes/head_mount.stl"
   },
   {
    "name": "Unitree L2",
@@ -1731,43 +1506,7 @@
     0.0,
     -28.41
    ],
-   "mesh": "/home/user/nox/duet/overseer/meshes/unitree_l2.stl"
-  },
-  {
-   "name": "camera left",
-   "role": "bought",
-   "material": "bought",
-   "printed": false,
-   "protect": true,
-   "tag": "E",
-   "group": "head",
-   "color": "#111111",
-   "note": "front camera, 30 deg out, 10 deg down",
-   "mass_g": 15.0,
-   "cg": [
-    293.87,
-    65.0,
-    -4.48
-   ],
-   "mesh": "/home/user/nox/duet/overseer/meshes/camera_left.stl"
-  },
-  {
-   "name": "camera right",
-   "role": "bought",
-   "material": "bought",
-   "printed": false,
-   "protect": true,
-   "tag": "E",
-   "group": "head",
-   "color": "#111111",
-   "note": "front camera, 30 deg out, 10 deg down",
-   "mass_g": 15.0,
-   "cg": [
-    293.87,
-    -65.0,
-    -4.48
-   ],
-   "mesh": "/home/user/nox/duet/overseer/meshes/camera_right.stl"
+   "mesh": "/home/user/nox/.claude/worktrees/agent-ab9b44601a60735a8/duet/overseer/meshes/unitree_l2.stl"
   },
   {
    "name": "motor 1",
@@ -1785,7 +1524,7 @@
     133.35,
     -24.0
    ],
-   "mesh": "/home/user/nox/duet/overseer/meshes/motor_1.stl"
+   "mesh": "/home/user/nox/.claude/worktrees/agent-ab9b44601a60735a8/duet/overseer/meshes/motor_1.stl"
   },
   {
    "name": "prop 1 (1045 swept)",
@@ -1803,7 +1542,7 @@
     133.35,
     0.0
    ],
-   "mesh": "/home/user/nox/duet/overseer/meshes/prop_1__1045_swept.stl"
+   "mesh": "/home/user/nox/.claude/worktrees/agent-ab9b44601a60735a8/duet/overseer/meshes/prop_1__1045_swept.stl"
   },
   {
    "name": "motor 2",
@@ -1821,7 +1560,7 @@
     133.35,
     -24.0
    ],
-   "mesh": "/home/user/nox/duet/overseer/meshes/motor_2.stl"
+   "mesh": "/home/user/nox/.claude/worktrees/agent-ab9b44601a60735a8/duet/overseer/meshes/motor_2.stl"
   },
   {
    "name": "prop 2 (1045 swept)",
@@ -1839,7 +1578,7 @@
     133.35,
     0.0
    ],
-   "mesh": "/home/user/nox/duet/overseer/meshes/prop_2__1045_swept.stl"
+   "mesh": "/home/user/nox/.claude/worktrees/agent-ab9b44601a60735a8/duet/overseer/meshes/prop_2__1045_swept.stl"
   },
   {
    "name": "motor 3",
@@ -1857,7 +1596,7 @@
     -133.35,
     -24.0
    ],
-   "mesh": "/home/user/nox/duet/overseer/meshes/motor_3.stl"
+   "mesh": "/home/user/nox/.claude/worktrees/agent-ab9b44601a60735a8/duet/overseer/meshes/motor_3.stl"
   },
   {
    "name": "prop 3 (1045 swept)",
@@ -1875,7 +1614,7 @@
     -133.35,
     0.0
    ],
-   "mesh": "/home/user/nox/duet/overseer/meshes/prop_3__1045_swept.stl"
+   "mesh": "/home/user/nox/.claude/worktrees/agent-ab9b44601a60735a8/duet/overseer/meshes/prop_3__1045_swept.stl"
   },
   {
    "name": "motor 4",
@@ -1893,7 +1632,7 @@
     -133.35,
     -24.0
    ],
-   "mesh": "/home/user/nox/duet/overseer/meshes/motor_4.stl"
+   "mesh": "/home/user/nox/.claude/worktrees/agent-ab9b44601a60735a8/duet/overseer/meshes/motor_4.stl"
   },
   {
    "name": "prop 4 (1045 swept)",
@@ -1911,43 +1650,7 @@
     -133.35,
     0.0
    ],
-   "mesh": "/home/user/nox/duet/overseer/meshes/prop_4__1045_swept.stl"
-  },
-  {
-   "name": "FC stack (MicoAir743-Lite on 55A 4-in-1)",
-   "role": "bought",
-   "material": "bought",
-   "printed": false,
-   "protect": true,
-   "tag": "E",
-   "group": "core",
-   "color": "#1b4332",
-   "note": "",
-   "mass_g": 24.0,
-   "cg": [
-    -84.52,
-    0.0,
-    -47.0
-   ],
-   "mesh": "/home/user/nox/duet/overseer/meshes/fc_stack__micoair743_lite_on_55a_4_in_1.stl"
-  },
-  {
-   "name": "ESC cap",
-   "role": "bought",
-   "material": "bought",
-   "printed": false,
-   "protect": true,
-   "tag": "E",
-   "group": "core",
-   "color": "#1b4332",
-   "note": "",
-   "mass_g": 5.0,
-   "cg": [
-    -96.52,
-    23.0,
-    -49.5
-   ],
-   "mesh": "/home/user/nox/duet/overseer/meshes/esc_cap.stl"
+   "mesh": "/home/user/nox/.claude/worktrees/agent-ab9b44601a60735a8/duet/overseer/meshes/prop_4__1045_swept.stl"
   },
   {
    "name": "Pi 5 + Active Cooler",
@@ -1961,11 +1664,47 @@
    "note": "",
    "mass_g": 55.0,
    "cg": [
-    -151.02,
     0.0,
-    -43.5
+    0.0,
+    -63.5
    ],
-   "mesh": "/home/user/nox/duet/overseer/meshes/pi_5___active_cooler.stl"
+   "mesh": "/home/user/nox/.claude/worktrees/agent-ab9b44601a60735a8/duet/overseer/meshes/pi_5___active_cooler.stl"
+  },
+  {
+   "name": "FC stack (MicoAir743-Lite on 55A 4-in-1)",
+   "role": "bought",
+   "material": "bought",
+   "printed": false,
+   "protect": true,
+   "tag": "E",
+   "group": "core",
+   "color": "#1b4332",
+   "note": "",
+   "mass_g": 24.0,
+   "cg": [
+    26.0,
+    0.0,
+    -35.0
+   ],
+   "mesh": "/home/user/nox/.claude/worktrees/agent-ab9b44601a60735a8/duet/overseer/meshes/fc_stack__micoair743_lite_on_55a_4_in_1.stl"
+  },
+  {
+   "name": "ESC cap",
+   "role": "bought",
+   "material": "bought",
+   "printed": false,
+   "protect": true,
+   "tag": "E",
+   "group": "core",
+   "color": "#1b4332",
+   "note": "",
+   "mass_g": 5.0,
+   "cg": [
+    14.0,
+    22.0,
+    -37.5
+   ],
+   "mesh": "/home/user/nox/.claude/worktrees/agent-ab9b44601a60735a8/duet/overseer/meshes/esc_cap.stl"
   },
   {
    "name": "UBEC 5 V",
@@ -1979,11 +1718,11 @@
    "note": "",
    "mass_g": 15.0,
    "cg": [
-    -92.52,
+    -34.0,
     -16.0,
-    -34.0
+    -44.0
    ],
-   "mesh": "/home/user/nox/duet/overseer/meshes/ubec_5_v.stl"
+   "mesh": "/home/user/nox/.claude/worktrees/agent-ab9b44601a60735a8/duet/overseer/meshes/ubec_5_v.stl"
   },
   {
    "name": "buck 12 V",
@@ -1997,11 +1736,11 @@
    "note": "",
    "mass_g": 6.0,
    "cg": [
-    -75.52,
-    -17.0,
-    -36.0
+    -34.0,
+    15.0,
+    -45.0
    ],
-   "mesh": "/home/user/nox/duet/overseer/meshes/buck_12_v.stl"
+   "mesh": "/home/user/nox/.claude/worktrees/agent-ab9b44601a60735a8/duet/overseer/meshes/buck_12_v.stl"
   },
   {
    "name": "RX XR2",
@@ -2015,11 +1754,11 @@
    "note": "",
    "mass_g": 2.0,
    "cg": [
-    -84.52,
-    9.0,
-    -36.5
+    -17.0,
+    0.0,
+    -46.5
    ],
-   "mesh": "/home/user/nox/duet/overseer/meshes/rx_xr2.stl"
+   "mesh": "/home/user/nox/.claude/worktrees/agent-ab9b44601a60735a8/duet/overseer/meshes/rx_xr2.stl"
   },
   {
    "name": "flow MTF-02P",
@@ -2030,14 +1769,14 @@
    "tag": "E",
    "group": "core",
    "color": "#2a9d8f",
-   "note": "under node BM's tray (x 100), looking down through the floor opening; under the core the pack would fill its view",
+   "note": "under the core's floor cross at the thrust centre, looking down through the open bottom",
    "mass_g": 1.5,
    "cg": [
-    100.0,
     0.0,
-    -107.82
+    0.0,
+    -87.5
    ],
-   "mesh": "/home/user/nox/duet/overseer/meshes/flow_mtf_02p.stl"
+   "mesh": "/home/user/nox/.claude/worktrees/agent-ab9b44601a60735a8/duet/overseer/meshes/flow_mtf_02p.stl"
   },
   {
    "name": "wires and plugs",
@@ -2048,14 +1787,52 @@
    "tag": "E",
    "group": "core",
    "color": "#6c757d",
-   "note": "80 g as the baseline (E): the core bundle in the 8 mm under the boards, between the posts and the tie hubs; motor leads along the arms",
+   "note": "80 g as the baseline (E): the core bundle under the Pi; motor leads along the arms",
    "mass_g": 80.0,
    "cg": [
-    -132.52,
     0.0,
-    -58.0
+    0.0,
+    -78.0
    ],
-   "mesh": "/home/user/nox/duet/overseer/meshes/wires_and_plugs.stl"
+   "mesh": "/home/user/nox/.claude/worktrees/agent-ab9b44601a60735a8/duet/overseer/meshes/wires_and_plugs.stl"
+  },
+  {
+   "name": "camera left",
+   "role": "bought",
+   "material": "bought",
+   "printed": false,
+   "protect": true,
+   "tag": "E",
+   "group": "camera",
+   "color": "#111111",
+   "note": "camera at 60 deg yaw, 10 deg down, on mount node CML outside its wall face, guarded from behind",
+   "mass_g": 15.0,
+   "cg": [
+    241.63,
+    248.75,
+    -20.95
+   ],
+   "at_node": "CML",
+   "mesh": "/home/user/nox/.claude/worktrees/agent-ab9b44601a60735a8/duet/overseer/meshes/camera_left.stl"
+  },
+  {
+   "name": "camera right",
+   "role": "bought",
+   "material": "bought",
+   "printed": false,
+   "protect": true,
+   "tag": "E",
+   "group": "camera",
+   "color": "#111111",
+   "note": "camera at -60 deg yaw, 10 deg down, on mount node CMR outside its wall face, guarded from behind",
+   "mass_g": 15.0,
+   "cg": [
+    241.63,
+    -248.75,
+    -20.95
+   ],
+   "at_node": "CMR",
+   "mesh": "/home/user/nox/.claude/worktrees/agent-ab9b44601a60735a8/duet/overseer/meshes/camera_right.stl"
   },
   {
    "name": "camera rear",
@@ -2064,34 +1841,71 @@
    "printed": false,
    "protect": true,
    "tag": "E",
-   "group": "core",
+   "group": "camera",
    "color": "#111111",
-   "note": "on the core's rear wall, looking back and down through the cage",
+   "note": "camera at 180 deg yaw, 10 deg down, on mount node CMB outside its wall face, guarded from behind",
    "mass_g": 15.0,
    "cg": [
-    -209.02,
+    -296.19,
     0.0,
-    -52.0
+    -32.95
    ],
-   "mesh": "/home/user/nox/duet/overseer/meshes/camera_rear.stl"
+   "at_node": "CMB",
+   "mesh": "/home/user/nox/.claude/worktrees/agent-ab9b44601a60735a8/duet/overseer/meshes/camera_rear.stl"
   },
   {
-   "name": "rear camera plate",
+   "name": "pack carrier",
    "role": "structure",
    "material": "pctg",
    "printed": true,
    "protect": false,
    "tag": "M",
-   "group": "core",
+   "group": "carrier",
    "color": "#e8e4da",
-   "note": "",
-   "mass_g": 2.88,
+   "note": "the pack's carrier behind the core: cone seat, two cheeks with catch windows and guide ribs (the short rails), the rear tab with the XT60E1-M panel mount (2 x M3, 20.5 apart), its rod hubs",
+   "mass_g": 50.77,
    "cg": [
-    -200.23,
-    -0.0,
-    -51.69
+    -145.97,
+    0.0,
+    -61.11
    ],
-   "mesh": "/home/user/nox/duet/overseer/meshes/rear_camera_plate.stl"
+   "mesh": "/home/user/nox/.claude/worktrees/agent-ab9b44601a60735a8/duet/overseer/meshes/pack_carrier.stl"
+  },
+  {
+   "name": "XT60E1-M panel mount",
+   "role": "bought",
+   "material": "bought",
+   "printed": false,
+   "protect": false,
+   "tag": "E",
+   "group": "carrier",
+   "color": "#e9c46a",
+   "note": "male panel mount (dimensions.md M: flange 27.1 x 12.1 x 3.0, screws 20.5): flange under the tab",
+   "mass_g": 5.0,
+   "cg": [
+    -217.54,
+    0.0,
+    -59.5
+   ],
+   "mesh": "/home/user/nox/.claude/worktrees/agent-ab9b44601a60735a8/duet/overseer/meshes/xt60e1_m_panel_mount.stl"
+  },
+  {
+   "name": "XT60E1-M cups and leads",
+   "role": "bought",
+   "material": "bought",
+   "printed": false,
+   "protect": false,
+   "tag": "E",
+   "group": "carrier",
+   "color": "#e9c46a",
+   "note": "solder cups through the tab's window; the 12 AWG pair runs forward to the core (mass in the wiring)",
+   "mass_g": 0.0,
+   "cg": [
+    -217.54,
+    0.0,
+    -53.5
+   ],
+   "mesh": "/home/user/nox/.claude/worktrees/agent-ab9b44601a60735a8/duet/overseer/meshes/xt60e1_m_cups_and_leads.stl"
   },
   {
    "name": "pack cartridge",
@@ -2102,51 +1916,34 @@
    "tag": "M",
    "group": "pack",
    "color": "#d9d2c3",
-   "note": "the pack's sled: top frame with the cone boss, sole, end walls; one strap round it",
+   "note": "the pack's own sled (one per pack, stays on through charges): top frame with the cone boss, sole, end walls, the plug clamp on the rear wall (the pack's XT60 pressed in, mating face up, lead out the slot), two 3.0 x 12 PCTG snap arms with 1.8 mm lips and thumb tabs under the sole; one strap holds the pack in it",
    "swap": true,
-   "mass_g": 31.79,
+   "mass_g": 50.98,
    "cg": [
-    -129.02,
+    -148.71,
     -0.0,
-    -93.37
+    -98.1
    ],
-   "mesh": "/home/user/nox/duet/overseer/meshes/pack_cartridge.stl"
+   "mesh": "/home/user/nox/.claude/worktrees/agent-ab9b44601a60735a8/duet/overseer/meshes/pack_cartridge.stl"
   },
   {
-   "name": "TPU band fore",
-   "role": "structure",
-   "material": "tpu",
-   "printed": true,
+   "name": "XT60 plug (pack's own)",
+   "role": "bought",
+   "material": "bought",
+   "printed": false,
    "protect": false,
-   "tag": "M",
-   "group": "pack band",
-   "color": "#3a7bd5",
-   "note": "closed TPU 95A loop 2.4 x 8: under the sole, up both sides, over the core's two hooks (preload E)",
-   "mass_g": 5.46,
+   "tag": "E",
+   "group": "pack",
+   "color": "#e9c46a",
+   "note": "the pack's own XT60 (in its 475 g), in the cartridge's clamp",
+   "mass_g": 0.0,
    "cg": [
-    -97.02,
-    -0.0,
-    -95.55
+    -217.54,
+    0.0,
+    -69.0
    ],
-   "mesh": "/home/user/nox/duet/overseer/meshes/tpu_band_fore.stl"
-  },
-  {
-   "name": "TPU band aft",
-   "role": "structure",
-   "material": "tpu",
-   "printed": true,
-   "protect": false,
-   "tag": "M",
-   "group": "pack band",
-   "color": "#3a7bd5",
-   "note": "closed TPU 95A loop 2.4 x 8: under the sole, up both sides, over the core's two hooks (preload E)",
-   "mass_g": 5.46,
-   "cg": [
-    -165.02,
-    -0.0,
-    -95.55
-   ],
-   "mesh": "/home/user/nox/duet/overseer/meshes/tpu_band_aft.stl"
+   "swap": true,
+   "mesh": "/home/user/nox/.claude/worktrees/agent-ab9b44601a60735a8/duet/overseer/meshes/xt60_plug__pack_s_own.stl"
   },
   {
    "name": "battery Zeee 4S 5200",
@@ -2157,15 +1954,15 @@
    "tag": "M",
    "group": "pack",
    "color": "#2d6a4f",
-   "note": "138 x 47 x 48, 475 g (brief); not a protected part, as the baseline's manifest (the swap part in the bottom opening); protected, a bar rising 15 deg from below reaches it under the feet",
+   "note": "138 x 47 x 48, 475 g (brief); the swap part: drops out of the open bottom",
    "mass_g": 475.0,
    "cg": [
-    -129.02,
+    -139.64,
     0.0,
-    -96.0
+    -104.0
    ],
    "swap": true,
-   "mesh": "/home/user/nox/duet/overseer/meshes/battery_zeee_4s_5200.stl"
+   "mesh": "/home/user/nox/.claude/worktrees/agent-ab9b44601a60735a8/duet/overseer/meshes/battery_zeee_4s_5200.stl"
   },
   {
    "name": "pack strap",
@@ -2176,18 +1973,18 @@
    "tag": "E",
    "group": "pack",
    "color": "#555555",
-   "note": "hook-and-loop strap round the pack and its sled (E), 1.5 thick, between the cone seat and the fore band's hooks",
+   "note": "hook-and-loop strap round the pack and its sled (E): threaded once per pack, never on the drone",
    "mass_g": 5.0,
    "cg": [
-    -111.02,
-    0.0,
-    -96.0
+    -121.64,
+    -0.0,
+    -104.0
    ],
    "swap": true,
-   "mesh": "/home/user/nox/duet/overseer/meshes/pack_strap.stl"
+   "mesh": "/home/user/nox/.claude/worktrees/agent-ab9b44601a60735a8/duet/overseer/meshes/pack_strap.stl"
   },
   {
-   "name": "carbon tubes 6 x 4: cage (54)",
+   "name": "carbon rods 3.0: cage (51)",
    "role": "cage",
    "material": "carbon",
    "printed": false,
@@ -2195,55 +1992,17 @@
    "tag": "C",
    "group": "carbon",
    "color": "#222222",
-   "note": "54 pieces, 10390 mm",
-   "mass_g": 261.16,
+   "note": "51 pieces, 10063 mm",
+   "mass_g": 113.78,
    "cg": [
-    -7.33,
-    -0.0,
-    -27.64
-   ],
-   "mesh": "/home/user/nox/duet/overseer/meshes/carbon_tubes_6_x_4__cage__54.stl"
-  },
-  {
-   "name": "carbon tubes 6 x 4: arm (12)",
-   "role": "cage",
-   "material": "carbon",
-   "printed": false,
-   "protect": false,
-   "tag": "C",
-   "group": "carbon",
-   "color": "#222222",
-   "note": "12 pieces, 1525 mm",
-   "mass_g": 38.3,
-   "cg": [
-    -16.41,
-    -0.0,
-    -58.29
-   ],
-   "downwash": false,
-   "mesh": "/home/user/nox/duet/overseer/meshes/carbon_tubes_6_x_4__arm__12.stl"
-  },
-  {
-   "name": "carbon tubes 6 x 4: tie (16)",
-   "role": "cage",
-   "material": "carbon",
-   "printed": false,
-   "protect": false,
-   "tag": "C",
-   "group": "carbon",
-   "color": "#222222",
-   "note": "16 pieces, 2580 mm",
-   "mass_g": 64.84,
-   "cg": [
-    -37.05,
+    -17.13,
     0.0,
-    -69.81
+    -19.79
    ],
-   "downwash": false,
-   "mesh": "/home/user/nox/duet/overseer/meshes/carbon_tubes_6_x_4__tie__16.stl"
+   "mesh": "/home/user/nox/.claude/worktrees/agent-ab9b44601a60735a8/duet/overseer/meshes/carbon_rods_3_0__cage__51.stl"
   },
   {
-   "name": "carbon tubes 6 x 4: boom (12)",
+   "name": "carbon rods 3.0: arm (8)",
    "role": "cage",
    "material": "carbon",
    "printed": false,
@@ -2251,15 +2010,91 @@
    "tag": "C",
    "group": "carbon",
    "color": "#222222",
-   "note": "12 pieces, 2022 mm",
-   "mass_g": 50.8,
+   "note": "8 pieces, 1066 mm",
+   "mass_g": 12.06,
    "cg": [
-    184.82,
+    0.3,
     -0.0,
-    -32.79
+    -77.73
    ],
    "downwash": false,
-   "mesh": "/home/user/nox/duet/overseer/meshes/carbon_tubes_6_x_4__boom__12.stl"
+   "mesh": "/home/user/nox/.claude/worktrees/agent-ab9b44601a60735a8/duet/overseer/meshes/carbon_rods_3_0__arm__8.stl"
+  },
+  {
+   "name": "carbon tubes 6 x 4: arm (4)",
+   "role": "cage",
+   "material": "carbon",
+   "printed": false,
+   "protect": false,
+   "tag": "C",
+   "group": "carbon",
+   "color": "#222222",
+   "note": "4 pieces, 459 mm",
+   "mass_g": 11.54,
+   "cg": [
+    1.01,
+    0.0,
+    -36.19
+   ],
+   "downwash": false,
+   "mesh": "/home/user/nox/.claude/worktrees/agent-ab9b44601a60735a8/duet/overseer/meshes/carbon_tubes_6_x_4__arm__4.stl"
+  },
+  {
+   "name": "carbon tubes 6 x 4: tie (21)",
+   "role": "cage",
+   "material": "carbon",
+   "printed": false,
+   "protect": false,
+   "tag": "C",
+   "group": "carbon",
+   "color": "#222222",
+   "note": "21 pieces, 1773 mm",
+   "mass_g": 44.57,
+   "cg": [
+    -55.36,
+    -0.0,
+    -62.49
+   ],
+   "downwash": false,
+   "mesh": "/home/user/nox/.claude/worktrees/agent-ab9b44601a60735a8/duet/overseer/meshes/carbon_tubes_6_x_4__tie__21.stl"
+  },
+  {
+   "name": "carbon rods 3.0: boom (4)",
+   "role": "cage",
+   "material": "carbon",
+   "printed": false,
+   "protect": false,
+   "tag": "C",
+   "group": "carbon",
+   "color": "#222222",
+   "note": "4 pieces, 535 mm",
+   "mass_g": 6.06,
+   "cg": [
+    282.57,
+    0.0,
+    -6.66
+   ],
+   "downwash": false,
+   "mesh": "/home/user/nox/.claude/worktrees/agent-ab9b44601a60735a8/duet/overseer/meshes/carbon_rods_3_0__boom__4.stl"
+  },
+  {
+   "name": "carbon tubes 6 x 4: boom (6)",
+   "role": "cage",
+   "material": "carbon",
+   "printed": false,
+   "protect": false,
+   "tag": "C",
+   "group": "carbon",
+   "color": "#222222",
+   "note": "6 pieces, 1280 mm",
+   "mass_g": 32.16,
+   "cg": [
+    165.06,
+    -0.0,
+    -22.82
+   ],
+   "downwash": false,
+   "mesh": "/home/user/nox/.claude/worktrees/agent-ab9b44601a60735a8/duet/overseer/meshes/carbon_tubes_6_x_4__boom__6.stl"
   },
   {
    "name": "epoxy (E)",
@@ -2273,15 +2108,15 @@
    "note": "",
    "mass_g": 15.04,
    "cg": [
-    -32.01,
+    -1.9,
     0.0,
-    -20.0
+    -33.3
    ],
    "sphere": {
     "center": [
-     -32.01,
+     -1.9,
      0.0,
-     -20.0
+     -33.3
     ],
     "r": 0.3
    }
@@ -2332,82 +2167,77 @@
    [
     233.255,
     234.255,
-    -100.0
+    -121.0
    ],
    [
     0.0,
     279.45,
-    -100.0
+    -121.0
    ],
    [
     -233.755,
     233.755,
-    -100.0
+    -121.0
    ],
    [
     -279.45,
     0.0,
-    -100.0
+    -121.0
    ],
    [
     -233.755,
     -233.755,
-    -100.0
+    -121.0
    ],
    [
     0.0,
     -279.45,
-    -100.0
+    -121.0
    ],
    [
     233.255,
     -234.255,
-    -100.0
+    -121.0
    ],
    [
     277.7,
     0.0,
-    -100.0
+    -121.0
    ],
    [
-    65.0,
+    0.0,
     0.0,
     37.0
    ],
    [
-    -50.0,
+    -279.45,
     0.0,
     37.0
    ],
    [
-    133.35,
-    133.35,
-    -118.0
+    233.255,
+    234.255,
+    -18.0
    ],
    [
-    -133.35,
-    133.35,
-    -118.0
+    233.255,
+    -234.255,
+    -18.0
    ],
    [
-    -133.35,
-    -133.35,
-    -118.0
+    -279.45,
+    0.0,
+    -30.0
    ],
    [
-    133.35,
-    -133.35,
-    -118.0
+    286.677,
+    24.0,
+    15.051
    ],
    [
-    286.16,
-    30.0,
-    13.119
-   ],
-   [
-    286.16,
-    -30.0,
-    13.119
+    286.677,
+    -24.0,
+    15.051
    ]
   ],
   "node_names": [
@@ -2427,19 +2257,18 @@
    "B5",
    "B6",
    "B7",
-   "R0",
-   "R2",
-   "K0",
-   "K1",
-   "K2",
-   "K3",
+   "RC",
+   "RB",
+   "CML",
+   "CMR",
+   "CMB",
    "HU+",
    "HU-"
   ],
   "rods": [
    [
-    16,
-    17
+    0,
+    1
    ],
    [
     1,
@@ -2451,6 +2280,10 @@
    ],
    [
     3,
+    17
+   ],
+   [
+    17,
     4
    ],
    [
@@ -2462,12 +2295,8 @@
     6
    ],
    [
-    0,
-    1
-   ],
-   [
-    7,
-    6
+    6,
+    7
    ],
    [
     16,
@@ -2475,39 +2304,35 @@
    ],
    [
     16,
-    7
+    1
    ],
    [
     16,
-    1
+    2
+   ],
+   [
+    16,
+    3
+   ],
+   [
+    16,
+    4
+   ],
+   [
+    16,
+    5
    ],
    [
     16,
     6
    ],
    [
-    1,
+    16,
+    7
+   ],
+   [
+    16,
     17
-   ],
-   [
-    6,
-    17
-   ],
-   [
-    17,
-    2
-   ],
-   [
-    17,
-    5
-   ],
-   [
-    17,
-    3
-   ],
-   [
-    17,
-    4
    ],
    [
     0,
@@ -2607,116 +2432,84 @@
    ],
    [
     18,
-    8
-   ],
-   [
-    18,
-    15
-   ],
-   [
-    18,
-    9
-   ],
-   [
-    19,
-    10
-   ],
-   [
-    19,
-    9
-   ],
-   [
-    19,
-    11
-   ],
-   [
-    20,
-    12
-   ],
-   [
-    20,
-    11
-   ],
-   [
-    20,
-    13
-   ],
-   [
-    21,
-    14
-   ],
-   [
-    21,
-    13
-   ],
-   [
-    21,
-    15
-   ],
-   [
-    22,
-    23
-   ],
-   [
-    22,
-    16
-   ],
-   [
-    22,
     0
    ],
    [
-    22,
-    15
+    18,
+    1
    ],
    [
-    23,
-    16
+    18,
+    8
    ],
    [
-    23,
+    19,
     7
    ],
    [
-    23,
+    19,
+    6
+   ],
+   [
+    19,
+    14
+   ],
+   [
+    20,
+    3
+   ],
+   [
+    20,
+    4
+   ],
+   [
+    20,
+    11
+   ],
+   [
+    20,
+    17
+   ],
+   [
+    21,
+    22
+   ],
+   [
+    21,
+    16
+   ],
+   [
+    21,
+    0
+   ],
+   [
+    21,
+    15
+   ],
+   [
+    22,
+    16
+   ],
+   [
+    22,
+    7
+   ],
+   [
+    22,
     15
    ]
   ],
   "open": [
    {
     "ring": [
-     18,
-     19,
-     20,
-     21
-    ]
-   },
-   {
-    "ring": [
-     18,
+     8,
      9,
-     19
-    ]
-   },
-   {
-    "ring": [
-     19,
+     10,
      11,
-     20
-    ]
-   },
-   {
-    "ring": [
-     20,
+     12,
      13,
-     21
-    ]
-   },
-   {
-    "ring": [
-     21,
-     15,
-     18
+     14,
+     15
     ]
    }
   ],
@@ -2811,2174 +2604,2174 @@
    "min_hz": 100
   }
  ],
- "mass_total_g": 2757.7,
+ "mass_total_g": 2061.3,
  "cg": [
-  -0.0,
-  -0.08,
-  -49.81
+  -0.03,
+  -0.02,
+  -52.78
  ],
  "carbon": [
   {
    "k": 0,
-   "name": "R0-R2",
-   "section": "tube64",
+   "name": "T0-T1",
+   "section": "rod3d",
    "role": "cage",
-   "a": "R0",
-   "b": "R2",
+   "a": "T0",
+   "b": "T1",
    "ends": [
     [
-     50.180472564398364,
-     0.0,
+     272.8127947554997,
+     194.6979246937981,
      37.0
     ],
     [
-     -37.914277800525866,
-     0.0,
+     193.6979246937981,
+     273.8127947554997,
      37.0
     ]
    ],
-   "cut_mm": 88.1,
-   "centre_mm": 115.0,
-   "mass_g": 2.21
+   "cut_mm": 111.9,
+   "centre_mm": 127.8,
+   "mass_g": 1.27
   },
   {
    "k": 1,
    "name": "T1-T2",
-   "section": "tube64",
+   "section": "rod3d",
    "role": "cage",
    "a": "T1",
    "b": "T2",
    "ends": [
     [
-     172.43609178505483,
+     179.97691271660372,
      279.45,
      37.0
     ],
     [
-     -172.43609178505483,
+     -179.97691271660372,
      279.45,
      37.0
     ]
    ],
-   "cut_mm": 344.9,
+   "cut_mm": 360.0,
    "centre_mm": 376.1,
-   "mass_g": 8.67
+   "mass_g": 4.07
   },
   {
    "k": 2,
    "name": "T2-T3",
-   "section": "tube64",
+   "section": "rod3d",
    "role": "cage",
    "a": "T2",
    "b": "T3",
    "ends": [
     [
-     -195.25349148522514,
-     272.2572279640726,
+     -192.03333039431146,
+     275.4773890549863,
      37.0
     ],
     [
-     -272.2572279640726,
-     195.25349148522514,
+     -275.4773890549863,
+     192.03333039431146,
      37.0
     ]
    ],
-   "cut_mm": 108.9,
+   "cut_mm": 118.0,
    "centre_mm": 129.2,
-   "mass_g": 2.74
+   "mass_g": 1.33
   },
   {
    "k": 3,
-   "name": "T3-T4",
-   "section": "tube64",
+   "name": "T3-RB",
+   "section": "rod3d",
    "role": "cage",
    "a": "T3",
-   "b": "T4",
+   "b": "RB",
    "ends": [
     [
      -279.45,
-     172.43609178505483,
+     172.56632910802495,
      37.0
     ],
     [
      -279.45,
-     -172.43609178505483,
+     6.8247787824281,
      37.0
     ]
    ],
-   "cut_mm": 344.9,
-   "centre_mm": 376.1,
-   "mass_g": 8.67
+   "cut_mm": 165.7,
+   "centre_mm": 188.1,
+   "mass_g": 1.87
   },
   {
    "k": 4,
+   "name": "RB-T4",
+   "section": "rod3d",
+   "role": "cage",
+   "a": "RB",
+   "b": "T4",
+   "ends": [
+    [
+     -279.45,
+     -6.8247787824281,
+     37.0
+    ],
+    [
+     -279.45,
+     -172.56632910802495,
+     37.0
+    ]
+   ],
+   "cut_mm": 165.7,
+   "centre_mm": 188.1,
+   "mass_g": 1.87
+  },
+  {
+   "k": 5,
    "name": "T4-T5",
-   "section": "tube64",
+   "section": "rod3d",
    "role": "cage",
    "a": "T4",
    "b": "T5",
    "ends": [
     [
-     -272.2572279640726,
-     -195.25349148522514,
+     -275.4773890549863,
+     -192.03333039431146,
      37.0
     ],
     [
-     -195.25349148522514,
-     -272.2572279640726,
+     -192.03333039431146,
+     -275.4773890549863,
      37.0
     ]
    ],
-   "cut_mm": 108.9,
+   "cut_mm": 118.0,
    "centre_mm": 129.2,
-   "mass_g": 2.74
+   "mass_g": 1.33
   },
   {
-   "k": 5,
+   "k": 6,
    "name": "T5-T6",
-   "section": "tube64",
+   "section": "rod3d",
    "role": "cage",
    "a": "T5",
    "b": "T6",
    "ends": [
     [
-     -172.43609178505483,
+     -179.97691271660372,
      -279.45,
      37.0
     ],
     [
-     172.43609178505483,
+     179.97691271660372,
      -279.45,
      37.0
     ]
    ],
-   "cut_mm": 344.9,
+   "cut_mm": 360.0,
    "centre_mm": 376.1,
-   "mass_g": 8.67
-  },
-  {
-   "k": 6,
-   "name": "T0-T1",
-   "section": "tube64",
-   "role": "cage",
-   "a": "T0",
-   "b": "T1",
-   "ends": [
-    [
-     271.2714880327953,
-     196.2392314165025,
-     37.0
-    ],
-    [
-     195.2392314165025,
-     272.2714880327953,
-     37.0
-    ]
-   ],
-   "cut_mm": 107.5,
-   "centre_mm": 127.8,
-   "mass_g": 2.7
+   "mass_g": 4.07
   },
   {
    "k": 7,
-   "name": "T7-T6",
-   "section": "tube64",
+   "name": "T6-T7",
+   "section": "rod3d",
    "role": "cage",
-   "a": "T7",
-   "b": "T6",
-   "ends": [
-    [
-     271.2714880327953,
-     -196.2392314165025,
-     37.0
-    ],
-    [
-     195.2392314165025,
-     -272.2714880327953,
-     37.0
-    ]
-   ],
-   "cut_mm": 107.5,
-   "centre_mm": 127.8,
-   "mass_g": 2.7
-  },
-  {
-   "k": 8,
-   "name": "R0-T0",
-   "section": "tube64",
-   "role": "cage",
-   "a": "R0",
-   "b": "T0",
-   "ends": [
-    [
-     81.48094040642465,
-     14.597790819581382,
-     37.0
-    ],
-    [
-     269.68029706332004,
-     181.29306263709196,
-     37.0
-    ]
-   ],
-   "cut_mm": 251.4,
-   "centre_mm": 285.1,
-   "mass_g": 6.32
-  },
-  {
-   "k": 9,
-   "name": "R0-T7",
-   "section": "tube64",
-   "role": "cage",
-   "a": "R0",
+   "a": "T6",
    "b": "T7",
    "ends": [
     [
-     81.48094040642465,
-     -14.597790819581382,
+     193.6979246937981,
+     -273.8127947554997,
      37.0
     ],
     [
-     269.68029706332004,
-     -181.29306263709196,
+     272.8127947554997,
+     -194.6979246937981,
      37.0
     ]
    ],
-   "cut_mm": 251.4,
-   "centre_mm": 285.1,
-   "mass_g": 6.32
+   "cut_mm": 111.9,
+   "centre_mm": 127.8,
+   "mass_g": 1.27
   },
   {
-   "k": 10,
-   "name": "R0-T1",
-   "section": "tube64",
+   "k": 8,
+   "name": "RC-T0",
+   "section": "rod3d",
    "role": "cage",
-   "a": "R0",
+   "a": "RC",
+   "b": "T0",
+   "ends": [
+    [
+     11.541487894867002,
+     7.836387160779015,
+     37.0
+    ],
+    [
+     273.43006509694425,
+     185.65230679223058,
+     37.0
+    ]
+   ],
+   "cut_mm": 316.6,
+   "centre_mm": 336.6,
+   "mass_g": 3.58
+  },
+  {
+   "k": 9,
+   "name": "RC-T1",
+   "section": "rod3d",
+   "role": "cage",
+   "a": "RC",
    "b": "T1",
    "ends": [
     [
-     73.87301355342075,
-     20.14910727484438,
+     7.788725656513603,
+     11.57370550897812,
      37.0
     ],
     [
-     175.12787015424007,
-     250.08169505527783,
+     184.56128935040226,
+     274.25,
      37.0
     ]
    ],
-   "cut_mm": 251.2,
-   "centre_mm": 305.3,
-   "mass_g": 6.31
+   "cut_mm": 316.6,
+   "centre_mm": 336.8,
+   "mass_g": 3.58
   },
   {
-   "k": 11,
-   "name": "R0-T6",
-   "section": "tube64",
+   "k": 10,
+   "name": "RC-T2",
+   "section": "rod3d",
    "role": "cage",
-   "a": "R0",
-   "b": "T6",
-   "ends": [
-    [
-     73.87301355342075,
-     -20.14910727484438,
-     37.0
-    ],
-    [
-     175.12787015424007,
-     -250.08169505527783,
-     37.0
-    ]
-   ],
-   "cut_mm": 251.2,
-   "centre_mm": 305.3,
-   "mass_g": 6.31
-  },
-  {
-   "k": 12,
-   "name": "T1-R2",
-   "section": "tube64",
-   "role": "cage",
-   "a": "T1",
-   "b": "R2",
-   "ends": [
-    [
-     167.2510108997279,
-     255.02231168741451,
-     37.0
-    ],
-    [
-     -42.16261005928238,
-     9.200000000000001,
-     37.0
-    ]
-   ],
-   "cut_mm": 322.9,
-   "centre_mm": 367.1,
-   "mass_g": 8.12
-  },
-  {
-   "k": 13,
-   "name": "T6-R2",
-   "section": "tube64",
-   "role": "cage",
-   "a": "T6",
-   "b": "R2",
-   "ends": [
-    [
-     167.2510108997279,
-     -255.02231168741451,
-     37.0
-    ],
-    [
-     -42.16261005928238,
-     -9.200000000000001,
-     37.0
-    ]
-   ],
-   "cut_mm": 322.9,
-   "centre_mm": 367.1,
-   "mass_g": 8.12
-  },
-  {
-   "k": 14,
-   "name": "R2-T2",
-   "section": "tube64",
-   "role": "cage",
-   "a": "R2",
+   "a": "RC",
    "b": "T2",
    "ends": [
     [
-     -59.875777290431515,
-     19.989653645290524,
+     -7.709644320975587,
+     11.456194104784771,
      37.0
     ],
     [
-     -183.515510578539,
-     270.25,
+     -184.56128935040226,
+     274.25,
      37.0
     ]
    ],
-   "cut_mm": 279.1,
-   "centre_mm": 311.7,
-   "mass_g": 7.02
+   "cut_mm": 316.8,
+   "centre_mm": 336.8,
+   "mass_g": 3.58
   },
   {
-   "k": 15,
-   "name": "R2-T5",
-   "section": "tube64",
+   "k": 11,
+   "name": "RC-T3",
+   "section": "rod3d",
    "role": "cage",
-   "a": "R2",
-   "b": "T5",
-   "ends": [
-    [
-     -59.875777290431515,
-     -19.989653645290524,
-     37.0
-    ],
-    [
-     -183.515510578539,
-     -270.25,
-     37.0
-    ]
-   ],
-   "cut_mm": 279.1,
-   "centre_mm": 311.7,
-   "mass_g": 7.02
-  },
-  {
-   "k": 16,
-   "name": "R2-T3",
-   "section": "tube64",
-   "role": "cage",
-   "a": "R2",
+   "a": "RC",
    "b": "T3",
    "ends": [
     [
-     -67.2441286102738,
-     14.133550807253487,
+     -11.456194104784773,
+     7.709644320975589,
      37.0
     ],
     [
-     -270.25,
-     180.52025913579357,
+     -274.25,
+     184.56128935040226,
      37.0
     ]
    ],
-   "cut_mm": 262.5,
-   "centre_mm": 296.7,
-   "mass_g": 6.6
+   "cut_mm": 316.8,
+   "centre_mm": 336.8,
+   "mass_g": 3.58
   },
   {
-   "k": 17,
-   "name": "R2-T4",
-   "section": "tube64",
+   "k": 12,
+   "name": "RC-T4",
+   "section": "rod3d",
    "role": "cage",
-   "a": "R2",
+   "a": "RC",
    "b": "T4",
    "ends": [
     [
-     -67.2441286102738,
-     -14.133550807253487,
+     -11.456194104784773,
+     -7.709644320975589,
      37.0
     ],
     [
-     -270.25,
-     -180.52025913579357,
+     -274.25,
+     -184.56128935040226,
      37.0
     ]
    ],
-   "cut_mm": 262.5,
-   "centre_mm": 296.7,
-   "mass_g": 6.6
+   "cut_mm": 316.8,
+   "centre_mm": 336.8,
+   "mass_g": 3.58
   },
   {
-   "k": 18,
+   "k": 13,
+   "name": "RC-T5",
+   "section": "rod3d",
+   "role": "cage",
+   "a": "RC",
+   "b": "T5",
+   "ends": [
+    [
+     -7.709644320975587,
+     -11.456194104784771,
+     37.0
+    ],
+    [
+     -184.56128935040226,
+     -274.25,
+     37.0
+    ]
+   ],
+   "cut_mm": 316.8,
+   "centre_mm": 336.8,
+   "mass_g": 3.58
+  },
+  {
+   "k": 14,
+   "name": "RC-T6",
+   "section": "rod3d",
+   "role": "cage",
+   "a": "RC",
+   "b": "T6",
+   "ends": [
+    [
+     7.788725656513603,
+     -11.57370550897812,
+     37.0
+    ],
+    [
+     184.56128935040226,
+     -274.25,
+     37.0
+    ]
+   ],
+   "cut_mm": 316.6,
+   "centre_mm": 336.8,
+   "mass_g": 3.58
+  },
+  {
+   "k": 15,
+   "name": "RC-T7",
+   "section": "rod3d",
+   "role": "cage",
+   "a": "RC",
+   "b": "T7",
+   "ends": [
+    [
+     11.541487894867002,
+     -7.836387160779015,
+     37.0
+    ],
+    [
+     273.43006509694425,
+     -185.65230679223058,
+     37.0
+    ]
+   ],
+   "cut_mm": 316.6,
+   "centre_mm": 336.6,
+   "mass_g": 3.58
+  },
+  {
+   "k": 16,
+   "name": "RC-RB",
+   "section": "rod3d",
+   "role": "cage",
+   "a": "RC",
+   "b": "RB",
+   "ends": [
+    [
+     -9.31375882220567,
+     0.0,
+     37.0
+    ],
+    [
+     -270.56505075979635,
+     0.0,
+     37.0
+    ]
+   ],
+   "cut_mm": 261.3,
+   "centre_mm": 279.4,
+   "mass_g": 2.95
+  },
+  {
+   "k": 17,
    "name": "T0-B0",
-   "section": "tube64",
+   "section": "rod3d",
    "role": "cage",
    "a": "T0",
    "b": "B0",
    "ends": [
     [
-     275.4150314559618,
-     192.09568799333596,
-     27.8
+     275.43984185973284,
+     192.07087758956493,
+     26.476517939637112
     ],
     [
-     236.84461570825124,
-     230.66610374104653,
-     -89.11977024802854
+     236.93231498681894,
+     230.57840446247883,
+     -108.14540202370591
     ]
    ],
-   "cut_mm": 129.0,
-   "centre_mm": 151.2,
-   "mass_g": 3.24
+   "cut_mm": 145.2,
+   "centre_mm": 170.4,
+   "mass_g": 1.64
   },
   {
-   "k": 19,
+   "k": 18,
    "name": "B0-T1",
-   "section": "tube64",
+   "section": "rod3d",
    "role": "cage",
    "a": "B0",
    "b": "T1",
    "ends": [
     [
-     229.66610374104653,
-     237.84461570825124,
-     -89.11977024802854
+     229.57840446247883,
+     237.93231498681894,
+     -108.14540202370591
     ],
     [
-     191.09568799333596,
-     276.4150314559618,
-     27.8
+     191.07087758956493,
+     276.43984185973284,
+     26.476517939637112
     ]
    ],
-   "cut_mm": 129.0,
-   "centre_mm": 151.2,
-   "mass_g": 3.24
+   "cut_mm": 145.2,
+   "centre_mm": 170.4,
+   "mass_g": 1.64
   },
   {
-   "k": 20,
+   "k": 19,
    "name": "B0-B1",
-   "section": "tube64",
+   "section": "rod3d",
    "role": "cage",
    "a": "B0",
    "b": "B1",
    "ends": [
     [
-     222.43088898517186,
-     236.35266656389675,
-     -100.0
+     227.37264098398728,
+     235.39517215013447,
+     -121.0
     ],
     [
-     15.021011096560121,
-     276.5395880211178,
-     -100.0
+     7.7403023046769475,
+     277.9502694956493,
+     -121.0
     ]
    ],
-   "cut_mm": 211.3,
+   "cut_mm": 223.7,
    "centre_mm": 237.6,
-   "mass_g": 5.31
+   "mass_g": 2.53
   },
   {
-   "k": 21,
+   "k": 20,
    "name": "T1-B1",
-   "section": "tube64",
+   "section": "rod3d",
    "role": "cage",
    "a": "T1",
    "b": "B1",
    "ends": [
     [
-     175.4318244205858,
+     181.87137931552343,
      279.45,
-     27.8
+     31.8
     ],
     [
-     12.21920721076587,
+     6.036553734021713,
      279.45,
-     -91.09845270837512
+     -115.92836413277375
     ]
    ],
-   "cut_mm": 201.9,
-   "centre_mm": 232.7,
-   "mass_g": 5.08
+   "cut_mm": 229.7,
+   "centre_mm": 245.6,
+   "mass_g": 2.6
   },
   {
-   "k": 22,
+   "k": 21,
    "name": "B1-T2",
-   "section": "tube64",
+   "section": "rod3d",
    "role": "cage",
    "a": "B1",
    "b": "T2",
    "ends": [
     [
-     -12.212496594003843,
+     -6.03402062445274,
      279.45,
-     -91.10334131296564
+     -115.93049233537273
     ],
     [
-     -175.4318244205858,
+     -181.87137931552343,
      279.45,
-     27.8
+     31.8
     ]
    ],
-   "cut_mm": 201.9,
-   "centre_mm": 232.7,
-   "mass_g": 5.08
+   "cut_mm": 229.7,
+   "centre_mm": 245.6,
+   "mass_g": 2.6
   },
   {
-   "k": 23,
+   "k": 22,
    "name": "B1-B2",
-   "section": "tube64",
+   "section": "rod3d",
    "role": "cage",
    "a": "B1",
    "b": "B2",
    "ends": [
     [
-     -15.049023033594974,
-     276.508207799703,
-     -100.0
+     -7.734552651983557,
+     277.93804493065113,
+     -121.0
     ],
     [
-     -222.91083530449362,
-     235.87525397186516,
-     -100.0
+     -227.86493590129675,
+     234.90682336592963,
+     -121.0
     ]
    ],
-   "cut_mm": 211.8,
+   "cut_mm": 224.3,
    "centre_mm": 238.2,
-   "mass_g": 5.32
+   "mass_g": 2.54
   },
   {
-   "k": 24,
+   "k": 23,
    "name": "T2-B2",
-   "section": "tube64",
+   "section": "rod3d",
    "role": "cage",
    "a": "T2",
    "b": "B2",
    "ends": [
     [
-     -191.12926463567172,
-     276.381454813626,
-     27.8
+     -189.57267451864664,
+     277.93804493065113,
+     31.772058615242358
     ],
     [
-     -230.1589737066852,
-     237.35174574261256,
-     -89.2174469151735
+     -231.76905425214204,
+     235.74166519715573,
+     -114.1318801775233
     ]
    ],
-   "cut_mm": 129.4,
-   "centre_mm": 151.5,
-   "mass_g": 3.25
+   "cut_mm": 157.6,
+   "centre_mm": 170.7,
+   "mass_g": 1.78
   },
   {
-   "k": 25,
+   "k": 24,
    "name": "B2-T3",
-   "section": "tube64",
+   "section": "rod3d",
    "role": "cage",
    "a": "B2",
    "b": "T3",
    "ends": [
     [
-     -237.35174574261256,
-     230.1589737066852,
-     -89.2174469151735
+     -235.74166519715573,
+     231.76905425214204,
+     -114.1318801775233
     ],
     [
-     -276.381454813626,
-     191.12926463567172,
-     27.8
+     -277.93804493065113,
+     189.57267451864664,
+     31.772058615242358
     ]
    ],
-   "cut_mm": 129.4,
-   "centre_mm": 151.5,
-   "mass_g": 3.25
+   "cut_mm": 157.6,
+   "centre_mm": 170.7,
+   "mass_g": 1.78
   },
   {
-   "k": 26,
+   "k": 25,
    "name": "B2-B3",
-   "section": "tube64",
+   "section": "rod3d",
    "role": "cage",
    "a": "B2",
    "b": "B3",
    "ends": [
     [
-     -235.87525397186516,
-     222.91083530449362,
-     -100.0
+     -234.90682336592963,
+     227.86493590129675,
+     -121.0
     ],
     [
-     -276.508207799703,
-     15.049023033594974,
-     -100.0
+     -277.93804493065113,
+     7.734552651983557,
+     -121.0
     ]
    ],
-   "cut_mm": 211.8,
+   "cut_mm": 224.3,
    "centre_mm": 238.2,
-   "mass_g": 5.32
+   "mass_g": 2.54
   },
   {
-   "k": 27,
+   "k": 26,
    "name": "T3-B3",
-   "section": "tube64",
+   "section": "rod3d",
    "role": "cage",
    "a": "T3",
    "b": "B3",
    "ends": [
     [
      -279.45,
-     175.4318244205858,
-     27.8
+     176.6527617255035,
+     27.41555660513439
     ],
     [
      -279.45,
-     12.212496594003843,
-     -91.10334131296564
+     6.192989976682758,
+     -115.79693356921521
     ]
    ],
-   "cut_mm": 201.9,
-   "centre_mm": 232.7,
-   "mass_g": 5.08
+   "cut_mm": 222.6,
+   "centre_mm": 245.6,
+   "mass_g": 2.52
   },
   {
-   "k": 28,
+   "k": 27,
    "name": "B3-T4",
-   "section": "tube64",
+   "section": "rod3d",
    "role": "cage",
    "a": "B3",
    "b": "T4",
    "ends": [
     [
      -279.45,
-     -12.212496594003843,
-     -91.10334131296564
+     -6.192989976682758,
+     -115.79693356921521
     ],
     [
      -279.45,
-     -175.4318244205858,
-     27.8
+     -176.6527617255035,
+     27.41555660513439
     ]
    ],
-   "cut_mm": 201.9,
-   "centre_mm": 232.7,
-   "mass_g": 5.08
+   "cut_mm": 222.6,
+   "centre_mm": 245.6,
+   "mass_g": 2.52
   },
   {
-   "k": 29,
+   "k": 28,
    "name": "B3-B4",
-   "section": "tube64",
+   "section": "rod3d",
    "role": "cage",
    "a": "B3",
    "b": "B4",
    "ends": [
     [
-     -276.508207799703,
-     -15.049023033594974,
-     -100.0
+     -277.93804493065113,
+     -7.734552651983557,
+     -121.0
     ],
     [
-     -235.87525397186516,
-     -222.91083530449362,
-     -100.0
+     -234.90682336592963,
+     -227.86493590129675,
+     -121.0
     ]
    ],
-   "cut_mm": 211.8,
+   "cut_mm": 224.3,
    "centre_mm": 238.2,
-   "mass_g": 5.32
+   "mass_g": 2.54
   },
   {
-   "k": 30,
+   "k": 29,
    "name": "T4-B4",
-   "section": "tube64",
+   "section": "rod3d",
    "role": "cage",
    "a": "T4",
    "b": "B4",
    "ends": [
     [
-     -276.381454813626,
-     -191.12926463567172,
-     27.8
+     -277.93804493065113,
+     -189.57267451864664,
+     31.772058615242358
     ],
     [
-     -237.35174574261256,
-     -230.1589737066852,
-     -89.2174469151735
+     -235.74166519715573,
+     -231.76905425214204,
+     -114.1318801775233
     ]
    ],
-   "cut_mm": 129.4,
-   "centre_mm": 151.5,
-   "mass_g": 3.25
+   "cut_mm": 157.6,
+   "centre_mm": 170.7,
+   "mass_g": 1.78
   },
   {
-   "k": 31,
+   "k": 30,
    "name": "B4-T5",
-   "section": "tube64",
+   "section": "rod3d",
    "role": "cage",
    "a": "B4",
    "b": "T5",
    "ends": [
     [
-     -230.1589737066852,
-     -237.35174574261256,
-     -89.2174469151735
+     -231.76905425214204,
+     -235.74166519715573,
+     -114.1318801775233
     ],
     [
-     -191.12926463567172,
-     -276.381454813626,
-     27.8
+     -189.57267451864664,
+     -277.93804493065113,
+     31.772058615242358
     ]
    ],
-   "cut_mm": 129.4,
-   "centre_mm": 151.5,
-   "mass_g": 3.25
+   "cut_mm": 157.6,
+   "centre_mm": 170.7,
+   "mass_g": 1.78
   },
   {
-   "k": 32,
+   "k": 31,
    "name": "B4-B5",
-   "section": "tube64",
+   "section": "rod3d",
    "role": "cage",
    "a": "B4",
    "b": "B5",
    "ends": [
     [
-     -222.91083530449362,
-     -235.87525397186516,
-     -100.0
+     -227.86493590129675,
+     -234.90682336592963,
+     -121.0
     ],
     [
-     -15.049023033594974,
-     -276.508207799703,
-     -100.0
+     -7.734552651983557,
+     -277.93804493065113,
+     -121.0
     ]
    ],
-   "cut_mm": 211.8,
+   "cut_mm": 224.3,
    "centre_mm": 238.2,
-   "mass_g": 5.32
+   "mass_g": 2.54
   },
   {
-   "k": 33,
+   "k": 32,
    "name": "T5-B5",
-   "section": "tube64",
+   "section": "rod3d",
    "role": "cage",
    "a": "T5",
    "b": "B5",
    "ends": [
     [
-     -175.4318244205858,
+     -181.87137931552343,
      -279.45,
-     27.8
+     31.8
     ],
     [
-     -12.212496594003843,
+     -6.03402062445274,
      -279.45,
-     -91.10334131296564
+     -115.93049233537273
     ]
    ],
-   "cut_mm": 201.9,
-   "centre_mm": 232.7,
-   "mass_g": 5.08
+   "cut_mm": 229.7,
+   "centre_mm": 245.6,
+   "mass_g": 2.6
   },
   {
-   "k": 34,
+   "k": 33,
    "name": "B5-T6",
-   "section": "tube64",
+   "section": "rod3d",
    "role": "cage",
    "a": "B5",
    "b": "T6",
    "ends": [
     [
-     12.21920721076587,
+     6.036553734021713,
      -279.45,
-     -91.09845270837512
+     -115.92836413277375
     ],
     [
-     175.4318244205858,
+     181.87137931552343,
      -279.45,
-     27.8
+     31.8
     ]
    ],
-   "cut_mm": 201.9,
-   "centre_mm": 232.7,
-   "mass_g": 5.08
+   "cut_mm": 229.7,
+   "centre_mm": 245.6,
+   "mass_g": 2.6
   },
   {
-   "k": 35,
+   "k": 34,
    "name": "B5-B6",
-   "section": "tube64",
+   "section": "rod3d",
    "role": "cage",
    "a": "B5",
    "b": "B6",
    "ends": [
     [
-     15.021011096560121,
-     -276.5395880211178,
-     -100.0
+     7.7403023046769475,
+     -277.9502694956493,
+     -121.0
     ],
     [
-     222.43088898517186,
-     -236.35266656389675,
-     -100.0
+     227.37264098398728,
+     -235.39517215013447,
+     -121.0
     ]
    ],
-   "cut_mm": 211.3,
+   "cut_mm": 223.7,
    "centre_mm": 237.6,
-   "mass_g": 5.31
+   "mass_g": 2.53
   },
   {
-   "k": 36,
+   "k": 35,
    "name": "T6-B6",
-   "section": "tube64",
+   "section": "rod3d",
    "role": "cage",
    "a": "T6",
    "b": "B6",
    "ends": [
     [
-     191.09568799333596,
-     -276.4150314559618,
-     27.8
+     191.07087758956493,
+     -276.43984185973284,
+     26.476517939637112
     ],
     [
-     229.66610374104653,
-     -237.84461570825124,
-     -89.11977024802854
+     229.57840446247883,
+     -237.93231498681894,
+     -108.14540202370591
     ]
    ],
-   "cut_mm": 129.0,
-   "centre_mm": 151.2,
-   "mass_g": 3.24
+   "cut_mm": 145.2,
+   "centre_mm": 170.4,
+   "mass_g": 1.64
   },
   {
-   "k": 37,
+   "k": 36,
    "name": "B6-T7",
-   "section": "tube64",
+   "section": "rod3d",
    "role": "cage",
    "a": "B6",
    "b": "T7",
    "ends": [
     [
-     236.84461570825124,
-     -230.66610374104653,
-     -89.11977024802854
+     236.93231498681894,
+     -230.57840446247883,
+     -108.14540202370591
     ],
     [
-     275.4150314559618,
-     -192.09568799333596,
-     27.8
+     275.43984185973284,
+     -192.07087758956493,
+     26.476517939637112
     ]
    ],
-   "cut_mm": 129.0,
-   "centre_mm": 151.2,
-   "mass_g": 3.24
+   "cut_mm": 145.2,
+   "centre_mm": 170.4,
+   "mass_g": 1.64
   },
   {
-   "k": 38,
+   "k": 37,
    "name": "B6-B7",
-   "section": "tube64",
+   "section": "rod3d",
    "role": "cage",
    "a": "B6",
    "b": "B7",
    "ends": [
     [
-     239.93250817069224,
-     -199.06196404246478,
-     -100.0
+     234.38001425827755,
+     -228.32761791576186,
+     -121.0
     ],
     [
-     274.8402935705372,
-     -15.072718649322026,
-     -100.0
+     276.2261797456417,
+     -7.768097383964245,
+     -121.0
     ]
    ],
-   "cut_mm": 187.3,
+   "cut_mm": 224.5,
    "centre_mm": 238.4,
-   "mass_g": 4.71
+   "mass_g": 2.54
   },
   {
-   "k": 39,
+   "k": 38,
    "name": "T7-B7",
-   "section": "tube64",
+   "section": "rod3d",
    "role": "cage",
    "a": "T7",
    "b": "B7",
    "ends": [
     [
-     278.3860755948918,
-     -172.94659408913964,
-     25.323142000241305
+     278.42049046605615,
+     -181.62192782525602,
+     30.783324849169446
     ],
     [
-     277.7487131841948,
-     -12.279666200710913,
-     -91.10172502041834
+     277.72450491066957,
+     -6.177221388313706,
+     -115.83763215227101
     ]
    ],
-   "cut_mm": 198.4,
-   "centre_mm": 233.5,
-   "mass_g": 4.99
+   "cut_mm": 228.6,
+   "centre_mm": 246.4,
+   "mass_g": 2.59
+  },
+  {
+   "k": 39,
+   "name": "B7-T0",
+   "section": "rod3d",
+   "role": "cage",
+   "a": "B7",
+   "b": "T0",
+   "ends": [
+    [
+     277.72450491066957,
+     6.177221388313706,
+     -115.83763215227101
+    ],
+    [
+     278.42049046605615,
+     181.62192782525602,
+     30.783324849169446
+    ]
+   ],
+   "cut_mm": 228.6,
+   "centre_mm": 246.4,
+   "mass_g": 2.59
   },
   {
    "k": 40,
-   "name": "B7-T0",
-   "section": "tube64",
+   "name": "B7-B0",
+   "section": "rod3d",
    "role": "cage",
    "a": "B7",
-   "b": "T0",
+   "b": "B0",
    "ends": [
     [
-     277.7487131841948,
-     12.279666200710913,
-     -91.10172502041834
+     276.2261797456417,
+     7.768097383964245,
+     -121.0
     ],
     [
-     278.3860755948918,
-     172.94659408913964,
-     25.323142000241305
+     234.38001425827755,
+     228.32761791576186,
+     -121.0
     ]
    ],
-   "cut_mm": 198.4,
-   "centre_mm": 233.5,
-   "mass_g": 4.99
+   "cut_mm": 224.5,
+   "centre_mm": 238.4,
+   "mass_g": 2.54
   },
   {
    "k": 41,
-   "name": "B7-B0",
-   "section": "tube64",
+   "name": "CML-T0",
+   "section": "rod3d",
    "role": "cage",
-   "a": "B7",
-   "b": "B0",
+   "a": "CML",
+   "b": "T0",
    "ends": [
     [
-     274.8402935705372,
-     15.072718649322026,
-     -100.0
+     235.1848884294496,
+     232.32583101984818,
+     -15.651843711611125
     ],
     [
-     239.93250817069224,
-     199.06196404246478,
-     -100.0
+     272.36560298954174,
+     195.145116459756,
+     29.59554156120335
     ]
    ],
-   "cut_mm": 187.3,
-   "centre_mm": 238.4,
-   "mass_g": 4.71
+   "cut_mm": 69.4,
+   "centre_mm": 84.3,
+   "mass_g": 0.78
   },
   {
    "k": 42,
-   "name": "K0-B0",
-   "section": "tube64",
+   "name": "CML-T1",
+   "section": "rod3d",
    "role": "cage",
-   "a": "K0",
-   "b": "B0",
+   "a": "CML",
+   "b": "T1",
    "ends": [
     [
-     139.82290653483196,
-     139.88769691797728,
-     -116.83377310338408
+     231.32583101984818,
+     236.1848884294496,
+     -15.651843711611125
     ],
     [
-     225.488526065428,
-     226.41078415367647,
-     -101.39935441152797
+     194.145116459756,
+     273.36560298954174,
+     29.59554156120335
     ]
    ],
-   "cut_mm": 122.7,
-   "centre_mm": 143.1,
-   "mass_g": 3.08
+   "cut_mm": 69.4,
+   "centre_mm": 84.3,
+   "mass_g": 0.78
   },
   {
    "k": 43,
-   "name": "K0-B7",
-   "section": "tube64",
+   "name": "CML-B0",
+   "section": "rod3d",
    "role": "cage",
-   "a": "K0",
-   "b": "B7",
+   "a": "CML",
+   "b": "B0",
    "ends": [
     [
-     140.10776815995524,
-     127.10719858586747,
-     -117.15732714319921
+     233.25535972464888,
+     234.25535972464888,
+     -21.6
     ],
     [
-     266.47795503866325,
-     10.366883932069666,
-     -101.39935441152797
+     233.25535972464888,
+     234.25535972464888,
+     -107.13346874188991
     ]
    ],
-   "cut_mm": 172.8,
-   "centre_mm": 197.3,
-   "mass_g": 4.34
+   "cut_mm": 85.5,
+   "centre_mm": 103.0,
+   "mass_g": 0.97
   },
   {
    "k": 44,
-   "name": "K0-B1",
-   "section": "tube64",
+   "name": "CMR-T7",
+   "section": "rod3d",
    "role": "cage",
-   "a": "K0",
-   "b": "B1",
+   "a": "CMR",
+   "b": "T7",
    "ends": [
     [
-     126.46987050280067,
-     140.8879596515997,
-     -117.0712986055524
+     235.1848884294496,
+     -232.32583101984818,
+     -15.651843711611125
     ],
     [
-     18.608915843551934,
-     259.0618289858047,
-     -102.51188965267292
+     272.36560298954174,
+     -195.145116459756,
+     29.59554156120335
     ]
    ],
-   "cut_mm": 160.7,
-   "centre_mm": 198.6,
-   "mass_g": 4.04
+   "cut_mm": 69.4,
+   "centre_mm": 84.3,
+   "mass_g": 0.78
   },
   {
    "k": 45,
-   "name": "K1-B2",
-   "section": "tube64",
+   "name": "CMR-T6",
+   "section": "rod3d",
    "role": "cage",
-   "a": "K1",
-   "b": "B2",
+   "a": "CMR",
+   "b": "T6",
    "ends": [
     [
-     -139.85538238691623,
-     139.85538238691623,
-     -116.83375864310811
+     231.32583101984818,
+     -236.1848884294496,
+     -15.651843711611125
     ],
     [
-     -226.00401633664438,
-     226.00401633664438,
-     -101.38960889505015
+     194.145116459756,
+     -273.36560298954174,
+     29.59554156120335
     ]
    ],
-   "cut_mm": 122.8,
-   "centre_mm": 143.1,
-   "mass_g": 3.09
+   "cut_mm": 69.4,
+   "centre_mm": 84.3,
+   "mass_g": 0.78
   },
   {
    "k": 46,
-   "name": "K1-B1",
-   "section": "tube64",
+   "name": "CMR-B6",
+   "section": "rod3d",
    "role": "cage",
-   "a": "K1",
-   "b": "B1",
-   "ends": [
-    [
-     -127.14787989842277,
-     140.14512371083939,
-     -117.16281843398282
-    ],
-    [
-     -18.608915843551934,
-     259.0618289858047,
-     -102.51188965267292
-    ]
-   ],
-   "cut_mm": 161.7,
-   "centre_mm": 198.6,
-   "mass_g": 4.06
-  },
-  {
-   "k": 47,
-   "name": "K1-B3",
-   "section": "tube64",
-   "role": "cage",
-   "a": "K1",
-   "b": "B3",
-   "ends": [
-    [
-     -145.46245825613244,
-     122.29458378880726,
-     -116.50770534832044
-    ],
-    [
-     -267.8082160682963,
-     10.625817161483116,
-     -101.43430602854666
-    ]
-   ],
-   "cut_mm": 166.3,
-   "centre_mm": 198.6,
-   "mass_g": 4.18
-  },
-  {
-   "k": 48,
-   "name": "K2-B4",
-   "section": "tube64",
-   "role": "cage",
-   "a": "K2",
-   "b": "B4",
-   "ends": [
-    [
-     -139.85538238691623,
-     -139.85538238691623,
-     -116.83375864310811
-    ],
-    [
-     -226.00401633664438,
-     -226.00401633664438,
-     -101.38960889505015
-    ]
-   ],
-   "cut_mm": 122.8,
-   "centre_mm": 143.1,
-   "mass_g": 3.09
-  },
-  {
-   "k": 49,
-   "name": "K2-B3",
-   "section": "tube64",
-   "role": "cage",
-   "a": "K2",
-   "b": "B3",
-   "ends": [
-    [
-     -145.46245825613244,
-     -122.29458378880726,
-     -116.50770534832044
-    ],
-    [
-     -267.8082160682963,
-     -10.625817161483116,
-     -101.43430602854666
-    ]
-   ],
-   "cut_mm": 166.3,
-   "centre_mm": 198.6,
-   "mass_g": 4.18
-  },
-  {
-   "k": 50,
-   "name": "K2-B5",
-   "section": "tube64",
-   "role": "cage",
-   "a": "K2",
-   "b": "B5",
-   "ends": [
-    [
-     -127.14787989842277,
-     -140.14512371083939,
-     -117.16281843398282
-    ],
-    [
-     -18.608915843551934,
-     -259.0618289858047,
-     -102.51188965267292
-    ]
-   ],
-   "cut_mm": 161.7,
-   "centre_mm": 198.6,
-   "mass_g": 4.06
-  },
-  {
-   "k": 51,
-   "name": "K3-B6",
-   "section": "tube64",
-   "role": "cage",
-   "a": "K3",
+   "a": "CMR",
    "b": "B6",
    "ends": [
     [
-     139.82290653483196,
-     -139.88769691797728,
-     -116.83377310338408
+     233.25535972464888,
+     -234.25535972464888,
+     -21.6
     ],
     [
-     225.488526065428,
-     -226.41078415367647,
-     -101.39935441152797
+     233.25535972464888,
+     -234.25535972464888,
+     -107.13346874188991
     ]
    ],
-   "cut_mm": 122.7,
-   "centre_mm": 143.1,
-   "mass_g": 3.08
+   "cut_mm": 85.5,
+   "centre_mm": 103.0,
+   "mass_g": 0.97
+  },
+  {
+   "k": 47,
+   "name": "CMB-T3",
+   "section": "rod3d",
+   "role": "cage",
+   "a": "CMB",
+   "b": "T3",
+   "ends": [
+    [
+     -279.45,
+     6.392100999924463,
+     -27.722699518277643
+    ],
+    [
+     -279.45,
+     173.4649621189045,
+     31.799999999999997
+    ]
+   ],
+   "cut_mm": 177.4,
+   "centre_mm": 199.6,
+   "mass_g": 2.01
+  },
+  {
+   "k": 48,
+   "name": "CMB-T4",
+   "section": "rod3d",
+   "role": "cage",
+   "a": "CMB",
+   "b": "T4",
+   "ends": [
+    [
+     -279.45,
+     -6.392100999924463,
+     -27.722699518277643
+    ],
+    [
+     -279.45,
+     -173.4649621189045,
+     31.799999999999997
+    ]
+   ],
+   "cut_mm": 177.4,
+   "centre_mm": 199.6,
+   "mass_g": 2.01
+  },
+  {
+   "k": 49,
+   "name": "CMB-B3",
+   "section": "rod3d",
+   "role": "cage",
+   "a": "CMB",
+   "b": "B3",
+   "ends": [
+    [
+     -279.45,
+     0.0,
+     -36.97598027253035
+    ],
+    [
+     -279.45,
+     0.0,
+     -112.5622653160969
+    ]
+   ],
+   "cut_mm": 75.6,
+   "centre_mm": 91.0,
+   "mass_g": 0.85
+  },
+  {
+   "k": 50,
+   "name": "CMB-RB",
+   "section": "rod3d",
+   "role": "cage",
+   "a": "CMB",
+   "b": "RB",
+   "ends": [
+    [
+     -279.45,
+     0.0,
+     -24.479845892830568
+    ],
+    [
+     -279.45,
+     0.0,
+     27.201883311103593
+    ]
+   ],
+   "cut_mm": 51.7,
+   "centre_mm": 67.0,
+   "mass_g": 0.58
+  },
+  {
+   "k": 51,
+   "name": "P0-CA0",
+   "section": "tube64",
+   "role": "arm",
+   "a": "P0",
+   "b": "CA0",
+   "ends": [
+    [
+     123.40842243147776,
+     121.33606115488946,
+     -47.006589267150225
+    ],
+    [
+     50.193103885642024,
+     32.85871905578165,
+     -24.961444134646122
+    ]
+   ],
+   "cut_mm": 116.9,
+   "centre_mm": 137.9,
+   "mass_g": 2.94
   },
   {
    "k": 52,
-   "name": "K3-B5",
-   "section": "tube64",
-   "role": "cage",
-   "a": "K3",
-   "b": "B5",
+   "name": "P0-B0",
+   "section": "rod3d",
+   "role": "arm",
+   "a": "P0",
+   "b": "B0",
    "ends": [
     [
-     126.46987050280067,
-     -140.8879596515997,
-     -117.0712986055524
+     136.55940455935325,
+     136.59152900761308,
+     -52.28083582644727
     ],
     [
-     18.608915843551934,
-     -259.0618289858047,
-     -102.51188965267292
+     229.45851617148588,
+     230.4205117684826,
+     -118.30168738676727
     ]
    ],
-   "cut_mm": 160.7,
-   "centre_mm": 198.6,
-   "mass_g": 4.04
+   "cut_mm": 147.6,
+   "centre_mm": 158.8,
+   "mass_g": 1.67
   },
   {
    "k": 53,
-   "name": "K3-B7",
-   "section": "tube64",
-   "role": "cage",
-   "a": "K3",
-   "b": "B7",
+   "name": "P0-CQF+",
+   "section": "rod3d",
+   "role": "arm",
+   "a": "P0",
+   "b": "CQF+",
    "ends": [
     [
-     140.10776815995524,
-     -127.10719858586747,
-     -117.15732714319921
+     123.53153478368667,
+     121.48483676523108,
+     -53.86598514597166
     ],
     [
-     266.47795503866325,
-     -10.366883932069666,
-     -101.39935441152797
+     48.85503636367581,
+     31.241726051529476,
+     -83.26958614516529
     ]
    ],
-   "cut_mm": 172.8,
-   "centre_mm": 197.3,
-   "mass_g": 4.34
+   "cut_mm": 120.8,
+   "centre_mm": 139.6,
+   "mass_g": 1.37
   },
   {
    "k": 54,
-   "name": "P0-CFU+",
+   "name": "P1-CA1",
    "section": "tube64",
    "role": "arm",
-   "a": "P0",
-   "b": "CFU+",
+   "a": "P1",
+   "b": "CA1",
    "ends": [
     [
-     124.77302507361031,
-     129.33755728710827,
-     -48.9499395014073
+     -123.40842243147776,
+     121.33606115488946,
+     -47.006589267150225
     ],
     [
-     -76.31920370503705,
-     35.26347465227937,
-     -24.330652651829528
+     -53.003435434832745,
+     36.254875363344496,
+     -25.807635452294747
     ]
    ],
-   "cut_mm": 223.4,
-   "centre_mm": 235.9,
-   "mass_g": 5.61
+   "cut_mm": 112.5,
+   "centre_mm": 137.9,
+   "mass_g": 2.83
   },
   {
    "k": 55,
-   "name": "P0-B1",
-   "section": "tube64",
+   "name": "P1-B2",
+   "section": "rod3d",
    "role": "arm",
-   "a": "P0",
-   "b": "B1",
+   "a": "P1",
+   "b": "B2",
    "ends": [
     [
-     127.12317337931277,
-     140.1721924955561,
-     -52.334768136740614
+     -136.57549877759413,
+     136.57549877759413,
+     -52.280858450557034
     ],
     [
-     18.116014009053302,
-     259.6018586672464,
-     -93.20734382862643
+     -229.95944531383165,
+     229.95944531383165,
+     -118.31578150900383
     ]
    ],
-   "cut_mm": 166.8,
-   "centre_mm": 204.0,
-   "mass_g": 4.19
+   "cut_mm": 147.7,
+   "centre_mm": 158.8,
+   "mass_g": 1.67
   },
   {
    "k": 56,
-   "name": "P0-K0",
-   "section": "tube64",
+   "name": "P1-CKD+",
+   "section": "rod3d",
    "role": "arm",
-   "a": "P0",
-   "b": "K0",
+   "a": "P1",
+   "b": "CKD+",
    "ends": [
     [
-     133.35,
-     133.35,
-     -59.48936091009773
+     -123.53153478368667,
+     121.48483676523108,
+     -53.86598514597166
     ],
     [
-     133.35,
-     133.35,
-     -108.09253933413663
+     -51.376298432448344,
+     34.288555198911226,
+     -82.27684833001454
     ]
    ],
-   "cut_mm": 48.6,
-   "centre_mm": 68.0,
-   "mass_g": 1.22
+   "cut_mm": 116.7,
+   "centre_mm": 139.6,
+   "mass_g": 1.32
   },
   {
    "k": 57,
-   "name": "K0-CKF+",
+   "name": "P2-CA2",
    "section": "tube64",
-   "role": "tie",
-   "a": "K0",
-   "b": "CKF+",
+   "role": "arm",
+   "a": "P2",
+   "b": "CA2",
    "ends": [
     [
-     107.96822555944337,
-     118.9914426668808,
-     -106.34594376138539
+     -123.40842243147776,
+     -121.33606115488946,
+     -47.006589267150225
     ],
     [
-     -64.59530897382041,
-     21.371656075347897,
-     -27.11329827024267
+     -53.003435434832745,
+     -36.254875363344496,
+     -25.807635452294747
     ]
    ],
-   "cut_mm": 213.5,
-   "centre_mm": 247.9,
-   "mass_g": 5.37
+   "cut_mm": 112.5,
+   "centre_mm": 137.9,
+   "mass_g": 2.83
   },
   {
    "k": 58,
-   "name": "P1-CRU+",
-   "section": "tube64",
+   "name": "P2-B4",
+   "section": "rod3d",
    "role": "arm",
-   "a": "P1",
-   "b": "CRU+",
+   "a": "P2",
+   "b": "B4",
    "ends": [
     [
-     -136.4527231199673,
-     128.26914386074253,
-     -48.67033457855366
+     -136.57549877759413,
+     -136.57549877759413,
+     -52.280858450557034
     ],
     [
-     -192.4940705967374,
-     36.49878170783154,
-     -24.65393381382607
+     -229.95944531383165,
+     -229.95944531383165,
+     -118.31578150900383
     ]
    ],
-   "cut_mm": 110.2,
-   "centre_mm": 119.3,
-   "mass_g": 2.77
+   "cut_mm": 147.7,
+   "centre_mm": 158.8,
+   "mass_g": 1.67
   },
   {
    "k": 59,
-   "name": "P1-B1",
-   "section": "tube64",
+   "name": "P2-CKD-",
+   "section": "rod3d",
    "role": "arm",
-   "a": "P1",
-   "b": "B1",
+   "a": "P2",
+   "b": "CKD-",
    "ends": [
     [
-     -127.14787989842277,
-     140.14512371083939,
-     -52.3255043500477
+     -123.53153478368667,
+     -121.48483676523108,
+     -53.86598514597166
     ],
     [
-     -18.38394221658898,
-     259.3083130270442,
-     -93.10688330836558
+     -51.376298432448344,
+     -34.288555198911226,
+     -82.27684833001454
     ]
    ],
-   "cut_mm": 166.4,
-   "centre_mm": 204.0,
-   "mass_g": 4.18
+   "cut_mm": 116.7,
+   "centre_mm": 139.6,
+   "mass_g": 1.32
   },
   {
    "k": 60,
-   "name": "P1-K1",
-   "section": "tube64m",
+   "name": "P3-CA3",
+   "section": "tube64",
    "role": "arm",
-   "a": "P1",
-   "b": "K1",
+   "a": "P3",
+   "b": "CA3",
    "ends": [
     [
-     -133.35,
-     133.35,
-     -59.48936091009773
+     123.40842243147776,
+     -121.33606115488946,
+     -47.006589267150225
     ],
     [
-     -133.35,
-     133.35,
-     -106.60995969970948
+     50.193103885642024,
+     -32.85871905578165,
+     -24.961444134646122
     ]
    ],
-   "cut_mm": 47.1,
-   "centre_mm": 68.0,
-   "mass_g": 1.18
+   "cut_mm": 116.9,
+   "centre_mm": 137.9,
+   "mass_g": 2.94
   },
   {
    "k": 61,
-   "name": "K1-CKR+",
-   "section": "tube64",
-   "role": "tie",
-   "a": "K1",
-   "b": "CKR+",
+   "name": "P3-B6",
+   "section": "rod3d",
+   "role": "arm",
+   "a": "P3",
+   "b": "B6",
    "ends": [
     [
-     -140.4626578833593,
-     122.11078434060445,
-     -108.29170740384438
+     136.55940455935325,
+     -136.59152900761308,
+     -52.28083582644727
     ],
     [
-     -198.72419482969167,
-     30.047593740692736,
-     -28.76868562318974
+     229.45851617148588,
+     -230.4205117684826,
+     -118.30168738676727
     ]
    ],
-   "cut_mm": 134.9,
-   "centre_mm": 154.4,
-   "mass_g": 3.39
+   "cut_mm": 147.6,
+   "centre_mm": 158.8,
+   "mass_g": 1.67
   },
   {
    "k": 62,
-   "name": "P2-CRU-",
-   "section": "tube64",
+   "name": "P3-CQF-",
+   "section": "rod3d",
    "role": "arm",
-   "a": "P2",
-   "b": "CRU-",
+   "a": "P3",
+   "b": "CQF-",
    "ends": [
     [
-     -136.4527231199673,
-     -128.26914386074253,
-     -48.67033457855366
+     123.53153478368667,
+     -121.48483676523108,
+     -53.86598514597166
     ],
     [
-     -192.4940705967374,
-     -36.49878170783154,
-     -24.65393381382607
+     48.85503636367581,
+     -31.241726051529476,
+     -83.26958614516529
     ]
    ],
-   "cut_mm": 110.2,
-   "centre_mm": 119.3,
-   "mass_g": 2.77
+   "cut_mm": 120.8,
+   "centre_mm": 139.6,
+   "mass_g": 1.37
   },
   {
    "k": 63,
-   "name": "P2-B5",
-   "section": "tube64",
-   "role": "arm",
-   "a": "P2",
-   "b": "B5",
+   "name": "RC-CA0",
+   "section": "tube64t",
+   "role": "tie",
+   "a": "RC",
+   "b": "CA0",
    "ends": [
     [
-     -127.14787989842277,
-     -140.14512371083939,
-     -52.3255043500477
+     7.1003993729798385,
+     4.381097485455645,
+     27.78458804783468
     ],
     [
-     -18.38394221658898,
-     -259.3083130270442,
-     -93.10688330836558
+     44.086992336701925,
+     27.202612292858635,
+     -20.219287926357815
     ]
    ],
-   "cut_mm": 166.4,
-   "centre_mm": 204.0,
-   "mass_g": 4.18
+   "cut_mm": 64.8,
+   "centre_mm": 82.3,
+   "mass_g": 1.63
   },
   {
    "k": 64,
-   "name": "P2-K2",
-   "section": "tube64m",
-   "role": "arm",
-   "a": "P2",
-   "b": "K2",
+   "name": "RC-CA1",
+   "section": "tube64t",
+   "role": "tie",
+   "a": "RC",
+   "b": "CA1",
    "ends": [
     [
-     -133.35,
-     -133.35,
-     -59.48936091009773
+     -7.1003993729798385,
+     4.381097485455645,
+     27.78458804783468
     ],
     [
-     -133.35,
-     -133.35,
-     -106.60995969970948
+     -44.086992336701925,
+     27.202612292858635,
+     -20.219287926357815
     ]
    ],
-   "cut_mm": 47.1,
-   "centre_mm": 68.0,
-   "mass_g": 1.18
+   "cut_mm": 64.8,
+   "centre_mm": 82.3,
+   "mass_g": 1.63
   },
   {
    "k": 65,
-   "name": "K2-CKR-",
-   "section": "tube64",
+   "name": "RC-CA2",
+   "section": "tube64t",
    "role": "tie",
-   "a": "K2",
-   "b": "CKR-",
+   "a": "RC",
+   "b": "CA2",
    "ends": [
     [
-     -140.4626578833593,
-     -122.11078434060445,
-     -108.29170740384438
+     -7.1003993729798385,
+     -4.381097485455645,
+     27.78458804783468
     ],
     [
-     -198.72419482969167,
-     -30.047593740692736,
-     -28.76868562318974
+     -44.086992336701925,
+     -27.202612292858635,
+     -20.219287926357815
     ]
    ],
-   "cut_mm": 134.9,
-   "centre_mm": 154.4,
-   "mass_g": 3.39
+   "cut_mm": 64.8,
+   "centre_mm": 82.3,
+   "mass_g": 1.63
   },
   {
    "k": 66,
-   "name": "P3-CFU-",
-   "section": "tube64",
-   "role": "arm",
-   "a": "P3",
-   "b": "CFU-",
+   "name": "RC-CA3",
+   "section": "tube64t",
+   "role": "tie",
+   "a": "RC",
+   "b": "CA3",
    "ends": [
     [
-     124.77302507361031,
-     -129.33755728710827,
-     -48.9499395014073
+     7.1003993729798385,
+     -4.381097485455645,
+     27.78458804783468
     ],
     [
-     -76.31920370503705,
-     -35.26347465227937,
-     -24.330652651829528
+     44.086992336701925,
+     -27.202612292858635,
+     -20.219287926357815
     ]
    ],
-   "cut_mm": 223.4,
-   "centre_mm": 235.9,
-   "mass_g": 5.61
+   "cut_mm": 64.8,
+   "centre_mm": 82.3,
+   "mass_g": 1.63
   },
   {
    "k": 67,
-   "name": "P3-B5",
-   "section": "tube64",
-   "role": "arm",
-   "a": "P3",
-   "b": "B5",
+   "name": "B1-CS+",
+   "section": "tube64t",
+   "role": "tie",
+   "a": "B1",
+   "b": "CS+",
    "ends": [
     [
-     127.12317337931277,
-     -140.1721924955561,
-     -52.334768136740614
+     0.0,
+     272.6992431581982,
+     -120.00268315772942
     ],
     [
-     18.116014009053302,
-     -259.6018586672464,
-     -93.20734382862643
+     0.0,
+     31.96778828843596,
+     -84.43844346844531
     ]
    ],
-   "cut_mm": 166.8,
-   "centre_mm": 204.0,
-   "mass_g": 4.19
+   "cut_mm": 243.3,
+   "centre_mm": 253.2,
+   "mass_g": 6.12
   },
   {
    "k": 68,
-   "name": "P3-K3",
-   "section": "tube64",
-   "role": "arm",
-   "a": "P3",
-   "b": "K3",
+   "name": "B5-CS-",
+   "section": "tube64t",
+   "role": "tie",
+   "a": "B5",
+   "b": "CS-",
    "ends": [
     [
-     133.35,
-     -133.35,
-     -59.48936091009773
+     0.0,
+     -272.6992431581982,
+     -120.00268315772942
     ],
     [
-     133.35,
-     -133.35,
-     -108.09253933413663
+     0.0,
+     -31.96778828843596,
+     -84.43844346844531
     ]
    ],
-   "cut_mm": 48.6,
-   "centre_mm": 68.0,
-   "mass_g": 1.22
+   "cut_mm": 243.3,
+   "centre_mm": 253.2,
+   "mass_g": 6.12
   },
   {
    "k": 69,
-   "name": "K3-CKF-",
-   "section": "tube64",
+   "name": "B7-CF",
+   "section": "tube64t",
    "role": "tie",
-   "a": "K3",
-   "b": "CKF-",
+   "a": "B7",
+   "b": "CF",
    "ends": [
     [
-     107.96822555944337,
-     -118.9914426668808,
-     -106.34594376138539
+     270.96956507325814,
+     0.0,
+     -119.9205631023431
     ],
     [
-     -64.59530897382041,
-     -21.371656075347897,
-     -27.11329827024267
+     62.29595074056534,
+     0.0,
+     -86.45318672475473
     ]
    ],
-   "cut_mm": 213.5,
-   "centre_mm": 247.9,
-   "mass_g": 5.37
+   "cut_mm": 211.3,
+   "centre_mm": 233.6,
+   "mass_g": 5.31
   },
   {
    "k": 70,
-   "name": "R2-CTR",
+   "name": "KC-CKD+",
    "section": "tube64t",
    "role": "tie",
-   "a": "R2",
-   "b": "CTR",
+   "a": "KC",
+   "b": "CKD+",
    "ends": [
     [
-     -62.01325747944591,
-     0.0,
-     19.746917449731935
+     -100.03418369360668,
+     4.447137178885794,
+     -59.4471371788858
     ],
     [
-     -95.28573804173206,
-     0.0,
-     -28.038028038657753
+     -52.9212021001026,
+     26.25870273143398,
+     -81.25870273143398
     ]
    ],
-   "cut_mm": 58.2,
-   "centre_mm": 82.3,
-   "mass_g": 1.46
+   "cut_mm": 56.3,
+   "centre_mm": 74.9,
+   "mass_g": 1.42
   },
   {
    "k": 71,
-   "name": "R2-CTF",
-   "section": "tube64s",
+   "name": "KC-CKD-",
+   "section": "tube64t",
    "role": "tie",
-   "a": "R2",
-   "b": "CTF",
+   "a": "KC",
+   "b": "CKD-",
    "ends": [
     [
-     -53.25187702795029,
-     0.0,
-     16.229527965187778
+     -100.03418369360668,
+     -4.447137178885794,
+     -59.4471371788858
     ],
     [
-     -59.55596523744553,
-     0.0,
-     -24.036105309033232
+     -52.9212021001026,
+     -26.25870273143398,
+     -81.25870273143398
     ]
    ],
-   "cut_mm": 40.8,
-   "centre_mm": 64.8,
-   "mass_g": 1.02
+   "cut_mm": 56.3,
+   "centre_mm": 74.9,
+   "mass_g": 1.42
   },
   {
    "k": 72,
-   "name": "B7-BM",
-   "section": "tube64",
+   "name": "KF+-CKT+",
+   "section": "tube64t",
    "role": "tie",
-   "a": "B7",
-   "b": "BM",
+   "a": "KF+",
+   "b": "CKT+",
    "ends": [
     [
-     264.2997046629053,
-     0.0,
-     -99.49650895531494
+     -65.7568602157856,
+     21.200608192916526,
+     -50.86980899673539
     ],
     [
-     126.45228534430109,
-     0.0,
-     -94.3171498879265
+     -48.69596457894964,
+     16.470230474754985,
+     -26.42952411956742
     ]
    ],
-   "cut_mm": 137.9,
-   "centre_mm": 177.8,
-   "mass_g": 3.47
+   "cut_mm": 30.2,
+   "centre_mm": 38.3,
+   "mass_g": 0.76
   },
   {
    "k": 73,
-   "name": "BM-R0",
-   "section": "tube64",
+   "name": "KF+-CKB+",
+   "section": "tube64t",
    "role": "tie",
-   "a": "BM",
-   "b": "R0",
+   "a": "KF+",
+   "b": "CKB+",
    "ends": [
     [
-     97.34263181662402,
-     0.0,
-     -83.42848698736964
+     -65.63101834389524,
+     21.1657167312094,
+     -59.032369132487894
     ],
     [
-     67.59892843330917,
-     0.0,
-     27.322833936754492
+     -48.76998920947339,
+     16.490754863994468,
+     -81.62801815736006
     ]
    ],
-   "cut_mm": 114.7,
-   "centre_mm": 134.9,
-   "mass_g": 2.88
+   "cut_mm": 28.6,
+   "centre_mm": 36.7,
+   "mass_g": 0.72
   },
   {
    "k": 74,
-   "name": "R0-CBF",
+   "name": "KM+-CA1",
    "section": "tube64t",
    "role": "tie",
-   "a": "R0",
-   "b": "CBF",
+   "a": "KM+",
+   "b": "CA1",
    "ends": [
     [
-     53.381979797979795,
-     0.0,
-     27.8
+     -116.91739701756305,
+     16.48724998309031,
+     -53.83809619416925
     ],
     [
-     -50.52788084898103,
-     0.0,
-     -54.48344428130795
+     -55.70201912268089,
+     27.442645256128145,
+     -27.71369208154058
     ]
    ],
-   "cut_mm": 132.5,
-   "centre_mm": 159.5,
-   "mass_g": 3.33
+   "cut_mm": 67.5,
+   "centre_mm": 80.0,
+   "mass_g": 1.7
   },
   {
    "k": 75,
-   "name": "BM-CBF",
+   "name": "KR+-B3",
    "section": "tube64t",
    "role": "tie",
-   "a": "BM",
-   "b": "CBF",
+   "a": "KR+",
+   "b": "B3",
    "ends": [
     [
-     89.94542622212141,
-     0.0,
-     -91.35511339064772
+     -204.40936787964498,
+     21.748281256955924,
+     -61.192226543371206
     ],
     [
-     -48.137699202910476,
-     0.0,
-     -64.32591135188528
+     -264.9445066917475,
+     4.203983086560318,
+     -109.43904651195913
     ]
    ],
-   "cut_mm": 140.7,
-   "centre_mm": 163.1,
-   "mass_g": 3.54
+   "cut_mm": 79.4,
+   "centre_mm": 108.6,
+   "mass_g": 1.99
   },
   {
    "k": 76,
-   "name": "K0-CBR+",
+   "name": "KR+-RB",
    "section": "tube64t",
    "role": "tie",
-   "a": "K0",
-   "b": "CBR+",
+   "a": "KR+",
+   "b": "RB",
    "ends": [
     [
-     103.72670163514756,
-     124.45043255587488,
-     -112.5706756822826
+     -207.1924250305626,
+     20.941695438552077,
+     -43.2764991811163
     ],
     [
-     -188.26591308140115,
-     36.72866923800042,
-     -59.054602483782666
+     -265.0398276306669,
+     4.176357165366442,
+     20.99063086609531
     ]
    ],
-   "cut_mm": 309.5,
-   "centre_mm": 347.1,
-   "mass_g": 7.78
+   "cut_mm": 88.1,
+   "centre_mm": 126.1,
+   "mass_g": 2.21
   },
   {
    "k": 77,
-   "name": "K3-CBR-",
-   "section": "tube64t",
+   "name": "CMB-KR+",
+   "section": "tube64",
    "role": "tie",
-   "a": "K3",
-   "b": "CBR-",
+   "a": "CMB",
+   "b": "KR+",
    "ends": [
     [
-     103.72670163514756,
-     -124.45043255587488,
-     -112.5706756822826
+     -264.7688812978194,
+     4.2548828505293335,
+     -34.43216963596806
     ],
     [
-     -188.26591308140115,
-     -36.72866923800042,
-     -59.054602483782666
+     -211.46141401795853,
+     19.704456751225635,
+     -50.525475782526705
     ]
    ],
-   "cut_mm": 309.5,
-   "centre_mm": 347.1,
-   "mass_g": 7.78
+   "cut_mm": 57.8,
+   "centre_mm": 89.8,
+   "mass_g": 1.45
   },
   {
    "k": 78,
-   "name": "B3-CBR+",
+   "name": "KF--CKT-",
    "section": "tube64t",
    "role": "tie",
-   "a": "B3",
-   "b": "CBR+",
+   "a": "KF-",
+   "b": "CKT-",
    "ends": [
     [
-     -266.1190613447792,
-     5.46158086073659,
-     -93.44610296711609
+     -65.7568602157856,
+     -21.200608192916526,
+     -50.86980899673539
     ],
     [
-     -199.1579498107543,
-     32.89502231796324,
-     -60.525973218444115
+     -48.69596457894964,
+     -16.470230474754985,
+     -26.42952411956742
     ]
    ],
-   "cut_mm": 79.5,
-   "centre_mm": 101.4,
-   "mass_g": 2.0
+   "cut_mm": 30.2,
+   "centre_mm": 38.3,
+   "mass_g": 0.76
   },
   {
    "k": 79,
-   "name": "B3-CBR-",
+   "name": "KF--CKB-",
    "section": "tube64t",
    "role": "tie",
-   "a": "B3",
-   "b": "CBR-",
+   "a": "KF-",
+   "b": "CKB-",
    "ends": [
     [
-     -266.1190613447792,
-     -5.46158086073659,
-     -93.44610296711609
+     -65.63101834389524,
+     -21.1657167312094,
+     -59.032369132487894
     ],
     [
-     -199.1579498107543,
-     -32.89502231796324,
-     -60.525973218444115
+     -48.76998920947339,
+     -16.490754863994468,
+     -81.62801815736006
     ]
    ],
-   "cut_mm": 79.5,
-   "centre_mm": 101.4,
-   "mass_g": 2.0
+   "cut_mm": 28.6,
+   "centre_mm": 36.7,
+   "mass_g": 0.72
   },
   {
    "k": 80,
-   "name": "B1-CSL+",
-   "section": "tube64",
+   "name": "KM--CA2",
+   "section": "tube64t",
    "role": "tie",
-   "a": "B1",
-   "b": "CSL+",
+   "a": "KM-",
+   "b": "CA2",
    "ends": [
     [
-     -11.305149128007574,
-     253.99734128169638,
-     -96.05947838135857
+     -116.91739701756305,
+     -16.48724998309031,
+     -53.83809619416925
     ],
     [
-     -107.8142365602357,
-     36.714682042654104,
-     -62.42028078069202
+     -55.70201912268089,
+     -27.442645256128145,
+     -27.71369208154058
     ]
    ],
-   "cut_mm": 240.1,
-   "centre_mm": 271.2,
-   "mass_g": 6.03
+   "cut_mm": 67.5,
+   "centre_mm": 80.0,
+   "mass_g": 1.7
   },
   {
    "k": 81,
-   "name": "B5-CSL-",
-   "section": "tube64",
+   "name": "KR--B3",
+   "section": "tube64t",
    "role": "tie",
-   "a": "B5",
-   "b": "CSL-",
+   "a": "KR-",
+   "b": "B3",
    "ends": [
     [
-     -11.305149128007574,
-     -253.99734128169638,
-     -96.05947838135857
+     -204.40936787964498,
+     -21.748281256955924,
+     -61.192226543371206
     ],
     [
-     -107.8142365602357,
-     -36.714682042654104,
-     -62.42028078069202
+     -264.9445066917475,
+     -4.203983086560318,
+     -109.43904651195913
     ]
    ],
-   "cut_mm": 240.1,
-   "centre_mm": 271.2,
-   "mass_g": 6.03
+   "cut_mm": 79.4,
+   "centre_mm": 108.6,
+   "mass_g": 1.99
   },
   {
    "k": 82,
-   "name": "HU+-R0",
-   "section": "tube64",
-   "role": "boom",
-   "a": "HU+",
-   "b": "R0",
+   "name": "KR--RB",
+   "section": "tube64t",
+   "role": "tie",
+   "a": "KR-",
+   "b": "RB",
    "ends": [
     [
-     277.0949633460745,
-     28.770373752043916,
-     14.097707929803105
+     -207.1924250305626,
+     -20.941695438552077,
+     -43.2764991811163
     ],
     [
-     99.21816898923427,
-     4.641644928288627,
-     33.30507727323973
+     -265.0398276306669,
+     -4.176357165366442,
+     20.99063086609531
     ]
    ],
-   "cut_mm": 180.5,
-   "centre_mm": 224.5,
-   "mass_g": 4.54
+   "cut_mm": 88.1,
+   "centre_mm": 126.1,
+   "mass_g": 2.21
   },
   {
    "k": 83,
-   "name": "HL+-CHL+",
+   "name": "CMB-KR-",
    "section": "tube64",
-   "role": "boom",
-   "a": "HL+",
-   "b": "CHL+",
+   "role": "tie",
+   "a": "CMB",
+   "b": "KR-",
    "ends": [
     [
-     236.7067574702299,
-     29.52172847754272,
-     -46.478416454527185
+     -264.7688812978194,
+     -4.2548828505293335,
+     -34.43216963596806
     ],
     [
-     -81.0238040185724,
-     25.042241516736496,
-     -61.854998982276506
+     -211.46141401795853,
+     -19.704456751225635,
+     -50.525475782526705
     ]
    ],
-   "cut_mm": 318.1,
-   "centre_mm": 355.1,
-   "mass_g": 8.0
+   "cut_mm": 57.8,
+   "centre_mm": 89.8,
+   "mass_g": 1.45
   },
   {
    "k": 84,
+   "name": "HU+-RC",
+   "section": "tube64t",
+   "role": "boom",
+   "a": "HU+",
+   "b": "RC",
+   "ends": [
+    [
+     268.56374739845126,
+     22.48356522868911,
+     16.437590932450657
+    ],
+    [
+     49.144380288675556,
+     4.11425924216275,
+     33.23729240950865
+    ]
+   ],
+   "cut_mm": 220.8,
+   "centre_mm": 288.5,
+   "mass_g": 5.55
+  },
+  {
+   "k": 85,
    "name": "HU+-T0",
-   "section": "tube64",
+   "section": "rod3d",
    "role": "boom",
    "a": "HU+",
    "b": "T0",
    "ends": [
     [
-     285.86770032430576,
-     36.02547113491922,
-     14.023534051536236
+     286.4257136503466,
+     29.04933825160528,
+     15.722176695805624
     ],
     [
-     279.40278853753597,
-     169.40365269571979,
-     34.04871962580513
+     278.9284194981019,
+     179.46251068212746,
+     35.72365960061118
     ]
    ],
-   "cut_mm": 135.0,
-   "centre_mm": 161.0,
-   "mass_g": 3.39
-  },
-  {
-   "k": 85,
-   "name": "HL+-B0",
-   "section": "tube64",
-   "role": "boom",
-   "a": "HL+",
-   "b": "B0",
-   "ends": [
-    [
-     269.0057465954634,
-     38.87989021926901,
-     -47.23486571092777
-    ],
-    [
-     239.4868346465222,
-     200.2004180824394,
-     -90.80276775018461
-    ]
-   ],
-   "cut_mm": 169.7,
-   "centre_mm": 214.8,
-   "mass_g": 4.26
+   "cut_mm": 151.9,
+   "centre_mm": 166.7,
+   "mass_g": 1.72
   },
   {
    "k": 86,
    "name": "HU+-B7",
-   "section": "tube64",
+   "section": "rod3d",
    "role": "boom",
    "a": "HU+",
    "b": "B7",
    "ends": [
     [
-     285.4964420005489,
-     27.64774788528328,
-     4.2494087255617785
+     286.19105595936264,
+     22.699827207183382,
+     7.6803370336906
     ],
     [
-     279.04176059889716,
-     4.758152341555681,
-     -82.0587712861284
+     278.6875029644428,
+     2.639971608562471,
+     -106.03458051690848
     ]
    ],
-   "cut_mm": 89.5,
-   "centre_mm": 117.3,
-   "mass_g": 2.25
+   "cut_mm": 115.7,
+   "centre_mm": 138.4,
+   "mass_g": 1.31
   },
   {
    "k": 87,
-   "name": "HL+-BM",
-   "section": "tube64",
+   "name": "HU+-CF",
+   "section": "tube64t",
    "role": "boom",
-   "a": "HL+",
-   "b": "BM",
+   "a": "HU+",
+   "b": "CF",
    "ends": [
     [
-     238.41470907170287,
-     24.33585122914039,
-     -53.99117769590316
+     269.9012669512006,
+     22.32012901983929,
+     8.11771246104718
     ],
     [
-     126.53489214630557,
-     4.665322002152683,
-     -85.78307038043606
+     88.11984592253114,
+     4.117519289236431,
+     -67.00652932599276
     ]
    ],
-   "cut_mm": 118.0,
-   "centre_mm": 179.9,
-   "mass_g": 2.96
+   "cut_mm": 197.5,
+   "centre_mm": 260.4,
+   "mass_g": 4.96
   },
   {
    "k": 88,
-   "name": "HU--R0",
-   "section": "tube64",
+   "name": "HL+-CH+",
+   "section": "tube64t",
    "role": "boom",
-   "a": "HU-",
-   "b": "R0",
+   "a": "HL+",
+   "b": "CH+",
    "ends": [
     [
-     277.0949633460745,
-     -28.770373752043916,
-     14.097707929803105
+     267.6811891514872,
+     29.81535637341669,
+     -45.35318858616757
     ],
     [
-     99.21816898923427,
-     -4.641644928288627,
-     33.30507727323973
+     49.94942627481208,
+     16.18464362658331,
+     -83.48348148086414
     ]
    ],
-   "cut_mm": 180.5,
-   "centre_mm": 224.5,
-   "mass_g": 4.54
+   "cut_mm": 221.5,
+   "centre_mm": 227.5,
+   "mass_g": 5.57
   },
   {
    "k": 89,
-   "name": "HL--CHL-",
-   "section": "tube64",
+   "name": "HU--RC",
+   "section": "tube64t",
    "role": "boom",
-   "a": "HL-",
-   "b": "CHL-",
+   "a": "HU-",
+   "b": "RC",
    "ends": [
     [
-     236.7067574702299,
-     -29.52172847754272,
-     -46.478416454527185
+     268.56374739845126,
+     -22.48356522868911,
+     16.437590932450657
     ],
     [
-     -81.0238040185724,
-     -25.042241516736496,
-     -61.854998982276506
+     49.144380288675556,
+     -4.11425924216275,
+     33.23729240950865
     ]
    ],
-   "cut_mm": 318.1,
-   "centre_mm": 355.1,
-   "mass_g": 8.0
+   "cut_mm": 220.8,
+   "centre_mm": 288.5,
+   "mass_g": 5.55
   },
   {
    "k": 90,
    "name": "HU--T7",
-   "section": "tube64",
+   "section": "rod3d",
    "role": "boom",
    "a": "HU-",
    "b": "T7",
    "ends": [
     [
-     285.86770032430576,
-     -36.02547113491922,
-     14.023534051536236
+     286.4257136503466,
+     -29.04933825160528,
+     15.722176695805624
     ],
     [
-     279.40278853753597,
-     -169.40365269571979,
-     34.04871962580513
+     278.9284194981019,
+     -179.46251068212746,
+     35.72365960061118
     ]
    ],
-   "cut_mm": 135.0,
-   "centre_mm": 161.0,
-   "mass_g": 3.39
+   "cut_mm": 151.9,
+   "centre_mm": 166.7,
+   "mass_g": 1.72
   },
   {
    "k": 91,
-   "name": "HL--B6",
-   "section": "tube64",
-   "role": "boom",
-   "a": "HL-",
-   "b": "B6",
-   "ends": [
-    [
-     269.0057465954634,
-     -38.87989021926901,
-     -47.23486571092777
-    ],
-    [
-     239.4868346465222,
-     -200.2004180824394,
-     -90.80276775018461
-    ]
-   ],
-   "cut_mm": 169.7,
-   "centre_mm": 214.8,
-   "mass_g": 4.26
-  },
-  {
-   "k": 92,
    "name": "HU--B7",
-   "section": "tube64",
+   "section": "rod3d",
    "role": "boom",
    "a": "HU-",
    "b": "B7",
    "ends": [
     [
-     285.4964420005489,
-     -27.64774788528328,
-     4.2494087255617785
+     286.19105595936264,
+     -22.699827207183382,
+     7.6803370336906
     ],
     [
-     279.04176059889716,
-     -4.758152341555681,
-     -82.0587712861284
+     278.6875029644428,
+     -2.639971608562471,
+     -106.03458051690848
     ]
    ],
-   "cut_mm": 89.5,
-   "centre_mm": 117.3,
-   "mass_g": 2.25
+   "cut_mm": 115.7,
+   "centre_mm": 138.4,
+   "mass_g": 1.31
+  },
+  {
+   "k": 92,
+   "name": "HU--CF",
+   "section": "tube64t",
+   "role": "boom",
+   "a": "HU-",
+   "b": "CF",
+   "ends": [
+    [
+     269.9012669512006,
+     -22.32012901983929,
+     8.11771246104718
+    ],
+    [
+     88.11984592253114,
+     -4.117519289236431,
+     -67.00652932599276
+    ]
+   ],
+   "cut_mm": 197.5,
+   "centre_mm": 260.4,
+   "mass_g": 4.96
   },
   {
    "k": 93,
-   "name": "HL--BM",
-   "section": "tube64",
+   "name": "HL--CH-",
+   "section": "tube64t",
    "role": "boom",
    "a": "HL-",
-   "b": "BM",
+   "b": "CH-",
    "ends": [
     [
-     238.41470907170287,
-     -24.33585122914039,
-     -53.99117769590316
+     267.6811891514872,
+     -29.81535637341669,
+     -45.35318858616757
     ],
     [
-     126.53489214630557,
-     -4.665322002152683,
-     -85.78307038043606
+     49.94942627481208,
+     -16.18464362658331,
+     -83.48348148086414
     ]
    ],
-   "cut_mm": 118.0,
-   "centre_mm": 179.9,
-   "mass_g": 2.96
+   "cut_mm": 221.5,
+   "centre_mm": 227.5,
+   "mass_g": 5.57
   }
  ],
  "tips": {
@@ -4988,8 +4781,8 @@
     0.3972,
     0.7071
    ],
-   "R": 31.0,
-   "theta": 64.0,
+   "R": 26.0,
+   "theta": 70.0,
    "infill": 0.2,
    "walls": 1,
    "rs": 12.0,
@@ -4997,56 +4790,56 @@
    "win": 0.5,
    "curve": [
     [
-     0.259,
-     3.9
+     0.188,
+     2.37
     ],
     [
-     1.554,
-     96.35
+     1.127,
+     58.61
     ],
     [
-     2.849,
-     200.96
+     2.066,
+     122.36
     ],
     [
-     4.144,
-     305.87
+     3.004,
+     186.7
     ],
     [
-     5.697,
-     428.24
+     4.131,
+     262.87
     ],
     [
-     6.992,
-     523.41
+     5.07,
+     323.43
     ],
     [
-     8.287,
-     615.63
+     6.009,
+     381.64
     ],
     [
-     9.582,
-     706.21
+     6.948,
+     439.24
     ],
     [
-     11.136,
-     812.58
+     8.074,
+     507.49
     ],
     [
-     12.431,
-     903.12
+     9.013,
+     565.99
     ],
     [
-     13.725,
-     1482.7
+     9.952,
+     938.33
     ],
     [
-     15.279,
-     10647.99
+     11.079,
+     6560.51
     ]
    ],
-   "mass": 9.05,
-   "stroke": 15.279
+   "mass": 6.39,
+   "stroke": 11.079
   },
   "T1": {
    "v": [
@@ -5054,8 +4847,8 @@
     0.5866,
     0.7071
    ],
-   "R": 31.0,
-   "theta": 64.0,
+   "R": 26.0,
+   "theta": 70.0,
    "infill": 0.2,
    "walls": 1,
    "rs": 12.0,
@@ -5063,56 +4856,56 @@
    "win": 0.5,
    "curve": [
     [
-     0.259,
-     3.9
+     0.188,
+     2.37
     ],
     [
-     1.554,
-     96.35
+     1.127,
+     58.61
     ],
     [
-     2.849,
-     200.96
+     2.066,
+     122.36
     ],
     [
-     4.144,
-     305.87
+     3.004,
+     186.7
     ],
     [
-     5.697,
-     428.24
+     4.131,
+     262.87
     ],
     [
-     6.992,
-     523.41
+     5.07,
+     323.43
     ],
     [
-     8.287,
-     615.63
+     6.009,
+     381.64
     ],
     [
-     9.582,
-     706.21
+     6.948,
+     439.24
     ],
     [
-     11.136,
-     812.58
+     8.074,
+     507.49
     ],
     [
-     12.431,
-     903.12
+     9.013,
+     565.99
     ],
     [
-     13.725,
-     1482.7
+     9.952,
+     938.33
     ],
     [
-     15.279,
-     10647.99
+     11.079,
+     6560.51
     ]
    ],
-   "mass": 9.05,
-   "stroke": 15.279
+   "mass": 6.39,
+   "stroke": 11.079
   },
   "T2": {
    "v": [
@@ -5120,8 +4913,8 @@
     0.5866,
     0.7071
    ],
-   "R": 31.0,
-   "theta": 64.0,
+   "R": 26.0,
+   "theta": 70.0,
    "infill": 0.2,
    "walls": 1,
    "rs": 12.0,
@@ -5129,56 +4922,56 @@
    "win": 0.5,
    "curve": [
     [
-     0.259,
-     3.9
+     0.188,
+     2.37
     ],
     [
-     1.554,
-     96.35
+     1.127,
+     58.61
     ],
     [
-     2.849,
-     200.96
+     2.066,
+     122.36
     ],
     [
-     4.144,
-     305.87
+     3.004,
+     186.7
     ],
     [
-     5.697,
-     428.24
+     4.131,
+     262.87
     ],
     [
-     6.992,
-     523.41
+     5.07,
+     323.43
     ],
     [
-     8.287,
-     615.63
+     6.009,
+     381.64
     ],
     [
-     9.582,
-     706.21
+     6.948,
+     439.24
     ],
     [
-     11.136,
-     812.58
+     8.074,
+     507.49
     ],
     [
-     12.431,
-     903.12
+     9.013,
+     565.99
     ],
     [
-     13.725,
-     1482.7
+     9.952,
+     938.33
     ],
     [
-     15.279,
-     10647.99
+     11.079,
+     6560.51
     ]
    ],
-   "mass": 9.05,
-   "stroke": 15.279
+   "mass": 6.39,
+   "stroke": 11.079
   },
   "T3": {
    "v": [
@@ -5186,8 +4979,8 @@
     0.3948,
     0.7071
    ],
-   "R": 31.0,
-   "theta": 64.0,
+   "R": 26.0,
+   "theta": 70.0,
    "infill": 0.2,
    "walls": 1,
    "rs": 12.0,
@@ -5195,56 +4988,56 @@
    "win": 0.5,
    "curve": [
     [
-     0.259,
-     3.9
+     0.188,
+     2.37
     ],
     [
-     1.554,
-     96.35
+     1.127,
+     58.61
     ],
     [
-     2.849,
-     200.96
+     2.066,
+     122.36
     ],
     [
-     4.144,
-     305.87
+     3.004,
+     186.7
     ],
     [
-     5.697,
-     428.24
+     4.131,
+     262.87
     ],
     [
-     6.992,
-     523.41
+     5.07,
+     323.43
     ],
     [
-     8.287,
-     615.63
+     6.009,
+     381.64
     ],
     [
-     9.582,
-     706.21
+     6.948,
+     439.24
     ],
     [
-     11.136,
-     812.58
+     8.074,
+     507.49
     ],
     [
-     12.431,
-     903.12
+     9.013,
+     565.99
     ],
     [
-     13.725,
-     1482.7
+     9.952,
+     938.33
     ],
     [
-     15.279,
-     10647.99
+     11.079,
+     6560.51
     ]
    ],
-   "mass": 9.05,
-   "stroke": 15.279
+   "mass": 6.39,
+   "stroke": 11.079
   },
   "T4": {
    "v": [
@@ -5252,8 +5045,8 @@
     -0.3948,
     0.7071
    ],
-   "R": 31.0,
-   "theta": 64.0,
+   "R": 26.0,
+   "theta": 70.0,
    "infill": 0.2,
    "walls": 1,
    "rs": 12.0,
@@ -5261,56 +5054,56 @@
    "win": 0.5,
    "curve": [
     [
-     0.259,
-     3.9
+     0.188,
+     2.37
     ],
     [
-     1.554,
-     96.35
+     1.127,
+     58.61
     ],
     [
-     2.849,
-     200.96
+     2.066,
+     122.36
     ],
     [
-     4.144,
-     305.87
+     3.004,
+     186.7
     ],
     [
-     5.697,
-     428.24
+     4.131,
+     262.87
     ],
     [
-     6.992,
-     523.41
+     5.07,
+     323.43
     ],
     [
-     8.287,
-     615.63
+     6.009,
+     381.64
     ],
     [
-     9.582,
-     706.21
+     6.948,
+     439.24
     ],
     [
-     11.136,
-     812.58
+     8.074,
+     507.49
     ],
     [
-     12.431,
-     903.12
+     9.013,
+     565.99
     ],
     [
-     13.725,
-     1482.7
+     9.952,
+     938.33
     ],
     [
-     15.279,
-     10647.99
+     11.079,
+     6560.51
     ]
    ],
-   "mass": 9.05,
-   "stroke": 15.279
+   "mass": 6.39,
+   "stroke": 11.079
   },
   "T5": {
    "v": [
@@ -5318,8 +5111,8 @@
     -0.5866,
     0.7071
    ],
-   "R": 31.0,
-   "theta": 64.0,
+   "R": 26.0,
+   "theta": 70.0,
    "infill": 0.2,
    "walls": 1,
    "rs": 12.0,
@@ -5327,56 +5120,56 @@
    "win": 0.5,
    "curve": [
     [
-     0.259,
-     3.9
+     0.188,
+     2.37
     ],
     [
-     1.554,
-     96.35
+     1.127,
+     58.61
     ],
     [
-     2.849,
-     200.96
+     2.066,
+     122.36
     ],
     [
-     4.144,
-     305.87
+     3.004,
+     186.7
     ],
     [
-     5.697,
-     428.24
+     4.131,
+     262.87
     ],
     [
-     6.992,
-     523.41
+     5.07,
+     323.43
     ],
     [
-     8.287,
-     615.63
+     6.009,
+     381.64
     ],
     [
-     9.582,
-     706.21
+     6.948,
+     439.24
     ],
     [
-     11.136,
-     812.58
+     8.074,
+     507.49
     ],
     [
-     12.431,
-     903.12
+     9.013,
+     565.99
     ],
     [
-     13.725,
-     1482.7
+     9.952,
+     938.33
     ],
     [
-     15.279,
-     10647.99
+     11.079,
+     6560.51
     ]
    ],
-   "mass": 9.05,
-   "stroke": 15.279
+   "mass": 6.39,
+   "stroke": 11.079
   },
   "T6": {
    "v": [
@@ -5384,8 +5177,8 @@
     -0.5866,
     0.7071
    ],
-   "R": 31.0,
-   "theta": 64.0,
+   "R": 26.0,
+   "theta": 70.0,
    "infill": 0.2,
    "walls": 1,
    "rs": 12.0,
@@ -5393,56 +5186,56 @@
    "win": 0.5,
    "curve": [
     [
-     0.259,
-     3.9
+     0.188,
+     2.37
     ],
     [
-     1.554,
-     96.35
+     1.127,
+     58.61
     ],
     [
-     2.849,
-     200.96
+     2.066,
+     122.36
     ],
     [
-     4.144,
-     305.87
+     3.004,
+     186.7
     ],
     [
-     5.697,
-     428.24
+     4.131,
+     262.87
     ],
     [
-     6.992,
-     523.41
+     5.07,
+     323.43
     ],
     [
-     8.287,
-     615.63
+     6.009,
+     381.64
     ],
     [
-     9.582,
-     706.21
+     6.948,
+     439.24
     ],
     [
-     11.136,
-     812.58
+     8.074,
+     507.49
     ],
     [
-     12.431,
-     903.12
+     9.013,
+     565.99
     ],
     [
-     13.725,
-     1482.7
+     9.952,
+     938.33
     ],
     [
-     15.279,
-     10647.99
+     11.079,
+     6560.51
     ]
    ],
-   "mass": 9.05,
-   "stroke": 15.279
+   "mass": 6.39,
+   "stroke": 11.079
   },
   "T7": {
    "v": [
@@ -5450,8 +5243,8 @@
     -0.3972,
     0.7071
    ],
-   "R": 31.0,
-   "theta": 64.0,
+   "R": 26.0,
+   "theta": 70.0,
    "infill": 0.2,
    "walls": 1,
    "rs": 12.0,
@@ -5459,64 +5252,64 @@
    "win": 0.5,
    "curve": [
     [
-     0.259,
-     3.9
+     0.188,
+     2.37
     ],
     [
-     1.554,
-     96.35
+     1.127,
+     58.61
     ],
     [
-     2.849,
-     200.96
+     2.066,
+     122.36
     ],
     [
-     4.144,
-     305.87
+     3.004,
+     186.7
     ],
     [
-     5.697,
-     428.24
+     4.131,
+     262.87
     ],
     [
-     6.992,
-     523.41
+     5.07,
+     323.43
     ],
     [
-     8.287,
-     615.63
+     6.009,
+     381.64
     ],
     [
-     9.582,
-     706.21
+     6.948,
+     439.24
     ],
     [
-     11.136,
-     812.58
+     8.074,
+     507.49
     ],
     [
-     12.431,
-     903.12
+     9.013,
+     565.99
     ],
     [
-     13.725,
-     1482.7
+     9.952,
+     938.33
     ],
     [
-     15.279,
-     10647.99
+     11.079,
+     6560.51
     ]
    ],
-   "mass": 9.05,
-   "stroke": 15.279
+   "mass": 6.39,
+   "stroke": 11.079
   },
   "B0": {
    "v": [
-    0.534,
-    0.5325,
-    -0.6567
+    0.6198,
+    0.6184,
+    -0.4832
    ],
-   "R": 31.0,
+   "R": 26.0,
    "theta": 70.0,
    "infill": 0.25,
    "walls": 1,
@@ -5525,65 +5318,65 @@
    "win": 0.3,
    "curve": [
     [
-     0.264,
-     6.21
+     0.188,
+     3.7
     ],
     [
-     1.584,
-     153.62
+     1.127,
+     91.65
     ],
     [
-     2.905,
-     320.82
+     2.066,
+     191.63
     ],
     [
-     4.225,
-     488.89
+     3.004,
+     292.83
     ],
     [
-     5.809,
-     685.16
+     4.131,
+     413.08
     ],
     [
-     7.129,
-     838.13
+     5.07,
+     509.08
     ],
     [
-     8.449,
-     987.03
+     6.009,
+     601.7
     ],
     [
-     9.77,
-     1133.63
+     6.948,
+     693.66
     ],
     [
-     11.354,
-     1307.36
+     8.074,
+     803.69
     ],
     [
-     12.674,
-     1872.05
+     9.013,
+     1146.71
     ],
     [
-     13.994,
-     5401.0
+     9.952,
+     3258.58
     ],
     [
-     15.579,
-     36208.71
+     11.079,
+     21702.52
     ]
    ],
-   "mass": 11.62,
-   "stroke": 15.579
+   "mass": 7.41,
+   "stroke": 11.079
   },
   "B1": {
    "v": [
-    -0.0004,
-    0.6903,
-    -0.7235
+    -0.0005,
+    0.8961,
+    -0.4438
    ],
-   "R": 31.0,
-   "theta": 64.0,
+   "R": 26.0,
+   "theta": 70.0,
    "infill": 0.25,
    "walls": 1,
    "rs": 12.0,
@@ -5591,64 +5384,64 @@
    "win": 0.3,
    "curve": [
     [
-     0.259,
-     6.09
+     0.188,
+     3.7
     ],
     [
-     1.554,
-     150.67
+     1.127,
+     91.65
     ],
     [
-     2.849,
-     314.72
+     2.066,
+     191.63
     ],
     [
-     4.144,
-     479.77
+     3.004,
+     292.83
     ],
     [
-     5.697,
-     672.99
+     4.131,
+     413.08
     ],
     [
-     6.992,
-     823.93
+     5.07,
+     509.08
     ],
     [
-     8.287,
-     970.76
+     6.009,
+     601.7
     ],
     [
-     9.582,
-     1115.49
+     6.948,
+     693.66
     ],
     [
-     11.136,
-     1287.21
+     8.074,
+     803.69
     ],
     [
-     12.431,
-     1842.36
+     9.013,
+     1146.71
     ],
     [
-     13.725,
-     5263.64
+     9.952,
+     3258.58
     ],
     [
-     15.279,
-     35466.72
+     11.079,
+     21702.52
     ]
    ],
-   "mass": 10.59,
-   "stroke": 15.279
+   "mass": 7.41,
+   "stroke": 11.079
   },
   "B2": {
    "v": [
-    -0.5333,
-    0.5333,
-    -0.6567
+    -0.619,
+    0.619,
+    -0.4833
    ],
-   "R": 31.0,
+   "R": 26.0,
    "theta": 70.0,
    "infill": 0.25,
    "walls": 1,
@@ -5657,65 +5450,65 @@
    "win": 0.3,
    "curve": [
     [
-     0.264,
-     6.21
+     0.188,
+     3.7
     ],
     [
-     1.584,
-     153.62
+     1.127,
+     91.65
     ],
     [
-     2.905,
-     320.82
+     2.066,
+     191.63
     ],
     [
-     4.225,
-     488.89
+     3.004,
+     292.83
     ],
     [
-     5.809,
-     685.16
+     4.131,
+     413.08
     ],
     [
-     7.129,
-     838.13
+     5.07,
+     509.08
     ],
     [
-     8.449,
-     987.03
+     6.009,
+     601.7
     ],
     [
-     9.77,
-     1133.63
+     6.948,
+     693.66
     ],
     [
-     11.354,
-     1307.36
+     8.074,
+     803.69
     ],
     [
-     12.674,
-     1872.05
+     9.013,
+     1146.71
     ],
     [
-     13.994,
-     5401.0
+     9.952,
+     3258.58
     ],
     [
-     15.579,
-     36208.71
+     11.079,
+     21702.52
     ]
    ],
-   "mass": 11.62,
-   "stroke": 15.579
+   "mass": 7.41,
+   "stroke": 11.079
   },
   "B3": {
    "v": [
-    -0.6901,
+    -0.8958,
     0.0,
-    -0.7238
+    -0.4444
    ],
-   "R": 31.0,
-   "theta": 64.0,
+   "R": 26.0,
+   "theta": 70.0,
    "infill": 0.25,
    "walls": 1,
    "rs": 12.0,
@@ -5723,64 +5516,64 @@
    "win": 0.3,
    "curve": [
     [
-     0.259,
-     6.09
+     0.188,
+     3.7
     ],
     [
-     1.554,
-     150.67
+     1.127,
+     91.65
     ],
     [
-     2.849,
-     314.72
+     2.066,
+     191.63
     ],
     [
-     4.144,
-     479.77
+     3.004,
+     292.83
     ],
     [
-     5.697,
-     672.99
+     4.131,
+     413.08
     ],
     [
-     6.992,
-     823.93
+     5.07,
+     509.08
     ],
     [
-     8.287,
-     970.76
+     6.009,
+     601.7
     ],
     [
-     9.582,
-     1115.49
+     6.948,
+     693.66
     ],
     [
-     11.136,
-     1287.21
+     8.074,
+     803.69
     ],
     [
-     12.431,
-     1842.36
+     9.013,
+     1146.71
     ],
     [
-     13.725,
-     5263.64
+     9.952,
+     3258.58
     ],
     [
-     15.279,
-     35466.72
+     11.079,
+     21702.52
     ]
    ],
-   "mass": 10.59,
-   "stroke": 15.279
+   "mass": 7.41,
+   "stroke": 11.079
   },
   "B4": {
    "v": [
-    -0.5333,
-    -0.5333,
-    -0.6567
+    -0.619,
+    -0.619,
+    -0.4833
    ],
-   "R": 31.0,
+   "R": 26.0,
    "theta": 70.0,
    "infill": 0.25,
    "walls": 1,
@@ -5789,130 +5582,64 @@
    "win": 0.3,
    "curve": [
     [
-     0.264,
-     6.21
+     0.188,
+     3.7
     ],
     [
-     1.584,
-     153.62
+     1.127,
+     91.65
     ],
     [
-     2.905,
-     320.82
+     2.066,
+     191.63
     ],
     [
-     4.225,
-     488.89
+     3.004,
+     292.83
     ],
     [
-     5.809,
-     685.16
+     4.131,
+     413.08
     ],
     [
-     7.129,
-     838.13
+     5.07,
+     509.08
     ],
     [
-     8.449,
-     987.03
+     6.009,
+     601.7
     ],
     [
-     9.77,
-     1133.63
+     6.948,
+     693.66
     ],
     [
-     11.354,
-     1307.36
+     8.074,
+     803.69
     ],
     [
-     12.674,
-     1872.05
+     9.013,
+     1146.71
     ],
     [
-     13.994,
-     5401.0
+     9.952,
+     3258.58
     ],
     [
-     15.579,
-     36208.71
+     11.079,
+     21702.52
     ]
    ],
-   "mass": 11.62,
-   "stroke": 15.579
+   "mass": 7.41,
+   "stroke": 11.079
   },
   "B5": {
    "v": [
-    -0.0004,
-    -0.6903,
-    -0.7235
+    -0.0005,
+    -0.8961,
+    -0.4438
    ],
-   "R": 31.0,
-   "theta": 64.0,
-   "infill": 0.25,
-   "walls": 1,
-   "rs": 12.0,
-   "wall": 3.0,
-   "win": 0.3,
-   "curve": [
-    [
-     0.259,
-     6.09
-    ],
-    [
-     1.554,
-     150.67
-    ],
-    [
-     2.849,
-     314.72
-    ],
-    [
-     4.144,
-     479.77
-    ],
-    [
-     5.697,
-     672.99
-    ],
-    [
-     6.992,
-     823.93
-    ],
-    [
-     8.287,
-     970.76
-    ],
-    [
-     9.582,
-     1115.49
-    ],
-    [
-     11.136,
-     1287.21
-    ],
-    [
-     12.431,
-     1842.36
-    ],
-    [
-     13.725,
-     5263.64
-    ],
-    [
-     15.279,
-     35466.72
-    ]
-   ],
-   "mass": 10.59,
-   "stroke": 15.279
-  },
-  "B6": {
-   "v": [
-    0.534,
-    -0.5325,
-    -0.6567
-   ],
-   "R": 31.0,
+   "R": 26.0,
    "theta": 70.0,
    "infill": 0.25,
    "walls": 1,
@@ -5921,65 +5648,131 @@
    "win": 0.3,
    "curve": [
     [
-     0.264,
-     6.21
+     0.188,
+     3.7
     ],
     [
-     1.584,
-     153.62
+     1.127,
+     91.65
     ],
     [
-     2.905,
-     320.82
+     2.066,
+     191.63
     ],
     [
-     4.225,
-     488.89
+     3.004,
+     292.83
     ],
     [
-     5.809,
-     685.16
+     4.131,
+     413.08
     ],
     [
-     7.129,
-     838.13
+     5.07,
+     509.08
     ],
     [
-     8.449,
-     987.03
+     6.009,
+     601.7
     ],
     [
-     9.77,
-     1133.63
+     6.948,
+     693.66
     ],
     [
-     11.354,
-     1307.36
+     8.074,
+     803.69
     ],
     [
-     12.674,
-     1872.05
+     9.013,
+     1146.71
     ],
     [
-     13.994,
-     5401.0
+     9.952,
+     3258.58
     ],
     [
-     15.579,
-     36208.71
+     11.079,
+     21702.52
     ]
    ],
-   "mass": 11.62,
-   "stroke": 15.579
+   "mass": 7.41,
+   "stroke": 11.079
+  },
+  "B6": {
+   "v": [
+    0.6198,
+    -0.6184,
+    -0.4832
+   ],
+   "R": 26.0,
+   "theta": 70.0,
+   "infill": 0.25,
+   "walls": 1,
+   "rs": 12.0,
+   "wall": 3.0,
+   "win": 0.3,
+   "curve": [
+    [
+     0.188,
+     3.7
+    ],
+    [
+     1.127,
+     91.65
+    ],
+    [
+     2.066,
+     191.63
+    ],
+    [
+     3.004,
+     292.83
+    ],
+    [
+     4.131,
+     413.08
+    ],
+    [
+     5.07,
+     509.08
+    ],
+    [
+     6.009,
+     601.7
+    ],
+    [
+     6.948,
+     693.66
+    ],
+    [
+     8.074,
+     803.69
+    ],
+    [
+     9.013,
+     1146.71
+    ],
+    [
+     9.952,
+     3258.58
+    ],
+    [
+     11.079,
+     21702.52
+    ]
+   ],
+   "mass": 7.41,
+   "stroke": 11.079
   },
   "B7": {
    "v": [
-    0.0708,
     0.0,
-    -0.9975
+    0.0,
+    -1.0
    ],
-   "R": 31.0,
-   "theta": 20.0,
+   "R": 26.0,
+   "theta": 30.0,
    "infill": 0.25,
    "walls": 1,
    "rs": 12.0,
@@ -5988,408 +5781,151 @@
    "shell": true,
    "curve": [
     [
-     0.063,
-     0.5
+     0.118,
+     1.11
     ],
     [
-     0.38,
-     3.0
+     0.708,
+     6.66
     ],
     [
-     0.697,
-     5.5
+     1.299,
+     12.21
     ],
     [
-     1.014,
-     8.0
+     1.889,
+     16.7
     ],
     [
-     1.394,
-     10.99
+     2.598,
+     19.58
     ],
     [
-     1.711,
-     13.33
+     3.188,
+     21.69
     ],
     [
-     2.028,
-     14.51
+     3.779,
+     23.62
     ],
     [
-     2.345,
-     15.6
+     4.369,
+     25.4
     ],
     [
-     2.725,
-     16.82
+     5.077,
+     27.38
     ],
     [
-     3.042,
-     17.77
+     5.668,
+     28.93
     ],
     [
-     3.359,
-     18.68
+     6.258,
+     30.39
     ],
     [
-     3.739,
-     19.7
+     6.967,
+     32.07
     ]
    ],
-   "mass": 0.83,
-   "stroke": 3.739
-  },
-  "K0": {
-   "v": [
-    0.0,
-    0.0,
-    -1.0
-   ],
-   "R": 31.0,
-   "theta": 61.0,
-   "infill": 0.2,
-   "walls": 2,
-   "rs": 12.0,
-   "wall": 2.4,
-   "win": 0.0,
-   "curve": [
-    [
-     0.257,
-     3.86
-    ],
-    [
-     1.542,
-     95.6
-    ],
-    [
-     2.826,
-     199.39
-    ],
-    [
-     4.111,
-     303.54
-    ],
-    [
-     5.653,
-     425.12
-    ],
-    [
-     6.937,
-     519.78
-    ],
-    [
-     8.222,
-     611.48
-    ],
-    [
-     9.507,
-     701.58
-    ],
-    [
-     11.048,
-     807.45
-    ],
-    [
-     12.333,
-     897.61
-    ],
-    [
-     13.617,
-     1453.8
-    ],
-    [
-     15.159,
-     10546.42
-    ]
-   ],
-   "mass": 10.62,
-   "stroke": 15.159
-  },
-  "K1": {
-   "v": [
-    0.0,
-    0.0,
-    -1.0
-   ],
-   "R": 31.0,
-   "theta": 61.0,
-   "infill": 0.2,
-   "walls": 2,
-   "rs": 12.0,
-   "wall": 2.4,
-   "win": 0.0,
-   "curve": [
-    [
-     0.257,
-     3.86
-    ],
-    [
-     1.542,
-     95.6
-    ],
-    [
-     2.826,
-     199.39
-    ],
-    [
-     4.111,
-     303.54
-    ],
-    [
-     5.653,
-     425.12
-    ],
-    [
-     6.937,
-     519.78
-    ],
-    [
-     8.222,
-     611.48
-    ],
-    [
-     9.507,
-     701.58
-    ],
-    [
-     11.048,
-     807.45
-    ],
-    [
-     12.333,
-     897.61
-    ],
-    [
-     13.617,
-     1453.8
-    ],
-    [
-     15.159,
-     10546.42
-    ]
-   ],
-   "mass": 10.62,
-   "stroke": 15.159
-  },
-  "K2": {
-   "v": [
-    0.0,
-    0.0,
-    -1.0
-   ],
-   "R": 31.0,
-   "theta": 61.0,
-   "infill": 0.2,
-   "walls": 2,
-   "rs": 12.0,
-   "wall": 2.4,
-   "win": 0.0,
-   "curve": [
-    [
-     0.257,
-     3.86
-    ],
-    [
-     1.542,
-     95.6
-    ],
-    [
-     2.826,
-     199.39
-    ],
-    [
-     4.111,
-     303.54
-    ],
-    [
-     5.653,
-     425.12
-    ],
-    [
-     6.937,
-     519.78
-    ],
-    [
-     8.222,
-     611.48
-    ],
-    [
-     9.507,
-     701.58
-    ],
-    [
-     11.048,
-     807.45
-    ],
-    [
-     12.333,
-     897.61
-    ],
-    [
-     13.617,
-     1453.8
-    ],
-    [
-     15.159,
-     10546.42
-    ]
-   ],
-   "mass": 10.62,
-   "stroke": 15.159
-  },
-  "K3": {
-   "v": [
-    0.0,
-    0.0,
-    -1.0
-   ],
-   "R": 31.0,
-   "theta": 61.0,
-   "infill": 0.2,
-   "walls": 2,
-   "rs": 12.0,
-   "wall": 2.4,
-   "win": 0.0,
-   "curve": [
-    [
-     0.257,
-     3.86
-    ],
-    [
-     1.542,
-     95.6
-    ],
-    [
-     2.826,
-     199.39
-    ],
-    [
-     4.111,
-     303.54
-    ],
-    [
-     5.653,
-     425.12
-    ],
-    [
-     6.937,
-     519.78
-    ],
-    [
-     8.222,
-     611.48
-    ],
-    [
-     9.507,
-     701.58
-    ],
-    [
-     11.048,
-     807.45
-    ],
-    [
-     12.333,
-     897.61
-    ],
-    [
-     13.617,
-     1453.8
-    ],
-    [
-     15.159,
-     10546.42
-    ]
-   ],
-   "mass": 10.62,
-   "stroke": 15.159
+   "mass": 1.27,
+   "stroke": 6.967
   }
  },
  "shielded": {
-  "R0": 30.8,
-  "R2": 30.8
+  "RC": 26.0,
+  "RB": 25.6,
+  "CML": 25.9,
+  "CMR": 25.9,
+  "CMB": 26.0
  },
  "rod_clearance_min": {
-  "mm": 12.9,
-  "rod": "R2-CTR",
+  "mm": 12.82,
+  "rod": "HU+-CF",
   "worst5": [
    [
-    12.9,
-    "R2-CTR"
+    12.82,
+    "HU+-CF"
    ],
    [
-    13.47,
-    "HU+-R0"
+    12.82,
+    "HU--CF"
    ],
    [
-    13.47,
-    "HU--R0"
+    12.82,
+    "HU+-RC"
    ],
    [
-    14.74,
-    "BM-R0"
+    12.82,
+    "HU--RC"
    ],
    [
-    14.88,
-    "B7-T0"
+    13.94,
+    "CML-T0"
    ]
   ]
  },
+ "seat_mass_g": 92.4,
+ "core_v5": {
+  "zsh": -51.0,
+  "xf": 26.0,
+  "xpi": 0.0,
+  "zf": -74.0
+ },
  "self_checks": {
-  "cg_pack_in_mm": 0.08,
-  "cg_pack_out_mm": 29.36,
-  "rod_clearance_min_mm": 12.9,
+  "cg_pack_in_mm": 0.04,
+  "cg_pack_out_mm": 48.65,
+  "rod_clearance_min_mm": 12.82,
   "cage_first_hull_margin_mm": {
-   "mm": 39.7,
-   "part": "flow MTF-02P",
+   "mm": 39.8,
+   "part": "prop 1 (1045 swept)",
    "note": "inside the hull of the domes and cage nodes by this much"
   },
   "l2_field_intruders": [],
-  "front_camera_fields": {
+  "camera_fields": {
    "camera left": {
-    "clear_half_angle_deg": 58.5,
-    "first_in_view": "Unitree L2"
+    "clear_half_angle_deg": 80.3,
+    "first_in_view": "dome B0",
+    "in_frame_89x73": []
    },
    "camera right": {
-    "clear_half_angle_deg": 58.5,
-    "first_in_view": "Unitree L2"
+    "clear_half_angle_deg": 80.3,
+    "first_in_view": "dome B6",
+    "in_frame_89x73": []
+   },
+   "camera rear": {
+    "clear_half_angle_deg": 80.4,
+    "first_in_view": "dome B3",
+    "in_frame_89x73": []
    }
   },
   "printed_over_180": {},
   "printed_largest_extent_mm": [
-   177.2,
-   "core"
+   176.2,
+   "pack carrier"
   ]
  },
  "contact_pairs": [
-  [
-   "camera rear",
-   "rear camera plate",
-   900.0
-  ],
-  [
-   "core",
-   "rear camera plate",
-   50.0
-  ],
-  [
-   "core",
-   "camera rear",
-   40.0
-  ],
   [
    "head mount",
    "Unitree L2",
    250.0
   ],
   [
-   "head mount",
+   "node CML",
    "camera left",
-   200.0
+   60.0
   ],
   [
-   "head mount",
+   "node CMR",
    "camera right",
-   200.0
+   60.0
+  ],
+  [
+   "node CMB",
+   "camera rear",
+   60.0
   ]
  ],
  "design_params": {
@@ -6400,14 +5936,14 @@
   "MOTOR_H": 26.0,
   "MOTOR_R": 13.85,
   "PROP_GAP": 11.0,
-  "PAD_T": 5.0,
-  "PAD_R": 16.0,
+  "PAD_T": 3.0,
+  "PAD_R": 14.0,
   "FLAT": 278.45,
   "DIAG": 330.58,
   "FLAT_Y": 279.45,
   "FLAT_R": 279.45,
   "ZT": 37.0,
-  "ZB": -100.0,
+  "ZB": -121.0,
   "RD": 65.0,
   "RD_R": 50.0,
   "ZP": -50.0,
@@ -6424,9 +5960,9 @@
    "W": 47.0,
    "H": 48.0,
    "m": 475.0,
-   "ztop": -72.0
+   "ztop": -80.0
   },
-  "XP": -129.02,
+  "XP": -139.64,
   "PRELOAD_G": 10.0,
   "STROKE": 12.0,
   "K_AFTER": 9.0,
@@ -6443,7 +5979,7 @@
    "half": 75.0
   },
   "DOME_T": {
-   "R": 31.0,
+   "R": 26.0,
    "theta": 70.0,
    "infill": 0.2,
    "walls": 1,
@@ -6452,7 +5988,7 @@
    "win": 0.5
   },
   "DOME_B": {
-   "R": 31.0,
+   "R": 26.0,
    "theta": 70.0,
    "infill": 0.25,
    "walls": 1,
@@ -6493,6 +6029,66 @@
   "FOOT_SEC": "tube64t",
   "SKIRT_D": 14.0,
   "SKIRT_R": 40.0,
-  "B7_IN": 0.75
+  "B7_IN": 0.75,
+  "DOMES": true,
+  "SOCK": {
+   "tube64": {
+    "wall": 2.0
+   },
+   "tube64s": {
+    "wall": 2.0
+   },
+   "tube64m": {
+    "wall": 2.0
+   },
+   "tube64t": {
+    "wall": 2.0
+   },
+   "rod3": {
+    "wall": 2.0
+   },
+   "rod3d": {
+    "wall": 2.0
+   }
+  },
+  "GAP": 2.0,
+  "HUB_EXTRA": 0.0,
+  "ROLESEC": {},
+  "NECK_ROD": 3.0,
+  "TOPO": "v5",
+  "RC_X": 0.0,
+  "CORE5": {
+   "x": 0.0,
+   "L": 100.0,
+   "W": 64.0,
+   "z0": -86.0,
+   "z1": -21.0
+  },
+  "CAM_Z": -18.0,
+  "CAM_RZ": -30.0,
+  "CAM_OUT": 17.0,
+  "KR_DX": -12.0,
+  "KF_DX": 2.0,
+  "KC_DX": 30.0,
+  "HU_U": 32.0,
+  "HU_Y": 24.0,
+  "KR_SEC": "tube64t",
+  "CORE_T": 4.0,
+  "CORE_INS": 7.0,
+  "CORE_TR": 4.0,
+  "CORE_TOPW": 6.0,
+  "SWAP": "latch",
+  "KF_Y": 22.0,
+  "CARRIER_DZ": 22.0,
+  "PLUG_END": "rear",
+  "KR_Y": 24.0,
+  "POD_WEB": 6.0,
+  "KM_TO": "CA",
+  "KC_TO": "CKD",
+  "BRACE": "spoke",
+  "CHORD_SEC": "rod3d",
+  "POD_MAT": "pctg_cf",
+  "CORE_MAT": "pctg_cf",
+  "DOME_MAT": "tpu_foam"
  }
 }

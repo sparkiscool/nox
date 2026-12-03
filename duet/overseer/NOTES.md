@@ -20,7 +20,40 @@ Tags:
 - **E** estimate
 - **F** frame model
 
-## Round 4 (this build)
+## Weight pass v6 (this build, 3 Dec)
+
+Goal: 2100 g or less, under 4 % downwash, three cameras 120 deg apart, the domes kept (sized for occasional hits), fast battery swap, a cage built round the domes (Spark 2 Dec), the new print materials. Drawn parts only, no topology run. The ladder, one row per step (mass, hover on the measured wash, crash, cage split, kept or why not): `duet/overseer/weight_ladder.json` (`python3 -m duet.overseer.ladder [outroot] [--only i,j]`; steps live in `STEPS` in design.py, only rows kept "yes" build the final). Rows 0 to 10 were measured before the mesh-check fixes and the materials lib (PCTG 1.23 g/cm3); rows 11 to 14 after both (1.21).
+
+Result (F / E, mesh M): all-up 2061.3 g (r4b 2757.7, Spark's Overseer 2907.8), hover 10.87 min (Spark's 6.0), downwash 1.52 % (below 1.03, above 0.49; Spark's 10.21: 9.50 / 0.71), T/W 2.68. CG 0.04 mm off, pack in. First mode 56.9 Hz, L2 mount 100.2, FC 1538, side cameras 138.1, rear camera 2732. Solid gate 0 fails on 45 prints, every print under 180, fit 0 mm3, shell closed (58 rods), cage first 18.3 mm, probes 14.6 mm, rod to band 12.82 mm, body to band 12.41. Field rays: L2, three cameras and the flow sensor 0 % blocked (`duet/results/sensors/fields_now.json`).
+
+Crash (T4, survivable m/s): nose 2.20, tail 2.43, sides 2.03, top 2.87, bottom 1.57 (rod T4-B4 buckles), worst single corner 1.12 (spoke P1-B2 buckles: a 3 mm rod, replaceable). Mean 2.21. Spark's Overseer: worst 0.80, mean 1.45, corner 0.79.
+
+Cage (nodes with their dome seats, cage rods, domes): 388.7 g = 18.9 % of take-off (research budget 25 %, Spark's cage 763 g). Nodes 170.7 (seats 92.4 of it), rods 113.8, domes 104.3 (16, R 26). r4b: 991.4 (nodes 536.2, members 261.2, domes 194.0). With every carbon member and the arms counted it is 495 g.
+
+What changed, in order (each a ladder row):
+1. **Layout v5.** Core on the thrust centre, pack behind it on its own carrier, the cage a closed disk (roof octagon with a fan to the roof centre, antiprism walls, a low rim octagon), ties to the core only along the axes.
+2. **3 mm rods** on every cage member; 6 x 4 tubes on arms, ties, carrier and head links. Member sections are one parameter per class; a bought rod or tube is one `CARBON` line (`carbon_section`: bore OD + 0.2).
+3. **Socket walls 2.0** on every carbon socket (2.0 floor; the 3.0 boss rule is for counterbores and access cuts). No socket needed more on the frame model or the solid check. Thicker only where the solid check asked: pod webs 6 (necks on the pad), core floor 4.0, the cartridge boss column 2.4 closed 1.3 under its cap.
+4. **Domes R 26** (was 31) on the 16 rim and roof nodes; camera nodes carry none.
+5. **Cameras.** Left and right at yaw +-60 beside the L2, rear at 180, all 10 deg down, each on its own node outside a wall face, braced to the face's corners, guarded only from behind.
+6. **Fast swap.** The pack lives in a PCTG cartridge (strapped once) that clamps the pack's own XT60 on its rear wall; it goes up from below, centred by a cone boss and two cheeks with guide ribs, mates blind with an XT60E1-M under the carrier's rear tab (2 x M3, 20.5 apart) and two 3.0 PCTG snap arms click into the cheeks. Swap: squeeze both thumb tabs, pull down; push the next one up until both click. About 5 s against about 30 s for bands (E). +10.7 g against the bands. The rigid latch (1200 N, E) costs the bottom hit 1.84 -> 1.47 m/s.
+7. **Mesh-check fixes.** Pack 16 mm lower (the carrier's ties crossed its top), plug on the rear wall, rear hubs out, camera nodes 8 mm lower (prop keep-out), the carrier's KM ties to the rear arm hubs and its yaw V to the rear pillar feet (two sockets on one core hub met on the 36 mm KF tubes), the plug window cut through the carrier's spine.
+8. **Dome-first cage (Spark 2 Dec).** The 8 pod braces (under the discs, across the annulus) become 4 radial spokes, pod to its diagonal rim dome under the hub, and 4 chords in the arm's shadow to the core's pillar feet: a rim dome's hit runs dome, spoke, pod, chord, core on one line. Built beside the v5 cage and run on the same set:
+
+| cage | mass g | cage g | hover min | wash % (below / above) | T4 worst / mean / corner / top | members / nodes / domes |
+|---|---|---|---|---|---|---|
+| v5 (fallback) | 2063.4 | 392.4 | 10.83 | 1.76 (1.27 / 0.49) | 1.44 / 2.17 / 1.19 / 2.91 | 94 / 69 / 16 |
+| dome-first (kept) | 2061.3 | 388.7 | 10.87 | 1.52 (1.03 / 0.49) | 1.57 / 2.21 / 1.12 / 2.87 | 94 / 71 / 16 |
+
+Kept: lighter, less wash, worst and mean up, first mode about the same, L2 91.7 -> 100.2 Hz, front pods 47 -> 53 Hz; the corner case drops 0.07 m/s. Removed since r4b, with grams and why: `removed.json`.
+9. **Materials (Spark 2 Dec).** Motor pods and the core (it holds the arm roots) PCTG-CF; cage nodes, carrier, head mount, cartridge (latch, near the pack's terminals) PCTG; domes from the foaming TPU spool printed unfoamed (about 190 C, wall 1.20 g/cm3: the TPU 95A law, so the domes keep R 26 and their crush energy; foamed walls would need more grams for the same force, E). +7.3 g (CF is denser). By material: PCTG 296.9 g, PCTG-CF 112.4, foaming TPU 104.3, carbon 220.2, epoxy 15.0, bought 1312.5. No foaming PLA: no unloaded cover or fairing on this build.
+10. **PCTG-CF thinning.** Motor pads 5.0 -> 3.0, pad R 16 -> 14 (2.0 round the M3 holes), pod webs 8 -> 6: -12.6 g, crash unchanged, solid PASS. Nothing else could go thinner: socket walls are on the 2.0 floor, the core's floor at 3.0 fails the neck test whatever the material.
+
+Carbon pick (measured, not kept): Rock West 45099 7.24 x 6.35 drops the L2 mode to 61 Hz (EA 0.71 MN against the 6 x 4's 1.88) and saves 9 g net (tubes -37, printed +28 round the 7.44 bore). DragonPlate 6.27 x 4.75: L2 68 Hz, net -11 g. Both under the 40 g bar and under 85.1 Hz, so the 6 x 4 stays. The Rock West wall is 0.45 mm, under the 0.5 rule: a bonded node coupon is the first test before any buy.
+
+Open: the free-free first mode (57 Hz, r4b 149) is the front pods; the latch capacity and the cartridge's clamp on the plug are E (a pull and drop test on a printed pair first); the foaming-TPU dome law rests on one estimate (no crush test of printed foaming TPU exists); camera node CML sits 11.94 mm from the band (a node, not a rod: the 12 mm rule is for rods).
+
+## Round 4
 
 What changed from r3, for the domes study (2 Dec) and a smaller drone:
 
