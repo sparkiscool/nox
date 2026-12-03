@@ -1,0 +1,880 @@
+{
+ "title": "Duet Scout fit-test coupons",
+ "built_by": "python3 -m duet.scout.coupons",
+ "from_build": {
+  "design": "duet/scout/design.py",
+  "assembly": "duet/scout/scout_duet.assembly.json",
+  "meshes": "duet/scout/meshes/",
+  "parts_match_build": true,
+  "mass_total_g": 694.9
+ },
+ "tags": {
+  "P": "measured",
+  "spec": "maker datasheet, drawing or maker's own page",
+  "listing": "store page",
+  "E": "estimated or guessed",
+  "confirmed": "true only when every bought-part dimension the coupon depends on is P or spec"
+ },
+ "coupons": [
+  {
+   "file": "01_motor_pad.stl",
+   "name": "Motor pad (pod 1)",
+   "checks": "An ECO II 2004 bolts flat on the pad with four M2 screws (12 x 12), the shaft end clears the relief, every screw head has room under the pad, and a 3.175 tube slides into the arm socket for the epoxy fit in PCTG-CF.",
+   "mates_with": "EMAX ECO II 2004 motor, 4 x M2 screws, 3.175 x 1.83 carbon tube",
+   "material": "pctg_cf",
+   "material_label": "PCTG-CF",
+   "print_size_mm": [
+    23.9,
+    23.9,
+    19.1
+   ],
+   "mass_g": 3.67,
+   "print_time_min_E": 18.9,
+   "solid_check": "PASS",
+   "solid_check_info": "PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [1014.6], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 0, 'ok': True}",
+   "cut_from": "motor pod 1",
+   "cut": "the pad with its holes and shaft relief, what sits under it where the screw heads go (down to the hub's bottom, the other sockets trimmed at the pad's rim), and the steepest of the pod's 4 arm sockets",
+   "down_face_normal_assembly": [
+    0.0,
+    -0.0,
+    1.0
+   ],
+   "down_face_mm2": 393.9,
+   "same_down_face_as_full_part": true,
+   "dims": [
+    {
+     "part": "EMAX ECO II 2004",
+     "dimension": "base screw pattern, 4 x M2 on a square",
+     "value_mm": 12.0,
+     "source": "nox/dimensions.md M (mounting interfaces of bought parts, 22 Oct research), ECO II row ('spec / listing')",
+     "tag": "spec",
+     "note": "drawn 12.02 on the mesh"
+    },
+    {
+     "part": "EMAX ECO II 2004",
+     "dimension": "base screw size (M2)",
+     "value_mm": 2.0,
+     "source": "nox/dimensions.md M (mounting interfaces of bought parts, 22 Oct research)",
+     "tag": "spec"
+    },
+    {
+     "part": "EMAX ECO II 2004",
+     "dimension": "thread depth in the motor base (M2 x 5 through the pad leaves this much)",
+     "value_mm": 2.5,
+     "source": "design.py pod note ('M2 x 5'); no maker number in the repo",
+     "tag": "E"
+    },
+    {
+     "part": "EMAX ECO II 2004",
+     "dimension": "boss or clip under the base (the pad's shaft relief, diameter; 3.0 deep)",
+     "value_mm": 7.2,
+     "source": "design.py pod shaft relief; no maker drawing in the repo",
+     "tag": "E"
+    },
+    {
+     "part": "EMAX ECO II 2004",
+     "dimension": "bell diameter (the pad stays inside it)",
+     "value_mm": 24.6,
+     "source": "design.py MOTOR_R; nox/dimensions.md M (mounting interfaces of bought parts, 22 Oct research) Q6 open (listings give 24.7 x 19.2 without saying which is the diameter)",
+     "tag": "E"
+    },
+    {
+     "part": "M2 screw",
+     "dimension": "head room under the pad (probe diameter; 2.2 deep)",
+     "value_mm": 4.0,
+     "source": "a probe, not a screw: measure your M2 heads",
+     "tag": "E"
+    },
+    {
+     "part": "carbon tube 3.175 x 1.83",
+     "dimension": "outside diameter (socket bore 3.38)",
+     "value_mm": 3.17,
+     "source": "DragonPlate 0.125 x 0.072 in pultruded tube page, duet/research/carbon_tubes.json picks.scout (maker's nominal; not bought yet)",
+     "tag": "spec"
+    }
+   ],
+   "confirmed": false,
+   "measured": {
+    "hole_pattern_mm": 12.02,
+    "hole_d_mm": [
+     2.19,
+     2.19,
+     2.19,
+     2.19
+    ]
+   },
+   "head_room_blocked_pct": {
+    "motor pod 1": [
+     22.9,
+     0.0,
+     0.2,
+     4.8
+    ],
+    "motor pod 2": [
+     4.8,
+     3.8,
+     0.0,
+     22.9
+    ]
+   },
+   "orientation": "as the full part prints (394 mm2 face)"
+  },
+  {
+   "file": "02_fc_mount.stl",
+   "name": "FC mount (core deck)",
+   "checks": "The MicoAir743 sits on the four posts at its 25.5 x 25.5 holes with M3 screws through them, at the drawn height, with nothing else of the deck touching its underside.",
+   "mates_with": "MicoAir743 AIO flight controller, 4 x M3 screws (and grommets, if used)",
+   "material": "pctg",
+   "material_label": "PCTG",
+   "print_size_mm": [
+    40.5,
+    36.0,
+    4.0
+   ],
+   "mass_g": 4.19,
+   "print_time_min_E": 20.4,
+   "solid_check": "PASS",
+   "solid_check_info": "PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [1139.4], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 0, 'ok': True}",
+   "cut_from": "core",
+   "cut": "the core's deck under the FC's 36 x 36 footprint (its rear bar whole), the grid bars and the four posts",
+   "down_face_normal_assembly": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "down_face_mm2": 1075.8,
+   "same_down_face_as_full_part": false,
+   "dims": [
+    {
+     "part": "MicoAir743 AIO",
+     "dimension": "mounting hole pattern (square)",
+     "value_mm": 25.5,
+     "source": "nox/dimensions.md M (mounting interfaces of bought parts, 22 Oct research) and H (MicoAir spec)",
+     "tag": "spec",
+     "note": "drawn 25.50 x 25.50 on the mesh"
+    },
+    {
+     "part": "MicoAir743 AIO",
+     "dimension": "mounting hole size (M3)",
+     "value_mm": 3.0,
+     "source": "nox/dimensions.md M (mounting interfaces of bought parts, 22 Oct research)",
+     "tag": "spec"
+    },
+    {
+     "part": "MicoAir743 AIO",
+     "dimension": "board size (square)",
+     "value_mm": 36.0,
+     "source": "nox/dimensions.md M (mounting interfaces of bought parts, 22 Oct research)",
+     "tag": "spec"
+    },
+    {
+     "part": "MicoAir743 AIO",
+     "dimension": "grommet height under the board (the build sets the board straight on the posts)",
+     "value_mm": 0.0,
+     "source": "nox/dimensions.md M (mounting interfaces of bought parts, 22 Oct research) Q1 open: grommet size not published",
+     "tag": "E"
+    },
+    {
+     "part": "MicoAir743 AIO",
+     "dimension": "tallest part on the board's underside (room over the grid bars)",
+     "value_mm": 0.2,
+     "source": "not in the repo (design.py: grid top 0.2 under the post tops)",
+     "tag": "E"
+    }
+   ],
+   "confirmed": false,
+   "measured": {
+    "hole_pattern_mm": [
+     25.5,
+     25.5
+    ],
+    "hole_d_mm": [
+     3.19,
+     3.19,
+     3.19,
+     3.19
+    ],
+    "post_top_over_deck_mm": 2.0,
+    "room_under_deck_over_radxa_mm": 0.3,
+    "holes_over_radxa": 4
+   },
+   "orientation": "differs from the full part's own pick (1076 mm2 face)"
+  },
+  {
+   "file": "03_flow_shelf.stl",
+   "name": "Flow sensor shelf (core)",
+   "checks": "The MTF-02P board tapes flat under the shelf with its whole back on it, windows facing down, and its plug can still be reached and pulled with the board taped on.",
+   "mates_with": "MicoAir MTF-02P flow sensor (tape)",
+   "material": "pctg",
+   "material_label": "PCTG",
+   "print_size_mm": [
+    33.5,
+    19.0,
+    5.5
+   ],
+   "mass_g": 1.73,
+   "print_time_min_E": 12.0,
+   "solid_check": "PASS",
+   "solid_check_info": "PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [423.5], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 0, 'ok': True}",
+   "cut_from": "core",
+   "cut": "the shelf and its root block into the core's floor, cut flat at the shelf's underside (the keel tie node below is left off)",
+   "down_face_normal_assembly": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "down_face_mm2": 502.8,
+   "same_down_face_as_full_part": false,
+   "dims": [
+    {
+     "part": "MicoAir MTF-02P",
+     "dimension": "board length",
+     "value_mm": 22.0,
+     "source": "nox/dimensions.md A (bought hardware, Scout) ('board 22 x 16, 8 tall (P, spec 6.5 CHECK)'); spec 21.6 in M",
+     "tag": "P",
+     "note": "the build's envelope is 21.0 x 16.0 x 6.5, neither the P nor the spec size; the shelf fits both"
+    },
+    {
+     "part": "MicoAir MTF-02P",
+     "dimension": "board width",
+     "value_mm": 16.0,
+     "source": "nox/dimensions.md A (bought hardware, Scout); spec 16 in M",
+     "tag": "P"
+    },
+    {
+     "part": "MicoAir MTF-02P",
+     "dimension": "mounting (no holes: tape)",
+     "value_mm": null,
+     "source": "nox/dimensions.md M (mounting interfaces of bought parts, 22 Oct research)",
+     "tag": "spec"
+    },
+    {
+     "part": "MicoAir MTF-02P",
+     "dimension": "plug position and side (a plug on the board's back would stop it taping flat)",
+     "value_mm": null,
+     "source": "not in the repo",
+     "tag": "E"
+    }
+   ],
+   "confirmed": false,
+   "measured": {
+    "shelf_past_core_mm": [
+     29.0,
+     19.0
+    ],
+    "build_envelope_mm": [
+     21.0,
+     16.0,
+     6.5
+    ]
+   },
+   "orientation": "differs from the full part's own pick (503 mm2 face)"
+  },
+  {
+   "file": "04_camera_cradle.stl",
+   "name": "Camera cradle (whole part)",
+   "checks": "The Arducam's metal case drops between the arms (0.6 a side) against the back plate, and an M2 pin through the right arm turns it in the head frame's cheek.",
+   "mates_with": "Arducam 12MP USB camera (metal case), M2 pivot pin, SG90 horn (not drawn)",
+   "material": "pctg",
+   "material_label": "PCTG",
+   "print_size_mm": [
+    24.0,
+    24.0,
+    41.2
+   ],
+   "mass_g": 3.46,
+   "print_time_min_E": 24.3,
+   "solid_check": "PASS",
+   "solid_check_info": "PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [972.4], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 0, 'ok': True}",
+   "cut_from": "camera cradle",
+   "cut": "the whole part (it is all mounting feature)",
+   "down_face_normal_assembly": [
+    -0.0,
+    1.0,
+    0.0
+   ],
+   "down_face_mm2": 232.0,
+   "same_down_face_as_full_part": true,
+   "dims": [
+    {
+     "part": "Arducam 12MP USB (metal case)",
+     "dimension": "case width (the arms are 37.20 apart)",
+     "value_mm": 36.0,
+     "source": "duet/baseline/scout_v5.assembly.json camera row ('36 square, 18 deep (E)'); design.py CAM",
+     "tag": "E"
+    },
+    {
+     "part": "Arducam 12MP USB (metal case)",
+     "dimension": "case height",
+     "value_mm": 36.0,
+     "source": "duet/baseline/scout_v5.assembly.json camera row ('36 square, 18 deep (E)'); design.py CAM",
+     "tag": "E"
+    },
+    {
+     "part": "Arducam 12MP USB (metal case)",
+     "dimension": "case depth (v5 said 18)",
+     "value_mm": 19.5,
+     "source": "duet/baseline/scout_v5.assembly.json camera row ('36 square, 18 deep (E)'); design.py CAM",
+     "tag": "E"
+    },
+    {
+     "part": "Arducam 12MP USB (metal case)",
+     "dimension": "case screw holes (the cradle has none: the case is not fixed)",
+     "value_mm": null,
+     "source": "not in the repo",
+     "tag": "E"
+    },
+    {
+     "part": "SG90 servo",
+     "dimension": "horn and its screw on the cradle's left arm (not drawn)",
+     "value_mm": null,
+     "source": "design.py tilt servo envelope; the SG90 datasheet is linked in duet/research/propulsion_and_parts.md ref 39, its numbers are not in the repo",
+     "tag": "E"
+    },
+    {
+     "part": "M2 pin",
+     "dimension": "pin diameter (holes 2.2)",
+     "value_mm": 2.0,
+     "source": "M2 nominal",
+     "tag": "spec"
+    }
+   ],
+   "confirmed": false,
+   "measured": {
+    "arm_gap_mm": 37.2,
+    "case_width_mm": 36.0
+   },
+   "orientation": "as the full part prints (232 mm2 face)"
+  },
+  {
+   "file": "05_head_frame.stl",
+   "name": "Head frame (whole part)",
+   "checks": "The SG90 sits on the saddle with its shaft on the cradle's pivot line, the M2 pin fits the cheek, and the 6 x 4 boom and the two 3.175 truss tubes slide into their sockets for the epoxy fit.",
+   "mates_with": "SG90 servo, M2 pivot pin, 6 x 4 carbon tube (boom), 3.175 x 1.83 carbon tube (truss rods), camera cradle (coupon 04)",
+   "material": "pctg",
+   "material_label": "PCTG",
+   "print_size_mm": [
+    40.8,
+    38.5,
+    32.0
+   ],
+   "mass_g": 8.33,
+   "print_time_min_E": 37.5,
+   "solid_check": "PASS",
+   "solid_check_info": "PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [3416.8], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 0, 'ok': True}",
+   "cut_from": "head frame",
+   "cut": "the whole part (it is all mounting feature)",
+   "down_face_normal_assembly": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "down_face_mm2": 490.5,
+   "same_down_face_as_full_part": true,
+   "dims": [
+    {
+     "part": "SG90 servo",
+     "dimension": "body as placed, along x (the build's envelope is 18.0 x 22.8 x 34.5)",
+     "value_mm": 18.0,
+     "source": "design.py tilt servo envelope; the SG90 datasheet is linked in duet/research/propulsion_and_parts.md ref 39, its numbers are not in the repo",
+     "tag": "E"
+    },
+    {
+     "part": "SG90 servo",
+     "dimension": "output shaft on the tilt axis (height over the saddle)",
+     "value_mm": 22.0,
+     "source": "design.py tilt servo envelope; the SG90 datasheet is linked in duet/research/propulsion_and_parts.md ref 39, its numbers are not in the repo",
+     "tag": "E"
+    },
+    {
+     "part": "SG90 servo",
+     "dimension": "ear screws (the saddle is flat, none drawn)",
+     "value_mm": null,
+     "source": "design.py tilt servo envelope; the SG90 datasheet is linked in duet/research/propulsion_and_parts.md ref 39, its numbers are not in the repo",
+     "tag": "E"
+    },
+    {
+     "part": "6 x 4 carbon tube",
+     "dimension": "outside diameter (socket bore 6.2)",
+     "value_mm": 6.0,
+     "source": "CLAUDE.md hard rules (Spark 27 Oct, the socket coupons: bore 6.2 fits the 6 mm tube, OD + 0.3 was loose)",
+     "tag": "P"
+    },
+    {
+     "part": "carbon tube 3.175 x 1.83",
+     "dimension": "outside diameter (socket bore 3.38)",
+     "value_mm": 3.17,
+     "source": "DragonPlate 0.125 x 0.072 in pultruded tube page, duet/research/carbon_tubes.json picks.scout (maker's nominal; not bought yet)",
+     "tag": "spec"
+    },
+    {
+     "part": "M2 pin",
+     "dimension": "pin diameter (hole 2.2)",
+     "value_mm": 2.0,
+     "source": "M2 nominal",
+     "tag": "spec"
+    }
+   ],
+   "confirmed": false,
+   "orientation": "as the full part prints (490 mm2 face)"
+  },
+  {
+   "file": "06_cartridge_front_latch.stl",
+   "name": "Cartridge front end: snap arm",
+   "checks": "The snap arm's barb rides over the core's front keeper (coupon 07) and clicks, holds when pulled, and lets go when the thumb tab is pushed in; the pack's end slides in between the top plate and the sole.",
+   "mates_with": "core front keeper (coupon 07), 4S 1500 pack end",
+   "material": "pctg",
+   "material_label": "PCTG",
+   "print_size_mm": [
+    37.0,
+    18.9,
+    40.5
+   ],
+   "mass_g": 5.17,
+   "print_time_min_E": 31.0,
+   "solid_check": "PASS",
+   "solid_check_info": "PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [1455.6], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 1, 'ok': True}",
+   "cut_from": "pack cartridge",
+   "cut": "the front end wall, its snap arm, barb and thumb tab, and 7.5 mm of the top plate and the sole",
+   "down_face_normal_assembly": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "down_face_mm2": 410.5,
+   "same_down_face_as_full_part": true,
+   "dims": [
+    {
+     "part": "4S 1500 pack",
+     "dimension": "length",
+     "value_mm": 70.0,
+     "source": "nox/dimensions.md A (bought hardware, Scout)",
+     "tag": "P"
+    },
+    {
+     "part": "4S 1500 pack",
+     "dimension": "height (top plate to sole)",
+     "value_mm": 32.0,
+     "source": "nox/dimensions.md A (bought hardware, Scout) gives 70 x 32 x 33 (P) without saying which side is the height; the build takes it 32 tall",
+     "tag": "E"
+    },
+    {
+     "part": "4S 1500 pack",
+     "dimension": "width (between the end wall's sides)",
+     "value_mm": 33.0,
+     "source": "nox/dimensions.md A (bought hardware, Scout) (as above; the build takes it 33 wide)",
+     "tag": "E"
+    }
+   ],
+   "confirmed": false,
+   "orientation": "as the full part prints (411 mm2 face)"
+  },
+  {
+   "file": "07_core_front_keeper.stl",
+   "name": "Core front keeper",
+   "checks": "The keeper bar is where the front snap arm (coupon 06) catches: the barb clicks over it and its catch face sits flat on top.",
+   "mates_with": "cartridge front end (coupon 06)",
+   "material": "pctg",
+   "material_label": "PCTG",
+   "print_size_mm": [
+    36.0,
+    7.0,
+    16.5
+   ],
+   "mass_g": 2.21,
+   "print_time_min_E": 13.9,
+   "solid_check": "PASS",
+   "solid_check_info": "PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [938.4], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 0, 'ok': True}",
+   "cut_from": "core",
+   "cut": "the front keeper bar, its two posts, and the rails and floor they hang from",
+   "down_face_normal_assembly": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "down_face_mm2": 187.0,
+   "same_down_face_as_full_part": false,
+   "dims": [],
+   "confirmed": true,
+   "orientation": "differs from the full part's own pick (187 mm2 face)"
+  },
+  {
+   "file": "08_cartridge_cone_hub.stl",
+   "name": "Cartridge cone hub plate",
+   "checks": "The female cone hub drops onto the core's cone (coupon 09) and centres, and the top plate's edges slide between the guide fins (0.2 a side) past their lead-ins.",
+   "mates_with": "core cone and fins (coupon 09)",
+   "material": "pctg",
+   "material_label": "PCTG",
+   "print_size_mm": [
+    38.5,
+    37.0,
+    4.5
+   ],
+   "mass_g": 4.15,
+   "print_time_min_E": 20.3,
+   "solid_check": "PASS",
+   "solid_check_info": "PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [1464.8], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 0, 'ok': True}",
+   "cut_from": "pack cartridge",
+   "cut": "the top plate from the hub to past the front guide fins, with the hub",
+   "down_face_normal_assembly": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "down_face_mm2": 1078.5,
+   "same_down_face_as_full_part": true,
+   "dims": [],
+   "confirmed": true,
+   "orientation": "as the full part prints (1079 mm2 face)"
+  },
+  {
+   "file": "09_core_cone_fins.stl",
+   "name": "Core cone and guide fins",
+   "checks": "The male cone under the floor seats in the cartridge's hub (coupon 08) and the front guide fins take the top plate in.",
+   "mates_with": "cartridge cone hub plate (coupon 08)",
+   "material": "pctg",
+   "material_label": "PCTG",
+   "print_size_mm": [
+    41.4,
+    16.0,
+    38.5
+   ],
+   "mass_g": 6.52,
+   "print_time_min_E": 29.6,
+   "solid_check": "PASS",
+   "solid_check_info": "PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [2601.8], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 4, 'ok': True}",
+   "cut_from": "core",
+   "cut": "the core's floor, rails and seat bar round the cone, the cone, and the front pair of guide fins",
+   "down_face_normal_assembly": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "down_face_mm2": 157.3,
+   "same_down_face_as_full_part": true,
+   "dims": [],
+   "confirmed": true,
+   "orientation": "as the full part prints (157 mm2 face)"
+  },
+  {
+   "file": "10_cartridge_rear_latch_xt60.stl",
+   "name": "Cartridge rear end: snap arm and XT60 pocket",
+   "checks": "The pack's XT60 clamps upright in the pocket, its leads pass down through the plate, and with the rear snap arm clicked onto the holder's keeper (coupon 11) the two XT60s are pushed fully together.",
+   "mates_with": "pack XT60 (female), core rear holder (coupon 11), 4S 1500 pack end",
+   "material": "pctg",
+   "material_label": "PCTG",
+   "print_size_mm": [
+    37.0,
+    24.2,
+    46.0
+   ],
+   "mass_g": 7.04,
+   "print_time_min_E": 39.7,
+   "solid_check": "PASS",
+   "solid_check_info": "PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [2042.1], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 0, 'ok': True}",
+   "cut_from": "pack cartridge",
+   "cut": "the rear end wall, its snap arm, barb and tab, the XT60 pocket, and the top plate and sole under it",
+   "down_face_normal_assembly": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "down_face_mm2": 429.0,
+   "same_down_face_as_full_part": true,
+   "dims": [
+    {
+     "part": "4S 1500 pack",
+     "dimension": "length",
+     "value_mm": 70.0,
+     "source": "nox/dimensions.md A (bought hardware, Scout)",
+     "tag": "P"
+    },
+    {
+     "part": "4S 1500 pack",
+     "dimension": "height (top plate to sole)",
+     "value_mm": 32.0,
+     "source": "nox/dimensions.md A (bought hardware, Scout) gives 70 x 32 x 33 (P) without saying which side is the height; the build takes it 32 tall",
+     "tag": "E"
+    },
+    {
+     "part": "4S 1500 pack",
+     "dimension": "width (between the end wall's sides)",
+     "value_mm": 33.0,
+     "source": "nox/dimensions.md A (bought hardware, Scout) (as above; the build takes it 33 wide)",
+     "tag": "E"
+    },
+    {
+     "part": "XT60 (pack lead)",
+     "dimension": "mating face, long side",
+     "value_mm": 15.5,
+     "source": "nox/dimensions.md M (mounting interfaces of bought parts, 22 Oct research) XT60 row ('F face 15.5 x 8.1')",
+     "tag": "spec"
+    },
+    {
+     "part": "XT60 (pack lead)",
+     "dimension": "mating face, short side",
+     "value_mm": 8.1,
+     "source": "nox/dimensions.md M (mounting interfaces of bought parts, 22 Oct research) XT60 row",
+     "tag": "spec"
+    },
+    {
+     "part": "XT60 (pack lead)",
+     "dimension": "body height from the plate to the face",
+     "value_mm": 16.0,
+     "source": "design.py SWAP plug; no maker number in the repo",
+     "tag": "E"
+    },
+    {
+     "part": "XT60 (pack lead)",
+     "dimension": "solder cups and lead exit under the plug (the plate's lead cut)",
+     "value_mm": null,
+     "source": "design.py; not in the repo",
+     "tag": "E"
+    }
+   ],
+   "confirmed": false,
+   "orientation": "as the full part prints (429 mm2 face)"
+  },
+  {
+   "file": "11_core_rear_holder_xt60e1.stl",
+   "name": "Core rear holder: XT60E1-M and rear keeper",
+   "checks": "The panel XT60E1-M screws up under the holder plate on its two bosses with its body through the cutout, and the rear keeper catches the cartridge's rear snap arm (coupon 10) with the plugs mated.",
+   "mates_with": "XT60E1-M panel plug and its 2 screws, cartridge rear end (coupon 10)",
+   "material": "pctg",
+   "material_label": "PCTG",
+   "print_size_mm": [
+    35.0,
+    30.5,
+    29.3
+   ],
+   "mass_g": 9.05,
+   "print_time_min_E": 42.6,
+   "solid_check": "PASS",
+   "solid_check_info": "PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [3451.1], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 2, 'ok': True}",
+   "cut_from": "core",
+   "cut": "the rear holder (plate, bosses, webs), the rear keeper on its posts, and the core's rear plate they hang from",
+   "down_face_normal_assembly": [
+    1.0,
+    -0.0,
+    0.0
+   ],
+   "down_face_mm2": 614.5,
+   "same_down_face_as_full_part": false,
+   "dims": [
+    {
+     "part": "XT60E1-M",
+     "dimension": "flange length",
+     "value_mm": 27.1,
+     "source": "nox/dimensions.md M (mounting interfaces of bought parts, 22 Oct research) XT60 row ('flange 27.1 x 12.1 x 3.0')",
+     "tag": "spec"
+    },
+    {
+     "part": "XT60E1-M",
+     "dimension": "flange width",
+     "value_mm": 12.1,
+     "source": "nox/dimensions.md M (mounting interfaces of bought parts, 22 Oct research)",
+     "tag": "spec"
+    },
+    {
+     "part": "XT60E1-M",
+     "dimension": "flange thickness",
+     "value_mm": 3.0,
+     "source": "nox/dimensions.md M (mounting interfaces of bought parts, 22 Oct research)",
+     "tag": "spec"
+    },
+    {
+     "part": "XT60E1-M",
+     "dimension": "flange screw spacing",
+     "value_mm": 20.5,
+     "source": "nox/dimensions.md M (mounting interfaces of bought parts, 22 Oct research)",
+     "tag": "spec",
+     "note": "drawn 20.5 on the mesh"
+    },
+    {
+     "part": "XT60E1-M",
+     "dimension": "flange screw size (holes drawn 2.2)",
+     "value_mm": 2.0,
+     "source": "nox/dimensions.md M (mounting interfaces of bought parts, 22 Oct research) Q19 open: screw size not in the Amass sheet",
+     "tag": "E"
+    },
+    {
+     "part": "XT60E1-M",
+     "dimension": "body behind the flange (cutout drawn 8.7 x 16.1)",
+     "value_mm": 15.5,
+     "source": "nox/dimensions.md M (mounting interfaces of bought parts, 22 Oct research) Q19 open: panel cutout not in the Amass sheet",
+     "tag": "E"
+    },
+    {
+     "part": "XT60 pair",
+     "dimension": "engaged depth when the barbs click",
+     "value_mm": 6.0,
+     "source": "design.py SWAP engaged; not in the repo",
+     "tag": "E"
+    }
+   ],
+   "confirmed": false,
+   "measured": {
+    "screw_spacing_mm": 20.5,
+    "screw_hole_d_mm": [
+     2.19,
+     2.19
+    ]
+   },
+   "orientation": "differs from the full part's own pick (614 mm2 face)"
+  },
+  {
+   "file": "12_rod_sockets.stl",
+   "name": "Rod socket block",
+   "checks": "Each carbon tube slides into its socket with room for epoxy, in a bore printed standing up and one printed lying down (the two ways the cage nodes print them), at the depth and wall the build uses.",
+   "mates_with": "3.175 x 1.83 carbon tube, 6 x 4 carbon tube",
+   "material": "pctg",
+   "material_label": "PCTG",
+   "print_size_mm": [
+    35.4,
+    33.2,
+    20.0
+   ],
+   "mass_g": 8.47,
+   "print_time_min_E": 35.8,
+   "solid_check": "PASS",
+   "solid_check_info": "PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [2999.1], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 0, 'ok': True}",
+   "cut_from": "built fresh",
+   "cut": "built fresh from the build's socket sections (no one part has every kind, and a cut socket would not stand)",
+   "down_face_normal_assembly": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "down_face_mm2": 939.5,
+   "same_down_face_as_full_part": null,
+   "dims": [
+    {
+     "part": "carbon tube 3.175 x 1.83",
+     "dimension": "outside diameter (c_cage: bore 3.38, depth 9.5)",
+     "value_mm": 3.17,
+     "source": "DragonPlate 0.125 x 0.072 in pultruded tube page, duet/research/carbon_tubes.json picks.scout (maker's nominal; not bought yet)",
+     "tag": "spec"
+    },
+    {
+     "part": "carbon tube 3.175 x 1.83",
+     "dimension": "outside diameter (c_struct: bore 3.38, depth 10.6)",
+     "value_mm": 3.17,
+     "source": "DragonPlate 0.125 x 0.072 in pultruded tube page, duet/research/carbon_tubes.json picks.scout (maker's nominal; not bought yet)",
+     "tag": "spec"
+    },
+    {
+     "part": "6 x 4 carbon tube",
+     "dimension": "outside diameter (tube64: bore 6.20, depth 18)",
+     "value_mm": 6.0,
+     "source": "CLAUDE.md hard rules (Spark 27 Oct, the socket coupons: bore 6.2 fits the 6 mm tube, OD + 0.3 was loose)",
+     "tag": "P"
+    }
+   ],
+   "confirmed": true,
+   "layout": "front row standing, back row lying, open ends at the back edge; left to right: c_cage (bore 3.38, depth 9.5, wall 2), c_struct (bore 3.38, depth 10.6, wall 2), tube64 (bore 6.20, depth 18, wall 3.1)",
+   "orientation": "fresh piece (940 mm2 face)"
+  },
+  {
+   "file": "13_dome_seat.stl",
+   "name": "Dome seat (node T0)",
+   "checks": "The crush dome's pocket (coupon 14) sits down on the cone boss with its foot flat on the ring, for a dry fit and then the 770 primer and 401 CA bond (this seat's half-angle 60 deg is used by 8 of the 17 domes).",
+   "mates_with": "crush dome (coupon 14)",
+   "material": "pctg",
+   "material_label": "PCTG",
+   "print_size_mm": [
+    16.1,
+    16.1,
+    9.8
+   ],
+   "mass_g": 1.03,
+   "print_time_min_E": 9.6,
+   "solid_check": "PASS",
+   "solid_check_info": "PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [446.9], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 0, 'ok': True}",
+   "cut_from": "node T0",
+   "cut": "node T0's seat: the ring (r 8.06) and the cone boss whole, and the root under them (cut 1.5 mm under the ring inside r 6.36)",
+   "down_face_normal_assembly": [
+    -0.579,
+    -0.579,
+    -0.573
+   ],
+   "down_face_mm2": 107.8,
+   "same_down_face_as_full_part": false,
+   "dims": [],
+   "confirmed": true,
+   "cuts_tried": [
+    {
+     "variant": "cut 2 mm under the ring inside r 6.36",
+     "solid_check": "FAIL",
+     "info": "FAIL {'bodies_plain': 2, 'bodies_eroded': 1, 'eroded_volumes_mm3': [489.1], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 0, 'ok': False}"
+    },
+    {
+     "variant": "cut 1.5 mm under the ring inside r 6.36",
+     "solid_check": "PASS",
+     "info": "PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [446.9], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 0, 'ok': True}"
+    }
+   ],
+   "orientation": "differs from the full part's own pick (108 mm2 face)"
+  },
+  {
+   "file": "14_dome.stl",
+   "name": "Crush dome R 20, 60 deg (as node T0)",
+   "checks": "The dome prints crown up on its foot ring with no supports, and its pocket seats on the cone boss of coupon 13.",
+   "mates_with": "dome seat (coupon 13)",
+   "material": "tpu_foam",
+   "material_label": "foaming TPU",
+   "print_size_mm": [
+    32.4,
+    32.4,
+    16.5
+   ],
+   "mass_g": 8.93,
+   "print_time_min_E": 15.5,
+   "solid_check": "PASS",
+   "solid_check_info": "PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [5802.9], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 0, 'ok': True}",
+   "cut_from": "dome T0",
+   "cut": "the print file itself (tpu_dome_R20_0_60deg_20pct.stl, used by 4 nodes: T0, T2, T4, T6)",
+   "down_face_normal_assembly": [
+    -0.579,
+    -0.579,
+    -0.573
+   ],
+   "down_face_mm2": 88.6,
+   "same_down_face_as_full_part": true,
+   "dims": [],
+   "confirmed": true,
+   "mass_printed_g": 2.73,
+   "print_note": "20 % gyroid, 1 wall, foaming TPU printed unfoamed (about 190 C): 2.73 g as printed (the design's dome model)",
+   "orientation": "as the full part prints (89 mm2 face)"
+  }
+ ],
+ "findings": [
+  "Motor pads: arm socket collars sit under some of the M2 holes, so a screw head has no room there (share of a 4.0 x 2.2 probe under each hole that is solid: motor pod 1 [22.9, 0.0, 0.2, 4.8]; motor pod 2 [4.8, 3.8, 0.0, 22.9]). Coupon 01 shows it.",
+  "FC mount: the four M3 holes go through the posts and the deck, and the Radxa sits 0.3 mm under the deck below 4 of them: no room for a nut or a screw head under the deck. Coupon 02 shows the posts; the fastening needs a decision (self-tapping into a smaller bore, or inserts).",
+  "XR2 receiver: the build's envelope is 14.0 x 4.4 x 3.0 against the maker's 16 x 12 x 6 (dimensions.md M).",
+  "Camera: the cradle holds the case between two arms 0.6 clear a side with no screws or clamp, and the SG90's horn is not drawn on the left arm; the servo sits on a flat saddle with no ear screws (coupons 04 and 05).",
+  "Flow sensor: the build's MTF-02P envelope is 21.0 x 16.0 x 6.5, neither the measured board (22 x 16, 8 tall, dimensions.md A, P) nor the spec (21.6 x 16 x 6.5, M). The shelf runs 29 past the core, so a 22 board still fits under it, but if it is 8 tall it hangs 1.5 lower than the build has it, which the build's view and ground clearance do not see.",
+  "Pack: dimensions.md A gives the 4S 1500 as 70 x 32 x 33 (P) but not which side is the height; the cartridge takes it 33 wide and 32 tall. Coupons 06 and 10 take the pack's end: check it slides in."
+ ],
+ "not_made": [
+  {
+   "what": "Radxa Zero 3W",
+   "why": "nothing holds it: no standoffs, holes or clip are drawn (it floats in the core's bay, 0.3 under the deck); its own 4 x M2.5 holes on 57.85 x 22.85 (dimensions.md M, spec) are unused"
+  },
+  {
+   "what": "5 V UBEC",
+   "why": "taped to the core's floor (design.py), no drawn seat; its body size is open (dimensions.md M Q4, makers 43-50 x 17-25 x 7-10)"
+  },
+  {
+   "what": "XR2 receiver",
+   "why": "no drawn seat (tape or heat-shrink); the build's envelope is smaller than the maker's 16 x 12 x 6 (dimensions.md M, spec) (14.0 x 4.4 x 3.0)"
+  },
+  {
+   "what": "SG90 horn and ears",
+   "why": "not drawn: the cradle's left arm has no horn screw or pocket and the saddle has no ear screws (coupons 04 and 05 show the gap)"
+  },
+  {
+   "what": "Light strips and switch",
+   "why": "no drawn clip or seat (clipped on the rods, design.py)"
+  }
+ ]
+}
