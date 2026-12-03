@@ -78,7 +78,7 @@ for drone, name in (("scout", "Scout"), ("overseer", "Overseer")):
     if isinstance(gap, dict):
         gap = gap.get("mm")
     gr = M.get("grams") if isinstance(M.get("grams"), dict) else {}
-    g = lambda k: (gr.get(k) or {}).get("all_up") if isinstance(gr.get(k), dict) else gr.get(k)
+    g = lambda k: (gr.get(k) or {}).get("pack_hardware") if isinstance(gr.get(k), dict) else gr.get(k)
     items.append(dict(
         name=name, lines=lines(drone), lo=lo, hi=hi, straps=straps, trays=trays, feet=feet,
         xt60=xt, gap=gap,
@@ -87,8 +87,8 @@ for drone, name in (("scout", "Scout"), ("overseer", "Overseer")):
 C["pack"] = dict(
     lede=("The pack now slides up into its seat from underneath and a 20 mm velcro strap holds it, with the XT60 kept on a fixed "
           "plug on the core. Fewer printed parts and nothing to break off, at the price of a hand swap: the box's swap arm can no "
-          "longer change a pack on its own unless it learns to work a strap. The straps are still to buy: 20 mm hook-and-loop, 450 mm "
-          "long for the Overseer (two)."),
+          "longer change a pack on its own unless it learns to work a strap. The straps are still to buy, 20 mm hook-and-loop: one "
+          "at least 371 mm long for the Scout (lengthwise round the pack) and two 450 mm long for the Overseer."),
     items=items)
 json.dump(C, open(P, "w"), indent=1)
 print("pack block:", [(i["name"], i["gap"], i["before"], i["after"]) for i in items])

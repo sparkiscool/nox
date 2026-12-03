@@ -76,8 +76,10 @@ for drone, name in (("scout", "Scout"), ("overseer", "Overseer")):
     if os.path.exists(lf):
         L = json.load(open(lf))
         r = [x for x in L if str(x.get("step", "")).startswith("sensors inside")]
+        if not r:                                                    # the Scout's camera went inside with the box shape (Scout shape)
+            r = [x for x in L if x.get("shape") == "taper" and str(x.get("kept", "")).startswith("yes")]
         if r:
-            x = r[-1]; prev = [y for y in L if str(y.get("kept", "")).startswith("yes") and y is not x][-1]
+            x = r[-1]; prev = [y for y in L[:L.index(x)] if str(y.get("kept", "")).startswith("yes")][-1]
             cost = (f'{x["mass"] - prev["mass"]:+.1f} g, hover {prev["hover"]:.2f} to {x["hover"]:.2f} min, worst crash '
                     f'{prev["crash_min"]:.2f} to {x["crash_min"]:.2f} m/s, corner {prev.get("crash_corner", 0):.2f} to '
                     f'{x.get("crash_corner", 0):.2f} m/s')

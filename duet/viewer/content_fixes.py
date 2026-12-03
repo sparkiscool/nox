@@ -16,27 +16,36 @@ C = json.load(open(P))
 
 
 def swap_rows():
+    """the strap swap on each drone, from duet/results/<drone>_pack_mount.json (M grams, E time)"""
     rows = []
     for drone, name in (("scout", "Scout"), ("overseer", "Overseer")):
-        f = f"/home/user/nox/duet/{drone}/swap.json"
-        if os.path.exists(f):
-            S = json.load(open(f))
-            rows.append(dict(drone=name, grams=S["grams"], what=S["what"]))
+        f = f"/home/user/nox/duet/results/{drone}_pack_mount.json"
+        if not os.path.exists(f):
+            continue
+        M = json.load(open(f))
+        gr = M.get("grams") if isinstance(M.get("grams"), dict) else {}
+        b = M.get("grams_before") or (gr.get("before") or {}).get("pack_hardware")
+        a = M.get("grams_after") or (gr.get("after") or {}).get("pack_hardware")
+        g = f"pack hardware {b:.1f} to {a:.1f} g" if b is not None and a is not None else ""
+        st = M.get("strap")
+        what = (st if isinstance(st, str) else f'one {st.get("width_mm", 20):.0f} mm strap, holds about {st.get("capacity_N", 0):.0f} N (E)'
+                if isinstance(st, dict) else "")
+        rows.append(dict(drone=name, grams=g, what=what))
     return rows
 
 
 C["fixes"] = dict(
-    lede=("Two things for the bench: a pack that swaps in seconds with the XT60 you already use, and motor mounts that stay tight "
+    lede=("Two things for the bench: a pack that comes off by hand on a velcro strap with the XT60 you already use, and motor mounts that stay tight "
           "on a printed pod."),
     items=[
-        dict(title="Battery swap: squeeze, pull, push, click", pic="swap",
-             what=("Each pack lives in its own printed cartridge, which stays on the pack through charges and holds the pack's own "
-                   "XT60 in its end wall. It slides up into the core along guides, the XT60 meets a panel-mount XT60 on the drone, "
-                   "and two printed hooks click over it. To swap: squeeze the two tabs, pull the pack down (the XT60 comes apart as "
-                   "it drops), push the next one up until it clicks. No straps on the drone, and the pack still leaves straight down, "
-                   "so the box's swap path is unchanged."),
+        dict(title="Battery swap: a velcro strap, by hand", pic="swap",
+             what=("The pack slides up from underneath between printed guides and a 20 mm velcro strap holds it; the strap stays "
+                   "on the drone. To swap: unplug the XT60, peel the strap's tail and the pack drops into your hand; push the next "
+                   "one up, wrap the strap, press it shut and plug in. About 20 s by hand (E). The box's swap arm cannot work a "
+                   "strap, so the box no longer changes packs on its own."),
              rows=swap_rows(),
-             note=("The panel-mount XT60 (XT60E1-M) is already on your to-buy list for the box. One cartridge per pack you fly.")),
+             note=("To buy: 20 mm hook-and-loop straps, one at least 371 mm long for the Scout (a 221 mm loop and 150 mm of overlap) and two 450 mm long for the Overseer. The cartridge and its "
+                   "snap latch (about 5 s a swap) are gone.")),
         dict(title="Motor mounts that stay tight (a recommendation)", pic="mount",
              what=("A printed pod clamped between a motor and four bolt heads slowly creeps under the clamp, more so when the motor "
                    "runs warm, and the bolts loosen. A wide steel washer under each bolt head spreads its load about 3.5 times wider, "

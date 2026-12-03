@@ -1329,30 +1329,34 @@ def mount_svg():
 
 
 def swap_svg(sw):
-    """three steps of the battery swap, seen from the side: squeeze, pull down, push up until it clicks"""
-    o = ['<svg viewBox="0 0 450 170" role="img" aria-label="Battery swap in three steps: squeeze the latch, pull the pack down, push a new one up until it clicks" style="width:100%;max-width:560px;height:auto;display:block">']
-    steps = [("1 squeeze the tabs", 0, True), ("2 pull the pack down", 26, True), ("3 push a new one up: click", 0, False)]
-    for i, (lab, drop, open_) in enumerate(steps):
+    """three steps of the strap swap, seen from the side: unplug and peel, the pack drops, push a new one up and strap it"""
+    o = ['<svg viewBox="0 0 450 175" role="img" aria-label="Battery swap in three steps: unplug and peel the strap, the pack drops into the hand, push a new one up, strap it and plug in" style="width:100%;max-width:560px;height:auto;display:block">']
+    steps = [("1 unplug, peel the strap", 0, "open"), ("2 the pack drops out", 30, "off"), ("3 push up, strap, plug in", 0, "shut")]
+    for i, (lab, drop, st) in enumerate(steps):
         x0 = 10 + i * 148
         o.append(f'<rect x="{x0 + 10}" y="12" width="110" height="30" rx="5" fill="var(--bg3)" stroke="var(--ink)" stroke-width="1"/>')
         o.append(f'<text x="{x0 + 65}" y="31" fill="var(--ink)" font-size="11" text-anchor="middle">core</text>')
-        o.append(f'<rect x="{x0 + 98}" y="40" width="14" height="8" fill="var(--sky)"/>')
-        y = 50 + drop
-        o.append(f'<rect x="{x0 + 18}" y="{y}" width="94" height="40" rx="4" fill="none" stroke="var(--pink)" stroke-width="1.6"/>')
-        o.append(f'<text x="{x0 + 62}" y="{y + 24}" fill="var(--pink)" font-size="11" text-anchor="middle">pack + cartridge</text>')
-        o.append(f'<rect x="{x0 + 98}" y="{y - 6}" width="14" height="7" fill="var(--pink)"/>')
-        for sx, d in ((x0 + 14, -1), (x0 + 116, 1)):
-            off = 6 * d if open_ and i == 0 else 0
-            o.append(f'<path d="M{sx},{40} v{y - 34} l{-4 * d + off},{-6}" fill="none" stroke="var(--ink)" stroke-width="2"/>')
-        if i == 0:
-            o.append(f'<text x="{x0 + 3}" y="{y + 55}" fill="var(--mut)" font-size="10">tabs in</text>')
+        for gx in (x0 + 16, x0 + 110):
+            o.append(f'<rect x="{gx}" y="42" width="4" height="14" fill="var(--ink)"/>')
+        o.append(f'<rect x="{x0 + 116}" y="34" width="8" height="12" fill="var(--sky)"/>')
+        y = 46 + drop
+        o.append(f'<rect x="{x0 + 21}" y="{y}" width="88" height="36" rx="4" fill="none" stroke="var(--pink)" stroke-width="1.6"/>')
+        o.append(f'<text x="{x0 + 65}" y="{y + 22}" fill="var(--pink)" font-size="11" text-anchor="middle">pack</text>')
+        if st == "shut":
+            o.append(f'<path d="M{x0 + 14},{42} v{y + 40 - 42} h102 v{-(y + 40 - 42)}" fill="none" stroke="var(--sky)" stroke-width="3"/>')
+            o.append(f'<path d="M{x0 + 120},{y + 28} q8,-6 4,-30" fill="none" stroke="var(--pink)" stroke-width="1.4"/>')
+        elif st == "open":
+            o.append(f'<path d="M{x0 + 14},{42} v{y + 40 - 42} h70" fill="none" stroke="var(--sky)" stroke-width="3"/>')
+            o.append(f'<path d="M{x0 + 84},{y + 40} q16,6 26,22" fill="none" stroke="var(--sky)" stroke-width="3" stroke-dasharray="4 3"/>')
+        else:
+            o.append(f'<path d="M{x0 + 14},{42} v{42} q0,26 30,34" fill="none" stroke="var(--sky)" stroke-width="3" stroke-dasharray="4 3"/>')
         if i == 1:
-            o.append(f'<path d="M{x0 + 65},{y + 46} v14" stroke="var(--mut)" stroke-width="1.4" marker-end="url(#ar)"/>')
+            o.append(f'<path d="M{x0 + 65},{y + 40} v14" stroke="var(--mut)" stroke-width="1.4" marker-end="url(#ar)"/>')
         if i == 2:
-            o.append(f'<path d="M{x0 + 65},{y + 60} v-14" stroke="var(--mut)" stroke-width="1.4" marker-end="url(#ar)"/>')
-        o.append(f'<text x="{x0 + 65}" y="162" fill="var(--ink)" font-size="11" text-anchor="middle">{E(lab)}</text>')
+            o.append(f'<path d="M{x0 + 65},{y + 62} v-14" stroke="var(--mut)" stroke-width="1.4" marker-end="url(#ar)"/>')
+        o.append(f'<text x="{x0 + 65}" y="168" fill="var(--ink)" font-size="11" text-anchor="middle">{E(lab)}</text>')
     o.insert(1, '<defs><marker id="ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--mut)"/></marker></defs>')
-    o.append('<text x="10" y="148" fill="var(--sky)" font-size="10">blue: the XT60 on the drone; pink: the pack\'s own XT60 in the cartridge wall</text>')
+    o.append('<text x="10" y="152" fill="var(--sky)" font-size="10">blue: the strap and the XT60 on the core; black: the guides the pack slides between</text>')
     o.append("</svg>")
     return "".join(o)
 

@@ -14,8 +14,10 @@ C = json.load(open(P))
 L = json.load(open(f"{R}/scout/weight_ladder.json"))
 # the shapes shown (the ladder holds every try, 61 rows): key -> short name; the rest stay in duet/scout/WEIGHT.md
 SHOW = {"keel": "Keel and cone (before)", "box0": "Box, ring at the pack's top", "box": "Box, straight sides",
-        "taper": "Box, light taper, flat roof", "nose156": "Box, light taper, nose node ahead of the camera",
-        "cone": "Light taper with the cone roof", "lowhub": "Light taper with a low hub", "o3_brow26": "A brow over the camera"}
+        "taper": "Box, light taper, flat roof (the shape picked)", "nose136": "Light taper, nose node on the ring",
+        "cone": "Light taper with the cone roof", "lowhub": "Light taper with a low hub", "o3_brow26": "A brow over the camera",
+        "feet": "Picked shape, bottom domes turned into feet", "domes": "Then the domes sunk half", "strap": "Then the pack on a strap",
+        "merged": "Then the short rods merged (final)"}
 rows = [r for k in SHOW for r in L if r.get("shape") == k]
 CAM, FLOW = "camera Arducam 12MP (metal case)", "flow MTF-02P"
 LEDE = os.environ.get("SHAPE_LEDE", "")
@@ -25,7 +27,7 @@ for r in rows:
     H = json.load(open(f)) if os.path.exists(f) else None
     s = (H or {}).get("sensors") or {}
     items.append(dict(
-        key=r["shape"], name=SHOW[r["shape"]], why=r.get("gates"), kept=str(r.get("kept", "")), picked=str(r.get("kept", "")).startswith("yes"),
+        key=r["shape"], name=SHOW[r["shape"]], why=r.get("gates"), kept=str(r.get("kept", "")), picked=r["shape"] == "merged",
         mass=r.get("mass"), hover=r.get("hover"), wash_below=r.get("wash_below"), wash_above=r.get("wash_above"),
         crash=[r.get("crash_min"), r.get("crash_mean"), r.get("crash_corner"), r.get("crash_top")],
         mode=r.get("first_mode_hz"), cage=r.get("cage_mass"), gates=r.get("gates"),
