@@ -10,22 +10,23 @@ f2 = lambda x: f"{x:.2f}" if isinstance(x, (int, float)) else str(x)
 f0 = lambda x: f"{x:.0f}" if isinstance(x, (int, float)) else str(x)
 
 S = C["drones"]["scout"]
-S["summary"] = ("Weight first: a lighter closed cage of thin carbon tubes shaped to the drone (one domed roof hub over an octagon "
-                "round the props, the motor pods built into the floor, nothing under the props but the pods' own tubes), a TPU crush "
-                "dome on every outer node to take the hits, a pack in a click-in cartridge that swaps in seconds, and a braced camera head.")
+S["summary"] = ("Weight first: a lighter closed cage of thin carbon tubes shaped round the props (a square top with a dome on each "
+                "corner and one roof hub, the motor pods built into the floor in PCTG-CF, almost nothing under the props), crush domes "
+                "where the hits land, a pack in a click-in cartridge that swaps in seconds, and a braced camera head.")
 S["changes"] = [
-    dict(rank=1, title="Lighter: 718 g, and 30 % more hover time",
+    dict(rank=1, title=f"Lighter: {f0(v('T1 mass_g','duet'))} g, and {f0(100 * (v('T2 hover_time_min','duet') / v('T2 hover_time_min','current') - 1))} % more hover time",
          why="Every gram of cage was weighed against the crash it buys (the ladder in the weight section). The cage was redrawn: one "
-             "roof hub with eight spokes replaces the split roof, the motor pods are nodes in the floor so their floor tubes double "
-             "as motor arms (the 12 arm rods are gone), the nodes are only 2.0 mm round each socket, and the pods are a 4 mm pad "
-             "inside the motor bell's own footprint. Cage (nodes, carbon, domes) 295 to 210 g against the Duet version before.",
+             "roof hub replaces the split roof, the close top-ring pairs became one corner node each (a square top), the motor pods "
+             "are nodes in the floor so their floor tubes double as motor arms, the nodes are only 2.0 mm round each socket, and the "
+             "pods are PCTG-CF with a 2.5 mm pad. Cage (nodes, carbon, domes) 295 to 191 g against the Duet version before.",
          gain=f"All-up {f0(v('T1 mass_g','current'))} to {f0(v('T1 mass_g','duet'))} g, hover {f2(v('T2 hover_time_min','current'))} to "
               f"{f2(v('T2 hover_time_min','duet'))} min, hover power {f0(v('T2 hover_power_W','current'))} to {f0(v('T2 hover_power_W','duet'))} W, "
               f"thrust to weight {f2(v('T2 thrust_to_weight','current'))} to {f2(v('T2 thrust_to_weight','duet'))} (each on its own measured downwash, E).",
          sources=["emax", "tw"]),
     dict(rank=2, title="Almost nothing in the prop wash",
-         why="The rear keel nodes moved inboard behind the pack, the rear ties land 12 mm under the rear discs, the pods have no ring "
-             "in the slipstream, and the floor tubes run between the discs. What is left under the props is the pods' own tubes.",
+         why="The rear keel nodes and their domes moved back behind the rear discs, the floor tubes run between the discs, the top "
+             "spokes are steep enough to clear the discs' inflow, and the pods have no ring in the slipstream. What is left under the "
+             "props is mostly the pods' own tubes.",
          gain=f"Thrust blocked by the frame {f1(v('M downwash_loss_pct','current'))} to {f1(v('M downwash_loss_pct','duet'))} % (actuator "
               f"disc and slipstream model on the same mesh as everything else, E).",
          sources=["tw"]),
@@ -36,13 +37,14 @@ S["changes"] = [
          gain="Carbon per metre 28 % lighter, buckling at 100 mm 491 to 547 N (computed); the frame model finds no member that fails with it.",
          sources=["ctube_dp", "ctube_ec", "euler"]),
     dict(rank=4, title="Crush domes kept, cage sized for occasional hits",
-         why="The 21 gyroid-filled TPU domes (one now on the roof hub) take the impact energy, so the cage only has to survive the "
-             "hit the domes pass on. That is what let the cage lose 85 g and still survive more than v5 in every direction. "
-             "Dropping the domes would save 72 g but halves the survivable speed (ladder).",
+         why="The 17 gyroid-filled domes (foaming TPU, printed unfoamed) sit where the hits land: the top corners, the roof hub, the "
+             "bottom ring and the keel. They take the impact energy, so the cage only has to survive what they pass on. That let the "
+             "cage lose 104 g and still survive more than v5 in every direction. Taking any group of domes off saves 5 to 15 g but "
+             "drops that direction's survivable speed under 2 m/s (ladder).",
          gain=f"Survivable impact speed, worst direction {f2(v('T4 v_survive_min_mps','current'))} to {f2(v('T4 v_survive_min_mps','duet'))} m/s, "
               f"mean {f2(v('T4 v_survive_mean_mps','current'))} to {f2(v('T4 v_survive_mean_mps','duet'))}, worst corner "
               f"{f2(v('T4 corner_v_survive_min_mps','current'))} to {f2(v('T4 corner_v_survive_min_mps','duet'))} (frame model, E). A "
-              f"speed limit near 2.5 m/s indoors keeps every direction survivable.",
+              f"speed limit of 2.5 m/s indoors keeps every direction survivable.",
          sources=["tpuhc", "bates", "tputds", "euler"]),
     dict(rank=5, title="Battery swap in seconds",
          why="Each pack rides in a printed cartridge with its own XT60 in the top plate. It slides up on the cone and four guide fins "
