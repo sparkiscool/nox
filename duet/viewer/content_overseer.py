@@ -23,13 +23,29 @@ def score(rs):
     return w, l
 
 
+
+_INS = {k: json.load(open(f"/home/user/nox/duet/results/sensors/inside_overseer{x}.json"))["sensors"]
+        for k, x in (("duet", ""), ("yours", "_yours"))}
+_YOURS = {"camera rear": "camera rear (floor and behind)"}
+
+
+def _ins(part, who):
+    d = (_INS[who].get(_YOURS.get(part, part) if who == "yours" else part) or {}).get("depth_mm")
+    return "not measured" if d is None else (f"{d:.1f} mm inside" if d >= 0 else f"{-d:.1f} mm outside")
+
+
+def _cam(name):
+    R = json.load(open("/home/user/nox/duet/results/overseer_duet.json"))
+    return next((x["first_mode_hz"] for x in R["T5"]["sensors"] if x["name"] == name), None)
+
+
 O = C["drones"]["overseer"]
 O["name"] = "Overseer"
 O["summary"] = ("A light carbon disk round a PCTG-CF core on the thrust centre: a closed, mirror-symmetric cage of 3 mm rods over "
                 "and round the props, 6 x 4 tubes only where loads gather (arms, ties, the pack carrier, the head links), 16 foaming "
                 "TPU crush domes on the rim and roof with the cage drawn so every dome's hit runs straight into the core, the pack "
-                "behind the core in a cartridge that clicks in from below, and the L2 and three cameras outside the cage with clear "
-                "fields.")
+                "behind the core in a cartridge that clicks in from below, and the L2 and three cameras inside the cage's outer skin "
+                "with no prop in any field.")
 O["changes"] = [
     dict(rank=1, title=f"Lighter: {f0(v('T1 mass_g','duet'))} g, and {f0(100 * (v('T2 hover_time_min','duet') / v('T2 hover_time_min','current') - 1))} % more hover time",
          why="Every gram was weighed against what it buys (the ladder in the weight section). The core moved onto the thrust "
@@ -72,12 +88,15 @@ O["changes"] = [
          gain=f"About 5 s a swap against about 30 s for bands (E), +10.7 g; CG {f2(v('T1 cg_offset_mm','current'))} to "
               f"{f2(v('T1 cg_offset_mm','duet'))} mm off the thrust axis with the pack in.",
          sources=["gimball"]),
-    dict(rank=5, title="The L2 and three cameras outside the cage, braced from behind",
-         why="The L2 sits at the nose with nothing of the drone in its field, its head mount braced to the core and the roof "
-             "centre. Cameras face left and right at 60 deg beside it and straight back, each on its own node outside a wall "
-             "face, braced to the face's corners and guarded only from behind.",
-         gain=f"L2 mount first mode {f1(v('T5 sensor_first_mode_min_hz','current'))} to {f1(v('T5 sensor_first_mode_min_hz','duet'))} Hz "
-              f"(rule 100); side cameras 138 Hz, rear 2732 Hz; L2, all three cameras and the flow sensor 0 % blocked by the drone.",
+    dict(rank=5, title="The L2 and three cameras inside the cage, no prop in any field",
+         why="Your ask on 3 Dec: a wall or a pole meets the cage before a sensor. The nose flat widened 278 to 350 mm so the L2 "
+             "sits behind the nose domes; the cameras sit 15 mm behind their wall nodes (the rear one 8 mm) at 60 deg left and "
+             "right and straight back. Head booms to the rim nodes close the cell beside the L2 and stiffen the head.",
+         gain=f"Against the cage's outer skin: L2 {_ins('Unitree L2', 'yours')} in yours, {_ins('Unitree L2', 'duet')} in "
+              f"the Duet; side cameras {_ins('camera left', 'duet')}, rear {_ins('camera rear', 'duet')}. L2 mount first mode "
+              f"{f1(v('T5 sensor_first_mode_min_hz','current'))} to {f1(v('T5 sensor_first_mode_min_hz','duet'))} Hz (target 100: "
+              f"twice yours, still under it); side cameras {f0(_cam('camera left'))} Hz, rear {f0(_cam('camera rear'))} Hz. No prop in any "
+              f"field; the L2 sees 7 % cage (nose rods, node B7 and its dome).",
          sources=["l2", "elios3", "vib"]),
     dict(rank=6, title="Props clear of the body, every print passes",
          why="The core stays inside the pods' trusses so the boards keep clear of the props' swept bands, and every part was "

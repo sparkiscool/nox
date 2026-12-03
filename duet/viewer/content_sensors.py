@@ -30,11 +30,12 @@ for key, label in (("camera rear", "Rear camera"), ("camera left", "Left camera"
     rows.append(dict(sensor=label, before=seen(B.get(key)), now=seen(N.get(key))))
 L = json.load(open("/home/user/nox/duet/results/sensors/cameras.json"))
 C["sensors"] = dict(
-    lede=("You were right: the rear camera sat inside the cage on the core's back wall, looking back and down through it, and a "
-          "third of its picture was cage tubes and a node. Every sensor now has a ray check over its whole field, and each one "
-          "sits outside the cage with nothing of the drone in view."),
+    lede=("Every sensor has a ray check over its whole field. First pass: the rear camera looked back through the cage (a third "
+          "of its picture was tubes and a node), so it moved to a clear view. Second pass, your ask on 3 Dec: every camera and the "
+          "L2 now sit inside the cage's outer skin, so the cage takes a hit first, and no prop is in any field. The price is the "
+          "L2's view: 7 % of it is the nose rods, node B7 and its dome (the Before column is the first pass's build)."),
     findings=rows,
-    layouts=L["layouts"],
+    layouts=[dict(l, name=l["name"].replace("all outside the cage", "all inside the cage's outer skin")) for l in L["layouts"]],
     recommendation=L["recommendation"],
 )
 json.dump(C, open(P, "w"), indent=1)

@@ -1043,7 +1043,8 @@ def inside_block(ins):
         return ""
     cols = []
     for it in ins.get("items") or []:
-        rows = "".join(f'<tr><td data-l="Sensor"><b>{T(r["sensor"])}</b></td><td data-l="Before">{T(r["before"])}</td>'
+        rows = "".join(f'<tr><td data-l="Sensor"><b>{T(r["sensor"])}</b></td><td data-l="Yours">{T(r.get("yours") or "not measured")}</td>'
+                       f'<td data-l="Duet before">{T(r["before"])}</td>'
                        f'<td data-l="Now">{T(r["now"])}, {T(r["first"])}</td>'
                        f'<td data-l="Largest ball that reaches it">{T(r.get("ball_now") or "not measured")}</td></tr>'
                        for r in it["rows"])
@@ -1051,7 +1052,7 @@ def inside_block(ins):
             '<p style="font-size:14px"><b>Cost</b> none: nothing moved.</p>' if not it.get("changed") else "")
         cols.append(f'<div><h3>{T(it["name"])}</h3>{inside_svg(it, "top")}<div style="margin-top:6px">{inside_svg(it, "side")}</div>'
                     f'<div class="scroll"><table class="up stack" style="margin-top:10px"><thead><tr><th scope="col">Sensor</th>'
-                    f'<th scope="col">Before</th><th scope="col">Now</th><th scope="col">Largest ball that reaches it</th></tr></thead>'
+                    f'<th scope="col">Yours</th><th scope="col">Duet before</th><th scope="col">Duet now</th><th scope="col">Largest ball that reaches it</th></tr></thead>'
                     f'<tbody>{rows}</tbody></table></div>{cost}</div>')
     return (f'<h3 style="margin-top:26px">Inside the cage</h3><p class="lede">{T(ins.get("lede"))}</p>'
             f'<div class="cols">{"".join(cols)}</div>'

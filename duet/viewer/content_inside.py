@@ -18,6 +18,18 @@ SENS = {"scout": [("camera Arducam 12MP (metal case)", "Camera"), ("flow MTF-02P
                      ("camera rear", "Rear camera"), ("flow MTF-02P", "Flow sensor")]}
 
 
+YOURS = {"scout": {"camera Arducam 12MP (metal case)": "camera: Arducam 12MP autofocus USB in its metal case"},
+         "overseer": {"camera rear": "camera rear (floor and behind)"}}
+CB = ld(f"{S}/crash_before.json") or {}
+
+
+def head(drone, key):
+    H = json.load(open(f"{R}/{drone}_duet.json")).get("headline", {})
+    if key not in H:                                                # protection and print numbers live in the mesh results
+        H = json.load(open(f"{R}/{drone}_duet.mesh.json")).get("headline", {})
+    return (H.get(key) or {}).get("value")
+
+
 def lines(drone):
     F = json.load(open(f"/home/user/nox/duet/{drone}/{drone}_duet.frame.json")); N = F["nodes"]
     return [[round(N[m["i"]][k], 1) for k in range(3)] + [round(N[m["j"]][k], 1) for k in range(3)] for m in F["members"]]
@@ -31,7 +43,7 @@ def axes(drone):
 def says(d):
     if d is None:
         return "not measured"
-    return f"{d:+.0f} mm inside" if d >= 0 else f"{-d:.0f} mm outside"
+    return f"{d:.0f} mm inside" if d >= 0 else f"{-d:.0f} mm outside"
 
 
 def ball(b, n):
@@ -47,12 +59,14 @@ for drone, name in (("scout", "Scout"), ("overseer", "Overseer")):
     N = ld(f"{S}/inside_{drone}.json") or B
     changed = os.path.exists(f"{S}/inside_{drone}.json")
     bb, bn = ld(f"{S}/ball_{drone}_before.json"), ld(f"{S}/ball_{drone}.json")
+    Y = ld(f"{S}/inside_{drone}_yours.json")
     ax = axes(drone)
     rows, pts = [], []
     for part, label in SENS[drone]:
         b = (B["sensors"].get(part) or {}) if B else {}
         n = (N["sensors"].get(part) or {}) if N else {}
-        rows.append(dict(sensor=label, before=says(b.get("depth_mm")), now=says(n.get("depth_mm")),
+        y = ((Y or {}).get("sensors") or {}).get(YOURS[drone].get(part, part)) or {}
+        rows.append(dict(sensor=label, yours=says(y.get("depth_mm")), before=says(b.get("depth_mm")), now=says(n.get("depth_mm")),
                          first=("cage first" if (n.get("depth_mm") or -1) >= 3 else "can be hit first"),
                          ball_before=ball(bb, part), ball_now=ball(bn or (bb if not changed else None), part)))
         pts.append(dict(label=label, before=b.get("centre"), now=n.get("centre"), depth=n.get("depth_mm"),
@@ -67,6 +81,15 @@ for drone, name in (("scout", "Scout"), ("overseer", "Overseer")):
             cost = (f'{x["mass"] - prev["mass"]:+.1f} g, hover {prev["hover"]:.2f} to {x["hover"]:.2f} min, worst crash '
                     f'{prev["crash_min"]:.2f} to {x["crash_min"]:.2f} m/s, corner {prev.get("crash_corner", 0):.2f} to '
                     f'{x.get("crash_corner", 0):.2f} m/s')
+            extra = []
+            for k, txt, fmt in (("T4 decel_g_max_at_3mps", "peak deceleration in a 3 m/s hit", "{:.0f} to {:.0f} g"),
+                                ("T3 socket_pullout", "worst socket pull-out ratio", "{:.2f} to {:.2f} (holds under 1)"),
+                                ("T5 sensor_first_mode_min_hz", "lidar or camera mount first mode", "{:.1f} to {:.1f} Hz (target 100)")):
+                a, b2 = (CB.get(drone, {}).get(k) or {}).get("value"), head(drone, k)
+                if a is not None and b2 is not None and abs(a - b2) > 0.02 * max(abs(a), 1e-9):
+                    extra.append(f"{txt} " + fmt.format(a, b2))
+            if extra:
+                cost += "; " + "; ".join(extra)
     items.append(dict(name=name, changed=changed, hull_top=N["hull"]["top"], hull_side=N["hull"]["side"],
                       hull_top_before=B["hull"]["top"], hull_side_before=B["hull"]["side"], lines=lines(drone), sensors=pts,
                       rows=rows, cost=cost))
