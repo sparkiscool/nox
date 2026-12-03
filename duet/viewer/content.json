@@ -20085,5 +20085,1370 @@
     "coupon": "Core rear holder: XT60E1-M and rear keeper"
    }
   ]
+ },
+ "merged": {
+  "lede": "Where two printed nodes sat close with a short carbon rod between them, the pair is now one printed body, drawn as a plain solid block so your own topology run can carve it later. Carbon stays on the long spans, where its length earns it (a 3 mm rod and its two sockets only beat a printed strut past about 33 mm of exposed rod). Every merged body fits the A1 mini bed and passes the solid check.",
+  "items": []
+ },
+ "pack": {
+  "lede": "The pack now slides up into its seat from underneath and a 20 mm velcro strap holds it, with the XT60 kept on a fixed plug on the core. Fewer printed parts and nothing to break off, at the price of a hand swap: the box's swap arm can no longer change a pack on its own unless it learns to work a strap. The 20 mm strap is on the parts list as still to buy.",
+  "items": []
+ },
+ "domes": {
+  "lede": "The bumpers (the foam TPU crush domes on the nodes) against how far they stick out. Each try changes how the domes point, how deep they sit in their nodes and, with the domes sunk, how far the rods can come in. A dome that stands proud gives a longer crush on impact; a sunk one makes the drone smaller and lighter. The table says what each buys.",
+  "items": []
+ },
+ "layers": {
+  "lede": "A print is weaker between its layers than along them: PCTG holds about 59 % across the layers of what it holds along them, PCTG-CF about 64 %. Every printed part now has a print orientation (the side that lies on the bed), and every socket and printed bar is checked with the share of its load that crosses the layers taken at the weaker strength. Under 1 holds. The numbers are the worst case across every load case and the crash test's first failure.",
+  "items": [
+   {
+    "name": "Scout",
+    "rows": [
+     {
+      "part": "node K0",
+      "material": "PCTG",
+      "face": "angled face down (+0.96, -0.20, +0.21)",
+      "inplane": 0.229,
+      "layer": 0.266,
+      "ok": true,
+      "feature": "socket K0-CB0 (i end) pull-out",
+      "fix": null
+     },
+     {
+      "part": "node K3",
+      "material": "PCTG",
+      "face": "angled face down (+0.96, +0.20, +0.21)",
+      "inplane": 0.229,
+      "layer": 0.266,
+      "ok": true,
+      "feature": "socket K3-CB3 (i end) pull-out",
+      "fix": null
+     },
+     {
+      "part": "core",
+      "material": "PCTG",
+      "face": "tail side down",
+      "inplane": 0.229,
+      "layer": 0.238,
+      "ok": true,
+      "feature": "socket K0-CB0 (j end) pull-out",
+      "fix": null
+     },
+     {
+      "part": "node T4",
+      "material": "PCTG",
+      "face": "left side down",
+      "inplane": 0.167,
+      "layer": 0.206,
+      "ok": true,
+      "feature": "socket T4-B3 (i end) pull-out",
+      "fix": null
+     },
+     {
+      "part": "node T2",
+      "material": "PCTG",
+      "face": "right side down",
+      "inplane": 0.167,
+      "layer": 0.204,
+      "ok": true,
+      "feature": "socket T2-B3 (i end) pull-out",
+      "fix": null
+     },
+     {
+      "part": "node K1",
+      "material": "PCTG",
+      "face": "angled face down (-0.45, -0.41, +0.79)",
+      "inplane": 0.147,
+      "layer": 0.19,
+      "ok": true,
+      "feature": "socket K1-K2 (i end) end moment",
+      "fix": null
+     },
+     {
+      "part": "node K2",
+      "material": "PCTG",
+      "face": "angled face down (-0.45, +0.41, +0.79)",
+      "inplane": 0.147,
+      "layer": 0.19,
+      "ok": true,
+      "feature": "socket K1-K2 (j end) end moment",
+      "fix": null
+     },
+     {
+      "part": "node B1",
+      "material": "PCTG",
+      "face": "angled face down (+0.16, -0.94, -0.32)",
+      "inplane": 0.171,
+      "layer": 0.177,
+      "ok": true,
+      "feature": "socket T2-B1 (j end) pull-out",
+      "fix": null
+     },
+     {
+      "part": "node B5",
+      "material": "PCTG",
+      "face": "angled face down (+0.16, +0.94, -0.32)",
+      "inplane": 0.171,
+      "layer": 0.177,
+      "ok": true,
+      "feature": "socket T4-B5 (j end) pull-out",
+      "fix": null
+     },
+     {
+      "part": "node T0",
+      "material": "PCTG",
+      "face": "right side down",
+      "inplane": 0.171,
+      "layer": 0.171,
+      "ok": true,
+      "feature": "socket T0-B1 (i end) pull-out",
+      "fix": null
+     },
+     {
+      "part": "node T6",
+      "material": "PCTG",
+      "face": "left side down",
+      "inplane": 0.171,
+      "layer": 0.171,
+      "ok": true,
+      "feature": "socket T6-B5 (i end) pull-out",
+      "fix": null
+     },
+     {
+      "part": "node B7",
+      "material": "PCTG",
+      "face": "angled face down (-0.01, +0.88, +0.47)",
+      "inplane": 0.111,
+      "layer": 0.156,
+      "ok": true,
+      "feature": "socket P0-B7 (j end) pull-out",
+      "fix": null
+     },
+     {
+      "part": "node B3",
+      "material": "PCTG",
+      "face": "top side down",
+      "inplane": 0.127,
+      "layer": 0.152,
+      "ok": true,
+      "feature": "socket B3-K1 (i end) pull-out",
+      "fix": null
+     },
+     {
+      "part": "node R0",
+      "material": "PCTG",
+      "face": "angled face down (+0.68, -0.68, -0.28)",
+      "inplane": 0.109,
+      "layer": 0.127,
+      "ok": true,
+      "feature": "socket R0-CR2 (i end) end moment",
+      "fix": null
+     },
+     {
+      "part": "motor pod 2",
+      "material": "PCTG-CF",
+      "face": "top side down",
+      "inplane": 0.122,
+      "layer": 0.124,
+      "ok": true,
+      "feature": "socket P1-B1 (i end) pull-out",
+      "fix": null
+     },
+     {
+      "part": "motor pod 3",
+      "material": "PCTG-CF",
+      "face": "top side down",
+      "inplane": 0.122,
+      "layer": 0.124,
+      "ok": true,
+      "feature": "socket P2-B5 (i end) pull-out",
+      "fix": null
+     },
+     {
+      "part": "motor pod 1",
+      "material": "PCTG-CF",
+      "face": "top side down",
+      "inplane": 0.111,
+      "layer": 0.117,
+      "ok": true,
+      "feature": "socket P0-B7 (i end) pull-out",
+      "fix": null
+     },
+     {
+      "part": "motor pod 4",
+      "material": "PCTG-CF",
+      "face": "top side down",
+      "inplane": 0.111,
+      "layer": 0.117,
+      "ok": true,
+      "feature": "socket P3-B7 (i end) pull-out",
+      "fix": null
+     },
+     {
+      "part": "head frame",
+      "material": "PCTG",
+      "face": "bottom side down",
+      "inplane": 0.064,
+      "layer": 0.107,
+      "ok": true,
+      "feature": "socket CH-HB (j end) end moment",
+      "fix": null
+     },
+     {
+      "part": "node B2",
+      "material": "PCTG",
+      "face": "angled face down (-0.29, +0.29, +0.91)",
+      "inplane": 0.063,
+      "layer": 0.066,
+      "ok": true,
+      "feature": "socket B1-B2 (j end) pull-out",
+      "fix": null
+     },
+     {
+      "part": "node B4",
+      "material": "PCTG",
+      "face": "angled face down (-0.29, -0.29, +0.91)",
+      "inplane": 0.063,
+      "layer": 0.066,
+      "ok": true,
+      "feature": "socket B4-B5 (i end) pull-out",
+      "fix": null
+     },
+     {
+      "part": "node B0",
+      "material": "PCTG",
+      "face": "angled face down (+0.29, +0.29, +0.91)",
+      "inplane": 0.048,
+      "layer": 0.052,
+      "ok": true,
+      "feature": "socket B7-B0 (j end) pull-out",
+      "fix": null
+     },
+     {
+      "part": "node B6",
+      "material": "PCTG",
+      "face": "angled face down (+0.29, -0.29, +0.91)",
+      "inplane": 0.048,
+      "layer": 0.052,
+      "ok": true,
+      "feature": "socket B6-B7 (i end) pull-out",
+      "fix": null
+     },
+     {
+      "part": "node M1",
+      "material": "PCTG",
+      "face": "bottom side down",
+      "inplane": 0.051,
+      "layer": 0.051,
+      "ok": true,
+      "feature": "socket M1-T2 (i end) pull-out",
+      "fix": null
+     },
+     {
+      "part": "node M5",
+      "material": "PCTG",
+      "face": "bottom side down",
+      "inplane": 0.051,
+      "layer": 0.051,
+      "ok": true,
+      "feature": "socket T4-M5 (j end) pull-out",
+      "fix": null
+     },
+     {
+      "part": "node M3",
+      "material": "PCTG",
+      "face": "bottom side down",
+      "inplane": 0.018,
+      "layer": 0.018,
+      "ok": true,
+      "feature": "socket T2-M3 (j end) pull-out",
+      "fix": null
+     }
+    ],
+    "topo": [
+     {
+      "part": "motor pod 1",
+      "face": "top side down",
+      "size": [
+       26.3,
+       25.4,
+       19.1
+      ],
+      "loads": [
+       {
+        "dir": [
+         0.71,
+         -0.64,
+         -0.29
+        ],
+        "dir_print": [
+         0.72,
+         0.62,
+         0.29
+        ],
+        "value": 104.8,
+        "unit": "N"
+       },
+       {
+        "dir": [
+         -0.67,
+         0.73,
+         -0.17
+        ],
+        "dir_print": [
+         -0.69,
+         -0.71,
+         0.17
+        ],
+        "value": 103.8,
+        "unit": "N"
+       },
+       {
+        "dir": [
+         -0.69,
+         -0.69,
+         0.22
+        ],
+        "dir_print": [
+         -0.67,
+         0.71,
+         -0.22
+        ],
+        "value": 62.9,
+        "unit": "N"
+       }
+      ]
+     },
+     {
+      "part": "motor pod 2",
+      "face": "top side down",
+      "size": [
+       32.1,
+       28.7,
+       22.3
+      ],
+      "loads": [
+       {
+        "dir": [
+         0.73,
+         0.67,
+         0.17
+        ],
+        "dir_print": [
+         0.79,
+         -0.59,
+         -0.17
+        ],
+        "value": 133.5,
+        "unit": "N"
+       },
+       {
+        "dir": [
+         0.69,
+         -0.69,
+         0.23
+        ],
+        "dir_print": [
+         0.62,
+         0.75,
+         -0.23
+        ],
+        "value": 96.7,
+        "unit": "N"
+       },
+       {
+        "dir": [
+         -0.77,
+         0.39,
+         0.5
+        ],
+        "dir_print": [
+         -0.73,
+         -0.46,
+         -0.5
+        ],
+        "value": 91.8,
+        "unit": "N"
+       }
+      ]
+     },
+     {
+      "part": "motor pod 3",
+      "face": "top side down",
+      "size": [
+       32.1,
+       28.7,
+       22.3
+      ],
+      "loads": [
+       {
+        "dir": [
+         0.73,
+         -0.67,
+         0.17
+        ],
+        "dir_print": [
+         0.79,
+         0.59,
+         -0.17
+        ],
+        "value": 133.6,
+        "unit": "N"
+       },
+       {
+        "dir": [
+         0.69,
+         0.69,
+         0.23
+        ],
+        "dir_print": [
+         0.62,
+         -0.75,
+         -0.23
+        ],
+        "value": 96.8,
+        "unit": "N"
+       },
+       {
+        "dir": [
+         -0.77,
+         -0.39,
+         0.5
+        ],
+        "dir_print": [
+         -0.73,
+         0.46,
+         -0.5
+        ],
+        "value": 91.8,
+        "unit": "N"
+       }
+      ]
+     },
+     {
+      "part": "motor pod 4",
+      "face": "top side down",
+      "size": [
+       26.3,
+       25.4,
+       19.1
+      ],
+      "loads": [
+       {
+        "dir": [
+         0.71,
+         0.64,
+         -0.29
+        ],
+        "dir_print": [
+         -0.72,
+         0.62,
+         0.29
+        ],
+        "value": 104.9,
+        "unit": "N"
+       },
+       {
+        "dir": [
+         -0.67,
+         -0.73,
+         -0.17
+        ],
+        "dir_print": [
+         0.69,
+         -0.71,
+         0.17
+        ],
+        "value": 103.9,
+        "unit": "N"
+       },
+       {
+        "dir": [
+         -0.69,
+         0.69,
+         0.22
+        ],
+        "dir_print": [
+         0.67,
+         0.71,
+         -0.22
+        ],
+        "value": 63.0,
+        "unit": "N"
+       }
+      ]
+     },
+     {
+      "part": "core",
+      "face": "tail side down",
+      "size": [
+       57.3,
+       52.9,
+       138.3
+      ],
+      "loads": [
+       {
+        "dir": [
+         -0.2,
+         0.17,
+         -0.96
+        ],
+        "dir_print": [
+         0.96,
+         0.17,
+         -0.2
+        ],
+        "value": 242.4,
+        "unit": "N"
+       },
+       {
+        "dir": [
+         0.2,
+         0.17,
+         0.96
+        ],
+        "dir_print": [
+         -0.96,
+         0.17,
+         0.2
+        ],
+        "value": 227.3,
+        "unit": "N"
+       },
+       {
+        "dir": [
+         0.17,
+         -0.52,
+         0.84
+        ],
+        "dir_print": [
+         -0.84,
+         -0.52,
+         0.17
+        ],
+        "value": 181.5,
+        "unit": "N"
+       }
+      ]
+     },
+     {
+      "part": "head frame",
+      "face": "bottom side down",
+      "size": [
+       40.8,
+       38.5,
+       32.0
+      ],
+      "loads": [
+       {
+        "dir": [
+         0.96,
+         -0.0,
+         -0.26
+        ],
+        "dir_print": [
+         -0.96,
+         -0.04,
+         -0.26
+        ],
+        "value": 138.7,
+        "unit": "N"
+       },
+       {
+        "dir": [
+         -0.96,
+         0.0,
+         0.26
+        ],
+        "dir_print": [
+         0.96,
+         0.04,
+         0.26
+        ],
+        "value": 138.7,
+        "unit": "N"
+       },
+       {
+        "dir": [
+         -0.68,
+         0.71,
+         0.18
+        ],
+        "dir_print": [
+         0.71,
+         -0.68,
+         0.18
+        ],
+        "value": 19.7,
+        "unit": "N"
+       }
+      ]
+     }
+    ],
+    "t3": [
+     0.229,
+     0.266
+    ],
+    "crash": [
+     [
+      2.8,
+      3.116,
+      2.618,
+      3.05
+     ],
+     [
+      2.8,
+      3.03,
+      2.517,
+      3.05
+     ]
+    ],
+    "fails": []
+   },
+   {
+    "name": "Overseer",
+    "rows": [
+     {
+      "part": "head mount",
+      "material": "PCTG",
+      "face": "angled face down (-0.01, +0.91, -0.41)",
+      "inplane": 0.818,
+      "layer": 1.242,
+      "ok": false,
+      "feature": "socket HU--T7 (i end) pull-out",
+      "fix": "no way up passes: needs more socket depth or wall (best 1.05)"
+     },
+     {
+      "part": "node B7",
+      "material": "PCTG",
+      "face": "tail side down",
+      "inplane": 0.77,
+      "layer": 1.126,
+      "ok": false,
+      "feature": "socket HL--B7 (j end) pull-out",
+      "fix": "print with the angled face down (-0.37, -0.93, +0.00): 0.94"
+     },
+     {
+      "part": "node RB",
+      "material": "PCTG",
+      "face": "angled face down (+0.58, -0.21, -0.79)",
+      "inplane": 0.656,
+      "layer": 1.017,
+      "ok": false,
+      "feature": "socket CMB-RB (j end) pull-out",
+      "fix": "print with the left side down: 0.66"
+     },
+     {
+      "part": "node T0",
+      "material": "PCTG",
+      "face": "angled face down (-0.41, +0.41, -0.81)",
+      "inplane": 0.818,
+      "layer": 0.82,
+      "ok": true,
+      "feature": "socket HU+-T0 (j end) pull-out",
+      "fix": null
+     },
+     {
+      "part": "node T7",
+      "material": "PCTG",
+      "face": "angled face down (-0.41, -0.41, -0.81)",
+      "inplane": 0.818,
+      "layer": 0.82,
+      "ok": true,
+      "feature": "socket HU--T7 (j end) pull-out",
+      "fix": null
+     },
+     {
+      "part": "node B3",
+      "material": "PCTG",
+      "face": "angled face down (+0.69, -0.25, +0.68)",
+      "inplane": 0.556,
+      "layer": 0.794,
+      "ok": true,
+      "feature": "socket CMB-B3 (j end) pull-out",
+      "fix": null
+     },
+     {
+      "part": "node CMB",
+      "material": "PCTG",
+      "face": "angled face down (+0.86, -0.35, -0.38)",
+      "inplane": 0.656,
+      "layer": 0.789,
+      "ok": true,
+      "feature": "socket CMB-RB (i end) pull-out",
+      "fix": null
+     },
+     {
+      "part": "node RC",
+      "material": "PCTG",
+      "face": "angled face down (-0.57, -0.35, -0.74)",
+      "inplane": 0.394,
+      "layer": 0.503,
+      "ok": true,
+      "feature": "socket RC-RB (i end) pull-out",
+      "fix": null
+     },
+     {
+      "part": "core",
+      "material": "PCTG-CF",
+      "face": "angled face down (-0.63, +0.76, -0.19)",
+      "inplane": 0.345,
+      "layer": 0.459,
+      "ok": true,
+      "feature": "socket P1-CKD+ (j end) pull-out",
+      "fix": null
+     },
+     {
+      "part": "node B2",
+      "material": "PCTG",
+      "face": "angled face down (-0.28, -0.28, +0.92)",
+      "inplane": 0.394,
+      "layer": 0.451,
+      "ok": true,
+      "feature": "socket P1-B2 (j end) pull-out",
+      "fix": null
+     },
+     {
+      "part": "node B4",
+      "material": "PCTG",
+      "face": "angled face down (-0.28, +0.28, +0.92)",
+      "inplane": 0.394,
+      "layer": 0.451,
+      "ok": true,
+      "feature": "socket P2-B4 (j end) pull-out",
+      "fix": null
+     },
+     {
+      "part": "motor pod 2",
+      "material": "PCTG-CF",
+      "face": "top side down",
+      "inplane": 0.394,
+      "layer": 0.446,
+      "ok": true,
+      "feature": "socket P1-B2 (i end) pull-out",
+      "fix": null
+     },
+     {
+      "part": "motor pod 3",
+      "material": "PCTG-CF",
+      "face": "top side down",
+      "inplane": 0.394,
+      "layer": 0.446,
+      "ok": true,
+      "feature": "socket P2-B4 (i end) pull-out",
+      "fix": null
+     },
+     {
+      "part": "node B0",
+      "material": "PCTG",
+      "face": "angled face down (-0.41, +0.41, +0.81)",
+      "inplane": 0.386,
+      "layer": 0.441,
+      "ok": true,
+      "feature": "socket B7-B0 (j end) pull-out",
+      "fix": null
+     },
+     {
+      "part": "node B6",
+      "material": "PCTG",
+      "face": "angled face down (-0.41, -0.41, +0.81)",
+      "inplane": 0.386,
+      "layer": 0.441,
+      "ok": true,
+      "feature": "socket B6-B7 (i end) pull-out",
+      "fix": null
+     },
+     {
+      "part": "pack carrier",
+      "material": "PCTG",
+      "face": "left side down",
+      "inplane": 0.345,
+      "layer": 0.35,
+      "ok": true,
+      "feature": "socket KR+-B3 (i end) pull-out",
+      "fix": null
+     },
+     {
+      "part": "motor pod 1",
+      "material": "PCTG-CF",
+      "face": "top side down",
+      "inplane": 0.215,
+      "layer": 0.313,
+      "ok": true,
+      "feature": "socket P0-B0 (i end) end moment",
+      "fix": null
+     },
+     {
+      "part": "motor pod 4",
+      "material": "PCTG-CF",
+      "face": "top side down",
+      "inplane": 0.215,
+      "layer": 0.313,
+      "ok": true,
+      "feature": "socket P3-B6 (i end) end moment",
+      "fix": null
+     },
+     {
+      "part": "node T3",
+      "material": "PCTG",
+      "face": "angled face down (+0.28, +0.28, -0.92)",
+      "inplane": 0.225,
+      "layer": 0.288,
+      "ok": true,
+      "feature": "socket B2-T3 (j end) pull-out",
+      "fix": null
+     },
+     {
+      "part": "node T4",
+      "material": "PCTG",
+      "face": "angled face down (+0.28, -0.28, -0.92)",
+      "inplane": 0.225,
+      "layer": 0.288,
+      "ok": true,
+      "feature": "socket T4-B4 (i end) pull-out",
+      "fix": null
+     },
+     {
+      "part": "node T2",
+      "material": "PCTG",
+      "face": "angled face down (-0.28, -0.28, -0.92)",
+      "inplane": 0.172,
+      "layer": 0.194,
+      "ok": true,
+      "feature": "socket B1-T2 (j end) pull-out",
+      "fix": null
+     },
+     {
+      "part": "node T5",
+      "material": "PCTG",
+      "face": "angled face down (-0.28, +0.28, -0.92)",
+      "inplane": 0.172,
+      "layer": 0.194,
+      "ok": true,
+      "feature": "socket T5-B5 (i end) pull-out",
+      "fix": null
+     },
+     {
+      "part": "node B1",
+      "material": "PCTG",
+      "face": "right side down",
+      "inplane": 0.172,
+      "layer": 0.174,
+      "ok": true,
+      "feature": "socket B1-T2 (i end) pull-out",
+      "fix": null
+     },
+     {
+      "part": "node B5",
+      "material": "PCTG",
+      "face": "left side down",
+      "inplane": 0.172,
+      "layer": 0.174,
+      "ok": true,
+      "feature": "socket T5-B5 (j end) pull-out",
+      "fix": null
+     },
+     {
+      "part": "pack cartridge",
+      "material": "PCTG",
+      "face": "nose side down",
+      "inplane": 0.152,
+      "layer": 0.152,
+      "ok": true,
+      "feature": "seat latch (the build's own capacity, stated across the layers)",
+      "fix": null
+     },
+     {
+      "part": "node T1",
+      "material": "PCTG",
+      "face": "angled face down (+0.71, -0.71, +0.00)",
+      "inplane": 0.107,
+      "layer": 0.15,
+      "ok": true,
+      "feature": "socket T1-T2 (i end) pull-out",
+      "fix": null
+     },
+     {
+      "part": "node T6",
+      "material": "PCTG",
+      "face": "angled face down (+0.71, +0.71, +0.00)",
+      "inplane": 0.107,
+      "layer": 0.15,
+      "ok": true,
+      "feature": "socket T5-T6 (j end) pull-out",
+      "fix": null
+     },
+     {
+      "part": "node CML",
+      "material": "PCTG",
+      "face": "top side down",
+      "inplane": 0.084,
+      "layer": 0.117,
+      "ok": true,
+      "feature": "socket CML-T0 (i end) end moment",
+      "fix": null
+     },
+     {
+      "part": "node CMR",
+      "material": "PCTG",
+      "face": "top side down",
+      "inplane": 0.084,
+      "layer": 0.117,
+      "ok": true,
+      "feature": "socket CMR-T7 (i end) end moment",
+      "fix": null
+     }
+    ],
+    "topo": [
+     {
+      "part": "motor pod 1",
+      "face": "top side down",
+      "size": [
+       47.7,
+       28.0,
+       22.5
+      ],
+      "loads": [
+       {
+        "dir": [
+         -0.66,
+         -0.73,
+         0.19
+        ],
+        "dir_print": [
+         -0.93,
+         -0.31,
+         -0.19
+        ],
+        "value": 182.4,
+        "unit": "N"
+       },
+       {
+        "dir": [
+         0.6,
+         0.78,
+         -0.19
+        ],
+        "dir_print": [
+         0.95,
+         0.23,
+         0.19
+        ],
+        "value": 129.2,
+        "unit": "N"
+       },
+       {
+        "dir": [
+         0.81,
+         0.31,
+         -0.51
+        ],
+        "dir_print": [
+         0.61,
+         0.61,
+         0.51
+        ],
+        "value": 6.8,
+        "unit": "N"
+       }
+      ]
+     },
+     {
+      "part": "motor pod 2",
+      "face": "top side down",
+      "size": [
+       47.7,
+       28.0,
+       22.5
+      ],
+      "loads": [
+       {
+        "dir": [
+         -0.67,
+         0.72,
+         -0.19
+        ],
+        "dir_print": [
+         -0.93,
+         0.32,
+         0.19
+        ],
+        "value": 617.1,
+        "unit": "N"
+       },
+       {
+        "dir": [
+         0.63,
+         -0.75,
+         0.19
+        ],
+        "dir_print": [
+         0.94,
+         -0.27,
+         -0.19
+        ],
+        "value": 526.6,
+        "unit": "N"
+       },
+       {
+        "dir": [
+         0.97,
+         0.19,
+         0.12
+        ],
+        "dir_print": [
+         0.22,
+         -0.97,
+         -0.12
+        ],
+        "value": 30.3,
+        "unit": "N"
+       }
+      ]
+     },
+     {
+      "part": "motor pod 3",
+      "face": "top side down",
+      "size": [
+       47.7,
+       28.0,
+       22.5
+      ],
+      "loads": [
+       {
+        "dir": [
+         -0.67,
+         -0.72,
+         -0.19
+        ],
+        "dir_print": [
+         0.93,
+         0.32,
+         0.19
+        ],
+        "value": 617.2,
+        "unit": "N"
+       },
+       {
+        "dir": [
+         0.63,
+         0.75,
+         0.19
+        ],
+        "dir_print": [
+         -0.94,
+         -0.27,
+         -0.19
+        ],
+        "value": 526.7,
+        "unit": "N"
+       },
+       {
+        "dir": [
+         0.97,
+         -0.19,
+         0.12
+        ],
+        "dir_print": [
+         -0.22,
+         -0.97,
+         -0.12
+        ],
+        "value": 30.3,
+        "unit": "N"
+       }
+      ]
+     },
+     {
+      "part": "motor pod 4",
+      "face": "top side down",
+      "size": [
+       47.7,
+       28.0,
+       22.5
+      ],
+      "loads": [
+       {
+        "dir": [
+         -0.66,
+         0.73,
+         0.19
+        ],
+        "dir_print": [
+         0.93,
+         -0.31,
+         -0.19
+        ],
+        "value": 182.4,
+        "unit": "N"
+       },
+       {
+        "dir": [
+         0.6,
+         -0.78,
+         -0.19
+        ],
+        "dir_print": [
+         -0.95,
+         0.23,
+         0.19
+        ],
+        "value": 129.2,
+        "unit": "N"
+       },
+       {
+        "dir": [
+         0.81,
+         -0.31,
+         -0.51
+        ],
+        "dir_print": [
+         -0.61,
+         0.61,
+         0.51
+        ],
+        "value": 6.8,
+        "unit": "N"
+       }
+      ]
+     },
+     {
+      "part": "core",
+      "face": "angled face down (-0.63, +0.76, -0.19)",
+      "size": [
+       168.1,
+       97.1,
+       153.9
+      ],
+      "loads": [
+       {
+        "dir": [
+         -0.81,
+         0.13,
+         -0.57
+        ],
+        "dir_print": [
+         -0.53,
+         -0.47,
+         -0.71
+        ],
+        "value": 779.6,
+        "unit": "N"
+       },
+       {
+        "dir": [
+         0.83,
+         -0.13,
+         -0.55
+        ],
+        "dir_print": [
+         0.59,
+         -0.63,
+         0.51
+        ],
+        "value": 759.1,
+        "unit": "N"
+       },
+       {
+        "dir": [
+         -0.83,
+         -0.13,
+         0.55
+        ],
+        "dir_print": [
+         -0.75,
+         0.58,
+         -0.32
+        ],
+        "value": 747.0,
+        "unit": "N"
+       }
+      ]
+     },
+     {
+      "part": "head mount",
+      "face": "angled face down (-0.01, +0.91, -0.41)",
+      "size": [
+       102.9,
+       49.7,
+       103.4
+      ],
+      "loads": [
+       {
+        "dir": [
+         0.01,
+         -0.91,
+         0.41
+        ],
+        "dir_print": [
+         0.0,
+         -0.0,
+         1.0
+        ],
+        "value": 910.0,
+        "unit": "N"
+       },
+       {
+        "dir": [
+         0.01,
+         0.91,
+         0.41
+        ],
+        "dir_print": [
+         -0.75,
+         -0.05,
+         -0.66
+        ],
+        "value": 910.0,
+        "unit": "N"
+       },
+       {
+        "dir": [
+         0.55,
+         0.81,
+         0.19
+        ],
+        "dir_print": [
+         -0.56,
+         0.51,
+         -0.66
+        ],
+        "value": 694.1,
+        "unit": "N"
+       }
+      ]
+     },
+     {
+      "part": "pack carrier",
+      "face": "left side down",
+      "size": [
+       179.2,
+       93.2,
+       64.6
+      ],
+      "loads": [
+       {
+        "dir": [
+         0.81,
+         -0.13,
+         0.57
+        ],
+        "dir_print": [
+         -0.78,
+         -0.62,
+         0.13
+        ],
+        "value": 779.6,
+        "unit": "N"
+       },
+       {
+        "dir": [
+         -0.83,
+         0.13,
+         0.55
+        ],
+        "dir_print": [
+         0.86,
+         -0.49,
+         -0.13
+        ],
+        "value": 759.1,
+        "unit": "N"
+       },
+       {
+        "dir": [
+         -0.69,
+         -0.25,
+         -0.68
+        ],
+        "dir_print": [
+         0.65,
+         0.72,
+         0.25
+        ],
+        "value": 749.2,
+        "unit": "N"
+       }
+      ]
+     },
+     {
+      "part": "pack cartridge",
+      "face": "nose side down",
+      "size": [
+       75.4,
+       62.6,
+       155.8
+      ],
+      "loads": [
+       {
+        "dir": [
+         0.53,
+         0.79,
+         -0.31
+        ],
+        "dir_print": [
+         -0.31,
+         0.79,
+         -0.53
+        ],
+        "value": 182.3,
+        "unit": "N"
+       },
+       {
+        "dir": [
+         0.97,
+         -0.0,
+         0.23
+        ],
+        "dir_print": [
+         0.23,
+         -0.0,
+         -0.97
+        ],
+        "value": 182.3,
+        "unit": "N"
+       },
+       {
+        "dir": [
+         -0.78,
+         -0.59,
+         0.21
+        ],
+        "dir_print": [
+         0.21,
+         -0.59,
+         0.78
+        ],
+        "value": 182.3,
+        "unit": "N"
+       }
+      ]
+     }
+    ],
+    "t3": [
+     0.818,
+     1.242
+    ],
+    "crash": [
+     [
+      2.192,
+      2.499,
+      1.12,
+      2.564
+     ],
+     [
+      1.566,
+      2.115,
+      1.12,
+      2.564
+     ]
+    ],
+    "fails": [
+     "node B7",
+     "node RB",
+     "head mount"
+    ]
+   }
+  ]
  }
 }
