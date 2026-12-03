@@ -941,6 +941,57 @@ def sensors_block(sn):
             f'<p class="lede" style="margin-top:18px"><b>Recommendation</b> {T(sn.get("recommendation"))}</p>')
 
 
+def shape_svg(it, view, box):
+    """one Scout shape's cage hull from the front (y across, z up) or the side (x across, nose right), all at one scale"""
+    Q = it.get(view) or []
+    if not Q:
+        return '<p class="muted">No outline.</p>'
+    x0, x1, y0, y1 = box
+    pad = 8.0; sw = 2.2
+    pt = (lambda a, b: (-a, -b)) if view == "front" else (lambda a, b: (a, -b))
+    poly = " ".join("%.1f,%.1f" % pt(a, b) for a, b in Q)
+    col = "var(--sky)" if it.get("picked") else "var(--mut)"
+    return (f'<svg viewBox="{x0 - pad:.0f} {y0 - pad:.0f} {x1 - x0 + 2 * pad:.0f} {y1 - y0 + 2 * pad:.0f}" role="img" '
+            f'aria-label="{E(it["name"])}, {"from the front" if view == "front" else "from the side"}" '
+            f'style="width:100%;height:auto;display:block">'
+            f'<line x1="{x0:.0f}" y1="0" x2="{x1:.0f}" y2="0" stroke="var(--pink)" stroke-opacity=".5" stroke-width="{sw:.1f}" stroke-dasharray="6 4"/>'
+            f'<polygon points="{poly}" fill="{col}" fill-opacity=".10" stroke="{col}" stroke-width="{sw:.1f}"/></svg>')
+
+
+def shape_block(sh):
+    if not sh or not sh.get("items"):
+        return '<p class="muted">The shape comparison is still being built.</p>'
+    its = sh["items"]
+    xs, ys = [], []
+    for it in its:
+        for v, f in (("front", lambda a, b: (-a, -b)), ("side", lambda a, b: (a, -b))):
+            for a, b in it.get(v) or []:
+                q = f(a, b); xs.append(q[0]); ys.append(q[1])
+    box = (min(xs), max(xs), min(ys), max(ys)) if xs else (0, 1, 0, 1)
+    f1 = lambda v, d=1: "n/a" if v is None else f"{v:.{d}f}"
+    cards = "".join(
+        f'<div class="{"pick" if it["picked"] else ""}" style="border:1px solid var(--line, rgba(127,127,127,.3));border-radius:8px;padding:8px">'
+        f'<p style="font-size:13px;margin:0 0 4px"><b>{T(it["name"])}</b>{" (picked)" if it["picked"] else ""}</p>'
+        f'<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">{shape_svg(it, "front", box)}{shape_svg(it, "side", box)}</div>'
+        f'<p class="muted" style="font-size:12px;margin:4px 0 0">{f1(it["mass"])} g, {f1(it["hover"], 2)} min</p></div>'
+        for it in its)
+    rows = "".join(
+        f'<tr><td data-l="Shape"><b>{T(it["name"])}</b></td><td data-l="Mass g">{f1(it["mass"])}</td>'
+        f'<td data-l="Hover min">{f1(it["hover"], 2)}</td>'
+        f'<td data-l="Thrust blocked % (below / above)">{f1(it["wash_below"], 2)} / {f1(it["wash_above"], 2)}</td>'
+        f'<td data-l="Crash m/s (worst / mean / corner / top)">{" / ".join(f1(c, 2) for c in it["crash"])}</td>'
+        f'<td data-l="Camera inside the cage">{"n/a" if it["cam"] is None else f1(it["cam"], 0) + " mm"}</td>'
+        f'<td data-l="Kept">{T(it["kept"])}</td></tr>' for it in its)
+    return (f'<p class="lede">{T(sh.get("lede"))}</p>'
+            f'<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:12px 0">{cards}</div>'
+            f'<p class="muted" style="font-size:13px">Each cage\'s outer skin, domes included, from the front (left) and the side '
+            f'(right, nose right), all at one scale. Dashed pink: the prop plane. Blue: the shape picked.</p>'
+            f'<div class="scroll"><table class="up stack"><thead><tr><th scope="col">Shape</th><th scope="col">Mass g</th>'
+            f'<th scope="col">Hover min</th><th scope="col">Thrust blocked % (below / above)</th>'
+            f'<th scope="col">Crash m/s (worst / mean / corner / top)</th><th scope="col">Camera inside the cage</th>'
+            f'<th scope="col">Kept</th></tr></thead><tbody>{rows}</tbody></table></div>')
+
+
 def inside_svg(it, view):
     """one drone from above (nose up) or the side (nose right): the cage's outer skin (hull, domes included) shaded, cage members
     faint, each sensor as a dot (green: 3 mm or more inside the skin, pink: can be hit first) with its axis; where it moved, its
@@ -1142,6 +1193,7 @@ def render(metrics, content, mans, cur_mans, cfg, problems):
         f'<p class="muted"><b>Why</b> {T(i.get("why"))}</p></article>' for i in dec) or '<p class="muted">None listed yet.</p>'
     hd["SIZE"] = size_block(content.get("size"))
     hd["WEIGHT"] = weight_block(content.get("weight"), srcmap)
+    hd["SHAPE"] = shape_block(content.get("shape"))
     hd["MATERIALS"] = materials_block(content.get("materials"), srcmap)
     hd["SENSORS"] = sensors_block(content.get("sensors")) + inside_block(content.get("inside"))
     hd["FIXES"] = fixes_block(content.get("fixes"))
