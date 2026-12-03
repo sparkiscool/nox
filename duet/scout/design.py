@@ -30,6 +30,7 @@ from duet.lib import geom as G                                   # noqa: E402
 import manifold3d as mf                                           # noqa: E402
 from duet.lib.design import Design, SECTIONS, PCTG_RHO, TPU_RHO   # noqa: E402
 from duet.lib import domes as DD                                   # noqa: E402
+from duet.scout import domes_geo as DG2                             # noqa: E402  (the dome solids, Scout-local)
 SECTIONS.setdefault("rod3x", dict(SECTIONS["rod3"], depth=12.0))   # Scout-local: a 3 mm rod in a 12 mm (4 d) socket, for lightly loaded cage rods
 # socket depths for this build (Scout process only), from the system model (2 Dec): at the 35 g design crash the worst socket
 # mouth pressure is 9.6 MPa (rule 24 in research/materials_and_joints.md: <= 20 MPa) and the worst pull-out 25 % of capacity,
@@ -104,7 +105,8 @@ P = dict(
 # new bumpers can we reduce the cage weight ... no constant stress just some collisions ... we will set a speed limit"): the domes
 # stay and take the crash energy, the cage is sized for occasional collisions. Each step is one switch, on in this order;
 # DUET_LADDER=<n> builds with the first n steps only, DUET_NO_DOMES=1 the domes-off reference (duet/scout/WEIGHT.md, weight_ladder.json)
-LADDER = ("slim_nodes", "cage_v2", "light_parts", "cage_tune", "carbon_tube", "fast_swap")
+LADDER = ("slim_nodes", "cage_v2", "light_parts", "cage_tune", "carbon_tube", "fast_swap",
+          "top_square", "keel_back", "materials", "cf_pods")   # the last two: Spark's cage pass (2 Dec, WEIGHT.md "Top"); DUET_DOME_FIRST=1 the dome-first concept
 STEPS = set(LADDER[:int(os.environ.get("DUET_LADDER", len(LADDER)))])
 if "slim_nodes" in STEPS:                          # the least wall the print rule allows round every socket bore
     P.update(SOCKET_WALL=2.0)
@@ -140,6 +142,32 @@ if FAST_SWAP:                                      # Spark 2 Dec: "a way for a n
              PRELOAD_G=400.0, STROKE=0.5,          # the latch holds the pack rigidly (a float would work the mated XT60)
              CORE_X0=-53.5,                        # the core's rear plate stays behind the Radxa as the pack moves forward
              KEEL=dict(P["KEEL"], gap=16.0, gap_rear=19.0))   # keel nodes 7 and 3 mm out: the arms' drop paths clear the keel
+if V2 and "top_square" in STEPS:                   # Spark 2 Dec: "the top of the scout looks super cluttered": each close top-ring
+    P.update(TOP_SQ=148.0,                         # pair one corner node (a square top ring, corner domes outside the tip circle),
+             TOP_MID=(1, 3, 5),                    # the side and rear edges split over their flats' bottom nodes (a post each),
+             TOP_SPOKES=("T0", "T2", "T4", "T6", "M1", "M3", "M5"),   # 7 spokes (8 before), the mid ones on the axes (no wash)
+             HUB_RISE=60.0,                        # a taller hub: steeper spokes, 0.40 to 0.10 % above the discs
+             ZB=-22.0)                             # the bottom ring 4 lower: the corner-to-flat diagonals 12 from the prop tips
+if V2 and "keel_back" in STEPS:                    # the rear keel nodes behind the rear discs (they and their domes sat under them:
+    P.update(KEEL=dict(P["KEEL"], gap_rear=61.0),  # 0.8 % of hover thrust below the props); the pack moves 4 mm forward to
+             CORE_X0=-52.0)                        # balance, the core's rear plate 1.5 with it (the plug pocket clears it, the
+                                                   # light switch still clears the Radxa's rear end)
+if "materials" in STEPS:                           # Spark 2 Dec: PCTG-CF on the arm path, PCTG cage and core, foaming TPU domes
+    P.update(POD_MAT="pctg_cf",                    # (duet/lib/materials.py): the pods are the motor mounts and the arms' roots;
+             DOME_MAT="tpu_foam")                  # the domes from the foaming spool printed unfoamed (foamed, the same crush
+                                                   # force costs more grams: duet/lib/domes.foam_equivalent)
+if "cf_pods" in STEPS:                             # Spark 2 Dec: "let's see how light we can get it this way": the PCTG-CF pad
+    P.update(PAD_T=2.5)                            # 4.0 to 2.5 (the 2.0 floor kept; M2 x 5 screws). Tried and not kept: lighter dome
+                                                   # infill (T 0.15 to 0.20, R 0.20) or a smaller top dome: the corner hit drops
+                                                   # 2.61 to 2.30 to 2.33 m/s for 2 to 5 g (WEIGHT.md)
+if V2 and os.environ.get("DUET_DOME_FIRST"):       # Spark 2 Dec: "structured in a way where the bumpers are fully taken advantage
+    P.update(BOT_AXIS=True, TOP_SQ=140.0, ZB=-18.0,   # (a concept, built beside the final: its shell is open, WEIGHT.md)                        # of": the bottom ring's nodes on the axes only (domes between the discs),
+             FLOOR_FAN=(("P0", "B7"), ("P0", "B1"), ("P0", "K0"),   # each pod a node of the bottom ring (B to B through the
+                        ("P1", "B1"), ("P1", "B3"), ("P1", "K1"),   # motor, under the hub) plus one rod in to the keel:
+                        ("B1", "K0"), ("B7", "K0"), ("B3", "K1")),  # 3 rods under each disc (4 and 5 before)
+             SPOKES=True,                          # each side and rear axis dome straight into the core (in the free cross)
+             TOP_MID=(1, 3, 5, 7), TOP_NOPOST=(7,), # the front edge split too, its node on a spoke (no post: the camera's view)
+             HUB_RISE=60.0, TOP_SPOKES=("T0", "T2", "T4", "T6", "M7"))
 if os.environ.get("DUET_P"):                       # a variant: JSON of P keys to override (experiments only)
     P.update(json.loads(os.environ["DUET_P"]))
 if os.environ.get("DUET_NO_DOMES"):
@@ -196,12 +224,14 @@ def cap_dir(n, q):
 
 def capped(n):
     if n == "R0":                                 # the v2 roof hub: the highest point, so it carries a dome of its own (P DOMES "R")
-        return bool(P.get("DOMES")) and "R" in P["DOMES"]
-    return bool(P.get("DOMES")) and n[0] in "TBK" and n[1:].isdigit()
+        return bool(P.get("DOMES")) and "R" in P["DOMES"] and n not in (P.get("DOME_SKIP") or ())
+    return bool(P.get("DOMES")) and n[0] in "TBK" and n[1:].isdigit() and n not in (P.get("DOME_SKIP") or ())
 
 
 def core_x0(p):
     """the core's rear face: far enough aft to carry the floating seat under the pack's centre"""
+    if p.get("CORE_X0_REL") is not None:        # the rear plate a fixed step behind the pack's centre (the swap's holder and pocket
+        return min(-30.0, p["PACK"]["x"] + p["CORE_X0_REL"])   # follow the pack; the Radxa's rear end is at -45)
     return min(-30.0, p["PACK"]["x"] - 14.0, p.get("CORE_X0", 0.0))
 
 
@@ -219,10 +249,20 @@ def build(p=P, outdir=None):
 
     # ---- cage nodes
     oc = octagon(p["FLAT"], p["DIAG"])
-    for k, (x, y) in enumerate(oc):
+    sq = p.get("TOP_SQ")                         # top weight pass: each close ring pair (T0-T1, T2-T3, ...) one corner node at
+    for k, (x, y) in enumerate(oc):              # (+-sq, +-sq), named for the pair's even node; the side band and the domes follow
+        if sq and k % 2:
+            continue
+        if sq:
+            x, y = np.sign(x) * sq, np.sign(y) * sq
         D.node(f"T{k}", [x, y, p["ZT"]], "cage")
+    tops = [f"T{k}" for k in range(8) if f"T{k}" in D.nodes]
+    for b_ in (p.get("TOP_MID") or ()) if sq else ():   # a node mid-way on a square edge, over its flat's bottom node B_b
+        D.node(f"M{b_}", (D.nodes[f"T{b_ - 1}"]["p"] + D.nodes[f"T{(b_ + 1) % 8}"]["p"]) / 2, "cage")
     mids = (oc + np.roll(oc, -1, axis=0)) / 2
     for k, (x, y) in enumerate(mids):
+        if p.get("BOT_AXIS") and k % 2 == 0:     # dome-first: the bottom ring's nodes on the axes only (between the discs);
+            continue                             # the ring runs from axis node to axis node through the pods (FLOOR_FAN)
         D.node(f"B{k}", [x, y, p["B7_Z"] if k == 7 else p["ZB"]], "cage")
     rd = p["RD"]
     xr2 = -p["RD_REAR"]                          # the rear tie: CR2 to R2 >= 33 mm of carbon, through the free cross
@@ -265,12 +305,13 @@ def build(p=P, outdir=None):
         D.node(f"CR{k}", [x, y, z], "core", body="core")      # roof tie bosses on the core's top (the side ones on lugs past the FC)
     D.node("CM", [x1, 0.0, z0 - 2.0], "core", body="core")
     if p["SPOKES"]:
-        D.node("CQ", [x0, 0.0, z0 + 14.0], "core", body="core")          # rear face centre, above the rear arm sockets' line
+        if p["SPOKES"] != "sides":
+            D.node("CQ", [x0, 0.0, z0 + 14.0], "core", body="core")      # rear face centre, above the rear arm sockets' line
         for k, sy in ((1, 1), (3, -1)):
             D.node(f"CW{k}", [6.0, sy * cy, z0 - 2.0], "core", body="core")  # under the side edge, ahead of the pack   # front V brace: both front keel nodes to the core's bottom centre
     zpod = p["PROP_Z"] - p["MOTOR_H"] - p["PAD_T"] - 4.0
     for k, (sx, sy) in enumerate(QUADS):
-        D.node(f"P{k}", [sx * A, sy * A, zpod], "cage" if V2 else "pod")   # v2: each pod is a floor node of the cage
+        D.node(f"P{k}", [sx * A, sy * A, zpod], "cage" if V2 else "pod", material=p.get("POD_MAT", "pctg"))   # v2: a floor node
     # camera head: a 6 x 4 tube from the core's nose plus two 3 mm rods from the core's bottom corners, a braced truss (no
     # cantilever): the tube's top chord and the rods' bottom chords turn the head's pitch and yaw into axial loads
     H = p["HEAD"]
@@ -304,12 +345,29 @@ def build(p=P, outdir=None):
             D.member(a_, b_, p["CAGE_SECTION"], role)
             D.member(mirror[a_], mirror[b_], p["CAGE_SECTION"], role)
     roof = [n for n in D.nodes if n[0] in "TRQM" and n[1:].isdigit()]
-    if V2:                                      # v2 roof: eight spokes from the raised hub to the top ring
-        for k in range(8):
-            D.member("R0", f"T{k}", p["CAGE_SECTION"], "cage")
+    if V2:                                      # v2 roof: spokes from the raised hub to the top ring (all, or TOP_SPOKES)
+        for n_ in tops + [n for n in D.nodes if n[0] == "M"]:
+            if n_ in (p.get("TOP_SPOKES") or tops):
+                D.member("R0", n_, p["CAGE_SECTION"], "cage")
     else:
         add_sym(half_mirror(roof))
-    for k in range(8):
+    if sq:                                      # four corner nodes: the top ring a square, each corner down to its chamfer's
+        for j in range(4):                      # bottom node and the two flats' bottom nodes either side
+            c_, mb = f"T{2 * j}", f"M{2 * j + 1}"
+            if mb in D.nodes:                   # the edge in two, the mid node down to its flat's bottom node
+                D.member(c_, mb, p["CAGE_SECTION"], "cage")
+                D.member(mb, f"T{(2 * j + 2) % 8}", p["CAGE_SECTION"], "cage")
+                if 2 * j + 1 not in (p.get("TOP_NOPOST") or ()):   # (the front one would stand in the camera's view)
+                    D.member(mb, f"B{2 * j + 1}", p["CAGE_SECTION"], "cage")
+            else:
+                D.member(c_, f"T{(2 * j + 2) % 8}", p["CAGE_SECTION"], "cage")
+            for b_ in ((2 * j - 1) % 8, 2 * j, 2 * j + 1):
+                if f"B{b_}" in D.nodes:
+                    D.member(c_, f"B{b_}", p["CAGE_SECTION"], "cage")
+            if f"B{2 * j}" in D.nodes:
+                D.member(f"B{2 * j}", f"B{2 * j + 1}", p["CAGE_SECTION"], "cage")
+                D.member(f"B{2 * j + 1}", f"B{(2 * j + 2) % 8}", p["CAGE_SECTION"], "cage")
+    for k in ([] if sq else range(8)):
         if f"M{k}" in D.nodes:                          # the long edge in two, and the split node down to its bottom-ring node
             D.member(f"T{k}", f"M{k}", p["CAGE_SECTION"], "cage")
             D.member(f"M{k}", f"T{(k + 1) % 8}", p["CAGE_SECTION"], "cage")
@@ -317,7 +375,7 @@ def build(p=P, outdir=None):
         else:
             D.member(f"T{k}", f"T{(k + 1) % 8}", p["CAGE_SECTION"], "cage")
     # side band (antiprism): T_k - B_k - T_k+1, B_k - B_k+1
-    for k in range(8):
+    for k in ([] if sq else range(8)):
         D.member(f"T{k}", f"B{k}", p["CAGE_SECTION"], "cage")
         D.member(f"B{k}", f"T{(k + 1) % 8}", p["CAGE_SECTION"], "cage")
         D.member(f"B{k}", f"B{(k + 1) % 8}", p["CAGE_SECTION"], "cage")
@@ -329,9 +387,10 @@ def build(p=P, outdir=None):
         # v2 floor: each pod (on its motor's axis, in the bell's shadow) is the hub of a fan out to the bottom ring and in to the
         # keel, so every floor rod under a disc leaves it radially from the bell (the shortest path through the slipstream) and the
         # fan's rods are the motor's arms too; the rest of the floor runs between the discs (B1-K0, B7-K0, B3-K1 and mirrors)
-        for a_, b_ in (("P0", "B7"), ("P0", "B0"), ("P0", "B1"), ("P0", "K0"),
-                       ("P1", "B1"), ("P1", "B2"), ("P1", "B3"), ("P1", "K1"), ("P1", "K0"),
-                       ("B1", "K0"), ("B7", "K0"), ("B3", "K1")):
+        fan = p.get("FLOOR_FAN") or (("P0", "B7"), ("P0", "B0"), ("P0", "B1"), ("P0", "K0"),
+                                      ("P1", "B1"), ("P1", "B2"), ("P1", "B3"), ("P1", "K1"), ("P1", "K0"),
+                                      ("B1", "K0"), ("B7", "K0"), ("B3", "K1"))
+        for a_, b_ in (tuple(e) for e in fan):
             D.member(a_, b_, p["CAGE_SECTION"], "cage")
             D.member(mirror[a_], mirror[b_], p["CAGE_SECTION"], "cage")
     else:
@@ -352,9 +411,10 @@ def build(p=P, outdir=None):
             D.member(a_, b_, st, "tie")
     # front V brace (the keel's side racking into axial load; ahead of the pack, so the swap opening stays clear)
     if p["SPOKES"]:
-        D.member("B3", "CQ", "rod3", "tie")
-        D.member("B1", "CW1", "rod3", "tie")
-        D.member("B5", "CW3", "rod3", "tie")
+        if "CQ" in D.nodes:
+            D.member("B3", "CQ", st, "tie")
+        D.member("B1", "CW1", st, "tie")
+        D.member("B5", "CW3", st, "tie")
     D.member("K0", "CM", st, "tie")
     D.member("K3", "CM", st, "tie")
     D.member("CH", "HB", "tube64", "boom")
@@ -537,7 +597,7 @@ def make_parts(D, props, p):
                     ok = all(np.arccos(np.clip(np.dot(u, w), -1, 1)) - np.arcsin(min(1.0, (rc + 0.5) / rs)) >= np.radians(th) - 1e-9
                              for w, rc, _ in coll)
                     if ok:
-                        Pd = DD.profile_points(g["R"], th, rs) @ Rm.T
+                        Pd = DG2.profile_points(g["R"], th, rs) @ Rm.T
                         for w, rc, L in coll:
                             t = Pd @ w; perp = np.linalg.norm(Pd - np.outer(t, w), axis=1)
                             if np.any((t > -0.5) & (t < L) & (perp < rc + 0.5)):
@@ -554,17 +614,17 @@ def make_parts(D, props, p):
                 D.extra["dome_half_angle_deg"][n] = round(float(th), 1)
                 D.extra["domes"][n] = g
                 T4 = np.eye(4); T4[:3, :3] = Rm; T4[:3, 3] = c
-                extra.append(DD.seat(th, rs).transform(T4[:3, :]))               # the PCTG cone boss and foot ring the dome sits on
+                extra.append(DG2.seat(th, rs).transform(T4[:3, :]))               # the PCTG cone boss and foot ring the dome sits on
                 seat_T = T4
                 key = f"tpu_dome_R{g['R']:.1f}_{th:.0f}deg_{g['rho'] * 100:.0f}pct".replace(".", "_")   # one file per print
-                local = DD.solid(g["R"], th, rs)
+                local = DG2.solid(g["R"], th, rs)
                 caps.append((n, local.transform(T4[:3, :]), (key, local, T4), g))
             s = D.build_node(n, extra=extra, **NODE_KW)
-            if capped(n) and DD.inner_shells(s):                 # the cone root grazes a collar: a sphere root meets them all square
+            if capped(n) and DG2.inner_shells(s):                 # the cone root grazes a collar: a sphere root meets them all square
                 D.extra.setdefault("seat_sphere_root", []).append(n)
-                extra[-1] = DD.seat(th, rs, root="sphere").transform(seat_T[:3, :])
+                extra[-1] = DG2.seat(th, rs, root="sphere").transform(seat_T[:3, :])
                 s = D.build_node(n, extra=extra, **NODE_KW)
-                left = DD.inner_shells(s)
+                left = DG2.inner_shells(s)
                 assert not left, f"{n}: seat still leaves a sealed sliver {left}"
             if any(n in g[1] for g in p.get("MERGE") or ()):
                 continue                                         # printed with its group below
@@ -599,9 +659,10 @@ def make_parts(D, props, p):
         row["cd_regions"] = [dict(label="node bodies", kind="node", circles=[[float(D.nodes[n]["p"][0]), float(D.nodes[n]["p"][1]), 8.0] for n in names]),
                              dict(label="printed bars", kind="plate", polygons=polys)]
     for n, dome, share, g in caps:
-        D.part(f"dome {n}", dome, role="cage", material="tpu", printed=True, group="crush domes", color="#3a7bd5",
+        D.part(f"dome {n}", dome, role="cage", material=p.get("DOME_MAT", "tpu"), printed=True, group="crush domes", color="#3a7bd5",
                mass_g=g["mass"], share=share,
-               note=f"TPU 95A crush dome R {g['R']:.1f}, {g['th']:.0f} deg, {g['rho'] * 100:.0f} % gyroid, {g['walls']} wall: a sphere "
+               note=("foaming TPU printed unfoamed (about 190 C, wall 1.20 g/cm3: the same crush law as TPU 95A, E): "
+                     if p.get("DOME_MAT") == "tpu_foam" else "") + f"TPU 95A crush dome R {g['R']:.1f}, {g['th']:.0f} deg, {g['rho'] * 100:.0f} % gyroid, {g['walls']} wall: a sphere "
                     "centred on the node (a hit's force passes through the node centre, so it bends nothing), printed crown up on its "
                     "foot ring with no supports, snapped over the node's cone boss and bonded (770 primer + 401 CA). Crush law and "
                     "mass from the domes study (E: the drop test sets the infill)")
@@ -619,8 +680,8 @@ def make_parts(D, props, p):
             q = [c[0] + 8.5 * np.cos(ang), c[1] + 8.5 * np.sin(ang)]
             cuts.append(G.cyl([q[0], q[1], pad_top - p["PAD_T"] - 1], [q[0], q[1], pad_top + 1], 1.1))
         s = G.diff(s, cuts)
-        D.part(f"motor pod {k + 1}", s, role="structure", material="pctg", printed=True, group="pods", color="#e8e4da",
-               note="motor pad on three rods (truss arm): M2 x 4 on the 16 mm diagonal, shaft relief")
+        D.part(f"motor pod {k + 1}", s, role="structure", material=p.get("POD_MAT", "pctg"), printed=True, group="pods", color="#e8e4da",
+               note=f"motor pad {p['PAD_T']:g} mm on its floor rods: M2 x {int(round(p['PAD_T'] + 2.5))} on the 16 mm diagonal, shaft relief")
     # ---- core: corner columns, end plates, rails, FC deck, a floor that runs aft to the floating seat, the arm / tie sockets.
     # Inside, on the floor: the UBEC; above it the Radxa (ports out of the -y side, over the rail); on the deck the FC.
     cy, z0, z1 = C["y"], C["z0"], C["z1"]
@@ -818,7 +879,7 @@ def make_parts(D, props, p):
         D.extra.setdefault("contact_pairs", []).append([f"motor {k + 1} (ECO II 2004)", f"prop {k + 1} (Gemfan 5125 swept)", 1500.0])
     # ---- lights (as v5: two COB strips on the front rods, on a 3-5 V switch)
     for side, sgn in (("left", 1), ("right", -1)):
-        a = D.nodes["T0" if sgn > 0 else "T7"]["p"]; b = D.nodes["B0" if sgn > 0 else "B6"]["p"]
+        a = D.nodes["T0" if sgn > 0 else ("T7" if "T7" in D.nodes else "T6")]["p"]; b = D.nodes[("B0" if sgn > 0 else "B6") if "B0" in D.nodes else ("B1" if sgn > 0 else "B5")]["p"]
         mid = (a + b) / 2
         mid = mid + np.array([mid[0], mid[1], 0.0]) / np.hypot(mid[0], mid[1]) * 5.0     # on the rod's outer face
         D.bought_box(f"light strip {side}", mid - [1, 4, 4], mid + [1, 4, 4], 0.9 + 1.5, color="#ffd166", group="lights",
@@ -934,7 +995,7 @@ def main():
     tc = [0.0, 0.0, 0.0]
     cnodes = [n for n, v in D.nodes.items() if v["kind"] == "bumper"] + [n for n, v in D.nodes.items() if v["kind"] == "cage" and not capped(n)]
     frame_extra = dict(
-        landing_nodes=[f"UK{k}" if P.get("DOMES") else f"K{k}" for k in range(4)],
+        landing_nodes=[f"UK{k}" if capped(f"K{k}") else f"K{k}" for k in range(4)],
         contact_nodes=cnodes,
         contact_reach=[(cap_dir(n[1:], D.nodes[n[1:]]["p"]) * (D.extra["domes"][n[1:]]["R"] - 0.2)).round(3).tolist() if D.nodes[n]["kind"] == "bumper"
                        else [0.0, 0.0, 0.0] for n in cnodes],      # each dome's crown (the face a crash touches); loads go in at the nodes

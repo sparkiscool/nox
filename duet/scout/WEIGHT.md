@@ -1,203 +1,143 @@
 # Duet Scout weight pass (2 Dec)
 
-Spark's order: weight and hover time first, then little prop-wash blockage, then crash survival, with each cut's crash cost shown. Then: keep the TPU crush domes and size the cage for occasional collisions under a speed limit. Then: the research carbon pick, and a fast battery swap.
+Spark's order: weight and hover time first, then little prop-wash blockage, then crash survival, with each cut's crash cost shown. Then: keep the TPU crush domes and size the cage for occasional collisions under a speed limit. Then: the research carbon pick and a fast battery swap. Then: the top pass, the whole cage (count the domes as protection, fewest members below the props), and the materials (PCTG-CF, foaming TPU) thinned as far as the checks allow.
 
-Every row is built by `duet/scout/design.py` with `DUET_LADDER=<n>` (the first n steps on). The final build is all six steps. Numbers come from the frame model (`duet/tests/run_struct.py --wash`, using T7 downwash measured on the same build). The rows are in `weight_ladder.json`, which the page reads.
+Every row is built by `duet/scout/design.py` with `DUET_LADDER=<n>` (the first n steps on; the final build is all ten). Every row was rebuilt on the merged materials lib (PCTG 1.21), so the baseline reads 822.1 g here, against 826.5 on the old density. Numbers come from the frame model (`duet/tests/run_struct.py --wash`, using T7 downwash measured on the same build). The rows, the reference tries included, are in `weight_ladder.json`, which the page reads. What left the 826 g build, item by item with grams and why, is in `removed.json` (76 items, 137.4 g of nodes, members and parts).
 
 ## Ladder
 
-| Step | Mass g | Change g | Hover min | Wash % | T4 worst / mean / corner m/s | First mode Hz | T3 worst | Cage g | Kept |
+| Step | Mass g | Change g | Hover min | Wash % (below / above) | T4 worst / mean / corner / top m/s | First mode Hz | T3 worst | Cage g | Kept |
 |---|---|---|---|---|---|---|---|---|---|
-| Baseline (826 g build, domes on) | 826.5 | | 4.92 | 6.88 | 3.01 / 3.32 / 2.55 | 155.6 | 0.69 | 294.7 | start |
-| Domes dropped (reference) | 754.3 | -72.2 | 5.63 | 6.56 | 1.66 / 1.93 / 1.51 | 164.2 | 0.91 | 222.4 | no, Spark keeps the domes |
-| 1 Slim nodes: 2.0 walls, no hub over the collars | 798.8 | -27.7 | 5.17 | 6.78 | 3.06 / 3.37 / 2.59 | 156.7 | 0.67 | 266.7 | yes |
-| 2 Cage v2: one roof hub, pods in the floor, 68 rods | 723.7 | -75.1 | 6.19 | 4.19 | 1.50 / 3.49 / 1.52 | 82.0 | 1.08 | 225.8 | yes |
-| 3 Lighter pods and parts | 711.1 | -12.6 | 6.38 | 3.83 | 1.50 / 3.50 / 1.52 | 82.6 | 1.07 | 226.3 | yes |
-| 4 Cage tune: taller hub with its own dome, side diagonals | 715.0 | +3.9 | 6.34 | 3.72 | 3.19 / 3.65 / 2.84 | 189.3 | 0.96 | 225.8 | yes |
-| 5 Carbon tube 3.175 x 1.83 everywhere, 2.0 socket walls | 699.1 | -15.9 | 6.52 | 3.94 | 2.95 / 3.67 / 2.73 | 189.0 | 0.80 | 210.4 | yes (the pick; 2.0 round every bore, DEFAULT) |
-| Same tube on 3.0 socket walls (reference) | 748.3 | +49.2 vs 5 | 5.91 | 4.09 | 3.10 / 3.55 / 2.65 | 186.2 | 0.86 | 246.8 | no, 49 g for a boss rule meant for counterbores and access cuts |
-| 6 Fast swap: snap-latch cartridge, panel XT60 (final) | **717.9** | +18.8 | **6.27** | **4.07** | **2.79 / 3.38 / 2.50** | 189.3 | 0.83 | **210.3** | yes |
+| Baseline (826 g build, domes on) | 822.1 | | 4.95 | 6.88 (5.79 / 1.09) | 3.02 / 3.32 / 2.55 / 3.09 | 155.9 | 0.68 | 292.1 | start |
+| Domes dropped (reference) | 750.3 | -71.8 | 5.67 | 6.56 | 1.67 / 1.94 / 1.51 / 1.83 | 164.6 | 0.91 | 220.1 | no, Spark keeps the domes |
+| 1 Slim nodes: 2.0 walls, no hub over the collars | 794.9 | -27.2 | 5.21 | 6.78 | 3.07 / 3.38 / 2.56 / 3.14 | 157.0 | 0.67 | 264.6 | yes |
+| 2 Cage v2: one roof hub, pods in the floor | 720.7 | -74.2 | 6.22 | 4.19 | 1.50 / 3.52 / 1.52 / 1.50 | 82.1 | 1.08 | 224.3 | yes |
+| 3 Lighter pods and parts | 708.4 | -12.3 | 6.41 | 3.83 | 1.50 / 3.44 / 1.52 / 1.50 | 82.7 | 1.07 | 224.7 | yes |
+| 4 Cage tune: taller hub with its own dome, side diagonals | 712.2 | +3.8 | 6.37 | 3.72 | 3.19 / 3.66 / 2.85 / 3.40 | 189.5 | 0.95 | 224.3 | yes |
+| 5 Carbon tube 3.175 x 1.83, 2.0 socket walls | 696.2 | -16.0 | 6.56 | 3.94 | 2.96 / 3.68 / 2.74 / 3.38 | 189.3 | 0.80 | 208.8 | yes (2.0 round every bore, DEFAULT) |
+| Same tube on 3.0 socket walls (reference) | 744.5 | +48.3 vs 5 | 5.95 | 4.09 | 3.10 / 3.50 / 2.65 / 3.41 | 186.5 | 0.86 | 244.5 | no, 48 g for a boss rule meant for counterbores and access cuts |
+| 6 Fast swap: snap-latch cartridge, panel XT60 | 714.8 | +18.6 | 6.31 | 4.07 (3.68 / 0.40) | 2.80 / 3.45 / 2.51 / 3.30 | 189.5 | 0.83 | 208.7 | yes |
+| 7 Top square: corner nodes and domes, mid nodes, 7 spokes, hub 60 up | 696.3 | -18.5 | 6.62 | 3.33 (3.23 / 0.10) | 2.78 / 3.04 / 2.57 / 3.05 | 191.2 | 0.71 | 190.7 | yes, Spark's top pass |
+| 8 Keel back: rear keel nodes and domes behind the rear discs | 697.0 | +0.7 | 6.69 | 2.48 (2.37 / 0.10) | 2.80 / 3.05 / 2.61 / 3.05 | 156.3 | 0.71 | 191.1 | yes |
+| 9 Materials: PCTG-CF pods, foaming TPU domes printed unfoamed | 698.1 | +1.1 | 6.68 | 2.48 | 2.80 / 3.08 / 2.61 / 3.04 | 156.2 | 0.71 | 191.1 | yes, Spark's materials |
+| 10 PCTG-CF pods thinned: pad 4.0 to 2.5 (final) | **694.9** | -3.2 | **6.72** | **2.44 (2.33 / 0.10)** | **2.80 / 3.12 / 2.62 / 3.05** | 156.7 | 0.70 | **191.2** | yes |
+| Dome-first concept (reference, beside 10) | 645.6 | -49.3 vs 10 | 7.50 | 2.11 (2.00 / 0.11) | 2.57 / 3.29 / 2.79 / 3.29 | 99.3 | 0.66 | 142.7 | no, shell open, probes reach the props, prop keep-out 6.75 |
 
-Final against the baseline: 108.6 g lighter, hover 4.92 to 6.27 min (+27 %), downwash 6.88 to 4.07 %, T4 worst 3.01 to 2.79 m/s, mean 3.32 to 3.38, worst corner 2.55 to 2.50. The first elastic mode goes from 156 to 189 Hz. The camera mount is at 161 Hz.
+Final against the baseline: 127.2 g lighter, hover 4.95 to 6.72 min (+36 %), thrust blocked 6.88 to 2.44 % (below the discs 5.79 to 2.33, above 1.09 to 0.10), T4 worst 3.02 to 2.80 m/s, mean 3.32 to 3.12, worst corner 2.55 to 2.62, top 3.09 to 3.05. The first elastic mode is 157 Hz (156 before), the camera mount 162 Hz.
 
-**Socket walls are 2.0 (DEFAULT).** The print rule is nothing under 2.0; the 3.0 boss wall rule is for counterbores and access cuts, not tube sockets. A 3.0 wall round every bore would cost 49 g (699.1 to 748.3 on the tube cage) and 0.6 min of hover; it stays in `design.py` as a comment. Nothing is thicker than 2.0 unless the solid check or the frame model asked for it (list below). The tube's thin wall carries no hoop fibres, so a bonded split coupon (tube in a 2.0 and a 3.0 PCTG socket, pulled and bent) is the first test before Spark buys tube.
+Cage (nodes, cage rods, domes): 292.1 to 191.2 g, under Spark's 199 g. That is 27.5 % of the take-off mass, against the research's 20 % (about 145 g) target (`duet/research/cage_structure.md`). Only the dome-first concept reaches it, and it fails the gates (below).
 
-## Cage mass (nodes + cage rods + domes; the seats are printed into the nodes)
+## Top (Spark: "the top looks super cluttered")
 
-| | Nodes and seats | Cage rods | Domes | Cage total |
+| | Nodes | Members | Nodes and domes g | Top tube g |
 |---|---|---|---|---|
-| Baseline | 159.0 | 82.5 (80 rods 3.0) | 53.1 (20) | **294.7** |
-| Final | 98.5 | 55.9 (68 tubes 3.175 x 1.83) | 55.9 (21, one on the roof hub) | **210.3** |
-| Final on 3.0 socket walls (reference) | 140.1 | 55.9 | 50.8 | 246.8 |
+| Before (step 6) | 9 (8 ring + roof hub) | 16 | 63.4 | 20.9 |
+| After (step 7) | 8 (4 corners, 3 mids, roof hub) | 14 | 45.0 | 20.9 |
+
+Each close pair of top-ring nodes is one corner node with one dome on a 148 mm square, so the 4 short ring rods and 4 domes are gone. Mid nodes sit over the side and nose flats (none over the tail, the nose mid has the roof's 7th spoke) so the long square edges do not buckle; each mid has a post down to the flat below. The roof hub is 60 over the ring (was 40): the spokes run steeper and cross less of the discs. Thrust blocked above the discs: 0.40 to 0.10 %.
+
+Tried and not kept (rows in the ladder): 4 spokes to one side of each corner pair (corner hit 2.51 to 1.9 m/s, T3 over 1, for 12 g); the hub 20 lower (more wash above); the square with no mid nodes (34 g lighter but T3 3.07, the long edges buckle, and roof cells open).
+
+## Whole cage (Spark: "more rods above and below the props means less thrust"; count the domes)
+
+- **Keel back (step 8).** The rear keel nodes and their domes move behind the rear discs (gap 61 mm), so no rear floor rod runs under a disc. Below-disc blockage 3.23 to 2.37 %. The pack and core moved with them (`CORE_X0` -52) so the cartridge and the panel XT60 still clear. The first mode drops 191 to 156 Hz (the core's pitch mode on the longer rear ties), still over 100.
+- **Domes as protection.** Every dome is tried off in turn: off the side and rear flats (side hit 1.3 m/s), off the four top corners (corner hit 1.3), off the roof hub (top hit 1.7). Each is the member that takes its hit, so all 17 stay.
+- **Below the discs.** The floor is the pods' own rod fans and the floor rods between the discs. 3 rods a pod (in place of 4 and 5) blocks less (1.57 %) but T4 falls to 1.45 m/s and T3 to 1.71; not kept.
+- **Final cage:** 78 members (65 cage rods, 10 ties, 3 head), 24 cage nodes, 17 domes. Below the discs 2.33 %, above 0.10 %.
+
+## Dome-first concept (Spark: "the bumpers fully taken advantage of")
+
+Built beside the incremental cage (`DUET_DOME_FIRST=1`): domes only on the hit extremes (4 top corners, roof hub, the axis flats, the keel), each on a node with a short path into the core; the bottom ring on the axis nodes only, running through the pods; 3 floor rods a pod; a 140 mm top square.
+
+| | Mass g | Cage g | Hover min | Wash below / above % | T4 worst / mean / corner / top | Members | Cage nodes | Domes |
+|---|---|---|---|---|---|---|---|---|
+| Final (step 10) | 694.9 | 191.2 | 6.72 | 2.33 / 0.10 | 2.80 / 3.12 / 2.62 / 3.05 | 78 | 24 | 17 |
+| Dome-first | 645.6 | 142.7 | 7.50 | 2.00 / 0.11 | 2.57 / 3.29 / 2.79 / 3.29 | 62 | 21 | 13 |
+
+It is 49 g lighter, blocks less and crashes about as well, but it fails the gates: the shell is open (57.7 %, its long floor cells between the pods), 4 probe rows reach a prop, a cage member is 6.75 mm from a prop band (rule 12), the light strip 9.18, the roof spoke's tie clips the panel XT60 (179 mm³), and its first mode is 99 Hz. Closing the shell takes chords under the discs (tried: wash rises to 3.3 %) or the chamfer nodes and 4-rod pods back, which turns it back into the incremental cage. So the incremental cage is kept; the concept stays in `design.py` for a later pass.
+
+## Materials (Spark, 2 Dec)
+
+| Material | Before (step 8) g | Final g | Parts |
+|---|---|---|---|
+| PCTG | 180.9 | 161.2 | cage nodes, core, hubs, cartridge |
+| PCTG-CF (`pctg_cf`) | | 17.5 | 4 motor pods (pad and arm sockets) |
+| TPU foam (`tpu_foam`) | | 43.8 | 17 crush domes |
+| TPU 95A | 43.8 | | (the domes, before) |
+| Carbon | 66.1 | 66.2 | |
+| Epoxy | 12.6 | 12.6 | |
+| Bought | 393.5 | 393.5 | |
+
+- **Domes:** the same size (T and B R 20, rho 0.20 and 0.25; K and R0 R 17.5, rho 0.25). Foaming TPU is printed unfoamed (about 190 C, wall 1.20 g/cm³), which gives the same crush law as TPU 95A (E). Foamed, it would need a bigger dome for the same crush, so more grams. Lighter infill on the top corners (0.15) or R 17.5 top domes save 1.6 to 3 g but the corner hit falls to about 2.3 m/s; not kept.
+- **Pods:** PCTG-CF is denser (+1.1 g as drawn) but stiffer, so the motor pad thins 4.0 to 2.5 (M2 x 5 screws): -3.2 g. No other part is below its check with CF.
 
 ## Crash cost of each kept step (T4 worst / mean / corner, m/s)
 
-- **Slim nodes:** +0.05 / +0.06 / +0.05. The lighter nodes put less mass behind each hit.
-- **Cage v2:** -1.56 / +0.12 / -1.07. A top hit lands on the bare roof hub and buckles its two 3 mm ties to the core.
-- **Lighter parts:** 0.00 / +0.01 / 0.00.
-- **Cage tune:** +1.69 / +0.15 / +1.32. A 17.5 mm dome on the roof hub (+3 g) takes the top hit.
-- **Carbon tube (2.0 walls):** -0.24 / +0.02 / -0.11. The lighter tube buckles a little sooner on the floor rods. On 3.0 walls it read -0.09 / -0.10 / -0.19.
-- **Fast swap:** -0.16 / -0.29 / -0.23.
-  - About -0.14 of the worst is the floating seat given up: the same build with the float made rigid read 3.05 against 3.19.
-  - The rest is the 19 g, at the rear.
+- **Slim nodes:** +0.05 / +0.06 / +0.01.
+- **Cage v2:** -1.56 / +0.14 / -1.05. A top hit lands on the bare roof hub and buckles its two ties to the core.
+- **Lighter parts:** 0.00 / -0.07 / 0.00.
+- **Cage tune:** +1.69 / +0.22 / +1.33. A 17.5 mm dome on the roof hub takes the top hit.
+- **Carbon tube:** -0.23 / +0.02 / -0.11.
+- **Fast swap:** -0.16 / -0.23 / -0.23. About -0.14 of the worst is the floating seat given up.
+- **Top square:** -0.01 / -0.40 / +0.06. The mean loses the up diagonals (3.74 to 2.78) that the octagon's close pairs used to split.
+- **Keel back:** +0.02 / 0.00 / +0.05.
+- **Materials and CF pods:** 0.00 / +0.07 / +0.01.
 
-T4 survivable speed by direction (final; baseline in brackets):
+The worst is now the nose-side top corner, T6-B7.
 
-| Direction | m/s |
-|---|---|
-| +x nose | 2.79 (3.07) |
-| -x tail | 3.23 (3.14) |
-| +y | 3.03 (3.01) |
-| -y | 3.03 (3.01) |
-| +z top | 3.30 (3.09) |
-| -z keel | 3.18 (3.20) |
-| Down diagonal +x+y | 3.39 (3.83) |
-| Down diagonal +x-y | 3.39 (3.79) |
-| Down diagonal -x+y | 3.32 (3.98) |
-| Down diagonal -x-y | 3.38 (3.98) |
-| Up diagonals | 3.73 to 3.92 (the baseline does not list them) |
+## What changed, step by step (1 to 6)
 
-The worst is the nose, on B7-K3 (a buckled floor rod). The worst corner is 2.50 (2.55), on B0 alone, with B7-B0 buckling. The -x down diagonals differ by 0.05 because the contact solver picks different node sets (UK1-UK0-UB1 against UK3-UK2-UB5). The frame is mirror symmetric.
-
-## What changed, step by step
-
-1. **Slim nodes.** Socket walls 2.0 and 2.0 between bores, with no hub over the collars. Socket depths are kept (3 d).
-2. **Cage v2.**
-   - The R diamond, Q and M split nodes and the F floor nodes are gone. One roof hub R0 now carries 8 spokes to the top ring, plus a V of two ties down to the core's front and rear deck bosses.
-   - The pods are cage nodes in the floor. Each pod's fan of floor rods doubles as its motor arms. The other floor members run between the discs.
-   - The 12 truss arm rods are gone.
-   - The rear keel nodes moved inboard and behind the pack, out of the rear streams.
-   - Carbon: 105 pieces, 8.53 m before; 81 pieces, 7.56 m after.
-3. **Lighter parts.**
-   - Pods have a 4 mm pad inside the bell's own footprint (r 12), so no ring sits in the slipstream.
-   - The pods use the slim node sockets.
-   - The cartridge end walls and the camera cradle back plate have windows.
-4. **Cage tune.**
-   - The hub is 40 over the top ring: shorter, steeper spokes, and corner-hit T3 is under 1.
-   - The roof hub has its own dome.
-   - The seat sphere is 7.0 (was 7.7). The dome half-angles stay 47 to 60 deg; 5.0 was tried and is too narrow.
-   - Rear keel nodes at y 22, with rear tie lugs at y 22, z 0.5, which is 12 under the rear discs.
-   - One side diagonal each side, K0-CB1 and K3-CB2, takes the core's pitch mode from 82 to 190 Hz. Two 6 x 4 rear tubes reached only 145 Hz and weighed 8 g more.
-   - The nose's bottom node is 2 lower, so its rods clear the camera.
-5. **Carbon tube.** Every carbon member except the head's 6 x 4 boom is the DragonPlate pultruded 3.175 x 1.83:
-   - 8.2 g/m (against the rod's 11.4).
-   - A 5.29, I 4.44, E 125 GPa, 800 MPa compressive (typical).
-   - Bore 3.38 (OD + 0.2), socket wall 2.0 (`SOCKET_WALL`, DEFAULT; 3.0 is the commented option, +49 g).
-   - Socket depth 3 d (9.5) for the cage and 3.33 d (10.6) for the ties and head rods.
-
-   No member fails with the tube (T3 worst 0.80, T4 plateaus only), so the runner-up (3.96 x 2.64) is not used. One line swaps either: `P["CARBON"]` per class, cage and struct, in `design.py`; `carbon_sections` builds the section.
-
-   Two side fixes:
-   - The rear tie boss is 1 mm up (`TIE_Z_REAR` 8) so its wall clears the Radxa.
-   - The pods carry 1 mm of hub over the collars, so no sliver void forms between the 3.38 bores (solid check).
+1. **Slim nodes.** Socket walls 2.0 and 2.0 between bores, no hub over the collars. Socket depths kept (3 d).
+2. **Cage v2.** One roof hub on the thrust axis replaces the roof diamond and its split nodes; the pods are floor nodes whose rod fans are the motor arms (the 12 truss arm rods are gone); the rear keel nodes moved inboard.
+3. **Lighter parts.** Pods with a pad inside the bell's footprint; windows in the cartridge end walls and the camera cradle back plate.
+4. **Cage tune.** Hub 40 over the ring with its own dome; seat sphere 7.0; one side diagonal each side (core pitch mode 82 to 190 Hz).
+5. **Carbon tube.** Every carbon member except the head's 6 x 4 boom is the DragonPlate pultruded 3.175 x 1.83 (8.2 g/m, E 125 GPa, 800 MPa compressive, typical); bore 3.38, socket wall 2.0 (`SOCKET_WALL`, DEFAULT; 3.0 is the commented option, +48 g). A bonded split coupon (tube in a 2.0 and a 3.0 PCTG socket) is the first test before Spark buys tube.
 6. **Fast swap.** See below.
-
-Still open:
-- Rod count is 68 cage members. That is over the 62 asked for: going lower means a square-celled cage with cells over 110 mm. Today's largest cell is 108 mm (71 before).
-- The sphere probe reaches 61 mm (41 before), against the props. Both are reported, not gated.
-
-## Every carbon member, final (cut length mm; all 3.175 x 1.83 tube except the boom)
-
-| Group | Members and cut lengths (mm) | Total |
-|---|---|---|
-| Roof spokes | R0-T0..T7: 165 each | 8, 1320 |
-| Top ring | T0-T1, T2-T3, T4-T5, T6-T7: 54 each; T1-T2, T3-T4, T5-T6: 187 each; T7-T0: 190 | 8 |
-| Sides | T-B diagonals: 57 x 8, 100 x 4, 111 x 2 | 14 |
-| Bottom ring | B-B: 113 x 6, 114 x 2 | 8 |
-| Floor fans (pods) | P0-B7 / P3-B7 97, P0-B0 / P3-B6 67, P0-B1 / P3-B5 93, P0-K0 / P3-K3 80, P1-B1 / P2-B5 93, P1-B2 / P2-B4 67, P1-B3 / P2-B3 91, P1-K1 / P2-K2 64, P1-K0 / P2-K3 98 | 18 |
-| Floor between the discs | B1-K0 / B5-K3 118, B7-K0 / B7-K3 119, B3-K1 / B3-K2 64 | 6 |
-| Keel ring | K0-K1 / K2-K3 91, K1-K2 33, K3-K0 42 | 4 |
-| Ties | R0-CR0 75, R0-CR2 70, K0-CB1 / K3-CB2 77, K1-CB1 / K2-CB2 59, K0-CB0 / K3-CB3 27, K0-CM / K3-CM 31 | 10 |
-| Head | CB0-HL / CB3-HR 66; boom CH-HB 69 (6 x 4 tube, unchanged) | 3 |
-
-The baseline had 105 pieces:
-- 80 cage rods (7301 mm)
-- 12 arm rods (662)
-- 6 short ties and 2 roof ties (259)
-- 2 rear keel ties in 6 x 4 tube (107)
-- 2 head rods (133) and the boom (69)
-
-The final has 81 pieces, 7557 mm. Four ties (K0-CB0, K3-CB3 27, K0-CM, K3-CM 31) and K1-K2 (33) are at or under the 33 mm break-even length. They were short in the baseline too. They are open for printing into their nodes.
 
 ## Fast swap (step 6)
 
 Spark: "a quick way to connect and disconnect to switch new batteries, the xt60 plug is fine".
 
-**Cartridge.** It stays on the pack through its charges, strapped once and never threaded at the drone. It carries:
-- The female cone hub, as before.
-- The pack's own XT60, clamped upright in a pocket on the rear end of the top plate, face up.
-- A PCTG snap arm on each end wall: 3.4 x 10, 37 long, 2.5 off the wall, rooted at the sole. Each arm has a barb at the top (2.5 out, flat catch face down, a ramp on top) and a 2.4 thumb tab 3.5 proud, low on the arm.
-- A 2.5 top plate (2.0 before), so the solid check's neck test holds.
+**Cartridge.** It stays on the pack through its charges. It carries the female cone hub, the pack's own XT60 clamped face up in a pocket on the rear of the top plate, and a PCTG snap arm on each end wall (3.4 x 10, 37 long, barb at the top, 2.4 thumb tab low). Top plate 2.5.
 
-**Drone side (printed into the core).**
-- A holder off the rear plate: a 3.0 plate on two 3.5 x 18 webs. It carries the panel XT60E1-M flange down on two screw bosses (20.5 apart) and hangs the rear keeper.
-- A front keeper bar (5.5 x 7) on posts from the rails.
-- Four short guide fins with 1 mm lead-ins, outside the top plate.
-- The cone tip is 0.5 shorter so it clears the thicker plate.
+**Drone side (printed into the core).** A holder off the rear plate (3.0 plate on two 3.5 x 18 webs) carries the panel XT60E1-M flange down on two screw bosses and hangs the rear keeper; a front keeper bar (5.5 x 7); four guide fins with 1 mm lead-ins.
 
-The XT60E1-M sits rigid. The pack plug's face is 1.5 under the flange at seat, with 6.0 engaged. Its pigtail goes through the rear plate's slot.
+**Swap.** Squeeze the two end tabs (about 19 N each, E) and pull the pack down; push the new pack up on the cone and fins until both barbs click. About 5 to 10 s (E), against 30 to 60 s for slings and a strap.
 
-**Swap.**
-1. Squeeze the two end tabs toward the pack, about 19 N each (E, hand calc), and pull the pack down. The XT60 lets go at 18 to 44 N.
-2. Push the new pack up on the cone and fins until both barbs click.
+**Grams: +18.6** (696.2 to 714.8): cartridge +6.6, printed core about +11, XT60E1-M +8 (E), two TPU slings -7.0.
 
-Time: about 5 to 10 s (E), against roughly 30 to 60 s (E) for two slings and a strap.
-
-**Grams against the band design: +18.8 g** (699.1 to 717.9):
-- Cartridge +6.6
-- Printed core about +11.2: holder, keepers, fins
-- XT60E1-M with cups +8 (E)
-- Two TPU slings -7.0
-
-The band design counted no drone-side mating plug, about 4 g (E). Like for like, the swap is about +15 g.
-
-**Holding.** Hand calculations, E, PCTG yield about 45 MPa:
-
-| Load | Total | Per barb | Barb shear | Barb root | Arm | Front keeper | Rear webs |
-|---|---|---|---|---|---|---|---|
-| 35 g design crash | about 69 N | 34 N | | | | about 6 MPa | |
-| Worst survivable keel-first hit (245 g) | about 480 N | 240 N | 8 MPa | 20 MPa | 10 MPa | 40 MPa (the weakest piece) | 24 MPa |
-
-The arm strain to release is 0.9 %. The mate push of 18 to 44 N goes into the holder and the two barbs.
-
-**Crash.** The latch holds the pack rigidly. A float would work the mated XT60 and unseat it. The floating seat's stroke is given up: -0.14 m/s T4 worst (measured with the float made rigid on step 4). A TPU 95A ring on the cone under a small preload could get some of it back. It is not drawn.
-
-**Checks.** On the final:
-- Swap drop path clear on the cartridge's own outline.
-- Keel nodes 7 (front) and 3 (rear) further out, so the arms' paths clear the keel.
-- Fits 0 over tolerance.
-- Solid check 0 fails.
-- Prop keep-out: body 12.05, cage 12.23.
+**Holding** (hand calculations, E, PCTG yield about 45 MPa): at the worst survivable keel-first hit (about 480 N) each barb takes 240 N (8 MPa shear, 20 MPa root), the front keeper 40 MPa (the weakest piece), the rear webs 24 MPa.
 
 ## Final checks (`duet/results/scout_duet.mesh.json`, `scout_duet.json`)
 
-**Solid gate:** 0 fails on 50 printed parts, all on the 180 bed.
+**Solid gate:** 0 fails on 45 printed parts, all on the 180 bed.
 
 **Gates (`system_check` t6) pass:**
-- Shell closed: 68 rods, mirror symmetric.
-- Cage first: 23.9 mm.
-- Probes: 11.3 mm.
+- Shell closed: 65 cage rods, mirror symmetric.
+- Cage first: 24.3 mm.
+- Probes: 12.0 mm, 0 failures.
 - CG: 0.15 mm off the thrust axis, pack in.
 - Camera field cone open.
+- Prop keep-out: body 12.05, cage 12.11 (rule 12).
 
-**Fits:** 0 over tolerance (0.1 mm³ strap and pack).
-
-**Swap path:** clear (swapcheck on the cartridge outline).
+**Fits:** 0 over tolerance. **Swap path:** clear (swapcheck on the cartridge outline; K0 dome 0.71 mm in plan from the drop path).
 
 **Frame model:**
-- T3 worst 0.835: R0-T7, Euler, in the Duet-only corner case.
-- T5 first mode 189 Hz; camera 161 Hz; FC 3600 Hz.
+- T1 695 g, CG 0.15 mm; T2 T/W 5.48, hover 158.5 W, 6.72 min.
+- T3 worst 0.70: T6-T0, Euler, corner hit on UT0 alone.
+- T4 worst 2.80 m/s (T6-B7 buckles), mean 3.12, corners 2.62.
+- T5 first mode 157 Hz; camera 162 Hz; FC 3745 Hz.
+- Downwash 2.44 % of hover thrust.
 
 **Thicker than 2.0, and why** (everything else is 2.0):
-- Snap arms 3.4 x 10 with a 3.5 tall root block: the solid check's neck test.
-- Cartridge top plate 2.5: the neck test.
-- Rear holder plate 3.0, webs and keeper posts 3.5: the neck test (posts) and the pack's crash load (plate, webs).
-- Keeper bars 5.5 x 7: the keel-first crash load (40 MPa at the worst survivable hit).
+- Snap arms 3.4 x 10 with a 3.5 tall root block, cartridge top plate 2.5, holder posts 3.5: the solid check's neck test.
+- Rear holder plate 3.0 and webs 3.5, keeper bars 5.5 x 7: the pack's crash load.
+- PCTG-CF motor pad 2.5: the motor screws (M2 x 5).
 - Pod hub +1.0 over the collars: the solid check (sliver void between bores).
 - Domes stay on (Spark).
 
-**Unverified (E):**
-- The XT60 and XT60E1-M envelopes and the 6.0 engagement.
-- Snap forces and stresses (hand calculations).
-- The tube's typical properties and its bond (the coupon test above).
-- The dome crush law (domes study).
+**Still open:**
+- Four ties and K1-K2 are at or under the 33 mm break-even length; they could print into their nodes.
+- Cage share 27.5 % against the research's 20 %: the next gram is in the nodes (89 g), not the rods.
+
+**Unverified (E):** the XT60 envelopes and engagement; snap forces and stresses; the tube's properties and its bond; the dome crush law printed unfoamed.
