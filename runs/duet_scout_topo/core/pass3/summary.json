@@ -1,0 +1,52 @@
+{
+ "part": "core",
+ "name": "core",
+ "pas": "pass3",
+ "smoke": false,
+ "h": 2.5,
+ "backend": "direct",
+ "caps": {
+  "min_stage": 10,
+  "max_stage": 25,
+  "hold_stage": 25
+ },
+ "time_limit_s": 3126.0,
+ "gen_cm3": 16.29,
+ "setup_hash": "31d5fe21b7e7",
+ "fmm_path": "scipy_edt_fallback",
+ "factor": "splu (scipy; pypardiso not installed)",
+ "print_down_drone": [
+  0.0,
+  0.0,
+  -1.0
+ ],
+ "status": null,
+ "fail": null,
+ "engine_solid_ok": false,
+ "mass_topo_g": 82.65,
+ "mass_drawn_g": 83.02,
+ "mass_engine_g": 84.01,
+ "worst_topo": 1.042,
+ "worst_topo_case": "corner hit 35 g on UB7 alone, dir (+0.94 +0.00 -0.34)",
+ "worst_drawn": 1.533,
+ "worst_drawn_case": "corner hit 35 g on UB7 alone, dir (+0.94 +0.00 -0.34)",
+ "total_s": 2319,
+ "peak_gb": 1.654556,
+ "iterations": 0,
+ "gate": {
+  "gate": {
+   "ok": false,
+   "line": "/home/user/nox/.claude/worktrees/agent-a9433f4ae804edcb2/runs/duet_scout_topo/core/pass3/core.stl FAIL {'bodies_plain': 3, 'bodies_eroded': 4, 'eroded_volumes_mm3': [36914.3, 81.5, 78.4, 3.2], 'necks': [{'neck_under_mm': 3.0, 'blob_thick_mm': 11.3, 'joint_mm2': 20.8, 'blob_mm3': 1531.3, 'at': [-107.4, -0.2, -10.7]}, {'neck_under_mm': 3.0, 'blob_thick_mm': 9.5, 'joint_mm2': 195.4, 'blob_mm3': 345.4, 'at': [-61.3, -11.9, 0.1]}, {'neck_under_mm': 3.0, 'blob_thick_mm': 9.3, 'joint_mm2': 178.2, 'blob_mm3': 377.7, 'at': [-60.5, 7.6, -1.2]}, {'neck_under_mm': 3.0, 'blob_thick_mm': 12.7, 'joint_mm2': "
+  },
+  "wall2": {
+   "ok": false,
+   "line": "/home/user/nox/.claude/worktrees/agent-a9433f4ae804edcb2/runs/duet_scout_topo/core/pass3/core.stl FAIL {'bodies_plain': 3, 'bodies_eroded': 7, 'eroded_volumes_mm3': [30588.3, 19.8, 18.8, 3.1, 1.8, 1.8], 'necks': [{'neck_under_mm': 3.0, 'blob_thick_mm': 11.3, 'joint_mm2': 20.8, 'blob_mm3': 1531.3, 'at': [-107.4, -0.2, -10.7]}, {'neck_under_mm': 3.0, 'blob_thick_mm': 9.5, 'joint_mm2': 195.4, 'blob_mm3': 345.4, 'at': [-61.3, -11.9, 0.1]}, {'neck_under_mm': 3.0, 'blob_thick_mm': 9.3, 'joint_mm2': 178.2, 'blob_mm3': 377.7, 'at': [-60.5, 7.6, -1.2]}, {'neck_under_mm': 3.0, 'blob_thick_mm': 12.7, 'jo"
+  }
+ },
+ "print_extent_mm": [
+  180.5,
+  79.7,
+  83.7
+ ],
+ "accepted": false
+}

@@ -1,8 +1,8 @@
 {
  "assembly": "duet/scout/scout_duet_topo.assembly.json",
  "frame": "duet/scout/scout_duet_topo.frame.json",
- "mass_total_g": 742.7,
- "mass_total_g_drawn": 742.1,
+ "mass_total_g": 746.3,
+ "mass_total_g_drawn": 745.2,
  "swapped": [
   {
    "part": "node T0",
@@ -21,11 +21,19 @@
    "accepted": true
   },
   {
+   "part": "node B7",
+   "mass_drawn_g": 3.77,
+   "mass_topo_g": 4.18,
+   "delta_g": 0.41,
+   "run": "runs/duet_scout_topo/B7/pass3",
+   "accepted": true
+  },
+  {
    "part": "rear foot B3",
-   "mass_drawn_g": 15.98,
-   "mass_topo_g": 16.01,
-   "delta_g": 0.03,
-   "run": "runs/duet_scout_topo/B3/pass2",
+   "mass_drawn_g": 18.77,
+   "mass_topo_g": 18.86,
+   "delta_g": 0.09,
+   "run": "runs/duet_scout_topo/B3/pass3",
    "accepted": true
   }
  ],
@@ -37,7 +45,6 @@
   "node B0",
   "node B1",
   "node B2",
-  "node B7",
   "motor pod 1",
   "motor pod 2",
   "core",
@@ -45,23 +52,24 @@
   "camera cradle"
  ],
  "overlaps": [],
- "base": "step 21 (f1f3eddc)",
+ "base": "step 22 (c87eb943); T0/T6 from pass 2, B3 and B7 from pass 3 (B3 pass 2 skipped: its struts changed)",
+ "placement": "each swapped part is its run's exact print file (the gated file) with a pose drone = pose @ print",
  "tests": [
   {
-   "cmd": "run_mesh.py (alone)",
+   "cmd": "run_mesh.py (alone, nice, heavy lock)",
    "rc": 0,
    "tail": [
-    "solid fails 0, bed fails 0, t6 gates pass, cage first 18.93, probes 5.66, prop clearance body 12.05 / cage 12.54 mm, downwash 2.26 %"
+    "solid fails 0, bed fails 0, t6 gates pass, fit 0.0 mm3, cage first 18.94, probes 5.66, prop clearance body 12.05 / cage 12.54 mm, downwash 2.26 %"
    ]
   },
   {
    "cmd": "run_struct.py --wash scout_duet_topo.mesh.json",
    "rc": 0,
    "tail": [
-    "T1 743 g; T2 T/W 5.13, hover 6.13 min",
-    "T3 0.882",
-    "T4 2.20 / 2.62, corners 2.442",
-    "T5 122.7 Hz"
+    "T1 746.3 g, CG 0.26; T2 T/W 5.11, hover 6.09 min",
+    "T3 0.902",
+    "T4 2.741 / 3.114 (B5-CWr), corners 2.433",
+    "T5 129.6 Hz"
    ]
   },
   {
@@ -72,13 +80,21 @@
    ]
   }
  ],
- "step20": {
-  "commit": "4fc67f4d",
-  "mass_total_g": 736.9,
-  "hover_min": 6.2,
-  "t4_min": 2.045,
-  "t4_mean": 2.538,
-  "first_hz": 128.2,
-  "overlaps": []
+ "drawn_step22": {
+  "mass_total_g": 745.2,
+  "hover_min": 6.11,
+  "t4_min": 2.741,
+  "t4_mean": 3.114,
+  "t4_corner": 2.434,
+  "first_hz": 129.6,
+  "t3": 0.901
+ },
+ "step21": {
+  "commit": "2233caae",
+  "mass_total_g": 742.7,
+  "hover_min": 6.13,
+  "t4_min": 2.199,
+  "t4_mean": 2.624,
+  "first_hz": 122.7
  }
 }

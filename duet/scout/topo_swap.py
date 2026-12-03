@@ -13,7 +13,7 @@ Duet's own scripts: duet/tests/run_struct.py (T1-T5) -> duet/results/scout_duet_
 printability on every printed part) -> scout_duet_topo.mesh.json, clearance.py merged into it; and a pairwise overlap check of
 every swapped part against every other part in pose (fit: nothing printed may grow into a neighbour; topo_swap.json "overlaps").
 """
-import os, sys, json, copy, argparse, subprocess
+import os, sys, json, copy, argparse, subprocess, shutil
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -45,8 +45,12 @@ WALL2 = False
 
 def pick(part, pas, runs, all_passing, include_smoke=False):
     best = None
-    for d in sorted(os.listdir(os.path.join(runs, part))) if os.path.isdir(os.path.join(runs, part)) else []:
-        if not d.startswith(pas) or ("smoke" in d and not include_smoke):
+    ds = sorted(os.listdir(os.path.join(runs, part))) if os.path.isdir(os.path.join(runs, part)) else []
+    if "," in pas:
+        ds = [d for q in pas.split(",") for d in ds if d == q]
+    for d in ds:
+        pl = pas.split(",")                         # one prefix, or a list of exact run names (later ones win: pass2,pass3)
+        if (d not in pl if len(pl) > 1 else not d.startswith(pas)) or ("smoke" in d and not include_smoke):
             continue
         sm = os.path.join(runs, part, d, "summary.json")
         if not os.path.exists(sm):
@@ -71,6 +75,7 @@ def main():
     ap.add_argument("--all-passing", action="store_true")
     ap.add_argument("--gate-index", action="store_true", help="accept gate PASS + index no worse than drawn (the 2.0 wall check reported only)")
     ap.add_argument("--wall2", action="store_true", help="with --gate-index: also need the 2.0 wall check (Hard rule: nothing under 2.0)")
+    ap.add_argument("--skip", default="", help="part:run pairs never taken (B3:pass2, its struts changed at step 22)")
     ap.add_argument("--no-tests", action="store_true")
     ap.add_argument("--include-smoke", action="store_true", help="test only: take smoke runs too")
     a = ap.parse_args()
@@ -86,13 +91,23 @@ def main():
     for key, name in PART_KEYS.items():
         if key == "B3" and "rear foot B3" in rows:          # step 17: B3 printed with its struts
             name = "rear foot B3"
-        got = pick(key, a.pas, a.runs, "gate_index" if a.gate_index else a.all_passing, a.include_smoke)
+        skip = {tuple(x.split(":")) for x in a.skip.split(",") if ":" in x}
+        pas_k = ",".join(q for q in a.pas.split(",") if (key, q) not in skip) if "," in a.pas else a.pas
+        got = pick(key, pas_k, a.runs, "gate_index" if a.gate_index else a.all_passing, a.include_smoke) if pas_k else None
         if got is None:
             kept.append(name); continue
         d, s = got
-        t = trimesh.load(os.path.join(d, f"{key}_drone.stl"), force="mesh")
-        fn = os.path.join(out_mesh, f"{key}_topo.stl"); t.export(fn)
-        chosen[name] = dict(key=key, run=os.path.relpath(d, ROOT), mesh=fn, vol=float(t.volume), cg=t.center_mass,
+        # the exact print file (the one the solid gate read PASS on) goes into the assembly with a pose: drone = P @ print.
+        # A re-exported drone-pose copy can read FAIL in the voxel gate on a ray-parity streak (3 Dec: B7, 8 voxels, 0.125 mm3)
+        Rp = np.asarray(json.load(open(os.path.join(d, "result.json")))["R_drone_to_print"], float)
+        dr = trimesh.load(os.path.join(d, f"{key}_drone.stl"), force="mesh")
+        zmin = float((dr.vertices @ Rp.T)[:, 2].min())
+        P = np.eye(4); P[:3, :3] = Rp.T; P[:3, 3] = Rp.T @ np.array([0.0, 0.0, zmin])
+        fn = os.path.join(out_mesh, f"{key}_topo.stl"); shutil.copyfile(os.path.join(d, f"{key}_print.stl"), fn)
+        t = trimesh.load(fn, force="mesh")
+        chk = t.copy(); chk.apply_transform(P)
+        assert np.abs(chk.bounds - dr.bounds).max() < 0.01, f"{key}: print file + pose does not land on the drone-pose file"
+        chosen[name] = dict(key=key, run=os.path.relpath(d, ROOT), mesh=fn, vol=float(t.volume), cg=t.center_mass, P=P,
                             accepted=bool(s.get("accepted")), worst_topo=s.get("worst_topo"), worst_drawn=s.get("worst_drawn"))
     node_of = {f"node {n}": n for n in fr["node_names"]}
     node_of.update({f"motor pod {k + 1}": f"P{k}" for k in range(4)})
@@ -105,10 +120,9 @@ def main():
         if src is None:
             continue
         c = chosen[src]
-        if src != nm and not r.get("pose"):          # a twin drawn as its own y-mirrored mesh (no pose): mirror the topo mesh too
-            t = trimesh.load(c["mesh"], force="mesh"); t.apply_transform(np.diag([1.0, -1.0, 1.0, 1.0]))
-            fn = os.path.join(out_mesh, f"{c['key']}_topo_ymirror.stl"); t.export(fn)
-            c = dict(c, mesh=fn, cg=t.center_mass, vol=float(t.volume))
+        base = np.asarray(r["pose"], float) if r.get("pose") else (np.diag([1.0, -1.0, 1.0, 1.0]) if src != nm else np.eye(4))
+        r["pose_drawn"] = r.get("pose")              # (a twin drawn as its own y-mirrored mesh, no pose: the mirror goes in the pose)
+        r["pose"] = np.round(base @ c["P"], 9).tolist()
         rho = MATS.rho(r.get("material", "pctg"))
         m_new = round(c["vol"] * rho, 2)
         cg = np.round(c["cg"], 2).tolist()         # the manifest keeps cg in the mesh's own frame (a twin's row repeats its source's); the tools apply pose

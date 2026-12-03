@@ -1,0 +1,32 @@
+15:22:44 queue ['core', 'B3', 'B7', 'B0', 'B2', 'B1'], deadline 17:30 UTC, slots 2-3, memory budget 12.4 GB
+15:22:44 core: slot 1 of 2 (load 1.2)
+15:22:44 core: smoke (h 2.5, backend direct)
+15:23:14 B3: slot 2 of 3 (load 1.4)
+15:23:14 B3: smoke (h 2.0, backend direct)
+15:23:44 B7: slot 3 of 3 (load 2.1)
+15:23:44 B7: smoke (h 1.3, backend direct)
+15:25:20 B7: smoke 83 s, 1.65 / 4.57 s per it, peak 1.62 GB, est {'low': 199, 'mid': 278, 'high': 351} s, smoke gate True accepted True 
+15:25:20 B7: full run, time limit 421 s, ends by 15:44 UTC (waiting work 2.5 h on 2 slots, 1.9 h left)
+15:27:26 B3: smoke 210 s, 3.8 / 3.32 s per it, peak 1.29 GB, est {'low': 305, 'mid': 377, 'high': 438} s, smoke gate True accepted True 
+15:27:26 B3: full run, time limit 525 s, ends by 15:48 UTC (waiting work 2.5 h on 2 slots, 1.8 h left)
+15:29:24 B7: ended rc 0, accepted True, mass 3.77 -> 4.18 g, worst 0.117 -> 0.11, 
+15:34:20 B3: ended rc 0, accepted True, mass 18.77 -> 18.86 g, worst 0.35 -> 0.288, 
+15:34:34 B0: slot 2 of 2 (load 2.3)
+15:34:34 B0: smoke (h 1.1, backend direct)
+15:35:04 B2: slot 3 of 3 (load 2.3)
+15:35:04 B2: smoke (h 1.1, backend direct)
+15:36:05 B0: smoke 79 s, 1.25 / 4.37 s per it, peak 1.15 GB, est {'low': 189, 'mid': 262, 'high': 331} s, smoke gate True accepted False 
+15:36:05 B0: full run, time limit 397 s, ends by 15:54 UTC (waiting work 2.3 h on 2 slots, 1.7 h left)
+15:36:23 B2: smoke 68 s, 1.35 / 3.42 s per it, peak 0.97 GB, est {'low': 155, 'mid': 215, 'high': 270} s, smoke gate False accepted False 
+15:36:24 B2: full run, time limit 324 s, ends by 15:53 UTC (waiting work 2.3 h on 2 slots, 1.7 h left)
+15:39:43 B2: ended rc 0, accepted False, mass 2.49 -> 2.52 g, worst 0.018 -> 0.018, 
+15:40:37 B0: ended rc 0, accepted False, mass 2.47 -> 2.51 g, worst 0.039 -> 0.039, 
+15:40:54 B1: slot 2 of 2 (load 2.7)
+15:40:54 B1: smoke (h 1.5, backend direct)
+15:43:39 B1: smoke 143 s, 2.75 / 8.65 s per it, peak 0.93 GB, est {'low': 362, 'mid': 508, 'high': 646} s, smoke gate True accepted False 
+15:43:39 B1: full run, time limit 775 s, ends by 16:08 UTC (waiting work 0.1 h on 2 slots, 1.6 h left)
+15:50:57 core: smoke 1174 s, 21.55 / 21.32 s per it, peak 1.65 GB, est {'low': 1772, 'mid': 2221, 'high': 2605} s, smoke gate False accepted False 
+15:50:57 core: full run, time limit 3126 s, ends by 16:55 UTC (waiting work 0.6 h on 2 slots, 1.5 h left)
+15:53:02 B1: ended rc 0, accepted False, mass 5.87 -> 7.15 g, worst 0.086 -> 0.095, 
+16:37:26 core: ended rc 0, accepted False, mass 83.02 -> 82.65 g, worst 1.533 -> 1.042, 
+16:37:46 queue done
