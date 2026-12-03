@@ -961,8 +961,14 @@ def coupons_block(cp):
     if miss:
         rows = "".join(f'<tr><td data-l="Part"><b>{T(m["part"])}</b></td><td data-l="Size">{T(m["dimension"])}</td>'
                        f'<td data-l="Used">{T("n/a" if m["value"] is None else str(m["value"]) + " mm")}</td>'
-                       f'<td data-l="Why not confirmed">{T(m["why"])}</td><td data-l="Coupon">{T(m["coupon"])}</td></tr>' for m in miss)
-        mt = (f'<h3>Not confirmed: measure these first</h3><div class="scroll"><table class="up stack"><thead><tr><th scope="col">Part</th>'
+                       f'<td data-l="Why not confirmed">{T(m["why"])}{(". " + T(m["looked"][:1].upper() + m["looked"][1:])) if m.get("looked") else ""}</td>'
+                       f'<td data-l="Coupon">{T(m["coupon"])}</td></tr>' for m in miss)
+        fd = "".join(f'<li>{T(f["part"])}, {T(f["dimension"])}: {f["value"]} mm from the {T(f["tag"])}, the design used '
+                     f'{f["used"]} mm' + (", close enough, so it is off the list" if f["used"] is not None and abs(f["value"] - f["used"]) <= 0.3
+                                          else ", <b>the coupon changes</b>") + '</li>' for f in (cp.get("found") or []))
+        mt = (f'<h3>Not confirmed: measure these first ({len(miss)})</h3>'
+              + (f'<p>{T(cp["looked"])}</p>' if cp.get("looked") else "") + (f'<ul>{fd}</ul>' if fd else "")
+              + f'<div class="scroll"><table class="up stack"><thead><tr><th scope="col">Part</th>'
               f'<th scope="col">Size</th><th scope="col">Used</th><th scope="col">Why not confirmed</th><th scope="col">Coupon</th></tr>'
               f'</thead><tbody>{rows}</tbody></table></div>')
     f1 = lambda v: "n/a" if v is None else (f"{v:.1f}" if isinstance(v, (int, float)) else str(v))
@@ -1194,6 +1200,45 @@ def domes_block(dm):
             f'(right, nose right), at one scale per drone. Dashed pink: the prop plane. Blue: the pick.</p>')
 
 
+def layers_block(ly):
+    if not ly or not ly.get("items"):
+        return '<p class="muted">The print-layer check is still running.</p>'
+    f2 = lambda v: "n/a" if v is None else f"{v:.2f}"
+    out = []
+    for it in ly["items"]:
+        rows = "".join(
+            f'<tr><td data-l="Part"><b>{T(r["part"])}</b></td><td data-l="Material">{T(r["material"])}</td>'
+            f'<td data-l="On the bed">{T(r["face"])}</td><td data-l="Along the layers only">{f2(r["inplane"])}</td>'
+            f'<td data-l="With the layers">{"<b>" if not r["ok"] else ""}{f2(r["layer"])}{"</b>" if not r["ok"] else ""}</td>'
+            f'<td data-l="Holds">{"yes" if r["ok"] else "no"}</td>'
+            f'<td data-l="Fix">{T(r["fix"]) if r["fix"] else ""}</td></tr>' for r in it["rows"])
+        cb, cl = it["crash"]
+        ct = ""
+        if cb and cl:
+            ct = (f'<p style="font-size:14px"><b>Crash speed with the layer rule</b> worst {cb[0]:.2f} to {cl[0]:.2f} m/s, mean '
+                  f'{cb[1]:.2f} to {cl[1]:.2f}, corner {cb[2]:.2f} to {cl[2]:.2f}, top {cb[3]:.2f} to {cl[3]:.2f}. Worst socket '
+                  f'load ratio in the static cases {f2(it["t3"][0])} to {f2(it["t3"][1])}.</p>')
+        fl = (f'<p style="font-size:14px"><b>Fails across the layers</b> {T(", ".join(it["fails"]))}.</p>' if it["fails"]
+              else '<p style="font-size:14px"><b>Every printed part holds</b> across the layers.</p>')
+        tp = "".join(
+            f'<tr><td data-l="Part"><b>{T(t["part"])}</b></td><td data-l="On the bed">{T(t["face"])}</td>'
+            f'<td data-l="Main loads (drone axes: x nose, y left, z up)">'
+            + "; ".join(f'({", ".join(f"{x:+.2f}" for x in l["dir"])}) {l["value"]:.0f} {T(l["unit"])}' for l in t["loads"] if l.get("value") is not None)
+            + f'</td><td data-l="Same in print axes (z = build direction)">'
+            + "; ".join(f'({", ".join(f"{x:+.2f}" for x in l["dir_print"])})' for l in t["loads"])
+            + '</td></tr>' for t in it["topo"])
+        out.append(f'<h3>{T(it["name"])}</h3>{fl}{ct}'
+                   f'<div class="scroll"><table class="up stack"><thead><tr><th scope="col">Part</th><th scope="col">Material</th>'
+                   f'<th scope="col">On the bed</th><th scope="col">Along the layers only</th><th scope="col">With the layers</th>'
+                   f'<th scope="col">Holds</th><th scope="col">Fix</th></tr></thead><tbody>{rows}</tbody></table></div>'
+                   + (f'<p style="font-size:14px;margin-top:14px"><b>For your topology runs</b>: each part\'s print orientation and '
+                      f'its three biggest loads.</p><div class="scroll"><table class="up stack"><thead><tr><th scope="col">Part</th>'
+                      f'<th scope="col">On the bed</th><th scope="col">Main loads (drone axes: x nose, y left, z up)</th>'
+                      f'<th scope="col">Same in print axes (z = build direction)</th></tr></thead><tbody>{tp}</tbody></table></div>'
+                      if tp else ""))
+    return f'<p class="lede">{T(ly.get("lede"))}</p>{"".join(out)}'
+
+
 def pack_svg(it, view):
     """one drone from below (nose up) or the side (nose right): cage faint, pack box, tray or rails, strap, feet, the XT60"""
     if view == "bottom":
@@ -1402,6 +1447,7 @@ def render(metrics, content, mans, cur_mans, cfg, problems):
     hd["MERGED"] = merged_block(content.get("merged"))
     hd["PACK"] = pack_block(content.get("pack"))
     hd["DOMES"] = domes_block(content.get("domes"))
+    hd["LAYERS"] = layers_block(content.get("layers"))
     hd["MATERIALS"] = materials_block(content.get("materials"), srcmap)
     hd["SENSORS"] = sensors_block(content.get("sensors")) + inside_block(content.get("inside"))
     hd["FIXES"] = fixes_block(content.get("fixes"))
