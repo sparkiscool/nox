@@ -1,8 +1,8 @@
-# Duet Scout weight pass (2 Dec; box pass, feet, sunk domes, the strap, merged rods, electronics mounts, the printed rear, 3 mm tubes, bumpers S2 and the structure review 3 Dec)
+# Duet Scout weight pass (2 Dec; box pass, feet, sunk domes, the strap, merged rods, electronics mounts, the printed rear, 3 mm tubes, bumpers S2, the structure review and its arm sockets and rear bars 3 Dec)
 
 Spark's order: weight and hover time first, then little prop-wash blockage, then crash survival, with each cut's crash cost shown. Then: keep the TPU crush domes and size the cage for occasional collisions under a speed limit. Then: the research carbon pick and a fast battery swap. Then: the top pass, the whole cage (count the domes as protection, fewest members below the props), and the materials (PCTG-CF, foaming TPU) thinned as far as the checks allow.
 
-Every row is built by `duet/scout/design.py` with `DUET_LADDER=<n>` (the first n steps on; the final build is all twenty-one, `DUET_LADDER=10` the keel build). Every row was rebuilt on the merged materials lib (PCTG 1.21), so the baseline reads 822.1 g here, against 826.5 on the old density. Numbers come from the frame model (`duet/tests/run_struct.py --wash`, using T7 downwash measured on the same build). The rows, the reference tries included, are in `weight_ladder.json`, which the page reads. What left the 826 g build, item by item with grams and why, is in `removed.json` (109 items: 76 to step 10, 137.4 g of nodes, members and parts; 33 in the box pass, 45.6 g).
+Every row is built by `duet/scout/design.py` with `DUET_LADDER=<n>` (the first n steps on; the final build is all twenty-two, `DUET_LADDER=10` the keel build). Every row was rebuilt on the merged materials lib (PCTG 1.21), so the baseline reads 822.1 g here, against 826.5 on the old density. Numbers come from the frame model (`duet/tests/run_struct.py --wash`, using T7 downwash measured on the same build). The rows, the reference tries included, are in `weight_ladder.json`, which the page reads. What left the 826 g build, item by item with grams and why, is in `removed.json` (109 items: 76 to step 10, 137.4 g of nodes, members and parts; 33 in the box pass, 45.6 g).
 
 ## Ladder
 
@@ -34,15 +34,39 @@ Every row is built by `duet/scout/design.py` with `DUET_LADDER=<n>` (the first n
 | 20 Bumpers S2 (Spark 3 Dec): domes R 18, gyroid 25 %, M2 centre screw into a brass insert | 736.4 | -2.9 | 6.21 | 2.26 (1.91 / 0.35) | 2.64 / 3.17 / 2.26 / 3.21 | 128.3 | 0.88 | 147.0 | yes |
 | Same, carbon at 60 GPa (reference) | 736.4 | +0.0 vs 20 | 6.21 | 2.26 (1.91 / 0.35) | 2.44 / 3.36 / 2.35 / 3.24 | 101.2 | 1.82 | 147.0 | no, a reference: T3 over 1 below about 105 GPa |
 | Same, rear bars 12 x 12 (reference) | 739.0 | +2.6 vs 20 | 6.18 | 2.26 (1.91 / 0.35) | 2.95 / 3.19 / 2.24 / 3.23 | 136.7 | 0.90 | 149.6 | no, a reference (DEFAULT 10 x 10) |
-| 21 Floor domes R 21 (the structure review, 3 Dec): the eight floor domes R 21 at 20 % gyroid on step 20's seat, the node unchanged | **742.1** | +5.7 | **6.14** | **2.26 (1.91 / 0.35)** | **2.76 / 3.31 / 2.44 / 3.21** | 122.7 | 0.88 | **152.8** | yes (final) |
+| 21 Floor domes R 21 (the structure review, 3 Dec): the eight floor domes R 21 at 20 % gyroid on step 20's seat, the node unchanged | 742.1 | +5.7 | 6.14 | 2.26 (1.91 / 0.35) | 2.76 / 3.31 / 2.44 / 3.21 | 122.7 | 0.88 | 152.8 | yes |
 | Same, floor domes R 20 at 22 % (reference) | 740.4 | -1.7 vs 21 | 6.16 | 2.26 (1.91 / 0.35) | 2.81 / 3.25 / 2.46 / 3.21 | 125.0 | 0.88 | 151.1 | no, worst with the layer rule 2.12 against 2.20 |
+| 22 Arm sockets 13 and rear bars 12 x 12 (the structure review's setup changes, drawn, 3 Dec): the arms' sockets in the core 13 deep, the rear foot's struts 12 x 12 with the core's lap to match, the pack free | **745.2** | +3.1 | **6.11** | **2.26 (1.91 / 0.35)** | **3.06 / 3.32 / 2.43 / 3.22** | 129.6 | 0.90 | **155.3** | yes (final) |
 | Dome-first concept (reference, beside 10) | 645.6 | -49.3 vs 10 | 7.50 | 2.11 (2.00 / 0.11) | 2.57 / 3.29 / 2.79 / 3.29 | 99.3 | 0.66 | 142.7 | no, shell open, probes reach the props, prop keep-out 6.75 |
 
-Final against the baseline: -80.0 g (822.1 to 742.1; step 15 was 660.6, and steps 16 to 21 add 81.5, most of it the electronics now counted at their own masses), hover 4.95 to 6.14 min, thrust blocked 6.88 to 2.26 % (below the discs 5.79 to 1.91, above 1.09 to 0.35), T4 worst 3.02 to 2.76 m/s, mean 3.32 to 3.31, worst corner 2.55 to 2.44, top 3.09 to 3.21. The first elastic mode is 123 Hz (step 15: 155), the camera mount 156 Hz.
+Final against the baseline: -76.9 g (822.1 to 745.2; step 15 was 660.6, and steps 16 to 22 add 84.6, most of it the electronics now counted at their own masses), hover 4.95 to 6.11 min, thrust blocked 6.88 to 2.26 % (below the discs 5.79 to 1.91, above 1.09 to 0.35), T4 worst 3.02 to 3.06 m/s, mean 3.32 to 3.32, worst corner 2.55 to 2.43, top 3.09 to 3.22. The first elastic mode is 130 Hz (step 15: 155), the camera mount 156 Hz.
 
-**Print layers (3 Dec).** Every number in this table is without the frame model's print-layer rule, as the baseline was run. With it on (`duet/tests/layers.py`: each printed part's sockets and bars take the between-layer strength along its own build direction) the final build reads T4 2.20 / 2.62 / 2.44 / 2.44 and T3 0.88 (step 20: 2.04 / 2.54 / 2.26 / 2.44, 0.88; step 15: 2.41 / 2.98 / 2.86 / 3.02, 0.76; step 14: 2.51 / 3.04 / 2.83 / 2.91, 0.77): the worst is the straight-down hit, the rear arm socket on the core (P3-CS3) bending across the core's layers. Every printed part stays under 1 between its layers (0 fails on 22 checked; worst the rear foot B3, 0.55, its printed bar B3-CQr stress; `duet/results/layers_scout.json`). Steps 16 to 20 cost that worst 0.37 m/s, most of it the electronics' own mass (step 16, below); step 21's floor domes win back 0.15.
+**Print layers (3 Dec).** Every number in this table is without the frame model's print-layer rule, as the baseline was run. With it on (`duet/tests/layers.py`: each printed part's sockets and bars take the between-layer strength along its own build direction) the final build reads T4 2.74 / 3.11 / 2.43 / 3.22 and T3 0.90 (step 21: 2.20 / 2.62 / 2.44 / 2.44, 0.88; step 20: 2.04 / 2.54 / 2.26 / 2.44, 0.88; step 15: 2.41 / 2.98 / 2.86 / 3.02, 0.76; step 14: 2.51 / 3.04 / 2.83 / 2.91, 0.77): the worst is the straight-down hit, the rear arm socket on the core (P3-CS3) bending across the core's layers. Every printed part stays under 1 between its layers (0 fails on 22 checked; worst the rear foot B3, 0.55, its printed bar B3-CQr stress; `duet/results/layers_scout.json`). Steps 16 to 20 cost that worst 0.37 m/s, most of it the electronics' own mass (step 16, below); step 21's floor domes win back 0.15 and step 22's arm sockets and rear bars 0.54 more.
 
-Cage (nodes, cage rods, domes): 292.1 to 152.8 g (146.5 at step 15, 147.0 at step 20; nodes 64.1, the rear foot with them from step 17, rods 52.1, domes 36.7), under Spark's 199 g. That is 20.6 % of the take-off mass, against the research's 20 % target (`duet/research/cage_structure.md`); the share fell because the electronics, now counted, raised the mass, not because the cage lost grams. Only the dome-first concept reached 20 % on the old mass, and it fails the gates (below).
+Cage (nodes, cage rods, domes): 292.1 to 155.3 g (146.5 at step 15, 147.0 at step 20, 152.8 at step 21; nodes 66.9, the rear foot with them from step 17, rods 52.1, domes 36.5), under Spark's 199 g. That is 20.8 % of the take-off mass, against the research's 20 % target (`duet/research/cage_structure.md`); the share fell because the electronics, now counted, raised the mass, not because the cage lost grams. Only the dome-first concept reached 20 % on the old mass, and it fails the gates (below).
+
+## Arm sockets and rear bars (step 22, 3 Dec)
+
+The Structure review's two setup changes, drawn into the design: both are attachments on drawn parts, so they go in the design, and the core's and the rear foot's next topology pass (pass 3) runs on them.
+
+- **Core: the four arms' sockets 13 deep** (were 10). The straight-down hit broke the rear one, P3-CS3, in end moment, and a socket's moment grows with its depth squared (bearing x d x depth^2 / 6 at 40 MPa: 2.0 to 3.4 N m). The collar runs 3 mm further toward the pod; the rod is cut the same (socket bottom to socket bottom).
+- **Rear foot B3 and the core's lap: the struts 12 x 12** (were 10 x 10), the core's lap tongues grown to match; the lap's screws, inserts and thicknesses are step 17's.
+- **The pack free again:** the balance puts it at x -47.65 (step 21 held it at -48.85), the core's box with it; the cage's nodes stay where they were.
+
+Drawn added: the core's four arm collars, 3 mm each, and the rear struts' section, 10 x 10 to 12 x 12. Both are attachments (a socket and the strut a lap joint carries), both sit in the core's and the rear foot's design room for pass 3, and no failed version came before them: the Structure review's frame what-ifs set them.
+
+| Build | Mass g | Hover min | With the layer rule | Without | T3 | First mode Hz | Swap path mm | Gates |
+|---|---|---|---|---|---|---|---|---|
+| Step 21 | 742.1 | 6.14 | 2.20 / 2.62 / 2.44 / 2.44 (P3-CS3) | 2.76 / 3.31 / 2.44 / 3.21 (B3-CQr) | 0.88 | 122.7 | 8.1 | pass |
+| **Step 22** | **745.2** (+3.1) | **6.11** | **2.74 / 3.11 / 2.43 / 3.22** (B5-CWr) | 3.06 / 3.32 / 2.43 / 3.22 (B0-B1) | 0.90 | 129.6 | 9.3 | pass |
+| The review's frame what-if (on step 21) | | | 2.74 / 3.12 / 2.44 (B5-CWr) | 3.09 / 3.33 / 2.44 | 0.96 | 129.6 | | |
+
+T4 is worst / mean / corner / top in m/s (the what-if row: worst / mean / corner).
+
+**Printed meshes changed against step 21:** 3, the core (82.43 to 83.02 g: the four arm collars, the lap tongues, and its box 1.20 mm forward with the free pack); the rear foot B3 (15.98 to 18.77 g: the two struts); the dome B3 (3.10 to 2.86 g: the larger strut's collar clips the R 21 floor dome where the struts leave the node, TPU, outside the topology pass). The other 36 printed parts are step 21's, byte for byte, and every carbon cut is step 21's. Four bought parts move with the pack and the core's box (the pack, the UBEC, the XR2 receiver, the light switch).
+
+**What it buys:** with the layer rule the worst goes 2.20 to 2.74 m/s and moves off the arm socket to B5-CWr (the tie from floor node B5 into the core, its core socket in end moment); the mean 2.62 to 3.11. Without it the worst goes 2.76 to 3.06 (B0-B1, the floor ring tube buckling). The stiffer rear bars lift the first mode 122.7 to 129.6 Hz and the swap path 8.1 to 9.3 mm. It costs 3.1 g and 0.03 min of hover.
+
 
 ## Structure review (3 Dec)
 
@@ -109,8 +133,8 @@ The study's larger dome at 25 % (R 20 to 22) lifts the one-dome hit to 2.54 but 
 
 The screen's T3 for step 21 reads 0.94 (R0-T0) where the full build reads 0.88: the screen is high on T3 with the larger floor domes (cause not traced, E); the full build is the number, and the screen's T3 column is for comparing rows with each other.
 
-- **Core, the arm sockets (do it).** 12 mm already moves the worst off P3-CS3 (on step 20: 2.41); 13 leaves a margin; 15 and 18 read the same as 13 (the rear face takes over). With step 21's domes the worst with the layer rule goes 2.19 to 2.59 (the rear face B3-CQr next). The socket is a drawn attachment the topology keeps; the setup gives it the depth and the straight-down case, the core's own room carries it.
-- **Rear foot B3 and the core's lap, 12 x 12 bars (do it with the sockets).** With both, 2.74 / 3.12 / 2.44 with the layer rule (next: the tie B5-CWr at its core socket), 3.09 / 3.33 / 2.44 without; first mode 130 Hz; the swap path 9.4 mm (R12's build). The B3 run takes the 12 x 12 bar as its drawn strut and the rear face hit as a case.
+- **Core, the arm sockets (drawn at step 22).** 12 mm already moves the worst off P3-CS3 (on step 20: 2.41); 13 leaves a margin; 15 and 18 read the same as 13 (the rear face takes over). With step 21's domes the worst with the layer rule goes 2.19 to 2.59 (the rear face B3-CQr next). The socket is a drawn attachment the topology keeps; the setup gives it the depth and the straight-down case, the core's own room carries it.
+- **Rear foot B3 and the core's lap, 12 x 12 bars (drawn at step 22).** With both, 2.74 / 3.12 / 2.44 with the layer rule (next: the tie B5-CWr at its core socket), 3.09 / 3.33 / 2.44 without; first mode 130 Hz; the swap path 9.4 mm (R12's build). The B3 run takes the 12 x 12 bar as its drawn strut and the rear face hit as a case.
 - **Node B0 to B7: the floor domes' keep-out.** The R 21 dome reaches 16.8 mm from the node's centre along its axis (S2 13.8) and wider round the collars: the next node pass keeps that envelope clear (`bumper.keep_out`, R + 0.5). The seat, boss and insert it keeps are step 20's.
 - **Roof spokes at low modulus (not worth it alone).** 6 x 4 spokes take T3 0.88 to 0.74 at 120 GPa, but at 60 GPa only 1.82 to 1.56 with 18 tubes still over 1, for about 20 g. The margin at low modulus is the whole 3 mm cage: bend one bought tube first (a three-point bend on a printed jig); if it reads under 105 GPa, the next pass runs with that E and the Euler cases, and the cage tubes that go over 1 are the change, not the spokes alone.
 - **Head truss rods 6 x 4 (optional).** First mode 128 to 139 Hz for about 5 g; the camera's own mount already reads 156 Hz against the 100 rule.
@@ -421,8 +445,9 @@ It is 49 g lighter, blocks less and crashes about as well, but it fails the gate
 - **3 mm tubes (step 19):** -0.09 / -0.17 / -0.07 (top -0.25); with the layer rule -0.11 / -0.17 / -0.02 (top -0.34). The 3.0 x 1.5 tube at 120 GPa (E) is 19 % less stiff in bending than the 3.175 x 1.83 at 125 (EI 0.447 against 0.555 N m2): T3 0.71 to 0.88 (the roof spoke R0-T2 in Euler, which goes as 1 / EI), the first mode 133 to 131 Hz.
 - **Bumpers S2 (step 20):** +0.08 / +0.16 / -0.39 (top +0.23); with the layer rule +0.08 / +0.11 / -0.31 (top +0.16). The S2 dome (R 18, 25 %) is softer and stores less before it bottoms than the R 20 domes it replaces (the study's law, E): a floor dome 1.9 J against 4.2, a top dome 1.4 against 2.2. Hits shared by several domes gain (mean +0.16, top +0.23), but a hit on one floor dome alone now bottoms it and buckles the floor ring rod B5-B6 at 2.26 (the worst corner was the top diagonal T6-B5 at 2.65).
 - **Floor domes R 21 (step 21):** +0.12 / +0.14 / +0.19 (top +0.00); with the layer rule +0.15 / +0.09 / +0.19 (top +0.00). A larger dome at a lighter gyroid: the eight floor domes stop the drone more softly in the straight-down hit (the arm socket P3-CS3 last longer) and one dome alone has 12.5 mm of crush before its screw head, not 9.6 (Structure review).
+- **Arm sockets 13 and rear bars 12 x 12 (step 22):** +0.30 / +0.01 / -0.01 (top +0.01); with the layer rule +0.54 / +0.49 / -0.01 (top +0.78). The arm sockets hold the straight-down hit, the 12 x 12 bars the rear face (Arm sockets and rear bars).
 
-The worst is the rear face hit: the printed rear bar B3-CQr at 2.76 m/s (step 20: 2.64; step 15, the carbon tie in the same place: 3.06; step 10: the nose-side top corner, T6-B7, at 2.80). With the print-layer rule on, the straight-down hit is the worst at 2.20 (the rear arm socket on the core, P3-CS3; step 20: 2.04).
+The worst is the floor ring tube B0-B1 buckling, at 3.06 m/s (step 21: the printed rear bar B3-CQr at 2.76; step 15, the carbon tie in B3-CQr's place: 3.06; step 10: the nose-side top corner, T6-B7, at 2.80). With the print-layer rule on, the worst is the straight-down hit on B5-CWr's socket in the core at 2.74 (step 21: the rear arm socket on the core, P3-CS3, at 2.20).
 
 ## What changed, step by step (1 to 6)
 
@@ -449,7 +474,7 @@ Spark: "a quick way to connect and disconnect to switch new batteries, the xt60 
 
 **Holding** (hand calculations, E, PCTG yield about 45 MPa): at the worst survivable keel-first hit (about 480 N) each barb takes 240 N (8 MPa shear, 20 MPa root), the front keeper 40 MPa (the weakest piece), the rear webs 24 MPa.
 
-## Hardware (step 21, the same as step 20)
+## Hardware (step 22, the same as step 20)
 
 Every screw, insert, tie and small part the build lists (`duet/scout/coupons/coupons.json`, `hardware`; the coupons README has the same list), status from `nox/parts-list.md` and Spark's messages:
 
@@ -484,7 +509,7 @@ Every screw, insert, tie and small part the build lists (`duet/scout/coupons/cou
 | carbon tube 3.0 x 1.5 x 300 pultruded | the cut list (duet/results/scout_cutlist.md) | CHECK | Spark 3 Dec: resized to 3 mm |
 | carbon tube 6 x 4 | the cut list | to buy | nox/parts-list.md |
 
-## Final checks (`duet/results/scout_duet.mesh.json`, `scout_duet.json`; step 21)
+## Final checks (`duet/results/scout_duet.mesh.json`, `scout_duet.json`; step 22)
 
 **Solid gate:** 0 fails on 39 printed parts (28 files), all on the 180 bed. The coupons: 13 files, every one PASS (`duet/scout/coupons/`).
 
@@ -496,20 +521,20 @@ Every screw, insert, tie and small part the build lists (`duet/scout/coupons/cou
 - Camera field cone open; camera 20.0 mm and optical flow 48.9 mm inside the hull (`duet/results/sensors/inside_scout.json`); the flow sensor's cone clears everything by 29.5 deg (its half-angle 21; the nearest part, the XT60 plug, 50.5 off its axis).
 - Prop keep-out: body 12.05 (FC MicoAir743 AIO), cage 12.54 (rule 12).
 
-**Fits:** 0.1 mm³ (hook-and-loop strap (E)/battery 4S 1500), under tolerance. **Screws:** 48 of 48 pass (`duet/results/scout_screws.json`), the 16 motor holes among them. **Swap path:** clear, 8.1 mm (the rear foot B3; 16.4 at step 15, 8.1 at step 20: the printed rear bars stand nearer the pack's path than the tubes did), the pack's plan outline down through the bottom ring, its plug pulled first (56.6 clear) (`swapcheck.json`). **Landing:** on the bottom domes, 12.8 mm ahead of the next part (node B7) on the worst tilt checked, 13.3 straight down (node B0). **Stance:** 8 feet touch a flat floor within 0.5 mm, footprint 294 x 273 mm, tip-over 66.3 deg (pack in), the floor taken 15 deg off the feet's crowns at most, 3.8 to 6.2 mm of crush before the contact leaves a cap.
+**Fits:** 0.1 mm³ (hook-and-loop strap (E)/battery 4S 1500), under tolerance. **Screws:** 48 of 48 pass (`duet/results/scout_screws.json`), the 16 motor holes among them. **Swap path:** clear, 9.3 mm (the rear foot B3; 16.4 at step 15, 8.1 at steps 20 and 21: the printed rear bars stand nearer the pack's path than the tubes did), the pack's plan outline down through the bottom ring, its plug pulled first (56.6 clear) (`swapcheck.json`). **Landing:** on the bottom domes, 12.8 mm ahead of the next part (rear foot B3) on the worst tilt checked, 12.8 straight down (rear foot B3). **Stance:** 8 feet touch a flat floor within 0.5 mm, footprint 294 x 273 mm, tip-over 66.4 deg (pack in), the floor taken 15 deg off the feet's crowns at most, 3.6 to 6.2 mm of crush before the contact leaves a cap.
 
 **Frame model:**
-- T1 742.1 g, CG 0.13 mm; T2 T/W 5.14, hover 173.5 W, 6.14 min.
-- T3 worst 0.88: R0-T2, Euler, corner hit 35 g on UT2 alone.
-- T4 worst 2.20 m/s (P3-CS3, dir (+0.00 +0.00 -1.00)), mean 2.62, corners 2.44, top 2.44. Print-layer rule on (`duet/tests/layers.py`); without it 2.76 / 3.31 / 2.44 / 3.21. Every printed part under 1 between its layers: 0 fails on 22 checked, worst the rear foot B3 0.56 (printed bar B3-CQr stress).
-- T5 first mode 123 Hz; camera 156 Hz; FC 520 Hz (the core's own mode: the FC is rigid with it).
+- T1 745.2 g, CG 0.13 mm; T2 T/W 5.12, hover 174.5 W, 6.11 min.
+- T3 worst 0.90: R0-T2, Euler, corner hit 35 g on UT2 alone.
+- T4 worst 2.74 m/s (B5-CWr, dir (+0.00 +0.00 -1.00)), mean 3.11, corners 2.43, top 3.22. Print-layer rule on (`duet/tests/layers.py`); without it 3.06 / 3.32 / 2.43 / 3.22. Every printed part under 1 between its layers: 0 fails on 22 checked, worst the rear foot B3 0.39 (printed bar B3-CQr stress).
+- T5 first mode 130 Hz; camera 156 Hz; FC 546 Hz (the core's own mode: the FC is rigid with it).
 - Downwash 2.26 % of hover thrust (below the discs 1.91, above 0.35).
 
 **Ball probe** (`duet/results/sensors/ball_scout.json`): the largest ball that reaches the camera is 107 mm.
 
 **Thicker than 2.0, and why** (everything else is 2.0):
 - The pack's tray: ceiling bars 3.5 thick, corner guides 2.4, ribs 3 wide: set for the pack's 165 g, which bears on them in every hit but straight down (E). The rear tie nodes' lugs 8 x 8 (the CQ lap tongues' roots).
-- The rear foot's struts 10 x 10, the lap tongues 6.0 and 7.0 (step 17): the 6 x 4 tube's job in PCTG.
+- The rear foot's struts 12 x 12 (step 22; 10 x 10 from step 17), the lap tongues 6.0 and 7.0 (step 17): the 6 x 4 tube's job in PCTG. The arms' sockets in the core 13 deep (step 22; the other 3 mm sockets 9 and 10).
 - The roof hub's printed ties 8 x 8 (step 15): the carbon tube's bending stiffness (6 x 6 buckles in the top hit).
 - The FC's posts O10 (an M3 insert, 3 round it), the Radxa's 6 x 6 (the attachment rule's post), the head's ear bosses and the cradle's 4.0 bands (the solid gate's neck rule: a 3.9 part on a 2.0 neck reads as a sliver).
 - PCTG-CF motor pad 2.5: the motor screws (M2 x 6 and a washer).
@@ -517,9 +542,9 @@ Every screw, insert, tie and small part the build lists (`duet/scout/coupons/cou
 - Domes stay on (Spark), but not on the roof hub (step 18).
 
 **Still open:**
-- The straight-down hit with the layer rule: 2.20 m/s at the rear arm socket on the core (P3-CS3; step 20 2.04). The next topology pass takes the arm sockets 13 deep with that hit as a load case (Structure review): 2.59 on the frame model.
+- The worst with the layer rule: 2.74 m/s at B5-CWr, the tie from floor node B5 into the core, its core socket in end moment (step 21: 2.20 at the rear arm socket P3-CS3, which step 22's 13 deep sockets moved off). The core's and the rear foot's topology pass 3 runs on step 22's sockets and bars with the straight-down and rear face hits as cases.
 - The carbon's modulus: T3 goes over 1 below about 105 GPa (the roof spokes R0-T2 / R0-T4 first; at 60 GPa about 1.8 and 22 members over). Bend one tube before the cage is glued (3 mm tubes, 60 GPa margin; Structure review: 6 x 4 spokes alone leave 18 over 1).
-- A hit on one floor dome alone: 2.44 m/s (step 20 2.26, the S2 dome bottomed; step 19 2.65).
-- The rear face hit on the printed rear bars, B3-CQr in stress (the worst without the layer rule, 2.76 m/s); the 12 x 12 bars go into the rear foot's and the core's next topology setup (Structure review).
+- A hit on one floor dome alone: 2.43 m/s (step 20 2.26, the S2 dome bottomed; step 19 2.65).
+- Without the layer rule the worst is 3.06 m/s at B0-B1, the floor ring tube buckling (step 21: 2.76, the rear bar B3-CQr).
 
 **Unverified (E):** every bought-part size the coupons README lists under Measure these (the SG90 and Arducam case, the heatsink's pad, the UBEC, the XT60W-M, the strap, the step-down, the LEDs, the motor's thread depth); the 3.0 x 1.5 tube's modulus and its bond (J-B Weld Original); the bores and the teardrop's +0.1 until coupon 00 is printed; the dome crush law printed unfoamed; the lap joint's screws in PCTG inserts under a crash.

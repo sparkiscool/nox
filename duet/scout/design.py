@@ -119,7 +119,8 @@ LADDER = ("slim_nodes", "cage_v2", "light_parts", "cage_tune", "carbon_tube", "f
           "no_top_dome",                                     # Spark 3 Dec: the top bumper off (WEIGHT.md "Top bumper")
           "rod_3mm",                                         # Spark 3 Dec: 3.0 x 1.5 tubes, sockets that slide (WEIGHT.md "3 mm tubes")
           "bumper_s2",                                       # Spark 3 Dec: the bumper study's pick, a centre M2 screw (WEIGHT.md "Bumpers")
-          "floor_domes")                                     # the structure review (3 Dec): floor domes R 21, 20 % (WEIGHT.md "Structure review")
+          "floor_domes",                                     # the structure review (3 Dec): floor domes R 21, 20 % (WEIGHT.md "Structure review")
+          "arm_rear")                                        # the review's setup changes drawn (3 Dec): arm sockets 13, rear bars 12 x 12 (WEIGHT.md "Arm sockets and rear bars")
 STEPS = set(LADDER[:int(os.environ.get("DUET_LADDER", len(LADDER)))])
 if "slim_nodes" in STEPS:                          # the least wall the print rule allows round every socket bore
     P.update(SOCKET_WALL=2.0)
@@ -337,7 +338,7 @@ if EM:
 # M3 into heat-set inserts a side): the core and B3 together are 200 mm (over the 180 bed), the two pieces fit
 RP = bool(EM and "rear_printed" in STEPS)
 if RP:
-    P.update(REAR_PRINTED=dict(node="B3", ties=("CQ", "CQr"), bar=os.environ.get("DUET_REAR_BAR", "bar1010"), lap=20.0, t_core=7.0,
+    P.update(REAR_PRINTED=dict(node="B3", ties=("CQ", "CQr"), bar=os.environ.get("DUET_REAR_BAR", "bar1212" if "arm_rear" in STEPS else "bar1010"), lap=20.0, t_core=7.0,
                                t_strut=6.0, w=13.0, back=4.0))
 # Top bumper (step 18, Spark 3 Dec: "what is the point of the top bumper on the scout it will never hit anything"): dome R0 and its
 # seat on the roof hub off
@@ -374,11 +375,18 @@ if BUMP:
              BUMPER_SCREW="M2")
 if BUMP and "floor_domes" in STEPS:              # the structure review (3 Dec, WEIGHT.md "Structure review"): the eight floor domes R 21
     P["DOMES"] = dict(P["DOMES"], B=dict(P["DOMES"]["B"], R=21.0, rho=0.20, seat_R=18.0))   # at 20 % gyroid on S2's seat (the node,
-    P["PACK_X_HOLD"] = -48.85                     # its boss, insert and hub unchanged); the pack held at step 20's x while the core,
+    if "arm_rear" not in STEPS:                   # (step 22 drops the hold: the core is redrawn there anyway)
+        P["PACK_X_HOLD"] = -48.85                 # its boss, insert and hub unchanged); the pack held at step 20's x while the core,
     # nodes, pods, head and cradle are in their topology pass (the balance moves it 0.08 aft, CG 0.02 mm off): the next build drops it
 if BUMP and os.environ.get("DUET_FLOOR_DOME"):    # a floor-dome variant (the structure review, 3 Dec): JSON merged into the B ring's
     P["DOMES"] = dict(P["DOMES"], B=dict(P["DOMES"]["B"], **json.loads(os.environ["DUET_FLOOR_DOME"])))   # dome; seat_R: the seat
     # (sink, half-angle) as for a dome of that R, so a larger dome sits on the same node; sink: that ring's own DOME_SINK
+# Arm sockets and rear bars (step 22, the structure review's setup changes as drawn attachments, 3 Dec): the four arms' sockets in
+# the core 13 deep (were 10: the straight-down hit broke P3-CS3 in end moment, bearing x d x depth^2 / 6), the collar 3 longer
+# toward the pod, the rod's cut unchanged (it runs socket bottom to socket bottom); the rear foot's two struts 12 x 12 (were 10 x
+# 10) with the core's lap tongues to match (REAR_PRINTED bar above). The core and the rear foot rerun their topology on these
+if "arm_rear" in STEPS:
+    P["ARM_CORE_DEPTH"] = 13.0
 for _w in (10.0, 12.0):                           # printed struts (step 17): 10 x 10 and 12 x 12 PCTG
     SECTIONS.setdefault(f"bar{int(_w)}{int(_w)}", dict(SECTIONS["bar66"], d_out=_w, w=_w, h=_w, A=_w ** 2, I=_w ** 4 / 12.0,
                                                     J=0.1406 * _w ** 4, g_per_mm=_w ** 2 * PCTG_RHO))
@@ -1245,6 +1253,13 @@ def cyl_facet(o, u, v, L, R, seg=32):
     return c.transform(G._affine(np.column_stack([v, np.cross(u, v), u]), np.asarray(o, float)))
 
 
+def arm_core_depth(D, p, k, n):
+    """step 22: the depth of member k's socket at node n when n is in the core and k is an arm (None: the section's own)"""
+    if not p.get("ARM_CORE_DEPTH") or D.nodes[n]["body"] != "core" or D.members[k]["role"] != "arm":
+        return None
+    return float(p["ARM_CORE_DEPTH"])
+
+
 def socket_finish(D, p):
     """step 19 (Spark 3 Dec: "make sure the nodes are made so it's possible to slide in"): every carbon socket of every printed
     part re-cut: the bore from BORE (his fit coupons, axis vertical: P); +BORE_FLAT and a flat-topped teardrop (its flat at r + 0.1,
@@ -1277,7 +1292,8 @@ def socket_finish(D, p):
                 if sec.get("printed"):
                     continue
                 rs = D.stops.get((k, n), 4.0 if n in core_nodes else 3.0)
-                socks.append(dict(n=n, k=k, c=c, u=np.asarray(u, float), rs=rs, depth=sec["depth"], od=sec["d_out"], sec=sec))
+                dep = arm_core_depth(D, p, k, n) or sec["depth"]
+                socks.append(dict(n=n, k=k, c=c, u=np.asarray(u, float), rs=rs, depth=dep, od=sec["d_out"], sec=sec))
         if not socks:
             continue
         mesh = D.solids[name]
@@ -2003,7 +2019,10 @@ def make_parts(D, props, p):
         D.extra["pack_mount"] = dict(tinfo, xt_plate=dict(min=[xt - 8.5, -cy, z0 - 2.5], max=[xt + 8.5, cy, z0 + 0.5]) if not EM else None)
     for n, v in D.nodes.items():
         if v["body"] == "core" and D.dirs_at(n, printed=False):   # (the box leaves the keel's lugs bare; a boss whose only member
-            sol.append(D.build_node(n))                           # is a printed bar is that bar's end in the core)
+            ds_ = D.dirs_at(n, printed=False)                     # is a printed bar is that bar's end in the core)
+            dk = [arm_core_depth(D, p, k, n) for k, _, _ in ds_]
+            sc_ = dk[0] / ds_[0][2]["depth"] if dk and all(d == dk[0] for d in dk) and dk[0] else 1.0   # step 22: an arm-only boss
+            sol.append(D.build_node(n, depth_scale=sc_))
     merged, merged_bores, merged_g = [], [], {}
     for n, to in p.get("CORE_MERGE") or ():                      # step 15: a cage node printed with the core, its ties as bars
         bars_ = [D.bar(n, t) for t in to]
@@ -2359,6 +2378,13 @@ def main():
                           # its middle: the camera's view), so the shell check sees a 4-node ring there, not a rod triangle
                           [dict(ring=["T0", "M7", "T6", "B7"])] if "M7" in D.nodes and 7 in (p.get("TOP_NOPOST") or ()) else []),
                       openings=openings, frame_extra=frame_extra)
+    if p.get("ARM_CORE_DEPTH"):                   # step 22: the frame's arm sockets in the core at their drawn depth
+        for m_ in fr["members"]:
+            for e_ in ("socket_i", "socket_j"):
+                if m_["role"] == "arm" and m_.get(e_) and m_[e_]["printed_body"] == "core":
+                    m_[e_] = dict(m_[e_], depth_mm=float(p["ARM_CORE_DEPTH"]))
+        with open(os.path.join(D.outdir, f"{D.name}.frame.json"), "w") as f_:
+            json.dump(fr, f_, indent=1)
     printed = sum(r["mass_g"] for r in D.parts if r.get("printed"))
     carbon = sum(r["mass_g"] for r in D.parts if r["material"] == "carbon")
     print(f"all-up {m:.1f} g  CG {np.round(cg, 2)}  printed {printed:.1f} g  carbon {carbon:.1f} g  pack {pack_m:.0f}  core {core_m:.0f}")
