@@ -227,6 +227,12 @@ STEPS = [
               "front claws' returns and its rear face a bonded rear stop; two 20 x 450 hook-and-loop straps (to buy) loop round the "
               "bars and close under it; its lead plugs into the fixed XT60E1-M under the carrier's front tab by hand",
          kept="yes", set=dict(SWAP="strap")),
+    dict(step="Short rods merged into printed bodies (Spark 3 Dec): every rod between two cage nodes with under 45 mm of carbon "
+              "showing (measured on the meshes) becomes a drawn 6 x 8 PCTG bar inside one print with its two nodes: CMB-RB (33.0 "
+              "showing), CML-B0 and CMR-B6 (42.5). The KF-CKB / CKT ties (1 to 3 mm showing) stay: they dowel the carrier to the core, "
+              "and one print of both would be over the 180 bed",
+         kept="yes", set=dict(MERGE=(("CMB", "RB"), ("CML", "B0"), ("CMR", "B6")),
+                              MSEC={"CMB-RB": "bar68", "CML-B0": "bar68", "CMR-B6": "bar68"})),
 ]
 
 
@@ -1010,7 +1016,15 @@ def make_parts(D, props, p):
         if mg_ is not None:                                  # MERGE (Spark 3 Dec): nodes close together are one printed body, the
             merged_.setdefault(mg_, {})[n] = s               # short rod between them a drawn PCTG bar (MSEC bar68, no sockets)
             if len(merged_[mg_]) == len(mg_):
-                D.part("node " + "+".join(mg_), G.union(list(merged_[mg_].values()) + [D.bar(x_, y_) for x_, y_ in zip(mg_[:-1], mg_[1:])]),
+                bars_ = [D.bar(x_, y_) for x_, y_ in zip(mg_[:-1], mg_[1:])]
+                camc_ = ([obox(cm["c"], frame_of(cm["a"]), (10.3, 12.3, 12.3)) for cm in cams_v5(p) if cm["node"] in mg_]
+                         if p.get("TOPO") == "v5" else [])
+                if camc_:                                    # a camera on one of its nodes: the bar keeps 0.3 off the module
+                    bars_ = [G.diff(b_, camc_) for b_ in bars_]
+                rodc_ = [G.cyl(D.nodes[x_]["p"], D.nodes[m_["b"] if m_["a"] == x_ else m_["a"]]["p"], SECTIONS[m_["section"]]["bore"] / 2 + 0.3)
+                         for x_ in mg_ for m_ in D.members if x_ in (m_["a"], m_["b"]) and not SECTIONS[m_["section"]].get("printed")]
+                bars_ = [G.diff(b_, rodc_) for b_ in bars_]  # and 0.3 off every rod that leaves its nodes
+                D.part("node " + "+".join(mg_), G.union(list(merged_[mg_].values()) + bars_),
                        role="cage", material="pctg", printed=True, group="cage nodes", color="#e8e4da",
                        note="one printed body (Spark 3 Dec, short rods merged): the nodes " + ", ".join(mg_) + " and the drawn 6 x 8 "
                             "bar between them, in place of a rod with little carbon showing; printed with the bar flat (its 6 mm "

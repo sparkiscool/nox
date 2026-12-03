@@ -20,6 +20,50 @@ Tags:
 - **E** estimate
 - **F** frame model
 
+## Short rods merged into printed bodies (ladder row 20, Spark 3 Dec)
+
+Ask: where two nodes sit so close that a carbon rod barely shows between them, print them as one body. Data: `duet/results/overseer_merged_rods.json`.
+
+How it was picked. `exposed.py` measured, on the meshes, how much of each rod's axis is bare carbon (not inside a printed part). Every member with under 45 mm showing between two cage nodes is merged. Spark's break-even rule says 33 mm; 45 also takes the two front-camera rods.
+
+| rod | carbon showing mm | centre to centre mm | now |
+|---|---|---|---|
+| CMB-RB | 33.0 | 66.1 | node CMB+RB |
+| CML-B0 | 42.5 | 75.1 | node CML+B0 |
+| CMR-B6 | 42.5 | 75.1 | node CMR+B6 |
+
+Each merged body is the two node solids plus a drawn 6 x 8 PCTG bar between them (`MSEC bar68`, printed, no sockets). The bar keeps 0.3 mm off the camera module on its node and off every rod that leaves its nodes. Each prints with the bar flat (its lower face down, `print_down` in the assembly), so the bar's push, pull and bending run along the layers.
+
+| body | size mm | g | layer check |
+|---|---|---|---|
+| node CMB+RB | 39.6 x 34.7 x 86.8 | 16.0 | 0.53 (was node RB 1.02 across the layers) |
+| node CML+B0, CMR+B6 | 34.1 x 35.9 x 99.5 | 14.3 | 0.51 |
+
+Not merged, under 45 mm:
+- **KF-CK ties (1 to 3 mm showing):** dowels between the pack carrier and the core; one print would be over the 180 bed.
+- **RC-CA0..3 (40.5):** 6 x 4 tubes from the roof centre to the core's arm hubs. As a printed bar each would be about 18 x softer along its axis, and these four carry the head's top booms into the core (the L2 mount's 104 Hz).
+- **CMB-KR (41.0):** node CMB to the pack carrier; one print would be 235 mm long.
+
+| | row 19 | row 20 |
+|---|---|---|
+| all-up g | 2111.5 | 2117.1 (+5.6) |
+| carbon pieces / length | 98 / 16.65 m | 95 / 16.49 m |
+| hover min | 10.47 | 10.44 |
+| T4 worst / mean / corner m/s (layer rule) | 1.97 / 2.31 / 1.12 | 1.97 / 2.28 / 1.11 |
+| T4 front / rear / side / top / bottom | 2.92 / 2.04 / 1.97 / 2.55 / 2.14 | 2.94 / 2.04 / 1.97 / 2.45 / 2.14 |
+| T3 flight (6 g flat) / crash worst | 0.77 (0.65) / 12.82 | 0.65 (0.55) / 12.86 |
+| T5 L2 / front cameras Hz | 104.5 / 232 | 103.7 / 195 |
+
+The top hit drops 4 %: the stiffer CMB+RB body sends more moment into RB-T4's socket, which now fails first there (row 19: the rod CMB-T4 buckling). The front cameras' first mode drops to 195 Hz, still about twice the 100 Hz line.
+
+Checks:
+- Solid gate 0 fails on 44 prints, all on the 180 bed, fit 0.3 mm3 (node RC, as before). The camera on each merged body touches it by 48 mm3, the module's seat (limit 60).
+- Shell closed and mirror; rods to the bands 12.89.
+- Sensors unchanged (L2 +9.3, cameras +9.0, rear +4.9, flow 0 % blocked).
+- Probes FAIL as before (-165.7, reported).
+
+Still failing the layer check, fixed in row 21: the head mount 1.27 and node B7 1.14.
+
 ## Pack on velcro straps, slides in from below (ladder row 19, Spark 3 Dec)
 
 Ask: the pack held by hook-and-loop straps and slid in from below. The XT60 is fixed and reachable by hand. Keep the feet, the flow sensor's field and the bottom opening clear, keep the CG, and put the strap load in the frame model. Data: `duet/results/overseer_pack_mount.json`.
