@@ -941,6 +941,47 @@ def sensors_block(sn):
             f'<p class="lede" style="margin-top:18px"><b>Recommendation</b> {T(sn.get("recommendation"))}</p>')
 
 
+def coupon_svg(rings, label):
+    if not rings:
+        return ""
+    xs = [x for r in rings for x, _ in r["ext"]]; ys = [-y for r in rings for _, y in r["ext"]]
+    x0, x1, y0, y1 = min(xs), max(xs), min(ys), max(ys); pad = 2.0
+    path = "".join("M" + " L".join(f"{x:.1f} {-y:.1f}" for x, y in ring) + "Z"
+                   for r in rings for ring in [r["ext"]] + r["holes"])
+    return (f'<svg viewBox="{x0 - pad:.1f} {y0 - pad:.1f} {x1 - x0 + 2 * pad:.1f} {y1 - y0 + 2 * pad:.1f}" role="img" aria-label="{E(label)}" '
+            f'style="width:100%;height:auto;max-height:120px;display:block"><path d="{path}" fill="var(--sky)" fill-opacity=".22" '
+            f'fill-rule="evenodd" stroke="var(--ink)" stroke-width="{max(x1 - x0, y1 - y0) / 220:.2f}"/></svg>')
+
+
+def coupons_block(cp):
+    if not cp or not cp.get("items"):
+        return '<p class="muted">The coupons are still being made.</p>'
+    miss = cp.get("missing") or []
+    mt = ""
+    if miss:
+        rows = "".join(f'<tr><td data-l="Part"><b>{T(m["part"])}</b></td><td data-l="Size">{T(m["dimension"])}</td>'
+                       f'<td data-l="Used">{T("n/a" if m["value"] is None else str(m["value"]) + " mm")}</td>'
+                       f'<td data-l="Why not confirmed">{T(m["why"])}</td><td data-l="Coupon">{T(m["coupon"])}</td></tr>' for m in miss)
+        mt = (f'<h3>Not confirmed: measure these first</h3><div class="scroll"><table class="up stack"><thead><tr><th scope="col">Part</th>'
+              f'<th scope="col">Size</th><th scope="col">Used</th><th scope="col">Why not confirmed</th><th scope="col">Coupon</th></tr>'
+              f'</thead><tbody>{rows}</tbody></table></div>')
+    f1 = lambda v: "n/a" if v is None else (f"{v:.1f}" if isinstance(v, (int, float)) else str(v))
+    sz = lambda v: " x ".join(f"{x:.0f}" for x in v) + " mm" if isinstance(v, (list, tuple)) else f1(v)
+    cards = "".join(
+        f'<div style="border:1px solid var(--line, rgba(127,127,127,.3));border-radius:8px;padding:8px">'
+        f'<p style="font-size:13px;margin:0 0 4px"><b>{T(c["name"])}</b></p>'
+        f'<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;align-items:end">{coupon_svg(c["top"], c["name"] + " from above")}'
+        f'{coupon_svg(c["side"], c["name"] + " from the side")}</div>'
+        f'<p style="font-size:13px;margin:6px 0 2px">{T(c["checks"])}</p>'
+        f'<p class="muted" style="font-size:12px;margin:0">{T(c["material"])}, {sz(c["size"])}, {f1(c["grams"])} g, solid check '
+        f'{T(str(c["solid"]))}{"" if c.get("confirmed") else ", <b>sizes not all confirmed</b>"}. File {T(c["file"])}</p></div>'
+        for c in cp["items"])
+    return (f'<p class="lede">{T(cp.get("lede"))}</p>{mt}'
+            f'<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin-top:12px">{cards}</div>'
+            f'<p class="muted" style="font-size:13px">Each coupon from above (left) and the side (right), as it sits on the bed. '
+            f'The STLs are in the project folder, noxen/duet/scout_coupons.</p>')
+
+
 def shape_svg(it, view, box):
     """one Scout shape's cage hull from the front (y across, z up) or the side (x across, nose right), all at one scale"""
     Q = it.get(view) or []
@@ -1195,6 +1236,7 @@ def render(metrics, content, mans, cur_mans, cfg, problems):
     hd["SIZE"] = size_block(content.get("size"))
     hd["WEIGHT"] = weight_block(content.get("weight"), srcmap)
     hd["SHAPE"] = shape_block(content.get("shape"))
+    hd["COUPONS"] = coupons_block(content.get("coupons"))
     hd["MATERIALS"] = materials_block(content.get("materials"), srcmap)
     hd["SENSORS"] = sensors_block(content.get("sensors")) + inside_block(content.get("inside"))
     hd["FIXES"] = fixes_block(content.get("fixes"))
