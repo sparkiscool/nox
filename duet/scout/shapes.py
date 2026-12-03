@@ -28,11 +28,12 @@ def sh(cmd, env=None, lock=False):
 
 def measure(key, out, env):
     os.makedirs(out, exist_ok=True)
-    log = sh([sys.executable, "-m", "duet.scout.design"], dict(env, DUET_SCOUT_OUT=out))
+    env = dict(env); lay = ["--no-layers"] if env.pop("NO_LAYERS", None) else []   # NO_LAYERS=1: the frame model without
+    log = sh([sys.executable, "-m", "duet.scout.design"], dict(env, DUET_SCOUT_OUT=out))     # the print-layer rule (as before 3 Dec)
     am, fr = os.path.join(out, "scout_duet.assembly.json"), os.path.join(out, "scout_duet.frame.json")
     sh([sys.executable, "duet/tests/run_mesh.py", am, "--frame", fr, "--only", "t6,t7", "--fit", "--no-sphere", "--out", os.path.join(out, "t7.json")],
        lock=True)
-    sh([sys.executable, "duet/tests/run_struct.py", fr, am, "--wash", os.path.join(out, "t7.json"), "--out", os.path.join(out, "struct.json")])
+    sh([sys.executable, "duet/tests/run_struct.py", fr, am, "--wash", os.path.join(out, "t7.json"), "--out", os.path.join(out, "struct.json")] + lay)
     os.makedirs(os.path.join(ROOT, "duet/results/sensors"), exist_ok=True)
     ins = os.path.join(ROOT, f"duet/results/sensors/shape_scout_{key}.json")
     sh([sys.executable, "duet/tests/inside.py", am, SENS, ins])
@@ -79,7 +80,7 @@ def measure(key, out, env):
                crash_side=min((v for d, v in dirs.items() if abs(d[2]) < 0.1), default=None),
                crash_bottom=min((v for d, v in dirs.items() if d[2] < -0.1), default=None),
                crash_bottom_corner=min((c["v"] for c in t4.get("corners", {}).get("cases", []) if " on UB" in c["name"]), default=None),
-               build_log=log.strip().splitlines()[-16:])
+               layer_rule=bool((S.get("layer_rule") or {}).get("on")), build_log=log.strip().splitlines()[-16:])
     json.dump(row, open(os.path.join(out, "row.json"), "w"), indent=1)
     return row
 

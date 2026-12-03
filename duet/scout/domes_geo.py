@@ -60,3 +60,39 @@ def profile_points(R, th, r_s, n_phi=24):
         for ph in np.linspace(0, 2 * np.pi, n_phi, endpoint=False):
             out.append((x * np.cos(ph), x * np.sin(ph), z))
     return np.array(out)
+
+
+def sealed_voids(m, pitch=0.25, min_mm3=0.5):
+    """the solid gate's sealed-void rule on a solid (the read-only repo's tools/solid_check.py, as the Duet tests run it):
+    inside by ray parity along z on cell centres at the gate's pitch, holes filled, face connectivity; returns each void of
+    min_mm3 or more as (mm3, centre). A pocket the outside reaches only through a crack under a cell fails there although the
+    mesh is one closed shell (3 Dec: a sunk seat's ring under two socket necks, node B1)"""
+    import io, trimesh
+    from scipy import ndimage as ndi
+    from duet.lib import geom as G
+    t = trimesh.load(io.BytesIO(G.to_trimesh(m).export(file_type="stl")), file_type="stl", force="mesh")   # as the file is read
+    lo = t.bounds[0] - 2 * pitch; hi = t.bounds[1] + 2 * pitch
+    shape = tuple(int(np.ceil((hi[k] - lo[k]) / pitch)) for k in range(3))
+    xs, ys, zs = (lo[k] + (np.arange(shape[k]) + 0.5) * pitch for k in range(3))
+    XX, YY = np.meshgrid(xs, ys, indexing="ij")
+    org = np.stack([XX.ravel(), YY.ravel(), np.full(XX.size, zs[0] - 5.0)], 1)
+    V = np.zeros((len(org), len(zs)), bool)
+    for c0 in range(0, len(org), 20000):
+        o = org[c0:c0 + 20000]
+        loc, ray, _ = t.ray.intersects_location(o, np.tile([0, 0, 1.0], (len(o), 1)), multiple_hits=True)
+        if not len(ray):
+            continue
+        order = np.argsort(ray, kind="stable"); ray = ray[order] + c0; z = loc[order][:, 2]
+        st = np.r_[0, np.where(np.diff(ray))[0] + 1, len(ray)]
+        for a, b in zip(st[:-1], st[1:]):
+            zz = np.sort(z[a:b]); zz = zz[np.r_[True, np.diff(zz) > 1e-6]]
+            for p_, q_ in zip(zz[0::2], zz[1::2]):
+                V[ray[a], (zs > p_) & (zs < q_)] = True
+    V = V.reshape(shape)
+    sv = ndi.binary_fill_holes(V) & ~V
+    lab, n = ndi.label(sv, ndi.generate_binary_structure(3, 1))
+    if not n:
+        return []
+    vol = np.bincount(lab.ravel())[1:] * pitch ** 3
+    return [(round(float(vol[k]), 2), np.round(lo + (np.array(ndi.center_of_mass(lab == k + 1)) + 0.5) * pitch, 1).tolist())
+            for k in np.where(vol >= min_mm3)[0]]

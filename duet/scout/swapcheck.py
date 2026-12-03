@@ -4,7 +4,10 @@
          snap arms and barbs as drawn, unsqueezed, so the check is conservative) swept down from the cartridge's top plate must
          meet no part but the core (its keepers are the latch). Reports the least plan distance from that outline to any other
          part below the plate (+ clear, - in the path) and which part. Mesh edges are sampled every 1 mm, so a rod crossing
-         under the outline counts even with no vertex there.
+         under the outline counts even with no vertex there. A swap part marked unplug_first (the strap build's XT60 plug, pulled
+         down off the core's panel before the strap opens) leaves on its own path, from its own top, checked the same way.
+  slide  the strap build (step 14): the pack slides up into the core's tray; the least plan distance from the pack's own outline
+         to the core under the tray's ceiling (the corner guides), the slide-in gap.
   feet   it lands on its domes: for every direction within 20 deg of straight down, how far the domes reach past every other
          part (+: a dome touches the ground first). Reports the least margin, its direction and the part that comes closest,
          and the domes that touch a flat floor (within 1 mm of the lowest point).
@@ -57,11 +60,39 @@ def seg_dist(P, poly):
 
 
 def drop(parts):
-    sw = [m for p, m in parts if p.get("swap")]
+    sw = [m for p, m in parts if p.get("swap") and not p.get("unplug_first")]
+    bat = [m for p, m in parts if p.get("swap") and p["name"].startswith("battery")][0]
+    res = path(parts, sw, float(bat.vertices[:, 2].max()) + 2.5)    # from the cartridge's top plate (over the pack's top)
+    first = [dict(path(parts, [m], float(m.vertices[:, 2].max()) + 0.5), name=p["name"])
+             for p, m in parts if p.get("swap") and p.get("unplug_first")]
+    if first:
+        res["unplug_first"] = first
+        w = min(first, key=lambda r: r["clear_mm"])
+        if w["clear_mm"] < res["clear_mm"]:
+            res.update(clear_mm=w["clear_mm"], part=w["part"], at=w["at"])
+        res["pass_"] = bool(res["clear_mm"] >= 0.0)
+    return res
+
+
+def slide(parts):
+    """the pack's own outline against the core under its top face (the tray's guides): None when the core holds nothing there"""
+    bat = [m for p, m in parts if p.get("swap") and p["name"].startswith("battery")][0]
+    poly = bat.vertices[ConvexHull(bat.vertices[:, :2]).vertices][:, :2]
+    zt = float(bat.vertices[:, 2].max())
+    core = [m for p, m in parts if p["name"] == "core"]
+    if not core:
+        return None
+    S = samples(core[0], 0.5); S = S[S[:, 2] < zt - 0.2]
+    if not len(S):
+        return None
+    d, ins = seg_dist(S[:, :2], poly)
+    s = np.where(ins, -d, d); i = int(np.argmin(s))
+    return dict(gap_mm=round(float(s[i]), 2), at=S[i].round(1).tolist(), from_z=round(zt, 1), pass_=bool(s[i] >= 0.0))
+
+
+def path(parts, sw, zcut):
     V = np.vstack([m.vertices for m in sw])
     poly = V[ConvexHull(V[:, :2]).vertices][:, :2]
-    bat = [m for p, m in parts if p.get("swap") and p["name"].startswith("battery")][0]
-    zcut = float(bat.vertices[:, 2].max()) + 2.5                    # the cartridge's top plate (over the pack's top)
     best = (np.inf, None, None)
     for p, m in parts:
         if p.get("swap") or p["name"] == "core":
@@ -162,6 +193,9 @@ if __name__ == "__main__":
     ap = os.path.abspath(sys.argv[1])
     A, parts = load(ap)
     res = dict(drop=drop(parts), feet=feet(parts), stance=stance(A, parts), contact=contact(A, parts), flow_field=field(A, parts))
+    if A.get("pack_mount", {}).get("kind") == "velcro strap":
+        res["slide"] = slide(parts)
+        print(f"slide-in gap {res['slide']['gap_mm'] if res['slide'] else None} mm (the pack to the tray's guides)")
     print(f"stance: {res['stance']['feet_touching']} feet within 0.5 mm, footprint {res['stance']['footprint_mm']} mm, tip-over "
           f"{res['stance']['tip_deg']} deg; contact {res['contact']}; flow field {res['flow_field']}")
     print(f"drop path: {res['drop']['clear_mm']:+.2f} mm in plan ({res['drop']['part']}); feet: domes ahead by "

@@ -1,8 +1,8 @@
-# Duet Scout weight pass (2 Dec; box pass and feet 3 Dec)
+# Duet Scout weight pass (2 Dec; box pass, feet and sunk domes 3 Dec)
 
 Spark's order: weight and hover time first, then little prop-wash blockage, then crash survival, with each cut's crash cost shown. Then: keep the TPU crush domes and size the cage for occasional collisions under a speed limit. Then: the research carbon pick and a fast battery swap. Then: the top pass, the whole cage (count the domes as protection, fewest members below the props), and the materials (PCTG-CF, foaming TPU) thinned as far as the checks allow.
 
-Every row is built by `duet/scout/design.py` with `DUET_LADDER=<n>` (the first n steps on; the final build is all twelve, `DUET_LADDER=10` the keel build). Every row was rebuilt on the merged materials lib (PCTG 1.21), so the baseline reads 822.1 g here, against 826.5 on the old density. Numbers come from the frame model (`duet/tests/run_struct.py --wash`, using T7 downwash measured on the same build). The rows, the reference tries included, are in `weight_ladder.json`, which the page reads. What left the 826 g build, item by item with grams and why, is in `removed.json` (109 items: 76 to step 10, 137.4 g of nodes, members and parts; 33 in the box pass, 45.6 g).
+Every row is built by `duet/scout/design.py` with `DUET_LADDER=<n>` (the first n steps on; the final build is all thirteen, `DUET_LADDER=10` the keel build). Every row was rebuilt on the merged materials lib (PCTG 1.21), so the baseline reads 822.1 g here, against 826.5 on the old density. Numbers come from the frame model (`duet/tests/run_struct.py --wash`, using T7 downwash measured on the same build). The rows, the reference tries included, are in `weight_ladder.json`, which the page reads. What left the 826 g build, item by item with grams and why, is in `removed.json` (109 items: 76 to step 10, 137.4 g of nodes, members and parts; 33 in the box pass, 45.6 g).
 
 ## Ladder
 
@@ -22,12 +22,40 @@ Every row is built by `duet/scout/design.py` with `DUET_LADDER=<n>` (the first n
 | 9 Materials: PCTG-CF pods, foaming TPU domes printed unfoamed | 698.1 | +1.1 | 6.68 | 2.48 | 2.80 / 3.08 / 2.61 / 3.04 | 156.2 | 0.71 | 191.1 | yes, Spark's materials |
 | 10 PCTG-CF pods thinned: pad 4.0 to 2.5 (the keel build) | 694.9 | -3.2 | 6.72 | 2.44 (2.33 / 0.10) | 2.80 / 3.12 / 2.62 / 3.05 | 156.7 | 0.70 | 191.2 | yes |
 | 11 Box case, no keel (Spark 3 Dec): bottom ring under the pack, sides tapered 12 in, nose node out at x 156 under the camera, flat roof | 678.1 | -16.8 | 6.96 | 2.45 (2.12 / 0.33) | 3.14 / 3.40 / 2.77 / 3.32 | 161.8 | 0.76 | 161.6 | yes, Spark's box pass |
-| 12 Bottom domes as feet (Spark 3 Dec): the bottom ring's domes 75 deg down, a 15 deg outward splay (final) | **677.5** | -0.6 | **6.97** | **2.45 (2.12 / 0.33)** | **3.16 / 3.40 / 2.77 / 3.32** | 161.9 | 0.84 | **161.1** | yes, Spark's feet |
+| 12 Bottom domes as feet (Spark 3 Dec): the bottom ring's domes 75 deg down, a 15 deg outward splay | 677.5 | -0.6 | 6.97 | 2.45 (2.12 / 0.33) | 3.16 / 3.40 / 2.77 / 3.32 | 161.9 | 0.84 | 161.1 | yes, Spark's feet |
+| 13 Domes sunk into the nodes (Spark 3 Dec): every dome and seat half its height into its node, the nodes pulled in (final) | **668.6** | -8.9 | **7.10** | **2.47 (2.10 / 0.37)** | **3.01 / 3.32 / 2.79 / 3.27** | 162.4 | 0.79 | **152.3** | yes, Spark's sunk domes |
 | Dome-first concept (reference, beside 10) | 645.6 | -49.3 vs 10 | 7.50 | 2.11 (2.00 / 0.11) | 2.57 / 3.29 / 2.79 / 3.29 | 99.3 | 0.66 | 142.7 | no, shell open, probes reach the props, prop keep-out 6.75 |
 
-Final against the baseline: 144.6 g lighter, hover 4.95 to 6.97 min (+41 %), thrust blocked 6.88 to 2.45 % (below the discs 5.79 to 2.12, above 1.09 to 0.33), T4 worst 3.02 to 3.16 m/s, mean 3.32 to 3.40, worst corner 2.55 to 2.77, top 3.09 to 3.32. The first elastic mode is 162 Hz (156 before), the camera mount 162 Hz.
+Final against the baseline: 153.5 g lighter, hover 4.95 to 7.10 min (+43 %), thrust blocked 6.88 to 2.47 % (below the discs 5.79 to 2.10, above 1.09 to 0.37), T4 worst 3.02 to 3.01 m/s, mean 3.32 to 3.32, worst corner 2.55 to 2.79, top 3.09 to 3.27. The first elastic mode is 162 Hz (156 before), the camera mount 162 Hz.
 
-Cage (nodes, cage rods, domes): 292.1 to 161.1 g (191.2 at step 10), under Spark's 199 g. That is 23.8 % of the take-off mass, against the research's 20 % (about 136 g) target (`duet/research/cage_structure.md`). Only the dome-first concept reaches it, and it fails the gates (below).
+**Print layers (3 Dec).** Every number in this table is without the frame model's print-layer rule, as the baseline was run. With it on (`duet/tests/layers.py`: each printed part's sockets and bars take the between-layer strength along its own build direction) the final build reads T4 2.47 / 2.99 / 2.79 / 2.89 and T3 0.79: the worst becomes the straight-down hit, the rear arm socket on the core (P3-CS3) bending across the core's layers. Every printed part stays under 1 between its layers (worst the core, 0.37, `duet/results/layers_scout.json`).
+
+Cage (nodes, cage rods, domes): 292.1 to 152.3 g (191.2 at step 10), under Spark's 199 g. That is 22.8 % of the take-off mass, against the research's 20 % (about 136 g) target (`duet/research/cage_structure.md`). Only the dome-first concept reaches it, and it fails the gates (below).
+
+## Domes sunk (Spark 3 Dec)
+
+Spark: "i also feel like the bumpers stick out too much, no way thats optimal, lets test different orientations to see whcih is better i think we should make rods shoprter and the numper sink into the nodes more if you know what i mean".
+
+**Method.** `duet/scout/domestudy.py` builds each try with `shapes.py` (frame model, downwash, the T6 gates, the sensors, the stance) and adds how far each crown stands proud: past the tube line (the hull of the cage node centres less a rod's radius) and past its own node's hub, M from the posed meshes. The bottom ring stays the feet (75 down) in every try. Sinking moves the dome and its seat in along the dome's axis by a share of the dome's height (crown to the seat's apex); the node's collars and rods cut slots up into the dome, open at its foot, so it still slides on (`DOME_SINK`). The rows: `duet/results/scout_domes_study.json`, and `weight_ladder.json` ("domes pass").
+
+| Try | Mass g | Hover min | T4 worst / mean / corner / top m/s | T3 | Proud of the tube line / of the node mm | Crush stroke mm | Side-down hits on a cap % | Size mm |
+|---|---|---|---|---|---|---|---|---|
+| Step 12 (centred on the node) | 677.5 | 6.97 | 3.16 / 3.40 / 2.77 / 3.32 | 0.84 | 18.4 / 16.3 | 7.7 to 10.4 | 81 | 343 x 336 x 141 |
+| Top ring on the cage's surface normal | 677.6 | 6.97 | 3.17 / 3.40 / 2.76 / 3.32 | 0.84 | 18.4 / 16.3 | 7.7 to 10.4 | 81 | 343 x 336 x 141 |
+| Snapped to the nearest main direction | 674.0 | 7.02 | 3.28 / 3.56 / 2.75 / 3.42 | 0.85 | 18.4 / 16.3 | 7.7 to 10.4 | 29 | 340 x 336 x 139 |
+| Top ring straight up | 672.3 | 7.04 | 1.40 / 2.86 / 1.00 / 3.19 | 0.89 | 18.4 / 16.3 | 7.7 to 10.2 | 28 | 336 x 328 x 141 |
+| Sunk 1/3 | 671.9 | 7.05 | 2.90 / 3.35 / 2.77 / 3.30 | 0.81 | 16.6 / 12.9 | 7.7 to 10.4 | 81 | 340 x 332 x 136 |
+| Sunk 1/2 | 669.5 | 7.09 | 2.99 / 3.36 / 2.78 / 3.28 | 0.79 | 15.9 / 11.2 | 7.7 to 10.4 | 81 | 338 x 330 x 133 |
+| Sunk 2/3 | 667.6 | 7.11 | 2.80 / 3.29 / 2.62 / 3.28 | 0.77 | 15.3 / 9.5 | 7.0 to 9.5 | 81 | 337 x 328 x 131 |
+| **Sunk 1/2, nodes pulled in (pick)** | 668.6 | 7.10 | 3.01 / 3.32 / 2.79 / 3.27 | 0.79 | 15.9 / 11.2 | 7.7 to 10.4 | 81 | 336 x 326 x 130 |
+
+**Orientation.** The cage's surface normal is within 4 deg of the axes the domes already had: the same numbers within 0.01 m/s. Snapping them to the nearest main direction saves 3.5 g of cap and reads better in the frame model, but its dome law is the same in every direction, and a hit 10 to 50 deg below the horizontal then meets a bottom dome on its cap in 29 % of directions, not 81: the rest land on a rim. Straight up leaves the top corners to the rods (corner hit 2.77 to 1.00 m/s). The current orientation stays.
+
+**Depth.** Sinking costs no stroke while the node's hub stays under the seat's apex: 1/3 and 1/2 keep the full 7.7 to 10.4 mm of crush, 2/3 lifts the hub over the apex and takes 0.7 mm (corner hit 2.77 to 2.62 m/s). Half the height is the deepest that keeps it, and takes 5.1 mm off how far each crown stands past its node (16.3 to 11.2) and 8 g of dome and seat.
+
+**Shorter rods.** With the domes in, the nodes come in until the 12 mm prop keep-out binds (it reads 12.45): top square 148 to 146, top ring z 43 to 40, bottom ring 136 to 134. The cage rods lose 114 mm (1.0 g), the drone ends 336 x 326 x 130 mm (6 x 10 x 11 smaller), the footprint 296 x 274 mm and the tip-over angle 67.1 deg.
+
+**Pick: sunk 1/2, nodes pulled in.** Against step 12: -8.9 g, hover 6.97 to 7.10 min, T4 -0.16 / -0.08 / +0.03 / -0.05 m/s (the worst is still the rear face hit on the tie B3-CQr), T3 0.84 to 0.79, camera 24.9 to 20.8 mm inside the hull (optical flow 52.0 to 47.1), the ball 103 mm, cage first 18.1 mm. Two side nodes (B1, B5) print with full collars from the hub (+0.15 g each): there the sunk seat's ring closed a pocket under two socket necks that the solid gate reads as a sealed void.
 
 ## Feet (Spark 3 Dec)
 
@@ -162,8 +190,10 @@ It is 49 g lighter, blocks less and crashes about as well, but it fails the gate
 - **Keel back:** +0.02 / 0.00 / +0.05.
 - **Materials and CF pods:** 0.00 / +0.07 / +0.01.
 - **Box case (step 11):** +0.34 / +0.28 / +0.15 (top +0.27).
+- **Feet (step 12):** +0.02 / 0.00 / 0.00.
+- **Sunk domes (step 13):** -0.16 / -0.08 / +0.03 (top -0.05).
 
-The worst is now the rear face hit: the rear tie B3-CQr at 3.14 m/s; the flat drop onto the 8 bottom domes reads 3.29 (step 10: the nose-side top corner, T6-B7, at 2.80).
+The worst is the rear face hit: the rear tie B3-CQr at 3.01 m/s; the flat drop onto the 8 bottom domes reads 3.13 (step 10: the nose-side top corner, T6-B7, at 2.80). With the print-layer rule on, the straight-down hit is the worst at 2.47 (the rear arm socket on the core, P3-CS3).
 
 ## What changed, step by step (1 to 6)
 
@@ -188,26 +218,26 @@ Spark: "a quick way to connect and disconnect to switch new batteries, the xt60 
 
 **Holding** (hand calculations, E, PCTG yield about 45 MPa): at the worst survivable keel-first hit (about 480 N) each barb takes 240 N (8 MPa shear, 20 MPa root), the front keeper 40 MPa (the weakest piece), the rear webs 24 MPa.
 
-## Final checks (`duet/results/scout_duet.mesh.json`, `scout_duet.json`; step 12)
+## Final checks (`duet/results/scout_duet.mesh.json`, `scout_duet.json`; step 13)
 
-**Solid gate:** 0 fails on 38 printed parts (22 files), all on the 180 bed.
+**Solid gate:** 0 fails on 38 printed parts (25 files), all on the 180 bed.
 
 **Gates (`system_check` t6) pass:**
 - Shell closed: 51 cage rods, mirror symmetric.
-- Cage first: 23.0 mm (the pack, straight down).
+- Cage first: 18.1 mm (the pack, straight down).
 - Probes: 5.66 mm, 0 failures.
-- CG: 0.15 mm off the thrust axis, pack in.
-- Camera field cone open; camera 24.9 mm and optical flow 52.0 mm inside the hull (`duet/results/sensors/inside_scout.json`).
-- Prop keep-out: body 12.05, cage 13.31 (rule 12).
+- CG: 0.16 mm off the thrust axis, pack in.
+- Camera field cone open; camera 20.8 mm and optical flow 47.1 mm inside the hull (`duet/results/sensors/inside_scout.json`).
+- Prop keep-out: body 12.05, cage 12.45 (rule 12).
 
-**Fits:** 0.1 mm³, under tolerance. **Swap path:** clear, 14.8 mm (`swapcheck.json`, the cartridge outline down through the bottom ring). **Landing:** on the bottom domes, 10.2 mm ahead of the next part (node B5) on the worst tilt checked. **Stance:** 8 feet touch a flat floor within 0.5 mm, footprint 301 x 281 mm, tip-over 65.9 deg (pack in), the floor taken 15 deg off the feet's crowns at most, 4.0 to 5.9 mm of crush before the contact leaves a cap.
+**Fits:** 0.1 mm³, under tolerance. **Swap path:** clear, 14.8 mm (`swapcheck.json`, the cartridge outline down through the bottom ring). **Landing:** on the bottom domes, 9.8 mm ahead of the next part (node B5) on the worst tilt checked. **Stance:** 8 feet touch a flat floor within 0.5 mm, footprint 296 x 274 mm, tip-over 67.1 deg (pack in), the floor taken 15 deg off the feet's crowns at most, 4.2 to 5.9 mm of crush before the contact leaves a cap.
 
 **Frame model:**
-- T1 677.5 g, CG 0.15 mm; T2 T/W 5.62, hover 152.9 W, 6.97 min.
-- T3 worst 0.84: R0-T6, Euler, corner hit 35 g on UB7 alone.
-- T4 worst 3.16 m/s (B3-CQr, dir (-1.00 +0.00 +0.00)), mean 3.40, corners 2.77, top 3.32.
-- T5 first mode 162 Hz; camera 162 Hz; FC 3901 Hz.
-- Downwash 2.45 % of hover thrust (below the discs 2.12, above 0.33).
+- T1 668.6 g, CG 0.16 mm; T2 T/W 5.69, hover 150.2 W, 7.1 min.
+- T3 worst 0.79: R0-T6, Euler, corner hit 35 g on UB7 alone.
+- T4 worst 2.47 m/s (P3-CS3, dir (+0.00 +0.00 -1.00)), mean 2.99, corners 2.79, top 2.89. Print-layer rule on (`duet/tests/layers.py`); without it 3.01 / 3.32 / 2.79 / 3.27. Every printed part under 1 between its layers: 0 fails on 23 checked, worst the core 0.37 (socket B3-CQr (j end) end moment).
+- T5 first mode 162 Hz; camera 162 Hz; FC 3932 Hz.
+- Downwash 2.47 % of hover thrust (below the discs 2.10, above 0.37).
 
 **Ball probe** (`duet/results/sensors/ball_scout.json`): the largest ball that reaches the camera is 103 mm (step 10: 68).
 
