@@ -1,28 +1,26 @@
 """Fit-test coupons for every mounting interface on the Duet Scout (Spark, 3 Dec: "Let's do a coupon for all parts on the scout
-to make sure our mounting is correct"; "If you don't have certain parts dimensions say so").
+to make sure our mounting is correct"; "If you don't have certain parts dimensions say so"; "i would like to print coupons for
+the scout camera and body stack so i can check fitting first"; the socket clearance bars first: "make sure the nodes are made so
+it's possible to slide in").
 
 Each coupon is only the mounting feature, with the least material that keeps its true shape, in the material the real part is
 planned in, oriented flat for the Bambu A1 mini (largest flat face it can stand on down, then turned to the smallest footprint).
 Most are cut straight out of the printed part's own mesh (the file in duet/scout/meshes/ that the assembly lists) with a box
 round the feature, so the coupon is exactly the drawn geometry; a fresh piece is built only where a cut cannot hold the
-feature (the rod socket block). Every feature is located from the build itself: the in-memory model from design.balanced()
-(node positions, socket axes, the swap's own parameters and functions) and the bought parts' envelopes in the assembly, never
-from coordinates typed in here, so the script reruns unchanged after the cage is reshaped.
+feature (the socket clearance bars). Every feature is located from the build's own record (duet/scout/scout_duet.assembly.json:
+the mounts, the sockets, the parts' meshes in pose; scout_duet.frame.json: the nodes), never from coordinates typed in here, so
+the script reruns unchanged after the cage is reshaped.
 
 Every coupon must read PASS on `python3 nox/solid_check.py <stl>` on the exact file written; a FAIL is fixed in the cut or the
 geometry here, never on the mesh. Each one lists every bought-part dimension its fit depends on, where that number comes from
 and its tag (P measured, spec maker datasheet or drawing, listing store page, E estimated); `confirmed` is true only when every
-one is P or spec.
+one is P or spec. The bumper study's own node and dome coupons (duet/bumpers/coupons/) are listed, not rebuilt.
 
 Run (repo root): python3 -m duet.scout.coupons  -> duet/scout/coupons/<nn>_<name>.stl, coupons.json, README.md
-Coupons are numbered in build order; a text names another coupon as {#key}, filled with its number when written. Files left in
-coupons/ from an earlier set (a coupon that went with its part) are removed.
-
-The strap build (step 14, Spark 3 Dec: the pack on a velcro strap, slid in from below) has no cartridge: the six latch, cone and
-XT60 coupons go and one strap-tray coupon takes their place (the tray's front end with the strap's channel, and the XT60
-panel plate).
+Coupons are numbered in print order (00 the socket clearance bars, first); a text names another coupon as {#key}, filled with
+its number when written. Files left in coupons/ from an earlier set are removed.
 """
-import json, os, subprocess, sys
+import json, os, re, subprocess, sys
 import numpy as np
 import trimesh
 import manifold3d as mf
@@ -32,26 +30,29 @@ ROOT = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, ROOT)
 from duet.lib import geom as G                                  # noqa: E402
 from duet.lib import materials as MATS                         # noqa: E402
-from duet.lib import domegeo as DGL                            # noqa: E402
-from duet.lib.design import SECTIONS, _drop_null_shells        # noqa: E402
 from duet.scout import design as S                              # noqa: E402
-from duet.scout import domes_geo as DG2                         # noqa: E402
+from duet.scout import mounts as MT                             # noqa: E402
 
 OUT = os.path.join(HERE, "coupons")
 ASSEMBLY = os.path.join(HERE, "scout_duet.assembly.json")
+FRAME = os.path.join(HERE, "scout_duet.frame.json")
+SCREWS = os.path.join(ROOT, "duet", "results", "scout_screws.json")
+BUMPER_COUPONS = os.path.join(ROOT, "duet", "bumpers", "coupons")
 RATE_MM3_S, PLATE_MIN, SUPPORT_FILL = 4.0, 6.0, 0.15            # print time (E), as duet/tests/printability.py
-HEAD_PROBE = dict(r=2.0, depth=2.2)                             # an M2 screw head's room under the motor pad (E: measure yours)
 CONFIRMED_TAGS = ("P", "spec")
+STEP = 0.05                                                      # the clearance bars' step (Spark 3 Dec)
+BARS = {3.0: 3.10, 6.0: 6.10}                                    # tube OD: the first bar's bore; 7 bars each (to 3.40 / 6.40)
 
 # ---------------------------------------------------------------- where each bought-part number comes from (the citations)
 SRC = dict(
-    dimM="nox/dimensions.md M (mounting interfaces of bought parts, 22 Oct research)",
+    dimM="nox/dimensions.md M (mounting interfaces of bought parts)",
     dimA="nox/dimensions.md A (bought hardware, Scout)",
     dimH="nox/dimensions.md H (FC, Radxa, flow sensor)",
-    tube="DragonPlate 0.125 x 0.072 in pultruded tube page, duet/research/carbon_tubes.json picks.scout (maker's nominal; not bought yet)",
+    maker="maker check, research 54e36d3e (3 Dec)",
+    tube3="the 3.0 x 1.5 x 300 pultruded tube (Spark 3 Dec: resized to 3 mm; maker's nominal OD)",
     tube64="CLAUDE.md hard rules (Spark 27 Oct, the socket coupons: bore 6.2 fits the 6 mm tube, OD + 0.3 was loose)",
-    v5cam="duet/baseline/scout_v5.assembly.json camera row ('36 square, 18 deep (E)'); design.py CAM",
-    sg90="design.py tilt servo envelope; the SG90 datasheet is linked in duet/research/propulsion_and_parts.md ref 39, its numbers are not in the repo",
+    head="Spark's head library (noxen parts/scout_v5_head_lib.py): the DORHEA SG90 listing (Amazon B0DFKPVRC2) and the typical drawing",
+    hw="duet/scout/mounts.py HW (head d, head h: ISO 4762 / 7380 / 7089 nominal, E for the bag screws)",
 )
 
 
@@ -65,6 +66,16 @@ def dim(part, dimension, value_mm, source, tag, note=None):
 # ---------------------------------------------------------------- mesh helpers
 def to_mf(t):
     return mf.Manifold(mf.Mesh(vert_properties=np.asarray(t.vertices, np.float32), tri_verts=np.asarray(t.faces, np.uint32)))
+
+
+def to_tm(solid):
+    """the coupon's trimesh, zero-volume slivers a cut can leave dropped as manifold components (dropped from the trimesh, a
+    mesh can come out open)"""
+    comps = solid.decompose()
+    keep = [q for q in comps if abs(q.volume()) >= 0.01]
+    if keep and len(keep) < len(comps):
+        solid = mf.Manifold.compose(keep)
+    return G.to_trimesh(solid)
 
 
 def intersect(a, region):
@@ -84,22 +95,6 @@ def bought_box(rows, name):
     """a bought part's envelope (its box in the assembly): lo, hi"""
     b = part_mesh(rows, name).bounds
     return b[0], b[1]
-
-
-def section_holes(t, origin, normal):
-    """the holes a plane section shows: [(centre xyz, diameter)] (diameter from the hole's area)"""
-    s = t.section(plane_origin=origin, plane_normal=normal)
-    if s is None:
-        return []
-    p2, T = s.to_2D()
-    out = []
-    for poly in p2.polygons_full:
-        for ring in poly.interiors:
-            from shapely.geometry import Polygon
-            q = Polygon(ring)
-            c = (T @ np.array([q.centroid.x, q.centroid.y, 0.0, 1.0]))[:3]
-            out.append((c, 2.0 * np.sqrt(q.area / np.pi), q))
-    return out
 
 
 def rot_to_down(n):
@@ -140,9 +135,13 @@ def down_face(t, min_area=20.0):
     return best
 
 
-def orient(t):
-    """largest flat face it can stand on down, then turned about z to the smallest footprint; min corner on the bed at x y 0"""
-    n, area = down_face(t)
+def orient(t, down=None):
+    """`down` (a direction in the piece's frame) or the largest flat face it can stand on down, then turned about z to the
+    smallest footprint; min corner on the bed at x y 0"""
+    if down is None:
+        n, area = down_face(t)
+    else:
+        n, area = np.asarray(down, float) / np.linalg.norm(down), 0.0
     m = t.copy()
     R = np.eye(4); R[:3, :3] = rot_to_down(n)
     m.apply_transform(R)
@@ -184,464 +183,568 @@ def solid_check(path):
     return ("PASS" if ok else "FAIL"), line[len(path):].strip()[:600]
 
 
+def obox(o, ex, ey, ez, lo, hi):
+    return MT.obox(o, ex, ey, ez, lo, hi)
+
+
+# ---------------------------------------------------------------- 00: the socket clearance bars
+def clearance_block(sockets):
+    """one plate, four rows (front to back): the 3 mm bores lying (mouths out of the front edge), the 3 mm bores standing, the
+    6 mm bores standing, the 6 mm bores lying (mouths out of the back edge); 7 bores a row, BORE = 3.10 .. 3.40 and 6.10 .. 6.40
+    in 0.05 steps, left (1 dot) to right (7 dots). A standing bore is cut as the build cuts a socket whose axis is near the
+    print's vertical (BORE, the 0.6 x 45 lead-in, a 1.0 vent through its floor); a lying one as the build cuts one 45 deg or more
+    off it (BORE + 0.1 with a flat-topped teardrop, its flat 0.1 over the circle, up; the lead-in; a 1.0 vent through the
+    blind end). Raised dots (1.4 across, 0.5 high) on the plate beside each bore count it."""
+    depth = {}
+    for od in BARS:
+        ds = sorted(s["depth"] for s in sockets if abs(s["tube_od"] - od) < 0.1)
+        depth[od] = round(float(np.median(ds)), 1) if ds else (12.0 if od < 4 else 18.0)
+    base_t, wall, gap, mark = 2.0, 2.0, 3.0, 9.0                  # plate, walls, between bores, the dots' strip
+    pitch = {od: 2 * ((BARS[od] + 6 * STEP + S.BORE_FLAT) / 2 + wall + 0.25) + gap for od in BARS}
+    width = max(7 * pitch[od] for od in BARS) + 2.0
+    solids, cuts, dots, rows_ = [], [], [], []
+
+    def dots_at(x, y, n):                                        # n dots in two columns, 1.8 apart
+        for k in range(n):
+            cx, cy = x + (k % 2 - 0.5) * 1.8, y + (k // 2 - 1.5) * 1.8
+            dots.append(G.cyl([cx, cy, base_t - 0.01], [cx, cy, base_t + 0.5], 0.7, seg=16))
+
+    y = 0.0
+    for od, lying, out_ in ((3.0, True, -1), (3.0, False, 0), (6.0, False, 0), (6.0, True, 1)):
+        bores = [round(BARS[od] + STEP * k, 2) for k in range(7)]
+        L = depth[od]
+        if lying:
+            rmax = (bores[-1] + S.BORE_FLAT) / 2
+            hb = 2 * rmax + 2 * wall + 0.35                       # the bar's height: wall under the bore, 2.25 over its flat
+            Lb = L + 2.0                                          # 2.0 blind end
+            if out_ < 0:                                          # the front row: mouths at y 0, dots behind the blind end
+                y0, y1, ym = 0.0, Lb, y + Lb + mark / 2
+            else:
+                y0, y1, ym = y + mark, y + mark + Lb, y + mark / 2
+            for k, b in enumerate(bores):
+                x = 1.0 + pitch[od] * (k + 0.5)
+                r = (b + S.BORE_FLAT) / 2
+                zc = base_t + wall + rmax
+                solids.append(G.box([x - rmax - wall, y0, base_t - 0.01], [x + rmax + wall, y1, base_t + hb]))
+                ya, yb = (y0 - 1.0, y0 + L) if out_ < 0 else (y1 - L, y1 + 1.0)       # the bore, from its floor out the mouth
+                ym_ = y0 if out_ < 0 else y1                                           # the mouth's plane
+                hw = max(r * (np.sqrt(2.0) - 1.0) - 0.1, 0.15)
+                cuts.append(G.hull([G.cyl([x, ya, zc], [x, yb, zc], r, seg=32),
+                                    G.box([x - hw, min(ya, yb), zc + r + 0.09], [x + hw, max(ya, yb), zc + r + 0.1])]))
+                cuts.append(G.cyl([x, ym_ - out_ * S.CHAMFER, zc], [x, ym_ + out_ * 1.0, zc], r, r + S.CHAMFER + 1.0, seg=32))
+                blind = (y0 + L, y1 + 1.0) if out_ < 0 else (y0 - 1.0, y0 + 2.0)        # the vent through the blind end
+                cuts.append(G.cyl([x, blind[0], zc], [x, blind[1], zc], S.VENT_D / 2, seg=12))
+                dots_at(x, ym, k + 1)
+            y = max(y1, ym + mark / 2)
+            rows_.append(dict(row=f"{od:g} mm, lying", bores=bores, cut_d=[round(b + S.BORE_FLAT, 2) for b in bores], depth=L,
+                              note="cut as the build cuts a lying socket: BORE + 0.1, flat-topped teardrop up, lead-in, vent"))
+        else:
+            rmax = bores[-1] / 2 + wall
+            yc = y + mark + rmax
+            for k, b in enumerate(bores):
+                x = 1.0 + pitch[od] * (k + 0.5)
+                r = b / 2
+                top = base_t + L
+                solids.append(G.cyl([x, yc, base_t - 0.01], [x, yc, top], r + wall, seg=48))
+                cuts.append(G.cyl([x, yc, base_t], [x, yc, top + 1.0], r, seg=48))
+                cuts.append(G.cyl([x, yc, top - S.CHAMFER], [x, yc, top + 1.0], r, r + S.CHAMFER + 1.0, seg=48))
+                cuts.append(G.cyl([x, yc, -1.0], [x, yc, base_t + 0.5], S.VENT_D / 2, seg=12))
+                dots_at(x, y + mark / 2, k + 1)
+            y = yc + rmax
+            rows_.append(dict(row=f"{od:g} mm, standing", bores=bores, cut_d=bores, depth=L,
+                              note="cut as the build cuts a standing socket: BORE, lead-in, vent through the floor"))
+    plate = G.box([0.0, 0.0, 0.0], [width, y + 1.0, base_t])
+    block = G.diff(G.union([plate] + solids + dots), cuts)
+    return block, rows_, depth
+
+
 # ---------------------------------------------------------------- the coupons
 def build_coupons():
-    D, props, p = S.balanced()
-    a = json.load(open(ASSEMBLY))
+    a = json.load(open(ASSEMBLY)); F = json.load(open(FRAME))
     rows = {r["name"]: r for r in a["parts"]}
-    stale = []
-    for name in ("motor pod 1", "core", "pack cartridge", "head frame", "camera cradle", "node T0"):   # the files are this build
-        if name not in rows:
-            continue
-        if abs(abs(part_mesh(rows, name).volume) - abs(D.solids[name].volume)) > 1e-3 * abs(D.solids[name].volume):
-            stale.append(name)
-    C = p["CORE"]
-    x0, x1, cy, z0, z1 = S.core_x0(p), C["x1"], C["y"], C["z0"], C["z1"]
-    xs, L, W, zt, zb, walls, SW = S.swap_geom(p)
+    nodes = {n: np.asarray(x, float) for n, x in zip(F["node_names"], F["nodes"])}
+    p = S.P
+    M = a["mounts"]
+    socks = a["sockets"]["list"]
+    sc = json.load(open(SCREWS)) if os.path.exists(SCREWS) else None
+    C = p["CORE"]; cy, z0, z1 = C["y"], C["z0"], C["z1"]
     core = part_mesh(rows, "core"); core_m = to_mf(core)
-    if not S.STRAP:
-        cart = part_mesh(rows, "pack cartridge"); cart_m = to_mf(cart)
+    cb = core.bounds
     out = []
 
-    # 01 motor pad: pod 1's pad with every hole, what sits within the screw heads' depth under it, and one arm socket
-    pod = part_mesh(rows, "motor pod 1")
-    c = D.nodes["P0"]["p"]
+    # 00 socket clearance bars (fresh): first in the print list
+    block, brows, depth = clearance_block(socks)
+    out.append(dict(
+        key="socket_clearance", name="Socket clearance bars (print first)", parent=None, material="pctg", solid=block, first=True,
+        checks="Print it in the cage's own filament (plain PCTG) and settings. Scuff the tube ends as for gluing, then find, in "
+               "each row, the smallest bore the tube slides into by hand to the bottom: that is BORE (design.py BORE: the "
+               "standing rows set it; the lying rows show the +0.1 teardrop is enough). The dots count the bar: n dots = "
+               "3.05 + 0.05 n (3 mm rows) or 6.05 + 0.05 n (6 mm rows).",
+        mates="3.0 x 1.5 carbon tube (scuffed), 6 x 4 carbon tube (scuffed)",
+        cut="built fresh: four rows of 7 bores, " + "; ".join(f"{r['row']} {r['bores'][0]:.2f} .. {r['bores'][-1]:.2f}, {r['depth']:g} deep"
+                                                       for r in brows),
+        layout="front to back: 3 mm lying (mouths at the front edge), 3 mm standing, 6 mm standing, 6 mm lying (mouths at the "
+               "back edge); left to right 1 to 7 dots",
+        measured=dict(rows=brows, socket_depth_mm=depth, build_bore=dict((f"{k:g}", v) for k, v in S.BORE.items()),
+                      lying_plus=S.BORE_FLAT, chamfer=S.CHAMFER, vent_d=S.VENT_D),
+        dims=[dim("carbon tube 3.0 x 1.5", "outside diameter", 3.0, SRC["tube3"], "spec", "scuffed it may come out 0.02 under"),
+              dim("carbon tube 6 x 4", "outside diameter", 6.0, SRC["tube64"], "P")]))
+
+    # 01 motor pad: pod 1's pad with every hole, the washer recesses and the tool paths under it (all of the pod inside the
+    # pad's rim, down to the hub's bottom), and its steepest arm socket
+    pod = part_mesh(rows, "motor pod 1"); pod_m = to_mf(pod)
+    c = nodes["P0"]
+    mlo, mhi = bought_box(rows, "motor 1 (ECO II 2004)")
+    mc = (mlo + mhi) / 2
     pad_top = p["PROP_Z"] - p["MOTOR_H"]; pad_bot = pad_top - p["PAD_T"]
-    k_, u_, sec_ = min(D.dirs_at("P0", printed=False), key=lambda d: d[1][2])     # the steepest socket (stands up when printed)
-    stop = D.stops[(k_, "P0")]
-    ro = sec_["bore"] / 2 + p["SOCKET_WALL"]
-    sock = G.cyl(c - u_ * 1.0, c + u_ * (stop + sec_["depth"] + 1.0), ro + 0.5)
-    pod_m = to_mf(pod)
-    # how much under the pad to keep: the first that passes the gate. A flat cut just under the pad grazes the near-flat
-    # floor-rod collars and leaves feather wedges, so first the whole hub, trimmed round the pad's rim (that cut meets each
-    # other collar across its axis), then flat cuts as fallbacks
+    ps = [s for s in socks if s["part"] == "motor pod 1"]
+    s_ = min(ps, key=lambda s: s["axis"][2])
+    u_ = np.asarray(s_["axis"], float); at = np.asarray(s_["at"], float)
+    ro = s_["bore"] / 2 + 2.25
+    sock = G.cyl(c - u_ * 1.0, at + u_ * (s_["depth"] + 1.0), ro + 0.5)
     hub_bot = float(pod.bounds[0][2]) - 1.0
     variants = [("down to the hub's bottom, the other sockets trimmed at the pad's rim",
-                 intersect(pod_m, G.union([G.cyl([c[0], c[1], hub_bot], [c[0], c[1], pad_top + 1.0], p["PAD_R"] + 0.5), sock])))]
-    for under in (HEAD_PROBE["depth"] + 0.8, HEAD_PROBE["depth"] + 0.3, HEAD_PROBE["depth"] + 1.3, HEAD_PROBE["depth"] + 1.8, HEAD_PROBE["depth"]):
-        region = G.union([G.cyl([c[0], c[1], pad_bot - under], [c[0], c[1], pad_top + 1.0], p["PAD_R"] + 0.5), sock])
-        variants.append((f"{under:.1f} mm under the pad, cut flat", intersect(pod_m, region)))
-    holes = [h for h in section_holes(pod, [c[0], c[1], pad_top - p["PAD_T"] / 2], [0, 0, 1]) if h[1] < 4.0]
-    hc = np.array([h[0][:2] for h in holes])
-    side = float(np.mean([np.linalg.norm(hc[i] - hc[j]) for i in range(len(hc)) for j in range(i + 1, len(hc))
-                          if np.linalg.norm(hc[i] - hc[j]) < 14.0])) if len(hc) == 4 else None
-    head = {}
-    for pname in ("motor pod 1", "motor pod 2"):                 # pods 3 and 4 are their mirrors
-        pm = part_mesh(rows, pname)
-        pc = D.nodes["P0" if pname.endswith("1") else "P1"]["p"]
-        hh = [h for h in section_holes(pm, [pc[0], pc[1], pad_top - p["PAD_T"] / 2], [0, 0, 1]) if h[1] < 4.0]
-        res = []
-        for h in hh:
-            pts = np.array([[h[0][0] + r * np.cos(t), h[0][1] + r * np.sin(t), z]
-                            for r in np.linspace(0.0, HEAD_PROBE["r"], 5) for t in np.linspace(0, 2 * np.pi, 16, endpoint=False)
-                            for z in np.linspace(pad_bot - HEAD_PROBE["depth"], pad_bot - 0.1, 6)])
-            res.append(round(100.0 * float(pm.contains(pts).mean()), 1))
-        head[pname] = res
+                 intersect(pod_m, G.union([G.cyl([mc[0], mc[1], hub_bot], [mc[0], mc[1], pad_top + 1.0], p["PAD_R"] + 0.5), sock])))]
+    for extra in (1.0, 2.0):
+        variants.append((f"as above, the rim {p['PAD_R'] + 0.5 + extra:g}",
+                         intersect(pod_m, G.union([G.cyl([mc[0], mc[1], hub_bot], [mc[0], mc[1], pad_top + 1.0], p["PAD_R"] + 0.5 + extra), sock]))))
+    holes = []
+    if sc:
+        holes = [r for r in sc["motor_holes"]["table"] if r["hole"].startswith("motor 1 ")]
+    pads = a.get("motor_pads", {}).get("pod 1", {})
     out.append(dict(
-        key="motor_pad", name="Motor pad (pod 1)", parent="motor pod 1", material="pctg_cf", variants=variants,
-        checks="An ECO II 2004 bolts flat on the pad with four M2 screws (12 x 12), the shaft end clears the relief, every screw "
-               "head has room under the pad, and a 3.175 tube slides into the arm socket for the epoxy fit in PCTG-CF.",
-        mates="EMAX ECO II 2004 motor, 4 x M2 screws, 3.175 x 1.83 carbon tube",
-        cut=f"the pad with its holes and shaft relief, what sits under it where the screw heads go ({{variant}}), and the steepest of the pod's "
-            f"{len(D.dirs_at('P0', printed=False))} arm sockets",
-        measured=dict(hole_pattern_mm=None if side is None else round(side, 2), hole_d_mm=[round(h[1], 2) for h in holes]),
-        head_room_blocked_pct=head,
-        dims=[dim("EMAX ECO II 2004", "base screw pattern, 4 x M2 on a square", 12.0, SRC["dimM"] + ", ECO II row ('spec / listing')", "spec",
-                  f"drawn {side:.2f} on the mesh" if side else None),
+        key="motor_pad", name="Motor pad (pod 1)", parent="motor pod 1", material=p.get("POD_MAT", "pctg_cf"), variants=variants,
+        checks="An ECO II 2004 sits flat on the pad; each of the four M2 x 6 SHCS goes up from below through its washer "
+               "(6 x 0.5) and the pad into the motor's base. Check: the washer drops into its recess (6.6 across, 2.8 deep) "
+               "flat on the pad's underside, the head clears the recess wall, and a 1.5 hex key reaches each head straight "
+               "from below past the hub and its sockets (the build checks 4 across and 60 long). The shaft end clears the "
+               "relief, and the 3.0 tube slides into the arm socket.",
+        mates="EMAX ECO II 2004 motor, 4 x M2 x 6 SHCS, 4 x M2 washer 6 x 0.5, 1.5 hex key, 3.0 x 1.5 carbon tube",
+        cut="the pad with its holes, recesses and shaft relief, everything of the pod inside the pad's rim down to the hub's "
+            f"bottom ({{variant}}), and the steepest of the pod's {len(ps)} arm sockets ({s_['member']})",
+        measured=dict(pattern_turned_deg=pads.get("pattern_deg"), plan_margin_mm=pads.get("plan_margin_mm"),
+                      holes=[dict(hole=h["hole"], head_room_clear=h["head_room_clear"], path_clear_mm=h["path_clear_mm"],
+                                  path_need_mm=h["path_need_mm"], pass_=h["pass_"]) for h in holes],
+                      all_16_pass=None if not sc else sc["motor_holes"]["pass_"]),
+        dims=[dim("EMAX ECO II 2004", "base screw pattern, 4 x M2 on a 12 x 12 square (16.97 diagonal)", 12.0, SRC["dimM"] + ", ECO II row", "spec"),
               dim("EMAX ECO II 2004", "base screw size (M2)", 2.0, SRC["dimM"], "spec"),
-              dim("EMAX ECO II 2004", "thread depth in the motor base (M2 x 5 through the pad leaves this much)", 5.0 - p["PAD_T"],
-                  "design.py pod note ('M2 x 5'); no maker number in the repo", "E"),
-              dim("EMAX ECO II 2004", "boss or clip under the base (the pad's shaft relief, diameter; 3.0 deep)", 7.2,
-                  "design.py pod shaft relief; no maker drawing in the repo", "E"),
-              dim("EMAX ECO II 2004", "bell diameter (the pad stays inside it)", 2 * p["MOTOR_R"],
-                  "design.py MOTOR_R; " + SRC["dimM"] + " Q6 open (listings give 24.7 x 19.2 without saying which is the diameter)", "E"),
-              dim("M2 screw", "head room under the pad (probe diameter; 2.2 deep)", 2 * HEAD_PROBE["r"], "a probe, not a screw: measure your M2 heads", "E"),
-              dim("carbon tube 3.175 x 1.83", "outside diameter (socket bore %.2f)" % sec_["bore"], p["CARBON"]["struct"]["od"], SRC["tube"], "spec")]))
+              dim("EMAX ECO II 2004", "thread depth in the motor base (M2 x 6 through 2.5 of pad and 0.5 of washer leaves 3.0)", 3.0,
+                  "not published (maker check): measure the base's threads", "E"),
+              dim("EMAX ECO II 2004", "boss or clip under the base (the pad's shaft relief O6.0)", 6.0, "not published: measure", "E"),
+              dim("M2 x 6 SHCS", "head O3.8 x 2.0 (ISO 4762)", 3.8, SRC["hw"], "spec"),
+              dim("M2 washer 6 x 0.5", "outside diameter (recess O6.6)", 6.0, SRC["hw"] + "; not bought yet", "E"),
+              dim("carbon tube 3.0 x 1.5", f"outside diameter (socket bore {s_['bore']:.2f})", 3.0, SRC["tube3"], "spec")]))
 
-    # 02 FC mount: the deck under the FC's footprint, its four posts and holes, from the deck's underside to the board
+    # 02 BODY STACK: the core's middle, floor to the FC's post tops, over the Radxa's length: its four 6 x 6 posts with their
+    # pilots and webs, the heatsink's air, the FC's four O10 posts with the insert bores, the deck's windows over the Radxa's screws
+    rbox = np.asarray(M["radxa"]["box"], float)
     flo, fhi = bought_box(rows, "FC MicoAir743 AIO")
-    region = G.box([flo[0] - 4.5, -cy - 0.5, z1 - 2.0], [fhi[0], cy + 0.5, flo[2]])
-    piece = intersect(core_m, region)
-    fc_holes = [h for h in section_holes(core, [0, 0, flo[2] - 1.0], [0, 0, 1])
-                if h[1] < 4.0 and flo[0] <= h[0][0] <= fhi[0] and flo[1] <= h[0][1] <= fhi[1]]
-    hx = sorted({round(h[0][0], 2) for h in fc_holes}); hy = sorted({round(h[0][1], 2) for h in fc_holes})
-    rlo, rhi = bought_box(rows, "Radxa Zero 3W")
-    under = [h for h in fc_holes if rlo[0] <= h[0][0] <= rhi[0] and rlo[1] <= h[0][1] <= rhi[1]]
-    nut_room = round(float((z1 - 2.0) - rhi[2]), 2) if under else None
+    xa_, xb_ = rbox[0][0] - 4.0, rbox[1][0] + 4.0
+    variants = []
+    for zlo in (z0, z0 - 0.5, z0 + 0.5, z0 - 1.0):
+        region = G.box([xa_, -cy - 1.0, zlo], [xb_, cy + 1.0, flo[2] + 0.5])
+        variants.append((f"cut flat at z {zlo:g} (the floor's underside {z0:g})", intersect(core_m, region)))
+    rad = M["radxa"]; fcm = M["fc"]
     out.append(dict(
-        key="fc_mount", name="FC mount (core deck)", parent="core", material="pctg", solid=piece,
-        checks="The MicoAir743 sits on the four posts at its 25.5 x 25.5 holes with M3 screws through them, at the drawn height, "
-               "with nothing else of the deck touching its underside.",
-        mates="MicoAir743 AIO flight controller, 4 x M3 screws (and grommets, if used)",
-        cut="the core's deck under the FC's 36 x 36 footprint (its rear bar whole), the grid bars and the four posts",
-        measured=dict(hole_pattern_mm=[round(hx[-1] - hx[0], 2) if len(hx) > 1 else None, round(hy[-1] - hy[0], 2) if len(hy) > 1 else None],
-                      hole_d_mm=[round(h[1], 2) for h in fc_holes], post_top_over_deck_mm=round(float(flo[2] - z1), 2),
-                      room_under_deck_over_radxa_mm=nut_room, holes_over_radxa=len(under)),
-        dims=[dim("MicoAir743 AIO", "mounting hole pattern (square)", 25.5, SRC["dimM"] + " and H (MicoAir spec)", "spec",
-                  f"drawn {hx[-1] - hx[0]:.2f} x {hy[-1] - hy[0]:.2f} on the mesh" if len(hx) > 1 else None),
-              dim("MicoAir743 AIO", "mounting hole size (M3)", 3.0, SRC["dimM"], "spec"),
-              dim("MicoAir743 AIO", "board size (square)", fhi[0] - flo[0], SRC["dimM"], "spec"),
-              dim("MicoAir743 AIO", "grommet height under the board (the build sets the board straight on the posts)", 0.0,
-                  SRC["dimM"] + " Q1 open: grommet size not published", "E"),
-              dim("MicoAir743 AIO", "tallest part on the board's underside (room over the grid bars)",
-                  float(flo[2] - (z1 + 1.8)), "not in the repo (design.py: grid top 0.2 under the post tops)", "E")]))
+        key="body_stack", name="Body stack: Radxa and FC (core)", parent="core", material="pctg", variants=variants, marked="body stack",
+        checks="The Radxa Zero 3W (component side up, ports out of the -y side) sits on its four 6 x 6 posts and takes four "
+               "M2.5 x 6 pan heads down through its holes into the 2.2 pilots, driven through the deck's windows; the "
+               "Heatsink 5519A on it leaves %.1f of air under the FC's posts; the MicoAir743 sits on the four O10 posts at 25.5 "
+               "x 25.5, an M3 heat-set insert in each (set with the iron first), four M3 x 8 from above. Check the ports clear "
+               "the rail and the USB-C and microSD can be reached." % rad["air_over_heatsink_mm"],
+        mates="Radxa Zero 3W + Heatsink 5519A, 4 x M2.5 x 6 pan head; MicoAir743 AIO, 4 x M3 x 8 SHCS, 4 x M3 heat-set insert (Ruthex)",
+        cut="the core between 4 behind the Radxa and 4 ahead of it, rail to rail, from the floor to the FC's post tops ({variant})",
+        measured=dict(radxa_holes=rad["holes"], radxa_board_underside_z=rad["board_underside_z"], radxa_posts=rad["posts"],
+                      heatsink_air_mm=rad["air_over_heatsink_mm"], fc_posts=fcm["posts"], fc_pattern=fcm["pattern"]),
+        dims=[dim("Radxa Zero 3W", "board 65 x 30, PCB 1.6", 65.0, SRC["dimH"] + " (Radxa STEP)", "spec"),
+              dim("Radxa Zero 3W", "holes O2.82 (M2.5) on 57.85 x 22.85", 57.85, SRC["dimH"], "spec"),
+              dim("Heatsink 5519A", "plate 55 x 19 x 2 and its pad (top 4.66 over the PCB as drawn)", 4.66,
+                  "retailer listing (maker check: 5519A); thickness with the pad not published: measure", "E"),
+              dim("MicoAir743 AIO", "mounting holes 25.5 x 25.5, O3 (M3)", 25.5, SRC["dimM"] + " and H (MicoAir spec)", "spec"),
+              dim("MicoAir743 AIO", "board 36 x 36", 36.0, SRC["dimM"], "spec"),
+              dim("MicoAir743 AIO", "grommets (none drawn: their height is not published)", None, SRC["dimM"] + " Q1", "E"),
+              dim("M3 heat-set insert (Ruthex)", "O4.0 bore, 5.7 long", 4.0, "nox/parts-list.md (Ruthex, on hand)", "spec"),
+              dim("M2.5 x 6 pan head", "head O4.5 x 1.6", 4.5, SRC["hw"], "E")]))
 
-    # 03 flow sensor shelf: the shelf the MTF-02P is taped under and its root block into the core's floor
-    lo, hi = bought_box(rows, "flow MTF-02P")
-    region = G.union([G.box([x1 - 4.5, lo[1] - 1.5, hi[2]], [hi[0] + 1.5, hi[1] + 1.5, hi[2] + 2.0]),
-                      G.box([x1 - 4.5, lo[1] - 1.5, hi[2]], [x1, hi[1] + 1.5, z0 + 2.0])])
-    piece = intersect(core_m, region)
-    pb = G.to_trimesh(piece).bounds
+    # 03 flow drawer: the MTF-02P's drawer under the front of the floor (walls, lips, rear stop with the plug's slot, the tie's
+    # slots) and the front plate's skin it hangs from
+    fl = M["flow"]; fb = np.asarray(fl["box"], float)
+    variants = []
+    for zt in (z0 + 2.0, z0 + 3.0, z0 + 1.5):
+        region = G.box([C["x1"] - 2.0, fb[0][1] - 3.5, fb[0][2] - 2.5], [fb[1][0] + 1.5, fb[1][1] + 3.5, zt])
+        variants.append((f"cut at the front plate's outer 2.0 and {zt - z0:g} over the floor's underside", intersect(core_m, region)))
     out.append(dict(
-        key="flow_shelf", name="Flow sensor shelf (core)", parent="core", material="pctg", solid=piece,
-        checks="The MTF-02P board tapes flat under the shelf with its whole back on it, windows facing down, and its plug can "
-               "still be reached and pulled with the board taped on.",
-        mates="MicoAir MTF-02P flow sensor (tape)",
-        cut="the shelf and its root block into the core's floor, cut flat at the shelf's underside (the keel tie node below is left off)",
-        measured=dict(shelf_past_core_mm=[round(float(pb[1][0] - x1), 1), round(float(pb[1][1] - pb[0][1]), 1)],
-                      build_envelope_mm=[round(float(v), 2) for v in (hi - lo)]),
-        dims=[dim("MicoAir MTF-02P", "board length", 22.0, SRC["dimA"] + " ('board 22 x 16, 8 tall (P, spec 6.5 CHECK)'); spec 21.6 in M", "P",
-                  "the build's envelope is %.1f x %.1f x %.1f, neither the P nor the spec size; the shelf fits both" % tuple(hi - lo)),
-              dim("MicoAir MTF-02P", "board width", 16.0, SRC["dimA"] + "; spec 16 in M", "P"),
-              dim("MicoAir MTF-02P", "mounting (no holes: tape)", None, SRC["dimM"], "spec"),
-              dim("MicoAir MTF-02P", "plug position and side (a plug on the board's back would stop it taping flat)", None,
-                  "not in the repo", "E")]))
+        key="flow_drawer", name="Flow sensor drawer (core)", parent="core", material="pctg", variants=variants,
+        checks="The MTF-02P slides in from the front, windows down, on the two 1.0 lips, until its SH1.0 plug end meets the rear "
+               "stop with the plug's lead up through the stop's slot; one 2.5 mm zip tie through the two slots at the front end "
+               "holds it. Check the windows are fully clear of the lips.",
+        mates="MicoAir MTF-02P, its SH1.0-4P lead, one 2.5 mm zip tie",
+        cut="the drawer, its stop and the floor and front plate it hangs from ({variant})",
+        measured=dict(box=fl["box"], plug=fl["plug"]),
+        dims=[dim("MicoAir MTF-02P", "board 21.6 x 16 x 6.5", 21.6, SRC["maker"] + " (MicoAir drawing)", "spec"),
+              dim("MicoAir MTF-02P", "SH1.0-4P plug on the rear short edge, 1.0 overhang", 1.0,
+                  "repo reading of the maker drawing (an image): measure", "E")]))
 
-    # 04 camera cradle and 05 head frame: both are all mounting feature, so each is the whole part
-    cam = p["CAM"]
+    # 04 strap tray front end and the XT60W pocket
+    PM, ST = a["pack_mount"], p["STRAP"]
+    X1 = PM["pack_box"]["max"][0]; zt_ = PM["pack_box"]["max"][2]
+    zg = zt_ - ST["guide"]
+    xw = a["xt60w"]; xlo, xhi = np.asarray(xw["box"][0], float), np.asarray(xw["box"][1], float)
+    variants = []
+    for top in (3.0, 2.0, 4.0, 5.0):
+        region = G.box([X1 - ST["end_bar"] - 2.0, -cy - 3.0, min(zg, xlo[2]) - 2.5], [xhi[0] + 3.5, cy + 3.0, z0 + top])
+        variants.append((f"cut {top:g} mm over the floor's underside", intersect(core_m, region)))
+    XW = p["XT60W"]
+    out.append(dict(
+        key="strap_tray_xt60w", name="Strap tray front end and XT60W pocket (core)", parent="core", material="pctg", variants=variants,
+        checks="The pack's front end slides up between the two front corner guides (%.2f clear a side for the 32 wide pack, "
+               "1.0 for the listing's 35.5) onto the ceiling bar with the 1 mm anti-slip strip on it; the 20 mm strap threads "
+               "through the channel between the ribs (%.0f wide) over the bar; the XT60W (drone side) presses up into its "
+               "pocket (0.2 a side) to the 2.0 lip, its leads up through the floor's slot, then is bonded (J-B Weld); the "
+               "pack's XT60 plugs into it from below." % (ST.get("c_y", ST["c"]), 2 * ST["rib_y"][0]),
+        mates="4S 1500 pack end, 20 mm hook-and-loop strap, 1 mm anti-slip strip, XT60W-M (drone side), the pack's XT60",
+        cut="the core's underside from behind the front ceiling bar to past the XT60W pocket: the guides, the bar, the ribs and "
+            "the channel, the pocket and its gussets, the floor over them ({variant})",
+        measured=dict(xt60w_pocket=xw["box"], face_z=xw["face_z"], guide_gap_mm=ST.get("c_y", ST["c"]),
+                      guides_apart_mm=round(2 * (PM["pack_box"]["max"][1] + ST.get("c_y", ST["c"])), 2), channel_mm=2 * ST["rib_y"][0]),
+        dims=[dim("4S 1500 pack", "width (between the guides)", PM["pack_box"]["max"][1] * 2,
+                  SRC["dimA"] + " 70 x 32 x 33 (P); the Zeee listing (Amazon B07Y68JX7H) 70 x 35.5 x 36.5, 176.7 g", "P",
+                  "the listing's is 3.5 wider: the guides take both"),
+              dim("4S 1500 pack", "height (strip to the strap under it)", p["PACK"]["H"], SRC["dimA"] + " (P); listing 36.5", "P"),
+              dim("hook-and-loop strap", "width", ST["w"], "design.py STRAP; to buy, no listing picked yet", "E"),
+              dim("hook-and-loop strap", "thickness (the channel's depth over the bar)", ST["s_t"], "design.py STRAP; not measured", "E"),
+              dim("XT60W-F", "housing 20.2 x 15.5 x 8.1, pair 33.0", XW["L"], SRC["maker"] + " (Amass XT60W manual)", "spec"),
+              dim("XT60W-M (drone side)", "housing (taken as the -F's 20.2 x 15.5 x 8.1)", XW["L"], "not published (maker check): measure", "E")]))
+
+    # 05 core rear: the UBEC's tray, the light switch's pocket under it and the XR2's sleeve inside the rear plate
+    ub = np.asarray(M["ubec"]["box"], float); sw = np.asarray(M["switch"]["box"], float); xr = np.asarray(M["xr2"]["cavity"], float)
+    lo_ = np.minimum(np.minimum(ub[0], sw[0]), xr[0]); hi_ = np.maximum(np.maximum(ub[1], sw[1]), xr[1])
+    variants = []
+    for gx in (2.5, 3.0, 2.2):
+        region = G.box([lo_[0] - gx, -16.5, lo_[2] - 3.5], [hi_[0] + gx, 16.5, max(hi_[2], ub[1][2] + 2.5) + 0.5])
+        variants.append((f"{gx:g} round the three pockets", intersect(core_m, region)))
+    out.append(dict(
+        key="core_rear", name="Core rear: UBEC tray, switch and XR2 (core)", parent="core", material="pctg", variants=variants,
+        checks="The UBEC lies flat in the open tray off the rear plate (0.15 a side, on a strip of foam tape) and two 2.5 mm zip "
+               "ties go round its rear end through the floor's four slots; the light switch presses up into its pocket with its lever out "
+               "the back slot; the XR2 Nano drops upright into its sleeve and snaps under the two 0.6 lips, its tower antenna "
+               "standing free toward the rear plate's slot.",
+        mates="ZTW UBEC 8A G2 (or the 5 V 5 A UBEC on hand), the light switch, RadioMaster XR2 Nano, 2 x 2.5 mm zip ties",
+        cut="the rear plate and the tray, pocket and sleeve on it ({variant})",
+        measured=dict(ubec=M["ubec"]["box"], switch=M["switch"]["box"], xr2=M["xr2"]["cavity"]),
+        dims=[dim("UBEC 5 V", "48 x 22 x 7, 14 g", 48.0, M["ubec"]["src"] + "; the parts list's on-hand UBEC is not named: measure", "E"),
+              dim("light switch", "body 4 x 8 x 4.5", 4.0, "not named (E)", "E"),
+              dim("RadioMaster XR2 Nano", "16 x 12 x 6 with the tower antenna", 16.0, SRC["maker"] + " (RadioMaster)", "spec")]))
+
+    # 06 12 V step-down pocket on the front plate
+    bb = np.asarray(M["buck"]["box"], float)
+    variants = []
+    for gx in (2.0, 3.0):
+        region = G.box([C["x1"] - gx, bb[0][1] - 3.0, bb[0][2] - 2.5], [bb[1][0] + 3.0, bb[1][1] + 3.0, bb[1][2] + 0.5])
+        variants.append((f"the front plate's outer {gx:g}", intersect(core_m, region)))
+    out.append(dict(
+        key="buck_pocket", name="12 V step-down pocket (core)", parent="core", material="pctg", variants=variants,
+        checks="The 12 V step-down drops into its open-top pocket on the front plate (0.15 a side), one zip tie over it. Only "
+               "needed if the FC has no 12 V pad.",
+        mates="Mini-360 class 12 V step-down (to buy), one 2.5 mm zip tie",
+        cut="the pocket and the front plate's skin under it ({variant})",
+        measured=dict(box=M["buck"]["box"]),
+        dims=[dim("12 V step-down", "17 x 11 x 4 (Mini-360 class)", 17.0, "not bought: E", "E")]))
+
+    # 07 / 08 rear joint: one strut's lap (the rear foot's outer tongue, the core's inner tongue with its two insert bores)
+    if "rear foot B3" in rows and a.get("rear_foot"):
+        R = p["REAR_PRINTED"]; jt = a["rear_foot"]["joints"][0]
+        b = nodes[R["node"]]; q = nodes[jt["tie"]]
+        L = float(np.linalg.norm(q - b)); u = (q - b) / L
+        ez = np.array([0.0, 0.0, 1.0]) - u * u[2]; ez /= np.linalg.norm(ez)
+        n_in = np.asarray(jt["n_in"], float)
+        d0, d1 = jt["lap"]; ts, tc, hw = jt["strut_tongue_mm"], jt["core_tongue_mm"], jt["width_mm"] / 2
+        foot_m = to_mf(part_mesh(rows, "rear foot B3"))
+        variants = []
+        for back in (14.0, 16.0, 12.0):
+            region = obox(b, u, n_in, ez, [d0 - back, -(ts + tc) / 2 - 6.0, -hw - 6.0], [d1 + 1.0, (ts + tc) / 2 + 6.0, hw + 6.0])
+            variants.append((f"{back:g} of the strut behind the lap", intersect(foot_m, region)))
+        out.append(dict(
+            key="rear_joint_strut", name=f"Rear joint: strut tongue (rear foot, {jt['tie']} side)", parent="rear foot B3",
+            material="pctg", variants=variants,
+            checks="The strut's tongue lies on the core's tongue (coupon {#rear_joint_core}) with 0.1 between their faces, the "
+                   "two 3.4 holes over the two inserts; two M3 x 10 SHCS from outside pull them together. Check the screws "
+                   "bottom in the inserts before the heads, and the lap has no rock.",
+            mates="core tongue (coupon {#rear_joint_core}), 2 x M3 x 10 SHCS",
+            cut="the strut's tongue and its taper and the bar behind it ({variant})",
+            measured=dict(joint=jt),
+            dims=[dim("M3 x 10 SHCS", "head O5.5 x 3.0", 5.5, SRC["hw"], "spec")]))
+        variants = []
+        for fwd in (11.0, 12.0, 10.0):
+            region = obox(b, u, n_in, ez, [d0 - 1.0, -(ts + tc) / 2 - 1.0, -hw - 1.0], [L - fwd, (ts + tc) / 2 + 3.0, hw + 1.0])
+            variants.append((f"the tongue to {fwd:g} short of {jt['tie']}", intersect(core_m, region)))
+        out.append(dict(
+            key="rear_joint_core", name=f"Rear joint: core tongue ({jt['tie']} side)", parent="core", material="pctg", variants=variants,
+            checks="Two M3 heat-set inserts (Ruthex, O4.0 through pilots) set flush with the iron; the strut's tongue (coupon "
+                   "{#rear_joint_strut}) bolts on with two M3 x 10. Pull the pair apart by hand: nothing moves.",
+            mates="strut tongue (coupon {#rear_joint_strut}), 2 x M3 heat-set insert, 2 x M3 x 10 SHCS",
+            cut="the core's tongue from the lap's start to short of the lug ({variant})",
+            measured=dict(joint=jt),
+            dims=[dim("M3 heat-set insert (Ruthex)", "O4.0 bore, 5.7 long", 4.0, "nox/parts-list.md (Ruthex, on hand)", "spec")]))
+
+    # CAMERA: the head frame and the camera cradle, whole (both are all mounting feature): one coupon, two files on one plate
+    hd = M["head"]
     cradle = part_mesh(rows, "camera cradle")
     clo, chi = bought_box(rows, "camera Arducam 12MP (metal case)")
-    arms = cradle.vertices[cradle.vertices[:, 0] > clo[0] + 0.5]          # the arms, ahead of the back plate
-    arm_gap = 2.0 * float(np.abs(arms[:, 1]).min()) if len(arms) else None
-    slo, shi = bought_box(rows, "tilt servo SG90")
+    cam = p["CAM"]
+    camdims = [dim("Arducam B030401 (metal case)", "case 36 x 36 x 19.5 (the rails 0.6 a side)", cam["W"], "not published (maker check): measure", "E"),
+               dim("Arducam B030401 (metal case)", "the case's two side screws (rail slots at 5..12 from its back)", None, "not published: measure", "E"),
+               dim("Arducam B030401", "board 32 x 32 x 1.6", 32.0, SRC["maker"] + " (Arducam)", "spec")]
+    sgdims = [dim("DORHEA SG90 (B0DFKPVRC2)", "body 22.8 x 12.5, ears 27.7 apart (pilots slotted +-0.5)", hd["sg90"]["holes"], SRC["head"], "E"),
+              dim("DORHEA SG90", "ear tabs at 6.0 .. 8.5 under the output face", 8.5, SRC["head"], "E"),
+              dim("SG90 horn (single arm)", "hub O7, arm 6.6 x 1.5 to r 16, 4.2 off the output face", 16.0, SRC["head"], "E")]
     out.append(dict(
-        key="camera_cradle", name="Camera cradle (whole part)", parent="camera cradle", material="pctg",
-        solid=to_mf(cradle), measured=dict(arm_gap_mm=None if arm_gap is None else round(arm_gap, 2),
-                                           case_width_mm=round(float(chi[1] - clo[1]), 2)),
-        checks="The Arducam's metal case drops between the arms (0.6 a side) against the back plate, and an M2 pin through the "
-               "right arm turns it in the head frame's cheek.",
-        mates="Arducam 12MP USB camera (metal case), M2 pivot pin, SG90 horn (not drawn)",
-        cut="the whole part (it is all mounting feature)",
-        dims=[dim("Arducam 12MP USB (metal case)", "case width (the arms are %.2f apart)" % (arm_gap or 0.0), cam["W"], SRC["v5cam"], "E"),
-              dim("Arducam 12MP USB (metal case)", "case height", cam["H"], SRC["v5cam"], "E"),
-              dim("Arducam 12MP USB (metal case)", "case depth (v5 said 18)", cam["L"], SRC["v5cam"], "E"),
-              dim("Arducam 12MP USB (metal case)", "case screw holes (the cradle has none: the case is not fixed)", None, "not in the repo", "E"),
-              dim("SG90 servo", "horn and its screw on the cradle's left arm (not drawn)", None, SRC["sg90"], "E"),
-              dim("M2 pin", "pin diameter (holes 2.2)", 2.0, "M2 nominal", "spec")]))
+        key="head", name="Head: frame (saddle) + camera cradle, round the DORHEA SG90 and the Arducam", parent="head frame",
+        material="pctg", marked="camera",
+        pieces=[("frame", to_mf(part_mesh(rows, "head frame")), "head frame"), ("cradle", to_mf(cradle), "camera cradle")],
+        checks="One coupon, two files on one plate, both whole parts (all mounting feature). The frame: the DORHEA SG90 "
+               "(Amazon B0DFKPVRC2, the one Spark bought) sits against the two ear bosses with its shaft on the tilt axis and two "
+               "of its bag's ear self-tappers go -y into the 1.6 pilots (slotted +-0.5 for clones 27.2 to 28 apart); the 6 x 4 "
+               "boom and the two 3.0 truss tubes slide into their sockets. The cradle: with the horn on the spline (its own centre "
+               "screw, on the bench) and its arm pointing down, the cradle goes down over the servo, the horn's arm into the +y "
+               "arm's channel, two M1.6 x 6 self-tappers from +y into it; the M3 x 6 from -y through the idler boss into the "
+               "frame's 3.3 journal. The Arducam case slides in between the rails (0.6 a side) under the bar until its back meets "
+               "the arms' front ends, its two side screws through the rails' slots. Nod it by hand -20 (down) to +45 (up): nothing touches.",
+        mates="DORHEA SG90 with its horn and bag screws (ears, horn centre, 2 x M1.6 x 6), Arducam B030401 in its metal case, "
+              "M3 x 6 SHCS (idler), 6 x 4 tube (boom), 3.0 x 1.5 tube (truss)",
+        cut="the whole frame and the whole cradle (both are all mounting feature)",
+        measured=dict(tilt_axis=hd["tilt_axis"], ear_holes_z=hd["ear_holes_z"], horn_screws_z=hd.get("horn_screws_z"),
+                      horn_arm=hd.get("horn_arm", "up"), nod_deg=hd["nod_deg"], nod_sweep_mm3=hd.get("nod_sweep_mm3"),
+                      rails_apart_mm=round(2 * (MT.SO - 2.0), 2), case_width_mm=round(float(chi[1] - clo[1]), 2),
+                      servo="DORHEA SG90, Amazon B0DFKPVRC2 (2 pack), Spark 3 Dec; his v5 note and the parts list name a Miuzei "
+                            "B0FGQ432JP (CHECK)"),
+        dims=sgdims + camdims + [dim("M1.6 x 6 self-tapping", "the horn's screws (bag)", 1.6, "the SG90's bag (E)", "E"),
+                                 dim("carbon tube 6 x 4", "outside diameter (socket bore 6.2)", 6.0, SRC["tube64"], "P"),
+                                 dim("carbon tube 3.0 x 1.5", "outside diameter (socket bore 3.2)", 3.0, SRC["tube3"], "spec")]))
+
+    # 11 LED clip (all four are this file or its mirror's twin)
     out.append(dict(
-        key="head_frame", name="Head frame (whole part)", parent="head frame", material="pctg",
-        solid=to_mf(part_mesh(rows, "head frame")),
-        checks="The SG90 sits on the saddle with its shaft on the cradle's pivot line, the M2 pin fits the cheek, and the 6 x 4 "
-               "boom and the two 3.175 truss tubes slide into their sockets for the epoxy fit.",
-        mates="SG90 servo, M2 pivot pin, 6 x 4 carbon tube (boom), 3.175 x 1.83 carbon tube (truss rods), camera cradle (coupon {#camera_cradle})",
-        cut="the whole part (it is all mounting feature)",
-        dims=[dim("SG90 servo", "body as placed, along x (the build's envelope is %.1f x %.1f x %.1f)" % tuple(shi - slo), shi[0] - slo[0], SRC["sg90"], "E"),
-              dim("SG90 servo", "output shaft on the tilt axis (height over the saddle)", cam["zc"] - slo[2], SRC["sg90"], "E"),
-              dim("SG90 servo", "ear screws (the saddle is flat, none drawn)", None, SRC["sg90"], "E"),
-              dim("6 x 4 carbon tube", "outside diameter (socket bore 6.2)", 6.0, SRC["tube64"], "P"),
-              dim("carbon tube 3.175 x 1.83", "outside diameter (socket bore %.2f)" % SECTIONS["c_struct"]["bore"], p["CARBON"]["struct"]["od"], SRC["tube"], "spec"),
-              dim("M2 pin", "pin diameter (hole 2.2)", 2.0, "M2 nominal", "spec")]))
+        key="led_clip", name="LED clip (whole part)", parent="LED clip left 1", material="pctg",
+        solid=to_mf(part_mesh(rows, "LED clip left 1")),
+        checks="The C-clip snaps onto a 3.0 tube (bore %.2f) and the usmile LED (O11 x 26) pushes into its ring (O11.3, 2.0 "
+               "wall), lens forward; a drop of CA holds it if it turns." % M["leds"]["at"][0]["clip_bore"],
+        mates="usmile 12 V 1.5 W LED (O11 x 26), 3.0 x 1.5 carbon tube",
+        cut="the whole part",
+        dims=[dim("usmile LED head light", "O11 x 26, 5 g", 11.0, SRC["maker"] + " (usmile listing)", "E"),
+              dim("carbon tube 3.0 x 1.5", "outside diameter", 3.0, SRC["tube3"], "spec")]))
 
-    if S.STRAP:
-        # the strap tray's front end (step 14): the front corner guides the pack slides up between, the front ceiling bar, the two
-        # ribs with the strap's channel between them, the floor they hang from, and the XT60's panel plate with its cutout and
-        # screw holes
-        PM, ST = D.extra["pack_mount"], p["STRAP"]
-        X1 = PM["pack_box"]["max"][0]; zt_ = PM["pack_box"]["max"][2]; xt = ST["xt"]
-        zg = zt_ - ST["guide"]
-        lo, hi = bought_box(rows, "XT60E1-M (drone side)")
-        variants = []
-        for top in (3.0, 2.0, 4.0, 5.0):
-            region = G.box([X1 - ST["end_bar"] - 2.0, -cy - 3.0, zg - 0.5], [hi[0] + 3.0, cy + 3.0, z0 + top])
-            variants.append((f"cut {top:g} mm over the floor's underside", intersect(core_m, region)))
-        xt_holes = [h for h in section_holes(core, [0, 0, z0 - 1.0], [0, 0, 1]) if 1.8 < h[1] < 2.6 and lo[0] - 2 <= h[0][0] <= hi[0] + 2]   # the two M2 holes (2.2)
-        xt_sp = round(float(np.linalg.norm(xt_holes[0][0] - xt_holes[1][0])), 2) if len(xt_holes) == 2 else None
-        cut_ = [h for h in section_holes(core, [0, 0, z0 - 1.0], [0, 0, 1]) if h[1] >= 4.0 and lo[0] - 2 <= h[0][0] <= hi[0] + 2]
-        cb = cut_[0][2].bounds if cut_ else None
-        SW = p["SWAP"]; fx, fy, fz = SW["xt_flange"]; px, py, pz = SW["plug"]
-        out.append(dict(
-            key="strap_tray_xt60", name="Strap tray front end and XT60 panel plate", parent="core", material="pctg", variants=variants,
-            checks="The pack's front end slides up between the two front corner guides (%.2f clear a side for the measured 32 wide "
-                   "pack, 1.0 for the listing's 35.5) onto the ceiling bar with "
-                   "the 1 mm anti-slip strip on it; the 20 mm strap threads through the channel between the ribs (%.0f wide) over the "
-                   "bar; the XT60E1-M screws up under the panel plate with its body through the cutout, and the pack's XT60 plugs "
-                   "into it from below." % (ST.get("c_y", ST["c"]), 2 * ST["rib_y"][0]),
-            mates="4S 1500 pack end, 20 mm hook-and-loop strap, 1 mm anti-slip strip, XT60E1-M panel plug and its 2 screws, the pack's XT60",
-            cut="the core's underside from behind the front ceiling bar to past the XT60 plate: the front corner guides, the bar, the "
-                "ribs and the channel, the floor and rails over them, the panel plate ({variant})",
-            measured=dict(screw_spacing_mm=xt_sp, screw_hole_d_mm=[round(h[1], 2) for h in xt_holes],
-                          xt60_cutout_mm=None if cb is None else [round(float(cb[2] - cb[0]), 2), round(float(cb[3] - cb[1]), 2)],
-                          guide_gap_mm=ST.get("c_y", ST["c"]), guides_apart_mm=round(2 * (PM["pack_box"]["max"][1] + ST.get("c_y", ST["c"])), 2),
-                          channel_mm=2 * ST["rib_y"][0]),
-            dims=[dim("4S 1500 pack", "width (between the guides)", PM["pack_box"]["max"][1] * 2, SRC["dimA"] + " gives 70 x 32 x 33 (P) without saying which side is the height; the Zeee listing (Amazon B07Y68JX7H, 70 x 35.5 x 36.5 L x W x H) puts the taller side as the height, so the build takes it 32 wide, and the guides stand 37.5 apart (the listing's 35.5 + 1 a side)", "E"),
-                  dim("4S 1500 pack", "height (strip to the strap under it)", p["PACK"]["H"], SRC["dimA"] + " (as above; the build takes it 33 tall; a taller pack takes more strap)", "E"),
-                  dim("hook-and-loop strap", "width", ST["w"], "design.py STRAP; parts list: to buy, no listing picked yet", "E"),
-                  dim("hook-and-loop strap", "thickness (the channel's depth over the bar)", ST["s_t"], "design.py STRAP; not measured", "E"),
-                  dim("XT60E1-M", "flange length", fy, SRC["dimM"] + " XT60 row ('flange 27.1 x 12.1 x 3.0')", "spec"),
-                  dim("XT60E1-M", "flange width", fx, SRC["dimM"], "spec"),
-                  dim("XT60E1-M", "flange screw spacing", SW["xt_screws"], SRC["dimM"], "spec", f"drawn {xt_sp} on the mesh" if xt_sp else None),
-                  dim("XT60E1-M", "flange screw size (holes drawn 2.2)", 2.0, SRC["dimM"] + " Q19 open: screw size not in the Amass sheet", "E"),
-                  dim("XT60E1-M", "body behind the flange (cutout drawn %.1f x %.1f)" % (px + 0.6, py + 0.6), py, SRC["dimM"] + " Q19 open: panel cutout not in the Amass sheet", "E"),
-                  dim("XT60 (pack lead)", "mating face", py, SRC["dimM"] + " XT60 row ('F face 15.5 x 8.1')", "spec")]))
-    else:
-        # 06 / 07 front latch: the cartridge's front end wall with its snap arm, barb and tab; the core's front keeper bar
-        g, t_, b_, kh, zc = SW["gap"], SW["arm_t"], SW["barb"], SW["keep_h"], SW["z_catch"]
-        pack = [dim("4S 1500 pack", "length", L, SRC["dimA"], "P"),
-                dim("4S 1500 pack", "height (top plate to sole)", p["PACK"]["H"], SRC["dimA"] + " gives 70 x 32 x 33 (P) without saying which side is the height; the build takes it 32 tall", "E"),
-                dim("4S 1500 pack", "width (between the end wall's sides)", W, SRC["dimA"] + " (as above; the build takes it 33 wide)", "E")]
-        xw = walls[1]
-        region = G.box([xs + L / 2 - 7.5, -W, zb - 10.0], [xw + 20.0, W, zt + 20.0])
-        out.append(dict(
-            key="cartridge_front_latch", name="Cartridge front end: snap arm", parent="pack cartridge", material="pctg",
-            solid=intersect(cart_m, region),
-            checks="The snap arm's barb rides over the core's front keeper (coupon {#core_front_keeper}) and clicks, holds when pulled, and lets go when "
-                   "the thumb tab is pushed in; the pack's end slides in between the top plate and the sole.",
-            mates="core front keeper (coupon {#core_front_keeper}), 4S 1500 pack end",
-            cut="the front end wall, its snap arm, barb and thumb tab, and 7.5 mm of the top plate and the sole",
-            dims=pack))
-        xb = xw + g + t_                                               # the arm's outer face; the keeper starts 0.5 beyond it
-        region = G.box([xb, -cy - 0.5, zc - kh - 0.5], [xb + b_ + 4.5, cy + 0.5, z0 + 6.0])
-        out.append(dict(
-            key="core_front_keeper", name="Core front keeper", parent="core", material="pctg", solid=intersect(core_m, region),
-            checks="The keeper bar is where the front snap arm (coupon {#cartridge_front_latch}) catches: the barb clicks over it and its catch face sits flat on top.",
-            mates="cartridge front end (coupon {#cartridge_front_latch})",
-            cut="the front keeper bar, its two posts, and the rails and floor they hang from",
-            dims=[]))
-
-        # 08 / 09 cone seat and guide fins: the cartridge's top plate with the female cone hub; the core's male cone and front fins
-        fin_x1 = xs + 25.0                                             # the front guide fins' front end (design.py swap_drone_side)
-        region = G.box([xs - 12.5, -W, zt - 0.5], [fin_x1 + 1.0, W, zt + 5.5])
-        out.append(dict(
-            key="cartridge_cone_hub", name="Cartridge cone hub plate", parent="pack cartridge", material="pctg",
-            solid=intersect(cart_m, region),
-            checks="The female cone hub drops onto the core's cone (coupon {#core_cone_fins}) and centres, and the top plate's edges slide between the "
-                   "guide fins (0.2 a side) past their lead-ins.",
-            mates="core cone and fins (coupon {#core_cone_fins})",
-            cut="the top plate from the hub to past the front guide fins, with the hub",
-            dims=[]))
-        yg = W / 2 + 2.0 + 0.2 + 2.0                                   # the fins' outer faces (design.py: 0.2 clear of the plate, 2.0 thick)
-        region = G.union([G.box([xs - 12.5, -cy - 0.5, zt - 3.5], [fin_x1 + 1.0, cy + 0.5, z0 + 6.0]),   # floor, rails, seat bar, cone
-                          G.box([xs - 12.5, -yg - 0.5, zt - 3.5], [fin_x1 + 1.0, yg + 0.5, z0 + 3.0])])  # the fins up to their tie into the
-                                                                       # rails (above that, outboard, is a keel tie's collar: left off)
-        out.append(dict(
-            key="core_cone_fins", name="Core cone and guide fins", parent="core", material="pctg", solid=intersect(core_m, region),
-            checks="The male cone under the floor seats in the cartridge's hub (coupon {#cartridge_cone_hub}) and the front guide fins take the top plate in.",
-            mates="cartridge cone hub plate (coupon {#cartridge_cone_hub})",
-            cut="the core's floor, rails and seat bar round the cone, the cone, and the front pair of guide fins",
-            dims=[]))
-
-        # 10 / 11 rear latch and power plug: the cartridge's rear end with its snap arm and the pack XT60's pocket; the core's rear
-        # holder with the panel XT60E1-M's flange bosses and cutout and the rear keeper
-        xp, (px, py, pz) = S.swap_plug_x(p), SW["plug"]
-        xw = walls[-1]
-        region = G.box([xw - 20.0, -W, zb - 10.0], [xp + px / 2 + 2.75, W, zt + 20.0])
-        out.append(dict(
-            key="cartridge_rear_latch_xt60", name="Cartridge rear end: snap arm and XT60 pocket", parent="pack cartridge", material="pctg",
-            solid=intersect(cart_m, region),
-            checks="The pack's XT60 clamps upright in the pocket, its leads pass down through the plate, and with the rear snap arm "
-                   "clicked onto the holder's keeper (coupon {#core_rear_holder_xt60e1}) the two XT60s are pushed fully together.",
-            mates="pack XT60 (female), core rear holder (coupon {#core_rear_holder_xt60e1}), 4S 1500 pack end",
-            cut="the rear end wall, its snap arm, barb and tab, the XT60 pocket, and the top plate and sole under it",
-            dims=pack + [dim("XT60 (pack lead)", "mating face, long side", py, SRC["dimM"] + " XT60 row ('F face 15.5 x 8.1')", "spec"),
-                         dim("XT60 (pack lead)", "mating face, short side", px, SRC["dimM"] + " XT60 row", "spec"),
-                         dim("XT60 (pack lead)", "body height from the plate to the face", pz, "design.py SWAP plug; no maker number in the repo", "E"),
-                         dim("XT60 (pack lead)", "solder cups and lead exit under the plug (the plate's lead cut)", None, "design.py; not in the repo", "E")]))
-        lo, hi = bought_box(rows, "XT60E1-M (drone side)")
-        ra = xw - g - t_ - b_ - 3.5                                    # the rear keeper's outer edge (design.py swap_drone_side)
-        region = G.box([ra - 1.0, -cy + 0.5, zc - kh - 0.5], [x0 + 2.0, cy - 0.5, hi[2] + 4.5])
-        piece = intersect(core_m, region)
-        xt_holes = [h for h in section_holes(core, [0, 0, hi[2] + 2.0], [0, 0, 1]) if h[1] < 4.0 and lo[0] - 2 <= h[0][0] <= hi[0] + 2]
-        xt_sp = round(float(np.linalg.norm(xt_holes[0][0] - xt_holes[1][0])), 2) if len(xt_holes) == 2 else None
-        fx, fy, fz = SW["xt_flange"]
-        out.append(dict(
-            key="core_rear_holder_xt60e1", name="Core rear holder: XT60E1-M and rear keeper", parent="core", material="pctg", solid=piece,
-            checks="The panel XT60E1-M screws up under the holder plate on its two bosses with its body through the cutout, and the "
-                   "rear keeper catches the cartridge's rear snap arm (coupon {#cartridge_rear_latch_xt60}) with the plugs mated.",
-            mates="XT60E1-M panel plug and its 2 screws, cartridge rear end (coupon {#cartridge_rear_latch_xt60})",
-            cut="the rear holder (plate, bosses, webs), the rear keeper on its posts, and the core's rear plate they hang from",
-            measured=dict(screw_spacing_mm=xt_sp, screw_hole_d_mm=[round(h[1], 2) for h in xt_holes]),
-            dims=[dim("XT60E1-M", "flange length", fy, SRC["dimM"] + " XT60 row ('flange 27.1 x 12.1 x 3.0')", "spec"),
-                  dim("XT60E1-M", "flange width", fx, SRC["dimM"], "spec"),
-                  dim("XT60E1-M", "flange thickness", fz, SRC["dimM"], "spec"),
-                  dim("XT60E1-M", "flange screw spacing", SW["xt_screws"], SRC["dimM"], "spec", f"drawn {xt_sp} on the mesh" if xt_sp else None),
-                  dim("XT60E1-M", "flange screw size (holes drawn 2.2)", 2.0, SRC["dimM"] + " Q19 open: screw size not in the Amass sheet", "E"),
-                  dim("XT60E1-M", "body behind the flange (cutout drawn %.1f x %.1f)" % (px + 0.6, py + 0.6), py, SRC["dimM"] + " Q19 open: panel cutout not in the Amass sheet", "E"),
-                  dim("XT60 pair", "engaged depth when the barbs click", SW["engaged"], "design.py SWAP engaged; not in the repo", "E")]))
-
-    # 12 rod sockets: one block with every socket kind the build uses, each standing up and lying down (fresh: no single part
-    # carries them all, and a cut socket would not stand)
-    kinds = sorted({m["section"] for m in D.members if not SECTIONS[m["section"]].get("printed")})
-    rows_k = []
-    for k in kinds:
-        s = SECTIONS[k]
-        wall = s["wall"]
-        rows_k.append((k, s["bore"], s["depth"], wall, s["d_out"], s["d_in"]))
-    base_t, gap = 2.0, 3.0
-    parts, x = [], 0.0
-    stand, lie = [], []
-    for k, bore, depth, wall, od, di in rows_k:                     # front row: collars standing on the plate, bore up
-        R = bore / 2 + wall
-        cx = x + R
-        stand.append((G.cyl([cx, R, 0.0], [cx, R, base_t + depth], R, seg=48), G.cyl([cx, R, base_t], [cx, R, base_t + depth + 1.0], bore / 2, seg=48)))
-        x = cx + R + gap
-    w_front = x - gap
-    y_back = 2 * max(r[1] / 2 + r[3] for r in rows_k) + gap
-    x = 0.0
-    for k, bore, depth, wall, od, di in rows_k:                     # back row: square bars lying on the bed, bore along +y, open at the back
-        w = bore + 2 * wall
-        Lb = depth + base_t
-        lie.append((G.box([x, y_back, 0.0], [x + w, y_back + Lb, w]),
-                    G.cyl([x + w / 2, y_back + base_t, w / 2], [x + w / 2, y_back + Lb + 1.0, w / 2], bore / 2, seg=48)))
-        x += w + gap
-    w_back = x - gap
-    plate = G.box([0.0, 0.0, 0.0], [max(w_front, w_back), y_back + 0.5, base_t])
-    block = G.diff(G.union([plate] + [s for s, _ in stand] + [s for s, _ in lie]), [h for _, h in stand] + [h for _, h in lie])
-    tube_dims = []
-    for k, bore, depth, wall, od, di in rows_k:
-        if di > 0 and abs(od - 6.0) > 0.5:
-            tube_dims.append(dim("carbon tube %.4g x %.3g" % (od, di), f"outside diameter ({k}: bore {bore:.2f}, depth {depth:g})", od, SRC["tube"], "spec"))
-        elif abs(od - 6.0) <= 0.5:
-            tube_dims.append(dim("6 x 4 carbon tube", f"outside diameter ({k}: bore {bore:.2f}, depth {depth:g})", od, SRC["tube64"], "P"))
-        else:
-            tube_dims.append(dim("carbon rod %.3g" % od, f"outside diameter ({k}: bore {bore:.2f}, depth {depth:g})", od, "SECTIONS (duet/lib/design.py)", "spec"))
-    out.append(dict(
-        key="rod_sockets", name="Rod socket block", parent=None, material="pctg", solid=block,
-        checks="Each carbon tube slides into its socket with room for epoxy, in a bore printed standing up and one printed lying "
-               "down (the two ways the cage nodes print them), at the depth and wall the build uses.",
-        mates="3.175 x 1.83 carbon tube, 6 x 4 carbon tube",
-        cut="built fresh from the build's socket sections (no one part has every kind, and a cut socket would not stand)",
-        layout="front row standing, back row lying, open ends at the back edge; left to right: " +
-               ", ".join(f"{k} (bore {b:.2f}, depth {d:g}, wall {w:g})" for k, b, d, w, _, _ in rows_k),
-        dims=tube_dims))
-
-    # 13 / 14 dome seat and dome: the seat cut from the node whose dome print file is used most (with one of its domes)
+    # 12 / 13 a bumper node and its dome from this build: the node that the most domes' file is used by
     dome_rows = [r for r in a["parts"] if r["name"].startswith("dome ")]
     count = {}
     for r in dome_rows:
         count.setdefault(os.path.basename(r["mesh"]), []).append(r["name"][5:])
     fname, nodes_ = max(count.items(), key=lambda kv: len(kv[1]))
     n = nodes_[0]
-    cn = D.nodes[n]["p"]; u = S.cap_dir(n, cn); th = D.extra["dome_half_angle_deg"][n]; rs = p["R_S"]
-    sh = DGL.shape(1.0e3, th, rs)
-    xf = sh["xb"] + DG2.FOOT
-    zr = max(sh["zb"] - 2.2, 0.5)                                  # the seat ring's underside (domes_geo.seat, t 2.2)
-    T4 = np.eye(4); T4[:3, :3] = G._rot_z_to(u); T4[:3, 3] = cn - u * D.extra["domes"][n].get("sink", 0.0)   # (a sunk seat, step 13)
-    node_m = to_mf(part_mesh(rows, f"node {n}"))
-    top = G.cyl([0, 0, zr], [0, 0, sh["apex"] + 1.0], xf, seg=96)           # the ring and the cone boss, whole
-    variants = []
-    for below in (2.0, 1.5, 2.5):                                  # under the ring: the root inside the boss's own radius
-        local = G.union([top, G.cyl([0, 0, zr - below], [0, 0, zr + 0.1], sh["xb"] + 0.3, seg=96)])
-        variants.append((f"cut {below:g} mm under the ring inside r {sh['xb'] + 0.3:.2f}", intersect(node_m, local.transform(T4[:3, :]))))
-    base = G.cyl([0, 0, zr - 4.0], [0, 0, zr - 1.9], xf, seg=96)    # last resort: the cut on a fresh 2.1 base disc
-    variants.append(("cut 2 mm under the ring on a fresh 2.1 base disc",
-                     G.union([intersect(node_m, G.union([top, G.cyl([0, 0, zr - 2.0], [0, 0, zr + 0.1], xf, seg=96)]).transform(T4[:3, :])),
-                              base.transform(T4[:3, :])])))
-    g_ = D.extra["domes"][n]
+    g_ = a["domes"][n]
     out.append(dict(
-        key="dome_seat", name=f"Dome seat (node {n})", parent=f"node {n}", material="pctg", variants=variants,
-        checks=f"The crush dome's pocket (coupon {{#dome}}) sits down on the cone boss with its foot flat on the ring, for a dry fit and "
-               f"then the 770 primer and 401 CA bond (this seat's half-angle {th:g} deg is used by {sum(1 for v in D.extra['dome_half_angle_deg'].values() if abs(v - th) < 0.1)} of the "
-               f"{len(D.extra['dome_half_angle_deg'])} domes).",
-        mates="crush dome (coupon {#dome})",
-        cut=f"node {n}'s seat: the ring (r {xf:.2f}) and the cone boss whole, and the root under them ({{variant}})",
-        dims=[]))
+        key="bumper_node", name=f"Bumper node {n} (whole part)", parent=f"node {n}", material="pctg",
+        solid=to_mf(part_mesh(rows, f"node {n}")),
+        checks="Set the M2 brass insert (3.0 long) in the boss's 3.2 x 4.0 pilot with the iron, flush. Slide the tubes in dry "
+               "(by hand). Push the dome (coupon {#bumper_dome}) on along its axis, the collars up its slots; washer and M2 x 4 "
+               "button head down the counterbore with a 1.3 key until the washer lands on the PCTG face. No glue.",
+        mates="dome (coupon {#bumper_dome}), M2 x 4 button (ISO 7380), M2 washer 8 x 0.6, M2 brass insert 3.0, 3.0 x 1.5 tubes",
+        cut="the whole part",
+        measured=dict(screw=g_.get("screw"), sink_mm=g_.get("sink"), stroke_mm=g_.get("stroke"), crown_mm=g_.get("crown")),
+        dims=[dim("M2 brass heat-set insert", "3.0 long, in a 3.2 x 4.0 pilot", 3.0, "duet/bumpers/STUDY.md (E)", "E"),
+              dim("M2 x 4 button (ISO 7380)", "head O3.5 x 1.3, 1.3 key", 3.5, SRC["hw"], "spec"),
+              dim("M2 washer 8 x 0.6", "outside diameter", 8.0, "duet/bumpers/STUDY.md (E)", "E")]))
     out.append(dict(
-        key="dome", name=f"Crush dome R {g_['R']:g}, {th:g} deg (as node {n})", parent=f"dome {n}", material=p.get("DOME_MAT", "tpu"),
-        solid=to_mf(part_mesh(rows, f"dome {n}")), mass_printed_g=g_["mass"],
-        checks="The dome prints crown up on its foot ring with no supports, and its pocket seats on the cone boss of coupon {#dome_seat}.",
-        mates="dome seat (coupon {#dome_seat})",
+        key="bumper_dome", name=f"Bumper dome R {g_['R']:g}, {g_['th']:g} deg (as node {n})", parent=f"dome {n}",
+        material=p.get("DOME_MAT", "tpu_foam"), solid=to_mf(part_mesh(rows, f"dome {n}")), mass_printed_g=g_["mass"],
+        checks="Prints crown up on its foot with no supports; slides onto coupon {#bumper_node} along its axis.",
+        mates="bumper node (coupon {#bumper_node})",
         cut=f"the print file itself ({fname}, used by {len(nodes_)} nodes: {', '.join(nodes_)})",
-        print_note=f"{g_['rho'] * 100:.0f} % gyroid, {g_['walls']} wall, foaming TPU printed unfoamed (about 190 C): "
-                   f"{g_['mass']:.2f} g as printed (the design's dome model)",
+        print_note=f"foaming TPU printed unfoamed (about 190 C), gyroid {100 * g_.get('rho', 0.25):.0f} %: {g_['mass']:.2f} g with "
+                   "its screw, washer and insert (the bumper model)",
         dims=[]))
-    return out, D, p, rows, stale
+    return out, rows, a
 
 
 NOT_MADE = [
-    ("Radxa Zero 3W", "nothing holds it: no standoffs, holes or clip are drawn (it floats in the core's bay, 0.3 under the deck); "
-     "its own 4 x M2.5 holes on 57.85 x 22.85 (dimensions.md M, spec) are unused"),
-    ("5 V UBEC", "taped to the core's floor (design.py), no drawn seat; its body size is open (dimensions.md M Q4, makers 43-50 x 17-25 x 7-10)"),
-    ("XR2 receiver", "no drawn seat (tape or heat-shrink); the build's envelope is smaller than the maker's 16 x 12 x 6 (dimensions.md M, spec)"),
-    ("SG90 horn and ears", "not drawn: the cradle's left arm has no horn screw or pocket and the saddle has no ear screws (coupons 04 and 05 show the gap)"),
-    ("Light strips and switch", "no drawn clip or seat (clipped on the rods, design.py)"),
+    ("Radxa microSD and USB-C", "reached from the -y side over the rail (coupon {#body_stack} shows it); no coupon of their own"),
+    ("Leads and ties", "the LEDs', the camera's USB, the SG90's and the UBEC's leads run along rods and the boom on 2.5 mm zip "
+     "ties (E): nothing printed to test"),
 ]
 
 
-def readme(coupons, findings, not_made, num):
+def hardware(a):
+    """the hardware list from the build's own count (assembly 'hardware'), with where each stands (nox/parts-list.md, Spark)"""
+    hw = a.get("hardware") or {}
+    counts = dict(hw.get("counts") or {})
+    for k, v in (hw.get("in_domes") or {}).items():
+        counts[k] = counts.get(k, 0) + v
+    stand = {
+        "M2 x 6 SHCS": ("CHECK on hand", "nox/parts-list.md 'M2 / M3 screws ... on hand' (length not recorded); the motors' own bag may hold M2 x 6"),
+        "M2 x 6 washer 6 x 0.5": ("to buy", "not in the parts list"),
+        "M2.5 x 6 pan head": ("CHECK on hand", "nox/parts-list.md row 'M2.5 x 6 ... on hand / CHECK'"),
+        "M3 x 10 SHCS": ("on hand", "nox/parts-list.md 'M3 screws ... on hand'"),
+        "M3 x 8 SHCS": ("on hand", "the FC kit's"),
+        "M3 x 6 SHCS": ("on hand", "nox/parts-list.md 'M3 screws ... on hand' (length CHECK)"),
+        "M3 heat-set insert": ("on hand", "nox/parts-list.md (Ruthex M3, on hand)"),
+        "SG90 ear self-tapper (bag)": ("on hand", "the DORHEA SG90's bag (Spark bought it)"),
+        "SG90 horn screw (bag)": ("on hand", "the SG90's bag"),
+        "M1.6 x 6 self-tapping": ("on hand", "the SG90's bag (the horn screws)"),
+        "M2 x 4 camera side screw": ("CHECK", "the Arducam case's own screws (not published)"),
+        "M2 x 4 button (ISO 7380)": ("to buy", "duet/bumpers/STUDY.md: 12 on the Scout"),
+        "M2 washer 8 x 0.6": ("to buy", "duet/bumpers/STUDY.md"),
+        "M2 brass insert 3.0": ("to buy", "duet/bumpers/STUDY.md (only M3 / M5 inserts on hand)"),
+        "2.5 mm zip tie": ("CHECK on hand", "nox/parts-list.md '2.5 mm cable ties ... to buy (CHECK on hand)'"),
+    }
+    items = [dict(item=k, qty=v, status=stand.get(k, ("CHECK", "not in the parts list"))[0], note=stand.get(k, ("", ""))[1])
+             for k, v in counts.items()]
+    items += [
+        dict(item="J-B Weld Original (rods in sockets, the XT60W in its pocket)", qty=1, status="CHECK", note="not in the parts list"),
+        dict(item="20 mm hook-and-loop strap, 450 (E)", qty=2, status="to buy", note="nox/parts-list.md"),
+        dict(item="1 mm anti-slip strip", qty=1, status="to buy", note="E"),
+        dict(item="double-sided foam tape, a 40 x 20 strip", qty=1, status="CHECK", note="the UBEC in its tray (E); not in the parts list"),
+        dict(item="DORHEA SG90 (Amazon B0DFKPVRC2, 2 pack)", qty=1, status="on hand", note="Spark 3 Dec: the one he bought (his v5 note and the parts list name a Miuzei B0FGQ432JP: CHECK)"),
+        dict(item="Arducam 12MP USB B030401, metal case", qty=1, status="on hand", note="Spark 3 Dec"),
+        dict(item="usmile 12 V 1.5 W LED O11 x 26", qty=4, status="CHECK", note="the lights Spark named; not in the parts list"),
+        dict(item="12 V step-down, Mini-360 class", qty=1, status="to buy", note="only if the FC has no 12 V pad"),
+        dict(item="light switch (not named)", qty=1, status="to buy", note="4 x 8 x 4.5 body (E)"),
+        dict(item="Heatsink 5519A", qty=1, status="CHECK", note="retailer listing"),
+        dict(item="XT60W-M (drone side)", qty=1, status="CHECK", note="not in the parts list"),
+        dict(item="carbon tube 3.0 x 1.5 x 300 pultruded", qty="the cut list (duet/results/scout_cutlist.md)", status="CHECK",
+             note="Spark 3 Dec: resized to 3 mm"),
+        dict(item="carbon tube 6 x 4", qty="the cut list", status="to buy", note="nox/parts-list.md"),
+    ]
+    return dict(grams_counted=hw.get("grams"), items=items)
+
+
+def readme(coupons, findings, not_made, num, hw, study):
     L = ["# Duet Scout fit-test coupons", "",
-         "Small prints that check each bought part, tube and dome fits its drawn mount before the full parts are printed (Spark, "
-         "3 Dec). Built by `python3 -m duet.scout.coupons` from the current build (design.py, the assembly and its meshes): rerun it "
-         "after the cage changes and every coupon follows. Most are cut straight out of the part's own print file, so they are "
-         "exactly the drawn geometry. Every file reads PASS on `python3 nox/solid_check.py` as written. Masses are mesh volume x "
-         "the material's density (duet/lib/materials.py); print times are E (duet/tests/printability.py's rate).", "",
-         "## Not confirmed: measure these", "",
-         "Each row is a bought-part number a coupon depends on that nobody has measured and no maker datasheet gives (tag E). "
-         "Measure the part, then the coupon tells you whether the mount is right.", "",
-         "| Part | Dimension | Value we used (mm) | Why it is unconfirmed | Coupons |", "|---|---|---|---|---|"]
+         "Small prints that check each bought part, tube and bumper fits its drawn mount before the full parts are printed "
+         "(Spark, 3 Dec). Built by `python3 -m duet.scout.coupons` from the current build (the assembly and its meshes): "
+         "rerun it after the build changes and every coupon follows. Most are cut straight out of the part's own print file, "
+         "so they are exactly the drawn geometry. Every file reads PASS on `python3 nox/solid_check.py` as written. Masses "
+         "are mesh volume x the material's density (duet/lib/materials.py); print times are E (duet/tests/printability.py's "
+         "rate).", "",
+         f"**Body stack: coupon {num.get('body_stack', '?')}. Camera and SG90: coupon {num.get('head', '?')} (the head's "
+         "frame and cradle, two files on one plate). Print coupon 00 first.**", ""]
+    hd = next((c for c in coupons if c["key"] == "head"), None)
+    if hd:
+        L += ["**Servo:** " + hd["measured"]["servo"] + ". Its sizes are from Spark's v5 head library, not the maker (E): "
+              + "; ".join(f"{d['dimension']} ({d['part']})" for d in hd["dims"] if d["tag"] == "E" and "SG90" in d["part"])
+              + ". The ear pilots are slotted +-0.5 so a clone 27.2 to 28 apart still fits.", ""]
+    L += ["## Coupons", "",
+         "| # | File | Coupon | What it checks | Mates with | Material | Size mm | g | Solid check | Confirmed |",
+         "|---|---|---|---|---|---|---|---|---|---|"]
+    for c in coupons:
+        mk = f" **[{c['marked']}]**" if c.get("marked") else ""
+        L.append(f"| {c['num']} | `{c['file']}` | {c['name']}{mk} | {c['checks']} | {c['mates_with']} | {c['material_label']} | "
+                 f"{' and '.join(' x '.join(f'{v:.1f}' for v in sz) for sz in c.get('print_sizes_mm', [c['print_size_mm']]))} | {c['mass_g']:.1f}"
+                 f"{' (' + format(c['mass_printed_g'], '.1f') + ' printed)' if c.get('mass_printed_g') else ''} | {c['solid_check']} | "
+                 f"{'yes' if c['confirmed'] else 'no'} |")
+    L += ["", "Confirmed = every bought-part number the coupon depends on is measured (P) or from the maker's datasheet (spec). "
+          "Every number with its source is in `coupons.json` (`dims`).", "",
+          "## Print order", "",
+          "00 first (its answer sets the bores of every other print), then the rest fastest first.", "",
+          "| Order | # | Coupon | Material | Time min (E) | Down on the bed |", "|---|---|---|---|---|---|"]
+    order = sorted(coupons, key=lambda c: (not c.get("first"), c["print_time_min_E"]))
+    for j, c in enumerate(order):
+        L.append(f"| {j + 1} | {c['num']} | {c['name']} | {c['material_label']} | {c['print_time_min_E']:.0f} | {c['orientation']} |")
+    L += ["", "Pairs to print together: " + ", ".join(f"{num[x]} + {num[y]} ({w})" for x, y, w in (
+              ("rear_joint_strut", "rear_joint_core", "the rear joint"),
+              ("bumper_node", "bumper_dome", "a bumper")) if x in num and y in num) + ". "
+          f"PCTG-CF ({num['motor_pad']}) needs the hardened nozzle; the dome ({num['bumper_dome']}) is foaming TPU printed "
+          "unfoamed (about 190 C).", "",
+          "## The bumper study's own coupons (kept)", "",
+          "Made by duet/bumpers/finalize.py (`duet/bumpers/coupons/`, its README has the print and fit notes); the build's "
+          f"own node and dome are coupons {num['bumper_node']} and {num['bumper_dome']}.", "",
+          "| File | Solid check |", "|---|---|"]
+    L += [f"| `duet/bumpers/coupons/{s['file']}` | {s['solid_check']} |" for s in study]
+    L += ["", "## Measure these (not published, or not measured)", "",
+          "Each row is a bought-part number a coupon depends on that nobody has measured and no maker publishes (tag E). "
+          "Measure the part, then the coupon tells you whether the mount is right.", "",
+          "| Part | Dimension | Value we used (mm) | Why it is unconfirmed | Coupons |", "|---|---|---|---|---|"]
     seen = {}
-    for i, c in enumerate(coupons):
+    for c in coupons:
         for d in c["dims"]:
             if d["tag"] in CONFIRMED_TAGS:
                 continue
             k = (d["part"], d["dimension"])
-            seen.setdefault(k, [d, []])[1].append(f"{i + 1:02d}")
+            seen.setdefault(k, [d, []])[1].append(c["num"])
     for (part, dimension), (d, cs) in seen.items():
         v = "none drawn" if d["value_mm"] is None else f"{d['value_mm']:g}"
         L.append(f"| {part} | {dimension} | {v} | {d['source']} ({d['tag']}) | {', '.join(cs)} |")
-    L += ["", "## Coupons", "",
-          "| # | File | Coupon | What it checks | Mates with | Material | Size mm | g | Solid check | Confirmed |",
-          "|---|---|---|---|---|---|---|---|---|---|"]
-    for i, c in enumerate(coupons):
-        L.append(f"| {i + 1:02d} | `{c['file']}` | {c['name']} | {c['checks']} | {c['mates_with']} | {c['material_label']} | "
-                 f"{' x '.join(f'{v:.1f}' for v in c['print_size_mm'])} | {c['mass_g']:.1f}"
-                 f"{' (' + format(c['mass_printed_g'], '.1f') + ' printed)' if c.get('mass_printed_g') else ''} | {c['solid_check']} | "
-                 f"{'yes' if c['confirmed'] else 'no'} |")
-    L += ["", "Confirmed = every bought-part number the coupon depends on is measured (P) or from the maker's datasheet (spec); "
-          "printed-to-printed coupons depend on none. Every number with its source is in `coupons.json` (`dims`).", "",
-          "## Print order (fastest first)", "",
-          "| Order | # | Coupon | Material | Time min (E) | Down on the bed |", "|---|---|---|---|---|---|"]
-    for j, (i, c) in enumerate(sorted(enumerate(coupons), key=lambda ic: ic[1]["print_time_min_E"])):
-        L.append(f"| {j + 1} | {i + 1:02d} | {c['name']} | {c['material_label']} | {c['print_time_min_E']:.0f} | {c['orientation']} |")
-    pairs = [(a, b, w) for a, b, w in (("cartridge_front_latch", "core_front_keeper", "front latch"),
-                                       ("cartridge_cone_hub", "core_cone_fins", "cone and fins"),
-                                       ("cartridge_rear_latch_xt60", "core_rear_holder_xt60e1", "rear latch and XT60s"),
-                                       ("dome_seat", "dome", "dome")) if a in num and b in num]
-    L += ["", "Pairs to print together: " + ", ".join(f"{num[a]} + {num[b]} ({w})" for a, b, w in pairs) + ". "
-          f"PCTG-CF ({num['motor_pad']}) needs the hardened nozzle; the dome ({num['dome']}) is foaming TPU printed unfoamed "
-          "(about 190 C). Each pair checks its own fit; where the real core sets a datum the coupon lacks, the row says so in "
-          "`coupons.json` (`cut`)." + (f" The strap tray ({num['strap_tray_xt60']}) checks the pack, the strap and both XT60s "
-                                       "on its own." if "strap_tray_xt60" in num else ""), "",
-          "## Found while making these", ""]
+    L += ["", "## Hardware", "",
+          f"From the build's own screw list (the assembly's `hardware`: {hw['grams_counted']} g counted outside the bumpers) and "
+          "the bumpers; status from nox/parts-list.md and Spark's messages.", "",
+          "| Item | Qty | Status | Note |", "|---|---|---|---|"]
+    L += [f"| {h['item']} | {h['qty']} | {h['status']} | {h['note']} |" for h in hw["items"]]
+    L += ["", "## Found while making these", ""]
     L += [f"- {f}" for f in findings]
     L += ["", "## Not made", ""]
     L += [f"- **{w}:** {why}." for w, why in not_made]
     L += ["", "## Layout notes (no picture)", ""]
-    for i, c in enumerate(coupons):
-        L.append(f"- **{i + 1:02d} {c['name']}:** {c['cut']}." + (f" {c['layout']}." if c.get("layout") else "")
+    for c in coupons:
+        L.append(f"- **{c['num']} {c['name']}:** {c['cut']}." + (f" {c['layout']}." if c.get("layout") else "")
                  + (f" {c['print_note']}." if c.get("print_note") else ""))
     return "\n".join(L) + "\n"
 
 
+def piece_row(c, num, rows, parent_down):
+    """a coupon of several whole parts (one plate, one file each): each oriented, solid-checked and timed on its own"""
+    files, sizes, mass, tmin, verdicts, infos, orient_ = [], [], 0.0, 0.0, [], {}, []
+    for sfx, solid, parent in c["pieces"]:
+        fn = f"{num[c['key']]}_{c['key']}_{sfx}.stl"
+        t = to_tm(solid)
+        pd_ = rows.get(parent, {}).get("print_down")
+        m, n_down, area = orient(t, np.asarray(pd_, float) if pd_ else None)
+        m.export(os.path.join(OUT, fn))
+        v, info = solid_check(os.path.join(OUT, fn))
+        if parent not in parent_down:
+            parent_down[parent] = np.asarray(pd_, float) if pd_ else down_face(part_mesh(rows, parent))[0]
+        same = bool(np.dot(parent_down[parent], n_down) > 0.999)
+        g = abs(float(m.volume)) * MATS.rho(c["material"])
+        files.append(fn); sizes.append([round(float(q), 1) for q in m.extents]); verdicts.append(v); infos[fn] = info
+        mass += g
+        tmin += print_time_min(m)[0]
+        orient_.append(f"{sfx}: " + ("as the full part prints" if same else "differs from the full part's own pick") + f" ({area:.0f} mm2 face)")
+        print(f"{fn:40s} {v}  {g:6.2f} g  {sizes[-1]}", flush=True)
+    dims = c["dims"]
+    row = dict(num=num[c["key"]], key=c["key"], file=" + ".join(files), files=files, name=c["name"], checks=c["checks"],
+               mates_with=c["mates"], material=c["material"], material_label=MATS.MAT.get(c["material"], {}).get("label", c["material"]),
+               print_size_mm=sizes[0], print_sizes_mm=sizes, mass_g=round(mass, 2),
+               print_time_min_E=round(tmin - (len(files) - 1) * PLATE_MIN, 1),        # one plate
+               solid_check="PASS" if all(v == "PASS" for v in verdicts) else "FAIL", solid_check_info=infos,
+               cut_from=", ".join(q[2] for q in c["pieces"]), cut=c["cut"], dims=dims,
+               confirmed=all(d["tag"] in CONFIRMED_TAGS for d in dims), orientation="; ".join(orient_))
+    for k in ("measured", "layout", "print_note", "marked", "first"):
+        if k in c:
+            row[k] = c[k]
+    return row
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
-    coupons, D, p, rows, stale = build_coupons()
-    num = {c["key"]: f"{i + 1:02d}" for i, c in enumerate(coupons)}
-    fill = lambda t: t if not isinstance(t, str) else __import__("re").sub(r"\{#(\w+)\}", lambda mo: num.get(mo.group(1), "?"), t)
+    coupons, rows, a = build_coupons()
+    num = {c["key"]: f"{i:02d}" for i, c in enumerate(coupons)}
+    fill = lambda t: t if not isinstance(t, str) else re.sub(r"\{#(\w+)\}", lambda mo: num.get(mo.group(1), "?"), t)
     for c in coupons:
         for k in ("name", "checks", "mates", "cut"):
             c[k] = fill(c[k])
-    keep = {f"{i + 1:02d}_{c['key']}.stl" for i, c in enumerate(coupons)}
+    keep = {f"{num[c['key']]}_{c['key']}.stl" for c in coupons if not c.get("pieces")}
+    keep |= {f"{num[c['key']]}_{c['key']}_{sfx}.stl" for c in coupons for sfx, _, _ in c.get("pieces", [])}
     for f_ in os.listdir(OUT):
         if f_.endswith(".stl") and f_ not in keep:
             os.remove(os.path.join(OUT, f_))
     parent_down = {}
     res = []
-    for i, c in enumerate(coupons):
-        fn = f"{i + 1:02d}_{c['key']}.stl"
+    for c in coupons:
+        if c.get("pieces"):
+            res.append(piece_row(c, num, rows, parent_down))
+            continue
+        fn = f"{num[c['key']]}_{c['key']}.stl"
         path = os.path.join(OUT, fn)
         tried = []
         for label, solid in c.get("variants") or [(None, c["solid"])]:   # the first cut that passes the gate is kept
-            t = _drop_null_shells(G.to_trimesh(solid))
+            t = to_tm(solid)
             m, n_down, area = orient(t)
             m.export(path)
             verdict, info = solid_check(path)
@@ -653,21 +756,23 @@ def main():
         same = None
         if c["parent"]:
             if c["parent"] not in parent_down:
-                parent_down[c["parent"]] = down_face(part_mesh(rows, c["parent"]))[0]
+                pr = rows.get(c["parent"], {})
+                pd_ = pr.get("print_down")
+                parent_down[c["parent"]] = np.asarray(pd_, float) if pd_ else down_face(part_mesh(rows, c["parent"]))[0]
             same = bool(np.dot(parent_down[c["parent"]], n_down) > 0.999)
         tmin, sup = print_time_min(m)
         mat = c["material"]
         if "mass_printed_g" in c:                     # infilled print (the dome): time from what is laid down, no support
             tmin = c["mass_printed_g"] / MATS.rho(mat) / RATE_MM3_S / 60.0 + PLATE_MIN
         dims = c["dims"]
-        row = dict(file=fn, name=c["name"], checks=c["checks"], mates_with=c["mates"], material=mat,
+        row = dict(num=num[c["key"]], key=c["key"], file=fn, name=c["name"], checks=c["checks"], mates_with=c["mates"], material=mat,
                    material_label=MATS.MAT.get(mat, {}).get("label", mat), print_size_mm=[round(float(v), 1) for v in m.extents],
                    mass_g=round(abs(float(m.volume)) * MATS.rho(mat), 2), print_time_min_E=round(tmin, 1),
                    solid_check=verdict, solid_check_info=info, cut_from=c["parent"] or "built fresh", cut=c["cut"],
                    down_face_normal_assembly=[round(float(v), 3) for v in n_down], down_face_mm2=round(area, 1),
                    same_down_face_as_full_part=same, dims=dims,
                    confirmed=all(d["tag"] in CONFIRMED_TAGS for d in dims))
-        for k in ("measured", "head_room_blocked_pct", "mass_printed_g", "layout", "print_note"):
+        for k in ("measured", "mass_printed_g", "layout", "print_note", "marked", "first"):
             if k in c:
                 row[k] = c[k]
         if c.get("variants") and len(tried) > 1:
@@ -675,59 +780,42 @@ def main():
         row["orientation"] = ("as the full part prints" if same else "differs from the full part's own pick" if same is False
                               else "fresh piece") + f" ({area:.0f} mm2 face)"
         res.append(row)
-        print(f"{fn:40s} {verdict}  {row['mass_g']:6.2f} g  {row['print_size_mm']}  {row['print_time_min_E']:.0f} min  confirmed {row['confirmed']}")
-    # findings the coupons will show (computed from the build)
+        print(f"{fn:40s} {verdict}  {row['mass_g']:6.2f} g  {row['print_size_mm']}  {row['print_time_min_E']:.0f} min  confirmed {row['confirmed']}", flush=True)
+    study = []
+    if os.path.isdir(BUMPER_COUPONS):
+        for f_ in sorted(os.listdir(BUMPER_COUPONS)):
+            if f_.startswith("scout_") and f_.endswith(".stl"):
+                v, info = solid_check(os.path.join(BUMPER_COUPONS, f_))
+                study.append(dict(file=f_, solid_check=v, info=info))
     findings = []
-    hr = next(r for r in res if r["file"].endswith("motor_pad.stl"))
-    blocked = {k: [v for v in vs if v > 1.0] for k, vs in hr["head_room_blocked_pct"].items()}
-    if any(blocked.values()):
-        findings.append("Motor pads: arm socket collars sit under some of the M2 holes, so a screw head has no room there "
-                        "(share of a %.1f x %.1f probe under each hole that is solid: %s). Coupon 01 shows it."
-                        % (2 * HEAD_PROBE["r"], HEAD_PROBE["depth"], "; ".join(f"{k} {v}" for k, v in hr["head_room_blocked_pct"].items())))
-    fc = next(r for r in res if r["file"].endswith("fc_mount.stl"))
-    if fc["measured"].get("holes_over_radxa"):
-        findings.append(f"FC mount: the four M3 holes go through the posts and the deck, and the Radxa sits "
-                        f"{fc['measured']['room_under_deck_over_radxa_mm']} mm under the deck below {fc['measured']['holes_over_radxa']} of them: "
-                        "no room for a nut or a screw head under the deck. Coupon 02 shows the posts; the fastening needs a decision "
-                        "(self-tapping into a smaller bore, or inserts).")
-    xr = bought_box(rows, "XR2 receiver")
-    findings.append("XR2 receiver: the build's envelope is %.1f x %.1f x %.1f against the maker's 16 x 12 x 6 (dimensions.md M)." % tuple(np.sort(xr[1] - xr[0])[::-1]))
-    findings.append("Camera: the cradle holds the case between two arms 0.6 clear a side with no screws or clamp, and the SG90's "
-                    "horn is not drawn on the left arm; the servo sits on a flat saddle with no ear screws (coupons 04 and 05).")
-    fl = next(r for r in res if r["file"].endswith("flow_shelf.stl"))["measured"]
-    findings.append("Flow sensor: the build's MTF-02P envelope is %.1f x %.1f x %.1f, neither the measured board (22 x 16, 8 tall, "
-                    "dimensions.md A, P) nor the spec (21.6 x 16 x 6.5, M). The shelf runs %.0f past the core, so a 22 board still "
-                    "fits under it, but if it is 8 tall it hangs 1.5 lower than the build has it, which the build's view and "
-                    "ground clearance do not see." % (*fl["build_envelope_mm"], fl["shelf_past_core_mm"][0]))
-    if S.STRAP:
-        findings.append("Pack: dimensions.md A gives the 4S 1500 as 70 x 32 x 33 (P) but not which side is the height; the Zeee "
-                        "listing (Amazon B07Y68JX7H) gives 70 x 35.5 x 36.5 L x W x H, the taller side as the height, so the strap tray "
-                        "takes it 32 wide and 33 tall, its side guides 37.5 apart (the listing's width + 1 a side: 2.75 a side for "
-                        "the measured pack, held by the strap's preload). Coupon %s takes the pack's front end: check it slides in, "
-                        "how much it moves side to side once strapped, and that the 20 mm strap threads through the channel."
-                        % num["strap_tray_xt60"])
-    else:
-        findings.append("Pack: dimensions.md A gives the 4S 1500 as 70 x 32 x 33 (P) but not which side is the height; the cartridge "
-                        "takes it 33 wide and 32 tall. Coupons %s and %s take the pack's end: check it slides in."
-                        % (num["cartridge_front_latch"], num["cartridge_rear_latch_xt60"]))
-    if stale:
-        findings.append("These parts' files do not match the in-memory build (rebuild with python3 -m duet.scout.design): " + ", ".join(stale))
-    not_made = [(w, why) for w, why in NOT_MADE]
-    xr_size = " x ".join(f"{v:.1f}" for v in np.sort(xr[1] - xr[0])[::-1])
-    not_made = [(w, why + (f" ({xr_size})" if w == "XR2 receiver" else "")) for w, why in not_made]
+    mp = next(r for r in res if r["key"] == "motor_pad")["measured"]
+    if mp.get("all_16_pass") is not None:
+        findings.append("Motor screws: %s of the 16 M2 holes have the head and washer's room and a straight 4 x 60 key path from "
+                        "below (duet/results/scout_screws.json); coupon %s shows pod 1's." % ("all" if mp["all_16_pass"] else "not all",
+                                                                                              num["motor_pad"]))
+    hd = next(r for r in res if r["key"] == "head")["measured"]
+    if hd.get("nod_sweep_mm3"):
+        worst = max(v for _, v in hd["nod_sweep_mm3"])
+        findings.append(f"Head: the cradle, camera and horn turned through the nod {hd['nod_deg'][0]:g} to +{hd['nod_deg'][1]:g} "
+                        f"(+ up, as Spark's v5) overlap the frame and the SG90 by {worst:g} mm3 at worst (0: they clear).")
+    findings.append("Pack: dimensions.md A gives 70 x 32 x 33 (P); the Zeee listing 70 x 35.5 x 36.5. The guides stand %.1f apart, "
+                    "so both fit; coupon %s shows the side play." % (next(r for r in res if r["key"] == "strap_tray_xt60w")["measured"]["guides_apart_mm"],
+                                                                     num["strap_tray_xt60w"]))
+    not_made = [(w, fill(why)) for w, why in NOT_MADE]
+    hw = hardware(a)
     doc = dict(
         title="Duet Scout fit-test coupons",
         built_by="python3 -m duet.scout.coupons",
-        from_build=dict(design="duet/scout/design.py", assembly="duet/scout/scout_duet.assembly.json", meshes="duet/scout/meshes/",
-                        parts_match_build=not stale, mass_total_g=round(D.mass_cg()[0], 1)),
+        from_build=dict(assembly="duet/scout/scout_duet.assembly.json", meshes="duet/scout/meshes/", mass_total_g=a.get("mass_total_g")),
+        marked=dict(body_stack=[num["body_stack"]], camera=[num["head"]], first=num["socket_clearance"]),
         tags=dict(P="measured", spec="maker datasheet, drawing or maker's own page", listing="store page", E="estimated or guessed",
                   confirmed="true only when every bought-part dimension the coupon depends on is P or spec"),
-        coupons=res, findings=findings, not_made=[dict(what=w, why=why) for w, why in not_made])
+        coupons=res, bumper_study_coupons=study, hardware=hw, findings=findings, not_made=[dict(what=w, why=why) for w, why in not_made])
     with open(os.path.join(OUT, "coupons.json"), "w") as f:
-        json.dump(doc, f, indent=1)
+        json.dump(doc, f, indent=1, default=float)
     with open(os.path.join(OUT, "README.md"), "w") as f:
-        f.write(readme(res, findings, not_made, num))
-    bad = [r["file"] for r in res if r["solid_check"] != "PASS"]
+        f.write(readme(res, findings, not_made, num, hw, study))
+    bad = [r["file"] for r in res if r["solid_check"] != "PASS"] + [s["file"] for s in study if s["solid_check"] != "PASS"]
     print("solid check:", "all PASS" if not bad else "FAIL " + ", ".join(bad))
     return 1 if bad else 0
 
