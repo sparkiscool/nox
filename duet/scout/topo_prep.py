@@ -36,6 +36,17 @@ CLR = 12.0
 CASES_PER_PART = 8
 SMALL_BORE = 3.2           # pass 1: 3.0 x 1.5 tube in a 3.2 bore
 PASS_BUMPER = False      # pass 2 sets it (--bumper): the node seats from duet/lib/bumper.py
+# pass 4 (--v4, Spark 3 Dec: "I am not printing geometrical shapes, topology needs to be better"). Passes 2 and 3 drew a bumper node
+# as design.py builds it (hub, collars and seat, one body): every cell of it lies within the 2.5 mm skin of a bore or the dome, so
+# the organic finish opened none of it (B1: 0.00 cm3) and topology could only add material on top of the drawn node: heavier by
+# construction, its index the drawn one's plus build noise. Pass 4 draws the interfaces only (collars, the seat, the pad) and the
+# engine grows the hub; the mass target is the drawn part's own (equal mass, topo_run.py); walls and the mirror below.
+V4 = False
+WALL_MIN = 2.6           # DEFAULT pass 4: every drawn collar / ring wall at least this (the 2.0 wall rule, read by solid_check at
+#                          erode 1.0, plus 0.6: a 2.4 wall keeps a 0.4 core there, 1.6 voxels, and parts of it split off)
+RING_MIN = 2.6           # ... and the bumper seat's foot ring under the dome
+CENTRE = ("B3", "B7", "M3", "M7")   # centre-line parts: symmetrised about y = 0, printed with that plane a grid plane (pass 4)
+PAIRS = ("T0", "T2", "M1", "B0", "B1", "B2", "pod1", "pod2", "LEDL1", "LEDL2")   # one of a left / right pair: the twin is its mirror
 SEAT_SUPPORT_T = 2.0    # the dome's crush reaction is held on the seat cells within this of the dome (DEFAULT 3 Dec, seat_face)
 SMALL_TUBE = (3.0, 1.5)
 MAX_THRUST_N = 9.6         # 975 g per motor (duet/results/scout_duet.json T2, E)
@@ -186,6 +197,8 @@ class Setup:
         mouth, the mouth cut (nothing past the mouth plane round the rod), and its load regions (full, mouth third, floor third)"""
         from duet.lib import geom as G
         c = np.asarray(c, float); u = np.asarray(u, float) / np.linalg.norm(u)
+        if V4:
+            wall = max(wall, WALL_MIN)
         ro = bore_draw / 2 + wall
         a = c + u * max(stop - floor, 0.0); m_ = c + u * (stop + depth)
         col = G.cyl(a, m_, ro, seg=40)
@@ -317,7 +330,7 @@ def bumper_interface(S, G, BU, nd, sp, from_design=False, node_solid=None, ring_
         S.drawn.append(node_solid)                 # drawn as built (a second copy of the seat would leave coincident slivers)
         seat_w = W(seat) ^ node_solid
     else:
-        S.drawn += [W(seat), W(hub)] + [W(m) for m in vent_walls]
+        S.drawn += [W(seat)] + ([] if V4 else [W(hub)]) + [W(m) for m in vent_walls]   # pass 4: the hub is the engine's
         seat_w = W(seat)
     S.bores += [W(m) for m in cuts] + [W(BU.pilot(sp)), W(cb), W(G.cyl([0, 0, zf + 0.3], [0, 0, zf + 20.3], g["r_cb"], g["r_cb"] + 20.0, seg=48))]
     keep = U([ball, slide, cb] + vents_keep)
@@ -466,8 +479,9 @@ def node_setup(DS, D, p, n, cases, keepout):
         BU_, nd_, sp_, fd = bn
         rt = (D.extra.get("seat_ring_t") or {}).get(n)
         own = to_man(D.solids[S.name]) if S.name == f"node {n}" else to_man(D.node_solids[n])   # (the rear foot: its node only)
-        bumper_interface(S, G, BU_, nd_, sp_, from_design=fd, node_solid=own if fd else None,
-                         ring_t=float(rt[0]) if rt and not isinstance(rt[0], str) else 2.2)
+        rt_ = float(rt[0]) if rt and not isinstance(rt[0], str) else 2.2
+        bumper_interface(S, G, BU_, nd_, sp_, from_design=fd, node_solid=own if fd and not V4 else None,
+                         ring_t=max(rt_, RING_MIN) if V4 else rt_)
     elif DS.capped(n):
         g = D.extra["domes"][n]; u = DS.cap_dir(n, c); th = g["th"]; rs = p["R_S"]
         cd = c - u * g.get("sink", 0.0); Rm = G._rot_z_to(u)
@@ -565,6 +579,95 @@ def pod_setup(DS, D, p, k, cases, keepout):
     return S
 
 
+LED_KEYS = {"LEDL1": ("LED clip left 1", "T0", 0), "LEDL2": ("LED clip left 2", "T0", 1)}   # (the right clips are their mirrors)
+LED_SNAG_N = 10.0        # DEFAULT pass 4: a hand or a lead snag pulls the LED 10 N (misuse), beside the 35 g crash on its 5 g
+
+
+def led_setup(DS, D, p, key, keepout):
+    """pass 4: an LED clip (design.py led_clip) as interfaces: the C-clip on the cage rod (bore rod + 0.1, its snap opening and the
+    rod's way in kept out) and the ring round the LED (bore O11.3, 12 long), each wall WALL_MIN; the engine grows the stem between
+    them in the hull of the two, grown ROOM_GROW. Held on the clip's bore; the LED's 5 g at 35 g in six directions on the ring's
+    bore, and a 10 N pull on the LED along its axis (misuse)"""
+    from duet.lib import geom as G
+    from duet.scout import mounts as MT
+    from duet.lib.design import SECTIONS
+    name, k_top, j = LED_KEYS[key]
+    LD = p["LED"]; s = LD["s"][j]
+    rod_d = SECTIONS[p["CAGE_SECTION"]]["d_out"]
+    a, b = np.asarray(D.nodes[k_top]["p"], float), np.asarray(D.nodes["B7"]["p"], float)
+    r_ = (b - a) / np.linalg.norm(b - a)
+    q = a + (b - a) * s
+    e = np.cross([1.0, 0.0, 0.0], r_); e /= np.linalg.norm(e)
+    if np.dot(e, [0.0, np.sign(a[1]), 0.0]) < 0:
+        e = -e
+    R_led = LD["d"] / 2
+    rc = rod_d / 2 + 0.05
+    off = rc + 2.0 + 0.6 + 2.0 + R_led + 0.15
+    c = q + e * off
+    ex = np.array([1.0, 0.0, 0.0])
+    lens = c + ex * 1.0
+    w_ = np.cross(r_, e); w_ /= np.linalg.norm(w_)
+    row = next(r for r in D.parts if r["name"] == name)
+    S = Setup(key, name, print_down=row.get("print_down") or [-1.0, 0.0, 0.0])
+    wl = WALL_MIN
+    clip = G.cyl(q - r_ * 4.0, q + r_ * 4.0, rc + wl, seg=40)
+    ring = G.cyl(lens - ex * 13.0, lens - ex * 1.0, R_led + 0.15 + wl, seg=48)
+    S.drawn += [clip, ring]
+    rod = G.cyl(q - r_ * 60.0, q + r_ * 60.0, rc, seg=32)
+    slot = MT.obox(q, r_, w_, e, [-6.0, -(rod_d - 0.8) / 2, -30.0], [6.0, (rod_d - 0.8) / 2, 0.0])     # the snap opening, out along -e
+    way_in = MT.obox(q, r_, w_, e, [-6.0, -(rod_d + 0.4) / 2, -30.0], [6.0, (rod_d + 0.4) / 2, -rc - wl - 0.3])   # the rod comes in there
+    led_bore = G.cyl(lens - ex * 14.0, lens + ex * 1.0, R_led + 0.15, seg=48)
+    led_body = G.cyl(lens - ex * LD["L"], lens + ex * 40.0, R_led + 0.15, seg=48)        # the LED, its light and its lead's way out
+    S.bores += [rod, slot, led_bore]
+    S.keep += [led_body - ring, way_in, keepout]
+    S.region("rod", G.cyl(q - r_ * 4.0, q + r_ * 4.0, rc + 1.0, seg=40))
+    S.region("led", G.cyl(lens - ex * 13.0, lens - ex * 1.0, R_led + 0.15 + 1.0, seg=48))
+    S.support = "rod"
+    S.env = U([clip, ring]).hull().minkowski_sum(mf.Manifold.sphere(ROOM_GROW, 8)) if False else \
+        G.hull([G.cyl(q - r_ * 4.0, q + r_ * 4.0, rc + wl + ROOM_GROW, seg=24), G.cyl(lens - ex * 13.0, lens - ex * 1.0, R_led + 0.15 + wl + ROOM_GROW, seg=24)])
+    m = LD["g"] * 9.81e-3
+    for d, nm in (([1, 0, 0], "+x"), ([-1, 0, 0], "-x"), ([0, 1, 0], "+y"), ([0, -1, 0], "-y"), ([0, 0, 1], "+z"), ([0, 0, -1], "-z")):
+        d = np.asarray(d, float)
+        S.cases.append(dict(name=f"crash 35 g {nm}: the LED on its clip", cls="crash", support="default", pieces=[("led", m * 35.0 * d)],
+                            accel=(35.0 * d).tolist(), score=0))
+    S.cases.append(dict(name=f"lead snag {LED_SNAG_N:g} N along -x", cls="misuse", support="default", pieces=[("led", [-LED_SNAG_N, 0, 0])],
+                        accel=None, score=0))
+    S.notes.append(f"LED clip on {k_top}-B7 at s {s}: the C-clip (bore {2 * rc:.2f}, wall {wl}) held on the rod, the ring (bore "
+                   f"{2 * (R_led + 0.15):.1f}, wall {wl}) loaded by the LED (35 g, six directions) and a {LED_SNAG_N:g} N pull; the snap opening "
+                   f"and the rod's way in kept out")
+    return S
+
+
+def symmetrise(S):
+    """pass 4, a centre-line part: its print direction snapped into the drone's mirror plane (y = 0), so R (a turn about y) keeps the
+    plane a grid plane and the engine's auto symmetry holds the design mirrored there; the room, the drawn interfaces and every cut
+    are made exactly mirrored (each united with its y-mirror: the drawn's odd details, a teardrop or a vent drawn for one side,
+    exist on both)"""
+    d = np.asarray(S.print_down, float).copy(); d[1] = 0.0
+    S.print_down = d / np.linalg.norm(d)
+    S.R = rot_to(S.print_down, [0, 0, -1.0])
+    mir = lambda m: m.mirror([0.0, 1.0, 0.0])                          # noqa: E731
+    sym = lambda ms: [U([U(ms), mir(U(ms))])] if ms else []            # noqa: E731
+    S.env = U([S.env, mir(S.env)])
+    S.drawn, S.bores, S.keep = sym(S.drawn), sym(S.bores), sym(S.keep)
+    S.notes.append(f"centre line: print direction {np.round(S.print_down, 4).tolist()} (snapped into y = 0), room, drawn and cuts "
+                   f"mirrored about y = 0")
+    return S
+
+
+def wall_ref(od):
+    """pass 4: the drawn part brought to the wall rule (its print file united with the WALL_MIN collars and rings, less every cut),
+    ref.stl in the print frame: the drawn part's own walls (2.4 rod collars, 2.0-2.2 rings and rails) split at the 2.0 wall check (M,
+    3 Dec: node B0's print file reads 3 eroded bodies along its rod linings), so the fair mass to hold a topology result to is this
+    one's (MASS_TOL x it), and the equal-mass generated volume is this less the interfaces"""
+    def ld(f):
+        t = trimesh.load(os.path.join(od, f), force="mesh")
+        return mf.Manifold(mf.Mesh(np.asarray(t.vertices, np.float32), np.asarray(t.faces, np.uint32)))
+    ref = (ld("orig.stl") + ld("drawn.stl")) - ld("cuts.stl")
+    to_tm(ref).export(os.path.join(od, "ref.stl"))
+    return dict(ref_mm3=round(float(ref.volume()), 1))
+
+
 def residual(cs, n, model_names_sock):
     nd = cs["nodes"].get(n, {})
     tot = sum((Fv for Fv, _, _ in nd.values()), np.zeros(3)) + cs["inertia"].get(n, np.zeros(3))
@@ -595,6 +698,10 @@ def write(S, outdir, mirror_note=""):
     js = dict(key=S.key, name=S.name, material=S.material, R_drone_to_print=R.round(9).tolist(), print_down_drone=S.print_down.round(4).tolist(),
               build="+z", support=S.support, supports_extra=getattr(S, "support_extra", {}), regions=rmap, cases=cases, notes=S.notes, bumper=getattr(S, "bumper", None),
               drawn_mm3=round(float(drawn.volume()), 1), env_mm3=round(float(env.volume()), 1))
+    if V4:                     # exact volumes: the interfaces as the part keeps them (drawn less every cut) and the engine's room
+        js.update(v4=True, drawn_net_mm3=round(float((drawn - cuts).volume()), 1),
+                  room_mm3=round(float(((env + drawn) - drawn - cuts).volume()), 1),
+                  centre=S.key in CENTRE, pair=S.key in PAIRS, wall_min=WALL_MIN, ring_min=RING_MIN)
     json.dump(js, open(os.path.join(outdir, "setup.json"), "w"), indent=1)
     return js
 
@@ -606,9 +713,14 @@ def main():
     ap.add_argument("--bumper", action="store_true", help="node seats from duet/lib/bumper.py (pass 2)")
     ap.add_argument("--pass3", action="store_true", help="pass 3 (structure review, 3 Dec): --bumper, the core's socket end moments "
                     "and the straight-down hit kept as a core case (the domes' R 21 keep-out comes from the design's dome record)")
+    ap.add_argument("--v4", action="store_true", help="pass 4 (3 Dec): --pass3, interfaces only (no drawn hub or node), walls WALL_MIN, "
+                    "centre-line parts mirrored in a mirror-plane print frame, the four LED clips")
     a = ap.parse_args()
-    global PASS_BUMPER
-    PASS_BUMPER = a.bumper or a.pass3
+    global PASS_BUMPER, V4
+    V4 = a.v4
+    PASS_BUMPER = a.bumper or a.pass3 or a.v4
+    if a.v4:
+        a.pass3 = True
     if a.pass3:
         from duet.scout import topo_prep_big as TB
         TB.SOCKET_MOMENTS = TB.FORCE_DOWN = True
@@ -647,6 +759,8 @@ def main():
     keys = dict(PART_KEYS)
     if "rear foot B3" in solids:                      # step 17: B3 is printed with its struts (design.py rear_foot)
         keys["B3"] = "rear foot B3"
+    if V4:                                            # pass 4: the LED clips too (left ones; the right ones are their mirrors)
+        keys.update({k: v[0] for k, v in LED_KEYS.items() if v[0] in solids})
     todo = [(k, v) for k, v in keys.items() if not only or k in only]
     for key, name in todo:
         t0 = time.time()
@@ -658,17 +772,23 @@ def main():
             S = node_setup(DS, D, p, key, cases, ko)
         elif name.startswith("motor pod"):
             S = pod_setup(DS, D, p, int(name[-1]) - 1, cases, ko)
+        elif name.startswith("LED clip"):
+            S = led_setup(DS, D, p, key, ko)
         else:
             import duet.scout.topo_prep_big as BIG
             S = BIG.setup(key, name, DS, D, p, cases, ko, Setup)
         add_socket_cuts(S, D)
         add_screw_keep(S, D)
+        if V4 and key in CENTRE:
+            symmetrise(S)
         # nothing of the keep-outs may eat a drawn interface: keep-outs less the drawn (bores stay)
         S.keep = [U(S.keep) - U([d for d in S.drawn])]
         od = os.path.join(out0, key)
         js = write(S, od)
         to_tm(xf(orig, S.R)).export(os.path.join(od, "orig.stl"))
         js["orig_mm3"] = round(float(orig.volume()), 1)
+        if V4:
+            js.update(wall_ref(od))
         json.dump(js, open(os.path.join(od, "setup.json"), "w"), indent=1)
         summary[key] = dict(name=name, cases=len(js["cases"]), drawn_mm3=js["drawn_mm3"], env_mm3=js["env_mm3"], orig_mm3=js["orig_mm3"],
                             s=round(time.time() - t0, 1))

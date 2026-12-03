@@ -239,6 +239,8 @@ CORE_GRAB_PACK = 1.6  # the pack: its 1 mm anti-slip strip lies between it and t
 CORE_CHUNK = 15.0     # the room outside the core's box: each 15 mm cube of the drawn core there, hulled and grown (a hull of the whole
                       # tray and lugs read 316 cm3, 3 Dec)
 CORE_THICK = 2.0      # each contact patch grown by this all round (pass 2, 3 Dec: 1.25 left drawn patch walls of 0.7 to 1.5 the gate failed, core pass 1 b)
+CORE_THICK_V4 = 2.8   # pass 4: the 2.0 wall rule as solid_check reads it at erode 1.0 (pass 3's audit: drawn walls of 1.0 to 1.1 after cuts)
+CORE_ROOM_V4 = 6.0    # pass 4: the room round the drawn core outside its box, and round each socketed node (was ROOM_GROW 3)
 CORE_PART_SKIP = ("carbon", "head ", "dome ", "motor ", "prop ", "camera ", "tilt servo", "screws", "hook-and-loop", "anti-slip")
 
 
@@ -261,14 +263,19 @@ def core_setup(DS, D, p, cases, keepout, Setup):
     merged = [n for n, _ in (p.get("CORE_MERGE") or ())]
     core_nodes = [n for n, v in D.nodes.items() if v["body"] == "core" and D.dirs_at(n, printed=False)] + merged
     node_reg, socks, sock_geo = {}, {}, {}
+    import duet.scout.topo_prep as TP
+    v4 = TP.V4
     for n in core_nodes:
         c = D.nodes[n]["p"]
-        S.drawn.append(to_man(D.node_solids[n]))
+        if not v4 or DS.capped(n):            # pass 4: a capped node (R0, its dome seat) as built; every other one its collars only
+            S.drawn.append(to_man(D.node_solids[n]))
         lin = []
         for k, u, sec in D.dirs_at(n, printed=False):
             m = D.members[k]; other = m["b"] if m["a"] == n else m["a"]
             st = D.stops.get((k, n), 4.0)
             bc = SMALL_BORE if sec["d_out"] < 3.3 else sec["bore"]
+            if v4 and not DS.capped(n):
+                S.collar(f"col {n}-{other}", c, u, st, sec["depth"], sec["bore"], sec["wall"], bc)
             S.bores.append(G.cyl(c + u * st, c + u * (st + sec["depth"] + 60.0), bc / 2, seg=32))
             lin.append(G.cyl(c + u * (st - 0.6), c + u * (st + sec["depth"]), bc / 2 + 1.0, seg=32))
             socks[(n, other)] = n
@@ -322,7 +329,8 @@ def core_setup(DS, D, p, cases, keepout, Setup):
         pieces = [q for q in patch.decompose() if q.volume() > 5.0]
         if not pieces:
             continue
-        thick = U([q.minkowski_sum(_ball(CORE_THICK)) for q in pieces]) ^ gb.minkowski_sum(_ball(CORE_THICK))
+        ct = CORE_THICK_V4 if v4 else CORE_THICK
+        thick = U([q.minkowski_sum(_ball(ct)) for q in pieces]) ^ gb.minkowski_sum(_ball(ct))
         clear = grow_box_mesh(D.solids[nm], 0.2)
         clear = clear if clear is not None else _hull_grow(pm, 0.2)
         thick = thick - clear
@@ -341,7 +349,17 @@ def core_setup(DS, D, p, cases, keepout, Setup):
             for za in np.arange(bo[2], bo[5], CORE_CHUNK):
                 q = out ^ box([xa, ya, za], [xa + CORE_CHUNK, ya + CORE_CHUNK, za + CORE_CHUNK])
                 if not q.is_empty() and q.volume() > 0.5:
-                    room.append(_hull_grow(q, ROOM_GROW))
+                    room.append(_hull_grow(q, CORE_ROOM_V4 if v4 else ROOM_GROW))
+    if v4:
+        # pass 4 (core pass 3 split at the arm sockets on necks under 3 mm: 3 mm of room round 13 deep sockets): each socketed node's
+        # collars hulled with a ball at the node (reach + CORE_ROOM_V4) and with the core box face nearest it, so every socket has a
+        # thick root into the body; the room is held inside the drawn core's own x extent + 1 (the 180 bed)
+        cbx = np.asarray(orig.bounding_box(), float)
+        for n in core_nodes:
+            c = np.asarray(D.nodes[n]["p"], float)
+            near = np.clip(c, [x0, -cy, z0], [x1, cy, z1])
+            room.append(G.hull([G.sphere(c, 7.0 + CORE_ROOM_V4), G.sphere(near, 7.0 + CORE_ROOM_V4)]))
+        room = [U(room) ^ box([cbx[0] - 1.0, -1e3, -1e3], [cbx[3] + 1.0, 1e3, 1e3])]
     S.env = U(room + S.drawn)
     S.keep.append(keepout)
     # loads

@@ -27,6 +27,20 @@ import manifold3d as mf                  # noqa: E402
 # dofs, B3 at 1.8 30 / 92 on 33k; the direct solve grows ~ dofs^2, so the big ones go to multigrid and a coarser h (DEFAULT).
 H_DEFAULT = dict(T0=1.25, T2=1.25, M1=1.1, M3=1.1, M7=1.0, B0=1.1, B1=1.5, B2=1.1, B3=2.0, B7=1.3, pod1=1.2, pod2=1.2,
                  core=2.5, head=2.0, cradle=1.4)   # core v2 (shell room, 147 cm3 design): 11.6k cells at 2.5
+H_DEFAULT.update(LEDL1=0.8, LEDL2=0.8)   # pass 4: the LED clips (a 3 mm rod's C-clip and an O11 ring, ~30 mm across)
+# pass 4 (3 Dec, Spark: "what's the point of topology if your cubes and rectangles are stronger and better"): pass 1 to 3 compared at
+# unequal mass. Passes 2 and 3 drew each bumper node whole (design.py's node solid: hub, collars, seat; B1 6.57 cm3 drawn against its
+# 4.85 cm3 part, 0.00 cm3 of it opened by the organic finish), so the engine could only add volume on top of the drawn part (gen = 10 %
+# of the room, 0.82 cm3 on B1): heavier by construction (B1 7.15 g against 5.87 g) and its index the drawn one's plus build noise
+# (0.095 against 0.086). The full runs were also cut to 300 to 800 s (PASS_CAPS max_stage 15, hold_stage 20) and stopped half
+# converged. Pass 4 draws interfaces only (topo_prep.py --v4) and sets the generated volume so the part weighs what the drawn part
+# does: gen = drawn part - interfaces, both exact (setup.json orig_mm3 - drawn_net_mm3), times GEN_SCALE; no stage caps.
+GEN_SCALE = 1.0
+GEN_FLOOR = 0.15          # cm3: a part whose interfaces are nearly all of it still gets this much to join them (pods, the LED clips)
+NEAR_SYM = ("core", "head", "cradle")    # centre parts whose interfaces are not mirrored (held parts, the servo / pin sides): near_sym
+SKIN_V4 = 2.8             # the organic finish's functional skin (engine 2.5): the WALL_MIN collars (2.6) stay whole as skins
+MIRROR_TOL = 0.5          # mm: a centre-line part's surface off its own y-mirror (acceptance, pass 4)
+MASS_TOL = 1.10           # acceptance (pass 4): the topology part at most 10 % over the drawn part's mass
 # 10:40: multigrid off again (DEFAULT direct): on these grids (odd sizes, one level) its CG hit 300 iterations with residuals up to
 # 12 (B3 pass 1), 8.8 (B1 smoke), 5.0 (head), 2.3 (core), so those solves were wrong; direct splu is exact, B3 at h 2.0 is 24k dofs.
 BACKEND = {}
@@ -101,6 +115,47 @@ def drawn_strength(setup, h, gen, settings, orig, log):
                 rows=[{k: r.get(k) for k in ("case", "inlayer", "across")} for r in st.get("rows", [])])
 
 
+def accept_v4(part, js, summ, out, t_print, t_drone):
+    """pass 4 acceptance, all must hold: the gate (erode 0.9) and the 2.0 wall check (erode 1.0) on the exact print file, and on its
+    x-mirror for one of a pair (the twin prints that file, printset.py); a centre-line part within MIRROR_TOL of its own y-mirror in the
+    drone frame (the parts whose interfaces are not mirrored, core / head / cradle, report it only); the worst index no weaker than
+    the drawn part's on the same grid and cases; the mass at most MASS_TOL x the drawn part's"""
+    sys.path.insert(0, HERE)
+    from mirror_check import mirror_offset
+    r = {}
+    if js.get("pair"):
+        mp = os.path.join(out, f"{part}_print_mirror.stl")
+        mm = t_print.copy(); mm.apply_transform(np.diag([-1.0, 1.0, 1.0, 1.0])); mm.apply_translation([0, 0, -mm.bounds[0][2]])
+        if mm.volume < 0:
+            mm.invert()
+        mm.export(mp)
+        r["gate_mirror"] = gate(mp)
+        os.remove(mp)                     # (rebuilt from the print file whenever it is wanted: printset.py writes the twin's)
+    if js.get("centre") or part in NEAR_SYM:
+        r["mirror"] = mirror_offset(t_drone, 12000)
+    wt, wd = summ.get("worst_topo"), summ.get("worst_drawn")
+    md, mt = summ.get("mass_drawn_g") or 0.0, summ.get("mass_topo_g") or 0.0
+    mr = max(md, summ.get("mass_ref_g") or 0.0)      # the drawn part at the wall rule (ref.stl), never under the drawn part
+    why = []
+    if not summ["gate"]["gate"]["ok"]:
+        why.append("gate FAIL")
+    if not summ["gate"]["wall2"]["ok"]:
+        why.append("wall under 2.0")
+    if r.get("gate_mirror") and not (r["gate_mirror"]["gate"]["ok"] and r["gate_mirror"]["wall2"]["ok"]):
+        why.append("mirrored print FAIL" + ("" if r["gate_mirror"]["gate"]["ok"] else " (gate)") + ("" if r["gate_mirror"]["wall2"]["ok"] else " (2.0 wall)"))
+    if js.get("centre") and r.get("mirror", {}).get("max_mm", 0.0) > MIRROR_TOL:
+        why.append(f"off its mirror {r['mirror']['max_mm']} mm")
+    if wt is None or (wd is not None and wt > wd + 1e-9):
+        why.append(f"weaker ({wt} vs drawn {wd})")
+    if mt > MASS_TOL * mr + 1e-9:
+        why.append(f"heavier ({mt} g vs drawn {md} g, {mr} g at the wall rule, limit x {MASS_TOL})")
+    if max(summ.get("print_extent_mm") or [0]) > 180:
+        why.append("over the 180 bed")
+    r["accepted"] = not why
+    r["accept_fail"] = why
+    return r
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("part")
@@ -111,6 +166,7 @@ def main():
     ap.add_argument("--time-limit", type=float, default=4 * 3600)
     ap.add_argument("--set", action="append", default=[])
     ap.add_argument("--tag", default="", help="suffix of the run folder (a variant of the same pass)")
+    ap.add_argument("--gen-scale", type=float, default=None, help="pass 4: x the equal-mass generated volume")
     a = ap.parse_args()
     from topo import Settings, optimise
     from topo.run import parse_sets, Tee
@@ -128,6 +184,11 @@ def main():
     setup, js = make_setup(sd, log=log)
     h = a.h or H_DEFAULT.get(a.part, NODE_H)
     gen = a.gen
+    if not gen and js.get("v4"):      # pass 4: equal mass (the drawn part less its interfaces, exact), GEN_FLOOR at least; the drawn part
+        ref = js.get("ref_mm3") or js["orig_mm3"]     # at the wall rule (ref) is the acceptance's mass limit only, never the target
+        gen = round(max((js["orig_mm3"] - js["drawn_net_mm3"]) / 1000.0, GEN_FLOOR) * (a.gen_scale or GEN_SCALE), 3)
+        log(f"gen (equal mass): drawn part {js['orig_mm3']:.0f} mm3 ({ref:.0f} at the wall rule), interfaces {js['drawn_net_mm3']:.0f} "
+            f"(exact), room {js.get('room_mm3', 0):.0f} -> {gen} cm3 (x {a.gen_scale or GEN_SCALE})")
     if not gen:                       # DEFAULT: the drawn part's volume less the interfaces as the grid holds them, at least 10 % of the room
         #   for a node or pod (their collars and pads are most of the drawn node, so it needs some volume to join them) and 3 % for the
         #   core, head and cradle (at 10 % the head's 7.9 cm3 and the cradle's 4.2 would double them)
@@ -140,7 +201,9 @@ def main():
     # DEFAULT audit "warn" (3 Dec): the Duet's drawn bodies are interfaces only (collars, seats, pads, contact skins), yet on these small
     # nodes they are over the audit's 30 % drawn share (M7 61 %: the collars are most of a node); every audit finding stays in result.json
     base = dict(audit="warn", backend=BACKEND.get(a.part, "direct"))
-    if not a.smoke:
+    if js.get("v4"):                  # pass 4: engine stage limits (no caps), skins that keep the WALL_MIN collars whole
+        base.update(skin_mm=SKIN_V4, near_sym=a.part in NEAR_SYM)
+    elif not a.smoke:
         base.update(PASS_CAPS); base.update(PART_CAPS.get(a.part, {}))
     sets = dict(base, **parse_sets(a.set))
     if a.smoke:
@@ -169,6 +232,11 @@ def main():
             drawn = drawn_strength(setup, h, gen, s, os.path.join(sd, "orig.stl"), log)
         except Exception as e:                                    # noqa: BLE001
             drawn = dict(worst=None, fail=f"{type(e).__name__}: {str(e)[:300]}")
+        if os.path.exists(os.path.join(sd, "ref.stl")):          # pass 4: the drawn part at the wall rule, reported beside it
+            try:
+                drawn["ref"] = drawn_strength(setup, h, gen, s, os.path.join(sd, "ref.stl"), log)
+            except Exception as e:                                # noqa: BLE001
+                drawn["ref"] = dict(worst=None, fail=f"{type(e).__name__}: {str(e)[:300]}")
         drawn.update(h=h, setup_hash=shash, s=round(time.time() - t0, 1))
         json.dump(drawn, open(ds_path, "w"), indent=1, default=str)
     log(f"drawn part on the same grid and cases: worst {drawn.get('worst')} in {drawn.get('worst_case')} ({drawn.get('fail') or 'ok'})")
@@ -189,7 +257,8 @@ def main():
                 engine_solid_ok=res.get("solid_ok"), mass_topo_g=res.get("mass_g"),
                 mass_drawn_g=round(js["orig_mm3"] * RHO.get(a.part, 1.21) * 1e-3, 2), mass_engine_g=res.get("mass_g"), worst_topo=(res.get("strength") or {}).get("worst"),
                 worst_topo_case=(res.get("strength") or {}).get("worst_case"), worst_drawn=drawn.get("worst"),
-                worst_drawn_case=drawn.get("worst_case"), total_s=round(time.time() - t0), peak_gb=res.get("peak_gb"),
+                worst_drawn_case=drawn.get("worst_case"), worst_ref=(drawn.get("ref") or {}).get("worst"),
+                mass_ref_g=round(js["ref_mm3"] * RHO.get(a.part, 1.21) * 1e-3, 2) if js.get("ref_mm3") else None, total_s=round(time.time() - t0), peak_gb=res.get("peak_gb"),
                 iterations=len((res.get("layout") or {}).get("hist") or []) if isinstance(res.get("layout"), dict) else None)
     if os.path.exists(stl):
         summ["gate"] = gate(stl)
@@ -202,6 +271,8 @@ def main():
         wt, wd = summ["worst_topo"], summ["worst_drawn"]
         summ["accepted"] = bool(summ["gate"]["gate"]["ok"] and summ["gate"]["wall2"]["ok"] and wt is not None and
                                 ((wd is not None and wt <= wd + 1e-9) or (wd is None and wt < 1.0)) and max(summ["print_extent_mm"]) <= 180)
+        if js.get("v4"):
+            summ.update(accept_v4(a.part, js, summ, out, t, dd))
     else:
         summ["accepted"] = False
     json.dump(summ, open(os.path.join(out, "summary.json"), "w"), indent=1, default=str)
