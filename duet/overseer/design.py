@@ -39,7 +39,6 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(HERE)))
 from duet.lib import geom as G                                   # noqa: E402
 from duet.lib.design import Design, SECTIONS, PCTG_RHO, TPU_RHO   # noqa: E402
 from duet.lib import domes as DD, dome_model as DM   # noqa: E402
-from duet.overseer import dome_solids as DDS   # noqa: E402
 
 DEG = np.pi / 180.0
 # the two short roof ties (R2 to the core's CTR / CTF hubs, 81 and 65 mm between node centres in r4): 15 mm (2.5 d) sockets, so the
@@ -523,7 +522,7 @@ def dome_clear_theta(D, n, v, q, air=0.5, step=1.0):
         segs.append((w, 0.0, L, sec["bore"] / 2 + sec["wall"]))
         segs.append((w, L, q["R"] + 15.0, sec.get("d_out", sec["bore"]) / 2))
     for th in np.arange(q["theta"], 19.9, -step):
-        P = DDS.profile_points(q["R"], float(th), q["rs"]) @ Rm.T
+        P = DD.profile_points(q["R"], float(th), q["rs"]) @ Rm.T
         ok = True
         for w, a, b, r in segs:
             t = np.clip(P @ w, a, b)
@@ -856,15 +855,15 @@ def make_parts(D, props, p):
         if n in tips:
             q = tips[n]; key = (q["R"], q["theta"], q.get("shell", False), "cone")
             if key not in seats:                             # filled: the 45 deg cone boss and foot ring; shell: the conical flange
-                seats[key] = seat_local(q) if q.get("shell") else DDS.seat(q["theta"], q["rs"])
+                seats[key] = seat_local(q) if q.get("shell") else DD.seat(q["theta"], q["rs"])
             root = placed(seats[key], v["p"], q["v"])[0]
         if root is not None:                                 # the seat's own mass (an upper bound: it overlaps the hub)
             D.extra["seat_mass_g"] = round(D.extra.get("seat_mass_g", 0.0) + abs(float(G.to_trimesh(root).volume)) * PCTG_RHO, 1)
         s = bn(D, n, p, extra=extra + ([root] if root is not None else []))
-        if root is not None and not q.get("shell") and DDS.inner_shells(s):   # the cone root grazed a socket collar: sealed
+        if root is not None and not q.get("shell") and DD.inner_shells(s):   # the cone root grazed a socket collar: sealed
             key = (q["R"], q["theta"], False, "sphere")                        # slivers; a sphere root leaves every collar square on
             if key not in seats:
-                seats[key] = DDS.seat(q["theta"], q["rs"], root="sphere")
+                seats[key] = DD.seat(q["theta"], q["rs"], root="sphere")
             s = bn(D, n, p, extra=extra + [placed(seats[key], v["p"], q["v"])[0]])
             D.extra.setdefault("sphere_root", []).append(n)
         D.part(f"node {n}", s, role="cage", material="pctg", printed=True, group="cage nodes", color="#e8e4da",
@@ -883,7 +882,7 @@ def make_parts(D, props, p):
         else:
             key = f"{'foot' if foot else 'dome'}_r{q['R']:.0f}_t{q['theta']:.0f}_g{q['infill'] * 100:.0f}".replace(".", "p")
             if key not in domes:
-                domes[key] = DDS.solid(q["R"], q["theta"], q["rs"])
+                domes[key] = DD.solid(q["R"], q["theta"], q["rs"])
             note = (f"TPU 95A crush dome, gyroid filled {q['infill'] * 100:.0f} %, {q['walls']} wall{'s' if q['walls'] > 1 else ''}: "
                     f"sphere R {q['R']:.0f} round the node, {q['theta']:.0f} deg, 45 deg chamfer to a 2 mm foot ring, cone pocket "
                     f"over the node's boss; prints crown up, no supports (TPU dried 70 C 8 h, 0.2 mm, 220-230 C, 20-30 mm/s). "
@@ -1252,16 +1251,16 @@ def _latch_pack_v5(D, p):
     if "KC" in D.nodes:
         sol.append(G.rbox([xp + p.get("KC_DX", 30.0) - 4.0, -20.0, zc0], [xp + p.get("KC_DX", 30.0) + 4.0, 20.0, zc0 + ct], 1.0))   # KC's bar
     ta0, tb0 = sorted((xp + se * (L / 2 - 2.0), xc + se * (fx / 2 + 3.0)))
+    win = [G.rbox([xc - Q["xt_w"] / 2 - 0.2, -Q["xt_l"] / 2 - 0.2, zc0 - 1], [xc + Q["xt_w"] / 2 + 0.2, Q["xt_l"] / 2 + 0.2, zc0 + ct + 1], 0.5)]
     tab = G.diff(G.rbox([ta0, -16.0, zc0], [tb0, 16.0, zc0 + ct], 1.0),
-                 [G.rbox([xc - Q["xt_w"] / 2 - 0.2, -Q["xt_l"] / 2 - 0.2, zc0 - 1], [xc + Q["xt_w"] / 2 + 0.2, Q["xt_l"] / 2 + 0.2, zc0 + ct + 1], 0.5)]
-                 + [G.cyl([xc, sy * Q["screw"] / 2, zc0 - 1], [xc, sy * Q["screw"] / 2, zc0 + ct + 1], 1.6) for sy in (1, -1)])
+                 win + [G.cyl([xc, sy * Q["screw"] / 2, zc0 - 1], [xc, sy * Q["screw"] / 2, zc0 + ct + 1], 1.6) for sy in (1, -1)])
     sol.append(tab)
     for sy in (1, -1):
         ya, yb_ = sorted((sy * cy0, sy * cy1))
         cheek = G.diff(G.rbox([xp - cx, ya, zch], [xp + cx, yb_, zc0 + 1.0], 1.0),
                        [G.box([xp - ax - 0.5, ya - 1, zw0], [xp + ax + 0.5, yb_ + 1, zw1])])                   # the catch window
         ra, rb = sorted((sy * (ay0 + 0.3), sy * cy0))
-        ribs = [G.rbox([xp + sx * (ax + Q["gap"]) + (0 if sx > 0 else -2.4), ra, zch],
+        ribs = [G.rbox([xp + sx * (ax + Q["gap"]) + (0 if sx > 0 else -2.4), ra - (0.5 if sy < 0 else 0), zch],
                        [xp + sx * (ax + Q["gap"]) + (2.4 if sx > 0 else 0), rb + (0.5 if sy > 0 else 0), zt - 0.5], 0.5) for sx in (1, -1)]
         sol += [cheek] + ribs
     for n, v in D.nodes.items():
@@ -1270,8 +1269,8 @@ def _latch_pack_v5(D, p):
             q = D.nodes[n]["p"]
             if abs(q[1]) > 18.0:                                        # a hub out past the plate's rail: a lug back to it
                 sol.append(G.rbox([q[0] - 6.0, min(q[1], np.sign(q[1]) * 14.0), zc0], [q[0] + 6.0, max(q[1], np.sign(q[1]) * 14.0), zc0 + ct], 1.0))
-    D.part("pack carrier", G.diff(G.union(sol), _rebore(D, "carrier", [])), role="structure", material="pctg", printed=True,
-           group="carrier", color="#e8e4da",
+    D.part("pack carrier", G.diff(G.union(sol), _rebore(D, "carrier", win)), role="structure", material="pctg", printed=True,   # the cups'
+           group="carrier", color="#e8e4da",                                                                                 # window through the spine too
            note="the pack's carrier behind the core: cone seat, two cheeks with catch windows and guide ribs (the short rails), the "
                 f"{'rear' if se < 0 else 'front'} tab with the XT60E1-M panel mount (2 x M3, 20.5 apart), its rod hubs")
     D.bought_box("XT60E1-M panel mount", [xc - fx / 2, -fy / 2, zm], [xc + fx / 2, fy / 2, zc0], 5.0, color="#e9c46a", group="carrier",
@@ -1282,8 +1281,8 @@ def _latch_pack_v5(D, p):
     cart = [G.diff(G.rbox([xp - L / 2 - tc, -Wo, zt], [xp + L / 2 + tc, Wo, zt + tc], 1.0),
                    [G.rbox([xa_, -W / 2 + 7, zt - 1], [xb_, W / 2 - 7, zt + tc + 1], 3.0) for xa_, xb_ in
                     ((xp - L / 2 + 8, xp - 16.0), (xp + 16.0, xp + L / 2 - 8))]),
-            G.diff(G.cyl([xp, 0, zt + 1.0], [xp, 0, zc0 - 3.7], 9.0, 9.0), [G.cyl([xp, 0, zt + tc], [xp, 0, zc0 - 3.6], 6.6, 6.6)]),
-            G.cyl([xp, 0, zc0 - 3.7], [xp, 0, zc0 - 1.0], 9.2, 5.2),   # the boss: a 2.4-wall column up to a 2.7 cone cap in the
+            G.diff(G.cyl([xp, 0, zt + 1.0], [xp, 0, zc0 - 3.7], 9.0, 9.0), [G.cyl([xp, 0, zt + tc], [xp, 0, zc0 - 5.6], 5.6, 5.6)]),   # wall 3.4, the bore stops 1.9 under the cap
+            G.cyl([xp, 0, zc0 - 3.7], [xp, 0, zc0 - 1.0], 9.2, 5.2),   # the boss: a column, 3.4 wall, closed 1.9 under a 2.7 cone cap in the
                                                                        # carrier's seat (no lump on the 2.4 frame: solid check)
             G.diff(G.rbox([xp - L / 2 - tc, -Wo, zbk - tc], [xp + L / 2 + tc, Wo, zbk], 1.0),
                    [G.rbox([xp - L / 2 + 10, -W / 2 + 7, zbk - tc - 1], [xp + L / 2 - 10, W / 2 - 7, zbk + 1], 3.0)])]
