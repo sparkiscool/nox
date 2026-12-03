@@ -401,19 +401,87 @@ def add_screw_keep(S, D):
     return k
 
 
+def blind_floor(S, D, orig, at, ax, L, rb):
+    """pass 6 (core pass 6 smoke b: the FC posts' insert bores leave 1.5 floors, open below, that the 2.0 wall check fails and nothing
+    loads, so the engine leaves them; the drawn core reads the same): a floor next to a post's or insert's hole brought to WALL_MIN. Along
+    the bore's axis, the orig's material on each side of the hole's gap; a side thinner than WALL_MIN with air past it gets a disc of the
+    boss's radius from its far face out to WALL_MIN in all, clear of every bought part (hull grown 0.3), of the part's keep-outs so far
+    and of its screws' head room and driver paths. None when nothing is added"""
+    from duet.lib import geom as G
+    t = to_tm(orig)
+    a = at - ax * (L + 30.0)
+    loc, _, _ = t.ray.intersects_location([a], [ax], multiple_hits=True)
+    if not len(loc):
+        return None
+    s_ = np.sort((loc - a) @ ax)
+    s_ = s_[np.r_[True, np.diff(s_) > 1e-6]]
+    iv = [(-1e9, -1e9)] + [(p, q) for p, q in zip(s_[0::2], s_[1::2])] + [(1e9, 1e9)]   # material along the axis (from a), open ends
+    s_at = L + 30.0
+    out = []
+    for q in range(len(iv) - 1):
+        g0, g1 = iv[q][1], iv[q + 1][0]                       # a gap: the hole, the one that holds at (the bore's mouth)
+        if not (g1 - g0 > 0.5 and g0 - 0.5 <= s_at <= g1 + 0.5):
+            continue
+        for side, j in ((-1, q), (1, q + 1)):
+            p0, p1 = iv[j]
+            if abs(p0) >= 1e8 or p1 - p0 >= WALL_MIN - 1e-3:
+                continue
+            far = p0 if side < 0 else p1
+            past = far + side * (WALL_MIN - (p1 - p0))
+            k2 = j + side                                       # the next material past this floor must lie beyond the disc
+            if 0 <= k2 < len(iv) and abs(iv[k2][0]) < 1e8 and ((iv[k2][1] > past - 0.05) if side < 0 else (iv[k2][0] < past + 0.05)):
+                continue
+            out.append(G.cyl(a + ax * (far - side * 0.05), a + ax * past, rb, seg=24))
+    if not out:
+        return None
+    cap = U(out)
+    bb = np.asarray(cap.bounding_box(), float); lo, hi = bb[:3] - 1.0, bb[3:] + 1.0
+    clear, names = [], []
+    for r in D.parts:
+        nm = r["name"]
+        if r.get("printed") or nm not in D.solids:
+            continue
+        b = to_man(D.solids[nm])
+        bq = np.asarray(b.bounding_box(), float)
+        if np.all(bq[:3] <= hi) and np.all(bq[3:] >= lo):
+            gb = grow_box_mesh(D.solids[nm], 0.3)               # a box grown 0.3, else the part itself
+            clear.append(gb if gb is not None else b); names.append(nm)
+    for sc in D.extra.get("screws") or ():
+        if sc.get("part") != S.name:
+            continue
+        seat, sax = np.asarray(sc["seat"], float), np.asarray(sc["axis"], float)
+        hh = float(sc.get("head_h", 2.0))
+        clear.append(G.cyl(seat - sax * (hh + 0.3), seat + sax * 0.01, float(sc.get("head_d", 4.0)) / 2 + 0.3, seg=20))
+        if sc.get("tool", True):
+            clear.append(G.cyl(seat - sax * (hh + float(sc.get("tool_l", 22.0))), seat - sax * hh, float(sc.get("tool_d", 4.0)) / 2, seg=16))
+    v0 = cap.volume()
+    for c_, nm in zip(clear + list(S.keep), names + ["screw room"] * (len(clear) - len(names)) + ["keep-out"] * len(S.keep)):
+        cut = cap ^ c_
+        if not cut.is_empty() and cut.volume() > 0.05:
+            S.notes.append(f"blind floor at {np.round(at, 1).tolist()}: {cut.volume():.1f} of {v0:.1f} mm3 cleared by {nm}")
+            cap = cap - c_
+    return None if cap.is_empty() or cap.volume() < 0.5 else cap
+
+
 def add_interfaces(S, D, orig):
     """design.py's own interfaces on this part (D.extra['interfaces']): a post or insert keeps the part's material within d/2 + 2.0
     of its axis over its depth + 2 each way (drawn) and its hole open (the empty part of its bore's cylinder cut); a pocket or
     channel box is kept out. Returns how many it read"""
     from duet.lib import geom as G
-    k = 0
+    k = n_cap = 0
     for it in D.extra.get("interfaces") or ():
         if it.get("part") != S.name:
             continue
         kind = it.get("kind")
         if kind in ("post", "insert") and it.get("axis") is not None and it.get("d"):
             at, ax = np.asarray(it["at"], float), np.asarray(it["axis"], float); L = float(it.get("depth") or 5.0) + 2.0
-            boss = orig ^ G.cyl(at - ax * L, at + ax * L, float(it["d"]) / 2 + 2.0, seg=24)
+            rb = float(it["d"]) / 2 + (WALL_MIN if V6 else 2.0)
+            boss = orig ^ G.cyl(at - ax * L, at + ax * L, rb, seg=24)
+            if V6 and not boss.is_empty():
+                cap = blind_floor(S, D, orig, at, ax / np.linalg.norm(ax), L, rb)
+                if cap is not None:
+                    boss = boss + cap
+                    n_cap += 1
             if not boss.is_empty() and boss.volume() > 1.0:
                 S.drawn.append(boss)
             S.bores.append(G.cyl(at - ax * L, at + ax * L, float(it["d"]) / 2, seg=20) - orig)
@@ -422,7 +490,8 @@ def add_interfaces(S, D, orig):
             S.keep.append(box(np.asarray(it["lo"], float), np.asarray(it["hi"], float)))
             k += 1
     if k:
-        S.notes.append(f"{k} interfaces from design.py (posts, inserts drawn and open; pockets, channels kept out)")
+        S.notes.append(f"{k} interfaces from design.py (posts, inserts drawn and open; pockets, channels kept out)"
+                       + (f"; bosses at d/2 + WALL_MIN, {n_cap} blind floor(s) brought to WALL_MIN" if V6 else ""))
     return k
 
 

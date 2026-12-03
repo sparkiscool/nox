@@ -184,6 +184,9 @@ def main():
     ap.add_argument("--set", action="append", default=[])
     ap.add_argument("--tag", default="", help="suffix of the run folder (a variant of the same pass)")
     ap.add_argument("--gen-scale", type=float, default=None, help="pass 4: x the equal-mass generated volume")
+    ap.add_argument("--bound-head", type=float, default=None, help="pass 6: an interface-bound part's generated volume up to this x ref "
+                    "less its interfaces (default BOUND_HEAD 1.04; 1.10 is the mass limit itself, the strike-3 runs: their finish read "
+                    "0.95 to 0.97 of interfaces + gen in the pass 6 smokes, so the acceptance's mass check stays the guard)")
     ap.add_argument("--rebuild-from", default=None, help="build and check again from RUN_DIR/density.npz (its h and gen; the layout not rerun)")
     ap.add_argument("--export-pose", default=None, help="the engine's export_pose (bed, bed_mirror); pass 5 sets it from the setup")
     a = ap.parse_args()
@@ -215,8 +218,9 @@ def main():
             # LED clips) at equal mass with the drawn part brought to the wall rule (ref), so the engine gets the drawn hub's volume
             g0 = max(g0, (ref - js["drawn_net_mm3"]) / 1000.0)
             if js.get("v6"):          # pass 6 (B1, B0, pods pass 5: weaker or necked on the hub's volume alone): ref + BOUND_HEAD, inside
-                g0 = max(g0, (BOUND_HEAD * ref - js["drawn_net_mm3"]) / 1000.0)   # the 1.10 limit with the finish's 3 to 8 % (M)
-            log(f"interface-bound: equal mass with the wall-rule reference ({ref:.0f} mm3)" + (" + 4 %" if js.get("v6") else ""))
+                g0 = max(g0, ((a.bound_head or BOUND_HEAD) * ref - js["drawn_net_mm3"]) / 1000.0)   # the 1.10 limit with the finish's 3 to 8 % (M)
+            log(f"interface-bound: equal mass with the wall-rule reference ({ref:.0f} mm3)"
+                + (f" x {a.bound_head or BOUND_HEAD}" if js.get("v6") else ""))
         gen = round(max(g0, GEN_FLOOR) * (a.gen_scale or GEN_SCALE), 3)
         log(f"gen (equal mass): drawn part {js['orig_mm3']:.0f} mm3 ({ref:.0f} at the wall rule), interfaces {js['drawn_net_mm3']:.0f} "
             f"(exact), room {js.get('room_mm3', 0):.0f} -> {gen} cm3 (x {a.gen_scale or GEN_SCALE})")
