@@ -1,0 +1,75 @@
+{
+ "assembly": "duet/scout/scout_duet_topo.assembly.json",
+ "frame": "duet/scout/scout_duet_topo.frame.json",
+ "mass_total_g": 736.9,
+ "mass_total_g_drawn": 736.3,
+ "swapped": [
+  {
+   "part": "node T0",
+   "mass_drawn_g": 3.7,
+   "mass_topo_g": 3.97,
+   "delta_g": 0.27,
+   "run": "runs/duet_scout_topo/T0/pass2",
+   "accepted": true
+  },
+  {
+   "part": "node T6",
+   "mass_drawn_g": 3.7,
+   "mass_topo_g": 3.97,
+   "delta_g": 0.27,
+   "run": "runs/duet_scout_topo/T0/pass2",
+   "accepted": true
+  },
+  {
+   "part": "rear foot B3",
+   "mass_drawn_g": 15.98,
+   "mass_topo_g": 16.01,
+   "delta_g": 0.03,
+   "run": "runs/duet_scout_topo/B3/pass2",
+   "accepted": true
+  }
+ ],
+ "kept_drawn": [
+  "node T2",
+  "node M1",
+  "node M3",
+  "node M7",
+  "node B0",
+  "node B1",
+  "node B2",
+  "node B7",
+  "motor pod 1",
+  "motor pod 2",
+  "core",
+  "head frame",
+  "camera cradle"
+ ],
+ "overlaps": [],
+ "tests": [
+  {
+   "cmd": "duet/tests/run_mesh.py duet/scout/scout_duet_topo.assembly.json --frame duet/scout/scout_duet_topo.frame.json --out duet/results/scout_duet_topo.mesh.json",
+   "rc": 0,
+   "tail": [
+    "solid fails 0, bed fails 0, t6 gates pass, downwash 2.26 %, prop clearance body 12.05 / cage 12.54 mm (rerun alone: the swap's own call was killed, -9, sharing RAM)"
+   ]
+  },
+  {
+   "cmd": "duet/tests/run_struct.py duet/scout/scout_duet_topo.frame.json duet/scout/scout_duet_topo.assembly.json --out duet/results/scout_duet_topo.json --no-chart --wash duet/results/scout_duet_topo.mesh.json",
+   "rc": 0,
+   "tail": [
+    "T1 737 g, CG 0.18 mm off; T2 T/W 5.17, hover 171.8 W 6.2 min",
+    "T3 worst 0.879",
+    "T4 v_survive min 2.04 m/s (P3-CS3), mean 2.54; corners 2.256",
+    "T5 first elastic 128.2 Hz; FC 519.9, camera 155.6"
+   ]
+  },
+  {
+   "cmd": "duet/tests/clearance.py duet/scout/scout_duet_topo.assembly.json --merge duet/results/scout_duet_topo.mesh.json",
+   "rc": 0,
+   "tail": [
+    "merged"
+   ]
+  }
+ ],
+ "base": "step 20 (483515c9)"
+}

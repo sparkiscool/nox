@@ -105,6 +105,10 @@ def main():
         if src is None:
             continue
         c = chosen[src]
+        if src != nm and not r.get("pose"):          # a twin drawn as its own y-mirrored mesh (no pose): mirror the topo mesh too
+            t = trimesh.load(c["mesh"], force="mesh"); t.apply_transform(np.diag([1.0, -1.0, 1.0, 1.0]))
+            fn = os.path.join(out_mesh, f"{c['key']}_topo_ymirror.stl"); t.export(fn)
+            c = dict(c, mesh=fn, cg=t.center_mass, vol=float(t.volume))
         rho = MATS.rho(r.get("material", "pctg"))
         m_new = round(c["vol"] * rho, 2)
         cg = np.round(c["cg"], 2).tolist()         # the manifest keeps cg in the mesh's own frame (a twin's row repeats its source's); the tools apply pose
