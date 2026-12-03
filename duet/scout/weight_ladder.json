@@ -6105,7 +6105,7 @@
   "vs": "20"
  },
  {
-  "step": "Floor domes R 21 (the structure review, 3 Dec): the eight floor domes R 21 at 20 % gyroid on step 20's seat (the node, its boss, insert and hub unchanged), the top domes S2 (final)",
+  "step": "Floor domes R 21 (the structure review, 3 Dec): the eight floor domes R 21 at 20 % gyroid on step 20's seat (the node, its boss, insert and hub unchanged), the top domes S2",
   "mass": 742.1,
   "hover": 6.14,
   "wash": 2.262,
@@ -6209,7 +6209,7 @@
    "part": "carbon rods: cage (51)",
    "under_rule": null
   },
-  "kept": "yes (final)",
+  "kept": "yes",
   "ladder_21": true
  },
  {
@@ -6321,5 +6321,113 @@
   "kept": "no, a reference: 1.7 g lighter, worst with the layer rule 2.12 against 2.20",
   "ladder_21": true,
   "vs": "21"
+ },
+ {
+  "step": "Arm sockets 13 and rear bars 12 x 12 (the structure review's setup changes, drawn, 3 Dec): the four arms' sockets in the core 13 deep (were 10), the rear foot's struts 12 x 12 with the core's lap to match, the pack free (final)",
+  "mass": 745.2,
+  "hover": 6.11,
+  "wash": 2.259,
+  "wash_below": 1.907,
+  "wash_above": 0.353,
+  "crash_min": 3.062,
+  "crash_mean": 3.32,
+  "crash_corner": 2.434,
+  "crash_top": 3.222,
+  "crash_up_diag": 3.222,
+  "crash_worst_case": "B0-B1",
+  "first_mode_hz": 129.6,
+  "camera_hz": 155.6,
+  "t3_worst": 0.901,
+  "members": 64,
+  "cage_nodes": 21,
+  "domes": 12,
+  "cage_mass": 155.3,
+  "cage_split": {
+   "cage nodes": 66.9,
+   "crush domes": 36.5,
+   "pods": 15.2,
+   "core": 166.8,
+   "cage rods": 52.1
+  },
+  "camera_inside_mm": 19.96,
+  "flow_inside_mm": 48.9,
+  "camera_ball_mm": 106.89,
+  "drop_clear_mm": 9.3,
+  "feet_margin_mm": 12.83,
+  "rod_clearance_mm": 12.5,
+  "cg_mm": 0.13,
+  "t6_gates": true,
+  "cage_first_mm": 18.94,
+  "probe_failures": 0,
+  "probe_margin_mm": 5.66,
+  "shell_closed": true,
+  "shell_mirror": true,
+  "fit_mm3": 0.1,
+  "fit_pass": true,
+  "landing_util": 0.14,
+  "crash_side": 3.062,
+  "crash_bottom": 3.255,
+  "crash_bottom_corner": 2.434,
+  "layer_rule": {
+   "crash_min": 2.741,
+   "crash_mean": 3.114,
+   "crash_corner": 2.434,
+   "crash_top": 3.222,
+   "crash_worst_case": "B5-CWr",
+   "worst_dir": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "t3_worst": 0.901,
+   "first_mode_hz": 129.6,
+   "on": true
+  },
+  "env": {
+   "DUET_LADDER": "22"
+  },
+  "stance": {
+   "floor_z": -74.94,
+   "feet_touching": 8,
+   "feet": [
+    "dome B0",
+    "dome B1",
+    "dome B2",
+    "dome B3",
+    "dome B4",
+    "dome B5",
+    "dome B6",
+    "dome B7"
+   ],
+   "footprint_mm": [
+    293.7,
+    273.2
+   ],
+   "footprint_area_cm2": 773.9,
+   "cg_height_mm": 59.7,
+   "cg_to_edge_mm": 136.5,
+   "tip_deg": 66.4
+  },
+  "flow_field": {
+   "sensor": "flow MTF-02P",
+   "half_angle_deg": 21.0,
+   "least_deg": 50.5,
+   "part": "XT60 plug",
+   "margin_deg": 29.5,
+   "pass_": true
+  },
+  "dg": 3.1,
+  "prop_clearance_body_mm": {
+   "value": 12.05,
+   "part": "FC MicoAir743 AIO",
+   "under_rule": 0
+  },
+  "prop_clearance_cage_mm": {
+   "value": 12.54,
+   "part": "carbon rods: cage (51)",
+   "under_rule": null
+  },
+  "kept": "yes (final)",
+  "ladder_22": true
  }
 ]
