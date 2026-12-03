@@ -118,6 +118,9 @@ def main():
     for f in ("log.txt", "summary.json", "result.json", "estimate.json"):     # a rerun of the same folder starts clean (Tee appends)
         if os.path.exists(os.path.join(out, f)):
             os.replace(os.path.join(out, f), os.path.join(out, f + ".prev"))
+    import glob as _g                       # and never resumes an older run's checkpoint: the engine ties a checkpoint to part.py's sha,
+    for f in _g.glob(os.path.join(out, "*ck*.npz")):   # which this setup (STLs, no part.py) does not have; a head smoke at h 1.8
+        os.remove(f)                                    # resumed the h 1.6 smoke's ck.npz (3 Dec: 13275 values into 10301 cells)
     log = Tee(os.path.join(out, "log.txt"))
     setup, js = make_setup(sd, log=log)
     h = a.h or H_DEFAULT.get(a.part, NODE_H)
@@ -138,7 +141,9 @@ def main():
         base.update(PASS_CAPS)
     sets = dict(base, **parse_sets(a.set))
     if a.smoke:
-        sets = dict(sets, **dict(min_stage=3, max_stage=3, hold_stage=3, early_beta=0))
+        # 09:55: 2 iterations a stage (was 3): a node's smoke read 15 min (B3 947 s, B1 ~16 min) of which the held stages are most,
+        # and every smoke delays a full run on a shared box; 2 still gives the light and the held rate (each stage's first is a warm-up)
+        sets = dict(sets, **dict(min_stage=2, max_stage=2, hold_stage=2, early_beta=0))
     ds_path = os.path.join(sd, "drawn_strength.json")
     s = Settings(time_limit_s=a.time_limit, **sets)
     try:

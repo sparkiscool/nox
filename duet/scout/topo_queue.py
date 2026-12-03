@@ -19,7 +19,8 @@ sys.path.insert(0, HERE)
 import topo_estimate as TE                                        # noqa: E402
 from topo_run import H_DEFAULT, NODE_H, BACKEND                   # noqa: E402
 
-ORDER = ["core", "head", "B3", "B1", "T0", "T2", "B7", "pod1", "pod2", "B0", "B2", "M1", "M3", "M7", "cradle"]
+ORDER = ["core", "head", "B3", "T0", "T2", "B7", "pod1", "pod2", "B0", "B2", "M1", "M3", "M7", "cradle", "B1"]
+UNSMOKED_S = 3600       # a part not smoked yet counts an hour (a node's smoke and run read 50-90 min on this box, 3 Dec)
 MARGIN_S = 12 * 60
 RUNS = os.path.join(ROOT, "runs", "duet_scout_topo")
 ENV = dict(os.environ, OMP_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1", MKL_NUM_THREADS="1")
@@ -38,11 +39,17 @@ def ram_gb():
     return 15.0
 
 
+def pgrep(pat):
+    return [ln for ln in subprocess.run(["pgrep", "-af", pat], capture_output=True, text=True).stdout.splitlines() if "pgrep" not in ln]
+
+
 def smoke_ok(p):
     sm = os.path.join(RUNS, p, "pass1_smoke", "summary.json")
     if not os.path.exists(sm):
         return False
     s = json.load(open(sm))
+    if s.get("status") == "refused" or not TE.estimate(os.path.dirname(sm)):     # a refused smoke has no rates: smoke again
+        return False
     return s.get("h") == H_DEFAULT.get(p, NODE_H) and (s.get("backend") or "auto") == BACKEND.get(p, "auto")
 
 
@@ -68,6 +75,8 @@ def main():
 
     def worker(p):
         sd = os.path.join(RUNS, p, "pass1_smoke")
+        while pgrep(f"topo_run.py {p} --pass pass1 --smoke"):      # a smoke an earlier queue started: wait for it
+            time.sleep(20)
         if not smoke_ok(p):
             log(f"{p}: smoke (h {H_DEFAULT.get(p, NODE_H)}, backend {BACKEND.get(p, 'auto')})")
             subprocess.run([sys.executable, os.path.join(HERE, "topo_run.py"), p, "--pass", "pass1", "--smoke"], cwd=ROOT, env=ENV,
@@ -81,8 +90,8 @@ def main():
         with lock:
             peaks[p] = e["peak_gb"]
             left = deadline - time.time() - MARGIN_S
-            waiting = e["wall_s"]["mid"] + sum((est_of(q) or {"wall_s": {"mid": 1800}})["wall_s"]["mid"] for q in queue)
-            slots = max(1, len(active))
+            waiting = e["wall_s"]["mid"] + sum((est_of(q) or {"wall_s": {"mid": UNSMOKED_S}})["wall_s"]["mid"] for q in queue)
+            slots = max(1, len(pgrep("duet/scout/topo_run.py")))
         if left < 300:
             log(f"{p}: no time left before the deadline, no full run"); return
         share = e["wall_s"]["high"] * 1.2 if waiting <= left * slots else e["wall_s"]["mid"] * (left * slots) / waiting
@@ -107,8 +116,7 @@ def main():
                 active.pop(p, None); peaks.pop(p, None)
 
     while queue or active:
-        with lock:
-            n = len(active)
+        n = len(pgrep("duet/scout/topo_run.py"))      # every topo run on the box, this queue's or not, holds a slot
         load = os.getloadavg()[0]
         slots = max(a.min_slots, min(a.max_slots, int(4 - 1 - max(0.0, load - n) + 0.5)))
         if queue and n < slots:
