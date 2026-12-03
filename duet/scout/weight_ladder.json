@@ -6323,7 +6323,7 @@
   "vs": "21"
  },
  {
-  "step": "Arm sockets 13 and rear bars 12 x 12 (the structure review's setup changes, drawn, 3 Dec): the four arms' sockets in the core 13 deep (were 10), the rear foot's struts 12 x 12 with the core's lap to match, the pack free (final)",
+  "step": "Arm sockets 13 and rear bars 12 x 12 (the structure review's setup changes, drawn, 3 Dec): the four arms' sockets in the core 13 deep (were 10), the rear foot's struts 12 x 12 with the core's lap to match, the pack free",
   "mass": 745.2,
   "hover": 6.11,
   "wash": 2.259,
@@ -6427,7 +6427,551 @@
    "part": "carbon rods: cage (51)",
    "under_rule": null
   },
-  "kept": "yes (final)",
+  "kept": "yes",
   "ladder_22": true
+ },
+ {
+  "step": "Rods back where lighter (Spark 3 Dec, \"rods wherever possible where it saves weight\"): the roof hub's ties R0-CR0 and R0-CR2 3.0 x 1.5 tubes again (were 8 x 8 bars, R0 its own node), the rear struts B3-CQ and B3-CQr 6 x 4 tubes again (were 12 x 12 bars lapped onto the core, B3 a node, the lap and its screws gone), the core's CQ sockets 20 deep (final)",
+  "mass": 728.3,
+  "hover": 6.3,
+  "wash": 2.289,
+  "wash_below": 1.936,
+  "wash_above": 0.353,
+  "crash_min": 2.882,
+  "crash_mean": 3.367,
+  "crash_corner": 2.457,
+  "crash_top": 3.352,
+  "crash_up_diag": 3.352,
+  "crash_worst_case": "B3-CQr",
+  "first_mode_hz": 135.4,
+  "camera_hz": 155.6,
+  "t3_worst": 0.915,
+  "members": 64,
+  "cage_nodes": 21,
+  "domes": 12,
+  "cage_mass": 150.8,
+  "cage_split": {
+   "cage nodes": 62.2,
+   "crush domes": 36.7,
+   "pods": 15.2,
+   "core": 151.0,
+   "cage rods": 52.0
+  },
+  "camera_inside_mm": 19.96,
+  "flow_inside_mm": 48.9,
+  "camera_ball_mm": 106.89,
+  "drop_clear_mm": 11.64,
+  "feet_margin_mm": 12.84,
+  "rod_clearance_mm": 12.5,
+  "cg_mm": 0.13,
+  "t6_gates": true,
+  "cage_first_mm": 18.93,
+  "probe_failures": 0,
+  "probe_margin_mm": 5.66,
+  "shell_closed": true,
+  "shell_mirror": true,
+  "fit_mm3": 0.1,
+  "fit_pass": true,
+  "landing_util": 0.188,
+  "crash_side": 2.882,
+  "crash_bottom": 3.337,
+  "crash_bottom_corner": 2.457,
+  "layer_rule": {
+   "crash_min": 2.804,
+   "crash_mean": 3.176,
+   "crash_corner": 2.457,
+   "crash_top": 3.352,
+   "crash_worst_case": "B5-CWr",
+   "worst_dir": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "t3_worst": 0.915,
+   "first_mode_hz": 135.4,
+   "on": true
+  },
+  "env": {
+   "DUET_LADDER": "23"
+  },
+  "stance": {
+   "floor_z": -74.93,
+   "feet_touching": 8,
+   "feet": [
+    "dome B0",
+    "dome B1",
+    "dome B2",
+    "dome B3",
+    "dome B4",
+    "dome B5",
+    "dome B6",
+    "dome B7"
+   ],
+   "footprint_mm": [
+    293.7,
+    273.2
+   ],
+   "footprint_area_cm2": 773.9,
+   "cg_height_mm": 59.8,
+   "cg_to_edge_mm": 136.5,
+   "tip_deg": 66.3
+  },
+  "flow_field": {
+   "sensor": "flow MTF-02P",
+   "half_angle_deg": 21.0,
+   "least_deg": 50.5,
+   "part": "XT60 plug",
+   "margin_deg": 29.5,
+   "pass_": true
+  },
+  "dg": -16.9,
+  "prop_clearance_body_mm": {
+   "value": 12.05,
+   "part": "FC MicoAir743 AIO",
+   "under_rule": 0
+  },
+  "prop_clearance_cage_mm": {
+   "value": 12.54,
+   "part": "carbon rods: cage (51)",
+   "under_rule": null
+  },
+  "kept": "yes (final)",
+  "ladder_23": true
+ },
+ {
+  "step": "Same, the roof ties only (reference: the rear foot's 12 x 12 bars kept)",
+  "mass": 742.8,
+  "hover": 6.13,
+  "wash": 2.26,
+  "wash_below": 1.907,
+  "wash_above": 0.353,
+  "crash_min": 3.053,
+  "crash_mean": 3.361,
+  "crash_corner": 2.435,
+  "crash_top": 3.295,
+  "crash_up_diag": 3.295,
+  "crash_worst_case": "B0-B1",
+  "first_mode_hz": 132.8,
+  "camera_hz": 155.6,
+  "t3_worst": 0.91,
+  "members": 64,
+  "cage_nodes": 21,
+  "domes": 12,
+  "cage_mass": 160.7,
+  "cage_split": {
+   "cage nodes": 72.3,
+   "crush domes": 36.5,
+   "pods": 15.2,
+   "core": 158.1,
+   "cage rods": 52.1
+  },
+  "camera_inside_mm": 19.96,
+  "flow_inside_mm": 48.9,
+  "camera_ball_mm": 106.89,
+  "drop_clear_mm": 9.13,
+  "feet_margin_mm": 12.83,
+  "rod_clearance_mm": 12.5,
+  "cg_mm": 0.13,
+  "t6_gates": true,
+  "cage_first_mm": 18.94,
+  "probe_failures": 0,
+  "probe_margin_mm": 5.66,
+  "shell_closed": true,
+  "shell_mirror": true,
+  "fit_mm3": 0.1,
+  "fit_pass": true,
+  "landing_util": 0.147,
+  "crash_side": 3.053,
+  "crash_bottom": 3.305,
+  "crash_bottom_corner": 2.435,
+  "layer_rule": {
+   "crash_min": 2.757,
+   "crash_mean": 3.144,
+   "crash_corner": 2.435,
+   "crash_top": 3.295,
+   "crash_worst_case": "B5-CWr",
+   "worst_dir": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "t3_worst": 0.91,
+   "first_mode_hz": 132.8,
+   "on": true
+  },
+  "env": {
+   "DUET_LADDER": "23",
+   "DUET_RODS_BACK": "rear=bar"
+  },
+  "stance": {
+   "floor_z": -74.94,
+   "feet_touching": 8,
+   "feet": [
+    "dome B0",
+    "dome B1",
+    "dome B2",
+    "dome B3",
+    "dome B4",
+    "dome B5",
+    "dome B6",
+    "dome B7"
+   ],
+   "footprint_mm": [
+    293.7,
+    273.2
+   ],
+   "footprint_area_cm2": 773.9,
+   "cg_height_mm": 59.7,
+   "cg_to_edge_mm": 136.5,
+   "tip_deg": 66.4
+  },
+  "flow_field": {
+   "sensor": "flow MTF-02P",
+   "half_angle_deg": 21.0,
+   "least_deg": 50.5,
+   "part": "XT60 plug",
+   "margin_deg": 29.5,
+   "pass_": true
+  },
+  "dg": 14.5,
+  "prop_clearance_body_mm": {
+   "value": 12.05,
+   "part": "FC MicoAir743 AIO",
+   "under_rule": 0
+  },
+  "prop_clearance_cage_mm": {
+   "value": 12.54,
+   "part": "carbon rods: cage (51)",
+   "under_rule": null
+  },
+  "kept": "no, a reference: the roof's share, -2.5 g",
+  "ladder_23": true
+ },
+ {
+  "step": "Same, the CQ sockets 18 (reference: the 6 x 4 tube's own depth)",
+  "mass": 727.9,
+  "hover": 6.31,
+  "wash": 2.289,
+  "wash_below": 1.936,
+  "wash_above": 0.353,
+  "crash_min": 2.883,
+  "crash_mean": 3.368,
+  "crash_corner": 2.457,
+  "crash_top": 3.354,
+  "crash_up_diag": 3.354,
+  "crash_worst_case": "B3-CQr",
+  "first_mode_hz": 135.4,
+  "camera_hz": 155.6,
+  "t3_worst": 0.914,
+  "members": 64,
+  "cage_nodes": 21,
+  "domes": 12,
+  "cage_mass": 150.8,
+  "cage_split": {
+   "cage nodes": 62.2,
+   "crush domes": 36.7,
+   "pods": 15.2,
+   "core": 150.5,
+   "cage rods": 52.0
+  },
+  "camera_inside_mm": 19.96,
+  "flow_inside_mm": 48.9,
+  "camera_ball_mm": 106.89,
+  "drop_clear_mm": 11.47,
+  "feet_margin_mm": 12.84,
+  "rod_clearance_mm": 12.5,
+  "cg_mm": 0.13,
+  "t6_gates": true,
+  "cage_first_mm": 18.93,
+  "probe_failures": 0,
+  "probe_margin_mm": 5.66,
+  "shell_closed": true,
+  "shell_mirror": true,
+  "fit_mm3": 0.1,
+  "fit_pass": true,
+  "landing_util": 0.188,
+  "crash_side": 2.883,
+  "crash_bottom": 3.339,
+  "crash_bottom_corner": 2.457,
+  "layer_rule": {
+   "crash_min": 2.721,
+   "crash_mean": 3.166,
+   "crash_corner": 2.457,
+   "crash_top": 3.354,
+   "crash_worst_case": "B3-CQr",
+   "worst_dir": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "t3_worst": 0.914,
+   "first_mode_hz": 135.4,
+   "on": true
+  },
+  "env": {
+   "DUET_LADDER": "23",
+   "DUET_RODS_BACK": "cq=18"
+  },
+  "stance": {
+   "floor_z": -74.93,
+   "feet_touching": 8,
+   "feet": [
+    "dome B0",
+    "dome B1",
+    "dome B2",
+    "dome B3",
+    "dome B4",
+    "dome B5",
+    "dome B6",
+    "dome B7"
+   ],
+   "footprint_mm": [
+    293.7,
+    273.2
+   ],
+   "footprint_area_cm2": 773.9,
+   "cg_height_mm": 59.8,
+   "cg_to_edge_mm": 136.5,
+   "tip_deg": 66.3
+  },
+  "flow_field": {
+   "sensor": "flow MTF-02P",
+   "half_angle_deg": 21.0,
+   "least_deg": 50.5,
+   "part": "XT60 plug",
+   "margin_deg": 29.5,
+   "pass_": true
+  },
+  "dg": -0.4,
+  "prop_clearance_body_mm": {
+   "value": 12.05,
+   "part": "FC MicoAir743 AIO",
+   "under_rule": 0
+  },
+  "prop_clearance_cage_mm": {
+   "value": 12.54,
+   "part": "carbon rods: cage (51)",
+   "under_rule": null
+  },
+  "kept": "no, a reference: 0.4 g lighter, worst with the layer rule 2.72 (the rear face, B3-CQr's core socket in moment) against 2.80",
+  "ladder_23": true
+ },
+ {
+  "step": "Same, the rear struts 3.0 x 1.5 tubes (reference)",
+  "mass": 719.6,
+  "hover": 6.42,
+  "wash": 2.27,
+  "wash_below": 1.917,
+  "wash_above": 0.353,
+  "crash_min": 2.208,
+  "crash_mean": 3.293,
+  "crash_corner": 2.35,
+  "crash_top": 3.305,
+  "crash_up_diag": 3.305,
+  "crash_worst_case": "B3-CQr",
+  "first_mode_hz": 106.6,
+  "camera_hz": 155.6,
+  "t3_worst": 0.877,
+  "members": 64,
+  "cage_nodes": 21,
+  "domes": 12,
+  "cage_mass": 147.8,
+  "cage_split": {
+   "cage nodes": 59.1,
+   "crush domes": 36.8,
+   "pods": 15.2,
+   "core": 146.7,
+   "cage rods": 52.0
+  },
+  "camera_inside_mm": 19.96,
+  "flow_inside_mm": 48.9,
+  "camera_ball_mm": 106.89,
+  "drop_clear_mm": 8.37,
+  "feet_margin_mm": 12.84,
+  "rod_clearance_mm": 12.5,
+  "cg_mm": 0.13,
+  "t6_gates": true,
+  "cage_first_mm": 18.93,
+  "probe_failures": 0,
+  "probe_margin_mm": 5.66,
+  "shell_closed": true,
+  "shell_mirror": true,
+  "fit_mm3": 0.1,
+  "fit_pass": true,
+  "landing_util": 0.174,
+  "crash_side": 2.208,
+  "crash_bottom": 3.408,
+  "crash_bottom_corner": 2.35,
+  "layer_rule": {
+   "crash_min": 1.468,
+   "crash_mean": 2.829,
+   "crash_corner": 2.057,
+   "crash_top": 2.909,
+   "crash_worst_case": "B3-CQr",
+   "worst_dir": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "t3_worst": 1.206,
+   "first_mode_hz": 106.6,
+   "on": true
+  },
+  "env": {
+   "DUET_LADDER": "23",
+   "DUET_RODS_BACK": "rear=c3"
+  },
+  "stance": {
+   "floor_z": -74.93,
+   "feet_touching": 8,
+   "feet": [
+    "dome B0",
+    "dome B1",
+    "dome B2",
+    "dome B3",
+    "dome B4",
+    "dome B5",
+    "dome B6",
+    "dome B7"
+   ],
+   "footprint_mm": [
+    293.7,
+    273.2
+   ],
+   "footprint_area_cm2": 773.9,
+   "cg_height_mm": 59.9,
+   "cg_to_edge_mm": 136.5,
+   "tip_deg": 66.3
+  },
+  "flow_field": {
+   "sensor": "flow MTF-02P",
+   "half_angle_deg": 21.0,
+   "least_deg": 50.5,
+   "part": "XT60 plug",
+   "margin_deg": 29.5,
+   "pass_": true
+  },
+  "dg": -8.7,
+  "prop_clearance_body_mm": {
+   "value": 12.05,
+   "part": "FC MicoAir743 AIO",
+   "under_rule": 0
+  },
+  "prop_clearance_cage_mm": {
+   "value": 12.54,
+   "part": "carbon rods: cage (51)",
+   "under_rule": null
+  },
+  "kept": "no, a reference: 8.7 g lighter, T3 1.21 (B3-CQ's core socket in moment, the UB3 corner hit), worst with the layer rule 1.47, first mode 107 Hz",
+  "ladder_23": true
+ },
+ {
+  "step": "Same, the roof ties on step 14's bosses, z 2 front and 8 rear (reference)",
+  "mass": 727.8,
+  "hover": 6.31,
+  "wash": 2.289,
+  "wash_below": 1.936,
+  "wash_above": 0.353,
+  "crash_min": 2.881,
+  "crash_mean": 3.363,
+  "crash_corner": 2.457,
+  "crash_top": 3.349,
+  "crash_up_diag": 3.349,
+  "crash_worst_case": "B3-CQr",
+  "first_mode_hz": 135.1,
+  "camera_hz": 155.6,
+  "t3_worst": 0.912,
+  "members": 64,
+  "cage_nodes": 21,
+  "domes": 12,
+  "cage_mass": 150.7,
+  "cage_split": {
+   "cage nodes": 62.1,
+   "crush domes": 36.7,
+   "pods": 15.2,
+   "core": 150.4,
+   "cage rods": 52.0
+  },
+  "camera_inside_mm": 19.96,
+  "flow_inside_mm": 48.9,
+  "camera_ball_mm": 106.89,
+  "drop_clear_mm": 11.63,
+  "feet_margin_mm": 12.84,
+  "rod_clearance_mm": 12.5,
+  "cg_mm": 0.13,
+  "t6_gates": true,
+  "cage_first_mm": 18.93,
+  "probe_failures": 0,
+  "probe_margin_mm": 5.66,
+  "shell_closed": true,
+  "shell_mirror": true,
+  "fit_mm3": 6.1,
+  "fit_pass": false,
+  "landing_util": 0.187,
+  "crash_side": 2.881,
+  "crash_bottom": 3.335,
+  "crash_bottom_corner": 2.457,
+  "layer_rule": {
+   "crash_min": 2.804,
+   "crash_mean": 3.173,
+   "crash_corner": 2.457,
+   "crash_top": 3.349,
+   "crash_worst_case": "B5-CWr",
+   "worst_dir": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "t3_worst": 0.912,
+   "first_mode_hz": 135.1,
+   "on": true
+  },
+  "env": {
+   "DUET_LADDER": "23",
+   "DUET_RODS_BACK": "roof=c3lo"
+  },
+  "stance": {
+   "floor_z": -74.93,
+   "feet_touching": 8,
+   "feet": [
+    "dome B0",
+    "dome B1",
+    "dome B2",
+    "dome B3",
+    "dome B4",
+    "dome B5",
+    "dome B6",
+    "dome B7"
+   ],
+   "footprint_mm": [
+    293.7,
+    273.2
+   ],
+   "footprint_area_cm2": 773.9,
+   "cg_height_mm": 59.8,
+   "cg_to_edge_mm": 136.5,
+   "tip_deg": 66.3
+  },
+  "flow_field": {
+   "sensor": "flow MTF-02P",
+   "half_angle_deg": 21.0,
+   "least_deg": 50.5,
+   "part": "XT60 plug",
+   "margin_deg": 29.5,
+   "pass_": true
+  },
+  "dg": -0.5,
+  "prop_clearance_body_mm": {
+   "value": 12.05,
+   "part": "FC MicoAir743 AIO",
+   "under_rule": 0
+  },
+  "prop_clearance_cage_mm": {
+   "value": 12.54,
+   "part": "carbon rods: cage (51)",
+   "under_rule": null
+  },
+  "kept": "no, a reference: 0.5 g lighter, the fit fails (core / 12 V step-down 6.1 mm3)",
+  "ladder_23": true
  }
 ]

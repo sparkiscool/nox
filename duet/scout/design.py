@@ -401,8 +401,10 @@ for _w in (10.0, 12.0):                           # printed struts (step 17): 10
 #   rear  the rear foot's two struts B3-CQ and B3-CQr (12 x 12 bars lapped onto the core since step 22): bar (kept), c3 (3.0 x
 #         1.5 tube), t64 (the 6 x 4 tube of step 16, bores 6.2), B3 a node again, the lap, its tongues, inserts and screws gone
 #   cq    the depth of the 6 x 4 ties' sockets in the core's CQ bosses: 18 (the section's own, step 16) or deeper. With the
-#         print-layer rule the rear face fails there first (socket moment, E 18 mm: 2.734 m/s F); 20 lifts it to the tube's own
-#         stress (2.895 F), 22 and 24 add nothing (F), so 20 (DEFAULT)
+#         print-layer rule the rear face fails there first at 18 (socket moment, 2.72 m/s F, under step 22's 2.74); 20 lifts it
+#         to the tube's own stress (2.88 F) for 0.4 g (M), 22 and 24 add nothing (F), so 20 (DEFAULT)
+# The pick: roof c3 (-2.5 g M), rear t64 at cq 20 (-14.4 g M): 745.2 to 728.3 g. Not kept: rear c3 (8.7 g lighter, T3 1.21 F
+# with the layer rule, B3-CQ's core socket in moment), roof c3lo (0.5 g lighter, the core's front boss meets the 12 V step-down)
 RB = dict(roof="c3", rear="t64", cq="20")         # the pick (WEIGHT.md): every other set is a reference row
 if "rods_back" in STEPS:
     RB.update(dict(kv.split("=") for kv in filter(None, os.environ.get("DUET_RODS_BACK", "").split(","))))
