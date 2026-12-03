@@ -2,7 +2,7 @@
  "test": "print layers",
  "assembly": "duet/scout/scout_duet.assembly.json",
  "frame": "duet/scout/scout_duet.frame.json",
- "generated": "2026-12-03 14:03",
+ "generated": "2026-12-03 14:54",
  "rule": "k(c) = 1 / sqrt(c^2 / r^2 + 1 - c^2), c = |s . b| (s the direction the printed wall is pulled, b the build direction), r = strength_z / strength_xy (materials.py); socket capacities x k: pull-out s = socket axis a; side s = the worse of v and a x v; moment s = the worst of a, M and a x M; printed bars x k(|axis . b|)",
  "layer_rule": {
   "on": true,
@@ -80,17 +80,17 @@
     {
      "dir": [
       -0.8294,
-      -0.0652,
+      -0.0653,
       -0.5548
      ],
      "dir_print": [
-      -0.5817,
+      -0.5816,
       -0.8048,
       -0.1181
      ],
-     "value": 130.3,
+     "value": 135.0,
      "unit": "N",
-     "case": "corner hit 35 g on UB7 alone, dir (+0.95 +0.00 -0.32)",
+     "case": "corner hit 35 g on UB7 alone, dir (+0.94 +0.00 -0.34)",
      "feature": "socket T0-B1",
      "moment_Nmm": 18.3
     },
@@ -98,42 +98,42 @@
      "dir": [
       1.0,
       -0.0,
-      -0.0007
+      -0.0006
      ],
      "dir_print": [
       0.8068,
       0.4945,
       -0.3233
      ],
-     "value": 111.3,
+     "value": 127.4,
      "unit": "N",
-     "case": "corner hit 35 g on UB1 alone, dir (+0.00 +0.93 -0.37)",
+     "case": "corner hit 35 g on UB1 alone, dir (+0.00 +0.92 -0.38)",
      "feature": "socket T0-M1",
-     "moment_Nmm": 3.6
+     "moment_Nmm": 4.0
     },
     {
      "dir": [
-      0.055,
-      -0.8296,
+      0.0551,
+      -0.8295,
       -0.5557
      ],
      "dir_print": [
-      0.5784,
+      0.5785,
       -0.8153,
-      0.025
+      0.0249
      ],
-     "value": 110.7,
+     "value": 121.3,
      "unit": "N",
-     "case": "corner hit 35 g on UB7 alone, dir (+0.95 +0.00 -0.32)",
+     "case": "corner hit 35 g on UB7 alone, dir (+0.94 +0.00 -0.34)",
      "feature": "socket T0-B7",
-     "moment_Nmm": 39.3
+     "moment_Nmm": 40.0
     }
    ],
    "sockets": 6,
    "printed_bars": 0,
-   "util_in_plane": 0.154,
-   "util_layer": 0.156,
-   "case": "corner hit 35 g on UB7 alone, dir (+0.95 +0.00 -0.32)",
+   "util_in_plane": 0.159,
+   "util_layer": 0.161,
+   "case": "corner hit 35 g on UB7 alone, dir (+0.94 +0.00 -0.34)",
    "feature": "socket T0-B1 (i end) pull-out",
    "ok": true,
    "suggest": null,
@@ -191,7 +191,7 @@
    "loads": [
     {
      "dir": [
-      0.0002,
+      0.0001,
       1.0,
       -0.0005
      ],
@@ -200,52 +200,52 @@
       0.5448,
       -0.4933
      ],
-     "value": 136.6,
+     "value": 154.3,
      "unit": "N",
-     "case": "corner hit 35 g on UB3 alone, dir (-0.93 +0.00 -0.37)",
+     "case": "corner hit 35 g on UB3 alone, dir (-0.92 +0.00 -0.38)",
      "feature": "socket T2-M3",
-     "moment_Nmm": 2.9
+     "moment_Nmm": 3.2
     },
     {
      "dir": [
-      0.0605,
+      0.0611,
       -0.8282,
       -0.5571
      ],
      "dir_print": [
-      -0.5399,
-      -0.8417,
-      0.0065
+      -0.5394,
+      -0.842,
+      0.0068
      ],
-     "value": 125.3,
+     "value": 139.2,
      "unit": "N",
-     "case": "corner hit 35 g on UB3 alone, dir (-0.93 +0.00 -0.37)",
+     "case": "corner hit 35 g on UB3 alone, dir (-0.92 +0.00 -0.38)",
      "feature": "socket T2-B3",
-     "moment_Nmm": 26.0
+     "moment_Nmm": 26.4
     },
     {
      "dir": [
-      0.8282,
-      -0.0673,
-      -0.5564
+      -1.0,
+      -0.0,
+      -0.0007
      ],
      "dir_print": [
-      0.5395,
-      -0.8405,
-      -0.051
+      -0.7339,
+      0.5389,
+      -0.4135
      ],
-     "value": 113.3,
+     "value": 127.4,
      "unit": "N",
-     "case": "corner hit 35 g on UB1 alone, dir (+0.00 +0.93 -0.37)",
-     "feature": "socket T2-B1",
-     "moment_Nmm": 3.9
+     "case": "corner hit 35 g on UB1 alone, dir (+0.00 +0.92 -0.38)",
+     "feature": "socket M1-T2",
+     "moment_Nmm": 4.5
     }
    ],
    "sockets": 6,
    "printed_bars": 0,
-   "util_in_plane": 0.148,
-   "util_layer": 0.148,
-   "case": "corner hit 35 g on UB3 alone, dir (-0.93 +0.00 -0.37)",
+   "util_in_plane": 0.164,
+   "util_layer": 0.164,
+   "case": "corner hit 35 g on UB3 alone, dir (-0.92 +0.00 -0.38)",
    "feature": "socket T2-B3 (i end) pull-out",
    "ok": true,
    "suggest": null,
@@ -303,7 +303,7 @@
    "loads": [
     {
      "dir": [
-      0.0002,
+      0.0001,
       -1.0,
       -0.0005
      ],
@@ -312,52 +312,52 @@
       0.5448,
       -0.4933
      ],
-     "value": 136.6,
+     "value": 154.3,
      "unit": "N",
-     "case": "corner hit 35 g on UB3 alone, dir (-0.93 +0.00 -0.37)",
+     "case": "corner hit 35 g on UB3 alone, dir (-0.92 +0.00 -0.38)",
      "feature": "socket M3-T4",
-     "moment_Nmm": 2.9
+     "moment_Nmm": 3.2
     },
     {
      "dir": [
-      0.0605,
+      0.0612,
       0.8282,
       -0.5571
      ],
      "dir_print": [
-      0.5399,
-      -0.8417,
-      0.0065
+      0.5394,
+      -0.842,
+      0.0069
      ],
-     "value": 125.7,
+     "value": 139.7,
      "unit": "N",
-     "case": "corner hit 35 g on UB3 alone, dir (-0.93 +0.00 -0.37)",
+     "case": "corner hit 35 g on UB3 alone, dir (-0.92 +0.00 -0.38)",
      "feature": "socket T4-B3",
-     "moment_Nmm": 25.9
+     "moment_Nmm": 26.3
     },
     {
      "dir": [
-      0.8282,
-      0.0673,
-      -0.5564
+      -1.0,
+      0.0,
+      -0.0007
      ],
      "dir_print": [
-      -0.5395,
-      -0.8405,
-      -0.051
+      0.7339,
+      0.5389,
+      -0.4135
      ],
-     "value": 112.8,
+     "value": 126.9,
      "unit": "N",
-     "case": "corner hit 35 g on UB5 alone, dir (+0.00 -0.93 -0.37)",
-     "feature": "socket T4-B5",
-     "moment_Nmm": 3.8
+     "case": "corner hit 35 g on UB5 alone, dir (+0.00 -0.92 -0.38)",
+     "feature": "socket T4-M5",
+     "moment_Nmm": 4.5
     }
    ],
    "sockets": 6,
    "printed_bars": 0,
-   "util_in_plane": 0.148,
-   "util_layer": 0.148,
-   "case": "corner hit 35 g on UB3 alone, dir (-0.93 +0.00 -0.37)",
+   "util_in_plane": 0.165,
+   "util_layer": 0.165,
+   "case": "corner hit 35 g on UB3 alone, dir (-0.92 +0.00 -0.38)",
    "feature": "socket T4-B3 (i end) pull-out",
    "ok": true,
    "suggest": null,
@@ -416,60 +416,60 @@
     {
      "dir": [
       -0.8294,
-      0.0652,
+      0.0653,
       -0.5548
      ],
      "dir_print": [
-      0.5817,
+      0.5816,
       -0.8048,
-      -0.1182
+      -0.1181
      ],
-     "value": 130.5,
+     "value": 135.2,
      "unit": "N",
-     "case": "corner hit 35 g on UB7 alone, dir (+0.95 +0.00 -0.32)",
+     "case": "corner hit 35 g on UB7 alone, dir (+0.94 +0.00 -0.34)",
      "feature": "socket T6-B5",
      "moment_Nmm": 18.3
     },
     {
      "dir": [
-      0.055,
-      0.8296,
-      -0.5557
-     ],
-     "dir_print": [
-      -0.5784,
-      -0.8153,
-      0.025
-     ],
-     "value": 110.9,
-     "unit": "N",
-     "case": "corner hit 35 g on UB7 alone, dir (+0.95 +0.00 -0.32)",
-     "feature": "socket T6-B7",
-     "moment_Nmm": 39.3
-    },
-    {
-     "dir": [
       1.0,
       0.0,
-      -0.0007
+      -0.0006
      ],
      "dir_print": [
       -0.8068,
       0.4945,
       -0.3233
      ],
-     "value": 110.9,
+     "value": 126.9,
      "unit": "N",
-     "case": "corner hit 35 g on UB5 alone, dir (+0.00 -0.93 -0.37)",
+     "case": "corner hit 35 g on UB5 alone, dir (+0.00 -0.92 -0.38)",
      "feature": "socket M5-T6",
-     "moment_Nmm": 3.6
+     "moment_Nmm": 4.0
+    },
+    {
+     "dir": [
+      0.0551,
+      0.8295,
+      -0.5557
+     ],
+     "dir_print": [
+      -0.5785,
+      -0.8153,
+      0.0249
+     ],
+     "value": 121.5,
+     "unit": "N",
+     "case": "corner hit 35 g on UB7 alone, dir (+0.94 +0.00 -0.34)",
+     "feature": "socket T6-B7",
+     "moment_Nmm": 40.0
     }
    ],
    "sockets": 6,
    "printed_bars": 0,
-   "util_in_plane": 0.154,
-   "util_layer": 0.156,
-   "case": "corner hit 35 g on UB7 alone, dir (+0.95 +0.00 -0.32)",
+   "util_in_plane": 0.159,
+   "util_layer": 0.162,
+   "case": "corner hit 35 g on UB7 alone, dir (+0.94 +0.00 -0.34)",
    "feature": "socket T6-B5 (i end) pull-out",
    "ok": true,
    "suggest": null,
@@ -529,18 +529,18 @@
      "dir": [
       -1.0,
       0.0,
-      0.0007
+      0.0006
      ],
      "dir_print": [
       0.8255,
-      -0.0005,
+      -0.0004,
       0.5644
      ],
-     "value": 111.3,
+     "value": 127.4,
      "unit": "N",
-     "case": "corner hit 35 g on UB1 alone, dir (+0.00 +0.93 -0.37)",
+     "case": "corner hit 35 g on UB1 alone, dir (+0.00 +0.92 -0.38)",
      "feature": "socket T0-M1",
-     "moment_Nmm": 7.1
+     "moment_Nmm": 8.0
     },
     {
      "dir": [
@@ -553,21 +553,21 @@
       -0.0005,
       -0.5636
      ],
-     "value": 111.2,
+     "value": 127.4,
      "unit": "N",
-     "case": "corner hit 35 g on UB1 alone, dir (+0.00 +0.93 -0.37)",
+     "case": "corner hit 35 g on UB1 alone, dir (+0.00 +0.92 -0.38)",
      "feature": "socket M1-T2",
-     "moment_Nmm": 7.5
+     "moment_Nmm": 8.5
     },
     {
      "dir": [
-      0.0757,
-      0.4427,
-      -0.8935
+      0.0758,
+      0.4428,
+      -0.8934
      ],
      "dir_print": [
       0.4815,
-      0.2525,
+      0.2524,
       -0.8393
      ],
      "value": 2.8,
@@ -639,7 +639,7 @@
    "loads": [
     {
      "dir": [
-      -0.0002,
+      -0.0001,
       -1.0,
       0.0005
      ],
@@ -648,15 +648,15 @@
       -0.0005,
       -0.5267
      ],
-     "value": 136.6,
+     "value": 154.3,
      "unit": "N",
-     "case": "corner hit 35 g on UB3 alone, dir (-0.93 +0.00 -0.37)",
+     "case": "corner hit 35 g on UB3 alone, dir (-0.92 +0.00 -0.38)",
      "feature": "socket T2-M3",
-     "moment_Nmm": 8.3
+     "moment_Nmm": 9.2
     },
     {
      "dir": [
-      -0.0002,
+      -0.0001,
       1.0,
       0.0005
      ],
@@ -665,28 +665,28 @@
       -0.0005,
       0.5272
      ],
-     "value": 136.6,
+     "value": 154.3,
      "unit": "N",
-     "case": "corner hit 35 g on UB3 alone, dir (-0.93 +0.00 -0.37)",
+     "case": "corner hit 35 g on UB3 alone, dir (-0.92 +0.00 -0.38)",
      "feature": "socket M3-T4",
-     "moment_Nmm": 8.3
+     "moment_Nmm": 9.3
     },
     {
      "dir": [
-      0.9762,
+      0.976,
       0.0,
-      0.2169
+      0.2178
      ],
      "dir_print": [
-      0.4229,
-      0.5966,
-      0.6821
+      0.4231,
+      0.5958,
+      0.6826
      ],
-     "value": 7.0,
+     "value": 7.1,
      "unit": "N",
-     "case": "corner hit 35 g on UB3 alone, dir (-0.93 +0.00 -0.37)",
+     "case": "corner hit 35 g on UB3 alone, dir (-0.92 +0.00 -0.38)",
      "feature": "socket R0-M3",
-     "moment_Nmm": 89.9
+     "moment_Nmm": 91.4
     }
    ],
    "sockets": 4,
@@ -753,18 +753,18 @@
      "dir": [
       -1.0,
       -0.0,
-      0.0007
+      0.0006
      ],
      "dir_print": [
       -0.8255,
-      -0.0005,
+      -0.0004,
       0.5644
      ],
-     "value": 110.9,
+     "value": 126.9,
      "unit": "N",
-     "case": "corner hit 35 g on UB5 alone, dir (+0.00 -0.93 -0.37)",
+     "case": "corner hit 35 g on UB5 alone, dir (+0.00 -0.92 -0.38)",
      "feature": "socket M5-T6",
-     "moment_Nmm": 7.0
+     "moment_Nmm": 7.9
     },
     {
      "dir": [
@@ -777,22 +777,22 @@
       -0.0005,
       -0.5636
      ],
-     "value": 110.8,
+     "value": 126.9,
      "unit": "N",
-     "case": "corner hit 35 g on UB5 alone, dir (+0.00 -0.93 -0.37)",
+     "case": "corner hit 35 g on UB5 alone, dir (+0.00 -0.92 -0.38)",
      "feature": "socket T4-M5",
-     "moment_Nmm": 7.5
+     "moment_Nmm": 8.4
     },
     {
      "dir": [
       0.0756,
-      -0.4454,
+      -0.4455,
       -0.8921
      ],
      "dir_print": [
-      -0.4821,
-      0.2495,
-      -0.8398
+      -0.482,
+      0.2494,
+      -0.8399
      ],
      "value": 2.8,
      "unit": "N",
@@ -872,11 +872,11 @@
       0.0005,
       0.0283
      ],
-     "value": 70.6,
+     "value": 71.1,
      "unit": "N",
      "case": "corner hit 35 g on UT0 alone, dir (+0.68 +0.68 +0.28)",
      "feature": "socket M7-T0",
-     "moment_Nmm": 18.9
+     "moment_Nmm": 19.0
     },
     {
      "dir": [
@@ -889,34 +889,34 @@
       0.0005,
       -0.0357
      ],
-     "value": 70.6,
+     "value": 71.0,
      "unit": "N",
      "case": "corner hit 35 g on UT6 alone, dir (+0.68 -0.68 +0.28)",
      "feature": "socket T6-M7",
-     "moment_Nmm": 18.9
+     "moment_Nmm": 19.0
     },
     {
      "dir": [
-      0.9824,
+      0.9818,
       -0.0006,
-      -0.1867
+      -0.1901
      ],
      "dir_print": [
-      -0.0065,
-      -0.9828,
-      -0.1846
+      -0.0066,
+      -0.9821,
+      -0.188
      ],
      "value": 0.9,
      "unit": "N",
-     "case": "crash 35 g dir (-1.00 +0.00 +0.00) on UT2-UT4-UB3",
+     "case": "crash 35 g dir (-1.00 +0.00 +0.00) on UB3-UT2-UT4",
      "feature": "socket R0-M7",
-     "moment_Nmm": 3.8
+     "moment_Nmm": 3.6
     }
    ],
    "sockets": 3,
    "printed_bars": 0,
-   "util_in_plane": 0.079,
-   "util_layer": 0.079,
+   "util_in_plane": 0.065,
+   "util_layer": 0.065,
    "case": "crash 35 g dir (+0.00 +0.00 -1.00) on UB3-UB1-UB5-UB2-UB4-UB7-UB6-UB0",
    "feature": "socket T6-M7 (j end) pull-out",
    "ok": true,
@@ -976,19 +976,19 @@
     {
      "dir": [
       -0.5986,
-      -0.5943,
-      0.5371
+      -0.5944,
+      0.537
      ],
      "dir_print": [
       -0.539,
-      -0.6654,
-      -0.5165
+      -0.6653,
+      -0.5166
      ],
-     "value": 194.6,
+     "value": 199.9,
      "unit": "N",
-     "case": "corner hit 35 g on UB7 alone, dir (+0.95 +0.00 -0.32)",
+     "case": "corner hit 35 g on UB7 alone, dir (+0.94 +0.00 -0.34)",
      "feature": "socket P0-B0",
-     "moment_Nmm": 99.6
+     "moment_Nmm": 101.4
     },
     {
      "dir": [
@@ -1001,35 +1001,35 @@
       -0.1926,
       0.6063
      ],
-     "value": 150.1,
+     "value": 154.1,
      "unit": "N",
-     "case": "corner hit 35 g on UB7 alone, dir (+0.95 +0.00 -0.32)",
+     "case": "corner hit 35 g on UB7 alone, dir (+0.94 +0.00 -0.34)",
      "feature": "socket B0-B1",
-     "moment_Nmm": 39.5
+     "moment_Nmm": 40.6
     },
     {
      "dir": [
-      0.6018,
-      0.6033,
-      -0.5233
+      -0.1717,
+      0.9852,
+      -0.0021
      ],
      "dir_print": [
-      0.5311,
-      0.6607,
-      0.5305
+      -0.4762,
+      0.689,
+      0.5464
      ],
-     "value": 130.4,
+     "value": 133.9,
      "unit": "N",
-     "case": "corner hit 35 g on UB0 alone, dir (+0.68 +0.68 -0.27)",
-     "feature": "socket P0-B0",
-     "moment_Nmm": 6.8
+     "case": "corner hit 35 g on UB7 alone, dir (+0.94 +0.00 -0.34)",
+     "feature": "socket B7-B0",
+     "moment_Nmm": 74.0
     }
    ],
    "sockets": 4,
    "printed_bars": 0,
-   "util_in_plane": 0.229,
-   "util_layer": 0.284,
-   "case": "corner hit 35 g on UB7 alone, dir (+0.95 +0.00 -0.32)",
+   "util_in_plane": 0.236,
+   "util_layer": 0.292,
+   "case": "corner hit 35 g on UB7 alone, dir (+0.94 +0.00 -0.34)",
    "feature": "socket P0-B0 (j end) pull-out",
    "ok": true,
    "suggest": null,
@@ -1087,20 +1087,20 @@
    "loads": [
     {
      "dir": [
-      -0.001,
-      0.952,
-      -0.306
+      -0.0008,
+      0.9521,
+      -0.3058
      ],
      "dir_print": [
-      0.1983,
-      -0.7827,
-      0.59
+      0.1982,
+      -0.7826,
+      0.5902
      ],
-     "value": 241.3,
+     "value": 246.8,
      "unit": "N",
-     "case": "corner hit 35 g on UB1 alone, dir (+0.00 +0.93 -0.37)",
+     "case": "corner hit 35 g on UB1 alone, dir (+0.00 +0.92 -0.38)",
      "feature": "socket B1-CW",
-     "moment_Nmm": 49.8
+     "moment_Nmm": 51.1
     },
     {
      "dir": [
@@ -1110,38 +1110,38 @@
      ],
      "dir_print": [
       0.9479,
-      0.0026,
+      0.0025,
       -0.3186
      ],
-     "value": 150.1,
+     "value": 154.1,
      "unit": "N",
-     "case": "corner hit 35 g on UB7 alone, dir (+0.95 +0.00 -0.32)",
+     "case": "corner hit 35 g on UB7 alone, dir (+0.94 +0.00 -0.34)",
      "feature": "socket B0-B1",
-     "moment_Nmm": 82.1
+     "moment_Nmm": 83.3
     },
     {
      "dir": [
-      -0.6658,
+      -0.6657,
       0.5663,
-      -0.4858
+      -0.4859
      ],
      "dir_print": [
-      0.6954,
-      -0.7183,
+      0.6953,
+      -0.7184,
       -0.0198
      ],
-     "value": 146.3,
+     "value": 150.4,
      "unit": "N",
-     "case": "corner hit 35 g on UB7 alone, dir (+0.95 +0.00 -0.32)",
+     "case": "corner hit 35 g on UB7 alone, dir (+0.94 +0.00 -0.34)",
      "feature": "socket P0-B1",
-     "moment_Nmm": 135.4
+     "moment_Nmm": 138.1
     }
    ],
    "sockets": 8,
    "printed_bars": 0,
-   "util_in_plane": 0.154,
-   "util_layer": 0.201,
-   "case": "corner hit 35 g on UB7 alone, dir (+0.95 +0.00 -0.32)",
+   "util_in_plane": 0.159,
+   "util_layer": 0.208,
+   "case": "corner hit 35 g on UB7 alone, dir (+0.94 +0.00 -0.34)",
    "feature": "socket T0-B1 (j end) pull-out",
    "ok": true,
    "suggest": null,
@@ -1201,18 +1201,18 @@
      "dir": [
       -0.6001,
       0.6004,
-      -0.5285
+      -0.5286
      ],
      "dir_print": [
       -0.6942,
-      0.6516,
+      0.6515,
       -0.3058
      ],
-     "value": 160.7,
+     "value": 163.2,
      "unit": "N",
-     "case": "corner hit 35 g on UB2 alone, dir (-0.68 +0.68 -0.27)",
+     "case": "corner hit 35 g on UB2 alone, dir (-0.68 +0.68 -0.28)",
      "feature": "socket P1-B2",
-     "moment_Nmm": 6.9
+     "moment_Nmm": 7.3
     },
     {
      "dir": [
@@ -1313,31 +1313,31 @@
      "dir": [
       -0.6001,
       -0.6004,
-      -0.5285
+      -0.5286
      ],
      "dir_print": [
       0.6942,
       0.6515,
       -0.3058
      ],
-     "value": 160.9,
+     "value": 163.4,
      "unit": "N",
-     "case": "corner hit 35 g on UB4 alone, dir (-0.68 -0.68 -0.27)",
+     "case": "corner hit 35 g on UB4 alone, dir (-0.68 -0.68 -0.28)",
      "feature": "socket P2-B4",
-     "moment_Nmm": 6.9
+     "moment_Nmm": 7.3
     },
     {
      "dir": [
       0.6009,
       0.5992,
-      0.5289
+      0.529
      ],
      "dir_print": [
       -0.6942,
       -0.651,
       0.3072
      ],
-     "value": 135.8,
+     "value": 135.9,
      "unit": "N",
      "case": "crash 35 g dir (+0.00 +0.00 +1.00) on UT0-UT2-UT4-UT6",
      "feature": "socket P2-B4",
@@ -1354,7 +1354,7 @@
       -0.2021,
       -0.5539
      ],
-     "value": 91.9,
+     "value": 92.0,
      "unit": "N",
      "case": "crash 35 g dir (+0.00 +0.00 +1.00) on UT0-UT2-UT4-UT6",
      "feature": "socket B4-B5",
@@ -1423,20 +1423,20 @@
    "loads": [
     {
      "dir": [
-      -0.0009,
+      -0.0008,
       -0.952,
-      -0.3062
+      -0.3061
      ],
      "dir_print": [
-      -0.1982,
-      -0.7829,
-      0.5898
+      -0.198,
+      -0.7827,
+      0.59
      ],
-     "value": 241.3,
+     "value": 246.8,
      "unit": "N",
-     "case": "corner hit 35 g on UB5 alone, dir (+0.00 -0.93 -0.37)",
+     "case": "corner hit 35 g on UB5 alone, dir (+0.00 -0.92 -0.38)",
      "feature": "socket B5-CWr",
-     "moment_Nmm": 48.8
+     "moment_Nmm": 50.1
     },
     {
      "dir": [
@@ -1446,38 +1446,38 @@
      ],
      "dir_print": [
       -0.9479,
-      0.0026,
+      0.0025,
       -0.3186
      ],
-     "value": 150.3,
+     "value": 154.2,
      "unit": "N",
-     "case": "corner hit 35 g on UB7 alone, dir (+0.95 +0.00 -0.32)",
+     "case": "corner hit 35 g on UB7 alone, dir (+0.94 +0.00 -0.34)",
      "feature": "socket B5-B6",
-     "moment_Nmm": 82.2
+     "moment_Nmm": 83.4
     },
     {
      "dir": [
-      -0.6658,
+      -0.6657,
       -0.5663,
-      -0.4858
+      -0.4859
      ],
      "dir_print": [
-      -0.6954,
-      -0.7183,
+      -0.6953,
+      -0.7184,
       -0.0198
      ],
-     "value": 146.5,
+     "value": 150.6,
      "unit": "N",
-     "case": "corner hit 35 g on UB7 alone, dir (+0.95 +0.00 -0.32)",
+     "case": "corner hit 35 g on UB7 alone, dir (+0.94 +0.00 -0.34)",
      "feature": "socket P3-B5",
-     "moment_Nmm": 135.7
+     "moment_Nmm": 138.3
     }
    ],
    "sockets": 8,
    "printed_bars": 0,
-   "util_in_plane": 0.154,
-   "util_layer": 0.201,
-   "case": "corner hit 35 g on UB7 alone, dir (+0.95 +0.00 -0.32)",
+   "util_in_plane": 0.159,
+   "util_layer": 0.209,
+   "case": "corner hit 35 g on UB7 alone, dir (+0.94 +0.00 -0.34)",
    "feature": "socket T6-B5 (j end) pull-out",
    "ok": true,
    "suggest": null,
@@ -1536,19 +1536,19 @@
     {
      "dir": [
       -0.5986,
-      0.5943,
-      0.5371
+      0.5944,
+      0.537
      ],
      "dir_print": [
       0.539,
-      -0.6654,
-      -0.5165
+      -0.6653,
+      -0.5166
      ],
-     "value": 194.8,
+     "value": 200.1,
      "unit": "N",
-     "case": "corner hit 35 g on UB7 alone, dir (+0.95 +0.00 -0.32)",
+     "case": "corner hit 35 g on UB7 alone, dir (+0.94 +0.00 -0.34)",
      "feature": "socket P3-B6",
-     "moment_Nmm": 99.6
+     "moment_Nmm": 101.5
     },
     {
      "dir": [
@@ -1561,35 +1561,35 @@
       -0.1926,
       0.6063
      ],
-     "value": 150.3,
+     "value": 154.2,
      "unit": "N",
-     "case": "corner hit 35 g on UB7 alone, dir (+0.95 +0.00 -0.32)",
+     "case": "corner hit 35 g on UB7 alone, dir (+0.94 +0.00 -0.34)",
      "feature": "socket B5-B6",
-     "moment_Nmm": 39.5
+     "moment_Nmm": 40.6
     },
     {
      "dir": [
-      -0.1717,
-      -0.9851,
+      -0.1716,
+      -0.9852,
       -0.0021
      ],
      "dir_print": [
-      0.4763,
-      0.6889,
+      0.4762,
+      0.689,
       0.5464
      ],
-     "value": 130.5,
+     "value": 134.1,
      "unit": "N",
-     "case": "corner hit 35 g on UB7 alone, dir (+0.95 +0.00 -0.32)",
+     "case": "corner hit 35 g on UB7 alone, dir (+0.94 +0.00 -0.34)",
      "feature": "socket B6-B7",
-     "moment_Nmm": 72.0
+     "moment_Nmm": 74.0
     }
    ],
    "sockets": 4,
    "printed_bars": 0,
-   "util_in_plane": 0.23,
-   "util_layer": 0.284,
-   "case": "corner hit 35 g on UB7 alone, dir (+0.95 +0.00 -0.32)",
+   "util_in_plane": 0.236,
+   "util_layer": 0.292,
+   "case": "corner hit 35 g on UB7 alone, dir (+0.94 +0.00 -0.34)",
    "feature": "socket P3-B6 (j end) pull-out",
    "ok": true,
    "suggest": null,
@@ -1647,42 +1647,42 @@
    "loads": [
     {
      "dir": [
-      0.6967,
-      0.5708,
+      0.6966,
+      0.5709,
       -0.4346
      ],
      "dir_print": [
-      -0.5651,
-      0.7527,
-      0.3379
+      -0.5652,
+      0.7526,
+      0.3378
      ],
-     "value": 158.8,
+     "value": 163.0,
      "unit": "N",
-     "case": "corner hit 35 g on UB7 alone, dir (+0.95 +0.00 -0.32)",
+     "case": "corner hit 35 g on UB7 alone, dir (+0.94 +0.00 -0.34)",
      "feature": "socket P3-B7",
-     "moment_Nmm": 161.2
+     "moment_Nmm": 164.2
     },
     {
      "dir": [
-      0.6967,
-      -0.5708,
+      0.6966,
+      -0.5709,
       -0.4346
      ],
      "dir_print": [
-      0.5762,
-      0.7551,
-      0.3128
+      0.5763,
+      0.755,
+      0.3127
      ],
-     "value": 158.7,
+     "value": 162.8,
      "unit": "N",
-     "case": "corner hit 35 g on UB7 alone, dir (+0.95 +0.00 -0.32)",
+     "case": "corner hit 35 g on UB7 alone, dir (+0.94 +0.00 -0.34)",
      "feature": "socket P0-B7",
-     "moment_Nmm": 161.2
+     "moment_Nmm": 164.1
     },
     {
      "dir": [
-      0.1717,
-      0.9851,
+      0.1716,
+      0.9852,
       0.0021
      ],
      "dir_print": [
@@ -1690,19 +1690,19 @@
       0.0939,
       0.164
      ],
-     "value": 130.5,
+     "value": 134.1,
      "unit": "N",
-     "case": "corner hit 35 g on UB7 alone, dir (+0.95 +0.00 -0.32)",
+     "case": "corner hit 35 g on UB7 alone, dir (+0.94 +0.00 -0.34)",
      "feature": "socket B6-B7",
-     "moment_Nmm": 109.8
+     "moment_Nmm": 112.3
     }
    ],
    "sockets": 6,
    "printed_bars": 0,
-   "util_in_plane": 0.131,
-   "util_layer": 0.148,
-   "case": "corner hit 35 g on UB7 alone, dir (+0.95 +0.00 -0.32)",
-   "feature": "socket P3-B7 (j end) end moment",
+   "util_in_plane": 0.143,
+   "util_layer": 0.154,
+   "case": "corner hit 35 g on UB7 alone, dir (+0.94 +0.00 -0.34)",
+   "feature": "socket T0-B7 (j end) pull-out",
    "ok": true,
    "suggest": null,
    "topo": false
@@ -1759,40 +1759,24 @@
    "loads": [
     {
      "dir": [
-      -0.6825,
       -0.6821,
-      -0.2625
+      -0.6819,
+      -0.264
      ],
      "dir_print": [
-      0.3385,
+      0.3371,
       0.0164,
-      -0.9408
+      -0.9413
      ],
-     "value": 251.4,
+     "value": 253.4,
      "unit": "N",
      "case": "corner hit 35 g on UT0 alone, dir (+0.68 +0.68 +0.28)",
      "feature": "bumper spring gyroid TPU 95A crush dome R 18.0 (25 %), the domes study's i"
     },
     {
      "dir": [
-      -0.6124,
-      0.3056,
-      0.7291
-     ],
-     "dir_print": [
-      0.7525,
-      -0.6129,
-      0.2409
-     ],
-     "value": 69.0,
-     "unit": "N",
-     "case": "corner hit 35 g on UB1 alone, dir (+0.00 +0.93 -0.37)",
-     "feature": "bumper spring gyroid TPU 95A crush dome R 18.0 (25 %), the domes study's i"
-    },
-    {
-     "dir": [
       0.0,
-      0.0,
+      -0.0,
       -1.0
      ],
      "dir_print": [
@@ -1800,9 +1784,25 @@
       -0.0402,
       -0.574
      ],
-     "value": 62.0,
+     "value": 62.5,
      "unit": "N",
      "case": "crash 35 g dir (+0.00 +0.00 +1.00) on UT0-UT2-UT4-UT6",
+     "feature": "bumper spring gyroid TPU 95A crush dome R 18.0 (25 %), the domes study's i"
+    },
+    {
+     "dir": [
+      -0.0,
+      -0.9854,
+      -0.1705
+     ],
+     "dir_print": [
+      0.2258,
+      0.7087,
+      -0.6684
+     ],
+     "value": 9.3,
+     "unit": "N",
+     "case": "side landing 6 g dir (+0.00 +1.00 +0.00) on UT0-UT2-UB1",
      "feature": "bumper spring gyroid TPU 95A crush dome R 18.0 (25 %), the domes study's i"
     }
    ],
@@ -1869,50 +1869,50 @@
    "loads": [
     {
      "dir": [
-      0.6814,
-      -0.683,
-      -0.2629
+      0.6812,
+      -0.6827,
+      -0.2643
      ],
      "dir_print": [
-      -0.3381,
-      0.0178,
-      -0.941
+      -0.3367,
+      0.0176,
+      -0.9414
      ],
-     "value": 251.4,
+     "value": 253.4,
      "unit": "N",
      "case": "corner hit 35 g on UT2 alone, dir (-0.68 +0.68 +0.28)",
      "feature": "bumper spring gyroid TPU 95A crush dome R 18.0 (25 %), the domes study's i"
     },
     {
      "dir": [
-      0.6044,
-      0.3063,
-      0.7354
+      -0.0,
+      -0.0,
+      -1.0
      ],
      "dir_print": [
-      -0.754,
-      -0.6077,
-      0.2495
+      0.8179,
+      -0.0402,
+      -0.574
      ],
-     "value": 69.0,
+     "value": 62.7,
      "unit": "N",
-     "case": "corner hit 35 g on UB1 alone, dir (+0.00 +0.93 -0.37)",
+     "case": "crash 35 g dir (+0.00 +0.00 +1.00) on UT0-UT2-UT4-UT6",
      "feature": "bumper spring gyroid TPU 95A crush dome R 18.0 (25 %), the domes study's i"
     },
     {
      "dir": [
-      -0.3067,
-      -0.6093,
-      0.7312
+      0.0,
+      -0.9855,
+      -0.1695
      ],
      "dir_print": [
-      -0.6889,
-      0.6824,
-      0.2445
+      -0.2267,
+      0.7089,
+      -0.6679
      ],
-     "value": 68.5,
+     "value": 9.4,
      "unit": "N",
-     "case": "corner hit 35 g on UB3 alone, dir (-0.93 +0.00 -0.37)",
+     "case": "side landing 6 g dir (+0.00 +1.00 +0.00) on UT0-UT2-UB1",
      "feature": "bumper spring gyroid TPU 95A crush dome R 18.0 (25 %), the domes study's i"
     }
    ],
@@ -1979,50 +1979,50 @@
    "loads": [
     {
      "dir": [
+      0.6818,
       0.682,
-      0.6824,
-      -0.2632
+      -0.2645
      ],
      "dir_print": [
-      0.3379,
-      0.0168,
-      -0.941
+      0.3365,
+      0.0167,
+      -0.9415
      ],
-     "value": 251.4,
+     "value": 253.4,
      "unit": "N",
-     "case": "corner hit 35 g on UT4 alone, dir (-0.68 -0.68 +0.28)",
+     "case": "corner hit 35 g on UT4 alone, dir (-0.68 -0.68 +0.29)",
      "feature": "bumper spring gyroid TPU 95A crush dome R 18.0 (25 %), the domes study's i"
     },
     {
      "dir": [
-      0.6044,
-      -0.3068,
-      0.7353
+      0.0,
+      0.0,
+      -1.0
      ],
      "dir_print": [
-      0.7536,
-      -0.608,
-      0.2498
+      -0.8179,
+      -0.0402,
+      -0.574
      ],
-     "value": 68.7,
+     "value": 62.8,
      "unit": "N",
-     "case": "corner hit 35 g on UB5 alone, dir (+0.00 -0.93 -0.37)",
+     "case": "crash 35 g dir (+0.00 +0.00 +1.00) on UT0-UT2-UT4-UT6",
      "feature": "bumper spring gyroid TPU 95A crush dome R 18.0 (25 %), the domes study's i"
     },
     {
      "dir": [
-      -0.3072,
-      0.6042,
-      0.7352
+      -0.0,
+      0.9855,
+      -0.1695
      ],
      "dir_print": [
-      0.6901,
-      0.6791,
-      0.25
+      0.2267,
+      0.7089,
+      -0.6679
      ],
-     "value": 68.5,
+     "value": 9.4,
      "unit": "N",
-     "case": "corner hit 35 g on UB3 alone, dir (-0.93 +0.00 -0.37)",
+     "case": "side landing 6 g dir (+0.00 -1.00 +0.00) on UT6-UT4-UB5",
      "feature": "bumper spring gyroid TPU 95A crush dome R 18.0 (25 %), the domes study's i"
     }
    ],
@@ -2089,39 +2089,23 @@
    "loads": [
     {
      "dir": [
-      -0.6831,
-      0.6814,
-      -0.2628
+      -0.6827,
+      0.6812,
+      -0.2642
      ],
      "dir_print": [
-      -0.3383,
+      -0.3369,
       0.0155,
-      -0.9409
+      -0.9414
      ],
-     "value": 251.4,
+     "value": 253.4,
      "unit": "N",
      "case": "corner hit 35 g on UT6 alone, dir (+0.68 -0.68 +0.28)",
      "feature": "bumper spring gyroid TPU 95A crush dome R 18.0 (25 %), the domes study's i"
     },
     {
      "dir": [
-      -0.6123,
-      -0.3061,
-      0.7289
-     ],
-     "dir_print": [
-      -0.7522,
-      -0.6133,
-      0.2411
-     ],
-     "value": 68.8,
-     "unit": "N",
-     "case": "corner hit 35 g on UB5 alone, dir (+0.00 -0.93 -0.37)",
-     "feature": "bumper spring gyroid TPU 95A crush dome R 18.0 (25 %), the domes study's i"
-    },
-    {
-     "dir": [
-      -0.0,
+      0.0,
       -0.0,
       -1.0
      ],
@@ -2130,9 +2114,25 @@
       -0.0402,
       -0.574
      ],
-     "value": 62.1,
+     "value": 62.6,
      "unit": "N",
      "case": "crash 35 g dir (+0.00 +0.00 +1.00) on UT0-UT2-UT4-UT6",
+     "feature": "bumper spring gyroid TPU 95A crush dome R 18.0 (25 %), the domes study's i"
+    },
+    {
+     "dir": [
+      -0.0,
+      0.9854,
+      -0.1705
+     ],
+     "dir_print": [
+      -0.2258,
+      0.7087,
+      -0.6684
+     ],
+     "value": 9.3,
+     "unit": "N",
+     "case": "side landing 6 g dir (+0.00 -1.00 +0.00) on UT6-UT4-UB5",
      "feature": "bumper spring gyroid TPU 95A crush dome R 18.0 (25 %), the domes study's i"
     }
    ],
@@ -2165,9 +2165,9 @@
    "orientation_source": "the manifest's print_down",
    "bed_face_mm2": 54.5,
    "size_mm": [
-    29.6,
-    29.6,
-    13.9
+    33.9,
+    33.9,
+    17.0
    ],
    "fits_bed": true,
    "t8_down_normal": [
@@ -2179,14 +2179,14 @@
    "print_axes": "x, y on the bed, z up (the build direction); dir_print = R dir, R drone -> print",
    "R_drone_to_print": [
     [
-     0.6475,
-     0.71689,
-     0.25847
+     0.98262,
+     -0.06524,
+     0.17379
     ],
     [
-     0.73977,
-     -0.67274,
-     0.0127
+     -0.03121,
+     -0.98095,
+     -0.19175
     ],
     [
      0.18299,
@@ -2199,51 +2199,51 @@
    "loads": [
     {
      "dir": [
-      -0.6902,
-      -0.6899,
-      0.2183
+      -0.6903,
+      -0.69,
+      0.2178
      ],
      "dir_print": [
-      -0.8851,
-      -0.0437,
-      -0.4634
+      -0.5954,
+      0.6567,
+      -0.4629
      ],
-     "value": 251.8,
+     "value": 253.7,
      "unit": "N",
-     "case": "corner hit 35 g on UB0 alone, dir (+0.68 +0.68 -0.27)",
-     "feature": "bumper spring gyroid TPU 95A crush dome R 18.0 (25 %), the domes study's i"
+     "case": "corner hit 35 g on UB0 alone, dir (+0.68 +0.68 -0.28)",
+     "feature": "bumper spring gyroid TPU 95A crush dome R 21.0 (20 %), the domes study's i"
     },
     {
      "dir": [
       0.0003,
-      0.0,
+      -0.0,
       1.0
      ],
      "dir_print": [
-      0.2587,
-      0.0129,
+      0.1741,
+      -0.1918,
       -0.9659
      ],
-     "value": 29.7,
+     "value": 26.9,
      "unit": "N",
      "case": "crash 35 g dir (+0.00 +0.00 -1.00) on UB3-UB1-UB5-UB2-UB4-UB7-UB6-UB0",
-     "feature": "bumper spring gyroid TPU 95A crush dome R 18.0 (25 %), the domes study's i"
+     "feature": "bumper spring gyroid TPU 95A crush dome R 21.0 (20 %), the domes study's i"
     },
     {
      "dir": [
-      -1.0,
-      0.0,
+      1.0,
+      -0.0,
       -0.0
      ],
      "dir_print": [
-      -0.6475,
-      -0.7398,
-      -0.183
+      0.9826,
+      -0.0312,
+      0.183
      ],
-     "value": 0.9,
+     "value": 1.2,
      "unit": "N",
-     "case": "crash 35 g dir (-1.00 +0.00 +0.00) on UT2-UT4-UB3",
-     "feature": "bumper spring gyroid TPU 95A crush dome R 18.0 (25 %), the domes study's i"
+     "case": "crash 35 g dir (+1.00 +0.00 +0.00) on UB7-UT0-UT6",
+     "feature": "bumper spring gyroid TPU 95A crush dome R 21.0 (20 %), the domes study's i"
     }
    ],
    "sockets": 0,
@@ -2275,9 +2275,9 @@
    "orientation_source": "the manifest's print_down",
    "bed_face_mm2": 26.1,
    "size_mm": [
-    28.1,
-    28.1,
-    12.9
+    32.4,
+    32.4,
+    16.0
    ],
    "fits_bed": true,
    "t8_down_normal": [
@@ -2289,14 +2289,14 @@
    "print_axes": "x, y on the bed, z up (the build direction); dir_print = R dir, R drone -> print",
    "R_drone_to_print": [
     [
-     0.33689,
-     -0.90942,
-     -0.24383
+     -0.97003,
+     -0.23469,
+     -0.06292
     ],
     [
-     -0.94154,
-     -0.3254,
-     -0.08724
+     -0.24298,
+     0.93694,
+     0.25121
     ],
     [
      0.0,
@@ -2310,18 +2310,18 @@
     {
      "dir": [
       0.0008,
-      -0.9995,
-      -0.0319
+      -0.9975,
+      -0.0705
      ],
      "dir_print": [
-      0.917,
-      0.3273,
-      -0.228
+      0.2377,
+      -0.9525,
+      -0.1902
      ],
-     "value": 274.3,
+     "value": 283.1,
      "unit": "N",
-     "case": "corner hit 35 g on UB1 alone, dir (+0.00 +0.93 -0.37)",
-     "feature": "bumper spring gyroid TPU 95A crush dome R 18.0 (25 %), the domes study's i"
+     "case": "corner hit 35 g on UB1 alone, dir (+0.00 +0.92 -0.38)",
+     "feature": "bumper spring gyroid TPU 95A crush dome R 21.0 (20 %), the domes study's i"
     },
     {
      "dir": [
@@ -2330,30 +2330,30 @@
       1.0
      ],
      "dir_print": [
-      -0.2437,
-      -0.0875,
+      -0.0632,
+      0.2511,
       -0.9659
      ],
-     "value": 30.8,
+     "value": 62.8,
      "unit": "N",
      "case": "crash 35 g dir (+0.00 +0.00 -1.00) on UB3-UB1-UB5-UB2-UB4-UB7-UB6-UB0",
-     "feature": "bumper spring gyroid TPU 95A crush dome R 18.0 (25 %), the domes study's i"
+     "feature": "bumper spring gyroid TPU 95A crush dome R 21.0 (20 %), the domes study's i"
     },
     {
      "dir": [
-      0.6106,
-      -0.6066,
-      0.5091
+      0.596,
+      -0.591,
+      0.5436
      ],
      "dir_print": [
-      0.6333,
-      -0.422,
-      -0.6488
+      -0.4737,
+      -0.562,
+      -0.6781
      ],
-     "value": 12.1,
+     "value": 12.5,
      "unit": "N",
      "case": "rough landing 6 g dir (+0.00 +0.34 -0.94) on UB3-UB1-UB5-UB2-UB4-UB7-UB6-UB0",
-     "feature": "bumper spring gyroid TPU 95A crush dome R 18.0 (25 %), the domes study's i"
+     "feature": "bumper spring gyroid TPU 95A crush dome R 21.0 (20 %), the domes study's i"
     }
    ],
    "sockets": 0,
@@ -2385,9 +2385,9 @@
    "orientation_source": "the manifest's print_down",
    "bed_face_mm2": 54.6,
    "size_mm": [
-    29.6,
-    29.6,
-    13.9
+    33.9,
+    33.9,
+    17.0
    ],
    "fits_bed": true,
    "t8_down_normal": [
@@ -2399,14 +2399,14 @@
    "print_axes": "x, y on the bed, z up (the build direction); dir_print = R dir, R drone -> print",
    "R_drone_to_print": [
     [
-     0.6475,
-     -0.71689,
-     -0.25847
+     0.06524,
+     0.98262,
+     0.17379
     ],
     [
-     -0.73977,
-     -0.67274,
-     0.0127
+     0.98095,
+     -0.03121,
+     -0.19175
     ],
     [
      -0.18299,
@@ -2419,51 +2419,51 @@
    "loads": [
     {
      "dir": [
-      0.6891,
-      -0.6909,
-      0.2187
-     ],
-     "dir_print": [
-      0.8849,
-      -0.0423,
-      -0.4638
-     ],
-     "value": 251.8,
-     "unit": "N",
-     "case": "corner hit 35 g on UB2 alone, dir (-0.68 +0.68 -0.27)",
-     "feature": "bumper spring gyroid TPU 95A crush dome R 18.0 (25 %), the domes study's i"
-    },
-    {
-     "dir": [
-      0.0003,
+      0.0036,
       -0.0,
       1.0
      ],
      "dir_print": [
-      -0.2583,
-      0.0125,
-      -0.966
+      0.174,
+      -0.1882,
+      -0.9666
      ],
-     "value": 29.4,
+     "value": 4748985.5,
      "unit": "N",
      "case": "crash 35 g dir (+0.00 +0.00 -1.00) on UB3-UB1-UB5-UB2-UB4-UB7-UB6-UB0",
-     "feature": "bumper spring gyroid TPU 95A crush dome R 18.0 (25 %), the domes study's i"
+     "feature": "bumper spring gyroid TPU 95A crush dome R 21.0 (20 %), the domes study's i"
     },
     {
      "dir": [
-      0.6806,
-      0.6803,
-      -0.2719
+      0.6893,
+      -0.6909,
+      0.2181
      ],
      "dir_print": [
-      0.0233,
-      -0.9646,
-      0.2626
+      -0.596,
+      0.6559,
+      -0.4632
      ],
-     "value": 0.9,
+     "value": 253.7,
      "unit": "N",
-     "case": "corner hit 35 g on UB0 alone, dir (+0.68 +0.68 -0.27)",
-     "feature": "bumper spring gyroid TPU 95A crush dome R 18.0 (25 %), the domes study's i"
+     "case": "corner hit 35 g on UB2 alone, dir (-0.68 +0.68 -0.28)",
+     "feature": "bumper spring gyroid TPU 95A crush dome R 21.0 (20 %), the domes study's i"
+    },
+    {
+     "dir": [
+      -0.678,
+      -0.6782,
+      -0.2833
+     ],
+     "dir_print": [
+      -0.7599,
+      -0.5896,
+      0.2736
+     ],
+     "value": 1.2,
+     "unit": "N",
+     "case": "corner hit 35 g on UB4 alone, dir (-0.68 -0.68 -0.28)",
+     "feature": "bumper spring gyroid TPU 95A crush dome R 21.0 (20 %), the domes study's i"
     }
    ],
    "sockets": 0,
@@ -2495,9 +2495,9 @@
    "orientation_source": "the manifest's print_down",
    "bed_face_mm2": 22.4,
    "size_mm": [
-    28.7,
-    28.7,
-    13.3
+    33.0,
+    33.0,
+    16.4
    ],
    "fits_bed": true,
    "t8_down_normal": [
@@ -2509,14 +2509,14 @@
    "print_axes": "x, y on the bed, z up (the build direction); dir_print = R dir, R drone -> print",
    "R_drone_to_print": [
     [
-     -0.41297,
-     0.90399,
-     0.11072
+     -0.57538,
+     0.80321,
+     0.15427
     ],
     [
-     0.87315,
-     0.42755,
-     -0.23411
+     0.77581,
+     0.5957,
+     -0.20801
     ],
     [
      -0.25897,
@@ -2529,51 +2529,51 @@
    "loads": [
     {
      "dir": [
-      0.9996,
-      0.0005,
-      -0.0292
+      0.9977,
+      0.0006,
+      -0.068
      ],
      "dir_print": [
-      -0.4156,
-      0.8798,
-      -0.2306
+      -0.5841,
+      0.7885,
+      -0.1927
      ],
-     "value": 274.0,
+     "value": 282.8,
      "unit": "N",
-     "case": "corner hit 35 g on UB3 alone, dir (-0.93 +0.00 -0.37)",
-     "feature": "bumper spring gyroid TPU 95A crush dome R 18.0 (25 %), the domes study's i"
+     "case": "corner hit 35 g on UB3 alone, dir (-0.92 +0.00 -0.38)",
+     "feature": "bumper spring gyroid TPU 95A crush dome R 21.0 (20 %), the domes study's i"
     },
     {
      "dir": [
-      -0.0017,
+      -0.001,
       0.0,
       1.0
      ],
      "dir_print": [
-      0.1114,
-      -0.2356,
-      -0.9654
+      0.1548,
+      -0.2088,
+      -0.9656
      ],
-     "value": 35.7,
+     "value": 95.4,
      "unit": "N",
      "case": "crash 35 g dir (+0.00 +0.00 -1.00) on UB3-UB1-UB5-UB2-UB4-UB7-UB6-UB0",
-     "feature": "bumper spring gyroid TPU 95A crush dome R 18.0 (25 %), the domes study's i"
+     "feature": "bumper spring gyroid TPU 95A crush dome R 21.0 (20 %), the domes study's i"
     },
     {
      "dir": [
-      -0.6221,
-      -0.6193,
-      0.4791
+      0.891,
+      -0.0004,
+      0.454
      ],
      "dir_print": [
-      -0.2499,
-      -0.9201,
-      -0.3017
+      -0.443,
+      0.5966,
+      -0.6692
      ],
-     "value": 11.9,
+     "value": 16.7,
      "unit": "N",
-     "case": "rough landing 6 g dir (+0.00 +0.34 -0.94) on UB3-UB1-UB5-UB2-UB4-UB7-UB6-UB0",
-     "feature": "bumper spring gyroid TPU 95A crush dome R 18.0 (25 %), the domes study's i"
+     "case": "rough landing 6 g dir (-0.34 +0.00 -0.94) on UB3-UB1-UB5-UB2-UB4-UB7-UB6-UB0",
+     "feature": "bumper spring gyroid TPU 95A crush dome R 21.0 (20 %), the domes study's i"
     }
    ],
    "sockets": 0,
@@ -2605,9 +2605,9 @@
    "orientation_source": "the manifest's print_down",
    "bed_face_mm2": 54.6,
    "size_mm": [
-    29.6,
-    29.6,
-    13.9
+    33.9,
+    33.9,
+    17.0
    ],
    "fits_bed": true,
    "t8_down_normal": [
@@ -2619,14 +2619,14 @@
    "print_axes": "x, y on the bed, z up (the build direction); dir_print = R dir, R drone -> print",
    "R_drone_to_print": [
     [
-     -0.6475,
-     -0.71689,
-     0.25847
+     -0.98262,
+     0.06524,
+     0.17379
     ],
     [
-     -0.73977,
-     0.67274,
-     0.0127
+     0.03121,
+     0.98095,
+     -0.19175
     ],
     [
      -0.18299,
@@ -2639,51 +2639,51 @@
    "loads": [
     {
      "dir": [
-      0.6898,
-      0.6901,
-      0.219
-     ],
-     "dir_print": [
-      -0.8848,
-      -0.0432,
-      -0.464
-     ],
-     "value": 251.8,
-     "unit": "N",
-     "case": "corner hit 35 g on UB4 alone, dir (-0.68 -0.68 -0.27)",
-     "feature": "bumper spring gyroid TPU 95A crush dome R 18.0 (25 %), the domes study's i"
-    },
-    {
-     "dir": [
-      0.0003,
-      -0.0,
+      0.0033,
+      0.0001,
       1.0
      ],
      "dir_print": [
-      0.2583,
-      0.0125,
-      -0.966
+      0.1706,
+      -0.1915,
+      -0.9666
      ],
-     "value": 29.5,
+     "value": 4748993.3,
      "unit": "N",
      "case": "crash 35 g dir (+0.00 +0.00 -1.00) on UB3-UB1-UB5-UB2-UB4-UB7-UB6-UB0",
-     "feature": "bumper spring gyroid TPU 95A crush dome R 18.0 (25 %), the domes study's i"
+     "feature": "bumper spring gyroid TPU 95A crush dome R 21.0 (20 %), the domes study's i"
     },
     {
      "dir": [
-      0.6813,
-      -0.6796,
-      -0.2722
+      0.6899,
+      0.6902,
+      0.2184
      ],
      "dir_print": [
-      -0.0243,
-      -0.9646,
-      0.2626
+      -0.5949,
+      0.6567,
+      -0.4635
      ],
-     "value": 0.9,
+     "value": 253.7,
      "unit": "N",
-     "case": "corner hit 35 g on UB6 alone, dir (+0.68 -0.68 -0.27)",
-     "feature": "bumper spring gyroid TPU 95A crush dome R 18.0 (25 %), the domes study's i"
+     "case": "corner hit 35 g on UB4 alone, dir (-0.68 -0.68 -0.28)",
+     "feature": "bumper spring gyroid TPU 95A crush dome R 21.0 (20 %), the domes study's i"
+    },
+    {
+     "dir": [
+      -0.6771,
+      0.6785,
+      0.285
+     ],
+     "dir_print": [
+      0.7591,
+      0.5898,
+      -0.2755
+     ],
+     "value": 1.2,
+     "unit": "N",
+     "case": "corner hit 35 g on UT2 alone, dir (-0.68 +0.68 +0.28)",
+     "feature": "bumper spring gyroid TPU 95A crush dome R 21.0 (20 %), the domes study's i"
     }
    ],
    "sockets": 0,
@@ -2715,9 +2715,9 @@
    "orientation_source": "the manifest's print_down",
    "bed_face_mm2": 26.1,
    "size_mm": [
-    28.1,
-    28.1,
-    12.9
+    32.4,
+    32.4,
+    16.0
    ],
    "fits_bed": true,
    "t8_down_normal": [
@@ -2729,14 +2729,14 @@
    "print_axes": "x, y on the bed, z up (the build direction); dir_print = R dir, R drone -> print",
    "R_drone_to_print": [
     [
-     -0.33689,
-     0.90942,
-     -0.24383
+     0.97003,
+     0.23469,
+     -0.06292
     ],
     [
-     0.94154,
-     0.3254,
-     -0.08724
+     0.24298,
+     -0.93694,
+     0.25121
     ],
     [
      0.0,
@@ -2750,18 +2750,18 @@
     {
      "dir": [
       0.0008,
-      0.9995,
-      -0.0302
+      0.9976,
+      -0.0687
      ],
      "dir_print": [
-      0.9161,
-      0.3286,
-      -0.2297
+      0.2392,
+      -0.9518,
+      -0.192
      ],
-     "value": 274.2,
+     "value": 282.9,
      "unit": "N",
-     "case": "corner hit 35 g on UB5 alone, dir (+0.00 -0.93 -0.37)",
-     "feature": "bumper spring gyroid TPU 95A crush dome R 18.0 (25 %), the domes study's i"
+     "case": "corner hit 35 g on UB5 alone, dir (+0.00 -0.92 -0.38)",
+     "feature": "bumper spring gyroid TPU 95A crush dome R 21.0 (20 %), the domes study's i"
     },
     {
      "dir": [
@@ -2770,30 +2770,30 @@
       1.0
      ],
      "dir_print": [
-      -0.2439,
-      -0.087,
+      -0.0626,
+      0.2513,
       -0.9659
      ],
-     "value": 30.9,
+     "value": 62.9,
      "unit": "N",
      "case": "crash 35 g dir (+0.00 +0.00 -1.00) on UB3-UB1-UB5-UB2-UB4-UB7-UB6-UB0",
-     "feature": "bumper spring gyroid TPU 95A crush dome R 18.0 (25 %), the domes study's i"
+     "feature": "bumper spring gyroid TPU 95A crush dome R 21.0 (20 %), the domes study's i"
     },
     {
      "dir": [
-      -0.8042,
+      -0.7735,
       0.0,
-      0.5943
+      0.6338
      ],
      "dir_print": [
-      0.126,
-      -0.8091,
-      -0.574
+      -0.7902,
+      -0.0287,
+      -0.6122
      ],
-     "value": 9.1,
+     "value": 9.6,
      "unit": "N",
      "case": "rough landing 6 g dir (+0.34 +0.00 -0.94) on UB1-UB5-UB7-UB0-UB6-UB3-UB4-UB2",
-     "feature": "bumper spring gyroid TPU 95A crush dome R 18.0 (25 %), the domes study's i"
+     "feature": "bumper spring gyroid TPU 95A crush dome R 21.0 (20 %), the domes study's i"
     }
    ],
    "sockets": 0,
@@ -2825,9 +2825,9 @@
    "orientation_source": "the manifest's print_down",
    "bed_face_mm2": 54.5,
    "size_mm": [
-    29.6,
-    29.6,
-    13.9
+    33.9,
+    33.9,
+    17.0
    ],
    "fits_bed": true,
    "t8_down_normal": [
@@ -2839,14 +2839,14 @@
    "print_axes": "x, y on the bed, z up (the build direction); dir_print = R dir, R drone -> print",
    "R_drone_to_print": [
     [
-     -0.6475,
-     0.71689,
-     -0.25847
+     -0.06524,
+     -0.98262,
+     0.17379
     ],
     [
-     0.73977,
-     0.67274,
-     0.0127
+     -0.98095,
+     0.03121,
+     -0.19175
     ],
     [
      0.18299,
@@ -2860,18 +2860,18 @@
     {
      "dir": [
       -0.6909,
-      0.6891,
-      0.2186
+      0.6893,
+      0.218
      ],
      "dir_print": [
-      0.8849,
-      -0.0447,
-      -0.4636
+      -0.5944,
+      0.6574,
+      -0.4632
      ],
-     "value": 251.8,
+     "value": 253.7,
      "unit": "N",
-     "case": "corner hit 35 g on UB6 alone, dir (+0.68 -0.68 -0.27)",
-     "feature": "bumper spring gyroid TPU 95A crush dome R 18.0 (25 %), the domes study's i"
+     "case": "corner hit 35 g on UB6 alone, dir (+0.68 -0.68 -0.28)",
+     "feature": "bumper spring gyroid TPU 95A crush dome R 21.0 (20 %), the domes study's i"
     },
     {
      "dir": [
@@ -2880,30 +2880,30 @@
       1.0
      ],
      "dir_print": [
-      -0.2587,
-      0.0129,
+      0.1738,
+      -0.192,
       -0.9659
      ],
-     "value": 29.8,
+     "value": 27.0,
      "unit": "N",
      "case": "crash 35 g dir (+0.00 +0.00 -1.00) on UB3-UB1-UB5-UB2-UB4-UB7-UB6-UB0",
-     "feature": "bumper spring gyroid TPU 95A crush dome R 18.0 (25 %), the domes study's i"
+     "feature": "bumper spring gyroid TPU 95A crush dome R 21.0 (20 %), the domes study's i"
     },
     {
      "dir": [
-      -0.6778,
-      -0.6782,
-      0.2839
+      0.0012,
+      0.9239,
+      -0.3826
      ],
      "dir_print": [
-      -0.1207,
-      -0.9541,
-      -0.2742
+      -0.9744,
+      0.101,
+      0.2007
      ],
-     "value": 0.9,
+     "value": 1.2,
      "unit": "N",
-     "case": "corner hit 35 g on UT4 alone, dir (-0.68 -0.68 +0.28)",
-     "feature": "bumper spring gyroid TPU 95A crush dome R 18.0 (25 %), the domes study's i"
+     "case": "corner hit 35 g on UB1 alone, dir (+0.00 +0.92 -0.38)",
+     "feature": "bumper spring gyroid TPU 95A crush dome R 21.0 (20 %), the domes study's i"
     }
    ],
    "sockets": 0,
@@ -2935,28 +2935,28 @@
    "orientation_source": "the manifest's print_down",
    "bed_face_mm2": 45.1,
    "size_mm": [
-    29.0,
-    29.0,
-    13.5
+    33.3,
+    33.3,
+    16.6
    ],
    "fits_bed": true,
    "t8_down_normal": [
     -0.86,
     0.1412,
-    0.4903
+    0.4904
    ],
    "same_as_t8": false,
    "print_axes": "x, y on the bed, z up (the build direction); dir_print = R dir, R drone -> print",
    "R_drone_to_print": [
     [
-     -0.71567,
-     0.67156,
-     -0.19188
+     0.04739,
+     -0.9988,
+     0.01271
     ],
     [
-     0.64865,
-     0.74095,
-     0.17391
+     -0.96472,
+     -0.04907,
+     -0.25866
     ],
     [
      0.25897,
@@ -2969,19 +2969,19 @@
    "loads": [
     {
      "dir": [
-      -0.998,
-      -0.0004,
-      0.0633
+      -0.9995,
+      -0.0003,
+      0.0312
      ],
      "dir_print": [
-      0.7018,
-      -0.6366,
-      -0.3196
+      -0.0467,
+      0.9562,
+      -0.289
      ],
-     "value": 260.7,
+     "value": 266.0,
      "unit": "N",
-     "case": "corner hit 35 g on UB7 alone, dir (+0.95 +0.00 -0.32)",
-     "feature": "bumper spring gyroid TPU 95A crush dome R 18.0 (25 %), the domes study's i"
+     "case": "corner hit 35 g on UB7 alone, dir (+0.94 +0.00 -0.34)",
+     "feature": "bumper spring gyroid TPU 95A crush dome R 21.0 (20 %), the domes study's i"
     },
     {
      "dir": [
@@ -2990,30 +2990,30 @@
       1.0
      ],
      "dir_print": [
-      -0.1921,
-      0.1741,
+      0.0127,
+      -0.2589,
       -0.9658
      ],
-     "value": 29.6,
+     "value": 23.5,
      "unit": "N",
      "case": "crash 35 g dir (+0.00 +0.00 -1.00) on UB3-UB1-UB5-UB2-UB4-UB7-UB6-UB0",
-     "feature": "bumper spring gyroid TPU 95A crush dome R 18.0 (25 %), the domes study's i"
+     "feature": "bumper spring gyroid TPU 95A crush dome R 21.0 (20 %), the domes study's i"
     },
     {
      "dir": [
-      0.0014,
-      -0.929,
-      -0.3702
+      -0.6774,
+      0.679,
+      -0.2831
      ],
      "dir_print": [
-      -0.5538,
-      -0.7518,
-      0.3579
+      -0.7138,
+      0.6934,
+      0.098
      ],
-     "value": 0.9,
+     "value": 1.1,
      "unit": "N",
-     "case": "corner hit 35 g on UB5 alone, dir (+0.00 -0.93 -0.37)",
-     "feature": "bumper spring gyroid TPU 95A crush dome R 18.0 (25 %), the domes study's i"
+     "case": "corner hit 35 g on UB2 alone, dir (-0.68 +0.68 -0.28)",
+     "feature": "bumper spring gyroid TPU 95A crush dome R 21.0 (20 %), the domes study's i"
     }
    ],
    "sockets": 0,
@@ -3080,60 +3080,60 @@
     {
      "dir": [
       0.5986,
-      0.5943,
-      -0.5371
+      0.5944,
+      -0.537
      ],
      "dir_print": [
-      0.6372,
-      -0.5526,
-      0.5371
+      0.6373,
+      -0.5527,
+      0.537
      ],
-     "value": 194.6,
+     "value": 199.9,
      "unit": "N",
-     "case": "corner hit 35 g on UB7 alone, dir (+0.95 +0.00 -0.32)",
+     "case": "corner hit 35 g on UB7 alone, dir (+0.94 +0.00 -0.34)",
      "feature": "socket P0-B0",
-     "moment_Nmm": 163.2
+     "moment_Nmm": 166.2
     },
     {
      "dir": [
-      -0.6592,
-      -0.727,
-      -0.1923
+      -0.6595,
+      -0.7267,
+      -0.1921
      ],
      "dir_print": [
-      -0.7066,
-      0.681,
-      0.1923
+      -0.7069,
+      0.6807,
+      0.1921
      ],
-     "value": 169.6,
+     "value": 174.2,
      "unit": "N",
-     "case": "corner hit 35 g on UB7 alone, dir (+0.95 +0.00 -0.32)",
+     "case": "corner hit 35 g on UB7 alone, dir (+0.94 +0.00 -0.34)",
      "feature": "socket P0-CS0",
-     "moment_Nmm": 383.5
+     "moment_Nmm": 390.8
     },
     {
      "dir": [
-      -0.6967,
-      0.5708,
+      -0.6966,
+      0.5709,
       0.4346
      ],
      "dir_print": [
-      -0.6567,
-      -0.6164,
+      -0.6566,
+      -0.6165,
       -0.4346
      ],
-     "value": 158.7,
+     "value": 162.8,
      "unit": "N",
-     "case": "corner hit 35 g on UB7 alone, dir (+0.95 +0.00 -0.32)",
+     "case": "corner hit 35 g on UB7 alone, dir (+0.94 +0.00 -0.34)",
      "feature": "socket P0-B7",
-     "moment_Nmm": 264.2
+     "moment_Nmm": 269.4
     }
    ],
    "sockets": 4,
    "printed_bars": 0,
-   "util_in_plane": 0.229,
-   "util_layer": 0.271,
-   "case": "corner hit 35 g on UB7 alone, dir (+0.95 +0.00 -0.32)",
+   "util_in_plane": 0.236,
+   "util_layer": 0.278,
+   "case": "corner hit 35 g on UB7 alone, dir (+0.94 +0.00 -0.34)",
    "feature": "socket P0-B0 (i end) pull-out",
    "ok": true,
    "suggest": null,
@@ -3193,35 +3193,35 @@
      "dir": [
       0.6001,
       -0.6004,
-      0.5285
+      0.5286
      ],
      "dir_print": [
       -0.6147,
       -0.5854,
-      -0.5285
+      -0.5286
      ],
-     "value": 160.7,
+     "value": 163.2,
      "unit": "N",
-     "case": "corner hit 35 g on UB2 alone, dir (-0.68 +0.68 -0.27)",
+     "case": "corner hit 35 g on UB2 alone, dir (-0.68 +0.68 -0.28)",
      "feature": "socket P1-B2",
-     "moment_Nmm": 10.6
+     "moment_Nmm": 10.7
     },
     {
      "dir": [
-      -0.7015,
-      0.6952,
+      -0.7013,
+      0.6954,
       0.1569
      ],
      "dir_print": [
-      0.7184,
-      0.6777,
+      0.7182,
+      0.6779,
       -0.1569
      ],
-     "value": 144.3,
+     "value": 146.7,
      "unit": "N",
-     "case": "corner hit 35 g on UB2 alone, dir (-0.68 +0.68 -0.27)",
+     "case": "corner hit 35 g on UB2 alone, dir (-0.68 +0.68 -0.28)",
      "feature": "socket P1-CS1",
-     "moment_Nmm": 27.4
+     "moment_Nmm": 26.6
     },
     {
      "dir": [
@@ -3305,48 +3305,48 @@
      "dir": [
       0.6001,
       0.6004,
-      0.5285
+      0.5286
      ],
      "dir_print": [
       -0.6147,
       0.5854,
-      -0.5285
+      -0.5286
      ],
-     "value": 160.9,
+     "value": 163.4,
      "unit": "N",
-     "case": "corner hit 35 g on UB4 alone, dir (-0.68 -0.68 -0.27)",
+     "case": "corner hit 35 g on UB4 alone, dir (-0.68 -0.68 -0.28)",
      "feature": "socket P2-B4",
-     "moment_Nmm": 10.6
+     "moment_Nmm": 10.7
     },
     {
      "dir": [
-      -0.7015,
-      -0.6952,
-      0.1569
+      -0.7013,
+      -0.6954,
+      0.1568
      ],
      "dir_print": [
-      0.7184,
-      -0.6777,
-      -0.1569
+      0.7183,
+      -0.6779,
+      -0.1568
      ],
-     "value": 144.4,
+     "value": 146.8,
      "unit": "N",
-     "case": "corner hit 35 g on UB4 alone, dir (-0.68 -0.68 -0.27)",
+     "case": "corner hit 35 g on UB4 alone, dir (-0.68 -0.68 -0.28)",
      "feature": "socket P2-CS2",
-     "moment_Nmm": 27.6
+     "moment_Nmm": 26.8
     },
     {
      "dir": [
       -0.6009,
       -0.5992,
-      -0.5289
+      -0.529
      ],
      "dir_print": [
       0.6155,
       -0.5842,
-      0.5289
+      0.529
      ],
-     "value": 135.8,
+     "value": 135.9,
      "unit": "N",
      "case": "crash 35 g dir (+0.00 +0.00 +1.00) on UT0-UT2-UT4-UT6",
      "feature": "socket P2-B4",
@@ -3416,60 +3416,60 @@
     {
      "dir": [
       0.5986,
-      -0.5943,
-      -0.5371
+      -0.5944,
+      -0.537
      ],
      "dir_print": [
-      0.6372,
-      0.5526,
-      0.5371
+      0.6373,
+      0.5527,
+      0.537
      ],
-     "value": 194.8,
+     "value": 200.1,
      "unit": "N",
-     "case": "corner hit 35 g on UB7 alone, dir (+0.95 +0.00 -0.32)",
+     "case": "corner hit 35 g on UB7 alone, dir (+0.94 +0.00 -0.34)",
      "feature": "socket P3-B6",
-     "moment_Nmm": 163.4
+     "moment_Nmm": 166.4
     },
     {
      "dir": [
-      -0.6591,
-      0.727,
-      -0.1923
+      -0.6595,
+      0.7268,
+      -0.1922
      ],
      "dir_print": [
-      -0.7066,
-      -0.681,
-      0.1923
+      -0.7069,
+      -0.6807,
+      0.1922
      ],
-     "value": 169.8,
+     "value": 174.3,
      "unit": "N",
-     "case": "corner hit 35 g on UB7 alone, dir (+0.95 +0.00 -0.32)",
+     "case": "corner hit 35 g on UB7 alone, dir (+0.94 +0.00 -0.34)",
      "feature": "socket P3-CS3",
-     "moment_Nmm": 383.9
+     "moment_Nmm": 391.2
     },
     {
      "dir": [
-      -0.6967,
-      -0.5708,
+      -0.6966,
+      -0.5709,
       0.4346
      ],
      "dir_print": [
-      -0.6566,
-      0.6164,
+      -0.6565,
+      0.6165,
       -0.4346
      ],
-     "value": 158.8,
+     "value": 163.0,
      "unit": "N",
-     "case": "corner hit 35 g on UB7 alone, dir (+0.95 +0.00 -0.32)",
+     "case": "corner hit 35 g on UB7 alone, dir (+0.94 +0.00 -0.34)",
      "feature": "socket P3-B7",
-     "moment_Nmm": 264.5
+     "moment_Nmm": 269.7
     }
    ],
    "sockets": 4,
    "printed_bars": 0,
-   "util_in_plane": 0.23,
-   "util_layer": 0.271,
-   "case": "corner hit 35 g on UB7 alone, dir (+0.95 +0.00 -0.32)",
+   "util_in_plane": 0.236,
+   "util_layer": 0.278,
+   "case": "corner hit 35 g on UB7 alone, dir (+0.94 +0.00 -0.34)",
    "feature": "socket P3-B6 (i end) pull-out",
    "ok": true,
    "suggest": null,
@@ -3527,61 +3527,61 @@
    "loads": [
     {
      "dir": [
-      0.001,
-      -0.952,
-      0.306
+      0.0008,
+      -0.9521,
+      0.3058
      ],
      "dir_print": [
-      0.2109,
-      -0.9284,
-      0.306
+      0.2108,
+      -0.9285,
+      0.3058
      ],
-     "value": 241.3,
+     "value": 246.8,
      "unit": "N",
-     "case": "corner hit 35 g on UB1 alone, dir (+0.00 +0.93 -0.37)",
+     "case": "corner hit 35 g on UB1 alone, dir (+0.00 +0.92 -0.38)",
      "feature": "socket B1-CW",
-     "moment_Nmm": 575.0
+     "moment_Nmm": 593.2
     },
     {
      "dir": [
-      0.0009,
+      0.0008,
       0.952,
-      0.3062
+      0.3061
      ],
      "dir_print": [
-      -0.209,
+      -0.2092,
       0.9287,
-      0.3062
+      0.3061
      ],
-     "value": 241.3,
+     "value": 246.8,
      "unit": "N",
-     "case": "corner hit 35 g on UB5 alone, dir (+0.00 -0.93 -0.37)",
+     "case": "corner hit 35 g on UB5 alone, dir (+0.00 -0.92 -0.38)",
      "feature": "socket B5-CWr",
-     "moment_Nmm": 568.4
+     "moment_Nmm": 586.3
     },
     {
      "dir": [
-      0.6591,
-      -0.727,
-      0.1923
+      0.6595,
+      -0.7268,
+      0.1922
      ],
      "dir_print": [
-      0.8032,
-      -0.5638,
-      0.1923
+      0.8035,
+      -0.5634,
+      0.1922
      ],
-     "value": 169.8,
+     "value": 174.3,
      "unit": "N",
-     "case": "corner hit 35 g on UB7 alone, dir (+0.95 +0.00 -0.32)",
+     "case": "corner hit 35 g on UB7 alone, dir (+0.94 +0.00 -0.34)",
      "feature": "socket P3-CS3",
-     "moment_Nmm": 392.3
+     "moment_Nmm": 399.8
     }
    ],
    "sockets": 17,
    "printed_bars": 2,
-   "util_in_plane": 0.196,
-   "util_layer": 0.304,
-   "case": "corner hit 35 g on UB7 alone, dir (+0.95 +0.00 -0.32)",
+   "util_in_plane": 0.2,
+   "util_layer": 0.31,
+   "case": "corner hit 35 g on UB7 alone, dir (+0.94 +0.00 -0.34)",
    "feature": "socket P3-CS3 (j end) end moment",
    "ok": true,
    "suggest": null,
@@ -3591,13 +3591,13 @@
      "case": "impact dir (+0.00 +0.00 +1.00) on UT0-UT2-UT4-UT6",
      "check": "moment_j",
      "member": "P3-CS3",
-     "lambda_g": 91.06569376951273
+     "lambda_g": 90.82260945076132
     },
     {
      "case": "impact dir (+0.00 +0.00 -1.00) on UB3-UB1-UB5-UB2-UB4-UB7-UB6-UB0",
      "check": "moment_j",
      "member": "P3-CS3",
-     "lambda_g": 98.86124441857015
+     "lambda_g": 96.57531389967207
     }
    ],
    "t4_suggest": {
@@ -3605,8 +3605,8 @@
      {
       "speed": "worst direction",
       "case": "impact dir (+0.00 +0.00 -1.00) on UB3-UB1-UB5-UB2-UB4-UB7-UB6-UB0",
-      "v_before": 2.64,
-      "v_layer": 2.045,
+      "v_before": 2.757,
+      "v_layer": 2.199,
       "check": "moment_j",
       "member": "P3-CS3"
      }
@@ -3626,24 +3626,24 @@
      "fits_bed": true,
      "bed_face_mm2": 237.3,
      "v_mps": [
-      2.374
+      2.56
      ],
      "failure": [
       "moment_j P3-CS3"
      ],
      "gain_mps": [
-      0.329
+      0.361
      ]
     },
     "current_v_mps": [
-     2.045
+     2.199
     ],
     "note": "the same T4 case (pinned Euler) with only this part's build direction changed; the case's other parts as built",
     "tried": [
      {
       "how": "current",
       "v_mps": [
-       2.045
+       2.199
       ],
       "fits_bed": true,
       "bed_face_mm2": 64.3,
@@ -3654,7 +3654,7 @@
      {
       "how": "+x face down (drone axes)",
       "v_mps": [
-       2.374
+       2.56
       ],
       "fits_bed": true,
       "bed_face_mm2": 0.0,
@@ -3665,7 +3665,7 @@
      {
       "how": "-x face down (drone axes)",
       "v_mps": [
-       2.374
+       2.56
       ],
       "fits_bed": true,
       "bed_face_mm2": 237.3,
@@ -3676,7 +3676,7 @@
      {
       "how": "+y face down (drone axes)",
       "v_mps": [
-       2.35
+       2.534
       ],
       "fits_bed": true,
       "bed_face_mm2": 0.0,
@@ -3687,7 +3687,7 @@
      {
       "how": "-y face down (drone axes)",
       "v_mps": [
-       2.35
+       2.534
       ],
       "fits_bed": true,
       "bed_face_mm2": 0.0,
@@ -3698,7 +3698,7 @@
      {
       "how": "+z face down (drone axes)",
       "v_mps": [
-       2.045
+       2.199
       ],
       "fits_bed": true,
       "bed_face_mm2": 58.8,
@@ -3709,7 +3709,7 @@
      {
       "how": "flat face 3 down (21 mm2)",
       "v_mps": [
-       2.34
+       2.527
       ],
       "fits_bed": true,
       "bed_face_mm2": 21.5,
@@ -3720,7 +3720,7 @@
      {
       "how": "flat face 4 down (21 mm2)",
       "v_mps": [
-       2.33
+       2.517
       ],
       "fits_bed": true,
       "bed_face_mm2": 21.5,
@@ -3783,61 +3783,61 @@
    "loads": [
     {
      "dir": [
-      -0.0605,
+      -0.0612,
       -0.8282,
       0.5571
      ],
      "dir_print": [
-      0.4976,
+      0.4973,
       -0.8405,
-      0.2144
+      0.215
      ],
-     "value": 125.7,
+     "value": 139.7,
      "unit": "N",
-     "case": "corner hit 35 g on UB3 alone, dir (-0.93 +0.00 -0.37)",
+     "case": "corner hit 35 g on UB3 alone, dir (-0.92 +0.00 -0.38)",
      "feature": "socket T4-B3",
-     "moment_Nmm": 143.9
+     "moment_Nmm": 146.3
     },
     {
      "dir": [
-      -0.0605,
+      -0.0611,
       0.8282,
       0.5571
      ],
      "dir_print": [
-      0.5195,
-      0.8153,
-      0.2558
+      0.5193,
+      0.8152,
+      0.2564
      ],
-     "value": 125.3,
+     "value": 139.2,
      "unit": "N",
-     "case": "corner hit 35 g on UB3 alone, dir (-0.93 +0.00 -0.37)",
+     "case": "corner hit 35 g on UB3 alone, dir (-0.92 +0.00 -0.38)",
      "feature": "socket T2-B3",
-     "moment_Nmm": 144.0
+     "moment_Nmm": 146.4
     },
     {
      "dir": [
       0.5628,
-      -0.6625,
-      0.4944
+      -0.6624,
+      0.4945
      ],
      "dir_print": [
       0.6395,
-      -0.6614,
+      -0.6613,
       -0.392
      ],
-     "value": 105.8,
+     "value": 107.4,
      "unit": "N",
-     "case": "corner hit 35 g on UB4 alone, dir (-0.68 -0.68 -0.27)",
+     "case": "corner hit 35 g on UB4 alone, dir (-0.68 -0.68 -0.28)",
      "feature": "socket P2-B3",
-     "moment_Nmm": 22.2
+     "moment_Nmm": 21.1
     }
    ],
    "sockets": 7,
    "printed_bars": 2,
-   "util_in_plane": 0.485,
-   "util_layer": 0.553,
-   "case": "corner hit 35 g on UB3 alone, dir (-0.93 +0.00 -0.37)",
+   "util_in_plane": 0.493,
+   "util_layer": 0.563,
+   "case": "corner hit 35 g on UB3 alone, dir (-0.92 +0.00 -0.38)",
    "feature": "printed bar B3-CQr stress",
    "ok": true,
    "suggest": null,
@@ -3929,20 +3929,20 @@
     },
     {
      "dir": [
-      0.743,
-      0.4772,
-      -0.4692
+      0.7462,
+      0.4734,
+      -0.468
      ],
      "dir_print": [
-      0.743,
-      0.4772,
-      -0.4692
+      0.7462,
+      0.4734,
+      -0.468
      ],
-     "value": 22.1,
+     "value": 22.2,
      "unit": "N",
      "case": "corner hit 35 g on UT6 alone, dir (+0.68 -0.68 +0.28)",
      "feature": "socket CH-HB",
-     "moment_Nmm": 441.8
+     "moment_Nmm": 442.4
     }
    ],
    "sockets": 3,
@@ -4270,9 +4270,9 @@
   "not_fitting_bed": [],
   "worst": {
    "name": "rear foot B3",
-   "util_layer": 0.553,
-   "util_in_plane": 0.485,
-   "case": "corner hit 35 g on UB3 alone, dir (-0.93 +0.00 -0.37)",
+   "util_layer": 0.563,
+   "util_in_plane": 0.493,
+   "case": "corner hit 35 g on UB3 alone, dir (-0.92 +0.00 -0.38)",
    "feature": "printed bar B3-CQr stress"
   }
  },
@@ -4413,36 +4413,36 @@
    "dist_mm": 0.0
   }
  },
- "t3_before": 0.23,
- "t3_layer": 0.284,
+ "t3_before": 0.236,
+ "t3_layer": 0.292,
  "t3_detail": {
   "before": {
    "socket_pullout": {
-    "value": 0.23,
+    "value": 0.236,
     "member": "P3-B6",
-    "case": "corner hit 35 g on UB7 alone, dir (+0.95 +0.00 -0.32)"
+    "case": "corner hit 35 g on UB7 alone, dir (+0.94 +0.00 -0.34)"
    },
    "socket_side": {
     "value": 0.008,
     "member": "P3-CS3",
-    "case": "corner hit 35 g on UB7 alone, dir (+0.95 +0.00 -0.32)"
+    "case": "corner hit 35 g on UB7 alone, dir (+0.94 +0.00 -0.34)"
    },
    "socket_moment": {
-    "value": 0.286,
+    "value": 0.291,
     "member": "M3-B3",
-    "case": "corner hit 35 g on UB3 alone, dir (-0.93 +0.00 -0.37)"
+    "case": "corner hit 35 g on UB3 alone, dir (-0.92 +0.00 -0.38)"
    },
    "stress": {
-    "value": 0.485,
+    "value": 0.493,
     "member": "B3-CQr",
-    "case": "corner hit 35 g on UB3 alone, dir (-0.93 +0.00 -0.37)"
+    "case": "corner hit 35 g on UB3 alone, dir (-0.92 +0.00 -0.38)"
    }
   },
   "layer": {
    "socket_pullout": {
-    "value": 0.284,
+    "value": 0.292,
     "member": "P3-B6",
-    "case": "corner hit 35 g on UB7 alone, dir (+0.95 +0.00 -0.32)"
+    "case": "corner hit 35 g on UB7 alone, dir (+0.94 +0.00 -0.34)"
    },
    "socket_side": {
     "value": 0.013,
@@ -4450,21 +4450,21 @@
     "case": "crash 35 g dir (+0.00 +0.00 +1.00) on UT0-UT2-UT4-UT6"
    },
    "socket_moment": {
-    "value": 0.458,
+    "value": 0.465,
     "member": "M3-B3",
-    "case": "corner hit 35 g on UB3 alone, dir (-0.93 +0.00 -0.37)"
+    "case": "corner hit 35 g on UB3 alone, dir (-0.92 +0.00 -0.38)"
    },
    "stress": {
-    "value": 0.553,
+    "value": 0.563,
     "member": "B3-CQr",
-    "case": "corner hit 35 g on UB3 alone, dir (-0.93 +0.00 -0.37)"
+    "case": "corner hit 35 g on UB3 alone, dir (-0.92 +0.00 -0.38)"
    }
   },
   "worst_util_layer": {
-   "value": 0.878,
+   "value": 0.881,
    "check": "euler",
    "detail": {
-    "value": 0.878,
+    "value": 0.881,
     "member": "R0-T2",
     "case": "corner hit 35 g on UT2 alone, dir (-0.68 +0.68 +0.28)"
    }
@@ -4480,45 +4480,45 @@
   "top hit (moving straight up)"
  ],
  "crash_before": [
-  2.64,
-  3.166,
-  2.257,
-  3.214
+  2.757,
+  3.307,
+  2.443,
+  3.211
  ],
  "crash_layer": [
-  2.045,
-  2.538,
-  2.257,
+  2.199,
+  2.624,
+  2.443,
   2.438
  ],
  "crash_detail": {
   "before": {
    "worst": {
-    "value": 2.64,
+    "value": 2.757,
     "dir": [
      -1.0,
      0.0,
      0.0
     ],
-    "case": "impact dir (-1.00 +0.00 +0.00) on UT2-UT4-UB3",
+    "case": "impact dir (-1.00 +0.00 +0.00) on UB3-UT2-UT4",
     "failure": {
-     "lam": 102.0546592979554,
+     "lam": 101.06509103320349,
      "check": "stress",
      "where": "B3-CQr",
-     "util": 1.000000000000004
+     "util": 1.0000000000000002
     }
    },
-   "corner": "corner hit 35 g on UB6 alone, dir (+0.68 -0.68 -0.27)",
+   "corner": "corner hit 35 g on UB2 alone, dir (-0.68 +0.68 -0.28)",
    "corner_failure": {
-    "lam": 86.09653108315837,
+    "lam": 96.30520457536882,
     "check": "buckled rod stress",
-    "where": "B5-B6",
-    "util": 1.0000000000000002
+    "where": "P1-B2",
+    "util": 1.0000000000000098
    }
   },
   "layer": {
    "worst": {
-    "value": 2.045,
+    "value": 2.199,
     "dir": [
      0.0,
      0.0,
@@ -4526,20 +4526,20 @@
     ],
     "case": "impact dir (+0.00 +0.00 -1.00) on UB3-UB1-UB5-UB2-UB4-UB7-UB6-UB0",
     "failure": {
-     "lam": 98.86124441857015,
+     "lam": 96.57531389967207,
      "check": "moment_j",
      "where": "P3-CS3",
-     "util": 1.000000000000004
+     "util": 1.0000000000000029
     }
    },
-   "corner": "corner hit 35 g on UB6 alone, dir (+0.68 -0.68 -0.27)",
+   "corner": "corner hit 35 g on UB2 alone, dir (-0.68 +0.68 -0.28)",
    "corner_failure": {
-    "lam": 86.09653108315837,
+    "lam": 96.30520457536882,
     "check": "buckled rod stress",
-    "where": "B5-B6",
-    "util": 1.0000000000000002
+    "where": "P1-B2",
+    "util": 1.0000000000000098
    }
   }
  },
- "seconds": 22.7
+ "seconds": 25.3
 }

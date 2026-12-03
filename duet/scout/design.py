@@ -118,7 +118,8 @@ LADDER = ("slim_nodes", "cage_v2", "light_parts", "cage_tune", "carbon_tube", "f
           "rear_printed",                                    # Spark 3 Dec: the rear foot's short tubes printed (WEIGHT.md "Rear short rods printed")
           "no_top_dome",                                     # Spark 3 Dec: the top bumper off (WEIGHT.md "Top bumper")
           "rod_3mm",                                         # Spark 3 Dec: 3.0 x 1.5 tubes, sockets that slide (WEIGHT.md "3 mm tubes")
-          "bumper_s2")                                       # Spark 3 Dec: the bumper study's pick, a centre M2 screw (WEIGHT.md "Bumpers")
+          "bumper_s2",                                       # Spark 3 Dec: the bumper study's pick, a centre M2 screw (WEIGHT.md "Bumpers")
+          "floor_domes")                                     # the structure review (3 Dec): floor domes R 21, 20 % (WEIGHT.md "Structure review")
 STEPS = set(LADDER[:int(os.environ.get("DUET_LADDER", len(LADDER)))])
 if "slim_nodes" in STEPS:                          # the least wall the print rule allows round every socket bore
     P.update(SOCKET_WALL=2.0)
@@ -371,6 +372,13 @@ BUMP = bool(SOCK and "bumper_s2" in STEPS and P.get("DOMES"))
 if BUMP:
     P.update(DOMES={k: (dict(v, R=18.0, rho=0.25) if k in "TB" else v) for k, v in P["DOMES"].items()}, DOME_SKIP=("R0",),
              BUMPER_SCREW="M2")
+if BUMP and "floor_domes" in STEPS:              # the structure review (3 Dec, WEIGHT.md "Structure review"): the eight floor domes R 21
+    P["DOMES"] = dict(P["DOMES"], B=dict(P["DOMES"]["B"], R=21.0, rho=0.20, seat_R=18.0))   # at 20 % gyroid on S2's seat (the node,
+    P["PACK_X_HOLD"] = -48.85                     # its boss, insert and hub unchanged); the pack held at step 20's x while the core,
+    # nodes, pods, head and cradle are in their topology pass (the balance moves it 0.08 aft, CG 0.02 mm off): the next build drops it
+if BUMP and os.environ.get("DUET_FLOOR_DOME"):    # a floor-dome variant (the structure review, 3 Dec): JSON merged into the B ring's
+    P["DOMES"] = dict(P["DOMES"], B=dict(P["DOMES"]["B"], **json.loads(os.environ["DUET_FLOOR_DOME"])))   # dome; seat_R: the seat
+    # (sink, half-angle) as for a dome of that R, so a larger dome sits on the same node; sink: that ring's own DOME_SINK
 for _w in (10.0, 12.0):                           # printed struts (step 17): 10 x 10 and 12 x 12 PCTG
     SECTIONS.setdefault(f"bar{int(_w)}{int(_w)}", dict(SECTIONS["bar66"], d_out=_w, w=_w, h=_w, A=_w ** 2, I=_w ** 4 / 12.0,
                                                     J=0.1406 * _w ** 4, g_per_mm=_w ** 2 * PCTG_RHO))
@@ -1582,11 +1590,12 @@ def bumper_dome(D, n, p, c, u, g, th, in_cam, sector):
     hub = max(ro) + NODE_KW.get("hub_extra", 0.5)
     nd = BU.local_node(c, u, collars, hub)
     nd["sockets"] = [(Rm.T @ w, b, wl, dp, st) for w, b, wl, dp, st in socks]
-    fs, rs_ = float(p.get("DOME_SINK", 0.0)), p["R_S"]
+    fs, rs_ = float(g.get("sink", p.get("DOME_SINK", 0.0))), p["R_S"]
     scr = p.get("BUMPER_SCREW", "M2")
 
-    def mk(R):                                    # the study's rule: sink = DOME_SINK x the unsunk dome's stroke
-        return BU.dome(R, th, rs_, g["rho"], sink=fs * BU.stroke(nd, BU.dome(R, th, rs_, g["rho"])), screw=scr)
+    def mk(R):                                    # the study's rule: sink = DOME_SINK x the unsunk dome's stroke (seat_R: of that dome)
+        Rs = min(R, float(g.get("seat_R", R)))
+        return BU.dome(R, th, rs_, g["rho"], sink=fs * BU.stroke(nd, BU.dome(Rs, th, rs_, g["rho"])), screw=scr)
     R = g["R"]; spec = mk(R)
     while in_cam(sector(c - u * spec["sink"], u, R, DD.shape(R, th, rs_)["cover_deg"])):   # a dome in the camera's field
         R -= 2.5                                                                           # drops in R until it clears
@@ -1693,7 +1702,7 @@ def make_parts(D, props, p):
                     ok = all(np.arccos(np.clip(np.dot(u, w), -1, 1)) - np.arcsin(min(1.0, (rc + 0.5) / rs)) >= np.radians(th) - 1e-9
                              for w, rc, _ in coll)
                     if ok:
-                        Pd = DG2.profile_points(g["R"], th, rs) @ Rm.T
+                        Pd = DG2.profile_points(min(g["R"], g.get("seat_R", g["R"])), th, rs) @ Rm.T
                         for w, rc, L in coll:
                             t = Pd @ w; perp = np.linalg.norm(Pd - np.outer(t, w), axis=1)
                             if np.any((t > -0.5) & (t < L) & (perp < rc + 0.5)):
@@ -2308,6 +2317,8 @@ def balanced(p=P, iters=4):
     """solve the pack's x so the CG sits on the thrust axis (the pack is the one mass free to move; the keel follows it)"""
     import copy
     p = copy.deepcopy(p)
+    if p.get("PACK_X_HOLD") is not None:          # the pack held (step 21: the topology parts keep step 20's geometry)
+        p["PACK"]["x"] = float(p["PACK_X_HOLD"]); iters = 0
     for _ in range(iters):
         D, props, _ = build(p)
         make_parts(D, props, p)
