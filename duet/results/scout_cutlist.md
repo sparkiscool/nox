@@ -1,14 +1,14 @@
 # Scout carbon cut list
 
-3 mm rods: 57 rods, 6752 mm of cuts, on 25 sticks of 300 mm = 4 packs of 8, plus 1 spare pack = 5 packs (7 sticks left over before the spare).
+3 mm rods: 59 rods, 6800 mm of cuts, on 25 sticks of 300 mm = 4 packs of 8, plus 1 spare pack = 5 packs (7 sticks left over before the spare).
 Kerf 1.5 and 2.0 end trim per stick (E). Stock size from the listing.
 
 | stick | cuts (rod: mm) | offcut mm |
 |---|---|---|
-| 1 | R0-T2: 195.7, P1-B3: 95.8 | 3.5 |
-| 2 | R0-T4: 195.7, P2-B3: 95.8 | 3.5 |
-| 3 | R0-T0: 187.6, P1-B1: 94.9 | 12.5 |
-| 4 | R0-T6: 187.6, P2-B5: 94.9 | 12.5 |
+| 1 | R0-T2: 195.7, P1-B1: 94.9 | 4.4 |
+| 2 | R0-T4: 195.7, P2-B5: 94.9 | 4.4 |
+| 3 | R0-T0: 187.6, P0-B1: 94.8 | 12.6 |
+| 4 | R0-T6: 187.6, P3-B5: 94.8 | 12.6 |
 | 5 | T0-B1: 157.7, R0-M1: 133.4 | 3.9 |
 | 6 | T2-B1: 157.7, R0-M5: 133.4 | 3.9 |
 | 7 | T2-B3: 157.7, M1-T2: 133.1 | 4.2 |
@@ -17,18 +17,18 @@ Kerf 1.5 and 2.0 end trim per stick (E). Stock size from the listing.
 | 10 | T6-B5: 157.7, T4-M5: 133.1 | 4.2 |
 | 11 | T0-B7: 157.6, T6-M7: 133.1 | 4.3 |
 | 12 | T6-B7: 157.6, M7-T0: 133.1 | 4.3 |
-| 13 | R0-M3: 139.3, T0-M1: 131.5 | 24.2 |
-| 14 | M5-T6: 131.5, R0-M7: 129.2 | 34.3 |
-| 15 | B6-B7: 120.6, B7-B0: 120.6 | 53.8 |
+| 13 | R0-M3: 138.0, T0-M1: 131.5 | 25.5 |
+| 14 | M5-T6: 131.5, R0-M7: 129.2, R0-CR0: 26.0 | 6.8 |
+| 15 | B6-B7: 120.6, B7-B0: 120.6, R0-CR2: 35.4 | 16.9 |
 | 16 | B0-B1: 118.2, B1-B2: 118.2 | 58.6 |
 | 17 | B2-B3: 118.2, B3-B4: 118.2 | 58.6 |
 | 18 | B4-B5: 118.2, B5-B6: 118.2 | 58.6 |
 | 19 | P0-B7: 109.7, P3-B7: 109.7, P1-CS1: 69.6 | 4.5 |
-| 20 | P0-B1: 94.8, P3-B5: 94.8, P0-B0: 91.2 | 12.7 |
+| 20 | P1-B3: 91.4, P2-B3: 91.4, P0-B0: 91.2 | 19.5 |
 | 21 | P3-B6: 91.2, P1-B2: 90.9, P2-B4: 90.9 | 20.5 |
-| 22 | M3-B3: 87.2, T0-B0: 87.0, T2-B2: 87.0 | 32.3 |
-| 23 | T4-B4: 87.0, T6-B6: 87.0, M1-B1: 86.6 | 32.9 |
-| 24 | M5-B5: 86.6, P2-CS2: 69.6, P0-CS0: 69.1 | 68.2 |
-| 25 | P3-CS3: 69.1, CB0-HL: 68.0, CB3-HR: 68.0 | 88.4 |
+| 22 | T0-B0: 87.0, T2-B2: 87.0, T4-B4: 87.0 | 32.5 |
+| 23 | T6-B6: 87.0, M1-B1: 86.6, M5-B5: 86.6 | 33.3 |
+| 24 | M3-B3: 84.7, P2-CS2: 69.6, P0-CS0: 69.1, CB0-HL: 68.0 | 0.6 |
+| 25 | P3-CS3: 69.1, CB3-HR: 68.0 | 157.9 |
 
-6 x 4 tube: 3 cuts, 290 mm, from the tubes on hand: B1-CW 110.4, B5-CWr 110.4, CH-HB 69.1
+6 x 4 tube: 5 cuts, 383 mm, from the tubes on hand: B1-CW 110.4, B5-CWr 110.4, B3-CQ 46.4, B3-CQr 46.4, CH-HB 69.1

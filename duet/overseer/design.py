@@ -254,7 +254,7 @@ STEPS = [
               "camera's node 4 further in with its plate run back to it, the stems flush, the ESC cap's groove its full length, the XT60W "
               "sleeve 7.5 deep, B7's socket web (37 deg); the nose ring rods B6-B7 and B7-B0 in 15 deep sockets (the flat drop on "
               "the softer domes pulled B6-B7 out of B7 across its layers at 1.66 m/s)",
-         kept="yes (final)",
+         kept="yes",
          set=dict(ELEC=True, MOTOR_PLATE=True, LIGHTS=True, ZP=-52.0, NO_DOME=("T1", "T2", "T5", "T6"),
                   HL_U=36.0, POST_A=12.0,   # the head's lower hubs 6 down and its four posts flush: clear of the L2 (fit 439 mm3, 250 allowed)
                   XP=-177.0,   # balanced, the pack went to -183.5 and the carrier to 183.4 long (over the bed); here 178.2, CG 1.9 off
@@ -282,6 +282,30 @@ STEPS = [
                         # at 15 the drop holds to 2.12 (side hits limit) and B7's mouth is its lowest face again (the 6 x 4
                         # HL--B7 collar stood past the 9 deep one: no bed face)
                         "B6-B7": "rod3", "B7-B0": "rod3"})),
+    # Rods back where lighter (Spark 3 Dec: "I think we should use rods wherever possible where it saves weight"): the three printed
+    # 6 x 8 bars of row 20 (the only printed spans between two cage nodes) against a 3.0 x 1.5 tube and its two sockets, each a full
+    # build on its own wash with every ladder case (duet/results/overseer_rods_back.json). Three references, then the pick.
+    dict(step="Rods back where lighter, reference: CMB-RB, CML-B0 and CMR-B6 as 3.0 x 1.5 tubes in 9 mm sockets (rod3d)",
+         kept="no, 0.5 g lighter than the pick but CMB-RB's socket in node RB reads pull-out 0.99 in the 35 g corner hit on XB3 "
+              "(15 mm: 0.59)",
+         set=dict(MERGE=(), CAM_OUT_F=24.0, MSEC={"CMB-RB": "rod3d", "CML-B0": "rod3d", "CMR-B6": "rod3d"})),
+    dict(step="Rods back where lighter, reference: the three as 3.0 x 1.5 tubes in 15 mm sockets (rod3)",
+         kept="no, the front pair's 15 mm sockets add 0.9 g the frame does not need (CML-B0 in 9 mm: pull-out 0.20, moment 0.22)",
+         set=dict(MERGE=(), CAM_OUT_F=24.0, MSEC={"CMB-RB": "rod3", "CML-B0": "rod3", "CMR-B6": "rod3"})),
+    dict(step="Rods back where lighter, reference: only CMB-RB back to carbon (rod3), the front pair stays merged and the front "
+              "camera nodes where row 23 had them",
+         kept="no, 1.2 g lighter than row 23 (T4 mean 2.72, front cameras 170 Hz); the pick is 1.8 g lighter again for T4 mean "
+              "2.61 (the flat bottom drop, B6-B7 out of B7, 2.89 -> 2.58 m/s) and front cameras 130 Hz: rods wherever they save "
+              "weight (Spark 3 Dec), every gate still holds",
+         set=dict(MERGE=(("CML", "B0"), ("CMR", "B6")), MSEC={"CMB-RB": "rod3"})),
+    dict(step="Rods back where lighter (Spark 3 Dec): row 20's three printed 6 x 8 bars go back to carbon, each lighter than its bar "
+              "at the strength the frame's cases need: CML-B0 / CMR-B6 3.0 x 1.5 tubes in 9 mm sockets (rod3d), CMB-RB a 3.0 x 1.5 "
+              "tube in 15 mm sockets (rod3: in 9 mm its socket in RB pulled out at 0.99 in the corner hit on XB3). The six nodes print "
+              "on their own again, the front two 7 further in behind their cameras (CAM_OUT_F 24, plates kept 3.0, stems longer: "
+              "the straight CML-B0 rod crossed the board's lower edge, which the bar had been notched round). No 6 x 4 needed: L2 "
+              "and cameras stay over 100 Hz on 3 mm. Nothing else printed spans two cage nodes",
+         kept="yes (final)",
+         set=dict(MERGE=(), CAM_OUT_F=24.0, MSEC={"CMB-RB": "rod3", "CML-B0": "rod3d", "CMR-B6": "rod3d"})),
 ]
 
 
@@ -372,7 +396,11 @@ def cams_v5(p):
         # CAM_OUT_R (row 23): the rear node further in behind its camera, the camera kept where CAM_IN_R put it:
         # at 17 the CMB-B3 socket and the CMB-RB bar, sloping back to the rear face, cut 2 mm into the board's back parts (fit 127.5 mm3)
         dn = p.get("CAM_OUT_R", p["CAM_OUT"]) - p["CAM_OUT"] if node == "CMB" else 0.0
-        out.append(dict(name=nm, node=node, p=pos - a * dn, a=a, c=pos + a * p["CAM_OUT"], yaw=yaw, dn=dn))
+        # CAM_OUT_F (rods back, Spark 3 Dec): the front nodes further in behind their cameras too, so the CML-B0 / CMR-B6 rod and
+        # its socket pass under the board's lower edge (at 17 the line from the node to B0 crossed the board 2 mm inside its edge);
+        # their plates stay 3.0 (only the stem runs back to the node: a plate run back would cost about 0.9 g a mm)
+        dnf = p.get("CAM_OUT_F", p["CAM_OUT"]) - p["CAM_OUT"] if node != "CMB" else 0.0
+        out.append(dict(name=nm, node=node, p=pos - a * (dn + dnf), a=a, c=pos + a * p["CAM_OUT"], yaw=yaw, dn=dn, dnf=dnf))
     return out
 
 

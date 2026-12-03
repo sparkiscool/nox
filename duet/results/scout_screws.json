@@ -2,8 +2,8 @@
  "test": "screw access (duet/scout/screwcheck.py)",
  "assembly": "duet/scout/scout_duet.assembly.json",
  "rule": "head room (head or washer d + 0.2, from the seat for its height) and a straight driver path (4.0 across; 60 long for the motor screws from below, 17 / 20 / 22 key room over M2 / M2.5 / M3 for the rest) clear of every posed part but the props, the pack and the parts the screw goes in before; overlap under 0.05 mm3 (M)",
- "n": 48,
- "n_pass": 48,
+ "n": 44,
+ "n_pass": 44,
  "pass_": true,
  "motor_holes": {
   "n": 16,
@@ -395,13 +395,13 @@
   },
   {
    "name": "dome B3 centre screw",
-   "part": "rear foot B3",
+   "part": "node B3",
    "kind": "M2 x 4 button (ISO 7380)",
    "washer": "M2 washer 8 x 0.6",
    "seat": [
-    -134.588,
+    -134.55,
     0.0,
-    -60.193
+    -60.051
    ],
    "axis": [
     0.2588,
@@ -1160,122 +1160,6 @@
     "Radxa Zero 3W",
     "Radxa heatsink 5519A (E)"
    ],
-   "pass_": true
-  },
-  {
-   "name": "rear foot CQ 1",
-   "part": "rear foot B3",
-   "kind": "M3 x 10 SHCS",
-   "washer": null,
-   "seat": [
-    -103.55,
-    14.981,
-    -22.502
-   ],
-   "axis": [
-    0.2614,
-    -0.9652,
-    0.0
-   ],
-   "head_room": {
-    "d": 5.7,
-    "h": 3.0,
-    "hits": {}
-   },
-   "tool_path": {
-    "d": 4.0,
-    "need": 22.0,
-    "clear": 22.0,
-    "hits": {}
-   },
-   "after": [],
-   "pass_": true
-  },
-  {
-   "name": "rear foot CQ 2",
-   "part": "rear foot B3",
-   "kind": "M3 x 10 SHCS",
-   "washer": null,
-   "seat": [
-    -96.946,
-    16.77,
-    -15.21
-   ],
-   "axis": [
-    0.2614,
-    -0.9652,
-    0.0
-   ],
-   "head_room": {
-    "d": 5.7,
-    "h": 3.0,
-    "hits": {}
-   },
-   "tool_path": {
-    "d": 4.0,
-    "need": 22.0,
-    "clear": 22.0,
-    "hits": {}
-   },
-   "after": [],
-   "pass_": true
-  },
-  {
-   "name": "rear foot CQr 1",
-   "part": "rear foot B3",
-   "kind": "M3 x 10 SHCS",
-   "washer": null,
-   "seat": [
-    -103.55,
-    -14.981,
-    -22.502
-   ],
-   "axis": [
-    0.2614,
-    0.9652,
-    -0.0
-   ],
-   "head_room": {
-    "d": 5.7,
-    "h": 3.0,
-    "hits": {}
-   },
-   "tool_path": {
-    "d": 4.0,
-    "need": 22.0,
-    "clear": 22.0,
-    "hits": {}
-   },
-   "after": [],
-   "pass_": true
-  },
-  {
-   "name": "rear foot CQr 2",
-   "part": "rear foot B3",
-   "kind": "M3 x 10 SHCS",
-   "washer": null,
-   "seat": [
-    -96.946,
-    -16.77,
-    -15.21
-   ],
-   "axis": [
-    0.2614,
-    0.9652,
-    -0.0
-   ],
-   "head_room": {
-    "d": 5.7,
-    "h": 3.0,
-    "hits": {}
-   },
-   "tool_path": {
-    "d": 4.0,
-    "need": 22.0,
-    "clear": 22.0,
-    "hits": {}
-   },
-   "after": [],
    "pass_": true
   },
   {

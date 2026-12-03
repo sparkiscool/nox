@@ -549,6 +549,102 @@
   "l2_mode": 102.4,
   "t3_flight_worst": 0.533,
   "t3_crash_worst": 13.793,
+  "kept": "yes"
+ },
+ {
+  "step": "Rods back where lighter, reference: CMB-RB, CML-B0 and CMR-B6 as 3.0 x 1.5 tubes in 9 mm sockets (rod3d)",
+  "mass": 2168.2,
+  "dg": -3.5,
+  "cage_mass": 302.3,
+  "cage_split": {
+   "total": 302.3,
+   "nodes": 155.3,
+   "seats": 14.4,
+   "members": 103.2,
+   "domes": 43.8
+  },
+  "hover": 10.0,
+  "wash": 2.69,
+  "crash_min": 2.14,
+  "crash_mean": 2.613,
+  "crash_corner": 1.215,
+  "tw": 2.51,
+  "first_mode": 62.0,
+  "l2_mode": 102.9,
+  "t3_flight_worst": 0.615,
+  "t3_crash_worst": 13.788,
+  "kept": "no, 0.5 g lighter than the pick but CMB-RB's socket in node RB reads pull-out 0.99 in the 35 g corner hit on XB3 (15 mm: 0.59)"
+ },
+ {
+  "step": "Rods back where lighter, reference: the three as 3.0 x 1.5 tubes in 15 mm sockets (rod3)",
+  "mass": 2169.6,
+  "dg": -2.1,
+  "cage_mass": 303.7,
+  "cage_split": {
+   "total": 303.7,
+   "nodes": 156.7,
+   "seats": 14.4,
+   "members": 103.2,
+   "domes": 43.8
+  },
+  "hover": 9.99,
+  "wash": 2.69,
+  "crash_min": 2.138,
+  "crash_mean": 2.612,
+  "crash_corner": 1.215,
+  "tw": 2.51,
+  "first_mode": 62.0,
+  "l2_mode": 102.8,
+  "t3_flight_worst": 0.615,
+  "t3_crash_worst": 13.797,
+  "kept": "no, the front pair's 15 mm sockets add 0.9 g the frame does not need (CML-B0 in 9 mm: pull-out 0.20, moment 0.22)"
+ },
+ {
+  "step": "Rods back where lighter, reference: only CMB-RB back to carbon (rod3), the front pair stays merged and the front camera nodes where row 23 had them",
+  "mass": 2170.5,
+  "dg": -1.2,
+  "cage_mass": 304.5,
+  "cage_split": {
+   "total": 304.5,
+   "nodes": 158.7,
+   "seats": 14.4,
+   "members": 102.1,
+   "domes": 43.8
+  },
+  "hover": 9.99,
+  "wash": 2.64,
+  "crash_min": 2.113,
+  "crash_mean": 2.718,
+  "crash_corner": 1.217,
+  "tw": 2.51,
+  "first_mode": 61.3,
+  "l2_mode": 102.4,
+  "t3_flight_worst": 0.618,
+  "t3_crash_worst": 13.77,
+  "kept": "no, 1.2 g lighter than row 23 (T4 mean 2.72, front cameras 170 Hz); the pick is 1.8 g lighter again for T4 mean 2.61 (the flat bottom drop, B6-B7 out of B7, 2.89 -> 2.58 m/s) and front cameras 130 Hz: rods wherever they save weight (Spark 3 Dec), every gate still holds"
+ },
+ {
+  "step": "Rods back where lighter (Spark 3 Dec): row 20's three printed 6 x 8 bars go back to carbon, each lighter than its bar at the strength the frame's cases need: CML-B0 / CMR-B6 3.0 x 1.5 tubes in 9 mm sockets (rod3d), CMB-RB a 3.0 x 1.5 tube in 15 mm sockets (rod3: in 9 mm its socket in RB pulled out at 0.99 in the corner hit on XB3). The six nodes print on their own again, the front two 7 further in behind their cameras (CAM_OUT_F 24, plates kept 3.0, stems longer: the straight CML-B0 rod crossed the board's lower edge, which the bar had been notched round). No 6 x 4 needed: L2 and cameras stay over 100 Hz on 3 mm. Nothing else printed spans two cage nodes",
+  "mass": 2168.7,
+  "dg": -3.0,
+  "cage_mass": 302.7,
+  "cage_split": {
+   "total": 302.7,
+   "nodes": 155.8,
+   "seats": 14.4,
+   "members": 103.2,
+   "domes": 43.8
+  },
+  "hover": 10.0,
+  "wash": 2.69,
+  "crash_min": 2.141,
+  "crash_mean": 2.612,
+  "crash_corner": 1.215,
+  "tw": 2.51,
+  "first_mode": 62.0,
+  "l2_mode": 102.9,
+  "t3_flight_worst": 0.615,
+  "t3_crash_worst": 13.791,
   "kept": "yes (final)"
  }
 ]

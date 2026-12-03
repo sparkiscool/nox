@@ -21,9 +21,86 @@ Tags:
 - **E** estimate
 - **F** frame model
 
+## Rods back where lighter (ladder row 27, Spark 3 Dec)
+
+Ask (Spark): "I think we should use rods wherever possible where it saves weight". This takes back part of row 20: carbon wherever it is lighter than the printed version at the strength the frame's cases need. Row 27 is now the default build (`kept` "yes (final)"; row 23 is plain "yes"). Data: `duet/results/overseer_rods_back.json` (every variant, each a full build measured as the ladder measures: T7 on its own wash, T1 to T5 with the print-layer rule).
+
+**What spans two cage nodes in print.** Only row 20's three 6 x 8 PCTG bars (`bar68`). Each goes back to a 3.0 x 1.5 tube with its two sockets, and its two nodes print on their own again. Grams M (meshes) and C (cut list); utilisations F (frame model, E strengths), the worst of every T3 case.
+
+| span | centre to centre mm | row 23: merged body g | now | cut mm | tube g | nodes g | total g | saves g | pull-out / moment / Euler |
+|---|---|---|---|---|---|---|---|---|---|
+| CML-B0 | 79.5 | 16.98 (node CML+B0) | 3.0 x 1.5 in 9 mm sockets (rod3d) | 63.7 | 0.54 | CML 9.58 + B0 6.22 | 16.34 | 0.64 | 0.20 / 0.22 / 0.12 |
+| CMR-B6 | 79.5 | 16.98 (node CMR+B6) | the same, mirrored | 63.7 | 0.54 | CMR 9.58 + B6 6.22 | 16.34 | 0.64 | 0.20 / 0.22 / 0.12 |
+| CMB-RB | 66.3 | 24.21 (node CMB+RB) | 3.0 x 1.5 in 15 mm sockets (rod3) | 48.4 | 0.41 | CMB 15.35 + RB 7.33 | 23.09 | 1.12 | 0.59 / 0.05 / 0.30 |
+
+The front pair's grams include the camera fix below (node CML 8.35 g without it, so each span alone would save 1.88). No 6 x 4 is needed anywhere: the L2 and every camera stay over 100 Hz on 3 mm tubes.
+
+**The camera fix.** With the bar gone the CML-B0 line runs straight, and it crossed the left camera board's lower edge and back parts (the bar had been notched round them): fit 165.9 mm³ node CML against camera left (60 allowed; the tube alone 25.9). The two front camera nodes go 7 further in behind their cameras (`CAM_OUT_F` 24, from 17), the cameras where they were. Only the stem runs back to the node, the plates stay 3.0 thick (a plate run back costs about 0.9 g a mm). Clearance of the rod and its socket collar to the board: 0 at 6.3 back, 0.5 at 7 (E). Now node CML / camera left 0.0 mm³, the tube / camera left 0.0.
+
+**Weighed (ladder rows 24 to 26, not kept):**
+
+| row | what | g | T4 worst / mean / corner m/s | front cameras Hz | worst socket pull-out | why not |
+|---|---|---|---|---|---|---|
+| 24 | all three in 9 mm sockets (rod3d) | 2168.2 | 2.140 / 2.613 / 1.215 | 130.2 | 0.99, CMB-RB in node RB (corner hit 35 g on XB3) | 0.01 from failing on E strengths, for 0.5 g |
+| 25 | all three in 15 mm sockets (rod3) | 2169.6 | 2.138 / 2.612 / 1.215 | 129.8 | 0.77, CMB-B3 | the front pair's deeper sockets add 0.9 g the frame does not need |
+| 26 | only CMB-RB back to carbon, the front pair merged as in row 23 | 2170.5 | 2.113 / 2.718 / 1.217 | 169.6 | 0.76, CMB-B3 | 1.8 g heavier than row 27 |
+| 27 | **kept**: CML-B0 / CMR-B6 rod3d, CMB-RB rod3, front camera nodes 7 in | 2168.7 | 2.141 / 2.612 / 1.215 | 130.2 | 0.77, CMB-B3 | |
+
+What row 27's last 1.8 g cost against row 26 (DEFAULT, kept on Spark's rule; row 26 is the alternative): T4 mean 2.72 -> 2.61 m/s, all of it the flat bottom drop (B6-B7 pulls out of B7: 2.89 -> 2.58; the worst and the corners unchanged), and the front camera mounts 170 -> 130 Hz (longer stems; the line is 100).
+
+Left printed, and why:
+- **Pack carrier lugs KR to KB** (16 mm): one print with the carrier, under the 33 mm break-even.
+- **Pack carrier rails and spine** (KF, KM, KR, KC): the pack's own mount, not a stand-in for a rod.
+- **Head mount plate** (HU, HL): the L2's mounting plate.
+- **Core**: the electronics box the arms and ties land on.
+- **The three camera plates** on CML, CMR, CMB: each camera's mount; no rod carries a board.
+
+### Gates, row 23 to row 27
+
+Worse in row 27 marked **worse**. M mesh, C CAD, E estimate, F frame model.
+
+| check | row 23 | row 27 |
+|---|---|---|
+| mass g (M, E bought) | 2171.7 | 2168.7 (-3.0) |
+| hover min, wash in (E) | 9.99 | 10.0 |
+| downwash % of hover thrust (E) | 2.64 | 2.69 **worse** |
+| T/W (E) | 2.51 | 2.51 |
+| T4 worst / mean / corner m/s (F) | 2.116 / 2.69 / 1.217 | 2.141 / 2.612 / 1.215 **mean and corner worse** |
+| T4 worst case (F) | moment_i B0-T1 | moment_i B0-T1 |
+| T3 flight / crash worst util (F) | 0.533 / 13.793 | 0.615 / 13.791 **flight worse** (RC-RB Euler in the forward rough landing 6 g; was the side landing's 0.533) |
+| T3 socket pull-out worst (F) | 0.713 (HU--T7) | 0.766 (CMB-B3, corner hit on XB3) **worse** |
+| first elastic mode Hz (F) | 60.8 | 62.0 |
+| L2 (head) Hz, pack held (F) | 102.4 | 102.9 |
+| cameras left / right / rear Hz (F) | 169.6 / 169.6 / 3085.5 | 130.2 / 130.2 / 2973.1 **worse** |
+| FC Hz (F) | 1155.1 | 1167.4 |
+| cage first margin mm (t6, E) | 3.75 | 3.75 |
+| depth inside the cage hull: L2 / cameras L, R / rear / flow mm (M) | 3.6 / 3.5 / 3.5 / 4.1 / 44.2 | 3.6 / 3.5 / 3.5 / 4.1 / 44.2 |
+| L2 field blocked % (props / cage, E) | 0.0 / 6.1 | 0.0 / 6.1 |
+| cameras and flow fields blocked % (E) | 0 | 0 |
+| CG off the thrust axis, pack in mm (E) | 1.49 | 1.38 |
+| prop clearance: body / cage mm (M) | 12.42 / 12.44 | 12.42 / 12.44 |
+| shell closed, mirror (C) | True, True | True, True (node error 0.0, 0 rods unmatched) |
+| probes (reported, E) | 16 rows fail, margin -117.33 | 16 rows fail, margin -117.33 (FAIL, as before) |
+| layer fails, worst part (util, F) | 0, head mount (0.713) | 0, node B3 (0.766, socket CMB-B3 pull-out) **worse** |
+| solid check fails / printed files (M) | 0 / 42 | 0 / 46 (`nox/solid_check.py` on each file) |
+| fit, worst pair mm³ (M) | 0.3 (node RC) | 0.3 (node RC); front camera nodes 56.8 -> 0.0 |
+| all on the 180 bed; largest mm (M) | True; 178.0 (pack carrier) | True; 178.0 (pack carrier) |
+| printed g (M), print h (E) | 587.0, 50.94 | 582.6, 50.99 |
+| screws installable (M) | 74 of 74 | 74 of 74 |
+| sphere probe | ran (row 23) | not rerun: it ran out of memory beside the Scout's topology runs |
+| pack slide-in gap | 3.2 (KB+-B3) | not rerun; the pack, carrier, B3 and KB did not move, and CMB-RB is a thinner tube where the bar was |
+
+Carbon: 3 mm tubes 49 pieces under 300 from the same 34 sticks (11510 mm, from 46 pieces, 11332); the ten members over 300 unchanged; 6 x 4 40 pieces, 5156 mm (5159). Nothing more to buy.
+
+Printed parts whose geometry changed:
+- **New prints:** nodes CML, CMR, B0, B6, CMB, RB (replace node CML+B0, CMR+B6, CMB+RB).
+- **Sockets re-aimed** at the moved front camera nodes: nodes T0, T7, B1, B5.
+- **Re-cut round those nodes' sockets** (grams unchanged): domes B0, B1, B5, B6, T0, T7.
+- **Coupon 03** (camera mount) re-cut from node CML.
+
 ## Electronics mounts (ladder row 23, Spark 3 Dec)
 
-Ask (Spark): print coupons for the camera and the body stack to check the fit first, and make every electronic part actually mountable, the Overseer too. Row 23 is now the default build (`kept` "yes (final)"; row 22 is plain "yes"). Drawn parts only, no topology run. Materials unchanged from row 22 (pods PCTG-CF, core PCTG-CF as row 22 had it, nodes and mounts PCTG, domes foaming TPU, 6 x 4 and 3.0 x 1.5 tubes).
+Ask (Spark): print coupons for the camera and the body stack to check the fit first, and make every electronic part actually mountable, the Overseer too. Row 23 was the default build until row 27 (Rods back where lighter, above). Drawn parts only, no topology run. Materials unchanged from row 22 (pods PCTG-CF, core PCTG-CF as row 22 had it, nodes and mounts PCTG, domes foaming TPU, 6 x 4 and 3.0 x 1.5 tubes).
 
 - Coupons: `duet/overseer/coupons/` (README there), `python3 -m duet.overseer.coupons`, cut from this build's meshes.
 - Screw probe: `python3 -m duet.overseer.screws duet/overseer/overseer_duet.assembly.json --out duet/results/overseer_screws.json`: every screw's head and washer room, and a straight Ø5 x 60 driver path on its axis with only the parts of the stages before it in place.
@@ -186,35 +263,35 @@ No panel mount. The drone's XT60W-M body sits in a printed sleeve under the carr
 
 The 3 mm rods are now 3.0 x 1.5 pultruded tubes, 300 long (listing): 3.2 bores, the 1.5 bore in the mass and stiffness. Each cut runs socket bottom to socket bottom (both socket depths in), kerf 1.0 (E).
 
-46 pieces under 300 come from 34 sticks (11332 mm in all):
+49 pieces under 300 come from 34 sticks (11510.4 mm in all, row 27):
 
 | stick | pieces (mm) | left |
 |---|---|---|
 | 1 | RC-RB 264.1 | 34.9 |
-| 2 | B0-B1 248.7 | 50.3 |
-| 3 | B5-B6 248.7 | 50.3 |
-| 4 | B1-T2 229.7 | 69.3 |
-| 5 | T5-B5 229.7 | 69.3 |
-| 6 | B1-B2 227.8 | 71.2 |
+| 2 | B0-B1 249.7 | 49.3 |
+| 3 | B5-B6 249.7 | 49.3 |
+| 4 | B1-T2 229.7 + CML-B0 63.7 | 4.6 |
+| 5 | T5-B5 229.7 + CMR-B6 63.7 | 4.6 |
+| 6 | B1-B2 227.8 + CMB-RB 48.4 | 21.8 |
 | 7 | B4-B5 227.8 | 71.2 |
-| 8 | T1-B1 224.4 | 74.6 |
-| 9 | B5-T6 224.4 | 74.6 |
+| 8 | T1-B1 224.6 | 74.4 |
+| 9 | B5-T6 224.6 | 74.4 |
 | 10 | B2-B3 221.1 | 77.9 |
 | 11 | B3-B4 221.1 | 77.9 |
 | 12 | T3-B3 217.2 + CMB-B3 80.1 | 0.7 |
 | 13 | B3-T4 217.2 | 81.8 |
-| 14 | T0-T1 211.7 | 87.3 |
-| 15 | T6-T7 211.7 | 87.3 |
+| 14 | T0-T1 211.8 | 87.2 |
+| 15 | T6-T7 211.8 | 87.2 |
 | 16 | B6-B7 193.4 + HU+-T0 99.3 | 5.3 |
 | 17 | B7-B0 193.4 + HU--T7 99.3 | 5.3 |
-| 18 | B0-T1 182.6 | 116.4 |
-| 19 | T6-B6 182.6 | 116.4 |
-| 20 | T7-B7 178.8 + P1-CKD+ 115.8 | 3.4 |
-| 21 | B7-T0 178.8 + P2-CKD- 115.8 | 3.4 |
+| 18 | B0-T1 181.2 + P1-CKD+ 115.8 | 1.0 |
+| 19 | T6-B6 181.2 + P2-CKD- 115.8 | 1.0 |
+| 20 | T7-B7 178.8 | 120.2 |
+| 21 | B7-T0 178.8 | 120.2 |
 | 22 | CMB-T3 171.3 + T2-T3 126.5 | 0.2 |
 | 23 | CMB-T4 171.3 + T4-T5 126.5 | 0.2 |
-| 24 | T0-B0 164.4 + HL+-T0 130.2 | 3.4 |
-| 25 | B6-T7 164.4 + HL--T7 130.2 | 3.4 |
+| 24 | T0-B0 165.7 + HL+-T0 130.2 | 2.1 |
+| 25 | B6-T7 165.7 + HL--T7 130.2 | 2.1 |
 | 26 | T3-RB 159.6 + P0-CQF+ 120.3 | 18.1 |
 | 27 | RB-T4 159.6 + P3-CQF- 120.3 | 18.1 |
 | 28 | T2-B2 159.6 | 139.4 |
@@ -225,7 +302,7 @@ The 3 mm rods are now 3.0 x 1.5 pultruded tubes, 300 long (listing): 3.2 bores, 
 | 33 | P3-B6 152.6 | 146.4 |
 | 34 | P1-B2 146.8 + P2-B4 146.8 | 4.4 |
 
-Sticks 12, 22 and 23 leave under 1 mm: if the tubes come short of 300, cut those pieces from separate sticks.
+Sticks 12, 22 and 23 leave under 1 mm and sticks 18 and 19 leave 1.0: if the tubes come short of 300, cut those pieces from separate sticks. Row 23 had 46 pieces from the same 34 sticks (11332 mm); row 27 adds CML-B0, CMR-B6 and CMB-RB.
 
 Ten members are over 300 and need a longer tube or a split at a node (listed, not changed in this pass):
 
@@ -406,6 +483,8 @@ Checks:
 Print note: node CML+B0, CMR+B6, CMB+RB and the pack carrier have no flat face on the bed at their load-picked faces, so they print on tree supports.
 
 ## Short rods merged into printed bodies (ladder row 20, Spark 3 Dec)
+
+> Taken back in row 27 (Rods back where lighter, Spark 3 Dec): the three bars are 3.0 x 1.5 tubes again, each lighter than its bar.
 
 Ask: where two nodes sit so close that a carbon rod barely shows between them, print them as one body. Data: `duet/results/overseer_merged_rods.json`.
 
@@ -814,7 +893,7 @@ Also not met, though not losses in the table:
 
 ## Carbon cut list
 
-> Out of date (row 15 and before). The current 3 mm cut list (3.0 x 1.5 tubes, 300 stock) and the members over 300 are in Electronics mounts (ladder row 23) above; the 6 x 4 cuts are in the assembly json (`carbon`).
+> Out of date (row 15 and before). The current 3 mm cut list (3.0 x 1.5 tubes, 300 stock, row 27) and the members over 300 are in Electronics mounts (ladder row 23) above; the 6 x 4 cuts are in the assembly json (`carbon`).
 
 There are 94 pieces of 6 x 4 carbon tube, 16.91 m in all and 425 g (C, E). A cut is the centre-to-centre length minus both socket stops. No piece is under 33 mm (shortest 41.0).
 

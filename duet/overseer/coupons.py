@@ -300,12 +300,15 @@ def build_coupons(A, rows):
             vv.append((f"the plate, posts and pilots, {stub:g} of the stem behind the plate",
                        intersect(m, obox(c_, [a, e1, e2], ((lo_ - hi_) / 2, half_in, half_in)))))
         return vv, q, a
-    variants, qL, aL = cam_cut("CML", "node CML+B0")
-    vr, _, _ = cam_cut("CMB", "node CMB+RB")
+    def node_part(n):                                  # the printed body that holds node n: "node CML", or a merged "node CML+B0"
+        return next(k for k in rows if k.startswith("node ") and n in k[5:].split("+"))
+    pl_, pr_, pb_ = node_part("CML"), node_part("CMR"), node_part("CMB")
+    variants, qL, aL = cam_cut("CML", pl_)
+    vr, _, _ = cam_cut("CMB", pb_)
     vol_l, vol_r = abs(variants[0][1].volume()), abs(vr[0][1].volume())
     d_pat = sorted({round(float(np.linalg.norm(qL[i] - qL[j])), 2) for i in range(4) for j in range(i + 1, 4)})
     out.append(dict(
-        key="camera_mount", name="Camera mount (left; right and rear the same)", parent="node CML+B0", material=rows["node CML+B0"]["material"],
+        key="camera_mount", name="Camera mount (left; right and rear the same)", parent=pl_, material=rows[pl_]["material"],
         variants=variants,
         checks="The DECXIN 2633V2 board sits on the four Ø8.5 posts on its 28 x 28 holes and four M2.5 x 6 self-tap through its corner "
                "holes into the posts' Ø2.2 pilots (4.4 of thread in the post), its back parts clear of the X plate.",
@@ -313,7 +316,7 @@ def build_coupons(A, rows):
         cut="{variant}; the node and its sockets are left off",
         measured=dict(hole_pattern_mm=d_pat[:2], post_h_mm=E_["cam_post_h"], pilot_d_mm=P25["d"],
                       rear_mount_volume_vs_left_pct=round(100.0 * vol_r / vol_l, 1)),
-        layout="The left and right mounts are one file (node CMR+B6 prints from node CML+B0 mirrored); the rear mount on node CMB+RB "
+        layout=f"The left and right mounts are one file ({pr_} prints from {pl_} mirrored); the rear mount on {pb_} "
                "is the same drawn mount (cam_mount in design.py): the same posts, pilots and plate face toward the board; its plate "
                "runs %.1f thick back to its node, which sits further in behind its camera, and is trimmed round other rods (its cut is "
                "%.0f %% of this one's volume). One coupon checks all three" % (E_["cam_plate"] + float(A["design_params"].get("CAM_OUT_R", 17.0))
