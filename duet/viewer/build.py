@@ -941,6 +941,74 @@ def sensors_block(sn):
             f'<p class="lede" style="margin-top:18px"><b>Recommendation</b> {T(sn.get("recommendation"))}</p>')
 
 
+def inside_svg(it, view):
+    """one drone from above (nose up) or the side (nose right): the cage's outer skin (hull, domes included) shaded, cage members
+    faint, each sensor as a dot (green: 3 mm or more inside the skin, pink: can be hit first) with its axis; where it moved, its
+    old spot hollow and dashed"""
+    if view == "top":
+        pt = lambda x, y, z: (-y, -x); H = it["hull_top"]; HB = it["hull_top_before"]; hp = lambda a, b: (-b, -a)
+    else:
+        pt = lambda x, y, z: (x, -z); H = it["hull_side"]; HB = it["hull_side_before"]; hp = lambda a, b: (a, -b)
+    hs = [hp(*q) for q in H]; hb = [hp(*q) for q in HB]
+    xs = [q[0] for q in hs + hb]; ys = [q[1] for q in hs + hb]
+    for sn in it["sensors"]:
+        for c in (sn.get("before"), sn.get("now")):
+            if c:
+                a = pt(*c); xs.append(a[0]); ys.append(a[1])
+    x0, x1, y0, y1 = min(xs), max(xs), min(ys), max(ys)
+    span = max(x1 - x0, y1 - y0); pad = 0.06 * span; sw = 0.006 * span
+    o = [f'<svg viewBox="{x0 - pad:.0f} {y0 - pad:.0f} {x1 - x0 + 2 * pad:.0f} {y1 - y0 + 2 * pad:.0f}" role="img" '
+         f'aria-label="{E(it["name"])} sensors against the cage, {"from above" if view == "top" else "from the side"}" '
+         f'style="width:100%;height:auto;display:block;max-height:{260 if view == "top" else 150}px">']
+    poly = lambda Q: " ".join(f"{a:.1f},{b:.1f}" for a, b in Q)
+    if hb != hs:
+        o.append(f'<polygon points="{poly(hb)}" fill="none" stroke="var(--mut)" stroke-width="{sw:.2f}" stroke-dasharray="{3 * sw:.1f} {2 * sw:.1f}"/>')
+    o.append(f'<polygon points="{poly(hs)}" fill="var(--sky)" fill-opacity=".07" stroke="var(--sky)" stroke-width="{1.2 * sw:.2f}"/>')
+    for l in it["lines"]:
+        a = pt(*l[0:3]); b = pt(*l[3:6])
+        o.append(f'<line x1="{a[0]:.1f}" y1="{a[1]:.1f}" x2="{b[0]:.1f}" y2="{b[1]:.1f}" stroke="var(--ink)" stroke-opacity=".28" stroke-width="{0.8 * sw:.2f}"/>')
+    r = 0.018 * span
+    for sn in it["sensors"]:
+        c, cb = sn.get("now"), sn.get("before")
+        if not c:
+            continue
+        a = pt(*c)
+        if cb and max(abs(c[k] - cb[k]) for k in range(3)) > 1.0:
+            b = pt(*cb)
+            o.append(f'<line x1="{b[0]:.1f}" y1="{b[1]:.1f}" x2="{a[0]:.1f}" y2="{a[1]:.1f}" stroke="var(--mut)" stroke-width="{0.8 * sw:.2f}" stroke-dasharray="{2 * sw:.1f} {1.5 * sw:.1f}"/>')
+            o.append(f'<circle cx="{b[0]:.1f}" cy="{b[1]:.1f}" r="{r:.1f}" fill="none" stroke="var(--pink)" stroke-width="{0.8 * sw:.2f}" stroke-dasharray="{1.5 * sw:.1f} {1 * sw:.1f}"/>')
+        ok = (sn.get("depth") is not None and sn["depth"] >= 3.0)
+        col = "var(--good, #5fd38d)" if ok else "var(--pink)"
+        if sn.get("axis"):
+            d = pt(*[c[k] + 0.12 * span * sn["axis"][k] for k in range(3)])
+            o.append(f'<line x1="{a[0]:.1f}" y1="{a[1]:.1f}" x2="{d[0]:.1f}" y2="{d[1]:.1f}" stroke="{col}" stroke-width="{1.2 * sw:.2f}" stroke-linecap="round"/>')
+        o.append(f'<circle cx="{a[0]:.1f}" cy="{a[1]:.1f}" r="{r:.1f}" fill="{col}"/>')
+    o.append("</svg>")
+    return "".join(o)
+
+
+def inside_block(ins):
+    if not ins:
+        return ""
+    cols = []
+    for it in ins.get("items") or []:
+        rows = "".join(f'<tr><td data-l="Sensor"><b>{T(r["sensor"])}</b></td><td data-l="Before">{T(r["before"])}</td>'
+                       f'<td data-l="Now">{T(r["now"])}, {T(r["first"])}</td>'
+                       f'<td data-l="Largest ball that reaches it">{T(r.get("ball_now") or "not measured")}</td></tr>'
+                       for r in it["rows"])
+        cost = f'<p style="font-size:14px"><b>Cost</b> {T(it["cost"])}</p>' if it.get("cost") else (
+            '<p style="font-size:14px"><b>Cost</b> none: nothing moved.</p>' if not it.get("changed") else "")
+        cols.append(f'<div><h3>{T(it["name"])}</h3>{inside_svg(it, "top")}<div style="margin-top:6px">{inside_svg(it, "side")}</div>'
+                    f'<div class="scroll"><table class="up stack" style="margin-top:10px"><thead><tr><th scope="col">Sensor</th>'
+                    f'<th scope="col">Before</th><th scope="col">Now</th><th scope="col">Largest ball that reaches it</th></tr></thead>'
+                    f'<tbody>{rows}</tbody></table></div>{cost}</div>')
+    return (f'<h3 style="margin-top:26px">Inside the cage</h3><p class="lede">{T(ins.get("lede"))}</p>'
+            f'<div class="cols">{"".join(cols)}</div>'
+            f'<p class="muted" style="font-size:13px">Nose up from above, nose right from the side. Blue: the cage\'s outer skin, domes '
+            f'included (dashed grey: before). Green dot: 3 mm or more inside it, so the cage takes any hit first. Pink: can be hit '
+            f'first; hollow pink: where a sensor was before. The short line is where it looks.</p>')
+
+
 def mount_svg():
     """section through one motor mount: motor base, G10 plate, PCTG pod, wide washer, bolt (not to scale)"""
     o = ['<svg viewBox="0 0 330 170" role="img" aria-label="Section through a motor mount: motor, thin G10 plate, printed pod, wide washer under the bolt head" style="width:100%;max-width:420px;height:auto;display:block">']
@@ -1075,7 +1143,7 @@ def render(metrics, content, mans, cur_mans, cfg, problems):
     hd["SIZE"] = size_block(content.get("size"))
     hd["WEIGHT"] = weight_block(content.get("weight"), srcmap)
     hd["MATERIALS"] = materials_block(content.get("materials"), srcmap)
-    hd["SENSORS"] = sensors_block(content.get("sensors"))
+    hd["SENSORS"] = sensors_block(content.get("sensors")) + inside_block(content.get("inside"))
     hd["FIXES"] = fixes_block(content.get("fixes"))
     hd["CARBON"] = carbon_block(content.get("carbon"))
     hd["PARTS"] = "".join(parts_block(d, mans.get(d["key"]), cur_mans.get(d["key"]), dcs.get(d["key"]) or {}) for d in DRONES)
