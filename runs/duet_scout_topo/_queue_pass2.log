@@ -1,0 +1,71 @@
+13:14:41 queue ['core', 'head', 'B3', 'T0', 'T2', 'B7', 'pod1', 'pod2', 'B0', 'B2', 'M1', 'M3', 'M7', 'cradle', 'B1'], deadline 14:30 UTC, slots 2-3, memory budget 12.4 GB
+13:14:41 core: slot 1 of 2 (load 14.9)
+13:14:41 core: smoke 1210 s, 26.1 / 27.82 s per it, peak 1.84 GB, est {'low': 1982, 'mid': 2556, 'high': 3051} s, smoke gate False accepted False 
+13:14:41 core: full run, time limit 976 s, ends by 13:42 UTC (waiting work 5.5 h on 2 slots, 1.1 h left)
+13:15:11 head: slot 2 of 2 (load 13.9)
+13:15:11 head: smoke (h 2.0, backend direct)
+13:19:31 head: smoke 217 s, 20.65 / 13.53 s per it, peak 0.83 GB, est {'low': 624, 'mid': 951, 'high': 1216} s, smoke gate False accepted False 
+13:19:31 head: full run, time limit 375 s, ends by 13:37 UTC (waiting work 4.9 h on 2 slots, 1.0 h left)
+13:26:55 head: ended rc 0, accepted False, mass 10.77 -> 10.87 g, worst 0.323 -> 0.089, 
+13:27:02 B3: slot 2 of 2 (load 5.8)
+13:27:02 B3: smoke (h 2.0, backend direct)
+13:30:36 B3: smoke 174 s, 1.95 / 1.97 s per it, peak 1.26 GB, est {'low': 229, 'mid': 270, 'high': 306} s, smoke gate True accepted True 
+13:30:36 B3: full run, time limit 300 s, ends by 13:47 UTC (waiting work 4.5 h on 2 slots, 0.8 h left)
+13:34:57 B3: ended rc 0, accepted True, mass 15.98 -> 16.01 g, worst 0.506 -> 0.363, 
+13:35:12 T0: slot 2 of 2 (load 3.0)
+13:35:12 T0: smoke (h 1.25, backend direct)
+13:37:19 T0: smoke 111 s, 2.6 / 7.8 s per it, peak 1.09 GB, est {'low': 309, 'mid': 441, 'high': 566} s, smoke gate True accepted True 
+13:37:19 T0: full run, time limit 300 s, ends by 13:54 UTC (waiting work 4.2 h on 2 slots, 0.7 h left)
+13:43:33 T0: ended rc 0, accepted True, mass 3.7 -> 3.97 g, worst 0.079 -> 0.065, 
+13:43:43 T2: slot 2 of 2 (load 3.0)
+13:43:43 T2: smoke (h 1.25, backend direct)
+13:45:51 T2: smoke 112 s, 2.4 / 7.17 s per it, peak 1.18 GB, est {'low': 294, 'mid': 416, 'high': 530} s, smoke gate True accepted False 
+13:45:51 T2: full run, time limit 300 s, ends by 14:02 UTC (waiting work 4.1 h on 2 slots, 0.5 h left)
+13:52:08 T2: ended rc 0, accepted False, mass 3.69 -> 4.05 g, worst 0.065 -> 0.052, 
+13:52:13 B7: slot 2 of 2 (load 4.6)
+13:52:13 B7: smoke (h 1.3, backend direct)
+13:54:08 B7: smoke 101 s, 2.25 / 5.22 s per it, peak 1.59 GB, est {'low': 235, 'mid': 327, 'high': 412} s, smoke gate False accepted False 
+13:54:08 B7: full run, time limit 300 s, ends by 14:11 UTC (waiting work 4.0 h on 2 slots, 0.4 h left)
+13:57:29 core: ended rc 0, accepted False, mass 82.43 -> 79.48 g, worst 2.198 -> 2.157, 
+13:57:43 pod1: slot 2 of 2 (load 3.1)
+13:57:43 pod1: smoke (h 1.2, backend direct)
+13:59:01 B7: ended rc 0, accepted False, mass 3.77 -> 4.2 g, worst 0.11 -> 0.103, 
+13:59:13 pod2: slot 2 of 2 (load 4.1)
+13:59:13 pod2: smoke (h 1.2, backend direct)
+14:00:20 pod1: smoke 143 s, 3.0 / 7.66 s per it, peak 0.76 GB, est {'low': 324, 'mid': 457, 'high': 580} s, smoke gate False accepted False the hold was released for the gate and the part was built weaker than the checked design: 'corner hit 35 g on UB7 alone,
+14:00:20 pod1: full run, time limit 300 s, ends by 14:17 UTC (waiting work 3.5 h on 2 slots, 0.3 h left)
+14:01:12 pod2: smoke 106 s, 2.8 / 8.08 s per it, peak 0.8 GB, est {'low': 311, 'mid': 449, 'high': 579} s, smoke gate True accepted False 
+14:01:12 pod2: full run, time limit 300 s, ends by 14:18 UTC (waiting work 3.5 h on 2 slots, 0.3 h left)
+14:06:15 pod1: ended rc 0, accepted False, mass 3.81 -> 3.95 g, worst 0.355 -> 0.259, 
+14:06:24 B0: slot 2 of 2 (load 3.0)
+14:06:24 B0: smoke (h 1.1, backend direct)
+14:07:21 pod2: ended rc 0, accepted False, mass 3.8 -> 3.95 g, worst 0.348 -> 0.21, 
+14:07:34 B2: slot 2 of 2 (load 2.7)
+14:07:34 B2: smoke (h 1.1, backend direct)
+14:07:53 B0: smoke 77 s, 1.3 / 4.03 s per it, peak 1.18 GB, est {'low': 179, 'mid': 247, 'high': 312} s, smoke gate True accepted False 
+14:07:53 B0: full run, time limit 300 s, ends by 14:24 UTC (waiting work 3.3 h on 2 slots, 0.2 h left)
+14:08:58 B2: smoke 72 s, 1.2 / 3.55 s per it, peak 0.96 GB, est {'low': 162, 'mid': 222, 'high': 279} s, smoke gate True accepted False 
+14:08:58 B2: full run, time limit 300 s, ends by 14:25 UTC (waiting work 3.3 h on 2 slots, 0.2 h left)
+14:12:25 B2: ended rc 0, accepted False, mass 2.49 -> 2.52 g, worst 0.016 -> 0.016, 
+14:12:35 B0: ended rc 0, accepted False, mass 2.47 -> 2.51 g, worst 0.037 -> 0.037, 
+14:12:44 M1: slot 1 of 2 (load 3.1)
+14:12:44 M1: smoke (h 1.1, backend direct)
+14:13:14 M3: slot 2 of 2 (load 3.0)
+14:13:14 M3: smoke (h 1.1, backend direct)
+14:16:03 M1: smoke 185 s, 4.35 / 11.32 s per it, peak 0.64 GB, est {'low': 452, 'mid': 648, 'high': 830} s, smoke gate False accepted False 
+14:16:03 M1: no time left before the deadline, no full run
+14:16:04 M7: slot 2 of 2 (load 7.0)
+14:16:04 M7: smoke (h 1.0, backend direct)
+14:17:59 M3: smoke 268 s, 6.85 / 20.45 s per it, peak 0.68 GB, est {'low': 745, 'mid': 1093, 'high': 1420} s, smoke gate False accepted False the hold was released for the gate and the part was built weaker than the checked design: 'corner hit 35 g on UB3 alone,
+14:17:59 M3: no time left before the deadline, no full run
+14:18:14 cradle: slot 2 of 2 (load 9.1)
+14:18:14 cradle: smoke (h 1.4, backend direct)
+14:19:52 M7: smoke 211 s, 8.4 / 16.44 s per it, peak 0.61 GB, est {'low': 606, 'mid': 903, 'high': 1175} s, smoke gate False accepted False the hold was released for the gate and the build has no strength index (no built cell away from the loads and supports t
+14:19:52 M7: no time left before the deadline, no full run
+14:20:04 B1: slot 2 of 2 (load 4.4)
+14:20:04 B1: smoke (h 1.5, backend direct)
+14:23:29 B1: smoke 181 s, 4.2 / 11.02 s per it, peak 0.96 GB, est {'low': 462, 'mid': 653, 'high': 830} s, smoke gate False accepted False 
+14:23:29 B1: no time left before the deadline, no full run
+14:36:55 cradle: smoke 1064 s, 35.7 / 83.04 s per it, peak 1.99 GB, est {'low': 3034, 'mid': 4493, 'high': 5846} s, smoke gate False accepted False the hold was released for the gate and the built index 0.53 in 'nod hard stop: SG90 stall 0.18 Nm into the stop + 6 g' i
+14:36:55 cradle: no time left before the deadline, no full run
+14:36:55 queue done

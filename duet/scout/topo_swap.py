@@ -40,6 +40,9 @@ def local_mesh_path(p):
     return p
 
 
+WALL2 = False
+
+
 def pick(part, pas, runs, all_passing, include_smoke=False):
     best = None
     for d in sorted(os.listdir(os.path.join(runs, part))) if os.path.isdir(os.path.join(runs, part)) else []:
@@ -49,7 +52,13 @@ def pick(part, pas, runs, all_passing, include_smoke=False):
         if not os.path.exists(sm):
             continue
         s = json.load(open(sm))
-        ok = s.get("accepted") or (all_passing and (s.get("gate") or {}).get("gate", {}).get("ok"))
+        gate_ok = bool((s.get("gate") or {}).get("gate", {}).get("ok"))
+        wt, wd = s.get("worst_topo"), s.get("worst_drawn")
+        index_ok = wt is not None and (wt <= wd if wd is not None and wd >= 1.0 else wt < 1.0 or (wd is not None and wt <= wd))
+        if all_passing == "gate_index":         # the coordinator's rule (3 Dec): gate PASS on the exact file, index no worse than drawn
+            ok = gate_ok and index_ok and (not WALL2 or bool((s.get("gate") or {}).get("wall2", {}).get("ok")))
+        else:
+            ok = s.get("accepted") or (all_passing and gate_ok)
         if ok and os.path.exists(os.path.join(runs, part, d, f"{part}_drone.stl")):
             best = (os.path.join(runs, part, d), s)
     return best
@@ -60,9 +69,13 @@ def main():
     ap.add_argument("--pass", dest="pas", default="pass1")
     ap.add_argument("--runs", default=os.path.join(ROOT, "runs", "duet_scout_topo"))
     ap.add_argument("--all-passing", action="store_true")
+    ap.add_argument("--gate-index", action="store_true", help="accept gate PASS + index no worse than drawn (the 2.0 wall check reported only)")
+    ap.add_argument("--wall2", action="store_true", help="with --gate-index: also need the 2.0 wall check (Hard rule: nothing under 2.0)")
     ap.add_argument("--no-tests", action="store_true")
     ap.add_argument("--include-smoke", action="store_true", help="test only: take smoke runs too")
     a = ap.parse_args()
+    global WALL2
+    WALL2 = a.wall2
     asm = json.load(open(ASM)); fr = json.load(open(FRAME))
     out_mesh = os.path.join(HERE, "meshes_topo"); os.makedirs(out_mesh, exist_ok=True)
     rows = {r["name"]: r for r in asm["parts"]}
@@ -71,7 +84,9 @@ def main():
             r["mesh"] = local_mesh_path(r["mesh"])
     chosen, kept = {}, []
     for key, name in PART_KEYS.items():
-        got = pick(key, a.pas, a.runs, a.all_passing, a.include_smoke)
+        if key == "B3" and "rear foot B3" in rows:          # step 17: B3 printed with its struts
+            name = "rear foot B3"
+        got = pick(key, a.pas, a.runs, "gate_index" if a.gate_index else a.all_passing, a.include_smoke)
         if got is None:
             kept.append(name); continue
         d, s = got
@@ -81,6 +96,7 @@ def main():
                             accepted=bool(s.get("accepted")), worst_topo=s.get("worst_topo"), worst_drawn=s.get("worst_drawn"))
     node_of = {f"node {n}": n for n in fr["node_names"]}
     node_of.update({f"motor pod {k + 1}": f"P{k}" for k in range(4)})
+    node_of["rear foot B3"] = "B3"                  # (its struts' mass taken at B3, DEFAULT)
     body_of = {"core": "core", "head frame": "head", "camera cradle": "head"}
     delta_node, delta_body, report = {}, {}, []
     for r in asm["parts"]:

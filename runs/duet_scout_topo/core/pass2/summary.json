@@ -1,0 +1,52 @@
+{
+ "part": "core",
+ "name": "core",
+ "pas": "pass2",
+ "smoke": false,
+ "h": 2.5,
+ "backend": "direct",
+ "caps": {
+  "min_stage": 10,
+  "max_stage": 25,
+  "hold_stage": 25
+ },
+ "time_limit_s": 976.0,
+ "gen_cm3": 15.71,
+ "setup_hash": "a3a021aa1c37",
+ "fmm_path": "scipy_edt_fallback",
+ "factor": "splu (scipy; pypardiso not installed)",
+ "print_down_drone": [
+  0.0,
+  0.0,
+  -1.0
+ ],
+ "status": null,
+ "fail": null,
+ "engine_solid_ok": false,
+ "mass_topo_g": 79.48,
+ "mass_drawn_g": 82.43,
+ "mass_engine_g": 80.79,
+ "worst_topo": 2.157,
+ "worst_topo_case": "corner hit 35 g on UB7 alone, dir (+0.95 +0.00 -0.32)",
+ "worst_drawn": 2.198,
+ "worst_drawn_case": "corner hit 35 g on UB7 alone, dir (+0.95 +0.00 -0.32)",
+ "total_s": 2008,
+ "peak_gb": 1.886456,
+ "iterations": 0,
+ "gate": {
+  "gate": {
+   "ok": false,
+   "line": "/home/user/nox/.claude/worktrees/agent-a9433f4ae804edcb2/runs/duet_scout_topo/core/pass2/core.stl FAIL {'bodies_plain': 3, 'bodies_eroded': 3, 'eroded_volumes_mm3': [34577.1, 37.1, 37.0], 'necks': [{'neck_under_mm': 3.0, 'blob_thick_mm': 9.1, 'joint_mm2': 67.2, 'blob_mm3': 522.9, 'at': [-114.6, -0.0, -5.7]}, {'neck_under_mm': 3.0, 'blob_thick_mm': 10.1, 'joint_mm2': 127.8, 'blob_mm3': 510.9, 'at': [-62.3, 6.0, -1.5]}], 'drawn_not_in_main': [], 'thin_walls': [{'kind': 'wall', 'thick_mm': 1.41, 'core_mm3': 48.56, 'at': [-97.2, -0.6, 6.7], 'span': [15.5, 9.3, 0.2]}, {'kind': 'wall', 'thick_mm': 1"
+  },
+  "wall2": {
+   "ok": false,
+   "line": "/home/user/nox/.claude/worktrees/agent-a9433f4ae804edcb2/runs/duet_scout_topo/core/pass2/core.stl FAIL {'bodies_plain': 3, 'bodies_eroded': 2, 'eroded_volumes_mm3': [28149.4, 3.1], 'necks': [{'neck_under_mm': 3.0, 'blob_thick_mm': 9.1, 'joint_mm2': 67.2, 'blob_mm3': 522.9, 'at': [-114.6, -0.0, -5.7]}, {'neck_under_mm': 3.0, 'blob_thick_mm': 10.1, 'joint_mm2': 127.8, 'blob_mm3': 510.9, 'at': [-62.3, 6.0, -1.5]}], 'drawn_not_in_main': [], 'thin_walls': [{'kind': 'wall', 'thick_mm': 1.5, 'core_mm3': 110.86, 'at': [-96.5, 2.1, 6.7], 'span': [16.4, 9.3, 1.1]}, {'kind': 'wall', 'thick_mm': 1.87, 'co"
+  }
+ },
+ "print_extent_mm": [
+  181.7,
+  79.7,
+  83.6
+ ],
+ "accepted": false
+}
