@@ -50,14 +50,14 @@ def bands_check(freqs, ex, margin=0.15):
     return out
 
 
-def run(frame_path, assembly_path, log=print, chart=True, wash=None):
+def run(frame_path, assembly_path, log=print, chart=True, wash=None, layers=True):
     t0 = time.time()
     data = json.load(open(frame_path)); man = json.load(open(assembly_path))
-    model = F.Model(data)
+    model = F.Model(data, layers=layers, assembly=assembly_path)   # the print-layer rule (frame.py doc), orientations from the assembly
     res = dict(design=data.get("name"), frame=os.path.abspath(frame_path), assembly=os.path.abspath(assembly_path),
                generated=time.strftime("%Y-%m-%d %H:%M"),
                tags="M mesh, C CAD, E estimate; frame-model results E (the repo's F), on C geometry and E masses",
-               frame_note=data.get("note"))
+               frame_note=data.get("note"), layer_rule=dict(on=model.layers_on, note=model.layer_note, rule=F.LAYER_RULE))
     # T1, T2
     r1 = PR.t1(assembly_path, man); res["T1"] = r1
     mass = r1["mass_g"]["value"]
@@ -149,8 +149,9 @@ if __name__ == "__main__":
     ap.add_argument("frame"); ap.add_argument("assembly"); ap.add_argument("--out", required=True)
     ap.add_argument("--no-chart", action="store_true", help="skip the T4 alignment-chart info run")
     ap.add_argument("--wash", help="a run_mesh result (.mesh.json): T2 hover uses its measured T7 downwash loss")
+    ap.add_argument("--no-layers", action="store_true", help="every socket at its in-plane capacity (the print-layer rule off)")
     a = ap.parse_args()
-    r = run(a.frame, a.assembly, chart=not a.no_chart, wash=a.wash)
+    r = run(a.frame, a.assembly, chart=not a.no_chart, wash=a.wash, layers=not a.no_layers)
     os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
     json.dump(r, open(a.out, "w"), indent=1, default=float)
     print(f"wrote {a.out} ({r['seconds']} s)")

@@ -36,6 +36,27 @@ Modes (T5): free-free generalized eigenproblem with the lumped masses (as tools/
 sensor: 1 N static deflection with the base body held and the first base-held mode in which it carries >= 25 % of the
 kinetic energy (else its SDOF estimate sqrt(k / m)); the core body's first free-free mode with >= 25 % of the energy.
 Units: mm, g, N, MPa, s. Masses in g with K in N/mm: omega^2 = eig * 1e3 (rad/s)^2... see modes().
+
+Print layers (Model(layers=True), the default; Spark 3 Dec: printed plastic is weaker between layers than along them, "lets
+make sure we account for that"): every printed body has a build direction b (its layer normal, drone axes) from its print
+orientation (duet/tests/layers.py: the one the build records, else largest flat face down that fits the A1 mini). A printed
+part's strength in a direction s at c = |s . b| is the quadratic split of the load into the part crossing the layers and the
+part along them (Tsai-Hill for a transversely isotropic print): k(c) = sigma(s) / strength_xy = 1 / sqrt(c^2 / r^2 + 1 - c^2),
+r = strength_z / strength_xy of the body's material (duet/lib/materials.py: PCTG 21 / 35.9 = 0.58, PCTG-CF 38 / 59 = 0.64).
+Each socket capacity is scaled by k in the direction its printed wall is pulled (bearing_MPa already scales with strength_xy
+in materials.py, so its across-layer value scales by the same ratio):
+  pull-out   the collar carries the pull along the socket axis a: k(|a . b|) (on the epoxy bond too, conservative where the
+             bond and not the wall governs);
+  side       the side push v splits the collar across it (h = a x v) and stretches its ring along v: k(max(|v . b|, |h . b|));
+  moment     the collar bends with tension along a, its bearing couple pushes along w = a x M and splits along M:
+             k(max(|a . b|, |M . b|, |w . b|)).
+A printed bar's stress (a merged node group's bar) is scaled by k(|axis . b|). Compression and the epoxy, carbon and spring
+checks are unchanged. Model(layers=False), a body without a known orientation, or a material without strength_z keep k = 1
+(the old in-plane numbers, reported beside the layer ones in T3 as worst_in_plane). T5 has no strength check and the frame
+model holds printed bodies rigid, so the rule does not change it. Orientations come from `print_dirs` ({body or node name:
+{"build_dir": [x, y, z], "material"}}), the frame data's own "print_dirs", or layers.print_dirs(assembly, frame) when the
+model is given its assembly manifest (run_struct.py passes it); with none of these the rule is off (the baseline validation
+and the synthetic tests build models without them, so they keep their old numbers).
 """
 import os
 for _v in ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "MKL_NUM_THREADS"):
@@ -50,6 +71,34 @@ K_RIGID_ISO = 1.0e5                 # N/mm: an isotropic seat below its preload 
 K_ROT_RIGID = 1.0e8                 # N mm/rad: an isotropic seat's rotations
 DEFAULT_CAP = dict(socket_shear_MPa=10.0, socket_bearing_MPa=40.0, node_MPa=40.0, decoupler_N=None)
 CRASH_G, LAND_G, ROUGH_G, ROUGH_DEG = 35.0, 6.0, 6.0, 20.0
+PRINTED_SECTIONS = ("pctg", "pctg_cf", "petg", "pla", "pla_foam", "tpu", "asa", "abs", "pa", "nylon")
+LAYER_RULE = ("k(c) = 1 / sqrt(c^2 / r^2 + 1 - c^2), c = |s . b| (s the direction the printed wall is pulled, b the build "
+              "direction), r = strength_z / strength_xy (materials.py); socket capacities x k: pull-out s = socket axis a; side "
+              "s = the worse of v and a x v; moment s = the worst of a, M and a x M; printed bars x k(|axis . b|)")
+
+
+def strength_ratio(material):
+    """strength_z / strength_xy of a printed material (duet/lib/materials.py), None if unknown"""
+    if not material:
+        return None
+    try:
+        import sys
+        root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+        if root not in sys.path:
+            sys.path.insert(0, root)
+        from duet.lib import materials as MATS
+    except Exception:                                                # noqa: BLE001
+        return None
+    m = MATS.MAT.get(str(material).strip().lower())
+    if not m or not m.get("strength_xy") or not m.get("strength_z"):
+        return None
+    return float(m["strength_z"]) / float(m["strength_xy"])
+
+
+def layer_factor(c, r):
+    """strength at cosine c to the layer normal over strength_xy (module doc, print layers); r = strength_z / strength_xy"""
+    c2 = np.clip(np.asarray(c, float), 0.0, 1.0) ** 2
+    return 1.0 / np.sqrt(c2 / np.asarray(r, float) ** 2 + (1.0 - c2))
 
 
 # ----------------------------------------------------------------------------------------------------------------- geometry
@@ -290,7 +339,8 @@ def spring_local(s, d):
 
 # ------------------------------------------------------------------------------------------------------------- the model
 class Model:
-    def __init__(self, data):
+    def __init__(self, data, layers=True, print_dirs=None, assembly=None):
+        """layers: the print-layer rule (module doc); print_dirs / assembly: where the build directions come from"""
         if isinstance(data, str):
             data = json.load(open(data))
         self.data = data
@@ -389,6 +439,63 @@ class Model:
         self.pods = data.get("pods") or []
         self.cg = (self.X.T @ self.mass + sum(b["mass"] * self.X[b["master"]] for b in self.bodies)) / self.total_mass
         self._precompute()
+        self._setup_layers(layers, print_dirs, assembly)
+
+    def _setup_layers(self, layers, print_dirs, assembly):
+        """per member end its socket axis a (into the rod), the build direction b of the printed body holding the socket and
+        the body's strength ratio r = strength_z / strength_xy; per printed-bar member the same for its bar (k = 1 where unknown)"""
+        nm = len(self.members)
+        self.v_R = np.array([m["R"] for m in self.members]) if nm else np.zeros((0, 3, 3))
+        self.layer_a = np.zeros((nm, 2, 3)); self.layer_b = np.zeros((nm, 2, 3)); self.layer_r = np.ones((nm, 2))
+        self.layer_body = [[None, None] for _ in range(nm)]
+        self.bar_b = np.zeros((nm, 3)); self.bar_r = np.ones(nm)
+        for k, m in enumerate(self.members):
+            self.layer_a[k, 0] = m["R"][0]; self.layer_a[k, 1] = -m["R"][0]
+        self.layers_on = False; self.print_dirs = None
+        if not layers:
+            self.layer_note = "off (Model(layers=False)): every socket at its in-plane capacity"; return
+        src = "given"
+        if print_dirs is None and self.data.get("print_dirs"):
+            print_dirs, src = self.data["print_dirs"], "the frame data's print_dirs"
+        if print_dirs is None and assembly:
+            try:
+                import layers as LY                                # duet/tests/layers.py (trimesh, the assembly's meshes)
+                print_dirs, src = LY.print_dirs(assembly, self.data), f"layers.print_dirs({os.path.basename(assembly)})"
+            except Exception as e:                                 # noqa: BLE001  (no meshes, no trimesh: the rule is off, said so)
+                self.layer_note = f"off: print orientations failed ({type(e).__name__}: {str(e)[:160]}): every socket in-plane"; return
+        if not print_dirs:
+            self.layer_note = "off: no print orientations (pass print_dirs or the assembly): every socket at its in-plane capacity"; return
+        self.print_dirs = print_dirs
+        missing = set(); unknown_mat = set()
+
+        def lookup(key):
+            pd = print_dirs.get(key)
+            if not pd or pd.get("build_dir") is None:
+                missing.add(key); return None, 1.0, None
+            b = np.asarray(pd["build_dir"], float); b = b / np.linalg.norm(b)
+            r = strength_ratio(pd.get("material"))
+            if r is None:
+                unknown_mat.add(str(pd.get("material"))); r = 1.0
+            return b, r, pd.get("part") or key
+        for k, m in enumerate(self.members):
+            for e, node in ((0, self.data["members"][k]["i"]), (1, self.data["members"][k]["j"])):
+                sk = m["sock"][e]
+                if not sk:
+                    continue
+                key = sk.get("printed_body") or self.node_names[int(node)]
+                b, r, part = lookup(key)
+                if b is not None:
+                    self.layer_b[k, e] = b; self.layer_r[k, e] = r; self.layer_body[k][e] = part
+            if str(m["material"]).lower() in PRINTED_SECTIONS:     # a printed bar: its group's print (either end's node)
+                for node in (self.data["members"][k]["i"], self.data["members"][k]["j"]):
+                    b, r, part = lookup(self.node_names[int(node)])
+                    if b is not None:
+                        self.bar_b[k] = b; self.bar_r[k] = r; break
+        self.k_pull = layer_factor(np.abs(np.einsum("kei,kei->ke", self.layer_a, self.layer_b)), self.layer_r)
+        self.k_bar = layer_factor(np.abs(np.einsum("ki,ki->k", self.v_R[:, 0] if nm else np.zeros((0, 3)), self.bar_b)), self.bar_r)
+        self.layers_on = True
+        self.layer_note = (f"on ({src}); bodies without an orientation (in-plane): {sorted(missing)}" if missing else f"on ({src})") + \
+                          (f"; materials without strength_z (in-plane): {sorted(unknown_mat)}" if unknown_mat else "")
 
 
     def _precompute(self):
@@ -573,16 +680,59 @@ def end_checks(model, f):
     return N, Vi, Vj, Mi, Mj
 
 
-def member_utils(model, f):
-    """utilisation arrays (n_members, 8): euler, pull_i, pull_j, side_i, side_j, mom_i, mom_j, stress"""
+def end_vectors(model, f):
+    """per member end the shear and the bending moment as global vectors (n_members, 2, 3) each (torsion left out)"""
+    z = np.zeros(len(f))
+    V = np.stack([np.stack([z, f[:, 1], f[:, 2]], 1), np.stack([z, f[:, 7], f[:, 8]], 1)], 1)
+    M = np.stack([np.stack([z, f[:, 4], f[:, 5]], 1), np.stack([z, f[:, 10], f[:, 11]], 1)], 1)
+    R = model.v_R                                                  # rows: the member's local axes in global
+    return np.einsum("kij,kei->kej", R, V), np.einsum("kij,kei->kej", R, M)
+
+
+def layer_ks(model, f, B=None, Rr=None):
+    """per member end the print-layer factors (pull, side, moment), each (n_members, 2); B (n, 2, 3) / Rr (n, 2) override the
+    model's build directions and strength ratios (layers.py tries other orientations with them)"""
+    B = model.layer_b if B is None else B; Rr = model.layer_r if Rr is None else Rr
+    A = model.layer_a
+    Vg, Mg = end_vectors(model, f)
+
+    def unit(X):
+        n = np.linalg.norm(X, axis=-1, keepdims=True)
+        return np.where(n > 1e-12, X / np.maximum(n, 1e-30), 0.0)
+    v = unit(Vg); h = np.cross(A, v); mh = unit(Mg); w = np.cross(A, mh)
+    dot = lambda X: np.abs(np.einsum("kei,kei->ke", X, B))
+    ca = dot(A)
+    kp = layer_factor(ca, Rr)
+    ks = layer_factor(np.maximum(dot(v), dot(h)), Rr)
+    km = layer_factor(np.maximum(ca, np.maximum(dot(mh), dot(w))), Rr)
+    return kp, ks, km
+
+
+def socket_utils(model, f, layers=None, B=None, Rr=None):
+    """per member end the socket utilisations (pull, side, moment), each (n_members, 2), with the print-layer rule when
+    layers (default: the model's own setting)"""
+    N, Vi, Vj, Mi, Mj = end_checks(model, f)
+    pull = np.maximum(0.0, N)[:, None] / model.v_cap_pull
+    side = np.stack([Vi, Vj], 1) / model.v_cap_side
+    mom = np.stack([Mi, Mj], 1) / model.v_cap_mom
+    use = model.layers_on if layers is None else (layers and model.layers_on)
+    if use or B is not None:
+        kp, ks, km = layer_ks(model, f, B, Rr)
+        pull, side, mom = pull / kp, side / ks, mom / km
+    return pull, side, mom
+
+
+def member_utils(model, f, layers=None):
+    """utilisation arrays (n_members, 8): euler, pull_i, pull_j, side_i, side_j, mom_i, mom_j, stress; layers: the print-layer
+    rule (default: the model's own setting; False = the in-plane numbers)"""
     N, Vi, Vj, Mi, Mj = end_checks(model, f)
     U = np.zeros((len(model.members), 8))
     U[:, 0] = np.maximum(0.0, -N) / model.v_Pcr
-    pull = np.maximum(0.0, N)
-    U[:, 1] = pull / model.v_cap_pull[:, 0]; U[:, 2] = pull / model.v_cap_pull[:, 1]
-    U[:, 3] = Vi / model.v_cap_side[:, 0]; U[:, 4] = Vj / model.v_cap_side[:, 1]
-    U[:, 5] = Mi / model.v_cap_mom[:, 0]; U[:, 6] = Mj / model.v_cap_mom[:, 1]
+    pull, side, mom = socket_utils(model, f, layers)
+    U[:, 1:3] = pull; U[:, 3:5] = side; U[:, 5:7] = mom
     U[:, 7] = (np.abs(N) / model.v_A + np.maximum(Mi, Mj) / model.v_Z) / model.v_str
+    if model.layers_on and (layers is None or layers):
+        U[:, 7] /= model.k_bar
     return U
 
 
@@ -869,16 +1019,25 @@ def hull_deformation(model, u):
     return float(np.linalg.norm(res_, axis=1).max())
 
 
-def t3(model, case_set="full", log=None):
-    """test T3: every case; per case worst utilisations; overall worst (lower is better)"""
+def t3(model, case_set="full", log=None, keep=False):
+    """test T3: every case; per case worst utilisations; overall worst (lower is better). With the print-layer rule on, the
+    socket checks are the layer ones and worst_in_plane keeps the old in-plane numbers beside them. keep: out["_raw"] holds
+    each case's solution (case, u, member forces, spring state) for layers.py"""
     cases = build_cases(model, case_set)
-    res = []; nm = len(model.members)
+    res = []; nm = len(model.members); raw = []
     worst = np.zeros((nm, 8)); worst_case = [[""] * 8 for _ in range(nm)]
+    worst0 = np.zeros((nm, 8)); worst0_case = [[""] * 8 for _ in range(nm)]
     per_member = {m["name"]: dict(N_max=0.0, N_min=0.0, side=0.0, moment=0.0, case_N="", case_side="", case_moment="",
                                   side_i=0.0, side_j=0.0, moment_i=0.0, moment_j=0.0) for m in model.members}
     for c in cases:
         r = solve_nonlinear(model, c)
         f = model.member_forces(r["u"]); U = member_utils(model, f)
+        U0 = member_utils(model, f, layers=False) if model.layers_on else U
+        if keep:
+            raw.append(dict(case=c, u=r["u"], f=f, spring_state=r.get("spring_state")))
+        for k, q in zip(*np.where(U0 > worst0)):
+            worst0_case[k][q] = c["name"]
+        worst0 = np.maximum(worst0, U0)
         N, Vi, Vj, Mi, Mj = end_checks(model, f)
         for k, m in enumerate(model.members):
             pm = per_member[m["name"]]
@@ -915,6 +1074,7 @@ def t3(model, case_set="full", log=None):
                         member_max_N_name=model.members[int(np.argmax(np.abs(N)))]["name"],
                         util={UTIL_NAMES[q]: round(float(um[q]), 3) for q in range(8)},
                         util_max=round(float(um.max()), 3),
+                        util_in_plane={UTIL_NAMES[q]: round(float(U0.max(0)[q]), 3) for q in range(1, 8)},
                         clearance=[dict(name=p["name"], approach_mm=round(a, 3), util=round(x, 3)) for p, (a, x) in zip(model.protected, cl)],
                         springs=[{k: (round(v, 3) if isinstance(v, float) else v) for k, v in s.items()} for s in sp],
                         springs_converged=bool(r.get("spring_converged", True))))
@@ -932,11 +1092,19 @@ def t3(model, case_set="full", log=None):
                 clearance=dict(value=round(clw[0], 3), approach_mm=round(clw[1], 3), part=clw[2], case=clw[3]),
                 spring=dict(value=round(spw[0], 3), force_N=round(spw[1], 1), spring=spw[2], case=spw[3]))
     allu = {k: v["value"] for k, v in head.items()}
+    s0 = {}
+    for q, nmq in enumerate(UTIL_NAMES):
+        k = int(np.argmax(worst0[:, q])); s0[nmq] = dict(value=round(float(worst0[k, q]), 3), member=model.members[k]["name"], case=worst0_case[k][q])
+    in_plane = dict(socket_pullout=s0[max(("pullout_i", "pullout_j"), key=lambda a: s0[a]["value"])],
+                    socket_side=s0[max(("side_i", "side_j"), key=lambda a: s0[a]["value"])],
+                    socket_moment=s0[max(("moment_i", "moment_j"), key=lambda a: s0[a]["value"])], stress=s0["stress"])
     wk = max(allu, key=allu.get)
     defl = max(res, key=lambda r_: r_["deflection_mm"])
     dfm = max(res, key=lambda r_: r_["deformation_mm"])
     out = dict(case_set=case_set, n_cases=len(res), mass_g=round(model.total_mass, 1), cg=np.round(model.cg, 2).tolist(),
                worst_util=dict(value=allu[wk], check=wk, detail=head[wk]), worst=head,
+               layer_rule=dict(on=bool(model.layers_on), note=model.layer_note, rule=LAYER_RULE),
+               worst_in_plane=in_plane,
                deflection_max_mm=dict(value=defl["deflection_mm"], case=defl["name"], node=defl["worst_node"]),
                deformation_max_mm=dict(value=dfm["deformation_mm"], case=dfm["name"],
                                        note="largest hull-node motion after the best-fit rigid motion is taken out (frame strain only)"),
@@ -945,6 +1113,8 @@ def t3(model, case_set="full", log=None):
                springs=_spring_summary(res),
                cases=res, members=per_member,
                member_util={m["name"]: {UTIL_NAMES[q]: round(float(worst[k, q]), 3) for q in range(8)} for k, m in enumerate(model.members)})
+    if keep:
+        out["_raw"] = raw
     return out
 
 

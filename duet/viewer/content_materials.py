@@ -59,7 +59,9 @@ st = D["scout"]["T"]["options"]
 C["materials"] = dict(
     lede=("Printed on the A1 mini with a hardened nozzle (PCTG-CF wears a brass one out). The stiff, light-for-its-stiffness PCTG-CF "
           "goes where stiffness matters (arms, motor mounts); plain PCTG stays on the cage nodes, which take the hits and need the "
-          "toughness; the foaming materials go where nothing structural depends on them."),
+          "toughness; the foaming materials go where nothing structural depends on them. Every weight, hover, crash and stiffness "
+          "number on this page uses these materials: each part's grams are its mesh volume times its material's density, and the "
+          "frame model's printed members and sockets take that material's stiffness and strength."),
     rows=rows,
     drones=[drone("scout", "Scout"), drone("overseer", "Overseer")],
     dome=(f"Printed from the foaming TPU spool but not foamed (about 190 C). For the same crush force a foamed dome needs a denser "
@@ -69,7 +71,10 @@ C["materials"] = dict(
     notes=[
         "PCTG-CF is stiffer but more brittle (notched impact 4 kJ/m2), so it stays off the parts that take crash hits directly.",
         "The PCTG-CF values are a PETG-CF sheet used as a stand-in: no PCTG-CF maker publishes a stiffness or a layer strength.",
-        "Foaming PLA softens near 50 C: no cover touches a motor, ESC or the pack's terminals.",
+        "Foaming PLA (LW-PLA) is only for covers, and neither drone has a cover yet, so no part uses it today. It softens near 50 C: "
+        "a cover would stay off the motors, ESCs and the pack's terminals.",
+        "The cores differ on purpose: the Overseer's core holds the arm tubes, so it is PCTG-CF; the Scout's core holds only the cage "
+        "ties and the head boom, so it stays PCTG.",
         "Motor mounts get the wide steel washers from the swap and mounts section, so the bolts don't sink into the print.",
     ],
 )

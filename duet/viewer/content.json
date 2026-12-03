@@ -8086,7 +8086,7 @@
   ]
  },
  "materials": {
-  "lede": "Printed on the A1 mini with a hardened nozzle (PCTG-CF wears a brass one out). The stiff, light-for-its-stiffness PCTG-CF goes where stiffness matters (arms, motor mounts); plain PCTG stays on the cage nodes, which take the hits and need the toughness; the foaming materials go where nothing structural depends on them.",
+  "lede": "Printed on the A1 mini with a hardened nozzle (PCTG-CF wears a brass one out). The stiff, light-for-its-stiffness PCTG-CF goes where stiffness matters (arms, motor mounts); plain PCTG stays on the cage nodes, which take the hits and need the toughness; the foaming materials go where nothing structural depends on them. Every weight, hover, crash and stiffness number on this page uses these materials: each part's grams are its mesh volume times its material's density, and the frame model's printed members and sockets take that material's stiffness and strength.",
   "rows": [
    {
     "label": "PCTG-CF",
@@ -8228,7 +8228,8 @@
   "notes": [
    "PCTG-CF is stiffer but more brittle (notched impact 4 kJ/m2), so it stays off the parts that take crash hits directly.",
    "The PCTG-CF values are a PETG-CF sheet used as a stand-in: no PCTG-CF maker publishes a stiffness or a layer strength.",
-   "Foaming PLA softens near 50 C: no cover touches a motor, ESC or the pack's terminals.",
+   "Foaming PLA (LW-PLA) is only for covers, and neither drone has a cover yet, so no part uses it today. It softens near 50 C: a cover would stay off the motors, ESCs and the pack's terminals.",
+   "The cores differ on purpose: the Overseer's core holds the arm tubes, so it is PCTG-CF; the Scout's core holds only the cage ties and the head boom, so it stays PCTG.",
    "Motor mounts get the wide steel washers from the swap and mounts section, so the bolts don't sink into the print."
   ]
  },
@@ -16740,5 +16741,3349 @@
  "shape": {
   "lede": "",
   "items": []
+ },
+ "coupons": {
+  "lede": "One small print per mount, cut from the drawn parts, so each bought part, rod and dome can be tried in its seat before the full parts are printed. Every coupon is drawn and solid-checked. Sizes marked not confirmed are ones I could not find measured or on a datasheet: measure those first.",
+  "folder": "/mnt/project-files/noxen/duet/scout_coupons",
+  "items": [
+   {
+    "file": "01_motor_pad.stl",
+    "name": "Motor pad (pod 1)",
+    "checks": "An ECO II 2004 bolts flat on the pad with four M2 screws (12 x 12), the shaft end clears the relief, every screw head has room under the pad, and a 3.175 tube slides into the arm socket for the epoxy fit in PCTG-CF.",
+    "mates": null,
+    "material": "pctg_cf",
+    "size": [
+     23.9,
+     23.9,
+     19.1
+    ],
+    "grams": 3.67,
+    "solid": "PASS",
+    "confirmed": false,
+    "top": [
+     {
+      "ext": [
+       [
+        3.1,
+        3.2
+       ],
+       [
+        2.3,
+        4.0
+       ],
+       [
+        0.9,
+        6.0
+       ],
+       [
+        0.6,
+        6.8
+       ],
+       [
+        1.0,
+        7.1
+       ],
+       [
+        0.0,
+        10.8
+       ],
+       [
+        0.0,
+        13.1
+       ],
+       [
+        0.5,
+        15.4
+       ],
+       [
+        1.5,
+        17.8
+       ],
+       [
+        1.2,
+        19.4
+       ],
+       [
+        1.7,
+        20.8
+       ],
+       [
+        2.7,
+        22.0
+       ],
+       [
+        4.8,
+        23.1
+       ],
+       [
+        6.1,
+        23.1
+       ],
+       [
+        6.8,
+        22.7
+       ],
+       [
+        10.8,
+        23.9
+       ],
+       [
+        13.1,
+        23.9
+       ],
+       [
+        15.4,
+        23.4
+       ],
+       [
+        18.8,
+        21.7
+       ],
+       [
+        19.2,
+        22.0
+       ],
+       [
+        21.6,
+        19.9
+       ],
+       [
+        23.0,
+        17.8
+       ],
+       [
+        23.7,
+        16.1
+       ],
+       [
+        23.3,
+        15.8
+       ],
+       [
+        23.9,
+        13.1
+       ],
+       [
+        23.9,
+        10.8
+       ],
+       [
+        23.4,
+        8.5
+       ],
+       [
+        22.0,
+        5.5
+       ],
+       [
+        22.3,
+        5.1
+       ],
+       [
+        19.9,
+        2.3
+       ],
+       [
+        17.8,
+        0.9
+       ],
+       [
+        17.1,
+        0.6
+       ],
+       [
+        16.8,
+        0.5
+       ],
+       [
+        16.7,
+        0.4
+       ],
+       [
+        16.6,
+        0.4
+       ],
+       [
+        16.3,
+        0.8
+       ],
+       [
+        13.1,
+        0.0
+       ],
+       [
+        10.8,
+        0.0
+       ],
+       [
+        8.5,
+        0.5
+       ],
+       [
+        5.9,
+        1.6
+       ],
+       [
+        5.5,
+        1.3
+       ],
+       [
+        3.1,
+        3.2
+       ]
+      ],
+      "holes": []
+     }
+    ],
+    "side": [
+     {
+      "ext": [
+       [
+        23.9,
+        0.0
+       ],
+       [
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        2.5
+       ],
+       [
+        6.0,
+        2.5
+       ],
+       [
+        6.0,
+        4.1
+       ],
+       [
+        2.0,
+        5.0
+       ],
+       [
+        1.2,
+        5.8
+       ],
+       [
+        0.7,
+        7.2
+       ],
+       [
+        0.9,
+        10.8
+       ],
+       [
+        1.8,
+        12.1
+       ],
+       [
+        2.7,
+        12.4
+       ],
+       [
+        1.2,
+        14.6
+       ],
+       [
+        1.2,
+        15.6
+       ],
+       [
+        1.9,
+        16.9
+       ],
+       [
+        3.1,
+        18.0
+       ],
+       [
+        5.2,
+        19.0
+       ],
+       [
+        6.9,
+        18.9
+       ],
+       [
+        13.3,
+        11.0
+       ],
+       [
+        21.6,
+        14.1
+       ],
+       [
+        22.9,
+        13.6
+       ],
+       [
+        23.7,
+        10.7
+       ],
+       [
+        23.3,
+        7.6
+       ],
+       [
+        22.7,
+        6.7
+       ],
+       [
+        17.9,
+        4.8
+       ],
+       [
+        17.9,
+        2.5
+       ],
+       [
+        23.9,
+        2.5
+       ],
+       [
+        23.9,
+        0.0
+       ]
+      ],
+      "holes": []
+     }
+    ]
+   },
+   {
+    "file": "02_fc_mount.stl",
+    "name": "FC mount (core deck)",
+    "checks": "The MicoAir743 sits on the four posts at its 25.5 x 25.5 holes with M3 screws through them, at the drawn height, with nothing else of the deck touching its underside.",
+    "mates": null,
+    "material": "pctg",
+    "size": [
+     40.5,
+     36.0,
+     4.0
+    ],
+    "grams": 4.19,
+    "solid": "PASS",
+    "confirmed": false,
+    "top": [
+     {
+      "ext": [
+       [
+        0.0,
+        5.3
+       ],
+       [
+        1.3,
+        5.3
+       ],
+       [
+        1.9,
+        7.5
+       ],
+       [
+        3.9,
+        9.0
+       ],
+       [
+        0.0,
+        9.0
+       ],
+       [
+        0.0,
+        27.0
+       ],
+       [
+        3.9,
+        27.0
+       ],
+       [
+        1.9,
+        28.5
+       ],
+       [
+        1.3,
+        30.7
+       ],
+       [
+        0.0,
+        30.7
+       ],
+       [
+        0.0,
+        36.0
+       ],
+       [
+        40.5,
+        36.0
+       ],
+       [
+        40.5,
+        32.0
+       ],
+       [
+        40.0,
+        32.0
+       ],
+       [
+        40.0,
+        27.0
+       ],
+       [
+        40.5,
+        27.0
+       ],
+       [
+        40.5,
+        22.0
+       ],
+       [
+        40.0,
+        22.0
+       ],
+       [
+        40.0,
+        14.0
+       ],
+       [
+        40.5,
+        14.0
+       ],
+       [
+        40.5,
+        9.0
+       ],
+       [
+        40.0,
+        9.0
+       ],
+       [
+        40.0,
+        4.0
+       ],
+       [
+        40.5,
+        4.0
+       ],
+       [
+        40.5,
+        0.0
+       ],
+       [
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        5.3
+       ]
+      ],
+      "holes": [
+       [
+        [
+         32.1,
+         31.6
+        ],
+        [
+         31.1,
+         32.3
+        ],
+        [
+         29.9,
+         32.1
+        ],
+        [
+         29.2,
+         31.1
+        ],
+        [
+         29.4,
+         29.9
+        ],
+        [
+         30.4,
+         29.2
+        ],
+        [
+         31.6,
+         29.4
+        ],
+        [
+         32.3,
+         30.4
+        ],
+        [
+         32.1,
+         31.6
+        ]
+       ],
+       [
+        [
+         32.1,
+         27.0
+        ],
+        [
+         34.7,
+         27.0
+        ],
+        [
+         34.6,
+         29.7
+        ],
+        [
+         33.6,
+         27.9
+        ],
+        [
+         32.1,
+         27.0
+        ]
+       ],
+       [
+        [
+         32.1,
+         9.0
+        ],
+        [
+         33.6,
+         8.1
+        ],
+        [
+         34.6,
+         6.3
+        ],
+        [
+         34.7,
+         9.0
+        ],
+        [
+         32.1,
+         9.0
+        ]
+       ],
+       [
+        [
+         8.9,
+         29.2
+        ],
+        [
+         8.1,
+         27.9
+        ],
+        [
+         6.6,
+         27.0
+        ],
+        [
+         29.4,
+         27.0
+        ],
+        [
+         27.4,
+         28.5
+        ],
+        [
+         26.8,
+         30.7
+        ],
+        [
+         9.2,
+         30.7
+        ],
+        [
+         8.9,
+         29.2
+        ]
+       ],
+       [
+        [
+         6.6,
+         9.0
+        ],
+        [
+         8.6,
+         7.5
+        ],
+        [
+         9.2,
+         5.3
+        ],
+        [
+         26.8,
+         5.3
+        ],
+        [
+         27.4,
+         7.5
+        ],
+        [
+         29.4,
+         9.0
+        ],
+        [
+         6.6,
+         9.0
+        ]
+       ],
+       [
+        [
+         29.6,
+         4.1
+        ],
+        [
+         30.8,
+         3.6
+        ],
+        [
+         31.9,
+         4.1
+        ],
+        [
+         32.3,
+         5.2
+        ],
+        [
+         31.9,
+         6.4
+        ],
+        [
+         30.8,
+         6.9
+        ],
+        [
+         29.6,
+         6.4
+        ],
+        [
+         29.1,
+         5.2
+        ],
+        [
+         29.6,
+         4.1
+        ]
+       ],
+       [
+        [
+         6.1,
+         6.6
+        ],
+        [
+         4.9,
+         6.8
+        ],
+        [
+         3.9,
+         6.1
+        ],
+        [
+         3.7,
+         4.9
+        ],
+        [
+         4.4,
+         3.9
+        ],
+        [
+         5.6,
+         3.7
+        ],
+        [
+         6.6,
+         4.4
+        ],
+        [
+         6.8,
+         5.6
+        ],
+        [
+         6.1,
+         6.6
+        ]
+       ],
+       [
+        [
+         4.4,
+         32.1
+        ],
+        [
+         3.7,
+         31.1
+        ],
+        [
+         3.9,
+         29.9
+        ],
+        [
+         4.9,
+         29.2
+        ],
+        [
+         6.1,
+         29.4
+        ],
+        [
+         6.8,
+         30.4
+        ],
+        [
+         6.6,
+         31.6
+        ],
+        [
+         5.6,
+         32.3
+        ],
+        [
+         4.4,
+         32.1
+        ]
+       ]
+      ]
+     }
+    ],
+    "side": [
+     {
+      "ext": [
+       [
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        3.8
+       ],
+       [
+        1.2,
+        4.0
+       ],
+       [
+        40.5,
+        3.8
+       ],
+       [
+        40.5,
+        0.0
+       ],
+       [
+        0.0,
+        0.0
+       ]
+      ],
+      "holes": []
+     }
+    ]
+   },
+   {
+    "file": "03_flow_shelf.stl",
+    "name": "Flow sensor shelf (core)",
+    "checks": "The MTF-02P board tapes flat under the shelf with its whole back on it, windows facing down, and its plug can still be reached and pulled with the board taped on.",
+    "mates": null,
+    "material": "pctg",
+    "size": [
+     33.5,
+     19.0,
+     5.5
+    ],
+    "grams": 1.73,
+    "solid": "PASS",
+    "confirmed": false,
+    "top": [
+     {
+      "ext": [
+       [
+        0.0,
+        17.8
+       ],
+       [
+        1.0,
+        18.5
+       ],
+       [
+        29.0,
+        18.5
+       ],
+       [
+        29.0,
+        19.0
+       ],
+       [
+        33.5,
+        19.0
+       ],
+       [
+        33.5,
+        0.0
+       ],
+       [
+        29.0,
+        0.0
+       ],
+       [
+        29.0,
+        0.5
+       ],
+       [
+        0.5,
+        0.6
+       ],
+       [
+        0.0,
+        1.5
+       ],
+       [
+        0.0,
+        17.8
+       ]
+      ],
+      "holes": []
+     }
+    ],
+    "side": [
+     {
+      "ext": [
+       [
+        0.0,
+        0.7
+       ],
+       [
+        0.3,
+        1.7
+       ],
+       [
+        1.0,
+        2.0
+       ],
+       [
+        29.0,
+        2.0
+       ],
+       [
+        29.0,
+        5.5
+       ],
+       [
+        33.5,
+        5.5
+       ],
+       [
+        33.5,
+        1.3
+       ],
+       [
+        33.2,
+        1.2
+       ],
+       [
+        33.1,
+        0.0
+       ],
+       [
+        33.0,
+        0.0
+       ],
+       [
+        32.9,
+        0.0
+       ],
+       [
+        32.9,
+        0.0
+       ],
+       [
+        32.9,
+        0.0
+       ],
+       [
+        32.8,
+        0.0
+       ],
+       [
+        32.4,
+        0.0
+       ],
+       [
+        32.3,
+        0.0
+       ],
+       [
+        32.2,
+        0.0
+       ],
+       [
+        32.0,
+        0.0
+       ],
+       [
+        1.0,
+        0.0
+       ],
+       [
+        0.0,
+        0.7
+       ]
+      ],
+      "holes": []
+     }
+    ]
+   },
+   {
+    "file": "04_camera_cradle.stl",
+    "name": "Camera cradle (whole part)",
+    "checks": "The Arducam's metal case drops between the arms (0.6 a side) against the back plate, and an M2 pin through the right arm turns it in the head frame's cheek.",
+    "mates": null,
+    "material": "pctg",
+    "size": [
+     24.0,
+     24.0,
+     41.2
+    ],
+    "grams": 3.46,
+    "solid": "PASS",
+    "confirmed": false,
+    "top": [
+     {
+      "ext": [
+       [
+        0.0,
+        10.8
+       ],
+       [
+        1.0,
+        11.5
+       ],
+       [
+        6.0,
+        11.5
+       ],
+       [
+        6.0,
+        23.0
+       ],
+       [
+        6.3,
+        23.7
+       ],
+       [
+        7.0,
+        24.0
+       ],
+       [
+        17.0,
+        24.0
+       ],
+       [
+        17.7,
+        23.7
+       ],
+       [
+        18.0,
+        23.0
+       ],
+       [
+        18.0,
+        11.5
+       ],
+       [
+        23.3,
+        11.5
+       ],
+       [
+        24.0,
+        10.8
+       ],
+       [
+        24.0,
+        9.5
+       ],
+       [
+        23.3,
+        8.5
+       ],
+       [
+        18.0,
+        8.5
+       ],
+       [
+        18.0,
+        1.0
+       ],
+       [
+        17.5,
+        0.1
+       ],
+       [
+        7.0,
+        0.0
+       ],
+       [
+        6.3,
+        0.3
+       ],
+       [
+        6.0,
+        1.0
+       ],
+       [
+        6.0,
+        8.5
+       ],
+       [
+        0.7,
+        8.5
+       ],
+       [
+        0.0,
+        9.2
+       ],
+       [
+        0.0,
+        10.8
+       ]
+      ],
+      "holes": []
+     }
+    ],
+    "side": [
+     {
+      "ext": [
+       [
+        0.0,
+        40.2
+       ],
+       [
+        0.3,
+        40.9
+       ],
+       [
+        1.0,
+        41.2
+       ],
+       [
+        23.0,
+        41.2
+       ],
+       [
+        23.9,
+        40.7
+       ],
+       [
+        24.0,
+        1.0
+       ],
+       [
+        23.5,
+        0.1
+       ],
+       [
+        1.0,
+        0.0
+       ],
+       [
+        0.1,
+        0.5
+       ],
+       [
+        0.0,
+        40.2
+       ]
+      ],
+      "holes": [
+       [
+        [
+         6.2,
+         32.5
+        ],
+        [
+         5.4,
+         31.9
+        ],
+        [
+         5.1,
+         31.1
+        ],
+        [
+         5.1,
+         10.1
+        ],
+        [
+         5.3,
+         9.3
+        ],
+        [
+         6.5,
+         8.7
+        ],
+        [
+         17.5,
+         8.7
+        ],
+        [
+         18.3,
+         8.9
+        ],
+        [
+         18.9,
+         10.1
+        ],
+        [
+         18.9,
+         31.1
+        ],
+        [
+         18.7,
+         31.9
+        ],
+        [
+         17.5,
+         32.5
+        ],
+        [
+         6.2,
+         32.5
+        ]
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "file": "05_head_frame.stl",
+    "name": "Head frame (whole part)",
+    "checks": "The SG90 sits on the saddle with its shaft on the cradle's pivot line, the M2 pin fits the cheek, and the 6 x 4 boom and the two 3.175 truss tubes slide into their sockets for the epoxy fit.",
+    "mates": null,
+    "material": "pctg",
+    "size": [
+     40.8,
+     38.5,
+     32.0
+    ],
+    "grams": 8.33,
+    "solid": "PASS",
+    "confirmed": false,
+    "top": [
+     {
+      "ext": [
+       [
+        0.7,
+        26.5
+       ],
+       [
+        0.4,
+        27.2
+       ],
+       [
+        0.0,
+        37.2
+       ],
+       [
+        0.7,
+        38.2
+       ],
+       [
+        7.0,
+        38.5
+       ],
+       [
+        7.8,
+        38.0
+       ],
+       [
+        8.4,
+        27.5
+       ],
+       [
+        18.9,
+        28.0
+       ],
+       [
+        18.7,
+        32.0
+       ],
+       [
+        21.7,
+        32.1
+       ],
+       [
+        21.7,
+        31.8
+       ],
+       [
+        31.9,
+        33.1
+       ],
+       [
+        32.8,
+        29.9
+       ],
+       [
+        32.8,
+        25.8
+       ],
+       [
+        24.1,
+        24.7
+       ],
+       [
+        24.2,
+        22.3
+       ],
+       [
+        40.1,
+        23.1
+       ],
+       [
+        40.7,
+        16.9
+       ],
+       [
+        40.7,
+        10.8
+       ],
+       [
+        24.7,
+        10.0
+       ],
+       [
+        24.8,
+        7.7
+       ],
+       [
+        33.6,
+        7.3
+       ],
+       [
+        33.9,
+        3.2
+       ],
+       [
+        33.3,
+        0.0
+       ],
+       [
+        23.1,
+        0.4
+       ],
+       [
+        23.1,
+        0.1
+       ],
+       [
+        20.1,
+        0.0
+       ],
+       [
+        19.9,
+        4.0
+       ],
+       [
+        2.2,
+        3.4
+       ],
+       [
+        1.6,
+        4.0
+       ],
+       [
+        1.4,
+        4.7
+       ],
+       [
+        0.5,
+        25.7
+       ],
+       [
+        0.7,
+        26.5
+       ]
+      ],
+      "holes": []
+     }
+    ],
+    "side": [
+     {
+      "ext": [
+       [
+        0.0,
+        31.3
+       ],
+       [
+        1.0,
+        32.0
+       ],
+       [
+        7.0,
+        32.0
+       ],
+       [
+        8.0,
+        31.3
+       ],
+       [
+        8.0,
+        4.0
+       ],
+       [
+        18.8,
+        4.0
+       ],
+       [
+        18.8,
+        9.3
+       ],
+       [
+        18.9,
+        10.0
+       ],
+       [
+        19.1,
+        10.0
+       ],
+       [
+        19.1,
+        21.5
+       ],
+       [
+        19.6,
+        22.6
+       ],
+       [
+        20.5,
+        23.0
+       ],
+       [
+        20.6,
+        24.1
+       ],
+       [
+        40.0,
+        25.2
+       ],
+       [
+        40.6,
+        19.0
+       ],
+       [
+        40.7,
+        12.8
+       ],
+       [
+        24.7,
+        11.9
+       ],
+       [
+        24.7,
+        10.1
+       ],
+       [
+        32.9,
+        11.1
+       ],
+       [
+        34.0,
+        4.0
+       ],
+       [
+        24.9,
+        2.6
+       ],
+       [
+        24.7,
+        0.8
+       ],
+       [
+        23.8,
+        0.1
+       ],
+       [
+        0.5,
+        0.1
+       ],
+       [
+        0.0,
+        1.0
+       ],
+       [
+        0.0,
+        31.3
+       ]
+      ],
+      "holes": [
+       [
+        [
+         3.0,
+         25.8
+        ],
+        [
+         3.4,
+         25.1
+        ],
+        [
+         4.2,
+         24.9
+        ],
+        [
+         4.9,
+         25.4
+        ],
+        [
+         5.0,
+         26.2
+        ],
+        [
+         4.6,
+         26.9
+        ],
+        [
+         3.8,
+         27.1
+        ],
+        [
+         3.1,
+         26.6
+        ],
+        [
+         3.0,
+         25.8
+        ]
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "file": "06_cartridge_front_latch.stl",
+    "name": "Cartridge front end: snap arm",
+    "checks": "The snap arm's barb rides over the core's front keeper (coupon 07) and clicks, holds when pulled, and lets go when the thumb tab is pushed in; the pack's end slides in between the top plate and the sole.",
+    "mates": null,
+    "material": "pctg",
+    "size": [
+     37.0,
+     18.9,
+     40.5
+    ],
+    "grams": 5.17,
+    "solid": "PASS",
+    "confirmed": false,
+    "top": [
+     {
+      "ext": [
+       [
+        0.0,
+        9.5
+       ],
+       [
+        13.5,
+        9.5
+       ],
+       [
+        13.5,
+        18.9
+       ],
+       [
+        23.5,
+        18.9
+       ],
+       [
+        23.5,
+        9.5
+       ],
+       [
+        37.0,
+        9.5
+       ],
+       [
+        37.0,
+        0.0
+       ],
+       [
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        9.5
+       ]
+      ],
+      "holes": []
+     }
+    ],
+    "side": [
+     {
+      "ext": [
+       [
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        36.0
+       ],
+       [
+        1.0,
+        36.5
+       ],
+       [
+        13.5,
+        36.5
+       ],
+       [
+        13.5,
+        40.5
+       ],
+       [
+        23.5,
+        40.5
+       ],
+       [
+        23.5,
+        36.5
+       ],
+       [
+        36.0,
+        36.5
+       ],
+       [
+        37.0,
+        36.0
+       ],
+       [
+        37.0,
+        0.0
+       ],
+       [
+        0.0,
+        0.0
+       ]
+      ],
+      "holes": [
+       [
+        [
+         23.5,
+         29.9
+        ],
+        [
+         23.5,
+         6.1
+        ],
+        [
+         29.9,
+         6.2
+        ],
+        [
+         30.6,
+         6.7
+        ],
+        [
+         30.9,
+         7.5
+        ],
+        [
+         30.8,
+         28.9
+        ],
+        [
+         30.3,
+         29.6
+        ],
+        [
+         29.5,
+         29.9
+        ],
+        [
+         23.5,
+         29.9
+        ]
+       ],
+       [
+        [
+         6.3,
+         6.7
+        ],
+        [
+         7.5,
+         6.1
+        ],
+        [
+         13.5,
+         6.1
+        ],
+        [
+         13.5,
+         29.9
+        ],
+        [
+         7.5,
+         29.9
+        ],
+        [
+         6.7,
+         29.6
+        ],
+        [
+         6.2,
+         28.9
+        ],
+        [
+         6.1,
+         7.5
+        ],
+        [
+         6.3,
+         6.7
+        ]
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "file": "07_core_front_keeper.stl",
+    "name": "Core front keeper",
+    "checks": "The keeper bar is where the front snap arm (coupon 06) catches: the barb clicks over it and its catch face sits flat on top.",
+    "mates": null,
+    "material": "pctg",
+    "size": [
+     36.0,
+     7.0,
+     16.5
+    ],
+    "grams": 2.21,
+    "solid": "PASS",
+    "confirmed": true,
+    "top": [
+     {
+      "ext": [
+       [
+        6.0,
+        0.0
+       ],
+       [
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        7.0
+       ],
+       [
+        6.0,
+        7.0
+       ],
+       [
+        6.0,
+        6.0
+       ],
+       [
+        30.0,
+        6.0
+       ],
+       [
+        30.0,
+        7.0
+       ],
+       [
+        36.0,
+        7.0
+       ],
+       [
+        36.0,
+        0.0
+       ],
+       [
+        30.0,
+        0.0
+       ],
+       [
+        30.0,
+        0.5
+       ],
+       [
+        6.0,
+        0.5
+       ],
+       [
+        6.0,
+        0.0
+       ]
+      ],
+      "holes": []
+     }
+    ],
+    "side": [
+     {
+      "ext": [
+       [
+        1.0,
+        10.5
+       ],
+       [
+        0.0,
+        11.2
+       ],
+       [
+        0.0,
+        15.8
+       ],
+       [
+        0.7,
+        16.5
+       ],
+       [
+        3.0,
+        16.5
+       ],
+       [
+        4.0,
+        15.8
+       ],
+       [
+        4.0,
+        12.5
+       ],
+       [
+        6.0,
+        12.5
+       ],
+       [
+        6.0,
+        10.5
+       ],
+       [
+        4.5,
+        10.5
+       ],
+       [
+        4.5,
+        7.0
+       ],
+       [
+        31.5,
+        7.0
+       ],
+       [
+        31.5,
+        10.5
+       ],
+       [
+        30.0,
+        10.5
+       ],
+       [
+        30.0,
+        12.5
+       ],
+       [
+        32.0,
+        12.5
+       ],
+       [
+        32.0,
+        15.5
+       ],
+       [
+        32.5,
+        16.4
+       ],
+       [
+        35.3,
+        16.5
+       ],
+       [
+        36.0,
+        15.8
+       ],
+       [
+        36.0,
+        11.5
+       ],
+       [
+        35.7,
+        10.8
+       ],
+       [
+        35.0,
+        10.5
+       ],
+       [
+        35.0,
+        0.0
+       ],
+       [
+        1.0,
+        0.0
+       ],
+       [
+        1.0,
+        10.5
+       ]
+      ],
+      "holes": []
+     }
+    ]
+   },
+   {
+    "file": "08_cartridge_cone_hub.stl",
+    "name": "Cartridge cone hub plate",
+    "checks": "The female cone hub drops onto the core's cone (coupon 09) and centres, and the top plate's edges slide between the guide fins (0.2 a side) past their lead-ins.",
+    "mates": null,
+    "material": "pctg",
+    "size": [
+     38.5,
+     37.0,
+     4.5
+    ],
+    "grams": 4.15,
+    "solid": "PASS",
+    "confirmed": true,
+    "top": [
+     {
+      "ext": [
+       [
+        11.1,
+        8.3
+       ],
+       [
+        12.5,
+        9.4
+       ],
+       [
+        12.9,
+        11.0
+       ],
+       [
+        12.8,
+        26.8
+       ],
+       [
+        12.3,
+        27.9
+       ],
+       [
+        10.8,
+        28.8
+       ],
+       [
+        0.0,
+        28.9
+       ],
+       [
+        0.0,
+        37.0
+       ],
+       [
+        38.5,
+        37.0
+       ],
+       [
+        38.5,
+        0.0
+       ],
+       [
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        8.1
+       ],
+       [
+        10.0,
+        8.1
+       ],
+       [
+        11.1,
+        8.3
+       ]
+      ],
+      "holes": []
+     }
+    ],
+    "side": [
+     {
+      "ext": [
+       [
+        0.0,
+        2.5
+       ],
+       [
+        14.0,
+        2.5
+       ],
+       [
+        14.0,
+        4.5
+       ],
+       [
+        38.0,
+        4.5
+       ],
+       [
+        38.0,
+        2.5
+       ],
+       [
+        38.5,
+        2.5
+       ],
+       [
+        38.5,
+        0.0
+       ],
+       [
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        2.5
+       ]
+      ],
+      "holes": []
+     }
+    ]
+   },
+   {
+    "file": "09_core_cone_fins.stl",
+    "name": "Core cone and guide fins",
+    "checks": "The male cone under the floor seats in the cartridge's hub (coupon 08) and the front guide fins take the top plate in.",
+    "mates": null,
+    "material": "pctg",
+    "size": [
+     41.4,
+     16.0,
+     38.5
+    ],
+    "grams": 6.52,
+    "solid": "PASS",
+    "confirmed": true,
+    "top": [
+     {
+      "ext": [
+       [
+        2.7,
+        13.0
+       ],
+       [
+        2.7,
+        15.0
+       ],
+       [
+        3.0,
+        15.7
+       ],
+       [
+        3.7,
+        16.0
+       ],
+       [
+        5.7,
+        16.0
+       ],
+       [
+        6.7,
+        15.3
+       ],
+       [
+        6.7,
+        12.0
+       ],
+       [
+        34.7,
+        12.0
+       ],
+       [
+        34.7,
+        15.0
+       ],
+       [
+        35.0,
+        15.7
+       ],
+       [
+        35.7,
+        16.0
+       ],
+       [
+        38.0,
+        16.0
+       ],
+       [
+        38.7,
+        15.3
+       ],
+       [
+        38.7,
+        13.0
+       ],
+       [
+        41.4,
+        13.0
+       ],
+       [
+        41.4,
+        0.0
+       ],
+       [
+        40.4,
+        0.0
+       ],
+       [
+        39.4,
+        2.0
+       ],
+       [
+        39.4,
+        10.0
+       ],
+       [
+        38.7,
+        10.0
+       ],
+       [
+        38.7,
+        8.7
+       ],
+       [
+        38.0,
+        8.0
+       ],
+       [
+        29.3,
+        8.0
+       ],
+       [
+        27.0,
+        5.8
+       ],
+       [
+        14.4,
+        5.8
+       ],
+       [
+        12.1,
+        8.0
+       ],
+       [
+        3.4,
+        8.0
+       ],
+       [
+        2.7,
+        8.7
+       ],
+       [
+        2.7,
+        10.0
+       ],
+       [
+        2.0,
+        10.0
+       ],
+       [
+        2.0,
+        2.0
+       ],
+       [
+        1.0,
+        0.0
+       ],
+       [
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        13.0
+       ],
+       [
+        2.7,
+        13.0
+       ]
+      ],
+      "holes": []
+     }
+    ],
+    "side": [
+     {
+      "ext": [
+       [
+        2.7,
+        27.5
+       ],
+       [
+        0.0,
+        27.5
+       ],
+       [
+        0.0,
+        37.5
+       ],
+       [
+        2.7,
+        37.5
+       ],
+       [
+        2.7,
+        38.5
+       ],
+       [
+        8.7,
+        38.5
+       ],
+       [
+        8.8,
+        30.7
+       ],
+       [
+        9.6,
+        29.4
+       ],
+       [
+        10.9,
+        28.6
+       ],
+       [
+        11.7,
+        28.5
+       ],
+       [
+        30.5,
+        28.6
+       ],
+       [
+        31.8,
+        29.4
+       ],
+       [
+        32.6,
+        30.7
+       ],
+       [
+        32.7,
+        38.5
+       ],
+       [
+        38.7,
+        38.5
+       ],
+       [
+        38.7,
+        37.5
+       ],
+       [
+        41.4,
+        37.5
+       ],
+       [
+        41.4,
+        27.5
+       ],
+       [
+        38.7,
+        27.5
+       ],
+       [
+        38.7,
+        0.9
+       ],
+       [
+        41.4,
+        0.9
+       ],
+       [
+        41.4,
+        0.0
+       ],
+       [
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        0.9
+       ],
+       [
+        2.7,
+        0.9
+       ],
+       [
+        2.7,
+        27.5
+       ]
+      ],
+      "holes": []
+     }
+    ]
+   },
+   {
+    "file": "10_cartridge_rear_latch_xt60.stl",
+    "name": "Cartridge rear end: snap arm and XT60 pocket",
+    "checks": "The pack's XT60 clamps upright in the pocket, its leads pass down through the plate, and with the rear snap arm clicked onto the holder's keeper (coupon 11) the two XT60s are pushed fully together.",
+    "mates": null,
+    "material": "pctg",
+    "size": [
+     37.0,
+     24.2,
+     46.0
+    ],
+    "grams": 7.04,
+    "solid": "PASS",
+    "confirmed": false,
+    "top": [
+     {
+      "ext": [
+       [
+        8.1,
+        0.0
+       ],
+       [
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        14.9
+       ],
+       [
+        13.5,
+        14.9
+       ],
+       [
+        13.5,
+        24.2
+       ],
+       [
+        23.5,
+        24.2
+       ],
+       [
+        23.5,
+        14.9
+       ],
+       [
+        37.0,
+        14.9
+       ],
+       [
+        37.0,
+        0.0
+       ],
+       [
+        28.9,
+        0.0
+       ],
+       [
+        28.7,
+        4.8
+       ],
+       [
+        28.2,
+        4.8
+       ],
+       [
+        28.2,
+        0.8
+       ],
+       [
+        8.8,
+        0.8
+       ],
+       [
+        8.8,
+        4.8
+       ],
+       [
+        8.3,
+        4.8
+       ],
+       [
+        8.1,
+        0.0
+       ]
+      ],
+      "holes": [
+       [
+        [
+         26.4,
+         4.8
+        ],
+        [
+         10.6,
+         4.8
+        ],
+        [
+         10.6,
+         2.6
+        ],
+        [
+         26.4,
+         2.6
+        ],
+        [
+         26.4,
+         4.8
+        ]
+       ]
+      ]
+     }
+    ],
+    "side": [
+     {
+      "ext": [
+       [
+        0.1,
+        36.0
+       ],
+       [
+        1.0,
+        36.5
+       ],
+       [
+        8.8,
+        36.5
+       ],
+       [
+        8.8,
+        46.0
+       ],
+       [
+        28.2,
+        46.0
+       ],
+       [
+        28.2,
+        36.5
+       ],
+       [
+        36.0,
+        36.5
+       ],
+       [
+        37.0,
+        36.0
+       ],
+       [
+        37.0,
+        0.0
+       ],
+       [
+        0.0,
+        0.0
+       ],
+       [
+        0.1,
+        36.0
+       ]
+      ],
+      "holes": [
+       [
+        [
+         23.5,
+         29.9
+        ],
+        [
+         23.5,
+         6.1
+        ],
+        [
+         29.9,
+         6.2
+        ],
+        [
+         30.6,
+         6.7
+        ],
+        [
+         30.9,
+         7.5
+        ],
+        [
+         30.8,
+         28.9
+        ],
+        [
+         30.3,
+         29.6
+        ],
+        [
+         29.5,
+         29.9
+        ],
+        [
+         23.5,
+         29.9
+        ]
+       ],
+       [
+        [
+         6.3,
+         29.3
+        ],
+        [
+         6.1,
+         28.5
+        ],
+        [
+         6.2,
+         7.1
+        ],
+        [
+         6.7,
+         6.4
+        ],
+        [
+         7.5,
+         6.1
+        ],
+        [
+         13.5,
+         6.1
+        ],
+        [
+         13.5,
+         29.9
+        ],
+        [
+         7.5,
+         29.9
+        ],
+        [
+         6.3,
+         29.3
+        ]
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "file": "11_core_rear_holder_xt60e1.stl",
+    "name": "Core rear holder: XT60E1-M and rear keeper",
+    "checks": "The panel XT60E1-M screws up under the holder plate on its two bosses with its body through the cutout, and the rear keeper catches the cartridge's rear snap arm (coupon 10) with the plugs mated.",
+    "mates": null,
+    "material": "pctg",
+    "size": [
+     35.0,
+     30.5,
+     29.3
+    ],
+    "grams": 9.05,
+    "solid": "PASS",
+    "confirmed": false,
+    "top": [
+     {
+      "ext": [
+       [
+        0.0,
+        0.0
+       ],
+       [
+        0.2,
+        30.5
+       ],
+       [
+        34.8,
+        30.5
+       ],
+       [
+        35.0,
+        0.0
+       ],
+       [
+        0.0,
+        0.0
+       ]
+      ],
+      "holes": [
+       [
+        [
+         3.7,
+         20.0
+        ],
+        [
+         31.3,
+         20.0
+        ],
+        [
+         31.3,
+         23.5
+        ],
+        [
+         3.7,
+         23.5
+        ],
+        [
+         3.7,
+         20.0
+        ]
+       ],
+       [
+        [
+         6.5,
+         7.0
+        ],
+        [
+         5.5,
+         6.3
+        ],
+        [
+         5.5,
+         4.5
+        ],
+        [
+         29.5,
+         4.5
+        ],
+        [
+         29.5,
+         6.3
+        ],
+        [
+         28.5,
+         7.0
+        ],
+        [
+         6.5,
+         7.0
+        ]
+       ]
+      ]
+     }
+    ],
+    "side": [
+     {
+      "ext": [
+       [
+        0.0,
+        0.0
+       ],
+       [
+        0.2,
+        29.3
+       ],
+       [
+        34.8,
+        29.3
+       ],
+       [
+        35.0,
+        0.0
+       ],
+       [
+        0.0,
+        0.0
+       ]
+      ],
+      "holes": [
+       [
+        [
+         9.4,
+         13.7
+        ],
+        [
+         9.4,
+         5.0
+        ],
+        [
+         25.5,
+         5.0
+        ],
+        [
+         25.5,
+         13.7
+        ],
+        [
+         9.4,
+         13.7
+        ]
+       ],
+       [
+        [
+         6.6,
+         10.3
+        ],
+        [
+         6.2,
+         9.6
+        ],
+        [
+         6.3,
+         8.7
+        ],
+        [
+         7.0,
+         8.3
+        ],
+        [
+         7.9,
+         8.4
+        ],
+        [
+         8.3,
+         9.1
+        ],
+        [
+         8.2,
+         10.0
+        ],
+        [
+         7.5,
+         10.4
+        ],
+        [
+         6.6,
+         10.3
+        ]
+       ],
+       [
+        [
+         27.8,
+         10.5
+        ],
+        [
+         27.0,
+         10.1
+        ],
+        [
+         26.6,
+         9.4
+        ],
+        [
+         27.0,
+         8.6
+        ],
+        [
+         27.8,
+         8.3
+        ],
+        [
+         28.5,
+         8.6
+        ],
+        [
+         28.9,
+         9.4
+        ],
+        [
+         28.5,
+         10.1
+        ],
+        [
+         27.8,
+         10.5
+        ]
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "file": "12_rod_sockets.stl",
+    "name": "Rod socket block",
+    "checks": "Each carbon tube slides into its socket with room for epoxy, in a bore printed standing up and one printed lying down (the two ways the cage nodes print them), at the depth and wall the build uses.",
+    "mates": null,
+    "material": "pctg",
+    "size": [
+     35.4,
+     33.2,
+     20.0
+    ],
+    "grams": 8.47,
+    "solid": "PASS",
+    "confirmed": true,
+    "top": [
+     {
+      "ext": [
+       [
+        0.0,
+        20.8
+       ],
+       [
+        0.0,
+        33.2
+       ],
+       [
+        35.4,
+        33.2
+       ],
+       [
+        35.4,
+        0.0
+       ],
+       [
+        8.5,
+        0.0
+       ],
+       [
+        8.5,
+        7.4
+       ],
+       [
+        19.5,
+        7.4
+       ],
+       [
+        19.5,
+        10.4
+       ],
+       [
+        7.4,
+        10.4
+       ],
+       [
+        7.4,
+        17.8
+       ],
+       [
+        19.5,
+        17.8
+       ],
+       [
+        19.5,
+        20.8
+       ],
+       [
+        0.0,
+        20.8
+       ]
+      ],
+      "holes": []
+     }
+    ],
+    "side": [
+     {
+      "ext": [
+       [
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        12.4
+       ],
+       [
+        20.0,
+        12.4
+       ],
+       [
+        20.0,
+        2.0
+       ],
+       [
+        23.0,
+        2.0
+       ],
+       [
+        23.0,
+        20.0
+       ],
+       [
+        35.4,
+        20.0
+       ],
+       [
+        35.4,
+        0.0
+       ],
+       [
+        0.0,
+        0.0
+       ]
+      ],
+      "holes": []
+     }
+    ]
+   },
+   {
+    "file": "13_dome_seat.stl",
+    "name": "Dome seat (node T0)",
+    "checks": "The crush dome's pocket (coupon 14) sits down on the cone boss with its foot flat on the ring, for a dry fit and then the 770 primer and 401 CA bond (this seat's half-angle 60 deg is used by 8 of the 17 domes).",
+    "mates": null,
+    "material": "pctg",
+    "size": [
+     16.1,
+     16.1,
+     9.8
+    ],
+    "grams": 1.03,
+    "solid": "PASS",
+    "confirmed": true,
+    "top": [
+     {
+      "ext": [
+       [
+        0.4,
+        5.6
+       ],
+       [
+        0.0,
+        8.5
+       ],
+       [
+        0.9,
+        11.8
+       ],
+       [
+        1.7,
+        13.0
+       ],
+       [
+        2.1,
+        13.5
+       ],
+       [
+        2.6,
+        13.9
+       ],
+       [
+        2.7,
+        14.1
+       ],
+       [
+        2.7,
+        14.1
+       ],
+       [
+        3.1,
+        14.4
+       ],
+       [
+        3.2,
+        14.5
+       ],
+       [
+        3.7,
+        14.9
+       ],
+       [
+        4.3,
+        15.2
+       ],
+       [
+        5.6,
+        15.7
+       ],
+       [
+        6.2,
+        15.9
+       ],
+       [
+        6.4,
+        15.9
+       ],
+       [
+        7.1,
+        16.1
+       ],
+       [
+        9.0,
+        16.1
+       ],
+       [
+        11.8,
+        15.2
+       ],
+       [
+        14.1,
+        13.4
+       ],
+       [
+        15.7,
+        10.5
+       ],
+       [
+        16.1,
+        7.1
+       ],
+       [
+        15.2,
+        4.3
+       ],
+       [
+        13.1,
+        1.7
+       ],
+       [
+        10.5,
+        0.4
+       ],
+       [
+        9.9,
+        0.2
+       ],
+       [
+        9.7,
+        0.2
+       ],
+       [
+        9.2,
+        0.1
+       ],
+       [
+        9.0,
+        0.1
+       ],
+       [
+        7.1,
+        0.1
+       ],
+       [
+        4.3,
+        0.9
+       ],
+       [
+        2.0,
+        2.7
+       ],
+       [
+        0.4,
+        5.6
+       ]
+      ],
+      "holes": []
+     }
+    ],
+    "side": [
+     {
+      "ext": [
+       [
+        0.9,
+        1.5
+       ],
+       [
+        0.0,
+        1.5
+       ],
+       [
+        0.0,
+        3.7
+       ],
+       [
+        2.0,
+        3.7
+       ],
+       [
+        8.1,
+        9.8
+       ],
+       [
+        14.1,
+        3.7
+       ],
+       [
+        16.1,
+        3.7
+       ],
+       [
+        16.1,
+        1.5
+       ],
+       [
+        15.9,
+        1.5
+       ],
+       [
+        14.1,
+        1.5
+       ],
+       [
+        13.9,
+        0.0
+       ],
+       [
+        2.2,
+        0.0
+       ],
+       [
+        2.0,
+        1.5
+       ],
+       [
+        0.9,
+        1.5
+       ]
+      ],
+      "holes": []
+     }
+    ]
+   },
+   {
+    "file": "14_dome.stl",
+    "name": "Crush dome R 20, 60 deg (as node T0)",
+    "checks": "The dome prints crown up on its foot ring with no supports, and its pocket seats on the cone boss of coupon 13.",
+    "mates": null,
+    "material": "tpu_foam",
+    "size": [
+     32.4,
+     32.4,
+     16.5
+    ],
+    "grams": 8.93,
+    "solid": "PASS",
+    "confirmed": true,
+    "top": [
+     {
+      "ext": [
+       [
+        0.0,
+        15.5
+       ],
+       [
+        0.1,
+        18.3
+       ],
+       [
+        1.2,
+        22.4
+       ],
+       [
+        2.5,
+        24.9
+       ],
+       [
+        4.3,
+        27.2
+       ],
+       [
+        6.3,
+        29.1
+       ],
+       [
+        8.7,
+        30.6
+       ],
+       [
+        12.7,
+        32.1
+       ],
+       [
+        15.5,
+        32.4
+       ],
+       [
+        18.3,
+        32.3
+       ],
+       [
+        21.1,
+        31.7
+       ],
+       [
+        24.9,
+        29.9
+       ],
+       [
+        27.2,
+        28.2
+       ],
+       [
+        29.1,
+        26.1
+       ],
+       [
+        30.6,
+        23.7
+       ],
+       [
+        32.1,
+        19.7
+       ],
+       [
+        32.4,
+        16.9
+       ],
+       [
+        32.3,
+        14.1
+       ],
+       [
+        31.2,
+        10.0
+       ],
+       [
+        29.9,
+        7.5
+       ],
+       [
+        28.2,
+        5.3
+       ],
+       [
+        26.1,
+        3.3
+       ],
+       [
+        23.7,
+        1.8
+       ],
+       [
+        19.7,
+        0.4
+       ],
+       [
+        16.9,
+        0.0
+       ],
+       [
+        14.1,
+        0.1
+       ],
+       [
+        10.0,
+        1.2
+       ],
+       [
+        7.5,
+        2.5
+       ],
+       [
+        5.3,
+        4.3
+       ],
+       [
+        3.3,
+        6.3
+       ],
+       [
+        1.2,
+        10.0
+       ],
+       [
+        0.4,
+        12.7
+       ],
+       [
+        0.0,
+        15.5
+       ]
+      ],
+      "holes": []
+     }
+    ],
+    "side": [
+     {
+      "ext": [
+       [
+        1.2,
+        9.7
+       ],
+       [
+        4.4,
+        12.6
+       ],
+       [
+        8.2,
+        14.8
+       ],
+       [
+        12.8,
+        16.2
+       ],
+       [
+        14.8,
+        16.4
+       ],
+       [
+        16.2,
+        16.5
+       ],
+       [
+        17.2,
+        16.5
+       ],
+       [
+        22.0,
+        15.7
+       ],
+       [
+        26.0,
+        14.0
+       ],
+       [
+        29.5,
+        11.4
+       ],
+       [
+        32.4,
+        8.2
+       ],
+       [
+        24.3,
+        0.0
+       ],
+       [
+        8.2,
+        0.0
+       ],
+       [
+        0.0,
+        8.2
+       ],
+       [
+        1.2,
+        9.7
+       ]
+      ],
+      "holes": []
+     }
+    ]
+   }
+  ],
+  "missing": [
+   {
+    "part": "EMAX ECO II 2004",
+    "dimension": "thread depth in the motor base (M2 x 5 through the pad leaves this much)",
+    "value": 2.5,
+    "why": "design.py pod note ('M2 x 5'); no maker number in the repo",
+    "coupon": "Motor pad (pod 1)"
+   },
+   {
+    "part": "EMAX ECO II 2004",
+    "dimension": "boss or clip under the base (the pad's shaft relief, diameter; 3.0 deep)",
+    "value": 7.2,
+    "why": "design.py pod shaft relief; no maker drawing in the repo",
+    "coupon": "Motor pad (pod 1)"
+   },
+   {
+    "part": "EMAX ECO II 2004",
+    "dimension": "bell diameter (the pad stays inside it)",
+    "value": 24.6,
+    "why": "design.py MOTOR_R; nox/dimensions.md M (mounting interfaces of bought parts, 22 Oct research) Q6 open (listings give 24.7 x 19.2 without saying which is the diameter)",
+    "coupon": "Motor pad (pod 1)"
+   },
+   {
+    "part": "M2 screw",
+    "dimension": "head room under the pad (probe diameter; 2.2 deep)",
+    "value": 4.0,
+    "why": "a probe, not a screw: measure your M2 heads",
+    "coupon": "Motor pad (pod 1)"
+   },
+   {
+    "part": "MicoAir743 AIO",
+    "dimension": "grommet height under the board (the build sets the board straight on the posts)",
+    "value": 0.0,
+    "why": "nox/dimensions.md M (mounting interfaces of bought parts, 22 Oct research) Q1 open: grommet size not published",
+    "coupon": "FC mount (core deck)"
+   },
+   {
+    "part": "MicoAir743 AIO",
+    "dimension": "tallest part on the board's underside (room over the grid bars)",
+    "value": 0.2,
+    "why": "not in the repo (design.py: grid top 0.2 under the post tops)",
+    "coupon": "FC mount (core deck)"
+   },
+   {
+    "part": "MicoAir MTF-02P",
+    "dimension": "plug position and side (a plug on the board's back would stop it taping flat)",
+    "value": null,
+    "why": "not in the repo",
+    "coupon": "Flow sensor shelf (core)"
+   },
+   {
+    "part": "Arducam 12MP USB (metal case)",
+    "dimension": "case width (the arms are 37.20 apart)",
+    "value": 36.0,
+    "why": "duet/baseline/scout_v5.assembly.json camera row ('36 square, 18 deep (E)'); design.py CAM",
+    "coupon": "Camera cradle (whole part)"
+   },
+   {
+    "part": "Arducam 12MP USB (metal case)",
+    "dimension": "case height",
+    "value": 36.0,
+    "why": "duet/baseline/scout_v5.assembly.json camera row ('36 square, 18 deep (E)'); design.py CAM",
+    "coupon": "Camera cradle (whole part)"
+   },
+   {
+    "part": "Arducam 12MP USB (metal case)",
+    "dimension": "case depth (v5 said 18)",
+    "value": 19.5,
+    "why": "duet/baseline/scout_v5.assembly.json camera row ('36 square, 18 deep (E)'); design.py CAM",
+    "coupon": "Camera cradle (whole part)"
+   },
+   {
+    "part": "Arducam 12MP USB (metal case)",
+    "dimension": "case screw holes (the cradle has none: the case is not fixed)",
+    "value": null,
+    "why": "not in the repo",
+    "coupon": "Camera cradle (whole part)"
+   },
+   {
+    "part": "SG90 servo",
+    "dimension": "horn and its screw on the cradle's left arm (not drawn)",
+    "value": null,
+    "why": "design.py tilt servo envelope; the SG90 datasheet is linked in duet/research/propulsion_and_parts.md ref 39, its numbers are not in the repo",
+    "coupon": "Camera cradle (whole part)"
+   },
+   {
+    "part": "SG90 servo",
+    "dimension": "body as placed, along x (the build's envelope is 18.0 x 22.8 x 34.5)",
+    "value": 18.0,
+    "why": "design.py tilt servo envelope; the SG90 datasheet is linked in duet/research/propulsion_and_parts.md ref 39, its numbers are not in the repo",
+    "coupon": "Head frame (whole part)"
+   },
+   {
+    "part": "SG90 servo",
+    "dimension": "output shaft on the tilt axis (height over the saddle)",
+    "value": 22.0,
+    "why": "design.py tilt servo envelope; the SG90 datasheet is linked in duet/research/propulsion_and_parts.md ref 39, its numbers are not in the repo",
+    "coupon": "Head frame (whole part)"
+   },
+   {
+    "part": "SG90 servo",
+    "dimension": "ear screws (the saddle is flat, none drawn)",
+    "value": null,
+    "why": "design.py tilt servo envelope; the SG90 datasheet is linked in duet/research/propulsion_and_parts.md ref 39, its numbers are not in the repo",
+    "coupon": "Head frame (whole part)"
+   },
+   {
+    "part": "4S 1500 pack",
+    "dimension": "height (top plate to sole)",
+    "value": 32.0,
+    "why": "nox/dimensions.md A (bought hardware, Scout) gives 70 x 32 x 33 (P) without saying which side is the height; the build takes it 32 tall",
+    "coupon": "Cartridge front end: snap arm, Cartridge rear end: snap arm and XT60 pocket"
+   },
+   {
+    "part": "4S 1500 pack",
+    "dimension": "width (between the end wall's sides)",
+    "value": 33.0,
+    "why": "nox/dimensions.md A (bought hardware, Scout) (as above; the build takes it 33 wide)",
+    "coupon": "Cartridge front end: snap arm, Cartridge rear end: snap arm and XT60 pocket"
+   },
+   {
+    "part": "XT60 (pack lead)",
+    "dimension": "body height from the plate to the face",
+    "value": 16.0,
+    "why": "design.py SWAP plug; no maker number in the repo",
+    "coupon": "Cartridge rear end: snap arm and XT60 pocket"
+   },
+   {
+    "part": "XT60 (pack lead)",
+    "dimension": "solder cups and lead exit under the plug (the plate's lead cut)",
+    "value": null,
+    "why": "design.py; not in the repo",
+    "coupon": "Cartridge rear end: snap arm and XT60 pocket"
+   },
+   {
+    "part": "XT60E1-M",
+    "dimension": "flange screw size (holes drawn 2.2)",
+    "value": 2.0,
+    "why": "nox/dimensions.md M (mounting interfaces of bought parts, 22 Oct research) Q19 open: screw size not in the Amass sheet",
+    "coupon": "Core rear holder: XT60E1-M and rear keeper"
+   },
+   {
+    "part": "XT60E1-M",
+    "dimension": "body behind the flange (cutout drawn 8.7 x 16.1)",
+    "value": 15.5,
+    "why": "nox/dimensions.md M (mounting interfaces of bought parts, 22 Oct research) Q19 open: panel cutout not in the Amass sheet",
+    "coupon": "Core rear holder: XT60E1-M and rear keeper"
+   },
+   {
+    "part": "XT60 pair",
+    "dimension": "engaged depth when the barbs click",
+    "value": 6.0,
+    "why": "design.py SWAP engaged; not in the repo",
+    "coupon": "Core rear holder: XT60E1-M and rear keeper"
+   }
+  ]
  }
 }
