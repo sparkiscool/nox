@@ -1,0 +1,23 @@
+09:22:49 queue ['core', 'head', 'B3', 'B1', 'T0', 'T2', 'B7', 'pod1', 'pod2', 'B0', 'B2', 'M1', 'M3', 'M7', 'cradle'], deadline 13:30 UTC, slots 2-3, memory budget 12.4 GB
+09:22:49 core: slot 1 of 2 (load 7.9)
+09:22:49 core: smoke (h 3.0, backend mg)
+09:23:19 head: slot 2 of 2 (load 7.3)
+09:23:19 head: queue worker error TypeError: 'NoneType' object is not subscriptable
+09:23:49 B3: slot 2 of 2 (load 6.3)
+09:23:49 B3: smoke (h 2.0, backend mg)
+09:26:39 B1: slot 3 of 3 (load 2.4)
+09:26:39 B1: smoke (h 1.5, backend mg)
+09:40:32 B3: smoke 947 s, 50.37 / 60.7 s per it, peak 0.9 GB, est {'low': 2373, 'mid': 3586, 'high': 4647} s, smoke gate True accepted True 
+09:40:32 B3: full run, time limit 5576 s, ends by 11:25 UTC (waiting work 6.2 h on 3 slots, 3.6 h left)
+09:57:45 B1: smoke 1830 s, 41.3 / 162.82 s per it, peak 0.74 GB, est {'low': 5373, 'mid': 8063, 'high': 10630} s, smoke gate True accepted False 
+09:57:45 B1: full run, time limit 12014 s, ends by 13:29 UTC (waiting work 7.5 h on 3 slots, 3.3 h left)
+10:02:40 queue ['core', 'head', 'T0', 'T2', 'B7', 'pod1', 'pod2', 'B0', 'B2', 'M1', 'M3', 'M7', 'cradle', 'B1'], deadline 13:30 UTC, slots 2-3, memory budget 12.4 GB
+10:15:41 core: slot 3 of 3 (load 2.4)
+10:34:29 core: smoke stopped by hand: multigrid CG hit 300 iterations (residual 2.3) and the beta-16 field split into 81 bodies (80 drawn bodies outside the main one) at h 3.0; core is out of pass 1 (setup to fix in pass 2)
+10:34:30 queue ['head', 'T0', 'T2', 'B7', 'pod1', 'pod2', 'B0', 'B2', 'M1', 'M3', 'M7', 'cradle', 'B1'], deadline 13:30 UTC, slots 2-3, memory budget 12.4 GB
+10:34:30 head: slot 2 of 2 (load 6.5)
+10:34:30 head: smoke (h 1.8, backend mg)
+10:36:56 multigrid off (CG diverged: residuals to 12 on B3 pass 1, 8.8 B1, 5.0 head): B3 full, head smoke stopped; every part direct; head h 2.0
+10:36:57 queue ['head', 'B3', 'T0', 'T2', 'B7', 'pod1', 'pod2', 'B0', 'B2', 'M1', 'M3', 'M7', 'cradle', 'B1'], deadline 13:30 UTC, slots 2-3, memory budget 12.4 GB
+10:37:17 head: slot 2 of 2 (load 9.5)
+10:37:17 head: smoke (h 2.0, backend direct)
