@@ -6,7 +6,9 @@ first, detached:
 A part whose smoke is refused, ends with no summary or reads an early fail gets no full run (its setup is fixed first). The full run's
 time limit is TL[part] (s, DEFAULT), the engine's own stage limits otherwise (no caps, pass 4). Slots (DEFAULT 3 of the box's 4
 cores): a run starts only while the estimated peaks of the running ones and its own, x 1.15, stay under 75 % of the RAM. Extra
-arguments after -- go to every topo_run.py call (e.g. --set name=value, --gen-scale 1.1).
+arguments after -- go to every topo_run.py call (e.g. --set name=value, --gen-scale 1.1). An item may name its own pass and
+arguments, part@pass or part@pass@--gen-scale=1.1 (comma-separated arguments; --smoke-only: no full run); topo_run.py processes this queue did not start count
+against the slots (a queue restarted while the last one's runs finish).
 """
 import os, sys, json, time, argparse, subprocess, threading
 
@@ -47,20 +49,31 @@ def main():
     ap.add_argument("--tag", default="")
     a, extra = ap.parse_known_args()
     extra = [x for x in extra if x != "--"]
-    queue = [p for p in ORDER if not a.parts or p in a.parts] + [p for p in a.parts if p not in ORDER]
+    items = {}
+    for it in a.parts:
+        f = it.split("@")
+        items[f[0]] = (f[1] if len(f) > 1 and f[1] else a.pas, [x.replace("=", " ", 1).split(" ") for x in f[2].split(",")] if len(f) > 2 else [])
+    names = list(items) if items else list(ORDER)
+    queue = names if a.parts else list(ORDER)          # named items run in the order given (core and B3 last, 3 Dec)
+    for p in queue:
+        items.setdefault(p, (a.pas, []))
     active, peaks = {}, {}
     limit = 0.75 * ram_gb()
     log(f"queue {queue}, pass {a.pas}, {a.slots} slots, memory budget {limit:.1f} GB, extra {extra}")
     tagargs = ["--tag", a.tag] if a.tag else []
 
     def run(p):
+        pas, own = items[p]
+        own = [x for kv in own for x in kv]
+        smoke_only = "--smoke-only" in own                 # an item's own --smoke-only: its smoke and no full run (a part whose
+        own = [x for x in own if x != "--smoke-only"]      # geometry is about to change: core and B3 while the rod pass runs)
         try:
             if not a.no_smoke:
                 log(f"{p}: smoke")
                 t0 = time.time()
-                subprocess.run([sys.executable, os.path.join(HERE, "topo_run.py"), p, "--pass", a.pas, "--smoke"] + tagargs + extra, cwd=ROOT,
-                               env=ENV, stdout=subprocess.DEVNULL, stderr=open(os.path.join(RUNS, f"_{p}_{a.pas}_smoke.err"), "w"))
-                s = summ(p, a.pas + "_smoke" + ("_" + a.tag if a.tag else ""))
+                subprocess.run([sys.executable, os.path.join(HERE, "topo_run.py"), p, "--pass", pas, "--smoke"] + tagargs + extra + own, cwd=ROOT,
+                               env=ENV, stdout=subprocess.DEVNULL, stderr=open(os.path.join(RUNS, f"_{p}_{pas}_smoke.err"), "w"))
+                s = summ(p, pas + "_smoke" + ("_" + a.tag if a.tag else ""))
                 if not s or s.get("status") in ("refused", "early_fail", "mem_refused"):
                     log(f"{p}: smoke {'wrote no summary' if not s else s.get('status')}: {str((s or {}).get('fail') or '')[:200]}; no full run")
                     return
@@ -69,12 +82,15 @@ def main():
                 log(f"{p}: smoke {round(time.time() - t0)} s, peak {s.get('peak_gb')} GB, gate {((s.get('gate') or {}).get('gate') or {}).get('ok')}, "
                     f"mass {s.get('mass_drawn_g')} -> {s.get('mass_topo_g')} g, worst {s.get('worst_drawn')} -> {s.get('worst_topo')}, "
                     f"accept_fail {s.get('accept_fail')}")
+            if smoke_only:
+                log(f"{p}: smoke only (no full run)")
+                return
             tl = TL.get(p, TL_DEFAULT)
             log(f"{p}: full run, time limit {tl} s")
             t0 = time.time()
-            subprocess.run([sys.executable, os.path.join(HERE, "topo_run.py"), p, "--pass", a.pas, "--time-limit", str(tl)] + tagargs + extra,
-                           cwd=ROOT, env=ENV, stdout=subprocess.DEVNULL, stderr=open(os.path.join(RUNS, f"_{p}_{a.pas}.err"), "w"))
-            s = summ(p, a.pas + ("_" + a.tag if a.tag else "")) or {}
+            subprocess.run([sys.executable, os.path.join(HERE, "topo_run.py"), p, "--pass", pas, "--time-limit", str(tl)] + tagargs + extra + own,
+                           cwd=ROOT, env=ENV, stdout=subprocess.DEVNULL, stderr=open(os.path.join(RUNS, f"_{p}_{pas}.err"), "w"))
+            s = summ(p, pas + ("_" + a.tag if a.tag else "")) or {}
             log(f"{p}: full {round(time.time() - t0)} s, accepted {s.get('accepted')}, mass {s.get('mass_drawn_g')} -> {s.get('mass_topo_g')} g, "
                 f"worst {s.get('worst_drawn')} -> {s.get('worst_topo')}, mirror {(s.get('mirror') or {}).get('max_mm')}, "
                 f"accept_fail {s.get('accept_fail')} {str(s.get('fail') or '')[:160]}")
@@ -85,8 +101,12 @@ def main():
             with lock:
                 active.pop(p, None); peaks.pop(p, None)
 
+    def outside():
+        r = subprocess.run(["pgrep", "-f", "duet/scout/topo_run.py"], capture_output=True, text=True)
+        return max(0, len(r.stdout.split()) - len(active))
+
     while queue or active:
-        if queue and len(active) < a.slots:
+        if queue and len(active) + outside() < a.slots:
             p = queue[0]
             need = PEAK.get(p, 1.2)
             if not active or (sum(peaks.values()) + need) * 1.15 <= limit:

@@ -42,6 +42,8 @@ PASS_BUMPER = False      # pass 2 sets it (--bumper): the node seats from duet/l
 # construction, its index the drawn one's plus build noise. Pass 4 draws the interfaces only (collars, the seat, the pad) and the
 # engine grows the hub; the mass target is the drawn part's own (equal mass, topo_run.py); walls and the mirror below.
 V4 = False
+STAR_GROW_V5 = 5.0       # pass 5: a node's room round each collar (was 3.0: the bumper nodes read 30 to 35 % room, under the 35 % rule)
+STAR_BALL_V5 = 0.65      # pass 5: the node's hub ball, x its longest socket reach (was 0.55)
 V5 = False               # pass 5 (3 Dec): v4 + the head and cradle from mounts.head, the core held to the bed, the print pose
 WALL_MIN = 2.6           # DEFAULT pass 4: every drawn collar / ring wall at least this (the 2.0 wall rule, read by solid_check at
 #                          erode 1.0, plus 0.6: a 2.4 wall keeps a 0.4 core there, 1.6 voxels, and parts of it split off)
@@ -235,10 +237,11 @@ def star_room(G, c, socks, drawn):
     collar grown 3 mm and the hub ball, the ball (0.55 x the longest socket reach, at least 9), and each other drawn body's hull
     with the ball (the seat, the pad)"""
     reach = max(q["stop"] + q["depth"] for q in socks.values())
-    ball = G.sphere(c, max(9.0, 0.55 * reach))
+    gr, bk = (STAR_GROW_V5, STAR_BALL_V5) if V5 else (3.0, 0.55)
+    ball = G.sphere(c, max(9.0, bk * reach))
     parts = [ball]
     for q in socks.values():
-        parts.append(G.hull([ball, G.cyl(q["c"] + q["u"] * max(q["stop"] - 2.0, 0.0), q["c"] + q["u"] * (q["stop"] + q["depth"]), q["ro"] + 3.0)]))
+        parts.append(G.hull([ball, G.cyl(q["c"] + q["u"] * max(q["stop"] - 2.0, 0.0), q["c"] + q["u"] * (q["stop"] + q["depth"]), q["ro"] + gr)]))
     return U(parts + [U([d, ball]).hull() for d in drawn])
 
 
@@ -726,6 +729,13 @@ def main():
     a.v4 = a.v4 or a.v5
     V4 = a.v4
     PASS_BUMPER = a.bumper or a.pass3 or a.v4
+    # pass 5 fix (3 Dec): run as a script this module is __main__, and topo_prep_big's `import duet.scout.topo_prep as TP` loaded
+    # a second copy with V4 = V5 = False, so passes 4 and 5 set the core, head and cradle up without their v4 / v5 changes (the
+    # core's 2.0 patches and full node solids, the old head). One module from here on, its flags on any copy already loaded.
+    me = sys.modules[__name__]
+    other = sys.modules.setdefault("duet.scout.topo_prep", me)
+    if other is not me:
+        other.V4, other.V5, other.PASS_BUMPER = V4, V5, PASS_BUMPER
     if a.v4:
         a.pass3 = True
     if a.pass3:

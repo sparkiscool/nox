@@ -36,6 +36,7 @@ H_DEFAULT.update(LEDL1=0.8, LEDL2=0.8)   # pass 4: the LED clips (a 3 mm rod's C
 # converged. Pass 4 draws interfaces only (topo_prep.py --v4) and sets the generated volume so the part weighs what the drawn part
 # does: gen = drawn part - interfaces, both exact (setup.json orig_mm3 - drawn_net_mm3), times GEN_SCALE; no stage caps.
 GEN_SCALE = 1.0
+BOUND_SHARE = 0.10        # pass 5: drawn part less interfaces under this share of it = interface-bound
 GEN_FLOOR = 0.15          # cm3: a part whose interfaces are nearly all of it still gets this much to join them (pods, the LED clips)
 NEAR_SYM = ("core", "head", "cradle")    # centre parts whose interfaces are not mirrored (held parts, the servo / pin sides): near_sym
 SKIN_V4 = 2.8             # the organic finish's functional skin (engine 2.5): the WALL_MIN collars (2.6) stay whole as skins
@@ -191,7 +192,13 @@ def main():
         h, gen = s0["h"], s0["gen_cm3"]
     if not gen and js.get("v4"):      # pass 4: equal mass (the drawn part less its interfaces, exact), GEN_FLOOR at least; the drawn part
         ref = js.get("ref_mm3") or js["orig_mm3"]     # at the wall rule (ref) is the acceptance's mass limit only, never the target
-        gen = round(max((js["orig_mm3"] - js["drawn_net_mm3"]) / 1000.0, GEN_FLOOR) * (a.gen_scale or GEN_SCALE), 3)
+        g0 = (js["orig_mm3"] - js["drawn_net_mm3"]) / 1000.0
+        if js.get("v5") and g0 < BOUND_SHARE * js["orig_mm3"] / 1000.0:
+            # pass 5: an interface-bound part (its interfaces at the wall rule are all or nearly all of the drawn part: the nodes, pods,
+            # LED clips) at equal mass with the drawn part brought to the wall rule (ref), so the engine gets the drawn hub's volume
+            g0 = max(g0, (ref - js["drawn_net_mm3"]) / 1000.0)
+            log(f"interface-bound: equal mass with the wall-rule reference ({ref:.0f} mm3)")
+        gen = round(max(g0, GEN_FLOOR) * (a.gen_scale or GEN_SCALE), 3)
         log(f"gen (equal mass): drawn part {js['orig_mm3']:.0f} mm3 ({ref:.0f} at the wall rule), interfaces {js['drawn_net_mm3']:.0f} "
             f"(exact), room {js.get('room_mm3', 0):.0f} -> {gen} cm3 (x {a.gen_scale or GEN_SCALE})")
     if not gen:                       # DEFAULT: the drawn part's volume less the interfaces as the grid holds them, at least 10 % of the room
