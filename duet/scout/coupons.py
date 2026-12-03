@@ -15,6 +15,12 @@ and its tag (P measured, spec maker datasheet or drawing, listing store page, E 
 one is P or spec.
 
 Run (repo root): python3 -m duet.scout.coupons  -> duet/scout/coupons/<nn>_<name>.stl, coupons.json, README.md
+Coupons are numbered in build order; a text names another coupon as {#key}, filled with its number when written. Files left in
+coupons/ from an earlier set (a coupon that went with its part) are removed.
+
+The strap build (step 14, Spark 3 Dec: the pack on a velcro strap, slid in from below) has no cartridge: the six latch, cone and
+XT60 coupons go and one strap-tray coupon takes their place (the tray's front end with the strap's channel, and the XT60
+panel plate).
 """
 import json, os, subprocess, sys
 import numpy as np
@@ -185,13 +191,16 @@ def build_coupons():
     rows = {r["name"]: r for r in a["parts"]}
     stale = []
     for name in ("motor pod 1", "core", "pack cartridge", "head frame", "camera cradle", "node T0"):   # the files are this build
+        if name not in rows:
+            continue
         if abs(abs(part_mesh(rows, name).volume) - abs(D.solids[name].volume)) > 1e-3 * abs(D.solids[name].volume):
             stale.append(name)
     C = p["CORE"]
     x0, x1, cy, z0, z1 = S.core_x0(p), C["x1"], C["y"], C["z0"], C["z1"]
     xs, L, W, zt, zb, walls, SW = S.swap_geom(p)
     core = part_mesh(rows, "core"); core_m = to_mf(core)
-    cart = part_mesh(rows, "pack cartridge"); cart_m = to_mf(cart)
+    if not S.STRAP:
+        cart = part_mesh(rows, "pack cartridge"); cart_m = to_mf(cart)
     out = []
 
     # 01 motor pad: pod 1's pad with every hole, what sits within the screw heads' depth under it, and one arm socket
@@ -324,7 +333,7 @@ def build_coupons():
         solid=to_mf(part_mesh(rows, "head frame")),
         checks="The SG90 sits on the saddle with its shaft on the cradle's pivot line, the M2 pin fits the cheek, and the 6 x 4 "
                "boom and the two 3.175 truss tubes slide into their sockets for the epoxy fit.",
-        mates="SG90 servo, M2 pivot pin, 6 x 4 carbon tube (boom), 3.175 x 1.83 carbon tube (truss rods), camera cradle (coupon 04)",
+        mates="SG90 servo, M2 pivot pin, 6 x 4 carbon tube (boom), 3.175 x 1.83 carbon tube (truss rods), camera cradle (coupon {#camera_cradle})",
         cut="the whole part (it is all mounting feature)",
         dims=[dim("SG90 servo", "body as placed, along x (the build's envelope is %.1f x %.1f x %.1f)" % tuple(shi - slo), shi[0] - slo[0], SRC["sg90"], "E"),
               dim("SG90 servo", "output shaft on the tilt axis (height over the saddle)", cam["zc"] - slo[2], SRC["sg90"], "E"),
@@ -333,89 +342,131 @@ def build_coupons():
               dim("carbon tube 3.175 x 1.83", "outside diameter (socket bore %.2f)" % SECTIONS["c_struct"]["bore"], p["CARBON"]["struct"]["od"], SRC["tube"], "spec"),
               dim("M2 pin", "pin diameter (hole 2.2)", 2.0, "M2 nominal", "spec")]))
 
-    # 06 / 07 front latch: the cartridge's front end wall with its snap arm, barb and tab; the core's front keeper bar
-    g, t_, b_, kh, zc = SW["gap"], SW["arm_t"], SW["barb"], SW["keep_h"], SW["z_catch"]
-    pack = [dim("4S 1500 pack", "length", L, SRC["dimA"], "P"),
-            dim("4S 1500 pack", "height (top plate to sole)", p["PACK"]["H"], SRC["dimA"] + " gives 70 x 32 x 33 (P) without saying which side is the height; the build takes it 32 tall", "E"),
-            dim("4S 1500 pack", "width (between the end wall's sides)", W, SRC["dimA"] + " (as above; the build takes it 33 wide)", "E")]
-    xw = walls[1]
-    region = G.box([xs + L / 2 - 7.5, -W, zb - 10.0], [xw + 20.0, W, zt + 20.0])
-    out.append(dict(
-        key="cartridge_front_latch", name="Cartridge front end: snap arm", parent="pack cartridge", material="pctg",
-        solid=intersect(cart_m, region),
-        checks="The snap arm's barb rides over the core's front keeper (coupon 07) and clicks, holds when pulled, and lets go when "
-               "the thumb tab is pushed in; the pack's end slides in between the top plate and the sole.",
-        mates="core front keeper (coupon 07), 4S 1500 pack end",
-        cut="the front end wall, its snap arm, barb and thumb tab, and 7.5 mm of the top plate and the sole",
-        dims=pack))
-    xb = xw + g + t_                                               # the arm's outer face; the keeper starts 0.5 beyond it
-    region = G.box([xb, -cy - 0.5, zc - kh - 0.5], [xb + b_ + 4.5, cy + 0.5, z0 + 6.0])
-    out.append(dict(
-        key="core_front_keeper", name="Core front keeper", parent="core", material="pctg", solid=intersect(core_m, region),
-        checks="The keeper bar is where the front snap arm (coupon 06) catches: the barb clicks over it and its catch face sits flat on top.",
-        mates="cartridge front end (coupon 06)",
-        cut="the front keeper bar, its two posts, and the rails and floor they hang from",
-        dims=[]))
+    if S.STRAP:
+        # the strap tray's front end (step 14): the front corner guides the pack slides up between, the front ceiling bar, the two
+        # ribs with the strap's channel between them, the floor they hang from, and the XT60's panel plate with its cutout and
+        # screw holes
+        PM, ST = D.extra["pack_mount"], p["STRAP"]
+        X1 = PM["pack_box"]["max"][0]; zt_ = PM["pack_box"]["max"][2]; xt = ST["xt"]
+        zg = zt_ - ST["guide"]
+        lo, hi = bought_box(rows, "XT60E1-M (drone side)")
+        variants = []
+        for top in (3.0, 2.0, 4.0, 5.0):
+            region = G.box([X1 - ST["end_bar"] - 2.0, -cy - 3.0, zg - 0.5], [hi[0] + 3.0, cy + 3.0, z0 + top])
+            variants.append((f"cut {top:g} mm over the floor's underside", intersect(core_m, region)))
+        xt_holes = [h for h in section_holes(core, [0, 0, z0 - 1.0], [0, 0, 1]) if 1.8 < h[1] < 2.6 and lo[0] - 2 <= h[0][0] <= hi[0] + 2]   # the two M2 holes (2.2)
+        xt_sp = round(float(np.linalg.norm(xt_holes[0][0] - xt_holes[1][0])), 2) if len(xt_holes) == 2 else None
+        cut_ = [h for h in section_holes(core, [0, 0, z0 - 1.0], [0, 0, 1]) if h[1] >= 4.0 and lo[0] - 2 <= h[0][0] <= hi[0] + 2]
+        cb = cut_[0][2].bounds if cut_ else None
+        SW = p["SWAP"]; fx, fy, fz = SW["xt_flange"]; px, py, pz = SW["plug"]
+        out.append(dict(
+            key="strap_tray_xt60", name="Strap tray front end and XT60 panel plate", parent="core", material="pctg", variants=variants,
+            checks="The pack's front end slides up between the two front corner guides (%.2f clear a side for the measured 32 wide "
+                   "pack, 1.0 for the listing's 35.5) onto the ceiling bar with "
+                   "the 1 mm anti-slip strip on it; the 20 mm strap threads through the channel between the ribs (%.0f wide) over the "
+                   "bar; the XT60E1-M screws up under the panel plate with its body through the cutout, and the pack's XT60 plugs "
+                   "into it from below." % (ST.get("c_y", ST["c"]), 2 * ST["rib_y"][0]),
+            mates="4S 1500 pack end, 20 mm hook-and-loop strap, 1 mm anti-slip strip, XT60E1-M panel plug and its 2 screws, the pack's XT60",
+            cut="the core's underside from behind the front ceiling bar to past the XT60 plate: the front corner guides, the bar, the "
+                "ribs and the channel, the floor and rails over them, the panel plate ({variant})",
+            measured=dict(screw_spacing_mm=xt_sp, screw_hole_d_mm=[round(h[1], 2) for h in xt_holes],
+                          xt60_cutout_mm=None if cb is None else [round(float(cb[2] - cb[0]), 2), round(float(cb[3] - cb[1]), 2)],
+                          guide_gap_mm=ST.get("c_y", ST["c"]), guides_apart_mm=round(2 * (PM["pack_box"]["max"][1] + ST.get("c_y", ST["c"])), 2),
+                          channel_mm=2 * ST["rib_y"][0]),
+            dims=[dim("4S 1500 pack", "width (between the guides)", PM["pack_box"]["max"][1] * 2, SRC["dimA"] + " gives 70 x 32 x 33 (P) without saying which side is the height; the Zeee listing (Amazon B07Y68JX7H, 70 x 35.5 x 36.5 L x W x H) puts the taller side as the height, so the build takes it 32 wide, and the guides stand 37.5 apart (the listing's 35.5 + 1 a side)", "E"),
+                  dim("4S 1500 pack", "height (strip to the strap under it)", p["PACK"]["H"], SRC["dimA"] + " (as above; the build takes it 33 tall; a taller pack takes more strap)", "E"),
+                  dim("hook-and-loop strap", "width", ST["w"], "design.py STRAP; parts list: to buy, no listing picked yet", "E"),
+                  dim("hook-and-loop strap", "thickness (the channel's depth over the bar)", ST["s_t"], "design.py STRAP; not measured", "E"),
+                  dim("XT60E1-M", "flange length", fy, SRC["dimM"] + " XT60 row ('flange 27.1 x 12.1 x 3.0')", "spec"),
+                  dim("XT60E1-M", "flange width", fx, SRC["dimM"], "spec"),
+                  dim("XT60E1-M", "flange screw spacing", SW["xt_screws"], SRC["dimM"], "spec", f"drawn {xt_sp} on the mesh" if xt_sp else None),
+                  dim("XT60E1-M", "flange screw size (holes drawn 2.2)", 2.0, SRC["dimM"] + " Q19 open: screw size not in the Amass sheet", "E"),
+                  dim("XT60E1-M", "body behind the flange (cutout drawn %.1f x %.1f)" % (px + 0.6, py + 0.6), py, SRC["dimM"] + " Q19 open: panel cutout not in the Amass sheet", "E"),
+                  dim("XT60 (pack lead)", "mating face", py, SRC["dimM"] + " XT60 row ('F face 15.5 x 8.1')", "spec")]))
+    else:
+        # 06 / 07 front latch: the cartridge's front end wall with its snap arm, barb and tab; the core's front keeper bar
+        g, t_, b_, kh, zc = SW["gap"], SW["arm_t"], SW["barb"], SW["keep_h"], SW["z_catch"]
+        pack = [dim("4S 1500 pack", "length", L, SRC["dimA"], "P"),
+                dim("4S 1500 pack", "height (top plate to sole)", p["PACK"]["H"], SRC["dimA"] + " gives 70 x 32 x 33 (P) without saying which side is the height; the build takes it 32 tall", "E"),
+                dim("4S 1500 pack", "width (between the end wall's sides)", W, SRC["dimA"] + " (as above; the build takes it 33 wide)", "E")]
+        xw = walls[1]
+        region = G.box([xs + L / 2 - 7.5, -W, zb - 10.0], [xw + 20.0, W, zt + 20.0])
+        out.append(dict(
+            key="cartridge_front_latch", name="Cartridge front end: snap arm", parent="pack cartridge", material="pctg",
+            solid=intersect(cart_m, region),
+            checks="The snap arm's barb rides over the core's front keeper (coupon {#core_front_keeper}) and clicks, holds when pulled, and lets go when "
+                   "the thumb tab is pushed in; the pack's end slides in between the top plate and the sole.",
+            mates="core front keeper (coupon {#core_front_keeper}), 4S 1500 pack end",
+            cut="the front end wall, its snap arm, barb and thumb tab, and 7.5 mm of the top plate and the sole",
+            dims=pack))
+        xb = xw + g + t_                                               # the arm's outer face; the keeper starts 0.5 beyond it
+        region = G.box([xb, -cy - 0.5, zc - kh - 0.5], [xb + b_ + 4.5, cy + 0.5, z0 + 6.0])
+        out.append(dict(
+            key="core_front_keeper", name="Core front keeper", parent="core", material="pctg", solid=intersect(core_m, region),
+            checks="The keeper bar is where the front snap arm (coupon {#cartridge_front_latch}) catches: the barb clicks over it and its catch face sits flat on top.",
+            mates="cartridge front end (coupon {#cartridge_front_latch})",
+            cut="the front keeper bar, its two posts, and the rails and floor they hang from",
+            dims=[]))
 
-    # 08 / 09 cone seat and guide fins: the cartridge's top plate with the female cone hub; the core's male cone and front fins
-    fin_x1 = xs + 25.0                                             # the front guide fins' front end (design.py swap_drone_side)
-    region = G.box([xs - 12.5, -W, zt - 0.5], [fin_x1 + 1.0, W, zt + 5.5])
-    out.append(dict(
-        key="cartridge_cone_hub", name="Cartridge cone hub plate", parent="pack cartridge", material="pctg",
-        solid=intersect(cart_m, region),
-        checks="The female cone hub drops onto the core's cone (coupon 09) and centres, and the top plate's edges slide between the "
-               "guide fins (0.2 a side) past their lead-ins.",
-        mates="core cone and fins (coupon 09)",
-        cut="the top plate from the hub to past the front guide fins, with the hub",
-        dims=[]))
-    yg = W / 2 + 2.0 + 0.2 + 2.0                                   # the fins' outer faces (design.py: 0.2 clear of the plate, 2.0 thick)
-    region = G.union([G.box([xs - 12.5, -cy - 0.5, zt - 3.5], [fin_x1 + 1.0, cy + 0.5, z0 + 6.0]),   # floor, rails, seat bar, cone
-                      G.box([xs - 12.5, -yg - 0.5, zt - 3.5], [fin_x1 + 1.0, yg + 0.5, z0 + 3.0])])  # the fins up to their tie into the
-                                                                   # rails (above that, outboard, is a keel tie's collar: left off)
-    out.append(dict(
-        key="core_cone_fins", name="Core cone and guide fins", parent="core", material="pctg", solid=intersect(core_m, region),
-        checks="The male cone under the floor seats in the cartridge's hub (coupon 08) and the front guide fins take the top plate in.",
-        mates="cartridge cone hub plate (coupon 08)",
-        cut="the core's floor, rails and seat bar round the cone, the cone, and the front pair of guide fins",
-        dims=[]))
+        # 08 / 09 cone seat and guide fins: the cartridge's top plate with the female cone hub; the core's male cone and front fins
+        fin_x1 = xs + 25.0                                             # the front guide fins' front end (design.py swap_drone_side)
+        region = G.box([xs - 12.5, -W, zt - 0.5], [fin_x1 + 1.0, W, zt + 5.5])
+        out.append(dict(
+            key="cartridge_cone_hub", name="Cartridge cone hub plate", parent="pack cartridge", material="pctg",
+            solid=intersect(cart_m, region),
+            checks="The female cone hub drops onto the core's cone (coupon {#core_cone_fins}) and centres, and the top plate's edges slide between the "
+                   "guide fins (0.2 a side) past their lead-ins.",
+            mates="core cone and fins (coupon {#core_cone_fins})",
+            cut="the top plate from the hub to past the front guide fins, with the hub",
+            dims=[]))
+        yg = W / 2 + 2.0 + 0.2 + 2.0                                   # the fins' outer faces (design.py: 0.2 clear of the plate, 2.0 thick)
+        region = G.union([G.box([xs - 12.5, -cy - 0.5, zt - 3.5], [fin_x1 + 1.0, cy + 0.5, z0 + 6.0]),   # floor, rails, seat bar, cone
+                          G.box([xs - 12.5, -yg - 0.5, zt - 3.5], [fin_x1 + 1.0, yg + 0.5, z0 + 3.0])])  # the fins up to their tie into the
+                                                                       # rails (above that, outboard, is a keel tie's collar: left off)
+        out.append(dict(
+            key="core_cone_fins", name="Core cone and guide fins", parent="core", material="pctg", solid=intersect(core_m, region),
+            checks="The male cone under the floor seats in the cartridge's hub (coupon {#cartridge_cone_hub}) and the front guide fins take the top plate in.",
+            mates="cartridge cone hub plate (coupon {#cartridge_cone_hub})",
+            cut="the core's floor, rails and seat bar round the cone, the cone, and the front pair of guide fins",
+            dims=[]))
 
-    # 10 / 11 rear latch and power plug: the cartridge's rear end with its snap arm and the pack XT60's pocket; the core's rear
-    # holder with the panel XT60E1-M's flange bosses and cutout and the rear keeper
-    xp, (px, py, pz) = S.swap_plug_x(p), SW["plug"]
-    xw = walls[-1]
-    region = G.box([xw - 20.0, -W, zb - 10.0], [xp + px / 2 + 2.75, W, zt + 20.0])
-    out.append(dict(
-        key="cartridge_rear_latch_xt60", name="Cartridge rear end: snap arm and XT60 pocket", parent="pack cartridge", material="pctg",
-        solid=intersect(cart_m, region),
-        checks="The pack's XT60 clamps upright in the pocket, its leads pass down through the plate, and with the rear snap arm "
-               "clicked onto the holder's keeper (coupon 11) the two XT60s are pushed fully together.",
-        mates="pack XT60 (female), core rear holder (coupon 11), 4S 1500 pack end",
-        cut="the rear end wall, its snap arm, barb and tab, the XT60 pocket, and the top plate and sole under it",
-        dims=pack + [dim("XT60 (pack lead)", "mating face, long side", py, SRC["dimM"] + " XT60 row ('F face 15.5 x 8.1')", "spec"),
-                     dim("XT60 (pack lead)", "mating face, short side", px, SRC["dimM"] + " XT60 row", "spec"),
-                     dim("XT60 (pack lead)", "body height from the plate to the face", pz, "design.py SWAP plug; no maker number in the repo", "E"),
-                     dim("XT60 (pack lead)", "solder cups and lead exit under the plug (the plate's lead cut)", None, "design.py; not in the repo", "E")]))
-    lo, hi = bought_box(rows, "XT60E1-M (drone side)")
-    ra = xw - g - t_ - b_ - 3.5                                    # the rear keeper's outer edge (design.py swap_drone_side)
-    region = G.box([ra - 1.0, -cy + 0.5, zc - kh - 0.5], [x0 + 2.0, cy - 0.5, hi[2] + 4.5])
-    piece = intersect(core_m, region)
-    xt_holes = [h for h in section_holes(core, [0, 0, hi[2] + 2.0], [0, 0, 1]) if h[1] < 4.0 and lo[0] - 2 <= h[0][0] <= hi[0] + 2]
-    xt_sp = round(float(np.linalg.norm(xt_holes[0][0] - xt_holes[1][0])), 2) if len(xt_holes) == 2 else None
-    fx, fy, fz = SW["xt_flange"]
-    out.append(dict(
-        key="core_rear_holder_xt60e1", name="Core rear holder: XT60E1-M and rear keeper", parent="core", material="pctg", solid=piece,
-        checks="The panel XT60E1-M screws up under the holder plate on its two bosses with its body through the cutout, and the "
-               "rear keeper catches the cartridge's rear snap arm (coupon 10) with the plugs mated.",
-        mates="XT60E1-M panel plug and its 2 screws, cartridge rear end (coupon 10)",
-        cut="the rear holder (plate, bosses, webs), the rear keeper on its posts, and the core's rear plate they hang from",
-        measured=dict(screw_spacing_mm=xt_sp, screw_hole_d_mm=[round(h[1], 2) for h in xt_holes]),
-        dims=[dim("XT60E1-M", "flange length", fy, SRC["dimM"] + " XT60 row ('flange 27.1 x 12.1 x 3.0')", "spec"),
-              dim("XT60E1-M", "flange width", fx, SRC["dimM"], "spec"),
-              dim("XT60E1-M", "flange thickness", fz, SRC["dimM"], "spec"),
-              dim("XT60E1-M", "flange screw spacing", SW["xt_screws"], SRC["dimM"], "spec", f"drawn {xt_sp} on the mesh" if xt_sp else None),
-              dim("XT60E1-M", "flange screw size (holes drawn 2.2)", 2.0, SRC["dimM"] + " Q19 open: screw size not in the Amass sheet", "E"),
-              dim("XT60E1-M", "body behind the flange (cutout drawn %.1f x %.1f)" % (px + 0.6, py + 0.6), py, SRC["dimM"] + " Q19 open: panel cutout not in the Amass sheet", "E"),
-              dim("XT60 pair", "engaged depth when the barbs click", SW["engaged"], "design.py SWAP engaged; not in the repo", "E")]))
+        # 10 / 11 rear latch and power plug: the cartridge's rear end with its snap arm and the pack XT60's pocket; the core's rear
+        # holder with the panel XT60E1-M's flange bosses and cutout and the rear keeper
+        xp, (px, py, pz) = S.swap_plug_x(p), SW["plug"]
+        xw = walls[-1]
+        region = G.box([xw - 20.0, -W, zb - 10.0], [xp + px / 2 + 2.75, W, zt + 20.0])
+        out.append(dict(
+            key="cartridge_rear_latch_xt60", name="Cartridge rear end: snap arm and XT60 pocket", parent="pack cartridge", material="pctg",
+            solid=intersect(cart_m, region),
+            checks="The pack's XT60 clamps upright in the pocket, its leads pass down through the plate, and with the rear snap arm "
+                   "clicked onto the holder's keeper (coupon {#core_rear_holder_xt60e1}) the two XT60s are pushed fully together.",
+            mates="pack XT60 (female), core rear holder (coupon {#core_rear_holder_xt60e1}), 4S 1500 pack end",
+            cut="the rear end wall, its snap arm, barb and tab, the XT60 pocket, and the top plate and sole under it",
+            dims=pack + [dim("XT60 (pack lead)", "mating face, long side", py, SRC["dimM"] + " XT60 row ('F face 15.5 x 8.1')", "spec"),
+                         dim("XT60 (pack lead)", "mating face, short side", px, SRC["dimM"] + " XT60 row", "spec"),
+                         dim("XT60 (pack lead)", "body height from the plate to the face", pz, "design.py SWAP plug; no maker number in the repo", "E"),
+                         dim("XT60 (pack lead)", "solder cups and lead exit under the plug (the plate's lead cut)", None, "design.py; not in the repo", "E")]))
+        lo, hi = bought_box(rows, "XT60E1-M (drone side)")
+        ra = xw - g - t_ - b_ - 3.5                                    # the rear keeper's outer edge (design.py swap_drone_side)
+        region = G.box([ra - 1.0, -cy + 0.5, zc - kh - 0.5], [x0 + 2.0, cy - 0.5, hi[2] + 4.5])
+        piece = intersect(core_m, region)
+        xt_holes = [h for h in section_holes(core, [0, 0, hi[2] + 2.0], [0, 0, 1]) if h[1] < 4.0 and lo[0] - 2 <= h[0][0] <= hi[0] + 2]
+        xt_sp = round(float(np.linalg.norm(xt_holes[0][0] - xt_holes[1][0])), 2) if len(xt_holes) == 2 else None
+        fx, fy, fz = SW["xt_flange"]
+        out.append(dict(
+            key="core_rear_holder_xt60e1", name="Core rear holder: XT60E1-M and rear keeper", parent="core", material="pctg", solid=piece,
+            checks="The panel XT60E1-M screws up under the holder plate on its two bosses with its body through the cutout, and the "
+                   "rear keeper catches the cartridge's rear snap arm (coupon {#cartridge_rear_latch_xt60}) with the plugs mated.",
+            mates="XT60E1-M panel plug and its 2 screws, cartridge rear end (coupon {#cartridge_rear_latch_xt60})",
+            cut="the rear holder (plate, bosses, webs), the rear keeper on its posts, and the core's rear plate they hang from",
+            measured=dict(screw_spacing_mm=xt_sp, screw_hole_d_mm=[round(h[1], 2) for h in xt_holes]),
+            dims=[dim("XT60E1-M", "flange length", fy, SRC["dimM"] + " XT60 row ('flange 27.1 x 12.1 x 3.0')", "spec"),
+                  dim("XT60E1-M", "flange width", fx, SRC["dimM"], "spec"),
+                  dim("XT60E1-M", "flange thickness", fz, SRC["dimM"], "spec"),
+                  dim("XT60E1-M", "flange screw spacing", SW["xt_screws"], SRC["dimM"], "spec", f"drawn {xt_sp} on the mesh" if xt_sp else None),
+                  dim("XT60E1-M", "flange screw size (holes drawn 2.2)", 2.0, SRC["dimM"] + " Q19 open: screw size not in the Amass sheet", "E"),
+                  dim("XT60E1-M", "body behind the flange (cutout drawn %.1f x %.1f)" % (px + 0.6, py + 0.6), py, SRC["dimM"] + " Q19 open: panel cutout not in the Amass sheet", "E"),
+                  dim("XT60 pair", "engaged depth when the barbs click", SW["engaged"], "design.py SWAP engaged; not in the repo", "E")]))
 
     # 12 rod sockets: one block with every socket kind the build uses, each standing up and lying down (fresh: no single part
     # carries them all, and a cut socket would not stand)
@@ -474,7 +525,7 @@ def build_coupons():
     sh = DGL.shape(1.0e3, th, rs)
     xf = sh["xb"] + DG2.FOOT
     zr = max(sh["zb"] - 2.2, 0.5)                                  # the seat ring's underside (domes_geo.seat, t 2.2)
-    T4 = np.eye(4); T4[:3, :3] = G._rot_z_to(u); T4[:3, 3] = cn
+    T4 = np.eye(4); T4[:3, :3] = G._rot_z_to(u); T4[:3, 3] = cn - u * D.extra["domes"][n].get("sink", 0.0)   # (a sunk seat, step 13)
     node_m = to_mf(part_mesh(rows, f"node {n}"))
     top = G.cyl([0, 0, zr], [0, 0, sh["apex"] + 1.0], xf, seg=96)           # the ring and the cone boss, whole
     variants = []
@@ -488,17 +539,17 @@ def build_coupons():
     g_ = D.extra["domes"][n]
     out.append(dict(
         key="dome_seat", name=f"Dome seat (node {n})", parent=f"node {n}", material="pctg", variants=variants,
-        checks=f"The crush dome's pocket (coupon 14) sits down on the cone boss with its foot flat on the ring, for a dry fit and "
+        checks=f"The crush dome's pocket (coupon {{#dome}}) sits down on the cone boss with its foot flat on the ring, for a dry fit and "
                f"then the 770 primer and 401 CA bond (this seat's half-angle {th:g} deg is used by {sum(1 for v in D.extra['dome_half_angle_deg'].values() if abs(v - th) < 0.1)} of the "
                f"{len(D.extra['dome_half_angle_deg'])} domes).",
-        mates=f"crush dome (coupon 14)",
+        mates="crush dome (coupon {#dome})",
         cut=f"node {n}'s seat: the ring (r {xf:.2f}) and the cone boss whole, and the root under them ({{variant}})",
         dims=[]))
     out.append(dict(
         key="dome", name=f"Crush dome R {g_['R']:g}, {th:g} deg (as node {n})", parent=f"dome {n}", material=p.get("DOME_MAT", "tpu"),
         solid=to_mf(part_mesh(rows, f"dome {n}")), mass_printed_g=g_["mass"],
-        checks=f"The dome prints crown up on its foot ring with no supports, and its pocket seats on the cone boss of coupon 13.",
-        mates=f"dome seat (coupon 13)",
+        checks="The dome prints crown up on its foot ring with no supports, and its pocket seats on the cone boss of coupon {#dome_seat}.",
+        mates="dome seat (coupon {#dome_seat})",
         cut=f"the print file itself ({fname}, used by {len(nodes_)} nodes: {', '.join(nodes_)})",
         print_note=f"{g_['rho'] * 100:.0f} % gyroid, {g_['walls']} wall, foaming TPU printed unfoamed (about 190 C): "
                    f"{g_['mass']:.2f} g as printed (the design's dome model)",
@@ -516,7 +567,7 @@ NOT_MADE = [
 ]
 
 
-def readme(coupons, findings, not_made):
+def readme(coupons, findings, not_made, num):
     L = ["# Duet Scout fit-test coupons", "",
          "Small prints that check each bought part, tube and dome fits its drawn mount before the full parts are printed (Spark, "
          "3 Dec). Built by `python3 -m duet.scout.coupons` from the current build (design.py, the assembly and its meshes): rerun it "
@@ -551,10 +602,15 @@ def readme(coupons, findings, not_made):
           "| Order | # | Coupon | Material | Time min (E) | Down on the bed |", "|---|---|---|---|---|---|"]
     for j, (i, c) in enumerate(sorted(enumerate(coupons), key=lambda ic: ic[1]["print_time_min_E"])):
         L.append(f"| {j + 1} | {i + 1:02d} | {c['name']} | {c['material_label']} | {c['print_time_min_E']:.0f} | {c['orientation']} |")
-    L += ["", "Pairs to print together: 06 + 07 (front latch), 08 + 09 (cone and fins), 10 + 11 (rear latch and XT60s), "
-          "13 + 14 (dome). PCTG-CF (01) needs the hardened nozzle; the dome (14) is foaming TPU printed unfoamed (about 190 C). "
-          "Each pair checks its own fit; where the real core sets a datum the coupon lacks (the cone sets the latch's fore-aft "
-          "position), the row says so in `coupons.json` (`cut`).", "",
+    pairs = [(a, b, w) for a, b, w in (("cartridge_front_latch", "core_front_keeper", "front latch"),
+                                       ("cartridge_cone_hub", "core_cone_fins", "cone and fins"),
+                                       ("cartridge_rear_latch_xt60", "core_rear_holder_xt60e1", "rear latch and XT60s"),
+                                       ("dome_seat", "dome", "dome")) if a in num and b in num]
+    L += ["", "Pairs to print together: " + ", ".join(f"{num[a]} + {num[b]} ({w})" for a, b, w in pairs) + ". "
+          f"PCTG-CF ({num['motor_pad']}) needs the hardened nozzle; the dome ({num['dome']}) is foaming TPU printed unfoamed "
+          "(about 190 C). Each pair checks its own fit; where the real core sets a datum the coupon lacks, the row says so in "
+          "`coupons.json` (`cut`)." + (f" The strap tray ({num['strap_tray_xt60']}) checks the pack, the strap and both XT60s "
+                                       "on its own." if "strap_tray_xt60" in num else ""), "",
           "## Found while making these", ""]
     L += [f"- {f}" for f in findings]
     L += ["", "## Not made", ""]
@@ -569,6 +625,15 @@ def readme(coupons, findings, not_made):
 def main():
     os.makedirs(OUT, exist_ok=True)
     coupons, D, p, rows, stale = build_coupons()
+    num = {c["key"]: f"{i + 1:02d}" for i, c in enumerate(coupons)}
+    fill = lambda t: t if not isinstance(t, str) else __import__("re").sub(r"\{#(\w+)\}", lambda mo: num.get(mo.group(1), "?"), t)
+    for c in coupons:
+        for k in ("name", "checks", "mates", "cut"):
+            c[k] = fill(c[k])
+    keep = {f"{i + 1:02d}_{c['key']}.stl" for i, c in enumerate(coupons)}
+    for f_ in os.listdir(OUT):
+        if f_.endswith(".stl") and f_ not in keep:
+            os.remove(os.path.join(OUT, f_))
     parent_down = {}
     res = []
     for i, c in enumerate(coupons):
@@ -634,8 +699,17 @@ def main():
                     "dimensions.md A, P) nor the spec (21.6 x 16 x 6.5, M). The shelf runs %.0f past the core, so a 22 board still "
                     "fits under it, but if it is 8 tall it hangs 1.5 lower than the build has it, which the build's view and "
                     "ground clearance do not see." % (*fl["build_envelope_mm"], fl["shelf_past_core_mm"][0]))
-    findings.append("Pack: dimensions.md A gives the 4S 1500 as 70 x 32 x 33 (P) but not which side is the height; the cartridge "
-                    "takes it 33 wide and 32 tall. Coupons 06 and 10 take the pack's end: check it slides in.")
+    if S.STRAP:
+        findings.append("Pack: dimensions.md A gives the 4S 1500 as 70 x 32 x 33 (P) but not which side is the height; the Zeee "
+                        "listing (Amazon B07Y68JX7H) gives 70 x 35.5 x 36.5 L x W x H, the taller side as the height, so the strap tray "
+                        "takes it 32 wide and 33 tall, its side guides 37.5 apart (the listing's width + 1 a side: 2.75 a side for "
+                        "the measured pack, held by the strap's preload). Coupon %s takes the pack's front end: check it slides in, "
+                        "how much it moves side to side once strapped, and that the 20 mm strap threads through the channel."
+                        % num["strap_tray_xt60"])
+    else:
+        findings.append("Pack: dimensions.md A gives the 4S 1500 as 70 x 32 x 33 (P) but not which side is the height; the cartridge "
+                        "takes it 33 wide and 32 tall. Coupons %s and %s take the pack's end: check it slides in."
+                        % (num["cartridge_front_latch"], num["cartridge_rear_latch_xt60"]))
     if stale:
         findings.append("These parts' files do not match the in-memory build (rebuild with python3 -m duet.scout.design): " + ", ".join(stale))
     not_made = [(w, why) for w, why in NOT_MADE]
@@ -652,7 +726,7 @@ def main():
     with open(os.path.join(OUT, "coupons.json"), "w") as f:
         json.dump(doc, f, indent=1)
     with open(os.path.join(OUT, "README.md"), "w") as f:
-        f.write(readme(res, findings, not_made))
+        f.write(readme(res, findings, not_made, num))
     bad = [r["file"] for r in res if r["solid_check"] != "PASS"]
     print("solid check:", "all PASS" if not bad else "FAIL " + ", ".join(bad))
     return 1 if bad else 0
