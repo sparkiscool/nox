@@ -1102,6 +1102,56 @@ def inside_block(ins):
             f'first; hollow pink: where a sensor was before. The short line is where it looks.</p>')
 
 
+def merged_svg(it, view):
+    """one drone from above (nose up) or the side (nose right): every cage member faint, each merged rod thick pink"""
+    pt = (lambda x, y, z: (-y, -x)) if view == "top" else (lambda x, y, z: (x, -z))
+    segs = [(pt(*l[0:3]), pt(*l[3:6])) for l in it["lines"]]
+    hot = [(pt(*r["ends"][0]), pt(*r["ends"][1])) for r in it["rods"] if r.get("ends")]
+    xs = [p[0] for s in segs + hot for p in s]; ys = [p[1] for s in segs + hot for p in s]
+    if not xs:
+        return ""
+    x0, x1, y0, y1 = min(xs), max(xs), min(ys), max(ys)
+    span = max(x1 - x0, y1 - y0); pad = 0.06 * span; sw = 0.006 * span
+    o = [f'<svg viewBox="{x0 - pad:.0f} {y0 - pad:.0f} {x1 - x0 + 2 * pad:.0f} {y1 - y0 + 2 * pad:.0f}" role="img" '
+         f'aria-label="{E(it["name"])} merged rods, {"from above" if view == "top" else "from the side"}" '
+         f'style="width:100%;height:auto;display:block;max-height:{260 if view == "top" else 150}px">']
+    for a, b in segs:
+        o.append(f'<line x1="{a[0]:.1f}" y1="{a[1]:.1f}" x2="{b[0]:.1f}" y2="{b[1]:.1f}" stroke="var(--ink)" stroke-opacity=".3" stroke-width="{0.8 * sw:.2f}"/>')
+    for a, b in hot:
+        o.append(f'<line x1="{a[0]:.1f}" y1="{a[1]:.1f}" x2="{b[0]:.1f}" y2="{b[1]:.1f}" stroke="var(--pink)" stroke-width="{4 * sw:.2f}" stroke-linecap="round" stroke-opacity=".85"/>')
+    o.append("</svg>")
+    return "".join(o)
+
+
+def merged_block(mg):
+    if not mg or not mg.get("items"):
+        return '<p class="muted">The merge is still being built.</p>'
+    f1 = lambda v, d=1: "n/a" if v is None else (f"{v:.{d}f}" if isinstance(v, (int, float)) else str(v))
+    sz = lambda v: " x ".join(f"{x:.0f}" for x in v) + " mm" if isinstance(v, (list, tuple)) else f1(v)
+    cols = []
+    for it in mg["items"]:
+        rr = "".join(f'<tr><td data-l="Rod"><b>{T(r["rod"])}</b></td><td data-l="Exposed carbon">{f1(r["exposed"])} mm</td>'
+                     f'<td data-l="Node to node">{f1(r["centre"])} mm</td><td data-l="Now part of">{T(r["into"])}</td>'
+                     f'<td data-l="Carbon saved">{f1(r["grams"], 2)} g</td></tr>' for r in it["rods"])
+        br = "".join(f'<tr><td data-l="Body"><b>{T(b["name"])}</b></td><td data-l="Printed size">{sz(b["size"])}</td>'
+                     f'<td data-l="Mass">{f1(b["grams"])} g</td><td data-l="Solid check">{T(str(b["solid"]))}</td>'
+                     f'<td data-l="At an impact point">{"yes" if b["impact"] else "no"}</td></tr>' for b in it["bodies"])
+        tot = (f'<p style="font-size:14px"><b>Whole drone</b> {f1(it["before"])} g to {f1(it["after"])} g'
+               f'{"" if it["before"] is None or it["after"] is None else f" ({it["after"] - it["before"]:+.1f} g)"}.</p>')
+        cst = f'<p style="font-size:14px"><b>Cost</b> {T(it["cost"])}</p>' if it.get("cost") else ""
+        nt = f'<p style="font-size:14px">{T(it["note"])}</p>' if it.get("note") else ""
+        cols.append(f'<div><h3>{T(it["name"])}</h3>{merged_svg(it, "top")}<div style="margin-top:6px">{merged_svg(it, "side")}</div>'
+                    f'<div class="scroll"><table class="up stack" style="margin-top:10px"><thead><tr><th scope="col">Rod</th>'
+                    f'<th scope="col">Exposed carbon</th><th scope="col">Node to node</th><th scope="col">Now part of</th>'
+                    f'<th scope="col">Carbon saved</th></tr></thead><tbody>{rr or "<tr><td>None merged.</td></tr>"}</tbody></table></div>'
+                    f'<div class="scroll"><table class="up stack" style="margin-top:10px"><thead><tr><th scope="col">Body</th>'
+                    f'<th scope="col">Printed size</th><th scope="col">Mass</th><th scope="col">Solid check</th>'
+                    f'<th scope="col">At an impact point</th></tr></thead><tbody>{br}</tbody></table></div>{tot}{cst}{nt}</div>')
+    return (f'<p class="lede">{T(mg.get("lede"))}</p><div class="cols">{"".join(cols)}</div>'
+            f'<p class="muted" style="font-size:13px">Nose up from above, nose right from the side. Thick pink: each short rod now '
+            f'printed as part of one body. Faint lines: the rest of the frame.</p>')
+
+
 def mount_svg():
     """section through one motor mount: motor base, G10 plate, PCTG pod, wide washer, bolt (not to scale)"""
     o = ['<svg viewBox="0 0 330 170" role="img" aria-label="Section through a motor mount: motor, thin G10 plate, printed pod, wide washer under the bolt head" style="width:100%;max-width:420px;height:auto;display:block">']
@@ -1237,6 +1287,7 @@ def render(metrics, content, mans, cur_mans, cfg, problems):
     hd["WEIGHT"] = weight_block(content.get("weight"), srcmap)
     hd["SHAPE"] = shape_block(content.get("shape"))
     hd["COUPONS"] = coupons_block(content.get("coupons"))
+    hd["MERGED"] = merged_block(content.get("merged"))
     hd["MATERIALS"] = materials_block(content.get("materials"), srcmap)
     hd["SENSORS"] = sensors_block(content.get("sensors")) + inside_block(content.get("inside"))
     hd["FIXES"] = fixes_block(content.get("fixes"))
