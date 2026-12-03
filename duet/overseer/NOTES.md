@@ -10,6 +10,7 @@ Build: `cd /home/user/nox && python3 -m duet.overseer.design` writes:
 Tests:
 - `python3 duet/tests/run_struct.py duet/overseer/overseer_duet.frame.json duet/overseer/overseer_duet.assembly.json --out duet/results/overseer_duet.json`
 - `python3 duet/tests/run_mesh.py duet/overseer/overseer_duet.assembly.json --frame duet/overseer/overseer_duet.frame.json --out duet/results/overseer_duet.mesh.json --fit`
+- `python3 duet/tests/layers.py duet/overseer/overseer_duet.assembly.json duet/results/layers_overseer.json` (print layers: each printed part's loads against its print face)
 
 Frame: x nose, y left, z up. The prop plane is z 0 and the thrust centre is (0, 0, 0). Units are mm, g and N.
 
@@ -19,6 +20,55 @@ Tags:
 - **C** CAD
 - **E** estimate
 - **F** frame model
+
+## Print layers: every printed part under 1 (ladder row 21, Spark 3 Dec)
+
+Ask: with the print-layer rule (`duet/tests/layers.py`, `duet/tests/frame.py`; a printed wall pulled across its layers holds about 0.58 of its in-plane strength in PCTG), fix the parts that fail, and record each one's print face. Data: `duet/results/layers_overseer.json` (this build).
+
+Row 20 left two fails, both socket pull-outs in a 35 g corner hit on a front rim node (XB0 or XB6):
+- **Head mount 1.27** (HU--T7). No print face passes it (best 1.05 over every face), so the design changes.
+- **Node B7 1.14** (HL--B7).
+
+The fix: twelve rods go into the full 15 mm socket (`rod3`) instead of the 9 mm short one (`rod3d`). A socket's pull-out holds in proportion to its depth, and its moment to the depth squared.
+- **The head's eight rods:** HU+-T0, HU--T7, HL±-B7, HL+-B0, HL--B6, HL+-T0, HL--T7.
+- **Four that set crash speeds across the layers:** T1-B1 and B5-T6 (the side hit), T2-T3 and T4-T5 (the rear hit and the roof corners).
+
+Two parts get a print face their loads cross least (`print_down` in the assembly, drone axes):
+- **Node B7:** (-0.37, -0.93, 0), on a flat side face.
+- **Head mount:** (-0.01, 0.91, -0.41), on its side.
+
+| printed part | g (row 20 to 21) | layer check, row 20 | row 21 | sets it |
+|---|---|---|---|---|
+| head mount | 28.0 to 29.8 | 1.27 | 0.76 | HU--T7 pull-out |
+| node B7 | 8.9 to 9.4 | 1.14 | 0.67 | B6-B7 pull-out |
+| node T0, T7 | 9.5 to 9.9 | 0.84 | 0.54 | T0-B0 pull-out |
+| node CMB+RB | 15.9 | 0.53 | 0.53 | RC-RB pull-out |
+| node CML+B0, CMR+B6 | 14.5 | 0.51 | 0.51 | B7-B0 pull-out |
+| pack carrier, rear stop | 94.3, 9.2 | 0.36 | 0.36 | the strap hold's stated 450 N |
+
+44 printed parts: 26 checked by the frame, 0 fail across the layers, 0 in plane, all on the 180 bed.
+
+All numbers in this table use the layer rule, for both rows.
+
+| | row 20 | row 21 |
+|---|---|---|
+| all-up g | 2117.1 | 2122.8 (+5.7) |
+| hover min | 10.44 | 10.40 |
+| T4 worst / mean / corner m/s | 1.97 / 2.28 / 1.11 | 2.12 / 2.32 / 1.11 |
+| T4 front / rear / side / top / bottom | 2.94 / 2.04 / 1.97 / 2.45 / 2.14 | 3.04 / 2.26 / 2.12 / 2.45 / 2.15 |
+| T4 worst set by | T1-B1's socket (moment, across the layers) | prop 1's protected clearance (geometry) |
+| T3 flight (6 g flat) / crash worst | 0.65 (0.55) / 12.86 | 0.64 (0.54) / 12.90 |
+| T5 L2 / front cameras Hz | 103.7 / 195 | 103.5 / 194 |
+
+Without the rule (`--no-layers`), row 21 reads T4 2.12 / 2.50 / 1.11, top 2.55. So the layers now cost only the mean (7 %) and the top hit (4 %, RB-T4's socket in node CMB+RB). The side hit is back to its geometric limit.
+
+Checks:
+- Solid gate 0 fails on 44 prints, all on the 180 bed, fit 0.3 mm3 (node RC, as before).
+- Shell closed and mirror; rods to the bands 12.88; CG 0.0 mm off the thrust axis.
+- Sensors unchanged: L2 +9.3, cameras +9.0, rear +4.9, flow +58.0, 0 % blocked. The L2's 75 deg cone edge is 6.4 % on the cage as in rows 19 and 20 (node B7 2.2 % from 1.9, its dome 0.7 from 0.9).
+- Probes FAIL as before (-165.7, reported).
+
+Print note: node CML+B0, CMR+B6, CMB+RB and the pack carrier have no flat face on the bed at their load-picked faces, so they print on tree supports.
 
 ## Short rods merged into printed bodies (ladder row 20, Spark 3 Dec)
 

@@ -233,6 +233,14 @@ STEPS = [
               "and one print of both would be over the 180 bed",
          kept="yes", set=dict(MERGE=(("CMB", "RB"), ("CML", "B0"), ("CMR", "B6")),
                               MSEC={"CMB-RB": "bar68", "CML-B0": "bar68", "CMR-B6": "bar68"})),
+    dict(step="Print layers (Spark 3 Dec): with the weaker between-layer strength (duet/tests/layers.py) the head mount (HU-T7 "
+              "pull-out 1.27) and node B7 (HL-B7 1.14) failed and three sockets set crash speeds across the layers (T1-B1 the side "
+              "hit, T4-T5 the rear hit and the roof corners). Their rods go in the full 15 mm sockets (rod3, from 9): the head's eight "
+              "rods, T1-B1 / B5-T6, T2-T3 / T4-T5; B7 and the head mount print on a flat face their loads cross least (print_down)",
+         kept="yes", set=dict(MSEC={"HU+-T0": "rod3", "HU--T7": "rod3", "HL+-B7": "rod3", "HL--B7": "rod3", "HL+-B0": "rod3",
+                                    "HL--B6": "rod3", "HL+-T0": "rod3", "HL--T7": "rod3", "T1-B1": "rod3", "B5-T6": "rod3",
+                                    "T2-T3": "rod3", "T4-T5": "rod3"},
+                              PRINT_DOWN={"node B7": (-0.3747, -0.9271, 0.0), "head mount": (-0.0087, 0.9112, -0.4119)})),
 ]
 
 

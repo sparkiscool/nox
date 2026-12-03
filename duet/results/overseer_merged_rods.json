@@ -53,11 +53,11 @@
     "RB"
    ],
    "size_mm": [
-    39.6,
-    34.7,
+    39.5,
+    34.9,
     86.8
    ],
-   "grams": 15.96,
+   "grams": 15.94,
    "solid": "PASS",
    "members_inside": [
     "CMB-RB"
@@ -73,6 +73,14 @@
     "domes": [],
     "first_touched_in": [],
     "note": "no dome on it: it is reached only after the domes round it have crushed"
+   },
+   "layer_check": {
+    "util_layer": 0.531,
+    "util_in_plane": 0.312,
+    "feature": "socket RC-RB (j end) pull-out",
+    "case": "corner hit 35 g on XB3 alone, dir (-0.96 +0.00 -0.29)",
+    "bed_face_mm2": 0.0,
+    "source": "duet/results/layers_overseer.json (final build)"
    }
   },
   {
@@ -83,10 +91,10 @@
    ],
    "size_mm": [
     34.1,
-    35.9,
+    37.9,
     99.5
    ],
-   "grams": 14.3,
+   "grams": 14.53,
    "solid": "PASS",
    "members_inside": [
     "CML-B0"
@@ -105,15 +113,23 @@
     "first_touched_in": [
      {
       "case": "impact dir (+0.00 +0.00 -1.00) on XB2-XB0-XB1-XB7-XB6-XB5-XB4-XB3",
-      "v_survive_mps": 2.14
+      "v_survive_mps": 2.147
      },
      {
       "case": "corner hit 35 g on XB0 alone, dir (+0.78 +0.58 -0.25)",
-      "v_survive_mps": 1.436,
+      "v_survive_mps": 1.434,
       "fails_first": "buckled rod stress P0-B0"
      }
     ],
     "note": "its dome(s) take the hit first; the bar sits behind the domes' crowns"
+   },
+   "layer_check": {
+    "util_layer": 0.511,
+    "util_in_plane": 0.392,
+    "feature": "socket B7-B0 (j end) pull-out",
+    "case": "corner hit 35 g on XB0 alone, dir (+0.78 +0.58 -0.25)",
+    "bed_face_mm2": 0.0,
+    "source": "duet/results/layers_overseer.json (final build)"
    }
   },
   {
@@ -124,10 +140,10 @@
    ],
    "size_mm": [
     34.1,
-    35.9,
+    37.9,
     99.5
    ],
-   "grams": 14.3,
+   "grams": 14.53,
    "solid": "PASS",
    "members_inside": [
     "CMR-B6"
@@ -146,15 +162,23 @@
     "first_touched_in": [
      {
       "case": "impact dir (+0.00 +0.00 -1.00) on XB2-XB0-XB1-XB7-XB6-XB5-XB4-XB3",
-      "v_survive_mps": 2.14
+      "v_survive_mps": 2.147
      },
      {
       "case": "corner hit 35 g on XB6 alone, dir (+0.78 -0.58 -0.25)",
-      "v_survive_mps": 1.436,
+      "v_survive_mps": 1.434,
       "fails_first": "buckled rod stress P3-B6"
      }
     ],
     "note": "its dome(s) take the hit first; the bar sits behind the domes' crowns"
+   },
+   "layer_check": {
+    "util_layer": 0.511,
+    "util_in_plane": 0.392,
+    "feature": "socket B6-B7 (i end) pull-out",
+    "case": "corner hit 35 g on XB6 alone, dir (+0.78 -0.58 -0.25)",
+    "bed_face_mm2": 0.0,
+    "source": "duet/results/layers_overseer.json (final build)"
    }
   }
  ],
@@ -291,13 +315,14 @@
   }
  ],
  "mass_before_g": 2111.5,
- "mass_after_g": 2117.1,
+ "mass_after_g": 2122.8,
  "carbon_before": {
   "pieces": 98,
   "length_mm": 16647.0
  },
  "carbon_after": {
   "pieces": 95,
-  "length_mm": 16485.0
- }
+  "length_mm": 16484.0
+ },
+ "mass_note": "before: row 19's build; after: the final build (row 21, which also puts twelve rods in full 15 mm sockets)"
 }
