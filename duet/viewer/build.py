@@ -1152,6 +1152,48 @@ def merged_block(mg):
             f'printed as part of one body. Faint lines: the rest of the frame.</p>')
 
 
+def domes_block(dm):
+    if not dm or not dm.get("items"):
+        return '<p class="muted">The bumper study is still running.</p>'
+    f1 = lambda v, d=1: "n/a" if v is None else (f"{v:.{d}f}" if isinstance(v, (int, float)) else str(v))
+    sz = lambda v: " x ".join(f"{x:.0f}" for x in v) if isinstance(v, (list, tuple)) else f1(v)
+    out = []
+    for it in dm["items"]:
+        rs = it["rows"]
+        xs, ys = [], []
+        for r in rs:
+            for v, f in (("front", lambda a, b: (-a, -b)), ("side", lambda a, b: (a, -b))):
+                for a, b in r.get(v) or []:
+                    q = f(a, b); xs.append(q[0]); ys.append(q[1])
+        box = (min(xs), max(xs), min(ys), max(ys)) if xs else (0, 1, 0, 1)
+        cards = "".join(
+            f'<div style="border:1px solid var(--line, rgba(127,127,127,.3));border-radius:8px;padding:8px">'
+            f'<p style="font-size:13px;margin:0 0 4px"><b>{T(r["name"])}</b>{" (picked)" if r["picked"] else ""}</p>'
+            f'<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">{shape_svg(r, "front", box)}{shape_svg(r, "side", box)}</div>'
+            f'<p class="muted" style="font-size:12px;margin:4px 0 0">{f1(r["mass"])} g, {sz(r["size"])} mm</p></div>'
+            for r in rs if r.get("front") or r.get("side"))
+        rows = "".join(
+            f'<tr><td data-l="Try"><b>{T(r["name"])}</b></td><td data-l="Mass g">{f1(r["mass"])}</td>'
+            f'<td data-l="Hover min">{f1(r["hover"], 2)}</td><td data-l="Size mm">{sz(r["size"])}</td>'
+            f'<td data-l="Dome proud mm">{f1(r["proud"])}</td><td data-l="Rods shorter mm">{f1(r["rods"])}</td>'
+            f'<td data-l="Crash m/s (worst / mean / corner / top)">{" / ".join(f1(c, 2) for c in r["crash"])}</td>'
+            f'<td data-l="Feet footprint mm, tip-over deg">{sz(r["footprint"])}, {f1(r["tip"], 0)}</td>'
+            f'<td data-l="Prop margin mm">{f1(r["prop"])}</td>'
+            f'<td data-l="Sensors clear">{"yes" if r["sensors"] else ("no" if r["sensors"] is not None else "n/a")}</td>'
+            f'<td data-l="Kept">{T(r["kept"])}</td></tr>' for r in rs)
+        why = f'<p style="font-size:14px"><b>Pick</b> {T(it["reason"])}</p>' if it.get("reason") else ""
+        out.append(f'<h3>{T(it["name"])}</h3>{why}'
+                   + (f'<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:12px 0">{cards}</div>' if cards else "")
+                   + f'<div class="scroll"><table class="up stack"><thead><tr><th scope="col">Try</th><th scope="col">Mass g</th>'
+                   f'<th scope="col">Hover min</th><th scope="col">Size mm</th><th scope="col">Dome proud mm</th>'
+                   f'<th scope="col">Rods shorter mm</th><th scope="col">Crash m/s (worst / mean / corner / top)</th>'
+                   f'<th scope="col">Feet footprint mm, tip-over deg</th><th scope="col">Prop margin mm</th>'
+                   f'<th scope="col">Sensors clear</th><th scope="col">Kept</th></tr></thead><tbody>{rows}</tbody></table></div>')
+    return (f'<p class="lede">{T(dm.get("lede"))}</p>{"".join(out)}'
+            f'<p class="muted" style="font-size:13px">Each try\'s cage outer skin, domes included, from the front (left) and the side '
+            f'(right, nose right), at one scale per drone. Dashed pink: the prop plane. Blue: the pick.</p>')
+
+
 def pack_svg(it, view):
     """one drone from below (nose up) or the side (nose right): cage faint, pack box, tray or rails, strap, feet, the XT60"""
     if view == "bottom":
@@ -1359,6 +1401,7 @@ def render(metrics, content, mans, cur_mans, cfg, problems):
     hd["COUPONS"] = coupons_block(content.get("coupons"))
     hd["MERGED"] = merged_block(content.get("merged"))
     hd["PACK"] = pack_block(content.get("pack"))
+    hd["DOMES"] = domes_block(content.get("domes"))
     hd["MATERIALS"] = materials_block(content.get("materials"), srcmap)
     hd["SENSORS"] = sensors_block(content.get("sensors")) + inside_block(content.get("inside"))
     hd["FIXES"] = fixes_block(content.get("fixes"))
