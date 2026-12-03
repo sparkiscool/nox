@@ -1,0 +1,424 @@
+"""Duet Scout: topology setups for every printed rigid part, system first (Spark's v2 engine, duet/topo, run by duet/scout/topo_run.py).
+
+One build of the Scout (design.balanced, the same numbers as the manifest) and one T3 solve of its frame model give, per part:
+  drawn  interfaces only: socket collars (bore + wall + a 2 mm floor), the dome seat, the motor pad with its screw holes, the
+         head's collars / saddle / pivot boss, the cradle's back plate, horn and pivot pads, the core's contact skins (every
+         core face within SKIN of a bought part, a screw hole or a rod bore). The engine's organic finish opens everything else.
+  room   the convex hull of the part's interfaces (nodes, pods), or the drawn part's box grown by ROOM_GROW (core, head, cradle);
+         never into a keep-out.
+  cuts   bores and rods, the mouth of every socket (nothing grows along a rod past its mouth), every other part of the drone
+         (printed and bought), each prop's swept band + CLR (12) and its disc sweep, the camera field (30 deg) and the flow
+         cone (20 deg), the pack's swap path (straight down), the dome's slide-on path, a straight tool path per screw.
+  loads  from the frame model (duet/tests/frame.py t3, every case of the "full" set): per case and part, each socket's member-end
+         force (on the collar) and end moment (a couple across the collar's mouth and floor thirds), the dome or contact
+         reaction (equilibrium residual of the node), the carried masses at their CG (pods: the motor; core: pack on its
+         tray, FC, Radxa, UBEC; head: servo, camera through the pivot and horn). Flight: max thrust and yaw torque (pods).
+         The worst CASES_PER_PART cases by interface load are kept. One support per part (the interface with the largest
+         load): the applied loads are in equilibrium to the part's own inertia, so the support takes its own reaction.
+Pass 1 (Spark 3 Dec, the coordinator's last word): small rods are 3.0 x 1.5 carbon tube in 3.2 bores (frame sections and bores
+overridden here); the 6 x 4 tube sockets stay as drawn. Every geometry is written in the PRINT frame (the build axis is +z), with
+R (drone -> print) saved, so the engine's layer-aware material is right; topo_swap.py takes results back with R^T.
+Run: python3 -m duet.scout.topo_prep [--pass pass1] (from the repo root) -> duet/scout/topo/<pass>/<part>/
+"""
+import os, sys, json, time, argparse, copy
+import numpy as np
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(os.path.dirname(HERE))
+sys.path.insert(0, ROOT)
+sys.path.insert(0, os.path.join(ROOT, "duet", "tests"))
+import manifold3d as mf                                         # noqa: E402
+import trimesh                                                  # noqa: E402
+
+SKIN = 2.5                 # contact skin kept drawn (the engine's skin_mm)
+ROOM_GROW = 3.0
+CLR = 12.0
+CASES_PER_PART = 8
+SMALL_BORE = 3.2           # pass 1: 3.0 x 1.5 tube in a 3.2 bore
+SMALL_TUBE = (3.0, 1.5)
+MAX_THRUST_N = 9.6         # 975 g per motor (duet/results/scout_duet.json T2, E)
+YAW_NM = 0.12              # E: 5" prop at full thrust
+PART_KEYS = dict(T0="node T0", T2="node T2", M1="node M1", M3="node M3", M7="node M7", B0="node B0", B1="node B1",
+                 B2="node B2", B3="node B3", B7="node B7", pod1="motor pod 1", pod2="motor pod 2", core="core",
+                 head="head frame", cradle="camera cradle")
+TWINS = {"node T6": "T0", "node T4": "T2", "node M5": "M1", "node B6": "B0", "node B5": "B1", "node B4": "B2",
+         "motor pod 4": "pod1", "motor pod 3": "pod2"}       # y-mirrored instances (the manifest's poses)
+
+
+# ------------------------------------------------------------------------------------------------ geometry helpers
+def to_man(t):
+    if isinstance(t, mf.Manifold):
+        return t
+    t = t if isinstance(t, trimesh.Trimesh) else trimesh.Trimesh(*t)
+    return mf.Manifold(mf.Mesh(vert_properties=np.asarray(t.vertices, np.float32), tri_verts=np.asarray(t.faces, np.uint32)))
+
+
+def to_tm(m):
+    me = m.to_mesh()
+    return trimesh.Trimesh(np.asarray(me.vert_properties)[:, :3], np.asarray(me.tri_verts), process=True)
+
+
+def U(ms):
+    ms = [m for m in ms if m is not None and not m.is_empty()]
+    return mf.Manifold.batch_boolean(ms, mf.OpType.Add) if ms else mf.Manifold()
+
+
+def box(lo, hi):
+    lo, hi = np.asarray(lo, float), np.asarray(hi, float)
+    return mf.Manifold.cube((hi - lo).tolist()).translate(lo.tolist())
+
+
+def rot_to(a, b):
+    """3x3 rotation taking unit a to unit b"""
+    a = np.asarray(a, float) / np.linalg.norm(a); b = np.asarray(b, float) / np.linalg.norm(b)
+    v = np.cross(a, b); s = np.linalg.norm(v); c = float(a @ b)
+    if s < 1e-9:
+        if c > 0:
+            return np.eye(3)
+        p = np.array([1.0, 0, 0]) if abs(a[0]) < 0.9 else np.array([0, 1.0, 0])
+        p = p - a * (p @ a); p /= np.linalg.norm(p)
+        return 2 * np.outer(p, p) - np.eye(3)
+    vx = np.array([[0, -v[2], v[1]], [v[2], 0, -v[0]], [-v[1], v[0], 0]])
+    return np.eye(3) + vx + vx @ vx * ((1 - c) / s ** 2)
+
+
+def xf(m, R):
+    M = np.zeros((3, 4)); M[:, :3] = R
+    return m.transform(M)
+
+
+def grow_box_mesh(t, g):
+    """a bought box's trimesh grown by g (its bounds), or None if it is not a box"""
+    if len(t.vertices) > 8 + 4:
+        return None
+    lo, hi = t.bounds
+    return box(lo - g, hi + g)
+
+
+def cone(apex, axis, half_deg, L):
+    from duet.lib import geom as G
+    axis = np.asarray(axis, float) / np.linalg.norm(axis)
+    return G.cyl(np.asarray(apex, float), np.asarray(apex, float) + axis * L, 0.01, L * np.tan(np.radians(half_deg)), seg=48)
+
+
+# --------------------------------------------------------------------------------------------------- the system
+def build_system():
+    os.environ.setdefault("DUET_SCOUT_OUT", os.path.join("/tmp", "duet_topo_prep_out"))
+    import duet.scout.design as DS
+    t0 = time.time()
+    D, props, p = DS.balanced()
+    print(f"system: Scout built in {time.time() - t0:.0f} s")
+    return DS, D, props, p
+
+
+def frame_loads(frame_path):
+    """T3 on the frame model with pass 1's small tube; per case: d, g, node forces {node: {member end: (F, M on node)}}, residual"""
+    import frame as F
+    data = json.load(open(frame_path))
+    data = copy.deepcopy(data)
+    do, di = SMALL_TUBE
+    for k in ("c_cage", "c_struct"):
+        s = data["sections"][k]
+        A = np.pi / 4 * (do ** 2 - di ** 2); I = np.pi / 64 * (do ** 4 - di ** 4)
+        s.update(d_out=do, d_in=di, A=A, I=I, J=2 * I, g_per_mm=A * 1.6e-3)
+    for m in data["members"]:
+        for e in ("socket_i", "socket_j"):
+            if m.get(e) and abs(m[e]["bore_mm"] - 3.38) < 0.05:
+                m[e]["bore_mm"] = SMALL_BORE
+    model = F.Model(data, layers=False)
+    t0 = time.time()
+    out = F.t3(model, case_set="full", keep=True)
+    print(f"frame: {out['n_cases']} cases in {time.time() - t0:.0f} s, worst util {out['worst_util']['value']} ({out['worst_util']['check']})")
+    names = model.node_names
+    cases = []
+    for r in out["_raw"]:
+        c = r["case"]; f = r["f"]
+        nodes = {}
+        for k, m in enumerate(model.members):
+            Rm = m["R"]
+            for e, n in ((0, m["i"]), (1, m["j"])):
+                Fl = f[k, 6 * e:6 * e + 3]; Ml = f[k, 6 * e + 3:6 * e + 6]
+                Fg = -(Rm.T @ Fl); Mg = -(Rm.T @ Ml)
+                other = m["j"] if e == 0 else m["i"]
+                nodes.setdefault(names[n], {})[names[other]] = (Fg, Mg, m["name"])
+        acc = model.G_ACC_ if hasattr(model, "G_ACC_") else F.G_ACC
+        inertia = {names[i]: model.mass[i] * acc * c["g"] * np.asarray(c["d"], float) for i in range(model.n_nodes) if model.mass[i]}
+        cases.append(dict(name=c["name"], kind=c["kind"], d=np.asarray(c["d"], float), g=float(c["g"]), nodes=nodes, inertia=inertia,
+                          util=float(max(r_["util_max"] for r_ in out["cases"] if r_["name"] == c["name"]))))
+    return model, cases, out
+
+
+# ------------------------------------------------------------------------------------------------- the parts
+class Setup:
+    """one part's setup in the drone frame (shapes as manifolds), written in the print frame"""
+    def __init__(self, key, name, print_down, material="PCTG"):
+        self.key, self.name, self.material = key, name, material
+        self.print_down = np.asarray(print_down, float) / np.linalg.norm(print_down)
+        self.R = rot_to(self.print_down, [0, 0, -1.0])
+        self.drawn, self.bores, self.keep, self.env = [], [], [], None
+        self.regions = {}              # name -> manifold (drone frame)
+        self.support = None
+        self.cases = []                # dict(name, cls, support, pieces=[(region, F)], accel)
+        self.notes = []
+
+    def region(self, nm, m):
+        self.regions[nm] = m
+        return nm
+
+    def collar(self, nm, c, u, stop, depth, bore_draw, wall, bore_cut, floor=2.0):
+        """a socket: the drawn collar (as drawn: bore_draw / 2 + wall outside), its 2 mm floor, the bore cut (bore_cut) out past the
+        mouth, the mouth cut (nothing past the mouth plane round the rod), and its load regions (full, mouth third, floor third)"""
+        from duet.lib import geom as G
+        c = np.asarray(c, float); u = np.asarray(u, float) / np.linalg.norm(u)
+        ro = bore_draw / 2 + wall
+        a = c + u * max(stop - floor, 0.0); m_ = c + u * (stop + depth)
+        col = G.cyl(a, m_, ro, seg=40)
+        self.drawn.append(col)
+        self.bores.append(G.cyl(c + u * stop, c + u * (stop + depth + 60.0), bore_cut / 2, seg=32))
+        L3 = depth / 3.0
+        rl = bore_cut / 2 + 1.0               # the bore's lining: the rod bears here, the collar's wall behind it is rated
+        self.region(nm, G.cyl(c + u * (stop - 0.6), m_, rl, seg=40))
+        self.region(nm + ":mouth", G.cyl(c + u * (stop + depth - L3), m_, rl, seg=40))
+        self.region(nm + ":floor", G.cyl(c + u * (stop - 0.6), c + u * (stop + L3), rl, seg=40))
+        mouth = G.cyl(m_ - u * 0.01, m_ + u * 40.0, ro + 2.0, seg=40)
+        return dict(nm=nm, c=c, u=u, stop=stop, depth=depth, ro=ro, mouth=mouth, mid=c + u * (stop + depth / 2))
+
+    def socket_load(self, s, Fv, Mv):
+        """a rod's end force on its collar and its end moment as a couple across the mouth and floor thirds"""
+        u = s["u"]; pieces = [(s["nm"], Fv)]
+        Mp = Mv - u * (Mv @ u)
+        r = u * (s["depth"] * 2.0 / 3.0)
+        if np.linalg.norm(Mp) > 1e-6:
+            Fc = np.cross(Mp, r) / (r @ r)
+            pieces += [(s["nm"] + ":mouth", Fc), (s["nm"] + ":floor", -Fc)]
+        return pieces
+
+
+def pick_cases(per_case, k=CASES_PER_PART):
+    """per_case: [(case, pieces, score)] -> the k worst by score, with every crash direction family represented once first"""
+    srt = sorted(per_case, key=lambda t: -t[2])
+    return srt[:k]
+
+
+def star_room(G, c, socks, drawn):
+    """DEFAULT room of a node-like part (after Spark's node lib: a strut per member and a hub ball): per socket the hull of its
+    collar grown 3 mm and the hub ball, the ball (0.55 x the longest socket reach, at least 9), and each other drawn body's hull
+    with the ball (the seat, the pad)"""
+    reach = max(q["stop"] + q["depth"] for q in socks.values())
+    ball = G.sphere(c, max(9.0, 0.55 * reach))
+    parts = [ball]
+    for q in socks.values():
+        parts.append(G.hull([ball, G.cyl(q["c"] + q["u"] * max(q["stop"] - 2.0, 0.0), q["c"] + q["u"] * (q["stop"] + q["depth"]), q["ro"] + 3.0)]))
+    return U(parts + [U([d, ball]).hull() for d in drawn])
+
+
+def node_setup(DS, D, p, n, cases, keepout):
+    from duet.lib import geom as G
+    from duet.scout import domes_geo as DG2
+    v = D.nodes[n]; c = v["p"]
+    S = Setup(n, f"node {n}", print_down=np.asarray(D.parts[[r["name"] for r in D.parts].index(f"node {n}")]["print_down"]))
+    socks = {}
+    for k, u, sec in D.dirs_at(n, printed=False):
+        m = D.members[k]; other = m["b"] if m["a"] == n else m["a"]
+        small = sec["d_out"] < 3.3
+        socks[other] = S.collar(f"sock {other}", c, u, D.stops[(k, n)], sec["depth"], sec["bore"], sec["wall"],
+                                SMALL_BORE if small else sec["bore"])
+    hub_pieces = []
+    if DS.capped(n):
+        g = D.extra["domes"][n]; u = DS.cap_dir(n, c); th = g["th"]; rs = p["R_S"]
+        cd = c - u * g.get("sink", 0.0); Rm = G._rot_z_to(u)
+        root, t_ = "cone", 2.2
+        if n in (D.extra.get("seat_sphere_root") or []):
+            root = "sphere"
+        if n in (D.extra.get("seat_ring_t") or {}):
+            root, t_ = D.extra["seat_ring_t"][n]
+        T4 = np.eye(4); T4[:3, :3] = Rm; T4[:3, 3] = cd
+        seat = DG2.seat(th, rs, t=t_, root=root).transform(T4[:3, :])
+        S.drawn.append(seat)
+        dome = to_man(D.solids[f"dome {n}"])
+        Rg = g["R"]; sc = (Rg + 0.6) / Rg
+        S.region("seat", dome.translate((-cd).tolist()).scale([sc, sc, sc]).translate(cd.tolist()))   # the seat's face the dome bears on
+        S.keep.append(dome)
+        S.keep.append(U([dome, dome.translate((u * 40.0).tolist())]).hull() - G.sphere(c, 4.0))   # slide-on path (out along u)
+        S.support = "seat"
+        S.notes.append(f"dome seat ({root}, ring {t_}) held: the dome's crush reaction")
+    else:
+        hub = G.sphere(c, 4.0)
+        S.drawn.append(hub)
+        S.region("hub", hub)
+        S.support = "hub"
+        S.notes.append("no dome: the node's hub held (its contact reaction)")
+    S.socks = socks
+    S.env = star_room(G, c, socks, S.drawn)
+    S.keep.append(keepout)
+    for s in socks.values():
+        S.keep.append(s["mouth"] - U([G.cyl(q["c"] + q["u"] * max(q["stop"] - 2.0, 0), q["c"] + q["u"] * (q["stop"] + q["depth"]), q["ro"] + 0.3)
+                                      for q in socks.values() if q is not s]))
+    per = []
+    for cs in cases:
+        nd = cs["nodes"].get(n, {})
+        pieces = []; score = 0.0
+        for other, (Fv, Mv, mname) in nd.items():
+            if other in socks:
+                pieces += S.socket_load(socks[other], Fv, Mv)
+                score = max(score, np.linalg.norm(Fv) + np.linalg.norm(Mv) / max(socks[other]["depth"], 1.0))
+        per.append((cs, pieces, score))
+    for cs, pieces, score in pick_cases(per):
+        S.cases.append(dict(name=cs["name"][:90], cls="crash" if cs["kind"] in ("crash", "corner") else "misuse",
+                            support="default", pieces=pieces, accel=(cs["d"] * cs["g"]).tolist(), score=round(score, 1)))
+    return S
+
+
+def pod_setup(DS, D, p, k, cases, keepout):
+    from duet.lib import geom as G
+    n = f"P{k}"; c = D.nodes[n]["p"]
+    S = Setup(f"pod{k + 1}", f"motor pod {k + 1}", print_down=[0, 0, 1.0])     # the motor face on the bed
+    pad_top = p["PROP_Z"] - p["MOTOR_H"]
+    padT = p["PAD_T"]
+    pad = G.cyl([c[0], c[1], pad_top - padT], [c[0], c[1], pad_top], p["PAD_R"])
+    S.drawn.append(pad)
+    S.region("pad", G.cyl([c[0], c[1], pad_top - min(1.5, padT)], [c[0], c[1], pad_top], p["PAD_R"]))
+    S.bores.append(G.cyl([c[0], c[1], pad_top - 3.0], [c[0], c[1], pad_top + 1], 3.6))         # shaft relief
+    for a in range(4):
+        ang = np.pi / 4 + a * np.pi / 2
+        q = [c[0] + 8.5 * np.cos(ang), c[1] + 8.5 * np.sin(ang)]
+        S.bores.append(G.cyl([q[0], q[1], pad_top - padT - 1], [q[0], q[1], pad_top + 1], 1.1))   # M2
+        S.keep.append(G.cyl([q[0], q[1], pad_top - padT - 40], [q[0], q[1], pad_top - padT + 0.01], 2.6))   # head + key, straight down
+    socks = {}
+    for kk, u, sec in D.dirs_at(n, printed=False):
+        m = D.members[kk]; other = m["b"] if m["a"] == n else m["a"]
+        socks[other] = S.collar(f"sock {other}", c, u, D.stops[(kk, n)], sec["depth"], sec["bore"], sec["wall"],
+                                SMALL_BORE if sec["d_out"] < 3.3 else sec["bore"])
+    S.socks = socks
+    S.env = star_room(G, c, socks, S.drawn)
+    S.keep.append(keepout)
+    for s in socks.values():
+        S.keep.append(s["mouth"] - U([G.cyl(q["c"] + q["u"] * max(q["stop"] - 2.0, 0), q["c"] + q["u"] * (q["stop"] + q["depth"]), q["ro"] + 0.3)
+                                      for q in socks.values() if q is not s] + [pad]))
+    S.support = "pad"
+    per = []
+    for cs in cases:
+        nd = cs["nodes"].get(n, {}); pieces = []; score = 0.0
+        for other, (Fv, Mv, _) in nd.items():
+            if other in socks:
+                pieces += S.socket_load(socks[other], Fv, Mv); score += np.linalg.norm(Fv)
+        per.append((cs, pieces, score))
+    for cs, pieces, score in pick_cases(per, CASES_PER_PART - 2):
+        S.cases.append(dict(name=cs["name"][:90], cls="crash" if cs["kind"] in ("crash", "corner") else "misuse",
+                            support="default", pieces=pieces, accel=(cs["d"] * cs["g"]).tolist(), score=round(score, 1)))
+    # flight: held at its three sockets, max thrust and the yaw torque on the pad
+    S.support_extra = {"sockets": [s["nm"] for s in socks.values()]}
+    pr = p["PAD_R"] * 0.6
+    sgn = 1.0 if k in (0, 2) else -1.0
+    halfL = G.cyl([c[0] - 1, c[1] + pr - 3, pad_top - 1.5], [c[0] + 1, c[1] + pr + 3, pad_top], 3.0)
+    S.region("pad +y", G.cyl([c[0], c[1] + pr, pad_top - 1.5], [c[0], c[1] + pr, pad_top], 3.0))
+    S.region("pad -y", G.cyl([c[0], c[1] - pr, pad_top - 1.5], [c[0], c[1] - pr, pad_top], 3.0))
+    Ft = YAW_NM * 1000.0 / (2 * pr)
+    S.cases.append(dict(name=f"max thrust {MAX_THRUST_N} N + yaw {YAW_NM} Nm", cls="flight", support="sockets",
+                        pieces=[("pad", [0, 0, MAX_THRUST_N]), ("pad +y", [sgn * Ft, 0, 0]), ("pad -y", [-sgn * Ft, 0, 0])], accel=None, score=0))
+    S.cases.append(dict(name="motor vibration 30 g + hover thrust", cls="vibration", support="sockets",
+                        pieces=[("pad", [0, 0, 1.7]), ("pad +y", [0, 0, 18.0 * 9.81e-3 * 30 / 2]), ("pad -y", [0, 0, 18.0 * 9.81e-3 * 30 / 2])],
+                        accel=[0, 0, 30.0], score=0))
+    return S
+
+
+def residual(cs, n, model_names_sock):
+    nd = cs["nodes"].get(n, {})
+    tot = sum((Fv for Fv, _, _ in nd.values()), np.zeros(3)) + cs["inertia"].get(n, np.zeros(3))
+    return -tot
+
+
+# --------------------------------------------------------------------------------------------------------- write
+def write(S, outdir, mirror_note=""):
+    os.makedirs(outdir, exist_ok=True)
+    R = S.R
+    drawn = U(S.drawn)
+    cuts = U(S.bores + S.keep)
+    env = S.env
+    ex = lambda m: to_tm(xf(m, R))
+    ex(drawn).export(os.path.join(outdir, "drawn.stl"))
+    ex(cuts).export(os.path.join(outdir, "cuts.stl"))
+    ex(env).export(os.path.join(outdir, "env.stl"))
+    os.makedirs(os.path.join(outdir, "regions"), exist_ok=True)
+    rmap = {}
+    for i, (nm, m) in enumerate(S.regions.items()):
+        fn = f"regions/r{i:02d}.stl"
+        ex(m).export(os.path.join(outdir, fn)); rmap[nm] = fn
+    cases = []
+    for c in S.cases:
+        cases.append(dict(name=c["name"], cls=c["cls"], support=c["support"], score=c.get("score"),
+                          pieces=[[nm, (R @ np.asarray(F, float)).round(4).tolist()] for nm, F in c["pieces"] if nm in rmap and np.linalg.norm(F) > 1e-4],
+                          accel=None if c.get("accel") is None else (R @ np.asarray(c["accel"], float)).round(4).tolist()))
+    js = dict(key=S.key, name=S.name, material=S.material, R_drone_to_print=R.round(9).tolist(), print_down_drone=S.print_down.round(4).tolist(),
+              build="+z", support=S.support, supports_extra=getattr(S, "support_extra", {}), regions=rmap, cases=cases, notes=S.notes,
+              drawn_mm3=round(float(drawn.volume()), 1), env_mm3=round(float(env.volume()), 1))
+    json.dump(js, open(os.path.join(outdir, "setup.json"), "w"), indent=1)
+    return js
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--pass", dest="pas", default="pass1")
+    ap.add_argument("--only", default="")
+    a = ap.parse_args()
+    only = [s for s in a.only.split(",") if s]
+    DS, D, props, p = build_system()
+    from duet.lib import geom as G
+    model, cases, t3 = frame_loads(os.path.join(HERE, "scout_duet.frame.json"))
+    out0 = os.path.join(HERE, "topo", a.pas)
+    os.makedirs(out0, exist_ok=True)
+    # keep-outs shared by every part: props (band + CLR), sensor fields, the pack's swap path
+    keep = []
+    for k, pc in enumerate(props):
+        pc = np.asarray(pc, float)
+        keep.append(G.cyl(pc + [0, 0, -p["HALF_T"] - CLR], pc + [0, 0, p["HALF_T"] + CLR], p["R"] + CLR, seg=96))
+    CAM = p["CAM"]
+    keep.append(cone([CAM["x1"] - CAM["L"] / 2, 0, CAM["zc"]], [1, 0, 0], 30.0, 300.0))
+    x1, z0 = p["CORE"]["x1"], p["CORE"]["z0"]
+    keep.append(cone([x1 + 17.5, 0, z0 - 10.0], [0, 0, -1], 20.0, 200.0))
+    bat = to_man(D.solids["battery 4S 1500"]); keep.append(U([bat, bat.translate([0, 0, -150.0])]).hull())
+    keep_all = U(keep)
+    solids = {nm: to_man(t) for nm, t in D.solids.items()}
+    rods = []
+    for r in D.carbon():
+        sec = __import__("duet.lib.design", fromlist=["SECTIONS"]).SECTIONS[r["section"]]
+        rods.append(G.cyl(np.asarray(r["ends"][0]), np.asarray(r["ends"][1]), (SMALL_BORE if sec["d_out"] < 3.3 else sec["bore"]) / 2, seg=20))
+    rods_all = U(rods)
+
+    def others(name, near):
+        bb = np.asarray(near.bounding_box(), float); lo, hi = bb[:3] - 30, bb[3:] + 30
+        clip = box(lo, hi)
+        ms = [m ^ clip for nm, m in solids.items() if nm != name and not nm.startswith("carbon") and not nm.startswith("head boom")
+              and not nm.startswith("head truss")]
+        return U(ms + [rods_all ^ clip, keep_all ^ clip])
+
+    summary = {}
+    todo = [(k, v) for k, v in PART_KEYS.items() if not only or k in only]
+    for key, name in todo:
+        t0 = time.time()
+        orig = solids[name]
+        ko = others(name, orig)
+        if name.startswith("node "):
+            S = node_setup(DS, D, p, key, cases, ko)
+        elif name.startswith("motor pod"):
+            S = pod_setup(DS, D, p, int(name[-1]) - 1, cases, ko)
+        else:
+            import duet.scout.topo_prep_big as BIG
+            S = BIG.setup(key, name, DS, D, p, cases, ko, Setup)
+        # nothing of the keep-outs may eat a drawn interface: keep-outs less the drawn (bores stay)
+        S.keep = [U(S.keep) - U([d for d in S.drawn])]
+        od = os.path.join(out0, key)
+        js = write(S, od)
+        to_tm(xf(orig, S.R)).export(os.path.join(od, "orig.stl"))
+        js["orig_mm3"] = round(float(orig.volume()), 1)
+        json.dump(js, open(os.path.join(od, "setup.json"), "w"), indent=1)
+        summary[key] = dict(name=name, cases=len(js["cases"]), drawn_mm3=js["drawn_mm3"], env_mm3=js["env_mm3"], orig_mm3=js["orig_mm3"],
+                            s=round(time.time() - t0, 1))
+        print(key, summary[key], flush=True)
+    json.dump(dict(frame_worst=t3["worst_util"], n_cases=t3["n_cases"], parts=summary, twins=TWINS,
+                   rods=dict(small=f"{SMALL_TUBE[0]} x {SMALL_TUBE[1]} tube, bore {SMALL_BORE}", tube64="as drawn")),
+              open(os.path.join(out0, "prep.json"), "w"), indent=1)
+
+
+if __name__ == "__main__":
+    main()
