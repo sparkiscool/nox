@@ -5,7 +5,8 @@ design.py lists every screw of the build in the assembly (`screws`: seat on its 
 and washer, assembly stage, the parts it clamps, a bench list when it goes in off the drone). On the built meshes in pose it probes
 each one for:
   1. head room: the head plus its washer (a cylinder Ø washer (or head) + 0.5, washer + head + 0.3 tall off the seat face);
-  2. tool path: a straight cylinder Ø5 (a 2.0 / 2.5 hex key or driver) along the screw axis, from the head's top 60 mm out;
+  2. tool path: a straight cylinder Ø5 (a 2.0 / 2.5 hex key or driver) along the screw axis, from the head's top 60 mm out
+     (where that is blocked, except on the motor screws, the same path tilted 10 to 25 deg: a ball-end key, reported as such);
      both against the parts in place when the screw goes in: on the bench only the bench parts, otherwise every part whose
      assembly stage is not later than the screw's (props are fitted last and left out; the parts the screw clamps are out);
   3. head room in the finished drone: the head against every part (props and the E wiring envelope out).
@@ -30,6 +31,17 @@ TOOL = dict(d=5.0, L=60.0)               # 2.0 / 2.5 hex key or driver, straight
 SKIP_GROUPS = ("props",)                 # fitted last
 FINAL_SKIP = ("wires and plugs",)        # the E envelope of the routed wiring
 EPS_MM3 = 0.02
+BALL_END = (10.0, 15.0, 20.0, 25.0)      # where the straight path is blocked: a ball-end hex key turns a screw up to 25 deg off
+STRICT = ("motor", "motor plate")        # its axis (E); the motor screws keep the straight path (Spark 3 Dec)
+
+
+def _tilted(o, deg, az):
+    e1 = np.cross(o, [0.0, 0.0, 1.0])
+    if np.linalg.norm(e1) < 1e-6:
+        e1 = np.cross(o, [1.0, 0.0, 0.0])
+    e1 = e1 / np.linalg.norm(e1); e2 = np.cross(o, e1)
+    a, b = np.radians(deg), np.radians(az)
+    return np.cos(a) * o + np.sin(a) * (np.cos(b) * e1 + np.sin(b) * e2)
 
 
 def to_mf(t):
@@ -87,12 +99,22 @@ def probe_screw(s, parts):
         mode = f"stage {s['stage']}"
     hb = _hits(head, obst); tb = _hits(tool, obst)
     fb = _hits(head, [q for q in parts if q["name"] not in clamps and q["name"] not in FINAL_SKIP])
-    ok = not hb and not tb and not fb
+    ball = None
+    if tb and not hb and s["group"] not in STRICT:
+        for deg in BALL_END:
+            for az in range(0, 360, 30):
+                d = _tilted(o, deg, az)
+                if not _hits(G.cyl(seat + o * hh, seat + o * hh + d * TOOL["L"], TOOL["d"] / 2, seg=32), obst):
+                    ball = dict(tilt_deg=deg, dir=[round(float(c), 3) for c in d]); break
+            if ball:
+                break
+    ok = not hb and (not tb or ball) and not fb
     return dict(name=s["name"], group=s["group"], size=s["size"], stage=s["stage"], mode=mode, into=s["into"],
                 seat=[round(float(c), 2) for c in seat], out=[round(float(c), 3) for c in o],
                 washer=f"{s['washer_d']:g} x {s['washer_t']:g}" if s["washer_d"] else "none",
                 head_room="pass" if not hb else "fail", head_blocked_by=hb, tool_path="pass" if not tb else "fail", tool_blocked_by=tb,
-                final_head_room="pass" if not fb else "fail", final_blocked_by=fb, result="pass" if ok else "fail")
+                ball_end=ball, final_head_room="pass" if not fb else "fail", final_blocked_by=fb,
+                result=("pass" if not tb else f"pass, ball-end key at {ball['tilt_deg']:g} deg") if ok else "fail")
 
 
 def probe_slide(sl, parts, step=1.5):
@@ -126,18 +148,22 @@ def run(assembly_path, log=print):
     slides = [probe_slide(sl, parts) for sl in A.get("slides", [])]
     groups = {}
     for r in rows:
-        g = groups.setdefault(r["group"], [0, 0]); g[1] += 1; g[0] += r["result"] == "pass"
+        g = groups.setdefault(r["group"], [0, 0]); g[1] += 1; g[0] += r["result"].startswith("pass")
     res = dict(check="screw install (Spark 3 Dec)", assembly=os.path.relpath(os.path.abspath(assembly_path), ROOT), tool=TOOL,
                rule="head + washer room and a straight Ø5 x 60 tool path on the axis, with the parts fitted before it in place (or on "
-                    "the bench), and head room in the finished drone; props off",
+                    "the bench), and head room in the finished drone; props off. Where the straight path is blocked (not on the motor "
+                    "screws) the path tilted up to 25 deg passes as a ball-end key",
                tag="M (built meshes in pose); screw, washer and part envelopes E where design.py says so",
-               passed=f"{sum(r['result'] == 'pass' for r in rows)} of {len(rows)}",
+               passed=f"{sum(r['result'].startswith('pass') for r in rows)} of {len(rows)}",
+               ball_end=[r["name"] for r in rows if r["result"].startswith("pass,")],
                by_group={k: f"{v[0]} of {v[1]}" for k, v in groups.items()},
-               motor_screws=f"{sum(r['result'] == 'pass' for r in rows if r['group'] in ('motor', 'motor plate'))} of "
+               motor_screws=f"{sum(r['result'] == 'pass' for r in rows if r['group'] in STRICT)} of "
                             f"{sum(1 for r in rows if r['group'] in ('motor', 'motor plate'))}",
                slides=slides, screws=rows)
     for r in rows:
         if r["result"] != "pass":
+            if r["result"].startswith("pass"):
+                log(f"  {r['name']:<28} {r['result']} (straight path blocked by {r['tool_blocked_by']})"); continue
             log(f"  FAIL {r['name']:<28} head {r['head_blocked_by'] or ''} tool {r['tool_blocked_by'] or ''} final {r['final_blocked_by'] or ''}")
     for sl in slides:
         log(f"  slide {sl['name']}: {sl['result']} way in {sl.get('way_in')}"

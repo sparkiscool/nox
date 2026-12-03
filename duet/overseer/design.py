@@ -248,15 +248,40 @@ STEPS = [
               "screws installable); the XT60W-M in a pocket; 4 LED head lights in two clips on the front diagonals; the top bumper's "
               "four side roof domes off (T1, T2, T5, T6); the bumper study's OS1 domes (R 20 on an rs 7 boss, sunk 2.84, T 20 % / B "
               "25 %, an M2 centre screw into a brass insert, slots over the collars; 135 g lighter in the study) with the cameras "
-              "moved in to stay 3 mm inside the cage and bumpers; 3.0 x 1.5 tubes in 3.2 bores (the head's HL-B7 and HL-B0 / B6 to "
-              "6 x 4 for the L2's mode); gluing sockets (teardrop, lead-in, vent)",
+              "moved in to stay 3 mm inside the cage and bumpers; 3.0 x 1.5 tubes in 3.2 bores (the head's HL-B7 and HL-B0 / B6, the "
+              "cameras' rods to T0 / T7 and B1 / B5 to 6 x 4, and a 6 x 4 tie from the carrier's KC hub up to the roof node RC, for "
+              "the L2's two modes); gluing sockets (teardrop, lead-in, vent, the bore to the floor); and the fit check's finds: the rear "
+              "camera's node 4 further in with its plate run back to it, the stems flush, the ESC cap's groove its full length, the XT60W "
+              "sleeve 7.5 deep, B7's socket web (37 deg); the nose ring rods B6-B7 and B7-B0 in 15 deep sockets (the flat drop on "
+              "the softer domes pulled B6-B7 out of B7 across its layers at 1.66 m/s)",
          kept="yes (final)",
-         set=dict(ELEC=True, MOTOR_PLATE=True, LIGHTS=True, ZP=-52.0, NO_DOME=("T1", "T2", "T5", "T6"), XP=None,
+         set=dict(ELEC=True, MOTOR_PLATE=True, LIGHTS=True, ZP=-52.0, NO_DOME=("T1", "T2", "T5", "T6"),
+                  HL_U=36.0, POST_A=12.0,   # the head's lower hubs 6 down and its four posts flush: clear of the L2 (fit 439 mm3, 250 allowed)
+                  XP=-177.0,   # balanced, the pack went to -183.5 and the carrier to 183.4 long (over the bed); here 178.2, CG 1.9 off
+                  KC_DX=25.0,  # KC 10 forward: its tie to RC rises steeper past the rear props (11.1 mm off their band at 15, 13.6 here)
                   DOME_T=dict(R=20.0, rs=7.0, theta=70.0, infill=0.20, walls=1), DOME_B=dict(R=20.0, rs=7.0, theta=70.0, infill=0.25, walls=1),
-                  BUMPER=dict(sink=2.84, screw="M2", cb_node=5.0), CAM_IN=16.5, CAM_IN_R=14.0, KF_AT=24.0,
+                  BUMPER=dict(sink=2.84, screw="M2", cb_node=5.0), CAM_IN=18.5, CAM_IN_R=14.0, KF_AT=24.0,
+                  CAM_OUT_R=21.0,   # the rear node 4 further in behind its camera (its rods cut the board's back parts at 17)
+                  WEB_DEG=37.0,     # B7's three sockets B7-CF, HL+-B7, HL--B7 at 36.6 / 36.6 / 31.0 deg (HL 6 lower) closed a sealed
+                  # pocket at the hub (0.08 mm3, the gate's inner shell) with no web (30 deg); 37 webs B7 alone
+                  L2=dict(base=(291.85, 0.0, -20.0), tilt=15.0, side=75.0, h=65.0, m=230.0, half=75.0),   # 2.0 back (E): OS1's smaller
+                  # front domes left its top front corner 1.6 inside the hull (the facet the T0 / T7 / B7 domes make, normal +x)
                   CARBON=dict(rod3=dict(od=3.0, id_=1.5, strength_MPa=1000.0, depth_mm=15.0, wall=2.0),
                               rod3d=dict(od=3.0, id_=1.5, strength_MPa=1000.0, depth_mm=9.0, wall=2.0)),
-                  MSEC={"HL+-B7": "tube64s", "HL--B7": "tube64s", "HL+-B0": "tube64s", "HL--B6": "tube64s"})),
+                  # the L2's two modes, pack held (3.0 x 1.5 tubes, the pack 15 back to balance the lights and mounts): its nod on
+                  # the carrier ties read 91.1 and its sway with the front cage 94.9 (head share 0.249, one rounding from counting).
+                  # A tie from the carrier's KC hub up to the roof node RC (6 x 4) takes the nod to 102.9 (hubs lowered or
+                  # raised 10 to 14 on posts reached 100.1 to 100.8, and the pack's top limits them); the cameras' two long rods
+                  # to T0 / T7 and B1 / B5 in 6 x 4 take the sway to 102.7 with HL 6 lower (101.5 without) and the camera
+                  # mounts to 170 (frame model, F)
+                  EXTRA_TIES=(("KC", "RC", "tube64t"),),
+                  MSEC={"HL+-B7": "tube64s", "HL--B7": "tube64s", "HL+-B0": "tube64s", "HL--B6": "tube64s",
+                        "CML-T0": "tube64", "CMR-T7": "tube64", "CML-B1": "tube64", "CMR-B5": "tube64",
+                        # the nose ring rods in 15 deep sockets (rod3, 9 before): in the flat drop on the softer OS1 domes
+                        # B6-B7 pulled out of B7 across its layers (B7 prints on that mouth) at 60 g, T4 2.15 -> 1.66 m/s;
+                        # at 15 the drop holds to 2.12 (side hits limit) and B7's mouth is its lowest face again (the 6 x 4
+                        # HL--B7 collar stood past the 9 deep one: no bed face)
+                        "B6-B7": "rod3", "B7-B0": "rod3"})),
 ]
 
 
@@ -344,7 +369,10 @@ def cams_v5(p):
                                  ("camera rear", "CMB", 180.0, (-p["FLAT_R"], 0.0), p["CAM_RZ"])):
         a = cam_axis_yp(yaw); pos = np.array([xy[0], xy[1], z]) - a * p.get("CAM_IN_R" if node == "CMB" else "CAM_IN", p.get("CAM_IN", 0.0))   # CAM_IN (Spark 3 Dec): the node and its
         # camera sunk along the optical axis, so the camera sits inside the cage hull and looks out through its wall cell
-        out.append(dict(name=nm, node=node, p=pos, a=a, c=pos + a * p["CAM_OUT"], yaw=yaw))
+        # CAM_OUT_R (row 23): the rear node further in behind its camera, the camera kept where CAM_IN_R put it:
+        # at 17 the CMB-B3 socket and the CMB-RB bar, sloping back to the rear face, cut 2 mm into the board's back parts (fit 127.5 mm3)
+        dn = p.get("CAM_OUT_R", p["CAM_OUT"]) - p["CAM_OUT"] if node == "CMB" else 0.0
+        out.append(dict(name=nm, node=node, p=pos - a * dn, a=a, c=pos + a * p["CAM_OUT"], yaw=yaw, dn=dn))
     return out
 
 
@@ -436,7 +464,8 @@ def _topo_v5(D, p):
     for s, sy in (("+", 1), ("-", -1)):
         D.node(f"HU{s}", hc + p.get("HU_U", 30.0) * u + sy * p.get("HU_Y", 30.0) * yv, "head", body="head")   # (32, 24: its two
         # tubes to RC and CF stand 12.8 mm off the front bands; at 30, 30 they stood 10.8 and 11.4)
-        D.node(f"HL{s}", hc - 30.0 * u + sy * 30.0 * yv, "head", body="head")
+        D.node(f"HL{s}", hc - p.get("HL_U", 30.0) * u + sy * 30.0 * yv, "head", body="head")   # HL_U 36 (row 23): its 6 x 4 tube
+        # to B7 and that tube's socket pass under the L2's bottom back edge (at 30 they ran 1.9 and 4 mm into its envelope)
     T = lambda k: f"T{k % 8}"
     B = lambda k: f"B{k % 8}"
     cs = p.get("CAGE_SEC", "rod3d")
@@ -1032,7 +1061,7 @@ def make_parts(D, props, p):
     for n, v in list(D.nodes.items()):
         if v["kind"] not in ("cage", "brace"):
             continue
-        extra = socket_webs(D, n)
+        extra = socket_webs(D, n, p.get("WEB_DEG", 30.0))
         pil_ = []
         if n in camn and p.get("ELEC"):                 # ELEC (Spark 3 Dec): the 38 x 38 board on four posts, M2.5 from the front
             ex_, pil_ = cam_mount(D, camn[n], p); extra += ex_
@@ -1272,8 +1301,9 @@ def make_parts(D, props, p):
                                  G.cyl(plate_c + dvec * (ELEC["l2_r"] + 12.0) - a * 3.5, plate_c + dvec * (ELEC["l2_r"] + 12.0) + a * 3.5, 6.0, seg=40)]))
         win = G.diff(win, pads_)
     hs = [bn(D, n, p) for n in ("HU+", "HU-", "HL+", "HL-")]
-    posts = [G.hull([G.sphere(D.nodes[n]["p"], 4.0), G.sphere(base - a * 2.0 + (D.nodes[n]["p"] - (base - 16.0 * a)), 4.0)])
-             for n in ("HU+", "HU-", "HL+", "HL-")]
+    pa_ = p.get("POST_A", 14.0)                         # the posts' plate end along a (POST_A 12, row 23: its Ø8 end stops flush
+    posts = [G.hull([G.sphere(D.nodes[n]["p"], 4.0), G.sphere(D.nodes[n]["p"] + a * pa_, 4.0)])   # with the L2's base face;
+             for n in ("HU+", "HU-", "HL+", "HL-")]                                                   # at 14 it ran 2 mm into the L2)
     cam = []
     for sy in ((1, -1) if not V5 else ()):
         cc = cam_centre(p, sy)
@@ -1513,14 +1543,14 @@ def _elec_bought(D, p, C, zsh, zf):
         ya_, yb_ = sorted((ye, q[1] - sy * 5.2))   # the gusset stops 5.2 off the screw axis (head room)
         cup.append(G.hull([G.box([-1.5, ye - 0.5, zc_], [1.5, ye + 0.5, z0 - 2.9]), G.box([-1.5, ya_, z0 - 3.0], [1.5, yb_, z0 - 2.9])]))   # gusset
     cut = [G.box(*pk), G.box([pk[0][0] - 3.0, bcy - 3.0, z0 - 4.5], [pk[0][0] + 0.5, bcy + 3.0, z0 + 1.0])]   # pocket, plug notch aft
-    cut.append(G.hull([G.box([-7.0, -5.0, pk[0][2] - 0.01], [7.0, 5.0, pk[0][2]]), G.box([-9.6, -7.6, zc_ - 0.1], [9.6, 7.6, zc_])]))   # window, 45 deg
+    cut.append(G.box([-8.0, -6.0, zc_ - 0.1], [8.0, 6.0, pk[0][2] + 0.01]))   # window 16 x 12 (E): the lens's 42 deg cone clears it
     for sy in (1, -1):
         cut.append(G.cyl([0.0, sy * E_["flow_ear_y"], z0 - 4.0], [0.0, sy * E_["flow_ear_y"], z0 + 1.0], 1.7, seg=24))
         add_screw(D, f"flow cup {sy:+d}", "flow", 5, [0.0, sy * E_["flow_ear_y"], z0 - 3.0], [0, 0, -1], "M3 x 8",
                   "Ruthex M3 insert in the floor boss", note="up through the cup's ear")
     D.part("flow cup", G.diff(G.union(cup), cut), role="structure", material="pctg", printed=True, group="core", color="#e8e4da",
-           note="the MTF-02P's cup: a 22.4 x 16.4 x 8.2 pocket (walls 2.0, floor 2.4) closed by the floor's centre cross, a 14 x 10 "
-                "window with a 45 deg chamfer under the lens, a plug notch aft, two ears to the floor's insert bosses (2 x M3 x 8 "
+           note="the MTF-02P's cup: a 22.4 x 16.4 x 8.2 pocket (walls 2.0, floor 2.4) closed by the floor's centre cross, a 16 x 12 "
+                "window under the lens (straight: a chamfer left a feather edge in the floor), a plug notch aft, two ears to the floor's insert bosses (2 x M3 x 8 "
                 "from below)")["print_down"] = [0.0, 0.0, 1.0]
     D.bought_box("flow MTF-02P", [bcx - fl / 2, bcy - fw / 2, z0 - fh - 0.1], [bcx + fl / 2, bcy + fw / 2, z0 - 0.1], MASS["flow"],
                  color="#2a9d8f", group="core", note="MTF-02P (board 22 x 16, 8 tall, E) in its cup under the floor's centre cross, "
@@ -1831,7 +1861,7 @@ def _strap_pack_v5(D, p):
     else:
         xw_, xl_, xh_ = ELEC["xt60w"]
         D.bought_box("XT60W-M (drone side)", [xc - xw_ / 2, -xl_ / 2, zc0 - xh_], [xc + xw_ / 2, xl_ / 2, zc0], 4.5, color="#e9c46a",
-                     group="carrier", protect=False, note="Amass XT60W male (on hand): its body bonded (J-B Weld) 10 deep in the tab's "
+                     group="carrier", protect=False, note=f"Amass XT60W male (on hand): its body bonded (J-B Weld) {ELEC['xt60w_depth']:g} deep in the tab's "
                                                           "pocket sleeve, open end down; the 12 AWG pair up through the window to the core")
         D.bought_box("XT60W-F plug (pack's own)", [xc - xw_ / 2, -xl_ / 2, zc0 - xh_ - 12.0], [xc + xw_ / 2, xl_ / 2, zc0 - xh_], 0.0,
                      color="#e9c46a", group="pack", protect=False, note="the pack's XT60W female on its lead (in its 475 g), pushed up "
@@ -1880,7 +1910,8 @@ ELEC = dict(
     pi_xh=-11.0, pi_y=24.5, pi_dx=58.0, pi_so=8.0,          # Pi 5: holes 58 x 49 (parts list, M: Pi 5); board x -43.5 .. 41.5, USB end
     # forward: the board and its ports pass between the corner pillars (x +-44) when it slides in from the side; M2.5 x 8 F-F standoffs
     pi_board=(85.0, 56.0, 1.6), pi_cooler=(63.5, 42.5, 13.7), pi_ports=(22.0, 53.0, 16.0),   # E (Raspberry Pi drawing, typical)
-    fc_x=21.0, fc_pat=30.5, fc_post_d=10.0, fc_post_h=6.0,    # MicoAir743-Lite 30.5 (spec); posts on two 12 wide shelf bars
+    fc_x=21.0, fc_pat=30.5, fc_post_d=10.0, fc_post_h=4.5,    # MicoAir743-Lite 30.5 (spec); posts on two 15 wide shelf bars,
+    # 4.5 tall so the stack's top clears the core's top ring by 1.0 as it slides in from the right (the RC legs close the top)
     esc=(44.0, 43.5, 5.2), stack_h=17.5,                      # 55A 4-in-1 E; FC + ESC stack 17.5 tall (spec, MicoAir drawing)
     deck_x=(-44.0, 0.75),                                     # power deck: the shelf between the rear ring and the FC's rear bar
     ubec=(9.0, 45.0, 20.0), ubec_at=(-41.0, -22.5),           # UBEC 45 x 20 x 9 E (dimensions.md M: Q4, 43-50 x 17-25 x 7-10), on edge
@@ -1892,7 +1923,8 @@ ELEC = dict(
     cam_board=38.0, cam_pat=28.0, cam_front=8.0, cam_post_h=4.5, cam_post_d=8.5, cam_plate=3.0,   # DECXIN 2633V2 38 x 38, M2.5 on 28
     # (P); lens block 16 x 16 x 18 to the field apex, back parts 20 x 20 x 3.5 behind the board (E: lens and thickness open, Q3)
     l2_r=25.5, l2_win=19.5,                                   # L2: 4 x M3 6 deep on Ø51, 22.5 deg off the cable axis (spec)
-    xt60w=(8.7, 16.1, 16.0), xt60w_depth=10.0, xt60w_win=(6.0, 12.0),   # XT60W-M slide fit 16.1 x 8.7 (as the Scout, E), body 16 E
+    xt60w=(8.7, 16.1, 16.0), xt60w_depth=7.5, xt60w_win=(6.0, 12.0),   # XT60W-M slide fit 16.1 x 8.7 (as the Scout, E), body 16 E
+    # (sleeve 7.5 deep, E: at 10 its lower side edges stood 0.6 into the carrier's two KC-CKD ties, fit 1.0 mm3)
     led_d=10.0, led_l=20.0, led_g=4.0, led_down=10.0, led_n=2,          # usmile 12 V 1.5 W head light, E Ø10 x 20, 4 g
 )
 SOCKET_FX = dict(horiz_cos=0.7071, horiz_add=0.1, chamfer=0.6, vent_d=1.0, tear_top=0.5, ecc=0.25, grow=0.45, lip=0.3, back=0.5)
@@ -1913,8 +1945,8 @@ def add_screw(D, name, group, stage, seat, out, size, into, washer=True, bench=N
 
 
 STAGES = ["frame: printed parts, carbon, epoxy, the XT60W-M bonded in its pocket", "Pi 5 on its standoffs (side slide, screws from "
-          "below)", "power deck: UBEC, buck, RX, light switch (zip ties)", "ESC capacitor (saddles, zip ties)", "FC stack (down through "
-          "the top ring, screws from above)", "flow sensor in its cup (screws from below)", "cameras (screws from the front)",
+          "below)", "power deck: UBEC, buck, RX, light switch (zip ties)", "ESC capacitor (saddles, zip ties)", "FC stack (in from the right "
+          "under the top ring, screws from above)", "flow sensor in its cup (screws from below)", "cameras (screws from the front)",
           "L2 (screws from behind its plate)", "motors on their plates (bench), plates onto the pods (screws from above)",
           "lights (clips snap on the rods)", "wiring", "pack (slides up, straps)", "props"]
 
@@ -1991,6 +2023,10 @@ def socket_features(D, p, part_name, solid, nodes, down, no_vent=()):
             sd = np.cross(pu, u); sd = sd / np.linalg.norm(sd)
             slab = obox((s0 + a1 + u) / 2 + pu * (R + F["tear_top"] - 0.05), [u, sd, pu], ((L - F["lip"] + 1.0) / 2, hw, 0.05))
             cuts.append(G.hull([G.cyl(s0, a1 + u * 1.0, R, seg=32), slab]))
+            if p.get("SOCKET_FLOOR", True):
+                cuts.append(G.cyl(a0 - u * 0.05, s0 + u * 0.05, R0, seg=32))   # the floor's first 0.3 at the plain bore: the collar
+            # filled it and the tube's end stood 0.3 in solid (fit 8.0 mm3 a 6 x 4 socket, 1.6 a 3 mm one); its floor 0.05 deeper,
+            # off the tube's end face
         cuts.append(G.cyl(a0 + u * (F["lip"] if horiz else 0.0), a1 + u * 1.0, R, seg=32))
         cuts.append(G.cyl(a1 - u * F["chamfer"], a1 + u * 0.3, R, R + F["chamfer"] + 0.3, seg=32))   # lead-in 0.6 x 45 deg
         rows.append(dict(node=n, member=mname, horizontal=bool(horiz), bore=round(2 * R, 2), vent=pu, a0=a0, u=u, R=R, w=w, L=L))
@@ -2061,7 +2097,7 @@ def apply_socket_features(D, p):
                 no_vent |= near_
                 s, rr = socket_features(D, p, nm, m0, nodes, dn, no_vent=no_vent)
             r["solid_check_fx"] = bool(ok_)
-        tt = G.to_trimesh(s)
+        tt = _drop_null_shells_rt(G.to_trimesh(s))
         D.solids[nm] = tt
         r["mass_g"] = round(abs(float(tt.volume)) * MATS_RHO(r["material"]), 2)
         r["cg"] = [round(float(v), 2) for v in tt.center_mass]
@@ -2070,6 +2106,19 @@ def apply_socket_features(D, p):
                                 vents_blind=[f"{r['part']}: {r['member']} at {r['node']}" for r in rows if not r["vent"]],
                                 note="bores 3.2 / 6.2 (one constant each), +0.1 teardrop on sockets within 45 deg of the bed, "
                                      "0.6 lead-in, 1.0 vent from the floor; values other than 3.2 and 6.2 E")
+
+
+def _drop_null_shells_rt(t, min_mm3=0.01):
+    """the part as its STL file reads (float32, vertices merged), less any closed shell under min_mm3: a boolean's folded
+    zero-volume faces (the writer drops them in memory, where some still share vertices with the part and so do not split
+    off; T3 and T4 kept one, 3 off their T3-RB and CMB-T3 collars, which the gate counts as an inner shell). Unchanged if none"""
+    import io, trimesh
+    r = trimesh.load(io.BytesIO(t.export(file_type="stl")), file_type="stl", force="mesh")
+    bodies = r.split(only_watertight=False)
+    keep = [b for b in bodies if abs(float(b.volume)) >= min_mm3]
+    if len(bodies) <= 1 or len(keep) == len(bodies) or not keep:
+        return t
+    return trimesh.util.concatenate(keep)
 
 
 def _solid_check(t):
@@ -2144,16 +2193,18 @@ def _core_elec(D, p, C, zsh, zf):
             add_screw(D, f"Pi 5 board {x_:+.0f} {sy:+d}", "Pi 5", 1, [q[0], q[1], zf + E_["pi_board"][2]], [0, 0, 1], "M2.5 x 6",
                       "the standoff's upper thread", washer=False, bench=["Pi 5 + Active Cooler", "Pi 5 standoffs"],
                       note="on the bench: the standoffs onto the Pi")
-    # FC stack: two 12 wide shelf bars on its 30.5 pattern, Ø10 posts 6 tall with a cone gusset, Ruthex M3 inserts from the top
+    # FC stack: two 15 wide, 4 thick shelf bars on its 30.5 pattern (a 3 thick bar under the post read as a neck), Ø10 posts 6
+    # tall over the bar with a cone gusset inside the bar's width, Ruthex M3 inserts from the top
     xf = E_["fc_x"]; pat = E_["fc_pat"] / 2
     for sx in (1, -1):
         xb = xf + sx * pat
-        add.append(G.rbox([xb - 6.0, -w, zsh], [min(xb + 6.0, x1 - 5.5), w, zt], 1.0))
+        add.append(G.rbox([xb - 7.5, -w, zsh], [min(xb + 7.5, x1 - 5.5), w, zt + 1.0], 1.0))
         for sy in (1, -1):
             q = [xb, sy * pat]
             add.append(G.cyl([q[0], q[1], zt - 0.5], [q[0], q[1], zt + E_["fc_post_h"]], E_["fc_post_d"] / 2, seg=40))
-            add.append(G.cyl([q[0], q[1], zt - 0.5], [q[0], q[1], zt + 2.0], E_["fc_post_d"] / 2 + 2.0, E_["fc_post_d"] / 2, seg=40))
-            cuts.append(G.cyl([q[0], q[1], zt + E_["fc_post_h"] - INS["depth"]], [q[0], q[1], zt + E_["fc_post_h"] + 1], INS["d"] / 2, seg=24))
+            add.append(G.cyl([q[0], q[1], zt + 0.5], [q[0], q[1], zt + 3.0], E_["fc_post_d"] / 2 + 2.0, E_["fc_post_d"] / 2, seg=40))
+            cuts.append(G.cyl([q[0], q[1], zsh - 1.0], [q[0], q[1], zt + E_["fc_post_h"] + 1], INS["d"] / 2, seg=24))   # through post
+            # and bar (7.5): the insert (5.7) from the top, no thin floor under it
             zs_ = zt + E_["fc_post_h"] + E_["stack_h"] - 5.5                   # the FC board's top face (E)
             add_screw(D, f"FC stack {sx:+d} {sy:+d}", "FC stack", 4, [q[0], q[1], zs_], [0, 0, 1], "M3 x 18",
                       "Ruthex M3 insert in the shelf post", washer=False, clamps=["FC stack (MicoAir743-Lite on 55A 4-in-1)"],
@@ -2172,16 +2223,20 @@ def _core_elec(D, p, C, zsh, zf):
             for xa in (bx0 - 1.9, bx1 + 0.3):
                 dcut.append(G.box([xa, yc - 1.6, zsh - 1], [xa + 1.6, yc + 1.6, zt + 1]))
     add.append(G.diff(deck, dcut)); cuts += dcut
-    # ESC capacitor: two saddles on the side ring, cradles r 5.3 (walls 2.0), one zip tie each round the cap and the ring
+    # ESC capacitor: two saddles on the side ring, cradles r 5.3 (walls 2.0), one zip tie each round the cap and the ring. Each saddle
+    # runs the shelf's full depth (zsh up: a 2.7 floor under the cradle, where a 0.2 skin left its inner wall loose), and its walls stop
+    # 1.0 under the cap's axis, 0.5 under the FC stack's ESC (which sits 1.5 inboard of them on its 4.5 posts)
     cx0, cy = E_["cap_at"]; cr, cl = E_["cap"]
     for xa in (cx0 + 1.0, cx0 + cl - 7.0):
-        sad = G.box([xa, cy - cr - 2.3, zt - 0.5], [xa + 6.0, w, zt + cr])
+        sad = G.box([xa, cy - cr - 2.3, zsh], [xa + 6.0, w, zt + cr - 1.0])
         add.append(G.diff(sad, [G.cyl([xa - 1, cy, zt + cr], [xa + 7, cy, zt + cr], cr + 0.3, seg=40)]))
+    cuts.append(G.cyl([cx0 - 0.5, cy, zt + cr], [cx0 + cl + 0.5, cy, zt + cr], cr + 0.3, seg=40))   # its whole length: the FC
+    # shelf bars (to zt + 1) ran 1.0 into the cap's two ends (fit 7.6 mm3); 2.7 of bar left under the groove
     # flow sensor: two Ø12 bosses on the floor's x = 0 bar with cone gussets, Ruthex M3 inserts from below for the cup's ears
     for sy in (1, -1):
         q = [0.0, sy * E_["flow_ear_y"]]
         add.append(G.cyl([q[0], q[1], z0], [q[0], q[1], z0 + INS["depth"] + 2.0], 6.0, seg=40))
-        add.append(G.cyl([q[0], q[1], z0 + t - 0.5], [q[0], q[1], z0 + t + 2.0], 8.0, 6.0, seg=40))
+        add.append(G.cyl([q[0], q[1], z0], [q[0], q[1], z0 + t + 2.0], 8.0, 6.0, seg=40))   # gusset from the floor's underside
         cuts.append(G.cyl([q[0], q[1], z0 - 1.0], [q[0], q[1], z0 + INS["depth"]], INS["d"] / 2, seg=24))
     D.extra["core_elec"] = dict(deck_top=zt, deck_x=[xd0, xd1], fc_x=xf, pi_holes=[[E_["pi_xh"] + sx * E_["pi_dx"] / 2, sy * E_["pi_y"]]
                                                                                    for sx in (1, -1) for sy in (1, -1)])
@@ -2234,10 +2289,11 @@ def cam_mount(D, cm, p):
     the node"""
     E_ = ELEC; F_ = frame_of(cm["a"]); a = F_[0]; c = cm["c"]; h = E_["cam_board"] / 2 + 1.0
     zb = E_["cam_front"] + 1.6                                            # the board's back face, behind c
-    z1 = zb + E_["cam_post_h"]; z2 = z1 + E_["cam_plate"]
+    z1 = zb + E_["cam_post_h"]; z2 = z1 + E_["cam_plate"] + cm.get("dn", 0.0)   # the rear's plate runs back to its node (CAM_OUT_R):
+    # 3.0 thick and 4 off the node, its upper arms read as necks under 3.0 under the posts (solid check)
     _, seats = cam_parts(cm)
     pc = c - a * (z1 + z2) / 2                                            # an X of four 8.5 wide arms, the stem at its centre
-    plate = G.union([G.hull([obox(pc, F_, (E_["cam_plate"] / 2, 4.25, 4.25)),   # each arm as wide as its post's gusset at the end
+    plate = G.union([G.hull([obox(pc, F_, ((z2 - z1) / 2, 4.25, 4.25)),   # each arm as wide as its post's gusset at the end
                              G.cyl(q - a * (z1 - E_["cam_front"]), q - a * (z2 - E_["cam_front"]), E_["cam_post_d"] / 2 + 2.0, seg=32)])
                      for q in seats])
     n = cm["node"]; pn = D.nodes[n]["p"]
@@ -2253,7 +2309,8 @@ def cam_mount(D, cm, p):
         # the plate: a blind floor there would be 1.5 (under 2.0); the M2.5 x 6 takes 4.4 of it
         add_screw(D, f"{cm['name']} {len(pilots)}", "camera", 6, q, a, "M2.5 x 6", "blind Ø2.2 pilot, self-tapping (E)",
                   note="through the board's corner hole into the post", node=n)
-    stem = G.hull([G.sphere(pn, 4.0), G.sphere(c - a * (z1 + z2) / 2, 4.0)])
+    stem = G.hull([G.sphere(pn, 4.0), G.sphere(c - a * (z1 + 4.0), 4.0)])   # its end flush with the plate's front: at the
+    # plate's middle the Ø8 end stood 1.5 proud of the plate into the board's back parts (fit 23.6 mm3 at the rear camera)
     return [plate, stem] + posts, pilots
 
 
@@ -2294,7 +2351,7 @@ def led_layout(D, p):
 
 
 def led_clip(L):
-    """the clip: a C-snap saddle on the 3.0 rod (bore 3.2, wall 2.0, open 2.6 toward the outside), an 8 x 6 arm, and one ring a
+    """the clip: a C-snap saddle on the 3.0 rod (bore 3.2, wall 2.0, open 2.6 toward the outside), a 3.8 x 8.8 web arm, and one ring a
     LED (its diameter + 0.3, wall 2.0, 10 long) aimed along the LED's axis; a zip tie round the saddle backs the snap"""
     E_ = ELEC; Q, m, ax = L["Q"], L["m"], L["ax"]
     sad = G.cyl(Q - m * 7.0, Q + m * 7.0, 1.6 + 2.0, seg=32)
@@ -2302,7 +2359,14 @@ def led_clip(L):
     for cc in L["centres"]:
         rings.append(oriented_cyl(cc, ax, E_["led_d"] / 2 + 0.15 + 2.0, 10.0))
         bores.append(oriented_cyl(cc, ax, E_["led_d"] / 2 + 0.15, 12.0))
-        rings.append(G.hull([G.sphere(Q + m * float((cc - Q) @ m) * 0.6, 3.0), G.sphere(cc - ax * 0.0, 3.0)]))
+        wq_ = (cc - Q) - m * float((cc - Q) @ m); wq_ = wq_ / np.linalg.norm(wq_)    # the arm: a web 3.8 thick, 8.8 wide along
+        q0_ = Q + m * float(np.clip((cc - Q) @ m * 0.6, -2.6, 2.6)) + wq_ * 2.6     # the rod (a Ø6 round arm on 2.0 walls read
+        # as a neck), rooted in the saddle's wall on the rings' side and within its length (rooted on the rod's axis past the
+        # saddle's end, the bore left 0.3 slivers of it),
+        d_ = Q - cc; dp_ = d_ - ax * float(d_ @ ax); dp_ = dp_ / np.linalg.norm(dp_)
+        ce_ = cc + dp_ * (E_["led_d"] / 2 + 0.15 + 1.0) + ax * float(np.clip(d_ @ ax, -2.0, 2.0))   # ending in the ring's wall on the
+        rings.append(G.hull([G.sphere(q0_ + m * j_ * 2.5, 1.9, 16) for j_ in (-1, 1)] +     # rod's side (aimed at the centre it
+                            [G.sphere(ce_ + m * j_ * 2.5, 1.9, 16) for j_ in (-1, 1)]))     # slipped through the open bore)
     v = np.mean(L["centres"], axis=0) - Q; v = v - m * float(v @ m)
     nrm = -v / np.linalg.norm(v)                                          # the snap opens away from the rings, across the rod
     opening = obox(Q + nrm * 3.0, [m, np.cross(nrm, m), nrm], (8.0, 1.3, 3.0))
@@ -2386,14 +2450,14 @@ def _finish_elec(D, p):
         r["stage"] = stage_of(r)
         if r["name"] == "pack carrier":
             r["note"] = r["note"].replace("the front tab with the XT60E1-M panel mount (2 x M3, 20.5 apart)",
-                                          "the front tab with the XT60W-M's pocket sleeve (8.7 x 16.1, 10 deep, bonded) and its cups' window")
+                                          f"the front tab with the XT60W-M's pocket sleeve (8.7 x 16.1, {ELEC['xt60w_depth']:g} deep, bonded) and its cups' window")
     D.extra["stages"] = STAGES
     D.extra["slides"] = [
         dict(name="Pi 5 in from the side", parts=["Pi 5 + Active Cooler", "Pi 5 standoffs"], stage=1, lift=[0.0, 0.0, 1.0],
              dirs=[[0.0, 1.0, 0.0], [0.0, -1.0, 0.0]], travel=75.0,
              note="the standoffs on the Pi on the bench; it slides in 1 mm over the floor pads between the corner pillars"),
-        dict(name="FC stack in from above", parts=["FC stack (MicoAir743-Lite on 55A 4-in-1)"], stage=4, lift=[0.0, 0.0, 0.5],
-             dirs=[[0.0, 0.0, 1.0], [0.5, 0.0, 0.866], [-0.5, 0.0, 0.866], [0.0, 0.5, 0.866], [0.0, -0.5, 0.866], [0.707, 0.0, 0.707],
+        dict(name="FC stack in from the right", parts=["FC stack (MicoAir743-Lite on 55A 4-in-1)"], stage=4, lift=[0.0, 0.0, 0.5],
+             dirs=[[0.0, -1.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0], [0.5, 0.0, 0.866], [-0.5, 0.0, 0.866], [0.0, 0.5, 0.866], [0.0, -0.5, 0.866], [0.707, 0.0, 0.707],
                    [0.0, 0.707, 0.707], [0.0, -0.707, 0.707], [1.0, 0.0, 0.0]], travel=90.0,
              note="the stack goes in assembled; the first clear direction is reported (E: a 5 mm board can also go in tilted)")]
     apply_socket_features(D, p)

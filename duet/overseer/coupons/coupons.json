@@ -1,0 +1,766 @@
+{
+ "title": "Overseer fit-test coupons",
+ "built_by": "python3 -m duet.overseer.coupons",
+ "from_build": {
+  "design": "duet/overseer/design.py",
+  "assembly": "duet/overseer/overseer_duet.assembly.json",
+  "meshes": "duet/overseer/meshes/",
+  "mass_total_g": 2171.7
+ },
+ "tags": {
+  "P": "measured",
+  "spec": "maker datasheet or drawing",
+  "listing": "store page",
+  "E": "estimated or guessed",
+  "confirmed": "true only when every bought-part dimension the coupon depends on is P or spec"
+ },
+ "coupons": [
+  {
+   "file": "01_core_floor.stl",
+   "name": "Core floor: Pi 5 pads and flow bosses",
+   "checks": "Four M2.5 x 8 F-F standoffs screw up through the \u00d812 pads from below (M2.5 x 8) on the Pi 5's 58 x 49 holes, and the flow cup (coupon 05) bolts up under the two \u00d812 bosses with 2 x M3 x 8 into Ruthex M3 inserts set from below.",
+   "mates_with": "Raspberry Pi 5, 4 x M2.5 x 8 F-F standoffs, 4 x M2.5 x 8, 2 x Ruthex M3 inserts, flow cup (coupon 05), 2 x M3 x 8",
+   "material": "pctg_cf",
+   "material_label": "PCTG-CF",
+   "print_size_mm": [
+    65.0,
+    10.2,
+    74.0
+   ],
+   "on_180_bed": true,
+   "mass_g": 14.53,
+   "print_time_min_E": 63.5,
+   "solid_check": "PASS",
+   "solid_check_info": "PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [5745.2], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 4, 'ok': True}",
+   "cut_from": "core",
+   "cut": "the core's floor ring and cross from the floor's underside to over the flow bosses (x -48 to 26, y +-32.5, floor to the bosses' tops)",
+   "down_face_normal_assembly": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "down_face_mm2": 433.5,
+   "dims": [
+    {
+     "part": "Raspberry Pi 5",
+     "dimension": "mounting holes (rectangle)",
+     "value_mm": 58.0,
+     "source": "nox/dimensions.md M (mounting interfaces of bought parts) (Pi 5: 58 x 49, \u00d82.7)",
+     "tag": "spec",
+     "note": "drawn [104.2, 65.2] on the mesh"
+    },
+    {
+     "part": "Raspberry Pi 5",
+     "dimension": "mounting holes, other side",
+     "value_mm": 49.0,
+     "source": "nox/dimensions.md M (mounting interfaces of bought parts)",
+     "tag": "spec"
+    },
+    {
+     "part": "M2.5 x 8 F-F standoff",
+     "dimension": "hex body under the board (the pads are \u00d812)",
+     "value_mm": 5.0,
+     "source": "design.py (to buy, not chosen)",
+     "tag": "E"
+    },
+    {
+     "part": "Ruthex M3 insert",
+     "dimension": "hole \u00d84.0, 6.7 deep (L + 1)",
+     "value_mm": 4.0,
+     "source": "nox/dimensions.md M (mounting interfaces of bought parts) heat-set inserts",
+     "tag": "spec"
+    }
+   ],
+   "confirmed": false,
+   "measured": {
+    "pi_pattern_mm": [
+     104.2,
+     65.2
+    ],
+    "pi_hole_d_mm": [
+     1.4,
+     2.88,
+     3.34
+    ],
+    "flow_insert_hole_d_mm": [
+     3.98
+    ],
+    "flow_boss_spacing_mm": 36.0
+   },
+   "orientation": "largest flat face (433 mm2 on the bed)"
+  },
+  {
+   "file": "02_shelf.stl",
+   "name": "Core shelf: FC posts and power deck",
+   "checks": "The FC stack's ESC sits on the four \u00d810 posts on the 30.5 pattern with Ruthex M3 inserts set from the top (4 x M3 x 18 down through the FC and the ESC); the UBEC (on edge), the 12 V buck, the XR2 and the light switch each drop between their 2.0 rims and a zip tie goes up through one slot, over the board, down the other; the ESC capacitor lies in its two saddles with a tie round each.",
+   "mates_with": "FC stack (MicoAir743-Lite on the 55A 4-in-1), 4 x Ruthex M3, 4 x M3 x 18, UBEC, buck, XR2, switch, ESC capacitor, 7 zip ties",
+   "material": "pctg_cf",
+   "material_label": "PCTG-CF",
+   "print_size_mm": [
+    100.0,
+    64.0,
+    8.0
+   ],
+   "on_180_bed": true,
+   "mass_g": 25.74,
+   "print_time_min_E": 102.2,
+   "solid_check": "PASS",
+   "solid_check_info": "PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [9977.3], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 3, 'ok': True}",
+   "cut_from": "core",
+   "cut": "the core's whole shelf level, the corner pillars cut off at the deck's top (deck, bars, posts, saddles and the ring), from the shelf's underside to over the posts and saddles",
+   "down_face_normal_assembly": [
+    0.0,
+    -0.0,
+    1.0
+   ],
+   "down_face_mm2": 263.2,
+   "dims": [
+    {
+     "part": "MicoAir743-Lite",
+     "dimension": "mounting holes (square)",
+     "value_mm": 30.5,
+     "source": "nox/dimensions.md M (mounting interfaces of bought parts) (4 x \u00d84 on 30.5)",
+     "tag": "spec",
+     "note": "drawn [30.4, 30.6] on the mesh"
+    },
+    {
+     "part": "MicoAir743-Lite",
+     "dimension": "screw size (M3 in the kit's grommets)",
+     "value_mm": 3.0,
+     "source": "nox/dimensions.md M (mounting interfaces of bought parts) Q2 open",
+     "tag": "E"
+    },
+    {
+     "part": "55A 4-in-1 ESC",
+     "dimension": "board (the posts sit under its holes)",
+     "value_mm": 44.0,
+     "source": "duet/overseer/design.py ELEC esc (44 x 43.5 x 5.2)",
+     "tag": "E"
+    },
+    {
+     "part": "FC + ESC stack",
+     "dimension": "height",
+     "value_mm": 17.5,
+     "source": "nox/dimensions.md M (mounting interfaces of bought parts) (MicoAir drawing)",
+     "tag": "spec"
+    },
+    {
+     "part": "5 V UBEC",
+     "dimension": "body 45 x 20 x 9, on edge between the rims (length)",
+     "value_mm": 45.0,
+     "source": "nox/dimensions.md M (mounting interfaces of bought parts) Q4 open (makers 43-50 x 17-25 x 7-10)",
+     "tag": "E"
+    },
+    {
+     "part": "12 V buck (Pololu D24V22F12 class)",
+     "dimension": "board 17.8 x 15.2, 4 tall",
+     "value_mm": 17.8,
+     "source": "nox/parts-list.md (to buy); height E",
+     "tag": "E"
+    },
+    {
+     "part": "RadioMaster XR2",
+     "dimension": "16 x 12 x 6",
+     "value_mm": 16.0,
+     "source": "nox/dimensions.md M (mounting interfaces of bought parts)",
+     "tag": "spec"
+    },
+    {
+     "part": "light switch (12 V, to buy)",
+     "dimension": "body 10 x 20 x 10",
+     "value_mm": 20.0,
+     "source": "duet/overseer/design.py ELEC (not chosen)",
+     "tag": "E"
+    },
+    {
+     "part": "ESC capacitor",
+     "dimension": "\u00d810 x 18 (the saddles' cradle r 5.3)",
+     "value_mm": 5.0,
+     "source": "duet/overseer/design.py ELEC",
+     "tag": "E"
+    },
+    {
+     "part": "Ruthex M3 insert",
+     "dimension": "hole \u00d84.0 (through post and bar, 7.5)",
+     "value_mm": 4.0,
+     "source": "nox/dimensions.md M (mounting interfaces of bought parts) heat-set inserts",
+     "tag": "spec"
+    }
+   ],
+   "confirmed": false,
+   "measured": {
+    "fc_pattern_mm": [
+     30.4,
+     30.6
+    ],
+    "fc_insert_hole_d_mm": [
+     3.98
+    ],
+    "post_top_over_deck_mm": 4.5,
+    "seats_build_envelopes_mm": {
+     "UBEC 5 V": [
+      9.0,
+      45.0,
+      20.0
+     ],
+     "buck 12 V": [
+      15.2,
+      17.8,
+      4.0
+     ],
+     "RX XR2": [
+      12.0,
+      16.0,
+      6.0
+     ],
+     "light switch": [
+      10.0,
+      20.0,
+      10.0
+     ]
+    },
+    "fc_screws": 4
+   },
+   "orientation": "largest flat face (263 mm2 on the bed)"
+  },
+  {
+   "file": "03_camera_mount.stl",
+   "name": "Camera mount (left; right and rear the same)",
+   "checks": "The DECXIN 2633V2 board sits on the four \u00d88.5 posts on its 28 x 28 holes and four M2.5 x 6 self-tap through its corner holes into the posts' \u00d82.2 pilots (4.4 of thread in the post), its back parts clear of the X plate.",
+   "mates_with": "DECXIN 2633V2 camera board, 4 x M2.5 x 6",
+   "material": "pctg",
+   "material_label": "PCTG",
+   "print_size_mm": [
+    43.3,
+    42.0,
+    10.1
+   ],
+   "on_180_bed": true,
+   "mass_g": 6.64,
+   "print_time_min_E": 30.2,
+   "solid_check": "PASS",
+   "solid_check_info": "PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [2547.0], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 0, 'ok': True}",
+   "cut_from": "node CML+B0",
+   "cut": "the plate, posts and pilots, 2 of the stem behind the plate; the node and its sockets are left off",
+   "down_face_normal_assembly": [
+    -0.492,
+    -0.853,
+    0.174
+   ],
+   "down_face_mm2": 267.3,
+   "dims": [
+    {
+     "part": "DECXIN 2633V2",
+     "dimension": "board 38 x 38, M2.5 on 28 x 28",
+     "value_mm": 28.0,
+     "source": "nox/dimensions.md A (bought hardware) (P, Spark 23 Oct)",
+     "tag": "P",
+     "note": "drawn [28.0, 39.6] apart (side, diagonal)"
+    },
+    {
+     "part": "DECXIN 2633V2",
+     "dimension": "board thickness (the screw's length in the post)",
+     "value_mm": 1.6,
+     "source": "nox/dimensions.md M (mounting interfaces of bought parts) Q3 open",
+     "tag": "E"
+    },
+    {
+     "part": "DECXIN 2633V2",
+     "dimension": "back parts behind the board (room to the plate: the posts' 4.5)",
+     "value_mm": 3.5,
+     "source": "duet/overseer/design.py ELEC (Q3 open)",
+     "tag": "E"
+    },
+    {
+     "part": "M2.5 x 6",
+     "dimension": "self-tapping into a \u00d82.2 pilot in PCTG",
+     "value_mm": 2.2,
+     "source": "duet/overseer/design.py ELEC PILOT25",
+     "tag": "E"
+    }
+   ],
+   "confirmed": false,
+   "measured": {
+    "hole_pattern_mm": [
+     28.0,
+     39.6
+    ],
+    "post_h_mm": 4.5,
+    "pilot_d_mm": 2.2,
+    "rear_mount_volume_vs_left_pct": 123.9
+   },
+   "layout": "The left and right mounts are one file (node CMR+B6 prints from node CML+B0 mirrored); the rear mount on node CMB+RB is the same drawn mount (cam_mount in design.py): the same posts, pilots and plate face toward the board; its plate runs 7.0 thick back to its node, which sits further in behind its camera, and is trimmed round other rods (its cut is 124 % of this one's volume). One coupon checks all three",
+   "orientation": "largest flat face (267 mm2 on the bed)"
+  },
+  {
+   "file": "04_l2_plate.stl",
+   "name": "L2 plate (head mount)",
+   "checks": "The Unitree L2's base sits flat on the plate's front face with its four M3 holes (\u00d851 circle, 22.5 deg off the cable axis) over the plate's \u00d83.4 holes, and four M3 x 10 with washers go in from behind the 4 mm plate (5.2 of thread).",
+   "mates_with": "Unitree L2, 4 x M3 x 10, 4 x M3 washers",
+   "material": "pctg",
+   "material_label": "PCTG",
+   "print_size_mm": [
+    76.2,
+    76.2,
+    6.1
+   ],
+   "on_180_bed": true,
+   "mass_g": 14.1,
+   "print_time_min_E": 57.0,
+   "solid_check": "PASS",
+   "solid_check_info": "PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [6052.3], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 2, 'ok': True}",
+   "cut_from": "head mount",
+   "cut": "the plate whole and 1.5 of each post behind it (the sockets and the cameras' brackets are left off)",
+   "down_face_normal_assembly": [
+    -0.966,
+    -0.0,
+    0.259
+   ],
+   "down_face_mm2": 223.2,
+   "dims": [
+    {
+     "part": "Unitree L2",
+     "dimension": "base screws: 4 x M3 on a \u00d851 circle, 22.5 deg off the cable axis",
+     "value_mm": 51.0,
+     "source": "nox/dimensions.md M (mounting interfaces of bought parts) (Unitree L2)",
+     "tag": "spec",
+     "note": "drawn \u00d851.00"
+    },
+    {
+     "part": "Unitree L2",
+     "dimension": "thread depth in the base (M3 x 10 through 4.0 plate + 0.8 washer leaves 5.2)",
+     "value_mm": 6.0,
+     "source": "nox/dimensions.md M (mounting interfaces of bought parts)",
+     "tag": "spec"
+    },
+    {
+     "part": "Unitree L2",
+     "dimension": "base 75 square (the plate's size)",
+     "value_mm": 75.0,
+     "source": "nox/dimensions.md M (mounting interfaces of bought parts)",
+     "tag": "spec"
+    }
+   ],
+   "confirmed": true,
+   "measured": {
+    "bolt_circle_d_mm": 51.0,
+    "plate_side_mm": 75.0
+   },
+   "cuts_tried": [
+    {
+     "variant": "the plate whole and 2.5 of each post behind it",
+     "solid_check": "FAIL",
+     "on_bed": true,
+     "info": "FAIL {'bodies_plain': 2, 'bodies_eroded': 2, 'eroded_volumes_mm3': [6159.1, 3.7], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 3, 'ok': False}"
+    },
+    {
+     "variant": "the plate whole and 4 of each post behind it",
+     "solid_check": "FAIL",
+     "on_bed": true,
+     "info": "FAIL {'bodies_plain': 3, 'bodies_eroded': 2, 'eroded_volumes_mm3': [6350.2, 5.0], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 6, 'ok': False}"
+    },
+    {
+     "variant": "the plate whole and 1.5 of each post behind it",
+     "solid_check": "PASS",
+     "on_bed": true,
+     "info": "PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [6052.3], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 2, 'ok': True}"
+    }
+   ],
+   "orientation": "largest flat face (223 mm2 on the bed)"
+  },
+  {
+   "file": "05_flow_cup.stl",
+   "name": "Flow cup (whole part)",
+   "checks": "The MTF-02P drops into the 22.4 x 16.4 x 8.2 pocket lens down over the 16 x 12 window, its plug leaves through the notch aft, and the cup bolts up under the core floor's bosses (coupon 01) with 2 x M3 x 8.",
+   "mates_with": "MicoAir MTF-02P, 2 x M3 x 8, core floor (coupon 01)",
+   "material": "pctg",
+   "material_label": "PCTG",
+   "print_size_mm": [
+    48.0,
+    26.4,
+    10.6
+   ],
+   "on_180_bed": true,
+   "mass_g": 3.67,
+   "print_time_min_E": 19.7,
+   "solid_check": "PASS",
+   "solid_check_info": "PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [910.0], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 0, 'ok': True}",
+   "cut_from": "flow cup",
+   "cut": "the whole part",
+   "down_face_normal_assembly": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "down_face_mm2": 381.5,
+   "dims": [
+    {
+     "part": "MicoAir MTF-02P",
+     "dimension": "board 22 x 16",
+     "value_mm": 22.0,
+     "source": "nox/dimensions.md A (bought hardware) (P); spec 21.6 x 16",
+     "tag": "P"
+    },
+    {
+     "part": "MicoAir MTF-02P",
+     "dimension": "height (the pocket is 8.2 deep)",
+     "value_mm": 8.0,
+     "source": "nox/dimensions.md A (bought hardware) (P, spec 6.5 CHECK)",
+     "tag": "P"
+    },
+    {
+     "part": "MicoAir MTF-02P",
+     "dimension": "lens 6 from the nose edge and 6 from the right edge",
+     "value_mm": 6.0,
+     "source": "nox/dimensions.md A (bought hardware)",
+     "tag": "P"
+    },
+    {
+     "part": "MicoAir MTF-02P",
+     "dimension": "plug on a short edge, exits sideways (the notch is aft)",
+     "value_mm": null,
+     "source": "nox/dimensions.md M (mounting interfaces of bought parts)",
+     "tag": "spec"
+    }
+   ],
+   "confirmed": true,
+   "measured": {
+    "build_envelope_mm": [
+     22.0,
+     16.0,
+     8.0
+    ]
+   },
+   "orientation": "as the full part prints (381 mm2 on the bed)"
+  },
+  {
+   "file": "06_xt60w_pocket.stl",
+   "name": "XT60W pocket (pack carrier)",
+   "checks": "The Amass XT60W-M's body slides into the 8.7 x 16.1 sleeve 7.5 deep from below (a dry fit first, then J-B Weld), its solder cups up through the 6 x 12 window, and the pack's XT60W-F pushes up onto it.",
+   "mates_with": "Amass XT60W-M (on hand), the pack's XT60W-F",
+   "material": "pctg",
+   "material_label": "PCTG",
+   "print_size_mm": [
+    27.9,
+    12.0,
+    20.5
+   ],
+   "on_180_bed": true,
+   "mass_g": 3.58,
+   "print_time_min_E": 20.1,
+   "solid_check": "PASS",
+   "solid_check_info": "PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [1412.6], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 0, 'ok': True}",
+   "cut_from": "pack carrier",
+   "cut": "3.5 round the sleeve, the tab whole over it",
+   "down_face_normal_assembly": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "down_face_mm2": 111.6,
+   "dims": [
+    {
+     "part": "Amass XT60W-M",
+     "dimension": "body 8.7 x 16.1 (slide fit)",
+     "value_mm": 16.1,
+     "source": "duet/overseer/design.py ELEC (as the Scout's XT60, not measured)",
+     "tag": "E"
+    },
+    {
+     "part": "Amass XT60W-M",
+     "dimension": "body length (16; the sleeve takes 10)",
+     "value_mm": 16.0,
+     "source": "duet/overseer/design.py ELEC",
+     "tag": "E"
+    },
+    {
+     "part": "Amass XT60W-M",
+     "dimension": "solder cups' footprint (window 6 x 12)",
+     "value_mm": 12.0,
+     "source": "duet/overseer/design.py ELEC",
+     "tag": "E"
+    }
+   ],
+   "confirmed": false,
+   "measured": {
+    "sleeve_mm": [
+     8.7,
+     16.1,
+     7.5
+    ],
+    "tab_top_over_pocket_mm": 4.0
+   },
+   "orientation": "largest flat face (112 mm2 on the bed)"
+  },
+  {
+   "file": "07_motor_plate.stl",
+   "name": "Motor plate (whole part, all four)",
+   "checks": "The X2216 bolts to the plate on the bench with 4 x M3 x 6 and washers from below in the radial slots (its 16 and 19 pairs, either way round), its shaft end in the \u00d810 relief; then the plate drops on the pod's four bosses (coupon 08) and 4 x M3 x 8 with washers go straight down from above into the Ruthex inserts.",
+   "mates_with": "SunnySky X2216 II, 4 x M3 x 6, 4 x M3 x 8, 8 x M3 washers, motor pod (coupon 08)",
+   "material": "pctg_cf",
+   "material_label": "PCTG-CF",
+   "print_size_mm": [
+    41.7,
+    41.7,
+    3.0
+   ],
+   "on_180_bed": true,
+   "mass_g": 4.19,
+   "print_time_min_E": 19.6,
+   "solid_check": "PASS",
+   "solid_check_info": "PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [1265.8], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 4, 'ok': True}",
+   "cut_from": "motor plate 1",
+   "cut": "the whole part (one file for all four)",
+   "down_face_normal_assembly": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "down_face_mm2": 1091.7,
+   "dims": [
+    {
+     "part": "SunnySky X2216 II",
+     "dimension": "base screws M3 x 0.5 in pairs at 16 and 19, 45 deg to the leads",
+     "value_mm": 19.0,
+     "source": "nox/dimensions.md M (mounting interfaces of bought parts) (X2216)",
+     "tag": "spec"
+    },
+    {
+     "part": "SunnySky X2216 II",
+     "dimension": "thread depth 2.8 (3.0 plate + 0.8 washer leave 2.2 of an M3 x 6)",
+     "value_mm": 2.8,
+     "source": "nox/dimensions.md M (mounting interfaces of bought parts)",
+     "tag": "spec"
+    },
+    {
+     "part": "SunnySky X2216 II",
+     "dimension": "shaft and circlip under the base (relief \u00d810)",
+     "value_mm": 10.0,
+     "source": "nox/dimensions.md M (mounting interfaces of bought parts) (shaft \u00d83.175); clip size E",
+     "tag": "E"
+    }
+   ],
+   "confirmed": false,
+   "measured": {
+    "r16_mm": 8.0,
+    "r19_mm": 9.5,
+    "lug_r_mm": 21.0,
+    "t_mm": 3.0
+   },
+   "orientation": "as the full part prints (1092 mm2 on the bed)"
+  },
+  {
+   "file": "08_motor_pod.stl",
+   "name": "Motor pod 1 (whole part)",
+   "checks": "Four Ruthex M3 inserts set into the \u00d812 bosses (21 out on the diagonals); the plate (coupon 07) sits on them and every M3 x 8 has a straight 60 mm driver path from above; the arm's 6 x 4 tube and the two 3 mm tubes slide into their sockets for the J-B Weld fit.",
+   "mates_with": "motor plate (coupon 07), 4 x Ruthex M3, 6 x 4 tube, 3.0 x 1.5 tubes",
+   "material": "pctg_cf",
+   "material_label": "PCTG-CF",
+   "print_size_mm": [
+    41.7,
+    29.9,
+    53.6
+   ],
+   "on_180_bed": true,
+   "mass_g": 11.37,
+   "print_time_min_E": 51.0,
+   "solid_check": "PASS",
+   "solid_check_info": "PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [4650.5], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 0, 'ok': True}",
+   "cut_from": "motor pod 1",
+   "cut": "the whole part",
+   "down_face_normal_assembly": [
+    -0.624,
+    -0.754,
+    0.202
+   ],
+   "down_face_mm2": 37.1,
+   "dims": [
+    {
+     "part": "Ruthex M3 insert",
+     "dimension": "hole \u00d84.0, 6.7 deep",
+     "value_mm": 4.0,
+     "source": "nox/dimensions.md M (mounting interfaces of bought parts) heat-set inserts",
+     "tag": "spec"
+    },
+    {
+     "part": "carbon tube 6 x 4",
+     "dimension": "bore 6.2",
+     "value_mm": 6.0,
+     "source": "CLAUDE.md hard rules (Spark 27 Oct, the socket coupons: bore 6.2 fits the 6 mm tube)",
+     "tag": "P"
+    },
+    {
+     "part": "carbon tube 3.0 x 1.5",
+     "dimension": "bore 3.2",
+     "value_mm": 3.0,
+     "source": "3.0 x 1.5 x 300 pultruded tube (listing, Spark 3 Dec)",
+     "tag": "listing"
+    }
+   ],
+   "confirmed": false,
+   "orientation": "largest flat face (37 mm2 on the bed)"
+  },
+  {
+   "file": "09_led_clip.stl",
+   "name": "LED clip (whole part, both sides)",
+   "checks": "The clip snaps onto a 3.0 tube (bore 3.2) and a zip tie round the saddle backs it; two usmile LEDs push into the \u00d810.3 rings.",
+   "mates_with": "2 x usmile 12 V 1.5 W LED (on hand), 3.0 tube, a zip tie",
+   "material": "pctg",
+   "material_label": "PCTG",
+   "print_size_mm": [
+    30.1,
+    22.7,
+    19.9
+   ],
+   "on_180_bed": true,
+   "mass_g": 2.69,
+   "print_time_min_E": 16.2,
+   "solid_check": "PASS",
+   "solid_check_info": "PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [563.2], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 2, 'ok': True}",
+   "cut_from": "LED clip left",
+   "cut": "the whole part (the right clip prints from the same file mirrored)",
+   "down_face_normal_assembly": [
+    -0.696,
+    -0.696,
+    0.174
+   ],
+   "down_face_mm2": 76.8,
+   "dims": [
+    {
+     "part": "usmile 12 V 1.5 W LED",
+     "dimension": "body \u00d810 (rings 10.3)",
+     "value_mm": 10.0,
+     "source": "duet/overseer/design.py ELEC (on hand, not measured)",
+     "tag": "E"
+    },
+    {
+     "part": "carbon tube 3.0 x 1.5",
+     "dimension": "outside diameter (saddle bore 3.2)",
+     "value_mm": 3.0,
+     "source": "3.0 x 1.5 x 300 pultruded tube (listing, Spark 3 Dec)",
+     "tag": "listing"
+    }
+   ],
+   "confirmed": false,
+   "orientation": "largest flat face (77 mm2 on the bed)"
+  }
+ ],
+ "hardware": [
+  {
+   "item": "M2.5 x 6 socket head",
+   "qty": 16,
+   "status": "4 + 4 on hand / CHECK (parts list), the rest to buy",
+   "for_": "Pi 5, camera"
+  },
+  {
+   "item": "M2.5 x 8 socket head",
+   "qty": 4,
+   "status": "to buy (CHECK spares)",
+   "for_": "Pi 5"
+  },
+  {
+   "item": "M3 x 10 socket head",
+   "qty": 4,
+   "status": "CHECK on hand (the parts list's 16 are for the box's hook latch), else to buy",
+   "for_": "L2"
+  },
+  {
+   "item": "M3 x 18 socket head",
+   "qty": 4,
+   "status": "CHECK (the FC stack kit's own screws may do), else to buy",
+   "for_": "FC stack"
+  },
+  {
+   "item": "M3 x 6 socket head",
+   "qty": 16,
+   "status": "CHECK on hand (parts list: M2 / M3 screws as built), else to buy",
+   "for_": "motor"
+  },
+  {
+   "item": "M3 x 8 socket head",
+   "qty": 18,
+   "status": "4 on hand / CHECK (parts list: M3 x 8 x 4), the rest to buy",
+   "for_": "flow, motor plate"
+  },
+  {
+   "item": "M2.5 washer 6 x 1",
+   "qty": 12,
+   "status": "CHECK",
+   "for_": "under the heads"
+  },
+  {
+   "item": "M3 washer 9 x 0.8",
+   "qty": 38,
+   "status": "CHECK",
+   "for_": "under the heads"
+  },
+  {
+   "item": "Ruthex M3 heat-set insert (\u00d84.0 hole)",
+   "qty": 22,
+   "status": "2 Ruthex on hand and M3 brass inserts 'as drawn, on hand' (parts list, the box's): CHECK the count, else 20 to buy",
+   "for_": "FC posts, flow bosses, motor pod bosses"
+  },
+  {
+   "item": "M2.5 x 8 F-F brass hex standoff",
+   "qty": 4,
+   "status": "CHECK (the parts list's M2.5 set for the box's Pi), else to buy",
+   "for_": "Pi 5"
+  },
+  {
+   "item": "M2 x 4 button head (E)",
+   "qty": 12,
+   "status": "CHECK spares (parts list: M2 / M3 screws as built), else to buy",
+   "for_": "bumper domes, centre screw"
+  },
+  {
+   "item": "M2 washer 8 x 0.6 (E)",
+   "qty": 12,
+   "status": "to buy (E; not on the parts list yet)",
+   "for_": "bumper domes"
+  },
+  {
+   "item": "M2 brass insert, 3.0 long (E)",
+   "qty": 12,
+   "status": "to buy (E; not on the parts list yet)",
+   "for_": "bumper bosses in the nodes"
+  },
+  {
+   "item": "zip tie, 2.5 wide x 100 (E)",
+   "qty": 9,
+   "status": "CHECK",
+   "for_": "UBEC 2, buck, RX, switch, capacitor 2, LED clips 2"
+  },
+  {
+   "item": "Amass XT60W pair",
+   "qty": 1,
+   "status": "on hand (Spark, 3 Dec)",
+   "for_": "pack plug in the carrier's pocket"
+  },
+  {
+   "item": "usmile 12 V 1.5 W LED",
+   "qty": 4,
+   "status": "on hand",
+   "for_": "front diagonals"
+  },
+  {
+   "item": "light switch, 12 V (E)",
+   "qty": 1,
+   "status": "to buy",
+   "for_": "the LEDs, on the power deck"
+  },
+  {
+   "item": "J-B Weld Original",
+   "qty": 1,
+   "status": "CHECK",
+   "for_": "every tube socket and the XT60W's sleeve"
+  }
+ ],
+ "findings": [
+  "Screw probe (duet/overseer/screws.py on these meshes): 74 of 74 screws pass; motor screws 32 of 32 with head room and a straight \u00d85 x 60 driver path (coupons 07 and 08 show the bosses, the lugs and the open space above them).",
+  "L2 2: pass, ball-end key at 10 deg (straight path blocked by head mount, carbon tubes 6 x 4: boom (10))",
+  "Pi 5 in from the side: pass, way in [0.0, 1.0, 0.0]",
+  "FC stack in from the right: pass, way in [0.0, -1.0, 0.0]",
+  "Cameras: The left and right mounts are one file (node CMR+B6 prints from node CML+B0 mirrored); the rear mount on node CMB+RB is the same drawn mount (cam_mount in design.py): the same posts, pilots and plate face toward the board; its plate runs 7.0 thick back to its node, which sits further in behind its camera, and is trimmed round other rods (its cut is 124 % of this one's volume). One coupon checks all three.",
+  "Flow sensor: the build's MTF-02P envelope is 22.0 x 16.0 x 8.0 (the measured board, dimensions.md A, P); the spec gives 6.5 tall: a 6.5 board sits 1.5 deeper in the 8.2 pocket, lens still over the window."
+ ]
+}
