@@ -234,31 +234,48 @@ BUMPER_R, BUMPER_RS, BUMPER_SCREW, BUMPER_SINK_FRAC = 18.0, 7.0, "M2", 0.5   # t
 
 
 def bumper_node(DS, D, p, n, socks):
-    """(nd, spec) of a capped node for duet/lib/bumper.py, as duet/bumpers/drones.py and the S2 rule build them: the bumper axis,
-    the collars and sockets from this setup's own collars, R 18 sunk half its stroke, centre M2 screw; None without the lib (pass
-    1) or without a dome. design.py's own record (D.extra['bumper'][n]) wins once the swap-in is merged"""
+    """(BU, nd, spec, from_design) of a capped node for duet/lib/bumper.py; None without the lib or without a dome.
+    When design.py draws the S2 bumper itself (its bumper_dome: the dome record has 'stroke'), nd and spec are rebuilt exactly as
+    it builds them (its socket stops, collars incl. printed bars, hub = the largest collar + its hub_extra, sink = DOME_SINK x the
+    unsunk dome's stroke, the dome's R after its camera check), so the cuts and keep-outs here land on its node solid. Otherwise
+    (the pre-swap geometry) as duet/bumpers/drones.py and the S2 rule build them from this setup's collars"""
     try:
         from duet.lib import bumper as BU
     except ImportError:
         return None
-    rec = (D.extra.get("bumper") or {}).get(n)
-    if rec:
-        return BU, rec["nd"], rec["spec"]
     if not DS.capped(n):
         return None
     c = np.asarray(D.nodes[n]["p"], float); g = D.extra["domes"][n]
+    u = DS.cap_dir(n, c)
+    if "stroke" in g and "rho" in g:                      # design.py's own bumper (step 20)
+        kw = getattr(DS, "NODE_KW", {}) or {}
+        stops = D.socket_stops(n, gap=kw.get("gap", 3.0))
+        collars, sk, ro = [], [], []
+        for k, w, sec in D.dirs_at(n):
+            w = np.asarray(w, float)
+            if sec.get("printed"):
+                collars.append((w, max(4.0, float(np.hypot(sec["w"], sec["h"])) / 2), 15.0)); continue
+            wall = kw.get("wall_override") or sec["wall"]
+            collars.append((w, sec["bore"] / 2 + wall, stops[k] + sec["depth"]))
+            sk.append((w, sec["bore"], wall, sec["depth"], stops[k])); ro.append(sec["bore"] / 2 + wall)
+        nd = BU.local_node(c, u, collars, max(ro) + kw.get("hub_extra", 0.5))
+        nd["sockets"] = [(nd["Rm"].T @ w, b, wl, dp, st) for w, b, wl, dp, st in sk]
+        th, rs_, R = g["th"], g.get("rs", p["R_S"]), g["R"]
+        sp = BU.dome(R, th, rs_, g["rho"], sink=float(p.get("DOME_SINK", 0.0)) * BU.stroke(nd, BU.dome(R, th, rs_, g["rho"])),
+                     screw=p.get("BUMPER_SCREW", "M2"))
+        return BU, nd, sp, True
     collars = [(q["u"], q["ro"], q["stop"] + q["depth"]) for q in socks.values()]
     hub = max(r for _, r, _ in collars)
-    nd = BU.local_node(c, DS.cap_dir(n, c), collars, hub)
+    nd = BU.local_node(c, u, collars, hub)
     nd.update(name=n, group=n[0], rec=g,
               sockets=[(nd["Rm"].T @ q["u"], q["bore_cut"], q["ro"] - q["bore_cut"] / 2, q["depth"], q["stop"]) for q in socks.values()])
     sp = BU.dome(BUMPER_R, g.get("th", g.get("theta")), BUMPER_RS, 0.25)
     sp["sink"] = BUMPER_SINK_FRAC * BU.stroke(nd, sp)
     sp["screw"] = BUMPER_SCREW
-    return BU, nd, sp
+    return BU, nd, sp, False
 
 
-def bumper_interface(S, G, BU, nd, sp):
+def bumper_interface(S, G, BU, nd, sp, from_design=False, node_solid=None, ring_t=2.2):
     """pass 2: the node's bumper seat as bumper.interface(nd, spec) gives it, placed in the drone frame. Drawn (kept, the engine
     may add inside, never cut): the seat (cone boss, foot ring, flat face, insert boss), the hub clipped under the boss, a 2.0
     wall round each vent. Cut: each socket's bore (+0.1 teardrop where it lies within 30 deg of the bed), its 0.6 x 45 lead-in
@@ -267,9 +284,9 @@ def bumper_interface(S, G, BU, nd, sp):
     within SEAT_SUPPORT_T of that keep-out (the cone, foot ring and face the dome and washer bear on)"""
     T4 = np.eye(4); T4[:3, :3] = nd["Rm"]; T4[:3, 3] = nd["p"]
     W = lambda m: m.transform(T4[:3, :])                                  # noqa: E731
-    seat = BU.seat(nd, sp)
+    seat = BU.seat(nd, sp, t=ring_t)
     hub = G.sphere([0, 0, 0], nd["hub"], 48) ^ BU.under_boss(sp)
-    cuts, info = BU.sockets(nd, sp)
+    cuts, info = BU.sockets(nd, sp) if not from_design else ([], [])     # design.py cuts its own (socket_finish): add_socket_cuts
     g = BU.screw_geo(sp); zf = g["z_face"] - sp["sink"]
     cb = G.cyl([0, 0, zf], [0, 0, zf + 60.0], g["r_cb"], seg=48)
     kc, kr, kz = BU.keep_out(nd, sp)
@@ -283,11 +300,16 @@ def bumper_interface(S, G, BU, nd, sp):
         ro = b / 2 + w
         vents_keep.append(G.cyl(p0 + v * (ro + 0.2), p0 + v * (ro + 12.0), BU.VENT_D / 2 + 0.5, seg=12))
         vent_walls.append(G.cyl(p0 + v * (b / 2), p0 + v * ro, BU.VENT_D / 2 + 2.0, seg=16))
-    S.drawn += [W(seat), W(hub)] + [W(m) for m in vent_walls]
-    S.bores += [W(m) for m in cuts] + [W(BU.pilot(sp)), W(cb)]
+    if from_design and node_solid is not None:     # design.py's node already holds the seat, the clipped hub and its cuts:
+        S.drawn.append(node_solid)                 # drawn as built (a second copy of the seat would leave coincident slivers)
+        seat_w = W(seat) ^ node_solid
+    else:
+        S.drawn += [W(seat), W(hub)] + [W(m) for m in vent_walls]
+        seat_w = W(seat)
+    S.bores += [W(m) for m in cuts] + [W(BU.pilot(sp)), W(cb), W(G.cyl([0, 0, zf + 0.3], [0, 0, zf + 20.3], g["r_cb"], g["r_cb"] + 20.0, seg=48))]
     keep = U([ball, slide, cb] + vents_keep)
-    S.keep.append(W(keep - U([seat, hub])))
-    S.region("seat", W(seat_face(G, seat, keep)))
+    S.keep.append(W(keep) - U([W(seat), W(hub)]))
+    S.region("seat", seat_face(G, seat_w, W(keep)))
     S.support = "seat"
     S.notes.append(f"bumper seat (bumper.interface, R {sp['R']:g} sunk {sp['sink']:.2f}, {sp['screw']} centre screw) held: the dome's "
                    f"crush and the washer's stop; sockets with lead-in, vent and teardrop")
@@ -295,11 +317,130 @@ def bumper_interface(S, G, BU, nd, sp):
     return S
 
 
+def add_socket_cuts(S, D):
+    """design.py's finished sockets on this part (step 19 socket_finish, D.extra['sockets']['list']): each bore (a flat-topped
+    teardrop at r + 0.1 where it lies 45 deg or more off the print's vertical), its lead-in and its vent hole as cuts, and the
+    vent's way out (12 past its exit, 0.5 round it) kept out, so the engine never fills what the drawn part already has open"""
+    from duet.lib import geom as G
+    sk = D.extra.get("sockets") or {}
+    lst = [r for r in sk.get("list") or () if r.get("part") == S.name]
+    if not lst:
+        return 0
+    ch, vd = float(sk.get("chamfer", 0.6)), float(sk.get("vent_d", 1.0))
+    pd = np.asarray(S.print_down, float); pd /= np.linalg.norm(pd); up = -pd
+    for r in lst:
+        a, u = np.asarray(r["at"], float), np.asarray(r["axis"], float)
+        rr = r["bore"] / 2; m_ = a + u * r["depth"]
+        cut = [G.cyl(a, m_ + u * 1.0, rr, seg=32), G.cyl(m_ - u * ch, m_ + u * 1.0, rr, rr + ch + 1.0, seg=32)]
+        if r.get("teardrop"):
+            v_ = up - u * float(np.dot(up, u)); v_ /= max(np.linalg.norm(v_), 1e-9); w_ = np.cross(u, v_)
+            hw = max(rr * (np.sqrt(2.0) - 1.0) - 0.1, 0.15)
+            Rm = np.column_stack([u, w_, v_])
+            cut.append(G.hull([G.cyl(a, m_ + u * 1.0, rr, seg=32),
+                               G.box([0.0, -hw, rr + 0.09], [r["depth"] + 1.0, hw, rr + 0.1]).transform(G._affine(Rm, a))]))
+        vt = r.get("vent") or {}
+        if vt.get("kind") == "hole":
+            d_ = np.asarray(vt["dir"], float); p0 = a + u * 0.6; q1 = p0 + d_ * (vt["length"] + 1.0)
+            cut.append(G.cyl(p0 - d_ * 0.2, q1, vd / 2, seg=12))
+            S.keep.append(G.cyl(q1 - d_ * 1.0, q1 + d_ * 12.0, vd / 2 + 0.5, seg=12))
+        S.bores.append(U(cut))
+    S.notes.append(f"{len(lst)} finished sockets (design.py socket_finish) cut: bore, teardrop, lead-in, vent")
+    return len(lst)
+
+
+def add_screw_keep(S, D):
+    """every screw design.py lists on this part (D.extra['screws']): its head's room (head + washer, 0.3 round) and its driver's
+    straight path from the head's top (tool_d, tool_l) kept out"""
+    from duet.lib import geom as G
+    k = 0
+    for sc in D.extra.get("screws") or ():
+        if sc.get("part") != S.name:
+            continue
+        seat, ax = np.asarray(sc["seat"], float), np.asarray(sc["axis"], float)
+        hh = float(sc.get("head_h", 2.0))
+        S.keep.append(G.cyl(seat - ax * (hh + 0.3), seat + ax * 0.01, float(sc.get("head_d", 4.0)) / 2 + 0.3, seg=20))
+        if sc.get("tool", True):
+            S.keep.append(G.cyl(seat - ax * (hh + float(sc.get("tool_l", 22.0))), seat - ax * hh, float(sc.get("tool_d", 4.0)) / 2, seg=16))
+        k += 1
+    if k:
+        S.notes.append(f"{k} screws: head room and driver path kept out (design.py's screw list)")
+    return k
+
+
+def add_interfaces(S, D, orig):
+    """design.py's own interfaces on this part (D.extra['interfaces']): a post or insert keeps the part's material within d/2 + 2.0
+    of its axis over its depth + 2 each way (drawn) and its hole open (the empty part of its bore's cylinder cut); a pocket or
+    channel box is kept out. Returns how many it read"""
+    from duet.lib import geom as G
+    k = 0
+    for it in D.extra.get("interfaces") or ():
+        if it.get("part") != S.name:
+            continue
+        kind = it.get("kind")
+        if kind in ("post", "insert") and it.get("axis") is not None and it.get("d"):
+            at, ax = np.asarray(it["at"], float), np.asarray(it["axis"], float); L = float(it.get("depth") or 5.0) + 2.0
+            boss = orig ^ G.cyl(at - ax * L, at + ax * L, float(it["d"]) / 2 + 2.0, seg=24)
+            if not boss.is_empty() and boss.volume() > 1.0:
+                S.drawn.append(boss)
+            S.bores.append(G.cyl(at - ax * L, at + ax * L, float(it["d"]) / 2, seg=20) - orig)
+            k += 1
+        elif kind in ("pocket", "channel") and it.get("lo") is not None:
+            S.keep.append(box(np.asarray(it["lo"], float), np.asarray(it["hi"], float)))
+            k += 1
+    if k:
+        S.notes.append(f"{k} interfaces from design.py (posts, inserts drawn and open; pockets, channels kept out)")
+    return k
+
+
+def rear_setup(DS, D, p, cases, keepout):
+    """step 17 (design.py rear_foot): the rear foot B3 and its two struts to CQ / CQr, one print. B3's node as every node (its
+    collars, bumper seat held, its rods' end forces); each strut's lap tongue drawn (the part of the piece from 1 short of the lap
+    to its end, with the two M3 clearance holes cut and each head's room and driver path kept out), loaded with the force the core
+    puts on it (minus the strut member's end force on the tie node; its end moment left out, DEFAULT as the core's); the room is
+    the node's star room and each strut's path from the node to its lap, grown ROOM_GROW"""
+    from duet.lib import geom as G
+    R_ = p["REAR_PRINTED"]; n = R_["node"]
+    orig = to_man(D.solids["rear foot B3"])
+    S = node_setup(DS, D, p, n, cases, keepout)
+    S.key, S.name = "B3", "rear foot B3"
+    b = np.asarray(D.nodes[n]["p"], float)
+    from duet.lib.design import SECTIONS
+    sec = SECTIONS[R_["bar"]]; half = float(np.hypot(sec["w"], sec["h"])) / 2
+    laps = {}
+    for j in D.extra["rear_foot"]["joints"] if isinstance(D.extra["rear_foot"], dict) else D.extra["rear_foot"]:
+        t = j["tie"]; q = np.asarray(D.nodes[t]["p"], float); L = float(np.linalg.norm(q - b)); u = (q - b) / L
+        n_in = np.asarray(j["n_in"], float); ez = np.cross(u, n_in); ez /= np.linalg.norm(ez)
+        d0, d1 = j["lap"]
+        Rm = np.column_stack([u, n_in, ez])
+        slab = G.box([d0 - 1.0, -30.0, -30.0], [d1 + 0.5, 30.0, 30.0]).transform(G._affine(Rm, b))
+        tongue = orig ^ slab
+        S.drawn.append(tongue)
+        laps[t] = S.region(f"lap {t}", tongue)
+        S.env = U([S.env, G.cyl(b, b + u * (d1 + 0.5), half + ROOM_GROW, seg=24)])
+    for itf in D.extra.get("interfaces") or ():
+        if itf.get("part") == "rear foot B3" and itf.get("kind") == "hole":
+            at, ax = np.asarray(itf["at"], float), np.asarray(itf["axis"], float)
+            S.bores.append(G.cyl(at - ax * 1.0, at + ax * 20.0, itf["d"] / 2, seg=20))
+    byname = {cs["name"][:90]: cs for cs in cases}
+    for c_ in S.cases:
+        cs = byname.get(c_["name"])
+        if cs is None:
+            continue
+        for t, rg in laps.items():
+            fm = (cs["nodes"].get(t) or {}).get(n)
+            if fm is not None:
+                c_["pieces"].append((rg, -np.asarray(fm[0], float)))
+    S.notes.append(f"rear foot: node {n} with its bumper seat, struts to {', '.join(laps)} lapped (tongues drawn, the core's force on each)")
+    return S
+
+
 def node_setup(DS, D, p, n, cases, keepout):
     from duet.lib import geom as G
     from duet.scout import domes_geo as DG2
     v = D.nodes[n]; c = v["p"]
-    S = Setup(n, f"node {n}", print_down=np.asarray(D.parts[[r["name"] for r in D.parts].index(f"node {n}")]["print_down"]))
+    names = [r["name"] for r in D.parts]
+    row = f"node {n}" if f"node {n}" in names else next(r["name"] for r in D.parts if n in (r.get("nodes") or ()) and r.get("printed"))
+    S = Setup(n, row, print_down=np.asarray(D.parts[names.index(row)]["print_down"]))
     socks = {}
     for k, u, sec in D.dirs_at(n, printed=False):
         m = D.members[k]; other = m["b"] if m["a"] == n else m["a"]
@@ -309,7 +450,11 @@ def node_setup(DS, D, p, n, cases, keepout):
     hub_pieces = []
     bn = bumper_node(DS, D, p, n, socks) if PASS_BUMPER else None
     if bn:
-        bumper_interface(S, G, *bn)
+        BU_, nd_, sp_, fd = bn
+        rt = (D.extra.get("seat_ring_t") or {}).get(n)
+        own = to_man(D.solids[S.name]) if S.name == f"node {n}" else to_man(D.node_solids[n])   # (the rear foot: its node only)
+        bumper_interface(S, G, BU_, nd_, sp_, from_design=fd, node_solid=own if fd else None,
+                         ring_t=float(rt[0]) if rt and not isinstance(rt[0], str) else 2.2)
     elif DS.capped(n):
         g = D.extra["domes"][n]; u = DS.cap_dir(n, c); th = g["th"]; rs = p["R_S"]
         cd = c - u * g.get("sink", 0.0); Rm = G._rot_z_to(u)
@@ -481,18 +626,25 @@ def main():
         return U(ms + [rods_all ^ clip, keep_all ^ clip])
 
     summary = {}
-    todo = [(k, v) for k, v in PART_KEYS.items() if not only or k in only]
+    keys = dict(PART_KEYS)
+    if "rear foot B3" in solids:                      # step 17: B3 is printed with its struts (design.py rear_foot)
+        keys["B3"] = "rear foot B3"
+    todo = [(k, v) for k, v in keys.items() if not only or k in only]
     for key, name in todo:
         t0 = time.time()
         orig = solids[name]
         ko = others(name, orig)
-        if name.startswith("node "):
+        if name == "rear foot B3":
+            S = rear_setup(DS, D, p, cases, ko)
+        elif name.startswith("node "):
             S = node_setup(DS, D, p, key, cases, ko)
         elif name.startswith("motor pod"):
             S = pod_setup(DS, D, p, int(name[-1]) - 1, cases, ko)
         else:
             import duet.scout.topo_prep_big as BIG
             S = BIG.setup(key, name, DS, D, p, cases, ko, Setup)
+        add_socket_cuts(S, D)
+        add_screw_keep(S, D)
         # nothing of the keep-outs may eat a drawn interface: keep-outs less the drawn (bores stay)
         S.keep = [U(S.keep) - U([d for d in S.drawn])]
         od = os.path.join(out0, key)

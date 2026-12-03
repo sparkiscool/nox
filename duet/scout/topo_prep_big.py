@@ -277,8 +277,10 @@ def core_setup(DS, D, p, cases, keepout, Setup):
         g = D.extra["domes"]["R0"]; u = DS.cap_dir("R0", D.nodes["R0"]["p"]); c = D.nodes["R0"]["p"]
         dome = to_man(D.solids["dome R0"])
         S.keep += [dome, U([dome, dome.translate((u * 40.0).tolist())]).hull() - G.sphere(c, 4.0)]
-    # FC posts and the XT60 plate's bosses (design.py's own numbers)
-    for sx in (1, -1):
+    # design.py's interfaces on the core (the mounts pass: posts, inserts, pockets); without them the FC posts as drawn before
+    from duet.scout.topo_prep import add_interfaces
+    n_itf = add_interfaces(S, D, orig)
+    for sx in (1, -1) if not n_itf else ():
         for sy in (1, -1):
             q = [sx * 12.75, sy * 12.75]
             S.drawn.append(G.cyl([q[0], q[1], z1 - 2], [q[0], q[1], z1 + 2], 4.0))
@@ -336,14 +338,15 @@ def core_setup(DS, D, p, cases, keepout, Setup):
     S.env = U(room + S.drawn)
     S.keep.append(keepout)
     # loads
+    core_set = set(core_nodes)
     per = []
     for cs in cases:
         pieces, score = [], 0.0
         for n in core_nodes:
             F = np.zeros(3)
             for other, fm in (cs["nodes"].get(n) or {}).items():
-                if (n, other) in socks:
-                    F += np.asarray(fm[0], float)
+                if (n, other) in socks or (other not in core_set and D.nodes.get(other, {}).get("body") != "core"):
+                    F += np.asarray(fm[0], float)       # (a printed member out of the core, the rear foot's strut, bears there too)
             if np.linalg.norm(F) > 1e-6:
                 pieces.append((node_reg[n], F)); score += float(np.linalg.norm(F))
         for nm, (rg, mass) in held.items():
