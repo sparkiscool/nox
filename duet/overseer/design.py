@@ -188,8 +188,9 @@ STEPS = [
                               POD_WEB=8.0, CAM_Z=-18.0, KM_TO="CA", KC_TO="CKD", XP=None)),
     dict(step="dome-first cage (Spark 2 Dec, the research rules): the 8 pod braces to the axis rim nodes (under the discs, across "
               "the annulus) become 4 radial spokes, pod to its diagonal rim dome under the hub, and 4 chords in the arm's shadow "
-              "to the core's pillar feet: each rim dome's hit runs dome, spoke, pod, chord, core on one line",
-         kept="yes", set=dict(BRACE="spoke", XP=None)),
+              "to the core's pillar feet (3 mm rods: 6 x 4 chords were 13 g more for pods at 64 to 72 Hz against 53 to 62): each rim dome's hit "
+              "runs dome, spoke, pod, chord, core on one line",
+         kept="yes", set=dict(BRACE="spoke", CHORD_SEC="rod3d", XP=None)),
     dict(step="materials (Spark 2 Dec): motor pods and the core (it holds the arm roots) in PCTG-CF, domes from the foaming TPU "
               "spool printed unfoamed (the TPU 95A law), cage nodes, carrier, head, cartridge PCTG",
          kept="yes", set=dict(POD_MAT="pctg_cf", CORE_MAT="pctg_cf", DOME_MAT="tpu_foam", XP=None)),
