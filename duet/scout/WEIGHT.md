@@ -21,12 +21,12 @@ Every row is built by `duet/scout/design.py` with `DUET_LADDER=<n>` (the first n
 | 8 Keel back: rear keel nodes and domes behind the rear discs | 697.0 | +0.7 | 6.69 | 2.48 (2.37 / 0.10) | 2.80 / 3.05 / 2.61 / 3.05 | 156.3 | 0.71 | 191.1 | yes |
 | 9 Materials: PCTG-CF pods, foaming TPU domes printed unfoamed | 698.1 | +1.1 | 6.68 | 2.48 | 2.80 / 3.08 / 2.61 / 3.04 | 156.2 | 0.71 | 191.1 | yes, Spark's materials |
 | 10 PCTG-CF pods thinned: pad 4.0 to 2.5 (the keel build) | 694.9 | -3.2 | 6.72 | 2.44 (2.33 / 0.10) | 2.80 / 3.12 / 2.62 / 3.05 | 156.7 | 0.70 | 191.2 | yes |
-| 11 Box case, no keel (Spark 3 Dec): bottom ring under the pack, sides tapered 12 in, flat roof (final) | **677.5** | -17.4 | **6.97** | **2.43 (2.10 / 0.33)** | **3.15 / 3.42 / 2.79 / 3.31** | 162.9 | 0.92 | **161.1** | yes, Spark's box pass |
+| 11 Box case, no keel (Spark 3 Dec): bottom ring under the pack, sides tapered 12 in, nose node out at x 156 under the camera, flat roof (final) | **678.1** | -16.8 | **6.96** | **2.45 (2.12 / 0.33)** | **3.14 / 3.40 / 2.77 / 3.32** | 161.8 | 0.76 | **161.6** | yes, Spark's box pass |
 | Dome-first concept (reference, beside 10) | 645.6 | -49.3 vs 10 | 7.50 | 2.11 (2.00 / 0.11) | 2.57 / 3.29 / 2.79 / 3.29 | 99.3 | 0.66 | 142.7 | no, shell open, probes reach the props, prop keep-out 6.75 |
 
-Final against the baseline: 144.6 g lighter, hover 4.95 to 6.97 min (+41 %), thrust blocked 6.88 to 2.43 % (below the discs 5.79 to 2.10, above 1.09 to 0.33), T4 worst 3.02 to 3.15 m/s, mean 3.32 to 3.42, worst corner 2.55 to 2.79, top 3.09 to 3.31. The first elastic mode is 163 Hz (156 before), the camera mount 162 Hz.
+Final against the baseline: 144.0 g lighter, hover 4.95 to 6.96 min (+41 %), thrust blocked 6.88 to 2.45 % (below the discs 5.79 to 2.12, above 1.09 to 0.33), T4 worst 3.02 to 3.14 m/s, mean 3.32 to 3.40, worst corner 2.55 to 2.77, top 3.09 to 3.32. The first elastic mode is 162 Hz (156 before), the camera mount 162 Hz.
 
-Cage (nodes, cage rods, domes): 292.1 to 161.1 g (191.2 at step 10), under Spark's 199 g. That is 23.8 % of the take-off mass, against the research's 20 % (about 136 g) target (`duet/research/cage_structure.md`). Only the dome-first concept reaches it, and it fails the gates (below).
+Cage (nodes, cage rods, domes): 292.1 to 161.6 g (191.2 at step 10), under Spark's 199 g. That is 23.8 % of the take-off mass, against the research's 20 % (about 136 g) target (`duet/research/cage_structure.md`). Only the dome-first concept reaches it, and it fails the gates (below).
 
 ## Box pass (Spark 3 Dec)
 
@@ -41,11 +41,11 @@ Spark: "is scout version final still looks very heavy if we can get rid of that 
 | Box, vertical sides (ring 148), flat roof | 680.2 | 6.93 | 2.48 (2.15 / 0.33) | 2.55 / 3.20 / 2.76 / 3.38 | 161 | 0.84 | 163.1 | 23.0 | 111 | pass |
 | Taper, ring 142 (a) | 679.7 | 6.93 | 2.49 (2.16 / 0.33) | 3.11 / 3.40 / 2.78 / 3.34 | 162 | 0.88 | 162.5 | 18.9 | 120+ | core neck (a) |
 | Taper, ring 137 (a) | 678.6 | 6.95 | 2.47 (2.14 / 0.33) | 3.18 / 3.43 / 2.79 / 3.31 | 163 | 0.91 | 161.7 | 15.5 | 120+ | core neck (a) |
-| **Taper, ring 136, flat roof (pick)** | **677.5** | **6.97** | **2.43 (2.10 / 0.33)** | **3.15 / 3.42 / 2.79 / 3.31** | 163 | 0.92 | **161.1** | 14.8 | 120+ | **pass** |
-| Pick body, 60 mm cone | 679.5 | 6.96 | 2.19 (2.09 / 0.10) | 2.22 / 2.91 / 2.59 / 3.01 | 173 | 1.14 | 162.2 | 14.8 | 120+ | fail: T3 1.14 |
-| Pick body, low hub (25) | 678.0 | 6.98 | 2.30 (2.09 / 0.21) | 2.99 / 3.31 / 2.80 / 2.99 | 171 | 1.02 | 161.3 | 14.8 | 120+ | fail: T3 1.02 |
-| Pick, nose bottom node at x 148 | 677.8 | 6.96 | 2.44 (2.11 / 0.33) | 3.16 / 3.39 / 2.77 / 3.32 | 162 | 0.81 | 161.4 | 23.0 | 112 | pass |
-| Pick, nose bottom node at x 156 | 678.1 | 6.96 | 2.45 (2.12 / 0.33) | 3.14 / 3.40 / 2.77 / 3.32 | 162 | 0.76 | 161.6 | 25.6 | 89 | pass |
+| Taper, ring 136, nose node on the ring (x 136), flat roof (the first pick) | 677.5 | 6.97 | 2.43 (2.10 / 0.33) | 3.15 / 3.42 / 2.79 / 3.31 | 163 | 0.92 | 161.1 | 14.8 | 120+ | pass |
+| Taper 136 (nose on the ring), 60 mm cone | 679.5 | 6.96 | 2.19 (2.09 / 0.10) | 2.22 / 2.91 / 2.59 / 3.01 | 173 | 1.14 | 162.2 | 14.8 | 120+ | fail: T3 1.14 |
+| Taper 136 (nose on the ring), low hub (25) | 678.0 | 6.98 | 2.30 (2.09 / 0.21) | 2.99 / 3.31 / 2.80 / 2.99 | 171 | 1.02 | 161.3 | 14.8 | 120+ | fail: T3 1.02 |
+| Taper 136, nose bottom node at x 148 | 677.8 | 6.96 | 2.44 (2.11 / 0.33) | 3.16 / 3.39 / 2.77 / 3.32 | 162 | 0.81 | 161.4 | 23.0 | 112 | pass |
+| **Taper 136, nose bottom node at x 156, flat roof (pick)** | **678.1** | **6.96** | **2.45 (2.12 / 0.33)** | **3.14 / 3.40 / 2.77 / 3.32** | 162 | 0.76 | **161.6** | **25.6** | **89** | **pass** |
 | Box, rear ties on a lug at y 18 (b) | 683.7 | 6.83 | 2.92 (2.59 / 0.33) | 2.54 / 3.20 / 2.75 / 3.38 | 161 | 0.84 | 162.7 | 23.0 | 111 | pass |
 | Box, brow at z 26 over the camera (b) | 684.0 | 6.83 | 2.92 (2.59 / 0.33) | 2.63 / 3.22 / 2.76 / 3.41 | 154 | 1.28 | 163.1 | 23.0 | 80 | fail: T3 1.28, a rod 9.6 from a disc band |
 | Box, brow at z 18, squares 152 (b) | 686.1 | 6.80 | 2.95 (2.62 / 0.33) | 2.47 / 3.18 / 2.71 / 3.51 | 152 | 1.42 | 164.8 | 27.0 | 50 | fail: T3 1.42, a rod 7.3 from a disc band |
@@ -54,31 +54,31 @@ Spark: "is scout version final still looks very heavy if we can get rid of that 
 (a) Built with the rear core-tie nodes at y 10 and the keel's tie lugs still on the core. The solid gate, run on taper 136 built that way, reads a neck at that node: it hangs on the 3.0 holder plate alone. The pick moves the node to y 13, where it fuses into the rear keeper's 3.5 post, and drops the lugs: 678.3 to 677.5 g at 136, frame numbers unchanged (T4 worst 3.15 both). Every y 10 row has the same core node, so none of them can be picked as built.
 (b) An earlier round on the keel's lugs and other tie places, kept for the tie and brow comparisons.
 
-**Body: taper 136, by number.**
-- **Against the keel:** -17.4 g, hover +0.25 min, thrust blocked 2.44 to 2.43 % (below the discs 2.33 to 2.10, above 0.10 to 0.33), T4 +0.35 / +0.30 / +0.17 / +0.26 m/s, first mode 157 to 163 Hz, cage 191.2 to 161.1 g. It wins on all three first criteria. It gives up camera depth (22.7 to 14.8 mm) and the ball (68 to 120+), which come last.
-- **Against the box with vertical sides:** -2.7 g, hover +0.04 min, blocked -0.05 pp, T4 worst +0.60 (2.55 to 3.15, the flat drop), mean +0.22, corner +0.03, top -0.07. Spark's "no need for taper unless it saves weight": it saves 2.7 g and lifts the worst hit. The box keeps the camera 23.0 deep and the ball at 111.
+**Body: taper 136, nose node at x 156, by number.**
+- **Against the keel:** -16.8 g, hover +0.24 min, thrust blocked 2.44 to 2.45 % (below the discs 2.33 to 2.12, above 0.10 to 0.33), T4 +0.34 / +0.28 / +0.15 / +0.27 m/s, first mode 157 to 162 Hz, cage 191.2 to 161.6 g. It wins on weight, hover and crash and gives 0.01 pp of thrust. The camera goes 22.7 to 25.6 mm deep; the ball goes 68 to 89.
+- **Against the box with vertical sides:** -2.1 g, hover +0.03 min, blocked -0.03 pp, T4 worst +0.59 (2.55 to 3.14), mean +0.19, corner 0.00, top -0.06. Spark's "no need for taper unless it saves weight": it saves 2.1 g and lifts the worst hit. The camera is 2.6 mm deeper and the ball 89 against 111.
 - **Taper depth:** rings 142, 137 and 136 read 679.7, 678.6 and 678.3 g built as (a), each one lighter. 132 to 135 leave a sealed sliver in the T0 and T2 seats (the seat builder refuses them); 131 puts a cage rod 11.99 mm from a disc band (rule 12). 136 is the deepest that builds and passes.
 - **The ring at z -40** (the first cut, 658 g) is the lightest box, but the pack hangs 15 mm under the ring and the probes reach it (-49.7 mm on every z -40 row). At z -58 the ring sits under the pack: its 8 domes are the feet (11.4 mm margin) and it is the swap opening (14.8 mm clear on the drop path).
 - **Core ties:** every other place tried runs into a part (the XT60, cartridge or Radxa, 106 to 543 mm³) or passes at +5.6 to +8.0 g and +0.49 pp blocked (rear ties on a lug at y 18). With no rear ties the first mode is 92 Hz. With the arms off it is 31 Hz; side arms only, 81 Hz; 3 mm ties in place of 6 x 4, 64 Hz; the roof hub not tied to the core, 67 Hz. Two floor rods a pod in place of 3: corner 1.31 m/s, T3 3.47.
 
-**Head: flat roof.** On the pick body:
+**Head: flat roof.** On the taper 136 body (nose on the ring):
 - **60 mm cone:** +2.0 g, hover -0.01 min, blocked -0.24 pp (its spokes cross less of the discs: above 0.10 against 0.33 %), but T4 -0.93 / -0.52 / -0.20 / -0.30 and T3 1.14, a fail. It does not clearly win.
 - **Low hub (25):** +0.5 g, hover +0.01 min, blocked -0.13 pp, T4 -0.16 / -0.11 / 0.00 / -0.32 and T3 1.02, a fail.
 - **Flat** (the hub level with the top square, its dome on top) is the only head that passes T3 on a box body, at 0.23 pp more blocked above the discs. The cone and the low hub fail T3 on every box body tried (ring 148, ring 136, ring at z -40).
 
-**Camera (Spark: inside the cage).** On the pick the camera sits 14.8 mm inside the hull and the optical flow 52.0 (step 10: 22.7 and 46.8; the gate is 3). The tapered sides pull the nose bottom node to x 136, behind the camera's front (x 145), so the window under the camera opens and the largest ball that reaches the lens has no bound up to 120 (step 10: 68). `BOX x7` puts that one node back out: at 148 (`DUET_P='{"BOX":{"bs":136.0,"zb":-58.0,"down":45.0,"x7":148.0}}'`) the camera is 23.0 deep and the ball 112, for +0.3 g and -0.01 min; at 156, 25.6 and 89 for +0.6 g. A brow over the camera brings the ball to 50 to 80 but puts a rod 7 to 10 mm from a disc band and fails T3. Sensor views come last in the order, so the pick stays as built; x7 is one key away.
+**Camera (Spark: inside the cage): the nose node at x 156.** On the plain taper the nose bottom node follows the ring in to x 136, behind the camera's front (x 145): the window under the camera opens, the camera sits 14.8 mm inside the hull and the largest ball that reaches the lens has no bound up to 120 (step 10: 22.7 and 68). `BOX x7` holds that one node out while the ring tapers: at 156 the camera is 25.6 mm deep and the ball 89, for +0.6 g, hover -0.01 min and T4 -0.01 / -0.03 / -0.03 / +0.01 against x 136 (within the 0.1 m/s that would have sent it to 148); at 148, 23.0 and 112 for +0.3 g. Spark asked (3 Dec) that the cameras sit inside the cage so a collision never hits them first, so 156 is the pick. The optical flow is 52.0 mm deep (step 10: 46.8). A brow over the camera brings the ball to 50 to 80 but puts a rod 7 to 10 mm from a disc band and fails T3.
 
-**Crash cost against step 10:** +0.35 / +0.30 / +0.17 m/s, top +0.26. The worst hit is now the flat drop on the 8 bottom domes (the side diagonal T2-B1 buckles at 3.15 m/s); the worst corner is UT2 (T2-B3, 2.79); T3 worst 0.92 (R0-T6, Euler, a corner hit on UB7 alone).
+**Crash cost against step 10:** +0.34 / +0.28 / +0.15 m/s, top +0.27. The worst hit is now the rear face (B3-CQr, the rear tie, at 3.14 m/s; the flat drop on the 8 bottom domes now 3.29); the worst corner is UT2 (T2-B3, 2.77); T3 worst 0.76 (R0-T6, Euler, a corner hit on UB7 alone).
 
-**What left and what came in (step 10 to the pick, -17.4 g).** 33 whole items left, 45.6 g, in `removed.json`: the 4 keel nodes (20.7 g) and their 4 domes (7.6), 16 keel cage rods (11.4), the 8 keel ties to the core (3.6) and the single front top edge rod, split at the new nose mid M7 (2.2). The rest nets +28.2 g: the core +10.4 (43.4 to 53.8: the side-arm sockets, the tie nodes and the hub tie posts), the 6 core ties now 6 x 4 tube (8.7 g) and 4 side arms (2.2), the bottom ring's new rods, node M7 (1.6) and a bigger B3 (+2.7, the rear ties); less slimmer pods (-1.3), B7 (-1.9), top corners (-1.4) and epoxy (-2.2).
+**What left and what came in (step 10 to the pick, -16.8 g).** 33 whole items left, 45.6 g, in `removed.json`: the 4 keel nodes (20.7 g) and their 4 domes (7.6), 16 keel cage rods (11.4), the 8 keel ties to the core (3.6) and the single front top edge rod, split at the new nose mid M7 (2.2). The rest nets +28.8 g: the core +10.4 (43.4 to 53.8: the side-arm sockets, the tie nodes and the hub tie posts), the 6 core ties now 6 x 4 tube (8.7 g) and 4 side arms (2.2), the bottom ring's new rods, node M7 (1.6) and a bigger B3 (+2.7, the rear ties); less slimmer pods (-1.3), B7 (-1.8), top corners (-1.4) and epoxy (-2.2).
 
 | Group | Step 10 g | Pick g | Change g |
 |---|---|---|---|
 | Cage nodes | 89.1 | 72.1 | -17.0 |
-| Crush domes | 43.8 | 36.6 | -7.2 |
+| Crush domes | 43.8 | 36.9 | -6.9 |
 | Motor pods | 17.5 | 16.2 | -1.3 |
-| Core and its swap parts | 70.3 | 80.8 | +10.4 |
-| Cage rods | 58.3 | 52.4 | -5.9 |
+| Core and its swap parts | 70.3 | 80.8 | +10.5 |
+| Cage rods | 58.3 | 52.6 | -5.7 |
 | Ties, arms, epoxy | 17.8 | 21.3 | +3.6 |
 
 The next gram is the core: +10.4 g came with the ties and arms that the box needs to hold the pods and the pack.
@@ -139,9 +139,9 @@ It is 49 g lighter, blocks less and crashes about as well, but it fails the gate
 - **Top square:** -0.01 / -0.40 / +0.06. The mean loses the up diagonals (3.74 to 2.78) that the octagon's close pairs used to split.
 - **Keel back:** +0.02 / 0.00 / +0.05.
 - **Materials and CF pods:** 0.00 / +0.07 / +0.01.
-- **Box case (step 11):** +0.35 / +0.30 / +0.17 (top +0.26).
+- **Box case (step 11):** +0.34 / +0.28 / +0.15 (top +0.27).
 
-The worst is now the flat drop onto the 8 bottom domes: the side diagonal T2-B1 buckles at 3.15 m/s (step 10: the nose-side top corner, T6-B7, at 2.80).
+The worst is now the rear face hit: the rear tie B3-CQr at 3.14 m/s; the flat drop onto the 8 bottom domes reads 3.29 (step 10: the nose-side top corner, T6-B7, at 2.80).
 
 ## What changed, step by step (1 to 6)
 
@@ -168,26 +168,26 @@ Spark: "a quick way to connect and disconnect to switch new batteries, the xt60 
 
 ## Final checks (`duet/results/scout_duet.mesh.json`, `scout_duet.json`; step 11)
 
-**Solid gate:** 0 fails on 38 printed parts (20 files), all on the 180 bed.
+**Solid gate:** 0 fails on 38 printed parts (21 files), all on the 180 bed.
 
 **Gates (`system_check` t6) pass:**
 - Shell closed: 51 cage rods, mirror symmetric.
 - Cage first: 23.0 mm (the pack, straight down).
-- Probes: 5.66 mm, 0 failures.
+- Probes: 7.07 mm, 0 failures.
 - CG: 0.15 mm off the thrust axis, pack in.
-- Camera field cone open; camera 14.8 mm and optical flow 52.0 mm inside the hull (`duet/results/sensors/inside_scout.json`).
+- Camera field cone open; camera 25.6 mm and optical flow 52.0 mm inside the hull (`duet/results/sensors/inside_scout.json`).
 - Prop keep-out: body 12.05, cage 13.31 (rule 12).
 
-**Fits:** 0.1 mm³, under tolerance. **Swap path:** clear, 14.8 mm (`swapcheck.json`, the cartridge outline down through the bottom ring). **Landing:** on the 8 bottom domes, 11.4 mm ahead of the next part (node B2) on the worst tilt checked.
+**Fits:** 0.1 mm³, under tolerance. **Swap path:** clear, 14.8 mm (`swapcheck.json`, the cartridge outline down through the bottom ring). **Landing:** on the bottom domes, 11.3 mm ahead of the next part (node B7) on the worst tilt checked.
 
 **Frame model:**
-- T1 677.5 g, CG 0.15 mm; T2 T/W 5.62, hover 152.9 W, 6.97 min.
-- T3 worst 0.92: R0-T6, Euler, corner hit on UB7 alone.
-- T4 worst 3.15 m/s (the flat drop, T2-B1 buckles), mean 3.42, corners 2.79, top 3.31.
-- T5 first mode 163 Hz; camera 162 Hz; FC 3909 Hz.
-- Downwash 2.43 % of hover thrust (below the discs 2.10, above 0.33).
+- T1 678.1 g, CG 0.15 mm; T2 T/W 5.61, hover 153.1 W, 6.96 min.
+- T3 worst 0.76: R0-T6, Euler, corner hit 35 g on UB7 alone.
+- T4 worst 3.14 m/s (B3-CQr, dir (-1.00 +0.00 +0.00)), mean 3.40, corners 2.77, top 3.32.
+- T5 first mode 162 Hz; camera 162 Hz; FC 3900 Hz.
+- Downwash 2.45 % of hover thrust (below the discs 2.12, above 0.33).
 
-**Ball probe** (`duet/results/sensors/ball_scout.json`): the largest ball that reaches the camera is unbounded up to 120 mm (step 10: 68), through the window under the camera that the taper opens. `BOX x7` 148 closes it to 112 for +0.3 g (Box pass, Camera).
+**Ball probe** (`duet/results/sensors/ball_scout.json`): the largest ball that reaches the camera is 89 mm (step 10: 68).
 
 **Thicker than 2.0, and why** (everything else is 2.0):
 - Snap arms 3.4 x 10 with a 3.5 tall root block, cartridge top plate 2.5, holder posts 3.5: the solid check's neck test. The rear core-tie nodes sit on the rear keeper's 3.5 posts (y 13) for the same reason; on the 3.0 plate alone (y 10) the check reads a neck.
@@ -198,6 +198,6 @@ Spark: "a quick way to connect and disconnect to switch new batteries, the xt60 
 
 **Still open:**
 - Cage share 23.8 % against the research's 20 %: the next gram is the core (+10.4 g in the box pass) and the nodes (72 g), not the rods. Every carbon cut is 46.5 mm or more, over the 33 mm break-even.
-- The camera's ball (above).
+- The camera's ball: 89 mm against step 10's 68 (above).
 
 **Unverified (E):** the XT60 envelopes and engagement; snap forces and stresses; the tube's properties and its bond; the dome crush law printed unfoamed.

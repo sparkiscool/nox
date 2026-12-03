@@ -198,16 +198,19 @@ BOX_BODY = dict(KEEL=None, EXTRA_TIES=(), V2_ARMS=("CS",), CS_Z=-16.0, HUB_X=6.0
                 TOP_MID=(1, 3, 5, 7), TOP_NOPOST=(7,), TOP_SPOKES=("T0", "T2", "T4", "T6", "M1", "M3", "M5", "M7"),
                 CORE_TIES=(("CW", (0.0, 18.0, -13.0), "B1"), ("CQ", (-86.0, 13.0, -5.0), "B3", False)),
                 FLOOR_TUBES=(("B1", "CW"), ("B5", "CWr"), ("B3", "CQ"), ("B3", "CQr")))
-TAPER = dict(BOX_BODY, BOX=dict(BOX_BODY["BOX"], bs=136.0))
+#   nose    x7 156: the nose bottom node stays out past the camera's front (x 145) while the ring tapers in (Spark 3 Dec: "the
+#           cameras to be within the cage so during a collision its not the first thing that hits"). On the ring (136) the
+#           window under the camera opens: camera 14.8 inside, the ball unbounded (120+); at 156, 25.6 and 89 mm for +0.6 g,
+#           T4 within 0.03 m/s; 148: 23.0 and 112 for +0.3 g
+TAPER = dict(BOX_BODY, BOX=dict(BOX_BODY["BOX"], bs=136.0, x7=156.0))
 # Options kept for later passes (each tried, WEIGHT.md "Box pass"): M7_Z drops the front top mid into a brow over the camera
-# (camera ball 110.7 to 49.7 mm, but the R0-M7 spoke comes 7.3 from the discs and R0-T6 buckles, T3 1.42); BOX x7 the nose
-# bottom node's own reach (148: the camera 23.0 deep against 14.8, ball 112 against 120+, for +0.3 g and -0.01 min; 156:
-# 25.6 and 89 for +0.6 g); BOX z7 its own height; ROOF_RODS extra roof rods; HUB_TIES False the hub not tied to the core
-# (first mode 67 Hz); KEEL_LUGS True keeps the keel's tie lugs on the core with no keel (+0.7 g, as the first box rows built).
+# (camera ball 110.7 to 49.7 mm, but the R0-M7 spoke comes 7.3 from the discs and R0-T6 buckles, T3 1.42); BOX z7 the nose
+# bottom node's own height; ROOF_RODS extra roof rods; HUB_TIES False the hub not tied to the core (first mode 67 Hz);
+# KEEL_LUGS True keeps the keel's tie lugs on the core with no keel (+0.7 g, as the first box rows built).
 SHAPES = dict(
     keel=None,                                                             # step 10, the keel build
     box=BOX_BODY,                                                          # vertical sides (the ring 148)
-    taper=TAPER,                                                           # step 11, the pick: the ring 12 in a side
+    taper=TAPER,                                                           # step 11, the pick: the ring 12 in a side, nose node at 156
     box0=dict(KEEL=None, BOX=dict(bs=148.0, zb=-40.0, down=45.0), EXTRA_TIES=(), V2_ARMS=("CA", "CS"),   # the first cut, on
               FLOOR_FAN=(("P0", "B7"), ("P0", "B0"), ("P0", "B1"), ("P1", "B1"), ("P1", "B2"), ("P1", "B3"))),  # step 10's top
 )
