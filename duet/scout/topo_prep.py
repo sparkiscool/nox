@@ -35,6 +35,7 @@ ROOM_GROW = 3.0
 CLR = 12.0
 CASES_PER_PART = 8
 SMALL_BORE = 3.2           # pass 1: 3.0 x 1.5 tube in a 3.2 bore
+PASS_BUMPER = False      # pass 2 sets it (--bumper): the node seats from duet/lib/bumper.py
 SEAT_SUPPORT_T = 2.0    # the dome's crush reaction is held on the seat cells within this of the dome (DEFAULT 3 Dec, seat_face)
 SMALL_TUBE = (3.0, 1.5)
 MAX_THRUST_N = 9.6         # 975 g per motor (duet/results/scout_duet.json T2, E)
@@ -55,8 +56,13 @@ def to_man(t):
 
 
 def to_tm(m):
+    """a manifold as a trimesh, its zero-area faces dropped: the merge of near-coincident vertices (a bumper seat's vent walls and
+    bores, 3 Dec) left 1- and 2-face slivers and an open main shell in the file"""
     me = m.to_mesh()
-    return trimesh.Trimesh(np.asarray(me.vert_properties)[:, :3], np.asarray(me.tri_verts), process=True)
+    t = trimesh.Trimesh(np.asarray(me.vert_properties)[:, :3], np.asarray(me.tri_verts), process=True)
+    if not t.is_watertight:
+        t.update_faces(t.nondegenerate_faces()); t.merge_vertices(); t.remove_unreferenced_vertices()
+    return t
 
 
 def U(ms):
@@ -182,7 +188,7 @@ class Setup:
         self.region(nm + ":mouth", G.cyl(c + u * (stop + depth - L3), m_, rl, seg=40))
         self.region(nm + ":floor", G.cyl(c + u * (stop - 0.6), c + u * (stop + L3), rl, seg=40))
         mouth = G.cyl(m_ - u * 0.01, m_ + u * 40.0, ro + 2.0, seg=40)
-        return dict(nm=nm, c=c, u=u, stop=stop, depth=depth, ro=ro, mouth=mouth, mid=c + u * (stop + depth / 2))
+        return dict(nm=nm, c=c, u=u, stop=stop, depth=depth, ro=ro, mouth=mouth, mid=c + u * (stop + depth / 2), bore_cut=bore_cut)
 
     def socket_load(self, s, Fv, Mv):
         """a rod's end force on its collar and its end moment as a couple across the mouth and floor thirds"""
@@ -224,6 +230,71 @@ def seat_face(G, seat, dome, t=None):
     return U([b for b in face.decompose() if b.volume() > 1.0])     # a boolean's slivers dropped: the region file stays one closed shell
 
 
+BUMPER_R, BUMPER_RS, BUMPER_SCREW, BUMPER_SINK_FRAC = 18.0, 7.0, "M2", 0.5   # the bumper pick S2 (duet/bumpers/STUDY.md, 3 Dec)
+
+
+def bumper_node(DS, D, p, n, socks):
+    """(nd, spec) of a capped node for duet/lib/bumper.py, as duet/bumpers/drones.py and the S2 rule build them: the bumper axis,
+    the collars and sockets from this setup's own collars, R 18 sunk half its stroke, centre M2 screw; None without the lib (pass
+    1) or without a dome. design.py's own record (D.extra['bumper'][n]) wins once the swap-in is merged"""
+    try:
+        from duet.lib import bumper as BU
+    except ImportError:
+        return None
+    rec = (D.extra.get("bumper") or {}).get(n)
+    if rec:
+        return BU, rec["nd"], rec["spec"]
+    if not DS.capped(n):
+        return None
+    c = np.asarray(D.nodes[n]["p"], float); g = D.extra["domes"][n]
+    collars = [(q["u"], q["ro"], q["stop"] + q["depth"]) for q in socks.values()]
+    hub = max(r for _, r, _ in collars)
+    nd = BU.local_node(c, DS.cap_dir(n, c), collars, hub)
+    nd.update(name=n, group=n[0], rec=g,
+              sockets=[(nd["Rm"].T @ q["u"], q["bore_cut"], q["ro"] - q["bore_cut"] / 2, q["depth"], q["stop"]) for q in socks.values()])
+    sp = BU.dome(BUMPER_R, g.get("th", g.get("theta")), BUMPER_RS, 0.25)
+    sp["sink"] = BUMPER_SINK_FRAC * BU.stroke(nd, sp)
+    sp["screw"] = BUMPER_SCREW
+    return BU, nd, sp
+
+
+def bumper_interface(S, G, BU, nd, sp):
+    """pass 2: the node's bumper seat as bumper.interface(nd, spec) gives it, placed in the drone frame. Drawn (kept, the engine
+    may add inside, never cut): the seat (cone boss, foot ring, flat face, insert boss), the hub clipped under the boss, a 2.0
+    wall round each vent. Cut: each socket's bore (+0.1 teardrop where it lies within 30 deg of the bed), its 0.6 x 45 lead-in
+    and its 1.0 vent, the insert's pilot, the counterbore (r 4.5 from the face up). Keep out: the dome's ball (R + 0.5) above
+    the foot ring less 2.5, its slide-on path along the axis, the counterbore and each vent's way out. Support: the seat's cells
+    within SEAT_SUPPORT_T of that keep-out (the cone, foot ring and face the dome and washer bear on)"""
+    T4 = np.eye(4); T4[:3, :3] = nd["Rm"]; T4[:3, 3] = nd["p"]
+    W = lambda m: m.transform(T4[:3, :])                                  # noqa: E731
+    seat = BU.seat(nd, sp)
+    hub = G.sphere([0, 0, 0], nd["hub"], 48) ^ BU.under_boss(sp)
+    cuts, info = BU.sockets(nd, sp)
+    g = BU.screw_geo(sp); zf = g["z_face"] - sp["sink"]
+    cb = G.cyl([0, 0, zf], [0, 0, zf + 60.0], g["r_cb"], seg=48)
+    kc, kr, kz = BU.keep_out(nd, sp)
+    cut_box = lambda z: G.cyl([0, 0, z], [0, 0, z + 200.0], 150.0, seg=8)  # noqa: E731  (half space above z, round the axis)
+    ball = G.sphere(kc.tolist(), kr, 48) ^ cut_box(kz)
+    slide = U([ball, ball.translate([0.0, 0.0, 40.0])]).hull() ^ cut_box(kz)
+    vents_keep, vent_walls = [], []
+    for (d, b, w, dp, st), q in zip(nd["sockets"], info):
+        d = np.asarray(d, float); p0 = d * st + d * 0.5
+        e = np.asarray(q["vent_exit"], float); v = e - p0; v /= np.linalg.norm(v)
+        ro = b / 2 + w
+        vents_keep.append(G.cyl(p0 + v * (ro + 0.2), p0 + v * (ro + 12.0), BU.VENT_D / 2 + 0.5, seg=12))
+        vent_walls.append(G.cyl(p0 + v * (b / 2), p0 + v * ro, BU.VENT_D / 2 + 2.0, seg=16))
+    S.drawn += [W(seat), W(hub)] + [W(m) for m in vent_walls]
+    S.bores += [W(m) for m in cuts] + [W(BU.pilot(sp)), W(cb)]
+    keep = U([ball, slide, cb] + vents_keep)
+    S.keep.append(W(keep - U([seat, hub])))
+    S.region("seat", W(seat_face(G, seat, keep)))
+    S.support = "seat"
+    S.notes.append(f"bumper seat (bumper.interface, R {sp['R']:g} sunk {sp['sink']:.2f}, {sp['screw']} centre screw) held: the dome's "
+                   f"crush and the washer's stop; sockets with lead-in, vent and teardrop")
+    S.bumper = dict(R=sp["R"], sink=round(sp["sink"], 3), screw=sp["screw"], sockets=info)
+    return S
+
+
 def node_setup(DS, D, p, n, cases, keepout):
     from duet.lib import geom as G
     from duet.scout import domes_geo as DG2
@@ -236,7 +307,10 @@ def node_setup(DS, D, p, n, cases, keepout):
         socks[other] = S.collar(f"sock {other}", c, u, D.stops[(k, n)], sec["depth"], sec["bore"], sec["wall"],
                                 SMALL_BORE if small else sec["bore"])
     hub_pieces = []
-    if DS.capped(n):
+    bn = bumper_node(DS, D, p, n, socks) if PASS_BUMPER else None
+    if bn:
+        bumper_interface(S, G, *bn)
+    elif DS.capped(n):
         g = D.extra["domes"][n]; u = DS.cap_dir(n, c); th = g["th"]; rs = p["R_S"]
         cd = c - u * g.get("sink", 0.0); Rm = G._rot_z_to(u)
         root, t_ = "cone", 2.2
@@ -361,7 +435,7 @@ def write(S, outdir, mirror_note=""):
                           pieces=[[nm, (R @ np.asarray(F, float)).round(4).tolist()] for nm, F in c["pieces"] if nm in rmap and np.linalg.norm(F) > 1e-4],
                           accel=None if c.get("accel") is None else (R @ np.asarray(c["accel"], float)).round(4).tolist()))
     js = dict(key=S.key, name=S.name, material=S.material, R_drone_to_print=R.round(9).tolist(), print_down_drone=S.print_down.round(4).tolist(),
-              build="+z", support=S.support, supports_extra=getattr(S, "support_extra", {}), regions=rmap, cases=cases, notes=S.notes,
+              build="+z", support=S.support, supports_extra=getattr(S, "support_extra", {}), regions=rmap, cases=cases, notes=S.notes, bumper=getattr(S, "bumper", None),
               drawn_mm3=round(float(drawn.volume()), 1), env_mm3=round(float(env.volume()), 1))
     json.dump(js, open(os.path.join(outdir, "setup.json"), "w"), indent=1)
     return js
@@ -371,7 +445,10 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--pass", dest="pas", default="pass1")
     ap.add_argument("--only", default="")
+    ap.add_argument("--bumper", action="store_true", help="node seats from duet/lib/bumper.py (pass 2)")
     a = ap.parse_args()
+    global PASS_BUMPER
+    PASS_BUMPER = a.bumper
     only = [s for s in a.only.split(",") if s]
     DS, D, props, p = build_system()
     from duet.lib import geom as G
