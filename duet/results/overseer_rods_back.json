@@ -1,0 +1,384 @@
+{
+ "note": "Rods back where lighter (Spark 3 Dec: \"I think we should use rods wherever possible where it saves weight\"). The printed spans that stand in for a rod: row 20's three 6 x 8 PCTG bars, the only printed members between two cage nodes in the frame model. Each against a 3.0 x 1.5 tube with its two sockets, the two nodes printed on their own again; every variant a full build on top of ladder row 23 (ladder rows 24 to 27), measured as the ladder measures (T7 on its own wash, T1 to T5 with the print-layer rule). Grams M (meshes) and C (cut list); utilisations and Hz F (frame model, E strengths). The epoxy row counts 2 joints a member, the bars' included, so it does not change. The front camera nodes go 7 further in behind their cameras in every variant (CAM_OUT_F 24): the straight CML-B0 rod crossed the camera board's lower edge.",
+ "spans": [
+  {
+   "span": "CML-B0",
+   "centre_mm": 79.5,
+   "before": {
+    "what": "a drawn 6 x 8 PCTG bar inside node CML+B0 (bar68, no sockets)",
+    "body_g": 16.98,
+    "utils": {
+     "pullout": 0.0,
+     "moment": 0.0,
+     "euler": 0.106,
+     "stress": 0.149
+    }
+   },
+   "options": {
+    "rod3d": {
+     "what": "3.0 x 1.5 tube in 9 mm sockets (rod3d)",
+     "cut_mm": 63.7,
+     "tube_g": 0.54,
+     "nodes_g": 15.8,
+     "total_g": 16.34,
+     "saves_g": 0.64,
+     "utils": {
+      "pullout": 0.201,
+      "moment": 0.218,
+      "euler": 0.124,
+      "stress": 0.096
+     }
+    },
+    "rod3": {
+     "what": "3.0 x 1.5 tube in 15 mm sockets (rod3)",
+     "cut_mm": 63.7,
+     "tube_g": 0.54,
+     "nodes_g": 16.27,
+     "total_g": 16.81,
+     "saves_g": 0.17,
+     "utils": {
+      "pullout": 0.121,
+      "moment": 0.079,
+      "euler": 0.124,
+      "stress": 0.097
+     }
+    }
+   },
+   "after": {
+    "what": "3.0 x 1.5 tube in 9 mm sockets (rod3d)",
+    "section": "rod3d",
+    "cut_mm": 63.7,
+    "tube_g": 0.54,
+    "nodes": [
+     "node CML",
+     "node B0"
+    ],
+    "nodes_g": {
+     "node CML": 9.58,
+     "node B0": 6.22
+    },
+    "total_g": 16.34,
+    "saves_g": 0.64,
+    "utils": {
+     "pullout": 0.201,
+     "moment": 0.218,
+     "euler": 0.124,
+     "stress": 0.096
+    }
+   }
+  },
+  {
+   "span": "CMR-B6",
+   "centre_mm": 79.5,
+   "before": {
+    "what": "a drawn 6 x 8 PCTG bar inside node CMR+B6 (bar68, no sockets)",
+    "body_g": 16.98,
+    "utils": {
+     "pullout": 0.0,
+     "moment": 0.0,
+     "euler": 0.106,
+     "stress": 0.149
+    }
+   },
+   "options": {
+    "rod3d": {
+     "what": "3.0 x 1.5 tube in 9 mm sockets (rod3d)",
+     "cut_mm": 63.7,
+     "tube_g": 0.54,
+     "nodes_g": 15.8,
+     "total_g": 16.34,
+     "saves_g": 0.64,
+     "utils": {
+      "pullout": 0.201,
+      "moment": 0.218,
+      "euler": 0.124,
+      "stress": 0.097
+     }
+    },
+    "rod3": {
+     "what": "3.0 x 1.5 tube in 15 mm sockets (rod3)",
+     "cut_mm": 63.7,
+     "tube_g": 0.54,
+     "nodes_g": 16.27,
+     "total_g": 16.81,
+     "saves_g": 0.17,
+     "utils": {
+      "pullout": 0.121,
+      "moment": 0.079,
+      "euler": 0.124,
+      "stress": 0.097
+     }
+    }
+   },
+   "after": {
+    "what": "3.0 x 1.5 tube in 9 mm sockets (rod3d)",
+    "section": "rod3d",
+    "cut_mm": 63.7,
+    "tube_g": 0.54,
+    "nodes": [
+     "node CMR",
+     "node B6"
+    ],
+    "nodes_g": {
+     "node CMR": 9.58,
+     "node B6": 6.22
+    },
+    "total_g": 16.34,
+    "saves_g": 0.64,
+    "utils": {
+     "pullout": 0.202,
+     "moment": 0.218,
+     "euler": 0.124,
+     "stress": 0.097
+    }
+   }
+  },
+  {
+   "span": "CMB-RB",
+   "centre_mm": 66.3,
+   "before": {
+    "what": "a drawn 6 x 8 PCTG bar inside node CMB+RB (bar68, no sockets)",
+    "body_g": 24.21,
+    "utils": {
+     "pullout": 0.0,
+     "moment": 0.0,
+     "euler": 0.398,
+     "stress": 0.41
+    }
+   },
+   "options": {
+    "rod3d": {
+     "what": "3.0 x 1.5 tube in 9 mm sockets (rod3d)",
+     "cut_mm": 48.4,
+     "tube_g": 0.41,
+     "nodes_g": 22.21,
+     "total_g": 22.62,
+     "saves_g": 1.59,
+     "utils": {
+      "pullout": 0.988,
+      "moment": 0.143,
+      "euler": 0.301,
+      "stress": 0.158
+     }
+    },
+    "rod3": {
+     "what": "3.0 x 1.5 tube in 15 mm sockets (rod3)",
+     "cut_mm": 48.4,
+     "tube_g": 0.41,
+     "nodes_g": 22.68,
+     "total_g": 23.09,
+     "saves_g": 1.12,
+     "utils": {
+      "pullout": 0.593,
+      "moment": 0.052,
+      "euler": 0.301,
+      "stress": 0.158
+     }
+    }
+   },
+   "after": {
+    "what": "3.0 x 1.5 tube in 15 mm sockets (rod3)",
+    "section": "rod3",
+    "cut_mm": 48.4,
+    "tube_g": 0.41,
+    "nodes": [
+     "node CMB",
+     "node RB"
+    ],
+    "nodes_g": {
+     "node CMB": 15.35,
+     "node RB": 7.33
+    },
+    "total_g": 23.09,
+    "saves_g": 1.12,
+    "utils": {
+     "pullout": 0.593,
+     "moment": 0.052,
+     "euler": 0.301,
+     "stress": 0.158
+    }
+   }
+  }
+ ],
+ "variants": {
+  "row23": {
+   "mass_g": 2171.7,
+   "hover_min": 9.99,
+   "wash_pct": 2.64,
+   "tw": 2.51,
+   "t4_worst": 2.116,
+   "t4_mean": 2.69,
+   "t4_corner": 1.217,
+   "first_mode_hz": 60.8,
+   "sensors_hz": {
+    "FC": 1155.1,
+    "L2 (head)": 102.4,
+    "camera left": 169.6,
+    "camera right": 169.6,
+    "camera rear": 3085.5
+   },
+   "t3_flight_worst": 0.533,
+   "t3_crash_worst": 13.793,
+   "t3_socket_pullout": {
+    "value": 0.713,
+    "member": "HU--T7",
+    "case": "corner hit 35 g on XB6 alone, dir (+0.78 -0.58 -0.22)"
+   },
+   "cg_mm": 1.49
+  },
+  "rod3d_all": {
+   "mass_g": 2168.2,
+   "hover_min": 10.0,
+   "wash_pct": 2.69,
+   "tw": 2.51,
+   "t4_worst": 2.14,
+   "t4_mean": 2.613,
+   "t4_corner": 1.215,
+   "first_mode_hz": 62.0,
+   "sensors_hz": {
+    "FC": 1167.7,
+    "L2 (head)": 102.9,
+    "camera left": 130.2,
+    "camera right": 130.2,
+    "camera rear": 2982.7
+   },
+   "t3_flight_worst": 0.615,
+   "t3_crash_worst": 13.788,
+   "t3_socket_pullout": {
+    "value": 0.988,
+    "member": "CMB-RB",
+    "case": "corner hit 35 g on XB3 alone, dir (-0.97 -0.00 -0.26)"
+   },
+   "cg_mm": 1.44
+  },
+  "rod3_all": {
+   "mass_g": 2169.6,
+   "hover_min": 9.99,
+   "wash_pct": 2.69,
+   "tw": 2.51,
+   "t4_worst": 2.138,
+   "t4_mean": 2.612,
+   "t4_corner": 1.215,
+   "first_mode_hz": 62.0,
+   "sensors_hz": {
+    "FC": 1167.4,
+    "L2 (head)": 102.8,
+    "camera left": 129.8,
+    "camera right": 129.8,
+    "camera rear": 2973.3
+   },
+   "t3_flight_worst": 0.615,
+   "t3_crash_worst": 13.797,
+   "t3_socket_pullout": {
+    "value": 0.766,
+    "member": "CMB-B3",
+    "case": "corner hit 35 g on XB3 alone, dir (-0.97 -0.00 -0.26)"
+   },
+   "cg_mm": 1.49
+  },
+  "rear_only": {
+   "mass_g": 2170.5,
+   "hover_min": 9.99,
+   "wash_pct": 2.64,
+   "tw": 2.51,
+   "t4_worst": 2.113,
+   "t4_mean": 2.718,
+   "t4_corner": 1.217,
+   "first_mode_hz": 61.3,
+   "sensors_hz": {
+    "FC": 1167.4,
+    "L2 (head)": 102.4,
+    "camera left": 169.6,
+    "camera right": 169.6,
+    "camera rear": 2973.2
+   },
+   "t3_flight_worst": 0.618,
+   "t3_crash_worst": 13.77,
+   "t3_socket_pullout": {
+    "value": 0.761,
+    "member": "CMB-B3",
+    "case": "corner hit 35 g on XB3 alone, dir (-0.97 -0.00 -0.26)"
+   },
+   "cg_mm": 1.64
+  },
+  "kept": {
+   "mass_g": 2168.7,
+   "hover_min": 10.0,
+   "wash_pct": 2.69,
+   "tw": 2.51,
+   "t4_worst": 2.141,
+   "t4_mean": 2.612,
+   "t4_corner": 1.215,
+   "first_mode_hz": 62.0,
+   "sensors_hz": {
+    "FC": 1167.4,
+    "L2 (head)": 102.9,
+    "camera left": 130.2,
+    "camera right": 130.2,
+    "camera rear": 2973.1
+   },
+   "t3_flight_worst": 0.615,
+   "t3_crash_worst": 13.791,
+   "t3_socket_pullout": {
+    "value": 0.766,
+    "member": "CMB-B3",
+    "case": "corner hit 35 g on XB3 alone, dir (-0.97 -0.00 -0.26)"
+   },
+   "cg_mm": 1.38
+  },
+  "kept_no_cam_move": {
+   "mass_g": 2166.6,
+   "hover_min": 10.02,
+   "wash_pct": 2.64,
+   "tw": 2.52,
+   "t4_worst": 2.162,
+   "t4_mean": 2.694,
+   "t4_corner": 1.218,
+   "first_mode_hz": 61.4,
+   "sensors_hz": {
+    "FC": 1167.2,
+    "L2 (head)": 103.3,
+    "camera left": 189.4,
+    "camera right": 189.4,
+    "camera rear": 2973.2
+   },
+   "t3_flight_worst": 0.618,
+   "t3_crash_worst": 13.747,
+   "t3_socket_pullout": {
+    "value": 0.76,
+    "member": "CMB-B3",
+    "case": "corner hit 35 g on XB3 alone, dir (-0.97 -0.00 -0.26)"
+   },
+   "cg_mm": 1.16
+  }
+ },
+ "variants_note": {
+  "rod3d_all": "all three in 9 mm sockets (ladder row 24): lightest, but CMB-RB's socket in node RB pulls out near 1 in the 35 g corner hit on XB3",
+  "rod3_all": "all three in 15 mm sockets (ladder row 25): the front pair's deeper sockets add grams the frame does not need",
+  "rear_only": "ladder row 26: only CMB-RB back to carbon (15 mm sockets), the front pair merged as in row 23 and its camera nodes where they were: keeps T4 mean 2.72 and the front cameras at 170 Hz, 1.8 g heavier than the pick",
+  "kept": "ladder row 27: CML-B0 / CMR-B6 in 9 mm sockets, CMB-RB in 15 mm sockets, front camera nodes 7 further in. Costs against rear_only: T4 mean 2.72 -> 2.61 (the flat bottom drop, B6-B7 pulled out of B7, 2.89 -> 2.58 m/s; T4 worst and corner unchanged) and the front camera mounts 170 -> 130 Hz (100 floor)",
+  "kept_no_cam_move": "the kept pick with the front camera nodes where row 23 had them: not buildable, node CML against the left camera 165.9 mm3 (60 allowed; the tube alone 25.9)"
+ },
+ "left_printed": [
+  {
+   "what": "pack carrier lugs KR to KB (16 mm, y 48 to 64)",
+   "why": "inside the carrier, one print; under the 33 mm break-even a tube and its two sockets weigh more than the lug, and KB only sets where the B3 tie lands"
+  },
+  {
+   "what": "pack carrier rails and spine between KF, KM, KR, KC",
+   "why": "the pack's own mount (guides, claws, strap bars): one print the pack rides in, not a stand-in for a rod"
+  },
+  {
+   "what": "head mount plate between HU+-, HL+-",
+   "why": "the L2's mounting plate (its 4 x M3 on 51); rigid in the frame model"
+  },
+  {
+   "what": "core between its hubs",
+   "why": "the electronics box (Pi 5, FC stack, power deck) the arms and ties land on"
+  },
+  {
+   "what": "the three camera plates on nodes CML, CMR, CMB",
+   "why": "each camera's mount, from the board back to its node; no rod could carry the board"
+  }
+ ]
+}

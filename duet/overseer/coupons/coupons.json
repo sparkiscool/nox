@@ -5,7 +5,7 @@
   "design": "duet/overseer/design.py",
   "assembly": "duet/overseer/overseer_duet.assembly.json",
   "meshes": "duet/overseer/meshes/",
-  "mass_total_g": 2171.7
+  "mass_total_g": 2168.7
  },
  "tags": {
   "P": "measured",
@@ -231,23 +231,23 @@
    "material": "pctg",
    "material_label": "PCTG",
    "print_size_mm": [
-    43.3,
-    42.0,
-    10.1
+    40.5,
+    40.5,
+    9.5
    ],
    "on_180_bed": true,
-   "mass_g": 6.64,
-   "print_time_min_E": 30.2,
+   "mass_g": 5.43,
+   "print_time_min_E": 26.6,
    "solid_check": "PASS",
-   "solid_check_info": "PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [2547.0], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 0, 'ok': True}",
-   "cut_from": "node CML+B0",
+   "solid_check_info": "PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [2110.8], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 3, 'ok': True}",
+   "cut_from": "node CML",
    "cut": "the plate, posts and pilots, 2 of the stem behind the plate; the node and its sockets are left off",
    "down_face_normal_assembly": [
-    -0.492,
-    -0.853,
-    0.174
+    0.492,
+    0.853,
+    -0.174
    ],
-   "down_face_mm2": 267.3,
+   "down_face_mm2": 210.7,
    "dims": [
     {
      "part": "DECXIN 2633V2",
@@ -287,10 +287,10 @@
     ],
     "post_h_mm": 4.5,
     "pilot_d_mm": 2.2,
-    "rear_mount_volume_vs_left_pct": 123.9
+    "rear_mount_volume_vs_left_pct": 148.8
    },
-   "layout": "The left and right mounts are one file (node CMR+B6 prints from node CML+B0 mirrored); the rear mount on node CMB+RB is the same drawn mount (cam_mount in design.py): the same posts, pilots and plate face toward the board; its plate runs 7.0 thick back to its node, which sits further in behind its camera, and is trimmed round other rods (its cut is 124 % of this one's volume). One coupon checks all three",
-   "orientation": "largest flat face (267 mm2 on the bed)"
+   "layout": "The left and right mounts are one file (node CMR prints from node CML mirrored); the rear mount on node CMB is the same drawn mount (cam_mount in design.py): the same posts, pilots and plate face toward the board; its plate runs 7.0 thick back to its node, which sits further in behind its camera, and is trimmed round other rods (its cut is 149 % of this one's volume). One coupon checks all three",
+   "orientation": "largest flat face (211 mm2 on the bed)"
   },
   {
    "file": "04_l2_plate.stl",
@@ -760,7 +760,7 @@
   "L2 2: pass, ball-end key at 10 deg (straight path blocked by head mount, carbon tubes 6 x 4: boom (10))",
   "Pi 5 in from the side: pass, way in [0.0, 1.0, 0.0]",
   "FC stack in from the right: pass, way in [0.0, -1.0, 0.0]",
-  "Cameras: The left and right mounts are one file (node CMR+B6 prints from node CML+B0 mirrored); the rear mount on node CMB+RB is the same drawn mount (cam_mount in design.py): the same posts, pilots and plate face toward the board; its plate runs 7.0 thick back to its node, which sits further in behind its camera, and is trimmed round other rods (its cut is 124 % of this one's volume). One coupon checks all three.",
+  "Cameras: The left and right mounts are one file (node CMR prints from node CML mirrored); the rear mount on node CMB is the same drawn mount (cam_mount in design.py): the same posts, pilots and plate face toward the board; its plate runs 7.0 thick back to its node, which sits further in behind its camera, and is trimmed round other rods (its cut is 149 % of this one's volume). One coupon checks all three.",
   "Flow sensor: the build's MTF-02P envelope is 22.0 x 16.0 x 8.0 (the measured board, dimensions.md A, P); the spec gives 6.5 tall: a 6.5 board sits 1.5 deeper in the 8.2 pocket, lens still over the window."
  ]
 }
