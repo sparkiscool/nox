@@ -30,6 +30,7 @@ from duet.lib import geom as G                                   # noqa: E402
 import manifold3d as mf                                           # noqa: E402
 from duet.lib.design import Design, SECTIONS, PCTG_RHO, TPU_RHO   # noqa: E402
 from duet.lib import domes as DD                                   # noqa: E402
+from duet.scout import domes_geo as DG2                             # noqa: E402  (the dome solids, Scout-local)
 SECTIONS.setdefault("rod3x", dict(SECTIONS["rod3"], depth=12.0))   # Scout-local: a 3 mm rod in a 12 mm (4 d) socket, for lightly loaded cage rods
 # socket depths for this build (Scout process only), from the system model (2 Dec): at the 35 g design crash the worst socket
 # mouth pressure is 9.6 MPa (rule 24 in research/materials_and_joints.md: <= 20 MPa) and the worst pull-out 25 % of capacity,
@@ -105,7 +106,7 @@ P = dict(
 # stay and take the crash energy, the cage is sized for occasional collisions. Each step is one switch, on in this order;
 # DUET_LADDER=<n> builds with the first n steps only, DUET_NO_DOMES=1 the domes-off reference (duet/scout/WEIGHT.md, weight_ladder.json)
 LADDER = ("slim_nodes", "cage_v2", "light_parts", "cage_tune", "carbon_tube", "fast_swap",
-          "top_square", "keel_back")   # the last two: Spark's cage pass (2 Dec, WEIGHT.md "Top"); DUET_DOME_FIRST=1 the dome-first concept
+          "top_square", "keel_back", "materials", "cf_pods")   # the last two: Spark's cage pass (2 Dec, WEIGHT.md "Top"); DUET_DOME_FIRST=1 the dome-first concept
 STEPS = set(LADDER[:int(os.environ.get("DUET_LADDER", len(LADDER)))])
 if "slim_nodes" in STEPS:                          # the least wall the print rule allows round every socket bore
     P.update(SOCKET_WALL=2.0)
@@ -151,6 +152,14 @@ if V2 and "keel_back" in STEPS:                    # the rear keel nodes behind 
     P.update(KEEL=dict(P["KEEL"], gap_rear=61.0),  # 0.8 % of hover thrust below the props); the pack moves 4 mm forward to
              CORE_X0=-52.0)                        # balance, the core's rear plate 1.5 with it (the plug pocket clears it, the
                                                    # light switch still clears the Radxa's rear end)
+if "materials" in STEPS:                           # Spark 2 Dec: PCTG-CF on the arm path, PCTG cage and core, foaming TPU domes
+    P.update(POD_MAT="pctg_cf",                    # (duet/lib/materials.py): the pods are the motor mounts and the arms' roots;
+             DOME_MAT="tpu_foam")                  # the domes from the foaming spool printed unfoamed (foamed, the same crush
+                                                   # force costs more grams: duet/lib/domes.foam_equivalent)
+if "cf_pods" in STEPS:                             # Spark 2 Dec: "let's see how light we can get it this way": the PCTG-CF pad
+    P.update(PAD_T=2.5)                            # 4.0 to 2.5 (the 2.0 floor kept; M2 x 5 screws). Tried and not kept: lighter dome
+                                                   # infill (T 0.15 to 0.20, R 0.20) or a smaller top dome: the corner hit drops
+                                                   # 2.61 to 2.30 to 2.33 m/s for 2 to 5 g (WEIGHT.md)
 if V2 and os.environ.get("DUET_DOME_FIRST"):       # Spark 2 Dec: "structured in a way where the bumpers are fully taken advantage
     P.update(BOT_AXIS=True, TOP_SQ=140.0, ZB=-18.0,   # (a concept, built beside the final: its shell is open, WEIGHT.md)                        # of": the bottom ring's nodes on the axes only (domes between the discs),
              FLOOR_FAN=(("P0", "B7"), ("P0", "B1"), ("P0", "K0"),   # each pod a node of the bottom ring (B to B through the
@@ -302,7 +311,7 @@ def build(p=P, outdir=None):
             D.node(f"CW{k}", [6.0, sy * cy, z0 - 2.0], "core", body="core")  # under the side edge, ahead of the pack   # front V brace: both front keel nodes to the core's bottom centre
     zpod = p["PROP_Z"] - p["MOTOR_H"] - p["PAD_T"] - 4.0
     for k, (sx, sy) in enumerate(QUADS):
-        D.node(f"P{k}", [sx * A, sy * A, zpod], "cage" if V2 else "pod")   # v2: each pod is a floor node of the cage
+        D.node(f"P{k}", [sx * A, sy * A, zpod], "cage" if V2 else "pod", material=p.get("POD_MAT", "pctg"))   # v2: a floor node
     # camera head: a 6 x 4 tube from the core's nose plus two 3 mm rods from the core's bottom corners, a braced truss (no
     # cantilever): the tube's top chord and the rods' bottom chords turn the head's pitch and yaw into axial loads
     H = p["HEAD"]
@@ -588,7 +597,7 @@ def make_parts(D, props, p):
                     ok = all(np.arccos(np.clip(np.dot(u, w), -1, 1)) - np.arcsin(min(1.0, (rc + 0.5) / rs)) >= np.radians(th) - 1e-9
                              for w, rc, _ in coll)
                     if ok:
-                        Pd = DD.profile_points(g["R"], th, rs) @ Rm.T
+                        Pd = DG2.profile_points(g["R"], th, rs) @ Rm.T
                         for w, rc, L in coll:
                             t = Pd @ w; perp = np.linalg.norm(Pd - np.outer(t, w), axis=1)
                             if np.any((t > -0.5) & (t < L) & (perp < rc + 0.5)):
@@ -605,17 +614,17 @@ def make_parts(D, props, p):
                 D.extra["dome_half_angle_deg"][n] = round(float(th), 1)
                 D.extra["domes"][n] = g
                 T4 = np.eye(4); T4[:3, :3] = Rm; T4[:3, 3] = c
-                extra.append(DD.seat(th, rs).transform(T4[:3, :]))               # the PCTG cone boss and foot ring the dome sits on
+                extra.append(DG2.seat(th, rs).transform(T4[:3, :]))               # the PCTG cone boss and foot ring the dome sits on
                 seat_T = T4
                 key = f"tpu_dome_R{g['R']:.1f}_{th:.0f}deg_{g['rho'] * 100:.0f}pct".replace(".", "_")   # one file per print
-                local = DD.solid(g["R"], th, rs)
+                local = DG2.solid(g["R"], th, rs)
                 caps.append((n, local.transform(T4[:3, :]), (key, local, T4), g))
             s = D.build_node(n, extra=extra, **NODE_KW)
-            if capped(n) and DD.inner_shells(s):                 # the cone root grazes a collar: a sphere root meets them all square
+            if capped(n) and DG2.inner_shells(s):                 # the cone root grazes a collar: a sphere root meets them all square
                 D.extra.setdefault("seat_sphere_root", []).append(n)
-                extra[-1] = DD.seat(th, rs, root="sphere").transform(seat_T[:3, :])
+                extra[-1] = DG2.seat(th, rs, root="sphere").transform(seat_T[:3, :])
                 s = D.build_node(n, extra=extra, **NODE_KW)
-                left = DD.inner_shells(s)
+                left = DG2.inner_shells(s)
                 assert not left, f"{n}: seat still leaves a sealed sliver {left}"
             if any(n in g[1] for g in p.get("MERGE") or ()):
                 continue                                         # printed with its group below
@@ -650,9 +659,10 @@ def make_parts(D, props, p):
         row["cd_regions"] = [dict(label="node bodies", kind="node", circles=[[float(D.nodes[n]["p"][0]), float(D.nodes[n]["p"][1]), 8.0] for n in names]),
                              dict(label="printed bars", kind="plate", polygons=polys)]
     for n, dome, share, g in caps:
-        D.part(f"dome {n}", dome, role="cage", material="tpu", printed=True, group="crush domes", color="#3a7bd5",
+        D.part(f"dome {n}", dome, role="cage", material=p.get("DOME_MAT", "tpu"), printed=True, group="crush domes", color="#3a7bd5",
                mass_g=g["mass"], share=share,
-               note=f"TPU 95A crush dome R {g['R']:.1f}, {g['th']:.0f} deg, {g['rho'] * 100:.0f} % gyroid, {g['walls']} wall: a sphere "
+               note=("foaming TPU printed unfoamed (about 190 C, wall 1.20 g/cm3: the same crush law as TPU 95A, E): "
+                     if p.get("DOME_MAT") == "tpu_foam" else "") + f"TPU 95A crush dome R {g['R']:.1f}, {g['th']:.0f} deg, {g['rho'] * 100:.0f} % gyroid, {g['walls']} wall: a sphere "
                     "centred on the node (a hit's force passes through the node centre, so it bends nothing), printed crown up on its "
                     "foot ring with no supports, snapped over the node's cone boss and bonded (770 primer + 401 CA). Crush law and "
                     "mass from the domes study (E: the drop test sets the infill)")
@@ -670,8 +680,8 @@ def make_parts(D, props, p):
             q = [c[0] + 8.5 * np.cos(ang), c[1] + 8.5 * np.sin(ang)]
             cuts.append(G.cyl([q[0], q[1], pad_top - p["PAD_T"] - 1], [q[0], q[1], pad_top + 1], 1.1))
         s = G.diff(s, cuts)
-        D.part(f"motor pod {k + 1}", s, role="structure", material="pctg", printed=True, group="pods", color="#e8e4da",
-               note="motor pad on three rods (truss arm): M2 x 4 on the 16 mm diagonal, shaft relief")
+        D.part(f"motor pod {k + 1}", s, role="structure", material=p.get("POD_MAT", "pctg"), printed=True, group="pods", color="#e8e4da",
+               note=f"motor pad {p['PAD_T']:g} mm on its floor rods: M2 x {int(round(p['PAD_T'] + 2.5))} on the 16 mm diagonal, shaft relief")
     # ---- core: corner columns, end plates, rails, FC deck, a floor that runs aft to the floating seat, the arm / tie sockets.
     # Inside, on the floor: the UBEC; above it the Radxa (ports out of the -y side, over the rail); on the deck the FC.
     cy, z0, z1 = C["y"], C["z0"], C["z1"]
