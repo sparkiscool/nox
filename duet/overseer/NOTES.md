@@ -10,6 +10,7 @@ Build: `cd /home/user/nox && python3 -m duet.overseer.design` writes:
 Tests:
 - `python3 duet/tests/run_struct.py duet/overseer/overseer_duet.frame.json duet/overseer/overseer_duet.assembly.json --out duet/results/overseer_duet.json`
 - `python3 duet/tests/run_mesh.py duet/overseer/overseer_duet.assembly.json --frame duet/overseer/overseer_duet.frame.json --out duet/results/overseer_duet.mesh.json --fit`
+- `python3 duet/tests/layers.py duet/overseer/overseer_duet.assembly.json duet/results/layers_overseer.json` (print layers: each printed part's loads against its print face)
 
 Frame: x nose, y left, z up. The prop plane is z 0 and the thrust centre is (0, 0, 0). Units are mm, g and N.
 
@@ -20,7 +21,232 @@ Tags:
 - **E** estimate
 - **F** frame model
 
-## Sensors inside the cage (this build, Spark 3 Dec)
+## Print layers: every printed part under 1 (ladder row 21, Spark 3 Dec)
+
+Ask: with the print-layer rule (`duet/tests/layers.py`, `duet/tests/frame.py`; a printed wall pulled across its layers holds about 0.58 of its in-plane strength in PCTG), fix the parts that fail, and record each one's print face. Data: `duet/results/layers_overseer.json` (this build).
+
+Row 20 left two fails, both socket pull-outs in a 35 g corner hit on a front rim node (XB0 or XB6):
+- **Head mount 1.27** (HU--T7). No print face passes it (best 1.05 over every face), so the design changes.
+- **Node B7 1.14** (HL--B7).
+
+The fix: twelve rods go into the full 15 mm socket (`rod3`) instead of the 9 mm short one (`rod3d`). A socket's pull-out holds in proportion to its depth, and its moment to the depth squared.
+- **The head's eight rods:** HU+-T0, HU--T7, HL±-B7, HL+-B0, HL--B6, HL+-T0, HL--T7.
+- **Four that set crash speeds across the layers:** T1-B1 and B5-T6 (the side hit), T2-T3 and T4-T5 (the rear hit and the roof corners).
+
+Two parts get a print face their loads cross least (`print_down` in the assembly, drone axes):
+- **Node B7:** (-0.37, -0.93, 0), on a flat side face.
+- **Head mount:** (-0.01, 0.91, -0.41), on its side.
+
+| printed part | g (row 20 to 21) | layer check, row 20 | row 21 | sets it |
+|---|---|---|---|---|
+| head mount | 28.0 to 29.8 | 1.27 | 0.76 | HU--T7 pull-out |
+| node B7 | 8.9 to 9.4 | 1.14 | 0.67 | B6-B7 pull-out |
+| node T0, T7 | 9.5 to 9.9 | 0.84 | 0.54 | T0-B0 pull-out |
+| node CMB+RB | 15.9 | 0.53 | 0.53 | RC-RB pull-out |
+| node CML+B0, CMR+B6 | 14.5 | 0.51 | 0.51 | B7-B0 pull-out |
+| pack carrier, rear stop | 94.3, 9.2 | 0.36 | 0.36 | the strap hold's stated 450 N |
+
+44 printed parts: 26 checked by the frame, 0 fail across the layers, 0 in plane, all on the 180 bed.
+
+All numbers in this table use the layer rule, for both rows.
+
+| | row 20 | row 21 |
+|---|---|---|
+| all-up g | 2117.1 | 2122.8 (+5.7) |
+| hover min | 10.44 | 10.40 |
+| T4 worst / mean / corner m/s | 1.97 / 2.28 / 1.11 | 2.12 / 2.32 / 1.11 |
+| T4 front / rear / side / top / bottom | 2.94 / 2.04 / 1.97 / 2.45 / 2.14 | 3.04 / 2.26 / 2.12 / 2.45 / 2.15 |
+| T4 worst set by | T1-B1's socket (moment, across the layers) | prop 1's protected clearance (geometry) |
+| T3 flight (6 g flat) / crash worst | 0.65 (0.55) / 12.86 | 0.64 (0.54) / 12.90 |
+| T5 L2 / front cameras Hz | 103.7 / 195 | 103.5 / 194 |
+
+Without the rule (`--no-layers`), row 21 reads T4 2.12 / 2.50 / 1.11, top 2.55. So the layers now cost only the mean (7 %) and the top hit (4 %, RB-T4's socket in node CMB+RB). The side hit is back to its geometric limit.
+
+Checks:
+- Solid gate 0 fails on 44 prints, all on the 180 bed, fit 0.3 mm3 (node RC, as before).
+- Shell closed and mirror; rods to the bands 12.88; CG 0.0 mm off the thrust axis.
+- Sensors unchanged: L2 +9.3, cameras +9.0, rear +4.9, flow +58.0, 0 % blocked. The L2's 75 deg cone edge is 6.4 % on the cage as in rows 19 and 20 (node B7 2.2 % from 1.9, its dome 0.7 from 0.9).
+- Probes FAIL as before (-165.7, reported).
+
+Print note: node CML+B0, CMR+B6, CMB+RB and the pack carrier have no flat face on the bed at their load-picked faces, so they print on tree supports.
+
+## Short rods merged into printed bodies (ladder row 20, Spark 3 Dec)
+
+Ask: where two nodes sit so close that a carbon rod barely shows between them, print them as one body. Data: `duet/results/overseer_merged_rods.json`.
+
+How it was picked. `exposed.py` measured, on the meshes, how much of each rod's axis is bare carbon (not inside a printed part). Every member with under 45 mm showing between two cage nodes is merged. Spark's break-even rule says 33 mm; 45 also takes the two front-camera rods.
+
+| rod | carbon showing mm | centre to centre mm | now |
+|---|---|---|---|
+| CMB-RB | 33.0 | 66.1 | node CMB+RB |
+| CML-B0 | 42.5 | 75.1 | node CML+B0 |
+| CMR-B6 | 42.5 | 75.1 | node CMR+B6 |
+
+Each merged body is the two node solids plus a drawn 6 x 8 PCTG bar between them (`MSEC bar68`, printed, no sockets). The bar keeps 0.3 mm off the camera module on its node and off every rod that leaves its nodes. Each prints with the bar flat (its lower face down, `print_down` in the assembly), so the bar's push, pull and bending run along the layers.
+
+| body | size mm | g | layer check |
+|---|---|---|---|
+| node CMB+RB | 39.6 x 34.7 x 86.8 | 16.0 | 0.53 (was node RB 1.02 across the layers) |
+| node CML+B0, CMR+B6 | 34.1 x 35.9 x 99.5 | 14.3 | 0.51 |
+
+Not merged, under 45 mm:
+- **KF-CK ties (1 to 3 mm showing):** dowels between the pack carrier and the core; one print would be over the 180 bed.
+- **RC-CA0..3 (40.5):** 6 x 4 tubes from the roof centre to the core's arm hubs. As a printed bar each would be about 18 x softer along its axis, and these four carry the head's top booms into the core (the L2 mount's 104 Hz).
+- **CMB-KR (41.0):** node CMB to the pack carrier; one print would be 235 mm long.
+
+| | row 19 | row 20 |
+|---|---|---|
+| all-up g | 2111.5 | 2117.1 (+5.6) |
+| carbon pieces / length | 98 / 16.65 m | 95 / 16.49 m |
+| hover min | 10.47 | 10.44 |
+| T4 worst / mean / corner m/s (layer rule) | 1.97 / 2.31 / 1.12 | 1.97 / 2.28 / 1.11 |
+| T4 front / rear / side / top / bottom | 2.92 / 2.04 / 1.97 / 2.55 / 2.14 | 2.94 / 2.04 / 1.97 / 2.45 / 2.14 |
+| T3 flight (6 g flat) / crash worst | 0.77 (0.65) / 12.82 | 0.65 (0.55) / 12.86 |
+| T5 L2 / front cameras Hz | 104.5 / 232 | 103.7 / 195 |
+
+The top hit drops 4 %: the stiffer CMB+RB body sends more moment into RB-T4's socket, which now fails first there (row 19: the rod CMB-T4 buckling). The front cameras' first mode drops to 195 Hz, still about twice the 100 Hz line.
+
+Checks:
+- Solid gate 0 fails on 44 prints, all on the 180 bed, fit 0.3 mm3 (node RC, as before). The camera on each merged body touches it by 48 mm3, the module's seat (limit 60).
+- Shell closed and mirror; rods to the bands 12.89.
+- Sensors unchanged (L2 +9.3, cameras +9.0, rear +4.9, flow 0 % blocked).
+- Probes FAIL as before (-165.7, reported).
+
+Still failing the layer check, fixed in row 21: the head mount 1.27 and node B7 1.14.
+
+## Pack on velcro straps, slides in from below (ladder row 19, Spark 3 Dec)
+
+Ask: the pack held by hook-and-loop straps and slid in from below. The XT60 is fixed and reachable by hand. Keep the feet, the flow sensor's field and the bottom opening clear, keep the CG, and put the strap load in the frame model. Data: `duet/results/overseer_pack_mount.json`.
+
+The snap-latch cartridge and its sled strap are gone. The bare pack now slides straight up into the carrier:
+- **Two strap bars** stand on the carrier's spine. Each bar has a wall down its middle with an 8 mm foot on the pack's top (a 2 mm TPU anti-slip pad under it) and a 4 mm side guide each side, 12 mm down the pack's flanks.
+- **Front claws.** The pack's front corners stop on their returns.
+- **A rear stop** (two 10 x 8 posts tied across) is bonded under the aft bar. It is its own small print, because on the carrier it would make that 187 mm long.
+- **Two 20 x 450 hook-and-loop straps** (to buy) loop once round the bars, stay on the drone and close under the pack.
+- **The pack's own XT60** plugs up into the fixed XT60E1-M under the carrier's front tab.
+
+Swap by hand: open both straps, pull the plug down, the pack drops out. Push the next one up between the guides to the claws, close the straps, plug in: about 20 s (E), against 5 s for the latch.
+
+All numbers in this table use the print-layer rule (`duet/tests/frame.py`, merged here), for both rows.
+
+| | row 17 (latch) | row 19 (straps) |
+|---|---|---|
+| all-up g | 2107.1 | 2111.5 (+4.4) |
+| pack hardware g (carrier, cartridge or stop, pads, straps, XT60) | 121.4 | 125.8 |
+| hover min (measured wash) | 10.51 | 10.47 |
+| T4 worst / mean / corner m/s | 1.98 / 2.35 / 1.12 | 1.97 / 2.31 / 1.12 |
+| T4 front / rear / bottom / top m/s | 3.17 / 2.06 / 2.19 / 2.56 | 2.92 / 2.04 / 2.14 / 2.55 |
+| T3 flight (6 g flat) / crash worst | 0.73 (0.62) / 12.78 | 0.77 (0.65) / 12.82 |
+| T5 L2 mount Hz | 104.4 | 104.5 |
+| CG off the thrust axis mm | 0.02 | 0.02 |
+
+**The holds (E).** Up: the bars' feet. Sideways: the guides, about 300 N each off the wall's end. Forward: the returns, about 600 N each. Back: the rear stop, about 260 N a post. Down: the straps, about 400 N each (2 legs x 200 N, 20 x 100 mm of overlap). The frame model takes 450 N every way, under the rear stop's pair, the weakest; the latch was 1200 N. That costs the front hit 8 % (3.17 to 2.92 m/s) and the bottom 2 %. The worst direction (the side hit, T1-B1's socket at B1) does not move.
+
+Clearances:
+- **The XT60.** The mating plane is at (-80.9, 0, -61.0), facing down. Beside the plug there is 6.8 mm each side to the claws' lugs; ahead it is clear for 121 mm (the core sits higher); behind is 4.8 mm to the pack's front face. You grip it from below and the front.
+- **The slide-in path.** The pack's plan swept straight down clears every foot, node, core part and cage member by 8.7 mm (KB+-B3). The feet and the flow sensor's field are untouched: flow +58.0 mm inside, 0 % blocked.
+
+Prints:
+- **Pack carrier:** 93.9 g, 171.4 x 138.2 x 64.7. It prints on its side (y down), so the spine's bending, the guides' and walls' bending and the straps' pull run along the layers.
+- **Rear stop:** 9.2 g, 29.5 x 44 x 34, also y down.
+- **Pads:** TPU, 8 x 44 x 2.
+
+The print-layer check (`duet/tests/layers.py`) puts the carrier and the stop at 0.36, the pack seat at its stated capacity.
+
+Checks:
+- Solid gate 0 fails on 47 prints, all on the 180 bed, fit 0.3 mm3 (row 16's, at node RC).
+- Shell closed and mirror; rods to the bands 12.82.
+- Sensors unchanged from row 17 (L2 +9.3, cameras +9.0, rear +4.9).
+- Probes FAIL as before (-165.7, reported).
+
+Still failing the layer check, fixed in row 21: node B7 1.13 and the head mount 1.24.
+
+## Bottom domes as feet (ladder row 17, Spark 3 Dec)
+
+Ask: the eight rim domes meet the ground like feet. All of them touch at once, the footprint stays wide, and they keep their crash job.
+
+Row 16 set each rim dome on the hull's normal, 60 deg off straight down, so a flat floor met it near its rim. Now each one points straight down, tipped 15 deg out (`FEET_TILT`). The roof domes stay 45 deg up and out.
+
+| | row 16 | row 17 |
+|---|---|---|
+| all-up g | 2107.6 | 2107.1 (-0.5) |
+| hover min (measured wash) | 10.50 | 10.51 |
+| feet touching a flat floor (within 0.5 mm) | 8 of 8 | 8 of 8 |
+| where the floor meets a foot | 60 deg off its axis, near the rim | 15 deg off its axis, on the crown |
+| footprint mm (x by y) | 644.0 x 568.9 | 644.5 x 568.7 |
+| tip angle deg (CG 93 mm up) | 71.1 | 71.2 |
+| 6 g flat landing (worst use) | 0.614 | 0.615 |
+| rough / side landing (worst use) | 0.710 / 0.476 | 0.726 / 0.467 |
+| T4 worst / mean / corner m/s | 2.18 / 2.50 / 1.12 | 2.13 / 2.50 / 1.12 |
+| T4 side / bottom / bottom corner m/s | 2.18 / 2.43 / 1.12 | 2.13 / 2.44 / 1.12 |
+| first hits on a dome (worst angle off its axis) | 48 of 48 (63.3 deg) | 52 of 52 (60.5 deg) |
+| dome proud of its node, mm (max) | 26.6 (30.0) | 24.6 (28.1) |
+| T5 L2 mount Hz | 104.4 | 104.4 |
+| T3 flight / crash worst | 0.71 / 12.78 | 0.73 / 12.78 |
+
+What it changes in a crash:
+- A bottom-corner hit now lands 57 to 60 deg off a foot's axis (14 to 20 deg in row 16). That is still on the dome, inside its 70 deg rim, and the corner speed holds at 1.12 m/s.
+- Straight down (0 deg tilt) was tried: corner hits then land 72 to 75 deg off the axis, past the rim, on the seat. At 15 deg every corner hit stays on a dome (tilts between were not run).
+- Side hits now meet the roof domes first. The side speed falls 2 % (2.18 to 2.13 m/s, limited by prop 1's clearance), the price of feet that stand flat.
+
+Checks: solid gate 0 fails on 45 prints, every print under 180, fit 0.3 mm3 (row 16's, at node RC), shell closed and mirror, CG 0.02 mm pack in. Rods to the bands 12.82 mm, props 39.3 mm behind the cage. Sensors (the hull moved with the domes): L2 9.3 mm inside (9.5), front cameras 9.0 (9.5), rear camera 4.9 (5.2), flow 58.0; L2 field 6.4 % cage (6.8: dome B7's share 1.3 to 0.9 %), 0 % props. No prop and no new member in any field. Probes FAIL as in row 16 (-165.7, reported). The swap path through the bottom opening is unchanged: the feet are on the rim nodes, outside the receiver + 30.
+
+## Domes sunk into the nodes: the study (ladder row 18, Spark 3 Dec, not kept)
+
+Ask: the domes stick out too far. Test orientations, sinking each dome into its node (a third, a half, two thirds of its height) and shorter rods. Every variant is a full build of row 17 with one change, measured on its own downwash. Data: `duet/results/overseer_domes_study.json`.
+
+| variant | g | hover min | dome proud of node mm | T4 worst / corner m/s | side m/s | first hits on a dome | rear camera depth mm | solid |
+|---|---|---|---|---|---|---|---|---|
+| row 16 (rim domes on the hull normal) | 2107.6 | 10.50 | 26.6 | 2.18 / 1.12 | 2.18 | 48 of 48 | 5.2 | pass |
+| **row 17: roof 45 up-out, feet 15 (kept)** | 2107.1 | 10.51 | 24.6 | 2.13 / 1.12 | 2.13 | 52 of 52 | 5.1 | pass |
+| roof on the local surface normal | 2106.7 | 10.51 | 26.1 | 2.10 / 1.12 | 2.10 | 44 of 52 (76 deg) | 5.1 | pass |
+| snapped (roof straight up, rim straight down) | 2104.7 | 10.52 | 23.9 | 1.14 / 1.12 | 2.03 | 36 of 52 (90 deg) | 4.6 | pass |
+| sunk 1/3 in a cup | 2153.9 | 10.20 | 14.6 | 2.11 / 1.10 | 2.11 | 52 of 52 | 1.7 | 9 nodes fail |
+| sunk 1/2 | 2189.1 | 9.99 | 10.9 | 2.10 / 1.10 | 2.10 | 52 of 52 | -0.1 | 6 nodes fail |
+| sunk 2/3 | 2215.5 | 9.83 | 7.3 | 2.09 / 1.09 | 2.09 | 52 of 52 | -1.8 | 9 nodes fail |
+| side flats 4.45 in (shorter rods) | 2106.8 | 10.51 | 24.6 | 1.97 / 1.13 | 1.97 | 52 of 52 | 5.1 | pass |
+| side flats in, rear 2 in, roof 4 down | 2105.6 | 10.51 | 24.6 | 2.00 / 1.13 | 2.00 | 52 of 52 | 5.2 | pass |
+
+Why the domes stay proud:
+- **The stroke is the crash speed.** Each dome has an 11 mm crush stroke over its 26 mm radius. Sinking it into a cup does not shorten the stroke, it only grows the node round it: a 1/3 cup adds 47 g (seats 96 to 158 g) and costs 0.3 min of hover for the same crash speeds.
+- **The cups break the rest.** The cup pulls the hull in, so the rear camera ends 1.7 mm inside the cage at 1/3 (3 needed) and outside it from 1/2. Where the dome's room cuts through the socket collars the nodes fail the solid gate (fragments, 1.1 mm walls). At 2/3 the flat floor meets one node before the feet (1 contact, tip 11 deg).
+- **Shorter rods buy nothing.** The side rods sit 17 mm from the prop bands; that slack is the side crash's prop clearance. Pulling the side flats in 4.45 mm saves 0.5 g of rod for an 8 % slower side hit (2.13 to 1.97). Pulling the roof down too puts rods 11.5 mm from the bands (12 rule).
+- **Orientation.** On the local surface normal, 8 of 52 first hits land past a dome's rim (76 deg off its axis). Snapped straight up, more roof domes meet a top hit at once and stop it harder, so the pack's latch gives first (top 1.14 m/s against 2.56). Only the row 17 orientation puts every first hit on a dome.
+
+The ladder carries the 1/3 cup as row 18, kept "no".
+
+## L2 mount stiffened (ladder row 16)
+
+Ask: the L2 (head) mount's first held mode back over 100 Hz with room to spare, not by sitting on the 25 % head-energy line. Row 15 read 93.2 Hz, with two lower modes at 24 and 25 % head energy (60.9, 71.3 Hz) only just under the line.
+
+| | row 15 | row 16 |
+|---|---|---|
+| all-up g | 2095.3 | 2107.6 (+12.3) |
+| hover min (measured wash) | 10.62 | 10.50 |
+| downwash % | 1.63 | 1.89 |
+| T/W | 2.63 | 2.61 |
+| T4 worst / mean / corner m/s | 2.19 / 2.50 / 1.12 | 2.18 / 2.50 / 1.12 |
+| T5 first mode Hz | 65.4 | 65.7 |
+| T5 L2 mount Hz (first held mode with >= 25 % head energy) | 93.2 | 104.4 |
+| held modes Hz (head share) | 60.4 (.01), 60.9 (.24), 71.3 (.25), 93.2 (.42) | 61.2 (.002), 65.3 (.008), 104.4 (.47), 105.9 (.36) |
+| T3 flight / crash worst | 0.645 / 12.51 | 0.71 / 12.78 |
+
+The nod: the core pitches about the carrier's front hub pair KF. In row 15 the pack went 34 mm back for balance and took KF with it (45 behind the core's rear face), so the far ties that resist the pitch had 12 to 16 mm arms. Now KF sits 12 behind the core (arms about 25 mm): both head modes go to 104 and 106 Hz and every lower mode carries under 1 % of the head's energy.
+
+What changed:
+1. **KF 12 behind the core** (`KF_AT`), on a rail from the carrier's spine with a 3 mm web (`HUB_WEB`).
+2. **The carrier kept to the bed.** The plug moved to the front wall (`PLUG_END`), the KR hubs 29 forward and out to y 48 on webbed lugs, the spine stopped behind them (`SPINE_R`). Carrier 176.5 x 138 x 95.5, on the bed.
+3. **B3's ties on their own hubs.** From KR ahead of x -220 a tie to B3 runs through the cartridge's rear wall (fit 241 mm3). Tried first: the ties to B2 / B4. That left the rear rim node on CMB-B3 alone and the rear hit fell to 0.71 m/s (CMB-B3 bending). Kept: a hub KB out on each KR lug at y 64, its tie to B3 clears the cartridge by 4.4 mm. KR at y 64 or more instead put KR-RB 9.8 mm from the rear bands (12 rule).
+4. **Deep sockets on KB-B3 and KR-RB** (6 x 4 tube in its long socket): the bottom hit had failed at KB-B3's socket (2.02 m/s), then KR-RB's (2.06). Now 2.43.
+5. **KC 15 back.** Its V to CKD touched the cartridge's front plug clamp (-0.2 mm), now 2.2 mm clear.
+
+Tried and dropped: a greedy member search on row 15 (98.3 Hz for 28.5 g); far-tie additions at the core (their sockets crowd at 7 to 10 deg); KR to the rear corner rim nodes (through the bands); crossed KR ties (they cross at y 0, not mirror-clean).
+
+**Model caveat (F).** The carrier is one rigid body in the frame model, as in every row before. Modelled as a PCTG beam, the 4 mm plate and the rails collapse the nod to 22 to 50 Hz, the same way for row 15's 70 mm of plate between the seat and KF. The 104 Hz is the model's, with the carrier rigid; the webs are there so the rail and lugs are not bare 4 mm strips. A tap test on the printed carrier settles it.
+
+Checks: solid gate 0 fails on 45 prints, every print under 180 (largest the core 170.1), fit 0.3 mm3 (row 15's, at node RC), shell closed, cage first 5.2 mm (camera rear), rods to band 12.82, body to band 12.42, cage to band 12.88, CG 0.02 pack in. Sensors and fields unchanged from row 15 (L2 +9.5, cameras +9.5, rear +5.2, flow +58.0; L2 field 6.8 % cage, 0 % props). Probes FAIL as row 15 (-161.3, reported).
+
+## Sensors inside the cage (ladder row 15, Spark 3 Dec)
 
 Ask: cameras inside the cage so they are not the first thing hit, the L2 as far inside as it goes with no prop in its scan. Cage members may cross a sensor's field; props may not cross the L2's. Ladder row 15 (`STEPS` in design.py).
 
