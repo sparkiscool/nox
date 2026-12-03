@@ -781,7 +781,8 @@ def plans_block(it):
     for pl in pls:
         sp = f' ({pl["wash_below"]:.1f} below the props)' if pl.get("wash_below") is not None else ""
         cols.append(f'<div><p style="margin:0 0 4px;font-size:13px"><b>{T(pl["label"])}</b><br>cage {pl["cage"]:.0f} g, thrust blocked '
-                    f'{pl["wash"]:.1f} %{sp}<br>{pl["members"]} members, {pl["below"]} under a prop besides its arms, {len(pl["domes"])} domes</p>'
+                    f'{pl["wash"]:.1f} %{sp}<br>{pl["members"]} members, {pl["below"]} under a prop besides its arms, {len(pl["domes"])} domes'
+                    f'{"<br><i>" + T(pl["why"]) + "</i>" if pl.get("why") else ""}</p>'
                     f'{plan_svg(pl, "top")}<div style="margin-top:6px">{plan_svg(pl, "side")}</div></div>')
     return (f'<h4 style="margin:16px 0 6px">The cage from above and from the side</h4>'
             f'<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px">{"".join(cols)}</div>'

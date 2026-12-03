@@ -61,9 +61,45 @@ def plan(frame, prop_r):
                 below=sum(1 for l in lines if l[6] == "below"), above=sum(1 for l in lines if l[6] == "above"), members=len(lines))
 
 
-def ladder(drone):
+def group_removed(rs):
+    """one row per reason: what went (counted by kind, names in brackets), grams summed"""
+    import collections, re
+    g = collections.OrderedDict()
+    for r in rs:
+        g.setdefault(r["why"], []).append(r)
+    out = []
+    for why, xs in g.items():
+        kinds = collections.OrderedDict()
+        for x in xs:
+            w = x["what"]
+            m = re.match(r"(node|dome|rod)\s+(\S+)", w)
+            if m:
+                kinds.setdefault(m.group(1), []).append(m.group(2))
+            else:
+                kinds.setdefault(w, [])
+        parts = []
+        for k, names in kinds.items():
+            if k in ("node", "dome"):
+                parts.append(f'{len(names)} {k}{"s" if len(names) > 1 else ""} ({", ".join(names)})')
+            elif k == "rod":
+                parts.append(f'{len(names)} rod{"s" if len(names) > 1 else ""}')
+            else:
+                parts.append(k)
+        stage, _, rest = why.partition(": ")
+        why_t = (rest[:1].upper() + rest[1:]) if rest else why
+        out.append(dict(what=f'{stage[:1].upper() + stage[1:]}: ' + "; ".join(parts) if rest else "; ".join(parts),
+                        grams=round(sum(float(x.get("grams") or 0) for x in xs), 1), why=why_t))
+    return out
+
+
+def ladder(drone, every=False):
+    """the cuts that were kept, plus the domes-off and dome-first references (every=True: all rows)"""
     f = f"/home/user/nox/duet/{drone}/weight_ladder.json"
-    return json.load(open(f)) if os.path.exists(f) else []
+    L = json.load(open(f)) if os.path.exists(f) else []
+    if every:
+        return L
+    keep = lambda x: str(x.get("kept", "")).startswith("yes") or str(x.get("step", "")).startswith(("dome-first", "domes dropped"))
+    return [x for x in L if keep(x)]
 
 
 items = []
@@ -82,8 +118,16 @@ for drone, name, cur, cur_label in (("scout", "Scout", "scout_v5", "Your Scout v
     plans = [dict(label=cur_label, **pk(c), **plan(c["frame"], prop_r)),
              dict(label="Duet before this pass", **pk(p), **plan(p["plan_frame"], prop_r)),
              dict(label="Duet now", **pk(n), **plan(f"/home/user/nox/duet/{drone}/{drone}_duet.frame.json", prop_r))]
+    df = f"{R}/top/{drone}_dome_first/{drone}_duet.frame.json"       # the dome-first concept, built on the side (not kept)
+    lr = [x for x in ladder(drone, every=True) if str(x.get("step", "")).startswith("dome-first")]
+    if os.path.exists(df) and lr:
+        x = lr[-1]
+        A = json.load(open(df.replace(".frame.json", ".assembly.json")))
+        cg = round(sum(q.get("mass_g", 0) for q in A["parts"] if q.get("role") == "cage"), 1)
+        plans.append(dict(label="Dome-first concept, not kept", cage=cg, wash=x["wash"], wash_below=x.get("wash_below"),
+                          why=x.get("kept"), **plan(df, prop_r)))
     rf = f"/home/user/nox/duet/{drone}/removed.json"
-    removed = json.load(open(rf)) if os.path.exists(rf) else []
+    removed = group_removed(json.load(open(rf))) if os.path.exists(rf) else []
     items.append(dict(name=name, answer=answer, rows=rows, ladder=ladder(drone), note=note, plans=plans, removed=removed))
 # the cage research (duet/research/cage_structure.md, 2 Dec): rules in my words, proven cages' share against ours
 CS = {x["n"]: x for x in json.load(open("/home/user/nox/duet/research/cage_structure.json"))["sources"]}
