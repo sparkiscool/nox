@@ -243,6 +243,8 @@ CORE_CHUNK = 15.0     # the room outside the core's box: each 15 mm cube of the 
                       # tray and lugs read 316 cm3, 3 Dec)
 CORE_THICK = 2.0      # each contact patch grown by this all round (pass 2, 3 Dec: 1.25 left drawn patch walls of 0.7 to 1.5 the gate failed, core pass 1 b)
 CORE_THICK_V4 = 2.8   # pass 4: the 2.0 wall rule as solid_check reads it at erode 1.0 (pass 3's audit: drawn walls of 1.0 to 1.1 after cuts)
+CORE_THICK_V6 = 1.2   # pass 6 (step 23 core: at 2.8 all round the held patches and collars were 100 % of the drawn core, gen 0 at
+                      # equal mass, ref 82 cm3 = +36 %): each patch grown 1.2 all round, so a 2.0 wall reads 3.2 to 4.4 and its cut edges 2.0+
 CORE_ROOM_V4 = 6.0    # pass 4: the room round the drawn core outside its box, and round each socketed node (was ROOM_GROW 3)
 CORE_PART_SKIP = ("carbon", "head ", "dome ", "motor ", "prop ", "camera ", "tilt servo", "screws", "hook-and-loop", "anti-slip")
 
@@ -348,9 +350,16 @@ def head_v2(key, D, p, cases, keepout, Setup, orig):
     boss = orig ^ G.cyl([tx, -SO, zc], [tx, -13.9, zc], 1.3 + W + 0.6)
     S.drawn += [paddle, boss]
     a_ = SO - MT.ARM_P + MT.CH
-    hold = U([G.box([tx - MT.CHW / 2 - 1.0, SO - MT.ARM_P - 0.5, zc - MT.HORN["arm_r"] - 1.6], [tx + MT.CHW / 2 + 1.0, a_ + 1.0, zc + 1.0]),
-              G.cyl([tx, -SO, zc], [tx, -13.9, zc], 1.3 + 1.0)]) ^ U([paddle, boss])
-    S.region("hold", hold)
+    hb = G.box([tx - MT.CHW / 2 - 1.0, SO - MT.ARM_P - 0.5, zc - MT.HORN["arm_r"] - 1.6], [tx + MT.CHW / 2 + 1.0, a_ + 1.0, zc + 1.0])
+    ib = G.cyl([tx, -SO, zc], [tx, -13.9, zc], 1.3 + 1.0)
+    if TP.V6:
+        # pass 6 (cradle pass 5 smoke: three bodies, each arm held on its own support, so nothing joined the two arms): held at the
+        # horn paddle only; the idler boss bears its share of every load (half, reversed: its reaction), so the load from the idler
+        # side crosses the cradle to the horn
+        S.region("hold", hb ^ paddle)
+        S.region("idler", ib ^ boss)
+    else:
+        S.region("hold", U([hb, ib]) ^ U([paddle, boss]))
     S.bores += [G.cyl([tx, -SO - 1.0, zc], [tx, -13.0, zc], 1.3),                              # the M3 tap
                 G.cyl([tx, a_ - 0.1, zc], [tx, SO + 1.0, zc], 2.3)]                            # the horn centre screw's way through the arm
     S.keep.append(G.cyl([tx, SO, zc], [tx, SO + 30.0, zc], 2.3))                                # ... and its driver from +y
@@ -369,6 +378,11 @@ def head_v2(key, D, p, cases, keepout, Setup, orig):
                             pieces=[("camera", m_cam * G_ACC * 35.0 * d)], accel=(35.0 * d).tolist(), score=0))
     S.cases.append(dict(name="nod hard stop: SG90 stall 0.18 Nm into the stop + 6 g", cls="misuse", support="default",
                         pieces=[("camera", [0, 0, 180.0 / lever + m_cam * G_ACC * 6.0])], accel=[0, 0, 6.0], score=0))
+    if TP.V6:
+        for c in S.cases:
+            c["pieces"] = c["pieces"] + [("idler", (-0.5 * np.asarray(F, float)).tolist()) for nm_, F in c["pieces"] if nm_ == "camera"]
+        S.notes.append("pass 6: held at the horn paddle alone; the idler boss bears half of each load reversed (its reaction), so the "
+                       "two arms are joined by a load path")
     S.notes.append(f"cradle v2 (mounts.head): held at the horn paddle and the idler boss (the tilt axis); the camera's inertia on its skin, "
                    f"its rails {W} thick outward (design.py 2.0); the head frame and SG90 seen through the nod {MT.NOD} kept out")
     return S
@@ -459,7 +473,7 @@ def core_setup(DS, D, p, cases, keepout, Setup):
         pieces = [q for q in patch.decompose() if q.volume() > 5.0]
         if not pieces:
             continue
-        ct = CORE_THICK_V4 if v4 else CORE_THICK
+        ct = CORE_THICK_V6 if TP.V6 else CORE_THICK_V4 if v4 else CORE_THICK
         thick = U([q.minkowski_sum(_ball(ct)) for q in pieces]) ^ gb.minkowski_sum(_ball(ct))
         clear = grow_box_mesh(D.solids[nm], 0.2)
         clear = clear if clear is not None else _hull_grow(pm, 0.2)
@@ -489,6 +503,13 @@ def core_setup(DS, D, p, cases, keepout, Setup):
             c = np.asarray(D.nodes[n]["p"], float)
             near = np.clip(c, [x0, -cy, z0], [x1, cy, z1])
             room.append(G.hull([G.sphere(c, 7.0 + CORE_ROOM_V4), G.sphere(near, 7.0 + CORE_ROOM_V4)]))
+        if TP.V6:
+            # pass 6 (core pass 4 smoke: four interface posts left as loose bodies): every drawn body with room round it, its hull
+            # grown CORE_ROOM_V4 (keep-outs still win), so the engine can reach each one
+            for d_ in S.drawn:
+                for q in d_.decompose():
+                    if q.volume() > 1.0:
+                        room.append(_hull_grow(q, CORE_ROOM_V4))
         room = [U(room) ^ box([cbx[0] - 1.0, -1e3, -1e3], [cbx[3] + 1.0, 1e3, 1e3])]
         if TP.V5:
             # pass 5 (core pass 4 smoke 180.3 long, the envelope 185): the thickened held patches and the collars stood up to 2.0

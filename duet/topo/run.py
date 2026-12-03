@@ -300,7 +300,8 @@ def _optimise(setup, h, gen_cm3, out_dir, name, settings, coarse, git, log, maxi
     except EarlyFail as e:
         res = dict(name=name, engine="nox/topo", status="early_fail", solid_ok=False, strength=e.info, early=e.info,
                    mass_g=None, layout=L.meta(), grid=part.summary(), gen_cm3=gen_cm3, h=h, audit=rep_audit,
-                   total_s=round(time.time() - t0), **(extra or {}))
+                   total_s=round(time.time() - t0))
+        res.update(extra or {})                  # (3 Dec: an extra "engine" key raised a TypeError here and hid the early fail)
         log(f"EARLY FAIL: {e}; the run stops here ({res['total_s']} s): change the setup (room, volume, loads), do not wait for the rest")
         with open(os.path.join(out_dir, "result.json"), "w") as fh:
             json.dump(res, fh, indent=1, default=str)

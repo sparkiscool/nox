@@ -44,11 +44,13 @@ PASS_BUMPER = False      # pass 2 sets it (--bumper): the node seats from duet/l
 V4 = False
 STAR_GROW_V5 = 5.0       # pass 5: a node's room round each collar (was 3.0: the bumper nodes read 30 to 35 % room, under the 35 % rule)
 STAR_BALL_V5 = 0.65      # pass 5: the node's hub ball, x its longest socket reach (was 0.55)
+V6 = False               # pass 6 (step 23): v5 + socket floors at WALL_MIN, the cradle held at the horn (the idler's share a load),
+                         # every core interface with room round it, a drawn body's room contact read into setup.json
 V5 = False               # pass 5 (3 Dec): v4 + the head and cradle from mounts.head, the core held to the bed, the print pose
 WALL_MIN = 2.6           # DEFAULT pass 4: every drawn collar / ring wall at least this (the 2.0 wall rule, read by solid_check at
 #                          erode 1.0, plus 0.6: a 2.4 wall keeps a 0.4 core there, 1.6 voxels, and parts of it split off)
 RING_MIN = 2.6           # ... and the bumper seat's foot ring under the dome
-CENTRE = ("B3", "B7", "M3", "M7")   # centre-line parts: symmetrised about y = 0, printed with that plane a grid plane (pass 4)
+CENTRE = ("B3", "B7", "M3", "M7", "R0")   # centre-line parts: symmetrised about y = 0, printed with that plane a grid plane (pass 4)
 PAIRS = ("T0", "T2", "M1", "B0", "B1", "B2", "pod1", "pod2", "LEDL1", "LEDL2")   # one of a left / right pair: the twin is its mirror
 SEAT_SUPPORT_T = 2.0    # the dome's crush reaction is held on the seat cells within this of the dome (DEFAULT 3 Dec, seat_face)
 SMALL_TUBE = (3.0, 1.5)
@@ -56,7 +58,7 @@ MAX_THRUST_N = 9.6         # 975 g per motor (duet/results/scout_duet.json T2, E
 YAW_NM = 0.12              # E: 5" prop at full thrust
 PART_KEYS = dict(T0="node T0", T2="node T2", M1="node M1", M3="node M3", M7="node M7", B0="node B0", B1="node B1",
                  B2="node B2", B3="node B3", B7="node B7", pod1="motor pod 1", pod2="motor pod 2", core="core",
-                 head="head frame", cradle="camera cradle")
+                 head="head frame", cradle="camera cradle", R0="node R0")   # step 23: node R0 its own print, node B3 (no rear foot)
 TWINS = {"node T6": "T0", "node T4": "T2", "node M5": "M1", "node B6": "B0", "node B5": "B1", "node B4": "B2",
          "motor pod 4": "pod1", "motor pod 3": "pod2"}       # y-mirrored instances (the manifest's poses)
 
@@ -202,6 +204,8 @@ class Setup:
         c = np.asarray(c, float); u = np.asarray(u, float) / np.linalg.norm(u)
         if V4:
             wall = max(wall, WALL_MIN)
+        if V6:                                # pass 6 (B1 pass 5 weakest at the CW socket's 2.0 floor): a socket floor is a wall too
+            floor = max(floor, WALL_MIN)
         ro = bore_draw / 2 + wall
         a = c + u * max(stop - floor, 0.0); m_ = c + u * (stop + depth)
         col = G.cyl(a, m_, ro, seg=40)
@@ -679,6 +683,26 @@ def residual(cs, n, model_names_sock):
 
 
 # --------------------------------------------------------------------------------------------------------- write
+def room_contact(drawn, cuts, env, R):
+    """pass 6: per drawn body (less its cuts), the room (env less drawn and cuts) within 1.5 mm of it, in the print frame"""
+    room = (env + drawn) - drawn - cuts
+    rows = []
+    for b in (drawn - cuts).decompose():
+        v = float(b.volume())
+        if v < 1.0:
+            continue
+        bb = np.asarray(b.bounding_box(), float)
+        near = room ^ box(bb[:3] - 1.5, bb[3:] + 1.5)
+        rv = float((near ^ b.hull().minkowski_sum(_ball_pt(1.5))).volume()) if not near.is_empty() else 0.0   # (its hull: convex, fast)
+        c = R @ (0.5 * (bb[:3] + bb[3:]))
+        rows.append(dict(at=np.round(c, 1).tolist(), mm3=round(v, 1), room_mm3=round(rv, 1)))
+    return sorted(rows, key=lambda r: r["room_mm3"])
+
+
+def _ball_pt(r):
+    return mf.Manifold.sphere(r, 12)
+
+
 def write(S, outdir, mirror_note=""):
     os.makedirs(outdir, exist_ok=True)
     R = S.R
@@ -708,6 +732,11 @@ def write(S, outdir, mirror_note=""):
                   centre=S.key in CENTRE, pair=S.key in PAIRS, wall_min=WALL_MIN, ring_min=RING_MIN)
     if V5:                     # topo_run.py: the engine cleans and writes the print pose (bed; bed_mirror for one of a pair)
         js.update(v5=True)
+    if V6:                     # each drawn body's room contact: the room within 1.5 mm of it (a body with none is left an island)
+        js.update(v6=True, drawn_room=room_contact(drawn, cuts, env, R))
+        lone = [b for b in js["drawn_room"] if b["room_mm3"] < 2.0]
+        if lone:
+            js["notes"] = js["notes"] + [f"WARNING {len(lone)} drawn bodies with no room round them: {[b['at'] for b in lone][:6]}"]
     json.dump(js, open(os.path.join(outdir, "setup.json"), "w"), indent=1)
     return js
 
@@ -721,10 +750,14 @@ def main():
                     "and the straight-down hit kept as a core case (the domes' R 21 keep-out comes from the design's dome record)")
     ap.add_argument("--v4", action="store_true", help="pass 4 (3 Dec): --pass3, interfaces only (no drawn hub or node), walls WALL_MIN, "
                     "centre-line parts mirrored in a mirror-plane print frame, the four LED clips")
+    ap.add_argument("--v6", action="store_true", help="pass 6 (3 Dec, step 23): --v5, socket floors at WALL_MIN, the cradle held at "
+                    "the horn with the idler's share as a load, every core interface with room round it, drawn bodies' room contact read")
     ap.add_argument("--v5", action="store_true", help="pass 5 (3 Dec): --v4, the head and cradle as mounts.head draws them, the core's "
                     "drawn and room held inside its own x extent (the 180 bed), the engine's print-pose export")
     a = ap.parse_args()
-    global PASS_BUMPER, V4, V5
+    global PASS_BUMPER, V4, V5, V6
+    V6 = a.v6
+    a.v5 = a.v5 or a.v6
     V5 = a.v5
     a.v4 = a.v4 or a.v5
     V4 = a.v4
@@ -735,7 +768,7 @@ def main():
     me = sys.modules[__name__]
     other = sys.modules.setdefault("duet.scout.topo_prep", me)
     if other is not me:
-        other.V4, other.V5, other.PASS_BUMPER = V4, V5, PASS_BUMPER
+        other.V4, other.V5, other.V6, other.PASS_BUMPER = V4, V5, V6, PASS_BUMPER
     if a.v4:
         a.pass3 = True
     if a.pass3:

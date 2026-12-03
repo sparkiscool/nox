@@ -85,6 +85,12 @@ def main():
             if smoke_only:
                 log(f"{p}: smoke only (no full run)")
                 return
+            af = s.get("accept_fail") or []
+            if any("gate FAIL" in x for x in af) or (s.get("interface_bound") and any(x.startswith("weaker") for x in af)):
+                # pass 6: a smoke the gate fails is a setup to fix (CLAUDE.md: a full run its check fails is stopped); an interface-bound
+                # part's full run reads as its smoke (pass 5: B1 0.113 / 0.113, T0 0.064 / 0.064), so a weaker smoke stops it too
+                log(f"{p}: smoke failed {af}; no full run (fix the setup)")
+                return
             tl = TL.get(p, TL_DEFAULT)
             log(f"{p}: full run, time limit {tl} s")
             t0 = time.time()

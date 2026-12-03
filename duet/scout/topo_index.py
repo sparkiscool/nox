@@ -48,7 +48,11 @@ def main():
              "(topo_prep.py); runs: duet/scout/topo_run.py. Mass drawn = the part as designed today; worst index = topo/build.py strength on the "
              "same grid and cases (lower is stronger). Gate = nox/solid_check.py on the exact file (erode 0.9) / again at erode 1.0 (no wall under 2.0); pass 4 adds the twin's mirrored "
              "print file and a centre-line part's surface off its own mirror (M). Pass 4 accepts at equal mass: gate, 2.0 wall, mirror, index "
-             "no weaker than drawn, mass at most drawn + 10 %.",
+             "no weaker than drawn, mass at most drawn + 10 %. Passes 5 and 6: the print file gated as the engine wrote it in its print pose "
+             "(bed, or bed and mirror for one of a pair), mass at most 1.10 x max(drawn, the drawn part at the 2.6 wall rule: ref); an "
+             "interface-bound part (nodes, pods, LED clips) at equal mass with ref; head, cradle and core are one-sided by design (their "
+             "drawn parts read 14.4, 12.5 and 6.8 mm off their own mirror, M), so their mirror offset is reported, not gated. Pass 6 is "
+             "step 23's core, node R0 and node B3, and the cradle and B1 set up again.",
              "", "| part | setup hash | pass | status | mass g drawn / topo | worst index drawn / topo | gate | print axis | fmm path |",
              "|---|---|---|---|---|---|---|---|---|"]
     lines += [row(d) for d in dirs]

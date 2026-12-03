@@ -464,7 +464,9 @@ def build_coupons():
         measured=dict(box=M["buck"]["box"]),
         dims=[dim("12 V step-down", "17 x 11 x 4 (Mini-360 class)", 17.0, "not bought: E", "E")]))
 
-    # 07 / 08 rear joint: one strut's lap (the rear foot's outer tongue, the core's inner tongue with its two insert bores)
+    # 07 / 08 rear joint: one strut's lap (the rear foot's outer tongue, the core's inner tongue with its two insert bores). Step 23
+    # (rods back where lighter) put 6 x 4 tubes in node B3's and the core's CQ sockets in place of the lapped struts: no rear foot, so
+    # no lap coupons (DEFAULT, 3 Dec: the tube's 6.2 socket bore is coupon 00's 6 mm row, as every 6 mm socket); the numbers after close up
     if "rear foot B3" in rows and a.get("rear_foot"):
         R = p["REAR_PRINTED"]; jt = a["rear_foot"]["joints"][0]
         b = nodes[R["node"]]; q = nodes[jt["tie"]]

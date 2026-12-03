@@ -36,6 +36,7 @@ H_DEFAULT.update(LEDL1=0.8, LEDL2=0.8)   # pass 4: the LED clips (a 3 mm rod's C
 # converged. Pass 4 draws interfaces only (topo_prep.py --v4) and sets the generated volume so the part weighs what the drawn part
 # does: gen = drawn part - interfaces, both exact (setup.json orig_mm3 - drawn_net_mm3), times GEN_SCALE; no stage caps.
 GEN_SCALE = 1.0
+BOUND_HEAD = 1.04          # pass 6: an interface-bound part's generated volume up to 1.04 x ref less its interfaces
 BOUND_SHARE = 0.10        # pass 5: drawn part less interfaces under this share of it = interface-bound
 GEN_FLOOR = 0.15          # cm3: a part whose interfaces are nearly all of it still gets this much to join them (pods, the LED clips)
 NEAR_SYM = ("core", "head", "cradle")    # centre parts whose interfaces are not mirrored (held parts, the servo / pin sides): near_sym
@@ -116,6 +117,21 @@ def drawn_strength(setup, h, gen, settings, orig, log):
                 rows=[{k: r.get(k) for k in ("case", "inlayer", "across")} for r in st.get("rows", [])])
 
 
+def bed_square(t, bed=180.0):
+    """the smallest square, over turns about z (0 to 90 deg, 0.5 steps), that holds the part's footprint on the bed (its convex
+    hull): (side mm, turn deg); the part fits the A1 mini when side <= 180 and its height <= 180"""
+    from scipy.spatial import ConvexHull
+    p = np.asarray(t.vertices, float)[:, :2]
+    h = p[ConvexHull(p).vertices]
+    best = (1e9, 0.0)
+    for a in np.arange(0.0, 90.01, 0.5):
+        r = np.radians(a); q = h @ np.array([[np.cos(r), np.sin(r)], [-np.sin(r), np.cos(r)]])
+        side = float(max(q.max(0) - q.min(0)))
+        if side < best[0] - 1e-9:
+            best = (side, float(a))
+    return round(best[0], 1), best[1]
+
+
 def accept_v4(part, js, summ, out, t_print, t_drone):
     """pass 4 acceptance, all must hold: the gate (erode 0.9) and the 2.0 wall check (erode 1.0) on the exact print file, and on its
     x-mirror for one of a pair (the twin prints that file, printset.py); a centre-line part within MIRROR_TOL of its own y-mirror in the
@@ -150,7 +166,7 @@ def accept_v4(part, js, summ, out, t_print, t_drone):
         why.append(f"weaker ({wt} vs drawn {wd})")
     if mt > MASS_TOL * mr + 1e-9:
         why.append(f"heavier ({mt} g vs drawn {md} g, {mr} g at the wall rule, limit x {MASS_TOL})")
-    if max(summ.get("print_extent_mm") or [0]) > 180:
+    if (summ.get("bed_square_mm") or max(summ.get("print_extent_mm") or [0])) > 180 or (summ.get("print_extent_mm") or [0, 0, 0])[2] > 180:
         why.append("over the 180 bed")
     r["accepted"] = not why
     r["accept_fail"] = why
@@ -193,11 +209,14 @@ def main():
     if not gen and js.get("v4"):      # pass 4: equal mass (the drawn part less its interfaces, exact), GEN_FLOOR at least; the drawn part
         ref = js.get("ref_mm3") or js["orig_mm3"]     # at the wall rule (ref) is the acceptance's mass limit only, never the target
         g0 = (js["orig_mm3"] - js["drawn_net_mm3"]) / 1000.0
-        if js.get("v5") and g0 < BOUND_SHARE * js["orig_mm3"] / 1000.0:
+        bound = bool(js.get("v5") and g0 < BOUND_SHARE * js["orig_mm3"] / 1000.0)
+        if bound:
             # pass 5: an interface-bound part (its interfaces at the wall rule are all or nearly all of the drawn part: the nodes, pods,
             # LED clips) at equal mass with the drawn part brought to the wall rule (ref), so the engine gets the drawn hub's volume
             g0 = max(g0, (ref - js["drawn_net_mm3"]) / 1000.0)
-            log(f"interface-bound: equal mass with the wall-rule reference ({ref:.0f} mm3)")
+            if js.get("v6"):          # pass 6 (B1, B0, pods pass 5: weaker or necked on the hub's volume alone): ref + BOUND_HEAD, inside
+                g0 = max(g0, (BOUND_HEAD * ref - js["drawn_net_mm3"]) / 1000.0)   # the 1.10 limit with the finish's 3 to 8 % (M)
+            log(f"interface-bound: equal mass with the wall-rule reference ({ref:.0f} mm3)" + (" + 4 %" if js.get("v6") else ""))
         gen = round(max(g0, GEN_FLOOR) * (a.gen_scale or GEN_SCALE), 3)
         log(f"gen (equal mass): drawn part {js['orig_mm3']:.0f} mm3 ({ref:.0f} at the wall rule), interfaces {js['drawn_net_mm3']:.0f} "
             f"(exact), room {js.get('room_mm3', 0):.0f} -> {gen} cm3 (x {a.gen_scale or GEN_SCALE})")
@@ -272,7 +291,7 @@ def main():
         log("REFUSED: " + res["fail"]); log(traceback.format_exc()[-3000:])
         json.dump(res, open(os.path.join(out, "result.json"), "w"), indent=1, default=str)
     stl = os.path.join(out, f"{js['key']}.stl")
-    summ = dict(part=a.part, name=js["name"], pas=a.pas, smoke=a.smoke, h=h, backend=s.backend, caps=dict(min_stage=s.min_stage,
+    summ = dict(part=a.part, name=js["name"], pas=a.pas, smoke=a.smoke, interface_bound=locals().get("bound", False), h=h, backend=s.backend, caps=dict(min_stage=s.min_stage,
                 max_stage=s.max_stage, hold_stage=s.hold_stage), time_limit_s=a.time_limit, gen_cm3=gen, setup_hash=shash, fmm_path=B.FMM_PATH,
                 factor=factor, print_down_drone=js["print_down_drone"], status=res.get("status"), fail=res.get("fail"),
                 engine_solid_ok=res.get("solid_ok"), mass_topo_g=res.get("mass_g"),
@@ -298,10 +317,12 @@ def main():
         R = np.asarray(js["R_drone_to_print"], float); T = np.eye(4); T[:3, :3] = R.T
         dd = t.copy(); dd.apply_transform(T); dd.export(os.path.join(out, f"{a.part}_drone.stl"))
         summ["print_extent_mm"] = np.round(pp.extents, 1).tolist()
+        summ["bed_square_mm"], summ["bed_turn_deg"] = bed_square(pp)     # step 23's core is 181.9 long: it fits turned 45 deg (144.5)
         summ["mass_topo_g"] = round(float(t.volume) * RHO.get(a.part, 1.21) * 1e-3, 2)   # the row's own material, as the drawn mass
         wt, wd = summ["worst_topo"], summ["worst_drawn"]
         summ["accepted"] = bool(summ["gate"]["gate"]["ok"] and summ["gate"]["wall2"]["ok"] and wt is not None and
-                                ((wd is not None and wt <= wd + 1e-9) or (wd is None and wt < 1.0)) and max(summ["print_extent_mm"]) <= 180)
+                                ((wd is not None and wt <= wd + 1e-9) or (wd is None and wt < 1.0)) and summ["bed_square_mm"] <= 180
+                                and summ["print_extent_mm"][2] <= 180)
         if js.get("v4"):
             summ.update(accept_v4(a.part, js, summ, out, trimesh.load(pf, force="mesh"), dd))
     else:

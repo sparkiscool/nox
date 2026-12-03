@@ -4,14 +4,14 @@
  "from_build": {
   "assembly": "duet/scout/scout_duet.assembly.json",
   "meshes": "duet/scout/meshes/",
-  "mass_total_g": 736.3
+  "mass_total_g": 728.3
  },
  "marked": {
   "body_stack": [
    "02"
   ],
   "camera": [
-   "09"
+   "07"
   ],
   "first": "00"
  },
@@ -309,10 +309,10 @@
     38.0,
     25.5
    ],
-   "mass_g": 24.48,
-   "print_time_min_E": 114.4,
+   "mass_g": 24.34,
+   "print_time_min_E": 113.9,
    "solid_check": "PASS",
-   "solid_check_info": "PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [9078.4], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 8, 'ok': True}",
+   "solid_check_info": "PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [8941.3], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 8, 'ok': True}",
    "cut_from": "core",
    "cut": "the core over the Radxa's length and a little more, rail to rail, from the floor to the FC's post tops (x -45.5 to 32, on a 2.0 base under the floor)",
    "down_face_normal_assembly": [
@@ -491,22 +491,22 @@
    "material": "pctg",
    "material_label": "PCTG",
    "print_size_mm": [
-    49.0,
+    52.1,
     27.5,
     42.0
    ],
-   "mass_g": 13.95,
-   "print_time_min_E": 73.3,
+   "mass_g": 14.12,
+   "print_time_min_E": 74.3,
    "solid_check": "PASS",
-   "solid_check_info": "PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [5037.6], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 12, 'ok': True}",
+   "solid_check_info": "PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [5095.1], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 11, 'ok': True}",
    "cut_from": "core",
    "cut": "the core's underside from behind the front ceiling bar to past the XT60W pocket: the guides, the bar, the ribs and the channel, the pocket and its gussets, the floor over them and the side walls' foot (cut 8 mm over the floor's underside)",
    "down_face_normal_assembly": [
     0.0,
-    -1.0,
+    1.0,
     0.0
    ],
-   "down_face_mm2": 452.8,
+   "down_face_mm2": 453.1,
    "same_down_face_as_full_part": false,
    "dims": [
     {
@@ -588,10 +588,10 @@
     33.0,
     18.7
    ],
-   "mass_g": 18.12,
-   "print_time_min_E": 76.1,
+   "mass_g": 17.22,
+   "print_time_min_E": 73.4,
    "solid_check": "PASS",
-   "solid_check_info": "PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [6920.6], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 2, 'ok': True}",
+   "solid_check_info": "PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [6033.4], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 6, 'ok': True}",
    "cut_from": "core",
    "cut": "the rear plate and the tray, pocket and sleeve on it (2.5 round the three pockets)",
    "down_face_normal_assembly": [
@@ -599,7 +599,7 @@
     0.0,
     -1.0
    ],
-   "down_face_mm2": 633.7,
+   "down_face_mm2": 588.4,
    "same_down_face_as_full_part": true,
    "dims": [
     {
@@ -628,42 +628,42 @@
    "measured": {
     "ubec": [
      [
-      -116.85,
+      -119.95,
       -11.0,
       -1.15
      ],
      [
-      -68.85,
+      -71.95,
       11.0,
       5.85
      ]
     ],
     "switch": [
      [
-      -116.85,
+      -119.95,
       -4.0,
       -8.65
      ],
      [
-      -112.85,
+      -115.95,
       4.0,
       -4.15
      ]
     ],
     "xr2": [
      [
-      -57.55,
+      -60.65,
       -13.65,
       -9.4
      ],
      [
-      -51.25,
+      -54.35,
       2.65,
       2.9
      ]
     ]
    },
-   "orientation": "as the full part prints (634 mm2 face)"
+   "orientation": "as the full part prints (588 mm2 face)"
   },
   {
    "num": "06",
@@ -720,127 +720,11 @@
   },
   {
    "num": "07",
-   "key": "rear_joint_strut",
-   "file": "07_rear_joint_strut.stl",
-   "name": "Rear joint: strut tongue (rear foot, CQ side)",
-   "checks": "The strut's tongue lies on the core's tongue (coupon 08) with 0.1 between their faces, the two 3.4 holes over the two inserts; two M3 x 10 SHCS from outside pull them together. Check the screws bottom in the inserts before the heads, and the lap has no rock.",
-   "mates_with": "core tongue (coupon 08), 2 x M3 x 10 SHCS",
-   "material": "pctg",
-   "material_label": "PCTG",
-   "print_size_mm": [
-    32.0,
-    13.0,
-    12.0
-   ],
-   "mass_g": 3.43,
-   "print_time_min_E": 17.9,
-   "solid_check": "PASS",
-   "solid_check_info": "PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [1764.0], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 0, 'ok': True}",
-   "cut_from": "rear foot B3",
-   "cut": "the strut's tongue and its taper and the bar behind it (12 of the strut behind the lap)",
-   "down_face_normal_assembly": [
-    -0.261,
-    0.965,
-    -0.0
-   ],
-   "down_face_mm2": 255.0,
-   "same_down_face_as_full_part": false,
-   "dims": [
-    {
-     "part": "M3 x 10 SHCS",
-     "dimension": "head O5.5 x 3.0",
-     "value_mm": 5.5,
-     "source": "duet/scout/mounts.py HW (head d, head h: ISO 4762 / 7380 / 7089 nominal, E for the bag screws)",
-     "tag": "spec"
-    }
-   ],
-   "confirmed": true,
-   "measured": {
-    "joint": {
-     "tie": "CQ",
-     "lap": [
-      43.68,
-      63.68
-     ],
-     "n_in": [
-      0.2614,
-      -0.9652,
-      0.0
-     ],
-     "strut_tongue_mm": 6.0,
-     "core_tongue_mm": 7.0,
-     "width_mm": 13.0,
-     "bar": "bar1010",
-     "length_mm": 72.7
-    }
-   },
-   "orientation": "differs from the full part's own pick (255 mm2 face)"
-  },
-  {
-   "num": "08",
-   "key": "rear_joint_core",
-   "file": "08_rear_joint_core.stl",
-   "name": "Rear joint: core tongue (CQ side)",
-   "checks": "Two M3 heat-set inserts (Ruthex, O4.0 through pilots) set flush with the iron; the strut's tongue (coupon 07) bolts on with two M3 x 10. Pull the pair apart by hand: nothing moves.",
-   "mates_with": "strut tongue (coupon 07), 2 x M3 heat-set insert, 2 x M3 x 10 SHCS",
-   "material": "pctg",
-   "material_label": "PCTG",
-   "print_size_mm": [
-    18.0,
-    13.0,
-    7.0
-   ],
-   "mass_g": 1.77,
-   "print_time_min_E": 12.1,
-   "solid_check": "PASS",
-   "solid_check_info": "PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [781.0], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 1, 'ok': True}",
-   "cut_from": "core",
-   "cut": "the core's tongue from the lap's start to short of the lug (the tongue to 11 short of CQ)",
-   "down_face_normal_assembly": [
-    -0.261,
-    0.965,
-    0.0
-   ],
-   "down_face_mm2": 209.0,
-   "same_down_face_as_full_part": false,
-   "dims": [
-    {
-     "part": "M3 heat-set insert (Ruthex)",
-     "dimension": "O4.0 bore, 5.7 long",
-     "value_mm": 4.0,
-     "source": "nox/parts-list.md (Ruthex, on hand)",
-     "tag": "spec"
-    }
-   ],
-   "confirmed": true,
-   "measured": {
-    "joint": {
-     "tie": "CQ",
-     "lap": [
-      43.68,
-      63.68
-     ],
-     "n_in": [
-      0.2614,
-      -0.9652,
-      0.0
-     ],
-     "strut_tongue_mm": 6.0,
-     "core_tongue_mm": 7.0,
-     "width_mm": 13.0,
-     "bar": "bar1010",
-     "length_mm": 72.7
-    }
-   },
-   "orientation": "differs from the full part's own pick (209 mm2 face)"
-  },
-  {
-   "num": "09",
    "key": "head",
-   "file": "09_head_frame.stl + 09_head_cradle.stl",
+   "file": "07_head_frame.stl + 07_head_cradle.stl",
    "files": [
-    "09_head_frame.stl",
-    "09_head_cradle.stl"
+    "07_head_frame.stl",
+    "07_head_cradle.stl"
    ],
    "name": "Head: frame (saddle) + camera cradle, round the DORHEA SG90 and the Arducam",
    "checks": "One coupon, two files on one plate, both whole parts (all mounting feature). The frame: the DORHEA SG90 (Amazon B0DFKPVRC2, the one Spark bought) sits against the two ear bosses with its shaft on the tilt axis and two of its bag's ear self-tappers go -y into the 1.6 pilots (slotted +-0.5 for clones 27.2 to 28 apart); the 6 x 4 boom and the two 3.0 truss tubes slide into their sockets. The cradle: with the horn on the spline (its own centre screw, on the bench) and its arm pointing down, the cradle goes down over the servo, the horn's arm into the +y arm's channel, two M1.6 x 6 self-tappers from +y into it; the M3 x 6 from -y through the idler boss into the frame's 3.3 journal. The Arducam case slides in between the rails (0.6 a side) under the bar until its back meets the arms' front ends, its two side screws through the rails' slots. Nod it by hand -20 (down) to +45 (up): nothing touches.",
@@ -868,8 +752,8 @@
    "print_time_min_E": 87.7,
    "solid_check": "PASS",
    "solid_check_info": {
-    "09_head_frame.stl": "PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [4587.1], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 2, 'ok': True}",
-    "09_head_cradle.stl": "PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [2284.2], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 0, 'ok': True}"
+    "07_head_frame.stl": "PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [4587.1], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 2, 'ok': True}",
+    "07_head_cradle.stl": "PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [2284.2], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 0, 'ok': True}"
    },
    "cut_from": "head frame, camera cradle",
    "cut": "the whole frame and the whole cradle (both are all mounting feature)",
@@ -1024,9 +908,9 @@
    "marked": "camera"
   },
   {
-   "num": "10",
+   "num": "08",
    "key": "led_clip",
-   "file": "10_led_clip.stl",
+   "file": "08_led_clip.stl",
    "name": "LED clip (whole part)",
    "checks": "The C-clip snaps onto a 3.0 tube (bore 3.10) and the usmile LED (O11 x 26) pushes into its ring (O11.3, 2.0 wall), lens forward; a drop of CA holds it if it turns.",
    "mates_with": "usmile 12 V 1.5 W LED (O11 x 26), 3.0 x 1.5 carbon tube",
@@ -1070,12 +954,12 @@
    "orientation": "as the full part prints (83 mm2 face)"
   },
   {
-   "num": "11",
+   "num": "09",
    "key": "bumper_node",
-   "file": "11_bumper_node.stl",
+   "file": "09_bumper_node.stl",
    "name": "Bumper node T0 (whole part)",
-   "checks": "Set the M2 brass insert (3.0 long) in the boss's 3.2 x 4.0 pilot with the iron, flush. Slide the tubes in dry (by hand). Push the dome (coupon 12) on along its axis, the collars up its slots; washer and M2 x 4 button head down the counterbore with a 1.3 key until the washer lands on the PCTG face. No glue.",
-   "mates_with": "dome (coupon 12), M2 x 4 button (ISO 7380), M2 washer 8 x 0.6, M2 brass insert 3.0, 3.0 x 1.5 tubes",
+   "checks": "Set the M2 brass insert (3.0 long) in the boss's 3.2 x 4.0 pilot with the iron, flush. Slide the tubes in dry (by hand). Push the dome (coupon 10) on along its axis, the collars up its slots; washer and M2 x 4 button head down the counterbore with a 1.3 key until the washer lands on the PCTG face. No glue.",
+   "mates_with": "dome (coupon 10), M2 x 4 button (ISO 7380), M2 washer 8 x 0.6, M2 brass insert 3.0, 3.0 x 1.5 tubes",
    "material": "pctg",
    "material_label": "PCTG",
    "print_size_mm": [
@@ -1139,12 +1023,12 @@
    "orientation": "differs from the full part's own pick (33 mm2 face)"
   },
   {
-   "num": "12",
+   "num": "10",
    "key": "bumper_dome",
-   "file": "12_bumper_dome.stl",
+   "file": "10_bumper_dome.stl",
    "name": "Bumper dome R 18, 60 deg (as node T0)",
-   "checks": "Prints crown up on its foot with no supports; slides onto coupon 11 along its axis.",
-   "mates_with": "bumper node (coupon 11)",
+   "checks": "Prints crown up on its foot with no supports; slides onto coupon 09 along its axis.",
+   "mates_with": "bumper node (coupon 09)",
    "material": "tpu_foam",
    "material_label": "foaming TPU",
    "print_size_mm": [
@@ -1205,7 +1089,7 @@
   }
  ],
  "hardware": {
-  "grams_counted": 25.89,
+  "grams_counted": 20.09,
   "items": [
    {
     "item": "M2 x 6 SHCS",
@@ -1224,12 +1108,6 @@
     "qty": 4,
     "status": "CHECK on hand",
     "note": "nox/parts-list.md row 'M2.5 x 6 ... on hand / CHECK'"
-   },
-   {
-    "item": "M3 x 10 SHCS",
-    "qty": 4,
-    "status": "on hand",
-    "note": "nox/parts-list.md 'M3 screws ... on hand'"
    },
    {
     "item": "M3 x 8 SHCS",
@@ -1269,7 +1147,7 @@
    },
    {
     "item": "M3 heat-set insert",
-    "qty": 8,
+    "qty": 4,
     "status": "on hand",
     "note": "nox/parts-list.md (Ruthex M3, on hand)"
    },
