@@ -46,8 +46,13 @@ def field(name, ax, hfov=None, vfov=None, half=None, skip=(), n=41, front=5.0):
     who = {}
     for t in tri[hit]:
         who[own[t]] = who.get(own[t], 0) + 1
+    role = {}                                  # share of the field by kind of first hit: prop discs, cage (role "cage"), anything else
+    for k, v in who.items():
+        r = "props" if k.endswith(" disc") else "cage" if parts.get(k, {}).get("role") == "cage" else "other"
+        role[r] = role.get(r, 0.0) + 100 * v / len(D)
     return dict(centre=np.round(c, 1).tolist(), axis=np.round(a, 3).tolist(), rays=len(D), blocked_pct=round(100 * hit.mean(), 1),
-                by=sorted(((k, round(100 * v / len(D), 1)) for k, v in who.items()), key=lambda x: -x[1])[:8])
+                by=sorted(((k, round(100 * v / len(D), 1)) for k, v in who.items()), key=lambda x: -x[1])[:8],
+                by_role={r: round(role.get(r, 0.0), 1) for r in ("props", "cage", "other")})
 if __name__ == "__main__":
     out = {}
     for s in specs:
