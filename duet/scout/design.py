@@ -107,7 +107,8 @@ P = dict(
 # DUET_LADDER=<n> builds with the first n steps only, DUET_NO_DOMES=1 the domes-off reference (duet/scout/WEIGHT.md, weight_ladder.json)
 LADDER = ("slim_nodes", "cage_v2", "light_parts", "cage_tune", "carbon_tube", "fast_swap",
           "top_square", "keel_back", "materials", "cf_pods",   # materials, cf_pods: Spark's cage pass (2 Dec, WEIGHT.md "Top"); DUET_DOME_FIRST=1 the dome-first concept
-          "box_case")                                        # Spark 3 Dec: the box case, no keel, flat roof (WEIGHT.md "Box pass")
+          "box_case",                                        # Spark 3 Dec: the box case, no keel, flat roof (WEIGHT.md "Box pass")
+          "dome_feet")                                       # Spark 3 Dec: the bottom domes as feet, 75 down (WEIGHT.md "Feet")
 STEPS = set(LADDER[:int(os.environ.get("DUET_LADDER", len(LADDER)))])
 if "slim_nodes" in STEPS:                          # the least wall the print rule allows round every socket bore
     P.update(SOCKET_WALL=2.0)
@@ -203,6 +204,16 @@ BOX_BODY = dict(KEEL=None, EXTRA_TIES=(), V2_ARMS=("CS",), CS_Z=-16.0, HUB_X=6.0
 #           window under the camera opens: camera 14.8 inside, the ball unbounded (120+); at 156, 25.6 and 89 mm for +0.6 g,
 #           T4 within 0.03 m/s; 148: 23.0 and 112 for +0.3 g
 TAPER = dict(BOX_BODY, BOX=dict(BOX_BODY["BOX"], bs=136.0, x7=156.0))
+# Feet (step 12, Spark 3 Dec: "the bottom bumpers contact the ground in a way that i dont think is optimal ... orienate them in a
+# way where they are like the feet on the drone"): the bottom ring's domes point 75 deg down, a 15 deg outward splay. Every dome
+# already reached the floor (a sphere's lowest point is R under its node whatever its axis), but at 45 the floor met it 45 deg
+# off the crown, 8 to 15 deg inside the cap's edge: 0.2 to 0.7 mm of crush before the contact ran off the cap, under the 1.2 mm
+# a 1 m/s landing crushes. Tried 45, 60, 75, 80, 85, 90 (WEIGHT.md "Feet"): at 75 the floor is 15 deg off the crown, 4.0 to 5.9
+# mm of crush on the cap (a 3.3 m/s flat drop crushes 3.6), and a side-down hit (10 to 50 deg below the horizontal) still meets
+# a bottom dome on its cap in 81 % of directions (straight down: 29 %, the rest on the cap's rim; domefirst.py). Straight down
+# is 3.3 g lighter and the frame model gives it 0.11 m/s more T4 worst, but its dome law is the same in every direction, so
+# it does not see a rim hit
+FEET = dict(TAPER, BOX=dict(TAPER["BOX"], down=75.0))
 # Options kept for later passes (each tried, WEIGHT.md "Box pass"): M7_Z drops the front top mid into a brow over the camera
 # (camera ball 110.7 to 49.7 mm, but the R0-M7 spoke comes 7.3 from the discs and R0-T6 buckles, T3 1.42); BOX z7 the nose
 # bottom node's own height; ROOF_RODS extra roof rods; HUB_TIES False the hub not tied to the core (first mode 67 Hz);
@@ -210,11 +221,12 @@ TAPER = dict(BOX_BODY, BOX=dict(BOX_BODY["BOX"], bs=136.0, x7=156.0))
 SHAPES = dict(
     keel=None,                                                             # step 10, the keel build
     box=BOX_BODY,                                                          # vertical sides (the ring 148)
-    taper=TAPER,                                                           # step 11, the pick: the ring 12 in a side, nose node at 156
+    taper=TAPER,                                                           # step 11: the ring 12 in a side, nose node at 156
+    feet=FEET,                                                             # step 12, the pick: step 11 with its bottom domes 75 down
     box0=dict(KEEL=None, BOX=dict(bs=148.0, zb=-40.0, down=45.0), EXTRA_TIES=(), V2_ARMS=("CA", "CS"),   # the first cut, on
               FLOOR_FAN=(("P0", "B7"), ("P0", "B0"), ("P0", "B1"), ("P1", "B1"), ("P1", "B2"), ("P1", "B3"))),  # step 10's top
 )
-SHAPE = os.environ.get("DUET_SHAPE", "taper" if "box_case" in STEPS else "keel")
+SHAPE = os.environ.get("DUET_SHAPE", "feet" if "dome_feet" in STEPS else "taper" if "box_case" in STEPS else "keel")
 if V2 and SHAPES.get(SHAPE):
     P.update(SHAPES[SHAPE])
 ROOF = os.environ.get("DUET_ROOF", "flat" if V2 and SHAPES.get(SHAPE) and "box_case" in STEPS else "cone")
@@ -688,7 +700,8 @@ def make_parts(D, props, p):
                 while in_cam(sector(c, u, g["R"], DD.shape(g["R"], th, rs)["cover_deg"])):
                     g["R"] -= 2.5
                     assert g["R"] >= 12.5, f"{n}: no dome clears the camera field"
-                g.update(th=th, mass=round(DD.mass(g["R"], th, rs, g["rho"], g["walls"]), 2), law=DD.law(g["R"], th, rs, g["rho"]))
+                g.update(th=th, mass=round(DD.mass(g["R"], th, rs, g["rho"], g["walls"]), 2), law=DD.law(g["R"], th, rs, g["rho"]),
+                         axis=[round(float(a), 4) for a in u])                  # the crown's direction (swapcheck: the floor off it)
                 D.extra["dome_half_angle_deg"][n] = round(float(th), 1)
                 D.extra["domes"][n] = g
                 T4 = np.eye(4); T4[:3, :3] = Rm; T4[:3, 3] = c

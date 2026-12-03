@@ -10,49 +10,49 @@
   "z_from": -20.5,
   "outline": [
    [
-    -81.2,
+    -81.0,
     5.0
    ],
    [
-    -81.2,
+    -81.0,
     -5.0
    ],
    [
-    -71.8,
+    -71.6,
     -18.5
    ],
    [
-    2.2,
+    2.4,
     -18.5
    ],
    [
-    11.6,
+    11.8,
     -5.0
    ],
    [
-    11.6,
+    11.8,
     5.0
    ],
    [
-    2.2,
+    2.4,
     18.5
    ],
    [
-    -71.8,
+    -71.6,
     18.5
    ]
   ],
   "pass_": true
  },
  "feet": {
-  "margin_mm": 11.32,
+  "margin_mm": 10.22,
   "dir": [
-   0.336,
-   -0.025,
-   -0.942
+   0.0,
+   -0.213,
+   -0.977
   ],
-  "closest_part": "node B7",
-  "down_margin_mm": 11.65,
+  "closest_part": "node B5",
+  "down_margin_mm": 10.51,
   "down_closest": "node B1",
   "lowest_dome_z": -78.0,
   "floor_domes": [
@@ -65,6 +65,78 @@
    "B6",
    "B7"
   ],
+  "pass_": true
+ },
+ "stance": {
+  "floor_z": -78.0,
+  "feet_touching": 8,
+  "feet": [
+   "dome B0",
+   "dome B1",
+   "dome B2",
+   "dome B3",
+   "dome B4",
+   "dome B5",
+   "dome B6",
+   "dome B7"
+  ],
+  "footprint_mm": [
+   300.8,
+   280.8
+  ],
+  "footprint_area_cm2": 815.4,
+  "cg_height_mm": 62.9,
+  "cg_to_edge_mm": 140.2,
+  "tip_deg": 65.9
+ },
+ "contact": {
+  "B0": {
+   "off_crown_deg": 15.0,
+   "edge_margin_deg": 45.0,
+   "stroke_to_edge_mm": 5.86
+  },
+  "B1": {
+   "off_crown_deg": 15.0,
+   "edge_margin_deg": 37.0,
+   "stroke_to_edge_mm": 4.03
+  },
+  "B2": {
+   "off_crown_deg": 15.0,
+   "edge_margin_deg": 45.0,
+   "stroke_to_edge_mm": 5.86
+  },
+  "B3": {
+   "off_crown_deg": 15.0,
+   "edge_margin_deg": 38.0,
+   "stroke_to_edge_mm": 4.24
+  },
+  "B4": {
+   "off_crown_deg": 15.0,
+   "edge_margin_deg": 45.0,
+   "stroke_to_edge_mm": 5.86
+  },
+  "B5": {
+   "off_crown_deg": 15.0,
+   "edge_margin_deg": 37.0,
+   "stroke_to_edge_mm": 4.03
+  },
+  "B6": {
+   "off_crown_deg": 15.0,
+   "edge_margin_deg": 45.0,
+   "stroke_to_edge_mm": 5.86
+  },
+  "B7": {
+   "off_crown_deg": 15.0,
+   "edge_margin_deg": 40.0,
+   "stroke_to_edge_mm": 4.68
+  }
+ },
+ "flow_field": {
+  "sensor": "flow MTF-02P",
+  "half_angle_deg": 20.0,
+  "least_deg": 51.7,
+  "part": "pack cartridge",
+  "margin_deg": 31.7,
   "pass_": true
  }
 }

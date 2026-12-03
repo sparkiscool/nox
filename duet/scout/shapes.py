@@ -74,6 +74,11 @@ def measure(key, out, env):
                shell_mirror=bool(T6["shell"]["mirror"]["node_err_mm"] <= 0.5 and T6["shell"]["mirror"]["rods_unmatched"] == 0),
                fit_mm3=float(fit.group(1)) if fit else None, fit_pair=fit.group(2) if fit else None, fit_pass=not (fit and fit.group(3)),
                camera_ball_mm=B["r_mm"] if B else None, env=env,
+               stance=X.get("stance"), dome_contact=X.get("contact"), flow_field=X.get("flow_field"),
+               landing_util=max((c["util_max"] for c in S["T3"]["cases"] if c["kind"] in ("landing", "rough")), default=None),
+               crash_side=min((v for d, v in dirs.items() if abs(d[2]) < 0.1), default=None),
+               crash_bottom=min((v for d, v in dirs.items() if d[2] < -0.1), default=None),
+               crash_bottom_corner=min((c["v"] for c in t4.get("corners", {}).get("cases", []) if " on UB" in c["name"]), default=None),
                build_log=log.strip().splitlines()[-16:])
     json.dump(row, open(os.path.join(out, "row.json"), "w"), indent=1)
     return row

@@ -96,10 +96,74 @@ def feet(parts, cone_deg=20.0, n=400):
                 down_closest=who[0], lowest_dome_z=round(zlow, 2), floor_domes=touch, pass_=bool(mg[i] >= 0.0))
 
 
+def stance(A, parts, tol=0.5):
+    """standing on a flat floor, pack in: the parts that touch (within tol of the lowest point), the footprint (the convex hull
+    of their touching points), the tip-over angle (atan of the CG's least distance to the footprint's edge over its height
+    above the floor)"""
+    zf = min(float(m.vertices[:, 2].min()) for _, m in parts)
+    pts, feet_ = [], []
+    for p, m in parts:
+        V = np.asarray(m.vertices, float); t = V[V[:, 2] <= zf + tol]
+        if len(t):
+            feet_.append(p["name"]); pts.append(t[:, :2])
+    P2 = np.vstack(pts); hull = P2[ConvexHull(P2).vertices]
+    cg = np.asarray(A["cg"], float); h = float(cg[2] - zf)
+    d, ins = seg_dist(cg[None, :2], hull)
+    span = hull.max(axis=0) - hull.min(axis=0)
+    return dict(floor_z=round(zf, 2), feet_touching=len(feet_), feet=feet_, footprint_mm=span.round(1).tolist(),
+                footprint_area_cm2=round(float(ConvexHull(hull).volume) / 100.0, 1), cg_height_mm=round(h, 1),
+                cg_to_edge_mm=round(float(d[0]) if ins[0] else -float(d[0]), 1),
+                tip_deg=round(float(np.degrees(np.arctan2(d[0] if ins[0] else -d[0], h))), 1))
+
+
+def contact(A, parts, tol=0.5):
+    """for each dome that touches the floor: the floor's angle off its crown and the crush depth at which a sphere's contact
+    patch reaches the dome's edge (crown-on law valid up to there)"""
+    zf = min(float(m.vertices[:, 2].min()) for _, m in parts)
+    out = {}
+    for p, m in parts:
+        if not p["name"].startswith("dome "):
+            continue
+        n = p["name"][5:]; g = (A.get("domes") or {}).get(n)
+        if not g or float(m.vertices[:, 2].min()) > zf + tol:
+            continue
+        ax = np.asarray(g["axis"], float)
+        a = float(np.degrees(np.arccos(np.clip(-ax[2], -1, 1))))
+        mg = g["th"] - a
+        out[n] = dict(off_crown_deg=round(a, 1), edge_margin_deg=round(mg, 1),
+                      stroke_to_edge_mm=round(g["R"] * (1 - np.cos(np.radians(max(mg, 0.0)))), 2))
+    return out
+
+
+def field(A, parts, name="flow MTF-02P"):
+    """the least angle, off a downward sensor's axis, of any part below it (the sensor and the core it sits in left out),
+    against the opening's half-angle in the manifest"""
+    op = next((o for o in A.get("openings", []) if o["part"] == name), None)
+    s = next((m for p, m in parts if p["name"] == name), None)
+    if not op or s is None:
+        return None
+    ax = np.asarray(op["axis"], float); ax /= np.linalg.norm(ax)
+    V = np.asarray(s.vertices, float); apex = V.mean(axis=0); apex = apex + ax * float(np.max((V - apex) @ ax))
+    best = (np.inf, None)
+    for p, m in parts:
+        if p["name"] in (name, "core"):
+            continue
+        S = samples(m, 2.0); w = S - apex; L = np.linalg.norm(w, axis=1); k = (w @ ax) > 2.0
+        if not k.any():
+            continue
+        a = np.degrees(np.arccos(np.clip((w[k] @ ax) / L[k], -1, 1))).min()
+        if a < best[0]:
+            best = (float(a), p["name"])
+    return dict(sensor=name, half_angle_deg=op["half_angle_deg"], least_deg=round(best[0], 1), part=best[1],
+                margin_deg=round(best[0] - op["half_angle_deg"], 1), pass_=bool(best[0] >= op["half_angle_deg"]))
+
+
 if __name__ == "__main__":
     ap = os.path.abspath(sys.argv[1])
     A, parts = load(ap)
-    res = dict(drop=drop(parts), feet=feet(parts))
+    res = dict(drop=drop(parts), feet=feet(parts), stance=stance(A, parts), contact=contact(A, parts), flow_field=field(A, parts))
+    print(f"stance: {res['stance']['feet_touching']} feet within 0.5 mm, footprint {res['stance']['footprint_mm']} mm, tip-over "
+          f"{res['stance']['tip_deg']} deg; contact {res['contact']}; flow field {res['flow_field']}")
     print(f"drop path: {res['drop']['clear_mm']:+.2f} mm in plan ({res['drop']['part']}); feet: domes ahead by "
           f"{res['feet']['margin_mm']:+.2f} mm within 20 deg of down ({res['feet']['closest_part']}), {res['feet']['down_margin_mm']:+.2f} "
           f"straight down; floor domes {res['feet']['floor_domes']}")
