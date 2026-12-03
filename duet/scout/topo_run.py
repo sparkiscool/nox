@@ -188,6 +188,8 @@ def main():
                     "less its interfaces (default BOUND_HEAD 1.04; 1.10 is the mass limit itself, the strike-3 runs: their finish read "
                     "0.95 to 0.97 of interfaces + gen in the pass 6 smokes, so the acceptance's mass check stays the guard)")
     ap.add_argument("--rebuild-from", default=None, help="build and check again from RUN_DIR/density.npz (its h and gen; the layout not rerun)")
+    ap.add_argument("--resume", action="store_true", help="keep the folder's checkpoints when its last log opened with the same run line "
+                    "(part, pass, h, gen, setup hash): a run cut off by a restart goes on where it stopped (3 Dec, the 23:10 container restart)")
     ap.add_argument("--export-pose", default=None, help="the engine's export_pose (bed, bed_mirror); pass 5 sets it from the setup")
     a = ap.parse_args()
     from topo import Settings, optimise
@@ -200,8 +202,8 @@ def main():
         if os.path.exists(os.path.join(out, f)):
             os.replace(os.path.join(out, f), os.path.join(out, f + ".prev"))
     import glob as _g                       # and never resumes an older run's checkpoint: the engine ties a checkpoint to part.py's sha,
-    for f in _g.glob(os.path.join(out, "*ck*.npz")):   # which this setup (STLs, no part.py) does not have; a head smoke at h 1.8
-        os.remove(f)                                    # resumed the h 1.6 smoke's ck.npz (3 Dec: 13275 values into 10301 cells)
+    for f in ([] if a.resume else _g.glob(os.path.join(out, "*ck*.npz"))):   # which this setup (STLs, no part.py) does not have; a head
+        os.remove(f)                                    # smoke at h 1.8 resumed the h 1.6 smoke's ck.npz (3 Dec: 13275 values into 10301 cells)
     log = Tee(os.path.join(out, "log.txt"))
     setup, js = make_setup(sd, log=log)
     h = a.h or H_DEFAULT.get(a.part, NODE_H)
@@ -259,7 +261,19 @@ def main():
     shash = setup_hash(sd)
     extra = dict(fmm_path=B.FMM_PATH, factor=factor, setup_hash=shash, pass_=a.pas, print_build_axis="+z (print frame)",
                  print_down_drone=js["print_down_drone"], R_drone_to_print=js["R_drone_to_print"], engine="noxen d9773ad topo v2 (duet/topo copy)")
-    log(f"duet scout topo: {a.part} pass {a.pas} h {h} gen {gen} cm3 fmm {B.FMM_PATH} factor {factor} setup {shash}")
+    head = f"duet scout topo: {a.part} pass {a.pas} h {h} gen {gen} cm3 fmm {B.FMM_PATH} factor {factor} setup {shash}"
+    log(head)
+    if a.resume:                                        # --resume: the checkpoints stay only for the very same run line
+        prev = os.path.join(out, "log.txt.prev")
+        first = next((ln.strip() for ln in open(prev) if "duet scout topo:" in ln), "") if os.path.exists(prev) else ""
+        cks = _g.glob(os.path.join(out, "*ck*.npz"))
+        if cks and first.endswith(head):
+            log(f"resume: {len(cks)} checkpoint(s) of the same run line kept; the layout goes on from them")
+        else:
+            for f in cks:
+                os.remove(f)
+            if cks:
+                log(f"resume: the last log opened with another run line ({first[:120]}); {len(cks)} checkpoint(s) removed, a fresh start")
     drawn = None
     if os.path.exists(ds_path):
         drawn = json.load(open(ds_path))

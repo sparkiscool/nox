@@ -17,9 +17,9 @@ ROOT = os.path.dirname(os.path.dirname(HERE))
 RUNS = os.path.join(ROOT, "runs", "duet_scout_topo")
 ENV = dict(os.environ, OMP_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1", MKL_NUM_THREADS="1")
 ORDER = ["core", "head", "B3", "cradle", "B1", "T0", "T2", "B7", "pod1", "pod2", "B0", "B2", "M1", "M3", "M7", "LEDL1", "LEDL2"]
-TL = dict(core=9000, head=4800, B3=4800, cradle=4800, B1=3600)          # s, DEFAULT; every other part TL_DEFAULT
+TL = dict(core=9000, head=4800, B3=4800, cradle=4800, B1=3600, R0=7200)  # s, DEFAULT; every other part TL_DEFAULT (R0: ~360 s an iteration)
 TL_DEFAULT = 3000
-PEAK = dict(core=2.5, head=1.5, B3=1.5, cradle=2.0)                     # GB before a smoke reads it (pass 3: core 1.9, others <= 1.6)
+PEAK = dict(core=2.6, head=1.5, B3=1.5, cradle=2.4, R0=3.6)                     # GB before a smoke reads it (pass 3: core 1.9, others <= 1.6)
 lock = threading.Lock()
 
 
@@ -80,14 +80,23 @@ def main():
         own = [x for kv in own for x in kv]
         smoke_only = "--smoke-only" in own                 # an item's own --smoke-only: its smoke and no full run (a part whose
         own = [x for x in own if x != "--smoke-only"]      # geometry is about to change: core and B3 while the rod pass runs)
+        no_smoke = a.no_smoke or "--no-smoke" in own       # an item's own --no-smoke and --tag=X (3 Dec: one queue, so one memory
+        own = [x for x in own if x != "--no-smoke"]        # budget, for runs resumed under different tags after the restart)
+        tagargs = ["--tag", a.tag] if a.tag else []
+        tag = a.tag
+        if "--tag" in own:
+            i = own.index("--tag")
+            tag = own[i + 1]
+            tagargs = ["--tag", tag]
+            own = own[:i] + own[i + 2:]
         s = None
         try:
-            if not a.no_smoke:
+            if not no_smoke:
                 log(f"{p}: smoke")
                 t0 = time.time()
                 subprocess.run([sys.executable, os.path.join(HERE, "topo_run.py"), p, "--pass", pas, "--smoke"] + tagargs + extra + own, cwd=ROOT,
                                env=ENV, stdout=subprocess.DEVNULL, stderr=open(os.path.join(RUNS, f"_{p}_{pas}_smoke.err"), "w"))
-                s = summ(p, pas + "_smoke" + ("_" + a.tag if a.tag else ""))
+                s = summ(p, pas + "_smoke" + ("_" + tag if tag else ""))
                 if not s or s.get("status") in ("refused", "early_fail", "mem_refused"):
                     log(f"{p}: smoke {'wrote no summary' if not s else s.get('status')}: {str((s or {}).get('fail') or '')[:200]}; no full run")
                     return
@@ -100,7 +109,7 @@ def main():
                 log(f"{p}: smoke only (no full run)")
                 return
             af = (s or {}).get("accept_fail") or []
-            unjoined = conn_unmet(p, pas + "_smoke" + ("_" + a.tag if a.tag else ""))
+            unjoined = conn_unmet(p, pas + "_smoke" + ("_" + tag if tag else ""))
             if unjoined and any("gate FAIL" in x for x in af):
                 log(f"{p}: smoke gate FAIL with drawn bodies still unjoined (connectivity row above its limit): the full run joins them")
             elif any("gate FAIL" in x for x in af) or ((s or {}).get("interface_bound") and any(x.startswith("weaker") for x in af)):
@@ -113,7 +122,7 @@ def main():
             t0 = time.time()
             subprocess.run([sys.executable, os.path.join(HERE, "topo_run.py"), p, "--pass", pas, "--time-limit", str(tl)] + tagargs + extra + own,
                            cwd=ROOT, env=ENV, stdout=subprocess.DEVNULL, stderr=open(os.path.join(RUNS, f"_{p}_{pas}.err"), "w"))
-            s = summ(p, pas + ("_" + a.tag if a.tag else "")) or {}
+            s = summ(p, pas + ("_" + tag if tag else "")) or {}
             log(f"{p}: full {round(time.time() - t0)} s, accepted {s.get('accepted')}, mass {s.get('mass_drawn_g')} -> {s.get('mass_topo_g')} g, "
                 f"worst {s.get('worst_drawn')} -> {s.get('worst_topo')}, mirror {(s.get('mirror') or {}).get('max_mm')}, "
                 f"accept_fail {s.get('accept_fail')} {str(s.get('fail') or '')[:160]}")
