@@ -47,13 +47,15 @@ def local_node(p, axis, collars, hub):
     return dict(p=np.asarray(p, float), axis=np.asarray(axis, float) / np.linalg.norm(axis), Rm=Rm, collars=cl, hub=float(hub))
 
 
-def node_top(nd, x, y):
-    """z of the highest node surface (hub sphere, collar cylinders, their mouth discs) over each column (x, y), -inf if none"""
+def node_top(nd, x, y, hub=True):
+    """z of the highest node surface (hub sphere, collar cylinders, their mouth discs) over each column (x, y), -inf if none
+    (hub False: the hub is clipped under the boss, so only the collars can stand over the dome's underside)"""
     z = np.full(x.shape, -np.inf)
     rr = x * x + y * y
     h = nd["hub"]
     m = rr < h * h
-    z[m] = np.sqrt(h * h - rr[m])
+    if hub:
+        z[m] = np.sqrt(h * h - rr[m])
     for d, c, s1 in nd["collars"]:
         dz = d[2]; ad = x * d[0] + y * d[1]
         A = 1.0 - dz * dz; B = -2.0 * dz * ad; C = rr - ad * ad - c * c
@@ -97,7 +99,8 @@ def dome(R, th, rs, rho, sink=0.0, screw=None):
 # the radius the insert needs (pilot + 2.0 wall): the washer lands on that PCTG face (the compression stop) and its rim
 # clamps a TPU shelf 0.2 proud of the face (0.2 squeeze, E); the dome is counterbored from that shelf through its crown
 # (washer + 0.5 a side) so the head and washer sit deep, at the node's hub, and the dome crushes round them. Sizes E
-# (catalogue values of common parts; the insert's pilot from its maker's chart): head d, head h, washer od, washer t,
+# (catalogue values of common parts; the insert's pilot and boss from duet/research/materials_and_joints.md 38: M2 hole
+# 3.2 x 4.0 deep for a 3.0 insert, boss od 7.2 = 2 x the insert's od): head d, head h, washer od, washer t,
 # insert pilot d, insert length, hex key.
 SCREWS = {
     "M3": dict(head_d=5.7, head_h=1.65, washer_od=12.0, washer_t=1.0, pilot_d=4.0, insert_L=4.0, key=2.0, clear_d=3.4, hw_g=1.45),
@@ -115,7 +118,7 @@ def screw_geo(spec):
     r_face = sc["pilot_d"] / 2 + 2.0
     z_face = sh["apex"] - r_face
     return dict(sc, r_face=r_face, z_face=z_face, r_cb=sc["washer_od"] / 2 + 0.5, z_head_top=z_face + sc["washer_t"] + sc["head_h"],
-                z_pilot_bot=z_face - sc["insert_L"] - 0.5,
+                z_pilot_bot=z_face - sc["insert_L"] - 1.0,      # blind pilot: insert + 1.0 (the inserts' maker, research [57])
                 screw_L=max(L for L in STD_L if L <= sc["washer_t"] + sc["insert_L"] + 0.4))   # tip short of the pilot's end
 
 
@@ -153,7 +156,7 @@ def columns(nd, spec, n=90):
     keep = r < R
     x, y, r = x[keep], y[keep], r[keep]
     zo = np.sqrt(R * R - r * r) - s
-    zn = node_top(nd, x, y)
+    zn = node_top(nd, x, y, hub=not (spec["kind"] == "dome" and spec.get("screw")))   # a screwed dome's node: hub clipped
     if spec["kind"] == "dome":
         sh = DG.shape(R, spec["th"], spec["rs"])
         zb, xb, ap = sh["zb"], sh["xb"], sh["apex"]
@@ -299,13 +302,40 @@ def seat(nd, spec, t=2.2):
     if spec["kind"] != "dome":
         return None
     from . import domes as DD
-    st = DD.seat(spec["th"], spec["rs"], t=t, seg=SEG, root="sphere")
-    if spec.get("screw"):
-        g = screw_geo(spec)
-        st = st ^ mf.Manifold.cube([200, 200, 100]).translate([-100, -100, g["z_face"] - 100])
-        boss = G.cyl([0, 0, g["z_pilot_bot"] - 2.0], [0, 0, g["z_face"]], g["r_face"], seg=48)
-        st = G.diff(G.union([st, boss]), [pilot(spec, sunk=False)])
-    return st.translate([0.0, 0.0, -spec["sink"]])
+    if not spec.get("screw"):
+        return DD.seat(spec["th"], spec["rs"], t=t, seg=SEG, root="sphere").translate([0.0, 0.0, -spec["sink"]])
+    # the screwed seat, drawn in the node frame: its root is a sphere about the NODE centre, so every socket collar leaves it
+    # square on (the domes.py root is centred on the dome's frame, which the sink moves off the node centre: there two
+    # Overseer collars grazed it and left loose slivers), then the cone, the foot ring, the flat face and the insert boss
+    s_ = spec["sink"]
+    sh = DG.shape(1.0e3, spec["th"], spec["rs"])
+    zb, xb, ap = sh["zb"] - s_, sh["xb"], sh["apex"] - s_
+    xf = xb + DG.FOOT
+    zr = max(sh["zb"] - t, 0.5) - s_
+    if zr < zb - 0.5:
+        corner, tail = (xb, zr), [(xf, zr), (xf, zb), (xb, zb), (0.0, ap)]
+    else:
+        corner, tail = (xf, zb), [(xb, zb), (0.0, ap)]
+    rho = float(np.hypot(*corner)); a1 = float(np.arctan2(corner[0], -corner[1]))
+    prof = [(rho * np.sin(a), -rho * np.cos(a)) for a in np.linspace(0.0, a1, 17)][:-1] + [corner] + tail
+    cs = mf.CrossSection([prof])
+    if cs.area() < 0:
+        cs = mf.CrossSection([prof[::-1]])
+    st = mf.Manifold.revolve(cs, SEG, 360.0)
+    g = screw_geo(spec)
+    zf = g["z_face"] - s_
+    st = st ^ mf.Manifold.cube([200, 200, 100]).translate([-100, -100, zf - 100])
+    boss = G.cyl([0, 0, g["z_pilot_bot"] - s_ - 2.0], [0, 0, zf], g["r_face"], seg=48)
+    return G.diff(G.union([st, boss]), [pilot(spec)])
+
+
+def _root_r(spec, t=2.2):
+    """radius of the screwed seat's root sphere about the node centre (to the foot ring's underside corner)"""
+    sh = DG.shape(1.0e3, spec["th"], spec["rs"])
+    s_ = spec["sink"]
+    zb = sh["zb"] - s_
+    zr = max(sh["zb"] - t, 0.5) - s_
+    return float(np.hypot(sh["xb"], zr) if zr < zb - 0.5 else np.hypot(sh["xb"] + DG.FOOT, zb))
 
 
 def pilot(spec, sunk=True, grow=0.0):
@@ -406,13 +436,23 @@ def keep_out(nd, spec):
     return np.zeros(3), spec["R"] + 0.5, foot(nd, spec) - 0.5
 
 
+def _seg_dist(a0, a1, b0, b1, n=24):
+    """least distance between two segments (sampled)"""
+    t = np.linspace(0.0, 1.0, n)[:, None]
+    A = a0 + t * (a1 - a0); B = b0 + t * (b1 - b0)
+    return float(np.min(np.linalg.norm(A[:, None, :] - B[None, :, :], axis=-1)))
+
+
 def sockets(nd, spec=None):
     """per socket: bore (teardrop where near horizontal in print, the bumper axis up), mouth chamfer and blind-end vent,
-    the vent turned until its exit clears the bumper's keep-out; returns (cutters, vents info)"""
+    the vent turned until its exit clears the bumper's keep-out and it keeps 1.0 of wall to every other bore and vent
+    (two bottom sockets' vents met under the hub and left a loose sliver, Scout B0); returns (cutters, vents info)"""
     cuts, info = [], []
     kc, kr, kz = keep_out(nd, spec) if spec else (None, None, None)
-    for d, b, w, dp, st in nd["sockets"]:
-        d = np.asarray(d, float); d = d / np.linalg.norm(d)
+    axes = [(np.asarray(d, float) / np.linalg.norm(d), b, st, dp) for d, b, w, dp, st in nd["sockets"]]
+    vents = []
+    for i, (d, b, w, dp, st) in enumerate(nd["sockets"]):
+        d = axes[i][0]
         horiz = abs(d[2]) < 0.5
         r = b / 2 + (HORIZ_EXTRA / 2 if horiz else 0.0)
         p0, p1 = d * st, d * (st + dp + 1.0)
@@ -430,22 +470,47 @@ def sockets(nd, spec=None):
             clear = True
             if spec is not None:
                 clear = not (np.linalg.norm(exit_ - kc) < kr and exit_[2] > kz)
+            a0, a1 = p0 + d * 0.5 + v * r, p0 + d * 0.5 + v * (ro + 1.0)
+            for j, (dj, bj, sj, pj) in enumerate(axes):
+                if j != i and _seg_dist(a0, a1, dj * sj, dj * (sj + pj)) < bj / 2 + 0.05 * bj + VENT_D / 2 + 1.0:
+                    clear = False
+            for q0, q1 in vents:
+                if _seg_dist(a0, a1, q0, q1) < VENT_D + 1.0:
+                    clear = False
             if clear:
-                best = (v, exit_); break
+                best = (v, exit_, True); break
         if best is None:
-            v = _perp_down(d, 0); best = (v, p0 + d * 0.5 + v * (ro + 0.5))
-        v, exit_ = best
+            v = _perp_down(d, 0); best = (v, p0 + d * 0.5 + v * (ro + 0.5), False)
+        v, exit_, sep = best
+        vents.append((p0 + d * 0.5 + v * r, p0 + d * 0.5 + v * (ro + 1.0)))
         vent = G.cyl(p0 + d * 0.5 - v * 0.2, p0 + d * 0.5 + v * (ro + 1.0), VENT_D / 2, seg=12)
         cuts += [bore, cham, vent]
         info.append(dict(dir=np.round(d, 3).tolist(), bore=round(2 * r, 2), teardrop=bool(horiz), vent_exit=np.round(exit_, 2).tolist(),
-                         vent_clear_of_bumper=bool(spec is None or not (np.linalg.norm(exit_ - kc) < kr and exit_[2] > kz))))
+                         vent_clear_of_bumper=bool(spec is None or not (np.linalg.norm(exit_ - kc) < kr and exit_[2] > kz)),
+                         vent_clear_of_other_sockets=bool(sep)))
     return cuts, info
+
+
+def under_boss(spec):
+    """the space under a sunk dome's underside (the 45 deg cone, the foot ring's plane), node frame: a screwed dome's node
+    keeps its hub inside it, so the hub never stands into the dome (a tube hub, r 6.2, stood 0.6 over the cone's apex)"""
+    sh = DG.shape(spec["R"], spec["th"], spec["rs"])
+    s_ = spec["sink"]
+    zb, xb, ap = sh["zb"] - s_, sh["xb"], sh["apex"] - s_
+    prof = [(0.0, -60.0), (60.0, -60.0), (60.0, zb), (xb, zb), (0.0, ap)]
+    cs = mf.CrossSection([prof])
+    if cs.area() < 0:
+        cs = mf.CrossSection([prof[::-1]])
+    return mf.Manifold.revolve(cs, SEG, 360.0)
 
 
 def node_solid(nd, spec=None):
     """the PCTG node in the bumper frame (axis +z, centre at the origin; it prints this way up, the insert face on top):
     hub, socket collars, the bumper's boss and insert boss, then the sockets, vents and the insert's pilot cut"""
-    body = [G.sphere([0, 0, 0], nd["hub"], 48)] + [G.cyl([0, 0, 0], d * (st + dp), b / 2 + w, seg=32) for d, b, w, dp, st in nd["sockets"]]
+    hub = G.sphere([0, 0, 0], nd["hub"], 48)
+    if spec is not None and spec["kind"] == "dome" and spec.get("screw"):
+        hub = hub ^ under_boss(spec)
+    body = [hub] + [G.cyl([0, 0, 0], d * (st + dp), b / 2 + w, seg=32) for d, b, w, dp, st in nd["sockets"]]
     s_ = seat(nd, spec) if spec else None
     if s_ is not None:
         body.append(s_)
@@ -478,9 +543,13 @@ def interface(nd, spec):
             kind="sunk dome on a PCTG cone boss, centre screw",
             frame="bumper frame: z along the bumper axis (node centre at the origin, away from the drone positive)",
             drawn=dict(hub_sphere_r=round(nd["hub"], 2),
+                       hub_clip="the hub is kept only under the boss's cone and the foot ring's plane (under_boss): it never "
+                                "stands into the dome",
                        boss=dict(cone_deg=45, apex_z=round(sh["apex"] - s_, 2), face_z=round(zf, 2), face_r=round(g["r_face"], 2),
                                  foot_ring_z=round(sh["zb"] - s_, 2), foot_ring_r=[round(sh["xb"], 2), round(sh["xb"] + DG.FOOT, 2)],
-                                 root="a sphere about the node centre under the foot ring, 2.2 thick"),
+                                 ring_t=2.2, root_sphere_r=round(_root_r(spec), 2),
+                                 root="a sphere about the node centre (every collar leaves it square on) from the axis to the "
+                                      "foot ring's underside"),
                        insert_boss=dict(r=round(g["r_face"], 2), z=[round(g["z_pilot_bot"] - 2.0 - s_, 2), round(zf, 2)]),
                        pilot=dict(d=g["pilot_d"], z=[round(g["z_pilot_bot"] - s_, 2), round(zf, 2)], wall_min=2.0),
                        sockets="every socket collar as drawn (bore 3.2 rod / 6.2 tube, wall 2.0, 0.6 x 45 lead-in, 1.0 vent from the blind end clear of the dome)"),
@@ -492,8 +561,10 @@ def interface(nd, spec):
             keep_out=dict(sphere_R=round(spec["R"] + 0.5, 2), centre_z=round(-s_, 2), above_z=round(sh["zb"] - s_ - 2.5, 2),
                           counterbore=dict(r=round(g["r_cb"], 2), from_z=round(zf, 2)),
                           note="no node material in the dome's ball or over the face inside the counterbore; the driver reaches the head down it"),
-            free_design_room="the node below the boss's root (z < %.2f along the bumper axis) outside the drawn hub, collars and "
-                             "insert boss: webs, gussets and fillets between the collars go there" % (sh["zb"] - s_ - 2.5))
+            free_design_room="the node outside the drawn seat (root sphere r %.2f about the node centre, cone, foot ring, insert "
+                             "boss), the clipped hub and the collars, and below the keep-out (z < %.2f along the bumper axis): "
+                             "webs, gussets and fillets between the collars go there; the topology may add, never cut, inside "
+                             "the drawn seat" % (_root_r(spec), sh["zb"] - s_ - 2.5))
     if spec["kind"] != "cap":
         sh = DG.shape(spec["R"], spec["th"], spec["rs"])
         return dict(kind="dome on its PCTG cone boss", drawn=["hub sphere r %.2f" % nd["hub"], "every socket collar",

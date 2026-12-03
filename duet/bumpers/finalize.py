@@ -16,7 +16,7 @@ SCRATCH = os.environ.get("BUMPER_SCRATCH", "/tmp/bumper_study_stl")
 # the pick per drone and one line why; every other row's one line why it lost (written from the rows below)
 PICK = dict(scout="S2", overseer="OS1")
 WHY = json.load(open(os.path.join(HERE, "why.json")))
-COUPON_NODES = dict(scout=("T0", "B0"), overseer=("T0", "B1"))
+COUPON_NODES = dict(scout=("T0", "B0", "B1"), overseer=("T0", "B1"))   # a top node, a rod foot, a tube hub (Scout)
 REPS = dict(scout=("T0", "B0", "B1"), overseer=("T0", "B0", "B1"))
 
 
@@ -61,6 +61,9 @@ def coupons(D, v):
         vn, ln = CK.solid_check(pn)
         pb = os.path.join(cdir, f"{D['name']}_{n.lower()}_bumper_tpu.stl")
         pr = CK.printed(nd, sp, pb)
+        for p_, ok_ in ((pn, vn == "PASS"), (pb, pr.get("solid_check") == "PASS")):
+            if not ok_:                     # the gate: a file that does not PASS is not saved
+                os.remove(p_)
         out.append(dict(node=n, node_file=os.path.relpath(pn, DR.ROOT), node_solid_check=vn, node_line=ln,
                         node_mass_g=round(node.volume() * BU.RHO_PCTG * 1e-3, 2), node_extent_mm=np.round(tn.extents, 1).tolist(),
                         sockets=vents, bumper=pr, bumper_mass_g=round(BU.mass(nd, sp), 2), spec={k: v_ for k, v_ in sp.items()},
@@ -94,7 +97,15 @@ def main():
             nd = D["nodes"]["T0"]
             r["section_T0"] = BU.section(nd, rule(D, nd))
         pick = [r for r in rows if r["pick"]][0]
+        sp0 = ST.VARIANTS[pick["variant"]][2](D, D["nodes"]["T0"])
+        g = BU.screw_geo(sp0)
+        nb = len(D["nodes"])
         res["drones"][d] = dict(pick=pick["variant"], pick_why=pick["why"], rows=rows,
+                                hardware=dict(count=nb, screw=f"{sp0['screw']} x {g['screw_L']:g} button head ISO 7380, A2 steel (E)",
+                                              washer=f"{sp0['screw']} wide washer {g['washer_od']:g} x {g['washer_t']:g} (E)",
+                                              insert=f"{sp0['screw']} brass heat-set insert, {g['insert_L']:g} long, pilot {g['pilot_d']:g} x "
+                                                     f"{g['insert_L'] + 1.0:g} deep (E)",
+                                              grams_per_bumper=g["hw_g"], note="one set per bumper"),
                                 coupons=coupons(D, pick["variant"]),
                                 today=dict(mass_total_g=D["A"]["mass_total_g"], note="the build as merged (R0 dome included)"))
         print(d, "pick", pick["variant"], pick["t4"], pick["drone_change_g"], flush=True)
