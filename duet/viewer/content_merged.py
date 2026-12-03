@@ -40,6 +40,22 @@ def cost(drone):
     return s
 
 
+def ends_xyz(drone, ends, rod):
+    """rod ends as two xyz points: given as points, or as node names looked up in the frame"""
+    if ends and all(isinstance(e, (list, tuple)) for e in ends):
+        return ends
+    F = json.load(open(f"/home/user/nox/duet/{drone}/{drone}_duet.frame.json"))
+    names, N = F.get("node_names") or [], F["nodes"]
+    def find(n):
+        n = str(n).replace("node ", "").strip()
+        for i, m in enumerate(names):
+            if m == n or n in str(m).split("+"):
+                return [round(v, 1) for v in N[i]]
+        return None
+    pts = [find(e) for e in (ends or str(rod or "").split("-"))]
+    return pts if len(pts) == 2 and all(pts) else None
+
+
 items = []
 for drone, name in (("scout", "Scout"), ("overseer", "Overseer")):
     M = ld(f"{R}/{drone}_merged_rods.json")
@@ -50,7 +66,7 @@ for drone, name in (("scout", "Scout"), ("overseer", "Overseer")):
     items.append(dict(
         name=name, lines=lines(drone),
         rods=[dict(rod=i.get("rod"), exposed=i.get("exposed_mm"), centre=i.get("centre_mm"), into=i.get("merged_into"),
-                   grams=i.get("carbon_g_removed"), ends=i.get("ends")) for i in its],
+                   grams=i.get("carbon_g_removed"), ends=ends_xyz(drone, i.get("ends"), i.get("rod"))) for i in its],
         bodies=[dict(name=b.get("name"), size=b.get("size_mm"), grams=b.get("grams"), solid=b.get("solid"),
                      impact=b.get("impact_point")) for b in bodies],
         before=M.get("mass_before_g"), after=M.get("mass_after_g"), cost=cost(drone), note=M.get("note")))
