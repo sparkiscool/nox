@@ -165,7 +165,7 @@ def readme(o):
           "The core is " + " x ".join(str(x) for x in next((r["size_mm"] for r in o["files"] if r["name"] == "core"), [])) +
           " on the 180 bed: centre it, alone on its plate, no brim.", ""]
     for mat, fs in sorted({r["material"]: [x for x in o["files"] if x["material"] == r["material"]] for r in o["files"]}.items()):
-        small = [os.path.basename(x["file"]) for x in fs if x["bed_contact_mm2"] < 400]
+        small = [os.path.basename(x["file"]) for x in fs if x["bed_contact_mm2"] < 400 and x["name"] != "core"]   # the core fills the bed: no brim
         g = sum(x["grams"] * x["qty"] for x in fs)
         L += [f"## Slicing prompt: {mat}", "", "```",
               "Print and slicing session (opus, medium, computer control on the laptop). In the nox clone: git fetch, check out "
@@ -183,7 +183,7 @@ def readme(o):
                  + (f", brim 5 mm on {', '.join(small)} (bed contact under 400 mm2)" if small else "")
                  + ". Solid parts: 6 wall loops, 100 % infill, 5 top and 5 bottom layers, 0.16 to 0.20 mm layers"
                  + (", hardened nozzle" if "CF" in mat else "")
-                 + (". The core alone on its plate, centred (179 mm long)" if any(x["name"] == "core" for x in fs) else "") + ".")
+                 + (". The core alone on its plate, centred, no brim (" + str(next(x["size_mm"][0] for x in fs if x["name"] == "core")) + " mm long on the 180 bed)" if any(x["name"] == "core" for x in fs) else "") + ".")
               + " Arrange as many per plate as fit.",
               "Ctrl+R slice; report time, filament g, support g per plate (over about 25 % of a part's mass: stop and tell Spark). "
               "Check the sockets and screw holes stay free of support.",
