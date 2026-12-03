@@ -1,0 +1,676 @@
+{
+ "name": "B1",
+ "engine": "noxen d9773ad topo v2 (duet/topo copy)",
+ "solid_ok": true,
+ "solid": {
+  "bodies_plain": 1,
+  "specks_plain": 0,
+  "bodies_eroded": 1,
+  "eroded_volumes_mm3": [
+   3435.0
+  ],
+  "sealed_voids": [],
+  "inner_shells": [],
+  "necks": [],
+  "drawn_not_in_main": [],
+  "thin_walls": [],
+  "thin_allowed": [],
+  "acute_edges": 0,
+  "ok": true
+ },
+ "function_check": {
+  "skin_mm3": 3416.3,
+  "skin_missing_mm3": 0.0,
+  "in_cuts_mm3": -0.0,
+  "outside_env_mm3": 0.0,
+  "ok": true
+ },
+ "strength": {
+  "rows": [
+   {
+    "case": "corner hit 35 g on UB1 alone, dir (-0.00 +0.92 -0.38)",
+    "cls": "crash",
+    "inlayer": 0.062,
+    "across": 0.054,
+    "at": [
+     -8.8,
+     112.8,
+     66.8
+    ]
+   },
+   {
+    "case": "corner hit 35 g on UB7 alone, dir (+0.94 +0.00 -0.34)",
+    "cls": "crash",
+    "inlayer": 0.072,
+    "across": 0.088,
+    "at": [
+     -8.8,
+     112.8,
+     68.3
+    ]
+   },
+   {
+    "case": "crash 35 g dir (+0.00 +1.00 +0.00) on UT0-UT2-UB1",
+    "cls": "crash",
+    "inlayer": 0.037,
+    "across": 0.034,
+    "at": [
+     -8.8,
+     112.8,
+     68.3
+    ]
+   },
+   {
+    "case": "crash 35 g dir (+0.00 +0.00 -1.00) on UB1-UB5-UB7-UB0-UB6-UB3-UB4-UB2",
+    "cls": "crash",
+    "inlayer": 0.039,
+    "across": 0.056,
+    "at": [
+     -8.8,
+     117.3,
+     75.8
+    ]
+   },
+   {
+    "case": "corner hit 35 g on UB0 alone, dir (+0.68 +0.68 -0.28)",
+    "cls": "crash",
+    "inlayer": 0.033,
+    "across": 0.029,
+    "at": [
+     7.7,
+     118.8,
+     75.8
+    ]
+   },
+   {
+    "case": "crash 35 g dir (+1.00 +0.00 +0.00) on UB7-UT0-UT6",
+    "cls": "crash",
+    "inlayer": 0.05,
+    "across": 0.056,
+    "at": [
+     -8.8,
+     114.3,
+     66.8
+    ]
+   },
+   {
+    "case": "corner hit 35 g on UB2 alone, dir (-0.68 +0.68 -0.28)",
+    "cls": "crash",
+    "inlayer": 0.039,
+    "across": 0.042,
+    "at": [
+     -8.8,
+     117.3,
+     75.8
+    ]
+   },
+   {
+    "case": "crash 35 g dir (+0.00 +0.00 +1.00) on UT0-UT2-UT4-UT6",
+    "cls": "crash",
+    "inlayer": 0.035,
+    "across": 0.034,
+    "at": [
+     -8.8,
+     118.8,
+     66.8
+    ]
+   }
+  ],
+  "worst": 0.088,
+  "worst_case": "corner hit 35 g on UB7 alone, dir (+0.94 +0.00 -0.34)",
+  "worst_at": [
+   -8.8,
+   112.8,
+   68.3
+  ],
+  "ok": true
+ },
+ "mass_g": 8.33,
+ "watertight": true,
+ "export": {
+  "faces_in": 60466,
+  "degenerate": 0,
+  "folded": 0,
+  "caps_split": 2,
+  "pinch_vertices": 0,
+  "caps_left": 0,
+  "dropped_shells": [],
+  "n_dropped_shells": 0,
+  "bodies": 1,
+  "open_kept": [],
+  "faces": 60466,
+  "boundary_edges": 0,
+  "nonmanifold_edges": 0,
+  "watertight": true,
+  "simplified": true,
+  "first_pass": {
+   "degenerate": 122,
+   "folded": 2,
+   "caps_split": 7,
+   "caps_left": 2,
+   "watertight": true,
+   "faces": 73716,
+   "n_dropped_shells": 1,
+   "dropped_shells": [
+    {
+     "faces": 20,
+     "mm3": 0.0,
+     "closed": true
+    }
+   ]
+  },
+  "volume_mm3": 6774.5,
+  "exact_mm3": 6774.4
+ },
+ "bodies": {
+  "bodies_raw": 1,
+  "dropped_specks_mm3": [],
+  "cavities_mm3": [],
+  "bodies": 1
+ },
+ "volume_mm3": 6774.4,
+ "drawn_g": 7.54,
+ "export_cleanup": {
+  "pitch": 0.25,
+  "erode_mm": 0.9,
+  "core_limit_mm3": 10.0,
+  "specks_mm3": [
+   0.016,
+   0.016,
+   0.016,
+   0.016,
+   0.016
+  ],
+  "slivers": [],
+  "kept_walls": [],
+  "removed_mm3": 0.12,
+  "specks": 5,
+  "posed": "bed_mirror",
+  "rounds": 2,
+  "z_shift": -54.54454580710665
+ },
+ "memory_build": [
+  {
+   "estimate_gb": 0.95,
+   "parts": {
+    "held": 0.26,
+    "gate": 0.13,
+    "mesh": 0.69
+   },
+   "limit_gb": 14.0,
+   "gate_cells": 3036880,
+   "bounds_mm": [
+    37.3,
+    33.0,
+    35.1
+   ],
+   "faces": 123312,
+   "when": "before the export cleanup",
+   "cleanup_gb": 0.49,
+   "measured_gb": 0.49
+  },
+  {
+   "estimate_gb": 0.41,
+   "parts": {
+    "held": 0.28,
+    "gate": 0.13,
+    "mesh": 0.0
+   },
+   "limit_gb": 14.0,
+   "gate_cells": 3036880,
+   "bounds_mm": [
+    37.3,
+    33.0,
+    35.1
+   ],
+   "faces": 0,
+   "when": "before the solid check",
+   "measured_gb": 0.68
+  }
+ ],
+ "stl": "B1.stl",
+ "view_stl": "B1_view.stl",
+ "view_faces": 60466,
+ "preview": null,
+ "layout": {
+  "settings": {
+   "min_member_mm": 6.25,
+   "eta": [
+    0.75,
+    0.5,
+    0.25
+   ],
+   "betas": [
+    1,
+    2,
+    4,
+    8,
+    16,
+    32
+   ],
+   "penal": 3.0,
+   "emin": 1e-06,
+   "pmean": 6.0,
+   "tie_weight": 0.5,
+   "conn_ratio": 20.0,
+   "robust_gamma": 0.0,
+   "local_w": 0.0,
+   "smooth_cells": 0.6,
+   "tie_moments": true,
+   "tie_min_cells": 4,
+   "move": 0.1,
+   "min_stage": 10,
+   "max_stage": 35,
+   "grey_stop": 0.02,
+   "vol_gain": 0.3,
+   "geometric": false,
+   "geo_margin": 0.05,
+   "geo_beta": 16.0,
+   "geo_eps": 0.0,
+   "erosion": "masked",
+   "gate_ties": true,
+   "gate_thin_mm": 2.0,
+   "case_norm": "solid",
+   "held_ties": true,
+   "gate_member": true,
+   "collar_mm": 0.0,
+   "finish": "organic",
+   "skin_mm": 2.8,
+   "fillet_mm": 2.5,
+   "skin_round_mm": 1.0,
+   "reach_check": "raise",
+   "audit": "warn",
+   "auto_sym": true,
+   "near_sym": false,
+   "backend": "direct",
+   "early_beta": 4,
+   "early_k": 3.0,
+   "nominal_hold": true,
+   "hold_beta": 4.0,
+   "hold_proj_beta": 32.0,
+   "hold_tol": 0.05,
+   "hold_p": 8.0,
+   "hold_q": 3.0,
+   "hold_damp": 0.5,
+   "hold_floor": 0.5,
+   "hold_stiff": true,
+   "hold_eroded": true,
+   "hold_stage": 50,
+   "no_cavity": true,
+   "cavity_ratio": 5.0,
+   "cavity_ks": 0.0001,
+   "cavity_p": 8.0,
+   "cavity_on": 0.5,
+   "mg_tol": 1e-05,
+   "time_limit_s": 3600.0,
+   "mem_limit_gb": 14.0,
+   "build_pitch": 0.0,
+   "checkpoint_every": 10,
+   "export_pose": "bed_mirror"
+  },
+  "R_mm": 6.44256687412536,
+  "R_cells": 4.29504458275024,
+  "calibration": {
+   "rod": 0.9701102250255644,
+   "plate": 0.8809289894691206,
+   "erode": 0.26588526507976606,
+   "dilate": 0.2668852650798993,
+   "rod_input": 1.2608727148268373,
+   "plate_input": 0.8849130530977847
+  },
+  "volfrac": 0.03626067497830753,
+  "nd": 3244,
+  "sym_axes": [],
+  "n_real": 8,
+  "n_ties": 0,
+  "backend": "direct",
+  "iterations": 155,
+  "stopped": "max_stage",
+  "checks": [
+   {
+    "it": 35,
+    "beta": 4.0,
+    "worst": 0.108,
+    "worst_case": "corner hit 35 g on UB7 alone, dir (+0.94 +0.00 -0.34)"
+   },
+   {
+    "it": 70,
+    "beta": 8.0,
+    "worst": 0.107,
+    "worst_case": "corner hit 35 g on UB7 alone, dir (+0.94 +0.00 -0.34)"
+   },
+   {
+    "it": 105,
+    "beta": 16.0,
+    "worst": 0.101,
+    "worst_case": "corner hit 35 g on UB7 alone, dir (+0.94 +0.00 -0.34)"
+   }
+  ],
+  "hold": {
+   "started_it": 35,
+   "beta": 4.0,
+   "index": 0.108,
+   "ref_built": 0.078,
+   "cases": {
+    "corner hit 35 g on UB1 alone, dir (-0.00 +0.92 -0.38)": 0.073,
+    "corner hit 35 g on UB7 alone, dir (+0.94 +0.00 -0.34)": 0.108,
+    "crash 35 g dir (+0.00 +1.00 +0.00) on UT0-UT2-UB1": 0.042,
+    "crash 35 g dir (+0.00 +0.00 -1.00) on UB1-UB5-UB7-UB0-UB6-UB3-UB4-UB2": 0.039,
+    "corner hit 35 g on UB0 alone, dir (+0.68 +0.68 -0.28)": 0.043,
+    "crash 35 g dir (+1.00 +0.00 +0.00) on UB7-UT0-UT6": 0.071,
+    "corner hit 35 g on UB2 alone, dir (-0.68 +0.68 -0.28)": 0.044,
+    "crash 35 g dir (+0.00 +0.00 +1.00) on UT0-UT2-UT4-UT6": 0.039
+   }
+  },
+  "cavity": {
+   "last": 0.5447355451627478,
+   "ratio": 5.0,
+   "T0": 24.061647909935196,
+   "row": false
+  },
+  "formulation": "v2: real loads + connectivity row",
+  "conn_ratio": 20.0,
+  "conn_last": null,
+  "conn_bodies": 0,
+  "conn_hub": 1,
+  "robust_gamma": null,
+  "robust_last": null,
+  "robust_cases": 0
+ },
+ "grid": {
+  "name": "B1",
+  "h": 1.5,
+  "shape": [
+   32,
+   40,
+   32
+  ],
+  "origin": [
+   -27.5796,
+   89.5795,
+   48.0045
+  ],
+  "cells": 40960,
+  "design": 3244,
+  "drawn": 1821,
+  "cases": [
+   "corner hit 35 g on UB1 alone, dir (-0.00 +0.92 -0.38)",
+   "corner hit 35 g on UB7 alone, dir (+0.94 +0.00 -0.34)",
+   "crash 35 g dir (+0.00 +1.00 +0.00) on UT0-UT2-UB1",
+   "crash 35 g dir (+0.00 +0.00 -1.00) on UB1-UB5-UB7-UB0-UB6-UB3-UB4-UB2",
+   "corner hit 35 g on UB0 alone, dir (+0.68 +0.68 -0.28)",
+   "crash 35 g dir (+1.00 +0.00 +0.00) on UB7-UT0-UT6",
+   "corner hit 35 g on UB2 alone, dir (-0.68 +0.68 -0.28)",
+   "crash 35 g dir (+0.00 +0.00 +1.00) on UT0-UT2-UT4-UT6"
+  ],
+  "supports": [
+   "default"
+  ]
+ },
+ "build_s": 49.3,
+ "layout_s": 2026,
+ "peak_gb": 0.650856,
+ "memory": {
+  "estimate_gb": 0.63,
+  "parts": {
+   "held": 0.29,
+   "factor": 0.1,
+   "assembly": 0.05,
+   "block": 0.17,
+   "energies": 0.01
+  },
+  "limit_gb": 14.0,
+  "cases": 8,
+  "active_dofs": 20970,
+  "backend": "direct",
+  "block": 64,
+  "build": {
+   "estimate_gb": 0.53,
+   "parts": {
+    "held": 0.29,
+    "gate": 0.24,
+    "mesh": 0.0
+   },
+   "limit_gb": 14.0,
+   "gate_cells": 5677666,
+   "bounds_mm": [
+    40.7,
+    46.5,
+    43.3
+   ],
+   "faces": 0,
+   "when": "from the envelope"
+  },
+  "peak_it1_gb": 0.62
+ },
+ "early": {
+  "rows": [
+   {
+    "case": "corner hit 35 g on UB1 alone, dir (-0.00 +0.92 -0.38)",
+    "cls": "crash",
+    "inlayer": 0.073,
+    "across": 0.058,
+    "at": [
+     -8.8,
+     114.3,
+     66.8
+    ]
+   },
+   {
+    "case": "corner hit 35 g on UB7 alone, dir (+0.94 +0.00 -0.34)",
+    "cls": "crash",
+    "inlayer": 0.088,
+    "across": 0.108,
+    "at": [
+     -8.8,
+     114.3,
+     66.8
+    ]
+   },
+   {
+    "case": "crash 35 g dir (+0.00 +1.00 +0.00) on UT0-UT2-UB1",
+    "cls": "crash",
+    "inlayer": 0.042,
+    "across": 0.037,
+    "at": [
+     -8.8,
+     112.8,
+     68.3
+    ]
+   },
+   {
+    "case": "crash 35 g dir (+0.00 +0.00 -1.00) on UB1-UB5-UB7-UB0-UB6-UB3-UB4-UB2",
+    "cls": "crash",
+    "inlayer": 0.039,
+    "across": 0.038,
+    "at": [
+     -8.8,
+     117.3,
+     66.8
+    ]
+   },
+   {
+    "case": "corner hit 35 g on UB0 alone, dir (+0.68 +0.68 -0.28)",
+    "cls": "crash",
+    "inlayer": 0.043,
+    "across": 0.028,
+    "at": [
+     6.2,
+     118.8,
+     77.3
+    ]
+   },
+   {
+    "case": "crash 35 g dir (+1.00 +0.00 +0.00) on UB7-UT0-UT6",
+    "cls": "crash",
+    "inlayer": 0.063,
+    "across": 0.071,
+    "at": [
+     -8.8,
+     114.3,
+     66.8
+    ]
+   },
+   {
+    "case": "corner hit 35 g on UB2 alone, dir (-0.68 +0.68 -0.28)",
+    "cls": "crash",
+    "inlayer": 0.044,
+    "across": 0.023,
+    "at": [
+     -8.8,
+     117.3,
+     66.8
+    ]
+   },
+   {
+    "case": "crash 35 g dir (+0.00 +0.00 +1.00) on UT0-UT2-UT4-UT6",
+    "cls": "crash",
+    "inlayer": 0.039,
+    "across": 0.037,
+    "at": [
+     -8.8,
+     117.3,
+     66.8
+    ]
+   }
+  ],
+  "worst": 0.108,
+  "worst_case": "corner hit 35 g on UB7 alone, dir (+0.94 +0.00 -0.34)",
+  "worst_at": [
+   -8.8,
+   114.3,
+   66.8
+  ],
+  "ok": true,
+  "beta": 4.0,
+  "iteration": 35,
+  "max_worst": 0.5,
+  "k": 3.0
+ },
+ "field": {
+  "worst": 0.1,
+  "worst_case": "corner hit 35 g on UB7 alone, dir (+0.94 +0.00 -0.34)",
+  "worst_at": [
+   -8.8,
+   114.3,
+   66.8
+  ],
+  "beta": 32.0,
+  "iteration": 155
+ },
+ "gen_cm3": 0.397,
+ "h": 1.5,
+ "audit": {
+  "solid_ok": [],
+  "drawn_share": 0.36,
+  "load_room": [],
+  "bodies": [
+   {
+    "id": 1,
+    "cells": 1821,
+    "inscribed_mm": 5.2,
+    "touches_cut": true,
+    "touches_support": true,
+    "loaded": true,
+    "room": 0.45,
+    "room_depth_mm": 24.0,
+    "at": [
+     -4.2,
+     117.9,
+     73.2
+    ],
+    "core_mm": 3.7,
+    "free_cells": 1821,
+    "share_of_drawn": 1.0
+   }
+  ],
+  "lone_posts": [],
+  "envelope_waste": 0.0,
+  "plate": {
+   "L_mm": 45.0,
+   "W_mm": 40.5,
+   "H_mm": 42.0,
+   "fits": true
+  },
+  "drawn_thin": [],
+  "drawn_walls": [],
+  "bed": {
+   "build": "+z",
+   "drawn_mm2": 0.0,
+   "room_mm2": 0.4,
+   "min_mm2": null
+  },
+  "parity": [],
+  "paths": [],
+  "path_riders": [],
+  "neighbours": [],
+  "fit_sizes": {
+   "recorded": false,
+   "declared": [],
+   "refused": []
+  },
+  "held_load": [],
+  "interface_case": [],
+  "cell_thick": [],
+  "cases": 8,
+  "supports": 1,
+  "fails": [
+   "drawn_share: drawn solid is 36% of the part volume (limit 30 %). Attachments only: pads, collars, seats. Remove the drawn blocks and let the engine grow the body."
+  ],
+  "room_full": {
+   "worst": 0.05,
+   "worst_case": "corner hit 35 g on UB7 alone, dir (+0.94 +0.00 -0.34)",
+   "worst_at": [
+    9.2,
+    121.8,
+    84.8
+   ],
+   "budget_share": 0.036,
+   "thinned": 1.38,
+   "max_worst": 0.5,
+   "fin_cells": 302,
+   "worst_in_fin": true,
+   "fin": {
+    "cells": 129,
+    "lo": [
+     -23.1,
+     110.6,
+     70.5
+    ],
+    "hi": [
+     11.4,
+     130.1,
+     93.0
+    ]
+   }
+  }
+ },
+ "fmm_path": "scipy_edt_fallback",
+ "factor": "splu (scipy; pypardiso not installed)",
+ "setup_hash": "410505d64933",
+ "pass_": "pass6",
+ "print_build_axis": "+z (print frame)",
+ "print_down_drone": [
+  -0.317,
+  -0.7891,
+  -0.5261
+ ],
+ "R_drone_to_print": [
+  [
+   0.934131637,
+   -0.163943655,
+   -0.317049781
+  ],
+  [
+   -0.163943655,
+   0.591950965,
+   -0.789123902
+  ],
+  [
+   0.317049781,
+   0.789123902,
+   0.526082601
+  ]
+ ],
+ "total_s": 2075
+}

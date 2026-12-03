@@ -1,0 +1,638 @@
+{
+ "name": "pod1",
+ "engine": "noxen d9773ad topo v2 (duet/topo copy)",
+ "solid_ok": false,
+ "solid": {
+  "bodies_plain": 1,
+  "specks_plain": 0,
+  "bodies_eroded": 2,
+  "eroded_volumes_mm3": [
+   867.2,
+   290.7
+  ],
+  "sealed_voids": [],
+  "inner_shells": [],
+  "necks": [],
+  "drawn_not_in_main": [
+   {
+    "body": "0",
+    "share": 0.742,
+    "erode_mm": 0.9,
+    "at": [
+     72.0,
+     -72.0,
+     -1.6
+    ],
+    "mm3": 290.67
+   },
+   {
+    "body": "0.0",
+    "share": 0.0,
+    "erode_mm": 1.0,
+    "at": [
+     72.0,
+     -72.0,
+     -1.5
+    ],
+    "mm3": 137.73
+   }
+  ],
+  "thin_walls": [],
+  "thin_allowed": [],
+  "acute_edges": 0,
+  "ok": false
+ },
+ "function_check": {
+  "skin_mm3": 1503.0,
+  "skin_missing_mm3": 0.0,
+  "in_cuts_mm3": 0.0,
+  "outside_env_mm3": 0.0,
+  "ok": true
+ },
+ "strength": {
+  "rows": [
+   {
+    "case": "corner hit 35 g on UB7 alone, dir (+0.94 +0.00 -0.34)",
+    "cls": "crash",
+    "inlayer": 0.479,
+    "across": 0.32,
+    "at": [
+     69.9,
+     -72.0,
+     4.7
+    ]
+   },
+   {
+    "case": "corner hit 35 g on UB0 alone, dir (+0.68 +0.68 -0.28)",
+    "cls": "crash",
+    "inlayer": 0.243,
+    "across": 0.123,
+    "at": [
+     69.9,
+     -72.0,
+     4.7
+    ]
+   },
+   {
+    "case": "crash 35 g dir (+1.00 +0.00 +0.00) on UB7-UT0-UT6",
+    "cls": "crash",
+    "inlayer": 0.252,
+    "across": 0.186,
+    "at": [
+     69.9,
+     -72.0,
+     4.7
+    ]
+   },
+   {
+    "case": "corner hit 35 g on UT0 alone, dir (+0.68 +0.68 +0.28)",
+    "cls": "crash",
+    "inlayer": 0.121,
+    "across": 0.097,
+    "at": [
+     72.3,
+     -67.2,
+     3.5
+    ]
+   },
+   {
+    "case": "corner hit 35 g on UB6 alone, dir (+0.68 -0.68 -0.28)",
+    "cls": "crash",
+    "inlayer": 0.129,
+    "across": 0.076,
+    "at": [
+     72.3,
+     -67.2,
+     3.5
+    ]
+   },
+   {
+    "case": "corner hit 35 g on UT6 alone, dir (+0.68 -0.68 +0.28)",
+    "cls": "crash",
+    "inlayer": 0.077,
+    "across": 0.079,
+    "at": [
+     71.1,
+     -69.6,
+     3.5
+    ]
+   },
+   {
+    "case": "max thrust 9.6 N + yaw 0.12 Nm",
+    "cls": "flight",
+    "inlayer": 0.415,
+    "across": 0.409,
+    "at": [
+     67.5,
+     -70.8,
+     1.1
+    ]
+   },
+   {
+    "case": "motor vibration 30 g + hover thrust",
+    "cls": "vibration",
+    "inlayer": 0.293,
+    "across": 0.503,
+    "at": [
+     69.9,
+     -69.6,
+     1.1
+    ]
+   }
+  ],
+  "worst": 0.503,
+  "worst_case": "motor vibration 30 g + hover thrust",
+  "worst_at": [
+   69.9,
+   -69.6,
+   1.1
+  ],
+  "ok": false,
+  "fail": "the hold was released for the gate and the part was built weaker than the checked design: 'motor vibration 30 g + hover thrust' built 0.50, 4.37x its beta-4 0.12 (limit 0.24) and 3 more case(s); over 1.05x is a FAIL: raise gen_cm3 or open the room so the budget buys the strength and the joints"
+ },
+ "mass_g": 4.03,
+ "watertight": true,
+ "export": {
+  "faces_in": 49204,
+  "degenerate": 0,
+  "folded": 0,
+  "caps_split": 0,
+  "pinch_vertices": 0,
+  "caps_left": 0,
+  "dropped_shells": [],
+  "n_dropped_shells": 0,
+  "bodies": 1,
+  "open_kept": [],
+  "faces": 49204,
+  "boundary_edges": 0,
+  "nonmanifold_edges": 0,
+  "watertight": true,
+  "simplified": true,
+  "first_pass": {
+   "degenerate": 188,
+   "folded": 14,
+   "caps_split": 22,
+   "caps_left": 2,
+   "watertight": true,
+   "faces": 61148,
+   "n_dropped_shells": 1,
+   "dropped_shells": [
+    {
+     "faces": 4,
+     "mm3": 0.0,
+     "closed": true
+    }
+   ]
+  },
+  "volume_mm3": 3276.8,
+  "exact_mm3": 3276.7
+ },
+ "bodies": {
+  "bodies_raw": 3,
+  "dropped_specks_mm3": [
+   0.0
+  ],
+  "cavities_mm3": [
+   0.0
+  ],
+  "bodies": 1
+ },
+ "volume_mm3": 3276.7,
+ "drawn_g": 3.94,
+ "export_cleanup": {
+  "pitch": 0.25,
+  "erode_mm": 0.9,
+  "core_limit_mm3": 10.0,
+  "specks_mm3": [
+   0.016,
+   0.016
+  ],
+  "slivers": [],
+  "kept_walls": [],
+  "removed_mm3": 0.06,
+  "specks": 2,
+  "posed": "bed_mirror",
+  "rounds": 2,
+  "z_shift": 2.799999952316284
+ },
+ "memory_build": [
+  {
+   "estimate_gb": 0.76,
+   "parts": {
+    "held": 0.25,
+    "gate": 0.04,
+    "mesh": 0.51
+   },
+   "limit_gb": 14.0,
+   "gate_cells": 882750,
+   "bounds_mm": [
+    26.4,
+    25.6,
+    17.7
+   ],
+   "faces": 92020,
+   "when": "before the export cleanup",
+   "cleanup_gb": 0.45,
+   "measured_gb": 0.5
+  },
+  {
+   "estimate_gb": 0.3,
+   "parts": {
+    "held": 0.26,
+    "gate": 0.04,
+    "mesh": 0.0
+   },
+   "limit_gb": 14.0,
+   "gate_cells": 882750,
+   "bounds_mm": [
+    26.4,
+    25.6,
+    17.7
+   ],
+   "faces": 0,
+   "when": "before the solid check",
+   "measured_gb": 0.64
+  }
+ ],
+ "stl": "pod1.stl",
+ "view_stl": "pod1_view.stl",
+ "view_faces": 49204,
+ "preview": null,
+ "layout": {
+  "settings": {
+   "min_member_mm": 6.25,
+   "eta": [
+    0.75,
+    0.5,
+    0.25
+   ],
+   "betas": [
+    1,
+    2,
+    4,
+    8,
+    16,
+    32
+   ],
+   "penal": 3.0,
+   "emin": 1e-06,
+   "pmean": 6.0,
+   "tie_weight": 0.5,
+   "conn_ratio": 20.0,
+   "robust_gamma": 0.0,
+   "local_w": 0.0,
+   "smooth_cells": 0.6,
+   "tie_moments": true,
+   "tie_min_cells": 4,
+   "move": 0.1,
+   "min_stage": 2,
+   "max_stage": 2,
+   "grey_stop": 0.02,
+   "vol_gain": 0.3,
+   "geometric": false,
+   "geo_margin": 0.05,
+   "geo_beta": 16.0,
+   "geo_eps": 0.0,
+   "erosion": "masked",
+   "gate_ties": true,
+   "gate_thin_mm": 2.0,
+   "case_norm": "solid",
+   "held_ties": true,
+   "gate_member": true,
+   "collar_mm": 0.0,
+   "finish": "organic",
+   "skin_mm": 2.8,
+   "fillet_mm": 2.5,
+   "skin_round_mm": 1.0,
+   "reach_check": "raise",
+   "audit": "warn",
+   "auto_sym": true,
+   "near_sym": false,
+   "backend": "direct",
+   "early_beta": 0,
+   "early_k": 3.0,
+   "nominal_hold": true,
+   "hold_beta": 4.0,
+   "hold_proj_beta": 32.0,
+   "hold_tol": 0.05,
+   "hold_p": 8.0,
+   "hold_q": 3.0,
+   "hold_damp": 0.5,
+   "hold_floor": 0.5,
+   "hold_stiff": true,
+   "hold_eroded": true,
+   "hold_stage": 2,
+   "no_cavity": true,
+   "cavity_ratio": 5.0,
+   "cavity_ks": 0.0001,
+   "cavity_p": 8.0,
+   "cavity_on": 0.5,
+   "mg_tol": 1e-05,
+   "time_limit_s": 14400,
+   "mem_limit_gb": 14.0,
+   "build_pitch": 0.0,
+   "checkpoint_every": 10,
+   "export_pose": "bed_mirror"
+  },
+  "R_mm": 6.44256687412536,
+  "R_cells": 5.3688057284378,
+  "calibration": {
+   "rod": 0.9701102250255644,
+   "plate": 0.8809289894691206,
+   "erode": 0.26588526507976606,
+   "dilate": 0.2668852650798993,
+   "rod_input": 1.2608727148268373,
+   "plate_input": 0.8849130530977847
+  },
+  "volfrac": 0.07595427059712775,
+  "nd": 3430,
+  "sym_axes": [],
+  "n_real": 8,
+  "n_ties": 0,
+  "backend": "direct",
+  "iterations": 10,
+  "stopped": "grey",
+  "checks": [
+   {
+    "it": 2,
+    "beta": 4.0,
+    "worst": 0.454,
+    "worst_case": "max thrust 9.6 N + yaw 0.12 Nm"
+   },
+   {
+    "it": 4,
+    "beta": 8.0,
+    "worst": 0.458,
+    "worst_case": "max thrust 9.6 N + yaw 0.12 Nm"
+   },
+   {
+    "it": 6,
+    "beta": 16.0,
+    "worst": 0.458,
+    "worst_case": "max thrust 9.6 N + yaw 0.12 Nm"
+   }
+  ],
+  "hold": {
+   "started_it": 2,
+   "beta": 4.0,
+   "index": 0.454,
+   "ref_built": 0.403,
+   "cases": {
+    "corner hit 35 g on UB7 alone, dir (+0.94 +0.00 -0.34)": 0.399,
+    "corner hit 35 g on UB0 alone, dir (+0.68 +0.68 -0.28)": 0.212,
+    "crash 35 g dir (+1.00 +0.00 +0.00) on UB7-UT0-UT6": 0.209,
+    "corner hit 35 g on UT0 alone, dir (+0.68 +0.68 +0.28)": 0.096,
+    "corner hit 35 g on UB6 alone, dir (+0.68 -0.68 -0.28)": 0.091,
+    "corner hit 35 g on UT6 alone, dir (+0.68 -0.68 +0.28)": 0.069,
+    "max thrust 9.6 N + yaw 0.12 Nm": 0.454,
+    "motor vibration 30 g + hover thrust": 0.115
+   },
+   "released_it": 8,
+   "why": "the solid check failed with the hold on (built index 0.503)",
+   "failed": {
+    "worst": 0.503,
+    "mass_g": 4.03
+   },
+   "released_fail": "the hold was released for the gate and the part was built weaker than the checked design: 'motor vibration 30 g + hover thrust' built 0.50, 4.37x its beta-4 0.12 (limit 0.24) and 3 more case(s); over 1.05x is a FAIL: raise gen_cm3 or open the room so the budget buys the strength and the joints"
+  },
+  "cavity": {
+   "last": 4.874808006439055,
+   "ratio": 5.0,
+   "T0": 6.322033073696611,
+   "row": true
+  },
+  "formulation": "v2: real loads + connectivity row",
+  "conn_ratio": 20.0,
+  "conn_last": 648.7044611054905,
+  "conn_bodies": 1,
+  "conn_hub": 1,
+  "robust_gamma": null,
+  "robust_last": null,
+  "robust_cases": 0
+ },
+ "grid": {
+  "name": "pod1",
+  "h": 1.2,
+  "shape": [
+   32,
+   32,
+   24
+  ],
+  "origin": [
+   52.4673,
+   -90.5837,
+   -7.9468
+  ],
+  "cells": 24576,
+  "design": 3427,
+  "drawn": 1834,
+  "cases": [
+   "corner hit 35 g on UB7 alone, dir (+0.94 +0.00 -0.34)",
+   "corner hit 35 g on UB0 alone, dir (+0.68 +0.68 -0.28)",
+   "crash 35 g dir (+1.00 +0.00 +0.00) on UB7-UT0-UT6",
+   "corner hit 35 g on UT0 alone, dir (+0.68 +0.68 +0.28)",
+   "corner hit 35 g on UB6 alone, dir (+0.68 -0.68 -0.28)",
+   "corner hit 35 g on UT6 alone, dir (+0.68 -0.68 +0.28)",
+   "max thrust 9.6 N + yaw 0.12 Nm",
+   "motor vibration 30 g + hover thrust"
+  ],
+  "supports": [
+   "default",
+   "sockets"
+  ]
+ },
+ "build_s": 52.1,
+ "layout_s": 349,
+ "peak_gb": 1.072196,
+ "memory": {
+  "estimate_gb": 0.57,
+  "parts": {
+   "held": 0.27,
+   "factor": 0.11,
+   "assembly": 0.06,
+   "block": 0.12,
+   "energies": 0.01
+  },
+  "limit_gb": 14.0,
+  "cases": 8,
+  "active_dofs": 23142,
+  "backend": "direct",
+  "block": 64,
+  "build": {
+   "estimate_gb": 0.36,
+   "parts": {
+    "held": 0.27,
+    "gate": 0.09,
+    "mesh": 0.0
+   },
+   "limit_gb": 14.0,
+   "gate_cells": 2033080,
+   "bounds_mm": [
+    33.8,
+    33.2,
+    25.3
+   ],
+   "faces": 0,
+   "when": "from the envelope"
+  },
+  "peak_it1_gb": 0.78
+ },
+ "early": null,
+ "field": {
+  "worst": 0.458,
+  "worst_case": "max thrust 9.6 N + yaw 0.12 Nm",
+  "worst_at": [
+   69.9,
+   -69.6,
+   1.1
+  ],
+  "beta": 32.0,
+  "iteration": 10
+ },
+ "gen_cm3": 0.445,
+ "h": 1.2,
+ "audit": {
+  "solid_ok": [],
+  "drawn_share": 0.349,
+  "load_room": [],
+  "bodies": [
+   {
+    "id": 1,
+    "cells": 1284,
+    "inscribed_mm": 3.0,
+    "touches_cut": true,
+    "touches_support": true,
+    "loaded": true,
+    "room": 0.61,
+    "room_depth_mm": 21.6,
+    "at": [
+     71.6,
+     -71.5,
+     7.1
+    ],
+    "core_mm": 2.2,
+    "free_cells": 1284,
+    "share_of_drawn": 0.7
+   },
+   {
+    "id": 2,
+    "cells": 550,
+    "inscribed_mm": 1.2,
+    "touches_cut": true,
+    "touches_support": true,
+    "loaded": true,
+    "room": 0.49,
+    "room_depth_mm": 16.8,
+    "at": [
+     71.9,
+     -72.0,
+     -1.9
+    ],
+    "core_mm": 1.2,
+    "free_cells": 550
+   }
+  ],
+  "lone_posts": [],
+  "envelope_waste": 0.0,
+  "plate": {
+   "L_mm": 33.6,
+   "W_mm": 33.6,
+   "H_mm": 25.2,
+   "fits": true
+  },
+  "drawn_thin": [
+   {
+    "extent_mm": 2.5,
+    "mm3": 984.8,
+    "at": [
+     72.0,
+     -72.0,
+     -1.5
+    ]
+   }
+  ],
+  "drawn_walls": [],
+  "bed": {
+   "build": "+z",
+   "drawn_mm2": 0.0,
+   "room_mm2": 0.8,
+   "min_mm2": null
+  },
+  "parity": [],
+  "paths": [],
+  "path_riders": [],
+  "neighbours": [],
+  "fit_sizes": {
+   "recorded": false,
+   "declared": [],
+   "refused": []
+  },
+  "held_load": [],
+  "interface_case": [],
+  "cell_thick": [],
+  "cases": 8,
+  "supports": 2,
+  "fails": [
+   "drawn_share: drawn solid is 35% of the part volume (limit 30 %). Attachments only: pads, collars, seats. Remove the drawn blocks and let the engine grow the body.",
+   "drawn_thin: a drawn body at [72.0, -72.0, -1.5] (985 mm3) is 2.5 mm across its smallest extent (limit 2.5): a plate or sliver the gate's 2 mm erosion leaves no core (a 2 mm tape land, a collar sheared by a keep-out). Thicken it, move it out of the cut, or declare it thin_ok."
+  ],
+  "room_full": {
+   "worst": 0.096,
+   "worst_case": "corner hit 35 g on UB7 alone, dir (+0.94 +0.00 -0.34)",
+   "worst_at": [
+    74.7,
+    -78.0,
+    2.3
+   ],
+   "budget_share": 0.076,
+   "thinned": 1.26,
+   "max_worst": 0.5,
+   "fin_cells": 397,
+   "worst_in_fin": true,
+   "fin": {
+    "cells": 52,
+    "lo": [
+     62.1,
+     -83.4,
+     -0.7
+    ],
+    "hi": [
+     81.3,
+     -76.2,
+     7.7
+    ]
+   }
+  }
+ },
+ "fmm_path": "scipy_edt_fallback",
+ "factor": "splu (scipy; pypardiso not installed)",
+ "setup_hash": "cc56065fefac",
+ "pass_": "pass6",
+ "print_build_axis": "+z (print frame)",
+ "print_down_drone": [
+  0.0,
+  0.0,
+  1.0
+ ],
+ "R_drone_to_print": [
+  [
+   1.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   -1.0
+  ]
+ ],
+ "status": "hold_released_fail",
+ "fail": "the hold was released for the gate and the part was built weaker than the checked design: 'motor vibration 30 g + hover thrust' built 0.50, 4.37x its beta-4 0.12 (limit 0.24) and 3 more case(s); over 1.05x is a FAIL: raise gen_cm3 or open the room so the budget buys the strength and the joints",
+ "strength_ok": false,
+ "total_s": 401
+}
