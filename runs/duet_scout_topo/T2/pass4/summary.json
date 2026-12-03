@@ -1,0 +1,67 @@
+{
+ "part": "T2",
+ "name": "node T2",
+ "pas": "pass4",
+ "smoke": false,
+ "h": 1.25,
+ "backend": "direct",
+ "caps": {
+  "min_stage": 10,
+  "max_stage": 35,
+  "hold_stage": 50
+ },
+ "time_limit_s": 3000.0,
+ "gen_cm3": 0.15,
+ "setup_hash": "c42199e68ce4",
+ "fmm_path": "scipy_edt_fallback",
+ "factor": "splu (scipy; pypardiso not installed)",
+ "print_down_drone": [
+  -0.4129,
+  0.4929,
+  -0.7659
+ ],
+ "status": null,
+ "fail": null,
+ "engine_solid_ok": true,
+ "mass_topo_g": 4.75,
+ "mass_drawn_g": 3.69,
+ "mass_engine_g": 4.83,
+ "worst_topo": 0.051,
+ "worst_topo_case": "corner hit 35 g on UB1 alone, dir (+0.00 +0.92 -0.38)",
+ "worst_drawn": 0.077,
+ "worst_drawn_case": "crash 35 g dir (+0.00 +0.00 -1.00) on UB3-UB1-UB5-UB7-UB6-UB4-UB2-UB0",
+ "worst_ref": 0.053,
+ "mass_ref_g": 4.59,
+ "total_s": 980,
+ "peak_gb": 0.701628,
+ "iterations": 0,
+ "gate": {
+  "gate": {
+   "ok": true,
+   "line": "/home/user/nox/.claude/worktrees/agent-a67d740a32fdac20b/runs/duet_scout_topo/T2/pass4/T2.stl PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [1888.3], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 0, 'ok': True}"
+  },
+  "wall2": {
+   "ok": true,
+   "line": "/home/user/nox/.claude/worktrees/agent-a67d740a32fdac20b/runs/duet_scout_topo/T2/pass4/T2.stl PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [1581.3], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 0, 'ok': True}"
+  }
+ },
+ "print_extent_mm": [
+  25.0,
+  25.0,
+  27.1
+ ],
+ "accepted": false,
+ "gate_mirror": {
+  "gate": {
+   "ok": false,
+   "line": "/home/user/nox/.claude/worktrees/agent-a67d740a32fdac20b/runs/duet_scout_topo/T2/pass4/T2_print_mirror.stl FAIL {'bodies_plain': 3, 'bodies_eroded': 1, 'eroded_volumes_mm3': [1888.9], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 0, 'ok': False}"
+  },
+  "wall2": {
+   "ok": false,
+   "line": "/home/user/nox/.claude/worktrees/agent-a67d740a32fdac20b/runs/duet_scout_topo/T2/pass4/T2_print_mirror.stl FAIL {'bodies_plain': 3, 'bodies_eroded': 1, 'eroded_volumes_mm3': [1581.8], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 0, 'ok': False}"
+  }
+ },
+ "accept_fail": [
+  "mirrored print FAIL (gate) (2.0 wall)"
+ ]
+}

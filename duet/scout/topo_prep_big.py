@@ -243,8 +243,9 @@ CORE_CHUNK = 15.0     # the room outside the core's box: each 15 mm cube of the 
                       # tray and lugs read 316 cm3, 3 Dec)
 CORE_THICK = 2.0      # each contact patch grown by this all round (pass 2, 3 Dec: 1.25 left drawn patch walls of 0.7 to 1.5 the gate failed, core pass 1 b)
 CORE_THICK_V4 = 2.8   # pass 4: the 2.0 wall rule as solid_check reads it at erode 1.0 (pass 3's audit: drawn walls of 1.0 to 1.1 after cuts)
-CORE_THICK_V6 = 1.2   # pass 6 (step 23 core: at 2.8 all round the held patches and collars were 100 % of the drawn core, gen 0 at
-                      # equal mass, ref 82 cm3 = +36 %): each patch grown 1.2 all round, so a 2.0 wall reads 3.2 to 4.4 and its cut edges 2.0+
+CORE_THICK_V6 = 2.2   # pass 6 (step 23 core: at 2.8 all round the held patches and collars were 100 % of the drawn core, gen 0 at
+                      # equal mass, ref 82 cm3 = +36 %). A patch is the core's CORE_GRAB layer on the part's face grown this all round,
+                      # less the 0.2 clearance: 0.6 + 2.2 - 0.2 = WALL_MIN 2.6 off the face (1.2 left 1.6 plates the smoke's gate failed)
 CORE_ROOM_V4 = 6.0    # pass 4: the room round the drawn core outside its box, and round each socketed node (was ROOM_GROW 3)
 CORE_PART_SKIP = ("carbon", "head ", "dome ", "motor ", "prop ", "camera ", "tilt servo", "screws", "hook-and-loop", "anti-slip")
 

@@ -40,6 +40,19 @@ def summ(part, run):
     return json.load(open(f)) if os.path.exists(f) else None
 
 
+def conn_unmet(part, run):
+    """the run's connectivity row still above its limit at the end (the layout meta in result.json): a smoke's 8 iterations
+    leave drawn bodies unjoined that a full run joins (pass 5 head 715 -> 20, cradle -> 19.8; pass 6 B3 smoke 521, two bodies)"""
+    f = os.path.join(RUNS, part, run, "result.json")
+    if not os.path.exists(f):
+        return False
+    txt = open(f).read()
+    import re
+    last = re.findall(r'"conn_last": ([0-9.eE+-]+)', txt)
+    lim = re.findall(r'"conn_ratio": ([0-9.eE+-]+)', txt)
+    return bool(last and lim and float(last[-1]) > float(lim[-1]))
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("parts", nargs="*")
@@ -67,6 +80,7 @@ def main():
         own = [x for kv in own for x in kv]
         smoke_only = "--smoke-only" in own                 # an item's own --smoke-only: its smoke and no full run (a part whose
         own = [x for x in own if x != "--smoke-only"]      # geometry is about to change: core and B3 while the rod pass runs)
+        s = None
         try:
             if not a.no_smoke:
                 log(f"{p}: smoke")
@@ -85,8 +99,11 @@ def main():
             if smoke_only:
                 log(f"{p}: smoke only (no full run)")
                 return
-            af = s.get("accept_fail") or []
-            if any("gate FAIL" in x for x in af) or (s.get("interface_bound") and any(x.startswith("weaker") for x in af)):
+            af = (s or {}).get("accept_fail") or []
+            unjoined = conn_unmet(p, pas + "_smoke" + ("_" + a.tag if a.tag else ""))
+            if unjoined and any("gate FAIL" in x for x in af):
+                log(f"{p}: smoke gate FAIL with drawn bodies still unjoined (connectivity row above its limit): the full run joins them")
+            elif any("gate FAIL" in x for x in af) or ((s or {}).get("interface_bound") and any(x.startswith("weaker") for x in af)):
                 # pass 6: a smoke the gate fails is a setup to fix (CLAUDE.md: a full run its check fails is stopped); an interface-bound
                 # part's full run reads as its smoke (pass 5: B1 0.113 / 0.113, T0 0.064 / 0.064), so a weaker smoke stops it too
                 log(f"{p}: smoke failed {af}; no full run (fix the setup)")

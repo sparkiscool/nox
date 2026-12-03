@@ -1,0 +1,72 @@
+{
+ "part": "pod2",
+ "name": "motor pod 2",
+ "pas": "pass5",
+ "smoke": true,
+ "h": 1.2,
+ "backend": "direct",
+ "caps": {
+  "min_stage": 2,
+  "max_stage": 2,
+  "hold_stage": 2
+ },
+ "time_limit_s": 14400,
+ "gen_cm3": 0.417,
+ "setup_hash": "416c570d553b",
+ "fmm_path": "scipy_edt_fallback",
+ "factor": "splu (scipy; pypardiso not installed)",
+ "print_down_drone": [
+  0.0,
+  0.0,
+  1.0
+ ],
+ "status": "hold_released_fail",
+ "fail": "the hold was released for the gate and the part was built weaker than the checked design: 'max thrust 9.6 N + yaw 0.12 Nm' built 0.72, 721000000.00x its beta-4 0.00 (limit 0.35); over 1.05x is a FAIL: raise gen_cm3 or open the room so the budget buys the strength and the joints",
+ "engine_solid_ok": false,
+ "mass_topo_g": 4.06,
+ "mass_drawn_g": 3.8,
+ "mass_engine_g": 3.9,
+ "worst_topo": 0.721,
+ "worst_topo_case": "max thrust 9.6 N + yaw 0.12 Nm",
+ "worst_drawn": 0.17,
+ "worst_drawn_case": "crash 35 g dir (+0.00 +0.00 +1.00) on UT0-UT2-UT4-UT6",
+ "worst_ref": 0.175,
+ "mass_ref_g": 4.5,
+ "total_s": 282,
+ "peak_gb": 0.962,
+ "iterations": 0,
+ "gate": {
+  "gate": {
+   "ok": false,
+   "line": "/home/user/nox/.claude/worktrees/agent-a67d740a32fdac20b/runs/duet_scout_topo/pod2/pass5_smoke/pod2_print.stl FAIL {'bodies_plain': 1, 'bodies_eroded': 2, 'eroded_volumes_mm3': [710.8, 312.0], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 0, 'ok': False}"
+  },
+  "wall2": {
+   "ok": false,
+   "line": "/home/user/nox/.claude/worktrees/agent-a67d740a32fdac20b/runs/duet_scout_topo/pod2/pass5_smoke/pod2_print.stl FAIL {'bodies_plain': 1, 'bodies_eroded': 2, 'eroded_volumes_mm3': [526.7, 161.3], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 0, 'ok': False}"
+  }
+ },
+ "gate_engine_file": "the print file",
+ "export_pose": "bed_mirror",
+ "print_extent_mm": [
+  25.6,
+  25.6,
+  17.7
+ ],
+ "accepted": false,
+ "gate_mirror": {
+  "gate": {
+   "ok": false,
+   "line": "/home/user/nox/.claude/worktrees/agent-a67d740a32fdac20b/runs/duet_scout_topo/pod2/pass5_smoke/pod2_print_mirror.stl FAIL {'bodies_plain': 1, 'bodies_eroded': 2, 'eroded_volumes_mm3': [711.1, 312.0], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 0, 'ok': False}"
+  },
+  "wall2": {
+   "ok": false,
+   "line": "/home/user/nox/.claude/worktrees/agent-a67d740a32fdac20b/runs/duet_scout_topo/pod2/pass5_smoke/pod2_print_mirror.stl FAIL {'bodies_plain': 1, 'bodies_eroded': 2, 'eroded_volumes_mm3': [525.6, 161.6], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 0, 'ok': False}"
+  }
+ },
+ "accept_fail": [
+  "gate FAIL",
+  "wall under 2.0",
+  "mirrored print FAIL (gate) (2.0 wall)",
+  "weaker (0.721 vs drawn 0.17)"
+ ]
+}
