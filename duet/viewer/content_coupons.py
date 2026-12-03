@@ -36,6 +36,9 @@ def outline(m, ix, iy):
     return out
 
 
+BD = "/home/user/nox/duet/research/bought_dims.json"
+LOOK = {(b["part"], b["dimension"]): b for b in (json.load(open(BD))["items"] if os.path.exists(BD) else [])}
+found = []                                                       # sizes the listing or datasheet lookup settled
 cards, missing = [], []
 for it in items:
     f = it.get("file") or ""
@@ -45,6 +48,12 @@ for it in items:
     for d in dims:
         if str(d.get("tag", "")).upper() not in ("P", "SPEC", "D", "DATASHEET", "C") and not d.get("confirmed"):
             key = (d.get("part"), d.get("dimension"))
+            lk = LOOK.get(key)
+            if lk and lk.get("value_mm") is not None and lk.get("tag") in ("listing", "datasheet"):
+                if not any((f["part"], f["dimension"]) == key for f in found):
+                    found.append(dict(part=key[0], dimension=key[1], used=d.get("value_mm"), value=lk["value_mm"], tag=lk["tag"]))
+                if d.get("value_mm") is None or abs(lk["value_mm"] - d["value_mm"]) <= 0.3:
+                    continue                                         # confirmed close enough: off the measure list
             num = (it.get("name") or "").split(" ")[0]
             hit = next((x for x in missing if (x["part"], x["dimension"]) == key), None)
             if hit:                                                          # one row per size, every coupon that uses it
@@ -54,7 +63,8 @@ for it in items:
             if d.get("note"):
                 why += f' ({d["note"]})'
             missing.append(dict(part=d.get("part"), dimension=d.get("dimension"), value=d.get("value_mm"),
-                                why=why, coupon=it.get("name")))
+                                why=why, coupon=it.get("name"),
+                                looked=("not on any listing or maker page found" if lk else None)))
     cards.append(dict(
         file=os.path.basename(path), name=it.get("name"), checks=it.get("checks") or it.get("what"), mates=it.get("mates"),
         material=it.get("material"), size=it.get("size_mm") or it.get("print_size_mm"), grams=it.get("mass_g"),
@@ -64,6 +74,9 @@ C["coupons"] = dict(
     lede=("One small print per mount, cut from the drawn parts, so each bought part, rod and dome can be tried in its seat before "
           "the full parts are printed. Every coupon is drawn and solid-checked. Sizes marked not confirmed are ones I could not "
           "find measured or on a datasheet: measure those first."),
-    folder=SHARED, items=cards, missing=missing)
+    folder=SHARED, items=cards, missing=missing, found=found,
+    looked=("Looked up on 3 Dec in your order emails, the listings and the makers' datasheets. Amazon's order emails since "
+            "August name only a category (\"Ordered 1 item: Electronics\"), never the item, so the exact listings could not be "
+            "found; retailer pages and maker sheets stood in. Only the motor bell turned up.") if LOOK else None)
 json.dump(C, open(P, "w"), indent=1)
 print("coupons:", len(cards), "not confirmed dims:", len(missing))
