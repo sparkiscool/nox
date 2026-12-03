@@ -20,7 +20,38 @@ Tags:
 - **E** estimate
 - **F** frame model
 
-## Sensors inside the cage (this build, Spark 3 Dec)
+## L2 mount stiffened (ladder row 16)
+
+Ask: the L2 (head) mount's first held mode back over 100 Hz with room to spare, not by sitting on the 25 % head-energy line. Row 15 read 93.2 Hz, with two lower modes at 24 and 25 % head energy (60.9, 71.3 Hz) only just under the line.
+
+| | row 15 | row 16 |
+|---|---|---|
+| all-up g | 2095.3 | 2107.6 (+12.3) |
+| hover min (measured wash) | 10.62 | 10.50 |
+| downwash % | 1.63 | 1.89 |
+| T/W | 2.63 | 2.61 |
+| T4 worst / mean / corner m/s | 2.19 / 2.50 / 1.12 | 2.18 / 2.50 / 1.12 |
+| T5 first mode Hz | 65.4 | 65.7 |
+| T5 L2 mount Hz (first held mode with >= 25 % head energy) | 93.2 | 104.4 |
+| held modes Hz (head share) | 60.4 (.01), 60.9 (.24), 71.3 (.25), 93.2 (.42) | 61.2 (.002), 65.3 (.008), 104.4 (.47), 105.9 (.36) |
+| T3 flight / crash worst | 0.645 / 12.51 | 0.71 / 12.78 |
+
+The nod: the core pitches about the carrier's front hub pair KF. In row 15 the pack went 34 mm back for balance and took KF with it (45 behind the core's rear face), so the far ties that resist the pitch had 12 to 16 mm arms. Now KF sits 12 behind the core (arms about 25 mm): both head modes go to 104 and 106 Hz and every lower mode carries under 1 % of the head's energy.
+
+What changed:
+1. **KF 12 behind the core** (`KF_AT`), on a rail from the carrier's spine with a 3 mm web (`HUB_WEB`).
+2. **The carrier kept to the bed.** The plug moved to the front wall (`PLUG_END`), the KR hubs 29 forward and out to y 48 on webbed lugs, the spine stopped behind them (`SPINE_R`). Carrier 176.5 x 138 x 95.5, on the bed.
+3. **B3's ties on their own hubs.** From KR ahead of x -220 a tie to B3 runs through the cartridge's rear wall (fit 241 mm3). Tried first: the ties to B2 / B4. That left the rear rim node on CMB-B3 alone and the rear hit fell to 0.71 m/s (CMB-B3 bending). Kept: a hub KB out on each KR lug at y 64, its tie to B3 clears the cartridge by 4.4 mm. KR at y 64 or more instead put KR-RB 9.8 mm from the rear bands (12 rule).
+4. **Deep sockets on KB-B3 and KR-RB** (6 x 4 tube in its long socket): the bottom hit had failed at KB-B3's socket (2.02 m/s), then KR-RB's (2.06). Now 2.43.
+5. **KC 15 back.** Its V to CKD touched the cartridge's front plug clamp (-0.2 mm), now 2.2 mm clear.
+
+Tried and dropped: a greedy member search on row 15 (98.3 Hz for 28.5 g); far-tie additions at the core (their sockets crowd at 7 to 10 deg); KR to the rear corner rim nodes (through the bands); crossed KR ties (they cross at y 0, not mirror-clean).
+
+**Model caveat (F).** The carrier is one rigid body in the frame model, as in every row before. Modelled as a PCTG beam, the 4 mm plate and the rails collapse the nod to 22 to 50 Hz, the same way for row 15's 70 mm of plate between the seat and KF. The 104 Hz is the model's, with the carrier rigid; the webs are there so the rail and lugs are not bare 4 mm strips. A tap test on the printed carrier settles it.
+
+Checks: solid gate 0 fails on 45 prints, every print under 180 (largest the core 170.1), fit 0.3 mm3 (row 15's, at node RC), shell closed, cage first 5.2 mm (camera rear), rods to band 12.82, body to band 12.42, cage to band 12.88, CG 0.02 pack in. Sensors and fields unchanged from row 15 (L2 +9.5, cameras +9.5, rear +5.2, flow +58.0; L2 field 6.8 % cage, 0 % props). Probes FAIL as row 15 (-161.3, reported).
+
+## Sensors inside the cage (ladder row 15, Spark 3 Dec)
 
 Ask: cameras inside the cage so they are not the first thing hit, the L2 as far inside as it goes with no prop in its scan. Cage members may cross a sensor's field; props may not cross the L2's. Ladder row 15 (`STEPS` in design.py).
 
