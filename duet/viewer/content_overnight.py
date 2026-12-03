@@ -194,6 +194,24 @@ def main():
         tb_rows = [[r[0], r[1], r[2]] for r in hr if r[2].startswith(("to buy", "CHECK"))]
         groups.append(dict(title="Hardware to buy or check", headers=["Item", "Qty", "Status"], rows=tb_rows,
                            note="Nothing bought; the cart is yours."))
+    pr = ld("duet/scout/print/print.json")
+    if pr and pr.get("files"):
+        import base64
+        def thumb(r):
+            fp = os.path.join(ROOT, r["preview"])
+            u = "data:image/png;base64," + base64.b64encode(open(fp, "rb").read()).decode() if os.path.exists(fp) else ""
+            ok = r["solid"] == "PASS" and r["fits"]
+            return (f'<figure style="margin:0;text-align:center"><img src="{u}" alt="{r["name"]}" width="150" height="150" '
+                    f'style="max-width:100%;height:auto"><figcaption style="font-size:12px"><b>{os.path.basename(r["file"])}</b> '
+                    f'x{r["qty"]}<br>{r["material"]}, {r["grams"]:.1f} g, {r["infill"]}<br>solid check {r["solid"]}'
+                    f'{"" if ok else " (not ready)"}</figcaption></figure>')
+        grid = ('<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px">'
+                + "".join(thumb(r) for r in pr["files"]) + "</div>")
+        n_ok = sum(1 for r in pr["files"] if r["solid"] == "PASS" and r["fits"])
+        groups.append(dict(title=f"Print files ({n_ok} of {pr['n_files']} pass the solid check)", wide=True, svg=grid,
+                           text=("Each file as it sits on the bed (import as saved, do not re-orient). Grams: file volume x density, "
+                                 "the domes at their infill. " + ", ".join(f"{k} {v} g" for k, v in sorted(pr["grams_by_material"].items()))
+                                 + ". The slicing prompts are in duet/scout/print/README.md.")))
     items = cp.get("items") or []
     groups.append(dict(title="Files", list=[
         "Coupons: noxen/duet/coupons/scout (00 first, then fastest first; the order is in its README).",
