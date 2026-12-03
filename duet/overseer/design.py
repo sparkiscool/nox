@@ -198,8 +198,9 @@ STEPS = [
          kept="yes", set=dict(PAD_T=3.0, PAD_R=14.0, POD_WEB=6.0, XP=None)),
     dict(step="sensors inside the cage (Spark 3 Dec): front flat 278 to 350 so the L2 sits 9.5 inside the hull with no prop in "
               "its 75 deg field (cage may cross it: 6.8 %), nose domes kept whole; cameras sunk 15 (rear 8) behind their wall "
-              "nodes, 32 lower, their rods re-anchored off the bands; HL-B7 and HL-B0 / B6 booms (the head's sideways mode 76 to 92 Hz)",
-         kept="yes", set=dict(SENSORS_IN=True, DOMES_IN_L2=True, FLAT=350.0, HEAD_B7="L", HEAD_RIM=True,
+              "nodes, 32 lower, their rods re-anchored off the bands; HL-B7, HL-T0 / T7 (closes the cell beside the L2) and HL-B0 / B6 booms "
+              "(the head's sideways mode 79 to 93 Hz); rear flat 6 back (the carrier's KR-B3 ties cleared the cartridge)",
+         kept="yes", set=dict(SENSORS_IN=True, DOMES_IN_L2=True, FLAT=350.0, FLAT_R=285.5, HEAD_B7="L", HEAD_RIM=True, HEAD_LO_NOSE=True,
                               CAM_IN=15.0, CAM_IN_R=8.0, CAM_Z=-50.0, CAM_RODS_L=("T0", "B0", "B1"), CAM_RODS_R=("T7", "B6", "B5"),
                               KR_DX=-14.0, XP=None)),
 ]
@@ -445,6 +446,8 @@ def _topo_v5(D, p):
         D.member(f"HL{s}", (f"CA{0 if sy > 0 else 3}" if p.get("HEAD_LOW", "CH") == "CA" else f"CH{s}"), hb, "boom")
         if p.get("HEAD_RIM", False):
             D.member(f"HL{s}", B(0) if sy > 0 else B(6), bs, "boom")
+        if p.get("HEAD_LO_NOSE", False):      # Spark 3 Dec: with the B7 booms off the head's lower nodes, HL-T0 / T7 closes the
+            D.member(f"HL{s}", T(0) if sy > 0 else T(7), bs, "boom")   # quad T0, HU, HL, B7 beside the L2 (shell closed)
     return props
 
 
@@ -1625,7 +1628,8 @@ def main(p=P, outdir=HERE, quiet=False):
         ix = {n: i for i, n in enumerate(cs["node_names"])}
         cs["rods"].append([ix["HU+"], ix["HU-"]])
         if len(hn) == 4:
-            cs["rods"] += [[ix["HL+"], ix["HL-"]], [ix["HU+"], ix["HL+"]], [ix["HU-"], ix["HL-"]]]
+            cs["rods"] += [[ix["HL+"], ix["HL-"]], [ix["HU+"], ix["HL+"]], [ix["HU-"], ix["HL-"]],
+                           [ix["HU+"], ix["HL-"]], [ix["HU-"], ix["HL+"]]]     # the plate itself spans its four nodes
         for mb in D.members:
             if mb["role"] == "boom" and mb["a"] in hn and mb["b"] in ix:
                 cs["rods"].append([ix[mb["a"]], ix[mb["b"]]])
