@@ -1,19 +1,19 @@
 {
- "manifest": "/home/user/nox/.claude/worktrees/agent-a9433f4ae804edcb2/duet/scout/scout_duet_topo.assembly.json",
+ "manifest": "/home/user/nox/duet/scout/scout_duet_topo.assembly.json",
  "overlay": null,
- "frame": "duet/scout/scout_duet_topo.frame.json",
- "started": "2026-12-03 16:52:05",
+ "frame": "/home/user/nox/duet/scout/scout_duet_topo.frame.json",
+ "started": "2026-12-03 17:02:20",
  "tags": "P measured, M mesh, C CAD / manifest, E estimate (CLAUDE.md)",
  "t6": {
   "test": "T6 protection",
   "manifest": {
-   "manifest": "/home/user/nox/.claude/worktrees/agent-a9433f4ae804edcb2/duet/scout/scout_duet_topo.assembly.json",
+   "manifest": "/home/user/nox/duet/scout/scout_duet_topo.assembly.json",
    "overlay": null,
    "overlay_note": null
   },
   "declared": {
    "pass_gates": true,
-   "summary": "System: scout_duet, cage first 18.9 mm (E) at -Z (battery 4S 1500) (field cones open: camera Arducam 12MP (metal case) 30 deg, out 0 mm), shell 51 rods closed, h/w 0.33, fit 0.0 mm\u00b3 (E), bbox 14.1 L (E), extents 336 x 323 x 130 mm (E), mass 746 g (E), CG 0.3 mm off thrust axis (E) [+0.2, -0.1, -15.2], 14.9 mm without swap parts (reported, L exception), probes 5.7 mm (E) edge at (-0.01, -0.71, -0.71) (battery 4S 1500)",
+   "summary": "System: scout_duet, cage first 18.9 mm (E) at -Z (battery 4S 1500) (field cones open: camera Arducam 12MP (metal case) 30 deg, out 0 mm), shell 51 rods closed, h/w 0.33, fit 0.0 mm\u00b3 (E), bbox 14.1 L (E), extents 336 x 323 x 130 mm (E), mass 746 g (E), CG 0.2 mm off thrust axis (E) [+0.1, -0.1, -15.2], 14.7 mm without swap parts (reported, L exception), probes 5.7 mm (E) edge at (-0.01, -0.71, -0.71) (battery 4S 1500)",
    "cage_first": {
     "pass_": true,
     "margin_mm": {
@@ -188,18 +188,18 @@
     "pass_": true,
     "tol_mm": 3.0,
     "cg_off_axis_mm": {
-     "value": 0.26,
+     "value": 0.16,
      "tag": "E"
     },
     "cg_offset": [
-     0.22,
-     -0.14,
-     -15.19
+     0.1,
+     -0.13,
+     -15.23
     ],
-    "no_swap_off_axis_mm": 14.87
+    "no_swap_off_axis_mm": 14.73
    },
    "mass_g": {
-    "value": 746.3,
+    "value": 745.6,
     "tag": "E"
    },
    "extents_mm": {
@@ -221,7 +221,7 @@
   },
   "t6": {
    "pass_gates": true,
-   "summary": "System: scout_duet, cage first 18.9 mm (E) at -Z (battery 4S 1500) (field cones open: camera Arducam 12MP (metal case) 30 deg, out 0 mm), shell 51 rods closed, h/w 0.33, fit 0.0 mm\u00b3 (E), bbox 14.1 L (E), extents 336 x 323 x 130 mm (E), mass 746 g (E), CG 0.3 mm off thrust axis (E) [+0.2, -0.1, -15.2], 14.9 mm without swap parts (reported, L exception), probes 5.7 mm (E) edge at (-0.01, -0.71, -0.71) (battery 4S 1500)",
+   "summary": "System: scout_duet, cage first 18.9 mm (E) at -Z (battery 4S 1500) (field cones open: camera Arducam 12MP (metal case) 30 deg, out 0 mm), shell 51 rods closed, h/w 0.33, fit 0.0 mm\u00b3 (E), bbox 14.1 L (E), extents 336 x 323 x 130 mm (E), mass 746 g (E), CG 0.2 mm off thrust axis (E) [+0.1, -0.1, -15.2], 14.7 mm without swap parts (reported, L exception), probes 5.7 mm (E) edge at (-0.01, -0.71, -0.71) (battery 4S 1500)",
    "cage_first": {
     "pass_": true,
     "margin_mm": {
@@ -396,18 +396,18 @@
     "pass_": true,
     "tol_mm": 3.0,
     "cg_off_axis_mm": {
-     "value": 0.26,
+     "value": 0.16,
      "tag": "E"
     },
     "cg_offset": [
-     0.22,
-     -0.14,
-     -15.19
+     0.1,
+     -0.13,
+     -15.23
     ],
-    "no_swap_off_axis_mm": 14.87
+    "no_swap_off_axis_mm": 14.73
    },
    "mass_g": {
-    "value": 746.3,
+    "value": 745.6,
     "tag": "E"
    },
    "extents_mm": {
@@ -709,8 +709,8 @@
      "FC MicoAir743 AIO": 45.1,
      "Radxa Zero 3W": 67.6,
      "Radxa heatsink 5519A (E)": 48.6,
-     "UBEC 5 V": 37.7,
-     "XR2 receiver": 45.5,
+     "UBEC 5 V": 37.5,
+     "XR2 receiver": 44.9,
      "light switch": 20.0,
      "12 V step-down (E)": 52.9,
      "flow MTF-02P": 79.5,
@@ -801,7 +801,7 @@
      }
     ],
     "blockers": "role cage parts + protected parts exempt in that direction",
-    "seconds": 138.8
+    "seconds": 159.7
    }
   }
  },
@@ -809,7 +809,7 @@
   "test": "T6 prop keep-out",
   "rule_mm": 12.0,
   "manifest": {
-   "manifest": "/home/user/nox/.claude/worktrees/agent-a9433f4ae804edcb2/duet/scout/scout_duet_topo.assembly.json",
+   "manifest": "/home/user/nox/duet/scout/scout_duet_topo.assembly.json",
    "overlay": null,
    "overlay_note": null
   },
@@ -856,15 +856,15 @@
     ],
     [
      "rear foot B3",
-     25.42
+     25.12
     ],
     [
-     "node T2",
-     25.66
+     "node T0",
+     25.65
     ],
     [
-     "node T4",
-     25.66
+     "node T6",
+     25.65
     ]
    ]
   },
@@ -872,13 +872,13 @@
    {
     "part": "node T0",
     "category": "cage",
-    "clearance_mm": 25.69,
+    "clearance_mm": 25.65,
     "at": {
      "prop": 0,
      "at": [
-      134.7,
-      134.0,
-      36.5
+      134.2,
+      134.4,
+      36.4
      ]
     },
     "tag": "M"
@@ -914,13 +914,13 @@
    {
     "part": "node T6",
     "category": "cage",
-    "clearance_mm": 25.69,
+    "clearance_mm": 25.65,
     "at": {
      "prop": 3,
      "at": [
-      134.7,
-      -134.0,
-      36.5
+      134.2,
+      -134.4,
+      36.4
      ]
     },
     "tag": "M"
@@ -1320,13 +1320,13 @@
    {
     "part": "rear foot B3",
     "category": "cage",
-    "clearance_mm": 25.42,
+    "clearance_mm": 25.12,
     "at": {
-     "prop": 2,
+     "prop": 1,
      "at": [
-      -96.6,
-      -11.1,
-      -7.4
+      -98.2,
+      16.4,
+      -7.1
      ]
     },
     "tag": "M"
@@ -1546,11 +1546,11 @@
     "category": "body",
     "clearance_mm": 14.39,
     "at": {
-     "prop": 3,
+     "prop": 0,
      "at": [
-      132.9,
-      -22.6,
-      13.6
+      133.0,
+      22.6,
+      13.9
      ]
     },
     "tag": "M"
@@ -1840,11 +1840,11 @@
     "category": "cage",
     "clearance_mm": 12.54,
     "at": {
-     "prop": 1,
+     "prop": 3,
      "at": [
-      -100.9,
-      141.4,
-      11.1
+      74.0,
+      -71.5,
+      38.5
      ]
     },
     "tag": "M"
@@ -1857,8 +1857,8 @@
      "prop": 3,
      "at": [
       1.5,
-      -23.9,
-      -17.3
+      -23.6,
+      -17.2
      ]
     },
     "tag": "M"
@@ -1882,11 +1882,11 @@
     "category": "cage",
     "clearance_mm": 29.93,
     "at": {
-     "prop": 3,
+     "prop": 0,
      "at": [
-      56.7,
-      -0.7,
-      -10.8
+      58.4,
+      0.8,
+      -10.9
      ]
     },
     "tag": "M"
@@ -1939,7 +1939,7 @@
   "test": "T7 downwash",
   "applies": true,
   "manifest": {
-   "manifest": "/home/user/nox/.claude/worktrees/agent-a9433f4ae804edcb2/duet/scout/scout_duet_topo.assembly.json",
+   "manifest": "/home/user/nox/duet/scout/scout_duet_topo.assembly.json",
    "overlay": null,
    "overlay_note": null
   },
@@ -1956,10 +1956,10 @@
    "loss_pct": 2.259,
    "loss_below_pct": 1.907,
    "loss_above_pct": 0.353,
-   "drag_mN": 165.4,
-   "hover_T_per_prop_N": 1.8302,
+   "drag_mN": 165.3,
+   "hover_T_per_prop_N": 1.8287,
    "hover_power_increase_pct": 3.39,
-   "mass_g": 746.27,
+   "mass_g": 745.64,
    "rows": [
     {
      "item": "rod",
@@ -1967,7 +1967,7 @@
      "area_mm2": 1511.7,
      "mean_depth_mm": 39.4,
      "v_ms": 11.53,
-     "drag_mN": 117.79,
+     "drag_mN": 117.69,
      "pct_hover": 1.609
     },
     {
@@ -1976,7 +1976,7 @@
      "area_mm2": 1177.2,
      "mean_depth_mm": -18.5,
      "v_ms": 5.52,
-     "drag_mN": 25.84,
+     "drag_mN": 25.82,
      "pct_hover": 0.353
     },
     {
@@ -1993,7 +1993,7 @@
      "where": "below",
      "area_mm2": 45.2,
      "mean_depth_mm": 28.4,
-     "v_ms": 10.67,
+     "v_ms": 10.66,
      "drag_mN": 4.02,
      "pct_hover": 0.055
     },
@@ -2002,7 +2002,7 @@
      "where": "below",
      "area_mm2": 45.2,
      "mean_depth_mm": 28.4,
-     "v_ms": 10.67,
+     "v_ms": 10.66,
      "drag_mN": 4.02,
      "pct_hover": 0.055
     },
@@ -2030,25 +2030,25 @@
      "prop": 1,
      "drag_mN": 40.2,
      "loss_pct": 2.198,
-     "v_h": 7.615
+     "v_h": 7.612
     },
     {
      "prop": 2,
-     "drag_mN": 42.5,
+     "drag_mN": 42.4,
      "loss_pct": 2.321,
-     "v_h": 7.615
+     "v_h": 7.612
     },
     {
      "prop": 3,
-     "drag_mN": 42.5,
+     "drag_mN": 42.4,
      "loss_pct": 2.321,
-     "v_h": 7.615
+     "v_h": 7.612
     },
     {
      "prop": 4,
      "drag_mN": 40.2,
      "loss_pct": 2.198,
-     "v_h": 7.615
+     "v_h": 7.612
     }
    ]
   },
@@ -2112,12 +2112,12 @@
     "hub_r_mm": 12.3
    }
   ],
-  "seconds": 2.1
+  "seconds": 1.8
  },
  "t8": {
   "test": "T8 printability",
   "manifest": {
-   "manifest": "/home/user/nox/.claude/worktrees/agent-a9433f4ae804edcb2/duet/scout/scout_duet_topo.assembly.json",
+   "manifest": "/home/user/nox/duet/scout/scout_duet_topo.assembly.json",
    "overlay": null,
    "overlay_note": null
   },
@@ -2127,7 +2127,7 @@
    "tag": "C"
   },
   "distinct_files": {
-   "value": 27,
+   "value": 28,
    "tag": "M"
   },
   "distinct_prints": {
@@ -2143,25 +2143,25 @@
    "tag": "C"
   },
   "print_mass_g": {
-   "value": 277.4,
+   "value": 276.8,
    "tag": "M",
    "note": "mesh volume x density, solid"
   },
   "manifest_printed_mass_g": {
-   "value": 226.3,
+   "value": 225.6,
    "tag": "C"
   },
   "print_time_h_E": {
-   "value": 23.66,
+   "value": 23.51,
    "tag": "E",
    "note": "(volume + support) / 4.0 mm3/s + 6 min a print, every instance printed on its own"
   },
   "overhang_45_mm2": {
-   "value": 21576.0,
+   "value": 22048.0,
    "tag": "M"
   },
   "support_volume_cm3_E": {
-   "value": 55.31,
+   "value": 53.58,
    "tag": "E"
   },
   "all_fit_bed": true,
@@ -2176,10 +2176,6 @@
    "count": 60,
    "total_m": 7.842,
    "by_section": {
-    "tube64": {
-     "count": 3,
-     "total_m": 0.318
-    },
     "c_cage": {
      "count": 51,
      "total_m": 7.072
@@ -2187,6 +2183,10 @@
     "c_struct": {
      "count": 6,
      "total_m": 0.452
+    },
+    "tube64": {
+     "count": 3,
+     "total_m": 0.318
     }
    },
    "longest_mm": 210.8,
@@ -2196,17 +2196,17 @@
    {
     "part": "node T0",
     "name": "node T0",
-    "sha": "277f893ebcef8758",
+    "sha": "5be56cc51d63781f",
     "mirrored": false,
     "material": "pctg",
     "density": 1.21,
-    "manifest_mass_g": 3.97,
-    "print_mass_g": 3.97,
+    "manifest_mass_g": 3.7,
+    "print_mass_g": 3.7,
     "fits": true,
     "solid_ok": true,
     "stored_solid_ok": null,
-    "print_time_min_E": 20.5,
-    "overhang_45_mm2": 291.6
+    "print_time_min_E": 19.4,
+    "overhang_45_mm2": 245.1
    },
    {
     "part": "node T2",
@@ -2241,17 +2241,17 @@
    {
     "part": "node T6",
     "name": "node T6",
-    "sha": "277f893ebcef8758",
-    "mirrored": true,
+    "sha": "27f55f052de366f7",
+    "mirrored": false,
     "material": "pctg",
     "density": 1.21,
-    "manifest_mass_g": 3.97,
-    "print_mass_g": 3.97,
+    "manifest_mass_g": 3.7,
+    "print_mass_g": 3.7,
     "fits": true,
     "solid_ok": true,
     "stored_solid_ok": null,
-    "print_time_min_E": 20.5,
-    "overhang_45_mm2": 291.6
+    "print_time_min_E": 19.4,
+    "overhang_45_mm2": 245.1
    },
    {
     "part": "node M1",
@@ -2676,17 +2676,17 @@
    {
     "part": "rear foot B3",
     "name": "rear foot B3",
-    "sha": "57776eb57b4ec807",
+    "sha": "8c8c9c2a5af555bd",
     "mirrored": false,
     "material": "pctg",
     "density": 1.21,
-    "manifest_mass_g": 18.86,
-    "print_mass_g": 18.86,
+    "manifest_mass_g": 18.77,
+    "print_mass_g": 18.77,
     "fits": true,
     "solid_ok": true,
     "stored_solid_ok": null,
-    "print_time_min_E": 82.1,
-    "overhang_45_mm2": 1030.6
+    "print_time_min_E": 74.9,
+    "overhang_45_mm2": 1595.4
    },
    {
     "part": "head frame",
@@ -2780,34 +2780,34 @@
    }
   ],
   "files": {
-   "277f893ebcef8758": {
-    "mesh": "/home/user/nox/.claude/worktrees/agent-a9433f4ae804edcb2/duet/scout/meshes_topo/T0_topo.stl",
-    "sha256": "277f893ebcef875880384afe982311303cf2806852189bd2b2aaeff203c88d46",
-    "faces": 40870,
-    "watertight": true,
-    "volume_mm3": 3278.7,
+   "5be56cc51d63781f": {
+    "mesh": "/home/user/nox/.claude/worktrees/agent-afa85c96912542b3c/duet/scout/meshes/node_t0.stl",
+    "sha256": "5be56cc51d63781f29fcd4bffe9342026456d71768f21a9b70e12eb50e432ff3",
+    "faces": 6486,
+    "watertight": false,
+    "volume_mm3": 3054.3,
     "largest_face_mm2": 87.6,
     "largest_face_fits": true,
     "fits": true,
     "fits_repo_margin": true,
     "orientation_face_mm2": 87.6,
     "down_normal": [
-     0.6705,
-     0.738,
-     -0.0757
+     0.5793,
+     0.5793,
+     0.5735
     ],
     "print_extents_mm": [
-     30.6,
+     30.7,
      26.5,
-     19.1
+     19.2
     ],
-    "bed_margin_mm": 149.4,
-    "bed_contact_mm2": 32.6,
-    "overhang_45_mm2": 291.6,
-    "overhang_40_mm2": 240.2,
-    "support_volume_mm3_E": 206.0,
-    "print_time_min_E": 20.5,
-    "cells_raw": 1153824.0,
+    "bed_margin_mm": 149.3,
+    "bed_contact_mm2": 32.7,
+    "overhang_45_mm2": 245.1,
+    "overhang_40_mm2": 193.0,
+    "support_volume_mm3_E": 165.9,
+    "print_time_min_E": 19.4,
+    "cells_raw": 1016704.0,
     "cells_oriented": 1131570.0,
     "stored": null,
     "solid_check": {
@@ -2823,13 +2823,13 @@
       "thin_walls": [],
       "acute_edges": 0
      },
-     "seconds": 3.0,
+     "seconds": 2.8,
      "frame": "file",
-     "est_gb": 0.05
+     "est_gb": 0.04
     }
    },
    "4e40a9664ae6a855": {
-    "mesh": "/home/user/nox/.claude/worktrees/agent-a9433f4ae804edcb2/duet/scout/meshes/node_t2.stl",
+    "mesh": "/home/user/nox/.claude/worktrees/agent-afa85c96912542b3c/duet/scout/meshes/node_t2.stl",
     "sha256": "4e40a9664ae6a8558d55730cbfe6bf2c6ce92ef6a83ed8ee98abcb053d224e84",
     "faces": 6404,
     "watertight": false,
@@ -2877,8 +2877,56 @@
      "cached": true
     }
    },
+   "27f55f052de366f7": {
+    "mesh": "/home/user/nox/.claude/worktrees/agent-afa85c96912542b3c/duet/scout/meshes/node_t6.stl",
+    "sha256": "27f55f052de366f7edf3956c259fb9093fbe4990ef7c9a6a45e1b84f38e727ac",
+    "faces": 6426,
+    "watertight": false,
+    "volume_mm3": 3054.3,
+    "largest_face_mm2": 87.6,
+    "largest_face_fits": true,
+    "fits": true,
+    "fits_repo_margin": true,
+    "orientation_face_mm2": 87.6,
+    "down_normal": [
+     0.5793,
+     -0.5793,
+     0.5735
+    ],
+    "print_extents_mm": [
+     30.7,
+     26.5,
+     19.2
+    ],
+    "bed_margin_mm": 149.3,
+    "bed_contact_mm2": 32.7,
+    "overhang_45_mm2": 245.1,
+    "overhang_40_mm2": 192.4,
+    "support_volume_mm3_E": 165.8,
+    "print_time_min_E": 19.4,
+    "cells_raw": 1016704.0,
+    "cells_oriented": 1131570.0,
+    "stored": null,
+    "solid_check": {
+     "ok": true,
+     "info": {
+      "bodies_plain": 1,
+      "specks_plain": 0,
+      "bodies_eroded": 1,
+      "sealed_voids": [],
+      "inner_shells": [],
+      "necks": [],
+      "drawn_not_in_main": [],
+      "thin_walls": [],
+      "acute_edges": 0
+     },
+     "seconds": 2.6,
+     "frame": "file",
+     "est_gb": 0.04
+    }
+   },
    "1979f89a2fb038dc": {
-    "mesh": "/home/user/nox/.claude/worktrees/agent-a9433f4ae804edcb2/duet/scout/meshes/node_m1.stl",
+    "mesh": "/home/user/nox/.claude/worktrees/agent-afa85c96912542b3c/duet/scout/meshes/node_m1.stl",
     "sha256": "1979f89a2fb038dcd2e026e416eec7b7327a129d6577bb2a49a0a80597a765aa",
     "faces": 3064,
     "watertight": true,
@@ -2927,7 +2975,7 @@
     }
    },
    "1b0bdbb1ce736ae1": {
-    "mesh": "/home/user/nox/.claude/worktrees/agent-a9433f4ae804edcb2/duet/scout/meshes/node_m3.stl",
+    "mesh": "/home/user/nox/.claude/worktrees/agent-afa85c96912542b3c/duet/scout/meshes/node_m3.stl",
     "sha256": "1b0bdbb1ce736ae1693da9da25aca7a5b6ca4f60c5aabd681332be5abfec3650",
     "faces": 2578,
     "watertight": false,
@@ -2976,7 +3024,7 @@
     }
    },
    "994f3506be6eb677": {
-    "mesh": "/home/user/nox/.claude/worktrees/agent-a9433f4ae804edcb2/duet/scout/meshes/node_m7.stl",
+    "mesh": "/home/user/nox/.claude/worktrees/agent-afa85c96912542b3c/duet/scout/meshes/node_m7.stl",
     "sha256": "994f3506be6eb6771a2068b79df1fc279323b815cd2af01f2fa91788ea188bed",
     "faces": 1704,
     "watertight": true,
@@ -3025,7 +3073,7 @@
     }
    },
    "a09ae24d1cc42096": {
-    "mesh": "/home/user/nox/.claude/worktrees/agent-a9433f4ae804edcb2/duet/scout/meshes/node_b0.stl",
+    "mesh": "/home/user/nox/.claude/worktrees/agent-afa85c96912542b3c/duet/scout/meshes/node_b0.stl",
     "sha256": "a09ae24d1cc42096772d31e30741c994021778a5a9abc2f6fcaf54ef45148da6",
     "faces": 4946,
     "watertight": false,
@@ -3074,7 +3122,7 @@
     }
    },
    "df25ad32287993d6": {
-    "mesh": "/home/user/nox/.claude/worktrees/agent-a9433f4ae804edcb2/duet/scout/meshes/node_b1.stl",
+    "mesh": "/home/user/nox/.claude/worktrees/agent-afa85c96912542b3c/duet/scout/meshes/node_b1.stl",
     "sha256": "df25ad32287993d6330ba6ce3a4b2dce9c608ea11ca9fdee391f7cbda4e9a764",
     "faces": 8232,
     "watertight": false,
@@ -3123,7 +3171,7 @@
     }
    },
    "4e35be94309914e2": {
-    "mesh": "/home/user/nox/.claude/worktrees/agent-a9433f4ae804edcb2/duet/scout/meshes/node_b2.stl",
+    "mesh": "/home/user/nox/.claude/worktrees/agent-afa85c96912542b3c/duet/scout/meshes/node_b2.stl",
     "sha256": "4e35be94309914e21d03ba413f7e984fc703f55d909ae1953bdca535086bdcec",
     "faces": 4616,
     "watertight": false,
@@ -3172,7 +3220,7 @@
     }
    },
    "0688f9fc9856d19e": {
-    "mesh": "/home/user/nox/.claude/worktrees/agent-a9433f4ae804edcb2/duet/scout/meshes/node_b4.stl",
+    "mesh": "/home/user/nox/.claude/worktrees/agent-afa85c96912542b3c/duet/scout/meshes/node_b4.stl",
     "sha256": "0688f9fc9856d19e3e4f767bef2ae8d12246ad9dc77dfc3325af72d5a3e5b733",
     "faces": 4606,
     "watertight": false,
@@ -3221,7 +3269,7 @@
     }
    },
    "c556c9179b185590": {
-    "mesh": "/home/user/nox/.claude/worktrees/agent-a9433f4ae804edcb2/duet/scout/meshes/node_b6.stl",
+    "mesh": "/home/user/nox/.claude/worktrees/agent-afa85c96912542b3c/duet/scout/meshes/node_b6.stl",
     "sha256": "c556c9179b185590d838f105c869320e55163c1e0b1fc288dc3d45a0d70b7cd8",
     "faces": 4994,
     "watertight": false,
@@ -3270,7 +3318,7 @@
     }
    },
    "0f98416077874150": {
-    "mesh": "/home/user/nox/.claude/worktrees/agent-a9433f4ae804edcb2/duet/scout/meshes_topo/B7_topo.stl",
+    "mesh": "/home/user/nox/duet/scout/meshes_topo/B7_topo.stl",
     "sha256": "0f98416077874150dda093e687b19e6211dda522393c2644b215fd29611df953",
     "faces": 34194,
     "watertight": true,
@@ -3314,11 +3362,12 @@
      },
      "seconds": 2.8,
      "frame": "file",
-     "est_gb": 0.04
+     "est_gb": 0.04,
+     "cached": true
     }
    },
    "c5b5a3ae80ecfa4f": {
-    "mesh": "/home/user/nox/.claude/worktrees/agent-a9433f4ae804edcb2/duet/scout/meshes/dome_t0.stl",
+    "mesh": "/home/user/nox/.claude/worktrees/agent-afa85c96912542b3c/duet/scout/meshes/dome_t0.stl",
     "sha256": "c5b5a3ae80ecfa4faf1e99798bd094905edd03ec0ade1630dd592247930918d2",
     "faces": 4524,
     "watertight": true,
@@ -3367,7 +3416,7 @@
     }
    },
    "e57725b5818e626f": {
-    "mesh": "/home/user/nox/.claude/worktrees/agent-a9433f4ae804edcb2/duet/scout/meshes/dome_t2.stl",
+    "mesh": "/home/user/nox/.claude/worktrees/agent-afa85c96912542b3c/duet/scout/meshes/dome_t2.stl",
     "sha256": "e57725b5818e626f73a2b20d0f33324007f54d1765485c29ad6149edc341e069",
     "faces": 4512,
     "watertight": true,
@@ -3416,7 +3465,7 @@
     }
    },
    "66b51d451365568d": {
-    "mesh": "/home/user/nox/.claude/worktrees/agent-a9433f4ae804edcb2/duet/scout/meshes/dome_b0.stl",
+    "mesh": "/home/user/nox/.claude/worktrees/agent-afa85c96912542b3c/duet/scout/meshes/dome_b0.stl",
     "sha256": "66b51d451365568d4600b0010de8f1bdf70ebbce60bab1ae2933d0629d7b8600",
     "faces": 4694,
     "watertight": true,
@@ -3465,7 +3514,7 @@
     }
    },
    "2ff6d47a33b79b1f": {
-    "mesh": "/home/user/nox/.claude/worktrees/agent-a9433f4ae804edcb2/duet/scout/meshes/dome_b1.stl",
+    "mesh": "/home/user/nox/.claude/worktrees/agent-afa85c96912542b3c/duet/scout/meshes/dome_b1.stl",
     "sha256": "2ff6d47a33b79b1f78faf76ed5ba630615955583ba0636c45c65756103d8fbf5",
     "faces": 4486,
     "watertight": true,
@@ -3514,7 +3563,7 @@
     }
    },
    "399d65c6f50bf776": {
-    "mesh": "/home/user/nox/.claude/worktrees/agent-a9433f4ae804edcb2/duet/scout/meshes/dome_b2.stl",
+    "mesh": "/home/user/nox/.claude/worktrees/agent-afa85c96912542b3c/duet/scout/meshes/dome_b2.stl",
     "sha256": "399d65c6f50bf776571474b989cc8c0004f5b14db66f7965e9e7708ded97ebc0",
     "faces": 4692,
     "watertight": true,
@@ -3563,7 +3612,7 @@
     }
    },
    "5d9dd2d6a2266843": {
-    "mesh": "/home/user/nox/.claude/worktrees/agent-a9433f4ae804edcb2/duet/scout/meshes/dome_b3.stl",
+    "mesh": "/home/user/nox/.claude/worktrees/agent-afa85c96912542b3c/duet/scout/meshes/dome_b3.stl",
     "sha256": "5d9dd2d6a226684362ad455294d04c7656fd80348dff8899ba4a13bbe4b7f6dc",
     "faces": 4512,
     "watertight": true,
@@ -3612,7 +3661,7 @@
     }
    },
    "b96455d394c902cd": {
-    "mesh": "/home/user/nox/.claude/worktrees/agent-a9433f4ae804edcb2/duet/scout/meshes/dome_b7.stl",
+    "mesh": "/home/user/nox/.claude/worktrees/agent-afa85c96912542b3c/duet/scout/meshes/dome_b7.stl",
     "sha256": "b96455d394c902cdea71a2b1e2abfe4b142265000199dd67147f470559b1a0c7",
     "faces": 4584,
     "watertight": true,
@@ -3661,7 +3710,7 @@
     }
    },
    "938b69e441ee1a65": {
-    "mesh": "/home/user/nox/.claude/worktrees/agent-a9433f4ae804edcb2/duet/scout/meshes/motor_pod_1.stl",
+    "mesh": "/home/user/nox/.claude/worktrees/agent-afa85c96912542b3c/duet/scout/meshes/motor_pod_1.stl",
     "sha256": "938b69e441ee1a65ab3ab3bc575f24086bab398d709a8d7f90a04508e19ad19e",
     "faces": 5116,
     "watertight": false,
@@ -3710,7 +3759,7 @@
     }
    },
    "e9a5340332e4e5d9": {
-    "mesh": "/home/user/nox/.claude/worktrees/agent-a9433f4ae804edcb2/duet/scout/meshes/motor_pod_2.stl",
+    "mesh": "/home/user/nox/.claude/worktrees/agent-afa85c96912542b3c/duet/scout/meshes/motor_pod_2.stl",
     "sha256": "e9a5340332e4e5d9d18253ac8a849840a451fda489befb9f3c6e16303c420b20",
     "faces": 5506,
     "watertight": false,
@@ -3759,7 +3808,7 @@
     }
    },
    "19ed539684fa1243": {
-    "mesh": "/home/user/nox/.claude/worktrees/agent-a9433f4ae804edcb2/duet/scout/meshes/motor_pod_4.stl",
+    "mesh": "/home/user/nox/.claude/worktrees/agent-afa85c96912542b3c/duet/scout/meshes/motor_pod_4.stl",
     "sha256": "19ed539684fa124339488960cff13269f8a471be1d46942d6c0555efcabf03cd",
     "faces": 5010,
     "watertight": false,
@@ -3808,7 +3857,7 @@
     }
    },
    "9f318902707de3d4": {
-    "mesh": "/home/user/nox/.claude/worktrees/agent-a9433f4ae804edcb2/duet/scout/meshes/core.stl",
+    "mesh": "/home/user/nox/.claude/worktrees/agent-afa85c96912542b3c/duet/scout/meshes/core.stl",
     "sha256": "9f318902707de3d45dafdad640a4710d4dc16c3bce1bdfc1b2e23c218b31c6c2",
     "faces": 37544,
     "watertight": false,
@@ -3856,35 +3905,35 @@
      "cached": true
     }
    },
-   "57776eb57b4ec807": {
-    "mesh": "/home/user/nox/.claude/worktrees/agent-a9433f4ae804edcb2/duet/scout/meshes_topo/B3_topo.stl",
-    "sha256": "57776eb57b4ec80732f7012dd778334e2e3d293a525746583da2a7840e91f627",
-    "faces": 121786,
-    "watertight": true,
-    "volume_mm3": 15586.9,
-    "largest_face_mm2": 232.7,
+   "8c8c9c2a5af555bd": {
+    "mesh": "/home/user/nox/.claude/worktrees/agent-afa85c96912542b3c/duet/scout/meshes/rear_foot_b3.stl",
+    "sha256": "8c8c9c2a5af555bdd4b5823eccbc5a920efe7a89b1a7f2b754cf51eb9becb011",
+    "faces": 6514,
+    "watertight": false,
+    "volume_mm3": 15510.6,
+    "largest_face_mm2": 273.8,
     "largest_face_fits": true,
     "fits": true,
     "fits_repo_margin": true,
-    "orientation_face_mm2": 232.7,
+    "orientation_face_mm2": 273.8,
     "down_normal": [
-     0.1009,
-     0.9695,
-     -0.2235
+     0.7039,
+     0.1906,
+     -0.6842
     ],
     "print_extents_mm": [
-     70.9,
-     24.0,
-     47.6
+     66.5,
+     37.8,
+     22.3
     ],
-    "bed_margin_mm": 109.1,
+    "bed_margin_mm": 113.5,
     "bed_contact_mm2": 0.0,
-    "overhang_45_mm2": 1030.6,
-    "overhang_40_mm2": 922.0,
-    "support_volume_mm3_E": 2668.5,
-    "print_time_min_E": 82.1,
-    "cells_raw": 6603480.0,
-    "cells_oriented": 5672160.0,
+    "overhang_45_mm2": 1595.4,
+    "overhang_40_mm2": 1528.4,
+    "support_volume_mm3_E": 1015.6,
+    "print_time_min_E": 74.9,
+    "cells_raw": 7652736.0,
+    "cells_oriented": 3973944.0,
     "stored": null,
     "solid_check": {
      "ok": true,
@@ -3897,15 +3946,15 @@
       "necks": [],
       "drawn_not_in_main": [],
       "thin_walls": [],
-      "acute_edges": 1
+      "acute_edges": 0
      },
-     "seconds": 10.5,
+     "seconds": 12.0,
      "frame": "file",
-     "est_gb": 0.26
+     "est_gb": 0.31
     }
    },
    "bc848c30f9ad0482": {
-    "mesh": "/home/user/nox/.claude/worktrees/agent-a9433f4ae804edcb2/duet/scout/meshes/head_frame.stl",
+    "mesh": "/home/user/nox/.claude/worktrees/agent-afa85c96912542b3c/duet/scout/meshes/head_frame.stl",
     "sha256": "bc848c30f9ad04829bda136b2290b0151730f473bde303dc2c04297d64dad221",
     "faces": 4774,
     "watertight": false,
@@ -3954,7 +4003,7 @@
     }
    },
    "1f0ab8a28dfcdf08": {
-    "mesh": "/home/user/nox/.claude/worktrees/agent-a9433f4ae804edcb2/duet/scout/meshes/camera_cradle.stl",
+    "mesh": "/home/user/nox/.claude/worktrees/agent-afa85c96912542b3c/duet/scout/meshes/camera_cradle.stl",
     "sha256": "1f0ab8a28dfcdf08e69fa94c538d53bf3344adb004e05054141f2e04baa23a40",
     "faces": 3678,
     "watertight": true,
@@ -4003,7 +4052,7 @@
     }
    },
    "5501b59eb5b2aeab": {
-    "mesh": "/home/user/nox/.claude/worktrees/agent-a9433f4ae804edcb2/duet/scout/meshes/led_clip_left_1.stl",
+    "mesh": "/home/user/nox/.claude/worktrees/agent-afa85c96912542b3c/duet/scout/meshes/led_clip_left_1.stl",
     "sha256": "5501b59eb5b2aeab483430759ef205ebbc9a8975fa67e5e75964aa4ac06dc1ac",
     "faces": 708,
     "watertight": true,
@@ -4052,7 +4101,7 @@
     }
    },
    "d7787e29ec7ee8f9": {
-    "mesh": "/home/user/nox/.claude/worktrees/agent-a9433f4ae804edcb2/duet/scout/meshes/led_clip_left_2.stl",
+    "mesh": "/home/user/nox/.claude/worktrees/agent-afa85c96912542b3c/duet/scout/meshes/led_clip_left_2.stl",
     "sha256": "d7787e29ec7ee8f9d1118d6c38d698ed9c84ddebff71b8d7ac358a0181455aa7",
     "faces": 688,
     "watertight": true,
@@ -4101,7 +4150,7 @@
     }
    }
   },
-  "seconds": 12.4
+  "seconds": 13.5
  },
  "metrics": {
   "cage_first_margin_mm": {
@@ -4143,7 +4192,7 @@
    "unit": "mm (inscribed circle between rod surfaces)"
   },
   "cg_off_thrust_axis_mm": {
-   "value": 0.26,
+   "value": 0.16,
    "tag": "E",
    "better": "lower",
    "unit": "mm",
@@ -4188,7 +4237,7 @@
    "part": "prop 2 (Gemfan 5125 swept)"
   },
   "mass_g_system_check": {
-   "value": 746.3,
+   "value": 745.6,
    "tag": "E",
    "better": "lower",
    "unit": "g"
@@ -4206,25 +4255,25 @@
    "unit": "% of hover thrust"
   },
   "print_mass_g": {
-   "value": 277.4,
+   "value": 276.8,
    "tag": "M",
    "better": "lower",
    "unit": "g (solid mesh volume x density)"
   },
   "print_time_h": {
-   "value": 23.66,
+   "value": 23.51,
    "tag": "E",
    "better": "lower",
    "unit": "h"
   },
   "overhang_45_mm2": {
-   "value": 21576.0,
+   "value": 22048.0,
    "tag": "M",
    "better": "lower",
    "unit": "mm2"
   },
   "support_volume_cm3": {
-   "value": 55.31,
+   "value": 53.58,
    "tag": "E",
    "better": "lower",
    "unit": "cm3"
@@ -4236,7 +4285,7 @@
    "unit": "instances"
   },
   "distinct_printed_files": {
-   "value": 27,
+   "value": 28,
    "tag": "M",
    "better": "lower",
    "unit": "files"
@@ -4296,5 +4345,5 @@
    "part": "carbon rods: cage (51)"
   }
  },
- "seconds": 201.5
+ "seconds": 222.7
 }

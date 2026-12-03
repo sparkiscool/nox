@@ -9,7 +9,7 @@ supports and time are E (coupons.print_time_min). Pictures: duet/viewer/render_p
     python3 -m duet.scout.printset [assembly.json] [--jobs 2] [--no-solid]
     -> duet/scout/print/<name>.stl, print/previews/<name>.png, print/print.json, print/README.md
 """
-import argparse, base64, hashlib, json, os, re, subprocess, sys
+import argparse, base64, hashlib, json, os, re, shutil, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
 
 import numpy as np
@@ -40,6 +40,15 @@ def posed(p):
 
 def slug(s):
     return re.sub(r"[^a-z0-9]+", "_", s.lower()).strip("_")
+
+
+def run_print(p):
+    """a swapped topology part's run print file (runs/<...>/<part>_print.stl), else None"""
+    rd = os.path.join(ROOT, (p.get("topo") or {}).get("run") or "")
+    if not (p.get("topo") or {}).get("run") or not os.path.isdir(rd):
+        return None
+    c = sorted(x for x in os.listdir(rd) if x.endswith("_print.stl"))
+    return os.path.join(rd, c[0]) if c else None
 
 
 def sha(path):
@@ -76,12 +85,23 @@ def main(argv=None):
     rows = []
     for (mesh, mir), ps in groups.items():
         p = ps[0]
-        t = posed(p)
         down = p.get("print_down")
-        m, n, area = orient(t, down=down if down else None)
         name = slug(p["name"])
         f = os.path.join(OUT, name + ".stl")
-        m.export(f)
+        runf = run_print(p)
+        if runf:                     # a topology part: its run's own print file, the file the gate read PASS on, as is
+            m = trimesh.load(runf, force="mesh")
+            if mir:                  # the twin of the run's part: the same print mirrored in x, still face down
+                m.apply_transform(np.diag([-1.0, 1.0, 1.0, 1.0]))
+                m.export(f)
+            else:
+                shutil.copyfile(runf, f)
+            n = np.array([0.0, 0.0, -1.0])
+            area = float(m.area_faces[(m.face_normals[:, 2] < -0.999) & (m.triangles_center[:, 2] < m.bounds[0, 2] + 0.02)].sum())
+        else:
+            t = posed(p)
+            m, n, area = orient(t, down=down if down else None)
+            m.export(f)
         mat = str(p.get("material") or "pctg").lower()
         rho = MATS.rho(mat)                                         # g/mm3
         vol = abs(m.volume)
@@ -94,7 +114,7 @@ def main(argv=None):
                          infill=f'gyroid {dome["rho"] * 100:.0f} %, {dome.get("walls", 1)} wall' if dome else "solid", support_g_E=round(sup * rho, 2),
                          time_min_E=round(tmin, 0), size_mm=ext, fits=bool(max(ext[:2]) <= BED and ext[2] <= BED),
                          bed_contact_mm2=round(float(area), 0), down=[round(float(x), 3) for x in (down or n)],
-                         from_mesh=os.path.relpath(fix(p["mesh"]), ROOT), sha=sha(f)))
+                         from_mesh=os.path.relpath(runf or fix(p["mesh"]), ROOT), sha=sha(f)))
         png = mesh_png(f, view=(1, -1.3, 0.9), px=240)
         open(os.path.join(OUT, "previews", name + ".png"), "wb").write(base64.b64decode(png.split(",", 1)[1]))
         rows[-1]["preview"] = os.path.relpath(os.path.join(OUT, "previews", name + ".png"), ROOT)

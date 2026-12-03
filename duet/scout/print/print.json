@@ -1,5 +1,5 @@
 {
- "assembly": "duet/scout/scout_duet.assembly.json",
+ "assembly": "duet/scout/scout_duet_topo.assembly.json",
  "files": [
   {
    "file": "duet/scout/print/core.stl",
@@ -203,13 +203,13 @@
    "mirrored": false,
    "material": "PCTG",
    "material_key": "pctg",
-   "grams": 3.77,
+   "grams": 4.18,
    "infill": "solid",
-   "support_g_E": 0.42,
-   "time_min_E": 20.0,
+   "support_g_E": 0.35,
+   "time_min_E": 22.0,
    "size_mm": [
+    18.7,
     38.3,
-    18.5,
     18.0
    ],
    "fits": true,
@@ -219,11 +219,11 @@
     -0.022,
     -0.569
    ],
-   "from_mesh": "duet/scout/meshes/node_b7.stl",
-   "sha": "05f962cdc9861a3c5e488c7815e859a375daab4fca0269e63230d3a1c2846712",
+   "from_mesh": "runs/duet_scout_topo/B7/pass3/B7_print.stl",
+   "sha": "0f98416077874150dda093e687b19e6211dda522393c2644b215fd29611df953",
    "preview": "duet/scout/print/previews/node_b7.png",
    "solid": "PASS",
-   "solid_line": "PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [1040.2], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 0, 'ok': True}"
+   "solid_line": "PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [1397.8], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 0, 'ok': True}"
   },
   {
    "file": "duet/scout/print/node_t0.stl",
@@ -1255,9 +1255,9 @@
  "all_pass": true,
  "all_fit": true,
  "grams_by_material": {
-  "PCTG-CF": 15.2,
   "foaming TPU": 36.6,
-  "PCTG": 173.3
+  "PCTG": 173.8,
+  "PCTG-CF": 15.2
  },
  "tags": "grams M (file volume x density); time and supports E"
 }

@@ -1,6 +1,6 @@
 # Scout print files
 
-From `duet/scout/scout_duet.assembly.json`. Every file is posed on its print direction and placed on the bed as written: import as saved, do not re-orient. READY = `nox/solid_check.py` PASS on that exact file and it fits the A1 mini. Grams M (volume x density), time and supports E.
+From `duet/scout/scout_duet_topo.assembly.json`. Every file is posed on its print direction and placed on the bed as written: import as saved, do not re-orient. READY = `nox/solid_check.py` PASS on that exact file and it fits the A1 mini. Grams M (volume x density), time and supports E.
 
 | File | Qty | Parts | Material | Infill | g each | Size mm | Bed contact mm2 | Supports g (E) | Time min (E) | Solid | Picture |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -10,7 +10,7 @@ From `duet/scout/scout_duet.assembly.json`. Every file is posed on its print dir
 | `camera_cradle.stl` | 1 | camera cradle | PCTG | solid | 6.21 | 45.8 x 29.4 x 45.2 | 185 | 5.16 | 45 | READY | `camera_cradle.png` |
 | `node_b1.stl` | 1 | node B1 | PCTG | solid | 5.87 | 37.5 x 29.6 x 34.4 | 0 | 1.59 | 32 | READY | `node_b1.png` |
 | `node_b5.stl` | 1 | node B5 | PCTG | solid | 5.87 | 37.5 x 29.6 x 34.4 | 0 | 1.59 | 32 | READY | `node_b5.png` |
-| `node_b7.stl` | 1 | node B7 | PCTG | solid | 3.77 | 38.3 x 18.5 x 18.0 | 0 | 0.42 | 20 | READY | `node_b7.png` |
+| `node_b7.stl` | 1 | node B7 | PCTG | solid | 4.18 | 18.7 x 38.3 x 18.0 | 0 | 0.35 | 22 | READY | `node_b7.png` |
 | `node_t0.stl` | 1 | node T0 | PCTG | solid | 3.70 | 30.5 x 19.0 x 26.7 | 0 | 0.71 | 21 | READY | `node_t0.png` |
 | `node_t6.stl` | 1 | node T6 | PCTG | solid | 3.70 | 30.5 x 19.0 x 26.7 | 0 | 0.71 | 21 | READY | `node_t6.png` |
 | `node_t2.stl` | 1 | node T2 | PCTG | solid | 3.69 | 30.9 x 19.3 x 26.8 | 0 | 0.75 | 21 | READY | `node_t2.png` |
@@ -44,7 +44,7 @@ From `duet/scout/scout_duet.assembly.json`. Every file is posed on its print dir
 | `dome_t4.stl` | 1 | dome T4 | foaming TPU | gyroid 25 %, 1 wall | 2.74 | 29.6 x 29.6 x 13.9 | 68 | 0.05 | 26 | READY | `dome_t4.png` |
 | `dome_t6.stl` | 1 | dome T6 | foaming TPU | gyroid 25 %, 1 wall | 2.74 | 29.6 x 29.6 x 13.9 | 68 | 0.05 | 26 | READY | `dome_t6.png` |
 
-By material: PCTG 173.3 g, PCTG-CF 15.2 g, foaming TPU 36.6 g
+By material: PCTG 173.8 g, PCTG-CF 15.2 g, foaming TPU 36.6 g
 
 PCTG-CF needs the hardened nozzle. Foaming TPU domes print unfoamed (about 190 C) crown up, no supports. The core is 178.0 x 79.7 x 80.3 on the 180 bed: centre it, alone on its plate, no brim.
 
@@ -52,7 +52,7 @@ PCTG-CF needs the hardened nozzle. Foaming TPU domes print unfoamed (about 190 C
 
 ```
 Print and slicing session (opus, medium, computer control on the laptop). In the nox clone: git fetch, check out claude/duet-version-u2vinb (the Duet branch).
-Part: Duet Scout, PCTG files in duet/scout/print/ (23 files, 23 parts, 173.3 g PCTG, every one solid_check PASS): core.stl x1, rear_foot_b3.stl x1, head_frame.stl x1, camera_cradle.stl x1, node_b1.stl x1, node_b5.stl x1, node_b7.stl x1, node_t0.stl x1, node_t6.stl x1, node_t2.stl x1, node_t4.stl x1, node_b2.stl x1, node_b4.stl x1, node_b0.stl x1, node_b6.stl x1, node_m1.stl x1, node_m5.stl x1, node_m3.stl x1, led_clip_left_1.stl x1, led_clip_left_2.stl x1, led_clip_right_1.stl x1, led_clip_right_2.stl x1, node_m7.stl x1.
+Part: Duet Scout, PCTG files in duet/scout/print/ (23 files, 23 parts, 173.8 g PCTG, every one solid_check PASS): core.stl x1, rear_foot_b3.stl x1, head_frame.stl x1, camera_cradle.stl x1, node_b1.stl x1, node_b5.stl x1, node_b7.stl x1, node_t0.stl x1, node_t6.stl x1, node_t2.stl x1, node_t4.stl x1, node_b2.stl x1, node_b4.stl x1, node_b0.stl x1, node_b6.stl x1, node_m1.stl x1, node_m5.stl x1, node_m3.stl x1, led_clip_left_1.stl x1, led_clip_left_2.stl x1, led_clip_right_1.stl x1, led_clip_right_2.stl x1, node_m7.stl x1.
 Bambu Studio, A1 mini, PCTG: import each file as saved (its print face down, do not re-orient), tree(auto) supports 30 deg global, kept out of the sockets and screw holes, brim 5 mm on core.stl, rear_foot_b3.stl, head_frame.stl, camera_cradle.stl, node_b1.stl, node_b5.stl, node_b7.stl, node_t0.stl, node_t6.stl, node_t2.stl, node_t4.stl, node_b2.stl, node_b4.stl, node_b0.stl, node_b6.stl, node_m1.stl, node_m5.stl, node_m3.stl, led_clip_left_1.stl, led_clip_left_2.stl, led_clip_right_1.stl, led_clip_right_2.stl, node_m7.stl (bed contact under 400 mm2). Solid parts: 6 wall loops, 100 % infill, 5 top and 5 bottom layers, 0.16 to 0.20 mm layers. The core alone on its plate, centred (179 mm long). Arrange as many per plate as fit.
 Ctrl+R slice; report time, filament g, support g per plate (over about 25 % of a part's mass: stop and tell Spark). Check the sockets and screw holes stay free of support.
 Send to the A1 mini only after Spark says go.

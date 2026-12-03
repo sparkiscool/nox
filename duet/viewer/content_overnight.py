@@ -52,6 +52,17 @@ def maker(mk):
     return rows
 
 
+TOPO_WHY = [
+    "Node B7 prints as topology: a little stronger (index 0.117 to 0.110), 0.4 g more, mirror within 0.4 mm.",
+    "Rear foot: its topology passed every check but came out up to 4 mm off the left-right mirror, so it stays drawn for the "
+    "mirror rule (DEFAULT; the swapped version is on the branch at 45a0b7ce if you want it).",
+    "Nodes T0 and T6: T0's topology passes, but its mirror print for T6 fails the solid check, so both stay drawn (DEFAULT).",
+    "Core: its topology failed the solid check (thin necks). The engine's own corner-hit case reads the drawn core at 1.5 "
+    "(over 1 fails that case; topology got 1.04): the next part to work on.",
+    "Every other part: its topology failed the solid check, had walls under 2 mm, or was no stronger than drawn.",
+]
+
+
 def topo_board():
     """latest row per part from the board, the swap's picks"""
     sw = ld("duet/scout/topo_swap.json") or {}
@@ -128,6 +139,8 @@ def main():
     sw, board = topo_board()
     n_topo = sum(1 for b in board if b[1] == "topology")
     swapped = sorted({s["part"] for s in sw.get("swapped", [])})
+    if sw.get("final"):                                  # the build as it prints: the topology parts swapped in, rechecked
+        F = dict(F, mass=sw["final"]["mass_total_g"], hover=sw["final"]["hover_min"])
 
     prs = ld("duet/scout/print/print.json") or {}
     heavy = [r for r in prs.get("files", []) if r["support_g_E"] > 0.25 * r["grams"]]
@@ -138,8 +151,8 @@ def main():
             f"the spare included. Nothing in the checks blocks printing"
             + (f", but the slicer has to confirm the supports on {hv}" if heavy else "") + f"; {n_np} part sizes are not published by the makers, so print "
             f"the coupons first and measure. Topology: "
-            + (f"{', '.join(swapped)} print as the topology result; the rest print as drawn, where the drawn part already passes and "
-               f"the topology result only added grams." if swapped else "still running."))
+            + (f"{', '.join(swapped)} prints as the topology result; every other part stays drawn, because its topology result failed "
+               f"the solid check, had walls under 2 mm, broke the left-right mirror or was no stronger." if swapped else "still running."))
 
     groups = []
     groups.append(dict(title="Still open before the full print", wide=True, list=[
@@ -192,6 +205,7 @@ def main():
                        text=("Every printed part was set up from the system loads and run. A part prints as topology only where the result "
                              "passes the solid check at 2.0 and is stronger than the drawn part; otherwise the drawn part stays (drawn first). "
                              "The solver ran on its fallback paths (scipy), nothing installed."),
+                       list=TOPO_WHY,
                        headers=["Part", "Prints as", "Pass", "Grams drawn / topology", "Worst index drawn / topology", "Gate", "Print down axis"],
                        rows=board))
     hh, hr = md_table(W, "## Hardware")
