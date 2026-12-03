@@ -95,11 +95,12 @@ def sg90(t):
 
 
 def horn(t, ys=YS):
-    """the horn on the spline, its arm up (+z in the cradle at nod 0), riding in the +y arm's channel"""
+    """the horn on the spline, its arm down (-z in the cradle at nod 0: up, its tip stood 10 from the front prop disc), riding in
+    the +y arm's channel"""
     tx, tz = t[0], t[2]
     a = SO - ARM_P + CH                                 # 17.7: the arm's outer face, on the channel's floor
     return G.union([G.cyl([tx, ys + 0.25, tz], [tx, a, tz], HORN["hub_r"]),
-                    G.box([tx - HORN["arm_w"] / 2, a - HORN["arm_t"], tz], [tx + HORN["arm_w"] / 2, a, tz + HORN["arm_r"]]),
+                    G.box([tx - HORN["arm_w"] / 2, a - HORN["arm_t"], tz - HORN["arm_r"]], [tx + HORN["arm_w"] / 2, a, tz]),
                     G.cyl([tx, a - 0.01, tz], [tx, a + 1.4, tz], 2.0)])   # the centre screw's head in the arm's slot
 
 
@@ -132,27 +133,36 @@ def head(H, CAM, cols, rod_tie):
     yi = SO - 2.0                                       # 18.6: the rails' inner faces (0.6 a side)
     zr = 7.0                                            # the rails' half height
     plus = G.union([G.rbox([tx - 6.0, SO - ARM_P, zc - 6.0], [cx0, SO, zc + 6.0], 1.0),         # +y arm, axis to the case's back
-                    G.rbox([tx - 6.5, SO - ARM_P, zc - 6.0], [tx + 6.5, SO, zc + HORN["arm_r"] + 2.5], 1.0),   # its paddle over the horn's
-                                                                   # arm (2.7 a side of the channel: at 1.2 the gate read a neck)
+                    G.rbox([tx - 6.5, SO - ARM_P, zc - HORN["arm_r"] - 2.5], [tx + 6.5, SO, zc + 6.0], 1.0),   # its paddle over the horn's
+                                     # arm, hanging down (2.7 a side of the channel: at 1.2 the gate read a neck; up, it stood 7.5 off the prop disc)
                     G.rbox([cx0 - 1.0, yi, zc - zr], [cx0 + 16.0, SO, zc + zr], 1.0)])          # +y rail along the case
     minus = G.union([G.rbox([tx - 6.0, -SO, zc - 6.0], [cx0, -(SO - ARM_P), zc + 6.0], 1.0),
                      G.cyl([tx, -(SO - ARM_P) + 0.01, zc], [tx, -13.9, zc], 6.0),              # idler boss, 0.5 off the journal wall
                      G.rbox([cx0 - 1.0, -SO, zc - zr], [cx0 + 16.0, -yi, zc + zr], 1.0)])
     a = SO - ARM_P + CH
-    chan = [G.box([tx - CHW / 2, SO - ARM_P - 0.5, zc], [tx + CHW / 2, a, zc + HORN["arm_r"] + 0.6]),
+    chan = [G.box([tx - CHW / 2, SO - ARM_P - 0.5, zc - HORN["arm_r"] - 0.6], [tx + CHW / 2, a, zc]),
             G.cyl([tx, SO - ARM_P - 0.5, zc], [tx, a, zc], CHW / 2),
             G.cyl([tx, a - 0.1, zc], [tx, SO + 1.0, zc], 2.3)]                                  # the centre screw's head, reached from +y
-    hs = [G.cyl([tx, a - 0.5, zc + r_], [tx, SO + 1.0, zc + r_], 0.95) for r_ in (10.0, 14.0)]   # the horn screws, 1.9 free
+    hs = [G.cyl([tx, a - 0.5, zc - r_], [tx, SO + 1.0, zc - r_], 0.95) for r_ in (10.0, 14.0)]   # the horn screws, 1.9 free
     slots = [G.hull([G.cyl([x_, sy * (yi - 0.5), zc], [x_, sy * (SO + 0.5), zc], 1.2) for x_ in (cx0 + 5.0, cx0 + 12.0)])
              for sy in (1, -1)]                                                                # the case's own side screws (E)
     tap = G.cyl([tx, -SO - 1.0, zc], [tx, -13.0, zc], 1.3)                                     # M3 tap 2.6 in the idler boss
-    # a bar over the case's back end on two posts behind it joins the two arms: one print, the tilt axis true. Over the case, not
-    # under it (under it, it swung into the frame's floor past 25 deg nose down); behind the case's back the posts stand outside
-    # the SG90 and the frame (|y| over 16.7). RT thick, the posts in line with the arms: the 3.9 arms hang on them, and the gate's
-    # neck rule failed a 4.0 arm on the 2.0 rails (2.4 level)
+    # a bar over the case on two gusseted posts joins the two arms: one print, the tilt axis true. Over the case, not under it
+    # (under it, it swung into the frame's floor past 25 deg nose down). The bar 7.5 ahead of the case's back: behind it (posts
+    # behind the case, in line with the arms) its top corners stood 8.8 off the front prop discs (rule 12). Beside the case there
+    # is only the rail's 2.0 (0.6 clear of the case to SO), and the gate's neck rule fails a 3.9 arm hanging on 2.0 (2.4 level),
+    # so each arm reaches the bar through 4.0: a band along the rail's top, 2.0 outboard of it (from 8 behind the case's back,
+    # over the arm, to the post; 1.0 over the case's side screws' heads and drivers), and the post and the bar's ends the same
+    # 4.0 out to SO + 2 (that far forward they stay 12 off the discs)
     zs = zc + CAM["H"] / 2 + 0.3
-    strap = [G.rbox([cx0 - RT, lo_, zc], [cx0, hi_, zs + RT], 1.0) for lo_, hi_ in ((SO - ARM_P, SO), (-SO, -(SO - ARM_P)))] + \
-            [G.rbox([cx0 - RT, -SO, zs], [cx0 + 4.0, SO, zs + RT], 1.0)]
+    xb0, SB = cx0 + 7.5, SO + 2.0
+    strap = []
+    for sy in (1, -1):
+        lo_, hi_ = sorted([sy * yi, sy * SB])
+        strap += [G.rbox([cx0 - 8.0, lo_, zc + 3.0], [xb0 + RT + 3.0, hi_, zc + zr], 0.8),
+                  G.hull([G.box([cx0 + 1.0, lo_, zc + zr - 2.0], [xb0 + RT + 3.0, hi_, zc + zr]),
+                          G.box([xb0, lo_, zs], [xb0 + RT, hi_, zs + RT])])]
+    strap.append(G.rbox([xb0, -SB, zs], [xb0 + RT, SB, zs + RT], 1.0))
     cradle = G.diff(G.union([plus, minus] + strap), chan + hs + slots + [tap])
     servo = sg90(t)
     hn = horn(t)
@@ -162,8 +172,8 @@ def head(H, CAM, cols, rod_tie):
                  excl=["camera cradle", "SG90 horn (E)"], length=ACCESS["M2"], note="through the upper ear into the boss over the body"),
            screw("horn centre", "SG90 horn (E)", [tx, a + 1.4, zc], [0, -1, 0], "SG90 horn screw (bag)", excl=["camera cradle", "SG90 horn (E)"], length=ACCESS["M2"],
                  note="on the bench (assembly step 1), reached again through the arm's 4.6 hole"),
-           screw("horn to arm, inner", "camera cradle", [tx, SO, zc + 10.0], [0, -1, 0], "M1.6 x 6 self-tapping", excl=["camera cradle"], length=ACCESS["M1.6"]),
-           screw("horn to arm, outer", "camera cradle", [tx, SO, zc + 14.0], [0, -1, 0], "M1.6 x 6 self-tapping", excl=["camera cradle"], length=ACCESS["M1.6"]),
+           screw("horn to arm, inner", "camera cradle", [tx, SO, zc - 10.0], [0, -1, 0], "M1.6 x 6 self-tapping", excl=["camera cradle"], length=ACCESS["M1.6"]),
+           screw("horn to arm, outer", "camera cradle", [tx, SO, zc - 14.0], [0, -1, 0], "M1.6 x 6 self-tapping", excl=["camera cradle"], length=ACCESS["M1.6"]),
            screw("idler", "camera cradle", [tx, -SO, zc], [0, 1, 0], "M3 x 6 SHCS", excl=["camera cradle"], length=ACCESS["M3"],
                  note="threads into the -y arm's boss (tap 2.6), turns free in the frame's 3.3 journal"),
            screw("camera side, left", "camera cradle", [cx0 + 8.5, SO, zc], [0, -1, 0], "M2 x 4 camera side screw", excl=["camera cradle"], length=ACCESS["M2"],
@@ -171,7 +181,7 @@ def head(H, CAM, cols, rod_tie):
            screw("camera side, right", "camera cradle", [cx0 + 8.5, -SO, zc], [0, 1, 0], "M2 x 4 camera side screw", excl=["camera cradle"],
                  length=ACCESS["M2"])]
     info = dict(tilt_axis=[round(float(v), 2) for v in t], output_face_y=round(YS, 2), servo_back_y=round(YB, 2), nod_deg=list(NOD),
-                ear_holes_z=[round(zc + hl, 2), round(zc + hu, 2)], horn_screws_z=[round(zc + 10.0, 2), round(zc + 14.0, 2)],
+                ear_holes_z=[round(zc + hl, 2), round(zc + hu, 2)], horn_screws_z=[round(zc - 10.0, 2), round(zc - 14.0, 2)], horn_arm="down",
                 case_back_from_axis=round(cx0 - tx, 2), servo_front_from_axis=SG["x"],
                 sg90=dict(SG, src="Spark's head library (noxen parts/scout_v5_head_lib.py): the DORHEA SG90 listing and the typical drawing (E)"),
                 horn=dict(HORN, src="the same (E): single-arm horn from its bag"))

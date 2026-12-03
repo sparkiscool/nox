@@ -300,7 +300,7 @@ SECTIONS.setdefault("bar88", dict(SECTIONS["bar66"], d_out=8.0, w=8.0, h=8.0, A=
 # Electronics mounts (step 16, Spark 3 Dec: "i would like to print cfoupons for the scout camera and body stack so i can check
 # fitting first", "make sure all the electronics are actually mountable"; "the motor mount screw orientation needs to be possible
 # to install"; "the lights as two strips on the front diagonols"): every board and bought part on a drawn mount (duet/scout/mounts.py,
-# WEIGHT.md "Electronics mounts"). The UBEC leaves the core for a saddle on the head boom, so the Radxa drops 4.8 onto four posts
+# WEIGHT.md "Electronics mounts"). The UBEC leaves the core for a tray off its rear plate, so the Radxa drops 4.8 onto four posts
 # and the FC's posts reach under the deck for M3 inserts; the side arm sockets move onto the pods' diagonals (x +-18) and the rear
 # pods' hubs 0.5 out, so every motor screw has a straight 4 mm driver path down from its pad; the head is redrawn round the
 # DORHEA SG90 Spark bought (tilt axis 6 aft, the case's back 14 off it, as his v5 head)
@@ -319,15 +319,15 @@ if EM:
                         sink=(55.0, 19.0, 4.66),   # Heatsink 5519A: 55 x 19 copper + pad, its top 1.5 over the 3.16 USB-C (E,
                         sink_air=2.0),             # research scout_parts_maker 4); at least 2.0 of air over it (E)
              FC_POST=dict(r=5.0, z0=-0.5, insert_d=4.0, insert_l=6.0),   # an M3 heat-set insert (5.7) in a 6 deep bore
-             UBEC=dict(L=48.0, W=22.0, H=7.0, g=14.0, z0=-10.0, gap=6.0),   # ZTW UBEC 8A G2: 48 x 22 x 7, 14 g (MotionRC
-                                                   # listing, E), on its 48 x 7 edge in a channel off the rear plate, 6 behind it
-                                                   # (its leads), its bottom at z -10 (clear of the rear foot's struts)
+             UBEC=dict(L=48.0, W=22.0, H=7.0, g=14.0, z0=-1.15, gap=6.0),   # ZTW UBEC 8A G2: 48 x 22 x 7, 14 g (MotionRC
+                                                   # listing, E), flat in a tray off the rear plate, 6 behind it (its leads), its
+                                                   # bottom 0.1 over the CQ lugs' tops (-1.25), its top 5.85 (the prop keep-out)
              FLOW=dict(L=21.6, W=16.0, H=6.5, plug=(1.0, 8.0, 3.2)),   # MTF-02P (maker); its SH1.0-4P on the rear short edge:
                                                    # 1.0 past it, 8 wide, 3.2 high (repo reading of the maker drawing, E)
              XR2=dict(L=16.0, W=12.0, H=6.0),      # XR2 Nano 16 x 12 x 6, its tower antenna on the board (maker)
              XT60W=dict(L=20.2, W=15.5, T=8.1, pair=33.0),   # Amass XT60W-F housing 20.2 x 15.5 x 8.1, a mated pair 33.0 long
                                                    # (Amass manual); the drone's XT60W-M is drawn on it (its outline: not published)
-             LED=dict(d=11.0, L=26.0, g=5.0, s=(0.3, 0.62)),   # usmile 12 V 1.5 W head light: O11 x 26, 5 g with its 80 mm JST
+             LED=dict(d=11.0, L=26.0, g=5.0, s=(0.32, 0.62)),   # usmile 12 V 1.5 W head light: O11 x 26, 5 g with its 80 mm JST
                                                    # lead (reseller copy of the title, E); two on each front diagonal T0-B7, T6-B7
              BUCK=dict(L=17.0, W=11.0, H=4.0, g=2.0))   # a 12 V step-down for the LEDs if the FC has no 12 V pad (to buy, E)
 # Rear short rods printed (step 17, Spark 3 Dec: "i also dont see the point of the carbon rod on the back of the scout where it
@@ -946,7 +946,7 @@ def radxa_solid(p):
 
 
 def core_mounts(D, p, x0, x1, cy, z0, z1):
-    """step 16's drawn mounts printed with the core: the Radxa's four posts, the XR2's pocket, the UBEC's channel off the rear
+    """step 16's drawn mounts printed with the core: the Radxa's four posts, the XR2's pocket, the UBEC's tray off the rear
     plate with the light switch's pocket under it, the 12 V step-down's pocket, the XT60W's pocket under the floor and the flow sensor's drawer under its shelf; returns (solids by
     group, cuts, info). Every screw goes in D.extra["screws"], every interface in D.extra["interfaces"]"""
     S, R = p["STRAP"], p["RADXA"]
@@ -995,35 +995,44 @@ def core_mounts(D, p, x0, x1, cy, z0, z1):
                        held="an upright sleeve, 0.3 clear, its back wall 3 high so the tower antenna stands free toward the rear "
                             "plate's slot, two 0.6 lips over the receiver's top corners (snapped in, E); 16 x 12 x 6 the maker's")
     itf.append(dict(part="core", kind="pocket", lo=[round(xa, 2), ya, za], hi=[round(xb, 2), round(yb, 2), round(zb, 2)], what="XR2 Nano"))
-    # UBEC (ZTW UBEC 8A G2, 48 x 22 x 7): on its 48 x 7 edge in a channel off the rear plate's outer face, between the two CQ
-    # lugs, printed with the core (the core has no room beside the Radxa and the FC's posts; the boom put 19 g 64 ahead of the
-    # CG and the pack 26 aft into the rear foot's struts, so it rides aft instead). 0.15 a side, two zip ties round it through
-    # the walls; its leads out of its front end, up over the rear plate into the deck's rear window. The light switch in a
-    # pocket under the channel's rear end, its lever out the back
+    # UBEC (ZTW UBEC 8A G2, 48 x 22 x 7): flat on its 48 x 22 face in an open tray off the rear plate's outer face, on top of the
+    # CQ lugs (printed with the core; the core has no room beside the Radxa and the FC's posts, and the boom put 19 g 64 ahead of
+    # the CG). On its 48 x 7 edge (22 tall, z -10 to 12) its top stood 7.1 off the rear prop discs (rule 12); lowering it on edge
+    # ran it into the strap's path over the tray's rear bar and the rear struts' tops (x -97 to -105), so it lies flat with its
+    # top at z UBEC z0 + 7 (5.85: 12.15 under the band where the discs pass over it). The tray's floor sits 0.1 over the CQ lugs'
+    # tops (-1.25) and fuses into them; a web under it to the rear plate carries its overhang aft of the lugs. 0.15 a side, a
+    # strip of foam tape under it (E), two 2.5 mm zip ties round its rear end (x under -106, where a tie's head stays 12 off the
+    # discs) through slots in the floor; its leads out of its front end, over the rear plate into the deck's rear window. The
+    # light switch in a pocket under the tray's rear end, its lever out the back
     U = p["UBEC"]
-    uz, hw = U["z0"], U["H"] / 2 + 0.15
+    uz, hw = U["z0"], U["W"] / 2 + 0.15                                # the cavity: 22.3 across, from the floor's top up
     ux1 = x0 - U["gap"]; ux0 = ux1 - U["L"]
-    cx_ = ux0 - 2.0                                                    # the channel's rear end wall
-    chan = [G.rbox([cx_, -hw - 2.0, uz - 2.0], [x0 + 1.0, hw + 2.0, uz + 12.0], 0.8),
+    cx_ = ux0 - 2.0                                                    # the tray's rear end wall
+    ut = uz + U["H"]                                                   # the UBEC's top
+    chan = [G.rbox([cx_, -hw - 2.0, uz - 2.0], [x0 + 1.0, hw + 2.0, ut], 0.8),
             G.hull([G.box([x0 - 0.5, -1.25, z0], [x0 + 0.5, 1.25, uz - 1.0]),
                     G.box([ux0 + 12.0, -1.25, uz - 2.5], [ux0 + 13.0, 1.25, uz - 1.0])])]   # a web under the floor to the rear plate
     sw = (4.0, 8.0, 4.5)                                               # the switch body: x, y, z (not named: E)
     sz1 = uz - 2.0; sz0 = sz1 - sw[2] - 1.0
     chan.append(G.rbox([cx_, -sw[1] / 2 - 2.1, sz0 - 2.1], [cx_ + sw[0] + 4.1, sw[1] / 2 + 2.1, sz1 + 0.5], 0.8))
-    ccut = [G.box([ux0, -hw, uz], [ux1 + 3.0, hw, uz + 14.0])]
-    ccut.append(G.box([ux1 - 9.5, -2.0, uz - 4.6], [ux1 - 6.5, 2.0, uz - 2.0]))   # the front tie's slot through the web (the ties go
-                                                                                 # over the UBEC, down the walls' outsides, under the floor)
+    ccut = [G.box([ux0, -hw, uz], [ux1 + 3.0, hw, ut + 2.0])]          # open top; the front end open for the leads
+    for xt in (ux0 + 4.0, ux0 + 9.5):                                  # the two ties' slots through the floor, each side of the web
+        for sy in (1, -1):
+            ylo, yhi = sorted([sy * 2.5, sy * (hw - 1.0)])
+            ccut.append(G.box([xt - 1.6, ylo, uz - 3.0], [xt + 1.6, yhi, uz + 0.1]))
     sx0, sy0 = cx_ + 2.0, -sw[1] / 2                                  # 2.0 of back wall, the lever through it
     D.extra["switch_box"] = [[round(sx0, 3), sy0, round(sz0, 3)], [round(sx0 + sw[0], 3), sy0 + sw[1], round(sz0 + sw[2], 3)]]
     ccut += [G.box([sx0, sy0 - 0.1, sz0 - 3.0], [sx0 + sw[0] + 0.1, sy0 + sw[1] + 0.1, sz0 + sw[2] + 0.1]),   # pushed up from below
              G.box([cx_ - 1.0, -1.5, sz0 - 3.0], [sx0 + 0.5, 1.5, sz0 + 3.5])]       # the lever's slot, out the back, open below
     sol["ubec"] = [G.diff(G.union(chan), ccut)]
-    D.extra["ubec_box"] = [[round(ux0, 3), -U["H"] / 2, uz], [round(ux1, 3), U["H"] / 2, uz + U["W"]]]
-    info["ubec"] = dict(box=D.extra["ubec_box"], held="on its 48 x 7 edge in a channel off the rear plate between the CQ lugs (0.15 a "
-                                                      "side, 2.0 walls, a web under the floor), printed with the core; two 2.5 mm zip "
-                                                      "ties round it through the walls and the floor", size=[U["L"], U["W"], U["H"]],
+    D.extra["ubec_box"] = [[round(ux0, 3), -U["W"] / 2, uz], [round(ux1, 3), U["W"] / 2, ut]]
+    info["ubec"] = dict(box=D.extra["ubec_box"], held="flat on its 48 x 22 face in an open tray off the rear plate, on top of the CQ "
+                                                      "lugs (0.15 a side, 2.0 walls and floor, a web under the floor to the rear plate), "
+                                                      "printed with the core; foam tape under it (E) and two 2.5 mm zip ties round its "
+                                                      "rear end through slots in the floor", size=[U["L"], U["W"], U["H"]],
+                        top_z=round(ut, 2), ties_x=[round(ux0 + 4.0, 2), round(ux0 + 9.5, 2)],
                         src="ZTW UBEC 8A G2 48 x 22 x 7, 14 g (MotionRC listing, E); leads out of its short ends (to confirm)")
-    info["switch"] = dict(box=D.extra["switch_box"], held="a press-fit pocket under the UBEC channel's rear end (0.1 a side), its lever out "
+    info["switch"] = dict(box=D.extra["switch_box"], held="a press-fit pocket under the UBEC tray's rear end (0.1 a side), its lever out "
                                                          "the back through a 3 x 2.5 slot (the switch is not named: its size is E)")
     itf.append(dict(part="core", kind="channel", lo=D.extra["ubec_box"][0], hi=D.extra["ubec_box"][1], what="ZTW UBEC 8A G2"))
     itf.append(dict(part="core", kind="pocket", lo=D.extra["switch_box"][0], hi=D.extra["switch_box"][1], what="light switch"))
@@ -1358,6 +1367,12 @@ def socket_finish(D, p):
                             axis=[round(float(v), 4) for v in u]))
         solid = G.diff(G.union([mf.Manifold(mf.Mesh(vert_properties=np.asarray(mesh.vertices, np.float32),
                                                     tri_verts=np.asarray(mesh.faces, np.uint32)))] + pads), cuts)
+        # the socket cuts can leave zero-volume slivers (pod 3: 11), which the copy's solid check counts as inner shells: drop them
+        # as manifold components (dropped from the trimesh instead, three nodes came out open and the fit check could not read them)
+        comps = solid.decompose()
+        keep = [q for q in comps if abs(q.volume()) >= 0.01]
+        if keep and len(keep) < len(comps):
+            solid = mf.Manifold.compose(keep)
         t = G.to_trimesh(solid)
         D.solids[name] = t
         from duet.lib import materials as MATS_
@@ -1373,8 +1388,8 @@ def socket_finish(D, p):
 
 
 def em_parts(D, p, x0, x1, z0, z1):
-    """step 16's bought parts on their drawn mounts: the FC on its posts, the Radxa and its heatsink on theirs, the UBEC on its
-    boom saddle, the XR2, the switch, the 12 V step-down, the flow sensor in its drawer, the head round the DORHEA SG90 and the
+    """step 16's bought parts on their drawn mounts: the FC on its posts, the Radxa and its heatsink on theirs, the UBEC in its
+    tray off the rear plate, the XR2, the switch, the 12 V step-down, the flow sensor in its drawer, the head round the DORHEA SG90 and the
     four usmile LEDs on the front diagonals (T0-B7, T6-B7)"""
     scr = D.extra.setdefault("screws", [])
     itf = D.extra.setdefault("interfaces", [])
@@ -1409,12 +1424,13 @@ def em_parts(D, p, x0, x1, z0, z1):
     # volume the two drawn envelopes share as contact
     nest = float((rx ^ G.box(sink[0], sink[1])).volume())
     D.extra.setdefault("contact_pairs", []).append(["Radxa Zero 3W", "Radxa heatsink 5519A (E)", round(nest + 1.0, 1)])
-    # UBEC on its edge in the core's tail channel (core_mounts)
+    # UBEC flat in the core's tail tray (core_mounts)
     U = p["UBEC"]
     lo, hi = D.extra["ubec_box"]
     D.bought_box("UBEC 5 V", lo, hi, U["g"], color="#6c757d", group="core",
-                 note="ZTW UBEC 8A G2 48 x 22 x 7, 14 g (MotionRC listing, E), on its 48 x 7 edge in the channel off the core's rear "
-                      "plate, two zip ties round it; its leads out of its front end, up over the rear plate into the deck's rear window")
+                 note="ZTW UBEC 8A G2 48 x 22 x 7, 14 g (MotionRC listing, E), flat in the tray off the core's rear plate on top of "
+                      "the CQ lugs, foam tape under it and two zip ties round its rear end; its leads out of its front end, over the "
+                      "rear plate into the deck's rear window")
     # XR2 Nano, light switch, 12 V step-down: in the core's pockets (core_mounts)
     lo, hi = D.extra["xr2_box"]
     D.bought_box("XR2 receiver", lo, hi, 0.8, color="#6c757d",
@@ -1424,7 +1440,7 @@ def em_parts(D, p, x0, x1, z0, z1):
                for q0, q1 in D.extra["xr2_lips"])                                                 # top corners: an overlap by design
     D.extra.setdefault("contact_pairs", []).append(["core", "XR2 receiver", round(lip_ + 1.0, 1)])  # (it snaps in under them, E)
     lo, hi = D.extra["switch_box"]
-    D.bought_box("light switch", lo, hi, 2.0, color="#6c757d", note="the lights' switch in its pocket on the rear plate (not named: E)")
+    D.bought_box("light switch", lo, hi, 2.0, color="#6c757d", note="the lights' switch in its pocket under the UBEC tray's rear end (not named: E)")
     lo, hi = D.extra["buck_box"]
     D.bought_box("12 V step-down (E)", lo, hi, p["BUCK"]["g"], color="#6c757d", group="core",
                  note="the LEDs are 12 V and the pack 4S: a Mini-360 class step-down set to 12 V (to buy, E), in its pocket on the "
@@ -1492,14 +1508,29 @@ def em_parts(D, p, x0, x1, z0, z1):
             r2["lump"] = dict(r1["lump"])
             leds.append(info)
     mi["leds"] = dict(rods=["T0-B7", "T6-B7"], at=leds, supply="12 V step-down in the front plate's pocket (DEFAULT; the FC's 12 V pad "
-                                                                 "if it has one), through the switch on the rear plate",
+                                                                 "if it has one), through the switch under the UBEC tray",
                       route="each pair's leads along its diagonal up to T0 / T6, along the roof rod to R0 and down into the core, a "
                             "2.5 mm zip tie every 60 or so (E)")
     # leads and their ties (E): the LEDs' extensions, the camera's USB lead, the SG90's lead, the UBEC's leads
-    a0 = np.asarray(D.nodes["T0"]["p"], float); r0 = np.asarray(D.nodes["R0"]["p"], float) if "R0" in D.nodes else np.array([6.0, 0.0, 40.0])
-    lead_mm = 2 * (np.linalg.norm(a0 - np.asarray(D.nodes["B7"]["p"], float)) * max(LD["s"]) + np.linalg.norm(a0 - r0) + (r0[2] - z1))
-    D.part("LED leads (E)", None, role="bought", material="bought", mass_g=round(lead_mm / 1000 * 2.6, 2), cg=[(a0[0] + r0[0]) / 2, 0.0, 30.0],
-           tag="E", group="core", note=f"2 x 26 AWG twin, {lead_mm:.0f} mm in all, 2.6 g/m (E), JST at the LEDs' own leads")
+    # each side's twin lead in its three runs, each a point mass on its own run (the keep-out check reads a lead as a point at its
+    # cg: one lump for both sides sat at (76, 0, 30), 8.1 off the front prop discs, where no lead runs). On the roof rod the lead
+    # rides on top (rod radius + 1.0), so the run over the prop disc stays 16.5 above the disc's centre plane band
+    r0 = np.asarray(D.nodes["R0"]["p"], float) if "R0" in D.nodes else np.array([6.0, 0.0, 40.0])
+    b7 = np.asarray(D.nodes["B7"]["p"], float)
+    lead_mm = 0.0
+    for k_top, side in (("T0", "left"), ("T6", "right")):
+        a0 = np.asarray(D.nodes[k_top]["p"], float)
+        runs = [("diagonal", a0 + (b7 - a0) * max(LD["s"]) / 2, np.linalg.norm(b7 - a0) * max(LD["s"])),
+                ("roof", (a0 + r0) / 2 + np.array([0.0, 0.0, rod_d / 2 + 1.0]), np.linalg.norm(r0 - a0)),
+                ("drop", np.array([r0[0], 0.0, (r0[2] + z1) / 2]), r0[2] - z1)]
+        for run_, cg_, L_ in runs:
+            lead_mm += L_
+            D.part(f"LED leads {side}, {run_} (E)", None, role="bought", material="bought", mass_g=round(L_ / 1000 * 2.6, 2),
+                   cg=[round(float(v), 2) for v in cg_], tag="E", group="lights",
+                   note=f"26 AWG twin, {L_:.0f} mm at 2.6 g/m (E): " + dict(
+                       diagonal=f"from the lower LED up {k_top}-B7 to {k_top}, the upper LED's joining it (JST at the LEDs' own leads)",
+                       roof=f"along the top of the roof rod {k_top}-R0, a 2.5 mm zip tie every 60 or so",
+                       drop="down from R0 into the core's top to the 12 V buck")[run_])
     D.part("camera USB lead and plug (E)", None, role="bought", material="bought", mass_g=8.5,
            cg=[(10 + CAM["x1"] - 19.5) / 2, -10.0, z0 - 1.0], tag="E", group="core",
            note="the camera's own USB lead (B4B-ZR at the board, maker) cut short to the Radxa's USB-C along the boom (as v5: 8.5 g)")
@@ -1981,6 +2012,9 @@ def make_parts(D, props, p):
     if p.get("REAR_PRINTED"):                    # step 17: the rear foot's struts printed, lapped onto the core's tongues
         rf = rear_foot(D, p)
         sol += rf[0]; em_cut = list(em_cut) + rf[1]
+        if D.extra.get("ubec_box"):              # the core's tongues and their lug cubes stop at the UBEC tray's floor (they stood
+            lo_, hi_ = D.extra["ubec_box"]       # 0.15 to 0.6 into the UBEC's bottom; the fit check read 16.6 mm3)
+            em_cut.append(G.box([lo_[0] - 0.15, lo_[1] - 0.15, lo_[2]], [hi_[0] + 0.15, hi_[1] + 0.15, hi_[2] + 2.0]))
     core = G.union(sol + merged)
     if EM:                                       # step 16: the M3 inserts' bores, O4.0 x 7 from the posts' tops (Ruthex, on hand)
         fp = p["FC_POST"]
