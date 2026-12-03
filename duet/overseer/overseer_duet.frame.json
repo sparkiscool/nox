@@ -92,39 +92,39 @@
    37.0
   ],
   [
-   261.644,
-   185.687,
-   -47.395
+   259.921,
+   182.702,
+   -46.788
   ],
   [
-   261.644,
-   -185.687,
-   -47.395
+   259.921,
+   -182.702,
+   -46.788
   ],
   [
-   -277.622,
+   -267.773,
    -0.0,
-   -28.611
+   -26.874
   ],
   [
    133.35,
    133.35,
-   -50.0
+   -52.0
   ],
   [
    -133.35,
    133.35,
-   -50.0
+   -52.0
   ],
   [
    -133.35,
    -133.35,
-   -50.0
+   -52.0
   ],
   [
    133.35,
    -133.35,
-   -50.0
+   -52.0
   ],
   [
    47.0,
@@ -212,83 +212,73 @@
    -84.0
   ],
   [
-   -62.0,
+   -74.0,
    22.0,
    -55.0
   ],
   [
-   -189.33,
+   -205.0,
    48.0,
    -55.0
   ],
   [
-   -141.33,
+   -157.0,
    16.0,
    -55.0
   ],
   [
-   -189.33,
+   -205.0,
    64.0,
    -55.0
   ],
   [
-   -62.0,
+   -74.0,
    -22.0,
    -55.0
   ],
   [
-   -189.33,
+   -205.0,
    -48.0,
    -55.0
   ],
   [
-   -141.33,
+   -157.0,
    -16.0,
    -55.0
   ],
   [
-   -189.33,
+   -205.0,
    -64.0,
    -55.0
   ],
   [
-   -146.33,
+   -152.0,
    0.0,
    -55.0
   ],
   [
-   286.677,
+   284.677,
    24.0,
    15.051
   ],
   [
-   270.631,
+   267.078,
    30.0,
-   -44.837
+   -50.632
   ],
   [
-   286.677,
+   284.677,
    -24.0,
    15.051
   ],
   [
-   270.631,
+   267.078,
    -30.0,
-   -44.837
+   -50.632
   ],
   [
    350.0,
    117.511,
-   37.0
-  ],
-  [
-   188.061,
-   279.45,
-   37.0
-  ],
-  [
-   -188.061,
-   279.45,
    37.0
   ],
   [
@@ -299,16 +289,6 @@
   [
    -285.5,
    -182.011,
-   37.0
-  ],
-  [
-   -188.061,
-   -279.45,
-   37.0
-  ],
-  [
-   188.061,
-   -279.45,
    37.0
   ],
   [
@@ -357,12 +337,12 @@
    -121.0
   ],
   [
-   -161.33,
+   -177.0,
    0.0,
    -104.0
   ],
   [
-   -161.33,
+   -177.0,
    0.0,
    -104.0
   ]
@@ -424,12 +404,8 @@
   "HU-",
   "HL-",
   "XT0",
-  "XT1",
-  "XT2",
   "XT3",
   "XT4",
-  "XT5",
-  "XT6",
   "XT7",
   "XB0",
   "XB1",
@@ -510,10 +486,6 @@
   "tip",
   "tip",
   "tip",
-  "tip",
-  "tip",
-  "tip",
-  "tip",
   "pack",
   "core"
  ],
@@ -521,13 +493,13 @@
   "rod3": {
    "E": 120000.0,
    "G": 46153.84615384615,
-   "A": 7.0685834705770345,
-   "I": 3.9760782021995817,
-   "J": 7.9521564043991635,
-   "g_per_mm": 0.011309733552923256,
+   "A": 5.301437602932776,
+   "I": 3.727573314562108,
+   "J": 7.455146629124216,
+   "g_per_mm": 0.008482300164692442,
    "d_out": 3.0,
-   "d_in": 0.0,
-   "material": "carbon rod",
+   "d_in": 1.5,
+   "material": "carbon tube",
    "strength_MPa": 1000.0
   },
   "tube64": {
@@ -641,13 +613,13 @@
   "rod3d": {
    "E": 120000.0,
    "G": 46153.84615384615,
-   "A": 7.0685834705770345,
-   "I": 3.9760782021995817,
-   "J": 7.9521564043991635,
-   "g_per_mm": 0.011309733552923256,
+   "A": 5.301437602932776,
+   "I": 3.727573314562108,
+   "J": 7.455146629124216,
+   "g_per_mm": 0.008482300164692442,
    "d_out": 3.0,
-   "d_in": 0.0,
-   "material": "carbon rod",
+   "d_in": 1.5,
+   "material": "carbon tube",
    "strength_MPa": 1000.0
   }
  },
@@ -1506,11 +1478,11 @@
   {
    "i": 14,
    "j": 15,
-   "section": "rod3d",
+   "section": "rod3",
    "role": "cage",
    "name": "B6-B7",
    "socket_i": {
-    "depth_mm": 9.0,
+    "depth_mm": 15.0,
     "bore_mm": 3.2,
     "wall_mm": 2.0,
     "printed_body": "B6",
@@ -1518,7 +1490,7 @@
     "bearing_MPa": 40.0
    },
    "socket_j": {
-    "depth_mm": 9.0,
+    "depth_mm": 15.0,
     "bore_mm": 3.2,
     "wall_mm": 2.0,
     "printed_body": "B7",
@@ -1575,11 +1547,11 @@
   {
    "i": 15,
    "j": 8,
-   "section": "rod3d",
+   "section": "rod3",
    "role": "cage",
    "name": "B7-B0",
    "socket_i": {
-    "depth_mm": 9.0,
+    "depth_mm": 15.0,
     "bore_mm": 3.2,
     "wall_mm": 2.0,
     "printed_body": "B7",
@@ -1587,7 +1559,7 @@
     "bearing_MPa": 40.0
    },
    "socket_j": {
-    "depth_mm": 9.0,
+    "depth_mm": 15.0,
     "bore_mm": 3.2,
     "wall_mm": 2.0,
     "printed_body": "B0",
@@ -1598,20 +1570,20 @@
   {
    "i": 18,
    "j": 0,
-   "section": "rod3d",
+   "section": "tube64",
    "role": "cage",
    "name": "CML-T0",
    "socket_i": {
-    "depth_mm": 9.0,
-    "bore_mm": 3.2,
+    "depth_mm": 18.0,
+    "bore_mm": 6.2,
     "wall_mm": 2.0,
     "printed_body": "CML",
     "material": "pctg",
     "bearing_MPa": 40.0
    },
    "socket_j": {
-    "depth_mm": 9.0,
-    "bore_mm": 3.2,
+    "depth_mm": 18.0,
+    "bore_mm": 6.2,
     "wall_mm": 2.0,
     "printed_body": "T0",
     "material": "pctg",
@@ -1630,20 +1602,20 @@
   {
    "i": 18,
    "j": 9,
-   "section": "rod3d",
+   "section": "tube64",
    "role": "cage",
    "name": "CML-B1",
    "socket_i": {
-    "depth_mm": 9.0,
-    "bore_mm": 3.2,
+    "depth_mm": 18.0,
+    "bore_mm": 6.2,
     "wall_mm": 2.0,
     "printed_body": "CML",
     "material": "pctg",
     "bearing_MPa": 40.0
    },
    "socket_j": {
-    "depth_mm": 9.0,
-    "bore_mm": 3.2,
+    "depth_mm": 18.0,
+    "bore_mm": 6.2,
     "wall_mm": 2.0,
     "printed_body": "B1",
     "material": "pctg",
@@ -1653,20 +1625,20 @@
   {
    "i": 19,
    "j": 7,
-   "section": "rod3d",
+   "section": "tube64",
    "role": "cage",
    "name": "CMR-T7",
    "socket_i": {
-    "depth_mm": 9.0,
-    "bore_mm": 3.2,
+    "depth_mm": 18.0,
+    "bore_mm": 6.2,
     "wall_mm": 2.0,
     "printed_body": "CMR",
     "material": "pctg",
     "bearing_MPa": 40.0
    },
    "socket_j": {
-    "depth_mm": 9.0,
-    "bore_mm": 3.2,
+    "depth_mm": 18.0,
+    "bore_mm": 6.2,
     "wall_mm": 2.0,
     "printed_body": "T7",
     "material": "pctg",
@@ -1685,20 +1657,20 @@
   {
    "i": 19,
    "j": 13,
-   "section": "rod3d",
+   "section": "tube64",
    "role": "cage",
    "name": "CMR-B5",
    "socket_i": {
-    "depth_mm": 9.0,
-    "bore_mm": 3.2,
+    "depth_mm": 18.0,
+    "bore_mm": 6.2,
     "wall_mm": 2.0,
     "printed_body": "CMR",
     "material": "pctg",
     "bearing_MPa": 40.0
    },
    "socket_j": {
-    "depth_mm": 9.0,
-    "bore_mm": 3.2,
+    "depth_mm": 18.0,
+    "bore_mm": 6.2,
     "wall_mm": 2.0,
     "printed_body": "B5",
     "material": "pctg",
@@ -2222,6 +2194,29 @@
   },
   {
    "i": 50,
+   "j": 16,
+   "section": "tube64t",
+   "role": "tie",
+   "name": "KC-RC",
+   "socket_i": {
+    "depth_mm": 12.0,
+    "bore_mm": 6.2,
+    "wall_mm": 2.0,
+    "printed_body": "carrier",
+    "material": "pctg",
+    "bearing_MPa": 40.0
+   },
+   "socket_j": {
+    "depth_mm": 12.0,
+    "bore_mm": 6.2,
+    "wall_mm": 2.0,
+    "printed_body": "RC",
+    "material": "pctg",
+    "bearing_MPa": 40.0
+   }
+  },
+  {
+   "i": 50,
    "j": 34,
    "section": "tube64t",
    "role": "tie",
@@ -2591,12 +2586,12 @@
   {
    "i": 52,
    "j": 15,
-   "section": "rod3",
+   "section": "tube64s",
    "role": "boom",
    "name": "HL+-B7",
    "socket_i": {
     "depth_mm": 15.0,
-    "bore_mm": 3.2,
+    "bore_mm": 6.2,
     "wall_mm": 2.0,
     "printed_body": "head",
     "material": "pctg",
@@ -2604,7 +2599,7 @@
    },
    "socket_j": {
     "depth_mm": 15.0,
-    "bore_mm": 3.2,
+    "bore_mm": 6.2,
     "wall_mm": 2.0,
     "printed_body": "B7",
     "material": "pctg",
@@ -2660,12 +2655,12 @@
   {
    "i": 52,
    "j": 8,
-   "section": "rod3",
+   "section": "tube64s",
    "role": "boom",
    "name": "HL+-B0",
    "socket_i": {
     "depth_mm": 15.0,
-    "bore_mm": 3.2,
+    "bore_mm": 6.2,
     "wall_mm": 2.0,
     "printed_body": "head",
     "material": "pctg",
@@ -2673,7 +2668,7 @@
    },
    "socket_j": {
     "depth_mm": 15.0,
-    "bore_mm": 3.2,
+    "bore_mm": 6.2,
     "wall_mm": 2.0,
     "printed_body": "B0",
     "material": "pctg",
@@ -2752,12 +2747,12 @@
   {
    "i": 54,
    "j": 15,
-   "section": "rod3",
+   "section": "tube64s",
    "role": "boom",
    "name": "HL--B7",
    "socket_i": {
     "depth_mm": 15.0,
-    "bore_mm": 3.2,
+    "bore_mm": 6.2,
     "wall_mm": 2.0,
     "printed_body": "head",
     "material": "pctg",
@@ -2765,7 +2760,7 @@
    },
    "socket_j": {
     "depth_mm": 15.0,
-    "bore_mm": 3.2,
+    "bore_mm": 6.2,
     "wall_mm": 2.0,
     "printed_body": "B7",
     "material": "pctg",
@@ -2821,12 +2816,12 @@
   {
    "i": 54,
    "j": 14,
-   "section": "rod3",
+   "section": "tube64s",
    "role": "boom",
    "name": "HL--B6",
    "socket_i": {
     "depth_mm": 15.0,
-    "bore_mm": 3.2,
+    "bore_mm": 6.2,
     "wall_mm": 2.0,
     "printed_body": "head",
     "material": "pctg",
@@ -2834,7 +2829,7 @@
    },
    "socket_j": {
     "depth_mm": 15.0,
-    "bore_mm": 3.2,
+    "bore_mm": 6.2,
     "wall_mm": 2.0,
     "printed_body": "B6",
     "material": "pctg",
@@ -2867,8 +2862,8 @@
  ],
  "springs": [
   {
-   "i": 72,
-   "j": 71,
+   "i": 68,
+   "j": 67,
    "role": "seat",
    "isotropic": true,
    "k_axial": 100000.0,
@@ -2887,1037 +2882,781 @@
    "isotropic": true,
    "curve": [
     [
-     0.188,
-     2.37
+     0.184,
+     0.5
     ],
     [
-     1.127,
-     58.61
+     1.291,
+     22.79
     ],
     [
-     2.066,
-     122.36
+     2.398,
+     75.31
     ],
     [
-     3.004,
-     186.7
+     3.505,
+     104.59
     ],
     [
-     4.131,
-     262.87
+     4.612,
+     129.43
     ],
     [
-     5.07,
-     323.43
+     5.718,
+     152.82
     ],
     [
-     6.009,
-     381.64
+     7.01,
+     178.05
     ],
     [
-     6.948,
-     439.24
+     8.116,
+     198.16
     ],
     [
-     8.074,
-     507.49
+     9.223,
+     215.48
     ],
     [
-     9.013,
-     565.99
+     10.33,
+     218.34
     ],
     [
-     9.952,
-     938.33
+     11.437,
+     242.08
     ],
     [
-     11.079,
-     6560.51
+     12.728,
+     792.86
     ]
    ],
-   "k_rigid": 12.61,
+   "k_rigid": 2.72,
    "k_rot": 10000000.0,
    "axis": [
     0.6703,
     0.2251,
     0.7071
    ],
-   "note": "TPU 95A crush dome, gyroid 20 % (E, the domes study's crush model at impact rate), centred on its node (the push passes through the centre, no lever): 382 N at 6.0 mm, stop at 11.1 mm. No force limit of its own: past the stop the node and its rods take it (their checks)"
+   "note": "TPU 95A crush dome, gyroid 20 % (E, the domes study's crush model at impact rate), centred on its node (the push passes through the centre, no lever): 178 N at 7.0 mm, stop at 12.7 mm. No force limit of its own: past the stop the node and its rods take it (their checks)"
   },
   {
-   "i": 1,
+   "i": 3,
    "j": 56,
    "role": "bumper",
    "isotropic": true,
    "curve": [
     [
-     0.188,
-     2.37
+     0.184,
+     0.5
     ],
     [
-     1.127,
-     58.61
+     1.291,
+     23.24
     ],
     [
-     2.066,
-     122.36
+     2.398,
+     75.76
     ],
     [
-     3.004,
-     186.7
+     3.505,
+     107.36
     ],
     [
-     4.131,
-     262.87
+     4.612,
+     133.03
     ],
     [
-     5.07,
-     323.43
+     5.718,
+     156.7
     ],
     [
-     6.009,
-     381.64
+     7.01,
+     182.25
     ],
     [
-     6.948,
-     439.24
+     8.116,
+     202.62
     ],
     [
-     8.074,
-     507.49
+     9.223,
+     220.21
     ],
     [
-     9.013,
-     565.99
+     10.33,
+     225.67
     ],
     [
-     9.952,
-     938.33
+     11.437,
+     354.91
     ],
     [
-     11.079,
-     6560.51
+     12.728,
+     3017.44
     ]
    ],
-   "k_rigid": 12.61,
-   "k_rot": 10000000.0,
-   "axis": [
-    0.3948,
-    0.5866,
-    0.7071
-   ],
-   "note": "TPU 95A crush dome, gyroid 20 % (E, the domes study's crush model at impact rate), centred on its node (the push passes through the centre, no lever): 382 N at 6.0 mm, stop at 11.1 mm. No force limit of its own: past the stop the node and its rods take it (their checks)"
-  },
-  {
-   "i": 2,
-   "j": 57,
-   "role": "bumper",
-   "isotropic": true,
-   "curve": [
-    [
-     0.188,
-     2.37
-    ],
-    [
-     1.127,
-     58.61
-    ],
-    [
-     2.066,
-     122.36
-    ],
-    [
-     3.004,
-     186.7
-    ],
-    [
-     4.131,
-     262.87
-    ],
-    [
-     5.07,
-     323.43
-    ],
-    [
-     6.009,
-     381.64
-    ],
-    [
-     6.948,
-     439.24
-    ],
-    [
-     8.074,
-     507.49
-    ],
-    [
-     9.013,
-     565.99
-    ],
-    [
-     9.952,
-     938.33
-    ],
-    [
-     11.079,
-     6560.51
-    ]
-   ],
-   "k_rigid": 12.61,
-   "k_rot": 10000000.0,
-   "axis": [
-    -0.3948,
-    0.5866,
-    0.7071
-   ],
-   "note": "TPU 95A crush dome, gyroid 20 % (E, the domes study's crush model at impact rate), centred on its node (the push passes through the centre, no lever): 382 N at 6.0 mm, stop at 11.1 mm. No force limit of its own: past the stop the node and its rods take it (their checks)"
-  },
-  {
-   "i": 3,
-   "j": 58,
-   "role": "bumper",
-   "isotropic": true,
-   "curve": [
-    [
-     0.188,
-     2.37
-    ],
-    [
-     1.127,
-     58.61
-    ],
-    [
-     2.066,
-     122.36
-    ],
-    [
-     3.004,
-     186.7
-    ],
-    [
-     4.131,
-     262.87
-    ],
-    [
-     5.07,
-     323.43
-    ],
-    [
-     6.009,
-     381.64
-    ],
-    [
-     6.948,
-     439.24
-    ],
-    [
-     8.074,
-     507.49
-    ],
-    [
-     9.013,
-     565.99
-    ],
-    [
-     9.952,
-     938.33
-    ],
-    [
-     11.079,
-     6560.51
-    ]
-   ],
-   "k_rigid": 12.61,
+   "k_rigid": 2.72,
    "k_rot": 10000000.0,
    "axis": [
     -0.5962,
     0.3801,
     0.7071
    ],
-   "note": "TPU 95A crush dome, gyroid 20 % (E, the domes study's crush model at impact rate), centred on its node (the push passes through the centre, no lever): 382 N at 6.0 mm, stop at 11.1 mm. No force limit of its own: past the stop the node and its rods take it (their checks)"
+   "note": "TPU 95A crush dome, gyroid 20 % (E, the domes study's crush model at impact rate), centred on its node (the push passes through the centre, no lever): 182 N at 7.0 mm, stop at 12.7 mm. No force limit of its own: past the stop the node and its rods take it (their checks)"
   },
   {
    "i": 4,
-   "j": 59,
+   "j": 57,
    "role": "bumper",
    "isotropic": true,
    "curve": [
     [
-     0.188,
-     2.37
+     0.184,
+     0.5
     ],
     [
-     1.127,
-     58.61
+     1.291,
+     23.24
     ],
     [
-     2.066,
-     122.36
+     2.398,
+     75.76
     ],
     [
-     3.004,
-     186.7
+     3.505,
+     107.36
     ],
     [
-     4.131,
-     262.87
+     4.612,
+     133.03
     ],
     [
-     5.07,
-     323.43
+     5.718,
+     156.7
     ],
     [
-     6.009,
-     381.64
+     7.01,
+     182.25
     ],
     [
-     6.948,
-     439.24
+     8.116,
+     202.62
     ],
     [
-     8.074,
-     507.49
+     9.223,
+     220.21
     ],
     [
-     9.013,
-     565.99
+     10.33,
+     225.67
     ],
     [
-     9.952,
-     938.33
+     11.437,
+     354.91
     ],
     [
-     11.079,
-     6560.51
+     12.728,
+     3017.44
     ]
    ],
-   "k_rigid": 12.61,
+   "k_rigid": 2.72,
    "k_rot": 10000000.0,
    "axis": [
     -0.5962,
     -0.3801,
     0.7071
    ],
-   "note": "TPU 95A crush dome, gyroid 20 % (E, the domes study's crush model at impact rate), centred on its node (the push passes through the centre, no lever): 382 N at 6.0 mm, stop at 11.1 mm. No force limit of its own: past the stop the node and its rods take it (their checks)"
-  },
-  {
-   "i": 5,
-   "j": 60,
-   "role": "bumper",
-   "isotropic": true,
-   "curve": [
-    [
-     0.188,
-     2.37
-    ],
-    [
-     1.127,
-     58.61
-    ],
-    [
-     2.066,
-     122.36
-    ],
-    [
-     3.004,
-     186.7
-    ],
-    [
-     4.131,
-     262.87
-    ],
-    [
-     5.07,
-     323.43
-    ],
-    [
-     6.009,
-     381.64
-    ],
-    [
-     6.948,
-     439.24
-    ],
-    [
-     8.074,
-     507.49
-    ],
-    [
-     9.013,
-     565.99
-    ],
-    [
-     9.952,
-     938.33
-    ],
-    [
-     11.079,
-     6560.51
-    ]
-   ],
-   "k_rigid": 12.61,
-   "k_rot": 10000000.0,
-   "axis": [
-    -0.3948,
-    -0.5866,
-    0.7071
-   ],
-   "note": "TPU 95A crush dome, gyroid 20 % (E, the domes study's crush model at impact rate), centred on its node (the push passes through the centre, no lever): 382 N at 6.0 mm, stop at 11.1 mm. No force limit of its own: past the stop the node and its rods take it (their checks)"
-  },
-  {
-   "i": 6,
-   "j": 61,
-   "role": "bumper",
-   "isotropic": true,
-   "curve": [
-    [
-     0.188,
-     2.37
-    ],
-    [
-     1.127,
-     58.61
-    ],
-    [
-     2.066,
-     122.36
-    ],
-    [
-     3.004,
-     186.7
-    ],
-    [
-     4.131,
-     262.87
-    ],
-    [
-     5.07,
-     323.43
-    ],
-    [
-     6.009,
-     381.64
-    ],
-    [
-     6.948,
-     439.24
-    ],
-    [
-     8.074,
-     507.49
-    ],
-    [
-     9.013,
-     565.99
-    ],
-    [
-     9.952,
-     938.33
-    ],
-    [
-     11.079,
-     6560.51
-    ]
-   ],
-   "k_rigid": 12.61,
-   "k_rot": 10000000.0,
-   "axis": [
-    0.3948,
-    -0.5866,
-    0.7071
-   ],
-   "note": "TPU 95A crush dome, gyroid 20 % (E, the domes study's crush model at impact rate), centred on its node (the push passes through the centre, no lever): 382 N at 6.0 mm, stop at 11.1 mm. No force limit of its own: past the stop the node and its rods take it (their checks)"
+   "note": "TPU 95A crush dome, gyroid 20 % (E, the domes study's crush model at impact rate), centred on its node (the push passes through the centre, no lever): 182 N at 7.0 mm, stop at 12.7 mm. No force limit of its own: past the stop the node and its rods take it (their checks)"
   },
   {
    "i": 7,
-   "j": 62,
+   "j": 58,
    "role": "bumper",
    "isotropic": true,
    "curve": [
     [
-     0.188,
-     2.37
+     0.184,
+     0.5
     ],
     [
-     1.127,
-     58.61
+     1.291,
+     22.79
     ],
     [
-     2.066,
-     122.36
+     2.398,
+     75.31
     ],
     [
-     3.004,
-     186.7
+     3.505,
+     104.59
     ],
     [
-     4.131,
-     262.87
+     4.612,
+     129.43
     ],
     [
-     5.07,
-     323.43
+     5.718,
+     152.82
     ],
     [
-     6.009,
-     381.64
+     7.01,
+     178.05
     ],
     [
-     6.948,
-     439.24
+     8.116,
+     198.16
     ],
     [
-     8.074,
-     507.49
+     9.223,
+     215.48
     ],
     [
-     9.013,
-     565.99
+     10.33,
+     218.34
     ],
     [
-     9.952,
-     938.33
+     11.437,
+     242.08
     ],
     [
-     11.079,
-     6560.51
+     12.728,
+     792.86
     ]
    ],
-   "k_rigid": 12.61,
+   "k_rigid": 2.72,
    "k_rot": 10000000.0,
    "axis": [
     0.6703,
     -0.2251,
     0.7071
    ],
-   "note": "TPU 95A crush dome, gyroid 20 % (E, the domes study's crush model at impact rate), centred on its node (the push passes through the centre, no lever): 382 N at 6.0 mm, stop at 11.1 mm. No force limit of its own: past the stop the node and its rods take it (their checks)"
+   "note": "TPU 95A crush dome, gyroid 20 % (E, the domes study's crush model at impact rate), centred on its node (the push passes through the centre, no lever): 178 N at 7.0 mm, stop at 12.7 mm. No force limit of its own: past the stop the node and its rods take it (their checks)"
   },
   {
    "i": 8,
-   "j": 63,
+   "j": 59,
    "role": "bumper",
    "isotropic": true,
    "curve": [
     [
-     0.188,
-     3.7
+     0.184,
+     0.5
     ],
     [
-     1.127,
-     91.65
+     1.291,
+     37.28
     ],
     [
-     2.066,
-     191.63
+     2.398,
+     119.5
     ],
     [
-     3.004,
-     292.83
+     3.505,
+     173.93
     ],
     [
-     4.131,
-     413.08
+     4.612,
+     217.37
     ],
     [
-     5.07,
-     509.08
+     5.718,
+     255.48
     ],
     [
-     6.009,
-     601.7
+     7.01,
+     296.71
     ],
     [
-     6.948,
-     693.66
+     8.116,
+     329.67
     ],
     [
-     8.074,
-     803.69
+     9.223,
+     363.06
     ],
     [
-     9.013,
-     1146.71
+     10.33,
+     596.47
     ],
     [
-     9.952,
-     3258.58
+     11.437,
+     2651.98
     ],
     [
-     11.079,
-     21702.52
+     12.728,
+     25281.23
     ]
    ],
-   "k_rigid": 19.68,
+   "k_rigid": 2.72,
    "k_rot": 10000000.0,
    "axis": [
     0.1781,
     0.1878,
     -0.9659
    ],
-   "note": "TPU 95A crush dome, gyroid 25 % (E, the domes study's crush model at impact rate), centred on its node (the push passes through the centre, no lever): 602 N at 6.0 mm, stop at 11.1 mm. No force limit of its own: past the stop the node and its rods take it (their checks)"
+   "note": "TPU 95A crush dome, gyroid 25 % (E, the domes study's crush model at impact rate), centred on its node (the push passes through the centre, no lever): 297 N at 7.0 mm, stop at 12.7 mm. No force limit of its own: past the stop the node and its rods take it (their checks)"
   },
   {
    "i": 9,
-   "j": 64,
+   "j": 60,
    "role": "bumper",
    "isotropic": true,
    "curve": [
     [
-     0.188,
-     3.7
+     0.184,
+     0.5
     ],
     [
-     1.127,
-     91.65
+     1.291,
+     38.44
     ],
     [
-     2.066,
-     191.63
+     2.398,
+     120.64
     ],
     [
-     3.004,
-     292.83
+     3.505,
+     180.8
     ],
     [
-     4.131,
-     413.08
+     4.612,
+     227.07
     ],
     [
-     5.07,
-     509.08
+     5.718,
+     266.13
     ],
     [
-     6.009,
-     601.7
+     7.01,
+     308.37
     ],
     [
-     6.948,
-     693.66
+     8.116,
+     342.2
     ],
     [
-     8.074,
-     803.69
+     9.223,
+     399.31
     ],
     [
-     9.013,
-     1146.71
+     10.33,
+     977.11
     ],
     [
-     9.952,
-     3258.58
+     11.437,
+     5973.75
     ],
     [
-     11.079,
-     21702.52
+     12.728,
+     64318.76
     ]
    ],
-   "k_rigid": 19.68,
+   "k_rigid": 2.72,
    "k_rot": 10000000.0,
    "axis": [
     0.0069,
     0.2587,
     -0.9659
    ],
-   "note": "TPU 95A crush dome, gyroid 25 % (E, the domes study's crush model at impact rate), centred on its node (the push passes through the centre, no lever): 602 N at 6.0 mm, stop at 11.1 mm. No force limit of its own: past the stop the node and its rods take it (their checks)"
+   "note": "TPU 95A crush dome, gyroid 25 % (E, the domes study's crush model at impact rate), centred on its node (the push passes through the centre, no lever): 308 N at 7.0 mm, stop at 12.7 mm. No force limit of its own: past the stop the node and its rods take it (their checks)"
   },
   {
    "i": 10,
-   "j": 65,
+   "j": 61,
    "role": "bumper",
    "isotropic": true,
    "curve": [
     [
-     0.188,
-     3.7
+     0.184,
+     0.5
     ],
     [
-     1.127,
-     91.65
+     1.291,
+     36.81
     ],
     [
-     2.066,
-     191.63
+     2.398,
+     119.11
     ],
     [
-     3.004,
-     292.83
+     3.505,
+     172.56
     ],
     [
-     4.131,
-     413.08
+     4.612,
+     214.68
     ],
     [
-     5.07,
-     509.08
+     5.718,
+     252.54
     ],
     [
-     6.009,
-     601.7
+     7.01,
+     293.47
     ],
     [
-     6.948,
-     693.66
+     8.116,
+     326.18
     ],
     [
-     8.074,
-     803.69
+     9.223,
+     356.25
     ],
     [
-     9.013,
-     1146.71
+     10.33,
+     509.92
     ],
     [
-     9.952,
-     3258.58
+     11.437,
+     1903.56
     ],
     [
-     11.079,
-     21702.52
+     12.728,
+     16746.55
     ]
    ],
-   "k_rigid": 19.68,
+   "k_rigid": 2.72,
    "k_rot": 10000000.0,
    "axis": [
     -0.1827,
     0.1833,
     -0.9659
    ],
-   "note": "TPU 95A crush dome, gyroid 25 % (E, the domes study's crush model at impact rate), centred on its node (the push passes through the centre, no lever): 602 N at 6.0 mm, stop at 11.1 mm. No force limit of its own: past the stop the node and its rods take it (their checks)"
+   "note": "TPU 95A crush dome, gyroid 25 % (E, the domes study's crush model at impact rate), centred on its node (the push passes through the centre, no lever): 293 N at 7.0 mm, stop at 12.7 mm. No force limit of its own: past the stop the node and its rods take it (their checks)"
   },
   {
    "i": 11,
-   "j": 66,
+   "j": 62,
    "role": "bumper",
    "isotropic": true,
    "curve": [
     [
-     0.188,
-     3.7
+     0.184,
+     0.5
     ],
     [
-     1.127,
-     91.65
+     1.291,
+     37.65
     ],
     [
-     2.066,
-     191.63
+     2.398,
+     119.74
     ],
     [
-     3.004,
-     292.83
+     3.505,
+     174.4
     ],
     [
-     4.131,
-     413.08
+     4.612,
+     220.43
     ],
     [
-     5.07,
-     509.08
+     5.718,
+     259.34
     ],
     [
-     6.009,
-     601.7
+     7.01,
+     301.03
     ],
     [
-     6.948,
-     693.66
+     8.116,
+     334.38
     ],
     [
-     8.074,
-     803.69
+     9.223,
+     375.63
     ],
     [
-     9.013,
-     1146.71
+     10.33,
+     772.59
     ],
     [
-     9.952,
-     3258.58
+     11.437,
+     4357.0
     ],
     [
-     11.079,
-     21702.52
+     12.728,
+     48687.33
     ]
    ],
-   "k_rigid": 19.68,
+   "k_rigid": 2.72,
    "k_rot": 10000000.0,
    "axis": [
     -0.2588,
     0.0,
     -0.9659
    ],
-   "note": "TPU 95A crush dome, gyroid 25 % (E, the domes study's crush model at impact rate), centred on its node (the push passes through the centre, no lever): 602 N at 6.0 mm, stop at 11.1 mm. No force limit of its own: past the stop the node and its rods take it (their checks)"
+   "note": "TPU 95A crush dome, gyroid 25 % (E, the domes study's crush model at impact rate), centred on its node (the push passes through the centre, no lever): 301 N at 7.0 mm, stop at 12.7 mm. No force limit of its own: past the stop the node and its rods take it (their checks)"
   },
   {
    "i": 12,
-   "j": 67,
+   "j": 63,
    "role": "bumper",
    "isotropic": true,
    "curve": [
     [
-     0.188,
-     3.7
+     0.184,
+     0.5
     ],
     [
-     1.127,
-     91.65
+     1.291,
+     36.81
     ],
     [
-     2.066,
-     191.63
+     2.398,
+     119.11
     ],
     [
-     3.004,
-     292.83
+     3.505,
+     172.56
     ],
     [
-     4.131,
-     413.08
+     4.612,
+     214.68
     ],
     [
-     5.07,
-     509.08
+     5.718,
+     252.54
     ],
     [
-     6.009,
-     601.7
+     7.01,
+     293.47
     ],
     [
-     6.948,
-     693.66
+     8.116,
+     326.18
     ],
     [
-     8.074,
-     803.69
+     9.223,
+     356.25
     ],
     [
-     9.013,
-     1146.71
+     10.33,
+     509.92
     ],
     [
-     9.952,
-     3258.58
+     11.437,
+     1903.56
     ],
     [
-     11.079,
-     21702.52
+     12.728,
+     16746.55
     ]
    ],
-   "k_rigid": 19.68,
+   "k_rigid": 2.72,
    "k_rot": 10000000.0,
    "axis": [
     -0.1827,
     -0.1833,
     -0.9659
    ],
-   "note": "TPU 95A crush dome, gyroid 25 % (E, the domes study's crush model at impact rate), centred on its node (the push passes through the centre, no lever): 602 N at 6.0 mm, stop at 11.1 mm. No force limit of its own: past the stop the node and its rods take it (their checks)"
+   "note": "TPU 95A crush dome, gyroid 25 % (E, the domes study's crush model at impact rate), centred on its node (the push passes through the centre, no lever): 293 N at 7.0 mm, stop at 12.7 mm. No force limit of its own: past the stop the node and its rods take it (their checks)"
   },
   {
    "i": 13,
-   "j": 68,
+   "j": 64,
    "role": "bumper",
    "isotropic": true,
    "curve": [
     [
-     0.188,
-     3.7
+     0.18,
+     0.5
     ],
     [
-     1.127,
-     91.65
+     1.26,
+     36.07
     ],
     [
-     2.066,
-     191.63
+     2.34,
+     116.65
     ],
     [
-     3.004,
-     292.83
+     3.42,
+     176.62
     ],
     [
-     4.131,
-     413.08
+     4.501,
+     223.44
     ],
     [
-     5.07,
-     509.08
+     5.581,
+     261.89
     ],
     [
-     6.009,
-     601.7
+     6.841,
+     302.73
     ],
     [
-     6.948,
-     693.66
+     7.921,
+     335.32
     ],
     [
-     8.074,
-     803.69
+     9.001,
+     376.9
     ],
     [
-     9.013,
-     1146.71
+     10.081,
+     718.33
     ],
     [
-     9.952,
-     3258.58
+     11.161,
+     3663.89
     ],
     [
-     11.079,
-     21702.52
+     12.422,
+     36689.44
     ]
    ],
-   "k_rigid": 19.68,
+   "k_rigid": 2.78,
    "k_rot": 10000000.0,
    "axis": [
     0.0069,
     -0.2587,
     -0.9659
    ],
-   "note": "TPU 95A crush dome, gyroid 25 % (E, the domes study's crush model at impact rate), centred on its node (the push passes through the centre, no lever): 602 N at 6.0 mm, stop at 11.1 mm. No force limit of its own: past the stop the node and its rods take it (their checks)"
+   "note": "TPU 95A crush dome, gyroid 25 % (E, the domes study's crush model at impact rate), centred on its node (the push passes through the centre, no lever): 303 N at 6.8 mm, stop at 12.4 mm. No force limit of its own: past the stop the node and its rods take it (their checks)"
   },
   {
    "i": 14,
-   "j": 69,
+   "j": 65,
    "role": "bumper",
    "isotropic": true,
    "curve": [
     [
-     0.188,
-     3.7
+     0.184,
+     0.5
     ],
     [
-     1.127,
-     91.65
+     1.291,
+     37.28
     ],
     [
-     2.066,
-     191.63
+     2.398,
+     119.5
     ],
     [
-     3.004,
-     292.83
+     3.505,
+     173.93
     ],
     [
-     4.131,
-     413.08
+     4.612,
+     217.37
     ],
     [
-     5.07,
-     509.08
+     5.718,
+     255.48
     ],
     [
-     6.009,
-     601.7
+     7.01,
+     296.71
     ],
     [
-     6.948,
-     693.66
+     8.116,
+     329.67
     ],
     [
-     8.074,
-     803.69
+     9.223,
+     363.06
     ],
     [
-     9.013,
-     1146.71
+     10.33,
+     596.47
     ],
     [
-     9.952,
-     3258.58
+     11.437,
+     2651.98
     ],
     [
-     11.079,
-     21702.52
+     12.728,
+     25281.23
     ]
    ],
-   "k_rigid": 19.68,
+   "k_rigid": 2.72,
    "k_rot": 10000000.0,
    "axis": [
     0.1781,
     -0.1878,
     -0.9659
    ],
-   "note": "TPU 95A crush dome, gyroid 25 % (E, the domes study's crush model at impact rate), centred on its node (the push passes through the centre, no lever): 602 N at 6.0 mm, stop at 11.1 mm. No force limit of its own: past the stop the node and its rods take it (their checks)"
+   "note": "TPU 95A crush dome, gyroid 25 % (E, the domes study's crush model at impact rate), centred on its node (the push passes through the centre, no lever): 297 N at 7.0 mm, stop at 12.7 mm. No force limit of its own: past the stop the node and its rods take it (their checks)"
   },
   {
    "i": 15,
-   "j": 70,
+   "j": 66,
    "role": "bumper",
    "isotropic": true,
    "curve": [
     [
-     0.188,
-     3.7
+     0.184,
+     0.5
     ],
     [
-     1.127,
-     91.65
+     1.291,
+     37.31
     ],
     [
-     2.066,
-     191.63
+     2.398,
+     119.81
     ],
     [
-     3.004,
-     292.83
+     3.505,
+     176.6
     ],
     [
-     4.131,
-     413.08
+     4.612,
+     218.3
     ],
     [
-     5.07,
-     509.08
+     5.718,
+     256.42
     ],
     [
-     6.009,
-     601.7
+     7.01,
+     297.67
     ],
     [
-     6.948,
-     693.66
+     8.116,
+     330.65
     ],
     [
-     8.074,
-     803.69
+     9.223,
+     369.66
     ],
     [
-     9.013,
-     1146.71
+     10.33,
+     611.27
     ],
     [
-     9.952,
-     3258.58
+     11.437,
+     2724.11
     ],
     [
-     11.079,
-     21702.52
+     12.728,
+     25424.25
     ]
    ],
-   "k_rigid": 19.68,
+   "k_rigid": 2.72,
    "k_rot": 10000000.0,
    "axis": [
     0.2588,
     0.0,
     -0.9659
    ],
-   "note": "TPU 95A crush dome, gyroid 25 % (E, the domes study's crush model at impact rate), centred on its node (the push passes through the centre, no lever): 602 N at 6.0 mm, stop at 11.1 mm. No force limit of its own: past the stop the node and its rods take it (their checks)"
+   "note": "TPU 95A crush dome, gyroid 25 % (E, the domes study's crush model at impact rate), centred on its node (the push passes through the centre, no lever): 298 N at 7.0 mm, stop at 12.7 mm. No force limit of its own: past the stop the node and its rods take it (their checks)"
   }
  ],
  "rigid_bodies": [
   {
    "name": "head",
-   "mass_g": 281.3,
+   "mass_g": 294.72,
    "cg": [
-    317.08168454626866,
-    1.0103700472948455e-16,
-    -25.79648042965679
+    313.3386768802972,
+    0.0012235342019543492,
+    -26.53129203413106
    ],
    "I_gmm2": [
-    305642.0,
-    331644.0,
-    319979.0
+    324564.0,
+    363604.0,
+    348584.0
    ],
    "nodes": [
     51,
@@ -3928,16 +3667,16 @@
   },
   {
    "name": "core",
-   "mass_g": 325.54,
+   "mass_g": 373.9,
    "cg": [
-    1.9372940345272465,
-    -0.12287276525158196,
-    -59.92461940160963
+    1.8890952126236966,
+    0.6997432468574485,
+    -60.57612971382722
    ],
    "I_gmm2": [
-    248421.0,
-    516771.0,
-    469402.0
+    269684.0,
+    551685.0,
+    497529.0
    ],
    "nodes": [
     25,
@@ -3961,16 +3700,16 @@
   },
   {
    "name": "carrier",
-   "mass_g": 139.47,
+   "mass_g": 147.12,
    "cg": [
-    -164.49844626084464,
-    -1.0189183849718221e-16,
-    -64.58960349896034
+    -176.91109540155662,
+    -0.041078068177956256,
+    -64.10921931822043
    ],
    "I_gmm2": [
-    143930.0,
-    383071.0,
-    445093.0
+    145716.0,
+    426072.0,
+    486079.0
    ],
    "nodes": [
     42,
@@ -3982,14 +3721,14 @@
     48,
     49,
     50,
-    72
+    68
    ]
   },
   {
    "name": "pack",
    "mass_g": 475.0,
    "cg": [
-    -161.33,
+    -177.0,
     0.0,
     -104.0
    ],
@@ -3999,218 +3738,202 @@
     841265.0
    ],
    "nodes": [
-    71
+    67
    ]
   }
  ],
  "masses": [
   {
    "node": 0,
-   "mass_g": 16.95,
+   "mass_g": 14.23,
    "what": "cage"
   },
   {
    "node": 1,
-   "mass_g": 15.1,
+   "mass_g": 14.32,
    "what": "cage"
   },
   {
    "node": 2,
-   "mass_g": 14.39,
+   "mass_g": 8.47,
    "what": "cage"
   },
   {
    "node": 3,
-   "mass_g": 15.18,
+   "mass_g": 9.54,
    "what": "cage"
   },
   {
    "node": 4,
-   "mass_g": 15.18,
+   "mass_g": 9.54,
    "what": "cage"
   },
   {
    "node": 5,
-   "mass_g": 14.39,
+   "mass_g": 8.47,
    "what": "cage"
   },
   {
    "node": 6,
-   "mass_g": 15.1,
+   "mass_g": 14.32,
    "what": "cage"
   },
   {
    "node": 7,
-   "mass_g": 16.95,
+   "mass_g": 14.23,
    "what": "cage"
   },
   {
    "node": 8,
-   "mass_g": 13.64,
+   "mass_g": 19.86,
    "what": "cage"
   },
   {
    "node": 9,
-   "mass_g": 19.6,
+   "mass_g": 18.62,
    "what": "cage"
   },
   {
    "node": 10,
-   "mass_g": 12.43,
+   "mass_g": 7.15,
    "what": "cage"
   },
   {
    "node": 11,
-   "mass_g": 18.73,
+   "mass_g": 14.25,
    "what": "cage"
   },
   {
    "node": 12,
-   "mass_g": 12.43,
+   "mass_g": 7.14,
    "what": "cage"
   },
   {
    "node": 13,
-   "mass_g": 19.6,
+   "mass_g": 18.62,
    "what": "cage"
   },
   {
    "node": 14,
-   "mass_g": 13.64,
+   "mass_g": 19.86,
    "what": "cage"
   },
   {
    "node": 15,
-   "mass_g": 18.28,
+   "mass_g": 17.84,
    "what": "cage"
   },
   {
    "node": 16,
-   "mass_g": 44.7,
+   "mass_g": 45.57,
    "what": "cage"
   },
   {
    "node": 17,
-   "mass_g": 14.05,
+   "mass_g": 17.1,
    "what": "cage"
   },
   {
    "node": 18,
-   "mass_g": 24.44,
+   "mass_g": 30.93,
    "what": "cage"
   },
   {
    "node": 19,
-   "mass_g": 24.44,
+   "mass_g": 30.93,
    "what": "cage"
   },
   {
    "node": 20,
-   "mass_g": 27.24,
+   "mass_g": 33.11,
    "what": "cage"
   },
   {
    "node": 21,
-   "mass_g": 101.22,
+   "mass_g": 115.79,
    "what": "pod"
   },
   {
    "node": 22,
-   "mass_g": 101.09,
+   "mass_g": 115.72,
    "what": "pod"
   },
   {
    "node": 23,
-   "mass_g": 101.09,
+   "mass_g": 115.72,
    "what": "pod"
   },
   {
    "node": 24,
-   "mass_g": 101.22,
+   "mass_g": 115.79,
    "what": "pod"
   },
   {
    "node": 55,
-   "mass_g": 6.39,
+   "mass_g": 3.48,
    "what": "tip"
   },
   {
    "node": 56,
-   "mass_g": 6.39,
+   "mass_g": 3.45,
    "what": "tip"
   },
   {
    "node": 57,
-   "mass_g": 6.39,
+   "mass_g": 3.45,
    "what": "tip"
   },
   {
    "node": 58,
-   "mass_g": 6.39,
+   "mass_g": 3.48,
    "what": "tip"
   },
   {
    "node": 59,
-   "mass_g": 6.39,
+   "mass_g": 3.76,
    "what": "tip"
   },
   {
    "node": 60,
-   "mass_g": 6.39,
+   "mass_g": 3.68,
    "what": "tip"
   },
   {
    "node": 61,
-   "mass_g": 6.39,
+   "mass_g": 3.79,
    "what": "tip"
   },
   {
    "node": 62,
-   "mass_g": 6.39,
+   "mass_g": 3.74,
    "what": "tip"
   },
   {
    "node": 63,
-   "mass_g": 7.41,
+   "mass_g": 3.79,
    "what": "tip"
   },
   {
    "node": 64,
-   "mass_g": 7.41,
+   "mass_g": 3.68,
    "what": "tip"
   },
   {
    "node": 65,
-   "mass_g": 7.41,
+   "mass_g": 3.76,
    "what": "tip"
   },
   {
    "node": 66,
-   "mass_g": 7.41,
-   "what": "tip"
-  },
-  {
-   "node": 67,
-   "mass_g": 7.41,
-   "what": "tip"
-  },
-  {
-   "node": 68,
-   "mass_g": 7.41,
-   "what": "tip"
-  },
-  {
-   "node": 69,
-   "mass_g": 7.41,
-   "what": "tip"
-  },
-  {
-   "node": 70,
-   "mass_g": 7.41,
+   "mass_g": 3.75,
    "what": "tip"
   }
  ],
  "contact_nodes": [
+  1,
+  2,
+  5,
+  6,
   16,
   17,
   18,
@@ -4227,11 +3950,7 @@
   63,
   64,
   65,
-  66,
-  67,
-  68,
-  69,
-  70
+  66
  ],
  "capacities": {
   "socket_shear_MPa": 10.0,
@@ -4239,14 +3958,14 @@
   "node_MPa": 40.0
  },
  "landing_nodes": [
+  59,
+  60,
+  61,
+  62,
   63,
   64,
   65,
-  66,
-  67,
-  68,
-  69,
-  70
+  66
  ],
  "protected": [
   {
@@ -4419,84 +4138,84 @@
    0.0
   ],
   [
-   17.294,
-   5.808,
-   18.243
-  ],
-  [
-   10.186,
-   15.134,
-   18.243
-  ],
-  [
-   -10.186,
-   15.134,
-   18.243
-  ],
-  [
-   -15.382,
-   9.807,
-   18.243
-  ],
-  [
-   -15.382,
-   -9.807,
-   18.243
-  ],
-  [
-   -10.186,
-   -15.134,
-   18.243
-  ],
-  [
-   10.186,
-   -15.134,
-   18.243
-  ],
-  [
-   17.294,
-   -5.808,
-   18.243
-  ],
-  [
-   4.595,
-   4.845,
-   -24.92
-  ],
-  [
-   0.178,
-   6.674,
-   -24.92
-  ],
-  [
-   -4.714,
-   4.729,
-   -24.92
-  ],
-  [
-   -6.677,
    0.0,
-   -24.92
-  ],
-  [
-   -4.714,
-   -4.729,
-   -24.92
-  ],
-  [
-   0.178,
-   -6.674,
-   -24.92
-  ],
-  [
-   4.595,
-   -4.845,
-   -24.92
-  ],
-  [
-   6.677,
    0.0,
-   -24.92
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   11.368,
+   3.818,
+   11.992
+  ],
+  [
+   -10.112,
+   6.446,
+   11.992
+  ],
+  [
+   -10.112,
+   -6.446,
+   11.992
+  ],
+  [
+   11.368,
+   -3.818,
+   11.992
+  ],
+  [
+   3.021,
+   3.185,
+   -16.382
+  ],
+  [
+   0.117,
+   4.388,
+   -16.382
+  ],
+  [
+   -3.099,
+   3.109,
+   -16.382
+  ],
+  [
+   -4.389,
+   0.0,
+   -16.382
+  ],
+  [
+   -3.099,
+   -3.109,
+   -16.382
+  ],
+  [
+   0.117,
+   -4.388,
+   -16.382
+  ],
+  [
+   3.021,
+   -3.185,
+   -16.382
+  ],
+  [
+   4.389,
+   0.0,
+   -16.382
   ]
  ]
 }

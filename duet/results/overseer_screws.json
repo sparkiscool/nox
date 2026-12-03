@@ -1,0 +1,2230 @@
+{
+ "check": "screw install (Spark 3 Dec)",
+ "assembly": "duet/overseer/overseer_duet.assembly.json",
+ "tool": {
+  "d": 5.0,
+  "L": 60.0
+ },
+ "rule": "head + washer room and a straight \u00d85 x 60 tool path on the axis, with the parts fitted before it in place (or on the bench), and head room in the finished drone; props off. Where the straight path is blocked (not on the motor screws) the path tilted up to 25 deg passes as a ball-end key",
+ "tag": "M (built meshes in pose); screw, washer and part envelopes E where design.py says so",
+ "passed": "74 of 74",
+ "ball_end": [
+  "L2 2"
+ ],
+ "by_group": {
+  "camera": "12 of 12",
+  "bumper": "12 of 12",
+  "motor plate": "16 of 16",
+  "motor": "16 of 16",
+  "Pi 5": "8 of 8",
+  "FC stack": "4 of 4",
+  "L2": "4 of 4",
+  "flow": "2 of 2"
+ },
+ "motor_screws": "32 of 32",
+ "slides": [
+  {
+   "name": "Pi 5 in from the side",
+   "parts": [
+    "Pi 5 + Active Cooler",
+    "Pi 5 standoffs"
+   ],
+   "stage": 1,
+   "travel_mm": 75.0,
+   "lift": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "note": "the standoffs on the Pi on the bench; it slides in 1 mm over the floor pads between the corner pillars",
+   "result": "pass",
+   "way_in": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "dirs": [
+    {
+     "dir": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "clear": true,
+     "blocked_at_mm": null,
+     "blocked_by": {}
+    },
+    {
+     "dir": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "clear": true,
+     "blocked_at_mm": null,
+     "blocked_by": {}
+    }
+   ]
+  },
+  {
+   "name": "FC stack in from the right",
+   "parts": [
+    "FC stack (MicoAir743-Lite on 55A 4-in-1)"
+   ],
+   "stage": 4,
+   "travel_mm": 90.0,
+   "lift": [
+    0.0,
+    0.0,
+    0.5
+   ],
+   "note": "the stack goes in assembled; the first clear direction is reported (E: a 5 mm board can also go in tilted)",
+   "result": "pass",
+   "way_in": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "dirs": [
+    {
+     "dir": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "clear": true,
+     "blocked_at_mm": null,
+     "blocked_by": {}
+    },
+    {
+     "dir": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "clear": false,
+     "blocked_at_mm": 1.5,
+     "blocked_by": {
+      "ESC cap": 23.26
+     }
+    },
+    {
+     "dir": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "clear": false,
+     "blocked_at_mm": 18.0,
+     "blocked_by": {
+      "core": 0.52
+     }
+    },
+    {
+     "dir": [
+      0.5,
+      0.0,
+      0.866
+     ],
+     "clear": false,
+     "blocked_at_mm": 9.0,
+     "blocked_by": {
+      "core": 1.91
+     }
+    },
+    {
+     "dir": [
+      -0.5,
+      0.0,
+      0.866
+     ],
+     "clear": false,
+     "blocked_at_mm": 3.0,
+     "blocked_by": {
+      "light switch": 24.02
+     }
+    },
+    {
+     "dir": [
+      0.0,
+      0.5,
+      0.866
+     ],
+     "clear": false,
+     "blocked_at_mm": 12.0,
+     "blocked_by": {
+      "core": 0.04
+     }
+    },
+    {
+     "dir": [
+      0.0,
+      -0.5,
+      0.866
+     ],
+     "clear": false,
+     "blocked_at_mm": 12.0,
+     "blocked_by": {
+      "core": 0.04
+     }
+    },
+    {
+     "dir": [
+      0.707,
+      0.0,
+      0.707
+     ],
+     "clear": false,
+     "blocked_at_mm": 9.0,
+     "blocked_by": {
+      "core": 26.34
+     }
+    },
+    {
+     "dir": [
+      0.0,
+      0.707,
+      0.707
+     ],
+     "clear": false,
+     "blocked_at_mm": 1.5,
+     "blocked_by": {
+      "ESC cap": 1.06
+     }
+    },
+    {
+     "dir": [
+      0.0,
+      -0.707,
+      0.707
+     ],
+     "clear": false,
+     "blocked_at_mm": 10.5,
+     "blocked_by": {
+      "core": 1.04
+     }
+    },
+    {
+     "dir": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "clear": true,
+     "blocked_at_mm": null,
+     "blocked_by": {}
+    }
+   ]
+  }
+ ],
+ "screws": [
+  {
+   "name": "camera left 1",
+   "group": "camera",
+   "size": "M2.5 x 6",
+   "stage": 6,
+   "mode": "stage 6",
+   "into": "blind \u00d82.2 pilot, self-tapping (E)",
+   "seat": [
+    253.44,
+    199.48,
+    -34.56
+   ],
+   "out": [
+    0.492,
+    0.853,
+    -0.174
+   ],
+   "washer": "6 x 1",
+   "head_room": "pass",
+   "head_blocked_by": {},
+   "tool_path": "pass",
+   "tool_blocked_by": {},
+   "ball_end": null,
+   "final_head_room": "pass",
+   "final_blocked_by": {},
+   "result": "pass"
+  },
+  {
+   "name": "camera left 2",
+   "group": "camera",
+   "size": "M2.5 x 6",
+   "stage": 6,
+   "mode": "stage 6",
+   "into": "blind \u00d82.2 pilot, self-tapping (E)",
+   "seat": [
+    251.01,
+    195.27,
+    -62.14
+   ],
+   "out": [
+    0.492,
+    0.853,
+    -0.174
+   ],
+   "washer": "6 x 1",
+   "head_room": "pass",
+   "head_blocked_by": {},
+   "tool_path": "pass",
+   "tool_blocked_by": {},
+   "ball_end": null,
+   "final_head_room": "pass",
+   "final_blocked_by": {},
+   "result": "pass"
+  },
+  {
+   "name": "camera left 3",
+   "group": "camera",
+   "size": "M2.5 x 6",
+   "stage": 6,
+   "mode": "stage 6",
+   "into": "blind \u00d82.2 pilot, self-tapping (E)",
+   "seat": [
+    277.69,
+    185.48,
+    -34.56
+   ],
+   "out": [
+    0.492,
+    0.853,
+    -0.174
+   ],
+   "washer": "6 x 1",
+   "head_room": "pass",
+   "head_blocked_by": {},
+   "tool_path": "pass",
+   "tool_blocked_by": {},
+   "ball_end": null,
+   "final_head_room": "pass",
+   "final_blocked_by": {},
+   "result": "pass"
+  },
+  {
+   "name": "camera left 4",
+   "group": "camera",
+   "size": "M2.5 x 6",
+   "stage": 6,
+   "mode": "stage 6",
+   "into": "blind \u00d82.2 pilot, self-tapping (E)",
+   "seat": [
+    275.26,
+    181.27,
+    -62.14
+   ],
+   "out": [
+    0.492,
+    0.853,
+    -0.174
+   ],
+   "washer": "6 x 1",
+   "head_room": "pass",
+   "head_blocked_by": {},
+   "tool_path": "pass",
+   "tool_blocked_by": {},
+   "ball_end": null,
+   "final_head_room": "pass",
+   "final_blocked_by": {},
+   "result": "pass"
+  },
+  {
+   "name": "camera right 1",
+   "group": "camera",
+   "size": "M2.5 x 6",
+   "stage": 6,
+   "mode": "stage 6",
+   "into": "blind \u00d82.2 pilot, self-tapping (E)",
+   "seat": [
+    277.69,
+    -185.48,
+    -34.56
+   ],
+   "out": [
+    0.492,
+    -0.853,
+    -0.174
+   ],
+   "washer": "6 x 1",
+   "head_room": "pass",
+   "head_blocked_by": {},
+   "tool_path": "pass",
+   "tool_blocked_by": {},
+   "ball_end": null,
+   "final_head_room": "pass",
+   "final_blocked_by": {},
+   "result": "pass"
+  },
+  {
+   "name": "camera right 2",
+   "group": "camera",
+   "size": "M2.5 x 6",
+   "stage": 6,
+   "mode": "stage 6",
+   "into": "blind \u00d82.2 pilot, self-tapping (E)",
+   "seat": [
+    275.26,
+    -181.27,
+    -62.14
+   ],
+   "out": [
+    0.492,
+    -0.853,
+    -0.174
+   ],
+   "washer": "6 x 1",
+   "head_room": "pass",
+   "head_blocked_by": {},
+   "tool_path": "pass",
+   "tool_blocked_by": {},
+   "ball_end": null,
+   "final_head_room": "pass",
+   "final_blocked_by": {},
+   "result": "pass"
+  },
+  {
+   "name": "camera right 3",
+   "group": "camera",
+   "size": "M2.5 x 6",
+   "stage": 6,
+   "mode": "stage 6",
+   "into": "blind \u00d82.2 pilot, self-tapping (E)",
+   "seat": [
+    253.44,
+    -199.48,
+    -34.56
+   ],
+   "out": [
+    0.492,
+    -0.853,
+    -0.174
+   ],
+   "washer": "6 x 1",
+   "head_room": "pass",
+   "head_blocked_by": {},
+   "tool_path": "pass",
+   "tool_blocked_by": {},
+   "ball_end": null,
+   "final_head_room": "pass",
+   "final_blocked_by": {},
+   "result": "pass"
+  },
+  {
+   "name": "camera right 4",
+   "group": "camera",
+   "size": "M2.5 x 6",
+   "stage": 6,
+   "mode": "stage 6",
+   "into": "blind \u00d82.2 pilot, self-tapping (E)",
+   "seat": [
+    251.01,
+    -195.27,
+    -62.14
+   ],
+   "out": [
+    0.492,
+    -0.853,
+    -0.174
+   ],
+   "washer": "6 x 1",
+   "head_room": "pass",
+   "head_blocked_by": {},
+   "tool_path": "pass",
+   "tool_blocked_by": {},
+   "ball_end": null,
+   "final_head_room": "pass",
+   "final_blocked_by": {},
+   "result": "pass"
+  },
+  {
+   "name": "camera rear 1",
+   "group": "camera",
+   "size": "M2.5 x 6",
+   "stage": 6,
+   "mode": "stage 6",
+   "into": "blind \u00d82.2 pilot, self-tapping (E)",
+   "seat": [
+    -283.01,
+    -14.0,
+    -15.34
+   ],
+   "out": [
+    -0.985,
+    0.0,
+    -0.174
+   ],
+   "washer": "6 x 1",
+   "head_room": "pass",
+   "head_blocked_by": {},
+   "tool_path": "pass",
+   "tool_blocked_by": {},
+   "ball_end": null,
+   "final_head_room": "pass",
+   "final_blocked_by": {},
+   "result": "pass"
+  },
+  {
+   "name": "camera rear 2",
+   "group": "camera",
+   "size": "M2.5 x 6",
+   "stage": 6,
+   "mode": "stage 6",
+   "into": "blind \u00d82.2 pilot, self-tapping (E)",
+   "seat": [
+    -278.14,
+    -14.0,
+    -42.92
+   ],
+   "out": [
+    -0.985,
+    0.0,
+    -0.174
+   ],
+   "washer": "6 x 1",
+   "head_room": "pass",
+   "head_blocked_by": {},
+   "tool_path": "pass",
+   "tool_blocked_by": {},
+   "ball_end": null,
+   "final_head_room": "pass",
+   "final_blocked_by": {},
+   "result": "pass"
+  },
+  {
+   "name": "camera rear 3",
+   "group": "camera",
+   "size": "M2.5 x 6",
+   "stage": 6,
+   "mode": "stage 6",
+   "into": "blind \u00d82.2 pilot, self-tapping (E)",
+   "seat": [
+    -283.01,
+    14.0,
+    -15.34
+   ],
+   "out": [
+    -0.985,
+    0.0,
+    -0.174
+   ],
+   "washer": "6 x 1",
+   "head_room": "pass",
+   "head_blocked_by": {},
+   "tool_path": "pass",
+   "tool_blocked_by": {},
+   "ball_end": null,
+   "final_head_room": "pass",
+   "final_blocked_by": {},
+   "result": "pass"
+  },
+  {
+   "name": "camera rear 4",
+   "group": "camera",
+   "size": "M2.5 x 6",
+   "stage": 6,
+   "mode": "stage 6",
+   "into": "blind \u00d82.2 pilot, self-tapping (E)",
+   "seat": [
+    -278.14,
+    14.0,
+    -42.92
+   ],
+   "out": [
+    -0.985,
+    0.0,
+    -0.174
+   ],
+   "washer": "6 x 1",
+   "head_room": "pass",
+   "head_blocked_by": {},
+   "tool_path": "pass",
+   "tool_blocked_by": {},
+   "ball_end": null,
+   "final_head_room": "pass",
+   "final_blocked_by": {},
+   "result": "pass"
+  },
+  {
+   "name": "bumper T0",
+   "group": "bumper",
+   "size": "M2 x 4",
+   "stage": 0,
+   "mode": "stage 0",
+   "into": "M2 brass insert 3.0 long in the node's boss",
+   "seat": [
+    351.7,
+    118.08,
+    38.79
+   ],
+   "out": [
+    0.67,
+    0.225,
+    0.707
+   ],
+   "washer": "8 x 0.6",
+   "head_room": "pass",
+   "head_blocked_by": {},
+   "tool_path": "pass",
+   "tool_blocked_by": {},
+   "ball_end": null,
+   "final_head_room": "pass",
+   "final_blocked_by": {},
+   "result": "pass"
+  },
+  {
+   "name": "bumper T3",
+   "group": "bumper",
+   "size": "M2 x 4",
+   "stage": 0,
+   "mode": "stage 0",
+   "into": "M2 brass insert 3.0 long in the node's boss",
+   "seat": [
+    -287.01,
+    182.97,
+    38.79
+   ],
+   "out": [
+    -0.596,
+    0.38,
+    0.707
+   ],
+   "washer": "8 x 0.6",
+   "head_room": "pass",
+   "head_blocked_by": {},
+   "tool_path": "pass",
+   "tool_blocked_by": {},
+   "ball_end": null,
+   "final_head_room": "pass",
+   "final_blocked_by": {},
+   "result": "pass"
+  },
+  {
+   "name": "bumper T4",
+   "group": "bumper",
+   "size": "M2 x 4",
+   "stage": 0,
+   "mode": "stage 0",
+   "into": "M2 brass insert 3.0 long in the node's boss",
+   "seat": [
+    -287.01,
+    -182.97,
+    38.79
+   ],
+   "out": [
+    -0.596,
+    -0.38,
+    0.707
+   ],
+   "washer": "8 x 0.6",
+   "head_room": "pass",
+   "head_blocked_by": {},
+   "tool_path": "pass",
+   "tool_blocked_by": {},
+   "ball_end": null,
+   "final_head_room": "pass",
+   "final_blocked_by": {},
+   "result": "pass"
+  },
+  {
+   "name": "bumper T7",
+   "group": "bumper",
+   "size": "M2 x 4",
+   "stage": 0,
+   "mode": "stage 0",
+   "into": "M2 brass insert 3.0 long in the node's boss",
+   "seat": [
+    351.7,
+    -118.08,
+    38.79
+   ],
+   "out": [
+    0.67,
+    -0.225,
+    0.707
+   ],
+   "washer": "8 x 0.6",
+   "head_room": "pass",
+   "head_blocked_by": {},
+   "tool_path": "pass",
+   "tool_blocked_by": {},
+   "ball_end": null,
+   "final_head_room": "pass",
+   "final_blocked_by": {},
+   "result": "pass"
+  },
+  {
+   "name": "bumper B0",
+   "group": "bumper",
+   "size": "M2 x 4",
+   "stage": 0,
+   "mode": "stage 0",
+   "into": "M2 brass insert 3.0 long in the node's boss",
+   "seat": [
+    269.48,
+    198.96,
+    -123.45
+   ],
+   "out": [
+    0.178,
+    0.188,
+    -0.966
+   ],
+   "washer": "8 x 0.6",
+   "head_room": "pass",
+   "head_blocked_by": {},
+   "tool_path": "pass",
+   "tool_blocked_by": {},
+   "ball_end": null,
+   "final_head_room": "pass",
+   "final_blocked_by": {},
+   "result": "pass"
+  },
+  {
+   "name": "bumper B1",
+   "group": "bumper",
+   "size": "M2 x 4",
+   "stage": 0,
+   "mode": "stage 0",
+   "into": "M2 brass insert 3.0 long in the node's boss",
+   "seat": [
+    0.02,
+    280.11,
+    -123.45
+   ],
+   "out": [
+    0.007,
+    0.259,
+    -0.966
+   ],
+   "washer": "8 x 0.6",
+   "head_room": "pass",
+   "head_blocked_by": {},
+   "tool_path": "pass",
+   "tool_blocked_by": {},
+   "ball_end": null,
+   "final_head_room": "pass",
+   "final_blocked_by": {},
+   "result": "pass"
+  },
+  {
+   "name": "bumper B2",
+   "group": "bumper",
+   "size": "M2 x 4",
+   "stage": 0,
+   "mode": "stage 0",
+   "into": "M2 brass insert 3.0 long in the node's boss",
+   "seat": [
+    -237.24,
+    231.19,
+    -123.45
+   ],
+   "out": [
+    -0.183,
+    0.183,
+    -0.966
+   ],
+   "washer": "8 x 0.6",
+   "head_room": "pass",
+   "head_blocked_by": {},
+   "tool_path": "pass",
+   "tool_blocked_by": {},
+   "ball_end": null,
+   "final_head_room": "pass",
+   "final_blocked_by": {},
+   "result": "pass"
+  },
+  {
+   "name": "bumper B3",
+   "group": "bumper",
+   "size": "M2 x 4",
+   "stage": 0,
+   "mode": "stage 0",
+   "into": "M2 brass insert 3.0 long in the node's boss",
+   "seat": [
+    -286.15,
+    0.0,
+    -123.45
+   ],
+   "out": [
+    -0.259,
+    0.0,
+    -0.966
+   ],
+   "washer": "8 x 0.6",
+   "head_room": "pass",
+   "head_blocked_by": {},
+   "tool_path": "pass",
+   "tool_blocked_by": {},
+   "ball_end": null,
+   "final_head_room": "pass",
+   "final_blocked_by": {},
+   "result": "pass"
+  },
+  {
+   "name": "bumper B4",
+   "group": "bumper",
+   "size": "M2 x 4",
+   "stage": 0,
+   "mode": "stage 0",
+   "into": "M2 brass insert 3.0 long in the node's boss",
+   "seat": [
+    -237.24,
+    -231.19,
+    -123.45
+   ],
+   "out": [
+    -0.183,
+    -0.183,
+    -0.966
+   ],
+   "washer": "8 x 0.6",
+   "head_room": "pass",
+   "head_blocked_by": {},
+   "tool_path": "pass",
+   "tool_blocked_by": {},
+   "ball_end": null,
+   "final_head_room": "pass",
+   "final_blocked_by": {},
+   "result": "pass"
+  },
+  {
+   "name": "bumper B5",
+   "group": "bumper",
+   "size": "M2 x 4",
+   "stage": 0,
+   "mode": "stage 0",
+   "into": "M2 brass insert 3.0 long in the node's boss",
+   "seat": [
+    0.02,
+    -280.11,
+    -123.45
+   ],
+   "out": [
+    0.007,
+    -0.259,
+    -0.966
+   ],
+   "washer": "8 x 0.6",
+   "head_room": "pass",
+   "head_blocked_by": {},
+   "tool_path": "pass",
+   "tool_blocked_by": {},
+   "ball_end": null,
+   "final_head_room": "pass",
+   "final_blocked_by": {},
+   "result": "pass"
+  },
+  {
+   "name": "bumper B6",
+   "group": "bumper",
+   "size": "M2 x 4",
+   "stage": 0,
+   "mode": "stage 0",
+   "into": "M2 brass insert 3.0 long in the node's boss",
+   "seat": [
+    269.48,
+    -198.96,
+    -123.45
+   ],
+   "out": [
+    0.178,
+    -0.188,
+    -0.966
+   ],
+   "washer": "8 x 0.6",
+   "head_room": "pass",
+   "head_blocked_by": {},
+   "tool_path": "pass",
+   "tool_blocked_by": {},
+   "ball_end": null,
+   "final_head_room": "pass",
+   "final_blocked_by": {},
+   "result": "pass"
+  },
+  {
+   "name": "bumper B7",
+   "group": "bumper",
+   "size": "M2 x 4",
+   "stage": 0,
+   "mode": "stage 0",
+   "into": "M2 brass insert 3.0 long in the node's boss",
+   "seat": [
+    349.9,
+    0.0,
+    -123.45
+   ],
+   "out": [
+    0.259,
+    0.0,
+    -0.966
+   ],
+   "washer": "8 x 0.6",
+   "head_room": "pass",
+   "head_blocked_by": {},
+   "tool_path": "pass",
+   "tool_blocked_by": {},
+   "ball_end": null,
+   "final_head_room": "pass",
+   "final_blocked_by": {},
+   "result": "pass"
+  },
+  {
+   "name": "plate 1 to pod +45",
+   "group": "motor plate",
+   "size": "M3 x 8",
+   "stage": 8,
+   "mode": "stage 8",
+   "into": "Ruthex M3 insert in the pod boss",
+   "seat": [
+    135.32,
+    112.44,
+    -37.0
+   ],
+   "out": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "washer": "9 x 0.8",
+   "head_room": "pass",
+   "head_blocked_by": {},
+   "tool_path": "pass",
+   "tool_blocked_by": {},
+   "ball_end": null,
+   "final_head_room": "pass",
+   "final_blocked_by": {},
+   "result": "pass"
+  },
+  {
+   "name": "plate 1 to pod +135",
+   "group": "motor plate",
+   "size": "M3 x 8",
+   "stage": 8,
+   "mode": "stage 8",
+   "into": "Ruthex M3 insert in the pod boss",
+   "seat": [
+    154.26,
+    135.32,
+    -37.0
+   ],
+   "out": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "washer": "9 x 0.8",
+   "head_room": "pass",
+   "head_blocked_by": {},
+   "tool_path": "pass",
+   "tool_blocked_by": {},
+   "ball_end": null,
+   "final_head_room": "pass",
+   "final_blocked_by": {},
+   "result": "pass"
+  },
+  {
+   "name": "plate 1 to pod -135",
+   "group": "motor plate",
+   "size": "M3 x 8",
+   "stage": 8,
+   "mode": "stage 8",
+   "into": "Ruthex M3 insert in the pod boss",
+   "seat": [
+    131.38,
+    154.26,
+    -37.0
+   ],
+   "out": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "washer": "9 x 0.8",
+   "head_room": "pass",
+   "head_blocked_by": {},
+   "tool_path": "pass",
+   "tool_blocked_by": {},
+   "ball_end": null,
+   "final_head_room": "pass",
+   "final_blocked_by": {},
+   "result": "pass"
+  },
+  {
+   "name": "plate 1 to pod -45",
+   "group": "motor plate",
+   "size": "M3 x 8",
+   "stage": 8,
+   "mode": "stage 8",
+   "into": "Ruthex M3 insert in the pod boss",
+   "seat": [
+    112.44,
+    131.38,
+    -37.0
+   ],
+   "out": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "washer": "9 x 0.8",
+   "head_room": "pass",
+   "head_blocked_by": {},
+   "tool_path": "pass",
+   "tool_blocked_by": {},
+   "ball_end": null,
+   "final_head_room": "pass",
+   "final_blocked_by": {},
+   "result": "pass"
+  },
+  {
+   "name": "motor 1 16 +45",
+   "group": "motor",
+   "size": "M3 x 6",
+   "stage": 8,
+   "mode": "bench",
+   "into": "the motor's base, M3 x 0.5, 2.8 deep (spec): 3.0 plate + 0.8 washer leave 2.2 in",
+   "seat": [
+    134.1,
+    125.39,
+    -40.0
+   ],
+   "out": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "washer": "9 x 0.8",
+   "head_room": "pass",
+   "head_blocked_by": {},
+   "tool_path": "pass",
+   "tool_blocked_by": {},
+   "ball_end": null,
+   "final_head_room": "pass",
+   "final_blocked_by": {},
+   "result": "pass"
+  },
+  {
+   "name": "motor 1 19 +135",
+   "group": "motor",
+   "size": "M3 x 6",
+   "stage": 8,
+   "mode": "bench",
+   "into": "the motor's base, M3 x 0.5, 2.8 deep (spec): 3.0 plate + 0.8 washer leave 2.2 in",
+   "seat": [
+    142.81,
+    134.24,
+    -40.0
+   ],
+   "out": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "washer": "9 x 0.8",
+   "head_room": "pass",
+   "head_blocked_by": {},
+   "tool_path": "pass",
+   "tool_blocked_by": {},
+   "ball_end": null,
+   "final_head_room": "pass",
+   "final_blocked_by": {},
+   "result": "pass"
+  },
+  {
+   "name": "motor 1 16 -135",
+   "group": "motor",
+   "size": "M3 x 6",
+   "stage": 8,
+   "mode": "bench",
+   "into": "the motor's base, M3 x 0.5, 2.8 deep (spec): 3.0 plate + 0.8 washer leave 2.2 in",
+   "seat": [
+    132.6,
+    141.31,
+    -40.0
+   ],
+   "out": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "washer": "9 x 0.8",
+   "head_room": "pass",
+   "head_blocked_by": {},
+   "tool_path": "pass",
+   "tool_blocked_by": {},
+   "ball_end": null,
+   "final_head_room": "pass",
+   "final_blocked_by": {},
+   "result": "pass"
+  },
+  {
+   "name": "motor 1 19 -45",
+   "group": "motor",
+   "size": "M3 x 6",
+   "stage": 8,
+   "mode": "bench",
+   "into": "the motor's base, M3 x 0.5, 2.8 deep (spec): 3.0 plate + 0.8 washer leave 2.2 in",
+   "seat": [
+    123.89,
+    132.46,
+    -40.0
+   ],
+   "out": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "washer": "9 x 0.8",
+   "head_room": "pass",
+   "head_blocked_by": {},
+   "tool_path": "pass",
+   "tool_blocked_by": {},
+   "ball_end": null,
+   "final_head_room": "pass",
+   "final_blocked_by": {},
+   "result": "pass"
+  },
+  {
+   "name": "plate 2 to pod +45",
+   "group": "motor plate",
+   "size": "M3 x 8",
+   "stage": 8,
+   "mode": "stage 8",
+   "into": "Ruthex M3 insert in the pod boss",
+   "seat": [
+    -112.44,
+    131.38,
+    -37.0
+   ],
+   "out": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "washer": "9 x 0.8",
+   "head_room": "pass",
+   "head_blocked_by": {},
+   "tool_path": "pass",
+   "tool_blocked_by": {},
+   "ball_end": null,
+   "final_head_room": "pass",
+   "final_blocked_by": {},
+   "result": "pass"
+  },
+  {
+   "name": "plate 2 to pod +135",
+   "group": "motor plate",
+   "size": "M3 x 8",
+   "stage": 8,
+   "mode": "stage 8",
+   "into": "Ruthex M3 insert in the pod boss",
+   "seat": [
+    -131.38,
+    154.26,
+    -37.0
+   ],
+   "out": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "washer": "9 x 0.8",
+   "head_room": "pass",
+   "head_blocked_by": {},
+   "tool_path": "pass",
+   "tool_blocked_by": {},
+   "ball_end": null,
+   "final_head_room": "pass",
+   "final_blocked_by": {},
+   "result": "pass"
+  },
+  {
+   "name": "plate 2 to pod -135",
+   "group": "motor plate",
+   "size": "M3 x 8",
+   "stage": 8,
+   "mode": "stage 8",
+   "into": "Ruthex M3 insert in the pod boss",
+   "seat": [
+    -154.26,
+    135.32,
+    -37.0
+   ],
+   "out": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "washer": "9 x 0.8",
+   "head_room": "pass",
+   "head_blocked_by": {},
+   "tool_path": "pass",
+   "tool_blocked_by": {},
+   "ball_end": null,
+   "final_head_room": "pass",
+   "final_blocked_by": {},
+   "result": "pass"
+  },
+  {
+   "name": "plate 2 to pod -45",
+   "group": "motor plate",
+   "size": "M3 x 8",
+   "stage": 8,
+   "mode": "stage 8",
+   "into": "Ruthex M3 insert in the pod boss",
+   "seat": [
+    -135.32,
+    112.44,
+    -37.0
+   ],
+   "out": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "washer": "9 x 0.8",
+   "head_room": "pass",
+   "head_blocked_by": {},
+   "tool_path": "pass",
+   "tool_blocked_by": {},
+   "ball_end": null,
+   "final_head_room": "pass",
+   "final_blocked_by": {},
+   "result": "pass"
+  },
+  {
+   "name": "motor 2 16 +45",
+   "group": "motor",
+   "size": "M3 x 6",
+   "stage": 8,
+   "mode": "bench",
+   "into": "the motor's base, M3 x 0.5, 2.8 deep (spec): 3.0 plate + 0.8 washer leave 2.2 in",
+   "seat": [
+    -125.39,
+    132.6,
+    -40.0
+   ],
+   "out": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "washer": "9 x 0.8",
+   "head_room": "pass",
+   "head_blocked_by": {},
+   "tool_path": "pass",
+   "tool_blocked_by": {},
+   "ball_end": null,
+   "final_head_room": "pass",
+   "final_blocked_by": {},
+   "result": "pass"
+  },
+  {
+   "name": "motor 2 19 +135",
+   "group": "motor",
+   "size": "M3 x 6",
+   "stage": 8,
+   "mode": "bench",
+   "into": "the motor's base, M3 x 0.5, 2.8 deep (spec): 3.0 plate + 0.8 washer leave 2.2 in",
+   "seat": [
+    -132.46,
+    142.81,
+    -40.0
+   ],
+   "out": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "washer": "9 x 0.8",
+   "head_room": "pass",
+   "head_blocked_by": {},
+   "tool_path": "pass",
+   "tool_blocked_by": {},
+   "ball_end": null,
+   "final_head_room": "pass",
+   "final_blocked_by": {},
+   "result": "pass"
+  },
+  {
+   "name": "motor 2 16 -135",
+   "group": "motor",
+   "size": "M3 x 6",
+   "stage": 8,
+   "mode": "bench",
+   "into": "the motor's base, M3 x 0.5, 2.8 deep (spec): 3.0 plate + 0.8 washer leave 2.2 in",
+   "seat": [
+    -141.31,
+    134.1,
+    -40.0
+   ],
+   "out": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "washer": "9 x 0.8",
+   "head_room": "pass",
+   "head_blocked_by": {},
+   "tool_path": "pass",
+   "tool_blocked_by": {},
+   "ball_end": null,
+   "final_head_room": "pass",
+   "final_blocked_by": {},
+   "result": "pass"
+  },
+  {
+   "name": "motor 2 19 -45",
+   "group": "motor",
+   "size": "M3 x 6",
+   "stage": 8,
+   "mode": "bench",
+   "into": "the motor's base, M3 x 0.5, 2.8 deep (spec): 3.0 plate + 0.8 washer leave 2.2 in",
+   "seat": [
+    -134.24,
+    123.89,
+    -40.0
+   ],
+   "out": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "washer": "9 x 0.8",
+   "head_room": "pass",
+   "head_blocked_by": {},
+   "tool_path": "pass",
+   "tool_blocked_by": {},
+   "ball_end": null,
+   "final_head_room": "pass",
+   "final_blocked_by": {},
+   "result": "pass"
+  },
+  {
+   "name": "plate 3 to pod +45",
+   "group": "motor plate",
+   "size": "M3 x 8",
+   "stage": 8,
+   "mode": "stage 8",
+   "into": "Ruthex M3 insert in the pod boss",
+   "seat": [
+    -135.32,
+    -112.44,
+    -37.0
+   ],
+   "out": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "washer": "9 x 0.8",
+   "head_room": "pass",
+   "head_blocked_by": {},
+   "tool_path": "pass",
+   "tool_blocked_by": {},
+   "ball_end": null,
+   "final_head_room": "pass",
+   "final_blocked_by": {},
+   "result": "pass"
+  },
+  {
+   "name": "plate 3 to pod +135",
+   "group": "motor plate",
+   "size": "M3 x 8",
+   "stage": 8,
+   "mode": "stage 8",
+   "into": "Ruthex M3 insert in the pod boss",
+   "seat": [
+    -154.26,
+    -135.32,
+    -37.0
+   ],
+   "out": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "washer": "9 x 0.8",
+   "head_room": "pass",
+   "head_blocked_by": {},
+   "tool_path": "pass",
+   "tool_blocked_by": {},
+   "ball_end": null,
+   "final_head_room": "pass",
+   "final_blocked_by": {},
+   "result": "pass"
+  },
+  {
+   "name": "plate 3 to pod -135",
+   "group": "motor plate",
+   "size": "M3 x 8",
+   "stage": 8,
+   "mode": "stage 8",
+   "into": "Ruthex M3 insert in the pod boss",
+   "seat": [
+    -131.38,
+    -154.26,
+    -37.0
+   ],
+   "out": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "washer": "9 x 0.8",
+   "head_room": "pass",
+   "head_blocked_by": {},
+   "tool_path": "pass",
+   "tool_blocked_by": {},
+   "ball_end": null,
+   "final_head_room": "pass",
+   "final_blocked_by": {},
+   "result": "pass"
+  },
+  {
+   "name": "plate 3 to pod -45",
+   "group": "motor plate",
+   "size": "M3 x 8",
+   "stage": 8,
+   "mode": "stage 8",
+   "into": "Ruthex M3 insert in the pod boss",
+   "seat": [
+    -112.44,
+    -131.38,
+    -37.0
+   ],
+   "out": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "washer": "9 x 0.8",
+   "head_room": "pass",
+   "head_blocked_by": {},
+   "tool_path": "pass",
+   "tool_blocked_by": {},
+   "ball_end": null,
+   "final_head_room": "pass",
+   "final_blocked_by": {},
+   "result": "pass"
+  },
+  {
+   "name": "motor 3 16 +45",
+   "group": "motor",
+   "size": "M3 x 6",
+   "stage": 8,
+   "mode": "bench",
+   "into": "the motor's base, M3 x 0.5, 2.8 deep (spec): 3.0 plate + 0.8 washer leave 2.2 in",
+   "seat": [
+    -134.1,
+    -125.39,
+    -40.0
+   ],
+   "out": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "washer": "9 x 0.8",
+   "head_room": "pass",
+   "head_blocked_by": {},
+   "tool_path": "pass",
+   "tool_blocked_by": {},
+   "ball_end": null,
+   "final_head_room": "pass",
+   "final_blocked_by": {},
+   "result": "pass"
+  },
+  {
+   "name": "motor 3 19 +135",
+   "group": "motor",
+   "size": "M3 x 6",
+   "stage": 8,
+   "mode": "bench",
+   "into": "the motor's base, M3 x 0.5, 2.8 deep (spec): 3.0 plate + 0.8 washer leave 2.2 in",
+   "seat": [
+    -142.81,
+    -134.24,
+    -40.0
+   ],
+   "out": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "washer": "9 x 0.8",
+   "head_room": "pass",
+   "head_blocked_by": {},
+   "tool_path": "pass",
+   "tool_blocked_by": {},
+   "ball_end": null,
+   "final_head_room": "pass",
+   "final_blocked_by": {},
+   "result": "pass"
+  },
+  {
+   "name": "motor 3 16 -135",
+   "group": "motor",
+   "size": "M3 x 6",
+   "stage": 8,
+   "mode": "bench",
+   "into": "the motor's base, M3 x 0.5, 2.8 deep (spec): 3.0 plate + 0.8 washer leave 2.2 in",
+   "seat": [
+    -132.6,
+    -141.31,
+    -40.0
+   ],
+   "out": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "washer": "9 x 0.8",
+   "head_room": "pass",
+   "head_blocked_by": {},
+   "tool_path": "pass",
+   "tool_blocked_by": {},
+   "ball_end": null,
+   "final_head_room": "pass",
+   "final_blocked_by": {},
+   "result": "pass"
+  },
+  {
+   "name": "motor 3 19 -45",
+   "group": "motor",
+   "size": "M3 x 6",
+   "stage": 8,
+   "mode": "bench",
+   "into": "the motor's base, M3 x 0.5, 2.8 deep (spec): 3.0 plate + 0.8 washer leave 2.2 in",
+   "seat": [
+    -123.89,
+    -132.46,
+    -40.0
+   ],
+   "out": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "washer": "9 x 0.8",
+   "head_room": "pass",
+   "head_blocked_by": {},
+   "tool_path": "pass",
+   "tool_blocked_by": {},
+   "ball_end": null,
+   "final_head_room": "pass",
+   "final_blocked_by": {},
+   "result": "pass"
+  },
+  {
+   "name": "plate 4 to pod +45",
+   "group": "motor plate",
+   "size": "M3 x 8",
+   "stage": 8,
+   "mode": "stage 8",
+   "into": "Ruthex M3 insert in the pod boss",
+   "seat": [
+    112.44,
+    -131.38,
+    -37.0
+   ],
+   "out": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "washer": "9 x 0.8",
+   "head_room": "pass",
+   "head_blocked_by": {},
+   "tool_path": "pass",
+   "tool_blocked_by": {},
+   "ball_end": null,
+   "final_head_room": "pass",
+   "final_blocked_by": {},
+   "result": "pass"
+  },
+  {
+   "name": "plate 4 to pod +135",
+   "group": "motor plate",
+   "size": "M3 x 8",
+   "stage": 8,
+   "mode": "stage 8",
+   "into": "Ruthex M3 insert in the pod boss",
+   "seat": [
+    131.38,
+    -154.26,
+    -37.0
+   ],
+   "out": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "washer": "9 x 0.8",
+   "head_room": "pass",
+   "head_blocked_by": {},
+   "tool_path": "pass",
+   "tool_blocked_by": {},
+   "ball_end": null,
+   "final_head_room": "pass",
+   "final_blocked_by": {},
+   "result": "pass"
+  },
+  {
+   "name": "plate 4 to pod -135",
+   "group": "motor plate",
+   "size": "M3 x 8",
+   "stage": 8,
+   "mode": "stage 8",
+   "into": "Ruthex M3 insert in the pod boss",
+   "seat": [
+    154.26,
+    -135.32,
+    -37.0
+   ],
+   "out": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "washer": "9 x 0.8",
+   "head_room": "pass",
+   "head_blocked_by": {},
+   "tool_path": "pass",
+   "tool_blocked_by": {},
+   "ball_end": null,
+   "final_head_room": "pass",
+   "final_blocked_by": {},
+   "result": "pass"
+  },
+  {
+   "name": "plate 4 to pod -45",
+   "group": "motor plate",
+   "size": "M3 x 8",
+   "stage": 8,
+   "mode": "stage 8",
+   "into": "Ruthex M3 insert in the pod boss",
+   "seat": [
+    135.32,
+    -112.44,
+    -37.0
+   ],
+   "out": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "washer": "9 x 0.8",
+   "head_room": "pass",
+   "head_blocked_by": {},
+   "tool_path": "pass",
+   "tool_blocked_by": {},
+   "ball_end": null,
+   "final_head_room": "pass",
+   "final_blocked_by": {},
+   "result": "pass"
+  },
+  {
+   "name": "motor 4 16 +45",
+   "group": "motor",
+   "size": "M3 x 6",
+   "stage": 8,
+   "mode": "bench",
+   "into": "the motor's base, M3 x 0.5, 2.8 deep (spec): 3.0 plate + 0.8 washer leave 2.2 in",
+   "seat": [
+    125.39,
+    -132.6,
+    -40.0
+   ],
+   "out": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "washer": "9 x 0.8",
+   "head_room": "pass",
+   "head_blocked_by": {},
+   "tool_path": "pass",
+   "tool_blocked_by": {},
+   "ball_end": null,
+   "final_head_room": "pass",
+   "final_blocked_by": {},
+   "result": "pass"
+  },
+  {
+   "name": "motor 4 19 +135",
+   "group": "motor",
+   "size": "M3 x 6",
+   "stage": 8,
+   "mode": "bench",
+   "into": "the motor's base, M3 x 0.5, 2.8 deep (spec): 3.0 plate + 0.8 washer leave 2.2 in",
+   "seat": [
+    132.46,
+    -142.81,
+    -40.0
+   ],
+   "out": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "washer": "9 x 0.8",
+   "head_room": "pass",
+   "head_blocked_by": {},
+   "tool_path": "pass",
+   "tool_blocked_by": {},
+   "ball_end": null,
+   "final_head_room": "pass",
+   "final_blocked_by": {},
+   "result": "pass"
+  },
+  {
+   "name": "motor 4 16 -135",
+   "group": "motor",
+   "size": "M3 x 6",
+   "stage": 8,
+   "mode": "bench",
+   "into": "the motor's base, M3 x 0.5, 2.8 deep (spec): 3.0 plate + 0.8 washer leave 2.2 in",
+   "seat": [
+    141.31,
+    -134.1,
+    -40.0
+   ],
+   "out": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "washer": "9 x 0.8",
+   "head_room": "pass",
+   "head_blocked_by": {},
+   "tool_path": "pass",
+   "tool_blocked_by": {},
+   "ball_end": null,
+   "final_head_room": "pass",
+   "final_blocked_by": {},
+   "result": "pass"
+  },
+  {
+   "name": "motor 4 19 -45",
+   "group": "motor",
+   "size": "M3 x 6",
+   "stage": 8,
+   "mode": "bench",
+   "into": "the motor's base, M3 x 0.5, 2.8 deep (spec): 3.0 plate + 0.8 washer leave 2.2 in",
+   "seat": [
+    134.24,
+    -123.89,
+    -40.0
+   ],
+   "out": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "washer": "9 x 0.8",
+   "head_room": "pass",
+   "head_blocked_by": {},
+   "tool_path": "pass",
+   "tool_blocked_by": {},
+   "ball_end": null,
+   "final_head_room": "pass",
+   "final_blocked_by": {},
+   "result": "pass"
+  },
+  {
+   "name": "Pi 5 floor -40 +1",
+   "group": "Pi 5",
+   "size": "M2.5 x 8",
+   "stage": 1,
+   "mode": "stage 1",
+   "into": "the standoff's lower thread (M2.5 x 8 F-F)",
+   "seat": [
+    -40.0,
+    24.5,
+    -86.0
+   ],
+   "out": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "washer": "none",
+   "head_room": "pass",
+   "head_blocked_by": {},
+   "tool_path": "pass",
+   "tool_blocked_by": {},
+   "ball_end": null,
+   "final_head_room": "pass",
+   "final_blocked_by": {},
+   "result": "pass"
+  },
+  {
+   "name": "Pi 5 board -40 +1",
+   "group": "Pi 5",
+   "size": "M2.5 x 6",
+   "stage": 1,
+   "mode": "bench",
+   "into": "the standoff's upper thread",
+   "seat": [
+    -40.0,
+    24.5,
+    -72.4
+   ],
+   "out": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "washer": "none",
+   "head_room": "pass",
+   "head_blocked_by": {},
+   "tool_path": "pass",
+   "tool_blocked_by": {},
+   "ball_end": null,
+   "final_head_room": "pass",
+   "final_blocked_by": {},
+   "result": "pass"
+  },
+  {
+   "name": "Pi 5 floor -40 -1",
+   "group": "Pi 5",
+   "size": "M2.5 x 8",
+   "stage": 1,
+   "mode": "stage 1",
+   "into": "the standoff's lower thread (M2.5 x 8 F-F)",
+   "seat": [
+    -40.0,
+    -24.5,
+    -86.0
+   ],
+   "out": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "washer": "none",
+   "head_room": "pass",
+   "head_blocked_by": {},
+   "tool_path": "pass",
+   "tool_blocked_by": {},
+   "ball_end": null,
+   "final_head_room": "pass",
+   "final_blocked_by": {},
+   "result": "pass"
+  },
+  {
+   "name": "Pi 5 board -40 -1",
+   "group": "Pi 5",
+   "size": "M2.5 x 6",
+   "stage": 1,
+   "mode": "bench",
+   "into": "the standoff's upper thread",
+   "seat": [
+    -40.0,
+    -24.5,
+    -72.4
+   ],
+   "out": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "washer": "none",
+   "head_room": "pass",
+   "head_blocked_by": {},
+   "tool_path": "pass",
+   "tool_blocked_by": {},
+   "ball_end": null,
+   "final_head_room": "pass",
+   "final_blocked_by": {},
+   "result": "pass"
+  },
+  {
+   "name": "Pi 5 floor +18 +1",
+   "group": "Pi 5",
+   "size": "M2.5 x 8",
+   "stage": 1,
+   "mode": "stage 1",
+   "into": "the standoff's lower thread (M2.5 x 8 F-F)",
+   "seat": [
+    18.0,
+    24.5,
+    -86.0
+   ],
+   "out": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "washer": "none",
+   "head_room": "pass",
+   "head_blocked_by": {},
+   "tool_path": "pass",
+   "tool_blocked_by": {},
+   "ball_end": null,
+   "final_head_room": "pass",
+   "final_blocked_by": {},
+   "result": "pass"
+  },
+  {
+   "name": "Pi 5 board +18 +1",
+   "group": "Pi 5",
+   "size": "M2.5 x 6",
+   "stage": 1,
+   "mode": "bench",
+   "into": "the standoff's upper thread",
+   "seat": [
+    18.0,
+    24.5,
+    -72.4
+   ],
+   "out": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "washer": "none",
+   "head_room": "pass",
+   "head_blocked_by": {},
+   "tool_path": "pass",
+   "tool_blocked_by": {},
+   "ball_end": null,
+   "final_head_room": "pass",
+   "final_blocked_by": {},
+   "result": "pass"
+  },
+  {
+   "name": "Pi 5 floor +18 -1",
+   "group": "Pi 5",
+   "size": "M2.5 x 8",
+   "stage": 1,
+   "mode": "stage 1",
+   "into": "the standoff's lower thread (M2.5 x 8 F-F)",
+   "seat": [
+    18.0,
+    -24.5,
+    -86.0
+   ],
+   "out": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "washer": "none",
+   "head_room": "pass",
+   "head_blocked_by": {},
+   "tool_path": "pass",
+   "tool_blocked_by": {},
+   "ball_end": null,
+   "final_head_room": "pass",
+   "final_blocked_by": {},
+   "result": "pass"
+  },
+  {
+   "name": "Pi 5 board +18 -1",
+   "group": "Pi 5",
+   "size": "M2.5 x 6",
+   "stage": 1,
+   "mode": "bench",
+   "into": "the standoff's upper thread",
+   "seat": [
+    18.0,
+    -24.5,
+    -72.4
+   ],
+   "out": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "washer": "none",
+   "head_room": "pass",
+   "head_blocked_by": {},
+   "tool_path": "pass",
+   "tool_blocked_by": {},
+   "ball_end": null,
+   "final_head_room": "pass",
+   "final_blocked_by": {},
+   "result": "pass"
+  },
+  {
+   "name": "FC stack +1 +1",
+   "group": "FC stack",
+   "size": "M3 x 18",
+   "stage": 4,
+   "mode": "stage 4",
+   "into": "Ruthex M3 insert in the shelf post",
+   "seat": [
+    36.25,
+    15.25,
+    -31.5
+   ],
+   "out": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "washer": "none",
+   "head_room": "pass",
+   "head_blocked_by": {},
+   "tool_path": "pass",
+   "tool_blocked_by": {},
+   "ball_end": null,
+   "final_head_room": "pass",
+   "final_blocked_by": {},
+   "result": "pass"
+  },
+  {
+   "name": "FC stack +1 -1",
+   "group": "FC stack",
+   "size": "M3 x 18",
+   "stage": 4,
+   "mode": "stage 4",
+   "into": "Ruthex M3 insert in the shelf post",
+   "seat": [
+    36.25,
+    -15.25,
+    -31.5
+   ],
+   "out": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "washer": "none",
+   "head_room": "pass",
+   "head_blocked_by": {},
+   "tool_path": "pass",
+   "tool_blocked_by": {},
+   "ball_end": null,
+   "final_head_room": "pass",
+   "final_blocked_by": {},
+   "result": "pass"
+  },
+  {
+   "name": "FC stack -1 +1",
+   "group": "FC stack",
+   "size": "M3 x 18",
+   "stage": 4,
+   "mode": "stage 4",
+   "into": "Ruthex M3 insert in the shelf post",
+   "seat": [
+    5.75,
+    15.25,
+    -31.5
+   ],
+   "out": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "washer": "none",
+   "head_room": "pass",
+   "head_blocked_by": {},
+   "tool_path": "pass",
+   "tool_blocked_by": {},
+   "ball_end": null,
+   "final_head_room": "pass",
+   "final_blocked_by": {},
+   "result": "pass"
+  },
+  {
+   "name": "FC stack -1 -1",
+   "group": "FC stack",
+   "size": "M3 x 18",
+   "stage": 4,
+   "mode": "stage 4",
+   "into": "Ruthex M3 insert in the shelf post",
+   "seat": [
+    5.75,
+    -15.25,
+    -31.5
+   ],
+   "out": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "washer": "none",
+   "head_room": "pass",
+   "head_blocked_by": {},
+   "tool_path": "pass",
+   "tool_blocked_by": {},
+   "ball_end": null,
+   "final_head_room": "pass",
+   "final_blocked_by": {},
+   "result": "pass"
+  },
+  {
+   "name": "L2 1",
+   "group": "L2",
+   "size": "M3 x 10",
+   "stage": 7,
+   "mode": "stage 7",
+   "into": "the L2's base, M3, 6 deep (spec)",
+   "seat": [
+    281.89,
+    9.76,
+    -41.72
+   ],
+   "out": [
+    -0.966,
+    -0.0,
+    0.259
+   ],
+   "washer": "9 x 0.8",
+   "head_room": "pass",
+   "head_blocked_by": {},
+   "tool_path": "pass",
+   "tool_blocked_by": {},
+   "ball_end": null,
+   "final_head_room": "pass",
+   "final_blocked_by": {},
+   "result": "pass"
+  },
+  {
+   "name": "L2 2",
+   "group": "L2",
+   "size": "M3 x 10",
+   "stage": 7,
+   "mode": "stage 7",
+   "into": "the L2's base, M3, 6 deep (spec)",
+   "seat": [
+    290.51,
+    23.56,
+    -9.54
+   ],
+   "out": [
+    -0.966,
+    -0.0,
+    0.259
+   ],
+   "washer": "9 x 0.8",
+   "head_room": "pass",
+   "head_blocked_by": {},
+   "tool_path": "fail",
+   "tool_blocked_by": {
+    "head mount": 19.35,
+    "carbon tubes 6 x 4: boom (10)": 65.65
+   },
+   "ball_end": {
+    "tilt_deg": 10.0,
+    "dir": [
+     -0.951,
+     0.174,
+     0.255
+    ]
+   },
+   "final_head_room": "pass",
+   "final_blocked_by": {},
+   "result": "pass, ball-end key at 10 deg"
+  },
+  {
+   "name": "L2 3",
+   "group": "L2",
+   "size": "M3 x 10",
+   "stage": 7,
+   "mode": "stage 7",
+   "into": "the L2's base, M3, 6 deep (spec)",
+   "seat": [
+    294.08,
+    -9.76,
+    3.79
+   ],
+   "out": [
+    -0.966,
+    -0.0,
+    0.259
+   ],
+   "washer": "9 x 0.8",
+   "head_room": "pass",
+   "head_blocked_by": {},
+   "tool_path": "pass",
+   "tool_blocked_by": {},
+   "ball_end": null,
+   "final_head_room": "pass",
+   "final_blocked_by": {},
+   "result": "pass"
+  },
+  {
+   "name": "L2 4",
+   "group": "L2",
+   "size": "M3 x 10",
+   "stage": 7,
+   "mode": "stage 7",
+   "into": "the L2's base, M3, 6 deep (spec)",
+   "seat": [
+    285.46,
+    -23.56,
+    -28.39
+   ],
+   "out": [
+    -0.966,
+    -0.0,
+    0.259
+   ],
+   "washer": "9 x 0.8",
+   "head_room": "pass",
+   "head_blocked_by": {},
+   "tool_path": "pass",
+   "tool_blocked_by": {},
+   "ball_end": null,
+   "final_head_room": "pass",
+   "final_blocked_by": {},
+   "result": "pass"
+  },
+  {
+   "name": "flow cup +1",
+   "group": "flow",
+   "size": "M3 x 8",
+   "stage": 5,
+   "mode": "stage 5",
+   "into": "Ruthex M3 insert in the floor boss",
+   "seat": [
+    0.0,
+    18.0,
+    -89.0
+   ],
+   "out": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "washer": "9 x 0.8",
+   "head_room": "pass",
+   "head_blocked_by": {},
+   "tool_path": "pass",
+   "tool_blocked_by": {},
+   "ball_end": null,
+   "final_head_room": "pass",
+   "final_blocked_by": {},
+   "result": "pass"
+  },
+  {
+   "name": "flow cup -1",
+   "group": "flow",
+   "size": "M3 x 8",
+   "stage": 5,
+   "mode": "stage 5",
+   "into": "Ruthex M3 insert in the floor boss",
+   "seat": [
+    0.0,
+    -18.0,
+    -89.0
+   ],
+   "out": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "washer": "9 x 0.8",
+   "head_room": "pass",
+   "head_blocked_by": {},
+   "tool_path": "pass",
+   "tool_blocked_by": {},
+   "ball_end": null,
+   "final_head_room": "pass",
+   "final_blocked_by": {},
+   "result": "pass"
+  }
+ ]
+}

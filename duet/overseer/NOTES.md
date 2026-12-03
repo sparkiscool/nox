@@ -21,6 +21,341 @@ Tags:
 - **E** estimate
 - **F** frame model
 
+## Electronics mounts (ladder row 23, Spark 3 Dec)
+
+Ask (Spark): print coupons for the camera and the body stack to check the fit first, and make every electronic part actually mountable, the Overseer too. Row 23 is now the default build (`kept` "yes (final)"; row 22 is plain "yes"). Drawn parts only, no topology run. Materials unchanged from row 22 (pods PCTG-CF, core PCTG-CF as row 22 had it, nodes and mounts PCTG, domes foaming TPU, 6 x 4 and 3.0 x 1.5 tubes).
+
+- Coupons: `duet/overseer/coupons/` (README there), `python3 -m duet.overseer.coupons`, cut from this build's meshes.
+- Screw probe: `python3 -m duet.overseer.screws duet/overseer/overseer_duet.assembly.json --out duet/results/overseer_screws.json`: every screw's head and washer room, and a straight Ø5 x 60 driver path on its axis with only the parts of the stages before it in place.
+
+### Every bought part, how it is held
+
+| part | before (row 22) | now (row 23) | fasteners |
+|---|---|---|---|
+| Raspberry Pi 5 + Active Cooler | four Ø7.2 posts, Ø2.5 holes, nothing to screw into; the board could only go in from above, where the shelf sits | four Ø12 pads (Ø2.9 through) on the floor ring and cross, the 58 x 49 pattern (spec); the Pi on four F-F standoffs slides in from the left (+y) 1 mm over the pads, between the corner pillars | 4 M2.5 x 8 F-F standoffs; 4 M2.5 x 8 up from below; 4 M2.5 x 6 down through the board |
+| FC stack (MicoAir743-Lite on the 55A 4-in-1) | four Ø7.6 posts, bare Ø3.2 holes on 30.5; its way in from above is closed by the RC node's four legs | four Ø10 posts 4.5 tall on two 15 x 4 shelf bars, Ruthex M3 inserts set from the top (holes through post and bar); the stack slides in from the right (-y) under the top ring, 1.0 clear | 4 Ruthex M3; 4 M3 x 18 from above through FC and ESC |
+| ESC capacitor | a box, not held | two saddles on the shelf ring (cradle r 5.3, walls stop 1.0 under its axis), one tie each | 2 zip ties |
+| 5 V UBEC | a box on the shelf bars, not held | on edge between 2.0 rims on the power deck, a slot each side for a tie | 2 zip ties |
+| 12 V buck | a box, not held | between rims on the deck, one tie | 1 zip tie |
+| RadioMaster XR2 | a box, not held | between rims on the deck, one tie | 1 zip tie |
+| light switch (new, to buy) | none | between rims on the deck, one tie | 1 zip tie |
+| MicoAir MTF-02P flow | a box under the floor, not held | the flow cup (PCTG): a 22.4 x 16.4 x 8.2 pocket, lens down over a straight 16 x 12 window, plug notch aft; two ears up under two Ø12 floor bosses with gussets | 2 Ruthex M3 (from below); 2 M3 x 8 + washers up through the ears |
+| DECXIN 2633V2 x 3 | a plain 2.4 plate on a stem from the node, no holes | an X plate 3.0 with four Ø8.5 posts 4.5 tall on 28 x 28 (P), Ø2.2 blind pilots; the board's back parts clear the plate | 4 M2.5 x 6 self-tapping a camera (12) |
+| Unitree L2 | four Ø3.4 holes on a 52 square (E, wrong pattern) | four Ø3.4 holes on the Ø51 circle 22.5 deg off the cable axis (spec), four Ø12 pads on the 4.0 plate | 4 M3 x 10 + washers from behind the plate (L2 2: a ball-end key at 10 deg, the straight path meets the head mount) |
+| SunnySky X2216 x 4 | on the pod's pad: the four M3 from below met the hub and the arm (0 of 16 installable) | a PCTG-CF plate a motor (radial slots for the 16 and 19 pairs, Ø10 shaft relief) bolted on the bench; the plate drops on four Ø12 insert bosses on the pod, 21 out on the diagonals | 4 M3 x 6 + washers (bench) and 4 Ruthex M3 + 4 M3 x 8 + washers from above, a motor |
+| XT60W-M (Amass, on hand) | an XT60E1-M panel mount (not what Spark has) | its body in a 8.7 x 16.1 sleeve 7.5 deep under the carrier's front tab, solder cups up through a 6 x 12 window; bonded | J-B Weld |
+| usmile LED x 4 (on hand) | none | two clips: a C-snap on the B0-T1 / T6-B6 rod (bore 3.2), a web arm, two Ø10.3 rings | 1 zip tie a clip |
+| bumper domes x 12 (OS1) | glued | one M2 centre screw a dome into a brass insert in the node's boss | 12 M2 x 4 button head, washers 8 x 0.6, M2 inserts 3.0 long (all E) |
+| pack | velcro straps, slides in from below (row 19) | unchanged | 2 straps |
+
+### Assembly order
+
+Bench first:
+- each motor onto its PCTG-CF plate: 4 M3 x 6 + washers from below into the motor's base (its threads are 2.8 deep, spec: plate 3.0 + washer 0.8 leave 2.2 of the 6 in them, about 4 threads, short of the bottom; without the washer the screw would bottom);
+- the Pi 5 onto 4 M2.5 x 8 F-F brass standoffs, 4 M2.5 x 6 from above;
+- heat-set inserts: 22 Ruthex M3 (4 in the FC posts from the top, 2 in the flow bosses from below, 16 in the pod bosses from the top) and 12 brass M2 in the bumper nodes' bosses.
+
+Then on the drone, in this order (the stages in the assembly json; the probe checks each screw with only the earlier stages in place):
+0. Frame: printed parts and tubes glued (J-B Weld), the XT60W-M bonded in its sleeve, the 12 bumper domes on (one M2 x 4 + washer each into the node's insert).
+1. Pi 5: slides in from the left (+y) on its standoffs, 1 mm over the floor pads, between the corner pillars; 4 M2.5 x 8 up through the pads.
+2. Power deck: UBEC, buck, RX and the light switch, one zip tie each through the deck slots.
+3. ESC capacitor: in its two saddles, a zip tie round each.
+4. FC stack: slides in from the right (-y) under the top ring, 1.0 clear; 4 M3 x 18 from above through FC and ESC into the inserts.
+5. Flow sensor: in its cup, the cup up under the floor bosses; 2 M3 x 8 + washers up through the ears.
+6. Cameras: 4 M2.5 x 6 each from the front, through the board's corner holes into the posts' Ø2.2 pilots (self-tapping).
+7. L2: 4 M3 x 10 + washers from behind the head plate.
+8. Motors (on their plates) onto the pods: 4 M3 x 8 + washers from above into the inserts, the driver straight down past the motor's side.
+9. Lights: each clip snaps on its rod with a zip tie round the saddle, the LEDs push into the rings.
+10. Wiring. 11. Pack: slides up from below, two straps. 12. Props.
+
+The screw probe passes all 74 of 74. One needs a ball-end key: L2 2 (M3 x 10), its straight path blocked by head mount (19.35 mm³) and carbon tubes 6 x 4: boom (10) (65.65 mm³); a ball-end key tilted 10 deg off the axis reaches it.
+
+### Hardware
+
+From the screw list in the assembly (`duet/overseer/coupons/README.md` has the same table; statuses against `nox/parts-list.md`, CHECK where it does not say):
+
+| Item | Qty | Status | For |
+|---|---|---|---|
+| M2.5 x 6 socket head | 16 | 4 + 4 on hand / CHECK (parts list), the rest to buy | Pi 5, camera |
+| M2.5 x 8 socket head | 4 | to buy (CHECK spares) | Pi 5 |
+| M3 x 10 socket head | 4 | CHECK on hand (the parts list's 16 are for the box's hook latch), else to buy | L2 |
+| M3 x 18 socket head | 4 | CHECK (the FC stack kit's own screws may do), else to buy | FC stack |
+| M3 x 6 socket head | 16 | CHECK on hand (parts list: M2 / M3 screws as built), else to buy | motor |
+| M3 x 8 socket head | 18 | 4 on hand / CHECK (parts list: M3 x 8 x 4), the rest to buy | flow, motor plate |
+| M2.5 washer 6 x 1 | 12 | CHECK | under the heads |
+| M3 washer 9 x 0.8 | 38 | CHECK | under the heads |
+| Ruthex M3 heat-set insert (Ø4.0 hole) | 22 | 2 Ruthex on hand and M3 brass inserts 'as drawn, on hand' (parts list, the box's): CHECK the count, else 20 to buy | FC posts, flow bosses, motor pod bosses |
+| M2.5 x 8 F-F brass hex standoff | 4 | CHECK (the parts list's M2.5 set for the box's Pi), else to buy | Pi 5 |
+| M2 x 4 button head (E) | 12 | CHECK spares (parts list: M2 / M3 screws as built), else to buy | bumper domes, centre screw |
+| M2 washer 8 x 0.6 (E) | 12 | to buy (E; not on the parts list yet) | bumper domes |
+| M2 brass insert, 3.0 long (E) | 12 | to buy (E; not on the parts list yet) | bumper bosses in the nodes |
+| zip tie, 2.5 wide x 100 (E) | 9 | CHECK | UBEC 2, buck, RX, switch, capacitor 2, LED clips 2 |
+| Amass XT60W pair | 1 | on hand (Spark, 3 Dec) | pack plug in the carrier's pocket |
+| usmile 12 V 1.5 W LED | 4 | on hand | front diagonals |
+| light switch, 12 V (E) | 1 | to buy | the LEDs, on the power deck |
+| J-B Weld Original | 1 | CHECK | every tube socket and the XT60W's sleeve |
+
+### Guessed sizes (E)
+
+Every bought-part size the mounts depend on that is not measured (P) or from a maker's sheet (spec):
+- Pi 5: board 85 x 56 x 1.6, cooler 63.5 x 42.5 x 13.7, ports 22 x 53 x 16 (typical drawing).
+- ESC 44 x 43.5 x 5.2; the ESC capacitor Ø10 x 18.
+- UBEC 45 x 20 x 9 (dimensions.md M Q4 range); buck 4 tall; light switch 20 x 10 x 10.
+- Cameras: lens block 16 x 16 x 18 and the back parts 20 x 20 x 3.5 behind the board (Q3 open); the M2.5 Ø2.2 self-tapping pilot.
+- XT60W-M slide fit 8.7 x 16.1 (as the Scout), body 16 long; sleeve depth 7.5.
+- usmile LED Ø10 x 20, 4 g; leads 6 g.
+- OS1 bumpers: M2 x 4 button head, washer 8 x 0.6, brass insert 3.0 long.
+- M2.5 nylon washer Ø6 x 1.0; screw, insert, washer, standoff and zip-tie grams.
+- Socket gluing values other than the 3.2 / 6.2 bores; the cut list's 1.0 kerf.
+- L2 2.0 back; LED blocked thrust.
+
+### Grams, row 22 to row 23
+
+All-up 2122.8 -> 2171.7 g (+48.9); the pack and the L2 unchanged.
+
+| group | g | the biggest items |
+|---|---|---|
+| domes (OS1, top bumper off) | -66.6 | dome T5 -6.4, dome T1 -6.4, dome T2 -6.4, dome T6 -6.4, dome B0 -3.7, dome B1 -3.7, dome B5 -3.7, dome B7 -3.7 |
+| screws, inserts, standoffs (E) | +57.4 | fasteners core (E) +14.4, fasteners at P3 (E) +6.6, fasteners at P0 (E) +6.6, fasteners at P1 (E) +6.6, fasteners at P2 (E) +6.6, fasteners head (E) +4.6, Pi 5 standoffs +3.6, fasteners at CMR (E) +2.8 |
+| motor plates and pod bosses | +33.5 | motor pod 4 +4.2, motor pod 2 +4.2, motor plate 3 +4.2, motor pod 3 +4.2, motor plate 1 +4.2, motor pod 1 +4.2, motor plate 4 +4.2, motor plate 2 +4.2 |
+| core, head, flow cup, carrier, XT60W | +33.5 | core +17.7, pack carrier +6.4, head mount +6.3, XT60E1-M panel mount -5.0, XT60W-M (drone side) +4.5, flow cup +3.7 |
+| lights | +30.4 | LED leads (E) +6.0, LED left 2 +4.0, LED right 1 +4.0, LED right 2 +4.0, LED left 1 +4.0, light switch +3.0, LED clip right +2.7, LED clip left +2.7 |
+| nodes (OS1 bosses, sockets, camera posts) | -26.1 | node CMB+RB +8.3, node T2 -4.2, node T5 -4.2, node T6 -4.2, node T1 -4.2, node T4 -4.0, node T3 -4.0, node B4 -4.0 |
+| carbon (3.0 x 1.5 tubes, the L2's 6 x 4) | -13.5 | carbon rods 3.0: cage (48) -120.1, carbon tubes 3 x 1.5: cage (44) +83.1, carbon tubes 6 x 4: tie (22) +55.3, carbon tubes 6 x 4: tie (21) -52.3, carbon tubes 6 x 4: boom (10) +44.2, carbon tubes 6 x 4: boom (6) -32.0, carbon tubes 6 x 4: cage (4) +18.6, carbon rods 3.0: arm (8) -12.2 |
+| other | +0.2 | epoxy (E) +0.2 |
+
+### Lights (Spark: "Yes, both")
+
+Four usmile 12 V 1.5 W LED heads (on hand), two a side on the front diagonals (45 deg left and right of the nose), in two drawn PCTG clips:
+- each clip is a C-snap saddle on the B0-T1 / T6-B6 rod (bore 3.2, wall 2.0, a zip tie round it backs the snap), a 3.8 x 8.8 web arm and two Ø10.3 rings (wall 2.0, 10 long), aimed out along the diagonal and 10 deg down;
+- the LEDs' fronts sit 3.5 or more inside the cage hull (the ring's inset is 8);
+- 12 V from the buck through a light switch on the power deck (to buy, E 20 x 10 x 10).
+
+Grams: 30.4 (4 LEDs 4.0 E, leads 6.0 E, two clips 2.69 M, switch 3.0 E).
+
+Prop wash (M, plan view): the clips stay outside the prop discs (128.0 from the front props' axes, R 127). The LED heads reach 3.5 inside the front discs' rims (25.5 + 32.8 mm² a side, 116.6 mm² in all, about 0.12 % of one disc), 30 to 57 below the prop plane. Blocked thrust about 0 to 0.06 % (E); the downwash test runs on the whole assembly, lights included.
+
+A COB strip (Clearhill COB 75 x 8) would have to be bought; not in this build.
+
+### Motor screws (Spark: the orientation has to be installable)
+
+The motor sits on a 3.0 PCTG-CF plate bolted to the pod; nothing is screwed up through the pod into the motor. Probe (`duet/overseer/screws.py`, 5 x 60 straight driver on each screw's axis, the parts of the earlier stages in place): 32 of 32 motor screws pass.
+
+Install, per motor: on the bench, the motor onto its plate with 4 M3 x 6 + washers up from below; then the plate onto the pod with 4 M3 x 8 + washers from above into the pod's inserts, the driver straight down past the motor's side.
+
+| hole | screw | when | into | head room | driver path | head room, finished drone | result |
+|---|---|---|---|---|---|---|---|
+| plate 1 to pod +45 | M3 x 8 | stage 8 | Ruthex M3 insert in the pod boss | pass | pass | pass | pass |
+| plate 1 to pod +135 | M3 x 8 | stage 8 | Ruthex M3 insert in the pod boss | pass | pass | pass | pass |
+| plate 1 to pod -135 | M3 x 8 | stage 8 | Ruthex M3 insert in the pod boss | pass | pass | pass | pass |
+| plate 1 to pod -45 | M3 x 8 | stage 8 | Ruthex M3 insert in the pod boss | pass | pass | pass | pass |
+| motor 1 16 +45 | M3 x 6 | bench | the motor's base, M3 x 0.5, 2.8 deep (spec): 3.0 plate + 0.8 washer leave 2.2 in | pass | pass | pass | pass |
+| motor 1 19 +135 | M3 x 6 | bench | the motor's base, M3 x 0.5, 2.8 deep (spec): 3.0 plate + 0.8 washer leave 2.2 in | pass | pass | pass | pass |
+| motor 1 16 -135 | M3 x 6 | bench | the motor's base, M3 x 0.5, 2.8 deep (spec): 3.0 plate + 0.8 washer leave 2.2 in | pass | pass | pass | pass |
+| motor 1 19 -45 | M3 x 6 | bench | the motor's base, M3 x 0.5, 2.8 deep (spec): 3.0 plate + 0.8 washer leave 2.2 in | pass | pass | pass | pass |
+| plate 2 to pod +45 | M3 x 8 | stage 8 | Ruthex M3 insert in the pod boss | pass | pass | pass | pass |
+| plate 2 to pod +135 | M3 x 8 | stage 8 | Ruthex M3 insert in the pod boss | pass | pass | pass | pass |
+| plate 2 to pod -135 | M3 x 8 | stage 8 | Ruthex M3 insert in the pod boss | pass | pass | pass | pass |
+| plate 2 to pod -45 | M3 x 8 | stage 8 | Ruthex M3 insert in the pod boss | pass | pass | pass | pass |
+| motor 2 16 +45 | M3 x 6 | bench | the motor's base, M3 x 0.5, 2.8 deep (spec): 3.0 plate + 0.8 washer leave 2.2 in | pass | pass | pass | pass |
+| motor 2 19 +135 | M3 x 6 | bench | the motor's base, M3 x 0.5, 2.8 deep (spec): 3.0 plate + 0.8 washer leave 2.2 in | pass | pass | pass | pass |
+| motor 2 16 -135 | M3 x 6 | bench | the motor's base, M3 x 0.5, 2.8 deep (spec): 3.0 plate + 0.8 washer leave 2.2 in | pass | pass | pass | pass |
+| motor 2 19 -45 | M3 x 6 | bench | the motor's base, M3 x 0.5, 2.8 deep (spec): 3.0 plate + 0.8 washer leave 2.2 in | pass | pass | pass | pass |
+| plate 3 to pod +45 | M3 x 8 | stage 8 | Ruthex M3 insert in the pod boss | pass | pass | pass | pass |
+| plate 3 to pod +135 | M3 x 8 | stage 8 | Ruthex M3 insert in the pod boss | pass | pass | pass | pass |
+| plate 3 to pod -135 | M3 x 8 | stage 8 | Ruthex M3 insert in the pod boss | pass | pass | pass | pass |
+| plate 3 to pod -45 | M3 x 8 | stage 8 | Ruthex M3 insert in the pod boss | pass | pass | pass | pass |
+| motor 3 16 +45 | M3 x 6 | bench | the motor's base, M3 x 0.5, 2.8 deep (spec): 3.0 plate + 0.8 washer leave 2.2 in | pass | pass | pass | pass |
+| motor 3 19 +135 | M3 x 6 | bench | the motor's base, M3 x 0.5, 2.8 deep (spec): 3.0 plate + 0.8 washer leave 2.2 in | pass | pass | pass | pass |
+| motor 3 16 -135 | M3 x 6 | bench | the motor's base, M3 x 0.5, 2.8 deep (spec): 3.0 plate + 0.8 washer leave 2.2 in | pass | pass | pass | pass |
+| motor 3 19 -45 | M3 x 6 | bench | the motor's base, M3 x 0.5, 2.8 deep (spec): 3.0 plate + 0.8 washer leave 2.2 in | pass | pass | pass | pass |
+| plate 4 to pod +45 | M3 x 8 | stage 8 | Ruthex M3 insert in the pod boss | pass | pass | pass | pass |
+| plate 4 to pod +135 | M3 x 8 | stage 8 | Ruthex M3 insert in the pod boss | pass | pass | pass | pass |
+| plate 4 to pod -135 | M3 x 8 | stage 8 | Ruthex M3 insert in the pod boss | pass | pass | pass | pass |
+| plate 4 to pod -45 | M3 x 8 | stage 8 | Ruthex M3 insert in the pod boss | pass | pass | pass | pass |
+| motor 4 16 +45 | M3 x 6 | bench | the motor's base, M3 x 0.5, 2.8 deep (spec): 3.0 plate + 0.8 washer leave 2.2 in | pass | pass | pass | pass |
+| motor 4 19 +135 | M3 x 6 | bench | the motor's base, M3 x 0.5, 2.8 deep (spec): 3.0 plate + 0.8 washer leave 2.2 in | pass | pass | pass | pass |
+| motor 4 16 -135 | M3 x 6 | bench | the motor's base, M3 x 0.5, 2.8 deep (spec): 3.0 plate + 0.8 washer leave 2.2 in | pass | pass | pass | pass |
+| motor 4 19 -45 | M3 x 6 | bench | the motor's base, M3 x 0.5, 2.8 deep (spec): 3.0 plate + 0.8 washer leave 2.2 in | pass | pass | pass | pass |
+
+### XT60W (Spark bought Amass XT60W pairs)
+
+No panel mount. The drone's XT60W-M body sits in a printed sleeve under the carrier's front tab (8.7 x 16.1 slide fit, E; 7.5 deep), open end down, its solder cups up through a 6 x 12 window, bonded with J-B Weld after a dry fit. The pack's own XT60W-F on its lead pushes up onto it by hand. The sleeve was 10 deep at first: its lower side edges stood 0.6 into the carrier's two KC-CKD ties (fit 1.0 mm³), so it is 7.5 (the body is 16 long, E, so 7.5 of it is bonded). Coupon 06.
+
+### 3 mm tubes (3.0 x 1.5 x 300, listing) and the cut list
+
+The 3 mm rods are now 3.0 x 1.5 pultruded tubes, 300 long (listing): 3.2 bores, the 1.5 bore in the mass and stiffness. Each cut runs socket bottom to socket bottom (both socket depths in), kerf 1.0 (E).
+
+46 pieces under 300 come from 34 sticks (11332 mm in all):
+
+| stick | pieces (mm) | left |
+|---|---|---|
+| 1 | RC-RB 264.1 | 34.9 |
+| 2 | B0-B1 248.7 | 50.3 |
+| 3 | B5-B6 248.7 | 50.3 |
+| 4 | B1-T2 229.7 | 69.3 |
+| 5 | T5-B5 229.7 | 69.3 |
+| 6 | B1-B2 227.8 | 71.2 |
+| 7 | B4-B5 227.8 | 71.2 |
+| 8 | T1-B1 224.4 | 74.6 |
+| 9 | B5-T6 224.4 | 74.6 |
+| 10 | B2-B3 221.1 | 77.9 |
+| 11 | B3-B4 221.1 | 77.9 |
+| 12 | T3-B3 217.2 + CMB-B3 80.1 | 0.7 |
+| 13 | B3-T4 217.2 | 81.8 |
+| 14 | T0-T1 211.7 | 87.3 |
+| 15 | T6-T7 211.7 | 87.3 |
+| 16 | B6-B7 193.4 + HU+-T0 99.3 | 5.3 |
+| 17 | B7-B0 193.4 + HU--T7 99.3 | 5.3 |
+| 18 | B0-T1 182.6 | 116.4 |
+| 19 | T6-B6 182.6 | 116.4 |
+| 20 | T7-B7 178.8 + P1-CKD+ 115.8 | 3.4 |
+| 21 | B7-T0 178.8 + P2-CKD- 115.8 | 3.4 |
+| 22 | CMB-T3 171.3 + T2-T3 126.5 | 0.2 |
+| 23 | CMB-T4 171.3 + T4-T5 126.5 | 0.2 |
+| 24 | T0-B0 164.4 + HL+-T0 130.2 | 3.4 |
+| 25 | B6-T7 164.4 + HL--T7 130.2 | 3.4 |
+| 26 | T3-RB 159.6 + P0-CQF+ 120.3 | 18.1 |
+| 27 | RB-T4 159.6 + P3-CQF- 120.3 | 18.1 |
+| 28 | T2-B2 159.6 | 139.4 |
+| 29 | B2-T3 159.6 | 139.4 |
+| 30 | T4-B4 159.6 | 139.4 |
+| 31 | B4-T5 159.6 | 139.4 |
+| 32 | P0-B0 152.6 | 146.4 |
+| 33 | P3-B6 152.6 | 146.4 |
+| 34 | P1-B2 146.8 + P2-B4 146.8 | 4.4 |
+
+Sticks 12, 22 and 23 leave under 1 mm: if the tubes come short of 300, cut those pieces from separate sticks.
+
+Ten members are over 300 and need a longer tube or a split at a node (listed, not changed in this pass):
+
+| member | cut mm |
+|---|---|
+| T1-T2 | 360.0 |
+| T5-T6 | 360.0 |
+| RC-T0 | 333.8 |
+| RC-T7 | 333.8 |
+| RC-T1 | 322.0 |
+| RC-T6 | 322.0 |
+| RC-T3 | 319.2 |
+| RC-T4 | 319.2 |
+| RC-T2 | 317.6 |
+| RC-T5 | 317.6 |
+
+### Socket gluing (J-B Weld Original)
+
+Every tube slides in for gluing with J-B Weld Original:
+- bores 3.2 (3.0 tubes) and 6.2 (6 x 4), one constant each (Spark's coupons);
+- a socket whose axis lies within 45 deg of the bed: +0.1 on the bore with a teardrop roof (flat top 0.5 over the bore); its collar is 0.45 fatter and 0.25 off-centre toward the roof, so no wall goes under 2.0;
+- a 0.6 x 45 deg lead-in at every mouth;
+- a 1.0 vent from the bore's floor out through the collar, for air and spare epoxy.
+
+192 sockets: 155 horizontal (teardrop), 2 left blind where a vent would leave a wall under 2.0 (node B3: B2-B3 at B3; node B3: B3-B4 at B3). Values other than 3.2 and 6.2 are E.
+
+This pass found the teardrop sockets' first 0.3 of floor filled by the redrawn collar, so each tube's end stood 0.3 in solid (fit 8.0 mm³ a 6 x 4 socket). The plain bore now runs to the floor, 0.05 past the tube's end.
+
+### Top bumper (Spark: "i dont see the point of the top bumper")
+
+Off: the four side roof domes T1, T2, T5, T6 (NO_DOME). They sat under the sensors' line and no sensor's cage-first depth rests on them; a ceiling touch there lands on the top ring's nodes.
+
+Kept: T0, T3, T4, T7 (13.9 g for the four). Each one carries a sensor's 3 mm (`duet/results/overseer_top_bumper_study.json`, depth inside the cage hull, M):
+
+| top domes | L2 | camera left / right | camera rear | cage first |
+|---|---|---|---|---|
+| T0, T3, T4, T7 (built) | 3.64 | 3.49 | 4.13 | yes |
+| nose pair only (T0, T7) | 3.64 | 3.49 | -3.34 | no |
+| rear pair only (T3, T4) | -5.93 | 0.2 | 4.13 | no |
+| none | -5.93 | 0.2 | -3.34 | no |
+
+A flat ceiling coming straight down meets dome T4 first, 38.8 over the highest sensor. Without the top domes the L2 and the rear camera stand outside the cage hull, so the four stay.
+
+### OS1 bumpers, cameras moved in
+
+The bumper study's OS1 dome is the build's dome now: R 20 on an rs 7 boss, theta 70, sunk 2.84 into the node, foaming TPU at 20 % infill on top and 25 % below, one M2 centre screw into a brass insert in the node's boss (M2 x 4, washer 8 x 0.6, insert 3.0 long, all E), slots over the collars.
+- 12 domes in this build (T0, T3, T4, T7 and B0 to B7), so 12 M2 sets; the study counted 16 with the four side roof domes.
+- The smaller domes pull the cage hull in, so the cameras moved in along their axes to stay 3 mm inside it: the side cameras 18.5 (CAM_IN, was 15), the rear 14 (CAM_IN_R, was 8). The L2 moved 2.0 back (E): the T0 / T7 / B7 domes' facet left its top front corner 1.6 inside.
+- Depths now (M): L2 3.64, side cameras 3.49, rear camera 4.13.
+- Fields, T4, the frame, hover and mass were rerun on this build (Gates below).
+
+### The L2's two modes
+
+With the pack held (frame model, F), the L2 had two modes near 100 Hz after the tubes went to 3.0 x 1.5 and the pack 15 back:
+- **nod, 91.1 Hz:** the head pitching on the carrier ties. A 6 x 4 tie from the carrier's KC hub up to the roof node RC takes it to 102.9 (hubs lowered or raised 10 to 14 on posts got 100.1 to 100.8, and the pack's top limits them). KC moved 10 forward (KC_DX 25) so this tie rises steeper past the rear props: 13.6 off their band (11.1 at KC_DX 15).
+- **sway, 94.9 Hz** (head share 0.249, just under the 0.25 the test counts, so it read as a camera mode): the head swaying with the front cage. The side cameras' two long rods (to T0 / T7 and B1 / B5) in 6 x 4 and the head's lower hubs 6 lower (HL_U 36) take it to 102.6, the camera mounts to 170.
+- The lower hubs put the HL-B7 socket into the L2's back edge (fit 439 mm³, 250 allowed); with the hubs 6 lower and the four posts flush (POST_A 12) the L2 clears the head mount (0.01 mm³).
+
+Now (final build, the nose ring sockets 15 deep): L2 102.4 (sway) and 102.8 (nod), side cameras 169.6, rear camera 3086 Hz (its plate run back to the node).
+
+### Interferences fixed in this pass (fit check, all in the design)
+
+The fit check (every pair of parts, `nox/system_check.py`) found six interferences the row 23 changes made. Each is fixed in the design:
+
+| pair | was mm³ | fix | now |
+|---|---|---|---|
+| head mount / L2 | 439 (250 allowed) | head's lower hubs 6 lower, posts flush (HL_U 36, POST_A 12) | 0.01 |
+| node CMB+RB / rear camera | 127.5 (60 allowed) | the rear node 4 further in behind its camera (CAM_OUT_R 21), the camera where it was: its rods to B3 and RB sloped into the board's back parts | 0.0 |
+| every node / its camera | 23.6 | the stem's end flush with the mount plate's front (it stood 1.5 proud into the board's back parts) | rear 0.0, sides 56.8 (60 allowed, board on its posts) |
+| teardrop sockets / tubes | 8.0 a 6 x 4 socket (121 on the carrier) | the plain bore to the floor (Socket gluing) | 0.3 (node RC, as row 22) |
+| core / ESC capacitor | 7.6 | the cap's groove along its whole length: the FC shelf bars ran 1.0 into its ends (2.7 of bar left under it) | 0 |
+| pack carrier / KC-CKD ties | 1.0 | the XT60W sleeve 7.5 deep, from 10 | 0 |
+
+The two solid gates then found three more, also fixed in the design:
+
+| part | gate | found | fix |
+|---|---|---|---|
+| node CMB+RB (rear camera) | `nox/solid_check.py` | necks under 3.0 at the plate's upper arms once the node sat 4 back | the mount plate runs back to the node (7.0 thick, from 3.0): it is one block from posts to node |
+| node B7 | the duet tests' copy (inner shells) | a sealed 0.08 mm³ pocket where B7-CF, HL+-B7 and HL--B7 meet at 31 to 37 deg (the HL sockets 6 lower) with no web | socket webs up to 37 deg (WEB_DEG, 30 before): B7 alone gets one |
+| nodes T3, T4 | the duet tests' copy (inner shells) | a zero-volume shell (under 0.01 mm³, a boolean sliver where the moved CMB rods' sockets met) | slivers under 0.01 mm³ dropped from the boolean's result before export (no solid lost) |
+
+The crash test with the print-layer rule (`duet/tests/layers.py`, `run_struct.py`) then found one more:
+
+| part | found | fix | now |
+|---|---|---|---|
+| node B7 (and B0 / B6 in the camera nodes) | the flat drop onto the eight softer OS1 bottom domes pulled B6-B7 out of B7 across its layers (B7 prints standing on that socket's mouth) at 60 g: T4 2.15 -> 1.66 m/s. The 6 x 4 HL--B7 collar also stood past the 9 deep mouth, so B7 had no face on the bed | the two nose ring rods B6-B7 and B7-B0 in 15 deep sockets (rod3, MSEC), +1.1 g | the drop holds past the side hits: T4 worst 2.12 (moment at B0-T1, about the side hits' 2.12 at prop 1's clearance), mean 2.25 -> 2.69; B7's mouth is its lowest face again (25 mm² on the bed) |
+
+### Gates, row 22 to row 23
+
+| check | row 22 | row 23 |
+|---|---|---|
+| mass g | 2122.8 | 2171.7 |
+| hover min (wash in) | 10.4 | 9.99 |
+| downwash % of hover thrust | 1.89 | 2.64 |
+| T/W | 2.59 | 2.51 |
+| T4 worst / mean / corner m/s | 2.118 / 2.322 / 1.113 | 2.116 / 2.69 / 1.217 |
+| T4 worst case | protected clearance prop 1 | moment_i B0-T1 |
+| T3 flight / crash worst util | 0.637 / 12.895 | 0.533 / 13.793 |
+| first elastic mode Hz | 65.6 | 60.8 |
+| L2 (head) Hz, pack held | 103.5 | 102.4 |
+| cameras left / right / rear Hz | 194.0 / 194.0 / 2895.1 | 169.6 / 169.6 / 3085.5 |
+| cage first margin mm (t6) | 5.19 | 3.75 |
+| depth inside the cage hull: L2 / cameras L, R / rear / flow mm | 9.3 / 9.0 / 9.0 / 4.9 / 58.0 | 3.6 / 3.5 / 3.5 / 4.1 / 44.2 |
+| L2 field blocked % (props / cage) | 0.0 / 6.4 | 0.0 / 6.1 |
+| cameras and flow fields blocked % | 0 | 0.0 / 0.0 / 0.0 / 0.0 |
+| CG off the thrust axis, pack in mm | 0.02 | 1.49 |
+| rods to the prop bands mm | 12.88 | 12.44 |
+| shell closed, mirror | True, True | True, True |
+| probes (reported) | 8 rows fail, margin -165.68 | 16 rows fail, margin -117.33 |
+| layer fails, worst part (util) | 0, head mount (0.763) | 0, head mount (0.713) |
+| solid check fails / printed files | 0 / 22 | 0 / 42 |
+| all on the 180 bed; largest mm | True | True; 178.0 (pack carrier) |
+| printed g (mesh), print h (E) | 797.6, 58.63 | 587.0, 50.94 |
+| sphere probe: largest sphere reaching a part mm | body over 120 (no sphere gets in), motors 79.19 (motor 3), props over 120 (no sphere gets in) | body over 120 (no sphere gets in), motors 79.51 (motor 3), props over 120 (no sphere gets in) |
+| pack slide-in gap mm (to the nearest part below its top) | 8.7 (KB+-B3) | 3.2 (KB+-B3) |
+| screws installable | none drawn | 74 of 74 |
+
+### Not checked here
+
+- The coupons are not printed yet: they are how the E sizes above get checked.
+- T4 rests on the OS1 foaming-TPU dome's crush law (E, no crush test of printed foaming TPU): every m/s above is an estimate until a dome is drop-tested.
+- The probes (system_check) fail 16 rows, margin -117.33 (row 22: 8 rows, -165.68); reported, as in row 22.
+- The sphere probe ran on this build (Gates).
+- Wiring routes are not drawn (wires and plugs a lumped 80 g, E); nothing checks heat in the core (the Pi 5's cooler, the ESC).
+- Thread holds are not tested: the M2.5 self-tapping pilots (Ø2.2, E), the motor's 2.2 of thread in its 2.8 deep base (spec), the M2 bumper inserts (E).
+- Socket gluing: the teardrop, lead-in and vent values are E; no glued socket has been pull-tested.
+- The LED clips' vibration on their rods, and the LED heads 3.5 inside the front prop discs (blocked thrust E).
+- Ten rods over 300 mm (above): listed, not split.
+- The pack still slides in clear: 3.2 mm to KB+-B3 at the closest (8.7 in row 22: the pack went 15 back to balance).
+
 ## Print layers: every printed part under 1 (ladder row 21, Spark 3 Dec)
 
 Ask: with the print-layer rule (`duet/tests/layers.py`, `duet/tests/frame.py`; a printed wall pulled across its layers holds about 0.58 of its in-plane strength in PCTG), fix the parts that fail, and record each one's print face. Data: `duet/results/layers_overseer.json` (this build).
@@ -479,6 +814,8 @@ Also not met, though not losses in the table:
 
 ## Carbon cut list
 
+> Out of date (row 15 and before). The current 3 mm cut list (3.0 x 1.5 tubes, 300 stock) and the members over 300 are in Electronics mounts (ladder row 23) above; the 6 x 4 cuts are in the assembly json (`carbon`).
+
 There are 94 pieces of 6 x 4 carbon tube, 16.91 m in all and 425 g (C, E). A cut is the centre-to-centre length minus both socket stops. No piece is under 33 mm (shortest 41.0).
 
 | Role | Socket | Cut mm | Qty | Members |
@@ -560,6 +897,8 @@ Printed total: 815 g PCTG + 205 g TPU (C, E; r4, 18 mm sockets; 930 + 205 with t
 All-up mass is 2757.7 g with the pack (E, r4), against 2907.8 g (r3: 2870.2).
 
 ## Wiring and electronics
+
+> Out of date. How each electronic part is held now (Pi 5 standoffs, FC posts, the power deck, the XT60W sleeve, the lights) is in Electronics mounts (ladder row 23) above.
 
 - **FC stack**: MicoAir743-Lite on the 55A 4-in-1, on 30.5 M3 posts at the core's front. The ESC cap sits beside it. The 5 V UBEC, 12 V buck and XR2 receiver sit on a shelf over the stack.
 - **Pi 5 + Active Cooler**: on 58 x 49 M2.5 posts in the aft core. The cooler draws air through the core's side-panel windows.
