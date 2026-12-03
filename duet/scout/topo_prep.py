@@ -270,8 +270,12 @@ def bumper_node(DS, D, p, n, socks):
         nd = BU.local_node(c, u, collars, max(ro) + kw.get("hub_extra", 0.5))
         nd["sockets"] = [(nd["Rm"].T @ w, b, wl, dp, st) for w, b, wl, dp, st in sk]
         th, rs_, R = g["th"], g.get("rs", p["R_S"]), g["R"]
-        sp = BU.dome(R, th, rs_, g["rho"], sink=float(p.get("DOME_SINK", 0.0)) * BU.stroke(nd, BU.dome(R, th, rs_, g["rho"])),
-                     screw=p.get("BUMPER_SCREW", "M2"))
+        if g.get("sink") is not None:                     # the record's own sink in mm (step 21: a larger dome on S2's seat, seat_R)
+            sk_mm = float(g["sink"])
+        else:
+            Rs = min(R, float(g.get("seat_R", R)))
+            sk_mm = float(p.get("DOME_SINK", 0.0)) * BU.stroke(nd, BU.dome(Rs, th, rs_, g["rho"]))
+        sp = BU.dome(R, th, rs_, g["rho"], sink=sk_mm, screw=p.get("BUMPER_SCREW", "M2"))
         return BU, nd, sp, True
     collars = [(q["u"], q["ro"], q["stop"] + q["depth"]) for q in socks.values()]
     hub = max(r for _, r, _ in collars)
@@ -600,9 +604,14 @@ def main():
     ap.add_argument("--pass", dest="pas", default="pass1")
     ap.add_argument("--only", default="")
     ap.add_argument("--bumper", action="store_true", help="node seats from duet/lib/bumper.py (pass 2)")
+    ap.add_argument("--pass3", action="store_true", help="pass 3 (structure review, 3 Dec): --bumper, the core's socket end moments "
+                    "and the straight-down hit kept as a core case (the domes' R 21 keep-out comes from the design's dome record)")
     a = ap.parse_args()
     global PASS_BUMPER
-    PASS_BUMPER = a.bumper
+    PASS_BUMPER = a.bumper or a.pass3
+    if a.pass3:
+        from duet.scout import topo_prep_big as TB
+        TB.SOCKET_MOMENTS = TB.FORCE_DOWN = True
     only = [s for s in a.only.split(",") if s]
     DS, D, props, p = build_system()
     from duet.lib import geom as G

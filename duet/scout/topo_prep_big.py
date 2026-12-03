@@ -232,6 +232,8 @@ def setup(key, name, DS, D, p, cases, keepout, Setup):
 #           sockets, the frame model's end moments are small beside the axial forces)
 #   support the node with the largest summed load over the kept cases
 CORE_V2 = True
+SOCKET_MOMENTS = False    # pass 3 (--pass3): each core socket's end moment as a couple (the arm sockets fail in end moment, P3-CS3)
+FORCE_DOWN = False        # pass 3: the straight-down hit on the eight floor domes always a core case
 CORE_GRAB = 0.6       # a bought part within this of the core is held by it (the patch is the core's material this close to it)
 CORE_GRAB_PACK = 1.6  # the pack: its 1 mm anti-slip strip lies between it and the tray's ceiling bars
 CORE_CHUNK = 15.0     # the room outside the core's box: each 15 mm cube of the drawn core there, hulled and grown (a hull of the whole
@@ -258,7 +260,7 @@ def core_setup(DS, D, p, cases, keepout, Setup):
     # nodes
     merged = [n for n, _ in (p.get("CORE_MERGE") or ())]
     core_nodes = [n for n, v in D.nodes.items() if v["body"] == "core" and D.dirs_at(n, printed=False)] + merged
-    node_reg, socks = {}, {}
+    node_reg, socks, sock_geo = {}, {}, {}
     for n in core_nodes:
         c = D.nodes[n]["p"]
         S.drawn.append(to_man(D.node_solids[n]))
@@ -271,6 +273,11 @@ def core_setup(DS, D, p, cases, keepout, Setup):
             lin.append(G.cyl(c + u * (st - 0.6), c + u * (st + sec["depth"]), bc / 2 + 1.0, seg=32))
             socks[(n, other)] = n
             mouth = c + u * (st + sec["depth"])
+            if SOCKET_MOMENTS:                          # pass 3: the rod's end moment as a couple across the mouth and floor thirds
+                L3 = sec["depth"] / 3.0; rl = bc / 2 + 1.0
+                S.region(f"sock {n}-{other}:mouth", G.cyl(mouth - u * L3, mouth, rl, seg=32))
+                S.region(f"sock {n}-{other}:floor", G.cyl(c + u * (st - 0.6), c + u * (st + L3), rl, seg=32))
+                sock_geo[(n, other)] = (u, sec["depth"])
             S.keep.append(G.cyl(mouth + u * 0.01, mouth + u * 40.0, bc / 2 + sec["wall"] + 2.0, seg=32))
         node_reg[n] = S.region(f"node {n}", U(lin))
     if DS.capped("R0") and "R0" in core_nodes:
@@ -347,12 +354,25 @@ def core_setup(DS, D, p, cases, keepout, Setup):
             for other, fm in (cs["nodes"].get(n) or {}).items():
                 if (n, other) in socks or (other not in core_set and D.nodes.get(other, {}).get("body") != "core"):
                     F += np.asarray(fm[0], float)       # (a printed member out of the core, the rear foot's strut, bears there too)
+                if (n, other) in sock_geo:
+                    u_, dp = sock_geo[(n, other)]
+                    Mv = np.asarray(fm[1], float); Mp = Mv - u_ * (Mv @ u_); r_ = u_ * (dp * 2.0 / 3.0)
+                    if np.linalg.norm(Mp) > 1e-6:
+                        Fc = np.cross(Mp, r_) / (r_ @ r_)
+                        pieces += [(f"sock {n}-{other}:mouth", Fc), (f"sock {n}-{other}:floor", -Fc)]
             if np.linalg.norm(F) > 1e-6:
                 pieces.append((node_reg[n], F)); score += float(np.linalg.norm(F))
         for nm, (rg, mass) in held.items():
             pieces.append((rg, mass * G_ACC * cs["g"] * np.asarray(cs["d"], float)))
         per.append((cs, pieces, score))
     kept = _case_pick(per, CASES_PER_PART)
+    if FORCE_DOWN:                                  # pass 3 (structure review, 3 Dec): the straight-down hit on the eight floor domes
+        down = [t for t in per if t[0]["kind"] == "crash" and np.allclose(np.asarray(t[0]["d"], float), [0, 0, -1.0], atol=1e-3)
+                and t[0]["name"].count("UB") >= 8]
+        if down and not any(t[0]["name"] == down[0][0]["name"] for t in kept):
+            kept = kept[:CASES_PER_PART - 1] + [down[0]]
+        S.notes.append(f"straight-down hit kept as a case ({down[0][0]['name'][:70] if down else 'not found'}); the engine rates it "
+                       f"across the layers (the arm sockets' end moments as couples on their mouth and floor thirds)")
     tot = {}
     for cs, pcs, _ in kept:
         for rg, F in pcs:
