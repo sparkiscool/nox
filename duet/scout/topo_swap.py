@@ -20,7 +20,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, ROOT)
 import trimesh                                                  # noqa: E402
-from duet.scout.topo_prep import PART_KEYS, TWINS               # noqa: E402
+from duet.scout.topo_prep import PART_KEYS, TWINS, LED_KEYS     # noqa: E402
+PART_KEYS = dict(PART_KEYS, **{k: v[0] for k, v in LED_KEYS.items()})       # pass 4: the LED clips (left run, right = its mirror)
+TWINS = dict(TWINS, **{v[0].replace("left", "right"): k for k, v in LED_KEYS.items()})
 from duet.lib import materials as MATS                          # noqa: E402
 
 ASM = os.path.join(HERE, "scout_duet.assembly.json")
@@ -112,6 +114,7 @@ def main():
     node_of = {f"node {n}": n for n in fr["node_names"]}
     node_of.update({f"motor pod {k + 1}": f"P{k}" for k in range(4)})
     node_of["rear foot B3"] = "B3"                  # (its struts' mass taken at B3, DEFAULT)
+    node_of.update({"LED clip left 1": "T0", "LED clip left 2": "T0", "LED clip right 1": "T6", "LED clip right 2": "T6"})   # (the frame lumps the LEDs into T0 / T6, DEFAULT)
     body_of = {"core": "core", "head frame": "head", "camera cradle": "head"}
     delta_node, delta_body, report = {}, {}, []
     for r in asm["parts"]:
