@@ -14,7 +14,8 @@ Box share (4 Dec, the coordinator: the Overseer's queue takes the other 2 cores)
 after the smoke) only while MemAvailable exceeds its smoke peak (PEAK before a smoke) x 1.15 + 1 GB. An item's --await-smoke: its smoke
 was started by an earlier queue; wait for it to end and go on from its summary (no new smoke). A smoke whose gate FAIL is a neck
 joined over under 1 mm2 counts as drawn bodies still unjoined (pass 8 B3: 1850 mm3 on 0.1 mm2), so the full run goes ahead. An item's
---peak=GB raises its full run's memory check to that peak (a build that needs more than its smoke's layout read).
+--peak=GB raises its full run's memory check to that peak (a build that needs more than its smoke's layout read). Every start also
+waits for DISK_MIN_GB (3) of free disk. An item's --resume goes to topo_run.py (a run cut off goes on from its checkpoints).
 """
 import os, sys, json, time, argparse, subprocess, threading
 
@@ -48,12 +49,23 @@ def mem_avail_gb():
     return 0.0
 
 
+DISK_MIN_GB = 3.0     # 4 Dec, the coordinator: at least 3 GB of disk free before each start (core a3 died at 19:56Z on a checkpoint
+#                       write when the box's disk budget ran out)
+
+
+def disk_free_gb(path="/"):
+    st = os.statvfs(path)
+    return st.f_bavail * st.f_frsize / 1e9
+
+
 def wait_mem(p, peak, log_):
-    """block until MemAvailable > peak x 1.15 + 1 GB (the box is shared with the Overseer's queue)"""
-    said = False
-    while mem_avail_gb() <= peak * 1.15 + 1.0:
-        if not said:
+    """block until MemAvailable > peak x 1.15 + 1 GB (the box is shared with the Overseer's queue) and the disk has DISK_MIN_GB free"""
+    said = saidd = False
+    while mem_avail_gb() <= peak * 1.15 + 1.0 or disk_free_gb() < DISK_MIN_GB:
+        if mem_avail_gb() <= peak * 1.15 + 1.0 and not said:
             log_(f"{p}: waiting for memory ({mem_avail_gb():.1f} GB free, needs {peak * 1.15 + 1.0:.1f})"); said = True
+        if disk_free_gb() < DISK_MIN_GB and not saidd:
+            log_(f"{p}: waiting for disk ({disk_free_gb():.1f} GB free, needs {DISK_MIN_GB:.1f})"); saidd = True
         time.sleep(30)
 
 
