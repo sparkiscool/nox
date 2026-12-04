@@ -862,6 +862,50 @@ def clean_shells(m, min_mm3=1.0):
     return out, float(-vol[small & (vol < 0)].sum()), float(vol[small & (vol > 0)].sum()), int(small.sum())
 
 
+def bridge_gaps(S, orig, gap_max=2.0, reach=4.0, pitch=0.2, min_mm3=20.0):
+    """pass 8 (4 Dec, B3: its raised face and its socket body, two drawn bodies 0.97 mm apart (M), read as one body on the engine's
+    2.0 grid, so its connectivity row held nothing and the result joined them over 0.1 mm2, a gate FAIL twice): two drawn bodies
+    (less the cuts) closer than gap_max (DEFAULT 2.0, the node grid) are joined by the drawn print part's own material between them
+    (orig less the cuts, within gap + reach of both), frozen into the drawn. reach DEFAULT 4.0, two node cells: the part joins them
+    round the gap, not across it (B3, M: 0.2 mm3 at reach 1, 3.7 at 2, 141 at 4). Nothing outside the drawn part is added."""
+    import itertools
+    from scipy.ndimage import distance_transform_edt as edt
+    from duet.topo.build import _solid_check_module
+    SC = _solid_check_module()
+    C = U(S.bores + S.keep)
+    ps = [q for q in (U(S.drawn) - C).decompose() if q.volume() >= min_mm3]
+    O = orig - C
+    adds, rows = [], []
+    for a, b in itertools.combinations(ps, 2):
+        g = float(a.min_gap(b, gap_max))
+        if g >= gap_max:
+            continue
+        ba, bb = np.asarray(a.bounding_box(), float), np.asarray(b.bounding_box(), float)
+        lo = np.maximum(ba[:3], bb[:3]) - g - reach - 1.0; hi = np.minimum(ba[3:], bb[3:]) + g + reach + 1.0
+        if np.any(hi <= lo):
+            continue
+        shape = tuple(int(np.ceil((hi[k] - lo[k]) / pitch)) for k in range(3))
+        bx = box(lo, hi)
+        A = SC.voxels(to_tm(a ^ bx), pitch, lo, shape); B = SC.voxels(to_tm(b ^ bx), pitch, lo, shape)
+        OV = SC.voxels(to_tm(O ^ bx), pitch, lo, shape)
+        F = OV & ~A & ~B & (edt(~A) * pitch <= g + reach) & (edt(~B) * pitch <= g + reach)
+        if F.sum() * pitch ** 3 < 0.5:
+            rows.append(f"{g:.2f} mm gap, no part material between"); continue
+        mc = trimesh.voxel.ops.matrix_to_marching_cubes(np.pad(F, 1), pitch=pitch)
+        mc.apply_translation(lo - 0.5 * pitch)
+        if mc.volume < 0:
+            mc.invert()
+        f = mf.Manifold(mf.Mesh(vert_properties=np.asarray(mc.vertices, np.float32), tri_verts=np.asarray(mc.faces, np.uint32))) ^ O
+        adds.append(f); rows.append(f"{g:.2f} mm gap between {a.volume():.0f} and {b.volume():.0f} mm3 bodies: {f.volume():.0f} mm3 of the part")
+    if adds:
+        D = U(S.drawn); add = U(adds)
+        if getattr(S, "sym", False):                                    # a mirrored part keeps its drawn mirrored
+            add = U([add, add.mirror([0.0, 1.0, 0.0])])
+        S.drawn = [clean_shells(U([D, add]))[0]]
+        S.notes.append("drawn bodies closer than the engine's grid joined by the part's own material (Drawn added): " + "; ".join(rows))
+    return S
+
+
 def repair_walls(S, rounds=4, margin=12.0, pitch=0.2, erode=1.05, orig=None):
     """pass 7 (4 Dec, Spark: every socket, bore and boss keeps WALL_MIN of room or frozen solid round it after its cut; the v3 core
     read 0.7-1.0 mm drawn walls at the gate where the generated material left them bare): the engine's drawn_walls audit (the gate's
@@ -1167,6 +1211,8 @@ def main():
             symmetrise_core(S)
         # nothing of the keep-outs may eat a drawn interface: keep-outs less the drawn (bores stay)
         S.keep = [U(S.keep) - U([d for d in S.drawn])]
+        if V7 and key != "core":
+            bridge_gaps(S, orig)
         if V7 and key == "core":
             repair_walls(S, orig=orig)
         od = os.path.join(out0, key)
