@@ -8,8 +8,17 @@ Reads
   /home/claude/sparkiscool/noxen/systems/scout_v5.assembly.json, .../overseer.assembly.json (read-only baselines)
   duet/viewer/metrics.json, duet/viewer/content.json (placeholders written once if missing)
   duet/viewer/template.html
-Writes (only under duet/viewer/)
-  site/index.html, site/data/<drone>_<version>.json (meshes), .cache/ (decimated meshes, safe to delete)
+  duet/results/loads_<drone>.json (the Load view; duet/results/loads.py reruns it first when the frame or assembly changed),
+  duet/results/<drone>_duet.json (corner hits) and <drone>_domes_study.json (the pick), for the domes panel
+Writes (only under duet/viewer/, plus loads_<drone>.json when stale)
+  site/index.html, site/data/<drone>_<version>.json (meshes), site/data/<drone>_domes.json (domes up close),
+  .cache/ (decimated meshes, safe to delete)
+
+Page: header (viewer with a Load switch, headline figures per drone), Domes up close, What is left to do (still open, the
+carbon cut list, the sizes to measure), then Everything else as closed sections that keep their old anchors.
+Domes file: {"drone", "order": [dome keys], "parts": [{"name", "role" (dome | node | cage), "dome", "col", mesh fields as
+  below}], "rods": [{"n", "e": [ax, ay, az, bx, by, bz], "od"}], "screws": [{"dome", "seat", "out", "wd", "wt", "hd", "hh",
+  "sl", "il", "id"}], "missing"}
 
 Mesh file format: {"id", "drone", "version", "label", "tc": thrust centre [x,y,z], "props": [{"c", "r", "a"}],
   "parts": [{"name", "g" (viewer group), "col", "op", "mass", "mat", "note", "tag", "role", "printed",
@@ -42,7 +51,7 @@ GROUPS = [("cage", "Cage"), ("carbon", "Carbon"), ("pods", "Pods / arms"), ("cor
 GROUP_KEYS = [g for g, _ in GROUPS]
 PRINTED_MATS = {"petg", "pctg", "tpu", "pla", "asa", "abs", "pa", "pa-cf", "petg-cf"}
 DECIMATE_VERSION = 2                                      # bump when decimate() changes, so the cache is rebuilt
-KEY_FIGURES = [("all-up mass", "Mass"), ("survivable impact", "Survivable impact"), ("hover time", "Hover time")]
+KEY_FIGURES = [("all-up mass", "Mass"), ("hover time", "Hover time"), ("survivable impact speed, worst", "Worst crash survived")]
 
 
 def log(*a):
@@ -517,7 +526,8 @@ def key_figures(metrics, drones_present):
                          f'<div class="kf-v">{dv}</div>'
                          f'<div class="kf-c"><span class="kf-was">from {cv}</span>'
                          f'{f" <b>{ch}</b>" if ch else ""}</div></div>')
-        if cells:
+        cells.append(checks_cell(rows))
+        if any(cells):
             out.append(f'<div class="kf-row"><div class="kf-d">{T(d["name"])}</div>{"".join(cells)}</div>')
     return "".join(out)
 
@@ -962,12 +972,14 @@ def coupon_svg(rings, label):
             f'fill-rule="evenodd" stroke="var(--ink)" stroke-width="{max(x1 - x0, y1 - y0) / 220:.2f}"/></svg>')
 
 
-def coupons_block(cp):
+def coupons_block(cp, measure_on_show=True):
     if not cp or not cp.get("items"):
         return '<p class="muted">The coupons are still being made.</p>'
     miss = cp.get("missing") or []
     mt = ""
-    if miss:
+    if miss and measure_on_show:                       # the list sits on show in "What is left to do"; not repeated here
+        mt = f'<p>The {len(miss)} sizes to measure are in <a href="#measure">Measure these first</a>.</p>'
+    elif miss:
         rows = "".join(f'<tr><td data-l="Part"><b>{T(m["part"])}</b></td><td data-l="Size">{T(m["dimension"])}</td>'
                        f'<td data-l="Used">{T("n/a" if m["value"] is None else str(m["value"]) + " mm")}</td>'
                        f'<td data-l="Why not confirmed">{T(m["why"])}{(". " + T(m["looked"][:1].upper() + m["looked"][1:])) if m.get("looked") else ""}</td>'
@@ -1422,12 +1434,17 @@ def carbon_block(cb):
     return f'<p class="lede">{T(cb.get("lede"))}</p><div class="cols">{"".join(cards)}</div>'
 
 
+ON_SHOW = ("Still open before the full print", "Carbon on your stock")      # overnight cards shown in "What is left to do"
+DROPPED = ("Carbon (on your stock)",)                                        # the Scout-only cut list repeats the both-drones card
+
+
 def overnight_block(ov):
     """the overnight Scout pass (3 Dec): a lede, then cards, each with text, an optional table, list and picture"""
     if not ov:
         return '<p class="muted">Not done yet.</p>'
     cards = []
     for g in ov.get("groups") or []:
+        if str(g.get("title", "")).startswith(ON_SHOW + DROPPED): continue
         hs = g.get("headers") or []
         rows = "".join("<tr>" + "".join(f'<td data-l="{T(hs[i] if i < len(hs) else "")}">{("<b>" + T(str(c)) + "</b>") if i == 0 else T(str(c))}</td>'
                                         for i, c in enumerate(r)) + "</tr>" for r in g.get("rows") or [])
@@ -1441,7 +1458,310 @@ def overnight_block(ov):
     return f'<p class="lede">{T(ov.get("lede"))}</p><div class="cols">{"".join(cards)}</div>'
 
 
-def render(metrics, content, mans, cur_mans, cfg, problems):
+# ---------------------------------------------------------------- what is left to do (on show under the viewers)
+CHECK_ROWS = [  # (metric starts with, label, passes(duet value), how a fail reads)
+    ("repo system check gates", "system check", lambda v: v is True, lambda v, L: "The repo system check fails (cage first, probes, shell, balance)."),
+    ("repo solid check fails", "solid check", lambda v: v == 0, lambda v, L: f"{v:.0f} printed parts fail the solid check."),
+    ("worst load ratio, 35 g crashes", "loads", lambda v: v < 1,
+     lambda v, L: f"Worst load in the 35 g crashes and 6 g landings is {v:.1f} times the limit (over 1 breaks)"
+                  + (f": rods {', '.join(m['name'] for m in L['most'])} buckle first." if L and L.get("most") else ".")),
+    ("crash probe hits on a protected part", "crash probes", lambda v: v == 0,
+     lambda v, L: f"{v:.0f} crash probes reach a protected part before the cage does."),
+    ("cg off the thrust axis, pack in", "balance", lambda v: v <= 3, lambda v, L: f"The CG is {v:.1f} mm off the thrust axis (3 allowed)."),
+]
+
+
+def checks_of(rows):
+    """[(label, passed, duet value, row)] for the five gates the headline counts"""
+    out = []
+    for key, label, ok, _ in CHECK_ROWS:
+        r = next((x for x in rows if str(x.get("metric", "")).lower().startswith(key)), None)
+        if r is None or r.get("duet") is None: continue
+        v = r["duet"]
+        out.append((label, bool(ok(v)), v, r))
+    return out
+
+
+def checks_cell(rows):
+    cs = checks_of(rows)
+    if not cs: return ""
+    bad = [c for c in cs if not c[1]]
+    n = len(cs) - len(bad)
+    def short(c):
+        label, _, v, _ = c
+        if label == "loads": return f"load {v:.1f}"
+        if label == "crash probes": return f"{v:.0f} probe hits"
+        if label == "balance": return f"CG {v:.1f} mm"
+        return label
+    tail = "all pass" if not bad else "fails: " + ", ".join(short(c) for c in bad)
+    return (f'<div class="kf{" win" if not bad else " bad"}"><div class="kf-l">Checks</div><div class="kf-v">{n} of {len(cs)}</div>'
+            f'<div class="kf-c">{"<b>" + T(tail) + "</b>" if not bad else T(tail)}</div></div>')
+
+
+def first_sentence(s):
+    m = re.match(r"(.+?[.!?])(\s|$)", str(s or ""))
+    return m.group(1) if m else str(s or "")
+
+
+def open_block(content, metrics, loads):
+    """Still open, per drone: the Scout's open list from the overnight pass, any failing gate; what is not tested yet folded"""
+    ov = {str(g.get("title", "")): g for g in ((content.get("overnight") or {}).get("groups") or [])}
+    still = next((g for t, g in ov.items() if t.startswith("Still open before the full print")), None)
+    cols = []
+    for d in DRONES:
+        dc = (content.get("drones") or {}).get(d["key"]) or {}
+        items = []
+        for label, ok, v, _ in checks_of(metrics.get(d["key"]) or []):
+            if not ok: items.append(next(q[3] for q in CHECK_ROWS if q[1] == label)(v, loads.get(d["key"])))
+        if d["key"] == "scout" and still: items += still.get("list") or []
+        unv = dc.get("unverified") or []
+        lst = "".join(f"<li>{T(x)}</li>" for x in items) or "<li>Nothing blocks it.</li>"
+        fold = (f'<details class="fold"><summary>Not tested yet ({len(unv)})</summary><ul>'
+                + "".join(f"<li>{T(first_sentence(x))}</li>" for x in unv) + "</ul></details>") if unv else ""
+        cols.append(f'<div class="col"><h4>{T(dc.get("name") or d["name"])}</h4><ul class="todo">{lst}</ul>{fold}</div>')
+    return f'<div class="cols">{"".join(cols)}</div>'
+
+
+def cutlist_block(content):
+    """the carbon cut list on Spark's stock (both drones), from the overnight card content_rods.py writes"""
+    groups = (content.get("overnight") or {}).get("groups") or []
+    g = next((x for x in groups if str(x.get("title", "")).startswith("Carbon on your stock")), None)
+    if not g: return '<p class="muted">The cut list is not written yet.</p>'
+    hs = g.get("headers") or []
+    rows = "".join("<tr>" + "".join(f'<td data-l="{T(hs[i] if i < len(hs) else "")}"{"" if i == 0 else " class=n"}>'
+                                    f'{("<b>" + T(str(c)) + "</b>") if i == 0 else T(str(c))}</td>' for i, c in enumerate(r)) + "</tr>"
+                   for r in g.get("rows") or [])
+    tbl = (f'<div class="scroll"><table class="up stack"><thead><tr>' + "".join(
+        f'<th scope="col"{"" if i == 0 else " class=n"}>{T(h)}</th>' for i, h in enumerate(hs)) + f'</tr></thead><tbody>{rows}</tbody></table></div>') if rows else ""
+    notes = "".join(f"<li>{T(x)}</li>" for x in g.get("list") or [])
+    fold = (f'<details class="fold"><summary>Notes on the cut</summary><ul>{notes}</ul>'
+            + (f'<p class="muted small">{T(g.get("note"))}</p>' if g.get("note") else "") + "</details>") if notes or g.get("note") else ""
+    return (f'<p class="big">{T(g.get("text"))}</p>' if g.get("text") else "") + tbl + (g.get("svg") or "") + fold
+
+
+def measure_block(content):
+    """the sizes the makers do not publish: print the coupon, measure, send the number"""
+    miss = (content.get("coupons") or {}).get("missing") or []
+    if not miss: return '<p class="muted">Nothing left to measure.</p>'
+    rows = "".join(f'<tr><td data-l="Part"><b>{T(m.get("part"))}</b></td><td data-l="Size to check">{T(m.get("dimension"))}</td>'
+                   f'<td data-l="Drawn at" class="n">{T("n/a" if m.get("value") is None else str(m["value"]) + " mm")}</td>'
+                   f'<td data-l="Coupon">{T(m.get("coupon"))}</td></tr>' for m in miss)
+    return (f'<p>The makers do not publish these {len(miss)} sizes, so each part is drawn at a guess. Print its coupon, measure, '
+            f'and send me the number.</p><div class="scroll"><table class="up stack"><thead><tr><th scope="col">Part</th>'
+            f'<th scope="col">Size to check</th><th scope="col" class="n">Drawn at</th><th scope="col">Coupon</th></tr></thead>'
+            f'<tbody>{rows}</tbody></table></div>')
+
+
+# ---------------------------------------------------------------- load view: duet/results/loads_<drone>.json
+LOADS_PY = os.path.join(REPO, "duet", "results", "loads.py")
+
+
+def _sha12(path):
+    return hashlib.sha1(open(path, "rb").read()).hexdigest()[:12] if os.path.exists(path) else None
+
+
+def loads_file(key):
+    """duet/results/loads_<drone>.json; duet/results/loads.py reruns first when its frame or assembly file changed (sha1)"""
+    d = os.path.join(REPO, "duet", key)
+    frame, asm = os.path.join(d, f"{key}_duet.frame.json"), os.path.join(d, f"{key}_duet.assembly.json")
+    out = os.path.join(REPO, "duet", "results", f"loads_{key}.json")
+    if not os.path.exists(frame): return None
+    try: L = json.load(open(out))
+    except Exception: L = None  # noqa: BLE001
+    if L and L.get("frame_sha1") == _sha12(frame) and L.get("assembly_sha1") == _sha12(asm): return L
+    import subprocess
+    log(f"  loads_{key}: {'frame or assembly changed' if L else 'missing'}, running duet/results/loads.py")
+    env = dict(os.environ, OPENBLAS_NUM_THREADS="1", OMP_NUM_THREADS="1", MKL_NUM_THREADS="1")
+    r = subprocess.run([sys.executable, LOADS_PY, key], cwd=REPO, env=env, capture_output=True, text=True)
+    if r.returncode:
+        log(f"  loads_{key}: FAILED, the page keeps the last load map\n{r.stderr[-800:]}")
+        if L: L["stale"] = True
+        return L
+    return json.load(open(out))
+
+
+SIDES = (("nose", "tail"), ("left side", "right side"), ("top", "bottom"))
+TIPS = (("forward", "back"), ("left", "right"))
+
+
+def case_label(name, contacts):
+    """the frame model's case name in plain words: '35 g hit on dome T0', '6 g landing, tipped left'"""
+    n = str(name)
+    m = re.match(r"corner hit ([\d.]+ g) on (\S+) alone", n)
+    if m: return f"{m.group(1)} hit on {contacts.get(m.group(2)) or 'node ' + m.group(2)}"
+    g = re.search(r"(\d+(?:\.\d+)?) g", n); g = g.group(1) + " g" if g else ""
+    v = re.search(r"dir \(([-+]?[\d.]+) ([-+]?[\d.]+) ([-+]?[\d.]+)\)", n)
+    v = [float(x) for x in v.groups()] if v else None
+    if n.startswith("crash") and v:
+        a = max(range(3), key=lambda i: abs(v[i]))
+        return f"{g} crash on the {SIDES[a][0 if v[a] > 0 else 1]}"
+    if n.startswith("rough landing") and v:
+        a = 0 if abs(v[0]) > abs(v[1]) else 1
+        return f"{g} landing, tipped {TIPS[a][0 if v[a] > 0 else 1]}"
+    if n.startswith("side landing") and v:
+        return f"{g} landing on its {SIDES[1][0 if v[1] > 0 else 1]}"
+    if n.startswith("landing"): return f"{g} flat landing"
+    m = re.match(r"swap: pack (pushed in|pulled out), (\d+ N)", n)
+    if m: return f"battery swap, pack {m.group(1)} ({m.group(2)})"
+    return n
+
+
+def load_cfg(L):
+    """the Load view's numbers for the page, compact: case names once, every rod with its ends, printed parts and domes"""
+    if not L or not L.get("range"): return None
+    cases, idx = [], {}
+    def ci(name):
+        if name not in idx: idx[name] = len(cases); cases.append(case_label(name, L.get("contacts") or {}))
+        return idx[name]
+    members = [{"n": k, "u": v["u"], "k": v["check"], "c": ci(v["case"]), "od": v.get("od") or 3.0,
+                "e": [round(x, 1) for e in v["ends"] for x in e]} for k, v in L["members"].items()]
+    parts = {k: {"u": v["u"], "k": v["check"], "c": ci(v["case"]), "rp": v.get("rods_peak")} for k, v in L["parts"].items()}
+    domes = {k: {"u": v["u"], "k": v["check"], "c": ci(v["case"]), "t": v.get("travel_mm"), "s": v.get("stroke_mm"),
+                 "f": v.get("force_N")} for k, v in L["domes"].items()}
+    pick = lambda r: [{"n": x["name"], "u": x["u"], "k": x["check"], "c": ci(x["case"])} for x in r]
+    worst = max(L["domes"].items(), key=lambda kv: kv[1]["u"]) if L["domes"] else None
+    return {"min": L["range"]["min"], "max": L["range"]["max"], "tag": L.get("tag"), "stale": bool(L.get("stale")),
+            "made": L.get("generated"), "most": pick(L.get("most") or []), "least": pick(L.get("least") or []),
+            "dw": ({"n": worst[0], "u": worst[1]["u"], "c": ci(worst[1]["case"]), "f": worst[1].get("force_N")} if worst else None),
+            "m": members, "p": parts, "d": domes, "cases": cases}
+
+
+# ---------------------------------------------------------------- domes up close: data/<drone>_domes.json
+DOME_TRIS, DOME_NODE_TRIS, NODE_TRIS = 1600, 2400, 240
+
+
+def dome_list(man):
+    """[(key, dome part, node part, geometry)] for every dome the Duet assembly puts on a node, top ring first"""
+    geo = dict(man.get("tips") or {}); geo.update(man.get("domes") or {})
+    names = {p.get("name"): p for p in man.get("parts") or []}
+    out = [(k, names[f"dome {k}"], names[f"node {k}"], g) for k, g in geo.items() if f"dome {k}" in names and f"node {k}" in names]
+    return sorted(out, key=lambda r: (r[0][0] != "T", r[0]))
+
+
+def unit(v):
+    v = np.asarray(v, float); n = float(np.linalg.norm(v)) or 1.0
+    return (v / n).tolist()
+
+
+def dome_screw(man, k):
+    """the screw that holds dome k: seat on the node's boss face, the axis out through the dome, washer, button head, insert"""
+    for s in man.get("screws") or []:
+        if str(s.get("name", "")) not in (f"dome {k} centre screw", f"bumper {k}"): continue
+        out = s.get("out") or [-x for x in (s.get("axis") or [0, 0, -1])]
+        wm = re.search(r"(\d+(?:\.\d+)?) x (\d+(?:\.\d+)?)", str(s.get("washer") or ""))
+        wd, wt = (num(s.get("washer_d")), num(s.get("washer_t"))) if s.get("washer_d") else ((float(wm.group(1)), float(wm.group(2))) if wm else (8.0, 0.6))
+        hd, hh = (num(s.get("head_d")), num(s.get("head_h"))) if s.get("washer_d") else (3.5, 1.3)     # ISO 7380 M2 button head (E)
+        lm = re.search(r"M2 x (\d+(?:\.\d+)?)", str(s.get("size") or s.get("kind") or ""))
+        im = re.search(r"insert (\d+(?:\.\d+)?)", str(s.get("insert") or s.get("into") or ""))
+        return {"dome": k, "seat": [round(float(x), 3) for x in s["seat"]], "out": [round(x, 4) for x in unit(out)],
+                "wd": wd, "wt": wt, "hd": hd, "hh": hh, "sl": float(lm.group(1)) if lm else 4.0,
+                "il": float(im.group(1)) if im else 3.0, "id": 3.2}
+    return None
+
+
+def _pack(V, F):
+    mn = V.min(0).astype(np.float64); sp = np.maximum(V.max(0).astype(np.float64) - mn, 1e-6)
+    q = np.clip(np.round((V - mn) / sp * 65535) - 32768, -32768, 32767).astype("<i2")
+    it = 16 if len(V) < 65536 else 32
+    return {"mn": [round(float(v), 4) for v in mn], "sp": [round(float(v), 5) for v in sp], "p": b64(q),
+            "i": b64(F.astype("<u2" if it == 16 else "<u4")), "it": it, "nv": int(len(V)), "nt": int(len(F))}
+
+
+def export_domes(drone, man, path, jobs, use_cache, L):
+    """data/<drone>_domes.json: each dome and the node it sits on (detailed), the other nodes (coarse), every rod, the screws"""
+    domes = dome_list(man)
+    if not domes: return None
+    bases = [os.path.dirname(path), REPO, os.getcwd()]
+    on = {n["name"] for _, _, n, _ in domes}
+    want = [(dp, "dome", k, DOME_TRIS) for k, dp, _, _ in domes] + [(npart, "node", k, DOME_NODE_TRIS) for k, _, npart, _ in domes]
+    want += [(p, "cage", None, NODE_TRIS) for p in man.get("parts") or []
+             if re.fullmatch(r"node \S+", str(p.get("name", ""))) and p["name"] not in on]
+    jobs_in, rows, missing = [], [], []
+    for p, role, k, t in want:
+        kind, detail = geom_source(p, bases)
+        if kind is None: missing.append(p.get("name")); continue
+        ident = detail if kind != "mesh" else [detail, os.path.getmtime(detail), os.path.getsize(detail)]
+        key = hashlib.sha1(json.dumps([kind, ident, p.get("pose")], default=str).encode()).hexdigest()[:20]
+        ck = os.path.join(CACHE, f"m{DECIMATE_VERSION}_{key}_{t}.npz") if use_cache else None
+        jobs_in.append((kind, detail, p.get("pose"), t, ck)); rows.append((p, role, k))
+    if jobs > 1 and len(jobs_in) > 4:
+        from multiprocessing import Pool
+        with Pool(jobs) as pool: res = pool.map(_job, jobs_in, chunksize=1)
+    else:
+        res = [_job(j) for j in jobs_in]
+    parts = [dict(name=str(p["name"]), role=role, dome=k, col=display_colour(p.get("color"), "cage"), **_pack(V, F))
+             for (p, role, k), (V, F, _) in zip(rows, res)]
+    od = {k: v.get("od") for k, v in ((L or {}).get("members") or {}).items()}
+    rods = [{"n": c["name"], "e": [round(float(x), 2) for e in c["ends"] for x in e],
+             "od": od.get(c["name"]) or (6.0 if re.search(r"6 ?x ?4|tube6|t6", str(c.get("section", ""))) else 3.0)}
+            for c in man.get("carbon") or [] if c.get("ends")]
+    screws = [s for s in (dome_screw(man, k) for k, _, _, _ in domes) if s]
+    data = {"drone": drone["key"], "order": [k for k, _, _, _ in domes], "parts": parts, "rods": rods, "screws": screws,
+            "missing": missing}
+    fn = os.path.join(DATA, f"{drone['key']}_domes.json")
+    with open(fn, "w") as f: json.dump(data, f, separators=(",", ":"))
+    log(f"  {drone['key']}_domes: {len(domes)} domes, {len(parts)} meshes ({sum(p['nt'] for p in parts)} tris), {len(rods)} rods, "
+        f"{len(screws)} screws, {len(missing)} missing, {os.path.getsize(fn) / 1024:.0f} KB")
+    return fn, data
+
+
+def _fx(v, d=1):
+    return "n/a" if v is None else f"{v:.{d}f}"
+
+
+def dome_info(drone, man, L):
+    """the panel beside the dome viewer: per dome its node, size, material, screw, stroke, worst case and the node's own load"""
+    names = {p.get("name"): p for p in man.get("parts") or []}
+    rf = os.path.join(REPO, "duet", "results", f"{drone['key']}_duet.json")
+    res = json.load(open(rf)) if os.path.exists(rf) else {}
+    corners = (((res.get("T4") or {}).get("corners") or {}).get("cases")) or []
+    st = os.path.join(REPO, "duet", "results", f"{drone['key']}_domes_study.json")
+    study = json.load(open(st)) if os.path.exists(st) else {}
+    pick = next((r for r in study.get("rows") or [] if r.get("key") == study.get("pick")), None)
+    contacts = (L or {}).get("contacts") or {}
+    items = {}
+    for k, dp, npart, g in dome_list(man):
+        R = num(g.get("R")); th = num(g.get("th") if g.get("th") is not None else g.get("theta"))
+        proud = num(g.get("proud_node") if g.get("proud_node") is not None else g.get("proud"))
+        fill = num(g.get("rho") if g.get("rho") is not None else g.get("infill")); walls = g.get("walls") or 1
+        stroke = num(g.get("stroke")); scr = dome_screw(man, k)
+        dl = (L or {}).get("domes", {}).get(f"dome {k}") or {}
+        nl = (L or {}).get("parts", {}).get(f"node {k}") or {}
+        rows = [["Node", f"node {k}, {mat_label(npart) or 'printed'}, {_fx(num(npart.get('mass_g')))} g"],
+                ["Size", f"R {R:g} mm, {th:g} deg half-angle cap, stands {_fx(proud)} mm proud of the node, sunk {_fx(num(g.get('sink')))} mm"
+                 if R and th else "not given"],
+                ["Material", "foaming TPU printed unfoamed" + (f", gyroid {fill * 100:.0f} %" if fill else "")
+                 + f", {walls} wall{'s' if walls != 1 else ''}, {_fx(num(g.get('mass') or dp.get('mass_g')))} g"],
+                ["Held by", (f"M2 x {scr['sl']:g} button head down the dome's centre, washer {scr['wd']:g} x {scr['wt']:g}, "
+                             f"into an M2 brass insert {scr['il']:g} long in the node's boss") if scr else "not given"],
+                ["Crush stroke", f"{_fx(stroke)} mm before it bottoms on the node"]]
+        if dl:
+            rows.append(["Worst case", f"{case_label(dl['case'], contacts)}: uses {_fx(dl.get('travel_mm'))} of "
+                                       f"{_fx(dl.get('stroke_mm'))} mm ({dl['u'] * 100:.0f} %), {_fx(dl.get('force_N'), 0)} N"
+                                       + (", bottomed: the rest goes into the node" if dl["u"] >= 0.98 else "")])
+        c = next((x for x in corners if dl.get("contact") and re.match(rf"corner hit [\d.]+ g on {re.escape(dl['contact'])} alone", str(x.get("name", "")))), None)
+        if c and c.get("v") is not None:
+            f = c.get("failure") or {}
+            rows.append(["Hit on this dome alone", f"survives {c['v']:.1f} m/s"
+                         + (f"; faster and rod {f.get('where')} fails first ({f.get('check')})" if f.get("where") else "")])
+        if nl:
+            ck = re.sub(r"\s*\((\S+)\)$", r" at rod \1", str(nl["check"]))
+            rows.append(["Node load", f"{nl['u']:.2f} of its limit ({ck}); the rods into it peak at {nl.get('rods_peak', 0):.2f}"])
+        items[k] = {"name": f"dome {k}", "node": f"node {k}", "u": dl.get("u"), "rows": rows}
+    worst = max(((k, v) for k, v in items.items() if v["u"] is not None), key=lambda kv: kv[1]["u"], default=None)
+    lede = []
+    if pick: lede.append(f"Picked in the domes study: {pick.get('label')}.")
+    if worst:
+        dl = L["domes"][f"dome {worst[0]}"]
+        cl = case_label(dl["case"], contacts).replace(f"hit on dome {worst[0]}", "hit on it")
+        lede.append(f"Hardest worked: dome {worst[0]} uses {dl['u'] * 100:.0f} % of its stroke in the "
+                    f"{cl} ({_fx(dl.get('force_N'), 0)} N)"
+                    + (", so it bottoms and the node takes the rest." if dl["u"] >= 0.98 else "."))
+    return {"items": items, "order": [k for k, _, _, _ in dome_list(man)], "lede": " ".join(lede),
+            "tag": "E: frame model on CAD geometry; the crush law is an estimate until one dome is drop tested."}
+
+
+def render(metrics, content, mans, cur_mans, cfg, problems, loads=None):
     srcs = content.get("sources") or []
     srcmap = {}
     for i, s in enumerate(srcs):
@@ -1476,6 +1796,10 @@ def render(metrics, content, mans, cur_mans, cfg, problems):
     hd["WEIGHT"] = weight_block(content.get("weight"), srcmap)
     hd["SHAPE"] = shape_block(content.get("shape"))
     hd["COUPONS"] = coupons_block(content.get("coupons"))
+    hd["OPEN"] = open_block(content, metrics, loads or {})
+    hd["CUTLIST"] = cutlist_block(content)
+    hd["MEASURE"] = measure_block(content)
+    hd["NMEASURE"] = str(len((content.get("coupons") or {}).get("missing") or []))
     hd["MERGED"] = merged_block(content.get("merged"))
     hd["PACK"] = pack_block(content.get("pack"))
     hd["DOMES"] = domes_block(content.get("domes"))
@@ -1499,12 +1823,6 @@ def render(metrics, content, mans, cur_mans, cfg, problems):
                               f'<td data-l="Why">{T(u.get("why"))}</td><td data-l="Gain">{T(u.get("gain"))}</td>'
                               f'<td data-l="Price">{T(u.get("price_note"))}</td></tr>' for u in ups) +
                       "</tbody></table></div>") if ups else '<p class="muted">None recommended yet.</p>'
-    unv = []
-    for d in DRONES:
-        items = (dcs.get(d["key"]) or {}).get("unverified") or []
-        if items:
-            unv.append(f'<div><h4>{T(d["name"])}</h4><ul>{"".join(f"<li>{T(x)}</li>" for x in items)}</ul></div>')
-    hd["UNVERIFIED"] = "".join(unv) or '<p class="muted">Nothing listed.</p>'
     hd["METHOD"] = "".join(f"<li>{T(x)}</li>" for x in (content.get("method") or [])) or "<li>Not written yet.</li>"
     sl = []
     for i, s in enumerate(srcs):
@@ -1550,6 +1868,22 @@ def check(site=None):
         for d in cfg["drones"]:
             for v in (d["v"] or {}).values():
                 if v and not os.path.exists(os.path.join(site, v["f"].split("?")[0])): ok = False; log(f"  FAIL cfg points at a missing {v['f']}")
+            dm = d.get("domes")
+            if d["v"].get("duet") and not dm: ok = False; log(f"  FAIL {d['k']}: no domes viewer data")
+            if dm:
+                fp = os.path.join(site, dm["f"].split("?")[0])
+                if not os.path.exists(fp): ok = False; log(f"  FAIL cfg points at a missing {dm['f']}")
+                else:
+                    dd = json.load(open(fp))
+                    lost = [k for k in dm["order"] if not any(q["dome"] == k and q["role"] == "dome" for q in dd["parts"])]
+                    if lost or dd.get("missing"): ok = False; log(f"  FAIL {d['k']} domes viewer: domes {lost} not drawn, meshes missing {dd.get('missing')}")
+                    else: log(f"  ok   {d['k']} domes viewer: {len(dm['order'])} domes, {len(dd['screws'])} screws, {len(dd['rods'])} rods")
+            ld = d.get("load")
+            if d["v"].get("duet") and not ld: ok = False; log(f"  FAIL {d['k']}: no load view data")
+            if ld:
+                bad = [m["n"] for m in ld["m"] if len(m["e"]) != 6 or not (ld["min"] <= m["u"] <= ld["max"])]
+                if bad or not ld["min"] < ld["max"]: ok = False; log(f"  FAIL {d['k']} load view: range or rods off ({bad[:5]})")
+                else: log(f"  ok   {d['k']} load view: {len(ld['m'])} rods, range {ld['min']} to {ld['max']}")
     except Exception as e: ok = False; log(f"  FAIL inline cfg JSON: {e}")  # noqa: BLE001
     scripts = re.findall(r"<script>(.*?)</script>", page, re.S)
     node = shutil.which("node")
@@ -1587,7 +1921,7 @@ def main(argv=None):
     metrics, p1 = load_or_placeholder(os.path.join(HERE, "metrics.json"), PLACE_METRICS)
     content, p2 = load_or_placeholder(os.path.join(HERE, "content.json"), PLACE_CONTENT)
     problems = [p for p in (p1, p2) if p]
-    mans, cur_mans = {}, {}
+    mans, cur_mans, loads = {}, {}, {}
     cfg = {"groups": [{"k": k, "n": n} for k, n in GROUPS], "drones": []}
     written = []
     for d in DRONES:
@@ -1605,13 +1939,33 @@ def main(argv=None):
                 entry["v"][version] = None; problems.append(f"{d['name']} {version}: mesh export failed.")
                 continue
             (mans if version == "duet" else cur_mans)[d["key"]] = man
+            if version == "duet":
+                L = loads[d["key"]] = loads_file(d["key"])
+                lc = load_cfg(L)
+                if lc:
+                    names = {q["name"] for q in data["parts"]}
+                    lost = [n for n in list(lc["p"]) + list(lc["d"]) if n not in names]
+                    if lost: log(f"  load view: {len(lost)} loaded parts not in the {d['name']} meshes ({', '.join(lost[:6])})")
+                    entry["load"] = lc
+                    log(f"  load view: {d['name']} {len(lc['m'])} rods, {len(lc['p'])} printed parts, {len(lc['d'])} domes, "
+                        f"range {lc['min']} to {lc['max']}" + (" (STALE)" if lc["stale"] else ""))
+                try:
+                    dx = export_domes(d, man, path, a.jobs, not a.no_cache, L)
+                except Exception as e:  # noqa: BLE001
+                    dx = None; log(f"  {d['key']}_domes: FAILED {e!r}"); problems.append(f"{d['name']} domes viewer: export failed.")
+                if dx:
+                    dfn, ddata = dx
+                    info = dome_info(d, man, L)
+                    entry["domes"] = dict(info, f="data/" + os.path.basename(dfn) + "?v=" + hashlib.sha1(open(dfn, "rb").read()).hexdigest()[:10],
+                                          b=os.path.getsize(dfn))
+                    written.append(dfn)
             sha = hashlib.sha1(open(fn, "rb").read()).hexdigest()[:10]       # cache-buster: a republish never shows stale meshes
             entry["v"][version] = {"f": "data/" + os.path.basename(fn) + "?v=" + sha, "b": os.path.getsize(fn), "mass": data["mass_g"],
                                    "label": d["current_label"] if version == "current" else f"{d['name']} Duet",
                                    "nt": data["ntris"]}
             written.append(fn)
         cfg["drones"].append(entry)
-    page = render(metrics, content, mans, cur_mans, cfg, problems)
+    page = render(metrics, content, mans, cur_mans, cfg, problems, loads)
     out = os.path.join(SITE, "index.html")
     with open(out, "w") as f: f.write(page)
     written.insert(0, out)

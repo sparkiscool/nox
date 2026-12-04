@@ -30,7 +30,7 @@ h1{font-weight:300;font-size:clamp(38px,4.6vw,52px);line-height:1.05;letter-spac
 .sub{color:var(--mut);margin:0;max-width:62ch}
 .notice{margin:14px 0 0;padding:8px 12px;border:1px dashed var(--pink);color:#ffd5e1;font-size:14px}
 .kfs{display:grid;gap:0}
-.kf-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px 16px;padding:10px 0 12px;border-top:1px solid var(--line2);align-items:start}
+.kf-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px 16px;padding:10px 0 12px;border-top:1px solid var(--line2);align-items:start}
 .kf-row:last-child{border-bottom:1px solid var(--line2)}
 .kf-d{grid-column:1/-1;font-weight:600;font-size:15px;margin-bottom:2px}
 .kf-l{font-size:13px;color:var(--mut)}
@@ -150,10 +150,51 @@ table.up td{font-size:15px}
 .srclist li{margin-bottom:6px;break-inside:avoid;overflow-wrap:anywhere}
 .url{font-size:13px}
 footer.band{border-top:1px solid var(--line);font-size:13px;color:var(--mut)}
+.kf.bad .kf-c{color:#ffd5e1}
+.lload{display:grid;gap:8px;font-size:14px}
+.lload p{margin:0}
+.ramp{height:12px;border-radius:2px}
+.rampax{position:relative;height:18px;font-size:12px;color:var(--mut);font-variant-numeric:tabular-nums}
+.rampax span{position:absolute;top:0;white-space:nowrap}
+.rampax .t1{transform:translateX(-50%);color:var(--ink)}
+.rampax .t1::before{content:"";position:absolute;left:50%;top:-5px;width:1px;height:5px;background:var(--ink)}
+.sw.gr{background:#9fb0c2;opacity:.35}
+.tip{left:0;top:0;pointer-events:none;font-size:13px;background:rgba(13,44,76,.95);border:1px solid var(--line2);padding:4px 8px;border-radius:4px;white-space:nowrap}
+.dv{grid-template-columns:300px minmax(0,1fr)}
+.dstage{height:clamp(380px,58svh,600px)}
+.dchips button{min-width:48px;padding:0 10px}
+.dinfo{font-size:14px}
+.dinfo h3{font-size:17px;margin:0 0 4px}
+.dinfo dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;margin:10px 0}
+.dinfo dt{color:var(--mut)}
+.dinfo dd{margin:0}
+.dinfo p{margin:0 0 8px}
+.sbar{height:6px;background:rgba(143,211,255,.14);border-radius:3px;overflow:hidden;margin:6px 0 4px}
+.sbar i{display:block;height:100%;background:var(--pink)}
+.nx+.nx{margin-top:44px}
+.nx>h3{font-size:22px}
+ul.todo{margin:0;padding-left:1.2em}
+ul.todo li{margin-bottom:8px}
+.big{font-size:18px;max-width:70ch;margin:0 0 12px}
+details.fold{margin-top:10px}
+details.fold>summary{font-size:14px;color:var(--mut)}
+details.more{border-top:1px solid var(--line2);margin:0}
+details.more:last-of-type{border-bottom:1px solid var(--line2)}
+details.more>summary{list-style:none;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 14px;padding:14px 0 14px 28px;position:relative;font-weight:400}
+details.more>summary::-webkit-details-marker{display:none}
+details.more>summary::before{content:"+";position:absolute;left:4px;top:12px;font-size:20px;line-height:1;color:var(--sky);font-weight:300}
+details.more[open]>summary::before{content:"\2212"}
+details.more>summary:hover .mt{color:var(--sky)}
+.mt{font-weight:600;font-size:18px}
+.ms{color:var(--mut);font-size:15px}
+.mb{padding:6px 0 32px}
+.meth1{margin:0 0 20px;padding-left:1.2em}
+.meth1 li{margin-bottom:6px}
 @media(max-width:1000px){.first{grid-template-columns:minmax(0,1fr);grid-template-areas:"ttl" "kfs" "vw" "nav"}.cols,.meth{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:820px){.vw{grid-template-columns:minmax(0,1fr)}.stage{order:1;height:clamp(320px,58svh,560px)}.panel{order:2;border-right:0;border-top:1px solid var(--line2);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px}.panel .wide{grid-column:1/-1}}
 @media(max-width:600px){
 .top{padding-bottom:16px}
+.kf-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 16px}
 .first{grid-template-areas:"ttl" "vw" "kfs" "nav";gap:18px}
 .stage{height:clamp(300px,52svh,520px)}
 .panel{grid-template-columns:minmax(0,1fr)}
@@ -187,6 +228,7 @@ th,td{padding:6px 4px}
         <button class="ov reset" id="reset" type="button">Reset view</button>
         <div class="ov hint" id="hint">Drag to turn, pinch or scroll to zoom, tap a part. Grid 50 mm; the arrow points forward.</div>
         <div class="ov load" id="load"><div class="lbar"><i id="lbar"></i></div><div class="ltxt" id="ltxt">Loading the 3D viewer</div></div>
+        <div class="ov tip" id="tip" hidden></div>
         <div class="ov card" id="card" hidden>
           <button class="x" id="cardx" type="button" aria-label="Close part details">&times;</button>
           <div class="ver" id="cver"></div>
@@ -206,6 +248,11 @@ th,td{padding:6px 4px}
             <button type="button" id="v-current" data-v="current" aria-pressed="false">Current</button>
             <button type="button" id="v-both" data-v="both" aria-pressed="true">Both</button>
           </div></div>
+        <div class="ctl"><span class="cl" id="l-view">Colour by</span>
+          <div class="seg" role="group" aria-labelledby="l-view" id="segView">
+            <button type="button" data-m="parts" aria-pressed="true">Part</button>
+            <button type="button" data-m="load" aria-pressed="false" id="m-load">Load</button>
+          </div></div>
         <div class="ctl wide"><span class="cl" id="l-grp">Show</span>
           <div class="chips" role="group" aria-labelledby="l-grp" id="groups">
             <button type="button" id="g-cage" data-g="cage" aria-pressed="true">Cage</button>
@@ -220,170 +267,103 @@ th,td{padding:6px 4px}
         <div class="legend wide" id="legend" aria-live="polite">
           <div class="lg" id="lg-du"><span class="sw du"></span><span id="lg-du-t">Duet, in colour</span><b id="lg-du-m"></b></div>
           <div class="lg" id="lg-cu"><span class="sw cu"></span><span id="lg-cu-t">Current, grey ghost</span><b id="lg-cu-m"></b></div>
-          <p class="undrawn">Both versions sit on their thrust centre (the mean of the prop centres); x forward, z up.</p>
+          <p class="undrawn" id="tcnote">Both versions sit on their thrust centre (the mean of the prop centres); x forward, z up.</p>
+          <div class="lload" id="lgLoad" hidden>
+            <p class="small" id="lgMeasure">Load: each part's peak over every case (crashes, landings, hover, full throttle, battery swap). 1.0 is where its first check fails.</p>
+            <div><div class="ramp" id="ramp" role="img" aria-label="Colour scale from least to most loaded"></div><div class="rampax" id="rampax"></div></div>
+            <div class="lg"><span class="sw gr"></span><span>No load worked out (electronics, bought parts)</span><b></b></div>
+            <p class="small" id="lgMost"></p>
+            <p class="small" id="lgLeast"></p>
+            <p class="small" id="lgDome"></p>
+            <p class="small muted" id="lgTag"></p>
+          </div>
           <p class="undrawn" id="undrawn"></p>
         </div>
       </div>
     </div>
-    <nav class="jump" aria-label="Sections"><a href="#overnight">Overnight pass</a><a href="#weight">Weight and hover</a><a href="#shape">Scout shape</a><a href="#sensors">Sensors</a><a href="#domes">Bumpers</a><a href="#pack">Battery strap</a><a href="#coupons">Coupons</a><a href="#merged">Merged rods</a><a href="#fixes">Swap and mounts</a><a href="#materials">Materials</a><a href="#layers">Print layers</a><a href="#carbon">Carbon tubes</a><a href="#compare">Comparison</a><a href="#changes">Changes</a><a href="#innovations">Innovations</a><a href="#decisions">Decisions</a><a href="#size">Smaller?</a><a href="#parts">Parts</a><a href="#wiring">Wiring</a><a href="#upgrades">Upgrades</a><a href="#method">Method and sources</a></nav>
+    <nav class="jump" aria-label="Sections"><a href="#domeview">Domes up close</a><a href="#open">Still open</a><a href="#cutlist">Carbon to cut</a><a href="#measure">Measure first</a><a href="#more">Everything else</a></nav>
   </div>
 </header>
 
-<section class="band" id="overnight">
+<section class="band" id="domeview">
   <div class="wrap">
-    <h2>Overnight Scout pass: fit, install, structure, topology</h2>
-    {{OVERNIGHT}}
-  </div>
-</section>
-
-<section class="band" id="weight">
-  <div class="wrap">
-    <h2>Weight and hover time first</h2>
-    {{WEIGHT}}
-  </div>
-</section>
-
-<section class="band" id="shape">
-  <div class="wrap">
-    <h2>Scout shape: why this one</h2>
-    {{SHAPE}}
-  </div>
-</section>
-
-<section class="band" id="sensors">
-  <div class="wrap">
-    <h2>Sensors: where each one sits and what it sees</h2>
-    {{SENSORS}}
-  </div>
-</section>
-
-<section class="band" id="domes">
-  <div class="wrap">
-    <h2>Bumpers: how they point and how deep they sit</h2>
-    {{DOMES}}
-  </div>
-</section>
-
-<section class="band" id="pack">
-  <div class="wrap">
-    <h2>Battery: velcro strap, slides in from below</h2>
-    {{PACK}}
-  </div>
-</section>
-
-<section class="band" id="coupons">
-  <div class="wrap">
-    <h2>Scout fit-test coupons</h2>
-    {{COUPONS}}
-  </div>
-</section>
-
-<section class="band" id="merged">
-  <div class="wrap">
-    <h2>Short rods merged into printed bodies</h2>
-    {{MERGED}}
-  </div>
-</section>
-
-<section class="band" id="fixes">
-  <div class="wrap">
-    <h2>Fast battery swap and motor mounts</h2>
-    {{FIXES}}
-  </div>
-</section>
-
-<section class="band" id="materials">
-  <div class="wrap">
-    <h2>Print materials: what each part is printed in</h2>
-    {{MATERIALS}}
-  </div>
-</section>
-
-<section class="band" id="layers">
-  <div class="wrap">
-    <h2>Print layers: strength across them</h2>
-    {{LAYERS}}
-  </div>
-</section>
-
-<section class="band" id="carbon">
-  <div class="wrap">
-    <h2>Carbon tubes: the best ones to buy</h2>
-    {{CARBON}}
-  </div>
-</section>
-
-<section class="band" id="compare">
-  <div class="wrap">
-    <h2>Duet against the current designs</h2>
-    <p class="lede">Each row runs the same test on both designs. The change is Duet minus current; the bar is its size, pink where Duet is better and hatched where it is worse. Tags: P measured, M mesh, C CAD, E estimate, F frame model.</p>
-    {{COMPARE}}
-  </div>
-</section>
-
-<section class="band" id="changes">
-  <div class="wrap">
-    <h2>What changed, ranked by what it buys</h2>
-    <div class="cols">{{CHANGES}}</div>
-  </div>
-</section>
-
-<section class="band" id="innovations">
-  <div class="wrap">
-    <h2>What is new in the Duet designs</h2>
-    <div class="inn-grid">{{INNOV}}</div>
-  </div>
-</section>
-
-<section class="band" id="decisions">
-  <div class="wrap">
-    <h2>Calls made along the way, and why</h2>
-    <div class="inn-grid">{{DECISIONS}}</div>
-  </div>
-</section>
-
-<section class="band" id="size">
-  <div class="wrap">
-    <h2>Could they be smaller?</h2>
-    {{SIZE}}
-  </div>
-</section>
-
-<section class="band" id="parts">
-  <div class="wrap">
-    <h2>What the Duet build takes</h2>
-    <p class="lede">From the Duet assembly manifests: every printed part, every bought part and the carbon cut list, with the current design's totals for scale.</p>
-    <div class="cols">{{PARTS}}</div>
-  </div>
-</section>
-
-<section class="band" id="wiring">
-  <div class="wrap">
-    <h2>Wiring and electronics</h2>
-    <p class="lede">Where every lead runs, how each board is reached, and the settings the build needs.</p>
-    <div class="cols">{{WIRING}}</div>
-  </div>
-</section>
-
-<section class="band upband" id="upgrades">
-  <div class="wrap">
-    <div class="upbox">
-      <h2>Recommended upgrades</h2>
-      <p class="lede">Not part of the on-hand build above. Each is a suggestion to buy later, with what it replaces and what it gains.</p>
-      {{UPGRADES}}
+    <h2>Domes up close</h2>
+    <p class="lede">The foam TPU crush domes on their cage nodes, with the screw that holds each one. A dome that bottoms out hands the rest of the hit to its node, which is how the old nodes cracked. Tap a dome, or pick one from the list, to fly in.</p>
+    <div class="vw dv" aria-label="Domes viewer">
+      <div class="stage dstage" id="dstage">
+        <button class="ov reset" id="dreset" type="button">All domes</button>
+        <div class="ov hint" id="dhint">Drag to turn, pinch or scroll to zoom, tap a dome.</div>
+        <div class="ov load" id="dload" hidden><div class="lbar"><i id="dlbar"></i></div><div class="ltxt" id="dltxt">Loading the domes</div></div>
+      </div>
+      <div class="panel dpanel" id="dpanel">
+        <div class="ctl"><span class="cl" id="l-ddrone">Drone</span>
+          <div class="seg" role="group" aria-labelledby="l-ddrone" id="segDD">
+            <button type="button" data-d="scout" aria-pressed="true">Scout</button>
+            <button type="button" data-d="overseer" aria-pressed="false">Overseer</button>
+          </div></div>
+        <div class="ctl"><span class="cl" id="l-dx">Node</span>
+          <div class="seg" role="group" aria-labelledby="l-dx" id="segDX">
+            <button type="button" data-x="0" aria-pressed="true">Solid</button>
+            <button type="button" data-x="1" aria-pressed="false">See through</button>
+          </div></div>
+        <div class="ctl wide"><span class="cl" id="l-dl">Dome</span>
+          <div class="chips dchips" role="group" aria-labelledby="l-dl" id="dlist"></div></div>
+        <div class="wide dinfo" id="dinfo" aria-live="polite"></div>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="band" id="method">
+<section class="band" id="next">
   <div class="wrap">
-    <h2>What could not be verified, and how it was measured</h2>
-    <div class="meth">
-      <div><h3>Not verified</h3><div class="unv">{{UNVERIFIED}}</div></div>
-      <div><h3>Method</h3><ol>{{METHOD}}</ol></div>
+    <h2>What is left to do</h2>
+    <div class="nx" id="open">
+      <h3>Still open</h3>
+      {{OPEN}}
     </div>
-    <h3 style="margin-top:32px">Sources</h3>
-    <ol class="srclist">{{SOURCES}}</ol>
+    <div class="nx" id="cutlist">
+      <h3>Carbon to cut, on your stock</h3>
+      {{CUTLIST}}
+    </div>
+    <div class="nx" id="measure">
+      <h3>Measure these first ({{NMEASURE}})</h3>
+      {{MEASURE}}
+    </div>
+  </div>
+</section>
+
+<section class="band" id="more">
+  <div class="wrap">
+    <h2>Everything else</h2>
+    <p class="lede">Closed until you open one. The rest of the work behind the two drones, as it was.</p>
+    <details class="more" id="compare"><summary><span class="mt">Duet against the current designs</span><span class="ms">every test, side by side</span></summary><div class="mb">
+      <p class="lede">Each row runs the same test on both designs. The change is Duet minus current; the bar is its size, pink where Duet is better and hatched where it is worse. Tags: P measured, M mesh, C CAD, E estimate, F frame model.</p>
+      {{COMPARE}}</div></details>
+    <details class="more" id="overnight"><summary><span class="mt">Overnight Scout pass</span><span class="ms">fit, mounts, screws, structure, topology, print files</span></summary><div class="mb">{{OVERNIGHT}}</div></details>
+    <details class="more" id="weight"><summary><span class="mt">Weight and hover time</span><span class="ms">where the grams go</span></summary><div class="mb">{{WEIGHT}}</div></details>
+    <details class="more" id="shape"><summary><span class="mt">Scout shape</span><span class="ms">why this outline</span></summary><div class="mb">{{SHAPE}}</div></details>
+    <details class="more" id="sensors"><summary><span class="mt">Sensors</span><span class="ms">where each one sits and what it sees</span></summary><div class="mb">{{SENSORS}}</div></details>
+    <details class="more" id="domes"><summary><span class="mt">Domes study</span><span class="ms">how they point and how deep they sit</span></summary><div class="mb">{{DOMES}}</div></details>
+    <details class="more" id="pack"><summary><span class="mt">Battery strap</span><span class="ms">velcro strap, slides in from below</span></summary><div class="mb">{{PACK}}</div></details>
+    <details class="more" id="fixes"><summary><span class="mt">Battery swap and motor mounts</span></summary><div class="mb">{{FIXES}}</div></details>
+    <details class="more" id="coupons"><summary><span class="mt">Fit-test coupons</span><span class="ms">what each one checks</span></summary><div class="mb">{{COUPONS}}</div></details>
+    <details class="more" id="merged"><summary><span class="mt">Short rods merged into printed bodies</span></summary><div class="mb">{{MERGED}}</div></details>
+    <details class="more" id="materials"><summary><span class="mt">Print materials</span><span class="ms">what each part is printed in</span></summary><div class="mb">{{MATERIALS}}</div></details>
+    <details class="more" id="layers"><summary><span class="mt">Print layers</span><span class="ms">strength across them</span></summary><div class="mb">{{LAYERS}}</div></details>
+    <details class="more" id="carbon"><summary><span class="mt">Carbon tubes</span><span class="ms">the best ones to buy</span></summary><div class="mb">{{CARBON}}</div></details>
+    <details class="more" id="changes"><summary><span class="mt">What changed</span><span class="ms">ranked by what it buys</span></summary><div class="mb"><div class="cols">{{CHANGES}}</div></div></details>
+    <details class="more" id="innovations"><summary><span class="mt">What is new in the Duet designs</span></summary><div class="mb"><div class="inn-grid">{{INNOV}}</div></div></details>
+    <details class="more" id="decisions"><summary><span class="mt">Calls made along the way</span></summary><div class="mb"><div class="inn-grid">{{DECISIONS}}</div></div></details>
+    <details class="more" id="size"><summary><span class="mt">Could they be smaller?</span></summary><div class="mb">{{SIZE}}</div></details>
+    <details class="more" id="parts"><summary><span class="mt">Parts list</span><span class="ms">printed, bought and carbon</span></summary><div class="mb">
+      <p class="lede">From the Duet assembly manifests: every printed part, every bought part and the carbon cut list, with the current design's totals for scale.</p>
+      <div class="cols">{{PARTS}}</div></div></details>
+    <details class="more" id="wiring"><summary><span class="mt">Wiring and electronics</span></summary><div class="mb"><div class="cols">{{WIRING}}</div></div></details>
+    <details class="more" id="upgrades"><summary><span class="mt">Upgrades</span><span class="ms">suggestions to buy later, not part of the build</span></summary><div class="mb">{{UPGRADES}}</div></details>
+    <details class="more" id="method"><summary><span class="mt">Method and sources</span></summary><div class="mb">
+      <ol class="meth1">{{METHOD}}</ol>
+      <h4>Sources</h4>
+      <ol class="srclist">{{SOURCES}}</ol></div></details>
   </div>
 </section>
 
@@ -401,11 +381,74 @@ th,td{padding:6px 4px}
   var stage = $("stage"), loadEl = $("load"), lbar = $("lbar"), ltxt = $("ltxt"), card = $("card");
   var GROUP_NAME = {};
   cfg.groups.forEach(function (g) { GROUP_NAME[g.k] = g.n; });
-  var state = {drone: "scout", want: "both", ver: "both", groups: {}, sel: null};
+  var state = {drone: "scout", want: "both", ver: "both", groups: {}, sel: null, mode: "parts"};
   cfg.groups.forEach(function (g) { state.groups[g.k] = true; });
   function droneCfg(k) { for (var i = 0; i < cfg.drones.length; i++) if (cfg.drones[i].k === k) return cfg.drones[i]; return null; }
   function mb(b) { return (b / 1048576).toFixed(b > 10485760 ? 0 : 1); }
   function fmtMass(g) { return g == null ? "" : (Math.round(g)).toLocaleString("en-US") + " g"; }
+
+  /* the Load view's colour: one hue, pink, dark (least loaded) to light (most loaded); spaced by ratio, since the Overseer spans 200x */
+  var LOAD_RAMP = ["#3d1f3a", "#76295a", "#bb3d74", "#ff5c8a", "#ffc6d6"];
+  function hexRGB(h) { return [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)]; }
+  function rampHex(t) {
+    t = Math.max(0, Math.min(1, t));
+    var x = t * (LOAD_RAMP.length - 1), i = Math.min(Math.floor(x), LOAD_RAMP.length - 2), f = x - i;
+    var a = hexRGB(LOAD_RAMP[i]), b = hexRGB(LOAD_RAMP[i + 1]);
+    return "#" + [0, 1, 2].map(function (k) { var v = Math.round(a[k] + (b[k] - a[k]) * f); return (v < 16 ? "0" : "") + v.toString(16); }).join("");
+  }
+  function loadT(L, u) {
+    var a = Math.log(Math.max(L.min, 1e-4)), b = Math.log(Math.max(L.max, L.min * 1.0001));
+    return (Math.log(Math.max(u, L.min)) - a) / (b - a);
+  }
+  function fmtU(u) { return u == null ? "n/a" : (u >= 10 ? u.toFixed(1) : u.toFixed(2)); }
+  function loadText(li) { return li.s != null ? Math.round(li.u * 100) + " % of its crush stroke" : fmtU(li.u) + " of its limit"; }
+
+  /* mesh helpers, shared by the drone viewer and the domes viewer */
+  function b64u8(s) { var bin = atob(s), n = bin.length, u = new Uint8Array(n); for (var i = 0; i < n; i++) u[i] = bin.charCodeAt(i); return u; }
+  function geomOf(p) {
+    var q = new Int16Array(b64u8(p.p).buffer);
+    var ib = b64u8(p.i).buffer;
+    var I = p.it === 16 ? new Uint16Array(ib) : new Uint32Array(ib);
+    var P = new Float32Array(q.length), nv = q.length / 3;
+    for (var v = 0; v < nv; v++) for (var a = 0; a < 3; a++) P[v * 3 + a] = p.mn[a] + (q[v * 3 + a] + 32768) * p.sp[a] / 65535;
+    return creased(P, I, 0.8);
+  }
+  /* normals: averaged across smooth edges, split where faces meet sharper than about 37 degrees */
+  function creased(P, I, cosT) {
+    var nt = I.length / 3, nv = P.length / 3, f, c, j;
+    var fn = new Float32Array(nt * 3), fu = new Float32Array(nt * 3);
+    for (f = 0; f < nt; f++) {
+      var a = I[f * 3] * 3, b = I[f * 3 + 1] * 3, d = I[f * 3 + 2] * 3;
+      var ux = P[b] - P[a], uy = P[b + 1] - P[a + 1], uz = P[b + 2] - P[a + 2];
+      var vx = P[d] - P[a], vy = P[d + 1] - P[a + 1], vz = P[d + 2] - P[a + 2];
+      var nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx, l = Math.sqrt(nx * nx + ny * ny + nz * nz) || 1;
+      fn[f * 3] = nx; fn[f * 3 + 1] = ny; fn[f * 3 + 2] = nz; fu[f * 3] = nx / l; fu[f * 3 + 1] = ny / l; fu[f * 3 + 2] = nz / l;
+    }
+    var start = new Uint32Array(nv + 1);
+    for (j = 0; j < I.length; j++) start[I[j] + 1]++;
+    for (j = 0; j < nv; j++) start[j + 1] += start[j];
+    var fillp = start.slice(0, nv), adj = new Uint32Array(I.length);
+    for (j = 0; j < I.length; j++) adj[fillp[I[j]]++] = (j / 3) | 0;
+    var pos = new Float32Array(nt * 9), nor = new Float32Array(nt * 9);
+    for (f = 0; f < nt; f++) {
+      var fx = fu[f * 3], fy = fu[f * 3 + 1], fz = fu[f * 3 + 2];
+      for (c = 0; c < 3; c++) {
+        var vtx = I[f * 3 + c], sx = 0, sy = 0, sz = 0;
+        for (j = start[vtx]; j < start[vtx + 1]; j++) {
+          var g = adj[j];
+          if (fu[g * 3] * fx + fu[g * 3 + 1] * fy + fu[g * 3 + 2] * fz >= cosT) { sx += fn[g * 3]; sy += fn[g * 3 + 1]; sz += fn[g * 3 + 2]; }
+        }
+        var ln = Math.sqrt(sx * sx + sy * sy + sz * sz) || 1, o = f * 9 + c * 3;
+        nor[o] = sx / ln; nor[o + 1] = sy / ln; nor[o + 2] = sz / ln;
+        pos[o] = P[vtx * 3]; pos[o + 1] = P[vtx * 3 + 1]; pos[o + 2] = P[vtx * 3 + 2];
+      }
+    }
+    var geo = new THREE.BufferGeometry();
+    geo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+    geo.setAttribute("normal", new THREE.BufferAttribute(nor, 3));
+    geo.computeBoundingSphere(); geo.computeBoundingBox();
+    return geo;
+  }
   var miniLoad = false;
   function setLoad(on, text, frac) {
     loadEl.hidden = !on;
@@ -429,7 +472,33 @@ th,td{padding:6px 4px}
     $("lg-cu-m").textContent = cu ? fmtMass(cu.mass) : "";
     $("lg-du").className = "lg" + (state.ver === "current" || !du ? " off" : "");
     $("lg-cu").className = "lg" + (state.ver === "duet" || !cu ? " off" : "");
-    $("v-duet").disabled = !du; $("v-both").disabled = !du || !cu; $("v-current").disabled = !cu;
+    if (!d.load || !du) { state.mode = "parts"; }
+    var lo = state.mode === "load";
+    $("m-load").disabled = !d.load || !du; pressGroup($("segView"), "data-m", state.mode);
+    $("v-duet").disabled = !du; $("v-both").disabled = lo || !du || !cu; $("v-current").disabled = lo || !cu;
+    pressGroup($("segVer"), "data-v", lo ? "duet" : state.ver);
+    $("hint").textContent = lo ? "Pink is load: the lighter, the harder worked. Tap a part, or hover with a mouse."
+                               : "Drag to turn, pinch or scroll to zoom, tap a part. Grid 50 mm; the arrow points forward.";
+    loadLegend(d, lo);
+  }
+  function loadLegend(d, lo) {
+    var L = d.load;
+    $("lgLoad").hidden = !lo; $("lg-du").hidden = lo; $("lg-cu").hidden = lo; $("tcnote").hidden = lo;
+    if (!lo || !L) return;
+    $("ramp").style.background = "linear-gradient(90deg," + LOAD_RAMP.join(",") + ")";
+    var ax = $("rampax"); ax.textContent = "";
+    function tick(txt, cls, left, right) {
+      var t = document.createElement("span"); t.textContent = txt; if (cls) t.className = cls;
+      if (left != null) t.style.left = left; if (right != null) t.style.right = right; ax.appendChild(t);
+    }
+    tick(fmtU(L.min) + " least", "", "0", null);
+    tick("most " + fmtU(L.max), "", null, "0");
+    if (L.min < 1 && L.max > 1.05) tick("1.0 fails", "t1", (loadT(L, 1) * 100).toFixed(1) + "%", null);
+    var row = function (lab, xs) { return lab + " " + xs.map(function (x) { return x.n + " " + fmtU(x.u); }).join(", ") + "."; };
+    $("lgMost").textContent = row("Most loaded rods:", L.most);
+    $("lgLeast").textContent = row("Least loaded rods:", L.least);
+    $("lgDome").textContent = L.dw ? "Hardest worked dome: " + L.dw.n + ", " + Math.round(L.dw.u * 100) + " % of its crush stroke in the " + L.cases[L.dw.c] + "." : "";
+    $("lgTag").textContent = "Colour spaced by ratio. Tag " + L.tag + (L.stale ? ". From an earlier frame: the rerun failed." : ".");
   }
   function normaliseVer() {
     var d = droneCfg(state.drone); if (!d) return;
@@ -454,7 +523,258 @@ th,td{padding:6px 4px}
     var g = b.getAttribute("data-g"); state.groups[g] = !state.groups[g];
     b.setAttribute("aria-pressed", state.groups[g] ? "true" : "false"); if (viewer) viewer.apply();
   });
+  $("segView").addEventListener("click", function (e) {
+    var b = e.target.closest("button"); if (!b || b.disabled) return;
+    state.mode = b.getAttribute("data-m"); legend(); if (viewer) viewer.apply();
+  });
   normaliseVer(); legend();
+
+  /* an anchor into a closed section opens it */
+  function openTarget() {
+    var id = decodeURIComponent(location.hash.slice(1)); if (!id) return;
+    var el = document.getElementById(id); if (!el || !el.closest) return;
+    var dt = el.closest("details");
+    if (dt && !dt.open) { dt.open = true; setTimeout(function () { el.scrollIntoView(); }, 0); }
+  }
+  window.addEventListener("hashchange", openTarget); openTarget();
+
+  /* ---------------- domes up close: the list and the panel work from cfg alone; the 3D view starts when the section comes near */
+  var dstate = {drone: "scout", sel: null, xray: false}, domeView = null, domeStarted = false;
+  function dcfg() { var d = droneCfg(dstate.drone); return d && d.domes; }
+  function dchips() {
+    var dm = dcfg(), box = $("dlist"); box.textContent = "";
+    if (!dm) return;
+    dm.order.forEach(function (k) {
+      var b = document.createElement("button"); b.type = "button"; b.textContent = k; b.setAttribute("data-k", k);
+      b.setAttribute("aria-label", "dome " + k); b.setAttribute("aria-pressed", dstate.sel === k ? "true" : "false");
+      box.appendChild(b);
+    });
+  }
+  function dinfo() {
+    var dm = dcfg(), el = $("dinfo"); el.textContent = "";
+    function add(tag, txt, cls) { var e = document.createElement(tag); if (txt != null) e.textContent = txt; if (cls) e.className = cls; el.appendChild(e); return e; }
+    if (!dm) { add("p", "No domes for this drone yet.", "muted"); return; }
+    var it = dstate.sel && dm.items[dstate.sel];
+    if (!it) {
+      if (dm.lede) add("p", dm.lede);
+      add("p", "Pick a dome for its node, size, material, screw and the crash it takes worst.", "muted");
+    } else {
+      add("h3", it.name + " on " + it.node);
+      if (it.u != null) {
+        var bar = add("div", null, "sbar"), fill = document.createElement("i");
+        fill.style.width = Math.min(100, it.u * 100).toFixed(0) + "%"; bar.appendChild(fill);
+        add("p", Math.round(it.u * 100) + " % of its crush stroke used in its worst case" + (it.u >= 0.98 ? ": it bottoms out" : ""), "small");
+      }
+      var dl = add("dl");
+      it.rows.forEach(function (r) {
+        var dt = document.createElement("dt"); dt.textContent = r[0];
+        var dd = document.createElement("dd"); dd.textContent = r[1];
+        dl.appendChild(dt); dl.appendChild(dd);
+      });
+    }
+    add("p", dm.tag, "small muted");
+  }
+  function dpick(k) {
+    dstate.sel = k || null;
+    pressGroup($("dlist"), "data-k", dstate.sel || "");
+    dinfo(); if (domeView) domeView.select();
+  }
+  $("segDD").addEventListener("click", function (e) {
+    var b = e.target.closest("button"); if (!b) return;
+    dstate.drone = b.getAttribute("data-d"); dstate.sel = null; pressGroup($("segDD"), "data-d", dstate.drone);
+    dchips(); dinfo(); if (domeView) domeView.drone();
+  });
+  $("segDX").addEventListener("click", function (e) {
+    var b = e.target.closest("button"); if (!b) return;
+    dstate.xray = b.getAttribute("data-x") === "1"; pressGroup($("segDX"), "data-x", dstate.xray ? "1" : "0");
+    if (domeView) domeView.look();
+  });
+  $("dlist").addEventListener("click", function (e) {
+    var b = e.target.closest("button"); if (!b) return;
+    var k = b.getAttribute("data-k"); dpick(k === dstate.sel ? null : k);
+  });
+  $("dreset").addEventListener("click", function () { dpick(null); });
+  dchips(); dinfo();
+
+  function startDomes() {
+    if (domeStarted) return;
+    domeStarted = true;
+    if (!window.THREE || !THREE.OrbitControls) {
+      $("dload").hidden = false; $("dlbar").parentNode.hidden = true;
+      $("dltxt").textContent = "The 3D view could not load its library; the list beside it still works.";
+      return;
+    }
+    domeView = makeDomeView();
+  }
+  if ("IntersectionObserver" in window) {
+    var dio = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { dio.disconnect(); startDomes(); } }, {rootMargin: "300px 0px"});
+    dio.observe($("domeview"));
+  } else { setTimeout(startDomes, 0); }
+
+  function makeDomeView() {
+    var dstage = $("dstage"), dload = $("dload"), dltxt = $("dltxt");
+    var r2;
+    try { r2 = new THREE.WebGLRenderer({antialias: true}); } catch (e) {
+      dload.hidden = false; $("dlbar").parentNode.hidden = true;
+      dltxt.textContent = "This browser could not start WebGL for the domes; the list beside it still works.";
+      return null;
+    }
+    var lin = function (hex) { return new THREE.Color(hex).convertSRGBToLinear(); };
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    r2.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    r2.outputEncoding = THREE.sRGBEncoding;
+    r2.setClearColor(new THREE.Color("#0a2540"), 1);
+    dstage.insertBefore(r2.domElement, dstage.firstChild);
+    r2.domElement.setAttribute("aria-label", "3D view of the bumper domes on their cage nodes, with their screws");
+    var scene = new THREE.Scene();
+    var cam = new THREE.PerspectiveCamera(30, 1, 1, 20000);
+    cam.up.set(0, 0, 1); cam.position.set(700, -800, 520);
+    var controls = new THREE.OrbitControls(cam, r2.domElement);
+    controls.enableDamping = true; controls.dampingFactor = 0.14; controls.screenSpacePanning = true;
+    controls.rotateSpeed = 0.8; controls.zoomSpeed = 0.9;
+    var dirty = true, onscreen = true, fly = null;
+    controls.addEventListener("change", function () { dirty = true; });
+    controls.addEventListener("start", function () { fly = null; });
+    var hemi = new THREE.HemisphereLight(0xdff1ff, 0x0a2540, 0.8); hemi.position.set(0, 0, 1); scene.add(hemi);
+    var key = new THREE.DirectionalLight(0xffffff, 1.1); key.position.set(0.7, -0.9, 1.3); scene.add(key);
+    var rim = new THREE.DirectionalLight(0x8fd3ff, 0.6); rim.position.set(-1.0, 0.8, 0.35); scene.add(rim);
+    var under = new THREE.DirectionalLight(0xffffff, 0.3); under.position.set(-0.2, -0.3, -1); scene.add(under);
+    var pinkLin = lin("#ff5c8a"), up = new THREE.Vector3(0, 1, 0), store = {}, cur = null;
+    function mat(col, rough, metal) { return new THREE.MeshStandardMaterial({color: lin(col), roughness: rough, metalness: metal, side: THREE.DoubleSide}); }
+    function build(data) {
+      var en = {grp: new THREE.Group(), dome: {}, node: {}, screw: {}, pick: []};
+      data.parts.forEach(function (p) {
+        try {
+          var m = new THREE.Mesh(geomOf(p), mat(p.col, p.role === "dome" ? 0.75 : 0.6, 0.02));
+          m.userData = {k: p.dome, role: p.role};
+          if (p.role === "cage") m.material.color.multiplyScalar(0.75);
+          en.grp.add(m);
+          if (p.role === "dome") { en.dome[p.dome] = m; en.pick.push(m); }
+          else if (p.role === "node") { en.node[p.dome] = m; en.pick.push(m); }
+        } catch (e) { /* one broken mesh never stops the rest */ }
+      });
+      var rodMat = mat("#4a5260", 0.4, 0.3);
+      data.rods.forEach(function (r) {
+        var a = new THREE.Vector3(r.e[0], r.e[1], r.e[2]), b = new THREE.Vector3(r.e[3], r.e[4], r.e[5]);
+        var dir = b.clone().sub(a), len = dir.length(); if (len < 0.1) return;
+        var m = new THREE.Mesh(new THREE.CylinderGeometry(r.od / 2, r.od / 2, len, 10, 1, true), rodMat);
+        m.position.copy(a).add(b).multiplyScalar(0.5); m.quaternion.setFromUnitVectors(up, dir.normalize()); en.grp.add(m);
+      });
+      var steel = mat("#c9ced6", 0.35, 0.8), brass = mat("#c8a24a", 0.4, 0.8);
+      data.screws.forEach(function (s) {
+        var g = new THREE.Group(), out = new THREE.Vector3(s.out[0], s.out[1], s.out[2]).normalize(), seat = new THREE.Vector3(s.seat[0], s.seat[1], s.seat[2]);
+        function cyl(r0, r1, h, at, mt, seg) {
+          var m = new THREE.Mesh(new THREE.CylinderGeometry(r0, r1, h, seg || 24), mt);
+          m.position.copy(seat).addScaledVector(out, at); m.quaternion.setFromUnitVectors(up, out); g.add(m);
+        }
+        cyl(s.wd / 2, s.wd / 2, s.wt, s.wt / 2, steel);                       // washer on the node's boss face
+        cyl(s.hd / 2 * 0.75, s.hd / 2, s.hh, s.wt + s.hh / 2, steel);         // button head, outward
+        cyl(1.0, 1.0, s.sl, s.wt - s.sl / 2, steel, 12);                       // M2 shank, into the node
+        cyl(s.id / 2, s.id / 2, s.il, -s.il / 2, brass, 16);                   // brass insert in the boss
+        g.userData = {out: out}; en.screw[s.dome] = g; en.grp.add(g);
+      });
+      scene.add(en.grp);
+      return en;
+    }
+    function ensure(drone) {
+      if (store[drone]) return store[drone].ready;
+      var d = droneCfg(drone), dm = d && d.domes;
+      if (!dm) return Promise.resolve(null);
+      var en = store[drone] = {};
+      dload.hidden = false; $("dlbar").parentNode.hidden = true; dltxt.textContent = "Loading the " + d.n + " domes";
+      var get = function (u) { return fetch(u).then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }); };
+      en.ready = get(dm.f).catch(function () { return get(dm.f.split("?")[0]); }).then(function (data) {
+        var b = build(data); store[drone] = b; b.ready = en.ready; dload.hidden = true; return b;
+      }).catch(function (e) {
+        delete store[drone];
+        dltxt.textContent = "Could not load " + dm.f.split("?")[0] + " (" + e.message + ").";
+        return null;
+      });
+      return en.ready;
+    }
+    function look() {
+      if (!cur) return;
+      [cur.dome, cur.node].forEach(function (set) {
+        Object.keys(set).forEach(function (k) {
+          var mt = set[k].material;
+          mt.transparent = dstate.xray; mt.opacity = dstate.xray ? 0.28 : 1; mt.depthWrite = !dstate.xray; mt.needsUpdate = true;
+          set[k].renderOrder = dstate.xray ? 2 : 0;
+          if (set === cur.dome) { mt.emissive.copy(k === dstate.sel ? pinkLin : new THREE.Color(0)); mt.emissiveIntensity = 0.35; }
+        });
+      });
+      dirty = true;
+    }
+    function flyTo(t, p, dist) {
+      cam.near = Math.max(0.5, dist / 60); cam.far = dist * 40; cam.updateProjectionMatrix();
+      if (reduce) { controls.target.copy(t); cam.position.copy(p); controls.update(); dirty = true; return; }
+      fly = {t0: performance.now(), a: controls.target.clone(), b: t.clone(), pa: cam.position.clone(), pb: p.clone()};
+      dirty = true;
+    }
+    function frame() {
+      if (!cur) return;
+      var k = dstate.sel, dm = k && cur.dome[k];
+      if (!dm) {
+        var sph = new THREE.Box3().setFromObject(cur.grp).getBoundingSphere(new THREE.Sphere()), R = Math.max(sph.radius, 50);
+        var dist = R / Math.sin(THREE.MathUtils.degToRad(cam.fov / 2)) * (cam.aspect < 1 ? 1.25 / Math.max(cam.aspect, 0.55) : 1.0);
+        flyTo(sph.center, sph.center.clone().addScaledVector(new THREE.Vector3(1, -1.1, 0.72).normalize(), dist), dist);
+        return;
+      }
+      var box = new THREE.Box3().setFromObject(dm), c = box.getCenter(new THREE.Vector3()), r = box.getSize(new THREE.Vector3()).length() / 2;
+      var sc = cur.screw[k], out = sc ? sc.userData.out.clone() : c.clone().normalize();
+      var side = new THREE.Vector3().crossVectors(out, new THREE.Vector3(0, 0, 1));
+      if (side.lengthSq() < 0.01) side.set(1, 0, 0);
+      side.normalize();
+      var dir = out.clone().multiplyScalar(0.7).addScaledVector(side, 0.6).add(new THREE.Vector3(0, 0, 0.2)).normalize();
+      var t = c.clone().addScaledVector(out, -r * 0.45), dist2 = Math.max(70, r * 6.5);
+      flyTo(t, t.clone().addScaledVector(dir, dist2), dist2);
+    }
+    function show(drone) {
+      Object.keys(store).forEach(function (k) { if (store[k].grp) store[k].grp.visible = k === drone; });
+      return ensure(drone).then(function (en) {
+        if (drone !== dstate.drone || !en) return;
+        cur = en; en.grp.visible = true; look(); frame();
+      });
+    }
+    var ray = new THREE.Raycaster(), ptr = new THREE.Vector2(), down = null;
+    r2.domElement.addEventListener("pointerdown", function (e) { down = [e.clientX, e.clientY]; });
+    r2.domElement.addEventListener("pointerup", function (e) {
+      if (!down || !cur) return;
+      var dx = e.clientX - down[0], dy = e.clientY - down[1]; down = null;
+      if (dx * dx + dy * dy > 49) return;
+      var r = r2.domElement.getBoundingClientRect();
+      ptr.set((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1);
+      ray.setFromCamera(ptr, cam);
+      var hit = ray.intersectObjects(cur.pick, false)[0];
+      if (hit) dpick(hit.object.userData.k);
+    });
+    function size() {
+      var w = dstage.clientWidth, h = dstage.clientHeight; if (!w || !h) return;
+      r2.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); dirty = true;
+    }
+    new ResizeObserver(size).observe(dstage); size();
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (es) { onscreen = es[0].isIntersecting; if (onscreen) dirty = true; }).observe(dstage);
+    }
+    function loop(now) {
+      requestAnimationFrame(loop);
+      if (!onscreen) return;
+      if (fly) {
+        var u = Math.min(1, (now - fly.t0) / 700), e = u < 0.5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2;
+        controls.target.lerpVectors(fly.a, fly.b, e); cam.position.lerpVectors(fly.pa, fly.pb, e);
+        if (u >= 1) fly = null;
+        dirty = true;
+      }
+      var moved = controls.update();
+      if (moved || dirty) { r2.render(scene, cam); dirty = false; }
+    }
+    requestAnimationFrame(loop);
+    show(dstate.drone);
+    return {
+      select: function () { look(); frame(); },
+      look: look,
+      drone: function () { cur = null; show(dstate.drone); }
+    };
+  }
 
   if (!window.THREE || !THREE.OrbitControls) {
     setLoad(true, "The 3D viewer could not load its library (three.js from cdnjs and jsdelivr). Every table below is complete without it.", null);
@@ -507,54 +827,33 @@ th,td{padding:6px 4px}
       ghost: [new THREE.MeshBasicMaterial({color: lin("#9fb0c2"), transparent: true, opacity: 0.05, depthWrite: false, side: THREE.DoubleSide}),
               new THREE.MeshBasicMaterial({color: lin("#9fb0c2"), transparent: true, opacity: 0.28, depthWrite: false, side: THREE.DoubleSide})]
     };
-    var pinkLin = lin("#ff5c8a");
+    var pinkLin = lin("#ff5c8a"), whiteLin = lin("#ffffff");
+    var loadGrey = new THREE.MeshStandardMaterial({color: lin("#9fb0c2"), roughness: 0.9, metalness: 0, transparent: true, opacity: 0.1, depthWrite: false, side: THREE.DoubleSide});
+    var hitMat = new THREE.MeshBasicMaterial({visible: false});
+    function loadMat(L, u) {
+      var c = lin(rampHex(loadT(L, u)));
+      return new THREE.MeshStandardMaterial({color: c, emissive: c.clone().multiplyScalar(0.35), roughness: 0.55, metalness: 0.02, side: THREE.DoubleSide});
+    }
+    /* each loaded part gets its own colour; the carbon, drawn as a few combined meshes, is redrawn rod by rod from the frame model */
+    function addLoad(en, L) {
+      en.meshes.forEach(function (m) {
+        var li = L.p[m.userData.p.name] || L.d[m.userData.p.name];
+        if (li) { m.userData.li = li; m.userData.lm = loadMat(L, li.u); }
+      });
+      var up = new THREE.Vector3(0, 1, 0);
+      L.m.forEach(function (r) {
+        var a = new THREE.Vector3(r.e[0], r.e[1], r.e[2]), b = new THREE.Vector3(r.e[3], r.e[4], r.e[5]);
+        var dir = b.clone().sub(a), len = dir.length(); if (len < 0.1) return;
+        var m = new THREE.Mesh(new THREE.CylinderGeometry(r.od / 2, r.od / 2, len, 12, 1, true), loadMat(L, r.u));
+        m.position.copy(a).add(b).multiplyScalar(0.5); m.quaternion.setFromUnitVectors(up, dir.normalize());
+        m.userData = {rod: r, len: len, p: {name: "rod " + r.n, g: "carbon"}}; m.userData.lm = m.material;
+        var hit = new THREE.Mesh(new THREE.CylinderGeometry(5, 5, len, 6, 1, true), hitMat);   // an easier target than a 3 mm rod
+        hit.userData = {owner: m}; m.add(hit);
+        m.visible = false; en.grp.add(m); en.rods.push(m);
+      });
+    }
     var store = {}, seq = Promise.resolve(), fitted = {};
 
-    function b64u8(s) { var bin = atob(s), n = bin.length, u = new Uint8Array(n); for (var i = 0; i < n; i++) u[i] = bin.charCodeAt(i); return u; }
-    function geomOf(p) {
-      var q = new Int16Array(b64u8(p.p).buffer);
-      var ib = b64u8(p.i).buffer;
-      var I = p.it === 16 ? new Uint16Array(ib) : new Uint32Array(ib);
-      var P = new Float32Array(q.length), nv = q.length / 3;
-      for (var v = 0; v < nv; v++) for (var a = 0; a < 3; a++) P[v * 3 + a] = p.mn[a] + (q[v * 3 + a] + 32768) * p.sp[a] / 65535;
-      return creased(P, I, 0.8);
-    }
-    /* normals: averaged across smooth edges, split where faces meet sharper than about 37 degrees */
-    function creased(P, I, cosT) {
-      var nt = I.length / 3, nv = P.length / 3, f, c, j;
-      var fn = new Float32Array(nt * 3), fu = new Float32Array(nt * 3);
-      for (f = 0; f < nt; f++) {
-        var a = I[f * 3] * 3, b = I[f * 3 + 1] * 3, d = I[f * 3 + 2] * 3;
-        var ux = P[b] - P[a], uy = P[b + 1] - P[a + 1], uz = P[b + 2] - P[a + 2];
-        var vx = P[d] - P[a], vy = P[d + 1] - P[a + 1], vz = P[d + 2] - P[a + 2];
-        var nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx, l = Math.sqrt(nx * nx + ny * ny + nz * nz) || 1;
-        fn[f * 3] = nx; fn[f * 3 + 1] = ny; fn[f * 3 + 2] = nz; fu[f * 3] = nx / l; fu[f * 3 + 1] = ny / l; fu[f * 3 + 2] = nz / l;
-      }
-      var start = new Uint32Array(nv + 1);
-      for (j = 0; j < I.length; j++) start[I[j] + 1]++;
-      for (j = 0; j < nv; j++) start[j + 1] += start[j];
-      var fillp = start.slice(0, nv), adj = new Uint32Array(I.length);
-      for (j = 0; j < I.length; j++) adj[fillp[I[j]]++] = (j / 3) | 0;
-      var pos = new Float32Array(nt * 9), nor = new Float32Array(nt * 9);
-      for (f = 0; f < nt; f++) {
-        var fx = fu[f * 3], fy = fu[f * 3 + 1], fz = fu[f * 3 + 2];
-        for (c = 0; c < 3; c++) {
-          var vtx = I[f * 3 + c], sx = 0, sy = 0, sz = 0;
-          for (j = start[vtx]; j < start[vtx + 1]; j++) {
-            var g = adj[j];
-            if (fu[g * 3] * fx + fu[g * 3 + 1] * fy + fu[g * 3 + 2] * fz >= cosT) { sx += fn[g * 3]; sy += fn[g * 3 + 1]; sz += fn[g * 3 + 2]; }
-          }
-          var ln = Math.sqrt(sx * sx + sy * sy + sz * sz) || 1, o = f * 9 + c * 3;
-          nor[o] = sx / ln; nor[o + 1] = sy / ln; nor[o + 2] = sz / ln;
-          pos[o] = P[vtx * 3]; pos[o + 1] = P[vtx * 3 + 1]; pos[o + 2] = P[vtx * 3 + 2];
-        }
-      }
-      var geo = new THREE.BufferGeometry();
-      geo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
-      geo.setAttribute("normal", new THREE.BufferAttribute(nor, 3));
-      geo.computeBoundingSphere(); geo.computeBoundingBox();
-      return geo;
-    }
     function partMat(p) {
       var carbon = p.g === "carbon";
       var m = new THREE.MeshStandardMaterial({color: lin(p.col), roughness: carbon ? 0.36 : 0.6, metalness: carbon ? 0.3 : 0.03, side: THREE.DoubleSide});
@@ -583,7 +882,7 @@ th,td{padding:6px 4px}
     function buildVersion(en, data, label) {
       var grp = new THREE.Group();
       grp.position.set(-data.tc[0], -data.tc[1], -data.tc[2]);
-      en.grp = grp; en.meshes = []; en.discs = []; en.data = data;
+      en.grp = grp; en.meshes = []; en.discs = []; en.rods = []; en.data = data;
       var parts = data.parts, i = 0;
       function slice() {
         var t0 = performance.now();
@@ -607,6 +906,8 @@ th,td{padding:6px 4px}
             m.userData = {disc: k}; m.renderOrder = 2; grp.add(m); en.discs.push(m);
           });
         });
+        var L = en.version === "duet" && (droneCfg(en.drone) || {}).load;
+        if (L) addLoad(en, L);
         scene.add(grp);
         return en;
       }
@@ -617,7 +918,7 @@ th,td{padding:6px 4px}
       if (store[key]) return store[key].ready;
       var d = droneCfg(drone), info = d && d.v[ver];
       if (!info) return Promise.resolve(null);
-      var en = store[key] = {drone: drone, version: ver, grp: null, meshes: [], discs: []};
+      var en = store[key] = {drone: drone, version: ver, grp: null, meshes: [], discs: [], rods: []};
       var label = ver === "duet" ? d.n + " Duet" : (info.label || d.n + " current");
       en.ready = seq = seq.then(function () {
         miniLoad = visibleEntries().some(function (x) { return x.drone === state.drone; });
@@ -644,23 +945,37 @@ th,td{padding:6px 4px}
       return out;
     }
     function apply() {
+      var lo = state.mode === "load";
       Object.keys(store).forEach(function (k) {
         var en = store[k]; if (!en.grp) return;
         var isDu = en.version === "duet";
-        en.grp.visible = en.drone === state.drone && (isDu ? state.ver !== "current" : state.ver !== "duet");
+        en.grp.visible = en.drone === state.drone && (lo ? isDu : (isDu ? state.ver !== "current" : state.ver !== "duet"));
         var ghost = !isDu && state.ver === "both";
         en.meshes.forEach(function (m) {
-          m.visible = !!state.groups[m.userData.p.g];
-          m.material = ghost ? ghostMat : m.userData.real;
-          m.renderOrder = ghost ? 1 : 0;
+          var p = m.userData.p;
+          if (lo) {
+            m.visible = !(p.g === "carbon" && en.rods.length) && !!state.groups[p.g];
+            m.material = m.userData.lm || loadGrey; m.renderOrder = m.userData.lm ? 0 : 1;
+          } else {
+            m.visible = !!state.groups[p.g];
+            m.material = ghost ? ghostMat : m.userData.real;
+            m.renderOrder = ghost ? 1 : 0;
+          }
         });
+        en.rods.forEach(function (m) { m.visible = lo && !!state.groups.carbon; });
         en.discs.forEach(function (m) {
-          m.visible = !!state.groups.props;
+          m.visible = !lo && !!state.groups.props;
           m.material = (ghost ? discMat.ghost : discMat.duet)[m.userData.disc];
         });
       });
-      if (state.sel && !(state.sel.visible && state.sel.parent.visible && state.sel.material === state.sel.userData.real)) select(null);
+      if (!lo) tip.hidden = true;
+      if (state.sel) select(pickable(state.sel) ? state.sel : null);
       undrawnNote(); dirty = true;
+    }
+    function pickable(m) {
+      if (!m.visible || !m.parent || !m.parent.visible) return false;
+      if (state.mode === "load") return !!m.userData.lm && m.material === m.userData.lm;
+      return m.material === m.userData.real;
     }
     function undrawnNote() {
       var bits = [];
@@ -697,49 +1012,94 @@ th,td{padding:6px 4px}
       floor.add(arrow);
       dirty = true;
     }
+    function glow(m, on) {
+      if (on) {
+        var mt = m.material; m.userData.gm = mt; m.userData.gw = [mt.emissive.getHex(), mt.emissiveIntensity];
+        var lo = state.mode === "load";
+        mt.emissive.copy(lo ? whiteLin : pinkLin); mt.emissiveIntensity = lo ? 0.55 : 0.42;
+      } else if (m.userData.gm) {
+        m.userData.gm.emissive.setHex(m.userData.gw[0]); m.userData.gm.emissiveIntensity = m.userData.gw[1]; m.userData.gm = null;
+      }
+    }
     function select(mesh) {
-      if (state.sel) { state.sel.userData.real.emissive.setHex(0); state.sel.userData.real.emissiveIntensity = 1; }
+      if (state.sel) glow(state.sel, false);
       state.sel = mesh || null;
       if (!mesh) { card.hidden = true; dirty = true; return; }
-      mesh.userData.real.emissive.copy(pinkLin); mesh.userData.real.emissiveIntensity = 0.42;
-      var p = mesh.userData.p, d = droneCfg(state.drone);
-      var isDu = mesh.userData.ver === "duet";
-      $("cver").textContent = isDu ? d.n + " Duet" : (d.v.current && d.v.current.label) || "Current";
+      glow(mesh, true); fillCard(mesh);
+      card.hidden = false; dirty = true;
+    }
+    function fillCard(mesh) {
+      var p = mesh.userData.p, d = droneCfg(state.drone), L = d.load;
+      var li = state.mode === "load" && L ? (mesh.userData.li || mesh.userData.rod) : null;
+      var isDu = mesh.userData.ver === "duet" || !!mesh.userData.rod;
+      $("cver").textContent = (isDu ? d.n + " Duet" : (d.v.current && d.v.current.label) || "Current") + (li ? ", load" : "");
       $("cver").className = "ver" + (isDu ? "" : " cu");
       $("cname").textContent = p.name;
       var dl = $("cdl"); dl.textContent = "";
-      var rows = [["Group", GROUP_NAME[p.g] || p.g],
-                  ["Mass", p.mass == null ? "not given" : (Math.round(p.mass * 10) / 10) + " g" + (p.tag ? " (" + p.tag + ")" : "")],
-                  ["Material", p.mat ? String(p.mat) : "not given"],
-                  ["Kind", p.printed ? "printed" : (p.role === "bought" ? "bought" : (p.role || "part"))]];
-      if (p.note) rows.push(["Note", p.note]);
+      var rows;
+      if (li) {
+        rows = [["Load", loadText(li) + (li.u >= 1 ? (li.s != null ? ": bottoms out" : ": fails") : "")], ["Check", li.k], ["Worst case", L.cases[li.c]]];
+        if (mesh.userData.rod) rows.push(["Rod", li.od + " mm carbon tube, " + Math.round(mesh.userData.len) + " mm node to node"]);
+        if (li.rp != null) rows.push(["Rods into it", "peak " + fmtU(li.rp)]);
+        if (li.s != null) rows.push(["Crush used", (li.t == null ? "n/a" : li.t.toFixed(1)) + " of " + li.s.toFixed(1) + " mm, " + Math.round(li.f) + " N"]);
+        rows.push(["Tag", L.tag]);
+      } else {
+        rows = [["Group", GROUP_NAME[p.g] || p.g],
+                ["Mass", p.mass == null ? "not given" : (Math.round(p.mass * 10) / 10) + " g" + (p.tag ? " (" + p.tag + ")" : "")],
+                ["Material", p.mat ? String(p.mat) : "not given"],
+                ["Kind", p.printed ? "printed" : (p.role === "bought" ? "bought" : (p.role || "part"))]];
+        if (p.note) rows.push(["Note", p.note]);
+      }
       rows.forEach(function (r) {
         var dt = document.createElement("dt"); dt.textContent = r[0];
         var dd = document.createElement("dd"); dd.textContent = r[1];
         dl.appendChild(dt); dl.appendChild(dd);
       });
-      card.hidden = false; dirty = true;
     }
     $("cardx").addEventListener("click", function () { select(null); });
     $("reset").addEventListener("click", function () { fit(); });
     document.addEventListener("keydown", function (e) { if (e.key === "Escape" && state.sel) select(null); });
     var ray = new THREE.Raycaster(), ptr = new THREE.Vector2(), down = null;
     renderer.domElement.addEventListener("pointerdown", function (e) { down = [e.clientX, e.clientY]; });
+    function targetsNow() {
+      var t = [], lo = state.mode === "load";
+      visibleEntries().forEach(function (en) {
+        if (!lo && en.version === "current" && state.ver === "both") return;
+        en.meshes.forEach(function (m) { if (m.visible && (!lo || m.userData.lm)) t.push(m); });
+        en.rods.forEach(function (m) { if (m.visible) t.push(m.children[0]); });
+      });
+      return t;
+    }
+    function pickAt(x, y) {
+      var r = renderer.domElement.getBoundingClientRect();
+      ptr.set((x - r.left) / r.width * 2 - 1, -(y - r.top) / r.height * 2 + 1);
+      ray.setFromCamera(ptr, cam);
+      var hit = ray.intersectObjects(targetsNow(), false)[0];
+      return hit ? (hit.object.userData.owner || hit.object) : null;
+    }
     renderer.domElement.addEventListener("pointerup", function (e) {
       if (!down) return;
       var dx = e.clientX - down[0], dy = e.clientY - down[1]; down = null;
       if (dx * dx + dy * dy > 49) return;
-      var r = renderer.domElement.getBoundingClientRect();
-      ptr.set((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1);
-      ray.setFromCamera(ptr, cam);
-      var targets = [];
-      visibleEntries().forEach(function (en) {
-        if (en.version === "current" && state.ver === "both") return;
-        en.meshes.forEach(function (m) { if (m.visible) targets.push(m); });
-      });
-      var hit = ray.intersectObjects(targets, false)[0];
-      select(hit ? hit.object : null);
+      select(pickAt(e.clientX, e.clientY));
     });
+    var tip = $("tip"), tipEv = null;
+    renderer.domElement.addEventListener("pointermove", function (e) {
+      if (e.pointerType !== "mouse" || state.mode !== "load" || e.buttons) { tip.hidden = true; return; }
+      if (!tipEv) requestAnimationFrame(function () {
+        var ev = tipEv; tipEv = null; if (!ev) return;
+        var m = pickAt(ev.clientX, ev.clientY), li = m && (m.userData.li || m.userData.rod), L = droneCfg(state.drone).load;
+        if (!li || !L) { tip.hidden = true; return; }
+        tip.textContent = m.userData.p.name + ": " + loadText(li) + ", " + L.cases[li.c];
+        tip.hidden = false;
+        var r = stage.getBoundingClientRect();
+        var x = Math.max(4, Math.min(ev.clientX - r.left + 14, r.width - tip.offsetWidth - 6));
+        var y = Math.max(4, Math.min(ev.clientY - r.top + 16, r.height - tip.offsetHeight - 6));
+        tip.style.transform = "translate(" + x + "px," + y + "px)";
+      });
+      tipEv = e;
+    });
+    renderer.domElement.addEventListener("pointerleave", function () { tip.hidden = true; tipEv = null; });
     function size() {
       var w = stage.clientWidth, h = stage.clientHeight; if (!w || !h) return;
       renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); dirty = true;
