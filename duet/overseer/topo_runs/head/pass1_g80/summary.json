@@ -1,0 +1,55 @@
+{
+ "part": "head",
+ "name": "head mount",
+ "pas": "pass1",
+ "tag": "g80",
+ "gen_scale": 0.8,
+ "smoke": false,
+ "h": 2.5,
+ "backend": "direct",
+ "caps": {
+  "min_stage": 8,
+  "max_stage": 20,
+  "hold_stage": 20
+ },
+ "time_limit_s": 8580.0,
+ "gen_cm3": 8.09,
+ "setup_hash": "16ac7865b677",
+ "fmm_path": "scipy_edt_fallback",
+ "factor": "splu (scipy; pypardiso not installed)",
+ "print_down_drone": [
+  -0.0087,
+  0.9112,
+  -0.4119
+ ],
+ "status": null,
+ "fail": null,
+ "engine_solid_ok": false,
+ "mass_drawn_g": 42.35,
+ "mass_engine_g": 40.55,
+ "worst_topo": 5.661,
+ "worst_topo_case": "landing tilt20 az225 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4: 114.8 cm (spring capacity: velcro pack: up the two st",
+ "worst_drawn": 7.885,
+ "worst_drawn_case": "landing tilt20 az225 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4: 114.8 cm (spring capacity: velcro pack: up the two st",
+ "total_s": 1145,
+ "peak_gb": 1.005456,
+ "peak_rss_gb": 3.64,
+ "iterations": 0,
+ "gate": {
+  "gate": {
+   "ok": false,
+   "line": "/home/user/nox/.claude/worktrees/agent-a48e6d52963615620/duet/overseer/topo_runs/head/pass1_g80/head.stl FAIL {'bodies_plain': 3, 'bodies_eroded': 2, 'eroded_volumes_mm3': [16726.8, 268.7], 'necks': [{'neck_under_mm': 3.0, 'blob_thick_mm': 12.4, 'joint_mm2': 511.9, 'blob_mm3': 1285.5, 'at': [189.0, -58.8, 12.8]}, {'neck_under_mm': 3.0, 'blob_thick_mm': 8.4, 'joint_mm2': 274.8, 'blob_mm3': 607.2, 'at': [234.3, 5.9, 27.9]}, {'neck_under_mm': 3.0, 'blob_thick_mm': 8.1, 'joint_mm2': 85.9, 'blob_mm3': 362.4, 'at': [236.7, 24.9, -16.0]}], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 1, "
+  },
+  "wall2": {
+   "ok": false,
+   "line": ""
+  }
+ },
+ "print_extent_mm": [
+  72.4,
+  119.8,
+  120.0
+ ],
+ "mass_topo_g": 39.89,
+ "accepted": false
+}

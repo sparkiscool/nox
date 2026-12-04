@@ -91,8 +91,15 @@ at 30 deg; failure = the first printed node, socket or strap to fail (rods survi
 
 5.48 % blocked (E): NA-B7 1.46, node NA 1.38, NA-T0 / NA-T7 / NA-B0 / NA-B6 0.67 each. The least change under 3 %: a three-rod nose
 (NA-B0 and NA-B6 out, row 27's B7-T0 and T7-B7 back) with NA 40 forward: 2.72 % (E, built in scratch on the frame before the
-pedestal; rods 2.45, nodes 0.27), landing worst 39.7 cm (same limit, XB1 one foot), flat 69.5 cm (93 here), +1.3 g. Its cage first
-and shell are not checked (protection.py ran out of memory on that build). Not taken: open for the controller's call.
+pedestal; rods 2.45, nodes 0.27), landing worst 39.7 cm (same limit, XB1 one foot), flat 69.5 cm (93 here), +1.3 g.
+
+Not taken (DEFAULT, the controller's rule 4 Dec: the three-rod nose only if it passes cage first and the shell). Rebuilt on today's
+code (scratch v2tri2, XP -110.08): cage first 8.45 (camera rear; L2 33.3), shell closed, 55 rods, mirror 0 (protection.py's T6
+system_check without fit, probes or sphere: 2 s, 0.4 GB; the full check's 13.5 GB is the fit and probes), L2 2.72 %, landing worst
+39.4 cm (XB1 one foot, B1-CS+), flat 69.1. Both gates pass, but its two restored rods B7-T0 and T7-B7 (3 mm, 22.5 sockets) cross the
+front props' discs: 110 from the axis inside R 127, 8 off the disc's plane (the pair check: 161.6 mm3 each in props 1 and 4's
+sweep). The nose stays as built, 5.48 %. Alternative: a nose that closes the shell without the B7-T0 / T7-B7 diagonals (B0-B7-B6
+under NA with NA-B0 / NA-B6 back is today's).
 
 ### Grams, V1 to V2 (C/M by group)
 
@@ -148,14 +155,103 @@ interface.json still holds the 12 pre-V2 faces; `duet/results/overseer_os1_land.
 (T4 on that model): worst 45.9 cm (nose impact on XB0-XB7-NA, NA-T7), top 123.4, corner 36.8 (XT0, NA-T0). The headline stays
 landing.py's 40.5 (one model for every landing number).
 
+### Probes: the rear camera, the least change (not taken)
+
+The rear camera's back stands 14.2 mm behind the rear face (x -299.7 against -285.5, M): an edge from the side meets it with no
+cage member in its path (-104.5, E). Built in scratch, each with one pack balance (XP -111.5), checked with protection.py's T6
+system_check with probes (45 s, 0.4 GB), the pair check, landing.py:
+
+| CAM_IN_R (14 now) | CAM_OUT_R (21 now) | probes (E) | pairs (M) | grams (M/C) | landing worst / flat / tilt20 min (F) |
+|---|---|---|---|---|---|
+| 14 (today) | 21 | -104.5 FAIL | CMB / camera 3.6 mm3 (its posts) | 2353.9 | 40.5 / 93.0 / 72.5 |
+| 32.5 (+18.5) | 21 | 4.4 pass | CMB / camera 66.1, camera / a 3 mm rod 3.0, CMB / a rod 2.0 | -0.6 | 40.4 / 94.9 / 45.2 |
+| 31 (+17) | 21 | 4.4 pass | CMB / camera 57.0, camera / rod 1.6, CMB / rod 1.6 | | |
+| 29.5 (+15.5) | 21 | 3.6 pass | CMB / camera 48.5, CMB / rod 1.1 | -0.5 | |
+| 29.5 (+15.5) | 25 | 3.6 pass | clean (CMB / camera 1.5) | +5.0 (node CMB +5.7) | 40.3 / 81.2 / 46.1 |
+
+The least change that passes the probes is CAM_IN_R +15.5 with the node 4 further in (CAM_OUT_R 25): +5.0 g. Not taken (DEFAULT,
+the controller's rule: about 0 g and no other check changed): moving CMB 15 mm in tilts its four rods to the rear face, and the
+landing loses on the rear: flat 93.0 to 81.2 cm (CMB-RB), tilt20 az135 84.0 to 46.1 and az45 79.1 to 63.0 (CMB-T3), one foot XB7
+56.3 to 44.1; the worst stays XB1 (40.3). Without the node move the sockets cut the camera (48.5 mm3). Alternative: the camera in
+and the node's four rods resized for the new angle (a landing pass on CMB), or a guard behind the camera (shell change).
+
 ### Open
 
-- KM+-CA1 / KM--CA1 (6 x 4) is 24.7, under the 33 break-even: merge into a printed body in the topology step.
+- KM+-CA1 / KM--CA1 (6 x 4) is 24.7, under the 33 break-even: still carbon (the carrier's topology did not pass, below).
+- Topology saved 7.0 g (CMB) and took the rear stop from 5.51 to 0.72 at 0 g; the core, head and carrier (116.6 g of the free
+  material) stay drawn, each with its next setup fix in the topology section.
 - Prop keep-out (duet/tests/clearance.py, rule 12): the core's front corner 5.38 under prop 1's band and the head mount 9.84
   (M); rods 12.26. B raised the core 10 (row 27's body read 12.42). Both keep the layout's 2.0 outside the wash (WASH_MIN, DEFAULT).
 - 8 tops (T1, T2, T5, T6 included, DEFAULT) against duet/bumpers' 4: the 4-top set is about 25 g lighter (E) with those faces off.
-- Probes FAIL at the rear camera (as V1): an edge from the side reaches it through the rear cell.
-- The L2 field over 3 % (the three-rod nose above).
+- Probes FAIL at the rear camera (as V1): an edge from the side reaches it through the rear cell. The least change that passes
+  (+15.5 in, node 4 further) costs 5.0 g and lowers the rear landings (above), so it stays open.
+- The L2 field over 3 %: the three-rod nose crosses the front props (above), so 5.48 % stays.
+
+## Topology on every printed part (V2, Spark 4 Dec)
+
+Engine: duet/topo (the Scout's, organic finish: the field inside its room, minus the cuts exactly), run through
+`duet/overseer/topo_run.py`; setups `duet/overseer/topo_prep.py` -> `duet/overseer/topo/pass1/<part>/`; queue
+`duet/overseer/topo_queue.py`; swap and assembled checks `duet/overseer/topo_swap.py` (landing.py, topo_check.py).
+- Drawn, kept as is: every socket's collar with its bore past the mouth and its vent, the faces under the bumpers, screw bosses
+  (a part's own material round a shank), a 2.5 skin under every held part (motor plates with their motors on the pods; the Pi,
+  boards, wires, flow clip on the core; the L2 on the head; the pack and the straps on the carrier; the pack on the rear stop).
+- Room: the part's own 30 mm chunks grown 3 (bodies, RC), the star room along its rods (nodes), minus every other solid, the rods,
+  the props' discs + 2.0 wash, the sensor fields, the pack's swap, the access and slide paths.
+- Loads (F): landing.py's own cases at their failure height (each node's member-end forces from impact.run_case at the lowest
+  height where a util reaches 1): the 5 highest on the part, plus one foot XB1 tilt 30 (the limit, 40.5 cm, B1-CS+) on every part
+  that carries it, plus T3's 35 g corner hits up to 10 cases; held parts' inertia at each case's g; pods 13 N thrust on the motor
+  plate; the rear stop the pack's 450 N back (the frame model's hold).
+- Grid (E, memory and time): core, head, carrier 2.5 mm; RC 1.3; every other part max(1.0, (room / 10,000 cells)^(1/3)), 1.05
+  to 2.15. B1 at 1.0 took 7.7 GB and was killed; at 1.3, 160 to 470 s an iteration.
+- Criterion: on the same grid and cases, the topology part's worst index is no higher than the drawn part's
+  (topo.build.strength on orig.stl), nox/solid_check.py PASS on the exact print file, walls 2.0, under 180. A part that misses
+  stays drawn. Taken: the lightest accepted run that holds its cases (worst 1 or under), else the lightest; never heavier than
+  drawn (DEFAULT; alternatives: always the lightest, or a stronger heavier run).
+- Generated volume: x 1.0 (equal mass, strength) and lighter runs x 0.8, 0.6, 0.4 (mass) (DEFAULT, Spark: mass is V2's cost).
+- Runs: `duet/overseer/topo_runs/<part>/pass1[_<tag>]/` (tag light = x 0.6, gNN = x 0.NN), a smoke first (time and peak),
+  2 jobs at once, each started only with free memory over its smoke peak x 1.15 + 1 GB (controller, 4 Dec). Logs
+  `topo_runs/_queue_pass1_*.log`.
+
+### Nodes not run (DEFAULT)
+
+B0 B1 B2 B3 B7 T0 T1 T2 T3 CML NA RB: their drawn interfaces (sockets, faces, skins) are 84 to 95 % of each part (C), so
+topology can only add mass there (the Scout's node runs came out heavier too). Free material over all run parts with their
+twins: 190.7 of 619.4 g (C); the core holds 86.5, the carrier 18.7, the head 11.4, CMB 11.2, the pods 7.1 and 5.8 each, RC 8.6.
+Alternative: run them at equal mass for strength only.
+
+### Results (M mass, F index on the part's own cases)
+
+| Part | Drawn | Runs: scale, g, worst (drawn worst) | Taken |
+|---|---|---|---|
+| node CMB | 26.4 | 1.0: 26.5, 0.54; 0.6: 21.7, 0.65; 0.4: 19.4, 0.80 (1.92) | x 0.4, -7.0 g |
+| pack rear stop | 9.22 | 1.0: 9.22, 0.72; 0.8: 7.54, 1.31; 0.6: 5.89, 6.85 (5.51) | x 1.0, 0 g, 5.51 to 0.72 at the pack's 450 N |
+| core | 155.5 | 1.0: 156.3, 8.77 (6.08) | drawn |
+| head mount | 42.4 | 0.6: 37.4, 5.97; 0.8: 39.9, 5.66 (7.89); both 2 bodies | drawn |
+| pack carrier | 79.7 | 0.6: 67.3, 8.14 (16.95), necks; 0.6 contact straps: 63.5, 16.2, 9 bodies | drawn |
+| motor pod 1 (x2) | 20.1 | 1.0 smoke: 22.3, 0.78; 0.6: 19.2, 1.22 (0.74), 2 bodies | drawn |
+| motor pod 2 (x2) | 14.5 | 1.0 smoke: 18.3, 0.32; 0.6: 17.0, 0.71 (0.50) | drawn (heavier) |
+| node RC | 19.8 | refused: 5.6 cm3 of room, drawn 63 %, its screw bosses boxed in | drawn |
+
+- Core: the equal-mass layout (73 iterations, 5111 s, then its build from density.npz, 1213 s, peak 5.93 GB) reads 8.77 against
+  the drawn 6.08 (tilt20 az180, CMB-RB), so the landing limit's B1-CS+ socket stays drawn. On the 2.5 grid the drawn walls read
+  thick; next is the core one component at a time on a finer grid.
+- Head: socket HU+-RC meets the body only through the L2's skin edge, and both runs left it unjoined (gate FAIL). Next: room round
+  HU+-RC. Carrier: the strap box's skin (the carrier's whole section inside each strap's box) hung on 3 mm necks; the contact skin
+  (the part within 2.5 of the strap, now in topo_prep) left the strap patches unjoined. Next: room round the straps. Both have
+  two failed versions, so a third goes back to the system pass. KM+-CA1 / KM--CA1 (24.7, under the 33 break-even) stay carbon.
+
+### The swapped drone (overseer_duet_topo, F / E)
+
+| | V1 | V2 drawn | V2 topology |
+|---|---|---|---|
+| mass g (E) | 2168.7 | 2353.9 | 2346.9 |
+| hover min (E) | 10.0 | 8.68 | 8.71 |
+| landing worst cm (F) | 35.4 (one foot XB3 tilt 30, the pack strap) | 40.5 | 40.6 (one foot XB1 tilt 30, moment_j B1-CS+) |
+| flat / tilt20 / corner cm (F) | 51.6 / 60.3 / - | 93.0 / 72.5 / 40.7 | 93.2 / 72.3 / 40.8 |
+
+T3 worst 14.48 (14.53), T4 1.28 m/s, T5 sensor 101.6 Hz, cage first 8.4 mm, CG 0.58 mm, no overlaps, solid_check PASS on all 40
+files (`duet/results/overseer_duet_topo.json`, `overseer_duet_topo_landing.json`). Print files with pictures:
+`duet/overseer/print/` (previews/_sheet.png).
 
 ## Electronics layout and fit coupons (Spark 4 Dec)
 

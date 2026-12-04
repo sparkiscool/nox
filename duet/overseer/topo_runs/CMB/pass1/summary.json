@@ -1,0 +1,53 @@
+{
+ "part": "CMB",
+ "name": "node CMB",
+ "pas": "pass1",
+ "smoke": false,
+ "h": 1.95,
+ "backend": "direct",
+ "caps": {
+  "min_stage": 6,
+  "max_stage": 15,
+  "hold_stage": 20
+ },
+ "time_limit_s": 3993.0,
+ "gen_cm3": 9.84,
+ "setup_hash": "f03356485730",
+ "fmm_path": "scipy_edt_fallback",
+ "factor": "splu (scipy; pypardiso not installed)",
+ "print_down_drone": [
+  0.0,
+  0.0,
+  -1.0
+ ],
+ "status": null,
+ "fail": null,
+ "engine_solid_ok": true,
+ "mass_drawn_g": 26.4,
+ "mass_engine_g": 26.94,
+ "worst_topo": 0.539,
+ "worst_topo_case": "landing tilt20 az315 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4: 97.6 cm (moment_j: CMB-KL-)",
+ "worst_drawn": 1.92,
+ "worst_drawn_case": "landing tilt20 az315 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4: 97.6 cm (moment_j: CMB-KL-)",
+ "total_s": 1928,
+ "peak_gb": 1.411488,
+ "peak_rss_gb": 1.52,
+ "iterations": 0,
+ "gate": {
+  "gate": {
+   "ok": true,
+   "line": "/home/user/nox/.claude/worktrees/agent-a48e6d52963615620/duet/overseer/topo_runs/CMB/pass1/CMB.stl PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [14969.2], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 1, 'ok': True}"
+  },
+  "wall2": {
+   "ok": true,
+   "line": "/home/user/nox/.claude/worktrees/agent-a48e6d52963615620/duet/overseer/topo_runs/CMB/pass1/CMB.stl PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [13864.4], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 4, 'ok': True}"
+  }
+ },
+ "print_extent_mm": [
+  54.4,
+  43.1,
+  42.4
+ ],
+ "mass_topo_g": 26.5,
+ "accepted": true
+}

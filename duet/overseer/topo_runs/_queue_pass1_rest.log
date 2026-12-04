@@ -1,0 +1,97 @@
+usage: topo_queue.py [-h] [--pass PAS] [--slots SLOTS] [--max-s MAX_S]
+                     [--one ONE] [--busy [BUSY ...]]
+                     [parts ...]
+topo_queue.py: error: argument --busy: invalid int value: 'head'
+11:53:39 queue ['head', 'carrier', 'B1', 'B3', 'B2', 'B0', 'B7', 'T1', 'T2', 'T3', 'T0', 'pod1', 'pod2', 'RC', 'RB', 'CML', 'CMB', 'NA', 'rearstop'] pass pass1, slots 2
+11:53:39 start head (9.9 GB free, needs 4.4)
+11:53:39 head: smoke
+11:56:39 head: smoke rc 0
+11:56:40 head: no smoke, no full run
+11:56:54 end head rc 1 195 s
+11:56:54 start carrier (10.3 GB free, needs 4.4)
+11:56:54 carrier: smoke
+12:00:16 carrier: smoke rc -9
+12:00:16 carrier: no smoke, no full run
+12:00:24 end carrier rc 1 210 s
+12:00:24 start B1 (7.0 GB free, needs 2.7)
+12:00:24 B1: smoke
+Terminated
+rest done 12:01
+12:01:05 queue ['head', 'carrier', 'B3', 'B2', 'B0', 'B7', 'T1', 'T2', 'T3', 'T0', 'pod1', 'pod2', 'RC', 'RB', 'CML', 'CMB', 'NA', 'rearstop'] pass pass1, slots 2
+Terminated
+rest done 12:01
+12:01:26 queue ['B3', 'B2', 'B0', 'B7', 'T1', 'T2', 'T3', 'T0', 'pod1', 'pod2', 'RC', 'RB', 'CML', 'CMB', 'NA', 'rearstop', 'head', 'carrier'] pass pass1, slots 2
+12:04:43 B1: smoke rc -9
+12:04:43 B1: no smoke, no full run
+12:04:56 start B3 (7.6 GB free, needs 4.4)
+12:04:56 B3: smoke
+Terminated
+rest done 12:05
+12:05:44 queue ['B1', 'B3', 'B2', 'B0', 'B7', 'T1', 'T2', 'T3', 'T0', 'pod1', 'pod2', 'RC', 'RB', 'CML', 'CMB', 'NA', 'rearstop', 'head', 'carrier'] pass pass1, slots 2
+12:05:44 start B1 (10.5 GB free, needs 4.4)
+12:05:44 B1: smoke
+Terminated
+rest done 12:42
+12:42:24 queue ['carrier', 'head', 'CMB', 'pod1', 'RC', 'B7', 'B3', 'B0', 'B1', 'CML', 'pod2', 'B2', 'T1', 'T3', 'T2', 'T0', 'rearstop', 'NA', 'RB'] pass pass1, slots 2
+12:42:24 start carrier (7.8 GB free, needs 5.0)
+12:42:24 carrier: smoke
+12:55:14 carrier: smoke rc -9
+12:55:14 carrier: no smoke, no full run
+12:55:24 end carrier rc 1 780 s
+12:55:25 start head (9.5 GB free, needs 5.0)
+12:55:26 head: smoke
+Terminated
+rest done 12:55
+12:55:41 queue ['CMB', 'pod1', 'RC', 'B7', 'B3', 'B0', 'B1', 'CML', 'pod2', 'B2', 'T1', 'T3', 'T2', 'T0', 'rearstop', 'NA', 'RB', 'carrier', 'head'] pass pass1, slots 2
+12:55:41 start CMB (10.4 GB free, needs 4.4)
+12:55:41 CMB: smoke
+13:03:14 CMB: smoke rc 0
+13:03:15 CMB: full run, time limit 3993 s (smoke 391 s, peak 1.51 GB)
+all done 13:18
+13:18:26 start pod1 (7.6 GB free, needs 4.4)
+13:18:26 pod1: smoke
+Terminated
+rest done 13:28
+13:35:55 CMB: full rc 0
+14:01:13 queue ['CMB', 'pod1', 'RC', 'pod2', 'rearstop', 'carrier', 'head'] pass pass1, slots 2
+14:01:14 start CMB (12.2 GB free, needs 2.7)
+14:01:14 start pod1 (12.2 GB free, needs 4.4)
+14:01:14 pod1: smoke
+14:01:14 CMB: full run, time limit 3993 s (smoke 391 s, peak 1.51 GB)
+14:15:30 pod1: smoke rc 0
+14:15:31 pod1: full run, time limit 8324 s (smoke 815 s, peak 1.83 GB)
+14:20:23 CMB: full rc 0 --tag light --gen-scale 0.6
+14:20:29 end CMB rc 0 1155 s
+14:20:29 start RC (10.6 GB free, needs 4.4)
+14:20:29 RC: smoke
+14:22:45 RC: smoke rc 0
+14:22:46 RC: no smoke, no full run
+14:22:59 end RC rc 1 150 s
+14:22:59 start pod2 (10.7 GB free, needs 4.4)
+14:22:59 pod2: smoke
+14:37:00 pod2: smoke rc 0
+14:37:00 pod2: full run, time limit 8007 s (smoke 784 s, peak 1.44 GB)
+15:21:22 pod1: full rc 0 --tag light --gen-scale 0.6
+15:21:29 end pod1 rc 0 4815 s
+15:21:29 start rearstop (9.2 GB free, needs 4.4)
+15:21:29 rearstop: smoke
+15:27:36 rearstop: smoke rc 0
+15:27:36 rearstop: full run, time limit 3503 s (smoke 343 s, peak 0.49 GB)
+15:46:58 pod2: full rc 0 --tag light --gen-scale 0.6
+15:46:59 end pod2 rc 0 5040 s
+15:46:59 start carrier (11.2 GB free, needs 7.9)
+15:46:59 carrier: smoke
+15:51:11 rearstop: full rc 0 --tag light --gen-scale 0.6
+15:51:14 end rearstop rc 0 1785 s
+15:51:14 start head (11.0 GB free, needs 7.9)
+15:51:14 head: smoke
+16:06:01 head: smoke rc 0
+16:06:02 head: full run, time limit 8580 s (smoke 660 s, peak 4.17 GB)
+16:07:12 carrier: smoke rc 0
+16:07:13 carrier: full run, time limit 10800 s (smoke 1036 s, peak 3.7 GB)
+16:25:47 head: full rc 0 --tag light --gen-scale 0.6
+16:25:59 end head rc 0 2085 s
+16:43:47 carrier: full rc 0 --tag light --gen-scale 0.6
+16:43:59 end carrier rc 0 3420 s
+16:44:14 queue done
+rest done 16:44

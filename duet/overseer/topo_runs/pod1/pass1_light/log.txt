@@ -1,0 +1,329 @@
+pod1: grid (32, 40, 32) h 2.15 = 40,960 cells; design 7,090 (70.5 cm3), drawn 1,134, void 32,736
+  support default: 58 cells, 266 nodes
+gen: drawn part 16575 mm3, interfaces 11270, room 70463, x 0.6 -> 4.23 cm3
+duet overseer topo: pod1 pass pass1 h 2.15 gen 4.23 cm3 fmm scipy_edt_fallback factor splu (scipy; pypardiso not installed) setup 36ff7e845fb5
+drawn part on the same grid and cases: worst 0.736 in landing one foot XB7 tilt 30: 56.3 cm (spring capacity: velcro pack: up the two strap ) (ok)
+=== pod1: h 2.15, generated 4.23 cm3, min member 3.2 mm, cores 4
+pod1: grid (32, 40, 32) h 2.15 = 40,960 cells; design 7,090 (70.5 cm3), drawn 1,134, void 32,736
+  support default: 58 cells, 266 nodes
+layout: min member 3.20 -> 6.25 mm so members survive the solid gate's 2.0 mm erosion round the drawn bodies
+audit: OK  drawn 14%, 6 drawn bodies, room ok
+pod1: grid (24, 24, 16) h 4.3 = 9,216 cells; design 904 (71.9 cm3), drawn 144, void 8,168
+  support default: 10 cells, 56 nodes
+  load landing one foot XB7 tilt 30: 56.3 cm (spring capacity: velcro pack: up the two strap ): no cell centre in the region at h 4.3; using the 8 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing one foot XB7 tilt 30: 56.3 cm (spring capacity: velcro pack: up the two strap ): no cell centre in the region at h 4.3; using the 2 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing one foot XB7 tilt 30: 56.3 cm (spring capacity: velcro pack: up the two strap ): no cell centre in the region at h 4.3; using the 6 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing one foot XB7 tilt 30: 56.3 cm (spring capacity: velcro pack: up the two strap ): no cell centre in the region at h 4.3; using the 5 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing one foot XB7 tilt 30: 56.3 cm (spring capacity: velcro pack: up the two strap ): no cell centre in the region at h 4.3; using the 10 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing corner hit 35 g on XB7 alone, dir (+0.93 -0.00 -: 40.7 cm (moment_j: RC-T7): no cell centre in the region at h 4.3; using the 8 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing corner hit 35 g on XB7 alone, dir (+0.93 -0.00 -: 40.7 cm (moment_j: RC-T7): no cell centre in the region at h 4.3; using the 2 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing corner hit 35 g on XB7 alone, dir (+0.93 -0.00 -: 40.7 cm (moment_j: RC-T7): no cell centre in the region at h 4.3; using the 6 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing corner hit 35 g on XB7 alone, dir (+0.93 -0.00 -: 40.7 cm (moment_j: RC-T7): no cell centre in the region at h 4.3; using the 5 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing corner hit 35 g on XB7 alone, dir (+0.93 -0.00 -: 40.7 cm (moment_j: RC-T7): no cell centre in the region at h 4.3; using the 10 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt20 az225 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4: 114.8 cm (spring capacity: velcro pack: up the two st: no cell centre in the region at h 4.3; using the 8 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt20 az225 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4: 114.8 cm (spring capacity: velcro pack: up the two st: no cell centre in the region at h 4.3; using the 2 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt20 az225 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4: 114.8 cm (spring capacity: velcro pack: up the two st: no cell centre in the region at h 4.3; using the 6 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt20 az225 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4: 114.8 cm (spring capacity: velcro pack: up the two st: no cell centre in the region at h 4.3; using the 5 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt20 az225 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4: 114.8 cm (spring capacity: velcro pack: up the two st: no cell centre in the region at h 4.3; using the 10 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt20 az180 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4: 98.1 cm (moment_i: CMB-RB): no cell centre in the region at h 4.3; using the 8 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt20 az180 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4: 98.1 cm (moment_i: CMB-RB): no cell centre in the region at h 4.3; using the 2 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt20 az180 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4: 98.1 cm (moment_i: CMB-RB): no cell centre in the region at h 4.3; using the 6 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt20 az180 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4: 98.1 cm (moment_i: CMB-RB): no cell centre in the region at h 4.3; using the 5 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt20 az180 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4: 98.1 cm (moment_i: CMB-RB): no cell centre in the region at h 4.3; using the 10 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt20 az135 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4: 84.0 cm (moment_i: CMB-RB): no cell centre in the region at h 4.3; using the 8 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt20 az135 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4: 84.0 cm (moment_i: CMB-RB): no cell centre in the region at h 4.3; using the 2 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt20 az135 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4: 84.0 cm (moment_i: CMB-RB): no cell centre in the region at h 4.3; using the 6 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt20 az135 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4: 84.0 cm (moment_i: CMB-RB): no cell centre in the region at h 4.3; using the 5 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt20 az135 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4: 84.0 cm (moment_i: CMB-RB): no cell centre in the region at h 4.3; using the 10 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing one foot XB1 tilt 30: 40.5 cm (moment_j: B1-CS+): no cell centre in the region at h 4.3; using the 8 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing one foot XB1 tilt 30: 40.5 cm (moment_j: B1-CS+): no cell centre in the region at h 4.3; using the 2 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing one foot XB1 tilt 30: 40.5 cm (moment_j: B1-CS+): no cell centre in the region at h 4.3; using the 6 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing one foot XB1 tilt 30: 40.5 cm (moment_j: B1-CS+): no cell centre in the region at h 4.3; using the 5 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing one foot XB1 tilt 30: 40.5 cm (moment_j: B1-CS+): no cell centre in the region at h 4.3; using the 10 cells it intersects (3 x 3 x 3 samples per cell)
+  load corner hit 35 g on XB0 alone, dir (+0.64 +0.72 -0.26): no cell centre in the region at h 4.3; using the 8 cells it intersects (3 x 3 x 3 samples per cell)
+  load corner hit 35 g on XB0 alone, dir (+0.64 +0.72 -0.26): no cell centre in the region at h 4.3; using the 2 cells it intersects (3 x 3 x 3 samples per cell)
+  load corner hit 35 g on XB0 alone, dir (+0.64 +0.72 -0.26): no cell centre in the region at h 4.3; using the 6 cells it intersects (3 x 3 x 3 samples per cell)
+  load corner hit 35 g on XB0 alone, dir (+0.64 +0.72 -0.26): no cell centre in the region at h 4.3; using the 5 cells it intersects (3 x 3 x 3 samples per cell)
+  load corner hit 35 g on XB0 alone, dir (+0.64 +0.72 -0.26): no cell centre in the region at h 4.3; using the 10 cells it intersects (3 x 3 x 3 samples per cell)
+  load corner hit 35 g on XB7 alone, dir (+0.93 -0.00 -0.37): no cell centre in the region at h 4.3; using the 8 cells it intersects (3 x 3 x 3 samples per cell)
+  load corner hit 35 g on XB7 alone, dir (+0.93 -0.00 -0.37): no cell centre in the region at h 4.3; using the 2 cells it intersects (3 x 3 x 3 samples per cell)
+  load corner hit 35 g on XB7 alone, dir (+0.93 -0.00 -0.37): no cell centre in the region at h 4.3; using the 6 cells it intersects (3 x 3 x 3 samples per cell)
+  load corner hit 35 g on XB7 alone, dir (+0.93 -0.00 -0.37): no cell centre in the region at h 4.3; using the 5 cells it intersects (3 x 3 x 3 samples per cell)
+  load corner hit 35 g on XB7 alone, dir (+0.93 -0.00 -0.37): no cell centre in the region at h 4.3; using the 10 cells it intersects (3 x 3 x 3 samples per cell)
+  load crash 35 g dir (+0.00 +0.00 +1.00) on XT0-XT7-XT4-XT3-XT2-XT5-XT6-XT1: no cell centre in the region at h 4.3; using the 8 cells it intersects (3 x 3 x 3 samples per cell)
+  load crash 35 g dir (+0.00 +0.00 +1.00) on XT0-XT7-XT4-XT3-XT2-XT5-XT6-XT1: no cell centre in the region at h 4.3; using the 2 cells it intersects (3 x 3 x 3 samples per cell)
+  load crash 35 g dir (+0.00 +0.00 +1.00) on XT0-XT7-XT4-XT3-XT2-XT5-XT6-XT1: no cell centre in the region at h 4.3; using the 6 cells it intersects (3 x 3 x 3 samples per cell)
+  load crash 35 g dir (+0.00 +0.00 +1.00) on XT0-XT7-XT4-XT3-XT2-XT5-XT6-XT1: no cell centre in the region at h 4.3; using the 5 cells it intersects (3 x 3 x 3 samples per cell)
+  load crash 35 g dir (+0.00 +0.00 +1.00) on XT0-XT7-XT4-XT3-XT2-XT5-XT6-XT1: no cell centre in the region at h 4.3; using the 10 cells it intersects (3 x 3 x 3 samples per cell)
+  load crash 35 g dir (+0.00 +0.00 -1.00) on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4: no cell centre in the region at h 4.3; using the 8 cells it intersects (3 x 3 x 3 samples per cell)
+  load crash 35 g dir (+0.00 +0.00 -1.00) on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4: no cell centre in the region at h 4.3; using the 2 cells it intersects (3 x 3 x 3 samples per cell)
+  load crash 35 g dir (+0.00 +0.00 -1.00) on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4: no cell centre in the region at h 4.3; using the 6 cells it intersects (3 x 3 x 3 samples per cell)
+  load crash 35 g dir (+0.00 +0.00 -1.00) on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4: no cell centre in the region at h 4.3; using the 5 cells it intersects (3 x 3 x 3 samples per cell)
+  load crash 35 g dir (+0.00 +0.00 -1.00) on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4: no cell centre in the region at h 4.3; using the 10 cells it intersects (3 x 3 x 3 samples per cell)
+layout: organic finish: drawn bodies kept as 2.5 mm functional skins (11.13 cm3); 0.32 cm3 of drawn volume opened to the design
+layout: min member 6.25 mm (rods), plates 5.68 mm, filter radius 6.44 mm = 1.50 cells, erosion depth 1.71 mm; volfrac 0.063 of 908 design cells
+layout: WARNING filter radius 1.50 cells < 2: the grid is too coarse for 6.25 mm members; use h <= 2.58
+layout: WARNING nearly mirrored in x (4.8% of passive cells differ): no symmetry
+layout: WARNING nearly mirrored in y (5.1% of passive cells differ): no symmetry
+layout: WARNING nearly mirrored in z (4.2% of passive cells differ): no symmetry
+layout: 5 drawn bodies (140 cells), held solid in every realization; eroded filter: masked
+layout: 11 load cases + 24 tie cases (4 bodies tied, 1 held by support 'default') + 0 gate ties + 0 held ties
+layout: 24 tie cases dropped; 4 drawn bodies held to body 4 by the connectivity row instead (limit 20.0 x the all-solid measure)
+fem: grid (24, 24, 16) = 9,216 elements, 4,740 active dofs; backend direct (direct estimate 0.0 GB, budget 11.8 GB)
+audit: memory: estimated peak 0.4 GB (held 0.33, factor 0.01, assembly 0.01, block 0.04, energies 0.0) for 11 cases on 4,740 active dofs (direct), limit 14 GB
+audit: memory: build from the envelope: estimated peak 0.9 GB (held 0.33, gate 0.57, mesh 0.0) for a 60.4 x 67.8 x 49.0 mm part (14 M gate cells at 0.25 mm; held + the larger of gate and mesh, one after the other), limit 14 GB
+cavity: no-sealed-void constraint on 1,059 cells (599 free nodes), T0 54.19; 11 fixed-void cells no outside reaches (drawn chamber)
+connect: 4 drawn bodies must join the hub through material; 1,048 cells, 1,529 free nodes, T0 0.06122
+layout: connectivity 668.37 (limit 20.0); hottest body 2 at 772.06
+memory: peak 1.7 GB after the first iteration (estimate 0.4 GB, limit 14 GB)
+it   1 beta    1 J  10.0000 vol 0.0884 (dil 0.1071 g +0.403) grey 25.3% ch 0.100 worst landing one foot XB1 tilt 30 6.7e+03 cav 1.00 (off) 0.4s
+it   2 beta    1 J   0.5802 vol 0.1294 (dil 0.1554 g +1.037) grey 69.7% ch 0.100 worst landing one foot XB1 tilt 30 380 cav 1.00 (off) 0.4s
+it   3 beta    1 J   0.1797 vol 0.1628 (dil 0.1930 g +1.530) grey 70.0% ch 0.100 worst max thrust 13.0 N on the mot 111 cav 1.00 (off) 0.4s
+it   4 beta    1 J   0.0939 vol 0.1819 (dil 0.2127 g +1.788) grey 64.1% ch 0.100 worst max thrust 13.0 N on the mot 58.2 cav 1.02 (off) 0.4s
+it   5 beta    1 J   0.0702 vol 0.1831 (dil 0.2118 g +1.776) grey 57.4% ch 0.100 worst landing one foot XB7 tilt 30 44 cav 1.05 (off) 0.4s
+layout: connectivity 18.36 (limit 20.0); hottest body 2 at 20.53
+layout: no-cavity row on at it 6 (measure 2.51, limit 5.0)
+it   6 beta    1 J   0.0897 vol 0.1659 (dil 0.1913 g +1.543) grey 51.2% ch 0.100 worst landing one foot XB7 tilt 30 58.2 cav 2.51 0.3s
+it   7 beta    1 J   0.1126 vol 0.1445 (dil 0.1669 g +1.218) grey 45.6% ch 0.100 worst landing one foot XB7 tilt 30 72 cav 1.87 0.3s
+it   8 beta    1 J   0.1927 vol 0.1247 (dil 0.1445 g +0.921) grey 40.6% ch 0.100 worst max thrust 13.0 N on the mot 136 cav 0.99 0.3s
+it   9 beta    1 J   0.2273 vol 0.1141 (dil 0.1320 g +0.754) grey 37.0% ch 0.100 worst max thrust 13.0 N on the mot 183 cav 1.12 0.3s
+it  10 beta    1 J   0.2921 vol 0.1031 (dil 0.1199 g +0.593) grey 34.8% ch 0.100 worst max thrust 13.0 N on the mot 225 cav 1.36 0.3s
+layout: connectivity 24.52 (limit 20.0); hottest body 5 at 25.88
+it  11 beta    1 J   0.2709 vol 0.1042 (dil 0.1207 g +0.617) grey 34.6% ch 0.100 worst max thrust 13.0 N on the mot 219 cav 0.97 0.3s
+it  12 beta    1 J   0.2752 vol 0.1026 (dil 0.1187 g +0.591) grey 33.8% ch 0.100 worst max thrust 13.0 N on the mot 219 cav 1.00 0.4s
+it  13 beta    1 J   0.2918 vol 0.1020 (dil 0.1178 g +0.578) grey 33.5% ch 0.100 worst max thrust 13.0 N on the mot 236 cav 0.97 0.4s
+it  14 beta    1 J   0.3055 vol 0.1003 (dil 0.1158 g +0.552) grey 32.9% ch 0.100 worst max thrust 13.0 N on the mot 247 cav 0.99 0.4s
+it  15 beta    1 J   0.3065 vol 0.0988 (dil 0.1140 g +0.527) grey 32.3% ch 0.100 worst max thrust 13.0 N on the mot 248 cav 0.99 0.4s
+layout: connectivity 19.72 (limit 20.0); hottest body 2 at 20.95
+it  16 beta    1 J   0.3122 vol 0.0971 (dil 0.1121 g +0.514) grey 31.6% ch 0.100 worst max thrust 13.0 N on the mot 253 cav 0.99 0.4s
+it  17 beta    1 J   0.3160 vol 0.0957 (dil 0.1105 g +0.492) grey 31.4% ch 0.092 worst max thrust 13.0 N on the mot 256 cav 0.99 0.4s
+it  18 beta    1 J   0.3195 vol 0.0950 (dil 0.1096 g +0.481) grey 31.3% ch 0.067 worst max thrust 13.0 N on the mot 259 cav 1.00 0.3s
+it  19 beta    1 J   0.3265 vol 0.0945 (dil 0.1092 g +0.474) grey 31.2% ch 0.065 worst max thrust 13.0 N on the mot 265 cav 1.00 0.3s
+it  20 beta    1 J   0.3336 vol 0.0941 (dil 0.1086 g +0.467) grey 30.7% ch 0.066 worst max thrust 13.0 N on the mot 271 cav 1.00 0.3s
+layout: connectivity 19.91 (limit 20.0); hottest body 2 at 20.92
+it  21 beta    1 J   0.3409 vol 0.0936 (dil 0.1081 g +0.468) grey 30.5% ch 0.077 worst max thrust 13.0 N on the mot 277 cav 1.00 0.3s
+it  22 beta    1 J   0.3411 vol 0.0932 (dil 0.1076 g +0.461) grey 30.5% ch 0.096 worst max thrust 13.0 N on the mot 277 cav 1.00 0.3s
+it  23 beta    1 J   0.3412 vol 0.0927 (dil 0.1071 g +0.454) grey 30.4% ch 0.086 worst max thrust 13.0 N on the mot 276 cav 1.00 0.3s
+it  24 beta    1 J   0.3445 vol 0.0923 (dil 0.1066 g +0.447) grey 30.4% ch 0.091 worst max thrust 13.0 N on the mot 279 cav 1.01 0.4s
+it  25 beta    1 J   0.3506 vol 0.0919 (dil 0.1062 g +0.441) grey 30.5% ch 0.093 worst max thrust 13.0 N on the mot 284 cav 1.04 0.4s
+layout: beta 1 done: eroded design 18 bodies, main 33.3%; drawn bodies outside the main body: 17
+layout: connectivity 32.31 (limit 20.0); hottest body 1 at 36.17
+it  26 beta    2 J   0.7107 vol 0.0809 (dil 0.1248 g +0.285) grey 21.8% ch 0.100 worst max thrust 13.0 N on the mot 579 cav 1.13 0.5s
+it  27 beta    2 J   0.4573 vol 0.0903 (dil 0.1362 g +0.402) grey 22.9% ch 0.100 worst max thrust 13.0 N on the mot 371 cav 0.99 0.4s
+it  28 beta    2 J   0.4279 vol 0.0914 (dil 0.1363 g +0.403) grey 22.6% ch 0.100 worst max thrust 13.0 N on the mot 347 cav 1.01 0.4s
+it  29 beta    2 J   0.4639 vol 0.0898 (dil 0.1341 g +0.380) grey 22.0% ch 0.100 worst max thrust 13.0 N on the mot 377 cav 0.99 0.4s
+it  30 beta    2 J   0.4852 vol 0.0891 (dil 0.1330 g +0.369) grey 21.9% ch 0.100 worst max thrust 13.0 N on the mot 395 cav 1.00 0.4s
+layout: connectivity 19.94 (limit 20.0); hottest body 2 at 21.03
+it  31 beta    2 J   0.4974 vol 0.0886 (dil 0.1324 g +0.376) grey 21.9% ch 0.100 worst max thrust 13.0 N on the mot 405 cav 1.49 0.3s
+it  32 beta    2 J   0.5210 vol 0.0883 (dil 0.1320 g +0.372) grey 21.9% ch 0.100 worst max thrust 13.0 N on the mot 424 cav 1.56 0.3s
+it  33 beta    2 J   0.5348 vol 0.0879 (dil 0.1315 g +0.367) grey 21.9% ch 0.100 worst max thrust 13.0 N on the mot 436 cav 1.13 0.4s
+it  34 beta    2 J   0.5487 vol 0.0876 (dil 0.1310 g +0.362) grey 22.0% ch 0.100 worst max thrust 13.0 N on the mot 447 cav 1.00 0.3s
+it  35 beta    2 J   0.5603 vol 0.0873 (dil 0.1306 g +0.357) grey 22.1% ch 0.100 worst max thrust 13.0 N on the mot 457 cav 0.99 0.3s
+layout: connectivity 19.98 (limit 20.0); hottest body 2 at 21.49
+it  36 beta    2 J   0.5726 vol 0.0872 (dil 0.1304 g +0.364) grey 22.0% ch 0.088 worst max thrust 13.0 N on the mot 467 cav 0.99 0.3s
+it  37 beta    2 J   0.5872 vol 0.0871 (dil 0.1302 g +0.362) grey 22.0% ch 0.100 worst max thrust 13.0 N on the mot 479 cav 0.99 0.3s
+it  38 beta    2 J   0.6039 vol 0.0870 (dil 0.1300 g +0.360) grey 22.0% ch 0.100 worst max thrust 13.0 N on the mot 493 cav 0.99 0.3s
+it  39 beta    2 J   0.6212 vol 0.0868 (dil 0.1298 g +0.358) grey 21.9% ch 0.100 worst max thrust 13.0 N on the mot 507 cav 0.99 0.4s
+it  40 beta    2 J   0.6331 vol 0.0867 (dil 0.1297 g +0.356) grey 22.0% ch 0.100 worst max thrust 13.0 N on the mot 517 cav 0.99 0.3s
+layout: connectivity 19.99 (limit 20.0); hottest body 2 at 21.30
+it  41 beta    2 J   0.6386 vol 0.0866 (dil 0.1295 g +0.361) grey 22.2% ch 0.100 worst max thrust 13.0 N on the mot 521 cav 0.99 0.3s
+it  42 beta    2 J   0.6489 vol 0.0865 (dil 0.1294 g +0.359) grey 22.2% ch 0.100 worst max thrust 13.0 N on the mot 530 cav 0.99 0.3s
+it  43 beta    2 J   0.6594 vol 0.0865 (dil 0.1293 g +0.358) grey 22.1% ch 0.100 worst max thrust 13.0 N on the mot 538 cav 0.99 0.4s
+it  44 beta    2 J   0.6691 vol 0.0864 (dil 0.1292 g +0.357) grey 22.0% ch 0.100 worst max thrust 13.0 N on the mot 546 cav 0.99 0.4s
+it  45 beta    2 J   0.6778 vol 0.0864 (dil 0.1290 g +0.355) grey 21.7% ch 0.100 worst max thrust 13.0 N on the mot 553 cav 0.99 0.4s
+layout: connectivity 19.99 (limit 20.0); hottest body 2 at 20.99
+it  46 beta    2 J   0.6774 vol 0.0863 (dil 0.1289 g +0.359) grey 21.7% ch 0.100 worst max thrust 13.0 N on the mot 553 cav 1.00 0.4s
+it  47 beta    2 J   0.6751 vol 0.0863 (dil 0.1288 g +0.358) grey 21.6% ch 0.100 worst max thrust 13.0 N on the mot 551 cav 1.19 0.4s
+it  48 beta    2 J   0.6720 vol 0.0863 (dil 0.1287 g +0.357) grey 21.6% ch 0.100 worst max thrust 13.0 N on the mot 548 cav 1.01 0.3s
+it  49 beta    2 J   0.6695 vol 0.0862 (dil 0.1286 g +0.356) grey 21.5% ch 0.100 worst max thrust 13.0 N on the mot 546 cav 0.99 0.3s
+it  50 beta    2 J   0.6689 vol 0.0862 (dil 0.1285 g +0.354) grey 21.5% ch 0.100 worst max thrust 13.0 N on the mot 546 cav 0.99 0.4s
+layout: beta 2 done: eroded design 17 bodies, main 42.6%; drawn bodies outside the main body: 15
+layout: connectivity 37.85 (limit 20.0); hottest body 1 at 42.98
+it  51 beta    4 J   1.8269 vol 0.0672 (dil 0.1501 g +0.067) grey 10.1% ch 0.100 worst max thrust 13.0 N on the mot 1.5e+03 cav 0.99 0.4s
+it  52 beta    4 J   1.4905 vol 0.0735 (dil 0.1629 g +0.158) grey 11.7% ch 0.100 worst max thrust 13.0 N on the mot 1.22e+03 cav 1.01 0.4s
+it  53 beta    4 J   1.2388 vol 0.0797 (dil 0.1738 g +0.235) grey 12.4% ch 0.100 worst max thrust 13.0 N on the mot 1.01e+03 cav 0.99 0.3s
+it  54 beta    4 J   1.1794 vol 0.0815 (dil 0.1748 g +0.242) grey 12.2% ch 0.100 worst max thrust 13.0 N on the mot 966 cav 0.99 0.3s
+it  55 beta    4 J   1.2184 vol 0.0806 (dil 0.1715 g +0.219) grey 11.6% ch 0.100 worst max thrust 13.0 N on the mot 998 cav 1.00 0.3s
+layout: connectivity 19.83 (limit 20.0); hottest body 2 at 21.02
+it  56 beta    4 J   1.1983 vol 0.0802 (dil 0.1696 g +0.223) grey 11.5% ch 0.100 worst max thrust 13.0 N on the mot 981 cav 1.09 0.3s
+it  57 beta    4 J   1.1492 vol 0.0800 (dil 0.1683 g +0.214) grey 11.1% ch 0.100 worst max thrust 13.0 N on the mot 941 cav 1.02 0.3s
+it  58 beta    4 J   1.0970 vol 0.0799 (dil 0.1673 g +0.207) grey 10.9% ch 0.100 worst max thrust 13.0 N on the mot 898 cav 1.01 0.4s
+it  59 beta    4 J   1.0454 vol 0.0798 (dil 0.1664 g +0.200) grey 10.4% ch 0.100 worst max thrust 13.0 N on the mot 856 cav 1.25 0.4s
+it  60 beta    4 J   1.0032 vol 0.0797 (dil 0.1654 g +0.193) grey 10.2% ch 0.100 worst max thrust 13.0 N on the mot 822 cav 1.01 0.4s
+layout: connectivity 19.96 (limit 20.0); hottest body 2 at 21.09
+it  61 beta    4 J   0.9878 vol 0.0793 (dil 0.1646 g +0.208) grey 10.2% ch 0.100 worst max thrust 13.0 N on the mot 809 cav 1.06 0.4s
+it  62 beta    4 J   0.9536 vol 0.0791 (dil 0.1639 g +0.203) grey 10.0% ch 0.100 worst max thrust 13.0 N on the mot 781 cav 1.00 0.3s
+it  63 beta    4 J   0.9263 vol 0.0790 (dil 0.1635 g +0.200) grey  9.9% ch 0.100 worst max thrust 13.0 N on the mot 758 cav 1.00 0.3s
+it  64 beta    4 J   0.8996 vol 0.0789 (dil 0.1632 g +0.198) grey 10.0% ch 0.100 worst max thrust 13.0 N on the mot 737 cav 1.00 0.3s
+it  65 beta    4 J   0.8779 vol 0.0788 (dil 0.1629 g +0.196) grey  9.8% ch 0.100 worst max thrust 13.0 N on the mot 719 cav 1.00 0.3s
+layout: connectivity 19.98 (limit 20.0); hottest body 2 at 21.46
+it  66 beta    4 J   0.8644 vol 0.0787 (dil 0.1628 g +0.211) grey 10.1% ch 0.100 worst max thrust 13.0 N on the mot 708 cav 1.00 0.3s
+it  67 beta    4 J   0.8517 vol 0.0786 (dil 0.1626 g +0.209) grey 10.1% ch 0.100 worst max thrust 13.0 N on the mot 697 cav 1.00 0.3s
+it  68 beta    4 J   0.8506 vol 0.0785 (dil 0.1624 g +0.208) grey 10.1% ch 0.100 worst max thrust 13.0 N on the mot 697 cav 1.00 0.3s
+it  69 beta    4 J   0.8545 vol 0.0785 (dil 0.1623 g +0.207) grey 10.2% ch 0.100 worst max thrust 13.0 N on the mot 700 cav 1.00 0.5s
+it  70 beta    4 J   0.8595 vol 0.0784 (dil 0.1622 g +0.207) grey 10.2% ch 0.100 worst max thrust 13.0 N on the mot 704 cav 0.99 0.4s
+layout: connectivity 20.00 (limit 20.0); hottest body 2 at 21.45
+it  71 beta    4 J   0.8640 vol 0.0784 (dil 0.1620 g +0.217) grey 10.2% ch 0.100 worst max thrust 13.0 N on the mot 708 cav 0.99 0.3s
+it  72 beta    4 J   0.8654 vol 0.0783 (dil 0.1620 g +0.217) grey 10.0% ch 0.100 worst max thrust 13.0 N on the mot 709 cav 0.99 0.3s
+it  73 beta    4 J   0.8656 vol 0.0783 (dil 0.1620 g +0.216) grey 10.0% ch 0.100 worst max thrust 13.0 N on the mot 709 cav 1.00 0.4s
+it  74 beta    4 J   0.8661 vol 0.0783 (dil 0.1619 g +0.216) grey 10.0% ch 0.100 worst max thrust 13.0 N on the mot 709 cav 1.13 0.3s
+it  75 beta    4 J   0.8673 vol 0.0783 (dil 0.1619 g +0.216) grey 10.0% ch 0.100 worst max thrust 13.0 N on the mot 710 cav 1.14 0.3s
+layout: stopped (beta_stop) at it 75, beta 4, 26 s
+layout: beta 4 done: eroded design 20 bodies, main 34.0%; drawn bodies outside the main body: 18
+coarse stage done: 75 iterations, 69 s, peak 1.737828 GB
+pod1: grid (32, 40, 32) h 2.15 = 40,960 cells; design 7,090 (70.5 cm3), drawn 1,134, void 32,736
+  support default: 58 cells, 266 nodes
+layout: organic finish: drawn bodies kept as 2.5 mm functional skins (10.27 cm3); 1.00 cm3 of drawn volume opened to the design
+layout: min member 6.25 mm (rods), plates 5.68 mm, filter radius 6.44 mm = 3.00 cells, erosion depth 1.71 mm; volfrac 0.073 of 7,191 design cells
+layout: WARNING nearly mirrored in z (8.0% of passive cells differ): no symmetry
+layout: 6 drawn bodies (1,033 cells), held solid in every realization; eroded filter: masked
+layout: 11 load cases + 30 tie cases (5 bodies tied, 1 held by support 'default') + 0 gate ties + 0 held ties
+layout: 30 tie cases dropped; 5 drawn bodies held to body 4 by the connectivity row instead (limit 20.0 x the all-solid measure)
+layout: reachability OK: every drawn body can be joined by members of 6.25 mm
+fem: grid (32, 40, 32) = 40,960 elements, 31,281 active dofs; backend direct (direct estimate 0.2 GB, budget 11.8 GB)
+audit: memory: estimated peak 0.9 GB (held 0.49, factor 0.17, assembly 0.08, block 0.19, energies 0.02) for 11 cases on 31,281 active dofs (direct), limit 14 GB
+audit: memory: build from the envelope: estimated peak 1.1 GB (held 0.49, gate 0.57, mesh 0.0) for a 60.4 x 67.8 x 49.0 mm part (14 M gate cells at 0.25 mm; held + the larger of gate and mesh, one after the other), limit 14 GB
+cavity: no-sealed-void constraint on 8,241 cells (6,125 free nodes), T0 55.11; 17 fixed-void cells no outside reaches (drawn chamber)
+audit: room_full 0.092 filled solid ('landing one foot XB7 tilt 30: 56.3 cm (spring capacity: velcro pack: up the two strap )'), budget 7% of the room, uniformly thinned ~1.26
+layout: warm start from a (24, 24, 16) grid (h 4.3): mean x 0.102
+connect: 5 drawn bodies must join the hub through material; 8,224 cells, 9,668 free nodes, T0 0.08923
+layout: connectivity 175.02 (limit 20.0); hottest body 6 at 196.36
+memory: peak 1.7 GB after the first iteration (estimate 0.95 GB, limit 14 GB)
+it   1 beta    4 J  10.0000 vol 0.0989 (dil 0.2131 g +0.351) grey 19.9% ch 0.100 worst max thrust 13.0 N on the mot 1.03e+03 cav 1.09 (off) 20.7s
+it   2 beta    4 J  10.6959 vol 0.1013 (dil 0.2186 g +0.386) grey 20.5% ch 0.100 worst max thrust 13.0 N on the mot 1.11e+03 cav 1.13 (off) 18.7s
+it   3 beta    4 J   6.6854 vol 0.1087 (dil 0.2276 g +0.443) grey 21.0% ch 0.100 worst max thrust 13.0 N on the mot 697 cav 1.11 (off) 18.2s
+it   4 beta    4 J   5.3308 vol 0.1153 (dil 0.2355 g +0.493) grey 21.6% ch 0.100 worst max thrust 13.0 N on the mot 558 cav 1.10 (off) 19.9s
+it   5 beta    4 J   4.2089 vol 0.1229 (dil 0.2434 g +0.543) grey 21.9% ch 0.100 worst max thrust 13.0 N on the mot 441 cav 1.13 (off) 18.9s
+layout: connectivity 43.42 (limit 20.0); hottest body 1 at 47.23
+it   6 beta    4 J   3.3486 vol 0.1303 (dil 0.2501 g +0.626) grey 21.8% ch 0.100 worst max thrust 13.0 N on the mot 351 cav 1.12 (off) 18.7s
+it   7 beta    4 J   2.7004 vol 0.1369 (dil 0.2550 g +0.658) grey 21.4% ch 0.100 worst max thrust 13.0 N on the mot 284 cav 1.18 (off) 19.6s
+it   8 beta    4 J   2.2176 vol 0.1427 (dil 0.2586 g +0.681) grey 21.1% ch 0.100 worst max thrust 13.0 N on the mot 234 cav 1.09 (off) 18.8s
+it   9 beta    4 J   1.8467 vol 0.1480 (dil 0.2612 g +0.698) grey 20.4% ch 0.100 worst max thrust 13.0 N on the mot 195 cav 1.13 (off) 18.5s
+it  10 beta    4 J   1.8388 vol 0.1461 (dil 0.2556 g +0.662) grey 19.6% ch 0.100 worst max thrust 13.0 N on the mot 194 cav 1.14 (off) 18.7s
+layout: connectivity 19.85 (limit 20.0); hottest body 1 at 21.87
+it  11 beta    4 J   2.0693 vol 0.1397 (dil 0.2460 g +0.689) grey 18.8% ch 0.100 worst max thrust 13.0 N on the mot 219 cav 1.11 (off) 18.6s
+it  12 beta    4 J   2.1125 vol 0.1366 (dil 0.2416 g +0.659) grey 18.3% ch 0.100 worst max thrust 13.0 N on the mot 223 cav 1.06 (off) 18.9s
+it  13 beta    4 J   2.1451 vol 0.1339 (dil 0.2379 g +0.634) grey 18.0% ch 0.100 worst max thrust 13.0 N on the mot 227 cav 1.04 (off) 19.0s
+it  14 beta    4 J   2.1701 vol 0.1316 (dil 0.2347 g +0.612) grey 17.9% ch 0.100 worst max thrust 13.0 N on the mot 229 cav 1.06 (off) 20.4s
+it  15 beta    4 J   2.2188 vol 0.1297 (dil 0.2320 g +0.593) grey 17.6% ch 0.100 worst max thrust 13.0 N on the mot 235 cav 1.06 (off) 21.0s
+layout: built hold from it 15 (beta 4, index 1.34): each of 11 real cases keeps its strength index on the design as built within 1.05 x its own here (at least 0.5 x the worst, 1.37), and its compliance as built and gate-eroded within that of its own
+layout: beta 4 done: eroded design 2 bodies, main 95.5%; drawn bodies outside the main body: 1
+early check: index 1.34 after beta 4 (limit 2.21): the run goes on
+layout: connectivity 19.17 (limit 20.0); hottest body 1 at 20.71
+it  16 beta    8 J  12.4545 vol 0.1128 (dil 0.2371 g +0.541) grey  7.2% ch 0.100 worst max thrust 13.0 N on the mot 1.32e+03 hold s 1.017 c 1.014 e 0.996 conn 19.17 cav 1.04 (off) 58.8s
+it  17 beta    8 J  12.7759 vol 0.1095 (dil 0.2328 g +0.513) grey  7.1% ch 0.100 worst max thrust 13.0 N on the mot 1.35e+03 hold s 1.037 c 1.038 e 1.028 conn 19.87 cav 1.07 (off) 59.4s
+it  18 beta    8 J  12.8153 vol 0.1081 (dil 0.2308 g +0.500) grey  6.8% ch 0.100 worst max thrust 13.0 N on the mot 1.36e+03 hold s 1.050 c 1.055 e 1.026 conn 19.92 cav 1.07 (off) 57.8s
+it  19 beta    8 J  12.7913 vol 0.1072 (dil 0.2294 g +0.491) grey  6.8% ch 0.100 worst max thrust 13.0 N on the mot 1.36e+03 hold s 1.052 c 1.045 e 1.021 conn 19.93 cav 1.06 (off) 54.5s
+it  20 beta    8 J  12.7787 vol 0.1065 (dil 0.2284 g +0.484) grey  6.6% ch 0.100 worst max thrust 13.0 N on the mot 1.35e+03 hold s 1.056 c 1.049 e 1.018 conn 19.95 cav 1.07 (off) 54.7s
+layout: connectivity 19.95 (limit 20.0); hottest body 1 at 21.29
+it  21 beta    8 J  12.7703 vol 0.1059 (dil 0.2277 g +0.470) grey  6.7% ch 0.100 worst max thrust 13.0 N on the mot 1.35e+03 hold s 1.058 c 1.047 e 1.018 conn 19.95 cav 1.06 (off) 53.5s
+it  22 beta    8 J  12.7651 vol 0.1053 (dil 0.2270 g +0.466) grey  6.8% ch 0.100 worst max thrust 13.0 N on the mot 1.35e+03 hold s 1.068 c 1.049 e 1.018 conn 19.96 cav 1.07 (off) 58.2s
+it  23 beta    8 J  12.7622 vol 0.1048 (dil 0.2263 g +0.462) grey  6.7% ch 0.100 worst max thrust 13.0 N on the mot 1.35e+03 hold s 1.060 c 1.049 e 1.018 conn 19.97 cav 1.11 (off) 55.5s
+it  24 beta    8 J  12.7520 vol 0.1043 (dil 0.2257 g +0.457) grey  6.7% ch 0.100 worst max thrust 13.0 N on the mot 1.35e+03 hold s 1.054 c 1.049 e 1.018 conn 19.97 cav 1.08 (off) 55.3s
+it  25 beta    8 J  12.7385 vol 0.1038 (dil 0.2250 g +0.453) grey  6.7% ch 0.100 worst max thrust 13.0 N on the mot 1.35e+03 hold s 1.051 c 1.049 e 1.018 conn 19.97 cav 1.06 (off) 55.0s
+layout: connectivity 19.97 (limit 20.0); hottest body 3 at 21.23
+it  26 beta    8 J  12.7312 vol 0.1033 (dil 0.2244 g +0.438) grey  6.7% ch 0.100 worst max thrust 13.0 N on the mot 1.35e+03 hold s 1.052 c 1.049 e 1.018 conn 19.97 cav 1.07 (off) 55.3s
+it  27 beta    8 J  12.7289 vol 0.1029 (dil 0.2238 g +0.435) grey  6.7% ch 0.100 worst max thrust 13.0 N on the mot 1.35e+03 hold s 1.051 c 1.049 e 1.019 conn 19.98 cav 1.09 (off) 57.9s
+it  28 beta    8 J  12.7291 vol 0.1026 (dil 0.2234 g +0.432) grey  6.8% ch 0.100 worst max thrust 13.0 N on the mot 1.35e+03 hold s 1.051 c 1.050 e 1.022 conn 19.98 cav 1.11 (off) 60.1s
+it  29 beta    8 J  12.7265 vol 0.1024 (dil 0.2231 g +0.430) grey  6.7% ch 0.100 worst max thrust 13.0 N on the mot 1.35e+03 hold s 1.051 c 1.050 e 1.025 conn 19.99 cav 1.12 (off) 58.2s
+it  30 beta    8 J  12.7192 vol 0.1022 (dil 0.2229 g +0.429) grey  6.6% ch 0.100 worst max thrust 13.0 N on the mot 1.35e+03 hold s 1.050 c 1.050 e 1.026 conn 19.99 cav 1.11 (off) 56.4s
+layout: beta 8 done: eroded design 2 bodies, main 95.3%; drawn bodies outside the main body: 1
+layout: connectivity 17.29 (limit 20.0); hottest body 1 at 18.52
+it  31 beta   16 J  12.5932 vol 0.0976 (dil 0.2143 g +0.333) grey  3.2% ch 0.100 worst max thrust 13.0 N on the mot 1.33e+03 hold s 1.049 c 1.050 e 1.027 conn 17.29 cav 1.10 (off) 56.8s
+it  32 beta   16 J  13.3341 vol 0.0929 (dil 0.2100 g +0.306) grey  3.3% ch 0.100 worst max thrust 13.0 N on the mot 1.41e+03 hold s 1.051 c 1.051 e 1.290 conn 22.50 cav 1.08 (off) 57.4s
+it  33 beta   16 J  12.8332 vol 0.0911 (dil 0.2080 g +0.294) grey  3.3% ch 0.100 worst max thrust 13.0 N on the mot 1.36e+03 hold s 1.047 c 1.048 e 1.107 conn 20.91 cav 1.10 (off) 58.0s
+it  34 beta   16 J  12.6779 vol 0.0914 (dil 0.2079 g +0.293) grey  3.1% ch 0.100 worst max thrust 13.0 N on the mot 1.34e+03 hold s 1.052 c 1.051 e 1.055 conn 19.90 cav 1.09 (off) 54.1s
+it  35 beta   16 J  12.6875 vol 0.0907 (dil 0.2070 g +0.287) grey  3.1% ch 0.100 worst max thrust 13.0 N on the mot 1.34e+03 hold s 1.050 c 1.049 e 1.048 conn 19.91 cav 1.08 (off) 83.6s
+layout: connectivity 19.95 (limit 20.0); hottest body 3 at 21.75
+it  36 beta   16 J  12.6868 vol 0.0900 (dil 0.2062 g +0.268) grey  3.1% ch 0.100 worst max thrust 13.0 N on the mot 1.34e+03 hold s 1.050 c 1.049 e 1.049 conn 19.95 cav 1.08 (off) 113.3s
+it  37 beta   16 J  12.6847 vol 0.0896 (dil 0.2056 g +0.264) grey  3.2% ch 0.100 worst max thrust 13.0 N on the mot 1.34e+03 hold s 1.050 c 1.049 e 1.049 conn 19.96 cav 1.07 (off) 97.3s
+it  38 beta   16 J  12.6814 vol 0.0892 (dil 0.2051 g +0.261) grey  3.1% ch 0.100 worst max thrust 13.0 N on the mot 1.34e+03 hold s 1.050 c 1.050 e 1.049 conn 19.97 cav 1.07 (off) 57.4s
+it  39 beta   16 J  12.6774 vol 0.0890 (dil 0.2047 g +0.258) grey  3.1% ch 0.100 worst max thrust 13.0 N on the mot 1.34e+03 hold s 1.050 c 1.050 e 1.049 conn 19.97 cav 1.07 (off) 57.0s
+it  40 beta   16 J  12.6739 vol 0.0887 (dil 0.2043 g +0.256) grey  3.0% ch 0.100 worst max thrust 13.0 N on the mot 1.34e+03 hold s 1.050 c 1.050 e 1.049 conn 19.98 cav 1.07 (off) 57.2s
+layout: connectivity 19.98 (limit 20.0); hottest body 3 at 21.79
+it  41 beta   16 J  12.6680 vol 0.0886 (dil 0.2039 g +0.240) grey  3.0% ch 0.100 worst max thrust 13.0 N on the mot 1.34e+03 hold s 1.050 c 1.050 e 1.050 conn 19.98 cav 1.08 (off) 57.3s
+it  42 beta   16 J  12.6633 vol 0.0885 (dil 0.2037 g +0.239) grey  3.0% ch 0.100 worst max thrust 13.0 N on the mot 1.34e+03 hold s 1.050 c 1.050 e 1.050 conn 19.99 cav 1.08 (off) 62.5s
+it  43 beta   16 J  12.6581 vol 0.0884 (dil 0.2035 g +0.238) grey  3.0% ch 0.100 worst max thrust 13.0 N on the mot 1.34e+03 hold s 1.050 c 1.050 e 1.050 conn 19.99 cav 1.09 (off) 57.0s
+it  44 beta   16 J  12.6518 vol 0.0883 (dil 0.2034 g +0.237) grey  3.0% ch 0.100 worst max thrust 13.0 N on the mot 1.34e+03 hold s 1.050 c 1.050 e 1.050 conn 19.99 cav 1.09 (off) 59.5s
+it  45 beta   16 J  12.6476 vol 0.0882 (dil 0.2032 g +0.236) grey  3.1% ch 0.100 worst max thrust 13.0 N on the mot 1.34e+03 hold s 1.050 c 1.050 e 1.050 conn 19.99 cav 1.10 (off) 54.6s
+layout: beta 16 done: eroded design 2 bodies, main 95.1%; drawn bodies outside the main body: 1
+layout: connectivity 18.30 (limit 20.0); hottest body 3 at 19.67
+it  46 beta   32 J  12.5329 vol 0.0876 (dil 0.1994 g +0.197) grey  1.4% ch 0.100 worst max thrust 13.0 N on the mot 1.33e+03 hold s 1.050 c 1.050 e 1.050 conn 18.30 cav 1.11 (off) 55.2s
+it  47 beta   32 J  14.5068 vol 0.0846 (dil 0.1964 g +0.178) grey  1.4% ch 0.100 worst max thrust 13.0 N on the mot 1.54e+03 hold s 1.040 c 1.049 e 1.155 conn 25.91 cav 1.08 (off) 56.2s
+it  48 beta   32 J  13.2035 vol 0.0825 (dil 0.1947 g +0.168) grey  1.5% ch 0.100 worst max thrust 13.0 N on the mot 1.4e+03 hold s 1.000 c 1.033 e 1.129 conn 41.71 cav 1.08 (off) 53.1s
+it  49 beta   32 J  13.8098 vol 0.0816 (dil 0.1933 g +0.160) grey  1.6% ch 0.100 worst max thrust 13.0 N on the mot 1.46e+03 hold s 1.006 c 1.055 e 1.099 conn 28.86 cav 1.04 (off) 53.6s
+it  50 beta   32 J  12.9324 vol 0.0797 (dil 0.1917 g +0.150) grey  1.5% ch 0.100 worst max thrust 13.0 N on the mot 1.37e+03 hold s 0.985 c 1.057 e 1.106 conn 24.95 cav 1.08 (off) 53.1s
+layout: connectivity 22.28 (limit 20.0); hottest body 3 at 23.74
+it  51 beta   32 J  12.8913 vol 0.0807 (dil 0.1924 g +0.136) grey  1.4% ch 0.100 worst max thrust 13.0 N on the mot 1.37e+03 hold s 1.081 c 1.045 e 1.048 conn 22.28 cav 1.06 (off) 51.2s
+it  52 beta   32 J  12.7144 vol 0.0803 (dil 0.1918 g +0.132) grey  1.4% ch 0.100 worst max thrust 13.0 N on the mot 1.35e+03 hold s 1.033 c 1.047 e 1.054 conn 21.71 cav 1.06 (off) 52.2s
+it  53 beta   32 J  12.6737 vol 0.0816 (dil 0.1930 g +0.139) grey  1.6% ch 0.100 worst max thrust 13.0 N on the mot 1.34e+03 hold s 1.030 c 1.046 e 1.045 conn 20.44 cav 1.06 (off) 51.9s
+it  54 beta   32 J  12.6182 vol 0.0823 (dil 0.1935 g +0.142) grey  1.7% ch 0.100 worst max thrust 13.0 N on the mot 1.34e+03 hold s 1.058 c 1.048 e 1.025 conn 19.96 cav 1.05 (off) 50.9s
+it  55 beta   32 J  12.6261 vol 0.0819 (dil 0.1929 g +0.138) grey  1.7% ch 0.100 worst max thrust 13.0 N on the mot 1.34e+03 hold s 1.032 c 1.049 e 1.026 conn 19.97 cav 1.05 (off) 54.7s
+layout: connectivity 19.98 (limit 20.0); hottest body 2 at 21.57
+it  56 beta   32 J  12.6200 vol 0.0817 (dil 0.1924 g +0.129) grey  1.7% ch 0.100 worst max thrust 13.0 N on the mot 1.34e+03 hold s 1.051 c 1.050 e 1.017 conn 19.98 cav 1.05 (off) 53.6s
+it  57 beta   32 J  12.6191 vol 0.0814 (dil 0.1919 g +0.127) grey  1.6% ch 0.100 worst max thrust 13.0 N on the mot 1.34e+03 hold s 1.049 c 1.050 e 1.013 conn 19.98 cav 1.06 (off) 56.4s
+it  58 beta   32 J  12.6191 vol 0.0812 (dil 0.1915 g +0.124) grey  1.6% ch 0.100 worst max thrust 13.0 N on the mot 1.34e+03 hold s 1.049 c 1.050 e 1.011 conn 19.99 cav 1.05 (off) 55.5s
+it  59 beta   32 J  12.6180 vol 0.0812 (dil 0.1913 g +0.123) grey  1.6% ch 0.100 worst max thrust 13.0 N on the mot 1.34e+03 hold s 1.045 c 1.050 e 1.010 conn 19.99 cav 1.06 (off) 56.8s
+it  60 beta   32 J  12.6158 vol 0.0811 (dil 0.1911 g +0.122) grey  1.6% ch 0.100 worst max thrust 13.0 N on the mot 1.34e+03 hold s 1.051 c 1.050 e 1.007 conn 19.99 cav 1.06 (off) 56.7s
+layout: connectivity 19.99 (limit 20.0); hottest body 2 at 21.55
+it  61 beta   32 J  12.6151 vol 0.0810 (dil 0.1910 g +0.117) grey  1.6% ch 0.100 worst max thrust 13.0 N on the mot 1.34e+03 hold s 1.046 c 1.050 e 1.007 conn 19.99 cav 1.06 (off) 55.4s
+it  62 beta   32 J  12.6114 vol 0.0810 (dil 0.1908 g +0.116) grey  1.6% ch 0.100 worst max thrust 13.0 N on the mot 1.34e+03 hold s 1.050 c 1.050 e 1.004 conn 19.99 cav 1.06 (off) 54.8s
+it  63 beta   32 J  12.6068 vol 0.0809 (dil 0.1907 g +0.115) grey  1.6% ch 0.100 worst max thrust 13.0 N on the mot 1.34e+03 hold s 1.049 c 1.050 e 1.003 conn 19.99 cav 1.05 (off) 54.9s
+it  64 beta   32 J  12.6038 vol 0.0809 (dil 0.1906 g +0.115) grey  1.7% ch 0.100 worst max thrust 13.0 N on the mot 1.34e+03 hold s 1.049 c 1.050 e 1.003 conn 19.99 cav 1.05 (off) 55.4s
+it  65 beta   32 J  12.6057 vol 0.0808 (dil 0.1905 g +0.114) grey  1.6% ch 0.100 worst max thrust 13.0 N on the mot 1.34e+03 hold s 1.051 c 1.049 e 1.003 conn 19.99 cav 1.04 (off) 54.0s
+layout: stopped (grey) at it 65, beta 32, 3247 s
+layout: beta 32 done: eroded design 2 bodies, main 95.0%; drawn bodies outside the main body: 1
+layout done: 3356 s, peak 1.737828 GB
+build: organic surface at pitch 0.307 mm (x7), skins 9.89 cm3, field 18.46 cm3, in env - cuts 16.04 cm3 (layout 16.04, level offset +0.061 mm), fillet 2.5 mm, rims 1.0 mm, mesh 257,872 faces, 76 s
+build: 3 shells, volumes [15463.4, 536.7, -0.0] mm3; dropped specks []; sealed cavities filled [0.0] mm3
+audit: memory: build before the export cleanup: estimated peak 1.9 GB (held 0.42, gate 0.4, mesh 1.44) for a 57.6 x 65.7 x 37.0 mm part (10 M gate cells at 0.25 mm, 257,872 faces; held + the larger of gate and mesh, one after the other), limit 14 GB
+build: export cleanup: nothing to remove (11 s)
+build: export: 167,098 -> 167,096 faces, 0 degenerate + 2 folded faces dropped, 3 caps split (2 left), 0 shell(s) dropped [], 2 body(ies), first pass {'degenerate': 484, 'folded': 74, 'caps_split': 119, 'caps_left': 12, 'watertight': True, 'faces': 224080, 'n_dropped_shells': 1, 'dropped_shells': [{'faces': 4, 'mm3': 0.0, 'closed': True}]}, simplified 0.005 mm, watertight
+audit: memory: build before the export cleanup: measured peak 1.39 GB (estimate 1.86 GB)
+audit: memory: build before the solid check: estimated peak 0.9 GB (held 0.47, gate 0.4, mesh 0.0) for a 57.6 x 65.7 x 37.0 mm part (10 M gate cells at 0.25 mm; held + the larger of gate and mesh, one after the other), limit 14 GB
+audit: memory: build before the solid check: measured peak 1.68 GB (estimate 0.87 GB)
+solid check: FAIL {"bodies_plain": 2, "specks_plain": 0, "bodies_eroded": 2, "eroded_volumes_mm3": [8938.1, 211.1], "sealed_voids": [], "inner_shells": [], "necks": [{"neck_under_mm": 1.8, "blob_thick_mm": 4.3, "joint_mm2": 0.0, "blob_mm3": 211.1, "at": [136.2, 112.4, -43.0]}, {"neck_under_mm": 2.4, "blob_thick_mm": 4.3, "joint_mm2": 0.0, "blob_mm3": 111.2, "at": [136.0, 112.2, -42.8]}], "drawn_not_in_main": [{"body": "0", "share": 0.958, "erode_mm": 0.9, "at": [136.2, 112.4, -43.0], "mm3": 210.58}, {"body": "0.97", "share": 0.0, "erode_mm": 1.0, "at": [136.1, 112.3, -43.0], "mm3": 154.66}], "thin_walls": [{"ki
+function check: {'skin_mm3': 4485.4, 'skin_missing_mm3': 0.0, 'in_cuts_mm3': 0.0, 'outside_env_mm3': 0.0, 'ok': True}
+strength: 69 cells of the built part are joined to no support at h 2.15 (a feature under the cell size): left out
+strength: worst index 1.32 in 'landing corner hit 35 g on XB7 alone, dir (+0.93 -0.00 -: 40.7 cm (moment_j: RC-T7)' at [122.4, 123.0, -53.1]
+render failed: No module named 'matplotlib'
+RESULT {"name": "pod1", "solid_ok": false, "mass_g": 19.68, "worst": 1.324, "function_ok": true, "bodies": 2}
+layout: built hold released at it 65: the solid check failed with the hold on (built index 1.324)
+layout: connectivity 19.99 (limit 20.0); hottest body 2 at 21.58
+it   1 beta   32 J  12.6058 vol 0.0807 (dil 0.1904 g +0.103) grey  1.6% ch 0.100 worst max thrust 13.0 N on the mot 1.34e+03 cav 1.04 (off) 18.0s
+it   2 beta   32 J  12.6133 vol 0.0805 (dil 0.1901 g +0.101) grey  1.6% ch 0.100 worst max thrust 13.0 N on the mot 1.34e+03 cav 1.04 (off) 17.6s
+it   3 beta   32 J  12.6148 vol 0.0803 (dil 0.1899 g +0.100) grey  1.6% ch 0.100 worst max thrust 13.0 N on the mot 1.34e+03 cav 1.03 (off) 18.6s
+it   4 beta   32 J  12.6406 vol 0.0798 (dil 0.1892 g +0.096) grey  1.5% ch 0.100 worst max thrust 13.0 N on the mot 1.34e+03 cav 1.03 (off) 19.1s
+it   5 beta   32 J  12.6135 vol 0.0802 (dil 0.1894 g +0.097) grey  1.6% ch 0.100 worst max thrust 13.0 N on the mot 1.34e+03 cav 1.03 (off) 19.4s
+layout: connectivity 20.00 (limit 20.0); hottest body 2 at 21.65
+it   6 beta   32 J  12.6145 vol 0.0802 (dil 0.1890 g +0.094) grey  1.5% ch 0.100 worst max thrust 13.0 N on the mot 1.34e+03 cav 1.03 (off) 18.8s
+it   7 beta   32 J  12.6171 vol 0.0802 (dil 0.1886 g +0.092) grey  1.5% ch 0.100 worst max thrust 13.0 N on the mot 1.34e+03 cav 1.03 (off) 17.2s
+it   8 beta   32 J  12.6212 vol 0.0801 (dil 0.1881 g +0.089) grey  1.5% ch 0.100 worst max thrust 13.0 N on the mot 1.34e+03 cav 1.03 (off) 17.7s
+it   9 beta   32 J  12.6256 vol 0.0801 (dil 0.1876 g +0.086) grey  1.5% ch 0.100 worst max thrust 13.0 N on the mot 1.34e+03 cav 1.03 (off) 19.2s
+it  10 beta   32 J  12.6321 vol 0.0800 (dil 0.1872 g +0.084) grey  1.5% ch 0.100 worst max thrust 13.0 N on the mot 1.34e+03 cav 1.03 (off) 18.1s
+layout: connectivity 20.00 (limit 20.0); hottest body 2 at 21.64
+it  11 beta   32 J  12.6379 vol 0.0799 (dil 0.1869 g +0.084) grey  1.5% ch 0.100 worst max thrust 13.0 N on the mot 1.34e+03 cav 1.04 (off) 17.4s
+it  12 beta   32 J  12.6434 vol 0.0798 (dil 0.1868 g +0.084) grey  1.5% ch 0.100 worst max thrust 13.0 N on the mot 1.34e+03 cav 1.04 (off) 17.9s
+it  13 beta   32 J  12.6446 vol 0.0797 (dil 0.1867 g +0.083) grey  1.5% ch 0.100 worst max thrust 13.0 N on the mot 1.34e+03 cav 1.05 (off) 17.3s
+it  14 beta   32 J  12.6490 vol 0.0796 (dil 0.1866 g +0.083) grey  1.5% ch 0.100 worst max thrust 13.0 N on the mot 1.34e+03 cav 1.04 (off) 19.3s
+it  15 beta   32 J  12.6621 vol 0.0794 (dil 0.1865 g +0.082) grey  1.5% ch 0.100 worst max thrust 13.0 N on the mot 1.34e+03 cav 1.03 (off) 17.9s
+layout: stopped (grey) at it 15, beta 32, 273 s
+layout: beta 32 done: eroded design 2 bodies, main 95.0%; drawn bodies outside the main body: 1
+layout done: 3777 s, peak 1.923456 GB
+build: organic surface at pitch 0.307 mm (x7), skins 9.89 cm3, field 18.35 cm3, in env - cuts 15.92 cm3 (layout 15.92, level offset +0.060 mm), fillet 2.5 mm, rims 1.0 mm, mesh 257,184 faces, 64 s
+build: 3 shells, volumes [15372.1, 510.5, -0.0] mm3; dropped specks []; sealed cavities filled [0.0] mm3
+audit: memory: build before the export cleanup: estimated peak 1.9 GB (held 0.47, gate 0.4, mesh 1.44) for a 57.6 x 65.7 x 37.0 mm part (10 M gate cells at 0.25 mm, 257,184 faces; held + the larger of gate and mesh, one after the other), limit 14 GB
+build: export cleanup: nothing to remove (10 s)
+build: export: 166,336 -> 166,336 faces, 0 degenerate + 0 folded faces dropped, 2 caps split (2 left), 0 shell(s) dropped [], 2 body(ies), first pass {'degenerate': 480, 'folded': 74, 'caps_split': 119, 'caps_left': 12, 'watertight': True, 'faces': 223410, 'n_dropped_shells': 1, 'dropped_shells': [{'faces': 4, 'mm3': 0.0, 'closed': True}]}, simplified 0.005 mm, watertight
+audit: memory: build before the export cleanup: measured peak 1.43 GB (estimate 1.91 GB)
+audit: memory: build before the solid check: estimated peak 0.9 GB (held 0.53, gate 0.4, mesh 0.0) for a 57.6 x 65.7 x 37.0 mm part (10 M gate cells at 0.25 mm; held + the larger of gate and mesh, one after the other), limit 14 GB
+audit: memory: build before the solid check: measured peak 1.74 GB (estimate 0.93 GB)
+solid check: FAIL {"bodies_plain": 2, "specks_plain": 0, "bodies_eroded": 2, "eroded_volumes_mm3": [8857.4, 189.8], "sealed_voids": [], "inner_shells": [], "necks": [{"neck_under_mm": 1.8, "blob_thick_mm": 3.9, "joint_mm2": 0.0, "blob_mm3": 189.8, "at": [136.6, 112.3, -42.9]}], "drawn_not_in_main": [{"body": "0", "share": 0.962, "erode_mm": 0.9, "at": [136.6, 112.3, -42.9], "mm3": 189.77}, {"body": "0.97", "share": 0.0, "erode_mm": 1.0, "at": [136.6, 112.2, -42.9], "mm3": 133.53}], "thin_walls": [{"kind": "wall", "thick_mm": 1.12, "core_mm3": 2.44, "at": [138.7, 139.1, -52.9], "span": [2.3, 1.1, 0.1], "mm3": 17
+function check: {'skin_mm3': 4485.4, 'skin_missing_mm3': 0.0, 'in_cuts_mm3': 0.0, 'outside_env_mm3': 0.0, 'ok': True}
+strength: 68 cells of the built part are joined to no support at h 2.15 (a feature under the cell size): left out
+strength: worst index 1.22 in 'landing corner hit 35 g on XB7 alone, dir (+0.93 -0.00 -: 40.7 cm (moment_j: RC-T7)' at [122.4, 123.0, -53.1]
+render failed: No module named 'matplotlib'
+RESULT {"name": "pod1", "solid_ok": false, "mass_g": 19.54, "worst": 1.222, "function_ok": true, "bodies": 2}
+STRENGTH FAIL: the hold was released for the gate and the built index 1.22 in 'landing corner hit 35 g on XB7 alone, dir (+0.93 -0.00 -: 40.7 cm (moment_j: RC-T7)' is over max_worst 0.736
+early check vs final: 1.34 after beta 4 -> 1.22 built (ratio 1.09)
+SUMMARY {"part": "pod1", "name": "motor pod 1", "pas": "pass1", "tag": "light", "gen_scale": 0.6, "smoke": false, "h": 2.15, "backend": "direct", "caps": {"min_stage": 6, "max_stage": 15, "hold_stage": 20}, "time_limit_s": 8324.0, "gen_cm3": 4.23, "setup_hash": "36ff7e845fb5", "fmm_path": "scipy_edt_fallback", "factor": "splu (scipy; pypardiso not installed)", "print_down_drone": [0.0, 0.0, -1.0], "status": "hold_released_fail", "fail": "the hold was released for the gate and the built index 1.22 in 'landing corner hit 35 g on XB7 alone, dir (+0.93 -0.00 -: 40.7 cm (moment_j: RC-T7)' is over max_worst 0.736", "engine_solid_ok": false, "mass_drawn_g": 20.06, "mass_engine_g": 19.54, "worst_topo": 1.222, "worst_topo_case": "landing corner hit 35 g on XB7 alone, dir (+0.93 -0.00 -: 40.7 cm (moment_j: RC-T7)", "worst_drawn": 0.736, "worst_drawn_case": "landing one foot XB7 tilt 30: 56.3 cm (spring capacity: velcro pack: up the two strap )", "total_s": 3909, "peak_gb": 1.923456, "peak_rss_gb": 1.83, "iterations": 0, "gate": {"gate": {"ok": false, "line": "/home/user/nox/.claude/worktrees/agent-a48e6d52963615620/duet/overseer/topo_runs/pod1/pass1_light/pod1.stl FAIL {'bodies_plain': 2, 'bodies_eroded': 2, 'eroded_volumes_mm3': [8857.3, 189.8], 'necks': [{'neck_under_mm': 1.8, 'blob_thick_mm': 3.9, 'joint_mm2': 0.0, 'blob_mm3': 189.8, 'at': [136.6, 112.3, -42.9]}], 'drawn_not_in_main': [], 'thin_walls': [{'kind': 'wall', 'thick_mm': 1.12, 'core_mm3': 2.44, 'at': [138.7, 139.1, -52.9], 'span': [2.3, 1.1, 0.1]}], 'acute_edges': 3, 'ok': False}"}, "wall2": {"ok": false, "line": "/home/user/nox/.claude/worktrees/agent-a48e6d52963615620/duet/overseer/topo_runs/pod1/pass1_light/pod1.stl FAIL {'bodies_plain': 2, 'bodies_eroded': 3, 'eroded_volumes_mm3': [7933.8, 133.5, 3.5], 'necks': [{'neck_under_mm': 1.8, 'blob_thick_mm': 3.9, 'joint_mm2': 0.0, 'blob_mm3': 189.8, 'at': [136.6, 112.3, -42.9]}], 'drawn_not_in_main': [], 'thin_walls': [{'kind': 'wall', 'thick_mm': 1.12, 'core_mm3': 3.02, 'at': [138.8, 139.2, -53.0], 'span': [2.4, 1.0, 0.1]}], 'acute_edges': 4, 'ok': False}"}}, "print_extent_mm": [57.6, 65.7, 37.0], "mass_topo_g": 19.22, "accepted": false}
