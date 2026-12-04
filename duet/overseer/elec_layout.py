@@ -40,25 +40,76 @@ SPK = dict(
     dimM="nox/dimensions.md M", parts="nox/parts-list.md")
 
 # ---------------------------------------------------------------- the levels (C unless tagged)
-FLOOR_Z0 = -86.0          # core bottom (row 27, M)
+CORE_DZ = 10.0            # DEFAULT (4 Dec, the balanced V2 pack's front 27 in the core's Pi bay): the core's floor 10 up so the pack's front
+                          # tucks under it (floor 4 clear, its rear hubs 2 clear); alternative: the L2 and the nose about 75 forward to
+                          # balance the pack behind the core (75 longer). 9 (the first figure) left the rear floor hubs 0.5 into the pack
+FLOOR_Z0 = -86.0 + CORE_DZ  # core bottom (row 27 -86, M, raised CORE_DZ)
 FLOOR_T = 4.0             # floor bars 4 thick (his FLOOR_T, core_v4)
-PI_POST = 4.0             # Pi posts 4 over the floor: board underside 8 over the floor's bottom (his Z_PI = FLOOR_T + PI_POST)
-Z_PI = FLOOR_Z0 + FLOOR_T + PI_POST                     # -78
-PI_X0 = -57.0             # the Pi's ports edge (aft, his), C: as far back as the wash-free square lets the ports block go
+PI_POST = 8.5             # Pi posts 8.5 over the floor (his 4: Z_PI = FLOOR_T + PI_POST). DEFAULT (4 Dec): the turned Pi's plugs pass over
+                          # the head ties' sockets at the core's front floor (CH, collars 9.4 over their node), 2 clear; alternative: his
+                          # 4 with CH under the floor (its hub then meets the flow clip's flange)
+Z_PI = FLOOR_Z0 + FLOOR_T + PI_POST                     # -63.5
+PI_DIR = 1.0              # the way the ports face (+1 forward). DEFAULT (4 Dec): his ports face aft, but the pack's carrier now ends 3 behind
+                          # the core, in the plugs' room; turned 180 on its posts the plugs have their 40 inside the core's front (through a
+                          # window in its front wall). Alternative: ports aft with the carrier's hubs and ties 40 behind the core (the L2's
+                          # far ties lose their arm)
+PI_X0 = 40.0              # the Pi's ports edge (C): the cooler's rear end 8 inside the core's rear face, clear of the carrier's KC / KM
+                          # sockets that reach into it; the rear holes' drivers 4 ahead of the top ring's rear rail
 PI_L, PI_W, PI_T = 85.0, 56.0, 1.6                      # spec
-PI_HOLES = [(PI_X0 + 23.5 + dx, sy * 24.5) for dx in (0.0, 58.0) for sy in (1, -1)]   # spec: 58 x 49, 23.5 from the ports edge
+PI_HOLES = [(PI_X0 - PI_DIR * (23.5 + dx), sy * 24.5) for dx in (0.0, 58.0) for sy in (1, -1)]   # spec: 58 x 49, 23.5 from the ports edge
 COOL = (63.5, 42.5, 13.7)                               # Active Cooler (spec)
 PORTS = (22.0, 53.0, 16.0)                              # USB-A / RJ45 block over the board (spec 16 tall; footprint E), 2 past the edge (E)
-SHELF_Z0, SHELF_T = -58.0, 3.0                          # shelf: 2.4 over the Pi's ports, 4.7 over the cooler (C); 3.0 printed (his plate is 1.6 carbon)
-SHELF_TOP = SHELF_Z0 + SHELF_T                          # -55
+PLUG_ROOM = 40.0                                        # the plugs' room ahead of the ports (C; USB-A and RJ45 plugs with their boots and bend, E)
+
+
+def pi_box(name):
+    """the Pi's envelopes (lo, hi): board, cooler (over the SoC end, 2 past it), ports (2 past the ports edge), plugs (PLUG_ROOM ahead
+    of the ports, 1 wider and 0.5 over and under the jacks: the access path every used cable needs)"""
+    d = PI_DIR; xe = PI_X0; xs = PI_X0 - d * PI_L; zb = Z_PI + PI_T
+
+    def bx(a, b, w, z0, z1):
+        return [min(a, b), -w / 2, z0], [max(a, b), w / 2, z1]
+    if name == "board":
+        return bx(xs, xe, PI_W, Z_PI, zb)
+    if name == "cooler":
+        return bx(xs - d * 2.0, xs - d * 2.0 + d * COOL[0], COOL[1], zb, zb + COOL[2])
+    if name == "ports":
+        return bx(xe + d * 2.0, xe + d * 2.0 - d * PORTS[0], PORTS[1], zb, zb + PORTS[2])
+    if name == "plugs":
+        return bx(xe + d * 2.0, xe + d * (2.0 + PLUG_ROOM), PORTS[1] + 2.0, zb - 0.5, zb + PORTS[2] + 0.5)
+    raise KeyError(name)
+SHELF_Z0, SHELF_T = Z_PI + PI_T + PORTS[2] + 2.4, 3.0   # shelf: 2.4 over the Pi's ports, 4.7 over the cooler (C); 3.0 printed (his plate is 1.6 carbon)
+SHELF_TOP = SHELF_Z0 + SHELF_T                          # -40.5
 STACK_P = 30.5                                          # FC stack pattern (spec), Ø4 board holes
 STANDOFF = 3.0                                          # his nylon standoff nut under the bottom board (core_v4 STANDOFF, E)
 PB = (60.0, 60.0, 10.0)                                 # power board keep-out (Spark 4 Dec 01:02Z: bigger round the edges; E)
 SPACER, GROM = 10.0, 1.0                                # M3 nylon standoff between the power board and the FC (E, set by the board's 10 keep-out + 2) + the FC's grommet (his GROM)
 FC = (36.0, 36.0, 8.0)                                  # MicoAir743-Lite (spec)
 NUT_H = 4.0                                             # M3 nylon nut (E)
-Z_PB = SHELF_TOP + STANDOFF                              # -52
-Z_FC = Z_PB + 1.6 + SPACER + GROM                        # -39.4 (FC board underside)
+# the shelf's items (C; 4 Dec, the turned Pi and the raised core), each 2.0 or more off the others and the power board's keep-out:
+# the UBEC in its front bay (1 behind the front wall's inner face), the RX on its side in the front bay's -y strip (16 x 6 x 12, 2.0
+# off the UBEC, antennas out the open -y side); behind the power board, between the board's keep-out (x -30) and the core's rear
+# posts, the cap (+y) and the switch (-y) along y, both inside the Pi's rear screws' driver holes (y +-21 to +-28: the Pi's screws
+# stay reachable with them in place). Each: (x, y) low, high, height, the zip tie's slots at the "x" or "y" ends
+GPIO_5V = (8.4, 3.5)                                    # the GPIO's 5 V pins (2, 4) from the board's SoC end and its edge (spec, E)
+SHELF_ITEMS = {"UBEC 5 V": ((33.0, -24.0), (53.0, 24.0), 9.0, "x"), "RX XR2": ((33.0, -32.0), (49.0, -26.0), 12.0, "x"),
+               "ESC cap": ((-42.0, 1.0), (-32.0, 21.0), 10.0, "x"), "light switch": ((-42.0, -21.0), (-32.0, -1.0), 10.0, "x")}
+BUCK_SINK = 1.5                                         # the buck sits 1.5 into the floor (a pocket, 2.5 floor left under it): 2.0 under the Pi
+
+
+def shelf_box(name):
+    lo, hi, h, _ = SHELF_ITEMS[name]
+    return [lo[0], lo[1], SHELF_TOP], [hi[0], hi[1], SHELF_TOP + h]
+
+
+def tie_slots(name):
+    """the zip tie's two slots through the shelf for a shelf item (lo, hi pairs): at its two x (or y) ends, 1.3 off its edges"""
+    lo, hi, _, ax = SHELF_ITEMS[name]; xc, yc = (lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2
+    if ax == "x":
+        return [((x - 0.8, yc - 1.6), (x + 0.8, yc + 1.6)) for x in (lo[0] - 1.3, hi[0] + 1.3)]
+    return [((xc - 1.6, y - 0.8), (xc + 1.6, y + 0.8)) for y in (lo[1] - 1.3, hi[1] + 1.3)]
+Z_PB = SHELF_TOP + STANDOFF                              # -37.5
+Z_FC = Z_PB + 1.6 + SPACER + GROM                        # -24.9 (FC board underside)
 STUDS = [(sx * STACK_P / 2, sy * STACK_P / 2) for sx in (1, -1) for sy in (1, -1)]
 FLOW = (21.6, 16.0, 6.5)                                # MicoAir MTF-02P (spec)
 FLOW_C = (56.0, 0.0)                                    # C: under the floor's front, behind the wash edge
@@ -116,29 +167,32 @@ def layout():
         d.update(kw); P.append(d)
 
     # --- floor level: the Pi (his posts), the buck bay ahead of it, the flow clip under the floor's front
-    x1 = PI_X0 + PI_L
-    add("Pi 5 board", box([PI_X0, -PI_W / 2, Z_PI], [x1, PI_W / 2, Z_PI + PI_T]), 46.0, "spec 85 x 56 x 1.6",
-        "4 posts Ø7 x 4 on the floor bars (board underside 8 over the floor's bottom), Ø2.2 x 4 pilots, 4 x M2.5 x 5 self-tapping from "
+    add("Pi 5 board", box(*pi_box("board")), 46.0, "spec 85 x 56 x 1.6",
+        "4 posts Ø7 x 8.5 on the floor bars (board underside 12.5 over the floor's bottom), Ø2.2 x 4 pilots, 4 x M2.5 x 5 self-tapping from "
         "above through Ø7 driver holes in the shelf; the Pi slides in from the side over the posts (3.2 over the posts' tops to the "
         "shelf, cooler on) before the power board goes on",
         "Ø7 posts, board 8 over the plate, M2.5 self-tapping into Ø2.2 x 4 from above (core_v4 PI_POST, Z_PI; core_coupons_v1)",
         "4 x M2.5 x 8 F-F standoffs screwed up from below through Ø12 pads, board 12 over the floor",
-        "same", "his posts, pilots and screws; his top plate was off for the screws, here the shelf has Ø7 driver holes",
-        "5 V in on the GPIO 5 V pins (+y edge) from the UBEC; USB-A / RJ45 aft in the open (USB stick boot, the FC USB, the cameras, "
-        "the L2's Ethernet); microSD at the front end, not reached (boots from the stick, his DEFAULT)",
+        "changed", "his posts (8.5 tall: the turned Pi's plugs clear the head ties' sockets), pilots and screws; turned 180 (ports "
+        "forward); his top plate was off for the screws, here the shelf has Ø7 driver holes",
+        "5 V in on the GPIO 5 V pins (-y edge, turned: the open side) from the UBEC; USB-A / RJ45 forward through the core's front "
+        "window (USB stick boot, the FC USB, the cameras, the L2's Ethernet); microSD at the aft end, not reached (boots from the "
+        "stick, his DEFAULT)",
         screws=[dict(name=f"Pi M2.5 x 5 self-tap {k}", seat=[x, y, Z_PI + PI_T], axis=[0, 0, 1], d_tool=5.0, length=150.0,
                      stage=3, tool="screwdriver through the shelf's Ø7 hole") for k, (x, y) in enumerate(PI_HOLES)],
         holes=[list(h) for h in PI_HOLES])
-    add("Pi Active Cooler", box([x1 - COOL[0] + 2.0, -COOL[1] / 2, Z_PI + PI_T], [x1 + 2.0, COOL[1] / 2, Z_PI + PI_T + COOL[2]]),
+    add("Pi Active Cooler", box(*pi_box("cooler")),
         9.0, "spec 63.5 x 42.5 x 13.7", "on the Pi (its own clips)", "over the SoC end of the board (core_v4 COOL_X)",
         "the same", "same", "", "fan lead to the Pi's fan header", parent="Pi 5 board")
-    add("Pi ports (USB-A / RJ45)", box([PI_X0 - 2.0, -PORTS[1] / 2, Z_PI + PI_T], [PI_X0 - 2.0 + PORTS[0], PORTS[1] / 2, Z_PI + PI_T + PORTS[2]]),
+    add("Pi ports (USB-A / RJ45)", box(*pi_box("ports")),
         0.0, "spec 16 tall; footprint E", "on the Pi", "aft, in the open (core_v4 access: plugs aft)", "forward",
-        "same", "his ports aft: the plugs and the boot stick reach from behind the core", "plugs aft, 40 of plug room behind (to the carrier)",
+        "turned", "his ports aft; turned forward (DEFAULT) since the pack's carrier ends 3 behind the core", "plugs forward, 40 of plug room "
+        "ahead through the core's front window (the access path, checked with the pack and carrier in)",
         parent="Pi 5 board")
-    zf = FLOOR_Z0 + FLOOR_T
+    zf = FLOOR_Z0 + FLOOR_T - BUCK_SINK
     add("buck 12 V", box([33.0, -10.0, zf], [49.0, 10.0, zf + 8.0]), 6.0, "E 20 x 16 x 8 (bay 24 x 18 x 10; model open)",
-        "in a bay on the floor ahead of the Pi (x 32 to 50 between 2.0 rails), VHB tape under it and one zip tie over it through the floor",
+        "in a bay on the floor under the Pi's front (x 32 to 50 between 2.0 rails), sunk 1.5 into the floor (2.0 under the board), VHB "
+        "tape under it and one zip tie over it through the floor",
         "UBEC + buck bays ahead of the Pi on the hub deck, zip ties, no screws (core_v4 BUCK_BAY 24 x 18 x 10)",
         "on the shelf between 2.0 rims, a zip tie", "same", "his bay and ties, on the floor ahead of the Pi as his",
         "in: the power board's battery pads (up the shelf's front edge); out 12 V: forward to the L2 (with the L2 cable up the head) "
@@ -186,20 +240,25 @@ def layout():
         "ESC signal to the power board", screws=[
             dict(name=f"FC nylon nut {k}", seat=[x, y, Z_FC + 1.6 + NUT_H], axis=[0, 0, 1], d_tool=8.0, length=150.0, stage=5,
                  tool="nut driver from above") for k, (x, y) in enumerate(STUDS)])
-    add("UBEC 5 V", box([35.0, -24.0, SHELF_TOP], [55.0, 24.0, SHELF_TOP + 9.0]), 15.0, "E 48 x 20 x 9 (any 5 V 5 A, 43-50 x 17-25 x 7-10)",
-        "in a bay on the shelf's front (x 33 to 57, y +-25, 2.0 rails), VHB tape under it and one zip tie over it through the shelf",
+    add("UBEC 5 V", box(*shelf_box("UBEC 5 V")), 15.0, "E 48 x 20 x 9 (any 5 V 5 A, 43-50 x 17-25 x 7-10)",
+        "in a bay on the shelf's front (x 31 to 55, y +-24, 2.0 rails), VHB tape under it and one zip tie over it through the shelf",
         "bay ahead of the Pi on the hub deck, zip ties, no screws (core_v4 UBEC_BAY)", "on edge between 2.0 rims, a zip tie",
         "same", "his bay mount; crosswise (his along x): the Duet's wash-free square is short along x",
-        "in: the power board's front edge; out 5 V: down the shelf's front edge to the Pi's GPIO 5 V (+y edge), 120 mm (E)")
-    add("ESC cap", box([-52.0, -5.0, SHELF_TOP], [-32.0, 5.0, SHELF_TOP + 10.0]), 5.0, "E Ø10 x 20 (470 µF 35 V)",
-        "lying on the shelf behind the power board, soldered on its battery pads (a zip tie over it through the shelf)",
+        "in: the power board's front edge; out 5 V: down the shelf's -y edge to the Pi's GPIO 5 V (-y edge, turned), 120 mm (E)")
+    add("ESC cap", box(*shelf_box("ESC cap")), 5.0, "E Ø10 x 20 (470 µF 35 V)",
+        "lying on the shelf behind the power board along y (+y side, inside the Pi's rear screw hole), soldered on its battery pads (a "
+        "zip tie over it through the shelf)",
         "lying on the top plate behind the ESC, on the battery leads (core_v4 CAP)", "two saddles with a zip tie each",
-        "same", "his", "its legs on the power board's battery pads")
-    add("RX XR2", box([-51.0, 9.0, SHELF_TOP], [-39.0, 25.0, SHELF_TOP + 6.0]), 2.0, "spec 16 x 12 x 6",
-        "taped on the shelf behind the stack and zip-tied through it", "taped / zip-tied through the top plate beside the stack (core_v4 RX_TP)",
-        "between 2.0 rims, a zip tie", "same", "his", "UART + 5 V to the FC; antennas out the core's rear corner, away from the props")
-    add("light switch", box([-50.0, -27.0, SHELF_TOP], [-40.0, -7.0, SHELF_TOP + 10.0]), 3.0, "E 10 x 20 x 10 (to buy)",
-        "VHB and a zip tie through the shelf, lever aft (reached from behind the core)", "none (his Overseer has no light switch)",
+        "moved", "his place; to the +y side, along y, clear of the Pi's rear screw hole",
+        "its legs on the power board's battery pads")
+    add("RX XR2", box(*shelf_box("RX XR2")), 2.0, "spec 16 x 12 x 6",
+        "on its side (16 x 6 x 12) in the shelf's front -y strip beside the UBEC, taped and zip-tied through the shelf",
+        "taped / zip-tied through the top plate beside the stack (core_v4 RX_TP)",
+        "between 2.0 rims, a zip tie", "moved", "his mount; on its side in the front bay's -y strip (the rear bay holds the cap and the "
+        "switch between the Pi's screw holes)", "UART + 5 V to the FC; antennas out the open -y side, away from the props")
+    add("light switch", box(*shelf_box("light switch")), 3.0, "E 10 x 20 x 10 (to buy)",
+        "VHB and a zip tie through the shelf (-y side, inside the Pi's rear screw hole), lever toward the open -y side (11 in from the "
+        "shelf's edge)", "none (his Overseer has no light switch)",
         "between 2.0 rims, a zip tie", "same", "as row 27 (the Duet's own part)",
         "12 V in from the buck; out to the two LED strips (a lead up each front diagonal)")
 

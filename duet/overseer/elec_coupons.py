@@ -27,7 +27,7 @@ from duet.overseer.design import SOCKET_FX                      # noqa: E402
 
 OUT = os.path.join(HERE, "coupons")
 KEEP = {"06_xt60w_pocket.stl": dict(
-            name="XT60W pocket (pack carrier, kept from row 27)", material="pctg",
+            name="XT60W pocket (V2: the core floor's sleeve, same pocket as row 27)", material="pctg",
             checks="The Amass XT60W-M's body slides into the 8.7 x 16.1 sleeve 7.5 deep from below (a dry fit first, then J-B Weld), "
                    "its solder cups up through the 6 x 12 window, and the pack's XT60W-F pushes up onto it.",
             mates="Amass XT60W-M (on hand), the pack's XT60W-F", same="Duet carrier (his pack sits in the latch receiver: open question)",
@@ -75,7 +75,7 @@ def c_stack():
     cuts = [cyl_z(sx * P, sy * P, -1, t + 1, 1.7) for sx in (1, -1) for sy in (1, -1)]
     m = G.diff(G.union(body), cuts)
     return m, dict(
-        key="stack_shelf", name="FC stack shelf: 30.5 studs and the power board keep-out", material="pctg_cf",
+        key="stack_shelf", name="FC stack shelf: 30.5 studs and the power board keep-out", material="pctg",
         checks="4 x M3 x 30 go up through the Ø3.4 holes on the 30.5 square from below (the 3.0 shelf), a 3.0 M3 nylon standoff nut "
                "on each, then the power board (60 x 60 E) drops on the studs between the four corner posts (1.0 play a side), a 10 "
                "M3 nylon standoff on each stud, the FC on its grommets, 4 x M3 nylon nuts. Tells you: the pattern, the stud length "
@@ -89,8 +89,8 @@ def c_stack():
 
 
 def c_pi():
-    """02: his Pi posts: Ø7 x 4 over a 4 floor (board 8 over the floor's bottom), Ø2.2 x 4 pilots, on the 58 x 49, Ø12 root pads,
-    6 x 4 floor bars round the rectangle"""
+    """02: his Pi posts, V2 8.5 tall (his 4): Ø7 x 8.5 over a 4 floor (board 12.5 over the floor's bottom), Ø2.2 x 4 pilots, on the
+    58 x 49, Ø12 root pads, 6 x 4 floor bars round the rectangle"""
     ft, ph = EL.FLOOR_T, EL.PI_POST
     hx, hy = 58.0 / 2, 49.0 / 2
     pts = [(sx * hx, sy * hy) for sx in (1, -1) for sy in (1, -1)]
@@ -99,12 +99,13 @@ def c_pi():
     cuts = [cyl_z(x, y, ft + ph - 4.0, ft + ph + 1, 1.1, seg=24) for x, y in pts]
     m = G.diff(G.union(body), cuts)
     return m, dict(
-        key="pi_posts", name="Pi 5 posts (his)", material="pctg_cf",
-        checks="The Pi 5 sits on the four Ø7 posts on its 58 x 49 holes, its underside 8 over the floor's bottom, and 4 x M2.5 x 5 "
-               "self-tapping go in from above into the Ø2.2 x 4 pilots (3.4 of thread). Check the parts under the board clear the "
-               "4 of room over the floor bars, and the screws bite without splitting the posts.",
+        key="pi_posts", name="Pi 5 posts (his)", material="pctg",
+        checks="The Pi 5 sits on the four Ø7 posts on its 58 x 49 holes, its underside 12.5 over the floor's bottom (posts 8.5, his "
+               "4: the turned Pi's plugs pass over the head ties' sockets), and 4 x M2.5 x 5 self-tapping go in from above into the "
+               "Ø2.2 x 4 pilots (3.4 of thread). Check the posts stand without wobble and the screws bite without splitting them.",
         mates="Raspberry Pi 5, 4 x M2.5 x 5 self-tapping (pan head)",
-        same="his posts, pilots and screws (core_v4 PI_POST, core_coupons_v1); the real floor has Ø7 driver holes in the shelf over them",
+        same="his posts, pilots and screws (core_v4 PI_POST, core_coupons_v1), 8.5 tall in place of his 4; the real floor has Ø7 driver "
+             "holes in the shelf over them",
         dims=[dim("Raspberry Pi 5", "mounting holes 58 x 49, Ø2.7", 58.0, "nox/dimensions.md M (Pi 5)", "spec"),
               dim("Raspberry Pi 5", "parts under the board (microSD), the posts give 4", 1.5, "nox/overseer/core_v4.py", "E"),
               dim("M2.5 self-tapping", "pilot Ø2.2 x 4 in the print", 2.2, "nox/overseer/core_v4.py PI_POST (his DEFAULT)", "E")])
@@ -179,7 +180,7 @@ def c_flow_bosses():
     cuts = [cyl_z(0, sy * 17.0, -1, h + 1, 2.0, seg=32) for sy in (1, -1)]
     m = G.diff(G.union(body), cuts)
     return m, dict(
-        key="flow_bosses", name="Flow bosses (the floor's two Ø12 x 6.5)", material="pctg_cf",
+        key="flow_bosses", name="Flow bosses (the floor's two Ø12 x 6.5)", material="pctg",
         checks="Press a Ruthex M3 x 5.7 into each Ø4.0 hole from the boss top (flush); the flow clip (coupon 05) goes under the bar "
                "and 2 x M3 x 10 come up through its 3.0 flange and the boss into the inserts (about 6 of thread).",
         mates="2 x Ruthex M3 x 5.7, flow clip (coupon 05), 2 x M3 x 10",
@@ -189,8 +190,8 @@ def c_flow_bosses():
 
 def c_ties():
     """08: the zip-tie bays: a 3.0 strip with a slot pair across each body (slots 1.5 outside it) and his 2.0 rails at the UBEC and
-    buck bays: UBEC (bay 24), buck (18), RX (12), cap (10), switch (10)"""
-    bays = [("UBEC", 24.0, True), ("buck", 18.0, True), ("RX", 12.0, False), ("cap", 10.0, False), ("switch", 10.0, False)]
+    buck bays: UBEC (bay 24), buck (18), RX (16: on its side, the tie over its length, V2), cap (10), switch (10)"""
+    bays = [("UBEC", 24.0, True), ("buck", 18.0, True), ("RX", 16.0, False), ("cap", 10.0, False), ("switch", 10.0, False)]
     t, W = 3.0, 14.0
     x = 0.0; body, cuts, at = [], [], []
     for nm, w, rails in bays:
@@ -209,7 +210,7 @@ def c_ties():
         x = x1 - 1.0                                                       # bays overlap 1.0: one piece
     m = G.diff(G.union(body), cuts)
     return m, dict(
-        key="tie_slots", name="Zip-tie bays: UBEC, buck, RX, cap, switch", material="pctg_cf",
+        key="tie_slots", name="Zip-tie bays: UBEC, buck, RX, cap, switch", material="pctg",
         checks="Each body lies on the strip over its slot pair (VHB under it on the real shelf) and a 3.6 zip tie goes up one slot, "
                "over the body and down the other; the UBEC (bay 24) and the buck (bay 18) sit between their 2.0 rails. Tells you the "
                "slot size for your ties and whether each bay is wide enough for the part you have.",
@@ -227,10 +228,11 @@ def c_ties():
 def c_socket():
     """09: the slide-in sockets as every Overseer node will have them (Spark 4 Dec 6:50 PM): bores 6.2 and 3.2, each upright and
     lying (as a node prints them), a 0.6 x 45 deg lead-in at the mouth, a Ø1.0 air escape from the bore's floor out through the
-    collar, no injection port; lying ones +0.1 with the teardrop roof (SOCKET_FX). Walls the row 27 sections' (3.1 / 2.4): the wall
-    sizing waits for the cage baseline"""
+    collar, no injection port; lying ones +0.1 with the teardrop roof (SOCKET_FX). Sizes the V2's (row 29) deepest, on its landing
+    path (1.5 x deep, walls 3.0): 6.2 x 27 (a 6 x 4 tie's 18 x 1.5) and 3.2 x 22.5 (a 3 mm rod's 15 x 1.5); the shallower ones
+    (6.2 x 12 / 18, 3.2 x 9 / 13.5) slide the same bore a shorter way"""
     F = SOCKET_FX
-    rows = [("6.2", 3.1, 3.1, 18.0), ("3.2", 1.6, 2.4, 15.0)]
+    rows = [("6.2", 3.1, 3.0, 27.0), ("3.2", 1.6, 3.0, 22.5)]
     base_t = 3.0
     body, cuts = [], []
     xs = 0.0
@@ -381,7 +383,7 @@ def readme(J):
     L += ["", f"Total {J['total_g']} g, about {J['total_min_E']:.0f} min (E).", "", "## Print order (fastest first)", ""]
     for k, r in enumerate(sorted(J["coupons"], key=lambda r: r["print_time_min_E"]), 1):
         L.append(f"{k}. {r['num']} {r['name']} ({r['material_label']}, {r['print_time_min_E']:.0f} min)")
-    L += ["", "Print together: 05 + 05b (the clip bolts to the bosses). PCTG-CF (01, 02, 05b, 07, 08) needs the hardened nozzle.", "",
+    L += ["", "Print together: 05 + 05b (the clip bolts to the bosses). PCTG-CF (07, the motor plate) needs the hardened nozzle; the rest is PCTG (V2: no CF on the core).", "",
           "## Same as his, or changed", "", "| # | Mount | vs his Overseer |", "|---|---|---|"]
     for r in J["coupons"]:
         L.append(f"| {r['num']} | {r['name']} | {r['same_as_his']} |")
