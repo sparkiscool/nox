@@ -351,7 +351,8 @@ def build_coupons():
     # neck depth (in the core the tray's ribs and bars under it join them), so the coupon stands on a 2.0 base under the floor,
     # coupon only: nothing of the fit is below the floor.
     variants = []
-    for xa_, xb_ in ((rbox[0][0] - 6.0, rbox[1][0] + 6.5), (rbox[0][0] - 6.0, rbox[1][0] + 9.5)):
+    # (step 27: the pack 15.5 forward and the core giving way to it left a 2.0 slab on 1.5 necks at both ends; more ends tried)
+    for xa_, xb_ in [(rbox[0][0] - 6.0, rbox[1][0] + e) for e in (6.5, 9.5, 3.5, 12.5, 15.5, 18.5)]:
         region = G.box([xa_, -cy - 1.0, z0], [xb_, cy + 1.0, flo[2] + 0.5])
         base = G.box([xa_, -cy, z0 - 2.0], [xb_, cy, z0 + 0.01])
         variants.append((f"x {xa_:g} to {xb_:g}, on a 2.0 base under the floor", G.union([intersect(core_m, region), base])))
@@ -551,7 +552,7 @@ def build_coupons():
         cut="the whole part",
         dims=[dim("usmile LED head light", "O11 x 26, 5 g", 11.0, SRC["maker"] + " (usmile listing)", "E"),
               dim("carbon tube 3.0 x 1.5", "outside diameter", 3.0, SRC["tube3"], "spec")]))
-    out = [c for c in out if c.get("solid") is not None]
+    out = [c for c in out if not ("solid" in c and c["solid"] is None)]   # only a coupon whose part is gone (the LED clips, step 27)
 
     # 12 / 13 a bumper node and its dome from this build: the node that the most domes' file is used by
     dome_rows = [r for r in a["parts"] if r["name"].startswith("dome ")]
@@ -794,9 +795,13 @@ def main():
         fn = f"{num[c['key']]}_{c['key']}.stl"
         path = os.path.join(OUT, fn)
         tried = []
+        whole_down = None                         # a whole part prints as the part does (its print_down), not on its own pick
+        if c["parent"] and c.get("cut") == "the whole part":
+            pd0 = rows.get(c["parent"], {}).get("print_down")
+            whole_down = np.asarray(pd0, float) if pd0 else None
         for label, solid in c.get("variants") or [(None, c["solid"])]:   # the first cut that passes the gate is kept
             t = to_tm(solid)
-            m, n_down, area = orient(t)
+            m, n_down, area = orient(t, down=whole_down)
             m.export(path)
             verdict, info = solid_check(path)
             tried.append(dict(variant=label, solid_check=verdict, info=info) if label else None)

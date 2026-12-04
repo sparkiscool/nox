@@ -6,7 +6,7 @@ bumper worker's spec, duet/bumpers/interface.json v2 ("face", "insert", "scout")
 Frame of every function here: the node centre at the origin, z the bumper axis (away from the drone).
 
 The face: a flat floor at z_f (r <= floor_r 6.5), a 45 deg cone up and out to the face edge (r 8.5) at z_b = z_f + 2.0, the
-pedestal's side straight down 1.0 and a 45 deg cone in to the node body; a Ruthex M3 insert under the floor (pilot 4.0 x 7,
+pedestal (a 2.0 land round the edge) with its side straight down 1.0 and a 45 deg cone in to the node body; a Ruthex M3 insert under the floor (pilot 4.0 x 7,
 3.0 of PCTG round it), a PCTG washer ring on the floor (od 8, bore 4.0, 2.2 tall). Nothing of the node over the dome's underside
 (flat on the floor, then 45 deg up and out) inside the dome's footprint.
 
@@ -32,6 +32,10 @@ SCREW = "M3 x 8 button (ISO 7380)"
 WASHER = "M3 washer 12 x 1"
 INSERT = "M3 heat-set insert"
 ROOM_H = 40.0                # the dome's room over the floor (past any crown)
+LAND = 2.0                   # the pedestal's flat land round the dish edge (4 Dec): with the side at the edge itself (r 8.5) the
+#                              45 deg dish left a knife rim, 0 to 1.0 thick (0.7 normal), and every faced node failed the solid
+#                              check (a 1.0 wall, loose specks); 2.0 out, the rim is 2.1 thick normal to the dish (Hard rules: nothing
+#                              under 2.0). The dome's underside stays the spec's (45 deg from the floor's edge), clear of the land.
 
 
 def spec():
@@ -82,12 +86,13 @@ def stop_for_insert(sp, zf, w, bore_r, depth, stop, step=0.25):
 
 
 def face_add(sp, zf, r_in=3.0):
-    """the solid the face adds to the node: the pedestal (the face edge r 8.5 at z_b, its side straight down 1.0, then a 45 deg
-    cone in to r_in) and the insert's boss (pilot + 3.0, down to the pilot's bottom + 3.0)"""
+    """the solid the face adds to the node: the pedestal (a flat land LAND wide round the face edge r 8.5 at z_b, its side
+    straight down 1.0, then a 45 deg cone in to r_in) and the insert's boss (pilot + 3.0, down to the pilot's bottom + 3.0)"""
     d = dims(sp); zb = zf + d["RISE"]
-    h = d["R_FACE"] - r_in
-    side = G.cyl([0, 0, zb - 1.0], [0, 0, zb], d["R_FACE"], seg=SEG)
-    cone = G.cyl([0, 0, zb - 1.0 - h], [0, 0, zb - 1.0], r_in, d["R_FACE"], seg=SEG)
+    ro = d["R_FACE"] + LAND
+    h = ro - r_in
+    side = G.cyl([0, 0, zb - 1.0], [0, 0, zb], ro, seg=SEG)
+    cone = G.cyl([0, 0, zb - 1.0 - h], [0, 0, zb - 1.0], r_in, ro, seg=SEG)
     boss = G.cyl([0, 0, zf - d["PILOT_L"] - d["BOSS"]], [0, 0, zf], d["PILOT_D"] / 2 + d["BOSS"], seg=48)
     return G.union([side, cone, boss])
 

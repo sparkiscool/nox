@@ -46,6 +46,8 @@ STAR_GROW_V5 = 5.0       # pass 5: a node's room round each collar (was 3.0: the
 STAR_BALL_V5 = 0.65      # pass 5: the node's hub ball, x its longest socket reach (was 0.55)
 V6 = False               # pass 6 (step 23): v5 + socket floors at WALL_MIN, the cradle held at the horn (the idler's share a load),
                          # every core interface with room round it, a drawn body's room contact read into setup.json
+LAND_H_CM = None         # pass 8 (--landing [cm], landing v2): the landing cases' loads at this drop height join the crash cases
+LAND_SHARE = 4           # pass 8: of each part's CASES_PER_PART, up to this many are landings (the rest the crash and flight set)
 V7 = False               # pass 7 (4 Dec, Spark: the core from topology, no drawn fallback): v6 + the core mirrored about y = 0 and every
                          # drawn wall under the gate's thin rule after its cuts grown by WALL_MIN into the room (symmetrise_core, repair_walls)
 V5 = False               # pass 5 (3 Dec): v4 + the head and cradle from mounts.head, the core held to the bed, the print pose
@@ -183,6 +185,50 @@ def frame_loads(frame_path):
     return model, cases, out
 
 
+def landing_loads(frame_path, asm_path, h_cm, log=print):
+    """pass 8 (landing v2, Spark 4 Dec: "all of the damage has come from hard landings"): every landing case of duet/tests/landing.py
+    (flat, the eight 20 deg tilts, the one-node corner hits on the feet, one foot first at 30 deg) on the build's own frame, with
+    its domes and the print-layer rule, taken to a drop of h_cm (DEFAULT the drawn build's own landing worst, so the drawn sockets
+    are at their limit in the worst case and under it in the rest), in frame_loads' form: per case the member-end forces at the
+    state that stores m v^2 / 2 and the deceleration there (g). The topology's landing cases are class crash (1.1), as the T3 hits."""
+    import frame as F
+    import impact as IM
+    import landing as LD
+    IM._utils_at = LD._utils_node_only
+    M = F.Model(json.load(open(frame_path)), layers=True, assembly=asm_path)
+    v = float(np.sqrt(2 * 9.81 * h_cm / 100.0))
+    cs = [LD.case_for(M, d, nm) for nm, d in LD.landings()]
+    lands = set(M.landing_nodes)
+    cs += [dict(c, g=1.0) for c in F.build_cases(M, "full")
+           if c["kind"] == "corner" and M.contact_nodes[c["touch"][0]] in lands and c["d"][2] <= -0.3]
+    cs += LD.one_foot(M)
+    names = M.node_names
+    acc = M.G_ACC_ if hasattr(M, "G_ACC_") else F.G_ACC
+    out = []
+    t0 = time.time()
+    for c in cs:
+        r = IM.run_case(M, c, v_ref=v, keep_ref=True)
+        ref = r.get("_ref")                              # (its after_failure flag marks the whole event step that holds the
+        lf = r.get("lambda_fail_g")                       # failure; the state counts when it comes before the failure's own g)
+        if ref is None or (lf is not None and float(ref["lam"]) > float(lf) + 1e-6):
+            log(f"  landing {c['name'][:60]}: fails under {h_cm} cm ({r['v_survive_mps']} m/s), left out")
+            continue
+        f = ref["f"]; lam = float(ref["lam"])
+        nodes = {}
+        for k, m in enumerate(M.members):
+            Rm = m["R"]
+            for e, n in ((0, m["i"]), (1, m["j"])):
+                Fl = f[k, 6 * e:6 * e + 3]; Ml = f[k, 6 * e + 3:6 * e + 6]
+                other = m["j"] if e == 0 else m["i"]
+                nodes.setdefault(names[n], {})[names[other]] = (-(Rm.T @ Fl), -(Rm.T @ Ml), m["name"])
+        d = np.asarray(c["d"], float)
+        inertia = {names[i]: M.mass[i] * acc * lam * d for i in range(M.n_nodes) if M.mass[i]}
+        out.append(dict(name="landing " + c["name"], kind="landing", d=d, g=lam, nodes=nodes, inertia=inertia, util=None))
+    log(f"landing: {len(out)} of {len(cs)} cases at {h_cm} cm ({v:.2f} m/s) in {time.time() - t0:.0f} s, "
+        f"decel {min(x['g'] for x in out):.0f} to {max(x['g'] for x in out):.0f} g")
+    return out
+
+
 # ------------------------------------------------------------------------------------------------- the parts
 class Setup:
     """one part's setup in the drone frame (shapes as manifolds), written in the print frame"""
@@ -234,9 +280,17 @@ class Setup:
 
 
 def pick_cases(per_case, k=CASES_PER_PART):
-    """per_case: [(case, pieces, score)] -> the k worst by score, with every crash direction family represented once first"""
+    """per_case: [(case, pieces, score)] -> the k worst by score; with landing cases in the set (pass 8), up to LAND_SHARE of
+    them and the rest from the crash and flight cases, so neither family crowds the other out (a landing's loads run larger)"""
     srt = sorted(per_case, key=lambda t: -t[2])
-    return srt[:k]
+    land = [t for t in srt if t[0].get("kind") == "landing"]
+    if not land:
+        return srt[:k]
+    rest = [t for t in srt if t[0].get("kind") != "landing"]
+    nl = min(len(land), LAND_SHARE, k)
+    pick = land[:nl] + rest[:k - nl]
+    pick += [t for t in srt if t not in pick][:k - len(pick)]
+    return sorted(pick, key=lambda t: -t[2])
 
 
 def star_room(G, c, socks, drawn):
@@ -626,7 +680,7 @@ def node_setup(DS, D, p, n, cases, keepout):
                 score = max(score, np.linalg.norm(Fv) + np.linalg.norm(Mv) / max(socks[other]["depth"], 1.0))
         per.append((cs, pieces, score))
     for cs, pieces, score in pick_cases(per):
-        S.cases.append(dict(name=cs["name"][:90], cls="crash" if cs["kind"] in ("crash", "corner") else "misuse",
+        S.cases.append(dict(name=cs["name"][:90], cls="crash" if cs["kind"] in ("crash", "corner", "landing") else "misuse",
                             support="default", pieces=pieces, accel=(cs["d"] * cs["g"]).tolist(), score=round(score, 1)))
     return S
 
@@ -666,7 +720,7 @@ def pod_setup(DS, D, p, k, cases, keepout):
                 pieces += S.socket_load(socks[other], Fv, Mv); score += np.linalg.norm(Fv)
         per.append((cs, pieces, score))
     for cs, pieces, score in pick_cases(per, CASES_PER_PART - 2):
-        S.cases.append(dict(name=cs["name"][:90], cls="crash" if cs["kind"] in ("crash", "corner") else "misuse",
+        S.cases.append(dict(name=cs["name"][:90], cls="crash" if cs["kind"] in ("crash", "corner", "landing") else "misuse",
                             support="default", pieces=pieces, accel=(cs["d"] * cs["g"]).tolist(), score=round(score, 1)))
     # flight: held at its three sockets, max thrust and the yaw torque on the pad
     S.support_extra = {"sockets": [s["nm"] for s in socks.values()]}
@@ -933,6 +987,9 @@ def main():
                     "centre-line parts mirrored in a mirror-plane print frame, the four LED clips")
     ap.add_argument("--v6", action="store_true", help="pass 6 (3 Dec, step 23): --v5, socket floors at WALL_MIN, the cradle held at "
                     "the horn with the idler's share as a load, every core interface with room round it, drawn bodies' room contact read")
+    ap.add_argument("--landing", nargs="?", const=-1.0, type=float, default=None,
+                    help="pass 8 (landing v2): the landing cases at this drop (cm); bare: 0.5 under the drawn build's landing worst "
+                         "(duet/results/landing_scout.json, F)")
     ap.add_argument("--v7", action="store_true", help="pass 7 (4 Dec, the core from topology): --v6, the core mirrored about y = 0 "
                     "(a mirrored interface that lands in a real cut is dropped on both sides) and its thin drawn walls grown into the room")
     ap.add_argument("--v5", action="store_true", help="pass 5 (3 Dec): --v4, the head and cradle as mounts.head draws them, the core's "
@@ -963,6 +1020,21 @@ def main():
     DS, D, props, p = build_system()
     from duet.lib import geom as G
     model, cases, t3 = frame_loads(os.path.join(HERE, "scout_duet.frame.json"))
+    land_note = None
+    if a.landing is not None:
+        global LAND_H_CM
+        if a.landing < 0:
+            lj = json.load(open(os.path.join(ROOT, "duet", "results", "landing_scout.json")))
+            LAND_H_CM = round(float(lj["summary"]["worst_cm"]) - 0.5, 1)   # 0.5 under it, so the worst case is in, at its limit
+        else:
+            LAND_H_CM = float(a.landing)
+        other_ = sys.modules.get("duet.scout.topo_prep")
+        if other_ is not None and other_ is not me:
+            other_.LAND_H_CM = LAND_H_CM
+        lc = landing_loads(os.path.join(HERE, "scout_duet.frame.json"), os.path.join(HERE, "scout_duet.assembly.json"), LAND_H_CM)
+        cases = cases + lc
+        land_note = dict(h_cm=LAND_H_CM, cases=len(lc), share=LAND_SHARE, decel_g=[round(min(x["g"] for x in lc), 1), round(max(x["g"] for x in lc), 1)],
+                         source="duet/tests/landing.py cases, impact.run_case at sqrt(2 g h) (F)")
     out0 = os.path.join(HERE, "topo", a.pas)
     os.makedirs(out0, exist_ok=True)
     # keep-outs shared by every part: props (band + CLR), sensor fields, the pack's swap path
@@ -1036,7 +1108,7 @@ def main():
     pj = os.path.join(out0, "prep.json")                   # --only: the other parts' rows stay
     if only and os.path.exists(pj):
         summary = dict(json.load(open(pj)).get("parts", {}), **summary)
-    json.dump(dict(frame_worst=t3["worst_util"], n_cases=t3["n_cases"], parts=summary, twins=TWINS,
+    json.dump(dict(frame_worst=t3["worst_util"], n_cases=t3["n_cases"], landing=land_note, parts=summary, twins=TWINS,
                    rods=dict(small=f"{SMALL_TUBE[0]} x {SMALL_TUBE[1]} tube, bore {SMALL_BORE}", tube64="as drawn")),
               open(os.path.join(out0, "prep.json"), "w"), indent=1)
 
