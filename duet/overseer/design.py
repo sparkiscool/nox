@@ -464,6 +464,21 @@ STEPS.append(dict(
     set=_row29()))
 
 
+def _row30():
+    from duet.overseer import v2 as V2
+    return V2.ROW30
+
+
+# row 30, the L2 guard on the least blocked share (Spark 4 Dec: "make sure the guard for the lidar blocks as little of its viewing range
+# as possible"): duet/overseer/NOTES.md "The L2 field" has the research, every layout and why this one. Flip kept to "yes" to build it.
+STEPS.append(dict(
+    step="The L2 guard on the least blocked share: NA-B7 out, B7 3.0 forward onto the straight line B0-B6 so the rim closes the nose's "
+         "bottom face, NA 14 up to (360, 0, -20), B7-CF back (6 x 4); the L2 still inside the cage. 3.60 % of its field against 5.52 (E)",
+    kept="no: landing worst 35.2 cm against 40.5 and flat 68.9 against 93.0 (F; NA-B7 also stiffens B7, the front foot). Set to yes "
+         "to build it once B7 is braced another way (duet/overseer/NOTES.md, The L2 field)",
+    set=_row30()))
+
+
 P = final_params()
 QUADS = ((1, 1), (-1, 1), (-1, -1), (1, -1))
 
@@ -3087,6 +3102,15 @@ def main(p=P, outdir=HERE, quiet=False):
                 cs["rods"].append([ix[mb["a"]], ix[mb["b"]]])
         cs["note"] = ("cage nodes and rods, plus the head's plate nodes: the L2 plate's edges (printed, rigid) and its booms close the "
                       "front cell")
+    if p.get("RIM_LINE"):                     # row 30 (the L2 guard, 4 Dec): B7 on the straight line B0-B6, so the rim's two rods are one
+        a_, m_, b_ = p["RIM_LINE"]              # straight edge and the nose's bottom face NA-B0-B6 is a triangle (no NA-B7 into the L2's field)
+        pa, pm, pb = (np.asarray(D.nodes[n]["p"], float) for n in (a_, m_, b_))
+        u_ = (pb - pa) / np.linalg.norm(pb - pa); off = float(np.linalg.norm((pm - pa) - ((pm - pa) @ u_) * u_))
+        assert off <= 0.5, f"RIM_LINE: {m_} is {off:.2f} mm off the line {a_}-{b_}"
+        ix = {n: i for i, n in enumerate(cs["node_names"])}
+        cs["rods"].append([ix[a_], ix[b_]])
+        cs["note"] = (cs.get("note") or "cage nodes and rods") + (f"; the rim {a_}-{m_}-{b_} is one straight edge ({off:.2f} mm off "
+                                                                   f"the line, C), listed as {a_}-{b_}")
     json.dump(man, open(mp, "w"), indent=1)
     printed = sum(r["mass_g"] for r in D.parts if r.get("printed"))
     carbon = sum(r["mass_g"] for r in D.parts if r["material"] == "carbon")
