@@ -597,7 +597,9 @@ class Model:
     def reduce(self, K):
         Kr = self.T.T @ K @ self.T
         d = np.diag(Kr).copy(); mx = d.max()
-        weak = np.where(d < 1e-9 * mx)[0]                         # rotations of pin-jointed nodes: no stiffness, no load
+        rot = (np.arange(len(d)) % 6) >= 3                        # rotations of pin-jointed nodes: no stiffness, no load. A
+        weak = np.where((rot & (d < 1e-9 * mx)) | (d < 1e-15 * mx))[0]   # translation only when it truly has none: a soft spring
+        # (the step-25 domes start at 0.57 N/mm) is not a free rotation, and the penalty would tie its node to the ground
         Kr[weak, weak] += 1e-6 * mx
         return Kr
 
@@ -934,13 +936,26 @@ def solve_nonlinear(model, c, max_it=40):
         r = solve_case(model, c); r["spring_state"] = None; r["spring_converged"] = True
         return r
     r, st, conv = iterate_springs(model, lambda K, F0: solve_case(model, c, K, F0), max_it)
+    if not conv:                                   # the full load at once from no state can wander between segments (a law
+        for n in (8, 32):                          # with a near-flat start or a plateau, the Scout's step-25 domes): load in
+            st_, ok = None, True                   # steps, each seeded with the last step's state (the static path)
+            for lam in np.linspace(1.0 / n, 1.0, n):
+                c_ = dict(c, g=c["g"] * float(lam))
+                r_, st_, ok = iterate_springs(model, lambda K, F0: solve_case(model, c_, K, F0), max_it, st_)
+                if not ok:
+                    break
+            if ok:
+                r, st, conv = r_, st_, True
+                r["load_steps"] = n
+                break
     r["spring_state"] = st; r["spring_converged"] = conv
     return r
 
 
-def iterate_springs(model, solve, max_it=40):
-    """the spring-state iteration for any linear solve(K, F0) -> dict with "u": (result, state, converged)"""
-    st, prev, conv = None, None, False
+def iterate_springs(model, solve, max_it=40, st0=None):
+    """the spring-state iteration for any linear solve(K, F0) -> dict with "u": (result, state, converged); st0 a starting
+    state (load stepping)"""
+    st, prev, conv = st0, None, False
     for _ in range(max_it):
         K, F0 = model.assemble(spring_state=st)
         r = solve(K, F0)
