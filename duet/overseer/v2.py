@@ -694,3 +694,18 @@ ROW29 = dict(
     ELEC_CAM=dict(cam_post_d=12.0, cam_post_h=8.0, pilot_d=3.2, pilot_l=6.0, cam_plate=4.0,   # 4.0 as the coupon (3.0: necks, CML)
                   into="M2.5 heat-set insert in a Ø3.2 x 6 blind hole (his camera mount)"),
 )
+
+
+# ---- row 30, the L2 guard on the least blocked share (Spark 4 Dec: "make sure the guard for the lidar blocks as little of its viewing
+# range as possible"; his 3 Dec rule stands: the L2 inside the cage, cage members may cross its field, props may not). The study
+# (duet/overseer/NOTES.md "The L2 field", every layout on this frame, duet/tests/l2_guard_field.py): NA-B7 takes the largest share of
+# every five-rod nose (1.2 to 2.8 %), so it goes; B7 moves 3.0 forward onto the straight line B0-B6, so the rim's two rods are one
+# straight edge and the nose's bottom face NA-B0-B6 is a triangle (the shell lists that edge, RIM_LINE in design.main); NA 14 up;
+# B7-CF back (6 x 4) holds the L2's mount at 100 Hz without NA-B7. Built: 3.60 % of the field against 5.52 (E, meshes), but landing
+# worst 35.2 cm against 40.5 and flat 68.9 against 93.0 (F): NA-B7 also stiffens B7, the front foot. Not kept (design.STEPS row 30).
+NA_L2 = (360.0, 0.0, -20.0)
+B7_LINE = (B0[0], 0.0, B0[2])
+NOSE4_ADD = tuple(m for m in NOSE_ADD if tuple(m[:2]) != ("NA", "B7"))
+ROW30 = dict(NOSE={"NA": NA_L2}, NODE_AT={"B7": B7_LINE}, RIM_LINE=("B0", "B7", "B6"),
+             ADD=NOSE4_ADD + HEAD_ADD + CARRIER_ADD + KR_ADD + (("B7", "CF", "tube64t", "boom"),),
+             DROP=tuple(d for d in HEAD_DROP + KR_DROP if d != "B7-CF"))

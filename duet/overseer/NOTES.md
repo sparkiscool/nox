@@ -87,19 +87,165 @@ at 30 deg; failure = the first printed node, socket or strap to fail (rods survi
 - **Camera plates 4.0** (the coupon's; 3.0 read as necks): +4.2 g (M).
 - **LED strips** end short of the collars on their members.
 
-### The L2 field: what blocks it, the least change under 3 %
+### The L2 field: the least blocking guard (4 Dec)
 
-5.48 % blocked (E): NA-B7 1.46, node NA 1.38, NA-T0 / NA-T7 / NA-B0 / NA-B6 0.67 each. The least change under 3 %: a three-rod nose
-(NA-B0 and NA-B6 out, row 27's B7-T0 and T7-B7 back) with NA 40 forward: 2.72 % (E, built in scratch on the frame before the
-pedestal; rods 2.45, nodes 0.27), landing worst 39.7 cm (same limit, XB1 one foot), flat 69.5 cm (93 here), +1.3 g.
+Ask (Spark, 4 Dec): "Can we also make sure the guard for the lidar blocks as little of its viewing range as possible". His 3 Dec
+rule stands (Sensors inside the cage, row 15): the L2 inside the cage hull, cage members may cross its field, props may not. SPEC 0
+(4 Dec): research first, then a broad field of layouts, not two.
 
-Not taken (DEFAULT, the controller's rule 4 Dec: the three-rod nose only if it passes cage first and the shell). Rebuilt on today's
-code (scratch v2tri2, XP -110.08): cage first 8.45 (camera rear; L2 33.3), shell closed, 55 rods, mirror 0 (protection.py's T6
-system_check without fit, probes or sphere: 2 s, 0.4 GB; the full check's 13.5 GB is the fit and probes), L2 2.72 %, landing worst
-39.4 cm (XB1 one foot, B1-CS+), flat 69.1. Both gates pass, but its two restored rods B7-T0 and T7-B7 (3 mm, 22.5 sockets) cross the
-front props' discs: 110 from the axis inside R 127, 8 off the disc's plane (the pair check: 161.6 mm3 each in props 1 and 4's
-sweep). The nose stays as built, 5.48 %. Alternative: a nose that closes the shell without the B7-T0 / T7-B7 diagonals (B0-B7-B6
-under NA with NA-B0 / NA-B6 back is today's).
+**Result.** Today's nose stays: 5.52 % of the L2's field blocked (E, normal mode; 5.41 in the -3 deg mode).
+No layout that blocks less kept the landing (worst 40.5 cm, F). The least blocking guard that keeps the L2 inside the cage
+and passes every other gate is row 30 (3.60 %, E): NA-B7 out, B7 on the straight rim, NA 14 up, B7-CF back. It loses the
+landing (35.2 / 68.9 / 36.5 cm against 40.5 / 93.0 / 72.5, F), so it is in the
+ladder kept "no", one word from built once B7 is braced another way.
+
+**Research first (SPEC 0): how others guard a wide-field lidar, and what they give up.**
+
+- Unitree, *4D LiDAR L2 User Manual* v1.1 (2024.10): field 360 x 90 deg (360 x 96 in the negative-angle mode), blind zone 0.05 m;
+  "do not block its FOV" when installing, even a clear glass plate over the window degrades it; the body takes no added load and
+  the user supplies any protection. So the maker's own figure for an acceptable guard is 0 %, and nothing may lean on the L2.
+- Flyability, *Elios 3* launch (19 May 2022): an Ouster OS0-32 on a caged inspection drone; the Surveying Payload (OS0-128 Rev 7,
+  LiDAR News, 30 Oct 2023) shows the lidar "mounted on top" of the caged drone. Neither page nor the INTERGEO 2026 Flyability and
+  Ouster note (Robotics Tomorrow, 9 Sep 2026) gives a share of the lidar's view lost to the cage: the closest product to ours
+  publishes no number, so ours is measured, not compared.
+- Brain Corp, US 2025/0012897 A1 (published 9 Jan 2025, priority 31 Mar 2022), a protective module for robot lidars: rows of thin
+  offset teeth 1 to 3 in ahead of the lens, sized so the beam passes between them; the claims allow up to 20 % of the detector
+  blocked (10 % in the detailed example, at least 90 % of beams still returning). That is the only published budget found:
+  ours is far under it.
+- Ouster, *Beam aperture and the dead bug problem* (blog, 2026): a 5 mm speck on an OS1's window cut the return 47 % but the target
+  was still seen; an obstruction smaller than the beam's aperture dims a point instead of removing it. A 3 mm rod far from the
+  window takes whole rays (our model counts it that way, so the model is the worst case); close to the window it would only dim.
+- Ground robots: Boston Dynamics *Spot EAP 2* (2023, Sick multiScan165 on a mast) and Team MARBLE's Spot and Husky (SubT final 2021,
+  arXiv 2301.00771, 2023, OS1-64 on a shared plate) show no guard in the published papers or sheets; Clearpath's
+  OutdoorNav safety page (no date, read Dec 2026) name only weather and dirt as blinding the VLP-16. On ground robots the mast is the guard:
+  the lidar sits highest and nothing of the robot is in its view.
+- Not found: a published blocked share for any caged drone; how the Elios 3 cage sits round its lidar. Leads not reached:
+  Emesent Hovermap mounting notes (its operating limits page, 2026, has none), Flybotix ASIO and Voliro pages (no lidar guard).
+
+What the research sets: the target is 0 % (Unitree); a cage that crosses the view is a choice, not a norm (no caged drone
+publishes its loss); the only published budget is 10 to 20 % (Brain Corp); and thin members far from the window cost the least
+(blocked share goes as rod width x length / distance squared, so the guard's members want to be few, thin and far).
+
+**Method.** One built frame (row 29, scratch build, the meshes of every part in pose) with the nose and NA taken off; each layout
+adds its rods as 3.0 tubes and its apex as a 12 mm ball (E), and `duet/tests/l2_guard_field.py` reads, for each: the share of the
+L2's field whose first hit is the drone (normal mode from 0 deg and the -3 deg mode, equal-area rays on a 2 deg grid from the
+optical centre (270.49, 0, -30.35) on axis (0.966, 0, -0.259), as `l2_field.py`, by member), the shell (`system_check.cage_shell`
+on the edited rods and openings, mirror in y), cage first on the convex hull (the L2 everywhere and outside its 93 deg field, each
+prop, the rest), each new rod's gap to the prop bands (surface to the swept disc), the nose-down angle at which the apex touches
+the ground before any other cage point (every heading in the front half), the carbon and node change (g, E) and the nose length.
+Gates, in order: the L2 inside the cage by 3 mm or more everywhere (Spark 3 Dec), the shell closed and mirrored, every rod 12 mm
+or more off the prop bands, the props caged, the apex no sooner on the ground than today's (35.5 deg, E; a DEFAULT, below). The
+least blocking layouts that pass were then built whole and checked as the drone (`l2_members.py` on the meshes, `landing.py`,
+`run_struct.py` for the L2 mount's mode and the crash speeds, protection's light system_check (no fit, no probes), `clearance.py`,
+`nox/solid_check.py` on every changed print), with the built gates: landing worst no lower than today's 40.5 cm and the
+L2 mount 100 Hz or more.
+
+**The field: 57 layouts in 7 families** (picture: `duet/results/overseer_l2_guard_layouts.png`). The screen reads 5.33 % for
+today's nose against 5.52 on the meshes (the ball apex is smaller than the real node; A (360, 0, -20) screened 5.10 and built 5.86), so
+the screen ranks layouts and the built rows below are the numbers. `*` passes every screen gate.
+
+A, one apex and five rods (today's family): blocked % (E) / nose touches first at deg (E)
+
+| NA z \ x | 360 | 380 | 400 | 420 | 440 | 470 |
+|---|---|---|---|---|---|---|
+| -50 | 4.33 / 31.0 | 4.14 / 28.0 | 4.10 / 25.0 | 3.79 / 23.0 | 3.83 / 21.0 | 3.41 / 19.0 |
+| -34 | 5.33 / 35.5 * | 4.56 / 32.0 | 3.98 / 29.0 | 3.49 / 27.0 | 3.10 / 24.5 | 2.99 / 22.0 |
+| -20 | 5.10 / 39.0 * | 4.87 / 35.5 * | 4.64 / 32.5 | 3.91 / 30.0 | 3.56 / 27.5 | 3.10 / 24.5 |
+| -5 | 5.86 / 42.5 * | 4.87 / 39.0 * | 4.48 / 35.5 * | 3.91 / 33.0 | 3.45 / 30.5 | 3.33 / 27.5 |
+| 10 | 5.98 / 45.5 * | 5.02 / 42.0 * | 4.56 / 38.5 * | 4.33 / 36.0 * | 3.72 / 33.5 | 3.33 / 30.0 |
+
+B2, one apex and four rods, B7 on the straight rim: blocked % / deg
+
+| NA z \ x | 360 | 370 | 380 | 400 | 420 | 440 | 470 |
+|---|---|---|---|---|---|---|---|
+| -34 | 3.87 / 35.5 * |  |  |  |  |  |  |
+| -28 | 3.72 / 37.0 * |  |  |  |  |  |  |
+| -20 | 3.41 / 39.0 * |  | 3.30 / 35.5 * |  |  |  |  |
+| -15 |  | 3.45 / 38.5 * |  |  |  |  |  |
+| -12 | 3.26 / 41.0 * |  |  |  |  |  |  |
+| -5 |  |  | 3.07 / 39.0 * | 2.87 / 35.5 * | 2.38 / 33.0 | 2.03 / 30.5 |  |
+| 10 |  |  |  | 2.64 / 38.5 * | 2.64 / 36.0 * | 2.15 / 33.5 | 1.92 / 30.0 |
+
+The other families
+
+| Layout | Blocked % (E) | -3 deg % | g (E) | Nose mm | Touches at deg | L2 inside mm | Fails |
+|---|---|---|---|---|---|---|---|
+| B 4-rod NA(360,-34) + B0-B6, B7 back 30 | 3.87 | 3.78 | +2.6 | +0 | 35.5 | 26.3 | B7 30 back: B2's field, heavier |
+| B 4-rod NA(400,-20) + B0-B6, B7 back 30 | 3.18 | 3.11 | +3.3 | +40 | 32.5 | 29.4 | nose lands first sooner, B7 30 back: B2's field, heavier |
+| B 4-rod NA(420,-5) + B0-B6, B7 back 30 | 2.38 | 2.37 | +3.7 | +60 | 33.0 | 29.4 | nose lands first sooner, B7 30 back: B2's field, heavier |
+| B 4-rod NA(440,-34) + B0-B6, B7 back 30 | 1.88 | 1.85 | +4.1 | +80 | 24.5 | 42.1 | nose lands first sooner, B7 30 back: B2's field, heavier |
+| C ridge NA(380,+-40,-20) | 7.39 | 7.33 | +11.9 | +20 | 35.5 | 28.4 | none |
+| C ridge NA(420,+-40,-20) | 6.32 | 6.22 | +13.7 | +60 | 30.0 | 38.5 | nose lands first sooner |
+| C ridge NA(420,+-80,-20) | 5.94 | 5.85 | +14.2 | +60 | 30.0 | 38.6 | nose lands first sooner |
+| C ridge NA(380,+-80,-34) | 5.79 | 5.70 | +12.3 | +20 | 32.0 | 29.4 | nose lands first sooner |
+| D no nose (front ring open) | 0.00 | 0.00 | -15.8 | none |  | -34.8 | L2 outside the cage |
+| E three-rod front T0-B7, T7-B7 | 0.00 | 0.00 | -11.2 | none |  | -34.8 | L2 outside the cage, rods in the prop discs |
+| E' flat front T0-B6, T7-B0 (X) | 0.00 | 0.00 | -7.6 | none |  | -34.8 | L2 outside the cage, rods in the prop discs, shell open |
+| W 4-rod NA(360,-34), bottom window open | 3.87 | 3.78 | -1.5 | +0 | 35.5 | 26.3 | shell open |
+| W 4-rod NA(400,-5), bottom window open | 2.87 | 2.85 | -0.7 | +40 | 35.5 | 28.1 | shell open |
+
+What the field says: NA-B7 takes the largest share of every five-rod nose (1.2 to 2.8 %), because it runs closest to the L2 (47.7 mm
+from the optical centre today). Moving NA alone gains little at today's length, and the far apexes that read 3 to 3.5 % touch the
+ground first from 22 to 33 deg nose down. A ridge (two apexes) adds rods and reads worse (5.8 to 7.4 %). No nose (D) or a flat
+front (E) read 0 % but leave the L2 34.8 mm outside the cage, and E's rods run through the front props' discs. Dropping
+NA-B7 needs the nose's bottom face closed another way: B7 30 back with a B0-B6 rod (B) is heavier and moves B7 off the head booms'
+and feet's places; a window under the nose (W) leaves the shell open; B2 puts B7 3.0 forward onto the straight line B0-B6, so the
+rim's two rods are one straight edge and the face NA-B0-B6 is a triangle. B2 is the family that passes the screen at today's length.
+
+**Built and checked** (each a full scratch build of the frame; M mass, F frame model, C CAD):
+
+| Built | Blocked % normal / -3 deg (E) | Mass g (M) | Landing worst / flat / tilt cm (F) | Worst case (F) | L2 mount Hz (F) | T4 min / corner m/s (F) | Cage first mm (C) | L2 inside mm (C) |
+|---|---|---|---|---|---|---|---|---|
+| Row 29, today: five rods, NA (360, 0, -34) | 5.52 / 5.41 | 2353.9 (+0.0) | 40.5 / 93.0 / 72.5 | one foot XB1 tilt 30 | 101.2 | 1.28 / 1.31 | 8.45 | 20.3 |
+| Five rods, NA 14 up (360, 0, -20) | 5.86 / 5.74 | 2353.5 (-0.4) | 37.5 / 93.0 / 37.5 | tilt20 az180 on XB1-XB3-XB7-XB5-XB0-XB6-XB2-XB4 | 101.5 | 1.26 / 1.30 | 8.45 | 17.9 |
+| Today's, NA-B7 on plain 9 mm sockets | 5.52 / 5.41 | 2350.8 (-3.1) | 23.1 / 93.1 / 72.7 | corner hit 35 g on XB7 alone | 101.5 | 1.07 / 1.07 | 8.45 | 19.3 |
+| Four rods, straight rim (B2), NA (360, 0, -20) | 3.60 / 3.52 | 2348.1 (-5.8) | 36.3 / 66.9 / 36.3 | tilt20 az180 on XB1-XB3-XB7-XB5-XB0-XB6-XB2-XB4 | 98.4 | 1.39 / 1.18 | 8.45 | 17.9 |
+| B2 (360, 0, -20) + B7-CF back (6 x 4): row 30 | 3.60 / 3.52 | 2357.1 (+3.2) | 35.2 / 68.9 / 36.5 | corner hit 35 g on XB7 alone | 100.2 | 1.39 / 1.18 | 8.45 | 17.9 |
+| B2 (360, 0, -34) + B7-CF back (6 x 4) | 4.06 / 3.96 | 2357.1 (+3.2) | 35.6 / 68.9 / 52.7 | corner hit 35 g on XB7 alone | 100.2 | 1.43 / 1.23 | 8.45 | 20.0 |
+
+Every build: shell closed (55 edges), mirror 0; cage first 8.45 mm on the camera rear (the same limit as today); rods 12 mm or more
+off the prop bands (clearance.py: 12.28 today, 12.24 row 30). By member, normal mode (E): today NA-B7 1.46, node NA 1.38, NA-B0 0.67, NA-B6 0.67, NA-T0 0.67, NA-T7 0.67; row 30 node NA 1.03, NA-B0 0.69, NA-B6 0.69, NA-T0 0.59, NA-T7 0.59.
+
+Why today's stays. Taking NA-B7 out cuts the flat drop from 93 to 67 to 69 cm (F): NA-B7 also stiffens B7, the front foot and the
+head booms' anchor, and without it the flat case loads CMB-RB in bending. Moving NA 14 up cuts the 20 deg tilt from 72.5 to 36 to 38
+cm with or without NA-B7 (a T1-T2 pull-out at az 180). B7-CF back (6 x 4) holds the L2 mount at 100.2 Hz (98.4 without it) but does
+not bring the landing back: its worst is the 35 g hit on the front foot alone, 35.2 cm against 40.7 today. NA-B7's 1.5x
+sockets matter too: on plain 9 mm sockets today's nose lands from 23.1 cm (the same front foot hit). With NA left where it is today and B7-CF in (B2 at (360, 0, -34)), the field reads 4.06 % (E) and the landing 35.6 / 68.9 / 52.7 cm (F): the tilt comes partly back, the flat drop and the front foot hit do not, so those two need NA-B7 or another brace on B7.
+
+**Row 30, written and off.** Nodes that change: NA (four sockets in place of five, 14 up, 5.07 to 2.89 g, M), B7 (3.0 forward onto
+B0-B6, NA socket out, B7-CF socket in, 19.26 to 19.92 g), B0 / B6 (16.13 to 16.08 g), T0 / T7 (7.37 to 7.40 g), domes B0, B6, B7,
+the head mount (42.35 to 42.34 g), motor pods 1 and 4 (20.06 to 20.09 g; B7's move turns their rods) and the core (a B7-CF socket at
+CF, 155.54 to 157.83 g). Members: NA-B7 out, B7-CF in (6 x 4). Solid check (nox/solid_check.py): every changed node, dome, pod and
+the head mount PASS; the core's check was killed for memory on this box (6.4 GB, exit 137) and is still to run before row 30 is built (row 30 is off, so the committed core is unchanged). Files and flag: `duet/overseer/v2.py` (`NA_L2`, `B7_LINE`, `NOSE4_ADD`, `ROW30`),
+`duet/overseer/design.py` (`RIM_LINE` in `main`: the shell's straight rim edge B0-B6; row 30 in `STEPS`, kept "no: ..."). Setting
+kept to "yes: ..." builds it in one step.
+
+**Node room.** `duet/lib/node_room.py` is on origin (worktree-agent-a51e42291ec340253, 57fc0a5f), not on this branch. It keeps out of
+each node's room the cones the Overseer's topo setup keeps, the L2's at its opening's half angle capped at 80 deg. The L2's field
+is wider: the half-space ahead of its base plane through the optical centre, tilted 3 deg back (93 deg) in the negative mode. NA
+sits 12.7 deg off the L2's axis, 87 mm ahead: inside the field, so it gets no room and stays drawn. T0 / T7 (98.2 deg), B0 / B6
+(97.3 deg) and B7 (109.4 deg) sit 32 to 36 mm behind the optical plane, outside, but their rods to NA cross the 80 to 93 deg band
+that an 80 deg cone leaves open. So for NA, T0, T7, B0, B6 and B7 the module must keep out that tilted half-space (not a cone),
+and report room_in_field for it.
+
+**DEFAULTs, each with what a redo needs.**
+- The apex gate at today's 35.5 deg (E): the nose touches no sooner than now. Redo: the landing cases at 30 deg nose down, which
+  would open NA at (420, 0, -5) in B2: 2.38 % (E), a nose 60 mm longer.
+- Today's length kept: B2 with NA (400, 0, 10) reads 2.64 % (E), 40 mm longer, -0.7 g (E); screen only, not built.
+- The 3 Dec rule (the L2 inside) over the 26 Oct one (outside, guarded from behind): the field shows what it costs (0 % for no nose
+  against today's 5.52); Spark's call.
+- The landing model's sensitivity: a 14 mm move of NA halves the tilt case. Redo: the tilt case's contact order and T1-T2 with a
+  finer drop (landing.py), before any nose change is judged on it.
+
+**Only a physical test settles.** (1) What a 3 mm rod costs the L2 for real: the model counts every ray that meets a rod as lost,
+but the L2's window is wider than the rod (Ouster 2026: a speck under the beam's aperture dims the point). Bench test, no print:
+the L2 on the bench, one 3 mm carbon rod across its view at 100 and at 200 mm, point counts and ranges with and without. (2) B7
+without NA-B7: a coupon of B7 with its rim rods and B7-CF, loaded on the foot as the 35 g front-foot case, against today's B7 with
+NA-B7.
+
+**Next.** Brace B7 without crossing the L2's field (a member from B7 back and down, behind the base plane), rebuild row 30 on it,
+and keep it if landing worst holds 40.5 cm. Before this study (row 29 pass): a three-rod nose with NA 40 forward read 2.72 % (E)
+but its two restored rods B7-T0 / T7-B7 crossed the front props' discs (161.6 mm3 each in props 1 and 4's sweep); not taken.
 
 ### Grams, V1 to V2 (C/M by group)
 
