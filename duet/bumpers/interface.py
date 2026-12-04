@@ -80,13 +80,17 @@ def main():
                                   "its wall 2.0 carries only the clamp, the insert's 3.0 wall is under the floor (C)"),
             nodes=[node_rec(DR.load("scout"), n) for n in ("T0", "T2", "T4", "T6", "B0", "B1", "B2", "B3", "B4", "B5", "B6", "B7")]),
         overseer=dict(
-            retention="two M3 x 8 button heads at +-5.0 on every node (one dome for all) through a printed PCTG perforated "
-                      "plate Ø18 x 1.5 lying on the floor (the stop), captured in the dome under %.1f solid TPU (pause and "
-                      "place); release when the plate shears out: 4 MPa x pi x 18 x %.1f = %.0f N (E, 3 to 6 MPa: %.0f to "
-                      "%.0f N; target 700 to 910 N, design 800 N); two inserts about 1820 N (E)"
-                      % (RD.OS_STACK["cover"], RD.OS_STACK["cover"], 4 * np.pi * 18 * RD.OS_STACK["cover"],
-                         3 * np.pi * 18 * RD.OS_STACK["cover"], 6 * np.pi * 18 * RD.OS_STACK["cover"]),
-            plate=dict(d=18.0, t=1.5, holes="2 x Ø3.4 at +-5.0, 6 x Ø2.0 rivet holes at r 7.2", on="the floor (no standoffs)"),
+            retention="two M3 x 12 button heads (ISO 7380) at +-5.0 on every node (one dome for all) through a printed "
+                      "PCTG stadium plate 21 x 11 x 2.4 (radius 5.5 round each screw) with two Ø7.4 bosses 3.8 long under it; "
+                      "the plate lies on a solid TPU shelf 4.0 thick in a stadium pocket, the bosses go down through the shelf "
+                      "and land on the floor (the stop, PCTG on PCTG, the shelf squeezed 0.2); the cover printed over the plate "
+                      "after a pause at 6.4 captures it (dome and plate are one part); release when the shelf under the plate "
+                      "rim punches out: 796 N at 4 MPa (E, 3 to 6 MPa: 597 to 1195 N; target 700 to 910 N, design 800 N); "
+                      "plate bending about 25 MPa at the release (E); two inserts about 1820 N (E). The face (dish, floor, "
+                      "inserts at +-5.0) is unchanged from the first v2 spec (C)",
+            plate=dict(shape="stadium, radius 5.5 round each screw at +-5.0 (21 x 11)", t=2.4, bosses="2 x Ø7.4 x 3.8 under it",
+                       holes="2 x Ø3.4 at +-5.0", on="a solid TPU shelf 4.0 over the floor; the bosses land on the floor",
+                       material="PCTG, 100 %", file="duet/bumpers/print_v2/overseer/overseer_plate_pctg.stl"),
             nodes=[node_rec(DR.load("overseer"), n) for n in ("T0", "T3", "T4", "T7", "B0", "B1", "B2", "B3", "B4", "B5", "B6", "B7")]),
         domes=dict({f"{d}_{k}": v for d in RD.RINGS for k, v in RD.RINGS[d].items()},
                    note="R sphere, H crown over z_b, a footprint radius (45 deg chamfer down to it), rho gyroid infill (C, "
