@@ -133,6 +133,7 @@ def main():
     cp = ld("duet/scout/coupons/coupons.json") or {}
     rr = cut.get("rods_3mm", {}); tb = cut.get("tube_6x4", {})
     packs = rr.get("packs_to_buy")
+    cs = ld("duet/results/carbon_stock.json")          # Spark's stock (3 Dec: 420 mm sticks of the 3 mm tube, 1000 mm of the 6 x 4)
 
     mrows = maker(mk)
     n_np = sum(r[3] for r in mrows)
@@ -147,8 +148,8 @@ def main():
     hv = ", ".join(f'{r["name"]} (about {r["support_g_E"]:.0f} g of supports for {r["grams"]:.0f} g)' for r in heavy)
     lede = (f"The Scout is drawn and solid-checked, every printed part: {f1(F.get('mass'))} g, {f1(F.get('hover'), 2)} min hover, "
             f"every electronic on a drawn mount at its maker's size, every one of the {sc.get('n', 0)} screws with room for its head "
-            f"and a straight key path ({sc.get('n_pass', 0)} of {sc.get('n', 0)}). Carbon to buy: {packs} packs of the 3 mm tube, "
-            f"the spare included. Nothing in the checks blocks printing"
+            f"and a straight key path ({sc.get('n_pass', 0)} of {sc.get('n', 0)}). Carbon: " + (f"{cs['drones']['Scout']['3mm']['sticks']} of your 420 mm sticks of the 3 mm tube" if cs else f"{packs} packs of the 3 mm tube, the spare included")
+            + f". Nothing in the checks blocks printing"
             + (f", but the slicer has to confirm the supports on {hv}" if heavy else "") + f"; {n_np} part sizes are not published by the makers, so print "
             f"the coupons first and measure. Topology: "
             + (f"{', '.join(swapped)} prints as the topology result; every other part stays drawn, because its topology result failed "
@@ -165,7 +166,14 @@ def main():
         "Socket bores: coupon 00 first; its answer sets the bore of every other print.",
     ] + ([f"Supports (estimate, the slicer decides): {hv}. Each is already on its best print direction; slice these first, "
           "and keep the supports out of the sockets."] if heavy else [])))
-    groups.append(dict(title="Carbon to buy", headers=["Stock", "Rods", "Cut mm", "Sticks", "Packs"],
+    if cs:
+        a, t = cs["drones"]["Scout"]["3mm"], cs["drones"]["Scout"]["6x4"]
+        groups.append(dict(title="Carbon (on your stock)", headers=["Stock", "Rods", "Cut mm", "Sticks"],
+                           rows=[["3.0 x 1.5 tube, 420 mm sticks", a["count"], f1(a["total_mm"], 0), a["sticks"]],
+                                 ["6 x 4 tube, 1000 mm sticks", t["count"], f1(t["total_mm"], 0), t["sticks"]]],
+                           note="Both drones' cuts and what to buy are on the Rods card at the top (duet/results/carbon_stock.md)."))
+    else:
+      groups.append(dict(title="Carbon to buy", headers=["Stock", "Rods", "Cut mm", "Sticks", "Packs"],
                        rows=[[rr.get("stock", "3 mm"), rr.get("count"), f1(rr.get("total_cut_mm"), 0), rr.get("sticks"),
                               f'{rr.get("packs_of_8")} + 1 spare = {packs}'],
                              [tb.get("stock", "6 x 4"), tb.get("count"), f1(tb.get("total_cut_mm"), 0), "from the 1000 on hand", "none"]],

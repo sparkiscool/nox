@@ -57,10 +57,54 @@ def frame_svg(fr, changed, label):
             f'style="max-width:420px;display:block;margin:4px auto">' + "".join(out) + "</svg>")
 
 
+def stick_svg(layout, stick, label):
+    """one bar per stick, each cut a block (Scout sky, Overseer pink), the offcut left empty"""
+    W, pad, h, gap = 340, 6, 7, 3
+    sx = (W - 2 * pad) / stick
+    out = [f'<text x="{pad}" y="11" font-size="11" fill="var(--mut)">{label}</text>']
+    y = 16
+    for l in layout:
+        out.append(f'<rect x="{pad}" y="{y}" width="{stick * sx:.1f}" height="{h}" fill="none" stroke="var(--line)" stroke-width="1"/>')
+        x = pad + 2.0 * sx
+        for c in l["cuts"]:
+            col = "var(--sky)" if c["rod"].startswith("S ") else "var(--pink)"
+            out.append(f'<rect x="{x:.1f}" y="{y}" width="{max(c["cut_mm"] * sx, 0.8):.1f}" height="{h}" fill="{col}"/>')
+            x += (c["cut_mm"] + 1.5) * sx
+        y += h + gap
+    return (f'<svg viewBox="0 0 {W} {y + 4}" width="100%" role="img" aria-label="{label}: each stick and its cuts" '
+            f'style="max-width:420px;display:block;margin:4px auto">' + "".join(out) + "</svg>")
+
+
+def stock_group(cs):
+    a, t = cs["both"]["3mm"], cs["both"]["6x4"]
+    D = cs["drones"]
+    pics = ('<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px">'
+            f'<div>{stick_svg(a["layout"], 420.0, "3 mm tube: " + str(a["sticks"]) + " sticks of 420")}</div>'
+            f'<div>{stick_svg(t["layout"], 1000.0, "6 x 4 tube: " + str(t["sticks"]) + " sticks of 1000")}</div></div>'
+            '<p class="muted" style="font-size:12px">Blue: Scout cuts. Pink: Overseer cuts. Empty: offcut.</p>')
+    rows = [[d, D[d]["3mm"]["count"], f'{D[d]["3mm"]["total_mm"]:.0f}', D[d]["3mm"]["sticks"],
+             D[d]["6x4"]["count"], f'{D[d]["6x4"]["total_mm"]:.0f}', D[d]["6x4"]["sticks"]] for d in D]
+    rows.append(["Both, cut together", a["count"], f'{a["total_mm"]:.0f}', a["sticks"], t["count"], f'{t["total_mm"]:.0f}', t["sticks"]])
+    spare6 = sum(1 for l in t["layout"] if l["offcut_mm"] < 5.0)
+    text = (f"3 mm tube: {a['sticks']} sticks of 420 for both drones, you have {a['on_hand']}, so {a['to_buy']} more. "
+            f"6 x 4 tube: {t['sticks']} sticks of 1000, you have {t['on_hand']}, so {t['to_buy']} more, with no room for a mis-cut.")
+    lst = [f"Overseer alone: {D['Overseer']['3mm']['sticks']} sticks of 420 (longest cut {D['Overseer']['3mm']['longest_mm']:.0f}, so every "
+           f"rod fits one 420 stick; at 300 ten would not) and {D['Overseer']['6x4']['sticks']} of 1000.",
+           f"Scout alone: {D['Scout']['3mm']['sticks']} sticks of 420 (was 25 of 300; its layout does not change, its longest cut is "
+           f"{D['Scout']['3mm']['longest_mm']:.0f}) and {D['Scout']['6x4']['sticks']} of 1000 for its 5 short 6 x 4 cuts.",
+           f"A few spare 3 mm sticks for breakage are worth having; none are counted above.",
+           f"The 6 x 4 sticks are packed tight ({spare6} of {t['sticks']} end with under 5 mm left), so one spare 1000 stick covers a "
+           "mis-cut. If the 1000 and 400 tubes noted on hand earlier are extra to the 6 you bought, they are that spare.",
+           "The Overseer's mounts pass is still running and may move a few cuts by a millimetre or two; the totals hold."]
+    return dict(title="Carbon on your stock (both drones)", wide=True, svg=pics, text=text, list=lst,
+                headers=["Drone", "3 mm cuts", "3 mm mm", "420 sticks", "6 x 4 cuts", "6 x 4 mm", "1000 sticks"], rows=rows,
+                note=f"Kerf {cs['kerf_mm']} per cut and {cs['trim_mm']} trimmed off each stick (E). Every cut: duet/results/carbon_stock.md.")
+
+
 def main():
     C = json.load(open(P))
     ov = C.get("overnight") or {"lede": "", "groups": []}
-    ov["groups"] = [g for g in ov.get("groups", []) if not str(g.get("title", "")).startswith("Rods back")]
+    ov["groups"] = [g for g in ov.get("groups", []) if not str(g.get("title", "")).startswith(("Rods back", "Carbon on your stock"))]
     sf, of = ld("duet/scout/scout_duet.frame.json"), ld("duet/overseer/overseer_duet.frame.json")
     L = ld("duet/scout/weight_ladder.json") or []
     s23 = next((r for r in reversed(L) if str(r.get("kept", "")).startswith("yes (final)") and "Rods back" in str(r.get("step"))), None)
@@ -89,13 +133,15 @@ def main():
         "(floor 100); crash mean 2.69 to 2.61 m/s (F).",
         "Overseer alternative: only CMB-RB carbon is 2170.5 g and keeps the cameras at 170 Hz. Kept all three (DEFAULT).",
         "Tried and not kept on the Scout: 3.0 x 1.5 rear tubes (8.7 g lighter, but T3 1.21 and first mode 107 Hz).",
-        "Carbon to buy unchanged: still 5 packs of 3 mm tube; the rear struts cut from the 6 x 4 tube you have (383 mm of cuts, fits the 1000 mm one).",
         "The changed printed parts (Scout core, node R0, node B3) go through topology again.",
     ]
     ov["groups"].insert(0, dict(title=TITLE, wide=True, svg=pics, text=text, list=lst,
                                 headers=["Drone", "Span", "Change", "Saves (M)"], rows=rows))
     if ob.get("note") is None:
         ov["groups"][0]["note"] = "The Overseer's rods file was not found; its rows are from the frame build notes."
+    cs = ld("duet/results/carbon_stock.json")
+    if cs:
+        ov["groups"].insert(0, stock_group(cs))
     C["overnight"] = ov
     json.dump(C, open(P, "w"), indent=1)
     print("rods card:", text)
