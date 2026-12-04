@@ -1,0 +1,55 @@
+{
+ "part": "pod1",
+ "name": "motor pod 1",
+ "pas": "pass2",
+ "tag": "",
+ "gen_scale": 1.0,
+ "smoke": true,
+ "h": 2.2,
+ "backend": "direct",
+ "caps": {
+  "min_stage": 2,
+  "max_stage": 2,
+  "hold_stage": 2
+ },
+ "time_limit_s": 7200,
+ "gen_cm3": 7.49,
+ "setup_hash": "92899e35085e",
+ "fmm_path": "scipy_edt_fallback",
+ "factor": "splu (scipy; pypardiso not installed)",
+ "print_down_drone": [
+  0.0,
+  0.0,
+  -1.0
+ ],
+ "status": null,
+ "fail": null,
+ "engine_solid_ok": false,
+ "mass_drawn_g": 20.06,
+ "mass_engine_g": 22.58,
+ "worst_topo": 0.419,
+ "worst_topo_case": "landing one foot XB7 tilt 30: 56.3 cm (spring capacity: velcro pack: up the two strap )",
+ "worst_drawn": 0.86,
+ "worst_drawn_case": "landing one foot XB7 tilt 30: 56.3 cm (spring capacity: velcro pack: up the two strap )",
+ "total_s": 367,
+ "peak_gb": 1.80012,
+ "peak_rss_gb": 1.75,
+ "iterations": 0,
+ "gate": {
+  "gate": {
+   "ok": false,
+   "line": "/home/user/nox/.claude/worktrees/agent-a48e6d52963615620/duet/overseer/topo_runs/pod1/pass2_smoke/pod1.stl FAIL {'bodies_plain': 2, 'bodies_eroded': 2, 'eroded_volumes_mm3': [11333.6, 168.5], 'necks': [{'neck_under_mm': 1.8, 'blob_thick_mm': 3.5, 'joint_mm2': 0.0, 'blob_mm3': 168.5, 'at': [112.3, 130.2, -42.9]}], 'drawn_not_in_main': [], 'thin_walls': [{'kind': 'wall', 'thick_mm': 1.12, 'core_mm3': 2.41, 'at': [139.0, 139.5, -53.2], 'span': [2.9, 1.0, 0.1]}], 'acute_edges': 3, 'ok': False}"
+  },
+  "wall2": {
+   "ok": false,
+   "line": "/home/user/nox/.claude/worktrees/agent-a48e6d52963615620/duet/overseer/topo_runs/pod1/pass2_smoke/pod1.stl FAIL {'bodies_plain': 2, 'bodies_eroded': 2, 'eroded_volumes_mm3': [10413.0, 114.9], 'necks': [{'neck_under_mm': 1.8, 'blob_thick_mm': 3.5, 'joint_mm2': 0.0, 'blob_mm3': 168.5, 'at': [112.3, 130.2, -42.9]}], 'drawn_not_in_main': [], 'thin_walls': [{'kind': 'wall', 'thick_mm': 1.12, 'core_mm3': 3.31, 'at': [139.2, 139.7, -53.3], 'span': [3.1, 0.9, 0.1]}], 'acute_edges': 4, 'ok': False}"
+  }
+ },
+ "print_extent_mm": [
+  58.0,
+  66.0,
+  37.2
+ ],
+ "mass_topo_g": 22.21,
+ "accepted": false
+}

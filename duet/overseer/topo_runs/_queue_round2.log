@@ -1,0 +1,22 @@
+20:05:10 queue ['coreA@1.0@pass2', 'head@0.6@pass3', 'RC@0.6@pass3', 'pod1@0.8@pass3+free', 'pod2@0.8@pass3+free', 'coreB@1.0@pass2', 'RC@1.0@pass3'] pass pass2, slots 2
+20:05:10 start coreA@1.0@pass2 (14.0 GB to spare, needs 9.0)
+20:05:10 coreA pass2: smoke
+20:06:13 restarted (the other-worktree match widened to module runs)
+20:06:13 queue ['coreA@1.0@pass2', 'head@0.6@pass3', 'RC@0.6@pass3', 'pod1@0.8@pass3+free', 'pod2@0.8@pass3+free', 'coreB@1.0@pass2', 'RC@1.0@pass3'] pass pass2, slots 2
+20:06:13 start coreA@1.0@pass2 (13.8 GB to spare, needs 9.0)
+20:06:13 coreA pass2: smoke
+20:07:34 restarted: the head last (controller); coreA's job 12738 runs on, counted busy
+20:07:34 queue ['RC@0.6@pass3', 'pod1@0.8@pass3+free', 'pod2@0.8@pass3+free', 'coreB@1.0@pass2', 'RC@1.0@pass3', 'head@0.6@pass3'] pass pass2, slots 2
+20:12:19 B1 started from another worktree: its kept slot is free to use when it ends
+20:12:19 other worktrees' Overseer jobs: 1
+20:13:04 other worktrees' Overseer jobs: 2
+20:16:34 other worktrees' Overseer jobs: 1
+20:17:19 other worktrees' Overseer jobs: 3
+20:19:42 coreA: smoke rc -9
+20:19:42 coreA: no smoke, no full run
+20:19:49 other worktrees' Overseer jobs: 1
+20:19:49 start RC@0.6@pass3 (11.9 GB to spare, needs 4.4)
+20:19:49 RC pass3: smoke
+20:20:37 restarted: coreA again (its smoke was killed by the box's 14.3 GB cgroup at 4.9 GB with others' jobs at 9 GB; not a strike); free memory now read from the cgroup; RC's job 17836 runs on, counted busy
+20:20:37 queue ['coreA@1.0@pass2', 'pod1@0.8@pass3+free', 'pod2@0.8@pass3+free', 'coreB@1.0@pass2', 'RC@1.0@pass3', 'head@0.6@pass3'] pass pass2, slots 2
+20:20:37 other worktrees' Overseer jobs: 1
