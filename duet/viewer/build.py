@@ -44,10 +44,10 @@ CACHE = os.path.join(HERE, ".cache")
 DRONES = [
     {"key": "scout", "name": "Scout",
      "duet": os.path.join(REPO, "duet/scout/scout_duet.assembly.json"),
-     "current": os.path.join(NOXEN, "systems/scout_v5.assembly.json"), "current_label": "Scout v5"},
+     "current": os.path.join(NOXEN, "systems/scout_v5.assembly.json"), "current_label": "Scout V1"},
     {"key": "overseer", "name": "Overseer",
      "duet": os.path.join(REPO, "duet/overseer/overseer_duet.assembly.json"),
-     "current": os.path.join(NOXEN, "systems/overseer.assembly.json"), "current_label": "Overseer (current)"},
+     "current": os.path.join(NOXEN, "systems/overseer.assembly.json"), "current_label": "Overseer V1"},
 ]
 GROUPS = [("cage", "Cage"), ("carbon", "Carbon"), ("pods", "Pods / arms"), ("core", "Core"),
           ("pack", "Pack"), ("electronics", "Electronics"), ("sensors", "Sensors"), ("props", "Props")]
@@ -1938,6 +1938,33 @@ def render(metrics, content, mans, cur_mans, cfg, problems, loads=None):
     return tpl
 
 
+
+# ---------------------------------------------------------------- names (Spark 4 Dec: "lets rename the drones on the artifact page
+# not as duet but as v2 and have current be v1"). Display text only: file paths, data keys and CSS classes stay lower case "duet",
+# "current", "du", "cur". Electrical "current" (hover current, amps) and "Current orientation" (a dome study row) are left alone.
+NAME_RULES = [
+    (r"\b[Tt]he Duet version\b", "V2"), (r"\bDuet version\b", "Scout and Overseer V2"), (r"\b[Tt]he current designs\b", "V1"),
+    (r"Spark(&#x27;|')s current designs", "V1, Spark\\1s current drones"),
+    (r"The current Scout v5 and Overseer were", "Scout V1 and Overseer V1 (your current Scout v5 and Overseer) were"),
+    (r"\b(Duet|V2) minus current\b", "V2 minus V1"),
+    (r'\|\| "Current"\)', '|| "V1")'), (r'\? "V2" : "Current"\)', '? "V2" : "V1")'), (r'd\.n \+ " current"\)', 'd.n + " V1")'),
+ (r"\b[Tt]he Duet(?=(&#x27;|'|\b))", "V2"), (r"\bDuet\b", "V2"),
+    (r"\b[Yy]our current (design|drones?|Scout|Overseer)s?\b", "V1"), (r"\b[Tt]he current (design|drones?)\b", "V1"),
+    (r"\bCurrent design\b", "V1"), (r"\bcurrent design\b", "V1"),
+    (r'data-l="(Current|Yours)"', 'data-l="V1"'), (r">(Current|Yours|yours)<", ">V1<"), (r">Current, grey ghost", ">V1, grey ghost"),
+    (r"\bcurrent (against|vs\.?|and|or) V2\b", r"V1 \1 V2"), (r"\bV2 (against|vs\.?|and|or) (the )?current\b", r"V2 \1 V1"),
+    (r"\((yours|Yours) ", "(V1 "), (r"\b[Yy]ours: ", "V1: "), (r"\bYours (?=\d)", "V1 "),
+    (r"\bgrey for current\b", "grey for V1"), (r"\bthe current one\b", "V1"),
+    (r"\b(?<!cart is )(?<!nothing of )yours\b", "V1&#x27;s"),                 # last: the specific "yours" forms go first
+]
+
+
+def drone_names(page):
+    """rename the drones for display: the new designs are V2, Spark's current drones V1"""
+    import re as _re
+    for a, b in NAME_RULES: page = _re.sub(a, b, page)
+    return page
+
 # ---------------------------------------------------------------- checks
 ALLOWED_HOSTS = {"cdnjs.cloudflare.com", "cdn.jsdelivr.net", "fonts.googleapis.com", "fonts.gstatic.com"}
 
@@ -2060,11 +2087,11 @@ def main(argv=None):
                     written += dfns
             sha = hashlib.sha1(open(fn, "rb").read()).hexdigest()[:10]       # cache-buster: a republish never shows stale meshes
             entry["v"][version] = {"f": "data/" + os.path.basename(fn) + "?v=" + sha, "b": os.path.getsize(fn), "mass": data["mass_g"],
-                                   "label": d["current_label"] if version == "current" else f"{d['name']} Duet",
+                                   "label": d["current_label"] if version == "current" else f"{d['name']} V2",
                                    "nt": data["ntris"]}
             written.append(fn)
         cfg["drones"].append(entry)
-    page = render(metrics, content, mans, cur_mans, cfg, problems, loads)
+    page = drone_names(render(metrics, content, mans, cur_mans, cfg, problems, loads))
     out = os.path.join(SITE, "index.html")
     with open(out, "w") as f: f.write(page)
     written.insert(0, out)
