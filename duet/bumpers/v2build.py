@@ -1,8 +1,8 @@
-"""Builds the v2 bumper print files, coupons, pictures and results from duet/bumpers/print_v2/choice.json (written by hand
-from the sweeps, runs/v2/*.jsonl): every STL through nox/solid_check.py (the gate), one picture per print file, the section of
-each drone's foot on its node face, the landing chart and the shape comparison. Run from the repo root:
+"""Builds the v2 bumper print files, coupons, pictures and results from duet/bumpers/print_v2/choice.json (written by
+v2pick.py from the runs, runs/v2/*.jsonl): every STL through nox/solid_check.py (the gate), one picture per print file, the
+section of each drone's foot on its node face, the landing chart and the shape comparison. Run from the repo root:
 
-    python3 duet/bumpers/v2build.py [--no-land]
+    python3 duet/bumpers/v2pick.py && python3 duet/bumpers/v2build.py
 """
 import json, math, os, subprocess, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -81,7 +81,8 @@ def seat_section(drone, s, out, title):
     P.text(img, (670, 60), ["across" + (" (the same: round)" if drone == "scout" else ", between the screws: the shelf under the plate")], size=14)
     P.draw_section(img, (660, 90, 1280, 700), items, scale=s_, normal=(1, 0, 0))
     P.text(img, (24, 712), ["orange: node face (PCTG, drawn by the node worker); gold: M3 insert; dark blue: TPU printed solid (modifier); "
-                            "blue: TPU " + s["law"] + (" core; light blue: soft cap" if s.get("cap") else "") + "; grey: PCTG plate; black: screw" + (" and washer" if drone == "scout" else "") +
+                            "blue: TPU " + s["law"] + (" core; light blue: soft cap" if s.get("cap") else "") +
+                            ("; black: screw and washer" if drone == "scout" else "; grey: PCTG plate; black: screws") +
                             "; 10 mm = %.0f px" % (10 * s_)], size=12, fill=(90, 90, 90))
     img.save(out)
     return out
@@ -99,9 +100,6 @@ def bar_chart(out, title, groups, keys, labels, unit="cm", ref=None, w=1200, h=5
     for t in np.linspace(0, vmax, 6):
         y = y1 - (y1 - y0) * t / vmax
         dr.line([(x0 - 4, y), (x1, y)], fill=(230, 230, 230)); dr.text((10, y - 7), f"{t:.0f}", fill=P.INK, font=f)
-    if ref is not None:
-        y = y1 - (y1 - y0) * ref[0] / vmax
-        dr.line([(x0, y), (x1, y)], fill=(220, 60, 50), width=2); dr.text((x0 + 6, y - 18), ref[1], fill=(220, 60, 50), font=f)
     for i, (nm, g) in enumerate(groups):
         for j, k in enumerate(keys):
             v = g.get(k)
@@ -113,6 +111,11 @@ def bar_chart(out, title, groups, keys, labels, unit="cm", ref=None, w=1200, h=5
             dr.text((x0 + i * gw + 6, y1 + 8 + 16 * li), ln, fill=P.INK, font=f)
     for j, lb in enumerate(labels):
         dr.rectangle([x0 + j * 190, h - 26, x0 + j * 190 + 14, h - 12], fill=cols[j % 4]); dr.text((x0 + j * 190 + 20, h - 28), lb, fill=P.INK, font=f)
+    if ref is not None:
+        y = y1 - (y1 - y0) * ref[0] / vmax
+        dr.line([(x0, y), (x1, y)], fill=(220, 60, 50), width=2)
+        xl = x0 + len(labels) * 190 + 40
+        dr.line([(xl, h - 19), (xl + 24, h - 19)], fill=(220, 60, 50), width=2); dr.text((xl + 30, h - 28), ref[1], fill=(220, 60, 50), font=f)
     dr.text((10, y0 - 22), unit, fill=P.INK, font=f)
     img.save(out)
     return out
@@ -129,14 +132,16 @@ def landing_chart(drone, rows, ref, out):
 def shape_study(study, out):
     """one picture: every shape of the study cut through its axis on one scale per drone, with its grams and landing numbers"""
     drones = [d for d in ("scout", "overseer") if d in study]
-    ncol = max(len(study[d]) for d in drones)
-    cw, ch_ = 230, 420
-    img = Image.new("RGB", (40 + cw * ncol, 70 + ch_ * len(drones)), P.BG)
-    P.text(img, (20, 14), ["Shape study: each form at its lightest that meets the landing target (cut through the axis; "
-                           "blue TPU, dark 100 %, light the soft cap)"], size=20)
-    for i, d in enumerate(drones):
-        y0 = 60 + i * ch_
-        P.text(img, (20, y0), [d.capitalize()], size=18)
+    ncol = 6
+    cw, rh = 250, 330
+    nrow = {d: math.ceil(len(study[d]) / ncol) for d in drones}
+    img = Image.new("RGB", (40 + cw * ncol, 70 + sum(rh * nrow[d] + 40 for d in drones)), P.BG)
+    P.text(img, (20, 14), ["Shape study: each form at its lightest that meets the landing target, or the nearest tried",
+                           "cut through the axis, one scale per drone; blue TPU, dark 100 %, light the soft cap; grams with "
+                           "the hardware (Overseer: with its plate)"], size=18)
+    yd = 76
+    for d in drones:
+        P.text(img, (20, yd), [d.capitalize() + " (one foot each; F frame model, E estimate, C drawn)"], size=18)
         meshes = []
         for e in study[d]:
             if e.get("stl"):
@@ -153,11 +158,13 @@ def shape_study(study, out):
         ext = max(np.ptp(np.vstack([m.vertices for m, _ in it]), axis=0)[[0, 2]].max() for it in meshes if it)
         sc = 0.9 * (cw - 20) / ext
         for j, (e, it) in enumerate(zip(study[d], meshes)):
-            x0 = 20 + j * cw
+            x0 = 20 + (j % ncol) * cw
+            y0 = yd + 30 + (j // ncol) * rh
             if it:
-                P.draw_section(img, (x0, y0 + 30, x0 + cw - 12, y0 + 210), it, scale=sc, axis_line=False)
+                P.draw_section(img, (x0, y0, x0 + cw - 12, y0 + 180), it, scale=sc, axis_line=False)
             lines = [e["name"]] + [ln for ln in e.get("lines", [])]
-            P.text(img, (x0, y0 + 220), lines, size=12)
+            P.text(img, (x0, y0 + 190), lines, size=12)
+        yd += rh * nrow[d] + 40
     img.save(out)
     return out
 
@@ -201,12 +208,16 @@ def main():
                                       J_per_g_E={str(F): round(V.energy_J(s, F) / V.part_mass(s, (body, zone)), 3) for F in (275, 975, 2025)},
                                       peak_N_E=round(L[-1][1], 0), volume_mm3_M=round(body.volume(), 0),
                                       modifier_mm3_M=round(zone.volume(), 0), size_mm_M=np.round(tm(body).extents, 1).tolist(),
-                                      landing_cm_F=c.get("land", {}).get(key))
+                                      landing_cm_F=c.get("land", {}).get(key),
+                                      crash_cm_F=c.get("crash", {}).get(key))
             lines = [f"{drone.capitalize()} {role.replace('_', ' ')} ({count}): TPU 95A, {core}, 1 wall, the dark zone 100 % "
                      f"(solid modifier)",
                      f"crown {V.top(s):.1f} over the floor, {V.proud(s):.1f} over the face edge; footprint r {s['a']:.1f}; stroke to "
                      f"the screw head{'s' if drone == 'overseer' else ''} {V.stroke(s):.1f} (C)",
                      f"TPU {m:.2f} g, as fitted {V.part_mass(s, (body, zone)):.2f} g with the hardware (E); solid check {g}"]
+            if drone == "overseer":
+                lines.append("red from below: the cover's underside at 6.4, printed onto the plate after the pause (README), "
+                             "not a free overhang")
             P.sheet(f, os.path.join(PICS, f"{drone}_{role}_tpu.png"), f"{drone}_{role}_tpu.stl", lines, extra=extra)
             rec["files"][f"{drone}_{role}_tpu.stl"] = g
             if role == "foot":
@@ -242,6 +253,8 @@ def main():
         rec["release_N_E"] = dict(zip(("tau 3 MPa", "tau 4 MPa", "tau 6 MPa"), V.release_N(drone)))
         rec["hardware"] = V.SC["screw"] + " + M3 x 12 x 1 steel washer" if drone == "scout" else V.OS["screw"]
         rec["hardware_g_E"] = V.HW_G[drone]
+        for k in ("grams", "proud", "land", "crash", "drop_coupon_E"):
+            rec[k] = c.get(k)
         res["drones"][drone] = rec
     for drone in ("scout", "overseer"):
         if ch[drone].get("chart"):
