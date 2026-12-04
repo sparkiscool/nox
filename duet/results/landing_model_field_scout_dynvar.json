@@ -1,0 +1,119 @@
+{
+ "dyn_variants": {
+  "case": "tilt20 az180 on UB3-UB1-UB5-UB2-UB4-UB6-UB0",
+  "caps": "v2",
+  "variants": {
+   "base (zeta 0.05, mu 0.6, crush returns 50 %, concrete)": {
+    "h": 23.1
+   },
+   "base, solved as the variants are": {
+    "h": 20.9,
+    "runs": [
+     [
+      23.1,
+      1.064,
+      "moment_i",
+      "CH-HB"
+     ],
+     [
+      20.4,
+      0.983,
+      "moment_i",
+      "CH-HB"
+     ]
+    ],
+    "wall_s": 47.9
+   },
+   "zeta 0.02": {
+    "h": 22.1,
+    "runs": [
+     [
+      23.1,
+      1.023,
+      "moment_i",
+      "CH-HB"
+     ]
+    ],
+    "wall_s": 25.7
+   },
+   "zeta 0.10": {
+    "h": 21.5,
+    "runs": [
+     [
+      23.1,
+      1.037,
+      "moment_i",
+      "CH-HB"
+     ]
+    ],
+    "wall_s": 23.9
+   },
+   "friction free": {
+    "h": 15.9,
+    "runs": [
+     [
+      23.1,
+      1.21,
+      "moment_i",
+      "CH-HB"
+     ],
+     [
+      15.8,
+      0.997,
+      "moment_i",
+      "CH-HB"
+     ]
+    ],
+    "wall_s": 37.7
+   },
+   "friction stick": {
+    "h": 104.2,
+    "runs": [
+     [
+      23.1,
+      0.635,
+      "moment_i",
+      "CH-HB"
+     ],
+     [
+      57.3,
+      0.733,
+      "moment_i",
+      "CH-HB"
+     ],
+     [
+      160.4,
+      1.248,
+      "pullout_j",
+      "R0-CR0"
+     ]
+    ],
+    "wall_s": 88.0
+   },
+   "crush returns 70 %": {
+    "h": 22.1,
+    "runs": [
+     [
+      23.1,
+      1.079,
+      "moment_i",
+      "CH-HB"
+     ],
+     [
+      19.9,
+      0.856,
+      "moment_i",
+      "CH-HB"
+     ],
+     [
+      21.9,
+      0.983,
+      "moment_i",
+      "CH-HB"
+     ]
+    ],
+    "wall_s": 83.0
+   }
+  }
+ }
+}

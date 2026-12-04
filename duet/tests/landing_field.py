@@ -46,6 +46,7 @@ CAPSETS = {
 }
 LADDER = {"scout": [12, 20, 32, 50, 80, 130], "overseer": [8, 14, 24, 40, 65, 105]}
 DYN_VARIANTS = {
+    "base, solved as the variants are": {},                 # the ladder's height and the secant's differ by a few %
     "zeta 0.02": dict(zeta=0.02), "zeta 0.10": dict(zeta=0.10),
     "friction free": dict(friction="free"), "friction stick": dict(friction="stick"),
     "crush returns 70 %": dict(eta=0.3), "crush returns 30 %": dict(eta=0.7),
@@ -257,11 +258,10 @@ def stage_dynvar(drone):
     dyn_variants(drone, M, J["dyn_capsets"], None, path=out_path(drone).replace(".json", "_dynvar.json"))
 
 
-def stage_bump(drone):
-    """v2land's B and B_alt (the bumper pick) under the key model variants"""
+def bump_setup(drone):
+    """v2land's model pieces for the bumper pick (choice.json T, B, B_alt; sockets 1.5 x deep as in the bumper study)"""
     from duet.bumpers import drones as DR, v2land as VL, v2 as V2
     keys_spec = ("kind", "H", "rho", "R", "a", "A", "C", "r_in", "law", "wall_rho", "wall", "name", "cap", "rho_cap")  # v2build
-    t0 = time.time()
     ch0 = json.load(open(os.path.join(ROOT, "duet", "bumpers", "print_v2", "choice.json")))[drone]
     ch = {k: V2.spec(drone, **{a: v for a, v in ch0[k].items() if a in keys_spec}) for k in ("T", "B", "B_alt")}
     D = DR.load(drone)
@@ -278,6 +278,28 @@ def stage_bump(drone):
                     z[n] = sum(vs) / len(vs)
         return z
     VL.zf_table = zf_fill
+    return VL, D, ch
+
+
+def stage_bumpv2(drone):
+    """B and B_alt under the picked model itself (LM.run_v2: QS pass, every case screened dynamically, the 3 worst solved)"""
+    VL, D, ch = bump_setup(drone)
+    qp = os.path.join(ROOT, "duet", "results", f"landing_model_field_{drone}_bumpv2.json")
+    t0 = time.time()
+    for b in ("B", "B_alt"):
+        M = VL.model(D, ch["T"], ch[b])
+        print(f"  bumper {b}: {M.total_mass:.1f} g", flush=True)
+        r = LM.run_v2(M, dyn=True, log=lambda s: print(s, flush=True))
+        save(drone, b, r, path=qp)
+        print(f"  bumpv2 {b} worst {r['summary']['worst_cm']} {r['summary']['worst_case'][:40]} {r['summary']['worst_fail'][:40]}",
+              flush=True)
+    save(drone, "time_s", round(time.time() - t0, 1), path=qp)
+
+
+def stage_bump(drone):
+    """v2land's B and B_alt (the bumper pick) under the key model variants"""
+    VL, D, ch = bump_setup(drone)
+    t0 = time.time()
     keys = ("today", "glue 4", "rods buckled", "rods crush", "v2", "v2 rods", "v2 low")
     out = {}
     for b in ("B", "B_alt"):
@@ -308,4 +330,5 @@ def stage_bump(drone):
 
 if __name__ == "__main__":
     drone, stage = sys.argv[1], sys.argv[2]
-    {"qs": stage_qs, "qscap": stage_qscap, "qsrest": stage_qsrest, "dyn": stage_dyn, "dynvar": stage_dynvar, "bump": stage_bump}[stage](drone)
+    {"qs": stage_qs, "qscap": stage_qscap, "qsrest": stage_qsrest, "dyn": stage_dyn, "dynvar": stage_dynvar, "bump": stage_bump,
+     "bumpv2": stage_bumpv2}[stage](drone)

@@ -82,6 +82,9 @@ def load(d):
         q = os.path.join(RES, f"landing_model_field_{d}_{extra}.json")
         if os.path.exists(q):
             J.update(json.load(open(q)))
+    q = os.path.join(RES, f"landing_model_field_{d}_bumpv2.json")   # B and B_alt under the pick itself (run_v2)
+    if os.path.exists(q):
+        J["bumpv2"] = json.load(open(q))
     return J
 
 
@@ -128,9 +131,18 @@ def bump_rows(J):
     out = {}
     for d in DRONES:
         b = J[d].get("bump", {})
-        if not b:
+        if not b and not J[d].get("bumpv2"):
             continue
         rr = []
+        bv = J[d].get("bumpv2", {})
+
+        def pick(x):
+            s = (x or {}).get("summary")
+            if not s:
+                return None
+            chk, _, wh = s["worst_fail"].partition(": ")
+            return dict(h=s["worst_cm"], case=short_case(s["worst_case"]), check=short_check(chk, wh), where=where_short(wh), flag="")
+        rr.append(("The pick: v2, every case screened dynamically, 3 worst solved", pick(bv.get("B")), pick(bv.get("B_alt"))))
         for k in ("today", "glue 4", "rods buckled", "rods crush", "v2", "v2 rods", "v2 low"):
             rr.append((f"QS, {CAP_LABEL[k].split(':')[0]}", cell(b.get("B", {}).get("qs", {}).get(k)),
                        cell(b.get("B_alt", {}).get("qs", {}).get(k))))
