@@ -109,6 +109,7 @@ Each drone's worst landing height in cm over its case set, with the case, the ch
 | v2 with rods able to fail | 23.1 (tilt20 az180, socket moment, CH-HB) | 28.5 (corner XB7, glue pull-out, T7-T0) |
 | v2 low: glue 4, bearing 30, rate 1.0 | 7.1< (tilt20 az180, socket moment, CH-HB) | 7.2< (corner XB7, glue pull-out, T7-T0) |
 | v2 high: glue 8, rate 1.4 | 34.9 (tilt20 az180, socket moment, CH-HB) | 39.4 (one foot XB1 30 deg, socket moment, B1-CS+) |
+| The pick, confirmed: every case dropped again at its worst height | 23.1 (tilt20 az180, socket moment, CH-HB) | 17.2 (tilt20 az135, glue pull-out, B7-B0) |
 
 ## Dynamic variants (the pick's failure values, on each drone's dynamic worst case)
 
@@ -125,6 +126,16 @@ Each drone's worst landing height in cm over its case set, with the case, the ch
 | zeta 0.02 | 22.1 (tilt20 az180, socket moment, CH-HB) | 109.0 (corner XB7, glue pull-out, T7-T0) |
 | zeta 0.10 | 21.5 (tilt20 az180, socket moment, CH-HB) | 13.9 (corner XB7, glue pull-out, T7-T0) |
 
+## Dynamic variants on the worst landing case (the Overseer's worst case is a side hit)
+
+| Variant | Scout worst cm | Overseer worst cm |
+|---|---|---|
+| base (zeta 0.05, mu 0.6, crush returns 50 %, concrete) | n/a | 33.7 (one foot XB1 30 deg) |
+| friction free | n/a | 25.4 (one foot XB1 30 deg, glue pull-out, B6-B7) |
+| friction stick | n/a | 20.9 (one foot XB1 30 deg, socket moment, B1-CS+) |
+| zeta 0.02 | n/a | 30.6 (one foot XB1 30 deg, socket moment, B1-CS+) |
+| zeta 0.10 | n/a | 31.8 (one foot XB1 30 deg, socket moment, B1-CS+) |
+
 ## Bumpers B against B_alt, Scout
 
 B: hex dome R32 H12, infill 0.3; B_alt: hex column a14 H11, infill 0.3
@@ -132,6 +143,7 @@ B: hex dome R32 H12, infill 0.3; B_alt: hex column a14 H11, infill 0.3
 | Model | B worst cm | B_alt worst cm | Pick |
 |---|---|---|---|
 | The pick: v2, every case screened dynamically, 3 worst solved | 96.9 (tilt20 az180, socket moment, CH-HB) | 223.5 (tilt20 az135, socket moment, P1-B2) | B_alt |
+| The pick, confirmed: every case dropped again at its worst height | 96.9 (tilt20 az180, socket moment, CH-HB) | 102.0 (one foot UB4 30 deg, socket moment, P2-B4) | B_alt |
 | QS, Today | 202.5 (one foot UB5 30 deg, socket moment, R0-M5) | 231.6 (one foot UB5 30 deg, socket moment, R0-M5) | B_alt |
 | QS, Glue 4 MPa | 22.7 (tilt20 az315, glue pull-out, R0-CR0) | 10.7 (tilt20 az90, glue pull-out, P1-B1) | B |
 | QS, Rods can fail | 15.3 (one foot UB0 30 deg, buckled rod, T4-B5) | 11.7 (one foot UB0 30 deg, buckled rod, T4-B5) | B |
@@ -153,17 +165,17 @@ B: hex column a14 H21, infill 0.2; B_alt: hex column a13 H23, infill 0.22
 | Model | B worst cm | B_alt worst cm | Pick |
 |---|---|---|---|
 | The pick: v2, every case screened dynamically, 3 worst solved | 25.2 (tilt20 az135, glue pull-out, B7-B0) | 23.6 (flat, pack strap, pack strap) | B |
-| QS, Today | n/a | n/a |  |
-| QS, Glue 4 MPa | n/a | n/a |  |
-| QS, Rods can fail | n/a | n/a |  |
-| QS, Rods can fail, plus tube wall crush (c 0.10) | n/a | n/a |  |
-| QS, v2 capacities | n/a | n/a |  |
-| QS, v2 with rods able to fail | n/a | n/a |  |
-| QS, v2 low | n/a | n/a |  |
-| QS, bumper rate 1.0, Today | n/a | n/a |  |
-| QS, bumper rate 1.0, v2 capacities | n/a | n/a |  |
-| QS, bumper rate 2.0, Today | n/a | n/a |  |
-| QS, bumper rate 2.0, v2 capacities | n/a | n/a |  |
+| QS, Today | 49.2 (one foot XB3 30 deg, pack strap, pack strap) | 58.4 (one foot XB3 30 deg, pack strap, pack strap) | B_alt |
+| QS, Glue 4 MPa | 25.7 (tilt20 az225, glue pull-out, B7-B0) | 28.1 (tilt20 az225, glue pull-out, B7-B0) | B_alt |
+| QS, Rods can fail | 13.6 (tilt20 az135, buckled rod, P1-B2) | 8.4 (tilt20 az135, buckled rod, P1-B2) | B |
+| QS, Rods can fail, plus tube wall crush (c 0.10) | 13.6 (tilt20 az135, buckled rod, P1-B2) | 8.4 (tilt20 az135, buckled rod, P1-B2) | B |
+| QS, v2 capacities | 49.2 (one foot XB3 30 deg, pack strap, pack strap) | 58.4 (one foot XB3 30 deg, pack strap, pack strap) | B_alt |
+| QS, v2 with rods able to fail | 13.6 (tilt20 az135, buckled rod, P1-B2) | 8.4 (tilt20 az135, buckled rod, P1-B2) | B |
+| QS, v2 low | 25.7 (tilt20 az225, glue pull-out, B7-B0) | 28.1 (tilt20 az225, glue pull-out, B7-B0) | B_alt |
+| QS, bumper rate 1.0, Today | 41.1 (one foot XB3 30 deg, pack strap, pack strap) | 47.5 (one foot XB3 30 deg, pack strap, pack strap) | B_alt |
+| QS, bumper rate 1.0, v2 capacities | 41.1 (one foot XB3 30 deg, pack strap, pack strap) | 47.5 (one foot XB3 30 deg, pack strap, pack strap) | B_alt |
+| QS, bumper rate 2.0, Today | 57.7 (one foot XB3 30 deg, pack strap, pack strap) | 70.2 (one foot XB3 30 deg, pack strap, pack strap) | B_alt |
+| QS, bumper rate 2.0, v2 capacities | 57.7 (one foot XB3 30 deg, pack strap, pack strap) | 70.2 (one foot XB3 30 deg, pack strap, pack strap) | B_alt |
 | Dynamic, Today (two worst QS cases) | n/a | n/a |  |
 | Dynamic, v2 capacities (two worst QS cases) | n/a | n/a |  |
 

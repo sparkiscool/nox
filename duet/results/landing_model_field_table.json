@@ -1562,8 +1562,20 @@
    "group": "Dynamic with damping (zeta 0.05, mu 0.6, crush returns 50 %, concrete)",
    "label": "The pick, confirmed: every case dropped again at its worst height",
    "key": "dyn:v2 confirmed",
-   "scout": null,
-   "overseer": null
+   "scout": {
+    "h": 23.1,
+    "case": "tilt20 az180",
+    "check": "socket moment",
+    "where": "CH-HB",
+    "flag": ""
+   },
+   "overseer": {
+    "h": 17.2,
+    "case": "tilt20 az135",
+    "check": "glue pull-out",
+    "where": "B7-B0",
+    "flag": ""
+   }
   },
   {
    "group": "Dynamic variants (the pick's failure values, on each drone's dynamic worst case)",
@@ -1754,6 +1766,71 @@
     "where": "T7-T0",
     "flag": ""
    }
+  },
+  {
+   "group": "Dynamic variants on the worst landing case (the Overseer's worst case is a side hit)",
+   "label": "base (zeta 0.05, mu 0.6, crush returns 50 %, concrete)",
+   "key": "dynland:base (zeta 0.05, mu 0.6, crush returns 50 %, concrete)",
+   "scout": null,
+   "overseer": {
+    "h": 33.7,
+    "case": "one foot XB1 30 deg",
+    "check": "",
+    "where": "",
+    "flag": ""
+   }
+  },
+  {
+   "group": "Dynamic variants on the worst landing case (the Overseer's worst case is a side hit)",
+   "label": "friction free",
+   "key": "dynland:friction free",
+   "scout": null,
+   "overseer": {
+    "h": 25.4,
+    "case": "one foot XB1 30 deg",
+    "check": "glue pull-out",
+    "where": "B6-B7",
+    "flag": ""
+   }
+  },
+  {
+   "group": "Dynamic variants on the worst landing case (the Overseer's worst case is a side hit)",
+   "label": "friction stick",
+   "key": "dynland:friction stick",
+   "scout": null,
+   "overseer": {
+    "h": 20.9,
+    "case": "one foot XB1 30 deg",
+    "check": "socket moment",
+    "where": "B1-CS+",
+    "flag": ""
+   }
+  },
+  {
+   "group": "Dynamic variants on the worst landing case (the Overseer's worst case is a side hit)",
+   "label": "zeta 0.02",
+   "key": "dynland:zeta 0.02",
+   "scout": null,
+   "overseer": {
+    "h": 30.6,
+    "case": "one foot XB1 30 deg",
+    "check": "socket moment",
+    "where": "B1-CS+",
+    "flag": ""
+   }
+  },
+  {
+   "group": "Dynamic variants on the worst landing case (the Overseer's worst case is a side hit)",
+   "label": "zeta 0.10",
+   "key": "dynland:zeta 0.10",
+   "scout": null,
+   "overseer": {
+    "h": 31.8,
+    "case": "one foot XB1 30 deg",
+    "check": "socket moment",
+    "where": "B1-CS+",
+    "flag": ""
+   }
   }
  ],
  "bump": {
@@ -1773,6 +1850,23 @@
       "case": "tilt20 az135",
       "check": "socket moment",
       "where": "P1-B2",
+      "flag": ""
+     }
+    ],
+    [
+     "The pick, confirmed: every case dropped again at its worst height",
+     {
+      "h": 96.9,
+      "case": "tilt20 az180",
+      "check": "socket moment",
+      "where": "CH-HB",
+      "flag": ""
+     },
+     {
+      "h": 102.0,
+      "case": "one foot UB4 30 deg",
+      "check": "socket moment",
+      "where": "P2-B4",
       "flag": ""
      }
     ],
@@ -2024,58 +2118,190 @@
     ],
     [
      "QS, Today",
-     null,
-     null
+     {
+      "h": 49.2,
+      "case": "one foot XB3 30 deg",
+      "check": "pack strap",
+      "where": "pack strap",
+      "flag": ""
+     },
+     {
+      "h": 58.4,
+      "case": "one foot XB3 30 deg",
+      "check": "pack strap",
+      "where": "pack strap",
+      "flag": ""
+     }
     ],
     [
      "QS, Glue 4 MPa",
-     null,
-     null
+     {
+      "h": 25.7,
+      "case": "tilt20 az225",
+      "check": "glue pull-out",
+      "where": "B7-B0",
+      "flag": ""
+     },
+     {
+      "h": 28.1,
+      "case": "tilt20 az225",
+      "check": "glue pull-out",
+      "where": "B7-B0",
+      "flag": ""
+     }
     ],
     [
      "QS, Rods can fail",
-     null,
-     null
+     {
+      "h": 13.6,
+      "case": "tilt20 az135",
+      "check": "buckled rod",
+      "where": "P1-B2",
+      "flag": ""
+     },
+     {
+      "h": 8.4,
+      "case": "tilt20 az135",
+      "check": "buckled rod",
+      "where": "P1-B2",
+      "flag": ""
+     }
     ],
     [
      "QS, Rods can fail, plus tube wall crush (c 0.10)",
-     null,
-     null
+     {
+      "h": 13.6,
+      "case": "tilt20 az135",
+      "check": "buckled rod",
+      "where": "P1-B2",
+      "flag": ""
+     },
+     {
+      "h": 8.4,
+      "case": "tilt20 az135",
+      "check": "buckled rod",
+      "where": "P1-B2",
+      "flag": ""
+     }
     ],
     [
      "QS, v2 capacities",
-     null,
-     null
+     {
+      "h": 49.2,
+      "case": "one foot XB3 30 deg",
+      "check": "pack strap",
+      "where": "pack strap",
+      "flag": ""
+     },
+     {
+      "h": 58.4,
+      "case": "one foot XB3 30 deg",
+      "check": "pack strap",
+      "where": "pack strap",
+      "flag": ""
+     }
     ],
     [
      "QS, v2 with rods able to fail",
-     null,
-     null
+     {
+      "h": 13.6,
+      "case": "tilt20 az135",
+      "check": "buckled rod",
+      "where": "P1-B2",
+      "flag": ""
+     },
+     {
+      "h": 8.4,
+      "case": "tilt20 az135",
+      "check": "buckled rod",
+      "where": "P1-B2",
+      "flag": ""
+     }
     ],
     [
      "QS, v2 low",
-     null,
-     null
+     {
+      "h": 25.7,
+      "case": "tilt20 az225",
+      "check": "glue pull-out",
+      "where": "B7-B0",
+      "flag": ""
+     },
+     {
+      "h": 28.1,
+      "case": "tilt20 az225",
+      "check": "glue pull-out",
+      "where": "B7-B0",
+      "flag": ""
+     }
     ],
     [
      "QS, bumper rate 1.0, Today",
-     null,
-     null
+     {
+      "h": 41.1,
+      "case": "one foot XB3 30 deg",
+      "check": "pack strap",
+      "where": "pack strap",
+      "flag": ""
+     },
+     {
+      "h": 47.5,
+      "case": "one foot XB3 30 deg",
+      "check": "pack strap",
+      "where": "pack strap",
+      "flag": ""
+     }
     ],
     [
      "QS, bumper rate 1.0, v2 capacities",
-     null,
-     null
+     {
+      "h": 41.1,
+      "case": "one foot XB3 30 deg",
+      "check": "pack strap",
+      "where": "pack strap",
+      "flag": ""
+     },
+     {
+      "h": 47.5,
+      "case": "one foot XB3 30 deg",
+      "check": "pack strap",
+      "where": "pack strap",
+      "flag": ""
+     }
     ],
     [
      "QS, bumper rate 2.0, Today",
-     null,
-     null
+     {
+      "h": 57.7,
+      "case": "one foot XB3 30 deg",
+      "check": "pack strap",
+      "where": "pack strap",
+      "flag": ""
+     },
+     {
+      "h": 70.2,
+      "case": "one foot XB3 30 deg",
+      "check": "pack strap",
+      "where": "pack strap",
+      "flag": ""
+     }
     ],
     [
      "QS, bumper rate 2.0, v2 capacities",
-     null,
-     null
+     {
+      "h": 57.7,
+      "case": "one foot XB3 30 deg",
+      "check": "pack strap",
+      "where": "pack strap",
+      "flag": ""
+     },
+     {
+      "h": 70.2,
+      "case": "one foot XB3 30 deg",
+      "check": "pack strap",
+      "where": "pack strap",
+      "flag": ""
+     }
     ],
     [
      "Dynamic, Today (two worst QS cases)",
