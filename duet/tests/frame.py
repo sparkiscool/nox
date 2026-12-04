@@ -71,6 +71,7 @@ K_RIGID_ISO = 1.0e5                 # N/mm: an isotropic seat below its preload 
 K_ROT_RIGID = 1.0e8                 # N mm/rad: an isotropic seat's rotations
 DEFAULT_CAP = dict(socket_shear_MPa=10.0, socket_bearing_MPa=40.0, node_MPa=40.0, decoupler_N=None)
 CRASH_G, LAND_G, ROUGH_G, ROUGH_DEG = 35.0, 6.0, 6.0, 20.0
+RES_TOL = 1e-6   # the solve's relative residual past which the model counts as a mechanism (after the equilibrated retry)
 PRINTED_SECTIONS = ("pctg", "pctg_cf", "petg", "pla", "pla_foam", "tpu", "asa", "abs", "pa", "nylon")
 LAYER_RULE = ("k(c) = 1 / sqrt(c^2 / r^2 + 1 - c^2), c = |s . b| (s the direction the printed wall is pulled, b the build "
               "direction), r = strength_z / strength_xy (materials.py); socket capacities x k: pull-out s = socket axis a; side "
@@ -644,7 +645,19 @@ class Model:
             rhs[:nr, c] = self.T.T @ (f - (F0 if F0 is not None else 0.0))
         sol = np.linalg.solve(KKT, rhs)
         res = np.linalg.norm(KKT @ sol - rhs) / max(np.linalg.norm(rhs), 1e-9)
-        if res > 1e-6 or not np.all(np.isfinite(sol)):
+        if res > RES_TOL and np.all(np.isfinite(sol)):   # a soft bumper plateau (0.5 N/mm beside 1e9 joints) only: the same system
+            dk = np.abs(np.diag(Kr)); s = np.ones(nr + m_)                    # equilibrated (Jacobi scaling, constraint rows to unit
+            s[:nr] = 1.0 / np.sqrt(np.maximum(dk, 1e-12 * max(dk.max(), 1e-30)))   # norm), then iterative refinement
+            rn = np.linalg.norm(Cr * s[:nr], axis=1); s[nr:] = 1.0 / np.maximum(rn, 1e-30)
+            A_ = KKT * s[:, None] * s[None, :]
+            sol = s[:, None] * np.linalg.solve(A_, s[:, None] * rhs)
+            for _ in range(3):
+                res = np.linalg.norm(KKT @ sol - rhs) / max(np.linalg.norm(rhs), 1e-9)
+                if res <= RES_TOL or not np.all(np.isfinite(sol)):
+                    break
+                sol = sol + s[:, None] * np.linalg.solve(A_, s[:, None] * (rhs - KKT @ sol))
+            res = np.linalg.norm(KKT @ sol - rhs) / max(np.linalg.norm(rhs), 1e-9)
+        if res > RES_TOL or not np.all(np.isfinite(sol)):
             raise RuntimeError(f"frame solve residual {res:.2e}: a mechanism or an ill-conditioned model")
         out = []
         for c in range(len(Fs)):
@@ -850,7 +863,9 @@ def build_cases(model, case_set="full"):
 
 def case_constraints(model, c, touch):
     N = model.contact_X
-    if c.get("single"):
+    if c.get("supports"):                  # a case's own supports [(contact index, direction)] (v2land.one_foot: the ground's normal)
+        cons = [(i, np.asarray(v, float)) for i, v in c["supports"]]
+    elif c.get("single"):
         cons = single_supports(N, touch[0], c["single"], c["n"])
     else:
         cons = supports(N, touch, c["n"])
