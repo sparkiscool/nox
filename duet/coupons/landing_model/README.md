@@ -1,6 +1,6 @@
 # Landing model coupons (REDO item 1, 4 Dec)
 
-Four tests (pull-out, side bend, node drop, one whole-frame drop) that settle the values the landing model cannot get from sources (`duet/LANDING_MODEL.md`, "What only a coupon
+Five tests (pull-out, side bend, node drop; on one built frame, a tilted drop and a ring-down) that settle the values the landing model cannot get from sources (`duet/LANDING_MODEL.md`, "What only a coupon
 settles"). Every file here reads PASS on `python3 nox/solid_check.py` (12 of 12, `coupons.json`). Made by `build.py`
 (`python3 duet/coupons/landing_model/build.py`: STLs, the gate, pictures in `pics/`). Sockets are drawn as the frame models
 draw them: bore 3.2 for the 3 mm rod, 6.2 for the 6 x 4 tube, depth and wall from the frame jsons (C). Tags: C drawn, E
@@ -101,13 +101,22 @@ The one thing no coupon shows: a tilted landing touches one side, pivots and sla
 end (the Scout's head, the Overseer's head) whips. The picked model is dynamic because of it (`duet/LANDING_MODEL.md`). Check it
 once on a built V2 frame before the electronics go in: tape ballast at each electronic's place (its mass from the frame json,
 within 10 %), hold the frame tilted 20 deg nose up (the Scout's worst case in the model is tail first, nose slapping), and drop
-it onto the floor from 5 cm (lowest foot to floor), then 7.5, 10, 12.5 and up in 2.5 cm steps. Film each drop from the side at
-240 fps. After each drop look at the head boom's sockets and the joint the model names, and press each rod end for play.
+it onto the floor the drones land on (the model's answer moves from 15.9 to 104 cm between a slippery and a gripping floor, F)
+from 5 cm (lowest foot to floor), then 7.5, 10, 12.5 and up in 2.5 cm steps. Film each drop from the side at 240 fps. After each drop look at the head boom's sockets and the joint the model names, and press each rod end for play.
 
 Stop at the first crack, glue line or rod that moves. Record the height and the joint. Maps to: the dynamic model's tilt20 case
 on that frame (`python3 duet/tests/landing.py <frame> <assembly> --model v2`); within 30 % of the model's height keeps the
 dynamic model; a frame that survives twice the model's height means the slap is over-predicted (damping or the bumpers'
 give-back too low), and the quasi-static screen ranks instead until the dynamic model is refit to the film.
+
+### 5. Ring-down (the frame's damping; no print file)
+The dynamic model's damping (5 % of critical at the first mode, E) barely moves the Scout but moves the Overseer's worst case,
+a side hit on a corner node, from 13.9 to 109 cm across 10 to 2 % (F). Measure it on the same built frame, before the drop
+test: hang it from one string, tap one bottom node sideways with a pen, and film that node at 240 fps against a ruler (or
+record the ring with a phone's microphone next to it). Read the peak amplitudes a_n over 5 to 10 cycles.
+
+Maps to: zeta = ln(a_n / a_(n+k)) / (2 pi k), and the ring's frequency against the frame model's first mode (a check on the
+model's stiffness too). The value goes into `Dyn(zeta=...)` in `landing_model.py`; then rerun `dyn` and `dynvar`.
 
 ## What each result changes
 

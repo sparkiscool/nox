@@ -78,14 +78,29 @@ def cell(r):
 def load(d):
     p = os.path.join(RES, f"landing_model_field_{d}.json")
     J = json.load(open(p)) if os.path.exists(p) else {}
-    for extra in ("qsrest", "dynvar"):          # the tilt sets and bumper rates on the final v2; the dynamic variants
+    for extra in ("qsrest", "dynvar", "dynland"):        # the tilt sets and bumper rates on the final v2; the dynamic variants
         q = os.path.join(RES, f"landing_model_field_{d}_{extra}.json")
         if os.path.exists(q):
             J.update(json.load(open(q)))
     q = os.path.join(RES, f"landing_model_field_{d}_bumpv2.json")   # B and B_alt under the pick itself (run_v2)
     if os.path.exists(q):
         J["bumpv2"] = json.load(open(q))
+    q = os.path.join(RES, f"landing_model_field_{d}_confirm.json")  # every case again at the found worst height
+    if os.path.exists(q):
+        J["confirm"] = json.load(open(q))
     return J
+
+
+def confirmed(base, conf):
+    """a cell lowered by the confirm pass's added cases (or the base cell, marked confirmed)"""
+    if not base or not conf:
+        return None
+    added = conf.get("added") or []
+    w = min(added, key=lambda a: a["h_cm"]) if added else None
+    if w and w["h_cm"] < base["h"]:
+        return dict(h=w["h_cm"], case=short_case(w["case"]), check=short_check(w["check"], w["where"]),
+                    where=where_short(w["where"]), flag="")
+    return dict(base)
 
 
 def rows(J):
@@ -111,6 +126,10 @@ def rows(J):
     for k in CAP_LABEL:
         add("Dynamic with damping (zeta 0.05, mu 0.6, crush returns 50 %, concrete)", CAP_LABEL[k] if k != "today" else
             "Today's failure values", f"dyn:{k}", lambda j, k=k: j.get("dyn_capsets", {}).get(k))
+    out.append(("Dynamic with damping (zeta 0.05, mu 0.6, crush returns 50 %, concrete)",
+                "The pick, confirmed: every case dropped again at its worst height", "dyn:v2 confirmed",
+                {d: confirmed(cell(J[d].get("dyn_capsets", {}).get("v2")), J[d].get("confirm", {}).get("field"))
+                 for d in DRONES}))
     names = set()
     for d in DRONES:
         names |= set(J[d].get("dyn_variants", {}).get("variants", {}))
@@ -123,6 +142,18 @@ def rows(J):
             last = (v.get("runs") or [[None, None, "", ""]])[-1]
             return dict(h=v["h"], case=dv.get("case"), check=last[2], where=last[3])
         add("Dynamic variants (the pick's failure values, on each drone's dynamic worst case)", nm, f"dynvar:{nm}", g)
+    names = set()
+    for d in DRONES:
+        names |= set(J[d].get("dyn_variants_landing", {}).get("variants", {}))
+    for nm in sorted(names):
+        def g2(j, nm=nm):
+            dv = j.get("dyn_variants_landing", {})
+            v = dv.get("variants", {}).get(nm)
+            if not v or v.get("h") is None:
+                return None
+            last = (v.get("runs") or [[None, None, "", ""]])[-1]
+            return dict(h=v["h"], case=dv.get("case"), check=last[2], where=last[3])
+        add("Dynamic variants on the worst landing case (the Overseer's worst case is a side hit)", nm, f"dynland:{nm}", g2)
     return out
 
 
@@ -143,6 +174,10 @@ def bump_rows(J):
             chk, _, wh = s["worst_fail"].partition(": ")
             return dict(h=s["worst_cm"], case=short_case(s["worst_case"]), check=short_check(chk, wh), where=where_short(wh), flag="")
         rr.append(("The pick: v2, every case screened dynamically, 3 worst solved", pick(bv.get("B")), pick(bv.get("B_alt"))))
+        cf = J[d].get("confirm", {})
+        if cf.get("B") or cf.get("B_alt"):
+            rr.append(("The pick, confirmed: every case dropped again at its worst height",
+                       confirmed(pick(bv.get("B")), cf.get("B")), confirmed(pick(bv.get("B_alt")), cf.get("B_alt"))))
         for k in ("today", "glue 4", "rods buckled", "rods crush", "v2", "v2 rods", "v2 low"):
             rr.append((f"QS, {CAP_LABEL[k].split(':')[0]}", cell(b.get("B", {}).get("qs", {}).get(k)),
                        cell(b.get("B_alt", {}).get("qs", {}).get(k))))

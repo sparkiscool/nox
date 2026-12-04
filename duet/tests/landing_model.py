@@ -799,13 +799,36 @@ def dyn_adaptive(model, case, caps, h0, tol=0.04, n_max=3, **kw):
 
 
 # ---------------------------------------------------------------------------------------------------- the picked model (v2)
-def run_v2(model, dyn=True, caps_kw=None, log=print, n_top=3, n_max=4):
+def confirm_pass(model, caps, cases, hw, done, D=None, n_more=3, thresh=0.95, n_max=4, log=print):
+    """the screen's height is a guess, and the order of the cases changes with height (a dome bottoms out, a slap grows), so
+    every case is dropped again at the found worst height hw; any case not yet solved that reaches thresh there is solved too
+    (the n_more highest). Returns (per-case [(name, u, check, where)], the added solved cases as run_v2 'cases' dicts). F"""
+    D = D or Dyn(model, dt=0.05)
+    us = []
+    for c in cases:
+        [(u, chk, wh, _)], _ = dyn_case(model, c, hw, [caps], dyn=D)
+        us.append((c, round(u, 3), chk, wh[:60]))
+    log(f"  confirm at {hw:.1f} cm: " + ", ".join(f"{c['name'][:22]} {u:.2f}" for c, u, _, _ in sorted(us, key=lambda x: -x[1])[:5]))
+    more = [x for x in sorted(us, key=lambda x: -x[1]) if x[0]["name"] not in done and x[1] >= thresh][:n_more]
+    added = []
+    for c, u, _, _ in more:
+        h0 = float(np.clip(hw / max(u, 0.05) ** 2, 4.0, 200.0))
+        h, runs = dyn_adaptive(model, c, caps, h0, n_max=n_max, dt=0.05)
+        last = min(runs, key=lambda r: abs(r[1] - 1.0))
+        added.append(dict(case=c["name"], kind=c.get("kind_l"), h_cm=round(h, 1), check=last[2], where=last[3][:60],
+                          runs=[(round(a, 1), round(b, 3), cc, w[:40]) for a, b, cc, w in runs], from_confirm=True))
+        log(f"  dyn (confirm) {c['name'][:44]:44s} {h:6.1f} cm  {last[2]} {last[3][:30]} F")
+    return [(c["name"], u, chk, wh) for c, u, chk, wh in us], added
+
+
+def run_v2(model, dyn=True, caps_kw=None, log=print, n_top=3, n_max=4, confirm=True):
     """the landing model picked in duet/LANDING_MODEL.md (DEFAULT 4 Dec): a QS pass over the whole case set (flat, eight
     20 deg tilts, the one-node corners, one foot first at 30 deg) on the CAP_V2 capacities; then every case dropped once in
     the dynamic solve (Dyn: zeta 0.05, mu 0.6, crush returns 50 %, concrete) from one screen height (0.3 x the QS worst,
     8 to 40 cm), because the QS order does not find the slap (the tilt that slaps the head down is not the QS worst tilt);
-    then the n_top cases with the highest peak utilisation solved to the height where it reaches 1 (secant in sqrt(h)).
-    The drone's height is the lowest of those. Every number F."""
+    then the n_top cases with the highest peak utilisation solved to the height where it reaches 1 (secant in sqrt(h));
+    then (confirm) every case dropped again at that worst height, and any unsolved case that reaches 0.95 there solved too,
+    because the order of the cases changes with height. The drone's height is the lowest of those. Every number F."""
     kw = dict(CAP_V2, **(caps_kw or {}))
     caps = Caps(model, capset(**kw))
     rows = []
@@ -840,6 +863,13 @@ def run_v2(model, dyn=True, caps_kw=None, log=print, n_top=3, n_max=4):
                      runs=[(round(a, 1), round(b, 3), cc, w[:40]) for a, b, cc, w in runs])
             log(f"  dyn {x['case'][:44]:44s} {h:6.1f} cm  {last[2]} {last[3][:30]}  (QS {x['h_qs']}) F")
         out.append(d)
+    conf = None
+    if dyn and confirm:
+        hw = min(d["h_cm"] for d in out)
+        conf, added = confirm_pass(model, caps, [x["c"] for x in rows], hw, {d["case"] for d in out}, D=D, n_max=n_max, log=log)
+        for d in added:
+            d["h_qs"] = next(x["h_qs"] for x in rows if x["case"] == d["case"])
+        out += added
     key = "h_cm" if dyn else "h_qs"
     w = min(out, key=lambda d: d[key])
 
@@ -850,4 +880,4 @@ def run_v2(model, dyn=True, caps_kw=None, log=print, n_top=3, n_max=4):
                    flat_cm=mn("flat"), tilt20_min_cm=mn("tilt20"), corner_min_cm=mn("corner"),
                    one_foot30_min_cm=mn("one foot 30"), qs_screen_worst_cm=wq["h_qs"], qs_screen_case=wq["case"], tag="F")
     return dict(mass_g=round(float(model.total_mass), 1), caps=kw, summary=summary, cases=out,
-                screen=[{k: v for k, v in x.items() if k != "c"} for x in rows])
+                screen=[{k: v for k, v in x.items() if k != "c"} for x in rows], confirm=conf)

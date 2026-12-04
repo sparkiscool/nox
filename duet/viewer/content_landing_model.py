@@ -107,6 +107,7 @@ ROWS = [
     ("Pick, screen: quasi-static, glue 6, rate 1.2", "qs:v2"),
     ("Pick: dynamic, glue 6, rate 1.2", "dyn:v2"),
     ("Pick with rods able to fail", "dyn:v2 rods"),
+    ("Pick, floor sliding freely (worst case only)", "dynvar:friction free"),
 ]
 
 
@@ -122,45 +123,58 @@ def main():
         b = B.get(d)
         if not b:
             return f"{d.capitalize()}: not run yet."
-        out = {}
+        out, hs = {}, {}
         for label, cb, ca in b["rows"]:
             if cb and ca:
                 out[label] = "B" if cb["h"] > ca["h"] + 0.05 else "B_alt" if ca["h"] > cb["h"] + 0.05 else "tie"
-        qs_t = out.get("QS, Today"); dy = out.get("Dynamic, v2 capacities (two worst QS cases)")
-        picks = sorted(set(out.values()))
-        return (f"{d.capitalize()} ({b['forms'].get('B')} against {b['forms'].get('B_alt')}): today's model picks {qs_t}, "
-                f"the picked model picks {dy}; over every model tried the pick is {', '.join(picks)} (F).")
+                hs[label] = (cb["h"], ca["h"])
+        qs_t = out.get("QS, Today", "n/a")
+        pk = next((k for k in out if k.startswith("The pick")), None)
+        dy = f"{out[pk]} ({hs[pk][0]:.0f} against {hs[pk][1]:.0f} cm)" if pk else "(not run)"
+        n = {v: sum(1 for x in out.values() if x == v) for v in ("B", "B_alt", "tie")}
+        return (f"Bumpers, {d.capitalize()} (B {b['forms'].get('B')}, B_alt {b['forms'].get('B_alt')}, on the bumper study's "
+                f"model): today's model picks {qs_t}, the pick picks {dy}; over the {len(out)} models tried B wins {n['B']}, "
+                f"B_alt {n['B_alt']} (F).")
 
+    nvar = sum(1 for r in T["rows"] if r.get("scout") or r.get("overseer"))
     text = (f"Every comparison on both drones is scored by the height each one survives a landing. That model was never "
-            f"checked, so it was run in {len(T['rows'])} forms (F) on both V2 frames: failure values across their published "
+            f"checked, so it was run in {nvar} forms (F) on both V2 frames: failure values across their published "
             f"ranges, tilts from 10 to 45 deg, the bumper rate from 1.0 to 2.0, effective mass, and a full dynamic solve with "
             f"damping. Today's model gives the Scout {c(t, 'scout', False)} cm and the Overseer {c(t, 'overseer', False)} cm (F). "
             f"The pick gives {c(p, 'scout', False)} and {c(p, 'overseer', False)} cm (F).")
     lst = [
-        "Pick (DEFAULT): a dynamic solve with damping (5 % at the first mode, friction 0.6, bumpers give back half the crush) "
-        "on the cases a quasi-static screen finds worst, with glue at 6 MPa and every printed and glue strength x 1.2 at impact. "
-        "Rods count as surviving, as in your crashes; the margin to a rod failing is reported beside it.",
-        "Why dynamic: a tilted landing touches one side, pivots and slaps the far side. The second hit, and the head boom's "
-        "whip, are what break the frame, and a quasi-static model cannot see them (Sandia's slapdown study, 1991, found the "
-        "same for tilted cask drops).",
+        "Pick (DEFAULT): a dynamic solve with damping (5 % at the first mode, friction 0.6, bumpers give back half the crush, "
+        "all E): every landing case dropped once, the three worst solved to the height that breaks a joint; glue at 6 MPa (E) "
+        "and every printed and glue strength x 1.2 at impact (E). Rods count as surviving, as in your crashes. The "
+        "quasi-static form stays as the fast first pass.",
+        "Why dynamic: a tilted landing touches one side, pivots and slaps the far side. On the Scout, dropped tail first from "
+        "20 cm, the head boom joint reaches 0.95 of its strength in the slap, against 0.42 in the quasi-static model of the "
+        "same drop (F, the plot below). Sandia's slapdown study (1991) found the same second hit in tilted cask drops, and "
+        "the small-drone drop papers (Zhang 2021, McNeill 2025) use time-step solves.",
+        "It agrees with your crashes: quasi-static with breakable rods puts a rod first on both drones; dynamic, no rod "
+        "breaks first (F). It also holds against damping, give-back and grass (Scout 18.6 to 22.1 cm, F). It does depend on "
+        "the floor's grip (Scout 15.9 cm sliding freely, 104 cm with the foot stuck, F), so one whole-frame drop settles it.",
         "Why glue 6: J-B Weld's own lap shear is 7.2 MPa on steel (P, 2013 sheet); in a printed socket the plastic interface "
         "lets go first, 4 to 8 MPa (E, rule 26). Today's 10 is above the glue's own steel value.",
         "Why x 1.2: printed PETG gains about 5 to 10 % per tenfold faster loading (P, Vidakis 2020); epoxy joints gain 1.5 to "
         "2.2 x at 3 m/s (P, Brugo 2023). 1.2 takes the low end until the node drop coupon measures it.",
         flip("scout"), flip("overseer"),
         "What only a coupon settles: the glue strength in a printed socket, the socket bearing and layer factor, the bumper's "
-        "rate factor, and the joint's strength at impact. The pictures below are the coupons; one whole-frame tilted drop at "
-        "low heights checks the slap.",
+        "rate factor, and the joint's strength at impact. The pictures below are the coupons. On one built frame, a tilted "
+        "drop on the real floor checks the slap, and a tap ring-down measures the damping (the Overseer's worst case, a side "
+        "hit on a corner node, moves from 14 to 109 cm across 10 to 2 % damping, F).",
     ]
-    if pr and pr.get("scout"):
-        lst.insert(1, f"With rods able to fail the pick reads {c(pr, 'scout', False)} cm (Scout) and "
-                      f"{c(pr, 'overseer', False)} cm (Overseer) (F): rods are the next thing to break.")
+    lst.append("What it changes: the Scout's height is set by the head boom's whip, so the Scout cage search must score the "
+               "head boom on the slap (REDO 7, 11); the layer factor (8) and the glue depth (4) become the biggest levers; a "
+               "soft core mount (3) can only be judged dynamically.")
     shp = sheet()
+    slap = "duet/results/landing_model_slap.png"
     card = dict(
         title=TITLE, wide=True, text=text,
         headers=["Model", "Scout worst cm (F)", "Overseer worst cm (F)"], rows=rows,
         list=lst,
-        svg=img(shp, "the landing model coupons, as printed", 1100) if shp else "",
+        svg=(img(slap, "the slap: the Scout's head boom joint through a flat and a tail-first landing", 1000)
+             + (img(shp, "the landing model coupons, as printed", 1100) if shp else "")),
         note=("Method, every variant, sources and the coupon plan: duet/LANDING_MODEL.md and duet/results/landing_model_field.md. "
               "Coupons: duet/coupons/landing_model/ (README.md, 12 files, every one passes the solid check). The default model "
               "is unchanged until you switch it: duet/tests/landing.py --model v2."),

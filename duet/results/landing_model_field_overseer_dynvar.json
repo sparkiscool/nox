@@ -1,0 +1,155 @@
+{
+ "dyn_variants": {
+  "case": "corner hit 35 g on XB7 alone, dir (+0.93 -0.00 -0.37)",
+  "caps": "v2",
+  "variants": {
+   "base (zeta 0.05, mu 0.6, crush returns 50 %, concrete)": {
+    "h": 28.5
+   },
+   "base, solved as the variants are": {
+    "h": 28.5,
+    "runs": [
+     [
+      28.5,
+      1.0,
+      "pullout_i",
+      "T7-T0"
+     ]
+    ],
+    "wall_s": 22.7
+   },
+   "zeta 0.02": {
+    "h": 109.0,
+    "runs": [
+     [
+      28.5,
+      0.583,
+      "pullout_i",
+      "T7-T0"
+     ],
+     [
+      79.8,
+      0.876,
+      "pullout_i",
+      "T7-T0"
+     ],
+     [
+      109.5,
+      1.002,
+      "pullout_i",
+      "T7-T0"
+     ]
+    ],
+    "wall_s": 65.4
+   },
+   "zeta 0.10": {
+    "h": 13.9,
+    "runs": [
+     [
+      28.5,
+      1.397,
+      "pullout_i",
+      "T7-T0"
+     ],
+     [
+      14.6,
+      1.024,
+      "pullout_i",
+      "T7-T0"
+     ]
+    ],
+    "wall_s": 34.2
+   },
+   "friction free": {
+    "h": 28.6,
+    "runs": [
+     [
+      28.5,
+      0.999,
+      "pullout_i",
+      "T7-T0"
+     ]
+    ],
+    "wall_s": 17.6
+   },
+   "friction stick": {
+    "h": 27.9,
+    "runs": [
+     [
+      28.5,
+      1.011,
+      "pullout_i",
+      "T7-T0"
+     ]
+    ],
+    "wall_s": 20.7
+   },
+   "crush returns 70 %": {
+    "h": 28.4,
+    "runs": [
+     [
+      28.5,
+      1.002,
+      "pullout_i",
+      "T7-T0"
+     ]
+    ],
+    "wall_s": 16.5
+   },
+   "crush returns 30 %": {
+    "h": 27.9,
+    "runs": [
+     [
+      28.5,
+      1.01,
+      "pullout_i",
+      "T7-T0"
+     ]
+    ],
+    "wall_s": 14.8
+   },
+   "soft ground (grass)": {
+    "h": 57.8,
+    "runs": [
+     [
+      28.5,
+      0.729,
+      "pullout_i",
+      "T7-T0"
+     ],
+     [
+      53.6,
+      0.967,
+      "pullout_i",
+      "T7-T0"
+     ]
+    ],
+    "wall_s": 31.0
+   },
+   "no Euler plateau": {
+    "h": 3.4,
+    "runs": [
+     [
+      28.5,
+      2.86,
+      "pullout_i",
+      "T7-T0"
+     ],
+     [
+      10.0,
+      1.699,
+      "pullout_i",
+      "T7-T0"
+     ],
+     [
+      3.5,
+      1.012,
+      "pullout_i",
+      "T7-T0"
+     ]
+    ],
+    "wall_s": 40.5
+   }
+  }
+ }
+}

@@ -233,7 +233,7 @@ def stage_dyn(drone, ladder=None):
     dyn_variants(drone, M, worst, pick)
 
 
-def dyn_variants(drone, M, worst, pick=None, path=None):
+def dyn_variants(drone, M, worst, pick=None, path=None, names=None, key="dyn_variants"):
     """the dynamic variants (damping, friction, the bumpers' give-back, ground, plateau) on the pick's (v2) dynamic worst case,
     each to the height where its peak utilisation reaches 1"""
     wcase = worst["v2"]["case"]
@@ -243,12 +243,27 @@ def dyn_variants(drone, M, worst, pick=None, path=None):
     caps = LM.Caps(M, LM.capset(**CAPSETS["v2"]))
     var = {"base (zeta 0.05, mu 0.6, crush returns 50 %, concrete)": dict(h=h0)}
     for nm, kw in DYN_VARIANTS.items():
+        if names and nm not in names:
+            continue
         t = time.time()
         h, runs = LM.dyn_adaptive(M, c, caps, h0, dt=0.05, **kw)
         var[nm] = dict(h=round(h, 1), runs=[(round(a, 1), round(b, 3), cc_, w[:40]) for a, b, cc_, w in runs],
                        wall_s=round(time.time() - t, 1))
         print(f"  variant {nm:24s} {h:7.1f}  {runs[-1][2]} {runs[-1][3][:24]}", flush=True)
-        save(drone, "dyn_variants", dict(case=wcase, caps="v2", variants=var), path=path)
+        save(drone, key, dict(case=wcase, caps="v2", variants=var), path=path)
+
+
+def stage_dynland(drone):
+    """damping and friction on the worst LANDING case under the pick (flat, tilt or one foot; the Overseer's worst case is a
+    35 g side hit on a corner, which the damping moved 8 x)"""
+    M = load(drone)
+    J = json.load(open(out_path(drone)))
+    land = {c: v["per_capset"]["v2"] for c, v in J["dyn_cases"].items() if not c.startswith("corner")}
+    wc = min(land, key=lambda c: land[c]["h"])
+    worst = {"v2": dict(case=wc, worst=land[wc]["h"])}
+    print(f"  landing worst {land[wc]['h']} {wc}", flush=True)
+    dyn_variants(drone, M, worst, None, path=out_path(drone).replace(".json", "_dynland.json"),
+                 names=("zeta 0.02", "zeta 0.10", "friction free", "friction stick"), key="dyn_variants_landing")
 
 
 def stage_dynvar(drone):
@@ -296,6 +311,37 @@ def stage_bumpv2(drone):
     save(drone, "time_s", round(time.time() - t0, 1), path=qp)
 
 
+def stage_confirm(drone):
+    """LM.confirm_pass on the saved results: the field frame at its dynamic v2 worst (the ladder solved six QS-chosen cases), and
+    B and B_alt at their bumpv2 worst (their screens ran at 0.3 x the QS worst, which for B_alt was 13.8 cm on the Scout)"""
+    qp = os.path.join(ROOT, "duet", "results", f"landing_model_field_{drone}_confirm.json")
+    caps_kw = dict(LM.CAP_V2)
+    t0 = time.time()
+    J = json.load(open(out_path(drone)))
+    M = load(drone)
+    caps = LM.Caps(M, LM.capset(**caps_kw))
+    hw = J["dyn_capsets"]["v2"]["worst"]
+    us, added = LM.confirm_pass(M, caps, LM.case_set(M), hw, set(J["dyn_cases"]), log=lambda s: print(s, flush=True))
+    save(drone, "field", dict(hw=hw, u=us, added=added), path=qp)
+    bp = os.path.join(ROOT, "duet", "results", f"landing_model_field_{drone}_bumpv2.json")
+    if os.path.exists(bp):
+        BV = json.load(open(bp))
+        VL, D, ch = bump_setup(drone)
+        for b in ("B", "B_alt"):
+            if b not in BV:
+                continue
+            Mb = VL.model(D, ch["T"], ch[b])
+            cb = LM.Caps(Mb, LM.capset(**caps_kw))
+            hwb = BV[b]["summary"]["worst_cm"]
+            print(f"  bumper {b} at {hwb} cm", flush=True)
+            us, added = LM.confirm_pass(Mb, cb, LM.case_set(Mb), hwb, {c["case"] for c in BV[b]["cases"]},
+                                        log=lambda s: print(s, flush=True))
+            hn = min([hwb] + [a["h_cm"] for a in added])
+            save(drone, b, dict(hw=hwb, u=us, added=added, worst_cm=hn), path=qp)
+            print(f"  confirm {b}: {hwb} -> {hn}", flush=True)
+    save(drone, "time_s", round(time.time() - t0, 1), path=qp)
+
+
 def stage_bump(drone):
     """v2land's B and B_alt (the bumper pick) under the key model variants"""
     VL, D, ch = bump_setup(drone)
@@ -312,10 +358,11 @@ def stage_bump(drone):
             Mr = LM.scale_bumpers(VL.model(D, ch["T"], ch[b]), rate / 1.5)
             r[f"qs bumper rate {rate}"] = evaluate(Mr, paths_for(Mr, LM.case_set(Mr)), {k: CAPSETS[k] for k in ("today", "v2")})
             save(drone, "bump", dict(out, **{b: r}))
-        # dynamic: the QS worst case and the worst one-foot case, today's and v2 capacities
+        # dynamic: the QS worst case and the worst one-foot case, today's and v2 capacities (BUMP_NODYN=1 skips it: the
+        # bumpv2 stage runs the pick itself on both bumpers, so this is only a cross-check; the Overseer's was skipped, 4 Dec)
         rows = sorted(P, key=lambda p: LM.qs_first_failure(M, p, LM.Caps(M, LM.capset()))["h_cm"])
         dyn = {}
-        for p in rows[:2]:
+        for p in ([] if os.environ.get("BUMP_NODYN") else rows[:2]):
             for nm in ("today", "v2"):
                 h0 = r["qs"][nm]["worst"]
                 h, runs = LM.dyn_adaptive(M, p["case"], LM.Caps(M, LM.capset(**CAPSETS[nm])), h0, dt=0.05)
@@ -331,4 +378,4 @@ def stage_bump(drone):
 if __name__ == "__main__":
     drone, stage = sys.argv[1], sys.argv[2]
     {"qs": stage_qs, "qscap": stage_qscap, "qsrest": stage_qsrest, "dyn": stage_dyn, "dynvar": stage_dynvar, "bump": stage_bump,
-     "bumpv2": stage_bumpv2}[stage](drone)
+     "bumpv2": stage_bumpv2, "confirm": stage_confirm, "dynland": stage_dynland}[stage](drone)

@@ -67,58 +67,63 @@ Each drone's worst landing height in cm over its case set, with the case, the ch
 | bumper rate 1.0, Glue 4 MPa | 24.3 (one foot UB3 30 deg, glue pull-out, R0-CR0) | 13.7 (tilt20 az225, glue pull-out, B7-B0) |
 | bumper rate 1.0, v2 capacities | 59.5 (one foot UB3 30 deg, glue pull-out, R0-CR0) | 34.5 (tilt20 az225, glue pull-out, B7-B0) |
 | bumper rate 1.0, v2 with rods able to fail | 29.4 (corner UB7, buckled rod, B5-B6) | 15.6 (one foot XB1 30 deg, rod bending, CML-B1) |
-| bumper rate 1.25, Today | 79.0 (one foot UB3 30 deg, socket moment, CH-HB) | n/a |
-| bumper rate 1.25, Glue 4 MPa | 24.2 (one foot UB3 30 deg, glue pull-out, R0-CR0) | n/a |
-| bumper rate 1.25, v2 capacities | 68.6 (one foot UB3 30 deg, glue pull-out, R0-CR0) | n/a |
-| bumper rate 1.25, v2 with rods able to fail | 30.9 (corner UB7, buckled rod, B5-B6) | n/a |
-| bumper rate 1.75, Today | 91.4 (one foot UB0 30 deg, socket moment, R0-M5) | n/a |
-| bumper rate 1.75, Glue 4 MPa | 24.7 (tilt20 az0, glue pull-out, R0-CR0) | n/a |
-| bumper rate 1.75, v2 capacities | 85.0 (one foot UB3 30 deg, glue pull-out, R0-CR0) | n/a |
-| bumper rate 1.75, v2 with rods able to fail | 35.4 (corner UB7, buckled rod, B5-B6) | n/a |
-| bumper rate 2.0, Today | 85.6 (one foot UB5 30 deg, socket moment, R0-M5) | n/a |
-| bumper rate 2.0, Glue 4 MPa | 21.7 (tilt20 az0, glue pull-out, R0-CR0) | n/a |
-| bumper rate 2.0, v2 capacities | 90.2 (one foot UB3 30 deg, glue pull-out, R0-CR0) | n/a |
-| bumper rate 2.0, v2 with rods able to fail | 38.0 (corner UB7, buckled rod, B5-B6) | n/a |
+| bumper rate 1.25, Today | 79.0 (one foot UB3 30 deg, socket moment, CH-HB) | 40.4 (one foot XB1 30 deg, socket moment, B1-CS+) |
+| bumper rate 1.25, Glue 4 MPa | 24.2 (one foot UB3 30 deg, glue pull-out, R0-CR0) | 14.5 (tilt20 az225, glue pull-out, B7-B0) |
+| bumper rate 1.25, v2 capacities | 68.6 (one foot UB3 30 deg, glue pull-out, R0-CR0) | 37.0 (tilt20 az225, glue pull-out, B7-B0) |
+| bumper rate 1.25, v2 with rods able to fail | 30.9 (corner UB7, buckled rod, B5-B6) | 15.8 (one foot XB1 30 deg, rod bending, CML-B1) |
+| bumper rate 1.75, Today | 91.4 (one foot UB0 30 deg, socket moment, R0-M5) | 40.4 (one foot XB1 30 deg, socket moment, B1-CS+) |
+| bumper rate 1.75, Glue 4 MPa | 24.7 (tilt20 az0, glue pull-out, R0-CR0) | 14.7 (tilt20 az270, glue pull-out, B7-B0) |
+| bumper rate 1.75, v2 capacities | 85.0 (one foot UB3 30 deg, glue pull-out, R0-CR0) | 36.4 (tilt20 az225, glue pull-out, B7-B0) |
+| bumper rate 1.75, v2 with rods able to fail | 35.4 (corner UB7, buckled rod, B5-B6) | 13.2 (tilt20 az135, buckled rod, P1-B2) |
+| bumper rate 2.0, Today | 85.6 (one foot UB5 30 deg, socket moment, R0-M5) | 41.8 (one foot XB1 30 deg, socket moment, B1-CS+) |
+| bumper rate 2.0, Glue 4 MPa | 21.7 (tilt20 az0, glue pull-out, R0-CR0) | 10.1 (tilt20 az225, glue pull-out, B7-B0) |
+| bumper rate 2.0, v2 capacities | 90.2 (one foot UB3 30 deg, glue pull-out, R0-CR0) | 35.0 (tilt20 az225, glue pull-out, B7-B0) |
+| bumper rate 2.0, v2 with rods able to fail | 38.0 (corner UB7, buckled rod, B5-B6) | 10.9 (tilt20 az180, buckled rod, P1-B2) |
 
 ## Dynamic with damping (zeta 0.05, mu 0.6, crush returns 50 %, concrete)
 
 | Variant | Scout worst cm | Overseer worst cm |
 |---|---|---|
-| Today's failure values | 13.0 (tilt20 az180, socket moment, CH-HB) | n/a |
-| Glue 4 MPa | 9.2< (flat, glue pull-out, R0-CR0) | n/a |
-| Glue 6 MPa | 13.0 (tilt20 az180, socket moment, CH-HB) | n/a |
-| Glue 8 MPa | 13.0 (tilt20 az180, socket moment, CH-HB) | n/a |
-| Bearing 20 MPa | 3.2< (tilt20 az180, socket moment, CH-HB) | n/a |
-| Bearing 30 MPa | 7.1< (tilt20 az180, socket moment, CH-HB) | n/a |
-| Bearing 50 MPa | 26.2 (tilt20 az180, socket moment, CH-HB) | n/a |
-| Layer factor 0.45 (CF 0.50) | 7.5< (tilt20 az180, socket moment, CH-HB) | n/a |
-| Layer factor 0.75 (CF 0.80) | 28.2 (tilt20 az180, socket moment, CH-HB) | n/a |
-| Layer factor 1.0 (none) | 51.1 (tilt20 az180, socket moment, CH-HB) | n/a |
-| Layer rule max stress (not Tsai-Hill) | 13.1 (tilt20 az180, socket moment, CH-HB) | n/a |
-| No layer rule | 51.1 (tilt20 az180, socket moment, CH-HB) | n/a |
-| Rods can fail: bending | 13.0 (tilt20 az180, socket moment, CH-HB) | n/a |
-| Rods can fail: bending plus a buckled rod's bow | 13.0 (tilt20 az180, socket moment, CH-HB) | n/a |
-| Rods fail at Euler buckling | 12.0< (flat, Euler buckling, T2-B1) | n/a |
-| Rods can fail, plus tube wall crush (c 0.10) | 13.0 (tilt20 az180, socket moment, CH-HB) | n/a |
-| Tube wall crush, harsh (c 0.318) | 2.2< (tilt20 az180, tube wall crush, CH-HB) | n/a |
-| Strength impact rate 1.2 | 23.1 (tilt20 az180, socket moment, CH-HB) | n/a |
-| Strength impact rate 1.4 | 34.9 (tilt20 az180, socket moment, CH-HB) | n/a |
-| Repeat-landing knock-down 0.7 | 6.2< (tilt20 az180, socket moment, CH-HB) | n/a |
-| Glue bond length capped at 3 d | 13.0 (tilt20 az180, socket moment, CH-HB) | n/a |
-| v2 capacities: glue 6, strength rate 1.2 (the pick) | 23.1 (tilt20 az180, socket moment, CH-HB) | n/a |
-| v2 with rods able to fail | 23.1 (tilt20 az180, socket moment, CH-HB) | n/a |
-| v2 low: glue 4, bearing 30, rate 1.0 | 7.1< (tilt20 az180, socket moment, CH-HB) | n/a |
-| v2 high: glue 8, rate 1.4 | 34.9 (tilt20 az180, socket moment, CH-HB) | n/a |
+| Today's failure values | 13.0 (tilt20 az180, socket moment, CH-HB) | 31.9 (one foot XB1 30 deg, socket moment, B1-CS+) |
+| Glue 4 MPa | 9.2< (flat, glue pull-out, R0-CR0) | 7.2< (corner XB7, glue pull-out, T7-T0) |
+| Glue 6 MPa | 13.0 (tilt20 az180, socket moment, CH-HB) | 18.7 (corner XB7, glue pull-out, T7-T0) |
+| Glue 8 MPa | 13.0 (tilt20 az180, socket moment, CH-HB) | 31.2 (one foot XB1 30 deg, socket moment, B1-CS+) |
+| Bearing 20 MPa | 3.2< (tilt20 az180, socket moment, CH-HB) | 20.7 (one foot XB1 30 deg, socket moment, B1-CS+) |
+| Bearing 30 MPa | 7.1< (tilt20 az180, socket moment, CH-HB) | 27.6 (one foot XB1 30 deg, socket moment, B1-CS+) |
+| Bearing 50 MPa | 26.2 (tilt20 az180, socket moment, CH-HB) | 36.2 (one foot XB1 30 deg, socket moment, B1-CS+) |
+| Layer factor 0.45 (CF 0.50) | 7.5< (tilt20 az180, socket moment, CH-HB) | 28.1 (one foot XB1 30 deg, socket moment, B1-CS+) |
+| Layer factor 0.75 (CF 0.80) | 28.2 (tilt20 az180, socket moment, CH-HB) | 36.5 (one foot XB1 30 deg, socket moment, B1-CS+) |
+| Layer factor 1.0 (none) | 51.1 (tilt20 az180, socket moment, CH-HB) | 48.5 (tilt20 az0, pack strap, pack strap) |
+| Layer rule max stress (not Tsai-Hill) | 13.1 (tilt20 az180, socket moment, CH-HB) | 32.6 (one foot XB1 30 deg, socket moment, B1-CS+) |
+| No layer rule | 51.1 (tilt20 az180, socket moment, CH-HB) | 48.5 (tilt20 az0, pack strap, pack strap) |
+| Rods can fail: bending | 13.0 (tilt20 az180, socket moment, CH-HB) | 31.9 (one foot XB1 30 deg, socket moment, B1-CS+) |
+| Rods can fail: bending plus a buckled rod's bow | 13.0 (tilt20 az180, socket moment, CH-HB) | 31.9 (one foot XB1 30 deg, socket moment, B1-CS+) |
+| Rods fail at Euler buckling | 12.0< (flat, Euler buckling, T2-B1) | 8.0< (flat, Euler buckling, B2-B3) |
+| Rods can fail, plus tube wall crush (c 0.10) | 13.0 (tilt20 az180, socket moment, CH-HB) | 31.9 (one foot XB1 30 deg, socket moment, B1-CS+) |
+| Tube wall crush, harsh (c 0.318) | 2.2< (tilt20 az180, tube wall crush, CH-HB) | 1.8< (tilt20 az45, tube wall crush, P1-B2) |
+| Strength impact rate 1.2 | 23.1 (tilt20 az180, socket moment, CH-HB) | 35.5 (one foot XB1 30 deg, socket moment, B1-CS+) |
+| Strength impact rate 1.4 | 34.9 (tilt20 az180, socket moment, CH-HB) | 39.4 (one foot XB1 30 deg, socket moment, B1-CS+) |
+| Repeat-landing knock-down 0.7 | 6.2< (tilt20 az180, socket moment, CH-HB) | 26.7 (one foot XB1 30 deg, socket moment, B1-CS+) |
+| Glue bond length capped at 3 d | 13.0 (tilt20 az180, socket moment, CH-HB) | 8.0< (one foot XB5 30 deg, glue pull-out, B7-B0) |
+| v2 capacities: glue 6, strength rate 1.2 (the pick) | 23.1 (tilt20 az180, socket moment, CH-HB) | 28.5 (corner XB7, glue pull-out, T7-T0) |
+| v2 with rods able to fail | 23.1 (tilt20 az180, socket moment, CH-HB) | 28.5 (corner XB7, glue pull-out, T7-T0) |
+| v2 low: glue 4, bearing 30, rate 1.0 | 7.1< (tilt20 az180, socket moment, CH-HB) | 7.2< (corner XB7, glue pull-out, T7-T0) |
+| v2 high: glue 8, rate 1.4 | 34.9 (tilt20 az180, socket moment, CH-HB) | 39.4 (one foot XB1 30 deg, socket moment, B1-CS+) |
 
 ## Dynamic variants (the pick's failure values, on each drone's dynamic worst case)
 
 | Variant | Scout worst cm | Overseer worst cm |
 |---|---|---|
-| base (zeta 0.05, mu 0.6, crush returns 50 %, concrete) | 23.1 (tilt20 az180) | n/a |
-| base, solved as the variants are | 20.9 (tilt20 az180, socket moment, CH-HB) | n/a |
-| friction free | 15.9 (tilt20 az180, socket moment, CH-HB) | n/a |
-| zeta 0.02 | 22.1 (tilt20 az180, socket moment, CH-HB) | n/a |
-| zeta 0.10 | 21.5 (tilt20 az180, socket moment, CH-HB) | n/a |
+| base (zeta 0.05, mu 0.6, crush returns 50 %, concrete) | 23.1 (tilt20 az180) | 28.5 (corner XB7) |
+| base, solved as the variants are | 20.9 (tilt20 az180, socket moment, CH-HB) | 28.5 (corner XB7, glue pull-out, T7-T0) |
+| crush returns 30 % | 18.6 (tilt20 az180, socket moment, CH-HB) | 27.9 (corner XB7, glue pull-out, T7-T0) |
+| crush returns 70 % | 22.1 (tilt20 az180, socket moment, CH-HB) | 28.4 (corner XB7, glue pull-out, T7-T0) |
+| friction free | 15.9 (tilt20 az180, socket moment, CH-HB) | 28.6 (corner XB7, glue pull-out, T7-T0) |
+| friction stick | 104.2 (tilt20 az180, glue pull-out, R0-CR0) | 27.9 (corner XB7, glue pull-out, T7-T0) |
+| no Euler plateau | 15.6 (tilt20 az180, socket moment, CH-HB) | 3.4 (corner XB7, glue pull-out, T7-T0) |
+| soft ground (grass) | 21.3 (tilt20 az180, socket moment, CH-HB) | 57.8 (corner XB7, glue pull-out, T7-T0) |
+| zeta 0.02 | 22.1 (tilt20 az180, socket moment, CH-HB) | 109.0 (corner XB7, glue pull-out, T7-T0) |
+| zeta 0.10 | 21.5 (tilt20 az180, socket moment, CH-HB) | 13.9 (corner XB7, glue pull-out, T7-T0) |
 
 ## Bumpers B against B_alt, Scout
 
@@ -126,20 +131,41 @@ B: hex dome R32 H12, infill 0.3; B_alt: hex column a14 H11, infill 0.3
 
 | Model | B worst cm | B_alt worst cm | Pick |
 |---|---|---|---|
-| The pick: v2, every case screened dynamically, 3 worst solved | n/a | n/a |  |
-| QS, Today | 202.5 (one foot UB5 30 deg, socket moment, R0-M5) | n/a |  |
-| QS, Glue 4 MPa | 22.7 (tilt20 az315, glue pull-out, R0-CR0) | n/a |  |
-| QS, Rods can fail | 15.3 (one foot UB0 30 deg, buckled rod, T4-B5) | n/a |  |
-| QS, Rods can fail, plus tube wall crush (c 0.10) | 15.3 (one foot UB0 30 deg, buckled rod, T4-B5) | n/a |  |
-| QS, v2 capacities | 300.5 (one foot UB5 30 deg, socket moment, R0-M5) | n/a |  |
-| QS, v2 with rods able to fail | 15.3 (one foot UB0 30 deg, buckled rod, T4-B5) | n/a |  |
-| QS, v2 low | 22.7 (tilt20 az315, glue pull-out, R0-CR0) | n/a |  |
-| QS, bumper rate 1.0, Today | 210.9 (one foot UB5 30 deg, socket moment, R0-M5) | n/a |  |
-| QS, bumper rate 1.0, v2 capacities | 279.8 (one foot UB5 30 deg, socket moment, R0-M5) | n/a |  |
-| QS, bumper rate 2.0, Today | 205.1 (one foot UB5 30 deg, socket moment, R0-M5) | n/a |  |
-| QS, bumper rate 2.0, v2 capacities | 281.1 (one foot UB5 30 deg, socket moment, R0-M5) | n/a |  |
-| Dynamic, Today (two worst QS cases) | 272.7 (one foot UB1 30 deg) | n/a |  |
-| Dynamic, v2 capacities (two worst QS cases) | 293.9 (one foot UB5 30 deg) | n/a |  |
+| The pick: v2, every case screened dynamically, 3 worst solved | 96.9 (tilt20 az180, socket moment, CH-HB) | 223.5 (tilt20 az135, socket moment, P1-B2) | B_alt |
+| QS, Today | 202.5 (one foot UB5 30 deg, socket moment, R0-M5) | 231.6 (one foot UB5 30 deg, socket moment, R0-M5) | B_alt |
+| QS, Glue 4 MPa | 22.7 (tilt20 az315, glue pull-out, R0-CR0) | 10.7 (tilt20 az90, glue pull-out, P1-B1) | B |
+| QS, Rods can fail | 15.3 (one foot UB0 30 deg, buckled rod, T4-B5) | 11.7 (one foot UB0 30 deg, buckled rod, T4-B5) | B |
+| QS, Rods can fail, plus tube wall crush (c 0.10) | 15.3 (one foot UB0 30 deg, buckled rod, T4-B5) | 11.7 (one foot UB0 30 deg, buckled rod, T4-B5) | B |
+| QS, v2 capacities | 300.5 (one foot UB5 30 deg, socket moment, R0-M5) | 46.0 (tilt20 az225, glue pull-out, T4-B3) | B |
+| QS, v2 with rods able to fail | 15.3 (one foot UB0 30 deg, buckled rod, T4-B5) | 11.7 (one foot UB0 30 deg, buckled rod, T4-B5) | B |
+| QS, v2 low | 22.7 (tilt20 az315, glue pull-out, R0-CR0) | 10.7 (tilt20 az90, glue pull-out, P1-B1) | B |
+| QS, bumper rate 1.0, Today | 210.9 (one foot UB5 30 deg, socket moment, R0-M5) | 147.6 (tilt20 az225, socket moment, B2-B3) | B |
+| QS, bumper rate 1.0, v2 capacities | 279.8 (one foot UB5 30 deg, socket moment, R0-M5) | 147.6 (tilt20 az225, socket moment, B2-B3) | B |
+| QS, bumper rate 2.0, Today | 205.1 (one foot UB5 30 deg, socket moment, R0-M5) | 198.8 (one foot UB5 30 deg, socket moment, R0-M5) | B |
+| QS, bumper rate 2.0, v2 capacities | 281.1 (one foot UB5 30 deg, socket moment, R0-M5) | 42.5 (tilt20 az270, glue pull-out, T4-B3) | B |
+| Dynamic, Today (two worst QS cases) | 272.7 (one foot UB1 30 deg) | 246.4 (one foot UB5 30 deg) | B |
+| Dynamic, v2 capacities (two worst QS cases) | 293.9 (one foot UB5 30 deg) | 318.6 (one foot UB5 30 deg) | B_alt |
+
+## Bumpers B against B_alt, Overseer
+
+B: hex column a14 H21, infill 0.2; B_alt: hex column a13 H23, infill 0.22
+
+| Model | B worst cm | B_alt worst cm | Pick |
+|---|---|---|---|
+| The pick: v2, every case screened dynamically, 3 worst solved | 25.2 (tilt20 az135, glue pull-out, B7-B0) | 23.6 (flat, pack strap, pack strap) | B |
+| QS, Today | n/a | n/a |  |
+| QS, Glue 4 MPa | n/a | n/a |  |
+| QS, Rods can fail | n/a | n/a |  |
+| QS, Rods can fail, plus tube wall crush (c 0.10) | n/a | n/a |  |
+| QS, v2 capacities | n/a | n/a |  |
+| QS, v2 with rods able to fail | n/a | n/a |  |
+| QS, v2 low | n/a | n/a |  |
+| QS, bumper rate 1.0, Today | n/a | n/a |  |
+| QS, bumper rate 1.0, v2 capacities | n/a | n/a |  |
+| QS, bumper rate 2.0, Today | n/a | n/a |  |
+| QS, bumper rate 2.0, v2 capacities | n/a | n/a |  |
+| Dynamic, Today (two worst QS cases) | n/a | n/a |  |
+| Dynamic, v2 capacities (two worst QS cases) | n/a | n/a |  |
 
 ## Dynamic ladders, Scout (today's failure values)
 
@@ -160,3 +186,5 @@ B: hex dome R32 H12, infill 0.3; B_alt: hex column a14 H11, infill 0.3
 | tilt20 az0 | 72.3 | 8, 14, 24, 40, 65, 105 | 0.64, 0.64, 0.66, 0.91, 1.16, 1.38 | 48.5 |
 | tilt20 az45 | 79.4 | 8, 14, 24, 40, 65, 105 | 0.56, 0.46, 0.54, 0.60, 1.00, 1.50 | 64.7 |
 | one foot XB1 30 deg | 40.6 | 8, 14, 24, 40, 65, 105 | 0.42, 0.45, 0.53, 1.43, 1.81, 2.26 | 31.9 |
+| one foot XB5 30 deg | 40.7 | 8, 14, 24, 40, 65, 105 | 0.43, 0.46, 0.53, 1.43, 1.81, 2.25 | 31.9 |
+| corner XB7 | 40.8 | 8, 14, 24, 40, 65, 105 | 0.42, 0.53, 0.67, 0.84, 1.05, 1.32 | 58.4 |
