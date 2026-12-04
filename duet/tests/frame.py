@@ -1074,6 +1074,8 @@ def t3(model, case_set="full", log=None, keep=False):
                         member_max_N_name=model.members[int(np.argmax(np.abs(N)))]["name"],
                         util={UTIL_NAMES[q]: round(float(um[q]), 3) for q in range(8)},
                         util_max=round(float(um.max()), 3),
+                        worst_member=model.members[int(np.argmax(U.max(1)))]["name"] if len(U) else None,
+                        worst_check=UTIL_NAMES[int(np.argmax(um))],
                         util_in_plane={UTIL_NAMES[q]: round(float(U0.max(0)[q]), 3) for q in range(1, 8)},
                         clearance=[dict(name=p["name"], approach_mm=round(a, 3), util=round(x, 3)) for p, (a, x) in zip(model.protected, cl)],
                         springs=[{k: (round(v, 3) if isinstance(v, float) else v) for k, v in s.items()} for s in sp],

@@ -63,6 +63,13 @@ for _k, _v in DEPTHS.items():
 # mouth); the r4b sections as they stand here are SEC0, and every build sets SECTIONS from SEC0 and its own p["SOCK"] (walls, depths)
 SECTIONS.setdefault("rod3d", dict(SECTIONS["rod3"], depth=9.0))
 SEC0 = {k: dict(SECTIONS[k]) for k in ("tube64", "tube64s", "tube64m", "tube64t", "rod3", "rod3d")}
+# row 28 (Spark 4 Dec: "for things like the camera we obviously dont need a bunch of rods"): each camera on one drawn PCTG bracket
+# from its nearest cage node, printed with that node (MERGE), w x h across; A, I, J of the solid rectangle (E)
+for _w, _h in ((12.0, 12.0), (10.0, 10.0), (14.0, 14.0)):
+    _I = min(_w * _h ** 3, _h * _w ** 3) / 12.0; _a, _b = max(_w, _h), min(_w, _h)
+    SECTIONS[f"bar{_w:.0f}{_h:.0f}"] = dict(SECTIONS["bar68"], d_out=_h, w=_w, h=_h, A=_w * _h, I=_I,
+                                             J=_a * _b ** 3 * (1 / 3 - 0.21 * _b / _a * (1 - _b ** 4 / (12 * _a ** 4))),
+                                             g_per_mm=_w * _h * PCTG_RHO)
 KNOB = dict(gap=3.0, hub_extra=0.5)
 
 
@@ -308,6 +315,72 @@ STEPS = [
          set=dict(MERGE=(), CAM_OUT_F=24.0, MSEC={"CMB-RB": "rod3", "CML-B0": "rod3d", "CMR-B6": "rod3d"})),
 ]
 
+# ---- row 28: the rebuild from the loads (Spark 4 Dec). V7 is its geometry; GROUND_ADD the candidate members duet/overseer/ground.py
+# starts from (with every member of row 27 but the rear camera's rods); its result is the row's DROP and MSEC.
+# L2 (Spark 4 Dec: "the lidar ... looks very blocked"; dimensions.md M: its field is the whole hemisphere ahead of its base plane, 3 deg
+# behind it in the negative-angle mode, nothing in it): the L2 keeps its place (base 291.85, 0, -20, axis 15 deg below +x) and the cage's
+# front comes back behind its field instead, as Spark's own Overseer has it (every member behind the base plane, the L2 out ahead,
+# guarded from behind; cage first gated outside its 75 deg cone): the front flat 350 -> 266 (T0 / T7 out to y 201.5 on the same
+# diagonal flats, so the front props keep their margin), the nose rim node B7 to x 229 and B0 / B6 6 back, each node with its dome
+# (a 24 mm sphere, E) 3 mm or more behind the -3 deg cone. Cameras (Spark 4 Dec: "for things like the camera we obviously dont need a
+# bunch of rods"): each on one drawn 12 x 12 PCTG bracket printed with its nearest node (B0, B6, RB). The rear one holds 130 Hz on its
+# bracket alone; a side camera on its bracket alone is a lever on B0's rotation, which only the rods' bending holds (62 to 76 Hz, 100
+# needed), so its two old rods stay in the ground as 3 mm candidates (they were 6 x 4) and the greedy keeps the fewest that hold 100.
+V7 = dict(FLAT=266.0, B7_IN=37.0, B_IN=6.0, L2_OUT=True, L2_NEG=3.0, HEAD_C=-36.0,
+          CAM_IN=20.0,      # the side cameras 1.5 further in: with the front pulled back they stood 1.8 inside the hull (3 needed)
+          KR_DX=-14.0,      # the lighter front balances with the pack 27 forward (XP -177 -> -150): KR 27 further back on the pack
+          # (row 27's x -210 again), so its tie up to RB keeps its 12 mm off the rear props' band (11.8 with KR moved with the pack)
+          TF=True,          # the front roof edge's midpoint (bare, no dome: it sits on the T0-T7 hull edge): the front face closes
+          TF_DZ=-20.0,      # TF 20 down (z 17): TF-B0 / TF-B6 come 16.1 off the front props' bands (5.9 at the roof's z 37), so
+          # the front face closes in two triangles a side (T0-TF-B0, TF-B0-B7) with no new rod; 25 behind the L2's -3 deg field (E)
+          NO_DOME=("T1", "T2", "T5", "T6", "TF"),
+          XP=-150.0,        # the ground is built with the pack near where the rebuilt frame balances it (row 28: -150.9)
+          MERGE=(("CML", "B0"), ("CMR", "B6"), ("CMB", "RB")),
+          MSEC={"CML-B0": "bar1212", "CMR-B6": "bar1212", "CMB-RB": "bar1212",
+                "CML-B1": "rod3", "CMR-B5": "rod3"})
+CAM_RODS = ("CMB-T3", "CMB-T4", "CMB-B3", "CMB-KR+", "CMB-KR-")     # the rear camera's rods (its bracket alone holds it)
+# the front face's two wall rods from the nose rim node up to the roof's front corners: with B7 back behind the L2's field they cross
+# the front prop discs (1.5 mm into the swept band at z 0; 12 needed), so they are no candidates
+FRONT_WALL = ("B7-T0", "T7-B7")
+GROUND_ADD = (
+    # pods: a lateral brace to each axis rim node beside it, and pod to pod across the front, the rear and the sides
+    ("P0", "B1", "rod3d", "arm"), ("P0", "B7", "rod3d", "arm"), ("P1", "B1", "rod3d", "arm"), ("P1", "B3", "rod3d", "arm"),
+    ("P2", "B3", "rod3d", "arm"), ("P2", "B5", "rod3d", "arm"), ("P3", "B5", "rod3d", "arm"), ("P3", "B7", "rod3d", "arm"),
+    ("P0", "P3", "rod3d", "arm"), ("P1", "P2", "rod3d", "arm"), ("P0", "P1", "rod3d", "arm"), ("P3", "P2", "rod3d", "arm"),
+    # the side cameras: their old rods to T0 / T7 cross the front props' band with the front flat at 266 (1.1 mm; 12 needed), so the
+    # third member at each camera node (with its bracket to B0 / B6 and its rod to B1 / B5) is one of these, all below the prop plane
+    ("CML", "P0", "rod3d", "cage"), ("CMR", "P3", "rod3d", "cage"), ("CML", "B7", "rod3d", "cage"), ("CMR", "B7", "rod3d", "cage"),
+    # the front face, closed in triangles round TF (the shell rule; T0 to B7 straight crosses the front props' band): the roof's
+    # front edge in two, TF down to the nose rim node and out to the two front diagonal rim nodes (14 mm or more off the bands)
+    ("T0", "TF", "rod3d", "cage"), ("TF", "T7", "rod3d", "cage"), ("TF", "B7", "rod3d", "cage"), ("TF", "B0", "rod3d", "cage"),
+    ("TF", "B6", "rod3d", "cage"), ("RC", "TF", "rod3d", "cage"),     # RC-TF: the roof's front two triangles
+    # the rear face: with the rear camera's rods out (CMB on its bracket at RB), RB down to B3 closes T3-RB-B3 and RB-T4-B3
+    ("RB", "B3", "rod3d", "cage"),
+    # (the head's upper nodes to TF are no candidates: with TF 20 down they would be 31 long, under the 33 break-even)
+    # the head: Spark's 3-rod mount (27 Oct: 3 x 6 x 4 to the cage, none to the body) and the other candidate supports
+    ("HC", "B7", "tube64", "boom"), ("HU+", "CA0", "tube64t", "boom"), ("HU-", "CA3", "tube64t", "boom"),
+    ("HL+", "CF", "tube64t", "boom"), ("HL-", "CF", "tube64t", "boom"), ("HC", "CF", "tube64t", "boom"),
+    ("HL+", "CQF+", "tube64t", "boom"), ("HL-", "CQF-", "tube64t", "boom"))
+SPARK_HEAD = ("HU+-T0", "HU--T7", "HC-B7")          # his mount: the three rods (6 x 4)
+
+
+ROW27 = len(STEPS)                                    # the ladder up to row 27, the ground's base
+
+
+def ground_params(head="spark"):
+    """the ground structure's build: row 27 + V7 + every candidate (the cameras' rods out). head "spark": only his three head rods
+    (6 x 4) to the cage; "open": every head candidate"""
+    p = apply_step(final_params(STEPS[:ROW27]), dict(set=V7))
+    p["ADD"] = GROUND_ADD
+    drop = list(CAM_RODS) + list(FRONT_WALL) + ["CML-T0", "CMR-T7"]     # the side cameras' rods up to the roof cross the band
+    if head == "spark":
+        drop += [n for n in ("HU+-RC", "HU--RC", "HU+-CF", "HU--CF", "HL+-CH+", "HL--CH-", "HL+-B7", "HL--B7", "HL+-B0", "HL--B6",
+                             "HL+-T0", "HL--T7", "HU+-CA0", "HU--CA3", "HL+-CF", "HL--CF", "HC-CF", "HL+-CQF+", "HL--CQF-",
+                             )]
+        p["MSEC"] = dict(p["MSEC"], **{n: "tube64" for n in SPARK_HEAD})
+    p["DROP"] = tuple(drop)
+    return p
+
 
 def apply_step(p, st):
     import copy
@@ -320,12 +393,53 @@ def apply_step(p, st):
     return q
 
 
-def final_params():
+def final_params(steps=None):
     p = P_R4B
-    for st in STEPS:
+    for st in (STEPS if steps is None else steps):
         if st["kept"].startswith("yes"):
             p = apply_step(p, st)
     return p
+
+
+# ---- row 28's result: duet/overseer/ground.py on each ground (duet/results/overseer_ground_spark.json, _open.json): the members it
+# took out (with those under 12 mm from a swept band, never candidates) and the sections it changed (sized up first where the
+# crash or a flight case needed it, then removal and downsizing, heaviest mirror pair first, every gate on the frame model)
+GROUND_RESULT = dict(
+    spark=dict(drop=("P0-P3", "P1-CA1", "P2-CA2", "RC-CA0", "RC-CA3", "RC-T3", "RC-T4"),
+               sec={"T7-T0": "tube64t", "T0-T1": "rod3", "T6-T7": "rod3", "RB-T4": "tube64", "T3-RB": "tube64", "B1-CS+": "rod3",
+                    "B5-CS-": "rod3", "RC-CA1": "rod3", "RC-CA2": "rod3"}),
+    open=dict(drop=("HL+-B7", "HL+-CF", "HL+-CH+", "HL+-CQF+", "HL+-T0", "HL--B7", "HL--CF", "HL--CH-", "HL--CQF-", "HL--T7", "HU+-CA0",
+                    "HU--CA3", "P0-CA0", "P3-CA3", "T1-T2", "T5-T6"),
+              sec={"T0-T1": "rod3", "T6-T7": "rod3", "RB-T4": "tube64", "T3-RB": "tube64", "HU+-T0": "rod3", "HU--T7": "rod3",
+                   "HU+-RC": "rod3", "HU--RC": "rod3", "HU+-CF": "rod3", "HU--CF": "rod3", "B1-CS+": "rod3", "B5-CS-": "rod3",
+                   "RC-CA0": "rod3", "RC-CA3": "rod3", "RC-CA1": "rod3", "RC-CA2": "rod3", "HC-B7": "rod3"}))
+
+
+def row28(head, xp=None):
+    """row 28's set from row 27: V7, the ground's candidates, every member the ground took out, its sections, the pack's x"""
+    g = GROUND_RESULT[head]; p = ground_params(head)
+    s = {k: v for k, v in V7.items() if k != "MSEC"}
+    s.update(ADD=GROUND_ADD, DROP=tuple(p["DROP"]) + tuple(g["drop"]), XP=xp,
+             MSEC=dict(V7["MSEC"], **({n: "tube64" for n in SPARK_HEAD} if head == "spark" else {}), **g["sec"]))
+    return s
+
+
+# row 28 (Spark 4 Dec, "rebuild the structure on the overseer first"; the L2 mount as his own is the default, the lightest set that
+# holds 100 Hz the alternative, both measured side by side: "don't pick for him"). The alternative comes first in the ladder so each
+# is applied on row 27 alone. Pack x balanced on each (CG on the thrust axis, frame and parts C, masses E).
+STEPS.append(dict(
+    step="Rebuild from the loads, alternative: the L2 head on the lightest set that holds 100 Hz (two 3 mm rods up to the roof's front "
+         "corners, two to RC, two to the core's front, one down to B7; the ground's other head candidates out)",
+    kept="no, Spark's call: his own 3-rod head mount is the default (row 28); this one holds the L2 at 100 Hz where his holds 82 "
+         "in this frame (duet/results/overseer_rebuild.json)",
+    set=row28("open", xp=-149.68)))
+STEPS.append(dict(
+    step="Rebuild from the loads: the front behind the L2's whole field, each pod braced three ways, the cameras on printed brackets "
+         "with one or two 3 mm rods, Spark's 3-rod L2 head mount (6 x 4 to T0, T7, B7), every member kept only where a gate needs it "
+         "(duet/overseer/ground.py)",
+    kept="no, parked (Spark 4 Dec 6:42 PM: electronics layout and fit coupons first, rods after his go): the ground's shell was "
+         "still open (TF lowered 20, RC-TF and RB-B3 added close it on the start, greedies not rerun); row 27 stays the build",
+    set=row28("spark", xp=-150.86)))
 
 
 P = final_params()
@@ -449,9 +563,13 @@ def _topo_v5(D, p):
         D.node(f"T{k}", [x, y, p["ZT"]], "cage")
     mids = (oc + np.roll(oc, -1, axis=0)) / 2
     for k, (x, y) in enumerate(mids):
-        D.node(f"B{k}", [x - (p.get("B7_IN", 0.0) if k == 7 else 0.0), y, p["ZB"]], "cage")
+        D.node(f"B{k}", [x - (p.get("B7_IN", 0.0) if k == 7 else 0.0) - (p.get("B_IN", 0.0) if k in (0, 6) else 0.0), y, p["ZB"]],
+               "cage")                                   # B_IN (row 28): the front diagonal rim nodes back behind the L2's field
     D.node("RC", [p["RC_X"], 0.0, p["ZT"]], "cage")
     D.node("RB", [-p.get("FLAT_R", p["FLAT"]), 0.0, p["ZT"]], "cage")     # rear roof edge's midpoint: the carrier's up-ties land on it
+    if p.get("TF"):     # row 28: the front roof edge's midpoint, so the front face closes in triangles clear of the front props
+        D.node("TF", [p["FLAT"], 0.0, p["ZT"] + p.get("TF_DZ", 0.0)], "cage")   # (T0 to B7 straight crosses their band, 1.5 into
+        # the 12; TF_DZ: TF down so TF-B0 / TF-B6 clear them too)
     for cm in cams_v5(p):
         D.node(cm["node"], cm["p"], "cage")
     for k, (sx, sy) in enumerate(QUADS):
@@ -494,6 +612,8 @@ def _topo_v5(D, p):
         # tubes to RC and CF stand 12.8 mm off the front bands; at 30, 30 they stood 10.8 and 11.4)
         D.node(f"HL{s}", hc - p.get("HL_U", 30.0) * u + sy * 30.0 * yv, "head", body="head")   # HL_U 36 (row 23): its 6 x 4 tube
         # to B7 and that tube's socket pass under the L2's bottom back edge (at 30 they ran 1.9 and 4 mm into its envelope)
+    if p.get("HEAD_C") is not None:           # HEAD_C (row 28): a head node on the plate's centre line, HEAD_C up the plate (u) from
+        D.node("HC", hc + p["HEAD_C"] * u, "head", body="head")   # its centre: the centre rod of Spark's 3-rod head (27 Oct)
     T = lambda k: f"T{k % 8}"
     B = lambda k: f"B{k % 8}"
     cs = p.get("CAGE_SEC", "rod3d")
@@ -951,6 +1071,16 @@ def build(p=P, outdir=HERE):
     D.dedupe = True                                       # a mirror pair of printed parts is one file
     A, R, HT = p["A"], p["R"], p["HALF_T"]
     props = (_topo_v5 if p.get("TOPO") == "v5" else _topo_r4)(D, p)
+    # ADD / DROP (row 28, the rebuild from the loads, Spark 4 Dec): members added to the topology (a, b, section, role) and members
+    # taken out of it by name (either order), as duet/overseer/ground.py's member removal on the real load cases left them
+    for a_, b_, sec_, role_ in p.get("ADD", ()):
+        D.member(a_, b_, sec_, role_)
+    drop_ = set(p.get("DROP", ()))
+    if drop_:
+        D.members = [m for m in D.members if m["name"] not in drop_ and f"{m['b']}-{m['a']}" not in drop_]
+        used_ = {n for m in D.members for n in (m["a"], m["b"])}
+        for n in [n for n, v in D.nodes.items() if v["body"] is None and n not in used_]:
+            del D.nodes[n]                                   # a node with no member left goes with them
 
     # ---- sections by role, then by member (weight pass: 3 mm rods wherever the frame model passes them, Spark's rule)
     rs_, ms_ = p.get("ROLESEC", {}), p.get("MSEC", {})
@@ -1328,10 +1458,11 @@ def make_parts(D, props, p):
             pads_.append(G.hull([G.cyl(plate_c + dvec * ELEC["l2_r"] - a * 3.5, plate_c + dvec * ELEC["l2_r"] + a * 3.5, 6.0, seg=40),
                                  G.cyl(plate_c + dvec * (ELEC["l2_r"] + 12.0) - a * 3.5, plate_c + dvec * (ELEC["l2_r"] + 12.0) + a * 3.5, 6.0, seg=40)]))
         win = G.diff(win, pads_)
-    hs = [bn(D, n, p) for n in ("HU+", "HU-", "HL+", "HL-")]
+    hn_ = [n for n, v in D.nodes.items() if v["body"] == "head" and any(n in (m["a"], m["b"]) for m in D.members)]
+    hs = [bn(D, n, p) for n in hn_]                     # every head node that holds a member (row 28: HC; no post where none lands)
     pa_ = p.get("POST_A", 14.0)                         # the posts' plate end along a (POST_A 12, row 23: its Ø8 end stops flush
     posts = [G.hull([G.sphere(D.nodes[n]["p"], 4.0), G.sphere(D.nodes[n]["p"] + a * pa_, 4.0)])   # with the L2's base face;
-             for n in ("HU+", "HU-", "HL+", "HL-")]                                                   # at 14 it ran 2 mm into the L2)
+             for n in hn_]                                                                         # at 14 it ran 2 mm into the L2)
     cam = []
     for sy in ((1, -1) if not V5 else ()):
         cc = cam_centre(p, sy)
@@ -2660,6 +2791,8 @@ def self_checks(D, p, props):
     for r in D.parts:
         if not r.get("protect") or (r["name"] in ("Unitree L2", "camera left", "camera right", "camera rear") and not p.get("SENSORS_IN")):
             continue
+        if r["name"] == "Unitree L2" and p.get("L2_OUT"):   # row 28: out ahead of the cage, its own test below
+            continue
         t = D.solids.get(r["name"])
         if t is None:
             continue
@@ -2670,6 +2803,25 @@ def self_checks(D, p, props):
             worst = (dm, r["name"])
     out["cage_first_hull_margin_mm"] = dict(mm=round(worst[0], 1), part=worst[1],
                                             note="inside the hull of the domes and cage nodes by this much")
+    if p.get("L2_OUT") and "Unitree L2" in D.solids:     # row 28: the L2 out ahead of the cage (Spark 26 Oct: a field sensor outside the
+        base_, a_, _, _ = l2_frame(p)                    # cage is held to cage first outside its field cone): for every direction more
+        VL = np.asarray(D.solids["Unitree L2"].vertices)  # than the cone's half angle off its axis, the cage's support beats the L2's
+        k_ = np.arange(4000) + 0.5; ph_ = np.arccos(1 - 2 * k_ / 4000); th_ = np.pi * (1 + 5 ** 0.5) * k_
+        dirs_ = np.column_stack([np.cos(th_) * np.sin(ph_), np.sin(th_) * np.sin(ph_), np.cos(ph_)])
+        dirs_ = dirs_[dirs_ @ a_ < np.cos(p["L2"]["half"] * DEG)]
+        mg_ = (pts @ dirs_.T).max(axis=0) - (VL @ dirs_.T).max(axis=0)
+        i_ = int(np.argmin(mg_))
+        out["l2_cage_first_outside_cone_mm"] = dict(mm=round(float(mg_[i_]), 1), dir=dirs_[i_].round(3).tolist(), half_deg=p["L2"]["half"],
+                                                    note="cage support minus the L2's, worst direction outside its field cone (>= 3)")
+        nd_ = p.get("L2_NEG", 3.0)                       # the whole field: the hemisphere ahead of its base plane and NEG below it
+        bad_ = []
+        for r in D.parts:
+            if r["name"] in ("Unitree L2", "head mount") or D.solids.get(r["name"]) is None:
+                continue
+            V = np.asarray(D.solids[r["name"]].vertices)[:: max(1, len(D.solids[r["name"]].vertices) // 4000)] - base_
+            if np.any(V @ a_ > -np.sin(nd_ * DEG) * np.linalg.norm(V, axis=1)):
+                bad_.append(r["name"])
+        out["l2_whole_field_intruders"] = bad_
     # the L2's field: nothing else of the drone inside its 75 deg cone
     bad = []
     for r in D.parts:
@@ -2787,7 +2939,7 @@ def main(p=P, outdir=HERE, quiet=False):
         openings = [dict(part=o["part"], axis=o["axis"], half_angle_deg=o["half_angle_deg"], min_mm=3.0, skip_probes=True,
                          note="inside the cage hull (cage first gated everywhere, its field cone too); a sensor's view is a clear "
                               "line out through a cell, so the line probes skip its field cone only")
-                    if o.get("field") else o for o in openings]
+                    if o.get("field") and not (p.get("L2_OUT") and o["part"] == "Unitree L2") else o for o in openings]
     prop_blk = dict(motor="SunnySky X2216 II 880KV", kv=880, prop="1045", cells=4, pack_mAh=5200, pack_Wh=76.96, chemistry="lipo")
     sensors = [dict(name="FC", part="core", min_hz=100), dict(name="L2", part="head mount", min_hz=100)]
     if V5:                                    # the one bottom opening: the whole rim octagon (flat, z ZB)
@@ -2804,7 +2956,8 @@ def main(p=P, outdir=HERE, quiet=False):
     # the head closes the cage's front cell (R0, T0, B7, T7): its plate's top edge (HU+ to HU-, printed, rigid) and the head's
     # booms to R0, T0 / T7 and B7 are that cell's edges, so the shell lists the two upper head nodes and those rods
     mp = os.path.join(outdir, f"{D.name}.assembly.json"); man = json.load(open(mp)); cs = man["cage_shell"]
-    if not p.get("FRONT_EDGE"):               # (with FRONT_EDGE the rod T0-T7 closes that cell itself: the head stays out of the shell)
+    if not p.get("FRONT_EDGE") and not p.get("L2_OUT"):   # (with FRONT_EDGE the rod T0-T7 closes that cell itself, and with L2_OUT
+        # (row 28) the L2 sits out ahead of the cage's front face: either way the head stays out of the shell)
         hn = ("HU+", "HU-") + (("HL+", "HL-") if p.get("HEAD_B7", "U") == "L" else ())   # HEAD_B7 "L": the B7 booms leave the
         for h in hn:                                                                    # plate's lower nodes, so its sides close it
             cs["node_names"].append(h); cs["nodes"].append(D.nodes[h]["p"].round(3).tolist())

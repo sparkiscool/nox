@@ -1,0 +1,2307 @@
+{
+ "drone": "scout",
+ "generated": "2026-12-04 01:21",
+ "seconds": 5.9,
+ "frame": "duet/scout/scout_duet.frame.json",
+ "assembly": "duet/scout/scout_duet.assembly.json",
+ "frame_sha1": "29ddb975de09",
+ "assembly_sha1": "7fa5bcd44808",
+ "measure": "peak load ratio over every case; 1.0 = the first check fails. Rods: buckling, stress and both sockets; printed parts: the sockets at their own ends; domes: the share of the crush stroke used (1.0 = bottomed on the node)",
+ "tag": "E (frame model on C geometry and E masses)",
+ "cases": [
+  {
+   "name": "crash 35 g dir (+1.00 +0.00 +0.00) on UB7-UT0-UT6",
+   "kind": "crash",
+   "note": null
+  },
+  {
+   "name": "crash 35 g dir (-1.00 +0.00 +0.00) on UB3-UT2-UT4",
+   "kind": "crash",
+   "note": null
+  },
+  {
+   "name": "crash 35 g dir (+0.00 +1.00 +0.00) on UT0-UT2-UB1",
+   "kind": "crash",
+   "note": null
+  },
+  {
+   "name": "crash 35 g dir (+0.00 -1.00 +0.00) on UT6-UT4-UB5",
+   "kind": "crash",
+   "note": null
+  },
+  {
+   "name": "crash 35 g dir (+0.00 +0.00 +1.00) on UT0-UT2-UT4-UT6",
+   "kind": "crash",
+   "note": null
+  },
+  {
+   "name": "crash 35 g dir (+0.00 +0.00 -1.00) on UB1-UB5-UB7-UB0-UB6-UB3-UB4-UB2",
+   "kind": "crash",
+   "note": null
+  },
+  {
+   "name": "landing 6 g flat",
+   "kind": "landing",
+   "note": null
+  },
+  {
+   "name": "rough landing 6 g dir (+0.00 +0.34 -0.94) on UB1-UB5-UB7-UB0-UB6-UB3-UB4-UB2",
+   "kind": "landing",
+   "note": null
+  },
+  {
+   "name": "rough landing 6 g dir (+0.00 -0.34 -0.94) on UB1-UB5-UB7-UB0-UB6-UB3-UB4-UB2",
+   "kind": "landing",
+   "note": null
+  },
+  {
+   "name": "rough landing 6 g dir (+0.34 +0.00 -0.94) on UB1-UB5-UB7-UB0-UB6-UB3-UB4-UB2",
+   "kind": "landing",
+   "note": null
+  },
+  {
+   "name": "rough landing 6 g dir (-0.34 +0.00 -0.94) on UB3-UB1-UB5-UB2-UB4-UB7-UB6-UB0",
+   "kind": "landing",
+   "note": null
+  },
+  {
+   "name": "side landing 6 g dir (+0.00 +1.00 +0.00) on UT0-UT2-UB1",
+   "kind": "landing",
+   "note": null
+  },
+  {
+   "name": "side landing 6 g dir (+0.00 -1.00 +0.00) on UT6-UT4-UB5",
+   "kind": "landing",
+   "note": null
+  },
+  {
+   "name": "corner hit 35 g on UT0 alone, dir (+0.68 +0.68 +0.28)",
+   "kind": "corner hit",
+   "note": null
+  },
+  {
+   "name": "corner hit 35 g on UT2 alone, dir (-0.68 +0.68 +0.28)",
+   "kind": "corner hit",
+   "note": null
+  },
+  {
+   "name": "corner hit 35 g on UT4 alone, dir (-0.68 -0.68 +0.28)",
+   "kind": "corner hit",
+   "note": null
+  },
+  {
+   "name": "corner hit 35 g on UT6 alone, dir (+0.68 -0.68 +0.28)",
+   "kind": "corner hit",
+   "note": null
+  },
+  {
+   "name": "corner hit 35 g on UB0 alone, dir (+0.68 +0.68 -0.28)",
+   "kind": "corner hit",
+   "note": null
+  },
+  {
+   "name": "corner hit 35 g on UB1 alone, dir (-0.00 +0.92 -0.38)",
+   "kind": "corner hit",
+   "note": null
+  },
+  {
+   "name": "corner hit 35 g on UB2 alone, dir (-0.68 +0.68 -0.28)",
+   "kind": "corner hit",
+   "note": null
+  },
+  {
+   "name": "corner hit 35 g on UB3 alone, dir (-0.92 +0.00 -0.38)",
+   "kind": "corner hit",
+   "note": null
+  },
+  {
+   "name": "corner hit 35 g on UB4 alone, dir (-0.68 -0.68 -0.28)",
+   "kind": "corner hit",
+   "note": null
+  },
+  {
+   "name": "corner hit 35 g on UB5 alone, dir (-0.00 -0.92 -0.38)",
+   "kind": "corner hit",
+   "note": null
+  },
+  {
+   "name": "corner hit 35 g on UB6 alone, dir (+0.68 -0.68 -0.28)",
+   "kind": "corner hit",
+   "note": null
+  },
+  {
+   "name": "corner hit 35 g on UB7 alone, dir (+0.94 +0.00 -0.34)",
+   "kind": "corner hit",
+   "note": null
+  },
+  {
+   "name": "hover",
+   "kind": "hover",
+   "note": "182 g a motor"
+  },
+  {
+   "name": "full throttle",
+   "kind": "full throttle",
+   "note": "975 g a motor, climbing at 4.4 g"
+  },
+  {
+   "name": "swap: pack pushed in, 60 N up",
+   "kind": "swap",
+   "note": null
+  },
+  {
+   "name": "swap: pack pulled out, 50 N down",
+   "kind": "swap",
+   "note": null
+  }
+ ],
+ "contacts": {
+  "UT0": "dome T0",
+  "UT2": "dome T2",
+  "UT4": "dome T4",
+  "UT6": "dome T6",
+  "UB0": "dome B0",
+  "UB1": "dome B1",
+  "UB2": "dome B2",
+  "UB3": "dome B3",
+  "UB4": "dome B4",
+  "UB5": "dome B5",
+  "UB6": "dome B6",
+  "UB7": "dome B7",
+  "M1": "node M1",
+  "M3": "node M3",
+  "M5": "node M5",
+  "M7": "node M7",
+  "R0": "node R0",
+  "P0": "node P0",
+  "P1": "node P1",
+  "P2": "node P2",
+  "P3": "node P3"
+ },
+ "range": {
+  "min": 0.023,
+  "max": 0.999
+ },
+ "most": [
+  {
+   "name": "R0-T6",
+   "u": 0.915,
+   "check": "rod buckling",
+   "case": "corner hit 35 g on UB7 alone, dir (+0.94 +0.00 -0.34)"
+  },
+  {
+   "name": "R0-T0",
+   "u": 0.914,
+   "check": "rod buckling",
+   "case": "corner hit 35 g on UB7 alone, dir (+0.94 +0.00 -0.34)"
+  },
+  {
+   "name": "R0-T2",
+   "u": 0.91,
+   "check": "rod buckling",
+   "case": "corner hit 35 g on UT2 alone, dir (-0.68 +0.68 +0.28)"
+  }
+ ],
+ "least": [
+  {
+   "name": "R0-M7",
+   "u": 0.023,
+   "check": "socket bending at R0",
+   "case": "corner hit 35 g on UB7 alone, dir (+0.94 +0.00 -0.34)"
+  },
+  {
+   "name": "R0-M5",
+   "u": 0.044,
+   "check": "socket bending at R0",
+   "case": "crash 35 g dir (+0.00 +0.00 +1.00) on UT0-UT2-UT4-UT6"
+  },
+  {
+   "name": "R0-M1",
+   "u": 0.045,
+   "check": "socket bending at R0",
+   "case": "crash 35 g dir (+0.00 +0.00 +1.00) on UT0-UT2-UT4-UT6"
+  }
+ ],
+ "members": {
+  "R0-T0": {
+   "u": 0.914,
+   "check": "rod buckling",
+   "case": "corner hit 35 g on UB7 alone, dir (+0.94 +0.00 -0.34)",
+   "kind": "corner hit",
+   "buckling": 0.914,
+   "stress": 0.037,
+   "ends": [
+    [
+     10.99,
+     5.2,
+     40.0
+    ],
+    [
+     140.8,
+     140.58,
+     40.0
+    ]
+   ],
+   "od": 3.0,
+   "id": 1.5,
+   "material": "carbon tube",
+   "bodies": [
+    "R0",
+    "T0"
+   ]
+  },
+  "R0-T2": {
+   "u": 0.91,
+   "check": "rod buckling",
+   "case": "corner hit 35 g on UT2 alone, dir (-0.68 +0.68 +0.28)",
+   "kind": "corner hit",
+   "buckling": 0.91,
+   "stress": 0.031,
+   "ends": [
+    [
+     0.58,
+     5.2,
+     40.0
+    ],
+    [
+     -140.59,
+     140.8,
+     40.0
+    ]
+   ],
+   "od": 3.0,
+   "id": 1.5,
+   "material": "carbon tube",
+   "bodies": [
+    "R0",
+    "T2"
+   ]
+  },
+  "R0-T4": {
+   "u": 0.909,
+   "check": "rod buckling",
+   "case": "corner hit 35 g on UT4 alone, dir (-0.68 -0.68 +0.28)",
+   "kind": "corner hit",
+   "buckling": 0.909,
+   "stress": 0.031,
+   "ends": [
+    [
+     0.58,
+     -5.2,
+     40.0
+    ],
+    [
+     -140.59,
+     -140.8,
+     40.0
+    ]
+   ],
+   "od": 3.0,
+   "id": 1.5,
+   "material": "carbon tube",
+   "bodies": [
+    "R0",
+    "T4"
+   ]
+  },
+  "R0-T6": {
+   "u": 0.915,
+   "check": "rod buckling",
+   "case": "corner hit 35 g on UB7 alone, dir (+0.94 +0.00 -0.34)",
+   "kind": "corner hit",
+   "buckling": 0.915,
+   "stress": 0.037,
+   "ends": [
+    [
+     10.99,
+     -5.2,
+     40.0
+    ],
+    [
+     140.8,
+     -140.58,
+     40.0
+    ]
+   ],
+   "od": 3.0,
+   "id": 1.5,
+   "material": "carbon tube",
+   "bodies": [
+    "R0",
+    "T6"
+   ]
+  },
+  "R0-M1": {
+   "u": 0.045,
+   "check": "socket bending at R0",
+   "case": "crash 35 g dir (+0.00 +0.00 +1.00) on UT0-UT2-UT4-UT6",
+   "kind": "crash",
+   "buckling": 0.006,
+   "stress": 0.025,
+   "ends": [
+    [
+     5.69,
+     7.51,
+     40.0
+    ],
+    [
+     0.22,
+     140.77,
+     40.0
+    ]
+   ],
+   "od": 3.0,
+   "id": 1.5,
+   "material": "carbon tube",
+   "bodies": [
+    "R0",
+    "M1"
+   ]
+  },
+  "R0-M3": {
+   "u": 0.05,
+   "check": "socket bending at R0",
+   "case": "corner hit 35 g on UB3 alone, dir (-0.92 +0.00 -0.38)",
+   "kind": "corner hit",
+   "buckling": 0.018,
+   "stress": 0.028,
+   "ends": [
+    [
+     -2.77,
+     0.0,
+     40.0
+    ],
+    [
+     -140.76,
+     0.0,
+     40.0
+    ]
+   ],
+   "od": 3.0,
+   "id": 1.5,
+   "material": "carbon tube",
+   "bodies": [
+    "R0",
+    "M3"
+   ]
+  },
+  "R0-M5": {
+   "u": 0.044,
+   "check": "socket bending at R0",
+   "case": "crash 35 g dir (+0.00 +0.00 +1.00) on UT0-UT2-UT4-UT6",
+   "kind": "crash",
+   "buckling": 0.006,
+   "stress": 0.024,
+   "ends": [
+    [
+     5.69,
+     -7.51,
+     40.0
+    ],
+    [
+     0.22,
+     -140.77,
+     40.0
+    ]
+   ],
+   "od": 3.0,
+   "id": 1.5,
+   "material": "carbon tube",
+   "bodies": [
+    "R0",
+    "M5"
+   ]
+  },
+  "R0-M7": {
+   "u": 0.023,
+   "check": "socket bending at R0",
+   "case": "corner hit 35 g on UB7 alone, dir (+0.94 +0.00 -0.34)",
+   "kind": "corner hit",
+   "buckling": 0.004,
+   "stress": 0.012,
+   "ends": [
+    [
+     13.2,
+     0.0,
+     40.0
+    ],
+    [
+     142.4,
+     0.0,
+     40.0
+    ]
+   ],
+   "od": 3.0,
+   "id": 1.5,
+   "material": "carbon tube",
+   "bodies": [
+    "R0",
+    "M7"
+   ]
+  },
+  "T0-M1": {
+   "u": 0.6,
+   "check": "rod buckling",
+   "case": "corner hit 35 g on UB1 alone, dir (-0.00 +0.92 -0.38)",
+   "kind": "corner hit",
+   "buckling": 0.6,
+   "stress": 0.033,
+   "ends": [
+    [
+     136.72,
+     146.0,
+     40.0
+    ],
+    [
+     5.2,
+     146.0,
+     40.0
+    ]
+   ],
+   "od": 3.0,
+   "id": 1.5,
+   "material": "carbon tube",
+   "bodies": [
+    "T0",
+    "M1"
+   ]
+  },
+  "M1-T2": {
+   "u": 0.599,
+   "check": "rod buckling",
+   "case": "corner hit 35 g on UB1 alone, dir (-0.00 +0.92 -0.38)",
+   "kind": "corner hit",
+   "buckling": 0.599,
+   "stress": 0.033,
+   "ends": [
+    [
+     -3.6,
+     146.0,
+     40.0
+    ],
+    [
+     -136.72,
+     146.0,
+     40.0
+    ]
+   ],
+   "od": 3.0,
+   "id": 1.5,
+   "material": "carbon tube",
+   "bodies": [
+    "M1",
+    "T2"
+   ]
+  },
+  "M1-B1": {
+   "u": 0.057,
+   "check": "socket bending at B1",
+   "case": "crash 35 g dir (+0.00 +0.00 +1.00) on UT0-UT2-UT4-UT6",
+   "kind": "crash",
+   "buckling": 0.004,
+   "stress": 0.033,
+   "ends": [
+    [
+     0.0,
+     145.36,
+     34.8
+    ],
+    [
+     0.0,
+     134.83,
+     -51.2
+    ]
+   ],
+   "od": 3.0,
+   "id": 1.5,
+   "material": "carbon tube",
+   "bodies": [
+    "M1",
+    "B1"
+   ]
+  },
+  "T0-B7": {
+   "u": 0.482,
+   "check": "rod buckling",
+   "case": "corner hit 35 g on UT0 alone, dir (+0.68 +0.68 +0.28)",
+   "kind": "corner hit",
+   "buckling": 0.482,
+   "stress": 0.04,
+   "ends": [
+    [
+     146.53,
+     138.29,
+     34.83
+    ],
+    [
+     155.47,
+     7.67,
+     -52.85
+    ]
+   ],
+   "od": 3.0,
+   "id": 1.5,
+   "material": "carbon tube",
+   "bodies": [
+    "T0",
+    "B7"
+   ]
+  },
+  "T0-B0": {
+   "u": 0.248,
+   "check": "rod buckling",
+   "case": "corner hit 35 g on UB7 alone, dir (+0.94 +0.00 -0.34)",
+   "kind": "corner hit",
+   "buckling": 0.248,
+   "stress": 0.043,
+   "ends": [
+    [
+     145.17,
+     145.17,
+     33.21
+    ],
+    [
+     134.68,
+     134.68,
+     -52.48
+    ]
+   ],
+   "od": 3.0,
+   "id": 1.5,
+   "material": "carbon tube",
+   "bodies": [
+    "T0",
+    "B0"
+   ]
+  },
+  "T0-B1": {
+   "u": 0.638,
+   "check": "rod buckling",
+   "case": "corner hit 35 g on UT0 alone, dir (+0.68 +0.68 +0.28)",
+   "kind": "corner hit",
+   "buckling": 0.638,
+   "stress": 0.046,
+   "ends": [
+    [
+     138.31,
+     145.37,
+     34.84
+    ],
+    [
+     7.69,
+     134.63,
+     -52.84
+    ]
+   ],
+   "od": 3.0,
+   "id": 1.5,
+   "material": "carbon tube",
+   "bodies": [
+    "T0",
+    "B1"
+   ]
+  },
+  "B0-B1": {
+   "u": 0.646,
+   "check": "rod buckling",
+   "case": "corner hit 35 g on UB7 alone, dir (+0.94 +0.00 -0.34)",
+   "kind": "corner hit",
+   "buckling": 0.646,
+   "stress": 0.055,
+   "ends": [
+    [
+     127.49,
+     134.0,
+     -58.0
+    ],
+    [
+     9.28,
+     134.0,
+     -58.0
+    ]
+   ],
+   "od": 3.0,
+   "id": 1.5,
+   "material": "carbon tube",
+   "bodies": [
+    "B0",
+    "B1"
+   ]
+  },
+  "B1-B2": {
+   "u": 0.374,
+   "check": "rod buckling",
+   "case": "crash 35 g dir (+0.00 +0.00 +1.00) on UT0-UT2-UT4-UT6",
+   "kind": "crash",
+   "buckling": 0.374,
+   "stress": 0.035,
+   "ends": [
+    [
+     -9.28,
+     134.0,
+     -58.0
+    ],
+    [
+     -127.5,
+     134.0,
+     -58.0
+    ]
+   ],
+   "od": 3.0,
+   "id": 1.5,
+   "material": "carbon tube",
+   "bodies": [
+    "B1",
+    "B2"
+   ]
+  },
+  "T2-M3": {
+   "u": 0.643,
+   "check": "rod buckling",
+   "case": "corner hit 35 g on UB3 alone, dir (-0.92 +0.00 -0.38)",
+   "kind": "corner hit",
+   "buckling": 0.643,
+   "stress": 0.036,
+   "ends": [
+    [
+     -146.0,
+     136.72,
+     40.0
+    ],
+    [
+     -146.0,
+     3.6,
+     40.0
+    ]
+   ],
+   "od": 3.0,
+   "id": 1.5,
+   "material": "carbon tube",
+   "bodies": [
+    "T2",
+    "M3"
+   ]
+  },
+  "M3-T4": {
+   "u": 0.643,
+   "check": "rod buckling",
+   "case": "corner hit 35 g on UB3 alone, dir (-0.92 +0.00 -0.38)",
+   "kind": "corner hit",
+   "buckling": 0.643,
+   "stress": 0.036,
+   "ends": [
+    [
+     -146.0,
+     -3.6,
+     40.0
+    ],
+    [
+     -146.0,
+     -136.72,
+     40.0
+    ]
+   ],
+   "od": 3.0,
+   "id": 1.5,
+   "material": "carbon tube",
+   "bodies": [
+    "M3",
+    "T4"
+   ]
+  },
+  "M3-B3": {
+   "u": 0.191,
+   "check": "socket bending at B3",
+   "case": "corner hit 35 g on UB3 alone, dir (-0.92 +0.00 -0.38)",
+   "kind": "corner hit",
+   "buckling": 0.004,
+   "stress": 0.097,
+   "ends": [
+    [
+     -145.36,
+     0.0,
+     34.8
+    ],
+    [
+     -135.06,
+     0.0,
+     -49.31
+    ]
+   ],
+   "od": 3.0,
+   "id": 1.5,
+   "material": "carbon tube",
+   "bodies": [
+    "M3",
+    "B3"
+   ]
+  },
+  "T2-B1": {
+   "u": 0.866,
+   "check": "rod buckling",
+   "case": "crash 35 g dir (+0.00 +0.00 -1.00) on UB1-UB5-UB7-UB0-UB6-UB3-UB4-UB2",
+   "kind": "crash",
+   "buckling": 0.866,
+   "stress": 0.038,
+   "ends": [
+    [
+     -138.31,
+     145.37,
+     34.84
+    ],
+    [
+     -7.69,
+     134.63,
+     -52.84
+    ]
+   ],
+   "od": 3.0,
+   "id": 1.5,
+   "material": "carbon tube",
+   "bodies": [
+    "T2",
+    "B1"
+   ]
+  },
+  "T2-B2": {
+   "u": 0.17,
+   "check": "rod buckling",
+   "case": "crash 35 g dir (+0.00 +0.00 +1.00) on UT0-UT2-UT4-UT6",
+   "kind": "crash",
+   "buckling": 0.17,
+   "stress": 0.031,
+   "ends": [
+    [
+     -145.17,
+     145.17,
+     33.21
+    ],
+    [
+     -134.68,
+     134.68,
+     -52.47
+    ]
+   ],
+   "od": 3.0,
+   "id": 1.5,
+   "material": "carbon tube",
+   "bodies": [
+    "T2",
+    "B2"
+   ]
+  },
+  "T2-B3": {
+   "u": 0.758,
+   "check": "rod buckling",
+   "case": "corner hit 35 g on UT2 alone, dir (-0.68 +0.68 +0.28)",
+   "kind": "corner hit",
+   "buckling": 0.758,
+   "stress": 0.058,
+   "ends": [
+    [
+     -145.37,
+     138.31,
+     34.84
+    ],
+    [
+     -134.63,
+     7.69,
+     -52.84
+    ]
+   ],
+   "od": 3.0,
+   "id": 1.5,
+   "material": "carbon tube",
+   "bodies": [
+    "T2",
+    "B3"
+   ]
+  },
+  "B2-B3": {
+   "u": 0.374,
+   "check": "rod buckling",
+   "case": "crash 35 g dir (+0.00 +0.00 +1.00) on UT0-UT2-UT4-UT6",
+   "kind": "crash",
+   "buckling": 0.374,
+   "stress": 0.036,
+   "ends": [
+    [
+     -134.0,
+     127.5,
+     -58.0
+    ],
+    [
+     -134.0,
+     9.28,
+     -58.0
+    ]
+   ],
+   "od": 3.0,
+   "id": 1.5,
+   "material": "carbon tube",
+   "bodies": [
+    "B2",
+    "B3"
+   ]
+  },
+  "B3-B4": {
+   "u": 0.374,
+   "check": "rod buckling",
+   "case": "crash 35 g dir (+0.00 +0.00 +1.00) on UT0-UT2-UT4-UT6",
+   "kind": "crash",
+   "buckling": 0.374,
+   "stress": 0.036,
+   "ends": [
+    [
+     -134.0,
+     -9.28,
+     -58.0
+    ],
+    [
+     -134.0,
+     -127.5,
+     -58.0
+    ]
+   ],
+   "od": 3.0,
+   "id": 1.5,
+   "material": "carbon tube",
+   "bodies": [
+    "B3",
+    "B4"
+   ]
+  },
+  "T4-M5": {
+   "u": 0.597,
+   "check": "rod buckling",
+   "case": "corner hit 35 g on UB5 alone, dir (-0.00 -0.92 -0.38)",
+   "kind": "corner hit",
+   "buckling": 0.597,
+   "stress": 0.033,
+   "ends": [
+    [
+     -136.72,
+     -146.0,
+     40.0
+    ],
+    [
+     -3.6,
+     -146.0,
+     40.0
+    ]
+   ],
+   "od": 3.0,
+   "id": 1.5,
+   "material": "carbon tube",
+   "bodies": [
+    "T4",
+    "M5"
+   ]
+  },
+  "M5-T6": {
+   "u": 0.597,
+   "check": "rod buckling",
+   "case": "corner hit 35 g on UB5 alone, dir (-0.00 -0.92 -0.38)",
+   "kind": "corner hit",
+   "buckling": 0.597,
+   "stress": 0.033,
+   "ends": [
+    [
+     5.2,
+     -146.0,
+     40.0
+    ],
+    [
+     136.72,
+     -146.0,
+     40.0
+    ]
+   ],
+   "od": 3.0,
+   "id": 1.5,
+   "material": "carbon tube",
+   "bodies": [
+    "M5",
+    "T6"
+   ]
+  },
+  "M5-B5": {
+   "u": 0.057,
+   "check": "socket bending at B5",
+   "case": "crash 35 g dir (+0.00 +0.00 +1.00) on UT0-UT2-UT4-UT6",
+   "kind": "crash",
+   "buckling": 0.004,
+   "stress": 0.033,
+   "ends": [
+    [
+     0.0,
+     -145.36,
+     34.8
+    ],
+    [
+     0.0,
+     -134.83,
+     -51.2
+    ]
+   ],
+   "od": 3.0,
+   "id": 1.5,
+   "material": "carbon tube",
+   "bodies": [
+    "M5",
+    "B5"
+   ]
+  },
+  "T4-B3": {
+   "u": 0.758,
+   "check": "rod buckling",
+   "case": "corner hit 35 g on UT4 alone, dir (-0.68 -0.68 +0.28)",
+   "kind": "corner hit",
+   "buckling": 0.758,
+   "stress": 0.058,
+   "ends": [
+    [
+     -145.37,
+     -138.31,
+     34.84
+    ],
+    [
+     -134.63,
+     -7.69,
+     -52.84
+    ]
+   ],
+   "od": 3.0,
+   "id": 1.5,
+   "material": "carbon tube",
+   "bodies": [
+    "T4",
+    "B3"
+   ]
+  },
+  "T4-B4": {
+   "u": 0.17,
+   "check": "rod buckling",
+   "case": "crash 35 g dir (+0.00 +0.00 +1.00) on UT0-UT2-UT4-UT6",
+   "kind": "crash",
+   "buckling": 0.17,
+   "stress": 0.032,
+   "ends": [
+    [
+     -145.17,
+     -145.17,
+     33.21
+    ],
+    [
+     -134.68,
+     -134.68,
+     -52.47
+    ]
+   ],
+   "od": 3.0,
+   "id": 1.5,
+   "material": "carbon tube",
+   "bodies": [
+    "T4",
+    "B4"
+   ]
+  },
+  "T4-B5": {
+   "u": 0.866,
+   "check": "rod buckling",
+   "case": "crash 35 g dir (+0.00 +0.00 -1.00) on UB1-UB5-UB7-UB0-UB6-UB3-UB4-UB2",
+   "kind": "crash",
+   "buckling": 0.866,
+   "stress": 0.038,
+   "ends": [
+    [
+     -138.31,
+     -145.37,
+     34.84
+    ],
+    [
+     -7.69,
+     -134.63,
+     -52.84
+    ]
+   ],
+   "od": 3.0,
+   "id": 1.5,
+   "material": "carbon tube",
+   "bodies": [
+    "T4",
+    "B5"
+   ]
+  },
+  "B4-B5": {
+   "u": 0.374,
+   "check": "rod buckling",
+   "case": "crash 35 g dir (+0.00 +0.00 +1.00) on UT0-UT2-UT4-UT6",
+   "kind": "crash",
+   "buckling": 0.374,
+   "stress": 0.035,
+   "ends": [
+    [
+     -127.5,
+     -134.0,
+     -58.0
+    ],
+    [
+     -9.28,
+     -134.0,
+     -58.0
+    ]
+   ],
+   "od": 3.0,
+   "id": 1.5,
+   "material": "carbon tube",
+   "bodies": [
+    "B4",
+    "B5"
+   ]
+  },
+  "B5-B6": {
+   "u": 0.647,
+   "check": "rod buckling",
+   "case": "corner hit 35 g on UB7 alone, dir (+0.94 +0.00 -0.34)",
+   "kind": "corner hit",
+   "buckling": 0.647,
+   "stress": 0.055,
+   "ends": [
+    [
+     9.28,
+     -134.0,
+     -58.0
+    ],
+    [
+     127.49,
+     -134.0,
+     -58.0
+    ]
+   ],
+   "od": 3.0,
+   "id": 1.5,
+   "material": "carbon tube",
+   "bodies": [
+    "B5",
+    "B6"
+   ]
+  },
+  "T6-M7": {
+   "u": 0.337,
+   "check": "rod buckling",
+   "case": "corner hit 35 g on UT6 alone, dir (+0.68 -0.68 +0.28)",
+   "kind": "corner hit",
+   "buckling": 0.337,
+   "stress": 0.038,
+   "ends": [
+    [
+     146.0,
+     -136.7,
+     40.0
+    ],
+    [
+     146.0,
+     -3.6,
+     40.0
+    ]
+   ],
+   "od": 3.0,
+   "id": 1.5,
+   "material": "carbon tube",
+   "bodies": [
+    "T6",
+    "M7"
+   ]
+  },
+  "M7-T0": {
+   "u": 0.338,
+   "check": "rod buckling",
+   "case": "corner hit 35 g on UT0 alone, dir (+0.68 +0.68 +0.28)",
+   "kind": "corner hit",
+   "buckling": 0.338,
+   "stress": 0.038,
+   "ends": [
+    [
+     146.0,
+     3.6,
+     40.0
+    ],
+    [
+     146.0,
+     136.7,
+     40.0
+    ]
+   ],
+   "od": 3.0,
+   "id": 1.5,
+   "material": "carbon tube",
+   "bodies": [
+    "M7",
+    "T0"
+   ]
+  },
+  "T6-B5": {
+   "u": 0.639,
+   "check": "rod buckling",
+   "case": "corner hit 35 g on UT6 alone, dir (+0.68 -0.68 +0.28)",
+   "kind": "corner hit",
+   "buckling": 0.639,
+   "stress": 0.046,
+   "ends": [
+    [
+     138.31,
+     -145.37,
+     34.84
+    ],
+    [
+     7.69,
+     -134.63,
+     -52.84
+    ]
+   ],
+   "od": 3.0,
+   "id": 1.5,
+   "material": "carbon tube",
+   "bodies": [
+    "T6",
+    "B5"
+   ]
+  },
+  "T6-B6": {
+   "u": 0.248,
+   "check": "rod buckling",
+   "case": "corner hit 35 g on UB7 alone, dir (+0.94 +0.00 -0.34)",
+   "kind": "corner hit",
+   "buckling": 0.248,
+   "stress": 0.043,
+   "ends": [
+    [
+     145.17,
+     -145.17,
+     33.21
+    ],
+    [
+     134.68,
+     -134.68,
+     -52.48
+    ]
+   ],
+   "od": 3.0,
+   "id": 1.5,
+   "material": "carbon tube",
+   "bodies": [
+    "T6",
+    "B6"
+   ]
+  },
+  "T6-B7": {
+   "u": 0.482,
+   "check": "rod buckling",
+   "case": "corner hit 35 g on UT6 alone, dir (+0.68 -0.68 +0.28)",
+   "kind": "corner hit",
+   "buckling": 0.482,
+   "stress": 0.04,
+   "ends": [
+    [
+     146.53,
+     -138.29,
+     34.83
+    ],
+    [
+     155.47,
+     -7.67,
+     -52.85
+    ]
+   ],
+   "od": 3.0,
+   "id": 1.5,
+   "material": "carbon tube",
+   "bodies": [
+    "T6",
+    "B7"
+   ]
+  },
+  "B6-B7": {
+   "u": 0.583,
+   "check": "rod buckling",
+   "case": "corner hit 35 g on UB7 alone, dir (+0.94 +0.00 -0.34)",
+   "kind": "corner hit",
+   "buckling": 0.583,
+   "stress": 0.068,
+   "ends": [
+    [
+     134.97,
+     -128.09,
+     -58.0
+    ],
+    [
+     154.5,
+     -9.13,
+     -58.0
+    ]
+   ],
+   "od": 3.0,
+   "id": 1.5,
+   "material": "carbon tube",
+   "bodies": [
+    "B6",
+    "B7"
+   ]
+  },
+  "B7-B0": {
+   "u": 0.582,
+   "check": "rod buckling",
+   "case": "corner hit 35 g on UB7 alone, dir (+0.94 +0.00 -0.34)",
+   "kind": "corner hit",
+   "buckling": 0.582,
+   "stress": 0.068,
+   "ends": [
+    [
+     154.5,
+     9.13,
+     -58.0
+    ],
+    [
+     134.97,
+     128.09,
+     -58.0
+    ]
+   ],
+   "od": 3.0,
+   "id": 1.5,
+   "material": "carbon tube",
+   "bodies": [
+    "B7",
+    "B0"
+   ]
+  },
+  "P0-B7": {
+   "u": 0.551,
+   "check": "rod buckling",
+   "case": "corner hit 35 g on UB7 alone, dir (+0.94 +0.00 -0.34)",
+   "kind": "corner hit",
+   "buckling": 0.551,
+   "stress": 0.108,
+   "ends": [
+    [
+     75.7,
+     68.83,
+     -6.09
+    ],
+    [
+     150.46,
+     4.74,
+     -54.42
+    ]
+   ],
+   "od": 3.0,
+   "id": 1.5,
+   "material": "carbon tube",
+   "bodies": [
+    "P0",
+    "B7"
+   ]
+  },
+  "P3-B7": {
+   "u": 0.552,
+   "check": "rod buckling",
+   "case": "corner hit 35 g on UB7 alone, dir (+0.94 +0.00 -0.34)",
+   "kind": "corner hit",
+   "buckling": 0.552,
+   "stress": 0.108,
+   "ends": [
+    [
+     75.7,
+     -68.83,
+     -6.09
+    ],
+    [
+     150.46,
+     -4.74,
+     -54.42
+    ]
+   ],
+   "od": 3.0,
+   "id": 1.5,
+   "material": "carbon tube",
+   "bodies": [
+    "P3",
+    "B7"
+   ]
+  },
+  "P0-B0": {
+   "u": 0.306,
+   "check": "rod buckling",
+   "case": "corner hit 35 g on UB0 alone, dir (+0.68 +0.68 -0.28)",
+   "kind": "corner hit",
+   "buckling": 0.306,
+   "stress": 0.09,
+   "ends": [
+    [
+     75.27,
+     75.27,
+     -6.56
+    ],
+    [
+     130.09,
+     130.09,
+     -54.57
+    ]
+   ],
+   "od": 3.0,
+   "id": 1.5,
+   "material": "carbon tube",
+   "bodies": [
+    "P0",
+    "B0"
+   ]
+  },
+  "P3-B6": {
+   "u": 0.305,
+   "check": "rod buckling",
+   "case": "corner hit 35 g on UB6 alone, dir (+0.68 -0.68 -0.28)",
+   "kind": "corner hit",
+   "buckling": 0.305,
+   "stress": 0.09,
+   "ends": [
+    [
+     75.27,
+     -75.27,
+     -6.56
+    ],
+    [
+     130.09,
+     -130.09,
+     -54.57
+    ]
+   ],
+   "od": 3.0,
+   "id": 1.5,
+   "material": "carbon tube",
+   "bodies": [
+    "P3",
+    "B6"
+   ]
+  },
+  "P0-B1": {
+   "u": 0.415,
+   "check": "rod buckling",
+   "case": "corner hit 35 g on UB7 alone, dir (+0.94 +0.00 -0.34)",
+   "kind": "corner hit",
+   "buckling": 0.415,
+   "stress": 0.073,
+   "ends": [
+    [
+     68.5,
+     75.01,
+     -6.34
+    ],
+    [
+     6.15,
+     128.7,
+     -53.36
+    ]
+   ],
+   "od": 3.0,
+   "id": 1.5,
+   "material": "carbon tube",
+   "bodies": [
+    "P0",
+    "B1"
+   ]
+  },
+  "P3-B5": {
+   "u": 0.416,
+   "check": "rod buckling",
+   "case": "corner hit 35 g on UB7 alone, dir (+0.94 +0.00 -0.34)",
+   "kind": "corner hit",
+   "buckling": 0.416,
+   "stress": 0.073,
+   "ends": [
+    [
+     68.5,
+     -75.01,
+     -6.34
+    ],
+    [
+     6.15,
+     -128.7,
+     -53.36
+    ]
+   ],
+   "od": 3.0,
+   "id": 1.5,
+   "material": "carbon tube",
+   "bodies": [
+    "P3",
+    "B5"
+   ]
+  },
+  "P1-B1": {
+   "u": 0.227,
+   "check": "rod buckling",
+   "case": "crash 35 g dir (+0.00 +0.00 +1.00) on UT0-UT2-UT4-UT6",
+   "kind": "crash",
+   "buckling": 0.227,
+   "stress": 0.034,
+   "ends": [
+    [
+     -68.84,
+     75.34,
+     -6.33
+    ],
+    [
+     -6.15,
+     128.76,
+     -53.38
+    ]
+   ],
+   "od": 3.0,
+   "id": 1.5,
+   "material": "carbon tube",
+   "bodies": [
+    "P1",
+    "B1"
+   ]
+  },
+  "P2-B5": {
+   "u": 0.227,
+   "check": "rod buckling",
+   "case": "crash 35 g dir (+0.00 +0.00 +1.00) on UT0-UT2-UT4-UT6",
+   "kind": "crash",
+   "buckling": 0.227,
+   "stress": 0.034,
+   "ends": [
+    [
+     -68.84,
+     -75.34,
+     -6.33
+    ],
+    [
+     -6.15,
+     -128.76,
+     -53.38
+    ]
+   ],
+   "od": 3.0,
+   "id": 1.5,
+   "material": "carbon tube",
+   "bodies": [
+    "P2",
+    "B5"
+   ]
+  },
+  "P1-B2": {
+   "u": 0.385,
+   "check": "rod buckling",
+   "case": "corner hit 35 g on UB2 alone, dir (-0.68 +0.68 -0.28)",
+   "kind": "corner hit",
+   "buckling": 0.385,
+   "stress": 0.044,
+   "ends": [
+    [
+     -75.54,
+     75.54,
+     -6.51
+    ],
+    [
+     -130.1,
+     130.1,
+     -54.56
+    ]
+   ],
+   "od": 3.0,
+   "id": 1.5,
+   "material": "carbon tube",
+   "bodies": [
+    "P1",
+    "B2"
+   ]
+  },
+  "P2-B4": {
+   "u": 0.386,
+   "check": "rod buckling",
+   "case": "corner hit 35 g on UB4 alone, dir (-0.68 -0.68 -0.28)",
+   "kind": "corner hit",
+   "buckling": 0.386,
+   "stress": 0.044,
+   "ends": [
+    [
+     -75.54,
+     -75.54,
+     -6.51
+    ],
+    [
+     -130.1,
+     -130.1,
+     -54.56
+    ]
+   ],
+   "od": 3.0,
+   "id": 1.5,
+   "material": "carbon tube",
+   "bodies": [
+    "P2",
+    "B4"
+   ]
+  },
+  "P1-B3": {
+   "u": 0.23,
+   "check": "rod buckling",
+   "case": "crash 35 g dir (+0.00 +0.00 +1.00) on UT0-UT2-UT4-UT6",
+   "kind": "crash",
+   "buckling": 0.23,
+   "stress": 0.066,
+   "ends": [
+    [
+     -75.34,
+     68.84,
+     -6.33
+    ],
+    [
+     -126.8,
+     8.45,
+     -51.65
+    ]
+   ],
+   "od": 3.0,
+   "id": 1.5,
+   "material": "carbon tube",
+   "bodies": [
+    "P1",
+    "B3"
+   ]
+  },
+  "P2-B3": {
+   "u": 0.23,
+   "check": "rod buckling",
+   "case": "crash 35 g dir (+0.00 +0.00 +1.00) on UT0-UT2-UT4-UT6",
+   "kind": "crash",
+   "buckling": 0.23,
+   "stress": 0.066,
+   "ends": [
+    [
+     -75.34,
+     -68.84,
+     -6.33
+    ],
+    [
+     -126.8,
+     -8.45,
+     -51.65
+    ]
+   ],
+   "od": 3.0,
+   "id": 1.5,
+   "material": "carbon tube",
+   "bodies": [
+    "P2",
+    "B3"
+   ]
+  },
+  "R0-CR0": {
+   "u": 0.22,
+   "check": "socket pull-out at core",
+   "case": "crash 35 g dir (+0.00 +0.00 -1.00) on UB1-UB5-UB7-UB0-UB6-UB3-UB4-UB2",
+   "kind": "crash",
+   "buckling": 0.042,
+   "stress": 0.08,
+   "ends": [
+    [
+     10.09,
+     0.0,
+     34.8
+    ],
+    [
+     26.15,
+     0.0,
+     14.36
+    ]
+   ],
+   "od": 3.0,
+   "id": 1.5,
+   "material": "carbon tube",
+   "bodies": [
+    "R0",
+    "core"
+   ]
+  },
+  "R0-CR2": {
+   "u": 0.266,
+   "check": "socket pull-out at core",
+   "case": "crash 35 g dir (+0.00 +0.00 +1.00) on UT0-UT2-UT4-UT6",
+   "kind": "crash",
+   "buckling": 0.095,
+   "stress": 0.057,
+   "ends": [
+    [
+     -1.06,
+     0.0,
+     34.8
+    ],
+    [
+     -29.58,
+     0.0,
+     13.78
+    ]
+   ],
+   "od": 3.0,
+   "id": 1.5,
+   "material": "carbon tube",
+   "bodies": [
+    "R0",
+    "core"
+   ]
+  },
+  "B1-CW": {
+   "u": 0.083,
+   "check": "socket bending at core",
+   "case": "corner hit 35 g on UB7 alone, dir (+0.94 +0.00 -0.34)",
+   "kind": "corner hit",
+   "buckling": 0.06,
+   "stress": 0.082,
+   "ends": [
+    [
+     0.0,
+     125.16,
+     -54.95
+    ],
+    [
+     0.0,
+     20.84,
+     -18.98
+    ]
+   ],
+   "od": 6.0,
+   "id": 4.0,
+   "material": "carbon tube",
+   "bodies": [
+    "B1",
+    "core"
+   ]
+  },
+  "B5-CWr": {
+   "u": 0.084,
+   "check": "socket bending at core",
+   "case": "corner hit 35 g on UB7 alone, dir (+0.94 +0.00 -0.34)",
+   "kind": "corner hit",
+   "buckling": 0.06,
+   "stress": 0.083,
+   "ends": [
+    [
+     0.0,
+     -125.16,
+     -54.95
+    ],
+    [
+     0.0,
+     -20.84,
+     -18.98
+    ]
+   ],
+   "od": 6.0,
+   "id": 4.0,
+   "material": "carbon tube",
+   "bodies": [
+    "B5",
+    "core"
+   ]
+  },
+  "B3-CQ": {
+   "u": 0.371,
+   "check": "rod stress",
+   "case": "corner hit 35 g on UB3 alone, dir (-0.92 +0.00 -0.38)",
+   "kind": "corner hit",
+   "buckling": 0.009,
+   "stress": 0.371,
+   "ends": [
+    [
+     -118.61,
+     4.17,
+     -41.01
+    ],
+    [
+     -87.98,
+     12.46,
+     -7.19
+    ]
+   ],
+   "od": 6.0,
+   "id": 4.0,
+   "material": "carbon tube",
+   "bodies": [
+    "B3",
+    "core"
+   ]
+  },
+  "B3-CQr": {
+   "u": 0.371,
+   "check": "rod stress",
+   "case": "corner hit 35 g on UB3 alone, dir (-0.92 +0.00 -0.38)",
+   "kind": "corner hit",
+   "buckling": 0.009,
+   "stress": 0.371,
+   "ends": [
+    [
+     -118.61,
+     -4.17,
+     -41.01
+    ],
+    [
+     -87.98,
+     -12.46,
+     -7.19
+    ]
+   ],
+   "od": 6.0,
+   "id": 4.0,
+   "material": "carbon tube",
+   "bodies": [
+    "B3",
+    "core"
+   ]
+  },
+  "CH-HB": {
+   "u": 0.187,
+   "check": "socket bending at core",
+   "case": "crash 35 g dir (+0.00 +0.00 +1.00) on UT0-UT2-UT4-UT6",
+   "kind": "crash",
+   "buckling": 0.012,
+   "stress": 0.154,
+   "ends": [
+    [
+     31.0,
+     0.0,
+     -12.17
+    ],
+    [
+     100.0,
+     0.0,
+     -16.0
+    ]
+   ],
+   "od": 6.0,
+   "id": 4.0,
+   "material": "carbon tube",
+   "bodies": [
+    "core",
+    "head"
+   ]
+  },
+  "CB0-HL": {
+   "u": 0.094,
+   "check": "socket bending at core",
+   "case": "crash 35 g dir (+0.00 +0.00 +1.00) on UT0-UT2-UT4-UT6",
+   "kind": "crash",
+   "buckling": 0.083,
+   "stress": 0.072,
+   "ends": [
+    [
+     32.96,
+     17.75,
+     -18.42
+    ],
+    [
+     100.0,
+     12.0,
+     -28.0
+    ]
+   ],
+   "od": 3.0,
+   "id": 1.5,
+   "material": "carbon tube",
+   "bodies": [
+    "core",
+    "head"
+   ]
+  },
+  "CB3-HR": {
+   "u": 0.093,
+   "check": "socket bending at core",
+   "case": "crash 35 g dir (+0.00 +0.00 -1.00) on UB1-UB5-UB7-UB0-UB6-UB3-UB4-UB2",
+   "kind": "crash",
+   "buckling": 0.083,
+   "stress": 0.072,
+   "ends": [
+    [
+     32.96,
+     -17.75,
+     -18.42
+    ],
+    [
+     100.0,
+     -12.0,
+     -28.0
+    ]
+   ],
+   "od": 3.0,
+   "id": 1.5,
+   "material": "carbon tube",
+   "bodies": [
+    "core",
+    "head"
+   ]
+  },
+  "P0-CS0": {
+   "u": 0.196,
+   "check": "socket pull-out at P0",
+   "case": "corner hit 35 g on UB7 alone, dir (+0.94 +0.00 -0.34)",
+   "kind": "corner hit",
+   "buckling": 0.136,
+   "stress": 0.147,
+   "ends": [
+    [
+     68.33,
+     68.33,
+     -4.54
+    ],
+    [
+     20.09,
+     20.09,
+     -15.52
+    ]
+   ],
+   "od": 3.0,
+   "id": 1.5,
+   "material": "carbon tube",
+   "bodies": [
+    "P0",
+    "core"
+   ]
+  },
+  "P1-CS1": {
+   "u": 0.199,
+   "check": "rod buckling",
+   "case": "corner hit 35 g on UB2 alone, dir (-0.68 +0.68 -0.28)",
+   "kind": "corner hit",
+   "buckling": 0.199,
+   "stress": 0.07,
+   "ends": [
+    [
+     -68.68,
+     68.68,
+     -4.53
+    ],
+    [
+     -20.09,
+     20.09,
+     -15.53
+    ]
+   ],
+   "od": 3.0,
+   "id": 1.5,
+   "material": "carbon tube",
+   "bodies": [
+    "P1",
+    "core"
+   ]
+  },
+  "P2-CS2": {
+   "u": 0.199,
+   "check": "rod buckling",
+   "case": "corner hit 35 g on UB4 alone, dir (-0.68 -0.68 -0.28)",
+   "kind": "corner hit",
+   "buckling": 0.199,
+   "stress": 0.07,
+   "ends": [
+    [
+     -68.68,
+     -68.68,
+     -4.53
+    ],
+    [
+     -20.09,
+     -20.09,
+     -15.53
+    ]
+   ],
+   "od": 3.0,
+   "id": 1.5,
+   "material": "carbon tube",
+   "bodies": [
+    "P2",
+    "core"
+   ]
+  },
+  "P3-CS3": {
+   "u": 0.197,
+   "check": "socket pull-out at P3",
+   "case": "corner hit 35 g on UB7 alone, dir (+0.94 +0.00 -0.34)",
+   "kind": "corner hit",
+   "buckling": 0.136,
+   "stress": 0.147,
+   "ends": [
+    [
+     68.33,
+     -68.33,
+     -4.54
+    ],
+    [
+     20.09,
+     -20.09,
+     -15.52
+    ]
+   ],
+   "od": 3.0,
+   "id": 1.5,
+   "material": "carbon tube",
+   "bodies": [
+    "P3",
+    "core"
+   ]
+  }
+ },
+ "parts": {
+  "node R0": {
+   "u": 0.265,
+   "check": "socket pull-out (R0-CR2)",
+   "case": "crash 35 g dir (+0.00 +0.00 +1.00) on UT0-UT2-UT4-UT6",
+   "kind": "crash",
+   "body": "R0",
+   "rods_peak": 0.915,
+   "sockets": 10
+  },
+  "node T0": {
+   "u": 0.167,
+   "check": "socket pull-out (T0-B1)",
+   "case": "corner hit 35 g on UB7 alone, dir (+0.94 +0.00 -0.34)",
+   "kind": "corner hit",
+   "body": "T0",
+   "rods_peak": 0.914,
+   "sockets": 6
+  },
+  "node T2": {
+   "u": 0.157,
+   "check": "socket pull-out (T2-M3)",
+   "case": "crash 35 g dir (+0.00 +0.00 +1.00) on UT0-UT2-UT4-UT6",
+   "kind": "crash",
+   "body": "T2",
+   "rods_peak": 0.91,
+   "sockets": 6
+  },
+  "node T4": {
+   "u": 0.157,
+   "check": "socket pull-out (M3-T4)",
+   "case": "crash 35 g dir (+0.00 +0.00 +1.00) on UT0-UT2-UT4-UT6",
+   "kind": "crash",
+   "body": "T4",
+   "rods_peak": 0.909,
+   "sockets": 6
+  },
+  "node T6": {
+   "u": 0.167,
+   "check": "socket pull-out (T6-B5)",
+   "case": "corner hit 35 g on UB7 alone, dir (+0.94 +0.00 -0.34)",
+   "kind": "corner hit",
+   "body": "T6",
+   "rods_peak": 0.915,
+   "sockets": 6
+  },
+  "node M1": {
+   "u": 0.035,
+   "check": "socket pull-out (T0-M1)",
+   "case": "crash 35 g dir (+0.00 +0.00 -1.00) on UB1-UB5-UB7-UB0-UB6-UB3-UB4-UB2",
+   "kind": "crash",
+   "body": "M1",
+   "rods_peak": 0.6,
+   "sockets": 4
+  },
+  "node M3": {
+   "u": 0.16,
+   "check": "socket pull-out (M3-T4)",
+   "case": "crash 35 g dir (+0.00 +0.00 +1.00) on UT0-UT2-UT4-UT6",
+   "kind": "crash",
+   "body": "M3",
+   "rods_peak": 0.643,
+   "sockets": 4
+  },
+  "node M5": {
+   "u": 0.035,
+   "check": "socket pull-out (M5-T6)",
+   "case": "crash 35 g dir (+0.00 +0.00 -1.00) on UB1-UB5-UB7-UB0-UB6-UB3-UB4-UB2",
+   "kind": "crash",
+   "body": "M5",
+   "rods_peak": 0.597,
+   "sockets": 4
+  },
+  "node M7": {
+   "u": 0.075,
+   "check": "socket pull-out (T6-M7)",
+   "case": "crash 35 g dir (+0.00 +0.00 -1.00) on UB1-UB5-UB7-UB0-UB6-UB3-UB4-UB2",
+   "kind": "crash",
+   "body": "M7",
+   "rods_peak": 0.338,
+   "sockets": 3
+  },
+  "node B1": {
+   "u": 0.215,
+   "check": "socket pull-out (T0-B1)",
+   "case": "corner hit 35 g on UB7 alone, dir (+0.94 +0.00 -0.34)",
+   "kind": "corner hit",
+   "body": "B1",
+   "rods_peak": 0.866,
+   "sockets": 8
+  },
+  "node B7": {
+   "u": 0.152,
+   "check": "socket pull-out (T0-B7)",
+   "case": "corner hit 35 g on UB7 alone, dir (+0.94 +0.00 -0.34)",
+   "kind": "corner hit",
+   "body": "B7",
+   "rods_peak": 0.583,
+   "sockets": 6
+  },
+  "node B0": {
+   "u": 0.302,
+   "check": "socket pull-out (P0-B0)",
+   "case": "corner hit 35 g on UB7 alone, dir (+0.94 +0.00 -0.34)",
+   "kind": "corner hit",
+   "body": "B0",
+   "rods_peak": 0.646,
+   "sockets": 4
+  },
+  "node B2": {
+   "u": 0.175,
+   "check": "socket pull-out (P1-B2)",
+   "case": "crash 35 g dir (+0.00 +0.00 +1.00) on UT0-UT2-UT4-UT6",
+   "kind": "crash",
+   "body": "B2",
+   "rods_peak": 0.385,
+   "sockets": 4
+  },
+  "node B3": {
+   "u": 0.191,
+   "check": "socket bending (M3-B3)",
+   "case": "corner hit 35 g on UB3 alone, dir (-0.92 +0.00 -0.38)",
+   "kind": "corner hit",
+   "body": "B3",
+   "rods_peak": 0.758,
+   "sockets": 9
+  },
+  "node B4": {
+   "u": 0.175,
+   "check": "socket pull-out (P2-B4)",
+   "case": "crash 35 g dir (+0.00 +0.00 +1.00) on UT0-UT2-UT4-UT6",
+   "kind": "crash",
+   "body": "B4",
+   "rods_peak": 0.386,
+   "sockets": 4
+  },
+  "node B5": {
+   "u": 0.216,
+   "check": "socket pull-out (T6-B5)",
+   "case": "corner hit 35 g on UB7 alone, dir (+0.94 +0.00 -0.34)",
+   "kind": "corner hit",
+   "body": "B5",
+   "rods_peak": 0.866,
+   "sockets": 8
+  },
+  "node B6": {
+   "u": 0.303,
+   "check": "socket pull-out (P3-B6)",
+   "case": "corner hit 35 g on UB7 alone, dir (+0.94 +0.00 -0.34)",
+   "kind": "corner hit",
+   "body": "B6",
+   "rods_peak": 0.647,
+   "sockets": 4
+  },
+  "motor pod 1": {
+   "u": 0.288,
+   "check": "socket pull-out (P0-B0)",
+   "case": "corner hit 35 g on UB7 alone, dir (+0.94 +0.00 -0.34)",
+   "kind": "corner hit",
+   "body": "P0",
+   "rods_peak": 0.551,
+   "sockets": 4
+  },
+  "motor pod 4": {
+   "u": 0.288,
+   "check": "socket pull-out (P3-B6)",
+   "case": "corner hit 35 g on UB7 alone, dir (+0.94 +0.00 -0.34)",
+   "kind": "corner hit",
+   "body": "P3",
+   "rods_peak": 0.552,
+   "sockets": 4
+  },
+  "motor pod 2": {
+   "u": 0.191,
+   "check": "socket pull-out (P1-B2)",
+   "case": "crash 35 g dir (+0.00 +0.00 +1.00) on UT0-UT2-UT4-UT6",
+   "kind": "crash",
+   "body": "P1",
+   "rods_peak": 0.385,
+   "sockets": 4
+  },
+  "motor pod 3": {
+   "u": 0.191,
+   "check": "socket pull-out (P2-B4)",
+   "case": "crash 35 g dir (+0.00 +0.00 +1.00) on UT0-UT2-UT4-UT6",
+   "kind": "crash",
+   "body": "P2",
+   "rods_peak": 0.386,
+   "sockets": 4
+  },
+  "core": {
+   "u": 0.327,
+   "check": "socket bending (B3-CQ)",
+   "case": "corner hit 35 g on UB3 alone, dir (-0.92 +0.00 -0.38)",
+   "kind": "corner hit",
+   "body": "core",
+   "rods_peak": 0.371,
+   "sockets": 13
+  },
+  "head frame": {
+   "u": 0.117,
+   "check": "socket bending (CH-HB)",
+   "case": "crash 35 g dir (+0.00 +0.00 +1.00) on UT0-UT2-UT4-UT6",
+   "kind": "crash",
+   "body": "head",
+   "rods_peak": 0.187,
+   "sockets": 3
+  },
+  "camera cradle": {
+   "u": 0.117,
+   "check": "socket bending (CH-HB)",
+   "case": "crash 35 g dir (+0.00 +0.00 +1.00) on UT0-UT2-UT4-UT6",
+   "kind": "crash",
+   "body": "head",
+   "rods_peak": 0.187,
+   "sockets": 3
+  }
+ },
+ "domes": {
+  "dome T0": {
+   "u": 0.721,
+   "travel_mm": 7.31,
+   "stroke_mm": 10.14,
+   "force_N": 248.7,
+   "case": "corner hit 35 g on UT0 alone, dir (+0.68 +0.68 +0.28)",
+   "kind": "corner hit",
+   "node": "node T0",
+   "contact": "UT0",
+   "check": "crush stroke used"
+  },
+  "dome T2": {
+   "u": 0.721,
+   "travel_mm": 7.31,
+   "stroke_mm": 10.14,
+   "force_N": 248.7,
+   "case": "corner hit 35 g on UT2 alone, dir (-0.68 +0.68 +0.28)",
+   "kind": "corner hit",
+   "node": "node T2",
+   "contact": "UT2",
+   "check": "crush stroke used"
+  },
+  "dome T4": {
+   "u": 0.721,
+   "travel_mm": 7.31,
+   "stroke_mm": 10.14,
+   "force_N": 248.7,
+   "case": "corner hit 35 g on UT4 alone, dir (-0.68 -0.68 +0.28)",
+   "kind": "corner hit",
+   "node": "node T4",
+   "contact": "UT4",
+   "check": "crush stroke used"
+  },
+  "dome T6": {
+   "u": 0.721,
+   "travel_mm": 7.31,
+   "stroke_mm": 10.14,
+   "force_N": 248.7,
+   "case": "corner hit 35 g on UT6 alone, dir (+0.68 -0.68 +0.28)",
+   "kind": "corner hit",
+   "node": "node T6",
+   "contact": "UT6",
+   "check": "crush stroke used"
+  },
+  "dome B0": {
+   "u": 0.817,
+   "travel_mm": 10.73,
+   "stroke_mm": 13.14,
+   "force_N": 248.9,
+   "case": "corner hit 35 g on UB0 alone, dir (+0.68 +0.68 -0.28)",
+   "kind": "corner hit",
+   "node": "node B0",
+   "contact": "UB0",
+   "check": "crush stroke used"
+  },
+  "dome B1": {
+   "u": 0.815,
+   "travel_mm": 10.46,
+   "stroke_mm": 12.84,
+   "force_N": 277.5,
+   "case": "corner hit 35 g on UB1 alone, dir (-0.00 +0.92 -0.38)",
+   "kind": "corner hit",
+   "node": "node B1",
+   "contact": "UB1",
+   "check": "crush stroke used"
+  },
+  "dome B2": {
+   "u": 0.999,
+   "travel_mm": 13.13,
+   "stroke_mm": 13.14,
+   "force_N": 5551.2,
+   "case": "crash 35 g dir (+0.00 +0.00 -1.00) on UB1-UB5-UB7-UB0-UB6-UB3-UB4-UB2",
+   "kind": "crash",
+   "node": "node B2",
+   "contact": "UB2",
+   "check": "crush stroke used"
+  },
+  "dome B3": {
+   "u": 0.812,
+   "travel_mm": 10.49,
+   "stroke_mm": 12.92,
+   "force_N": 277.4,
+   "case": "corner hit 35 g on UB3 alone, dir (-0.92 +0.00 -0.38)",
+   "kind": "corner hit",
+   "node": "node B3",
+   "contact": "UB3",
+   "check": "crush stroke used"
+  },
+  "dome B4": {
+   "u": 0.999,
+   "travel_mm": 13.13,
+   "stroke_mm": 13.14,
+   "force_N": 5551.2,
+   "case": "crash 35 g dir (+0.00 +0.00 -1.00) on UB1-UB5-UB7-UB0-UB6-UB3-UB4-UB2",
+   "kind": "crash",
+   "node": "node B4",
+   "contact": "UB4",
+   "check": "crush stroke used"
+  },
+  "dome B5": {
+   "u": 0.815,
+   "travel_mm": 10.46,
+   "stroke_mm": 12.84,
+   "force_N": 277.4,
+   "case": "corner hit 35 g on UB5 alone, dir (-0.00 -0.92 -0.38)",
+   "kind": "corner hit",
+   "node": "node B5",
+   "contact": "UB5",
+   "check": "crush stroke used"
+  },
+  "dome B6": {
+   "u": 0.817,
+   "travel_mm": 10.73,
+   "stroke_mm": 13.14,
+   "force_N": 248.9,
+   "case": "corner hit 35 g on UB6 alone, dir (+0.68 -0.68 -0.28)",
+   "kind": "corner hit",
+   "node": "node B6",
+   "contact": "UB6",
+   "check": "crush stroke used"
+  },
+  "dome B7": {
+   "u": 0.813,
+   "travel_mm": 10.55,
+   "stroke_mm": 12.98,
+   "force_N": 260.9,
+   "case": "corner hit 35 g on UB7 alone, dir (+0.94 +0.00 -0.34)",
+   "kind": "corner hit",
+   "node": "node B7",
+   "contact": "UB7",
+   "check": "crush stroke used"
+  }
+ }
+}

@@ -29,7 +29,7 @@ from duet.lib import materials as MATS                         # noqa: E402
 from duet.lib.design import _drop_null_shells                  # noqa: E402
 from duet.overseer import design as DS                         # noqa: E402
 
-OUT = os.path.join(HERE, "coupons")
+OUT = os.path.join(HERE, "coupons_row27")     # retired set (row 27 mounts); the current set is duet/overseer/elec_coupons.py -> coupons/
 BUILD = HERE                                                    # the build folder (assembly + meshes/); --from <dir> --out <dir> to test
 ASSEMBLY = os.path.join(BUILD, "overseer_duet.assembly.json")    # a scratch build without touching the repo's files
 SCREWS_RES = os.path.join(ROOT, "duet", "results", "overseer_screws.json")
