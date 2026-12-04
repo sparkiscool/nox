@@ -876,11 +876,14 @@ def bridge_gaps(S, orig, gap_max=2.0, reach=4.0, pitch=0.2, min_mm3=20.0):
     ps = [q for q in (U(S.drawn) - C).decompose() if q.volume() >= min_mm3]
     O = orig - C
     adds, rows = [], []
-    for a, b in itertools.combinations(ps, 2):
+    bbs = [np.asarray(q.bounding_box(), float) for q in ps]
+    for i, j in itertools.combinations(range(len(ps)), 2):
+        a, b, ba, bb = ps[i], ps[j], bbs[i], bbs[j]
+        if np.any(np.maximum(ba[:3], bb[:3]) - np.minimum(ba[3:], bb[3:]) >= gap_max):
+            continue                                                    # boxes apart by gap_max: no gap under it
         g = float(a.min_gap(b, gap_max))
         if g >= gap_max:
             continue
-        ba, bb = np.asarray(a.bounding_box(), float), np.asarray(b.bounding_box(), float)
         lo = np.maximum(ba[:3], bb[:3]) - g - reach - 1.0; hi = np.minimum(ba[3:], bb[3:]) + g + reach + 1.0
         if np.any(hi <= lo):
             continue
@@ -1211,8 +1214,8 @@ def main():
             symmetrise_core(S)
         # nothing of the keep-outs may eat a drawn interface: keep-outs less the drawn (bores stay)
         S.keep = [U(S.keep) - U([d for d in S.drawn])]
-        if V7 and key != "core":
-            bridge_gaps(S, orig)
+        if V7 and key != "core":                          # not the core: bridged at 2.5 its drawn took 4.3 cm3 more and the wall
+            bridge_gaps(S, orig)                          # repair 15.6 (4.5 before), drawn 76.1 cm3 over the part's 65.5 (4 Dec)
         if V7 and key == "core":
             repair_walls(S, orig=orig)
         od = os.path.join(out0, key)
