@@ -2,8 +2,8 @@
 
   python3 duet/overseer/topo_swap.py [--pass pass1] [--gate-index] [--no-tests]
 
-Per part in topo_prep.run_parts: the newest accepted full run of that pass (duet/overseer/topo_runs/<part>/<pass>/summary.json
-"accepted"; --gate-index also takes one whose gate and 2.0 wall pass and whose index is no worse than the drawn part's at any mass)
+Per part in topo_prep.run_parts: the lightest accepted full run of that pass (duet/overseer/topo_runs/<part>/<pass>[_<tag>]/summary.json
+"accepted" and no heavier than the drawn part; --gate-index also takes one whose gate and 2.0 wall pass and whose index is no worse than the drawn part's at any mass)
 gives <part>_print.stl, which goes into the manifest as the part's mesh with a pose (drone = pose @ print). A mirror twin
 (topo_prep.TWIN_OF "mirror": T4 to T7, B5, pods 3 and 4) gets its own print file: the base's drone-pose result mirrored in y, laid
 on the bed in the twin's own print orientation; a pose twin (B4, B6, CMR) takes the base's file with its manifest pose. Mass is the
@@ -31,13 +31,24 @@ ENV = dict(os.environ, OMP_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1", MKL_NUM_TH
 
 
 def pick(part, pas, gate_index):
-    d = os.path.join(RUNS, part, pas); f = os.path.join(d, "summary.json")
-    if not os.path.exists(f):
-        return None
-    s = json.load(open(f))
-    ok = s.get("accepted") or (gate_index and s.get("gate", {}).get("gate", {}).get("ok") and s.get("gate", {}).get("wall2", {}).get("ok")
-                               and s.get("worst_topo") is not None and s.get("worst_drawn") is not None and s["worst_topo"] <= s["worst_drawn"] + 1e-9)
-    return (d, s) if ok and os.path.exists(os.path.join(d, f"{part}_print.stl")) else None
+    """the accepted full runs of the pass, <pass> (equal mass) or <pass>_<tag> (lighter: x 0.4 to 0.8 generated volume), no heavier
+    than drawn: the lightest one whose worst index is 1 or under, else the lightest"""
+    runs = []
+    for d in sorted(os.path.join(RUNS, part, x) for x in (os.listdir(os.path.join(RUNS, part)) if os.path.isdir(os.path.join(RUNS, part)) else [])
+                    if (x == pas or x.startswith(pas + "_")) and not x.endswith("_smoke") and "_smoke_" not in x and x != pas + "_layout"):
+        f = os.path.join(d, "summary.json")
+        if not os.path.exists(f):
+            continue
+        s = json.load(open(f))
+        ok = s.get("accepted") or (gate_index and s.get("gate", {}).get("gate", {}).get("ok") and s.get("gate", {}).get("wall2", {}).get("ok")
+                                   and s.get("worst_topo") is not None and s.get("worst_drawn") is not None and s["worst_topo"] <= s["worst_drawn"] + 1e-9)
+        # DEFAULT: never heavier than the drawn part (V2's cost is its mass; alternative: take a stronger, heavier run)
+        ok = ok and s.get("mass_topo_g") is not None and s.get("mass_drawn_g") is not None and s["mass_topo_g"] <= s["mass_drawn_g"] + 1e-9
+        if ok and os.path.exists(os.path.join(d, f"{part}_print.stl")):
+            runs.append((d, s))
+    # DEFAULT: the lightest run that holds its cases (worst index 1 or under); if none holds, the lightest (alternative: always the lightest)
+    holds = [r for r in runs if r[1]["worst_topo"] <= 1.0]
+    return min(holds or runs, key=lambda r: r[1]["mass_topo_g"]) if runs else None
 
 
 def on_bed(drone_mesh, print_down):

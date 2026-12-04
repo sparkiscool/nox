@@ -1,0 +1,55 @@
+{
+ "part": "carrier",
+ "name": "pack carrier",
+ "pas": "pass1",
+ "tag": "g60",
+ "gen_scale": 0.6,
+ "smoke": false,
+ "h": 2.5,
+ "backend": "direct",
+ "caps": {
+  "min_stage": 8,
+  "max_stage": 20,
+  "hold_stage": 20
+ },
+ "time_limit_s": 10800.0,
+ "gen_cm3": 20.51,
+ "setup_hash": "4954633c22f0",
+ "fmm_path": "scipy_edt_fallback",
+ "factor": "splu (scipy; pypardiso not installed)",
+ "print_down_drone": [
+  0.0,
+  1.0,
+  0.0
+ ],
+ "status": null,
+ "fail": null,
+ "engine_solid_ok": false,
+ "mass_drawn_g": 79.68,
+ "mass_engine_g": 64.57,
+ "worst_topo": 16.176,
+ "worst_topo_case": "corner hit 35 g on XB3 alone, dir (-0.96 -0.00 -0.28)",
+ "worst_drawn": 20.683,
+ "worst_drawn_case": "landing tilt20 az315 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4: 97.6 cm (moment_j: CMB-KL-)",
+ "total_s": 2036,
+ "peak_gb": 1.708648,
+ "peak_rss_gb": 3.57,
+ "iterations": 0,
+ "gate": {
+  "gate": {
+   "ok": false,
+   "line": "/home/user/nox/.claude/worktrees/agent-a48e6d52963615620/duet/overseer/topo_runs/carrier/pass1_g60/carrier.stl FAIL {'bodies_plain': 9, 'bodies_eroded': 9, 'eroded_volumes_mm3': [20212.9, 7954.9, 1454.5, 1187.7, 410.1, 410.0], 'necks': [{'neck_under_mm': 1.8, 'blob_thick_mm': 14.4, 'joint_mm2': 0.0, 'blob_mm3': 7954.9, 'at': [-155.8, -58.7, -40.7]}, {'neck_under_mm': 1.8, 'blob_thick_mm': 3.5, 'joint_mm2': 0.0, 'blob_mm3': 408.7, 'at': [-156.9, -85.1, -25.6]}, {'neck_under_mm': 1.8, 'blob_thick_mm': 3.5, 'joint_mm2': 0.0, 'blob_mm3': 410.1, 'at': [-156.9, -85.1, 25.7]}, {'neck_under_mm': 1.8, "
+  },
+  "wall2": {
+   "ok": false,
+   "line": "/home/user/nox/.claude/worktrees/agent-a48e6d52963615620/duet/overseer/topo_runs/carrier/pass1_g60/carrier.stl FAIL {'bodies_plain': 9, 'bodies_eroded': 9, 'eroded_volumes_mm3': [18522.6, 7257.4, 1274.8, 991.2, 282.0, 281.3], 'necks': [{'neck_under_mm': 1.8, 'blob_thick_mm': 14.4, 'joint_mm2': 0.0, 'blob_mm3': 7954.9, 'at': [-155.8, -58.7, -40.7]}, {'neck_under_mm': 1.8, 'blob_thick_mm': 3.5, 'joint_mm2': 0.0, 'blob_mm3': 408.7, 'at': [-156.9, -85.1, -25.6]}, {'neck_under_mm': 1.8, 'blob_thick_mm': 3.5, 'joint_mm2': 0.0, 'blob_mm3': 410.1, 'at': [-156.9, -85.1, 25.7]}, {'neck_under_mm': 1.8, '"
+  }
+ },
+ "print_extent_mm": [
+  117.0,
+  53.9,
+  137.7
+ ],
+ "mass_topo_g": 63.52,
+ "accepted": false
+}

@@ -53,8 +53,19 @@ TWIN_OF = {"node T7": ("node T0", "mirror"), "node T6": ("node T1", "mirror"), "
            "node B4": ("node B2", "mirror"), "node CMR": ("node CML", "mirror"),
            "motor pod 4": ("motor pod 1", "mirror"), "motor pod 3": ("motor pod 2", "mirror")}
 HIS = ("flow clip", "motor plate")            # his mounts as he drew them: not run
+CHUNK_ROOM = ("node RC",)   # nodes that take the bodies' room (the part's own 30 mm chunks grown 3), not the star room along their rods: RC's
+# star room left 1,688 of its 1,844 cells joined to no support and three drawn bodies with no room on their surface (4 Dec)
 BODY = {"core": "core", "head mount": "head", "pack carrier": "carrier"}
-H = dict(core=2.5, head=1.6, carrier=1.6, rearstop=1.0, pod1=1.2, pod2=1.2, CMB=1.2, RC=1.2)   # mm per cell (DEFAULT, the smokes set it)
+H = dict(core=2.5, head=2.5, carrier=2.5, RC=1.3)   # mm per cell (DEFAULT; RC: its chunk room at 2.3 kept 1,064 design cells); every other part h_of(): its room over ROOM_CELLS cells, 1.0 at
+# least, 0.05 steps
+ROOM_CELLS = 10000       # E: the direct solve's memory goes with the room's cells, not the grid's: B1 at h 1.0 (50,160 mm3 of room,
+# 200,704 grid cells) held 7.7 GB when the box killed it, the core at 2.5 (34,700 room cells) 3.0 GB; and the time: B1 at h 1.3 (22,800
+# room cells, a 5-cell filter) took 160 to 470 s an iteration on a shared box, the core at 2.5 55 s. 10,000 room cells: h 1.0 to 2.3
+# on the nodes and pods (the Scout's nodes ran at 1.1 to 2.0), every member still 6.25 mm or more (the gate's erosion rule)
+
+
+def h_of(key, env_mm3):
+    return H.get(key) or max(1.0, float(np.ceil((env_mm3 / ROOM_CELLS) ** (1 / 3) * 20 - 1e-9) / 20))
 
 
 def key_of(name):
@@ -310,7 +321,10 @@ def part_setup(D, A, name, key, cases, keep_all, swap, rods_all, solids, hold):
         if pn != name:
             continue
         bb = np.asarray(solids[nm].bounding_box(), float)
-        patch = orig ^ box(bb[:3] - SKIN, bb[3:] + SKIN)
+        if "strap" in nm:      # a strap wraps the part: its box holds the part's whole section there (the carrier's light run hung
+            patch = orig ^ nudged(solids[nm], SKIN)     # that skin's ends on 3 mm necks), so only the part within SKIN of the strap
+        else:
+            patch = orig ^ box(bb[:3] - SKIN, bb[3:] + SKIN)
         if patch.is_empty():
             continue
         S.drawn.append(patch)
@@ -327,7 +341,7 @@ def part_setup(D, A, name, key, cases, keep_all, swap, rods_all, solids, hold):
         held[bat] = (S.region(f"held {bat}", patch), float(next(r["mass_g"] for r in D.parts if r["name"] == bat)))
         S.notes.append("support: the bond to the carrier's aft bar (its material within 0.8 of the carrier); the pack's push back on "
                        "the posts (its x component only)")
-    if name.startswith(("node ", "motor pod")):
+    if name.startswith(("node ", "motor pod")) and name not in CHUNK_ROOM:
         c = np.asarray(D.nodes[nodes[0]]["p"], float)
         S.env = U([star_room(G, c, {q["nm"]: q for q in socks}, S.drawn), U(S.drawn)]) if socks else U([chunk_room(orig), U(S.drawn)])
     else:
@@ -463,7 +477,7 @@ def main():
         js = write(S, od)
         to_tm(xf(orig, S.R)).export(os.path.join(od, "orig.stl"))
         js["orig_mm3"] = round(float(orig.volume()), 1)
-        js["h"] = H.get(key, 1.0)
+        js["h"] = h_of(key, js["env_mm3"])
         json.dump(js, open(os.path.join(od, "setup.json"), "w"), indent=1)
         summary[key] = dict(name=name, cases=len(js["cases"]), support=js["support"], drawn_mm3=js["drawn_mm3"], env_mm3=js["env_mm3"],
                             orig_mm3=js["orig_mm3"], case_names=[c["name"][:70] for c in js["cases"]], s=round(time.time() - t1, 1))

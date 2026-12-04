@@ -19,10 +19,14 @@ def solid_all(A):
         if not p.get("printed") or not p.get("mesh") or p["mesh"] in seen or not p.get("material", "").startswith(("pctg", "tpu")):
             continue
         seen.add(p["mesh"])
-        r = subprocess.run([sys.executable, os.path.join(ROOT, "nox", "solid_check.py"), p["mesh"]], capture_output=True, text=True, cwd=ROOT)
-        out = (r.stdout + r.stderr).strip().splitlines()
-        ok = any("PASS" in ln for ln in out) and not any("FAIL" in ln for ln in out)
-        rows.append(dict(part=p["name"], mesh=os.path.relpath(p["mesh"], ROOT), verdict="PASS" if ok else "FAIL", last=out[-1][:160] if out else ""))
+        for _ in range(3):        # a check the box killed (no verdict line: the core's, with another job's memory) runs again
+            r = subprocess.run([sys.executable, os.path.join(ROOT, "nox", "solid_check.py"), p["mesh"]], capture_output=True, text=True, cwd=ROOT)
+            out = [ln for ln in r.stdout.strip().splitlines() if " PASS " in ln or " FAIL " in ln]
+            if out:
+                break
+        ok = bool(out) and r.returncode == 0 and " PASS " in out[-1]
+        rows.append(dict(part=p["name"], mesh=os.path.relpath(p["mesh"], ROOT), verdict="PASS" if ok else ("FAIL" if out else "NO VERDICT"),
+                         rc=r.returncode, last=(out[-1] if out else (r.stderr.strip().splitlines() or [""])[-1])[:160]))
     return rows
 
 

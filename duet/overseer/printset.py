@@ -37,8 +37,8 @@ def sheet(out, cols=6, px=240):
     im = Image.new("RGB", (W, H), (255, 255, 255)); dr = ImageDraw.Draw(im)
     for i, r in enumerate(rows):
         x, y = (i % cols) * px, (i // cols) * (px + 34)
-        p = Image.open(os.path.join(ROOT, r["preview"])).convert("RGB").resize((px, px))
-        im.paste(p, (x, y))
+        p = Image.open(os.path.join(ROOT, r["preview"])).convert("RGBA").resize((px, px))
+        im.paste(p, (x, y), p)                     # its alpha as the mask: the part on white
         dr.text((x + 6, y + px + 2), f'{os.path.basename(r["file"])[:34]} x{r["qty"]}', fill=(20, 20, 20))
         dr.text((x + 6, y + px + 17), f'{r["grams"]:.1f} g {r["material"]} solid {r["solid"]}', fill=(20, 110, 40) if r["solid"] == "PASS" else (180, 30, 30))
     f = os.path.join(OUT, "previews", "_sheet.png")

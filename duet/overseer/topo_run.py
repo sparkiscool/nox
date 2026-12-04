@@ -39,9 +39,13 @@ def main():
     ap.add_argument("--time-limit", type=float, default=2 * 3600)
     ap.add_argument("--set", action="append", default=[])
     ap.add_argument("--tag", default="")
+    ap.add_argument("--gen-scale", type=float, default=1.0, help="x the default generated volume: under 1 a lighter part than drawn, "
+                    "kept only if its worst case is still no higher than the drawn part's (the 'light' runs, DEFAULT 0.7)")
+    ap.add_argument("--rebuild-from", help="a run folder whose density.npz (a finished layout of this setup) is built and checked again, "
+                    "the layout not rerun (topo.run.rebuild): the core's layout finished and its build was killed by the box (4 Dec)")
     a = ap.parse_args()
     from topo import Settings, optimise
-    from topo.run import parse_sets, Tee
+    from topo.run import parse_sets, Tee, rebuild
     from topo import build as B
     sd = os.path.join(HERE, "topo", a.pas, a.part)
     out = os.path.join(HERE, "topo_runs", a.part, a.pas + ("_smoke" if a.smoke else "") + (("_" + a.tag) if a.tag else ""))
@@ -59,8 +63,8 @@ def main():
         p0 = setup(h)                 # the room for a node or pod and 3 % for the big parts
         solid_mm3 = float(p0.solid.sum()) * h ** 3; room_mm3 = float(p0.design.sum()) * h ** 3
         frac = 0.03 if a.part in BIG else 0.1
-        gen = round(max(js["orig_mm3"] - solid_mm3, frac * room_mm3) / 1000.0, 2)
-        log(f"gen: drawn part {js['orig_mm3']:.0f} mm3, interfaces {solid_mm3:.0f}, room {room_mm3:.0f} -> {gen} cm3")
+        gen = round(a.gen_scale * max(js["orig_mm3"] - solid_mm3, frac * room_mm3) / 1000.0, 2)
+        log(f"gen: drawn part {js['orig_mm3']:.0f} mm3, interfaces {solid_mm3:.0f}, room {room_mm3:.0f}, x {a.gen_scale} -> {gen} cm3")
         del p0
     base = dict(audit="warn", backend="direct")
     if not a.smoke:
@@ -94,7 +98,11 @@ def main():
     max_worst = max(0.5, float(drawn["worst"] or 0.0)) if drawn.get("worst") else 1.0
     t0 = time.time()
     try:
-        res = optimise(setup, h, gen, out, js["key"], settings=s, coarse=True, git=False, log=log, extra=extra, max_worst=max_worst)
+        if a.rebuild_from:
+            res = rebuild(setup, h, gen, os.path.join(ROOT, a.rebuild_from) if not os.path.isabs(a.rebuild_from) else a.rebuild_from,
+                          out, js["key"], settings=s, log=log, extra=dict(extra, rebuilt_from_run=a.rebuild_from))
+        else:
+            res = optimise(setup, h, gen, out, js["key"], settings=s, coarse=True, git=False, log=log, extra=extra, max_worst=max_worst)
     except Exception as e:                                        # noqa: BLE001
         import traceback
         res = dict(name=js["key"], status="refused", fail=f"{type(e).__name__}: {str(e)[:2000]}", solid_ok=False, mass_g=None,
@@ -103,7 +111,7 @@ def main():
         json.dump(res, open(os.path.join(out, "result.json"), "w"), indent=1, default=str)
     stl = os.path.join(out, f"{js['key']}.stl")
     peak = round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1e6, 2)
-    summ = dict(part=a.part, name=js["name"], pas=a.pas, smoke=a.smoke, h=h, backend=s.backend, caps=dict(min_stage=s.min_stage,
+    summ = dict(part=a.part, name=js["name"], pas=a.pas, tag=a.tag, gen_scale=a.gen_scale, smoke=a.smoke, h=h, backend=s.backend, caps=dict(min_stage=s.min_stage,
                 max_stage=s.max_stage, hold_stage=s.hold_stage), time_limit_s=a.time_limit, gen_cm3=gen, setup_hash=shash,
                 fmm_path=B.FMM_PATH, factor=factor, print_down_drone=js["print_down_drone"], status=res.get("status"), fail=res.get("fail"),
                 engine_solid_ok=res.get("solid_ok"), mass_drawn_g=round(js["orig_mm3"] * RHO * 1e-3, 2), mass_engine_g=res.get("mass_g"),
