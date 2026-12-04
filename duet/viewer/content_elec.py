@@ -17,9 +17,9 @@ FOLDER = "noxen/duet/coupons/overseer"
 
 # every mount against the V1 Overseer (duet/overseer/NOTES.md "Electronics layout and fit coupons")
 MOUNTS = [
-    ["FC stack", "your 4 x M3 x 30 studs, standoff nut, nylon nuts", "square to the core, not 45 deg; 10 mm standoffs over the power board", "01"],
+    ["FC stack", "your 4 x M3 x 30 studs, standoff nut, nylon nuts", "square to the core, not 45 deg; 10 mm standoffs over the power board; nuts by a 5.5 nut driver up to 48 mm long", "01"],
     ["Power board", "keep-out 60 x 60 x 10 (E) on the 30.5 pattern", "new, bigger round the edges (not on hand)", "01"],
-    ["Pi 5", "your Ø7 posts, M2.5 self-tap from above", "same; Ø7 driver holes in the shelf above", "02"],
+    ["Pi 5", "your Ø7 posts, M2.5 self-tap from above", "turned, on 8.5 mm posts; USB and network reach a window in the front wall", "02"],
     ["Cameras (3)", "your Ø12 bosses with M2.5 heat-set inserts", "same mount; the side pair 41 mm back, out of the L2's view", "03"],
     ["Unitree L2", "your seat: Ø16 bosses on Ø51, tilt 15, roll 180", "same seat; 60 mm further back so the cage can close round it", "04"],
     ["Flow MTF-02P", "your clip v1 on 2 x M3 into Ruthex inserts", "same", "05, 05b"],
@@ -48,17 +48,22 @@ def main():
     items = J if isinstance(J, list) else (J.get("coupons") or [])
     m = L.get("mass") or {}
     total = m.get("total_g") or m.get("mass_g") or 2146.5
+    v1 = float(m.get("row27_total_g") or 2168.7)
+    v2 = float(json.load(open(os.path.join(ROOT, "duet/results/overseer_duet_topo_landing.json")))["mass_g"])
+    cg = 0.58  # duet/overseer/NOTES.md, topology recheck (topo_check), E
     ok = "every check passes" if L.get("all_ok") else "some checks fail (" + "; ".join(map(str, L.get("failures") or []))[:200] + ")"
     lay = dict(
         title=T_LAY, wide=True,
         svg=img(LAYPNG, "Overseer V2 electronics: top, side and front, and the core up close", 1400),
         text=(f"Every electronic sits on the mount your V1 Overseer uses, arranged round V2's core, and {ok} (C): every gap 2 mm or "
-              f"more, every part outside the prop wash, every screw with a straight driver path. {total:.1f} g, 22 g lighter. The centre "
-              "of gravity moved 9.6 mm aft with the L2, so the pack moves forward when the rods are redone."),
+              f"more, every part outside the prop wash, every screw reachable (90 of 90). The core sits 10 mm higher so the balanced pack's "
+              f"front tucks under its floor (DEFAULT; the other way is the L2 and nose about 75 mm further forward), and the Pi is "
+              f"turned so its USB and network ports reach a window in the front wall. Centre of gravity {cg:.2f} mm off the thrust centre with the pack in (E). V2 weighs {v2:.1f} g against "
+              f"{v1:.1f} g for V1 (E): the cage research's feet, tops and deeper sockets."),
         headers=["Part", "Mount", "Against V1", "Coupon"], rows=MOUNTS,
         list=[
-            "L2 inside the cage: closing the cage round it needs one node in its view. The least nose found is 4 thin rods to one tip "
-            "130 to 150 mm ahead: about 3 % of its view blocked (E), against 7.2 % on the last build (measured). The cage research sets the final rods.",
+            "L2 inside the cage: 5.48 % of its view blocked (E), against 7.2 % on the last build (measured). A three-rod nose gets "
+            "2.7 % but puts two 3 mm rods through the front props' discs, so today's nose stays; still open.",
             "Lights: a switch on the 12 V line feeds both strips (DEFAULT). The other way is a switched output on the FC, if it has one.",
             "Your calls, each with the default in use: a 4-in-1 ESC on the power board (or 4 single ESCs on the arms); 3 cameras (V1 has 2); "
             "V2's straps and the 5200 pack (or your latch and the 6000); side cameras 60 deg out (yours 45); FC to Pi by USB (or a UART).",

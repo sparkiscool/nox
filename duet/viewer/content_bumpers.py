@@ -63,8 +63,17 @@ def drop(L):
     return (f"{float(whole[-1]):.1f} m whole" if whole else "") + (", breaks at " + f"{float(br[0]):.1f} m" if br else "")
 
 
+def os_v2():
+    L = json.load(open(os.path.join(ROOT, "duet/results/overseer_duet_topo_landing.json")))["summary"]
+    K = json.load(open(os.path.join(ROOT, "duet/results/overseer_os1_crash.json")))
+    return (f"On the Overseer V2 frame as built now (one landing model for both drones, landing.py): lands {L['worst_cm']:.1f} cm "
+            f"worst, one foot first at 30 deg (the core socket on the B1 tie), flat {L['flat_cm']:.0f} cm, 20 deg tilt "
+            f"{L['tilt20_min_cm']:.0f} cm; crash worst {K['worst_cm']:.1f} cm nose on (F). V1 lands 35.4 cm (the pack strap).")
+
+
 def main():
     C = json.load(open(P))
+    OS_V2 = os_v2()
     R = json.load(open(os.path.join(ROOT, D, "results.json")))["drones"]
     ov = C.get("overnight") or {"lede": "", "groups": []}
     ov["groups"] = [g for g in ov.get("groups", []) if not str(g.get("title", "")).startswith(PRE)]
@@ -83,7 +92,7 @@ def main():
              f'{L["plain"]["flat"]:.0f}', f'{L["plain"]["tilt"]:.0f}', drop(L["plain"])],
         ]
         rel = x["release_N_E"]["tau 4 MPa"]
-        top = (f'Top (4): hex column, {g["T"]:.2f} g, {pr["T"]:.0f} mm proud; crash worst {K["T"]["worst_cm"]:.0f} cm against '
+        top = (f'Top ({4 if dr == "scout" else 8}): hex column, {g["T"]:.2f} g, {pr["T"]:.0f} mm proud; crash worst {K["T"]["worst_cm"]:.0f} cm against '
                f'{K["S0"]["worst_cm"]:.0f} today, top {K["T"]["top_cm"]:.0f} against {K["S0"]["top_cm"]:.0f} (F). The plain dome top '
                + ("fails the top case." if dr == "scout" else "fails the nose crash."))
         hold = (f"Held by one M3 into a heat-set insert, a washer and a solid TPU shelf: lets go at about {rel:.0f} N (E), against about "
@@ -107,14 +116,14 @@ def main():
         list=[
             "Shape before density: a hex core printed upright crushes at one flat force over its whole stroke, so it takes the most "
             "energy per gram under the force that cracks a joint. That beat every plain gyroid dome on both drones.",
-            f"Scout set {39.7:.1f} g against {44.8:.1f} g for the plainest domes that meet the targets; Overseer {73.3:.1f} g against "
-            f"{80.2:.1f} g for plain domes that still miss them (E).",
-            "Whole drone against today: Scout +2.8 g, Overseer +29.4 g (F). Most of it is the stronger hold: M3 screws, washers and "
-            "the Overseer plates.",
+            f"Scout set {39.7:.1f} g against {44.8:.1f} g for the plainest domes that meet the targets; Overseer {96.2:.1f} g with 8 tops "
+            f"against {102.6:.1f} g for plain domes that still miss them (E). Tops on all 8 Overseer top nodes is the DEFAULT; 4 tops "
+            f"would be {73.3:.1f} g, about 23 g lighter, and crash the same worst case (45.9 cm, F) but take side hits worse.",
+            "Bumpers against today's domes: Scout +2.8 g, Overseer +52 g with 8 tops (+29 with 4) (E). Most of it is the stronger "
+            "hold: M3 screws, washers and the Overseer plates.",
             "Three numbers below today: Scout tilt 131 against 143 cm and Overseer tilt 58 against 60 cm, both still above each "
             "drone's worst case; Overseer top 99 against 107 cm, not the governing case.",
-            "Overseer at 1.0 m flat: the rim rods between the back bottom nodes crack with any foot, and the nose crash ends at the "
-            "pack strap. Those are frame and pack limits, worked in the Overseer rods now.",
+            OS_V2,
             "Foaming TPU: the same file comes out about 3 % lighter but lands worse in the model (E). Print the drop coupon first; "
             "swap only if it beats the TPU 95A foot.",
         ]))
@@ -127,8 +136,8 @@ def main():
             "to read the crush. The expected crush for each height is in the README.",
             "TPU 95A: dry 70 C 8 h, 0.2 mm, 1 wall, honeycomb infill at each part's density, the solid modifier at 100 %, crown up as "
             "saved, no supports. Overseer feet and tops: a pause at the 6.6 mm layer to drop the plate in.",
-            "The sets fit the new node faces, which the Scout and Overseer frames are getting now; the Overseer numbers are rerun "
-            "on its new frame when it lands.",
+            "The sets fit the new node faces. The Overseer V2 frame carries them now; the table's numbers are the shape study on the "
+            "branch frame, and the V2 numbers are in the line above.",
         ],
         note=f"Settings, coupons and the slicing prompt: {D}/README.md. Every print file passes the solid check (20 of 20, modifiers included)."))
     ov["groups"][0:0] = cards
