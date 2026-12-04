@@ -20,7 +20,7 @@ The idea, three parts:
 Prop plane z 0 (the swept band +-4), x nose, y left. Every cage rod's surface stays CLR mm from every swept band.
 Run: python3 -m duet.scout.design  (from /home/user/nox) -> duet/scout/scout_duet.assembly.json, .frame.json, meshes/
 """
-import os, sys, json
+import os, re, sys, json
 import numpy as np
 from scipy.spatial import Delaunay, ConvexHull
 
@@ -121,7 +121,9 @@ LADDER = ("slim_nodes", "cage_v2", "light_parts", "cage_tune", "carbon_tube", "f
           "bumper_s2",                                       # Spark 3 Dec: the bumper study's pick, a centre M2 screw (WEIGHT.md "Bumpers")
           "floor_domes",                                     # the structure review (3 Dec): floor domes R 21, 20 % (WEIGHT.md "Structure review")
           "arm_rear",                                        # the review's setup changes drawn (3 Dec): arm sockets 13, rear bars 12 x 12 (WEIGHT.md "Arm sockets and rear bars")
-          "rods_back")                                       # Spark 3 Dec: carbon back wherever it is lighter than the printed bar (WEIGHT.md "Rods back where lighter")
+          "rods_back",                                       # Spark 3 Dec: carbon back wherever it is lighter than the printed bar (WEIGHT.md "Rods back where lighter")
+          "deep_sockets",                                    # Spark 4 Dec: landing v2, deeper landing sockets, PCTG on the landing path (WEIGHT.md "Landing v2")
+          "face_domes")                                      # Spark 4 Dec: landing v2, raised faces and full uncut domes on M3 inserts (WEIGHT.md "Landing v2")
 STEPS = set(LADDER[:int(os.environ.get("DUET_LADDER", len(LADDER)))])
 if "slim_nodes" in STEPS:                          # the least wall the print rule allows round every socket bore
     P.update(SOCKET_WALL=2.0)
@@ -418,6 +420,42 @@ if "rods_back" in STEPS:
             P["FLOOR_TUBES"] = tuple(t for t in P["FLOOR_TUBES"] if set(t) not in ({"B3", "CQ"}, {"B3", "CQr"}))
         elif float(RB["cq"]) != 18.0:
             P["CORE_TIE_DEPTH"] = {"B3-CQ": float(RB["cq"]), "B3-CQr": float(RB["cq"])}
+# Landing v2 (step 24, Spark 4 Dec: "okay lets use those designs for the new v2 for both drones, keep in mind we need to stay as
+# conpact and lightweight as possible still"; "right now i think all of the damage has come from hard landings"): the bumper
+# research's pick (project folder duet/bumper-research, README "The pick", 4 Dec). Every socket on the landing path 1.5 x deeper
+# with a 3.0 wall (the Hard rule's boss wall): every member with an end on the bottom ring, the cage-to-core ties and the motor
+# arms (3 mm 9 to 13.5 and 10 to 15, 6 x 4 18 to 27; the core's arm sockets 13 to 19.5 and its CQ sockets 20 to 30). The socket
+# starts stay where they were, so each collar reaches 1.5 x further along its rod: the rod's cut (bottom to bottom) and the
+# cage's outer size are unchanged, the bonded length grows. PCTG on every landing-path node: the pods (PCTG-CF since step 9)
+# hold the floor rods and the arms, so they go to PCTG (PCTG-CF is weak across layers, the research's rule)
+LAND_DEPTH, LAND_WALL = 1.5, 3.0
+_LV = dict(kv.split("=") for kv in filter(None, os.environ.get("DUET_LAND", "").split(",")))   # a variant: wall=2.0,depth=1.25
+LAND_DEPTH, LAND_WALL = float(_LV.get("depth", LAND_DEPTH)), float(_LV.get("wall", LAND_WALL))
+MIN_EXPOSED = 6.0                                 # DEFAULT: bare rod kept between a member's two collars (a short tie's sockets
+                                                  # deepen only as far as that leaves: R0-CR0, B3-CQ, B3-CQr)
+DEEP = "deep_sockets" in STEPS
+if DEEP:
+    P["ARM_CORE_DEPTH"] = LAND_DEPTH * float(P.get("ARM_CORE_DEPTH") or 10.0)
+    if P.get("CORE_TIE_DEPTH"):
+        P["CORE_TIE_DEPTH"] = {k: LAND_DEPTH * float(v) for k, v in P["CORE_TIE_DEPTH"].items()}
+    P["POD_MAT"] = "pctg"
+# Raised faces (step 25, the same pick, README "The pick" 1 and "Bumpers"): every bumpered node (four top, eight feet) gets a
+# raised PCTG face beside its socket collars: a 45 deg dish (a flat floor r 6.5, a 45 deg cone up to the face edge r 8.5, 2.0
+# over the floor), a Ruthex M3 insert under the floor (3.0 wall) and a PCTG washer ring on the floor; on it a full uncut dome
+# (no slots) that prints crown up on its flat bottom, held by an M3 x 8 button head through a 12 x 1 washer. The dish, insert
+# and ring are the bumper worker's spec v2 (duet/bumpers/interface.json, b0be70a8); duet/scout/faces.py draws them.
+# FACE_MODE (DUET_FACE): "chosen" (DEFAULT) the floor heights picked for the Scout on the first spec (4 Dec: top 1.5, feet 3.25,
+# B1 and B5 3.75 over the node centre, the least proud crowns that spec allowed), each socket start moved out along its rod
+# only as far as the insert's 3.0 wall needs (faces.stop_for_insert: the rod's cut shortens by as much, the collar grows by as
+# much); "lowest" the v2 spec's own lowest (top 0.0); "today" over today's socket starts (crowns 4 to 10 mm prouder). The
+# dome is a stand-in from the spec's numbers until duet/bumpers draws it (faces.py)
+FACE = bool(BUMP and "face_domes" in STEPS)
+FACE_MODE = os.environ.get("DUET_FACE", "chosen")
+if FACE:
+    from duet.scout import faces as FC                                  # noqa: E402
+    FACE_SPEC = FC.spec()
+    P["DOMES"] = {k: dict(v, R=float(FACE_SPEC["rings"][k]["R"]), rho=float(FACE_SPEC["rings"][k]["rho"])) if k in "TB" else v
+                  for k, v in P["DOMES"].items()}
 if os.environ.get("DUET_P"):                       # a variant: JSON of P keys to override (experiments only)
     P.update(json.loads(os.environ["DUET_P"]))
 if os.environ.get("DUET_NO_DOMES"):
@@ -445,6 +483,23 @@ def carbon_sections(p):
 
 
 carbon_sections(P)
+
+
+def landing_sections():
+    """step 24: each carbon section's landing-path twin (name + "_L"): depth x LAND_DEPTH, wall at least LAND_WALL, the wall
+    kept over the slim nodes' SOCKET_WALL (wall_fixed)"""
+    for k in ("c_cage", "c_struct", "tube64"):
+        s_ = SECTIONS[k]
+        SECTIONS[k + "_L"] = dict(s_, depth=round(LAND_DEPTH * s_["depth"], 2), wall=max(LAND_WALL, s_["wall"]), wall_fixed=True)
+
+
+def on_landing_path(m):
+    """step 24: a member with an end on the bottom ring (B0 to B7), a cage-to-core tie or a motor arm"""
+    return m["role"] in ("tie", "arm") or any(re.fullmatch(r"B\d", e) for e in (m["a"], m["b"]))
+
+
+if DEEP:
+    landing_sections()
 QUADS = ((1, 1), (-1, 1), (-1, -1), (1, -1))     # pod k sits at (sx A, sy A): 0 front left, 1 rear left, 2 rear right, 3 front right
 
 
@@ -794,6 +849,46 @@ def build(p=P, outdir=None):
             pp = D.nodes[f"P{k}"]["p"]
             bn = min((f"B{j}" for j in range(8)), key=lambda n: np.linalg.norm(D.nodes[n]["p"][:2] - pp[:2]))
             D.member(f"P{k}", bn, "rod3", "arm")
+    for m in D.members if DEEP else ():          # step 24: the landing path's sockets deeper, walls 3.0
+        if on_landing_path(m) and m["section"] + "_L" in SECTIONS:
+            m["section"] += "_L"
+    D.min_stop = {}
+    gap_ = NODE_KW.get("gap", 3.0)
+    if FACE:                                     # step 25: each face's floor height and the socket starts its insert moves out
+        D.extra["faces"] = {}
+        for n in [n for n, v in D.nodes.items() if v["kind"] == "cage" and capped(n)]:
+            zf = FC.z_pick(FACE_SPEC, n, FACE_MODE)
+            Rt = G._rot_z_to(cap_dir(n, D.nodes[n]["p"])).T
+            st0, moved = D.socket_stops(n, gap=gap_), []
+            for k, w, sec in D.dirs_at(n, printed=False):
+                s_ = FC.stop_for_insert(FACE_SPEC, zf, Rt @ np.asarray(w, float), sec["bore"] / 2, sec["depth"], st0[k])
+                if s_ > st0[k] + 1e-6:
+                    D.min_stop[(k, n)] = s_
+                    moved.append(dict(member=D.members[k]["name"], stop_was=round(st0[k], 2), stop=round(s_, 2), out_mm=round(s_ - st0[k], 2)))
+            D.extra["faces"][n] = dict(z_f=zf, z_f_today=float(FACE_SPEC["nodes"][n]["z_f"]), mode=FACE_MODE, moved=moved)
+    if DEEP:                                     # step 24: a short member's sockets deepen only while MIN_EXPOSED of rod stays bare
+        D.extra["landing_depth_capped"] = []
+        stops_ = {n: D.socket_stops(n, gap=gap_) for n in D.nodes}
+        for k, m in enumerate(D.members):
+            if not m["section"].endswith("_L"):
+                continue
+            sec = SECTIONS[m["section"]]
+            ends = [(e, arm_core_depth(D, p, k, e) or sec["depth"]) for e in (m["a"], m["b"])]
+            cut = float(np.linalg.norm(D.nodes[m["b"]]["p"] - D.nodes[m["a"]]["p"])) - stops_[m["a"]].get(k, 0.0) - stops_[m["b"]].get(k, 0.0)
+            deep = sum(d_ for _, d_ in ends)
+            if deep <= cut - MIN_EXPOSED:
+                continue
+            f = max(1.0, (cut - MIN_EXPOSED) / (deep / LAND_DEPTH)) / LAND_DEPTH      # the share of the deepening that fits
+            new = {e: round(d_ * f, 2) for e, d_ in ends}
+            for e, d_ in new.items():
+                if D.nodes[e]["body"] == "core":
+                    p["CORE_TIE_DEPTH"] = dict(p.get("CORE_TIE_DEPTH") or {}, **{m["name"]: d_})
+                else:
+                    nm_ = f"{m['section']}~{m['name']}"
+                    SECTIONS[nm_] = dict(sec, depth=d_)
+                    m["section"] = nm_
+            D.extra["landing_depth_capped"].append(dict(member=m["name"], cut_mm=round(cut, 1), deep_mm=[d_ for _, d_ in ends],
+                                                        kept_mm=list(new.values()), bare_mm=round(cut - sum(new.values()), 1)))
 
     # ---- clearance of every cage / tie rod to the swept bands
     clear = []
@@ -1638,7 +1733,7 @@ def bumper_dome(D, n, p, c, u, g, th, in_cam, sector):
         if sec.get("printed"):
             collars.append((w, max(4.0, float(np.hypot(sec["w"], sec["h"])) / 2), 15.0))
             continue
-        wall = NODE_KW.get("wall_override") or sec["wall"]
+        wall = sec["wall"] if sec.get("wall_fixed") else (NODE_KW.get("wall_override") or sec["wall"])
         collars.append((w, sec["bore"] / 2 + wall, stops[k] + sec["depth"]))
         socks.append((w, sec["bore"], wall, sec["depth"], stops[k]))
         ro.append(sec["bore"] / 2 + wall)
@@ -1701,6 +1796,84 @@ def bumper_dome(D, n, p, c, u, g, th, in_cam, sector):
               place(G.cyl([0.0, 0.0, zf + 0.3], [0.0, 0.0, zf + 20.3], sg["r_cb"], sg["r_cb"] + 20.0, seg=48))])
 
 
+def face_dome(D, n, p, c, u, in_cam, sector):
+    """step 25: node n's raised face (faces.py from duet/bumpers/interface.json v2, the 45 deg dish) and its full uncut dome (the
+    stand-in until duet/bumpers draws it): the floor's height (raised past FACE_MODE's pick in 0.25 steps while a collar outside
+    the face edge stands within 0.5 of the dome's underside), the floor's cover over the bores, the insert's wall to the bores,
+    the dome's mass, crush law and crown, the screw"""
+    sp = FACE_SPEC; rec = sp["nodes"][n]; ring = sp["rings"][n[0]]; d = FC.dims(sp)
+    ua = np.asarray(rec["axis_world"], float)
+    assert float(np.dot(ua, u)) > 0.999, f"{n}: the spec's axis {ua} is not the build's {u}"
+    T = np.eye(4); T[:3, :3] = G._rot_z_to(u); T[:3, 3] = c
+    place = lambda m: m.transform(T[:3, :])
+    keep_r = float(rec["dome_keep_out"]["r"])
+    base = D.build_node(n, **NODE_KW)
+    face_cyl = G.cyl([0, 0, -60.0], [0, 0, 60.0], d["R_FACE"], seg=64)
+    zf = D.extra["faces"][n]["z_f"]; z0 = zf
+    while float(G.diff(base ^ place(FC.room(sp, zf, keep_r, down=0.5 * np.sqrt(2.0))), [place(face_cyl)]).volume()) > 0.05:
+        zf += 0.25
+        assert zf <= z0 + 10.0, f"{n}: a collar stands under the dome 10 mm over the pick"
+    D.extra["faces"][n]["z_f"] = zf
+    if zf > z0:
+        D.extra["faces"][n]["raised_for_collar_mm"] = round(zf - z0, 2)
+    zb = zf + d["RISE"]; R, H = float(ring["R"]), float(ring["H"]); crown = zb + H
+    st = D.socket_stops(n, gap=NODE_KW.get("gap", 3.0))
+    bores = []
+    for k, w, sec in D.dirs_at(n, printed=False):
+        w = np.asarray(w, float)
+        bores.append(G.cyl(c + w * st[k], c + w * (st[k] + sec["depth"]), sec["bore"] / 2, seg=24))
+    cover = place(FC.room(sp, zf, keep_r, down=sp["floor_over_bores"] - 0.05))
+    ov_floor = float(sum((cover ^ b_).volume() for b_ in bores))
+    wall_ = place(G.cyl([0, 0, zf - d["PILOT_L"] - d["BOSS"] + 0.05], [0, 0, zf], d["PILOT_D"] / 2 + d["BOSS"] - 0.05, seg=32))
+    ov_ins = float(sum((wall_ ^ b_).volume() for b_ in bores))
+    dome_l = FC.dome_solid(sp, zf, ring)
+    shelf_v = float((dome_l ^ G.cyl([0, 0, zf - 1.0], [0, 0, zf + d["RING_H"] + FC.SHELF], FC.CB_R, seg=64)).volume())
+    hw = sum(MT.HW[k][2] for k in (FC.SCREW, FC.WASHER, FC.INSERT))
+    law = FC.law(sp, zf, ring)
+    vd = np.asarray(dome_l.to_mesh().vert_properties)[:, :3]; rv = np.hypot(vd[:, 0], vd[:, 1]); i_ = int(np.argmax(rv))
+    rmax = float(rv[i_])
+    th = float(np.degrees(np.arctan2(rmax, vd[i_, 2] - (zb + H - R))))   # the edge's angle off the axis at the sphere's centre
+    g = dict(R=R, H=H, rho=float(ring["rho"]), th=round(th, 1), walls=1, z_f=zf, z_b=zb, crown=round(crown, 2), sink=round(R - crown, 2),
+             r_max=round(rmax, 2), axis=[round(float(x), 4) for x in u], law=law, peak_N=round(float(law[-1][1]), 0), hw_g=round(hw, 2),
+             mass=round(FC.mass(dome_l, ring, shelf_v) + hw, 2), stroke=round(crown - FC.head_top(sp, zf), 2),
+             proud_node=round(crown, 2), crown_today=float(rec["crown_now"]), slot_cut_pct=0.0, rs=p["R_S"],
+             floor_over_bore_overlap_mm3=round(ov_floor, 3), insert_wall_overlap_mm3=round(ov_ins, 3),
+             in_camera=bool(in_cam(sector(c + u * (crown - R), u, R, th))),
+             kind="raised PCTG face (45 deg dish), full uncut dome (stand-in from duet/bumpers/interface.json until duet/bumpers "
+                  "draws it), M3 centre screw", dome_tag="E",
+             screw=dict(screw=FC.SCREW, washer=FC.WASHER, insert="Ruthex M3 x 5.7 heat-set insert"))
+    D.extra.setdefault("screws", []).append(MT.screw(
+        f"dome {n} centre screw", f"node {n}", c + u * (zf + d["RING_H"]), -u, FC.SCREW, washer=FC.WASHER,
+        length=MT.ACCESS["M3"], note="through the dome's counterbore (d 13) into the Ruthex M3 insert under the floor; the "
+        "washer lands on the PCTG ring (the stop) and clamps the dome's TPU shelf 0.2; 2.0 mm hex key down the axis"))
+    D.extra["screws"][-1].update(mass_in=f"dome {n}", insert="Ruthex M3 x 5.7")
+    D.extra.setdefault("interfaces", []).append(dict(part=f"node {n}", kind="bumper face", at=[round(float(v), 2) for v in c],
+                                                     axis=g["axis"], d=round(2 * d["R_FACE"], 2),
+                                                     what=f"dome {n}: raised face, 45 deg dish, floor z_f {zf:g}, M3 insert, washer ring",
+                                                     detail=dict(z_f=zf, z_b=zb, spec="duet/bumpers/interface.json")))
+    return dict(g=g, dome=place(dome_l), T=T, place=place, zf=zf, keep_r=keep_r)
+
+
+def face_node(D, n, b):
+    """step 25: the node with its raised face: hub, collars, the pedestal and the insert's boss, less the dish and the dome's
+    room and the pilot, with the washer ring on the floor"""
+    sp = FACE_SPEC; place, zf = b["place"], b["zf"]
+    sealed = lambda s_: DG2.inner_shells(s_) or DG2.sealed_voids(s_)
+    for r_in, necks in ((3.0, True), (3.0, False)):
+        kw = dict(NODE_KW)
+        if not necks:
+            kw["neck_r"] = None
+        s = D.build_node(n, extra=[place(FC.face_add(sp, zf, r_in))], **kw)
+        s = G.diff(s, [place(x) for x in FC.face_cuts(sp, zf, b["keep_r"])])
+        s = G.union([s, place(FC.washer_ring(sp, zf))])
+        D.node_solids[n] = s
+        if not sealed(s):
+            if not necks:
+                D.extra.setdefault("face_full_collars", []).append(n)
+            return s
+    raise AssertionError(f"{n}: the face leaves a sealed sliver")
+
+
 def bumper_node(D, n, b):
     """the node under a step-20 dome: hub (clipped), collars, the seat; a sealed sliver among the collars retried with a
     thicker foot ring, then with full collars (no necks), as the sunk seats were"""
@@ -1744,7 +1917,12 @@ def make_parts(D, props, p):
     for n, v in D.nodes.items():
         if v["kind"] == "cage" and not n.startswith("P"):
             extra = []
-            if capped(n):
+            if capped(n) and FACE:                                # step 25: the raised face and its full dome
+                c = v["p"]; u = cap_dir(n, c)
+                bump = face_dome(D, n, p, c, u, in_cam, sector)
+                D.extra["domes"][n] = bump["g"]
+                caps.append((n, bump["dome"], None, bump["g"]))
+            elif capped(n):
                 c = v["p"]; u = cap_dir(n, c); g = dict(p["DOMES"][n[0]]); Rm = G._rot_z_to(u)
                 coll = []                                           # socket collars: (axis, radius, length from the centre)
                 for k, w, sec in D.dirs_at(n):
@@ -1823,7 +2001,7 @@ def make_parts(D, props, p):
                         g["mass"] = round(g["mass"] * dm.volume() / max(vol0, 1e-9), 2)
                         g["slot_cut_pct"] = round(100.0 * (1 - dm.volume() / max(vol0, 1e-9)), 1)
                         caps[-1] = (n, dm, None, g)
-            s = bumper_node(D, n, bump) if capped(n) and BUMP else D.build_node(n, extra=extra, **NODE_KW)
+            s = (face_node(D, n, bump) if FACE else bumper_node(D, n, bump)) if capped(n) and BUMP else D.build_node(n, extra=extra, **NODE_KW)
             # a sunk seat's ring sits among the socket necks: under two necks it can close a pocket the outside reaches only
             # through a crack (the gate's voxels call it sealed, B1 and B5 at 1/2): checked as the gate checks it
             sealed = (lambda s_: DG2.inner_shells(s_) or DG2.sealed_voids(s_)) if p.get("DOME_SINK") else DG2.inner_shells
@@ -1849,7 +2027,7 @@ def make_parts(D, props, p):
                 assert not left, f"{n}: seat still leaves a sealed sliver {left}"
             if capped(n) and caps and caps[-1][0] == n and caps[-1][2] is None:
                 ov = float((caps[-1][1] ^ s).volume())          # a sunk dome: its slots should clear the node
-                if ov > 0.5:                                      # a node feature they miss (a tie's wider collar, a neck): the
+                if ov > 0.5 and not FACE:                         # a node feature they miss (a tie's wider collar, a neck): the
                     seg_ = G.cyl([0.0, 0.0, 0.0], -cap_dir(n, v["p"]) * (caps[-1][3]["R"] + 30.0), 0.05, seg=6)   # node swept
                     v0_ = caps[-1][1].volume()
                     caps[-1] = (n, caps[-1][1] - s.minkowski_sum(seg_), None, caps[-1][3])                        # out along -u
@@ -1893,6 +2071,19 @@ def make_parts(D, props, p):
         row["cd_regions"] = [dict(label="node bodies", kind="node", circles=[[float(D.nodes[n]["p"][0]), float(D.nodes[n]["p"][1]), 8.0] for n in names]),
                              dict(label="printed bars", kind="plate", polygons=polys)]
     for n, dome, share, g in caps:
+        if FACE:
+            sr = g["screw"]
+            row = D.part(f"dome {n}", dome, role="cage", material=p.get("DOME_MAT", "tpu"), printed=True, group="crush domes",
+                         color="#3a7bd5", mass_g=g["mass"], tag="E",
+                         note=("foaming TPU printed unfoamed (about 190 C, wall 1.20 g/cm3, E): " if p.get("DOME_MAT") == "tpu_foam" else "") +
+                         f"full uncut dome R {g['R']:g}, crown {g['H']:g} over its base, widest r {g['r_max']:g}, {g['rho'] * 100:.0f} % gyroid, "
+                         f"1 wall, on node {n}'s raised PCTG face (cup floor {g['z_f']:g} over the node centre): its plug snaps under the "
+                         f"cup's lip, held by {sr['screw']} through a {sr['washer']} washer into the {sr['insert']} under the floor, "
+                         f"the washer on the PCTG ring. Mass includes the screw, washer and insert ({g['hw_g']:.2f} g). A stand-in drawn "
+                         "from duet/bumpers/interface.json until duet/bumpers draws the dome; crush law, stroke and mass from the bumper "
+                         "column model on a flat face (E: the drop test sets the infill)")
+            row["print_down"] = [round(-float(c), 3) for c in g["axis"]]   # its base on the bed, crown up
+            continue
         if BUMP:
             sr = g["screw"]
             row = D.part(f"dome {n}", dome, role="cage", material=p.get("DOME_MAT", "tpu"), printed=True, group="crush domes",

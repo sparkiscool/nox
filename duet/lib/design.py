@@ -138,8 +138,8 @@ class Design:
                     need = max(need, (r_i + r_j + gap) / max(np.sin(th), 0.05))
                 else:
                     need = max(need, r_j + gap)
-            stops[k] = float(need)
-        return stops
+            stops[k] = float(max(need, getattr(self, "min_stop", {}).get((k, n), 0.0)))   # min_stop: a socket start moved out
+        return stops                                                                     # (the Scout's v2 bumper faces)
 
     # ---------------- printed nodes
     def build_node(self, n, extra=None, hub_extra=0.5, depth_scale=1.0, wall_override=None, neck_r=None, gap=3.0):
@@ -148,7 +148,7 @@ class Design:
         dirs = [u for _, u, _ in ds]
         bore = [s["bore"] for _, _, s in ds]
         depth = [s["depth"] * depth_scale for _, _, s in ds]
-        wall = [wall_override or s["wall"] for _, _, s in ds]
+        wall = [s["wall"] if s.get("wall_fixed") else (wall_override or s["wall"]) for _, _, s in ds]   # wall_fixed: a landing socket
         rs = [stops[k] for k, _, _ in ds]
         for k, _, _ in ds:
             self.stops[(k, n)] = stops[k]

@@ -1,0 +1,113 @@
+"""Hard landings (Spark 4 Dec: "all of the damage has come from hard landings"): the first node to crack in a flat drop, eight
+20 deg tilts and every one-node corner landing on a landing node, as a drop height (cm, F). Rods and tubes count as surviving
+(his crashes: the rods survive, the nodes crack); printed members, sockets and springs are checked. Ported from the bumper
+research's sim/landing.py and sim/nodeonly.py (project folder duet/bumper-research, 4 Dec) and run on the build's own frame
+model, with its own dome laws (the research put the S2 rule on every node). --rods counts a rod's stress and buckling too.
+
+  python3 duet/tests/landing.py duet/scout/scout_duet.frame.json duet/scout/scout_duet.assembly.json --out duet/results/scout_landing.json
+"""
+import os, sys, json, math, argparse
+for _v in ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "MKL_NUM_THREADS"):
+    os.environ.setdefault(_v, "1")
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import numpy as np                                    # noqa: E402
+import frame as F                                     # noqa: E402
+import impact as IM                                   # noqa: E402
+G = 9.81
+TILT = 20.0                                           # deg, the research's tilt set (eight azimuths, 45 apart)
+
+
+def _utils_node_only(model, st, lam, buckled, pcr_use, case):
+    """impact._utils_at less the carbon: no Euler row, no stress row on a carbon member, no buckled-rod row (the research's
+    node-only rule, sim/nodeonly.py; prop clearance is not a crack and is left out, as there)"""
+    f = st["f0"] + lam * st["fF"]
+    U = F.member_utils(model, f)
+    carbon = np.array(["carbon" in str(m.get("material", "")) for m in model.members])
+    best = (0.0, "", "")
+    for q, nm in enumerate(F.UTIL_NAMES):
+        if nm == "euler":
+            continue
+        col = U[:, q].copy()
+        if nm == "stress":
+            col[carbon] = 0.0
+        k = int(np.argmax(col))
+        if col[k] > best[0]:
+            best = (float(col[k]), nm, model.members[k]["name"])
+    for s, d in zip(model.springs, st["s0"] + lam * st["sF"]):
+        if s["cap"]:
+            dl = F.spring_local(s, d)
+            fm = float(np.linalg.norm([s["laws"][a].force(dl[a]) for a in range(len(s["laws"]))]))
+            if fm / s["cap"] > best[0]:
+                best = (fm / s["cap"], "spring capacity", s["name"])
+    return best
+
+
+def landings():
+    out = [("flat", [0.0, 0.0, -1.0])]
+    t = math.radians(TILT)
+    for a in range(0, 360, 45):
+        out.append((f"tilt20 az{a}", [math.sin(t) * math.cos(math.radians(a)), math.sin(t) * math.sin(math.radians(a)), -math.cos(t)]))
+    return out
+
+
+def case_for(model, d, name):
+    d = np.asarray(d, float); d /= np.linalg.norm(d)
+    touch, nrm = F.contact(model.contact_X, d, model.cg)
+    return dict(kind="crash", name=name + " on " + "-".join(model.node_names[model.contact_nodes[i]] for i in touch), d=d, n=nrm,
+                g=1.0, touch=touch)
+
+
+def row(r, c, **kw):
+    v = r["v_survive_mps"]; ff = r["first_failure"] or {}
+    return dict(case=c["name"], v=v, h_cm=round(100 * v * v / (2 * G), 1), fail=ff.get("check"), where=ff.get("where"),
+                g_fail=r.get("lambda_fail_g"), touch=r["touch"], top_sockets=r.get("top_sockets_at_failure"), **kw)
+
+
+def run(frame_path, asm_path, rods=False, heights=(0.5, 1.0), log=print):
+    if not rods:
+        IM._utils_at = _utils_node_only
+    data = json.load(open(frame_path))
+    M = F.Model(data, layers=True, assembly=asm_path)
+    res = dict(frame=frame_path, mode="rods and nodes" if rods else "node-only (rods survive)", mass_g=round(M.total_mass, 1),
+               layers=M.layers_on, cases=[])
+    for nm, d in landings():
+        c = case_for(M, d, nm)
+        r = IM.run_case(M, c, v_ref=3.0)
+        rr = row(r, c, kind="flat" if nm == "flat" else "tilt")
+        if nm == "flat":
+            rr["at_h"] = {}
+            for h in heights:
+                a = IM.run_case(M, c, v_ref=math.sqrt(2 * G * h))["at_v_ref"]
+                rr["at_h"][str(h)] = dict(decel_g=a.get("decel_g"), foot_N=a.get("peak_node_force_N"), member_N=a.get("peak_member_force_N"),
+                                          member=a.get("peak_member"), broken=a.get("failed_before"))
+        res["cases"].append(rr)
+    lands = set(M.landing_nodes)
+    for c in F.build_cases(M, "full"):
+        if c["kind"] != "corner" or M.contact_nodes[c["touch"][0]] not in lands or c["d"][2] > -0.3:
+            continue
+        c = dict(c, g=1.0)
+        res["cases"].append(row(IM.run_case(M, c, v_ref=3.0), c, kind="one node"))
+    hs = lambda k: [x["h_cm"] for x in res["cases"] if x["kind"] == k]   # noqa: E731
+    w = min(res["cases"], key=lambda x: x["h_cm"])
+    res["summary"] = dict(worst_cm=w["h_cm"], worst_case=w["case"], worst_fail=f"{w['fail']} {w['where']}",
+                          flat_cm=hs("flat")[0], tilt_min_cm=min(hs("tilt")), one_node_min_cm=min(hs("one node") or [None]),
+                          tag="F")
+    for x in res["cases"]:
+        log(f"  {x['v']:5.2f} m/s {x['h_cm']:6.1f} cm  {x['fail']}: {x['where']}  | {x['case'][:70]}")
+        for h, a in x.get("at_h", {}).items():
+            log(f"      drop {h} m: decel {a['decel_g']} g, peak foot {a['foot_N']} N, member {a['member_N']} N {a['member']}")
+    log(f"worst {res['summary']['worst_cm']} cm ({res['summary']['worst_fail']}), flat {res['summary']['flat_cm']}, "
+        f"tilt min {res['summary']['tilt_min_cm']}, one node min {res['summary']['one_node_min_cm']} (F)")
+    return res
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser()
+    ap.add_argument("frame"); ap.add_argument("assembly")
+    ap.add_argument("--out", default=None)
+    ap.add_argument("--rods", action="store_true", help="count the rods' stress and buckling too")
+    a = ap.parse_args()
+    r = run(a.frame, a.assembly, rods=a.rods)
+    if a.out:
+        json.dump(r, open(a.out, "w"), indent=1, default=float)
