@@ -1,5 +1,6 @@
-"""runs/duet_scout_topo/index.md: one row per part and pass (setup hash, status, mass drawn / topo, worst index drawn / topo, gate,
-print axis, fmm path), from each run folder's summary.json, result.json and log.txt (a folder with neither is running or queued).
+"""runs/duet_scout_topo/index.md: one row per part and pass (setup hash, status, the field: grid h, generated volume and its scale,
+the layout settings that differ from the pass's usual ones; mass drawn / topo, worst index drawn / topo, gate, print axis, fmm path),
+from each run folder's summary.json, result.json and log.txt (a folder with neither is running or queued).
 Run: python3 duet/scout/topo_index.py"""
 import os, json, glob, time
 
@@ -8,20 +9,67 @@ ROOT = os.path.dirname(os.path.dirname(HERE))
 RUNS = os.path.join(ROOT, "runs", "duet_scout_topo")
 
 
+SKIP = {"time_limit_s", "mem_limit_gb", "checkpoint_every", "min_member_mm", "export_pose", "backend"}   # run plumbing, or set by h
+
+
+def _settings(d):
+    rj = os.path.join(d, "result.json")
+    try:
+        return ((json.load(open(rj)).get("layout") or {}).get("settings") or {}) if os.path.exists(rj) else {}
+    except ValueError:
+        return {}
+
+
+def _scale(d):
+    lg = os.path.join(d, "log.txt")
+    if not os.path.exists(lg):
+        return None
+    import re
+    for ln in open(lg, errors="replace"):
+        m = re.search(r"cm3 \(x ([0-9.]+)\)", ln)
+        if m:
+            return float(m.group(1))
+    return None
+
+
+def usual(dirs):
+    """per pass (the run name before its first '_'), each setting's most common value over that pass's runs"""
+    from collections import Counter
+    by = {}
+    for d in dirs:
+        by.setdefault(d.split(os.sep)[-1].split("_")[0], []).append(_settings(d))
+    out = {}
+    for pas, ss in by.items():
+        keys = set(k for s in ss for k in s)
+        out[pas] = {k: Counter(json.dumps(s.get(k), sort_keys=True) for s in ss if k in s).most_common(1)[0][0] for k in keys}
+    return out
+
+
+def field(d, s, r, U):
+    st = _settings(d); pas = d.split(os.sep)[-1].split("_")[0]; u = U.get(pas, {})
+    off = [f"{k} {st[k]}" for k in sorted(st) if k not in SKIP and k in u and json.dumps(st[k], sort_keys=True) != u[k]]
+    sc = _scale(d)
+    h = s.get("h", r.get("h")); g = s.get("gen_cm3", r.get("gen_cm3"))
+    return (f"{_f(h)} / {_f(g, 3)}{f' (x {sc:g})' if sc else ''}", "; ".join(off) or "-")
+
+
 def _f(x, n=2):
     return "-" if x is None else (f"{x:.{n}f}" if isinstance(x, (int, float)) else str(x))
 
 
-def row(d):
+def row(d, U=None):
     part, pas = d.split(os.sep)[-2:]
     sm = os.path.join(d, "summary.json"); rj = os.path.join(d, "result.json"); lg = os.path.join(d, "log.txt")
     s = json.load(open(sm)) if os.path.exists(sm) else {}
     r = json.load(open(rj)) if os.path.exists(rj) else {}
     status = "done" if s else ("running" if os.path.exists(lg) and time.time() - os.path.getmtime(lg) < 900 else "stalled or queued")
-    rv = os.path.join(RUNS, "revoked.json")
-    rv = json.load(open(rv)).get("runs", {}) if os.path.exists(rv) else {}
+    rvj = os.path.join(RUNS, "revoked.json")
+    rvj = json.load(open(rvj)) if os.path.exists(rvj) else {}
+    rv, stp = rvj.get("runs", {}), rvj.get("stopped", {})
     if f"{part}/{pas}" in rv:
         status = "revoked: " + rv[f"{part}/{pas}"]
+    elif f"{part}/{pas}" in stp and not s:
+        status = "stopped: " + stp[f"{part}/{pas}"]
     elif s.get("status"):
         status = s["status"]
     elif s:
@@ -40,8 +88,9 @@ def row(d):
     if not s and os.path.exists(lg):
         tail = [l_ for l_ in open(lg).read().splitlines() if l_.strip()][-1:]
         last = tail[0][:90] if tail else ""
+    hg, off = field(d, s, r, U or {})
     return (f"| {part} | {s.get('setup_hash', r.get('setup_hash', '-'))} | {pas} | {status}{(' (' + last + ')') if last else ''} | "
-            f"{_f(s.get('mass_drawn_g'))} / {_f(s.get('mass_topo_g'))} | {_f(s.get('worst_drawn'), 3)} / {_f(s.get('worst_topo'), 3)} | {gate} | "
+            f"{hg} | {off} | {_f(s.get('mass_drawn_g'))} / {_f(s.get('mass_topo_g'))} | {_f(s.get('worst_drawn'), 3)} / {_f(s.get('worst_topo'), 3)} | {gate} | "
             f"down {pd} (build +z in the print frame) | {s.get('fmm_path', r.get('fmm_path', '-'))} |")
 
 
@@ -57,9 +106,14 @@ def main():
              "interface-bound part (nodes, pods, LED clips) at equal mass with ref; head, cradle and core are one-sided by design (their "
              "drawn parts read 14.4, 12.5 and 6.8 mm off their own mirror, M), so their mirror offset is reported, not gated. Pass 6 is "
              "step 23's core, node R0 and node B3, and the cradle and B1 set up again.",
-             "", "| part | setup hash | pass | status | mass g drawn / topo | worst index drawn / topo | gate | print axis | fmm path |",
-             "|---|---|---|---|---|---|---|---|---|"]
-    lines += [row(d) for d in dirs]
+             "", "The field (SPEC.md 0, Spark 4 Dec): h = the layout grid (mm), gen = the generated volume (cm3) and its scale on the "
+             "equal-mass volume; settings = the layout settings that differ from the most common value in the same pass (none: '-'). "
+             "Runs revoked after acceptance are in revoked.json.",
+             "", "| part | setup hash | pass | status | h mm / gen cm3 (scale) | settings off the pass's usual | mass g drawn / topo | "
+             "worst index drawn / topo | gate | print axis | fmm path |",
+             "|---|---|---|---|---|---|---|---|---|---|---|"]
+    U = usual(dirs)
+    lines += [row(d, U) for d in dirs]
     open(os.path.join(RUNS, "index.md"), "w").write("\n".join(lines) + "\n")
     print("\n".join(lines))
 

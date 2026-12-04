@@ -1,9 +1,14 @@
 {
- "what": "runs once accepted and now not: topo_swap.py skips them, topo_index.py shows the reason (4 Dec, the coordinator)",
+ "what": "runs once accepted and now not ('runs': topo_swap.py skips them, topo_index.py shows the reason), and runs stopped before a summary ('stopped': the index shows why) (4 Dec)",
  "runs": {
   "T0/pass8": "no washer ring: the dome's room cut held it and the build subtracts the cuts (74.7 mm3, M); redone on the rod-room setup with the ring kept",
   "T2/pass8": "no washer ring: the dome's room cut held it and the build subtracts the cuts (74.7 mm3, M); redone on the rod-room setup with the ring kept",
   "B3/pass8_br8": "no washer ring (74.7 mm3) and 39 mm3 of the land's edge rounded off (M); redone on the rod-room setup with the ring kept",
   "B7/pass8": "no washer ring: the dome's room cut held it and the build subtracts the cuts (74.7 mm3, M); redone on the rod-room setup with the ring kept"
+ },
+ "stopped": {
+  "core/pass8_g200": "the box's OOM killer took its build (layout done, 4669 s); rebuilt from its layout as pass8_g200b",
+  "B1/pass8_smoke_f11": "stopped at start: Scout node runs held for the rod-room setup (the coordinator, 4 Dec 19:57Z)",
+  "core/pass8_a3": "died at 19:56Z on a checkpoint write when the box's disk budget ran out (not a strike); resumes from its checkpoint"
  }
 }

@@ -51,6 +51,73 @@ Final against the baseline: -93.8 g (822.1 to 728.3; step 15 was 660.6, and step
 
 Cage (nodes, cage rods, domes): 292.1 to 150.8 g (146.5 at step 15, 147.0 at step 20, 152.8 at step 21, 155.3 at step 22; nodes 62.2 with R0 and B3 nodes again from step 23, rods 52.0, domes 36.7), under Spark's 199 g. That is 20.7 % of the take-off mass, against the research's 20 % target (`duet/research/cage_structure.md`); the share fell because the electronics, now counted, raised the mass, not because the cage lost grams. Only the dome-first concept reached 20 % on the old mass, and it fails the gates (below).
 
+## Topology pass 8 (V2 frame; Spark 4 Dec: every printed part from topology)
+
+Spark: "I am not printing geometrical shapes topology needs to be better", "This design looks good let's make sure topology goes through every single printed part", "So right now we have a base shape and topology only builds on top of it that can't be optimal right it should grow around the rods intead", "We need to stop comps comparing one or two structures I thought we are doing research and testing for each design choice" (duet/SPEC.md 0). Every run with its field (grid, generated volume and scale, the settings off its pass's usual ones, g and worst) is in `runs/duet_scout_topo/index.md` (`duet/scout/topo_index.py`). Runs accepted and later revoked, and runs stopped before a summary, are listed with the reason in `runs/duet_scout_topo/revoked.json`.
+
+**Method.**
+- Engine: duet/topo, Spark's v2 engine, vendored read-only.
+  - Layout: SIMP density layout with MMA steps, three-field robust projection (eta 0.75 / 0.5 / 0.25) and beta steps 1 to 32.
+  - Finish: organic. A smoothed distance field plus the functional skins (drawn cells within 2.8 mm of a cut or of the room's outside), filleted 2.5, the skins' free rims rounded 1.0.
+- Setup: `duet/scout/topo_prep.py --pass pass8 --v7 --landing`.
+  - Drawn: the interfaces only (socket collars, raised faces, screw bosses, mounts). The drawn interior counts as design room.
+  - Room: a star round each node's collars (nodes); the part's own envelope (core, head, cradle, pods).
+  - Cuts: bores, the dome's room, screw paths, the pockets' ways in on the core.
+  - Loads: the 26 frame cases' joint reactions (F) and the 21 landing cases of `duet/tests/landing_s.py` at 87.6 cm (0.5 under the drawn build's worst, 88.1, F), share 4.
+- Generated volume: the drawn part's volume less its interfaces (equal mass) times a scale.
+- Acceptance (`topo_run.py` accept_v4):
+  - `nox/solid_check.py` PASS on the exact print file (erode 0.9).
+  - No wall under 2.0 (erode 1.0).
+  - Strength index no worse than drawn. The index is the engine's strength index on the built mesh over the part's landing and crash cases (F); > 1 fails PCTG.
+  - Mass at most 1.10 x max(drawn, ref), where ref is the drawn part at the 2.6 wall rule.
+  - Centre-line parts within 0.5 mm of their own mirror.
+- Strikes: three per part, then back to its system pass.
+
+**The field tried, pass 8 (drawn g / worst against topology g / worst; g M, worst F).**
+
+| part | runs (what changed) | drawn | topology | verdict |
+|---|---|---|---|---|
+| head | smoke and full, h 2.0, gen 3.78 cm3 (x 1.0) | 10.77 / 1.647 | 11.41 / 0.379 (smoke), 11.50 / 0.411 (full) | accepted |
+| R0 | smoke and full, h 1.0, gen 0.56 / 0.28 cm3 | 6.14 / 0.942 | 7.55 / 0.814, 7.54 / 0.802 | accepted (node: redone on the rod room) |
+| T0 | smoke and full, h 1.25, gen 0.34 | 6.04 / 0.621 | 7.01 / 0.327, 6.76 / 0.331 | revoked: no washer ring |
+| T2 | smoke and full, h 1.25, gen 0.34 | 5.77 / 0.545 | 6.53 / 0.314, 6.51 / 0.311 | revoked: no washer ring |
+| B7 | smoke and full, h 1.3, gen 0.47 | 8.09 / 0.493 | 8.24 / 0.428, 8.16 / 0.437 | revoked: no washer ring |
+| B3 | smoke, full (h 2.0, gen 1.11); bridge reach 4 (gen 1.34); reach 8 (gen 0.98, 498 mm3 drawn added) | 13.06 / 2.011 | 12.34 / 0.251, 12.20 / 0.271, 12.42 / 0.247 (all gate FAIL: necks, wall under 2.0); 13.65 / 1.225 | revoked: no washer ring, 39 mm3 of land rounded |
+| B1 | smoke (h 1.5, gen 0.87); bound head 1.10 (gen 1.38); grid h 1.1 (stopped at start, node hold) | 10.30 / 0.635 | 10.34 / 0.643, 10.62 / 0.731 (both weaker) | node hold |
+| core | smoke and full (h 2.5, gen 8.56, x 1.0); x 2.0 (OOM in the build, rebuilt from its layout: 17.13); x 2.0 on the strike 3 setup (pockets' ways in, exact mirror) | 79.22 / 3.260 (ref 97.44) | 88.43 / 3.284, 79.87 / 3.774 (gate FAIL, 2.1 off mirror); 94.68 / 0.995 (gate FAIL: 3 necks where sealed pockets filled, 2.04 off mirror) | strike 3 resuming (died on a full disk, not a strike) |
+| cradle | smoke (hold released), full (h 1.4, gen 1.60); connectivity limit 5 (k5); finish drawn (d3) | 6.21 / 0.189 | 6.39 / 0.214; 6.45 / 0.120 (3 bodies); 7.46 / 0.111 (3 bodies, heavier) | strike 3 running |
+| pod1, pod2 | queued | 5.72, 4.90 (C) | - | - |
+| B0, B2, M1, M3, M7 | not run: node hold for the rod room | | | |
+
+- Not run on purpose (DEFAULT): the twelve TPU domes and feet keep the crush study's shape. Topology for stiffness would undo a crush design.
+- Their seats stay as drawn. The first pass 8 builds lost the PCTG washer ring (74.7 mm3 each, M): the dome's room cut held it, and the build subtracts the cuts. `--seat-exact` cuts the room less the ring, and a guard holds the land's top and side flat.
+- The node runs wait for the rod-room setup (duet/lib/node_room.py, another worker).
+- Passes 1 to 6 ran on the V1 frame. index.md lists them, the varied grids and generated volumes included.
+
+**To redo (broad comparison).** Each of these was picked from one or two values, so each is DEFAULT until a field of serious candidates is run on the part's own cases and gates, with g and worst for each:
+1. **Grid h.**
+   - Today: one value per part (head 2.0, R0 1.0, T0 / T2 1.25, B7 1.3, B3 2.0, B1 1.5, core 2.5, cradle 1.4). B1 at 1.1 was started only; T0, M7 and pod1 at 0.8 on V1 never finished.
+   - Field: 3 to 4 values per part, down to the memory limit.
+2. **Generated volume.**
+   - Today: equal mass x 1.0 everywhere. The core took x 2.0 after x 1.0 failed. Interface-bound parts use a bound head of 1.04, and 1.10 on strike runs.
+   - Field: x 0.6 to 2.0 in 5 or 6 steps.
+3. **Functional skin.** 2.8 mm (2.5 before pass 4).
+4. **Engine settings never varied here.** Skin rim rounding 1.0, fillet 2.5, field smoothing 0.6 cells, projection eta, SIMP penalty 3, beta steps to 32, move limit 0.1, minimum member.
+5. **Connectivity limit.** 20, plus 5 once on the cradle.
+6. **Finish.** Organic, plus drawn once on the cradle.
+7. **Node room.**
+   - Today: a star grown 5.0 round each collar (3.0 before).
+   - The rod-room setup now being tested replaces it. It needs its own field of wrap radius and web between sockets.
+8. **Bridge reach.** 4.0 mm (B3 8.0).
+9. **Loads.** Landing drop 87.6 cm, landing share 4, seat support 2.0 mm, crash 35 g: one value each.
+10. **Acceptance.** Mass limit 1.10, mirror tolerance 0.5 mm. These are rules, but each is still one value.
+11. **Core.** Access reach 25 mm, wall repair at 2.0: one value each.
+12. **Time limits.** 3000 to 9000 s per part, one value each. A longer layout may lower the index.
+
+**What only a physical test settles.**
+- The index is a model of PCTG at its layer strength (F), so the drawn and topology nodes' order under a real landing needs a drop.
+- Coupon plan: print B3 drawn and B3 from topology, ring and dome on. Drop each from 60, 80 and 100 cm onto its foot at 30 deg tilt (the worst case, one foot UB3 tilt 30), 3 of each. The first crack height ranks them.
+
 ## Landing v2 (steps 24 to 29, Spark 4 Dec)
 
 Spark: "right now i think all of the damage has come from hard landings and not from any in the air collisions", "okay lets use those designs for the new v2 for both drones, keep in mind we need to stay as conpact and lightweight as possible still", "we are just going to use lef light strips". The pick (`duet/bumpers/`): landing-path sockets 1.5 x deeper, PCTG on the landing path, 8 feet and 4 top domes on raised PCTG faces with M3 inserts, a wall band at the CG height, LED strips. Then the coordinator: weight first; the band only if it costs 15 g or less and lowers no crash or landing case; landing gains (print directions, selective depths) only where every case holds at the plain 1.5 x heights.
