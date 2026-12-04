@@ -66,16 +66,18 @@ def draw_meshes(img, box, items, view, scale=None, centre=None, overhang=False):
     return s
 
 
-def draw_section(img, box, items, scale=None, origin=None, normal=(0, 1, 0), hatch=True, axis_line=True):
-    """filled section of each mesh in the plane through origin with this normal, drawn in that plane's (x, z)"""
+def draw_section(img, box, items, scale=None, origin=None, normal=(0, 1, 0), hatch=True, axis_line=True, axes=None):
+    """filled section of each mesh in the plane through origin with this normal, drawn in that plane's (x, z), or (y, z)
+    when the plane is x = const"""
     origin = np.zeros(3) if origin is None else np.asarray(origin, float)
+    axes = axes or ([1, 2] if abs(normal[0]) > 0.9 else [0, 2])
     loops = []
     for m, col in items:
         sec = m.section(plane_origin=origin, plane_normal=normal)
         if sec is None:
             continue
         for e in sec.discrete:
-            loops.append((np.asarray(e)[:, [0, 2]], col))
+            loops.append((np.asarray(e)[:, axes], col))
     if not loops:
         return scale
     allp = np.vstack([l for l, _ in loops])
@@ -99,7 +101,7 @@ def draw_section(img, box, items, scale=None, origin=None, normal=(0, 1, 0), hat
         pts = [(X0 + (x - cx) * s, Y0 - (z - cz) * s) for x, z in l]
         dr.line(pts + [pts[0]], fill=INK, width=1)
     if axis_line:
-        x = X0 + (0 - cx) * s
+        x = X0 + (origin[axes[0]] * 0 - cx) * s
         for y in range(int(box[1]), int(box[3]), 8):
             dr.line([(x, y), (x, y + 4)], fill=(150, 150, 150))
     return s
