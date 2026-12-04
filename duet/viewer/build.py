@@ -64,7 +64,16 @@ def pose_matrix(p):
 
 
 def resolve(path, bases):
-    if os.path.isabs(path): return path if os.path.exists(path) else None
+    if os.path.isabs(path):
+        if os.path.exists(path): return path
+        # an assembly written in a worker's worktree keeps that worktree's absolute path; the worktree is removed once merged,
+        # so read the same file from this checkout (4 Dec: the page lost most of both drones when two worktrees were removed)
+        i = path.find("/.claude/worktrees/")
+        if i >= 0:
+            rest = path[i + len("/.claude/worktrees/"):].split("/", 1)
+            q = os.path.join(REPO, rest[1]) if len(rest) == 2 else None
+            if q and os.path.exists(q): return q
+        return None
     for b in bases:
         q = os.path.join(b, path)
         if os.path.exists(q): return q
@@ -1529,8 +1538,12 @@ def check(site=None):
     ok = True
     page = open(os.path.join(site, "index.html"), encoding="utf-8").read()
     for fn in sorted(os.listdir(os.path.join(site, "data"))):
-        try: json.load(open(os.path.join(site, "data", fn)))
-        except Exception as e: ok = False; log(f"  FAIL data/{fn} does not parse: {e}")  # noqa: BLE001
+        try: dj = json.load(open(os.path.join(site, "data", fn)))
+        except Exception as e: ok = False; log(f"  FAIL data/{fn} does not parse: {e}"); continue  # noqa: BLE001
+        # a Duet drone that lost meshes is a broken page, not a smaller one (4 Dec: v22 shipped with most parts missing)
+        miss = [u["name"] for u in (dj.get("undrawn") or []) if isinstance(dj, dict) and str(u.get("why", "")).startswith("mesh file missing")]
+        if fn.endswith("_duet.json") and miss: ok = False; log(f"  FAIL data/{fn}: {len(miss)} parts have no mesh file ({', '.join(miss[:6])})")
+        elif miss: log(f"  note data/{fn}: {len(miss)} parts have no mesh file")
     cfgm = re.search(r'<script type="application/json" id="cfg">(.*?)</script>', page, re.S)
     try:
         cfg = json.loads(cfgm.group(1))
