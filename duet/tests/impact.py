@@ -184,8 +184,9 @@ def decoupled_bodies(model, d, v, lam_frame, n=4000):
     return res
 
 
-def run_case(model, case, k_factor="pinned", v_ref=3.0, max_events=500):
-    """one direction: the event-driven path to first failure; returns the record"""
+def run_case(model, case, k_factor="pinned", v_ref=3.0, max_events=500, keep_ref=False):
+    """one direction: the event-driven path to first failure; returns the record (keep_ref: also the state at v_ref, member
+    end forces f and the deceleration lam in g, as out["_ref"], for loads at a drop height: topo_prep pass 8)"""
     model._Fref = model.load_vector(1.0, case["d"])
     pcr = np.array([m["Pcr"] if k_factor == "pinned" else m["Pcr_chart"] for m in model.members])
     # the initial contact set: the T3 lift-off iteration on the linear model
@@ -278,6 +279,8 @@ def run_case(model, case, k_factor="pinned", v_ref=3.0, max_events=500):
                                springs=[{k: (round(v, 3) if isinstance(v, float) else v) for k, v in s.items()} for s in F.spring_results(model, at_ref["u"])])
     else:
         out["at_v_ref"] = dict(v_mps=v_ref, failed_before=True, note=f"the model collapsed ({after}) before storing m v^2 / 2")
+    if keep_ref and at_ref is not None:
+        out["_ref"] = at_ref
     return out
 
 

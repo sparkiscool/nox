@@ -36,8 +36,8 @@ def nest(cuts, stick):
 def main(path=None):
     path = path or os.path.join(HERE, "scout_duet.assembly.json")
     carbon = json.load(open(path))["carbon"]
-    small = [(r["name"], round(r["cut_mm"], 1)) for r in carbon if r["section"] != "tube64"]
-    tube = [(r["name"], round(r["cut_mm"], 1)) for r in carbon if r["section"] == "tube64"]
+    small = [(r["name"], round(r["cut_mm"], 1)) for r in carbon if not r["section"].startswith("tube64")]
+    tube = [(r["name"], round(r["cut_mm"], 1)) for r in carbon if r["section"].startswith("tube64")]
     s = STOCK["3mm"]
     bins = nest(small, s["stick"])
     packs = math.ceil(len(bins) / s["pack"])

@@ -1,0 +1,70 @@
+{
+ "part": "B3",
+ "name": "node B3",
+ "pas": "pass8",
+ "smoke": false,
+ "interface_bound": false,
+ "h": 2.0,
+ "backend": "direct",
+ "caps": {
+  "min_stage": 10,
+  "max_stage": 35,
+  "hold_stage": 50
+ },
+ "time_limit_s": 4800.0,
+ "gen_cm3": 1.107,
+ "setup_hash": "2c8d1c987152",
+ "fmm_path": "scipy_edt_fallback",
+ "factor": "splu (scipy; pypardiso not installed)",
+ "print_down_drone": [
+  -0.1822,
+  0.0,
+  -0.9833
+ ],
+ "status": null,
+ "fail": null,
+ "engine_solid_ok": false,
+ "mass_topo_g": 12.2,
+ "mass_drawn_g": 13.06,
+ "mass_engine_g": 12.4,
+ "worst_topo": 0.271,
+ "worst_topo_case": "landing one foot UB3 tilt 30",
+ "worst_drawn": 2.011,
+ "worst_drawn_case": "landing one foot UB3 tilt 30",
+ "worst_ref": 2.174,
+ "mass_ref_g": 13.0,
+ "total_s": 4170,
+ "peak_gb": 1.420916,
+ "iterations": 0,
+ "gate": {
+  "gate": {
+   "ok": false,
+   "line": "/home/user/nox/.claude/worktrees/agent-a67d740a32fdac20b/runs/duet_scout_topo/B3/pass8/B3_print.stl FAIL {'bodies_plain': 1, 'bodies_eroded': 2, 'eroded_volumes_mm3': [3177.9, 1818.0], 'necks': [{'neck_under_mm': 1.8, 'blob_thick_mm': 6.5, 'joint_mm2': 0.1, 'blob_mm3': 1818.0, 'at': [-105.2, -0.0, 32.1]}, {'neck_under_mm': 2.4, 'blob_thick_mm': 6.5, 'joint_mm2': 0.1, 'blob_mm3': 1074.2, 'at': [-105.1, -0.0, 32.2]}], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 0, 'ok': False}"
+  },
+  "wall2": {
+   "ok": false,
+   "line": "/home/user/nox/.claude/worktrees/agent-a67d740a32fdac20b/runs/duet_scout_topo/B3/pass8/B3_print.stl FAIL {'bodies_plain': 1, 'bodies_eroded': 2, 'eroded_volumes_mm3': [2669.3, 1550.1], 'necks': [{'neck_under_mm': 1.8, 'blob_thick_mm': 6.5, 'joint_mm2': 0.1, 'blob_mm3': 1818.0, 'at': [-105.2, -0.0, 32.1]}, {'neck_under_mm': 2.4, 'blob_thick_mm': 6.5, 'joint_mm2': 0.1, 'blob_mm3': 1074.2, 'at': [-105.1, -0.0, 32.2]}], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 0, 'ok': False}"
+  }
+ },
+ "gate_engine_file": "the print file",
+ "export_pose": "bed",
+ "print_extent_mm": [
+  37.1,
+  38.4,
+  44.2
+ ],
+ "bed_square_mm": 38.4,
+ "bed_turn_deg": 0.0,
+ "accepted": false,
+ "mirror": {
+  "max_mm": 0.249,
+  "p95_mm": 0.006,
+  "mean_mm": 0.002,
+  "cg_y_mm": 0.0,
+  "vol_mm3": 10084.3
+ },
+ "accept_fail": [
+  "gate FAIL",
+  "wall under 2.0"
+ ]
+}

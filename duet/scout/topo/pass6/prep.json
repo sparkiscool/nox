@@ -1,0 +1,116 @@
+{
+ "frame_worst": {
+  "value": 0.915,
+  "check": "euler",
+  "detail": {
+   "value": 0.915,
+   "member": "R0-T6",
+   "case": "corner hit 35 g on UB7 alone, dir (+0.94 +0.00 -0.34)"
+  }
+ },
+ "n_cases": 25,
+ "parts": {
+  "B1": {
+   "name": "node B1",
+   "cases": 8,
+   "drawn_mm3": 7265.0,
+   "env_mm3": 33193.8,
+   "orig_mm3": 4849.9,
+   "s": 2.2
+  },
+  "B3": {
+   "name": "node B3",
+   "cases": 8,
+   "drawn_mm3": 9873.0,
+   "env_mm3": 100007.5,
+   "orig_mm3": 7170.4,
+   "s": 3.8
+  },
+  "core": {
+   "name": "core",
+   "cases": 8,
+   "drawn_mm3": 53942.3,
+   "env_mm3": 440687.3,
+   "orig_mm3": 60320.1,
+   "s": 37.2
+  },
+  "cradle": {
+   "name": "camera cradle",
+   "cases": 7,
+   "drawn_mm3": 3532.4,
+   "env_mm3": 100966.4,
+   "orig_mm3": 5128.7,
+   "s": 2.7
+  },
+  "R0": {
+   "name": "node R0",
+   "cases": 8,
+   "drawn_mm3": 6289.7,
+   "env_mm3": 20611.4,
+   "orig_mm3": 4447.4,
+   "s": 2.7
+  },
+  "pod1": {
+   "name": "motor pod 1",
+   "cases": 8,
+   "drawn_mm3": 3672.3,
+   "env_mm3": 11919.6,
+   "orig_mm3": 2980.1,
+   "s": 0.8
+  },
+  "pod2": {
+   "name": "motor pod 2",
+   "cases": 8,
+   "drawn_mm3": 3667.0,
+   "env_mm3": 11869.1,
+   "orig_mm3": 2970.6,
+   "s": 0.8
+  },
+  "B0": {
+   "name": "node B0",
+   "cases": 8,
+   "drawn_mm3": 2891.7,
+   "env_mm3": 11235.6,
+   "orig_mm3": 2043.5,
+   "s": 1.9
+  },
+  "B2": {
+   "name": "node B2",
+   "cases": 8,
+   "drawn_mm3": 2901.9,
+   "env_mm3": 11202.4,
+   "orig_mm3": 2058.3,
+   "s": 1.5
+  },
+  "M3": {
+   "name": "node M3",
+   "cases": 8,
+   "drawn_mm3": 2542.1,
+   "env_mm3": 9920.2,
+   "orig_mm3": 1656.9,
+   "s": 0.9
+  },
+  "M7": {
+   "name": "node M7",
+   "cases": 8,
+   "drawn_mm3": 1882.1,
+   "env_mm3": 7921.5,
+   "orig_mm3": 1216.2,
+   "s": 0.6
+  }
+ },
+ "twins": {
+  "node T6": "T0",
+  "node T4": "T2",
+  "node M5": "M1",
+  "node B6": "B0",
+  "node B5": "B1",
+  "node B4": "B2",
+  "motor pod 4": "pod1",
+  "motor pod 3": "pod2"
+ },
+ "rods": {
+  "small": "3.0 x 1.5 tube, bore 3.2",
+  "tube64": "as drawn"
+ }
+}

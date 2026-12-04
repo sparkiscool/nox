@@ -1,0 +1,169 @@
+{
+ "frame_worst": {
+  "value": 1.008,
+  "check": "euler",
+  "detail": {
+   "value": 1.008,
+   "member": "R0-T6",
+   "case": "corner hit 35 g on UB7 alone, dir (+0.94 +0.00 -0.35)"
+  }
+ },
+ "n_cases": 26,
+ "landing": {
+  "h_cm": 87.6,
+  "cases": 21,
+  "share": 4,
+  "decel_g": [
+   63.7,
+   214.3
+  ],
+  "source": "duet/tests/landing.py cases, impact.run_case at sqrt(2 g h) (F)"
+ },
+ "parts": {
+  "T0": {
+   "name": "node T0",
+   "cases": 8,
+   "drawn_mm3": 5789.1,
+   "env_mm3": 22656.1,
+   "orig_mm3": 4995.1,
+   "s": 8.5
+  },
+  "T2": {
+   "name": "node T2",
+   "cases": 8,
+   "drawn_mm3": 5517.6,
+   "env_mm3": 19485.3,
+   "orig_mm3": 4771.8,
+   "s": 7.6
+  },
+  "M1": {
+   "name": "node M1",
+   "cases": 8,
+   "drawn_mm3": 2853.3,
+   "env_mm3": 11714.2,
+   "orig_mm3": 2153.8,
+   "s": 1.6
+  },
+  "M3": {
+   "name": "node M3",
+   "cases": 8,
+   "drawn_mm3": 2659.4,
+   "env_mm3": 10079.4,
+   "orig_mm3": 1975.5,
+   "s": 2.2
+  },
+  "M7": {
+   "name": "node M7",
+   "cases": 8,
+   "drawn_mm3": 1882.1,
+   "env_mm3": 7921.5,
+   "orig_mm3": 1216.2,
+   "s": 1.5
+  },
+  "B0": {
+   "name": "node B0",
+   "cases": 8,
+   "drawn_mm3": 4915.6,
+   "env_mm3": 20784.7,
+   "orig_mm3": 4609.3,
+   "s": 6.4
+  },
+  "B1": {
+   "name": "node B1",
+   "cases": 8,
+   "drawn_mm3": 9124.2,
+   "env_mm3": 36506.7,
+   "orig_mm3": 8509.2,
+   "s": 2.0
+  },
+  "B2": {
+   "name": "node B2",
+   "cases": 8,
+   "drawn_mm3": 4549.0,
+   "env_mm3": 17850.6,
+   "orig_mm3": 4263.2,
+   "s": 6.3
+  },
+  "B3": {
+   "name": "node B3",
+   "cases": 8,
+   "drawn_mm3": 11940.3,
+   "env_mm3": 100007.5,
+   "orig_mm3": 10796.0,
+   "s": 27.2
+  },
+  "B7": {
+   "name": "node B7",
+   "cases": 8,
+   "drawn_mm3": 7155.7,
+   "env_mm3": 29021.2,
+   "orig_mm3": 6686.5,
+   "s": 9.2
+  },
+  "pod1": {
+   "name": "motor pod 1",
+   "cases": 8,
+   "drawn_mm3": 4896.7,
+   "env_mm3": 18640.1,
+   "orig_mm3": 4731.0,
+   "s": 3.7
+  },
+  "pod2": {
+   "name": "motor pod 2",
+   "cases": 8,
+   "drawn_mm3": 4140.7,
+   "env_mm3": 12300.5,
+   "orig_mm3": 4049.5,
+   "s": 3.8
+  },
+  "core": {
+   "name": "core",
+   "cases": 8,
+   "drawn_mm3": 58973.0,
+   "env_mm3": 443338.0,
+   "orig_mm3": 65470.3,
+   "s": 485.6
+  },
+  "head": {
+   "name": "head frame",
+   "cases": 8,
+   "drawn_mm3": 5871.4,
+   "env_mm3": 69135.0,
+   "orig_mm3": 8901.7,
+   "s": 2.8
+  },
+  "cradle": {
+   "name": "camera cradle",
+   "cases": 7,
+   "drawn_mm3": 3532.4,
+   "env_mm3": 100966.4,
+   "orig_mm3": 5128.7,
+   "s": 1.9
+  },
+  "R0": {
+   "name": "node R0",
+   "cases": 8,
+   "drawn_mm3": 6809.8,
+   "env_mm3": 20813.9,
+   "orig_mm3": 5073.2,
+   "s": 17.0
+  }
+ },
+ "twins": {
+  "node T6": "T0",
+  "node T4": "T2",
+  "node M5": "M1",
+  "node B6": "B0",
+  "node B5": "B1",
+  "node B4": "B2",
+  "motor pod 4": "pod1",
+  "motor pod 3": "pod2",
+  "node W6": "W0",
+  "node W5": "W1",
+  "node W4": "W2"
+ },
+ "rods": {
+  "small": "3.0 x 1.5 tube, bore 3.2",
+  "tube64": "as drawn"
+ }
+}

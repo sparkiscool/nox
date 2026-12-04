@@ -1,0 +1,69 @@
+{
+ "part": "B3",
+ "name": "node B3",
+ "pas": "pass6",
+ "smoke": false,
+ "interface_bound": true,
+ "h": 2.0,
+ "backend": "direct",
+ "caps": {
+  "min_stage": 10,
+  "max_stage": 35,
+  "hold_stage": 50
+ },
+ "time_limit_s": 4800.0,
+ "gen_cm3": 1.364,
+ "setup_hash": "0b54f4f0f6ef",
+ "fmm_path": "scipy_edt_fallback",
+ "factor": "splu (scipy; pypardiso not installed)",
+ "print_down_drone": [
+  0.9477,
+  0.0,
+  -0.3192
+ ],
+ "status": null,
+ "fail": null,
+ "engine_solid_ok": true,
+ "mass_topo_g": 11.03,
+ "mass_drawn_g": 8.68,
+ "mass_engine_g": 11.21,
+ "worst_topo": 1.455,
+ "worst_topo_case": "corner hit 35 g on UB3 alone, dir (-0.92 +0.00 -0.38)",
+ "worst_drawn": 1.223,
+ "worst_drawn_case": "corner hit 35 g on UB3 alone, dir (-0.92 +0.00 -0.38)",
+ "worst_ref": 1.016,
+ "mass_ref_g": 11.08,
+ "total_s": 4228,
+ "peak_gb": 1.041844,
+ "iterations": 0,
+ "gate": {
+  "gate": {
+   "ok": true,
+   "line": "/home/user/nox/.claude/worktrees/agent-a67d740a32fdac20b/runs/duet_scout_topo/B3/pass6/B3_print.stl PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [4441.2], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 0, 'ok': True}"
+  },
+  "wall2": {
+   "ok": true,
+   "line": "/home/user/nox/.claude/worktrees/agent-a67d740a32fdac20b/runs/duet_scout_topo/B3/pass6/B3_print.stl PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [3740.7], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 0, 'ok': True}"
+  }
+ },
+ "gate_engine_file": "the print file",
+ "export_pose": "bed",
+ "print_extent_mm": [
+  44.1,
+  36.6,
+  33.2
+ ],
+ "bed_square_mm": 44.1,
+ "bed_turn_deg": 0.0,
+ "accepted": false,
+ "mirror": {
+  "max_mm": 0.073,
+  "p95_mm": 0.006,
+  "mean_mm": 0.001,
+  "cg_y_mm": 0.0,
+  "vol_mm3": 9115.3
+ },
+ "accept_fail": [
+  "weaker (1.455 vs drawn 1.223)"
+ ]
+}

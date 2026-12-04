@@ -1,0 +1,70 @@
+{
+ "part": "B3",
+ "name": "node B3",
+ "pas": "pass6",
+ "smoke": true,
+ "interface_bound": true,
+ "h": 2.0,
+ "backend": "direct",
+ "caps": {
+  "min_stage": 2,
+  "max_stage": 2,
+  "hold_stage": 2
+ },
+ "time_limit_s": 14400,
+ "gen_cm3": 1.364,
+ "setup_hash": "0b54f4f0f6ef",
+ "fmm_path": "scipy_edt_fallback",
+ "factor": "splu (scipy; pypardiso not installed)",
+ "print_down_drone": [
+  0.9477,
+  0.0,
+  -0.3192
+ ],
+ "status": null,
+ "fail": null,
+ "engine_solid_ok": false,
+ "mass_topo_g": 10.31,
+ "mass_drawn_g": 8.68,
+ "mass_engine_g": 10.48,
+ "worst_topo": 0.177,
+ "worst_topo_case": "corner hit 35 g on UB4 alone, dir (-0.68 -0.68 -0.28)",
+ "worst_drawn": 1.223,
+ "worst_drawn_case": "corner hit 35 g on UB3 alone, dir (-0.92 +0.00 -0.38)",
+ "worst_ref": 1.016,
+ "mass_ref_g": 11.08,
+ "total_s": 293,
+ "peak_gb": 1.09272,
+ "iterations": 0,
+ "gate": {
+  "gate": {
+   "ok": false,
+   "line": "/home/user/nox/.claude/worktrees/agent-a67d740a32fdac20b/runs/duet_scout_topo/B3/pass6_smoke/B3_print.stl FAIL {'bodies_plain': 2, 'bodies_eroded': 2, 'eroded_volumes_mm3': [2270.2, 1688.8], 'necks': [{'neck_under_mm': 1.8, 'blob_thick_mm': 6.5, 'joint_mm2': 0.0, 'blob_mm3': 1688.8, 'at': [-69.9, -0.0, 9.7]}, {'neck_under_mm': 2.4, 'blob_thick_mm': 6.5, 'joint_mm2': 0.0, 'blob_mm3': 952.4, 'at': [-69.8, -0.0, 9.6]}], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 0, 'ok': False}"
+  },
+  "wall2": {
+   "ok": false,
+   "line": "/home/user/nox/.claude/worktrees/agent-a67d740a32fdac20b/runs/duet_scout_topo/B3/pass6_smoke/B3_print.stl FAIL {'bodies_plain': 2, 'bodies_eroded': 2, 'eroded_volumes_mm3': [1862.4, 1420.4], 'necks': [{'neck_under_mm': 1.8, 'blob_thick_mm': 6.5, 'joint_mm2': 0.0, 'blob_mm3': 1688.8, 'at': [-69.9, -0.0, 9.7]}, {'neck_under_mm': 2.4, 'blob_thick_mm': 6.5, 'joint_mm2': 0.0, 'blob_mm3': 952.4, 'at': [-69.8, -0.0, 9.6]}], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 0, 'ok': False}"
+  }
+ },
+ "gate_engine_file": "the print file",
+ "export_pose": "bed",
+ "print_extent_mm": [
+  44.1,
+  36.6,
+  33.2
+ ],
+ "bed_square_mm": 44.1,
+ "bed_turn_deg": 0.0,
+ "accepted": false,
+ "mirror": {
+  "max_mm": 0.059,
+  "p95_mm": 0.006,
+  "mean_mm": 0.001,
+  "cg_y_mm": 0.0,
+  "vol_mm3": 8523.8
+ },
+ "accept_fail": [
+  "gate FAIL",
+  "wall under 2.0"
+ ]
+}

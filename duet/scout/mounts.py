@@ -22,6 +22,8 @@ HW = {
     "M2 x 4 button (ISO 7380)": (3.5, 1.3, 0.17),  # the domes' centre screw (bumper study S2): 1.3 key (E)
     "M2 washer 8 x 0.6": (8.0, 0.6, 0.22),         # wide steel washer under it (E)
     "M2 brass insert 3.0": (3.2, 3.0, 0.10),       # heat-set, 3.0 long, 3.2 x 4.0 pilot (E); the three 0.49 g (bumper.SCREWS)
+    "M3 x 8 button (ISO 7380)": (5.7, 1.65, 0.65), # the v2 domes' centre screw (duet/bumpers/interface.json): 2.0 key (E)
+    "M3 washer 12 x 1": (12.0, 1.0, 0.82),         # steel, 12 x 3.2 x 1.0 (E: 7.85 g/cm3), the v2 domes' washer
 }
 TOOL_D, TOOL_L = 4.0, 60.0                # the motor screws' driver path: 4 across, 60 long (a 1.5 hex key, Spark 3 Dec)
 ACCESS = {"M1.6": 17.0, "M2": 17.0, "M2.5": 20.0, "M3": 22.0}   # straight key room over a head (research 12: about 17 over an M2,
@@ -34,9 +36,12 @@ def obox(o, ex, ey, ez, lo, hi):
     return G.box(lo, hi).transform(G._affine(R, np.asarray(o, float)))
 
 
-def screw(name, part, seat, axis, kind, tool=True, excl=(), note="", washer=None, length=TOOL_L):
+def screw(name, part, seat, axis, kind, tool=True, excl=(), note="", washer=None, length=TOOL_L, clamps=(), squeeze=0.0):
     """one screw: `seat` the point where its head (or its washer) bears, `axis` the direction it goes in (head to tip); the
-    head room is a cylinder from the seat back along -axis, the driver's path goes on from the head's top for `length`"""
+    head room is a cylinder from the seat back along -axis, the driver's path goes on from the head's top for `length`.
+    `clamps`: the parts the screw clamps under its washer with a designed squeeze (`squeeze` mm over the seat before it is
+    tightened, as the v2 domes' TPU shelf, 0.2): their head room starts that far back from the seat (the driver's path does not
+    change)"""
     d, h, g = HW[kind]
     if washer:
         wd, wt, _ = HW[washer]
@@ -44,7 +49,7 @@ def screw(name, part, seat, axis, kind, tool=True, excl=(), note="", washer=None
         wd, wt = 0.0, 0.0
     return dict(name=name, part=part, seat=[round(float(v), 3) for v in seat], axis=[round(float(v), 4) for v in np.asarray(axis, float) / np.linalg.norm(axis)],
                 kind=kind, washer=washer, head_d=max(d, wd), head_h=round(h + wt, 2), tool=tool, tool_d=TOOL_D, tool_l=length,
-                exclude=list(excl), note=note)
+                exclude=list(excl), note=note, **(dict(clamps=list(clamps), squeeze=round(float(squeeze), 3)) if clamps else {}))
 
 
 # ---- motor pads: the bolt pattern turned on the pad to keep each screw's driver path clear of the pod's sockets and rods

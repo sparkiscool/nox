@@ -358,6 +358,40 @@ def export_cleanup(P, part, log=print, pitch=0.25, erode_mm=0.9, core_mm3=10.0, 
     return P2, rep
 
 
+class _Posed:
+    """a part's drawn and cut manifolds moved with the part (export_cleanup reads only these two)"""
+    def __init__(self, part, f):
+        self.drawn_m = f(part.drawn_m)
+        self.cuts_m = f(part.cuts_m) if getattr(part, "cuts_m", None) is not None else None
+
+
+def posed_cleanup(P, part, mode, log=print, rounds=4):
+    """export_cleanup where the print file is read (duet scout pass 5, 3 Dec): the gate's voxel grid is anchored to the mesh's own
+    bounds, so which surface voxels of a knife edge (the smooth surface meeting a cut at a shallow angle, 0.3 to 0.4 mm thick) read
+    solid, and whether one stands alone, depends on where the file sits: the engine's file passed, the same file moved to the bed
+    read 4 plain bodies, its x-mirror (the twin's print) 3 to 14 (node T2, B1: 1 and 2 voxel bodies). Here the cleanup runs on the
+    part in the print pose (moved to z = 0) and, with "mirror" in mode, on that pose's x-mirror too, each removal taken back to the
+    part, round after round until both read clean (at most rounds). Returns (P in the print pose, report with z_shift)."""
+    z0 = float(P.bounding_box()[2])
+    P = P.translate([0.0, 0.0, -z0])
+    poses = [("bed", lambda m: m, lambda m: m)]
+    if "mirror" in mode:
+        poses.append(("mirror", lambda m: m.mirror([1.0, 0.0, 0.0]), lambda m: m.mirror([1.0, 0.0, 0.0])))
+    bed_part = _Posed(part, lambda m: m.translate([0.0, 0.0, -z0]))
+    first, removed, n = None, 0.0, 0
+    for n in range(1, rounds + 1):
+        changed = False
+        for nm, f, finv in poses:
+            Q, rep = export_cleanup(f(P), _Posed(bed_part, f), log=log)
+            first = first or rep
+            if rep.get("removed_mm3", 0.0) > 0.0:
+                P = finv(Q); changed = True; removed += rep["removed_mm3"]
+        if not changed:
+            break
+    log(f"build: posed cleanup ({mode}): {n} round(s), {round(removed, 3)} mm3 removed in all; the file is written {-z0:+.4f} mm in z")
+    return P.translate([0.0, 0.0, z0]), dict(first or {}, posed=mode, rounds=n, removed_mm3=round(removed, 3), z_shift=-z0)
+
+
 _CAP_H = 1e-5          # a face thinner than this (mm) is a cap: nothing printable is 1e-5 mm
 SIMPLIFY_MM = 0.005    # manifold edge collapse under this when the first weld found slivers (export_mesh)
 
@@ -803,7 +837,10 @@ def build_and_check(layout, out_dir, name, clip_margin=0.5, pitch=None, log=prin
         # garbage before the solid check, and the measured peak of each step goes into the result beside its estimate
         from .audit import build_measured
         mem = [_build_fit(P, layout, nf, log, "before the export cleanup")]
-        P, cleanup = export_cleanup(P, part, log=log)
+        if getattr(layout.s, "export_pose", ""):
+            P, cleanup = posed_cleanup(P, part, layout.s.export_pose, log=log)     # (P back in the part's frame: the checks read it there)
+        else:
+            P, cleanup = export_cleanup(P, part, log=log)
         _trim()
         mem[0]["cleanup_gb"] = build_measured(dict(mem[0]), log=lambda s_: None).get("measured_gb")
         PT, export = export_mesh(P, log=log)
@@ -844,7 +881,14 @@ def build_and_check(layout, out_dir, name, clip_margin=0.5, pitch=None, log=prin
     st = strength(layout, PT, log=log)
     mass = P.volume() / 1000.0 * layout.mat.density
     stl = os.path.join(out_dir, f"{name}.stl")
-    PT.export(stl)
+    if cleanup.get("z_shift") is not None:      # export_pose: the file is the part in the print pose the cleanup read (its own export)
+        PTb, exb = export_mesh(P.translate([0.0, 0.0, cleanup["z_shift"]]), log=log)
+        if PTb is None or not len(PTb.faces):
+            PTb = PT.copy(); PTb.apply_translation([0.0, 0.0, cleanup["z_shift"]])
+        PTb.export(stl)
+        del PTb
+    else:
+        PT.export(stl)
     view = os.path.join(out_dir, f"{name}_view.stl")
     nview = export_view_mesh(PT, view)
     info = (f"{mass:.1f} g | solid check {'PASS' if ok_solid else 'FAIL'} | worst index "

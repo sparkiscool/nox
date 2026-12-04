@@ -1,0 +1,375 @@
+interface-bound: equal mass with the wall-rule reference (10746 mm3) x 1.04
+gen (equal mass): drawn part 10796 mm3 (10746 at the wall rule), interfaces 9835 (exact), room 64926 -> 1.341 cm3 (x 1.0)
+duet scout topo: B3 pass pass8 h 2.0 gen 1.341 cm3 fmm scipy_edt_fallback factor splu (scipy; pypardiso not installed) setup 00b0f9f9da7c
+B3: grid (32, 32, 40) h 2.0 = 40,960 cells; design 8,112 (64.9 cm3), drawn 1,222, void 31,626
+  support default: 76 cells, 226 nodes
+strength: worst index 2.01 in 'landing one foot UB3 tilt 30' at [-114.2, -3.0, -65.5]
+B3: grid (32, 32, 40) h 2.0 = 40,960 cells; design 8,112 (64.9 cm3), drawn 1,222, void 31,626
+  support default: 76 cells, 226 nodes
+strength: worst index 2.17 in 'landing one foot UB3 tilt 30' at [-114.2, -3.0, -65.5]
+drawn part on the same grid and cases: worst 2.011 in landing one foot UB3 tilt 30 (ok)
+=== B3: h 2.0, generated 1.341 cm3, min member 3.2 mm, cores 4
+B3: grid (32, 32, 40) h 2.0 = 40,960 cells; design 8,112 (64.9 cm3), drawn 1,222, void 31,626
+  support default: 76 cells, 226 nodes
+layout: min member 3.20 -> 6.25 mm so members survive the solid gate's 2.0 mm erosion round the drawn bodies
+audit: OK  drawn 13%, 1 drawn bodies, room ok
+B3: grid (24, 16, 24) h 4.0 = 9,216 cells; design 996 (63.7 cm3), drawn 168, void 8,052
+  support default: 10 cells, 44 nodes
+  load landing one foot UB3 tilt 30: no cell centre in the region at h 4.0; using the 3 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing one foot UB3 tilt 30: no cell centre in the region at h 4.0; using the 3 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing one foot UB3 tilt 30: no cell centre in the region at h 4.0; using the 1 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing one foot UB3 tilt 30: no cell centre in the region at h 4.0; using the 1 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing one foot UB3 tilt 30: no cell centre in the region at h 4.0; using the 3 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing one foot UB3 tilt 30: no cell centre in the region at h 4.0; using the 1 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing one foot UB3 tilt 30: no cell centre in the region at h 4.0; using the 1 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing one foot UB3 tilt 30: no cell centre in the region at h 4.0; using the 3 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing one foot UB3 tilt 30: no cell centre in the region at h 4.0; using the 5 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing one foot UB3 tilt 30: no cell centre in the region at h 4.0; using the 5 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing one foot UB1 tilt 30: no cell centre in the region at h 4.0; using the 3 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing one foot UB1 tilt 30: no cell centre in the region at h 4.0; using the 3 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing one foot UB1 tilt 30: no cell centre in the region at h 4.0; using the 1 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing one foot UB1 tilt 30: no cell centre in the region at h 4.0; using the 1 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing one foot UB1 tilt 30: no cell centre in the region at h 4.0; using the 3 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing one foot UB1 tilt 30: no cell centre in the region at h 4.0; using the 1 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing one foot UB1 tilt 30: no cell centre in the region at h 4.0; using the 1 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing one foot UB1 tilt 30: no cell centre in the region at h 4.0; using the 3 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing one foot UB1 tilt 30: no cell centre in the region at h 4.0; using the 5 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing one foot UB1 tilt 30: no cell centre in the region at h 4.0; using the 5 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing one foot UB5 tilt 30: no cell centre in the region at h 4.0; using the 3 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing one foot UB5 tilt 30: no cell centre in the region at h 4.0; using the 3 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing one foot UB5 tilt 30: no cell centre in the region at h 4.0; using the 1 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing one foot UB5 tilt 30: no cell centre in the region at h 4.0; using the 1 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing one foot UB5 tilt 30: no cell centre in the region at h 4.0; using the 3 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing one foot UB5 tilt 30: no cell centre in the region at h 4.0; using the 1 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing one foot UB5 tilt 30: no cell centre in the region at h 4.0; using the 1 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing one foot UB5 tilt 30: no cell centre in the region at h 4.0; using the 3 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing one foot UB5 tilt 30: no cell centre in the region at h 4.0; using the 5 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing one foot UB5 tilt 30: no cell centre in the region at h 4.0; using the 5 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing one foot UB6 tilt 30: no cell centre in the region at h 4.0; using the 3 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing one foot UB6 tilt 30: no cell centre in the region at h 4.0; using the 3 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing one foot UB6 tilt 30: no cell centre in the region at h 4.0; using the 1 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing one foot UB6 tilt 30: no cell centre in the region at h 4.0; using the 1 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing one foot UB6 tilt 30: no cell centre in the region at h 4.0; using the 3 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing one foot UB6 tilt 30: no cell centre in the region at h 4.0; using the 1 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing one foot UB6 tilt 30: no cell centre in the region at h 4.0; using the 1 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing one foot UB6 tilt 30: no cell centre in the region at h 4.0; using the 3 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing one foot UB6 tilt 30: no cell centre in the region at h 4.0; using the 5 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing one foot UB6 tilt 30: no cell centre in the region at h 4.0; using the 5 cells it intersects (3 x 3 x 3 samples per cell)
+  load corner hit 35 g on UB3 alone, dir (-0.92 +0.00 -0.40): no cell centre in the region at h 4.0; using the 3 cells it intersects (3 x 3 x 3 samples per cell)
+  load corner hit 35 g on UB3 alone, dir (-0.92 +0.00 -0.40): no cell centre in the region at h 4.0; using the 3 cells it intersects (3 x 3 x 3 samples per cell)
+  load corner hit 35 g on UB3 alone, dir (-0.92 +0.00 -0.40): no cell centre in the region at h 4.0; using the 1 cells it intersects (3 x 3 x 3 samples per cell)
+  load corner hit 35 g on UB3 alone, dir (-0.92 +0.00 -0.40): no cell centre in the region at h 4.0; using the 1 cells it intersects (3 x 3 x 3 samples per cell)
+  load corner hit 35 g on UB3 alone, dir (-0.92 +0.00 -0.40): no cell centre in the region at h 4.0; using the 3 cells it intersects (3 x 3 x 3 samples per cell)
+  load corner hit 35 g on UB3 alone, dir (-0.92 +0.00 -0.40): no cell centre in the region at h 4.0; using the 1 cells it intersects (3 x 3 x 3 samples per cell)
+  load corner hit 35 g on UB3 alone, dir (-0.92 +0.00 -0.40): no cell centre in the region at h 4.0; using the 1 cells it intersects (3 x 3 x 3 samples per cell)
+  load corner hit 35 g on UB3 alone, dir (-0.92 +0.00 -0.40): no cell centre in the region at h 4.0; using the 3 cells it intersects (3 x 3 x 3 samples per cell)
+  load corner hit 35 g on UB3 alone, dir (-0.92 +0.00 -0.40): no cell centre in the region at h 4.0; using the 5 cells it intersects (3 x 3 x 3 samples per cell)
+  load corner hit 35 g on UB3 alone, dir (-0.92 +0.00 -0.40): no cell centre in the region at h 4.0; using the 5 cells it intersects (3 x 3 x 3 samples per cell)
+  load corner hit 35 g on UB7 alone, dir (+0.94 +0.00 -0.35): no cell centre in the region at h 4.0; using the 3 cells it intersects (3 x 3 x 3 samples per cell)
+  load corner hit 35 g on UB7 alone, dir (+0.94 +0.00 -0.35): no cell centre in the region at h 4.0; using the 3 cells it intersects (3 x 3 x 3 samples per cell)
+  load corner hit 35 g on UB7 alone, dir (+0.94 +0.00 -0.35): no cell centre in the region at h 4.0; using the 1 cells it intersects (3 x 3 x 3 samples per cell)
+  load corner hit 35 g on UB7 alone, dir (+0.94 +0.00 -0.35): no cell centre in the region at h 4.0; using the 1 cells it intersects (3 x 3 x 3 samples per cell)
+  load corner hit 35 g on UB7 alone, dir (+0.94 +0.00 -0.35): no cell centre in the region at h 4.0; using the 3 cells it intersects (3 x 3 x 3 samples per cell)
+  load corner hit 35 g on UB7 alone, dir (+0.94 +0.00 -0.35): no cell centre in the region at h 4.0; using the 1 cells it intersects (3 x 3 x 3 samples per cell)
+  load corner hit 35 g on UB7 alone, dir (+0.94 +0.00 -0.35): no cell centre in the region at h 4.0; using the 1 cells it intersects (3 x 3 x 3 samples per cell)
+  load corner hit 35 g on UB7 alone, dir (+0.94 +0.00 -0.35): no cell centre in the region at h 4.0; using the 3 cells it intersects (3 x 3 x 3 samples per cell)
+  load corner hit 35 g on UB7 alone, dir (+0.94 +0.00 -0.35): no cell centre in the region at h 4.0; using the 5 cells it intersects (3 x 3 x 3 samples per cell)
+  load corner hit 35 g on UB7 alone, dir (+0.94 +0.00 -0.35): no cell centre in the region at h 4.0; using the 5 cells it intersects (3 x 3 x 3 samples per cell)
+  load corner hit 35 g on UB4 alone, dir (-0.68 -0.68 -0.29): no cell centre in the region at h 4.0; using the 3 cells it intersects (3 x 3 x 3 samples per cell)
+  load corner hit 35 g on UB4 alone, dir (-0.68 -0.68 -0.29): no cell centre in the region at h 4.0; using the 3 cells it intersects (3 x 3 x 3 samples per cell)
+  load corner hit 35 g on UB4 alone, dir (-0.68 -0.68 -0.29): no cell centre in the region at h 4.0; using the 1 cells it intersects (3 x 3 x 3 samples per cell)
+  load corner hit 35 g on UB4 alone, dir (-0.68 -0.68 -0.29): no cell centre in the region at h 4.0; using the 1 cells it intersects (3 x 3 x 3 samples per cell)
+  load corner hit 35 g on UB4 alone, dir (-0.68 -0.68 -0.29): no cell centre in the region at h 4.0; using the 3 cells it intersects (3 x 3 x 3 samples per cell)
+  load corner hit 35 g on UB4 alone, dir (-0.68 -0.68 -0.29): no cell centre in the region at h 4.0; using the 1 cells it intersects (3 x 3 x 3 samples per cell)
+  load corner hit 35 g on UB4 alone, dir (-0.68 -0.68 -0.29): no cell centre in the region at h 4.0; using the 1 cells it intersects (3 x 3 x 3 samples per cell)
+  load corner hit 35 g on UB4 alone, dir (-0.68 -0.68 -0.29): no cell centre in the region at h 4.0; using the 3 cells it intersects (3 x 3 x 3 samples per cell)
+  load corner hit 35 g on UB4 alone, dir (-0.68 -0.68 -0.29): no cell centre in the region at h 4.0; using the 5 cells it intersects (3 x 3 x 3 samples per cell)
+  load corner hit 35 g on UB4 alone, dir (-0.68 -0.68 -0.29): no cell centre in the region at h 4.0; using the 5 cells it intersects (3 x 3 x 3 samples per cell)
+  load corner hit 35 g on UB2 alone, dir (-0.67 +0.68 -0.29): no cell centre in the region at h 4.0; using the 3 cells it intersects (3 x 3 x 3 samples per cell)
+  load corner hit 35 g on UB2 alone, dir (-0.67 +0.68 -0.29): no cell centre in the region at h 4.0; using the 3 cells it intersects (3 x 3 x 3 samples per cell)
+  load corner hit 35 g on UB2 alone, dir (-0.67 +0.68 -0.29): no cell centre in the region at h 4.0; using the 1 cells it intersects (3 x 3 x 3 samples per cell)
+  load corner hit 35 g on UB2 alone, dir (-0.67 +0.68 -0.29): no cell centre in the region at h 4.0; using the 1 cells it intersects (3 x 3 x 3 samples per cell)
+  load corner hit 35 g on UB2 alone, dir (-0.67 +0.68 -0.29): no cell centre in the region at h 4.0; using the 3 cells it intersects (3 x 3 x 3 samples per cell)
+  load corner hit 35 g on UB2 alone, dir (-0.67 +0.68 -0.29): no cell centre in the region at h 4.0; using the 1 cells it intersects (3 x 3 x 3 samples per cell)
+  load corner hit 35 g on UB2 alone, dir (-0.67 +0.68 -0.29): no cell centre in the region at h 4.0; using the 1 cells it intersects (3 x 3 x 3 samples per cell)
+  load corner hit 35 g on UB2 alone, dir (-0.67 +0.68 -0.29): no cell centre in the region at h 4.0; using the 3 cells it intersects (3 x 3 x 3 samples per cell)
+  load corner hit 35 g on UB2 alone, dir (-0.67 +0.68 -0.29): no cell centre in the region at h 4.0; using the 5 cells it intersects (3 x 3 x 3 samples per cell)
+  load corner hit 35 g on UB2 alone, dir (-0.67 +0.68 -0.29): no cell centre in the region at h 4.0; using the 5 cells it intersects (3 x 3 x 3 samples per cell)
+layout: organic finish: drawn bodies kept as 2.8 mm functional skins (10.75 cm3); 0.00 cm3 of drawn volume opened to the design
+layout: min member 6.25 mm (rods), plates 5.68 mm, filter radius 6.44 mm = 1.61 cells, erosion depth 1.71 mm; volfrac 0.021 of 996 design cells
+layout: WARNING filter radius 1.61 cells < 2: the grid is too coarse for 6.25 mm members; use h <= 2.58
+layout: drawn bodies and keep-outs mirror about y: the design is held symmetric there
+layout: WARNING nearly mirrored in x (6.3% of passive cells differ): no symmetry
+layout: WARNING nearly mirrored in z (6.7% of passive cells differ): no symmetry
+layout: 1 drawn bodies (168 cells), held solid in every realization; eroded filter: masked
+layout: 8 load cases + 0 tie cases (0 bodies tied, 1 held by support 'default') + 0 gate ties + 0 held ties
+layout: 0 tie cases dropped; 0 drawn bodies held to body 1 by the connectivity row instead (limit 20.0 x the all-solid measure)
+fem: grid (24, 16, 24) = 9,216 elements, 5,418 active dofs; backend direct (direct estimate 0.0 GB, budget 11.8 GB)
+audit: memory: estimated peak 0.5 GB (held 0.38, factor 0.02, assembly 0.01, block 0.04, energies 0.0) for 8 cases on 5,418 active dofs (direct), limit 14 GB
+audit: memory: build from the envelope: estimated peak 1.0 GB (held 0.38, gate 0.6, mesh 0.0) for a 57.8 x 53.7 x 67.5 mm part (14 M gate cells at 0.25 mm; held + the larger of gate and mesh, one after the other), limit 14 GB
+cavity: no-sealed-void constraint on 1,174 cells (590 free nodes), T0 32.41; 10 fixed-void cells no outside reaches (drawn chamber)
+memory: peak 1.3 GB after the first iteration (estimate 0.45 GB, limit 14 GB)
+it   1 beta    1 J  10.0000 vol 0.0601 (dil 0.0719 g +1.857) grey 21.5% ch 0.021 worst corner hit 35 g on UB7 alone 95.3 cav 1.03 (off) 0.4s
+it   2 beta    1 J  10.0062 vol 0.0455 (dil 0.0540 g +1.146) grey 18.3% ch 0.000 worst corner hit 35 g on UB7 alone 95.3 cav 1.03 (off) 0.3s
+it   3 beta    1 J  10.0062 vol 0.0455 (dil 0.0540 g +1.146) grey 18.3% ch 0.000 worst corner hit 35 g on UB7 alone 95.3 cav 1.03 (off) 0.6s
+it   4 beta    1 J  10.0062 vol 0.0455 (dil 0.0540 g +1.146) grey 18.3% ch 0.000 worst corner hit 35 g on UB7 alone 95.3 cav 1.03 (off) 0.5s
+it   5 beta    1 J  10.0062 vol 0.0455 (dil 0.0540 g +1.146) grey 18.3% ch 0.000 worst corner hit 35 g on UB7 alone 95.3 cav 1.03 (off) 0.4s
+it   6 beta    1 J  10.0062 vol 0.0455 (dil 0.0540 g +1.151) grey 18.3% ch 0.000 worst corner hit 35 g on UB7 alone 95.3 cav 1.03 (off) 0.5s
+it   7 beta    1 J  10.0062 vol 0.0455 (dil 0.0540 g +1.151) grey 18.3% ch 0.000 worst corner hit 35 g on UB7 alone 95.3 cav 1.03 (off) 0.6s
+it   8 beta    1 J  10.0062 vol 0.0455 (dil 0.0540 g +1.151) grey 18.3% ch 0.000 worst corner hit 35 g on UB7 alone 95.3 cav 1.03 (off) 0.5s
+it   9 beta    1 J  10.0062 vol 0.0455 (dil 0.0540 g +1.151) grey 18.3% ch 0.000 worst corner hit 35 g on UB7 alone 95.3 cav 1.03 (off) 0.4s
+it  10 beta    1 J  10.0062 vol 0.0455 (dil 0.0540 g +1.151) grey 18.3% ch 0.000 worst corner hit 35 g on UB7 alone 95.3 cav 1.03 (off) 0.4s
+it  11 beta    1 J  10.0062 vol 0.0455 (dil 0.0540 g +1.154) grey 18.3% ch 0.000 worst corner hit 35 g on UB7 alone 95.3 cav 1.03 (off) 0.4s
+it  12 beta    1 J  10.0062 vol 0.0455 (dil 0.0540 g +1.154) grey 18.3% ch 0.000 worst corner hit 35 g on UB7 alone 95.3 cav 1.03 (off) 0.4s
+it  13 beta    1 J  10.0062 vol 0.0455 (dil 0.0540 g +1.154) grey 18.3% ch 0.000 worst corner hit 35 g on UB7 alone 95.3 cav 1.03 (off) 0.4s
+it  14 beta    1 J  10.0062 vol 0.0455 (dil 0.0540 g +1.154) grey 18.3% ch 0.000 worst corner hit 35 g on UB7 alone 95.3 cav 1.03 (off) 0.4s
+it  15 beta    1 J  10.0062 vol 0.0455 (dil 0.0540 g +1.154) grey 18.3% ch 0.000 worst corner hit 35 g on UB7 alone 95.3 cav 1.03 (off) 0.3s
+it  16 beta    1 J  10.0062 vol 0.0455 (dil 0.0540 g +1.157) grey 18.3% ch 0.000 worst corner hit 35 g on UB7 alone 95.3 cav 1.03 (off) 0.6s
+it  17 beta    1 J  10.0062 vol 0.0455 (dil 0.0540 g +1.157) grey 18.3% ch 0.000 worst corner hit 35 g on UB7 alone 95.3 cav 1.03 (off) 0.3s
+it  18 beta    1 J  10.0062 vol 0.0455 (dil 0.0540 g +1.157) grey 18.3% ch 0.000 worst corner hit 35 g on UB7 alone 95.3 cav 1.03 (off) 0.3s
+it  19 beta    1 J  10.0062 vol 0.0455 (dil 0.0540 g +1.157) grey 18.3% ch 0.000 worst corner hit 35 g on UB7 alone 95.3 cav 1.03 (off) 0.3s
+it  20 beta    1 J  10.0062 vol 0.0455 (dil 0.0540 g +1.157) grey 18.3% ch 0.000 worst corner hit 35 g on UB7 alone 95.3 cav 1.03 (off) 0.6s
+it  21 beta    1 J  10.0062 vol 0.0455 (dil 0.0540 g +1.158) grey 18.3% ch 0.000 worst corner hit 35 g on UB7 alone 95.3 cav 1.03 (off) 0.4s
+it  22 beta    1 J  10.0062 vol 0.0455 (dil 0.0540 g +1.158) grey 18.3% ch 0.000 worst corner hit 35 g on UB7 alone 95.3 cav 1.03 (off) 0.4s
+it  23 beta    1 J  10.0062 vol 0.0455 (dil 0.0540 g +1.158) grey 18.3% ch 0.000 worst corner hit 35 g on UB7 alone 95.3 cav 1.03 (off) 0.3s
+it  24 beta    1 J  10.0062 vol 0.0455 (dil 0.0540 g +1.158) grey 18.3% ch 0.000 worst corner hit 35 g on UB7 alone 95.3 cav 1.03 (off) 0.5s
+it  25 beta    1 J  10.0062 vol 0.0455 (dil 0.0540 g +1.158) grey 18.3% ch 0.000 worst corner hit 35 g on UB7 alone 95.3 cav 1.03 (off) 0.4s
+layout: beta 1 done: eroded design 5 bodies, main 54.8%; drawn bodies outside the main body: 4
+it  26 beta    2 J  10.0062 vol 0.0374 (dil 0.0643 g +0.776) grey 14.3% ch 0.000 worst corner hit 35 g on UB7 alone 95.3 cav 1.03 (off) 0.4s
+it  27 beta    2 J  10.0062 vol 0.0374 (dil 0.0643 g +0.776) grey 14.3% ch 0.000 worst corner hit 35 g on UB7 alone 95.3 cav 1.03 (off) 0.4s
+it  28 beta    2 J  10.0062 vol 0.0374 (dil 0.0643 g +0.776) grey 14.3% ch 0.000 worst corner hit 35 g on UB7 alone 95.3 cav 1.03 (off) 0.4s
+it  29 beta    2 J  10.0062 vol 0.0374 (dil 0.0643 g +0.776) grey 14.3% ch 0.000 worst corner hit 35 g on UB7 alone 95.3 cav 1.03 (off) 0.6s
+it  30 beta    2 J  10.0062 vol 0.0374 (dil 0.0643 g +0.776) grey 14.3% ch 0.000 worst corner hit 35 g on UB7 alone 95.3 cav 1.03 (off) 0.5s
+it  31 beta    2 J  10.0062 vol 0.0374 (dil 0.0643 g +0.776) grey 14.3% ch 0.000 worst corner hit 35 g on UB7 alone 95.3 cav 1.03 (off) 0.3s
+it  32 beta    2 J  10.0062 vol 0.0374 (dil 0.0643 g +0.776) grey 14.3% ch 0.000 worst corner hit 35 g on UB7 alone 95.3 cav 1.03 (off) 0.3s
+it  33 beta    2 J  10.0062 vol 0.0374 (dil 0.0643 g +0.776) grey 14.3% ch 0.000 worst corner hit 35 g on UB7 alone 95.3 cav 1.03 (off) 0.5s
+it  34 beta    2 J  10.0062 vol 0.0374 (dil 0.0643 g +0.776) grey 14.3% ch 0.000 worst corner hit 35 g on UB7 alone 95.3 cav 1.03 (off) 0.5s
+it  35 beta    2 J  10.0062 vol 0.0374 (dil 0.0643 g +0.776) grey 14.3% ch 0.000 worst corner hit 35 g on UB7 alone 95.3 cav 1.03 (off) 0.4s
+it  36 beta    2 J  10.0062 vol 0.0374 (dil 0.0643 g +0.776) grey 14.3% ch 0.000 worst corner hit 35 g on UB7 alone 95.3 cav 1.03 (off) 0.3s
+it  37 beta    2 J  10.0062 vol 0.0374 (dil 0.0643 g +0.776) grey 14.3% ch 0.000 worst corner hit 35 g on UB7 alone 95.3 cav 1.03 (off) 0.5s
+it  38 beta    2 J  10.0062 vol 0.0374 (dil 0.0643 g +0.776) grey 14.3% ch 0.000 worst corner hit 35 g on UB7 alone 95.3 cav 1.03 (off) 0.4s
+it  39 beta    2 J  10.0062 vol 0.0374 (dil 0.0643 g +0.776) grey 14.3% ch 0.000 worst corner hit 35 g on UB7 alone 95.3 cav 1.03 (off) 0.6s
+it  40 beta    2 J  10.0062 vol 0.0374 (dil 0.0643 g +0.776) grey 14.3% ch 0.000 worst corner hit 35 g on UB7 alone 95.3 cav 1.03 (off) 0.4s
+it  41 beta    2 J  10.0062 vol 0.0374 (dil 0.0643 g +0.776) grey 14.3% ch 0.000 worst corner hit 35 g on UB7 alone 95.3 cav 1.03 (off) 0.5s
+it  42 beta    2 J  10.0062 vol 0.0374 (dil 0.0643 g +0.776) grey 14.3% ch 0.000 worst corner hit 35 g on UB7 alone 95.3 cav 1.03 (off) 0.6s
+it  43 beta    2 J  10.0062 vol 0.0374 (dil 0.0643 g +0.776) grey 14.3% ch 0.000 worst corner hit 35 g on UB7 alone 95.3 cav 1.03 (off) 0.3s
+it  44 beta    2 J  10.0062 vol 0.0374 (dil 0.0643 g +0.776) grey 14.3% ch 0.000 worst corner hit 35 g on UB7 alone 95.3 cav 1.03 (off) 0.4s
+it  45 beta    2 J  10.0062 vol 0.0374 (dil 0.0643 g +0.776) grey 14.3% ch 0.000 worst corner hit 35 g on UB7 alone 95.3 cav 1.03 (off) 0.4s
+it  46 beta    2 J  10.0062 vol 0.0374 (dil 0.0643 g +0.776) grey 14.3% ch 0.000 worst corner hit 35 g on UB7 alone 95.3 cav 1.03 (off) 0.4s
+it  47 beta    2 J  10.0062 vol 0.0374 (dil 0.0643 g +0.776) grey 14.3% ch 0.000 worst corner hit 35 g on UB7 alone 95.3 cav 1.03 (off) 0.4s
+it  48 beta    2 J  10.0062 vol 0.0374 (dil 0.0643 g +0.776) grey 14.3% ch 0.000 worst corner hit 35 g on UB7 alone 95.3 cav 1.03 (off) 0.4s
+it  49 beta    2 J  10.0062 vol 0.0374 (dil 0.0643 g +0.776) grey 14.3% ch 0.000 worst corner hit 35 g on UB7 alone 95.3 cav 1.03 (off) 0.4s
+it  50 beta    2 J  10.0062 vol 0.0374 (dil 0.0643 g +0.776) grey 14.3% ch 0.000 worst corner hit 35 g on UB7 alone 95.3 cav 1.03 (off) 0.6s
+layout: beta 2 done: eroded design 5 bodies, main 54.8%; drawn bodies outside the main body: 4
+it  51 beta    4 J  10.0062 vol 0.0210 (dil 0.0767 g +0.216) grey  5.4% ch 0.000 worst corner hit 35 g on UB7 alone 95.3 cav 1.03 (off) 0.4s
+it  52 beta    4 J  10.0062 vol 0.0210 (dil 0.0767 g +0.216) grey  5.4% ch 0.000 worst corner hit 35 g on UB7 alone 95.3 cav 1.03 (off) 0.6s
+it  53 beta    4 J  10.0062 vol 0.0210 (dil 0.0767 g +0.216) grey  5.4% ch 0.000 worst corner hit 35 g on UB7 alone 95.3 cav 1.03 (off) 0.4s
+it  54 beta    4 J  10.0062 vol 0.0210 (dil 0.0767 g +0.216) grey  5.4% ch 0.000 worst corner hit 35 g on UB7 alone 95.3 cav 1.03 (off) 0.4s
+it  55 beta    4 J  10.0062 vol 0.0210 (dil 0.0767 g +0.216) grey  5.4% ch 0.000 worst corner hit 35 g on UB7 alone 95.3 cav 1.03 (off) 0.5s
+it  56 beta    4 J  10.0062 vol 0.0210 (dil 0.0767 g +0.216) grey  5.4% ch 0.000 worst corner hit 35 g on UB7 alone 95.3 cav 1.03 (off) 0.4s
+it  57 beta    4 J  10.0062 vol 0.0210 (dil 0.0767 g +0.216) grey  5.4% ch 0.000 worst corner hit 35 g on UB7 alone 95.3 cav 1.03 (off) 0.4s
+it  58 beta    4 J  10.0062 vol 0.0210 (dil 0.0767 g +0.216) grey  5.4% ch 0.000 worst corner hit 35 g on UB7 alone 95.3 cav 1.03 (off) 0.3s
+it  59 beta    4 J  10.0062 vol 0.0210 (dil 0.0767 g +0.216) grey  5.4% ch 0.000 worst corner hit 35 g on UB7 alone 95.3 cav 1.03 (off) 0.4s
+it  60 beta    4 J  10.0062 vol 0.0210 (dil 0.0767 g +0.216) grey  5.4% ch 0.000 worst corner hit 35 g on UB7 alone 95.3 cav 1.03 (off) 0.5s
+it  61 beta    4 J  10.0062 vol 0.0210 (dil 0.0767 g +0.216) grey  5.4% ch 0.000 worst corner hit 35 g on UB7 alone 95.3 cav 1.03 (off) 0.5s
+it  62 beta    4 J  10.0062 vol 0.0210 (dil 0.0767 g +0.216) grey  5.4% ch 0.000 worst corner hit 35 g on UB7 alone 95.3 cav 1.03 (off) 0.4s
+it  63 beta    4 J  10.0062 vol 0.0210 (dil 0.0767 g +0.216) grey  5.4% ch 0.000 worst corner hit 35 g on UB7 alone 95.3 cav 1.03 (off) 0.5s
+it  64 beta    4 J  10.0062 vol 0.0210 (dil 0.0767 g +0.216) grey  5.4% ch 0.000 worst corner hit 35 g on UB7 alone 95.3 cav 1.03 (off) 0.5s
+it  65 beta    4 J  10.0062 vol 0.0210 (dil 0.0767 g +0.216) grey  5.4% ch 0.000 worst corner hit 35 g on UB7 alone 95.3 cav 1.03 (off) 0.4s
+it  66 beta    4 J  10.0062 vol 0.0210 (dil 0.0767 g +0.216) grey  5.4% ch 0.000 worst corner hit 35 g on UB7 alone 95.3 cav 1.03 (off) 0.3s
+it  67 beta    4 J  10.0062 vol 0.0210 (dil 0.0767 g +0.216) grey  5.4% ch 0.000 worst corner hit 35 g on UB7 alone 95.3 cav 1.03 (off) 0.3s
+it  68 beta    4 J  10.0062 vol 0.0210 (dil 0.0767 g +0.216) grey  5.4% ch 0.000 worst corner hit 35 g on UB7 alone 95.3 cav 1.03 (off) 0.3s
+it  69 beta    4 J  10.0062 vol 0.0210 (dil 0.0767 g +0.216) grey  5.4% ch 0.000 worst corner hit 35 g on UB7 alone 95.3 cav 1.03 (off) 0.5s
+it  70 beta    4 J  10.0062 vol 0.0210 (dil 0.0767 g +0.216) grey  5.4% ch 0.000 worst corner hit 35 g on UB7 alone 95.3 cav 1.03 (off) 0.3s
+it  71 beta    4 J  10.0062 vol 0.0210 (dil 0.0767 g +0.216) grey  5.4% ch 0.000 worst corner hit 35 g on UB7 alone 95.3 cav 1.03 (off) 0.4s
+it  72 beta    4 J  10.0062 vol 0.0210 (dil 0.0767 g +0.216) grey  5.4% ch 0.000 worst corner hit 35 g on UB7 alone 95.3 cav 1.03 (off) 0.5s
+it  73 beta    4 J  10.0062 vol 0.0210 (dil 0.0767 g +0.216) grey  5.4% ch 0.000 worst corner hit 35 g on UB7 alone 95.3 cav 1.03 (off) 0.4s
+it  74 beta    4 J  10.0062 vol 0.0210 (dil 0.0767 g +0.216) grey  5.4% ch 0.000 worst corner hit 35 g on UB7 alone 95.3 cav 1.03 (off) 0.4s
+it  75 beta    4 J  10.0062 vol 0.0210 (dil 0.0767 g +0.216) grey  5.4% ch 0.000 worst corner hit 35 g on UB7 alone 95.3 cav 1.03 (off) 0.4s
+layout: stopped (beta_stop) at it 75, beta 4, 32 s
+layout: beta 4 done: eroded design 5 bodies, main 54.8%; drawn bodies outside the main body: 4
+coarse stage done: 75 iterations, 75 s, peak 1.313252 GB
+B3: grid (32, 32, 40) h 2.0 = 40,960 cells; design 8,112 (64.9 cm3), drawn 1,222, void 31,626
+  support default: 76 cells, 226 nodes
+layout: organic finish: drawn bodies kept as 2.8 mm functional skins (9.78 cm3); 0.00 cm3 of drawn volume opened to the design
+layout: 2 cells (0 drawn, 2 design) round [-104.2, 0.0, -101.5] are joined to no support at h 2.0: left out of the model; a load on them moves to the nearest cells the supports reach (_cases)
+layout: min member 6.25 mm (rods), plates 5.68 mm, filter radius 6.44 mm = 3.22 cells, erosion depth 1.71 mm; volfrac 0.021 of 8,110 design cells
+layout: drawn bodies and keep-outs mirror about y: the design is held symmetric there
+layout: 1 drawn bodies; anchored cores 64 cells, skins 1,158 cells (eroded with the design); eroded filter: masked
+layout: 8 load cases + 0 tie cases (0 bodies tied, 1 held by support 'default') + 0 gate ties + 0 held ties
+layout: 0 tie cases dropped; 0 drawn bodies held to body 1 by the connectivity row instead (limit 20.0 x the all-solid measure)
+layout: reachability OK: every drawn body can be joined by members of 6.25 mm
+fem: grid (32, 32, 40) = 40,960 elements, 36,204 active dofs; backend direct (direct estimate 0.2 GB, budget 11.8 GB)
+audit: memory: estimated peak 1.0 GB (held 0.49, factor 0.21, assembly 0.09, block 0.2, energies 0.01) for 8 cases on 36,204 active dofs (direct), limit 14 GB
+audit: memory: build from the envelope: estimated peak 1.1 GB (held 0.49, gate 0.6, mesh 0.0) for a 57.8 x 53.7 x 67.5 mm part (14 M gate cells at 0.25 mm; held + the larger of gate and mesh, one after the other), limit 14 GB
+cavity: no-sealed-void constraint on 9,360 cells (6,670 free nodes), T0 40.47; 28 fixed-void cells no outside reaches (drawn chamber)
+audit: room_full 0.110 filled solid ('landing one foot UB3 tilt 30'), budget 2% of the room, uniformly thinned ~5.32
+layout: warm start from a (24, 16, 24) grid (h 4.0): mean x 0.035
+memory: peak 1.5 GB after the first iteration (estimate 1.01 GB, limit 14 GB)
+it   1 beta    4 J  10.0000 vol 0.0425 (dil 0.1149 g +1.057) grey 11.5% ch 0.100 worst corner hit 35 g on UB7 alone 4.95e+04 cav 1.16 (off) 38.9s
+it   2 beta    4 J  10.8408 vol 0.0404 (dil 0.1116 g +0.998) grey 10.9% ch 0.100 worst corner hit 35 g on UB7 alone 5.37e+04 cav 1.07 (off) 39.3s
+it   3 beta    4 J  11.6799 vol 0.0383 (dil 0.1082 g +0.939) grey 10.6% ch 0.100 worst corner hit 35 g on UB7 alone 5.79e+04 cav 1.21 (off) 38.6s
+it   4 beta    4 J  12.5122 vol 0.0363 (dil 0.1049 g +0.878) grey 10.2% ch 0.100 worst corner hit 35 g on UB7 alone 6.2e+04 cav 1.61 (off) 37.7s
+it   5 beta    4 J  13.3227 vol 0.0344 (dil 0.1015 g +0.817) grey  9.9% ch 0.100 worst corner hit 35 g on UB7 alone 6.6e+04 cav 1.39 (off) 38.8s
+it   6 beta    4 J  14.1072 vol 0.0325 (dil 0.0981 g +0.710) grey  9.5% ch 0.100 worst corner hit 35 g on UB7 alone 6.99e+04 cav 1.02 (off) 35.5s
+it   7 beta    4 J  14.8645 vol 0.0307 (dil 0.0946 g +0.650) grey  9.3% ch 0.100 worst corner hit 35 g on UB7 alone 7.35e+04 cav 1.01 (off) 50.9s
+it   8 beta    4 J  15.5956 vol 0.0289 (dil 0.0911 g +0.590) grey  8.9% ch 0.100 worst corner hit 35 g on UB7 alone 7.7e+04 cav 1.01 (off) 57.4s
+it   9 beta    4 J  16.3034 vol 0.0272 (dil 0.0877 g +0.529) grey  8.4% ch 0.100 worst corner hit 35 g on UB7 alone 8.03e+04 cav 1.00 (off) 54.7s
+it  10 beta    4 J  16.9914 vol 0.0256 (dil 0.0842 g +0.468) grey  7.8% ch 0.100 worst corner hit 35 g on UB7 alone 8.34e+04 cav 1.02 (off) 55.9s
+it  11 beta    4 J  17.6643 vol 0.0241 (dil 0.0807 g +0.338) grey  7.2% ch 0.015 worst corner hit 35 g on UB7 alone 8.63e+04 cav 1.19 (off) 55.7s
+it  12 beta    4 J  17.6795 vol 0.0241 (dil 0.0807 g +0.338) grey  7.2% ch 0.000 worst corner hit 35 g on UB7 alone 8.64e+04 cav 1.19 (off) 34.9s
+it  13 beta    4 J  17.6795 vol 0.0241 (dil 0.0807 g +0.338) grey  7.2% ch 0.000 worst corner hit 35 g on UB7 alone 8.64e+04 cav 1.19 (off) 44.1s
+it  14 beta    4 J  17.6795 vol 0.0241 (dil 0.0807 g +0.338) grey  7.2% ch 0.000 worst corner hit 35 g on UB7 alone 8.64e+04 cav 1.19 (off) 59.4s
+it  15 beta    4 J  17.6795 vol 0.0241 (dil 0.0807 g +0.338) grey  7.2% ch 0.000 worst corner hit 35 g on UB7 alone 8.64e+04 cav 1.19 (off) 30.7s
+it  16 beta    4 J  17.6795 vol 0.0241 (dil 0.0807 g +0.301) grey  7.2% ch 0.000 worst corner hit 35 g on UB7 alone 8.64e+04 cav 1.19 (off) 31.6s
+it  17 beta    4 J  17.6795 vol 0.0241 (dil 0.0807 g +0.301) grey  7.2% ch 0.000 worst corner hit 35 g on UB7 alone 8.64e+04 cav 1.19 (off) 29.6s
+it  18 beta    4 J  17.6795 vol 0.0241 (dil 0.0807 g +0.301) grey  7.2% ch 0.000 worst corner hit 35 g on UB7 alone 8.64e+04 cav 1.19 (off) 30.0s
+it  19 beta    4 J  17.6795 vol 0.0241 (dil 0.0807 g +0.301) grey  7.2% ch 0.000 worst corner hit 35 g on UB7 alone 8.64e+04 cav 1.19 (off) 28.7s
+it  20 beta    4 J  17.6795 vol 0.0241 (dil 0.0807 g +0.301) grey  7.2% ch 0.000 worst corner hit 35 g on UB7 alone 8.64e+04 cav 1.19 (off) 31.5s
+it  21 beta    4 J  17.6795 vol 0.0241 (dil 0.0807 g +0.301) grey  7.2% ch 0.000 worst corner hit 35 g on UB7 alone 8.64e+04 cav 1.19 (off) 32.9s
+it  22 beta    4 J  17.6795 vol 0.0241 (dil 0.0807 g +0.301) grey  7.2% ch 0.000 worst corner hit 35 g on UB7 alone 8.64e+04 cav 1.19 (off) 28.9s
+it  23 beta    4 J  17.6795 vol 0.0241 (dil 0.0807 g +0.301) grey  7.2% ch 0.000 worst corner hit 35 g on UB7 alone 8.64e+04 cav 1.19 (off) 28.5s
+it  24 beta    4 J  17.6795 vol 0.0241 (dil 0.0807 g +0.301) grey  7.2% ch 0.000 worst corner hit 35 g on UB7 alone 8.64e+04 cav 1.19 (off) 28.7s
+it  25 beta    4 J  17.6795 vol 0.0241 (dil 0.0807 g +0.301) grey  7.2% ch 0.000 worst corner hit 35 g on UB7 alone 8.64e+04 cav 1.19 (off) 30.8s
+it  26 beta    4 J  17.6795 vol 0.0241 (dil 0.0807 g +0.301) grey  7.2% ch 0.000 worst corner hit 35 g on UB7 alone 8.64e+04 cav 1.19 (off) 31.6s
+it  27 beta    4 J  17.6795 vol 0.0241 (dil 0.0807 g +0.301) grey  7.2% ch 0.000 worst corner hit 35 g on UB7 alone 8.64e+04 cav 1.19 (off) 29.8s
+it  28 beta    4 J  17.6795 vol 0.0241 (dil 0.0807 g +0.301) grey  7.2% ch 0.000 worst corner hit 35 g on UB7 alone 8.64e+04 cav 1.19 (off) 29.9s
+it  29 beta    4 J  17.6795 vol 0.0241 (dil 0.0807 g +0.301) grey  7.2% ch 0.000 worst corner hit 35 g on UB7 alone 8.64e+04 cav 1.19 (off) 31.4s
+it  30 beta    4 J  17.6795 vol 0.0241 (dil 0.0807 g +0.301) grey  7.2% ch 0.000 worst corner hit 35 g on UB7 alone 8.64e+04 cav 1.19 (off) 34.1s
+it  31 beta    4 J  17.6795 vol 0.0241 (dil 0.0807 g +0.301) grey  7.2% ch 0.000 worst corner hit 35 g on UB7 alone 8.64e+04 cav 1.19 (off) 29.3s
+it  32 beta    4 J  17.6795 vol 0.0241 (dil 0.0807 g +0.301) grey  7.2% ch 0.000 worst corner hit 35 g on UB7 alone 8.64e+04 cav 1.19 (off) 28.7s
+it  33 beta    4 J  17.6795 vol 0.0241 (dil 0.0807 g +0.301) grey  7.2% ch 0.000 worst corner hit 35 g on UB7 alone 8.64e+04 cav 1.19 (off) 27.7s
+it  34 beta    4 J  17.6795 vol 0.0241 (dil 0.0807 g +0.301) grey  7.2% ch 0.000 worst corner hit 35 g on UB7 alone 8.64e+04 cav 1.19 (off) 28.2s
+it  35 beta    4 J  17.6795 vol 0.0241 (dil 0.0807 g +0.301) grey  7.2% ch 0.000 worst corner hit 35 g on UB7 alone 8.64e+04 cav 1.19 (off) 30.1s
+layout: beta 4 done: eroded design 33 bodies, main 21.7%; drawn bodies outside the main body: 32
+early check: skipped after beta 4: the field is not one body from the loads to the supports yet (2 bodies)
+it  36 beta    8 J  55.8200 vol 0.0107 (dil 0.0808 g +0.302) grey  2.2% ch 0.000 worst landing one foot UB3 tilt 30 2.74e+05 cav 1.19 (off) 29.6s
+it  37 beta    8 J  55.8200 vol 0.0107 (dil 0.0808 g +0.302) grey  2.2% ch 0.000 worst landing one foot UB3 tilt 30 2.74e+05 cav 1.19 (off) 28.3s
+it  38 beta    8 J  55.8200 vol 0.0107 (dil 0.0808 g +0.302) grey  2.2% ch 0.000 worst landing one foot UB3 tilt 30 2.74e+05 cav 1.19 (off) 29.8s
+it  39 beta    8 J  55.8200 vol 0.0107 (dil 0.0808 g +0.302) grey  2.2% ch 0.000 worst landing one foot UB3 tilt 30 2.74e+05 cav 1.19 (off) 31.4s
+it  40 beta    8 J  55.8200 vol 0.0107 (dil 0.0808 g +0.302) grey  2.2% ch 0.000 worst landing one foot UB3 tilt 30 2.74e+05 cav 1.19 (off) 29.0s
+it  41 beta    8 J  55.8200 vol 0.0107 (dil 0.0808 g +0.302) grey  2.2% ch 0.000 worst landing one foot UB3 tilt 30 2.74e+05 cav 1.19 (off) 29.7s
+it  42 beta    8 J  55.8200 vol 0.0107 (dil 0.0808 g +0.302) grey  2.2% ch 0.000 worst landing one foot UB3 tilt 30 2.74e+05 cav 1.19 (off) 30.0s
+it  43 beta    8 J  55.8200 vol 0.0107 (dil 0.0808 g +0.302) grey  2.2% ch 0.000 worst landing one foot UB3 tilt 30 2.74e+05 cav 1.19 (off) 31.4s
+it  44 beta    8 J  55.8200 vol 0.0107 (dil 0.0808 g +0.302) grey  2.2% ch 0.000 worst landing one foot UB3 tilt 30 2.74e+05 cav 1.19 (off) 32.5s
+it  45 beta    8 J  55.8200 vol 0.0107 (dil 0.0808 g +0.302) grey  2.2% ch 0.000 worst landing one foot UB3 tilt 30 2.74e+05 cav 1.19 (off) 31.7s
+it  46 beta    8 J  55.8200 vol 0.0107 (dil 0.0808 g +0.302) grey  2.2% ch 0.000 worst landing one foot UB3 tilt 30 2.74e+05 cav 1.19 (off) 30.2s
+it  47 beta    8 J  55.8200 vol 0.0107 (dil 0.0808 g +0.302) grey  2.2% ch 0.000 worst landing one foot UB3 tilt 30 2.74e+05 cav 1.19 (off) 29.6s
+it  48 beta    8 J  55.8200 vol 0.0107 (dil 0.0808 g +0.302) grey  2.2% ch 0.000 worst landing one foot UB3 tilt 30 2.74e+05 cav 1.19 (off) 29.4s
+it  49 beta    8 J  55.8200 vol 0.0107 (dil 0.0808 g +0.302) grey  2.2% ch 0.000 worst landing one foot UB3 tilt 30 2.74e+05 cav 1.19 (off) 30.4s
+it  50 beta    8 J  55.8200 vol 0.0107 (dil 0.0808 g +0.302) grey  2.2% ch 0.000 worst landing one foot UB3 tilt 30 2.74e+05 cav 1.19 (off) 30.7s
+it  51 beta    8 J  55.8200 vol 0.0107 (dil 0.0808 g +0.302) grey  2.2% ch 0.000 worst landing one foot UB3 tilt 30 2.74e+05 cav 1.19 (off) 29.4s
+it  52 beta    8 J  55.8200 vol 0.0107 (dil 0.0808 g +0.302) grey  2.2% ch 0.000 worst landing one foot UB3 tilt 30 2.74e+05 cav 1.19 (off) 29.9s
+it  53 beta    8 J  55.8200 vol 0.0107 (dil 0.0808 g +0.302) grey  2.2% ch 0.000 worst landing one foot UB3 tilt 30 2.74e+05 cav 1.19 (off) 27.8s
+it  54 beta    8 J  55.8200 vol 0.0107 (dil 0.0808 g +0.302) grey  2.2% ch 0.000 worst landing one foot UB3 tilt 30 2.74e+05 cav 1.19 (off) 27.5s
+it  55 beta    8 J  55.8200 vol 0.0107 (dil 0.0808 g +0.302) grey  2.2% ch 0.000 worst landing one foot UB3 tilt 30 2.74e+05 cav 1.19 (off) 29.4s
+it  56 beta    8 J  55.8200 vol 0.0107 (dil 0.0808 g +0.302) grey  2.2% ch 0.000 worst landing one foot UB3 tilt 30 2.74e+05 cav 1.19 (off) 29.1s
+it  57 beta    8 J  55.8200 vol 0.0107 (dil 0.0808 g +0.302) grey  2.2% ch 0.000 worst landing one foot UB3 tilt 30 2.74e+05 cav 1.19 (off) 28.5s
+it  58 beta    8 J  55.8200 vol 0.0107 (dil 0.0808 g +0.302) grey  2.2% ch 0.000 worst landing one foot UB3 tilt 30 2.74e+05 cav 1.19 (off) 30.4s
+it  59 beta    8 J  55.8200 vol 0.0107 (dil 0.0808 g +0.302) grey  2.2% ch 0.000 worst landing one foot UB3 tilt 30 2.74e+05 cav 1.19 (off) 28.7s
+it  60 beta    8 J  55.8200 vol 0.0107 (dil 0.0808 g +0.302) grey  2.2% ch 0.000 worst landing one foot UB3 tilt 30 2.74e+05 cav 1.19 (off) 28.3s
+it  61 beta    8 J  55.8200 vol 0.0107 (dil 0.0808 g +0.302) grey  2.2% ch 0.000 worst landing one foot UB3 tilt 30 2.74e+05 cav 1.19 (off) 28.5s
+it  62 beta    8 J  55.8200 vol 0.0107 (dil 0.0808 g +0.302) grey  2.2% ch 0.000 worst landing one foot UB3 tilt 30 2.74e+05 cav 1.19 (off) 29.1s
+it  63 beta    8 J  55.8200 vol 0.0107 (dil 0.0808 g +0.302) grey  2.2% ch 0.000 worst landing one foot UB3 tilt 30 2.74e+05 cav 1.19 (off) 27.7s
+it  64 beta    8 J  55.8200 vol 0.0107 (dil 0.0808 g +0.302) grey  2.2% ch 0.000 worst landing one foot UB3 tilt 30 2.74e+05 cav 1.19 (off) 27.5s
+it  65 beta    8 J  55.8200 vol 0.0107 (dil 0.0808 g +0.302) grey  2.2% ch 0.000 worst landing one foot UB3 tilt 30 2.74e+05 cav 1.19 (off) 28.0s
+it  66 beta    8 J  55.8200 vol 0.0107 (dil 0.0808 g +0.302) grey  2.2% ch 0.000 worst landing one foot UB3 tilt 30 2.74e+05 cav 1.19 (off) 29.9s
+it  67 beta    8 J  55.8200 vol 0.0107 (dil 0.0808 g +0.302) grey  2.2% ch 0.000 worst landing one foot UB3 tilt 30 2.74e+05 cav 1.19 (off) 28.5s
+it  68 beta    8 J  55.8200 vol 0.0107 (dil 0.0808 g +0.302) grey  2.2% ch 0.000 worst landing one foot UB3 tilt 30 2.74e+05 cav 1.19 (off) 29.6s
+it  69 beta    8 J  55.8200 vol 0.0107 (dil 0.0808 g +0.302) grey  2.2% ch 0.000 worst landing one foot UB3 tilt 30 2.74e+05 cav 1.19 (off) 29.2s
+it  70 beta    8 J  55.8200 vol 0.0107 (dil 0.0808 g +0.302) grey  2.2% ch 0.000 worst landing one foot UB3 tilt 30 2.74e+05 cav 1.19 (off) 28.1s
+layout: beta 8 done: eroded design 34 bodies, main 19.2%; drawn bodies outside the main body: 33
+early check: skipped after beta 8: the field is not one body from the loads to the supports yet (2 bodies)
+it  71 beta   16 J  94.3668 vol 0.0064 (dil 0.0734 g +0.183) grey  1.0% ch 0.054 worst landing one foot UB3 tilt 30 4.62e+05 cav 1.19 (off) 27.3s
+it  72 beta   16 J  94.2688 vol 0.0064 (dil 0.0734 g +0.183) grey  1.0% ch 0.049 worst landing one foot UB3 tilt 30 4.61e+05 cav 1.18 (off) 31.7s
+it  73 beta   16 J  94.1815 vol 0.0065 (dil 0.0734 g +0.183) grey  1.0% ch 0.055 worst landing one foot UB3 tilt 30 4.61e+05 cav 1.16 (off) 30.5s
+it  74 beta   16 J  94.0878 vol 0.0065 (dil 0.0734 g +0.183) grey  1.0% ch 0.060 worst landing one foot UB3 tilt 30 4.61e+05 cav 1.14 (off) 28.2s
+it  75 beta   16 J  93.9886 vol 0.0065 (dil 0.0734 g +0.184) grey  1.0% ch 0.066 worst landing one foot UB3 tilt 30 4.61e+05 cav 1.12 (off) 28.6s
+it  76 beta   16 J  93.8849 vol 0.0065 (dil 0.0734 g +0.184) grey  1.0% ch 0.070 worst landing one foot UB3 tilt 30 4.6e+05 cav 1.09 (off) 34.3s
+it  77 beta   16 J  93.7779 vol 0.0065 (dil 0.0734 g +0.184) grey  1.0% ch 0.074 worst landing one foot UB3 tilt 30 4.6e+05 cav 1.07 (off) 28.8s
+it  78 beta   16 J  93.6688 vol 0.0066 (dil 0.0734 g +0.184) grey  1.0% ch 0.078 worst landing one foot UB3 tilt 30 4.6e+05 cav 1.06 (off) 27.9s
+it  79 beta   16 J  93.5581 vol 0.0066 (dil 0.0734 g +0.184) grey  1.0% ch 0.081 worst landing one foot UB3 tilt 30 4.59e+05 cav 1.04 (off) 27.6s
+it  80 beta   16 J  93.4463 vol 0.0066 (dil 0.0734 g +0.184) grey  1.0% ch 0.084 worst landing one foot UB3 tilt 30 4.59e+05 cav 1.03 (off) 28.9s
+it  81 beta   16 J  93.3334 vol 0.0066 (dil 0.0734 g +0.184) grey  1.0% ch 0.092 worst landing one foot UB3 tilt 30 4.59e+05 cav 1.03 (off) 28.3s
+it  82 beta   16 J  93.2160 vol 0.0067 (dil 0.0734 g +0.184) grey  1.0% ch 0.100 worst landing one foot UB3 tilt 30 4.58e+05 cav 1.02 (off) 27.6s
+it  83 beta   16 J  93.0943 vol 0.0067 (dil 0.0734 g +0.184) grey  1.0% ch 0.100 worst landing one foot UB3 tilt 30 4.58e+05 cav 1.01 (off) 29.2s
+it  84 beta   16 J  92.9687 vol 0.0067 (dil 0.0734 g +0.184) grey  1.0% ch 0.100 worst landing one foot UB3 tilt 30 4.58e+05 cav 1.01 (off) 29.4s
+it  85 beta   16 J  92.8888 vol 0.0068 (dil 0.0734 g +0.184) grey  1.0% ch 0.100 worst landing one foot UB3 tilt 30 4.57e+05 cav 1.01 (off) 28.5s
+it  86 beta   16 J  92.8700 vol 0.0068 (dil 0.0734 g +0.184) grey  1.0% ch 0.005 worst landing one foot UB3 tilt 30 4.57e+05 cav 1.01 (off) 27.4s
+it  87 beta   16 J  92.8690 vol 0.0068 (dil 0.0734 g +0.184) grey  1.0% ch 0.000 worst landing one foot UB3 tilt 30 4.57e+05 cav 1.01 (off) 28.3s
+it  88 beta   16 J  92.8690 vol 0.0068 (dil 0.0734 g +0.184) grey  1.0% ch 0.000 worst landing one foot UB3 tilt 30 4.57e+05 cav 1.01 (off) 29.8s
+it  89 beta   16 J  92.8690 vol 0.0068 (dil 0.0734 g +0.184) grey  1.0% ch 0.000 worst landing one foot UB3 tilt 30 4.57e+05 cav 1.01 (off) 29.1s
+it  90 beta   16 J  92.8690 vol 0.0068 (dil 0.0734 g +0.184) grey  1.0% ch 0.000 worst landing one foot UB3 tilt 30 4.57e+05 cav 1.01 (off) 28.8s
+it  91 beta   16 J  92.8690 vol 0.0068 (dil 0.0734 g +0.184) grey  1.0% ch 0.000 worst landing one foot UB3 tilt 30 4.57e+05 cav 1.01 (off) 29.1s
+it  92 beta   16 J  92.8690 vol 0.0068 (dil 0.0734 g +0.184) grey  1.0% ch 0.000 worst landing one foot UB3 tilt 30 4.57e+05 cav 1.01 (off) 28.2s
+it  93 beta   16 J  92.8690 vol 0.0068 (dil 0.0734 g +0.184) grey  1.0% ch 0.000 worst landing one foot UB3 tilt 30 4.57e+05 cav 1.01 (off) 29.1s
+it  94 beta   16 J  92.8690 vol 0.0068 (dil 0.0734 g +0.184) grey  1.0% ch 0.000 worst landing one foot UB3 tilt 30 4.57e+05 cav 1.01 (off) 28.9s
+it  95 beta   16 J  92.8690 vol 0.0068 (dil 0.0734 g +0.184) grey  1.0% ch 0.000 worst landing one foot UB3 tilt 30 4.57e+05 cav 1.01 (off) 28.4s
+it  96 beta   16 J  92.8690 vol 0.0068 (dil 0.0734 g +0.184) grey  1.0% ch 0.000 worst landing one foot UB3 tilt 30 4.57e+05 cav 1.01 (off) 29.2s
+it  97 beta   16 J  92.8690 vol 0.0068 (dil 0.0734 g +0.184) grey  1.0% ch 0.000 worst landing one foot UB3 tilt 30 4.57e+05 cav 1.01 (off) 30.0s
+it  98 beta   16 J  92.8690 vol 0.0068 (dil 0.0734 g +0.184) grey  1.0% ch 0.000 worst landing one foot UB3 tilt 30 4.57e+05 cav 1.01 (off) 28.8s
+it  99 beta   16 J  92.8690 vol 0.0068 (dil 0.0734 g +0.184) grey  1.0% ch 0.000 worst landing one foot UB3 tilt 30 4.57e+05 cav 1.01 (off) 29.0s
+it 100 beta   16 J  92.8690 vol 0.0068 (dil 0.0734 g +0.184) grey  1.0% ch 0.000 worst landing one foot UB3 tilt 30 4.57e+05 cav 1.01 (off) 29.3s
+it 101 beta   16 J  92.8690 vol 0.0068 (dil 0.0734 g +0.184) grey  1.0% ch 0.000 worst landing one foot UB3 tilt 30 4.57e+05 cav 1.01 (off) 30.8s
+it 102 beta   16 J  92.8690 vol 0.0068 (dil 0.0734 g +0.184) grey  1.0% ch 0.000 worst landing one foot UB3 tilt 30 4.57e+05 cav 1.01 (off) 30.3s
+it 103 beta   16 J  92.8690 vol 0.0068 (dil 0.0734 g +0.184) grey  1.0% ch 0.000 worst landing one foot UB3 tilt 30 4.57e+05 cav 1.01 (off) 29.9s
+it 104 beta   16 J  92.8690 vol 0.0068 (dil 0.0734 g +0.184) grey  1.0% ch 0.000 worst landing one foot UB3 tilt 30 4.57e+05 cav 1.01 (off) 30.6s
+it 105 beta   16 J  92.8690 vol 0.0068 (dil 0.0734 g +0.184) grey  1.0% ch 0.000 worst landing one foot UB3 tilt 30 4.57e+05 cav 1.01 (off) 30.5s
+layout: beta 16 done: eroded design 34 bodies, main 20.7%; drawn bodies outside the main body: 33
+early check: skipped after beta 16: the field is not one body from the loads to the supports yet (2 bodies)
+it 106 beta   32 J 116.2179 vol 0.0056 (dil 0.0706 g +0.138) grey  0.4% ch 0.100 worst landing one foot UB3 tilt 30 5.19e+05 cav 1.01 (off) 27.8s
+it 107 beta   32 J 112.8064 vol 0.0057 (dil 0.0707 g +0.140) grey  0.4% ch 0.100 worst landing one foot UB3 tilt 30 5.15e+05 cav 1.00 (off) 29.3s
+it 108 beta   32 J 105.2889 vol 0.0059 (dil 0.0709 g +0.143) grey  0.4% ch 0.100 worst landing one foot UB3 tilt 30 5.04e+05 cav 1.00 (off) 31.4s
+it 109 beta   32 J 101.8509 vol 0.0060 (dil 0.0710 g +0.145) grey  0.4% ch 0.100 worst landing one foot UB3 tilt 30 4.95e+05 cav 1.00 (off) 30.7s
+it 110 beta   32 J 102.6257 vol 0.0060 (dil 0.0709 g +0.144) grey  0.4% ch 0.100 worst landing one foot UB3 tilt 30 4.97e+05 cav 1.00 (off) 31.5s
+it 111 beta   32 J 101.2848 vol 0.0060 (dil 0.0710 g +0.145) grey  0.4% ch 0.100 worst landing one foot UB3 tilt 30 4.93e+05 cav 1.00 (off) 31.9s
+it 112 beta   32 J 100.6029 vol 0.0061 (dil 0.0710 g +0.145) grey  0.4% ch 0.100 worst landing one foot UB3 tilt 30 4.91e+05 cav 1.00 (off) 31.1s
+it 113 beta   32 J 101.4547 vol 0.0060 (dil 0.0709 g +0.144) grey  0.4% ch 0.100 worst landing one foot UB3 tilt 30 4.94e+05 cav 1.00 (off) 31.3s
+it 114 beta   32 J 100.9377 vol 0.0061 (dil 0.0710 g +0.144) grey  0.4% ch 0.100 worst landing one foot UB3 tilt 30 4.92e+05 cav 1.00 (off) 29.8s
+it 115 beta   32 J 101.0151 vol 0.0061 (dil 0.0709 g +0.144) grey  0.4% ch 0.100 worst landing one foot UB3 tilt 30 4.92e+05 cav 1.00 (off) 31.0s
+it 116 beta   32 J 101.0630 vol 0.0061 (dil 0.0709 g +0.144) grey  0.4% ch 0.095 worst landing one foot UB3 tilt 30 4.92e+05 cav 1.00 (off) 29.1s
+it 117 beta   32 J 101.1540 vol 0.0061 (dil 0.0709 g +0.144) grey  0.4% ch 0.075 worst landing one foot UB3 tilt 30 4.93e+05 cav 1.00 (off) 30.0s
+it 118 beta   32 J 101.4414 vol 0.0061 (dil 0.0709 g +0.143) grey  0.4% ch 0.100 worst landing one foot UB3 tilt 30 4.94e+05 cav 1.00 (off) 29.2s
+it 119 beta   32 J 101.1204 vol 0.0061 (dil 0.0709 g +0.143) grey  0.4% ch 0.085 worst landing one foot UB3 tilt 30 4.93e+05 cav 1.00 (off) 29.1s
+it 120 beta   32 J 101.0732 vol 0.0061 (dil 0.0709 g +0.143) grey  0.4% ch 0.018 worst landing one foot UB3 tilt 30 4.92e+05 cav 1.00 (off) 28.0s
+it 121 beta   32 J 101.0767 vol 0.0061 (dil 0.0709 g +0.143) grey  0.4% ch 0.004 worst landing one foot UB3 tilt 30 4.92e+05 cav 1.00 (off) 28.4s
+it 122 beta   32 J 101.0857 vol 0.0061 (dil 0.0709 g +0.143) grey  0.4% ch 0.004 worst landing one foot UB3 tilt 30 4.92e+05 cav 1.00 (off) 31.6s
+it 123 beta   32 J 101.0952 vol 0.0061 (dil 0.0709 g +0.143) grey  0.4% ch 0.004 worst landing one foot UB3 tilt 30 4.92e+05 cav 1.00 (off) 30.9s
+it 124 beta   32 J 101.1051 vol 0.0061 (dil 0.0709 g +0.143) grey  0.4% ch 0.004 worst landing one foot UB3 tilt 30 4.93e+05 cav 1.00 (off) 29.4s
+it 125 beta   32 J 101.1149 vol 0.0061 (dil 0.0709 g +0.143) grey  0.4% ch 0.004 worst landing one foot UB3 tilt 30 4.93e+05 cav 1.00 (off) 31.1s
+it 126 beta   32 J 101.1243 vol 0.0061 (dil 0.0709 g +0.143) grey  0.4% ch 0.004 worst landing one foot UB3 tilt 30 4.93e+05 cav 1.00 (off) 28.7s
+it 127 beta   32 J 101.1329 vol 0.0061 (dil 0.0709 g +0.143) grey  0.4% ch 0.003 worst landing one foot UB3 tilt 30 4.93e+05 cav 1.00 (off) 30.2s
+it 128 beta   32 J 101.1402 vol 0.0061 (dil 0.0709 g +0.143) grey  0.4% ch 0.002 worst landing one foot UB3 tilt 30 4.93e+05 cav 1.00 (off) 29.4s
+it 129 beta   32 J 101.1458 vol 0.0061 (dil 0.0709 g +0.143) grey  0.4% ch 0.002 worst landing one foot UB3 tilt 30 4.93e+05 cav 1.00 (off) 28.0s
+it 130 beta   32 J 101.1497 vol 0.0061 (dil 0.0709 g +0.143) grey  0.4% ch 0.001 worst landing one foot UB3 tilt 30 4.93e+05 cav 1.00 (off) 29.5s
+it 131 beta   32 J 101.1521 vol 0.0061 (dil 0.0709 g +0.143) grey  0.4% ch 0.000 worst landing one foot UB3 tilt 30 4.93e+05 cav 1.00 (off) 30.7s
+it 132 beta   32 J 101.1532 vol 0.0061 (dil 0.0709 g +0.143) grey  0.4% ch 0.000 worst landing one foot UB3 tilt 30 4.93e+05 cav 1.00 (off) 32.5s
+it 133 beta   32 J 101.1535 vol 0.0061 (dil 0.0709 g +0.143) grey  0.4% ch 0.000 worst landing one foot UB3 tilt 30 4.93e+05 cav 1.00 (off) 31.2s
+it 134 beta   32 J 101.1536 vol 0.0061 (dil 0.0709 g +0.143) grey  0.4% ch 0.000 worst landing one foot UB3 tilt 30 4.93e+05 cav 1.00 (off) 32.1s
+it 135 beta   32 J 101.1536 vol 0.0061 (dil 0.0709 g +0.143) grey  0.4% ch 0.000 worst landing one foot UB3 tilt 30 4.93e+05 cav 1.00 (off) 30.3s
+it 136 beta   32 J 101.1536 vol 0.0061 (dil 0.0709 g +0.143) grey  0.4% ch 0.000 worst landing one foot UB3 tilt 30 4.93e+05 cav 1.00 (off) 30.3s
+it 137 beta   32 J 101.1536 vol 0.0061 (dil 0.0709 g +0.143) grey  0.4% ch 0.000 worst landing one foot UB3 tilt 30 4.93e+05 cav 1.00 (off) 29.8s
+it 138 beta   32 J 101.1536 vol 0.0061 (dil 0.0709 g +0.143) grey  0.4% ch 0.000 worst landing one foot UB3 tilt 30 4.93e+05 cav 1.00 (off) 29.9s
+it 139 beta   32 J 101.1536 vol 0.0061 (dil 0.0709 g +0.143) grey  0.4% ch 0.000 worst landing one foot UB3 tilt 30 4.93e+05 cav 1.00 (off) 30.5s
+it 140 beta   32 J 101.1536 vol 0.0061 (dil 0.0709 g +0.143) grey  0.4% ch 0.000 worst landing one foot UB3 tilt 30 4.93e+05 cav 1.00 (off) 28.9s
+layout: stopped (grey) at it 140, beta 32, 4381 s
+layout: beta 32 done: eroded design 30 bodies, main 57.1%; drawn bodies outside the main body: 29
+layout done: 4536 s, peak 1.572688 GB
+build: organic surface at pitch 0.286 mm (x7), skins 9.82 cm3, field 12.12 cm3, in env - cuts 10.17 cm3 (layout 10.17, level offset -0.869 mm), fillet 2.5 mm, rims 1.0 mm, mesh 212,328 faces, 78 s
+build: 4 shells, volumes [6373.1, 3893.4, -0.0, -0.0] mm3; dropped specks []; sealed cavities filled [0.0, 0.0] mm3
+audit: memory: build before the export cleanup: estimated peak 1.5 GB (held 0.34, gate 0.18, mesh 1.19) for a 37.1 x 38.4 x 44.2 mm part (4 M gate cells at 0.25 mm, 212,328 faces; held + the larger of gate and mesh, one after the other), limit 14 GB
+build: export cleanup: 8 speck(s) [0.016, 0.016, 0.016, 0.016, 0.016, 0.016] mm3, 0 sliver(s) [] (thick, core mm3) removed, 0.08 mm3 in all; 0 thin wall(s) kept for the gate (over 10.0 mm3 of core, or drawn: 0); 6 s
+build: export cleanup: nothing to remove (6 s)
+build: posed cleanup (bed): 2 round(s), 0.08 mm3 removed in all; the file is written +87.6911 mm in z
+build: export: 134,384 -> 134,376 faces, 2 degenerate + 2 folded faces dropped, 2 caps split (0 left), 1 shell(s) dropped [{'faces': 4, 'mm3': 0.0, 'closed': True}], 2 body(ies), first pass {'degenerate': 238, 'folded': 6, 'caps_split': 41, 'caps_left': 19, 'watertight': True, 'faces': 171400, 'n_dropped_shells': 1, 'dropped_shells': [{'faces': 8, 'mm3': 0.0, 'closed': True}]}, simplified 0.005 mm, 2 pinch vertices unwelded, watertight
+audit: memory: build before the export cleanup: measured peak 1.01 GB (estimate 1.52 GB)
+audit: memory: build before the solid check: estimated peak 0.6 GB (held 0.38, gate 0.18, mesh 0.0) for a 37.1 x 38.4 x 44.2 mm part (4 M gate cells at 0.25 mm; held + the larger of gate and mesh, one after the other), limit 14 GB
+audit: memory: build before the solid check: measured peak 0.93 GB (estimate 0.57 GB)
+solid check: FAIL {"bodies_plain": 2, "specks_plain": 0, "bodies_eroded": 4, "eroded_volumes_mm3": [3256.5, 1842.1, 9.6, 9.5], "sealed_voids": [], "inner_shells": [], "necks": [{"neck_under_mm": 1.8, "blob_thick_mm": 6.5, "joint_mm2": 8.1, "blob_mm3": 1842.1, "at": [-105.3, -0.0, -55.7]}, {"neck_under_mm": 2.4, "blob_thick_mm": 6.5, "joint_mm2": 8.6, "blob_mm3": 1098.1, "at": [-105.2, -0.0, -55.6]}], "drawn_not_in_main": [{"body": "0", "share": 0.627, "erode_mm": 0.9, "at": [-105.4, -0.0, -55.9], "mm3": 1842.42}, {"body": "0.37", "share": 0.0, "erode_mm": 1.15, "at": [-105.2, 0.0, -55.7], "mm3": 1137.39}], "thi
+function check: {'skin_mm3': 4684.3, 'skin_missing_mm3': 0.0, 'in_cuts_mm3': -0.0, 'outside_env_mm3': 0.0, 'ok': True}
+strength: 486 cells of the built part are joined to no support at h 2.0 (a feature under the cell size): left out
+strength: worst index 0.25 in 'landing one foot UB3 tilt 30' at [-124.2, -1.0, -77.5]
+build: export: 134,376 -> 134,368 faces, 2 degenerate + 2 folded faces dropped, 2 caps split (0 left), 1 shell(s) dropped [{'faces': 4, 'mm3': 0.0, 'closed': True}], 2 body(ies), first pass {'degenerate': 244, 'folded': 4, 'caps_split': 31, 'caps_left': 20, 'watertight': True, 'faces': 171396, 'n_dropped_shells': 1, 'dropped_shells': [{'faces': 8, 'mm3': 0.0, 'closed': True}]}, simplified 0.005 mm, 2 pinch vertices unwelded, watertight
+render failed: No module named 'matplotlib'
+RESULT {"name": "B3", "solid_ok": false, "mass_g": 12.63, "worst": 0.247, "function_ok": true, "bodies": 2}
+SUMMARY {"part": "B3", "name": "node B3", "pas": "pass8", "smoke": false, "interface_bound": true, "h": 2.0, "backend": "direct", "caps": {"min_stage": 10, "max_stage": 35, "hold_stage": 50}, "time_limit_s": 4800.0, "gen_cm3": 1.341, "setup_hash": "00b0f9f9da7c", "fmm_path": "scipy_edt_fallback", "factor": "splu (scipy; pypardiso not installed)", "print_down_drone": [-0.1822, 0.0, -0.9833], "status": null, "fail": null, "engine_solid_ok": false, "mass_topo_g": 12.42, "mass_drawn_g": 13.06, "mass_engine_g": 12.63, "worst_topo": 0.247, "worst_topo_case": "landing one foot UB3 tilt 30", "worst_drawn": 2.011, "worst_drawn_case": "landing one foot UB3 tilt 30", "worst_ref": 2.174, "mass_ref_g": 13.0, "total_s": 4673, "peak_gb": 1.572688, "iterations": 0, "gate": {"gate": {"ok": false, "line": "/home/user/nox/.claude/worktrees/agent-a67d740a32fdac20b/runs/duet_scout_topo/B3/pass8_br/B3_print.stl FAIL {'bodies_plain': 1, 'bodies_eroded': 4, 'eroded_volumes_mm3': [3245.0, 1841.5, 9.6, 9.5], 'necks': [{'neck_under_mm': 1.8, 'blob_thick_mm': 6.5, 'joint_mm2': 8.2, 'blob_mm3': 1841.5, 'at': [-105.3, -0.0, 32.0]}, {'neck_under_mm': 2.4, 'blob_thick_mm': 6.5, 'joint_mm2': 8.7, 'blob_mm3': 1097.5, 'at': [-105.2, -0.0, 32.1]}], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 0, 'ok': False}"}, "wall2": {"ok": false, "line": "/home/user/nox/.claude/worktrees/agent-a67d740a32fdac20b/runs/duet_scout_topo/B3/pass8_br/B3_print.stl FAIL {'bodies_plain': 1, 'bodies_eroded': 4, 'eroded_volumes_mm3': [2737.4, 1573.6, 6.6, 6.4], 'necks': [{'neck_under_mm': 1.8, 'blob_thick_mm': 6.5, 'joint_mm2': 8.2, 'blob_mm3': 1841.5, 'at': [-105.3, -0.0, 32.0]}, {'neck_under_mm': 2.4, 'blob_thick_mm': 6.5, 'joint_mm2': 8.7, 'blob_mm3': 1097.5, 'at': [-105.2, -0.0, 32.1]}], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 0, 'ok': False}"}}, "gate_engine_file": "the print file", "export_pose": "bed", "print_extent_mm": [37.1, 38.4, 44.2], "bed_square_mm": 38.4, "bed_turn_deg": 0.0, "accepted": false, "mirror": {"max_mm": 0.199, "p95_mm": 0.006, "mean_mm": 0.002, "cg_y_mm": 0.0, "vol_mm3": 10266.7}, "accept_fail": ["gate FAIL", "wall under 2.0"]}

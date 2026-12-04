@@ -1,0 +1,682 @@
+{
+ "name": "cradle",
+ "engine": "noxen d9773ad topo v2 (duet/topo copy)",
+ "solid_ok": false,
+ "solid": {
+  "bodies_plain": 1,
+  "specks_plain": 0,
+  "bodies_eroded": 1,
+  "eroded_volumes_mm3": [
+   2824.5
+  ],
+  "sealed_voids": [],
+  "inner_shells": [],
+  "necks": [
+   {
+    "neck_under_mm": 2.4,
+    "blob_thick_mm": 9.7,
+    "joint_mm2": 11.4,
+    "blob_mm3": 1038.7,
+    "at": [
+     121.9,
+     3.1,
+     -19.2
+    ]
+   },
+   {
+    "neck_under_mm": 3.0,
+    "blob_thick_mm": 10.0,
+    "joint_mm2": 49.8,
+    "blob_mm3": 645.4,
+    "at": [
+     121.9,
+     4.7,
+     19.3
+    ]
+   }
+  ],
+  "drawn_not_in_main": [],
+  "thin_walls": [],
+  "thin_allowed": [],
+  "acute_edges": 0,
+  "ok": false
+ },
+ "function_check": {
+  "skin_mm3": 440.4,
+  "skin_missing_mm3": 0.0,
+  "in_cuts_mm3": 0.0,
+  "outside_env_mm3": 0.0,
+  "ok": true
+ },
+ "strength": {
+  "rows": [
+   {
+    "case": "crash 35 g +x: the camera on the cradle",
+    "cls": "crash",
+    "inlayer": 0.069,
+    "across": 0.062,
+    "at": [
+     133.8,
+     -7.0,
+     23.1
+    ]
+   },
+   {
+    "case": "crash 35 g -x: the camera on the cradle",
+    "cls": "crash",
+    "inlayer": 0.069,
+    "across": 0.077,
+    "at": [
+     135.2,
+     -7.0,
+     23.1
+    ]
+   },
+   {
+    "case": "crash 35 g +y: the camera on the cradle",
+    "cls": "crash",
+    "inlayer": 0.214,
+    "across": 0.149,
+    "at": [
+     133.8,
+     -7.0,
+     23.1
+    ]
+   },
+   {
+    "case": "crash 35 g -y: the camera on the cradle",
+    "cls": "crash",
+    "inlayer": 0.214,
+    "across": 0.192,
+    "at": [
+     133.8,
+     -7.0,
+     23.1
+    ]
+   },
+   {
+    "case": "crash 35 g +z: the camera on the cradle",
+    "cls": "crash",
+    "inlayer": 0.112,
+    "across": 0.071,
+    "at": [
+     131.0,
+     -4.2,
+     23.1
+    ]
+   },
+   {
+    "case": "crash 35 g -z: the camera on the cradle",
+    "cls": "crash",
+    "inlayer": 0.112,
+    "across": 0.076,
+    "at": [
+     131.0,
+     -4.2,
+     23.1
+    ]
+   },
+   {
+    "case": "nod hard stop: SG90 stall 0.18 Nm into the stop + 6 g",
+    "cls": "misuse",
+    "inlayer": 0.145,
+    "across": 0.104,
+    "at": [
+     135.2,
+     -5.6,
+     -23.1
+    ]
+   }
+  ],
+  "worst": 0.214,
+  "worst_case": "crash 35 g +y: the camera on the cradle",
+  "worst_at": [
+   133.8,
+   -7.0,
+   23.1
+  ],
+  "ok": false,
+  "fail": "the hold was released for the gate and the part was built weaker than the checked design: 'crash 35 g -y: the camera on the cradle' built 0.21, 1.44x its beta-4 0.15 (limit 0.16) and 1 more case(s); over 1.05x is a FAIL: raise gen_cm3 or open the room so the budget buys the strength and the joints"
+ },
+ "mass_g": 6.49,
+ "watertight": true,
+ "export": {
+  "faces_in": 67810,
+  "degenerate": 0,
+  "folded": 0,
+  "caps_split": 0,
+  "pinch_vertices": 0,
+  "caps_left": 0,
+  "dropped_shells": [],
+  "n_dropped_shells": 0,
+  "bodies": 1,
+  "open_kept": [],
+  "faces": 67810,
+  "boundary_edges": 0,
+  "nonmanifold_edges": 0,
+  "watertight": true,
+  "simplified": true,
+  "first_pass": {
+   "degenerate": 118,
+   "folded": 6,
+   "caps_split": 35,
+   "caps_left": 0,
+   "watertight": true,
+   "faces": 115426,
+   "n_dropped_shells": 0,
+   "dropped_shells": []
+  },
+  "volume_mm3": 5277.7,
+  "exact_mm3": 5278.4
+ },
+ "bodies": {
+  "bodies_raw": 1,
+  "dropped_specks_mm3": [],
+  "cavities_mm3": [],
+  "bodies": 1
+ },
+ "volume_mm3": 5278.4,
+ "drawn_g": 4.34,
+ "export_cleanup": {
+  "pitch": 0.25,
+  "erode_mm": 0.9,
+  "core_limit_mm3": 10.0,
+  "specks_mm3": [],
+  "slivers": [],
+  "kept_walls": [],
+  "removed_mm3": 0.0,
+  "posed": "bed",
+  "rounds": 1,
+  "z_shift": 24.600419998168945
+ },
+ "memory_build": [
+  {
+   "estimate_gb": 1.1,
+   "parts": {
+    "held": 0.42,
+    "gate": 0.19,
+    "mesh": 0.68
+   },
+   "limit_gb": 14.0,
+   "gate_cells": 4579200,
+   "bounds_mm": [
+    34.8,
+    38.7,
+    48.9
+   ],
+   "faces": 122364,
+   "when": "before the export cleanup",
+   "cleanup_gb": 0.61,
+   "measured_gb": 0.78
+  },
+  {
+   "estimate_gb": 0.63,
+   "parts": {
+    "held": 0.44,
+    "gate": 0.19,
+    "mesh": 0.0
+   },
+   "limit_gb": 14.0,
+   "gate_cells": 4579200,
+   "bounds_mm": [
+    34.8,
+    38.7,
+    48.9
+   ],
+   "faces": 0,
+   "when": "before the solid check",
+   "measured_gb": 0.74
+  }
+ ],
+ "stl": "cradle.stl",
+ "view_stl": "cradle_view.stl",
+ "view_faces": 67810,
+ "preview": null,
+ "layout": {
+  "settings": {
+   "min_member_mm": 6.25,
+   "eta": [
+    0.75,
+    0.5,
+    0.25
+   ],
+   "betas": [
+    1,
+    2,
+    4,
+    8,
+    16,
+    32
+   ],
+   "penal": 3.0,
+   "emin": 1e-06,
+   "pmean": 6.0,
+   "tie_weight": 0.5,
+   "conn_ratio": 20.0,
+   "robust_gamma": 0.0,
+   "local_w": 0.0,
+   "smooth_cells": 0.6,
+   "tie_moments": true,
+   "tie_min_cells": 4,
+   "move": 0.1,
+   "min_stage": 2,
+   "max_stage": 2,
+   "grey_stop": 0.02,
+   "vol_gain": 0.3,
+   "geometric": false,
+   "geo_margin": 0.05,
+   "geo_beta": 16.0,
+   "geo_eps": 0.0,
+   "erosion": "masked",
+   "gate_ties": true,
+   "gate_thin_mm": 2.0,
+   "case_norm": "solid",
+   "held_ties": true,
+   "gate_member": true,
+   "collar_mm": 0.0,
+   "finish": "organic",
+   "skin_mm": 2.8,
+   "fillet_mm": 2.5,
+   "skin_round_mm": 1.0,
+   "reach_check": "raise",
+   "audit": "warn",
+   "auto_sym": true,
+   "near_sym": true,
+   "backend": "direct",
+   "early_beta": 0,
+   "early_k": 3.0,
+   "nominal_hold": true,
+   "hold_beta": 4.0,
+   "hold_proj_beta": 32.0,
+   "hold_tol": 0.05,
+   "hold_p": 8.0,
+   "hold_q": 3.0,
+   "hold_damp": 0.5,
+   "hold_floor": 0.5,
+   "hold_stiff": true,
+   "hold_eroded": true,
+   "hold_stage": 2,
+   "no_cavity": true,
+   "cavity_ratio": 5.0,
+   "cavity_ks": 0.0001,
+   "cavity_p": 8.0,
+   "cavity_on": 0.5,
+   "mg_tol": 1e-05,
+   "time_limit_s": 14400,
+   "mem_limit_gb": 14.0,
+   "build_pitch": 0.0,
+   "checkpoint_every": 10,
+   "export_pose": "bed"
+  },
+  "R_mm": 6.44256687412536,
+  "R_cells": 4.601833481518114,
+  "calibration": {
+   "rod": 0.9701102250255644,
+   "plate": 0.8809289894691206,
+   "erode": 0.26588526507976606,
+   "dilate": 0.2668852650798993,
+   "rod_input": 1.2608727148268373,
+   "plate_input": 0.8849130530977847
+  },
+  "volfrac": 0.03642126879570273,
+  "nd": 16656,
+  "sym_axes": [],
+  "n_real": 7,
+  "n_ties": 0,
+  "backend": "direct",
+  "iterations": 10,
+  "stopped": "grey",
+  "checks": [
+   {
+    "it": 2,
+    "beta": 4.0,
+    "worst": 0.207,
+    "worst_case": "nod hard stop: SG90 stall 0.18 Nm into the stop + 6 g"
+   },
+   {
+    "it": 4,
+    "beta": 8.0,
+    "worst": 0.203,
+    "worst_case": "nod hard stop: SG90 stall 0.18 Nm into the stop + 6 g"
+   },
+   {
+    "it": 6,
+    "beta": 16.0,
+    "worst": 0.205,
+    "worst_case": "nod hard stop: SG90 stall 0.18 Nm into the stop + 6 g"
+   }
+  ],
+  "hold": {
+   "started_it": 2,
+   "beta": 4.0,
+   "index": 0.207,
+   "ref_built": 0.209,
+   "cases": {
+    "crash 35 g +x: the camera on the cradle": 0.046,
+    "crash 35 g -x: the camera on the cradle": 0.046,
+    "crash 35 g +y: the camera on the cradle": 0.149,
+    "crash 35 g -y: the camera on the cradle": 0.149,
+    "crash 35 g +z: the camera on the cradle": 0.15,
+    "crash 35 g -z: the camera on the cradle": 0.15,
+    "nod hard stop: SG90 stall 0.18 Nm into the stop + 6 g": 0.207
+   },
+   "released_it": 8,
+   "why": "the solid check failed with the hold on (built index 0.155)",
+   "failed": {
+    "worst": 0.155,
+    "mass_g": 6.72
+   },
+   "released_fail": "the hold was released for the gate and the part was built weaker than the checked design: 'crash 35 g -y: the camera on the cradle' built 0.21, 1.44x its beta-4 0.15 (limit 0.16) and 1 more case(s); over 1.05x is a FAIL: raise gen_cm3 or open the room so the budget buys the strength and the joints"
+  },
+  "cavity": {
+   "last": 2.145534307555204,
+   "ratio": 5.0,
+   "T0": 9.11889410483675,
+   "row": false
+  },
+  "formulation": "v2: real loads + connectivity row",
+  "conn_ratio": 20.0,
+  "conn_last": 21.793553502289743,
+  "conn_bodies": 2,
+  "conn_hub": 3,
+  "robust_gamma": null,
+  "robust_last": null,
+  "robust_cases": 0
+ },
+ "grid": {
+  "name": "cradle",
+  "h": 1.4,
+  "shape": [
+   40,
+   40,
+   40
+  ],
+  "origin": [
+   95.25,
+   -21.7,
+   -28.0
+  ],
+  "cells": 64000,
+  "design": 16631,
+  "drawn": 1379,
+  "cases": [
+   "crash 35 g +x: the camera on the cradle",
+   "crash 35 g -x: the camera on the cradle",
+   "crash 35 g +y: the camera on the cradle",
+   "crash 35 g -y: the camera on the cradle",
+   "crash 35 g +z: the camera on the cradle",
+   "crash 35 g -z: the camera on the cradle",
+   "nod hard stop: SG90 stall 0.18 Nm into the stop + 6 g"
+  ],
+  "supports": [
+   "default"
+  ]
+ },
+ "build_s": 56.2,
+ "layout_s": 1038,
+ "peak_gb": 2.325632,
+ "memory": {
+  "estimate_gb": 1.38,
+  "parts": {
+   "held": 0.36,
+   "factor": 0.49,
+   "assembly": 0.18,
+   "block": 0.33,
+   "energies": 0.02
+  },
+  "limit_gb": 14.0,
+  "cases": 7,
+  "active_dofs": 69225,
+  "backend": "direct",
+  "block": 64,
+  "build": {
+   "estimate_gb": 0.65,
+   "parts": {
+    "held": 0.36,
+    "gate": 0.29,
+    "mesh": 0.0
+   },
+   "limit_gb": 14.0,
+   "gate_cells": 6909540,
+   "bounds_mm": [
+    42.5,
+    46.4,
+    51.2
+   ],
+   "faces": 0,
+   "when": "from the envelope"
+  },
+  "peak_it1_gb": 1.93
+ },
+ "early": null,
+ "field": {
+  "worst": 0.187,
+  "worst_case": "nod hard stop: SG90 stall 0.18 Nm into the stop + 6 g",
+  "worst_at": [
+   121.2,
+   9.8,
+   18.9
+  ],
+  "beta": 32.0,
+  "iteration": 10
+ },
+ "gen_cm3": 1.596,
+ "h": 1.4,
+ "audit": {
+  "solid_ok": [],
+  "drawn_share": 0.077,
+  "load_room": [],
+  "bodies": [
+   {
+    "id": 1,
+    "cells": 370,
+    "inscribed_mm": 4.2,
+    "touches_cut": true,
+    "touches_support": true,
+    "loaded": false,
+    "room": 0.67,
+    "room_depth_mm": 37.8,
+    "at": [
+     111.3,
+     14.0,
+     19.1
+    ],
+    "core_mm": 3.4,
+    "free_cells": 370
+   },
+   {
+    "id": 2,
+    "cells": 155,
+    "inscribed_mm": 4.2,
+    "touches_cut": true,
+    "touches_support": false,
+    "loaded": true,
+    "room": 0.64,
+    "room_depth_mm": 35.0,
+    "at": [
+     111.5,
+     8.0,
+     -17.5
+    ],
+    "core_mm": 2.6,
+    "free_cells": 155,
+    "room_faces": [
+     "+x",
+     "-x",
+     "+y",
+     "-y"
+    ]
+   },
+   {
+    "id": 3,
+    "cells": 854,
+    "inscribed_mm": 2.6,
+    "touches_cut": true,
+    "touches_support": false,
+    "loaded": true,
+    "room": 0.56,
+    "room_depth_mm": 44.8,
+    "at": [
+     132.8,
+     2.6,
+     0.0
+    ],
+    "core_mm": 1.4,
+    "free_cells": 854,
+    "share_of_drawn": 0.62,
+    "room_faces": [
+     "+x",
+     "-x",
+     "+y",
+     "-y",
+     "+z",
+     "-z"
+    ]
+   }
+  ],
+  "lone_posts": [],
+  "envelope_waste": 0.0,
+  "plate": {
+   "L_mm": 47.6,
+   "W_mm": 42.0,
+   "H_mm": 50.4,
+   "fits": true
+  },
+  "drawn_thin": [],
+  "drawn_walls": [
+   {
+    "thick_mm": 1.8,
+    "core_mm3": 97.78,
+    "mm3": 294.1,
+    "at": [
+     133.7,
+     -4.2,
+     -19.5
+    ],
+    "pitch": 0.15
+   }
+  ],
+  "bed": {
+   "build": "+z",
+   "drawn_mm2": 0.0,
+   "room_mm2": 1609.7,
+   "min_mm2": null
+  },
+  "parity": [],
+  "paths": [],
+  "path_riders": [],
+  "neighbours": [],
+  "fit_sizes": {
+   "recorded": false,
+   "declared": [],
+   "refused": []
+  },
+  "held_load": [],
+  "interface_case": [],
+  "cell_thick": [
+   {
+    "axis": "z",
+    "at": [
+     115.5,
+     26.6,
+     4.9
+    ],
+    "cells_mm": 1.4,
+    "drawn_mm": 0.42,
+    "over": 2.366,
+    "reads": 0.09,
+    "area_mm2": 29.0
+   },
+   {
+    "axis": "z",
+    "at": [
+     111.3,
+     -1.8,
+     4.9
+    ],
+    "cells_mm": 1.4,
+    "drawn_mm": 0.44,
+    "over": 2.199,
+    "reads": 0.1,
+    "area_mm2": 63.0
+   },
+   {
+    "axis": "y",
+    "at": [
+     135.1,
+     28.0,
+     -0.0
+    ],
+    "cells_mm": 4.2,
+    "drawn_mm": 3.5,
+    "over": 0.2,
+    "reads": 0.69,
+    "area_mm2": 662.0
+   }
+  ],
+  "cases": 7,
+  "supports": 1,
+  "fails": [
+   "drawn_wall: a drawn body has a wall under 2 mm at [133.7, -4.2, -19.5] after its cuts (1.8 mm by the gate's rule, 97.8 mm3): the gate fails it wherever the engine leaves it exposed, and the cleanup may not cut drawn material (a 2.0 collar wall with 0.5 resin grooves is 1.5 at the grooves). Thicken the wall, shallow the cut, or declare it thin_ok.",
+   "cell_thick: 3 flat plates or walls are thicker in the grid than drawn, the worst 0.42 mm along z at [115.5, 26.6, 4.9] as 1.4 mm of cells over 29 mm2: the run reads 0.09 of the print's bending stress there. Draw it a whole number of cells thick (1.4 at this h) or move the grid so its cells round down; the model is never thicker than the print. 0.44 -> 1.4 along z at [111.3, -1.8, 4.9]; 3.5 -> 4.2 along y at [135.1, 28.0, -0.0]"
+  ],
+  "room_full": {
+   "worst": 0.042,
+   "worst_case": "crash 35 g +z: the camera on the cradle",
+   "worst_at": [
+    124.0,
+    23.8,
+    6.3
+   ],
+   "budget_share": 0.036,
+   "thinned": 1.15,
+   "max_worst": 0.5,
+   "fin_cells": 331,
+   "worst_in_fin": true,
+   "fin": {
+    "cells": 50,
+    "lo": [
+     109.2,
+     21.7,
+     -12.6
+    ],
+    "hi": [
+     126.0,
+     30.1,
+     7.0
+    ]
+   }
+  }
+ },
+ "fmm_path": "scipy_edt_fallback",
+ "factor": "splu (scipy; pypardiso not installed)",
+ "setup_hash": "378975f1cdd2",
+ "pass_": "pass6",
+ "print_build_axis": "+z (print frame)",
+ "print_down_drone": [
+  0.0,
+  -1.0,
+  0.0
+ ],
+ "R_drone_to_print": [
+  [
+   1.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   -1.0
+  ],
+  [
+   0.0,
+   1.0,
+   0.0
+  ]
+ ],
+ "status": "hold_released_fail",
+ "fail": "the hold was released for the gate and the part was built weaker than the checked design: 'crash 35 g -y: the camera on the cradle' built 0.21, 1.44x its beta-4 0.15 (limit 0.16) and 1 more case(s); over 1.05x is a FAIL: raise gen_cm3 or open the room so the budget buys the strength and the joints",
+ "strength_ok": false,
+ "total_s": 1095
+}

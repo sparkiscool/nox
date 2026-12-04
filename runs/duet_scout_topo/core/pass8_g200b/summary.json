@@ -1,0 +1,71 @@
+{
+ "part": "core",
+ "name": "core",
+ "pas": "pass8",
+ "smoke": false,
+ "interface_bound": false,
+ "h": 2.5,
+ "backend": "direct",
+ "caps": {
+  "min_stage": 10,
+  "max_stage": 35,
+  "hold_stage": 50
+ },
+ "time_limit_s": 9000.0,
+ "gen_cm3": 17.128,
+ "setup_hash": "49a76e356881",
+ "fmm_path": "scipy_edt_fallback",
+ "factor": "splu (scipy; pypardiso not installed)",
+ "print_down_drone": [
+  0.0,
+  0.0,
+  -1.0
+ ],
+ "status": null,
+ "fail": null,
+ "engine_solid_ok": false,
+ "mass_topo_g": 94.68,
+ "mass_drawn_g": 79.22,
+ "mass_engine_g": 96.24,
+ "worst_topo": 0.995,
+ "worst_topo_case": "landing flat on UB3-UB1-UB5-UB2-UB4-UB6-UB0",
+ "worst_drawn": 3.26,
+ "worst_drawn_case": "landing one foot UB3 tilt 30",
+ "worst_ref": 2.521,
+ "mass_ref_g": 97.44,
+ "total_s": 875,
+ "peak_gb": null,
+ "iterations": 0,
+ "gate": {
+  "gate": {
+   "ok": false,
+   "line": "/home/user/nox/.claude/worktrees/agent-a67d740a32fdac20b/runs/duet_scout_topo/core/pass8_g200b/core_print.stl FAIL {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [45175.2], 'necks': [{'neck_under_mm': 2.4, 'blob_thick_mm': 4.5, 'joint_mm2': 59.8, 'blob_mm3': 54.7, 'at': [-110.6, -0.0, 46.9]}, {'neck_under_mm': 3.0, 'blob_thick_mm': 9.3, 'joint_mm2': 187.5, 'blob_mm3': 507.4, 'at': [-108.4, 0.0, 33.0]}, {'neck_under_mm': 3.0, 'blob_thick_mm': 15.5, 'joint_mm2': 620.4, 'blob_mm3': 8342.0, 'at': [-43.5, 0.0, 38.1]}], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 16, 'ok"
+  },
+  "wall2": {
+   "ok": false,
+   "line": "/home/user/nox/.claude/worktrees/agent-a67d740a32fdac20b/runs/duet_scout_topo/core/pass8_g200b/core_print.stl FAIL {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [38525.9], 'necks': [{'neck_under_mm': 2.4, 'blob_thick_mm': 4.5, 'joint_mm2': 59.8, 'blob_mm3': 54.7, 'at': [-110.6, -0.0, 46.9]}, {'neck_under_mm': 3.0, 'blob_thick_mm': 9.3, 'joint_mm2': 187.5, 'blob_mm3': 507.4, 'at': [-108.4, 0.0, 33.0]}, {'neck_under_mm': 3.0, 'blob_thick_mm': 15.5, 'joint_mm2': 620.4, 'blob_mm3': 8342.0, 'at': [-43.5, 0.0, 38.1]}], 'drawn_not_in_main': [], 'thin_walls': [{'kind': 'wall', 'thick_m"
+  }
+ },
+ "gate_engine_file": "the print file",
+ "export_pose": "bed",
+ "print_extent_mm": [
+  172.9,
+  79.6,
+  64.0
+ ],
+ "bed_square_mm": 139.5,
+ "bed_turn_deg": 45.0,
+ "accepted": false,
+ "mirror": {
+  "max_mm": 2.044,
+  "p95_mm": 0.007,
+  "mean_mm": 0.004,
+  "cg_y_mm": -0.003,
+  "vol_mm3": 78244.1
+ },
+ "accept_fail": [
+  "gate FAIL",
+  "wall under 2.0",
+  "off its mirror 2.044 mm"
+ ]
+}

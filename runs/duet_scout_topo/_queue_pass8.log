@@ -1,0 +1,69 @@
+10:14:20 queue ['core', 'head', 'cradle', 'B3', 'B1', 'R0', 'T0', 'T2', 'B7', 'pod1', 'pod2', 'B0', 'B2', 'M1', 'M3', 'M7'], pass pass8, 3 slots, memory budget 12.4 GB, extra []
+10:14:20 core: slot 1 of 3
+10:14:20 core: smoke
+10:14:25 head: slot 2 of 3
+10:14:25 head: smoke
+10:14:30 cradle: slot 3 of 3
+10:14:30 cradle: smoke
+10:23:06 head: smoke 521 s, peak 0.855628 GB, gate True, mass 10.77 -> 11.41 g, worst 1.647 -> 0.379, accept_fail []
+10:23:06 head: full run, time limit 4800 s
+10:36:08 cradle: smoke 1298 s, peak 2.303568 GB, gate False, mass 6.21 -> 6.39 g, worst 0.189 -> 0.214, accept_fail ['gate FAIL', 'wall under 2.0', 'weaker (0.214 vs drawn 0.189)']
+10:36:08 cradle: smoke gate FAIL with drawn bodies still unjoined (connectivity row above its limit): the full run joins them
+10:36:08 cradle: full run, time limit 4800 s
+10:41:57 head: full 1131 s, accepted True, mass 10.77 -> 11.5 g, worst 1.647 -> 0.411, mirror 13.119, accept_fail [] 
+10:42:07 B3: slot 3 of 3
+10:42:07 B3: smoke
+10:49:38 core: smoke 2118 s, peak 3.011028 GB, gate False, mass 79.22 -> 88.43 g, worst 3.26 -> 3.284, accept_fail ['gate FAIL', 'wall under 2.0', 'off its mirror 2.139 mm', 'weaker (3.284 vs drawn 3.26)']
+10:49:38 core: smoke gate FAIL with drawn bodies still unjoined (connectivity row above its limit): the full run joins them
+10:49:38 core: full run, time limit 9000 s
+10:51:31 B3: smoke 564 s, peak 1.464488 GB, gate False, mass 13.06 -> 12.34 g, worst 2.011 -> 0.251, accept_fail ['gate FAIL', 'wall under 2.0']
+10:51:31 B3: smoke failed ['gate FAIL', 'wall under 2.0']; no full run (fix the setup)
+10:51:43 B1: slot 3 of 3
+10:51:43 B1: smoke
+--- restarted 4 Dec 10:54 with --slots 2 and the memory check (box share with the Overseer); core, cradle, B3 full and B1 smoke left running
+10:54:06 queue ['B1', 'R0', 'T0', 'T2', 'B7', 'pod1', 'pod2', 'B0', 'B2', 'M1', 'M3', 'M7'], pass pass8, 2 slots, memory budget 12.4 GB, extra []
+12:02:55 B1: slot 1 of 2
+12:02:55 B1: awaited smoke, peak 1.259264 GB, gate True, mass 10.3 -> 10.34 g, worst 0.635 -> 0.643, accept_fail ['weaker (0.643 vs drawn 0.635)']
+12:02:55 B1: smoke failed ['weaker (0.643 vs drawn 0.635)']; no full run (fix the setup)
+12:03:00 R0: slot 1 of 2
+12:03:00 R0: smoke
+--- restarted 4 Dec 12:05: strike 2 for B3 (gen x 1.3: its raised face left unjoined, 0.1 mm2) and B1 (interface-bound, weaker 0.643 vs 0.635: bound head 1.10); R0 smoke and core full left running
+12:05:11 queue ['R0', 'B3', 'B1', 'T0', 'T2', 'B7', 'pod1', 'pod2', 'B0', 'B2', 'M1', 'M3', 'M7'], pass pass8, 2 slots, memory budget 12.4 GB, extra []
+--- restarted 4 Dec 12:27: B3 strike 2 is the bridged setup (two drawn bodies 0.97 apart joined by 142 mm3 of the part's own material, topo_prep bridge_gaps), not gen x 1.3; cradle strike 2 (3 bodies, 0.0 mm2 joints): conn_ratio 5
+12:27:10 queue ['R0', 'B3', 'B1', 'cradle', 'T0', 'T2', 'B7', 'pod1', 'pod2', 'B0', 'B2', 'M1', 'M3', 'M7'], pass pass8, 2 slots, memory budget 12.4 GB, extra []
+13:13:42 R0: slot 1 of 2
+13:13:43 R0: awaited smoke, peak 3.503684 GB, gate True, mass 6.14 -> 7.55 g, worst 0.942 -> 0.814, accept_fail []
+13:13:43 R0: full run, time limit 7200 s
+13:21:18 B3: slot 2 of 2
+13:21:18 B3: full run, time limit 4800 s
+--- restarted 4 Dec 13:44: core strike 2 first (its full run: 4 bodies, a 5849 mm3 blob on 0.2 mm2, worst 3.774 vs drawn 3.26 at 79.87 g): the same setup, generated volume x 2.0; R0 and B3 (br) full runs left running
+13:44:40 queue ['core', 'B1', 'cradle', 'T0', 'T2', 'B7', 'pod1', 'pod2', 'B0', 'B2', 'M1', 'M3', 'M7'], pass pass8, 2 slots, memory budget 12.4 GB, extra []
+14:40:57 core: slot 1 of 2
+14:40:57 core: full run, time limit 9000 s
+--- restarted 4 Dec 14:45: B3 strike 2 (br, bridge 142 mm3) joined over 8.2 mm2, still a neck; strike 3 (br8): bridge reach 8, 498 mm3 of the part; core g200 and R0 full runs left running
+14:45:31 queue ['B3', 'B1', 'cradle', 'T0', 'T2', 'B7', 'pod1', 'pod2', 'B0', 'B2', 'M1', 'M3', 'M7'], pass pass8, 2 slots, memory budget 12.4 GB, extra []
+15:30:33 B3: slot 1 of 2
+15:30:33 B3: full run, time limit 4800 s
+16:03:10 B1: slot 2 of 2
+16:03:10 B1: full run, time limit 3600 s
+--- restarted 4 Dec 16:12: core g200 (strike 2) was killed by the box's OOM killer in its build (layout done: 5 eroded bodies, main 99.9 %, 4 drawn bodies outside; build past 5 GB with the Overseer's runs): rebuilt from its density, peak 5.5 GB checked; B3 br8 and B1 h110 full runs left running
+16:11:03 queue ['core', 'cradle', 'T0', 'T2', 'B7', 'pod1', 'pod2', 'B0', 'B2', 'M1', 'M3', 'M7'], pass pass8, 2 slots, memory budget 12.4 GB, extra []
+16:56:50 core: slot 1 of 2
+16:56:50 core: full run, time limit 9000 s
+17:06:40 cradle: slot 2 of 2
+17:06:40 cradle: full run, time limit 4800 s
+--- restarted 4 Dec 17:10: B3 strike 3 (br8) accepted 13.06 -> 13.65 g, worst 2.011 -> 1.225; B1 strike 2 (h110) weaker 0.731 vs drawn 0.635 at 10.62 g (the hot spot in its drawn rim by the seat, 0.2 mm in): strike 3 at grid h 1.1 (1.5 before), equal mass; core g200b and cradle k5 left running
+17:07:42 queue ['T0', 'T2', 'B7', 'B1', 'pod1', 'pod2', 'B0', 'B2', 'M1', 'M3', 'M7'], pass pass8, 2 slots, memory budget 12.4 GB, extra []
+17:16:27 T0: slot 1 of 2
+17:16:27 T0: smoke
+17:29:57 T0: smoke 810 s, peak 1.374164 GB, gate True, mass 6.04 -> 7.01 g, worst 0.621 -> 0.327, accept_fail []
+17:29:57 T0: full run, time limit 3000 s
+18:23:24 T0: full 3206 s, accepted True, mass 6.04 -> 6.76 g, worst 0.621 -> 0.331, mirror None, accept_fail [] 
+18:23:36 T2: slot 1 of 2
+18:23:36 T2: smoke
+18:31:12 B7: slot 2 of 2
+18:31:12 B7: smoke
+18:31:55 T2: smoke 498 s, peak 1.15346 GB, gate True, mass 5.77 -> 6.53 g, worst 0.545 -> 0.314, accept_fail []
+18:31:55 T2: full run, time limit 3000 s
+--- restarted 4 Dec 18:40: core strike 3 (a3): g200b (gen x 2.0) built one body, worst 3.26 -> 0.995 at 94.68 g, but the gate read 3 necks (the XR2 sleeve and switch pocket roofed and sealed, the build filled them: 2,202 and 181 mm3 lumps on 2.4 to 3.0 necks) and 2.04 mm off its mirror; setup: 12 pockets' ways in kept out (1,316 mm3 of held patches over them cut from the drawn), drawn and cuts exactly mirrored. Cradle strike 2 (k5) 3 bodies on 0.0 joints again, 7.46 g: strike 3 (d3) finish drawn (its drawn bodies whole; the organic build kept only skins and split them, the layout read 1 body through them). T0 accepted. T2 full and B7 smoke left running
+18:36:26 queue ['B7', 'core', 'cradle', 'B1', 'pod1', 'pod2', 'B0', 'B2', 'M1', 'M3', 'M7'], pass pass8, 2 slots, memory budget 12.4 GB, extra []
