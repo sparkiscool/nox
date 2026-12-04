@@ -165,7 +165,7 @@ footer.band{border-top:1px solid var(--line);font-size:13px;color:var(--mut)}
 .dans{margin:-8px 0 22px;max-width:70ch;padding:8px 12px;border-left:3px solid var(--sky);background:rgba(143,211,255,.07)}
 .dkey{left:12px;bottom:10px;display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;background:rgba(10,37,64,.8);padding:6px 10px;border-radius:4px;pointer-events:none;max-width:calc(100% - 24px)}
 .dkey span{display:inline-flex;align-items:center;gap:6px}
-.sw.dkw{background:#e9f1f8}.sw.dks{background:#8fd3ff}.sw.dkg{background:#ff5c8a}
+.sw.dkw{background:#e9f1f8}.sw.dks{background:#8fd3ff}.sw.dkg{background:#ff5c8a}.sw.dko{background:#62d2a2}.sw.dkp{background:#f2b134}
 .dchips button{min-width:48px;padding:0 10px}
 .dinfo{font-size:14px}
 .dinfo h3{font-size:17px;margin:0 0 4px}
@@ -285,21 +285,21 @@ th,td{padding:6px 4px}
         </div>
       </div>
     </div>
-    <nav class="jump" aria-label="Sections"><a href="#domeview">Domes up close</a><a href="#open">Still open</a><a href="#cutlist">Carbon to cut</a><a href="#measure">Measure first</a><a href="#more">Everything else</a></nav>
+    <nav class="jump" aria-label="Sections"><a href="#domeview">Bumpers up close</a><a href="#open">Still open</a><a href="#cutlist">Carbon to cut</a><a href="#measure">Measure first</a><a href="#more">Everything else</a></nav>
   </div>
 </header>
 
 <section class="band" id="domeview">
   <div class="wrap">
-    <h2>Domes up close</h2>
-    <p class="lede">Each foam TPU crush dome on its own, as it prints. A dome that bottoms out hands the rest of the hit to its node, which is how the old nodes cracked. Pick a dome; Cut in half shows its inside.</p>
+    <h2>Bumpers up close</h2>
+    <p class="lede">Each V2 bumper on its own, from its print file: TPU 95A, crown up, as it goes on the bed. Scout S2 has a flat hex-core dome under every bottom node and a hex column on every top corner; Overseer OS1 has hex columns on a captured PCTG plate. Pick a node; Cut in half shows the wall, the skins, the solid round the screws and the honeycomb inside.</p>
     <p class="dans" id="dans">{{DOMEANS}}</p>
-    <div class="vw dv" aria-label="Dome viewer">
+    <div class="vw dv" aria-label="Bumper viewer">
       <div class="stage dstage" id="dstage">
         <button class="ov reset" id="dreset" type="button">Reset view</button>
         <div class="ov hint" id="dhint">Drag to turn, pinch or scroll to zoom.</div>
-        <div class="ov dkey" id="dkey" hidden><span><i class="sw dkw"></i>Wall</span><span><i class="sw dks"></i>Top and bottom skin</span><span><i class="sw dkg"></i>Gyroid infill</span></div>
-        <div class="ov load" id="dload" hidden><div class="lbar"><i id="dlbar"></i></div><div class="ltxt" id="dltxt">Loading the dome</div></div>
+        <div class="ov dkey" id="dkey" hidden><span><i class="sw dkw"></i>Wall</span><span><i class="sw dks"></i>Top and bottom skin</span><span id="dkso"><i class="sw dko"></i>Solid (modifier)</span><span><i class="sw dkg"></i><span id="dkgt">Honeycomb infill</span></span><span id="dkpl"><i class="sw dkp"></i>PCTG plate</span></div>
+        <div class="ov load" id="dload" hidden><div class="lbar"><i id="dlbar"></i></div><div class="ltxt" id="dltxt">Loading the bumper</div></div>
       </div>
       <div class="panel dpanel" id="dpanel">
         <div class="ctl"><span class="cl" id="l-ddrone">Drone</span>
@@ -317,7 +317,7 @@ th,td{padding:6px 4px}
             <button type="button" data-s="0" aria-pressed="true">Off</button>
             <button type="button" data-s="1" aria-pressed="false">Ghost</button>
           </div></div>
-        <div class="ctl wide"><span class="cl" id="l-dl">Dome</span>
+        <div class="ctl wide"><span class="cl" id="l-dl">Bumper</span>
           <div class="chips dchips" role="group" aria-labelledby="l-dl" id="dlist"></div></div>
         <div class="wide dinfo" id="dinfo" aria-live="polite"></div>
       </div>
@@ -370,7 +370,7 @@ th,td{padding:6px 4px}
     <details class="more" id="weight"><summary><span class="mt">Weight and hover time</span><span class="ms">where the grams go</span></summary><div class="mb">{{WEIGHT}}</div></details>
     <details class="more" id="shape"><summary><span class="mt">Scout shape</span><span class="ms">why this outline</span></summary><div class="mb">{{SHAPE}}</div></details>
     <details class="more" id="sensors"><summary><span class="mt">Sensors</span><span class="ms">where each one sits and what it sees</span></summary><div class="mb">{{SENSORS}}</div></details>
-    <details class="more" id="domes"><summary><span class="mt">Domes study</span><span class="ms">how they point and how deep they sit</span></summary><div class="mb">{{DOMES}}</div></details>
+    <details class="more" id="domes"><summary><span class="mt">Old domes study</span><span class="ms">the gyroid domes before the V2 bumpers: how they pointed and how deep they sat</span></summary><div class="mb">{{DOMES}}</div></details>
     <details class="more" id="pack"><summary><span class="mt">Battery strap</span><span class="ms">velcro strap, slides in from below</span></summary><div class="mb">{{PACK}}</div></details>
     <details class="more" id="fixes"><summary><span class="mt">Battery swap and motor mounts</span></summary><div class="mb">{{FIXES}}</div></details>
     <details class="more" id="coupons"><summary><span class="mt">Fit-test coupons</span><span class="ms">what each one checks</span></summary><div class="mb">{{COUPONS}}</div></details>
@@ -430,7 +430,7 @@ th,td{padding:6px 4px}
   function fmtU(u) { return u == null ? "n/a" : (u >= 10 ? u.toFixed(1) : u.toFixed(2)); }
   function loadText(li) { return li.s != null ? Math.round(li.u * 100) + " % of its crush stroke" : fmtU(li.u) + " of its limit"; }
 
-  /* mesh helpers, shared by the drone viewer and the domes viewer */
+  /* mesh helpers, shared by the drone viewer and the bumpers viewer */
   function b64u8(s) { var bin = atob(s), n = bin.length, u = new Uint8Array(n); for (var i = 0; i < n; i++) u[i] = bin.charCodeAt(i); return u; }
   function geomOf(p) {
     var q = new Int16Array(b64u8(p.p).buffer);
@@ -601,6 +601,152 @@ th,td{padding:6px 4px}
     });
     return I.length ? {P: new Float32Array(P), I: new Uint32Array(I)} : null;
   }
+  /* the honeycomb inside a V2 bumper (sparse law "hex", domecut.bumper): Bambu Studio's honeycomb lays the same pattern on
+     every layer, so printed axis up its walls stand straight. Each zone (the core, the Overseer foot's softer cap) has its own
+     cell D across flats (2 x line spacing / density, E) and offset o; the walls run at 15, 75 and 135 deg to the cut */
+  function hexBasis(D, ang) {
+    var a = ang * Math.PI / 180, n = [];
+    for (var k = 0; k < 3; k++) n.push([Math.cos(a + k * Math.PI / 3), Math.sin(a + k * Math.PI / 3)]);
+    var b1 = [D * n[0][0], D * n[0][1]], b2 = [D * n[1][0], D * n[1][1]], det = b1[0] * b2[1] - b2[0] * b1[1];
+    return {D: D, n: n, b1: b1, b2: b2, inv: [b2[1] / det, -b2[0] / det, -b1[1] / det, b1[0] / det]};
+  }
+  function hexDist(x, y, H, o) {                                               // to the nearest wall's mid-line, mm
+    x -= o[0]; y -= o[1];
+    var u = H.inv[0] * x + H.inv[1] * y, v = H.inv[2] * x + H.inv[3] * y, u0 = Math.floor(u), v0 = Math.floor(v);
+    var best = 1e18, cx = 0, cy = 0;
+    for (var du = 0; du < 2; du++) for (var dv = 0; dv < 2; dv++) {
+      var px = (u0 + du) * H.b1[0] + (v0 + dv) * H.b2[0], py = (u0 + du) * H.b1[1] + (v0 + dv) * H.b2[1];
+      var d2 = (x - px) * (x - px) + (y - py) * (y - py);
+      if (d2 < best) { best = d2; cx = px; cy = py; }
+    }
+    var h = 0;
+    for (var k = 0; k < 3; k++) h = Math.max(h, Math.abs((x - cx) * H.n[k][0] + (y - cy) * H.n[k][1]));
+    return H.D / 2 - h;
+  }
+  function hexEdges(H, bb, o) {                                                // each cell's three walls [ax, ay, bx, by]
+    var x0 = bb[0] - H.D - o[0], y0 = bb[1] - H.D - o[1], x1 = bb[2] + H.D - o[0], y1 = bb[3] + H.D - o[1];
+    var us = [], vs = [];
+    [[x0, y0], [x1, y0], [x1, y1], [x0, y1]].forEach(function (c) { us.push(H.inv[0] * c[0] + H.inv[1] * c[1]); vs.push(H.inv[2] * c[0] + H.inv[3] * c[1]); });
+    var ulo = Math.floor(Math.min.apply(null, us)) - 1, uhi = Math.ceil(Math.max.apply(null, us)) + 1;
+    var vlo = Math.floor(Math.min.apply(null, vs)) - 1, vhi = Math.ceil(Math.max.apply(null, vs)) + 1;
+    var half = H.D / (2 * Math.sqrt(3)), out = [];
+    for (var i = ulo; i <= uhi; i++) for (var j = vlo; j <= vhi; j++) {
+      var cx = i * H.b1[0] + j * H.b2[0], cy = i * H.b1[1] + j * H.b2[1];
+      if (cx < x0 || cx > x1 || cy < y0 || cy > y1) continue;
+      for (var k = 0; k < 3; k++) {
+        var mx = cx + H.D / 2 * H.n[k][0] + o[0], my = cy + H.D / 2 * H.n[k][1] + o[1], tx = -H.n[k][1], ty = H.n[k][0];
+        out.push([mx - half * tx, my - half * ty, mx + half * tx, my + half * ty]);
+      }
+    }
+    return out;
+  }
+  function inLoops(polys, x, y) {                                              // even-odd over a zone's loops
+    var inside = false;
+    for (var m = 0; m < polys.length; m++) {
+      var p = polys[m], np = p.length / 2;
+      for (var a = 0, b = np - 1; a < np; b = a++) {
+        var ax = p[a * 2], ay = p[a * 2 + 1], bx = p[b * 2], by = p[b * 2 + 1];
+        if ((ay > y) !== (by > y) && x < (bx - ax) * (y - ay) / (by - ay) + ax) inside = !inside;
+      }
+    }
+    return inside;
+  }
+  function clipSeg(e, polys) {                                                 // the parts of a wall inside the loops, at y >= 0
+    var ax = e[0], ay = e[1], ex = e[2] - ax, ey = e[3] - ay, lo = 0, hi = 1, t, out = [];
+    if (Math.abs(ey) < 1e-12) { if (ay < 0) return out; }
+    else { t = -ay / ey; if (ey > 0) lo = Math.max(lo, t); else hi = Math.min(hi, t); }
+    if (hi - lo < 1e-6) return out;
+    var ts = [lo, hi];
+    for (var m = 0; m < polys.length; m++) {
+      var p = polys[m], np = p.length / 2;
+      for (var i = 0; i < np; i++) {
+        var j = (i + 1) % np, px = p[i * 2], py = p[i * 2 + 1], dx = p[j * 2] - px, dy = p[j * 2 + 1] - py;
+        var den = ex * dy - ey * dx; if (Math.abs(den) <= 1e-12) continue;
+        var wx = px - ax, wy = py - ay, tt = (wx * dy - wy * dx) / den, s = (wx * ey - wy * ex) / den;
+        if (tt > lo && tt < hi && s >= 0 && s < 1) ts.push(tt);
+      }
+    }
+    ts.sort(function (a, b) { return a - b; });
+    for (var k = 0; k + 1 < ts.length; k++) {
+      var t0 = ts[k], t1 = ts[k + 1]; if (t1 - t0 < 1e-6) continue;
+      var tm = (t0 + t1) / 2;
+      if (!inLoops(polys, ax + tm * ex, ay + tm * ey)) continue;
+      if (out.length && Math.abs(out[out.length - 1][1] - t0) < 1e-9) out[out.length - 1][1] = t1; else out.push([t0, t1]);
+    }
+    return out;
+  }
+  function hexLoops(sp) {
+    return sp.L.map(function (ls) {
+      return ls.map(function (b) { var a = new Int16Array(b64u8(b).buffer), o = new Float32Array(a.length); for (var i = 0; i < a.length; i++) o[i] = a[i] * sp.q; return o; });
+    });
+  }
+  /* the honeycomb's walls as mid surfaces in the y >= 0 half: each wall clipped to its zone's sparse region layer by layer,
+     stacked onto the piece below while it stays the same (domecut.hex_mesh draws the same for the previews and the check) */
+  function hexMesh(sp) {
+    var lh = sp.lh, L = hexLoops(sp), Z = sp.Z, bb = [sp.bb[0], 0, sp.bb[1], sp.bb[2]], P = [], I = [];
+    function emit(e, t0, t1, z0, z1) {
+      var ax = e[0] + t0 * (e[2] - e[0]), ay = e[1] + t0 * (e[3] - e[1]), bx = e[0] + t1 * (e[2] - e[0]), by = e[1] + t1 * (e[3] - e[1]), v = P.length / 3;
+      P.push(ax, ay, z0, bx, by, z0, bx, by, z1, ax, ay, z1); I.push(v, v + 1, v + 2, v, v + 2, v + 3);
+    }
+    sp.zones.forEach(function (zn, zi) {
+      var H = hexBasis(zn.D, sp.ang), E = hexEdges(H, bb, zn.o || [0, 0]).filter(function (e) { return Math.max(e[1], e[3]) >= 0; });
+      var run = new Map();
+      for (var li = 0; li < L.length; li++) {
+        var polys = L[li].filter(function (lp, m) { return Z[li][m] === zi && lp.length >= 6; }), nxt = new Map();
+        if (polys.length) {
+          var px0 = 1e9, py0 = 1e9, px1 = -1e9, py1 = -1e9;
+          polys.forEach(function (p) { for (var i = 0; i < p.length; i += 2) { px0 = Math.min(px0, p[i]); px1 = Math.max(px1, p[i]); py0 = Math.min(py0, p[i + 1]); py1 = Math.max(py1, p[i + 1]); } });
+          for (var ei = 0; ei < E.length; ei++) {
+            var e = E[ei];
+            if (Math.max(e[0], e[2]) < px0 || Math.min(e[0], e[2]) > px1 || Math.max(e[1], e[3]) < py0 || Math.min(e[1], e[3]) > py1) continue;
+            clipSeg(e, polys).forEach(function (iv) {
+              var key = ei + ":" + iv[0].toFixed(3) + ":" + iv[1].toFixed(3);
+              nxt.set(key, run.has(key) ? run.get(key) : {e: ei, t0: iv[0], t1: iv[1], l0: li});
+            });
+          }
+        }
+        run.forEach(function (r, key) { if (!nxt.has(key)) emit(E[r.e], r.t0, r.t1, r.l0 * lh, li * lh); });
+        run = nxt;
+      }
+      run.forEach(function (r) { emit(E[r.e], r.t0, r.t1, r.l0 * lh, L.length * lh); });
+    });
+    return I.length ? {P: new Float32Array(P), I: new Uint32Array(I)} : null;
+  }
+  /* the honeycomb's lines where the cut (y = 0) crosses its walls: in each layer, inside each zone's sparse region, every
+     point within half a line width of a wall; one rectangle a line a layer, as the slicer stacks them */
+  function hexCut(sp) {
+    var lh = sp.lh, q = sp.q, hw = sp.w / 2, dx = 0.01, P = [], I = [];
+    var HS = sp.zones.map(function (zn) { return hexBasis(zn.D, sp.ang); });
+    sp.L.forEach(function (ls, li) {
+      var z0 = li * lh, z1 = z0 + lh;
+      function rect(x0, x1) {
+        var v = P.length / 3;
+        P.push(x0, 0, z0, x1, 0, z0, x1, 0, z1, x0, 0, z1); I.push(v, v + 1, v + 2, v, v + 2, v + 3);
+      }
+      sp.zones.forEach(function (zn, zi) {
+        var xs = [], H = HS[zi], o = zn.o || [0, 0];
+        ls.forEach(function (b, m) {
+          if (sp.Z[li][m] !== zi) return;
+          var a = new Int16Array(b64u8(b).buffer), np = a.length / 2;
+          for (var i = 0, j = np - 1; i < np; j = i++) {
+            var ax = a[i * 2] * q, ay = a[i * 2 + 1] * q, bx = a[j * 2] * q, by = a[j * 2 + 1] * q;
+            if ((ay > 0) !== (by > 0)) xs.push(ax + ay / (ay - by) * (bx - ax));
+          }
+        });
+        xs.sort(function (u, v) { return u - v; });
+        for (var k = 0; k + 1 < xs.length; k += 2) {
+          var start = null;
+          for (var x = xs[k]; x <= xs[k + 1] + 1e-9; x += dx) {
+            var on = hexDist(x, 0, H, o) < hw;
+            if (on && start === null) start = x;
+            if (!on && start !== null) { rect(start, x); start = null; }
+          }
+          if (start !== null) rect(start, xs[k + 1]);
+        }
+      });
+    });
+    return I.length ? {P: new Float32Array(P), I: new Uint32Array(I)} : null;
+  }
   var miniLoad = false;
   function setLoad(on, text, frac) {
     loadEl.hidden = !on;
@@ -690,8 +836,8 @@ th,td{padding:6px 4px}
   }
   window.addEventListener("hashchange", openTarget); openTarget();
 
-  /* ---------------- domes up close: one dome alone as it prints, whole or cut in half. The list and the panel work from cfg
-     alone; the 3D view starts when the section comes near and loads each dome's file when it is picked */
+  /* ---------------- bumpers up close: one V2 bumper alone as it prints, whole or cut in half. The list and the panel work
+     from cfg alone; the 3D view starts when the section comes near and loads each ring's file when it is picked */
   var dstate = {drone: "scout", sel: null, cut: false, screw: false}, domeView = null, domeStarted = false;
   function dcfg() { var d = droneCfg(dstate.drone); return d && d.domes; }
   function dfirst() { var dm = dcfg(); if (dm && (!dstate.sel || !dm.items[dstate.sel])) dstate.sel = dm.order[0] || null; }
@@ -700,14 +846,14 @@ th,td{padding:6px 4px}
     if (!dm) return;
     dm.order.forEach(function (k) {
       var b = document.createElement("button"); b.type = "button"; b.textContent = k; b.setAttribute("data-k", k);
-      b.setAttribute("aria-label", "dome " + k); b.setAttribute("aria-pressed", dstate.sel === k ? "true" : "false");
+      b.setAttribute("aria-label", (dm.items[k] && dm.items[k].name) || "bumper " + k); b.setAttribute("aria-pressed", dstate.sel === k ? "true" : "false");
       box.appendChild(b);
     });
   }
   function dinfo() {
     var dm = dcfg(), el = $("dinfo"); el.textContent = "";
     function add(tag, txt, cls) { var e = document.createElement(tag); if (txt != null) e.textContent = txt; if (cls) e.className = cls; el.appendChild(e); return e; }
-    if (!dm) { var dd = droneCfg(dstate.drone); add("p", (dd && dd.domes_none) || "No domes for this drone yet.", "muted"); return; }
+    if (!dm) { var dd = droneCfg(dstate.drone); add("p", (dd && dd.domes_none) || "No bumpers for this drone yet.", "muted"); return; }
     $("dans").textContent = dm.ans || "";
     var it = dstate.sel && dm.items[dstate.sel];
     if (dm.lede) add("p", dm.lede, "small");
@@ -759,7 +905,7 @@ th,td{padding:6px 4px}
     domeStarted = true;
     if (!window.THREE || !THREE.OrbitControls) {
       $("dload").hidden = false; $("dlbar").parentNode.hidden = true;
-      $("dltxt").textContent = "The 3D view could not load its library; the list beside it still works.";
+      $("dltxt").textContent = "The 3D view could not load its library; the panel beside it still works.";
       return;
     }
     domeView = makeDomeView();
@@ -774,7 +920,7 @@ th,td{padding:6px 4px}
     var r2;
     try { r2 = new THREE.WebGLRenderer({antialias: true}); } catch (e) {
       dload.hidden = false; $("dlbar").parentNode.hidden = true;
-      dltxt.textContent = "This browser could not start WebGL for the domes; the list beside it still works.";
+      dltxt.textContent = "This browser could not start WebGL for the bumpers; the panel beside it still works.";
       return null;
     }
     var lin = function (hex) { return new THREE.Color(hex).convertSRGBToLinear(); };
@@ -783,7 +929,7 @@ th,td{padding:6px 4px}
     r2.outputEncoding = THREE.sRGBEncoding;
     r2.setClearColor(new THREE.Color("#0a2540"), 1);
     dstage.insertBefore(r2.domElement, dstage.firstChild);
-    r2.domElement.setAttribute("aria-label", "3D view of one bumper dome as it prints, whole or cut in half to show its walls, skins and gyroid infill");
+    r2.domElement.setAttribute("aria-label", "3D view of one V2 bumper as it prints, whole or cut in half to show its wall, skins, solid region and honeycomb infill");
     var scene = new THREE.Scene();
     var cam = new THREE.PerspectiveCamera(30, 1, 0.5, 2000);
     cam.up.set(0, 0, 1); cam.position.set(60, -80, 60);
@@ -798,7 +944,7 @@ th,td{padding:6px 4px}
     var rim = new THREE.DirectionalLight(0x8fd3ff, 0.6); rim.position.set(-1.0, 0.8, 0.35); scene.add(rim);
     var under = new THREE.DirectionalLight(0xffffff, 0.3); under.position.set(-0.2, -0.3, -1); scene.add(under);
     var up = new THREE.Vector3(0, 1, 0), cache = {}, cur = null, seq = 0;
-    var CUT = {wall: "#e9f1f8", skin: "#8fd3ff", infill: "#ff5c8a"};          // the legend's swatches
+    var CUT = {wall: "#e9f1f8", skin: "#8fd3ff", solid: "#62d2a2", infill: "#ff5c8a", plate: "#f2b134"};   // the legend's swatches
     function mat(col, rough, metal) { return new THREE.MeshStandardMaterial({color: lin(col), roughness: rough, metalness: metal, side: THREE.DoubleSide}); }
     function build(data) {
       var en = {grp: new THREE.Group(), cut: new THREE.Group(), screw: new THREE.Group(), whole: null, data: data};
@@ -809,17 +955,29 @@ th,td{padding:6px 4px}
       }
       en.whole = add("whole", mat(col, 0.75, 0.02), en.grp);
       add("half", mat(col, 0.75, 0.02), en.cut);
-      ["wall", "skin"].forEach(function (k) {                                 // the cut face: flat colour, like a section drawing
+      ["wall", "skin", "solid"].forEach(function (k) {                        // the cut face: flat colour, like a section drawing
         add(k, new THREE.MeshBasicMaterial({color: lin(CUT[k]), side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1}), en.cut);
       });
-      var s = data.screw, seat = new THREE.Vector3(0, 0, data.zs), out = new THREE.Vector3(0, 0, 1);
+      if (P.plate) {                                                           // the Overseer's captured PCTG plate, a second colour
+        var pcol = data.plate_col || CUT.plate, pm = mat(pcol, 0.55, 0.02);
+        en.plate = add("plate", pm, en.grp);
+        var ph = add("plate_half", pm, en.cut); if (ph) ph.userData.part = "plate";
+        var pc = add("plate_cut", new THREE.MeshBasicMaterial({color: lin(pcol), side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1}), en.cut);
+        if (pc) pc.userData.part = "plate";
+      }
+      var s = data.screw, seat = new THREE.Vector3(0, 0, data.zs || 0), out = new THREE.Vector3(0, 0, 1);
       function ghost(col) { return new THREE.MeshStandardMaterial({color: lin(col), roughness: 0.4, metalness: 0.5, transparent: true, opacity: 0.35, depthWrite: false}); }
       var steel = ghost("#c9ced6"), brass = ghost("#c8a24a");
       function cyl(r0, r1, h, at, mt, seg) {
         var m = new THREE.Mesh(new THREE.CylinderGeometry(r0, r1, h, seg || 24), mt);
         m.position.copy(seat).addScaledVector(out, at); m.quaternion.setFromUnitVectors(up, out); m.userData = {part: "screw"}; en.screw.add(m);
       }
-      if (s) {
+      if (data.hw) {                                                           // V2: each piece [x, y, z0, z1, r bottom, r top, kind]
+        data.hw.forEach(function (h) {
+          var m = new THREE.Mesh(new THREE.CylinderGeometry(h[5], h[4], h[3] - h[2], h[6] === "brass" ? 16 : 24), h[6] === "brass" ? brass : steel);
+          m.position.set(h[0], h[1], (h[2] + h[3]) / 2); m.quaternion.setFromUnitVectors(up, out); m.userData = {part: "screw"}; en.screw.add(m);
+        });
+      } else if (s) {
         cyl(s.wd / 2, s.wd / 2, s.wt, s.wt / 2, steel);                       // washer on the node's boss face
         cyl(s.hd / 2 * 0.75, s.hd / 2, s.hh, s.wt + s.hh / 2, steel);         // button head, up the counterbore
         cyl(1.0, 1.0, s.sl, s.wt - s.sl / 2, steel, 12);                       // M2 shank, down into the node
@@ -838,11 +996,12 @@ th,td{padding:6px 4px}
       });
       return cache[url];
     }
-    function lattice(en) {                                                    // meshed the first time this dome is cut
+    function lattice(en) {                                                    // meshed the first time this bumper is cut
       en.lat = true;
       var sp = en.data.sparse; if (!sp) return;
+      var hex = sp.law === "hex";                                             // V2 honeycomb; an old dome's gyroid otherwise
       try {                                                                   // the infill's lines on the cut face
-        var dc = infillCut(sp);
+        var dc = hex ? hexCut(sp) : infillCut(sp);
         if (dc) {
           var g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.BufferAttribute(dc.P, 3)); g.setIndex(new THREE.BufferAttribute(dc.I, 1));
           var d = new THREE.Mesh(g, new THREE.MeshBasicMaterial({color: lin(CUT.infill), side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2}));
@@ -850,7 +1009,7 @@ th,td{padding:6px 4px}
         }
       } catch (e) { /* the wall and skins still show */ }
       try {
-        var gm = gyroidMesh(sp, Math.max(0.4, Math.min(0.6, 2 * Math.PI * sp.s / 9)));
+        var gm = hex ? hexMesh(sp) : gyroidMesh(sp, Math.max(0.4, Math.min(0.6, 2 * Math.PI * sp.s / 9)));
         if (gm) { var m = new THREE.Mesh(creased(gm.P, gm.I, 0.8), mat("#e0507c", 0.6, 0.02)); m.userData = {part: "lattice"}; en.cut.add(m); }
       } catch (e) { /* the cut face still shows the infill's lines */ }
     }
@@ -858,8 +1017,12 @@ th,td{padding:6px 4px}
       if (!cur) return;
       if (dstate.cut && !cur.lat) lattice(cur);
       if (cur.whole) cur.whole.visible = !dstate.cut;
+      if (cur.plate) cur.plate.visible = !dstate.cut;
       cur.cut.visible = dstate.cut; cur.screw.visible = dstate.screw;
       $("dkey").hidden = !dstate.cut;
+      var pp = cur.data.parts || {};
+      $("dkgt").textContent = cur.data.law === "hex" ? "Honeycomb infill" : "Gyroid infill";
+      $("dkso").hidden = !pp.solid; $("dkpl").hidden = !pp.plate;
       dirty = true;
     }
     function flyTo(t, p, dist) {
@@ -880,10 +1043,10 @@ th,td{padding:6px 4px}
       if (!it || !it.f) {
         if (cur) cur.grp.visible = false;
         cur = null; dload.hidden = false; $("dlbar").parentNode.hidden = true;
-        dltxt.textContent = it ? "No mesh for dome " + k + "." : "No domes for this drone yet.";
+        dltxt.textContent = it ? "No mesh for " + it.name + "." : "No bumpers for this drone yet.";
         dirty = true; return;
       }
-      var slow = setTimeout(function () { if (my === seq) { dload.hidden = false; $("dlbar").parentNode.hidden = true; dltxt.textContent = "Loading dome " + k; } }, 150);
+      var slow = setTimeout(function () { if (my === seq) { dload.hidden = false; $("dlbar").parentNode.hidden = true; dltxt.textContent = "Loading " + it.name; } }, 150);
       load(it.f).then(function (en) {
         clearTimeout(slow);
         if (my !== seq) return;                                                 // a newer pick won
