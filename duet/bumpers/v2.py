@@ -64,12 +64,14 @@ HW_G = dict(scout=round(7.9e-3 * (25 + 5.7 * 8) + 7.9e-3 * math.pi * (36 - 2.56)
 
 
 def spec(drone, kind="dome", H=None, rho=0.2, R=None, a=None, A=None, C=None, r_in=None, law="gyroid",
-         wall_rho=DM.WALL_SOLID, wall=1.2, name=None):
+         wall_rho=DM.WALL_SOLID, wall=1.2, name=None, cap=None, rho_cap=None):
     """kind: dome (sphere R), spheroid (A radial, C axial), ring (sphere R, open centre r_in), column (flat top, radius a),
     bellows (a thin-walled column, wall thick: smeared as a hex column at its wall's area fraction, E). H is the crown over
-    the floor (z_f), print frame."""
+    the floor (z_f), print frame. cap, rho_cap: a dual-rate foot, the top cap mm (down from the crown) at the softer infill
+    rho_cap over the stiffer core rho (one height-range modifier in the slicer)."""
     s = dict(drone=drone, kind=kind, H=float(H), rho=float(rho), law=law, wall_rho=float(wall_rho), rf=RD.R_FLOOR[drone],
-             R=R, A=A, C=C, r_in=r_in, name=name)
+             R=R, A=A, C=C, r_in=r_in, name=name, cap=float(cap) if cap else None,
+             rho_cap=float(rho_cap) if rho_cap else None)
     if kind in ("dome", "ring"):
         s["a"] = _meet(lambda r: _sphere(R, s["H"], r), R, s["rf"])
     elif kind == "spheroid":
@@ -195,6 +197,8 @@ def _stadium(rs, z0, z1, seg=64):
 
 
 def law_full(s, n_w=80):
+    if s.get("cap"):
+        return _law_graded(s, n_w)
     c = columns(s)
     Hc = c["zo"] - c["zh"]
     out = []
@@ -205,6 +209,56 @@ def law_full(s, n_w=80):
         sig = np.where(c["hard"], sig, np.minimum(sig, K_FREE * plateau(s, s["rho"])))
         out.append((float(w), float(np.sum(np.where(m, sig, 0.0)) * c["dA"])))
     return out
+
+
+def z_split(s):
+    """the dual-rate foot's split (print frame): the soft cap above, the stiff core below"""
+    return top(s) - s["cap"]
+
+
+_SIG = np.geomspace(1e-4, 2e3, 900)
+
+
+def _eps_of_sig(s, rho):
+    """the inverse of a monotone version of the stress law (the hex 1.15 peak left out, a 2 % rise on its plateau so the
+    inverse is single valued): strain at each stress of _SIG"""
+    e = np.linspace(0.0, 0.995, 4000)
+    if s["law"] == "gyroid":
+        sg = DM.foam_stress(e, rho, wall_rho=s["wall_rho"])
+    else:
+        sp = plateau(s, rho); ed = DM.eps_d(rho, s["wall_rho"])
+        sg = np.where(e < 0.04, sp * e / 0.04, sp * (1 + 0.02 * (e - 0.04) / (ed - 0.04)))
+        sg = np.where(e > ed, sp * 1.02 * np.exp(np.clip(8.0 * (e - ed) / (1 - ed), 0, 50)), sg)
+    sg = np.maximum.accumulate(sg + 1e-9 * e)
+    return np.interp(_SIG, sg, e)
+
+
+def _law_graded(s, n_w=80):
+    """dual-rate column model: each column is the soft cap (rho_cap) over the stiff core (rho) in series, one stress
+    through both; the cap crushes first, then the core (E, the same laws as one-rate)"""
+    c = columns(s)
+    Hc = c["zo"] - c["zh"]
+    zs = z_split(s)
+    ht = np.clip(c["zo"] - np.maximum(zs, c["zh"]), 0.0, Hc)
+    hb = Hc - ht
+    et, eb = _eps_of_sig(s, s["rho_cap"]), _eps_of_sig(s, s["rho"])
+    cap_free = K_FREE * plateau(s, s["rho"])
+    key = np.round(ht / 0.05).astype(int) * 100000 + np.round(hb / 0.05).astype(int)
+    groups = {}
+    for i, k in enumerate(key):
+        groups.setdefault(k, []).append(i)
+    ws = np.linspace(0.0, stroke(s), n_w)[1:]
+    F = np.zeros(len(ws))
+    t0 = top(s)
+    for k, idx in groups.items():
+        idx = np.array(idx)
+        D = ht[idx[0]] * et + hb[idx[0]] * eb                  # column shortening at each stress
+        D = np.maximum.accumulate(D + 1e-12 * np.arange(len(D)))
+        d = ws[None, :] - (t0 - c["zo"][idx])[:, None]          # columns x crown travel
+        sig = np.where(d > 0, np.interp(d, D, _SIG), 0.0)
+        sig = np.where(c["hard"][idx][:, None], sig, np.minimum(sig, cap_free))
+        F += sig.sum(axis=0) * c["dA"]
+    return [(float(w), float(f)) for w, f in zip(ws, F)]
 
 
 def law(s, n=12):
@@ -274,13 +328,28 @@ def plate():
 
 
 def mass(s, m=None):
-    """grams (E): a skin SKIN thick at the wall density, the modifier zone solid, the rest at the infill"""
+    """grams (E): a skin SKIN thick at the wall density, the modifier zone solid, the rest at the infill (a dual-rate foot:
+    the cap above z_split at rho_cap)"""
     body, zone = solid(s) if m is None else m
     V, A = body.volume(), body.surface_area()
     Vz = zone.volume()
     skin = min(A * SKIN, V)
     rw = s["wall_rho"] * 1e-3
-    return float(rw * (skin + max(Vz - 0.3 * skin, 0.0) * (1 - s["rho"]) + (V - skin) * s["rho"]))
+    core = (V - skin) * s["rho"]
+    if s.get("cap"):
+        zs = z_split(s)
+        up = body.trim_by_plane((0.0, 0.0, 1.0), zs)
+        cut = sum(abs(p.area()) for p in [body.slice(zs)]) if up.volume() > 0 else 0.0
+        Vt = up.volume(); skin_t = min(max(up.surface_area() - cut, 0.0) * SKIN, Vt)
+        Vb = V - Vt; skin_b = max(skin - skin_t, 0.0)
+        core = (Vt - skin_t) * s["rho_cap"] + (Vb - skin_b) * s["rho"]
+    return float(rw * (skin + max(Vz - 0.3 * skin, 0.0) * (1 - s["rho"]) + core))
+
+
+def cap_modifier(s, m=None):
+    """the dual-rate foot's slicer modifier: the body above z_split (infill rho_cap)"""
+    body = (solid(s) if m is None else m)[0]
+    return body.trim_by_plane((0.0, 0.0, 1.0), z_split(s))
 
 
 def plate_mass():

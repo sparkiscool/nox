@@ -10,7 +10,7 @@ from PIL import Image, ImageDraw, ImageFont
 BG = (255, 255, 255)
 INK = (30, 30, 30)
 COL = dict(tpu=(64, 140, 200), pctg=(200, 200, 196), steel=(90, 90, 96), node=(232, 168, 70), red=(220, 60, 50), bed=(70, 110, 230),
-           zone=(28, 84, 150), foam=(120, 190, 120))
+           zone=(28, 84, 150), foam=(120, 190, 120), cap=(150, 200, 235))
 
 
 def font(size=14):

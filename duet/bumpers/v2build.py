@@ -16,6 +16,7 @@ from duet.bumpers import v2 as V, v2pics as P, rdome as RD  # noqa: E402
 from duet.lib import geom as G  # noqa: E402
 
 OUT = os.path.join(HERE, "print_v2")
+SPEC_KEYS = ("kind", "H", "rho", "R", "a", "A", "C", "r_in", "law", "wall_rho", "wall", "name", "cap", "rho_cap")
 PICS = os.path.join(OUT, "pics")
 BRASS = (196, 160, 60)
 
@@ -67,6 +68,8 @@ def seat_section(drone, s, out, title):
     items = [(tm(seat), P.COL["node"])]
     items += [(tm(m), BRASS) for m in inserts(drone)]
     items += [(tm(shift(body, sq)), P.COL["tpu"]), (tm(shift(zone, sq)), P.COL["zone"])]
+    if s.get("cap"):
+        items.append((tm(shift(V.cap_modifier(s, (body, zone)), sq)), P.COL["cap"]))
     if drone == "overseer":
         pl = V.plate().mirror([0, 0, 1]).translate([0, 0, V.OS["boss_h"] + V.OS["plate_t"]])
         items.append((tm(pl), P.COL["pctg"]))
@@ -78,7 +81,7 @@ def seat_section(drone, s, out, title):
     P.text(img, (670, 60), ["across" + (" (the same: round)" if drone == "scout" else ", between the screws: the shelf under the plate")], size=14)
     P.draw_section(img, (660, 90, 1280, 700), items, scale=s_, normal=(1, 0, 0))
     P.text(img, (24, 712), ["orange: node face (PCTG, drawn by the node worker); gold: M3 insert; dark blue: TPU printed solid (modifier); "
-                            "blue: TPU gyroid; grey: PCTG plate; black: screw" + (" and washer" if drone == "scout" else "") +
+                            "blue: TPU " + s["law"] + (" core; light blue: soft cap" if s.get("cap") else "") + "; grey: PCTG plate; black: screw" + (" and washer" if drone == "scout" else "") +
                             "; 10 mm = %.0f px" % (10 * s_)], size=12, fill=(90, 90, 90))
     img.save(out)
     return out
@@ -115,6 +118,50 @@ def bar_chart(out, title, groups, keys, labels, unit="cm", ref=None, w=1200, h=5
     return out
 
 
+def landing_chart(drone, rows, ref, out):
+    """rows: [(name, {worst, flat, tilt, one_foot})]: the hard-landing heights (F) of today's domes and the v2 picks"""
+    groups = [(nm, {k: r.get(k) for k in ("worst", "flat", "tilt", "one_foot")}) for nm, r in rows]
+    return bar_chart(out, f"{drone.capitalize()}: hard landings, the height each survives (cm, F: frame model, node-only, sockets x 1.5)",
+                     groups, ["worst", "flat", "tilt", "one_foot"], ["worst case", "flat", "20 deg tilt (min)", "one foot first, 30 deg (min)"],
+                     ref=(ref, f"today's worst {ref:.1f}"))
+
+
+def shape_study(study, out):
+    """one picture: every shape of the study cut through its axis on one scale per drone, with its grams and landing numbers"""
+    drones = [d for d in ("scout", "overseer") if d in study]
+    ncol = max(len(study[d]) for d in drones)
+    cw, ch_ = 230, 420
+    img = Image.new("RGB", (40 + cw * ncol, 70 + ch_ * len(drones)), P.BG)
+    P.text(img, (20, 14), ["Shape study: each form at its lightest that meets the landing target (cut through the axis; "
+                           "blue TPU, dark 100 %, light the soft cap)"], size=20)
+    for i, d in enumerate(drones):
+        y0 = 60 + i * ch_
+        P.text(img, (20, y0), [d.capitalize()], size=18)
+        meshes = []
+        for e in study[d]:
+            if e.get("stl"):
+                meshes.append([(trimesh.load(os.path.join(ROOT, e["stl"]), force="mesh"), P.COL["tpu"])])
+            elif e.get("cfg"):
+                sp = V.spec(d, **{k: v for k, v in e["cfg"].items() if k in SPEC_KEYS})
+                b, z = V.solid(sp)
+                it = [(tm(b), P.COL["tpu"]), (tm(z), P.COL["zone"])]
+                if sp.get("cap"):
+                    it.append((tm(V.cap_modifier(sp, (b, z))), P.COL["cap"]))
+                meshes.append(it)
+            else:
+                meshes.append(None)
+        ext = max(np.ptp(np.vstack([m.vertices for m, _ in it]), axis=0)[[0, 2]].max() for it in meshes if it)
+        sc = 0.9 * (cw - 20) / ext
+        for j, (e, it) in enumerate(zip(study[d], meshes)):
+            x0 = 20 + j * cw
+            if it:
+                P.draw_section(img, (x0, y0 + 30, x0 + cw - 12, y0 + 210), it, scale=sc, axis_line=False)
+            lines = [e["name"]] + [ln for ln in e.get("lines", [])]
+            P.text(img, (x0, y0 + 220), lines, size=12)
+    img.save(out)
+    return out
+
+
 def main():
     ch = json.load(open(os.path.join(OUT, "choice.json")))
     os.makedirs(PICS, exist_ok=True)
@@ -124,34 +171,59 @@ def main():
         c = ch[drone]
         d = os.path.join(OUT, drone); os.makedirs(d, exist_ok=True)
         rec = dict(files={}, parts={})
-        for role in ("foot", "top"):
-            s = V.spec(drone, **c["B" if role == "foot" else "T"])
+        roles = [("foot", "B", "8, one per bottom node"), ("foot_alt", "B_alt", "the alternative foot, 8"),
+                 ("top", "T", "4, top corners")]
+        for role, key, count in roles:
+            if key not in c:
+                continue
+            s = V.spec(drone, **{k: v for k, v in c[key].items() if k in SPEC_KEYS})
             body, zone = V.solid(s)
             f = save(body, os.path.join(d, f"{drone}_{role}_tpu.stl"))
             fz = save(zone, os.path.join(d, f"{drone}_{role}_tpu_solid_modifier.stl"))
+            extra = [(tm(zone), P.COL["zone"])]
+            fc = None
+            if s.get("cap"):
+                cm = V.cap_modifier(s, (body, zone))
+                fc = save(cm, os.path.join(d, f"{drone}_{role}_tpu_cap_modifier.stl"))
+                extra = [(tm(cm), P.COL["cap"])] + extra
             g, line = gate(f)
             m = V.mass(s, (body, zone))
             L = V.law_full(s)
+            core = f"{s['law']} {round(100 * s['rho'])} %" + (f", the top {s['cap']:.0f} mm {round(100 * s['rho_cap'])} % (cap modifier)"
+                                                              if s.get("cap") else "")
             rec["parts"][role] = dict(spec={k: v for k, v in s.items() if not k.startswith("_")}, file=os.path.relpath(f, ROOT),
-                                      modifier=os.path.relpath(fz, ROOT), gate=g, gate_line=line,
+                                      modifier=os.path.relpath(fz, ROOT), cap_modifier=os.path.relpath(fc, ROOT) if fc else None,
+                                      z_split_C=round(V.z_split(s), 2) if s.get("cap") else None, gate=g, gate_line=line,
                                       tpu_g_E=round(m, 2), part_g_E=round(V.part_mass(s, (body, zone)), 2),
                                       crown_over_floor_C=round(V.top(s), 2), proud_over_face_edge_C=round(V.proud(s), 2),
                                       footprint_r_C=round(s["a"], 2), stroke_to_heads_C=round(V.stroke(s), 2),
-                                      law_E=V.law(s), energy_J_E={str(F): round(V.energy_J(s, F), 2) for F in (150, 300, 500, 800)},
-                                      J_per_g_300N_E=round(V.energy_J(s, 300.0) / m, 3), peak_N_E=round(L[-1][1], 0),
-                                      volume_mm3_M=round(body.volume(), 0), modifier_mm3_M=round(zone.volume(), 0),
-                                      size_mm_M=np.round(tm(body).extents, 1).tolist())
-            lines = [f"{drone.capitalize()} {role} ({'8, one per bottom node' if role == 'foot' else '4, top corners'}): TPU 95A, "
-                     f"{s['law']} {round(100 * s['rho'])} %, 1 wall, the dark zone 100 % (modifier file)",
+                                      law_E=V.law(s), energy_J_E={str(F): round(V.energy_J(s, F), 2) for F in (275, 325, 975, 2025)},
+                                      J_per_g_E={str(F): round(V.energy_J(s, F) / V.part_mass(s, (body, zone)), 3) for F in (275, 975, 2025)},
+                                      peak_N_E=round(L[-1][1], 0), volume_mm3_M=round(body.volume(), 0),
+                                      modifier_mm3_M=round(zone.volume(), 0), size_mm_M=np.round(tm(body).extents, 1).tolist(),
+                                      landing_cm_F=c.get("land", {}).get(key))
+            lines = [f"{drone.capitalize()} {role.replace('_', ' ')} ({count}): TPU 95A, {core}, 1 wall, the dark zone 100 % "
+                     f"(solid modifier)",
                      f"crown {V.top(s):.1f} over the floor, {V.proud(s):.1f} over the face edge; footprint r {s['a']:.1f}; stroke to "
                      f"the screw head{'s' if drone == 'overseer' else ''} {V.stroke(s):.1f} (C)",
                      f"TPU {m:.2f} g, as fitted {V.part_mass(s, (body, zone)):.2f} g with the hardware (E); solid check {g}"]
-            P.sheet(f, os.path.join(PICS, f"{drone}_{role}_tpu.png"), f"{drone}_{role}_tpu.stl", lines,
-                    extra=[(tm(zone), P.COL["zone"])])
+            P.sheet(f, os.path.join(PICS, f"{drone}_{role}_tpu.png"), f"{drone}_{role}_tpu.stl", lines, extra=extra)
             rec["files"][f"{drone}_{role}_tpu.stl"] = g
             if role == "foot":
                 seat_section(drone, s, os.path.join(PICS, f"{drone}_foot_section.png"),
                              f"{drone.capitalize()} foot on its node face, installed, cut through the axis")
+                # the foaming-TPU alternative: the same solid, its own profile (README); a file of its own for the slicer
+                ff = save(body, os.path.join(d, f"{drone}_foot_foam_alt.stl")); gf, lf = gate(ff)
+                fo = c.get("foam", {})
+                rec["parts"]["foot_foam_alt"] = dict(file=os.path.relpath(ff, ROOT), gate=gf, gate_line=lf, **fo)
+                rec["files"][f"{drone}_foot_foam_alt.stl"] = gf
+                P.sheet(ff, os.path.join(PICS, f"{drone}_foot_foam_alt.png"), f"{drone}_foot_foam_alt.stl",
+                        [f"{drone.capitalize()} foot, foaming-TPU alternative: the same solid as {drone}_foot_tpu.stl, printed foamed "
+                         f"(wall about {fo.get('wall_rho', 0.8)} g/cm3, E)",
+                         f"infill raised to {fo.get('rho', '?')} (core) for the same crush force (E, no measured foam crush data); "
+                         f"{fo.get('part_g', '?')} g as fitted (E)",
+                         f"drop coupon first (README): swap only if it beats the TPU 95A foot; solid check {gf}"],
+                        col=P.COL["foam"], extra=[(tm(zone), P.COL["zone"])])
         if drone == "overseer":
             pl = V.plate(); f = save(pl, os.path.join(d, "overseer_plate_pctg.stl")); g, line = gate(f)
             rec["parts"]["plate"] = dict(file=os.path.relpath(f, ROOT), gate=g, gate_line=line, g_E=round(V.plate_mass(), 2),
@@ -171,6 +243,11 @@ def main():
         rec["hardware"] = V.SC["screw"] + " + M3 x 12 x 1 steel washer" if drone == "scout" else V.OS["screw"]
         rec["hardware_g_E"] = V.HW_G[drone]
         res["drones"][drone] = rec
+    for drone in ("scout", "overseer"):
+        if ch[drone].get("chart"):
+            landing_chart(drone, ch[drone]["chart"], ch[drone]["chart_ref"], os.path.join(PICS, f"{drone}_landing.png"))
+    if ch.get("study"):
+        shape_study(ch["study"], os.path.join(PICS, "shape_study.png"))
     json.dump(res, open(os.path.join(OUT, "results.json"), "w"), indent=1, default=float)
     for drone, rec in res["drones"].items():
         print(drone, rec["files"])

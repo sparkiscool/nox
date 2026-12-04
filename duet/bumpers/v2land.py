@@ -148,6 +148,24 @@ def run(drone, sT, sB, drops=True, corners=True, sock=SOCK):
     return res
 
 
+def crashes(drone, sT, sB, sock=SOCK):
+    """T4 (tests/impact.py): the 14 crash directions and the corner hits on the same model (the top domes' case), node-only"""
+    D = DR.load(drone)
+    M = model(D, sT, sB, sock)
+    r = IM.t4(M, corners=True)
+    dirs = {tuple(np.round(x["dir"], 2)): x for x in r["directions"]}
+    top = dirs.get((0.0, 0.0, 1.0))
+    h = lambda v: round(100 * v * v / (2 * G0), 1)
+    w = r["v_survive_min_mps"]
+    cor = r.get("corners", {}).get("v_survive_min_mps")
+    return dict(worst_cm=h(w["value"]), worst_case=w.get("case"), worst_fail=(w.get("failure") or {}).get("where"),
+                mean_cm=h(r["v_survive_mean_mps"]), top_cm=h(top["v_survive_mps"]) if top else None,
+                corner_cm=h(cor) if cor else None, corner_case=r.get("corners", {}).get("case"),
+                corner_fail=((r.get("corners", {}).get("failure") or {}).get("where") or "")[:60],
+                dirs=[(np.round(x["dir"], 2).tolist(), h(x["v_survive_mps"]), (x["first_failure"] or {}).get("where", "")[:40])
+                      for x in r["directions"]])
+
+
 if __name__ == "__main__":
     drone = sys.argv[1]
     sT = json.loads(sys.argv[2]); sB = json.loads(sys.argv[3])
