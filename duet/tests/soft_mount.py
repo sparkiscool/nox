@@ -157,6 +157,7 @@ def with_isolators(data, drone, members=(), feet=(), pack=None, p=None, p_feet=N
         if g:
             d["masses"].append(dict(node=int(node), mass_g=float(g), what=what))
 
+    spec = p
     for k, m in enumerate(d["members"]):
         if m.get("name") not in names:
             continue
@@ -164,6 +165,7 @@ def with_isolators(data, drone, members=(), feet=(), pack=None, p=None, p_feet=N
         if (i in s) == (j in s):
             raise ValueError(f"{m['name']} does not cross from the cage to the stiff side")
         e = "i" if i in s else "j"
+        p = spec(m, e) if callable(spec) else spec          # a spec per joint (the 3 mm rod and the 6 mm tube sizes)
         core = i if e == "i" else j; cage = j if e == "i" else i
         q = new_node(X[core], f"{nn[core]}~{m['name']}")
         m[e] = q
@@ -221,13 +223,14 @@ def with_isolators(data, drone, members=(), feet=(), pack=None, p=None, p_feet=N
 
 # ------------------------------------------------------------------------------------------------- the dynamic solve
 _W1 = {}
+_DYN0 = LM.Dyn                       # the module's own solve, kept before install() swaps LM.Dyn
 
 
 def rigid_w1(drone):
     """the RIGID V2 frame's first elastic mode (rad/ms), so the members' Rayleigh damping is the same with an isolator"""
     if drone not in _W1:
         M0 = model_of(load_data(drone), drone)
-        _W1[drone] = LM.Dyn(M0, dt=0.05).w1
+        _W1[drone] = _DYN0(M0, dt=0.05).w1
     return _W1[drone]
 
 
@@ -338,7 +341,11 @@ class DynIso(LM.Dyn):
             if not self.gravity:
                 t_end = 45.0
         self.anchor = [None] * len(self.Xc)
-        hist = dict(t=[], f=[], sd=[], Fn=[], ke=[], buck=[], pen=[], Fb=[], fi=[], dl=[])
+        hist = dict(t=[], f=[], sd=[], Fn=[], ke=[], buck=[], pen=[], Fb=[], fi=[], dl=[], clr=[], ucore=[])
+        # cage first: per protected part the clearance left between it and the nearest cage points (mm, frame.clearance_check's
+        # map: the cage's approach toward the part from its node or body), and the core's travel against the cage
+        PA = [(pm["A"] @ self.full.T, pm["gap"]) if pm is not None else None for pm in self.full.prot_maps]
+        core_c = self.full.col.get(self.full.body_by_name["core"]["master"]) if "core" in self.full.body_by_name else None
         bump = [q for q, s in enumerate(self.sp) if s["role"] == "bumper"]
         ke0 = 0.5 * vel @ self.M @ vel
         self._cache = {}; self._stats = dict(n_iter=0, n_fact=0, unconverged=0, substeps=0)
@@ -356,6 +363,9 @@ class DynIso(LM.Dyn):
                     sdf[self.iso_idx] = np.einsum("sai,i->sa", self.IB, u)
                     fi, _, _, dl = self._iso(u)
                     hist["fi"].append(np.linalg.norm(fi[:, :3], axis=1).astype(np.float32)); hist["dl"].append(dl.astype(np.float32))
+                hist["clr"].append([float(np.min(g - A @ u)) if A is not None else np.nan for A, g in
+                                    ((x if x is not None else (None, None)) for x in PA)])
+                hist["ucore"].append(u[core_c:core_c + 3].astype(np.float32) if core_c is not None else np.zeros(3, np.float32))
                 hist["t"].append(t); hist["f"].append(f.astype(np.float32)); hist["sd"].append(sdf.astype(np.float32))
                 hist["Fn"].append(float(np.sum(fn)))
                 hist["ke"].append(float(0.5 * vel @ self.M @ vel))
