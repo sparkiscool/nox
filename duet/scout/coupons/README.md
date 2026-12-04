@@ -10,17 +10,16 @@ Small prints that check each bought part, tube and bumper fits its drawn mount b
 
 | # | File | Coupon | What it checks | Mates with | Material | Size mm | g | Solid check | Confirmed |
 |---|---|---|---|---|---|---|---|---|---|
-| 00 | `00_socket_clearance.stl` | Socket clearance bars (print first) | Print it in the cage's own filament (plain PCTG) and settings. Scuff the tube ends as for gluing, then find, in each row, the smallest bore the tube slides into by hand to the bottom: that is BORE (design.py BORE: the standing rows set it; the lying rows show the +0.1 teardrop is enough). The dots count the bar: n dots = 3.05 + 0.05 n (3 mm rows) or 6.05 + 0.05 n (6 mm rows). | 3.0 x 1.5 carbon tube (scuffed), 6 x 4 carbon tube (scuffed) | PCTG | 100.0 x 86.8 x 22.0 | 67.2 | PASS | yes |
-| 01 | `01_motor_pad.stl` | Motor pad (pod 1) | An ECO II 2004 sits flat on the pad; each of the four M2 x 6 SHCS goes up from below through its washer (6 x 0.5) and the pad into the motor's base. Check: the washer drops into its recess (6.6 across, 2.8 deep) flat on the pad's underside, the head clears the recess wall, and a 1.5 hex key reaches each head straight from below past the hub and its sockets (the build checks 4 across and 60 long). The shaft end clears the relief, and the 3.0 tube slides into the arm socket. | EMAX ECO II 2004 motor, 4 x M2 x 6 SHCS, 4 x M2 washer 6 x 0.5, 1.5 hex key, 3.0 x 1.5 carbon tube | PCTG-CF | 24.0 x 24.0 x 17.6 | 3.6 | PASS | no |
-| 02 | `02_body_stack.stl` | Body stack: Radxa and FC (core) **[body stack]** | The Radxa Zero 3W (component side up, ports out of the -y side) sits on its four 6 x 6 posts and takes four M2.5 x 6 pan heads down through its holes into the 2.2 pilots, driven through the deck's windows; the Heatsink 5519A on it leaves 2.2 of air under the FC's posts; the MicoAir743 sits on the four O10 posts at 25.5 x 25.5, an M3 heat-set insert in each (set with the iron first), four M3 x 8 from above. Check the ports clear the rail and the USB-C and microSD can be reached. The 2.0 base under the floor is the coupon's own (in the core the pack's tray hangs there). | Radxa Zero 3W + Heatsink 5519A, 4 x M2.5 x 6 pan head; MicoAir743 AIO, 4 x M3 x 8 SHCS, 4 x M3 heat-set insert (Ruthex) | PCTG | 77.5 x 38.0 x 25.5 | 24.3 | PASS | no |
+| 00 | `00_socket_clearance.stl` | Socket clearance bars (print first) | Print it in the cage's own filament (plain PCTG) and settings. Scuff the tube ends as for gluing, then find, in each row, the smallest bore the tube slides into by hand to the bottom: that is BORE (design.py BORE: the standing rows set it; the lying rows show the +0.1 teardrop is enough). The dots count the bar: n dots = 3.05 + 0.05 n (3 mm rows) or 6.05 + 0.05 n (6 mm rows). | 3.0 x 1.5 carbon tube (scuffed), 6 x 4 carbon tube (scuffed) | PCTG | 114.0 x 107.2 x 29.2 | 125.6 | PASS | yes |
+| 01 | `01_motor_pad.stl` | Motor pad (pod 1) | An ECO II 2004 sits flat on the pad; each of the four M2 x 6 SHCS goes up from below through its washer (6 x 0.5) and the pad into the motor's base. Check: the washer drops into its recess (6.6 across, 2.8 deep) flat on the pad's underside, the head clears the recess wall, and a 1.5 hex key reaches each head straight from below past the hub and its sockets (the build checks 4 across and 60 long). The shaft end clears the relief, and the 3.0 tube slides into the arm socket. | EMAX ECO II 2004 motor, 4 x M2 x 6 SHCS, 4 x M2 washer 6 x 0.5, 1.5 hex key, 3.0 x 1.5 carbon tube | PCTG | 26.1 x 24.2 x 19.4 | 4.7 | PASS | no |
+| 02 | `02_body_stack.stl` | Body stack: Radxa and FC (core) **[body stack]** | The Radxa Zero 3W (component side up, ports out of the -y side) sits on its four 6 x 6 posts and takes four M2.5 x 6 pan heads down through its holes into the 2.2 pilots, driven through the deck's windows; the Heatsink 5519A on it leaves 2.2 of air under the FC's posts; the MicoAir743 sits on the four O10 posts at 25.5 x 25.5, an M3 heat-set insert in each (set with the iron first), four M3 x 8 from above. Check the ports clear the rail and the USB-C and microSD can be reached. The 2.0 base under the floor is the coupon's own (in the core the pack's tray hangs there). | Radxa Zero 3W + Heatsink 5519A, 4 x M2.5 x 6 pan head; MicoAir743 AIO, 4 x M3 x 8 SHCS, 4 x M3 heat-set insert (Ruthex) | PCTG | 75.5 x 38.0 x 25.5 | 24.8 | PASS | no |
 | 03 | `03_flow_drawer.stl` | Flow sensor drawer (core) | The MTF-02P slides in from the front, windows down, on the two 1.0 lips, until its SH1.0 plug end meets the rear stop with the plug's lead up through the stop's slot; one 2.5 mm zip tie through the two slots at the front end holds it. Check the windows are fully clear of the lips. | MicoAir MTF-02P, its SH1.0-4P lead, one 2.5 mm zip tie | PCTG | 31.9 x 23.0 x 14.0 | 3.5 | PASS | no |
-| 04 | `04_strap_tray_xt60w.stl` | Strap tray front end and XT60W pocket (core) | The pack's front end slides up between the two front corner guides (2.75 clear a side for the 32 wide pack, 1.0 for the listing's 35.5) onto the ceiling bar with the 1 mm anti-slip strip on it; the 20 mm strap threads through the channel between the ribs (24 wide) over the bar; the XT60W (drone side) presses up into its pocket (0.2 a side) to the 2.0 lip, its leads up through the floor's slot, then is bonded (J-B Weld); the pack's XT60 plugs into it from below. | 4S 1500 pack end, 20 mm hook-and-loop strap, 1 mm anti-slip strip, XT60W-M (drone side), the pack's XT60 | PCTG | 52.1 x 27.5 x 42.0 | 14.1 | PASS | no |
-| 05 | `05_core_rear.stl` | Core rear: UBEC tray, switch and XR2 (core) | The UBEC lies flat in the open tray off the rear plate (0.15 a side, on a strip of foam tape) and two 2.5 mm zip ties go round its rear end through the floor's four slots; the light switch presses up into its pocket with its lever out the back slot; the XR2 Nano drops upright into its sleeve and snaps under the two 0.6 lips, its tower antenna standing free toward the rear plate's slot. | ZTW UBEC 8A G2 (or the 5 V 5 A UBEC on hand), the light switch, RadioMaster XR2 Nano, 2 x 2.5 mm zip ties | PCTG | 70.1 x 33.0 x 18.7 | 17.2 | PASS | no |
+| 04 | `04_strap_tray_xt60w.stl` | Strap tray front end and XT60W pocket (core) | The pack's front end slides up between the two front corner guides (2.75 clear a side for the 32 wide pack, 1.0 for the listing's 35.5) onto the ceiling bar with the 1 mm anti-slip strip on it; the 20 mm strap threads through the channel between the ribs (24 wide) over the bar; the XT60W (drone side) presses up into its pocket (0.2 a side) to the 2.0 lip, its leads up through the floor's slot, then is bonded (J-B Weld); the pack's XT60 plugs into it from below. | 4S 1500 pack end, 20 mm hook-and-loop strap, 1 mm anti-slip strip, XT60W-M (drone side), the pack's XT60 | PCTG | 39.0 x 27.5 x 42.0 | 12.8 | PASS | no |
+| 05 | `05_core_rear.stl` | Core rear: UBEC tray, switch and XR2 (core) | The UBEC lies flat in the open tray off the rear plate (0.15 a side, on a strip of foam tape) and two 2.5 mm zip ties go round its rear end through the floor's four slots; the light switch presses up into its pocket with its lever out the back slot; the XR2 Nano drops upright into its sleeve and snaps under the two 0.6 lips, its tower antenna standing free toward the rear plate's slot. | ZTW UBEC 8A G2 (or the 5 V 5 A UBEC on hand), the light switch, RadioMaster XR2 Nano, 2 x 2.5 mm zip ties | PCTG | 70.1 x 33.0 x 18.7 | 18.4 | PASS | no |
 | 06 | `06_buck_pocket.stl` | 12 V step-down pocket (core) | The 12 V step-down drops into its open-top pocket on the front plate (0.15 a side), one zip tie over it. Only needed if the FC has no 12 V pad. | Mini-360 class 12 V step-down (to buy), one 2.5 mm zip tie | PCTG | 23.0 x 14.0 x 10.3 | 1.8 | PASS | no |
 | 07 | `07_head_frame.stl + 07_head_cradle.stl` | Head: frame (saddle) + camera cradle, round the DORHEA SG90 and the Arducam **[camera]** | One coupon, two files on one plate, both whole parts (all mounting feature). The frame: the DORHEA SG90 (Amazon B0DFKPVRC2, the one Spark bought) sits against the two ear bosses with its shaft on the tilt axis and two of its bag's ear self-tappers go -y into the 1.6 pilots (slotted +-0.5 for clones 27.2 to 28 apart); the 6 x 4 boom and the two 3.0 truss tubes slide into their sockets. The cradle: with the horn on the spline (its own centre screw, on the bench) and its arm pointing down, the cradle goes down over the servo, the horn's arm into the +y arm's channel, two M1.6 x 6 self-tappers from +y into it; the M3 x 6 from -y through the idler boss into the frame's 3.3 journal. The Arducam case slides in between the rails (0.6 a side) under the bar until its back meets the arms' front ends, its two side screws through the rails' slots. Nod it by hand -20 (down) to +45 (up): nothing touches. | DORHEA SG90 with its horn and bag screws (ears, horn centre, 2 x M1.6 x 6), Arducam B030401 in its metal case, M3 x 6 SHCS (idler), 6 x 4 tube (boom), 3.0 x 1.5 tube (truss) | PCTG | 36.4 x 32.8 x 36.0 and 45.8 x 29.4 x 45.2 | 17.0 | PASS | no |
-| 08 | `08_led_clip.stl` | LED clip (whole part) | The C-clip snaps onto a 3.0 tube (bore 3.10) and the usmile LED (O11 x 26) pushes into its ring (O11.3, 2.0 wall), lens forward; a drop of CA holds it if it turns. | usmile 12 V 1.5 W LED (O11 x 26), 3.0 x 1.5 carbon tube | PCTG | 22.8 x 15.3 x 16.2 | 1.7 | PASS | no |
-| 09 | `09_bumper_node.stl` | Bumper node T0 (whole part) | Set the M2 brass insert (3.0 long) in the boss's 3.2 x 4.0 pilot with the iron, flush. Slide the tubes in dry (by hand). Push the dome (coupon 10) on along its axis, the collars up its slots; washer and M2 x 4 button head down the counterbore with a 1.3 key until the washer lands on the PCTG face. No glue. | dome (coupon 10), M2 x 4 button (ISO 7380), M2 washer 8 x 0.6, M2 brass insert 3.0, 3.0 x 1.5 tubes | PCTG | 30.7 x 26.5 x 19.2 | 3.7 | PASS | no |
-| 10 | `10_bumper_dome.stl` | Bumper dome R 18, 60 deg (as node T0) | Prints crown up on its foot with no supports; slides onto coupon 09 along its axis. | bumper node (coupon 09) | foaming TPU | 29.6 x 29.6 x 13.9 | 5.7 (2.7 printed) | PASS | yes |
+| 08 | `08_bumper_node.stl` | Bumper node T0 (whole part) | Set the Ruthex M3 x 5.7 insert in the 4.0 x 7 pilot under the dish floor with the iron, flush with the floor. Slide the tubes in dry (by hand) to the bottom of each socket. Set the dome (coupon 09) in the dish, its hole round the PCTG ring; the 12 x 1 washer and the M3 x 8 button head down the counterbore with a 2.0 key until the washer lands on the ring. No glue. | dome (coupon 09), M3 x 8 button (ISO 7380), M3 washer 12 x 1, Ruthex M3 x 5.7 insert, 3.0 x 1.5 tubes | PCTG | 32.4 x 26.7 x 32.8 | 6.0 | PASS | no |
+| 09 | `09_bumper_dome.stl` | Bumper dome R 18 (as node T0) | Prints crown up on its own flat bottom, every underside at 45 deg, no supports; sits in coupon 08's dish round its ring. | bumper node (coupon 08) | foaming TPU | 28.7 x 28.7 x 13.8 | 4.3 (3.9 printed) | PASS | yes |
 
 Confirmed = every bought-part number the coupon depends on is measured (P) or from the maker's datasheet (spec). Every number with its source is in `coupons.json` (`dims`).
 
@@ -30,23 +29,22 @@ Confirmed = every bought-part number the coupon depends on is measured (P) or fr
 
 | Order | # | Coupon | Material | Time min (E) | Down on the bed |
 |---|---|---|---|---|---|
-| 1 | 00 | Socket clearance bars (print first) | PCTG | 241 | fresh piece (8670 mm2 face) |
-| 2 | 08 | LED clip (whole part) | PCTG | 12 | as the full part prints (83 mm2 face) |
-| 3 | 06 | 12 V step-down pocket (core) | PCTG | 13 | differs from the full part's own pick (213 mm2 face) |
-| 4 | 10 | Bumper dome R 18, 60 deg (as node T0) | foaming TPU | 16 | as the full part prints (68 mm2 face) |
-| 5 | 01 | Motor pad (pod 1) | PCTG-CF | 19 | as the full part prints (406 mm2 face) |
-| 6 | 09 | Bumper node T0 (whole part) | PCTG | 19 | differs from the full part's own pick (33 mm2 face) |
-| 7 | 03 | Flow sensor drawer (core) | PCTG | 20 | differs from the full part's own pick (172 mm2 face) |
-| 8 | 05 | Core rear: UBEC tray, switch and XR2 (core) | PCTG | 73 | as the full part prints (588 mm2 face) |
-| 9 | 04 | Strap tray front end and XT60W pocket (core) | PCTG | 74 | differs from the full part's own pick (453 mm2 face) |
-| 10 | 07 | Head: frame (saddle) + camera cradle, round the DORHEA SG90 and the Arducam | PCTG | 88 | frame: as the full part prints (72 mm2 face); cradle: as the full part prints (185 mm2 face) |
-| 11 | 02 | Body stack: Radxa and FC (core) | PCTG | 114 | as the full part prints (2790 mm2 face) |
+| 1 | 00 | Socket clearance bars (print first) | PCTG | 444 | fresh piece (12210 mm2 face) |
+| 2 | 06 | 12 V step-down pocket (core) | PCTG | 13 | differs from the full part's own pick (213 mm2 face) |
+| 3 | 09 | Bumper dome R 18 (as node T0) | foaming TPU | 20 | as the full part prints (77 mm2 face) |
+| 4 | 03 | Flow sensor drawer (core) | PCTG | 20 | differs from the full part's own pick (172 mm2 face) |
+| 5 | 01 | Motor pad (pod 1) | PCTG | 23 | as the full part prints (406 mm2 face) |
+| 6 | 08 | Bumper node T0 (whole part) | PCTG | 31 | as the full part prints (0 mm2 face) |
+| 7 | 04 | Strap tray front end and XT60W pocket (core) | PCTG | 68 | differs from the full part's own pick (415 mm2 face) |
+| 8 | 05 | Core rear: UBEC tray, switch and XR2 (core) | PCTG | 77 | as the full part prints (589 mm2 face) |
+| 9 | 07 | Head: frame (saddle) + camera cradle, round the DORHEA SG90 and the Arducam | PCTG | 88 | frame: as the full part prints (72 mm2 face); cradle: as the full part prints (185 mm2 face) |
+| 10 | 02 | Body stack: Radxa and FC (core) | PCTG | 115 | as the full part prints (2718 mm2 face) |
 
-Pairs to print together: 09 + 10 (a bumper). PCTG-CF (01) needs the hardened nozzle; the dome (10) is foaming TPU printed unfoamed (about 190 C).
+Pairs to print together: 08 + 09 (a bumper). PCTG-CF (01) needs the hardened nozzle; the dome (09) is foaming TPU printed unfoamed (about 190 C).
 
 ## The bumper study's own coupons (kept)
 
-Made by duet/bumpers/finalize.py (`duet/bumpers/coupons/`, its README has the print and fit notes); the build's own node and dome are coupons 09 and 10.
+Made by duet/bumpers/finalize.py (`duet/bumpers/coupons/`, its README has the print and fit notes); the build's own node and dome are coupons 08 and 09.
 
 | File | Solid check |
 |---|---|
@@ -82,9 +80,7 @@ Each row is a bought-part number a coupon depends on that nobody has measured an
 | Arducam B030401 (metal case) | case 36 x 36 x 19.5 (the rails 0.6 a side) | 36 | not published (maker check): measure (E) | 07 |
 | Arducam B030401 (metal case) | the case's two side screws (rail slots at 5..12 from its back) | none drawn | not published: measure (E) | 07 |
 | M1.6 x 6 self-tapping | the horn's screws (bag) | 1.6 | the SG90's bag (E) | 07 |
-| usmile LED head light | O11 x 26, 5 g | 11 | maker check, research 54e36d3e (3 Dec) (usmile listing) (E) | 08 |
-| M2 brass heat-set insert | 3.0 long, in a 3.2 x 4.0 pilot | 3 | duet/bumpers/STUDY.md (E) | 09 |
-| M2 washer 8 x 0.6 | outside diameter | 8 | duet/bumpers/STUDY.md (E) | 09 |
+| M3 washer 12 x 1 | outside diameter | 12 | duet/bumpers/interface.json (E) | 08 |
 
 ## Hardware
 
@@ -103,9 +99,9 @@ From the build's own screw list (the assembly's `hardware`: 20.09 g counted outs
 | M2 x 4 camera side screw | 2 | CHECK | the Arducam case's own screws (not published) |
 | M3 heat-set insert | 4 | on hand | nox/parts-list.md (Ruthex M3, on hand) |
 | 2.5 mm zip tie | 14 | CHECK on hand | nox/parts-list.md '2.5 mm cable ties ... to buy (CHECK on hand)' |
-| M2 x 4 button (ISO 7380) | 12 | to buy | duet/bumpers/STUDY.md: 12 on the Scout |
-| M2 washer 8 x 0.6 | 12 | to buy | duet/bumpers/STUDY.md |
-| M2 brass insert 3.0 | 12 | to buy | duet/bumpers/STUDY.md (only M3 / M5 inserts on hand) |
+| M3 x 8 button (ISO 7380) | 12 | CHECK |  |
+| M3 washer 12 x 1 | 12 | CHECK |  |
+| Ruthex M3 x 5.7 | 12 | CHECK |  |
 | J-B Weld Original (rods in sockets, the XT60W in its pocket) | 1 | CHECK | not in the parts list |
 | 20 mm hook-and-loop strap, 450 (E) | 2 | to buy | nox/parts-list.md |
 | 1 mm anti-slip strip | 1 | to buy | E |
@@ -129,18 +125,18 @@ From the build's own screw list (the assembly's `hardware`: 20.09 g counted outs
 ## Not made
 
 - **Radxa microSD and USB-C:** reached from the -y side over the rail (coupon 02 shows it); no coupon of their own.
+- **LED strips (step 27):** 12 V strips taped along the front diagonal rods (T0-B7, T6-B7); nothing printed holds a strip.
 - **Leads and ties:** the LEDs', the camera's USB, the SG90's and the UBEC's leads run along rods and the boom on 2.5 mm zip ties (E): nothing printed to test.
 
 ## Layout notes (no picture)
 
-- **00 Socket clearance bars (print first):** built fresh: four rows of 7 bores, 3 mm, lying 3.10 .. 3.40, 9.5 deep; 3 mm, standing 3.10 .. 3.40, 9.5 deep; 6 mm, standing 6.10 .. 6.40, 18.5 deep; 6 mm, lying 6.10 .. 6.40, 18.5 deep. front to back: 3 mm lying (mouths at the front edge), 3 mm standing, 6 mm standing, 6 mm lying (mouths at the back edge); left to right 1 to 7 dots.
+- **00 Socket clearance bars (print first):** built fresh: four rows of 7 bores, 3 mm, lying 3.10 .. 3.40, 18.7 deep; 3 mm, standing 3.10 .. 3.40, 18.7 deep; 6 mm, standing 6.10 .. 6.40, 25.7 deep; 6 mm, lying 6.10 .. 6.40, 25.7 deep. front to back: 3 mm lying (mouths at the front edge), 3 mm standing, 6 mm standing, 6 mm lying (mouths at the back edge); left to right 1 to 7 dots.
 - **01 Motor pad (pod 1):** the pad with its holes, recesses and shaft relief, everything of the pod inside the pad's rim down to the hub's bottom (down to the hub's bottom, the other sockets trimmed at the pad's rim), and the steepest of the pod's 4 arm sockets (P0-B0).
-- **02 Body stack: Radxa and FC (core):** the core over the Radxa's length and a little more, rail to rail, from the floor to the FC's post tops (x -45.5 to 32, on a 2.0 base under the floor).
+- **02 Body stack: Radxa and FC (core):** the core over the Radxa's length and a little more, rail to rail, from the floor to the FC's post tops (x -43.5 to 32, on a 2.0 base under the floor).
 - **03 Flow sensor drawer (core):** the drawer, its stop and the floor and front plate it hangs from (cut at the front plate's outer 2.0 and 2 over the floor's underside).
-- **04 Strap tray front end and XT60W pocket (core):** the core's underside from behind the front ceiling bar to past the XT60W pocket: the guides, the bar, the ribs and the channel, the pocket and its gussets, the floor over them and the side walls' foot (cut 8 mm over the floor's underside).
+- **04 Strap tray front end and XT60W pocket (core):** the core's underside from behind the front ceiling bar to past the XT60W pocket: the guides, the bar, the ribs and the channel, the pocket and its gussets, the floor over them and the side walls' foot (cut 8 mm over the floor's underside and 3 behind the front bar).
 - **05 Core rear: UBEC tray, switch and XR2 (core):** the rear plate and the tray, pocket and sleeve on it (2.5 round the three pockets).
 - **06 12 V step-down pocket (core):** the pocket and the front plate's skin under it (the front plate's outer 2).
 - **07 Head: frame (saddle) + camera cradle, round the DORHEA SG90 and the Arducam:** the whole frame and the whole cradle (both are all mounting feature).
-- **08 LED clip (whole part):** the whole part.
-- **09 Bumper node T0 (whole part):** the whole part.
-- **10 Bumper dome R 18, 60 deg (as node T0):** the print file itself (dome_t0.stl, used by 2 nodes: T0, T6). foaming TPU printed unfoamed (about 190 C), gyroid 25 %: 2.74 g with its screw, washer and insert (the bumper model).
+- **08 Bumper node T0 (whole part):** the whole part.
+- **09 Bumper dome R 18 (as node T0):** the print file itself (dome_t0.stl, used by 2 nodes: T0, T6); a stand-in from the face spec's ring numbers until duet/bumpers draws the dome. foaming TPU printed unfoamed (about 190 C), gyroid 25 %: 3.90 g with its screw, washer and insert (the bumper model, E).

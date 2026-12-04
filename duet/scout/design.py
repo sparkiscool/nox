@@ -442,6 +442,13 @@ MIN_EXPOSED = 4.0                                 # DEFAULT: bare rod kept betwe
                                                   # deepen only as far as that leaves: R0-CR0, R0-CR2, B3-CQ, B3-CQr), the core's end
                                                   # first (the landing check: B3-CQ fails at its core end; 6 bare split evenly held
                                                   # the one-node hit on B3 to 81.8 cm, 4 bare core-first 106.0, F)
+PATH_WALL, PATH_CLR = 2.0, 0.05                  # the pods' motor screws (found by the whole-Scout recheck, 4 Dec): the 3.0 landing
+                                                  # wall stood 0.4 to 3.2 below the heads in all 16 drivers' paths (4 across, 60 down,
+                                                  # step 16's rule; V1's 2.0 walls cleared them by 0.15 to 0.36 in plan). The wall gives
+                                                  # way to each path (O4.1, the pattern turned as V1 with the 2.0 wall): 2.1 or more
+                                                  # stays between the path and the bore (`motor_pads` path_wall_left_mm; nothing under
+                                                  # 2.0). The frame model's socket capacities do not depend on the wall (pi d L tau,
+                                                  # sigma_b d L, sigma_b d L^2 / 6), so no landing or crash number moves
 DEEP = "deep_sockets" in STEPS
 if DEEP:
     P["ARM_CORE_DEPTH"] = LAND_DEPTH * float(P.get("ARM_CORE_DEPTH") or 10.0)
@@ -2028,7 +2035,7 @@ def face_dome(D, n, p, c, u, in_cam, sector):
              screw=dict(screw=FC.SCREW, washer=FC.WASHER, insert="Ruthex M3 x 5.7 heat-set insert"))
     D.extra.setdefault("screws", []).append(MT.screw(
         f"dome {n} centre screw", f"node {n}", c + u * (zf + d["RING_H"]), -u, FC.SCREW, washer=FC.WASHER,
-        length=MT.ACCESS["M3"], note="through the dome's counterbore (d 13) into the Ruthex M3 insert under the floor; the "
+        length=MT.ACCESS["M3"], clamps=[f"dome {n}"], squeeze=FC.SHELF, note="through the dome's counterbore (d 13) into the Ruthex M3 insert under the floor; the "
         "washer lands on the PCTG ring (the stop) and clamps the dome's TPU shelf 0.2; 2.0 mm hex key down the axis"))
     D.extra["screws"][-1].update(mass_in=f"dome {n}", insert="Ruthex M3 x 5.7")
     D.extra.setdefault("interfaces", []).append(dict(part=f"node {n}", kind="bumper face", at=[round(float(v), 2) for v in c],
@@ -2308,10 +2315,10 @@ def make_parts(D, props, p):
             mem = []
             for kk, w, sec in D.dirs_at(n):
                 o_ = [m_["b"] if m_["a"] == n else m_["a"] for m_ in [D.members[kk]]][0]
-                rc = sec["bore"] / 2 + sec["wall"]
+                rc = sec["bore"] / 2 + (min(sec["wall"], PATH_WALL) if DEEP else sec["wall"])
                 mem.append((w, rc, D.stops.get((kk, n), 3.0) + sec["depth"] + 0.5, sec["d_out"] / 2,
-                            float(np.linalg.norm(D.nodes[o_]["p"] - c))))
-            th_deg, marg = MT.pad_angle(mc, c, mem)
+                            float(np.linalg.norm(D.nodes[o_]["p"] - c)), sec["bore"] / 2, D.stops.get((kk, n), 3.0), sec["depth"]))
+            th_deg, marg = MT.pad_angle(mc, c, [m_[:5] for m_ in mem])
             th0 = np.radians(th_deg)
             D.extra.setdefault("motor_pads", {})[f"pod {k + 1}"] = dict(pattern_deg=round(th_deg, 1), plan_margin_mm=marg,
                                                                        hub_off_mm=round(float(np.linalg.norm((c - mc)[:2])), 2))
@@ -2323,11 +2330,24 @@ def make_parts(D, props, p):
             cuts.append(G.cyl([q[0], q[1], pad_top - p["PAD_T"] - 1], [q[0], q[1], pad_top + 1], 1.1))
             if EM:                               # the head and its washer (O6 x 0.5 + M2 SHCS 2.0), 0.3 round
                 cuts.append(G.cyl([q[0], q[1], pad_top - p["PAD_T"] - 2.8], [q[0], q[1], pad_top - p["PAD_T"] + 0.01], 3.3))
+            if EM and DEEP:                      # step 24: the landing wall gives way to the driver's path (see PATH_WALL)
+                zt = pad_top - p["PAD_T"] - 2.5                                   # the head's bottom: SHCS 2.0 + washer 0.5
+                rp = MT.TOOL_D / 2 + PATH_CLR
+                cuts.append(G.cyl([q[0], q[1], zt - MT.TOOL_L], [q[0], q[1], zt + 0.01], rp, seg=48))
+                for w_, _, _, _, _, rb_, st_, dp_ in mem:                         # the wall left between the path and each bore
+                    for t_ in np.linspace(st_, st_ + dp_, 60):
+                        pt_ = c + np.asarray(w_, float) * t_
+                        if pt_[2] < zt:
+                            wl_ = float(np.linalg.norm(pt_[:2] - np.asarray(q))) - rp - rb_
+                            mp_ = D.extra["motor_pads"][f"pod {k + 1}"]
+                            mp_["path_wall_left_mm"] = round(min(mp_.get("path_wall_left_mm", 1e9), wl_), 2)
                 D.extra.setdefault("screws", []).append(MT.screw(
                     f"motor {k + 1} screw {a + 1}", f"motor pod {k + 1}", [q[0], q[1], pad_top - p["PAD_T"]], [0, 0, 1], "M2 x 6 SHCS",
                     washer="M2 x 6 washer 6 x 0.5", excl=[f"motor {k + 1} (ECO II 2004)"],
                     note="from below through the pad into the motor's base (12 x 12, M2), 1.5 hex key"))
         s = G.diff(s, cuts)
+        if EM and DEEP and D.extra["motor_pads"][f"pod {k + 1}"].get("path_wall_left_mm", 9.0) < PATH_WALL:
+            raise SystemExit(f"motor pod {k + 1}: a motor screw's driver path leaves under {PATH_WALL} of socket wall")
         prow = D.part(f"motor pod {k + 1}", s, role="structure", material=p.get("POD_MAT", "pctg"), printed=True, group="pods", color="#e8e4da",
                note=f"motor pad {p['PAD_T']:g} mm on its floor rods: M2 x {int(round(p['PAD_T'] + 2.5 + (1.0 if EM else 0.0)))} on the 12 x 12 "
                     "pattern" + (f", turned {np.degrees(th0):.1f} deg so every screw's driver path is clear, an M2 washer under each head"
@@ -2461,6 +2481,14 @@ def make_parts(D, props, p):
         zc_ = PK["ztop"] + p["STRAP"]["strip"]   # (z -18, their bottoms 1.35 into the pack's top: fit 15.7 mm3, L27e); the core gives
         em_cut = list(em_cut) + [G.box([xs - PK["L"] / 2 - 0.3, -PK["W"] / 2 - 0.3, PK["ztop"] - PK["H"] - 1.0],   # way to the pack's
                                        [xs + PK["L"] / 2 + 0.3, PK["W"] / 2 + 0.3, zc_])]   # box and its strip (the B1-CW bore keeps 3.3)
+        # and, under the pack's top, to the slide-in room (found by the whole-Scout recheck, 4 Dec): with the box alone the CW /
+        # CWr hubs' bottoms stood 0.3 off the pack's front corners (the slide-in gap 1.0 to 0.3) and 0.62 into the listing's
+        # envelope (70 x 35.5 x 36.5, the pack the guides are drawn for). Out to the end guides (c 1.0) and to the envelope's
+        # width + 0.25 a side, from the envelope's bottom to the pack's top: the pack slides with 1.0, the envelope with 0.25;
+        # the B1-CW / B5-CWr bores keep 2.37 (C, their bottom rims)
+        env_ = p["STRAP"].get("env") or dict(W=PK["W"], H=PK["H"])
+        em_cut.append(G.box([xs - PK["L"] / 2 - p["STRAP"]["c"], -env_["W"] / 2 - 0.25, PK["ztop"] - env_["H"] - 1.0],
+                            [xs + PK["L"] / 2 + p["STRAP"]["c"], env_["W"] / 2 + 0.25, PK["ztop"]]))
     core = G.union(sol + merged)
     if EM:                                       # step 16: the M3 inserts' bores, O4.0 x 7 from the posts' tops (Ruthex, on hand)
         fp = p["FC_POST"]

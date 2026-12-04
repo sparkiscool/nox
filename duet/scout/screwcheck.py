@@ -8,7 +8,9 @@ key and its ball end; tool_l long: 60 for the motor screws, from below; the key 
 over an M2.5, 22 over an M3, research 12) must miss every posed part. Left out: the props and the pack (they go on last), and
 the parts the screw's own `exclude` names that go on after it (the assembly order: the Radxa's heatsink after its screws, the
 camera after its cradle's horn screws); the screw's own part is always checked (its counterbore must give the head room).
-A miss is an overlap under 0.05 mm3 (M, the posed meshes). A screw that fails gets its clear length along the path.
+A part the screw clamps under its washer with a designed squeeze (`clamps`, `squeeze`: the v2 domes' TPU shelf stands 0.2
+over the ring the washer stops on, 4 Dec) is checked from that far back off the seat, so the squeeze is not a missing head
+room; its driver's path is checked as any other part's. A miss is an overlap under 0.05 mm3 (M, the posed meshes). A screw that fails gets its clear length along the path.
 
 python3 duet/scout/screwcheck.py <assembly.json> <out.json>
 """
@@ -84,7 +86,11 @@ def check(A, base):
         seat = np.asarray(s["seat"], float)
         skip = set(x for x in s.get("exclude", []) if x != part)
         top = seat - ax * s["head_h"]
-        head = overlap(parts, seat - ax * 0.05, top, s["head_d"] / 2 + 0.1, skip)
+        clamp = set(s.get("clamps", [])) - skip              # a part clamped under the washer with a designed squeeze (the v2
+        head = overlap(parts, seat - ax * 0.05, top, s["head_d"] / 2 + 0.1, skip | clamp)   # domes' TPU shelf, 0.2): its head
+        if clamp:                                            # room starts the squeeze back from the seat
+            head.update(overlap([q for q in parts if q["name"] in clamp], seat - ax * (float(s.get("squeeze", 0.0)) + 0.05), top,
+                                s["head_d"] / 2 + 0.1, skip))
         tool = overlap(parts, top, top - ax * s["tool_l"], s["tool_d"] / 2, skip) if s.get("tool", True) else {}
         clear = s["tool_l"]
         if tool:                                               # the clear length along the path (bisection)
@@ -99,7 +105,8 @@ def check(A, base):
         rows.append(dict(name=s["name"], part=part, kind=s["kind"], washer=s.get("washer"), seat=s["seat"], axis=s["axis"],
                          head_room=dict(d=round(s["head_d"] + 0.2, 2), h=s["head_h"], hits=head),
                          tool_path=dict(d=s["tool_d"], need=s["tool_l"], clear=clear, hits=tool),
-                         after=sorted(skip), pass_=not head and not tool))
+                         after=sorted(skip), **(dict(clamped=sorted(clamp), squeeze_mm=s.get("squeeze", 0.0)) if clamp else {}),
+                         pass_=not head and not tool))
     return rows
 
 

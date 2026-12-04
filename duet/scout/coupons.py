@@ -346,13 +346,15 @@ def build_coupons():
     # pilots and webs, the heatsink's air, the FC's four O10 posts with the insert bores, the deck's windows over the Radxa's screws
     rbox = np.asarray(M["radxa"]["box"], float)
     flo, fhi = bought_box(rows, "FC MicoAir743 AIO")
-    # Cut flat at the floor's underside, 6 behind the Radxa and 6.5 (or 9.5) ahead of it: 4 either side cut through a cross wall
+    # Cut flat at the floor's underside, 4 (or 6) behind the Radxa and 6.5 (or more) ahead of it: 4 either side cut through a cross wall
     # in front (a 1.5 slice) and the posts' joint. The cut floor alone (2.0) splits from the posts and rails at the gate's 3.0
     # neck depth (in the core the tray's ribs and bars under it join them), so the coupon stands on a 2.0 base under the floor,
     # coupon only: nothing of the fit is below the floor.
     variants = []
-    # (step 27: the pack 15.5 forward and the core giving way to it left a 2.0 slab on 1.5 necks at both ends; more ends tried)
-    for xa_, xb_ in [(rbox[0][0] - 6.0, rbox[1][0] + e) for e in (6.5, 9.5, 3.5, 12.5, 15.5, 18.5)]:
+    # (step 27: the pack 15.5 forward and the core giving way to it left a 2.0 slab on 1.5 necks at both ends; more ends tried.
+    # The rear one: 6 behind the Radxa the cut leaves the cross wall at x -44.4 a 1 mm slab on necks (123 mm3 eroded apart, 4 Dec);
+    # 4 behind it stops short of that wall)
+    for xa_, xb_ in [(rbox[0][0] - b, rbox[1][0] + e) for b in (4.0, 6.0) for e in (6.5, 9.5, 3.5, 12.5, 15.5, 18.5)]:
         region = G.box([xa_, -cy - 1.0, z0], [xb_, cy + 1.0, flo[2] + 0.5])
         base = G.box([xa_, -cy, z0 - 2.0], [xb_, cy, z0 + 0.01])
         variants.append((f"x {xa_:g} to {xb_:g}, on a 2.0 base under the floor", G.union([intersect(core_m, region), base])))
@@ -406,9 +408,11 @@ def build_coupons():
     variants = []
     # 8 (or 12) over the floor's underside: lower, the side walls go and each corner guide hangs on the 2.0 floor alone (a neck
     # at the gate); 2.6 ahead of the pocket the cut falls in the gap before the next cross wall (3.5 sliced it to 1.0)
-    for top, fr in ((8.0, 2.6), (12.0, 2.6)):
-        region = G.box([X1 - ST["end_bar"] - 2.0, -cy - 3.0, min(zg, xlo[2]) - 2.5], [xhi[0] + fr, cy + 3.0, z0 + top])
-        variants.append((f"cut {top:g} mm over the floor's underside", intersect(core_m, region)))
+    # (4 Dec: with the pack 15.5 forward the rear cut 2.0 behind the front bar left a 1.1 wall at each side, y +-18.5; 3.0
+    # behind it, or 1.0, cuts clear)
+    for top, fr, rb in ((8.0, 2.6, 3.0), (8.0, 2.6, 1.0), (8.0, 2.6, 4.0), (12.0, 2.6, 3.0), (8.0, 2.6, 2.0)):
+        region = G.box([X1 - ST["end_bar"] - rb, -cy - 3.0, min(zg, xlo[2]) - 2.5], [xhi[0] + fr, cy + 3.0, z0 + top])
+        variants.append((f"cut {top:g} mm over the floor's underside and {rb:g} behind the front bar", intersect(core_m, region)))
     XW = p["XT60W"]
     out.append(dict(
         key="strap_tray_xt60w", name="Strap tray front end and XT60W pocket (core)", parent="core", material="pctg", variants=variants,

@@ -36,9 +36,12 @@ def obox(o, ex, ey, ez, lo, hi):
     return G.box(lo, hi).transform(G._affine(R, np.asarray(o, float)))
 
 
-def screw(name, part, seat, axis, kind, tool=True, excl=(), note="", washer=None, length=TOOL_L):
+def screw(name, part, seat, axis, kind, tool=True, excl=(), note="", washer=None, length=TOOL_L, clamps=(), squeeze=0.0):
     """one screw: `seat` the point where its head (or its washer) bears, `axis` the direction it goes in (head to tip); the
-    head room is a cylinder from the seat back along -axis, the driver's path goes on from the head's top for `length`"""
+    head room is a cylinder from the seat back along -axis, the driver's path goes on from the head's top for `length`.
+    `clamps`: the parts the screw clamps under its washer with a designed squeeze (`squeeze` mm over the seat before it is
+    tightened, as the v2 domes' TPU shelf, 0.2): their head room starts that far back from the seat (the driver's path does not
+    change)"""
     d, h, g = HW[kind]
     if washer:
         wd, wt, _ = HW[washer]
@@ -46,7 +49,7 @@ def screw(name, part, seat, axis, kind, tool=True, excl=(), note="", washer=None
         wd, wt = 0.0, 0.0
     return dict(name=name, part=part, seat=[round(float(v), 3) for v in seat], axis=[round(float(v), 4) for v in np.asarray(axis, float) / np.linalg.norm(axis)],
                 kind=kind, washer=washer, head_d=max(d, wd), head_h=round(h + wt, 2), tool=tool, tool_d=TOOL_D, tool_l=length,
-                exclude=list(excl), note=note)
+                exclude=list(excl), note=note, **(dict(clamps=list(clamps), squeeze=round(float(squeeze), 3)) if clamps else {}))
 
 
 # ---- motor pads: the bolt pattern turned on the pad to keep each screw's driver path clear of the pod's sockets and rods
