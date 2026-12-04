@@ -31,7 +31,7 @@ Landing heights are the height each case survives, cm (F). Today = the domes on 
 Against the plainest that meets: feet 0.43 g and 2.7 mm lower each, tops 0.42 g and 2 mm lower each: the set is
 39.7 g against 44.8 g, 5.1 g lighter (E). The DEFAULT foot keeps 1.5 m whole where the plain dome breaks.
 
-### Overseer (8 feet, 4 tops, 12 plates)
+### Overseer (8 feet, 8 tops, 16 plates)
 
 | | Form | g fitted (E) | proud (C) | worst | flat | tilt 20 | drops |
 |---|---|---|---|---|---|---|---|
@@ -48,12 +48,17 @@ Against the plainest that meets: feet 0.43 g and 2.7 mm lower each, tops 0.42 g 
 
 No gyroid dome meets today's flat and tilt inside the footprint (256 tried on the crush proxy, none meets; E): the column is
 what makes the target, and at 6.30 g it is 0.92 g a foot under the nearest plain dome, which still fails flat, tilt and the
-0.5 m drop. The column top costs 0.12 g over the plain dome top, which fails the nose crash (28.9 against 36.5). Set: 73.3 g
-against 80.2 g for plain domes, 6.9 g lighter (E), with the 12 plates and 24 screws in both.
+0.5 m drop. The column top costs 0.12 g over the plain dome top, which fails the nose crash (28.9 against 36.5). Set: 96.2 g
+against 102.6 g for plain domes, 6.4 g lighter (E), with the 16 plates and 32 screws in both. Tops on all 8 hull top nodes
+(T0 to T7) is the Overseer node worker's DEFAULT (row 29 faces); its alternative, 4 tops (T0, T3, T4, T7) with the faces off
+T1, T2, T5, T6, is 73.3 against 80.2 g. The landing and crash numbers here ran on the 12 bumper nodes of the branch frame;
+the 4 added tops are not on the landing path (bottom feet land) and their own crash hits run once row 29 is on main.
 
 ### Against today, whole drone
-Scout 726.8 to 729.6 g (+2.8), Overseer 2168.7 to 2198.1 g (+29.4) (the frame models' mass, F). The research's retention
-is most of it: M3 hardware and the Overseer plates come to 16.7 g (Scout, 12 x 1.39) and 28.0 g (Overseer, 12 x 2.33)
+Scout 726.8 to 729.6 g (+2.8), Overseer 2168.7 to 2198.1 g (+29.4) (the frame models' mass with 4 tops, F; 8 tops add
+4 x 5.72, about 2221 g, E). The research's retention
+is most of it: M3 hardware and the Overseer plates come to 16.7 g (Scout, 12 x 1.39) and 28.0 g (Overseer, 12 x 2.33;
+37.3 g with 16)
 against about 0.25 g an M2 screw today (E). The new shapes carry a little less TPU than today's domes on the Scout and
 about 7 g more on the Overseer (E), with no slots and every number at or over today but the three below.
 
@@ -96,8 +101,8 @@ about 7 g more on the Overseer (E), with no slots and every number at or over to
 | `overseer/overseer_foot_tpu.stl` + `_solid_modifier` + `_cap_modifier` | Overseer foot DEFAULT | 8 | TPU 95A, hex 20 %, cap 15 % | 3.96 TPU, 6.30 fitted | 28.0 x 28.0 x 21.0 |
 | `overseer/overseer_foot_alt_tpu.stl` + modifier | Overseer foot alternative | (8) | TPU 95A, hex 22 % | 4.16, 6.49 | 26.0 x 26.0 x 23.0 |
 | `overseer/overseer_foot_foam_alt.stl` | Overseer foot, foaming TPU | (8) | foaming TPU, see below | 3.81, 6.14 | as the foot |
-| `overseer/overseer_top_tpu.stl` + modifier | Overseer top | 4 | TPU 95A, hex 20 % | 3.39, 5.72 | 26.0 x 26.0 x 19.0 |
-| `overseer/overseer_plate_pctg.stl` | captured plate | 12 (+2 coupon) | PCTG 100 % | 0.85 | 21.0 x 11.0 x 6.2 |
+| `overseer/overseer_top_tpu.stl` + modifier | Overseer top | 8 | TPU 95A, hex 20 % | 3.39, 5.72 | 26.0 x 26.0 x 19.0 |
+| `overseer/overseer_plate_pctg.stl` | captured plate | 16 (+2 coupon) | PCTG 100 % | 0.85 | 21.0 x 11.0 x 6.2 |
 | `overseer/overseer_seat_coupon_pctg.stl` | pull and drop coupon block | 1 | PCTG 100 % | | |
 | `overseer/overseer_pull_puck_tpu.stl` | pull coupon puck | 2 | TPU 95A 100 % | | |
 
@@ -178,7 +183,7 @@ Parts: duet v2 bumpers, files duet/bumpers/print_v2/ (all solid_check PASS):
   coupons first: scout/scout_seat_coupon_pctg.stl, scout/scout_pull_puck_tpu.stl x2, scout/scout_foot_tpu.stl x1,
   overseer/overseer_seat_coupon_pctg.stl, overseer/overseer_plate_pctg.stl x3, overseer/overseer_pull_puck_tpu.stl x2,
   overseer/overseer_foot_tpu.stl x1. Then the sets: Scout 8 scout_foot_tpu + 4 scout_top_tpu; Overseer 8 overseer_foot_tpu
-  + 4 overseer_top_tpu + 12 overseer_plate_pctg.
+  + 8 overseer_top_tpu + 16 overseer_plate_pctg.
 Bambu Studio, A1 mini. Import as saved (flat bottom down, do not re-orient), no supports.
 TPU 95A parts: 0.2 mm layers, 1 wall, 3 top / 2 bottom, honeycomb sparse infill at the README density (Scout foot 30 %,
   Scout top 28 %, Overseer foot 20 %, Overseer top 20 %, pucks 100 %), 20-30 mm/s, fan low. Add each *_solid_modifier.stl
