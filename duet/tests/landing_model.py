@@ -765,7 +765,10 @@ def dyn_case(model, case, h_cm, caps_list, dyn=None, **kw):
     out = [dyn_peak(model, H, c) for c in caps_list]
     st = {k: H[k] for k in ("n_iter", "n_fact", "unconverged", "t_end", "steps", "substeps")}
     st["ke_end"] = float(H["ke"][-1] / H["ke0"]); st["Fn_max"] = float(H["Fn"].max())
-    st["decel_g"] = float(H["Fn"].max() / (model.total_mass * G_MM))
+    # the force through the feet into the frame (Fn also holds the dome crowns' own contact ringing, a few grams each on the
+    # stiff floor, which the bumper laws keep from the frame); as a deceleration of the whole drone, g
+    st["Fb_max"] = float(np.max(H["Fb"]))
+    st["decel_g"] = float(np.max(H["Fb"]) / (model.total_mass * G_MM))
     return out, st
 
 
@@ -775,7 +778,7 @@ def dyn_adaptive(model, case, caps, h0, tol=0.04, n_max=3, **kw):
     runs = []
     h = h0
     for q in range(n_max):
-        (u, chk, wh, _), _ = dyn_case(model, case, h, [caps], **kw)
+        [(u, chk, wh, _)], _ = dyn_case(model, case, h, [caps], **kw)
         runs.append((h, u, chk, wh))
         if abs(u - 1.0) < tol:
             break
@@ -796,12 +799,13 @@ def dyn_adaptive(model, case, caps, h0, tol=0.04, n_max=3, **kw):
 
 
 # ---------------------------------------------------------------------------------------------------- the picked model (v2)
-def run_v2(model, dyn=True, caps_kw=None, log=print, h_first=0.4, n_max=4):
-    """the landing model picked in duet/LANDING_MODEL.md (DEFAULT 4 Dec): a QS screen of the whole case set (flat, eight
-    20 deg tilts, the one-node corners, one foot first at 30 deg) on the CAP_V2 capacities, then the dynamic solve (Dyn:
-    zeta 0.05, mu 0.6, crush returns 50 %, concrete) on the governing cases (flat, the two worst tilts, the two worst
-    one-foot, the worst corner by the screen), each to the height where its peak utilisation reaches 1 (secant in sqrt(h)
-    from h_first x the screen's height). The drone's height is the lowest dynamic one. Every number F."""
+def run_v2(model, dyn=True, caps_kw=None, log=print, n_top=3, n_max=4):
+    """the landing model picked in duet/LANDING_MODEL.md (DEFAULT 4 Dec): a QS pass over the whole case set (flat, eight
+    20 deg tilts, the one-node corners, one foot first at 30 deg) on the CAP_V2 capacities; then every case dropped once in
+    the dynamic solve (Dyn: zeta 0.05, mu 0.6, crush returns 50 %, concrete) from one screen height (0.3 x the QS worst,
+    8 to 40 cm), because the QS order does not find the slap (the tilt that slaps the head down is not the QS worst tilt);
+    then the n_top cases with the highest peak utilisation solved to the height where it reaches 1 (secant in sqrt(h)).
+    The drone's height is the lowest of those. Every number F."""
     kw = dict(CAP_V2, **(caps_kw or {}))
     caps = Caps(model, capset(**kw))
     rows = []
@@ -811,15 +815,25 @@ def run_v2(model, dyn=True, caps_kw=None, log=print, h_first=0.4, n_max=4):
                          where=r["where"][:60], c=c))
     rows.sort(key=lambda x: x["h_qs"])
     wq = rows[0]
-    log(f"  QS screen (v2 capacities): worst {wq['h_qs']} cm, {wq['case']} ({wq['check']} {wq['where'][:30]}) F")
-    pick = []
-    for kind, n in (("flat", 1), ("tilt20", 2), ("one foot 30", 2), ("corner", 1)):
-        pick += [x for x in rows if x["kind"] == kind][:n]
+    log(f"  QS pass (v2 capacities): worst {wq['h_qs']} cm, {wq['case']} ({wq['check']} {wq['where'][:30]}) F")
+    if dyn:
+        hs = float(np.clip(0.3 * wq["h_qs"], 8.0, 40.0))
+        D = Dyn(model, dt=0.05)
+        for x in rows:
+            [(u, chk, wh, _)], _ = dyn_case(model, x["c"], hs, [caps], dyn=D)
+            x.update(u_screen=round(u, 3), screen_check=chk, screen_where=wh[:60])
+        log(f"  dynamic screen at {hs:.1f} cm: " + ", ".join(f"{x['case'][:22]} {x['u_screen']:.2f}" for x in
+                                                             sorted(rows, key=lambda x: -x["u_screen"])[:5]))
+        pick = sorted(rows, key=lambda x: -x["u_screen"])[:n_top]
+    else:
+        pick = []
+        for kind, n in (("flat", 1), ("tilt20", 2), ("one foot 30", 2), ("corner", 1)):
+            pick += [x for x in rows if x["kind"] == kind][:n]
     out = []
     for x in pick:
         d = dict(case=x["case"], kind=x["kind"], h_qs=x["h_qs"], qs_check=x["check"], qs_where=x["where"])
         if dyn:
-            h0 = float(np.clip(h_first * x["h_qs"], 4.0, 200.0))
+            h0 = float(np.clip(hs / max(x["u_screen"], 0.05) ** 2, 4.0, 200.0))
             h, runs = dyn_adaptive(model, x["c"], caps, h0, n_max=n_max, dt=0.05)
             last = min(runs, key=lambda r: abs(r[1] - 1.0))
             d.update(h_cm=round(h, 1), check=last[2], where=last[3][:60],
@@ -831,7 +845,7 @@ def run_v2(model, dyn=True, caps_kw=None, log=print, h_first=0.4, n_max=4):
 
     def mn(k):
         return min((d[key] for d in out if d["kind"] == k), default=None)
-    summary = dict(model="v2 dyn" if dyn else "v2 QS screen", worst_cm=w[key], worst_case=w["case"],
+    summary = dict(model="v2 dyn" if dyn else "v2 QS pass", worst_cm=w[key], worst_case=w["case"],
                    worst_fail=f"{w.get('check', w['qs_check'])}: {w.get('where', w['qs_where'])}",
                    flat_cm=mn("flat"), tilt20_min_cm=mn("tilt20"), corner_min_cm=mn("corner"),
                    one_foot30_min_cm=mn("one foot 30"), qs_screen_worst_cm=wq["h_qs"], qs_screen_case=wq["case"], tag="F")

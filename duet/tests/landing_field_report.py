@@ -77,7 +77,12 @@ def cell(r):
 
 def load(d):
     p = os.path.join(RES, f"landing_model_field_{d}.json")
-    return json.load(open(p)) if os.path.exists(p) else {}
+    J = json.load(open(p)) if os.path.exists(p) else {}
+    for extra in ("qsrest", "dynvar"):          # the tilt sets and bumper rates on the final v2; the dynamic variants
+        q = os.path.join(RES, f"landing_model_field_{d}_{extra}.json")
+        if os.path.exists(q):
+            J.update(json.load(open(q)))
+    return J
 
 
 def rows(J):
@@ -114,7 +119,7 @@ def rows(J):
                 return None
             last = (v.get("runs") or [[None, None, "", ""]])[-1]
             return dict(h=v["h"], case=dv.get("case"), check=last[2], where=last[3])
-        add("Dynamic variants (today's failure values, on each drone's dynamic worst case)", nm, f"dynvar:{nm}", g)
+        add("Dynamic variants (the pick's failure values, on each drone's dynamic worst case)", nm, f"dynvar:{nm}", g)
     return out
 
 

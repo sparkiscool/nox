@@ -146,20 +146,22 @@ def stage_qs(drone):
 
 
 def stage_qsrest(drone):
-    """the tilt sets and the bumper rates again on today, glue 4, v2 and v2 rods (after a change to the v2 capacities)"""
+    """the tilt sets and the bumper rates again on today, glue 4, v2 and v2 rods (after a change to the v2 capacities); its own
+    file (landing_model_field_<drone>_qsrest.json), so it can run beside the dyn stage; the report reads it over the main one"""
     M = load(drone)
+    qp = out_path(drone).replace(".json", "_qsrest.json")
     keys = ("today", "glue 4", "v2", "v2 rods")
     base_fc = [p for p in paths_for(M, LM.case_set(M, tilt=0, foot_tilt=0)) if p["case"].get("kind_l") in ("flat", "corner")]
     TS = {}
     for t in (10, 30, 45):
         cs = LM.case_set(M, tilt=t, foot_tilt=t, corners=False, flat=False)
         TS[f"tilt {t} (faces and feet)"] = evaluate(M, base_fc + paths_for(M, cs), {k: CAPSETS[k] for k in keys})
-        save(drone, "qs_tilts", TS)
+        save(drone, "qs_tilts", TS, path=qp)
     RS = {}
     for r in (1.0, 1.25, 1.75, 2.0):
         Mr = LM.scale_bumpers(load(drone), r / 1.5)
         RS[f"bumper rate {r}"] = evaluate(Mr, paths_for(Mr, LM.case_set(Mr)), {k: CAPSETS[k] for k in keys})
-        save(drone, "qs_bumper_rate", RS)
+        save(drone, "qs_bumper_rate", RS, path=qp)
 
 
 def stage_qscap(drone):
@@ -226,27 +228,56 @@ def stage_dyn(drone, ladder=None):
         worst[nm] = dict(worst=best[0], case=best[1], check=best[2]["check"], where=best[2]["where"], flag=best[2]["flag"])
         print(f"  dyn {nm:22s} {best[0]:7.1f} {best[1][:40]} {best[2]['check']} {best[2]['where'][:24]}", flush=True)
     save(drone, "dyn_capsets", worst)
-    # the dynamic variants on the dynamic worst case (today's capacities)
-    wcase = worst["today"]["case"]; c = next(cc for _, cc in pick if cc["name"] == wcase)
-    h0 = worst["today"]["worst"]
-    caps0 = LM.Caps(M, LM.capset())
+    save(drone, "dyn_time_s", round(time.time() - t0, 1))
+    dyn_variants(drone, M, worst, pick)
+
+
+def dyn_variants(drone, M, worst, pick=None, path=None):
+    """the dynamic variants (damping, friction, the bumpers' give-back, ground, plateau) on the pick's (v2) dynamic worst case,
+    each to the height where its peak utilisation reaches 1"""
+    wcase = worst["v2"]["case"]
+    cases = [cc for _, cc in pick] if pick else LM.case_set(M)
+    c = next(cc for cc in cases if cc["name"] == wcase)
+    h0 = worst["v2"]["worst"]
+    caps = LM.Caps(M, LM.capset(**CAPSETS["v2"]))
     var = {"base (zeta 0.05, mu 0.6, crush returns 50 %, concrete)": dict(h=h0)}
     for nm, kw in DYN_VARIANTS.items():
         t = time.time()
-        h, runs = LM.dyn_adaptive(M, c, caps0, h0, dt=0.05, **kw)
+        h, runs = LM.dyn_adaptive(M, c, caps, h0, dt=0.05, **kw)
         var[nm] = dict(h=round(h, 1), runs=[(round(a, 1), round(b, 3), cc_, w[:40]) for a, b, cc_, w in runs],
                        wall_s=round(time.time() - t, 1))
         print(f"  variant {nm:24s} {h:7.1f}  {runs[-1][2]} {runs[-1][3][:24]}", flush=True)
-        save(drone, "dyn_variants", dict(case=wcase, variants=var))
-    save(drone, "dyn_time_s", round(time.time() - t0, 1))
+        save(drone, "dyn_variants", dict(case=wcase, caps="v2", variants=var), path=path)
+
+
+def stage_dynvar(drone):
+    """the dynamic variants alone, from the saved dyn_capsets (own file, so it can run beside the bump stage)"""
+    M = load(drone)
+    J = json.load(open(out_path(drone)))
+    dyn_variants(drone, M, J["dyn_capsets"], None, path=out_path(drone).replace(".json", "_dynvar.json"))
 
 
 def stage_bump(drone):
     """v2land's B and B_alt (the bumper pick) under the key model variants"""
-    from duet.bumpers import drones as DR, v2land as VL
+    from duet.bumpers import drones as DR, v2land as VL, v2 as V2
+    keys_spec = ("kind", "H", "rho", "R", "a", "A", "C", "r_in", "law", "wall_rho", "wall", "name", "cap", "rho_cap")  # v2build
     t0 = time.time()
-    ch = json.load(open(os.path.join(ROOT, "duet", "bumpers", "print_v2", "choice.json")))[drone]
+    ch0 = json.load(open(os.path.join(ROOT, "duet", "bumpers", "print_v2", "choice.json")))[drone]
+    ch = {k: V2.spec(drone, **{a: v for a, v in ch0[k].items() if a in keys_spec}) for k in ("T", "B", "B_alt")}
     D = DR.load(drone)
+    zf0 = VL.zf_table
+
+    def zf_fill(name):
+        """interface.json lists 4 of the Overseer's 8 tops (4 Dec): a top it does not list takes the listed tops' mean face
+        height (E); the bottoms are all listed"""
+        z = dict(zf0(name))
+        for side in "TB":
+            vs = [v for k, v in z.items() if k.startswith(side)]
+            for n in D["nodes"]:
+                if n.startswith(side) and n not in z and vs:
+                    z[n] = sum(vs) / len(vs)
+        return z
+    VL.zf_table = zf_fill
     keys = ("today", "glue 4", "rods buckled", "rods crush", "v2", "v2 rods", "v2 low")
     out = {}
     for b in ("B", "B_alt"):
@@ -277,4 +308,4 @@ def stage_bump(drone):
 
 if __name__ == "__main__":
     drone, stage = sys.argv[1], sys.argv[2]
-    {"qs": stage_qs, "qscap": stage_qscap, "qsrest": stage_qsrest, "dyn": stage_dyn, "bump": stage_bump}[stage](drone)
+    {"qs": stage_qs, "qscap": stage_qscap, "qsrest": stage_qsrest, "dyn": stage_dyn, "dynvar": stage_dynvar, "bump": stage_bump}[stage](drone)
