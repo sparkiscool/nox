@@ -185,6 +185,27 @@ and the node's four rods resized for the new angle (a landing pass on CMB), or a
   (+15.5 in, node 4 further) costs 5.0 g and lowers the rear landings (above), so it stays open.
 - The L2 field over 3 %: the three-rod nose crosses the front props (above), so 5.48 % stays.
 
+## Topology on every printed part (V2, Spark 4 Dec)
+
+Engine: duet/topo (the Scout's, organic finish: the field inside its room, minus the cuts exactly), run through
+`duet/overseer/topo_run.py`; setups `duet/overseer/topo_prep.py` -> `duet/overseer/topo/pass1/<part>/`.
+- 20 parts run: core, head mount, pack carrier, pack rear stop, nodes B0 B1 B2 B3 B7 T0 T1 T2 T3 RC RB CML CMB NA, motor pods 1
+  and 2. Mirror twins (T7 T6 T5 T4 B6 B5 B4 CMR, pods 4 and 3) are their base mirrored in y, each its own print file.
+- Drawn, kept as is: every socket's collar with its bore past the mouth and its vent, the faces under the bumpers, screw bosses
+  (a part's own material round a shank), a 2.5 skin under every held part (motor plates with their motors on the pods; the Pi,
+  boards, wires, flow clip on the core; the L2 on the head; the pack on the carrier and the rear stop).
+- Room: the part's own 30 mm chunks grown 3 (bodies), the star room along its rods (nodes), minus every other solid, the rods,
+  the props' discs + 2.0 wash, the sensor fields, the pack's swap, the access and slide paths.
+- Loads (F): landing.py's own cases at their failure height (18 cases: each node's member-end forces from impact.run_case at the
+  lowest height where a util reaches 1): the 5 highest on the part, plus one foot XB1 tilt 30 (the limit, 40.5 cm, B1-CS+) on
+  every part that carries it, plus T3's 35 g corner hits up to 10 cases; held parts' inertia at each case's g; pods 13 N thrust
+  on the motor plate; the rear stop the pack's 450 N back (the frame model's hold).
+- Criterion: on the same grid and cases, the topology part's worst util is no higher than the drawn part's (topo.build.strength on
+  orig.stl), nox/solid_check.py PASS on the exact print file, walls 2.0, under 180. A part that misses stays drawn.
+- Runs: `duet/overseer/topo_runs/<part>/pass1[_smoke]/`, a smoke first (time and peak memory), 2 jobs at once under
+  /tmp/claude-0/heavy_os.lock, each started only with free memory over its smoke peak x 1.15 + 1 GB (controller, 4 Dec).
+  Core smoke: 1978 s, peak 6.03 GB (the 0.25 mm gate), 163.9 g at 2 iterations a stage (drawn 155.5).
+
 ## Electronics layout and fit coupons (Spark 4 Dec)
 
 Spark, 4 Dec 6:42 PM: "let's lay out the electronics first, because I also want to print a coupon to test fit and let's do the
