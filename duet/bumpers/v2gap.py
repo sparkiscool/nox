@@ -50,6 +50,9 @@ def main():
             ff = r["first_failure"] or {}
             rows.append((round(100 * v * v / (2 * 9.81), 1), ff.get("check"), (ff.get("where") or "")[:20], c["name"][:42]))
         rows.sort()
+        if not rows:
+            print(f"   {gn}: no cases", flush=True)
+            continue
         print(f"   {gn}: worst {rows[0]}  next {rows[1][:3] if len(rows) > 1 else ''}  ({time.time() - t0:.0f}s)", flush=True)
 
 
