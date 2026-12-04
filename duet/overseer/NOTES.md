@@ -21,6 +21,23 @@ Tags:
 - **E** estimate
 - **F** frame model
 
+## Rod rebuild from the loads (row 28, Spark 4 Dec): parked
+
+Spark, 4 Dec 6:42 PM: lay out the electronics and print the fit coupons first, rods after his go. Row 27 stays the build (rebuilt with
+this commit's code: frame identical, nodes, members and sections). Where it stopped:
+- `duet/overseer/ground.py`: the ground structure search (every candidate member, size up where crash, flight or a socket fails,
+  then remove or downsize the heaviest mirror pair first while every gate holds: mechanisms, cuts, shell closed, sensors >= 100 Hz
+  (L2 floor for Spark's head), pods, flight, sockets, crash >= 0.95 x row 27). Row 28's two STEPS rows (Spark's 3-rod head as
+  default, the lightest 100 Hz head as the alternative) are in design.py, both "no" now.
+- The first greedy runs (pre-TF) left the shell open (21.9 % of rays) and one core layer at 1.13, so they are not used. The fix found:
+  TF (the front roof edge's midpoint) 20 down to z 17 so TF-B0 / TF-B6 clear the front props' bands by 16.1 (5.9 at z 37), plus
+  RC-TF and RB-B3: the ground start then reads 0.0 % open (scratch check). The greedies were not rerun.
+- Measured and kept: the L2's whole field (360 x 90, 96 in the negative-angle mode) on row 27 and on Spark's cage v5:
+  `duet/results/sensors/l2_field_duet_before.json/.png` (blocked 7.24 % normal, 7.63 % negative: 3 mm rods 3.22, 6 x 4 1.07,
+  nodes 2.41, domes 0.93) and `l2_field_spark_overseer.json/.png` (0.0 / 0.0: his cage is wholly behind the base plane).
+- Tools kept for the rebuild: `rebuild_report.py`, `rebuild_drawing.py`, `support_sizing.py`, `duet/tests/l2_field.py`,
+  `duet/tests/pod_stiffness.py`; `duet/tests/frame.py` T3 cases now name their worst member and check.
+
 ## Rods back where lighter (ladder row 27, Spark 3 Dec)
 
 Ask (Spark): "I think we should use rods wherever possible where it saves weight". This takes back part of row 20: carbon wherever it is lighter than the printed version at the strength the frame's cases need. Row 27 is now the default build (`kept` "yes (final)"; row 23 is plain "yes"). Data: `duet/results/overseer_rods_back.json` (every variant, each a full build measured as the ladder measures: T7 on its own wash, T1 to T5 with the print-layer rule).
