@@ -836,19 +836,67 @@ def symmetrise_core(S):
     return S
 
 
-def repair_walls(S, rounds=4, margin=12.0, pitch=0.2, erode=1.05):
+def clean_shells(m, min_mm3=1.0):
+    """m less its closed surface shells under min_mm3 either way: a pocket is filled, a speck dropped. Pass 8's core (4 Dec): the 0.2
+    marching-cubes additions met the drawn's faces in about 1,400 sliver pockets (3 mm3 in all, M), each a shell of its own, and the
+    next round's decompose (an array the size of the part for every shell) ran past 12 GB. Shells by the mesh's own vertex graph, as
+    the decompose sees them. Returns (m, filled_mm3, dropped_mm3, shells removed)"""
+    from scipy.sparse import coo_matrix
+    from scipy.sparse.csgraph import connected_components
+    me = m.to_mesh()
+    if len(np.asarray(me.merge_from_vert)):
+        return m, 0.0, 0.0, 0                                       # vertices split by properties: the graph would split shells
+    VP = np.asarray(me.vert_properties); T = np.asarray(me.tri_verts, np.int64); P = VP[:, :3].astype(float)
+    n = len(P); e = np.concatenate([T[:, [0, 1]], T[:, [1, 2]]])
+    k, lab = connected_components(coo_matrix((np.ones(len(e)), (e[:, 0], e[:, 1])), shape=(n, n)), directed=False)
+    tl = lab[T[:, 0]]
+    vol = np.bincount(tl, np.einsum("ij,ij->i", P[T[:, 0]], np.cross(P[T[:, 1]], P[T[:, 2]])) / 6.0, k)
+    has = np.bincount(tl, minlength=k) > 0
+    small = has & (np.abs(vol) < min_mm3)
+    if not small.any():
+        return m, 0.0, 0.0, 0
+    keep = ~small[tl]; Tk = T[keep]
+    used, inv = np.unique(Tk, return_inverse=True)
+    out = mf.Manifold(mf.Mesh(vert_properties=np.ascontiguousarray(VP[used], np.float32),
+                              tri_verts=np.ascontiguousarray(inv.reshape(-1, 3), np.uint32)))
+    return out, float(-vol[small & (vol < 0)].sum()), float(vol[small & (vol > 0)].sum()), int(small.sum())
+
+
+def repair_walls(S, rounds=4, margin=12.0, pitch=0.2, erode=1.05, orig=None):
     """pass 7 (4 Dec, Spark: every socket, bore and boss keeps WALL_MIN of room or frozen solid round it after its cut; the v3 core
     read 0.7-1.0 mm drawn walls at the gate where the generated material left them bare): the engine's drawn_walls audit (the gate's
     thin rule on the drawn bodies less the cuts) finds each wall under the rule; its residue (the opening's leftover, at 0.2 mm) grown
     by WALL_MIN, inside the room (env less cuts), is frozen into the drawn (a mirrored part takes the mirror of each addition too).
-    A wall with no room on either face cannot grow and is named in the notes."""
+    A wall with no room on either face cannot grow and is named in the notes. With orig (the drawn print part, pass 8): a wall left
+    whose residue lies mostly outside orig (and its mirror) is drawn the part never had, and is cut from the drawn."""
     from duet.topo.audit import drawn_walls
     from duet.topo.build import _solid_check_module
     from scipy.ndimage import distance_transform_edt as edt
     SC = _solid_check_module()
     sym = getattr(S, "sym", False)
     mir = lambda m: m.mirror([0.0, 1.0, 0.0])                          # noqa: E731
-    total, left = 0.0, []
+
+    def residue(D, C, w):
+        """the wall w on the local 0.2 grid: (lo, box, shape, the drawn less the cuts V, its thin list, the wall's residue M)"""
+        at = np.asarray(w["at"], float); lo = at - margin; hi = at + margin
+        bx = box(lo, hi)
+        shape = tuple(int(np.ceil((hi[k] - lo[k]) / pitch)) for k in range(3))
+        V = SC.voxels(to_tm((D - C) ^ bx), pitch, lo, shape)
+        R, labr, thin, _ = SC.thin_walls(V, pitch, erode, lo)
+        M = np.zeros(shape, bool)
+        dd = [(float(np.linalg.norm(np.asarray(t["at"]) - at)), t) for t in thin if t["kind"] == "wall"]
+        for d_, t in dd:                                         # the same wall on this finer local grid: its residue within 8 mm
+            if d_ < 8.0 or d_ == min(x[0] for x in dd):
+                M |= labr == t["label"]
+        return lo, bx, shape, V, thin, M
+
+    def solid(A, lo):
+        mc = trimesh.voxel.ops.matrix_to_marching_cubes(np.pad(A, 1), pitch=pitch)
+        mc.apply_translation(lo - 0.5 * pitch)
+        if mc.volume < 0:
+            mc.invert()
+        return mf.Manifold(mf.Mesh(vert_properties=np.asarray(mc.vertices, np.float32), tri_verts=np.asarray(mc.faces, np.uint32)))
+    total, left, filled, dropped, nsh = 0.0, [], 0.0, 0.0, 0
     for rnd in range(rounds):
         D = U(S.drawn); C = U(S.bores + S.keep)
         walls = drawn_walls(D, C, erode_mm=erode)               # (1.05: the 2.0 wall check's rule too, acceptance needs it)
@@ -858,16 +906,7 @@ def repair_walls(S, rounds=4, margin=12.0, pitch=0.2, erode=1.05):
         room = S.env - C
         adds, left = [], []
         for w in walls:
-            at = np.asarray(w["at"], float); lo = at - margin; hi = at + margin
-            bx = box(lo, hi)
-            shape = tuple(int(np.ceil((hi[k] - lo[k]) / pitch)) for k in range(3))
-            V = SC.voxels(to_tm((D - C) ^ bx), pitch, lo, shape)
-            R, labr, thin, _ = SC.thin_walls(V, pitch, erode, lo)
-            M = np.zeros(shape, bool)
-            dd = [(float(np.linalg.norm(np.asarray(t["at"]) - at)), t) for t in thin if t["kind"] == "wall"]
-            for d_, t in dd:                                     # the same wall on this finer local grid: its residue within 8 mm
-                if d_ < 8.0 or d_ == min(x[0] for x in dd):
-                    M |= labr == t["label"]
+            lo, bx, shape, V, thin, M = residue(D, C, w)
             if not M.any():
                 left.append(dict(w, why="residue not found again")); continue
             Gm = edt(~M) * pitch <= WALL_MIN
@@ -875,26 +914,61 @@ def repair_walls(S, rounds=4, margin=12.0, pitch=0.2, erode=1.05):
             A = Gm & RV & ~V
             if A.sum() * pitch ** 3 < 1.0:
                 left.append(dict(w, why="no room on either face")); continue
-            mc = trimesh.voxel.ops.matrix_to_marching_cubes(np.pad(A, 1), pitch=pitch)
-            mc.apply_translation(lo - 0.5 * pitch)
-            if mc.volume < 0:
-                mc.invert()
-            am = mf.Manifold(mf.Mesh(vert_properties=np.asarray(mc.vertices, np.float32), tri_verts=np.asarray(mc.faces, np.uint32)))
+            # kept only where it helps (4 Dec, pass 8's core: 13.8 cm3 frozen over 4 rounds and 11 walls left, the rear 2.0 walls given
+            # 190 mm3 a round to no effect, and a 2.6 growth into a tight room made new 2.0 slabs a round later): the box's thin-wall
+            # cores with the addition must come to less than without it
+            wcore = lambda th: sum(t["core_mm3"] for t in th if t["kind"] == "wall")      # noqa: E731
+            gain = wcore(thin) - wcore(SC.thin_walls(V | A, pitch, erode, lo)[2])
+            if gain < 1.0:
+                left.append(dict(w, why=f"room too tight for WALL_MIN (the addition takes {gain:.1f} mm3 of thin core off)")); continue
+            am = solid(A, lo)
             if am.is_empty():
                 left.append(dict(w, why="addition not a closed solid")); continue
             adds.append(am ^ room)
         if not adds:
             break
-        add = U(adds)
+        add = U(adds).simplify(0.02)                             # the 0.2 staircase's flat runs merged (0.02 mm, C): 1/3 fewer triangles
         if sym:
             add = U([add, mir(add)])
         total += float((add - D).volume())
-        S.drawn = [U([D, add])]
+        S.drawn, f_, d_, n_ = clean_shells(U([D, add]))
+        S.drawn = [S.drawn]; filled += f_; dropped += d_; nsh += n_
+    cut_mm3, ncut = 0.0, 0
+    if orig is not None:
+        # 4 Dec, pass 8's core: 5 of the 9 walls left (1.0 to 1.5, M) lay wholly outside the drawn print part (0.0 to 0.07 of their
+        # residue in it): a held part's patch below the core's floor and mirrored drawn by the Radxa, thin between cuts. The part
+        # never had that drawn, so the residue outside the part (and its mirror), a voxel round, is cut from the drawn
+        from scipy.ndimage import binary_dilation
+        Os = U([orig, mir(orig)]) if sym else orig
+        for _ in range(2):
+            D = U(S.drawn); C = U(S.bores + S.keep)
+            cuts_ = []
+            for w in drawn_walls(D, C, erode_mm=erode):
+                lo, bx, shape, V, thin, M = residue(D, C, w)
+                if not M.any():
+                    continue
+                OV = SC.voxels(to_tm(Os ^ bx), pitch, lo, shape)
+                if (M & OV).sum() > 0.5 * M.sum():
+                    continue
+                X = binary_dilation(M & ~OV, iterations=1) & V & ~OV
+                if X.sum() * pitch ** 3 >= 0.5:
+                    cuts_.append(solid(X, lo)); ncut += 1
+            if not cuts_:
+                break
+            X = U(cuts_)
+            if sym:
+                X = U([X, mir(X)])
+            X = X - Os
+            cut_mm3 += float((D ^ X).volume())
+            S.drawn = [clean_shells(D - X)[0]]
     D = U(S.drawn); C = U(S.bores + S.keep)
     left = [dict(w, why="still thin") for w in drawn_walls(D, C, erode_mm=erode)]
     S.notes.append(f"thin drawn walls (pass 7): {total:.0f} mm3 frozen to bring them to WALL_MIN {WALL_MIN} into the room; "
                    + (f"{len(left)} left: " + "; ".join(f"{w.get('thick_mm')} mm at {w.get('at')} ({w.get('why', 'still thin')})" for w in left)
-                      if left else "none left by the gate's thin rule"))
+                      if left else "none left by the gate's thin rule")
+                   + (f"; {nsh} shells under 1 mm3 cleaned from the drawn ({filled:.1f} mm3 of pockets filled, {dropped:.1f} mm3 of specks dropped)"
+                      if nsh else "")
+                   + (f"; {ncut} thin walls outside the drawn print part cut from the drawn ({cut_mm3:.0f} mm3)" if ncut else ""))
     return S
 
 
@@ -1094,7 +1168,7 @@ def main():
         # nothing of the keep-outs may eat a drawn interface: keep-outs less the drawn (bores stay)
         S.keep = [U(S.keep) - U([d for d in S.drawn])]
         if V7 and key == "core":
-            repair_walls(S)
+            repair_walls(S, orig=orig)
         od = os.path.join(out0, key)
         js = write(S, od)
         to_tm(xf(orig, S.R)).export(os.path.join(od, "orig.stl"))

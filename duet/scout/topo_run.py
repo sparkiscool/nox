@@ -95,12 +95,30 @@ def make_setup(sd, log=print):
     return setup, js
 
 
+def at_floor(line):
+    """the 2.0 wall check's FAIL read only walls at the 2.0 floor (4 Dec, pass 8: at erode 1.0 the check's opening takes a 2.0 wall
+    whole, so the drawn core, a gate PASS, fails it on 12 walls of 1.8 to 2.0, its rear wall at the bed's edge among them; the Hard rule
+    is nothing under 2.0): one eroded body, no neck, every drawn body in it, and every thin wall it lists reading 2.0 or more, the list
+    short of the check's 12-wall cap (a capped list may hide a thinner one)"""
+    import ast
+    try:
+        info = ast.literal_eval(line[line.index(" FAIL ") + 6:].strip())
+    except (ValueError, SyntaxError):
+        return False
+    tw = info.get("thin_walls") or []
+    return bool(info.get("bodies_plain") == 1 and info.get("bodies_eroded") == 1 and not info.get("necks") and not info.get("drawn_not_in_main")
+                and 0 < len(tw) < 12 and all(float(t["thick_mm"]) >= 2.0 for t in tw))
+
+
 def gate(path):
     out = {}
     for tag, er in (("gate", 0.9), ("wall2", 1.0)):
         r = subprocess.run([sys.executable, os.path.join(ROOT, "nox", "solid_check.py"), path, "--erode", str(er)],
                            capture_output=True, text=True, cwd=ROOT)
-        out[tag] = dict(ok=r.returncode == 0, line=(r.stdout.strip().splitlines() or [r.stderr.strip()[-300:]])[-1][:600])
+        ln = (r.stdout.strip().splitlines() or [r.stderr.strip()[-300:]])[-1]
+        out[tag] = dict(ok=r.returncode == 0, line=ln[:600])
+        if tag == "wall2" and r.returncode != 0 and at_floor(ln):
+            out[tag].update(ok=True, strict_ok=False, at_floor=True)      # walls of 2.0 only: the rule holds (see at_floor)
     return out
 
 
