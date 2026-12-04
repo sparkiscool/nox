@@ -1442,7 +1442,7 @@ DROPPED = ("Carbon (on your stock)",)                                        # t
 
 
 ELEC = ("Overseer electronics on your mounts", "Overseer fit coupons")      # content_elec.py's cards: their own band near the top
-BUMP = ("V2 bumpers",)                                                       # content_bumpers.py's cards: their own band near the top
+BUMP = ("V2 bumpers", "Bumper shape and infill")                              # content_bumpers.py and content_infill.py: their own band near the top
 
 
 def overnight_block(ov, only=None):

@@ -1,0 +1,1473 @@
+[
+ {
+  "label": "today",
+  "spec": {
+   "drone": "scout",
+   "kind": "column",
+   "H": 13.0,
+   "rho": 0.28,
+   "law": "hex",
+   "wall_rho": 1.2,
+   "rf": 6.5,
+   "R": null,
+   "A": null,
+   "C": null,
+   "r_in": null,
+   "name": "today",
+   "cap": null,
+   "rho_cap": null,
+   "a": 13.0,
+   "kind3": "column",
+   "pattern": "honeycomb",
+   "at": null,
+   "aw": null,
+   "n": null,
+   "rp": null,
+   "rc": null,
+   "walls": true,
+   "beam": null,
+   "f": 3.0
+  },
+  "summary": {
+   "worst_cm": 153.3,
+   "worst_case": "corner hit 35 g on UT4 alone, dir (-0.68 -0.68 +0.29)",
+   "worst_fail": "moment_j: T4-B4",
+   "flat_cm": null,
+   "tilt20_min_cm": null,
+   "one_foot30_min_cm": null,
+   "crash_min_cm": 254.6,
+   "corner_min_cm": 153.3
+  },
+  "mass_model_g": 757.8,
+  "rows": [
+   {
+    "case": "crash (+1.00 +0.00 +0.00) on UT0-UT6-UB7",
+    "kind": "crash",
+    "h_cm": 419.8,
+    "fail": "moment_i",
+    "where": "B7-B0"
+   },
+   {
+    "case": "crash (-1.00 +0.00 +0.00) on UT2-UT4-UB3",
+    "kind": "crash",
+    "h_cm": 304.8,
+    "fail": "moment_j",
+    "where": "T4-B4"
+   },
+   {
+    "case": "crash (+0.00 +1.00 +0.00) on UT0-UT2-UB1",
+    "kind": "crash",
+    "h_cm": 254.6,
+    "fail": "moment_j",
+    "where": "T2-B2"
+   },
+   {
+    "case": "crash (+0.00 -1.00 +0.00) on UT6-UT4-UB5",
+    "kind": "crash",
+    "h_cm": 254.6,
+    "fail": "moment_j",
+    "where": "T4-B4"
+   },
+   {
+    "case": "crash (+0.00 +0.00 +1.00) on UT0-UT2-UT4-UT6",
+    "kind": "crash",
+    "h_cm": 402.1,
+    "fail": "moment_i",
+    "where": "R0-M7"
+   },
+   {
+    "case": "crash (+0.00 +0.00 -1.00) on UB3-UB1-UB5-UB2-UB4-UB6-UB0",
+    "kind": "crash",
+    "h_cm": 366.6,
+    "fail": "moment_i",
+    "where": "R0-M1"
+   },
+   {
+    "case": "crash (+0.58 +0.58 -0.58) on UB1-UB5-UB7-UB0-UB6-UB4-UB2-UB3",
+    "kind": "crash",
+    "h_cm": 393.7,
+    "fail": "moment_j",
+    "where": "R0-CR0"
+   },
+   {
+    "case": "corner hit 35 g on UT0 alone, dir (+0.68 +0.68 +0.29)",
+    "kind": "corner",
+    "h_cm": 227.9,
+    "fail": "moment_j",
+    "where": "T0-B0"
+   },
+   {
+    "case": "corner hit 35 g on UT2 alone, dir (-0.68 +0.68 +0.29)",
+    "kind": "corner",
+    "h_cm": 153.5,
+    "fail": "moment_j",
+    "where": "T2-B2"
+   },
+   {
+    "case": "corner hit 35 g on UT4 alone, dir (-0.68 -0.68 +0.29)",
+    "kind": "corner",
+    "h_cm": 153.3,
+    "fail": "moment_j",
+    "where": "T4-B4"
+   },
+   {
+    "case": "corner hit 35 g on UT6 alone, dir (+0.68 -0.68 +0.29)",
+    "kind": "corner",
+    "h_cm": 227.9,
+    "fail": "moment_j",
+    "where": "T6-B6"
+   },
+   {
+    "case": "corner hit 35 g on UB0 alone, dir (+0.68 +0.68 -0.27)",
+    "kind": "corner",
+    "h_cm": 216.1,
+    "fail": "moment_i",
+    "where": "B0-B1"
+   },
+   {
+    "case": "corner hit 35 g on UB1 alone, dir (+0.00 +0.93 -0.37)",
+    "kind": "corner",
+    "h_cm": 246.0,
+    "fail": "moment_j",
+    "where": "P0-B1"
+   },
+   {
+    "case": "corner hit 35 g on UB2 alone, dir (-0.68 +0.68 -0.27)",
+    "kind": "corner",
+    "h_cm": 195.7,
+    "fail": "moment_i",
+    "where": "T2-B2"
+   },
+   {
+    "case": "corner hit 35 g on UB3 alone, dir (-0.93 +0.00 -0.37)",
+    "kind": "corner",
+    "h_cm": 279.1,
+    "fail": "moment_i",
+    "where": "M3-T4"
+   },
+   {
+    "case": "corner hit 35 g on UB4 alone, dir (-0.68 -0.68 -0.27)",
+    "kind": "corner",
+    "h_cm": 195.8,
+    "fail": "moment_i",
+    "where": "T4-B4"
+   },
+   {
+    "case": "corner hit 35 g on UB5 alone, dir (+0.00 -0.93 -0.37)",
+    "kind": "corner",
+    "h_cm": 245.4,
+    "fail": "moment_j",
+    "where": "P3-B5"
+   },
+   {
+    "case": "corner hit 35 g on UB6 alone, dir (+0.68 -0.68 -0.27)",
+    "kind": "corner",
+    "h_cm": 215.5,
+    "fail": "moment_j",
+    "where": "B5-B6"
+   },
+   {
+    "case": "corner hit 35 g on UB7 alone, dir (+0.95 +0.00 -0.32)",
+    "kind": "corner",
+    "h_cm": 414.2,
+    "fail": "moment_i",
+    "where": "B7-B0"
+   }
+  ],
+  "summary_densify": {
+   "worst_cm": 136.3,
+   "worst_case": "corner hit 35 g on UT4 alone, dir (-0.68 -0.68 +0.29)",
+   "worst_fail": "moment_j: T4-B4",
+   "flat_cm": null,
+   "tilt20_min_cm": null,
+   "one_foot30_min_cm": null,
+   "crash_min_cm": 243.5,
+   "corner_min_cm": 136.3
+  },
+  "g_tpu": 2.058,
+  "screen_worst_ratio": 1.0,
+  "ratio_v2rule": 1.0,
+  "ratio_densify": 1.0
+ },
+ {
+  "label": "column, triangles 40 %",
+  "spec": {
+   "drone": "scout",
+   "kind": "column",
+   "H": 13.0,
+   "rho": 0.4,
+   "law": "hex",
+   "wall_rho": 1.2,
+   "rf": 6.5,
+   "R": null,
+   "A": null,
+   "C": null,
+   "r_in": null,
+   "name": "column, triangles 40 %",
+   "cap": null,
+   "rho_cap": null,
+   "a": 13.0,
+   "kind3": "column",
+   "pattern": "triangles",
+   "at": null,
+   "aw": null,
+   "n": null,
+   "rp": null,
+   "rc": null,
+   "walls": true,
+   "beam": null,
+   "f": 3.0
+  },
+  "summary": {
+   "worst_cm": 155.1,
+   "worst_case": "corner hit 35 g on UT4 alone, dir (-0.68 -0.68 +0.29)",
+   "worst_fail": "moment_j: T4-B4",
+   "flat_cm": null,
+   "tilt20_min_cm": null,
+   "one_foot30_min_cm": null,
+   "crash_min_cm": 267.8,
+   "corner_min_cm": 155.1
+  },
+  "mass_model_g": 759.4,
+  "rows": [
+   {
+    "case": "crash (+1.00 +0.00 +0.00) on UT0-UT6-UB7",
+    "kind": "crash",
+    "h_cm": 426.8,
+    "fail": "moment_i",
+    "where": "B7-B0"
+   },
+   {
+    "case": "crash (-1.00 +0.00 +0.00) on UT2-UT4-UB3",
+    "kind": "crash",
+    "h_cm": 317.6,
+    "fail": "moment_j",
+    "where": "T4-B4"
+   },
+   {
+    "case": "crash (+0.00 +1.00 +0.00) on UT0-UT2-UB1",
+    "kind": "crash",
+    "h_cm": 267.8,
+    "fail": "moment_j",
+    "where": "T2-B2"
+   },
+   {
+    "case": "crash (+0.00 -1.00 +0.00) on UT6-UT4-UB5",
+    "kind": "crash",
+    "h_cm": 267.8,
+    "fail": "moment_j",
+    "where": "T4-B4"
+   },
+   {
+    "case": "crash (+0.00 +0.00 +1.00) on UT0-UT2-UT4-UT6",
+    "kind": "crash",
+    "h_cm": 419.7,
+    "fail": "moment_i",
+    "where": "R0-M7"
+   },
+   {
+    "case": "crash (+0.00 +0.00 -1.00) on UB3-UB1-UB5-UB2-UB4-UB6-UB0",
+    "kind": "crash",
+    "h_cm": 365.6,
+    "fail": "moment_i",
+    "where": "R0-M1"
+   },
+   {
+    "case": "crash (+0.58 +0.58 -0.58) on UB1-UB5-UB7-UB0-UB6-UB4-UB2-UB3",
+    "kind": "crash",
+    "h_cm": 386.9,
+    "fail": "moment_j",
+    "where": "R0-CR0"
+   },
+   {
+    "case": "corner hit 35 g on UT0 alone, dir (+0.68 +0.68 +0.29)",
+    "kind": "corner",
+    "h_cm": 229.4,
+    "fail": "moment_j",
+    "where": "T0-B0"
+   },
+   {
+    "case": "corner hit 35 g on UT2 alone, dir (-0.68 +0.68 +0.29)",
+    "kind": "corner",
+    "h_cm": 155.3,
+    "fail": "moment_j",
+    "where": "T2-B2"
+   },
+   {
+    "case": "corner hit 35 g on UT4 alone, dir (-0.68 -0.68 +0.29)",
+    "kind": "corner",
+    "h_cm": 155.1,
+    "fail": "moment_j",
+    "where": "T4-B4"
+   },
+   {
+    "case": "corner hit 35 g on UT6 alone, dir (+0.68 -0.68 +0.29)",
+    "kind": "corner",
+    "h_cm": 229.4,
+    "fail": "moment_j",
+    "where": "T6-B6"
+   },
+   {
+    "case": "corner hit 35 g on UB0 alone, dir (+0.68 +0.68 -0.27)",
+    "kind": "corner",
+    "h_cm": 214.5,
+    "fail": "moment_i",
+    "where": "B0-B1"
+   },
+   {
+    "case": "corner hit 35 g on UB1 alone, dir (+0.00 +0.93 -0.37)",
+    "kind": "corner",
+    "h_cm": 254.6,
+    "fail": "moment_j",
+    "where": "P0-B1"
+   },
+   {
+    "case": "corner hit 35 g on UB2 alone, dir (-0.68 +0.68 -0.27)",
+    "kind": "corner",
+    "h_cm": 194.0,
+    "fail": "moment_i",
+    "where": "T2-B2"
+   },
+   {
+    "case": "corner hit 35 g on UB3 alone, dir (-0.93 +0.00 -0.37)",
+    "kind": "corner",
+    "h_cm": 287.5,
+    "fail": "moment_i",
+    "where": "M3-T4"
+   },
+   {
+    "case": "corner hit 35 g on UB4 alone, dir (-0.68 -0.68 -0.27)",
+    "kind": "corner",
+    "h_cm": 194.2,
+    "fail": "moment_i",
+    "where": "T4-B4"
+   },
+   {
+    "case": "corner hit 35 g on UB5 alone, dir (+0.00 -0.93 -0.37)",
+    "kind": "corner",
+    "h_cm": 254.6,
+    "fail": "moment_j",
+    "where": "P3-B5"
+   },
+   {
+    "case": "corner hit 35 g on UB6 alone, dir (+0.68 -0.68 -0.27)",
+    "kind": "corner",
+    "h_cm": 213.9,
+    "fail": "moment_j",
+    "where": "B5-B6"
+   },
+   {
+    "case": "corner hit 35 g on UB7 alone, dir (+0.95 +0.00 -0.32)",
+    "kind": "corner",
+    "h_cm": 421.4,
+    "fail": "moment_i",
+    "where": "B7-B0"
+   }
+  ],
+  "summary_densify": {
+   "worst_cm": 62.2,
+   "worst_case": "crash (+0.58 +0.58 -0.58) on UB1-UB5-UB7-UB0-UB6-UB4-UB2-UB3",
+   "worst_fail": "moment_j: T6-B6",
+   "flat_cm": null,
+   "tilt20_min_cm": null,
+   "one_foot30_min_cm": null,
+   "crash_min_cm": 62.2,
+   "corner_min_cm": 136.2
+  },
+  "g_tpu": 2.469,
+  "screen_worst_ratio": 1.112,
+  "ratio_v2rule": 1.112,
+  "ratio_densify": 1.182
+ },
+ {
+  "label": "column, trihex 40 %",
+  "spec": {
+   "drone": "scout",
+   "kind": "column",
+   "H": 13.0,
+   "rho": 0.4,
+   "law": "hex",
+   "wall_rho": 1.2,
+   "rf": 6.5,
+   "R": null,
+   "A": null,
+   "C": null,
+   "r_in": null,
+   "name": "column, trihex 40 %",
+   "cap": null,
+   "rho_cap": null,
+   "a": 13.0,
+   "kind3": "column",
+   "pattern": "trihex",
+   "at": null,
+   "aw": null,
+   "n": null,
+   "rp": null,
+   "rc": null,
+   "walls": true,
+   "beam": null,
+   "f": 3.0
+  },
+  "summary": {
+   "worst_cm": 155.1,
+   "worst_case": "corner hit 35 g on UT4 alone, dir (-0.68 -0.68 +0.29)",
+   "worst_fail": "moment_j: T4-B4",
+   "flat_cm": null,
+   "tilt20_min_cm": null,
+   "one_foot30_min_cm": null,
+   "crash_min_cm": 267.8,
+   "corner_min_cm": 155.1
+  },
+  "mass_model_g": 759.4,
+  "rows": [
+   {
+    "case": "crash (+1.00 +0.00 +0.00) on UT0-UT6-UB7",
+    "kind": "crash",
+    "h_cm": 426.8,
+    "fail": "moment_i",
+    "where": "B7-B0"
+   },
+   {
+    "case": "crash (-1.00 +0.00 +0.00) on UT2-UT4-UB3",
+    "kind": "crash",
+    "h_cm": 317.6,
+    "fail": "moment_j",
+    "where": "T4-B4"
+   },
+   {
+    "case": "crash (+0.00 +1.00 +0.00) on UT0-UT2-UB1",
+    "kind": "crash",
+    "h_cm": 267.8,
+    "fail": "moment_j",
+    "where": "T2-B2"
+   },
+   {
+    "case": "crash (+0.00 -1.00 +0.00) on UT6-UT4-UB5",
+    "kind": "crash",
+    "h_cm": 267.8,
+    "fail": "moment_j",
+    "where": "T4-B4"
+   },
+   {
+    "case": "crash (+0.00 +0.00 +1.00) on UT0-UT2-UT4-UT6",
+    "kind": "crash",
+    "h_cm": 419.7,
+    "fail": "moment_i",
+    "where": "R0-M7"
+   },
+   {
+    "case": "crash (+0.00 +0.00 -1.00) on UB3-UB1-UB5-UB2-UB4-UB6-UB0",
+    "kind": "crash",
+    "h_cm": 365.6,
+    "fail": "moment_i",
+    "where": "R0-M1"
+   },
+   {
+    "case": "crash (+0.58 +0.58 -0.58) on UB1-UB5-UB7-UB0-UB6-UB4-UB2-UB3",
+    "kind": "crash",
+    "h_cm": 386.9,
+    "fail": "moment_j",
+    "where": "R0-CR0"
+   },
+   {
+    "case": "corner hit 35 g on UT0 alone, dir (+0.68 +0.68 +0.29)",
+    "kind": "corner",
+    "h_cm": 229.4,
+    "fail": "moment_j",
+    "where": "T0-B0"
+   },
+   {
+    "case": "corner hit 35 g on UT2 alone, dir (-0.68 +0.68 +0.29)",
+    "kind": "corner",
+    "h_cm": 155.3,
+    "fail": "moment_j",
+    "where": "T2-B2"
+   },
+   {
+    "case": "corner hit 35 g on UT4 alone, dir (-0.68 -0.68 +0.29)",
+    "kind": "corner",
+    "h_cm": 155.1,
+    "fail": "moment_j",
+    "where": "T4-B4"
+   },
+   {
+    "case": "corner hit 35 g on UT6 alone, dir (+0.68 -0.68 +0.29)",
+    "kind": "corner",
+    "h_cm": 229.4,
+    "fail": "moment_j",
+    "where": "T6-B6"
+   },
+   {
+    "case": "corner hit 35 g on UB0 alone, dir (+0.68 +0.68 -0.27)",
+    "kind": "corner",
+    "h_cm": 214.5,
+    "fail": "moment_i",
+    "where": "B0-B1"
+   },
+   {
+    "case": "corner hit 35 g on UB1 alone, dir (+0.00 +0.93 -0.37)",
+    "kind": "corner",
+    "h_cm": 254.6,
+    "fail": "moment_j",
+    "where": "P0-B1"
+   },
+   {
+    "case": "corner hit 35 g on UB2 alone, dir (-0.68 +0.68 -0.27)",
+    "kind": "corner",
+    "h_cm": 194.0,
+    "fail": "moment_i",
+    "where": "T2-B2"
+   },
+   {
+    "case": "corner hit 35 g on UB3 alone, dir (-0.93 +0.00 -0.37)",
+    "kind": "corner",
+    "h_cm": 287.5,
+    "fail": "moment_i",
+    "where": "M3-T4"
+   },
+   {
+    "case": "corner hit 35 g on UB4 alone, dir (-0.68 -0.68 -0.27)",
+    "kind": "corner",
+    "h_cm": 194.2,
+    "fail": "moment_i",
+    "where": "T4-B4"
+   },
+   {
+    "case": "corner hit 35 g on UB5 alone, dir (+0.00 -0.93 -0.37)",
+    "kind": "corner",
+    "h_cm": 254.6,
+    "fail": "moment_j",
+    "where": "P3-B5"
+   },
+   {
+    "case": "corner hit 35 g on UB6 alone, dir (+0.68 -0.68 -0.27)",
+    "kind": "corner",
+    "h_cm": 213.9,
+    "fail": "moment_j",
+    "where": "B5-B6"
+   },
+   {
+    "case": "corner hit 35 g on UB7 alone, dir (+0.95 +0.00 -0.32)",
+    "kind": "corner",
+    "h_cm": 421.4,
+    "fail": "moment_i",
+    "where": "B7-B0"
+   }
+  ],
+  "summary_densify": {
+   "worst_cm": 62.2,
+   "worst_case": "crash (+0.58 +0.58 -0.58) on UB1-UB5-UB7-UB0-UB6-UB4-UB2-UB3",
+   "worst_fail": "moment_j: T6-B6",
+   "flat_cm": null,
+   "tilt20_min_cm": null,
+   "one_foot30_min_cm": null,
+   "crash_min_cm": 62.2,
+   "corner_min_cm": 136.2
+  },
+  "g_tpu": 2.469,
+  "screen_worst_ratio": 1.112,
+  "ratio_v2rule": 1.112,
+  "ratio_densify": 1.181
+ },
+ {
+  "label": "lattice, no wall, honeycomb 40 %",
+  "spec": {
+   "drone": "scout",
+   "kind": "column",
+   "H": 13.0,
+   "rho": 0.4,
+   "law": "hex",
+   "wall_rho": 1.2,
+   "rf": 6.5,
+   "R": null,
+   "A": null,
+   "C": null,
+   "r_in": null,
+   "name": "lattice, no wall, honeycomb 40 %",
+   "cap": null,
+   "rho_cap": null,
+   "a": 13.0,
+   "kind3": "lattice",
+   "pattern": "honeycomb",
+   "at": null,
+   "aw": null,
+   "n": null,
+   "rp": null,
+   "rc": null,
+   "walls": false,
+   "beam": null,
+   "f": 3.0
+  },
+  "summary": {
+   "worst_cm": 155.1,
+   "worst_case": "corner hit 35 g on UT4 alone, dir (-0.68 -0.68 +0.29)",
+   "worst_fail": "moment_j: T4-B4",
+   "flat_cm": null,
+   "tilt20_min_cm": null,
+   "one_foot30_min_cm": null,
+   "crash_min_cm": 262.0,
+   "corner_min_cm": 155.1
+  },
+  "mass_model_g": 758.0,
+  "rows": [
+   {
+    "case": "crash (+1.00 +0.00 +0.00) on UT0-UT6-UB7",
+    "kind": "crash",
+    "h_cm": 423.6,
+    "fail": "moment_i",
+    "where": "B7-B0"
+   },
+   {
+    "case": "crash (-1.00 +0.00 +0.00) on UT2-UT4-UB3",
+    "kind": "crash",
+    "h_cm": 312.2,
+    "fail": "moment_j",
+    "where": "T4-B4"
+   },
+   {
+    "case": "crash (+0.00 +1.00 +0.00) on UT0-UT2-UB1",
+    "kind": "crash",
+    "h_cm": 262.0,
+    "fail": "moment_j",
+    "where": "T2-B2"
+   },
+   {
+    "case": "crash (+0.00 -1.00 +0.00) on UT6-UT4-UB5",
+    "kind": "crash",
+    "h_cm": 262.0,
+    "fail": "moment_j",
+    "where": "T4-B4"
+   },
+   {
+    "case": "crash (+0.00 +0.00 +1.00) on UT0-UT2-UT4-UT6",
+    "kind": "crash",
+    "h_cm": 410.9,
+    "fail": "moment_i",
+    "where": "R0-M7"
+   },
+   {
+    "case": "crash (+0.00 +0.00 -1.00) on UB3-UB1-UB5-UB2-UB4-UB6-UB0",
+    "kind": "crash",
+    "h_cm": 366.3,
+    "fail": "moment_i",
+    "where": "R0-M1"
+   },
+   {
+    "case": "crash (+0.58 +0.58 -0.58) on UB1-UB5-UB7-UB0-UB6-UB4-UB2-UB3",
+    "kind": "crash",
+    "h_cm": 392.1,
+    "fail": "moment_j",
+    "where": "R0-CR0"
+   },
+   {
+    "case": "corner hit 35 g on UT0 alone, dir (+0.68 +0.68 +0.29)",
+    "kind": "corner",
+    "h_cm": 229.5,
+    "fail": "moment_j",
+    "where": "T0-B0"
+   },
+   {
+    "case": "corner hit 35 g on UT2 alone, dir (-0.68 +0.68 +0.29)",
+    "kind": "corner",
+    "h_cm": 155.2,
+    "fail": "moment_j",
+    "where": "T2-B2"
+   },
+   {
+    "case": "corner hit 35 g on UT4 alone, dir (-0.68 -0.68 +0.29)",
+    "kind": "corner",
+    "h_cm": 155.1,
+    "fail": "moment_j",
+    "where": "T4-B4"
+   },
+   {
+    "case": "corner hit 35 g on UT6 alone, dir (+0.68 -0.68 +0.29)",
+    "kind": "corner",
+    "h_cm": 229.5,
+    "fail": "moment_j",
+    "where": "T6-B6"
+   },
+   {
+    "case": "corner hit 35 g on UB0 alone, dir (+0.68 +0.68 -0.27)",
+    "kind": "corner",
+    "h_cm": 215.7,
+    "fail": "moment_i",
+    "where": "B0-B1"
+   },
+   {
+    "case": "corner hit 35 g on UB1 alone, dir (+0.00 +0.93 -0.37)",
+    "kind": "corner",
+    "h_cm": 249.2,
+    "fail": "moment_j",
+    "where": "P0-B1"
+   },
+   {
+    "case": "corner hit 35 g on UB2 alone, dir (-0.68 +0.68 -0.27)",
+    "kind": "corner",
+    "h_cm": 195.4,
+    "fail": "moment_i",
+    "where": "T2-B2"
+   },
+   {
+    "case": "corner hit 35 g on UB3 alone, dir (-0.93 +0.00 -0.37)",
+    "kind": "corner",
+    "h_cm": 282.3,
+    "fail": "moment_i",
+    "where": "M3-T4"
+   },
+   {
+    "case": "corner hit 35 g on UB4 alone, dir (-0.68 -0.68 -0.27)",
+    "kind": "corner",
+    "h_cm": 195.4,
+    "fail": "moment_i",
+    "where": "T4-B4"
+   },
+   {
+    "case": "corner hit 35 g on UB5 alone, dir (+0.00 -0.93 -0.37)",
+    "kind": "corner",
+    "h_cm": 248.7,
+    "fail": "moment_j",
+    "where": "P3-B5"
+   },
+   {
+    "case": "corner hit 35 g on UB6 alone, dir (+0.68 -0.68 -0.27)",
+    "kind": "corner",
+    "h_cm": 215.1,
+    "fail": "moment_j",
+    "where": "B5-B6"
+   },
+   {
+    "case": "corner hit 35 g on UB7 alone, dir (+0.95 +0.00 -0.32)",
+    "kind": "corner",
+    "h_cm": 417.4,
+    "fail": "moment_i",
+    "where": "B7-B0"
+   }
+  ],
+  "g_tpu": 2.126,
+  "screen_worst_ratio": 1.074,
+  "ratio_v2rule": 1.12,
+  "ratio_densify": 1.074
+ },
+ {
+  "label": "lattice, no wall, honeycomb3d 45 %",
+  "spec": {
+   "drone": "scout",
+   "kind": "column",
+   "H": 13.0,
+   "rho": 0.45,
+   "law": "hex",
+   "wall_rho": 1.2,
+   "rf": 6.5,
+   "R": null,
+   "A": null,
+   "C": null,
+   "r_in": null,
+   "name": "lattice, no wall, honeycomb3d 45 %",
+   "cap": null,
+   "rho_cap": null,
+   "a": 13.0,
+   "kind3": "lattice",
+   "pattern": "honeycomb3d",
+   "at": null,
+   "aw": null,
+   "n": null,
+   "rp": null,
+   "rc": null,
+   "walls": false,
+   "beam": null,
+   "f": 3.0
+  },
+  "summary": {
+   "worst_cm": 154.0,
+   "worst_case": "corner hit 35 g on UT4 alone, dir (-0.68 -0.68 +0.29)",
+   "worst_fail": "moment_j: T4-B4",
+   "flat_cm": null,
+   "tilt20_min_cm": null,
+   "one_foot30_min_cm": null,
+   "crash_min_cm": 278.6,
+   "corner_min_cm": 154.0
+  },
+  "mass_model_g": 758.8,
+  "rows": [
+   {
+    "case": "crash (+1.00 +0.00 +0.00) on UT0-UT6-UB7",
+    "kind": "crash",
+    "h_cm": 431.3,
+    "fail": "moment_i",
+    "where": "B7-B0"
+   },
+   {
+    "case": "crash (-1.00 +0.00 +0.00) on UT2-UT4-UB3",
+    "kind": "crash",
+    "h_cm": 328.6,
+    "fail": "moment_j",
+    "where": "T4-B4"
+   },
+   {
+    "case": "crash (+0.00 +1.00 +0.00) on UT0-UT2-UB1",
+    "kind": "crash",
+    "h_cm": 278.6,
+    "fail": "moment_j",
+    "where": "T2-B2"
+   },
+   {
+    "case": "crash (+0.00 -1.00 +0.00) on UT6-UT4-UB5",
+    "kind": "crash",
+    "h_cm": 278.6,
+    "fail": "moment_j",
+    "where": "T4-B4"
+   },
+   {
+    "case": "crash (+0.00 +0.00 +1.00) on UT0-UT2-UT4-UT6",
+    "kind": "crash",
+    "h_cm": 430.6,
+    "fail": "moment_i",
+    "where": "R0-M7"
+   },
+   {
+    "case": "crash (+0.00 +0.00 -1.00) on UB3-UB1-UB5-UB2-UB4-UB6-UB0",
+    "kind": "crash",
+    "h_cm": 365.7,
+    "fail": "moment_i",
+    "where": "R0-M1"
+   },
+   {
+    "case": "crash (+0.58 +0.58 -0.58) on UB1-UB5-UB7-UB0-UB6-UB4-UB2-UB3",
+    "kind": "crash",
+    "h_cm": 388.8,
+    "fail": "moment_j",
+    "where": "R0-CR0"
+   },
+   {
+    "case": "corner hit 35 g on UT0 alone, dir (+0.68 +0.68 +0.29)",
+    "kind": "corner",
+    "h_cm": 228.5,
+    "fail": "moment_j",
+    "where": "T0-B0"
+   },
+   {
+    "case": "corner hit 35 g on UT2 alone, dir (-0.68 +0.68 +0.29)",
+    "kind": "corner",
+    "h_cm": 154.1,
+    "fail": "moment_j",
+    "where": "T2-B2"
+   },
+   {
+    "case": "corner hit 35 g on UT4 alone, dir (-0.68 -0.68 +0.29)",
+    "kind": "corner",
+    "h_cm": 154.0,
+    "fail": "moment_j",
+    "where": "T4-B4"
+   },
+   {
+    "case": "corner hit 35 g on UT6 alone, dir (+0.68 -0.68 +0.29)",
+    "kind": "corner",
+    "h_cm": 228.5,
+    "fail": "moment_j",
+    "where": "T6-B6"
+   },
+   {
+    "case": "corner hit 35 g on UB0 alone, dir (+0.68 +0.68 -0.27)",
+    "kind": "corner",
+    "h_cm": 214.4,
+    "fail": "moment_i",
+    "where": "B0-B1"
+   },
+   {
+    "case": "corner hit 35 g on UB1 alone, dir (+0.00 +0.93 -0.37)",
+    "kind": "corner",
+    "h_cm": 268.3,
+    "fail": "moment_j",
+    "where": "P0-B1"
+   },
+   {
+    "case": "corner hit 35 g on UB2 alone, dir (-0.68 +0.68 -0.27)",
+    "kind": "corner",
+    "h_cm": 194.0,
+    "fail": "moment_i",
+    "where": "T2-B2"
+   },
+   {
+    "case": "corner hit 35 g on UB3 alone, dir (-0.93 +0.00 -0.37)",
+    "kind": "corner",
+    "h_cm": 300.5,
+    "fail": "moment_i",
+    "where": "M3-T4"
+   },
+   {
+    "case": "corner hit 35 g on UB4 alone, dir (-0.68 -0.68 -0.27)",
+    "kind": "corner",
+    "h_cm": 194.0,
+    "fail": "moment_i",
+    "where": "T4-B4"
+   },
+   {
+    "case": "corner hit 35 g on UB5 alone, dir (+0.00 -0.93 -0.37)",
+    "kind": "corner",
+    "h_cm": 267.9,
+    "fail": "moment_j",
+    "where": "P3-B5"
+   },
+   {
+    "case": "corner hit 35 g on UB6 alone, dir (+0.68 -0.68 -0.27)",
+    "kind": "corner",
+    "h_cm": 213.8,
+    "fail": "moment_j",
+    "where": "B5-B6"
+   },
+   {
+    "case": "corner hit 35 g on UB7 alone, dir (+0.95 +0.00 -0.32)",
+    "kind": "corner",
+    "h_cm": 416.7,
+    "fail": "moment_i",
+    "where": "B7-B0"
+   }
+  ],
+  "g_tpu": 2.326,
+  "screen_worst_ratio": 1.074,
+  "ratio_v2rule": 1.077,
+  "ratio_densify": 1.074
+ },
+ {
+  "label": "bellows (wall 2.0), honeycomb 35 %",
+  "spec": {
+   "drone": "scout",
+   "kind": "bellows",
+   "H": 13.0,
+   "rho": 0.354,
+   "law": "hex",
+   "wall_rho": 1.2,
+   "rf": 6.5,
+   "R": null,
+   "A": null,
+   "C": null,
+   "r_in": null,
+   "name": "bellows (wall 2.0), honeycomb 35 %",
+   "cap": null,
+   "rho_cap": null,
+   "a": 13.0,
+   "wall": 2.0,
+   "kind3": "bellows",
+   "pattern": "honeycomb",
+   "at": null,
+   "aw": null,
+   "n": null,
+   "rp": null,
+   "rc": null,
+   "walls": true,
+   "beam": null,
+   "f": 3.0
+  },
+  "summary": {
+   "worst_cm": 155.4,
+   "worst_case": "corner hit 35 g on UT4 alone, dir (-0.68 -0.68 +0.29)",
+   "worst_fail": "moment_j: T4-B4",
+   "flat_cm": null,
+   "tilt20_min_cm": null,
+   "one_foot30_min_cm": null,
+   "crash_min_cm": 259.6,
+   "corner_min_cm": 155.4
+  },
+  "mass_model_g": 758.8,
+  "rows": [
+   {
+    "case": "crash (+1.00 +0.00 +0.00) on UT0-UT6-UB7",
+    "kind": "crash",
+    "h_cm": 422.3,
+    "fail": "moment_i",
+    "where": "B7-B0"
+   },
+   {
+    "case": "crash (-1.00 +0.00 +0.00) on UT2-UT4-UB3",
+    "kind": "crash",
+    "h_cm": 309.5,
+    "fail": "moment_j",
+    "where": "T4-B4"
+   },
+   {
+    "case": "crash (+0.00 +1.00 +0.00) on UT0-UT2-UB1",
+    "kind": "crash",
+    "h_cm": 259.6,
+    "fail": "moment_j",
+    "where": "T2-B2"
+   },
+   {
+    "case": "crash (+0.00 -1.00 +0.00) on UT6-UT4-UB5",
+    "kind": "crash",
+    "h_cm": 259.6,
+    "fail": "moment_j",
+    "where": "T4-B4"
+   },
+   {
+    "case": "crash (+0.00 +0.00 +1.00) on UT0-UT2-UT4-UT6",
+    "kind": "crash",
+    "h_cm": 407.0,
+    "fail": "moment_i",
+    "where": "R0-M7"
+   },
+   {
+    "case": "crash (+0.00 +0.00 -1.00) on UB3-UB1-UB5-UB2-UB4-UB6-UB0",
+    "kind": "crash",
+    "h_cm": 366.0,
+    "fail": "moment_i",
+    "where": "R0-M1"
+   },
+   {
+    "case": "crash (+0.58 +0.58 -0.58) on UB1-UB5-UB7-UB0-UB6-UB4-UB2-UB3",
+    "kind": "crash",
+    "h_cm": 389.8,
+    "fail": "moment_j",
+    "where": "R0-CR0"
+   },
+   {
+    "case": "corner hit 35 g on UT0 alone, dir (+0.68 +0.68 +0.29)",
+    "kind": "corner",
+    "h_cm": 229.7,
+    "fail": "moment_j",
+    "where": "T0-B0"
+   },
+   {
+    "case": "corner hit 35 g on UT2 alone, dir (-0.68 +0.68 +0.29)",
+    "kind": "corner",
+    "h_cm": 155.5,
+    "fail": "moment_j",
+    "where": "T2-B2"
+   },
+   {
+    "case": "corner hit 35 g on UT4 alone, dir (-0.68 -0.68 +0.29)",
+    "kind": "corner",
+    "h_cm": 155.4,
+    "fail": "moment_j",
+    "where": "T4-B4"
+   },
+   {
+    "case": "corner hit 35 g on UT6 alone, dir (+0.68 -0.68 +0.29)",
+    "kind": "corner",
+    "h_cm": 229.7,
+    "fail": "moment_j",
+    "where": "T6-B6"
+   },
+   {
+    "case": "corner hit 35 g on UB0 alone, dir (+0.68 +0.68 -0.27)",
+    "kind": "corner",
+    "h_cm": 216.1,
+    "fail": "moment_i",
+    "where": "B0-B1"
+   },
+   {
+    "case": "corner hit 35 g on UB1 alone, dir (+0.00 +0.93 -0.37)",
+    "kind": "corner",
+    "h_cm": 247.8,
+    "fail": "moment_j",
+    "where": "P0-B1"
+   },
+   {
+    "case": "corner hit 35 g on UB2 alone, dir (-0.68 +0.68 -0.27)",
+    "kind": "corner",
+    "h_cm": 195.7,
+    "fail": "moment_i",
+    "where": "T2-B2"
+   },
+   {
+    "case": "corner hit 35 g on UB3 alone, dir (-0.93 +0.00 -0.37)",
+    "kind": "corner",
+    "h_cm": 280.8,
+    "fail": "moment_i",
+    "where": "M3-T4"
+   },
+   {
+    "case": "corner hit 35 g on UB4 alone, dir (-0.68 -0.68 -0.27)",
+    "kind": "corner",
+    "h_cm": 195.9,
+    "fail": "moment_i",
+    "where": "T4-B4"
+   },
+   {
+    "case": "corner hit 35 g on UB5 alone, dir (+0.00 -0.93 -0.37)",
+    "kind": "corner",
+    "h_cm": 247.3,
+    "fail": "moment_j",
+    "where": "P3-B5"
+   },
+   {
+    "case": "corner hit 35 g on UB6 alone, dir (+0.68 -0.68 -0.27)",
+    "kind": "corner",
+    "h_cm": 215.5,
+    "fail": "moment_j",
+    "where": "B5-B6"
+   },
+   {
+    "case": "corner hit 35 g on UB7 alone, dir (+0.95 +0.00 -0.32)",
+    "kind": "corner",
+    "h_cm": 415.7,
+    "fail": "moment_i",
+    "where": "B7-B0"
+   }
+  ],
+  "g_tpu": 2.311,
+  "screen_worst_ratio": 1.056,
+  "ratio_v2rule": 1.128,
+  "ratio_densify": 1.056
+ },
+ {
+  "label": "column, triangles 40 %, graded: top 3.7 mm at 30 % over 40 %",
+  "spec": {
+   "drone": "scout",
+   "kind": "column",
+   "H": 13.0,
+   "rho": 0.4,
+   "law": "hex",
+   "wall_rho": 1.2,
+   "rf": 6.5,
+   "R": null,
+   "A": null,
+   "C": null,
+   "r_in": null,
+   "name": "column, triangles 40 %, graded: top 3.7 mm at 30 % over 40 %",
+   "cap": 3.7,
+   "rho_cap": 0.3,
+   "a": 13.0,
+   "kind3": "column",
+   "pattern": "triangles",
+   "at": null,
+   "aw": null,
+   "n": null,
+   "rp": null,
+   "rc": null,
+   "walls": true,
+   "beam": null,
+   "f": 3.0
+  },
+  "summary": {
+   "worst_cm": 155.5,
+   "worst_case": "corner hit 35 g on UT4 alone, dir (-0.68 -0.68 +0.29)",
+   "worst_fail": "moment_j: T4-B4",
+   "flat_cm": null,
+   "tilt20_min_cm": null,
+   "one_foot30_min_cm": null,
+   "crash_min_cm": 267.8,
+   "corner_min_cm": 155.5
+  },
+  "mass_model_g": 758.9,
+  "rows": [
+   {
+    "case": "crash (+1.00 +0.00 +0.00) on UT0-UT6-UB7",
+    "kind": "crash",
+    "h_cm": 426.9,
+    "fail": "moment_i",
+    "where": "B7-B0"
+   },
+   {
+    "case": "crash (-1.00 +0.00 +0.00) on UT2-UT4-UB3",
+    "kind": "crash",
+    "h_cm": 317.8,
+    "fail": "moment_j",
+    "where": "T4-B4"
+   },
+   {
+    "case": "crash (+0.00 +1.00 +0.00) on UT0-UT2-UB1",
+    "kind": "crash",
+    "h_cm": 267.8,
+    "fail": "moment_j",
+    "where": "T2-B2"
+   },
+   {
+    "case": "crash (+0.00 -1.00 +0.00) on UT6-UT4-UB5",
+    "kind": "crash",
+    "h_cm": 267.8,
+    "fail": "moment_j",
+    "where": "T4-B4"
+   },
+   {
+    "case": "crash (+0.00 +0.00 +1.00) on UT0-UT2-UT4-UT6",
+    "kind": "crash",
+    "h_cm": 419.7,
+    "fail": "moment_i",
+    "where": "R0-M7"
+   },
+   {
+    "case": "crash (+0.00 +0.00 -1.00) on UB3-UB1-UB5-UB2-UB4-UB6-UB0",
+    "kind": "crash",
+    "h_cm": 365.8,
+    "fail": "moment_i",
+    "where": "R0-M1"
+   },
+   {
+    "case": "crash (+0.58 +0.58 -0.58) on UB1-UB5-UB7-UB0-UB6-UB4-UB2-UB3",
+    "kind": "crash",
+    "h_cm": 388.6,
+    "fail": "moment_j",
+    "where": "R0-CR0"
+   },
+   {
+    "case": "corner hit 35 g on UT0 alone, dir (+0.68 +0.68 +0.29)",
+    "kind": "corner",
+    "h_cm": 230.2,
+    "fail": "moment_j",
+    "where": "T0-B0"
+   },
+   {
+    "case": "corner hit 35 g on UT2 alone, dir (-0.68 +0.68 +0.29)",
+    "kind": "corner",
+    "h_cm": 155.6,
+    "fail": "moment_j",
+    "where": "T2-B2"
+   },
+   {
+    "case": "corner hit 35 g on UT4 alone, dir (-0.68 -0.68 +0.29)",
+    "kind": "corner",
+    "h_cm": 155.5,
+    "fail": "moment_j",
+    "where": "T4-B4"
+   },
+   {
+    "case": "corner hit 35 g on UT6 alone, dir (+0.68 -0.68 +0.29)",
+    "kind": "corner",
+    "h_cm": 230.2,
+    "fail": "moment_j",
+    "where": "T6-B6"
+   },
+   {
+    "case": "corner hit 35 g on UB0 alone, dir (+0.68 +0.68 -0.27)",
+    "kind": "corner",
+    "h_cm": 214.6,
+    "fail": "moment_i",
+    "where": "B0-B1"
+   },
+   {
+    "case": "corner hit 35 g on UB1 alone, dir (+0.00 +0.93 -0.37)",
+    "kind": "corner",
+    "h_cm": 254.7,
+    "fail": "moment_j",
+    "where": "P0-B1"
+   },
+   {
+    "case": "corner hit 35 g on UB2 alone, dir (-0.68 +0.68 -0.27)",
+    "kind": "corner",
+    "h_cm": 194.2,
+    "fail": "moment_i",
+    "where": "T2-B2"
+   },
+   {
+    "case": "corner hit 35 g on UB3 alone, dir (-0.93 +0.00 -0.37)",
+    "kind": "corner",
+    "h_cm": 287.6,
+    "fail": "moment_i",
+    "where": "M3-T4"
+   },
+   {
+    "case": "corner hit 35 g on UB4 alone, dir (-0.68 -0.68 -0.27)",
+    "kind": "corner",
+    "h_cm": 194.3,
+    "fail": "moment_i",
+    "where": "T4-B4"
+   },
+   {
+    "case": "corner hit 35 g on UB5 alone, dir (+0.00 -0.93 -0.37)",
+    "kind": "corner",
+    "h_cm": 254.7,
+    "fail": "moment_j",
+    "where": "P3-B5"
+   },
+   {
+    "case": "corner hit 35 g on UB6 alone, dir (+0.68 -0.68 -0.27)",
+    "kind": "corner",
+    "h_cm": 214.0,
+    "fail": "moment_j",
+    "where": "B5-B6"
+   },
+   {
+    "case": "corner hit 35 g on UB7 alone, dir (+0.95 +0.00 -0.32)",
+    "kind": "corner",
+    "h_cm": 421.6,
+    "fail": "moment_i",
+    "where": "B7-B0"
+   }
+  ],
+  "g_tpu": 2.35,
+  "screen_worst_ratio": 1.155,
+  "ratio_v2rule": 1.155,
+  "ratio_densify": 1.24
+ },
+ {
+  "label": "column, trihex 40 %, graded: top 3.7 mm at 30 % over 40 %",
+  "spec": {
+   "drone": "scout",
+   "kind": "column",
+   "H": 13.0,
+   "rho": 0.4,
+   "law": "hex",
+   "wall_rho": 1.2,
+   "rf": 6.5,
+   "R": null,
+   "A": null,
+   "C": null,
+   "r_in": null,
+   "name": "column, trihex 40 %, graded: top 3.7 mm at 30 % over 40 %",
+   "cap": 3.7,
+   "rho_cap": 0.3,
+   "a": 13.0,
+   "kind3": "column",
+   "pattern": "trihex",
+   "at": null,
+   "aw": null,
+   "n": null,
+   "rp": null,
+   "rc": null,
+   "walls": true,
+   "beam": null,
+   "f": 3.0
+  },
+  "summary": {
+   "worst_cm": 155.5,
+   "worst_case": "corner hit 35 g on UT4 alone, dir (-0.68 -0.68 +0.29)",
+   "worst_fail": "moment_j: T4-B4",
+   "flat_cm": null,
+   "tilt20_min_cm": null,
+   "one_foot30_min_cm": null,
+   "crash_min_cm": 267.8,
+   "corner_min_cm": 155.5
+  },
+  "mass_model_g": 758.9,
+  "rows": [
+   {
+    "case": "crash (+1.00 +0.00 +0.00) on UT0-UT6-UB7",
+    "kind": "crash",
+    "h_cm": 426.9,
+    "fail": "moment_i",
+    "where": "B7-B0"
+   },
+   {
+    "case": "crash (-1.00 +0.00 +0.00) on UT2-UT4-UB3",
+    "kind": "crash",
+    "h_cm": 317.8,
+    "fail": "moment_j",
+    "where": "T4-B4"
+   },
+   {
+    "case": "crash (+0.00 +1.00 +0.00) on UT0-UT2-UB1",
+    "kind": "crash",
+    "h_cm": 267.8,
+    "fail": "moment_j",
+    "where": "T2-B2"
+   },
+   {
+    "case": "crash (+0.00 -1.00 +0.00) on UT6-UT4-UB5",
+    "kind": "crash",
+    "h_cm": 267.8,
+    "fail": "moment_j",
+    "where": "T4-B4"
+   },
+   {
+    "case": "crash (+0.00 +0.00 +1.00) on UT0-UT2-UT4-UT6",
+    "kind": "crash",
+    "h_cm": 419.7,
+    "fail": "moment_i",
+    "where": "R0-M7"
+   },
+   {
+    "case": "crash (+0.00 +0.00 -1.00) on UB3-UB1-UB5-UB2-UB4-UB6-UB0",
+    "kind": "crash",
+    "h_cm": 365.8,
+    "fail": "moment_i",
+    "where": "R0-M1"
+   },
+   {
+    "case": "crash (+0.58 +0.58 -0.58) on UB1-UB5-UB7-UB0-UB6-UB4-UB2-UB3",
+    "kind": "crash",
+    "h_cm": 388.6,
+    "fail": "moment_j",
+    "where": "R0-CR0"
+   },
+   {
+    "case": "corner hit 35 g on UT0 alone, dir (+0.68 +0.68 +0.29)",
+    "kind": "corner",
+    "h_cm": 230.2,
+    "fail": "moment_j",
+    "where": "T0-B0"
+   },
+   {
+    "case": "corner hit 35 g on UT2 alone, dir (-0.68 +0.68 +0.29)",
+    "kind": "corner",
+    "h_cm": 155.6,
+    "fail": "moment_j",
+    "where": "T2-B2"
+   },
+   {
+    "case": "corner hit 35 g on UT4 alone, dir (-0.68 -0.68 +0.29)",
+    "kind": "corner",
+    "h_cm": 155.5,
+    "fail": "moment_j",
+    "where": "T4-B4"
+   },
+   {
+    "case": "corner hit 35 g on UT6 alone, dir (+0.68 -0.68 +0.29)",
+    "kind": "corner",
+    "h_cm": 230.2,
+    "fail": "moment_j",
+    "where": "T6-B6"
+   },
+   {
+    "case": "corner hit 35 g on UB0 alone, dir (+0.68 +0.68 -0.27)",
+    "kind": "corner",
+    "h_cm": 214.6,
+    "fail": "moment_i",
+    "where": "B0-B1"
+   },
+   {
+    "case": "corner hit 35 g on UB1 alone, dir (+0.00 +0.93 -0.37)",
+    "kind": "corner",
+    "h_cm": 254.7,
+    "fail": "moment_j",
+    "where": "P0-B1"
+   },
+   {
+    "case": "corner hit 35 g on UB2 alone, dir (-0.68 +0.68 -0.27)",
+    "kind": "corner",
+    "h_cm": 194.2,
+    "fail": "moment_i",
+    "where": "T2-B2"
+   },
+   {
+    "case": "corner hit 35 g on UB3 alone, dir (-0.93 +0.00 -0.37)",
+    "kind": "corner",
+    "h_cm": 287.6,
+    "fail": "moment_i",
+    "where": "M3-T4"
+   },
+   {
+    "case": "corner hit 35 g on UB4 alone, dir (-0.68 -0.68 -0.27)",
+    "kind": "corner",
+    "h_cm": 194.3,
+    "fail": "moment_i",
+    "where": "T4-B4"
+   },
+   {
+    "case": "corner hit 35 g on UB5 alone, dir (+0.00 -0.93 -0.37)",
+    "kind": "corner",
+    "h_cm": 254.7,
+    "fail": "moment_j",
+    "where": "P3-B5"
+   },
+   {
+    "case": "corner hit 35 g on UB6 alone, dir (+0.68 -0.68 -0.27)",
+    "kind": "corner",
+    "h_cm": 214.0,
+    "fail": "moment_j",
+    "where": "B5-B6"
+   },
+   {
+    "case": "corner hit 35 g on UB7 alone, dir (+0.95 +0.00 -0.32)",
+    "kind": "corner",
+    "h_cm": 421.6,
+    "fail": "moment_i",
+    "where": "B7-B0"
+   }
+  ],
+  "g_tpu": 2.35,
+  "screen_worst_ratio": 1.155,
+  "ratio_v2rule": 1.155,
+  "ratio_densify": 1.24
+ }
+]

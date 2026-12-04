@@ -14,6 +14,147 @@
     "foot": {
      "spec": {
       "drone": "scout",
+      "kind": "column",
+      "H": 11.33,
+      "rho": 0.35,
+      "law": "hex",
+      "wall_rho": 1.2,
+      "rf": 6.5,
+      "R": null,
+      "A": null,
+      "C": null,
+      "r_in": null,
+      "name": "column, honeycomb 35 %",
+      "cap": null,
+      "rho_cap": null,
+      "a": 14.85,
+      "kind3": "column",
+      "pattern": "honeycomb",
+      "at": null,
+      "aw": null,
+      "n": null,
+      "rp": null,
+      "rc": null,
+      "walls": true,
+      "beam": null,
+      "f": 3.0,
+      "_top3": 11.314
+     },
+     "file": "duet/bumpers/print_v2/scout/scout_foot_tpu.stl",
+     "modifier": "duet/bumpers/print_v2/scout/scout_foot_tpu_solid_modifier.stl",
+     "cap_modifier": null,
+     "z_split_C": null,
+     "gate": "PASS",
+     "gate_line": "/home/user/nox/.claude/worktrees/agent-ad61e8e95d43f280e/duet/bumpers/print_v2/scout/scout_foot_tpu.stl PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [2182.8], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 0, 'ok': True}",
+     "tpu_g_E": 2.29,
+     "part_g_E": 3.68,
+     "crown_over_floor_C": 11.31,
+     "proud_over_face_edge_C": 9.31,
+     "footprint_r_C": 14.85,
+     "stroke_to_heads_C": 6.44,
+     "law_E": [
+      [
+       0.011,
+       31.6
+      ],
+      [
+       0.505,
+       530.5
+      ],
+      [
+       0.978,
+       531.0
+      ],
+      [
+       1.47,
+       542.4
+      ],
+      [
+       1.965,
+       561.9
+      ],
+      [
+       2.46,
+       571.6
+      ],
+      [
+       2.954,
+       577.7
+      ],
+      [
+       3.449,
+       578.2
+      ],
+      [
+       3.944,
+       578.7
+      ],
+      [
+       4.439,
+       611.0
+      ],
+      [
+       4.934,
+       813.3
+      ],
+      [
+       5.429,
+       1323.3
+      ],
+      [
+       5.923,
+       2479.3
+      ],
+      [
+       6.418,
+       5101.9
+      ],
+      [
+       6.718,
+       20407.4
+      ]
+     ],
+     "peak_N_E": 5102.0,
+     "volume_mm3_M": 3712.0,
+     "modifier_mm3_M": 268.0,
+     "size_mm_M": [
+      29.7,
+      29.7,
+      11.3
+     ],
+     "landing_cm_F": {
+      "worst": 206.2,
+      "flat": 355.2,
+      "tilt": 328.1,
+      "one_foot": 206.2,
+      "worst_case": "one foot UB5 tilt 30",
+      "worst_where": "moment_i: R0-M5",
+      "drops": {},
+      "model": "v3land, current frame"
+     },
+     "crash_cm_F": null,
+     "source": "duet/bumpers/v3study.py (shape and infill study, 4 Dec)"
+    },
+    "foot_foam_alt": {
+     "file": "duet/bumpers/print_v2/scout/scout_foot_foam_alt.stl",
+     "gate": "PASS",
+     "gate_line": "/home/user/nox/.claude/worktrees/agent-ad61e8e95d43f280e/duet/bumpers/print_v2/scout/scout_foot_foam_alt.stl PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [2182.8], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 0, 'ok': True}",
+     "wall_rho": 0.8,
+     "rho": 0.69,
+     "rho_cap": null,
+     "part_g": 3.67,
+     "tpu_g": 2.28,
+     "part_g_tpu95a": 3.68,
+     "landing_cm_E": {
+      "one_foot": 106.2
+     },
+     "landing_cm_E_tpu95a_same_proxy": {
+      "one_foot": 132.1
+     }
+    },
+    "foot_alt": {
+     "spec": {
+      "drone": "scout",
       "kind": "dome",
       "H": 12.0,
       "rho": 0.3,
@@ -24,89 +165,96 @@
       "A": null,
       "C": null,
       "r_in": null,
-      "name": null,
+      "name": "today",
       "cap": null,
       "rho_cap": null,
-      "a": 14.847164165695458
+      "a": 14.847164165695458,
+      "kind3": "dome",
+      "pattern": "honeycomb",
+      "at": null,
+      "aw": null,
+      "n": null,
+      "rp": null,
+      "rc": null,
+      "walls": true,
+      "beam": null,
+      "f": 3.0
      },
-     "file": "duet/bumpers/print_v2/scout/scout_foot_tpu.stl",
-     "modifier": "duet/bumpers/print_v2/scout/scout_foot_tpu_solid_modifier.stl",
+     "file": "duet/bumpers/print_v2/scout/scout_foot_alt_tpu.stl",
+     "modifier": "duet/bumpers/print_v2/scout/scout_foot_alt_tpu_solid_modifier.stl",
      "cap_modifier": null,
      "z_split_C": null,
      "gate": "PASS",
-     "gate_line": "/home/user/nox/.claude/worktrees/agent-a25999e054bd9b57c/duet/bumpers/print_v2/scout/scout_foot_tpu.stl PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [1657.2], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 0, 'ok': True}",
+     "gate_line": "/home/user/nox/.claude/worktrees/agent-ad61e8e95d43f280e/duet/bumpers/print_v2/scout/scout_foot_alt_tpu.stl PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [1657.2], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 0, 'ok': True}",
      "tpu_g_E": 1.85,
      "part_g_E": 3.24,
-     "crown_over_floor_C": 11.33,
-     "proud_over_face_edge_C": 9.33,
+     "crown_over_floor_C": 11.29,
+     "proud_over_face_edge_C": 9.29,
      "footprint_r_C": 14.85,
-     "stroke_to_heads_C": 6.48,
+     "stroke_to_heads_C": 6.44,
      "law_E": [
       [
-       0.082,
-       2.9
+       0.011,
+       0.6
       ],
       [
-       0.656,
-       127.7
+       0.505,
+       120.4
       ],
       [
-       1.231,
-       208.7
+       1.0,
+       191.3
       ],
       [
-       1.805,
-       280.8
+       1.495,
+       243.5
       ],
       [
-       2.379,
-       350.9
+       1.989,
+       305.8
       ],
       [
-       2.954,
-       419.0
+       2.484,
+       364.2
       ],
       [
-       3.528,
-       421.2
+       2.978,
+       423.0
       ],
       [
-       4.103,
-       421.7
+       3.473,
+       423.5
       ],
       [
-       4.677,
-       422.2
+       3.968,
+       424.0
       ],
       [
-       5.251,
-       424.7
+       4.462,
+       424.5
       ],
       [
-       5.826,
-       581.8
+       4.957,
+       425.0
       ],
       [
-       6.482,
-       1416.0
+       5.451,
+       519.0
       ],
       [
-       6.782,
-       5663.9
+       5.946,
+       850.8
+      ],
+      [
+       6.441,
+       1764.8
+      ],
+      [
+       6.741,
+       7059.2
       ]
      ],
-     "energy_J_E": {
-      "275": 0.26,
-      "325": 0.38,
-      "975": 2.24,
-      "2025": 2.51
-     },
-     "J_per_g_E": {
-      "275": 0.08,
-      "975": 0.69,
-      "2025": 0.776
-     },
-     "peak_N_E": 1416.0,
+     "peak_N_E": 1765.0,
      "volume_mm3_M": 3066.0,
      "modifier_mm3_M": 268.0,
      "size_mm_M": [
@@ -115,196 +263,17 @@
       11.3
      ],
      "landing_cm_F": {
-      "worst": 102.7,
-      "flat": 203.7,
-      "tilt": 130.5,
-      "one_foot": 102.7,
-      "worst_case": "one foot UB1 tilt 30",
-      "worst_where": "B4-B5",
-      "drops": {
-       "0.3": {
-        "broken": false,
-        "foot_N": 245.8,
-        "stroke_used": 0.23,
-        "member": "CH-HB"
-       },
-       "0.5": {
-        "broken": false,
-        "foot_N": 323.4,
-        "stroke_used": 0.33,
-        "member": "CH-HB"
-       },
-       "1.0": {
-        "broken": false,
-        "foot_N": 427.4,
-        "stroke_used": 0.54,
-        "member": "CH-HB"
-       },
-       "1.5": {
-        "broken": false,
-        "foot_N": 461.6,
-        "stroke_used": 0.83,
-        "member": "CH-HB"
-       }
-      }
+      "worst": 193.4,
+      "flat": 366.6,
+      "tilt": 324.7,
+      "one_foot": 193.4,
+      "worst_case": "one foot UB5 tilt 30",
+      "worst_where": "moment_i: R0-M5",
+      "drops": {},
+      "model": "v3land, current frame"
      },
-     "crash_cm_F": null
-    },
-    "foot_foam_alt": {
-     "file": "duet/bumpers/print_v2/scout/scout_foot_foam_alt.stl",
-     "gate": "PASS",
-     "gate_line": "/home/user/nox/.claude/worktrees/agent-a25999e054bd9b57c/duet/bumpers/print_v2/scout/scout_foot_foam_alt.stl PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [1657.2], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 0, 'ok': True}",
-     "wall_rho": 0.8,
-     "rho": 0.591,
-     "rho_cap": null,
-     "part_g": 3.13,
-     "tpu_g": 1.74,
-     "part_g_tpu95a": 3.24,
-     "landing_cm_E": {
-      "one_foot": 88.8
-     },
-     "landing_cm_E_tpu95a_same_proxy": {
-      "one_foot": 100.0
-     }
-    },
-    "foot_alt": {
-     "spec": {
-      "drone": "scout",
-      "kind": "column",
-      "H": 11.0,
-      "rho": 0.3,
-      "law": "hex",
-      "wall_rho": 1.2,
-      "rf": 6.5,
-      "R": null,
-      "A": null,
-      "C": null,
-      "r_in": null,
-      "name": null,
-      "cap": null,
-      "rho_cap": null,
-      "a": 14.0
-     },
-     "file": "duet/bumpers/print_v2/scout/scout_foot_alt_tpu.stl",
-     "modifier": "duet/bumpers/print_v2/scout/scout_foot_alt_tpu_solid_modifier.stl",
-     "cap_modifier": null,
-     "z_split_C": null,
-     "gate": "PASS",
-     "gate_line": "/home/user/nox/.claude/worktrees/agent-a25999e054bd9b57c/duet/bumpers/print_v2/scout/scout_foot_alt_tpu.stl PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [1906.8], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 0, 'ok': True}",
-     "tpu_g_E": 1.92,
-     "part_g_E": 3.31,
-     "crown_over_floor_C": 11.0,
-     "proud_over_face_edge_C": 9.0,
-     "footprint_r_C": 14.0,
-     "stroke_to_heads_C": 6.15,
-     "law_E": [
-      [
-       0.078,
-       102.9
-      ],
-      [
-       0.623,
-       305.9
-      ],
-      [
-       1.168,
-       337.4
-      ],
-      [
-       1.713,
-       355.9
-      ],
-      [
-       2.258,
-       367.1
-      ],
-      [
-       2.803,
-       371.7
-      ],
-      [
-       3.347,
-       372.2
-      ],
-      [
-       3.892,
-       372.7
-      ],
-      [
-       4.437,
-       373.2
-      ],
-      [
-       4.982,
-       373.7
-      ],
-      [
-       5.527,
-       515.4
-      ],
-      [
-       6.15,
-       1246.5
-      ],
-      [
-       6.45,
-       4986.2
-      ]
-     ],
-     "energy_J_E": {
-      "275": 0.05,
-      "325": 0.24,
-      "975": 2.28,
-      "2025": 2.45
-     },
-     "J_per_g_E": {
-      "275": 0.015,
-      "975": 0.69,
-      "2025": 0.739
-     },
-     "peak_N_E": 1247.0,
-     "volume_mm3_M": 3302.0,
-     "modifier_mm3_M": 268.0,
-     "size_mm_M": [
-      28.0,
-      28.0,
-      11.0
-     ],
-     "landing_cm_F": {
-      "worst": 102.5,
-      "flat": 195.7,
-      "tilt": 138.3,
-      "one_foot": 102.5,
-      "worst_case": "one foot UB1 tilt 30",
-      "worst_where": "B4-B5",
-      "drops": {
-       "0.3": {
-        "broken": false,
-        "foot_N": 312.0,
-        "stroke_used": 0.1,
-        "member": "CH-HB"
-       },
-       "0.5": {
-        "broken": false,
-        "foot_N": 352.6,
-        "stroke_used": 0.24,
-        "member": "CH-HB"
-       },
-       "1.0": {
-        "broken": false,
-        "foot_N": 363.0,
-        "stroke_used": 0.6,
-        "member": "CH-HB"
-       },
-       "1.5": {
-        "broken": false,
-        "foot_N": 448.0,
-        "stroke_used": 0.85,
-        "member": "CH-HB"
-       }
-      }
-     },
-     "crash_cm_F": null
+     "crash_cm_F": null,
+     "source": "duet/bumpers/v3study.py (shape and infill study, 4 Dec)"
     },
     "top": {
      "spec": {
@@ -428,87 +397,39 @@
    "hardware": "M3 x 8 button head (ISO 7380) + M3 x 12 x 1 steel washer",
    "hardware_g_E": 1.39,
    "grams": {
-    "B": 3.24,
-    "B_alt": 3.31,
+    "B": 3.68,
+    "B_alt": 3.24,
     "plain": 3.67,
     "T": 3.45,
     "T_plain": 3.87
    },
    "proud": {
     "B": 9.3,
-    "B_alt": 9.0,
+    "B_alt": 9.3,
     "plain": 12.0,
     "T": 11.0,
     "T_plain": 13.0
    },
    "land": {
     "B": {
-     "worst": 102.7,
-     "flat": 203.7,
-     "tilt": 130.5,
-     "one_foot": 102.7,
-     "worst_case": "one foot UB1 tilt 30",
-     "worst_where": "B4-B5",
-     "drops": {
-      "0.3": {
-       "broken": false,
-       "foot_N": 245.8,
-       "stroke_used": 0.23,
-       "member": "CH-HB"
-      },
-      "0.5": {
-       "broken": false,
-       "foot_N": 323.4,
-       "stroke_used": 0.33,
-       "member": "CH-HB"
-      },
-      "1.0": {
-       "broken": false,
-       "foot_N": 427.4,
-       "stroke_used": 0.54,
-       "member": "CH-HB"
-      },
-      "1.5": {
-       "broken": false,
-       "foot_N": 461.6,
-       "stroke_used": 0.83,
-       "member": "CH-HB"
-      }
-     }
+     "worst": 206.2,
+     "flat": 355.2,
+     "tilt": 328.1,
+     "one_foot": 206.2,
+     "worst_case": "one foot UB5 tilt 30",
+     "worst_where": "moment_i: R0-M5",
+     "drops": {},
+     "model": "v3land, current frame"
     },
     "B_alt": {
-     "worst": 102.5,
-     "flat": 195.7,
-     "tilt": 138.3,
-     "one_foot": 102.5,
-     "worst_case": "one foot UB1 tilt 30",
-     "worst_where": "B4-B5",
-     "drops": {
-      "0.3": {
-       "broken": false,
-       "foot_N": 312.0,
-       "stroke_used": 0.1,
-       "member": "CH-HB"
-      },
-      "0.5": {
-       "broken": false,
-       "foot_N": 352.6,
-       "stroke_used": 0.24,
-       "member": "CH-HB"
-      },
-      "1.0": {
-       "broken": false,
-       "foot_N": 363.0,
-       "stroke_used": 0.6,
-       "member": "CH-HB"
-      },
-      "1.5": {
-       "broken": false,
-       "foot_N": 448.0,
-       "stroke_used": 0.85,
-       "member": "CH-HB"
-      }
-     }
+     "worst": 193.4,
+     "flat": 366.6,
+     "tilt": 324.7,
+     "one_foot": 193.4,
+     "worst_case": "one foot UB5 tilt 30",
+     "worst_where": "moment_i: R0-M5",
+     "drops": {},
+     "model": "v3land, current frame"
     },
     "plain": {
      "worst": 100.2,
@@ -608,82 +529,98 @@
    "drop_coupon_E": {
     "B": {
      "striker_kg": 1.0,
-     "crush_to_heads_mm": 6.5,
+     "crush_to_heads_mm": 6.4,
      "by_height_cm": {
       "5": {
-       "crush_mm": 2.5,
-       "force_N": 363
+       "crush_mm": 1.1,
+       "force_N": 522
       },
       "10": {
-       "crush_mm": 3.7,
-       "force_N": 421
+       "crush_mm": 2.0,
+       "force_N": 561
       },
       "15": {
-       "crush_mm": 4.8,
-       "force_N": 421
+       "crush_mm": 2.8,
+       "force_N": 577
       },
       "20": {
-       "crush_mm": 5.9,
-       "force_N": 621
+       "crush_mm": 3.7,
+       "force_N": 578
       },
       "25": {
-       "crush_mm": 6.4,
-       "force_N": 1314
+       "crush_mm": 4.5,
+       "force_N": 625
       },
-      "30": "bottoms"
-     }
+      "30": {
+       "crush_mm": 5.2,
+       "force_N": 981
+      }
+     },
+     "law": "v3 (shape and infill study, 4 Dec), 0 deg"
     },
     "B_alt": {
      "striker_kg": 1.0,
-     "crush_to_heads_mm": 6.2,
+     "crush_to_heads_mm": 6.4,
      "by_height_cm": {
       "5": {
-       "crush_mm": 1.7,
-       "force_N": 354
+       "crush_mm": 2.4,
+       "force_N": 356
       },
       "10": {
-       "crush_mm": 3.0,
-       "force_N": 372
-      },
-      "15": {
-       "crush_mm": 4.3,
-       "force_N": 372
-      },
-      "20": {
-       "crush_mm": 5.5,
-       "force_N": 528
-      },
-      "25": "bottoms",
-      "30": "bottoms"
-     }
-    },
-    "foam": {
-     "striker_kg": 1.0,
-     "crush_to_heads_mm": 6.5,
-     "by_height_cm": {
-      "5": {
-       "crush_mm": 2.5,
-       "force_N": 364
-      },
-      "10": {
-       "crush_mm": 3.7,
-       "force_N": 422
+       "crush_mm": 3.6,
+       "force_N": 423
       },
       "15": {
        "crush_mm": 4.8,
-       "force_N": 562
+       "force_N": 423
       },
       "20": {
-       "crush_mm": 5.4,
-       "force_N": 1042
+       "crush_mm": 5.8,
+       "force_N": 686
       },
       "25": {
-       "crush_mm": 5.8,
-       "force_N": 1653
+       "crush_mm": 6.3,
+       "force_N": 1355
       },
-      "30": {
-       "crush_mm": 6.0,
-       "force_N": 2324
+      "30": "bottoms"
+     },
+     "law": "v3 (shape and infill study, 4 Dec), 0 deg"
+    },
+    "foam": {
+     "note": "the foam alt is now the 4 Dec column body at 69 %; no foam law in v3: compare it on the rig against the TPU 95A foot (README, foam rule)"
+    }
+   },
+   "labels": {
+    "B": "hex column r14.8 H11.3, 35 %",
+    "B_alt": "hex-core dome R32 H12, 30 % (the v2 pick)"
+   },
+   "land_note": "The two foot rows are the shape and infill study (4 Dec) on the current frame model (v3land, laws at each foot's load angle); the other rows are the v2 study on its branch frame, so compare within a group.",
+   "v3": {
+    "foot": {
+     "pick": "column, honeycomb",
+     "rho": 0.35,
+     "why": "lattice, no wall, honeycomb models a little lighter but it has no wall or top skin (open cell ends on gravel and grass, not modelled); this one is within 5 %",
+     "today": "today: dome, honeycomb",
+     "land_or_crash_F": {
+      "pick": {
+       "worst": 206.2,
+       "flat": 355.2,
+       "tilt": 328.1,
+       "one_foot": 206.2,
+       "worst_case": "one foot UB5 tilt 30",
+       "worst_where": "moment_i: R0-M5",
+       "drops": {},
+       "model": "v3land, current frame"
+      },
+      "today": {
+       "worst": 193.4,
+       "flat": 366.6,
+       "tilt": 324.7,
+       "one_foot": 193.4,
+       "worst_case": "one foot UB5 tilt 30",
+       "worst_where": "moment_i: R0-M5",
+       "drops": {},
+       "model": "v3land, current frame"
       }
      }
     }
