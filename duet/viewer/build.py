@@ -1442,6 +1442,7 @@ DROPPED = ("Carbon (on your stock)",)                                        # t
 
 
 ELEC = ("Overseer electronics on your mounts", "Overseer fit coupons")      # content_elec.py's cards: their own band near the top
+BUMP = ("V2 bumpers",)                                                       # content_bumpers.py's cards: their own band near the top
 
 
 def overnight_block(ov, only=None):
@@ -1452,7 +1453,7 @@ def overnight_block(ov, only=None):
     cards = []
     for g in ov.get("groups") or []:
         t = str(g.get("title", ""))
-        if (not t.startswith(only)) if only else t.startswith(ON_SHOW + DROPPED + ELEC): continue
+        if (not t.startswith(only)) if only else t.startswith(ON_SHOW + DROPPED + ELEC + BUMP): continue
         hs = g.get("headers") or []
         rows = "".join("<tr>" + "".join(f'<td data-l="{T(hs[i] if i < len(hs) else "")}">{("<b>" + T(str(c)) + "</b>") if i == 0 else T(str(c))}</td>'
                                         for i, c in enumerate(r)) + "</tr>" for r in g.get("rows") or [])
@@ -1909,6 +1910,7 @@ def render(metrics, content, mans, cur_mans, cfg, problems, loads=None):
     hd["CARBON"] = carbon_block(content.get("carbon"))
     hd["OVERNIGHT"] = overnight_block(content.get("overnight"))
     hd["ELEC"] = overnight_block(content.get("overnight"), only=ELEC)
+    hd["BUMP"] = overnight_block(content.get("overnight"), only=BUMP)
     hd["PARTS"] = "".join(parts_block(d, mans.get(d["key"]), cur_mans.get(d["key"]), dcs.get(d["key"]) or {}) for d in DRONES)
     def wiring_block(drone, dc):
         rows = dc.get("wiring") or []
