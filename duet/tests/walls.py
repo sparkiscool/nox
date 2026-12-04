@@ -28,7 +28,7 @@ def load(asm_path, frame_path):
             fn = os.path.join(base, "meshes", os.path.basename(p["mesh"]))
         m = trimesh.load(fn, force="mesh")
         if p.get("pose") is not None:                              # a twin's shared file, mirrored into place (4 Dec: without the
-            m.apply_transform(np.asarray(p["pose"], float))        # pose every +y twin sat on its -y twin, the right side bare)
+            m.apply_transform(np.asarray(p["pose"], float))        # pose every -y twin sat on its +y twin, the right side bare)
         v = np.asarray(m.vertices)
         if len(v) > 4000:
             v = v[np.random.default_rng(0).choice(len(v), 4000, replace=False)]

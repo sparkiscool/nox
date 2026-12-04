@@ -1,0 +1,49 @@
+{
+ "default": 1.0,
+ "node": {
+  "M1-B1": 1.2,
+  "T0-B7": 1.1,
+  "T0-B0": 1.5,
+  "B0-B1": 1.5,
+  "B1-B2": 1.5,
+  "T2-B2": 1.5,
+  "B2-B3": 1.5,
+  "B3-B4": 1.5,
+  "M5-B5": 1.2,
+  "T4-B4": 1.5,
+  "B4-B5": 1.5,
+  "B5-B6": 1.5,
+  "T6-B6": 1.5,
+  "T6-B7": 1.1,
+  "B6-B7": 1.5,
+  "B7-B0": 1.5,
+  "P0-B7": 1.5,
+  "P3-B7": 1.5,
+  "P0-B0": 1.4,
+  "P3-B6": 1.4,
+  "P0-B1": 1.2,
+  "P3-B5": 1.2,
+  "P0-CS0": 1.5,
+  "P3-CS3": 1.5
+ },
+ "core": {
+  "B1-CW": 1.4,
+  "B5-CWr": 1.4,
+  "B3-CQ": 1.2,
+  "B3-CQr": 1.2,
+  "P0-CS0": 1.3,
+  "P3-CS3": 1.3
+ },
+ "_about": "Landing gains (step 29, WEIGHT.md 'Landing v2'): per landing-path member, its socket depth over the base depth at its node ends ('node') and its core end ('core'); unlisted members 'default'. duet/tests/landsel.py on step 28's frame (the plain 1.5 x build, band off) with print_down.json's directions, the crash hits on, every tolerance 0 (F)",
+ "_result": {
+  "worst_cm": 60.1,
+  "worst_case": "one foot UB1 tilt 30",
+  "worst_fail": "pullout_i B4-B5",
+  "flat_cm": 132.0,
+  "tilt_min_cm": 119.0,
+  "one_node_min_cm": 129.2,
+  "one_foot_min_cm": 60.1,
+  "tag": "F"
+ },
+ "_below_case": []
+}

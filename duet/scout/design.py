@@ -125,9 +125,13 @@ LADDER = ("slim_nodes", "cage_v2", "light_parts", "cage_tune", "carbon_tube", "f
           "deep_sockets",                                    # Spark 4 Dec: landing v2, deeper landing sockets, PCTG on the landing path (WEIGHT.md "Landing v2")
           "face_domes",                                      # Spark 4 Dec: landing v2, raised faces and full uncut domes on M3 inserts (WEIGHT.md "Landing v2")
           "wall_band",                                       # Spark 4 Dec: the bumper research's wall band at the CG's height
-          "led_strips")                                      # Spark 4 Dec: "we are just going to use lef light strips"
+          "led_strips",                                      # Spark 4 Dec: "we are just going to use lef light strips"
+          "band_off",                                        # 4 Dec (weight; Spark: the damage is from hard landings): the wall band off
+          "landing_gains")                                   # Spark 4 Dec: "more fundfental structural gains" (WEIGHT.md "Landing v2")
 STEPS = set(LADDER[:int(os.environ.get("DUET_LADDER", len(LADDER)))])
 STEPS -= set(filter(None, os.environ.get("DUET_SKIP", "").split(",")))   # DUET_SKIP=<step,...>: a reference row with those steps off
+if "band_off" in STEPS:                            # step 28 (4 Dec, weight, DEFAULT): the step-26 band off (+41 g, 68 rods against the
+    STEPS.discard("wall_band")                     # Scout's 62; with it T4 2.82 to 1.67 m/s, one foot 30 deg 60.1 to 19.5 cm, F); WEIGHT.md "Landing v2"
 if "slim_nodes" in STEPS:                          # the least wall the print rule allows round every socket bore
     P.update(SOCKET_WALL=2.0)
 V2 = "cage_v2" in STEPS
@@ -485,10 +489,18 @@ if LEDSTRIP:
     # behind the Radxa; the core 5 longer than the pack alone needs); the alternative, the pack held at -36 (CG 1.1 aft), does
     # not move the plate past -52 and keeps the clash
     P["CORE_X0"] = -57.0
-if os.environ.get("DUET_LAND_SEL"):                # selective landing depths (a JSON file: {"node": {member: scale}, "core": {...},
-    P["LAND_SEL"] = json.load(open(os.environ["DUET_LAND_SEL"]))   # "default": scale}), from the landing gains search
-if os.environ.get("DUET_ORIENT"):                  # print directions from duet/tests/orient.py's output (its "print_down")
-    P["PRINT_DOWN"] = json.load(open(os.environ["DUET_ORIENT"]))["print_down"]
+# Landing gains (step 29, Spark 4 Dec via the coordinator: "more fundfental structural gains", no annealing; the plain 1.5 x
+# build with the band off, step 28, is the baseline): (1) print directions, the landing-limiting nodes printed so their sockets' loads cross the
+# layers least (duet/tests/orient.py; the pods, and nodes far under their limit or whose support grows, keep the largest flat
+# face down); (2) selective depths, every landing-path socket back to its base depth and deepened 0.1 at a time only where a
+# landing case reads below the baseline's own height for it (duet/tests/landsel.py, with (1) on). Files: land_sel.json,
+# print_down.json; DUET_LAND_SEL / DUET_ORIENT override them
+LAND_GAINS = "landing_gains" in STEPS
+HERE_ = os.path.dirname(os.path.abspath(__file__))
+if LAND_GAINS or os.environ.get("DUET_LAND_SEL"):  # selective landing depths (a JSON file: {"node": {member: scale}, "core": {...},
+    P["LAND_SEL"] = json.load(open(os.environ.get("DUET_LAND_SEL") or os.path.join(HERE_, "land_sel.json")))   # "default": scale})
+if LAND_GAINS or os.environ.get("DUET_ORIENT"):    # print directions from duet/tests/orient.py's output (its "print_down")
+    P["PRINT_DOWN"] = json.load(open(os.environ.get("DUET_ORIENT") or os.path.join(HERE_, "print_down.json")))["print_down"]
 if os.environ.get("DUET_P"):                       # a variant: JSON of P keys to override (experiments only)
     P.update(json.loads(os.environ["DUET_P"]))
 if os.environ.get("DUET_NO_DOMES"):
@@ -1673,6 +1685,10 @@ def socket_finish(D, p):
                             teardrop=bool(flat), axis_off_vertical_deg=round(float(np.degrees(np.arccos(min(1.0, abs(float(np.dot(u, pd))))))), 1),
                             depth=round(mouth - rs, 2), chamfer=CHAMFER, vent=vent, at=[round(float(v), 2) for v in a],
                             axis=[round(float(v), 4) for v in u]))
+        dm_ = D.solids.get(f"dome {name[5:]}") if name.startswith("node ") and FACE else None
+        if dm_ is not None:                      # step 25: the node gives way to its own full dome (a print direction that turns a
+            cuts.append(mf.Manifold(mf.Mesh(vert_properties=np.asarray(dm_.vertices, np.float32),   # teardrop off a collar left
+                                            tri_verts=np.asarray(dm_.faces, np.uint32))))      # 0.6 mm3 of it in dome B0, L29)
         solid = G.diff(G.union([mf.Manifold(mf.Mesh(vert_properties=np.asarray(mesh.vertices, np.float32),
                                                     tri_verts=np.asarray(mesh.faces, np.uint32)))] + pads), cuts)
         # the socket cuts can leave zero-volume slivers (pod 3: 11), which the copy's solid check counts as inner shells: drop them
