@@ -22,10 +22,23 @@ def log(s):
 
 
 def mem_gb():
+    """free memory, GB: the box's MemAvailable, or less where this process's memory cgroup is tighter (the shell jobs of every
+    session on the box share one cgroup, 14.3 GB on 4 Dec; its OOM killer took coreA's and this B1 smoke at once while MemAvailable
+    read 10 GB): the cgroup's limit less its usage, its inactive file cache counted free"""
+    av = 0.0
     for ln in open("/proc/meminfo"):
         if ln.startswith("MemAvailable"):
-            return int(ln.split()[1]) / 1e6
-    return 0.0
+            av = int(ln.split()[1]) / 1e6
+    try:
+        cg = next(ln.split(":", 2)[2].strip() for ln in open("/proc/self/cgroup") if ln.split(":", 2)[1] == "memory")
+        d = "/sys/fs/cgroup/memory" + cg
+        lim = int(open(d + "/memory.limit_in_bytes").read()); use = int(open(d + "/memory.usage_in_bytes").read())
+        ina = next((int(ln.split()[1]) for ln in open(d + "/memory.stat") if ln.startswith("total_inactive_file ")), 0)
+        if lim < 1 << 50:
+            av = min(av, (lim - use + ina) / 1e9)
+    except (OSError, StopIteration, IndexError, ValueError):
+        pass
+    return av
 
 
 def disk_gb():
