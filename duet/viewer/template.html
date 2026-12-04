@@ -162,6 +162,10 @@ footer.band{border-top:1px solid var(--line);font-size:13px;color:var(--mut)}
 .tip{left:0;top:0;pointer-events:none;font-size:13px;background:rgba(13,44,76,.95);border:1px solid var(--line2);padding:4px 8px;border-radius:4px;white-space:nowrap}
 .dv{grid-template-columns:300px minmax(0,1fr)}
 .dstage{height:clamp(380px,58svh,600px)}
+.dans{margin:-8px 0 22px;max-width:70ch;padding:8px 12px;border-left:3px solid var(--sky);background:rgba(143,211,255,.07)}
+.dkey{left:12px;bottom:10px;display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;background:rgba(10,37,64,.8);padding:6px 10px;border-radius:4px;pointer-events:none;max-width:calc(100% - 24px)}
+.dkey span{display:inline-flex;align-items:center;gap:6px}
+.sw.dkw{background:#e9f1f8}.sw.dks{background:#8fd3ff}.sw.dkg{background:#ff5c8a}
 .dchips button{min-width:48px;padding:0 10px}
 .dinfo{font-size:14px}
 .dinfo h3{font-size:17px;margin:0 0 4px}
@@ -288,12 +292,14 @@ th,td{padding:6px 4px}
 <section class="band" id="domeview">
   <div class="wrap">
     <h2>Domes up close</h2>
-    <p class="lede">The foam TPU crush domes on their cage nodes, with the screw that holds each one. A dome that bottoms out hands the rest of the hit to its node, which is how the old nodes cracked. Tap a dome, or pick one from the list, to fly in.</p>
-    <div class="vw dv" aria-label="Domes viewer">
+    <p class="lede">Each foam TPU crush dome on its own, as it prints. A dome that bottoms out hands the rest of the hit to its node, which is how the old nodes cracked. Pick a dome; Cut in half shows its inside.</p>
+    <p class="dans" id="dans">{{DOMEANS}}</p>
+    <div class="vw dv" aria-label="Dome viewer">
       <div class="stage dstage" id="dstage">
-        <button class="ov reset" id="dreset" type="button">All domes</button>
-        <div class="ov hint" id="dhint">Drag to turn, pinch or scroll to zoom, tap a dome.</div>
-        <div class="ov load" id="dload" hidden><div class="lbar"><i id="dlbar"></i></div><div class="ltxt" id="dltxt">Loading the domes</div></div>
+        <button class="ov reset" id="dreset" type="button">Reset view</button>
+        <div class="ov hint" id="dhint">Drag to turn, pinch or scroll to zoom.</div>
+        <div class="ov dkey" id="dkey" hidden><span><i class="sw dkw"></i>Wall</span><span><i class="sw dks"></i>Top and bottom skin</span><span><i class="sw dkg"></i>Gyroid infill</span></div>
+        <div class="ov load" id="dload" hidden><div class="lbar"><i id="dlbar"></i></div><div class="ltxt" id="dltxt">Loading the dome</div></div>
       </div>
       <div class="panel dpanel" id="dpanel">
         <div class="ctl"><span class="cl" id="l-ddrone">Drone</span>
@@ -301,10 +307,15 @@ th,td{padding:6px 4px}
             <button type="button" data-d="scout" aria-pressed="true">Scout</button>
             <button type="button" data-d="overseer" aria-pressed="false">Overseer</button>
           </div></div>
-        <div class="ctl"><span class="cl" id="l-dx">Node</span>
+        <div class="ctl"><span class="cl" id="l-dx">View</span>
           <div class="seg" role="group" aria-labelledby="l-dx" id="segDX">
-            <button type="button" data-x="0" aria-pressed="true">Solid</button>
-            <button type="button" data-x="1" aria-pressed="false">See through</button>
+            <button type="button" data-x="0" aria-pressed="true">Whole</button>
+            <button type="button" data-x="1" aria-pressed="false">Cut in half</button>
+          </div></div>
+        <div class="ctl"><span class="cl" id="l-ds">Screw</span>
+          <div class="seg" role="group" aria-labelledby="l-ds" id="segDS">
+            <button type="button" data-s="0" aria-pressed="true">Off</button>
+            <button type="button" data-s="1" aria-pressed="false">Ghost</button>
           </div></div>
         <div class="ctl wide"><span class="cl" id="l-dl">Dome</span>
           <div class="chips dchips" role="group" aria-labelledby="l-dl" id="dlist"></div></div>
@@ -449,6 +460,131 @@ th,td{padding:6px 4px}
     geo.computeBoundingSphere(); geo.computeBoundingBox();
     return geo;
   }
+  /* the gyroid infill inside a dome, meshed here from its sparse region (each 0.2 mm layer's loops, from domecut.py) so the
+     page carries a few KB a dome instead of the mesh: marching tetrahedra on min(gyroid distance, sparse distance, y), and
+     only the faces on the gyroid (g = 0) kept. Bambu Studio's gyroid: sin x cos y + sin y cos z + sin z cos x in units of s */
+  function gyroidMesh(sp, h) {
+    var lh = sp.lh, s = sp.s, nL = sp.L.length, q = sp.q;
+    var loops = sp.L.map(function (ls) {
+      return ls.map(function (b) { var a = new Int16Array(b64u8(b).buffer), o = new Float32Array(a.length); for (var i = 0; i < a.length; i++) o[i] = a[i] * q; return o; });
+    });
+    var x0 = sp.bb[0] - 2 * h, y0 = -2 * h, z0 = -h;
+    var nx = Math.ceil((sp.bb[1] - sp.bb[0]) / h) + 5, ny = Math.ceil(sp.bb[2] / h) + 5, nz = Math.ceil(nL * lh / h) + 4;
+    var NXY = nx * ny, N = NXY * nz, GD = new Float32Array(N), DS = new Float32Array(N), F = new Float32Array(N);
+    function gyr(x, y, z) {
+      x /= s; y /= s; z /= s;
+      var sx = Math.sin(x), cx = Math.cos(x), sy = Math.sin(y), cy = Math.cos(y), sz = Math.sin(z), cz = Math.cos(z);
+      var g = sx * cy + sy * cz + sz * cx, gx = cx * cy - sz * sx, gy = cy * cz - sx * sy, gz = cz * cx - sy * sz;
+      return g * s / (Math.sqrt(gx * gx + gy * gy + gz * gz) + 1e-9);            // about the distance to the surface, mm
+    }
+    var i, j, k;
+    for (k = 0; k < nz; k++) {
+      var z = z0 + k * h, li = Math.floor(z / lh), L = li >= 0 && li < nL ? loops[li] : null;
+      for (j = 0; j < ny; j++) for (i = 0; i < nx; i++) {
+        var n = i + nx * j + NXY * k, x = x0 + i * h, y = y0 + j * h;
+        if (!L || !L.length || i === 0 || i === nx - 1 || k === 0 || k === nz - 1) { GD[n] = DS[n] = F[n] = -1; continue; }
+        var inside = false, d2 = 1e18;
+        for (var m = 0; m < L.length; m++) {
+          var p = L[m], np = p.length / 2;
+          for (var a = 0, b = np - 1; a < np; b = a++) {
+            var ax = p[a * 2], ay = p[a * 2 + 1], bx = p[b * 2], by = p[b * 2 + 1];
+            if ((ay > y) !== (by > y) && x < (bx - ax) * (y - ay) / (by - ay) + ax) inside = !inside;
+            var ex = bx - ax, ey = by - ay, t = ((x - ax) * ex + (y - ay) * ey) / (ex * ex + ey * ey || 1);
+            t = t < 0 ? 0 : t > 1 ? 1 : t;
+            var dx = ax + t * ex - x, dy = ay + t * ey - y, dd = dx * dx + dy * dy;
+            if (dd < d2) d2 = dd;
+          }
+        }
+        var ds = inside ? Math.sqrt(d2) : -Math.sqrt(d2), gd = gyr(x, y, z);
+        GD[n] = gd; DS[n] = ds; F[n] = Math.min(gd, ds, y);
+      }
+    }
+    var C = [[0, 0, 0], [1, 0, 0], [1, 1, 0], [0, 1, 0], [0, 0, 1], [1, 0, 1], [1, 1, 1], [0, 1, 1]];
+    var OFF = C.map(function (c) { return c[0] + nx * c[1] + NXY * c[2]; });
+    var TET = [[0, 1, 2, 6], [0, 2, 3, 6], [0, 3, 7, 6], [0, 7, 4, 6], [0, 4, 5, 6], [0, 5, 1, 6]];
+    var P = [], I = [], vid = new Map();
+    function pos(n) { var kk = (n / NXY) | 0, r = n - kk * NXY, jj = (r / nx) | 0; return [x0 + (r - jj * nx) * h, y0 + jj * h, z0 + kk * h]; }
+    function ev(a, b) {
+      var key = a < b ? a * N + b : b * N + a, v = vid.get(key);
+      if (v !== undefined) return v;
+      var t = F[a] / (F[a] - F[b]), pa = pos(a), pb = pos(b);
+      v = P.length / 3; P.push(pa[0] + t * (pb[0] - pa[0]), pa[1] + t * (pb[1] - pa[1]), pa[2] + t * (pb[2] - pa[2])); vid.set(key, v);
+      return v;
+    }
+    function tri(a, b, c, ins, outs) {                                           // wound so its normal points out of the solid
+      var A = P.slice(a * 3, a * 3 + 3), B = P.slice(b * 3, b * 3 + 3), Cc = P.slice(c * 3, c * 3 + 3);
+      var ux = B[0] - A[0], uy = B[1] - A[1], uz = B[2] - A[2], wx = Cc[0] - A[0], wy = Cc[1] - A[1], wz = Cc[2] - A[2];
+      var nxv = uy * wz - uz * wy, nyv = uz * wx - ux * wz, nzv = ux * wy - uy * wx;
+      var gi = [0, 0, 0], go = [0, 0, 0];
+      ins.forEach(function (n) { var p = pos(n); gi[0] += p[0] / ins.length; gi[1] += p[1] / ins.length; gi[2] += p[2] / ins.length; });
+      outs.forEach(function (n) { var p = pos(n); go[0] += p[0] / outs.length; go[1] += p[1] / outs.length; go[2] += p[2] / outs.length; });
+      if (nxv * (gi[0] - go[0]) + nyv * (gi[1] - go[1]) + nzv * (gi[2] - go[2]) > 0) I.push(a, c, b); else I.push(a, b, c);
+    }
+    for (k = 0; k < nz - 1; k++) for (j = 0; j < ny - 1; j++) for (i = 0; i < nx - 1; i++) {
+      var base = i + nx * j + NXY * k, any = 0;
+      for (var c8 = 0; c8 < 8; c8++) any |= (F[base + OFF[c8]] > 0 ? 1 : 2);
+      if (any !== 3) continue;                                                    // the surface does not cross this cube
+      for (var tt = 0; tt < 6; tt++) {
+        var T = TET[tt], ins = [], outs = [];
+        for (var e = 0; e < 4; e++) { var g = base + OFF[T[e]]; (F[g] > 0 ? ins : outs).push(g); }
+        if (ins.length === 1) tri(ev(ins[0], outs[0]), ev(ins[0], outs[1]), ev(ins[0], outs[2]), ins, outs);
+        else if (ins.length === 3) tri(ev(outs[0], ins[0]), ev(outs[0], ins[1]), ev(outs[0], ins[2]), ins, outs);
+        else if (ins.length === 2) {
+          var a1 = ev(ins[0], outs[0]), a2 = ev(ins[0], outs[1]), b1 = ev(ins[1], outs[0]), b2 = ev(ins[1], outs[1]);
+          tri(a1, a2, b2, ins, outs); tri(a1, b2, b1, ins, outs);
+        }
+      }
+    }
+    // keep the faces on the gyroid: at each centroid the gyroid is nearer than the sparse region's edge, and off the cut plane
+    function lerp3(A, x, y, z) {
+      var fx = (x - x0) / h, fy = (y - y0) / h, fz = (z - z0) / h;
+      var i0 = Math.max(0, Math.min(nx - 2, Math.floor(fx))), j0 = Math.max(0, Math.min(ny - 2, Math.floor(fy))), k0 = Math.max(0, Math.min(nz - 2, Math.floor(fz)));
+      var u = fx - i0, v = fy - j0, w = fz - k0, b0 = i0 + nx * j0 + NXY * k0;
+      function at(di, dj, dk) { return A[b0 + di + nx * dj + NXY * dk]; }
+      return ((at(0, 0, 0) * (1 - u) + at(1, 0, 0) * u) * (1 - v) + (at(0, 1, 0) * (1 - u) + at(1, 1, 0) * u) * v) * (1 - w)
+           + ((at(0, 0, 1) * (1 - u) + at(1, 0, 1) * u) * (1 - v) + (at(0, 1, 1) * (1 - u) + at(1, 1, 1) * u) * v) * w;
+    }
+    var keep = [];
+    for (var f = 0; f < I.length; f += 3) {
+      var cx = 0, cy = 0, cz = 0;
+      for (var c3 = 0; c3 < 3; c3++) { cx += P[I[f + c3] * 3] / 3; cy += P[I[f + c3] * 3 + 1] / 3; cz += P[I[f + c3] * 3 + 2] / 3; }
+      if (cy > 0.25 * h && Math.abs(gyr(cx, cy, cz)) < Math.abs(lerp3(DS, cx, cy, cz))) keep.push(I[f], I[f + 1], I[f + 2]);
+    }
+    return keep.length ? {P: new Float32Array(P), I: new Uint32Array(keep)} : null;
+  }
+  /* the infill's lines where the cut plane (y = 0) crosses them: in each layer, inside the sparse region, every point within
+     half a line width of that layer's gyroid curve; one rectangle a line a layer, as the slicer stacks them */
+  function infillCut(sp) {
+    var lh = sp.lh, s = sp.s, q = sp.q, hw = sp.w / 2, dx = 0.01, P = [], I = [];
+    sp.L.forEach(function (ls, li) {
+      var xs = [];
+      ls.forEach(function (b) {
+        var a = new Int16Array(b64u8(b).buffer), np = a.length / 2;
+        for (var i = 0, j = np - 1; i < np; j = i++) {
+          var ax = a[i * 2] * q, ay = a[i * 2 + 1] * q, bx = a[j * 2] * q, by = a[j * 2 + 1] * q;
+          if ((ay > 0) !== (by > 0)) xs.push(ax + ay / (ay - by) * (bx - ax));
+        }
+      });
+      xs.sort(function (u, v) { return u - v; });
+      var z = (li + 0.5) * lh, zs = z / s, sz = Math.sin(zs), cz = Math.cos(zs), z0 = li * lh, z1 = z0 + lh;
+      function rect(x0, x1) {
+        var v = P.length / 3;
+        P.push(x0, 0, z0, x1, 0, z0, x1, 0, z1, x0, 0, z1); I.push(v, v + 1, v + 2, v, v + 2, v + 3);
+      }
+      for (var k = 0; k + 1 < xs.length; k += 2) {
+        var start = null;
+        for (var x = xs[k]; x <= xs[k + 1] + 1e-9; x += dx) {
+          var u = x / s, g = Math.sin(u) + sz * Math.cos(u);                    // y = 0: sin x cos 0 + sin 0 cos z + sin z cos x
+          var gx = (Math.cos(u) - sz * Math.sin(u)) / s, gy = cz / s;            // the in-layer gradient
+          var on = Math.abs(g) / (Math.sqrt(gx * gx + gy * gy) + 1e-9) < hw;
+          if (on && start === null) start = x;
+          if (!on && start !== null) { rect(start, x); start = null; }
+        }
+        if (start !== null) rect(start, xs[k + 1]);
+      }
+    });
+    return I.length ? {P: new Float32Array(P), I: new Uint32Array(I)} : null;
+  }
   var miniLoad = false;
   function setLoad(on, text, frac) {
     loadEl.hidden = !on;
@@ -538,9 +674,11 @@ th,td{padding:6px 4px}
   }
   window.addEventListener("hashchange", openTarget); openTarget();
 
-  /* ---------------- domes up close: the list and the panel work from cfg alone; the 3D view starts when the section comes near */
-  var dstate = {drone: "scout", sel: null, xray: false}, domeView = null, domeStarted = false;
+  /* ---------------- domes up close: one dome alone as it prints, whole or cut in half. The list and the panel work from cfg
+     alone; the 3D view starts when the section comes near and loads each dome's file when it is picked */
+  var dstate = {drone: "scout", sel: null, cut: false, screw: false}, domeView = null, domeStarted = false;
   function dcfg() { var d = droneCfg(dstate.drone); return d && d.domes; }
+  function dfirst() { var dm = dcfg(); if (dm && (!dstate.sel || !dm.items[dstate.sel])) dstate.sel = dm.order[0] || null; }
   function dchips() {
     var dm = dcfg(), box = $("dlist"); box.textContent = "";
     if (!dm) return;
@@ -554,11 +692,10 @@ th,td{padding:6px 4px}
     var dm = dcfg(), el = $("dinfo"); el.textContent = "";
     function add(tag, txt, cls) { var e = document.createElement(tag); if (txt != null) e.textContent = txt; if (cls) e.className = cls; el.appendChild(e); return e; }
     if (!dm) { add("p", "No domes for this drone yet.", "muted"); return; }
+    $("dans").textContent = dm.ans || "";
     var it = dstate.sel && dm.items[dstate.sel];
-    if (!it) {
-      if (dm.lede) add("p", dm.lede);
-      add("p", "Pick a dome for its node, size, material, screw and the crash it takes worst.", "muted");
-    } else {
+    if (dm.lede) add("p", dm.lede, "small");
+    if (it) {
       add("h3", it.name + " on " + it.node);
       if (it.u != null) {
         var bar = add("div", null, "sbar"), fill = document.createElement("i");
@@ -575,26 +712,31 @@ th,td{padding:6px 4px}
     add("p", dm.tag, "small muted");
   }
   function dpick(k) {
-    dstate.sel = k || null;
+    dstate.sel = k || null; dfirst();
     pressGroup($("dlist"), "data-k", dstate.sel || "");
-    dinfo(); if (domeView) domeView.select();
+    dinfo(); if (domeView) domeView.show();
   }
   $("segDD").addEventListener("click", function (e) {
     var b = e.target.closest("button"); if (!b) return;
-    dstate.drone = b.getAttribute("data-d"); dstate.sel = null; pressGroup($("segDD"), "data-d", dstate.drone);
-    dchips(); dinfo(); if (domeView) domeView.drone();
+    dstate.drone = b.getAttribute("data-d"); dstate.sel = null; dfirst(); pressGroup($("segDD"), "data-d", dstate.drone);
+    dchips(); dinfo(); if (domeView) domeView.show();
   });
   $("segDX").addEventListener("click", function (e) {
     var b = e.target.closest("button"); if (!b) return;
-    dstate.xray = b.getAttribute("data-x") === "1"; pressGroup($("segDX"), "data-x", dstate.xray ? "1" : "0");
+    dstate.cut = b.getAttribute("data-x") === "1"; pressGroup($("segDX"), "data-x", dstate.cut ? "1" : "0");
+    if (domeView) { domeView.look(); domeView.frame(); }
+  });
+  $("segDS").addEventListener("click", function (e) {
+    var b = e.target.closest("button"); if (!b) return;
+    dstate.screw = b.getAttribute("data-s") === "1"; pressGroup($("segDS"), "data-s", dstate.screw ? "1" : "0");
     if (domeView) domeView.look();
   });
   $("dlist").addEventListener("click", function (e) {
     var b = e.target.closest("button"); if (!b) return;
-    var k = b.getAttribute("data-k"); dpick(k === dstate.sel ? null : k);
+    dpick(b.getAttribute("data-k"));
   });
-  $("dreset").addEventListener("click", function () { dpick(null); });
-  dchips(); dinfo();
+  $("dreset").addEventListener("click", function () { if (domeView) domeView.frame(); });
+  dfirst(); dchips(); dinfo();
 
   function startDomes() {
     if (domeStarted) return;
@@ -625,10 +767,10 @@ th,td{padding:6px 4px}
     r2.outputEncoding = THREE.sRGBEncoding;
     r2.setClearColor(new THREE.Color("#0a2540"), 1);
     dstage.insertBefore(r2.domElement, dstage.firstChild);
-    r2.domElement.setAttribute("aria-label", "3D view of the bumper domes on their cage nodes, with their screws");
+    r2.domElement.setAttribute("aria-label", "3D view of one bumper dome as it prints, whole or cut in half to show its walls, skins and gyroid infill");
     var scene = new THREE.Scene();
-    var cam = new THREE.PerspectiveCamera(30, 1, 1, 20000);
-    cam.up.set(0, 0, 1); cam.position.set(700, -800, 520);
+    var cam = new THREE.PerspectiveCamera(30, 1, 0.5, 2000);
+    cam.up.set(0, 0, 1); cam.position.set(60, -80, 60);
     var controls = new THREE.OrbitControls(cam, r2.domElement);
     controls.enableDamping = true; controls.dampingFactor = 0.14; controls.screenSpacePanning = true;
     controls.rotateSpeed = 0.8; controls.zoomSpeed = 0.9;
@@ -639,114 +781,107 @@ th,td{padding:6px 4px}
     var key = new THREE.DirectionalLight(0xffffff, 1.1); key.position.set(0.7, -0.9, 1.3); scene.add(key);
     var rim = new THREE.DirectionalLight(0x8fd3ff, 0.6); rim.position.set(-1.0, 0.8, 0.35); scene.add(rim);
     var under = new THREE.DirectionalLight(0xffffff, 0.3); under.position.set(-0.2, -0.3, -1); scene.add(under);
-    var pinkLin = lin("#ff5c8a"), up = new THREE.Vector3(0, 1, 0), store = {}, cur = null;
+    var up = new THREE.Vector3(0, 1, 0), cache = {}, cur = null, seq = 0;
+    var CUT = {wall: "#e9f1f8", skin: "#8fd3ff", infill: "#ff5c8a"};          // the legend's swatches
     function mat(col, rough, metal) { return new THREE.MeshStandardMaterial({color: lin(col), roughness: rough, metalness: metal, side: THREE.DoubleSide}); }
     function build(data) {
-      var en = {grp: new THREE.Group(), dome: {}, node: {}, screw: {}, pick: []};
-      data.parts.forEach(function (p) {
-        try {
-          var m = new THREE.Mesh(geomOf(p), mat(p.col, p.role === "dome" ? 0.75 : 0.6, 0.02));
-          m.userData = {k: p.dome, role: p.role};
-          if (p.role === "cage") m.material.color.multiplyScalar(0.75);
-          en.grp.add(m);
-          if (p.role === "dome") { en.dome[p.dome] = m; en.pick.push(m); }
-          else if (p.role === "node") { en.node[p.dome] = m; en.pick.push(m); }
-        } catch (e) { /* one broken mesh never stops the rest */ }
+      var en = {grp: new THREE.Group(), cut: new THREE.Group(), screw: new THREE.Group(), whole: null, data: data};
+      var P = data.parts || {}, col = data.col || "#3a7bd5";
+      function add(name, mt, into) {
+        if (!P[name]) return null;
+        var m = new THREE.Mesh(geomOf(P[name]), mt); m.userData = {part: name}; into.add(m); return m;
+      }
+      en.whole = add("whole", mat(col, 0.75, 0.02), en.grp);
+      add("half", mat(col, 0.75, 0.02), en.cut);
+      ["wall", "skin"].forEach(function (k) {                                 // the cut face: flat colour, like a section drawing
+        add(k, new THREE.MeshBasicMaterial({color: lin(CUT[k]), side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1}), en.cut);
       });
-      var rodMat = mat("#4a5260", 0.4, 0.3);
-      data.rods.forEach(function (r) {
-        var a = new THREE.Vector3(r.e[0], r.e[1], r.e[2]), b = new THREE.Vector3(r.e[3], r.e[4], r.e[5]);
-        var dir = b.clone().sub(a), len = dir.length(); if (len < 0.1) return;
-        var m = new THREE.Mesh(new THREE.CylinderGeometry(r.od / 2, r.od / 2, len, 10, 1, true), rodMat);
-        m.position.copy(a).add(b).multiplyScalar(0.5); m.quaternion.setFromUnitVectors(up, dir.normalize()); en.grp.add(m);
-      });
-      var steel = mat("#c9ced6", 0.35, 0.8), brass = mat("#c8a24a", 0.4, 0.8);
-      data.screws.forEach(function (s) {
-        var g = new THREE.Group(), out = new THREE.Vector3(s.out[0], s.out[1], s.out[2]).normalize(), seat = new THREE.Vector3(s.seat[0], s.seat[1], s.seat[2]);
-        function cyl(r0, r1, h, at, mt, seg) {
-          var m = new THREE.Mesh(new THREE.CylinderGeometry(r0, r1, h, seg || 24), mt);
-          m.position.copy(seat).addScaledVector(out, at); m.quaternion.setFromUnitVectors(up, out); g.add(m);
-        }
+      var s = data.screw, seat = new THREE.Vector3(0, 0, data.zs), out = new THREE.Vector3(0, 0, 1);
+      function ghost(col) { return new THREE.MeshStandardMaterial({color: lin(col), roughness: 0.4, metalness: 0.5, transparent: true, opacity: 0.35, depthWrite: false}); }
+      var steel = ghost("#c9ced6"), brass = ghost("#c8a24a");
+      function cyl(r0, r1, h, at, mt, seg) {
+        var m = new THREE.Mesh(new THREE.CylinderGeometry(r0, r1, h, seg || 24), mt);
+        m.position.copy(seat).addScaledVector(out, at); m.quaternion.setFromUnitVectors(up, out); m.userData = {part: "screw"}; en.screw.add(m);
+      }
+      if (s) {
         cyl(s.wd / 2, s.wd / 2, s.wt, s.wt / 2, steel);                       // washer on the node's boss face
-        cyl(s.hd / 2 * 0.75, s.hd / 2, s.hh, s.wt + s.hh / 2, steel);         // button head, outward
-        cyl(1.0, 1.0, s.sl, s.wt - s.sl / 2, steel, 12);                       // M2 shank, into the node
-        cyl(s.id / 2, s.id / 2, s.il, -s.il / 2, brass, 16);                   // brass insert in the boss
-        g.userData = {out: out}; en.screw[s.dome] = g; en.grp.add(g);
-      });
-      scene.add(en.grp);
+        cyl(s.hd / 2 * 0.75, s.hd / 2, s.hh, s.wt + s.hh / 2, steel);         // button head, up the counterbore
+        cyl(1.0, 1.0, s.sl, s.wt - s.sl / 2, steel, 12);                       // M2 shank, down into the node
+        cyl(s.id / 2, s.id / 2, s.il, -s.il / 2, brass, 16);                   // the node's brass insert
+      }
+      en.screw.renderOrder = 3;
+      en.grp.add(en.cut); en.grp.add(en.screw);
+      en.grp.visible = false; scene.add(en.grp);
       return en;
     }
-    function ensure(drone) {
-      if (store[drone]) return store[drone].ready;
-      var d = droneCfg(drone), dm = d && d.domes;
-      if (!dm) return Promise.resolve(null);
-      var en = store[drone] = {};
-      dload.hidden = false; $("dlbar").parentNode.hidden = true; dltxt.textContent = "Loading the " + d.n + " domes";
+    function load(url) {
+      if (cache[url]) return cache[url];
       var get = function (u) { return fetch(u).then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }); };
-      en.ready = get(dm.f).catch(function () { return get(dm.f.split("?")[0]); }).then(function (data) {
-        var b = build(data); store[drone] = b; b.ready = en.ready; dload.hidden = true; return b;
-      }).catch(function (e) {
-        delete store[drone];
-        dltxt.textContent = "Could not load " + dm.f.split("?")[0] + " (" + e.message + ").";
-        return null;
+      cache[url] = get(url).catch(function () { return get(url.split("?")[0]); }).then(build).catch(function (e) {
+        delete cache[url]; throw e;
       });
-      return en.ready;
+      return cache[url];
+    }
+    function lattice(en) {                                                    // meshed the first time this dome is cut
+      en.lat = true;
+      var sp = en.data.sparse; if (!sp) return;
+      try {                                                                   // the infill's lines on the cut face
+        var dc = infillCut(sp);
+        if (dc) {
+          var g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.BufferAttribute(dc.P, 3)); g.setIndex(new THREE.BufferAttribute(dc.I, 1));
+          var d = new THREE.Mesh(g, new THREE.MeshBasicMaterial({color: lin(CUT.infill), side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2}));
+          d.userData = {part: "infill"}; en.cut.add(d);
+        }
+      } catch (e) { /* the wall and skins still show */ }
+      try {
+        var gm = gyroidMesh(sp, Math.max(0.4, Math.min(0.6, 2 * Math.PI * sp.s / 9)));
+        if (gm) { var m = new THREE.Mesh(creased(gm.P, gm.I, 0.8), mat("#e0507c", 0.6, 0.02)); m.userData = {part: "lattice"}; en.cut.add(m); }
+      } catch (e) { /* the cut face still shows the infill's lines */ }
     }
     function look() {
       if (!cur) return;
-      [cur.dome, cur.node].forEach(function (set) {
-        Object.keys(set).forEach(function (k) {
-          var mt = set[k].material;
-          mt.transparent = dstate.xray; mt.opacity = dstate.xray ? 0.28 : 1; mt.depthWrite = !dstate.xray; mt.needsUpdate = true;
-          set[k].renderOrder = dstate.xray ? 2 : 0;
-          if (set === cur.dome) { mt.emissive.copy(k === dstate.sel ? pinkLin : new THREE.Color(0)); mt.emissiveIntensity = 0.35; }
-        });
-      });
+      if (dstate.cut && !cur.lat) lattice(cur);
+      if (cur.whole) cur.whole.visible = !dstate.cut;
+      cur.cut.visible = dstate.cut; cur.screw.visible = dstate.screw;
+      $("dkey").hidden = !dstate.cut;
       dirty = true;
     }
     function flyTo(t, p, dist) {
-      cam.near = Math.max(0.5, dist / 60); cam.far = dist * 40; cam.updateProjectionMatrix();
+      cam.near = Math.max(0.2, dist / 80); cam.far = dist * 20; cam.updateProjectionMatrix();
       if (reduce) { controls.target.copy(t); cam.position.copy(p); controls.update(); dirty = true; return; }
       fly = {t0: performance.now(), a: controls.target.clone(), b: t.clone(), pa: cam.position.clone(), pb: p.clone()};
       dirty = true;
     }
     function frame() {
       if (!cur) return;
-      var k = dstate.sel, dm = k && cur.dome[k];
-      if (!dm) {
-        var sph = new THREE.Box3().setFromObject(cur.grp).getBoundingSphere(new THREE.Sphere()), R = Math.max(sph.radius, 50);
-        var dist = R / Math.sin(THREE.MathUtils.degToRad(cam.fov / 2)) * (cam.aspect < 1 ? 1.25 / Math.max(cam.aspect, 0.55) : 1.0);
-        flyTo(sph.center, sph.center.clone().addScaledVector(new THREE.Vector3(1, -1.1, 0.72).normalize(), dist), dist);
-        return;
-      }
-      var box = new THREE.Box3().setFromObject(dm), c = box.getCenter(new THREE.Vector3()), r = box.getSize(new THREE.Vector3()).length() / 2;
-      var sc = cur.screw[k], out = sc ? sc.userData.out.clone() : c.clone().normalize();
-      var side = new THREE.Vector3().crossVectors(out, new THREE.Vector3(0, 0, 1));
-      if (side.lengthSq() < 0.01) side.set(1, 0, 0);
-      side.normalize();
-      var dir = out.clone().multiplyScalar(0.7).addScaledVector(side, 0.6).add(new THREE.Vector3(0, 0, 0.2)).normalize();
-      var t = c.clone().addScaledVector(out, -r * 0.45), dist2 = Math.max(70, r * 6.5);
-      flyTo(t, t.clone().addScaledVector(dir, dist2), dist2);
+      var d = cur.data, R = Math.max(d.r, d.top * 0.75), c = new THREE.Vector3(0, 0, d.top * 0.45);
+      var dir = (dstate.cut ? new THREE.Vector3(0.3, -1, 0.42) : new THREE.Vector3(0.8, -1, 0.85)).normalize();
+      var dist = R / Math.sin(THREE.MathUtils.degToRad(cam.fov / 2)) * (cam.aspect < 1 ? 1.15 / Math.max(cam.aspect, 0.5) : 1.05);
+      flyTo(c, c.clone().addScaledVector(dir, dist), dist);
     }
-    function show(drone) {
-      Object.keys(store).forEach(function (k) { if (store[k].grp) store[k].grp.visible = k === drone; });
-      return ensure(drone).then(function (en) {
-        if (drone !== dstate.drone || !en) return;
-        cur = en; en.grp.visible = true; look(); frame();
+    function show() {
+      var dm = dcfg(), k = dstate.sel, it = dm && k && dm.items[k], my = ++seq;
+      if (!it || !it.f) {
+        if (cur) cur.grp.visible = false;
+        cur = null; dload.hidden = false; $("dlbar").parentNode.hidden = true;
+        dltxt.textContent = it ? "No mesh for dome " + k + "." : "No domes for this drone yet.";
+        dirty = true; return;
+      }
+      var slow = setTimeout(function () { if (my === seq) { dload.hidden = false; $("dlbar").parentNode.hidden = true; dltxt.textContent = "Loading dome " + k; } }, 150);
+      load(it.f).then(function (en) {
+        clearTimeout(slow);
+        if (my !== seq) return;                                                 // a newer pick won
+        var was = cur;
+        if (was && was !== en) was.grp.visible = false;
+        cur = en; en.grp.visible = true; en.grp.scale.x = it.mx === -1 ? -1 : 1;  // a mirror pair shares one file
+        dload.hidden = true; look(); frame();
+      }).catch(function (e) {
+        clearTimeout(slow);
+        if (my !== seq) return;
+        dload.hidden = false; $("dlbar").parentNode.hidden = true;
+        dltxt.textContent = "Could not load " + it.f.split("?")[0] + " (" + e.message + ").";
       });
     }
-    var ray = new THREE.Raycaster(), ptr = new THREE.Vector2(), down = null;
-    r2.domElement.addEventListener("pointerdown", function (e) { down = [e.clientX, e.clientY]; });
-    r2.domElement.addEventListener("pointerup", function (e) {
-      if (!down || !cur) return;
-      var dx = e.clientX - down[0], dy = e.clientY - down[1]; down = null;
-      if (dx * dx + dy * dy > 49) return;
-      var r = r2.domElement.getBoundingClientRect();
-      ptr.set((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1);
-      ray.setFromCamera(ptr, cam);
-      var hit = ray.intersectObjects(cur.pick, false)[0];
-      if (hit) dpick(hit.object.userData.k);
-    });
     function size() {
       var w = dstage.clientWidth, h = dstage.clientHeight; if (!w || !h) return;
       r2.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); dirty = true;
@@ -768,12 +903,8 @@ th,td{padding:6px 4px}
       if (moved || dirty) { r2.render(scene, cam); dirty = false; }
     }
     requestAnimationFrame(loop);
-    show(dstate.drone);
-    return {
-      select: function () { look(); frame(); },
-      look: look,
-      drone: function () { cur = null; show(dstate.drone); }
-    };
+    show();
+    return {show: show, look: look, frame: frame};
   }
 
   if (!window.THREE || !THREE.OrbitControls) {

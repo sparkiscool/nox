@@ -11,14 +11,17 @@ Reads
   duet/results/loads_<drone>.json (the Load view; duet/results/loads.py reruns it first when the frame or assembly changed),
   duet/results/<drone>_duet.json (corner hits) and <drone>_domes_study.json (the pick), for the domes panel
 Writes (only under duet/viewer/, plus loads_<drone>.json when stale)
-  site/index.html, site/data/<drone>_<version>.json (meshes), site/data/<drone>_domes.json (domes up close),
-  .cache/ (decimated meshes, safe to delete)
+  site/index.html, site/data/<drone>_<version>.json (meshes), site/data/<drone>_dome_<shape>.json (domes up close),
+  .cache/ (decimated meshes and dome models, safe to delete)
 
 Page: header (viewer with a Load switch, headline figures per drone), Domes up close, What is left to do (still open, the
 carbon cut list, the sizes to measure), then Everything else as closed sections that keep their old anchors.
-Domes file: {"drone", "order": [dome keys], "parts": [{"name", "role" (dome | node | cage), "dome", "col", mesh fields as
-  below}], "rods": [{"n", "e": [ax, ay, az, bx, by, bz], "od"}], "screws": [{"dome", "seat", "out", "wd", "wt", "hd", "hh",
-  "sl", "il", "id"}], "missing"}
+Dome file, one per dome shape, the dome alone in its print frame (z up along the screw, the bed at z = 0, cut plane y = 0):
+  {"drone", "g", "keys" (the domes it draws), "col", "fill", "walls", "cell" (gyroid cell, mm), "layers", "zs" (screw seat z), "top",
+  "r", "screw": {"wd", "wt", "hd", "hh", "sl", "il", "id"}, "cut_mm2", "sparse_mm2", "parts": {"whole", "half", "wall",
+  "skin": mesh fields as below}, "sparse": {"lh", "w", "s", "q", "bb", "L": per layer [base64 int16 loops]}} (the page draws
+  the infill's lines on the cut face and meshes the gyroid inside the sparse loops); the inside is domecut.py's model of the
+  slicer, not the print file.
 
 Mesh file format: {"id", "drone", "version", "label", "tc": thrust centre [x,y,z], "props": [{"c", "r", "a"}],
   "parts": [{"name", "g" (viewer group), "col", "op", "mass", "mat", "note", "tag", "role", "printed",
@@ -1626,8 +1629,13 @@ def load_cfg(L):
             "m": members, "p": parts, "d": domes, "cases": cases}
 
 
-# ---------------------------------------------------------------- domes up close: data/<drone>_domes.json
-DOME_TRIS, DOME_NODE_TRIS, NODE_TRIS = 1600, 2400, 240
+# ---------------------------------------------------------------- domes up close: data/<drone>_dome_<shape>.json
+# Spark 4 Dec: "i literally just want to see the dome" and "are they hollow?": each dome alone in its print frame, whole or cut
+# in half with the inside the slicer lays down (domecut.py, a model for the page; the print files stay solid STLs).
+DOMECUT_VERSION = 3                                      # bump when domecut.py or the budget changes, so the cache is rebuilt
+DOME_BUDGET = dict(t_whole=1600, t_half=1100)
+DOME_PARTS = ("whole", "half", "wall", "skin")
+DOME_NEED = ("whole", "half", "wall")        # a dome file without these cannot show the dome or its cut face
 
 
 def dome_list(man):
@@ -1636,6 +1644,11 @@ def dome_list(man):
     names = {p.get("name"): p for p in man.get("parts") or []}
     out = [(k, names[f"dome {k}"], names[f"node {k}"], g) for k, g in geo.items() if f"dome {k}" in names and f"node {k}" in names]
     return sorted(out, key=lambda r: (r[0][0] != "T", r[0]))
+
+
+def dome_fill(g):
+    """(gyroid infill fraction, walls) of a dome as its assembly gives them"""
+    return num(g.get("rho") if g.get("rho") is not None else g.get("infill")), int(g.get("walls") or 1)
 
 
 def unit(v):
@@ -1667,50 +1680,123 @@ def _pack(V, F):
             "i": b64(F.astype("<u2" if it == 16 else "<u4")), "it": it, "nv": int(len(V)), "nt": int(len(F))}
 
 
-def export_domes(drone, man, path, jobs, use_cache, L):
-    """data/<drone>_domes.json: each dome and the node it sits on (detailed), the other nodes (coarse), every rod, the screws"""
+def _dome_job(args):
+    """one dome shape through domecut.model, cached on its mesh file, pose, screw axis, infill and walls"""
+    src, pose, seat, out, fill, walls, ck = args
+    if ck and os.path.exists(ck):
+        z = np.load(ck)
+        m = {p: (z[p + "_V"].astype(np.float64), z[p + "_F"].astype(np.int64)) for p in DOME_PARTS}
+        m.update(json.loads(str(z["meta"])))
+        return m
+    try:
+        from . import domecut as DC
+    except ImportError:                                   # run as a plain script from duet/viewer
+        import domecut as DC
+    V, F = build_mesh("mesh", src, pose)
+    m = DC.model(V, F, seat, out, fill, walls, **DOME_BUDGET)
+    meta = {k: m[k] for k in ("zs", "top", "r", "cell", "layers", "areas", "sparse_area", "sparse")}
+    if ck:
+        os.makedirs(CACHE, exist_ok=True)
+        tmp = ck + ".tmp.npz"
+        np.savez(tmp, meta=json.dumps(meta), **{p + "_V": m[p][0].astype(np.float32) for p in DOME_PARTS},
+                 **{p + "_F": m[p][1].astype(np.int32) for p in DOME_PARTS})
+        os.replace(tmp, ck)
+    return {**{p: m[p] for p in DOME_PARTS}, **meta}
+
+
+def export_domes(drone, man, path, jobs, use_cache):
+    """data/<drone>_dome_<shape>.json, one per dome shape: the dome alone in its print frame (crown up, the screw on z, the bed
+    at z = 0), its whole mesh and, cut in half on y = 0, its outer surface, the cut face by region and the gyroid inside.
+    Domes printed from one file at one infill share a shape; mx -1 draws the mirror of it.
+    -> ({dome key: {"g", "mx", "f", "b"}}, [files], [domes not drawn])"""
     domes = dome_list(man)
     if not domes: return None
     bases = [os.path.dirname(path), REPO, os.getcwd()]
-    on = {n["name"] for _, _, n, _ in domes}
-    want = [(dp, "dome", k, DOME_TRIS) for k, dp, _, _ in domes] + [(npart, "node", k, DOME_NODE_TRIS) for k, _, npart, _ in domes]
-    want += [(p, "cage", None, NODE_TRIS) for p in man.get("parts") or []
-             if re.fullmatch(r"node \S+", str(p.get("name", ""))) and p["name"] not in on]
-    jobs_in, rows, missing = [], [], []
-    for p, role, k, t in want:
-        kind, detail = geom_source(p, bases)
-        if kind is None: missing.append(p.get("name")); continue
-        ident = detail if kind != "mesh" else [detail, os.path.getmtime(detail), os.path.getsize(detail)]
-        key = hashlib.sha1(json.dumps([kind, ident, p.get("pose")], default=str).encode()).hexdigest()[:20]
-        ck = os.path.join(CACHE, f"m{DECIMATE_VERSION}_{key}_{t}.npz") if use_cache else None
-        jobs_in.append((kind, detail, p.get("pose"), t, ck)); rows.append((p, role, k))
-    if jobs > 1 and len(jobs_in) > 4:
+    pre = drone["key"]
+    for fn in os.listdir(DATA):                            # this build's own earlier dome files: shapes come and go
+        if re.fullmatch(rf"{pre}_dome_\w+\.json|{pre}_domes\.json", fn): os.remove(os.path.join(DATA, fn))
+    shapes, jobs_in, out, missing = {}, [], {}, []
+    for k, dp, _, g in domes:
+        kind, src = geom_source(dp, bases)
+        fill, walls = dome_fill(g); scr = dome_screw(man, k)
+        if kind != "mesh" or not fill or not scr:
+            missing.append(f"dome {k}" + ("" if kind == "mesh" else f" ({src})")); continue
+        det = 1 if np.linalg.det(pose_matrix(dp.get("pose"))[:3, :3]) > 0 else -1
+        sk = (src, round(fill, 4), walls)
+        if sk in shapes:
+            sh = shapes[sk]; sh["keys"].append(k); out[k] = {"g": sh["g"], "mx": det * sh["det"]}; continue
+        ident = [src, os.path.getmtime(src), os.path.getsize(src), dp.get("pose"), scr["seat"], scr["out"], fill, walls,
+                 DOMECUT_VERSION, DOME_BUDGET]
+        key = hashlib.sha1(json.dumps(ident, default=str).encode()).hexdigest()[:20]
+        ck = os.path.join(CACHE, f"dome{DOMECUT_VERSION}_{key}.npz") if use_cache else None
+        shapes[sk] = {"g": k.lower(), "det": det, "keys": [k], "scr": scr, "fill": fill, "walls": walls, "i": len(jobs_in),
+                      "col": display_colour(dp.get("color"), "cage")}
+        jobs_in.append((src, dp.get("pose"), scr["seat"], scr["out"], fill, walls, ck))
+        out[k] = {"g": k.lower(), "mx": 1}
+    if jobs > 1 and len(jobs_in) > 2:
         from multiprocessing import Pool
-        with Pool(jobs) as pool: res = pool.map(_job, jobs_in, chunksize=1)
+        with Pool(min(jobs, len(jobs_in))) as pool: res = pool.map(_dome_job, jobs_in, chunksize=1)
     else:
-        res = [_job(j) for j in jobs_in]
-    parts = [dict(name=str(p["name"]), role=role, dome=k, col=display_colour(p.get("color"), "cage"), **_pack(V, F))
-             for (p, role, k), (V, F, _) in zip(rows, res)]
-    od = {k: v.get("od") for k, v in ((L or {}).get("members") or {}).items()}
-    rods = [{"n": c["name"], "e": [round(float(x), 2) for e in c["ends"] for x in e],
-             "od": od.get(c["name"]) or (6.0 if re.search(r"6 ?x ?4|tube6|t6", str(c.get("section", ""))) else 3.0)}
-            for c in man.get("carbon") or [] if c.get("ends")]
-    screws = [s for s in (dome_screw(man, k) for k, _, _, _ in domes) if s]
-    data = {"drone": drone["key"], "order": [k for k, _, _, _ in domes], "parts": parts, "rods": rods, "screws": screws,
-            "missing": missing}
-    fn = os.path.join(DATA, f"{drone['key']}_domes.json")
-    with open(fn, "w") as f: json.dump(data, f, separators=(",", ":"))
-    log(f"  {drone['key']}_domes: {len(domes)} domes, {len(parts)} meshes ({sum(p['nt'] for p in parts)} tris), {len(rods)} rods, "
-        f"{len(screws)} screws, {len(missing)} missing, {os.path.getsize(fn) / 1024:.0f} KB")
-    return fn, data
+        res = [_dome_job(j) for j in jobs_in]
+    files, ntri = [], 0
+    for sh in shapes.values():
+        m, scr = res[sh["i"]], sh["scr"]
+        data = {"drone": pre, "g": sh["g"], "keys": sh["keys"], "col": sh["col"], "fill": sh["fill"], "walls": sh["walls"],
+                "cell": round(m["cell"], 2), "layers": m["layers"], "zs": round(m["zs"], 3), "top": round(m["top"], 3),
+                "r": round(m["r"], 3), "screw": {k: scr[k] for k in ("wd", "wt", "hd", "hh", "sl", "il", "id")},
+                "cut_mm2": {k: round(v, 2) for k, v in m["areas"].items()}, "sparse_mm2": round(m["sparse_area"], 2),
+                "parts": {p: _pack(*m[p]) for p in DOME_PARTS if len(m[p][1])},
+                "sparse": {k: v for k, v in m["sparse"].items() if k != "loops"}}
+        # each layer's sparse loops as base64 int16 (0.01 mm): the page meshes the gyroid inside them (gyroidMesh)
+        data["sparse"]["L"] = [[b64(np.asarray(lp, "<i2")) for lp in layer] for layer in m["sparse"]["loops"]]
+        ntri += sum(p["nt"] for p in data["parts"].values())
+        fn = os.path.join(DATA, f"{pre}_dome_{sh['g']}.json")
+        with open(fn, "w") as f: json.dump(data, f, separators=(",", ":"))
+        url = f"data/{os.path.basename(fn)}?v=" + hashlib.sha1(open(fn, "rb").read()).hexdigest()[:10]
+        for k in sh["keys"]: out[k].update(f=url, b=os.path.getsize(fn))
+        files.append(fn)
+    log(f"  {pre}_dome_*: {len(out)} domes in {len(files)} shapes, {ntri} tris, {len(missing)} not drawn, "
+        f"{sum(os.path.getsize(f) for f in files) / 1024:.0f} KB")
+    return out, files, missing
 
 
 def _fx(v, d=1):
     return "n/a" if v is None else f"{v:.{d}f}"
 
 
-def dome_info(drone, man, L):
-    """the panel beside the dome viewer: per dome its node, size, material, screw, stroke, worst case and the node's own load"""
+def _pct(f):
+    return f"{f * 100:.0f} %"
+
+
+def dome_answer(man):
+    """Spark asked if the domes are hollow: the one line by the viewer, from this drone's own infill and walls"""
+    ring = {}
+    for k, _, _, g in dome_list(man):
+        f, w = dome_fill(g)
+        ring.setdefault("top" if k.startswith("T") else "bottom", set()).add(f); ring.setdefault("walls", set()).add(w)
+    walls = sorted(ring.pop("walls", {1}))
+    wt = f"{walls[0]} wall" + ("s" if walls[0] != 1 else "") if len(walls) == 1 else f"{walls[0]} to {walls[-1]} walls"
+    fills = {r: sorted(v) for r, v in ring.items() if all(x for x in v)}
+    if len({x for v in fills.values() for x in v}) == 1:
+        ft = _pct(next(iter(fills.values()))[0]) + " in every dome"
+    else:
+        ft = ", ".join(f"{' to '.join(_pct(x) for x in v)} in the {r} ring" for r, v in fills.items())
+    try:
+        from . import domecut as DC
+    except ImportError:                                   # run as a plain script from duet/viewer
+        import domecut as DC
+    return (f"Not hollow. Each dome prints in foaming TPU at {DC.LAYER:g} mm layers with {wt}, {DC.TOP} top and {DC.BOTTOM} "
+            f"bottom layers, and gyroid infill inside ({ft}). Cut in half shows a model of what the slicer lays down; the print "
+            f"file itself is one solid.")
+
+
+def dome_info(drone, man, L, files=None):
+    """the panel beside the dome viewer: per dome its node, size, how it prints, screw, stroke, worst case and the node's load;
+    files: export_domes' {key: {"f", "mx", "b"}} for the viewer"""
+    try:
+        from . import domecut as DC
+    except ImportError:
+        import domecut as DC
     names = {p.get("name"): p for p in man.get("parts") or []}
     rf = os.path.join(REPO, "duet", "results", f"{drone['key']}_duet.json")
     res = json.load(open(rf)) if os.path.exists(rf) else {}
@@ -1723,16 +1809,18 @@ def dome_info(drone, man, L):
     for k, dp, npart, g in dome_list(man):
         R = num(g.get("R")); th = num(g.get("th") if g.get("th") is not None else g.get("theta"))
         proud = num(g.get("proud_node") if g.get("proud_node") is not None else g.get("proud"))
-        fill = num(g.get("rho") if g.get("rho") is not None else g.get("infill")); walls = g.get("walls") or 1
+        fill, walls = dome_fill(g)
         stroke = num(g.get("stroke")); scr = dome_screw(man, k)
         dl = (L or {}).get("domes", {}).get(f"dome {k}") or {}
         nl = (L or {}).get("parts", {}).get(f"node {k}") or {}
         rows = [["Node", f"node {k}, {mat_label(npart) or 'printed'}, {_fx(num(npart.get('mass_g')))} g"],
                 ["Size", f"R {R:g} mm, {th:g} deg half-angle cap, stands {_fx(proud)} mm proud of the node, sunk {_fx(num(g.get('sink')))} mm"
                  if R and th else "not given"],
-                ["Material", "foaming TPU printed unfoamed" + (f", gyroid {fill * 100:.0f} %" if fill else "")
-                 + f", {walls} wall{'s' if walls != 1 else ''}, {_fx(num(g.get('mass') or dp.get('mass_g')))} g"],
-                ["Held by", (f"M2 x {scr['sl']:g} button head down the dome's centre, washer {scr['wd']:g} x {scr['wt']:g}, "
+                ["Prints as", f"foaming TPU printed unfoamed, {_fx(num(g.get('mass') or dp.get('mass_g')))} g: {DC.LAYER:g} mm layers, "
+                              f"{walls} wall{'s' if walls != 1 else ''} {DC.WIDTH:g} wide, {DC.TOP} top and {DC.BOTTOM} bottom layers, "
+                              + (f"gyroid {_pct(fill)} (a cell every {DC.cell(fill):.1f} mm), " if fill else "infill not given, ")
+                              + "crown up on its foot, no supports"],
+                ["Held by", (f"M2 x {scr['sl']:g} button head down the counterbore through its middle, washer {scr['wd']:g} x {scr['wt']:g}, "
                              f"into an M2 brass insert {scr['il']:g} long in the node's boss") if scr else "not given"],
                 ["Crush stroke", f"{_fx(stroke)} mm before it bottoms on the node"]]
         if dl:
@@ -1747,7 +1835,10 @@ def dome_info(drone, man, L):
         if nl:
             ck = re.sub(r"\s*\((\S+)\)$", r" at rod \1", str(nl["check"]))
             rows.append(["Node load", f"{nl['u']:.2f} of its limit ({ck}); the rods into it peak at {nl.get('rods_peak', 0):.2f}"])
-        items[k] = {"name": f"dome {k}", "node": f"node {k}", "u": dl.get("u"), "rows": rows}
+        it = {"name": f"dome {k}", "node": f"node {k}", "u": dl.get("u"), "rows": rows}
+        fx = (files or {}).get(k)
+        if fx and fx.get("f"): it.update(f=fx["f"], mx=fx["mx"], b=fx["b"])
+        items[k] = it
     worst = max(((k, v) for k, v in items.items() if v["u"] is not None), key=lambda kv: kv[1]["u"], default=None)
     lede = []
     if pick: lede.append(f"Picked in the domes study: {pick.get('label')}.")
@@ -1757,8 +1848,9 @@ def dome_info(drone, man, L):
         lede.append(f"Hardest worked: dome {worst[0]} uses {dl['u'] * 100:.0f} % of its stroke in the "
                     f"{cl} ({_fx(dl.get('force_N'), 0)} N)"
                     + (", so it bottoms and the node takes the rest." if dl["u"] >= 0.98 else "."))
-    return {"items": items, "order": [k for k, _, _, _ in dome_list(man)], "lede": " ".join(lede),
-            "tag": "E: frame model on CAD geometry; the crush law is an estimate until one dome is drop tested."}
+    return {"items": items, "order": [k for k, _, _, _ in dome_list(man)], "lede": " ".join(lede), "ans": dome_answer(man),
+            "tag": "E: frame model on CAD geometry; the crush law is an estimate until one dome is drop tested. The inside is "
+                   "a model of the slicer's walls, skins and gyroid, not a scan."}
 
 
 def render(metrics, content, mans, cur_mans, cfg, problems, loads=None):
@@ -1835,6 +1927,7 @@ def render(metrics, content, mans, cur_mans, cfg, problems, loads=None):
     upd = content.get("updated") or ""
     hd["UPDATED"] = T(nice_time(upd)) if upd else "not given"
     hd["BUILT"] = T(nice_time(time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())))
+    hd["DOMEANS"] = T(next((d["domes"].get("ans") for d in cfg["drones"] if d.get("domes")), ""))
     hd["CFG"] = json.dumps(cfg, separators=(",", ":")).replace("</", "<\\/")
     tpl = open(os.path.join(HERE, "template.html")).read()
     for k, v in hd.items():
@@ -1871,13 +1964,21 @@ def check(site=None):
             dm = d.get("domes")
             if d["v"].get("duet") and not dm: ok = False; log(f"  FAIL {d['k']}: no domes viewer data")
             if dm:
-                fp = os.path.join(site, dm["f"].split("?")[0])
-                if not os.path.exists(fp): ok = False; log(f"  FAIL cfg points at a missing {dm['f']}")
-                else:
+                lost, shapes, nb = [], set(), 0
+                for k in dm["order"]:
+                    it = dm["items"].get(k) or {}
+                    fp = os.path.join(site, str(it.get("f", "")).split("?")[0])
+                    if not it.get("f") or not os.path.isfile(fp): lost.append(f"{k} (no file)"); continue
                     dd = json.load(open(fp))
-                    lost = [k for k in dm["order"] if not any(q["dome"] == k and q["role"] == "dome" for q in dd["parts"])]
-                    if lost or dd.get("missing"): ok = False; log(f"  FAIL {d['k']} domes viewer: domes {lost} not drawn, meshes missing {dd.get('missing')}")
-                    else: log(f"  ok   {d['k']} domes viewer: {len(dm['order'])} domes, {len(dd['screws'])} screws, {len(dd['rods'])} rods")
+                    gone = [p for p in DOME_NEED if p not in dd.get("parts", {})]
+                    sl = (dd.get("sparse") or {}).get("L") or []
+                    if len(sl) != dd.get("layers") or not any(sl): gone.append("sparse layers")
+                    if any(not (dd.get("sparse") or {}).get(f) for f in ("lh", "w", "s", "q", "bb")): gone.append("sparse fields")
+                    if gone or k not in dd.get("keys", []) or it.get("mx") not in (1, -1): lost.append(f"{k} ({', '.join(gone) or 'keys or mx'})")
+                    if fp not in shapes: shapes.add(fp); nb += os.path.getsize(fp)
+                if lost or dm.get("missing") or not dm.get("ans"):
+                    ok = False; log(f"  FAIL {d['k']} domes viewer: {lost} not drawn, not exported {dm.get('missing')}, answer line {'set' if dm.get('ans') else 'missing'}")
+                else: log(f"  ok   {d['k']} domes viewer: {len(dm['order'])} domes in {len(shapes)} shapes, each whole and cut with its inside, {nb / 1024:.0f} KB")
             ld = d.get("load")
             if d["v"].get("duet") and not ld: ok = False; log(f"  FAIL {d['k']}: no load view data")
             if ld:
@@ -1950,15 +2051,13 @@ def main(argv=None):
                     log(f"  load view: {d['name']} {len(lc['m'])} rods, {len(lc['p'])} printed parts, {len(lc['d'])} domes, "
                         f"range {lc['min']} to {lc['max']}" + (" (STALE)" if lc["stale"] else ""))
                 try:
-                    dx = export_domes(d, man, path, a.jobs, not a.no_cache, L)
+                    dx = export_domes(d, man, path, a.jobs, not a.no_cache)
                 except Exception as e:  # noqa: BLE001
-                    dx = None; log(f"  {d['key']}_domes: FAILED {e!r}"); problems.append(f"{d['name']} domes viewer: export failed.")
+                    dx = None; log(f"  {d['key']}_dome_*: FAILED {e!r}"); problems.append(f"{d['name']} domes viewer: export failed.")
                 if dx:
-                    dfn, ddata = dx
-                    info = dome_info(d, man, L)
-                    entry["domes"] = dict(info, f="data/" + os.path.basename(dfn) + "?v=" + hashlib.sha1(open(dfn, "rb").read()).hexdigest()[:10],
-                                          b=os.path.getsize(dfn))
-                    written.append(dfn)
+                    dfiles, dfns, dmiss = dx
+                    entry["domes"] = dict(dome_info(d, man, L, dfiles), missing=dmiss)
+                    written += dfns
             sha = hashlib.sha1(open(fn, "rb").read()).hexdigest()[:10]       # cache-buster: a republish never shows stale meshes
             entry["v"][version] = {"f": "data/" + os.path.basename(fn) + "?v=" + sha, "b": os.path.getsize(fn), "mass": data["mass_g"],
                                    "label": d["current_label"] if version == "current" else f"{d['name']} Duet",
