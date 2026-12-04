@@ -469,7 +469,8 @@ if FACE:
 BAND = bool(FACE and "wall_band" in STEPS)
 if BAND:
     P["BAND"] = dict(z=float(os.environ.get("DUET_BAND_Z", -16.5)),     # the step-25 build's CG (z -16.3, C)
-                     s_corner=float(os.environ.get("DUET_BAND_S", 30.0)))
+                     s_corner=float(os.environ.get("DUET_BAND_S", 30.0)),
+                     section=os.environ.get("DUET_BAND_SEC"))           # the ring rods' section (None: the cage's 3 mm rod)
 # LED strips (step 27, Spark 4 Dec: "we are just going to use lef light strips"): the four usmile heads and their C-clips give
 # way to one 12 V strip a side, taped along the front diagonal (T0-B7, T6-B7) facing out, as the Overseer's (its elec layout:
 # 8 wide x 100, 12 V 2835 at 60 LED/m cut every 50, 12 g/m, E); the 12 V step-down and the switch stay in their core pockets.
@@ -477,6 +478,14 @@ if BAND:
 LEDSTRIP = "led_strips" in STEPS
 if LEDSTRIP:
     P["LED_STRIP"] = dict(L=100.0, W=8.0, T=2.0, g_per_m=12.0, tape_g=0.5, disc_min=12.0)
+    # the strips take 23 g off the nose (four heads and clips, 26.8 g, to two strips, 3.4 g): balanced to zero the pack would go
+    # 15.5 forward (-46.7 to -31.2) and the core's floor features under it meet the Radxa's rear end (128 mm3) and its drop
+    # clearance falls 12.2 to 5.3. The pack stops at -36 (DEFAULT: the Radxa's rear end 1.8 clear; the CG about 1 mm aft, inside
+    # the 3 mm rule); the alternative, the Radxa and its posts moved forward with the pack, not built (its front end would reach
+    # x 41, past the 12 V step-down's x 33)
+    P["PACK_X_MAX"] = -36.0
+if os.environ.get("DUET_ORIENT"):                  # print directions from duet/tests/orient.py's output (its "print_down")
+    P["PRINT_DOWN"] = json.load(open(os.environ["DUET_ORIENT"]))["print_down"]
 if os.environ.get("DUET_P"):                       # a variant: JSON of P keys to override (experiments only)
     P.update(json.loads(os.environ["DUET_P"]))
 if os.environ.get("DUET_NO_DOMES"):
@@ -861,7 +870,7 @@ def build(p=P, outdir=None):
                 D.shell_chords.append((top, bot))
             ring_.append(w_)
         for a_, b_ in zip(ring_[:-1], ring_[1:]):
-            D.member(a_, b_, p["CAGE_SECTION"], "cage")
+            D.member(a_, b_, p["BAND"].get("section") or p["CAGE_SECTION"], "cage")
         D.extra["wall_band"] = dict(z=zb_, corner_out_mm=s_c, nodes=ring_, open="the front (the camera's cone)",
                                     nodes_at={n: [round(float(v), 2) for v in D.nodes[n]["p"]] for n in ring_})
     # merged groups: every member with both ends in one group is a printed bar of that group's single print
@@ -965,6 +974,14 @@ def build(p=P, outdir=None):
     lens = sorted((float(np.linalg.norm(D.nodes[m["a"]]["p"] - D.nodes[m["b"]]["p"])), m["name"]) for m in D.members
                   if not SECTIONS[m["section"]].get("printed"))                   # carbon only (a merged node's bars are printed)
     D.extra["shortest_members"] = [(round(L, 1), n) for L, n in lens[:4]]
+    if p.get("PRINT_DOWN"):                     # print directions set by the landing orientation search (duet/tests/orient.py)
+        for r_ in D.parts:
+            nm_ = r_["name"]
+            key = nm_[5:] if nm_.startswith("node ") else (f"P{int(nm_.split()[-1]) - 1}" if nm_.startswith("motor pod ") else None)
+            if key in p["PRINT_DOWN"]:
+                r_["print_down"] = [round(float(v), 4) for v in p["PRINT_DOWN"][key]]
+                r_["print_down_from"] = "the landing orientation search (duet/tests/orient.py, F)"
+        D.extra["print_down_set"] = sorted(p["PRINT_DOWN"])
     return D, props, p
 
 
@@ -2686,7 +2703,7 @@ def balanced(p=P, iters=4):
         make_parts(D, props, p)
         m, cg = D.mass_cg()
         mov = sum(r["mass_g"] for r in D.parts if r["group"] == "pack")
-        p["PACK"]["x"] = round(p["PACK"]["x"] - cg[0] * m / mov, 2)
+        p["PACK"]["x"] = round(min(p["PACK"]["x"] - cg[0] * m / mov, p.get("PACK_X_MAX", np.inf)), 2)
     D, props, _ = build(p)
     make_parts(D, props, p)
     return D, props, p
