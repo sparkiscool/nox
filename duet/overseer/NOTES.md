@@ -21,6 +21,110 @@ Tags:
 - **E** estimate
 - **F** frame model
 
+## Electronics layout and fit coupons (Spark 4 Dec)
+
+Spark, 4 Dec 6:42 PM: "let's lay out the electronics first, because I also want to print a coupon to test fit and let's do the
+geometry after that". Every part is mounted the way his own Overseer mounts it (`nox/overseer/core_v4.py`, `core_coupons_v1.py`,
+`core_coupons_v2.py`, `head_mount.py`, read only), arranged round the Duet's core. Rods are untouched (row 27 is the build); rod
+geometry and the node socket sizing wait for the cage baseline research (Spark 03:05Z).
+
+- Layout: `python3 -m duet.overseer.elec_layout` writes `duet/results/overseer_elec_layout.json` and the picture
+  `duet/results/overseer_elec_layout.png` (top, side and front, labelled, the L2 field shaded, core close-ups). All checks pass:
+  every gap >= 2.0 (closest 2.0 power board to cap and cap to switch, 2.6 power board to FC), every part >= 2.0 outside the prop
+  wash (closest Pi 3.1, L2 3.7), cameras and strips out of the L2 field (2.0 and 2.6 deg margin), every prop >= 5 deg under the L2's
+  base plane (highest -6.4 deg), every screw's driver path clear stage by stage (C).
+- Coupons: `python3 -m duet.overseer.elec_coupons` writes `duet/overseer/coupons/` (STLs, `coupons.json`, `README.md`, picture
+  `coupons_sheet.png`). 10 coupons, 66.4 g, about 287 min (E), every one solid check PASS on the exact file, under 180, largest flat
+  face down. The row 27 set (cut from its meshes, `duet/overseer/coupons.py`, now writing to `coupons_row27/`) is retired; its 06
+  XT60W pocket and 07 motor plate are kept (those mounts did not change).
+
+### Every mount: same as his, or changed
+
+| Part | Mount | vs his Overseer | Coupon |
+|---|---|---|---|
+| FC stack (MicoAir743-Lite on the power board) | 4 x M3 x 30 up from under the 3.0 shelf, 3.0 nylon standoff nut, power board, 10 nylon standoffs, FC on grommets, nylon nuts from above | his studs and nuts; **changed**: square to the core (his 45 deg on the S500 slots: PX4 SENS_BOARD_ROT 0), standoffs 10 for the power board's 10 keep-out (stud use 24.2 of 30, 5.8 proud) | 01 |
+| Power board (not on hand) | keep-out 60 x 60 x 10 (E) on the 30.5 pattern | Spark 01:02Z: same mounting, bigger round the edges | 01 (corner posts) |
+| Pi 5 + Active Cooler | Ø7 x 4 posts on a 4 floor, Ø2.2 x 4 pilots, 4 x M2.5 x 5 self-tap from above, ports aft | same; the shelf over it has Ø7 driver holes (his top plate came off) | 02 |
+| 12 V buck | rails and zip ties on the floor ahead of the Pi | same | 08 |
+| 5 V UBEC | rails and zip ties, shelf front bay | same bay; crosswise (his along x) | 08 |
+| ESC cap Ø10 x 20 | tied on the battery leads behind the stack | same | 08 |
+| RadioMaster XR2 | taped and tied beside the stack | same | 08 |
+| Light switch (to buy) | tied on the shelf, lever aft | the Duet's | 08 |
+| MTF-02P flow | his clip v1 (pocket, window, nose notch, flange) on 2 x M3 x 10 into Ruthex inserts in Ø12 x 6.5 bosses | same; bosses on the Duet floor's front at (58, +-17) | 05, 05b |
+| Unitree L2 | Ø16 x 11 bosses on Ø51 at 22.5 deg, 5 pad, Ø3.4, Ø9 counterbores, M3 x 10 from behind, tilt 15, roll 180 | same seat; **changed**: base 60 behind row 27's, at (231.85, 0, -20) C | 04 |
+| Cameras (3 x DECXIN 2633V2) | 4 M2.5 heat-set inserts in Ø12 x 8 bosses on 28 x 28, Ø3.2 x 6 blind, screws from the front | his bosses and inserts (row 27 used self-tap posts); **changed**: the side pair 41 back along the L2's axis, out of its field | 03 |
+| Pack XT60W | sleeve pocket | unchanged from row 27 | 06 |
+| Motors X2216 | plate, 4 x M3 x 6 | unchanged | 07 |
+| Lights | plain 12 V LED strips on the two front diagonals | **changed** (Spark 02:51Z): strips in place of the 4 LED heads and 2 clips | none (adhesive backing) |
+| Node sockets | slide-in, bores 6.2 / 3.2, 0.6 lead-in, Ø1.0 air escape at the floor, no injection port | Spark 6:50 PM | 09 |
+
+### Decisions (DEFAULT, each with its alternative)
+
+- **Shelf packing.** The 60 x 60 power board fills the shelf, so the UBEC goes crosswise in the shelf's front bay, the buck to the
+  floor ahead of the Pi (his level), the cap, RX and switch behind the stack. Alternative: a bigger shelf (its corners already
+  need chamfers to stay out of the front props' wash, so it grows aft and the CG moves with it).
+- **Stack square, not 45 deg.** No S500 slots to follow; PX4 SENS_BOARD_ROT 0. Alternative: his 45 deg (the corners then reach
+  42.4 from the centre and hit the UBEC bay).
+- **FC standoffs 10** (his 4.3 gap would put the FC 0.6 into the power board's 10 keep-out). Alternative: measure the board and go
+  back toward his gap; the stud has 5.8 to spare.
+- **Install order.** Studs from below with an L-key before the Pi; the Pi slides in from the side and its screws go through the Ø7
+  driver holes in the shelf before the power board. Alternative: a removable shelf (his top plate), at the cost of 4 more screws.
+- **Lights switching.** 12 V buck -> manual light switch on the shelf -> both strips. Alternative: an FC switched output (PINIO /
+  relay pad), if the MicoAir743-Lite has one, so the radio switches them.
+- **L2 60 back.** As far back as keeps every prop >= 5 deg under its base plane and the head >= 2 outside the wash, so the shortest
+  cage nose closes round it. Alternative: row 27's base with the drone 60 longer.
+- **Camera bosses with heat-set inserts** (his) in place of row 27's self-tap posts. Alternative: row 27's posts (no inserts to buy).
+
+### The L2 inside the cage (Spark 03:09Z)
+
+"I am okay with the lidar getting some of the cage in the view but I need the rods and nodes to be as minimal as possible there ...
+preferably the lidar is fully encased." The L2's base is at (231.85, 0, -20) C, axis (0.966, 0, -0.259) (tilt 15, roll 180, his),
+optical centre (270.5, 0, -30.4). A cage that wholly encloses it must put at least one node in its field: a triangle with every
+node behind the base plane cannot cover straight ahead. The least cage found: a 4-rod pyramid nose (3 mm rods), its ring nodes
+just under the base plane (ring highest -7.4 deg, 11.1 outside the wash, 33.7 to the discs) and one apex node on the axis. Blocked
+share of the field (E, ray model, 8 mm node): 3.1 % with the apex 130 ahead of the optical centre, 2.93 % at 150, against 7.24 %
+on row 27 (measured). A 3-rod nose on a ring 200 across reads 1.6 % but has no room under the roof clear of the wash: the bound.
+The cage research sets the final rods; this is the target to beat.
+
+### Mass and balance
+
+2146.5 g against row 27's 2168.7 (-22.2): LED heads, leads and clips out (-27.4: 4 x 4.0 E, 6.0 E, 2 x 2.69 M), strips in
+(+7.5 E: 8 x 100 a side, 3.8 and 3.7 g), Pi standoffs (-3.6 E: his posts are in the floor), his flow clip in place of row 27's
+flow cup (+1.3 C), the rest moved (C). The light switch (3.0 E) stays. CG (-8.2, 0.01, -54.66) against row 27's
+(1.38, 0.12, -54.31): 9.6 aft, from the L2 and head 60 back. Over the 3 mm balance target: the pack moves forward in the geometry
+step to bring it back (row 27's pack XP is the knob). Row 27's "LED clip right" CG record carried the left clip's +y; mirrored here.
+
+### Bought parts changed (lights)
+
+| Part | Qty | Status | Note |
+|---|---|---|---|
+| 12 V LED strip, 8 wide (E), about 100 a side (E) | 2 | to buy | front diagonals, adhesive backing, 3.8 / 3.7 g (E) |
+| usmile 12 V 1.5 W LED head | 0 (was 4) | on hand, not used | |
+| LED clips (printed) | 0 (was 2) | gone | |
+| light switch, 12 V | 1 | to buy | on the 12 V buck line |
+| zip tie 3.6 wide (E) | 7 (was 9) | CHECK | UBEC 2, buck, RX, cap 2, switch |
+
+### For the rod step (after Spark's go and the baseline)
+
+- Row 27 rods in tool paths (requirements): RC-T1..T6 and RC-CA0..3 over the Pi screws and the FC nuts; HU--RC and HU+-CF on the
+  L2's screws; CML-B1 and CMR-B5 on the camera screws.
+- Socket wall sizing is deferred to the cage baseline; coupon 09 uses the row 27 walls (3.1 / 2.4) to test the slide fit only.
+- Leave room for the bumper dome interface on the nodes; the dome files are not changed.
+
+### Measure (the layout and coupons use estimates)
+
+- Overseer power board: model, outline and height (60 x 60 x 10 held).
+- LED strip: width and length per side (8 x 100 held), its grams.
+- 5 V UBEC, 12 V buck, light switch outlines; the camera board's back parts (3.5 held); zip tie width (3.6 held).
+
+### Open questions for Spark
+
+- ESC placement: the power board in the old 4-in-1's place (a 4-in-1 on it), or a PDB with 4 single ESCs on the arms?
+- Rear camera: the Duet has 3 (left, right, rear), his has 2 beside the L2.
+- Pack: the Duet's two straps with the 5200 (475 g), or his latch slot and his 4S 6000?
+- Side cameras' aim: the Duet's 60 deg yaw out, or his 45?
+- FC to Pi: USB (5 USB users on 4 ports with the 3 cameras and the boot stick) or a UART on the GPIO?
+
 ## Rod rebuild from the loads (row 28, Spark 4 Dec): parked
 
 Spark, 4 Dec 6:42 PM: lay out the electronics and print the fit coupons first, rods after his go. Row 27 stays the build (rebuilt with
@@ -119,7 +223,7 @@ Printed parts whose geometry changed:
 
 Ask (Spark): print coupons for the camera and the body stack to check the fit first, and make every electronic part actually mountable, the Overseer too. Row 23 was the default build until row 27 (Rods back where lighter, above). Drawn parts only, no topology run. Materials unchanged from row 22 (pods PCTG-CF, core PCTG-CF as row 22 had it, nodes and mounts PCTG, domes foaming TPU, 6 x 4 and 3.0 x 1.5 tubes).
 
-- Coupons: `duet/overseer/coupons/` (README there), `python3 -m duet.overseer.coupons`, cut from this build's meshes.
+- Coupons (retired 4 Dec, see Electronics layout and fit coupons): `python3 -m duet.overseer.coupons` now writes `duet/overseer/coupons_row27/`, cut from this build's meshes.
 - Screw probe: `python3 -m duet.overseer.screws duet/overseer/overseer_duet.assembly.json --out duet/results/overseer_screws.json`: every screw's head and washer room, and a straight Ø5 x 60 driver path on its axis with only the parts of the stages before it in place.
 
 ### Every bought part, how it is held
