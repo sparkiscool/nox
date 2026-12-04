@@ -3313,14 +3313,16 @@
   "13 finished sockets (design.py socket_finish) cut: bore, teardrop, lead-in, vent",
   "8 screws: head room and driver path kept out (design.py's screw list)",
   "mirrored about y = 0 (pass 7): drawn 55337 -> 56517 mm3, room and cuts united with their mirrors; 267 mm3 of mirrored interface in a real cut dropped, with 267 mm3 of its real twin",
-  "thin drawn walls (pass 7): 4542 mm3 frozen to bring them to WALL_MIN 2.6 into the room; 4 left: 2.0 mm at [-112.1, -0.0, 2.3] (still thin); 2.0 mm at [-112.1, -0.0, -6.4] (still thin); 1.0 mm at [14.5, 2.7, -11.4] (still thin); 1.12 mm at [-39.3, -12.7, -6.2] (still thin); 1632 shells under 1 mm3 cleaned from the drawn (3.2 mm3 of pockets filled, 0.0 mm3 of specks dropped); 7 thin walls outside the drawn print part cut from the drawn (329 mm3)"
+  "access (pass 8 core strike 3): 12 pockets' ways in kept out (XR2 from above, XR2 antenna window, switch from below, switch lever slot, UBEC from above, UBEC leads out its front, UBEC tie at x -107.0, UBEC tie at x -101.5, 12 V step-down from above, 12 V step-down window, XT60 mating from below, flow drawer from the front), 44795 mm3 of the part's own void, mirrored, less the drawn; 1316 mm3 of held patches grown over them cut from the drawn",
+  "thin drawn walls (pass 7): 4022 mm3 frozen to bring them to WALL_MIN 2.6 into the room; 6 left: 2.0 mm at [-112.1, -0.0, 3.5] (still thin); 2.0 mm at [-112.1, -0.0, -7.5] (still thin); 2.0 mm at [-52.7, -2.6, -2.7] (still thin); 2.0 mm at [-52.7, 2.6, -2.7] (still thin); 1.0 mm at [14.5, 2.7, -11.4] (still thin); 1.12 mm at [-39.3, -12.7, -6.2] (still thin); 1608 shells under 1 mm3 cleaned from the drawn (2.0 mm3 of pockets filled, 0.0 mm3 of specks dropped); 4 thin walls outside the drawn print part cut from the drawn (249 mm3)",
+  "exact mirror (pass 8 core strike 3): drawn, bores, room and keep-outs each its y >= 0 half and that half's mirror, the drawn +0.0 mm3 (4 shells under 1 mm3 cleaned)"
  ],
  "bumper": null,
- "drawn_mm3": 60731.9,
+ "drawn_mm3": 58973.0,
  "env_mm3": 443338.0,
  "v4": true,
- "drawn_net_mm3": 56906.5,
- "room_mm3": 236755.3,
+ "drawn_net_mm3": 55148.0,
+ "room_mm3": 233720.5,
  "centre": true,
  "pair": false,
  "wall_min": 2.6,
@@ -3353,7 +3355,7 @@
     17.3
    ],
    "mm3": 751.8,
-   "room_mm3": 760.5
+   "room_mm3": 744.6
   },
   {
    "at": [
@@ -3370,8 +3372,8 @@
     0.0,
     -9.7
    ],
-   "mm3": 6392.4,
-   "room_mm3": 10347.9
+   "mm3": 6290.3,
+   "room_mm3": 9942.7
   },
   {
    "at": [
@@ -3379,17 +3381,17 @@
     0.0,
     5.0
    ],
-   "mm3": 6771.3,
+   "mm3": 6771.5,
    "room_mm3": 13871.9
   },
   {
    "at": [
     -86.6,
     0.0,
-    -6.9
+    -8.3
    ],
-   "mm3": 11469.9,
-   "room_mm3": 20334.9
+   "mm3": 10663.3,
+   "room_mm3": 19210.0
   },
   {
    "at": [
@@ -3404,12 +3406,12 @@
    "at": [
     -10.2,
     0.0,
-    -16.2
+    -16.7
    ],
-   "mm3": 16798.2,
-   "room_mm3": 76303.1
+   "mm3": 15948.1,
+   "room_mm3": 74811.6
   }
  ],
  "orig_mm3": 65470.3,
- "ref_mm3": 80525.4
+ "ref_mm3": 78767.1
 }

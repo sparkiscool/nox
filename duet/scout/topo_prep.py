@@ -862,6 +862,94 @@ def clean_shells(m, min_mm3=1.0):
     return out, float(-vol[small & (vol < 0)].sum()), float(vol[small & (vol > 0)].sum()), int(small.sum())
 
 
+ACCESS_REACH = 25.0      # mm: how far a core pocket's way in runs out of it (only the drawn part's own void in that path is kept out)
+
+
+def access_keep(S, D, orig):
+    """pass 8 core strike 3 (4 Dec): each core pocket's way in kept out, not only the pocket (design.py's interfaces give the pocket
+    boxes alone). The core g200 build roofed the XR2's open-top sleeve and sealed it (the build fills a sealed cut: 2,202 mm3, a
+    15.5 mm lump on a 3.0 neck, the gate's FAIL), sealed the switch's pocket (181 mm3, the second neck), and put 30 to 470 mm3
+    in the UBEC tray's open top, its leads' front end and tie loops, the 12 V step-down's open top and window, and the XR2's
+    antenna window (M, sc_access). Each path is the part's own void (orig) in a box along the way the part goes in, as design.py
+    draws it (core_mounts), united with its y-mirror on the mirrored core, less the drawn interfaces."""
+    ex, R = D.extra, ACCESS_REACH
+    paths = {}
+    if ex.get("xr2_box"):                      # upright in a sleeve, open on top; the tower antenna out a window in its back wall
+        lo, hi = np.asarray(ex["xr2_box"][0], float), np.asarray(ex["xr2_box"][1], float)
+        xa, ya, za, xb, yb, zb = lo[0] - 0.15, lo[1] - 0.15, lo[2], hi[0] + 0.15, hi[1] + 0.15, hi[2] + 0.3
+        paths["XR2 from above"] = ([xa, ya, zb], [xb, yb, zb + R])
+        paths["XR2 antenna window"] = ([xa - 8.0, ya + 2.0, za + 3.0], [xa + 0.5, yb - 2.0, zb + 3.0])
+    if ex.get("switch_box"):                   # pushed up from below; its lever out the back through a slot
+        lo, hi = np.asarray(ex["switch_box"][0], float), np.asarray(ex["switch_box"][1], float)
+        paths["switch from below"] = ([lo[0], lo[1] - 0.1, lo[2] - R], [hi[0] + 0.1, hi[1] + 0.1, lo[2]])
+        paths["switch lever slot"] = ([lo[0] - 15.0, -1.5, lo[2] - 3.0], [lo[0] + 0.5, 1.5, lo[2] + 3.5])
+    if ex.get("ubec_box"):                     # flat in an open tray: from above, its leads out its front end, two ties under the floor
+        lo, hi = np.asarray(ex["ubec_box"][0], float), np.asarray(ex["ubec_box"][1], float)
+        hw = hi[1] + 0.15
+        paths["UBEC from above"] = ([lo[0], -hw, hi[2]], [hi[0] + 3.0, hw, hi[2] + R])
+        paths["UBEC leads out its front"] = ([hi[0], -hw, lo[2]], [hi[0] + 6.0, hw, hi[2] + 6.0])
+        for xt in (lo[0] + 4.0, lo[0] + 9.5):
+            paths[f"UBEC tie at x {xt:.1f}"] = ([xt - 1.6, -(hw - 1.0), lo[2] - 7.0], [xt + 1.6, hw - 1.0, lo[2] - 2.9])
+    if ex.get("buck_box"):                     # an open-top pocket on the front plate, a window in its front wall
+        lo, hi = np.asarray(ex["buck_box"][0], float), np.asarray(ex["buck_box"][1], float)
+        bx0, bx1 = lo[0] - 0.15, hi[0] + 0.15
+        paths["12 V step-down from above"] = ([bx0, lo[1] - 0.15, hi[2]], [bx1, hi[1] + 0.15, hi[2] + R])
+        paths["12 V step-down window"] = ([bx1 - 0.5, -3.0, lo[2] + 2.0], [bx1 + 9.0, 3.0, hi[2]])
+    xw = ex.get("xt60w")
+    if xw:                                     # the pack's plug mates from below
+        lo, hi = np.asarray(xw["box"][0], float), np.asarray(xw["box"][1], float)
+        paths["XT60 mating from below"] = ([lo[0] - 0.2, lo[1] - 0.2, xw["face_z"] - 40.0], [hi[0] + 0.2, hi[1] + 0.2, xw["face_z"]])
+    fb = ex.get("flow_box")
+    if fb:                                     # the flow sensor's drawer, slid in from the front
+        paths["flow drawer from the front"] = ([fb[1][0], fb[0][1], fb[0][2]], [fb[1][0] + 10.0, fb[1][1], fb[1][2]])
+    if not paths:
+        return 0.0
+    A = U([box(lo, hi) for lo, hi in paths.values()]) - orig
+    if getattr(S, "sym", False):
+        mo = orig.mirror([0.0, 1.0, 0.0])
+        Ab = U([A - mo, A.mirror([0.0, 1.0, 0.0]) - orig])        # void on both sides: the drawn may not fill it
+        A = U([A, A.mirror([0.0, 1.0, 0.0])])
+    else:
+        Ab = A
+    # a held part's patch is the part's material near it grown 2.2 all round (topo_prep_big), so it grows over the pocket's mouth:
+    # the XR2's sleeve was roofed by its own patch but a 1.9 mm slit (the drawn's 1.12 mm wall at its top, M). Where the drawn part is
+    # void on both sides, the way in is cut from the drawn too
+    D = U(S.drawn)
+    cut = D ^ Ab
+    S.drawn = [D - Ab]
+    A = A - S.drawn[0]
+    S.keep = [U([U(S.keep), A])]
+    S.notes.append(f"access (pass 8 core strike 3): {len(paths)} pockets' ways in kept out ({', '.join(paths)}), {A.volume():.0f} mm3 of "
+                   f"the part's own void, mirrored, less the drawn; {cut.volume():.0f} mm3 of held patches grown over them cut from the drawn")
+    return float(A.volume())
+
+
+def exact_mirror(S):
+    """pass 8 core strike 3 (4 Dec): the setup exactly mirrored after the wall repair and the shell clean (drawn and cuts were off
+    their mirrors by up to 0.49 / 0.21 mm, M, and the g200 build, from an exactly mirrored layout, came out 2.04 mm off its mirror,
+    a 54 mm3 piece of the FC stack's drawn body kept on one side only): drawn, bores, room and keep-outs each made of their y >= 0
+    half and its mirror (a union with the whole mirror meets the near-coincident faces: the first try ran past 6 GB and the box's OOM
+    killer took it), the keep-outs less the drawn"""
+    mir = lambda m: m.mirror([0.0, 1.0, 0.0])                          # noqa: E731
+    H = box([-1e4, 0.0, -1e4], [1e4, 1e4, 1e4])
+
+    def half(m):
+        h = m ^ H
+        return U([h, mir(h)])
+
+    D = U(S.drawn)
+    Ds, filled, dropped, nsh = clean_shells(half(D))
+    add = float(Ds.volume() - D.volume())
+    S.drawn = [Ds]
+    if S.bores:
+        S.bores = [half(U(S.bores))]
+    S.keep = [half(U(S.keep)) - Ds]
+    S.env = half(S.env)
+    S.notes.append(f"exact mirror (pass 8 core strike 3): drawn, bores, room and keep-outs each its y >= 0 half and that half's mirror, "
+                   f"the drawn {add:+.1f} mm3 ({nsh} shells under 1 mm3 cleaned)")
+    return add
+
+
 BRIDGE_REACH = dict(B3=8.0)   # B3 strike 3 (4 Dec): at reach 4 (142 mm3) its raised face still joined over 8.2 mm2, a neck (M)
 
 
@@ -1220,7 +1308,12 @@ def main():
         if V7 and key != "core":                          # not the core: bridged at 2.5 its drawn took 4.3 cm3 more and the wall
             bridge_gaps(S, orig, reach=BRIDGE_REACH.get(key, 4.0))   # repair 15.6 (4.5 before), drawn 76.1 cm3 over the part's 65.5 (4 Dec)
         if V7 and key == "core":
-            repair_walls(S, orig=orig)
+            import resource
+            pk = lambda: resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1e6      # noqa: E731  GB, peak so far
+            print(f"core: access {access_keep(S, D, orig):.0f} mm3, peak {pk():.2f} GB", flush=True)   # strike 3 (4 Dec): the
+            repair_walls(S, orig=orig)                                                  # pockets' ways in, before the repair
+            print(f"core: wall repair done, peak {pk():.2f} GB", flush=True)
+            print(f"core: exact mirror {exact_mirror(S):+.1f} mm3, peak {pk():.2f} GB", flush=True)
         od = os.path.join(out0, key)
         js = write(S, od)
         to_tm(xf(orig, S.R)).export(os.path.join(od, "orig.stl"))
