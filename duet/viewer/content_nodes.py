@@ -4,11 +4,16 @@ topology so far seems to just grow the base of the node and never webbing around
 one scale, and a cut through its sockets with the fixed bore linings and seat marked), a table of grams (M) and worst index (F),
 and the line on why the old setup only grew the base.
 
-Reads only committed files: each node's setup (duet/<drone>/topo/rodroom/<part>/: orig.stl, drawn.stl, setup.json) and runs
-(rodroom_g100, _g80, _g60: summary.json, <part>_drone.stl). Pictures: PIL only, embedded as PNG data URIs.
+Spark's standing rule (4 Dec, duet/SPEC.md 0: research and a broad tested comparison for each design choice): the card also shows
+the field of room setups ranked on each B1 at equal mass and the same iteration budget (<runs>/<part>/rr_field_rk2.json, written by
+duet/tools/room_rank.py), and the pictures and table follow the pick (<runs>/<part>/rr_pick.json: {"variant", "why", "runs":
+[[folder, label], ...]}); without a pick, the first rod-room runs (rodroom_g100, _g80, _g60).
+
+Reads only committed files: each node's setup (duet/<drone>/topo/<pass>/<part>/: orig.stl, drawn.stl, cuts.stl, setup.json) and runs
+(summary.json, <part>_drone.stl). Pictures: PIL only, embedded as PNG data URIs.
     python3 duet/viewer/content_nodes.py
 """
-import base64, io, json, os
+import base64, html, io, json, os
 import numpy as np
 import trimesh
 from PIL import Image, ImageDraw
@@ -22,6 +27,13 @@ NODES = [  # (drone label, setup dir, runs dir, part, frame json)
     ("Scout", "duet/scout/topo", "runs/duet_scout_topo", "B1", "duet/scout/scout_duet.frame.json"),
 ]
 SCALES = (("g100", "equal mass"), ("g80", "x 0.8"), ("g60", "x 0.6"))
+FIELD = "rr_field_rk2.json"
+VARIANTS = {  # the room setups in the field, in plain words (duet/lib/node_room.py VARIANTS)
+    "base": "lining 2.0, envelope +6, webs", "lin25": "lining 2.5, envelope +6, webs", "lin26": "lining 2.6, envelope +6, webs",
+    "lin30": "lining 3.0, envelope +6, webs", "s_e3": "lining 2.6, envelope +3, webs", "s_e10": "lining 2.6, envelope +10, webs",
+    "s_nowebs": "lining 2.6, envelope +6, no webs", "s_hub45": "lining 2.6, smaller hub, webs",
+    "s_hull": "lining 2.6, one hull round all", "e3": "lining 2.0, envelope +3, webs", "e10": "lining 2.0, envelope +10, webs",
+    "nowebs": "lining 2.0, no webs", "hull": "lining 2.0, one hull round all", "hub45": "lining 2.0, smaller hub"}
 TILE = 230
 BLUE, GREY, FIX, BG = (64, 140, 200), (150, 150, 150), (226, 120, 40), (255, 255, 255)
 
@@ -134,8 +146,44 @@ def label(im, txt):
     return im
 
 
+def pick_of(rdir, part):
+    f = os.path.join(ROOT, rdir, part, "rr_pick.json")
+    return json.load(open(f)) if os.path.exists(f) else None
+
+
+def field_table(drone, sdir, rdir, part):
+    """the field of room setups on this node as an HTML table (the page's own table classes), best worst index first"""
+    f = os.path.join(ROOT, rdir, part, FIELD)
+    if not os.path.exists(f):
+        return "", None
+    F = json.load(open(f))
+    pk = (pick_of(rdir, part) or {}).get("variant")
+    hs = ["Room setup", "Room cm3 (C)", "g (M)", "Worst (F)", "Walls 2 mm", "Iterations", "Stopped"]
+    rows = []
+    for r in sorted(F["rows"], key=lambda r: (r.get("worst") is None, r.get("worst") or 9)):
+        v = r["variant"]
+        try:
+            rr = json.load(open(os.path.join(ROOT, sdir, f"rr_{v}", part, "setup.json"))).get("rod_room") or {}
+        except FileNotFoundError:
+            rr = {}
+        stop = {"grey": "settled", "max_stage": "budget", "time": "time limit"}.get(r.get("stop"), r.get("stop") or "")
+        rows.append([VARIANTS.get(v, v) + (" (pick)" if v == pk else ""), f"{rr.get('room_mm3', 0) / 1000:.1f}" if rr else "",
+                     r.get("mass_g"), r.get("worst"), {True: "pass", False: "fail"}.get(r.get("wall2"), ""),
+                     r.get("its"), stop + (", hurried" if r.get("hurried") else "")])
+    d0 = next((r for r in F["rows"] if r.get("drawn_g")), {})
+    rows.append(["drawn node", "", d0.get("drawn_g"), d0.get("worst_drawn"), "", "", ""])
+    E = html.escape
+    body = "".join("<tr>" + "".join(f'<td data-l="{E(hs[i])}">' + (("<b>" + E(str(c)) + "</b>") if i == 0 else E("" if c is None else str(c)))
+                                    + "</td>" for i, c in enumerate(r)) + "</tr>" for r in rows)
+    tbl = (f'<p style="margin:8px 0 2px"><b>{E(drone)} {E(part)}: every room setup at equal mass, h {F.get("h")} mm, the same '
+           f'iteration budget</b></p><div class="scroll"><table class="up stack"><thead><tr>'
+           + "".join(f'<th scope="col">{E(h)}</th>' for h in hs) + f"</tr></thead><tbody>{body}</tbody></table></div>")
+    return tbl, F
+
+
 def node_picture(drone, sdir, rdir, part, fj):
-    sd = os.path.join(sdir, PAS, part)
+    pk = pick_of(rdir, part)
+    sd = os.path.join(sdir, f"rr_{pk['variant']}" if pk else PAS, part)
     js = json.load(open(os.path.join(ROOT, sd, "setup.json")))
     R = js["R_drone_to_print"]
     drawn = load_drone(os.path.join(sd, "orig.stl"), R)
@@ -152,11 +200,12 @@ def node_picture(drone, sdir, rdir, part, fj):
     n = cut_plane(c, axes)
     e1 = axes[0] - n * float(n @ axes[0]); e1 /= np.linalg.norm(e1)
     meshes = [("drawn", drawn, None)]
-    for tag, nm in SCALES:
-        f = os.path.join(rdir, part, f"{PAS}_{tag}", f"{part}_drone.stl")
-        sm = os.path.join(ROOT, rdir, part, f"{PAS}_{tag}", "summary.json")
+    runs = [tuple(x) for x in pk["runs"]] if pk else [(f"{PAS}_{tag}", f"{tag} ({nm})") for tag, nm in SCALES]
+    for folder, nm in runs:
+        f = os.path.join(rdir, part, folder, f"{part}_drone.stl")
+        sm = os.path.join(ROOT, rdir, part, folder, "summary.json")
         if os.path.exists(os.path.join(ROOT, f)) and os.path.exists(sm):
-            meshes.append((f"{tag} ({nm})", load_drone(f), json.load(open(sm))))
+            meshes.append((nm, load_drone(f), json.load(open(sm))))
     ext = max(float(np.max(np.abs(m.vertices - c))) for _, m, _ in meshes)
     s = 0.46 * TILE / ext
     top = [label(draw_mesh(m, c, n, s, GREY if k == 0 else BLUE), f"{drone} {part}: {nm}") for k, (nm, m, _) in enumerate(meshes)]
@@ -172,8 +221,14 @@ def main():
     C = json.load(open(P))
     ov = C.get("overnight") or {"lede": "", "groups": []}
     ov["groups"] = [g for g in ov.get("groups", []) if str(g.get("title", "")) != TITLE]
-    figs, rows = [], []
+    figs, rows, picks = [], [], []
     for drone, sdir, rdir, part, fj in NODES:
+        tbl, F = field_table(drone, sdir, rdir, part)
+        if tbl:
+            figs.append(tbl)
+        pk = pick_of(rdir, part)
+        if pk:
+            picks.append(f"{drone} {part}: {VARIANTS.get(pk['variant'], pk['variant'])}. {pk.get('why', '')}")
         try:
             png, meshes, js = node_picture(drone, sdir, rdir, part, fj)
         except FileNotFoundError:
@@ -200,9 +255,12 @@ def main():
     card = dict(
         title=TITLE, wide=True, svg="".join(figs),
         text=("Why the old runs only grew the base: each socket's whole collar was fixed, and the room was a thin shell over those "
-              "collars plus a ball at the centre, so there was no room between sockets or round them. Now only a 2 mm lining round "
+              "collars plus a ball at the centre, so there was no room between sockets or round them. Now only a thin lining round "
               "each bore, the seat and the screw bosses are fixed (C); the rest of the node is room round and between the sockets, "
-              "with every rod, prop disc, sensor view and bumper path kept clear. Same loads as before (F)."),
+              "with every rod, prop disc, sensor view (the L2's whole half-space) and bumper path kept clear. Same loads as before "
+              "(F). Printed steel and carbon-tube nodes (Arup, Divergent) fix only the connections and give the rest as one domain; "
+              "the field above tests that against other room setups, each at the drawn node's mass and the same iteration budget, "
+              "so a slow box cuts no run short." + (" Picked: " + " ".join(picks) if picks else "")),
         headers=["Node", "Part", "g (M)", "Worst index (F)", "Solid check", "Taken"], rows=rows,
         note=("Worst index: the highest strength index over the node's own landing and crash cases on the same grid (F); 1 is the "
               "limit, lower is stronger. A run is taken only if it is no weaker than drawn, passes the solid check on the exact file, "

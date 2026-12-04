@@ -2110,12 +2110,14 @@
   "face (z_f 3.5) drawn as built: floor plate, rim, insert bosses; the dome's reaction held on its floor",
   "2 screws: head room and driver path kept out; 2 bosses drawn with their holes as built",
   "rod room: the flow MTF-02P field (40 deg) kept out of the node's room too",
-  "rod room (duet/lib/node_room.py): fixed 8489 mm3 (bore linings 5973, the rest 2516), room 85439 mm3; face / seat / bosses inside the cuts 0.0 mm3"
+  "rod room: the L2's whole field (93 deg from its axis, a half-space; the node's centre 97.5 deg off it) kept out of the node's room",
+  "rod room (duet/lib/node_room.py): fixed 8489 mm3 (bore linings 5973, the rest 2516), room 79756 mm3; face / seat / bosses inside the cuts 0.0 mm3"
  ],
  "bumper": null,
  "drawn_mm3": 8499.0,
  "env_mm3": 115160.7,
  "rod_room": {
+  "variant": "base",
   "lining_mm": 2.0,
   "tear_scout_mm": 0.1,
   "tear_overseer_mm": 0.5,
@@ -2123,6 +2125,8 @@
   "hub_frac": 0.65,
   "hub_min_mm": 9.0,
   "neigh_deg": 120.0,
+  "webs": true,
+  "full_hull": false,
   "sleeve_mm": 0.0,
   "drone": "overseer",
   "fixed_mm3": 8488.9,
@@ -2130,8 +2134,8 @@
   "rest_fixed_mm3": 2515.8,
   "rest_in_cuts_mm3": 0.0,
   "rest_in_bores_mm3": 0.0,
-  "room_mm3": 85439.5,
-  "room_share": 0.91,
+  "room_mm3": 79755.6,
+  "room_share": 0.904,
   "sockets": 8
  },
  "orig_mm3": 13328.3,

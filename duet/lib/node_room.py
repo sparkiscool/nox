@@ -28,6 +28,7 @@ Used by duet/scout/topo_prep.py and duet/overseer/topo_prep.py behind --rod-room
 set up. It swaps four of that module's functions for the run (the collar, the Overseer's socket interfaces, the room, the write),
 each a wrapper round the module's own, so the rest of each setup (cuts, keep-outs, loads, mirror) is the module's.
 """
+import math
 import numpy as np
 
 LINING = 2.0          # DEFAULT: the fixed wall round each bore (the 2.0 wall rule); its floor behind the bore the same
@@ -82,6 +83,40 @@ def set_variant(name, **over):
 
 
 PARAMS = params()
+
+
+L2_OPT_H = 40.0       # E: the L2's optical centre above its base face (duet/tests/l2_field.py OPT_H)
+L2_NEG_DEG = 3.0      # the L2's negative-angle mode: 3 deg below its base plane all round (dimensions.md M; l2_field.py NEG_DEG)
+
+
+def l2_field(A, lo, hi):
+    """the L2's real field as a solid inside the box lo..hi (drone frame; the L2 study, 4 Dec, duet/tests/l2_field.py and
+    l2_members.rays): every direction from the optical centre (the L2 base + 40 along its up axis, tilted by design_params L2 tilt)
+    within 90 + 3 = 93 deg of that axis, i.e. the half-space ahead of the base plane tilted 3 deg back. Built as the box less the
+    87 deg cone behind the optical centre (the cone's facets sit inside the true cone, so the field read here is a hair larger,
+    the safe side). Returns (field, optical centre, axis); field None when the box lies wholly behind the field"""
+    from duet.lib import geom as G
+    L2 = A["design_params"]["L2"]; t = math.radians(L2["tilt"])
+    ax = np.array([math.cos(t), 0.0, -math.sin(t)])
+    O = np.asarray(L2["base"], float) + L2_OPT_H * ax
+    lo = np.asarray(lo, float); hi = np.asarray(hi, float)
+    C = np.array([[x, y, z] for x in (lo[0], hi[0]) for y in (lo[1], hi[1]) for z in (lo[2], hi[2])])
+    B = G.box(lo, hi)
+    depth = float(((O - C) @ ax).max())                 # how far the box reaches behind the optical centre
+    if depth <= 0:
+        return B, O, ax
+    L = depth + 5.0
+    back = G.cyl(O, O - ax * L, 0.001, L * math.tan(math.radians(90.0 - L2_NEG_DEG)), seg=192)
+    f = B - back
+    return (None if f.is_empty() else f), O, ax
+
+
+def l2_angle(A, p):
+    """a point's angle off the L2's axis seen from its optical centre (deg): inside the field at 93 or less"""
+    L2 = A["design_params"]["L2"]; t = math.radians(L2["tilt"])
+    ax = np.array([math.cos(t), 0.0, -math.sin(t)])
+    d = np.asarray(p, float) - (np.asarray(L2["base"], float) + L2_OPT_H * ax)
+    return float(np.degrees(np.arccos(np.clip(d @ ax / np.linalg.norm(d), -1, 1))))
 
 
 def _U(ms):
@@ -231,6 +266,20 @@ def install(mod, drone):
                         _FIELDS.append((f"{o['part']} field ({min(o['half_angle_deg'], 80.0):g} deg)", f))
                     S.keep = [_U(S.keep + [f ^ clip]) - _U(S.drawn)]
                     S.notes.append(f"rod room: the {o['part']} field ({o['half_angle_deg']:g} deg) kept out of the node's room too")
+                # the L2's real field (the L2 study, 4 Dec, via the coordinator): the half-space ahead of its base plane tilted 3 deg
+                # back (93 deg), not main()'s 75 deg cone; the rods from T0 / T7, B0 / B6 and B7 to NA cross the 80 to 93 deg band
+                # the cone leaves open. Kept out of every node's room (an empty piece where the node sits wholly behind it)
+                if "L2" in (A.get("design_params") or {}):
+                    f, O, ax = l2_field(A, bb[:3] - 2, bb[3:] + 2)
+                    nm = f"L2 field ({90 + L2_NEG_DEG:g} deg half-space)"
+                    _FIELDS[:] = [x for x in _FIELDS if x[0] != nm]
+                    if f is not None:
+                        _FIELDS.append((nm, f))
+                        S.keep = [_U(S.keep + [f]) - _U(S.drawn)]
+                        S.notes.append(f"rod room: the L2's whole field (93 deg from its axis, a half-space; the node's centre "
+                                       f"{l2_angle(A, (bb[:3] + bb[3:]) / 2):.1f} deg off it) kept out of the node's room")
+                    else:
+                        _FIELDS.append((nm, G.box([0, 0, 0], [1e-3, 1e-3, 1e-3]).translate([1e6, 1e6, 1e6])))
             return S, orig
         part_setup._rr = True
         mod.part_setup = part_setup

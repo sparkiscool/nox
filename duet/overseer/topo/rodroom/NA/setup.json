@@ -1139,12 +1139,14 @@
  "notes": [
   "support: sock NA-B0 (the largest interface load over the cases)",
   "rod room: the flow MTF-02P field (40 deg) kept out of the node's room too",
+  "rod room: the L2's whole field (93 deg from its axis, a half-space; the node's centre 10.7 deg off it) kept out of the node's room",
   "rod room (duet/lib/node_room.py): fixed 2863 mm3 (bore linings 2863, the rest 0), room 0 mm3; face / seat / bosses inside the cuts 0.0 mm3"
  ],
  "bumper": null,
  "drawn_mm3": 2869.1,
  "env_mm3": 38234.8,
  "rod_room": {
+  "variant": "base",
   "lining_mm": 2.0,
   "tear_scout_mm": 0.1,
   "tear_overseer_mm": 0.5,
@@ -1152,6 +1154,8 @@
   "hub_frac": 0.65,
   "hub_min_mm": 9.0,
   "neigh_deg": 120.0,
+  "webs": true,
+  "full_hull": false,
   "sleeve_mm": 0.0,
   "drone": "overseer",
   "fixed_mm3": 2863.3,
