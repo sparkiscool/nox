@@ -52,8 +52,8 @@ V5 = False               # pass 5 (3 Dec): v4 + the head and cradle from mounts.
 WALL_MIN = 2.6           # DEFAULT pass 4: every drawn collar / ring wall at least this (the 2.0 wall rule, read by solid_check at
 #                          erode 1.0, plus 0.6: a 2.4 wall keeps a 0.4 core there, 1.6 voxels, and parts of it split off)
 RING_MIN = 2.6           # ... and the bumper seat's foot ring under the dome
-CENTRE = ("B3", "B7", "M3", "M7", "R0")   # centre-line parts: symmetrised about y = 0, printed with that plane a grid plane (pass 4)
-PAIRS = ("T0", "T2", "M1", "B0", "B1", "B2", "pod1", "pod2", "LEDL1", "LEDL2")   # one of a left / right pair: the twin is its mirror
+CENTRE = ("B3", "B7", "M3", "M7", "R0", "W3")   # centre-line parts: symmetrised about y = 0, printed with that plane a grid plane (pass 4)
+PAIRS = ("T0", "T2", "M1", "B0", "B1", "B2", "pod1", "pod2", "LEDL1", "LEDL2", "W0", "W1", "W2")   # one of a left / right pair: the twin is its mirror
 SEAT_SUPPORT_T = 2.0    # the dome's crush reaction is held on the seat cells within this of the dome (DEFAULT 3 Dec, seat_face)
 SMALL_TUBE = (3.0, 1.5)
 MAX_THRUST_N = 9.6         # 975 g per motor (duet/results/scout_duet.json T2, E)
@@ -62,7 +62,8 @@ PART_KEYS = dict(T0="node T0", T2="node T2", M1="node M1", M3="node M3", M7="nod
                  B2="node B2", B3="node B3", B7="node B7", pod1="motor pod 1", pod2="motor pod 2", core="core",
                  head="head frame", cradle="camera cradle", R0="node R0")   # step 23: node R0 its own print, node B3 (no rear foot)
 TWINS = {"node T6": "T0", "node T4": "T2", "node M5": "M1", "node B6": "B0", "node B5": "B1", "node B4": "B2",
-         "motor pod 4": "pod1", "motor pod 3": "pod2"}       # y-mirrored instances (the manifest's poses)
+         "motor pod 4": "pod1", "motor pod 3": "pod2",
+         "node W6": "W0", "node W5": "W1", "node W4": "W2"}  # y-mirrored instances (the manifest's poses); W: the wall band (step 26)
 
 
 # ------------------------------------------------------------------------------------------------ geometry helpers
@@ -353,6 +354,28 @@ def bumper_interface(S, G, BU, nd, sp, from_design=False, node_solid=None, ring_
     return S
 
 
+def face_interface(S, G, DS, D, n):
+    """pass 8 (step 25, landing v2): the node's raised face as design.py's face_node draws it (duet/scout/faces.py from
+    duet/bumpers/interface.json v2). Drawn: the pedestal (the face edge, its side and its 45 deg cone in) and the insert's boss,
+    less the dish and the pilot, with the PCTG washer ring on the floor. Cut: the dish and the dome's room (40 out along the
+    axis, inside the dome's keep-out radius: its slide-on path too) and the insert's pilot. Held on the dish cells within
+    SEAT_SUPPORT_T of the dome (the floor and the cone the dome's crush bears on)"""
+    FC, sp = DS.FC, DS.FACE_SPEC
+    c = np.asarray(D.nodes[n]["p"], float); u = DS.cap_dir(n, c)
+    zf = float(D.extra["faces"][n]["z_f"]); keep_r = float(sp["nodes"][n]["dome_keep_out"]["r"])
+    T4 = np.eye(4); T4[:3, :3] = G._rot_z_to(u); T4[:3, 3] = c
+    W = lambda m: m.transform(T4[:3, :])                                  # noqa: E731
+    cuts = [W(x) for x in FC.face_cuts(sp, zf, keep_r)]
+    face = U([G.diff(W(FC.face_add(sp, zf, 3.0)), cuts), W(FC.washer_ring(sp, zf))])
+    S.drawn.append(face)
+    S.bores += cuts
+    dome = to_man(D.solids[f"dome {n}"])
+    S.region("seat", seat_face(G, face, dome))
+    S.support = "seat"
+    S.notes.append(f"raised face (45 deg dish, floor z_f {zf:g}, M3 insert, washer ring) held: the dome's crush on the dish")
+    return S
+
+
 def add_socket_cuts(S, D):
     """design.py's finished sockets on this part (step 19 socket_finish, D.extra['sockets']['list']): each bore (a flat-topped
     teardrop at r + 0.1 where it lies 45 deg or more off the print's vertical), its lead-in and its vent hole as cuts, and the
@@ -553,8 +576,11 @@ def node_setup(DS, D, p, n, cases, keepout):
         socks[other] = S.collar(f"sock {other}", c, u, D.stops[(k, n)], sec["depth"], sec["bore"], sec["wall"],
                                 SMALL_BORE if small else sec["bore"])
     hub_pieces = []
-    bn = bumper_node(DS, D, p, n, socks) if PASS_BUMPER else None
-    if bn:
+    face_ = bool(getattr(DS, "FACE", False)) and n in (D.extra.get("faces") or {})
+    bn = bumper_node(DS, D, p, n, socks) if PASS_BUMPER and not face_ else None
+    if face_:                                                   # step 25: the raised face and its full dome (pass 8)
+        face_interface(S, G, DS, D, n)
+    elif bn:
         BU_, nd_, sp_, fd = bn
         rt = (D.extra.get("seat_ring_t") or {}).get(n)
         own = to_man(D.solids[S.name]) if S.name == f"node {n}" else to_man(D.node_solids[n])   # (the rear foot: its node only)
@@ -970,6 +996,7 @@ def main():
         keys["B3"] = "rear foot B3"
     if V4:                                            # pass 4: the LED clips too (left ones; the right ones are their mirrors)
         keys.update({k: v[0] for k, v in LED_KEYS.items() if v[0] in solids})
+    keys.update({k: f"node {k}" for k in ("W0", "W1", "W2", "W3") if f"node {k}" in solids})   # step 26: the wall band's nodes
     todo = [(k, v) for k, v in keys.items() if not only or k in only]
     for key, name in todo:
         t0 = time.time()

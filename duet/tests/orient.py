@@ -4,7 +4,8 @@ the node). For each printed cage node and pod, the build direction (layer normal
 over the landing check's own cases (duet/tests/landing.py) under the frame model's print-layer rule (frame.py module doc): each
 case is solved once and its member-end forces kept at every state up to its first failure; the layer rule only scales capacities, so a body's
 sockets are re-rated for every candidate direction (4000 on a sphere) at those forces, and the direction with the least
-worst utilisation over all cases wins (a left-right pair takes mirrored directions, scored together). The core and the head
+worst utilisation over all cases wins (a left-right pair takes mirrored directions, scored together; a centre-line body takes one
+in the mirror plane, 720 on that circle, so the drone stays mirror-symmetric between its layers too). The core and the head
 keep theirs (their print is set by their size and faces). Then the landing check runs again with the new directions in the
 frame's print_dirs (the truth: the forces at the new failure points differ). All F.
 
@@ -77,7 +78,12 @@ def optimise(M, rec, bodies, pairs):
             continue
         group = [b] + ([pairs[b]] if pairs.get(b) and pairs[b] != b and pairs[b] in ends else [])
         done.update(group)
+        Dall = D
+        if pairs.get(b) == b:                          # a centre-line body: its direction in the mirror plane (y = 0), so the
+            t_ = np.linspace(0.0, 2 * np.pi, 720, endpoint=False)     # drone stays mirror-symmetric between its layers too (and
+            D = np.stack([np.cos(t_), np.zeros_like(t_), np.sin(t_)], 1)   # topo_prep's centre parts print in that plane)
         worst = np.zeros(len(D)); worst_now = 0.0
+        ew = {}                                        # per socket end: its own worst over the cases, at every direction
         for raw_p, raw_s, raw_m, Vg, Mg, kp0, ks0, km0 in per_case:
             for gi, g in enumerate(group):
                 Dg = D if gi == 0 else D * np.array([1.0, -1.0, 1.0])
@@ -91,10 +97,16 @@ def optimise(M, rec, bodies, pairs):
                     km = F.layer_factor(np.maximum(ca, np.maximum(np.abs(Dg @ mh), np.abs(Dg @ w))), r)
                     u = np.maximum(raw_p[k, e] / kp, np.maximum(raw_s[k, e] / ks, raw_m[k, e] / km))
                     worst = np.maximum(worst, u)
+                    if gi == 0:
+                        ew[(k, e)] = np.maximum(ew.get((k, e), 0.0), u)
         j = int(np.argmin(worst))
         for gi, g in enumerate(group):
             out[g] = (D[j] if gi == 0 else D[j] * np.array([1.0, -1.0, 1.0])).tolist()
             score[g] = dict(worst_util_before=round(float(worst_now), 3), worst_util_after=round(float(worst[j]), 3))
+            if ew:                                     # the most a split node could give: each socket printed in its own best
+                kb, eb = max(ew, key=lambda q: float(ew[q].min()))   # direction (a bound; the halves' joint not counted)
+                score[g].update(split_bound=round(float(ew[(kb, eb)].min()), 3), split_limit=M.members[kb]["name"] + "_" + "ij"[eb])
+        D = Dall
     return out, score
 
 

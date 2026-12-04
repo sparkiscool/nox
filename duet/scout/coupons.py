@@ -199,13 +199,14 @@ def clearance_block(sockets):
     off it (BORE + 0.1 with a flat-topped teardrop, its flat 0.1 over the circle, up; the lead-in; a 1.0 vent through the
     blind end). Raised dots (1.4 across, 0.5 high) on the plate beside each bore count it."""
     depth = {}
-    for od in BARS:
-        ds = sorted(s["depth"] for s in sockets if abs(s["tube_od"] - od) < 0.1)
-        depth[od] = round(float(np.median(ds)), 1) if ds else (12.0 if od < 4 else 18.0)
+    for od in BARS:                                              # landing v2 (step 24, Spark 4 Dec): the deepest socket of each tube
+        ds = sorted(s["depth"] for s in sockets if abs(s["tube_od"] - od) < 0.1)   # (the landing path's, the hardest slide)
+        depth[od] = round(float(max(ds)), 1) if ds else (12.0 if od < 4 else 18.0)
     # plate, walls, between bores, the dots' strip. The plate is 3.5: on a 2.0 plate each lying bar's foot (plate + the 2.0 wall
     # under its bore) splits off at the gate's 2.4 neck depth and hangs on 78 mm2 of plate (81 needed); at 3.5 the plate holds
     # at every neck depth and the bars stand on it whole
-    base_t, wall, gap, mark = 3.5, 2.0, 3.0, 9.0
+    base_t, wall, gap, mark = 3.5, float(getattr(S, "LAND_WALL", 2.0) if getattr(S, "DEEP", False) else 2.0), 3.0, 9.0   # the landing
+    # path's 3.0 wall round its deeper sockets (step 24), as the deepest sockets are built
     pitch = {od: 2 * ((BARS[od] + 6 * STEP + S.BORE_FLAT) / 2 + wall + 0.25) + gap for od in BARS}
     width = max(7 * pitch[od] for od in BARS) + 2.0
     solids, cuts, dots, rows_ = [], [], [], []
@@ -540,16 +541,17 @@ def build_coupons():
                                  dim("carbon tube 6 x 4", "outside diameter (socket bore 6.2)", 6.0, SRC["tube64"], "P"),
                                  dim("carbon tube 3.0 x 1.5", "outside diameter (socket bore 3.2)", 3.0, SRC["tube3"], "spec")]))
 
-    # 11 LED clip (all four are this file or its mirror's twin)
+    # 11 LED clip (all four are this file or its mirror's twin); step 27's LED strips are taped on (NOT_MADE)
     out.append(dict(
         key="led_clip", name="LED clip (whole part)", parent="LED clip left 1", material="pctg",
-        solid=to_mf(part_mesh(rows, "LED clip left 1")),
+        solid=to_mf(part_mesh(rows, "LED clip left 1")) if "LED clip left 1" in rows else None,
         checks="The C-clip snaps onto a 3.0 tube (bore %.2f) and the usmile LED (O11 x 26) pushes into its ring (O11.3, 2.0 "
-               "wall), lens forward; a drop of CA holds it if it turns." % M["leds"]["at"][0]["clip_bore"],
+               "wall), lens forward; a drop of CA holds it if it turns." % ((M.get("leds") or {}).get("at") or [{}])[0].get("clip_bore", 0.0),
         mates="usmile 12 V 1.5 W LED (O11 x 26), 3.0 x 1.5 carbon tube",
         cut="the whole part",
         dims=[dim("usmile LED head light", "O11 x 26, 5 g", 11.0, SRC["maker"] + " (usmile listing)", "E"),
               dim("carbon tube 3.0 x 1.5", "outside diameter", 3.0, SRC["tube3"], "spec")]))
+    out = [c for c in out if c.get("solid") is not None]
 
     # 12 / 13 a bumper node and its dome from this build: the node that the most domes' file is used by
     dome_rows = [r for r in a["parts"] if r["name"].startswith("dome ")]
@@ -559,6 +561,35 @@ def build_coupons():
     fname, nodes_ = max(count.items(), key=lambda kv: len(kv[1]))
     n = nodes_[0]
     g_ = a["domes"][n]
+    if "raised PCTG face" in str(g_.get("kind", "")):          # step 25 (landing v2): the raised face and its full dome
+        from duet.scout import faces as FC
+        fd = FC.dims(FC.spec())
+        out.append(dict(
+            key="bumper_node", name=f"Bumper node {n} (whole part)", parent=f"node {n}", material="pctg",
+            solid=to_mf(part_mesh(rows, f"node {n}")),
+            checks=("Set the Ruthex M3 x 5.7 insert in the %.1f x %g pilot under the dish floor with the iron, flush with the floor. "
+                    "Slide the tubes in dry (by hand) to the bottom of each socket. Set the dome (coupon {#bumper_dome}) in the dish, "
+                    "its hole round the PCTG ring; the 12 x 1 washer and the M3 x 8 button head down the counterbore with a 2.0 key "
+                    "until the washer lands on the ring. No glue." % (fd["PILOT_D"], fd["PILOT_L"])),
+            mates="dome (coupon {#bumper_dome}), M3 x 8 button (ISO 7380), M3 washer 12 x 1, Ruthex M3 x 5.7 insert, 3.0 x 1.5 tubes",
+            cut="the whole part",
+            measured=dict(screw=g_.get("screw"), z_f_mm=g_.get("z_f"), crown_mm=g_.get("crown"), stroke_mm=g_.get("stroke")),
+            dims=[dim("Ruthex M3 x 5.7 heat-set insert", "in a %.1f x %g pilot" % (fd["PILOT_D"], fd["PILOT_L"]), 5.7,
+                      "duet/bumpers/interface.json (on hand, nox/parts-list.md)", "P"),
+                  dim("M3 x 8 button (ISO 7380)", "head O5.7 x 1.65, 2.0 key", 5.7, SRC["hw"], "spec"),
+                  dim("M3 washer 12 x 1", "outside diameter", 12.0, "duet/bumpers/interface.json (E)", "E")]))
+        out.append(dict(
+            key="bumper_dome", name=f"Bumper dome R {g_['R']:g} (as node {n})", parent=f"dome {n}",
+            material=p.get("DOME_MAT", "tpu_foam"), solid=to_mf(part_mesh(rows, f"dome {n}")), mass_printed_g=g_["mass"],
+            checks="Prints crown up on its own flat bottom, every underside at 45 deg, no supports; sits in coupon "
+                   "{#bumper_node}'s dish round its ring.",
+            mates="bumper node (coupon {#bumper_node})",
+            cut=f"the print file itself ({fname}, used by {len(nodes_)} nodes: {', '.join(nodes_)}); a stand-in from the face spec's "
+                "ring numbers until duet/bumpers draws the dome",
+            print_note=f"foaming TPU printed unfoamed (about 190 C), gyroid {100 * g_.get('rho', 0.25):.0f} %: {g_['mass']:.2f} g with "
+                       "its screw, washer and insert (the bumper model, E)",
+            dims=[]))
+        return out, rows, a
     out.append(dict(
         key="bumper_node", name=f"Bumper node {n} (whole part)", parent=f"node {n}", material="pctg",
         solid=to_mf(part_mesh(rows, f"node {n}")),
@@ -585,6 +616,7 @@ def build_coupons():
 
 NOT_MADE = [
     ("Radxa microSD and USB-C", "reached from the -y side over the rail (coupon {#body_stack} shows it); no coupon of their own"),
+    ("LED strips (step 27)", "12 V strips taped along the front diagonal rods (T0-B7, T6-B7); nothing printed holds a strip"),
     ("Leads and ties", "the LEDs', the camera's USB, the SG90's and the UBEC's leads run along rods and the boom on 2.5 mm zip "
      "ties (E): nothing printed to test"),
 ]

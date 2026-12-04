@@ -1379,8 +1379,12 @@ def led_strips(D, p, rod_d):
         Lr = float(np.linalg.norm(pb - pa)); ax = (pb - pa) / Lr
         mid = (pa + pb) / 2; o_ = mid - np.array([0.0, 0.0, -10.0])
         outn = o_ - (o_ @ ax) * ax; outn /= np.linalg.norm(outn); ey = np.cross(outn, ax)
+        k_ = next(k for k, m in enumerate(D.members) if {m["a"], m["b"]} == {k_top, "B7"})
+        dep_ = SECTIONS[D.members[k_]["section"]]["depth"]       # the strip starts past each collar's mouth, 1 clear (the landing
+        stop_ = lambda n_: D.stops.get((k_, n_), D.socket_stops(n_, gap=NODE_KW.get("gap", 3.0)).get(k_, 0.0))   # path's deeper
+        lo_, hi_ = max(15.0, stop_(k_top) + dep_ + 1.0), Lr - max(15.0, stop_("B7") + dep_ + 1.0)                 # collars, step 24)
         best = None
-        for s0 in np.arange(15.0, Lr - LS["L"] - 15.0 + 0.1, 2.5):
+        for s0 in np.arange(lo_, hi_ - LS["L"] + 0.1, 2.5):
             t = np.linspace(s0, s0 + LS["L"], 21)
             pts = np.vstack([pa + np.outer(t, ax) + outn * (rod_d / 2 + h) + ey * w for h in (0.0, LS["T"]) for w in (-LS["W"] / 2, LS["W"] / 2)])
             cam, dd = in_cam(pts), disc_d(pts)
