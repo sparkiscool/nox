@@ -478,12 +478,12 @@ if BAND:
 LEDSTRIP = "led_strips" in STEPS
 if LEDSTRIP:
     P["LED_STRIP"] = dict(L=100.0, W=8.0, T=2.0, g_per_m=12.0, tape_g=0.5, disc_min=12.0)
-    # the strips take 23 g off the nose (four heads and clips, 26.8 g, to two strips, 3.4 g): balanced to zero the pack would go
-    # 15.5 forward (-46.7 to -31.2) and the core's floor features under it meet the Radxa's rear end (128 mm3) and its drop
-    # clearance falls 12.2 to 5.3. The pack stops at -36 (DEFAULT: the Radxa's rear end 1.8 clear; the CG about 1 mm aft, inside
-    # the 3 mm rule); the alternative, the Radxa and its posts moved forward with the pack, not built (its front end would reach
-    # x 41, past the 12 V step-down's x 33)
-    P["PACK_X_MAX"] = -36.0
+    # the strips take 23 g off the nose (four heads and clips, 26.8 g, to two strips, 3.4 g): the balance moves the pack 15.5
+    # forward (-46.7 to -31.2, C) and the core's rear plate with it to its CORE_X0 bound (-52, step 8), where the UBEC tray's
+    # front end (x0 + 13.6) meets the Radxa's rear end (128 mm3). The rear plate now stops at -57 (DEFAULT: the tray's end 1.4
+    # behind the Radxa; the core 5 longer than the pack alone needs); the alternative, the pack held at -36 (CG 1.1 aft), does
+    # not move the plate past -52 and keeps the clash
+    P["CORE_X0"] = -57.0
 if os.environ.get("DUET_LAND_SEL"):                # selective landing depths (a JSON file: {"node": {member: scale}, "core": {...},
     P["LAND_SEL"] = json.load(open(os.environ["DUET_LAND_SEL"]))   # "default": scale}), from the landing gains search
 if os.environ.get("DUET_ORIENT"):                  # print directions from duet/tests/orient.py's output (its "print_down")
