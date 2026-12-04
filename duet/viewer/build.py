@@ -1441,13 +1441,18 @@ ON_SHOW = ("Still open before the full print", "Carbon on your stock")      # ov
 DROPPED = ("Carbon (on your stock)",)                                        # the Scout-only cut list repeats the both-drones card
 
 
-def overnight_block(ov):
-    """the overnight Scout pass (3 Dec): a lede, then cards, each with text, an optional table, list and picture"""
+ELEC = ("Overseer electronics on your mounts", "Overseer fit coupons")      # content_elec.py's cards: their own band near the top
+
+
+def overnight_block(ov, only=None):
+    """the overnight Scout pass (3 Dec): a lede, then cards, each with text, an optional table, list and picture. only: show just
+    the cards whose titles start with one of these (the electronics band), without the lede"""
     if not ov:
         return '<p class="muted">Not done yet.</p>'
     cards = []
     for g in ov.get("groups") or []:
-        if str(g.get("title", "")).startswith(ON_SHOW + DROPPED): continue
+        t = str(g.get("title", ""))
+        if (not t.startswith(only)) if only else t.startswith(ON_SHOW + DROPPED + ELEC): continue
         hs = g.get("headers") or []
         rows = "".join("<tr>" + "".join(f'<td data-l="{T(hs[i] if i < len(hs) else "")}">{("<b>" + T(str(c)) + "</b>") if i == 0 else T(str(c))}</td>'
                                         for i, c in enumerate(r)) + "</tr>" for r in g.get("rows") or [])
@@ -1458,6 +1463,8 @@ def overnight_block(ov):
         cards.append(f'<div class="col"{" style=\"grid-column:1/-1\"" if g.get("wide") else ""}><h3>{T(g["title"])}</h3>{pic}'
                      + (f'<p>{T(g.get("text"))}</p>' if g.get("text") else "") + tbl + (f"<ul>{lst}</ul>" if lst else "")
                      + (f'<p class="muted">{T(g.get("note"))}</p>' if g.get("note") else "") + "</div>")
+    if only:
+        return f'<div class="cols">{"".join(cards)}</div>' if cards else '<p class="muted">Not done yet.</p>'
     return f'<p class="lede">{T(ov.get("lede"))}</p><div class="cols">{"".join(cards)}</div>'
 
 
@@ -1901,6 +1908,7 @@ def render(metrics, content, mans, cur_mans, cfg, problems, loads=None):
     hd["FIXES"] = fixes_block(content.get("fixes"))
     hd["CARBON"] = carbon_block(content.get("carbon"))
     hd["OVERNIGHT"] = overnight_block(content.get("overnight"))
+    hd["ELEC"] = overnight_block(content.get("overnight"), only=ELEC)
     hd["PARTS"] = "".join(parts_block(d, mans.get(d["key"]), cur_mans.get(d["key"]), dcs.get(d["key"]) or {}) for d in DRONES)
     def wiring_block(drone, dc):
         rows = dc.get("wiring") or []
