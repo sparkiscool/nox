@@ -2,36 +2,42 @@
 both drones, keep in mind we need to stay as conpact and lightweight as possible still").
 
 One full uncut TPU dome (or foot) per node on a raised PCTG face beside the socket collars: no slot, no cut-to-fit. The node
-keeps a flat face at z_f over its centre (z along the bumper axis, away from the drone), a shallow cup in it (pocket radius
-R_POCKET, depth H_CUP) whose rim has a 45 deg undercut lip LIP wide: the dome's TPU plug snaps under it (side and peel
-capture), M3 heat-set inserts (Ruthex M3 x 5.7, Ø4.0 x 7 deep, on hand) sit under the floor with a 3.0 wall. The dome's base
-is the rim's top plane z_b = z_f + H_CUP, at least CLEAR over every socket collar inside the dome's footprint (so nothing is
-ever cut out of it). Retention: Scout one M3 through a 12 x 1 washer on a solid TPU shelf, the washer landing on a PCTG ring
-(the stop); Overseer two M3 through a printed PCTG perforated plate captured in the dome (pause and place), its standoffs
-landing on the cup floor. The dome lets go (TPU shears over the washer or plate rim) before the insert pulls out of the node.
-
-Every number here is C (drawn) or E (estimate) unless tagged; the frame of every function: node centre at the origin, z the
-bumper axis.
+keeps a 45 deg dish over its centre (z along the bumper axis, away from the drone): a flat floor at z_f (r <= R_FLOOR) with
+the M3 heat-set inserts (Ruthex M3 x 5.7, on hand) under it at a 3.0 wall, then a 45 deg cone up to the face edge at
+z_b = z_f + 2.0. The dome's underside is the same: flat on the floor, then 45 deg up and out past the face edge (it prints
+crown up on that flat bottom with no supports, and its cone in the dish carries side hits), always at least CLEAR over every
+socket collar inside its footprint. Retention: Scout one M3 through a 12 x 1 washer on a solid TPU shelf, the washer landing
+on a PCTG ring on the floor (the stop); Overseer two M3 through a printed PCTG perforated plate lying on the floor (the stop),
+captured in the dome under a solid TPU cover (pause and place). The dome lets go (TPU shears over the washer or plate rim)
+before the insert pulls out of the node. Every number here is C (drawn) or E (estimate) unless tagged.
 """
 import math
 import numpy as np
 
 from duet.bumpers import drones as DR
 
-# ---- the face (the node workers draw it; C)
-H_CUP = 2.0          # cup depth: floor z_f, rim top z_b
-R_POCKET = 8.2       # pocket radius (the plug is R_POCKET - PLUG_GAP)
-PLUG_GAP = 0.2       # radial clearance plug to pocket
-LIP = 1.0            # the rim's undercut lip, 45 deg underside, overhangs the plug by this
-RIM_WALL = 2.0       # rim wall outside the pocket: face radius R_POCKET + RIM_WALL
+# ---- the face (the node workers draw it; C). A 45 deg dish, not a cup with a lip: the dome prints crown up on its own flat
+# bottom (the bed), so every underside must be 45 deg or steeper; a lip over a plug would need supports under the dome's
+# base. The dome's cone underside in the dish's cone takes side hits in bearing.
+H_CUP = 2.0          # dish rise: floor z_f (flat, r <= R_FLOOR), 45 deg cone up to the face edge at z_b = z_f + H_CUP
+R_FLOOR = dict(scout=6.5, overseer=9.2)       # Scout: the shelf under the 12 mm washer; Overseer: the Ø18 plate lies on it
+R_FACE_D = {k: v + H_CUP for k, v in R_FLOOR.items()}
+R_POCKET, LIP, PLUG_GAP = 8.2, 0.0, 0.2       # (the first spec's cup, 5fb2346d; kept for the face search radius only)
+RIM_WALL = 2.0
 R_FACE = R_POCKET + RIM_WALL
 CLEAR = 0.5          # dome base over any collar or hub inside its footprint
 # ---- inserts (Ruthex M3 x 5.7, nox/parts-list.md: Ø4.0 hole, 7 deep, on hand P)
 PILOT_D, PILOT_L, BOSS_WALL = 4.0, 7.0, 3.0
-FLOOR_OVER_BORE = 2.0  # PCTG between the cup floor and any socket bore under it
-OS_INSERT_X = 5.0      # Overseer: two inserts at +-5.0 on the face (walls r 5 each: they meet on the axis)
+FLOOR_OVER_BORE = 2.0  # PCTG between the floor and any socket bore under it
+OS_INSERT_X = 5.0      # Overseer: two inserts at +-5.0 on every node (one dome and plate for all nodes)
 # ---- the sockets after the research pick (landing path: depth x 1.5, walls 3.0); top nodes keep today's (E)
 NEW_WALL, NEW_DEPTH = 3.0, 1.5
+# ---- retention stacks (C; E for the release)
+SCOUT_STACK = dict(ring_od=8.0, ring_h=2.2, washer=(12.0, 1.0), head=(5.7, 1.65), screw="M3 x 8 button head (ISO 7380)",
+                   shelf=2.4, r_cb=6.5)
+OS_STACK = dict(plate=(18.0, 1.5), cover=3.4, head=(5.7, 1.65), screw="M3 x 8 button head (ISO 7380), two", r_cb=3.5,
+                holes=dict(screw=3.4, rivet=2.0, n_rivet=6, r_rivet=7.2))
+TAU = (3.0, 4.0, 6.0)   # MPa, printed TPU 95A punching shear, halved for stretch-off (low, mid, high; E: research B2, B4)
 
 # ---- domes and feet per ring (C): R sphere, H crown over z_b, a footprint radius (45 deg chamfer down to it), infill
 RINGS = dict(
@@ -81,6 +87,20 @@ def top_within(D, n, rad, new=True, bores=False):
     return z
 
 
+def dome_need(D, n, new=True):
+    """lowest floor z_f at which the dome's underside (flat to R_FLOOR, then 45 deg up and out) keeps CLEAR over every collar
+    inside its footprint and outside the face (inside the face a collar is node PCTG under the dish: only its bore matters,
+    FLOOR_OVER_BORE)"""
+    d = D["name"]; a = RINGS[d][n[0]]["a"] + CLEAR; rf = R_FLOOR[d]
+    need = -np.inf
+    for dv, c, s1, rb, st, dp in collars(D, n, new):
+        P = _cyl_points(dv, c, s1)
+        r = np.hypot(P[:, 0], P[:, 1]); m = (r <= a) & (r > R_FACE_D[d])
+        if m.any():
+            need = max(need, float(np.max(P[m, 2] + CLEAR - np.maximum(0.0, r[m] - rf))))
+    return need
+
+
 def _seg_dist(a0, a1, b0, b1, n=30):
     t = np.linspace(0.0, 1.0, n)[:, None]
     A = a0 + t * (a1 - a0); B = b0 + t * (b1 - b0)
@@ -110,7 +130,7 @@ def candidates(d):
     diameter, 4.5 to 6.0 off the axis, any angle (10 deg steps)"""
     if d == "scout":
         return [[(0.0, 0.0)]]
-    return [_pairs(r, a) for r in (4.5, 5.0, 5.5, 6.0) for a in range(0, 180, 10)]
+    return [_pairs(OS_INSERT_X, a) for a in range(0, 180, 10)]
 
 
 def blocking(D, n, zf, pts, new=True):
@@ -134,8 +154,8 @@ def face(D, n, new=True):
     """the face spec of node n: z_f (cup floor), z_b (rim top, the dome's base), insert positions (local), what set the
     height, the height the dome alone needs and what blocks it"""
     d = D["name"]; ring = RINGS[d][n[0]]
-    zb_dome = top_within(D, n, ring["a"] + CLEAR, new) + CLEAR                     # dome base over every collar
-    zf_floor = top_within(D, n, R_POCKET + 0.5, new, bores=True) + FLOOR_OVER_BORE   # cup floor over every bore
+    zb_dome = dome_need(D, n, new) + H_CUP                                          # dome underside over every collar
+    zf_floor = top_within(D, n, R_FACE_D[d] + 0.5, new, bores=True) + FLOOR_OVER_BORE   # floor over every bore
     zf0 = max(math.ceil(max(zb_dome - H_CUP, zf_floor) * 4) / 4, 0.0)
     best = None
     for pts in candidates(d):

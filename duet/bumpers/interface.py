@@ -42,18 +42,21 @@ def main():
              "the washer ring on their nodes; duet/bumpers draws the domes, feet and plates. Frame per node: origin the node "
              "centre, z the bumper axis (axis_world, away from the drone), x local_x_world. Tags: C drawn, E estimate.",
         face=dict(
-            z_f="cup floor height over the node centre (C, per node)", z_b="rim top = the dome's base plane = z_f + 2.0 (C)",
-            face_r=RD.R_FACE, pocket_r=RD.R_POCKET, cup_depth=RD.H_CUP,
-            lip=dict(overhang=RD.LIP, inner_r_at_top=round(RD.R_POCKET - RD.LIP, 2),
-                     profile="the pocket wall is vertical (r %.1f) from the floor up to z_b - 1.0, then a 45 deg undercut "
-                             "closes it to r %.1f at z_b: the lip's underside is the 45 deg face, it prints face up with no "
-                             "support; the dome's plug (r %.1f, 45 deg bevel on its top edge) snaps under it"
-                             % (RD.R_POCKET, RD.R_POCKET - RD.LIP, RD.R_POCKET - RD.PLUG_GAP)),
-            pedestal="from the rim (r %.1f at z_b) straight down 1.0, then a 45 deg cone in to the node body; it may merge "
-                     "with the hub and the collars' tops (more wall there is welcome) but never past a socket's mouth or "
-                     "over a vent's exit; nothing of the node above z_b inside dome_keep_out (C)" % RD.R_FACE,
-            clear="z_b is at least 0.5 over every collar (today's walls on top nodes, wall 3.0 and depth x 1.5 on bottom "
-                  "nodes, as the research picks) inside the dome's footprint, so no dome is ever cut (C)",
+            change="v2 of this spec (after 5fb2346d): the cup with a lip became a 45 deg dish. A TPU plug under a lip leaves the "
+                   "dome's base overhanging flat over the bed (supports under TPU); the dish lets the dome print crown up on its "
+                   "own flat bottom with every underside at 45 deg, and its cone in the dish's cone takes side hits. z_f, the "
+                   "inserts and the Scout washer ring are unchanged.",
+            z_f="the floor's height over the node centre along the axis (C, per node): the dome's flat bottom sits on it",
+            z_b="the face edge's top, z_f + 2.0 (C)",
+            dish=dict(floor_r=RD.R_FLOOR, rise=RD.H_CUP, face_r=RD.R_FACE_D,
+                      profile="flat floor r <= floor_r at z_f, then a 45 deg cone up and out to face_r at z_b, then the "
+                              "pedestal's side straight down 1.0 and a 45 deg cone in to the node body (C); no lip"),
+            pedestal="it may merge with the hub and the collars' tops (more wall there is welcome) but never past a socket's "
+                     "mouth or over a vent's exit; nothing of the node above the dome's underside (flat to floor_r, then 45 deg "
+                     "up and out) inside dome_keep_out (C)",
+            clear="outside the face the dome's 45 deg underside is at least 0.5 over every collar (today's walls on top nodes, "
+                  "wall 3.0 and depth x 1.5 on bottom nodes) inside its footprint; inside the face the floor is at least 2.0 "
+                  "over every bore; no dome is ever cut (C)",
         ),
         insert=dict(part="Ruthex M3 x 5.7 brass heat-set (on hand, nox/parts-list.md, P)", pilot_d=RD.PILOT_D,
                     pilot_depth=RD.PILOT_L, top="flush with the cup floor z_f", boss_wall=RD.BOSS_WALL,
@@ -69,18 +72,21 @@ def main():
                       "shelf %.1f; release when the washer punches the shelf: 4 MPa x pi x 12 x %.1f = %.0f N (E, range "
                       "3 to 6 MPa: %.0f to %.0f N; target 250 to 455 N, design 350 N); insert about 910 N (E), the dome "
                       "goes first" % (SHELF, SQUEEZE, SHELF, 4 * np.pi * 12 * SHELF, 3 * np.pi * 12 * SHELF, 6 * np.pi * 12 * SHELF),
+            chosen_by_scout_worker=dict(T0=1.5, T2=1.5, T4=1.5, T6=1.5, B0=3.25, B2=3.25, B3=3.25, B4=3.25, B6=3.25, B7=3.25,
+                                        B1=3.75, B5=3.75, note="their z_f (message, 4 Dec): the first spec's lowest, all at or "
+                                                               "over this spec's lowest, so they stand"),
             washer_ring=dict(od=8.0, bore=RD.PILOT_D, height_over_floor=round(SHELF - SQUEEZE, 2),
                              note="PCTG ring on the cup floor round the insert (the insert goes in through its Ø4.0 bore); "
                                   "its wall 2.0 carries only the clamp, the insert's 3.0 wall is under the floor (C)"),
             nodes=[node_rec(DR.load("scout"), n) for n in ("T0", "T2", "T4", "T6", "B0", "B1", "B2", "B3", "B4", "B5", "B6", "B7")]),
         overseer=dict(
-            retention="two M3 x 8 button heads through a printed PCTG perforated plate Ø%.0f x %.1f captured in the dome "
-                      "(pause and place), the plate's two standoffs (od %.1f) landing on the cup floor (the stop); %.1f solid "
-                      "TPU over the plate's rim; release when the plate shears out: 4 MPa x pi x 24 x 2.5 = %.0f N (E, 3 to 6 "
-                      "MPa: %.0f to %.0f N; target 700 to 910 N, design 800 N); two inserts about 1820 N (E)"
-                      % (PLATE["d"], PLATE["t"], PLATE["standoff_od"], PLATE["cover"], 4 * np.pi * 24 * 2.5,
-                         3 * np.pi * 24 * 2.5, 6 * np.pi * 24 * 2.5),
-            plate=PLATE,
+            retention="two M3 x 8 button heads at +-5.0 on every node (one dome for all) through a printed PCTG perforated "
+                      "plate Ø18 x 1.5 lying on the floor (the stop), captured in the dome under %.1f solid TPU (pause and "
+                      "place); release when the plate shears out: 4 MPa x pi x 18 x %.1f = %.0f N (E, 3 to 6 MPa: %.0f to "
+                      "%.0f N; target 700 to 910 N, design 800 N); two inserts about 1820 N (E)"
+                      % (RD.OS_STACK["cover"], RD.OS_STACK["cover"], 4 * np.pi * 18 * RD.OS_STACK["cover"],
+                         3 * np.pi * 18 * RD.OS_STACK["cover"], 6 * np.pi * 18 * RD.OS_STACK["cover"]),
+            plate=dict(d=18.0, t=1.5, holes="2 x Ø3.4 at +-5.0, 6 x Ø2.0 rivet holes at r 7.2", on="the floor (no standoffs)"),
             nodes=[node_rec(DR.load("overseer"), n) for n in ("T0", "T3", "T4", "T7", "B0", "B1", "B2", "B3", "B4", "B5", "B6", "B7")]),
         domes=dict({f"{d}_{k}": v for d in RD.RINGS for k, v in RD.RINGS[d].items()},
                    note="R sphere, H crown over z_b, a footprint radius (45 deg chamfer down to it), rho gyroid infill (C, "
