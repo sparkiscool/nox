@@ -20,3 +20,18 @@
 20:20:37 restarted: coreA again (its smoke was killed by the box's 14.3 GB cgroup at 4.9 GB with others' jobs at 9 GB; not a strike); free memory now read from the cgroup; RC's job 17836 runs on, counted busy
 20:20:37 queue ['coreA@1.0@pass2', 'pod1@0.8@pass3+free', 'pod2@0.8@pass3+free', 'coreB@1.0@pass2', 'RC@1.0@pass3', 'head@0.6@pass3'] pass pass2, slots 2
 20:20:37 other worktrees' Overseer jobs: 1
+20:21:22 other worktrees' Overseer jobs: 3
+20:26:22 restarted: other worktrees' jobs counted once per topo_run (a node-room driver and its run were two, the Scout's B1 driver was one); RC's job 17836 runs on, counted busy
+20:26:22 queue ['coreA@1.0@pass2', 'pod1@0.8@pass3+free', 'pod2@0.8@pass3+free', 'coreB@1.0@pass2', 'RC@1.0@pass3', 'head@0.6@pass3'] pass pass2, slots 2
+20:26:22 other worktrees' Overseer jobs: 1
+21:03:52 RC: smoke rc 0
+21:03:54 RC pass3: full run, time limit 14400 s (smoke 2493 s, peak 1.23 GB)
+21:04:24 restarted: RC x 1.0 dropped for x 0.8 (the x 1.0 smoke came out 20.57 g against 19.79 drawn, so an equal-mass run can never be taken); RC x 0.6 (job 17836) runs on, counted busy
+21:04:24 queue ['coreA@1.0@pass2', 'pod1@0.8@pass3+free', 'pod2@0.8@pass3+free', 'coreB@1.0@pass2', 'RC@0.8@pass3', 'head@0.6@pass3'] pass pass2, slots 2
+21:04:24 other worktrees' Overseer jobs: 1
+21:56:57 other worktrees' Overseer jobs: 2
+21:58:27 other worktrees' Overseer jobs: 1
+21:59:12 other worktrees' Overseer jobs: 2
+21:59:50 restarted (the controller, 4 Dec): every run at nice 10 (the launcher's nice 15 plus the queue's inner nice 15 put RC's at 19; the controller reniced RC's job to 10); a full run that hurried (past 75 % of its wall-clock limit) or hit it is marked not accepted and rerun with twice the time; RC x 0.6 (job 17836, started before this) gets a +rerun entry that checks it when it ends
+21:59:51 queue ['coreA@1.0@pass2', 'pod1@0.8@pass3+free', 'pod2@0.8@pass3+free', 'coreB@1.0@pass2', 'RC@0.6@pass3+rerun', 'RC@0.8@pass3', 'head@0.6@pass3'] pass pass2, slots 2
+21:59:51 other worktrees' Overseer jobs: 2

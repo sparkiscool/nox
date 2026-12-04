@@ -8,7 +8,7 @@ when a smoke of the same setup exists), then its full run with a time limit from
 capped iterations, 20 min to --max-s). A part starts only while the free memory is over its peak x 1.15 + 1 GB (the smoke's peak,
 or PEAK_E before its smoke), the controller's rule (4 Dec); else it waits for one of this queue's own jobs to end.
 """
-import os, sys, json, time, argparse, subprocess, glob, shutil, fcntl
+import os, re, sys, json, time, argparse, subprocess, glob, shutil, fcntl
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
@@ -37,23 +37,33 @@ def disk_gb():
 
 def other_jobs():
     """the Overseer's topology jobs on the box run from another worktree (the node-room worker's): [(pid, args)]; the Scout's are not"""
-    out = []
+    hit, par = {}, {}
     for d in os.listdir("/proc"):
         if not d.isdigit():
             continue
         try:
             argv = [x.decode(errors="ignore") for x in open(f"/proc/{d}/cmdline", "rb").read().split(b"\0") if x]
             cwd = os.readlink(f"/proc/{d}/cwd")
-        except OSError:
+            par[int(d)] = int(open(f"/proc/{d}/stat").read().rsplit(")", 1)[1].split()[1])
+        except (OSError, ValueError, IndexError):
             continue
         if not argv or not os.path.basename(argv[0]).startswith("python"):
             continue
         s = " ".join(argv)
         if ROOT in s or cwd.startswith(ROOT) or "duet/scout/" in s or "duet.scout" in s or "topo_queue" in s:
             continue
-        if ("topo_run" in s or "node_room" in s) and ("overseer" in s or "node_room" in s or "rod" in s):
-            out.append((int(d), s))
-    return out
+        # an Overseer job: its topo_run, or a node-room driver for the Overseer (the Scout's drivers are not ours)
+        if ("topo_run" in s and "overseer" in s) or ("node_room" in s and " overseer " in s + " "):
+            hit[int(d)] = s
+
+    above = set()
+    for p in hit:
+        q = par.get(p)
+        while q and q > 1:
+            above.add(q)
+            q = par.get(q)
+    # a job is a topo_run; a driver counts as one only until it has started one (a driver running 2 counts 2)
+    return [(p, s) for p, s in hit.items() if p not in above]
 
 
 def clean(d, keep_density=False):
@@ -172,14 +182,15 @@ def spec(p, tag, gs, pas):
 
 def one(p, pas, max_s, tag="", gs=1.0, build=""):
     """a slot's work on one entry: its setup again if asked (topo_prep --only), smoke (unless one of this setup exists), the full run"""
+    rerun = "rerun" in p.split("@", 2)[-1].split("+") if p.count("@") >= 2 else False
     p, gs, tag, prep, pas, free = spec(p, tag, gs, pas)
     if prep:
-        log(f"{p}: prep"); rc = subprocess.run(["nice", "-n", "15", sys.executable, os.path.join(HERE, "topo_prep.py"), "--pass", pas, "--only", p]
+        log(f"{p}: prep"); rc = subprocess.run(NICE + [sys.executable, os.path.join(HERE, "topo_prep.py"), "--pass", pas, "--only", p]
                                                + (["--build", build] if build else []), cwd=ROOT, env=ENV, stdout=subprocess.DEVNULL,
                                                stderr=subprocess.DEVNULL).returncode
         log(f"{p}: prep rc {rc}")
     fl = ["--room-floor", "0"] if free else []
-    run = lambda extra: subprocess.run(["nice", "-n", "15", sys.executable, os.path.join(HERE, "topo_run.py"), p, "--pass", pas] + fl + extra,
+    run = lambda extra: subprocess.run(NICE + [sys.executable, os.path.join(HERE, "topo_run.py"), p, "--pass", pas] + fl + extra,
                                        cwd=ROOT, env=ENV, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode
     if smoke_of(p, pas, free) is None:
         log(f"{p} {pas}: smoke{' (free)' if free else ''}"); rc = run(["--smoke"] + (["--tag", "free"] if free else [])); log(f"{p}: smoke rc {rc}")
@@ -193,11 +204,56 @@ def one(p, pas, max_s, tag="", gs=1.0, build=""):
     while avail_gb() < peak_of(p, pas, free) * 1.15 + 1.0 or disk_gb() < DISK_MIN_GB:
         time.sleep(30)
     tl = time_limit(p, pas, max_s, free)
-    log(f"{p} {pas}: full run, time limit {tl} s (smoke {s.get('total_s')} s, peak {peak_of(p, pas, free)} GB)")
-    ex = (["--tag", tag] if tag else []) + (["--gen-scale", str(gs)] if gs != 1.0 else [])
-    rc = run(["--time-limit", str(tl)] + ex); log(f"{p} {pas}: full rc {rc} {' '.join(ex)}")
-    clean(os.path.join(RUNS, p, pas + (("_" + tag) if tag else "")), keep_density=p.startswith("core"))
-    return rc
+    d = os.path.join(RUNS, p, pas + (("_" + tag) if tag else ""))
+    if rerun:                                  # an entry '...+rerun': the full run ran already (in a job started before this rule)
+        hu = hurried(d, tl)
+        if not hu:
+            log(f"{p} {pas}: {os.path.basename(d)} ended inside 75 % of its limit; no rerun"); return 0
+    else:
+        log(f"{p} {pas}: full run, time limit {tl} s (smoke {s.get('total_s')} s, peak {peak_of(p, pas, free)} GB)")
+        ex = (["--tag", tag] if tag else []) + (["--gen-scale", str(gs)] if gs != 1.0 else [])
+        rc = run(["--time-limit", str(tl)] + ex); log(f"{p} {pas}: full rc {rc} {' '.join(ex)}")
+        clean(d, keep_density=p.startswith("core"))
+        hu = hurried(d, tl)
+    if hu:                                     # the controller (4 Dec): a run that hurried or hit its wall-clock limit is rerun before it
+        log(f"{p} {pas}: {hu}; not accepted, rerun with twice the time")   # is accepted, and its summary says so
+        tag2 = (tag or "full") + "r"
+        while avail_gb() < peak_of(p, pas, free) * 1.15 + 1.0 or disk_gb() < DISK_MIN_GB:
+            time.sleep(30)
+        ex2 = ["--tag", tag2] + (["--gen-scale", str(gs)] if gs != 1.0 else [])
+        note = f"rerun of {os.path.basename(d)}: {hu}"
+        rc = run(["--time-limit", str(2 * tl), "--note", note] + ex2); log(f"{p} {pas}: rerun rc {rc} {' '.join(ex2)}")
+        d2 = os.path.join(RUNS, p, pas + "_" + tag2)
+        clean(d2, keep_density=p.startswith("core"))
+        hu2 = hurried(d2, 2 * tl)
+        if hu2:
+            log(f"{p} {pas}: the rerun too: {hu2}")
+    return 0 if rerun and not hu else rc
+
+
+NICE_AT = 10       # the controller (4 Dec): topology runs at nice 10 (the launcher's nice and an inner nice 15 put RC's at 19)
+NICE = ["nice", "-n", str(max(0, NICE_AT - os.nice(0)))]
+
+
+def hurried(d, tl):
+    """a full run's wall-clock trouble from its log: '' when its fine layout ended inside 75 % of the limit, else what happened; a
+    hurried run's summary is marked (hurried, not accepted) here too, for runs started before topo_run.py wrote it"""
+    lp, sp = os.path.join(d, "log.txt"), os.path.join(d, "summary.json")
+    if not os.path.exists(lp):
+        return ""
+    st = re.findall(r"layout: stopped \((\w+)\) at it (\d+), beta (\d+), (\d+) s", open(lp).read())
+    if not st:
+        return ""
+    why, it, beta, ts = st[-1]; ts = int(ts)
+    if why != "time" and ts <= 0.75 * tl:
+        return ""
+    msg = (f"hit its {tl:.0f} s limit at it {it}, beta {beta}" if why == "time" else
+           f"hurried: its layout ran {ts} s, past 75 % of its {tl:.0f} s limit, so its last stages were cut to 3 iterations")
+    if os.path.exists(sp):
+        sm = json.load(open(sp)); sm.update(layout_stop=why, layout_s=ts, hurried=True, accepted=False,
+                                            note=(sm.get("note", "") + "; " if sm.get("note") else "") + msg)
+        json.dump(sm, open(sp, "w"), indent=1, default=str)
+    return msg
 
 
 def main():
@@ -223,6 +279,12 @@ def main():
     log(f"queue {queue} pass {a.pas}, slots {a.slots}")
     pk = lambda p: (lambda q: peak_of(q[0], q[4], q[5]))(spec(p, a.tag, a.gen_scale, a.pas))
     waited = set()
+
+    def ready(p):                          # a '+rerun' entry waits for its run (in a job started before this rule) to write its summary
+        if p.count("@") < 2 or "rerun" not in p.split("@", 2)[-1].split("+"):
+            return True
+        q = spec(p, a.tag, a.gen_scale, a.pas)
+        return os.path.exists(os.path.join(RUNS, q[0], q[4] + (("_" + q[2]) if q[2] else ""), "summary.json"))
     seen = not a.reserve_for; held = None; said = set()
     while queue or active:
         for p, (pr, t0) in list(active.items()):
@@ -256,8 +318,10 @@ def main():
             # the first entry that fits (round 2): the free memory less what each running job may still take (its peak less its
             # present memory), over the entry's peak x 1.15 + 1 GB; two core pieces never grow at once on the box
             room = avail_gb() - sum(max(0.0, pk(q) - rss_gb(pr.pid)) for q, (pr, _) in active.items())
-            fit = [p for p in queue if room >= pk(p) * 1.15 + 1.0]
+            fit = [p for p in queue if room >= pk(p) * 1.15 + 1.0 and ready(p)]
             if not fit:
+                if all(not ready(q) for q in queue):
+                    break
                 if queue[0] not in waited:
                     log(f"{queue[0]} waits: {room:.1f} GB to spare, needs {pk(queue[0]) * 1.15 + 1.0:.1f}"); waited.add(queue[0])
                 break

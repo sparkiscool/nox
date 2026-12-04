@@ -10,7 +10,7 @@ own strength on the same grid and cases (topo.build.strength on orig.stl); the p
 the bed) and the drone-pose STL (<part>_drone.stl, R^T). Accepted (summary.json "accepted"): gate PASS on the exact file, no wall
 under 2.0, worst index no worse than the drawn part's (or under 1 where the drawn part reads none), print extent <= 180.
 """
-import os, sys, json, time, argparse, glob, resource
+import os, re, sys, json, time, argparse, glob, resource
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -40,6 +40,7 @@ def main():
     ap.add_argument("--time-limit", type=float, default=2 * 3600)
     ap.add_argument("--set", action="append", default=[])
     ap.add_argument("--tag", default="")
+    ap.add_argument("--note", default="", help="a line for summary.json (a rerun says why)")
     ap.add_argument("--room-floor", type=float, help="the least generated volume as a share of the room (default 0.03 for the big "
                     "parts, 0.1 the rest); 0: the drawn part's free material alone (round 2: the nodes' rooms are 10 to 70 x their free "
                     "material, so the floor alone made them heavier than drawn)")
@@ -123,6 +124,15 @@ def main():
                 worst_drawn=drawn.get("worst"), worst_drawn_case=drawn.get("worst_case"), total_s=round(time.time() - t0),
                 peak_gb=res.get("peak_gb") or peak, peak_rss_gb=peak,
                 iterations=len((res.get("layout") or {}).get("hist") or []) if isinstance(res.get("layout"), dict) else None)
+    # the time limit is wall clock: past 75 % of it the engine ends each stage after 3 iterations (hurry), at 100 % it stops; a run
+    # that hurried or hit it is not accepted, and the queue reruns it (the controller, 4 Dec: RC pass3 ran at nice 19 on a loaded box)
+    stops = re.findall(r"layout: stopped \((\w+)\) at it (\d+), beta (\d+), (\d+) s", open(os.path.join(out, "log.txt")).read())
+    if stops:
+        why, _, _, ts = stops[-1]
+        summ.update(layout_stop=why, layout_s=int(ts),
+                    hurried=bool(why == "time" or (a.time_limit and int(ts) > 0.75 * a.time_limit)))
+    if a.note:
+        summ["note"] = a.note
     if os.path.exists(stl):
         summ["gate"] = gate(stl)
         t = trimesh.load(stl, force="mesh")
@@ -132,7 +142,7 @@ def main():
         summ["print_extent_mm"] = np.round(pp.extents, 1).tolist()
         summ["mass_topo_g"] = round(float(t.volume) * RHO * 1e-3, 2)
         wt, wd = summ["worst_topo"], summ["worst_drawn"]
-        summ["accepted"] = bool(summ["gate"]["gate"]["ok"] and summ["gate"]["wall2"]["ok"] and wt is not None and
+        summ["accepted"] = bool(not summ.get("hurried") and summ["gate"]["gate"]["ok"] and summ["gate"]["wall2"]["ok"] and wt is not None and
                                 ((wd is not None and wt <= wd + 1e-9) or (wd is None and wt < 1.0)) and max(summ["print_extent_mm"]) <= 180)
     else:
         summ["accepted"] = False
