@@ -1,0 +1,2622 @@
+{
+ "title": "The L2 guard: least blocking (4 Dec)",
+ "tags": "blocked % E (equal-area rays, meshes M, carbon from the frame C, the screen's apex a 12 mm ball E); landing F (frame model, duet/tests/landing.py); L2 mount Hz and T4 F/E (duet/tests/run_struct.py); grams M (built) or E (screen)",
+ "today": "A 5-rod NA(360,-34)",
+ "pick": "A 5-rod NA(360,-34)",
+ "flagged": "B2 4-rod NA(360,-20), rim B0-B7-B6 straight",
+ "flag_key": "B2 (360,-20) + B7-CF",
+ "today_key": "row29",
+ "alternative": {
+  "name": "B2 4-rod NA(400,10), rim B0-B7-B6 straight",
+  "blocked": 2.64,
+  "d_g": -0.7
+ },
+ "no_nose_l2_mm": -34.8,
+ "layouts": [
+  {
+   "name": "A 5-rod NA(360,-50)",
+   "fam": "A",
+   "blocked": 4.33,
+   "negative": 4.26,
+   "by": {
+    "NA-B7": 1.26,
+    "NA-T0": 0.82,
+    "NA-T7": 0.82,
+    "NA-B0": 0.71,
+    "NA-B6": 0.71
+   },
+   "d_g": -0.1,
+   "nose_mm": 0.0,
+   "apex_deg": 31.0,
+   "l2_inside_mm": 19.2,
+   "props_mm": 33.6,
+   "band_gap_mm": 22.9,
+   "shell_closed": true,
+   "fails": [
+    "nose lands first sooner"
+   ],
+   "nodes": {
+    "NA": [
+     360.0,
+     0.0,
+     -50.0
+    ]
+   },
+   "rods": [
+    "NA-T0",
+    "NA-T7",
+    "NA-B0",
+    "NA-B6",
+    "NA-B7"
+   ],
+   "move_base": {}
+  },
+  {
+   "name": "A 5-rod NA(360,-34)",
+   "fam": "A",
+   "blocked": 5.33,
+   "negative": 5.22,
+   "by": {
+    "NA-B7": 1.46,
+    "node NA": 1.03,
+    "NA-T0": 0.75,
+    "NA-T7": 0.75,
+    "NA-B0": 0.67,
+    "NA-B6": 0.67
+   },
+   "d_g": 0.0,
+   "nose_mm": 0.0,
+   "apex_deg": 35.5,
+   "l2_inside_mm": 26.3,
+   "props_mm": 33.6,
+   "band_gap_mm": 24.7,
+   "shell_closed": true,
+   "fails": [],
+   "nodes": {
+    "NA": [
+     360.0,
+     0.0,
+     -34.0
+    ]
+   },
+   "rods": [
+    "NA-T0",
+    "NA-T7",
+    "NA-B0",
+    "NA-B6",
+    "NA-B7"
+   ],
+   "move_base": {}
+  },
+  {
+   "name": "A 5-rod NA(360,-20)",
+   "fam": "A",
+   "blocked": 5.1,
+   "negative": 5.0,
+   "by": {
+    "NA-B7": 1.69,
+    "node NA": 0.8,
+    "NA-B0": 0.69,
+    "NA-B6": 0.69,
+    "NA-T0": 0.61,
+    "NA-T7": 0.61
+   },
+   "d_g": 0.1,
+   "nose_mm": 0.0,
+   "apex_deg": 39.0,
+   "l2_inside_mm": 21.0,
+   "props_mm": 33.6,
+   "band_gap_mm": 26.5,
+   "shell_closed": true,
+   "fails": [
+    "landing below today's (built)"
+   ],
+   "nodes": {
+    "NA": [
+     360.0,
+     0.0,
+     -20.0
+    ]
+   },
+   "rods": [
+    "NA-T0",
+    "NA-T7",
+    "NA-B0",
+    "NA-B6",
+    "NA-B7"
+   ],
+   "move_base": {}
+  },
+  {
+   "name": "A 5-rod NA(360,-5)",
+   "fam": "A",
+   "blocked": 5.86,
+   "negative": 5.74,
+   "by": {
+    "NA-B7": 2.15,
+    "NA-B0": 0.9,
+    "NA-B6": 0.9,
+    "node NA": 0.77,
+    "NA-T0": 0.57,
+    "NA-T7": 0.57
+   },
+   "d_g": 0.2,
+   "nose_mm": 0.0,
+   "apex_deg": 42.5,
+   "l2_inside_mm": 16.1,
+   "props_mm": 33.6,
+   "band_gap_mm": 28.6,
+   "shell_closed": true,
+   "fails": [],
+   "nodes": {
+    "NA": [
+     360.0,
+     0.0,
+     -5.0
+    ]
+   },
+   "rods": [
+    "NA-T0",
+    "NA-T7",
+    "NA-B0",
+    "NA-B6",
+    "NA-B7"
+   ],
+   "move_base": {}
+  },
+  {
+   "name": "A 5-rod NA(360,10)",
+   "fam": "A",
+   "blocked": 5.98,
+   "negative": 5.89,
+   "by": {
+    "NA-B7": 2.8,
+    "NA-B0": 0.77,
+    "NA-B6": 0.77,
+    "node NA": 0.65,
+    "NA-T0": 0.5,
+    "NA-T7": 0.5
+   },
+   "d_g": 0.3,
+   "nose_mm": 0.0,
+   "apex_deg": 45.5,
+   "l2_inside_mm": 8.6,
+   "props_mm": 31.1,
+   "band_gap_mm": 30.7,
+   "shell_closed": true,
+   "fails": [],
+   "nodes": {
+    "NA": [
+     360.0,
+     0.0,
+     10.0
+    ]
+   },
+   "rods": [
+    "NA-T0",
+    "NA-T7",
+    "NA-B0",
+    "NA-B6",
+    "NA-B7"
+   ],
+   "move_base": {}
+  },
+  {
+   "name": "A 5-rod NA(380,-50)",
+   "fam": "A",
+   "blocked": 4.14,
+   "negative": 4.07,
+   "by": {
+    "NA-B7": 1.26,
+    "NA-T0": 0.69,
+    "NA-T7": 0.69,
+    "NA-B0": 0.63,
+    "NA-B6": 0.63,
+    "node NA": 0.23
+   },
+   "d_g": 0.4,
+   "nose_mm": 20.0,
+   "apex_deg": 28.0,
+   "l2_inside_mm": 26.3,
+   "props_mm": 34.3,
+   "band_gap_mm": 26.1,
+   "shell_closed": true,
+   "fails": [
+    "nose lands first sooner"
+   ],
+   "nodes": {
+    "NA": [
+     380.0,
+     0.0,
+     -50.0
+    ]
+   },
+   "rods": [
+    "NA-T0",
+    "NA-T7",
+    "NA-B0",
+    "NA-B6",
+    "NA-B7"
+   ],
+   "move_base": {}
+  },
+  {
+   "name": "A 5-rod NA(380,-34)",
+   "fam": "A",
+   "blocked": 4.56,
+   "negative": 4.48,
+   "by": {
+    "NA-B7": 1.3,
+    "node NA": 0.73,
+    "NA-B0": 0.65,
+    "NA-B6": 0.65,
+    "NA-T0": 0.61,
+    "NA-T7": 0.61
+   },
+   "d_g": 0.5,
+   "nose_mm": 20.0,
+   "apex_deg": 32.0,
+   "l2_inside_mm": 29.4,
+   "props_mm": 34.3,
+   "band_gap_mm": 27.7,
+   "shell_closed": true,
+   "fails": [
+    "nose lands first sooner"
+   ],
+   "nodes": {
+    "NA": [
+     380.0,
+     0.0,
+     -34.0
+    ]
+   },
+   "rods": [
+    "NA-T0",
+    "NA-T7",
+    "NA-B0",
+    "NA-B6",
+    "NA-B7"
+   ],
+   "move_base": {}
+  },
+  {
+   "name": "A 5-rod NA(380,-20)",
+   "fam": "A",
+   "blocked": 4.87,
+   "negative": 4.78,
+   "by": {
+    "NA-B7": 1.57,
+    "NA-B0": 0.8,
+    "NA-B6": 0.8,
+    "NA-T0": 0.59,
+    "NA-T7": 0.59,
+    "node NA": 0.5
+   },
+   "d_g": 0.6,
+   "nose_mm": 20.0,
+   "apex_deg": 35.5,
+   "l2_inside_mm": 27.6,
+   "props_mm": 34.3,
+   "band_gap_mm": 29.2,
+   "shell_closed": true,
+   "fails": [],
+   "nodes": {
+    "NA": [
+     380.0,
+     0.0,
+     -20.0
+    ]
+   },
+   "rods": [
+    "NA-T0",
+    "NA-T7",
+    "NA-B0",
+    "NA-B6",
+    "NA-B7"
+   ],
+   "move_base": {}
+  },
+  {
+   "name": "A 5-rod NA(380,-5)",
+   "fam": "A",
+   "blocked": 4.87,
+   "negative": 4.78,
+   "by": {
+    "NA-B7": 1.84,
+    "NA-B0": 0.65,
+    "NA-B6": 0.65,
+    "NA-T0": 0.59,
+    "NA-T7": 0.59,
+    "node NA": 0.54
+   },
+   "d_g": 0.7,
+   "nose_mm": 20.0,
+   "apex_deg": 39.0,
+   "l2_inside_mm": 22.9,
+   "props_mm": 34.3,
+   "band_gap_mm": 30.8,
+   "shell_closed": true,
+   "fails": [],
+   "nodes": {
+    "NA": [
+     380.0,
+     0.0,
+     -5.0
+    ]
+   },
+   "rods": [
+    "NA-T0",
+    "NA-T7",
+    "NA-B0",
+    "NA-B6",
+    "NA-B7"
+   ],
+   "move_base": {}
+  },
+  {
+   "name": "A 5-rod NA(380,10)",
+   "fam": "A",
+   "blocked": 5.02,
+   "negative": 4.89,
+   "by": {
+    "NA-B7": 2.18,
+    "NA-B0": 0.69,
+    "NA-B6": 0.69,
+    "NA-T0": 0.5,
+    "NA-T7": 0.5,
+    "node NA": 0.46
+   },
+   "d_g": 0.8,
+   "nose_mm": 20.0,
+   "apex_deg": 42.0,
+   "l2_inside_mm": 16.1,
+   "props_mm": 34.3,
+   "band_gap_mm": 32.3,
+   "shell_closed": true,
+   "fails": [],
+   "nodes": {
+    "NA": [
+     380.0,
+     0.0,
+     10.0
+    ]
+   },
+   "rods": [
+    "NA-T0",
+    "NA-T7",
+    "NA-B0",
+    "NA-B6",
+    "NA-B7"
+   ],
+   "move_base": {}
+  },
+  {
+   "name": "A 5-rod NA(400,-50)",
+   "fam": "A",
+   "blocked": 4.1,
+   "negative": 4.04,
+   "by": {
+    "NA-B7": 1.23,
+    "NA-T0": 0.65,
+    "NA-T7": 0.65,
+    "NA-B0": 0.59,
+    "NA-B6": 0.59,
+    "node NA": 0.38
+   },
+   "d_g": 1.0,
+   "nose_mm": 40.0,
+   "apex_deg": 25.0,
+   "l2_inside_mm": 30.3,
+   "props_mm": 34.3,
+   "band_gap_mm": 28.5,
+   "shell_closed": true,
+   "fails": [
+    "nose lands first sooner"
+   ],
+   "nodes": {
+    "NA": [
+     400.0,
+     0.0,
+     -50.0
+    ]
+   },
+   "rods": [
+    "NA-T0",
+    "NA-T7",
+    "NA-B0",
+    "NA-B6",
+    "NA-B7"
+   ],
+   "move_base": {}
+  },
+  {
+   "name": "A 5-rod NA(400,-34)",
+   "fam": "A",
+   "blocked": 3.98,
+   "negative": 3.93,
+   "by": {
+    "NA-B7": 1.34,
+    "NA-T0": 0.59,
+    "NA-T7": 0.59,
+    "NA-B0": 0.56,
+    "NA-B6": 0.56,
+    "node NA": 0.34
+   },
+   "d_g": 1.0,
+   "nose_mm": 40.0,
+   "apex_deg": 29.000000000000004,
+   "l2_inside_mm": 34.6,
+   "props_mm": 34.3,
+   "band_gap_mm": 29.9,
+   "shell_closed": true,
+   "fails": [
+    "nose lands first sooner"
+   ],
+   "nodes": {
+    "NA": [
+     400.0,
+     0.0,
+     -34.0
+    ]
+   },
+   "rods": [
+    "NA-T0",
+    "NA-T7",
+    "NA-B0",
+    "NA-B6",
+    "NA-B7"
+   ],
+   "move_base": {}
+  },
+  {
+   "name": "A 5-rod NA(400,-20)",
+   "fam": "A",
+   "blocked": 4.64,
+   "negative": 4.56,
+   "by": {
+    "NA-B7": 1.46,
+    "NA-B0": 0.82,
+    "NA-B6": 0.82,
+    "NA-T0": 0.59,
+    "NA-T7": 0.59,
+    "node NA": 0.34
+   },
+   "d_g": 1.1,
+   "nose_mm": 40.0,
+   "apex_deg": 32.5,
+   "l2_inside_mm": 29.4,
+   "props_mm": 34.3,
+   "band_gap_mm": 31.1,
+   "shell_closed": true,
+   "fails": [
+    "nose lands first sooner"
+   ],
+   "nodes": {
+    "NA": [
+     400.0,
+     0.0,
+     -20.0
+    ]
+   },
+   "rods": [
+    "NA-T0",
+    "NA-T7",
+    "NA-B0",
+    "NA-B6",
+    "NA-B7"
+   ],
+   "move_base": {}
+  },
+  {
+   "name": "A 5-rod NA(400,-5)",
+   "fam": "A",
+   "blocked": 4.48,
+   "negative": 4.44,
+   "by": {
+    "NA-B7": 1.65,
+    "NA-B0": 0.65,
+    "NA-B6": 0.65,
+    "NA-T0": 0.57,
+    "NA-T7": 0.57,
+    "node NA": 0.38
+   },
+   "d_g": 1.2,
+   "nose_mm": 40.0,
+   "apex_deg": 35.5,
+   "l2_inside_mm": 28.1,
+   "props_mm": 34.3,
+   "band_gap_mm": 32.3,
+   "shell_closed": true,
+   "fails": [],
+   "nodes": {
+    "NA": [
+     400.0,
+     0.0,
+     -5.0
+    ]
+   },
+   "rods": [
+    "NA-T0",
+    "NA-T7",
+    "NA-B0",
+    "NA-B6",
+    "NA-B7"
+   ],
+   "move_base": {}
+  },
+  {
+   "name": "A 5-rod NA(400,10)",
+   "fam": "A",
+   "blocked": 4.56,
+   "negative": 4.44,
+   "by": {
+    "NA-B7": 1.95,
+    "NA-B0": 0.63,
+    "NA-B6": 0.63,
+    "NA-T0": 0.48,
+    "NA-T7": 0.48,
+    "node NA": 0.38
+   },
+   "d_g": 1.3,
+   "nose_mm": 40.0,
+   "apex_deg": 38.5,
+   "l2_inside_mm": 24.0,
+   "props_mm": 34.3,
+   "band_gap_mm": 33.4,
+   "shell_closed": true,
+   "fails": [],
+   "nodes": {
+    "NA": [
+     400.0,
+     0.0,
+     10.0
+    ]
+   },
+   "rods": [
+    "NA-T0",
+    "NA-T7",
+    "NA-B0",
+    "NA-B6",
+    "NA-B7"
+   ],
+   "move_base": {}
+  },
+  {
+   "name": "A 5-rod NA(420,-50)",
+   "fam": "A",
+   "blocked": 3.79,
+   "negative": 3.74,
+   "by": {
+    "NA-B7": 1.19,
+    "NA-T0": 0.59,
+    "NA-T7": 0.59,
+    "NA-B0": 0.52,
+    "NA-B6": 0.52,
+    "node NA": 0.38
+   },
+   "d_g": 1.5,
+   "nose_mm": 60.0,
+   "apex_deg": 23.0,
+   "l2_inside_mm": 34.6,
+   "props_mm": 34.3,
+   "band_gap_mm": 30.3,
+   "shell_closed": true,
+   "fails": [
+    "nose lands first sooner"
+   ],
+   "nodes": {
+    "NA": [
+     420.0,
+     0.0,
+     -50.0
+    ]
+   },
+   "rods": [
+    "NA-T0",
+    "NA-T7",
+    "NA-B0",
+    "NA-B6",
+    "NA-B7"
+   ],
+   "move_base": {}
+  },
+  {
+   "name": "A 5-rod NA(420,-34)",
+   "fam": "A",
+   "blocked": 3.49,
+   "negative": 3.44,
+   "by": {
+    "NA-B7": 1.34,
+    "NA-T0": 0.48,
+    "NA-T7": 0.48,
+    "NA-B0": 0.46,
+    "NA-B6": 0.46,
+    "node NA": 0.27
+   },
+   "d_g": 1.6,
+   "nose_mm": 60.0,
+   "apex_deg": 27.0,
+   "l2_inside_mm": 38.8,
+   "props_mm": 34.3,
+   "band_gap_mm": 31.5,
+   "shell_closed": true,
+   "fails": [
+    "nose lands first sooner"
+   ],
+   "nodes": {
+    "NA": [
+     420.0,
+     0.0,
+     -34.0
+    ]
+   },
+   "rods": [
+    "NA-T0",
+    "NA-T7",
+    "NA-B0",
+    "NA-B6",
+    "NA-B7"
+   ],
+   "move_base": {}
+  },
+  {
+   "name": "A 5-rod NA(420,-20)",
+   "fam": "A",
+   "blocked": 3.91,
+   "negative": 3.81,
+   "by": {
+    "NA-B7": 1.38,
+    "NA-B0": 0.63,
+    "NA-B6": 0.63,
+    "NA-T0": 0.5,
+    "NA-T7": 0.5,
+    "node NA": 0.27
+   },
+   "d_g": 1.6,
+   "nose_mm": 60.0,
+   "apex_deg": 29.999999999999996,
+   "l2_inside_mm": 38.4,
+   "props_mm": 34.3,
+   "band_gap_mm": 32.4,
+   "shell_closed": true,
+   "fails": [
+    "nose lands first sooner"
+   ],
+   "nodes": {
+    "NA": [
+     420.0,
+     0.0,
+     -20.0
+    ]
+   },
+   "rods": [
+    "NA-T0",
+    "NA-T7",
+    "NA-B0",
+    "NA-B6",
+    "NA-B7"
+   ],
+   "move_base": {}
+  },
+  {
+   "name": "A 5-rod NA(420,-5)",
+   "fam": "A",
+   "blocked": 3.91,
+   "negative": 3.89,
+   "by": {
+    "NA-B7": 1.53,
+    "NA-B0": 0.65,
+    "NA-B6": 0.65,
+    "NA-T0": 0.42,
+    "NA-T7": 0.42,
+    "node NA": 0.23
+   },
+   "d_g": 1.7,
+   "nose_mm": 60.0,
+   "apex_deg": 33.0,
+   "l2_inside_mm": 29.4,
+   "props_mm": 34.3,
+   "band_gap_mm": 33.3,
+   "shell_closed": true,
+   "fails": [
+    "nose lands first sooner"
+   ],
+   "nodes": {
+    "NA": [
+     420.0,
+     0.0,
+     -5.0
+    ]
+   },
+   "rods": [
+    "NA-T0",
+    "NA-T7",
+    "NA-B0",
+    "NA-B6",
+    "NA-B7"
+   ],
+   "move_base": {}
+  },
+  {
+   "name": "A 5-rod NA(420,10)",
+   "fam": "A",
+   "blocked": 4.33,
+   "negative": 4.26,
+   "by": {
+    "NA-B7": 1.72,
+    "NA-B0": 0.75,
+    "NA-B6": 0.75,
+    "NA-T0": 0.46,
+    "NA-T7": 0.46,
+    "node NA": 0.19
+   },
+   "d_g": 1.8,
+   "nose_mm": 60.0,
+   "apex_deg": 36.0,
+   "l2_inside_mm": 28.4,
+   "props_mm": 34.3,
+   "band_gap_mm": 34.0,
+   "shell_closed": true,
+   "fails": [],
+   "nodes": {
+    "NA": [
+     420.0,
+     0.0,
+     10.0
+    ]
+   },
+   "rods": [
+    "NA-T0",
+    "NA-T7",
+    "NA-B0",
+    "NA-B6",
+    "NA-B7"
+   ],
+   "move_base": {}
+  },
+  {
+   "name": "A 5-rod NA(440,-50)",
+   "fam": "A",
+   "blocked": 3.83,
+   "negative": 3.78,
+   "by": {
+    "NA-B7": 1.19,
+    "NA-T0": 0.59,
+    "NA-T7": 0.59,
+    "NA-B0": 0.54,
+    "NA-B6": 0.54,
+    "node NA": 0.38
+   },
+   "d_g": 2.1,
+   "nose_mm": 80.0,
+   "apex_deg": 21.0,
+   "l2_inside_mm": 34.6,
+   "props_mm": 34.3,
+   "band_gap_mm": 31.7,
+   "shell_closed": true,
+   "fails": [
+    "nose lands first sooner"
+   ],
+   "nodes": {
+    "NA": [
+     440.0,
+     0.0,
+     -50.0
+    ]
+   },
+   "rods": [
+    "NA-T0",
+    "NA-T7",
+    "NA-B0",
+    "NA-B6",
+    "NA-B7"
+   ],
+   "move_base": {}
+  },
+  {
+   "name": "A 5-rod NA(440,-34)",
+   "fam": "A",
+   "blocked": 3.1,
+   "negative": 3.07,
+   "by": {
+    "NA-B7": 1.3,
+    "NA-B0": 0.44,
+    "NA-B6": 0.44,
+    "NA-T0": 0.38,
+    "NA-T7": 0.38,
+    "node NA": 0.15
+   },
+   "d_g": 2.1,
+   "nose_mm": 80.0,
+   "apex_deg": 24.5,
+   "l2_inside_mm": 42.1,
+   "props_mm": 34.3,
+   "band_gap_mm": 32.6,
+   "shell_closed": true,
+   "fails": [
+    "nose lands first sooner"
+   ],
+   "nodes": {
+    "NA": [
+     440.0,
+     0.0,
+     -34.0
+    ]
+   },
+   "rods": [
+    "NA-T0",
+    "NA-T7",
+    "NA-B0",
+    "NA-B6",
+    "NA-B7"
+   ],
+   "move_base": {}
+  },
+  {
+   "name": "A 5-rod NA(440,-20)",
+   "fam": "A",
+   "blocked": 3.56,
+   "negative": 3.48,
+   "by": {
+    "NA-B7": 1.34,
+    "NA-B0": 0.54,
+    "NA-B6": 0.54,
+    "NA-T0": 0.46,
+    "NA-T7": 0.46,
+    "node NA": 0.23
+   },
+   "d_g": 2.2,
+   "nose_mm": 80.0,
+   "apex_deg": 27.5,
+   "l2_inside_mm": 40.7,
+   "props_mm": 34.3,
+   "band_gap_mm": 33.3,
+   "shell_closed": true,
+   "fails": [
+    "nose lands first sooner"
+   ],
+   "nodes": {
+    "NA": [
+     440.0,
+     0.0,
+     -20.0
+    ]
+   },
+   "rods": [
+    "NA-T0",
+    "NA-T7",
+    "NA-B0",
+    "NA-B6",
+    "NA-B7"
+   ],
+   "move_base": {}
+  },
+  {
+   "name": "A 5-rod NA(440,-5)",
+   "fam": "A",
+   "blocked": 3.45,
+   "negative": 3.41,
+   "by": {
+    "NA-B7": 1.42,
+    "NA-B0": 0.48,
+    "NA-B6": 0.48,
+    "NA-T0": 0.44,
+    "NA-T7": 0.44,
+    "node NA": 0.19
+   },
+   "d_g": 2.3,
+   "nose_mm": 80.0,
+   "apex_deg": 30.5,
+   "l2_inside_mm": 36.3,
+   "props_mm": 34.3,
+   "band_gap_mm": 33.9,
+   "shell_closed": true,
+   "fails": [
+    "nose lands first sooner"
+   ],
+   "nodes": {
+    "NA": [
+     440.0,
+     0.0,
+     -5.0
+    ]
+   },
+   "rods": [
+    "NA-T0",
+    "NA-T7",
+    "NA-B0",
+    "NA-B6",
+    "NA-B7"
+   ],
+   "move_base": {}
+  },
+  {
+   "name": "A 5-rod NA(440,10)",
+   "fam": "A",
+   "blocked": 3.72,
+   "negative": 3.67,
+   "by": {
+    "NA-B7": 1.57,
+    "NA-B0": 0.54,
+    "NA-B6": 0.54,
+    "NA-T0": 0.46,
+    "NA-T7": 0.46,
+    "node NA": 0.15
+   },
+   "d_g": 2.4,
+   "nose_mm": 80.0,
+   "apex_deg": 33.5,
+   "l2_inside_mm": 29.4,
+   "props_mm": 34.3,
+   "band_gap_mm": 34.2,
+   "shell_closed": true,
+   "fails": [
+    "nose lands first sooner"
+   ],
+   "nodes": {
+    "NA": [
+     440.0,
+     0.0,
+     10.0
+    ]
+   },
+   "rods": [
+    "NA-T0",
+    "NA-T7",
+    "NA-B0",
+    "NA-B6",
+    "NA-B7"
+   ],
+   "move_base": {}
+  },
+  {
+   "name": "A 5-rod NA(470,-50)",
+   "fam": "A",
+   "blocked": 3.41,
+   "negative": 3.37,
+   "by": {
+    "NA-B7": 1.15,
+    "NA-T0": 0.52,
+    "NA-T7": 0.52,
+    "NA-B0": 0.5,
+    "NA-B6": 0.5,
+    "node NA": 0.23
+   },
+   "d_g": 3.0,
+   "nose_mm": 110.0,
+   "apex_deg": 19.0,
+   "l2_inside_mm": 42.7,
+   "props_mm": 34.3,
+   "band_gap_mm": 33.1,
+   "shell_closed": true,
+   "fails": [
+    "nose lands first sooner"
+   ],
+   "nodes": {
+    "NA": [
+     470.0,
+     0.0,
+     -50.0
+    ]
+   },
+   "rods": [
+    "NA-T0",
+    "NA-T7",
+    "NA-B0",
+    "NA-B6",
+    "NA-B7"
+   ],
+   "move_base": {}
+  },
+  {
+   "name": "A 5-rod NA(470,-34)",
+   "fam": "A",
+   "blocked": 2.99,
+   "negative": 2.96,
+   "by": {
+    "NA-B7": 1.23,
+    "NA-B0": 0.42,
+    "NA-B6": 0.42,
+    "NA-T0": 0.42,
+    "NA-T7": 0.42,
+    "node NA": 0.08
+   },
+   "d_g": 3.1,
+   "nose_mm": 110.0,
+   "apex_deg": 22.0,
+   "l2_inside_mm": 44.8,
+   "props_mm": 34.3,
+   "band_gap_mm": 33.6,
+   "shell_closed": true,
+   "fails": [
+    "nose lands first sooner"
+   ],
+   "nodes": {
+    "NA": [
+     470.0,
+     0.0,
+     -34.0
+    ]
+   },
+   "rods": [
+    "NA-T0",
+    "NA-T7",
+    "NA-B0",
+    "NA-B6",
+    "NA-B7"
+   ],
+   "move_base": {}
+  },
+  {
+   "name": "A 5-rod NA(470,-20)",
+   "fam": "A",
+   "blocked": 3.1,
+   "negative": 3.04,
+   "by": {
+    "NA-B7": 1.3,
+    "NA-B0": 0.42,
+    "NA-B6": 0.42,
+    "NA-T0": 0.42,
+    "NA-T7": 0.42,
+    "node NA": 0.11
+   },
+   "d_g": 3.1,
+   "nose_mm": 110.0,
+   "apex_deg": 24.5,
+   "l2_inside_mm": 42.1,
+   "props_mm": 34.3,
+   "band_gap_mm": 34.0,
+   "shell_closed": true,
+   "fails": [
+    "nose lands first sooner"
+   ],
+   "nodes": {
+    "NA": [
+     470.0,
+     0.0,
+     -20.0
+    ]
+   },
+   "rods": [
+    "NA-T0",
+    "NA-T7",
+    "NA-B0",
+    "NA-B6",
+    "NA-B7"
+   ],
+   "move_base": {}
+  },
+  {
+   "name": "A 5-rod NA(470,-5)",
+   "fam": "A",
+   "blocked": 3.33,
+   "negative": 3.3,
+   "by": {
+    "NA-B7": 1.38,
+    "NA-T0": 0.48,
+    "NA-T7": 0.48,
+    "NA-B0": 0.42,
+    "NA-B6": 0.42,
+    "node NA": 0.15
+   },
+   "d_g": 3.2,
+   "nose_mm": 110.0,
+   "apex_deg": 27.5,
+   "l2_inside_mm": 40.7,
+   "props_mm": 34.3,
+   "band_gap_mm": 34.2,
+   "shell_closed": true,
+   "fails": [
+    "nose lands first sooner"
+   ],
+   "nodes": {
+    "NA": [
+     470.0,
+     0.0,
+     -5.0
+    ]
+   },
+   "rods": [
+    "NA-T0",
+    "NA-T7",
+    "NA-B0",
+    "NA-B6",
+    "NA-B7"
+   ],
+   "move_base": {}
+  },
+  {
+   "name": "A 5-rod NA(470,10)",
+   "fam": "A",
+   "blocked": 3.33,
+   "negative": 3.33,
+   "by": {
+    "NA-B7": 1.46,
+    "NA-B0": 0.46,
+    "NA-B6": 0.46,
+    "NA-T0": 0.38,
+    "NA-T7": 0.38,
+    "node NA": 0.19
+   },
+   "d_g": 3.3,
+   "nose_mm": 110.0,
+   "apex_deg": 29.999999999999996,
+   "l2_inside_mm": 39.4,
+   "props_mm": 34.3,
+   "band_gap_mm": 34.2,
+   "shell_closed": true,
+   "fails": [
+    "nose lands first sooner"
+   ],
+   "nodes": {
+    "NA": [
+     470.0,
+     0.0,
+     10.0
+    ]
+   },
+   "rods": [
+    "NA-T0",
+    "NA-T7",
+    "NA-B0",
+    "NA-B6",
+    "NA-B7"
+   ],
+   "move_base": {}
+  },
+  {
+   "name": "B 4-rod NA(360,-34) + B0-B6, B7 back 30",
+   "fam": "B",
+   "blocked": 3.87,
+   "negative": 3.78,
+   "by": {
+    "node NA": 1.03,
+    "NA-T0": 0.75,
+    "NA-T7": 0.75,
+    "NA-B0": 0.67,
+    "NA-B6": 0.67
+   },
+   "d_g": 2.6,
+   "nose_mm": 0.0,
+   "apex_deg": 35.5,
+   "l2_inside_mm": 26.3,
+   "props_mm": 33.6,
+   "band_gap_mm": 24.7,
+   "shell_closed": true,
+   "fails": [
+    "B7 30 back: B2's field, heavier",
+    "landing below today's (built: NA-B7 out)"
+   ],
+   "nodes": {
+    "NA": [
+     360.0,
+     0.0,
+     -34.0
+    ]
+   },
+   "rods": [
+    "NA-T0",
+    "NA-T7",
+    "NA-B0",
+    "NA-B6",
+    "B0-B6"
+   ],
+   "move_base": {
+    "B7": [
+     178.5,
+     0,
+     -121
+    ]
+   }
+  },
+  {
+   "name": "B 4-rod NA(400,-20) + B0-B6, B7 back 30",
+   "fam": "B",
+   "blocked": 3.18,
+   "negative": 3.11,
+   "by": {
+    "NA-B0": 0.82,
+    "NA-B6": 0.82,
+    "NA-T0": 0.59,
+    "NA-T7": 0.59,
+    "node NA": 0.34
+   },
+   "d_g": 3.3,
+   "nose_mm": 40.0,
+   "apex_deg": 32.5,
+   "l2_inside_mm": 29.4,
+   "props_mm": 34.3,
+   "band_gap_mm": 31.1,
+   "shell_closed": true,
+   "fails": [
+    "nose lands first sooner",
+    "B7 30 back: B2's field, heavier",
+    "landing below today's (built: NA-B7 out)"
+   ],
+   "nodes": {
+    "NA": [
+     400.0,
+     0.0,
+     -20.0
+    ]
+   },
+   "rods": [
+    "NA-T0",
+    "NA-T7",
+    "NA-B0",
+    "NA-B6",
+    "B0-B6"
+   ],
+   "move_base": {
+    "B7": [
+     178.5,
+     0,
+     -121
+    ]
+   }
+  },
+  {
+   "name": "B 4-rod NA(420,-5) + B0-B6, B7 back 30",
+   "fam": "B",
+   "blocked": 2.38,
+   "negative": 2.37,
+   "by": {
+    "NA-B0": 0.65,
+    "NA-B6": 0.65,
+    "NA-T0": 0.42,
+    "NA-T7": 0.42,
+    "node NA": 0.23
+   },
+   "d_g": 3.7,
+   "nose_mm": 60.0,
+   "apex_deg": 33.0,
+   "l2_inside_mm": 29.4,
+   "props_mm": 34.3,
+   "band_gap_mm": 33.3,
+   "shell_closed": true,
+   "fails": [
+    "nose lands first sooner",
+    "B7 30 back: B2's field, heavier",
+    "landing below today's (built: NA-B7 out)"
+   ],
+   "nodes": {
+    "NA": [
+     420.0,
+     0.0,
+     -5.0
+    ]
+   },
+   "rods": [
+    "NA-T0",
+    "NA-T7",
+    "NA-B0",
+    "NA-B6",
+    "B0-B6"
+   ],
+   "move_base": {
+    "B7": [
+     178.5,
+     0,
+     -121
+    ]
+   }
+  },
+  {
+   "name": "B 4-rod NA(440,-34) + B0-B6, B7 back 30",
+   "fam": "B",
+   "blocked": 1.88,
+   "negative": 1.85,
+   "by": {
+    "NA-B0": 0.44,
+    "NA-B6": 0.44,
+    "NA-T0": 0.38,
+    "NA-T7": 0.38,
+    "node NA": 0.23
+   },
+   "d_g": 4.1,
+   "nose_mm": 80.0,
+   "apex_deg": 24.5,
+   "l2_inside_mm": 42.1,
+   "props_mm": 34.3,
+   "band_gap_mm": 32.6,
+   "shell_closed": true,
+   "fails": [
+    "nose lands first sooner",
+    "B7 30 back: B2's field, heavier",
+    "landing below today's (built: NA-B7 out)"
+   ],
+   "nodes": {
+    "NA": [
+     440.0,
+     0.0,
+     -34.0
+    ]
+   },
+   "rods": [
+    "NA-T0",
+    "NA-T7",
+    "NA-B0",
+    "NA-B6",
+    "B0-B6"
+   ],
+   "move_base": {
+    "B7": [
+     178.5,
+     0,
+     -121
+    ]
+   }
+  },
+  {
+   "name": "C ridge NA(380,+-40,-20)",
+   "fam": "C",
+   "blocked": 7.39,
+   "negative": 7.33,
+   "by": {
+    "NA+-B7": 1.59,
+    "NA--B7": 1.59,
+    "NA--T0": 0.61,
+    "NA+-T7": 0.61,
+    "node NA+": 0.56,
+    "node NA-": 0.56,
+    "NA+-B0": 0.5,
+    "NA--B6": 0.5
+   },
+   "d_g": 11.9,
+   "nose_mm": 20.0,
+   "apex_deg": 35.5,
+   "l2_inside_mm": 28.4,
+   "props_mm": 34.3,
+   "band_gap_mm": 27.8,
+   "shell_closed": true,
+   "fails": [],
+   "nodes": {
+    "NA+": [
+     380.0,
+     40.0,
+     -20.0
+    ],
+    "NA-": [
+     380.0,
+     -40.0,
+     -20.0
+    ]
+   },
+   "rods": [
+    "NA+-NA-",
+    "NA+-T0",
+    "NA+-B0",
+    "NA+-B7",
+    "NA+-T7",
+    "NA--T7",
+    "NA--B6",
+    "NA--B7",
+    "NA--T0"
+   ],
+   "move_base": {}
+  },
+  {
+   "name": "C ridge NA(420,+-40,-20)",
+   "fam": "C",
+   "blocked": 6.32,
+   "negative": 6.22,
+   "by": {
+    "NA+-B7": 1.48,
+    "NA--B7": 1.48,
+    "NA--T0": 0.61,
+    "NA+-T7": 0.61,
+    "NA+-T0": 0.4,
+    "NA--T7": 0.4,
+    "NA+-B0": 0.36,
+    "NA--B6": 0.36
+   },
+   "d_g": 13.7,
+   "nose_mm": 60.0,
+   "apex_deg": 29.999999999999996,
+   "l2_inside_mm": 38.5,
+   "props_mm": 34.3,
+   "band_gap_mm": 31.4,
+   "shell_closed": true,
+   "fails": [
+    "nose lands first sooner"
+   ],
+   "nodes": {
+    "NA+": [
+     420.0,
+     40.0,
+     -20.0
+    ],
+    "NA-": [
+     420.0,
+     -40.0,
+     -20.0
+    ]
+   },
+   "rods": [
+    "NA+-NA-",
+    "NA+-T0",
+    "NA+-B0",
+    "NA+-B7",
+    "NA+-T7",
+    "NA--T7",
+    "NA--B6",
+    "NA--B7",
+    "NA--T0"
+   ],
+   "move_base": {}
+  },
+  {
+   "name": "C ridge NA(420,+-80,-20)",
+   "fam": "C",
+   "blocked": 5.94,
+   "negative": 5.85,
+   "by": {
+    "NA+-B7": 1.26,
+    "NA--B7": 1.26,
+    "NA--T0": 0.77,
+    "NA+-T7": 0.77,
+    "NA+-B0": 0.34,
+    "NA--B6": 0.34,
+    "NA+-NA-": 0.31,
+    "NA+-T0": 0.29
+   },
+   "d_g": 14.2,
+   "nose_mm": 60.0,
+   "apex_deg": 29.999999999999996,
+   "l2_inside_mm": 38.6,
+   "props_mm": 37.9,
+   "band_gap_mm": 30.4,
+   "shell_closed": true,
+   "fails": [
+    "nose lands first sooner"
+   ],
+   "nodes": {
+    "NA+": [
+     420.0,
+     80.0,
+     -20.0
+    ],
+    "NA-": [
+     420.0,
+     -80.0,
+     -20.0
+    ]
+   },
+   "rods": [
+    "NA+-NA-",
+    "NA+-T0",
+    "NA+-B0",
+    "NA+-B7",
+    "NA+-T7",
+    "NA--T7",
+    "NA--B6",
+    "NA--B7",
+    "NA--T0"
+   ],
+   "move_base": {}
+  },
+  {
+   "name": "C ridge NA(380,+-80,-34)",
+   "fam": "C",
+   "blocked": 5.79,
+   "negative": 5.7,
+   "by": {
+    "NA+-B7": 0.96,
+    "NA--B7": 0.96,
+    "NA--T0": 0.96,
+    "NA+-T7": 0.96,
+    "NA+-B0": 0.33,
+    "NA--B6": 0.33,
+    "node NA+": 0.31,
+    "node NA-": 0.31
+   },
+   "d_g": 12.3,
+   "nose_mm": 20.0,
+   "apex_deg": 32.0,
+   "l2_inside_mm": 29.4,
+   "props_mm": 34.3,
+   "band_gap_mm": 25.0,
+   "shell_closed": true,
+   "fails": [
+    "nose lands first sooner"
+   ],
+   "nodes": {
+    "NA+": [
+     380.0,
+     80.0,
+     -34.0
+    ],
+    "NA-": [
+     380.0,
+     -80.0,
+     -34.0
+    ]
+   },
+   "rods": [
+    "NA+-NA-",
+    "NA+-T0",
+    "NA+-B0",
+    "NA+-B7",
+    "NA+-T7",
+    "NA--T7",
+    "NA--B6",
+    "NA--B7",
+    "NA--T0"
+   ],
+   "move_base": {}
+  },
+  {
+   "name": "D no nose (front ring open)",
+   "fam": "D",
+   "blocked": 0.0,
+   "negative": 0.0,
+   "by": {},
+   "d_g": -15.8,
+   "nose_mm": null,
+   "apex_deg": null,
+   "l2_inside_mm": -34.8,
+   "props_mm": 6.1,
+   "band_gap_mm": null,
+   "shell_closed": true,
+   "fails": [
+    "L2 outside the cage"
+   ],
+   "nodes": {},
+   "rods": [],
+   "move_base": {}
+  },
+  {
+   "name": "E three-rod front T0-B7, T7-B7",
+   "fam": "E",
+   "blocked": 0.0,
+   "negative": 0.0,
+   "by": {},
+   "d_g": -11.2,
+   "nose_mm": null,
+   "apex_deg": null,
+   "l2_inside_mm": -34.8,
+   "props_mm": 6.1,
+   "band_gap_mm": -1.5,
+   "shell_closed": true,
+   "fails": [
+    "L2 outside the cage",
+    "rods in the prop discs"
+   ],
+   "nodes": {},
+   "rods": [
+    "T0-B7",
+    "T7-B7"
+   ],
+   "move_base": {}
+  },
+  {
+   "name": "E' flat front T0-B6, T7-B0 (X)",
+   "fam": "E",
+   "blocked": 0.0,
+   "negative": 0.0,
+   "by": {},
+   "d_g": -7.6,
+   "nose_mm": null,
+   "apex_deg": null,
+   "l2_inside_mm": -34.8,
+   "props_mm": 6.1,
+   "band_gap_mm": -1.5,
+   "shell_closed": false,
+   "fails": [
+    "L2 outside the cage",
+    "rods in the prop discs",
+    "shell open"
+   ],
+   "nodes": {},
+   "rods": [
+    "T0-B6",
+    "T7-B0"
+   ],
+   "move_base": {}
+  },
+  {
+   "name": "B2 4-rod NA(360,-34), rim B0-B7-B6 straight",
+   "fam": "B2",
+   "blocked": 3.87,
+   "negative": 3.78,
+   "by": {
+    "node NA": 1.03,
+    "NA-T0": 0.75,
+    "NA-T7": 0.75,
+    "NA-B0": 0.67,
+    "NA-B6": 0.67
+   },
+   "d_g": -1.5,
+   "nose_mm": 0.0,
+   "apex_deg": 35.5,
+   "l2_inside_mm": 26.3,
+   "props_mm": 33.6,
+   "band_gap_mm": 24.7,
+   "shell_closed": true,
+   "fails": [
+    "landing below today's (built: NA-B7 out)"
+   ],
+   "nodes": {
+    "NA": [
+     360.0,
+     0.0,
+     -34.0
+    ]
+   },
+   "rods": [
+    "NA-T0",
+    "NA-T7",
+    "NA-B0",
+    "NA-B6"
+   ],
+   "move_base": {
+    "B7": [
+     211.5,
+     0,
+     -121
+    ]
+   }
+  },
+  {
+   "name": "B2 4-rod NA(360,-20), rim B0-B7-B6 straight",
+   "fam": "B2",
+   "blocked": 3.41,
+   "negative": 3.33,
+   "by": {
+    "node NA": 0.8,
+    "NA-B0": 0.69,
+    "NA-B6": 0.69,
+    "NA-T0": 0.61,
+    "NA-T7": 0.61
+   },
+   "d_g": -1.5,
+   "nose_mm": 0.0,
+   "apex_deg": 39.0,
+   "l2_inside_mm": 21.0,
+   "props_mm": 33.6,
+   "band_gap_mm": 26.5,
+   "shell_closed": true,
+   "fails": [
+    "landing below today's (built: NA-B7 out)"
+   ],
+   "nodes": {
+    "NA": [
+     360.0,
+     0.0,
+     -20.0
+    ]
+   },
+   "rods": [
+    "NA-T0",
+    "NA-T7",
+    "NA-B0",
+    "NA-B6"
+   ],
+   "move_base": {
+    "B7": [
+     211.5,
+     0,
+     -121
+    ]
+   }
+  },
+  {
+   "name": "B2 4-rod NA(380,-20), rim B0-B7-B6 straight",
+   "fam": "B2",
+   "blocked": 3.3,
+   "negative": 3.22,
+   "by": {
+    "NA-B0": 0.8,
+    "NA-B6": 0.8,
+    "NA-T0": 0.59,
+    "NA-T7": 0.59,
+    "node NA": 0.5
+   },
+   "d_g": -1.1,
+   "nose_mm": 20.0,
+   "apex_deg": 35.5,
+   "l2_inside_mm": 27.6,
+   "props_mm": 34.3,
+   "band_gap_mm": 29.2,
+   "shell_closed": true,
+   "fails": [
+    "landing below today's (built: NA-B7 out)"
+   ],
+   "nodes": {
+    "NA": [
+     380.0,
+     0.0,
+     -20.0
+    ]
+   },
+   "rods": [
+    "NA-T0",
+    "NA-T7",
+    "NA-B0",
+    "NA-B6"
+   ],
+   "move_base": {
+    "B7": [
+     211.5,
+     0,
+     -121
+    ]
+   }
+  },
+  {
+   "name": "B2 4-rod NA(380,-5), rim B0-B7-B6 straight",
+   "fam": "B2",
+   "blocked": 3.07,
+   "negative": 3.0,
+   "by": {
+    "NA-B0": 0.65,
+    "NA-B6": 0.65,
+    "NA-T0": 0.59,
+    "NA-T7": 0.59,
+    "node NA": 0.57
+   },
+   "d_g": -1.1,
+   "nose_mm": 20.0,
+   "apex_deg": 39.0,
+   "l2_inside_mm": 22.9,
+   "props_mm": 34.3,
+   "band_gap_mm": 30.8,
+   "shell_closed": true,
+   "fails": [
+    "landing below today's (built: NA-B7 out)"
+   ],
+   "nodes": {
+    "NA": [
+     380.0,
+     0.0,
+     -5.0
+    ]
+   },
+   "rods": [
+    "NA-T0",
+    "NA-T7",
+    "NA-B0",
+    "NA-B6"
+   ],
+   "move_base": {
+    "B7": [
+     211.5,
+     0,
+     -121
+    ]
+   }
+  },
+  {
+   "name": "B2 4-rod NA(400,-5), rim B0-B7-B6 straight",
+   "fam": "B2",
+   "blocked": 2.87,
+   "negative": 2.85,
+   "by": {
+    "NA-B0": 0.65,
+    "NA-B6": 0.65,
+    "NA-T0": 0.57,
+    "NA-T7": 0.57,
+    "node NA": 0.42
+   },
+   "d_g": -0.7,
+   "nose_mm": 40.0,
+   "apex_deg": 35.5,
+   "l2_inside_mm": 28.1,
+   "props_mm": 34.3,
+   "band_gap_mm": 32.3,
+   "shell_closed": true,
+   "fails": [
+    "landing below today's (built: NA-B7 out)"
+   ],
+   "nodes": {
+    "NA": [
+     400.0,
+     0.0,
+     -5.0
+    ]
+   },
+   "rods": [
+    "NA-T0",
+    "NA-T7",
+    "NA-B0",
+    "NA-B6"
+   ],
+   "move_base": {
+    "B7": [
+     211.5,
+     0,
+     -121
+    ]
+   }
+  },
+  {
+   "name": "B2 4-rod NA(400,10), rim B0-B7-B6 straight",
+   "fam": "B2",
+   "blocked": 2.64,
+   "negative": 2.56,
+   "by": {
+    "NA-B0": 0.63,
+    "NA-B6": 0.63,
+    "NA-T0": 0.48,
+    "NA-T7": 0.48,
+    "node NA": 0.42
+   },
+   "d_g": -0.7,
+   "nose_mm": 40.0,
+   "apex_deg": 38.5,
+   "l2_inside_mm": 24.0,
+   "props_mm": 34.3,
+   "band_gap_mm": 33.4,
+   "shell_closed": true,
+   "fails": [
+    "landing below today's (built: NA-B7 out)"
+   ],
+   "nodes": {
+    "NA": [
+     400.0,
+     0.0,
+     10.0
+    ]
+   },
+   "rods": [
+    "NA-T0",
+    "NA-T7",
+    "NA-B0",
+    "NA-B6"
+   ],
+   "move_base": {
+    "B7": [
+     211.5,
+     0,
+     -121
+    ]
+   }
+  },
+  {
+   "name": "B2 4-rod NA(420,-5), rim B0-B7-B6 straight",
+   "fam": "B2",
+   "blocked": 2.38,
+   "negative": 2.37,
+   "by": {
+    "NA-B0": 0.65,
+    "NA-B6": 0.65,
+    "NA-T0": 0.42,
+    "NA-T7": 0.42,
+    "node NA": 0.23
+   },
+   "d_g": -0.3,
+   "nose_mm": 60.0,
+   "apex_deg": 33.0,
+   "l2_inside_mm": 29.4,
+   "props_mm": 34.3,
+   "band_gap_mm": 33.3,
+   "shell_closed": true,
+   "fails": [
+    "nose lands first sooner",
+    "landing below today's (built: NA-B7 out)"
+   ],
+   "nodes": {
+    "NA": [
+     420.0,
+     0.0,
+     -5.0
+    ]
+   },
+   "rods": [
+    "NA-T0",
+    "NA-T7",
+    "NA-B0",
+    "NA-B6"
+   ],
+   "move_base": {
+    "B7": [
+     211.5,
+     0,
+     -121
+    ]
+   }
+  },
+  {
+   "name": "B2 4-rod NA(420,10), rim B0-B7-B6 straight",
+   "fam": "B2",
+   "blocked": 2.64,
+   "negative": 2.59,
+   "by": {
+    "NA-B0": 0.75,
+    "NA-B6": 0.75,
+    "NA-T0": 0.46,
+    "NA-T7": 0.46,
+    "node NA": 0.23
+   },
+   "d_g": -0.3,
+   "nose_mm": 60.0,
+   "apex_deg": 36.0,
+   "l2_inside_mm": 28.4,
+   "props_mm": 34.3,
+   "band_gap_mm": 34.0,
+   "shell_closed": true,
+   "fails": [
+    "landing below today's (built: NA-B7 out)"
+   ],
+   "nodes": {
+    "NA": [
+     420.0,
+     0.0,
+     10.0
+    ]
+   },
+   "rods": [
+    "NA-T0",
+    "NA-T7",
+    "NA-B0",
+    "NA-B6"
+   ],
+   "move_base": {
+    "B7": [
+     211.5,
+     0,
+     -121
+    ]
+   }
+  },
+  {
+   "name": "B2 4-rod NA(440,10), rim B0-B7-B6 straight",
+   "fam": "B2",
+   "blocked": 2.15,
+   "negative": 2.11,
+   "by": {
+    "NA-B0": 0.54,
+    "NA-B6": 0.54,
+    "NA-T0": 0.46,
+    "NA-T7": 0.46,
+    "node NA": 0.15
+   },
+   "d_g": 0.2,
+   "nose_mm": 80.0,
+   "apex_deg": 33.5,
+   "l2_inside_mm": 29.4,
+   "props_mm": 34.3,
+   "band_gap_mm": 34.2,
+   "shell_closed": true,
+   "fails": [
+    "nose lands first sooner",
+    "landing below today's (built: NA-B7 out)"
+   ],
+   "nodes": {
+    "NA": [
+     440.0,
+     0.0,
+     10.0
+    ]
+   },
+   "rods": [
+    "NA-T0",
+    "NA-T7",
+    "NA-B0",
+    "NA-B6"
+   ],
+   "move_base": {
+    "B7": [
+     211.5,
+     0,
+     -121
+    ]
+   }
+  },
+  {
+   "name": "B2 4-rod NA(440,-5), rim B0-B7-B6 straight",
+   "fam": "B2",
+   "blocked": 2.03,
+   "negative": 2.0,
+   "by": {
+    "NA-B0": 0.48,
+    "NA-B6": 0.48,
+    "NA-T0": 0.44,
+    "NA-T7": 0.44,
+    "node NA": 0.19
+   },
+   "d_g": 0.1,
+   "nose_mm": 80.0,
+   "apex_deg": 30.5,
+   "l2_inside_mm": 36.3,
+   "props_mm": 34.3,
+   "band_gap_mm": 33.9,
+   "shell_closed": true,
+   "fails": [
+    "nose lands first sooner",
+    "landing below today's (built: NA-B7 out)"
+   ],
+   "nodes": {
+    "NA": [
+     440.0,
+     0.0,
+     -5.0
+    ]
+   },
+   "rods": [
+    "NA-T0",
+    "NA-T7",
+    "NA-B0",
+    "NA-B6"
+   ],
+   "move_base": {
+    "B7": [
+     211.5,
+     0,
+     -121
+    ]
+   }
+  },
+  {
+   "name": "B2 4-rod NA(470,10), rim B0-B7-B6 straight",
+   "fam": "B2",
+   "blocked": 1.92,
+   "negative": 1.93,
+   "by": {
+    "NA-B0": 0.46,
+    "NA-B6": 0.46,
+    "NA-T0": 0.38,
+    "NA-T7": 0.38,
+    "node NA": 0.23
+   },
+   "d_g": 0.8,
+   "nose_mm": 110.0,
+   "apex_deg": 29.999999999999996,
+   "l2_inside_mm": 39.4,
+   "props_mm": 34.3,
+   "band_gap_mm": 34.2,
+   "shell_closed": true,
+   "fails": [
+    "nose lands first sooner",
+    "landing below today's (built: NA-B7 out)"
+   ],
+   "nodes": {
+    "NA": [
+     470.0,
+     0.0,
+     10.0
+    ]
+   },
+   "rods": [
+    "NA-T0",
+    "NA-T7",
+    "NA-B0",
+    "NA-B6"
+   ],
+   "move_base": {
+    "B7": [
+     211.5,
+     0,
+     -121
+    ]
+   }
+  },
+  {
+   "name": "B2f 4-rod NA(360,-28), rim B0-B7-B6 straight",
+   "fam": "B2",
+   "blocked": 3.72,
+   "negative": 3.59,
+   "by": {
+    "node NA": 0.88,
+    "NA-B0": 0.77,
+    "NA-B6": 0.77,
+    "NA-T0": 0.65,
+    "NA-T7": 0.65
+   },
+   "d_g": -1.5,
+   "nose_mm": 0.0,
+   "apex_deg": 37.0,
+   "l2_inside_mm": 24.0,
+   "props_mm": 33.6,
+   "band_gap_mm": 25.5,
+   "shell_closed": true,
+   "fails": [
+    "landing below today's (built: NA-B7 out)"
+   ],
+   "nodes": {
+    "NA": [
+     360.0,
+     0.0,
+     -28.0
+    ]
+   },
+   "rods": [
+    "NA-T0",
+    "NA-T7",
+    "NA-B0",
+    "NA-B6"
+   ],
+   "move_base": {
+    "B7": [
+     211.5,
+     0,
+     -121
+    ]
+   }
+  },
+  {
+   "name": "B2f 4-rod NA(360,-12), rim B0-B7-B6 straight",
+   "fam": "B2",
+   "blocked": 3.26,
+   "negative": 3.22,
+   "by": {
+    "node NA": 0.73,
+    "NA-B0": 0.67,
+    "NA-B6": 0.67,
+    "NA-T0": 0.59,
+    "NA-T7": 0.59
+   },
+   "d_g": -1.5,
+   "nose_mm": 0.0,
+   "apex_deg": 41.0,
+   "l2_inside_mm": 16.1,
+   "props_mm": 33.6,
+   "band_gap_mm": 27.6,
+   "shell_closed": true,
+   "fails": [
+    "landing below today's (built: NA-B7 out)"
+   ],
+   "nodes": {
+    "NA": [
+     360.0,
+     0.0,
+     -12.0
+    ]
+   },
+   "rods": [
+    "NA-T0",
+    "NA-T7",
+    "NA-B0",
+    "NA-B6"
+   ],
+   "move_base": {
+    "B7": [
+     211.5,
+     0,
+     -121
+    ]
+   }
+  },
+  {
+   "name": "B2f 4-rod NA(370,-15), rim B0-B7-B6 straight",
+   "fam": "B2",
+   "blocked": 3.45,
+   "negative": 3.41,
+   "by": {
+    "NA-B0": 0.77,
+    "NA-B6": 0.77,
+    "node NA": 0.73,
+    "NA-T0": 0.59,
+    "NA-T7": 0.59
+   },
+   "d_g": -1.3,
+   "nose_mm": 10.0,
+   "apex_deg": 38.5,
+   "l2_inside_mm": 23.8,
+   "props_mm": 34.3,
+   "band_gap_mm": 28.6,
+   "shell_closed": true,
+   "fails": [
+    "landing below today's (built: NA-B7 out)"
+   ],
+   "nodes": {
+    "NA": [
+     370.0,
+     0.0,
+     -15.0
+    ]
+   },
+   "rods": [
+    "NA-T0",
+    "NA-T7",
+    "NA-B0",
+    "NA-B6"
+   ],
+   "move_base": {
+    "B7": [
+     211.5,
+     0,
+     -121
+    ]
+   }
+  },
+  {
+   "name": "W 4-rod NA(360,-34), bottom window open",
+   "fam": "W",
+   "blocked": 3.87,
+   "negative": 3.78,
+   "by": {
+    "node NA": 1.03,
+    "NA-T0": 0.75,
+    "NA-T7": 0.75,
+    "NA-B0": 0.67,
+    "NA-B6": 0.67
+   },
+   "d_g": -1.5,
+   "nose_mm": 0.0,
+   "apex_deg": 35.5,
+   "l2_inside_mm": 26.3,
+   "props_mm": 33.6,
+   "band_gap_mm": 24.7,
+   "shell_closed": false,
+   "fails": [
+    "shell open"
+   ],
+   "nodes": {
+    "NA": [
+     360.0,
+     0.0,
+     -34.0
+    ]
+   },
+   "rods": [
+    "NA-T0",
+    "NA-T7",
+    "NA-B0",
+    "NA-B6"
+   ],
+   "move_base": {}
+  },
+  {
+   "name": "W 4-rod NA(400,-5), bottom window open",
+   "fam": "W",
+   "blocked": 2.87,
+   "negative": 2.85,
+   "by": {
+    "NA-B0": 0.65,
+    "NA-B6": 0.65,
+    "NA-T0": 0.57,
+    "NA-T7": 0.57,
+    "node NA": 0.42
+   },
+   "d_g": -0.7,
+   "nose_mm": 40.0,
+   "apex_deg": 35.5,
+   "l2_inside_mm": 28.1,
+   "props_mm": 34.3,
+   "band_gap_mm": 32.3,
+   "shell_closed": false,
+   "fails": [
+    "shell open"
+   ],
+   "nodes": {
+    "NA": [
+     400.0,
+     0.0,
+     -5.0
+    ]
+   },
+   "rods": [
+    "NA-T0",
+    "NA-T7",
+    "NA-B0",
+    "NA-B6"
+   ],
+   "move_base": {}
+  }
+ ],
+ "built": {
+  "row29": {
+   "blocked_pct": 5.52,
+   "negative_pct": 5.41,
+   "by_member": {
+    "NA-B7": 1.46,
+    "node NA": 1.38,
+    "NA-B0": 0.67,
+    "NA-B6": 0.67,
+    "NA-T0": 0.67,
+    "NA-T7": 0.67
+   },
+   "mass_g": 2353.9,
+   "d_g": 0.0,
+   "landing_worst_cm": 40.5,
+   "landing_case": "one foot XB1 tilt 30",
+   "landing_flat_cm": 93.0,
+   "landing_tilt_cm": 72.5,
+   "landing_corner_cm": 40.7,
+   "l2_hz": 101.2,
+   "t4_min_mps": 1.28,
+   "t4_case": "impact dir (+1.00 +0.00 +0.00) on NA-XB0-XB7",
+   "t4_corner_mps": 1.306,
+   "cage_first_mm": 8.45,
+   "cage_first_part": "camera rear",
+   "l2_inside_mm": 20.34,
+   "shell_closed": true,
+   "mirror": {
+    "plane": "y",
+    "node_err_mm": 0.0,
+    "rods_unmatched": 0
+   }
+  },
+  "B2 (360,-20)": {
+   "blocked_pct": 3.6,
+   "negative_pct": 3.52,
+   "by_member": {
+    "node NA": 1.03,
+    "NA-B0": 0.69,
+    "NA-B6": 0.69,
+    "NA-T0": 0.59,
+    "NA-T7": 0.59
+   },
+   "mass_g": 2348.1,
+   "d_g": -5.8,
+   "landing_worst_cm": 36.3,
+   "landing_case": "tilt20 az180 on XB1-XB3-XB7-XB5-XB0-XB6-XB2-XB4",
+   "landing_flat_cm": 66.9,
+   "landing_tilt_cm": 36.3,
+   "landing_corner_cm": 38.6,
+   "l2_hz": 98.4,
+   "t4_min_mps": 1.388,
+   "t4_case": "impact dir (+1.00 +0.00 +0.00) on NA-XB0-XB7",
+   "t4_corner_mps": 1.18,
+   "cage_first_mm": 8.45,
+   "cage_first_part": "camera rear",
+   "l2_inside_mm": 17.91,
+   "shell_closed": true,
+   "mirror": {
+    "plane": "y",
+    "node_err_mm": 0.0,
+    "rods_unmatched": 0
+   }
+  },
+  "A (360,-20)": {
+   "blocked_pct": 5.86,
+   "negative_pct": 5.74,
+   "by_member": {
+    "NA-B7": 1.69,
+    "node NA": 1.61,
+    "NA-B0": 0.69,
+    "NA-B6": 0.69,
+    "NA-T0": 0.59,
+    "NA-T7": 0.59
+   },
+   "mass_g": 2353.5,
+   "d_g": -0.4,
+   "landing_worst_cm": 37.5,
+   "landing_case": "tilt20 az180 on XB1-XB3-XB7-XB5-XB0-XB6-XB2-XB4",
+   "landing_flat_cm": 93.0,
+   "landing_tilt_cm": 37.5,
+   "landing_corner_cm": 40.3,
+   "l2_hz": 101.5,
+   "t4_min_mps": 1.259,
+   "t4_case": "impact dir (+1.00 +0.00 +0.00) on NA-XB0-XB7",
+   "t4_corner_mps": 1.297,
+   "cage_first_mm": 8.45,
+   "cage_first_part": "camera rear",
+   "l2_inside_mm": 17.91,
+   "shell_closed": true,
+   "mirror": {
+    "plane": "y",
+    "node_err_mm": 0.0,
+    "rods_unmatched": 0
+   }
+  },
+  "B2 (360,-20) + B7-CF": {
+   "blocked_pct": 3.6,
+   "negative_pct": 3.52,
+   "by_member": {
+    "node NA": 1.03,
+    "NA-B0": 0.69,
+    "NA-B6": 0.69,
+    "NA-T0": 0.59,
+    "NA-T7": 0.59
+   },
+   "mass_g": 2357.1,
+   "d_g": 3.2,
+   "landing_worst_cm": 35.2,
+   "landing_case": "corner hit 35 g on XB7 alone, dir (+0.93 -0.00 -0.37)",
+   "landing_flat_cm": 68.9,
+   "landing_tilt_cm": 36.5,
+   "landing_corner_cm": 35.2,
+   "l2_hz": 100.2,
+   "t4_min_mps": 1.385,
+   "t4_case": "impact dir (+1.00 +0.00 +0.00) on NA-XB0-XB7",
+   "t4_corner_mps": 1.178,
+   "cage_first_mm": 8.45,
+   "cage_first_part": "camera rear",
+   "l2_inside_mm": 17.91,
+   "shell_closed": true,
+   "mirror": {
+    "plane": "y",
+    "node_err_mm": 0.0,
+    "rods_unmatched": 0
+   }
+  },
+  "A0s (360,-34) NA-B7 plain sockets": {
+   "blocked_pct": 5.52,
+   "negative_pct": 5.41,
+   "by_member": {
+    "NA-B7": 1.46,
+    "node NA": 1.38,
+    "NA-B0": 0.67,
+    "NA-B6": 0.67,
+    "NA-T0": 0.67,
+    "NA-T7": 0.67
+   },
+   "mass_g": 2350.8,
+   "d_g": -3.1,
+   "landing_worst_cm": 23.1,
+   "landing_case": "corner hit 35 g on XB7 alone, dir (+0.93 -0.00 -0.37)",
+   "landing_flat_cm": 93.1,
+   "landing_tilt_cm": 72.7,
+   "landing_corner_cm": 23.1,
+   "l2_hz": 101.5,
+   "t4_min_mps": 1.072,
+   "t4_case": "impact dir (+1.00 +0.00 +0.00) on NA-XB0-XB7",
+   "t4_corner_mps": 1.075,
+   "cage_first_mm": 8.45,
+   "cage_first_part": "camera rear",
+   "l2_inside_mm": 19.34,
+   "shell_closed": true,
+   "mirror": {
+    "plane": "y",
+    "node_err_mm": 0.0,
+    "rods_unmatched": 0
+   }
+  },
+  "B2 (360,-34) + B7-CF": {
+   "blocked_pct": 4.06,
+   "negative_pct": 3.96,
+   "by_member": {
+    "node NA": 1.38,
+    "NA-B0": 0.67,
+    "NA-B6": 0.67,
+    "NA-T0": 0.67,
+    "NA-T7": 0.67
+   },
+   "mass_g": 2357.1,
+   "d_g": 3.2,
+   "landing_worst_cm": 35.6,
+   "landing_case": "corner hit 35 g on XB7 alone, dir (+0.93 -0.00 -0.37)",
+   "landing_flat_cm": 68.9,
+   "landing_tilt_cm": 52.7,
+   "landing_corner_cm": 35.6,
+   "l2_hz": 100.2,
+   "t4_min_mps": 1.433,
+   "t4_case": "impact dir (+1.00 +0.00 +0.00) on XB7-NA-XB0",
+   "t4_corner_mps": 1.233,
+   "cage_first_mm": 8.45,
+   "cage_first_part": "camera rear",
+   "l2_inside_mm": 19.96,
+   "shell_closed": true,
+   "mirror": {
+    "plane": "y",
+    "node_err_mm": 0.0,
+    "rods_unmatched": 0
+   }
+  }
+ },
+ "table": [
+  {
+   "layout": "Today: five rods, NA (360, 0, -34)",
+   "blocked": 5.52,
+   "d_g": 0.0,
+   "nose_mm": 0,
+   "apex_deg": 35.5,
+   "landing": "40.5 / 93.0 / 72.5",
+   "verdict": "kept: every gate passes",
+   "key": "row29"
+  },
+  {
+   "layout": "Five rods, NA 14 up",
+   "blocked": 5.86,
+   "d_g": -0.4,
+   "nose_mm": 0,
+   "apex_deg": 39.0,
+   "key": "A (360,-20)",
+   "landing": "37.5 / 93.0 / 37.5",
+   "verdict": "fails: landing, no less blocked"
+  },
+  {
+   "layout": "Five rods, NA-B7 on plain sockets",
+   "blocked": 5.52,
+   "d_g": -3.1,
+   "nose_mm": 0,
+   "apex_deg": 35.5,
+   "key": "A0s (360,-34) NA-B7 plain sockets",
+   "landing": "23.1 / 93.1 / 72.7",
+   "verdict": "fails: landing, no less blocked"
+  },
+  {
+   "layout": "Four rods, straight rim, NA 14 up",
+   "blocked": 3.6,
+   "d_g": -5.8,
+   "nose_mm": 0,
+   "apex_deg": 39.0,
+   "key": "B2 (360,-20)",
+   "landing": "36.3 / 66.9 / 36.3",
+   "verdict": "fails: landing, L2 98.4 Hz"
+  },
+  {
+   "layout": "The same plus B7-CF (row 30 flag)",
+   "blocked": 3.6,
+   "d_g": 3.2,
+   "nose_mm": 0,
+   "apex_deg": 39.0,
+   "key": "B2 (360,-20) + B7-CF",
+   "landing": "35.2 / 68.9 / 36.5",
+   "verdict": "fails: landing"
+  },
+  {
+   "layout": "Four rods, straight rim, B7-CF, NA as today",
+   "blocked": 4.06,
+   "d_g": 3.2,
+   "nose_mm": 0,
+   "apex_deg": 35.5,
+   "key": "B2 (360,-34) + B7-CF",
+   "landing": "35.6 / 68.9 / 52.7",
+   "verdict": "fails: landing"
+  },
+  {
+   "layout": "Four rods, NA 40 forward (screen)",
+   "blocked": 2.64,
+   "d_g": -0.7,
+   "nose_mm": 40.0,
+   "apex_deg": 38.5,
+   "landing": "",
+   "verdict": "fails: landing below today's (built: NA-B7 out)"
+  },
+  {
+   "layout": "Four rods, NA 110 forward (screen)",
+   "blocked": 1.92,
+   "d_g": 0.8,
+   "nose_mm": 110.0,
+   "apex_deg": 29.999999999999996,
+   "landing": "",
+   "verdict": "fails: nose lands first sooner, landing below today's (built: NA-B7 out)"
+  },
+  {
+   "layout": "Five rods, NA 110 forward (screen)",
+   "blocked": 2.99,
+   "d_g": 3.1,
+   "nose_mm": 110.0,
+   "apex_deg": 22.0,
+   "landing": "",
+   "verdict": "fails: nose lands first sooner"
+  },
+  {
+   "layout": "Ridge, two apexes (screen)",
+   "blocked": 5.94,
+   "d_g": 14.2,
+   "nose_mm": 60.0,
+   "apex_deg": 29.999999999999996,
+   "landing": "",
+   "verdict": "fails: nose lands first sooner"
+  },
+  {
+   "layout": "Four rods, window under (screen)",
+   "blocked": 3.87,
+   "d_g": -1.5,
+   "nose_mm": 0.0,
+   "apex_deg": 35.5,
+   "landing": "",
+   "verdict": "fails: shell open"
+  },
+  {
+   "layout": "No nose (screen)",
+   "blocked": 0.0,
+   "d_g": -15.8,
+   "nose_mm": 0,
+   "apex_deg": null,
+   "landing": "",
+   "verdict": "fails: L2 outside the cage"
+  },
+  {
+   "layout": "Flat front, three rods (screen)",
+   "blocked": 0.0,
+   "d_g": -11.2,
+   "nose_mm": 0,
+   "apex_deg": null,
+   "landing": "",
+   "verdict": "fails: L2 outside the cage, rods in the prop discs"
+  }
+ ],
+ "gates": [
+  "the L2 inside the cage by 3 mm or more everywhere (Spark 3 Dec)",
+  "shell closed, mirror exact",
+  "rods 12 mm or more off the prop bands",
+  "props caged",
+  "the apex no sooner on the ground than today's 35.5 deg (DEFAULT)",
+  "built: landing worst no lower than 40.5 cm, the L2 mount 100 Hz or more"
+ ]
+}

@@ -210,7 +210,19 @@ if __name__ == "__main__":
     ap.add_argument("frame"); ap.add_argument("assembly")
     ap.add_argument("--out", default=None)
     ap.add_argument("--rods", action="store_true", help="count the rods' stress and buckling too")
+    ap.add_argument("--model", choices=("v1", "v2"), default="v1",
+                    help="v1 (default): today's QS check; v2: duet/LANDING_MODEL.md's pick (QS screen on the v2 capacities, "
+                         "then the dynamic solve on the governing cases)")
+    ap.add_argument("--qs-only", action="store_true", help="with --model v2: the QS screen alone")
     a = ap.parse_args()
-    r = run(a.frame, a.assembly, rods=a.rods)
+    if a.model == "v2":
+        import landing_model as LM
+        M = F.Model(json.load(open(a.frame)), layers=True, assembly=a.assembly)
+        r = LM.run_v2(M, dyn=not a.qs_only, caps_kw=dict(rods="buckled") if a.rods else None)
+        r.update(frame=a.frame)
+        print(f"worst {r['summary']['worst_cm']} cm ({r['summary']['worst_case']}; {r['summary']['worst_fail']}), "
+              f"QS screen {r['summary']['qs_screen_worst_cm']} ({r['summary']['model']}, F)")
+    else:
+        r = run(a.frame, a.assembly, rods=a.rods)
     if a.out:
         json.dump(r, open(a.out, "w"), indent=1, default=float)

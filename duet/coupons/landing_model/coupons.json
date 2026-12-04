@@ -1,0 +1,184 @@
+[
+ {
+  "name": "pull_rod3_d9_w2",
+  "count": 3,
+  "what": "glue shear tau, 3 mm rod, the common 9 mm socket (c_cage, rod3d)",
+  "size_mm": [
+   20.0,
+   20.0,
+   21.0
+  ],
+  "solid_g": 6.0,
+  "gate": "PASS",
+  "gate_line": "/home/user/nox/.claude/worktrees/agent-a86c6df55a857a16f/duet/coupons/landing_model/pull_rod3_d9_w2.stl PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_vol",
+  "watertight": true
+ },
+ {
+  "name": "pull_rod3_d13_w3",
+  "count": 3,
+  "what": "tau at 13.5 mm (c_cage_L, rod3dL): with d9, whether pull-out grows with depth (bond length cap)",
+  "size_mm": [
+   20.0,
+   20.0,
+   25.5
+  ],
+  "solid_g": 6.64,
+  "gate": "PASS",
+  "gate_line": "/home/user/nox/.claude/worktrees/agent-a86c6df55a857a16f/duet/coupons/landing_model/pull_rod3_d13_w3.stl PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_vo",
+  "watertight": true
+ },
+ {
+  "name": "pull_rod3_anchor",
+  "count": 6,
+  "what": "the far end of each 3 mm pull specimen (rod3L depth 22.5): holds while the test end lets go",
+  "size_mm": [
+   20.0,
+   20.0,
+   34.5
+  ],
+  "solid_g": 7.31,
+  "gate": "PASS",
+  "gate_line": "/home/user/nox/.claude/worktrees/agent-a86c6df55a857a16f/duet/coupons/landing_model/pull_rod3_anchor.stl PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_vo",
+  "watertight": true
+ },
+ {
+  "name": "pull_tube64_d12_w2",
+  "count": 3,
+  "what": "tau, 6 x 4 tube, the common 12 mm socket (tube64t); or the sleeve breaking across layers first",
+  "size_mm": [
+   26.0,
+   26.0,
+   26.0
+  ],
+  "solid_g": 11.89,
+  "gate": "PASS",
+  "gate_line": "/home/user/nox/.claude/worktrees/agent-a86c6df55a857a16f/duet/coupons/landing_model/pull_tube64_d12_w2.stl PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_",
+  "watertight": true
+ },
+ {
+  "name": "pull_tube64_anchor",
+  "count": 3,
+  "what": "the far end of each tube pull specimen",
+  "size_mm": [
+   26.0,
+   26.0,
+   44.0
+  ],
+  "solid_g": 14.42,
+  "gate": "PASS",
+  "gate_line": "/home/user/nox/.claude/worktrees/agent-a86c6df55a857a16f/duet/coupons/landing_model/pull_tube64_anchor.stl PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_",
+  "watertight": true
+ },
+ {
+  "name": "bend_rod3_z",
+  "count": 3,
+  "what": "socket moment capacity, layers across the rod: bearing x layer factor (Z)",
+  "size_mm": [
+   24.0,
+   24.0,
+   19.0
+  ],
+  "solid_g": 7.76,
+  "gate": "PASS",
+  "gate_line": "/home/user/nox/.claude/worktrees/agent-a86c6df55a857a16f/duet/coupons/landing_model/bend_rod3_z.stl PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes",
+  "watertight": true
+ },
+ {
+  "name": "bend_rod3_xy",
+  "count": 3,
+  "what": "socket moment capacity, layers along the rod: bearing (XY); the ratio to bend_rod3_z is the layer factor",
+  "size_mm": [
+   33.0,
+   24.0,
+   16.0
+  ],
+  "solid_g": 12.2,
+  "gate": "PASS",
+  "gate_line": "/home/user/nox/.claude/worktrees/agent-a86c6df55a857a16f/duet/coupons/landing_model/bend_rod3_xy.stl PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volume",
+  "watertight": true
+ },
+ {
+  "name": "bend_tube64_z",
+  "count": 3,
+  "what": "socket moment capacity for the 6 x 4 tube (tube64tL), layers across",
+  "size_mm": [
+   28.0,
+   28.0,
+   28.0
+  ],
+  "solid_g": 12.04,
+  "gate": "PASS",
+  "gate_line": "/home/user/nox/.claude/worktrees/agent-a86c6df55a857a16f/duet/coupons/landing_model/bend_tube64_z.stl PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volum",
+  "watertight": true
+ },
+ {
+  "name": "node_drop_scout",
+  "count": 3,
+  "what": "the scout foot and node under impact: the bumper rate factor (with the print_v2 seat drop) and the sockets' impact moment (bearing x strength rate x layer)",
+  "half": 15.5,
+  "zc": 4.6,
+  "depth": 13.5,
+  "bore": 3.2,
+  "span": 74.0,
+  "size_mm": [
+   58.0,
+   31.0,
+   12.2
+  ],
+  "solid_g": 16.51,
+  "gate": "PASS",
+  "gate_line": "/home/user/nox/.claude/worktrees/agent-a86c6df55a857a16f/duet/coupons/landing_model/node_drop_scout.stl PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_vol",
+  "watertight": true
+ },
+ {
+  "name": "node_drop_cradle_scout",
+  "count": 1,
+  "what": "fixture: holds the node drop by its stubs at L_s",
+  "span": 74.0,
+  "groove_z": 16.2,
+  "size_mm": [
+   104.0,
+   22.0,
+   22.2
+  ],
+  "solid_g": 25.93,
+  "gate": "PASS",
+  "gate_line": "/home/user/nox/.claude/worktrees/agent-a86c6df55a857a16f/duet/coupons/landing_model/node_drop_cradle_scout.stl PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'ero",
+  "watertight": true
+ },
+ {
+  "name": "node_drop_overseer",
+  "count": 3,
+  "what": "the overseer foot and node under impact: the bumper rate factor (with the print_v2 seat drop) and the sockets' impact moment (bearing x strength rate x layer)",
+  "half": 18.2,
+  "zc": 6.1,
+  "depth": 18.0,
+  "bore": 6.2,
+  "span": 122.4,
+  "size_mm": [
+   72.4,
+   36.4,
+   14.2
+  ],
+  "solid_g": 23.54,
+  "gate": "PASS",
+  "gate_line": "/home/user/nox/.claude/worktrees/agent-a86c6df55a857a16f/duet/coupons/landing_model/node_drop_overseer.stl PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_",
+  "watertight": true
+ },
+ {
+  "name": "node_drop_cradle_overseer",
+  "count": 1,
+  "what": "fixture: holds the node drop by its stubs at L_s",
+  "span": 122.4,
+  "groove_z": 19.200000000000003,
+  "size_mm": [
+   152.4,
+   22.0,
+   25.2
+  ],
+  "solid_g": 35.03,
+  "gate": "PASS",
+  "gate_line": "/home/user/nox/.claude/worktrees/agent-a86c6df55a857a16f/duet/coupons/landing_model/node_drop_cradle_overseer.stl PASS {'bodies_plain': 1, 'bodies_eroded': 1, '",
+  "watertight": true
+ }
+]
