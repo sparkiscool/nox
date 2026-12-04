@@ -28,15 +28,15 @@
    "checks": "4 x M3 x 30 go up through the \u00d83.4 holes on the 30.5 square from below (the 3.0 shelf), a 3.0 M3 nylon standoff nut on each, then the power board (60 x 60 E) drops on the studs between the four corner posts (1.0 play a side), a 10 M3 nylon standoff on each stud, the FC on its grommets, 4 x M3 nylon nuts. Tells you: the pattern, the stud length (about 6 left over the nuts) and whether the board fits the keep-out.",
    "mates_with": "4 x M3 x 30, 4 x M3 nylon standoff nut 3.0, power board, 4 x M3 x 10 nylon standoff, MicoAir743-Lite, 4 x M3 nylon nut",
    "same_as_his": "his studs, standoff nut and nylon nuts (core_v4); square, not turned 45 (no S500 slots): PX4 SENS_BOARD_ROT 0",
-   "material": "pctg_cf",
-   "material_label": "PCTG-CF",
+   "material": "pctg",
+   "material_label": "PCTG",
    "print_size_mm": [
     70.0,
     70.0,
     9.0
    ],
    "on_180_bed": true,
-   "mass_g": 7.1,
+   "mass_g": 6.7,
    "print_time_min_E": 29.0,
    "solid_check": "PASS",
    "solid_check_info": "PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [2065.8], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 0, 'ok': True}",
@@ -77,21 +77,21 @@
    "num": "02",
    "file": "02_pi_posts.stl",
    "name": "Pi 5 posts (his)",
-   "checks": "The Pi 5 sits on the four \u00d87 posts on its 58 x 49 holes, its underside 8 over the floor's bottom, and 4 x M2.5 x 5 self-tapping go in from above into the \u00d82.2 x 4 pilots (3.4 of thread). Check the parts under the board clear the 4 of room over the floor bars, and the screws bite without splitting the posts.",
+   "checks": "The Pi 5 sits on the four \u00d87 posts on its 58 x 49 holes, its underside 12.5 over the floor's bottom (posts 8.5, his 4: the turned Pi's plugs pass over the head ties' sockets), and 4 x M2.5 x 5 self-tapping go in from above into the \u00d82.2 x 4 pilots (3.4 of thread). Check the posts stand without wobble and the screws bite without splitting them.",
    "mates_with": "Raspberry Pi 5, 4 x M2.5 x 5 self-tapping (pan head)",
-   "same_as_his": "his posts, pilots and screws (core_v4 PI_POST, core_coupons_v1); the real floor has \u00d87 driver holes in the shelf over them",
-   "material": "pctg_cf",
-   "material_label": "PCTG-CF",
+   "same_as_his": "his posts, pilots and screws (core_v4 PI_POST, core_coupons_v1), 8.5 tall in place of his 4; the real floor has \u00d87 driver holes in the shelf over them",
+   "material": "pctg",
+   "material_label": "PCTG",
    "print_size_mm": [
     70.0,
     61.0,
-    8.0
+    12.5
    ],
    "on_180_bed": true,
-   "mass_g": 8.2,
-   "print_time_min_E": 33.0,
+   "mass_g": 8.6,
+   "print_time_min_E": 36.0,
    "solid_check": "PASS",
-   "solid_check_info": "PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [3031.0], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 0, 'ok': True}",
+   "solid_check_info": "PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [3454.0], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 0, 'ok': True}",
    "bed_face_mm2": 1460.0,
    "dims": [
     {
@@ -239,15 +239,15 @@
    "checks": "Press a Ruthex M3 x 5.7 into each \u00d84.0 hole from the boss top (flush); the flow clip (coupon 05) goes under the bar and 2 x M3 x 10 come up through its 3.0 flange and the boss into the inserts (about 6 of thread).",
    "mates_with": "2 x Ruthex M3 x 5.7, flow clip (coupon 05), 2 x M3 x 10",
    "same_as_his": "his feet \u00d812 x 6.5, \u00d84.0 through, Ruthex inserts, M3 x 10 up through the clip flange (core_v4 FOOT_H, INSERT); on the Duet the floor and bosses are one print, so the insert goes in from the boss top",
-   "material": "pctg_cf",
-   "material_label": "PCTG-CF",
+   "material": "pctg",
+   "material_label": "PCTG",
    "print_size_mm": [
     46.0,
     12.0,
     6.5
    ],
    "on_180_bed": true,
-   "mass_g": 2.4,
+   "mass_g": 2.2,
    "print_time_min_E": 14.0,
    "solid_check": "PASS",
    "solid_check_info": "PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [882.8], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 0, 'ok': True}",
@@ -266,7 +266,7 @@
   {
    "num": "06",
    "file": "06_xt60w_pocket.stl",
-   "name": "XT60W pocket (pack carrier, kept from row 27)",
+   "name": "XT60W pocket (V2: the core floor's sleeve, same pocket as row 27)",
    "checks": "The Amass XT60W-M's body slides into the 8.7 x 16.1 sleeve 7.5 deep from below (a dry fit first, then J-B Weld), its solder cups up through the 6 x 12 window, and the pack's XT60W-F pushes up onto it.",
    "mates_with": "Amass XT60W-M (on hand), the pack's XT60W-F",
    "same_as_his": "Duet carrier (his pack sits in the latch receiver: open question)",
@@ -332,19 +332,19 @@
    "checks": "Each body lies on the strip over its slot pair (VHB under it on the real shelf) and a 3.6 zip tie goes up one slot, over the body and down the other; the UBEC (bay 24) and the buck (bay 18) sit between their 2.0 rails. Tells you the slot size for your ties and whether each bay is wide enough for the part you have.",
    "mates_with": "UBEC 5 V, buck 12 V, RadioMaster XR2, ESC cap, light switch, 5 zip ties 3.6 wide",
    "same_as_his": "his bays (core_v4 UBEC_BAY, BUCK_BAY: rails and zip ties, no screws) and his taped / tied RX and cap",
-   "material": "pctg_cf",
-   "material_label": "PCTG-CF",
+   "material": "pctg",
+   "material_label": "PCTG",
    "print_size_mm": [
-    128.0,
+    132.0,
     14.0,
     6.0
    ],
    "on_180_bed": true,
-   "mass_g": 6.9,
+   "mass_g": 6.8,
    "print_time_min_E": 29.0,
    "solid_check": "PASS",
-   "solid_check_info": "PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [2135.6], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 0, 'ok': True}",
-   "bed_face_mm2": 1692.0,
+   "solid_check_info": "PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [2210.6], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 0, 'ok': True}",
+   "bed_face_mm2": 1748.0,
    "dims": [
     {
      "part": "5 V UBEC",
@@ -403,17 +403,17 @@
     ],
     [
      "RX",
-     79.0,
-     12.0
+     81.0,
+     16.0
     ],
     [
      "cap",
-     99.0,
+     103.0,
      10.0
     ],
     [
      "switch",
-     118.0,
+     122.0,
      10.0
     ]
    ]
@@ -428,16 +428,16 @@
    "material": "pctg",
    "material_label": "PCTG",
    "print_size_mm": [
-    43.8,
-    37.9,
-    21.0
+    60.3,
+    37.4,
+    30.0
    ],
    "on_180_bed": true,
-   "mass_g": 8.4,
-   "print_time_min_E": 35.0,
+   "mass_g": 12.5,
+   "print_time_min_E": 50.0,
    "solid_check": "PASS",
-   "solid_check_info": "PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [3180.1], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 0, 'ok': True}",
-   "bed_face_mm2": 725.0,
+   "solid_check_info": "PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [5005.7], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 0, 'ok': True}",
+   "bed_face_mm2": 960.0,
    "dims": [
     {
      "part": "carbon tube 6 x 4",
@@ -456,13 +456,13 @@
    ],
    "confirmed": true,
    "features": [
-    "6.2 upright: bore 6.2, 18 deep, wall 3.1",
-    "6.2 lying: bore 6.3 with a teardrop roof, 18 deep, wall 3.1 (+0.45 toward the roof)",
-    "3.2 upright: bore 3.2, 15 deep, wall 2.4",
-    "3.2 lying: bore 3.3 with a teardrop roof, 15 deep, wall 2.4 (+0.45 toward the roof)"
+    "6.2 upright: bore 6.2, 27 deep, wall 3.0",
+    "6.2 lying: bore 6.3 with a teardrop roof, 27 deep, wall 3.0 (+0.45 toward the roof)",
+    "3.2 upright: bore 3.2, 22 deep, wall 3.0",
+    "3.2 lying: bore 3.3 with a teardrop roof, 22 deep, wall 3.0 (+0.45 toward the roof)"
    ]
   }
  ],
- "total_g": 66.4,
- "total_min_E": 287.0
+ "total_g": 70.2,
+ "total_min_E": 305.0
 }

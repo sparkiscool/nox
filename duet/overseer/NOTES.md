@@ -21,6 +21,142 @@ Tags:
 - **E** estimate
 - **F** frame model
 
+## V2: the light cage on the pick (ladder row 29, Spark 4 Dec)
+
+Spark: "all of the damage has come from hard landings"; "take the best drone cage on the market right now as the base and build
+ontop of them"; "pctg pctgcf tpu95a and tpu foaming ... the best lightweight cage we can"; "stay as conpact and lightweight as
+possible"; no annealing ("for now we look for more fundfental structural gains"). The pick (bumper research): rigid PCTG joints, no
+TPU boots, no PCTG-CF on landing-path nodes or core-side ties; landing cases first; 8 TPU 95A feet and top domes on a raised face
+(duet/bumpers b0be70a8, OS1 c65ee625, retention 16c2f9a9: M3 x 12 into Ruthex inserts); landing-path sockets 1.5 x deep with
+3.0 walls; only 3 mm rods in the L2's field.
+
+Build: `python3 -m duet.overseer.design` (row 29 is the final step; pack XP -110.95 held, balanced C). Checks on this build:
+`duet/tests/landing.py <frame> <assembly>` (landing), `duet/tests/l2_field.py <assembly>`, `duet/overseer/screws.py <assembly>`,
+`duet/tests/protection.py <assembly> --fit --no-sphere`, `duet/tests/run_struct.py`, `nox/solid_check.py` on every printed file.
+
+### Gates, V1 (row 27) vs V2 (row 29), same scripts
+
+| | V1 row 27 | V2 row 29 |
+|---|---|---|
+| Mass (C/E) | 2168.7 g | 2353.9 g (+185.2) |
+| Hover (E) | 10.0 min | 8.68 min |
+| T/W (E) | 2.51 | 2.26 |
+| Landing worst (F, node-only) | 35.4 cm: one foot XB3 30 deg, the pack strap 450 N | 40.5 cm: one foot XB1 30 deg, the core's CS+ socket moment (B1-CS+ tie) |
+| Landing flat / tilt 20 min / corner min / one foot min (F) | see row 27 | 93.0 / 72.5 / 40.7 / 40.5 cm |
+| Flat drops (F) | | 0.3 and 0.5 m whole; 1.0 m breaks KM--CA2 |
+| T3 flight worst (E) | 0.615 | 0.451 (side landing 6 g) |
+| T3 crash worst (E) | 13.79 | 14.53 (corner XT0, RC-T0 Euler) |
+| T4 survive min (E) | 2.14 m/s | 1.28 m/s (nose impact on NA-XB0-XB7) |
+| First mode (E) | 62.0 Hz | 58.1 Hz |
+| L2 mode / cameras / FC (E) | 102.9 / 130.2 / 1167 Hz | 101.2 / 216.1 / 1207 Hz |
+| Wash (M) | 2.69 % | 4.89 % |
+| L2 field blocked (E, ray model) | 7.24 % | 5.48 % (normal), 5.37 % (-3 deg) |
+| Cage first (E) | 3.75 mm | 8.45 mm (camera rear) |
+| Probes (E) | FAIL -117.3 | FAIL -104.5 (camera rear, edge probe from the side; open, as V1) |
+| Shell | closed | closed, 55 rods, mirror error 0 |
+| CG pack in / out (E) | 1.38 / | 0.39 / 27.7 mm (pack out: the L exception) |
+| Access | | 6 of 6 clear (Pi plugs through the front wall's window, GPIO 5 V, FC USB-C out -y, XT60W, pack swap, swap opening) |
+| Screws | | 90 of 90 (FC nuts with a ball-end key at 10 deg, or a 5.5 nut driver 48 long straight, DEFAULT) |
+| Solid check | 0 fails | 0 fails of 40 printed files, largest 165.1 (core) |
+
+Landing model: duet/tests/landing.py (v2land node-only, F): worst over flat, 8 tilt 20, every one-node corner (35 g) and one foot
+at 30 deg; failure = the first printed node, socket or strap to fail (rods survive). V1 was run with every socket x1.5 (`--sock
+1.5`, its own depths are plain); V2 carries its own x1.5 landing-path sockets (x1.0 in the run).
+
+### Decisions (DEFAULT, each with its alternative)
+
+- **B: the core 10 up** (CORE_DZ 10, Spark's mounts unchanged) so the balanced pack's front tucks under its floor. Alternative A:
+  the L2 and nose about 75 forward to balance the pack behind the core (75 longer).
+- **The Pi turned, ports forward on 8.5 posts** (PI_X0 40): its plugs pass over the head ties' sockets and out a window in the
+  core's front wall with the pack and carrier in. Alternative: his ports aft, the carrier's hubs and ties 40 behind the core.
+- **Shelf re-laid** round the raised floor (UBEC bay, cap, RX, switch); the buck sits 1.5 into the floor (a pocket, 2.5 of floor
+  under it) to keep 2.0 under the Pi. **The +y wall** joins floor and shelf; -y stays open for the Pi's side slide. **40 of plug
+  room** ahead of the ports (USB-A and RJ45 with boots, E). Alternative: right-angle plugs and a shorter window.
+- **CH** (the head ties' floor hub) 5.5 over the core's bottom, off the flow clip's flange. **KC off**, **KM 11** behind the core, **KR off** (CMB to the
+  carrier's KL lugs, 6 x 4). Alternatives in `v2.py` beside each.
+- **LAND_SEC**: the side cameras' rods 3 mm in 22.5 sockets (6 x 4 in 18 held 38.0 cm and weighs 4.2 g more, E), T0-T1 / T6-T7
+  sockets 13.5, P0-CQF+ / P3-CQF- 22.5.
+- **NA-B7** closes the nose's bottom quad (its own mirror: one rod). Alternative: leave the quad open (shell not closed).
+- **Faces**: the inserts' angle is picked from the world direction, so mirror nodes take mirror angles (B0 / B6 face straight
+  down, turned 15 deg); the floor counts the horizontal sockets' teardrop roof; the face is cut again after the gluing collars
+  (a collar stood 1.6 into the dome's room, fit 29.5 mm3), that second cut 0.02 through solid (on the first cut's faces it left
+  zero-volume sheets).
+- **The pedestal r 13.2** (r_face + 2.0), straight down 2.0 before its 45 deg underside, the inserts' bosses to the floor: the dish
+  wall keeps 2.0 at the rim and 2.8 under the cone (r 11.2 down 1.0 left 1.0 walls and a knife edge, solid check FAIL on 12 nodes).
+  +18.7 g over 16 nodes (M). Alternative: underside from 1.0 down (walls 2.1, about 5 g less, E).
+- **Camera plates 4.0** (the coupon's; 3.0 read as necks): +4.2 g (M).
+- **LED strips** end short of the collars on their members.
+
+### The L2 field: what blocks it, the least change under 3 %
+
+5.48 % blocked (E): NA-B7 1.46, node NA 1.38, NA-T0 / NA-T7 / NA-B0 / NA-B6 0.67 each. The least change under 3 %: a three-rod nose
+(NA-B0 and NA-B6 out, row 27's B7-T0 and T7-B7 back) with NA 40 forward: 2.72 % (E, built in scratch on the frame before the
+pedestal; rods 2.45, nodes 0.27), landing worst 39.7 cm (same limit, XB1 one foot), flat 69.5 cm (93 here), +1.3 g. Its cage first
+and shell are not checked (protection.py ran out of memory on that build). Not taken: open for the controller's call.
+
+### Grams, V1 to V2 (C/M by group)
+
+| Group | V1 | V2 | Change |
+|---|---|---|---|
+| cage nodes | 155.8 | 263.5 | +107.7 (1.5 x sockets with 3.0 walls, faces and pedestals, NA, camera mounts) |
+| crushers (TPU) | 43.8 | 105.8 | +62.0 (16 OS1 domes in place of 12) |
+| core | 320.8 | 374.5 | +53.6 (B, +y wall, window, mounts) |
+| pods | 62.3 | 85.9 | +23.6 (PCTG, landing sockets) |
+| head | 270.7 | 277.0 | +6.3 |
+| fasteners | 34.8 | 38.4 | +3.6 (32 face screws and inserts) |
+| carbon | 243.0 | 215.9 | -27.1 |
+| carrier | 132.1 | 106.6 | -25.5 (KR, KC off) |
+| lights | 21.4 | 2.4 | -19.0 (strips) |
+| total | 2168.7 | 2353.9 | +185.2 |
+
+What it buys: landing worst 35.4 to 40.5 cm, 16 feet and tops on TPU, L2 field 7.24 to 5.48 %, cameras 130 to 216 Hz, cage first
+3.75 to 8.45 mm, every print solid. It costs 1.3 min of hover and T4 (nose impact 1.28 m/s).
+
+### Node faces (z_f sent to duet/bumpers, C)
+
+| Node | z_f | Axis / turn |
+|---|---|---|
+| T0 / T7 | 3.75 | |
+| T1 / T6, T2 / T5, T3 / T4 | 3.5 | |
+| B0 / B6 | 3.5 | (0, 0, -1), turned 15 deg |
+| B1 / B5 | 4.0 | |
+| B2 / B4 | 3.5 | |
+| B3 | 3.75 | |
+| B7 | 4.25 | |
+
+Face pilot to every bore 3.02 to 3.14 (C, spec 3.0). Full centres, axes and insert points: `tips` in the assembly.
+
+### Socket walls (C)
+
+| Bore | Wall | Depth | Landing x1.5 | Ends |
+|---|---|---|---|---|
+| 3.2 | 2.0 | 9 | no | 40 |
+| 3.2 | 2.0 | 15 | no | 6 |
+| 3.2 | 3.0 | 13.5 | yes | 62 |
+| 3.2 | 3.0 | 22.5 | yes | 18 |
+| 6.2 | 2.0 | 12 | no | 32 |
+| 6.2 | 3.0 | 18 | yes | 20 |
+| 6.2 | 3.0 | 27 | yes | 16 |
+
+Coupon 09 (`coupons/09_socket_slide.stl`) at the final sizes: 6.2 wall 3.0 depth 27, 3.2 wall 3.0 depth 22.5, 12.5 g, 50 min (E).
+
+### duet/bumpers' own model on this frame (OS1 feet and tops)
+
+`duet/bumpers/v2land.py` (node-only, every socket x1.5 on top of the build's, its z_f taken from this assembly's tips since
+interface.json still holds the 12 pre-V2 faces; `duet/results/overseer_os1_land.json`, `_crash.json`, F): landing worst 49.2 cm
+(one foot XB3 30 deg, the pack strap's guides), flat 93.4, tilt 20 89.2; drops 0.3 and 0.5 m whole, 1.0 m breaks KM--CA2. Crash
+(T4 on that model): worst 45.9 cm (nose impact on XB0-XB7-NA, NA-T7), top 123.4, corner 36.8 (XT0, NA-T0). The headline stays
+landing.py's 40.5 (one model for every landing number).
+
+### Open
+
+- KM+-CA1 / KM--CA1 (6 x 4) is 24.7, under the 33 break-even: merge into a printed body in the topology step.
+- Prop keep-out (duet/tests/clearance.py, rule 12): the core's front corner 5.38 under prop 1's band and the head mount 9.84
+  (M); rods 12.26. B raised the core 10 (row 27's body read 12.42). Both keep the layout's 2.0 outside the wash (WASH_MIN, DEFAULT).
+- 8 tops (T1, T2, T5, T6 included, DEFAULT) against duet/bumpers' 4: the 4-top set is about 25 g lighter (E) with those faces off.
+- Probes FAIL at the rear camera (as V1): an edge from the side reaches it through the rear cell.
+- The L2 field over 3 % (the three-rod nose above).
+
 ## Electronics layout and fit coupons (Spark 4 Dec)
 
 Spark, 4 Dec 6:42 PM: "let's lay out the electronics first, because I also want to print a coupon to test fit and let's do the

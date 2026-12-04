@@ -645,6 +645,78 @@
   "l2_mode": 102.9,
   "t3_flight_worst": 0.615,
   "t3_crash_worst": 13.791,
+  "kept": "yes"
+ },
+ {
+  "step": "Rebuild from the loads, alternative: the L2 head on the lightest set that holds 100 Hz (two 3 mm rods up to the roof's front corners, two to RC, two to the core's front, one down to B7; the ground's other head candidates out)",
+  "mass": 2132.0,
+  "dg": -36.7,
+  "cage_mass": 320.8,
+  "cage_split": {
+   "total": 320.8,
+   "nodes": 185.7,
+   "seats": 14.4,
+   "members": 91.6,
+   "domes": 43.5
+  },
+  "hover": 10.08,
+  "wash": 3.76,
+  "crash_min": 2.249,
+  "crash_mean": 2.437,
+  "crash_corner": 1.207,
+  "tw": 2.53,
+  "first_mode": 134.2,
+  "l2_mode": 95.1,
+  "t3_flight_worst": 0.82,
+  "t3_crash_worst": 16.356,
+  "kept": "no, Spark's call: his own 3-rod head mount is the default (row 28); this one holds the L2 at 100 Hz where his holds 82 in this frame (duet/results/overseer_rebuild.json)"
+ },
+ {
+  "step": "Rebuild from the loads: the front behind the L2's whole field, each pod braced three ways, the cameras on printed brackets with one or two 3 mm rods, Spark's 3-rod L2 head mount (6 x 4 to T0, T7, B7), every member kept only where a gate needs it (duet/overseer/ground.py)",
+  "mass": 2086.6,
+  "dg": -82.1,
+  "cage_mass": 313.8,
+  "cage_split": {
+   "total": 313.8,
+   "nodes": 177.3,
+   "seats": 14.4,
+   "members": 93.0,
+   "domes": 43.5
+  },
+  "hover": 10.42,
+  "wash": 3.45,
+  "crash_min": 2.141,
+  "crash_mean": 2.448,
+  "crash_corner": 1.247,
+  "tw": 2.59,
+  "first_mode": 119.1,
+  "l2_mode": 77.7,
+  "t3_flight_worst": 0.681,
+  "t3_crash_worst": 15.198,
+  "kept": "no, parked (Spark 4 Dec 6:42 PM: electronics layout and fit coupons first, rods after his go): the ground's shell was still open (TF lowered 20, RC-TF and RB-B3 added close it on the start, greedies not rerun); row 27 stays the build"
+ },
+ {
+  "step": "V2: the L2 60 back inside a 3 mm pyramid nose (4 rods and NA-B7, the shell closed), the ring behind its field, a raised face and one TPU dome on every hull node (8 feet), landing-path sockets 1.5 x deep with 3.0 walls, PCTG core and pods, the head on 3 mm rods to RC with 6 x 4 ties down to the front feet and the front pods, the side cameras out of the front props' wash (3 mm rods in 22.5 sockets), the roof's V to the core, the core 10 up on Spark's electronics mounts with the pack's front under its floor (B), the Pi turned on 8.5 posts, LED strips, KR off (CMB-KL ties), KM at the core, KC off, KF with the pack, 6 x 4 ties from the carrier's rear lugs to the rear arm hubs (the L2 over 100 Hz)",
+  "mass": 2353.9,
+  "dg": 185.2,
+  "cage_mass": 466.7,
+  "cage_split": {
+   "total": 466.7,
+   "nodes": 263.5,
+   "seats": 0.0,
+   "members": 97.4,
+   "domes": 105.8
+  },
+  "hover": 8.68,
+  "wash": 4.89,
+  "crash_min": 1.28,
+  "crash_mean": 2.067,
+  "crash_corner": 1.306,
+  "tw": 2.26,
+  "first_mode": 58.1,
+  "l2_mode": 101.2,
+  "t3_flight_worst": 0.451,
+  "t3_crash_worst": 14.534,
   "kept": "yes (final)"
  }
 ]

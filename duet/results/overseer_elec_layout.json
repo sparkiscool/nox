@@ -22,20 +22,20 @@
   "parts": "nox/parts-list.md"
  },
  "levels": {
-  "floor_bottom": -86.0,
+  "floor_bottom": -76.0,
   "floor_t": 4.0,
-  "pi_board_underside": -78.0,
+  "pi_board_underside": -63.5,
   "shelf": [
-   -58.0,
-   -55.0
+   -43.5,
+   -40.5
   ],
   "power_board": [
-   -52.0,
-   -42.0
+   -37.5,
+   -27.5
   ],
   "fc": [
-   -39.4,
-   -31.4
+   -24.9,
+   -16.9
   ],
   "tag": "C (floor bottom M, row 27)"
  },
@@ -159,19 +159,19 @@
    "mass_g": 46.0,
    "size_tag": "spec 85 x 56 x 1.6",
    "pos_tag": "C",
-   "mount": "4 posts \u00d87 x 4 on the floor bars (board underside 8 over the floor's bottom), \u00d82.2 x 4 pilots, 4 x M2.5 x 5 self-tapping from above through \u00d87 driver holes in the shelf; the Pi slides in from the side over the posts (3.2 over the posts' tops to the shelf, cooler on) before the power board goes on",
+   "mount": "4 posts \u00d87 x 8.5 on the floor bars (board underside 12.5 over the floor's bottom), \u00d82.2 x 4 pilots, 4 x M2.5 x 5 self-tapping from above through \u00d87 driver holes in the shelf; the Pi slides in from the side over the posts (3.2 over the posts' tops to the shelf, cooler on) before the power board goes on",
    "his": "\u00d87 posts, board 8 over the plate, M2.5 self-tapping into \u00d82.2 x 4 from above (core_v4 PI_POST, Z_PI; core_coupons_v1)",
    "row27": "4 x M2.5 x 8 F-F standoffs screwed up from below through \u00d812 pads, board 12 over the floor",
-   "same": "same",
-   "why": "his posts, pilots and screws; his top plate was off for the screws, here the shelf has \u00d87 driver holes",
-   "wires": "5 V in on the GPIO 5 V pins (+y edge) from the UBEC; USB-A / RJ45 aft in the open (USB stick boot, the FC USB, the cameras, the L2's Ethernet); microSD at the front end, not reached (boots from the stick, his DEFAULT)",
+   "same": "changed",
+   "why": "his posts (8.5 tall: the turned Pi's plugs clear the head ties' sockets), pilots and screws; turned 180 (ports forward); his top plate was off for the screws, here the shelf has \u00d87 driver holes",
+   "wires": "5 V in on the GPIO 5 V pins (-y edge, turned: the open side) from the UBEC; USB-A / RJ45 forward through the core's front window (USB stick boot, the FC USB, the cameras, the L2's Ethernet); microSD at the aft end, not reached (boots from the stick, his DEFAULT)",
    "screws": [
     {
      "name": "Pi M2.5 x 5 self-tap 0",
      "seat": [
-      -33.5,
+      16.5,
       24.5,
-      -76.4
+      -61.9
      ],
      "axis": [
       0,
@@ -186,9 +186,9 @@
     {
      "name": "Pi M2.5 x 5 self-tap 1",
      "seat": [
-      -33.5,
+      16.5,
       -24.5,
-      -76.4
+      -61.9
      ],
      "axis": [
       0,
@@ -203,9 +203,9 @@
     {
      "name": "Pi M2.5 x 5 self-tap 2",
      "seat": [
+      -41.5,
       24.5,
-      24.5,
-      -76.4
+      -61.9
      ],
      "axis": [
       0,
@@ -220,9 +220,9 @@
     {
      "name": "Pi M2.5 x 5 self-tap 3",
      "seat": [
-      24.5,
+      -41.5,
       -24.5,
-      -76.4
+      -61.9
      ],
      "axis": [
       0,
@@ -237,36 +237,36 @@
    ],
    "holes": [
     [
-     -33.5,
+     16.5,
      24.5
     ],
     [
-     -33.5,
+     16.5,
      -24.5
     ],
     [
-     24.5,
+     -41.5,
      24.5
     ],
     [
-     24.5,
+     -41.5,
      -24.5
     ]
    ],
    "envelope_lo": [
-    -57.0,
+    -45.0,
     -28.0,
-    -78.0
+    -63.5
    ],
    "envelope_hi": [
+    40.0,
     28.0,
-    28.0,
-    -76.4
+    -61.9
    ],
    "centre": [
-    -14.5,
+    -2.5,
     0.0,
-    -77.2
+    -62.7
    ]
   },
   {
@@ -284,19 +284,19 @@
    "screws": [],
    "parent": "Pi 5 board",
    "envelope_lo": [
-    -33.5,
+    -47.0,
     -21.2,
-    -76.4
+    -61.9
    ],
    "envelope_hi": [
-    30.0,
+    16.5,
     21.2,
-    -62.7
+    -48.2
    ],
    "centre": [
-    -1.8,
+    -15.2,
     0.0,
-    -69.6
+    -55.0
    ]
   },
   {
@@ -308,25 +308,25 @@
    "mount": "on the Pi",
    "his": "aft, in the open (core_v4 access: plugs aft)",
    "row27": "forward",
-   "same": "same",
-   "why": "his ports aft: the plugs and the boot stick reach from behind the core",
-   "wires": "plugs aft, 40 of plug room behind (to the carrier)",
+   "same": "turned",
+   "why": "his ports aft; turned forward (DEFAULT) since the pack's carrier ends 3 behind the core",
+   "wires": "plugs forward, 40 of plug room ahead through the core's front window (the access path, checked with the pack and carrier in)",
    "screws": [],
    "parent": "Pi 5 board",
    "envelope_lo": [
-    -59.0,
+    20.0,
     -26.5,
-    -76.4
+    -61.9
    ],
    "envelope_hi": [
-    -37.0,
+    42.0,
     26.5,
-    -60.4
+    -45.9
    ],
    "centre": [
-    -48.0,
+    31.0,
     0.0,
-    -68.4
+    -53.9
    ]
   },
   {
@@ -335,7 +335,7 @@
    "mass_g": 6.0,
    "size_tag": "E 20 x 16 x 8 (bay 24 x 18 x 10; model open)",
    "pos_tag": "C",
-   "mount": "in a bay on the floor ahead of the Pi (x 32 to 50 between 2.0 rails), VHB tape under it and one zip tie over it through the floor",
+   "mount": "in a bay on the floor under the Pi's front (x 32 to 50 between 2.0 rails), sunk 1.5 into the floor (2.0 under the board), VHB tape under it and one zip tie over it through the floor",
    "his": "UBEC + buck bays ahead of the Pi on the hub deck, zip ties, no screws (core_v4 BUCK_BAY 24 x 18 x 10)",
    "row27": "on the shelf between 2.0 rims, a zip tie",
    "same": "same",
@@ -345,17 +345,17 @@
    "envelope_lo": [
     33.0,
     -10.0,
-    -82.0
+    -73.5
    ],
    "envelope_hi": [
     49.0,
     10.0,
-    -74.0
+    -65.5
    ],
    "centre": [
     41.0,
     0.0,
-    -78.0
+    -69.5
    ]
   },
   {
@@ -376,7 +376,7 @@
      "seat": [
       58.0,
       17.0,
-      -89.0
+      -79.0
      ],
      "axis": [
       0,
@@ -393,7 +393,7 @@
      "seat": [
       58.0,
       -17.0,
-      -89.0
+      -79.0
      ],
      "axis": [
       0,
@@ -409,17 +409,17 @@
    "envelope_lo": [
     45.2,
     -8.0,
-    -92.5
+    -82.5
    ],
    "envelope_hi": [
     66.8,
     8.0,
-    -86.0
+    -76.0
    ],
    "centre": [
     56.0,
     0.0,
-    -89.2
+    -79.2
    ]
   },
   {
@@ -438,17 +438,17 @@
    "envelope_lo": [
     52.0,
     11.0,
-    -86.0
+    -76.0
    ],
    "envelope_hi": [
     64.0,
     23.0,
-    -79.5
+    -69.5
    ],
    "centre": [
     58.0,
     17.0,
-    -82.8
+    -72.8
    ]
   },
   {
@@ -467,17 +467,17 @@
    "envelope_lo": [
     52.0,
     -23.0,
-    -86.0
+    -76.0
    ],
    "envelope_hi": [
     64.0,
     -11.0,
-    -79.5
+    -69.5
    ],
    "centre": [
     58.0,
     -17.0,
-    -82.8
+    -72.8
    ]
   },
   {
@@ -497,17 +497,17 @@
    "envelope_lo": [
     42.2,
     -11.2,
-    -95.8
+    -85.8
    ],
    "envelope_hi": [
     69.8,
     11.2,
-    -86.0
+    -76.0
    ],
    "centre": [
     56.0,
     0.0,
-    -90.9
+    -80.9
    ]
   },
   {
@@ -527,17 +527,17 @@
    "envelope_lo": [
     -52.0,
     -32.0,
-    -58.0
+    -43.5
    ],
    "envelope_hi": [
     57.0,
     32.0,
-    -55.0
+    -40.5
    ],
    "centre": [
     2.5,
     0.0,
-    -56.5
+    -42.0
    ]
   },
   {
@@ -558,7 +558,7 @@
      "seat": [
       15.25,
       15.25,
-      -58.0
+      -43.5
      ],
      "axis": [
       0,
@@ -580,7 +580,7 @@
      "seat": [
       15.25,
       -15.25,
-      -58.0
+      -43.5
      ],
      "axis": [
       0,
@@ -602,7 +602,7 @@
      "seat": [
       -15.25,
       15.25,
-      -58.0
+      -43.5
      ],
      "axis": [
       0,
@@ -624,7 +624,7 @@
      "seat": [
       -15.25,
       -15.25,
-      -58.0
+      -43.5
      ],
      "axis": [
       0,
@@ -645,17 +645,17 @@
    "envelope_lo": [
     -30.0,
     -30.0,
-    -52.0
+    -37.5
    ],
    "envelope_hi": [
     30.0,
     30.0,
-    -42.0
+    -27.5
    ],
    "centre": [
     0.0,
     0.0,
-    -47.0
+    -32.5
    ]
   },
   {
@@ -676,7 +676,7 @@
      "seat": [
       15.25,
       15.25,
-      -33.8
+      -19.299999999999997
      ],
      "axis": [
       0,
@@ -693,7 +693,7 @@
      "seat": [
       15.25,
       -15.25,
-      -33.8
+      -19.299999999999997
      ],
      "axis": [
       0,
@@ -710,7 +710,7 @@
      "seat": [
       -15.25,
       15.25,
-      -33.8
+      -19.299999999999997
      ],
      "axis": [
       0,
@@ -727,7 +727,7 @@
      "seat": [
       -15.25,
       -15.25,
-      -33.8
+      -19.299999999999997
      ],
      "axis": [
       0,
@@ -743,17 +743,17 @@
    "envelope_lo": [
     -18.0,
     -18.0,
-    -39.4
+    -24.9
    ],
    "envelope_hi": [
     18.0,
     18.0,
-    -31.4
+    -16.9
    ],
    "centre": [
     0.0,
     0.0,
-    -35.4
+    -20.9
    ]
   },
   {
@@ -762,27 +762,27 @@
    "mass_g": 15.0,
    "size_tag": "E 48 x 20 x 9 (any 5 V 5 A, 43-50 x 17-25 x 7-10)",
    "pos_tag": "C",
-   "mount": "in a bay on the shelf's front (x 33 to 57, y +-25, 2.0 rails), VHB tape under it and one zip tie over it through the shelf",
+   "mount": "in a bay on the shelf's front (x 31 to 55, y +-24, 2.0 rails), VHB tape under it and one zip tie over it through the shelf",
    "his": "bay ahead of the Pi on the hub deck, zip ties, no screws (core_v4 UBEC_BAY)",
    "row27": "on edge between 2.0 rims, a zip tie",
    "same": "same",
    "why": "his bay mount; crosswise (his along x): the Duet's wash-free square is short along x",
-   "wires": "in: the power board's front edge; out 5 V: down the shelf's front edge to the Pi's GPIO 5 V (+y edge), 120 mm (E)",
+   "wires": "in: the power board's front edge; out 5 V: down the shelf's -y edge to the Pi's GPIO 5 V (-y edge, turned), 120 mm (E)",
    "screws": [],
    "envelope_lo": [
-    35.0,
+    33.0,
     -24.0,
-    -55.0
+    -40.5
    ],
    "envelope_hi": [
-    55.0,
+    53.0,
     24.0,
-    -46.0
+    -31.5
    ],
    "centre": [
-    45.0,
+    43.0,
     0.0,
-    -50.5
+    -36.0
    ]
   },
   {
@@ -791,27 +791,27 @@
    "mass_g": 5.0,
    "size_tag": "E \u00d810 x 20 (470 \u00b5F 35 V)",
    "pos_tag": "C",
-   "mount": "lying on the shelf behind the power board, soldered on its battery pads (a zip tie over it through the shelf)",
+   "mount": "lying on the shelf behind the power board along y (+y side, inside the Pi's rear screw hole), soldered on its battery pads (a zip tie over it through the shelf)",
    "his": "lying on the top plate behind the ESC, on the battery leads (core_v4 CAP)",
    "row27": "two saddles with a zip tie each",
-   "same": "same",
-   "why": "his",
+   "same": "moved",
+   "why": "his place; to the +y side, along y, clear of the Pi's rear screw hole",
    "wires": "its legs on the power board's battery pads",
    "screws": [],
    "envelope_lo": [
-    -52.0,
-    -5.0,
-    -55.0
+    -42.0,
+    1.0,
+    -40.5
    ],
    "envelope_hi": [
     -32.0,
-    5.0,
-    -45.0
+    21.0,
+    -30.5
    ],
    "centre": [
-    -42.0,
-    0.0,
-    -50.0
+    -37.0,
+    11.0,
+    -35.5
    ]
   },
   {
@@ -820,27 +820,27 @@
    "mass_g": 2.0,
    "size_tag": "spec 16 x 12 x 6",
    "pos_tag": "C",
-   "mount": "taped on the shelf behind the stack and zip-tied through it",
+   "mount": "on its side (16 x 6 x 12) in the shelf's front -y strip beside the UBEC, taped and zip-tied through the shelf",
    "his": "taped / zip-tied through the top plate beside the stack (core_v4 RX_TP)",
    "row27": "between 2.0 rims, a zip tie",
-   "same": "same",
-   "why": "his",
-   "wires": "UART + 5 V to the FC; antennas out the core's rear corner, away from the props",
+   "same": "moved",
+   "why": "his mount; on its side in the front bay's -y strip (the rear bay holds the cap and the switch between the Pi's screw holes)",
+   "wires": "UART + 5 V to the FC; antennas out the open -y side, away from the props",
    "screws": [],
    "envelope_lo": [
-    -51.0,
-    9.0,
-    -55.0
+    33.0,
+    -32.0,
+    -40.5
    ],
    "envelope_hi": [
-    -39.0,
-    25.0,
-    -49.0
+    49.0,
+    -26.0,
+    -28.5
    ],
    "centre": [
-    -45.0,
-    17.0,
-    -52.0
+    41.0,
+    -29.0,
+    -34.5
    ]
   },
   {
@@ -849,7 +849,7 @@
    "mass_g": 3.0,
    "size_tag": "E 10 x 20 x 10 (to buy)",
    "pos_tag": "C",
-   "mount": "VHB and a zip tie through the shelf, lever aft (reached from behind the core)",
+   "mount": "VHB and a zip tie through the shelf (-y side, inside the Pi's rear screw hole), lever toward the open -y side (11 in from the shelf's edge)",
    "his": "none (his Overseer has no light switch)",
    "row27": "between 2.0 rims, a zip tie",
    "same": "same",
@@ -857,19 +857,19 @@
    "wires": "12 V in from the buck; out to the two LED strips (a lead up each front diagonal)",
    "screws": [],
    "envelope_lo": [
-    -50.0,
-    -27.0,
-    -55.0
+    -42.0,
+    -21.0,
+    -40.5
    ],
    "envelope_hi": [
-    -40.0,
-    -7.0,
-    -45.0
+    -32.0,
+    -1.0,
+    -30.5
    ],
    "centre": [
-    -45.0,
-    -17.0,
-    -50.0
+    -37.0,
+    -11.0,
+    -35.5
    ]
   },
   {
@@ -1533,8 +1533,26 @@
  "checks": {
   "pairs": [
    {
+    "a": "Pi 5 board",
+    "b": "buck 12 V",
+    "gap_mm": 2.0,
+    "ok": true
+   },
+   {
     "a": "power board keep-out",
     "b": "ESC cap",
+    "gap_mm": 2.0,
+    "ok": true
+   },
+   {
+    "a": "power board keep-out",
+    "b": "light switch",
+    "gap_mm": 2.0,
+    "ok": true
+   },
+   {
+    "a": "UBEC 5 V",
+    "b": "RX XR2",
     "gap_mm": 2.0,
     "ok": true
    },
@@ -1542,6 +1560,18 @@
     "a": "ESC cap",
     "b": "light switch",
     "gap_mm": 2.0,
+    "ok": true
+   },
+   {
+    "a": "buck 12 V",
+    "b": "flow MTF-02P",
+    "gap_mm": 2.5,
+    "ok": true
+   },
+   {
+    "a": "buck 12 V",
+    "b": "flow clip",
+    "gap_mm": 2.5,
     "ok": true
    },
    {
@@ -1551,12 +1581,6 @@
     "ok": true
    },
    {
-    "a": "Pi Active Cooler",
-    "b": "buck 12 V",
-    "gap_mm": 3.0,
-    "ok": true
-   },
-   {
     "a": "buck 12 V",
     "b": "flow boss +",
     "gap_mm": 3.0,
@@ -1578,71 +1602,41 @@
     "a": "flow MTF-02P",
     "b": "flow boss -",
     "gap_mm": 3.0,
-    "ok": true
-   },
-   {
-    "a": "buck 12 V",
-    "b": "flow MTF-02P",
-    "gap_mm": 4.0,
-    "ok": true
-   },
-   {
-    "a": "buck 12 V",
-    "b": "flow clip",
-    "gap_mm": 4.0,
-    "ok": true
-   },
-   {
-    "a": "ESC cap",
-    "b": "RX XR2",
-    "gap_mm": 4.0,
-    "ok": true
-   },
-   {
-    "a": "Pi 5 board",
-    "b": "buck 12 V",
-    "gap_mm": 5.0,
     "ok": true
    },
    {
     "a": "power board keep-out",
     "b": "UBEC 5 V",
-    "gap_mm": 5.0,
+    "gap_mm": 3.0,
     "ok": true
    },
    {
-    "a": "Pi ports (USB-A / RJ45)",
-    "b": "ESC cap",
-    "gap_mm": 5.4,
-    "ok": true
-   },
-   {
-    "a": "Pi ports (USB-A / RJ45)",
+    "a": "power board keep-out",
     "b": "RX XR2",
-    "gap_mm": 5.4,
+    "gap_mm": 3.0,
     "ok": true
    },
    {
     "a": "Pi ports (USB-A / RJ45)",
-    "b": "light switch",
-    "gap_mm": 5.4,
+    "b": "buck 12 V",
+    "gap_mm": 3.6,
     "ok": true
    },
    {
-    "a": "Pi Active Cooler",
+    "a": "Pi ports (USB-A / RJ45)",
     "b": "UBEC 5 V",
-    "gap_mm": 7.7,
+    "gap_mm": 5.4,
+    "ok": true
+   },
+   {
+    "a": "Pi ports (USB-A / RJ45)",
+    "b": "RX XR2",
+    "gap_mm": 5.4,
     "ok": true
    },
    {
     "a": "Pi Active Cooler",
     "b": "ESC cap",
-    "gap_mm": 7.7,
-    "ok": true
-   },
-   {
-    "a": "Pi Active Cooler",
-    "b": "RX XR2",
     "gap_mm": 7.7,
     "ok": true
    },
@@ -1659,14 +1653,14 @@
     "ok": true
    },
    {
-    "a": "power board keep-out",
-    "b": "RX XR2",
-    "gap_mm": 9.0,
+    "a": "Pi ports (USB-A / RJ45)",
+    "b": "flow boss +",
+    "gap_mm": 10.0,
     "ok": true
    },
    {
-    "a": "power board keep-out",
-    "b": "light switch",
+    "a": "Pi ports (USB-A / RJ45)",
+    "b": "flow boss -",
     "gap_mm": 10.0,
     "ok": true
    },
@@ -1677,9 +1671,27 @@
     "ok": true
    },
    {
-    "a": "Pi Active Cooler",
+    "a": "Pi 5 board",
+    "b": "flow boss +",
+    "gap_mm": 12.0,
+    "ok": true
+   },
+   {
+    "a": "Pi 5 board",
+    "b": "flow boss -",
+    "gap_mm": 12.0,
+    "ok": true
+   },
+   {
+    "a": "Pi 5 board",
+    "b": "flow MTF-02P",
+    "gap_mm": 12.5,
+    "ok": true
+   },
+   {
+    "a": "Pi 5 board",
     "b": "flow clip",
-    "gap_mm": 12.2,
+    "gap_mm": 12.5,
     "ok": true
    },
    {
@@ -1689,26 +1701,38 @@
     "ok": true
    },
    {
-    "a": "Pi 5 board",
+    "a": "FC MicoAir743-Lite",
+    "b": "light switch",
+    "gap_mm": 14.0,
+    "ok": true
+   },
+   {
+    "a": "Pi ports (USB-A / RJ45)",
+    "b": "flow MTF-02P",
+    "gap_mm": 14.1,
+    "ok": true
+   },
+   {
+    "a": "Pi ports (USB-A / RJ45)",
     "b": "flow clip",
-    "gap_mm": 14.2,
+    "gap_mm": 14.1,
     "ok": true
    }
   ],
   "wash": [
    {
     "part": "Pi 5 board",
-    "outside_disc_mm": 3.1,
+    "outside_disc_mm": 10.5,
     "ok": true
    },
    {
     "part": "Pi Active Cooler",
-    "outside_disc_mm": 23.1,
+    "outside_disc_mm": 14.5,
     "ok": true
    },
    {
     "part": "Pi ports (USB-A / RJ45)",
-    "outside_disc_mm": 3.2,
+    "outside_disc_mm": 13.6,
     "ok": true
    },
    {
@@ -1748,22 +1772,22 @@
    },
    {
     "part": "UBEC 5 V",
-    "outside_disc_mm": 7.5,
+    "outside_disc_mm": 8.7,
     "ok": true
    },
    {
     "part": "ESC cap",
-    "outside_disc_mm": 25.0,
+    "outside_disc_mm": 17.8,
     "ok": true
    },
    {
     "part": "RX XR2",
-    "outside_disc_mm": 9.1,
+    "outside_disc_mm": 4.9,
     "ok": true
    },
    {
     "part": "light switch",
-    "outside_disc_mm": 8.1,
+    "outside_disc_mm": 17.8,
     "ok": true
    },
    {
@@ -1827,13 +1851,35 @@
     "tool": "screwdriver through the shelf's \u00d87 hole",
     "blocked_by": [],
     "row27_rods_in_path": [
+     "RC-T1"
+    ],
+    "ok": true
+   },
+   {
+    "screw": "Pi M2.5 x 5 self-tap 1",
+    "part": "Pi 5 board",
+    "stage": 3,
+    "tool": "screwdriver through the shelf's \u00d87 hole",
+    "blocked_by": [],
+    "row27_rods_in_path": [
+     "RC-T6"
+    ],
+    "ok": true
+   },
+   {
+    "screw": "Pi M2.5 x 5 self-tap 2",
+    "part": "Pi 5 board",
+    "stage": 3,
+    "tool": "screwdriver through the shelf's \u00d87 hole",
+    "blocked_by": [],
+    "row27_rods_in_path": [
      "RC-T3",
      "RC-CA1"
     ],
     "ok": true
    },
    {
-    "screw": "Pi M2.5 x 5 self-tap 1",
+    "screw": "Pi M2.5 x 5 self-tap 3",
     "part": "Pi 5 board",
     "stage": 3,
     "tool": "screwdriver through the shelf's \u00d87 hole",
@@ -1845,30 +1891,14 @@
     "ok": true
    },
    {
-    "screw": "Pi M2.5 x 5 self-tap 2",
-    "part": "Pi 5 board",
-    "stage": 3,
-    "tool": "screwdriver through the shelf's \u00d87 hole",
-    "blocked_by": [],
-    "row27_rods_in_path": [],
-    "ok": true
-   },
-   {
-    "screw": "Pi M2.5 x 5 self-tap 3",
-    "part": "Pi 5 board",
-    "stage": 3,
-    "tool": "screwdriver through the shelf's \u00d87 hole",
-    "blocked_by": [],
-    "row27_rods_in_path": [],
-    "ok": true
-   },
-   {
     "screw": "flow M3 x 10 0",
     "part": "flow MTF-02P",
     "stage": 2,
     "tool": "screwdriver from below through the open bottom",
     "blocked_by": [],
-    "row27_rods_in_path": [],
+    "row27_rods_in_path": [
+     "HL+-CH+"
+    ],
     "ok": true
    },
    {
@@ -1877,7 +1907,9 @@
     "stage": 2,
     "tool": "screwdriver from below through the open bottom",
     "blocked_by": [],
-    "row27_rods_in_path": [],
+    "row27_rods_in_path": [
+     "HL--CH-"
+    ],
     "ok": true
    },
    {
@@ -2136,11 +2168,11 @@
    -54.31
   ],
   "cg": [
-   -8.2,
-   0.01,
-   -54.66
+   -7.91,
+   -0.0,
+   -53.9
   ],
-  "cg_shift_xy_mm": 9.58,
+  "cg_shift_xy_mm": 9.3,
   "items": [
    {
     "item": "LED clip left",
@@ -2192,9 +2224,9 @@
      -66.2
     ],
     "to": [
-     -12.4,
+     -4.6,
      0.0,
-     -75.9
+     -61.4
     ],
     "tag": "C"
    },
@@ -2209,7 +2241,7 @@
     "to": [
      0.0,
      0.0,
-     -42.2
+     -27.7
     ],
     "tag": "C"
    },
@@ -2222,9 +2254,9 @@
      -43.0
     ],
     "to": [
-     -42.0,
-     0.0,
-     -50.0
+     -37.0,
+     11.0,
+     -35.5
     ],
     "tag": "C"
    },
@@ -2237,9 +2269,9 @@
      -38.0
     ],
     "to": [
-     45.0,
+     43.0,
      0.0,
-     -50.5
+     -36.0
     ],
     "tag": "C"
    },
@@ -2254,7 +2286,7 @@
     "to": [
      41.0,
      0.0,
-     -78.0
+     -69.5
     ],
     "tag": "C"
    },
@@ -2267,9 +2299,9 @@
      -45.0
     ],
     "to": [
-     -45.0,
-     17.0,
-     -52.0
+     41.0,
+     -29.0,
+     -34.5
     ],
     "tag": "C"
    },
@@ -2282,9 +2314,9 @@
      -43.0
     ],
     "to": [
-     -45.0,
-     -17.0,
-     -50.0
+     -37.0,
+     -11.0,
+     -35.5
     ],
     "tag": "C"
    },
@@ -2299,7 +2331,7 @@
     "to": [
      56.0,
      0.0,
-     -89.2
+     -79.2
     ],
     "tag": "C"
    },
@@ -2314,7 +2346,7 @@
     "to": [
      56.0,
      0.0,
-     -90.9
+     -80.9
     ],
     "tag": "C"
    },
