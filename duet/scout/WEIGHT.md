@@ -85,10 +85,15 @@ Spark: "I am not printing geometrical shapes topology needs to be better", "This
 | B3 | smoke, full (h 2.0, gen 1.11); bridge reach 4 (gen 1.34); reach 8 (gen 0.98, 498 mm3 drawn added) | 13.06 / 2.011 | 12.34 / 0.251, 12.20 / 0.271, 12.42 / 0.247 (all gate FAIL: necks, wall under 2.0); 13.65 / 1.225 | revoked: no washer ring, 39 mm3 of land rounded |
 | B1 | smoke (h 1.5, gen 0.87); bound head 1.10 (gen 1.38); grid h 1.1 (stopped at start, node hold) | 10.30 / 0.635 | 10.34 / 0.643, 10.62 / 0.731 (both weaker) | node hold |
 | core | smoke and full (h 2.5, gen 8.56, x 1.0); x 2.0 (OOM in the build, rebuilt from its layout: 17.13); x 2.0 on the strike 3 setup (pockets' ways in, exact mirror) | 79.22 / 3.260 (ref 97.44) | 88.43 / 3.284, 79.87 / 3.774 (gate FAIL, 2.1 off mirror); 94.68 / 0.995 (gate FAIL: 3 necks where sealed pockets filled, 2.04 off mirror) | strike 3 resuming (died on a full disk, not a strike) |
-| cradle | smoke (hold released), full (h 1.4, gen 1.60); connectivity limit 5 (k5); finish drawn (d3) | 6.21 / 0.189 | 6.39 / 0.214; 6.45 / 0.120 (3 bodies); 7.46 / 0.111 (3 bodies, heavier) | strike 3 running |
+| cradle | smoke (hold released), full (h 1.4, gen 1.60); connectivity limit 5 (k5); finish drawn (d3) | 6.21 / 0.189 | 6.39 / 0.214 (weaker); 6.45 / 0.120 (3 bodies); 7.46 / 0.111 (3 bodies, heavier); 6.18 / 0.079 (gate FAIL: a 697 mm3 lump on a 2.4 neck, a 423 mm3 lump on a 3.0 neck, 3 bodies at erode 1.0) | strike 3 failed: back to its system pass (below) |
 | pod1, pod2 | queued | 5.72, 4.90 (C) | - | - |
 | B0, B2, M1, M3, M7 | not run: node hold for the rod room | | | |
 
+- Cradle, what blocks it after three strikes:
+  - Its drawn interfaces are 3532 of its 5129 mm3 (69 %, C). Only 1.6 cm3 is left to generate.
+  - The organic finish cuts the interfaces apart (pass8, k5: 3 bodies on 0.0 mm2 joints).
+  - The drawn finish keeps them whole, but leaves two lumps on necks by the camera interface (d3).
+  - Back to its system pass: fewer or smaller interfaces (the camera rails, the horn paddle and the idler boss), so more of the part is room, and the nod's keep-out set again so the room joins the two arms.
 - Not run on purpose (DEFAULT): the twelve TPU domes and feet keep the crush study's shape. Topology for stiffness would undo a crush design.
 - Their seats stay as drawn. The first pass 8 builds lost the PCTG washer ring (74.7 mm3 each, M): the dome's room cut held it, and the build subtracts the cuts. `--seat-exact` cuts the room less the ring, and a guard holds the land's top and side flat.
 - The node runs wait for the rod-room setup (duet/lib/node_room.py, another worker).
