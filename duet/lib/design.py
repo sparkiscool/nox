@@ -152,7 +152,7 @@ class Design:
         rs = [stops[k] for k, _, _ in ds]
         for k, _, _ in ds:
             self.stops[(k, n)] = stops[k]
-        hub_r = max(b / 2 + w for b, w in zip(bore, wall)) + hub_extra
+        hub_r = max((b / 2 + w for b, w in zip(bore, wall)), default=3.5) + hub_extra   # no socket (a printed bracket's end): a 4 mm hub
         solid = G.node(self.nodes[n]["p"], dirs, bore, depth, wall, rs, hub_r=hub_r, extra=extra, neck_r=neck_r)
         self.node_solids[n] = solid
         return solid
