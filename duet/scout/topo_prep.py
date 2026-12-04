@@ -862,6 +862,9 @@ def clean_shells(m, min_mm3=1.0):
     return out, float(-vol[small & (vol < 0)].sum()), float(vol[small & (vol > 0)].sum()), int(small.sum())
 
 
+BRIDGE_REACH = dict(B3=8.0)   # B3 strike 3 (4 Dec): at reach 4 (142 mm3) its raised face still joined over 8.2 mm2, a neck (M)
+
+
 def bridge_gaps(S, orig, gap_max=2.0, reach=4.0, pitch=0.2, min_mm3=20.0):
     """pass 8 (4 Dec, B3: its raised face and its socket body, two drawn bodies 0.97 mm apart (M), read as one body on the engine's
     2.0 grid, so its connectivity row held nothing and the result joined them over 0.1 mm2, a gate FAIL twice): two drawn bodies
@@ -1215,7 +1218,7 @@ def main():
         # nothing of the keep-outs may eat a drawn interface: keep-outs less the drawn (bores stay)
         S.keep = [U(S.keep) - U([d for d in S.drawn])]
         if V7 and key != "core":                          # not the core: bridged at 2.5 its drawn took 4.3 cm3 more and the wall
-            bridge_gaps(S, orig)                          # repair 15.6 (4.5 before), drawn 76.1 cm3 over the part's 65.5 (4 Dec)
+            bridge_gaps(S, orig, reach=BRIDGE_REACH.get(key, 4.0))   # repair 15.6 (4.5 before), drawn 76.1 cm3 over the part's 65.5 (4 Dec)
         if V7 and key == "core":
             repair_walls(S, orig=orig)
         od = os.path.join(out0, key)
