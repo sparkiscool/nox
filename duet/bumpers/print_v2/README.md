@@ -112,7 +112,7 @@ Pictures (`pics/`): one per print file (`<file>.png`), the foot on its node face
 The print files are per ring, one STL for every bottom node and one for every top node (the dish is the same on each);
 z_f per node is in `../interface.json`.
 
-Hardware (CHECK on hand): Ruthex M3 x 5.7 heat-set inserts (one a Scout node, two an Overseer node); Scout M3 x 8 button
+Hardware (on hand, Spark 4 Dec; sizes to confirm): Ruthex M3 x 5.7 heat-set inserts (one a Scout node, two an Overseer node); Scout M3 x 8 button
 head (ISO 7380) and M3 x 12 x 1 steel washer; Overseer two M3 x 12 button heads.
 
 ## Print settings
