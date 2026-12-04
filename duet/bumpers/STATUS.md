@@ -1,9 +1,29 @@
-# Bumpers: status (4 Dec, paused)
+# Bumpers: status (4 Dec)
 
-Paused on the coordinator's word: the bumper design now waits for the whole-cage baseline research (Spark 4 Dec: start from
-the most advanced cages today). No print files, coupons or slicing prompt were made. Every number here is E or M as tagged.
+## v2 (Scout S2, Overseer OS1): ready to print, coupons first
+`print_v2/README.md` (picks, numbers, files, print settings, coupons, slicing prompt); `v2pick.py` -> `print_v2/choice.json`,
+`v2build.py` -> print files, pictures, `print_v2/results.json`. All 20 STLs PASS `nox/solid_check.py`. F frame model, E
+estimate, C drawn.
+- **Scout:** foot DEFAULT flat hex-core dome R32 H12 hex 30 %, 3.24 g fitted, proud 9.3: worst landing 102.7 cm (today
+  93.5), flat 203.7, tilt 130.5 (today 143.4), 1.5 m drop whole (F). Alternative hex column r14 H11, 3.31 g. Top hex column
+  r13 H13 28 %, 3.45 g: crash worst 199.3 (today 174.2), top 206.4, corner 157.1. Set 5.1 g under the plainest that meets.
+- **Overseer:** foot DEFAULT dual-rate hex column r14 H21 (core 20 %, top 5 mm 15 %), 6.30 g, proud 19: worst 36.1 (today
+  35.3), flat 64.3, tilt 58.0 (today 60.3), 0.5 m drop whole (today breaks), 1.0 m breaks the rim. Alternative one-rate
+  hex column r13 H23 22 %, 6.49 g. Top hex column r13 H19 20 %, 5.72 g: crash worst 39.1 (today 36.5), top 99.2 (today
+  106.5), corner 16.4. Set 6.9 g under plain domes, which do not meet.
+- Whole drone against today: Scout +2.8 g, Overseer +29.4 g (F), mostly the research's retention (M3, plate).
+- **Next:** print the pull and drop coupons; record peaks and crushes here; the foaming-TPU foot only if the drop coupon
+  says so. Rerun `v2land.py` / `v2crash.py` on the Overseer V2 frame when it lands (these runs use the frame in this
+  branch). The drones' assemblies still carry today's domes ("dome {k}"): their workers place the ring files at z_f.
 
-## Done
+## Coupon results
+(none yet)
+
+## Earlier (paused 4 Dec, kept)
+
+The notes below were written when the study paused for the whole-cage baseline research.
+
+### Done
 - **Today's domes and their cuts** (`study2/slot_volume.py`: as-built mesh volume vs the same dome with no slots, M;
   `study2/collars_in_domes.py`: which socket collars enter each dome). All 24 domes are slotted. Volume lost:
   Overseer T0/T7 1.8 %, T3/T4 3.8 %, B0/B6 6.2 %, B1/B5 9.3 %, B2/B4 5.2 %, B3 7.2 %, B7 6.5 %;
@@ -24,7 +44,7 @@ the most advanced cages today). No print files, coupons or slicing prompt were m
   to the crown. Pull-through tau x 2 pi r_w h: at h 2.0 it is 600 to 900 N (tau 8 to 12 MPa, E), over the window's top;
   **h 1.5 gives 450 to 670 N, inside 450 to 675** (pick). Insert top 0.8 under the face so the cone gives it a 3.0 wall.
 
-## Half done (not run)
+### Half done (not run, superseded by v2)
 - The wider shape comparison (S0 today, S1 sunk + chimney, L lifted clean, F flattened, E elongated, RG ringed, BW
   bellows, CW cup on the node) on T4, landing and mass: concepts and checks defined, script not written.
 - Hard landings as a load case (0.3 / 0.5 / 1.0 / 1.5 m flat and one foot first, per-node socket use, first node to
@@ -35,11 +55,11 @@ the most advanced cages today). No print files, coupons or slicing prompt were m
 - Side-swipe and snag loads on the retention (mu x the dome's peak crush force x crown height / foot ring radius): needs
   the T4 spring forces.
 
-## Resume
+### Resume (superseded by v2)
 Run from the repo root: `python3 duet/bumpers/study2/slot_volume.py`, `python3 duet/bumpers/study2/collars_in_domes.py`.
 Then write `study2/study2.py` as above (BU.columns for S0/S1/L/CW, own column model for the others, DR.frame_with + FR.Model
 for T4 and the landings), on the baseline research's pick.
 
-## Kept whatever the baseline picks
+### Kept whatever the baseline picks
 The cut audit, the retention targets and breaking order, the M3 pick and the chimney shelf sizing (any screwed bumper),
 and the landing load case method.
