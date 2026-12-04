@@ -9,6 +9,11 @@ cores): a run starts only while the estimated peaks of the running ones and its 
 arguments after -- go to every topo_run.py call (e.g. --set name=value, --gen-scale 1.1). An item may name its own pass and
 arguments, part@pass or part@pass@--gen-scale=1.1 (comma-separated arguments; --smoke-only: no full run); topo_run.py processes this queue did not start count
 against the slots (a queue restarted while the last one's runs finish).
+
+Box share (4 Dec, the coordinator: the Overseer's queue takes the other 2 cores): --slots 2, and a part starts (its smoke, or its full run
+after the smoke) only while MemAvailable exceeds its smoke peak (PEAK before a smoke) x 1.15 + 1 GB. An item's --await-smoke: its smoke
+was started by an earlier queue; wait for it to end and go on from its summary (no new smoke). A smoke whose gate FAIL is a neck
+joined over under 1 mm2 counts as drawn bodies still unjoined (pass 8 B3: 1850 mm3 on 0.1 mm2), so the full run goes ahead.
 """
 import os, sys, json, time, argparse, subprocess, threading
 
@@ -33,6 +38,30 @@ def ram_gb():
         if ln.startswith("MemTotal"):
             return int(ln.split()[1]) / 1e6
     return 15.0
+
+
+def mem_avail_gb():
+    for ln in open("/proc/meminfo"):
+        if ln.startswith("MemAvailable"):
+            return int(ln.split()[1]) / 1e6
+    return 0.0
+
+
+def wait_mem(p, peak, log_):
+    """block until MemAvailable > peak x 1.15 + 1 GB (the box is shared with the Overseer's queue)"""
+    said = False
+    while mem_avail_gb() <= peak * 1.15 + 1.0:
+        if not said:
+            log_(f"{p}: waiting for memory ({mem_avail_gb():.1f} GB free, needs {peak * 1.15 + 1.0:.1f})"); said = True
+        time.sleep(30)
+
+
+def tiny_neck(s):
+    """the smoke's gate FAIL is a neck joined over under 1 mm2: drawn bodies a full run joins"""
+    import re
+    line = ((s or {}).get("gate") or {}).get("gate", {}).get("line", "")
+    j = [float(x) for x in re.findall(r"'joint_mm2': ([0-9.]+)", line)]
+    return bool(j) and min(j) < 1.0
 
 
 def summ(part, run):
@@ -82,6 +111,8 @@ def main():
         own = [x for x in own if x != "--smoke-only"]      # geometry is about to change: core and B3 while the rod pass runs)
         no_smoke = a.no_smoke or "--no-smoke" in own       # an item's own --no-smoke and --tag=X (3 Dec: one queue, so one memory
         own = [x for x in own if x != "--no-smoke"]        # budget, for runs resumed under different tags after the restart)
+        await_smoke = "--await-smoke" in own
+        own = [x for x in own if x != "--await-smoke"]
         tagargs = ["--tag", a.tag] if a.tag else []
         tag = a.tag
         if "--tag" in own:
@@ -91,7 +122,20 @@ def main():
             own = own[:i] + own[i + 2:]
         s = None
         try:
-            if not no_smoke:
+            if await_smoke:
+                while subprocess.run(["pgrep", "-f", f"duet/scout/topo_run.py {p} --pass {pas} --smoke"], capture_output=True).returncode == 0:
+                    time.sleep(20)
+                s = summ(p, pas + "_smoke" + ("_" + tag if tag else ""))
+                if not s or s.get("status") in ("refused", "early_fail", "mem_refused"):
+                    log(f"{p}: awaited smoke {'wrote no summary' if not s else s.get('status')}; no full run")
+                    return
+                with lock:
+                    peaks[p] = max(peaks.get(p, 0.0), float(s.get("peak_gb") or 0.0))
+                log(f"{p}: awaited smoke, peak {s.get('peak_gb')} GB, gate {((s.get('gate') or {}).get('gate') or {}).get('ok')}, "
+                    f"mass {s.get('mass_drawn_g')} -> {s.get('mass_topo_g')} g, worst {s.get('worst_drawn')} -> {s.get('worst_topo')}, "
+                    f"accept_fail {s.get('accept_fail')}")
+            elif not no_smoke:
+                wait_mem(p, PEAK.get(p, 1.2), log)
                 log(f"{p}: smoke")
                 t0 = time.time()
                 subprocess.run([sys.executable, os.path.join(HERE, "topo_run.py"), p, "--pass", pas, "--smoke"] + tagargs + extra + own, cwd=ROOT,
@@ -109,7 +153,7 @@ def main():
                 log(f"{p}: smoke only (no full run)")
                 return
             af = (s or {}).get("accept_fail") or []
-            unjoined = conn_unmet(p, pas + "_smoke" + ("_" + tag if tag else ""))
+            unjoined = conn_unmet(p, pas + "_smoke" + ("_" + tag if tag else "")) or tiny_neck(s)
             if unjoined and any("gate FAIL" in x for x in af):
                 log(f"{p}: smoke gate FAIL with drawn bodies still unjoined (connectivity row above its limit): the full run joins them")
             elif any("gate FAIL" in x for x in af) or ((s or {}).get("interface_bound") and any(x.startswith("weaker") for x in af)):
@@ -118,6 +162,7 @@ def main():
                 log(f"{p}: smoke failed {af}; no full run (fix the setup)")
                 return
             tl = TL.get(p, TL_DEFAULT)
+            wait_mem(p, float((s or {}).get("peak_gb") or PEAK.get(p, 1.2)), log)
             log(f"{p}: full run, time limit {tl} s")
             t0 = time.time()
             subprocess.run([sys.executable, os.path.join(HERE, "topo_run.py"), p, "--pass", pas, "--time-limit", str(tl)] + tagargs + extra + own,
