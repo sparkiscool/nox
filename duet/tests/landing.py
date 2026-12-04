@@ -1,5 +1,6 @@
 """Hard landings (Spark 4 Dec: "all of the damage has come from hard landings"): the first node to crack in a flat drop, eight
-20 deg tilts and every one-node corner landing on a landing node, as a drop height (cm, F). Rods and tubes count as surviving
+20 deg tilts, every one-node corner landing on a landing node and one foot first at 30 deg (the bumper check's case, duet/bumpers/
+v2land.py one_foot, 4 Dec: it governed the V2 Scout there), as a drop height (cm, F). Rods and tubes count as surviving
 (his crashes: the rods survive, the nodes crack); printed members, sockets and springs are checked. Ported from the bumper
 research's sim/landing.py and sim/nodeonly.py (project folder duet/bumper-research, 4 Dec) and run on the build's own frame
 model, with its own dome laws (the research put the S2 rule on every node). --rods counts a rod's stress and buckling too.
@@ -16,6 +17,7 @@ import frame as F                                     # noqa: E402
 import impact as IM                                   # noqa: E402
 G = 9.81
 TILT = 20.0                                           # deg, the research's tilt set (eight azimuths, 45 apart)
+FOOT_TILT = 30.0                                      # deg, one foot first (duet/bumpers/v2land.py one_foot, DEFAULT there)
 
 
 def _utils_node_only(model, st, lam, buckled, pcr_use, case):
@@ -48,6 +50,26 @@ def landings():
     t = math.radians(TILT)
     for a in range(0, 360, 45):
         out.append((f"tilt20 az{a}", [math.sin(t) * math.cos(math.radians(a)), math.sin(t) * math.sin(math.radians(a)), -math.cos(t)]))
+    return out
+
+
+def one_foot(M, tilt=FOOT_TILT):
+    """one foot first (ported from duet/bumpers/v2land.py one_foot, 4 Dec): the drone falls tilted `tilt` toward each landing
+    node, held at that node alone with the two nodes farthest from the line of fall stopping the spin (frame.py's corner-hit
+    supports). Where another node stands further out along that line, it is the one that lands (named so, the case kept once)"""
+    N = M.contact_X; cg = M.cg; out, seen = [], set()
+    t = math.radians(tilt)
+    for i in M.landing_nodes:
+        ci = M.contact_nodes.index(i)
+        h = N[ci] - cg; h[2] = 0.0; h /= np.linalg.norm(h)
+        d = math.sin(t) * h + np.array([0.0, 0.0, -math.cos(t)])
+        cj = int(np.argmax(N @ d))
+        if cj in seen:
+            continue
+        seen.add(cj)
+        far = sorted(range(len(N)), key=lambda j: -np.linalg.norm(np.cross(N[j] - N[cj], d)))[:2]
+        nm = f"one foot {M.node_names[M.contact_nodes[cj]]} tilt {tilt:.0f}" + ("" if cj == ci else f" (falling toward {M.node_names[i]})")
+        out.append(dict(kind="corner", name=nm, d=d, n=d, g=1.0, touch=[cj], single=far))
     return out
 
 
@@ -88,17 +110,20 @@ def run(frame_path, asm_path, rods=False, heights=(0.5, 1.0), log=print):
             continue
         c = dict(c, g=1.0)
         res["cases"].append(row(IM.run_case(M, c, v_ref=3.0), c, kind="one node"))
+    for c in one_foot(M):
+        res["cases"].append(row(IM.run_case(M, c, v_ref=3.0), c, kind="one foot"))
     hs = lambda k: [x["h_cm"] for x in res["cases"] if x["kind"] == k]   # noqa: E731
     w = min(res["cases"], key=lambda x: x["h_cm"])
     res["summary"] = dict(worst_cm=w["h_cm"], worst_case=w["case"], worst_fail=f"{w['fail']} {w['where']}",
                           flat_cm=hs("flat")[0], tilt_min_cm=min(hs("tilt")), one_node_min_cm=min(hs("one node") or [None]),
-                          tag="F")
+                          one_foot_min_cm=min(hs("one foot") or [None]), tag="F")
     for x in res["cases"]:
         log(f"  {x['v']:5.2f} m/s {x['h_cm']:6.1f} cm  {x['fail']}: {x['where']}  | {x['case'][:70]}")
         for h, a in x.get("at_h", {}).items():
             log(f"      drop {h} m: decel {a['decel_g']} g, peak foot {a['foot_N']} N, member {a['member_N']} N {a['member']}")
     log(f"worst {res['summary']['worst_cm']} cm ({res['summary']['worst_fail']}), flat {res['summary']['flat_cm']}, "
-        f"tilt min {res['summary']['tilt_min_cm']}, one node min {res['summary']['one_node_min_cm']} (F)")
+        f"tilt min {res['summary']['tilt_min_cm']}, one node min {res['summary']['one_node_min_cm']}, "
+        f"one foot 30 min {res['summary']['one_foot_min_cm']} (F)")
     return res
 
 
