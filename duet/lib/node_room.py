@@ -1,0 +1,227 @@
+"""Rod room (Spark 4 Dec: "So right now we have a base shape and topology only builds on top of it that can't be optimal right it
+should grow around the rods instead"): a node's topology setup where only the true interfaces are fixed and the material may grow
+round and between the rod sockets.
+
+Why the old setup only grew the base (duet/scout/topo_prep.py, which the Overseer's imports): Setup.collar drew each socket's whole
+collar fixed (bore / 2 + wall all round, plus its floor), star_room gave each socket only the hull of that collar grown 3 to 5 mm
+with a hub ball, and the mouth cut stopped everything at the mouth plane. The design room was a thin shell over locked collars
+plus the ball at the centre: no room between neighbouring sockets for a web and none along a rod. On the Overseer the fixed
+parts were 84 to 95 % of each node (C), so 12 nodes were not run.
+
+The rod room (DEFAULT, 4 Dec):
+  fixed  each socket's bore lining only: bore_cut / 2 out to bore_cut / 2 + LINING (2.0, the wall rule) over the socket depth,
+         with a LINING floor behind the bore and every finished cut kept (bore, teardrop roof, lead-in, vent). A teardropped bore
+         gets its roof's rise on top (Scout 0.1, Overseer tear_top 0.5), so the lining is 2.0 over the roof too. The face or seat
+         and the screw / insert bosses exactly as each drone's setup holds them (the Scout with --seat-exact: the washer ring out of
+         the dome's room cut, the land held flat). Nothing else is drawn: the rest of each collar and the hub are room.
+  room   a hub ball (HUB_FRAC x the longest socket reach, HUB_MIN at least) hulled with each socket's envelope (a cylinder from 2
+         behind the bore floor to the mouth, at the old collar's radius + GROW), plus the hull of each pair of neighbouring
+         sockets' envelopes (neighbours: the edges of the convex hull of the socket axes on the unit sphere, under NEIGH_DEG apart),
+         plus each other fixed body hulled with the hub. Optional sleeve (SLEEVE mm past the mouth, the bore cut through): off by
+         default, because no load region of either drone's setup loads it (the rod's end force acts on the lining over the socket
+         depth and its end moment as a couple across the mouth and floor thirds, all inside the socket), so it could only add
+         grid. Every keep-out of the drone's own setup is kept (other parts, rods, prop discs + wash, sensor fields, swap, access
+         and slide paths, the bumper and its slide-on path, each rod's own path and the mouth cut round it).
+  loads  each drone's own cases, unchanged.
+
+Used by duet/scout/topo_prep.py and duet/overseer/topo_prep.py behind --rod-room: one call, install(module), before the parts are
+set up. It swaps four of that module's functions for the run (the collar, the Overseer's socket interfaces, the room, the write),
+each a wrapper round the module's own, so the rest of each setup (cuts, keep-outs, loads, mirror) is the module's.
+"""
+import numpy as np
+
+LINING = 2.0          # DEFAULT: the fixed wall round each bore (the 2.0 wall rule); its floor behind the bore the same
+TEAR_SCOUT = 0.1      # the Scout's teardrop roof sits 0.1 over the bore (topo_prep.add_socket_cuts)
+TEAR_OS = 0.5         # the Overseer's (design.SOCKET_FX tear_top)
+GROW = 6.0            # DEFAULT: each socket's envelope at the old collar's radius + 6
+HUB_FRAC, HUB_MIN = 0.65, 9.0   # the hub ball (the Scout's pass 5 numbers)
+NEIGH_DEG = 120.0     # DEFAULT: neighbouring sockets for a web, at most this far apart
+SLEEVE = 0.0          # DEFAULT off: room along the rod past the mouth (see above)
+_LIN = []             # this process's bore linings (kept out of the "each other fixed body with the hub" hulls)
+_FIELDS = []          # this process's sensor fields as the setup keeps them out: (name, manifold), for the field check
+PARAMS = dict(lining_mm=LINING, tear_scout_mm=TEAR_SCOUT, tear_overseer_mm=TEAR_OS, grow_mm=GROW, hub_frac=HUB_FRAC,
+              hub_min_mm=HUB_MIN, neigh_deg=NEIGH_DEG, sleeve_mm=SLEEVE)
+
+
+def _U(ms):
+    import manifold3d as mf
+    ms = [m for m in ms if m is not None and not m.is_empty()]
+    return mf.Manifold.batch_boolean(ms, mf.OpType.Add) if ms else mf.Manifold()
+
+
+def neighbours(axes, max_deg=NEIGH_DEG):
+    """pairs of sockets whose axes are neighbours: the edges of the convex hull of the unit axes (a triangulation of the sphere
+    round the node), at most max_deg apart; all pairs within max_deg where the hull cannot be taken (under 4 axes, coplanar)"""
+    k = len(axes)
+    U_ = np.asarray([np.asarray(a, float) / np.linalg.norm(a) for a in axes])
+    cosmax = np.cos(np.radians(max_deg))
+    pairs = set()
+    try:
+        from scipy.spatial import ConvexHull
+        if k < 4:
+            raise ValueError
+        for s in ConvexHull(U_).simplices:
+            for i in range(3):
+                a, b = sorted((int(s[i]), int(s[(i + 1) % 3])))
+                pairs.add((a, b))
+    except Exception:                                              # noqa: BLE001
+        pairs = {(i, j) for i in range(k) for j in range(i + 1, k)}
+    return sorted((i, j) for i, j in pairs if float(U_[i] @ U_[j]) >= cosmax - 1e-9)
+
+
+def room(G, c, socks, drawn, linings=()):
+    """the rod room of a node: the hub hulled with each socket's envelope, the hull of each pair of neighbouring envelopes, each
+    other fixed body hulled with the hub, and the sleeves (if any). socks: {name: dict(c, u, stop, depth, ro)}"""
+    c = np.asarray(c, float)
+    qs = list(socks.values())
+    reach = max(q["stop"] + q["depth"] for q in qs)
+    hub = G.sphere(c, max(HUB_MIN, HUB_FRAC * reach))
+    env = []
+    for q in qs:
+        u = np.asarray(q["u"], float) / np.linalg.norm(q["u"]); qc = np.asarray(q["c"], float)
+        env.append(G.cyl(qc + u * max(q["stop"] - 2.0, 0.0), qc + u * (q["stop"] + q["depth"]), q["ro"] + GROW, seg=32))
+    parts = [hub] + [G.hull([hub, e]) for e in env]
+    for i, j in neighbours([q["u"] for q in qs]):
+        parts.append(G.hull([env[i], env[j]]))
+    if SLEEVE > 0:
+        for q in qs:
+            u = np.asarray(q["u"], float) / np.linalg.norm(q["u"]); m_ = np.asarray(q["c"], float) + u * (q["stop"] + q["depth"])
+            parts.append(G.cyl(m_ - u * 0.5, m_ + u * SLEEVE, q.get("rl_lin", q["ro"]) + 3.0, seg=32))
+    lin_ids = {id(x) for x in list(linings) + _LIN}
+    parts += [G.hull([d, hub]) for d in drawn if id(d) not in lin_ids and not d.is_empty()]
+    return _U(parts)
+
+
+def install(mod, drone):
+    """put the rod room into a topo_prep module (duet.scout.topo_prep or duet.overseer.topo_prep), for this process"""
+    import json
+    from duet.lib import geom as G
+    Setup = mod.Setup
+    TP = __import__("duet.scout.topo_prep", fromlist=["Setup"])
+
+    if not getattr(Setup, "_rr_installed", False):
+        orig_collar = Setup.collar
+
+        def collar(self, nm, c, u, stop, depth, bore_draw, wall, bore_cut, floor=2.0):
+            """the Scout's socket: the module's own collar (cuts, regions, mouth), its drawn collar swapped for the bore lining"""
+            s = orig_collar(self, nm, c, u, stop, depth, bore_draw, wall, bore_cut, floor)
+            uu = np.asarray(s["u"], float)
+            rl = bore_cut / 2.0 + LINING + TEAR_SCOUT
+            a = s["c"] + uu * max(stop - LINING, 0.0); m_ = s["c"] + uu * (stop + depth)
+            lin = G.cyl(a, m_, rl, seg=40)
+            self.drawn[-1] = lin                                      # (the module's collar appends its collar last)
+            self.__dict__.setdefault("_rr_lin", []).append(lin); _LIN.append(lin)
+            s["rl_lin"] = rl
+            if SLEEVE > 0:
+                s["mouth"] = G.cyl(m_ + uu * SLEEVE, m_ + uu * 40.0, s["ro"] + 2.0, seg=40)
+            return s
+        Setup.collar = collar
+        Setup._rr_installed = True
+
+    if hasattr(mod, "socket_interfaces") and not getattr(mod.socket_interfaces, "_rr", False):
+        orig_si = mod.socket_interfaces
+
+        def socket_interfaces(S, socks, orig):
+            """the Overseer's sockets: the module's own interfaces (holes as built, bore past the mouth, vent, regions, mouth
+            cut), each drawn collar (the part's material within the collar) swapped for the part's material within the lining"""
+            n0 = len(S.drawn)
+            orig_si(S, socks, orig)
+            if len(S.drawn) - n0 != len(socks):
+                raise RuntimeError(f"rod room: {len(S.drawn) - n0} drawn bodies for {len(socks)} sockets")
+            for k, q in enumerate(socks):
+                u = np.asarray(q["u"], float)
+                rl = q["R"] + LINING + (TEAR_OS if q.get("horiz") else 0.0)
+                cyl = G.cyl(q["a0"] - u * LINING, q["a1"], rl, seg=40)
+                S.drawn[n0 + k] = orig ^ cyl
+                S.__dict__.setdefault("_rr_lin", []).append(S.drawn[n0 + k]); _LIN.append(S.drawn[n0 + k])
+                q["rl_lin"] = rl
+                if SLEEVE > 0:
+                    a1 = np.asarray(q["a1"], float)
+                    q["mouth"] = G.cyl(a1 + u * SLEEVE, a1 + u * 40.0, q["ro"] + 2.0, seg=40)
+        socket_interfaces._rr = True
+        mod.socket_interfaces = socket_interfaces
+
+    orig_cone = mod.cone                    # every field cone the setup's main() keeps out, named in the order main() makes them
+    names = iter(["camera field (30 deg)", "flow field (20 deg)"] if drone == "scout" else [])
+
+    def cone(*a_, **k_):
+        m = orig_cone(*a_, **k_)
+        _FIELDS.append((next(names, f"field {len(_FIELDS)}"), m))
+        return m
+    mod.cone = cone
+
+    if hasattr(mod, "part_setup") and drone == "overseer":
+        orig_ps = mod.part_setup
+
+        def part_setup(D, A, name, key, cases, keep_all, swap, rods_all, solids, hold):
+            """the Overseer's part setup; on a node, every sensor field kept out of its room (Spark 4 Dec, via the coordinator:
+            the L2's above all): the setup keeps the L2's and the cameras' cones; the flow sensor's (straight down, 40 deg), which
+            main() leaves out with the pack's, is added here for the nodes"""
+            S, orig = orig_ps(D, A, name, key, cases, keep_all, swap, rods_all, solids, hold)
+            if not _FIELDS or not str(_FIELDS[0][0]).startswith("L2"):     # name the cones main() made (its openings, in order)
+                ops = [o for o in A["openings"] if o["part"] in solids and not o["part"].startswith(("battery", "flow"))]
+                for k, o in enumerate(ops[:len(_FIELDS)]):
+                    _FIELDS[k] = (f"{o['part'].replace('Unitree ', '')} field ({min(o['half_angle_deg'], 80.0):g} deg)", _FIELDS[k][1])
+            if name.startswith("node "):
+                bb = np.asarray(S.env.bounding_box(), float)
+                from duet.scout.topo_prep import box
+                clip = box(bb[:3] - 2, bb[3:] + 2)
+                for o in A["openings"]:
+                    if not o["part"].startswith("flow") or o["part"] not in solids:
+                        continue
+                    ax = np.asarray(o["axis"], float); ax /= np.linalg.norm(ax)
+                    b2 = np.asarray(solids[o["part"]].bounding_box(), float)
+                    f = orig_cone((b2[:3] + b2[3:]) / 2 + ax * 10.0, ax, min(o["half_angle_deg"], 80.0), 300.0)
+                    if not any(nm.startswith(o["part"]) for nm, _ in _FIELDS):
+                        _FIELDS.append((f"{o['part']} field ({min(o['half_angle_deg'], 80.0):g} deg)", f))
+                    S.keep = [_U(S.keep + [f ^ clip]) - _U(S.drawn)]
+                    S.notes.append(f"rod room: the {o['part']} field ({o['half_angle_deg']:g} deg) kept out of the node's room too")
+            return S, orig
+        mod.part_setup = part_setup
+
+    def star_room(G_, c, socks, drawn):
+        return room(G_, c, socks, drawn)
+    mod.star_room = star_room
+    if mod is not TP and drone == "scout":
+        TP.star_room = star_room
+
+    orig_write = mod.write
+
+    def write(S, outdir, *a, **k):
+        """the module's write, with the rod room's own numbers in setup.json: the fixed bodies (linings and the rest), the room,
+        and the face / seat / boss material inside the cuts (must read 0)"""
+        D = _U(S.drawn); B = _U(S.bores); C = _U(S.bores + S.keep)
+        lin = _U(getattr(S, "_rr_lin", []))
+        lin_net = lin - C
+        rest = D - lin                                    # the face or seat, the bosses, held skins, any bridge
+        rest_in_cuts = float((rest ^ C).volume()) if not rest.is_empty() else 0.0
+        rest_in_bores = float((rest ^ B).volume()) if not rest.is_empty() else 0.0
+        room_v = float(((S.env + D) - D - C).volume())
+        fixed = float((D - C).volume())
+        S.notes.append(f"rod room (duet/lib/node_room.py): fixed {fixed:.0f} mm3 (bore linings {float(lin_net.volume()):.0f}, the rest "
+                       f"{float((rest - C).volume()):.0f}), room {room_v:.0f} mm3; face / seat / bosses inside the cuts {rest_in_cuts:.1f} mm3")
+        js = orig_write(S, outdir, *a, **k)
+        js["rod_room"] = dict(PARAMS, drone=drone, fixed_mm3=round(fixed, 1), lining_mm3=round(float(lin_net.volume()), 1),
+                              rest_fixed_mm3=round(float((rest - C).volume()), 1), rest_in_cuts_mm3=round(rest_in_cuts, 2),
+                              rest_in_bores_mm3=round(rest_in_bores, 2), room_mm3=round(room_v, 1),
+                              room_share=round(room_v / max(room_v + fixed, 1e-9), 3), sockets=len(getattr(S, "socks", {}) or {}))
+        import os
+        json.dump(js, open(os.path.join(outdir, "setup.json"), "w"), indent=1)
+        # the field check (Spark 4 Dec): no room, and so no grown material, in any sensor field; the fixed bodies in a field are
+        # reported (they are the drawn part's own and were there before). Written beside the part's folder (not in it: the setup's
+        # hash, and so the drawn part's cached strength, stay the setup's own)
+        R = _U([S.env, D]) - D - C
+        rows = []
+        for nm, f in _FIELDS:
+            rows.append(dict(field=nm, room_in_field_mm3=round(float((R ^ f).volume()), 3),
+                             fixed_in_field_mm3=round(float(((D - C) ^ f).volume()), 2),
+                             env_in_field_mm3=round(float((S.env ^ f).volume()), 1)))
+        chk = dict(part=S.name, key=S.key, fields=rows, rest_in_cuts_mm3=round(rest_in_cuts, 2), rest_in_bores_mm3=round(rest_in_bores, 2),
+                   fixed_mm3=round(fixed, 1), lining_mm3=round(float(lin_net.volume()), 1), room_mm3=round(room_v, 1))
+        json.dump(chk, open(os.path.join(os.path.dirname(outdir), f"rod_room_{S.key}.json"), "w"), indent=1)
+        print(f"rod room {S.key}: " + json.dumps(chk), flush=True)
+        return js
+    mod.write = write
+    if mod is not TP and drone == "scout":
+        TP.write = write
+    return PARAMS

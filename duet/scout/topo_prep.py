@@ -1224,6 +1224,8 @@ def main():
                     "(a mirrored interface that lands in a real cut is dropped on both sides) and its thin drawn walls grown into the room")
     ap.add_argument("--seat-exact", action="store_true", help="pass 8 seats (4 Dec, the coordinator: the TPU bumpers and their "
                     "seats stay as the crush study drew them): the washer ring kept out of the dome's room cut, the land held flat")
+    ap.add_argument("--rod-room", action="store_true", help="nodes: only the bore linings, seat and bosses fixed, room round and between "
+                    "the sockets (duet/lib/node_room.py, Spark 4 Dec)")
     ap.add_argument("--v5", action="store_true", help="pass 5 (3 Dec): --v4, the head and cradle as mounts.head draws them, the core's "
                     "drawn and room held inside its own x extent (the 180 bed), the engine's print-pose export")
     a = ap.parse_args()
@@ -1245,6 +1247,9 @@ def main():
     if other is not me:
         other.V4, other.V5, other.V6, other.V7, other.PASS_BUMPER = V4, V5, V6, V7, PASS_BUMPER
         other.SEAT_EXACT = SEAT_EXACT
+    if a.rod_room:
+        from duet.lib import node_room
+        node_room.install(me, "scout")
     if a.v4:
         a.pass3 = True
     if a.pass3:

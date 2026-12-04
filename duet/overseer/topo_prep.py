@@ -423,7 +423,12 @@ def main():
     ap.add_argument("--pass", dest="pas", default="pass1")
     ap.add_argument("--only", default="")
     ap.add_argument("--build", default=os.path.join("/tmp", "duet_overseer_topo_build"))
+    ap.add_argument("--rod-room", action="store_true", help="nodes: only the bore linings, face and bosses fixed, room round and between "
+                    "the sockets (duet/lib/node_room.py, Spark 4 Dec)")
     a = ap.parse_args()
+    if a.rod_room:
+        from duet.lib import node_room
+        node_room.install(sys.modules[__name__], "overseer")
     only = [s for s in a.only.split(",") if s]
     from duet.overseer import design as DS
     from duet.lib import geom as G
