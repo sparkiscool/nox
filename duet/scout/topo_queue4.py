@@ -13,7 +13,8 @@ against the slots (a queue restarted while the last one's runs finish).
 Box share (4 Dec, the coordinator: the Overseer's queue takes the other 2 cores): --slots 2, and a part starts (its smoke, or its full run
 after the smoke) only while MemAvailable exceeds its smoke peak (PEAK before a smoke) x 1.15 + 1 GB. An item's --await-smoke: its smoke
 was started by an earlier queue; wait for it to end and go on from its summary (no new smoke). A smoke whose gate FAIL is a neck
-joined over under 1 mm2 counts as drawn bodies still unjoined (pass 8 B3: 1850 mm3 on 0.1 mm2), so the full run goes ahead.
+joined over under 1 mm2 counts as drawn bodies still unjoined (pass 8 B3: 1850 mm3 on 0.1 mm2), so the full run goes ahead. An item's
+--peak=GB raises its full run's memory check to that peak (a build that needs more than its smoke's layout read).
 """
 import os, sys, json, time, argparse, subprocess, threading
 
@@ -120,6 +121,11 @@ def main():
             tag = own[i + 1]
             tagargs = ["--tag", tag]
             own = own[:i] + own[i + 2:]
+        peak_own = None                                    # an item's own --peak=GB: its full run's memory check (4 Dec: the core g200
+        if "--peak" in own:                                # build passed 5 GB and the box's OOM killer took it; its smoke read 3.0)
+            i = own.index("--peak")
+            peak_own = float(own[i + 1])
+            own = own[:i] + own[i + 2:]
         s = None
         try:
             if await_smoke:
@@ -162,7 +168,7 @@ def main():
                 log(f"{p}: smoke failed {af}; no full run (fix the setup)")
                 return
             tl = TL.get(p, TL_DEFAULT)
-            wait_mem(p, float((s or {}).get("peak_gb") or PEAK.get(p, 1.2)), log)
+            wait_mem(p, max(float((s or {}).get("peak_gb") or PEAK.get(p, 1.2)), peak_own or 0.0), log)
             log(f"{p}: full run, time limit {tl} s")
             t0 = time.time()
             subprocess.run([sys.executable, os.path.join(HERE, "topo_run.py"), p, "--pass", pas, "--time-limit", str(tl)] + tagargs + extra + own,

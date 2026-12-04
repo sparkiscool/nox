@@ -227,8 +227,12 @@ def main():
     h = a.h or H_DEFAULT.get(a.part, NODE_H)
     gen = a.gen
     if a.rebuild_from:                # the source run's grid and volume, so its density fits
-        s0 = json.load(open(os.path.join(a.rebuild_from, "summary.json")))
-        h, gen = s0["h"], s0["gen_cm3"]
+        f0 = os.path.join(a.rebuild_from, "summary.json")
+        if os.path.exists(f0):
+            s0 = json.load(open(f0))
+            h, gen = s0["h"], s0["gen_cm3"]
+        elif not (a.h and a.gen):     # a run killed in its build (4 Dec: core g200, the box's memory) wrote no summary: its h and gen
+            raise SystemExit("--rebuild-from a run with no summary.json needs --h and --gen (its log's gen line)")   # come from its log
     if not gen and js.get("v4"):      # pass 4: equal mass (the drawn part less its interfaces, exact), GEN_FLOOR at least; the drawn part
         ref = js.get("ref_mm3") or js["orig_mm3"]     # at the wall rule (ref) is the acceptance's mass limit only, never the target
         g0 = (js["orig_mm3"] - js["drawn_net_mm3"]) / 1000.0
