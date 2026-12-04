@@ -53,10 +53,54 @@ def landings():
     return out
 
 
+TOUCH_TIE = math.radians(0.5)   # points meeting the ground within this much turn of the first count as meeting it together (E)
+
+
+def _touch_angles(N, P, w, d, skip):
+    """{contact index: the turn (rad) about the axis w through P at which it meets the ground plane (through P, normal d: the
+    fall direction)}; points in `skip` are left out (duet/bumpers/v2land.py b33db1ce)"""
+    out = {}
+    for j in range(len(N)):
+        if j in skip:
+            continue
+        r = N[j] - P; rp = r - (r @ w) * w
+        B, C = float(d @ rp), float(d @ np.cross(w, rp))        # height along d after turning th: B cos th + C sin th
+        out[j] = 0.0 if B > -1e-6 else math.atan2(-B, C)
+    return out
+
+
+def _rot(w, th):
+    K = np.array([[0, -w[2], w[1]], [w[2], 0, -w[0]], [-w[1], w[0], 0]])
+    return np.eye(3) + math.sin(th) * K + (1 - math.cos(th)) * K @ K
+
+
+def ground_stops(N, ci, d, cg):
+    """the two spin stops of a one-node landing, from geometry (the coordinator, 4 Dec; duet/bumpers/v2land.py b33db1ce): the
+    drone turns about the first foot the way its CG keeps falling until a second point meets the ground, then about the line
+    through the two until a third does; those two points, chosen from every contact node, domed or bare. Points that meet the
+    ground together (within TOUCH_TIE) give the pair that spans the widest triangle with the foot"""
+    P = N[ci]
+    area = lambda Q, a, b: float(np.linalg.norm(np.cross(Q[a] - P, Q[b] - P)))     # noqa: E731
+    w = np.cross(cg - P, d); w /= np.linalg.norm(w)           # the CG keeps moving along d
+    th = _touch_angles(N, P, w, d, {ci}); th1 = min(th.values())
+    S1 = [j for j, t in th.items() if t <= th1 + TOUCH_TIE]
+    if len(S1) >= 2:
+        return list(max(((a, b) for a in S1 for b in S1 if a < b), key=lambda ab: area(N, *ab)))
+    j1 = S1[0]
+    R = _rot(w, th1); N2 = P + (N - P) @ R.T; c2 = P + R @ (cg - P)
+    u = N2[j1] - P; u /= np.linalg.norm(u)
+    if (np.cross(u, c2 - P) @ d) < 0:                         # turn about the foot-to-stop line the way the CG falls
+        u = -u
+    th = _touch_angles(N2, P, u, d, {ci, j1}); th2 = min(th.values())
+    S2 = [j for j, t in th.items() if t <= th2 + TOUCH_TIE]
+    return [j1, max(S2, key=lambda b: area(N2, j1, b))]
+
+
 def one_foot(M, tilt=FOOT_TILT):
-    """one foot first (ported from duet/bumpers/v2land.py one_foot, 4 Dec): the drone falls tilted `tilt` toward each landing
-    node, held at that node alone with the two nodes farthest from the line of fall stopping the spin (frame.py's corner-hit
-    supports). Where another node stands further out along that line, it is the one that lands (named so, the case kept once)"""
+    """one foot first (ported from duet/bumpers/v2land.py one_foot, b33db1ce, 4 Dec): the drone falls tilted `tilt` toward each
+    landing node, held at that node alone with two nodes stopping the spin (frame.py's corner-hit supports): the next two to meet
+    the ground as it turns about the foot (ground_stops; was the two farthest from the line of fall). Where another node stands
+    further out along that line, it is the one that lands (named so, the case kept once)"""
     N = M.contact_X; cg = M.cg; out, seen = [], set()
     t = math.radians(tilt)
     for i in M.landing_nodes:
@@ -67,7 +111,7 @@ def one_foot(M, tilt=FOOT_TILT):
         if cj in seen:
             continue
         seen.add(cj)
-        far = sorted(range(len(N)), key=lambda j: -np.linalg.norm(np.cross(N[j] - N[cj], d)))[:2]
+        far = ground_stops(N, cj, d, cg)
         nm = f"one foot {M.node_names[M.contact_nodes[cj]]} tilt {tilt:.0f}" + ("" if cj == ci else f" (falling toward {M.node_names[i]})")
         out.append(dict(kind="corner", name=nm, d=d, n=d, g=1.0, touch=[cj], single=far))
     return out

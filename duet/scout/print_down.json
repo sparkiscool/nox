@@ -20,16 +20,6 @@
    -0.0,
    0.7716
   ],
-  "B0": [
-   -0.6051,
-   0.4903,
-   0.6273
-  ],
-  "B6": [
-   -0.6051,
-   -0.4903,
-   0.6273
-  ],
   "B3": [
    -0.1822,
    -0.0,
@@ -39,22 +29,24 @@
    0.7716,
    -0.0,
    0.6361
-  ],
-  "R0": [
-   -0.6088,
-   -0.0,
-   -0.7934
   ]
  },
  "kept_default": [
   "B1",
-  "B5",
   "B2",
   "B4",
+  "B5",
+  "P0",
+  "P1",
+  "P2",
+  "P3",
   "T0",
   "T2",
   "T4",
-  "T6"
+  "T6",
+  "R0",
+  "B0",
+  "B6"
  ],
- "_about": "Landing gains (step 29): each listed body's print direction (the face down, drone frame), from duet/tests/orient.py on step 28's frame (landing cases scored with the layer rule, a left / right pair mirrored, a centre-line body in y = 0); the kept_default bodies and the pods keep the largest flat face down (orient.py's pick on B1, B2, B4, B5 read no better: the worst one-foot case 59.1 with them against 60.1 without; on T0, T2, T4, T6 it left four one-foot cases under step 28's own heights, 183 to 192 cm against 197 to 215, F)"
+ "_about": "Landing gains (step 29): each listed body's print direction (the face down, drone frame), from duet/tests/orient.py on step 28's frame (landing cases scored with the layer rule, a left / right pair mirrored, a centre-line body in y = 0); the kept_default bodies and the pods keep the largest flat face down: orient.py's pick on each of them left a landing case under step 28's own height for it (B1, B2, B4, B5: the worst one-foot case 59.1 against 60.1; R0: the one-foot landings on UB2 and UB4 65.3 against 70.3 and 72.1, R0-CR0 in moment; B0, B6: one foot on UB6 221.1 against 221.9; T0 to T6: no change), one-foot stops from ground_stops, F"
 }
