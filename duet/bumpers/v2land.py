@@ -1,0 +1,162 @@
+"""Hard landings on the v2 domes and feet: the bumper research's sim/landing.py and nodeonly.py ported onto this repo's frame
+models (duet/tests/frame.py, impact.py) with the v2 laws (v2.py) and every node's face height (interface.json).
+
+Cases (research method, E): flat, eight 20 deg tilts, every one-foot corner landing; drop heights 0.3 / 0.5 / 1.0 / 1.5 m on
+the flat case (peak foot force, the foot's travel against its stroke, deceleration, broken or not). First failure counts a
+NODE (printed member, socket, spring capacity): the carbon rods count as surviving, as in Spark's crashes (research
+nodeonly.py). Sockets on every member 1.5 x deep (the research pick; landing path only gave the same numbers there).
+Face height: the Scout worker's z_f (their message, 4 Dec); the Overseer's lowest_if_sockets_move (DEFAULT until its worker
+reports). The dome's crown sits at z_f + H on the node's axis.
+
+python3 duet/bumpers/v2land.py <drone> <T spec json> <B spec json> [out.json]
+"""
+import copy, json, math, os, sys
+for _v in ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "MKL_NUM_THREADS"):
+    os.environ[_v] = "1"
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(os.path.dirname(HERE))
+sys.path.insert(0, ROOT); sys.path.insert(0, os.path.join(ROOT, "duet", "tests"))
+import numpy as np  # noqa: E402
+
+from duet.bumpers import drones as DR, v2 as V  # noqa: E402
+import frame as FR, impact as IM  # noqa: E402
+
+G0 = 9.81
+DROPS = (0.3, 0.5, 1.0, 1.5)
+SOCK = 1.5
+
+
+def _utils_node_only(model, st, lam, buckled, pcr_use, case):
+    """research nodeonly.py: carbon members never fail (stress, Euler); printed members, sockets, springs as before"""
+    f = st["f0"] + lam * st["fF"]
+    U = FR.member_utils(model, f)
+    carbon = np.array(["carbon" in m["material"] for m in model.members])
+    best = (0.0, "", "")
+    for q, nm in enumerate(FR.UTIL_NAMES):
+        if nm == "euler":
+            continue
+        col = U[:, q].copy()
+        if nm == "stress":
+            col[carbon] = 0.0
+        k = int(np.argmax(col))
+        if col[k] > best[0]:
+            best = (float(col[k]), nm, model.members[k]["name"])
+    for s, d in zip(model.springs, st["s0"] + lam * st["sF"]):
+        if s["cap"]:
+            dl = FR.spring_local(s, d)
+            fm = float(np.linalg.norm([s["laws"][a].force(dl[a]) for a in range(len(s["laws"]))]))
+            if fm / s["cap"] > best[0]:
+                best = (fm / s["cap"], "spring capacity", s["name"])
+    return best
+
+
+IM._utils_at = _utils_node_only
+
+
+def zf_table(drone):
+    J = json.load(open(os.path.join(HERE, "interface.json")))
+    if drone == "scout":
+        ch = J["scout"]["chosen_by_scout_worker"]
+        return {n: float(ch[n]) for n in ch if n[0] in "TB"}
+    return {r["node"]: float(r["lowest_if_sockets_move"]["z_f"]) for r in J["overseer"]["nodes"]}
+
+
+def model(D, sT, sB, sock=SOCK):
+    """sT, sB None: today's domes (the build's laws, masses and crowns: S0)"""
+    zf = zf_table(D["name"])
+    laws, masses, reach = {}, {}, {}
+    for n, nd in (D["nodes"].items() if sB is not None else ()):
+        s = sB if n.startswith("B") else sT
+        laws[n] = V.law(s)
+        masses[n] = round(V.part_mass(s), 3)
+        reach[n] = nd["axis"] * (zf[n] + V.top(s) - 0.2)
+    F = DR.frame_with(D, laws, masses, reach)
+    F = copy.deepcopy(F)
+    for m in F["members"]:
+        for k in ("socket_i", "socket_j"):
+            if m.get(k):
+                m[k]["depth_mm"] = m[k]["depth_mm"] * sock
+    return FR.Model(F, layers=True, assembly=D["asm"])
+
+
+def _case(M, d, name):
+    d = np.asarray(d, float); d /= np.linalg.norm(d)
+    touch, nrm = FR.contact(M.contact_X, d, M.cg)
+    return dict(kind="crash", name=name + " on " + "-".join(M.node_names[M.contact_nodes[i]] for i in touch), d=d, n=nrm,
+                g=1.0, touch=touch)
+
+
+def landings():
+    out = [("flat", [0, 0, -1])]
+    t = math.radians(20)
+    for a in range(0, 360, 45):
+        out.append((f"tilt20 az{a}", [math.sin(t) * math.cos(math.radians(a)), math.sin(t) * math.sin(math.radians(a)), -math.cos(t)]))
+    return out
+
+
+def one_foot(M, tilt=30.0):
+    """one foot first: the drone falls tilted 30 deg (DEFAULT) toward each bottom node, held at that node alone with two far
+    nodes stopping the spin (frame.py's corner-hit supports); the research's one-node corner landings, which the hull-corner
+    cases miss on the Overseer"""
+    N = M.contact_X; cg = M.cg; out = []
+    t = math.radians(tilt)
+    for i in M.landing_nodes:
+        ci = M.contact_nodes.index(i)
+        h = N[ci] - cg; h[2] = 0.0; h /= np.linalg.norm(h)
+        d = math.sin(t) * h + np.array([0.0, 0.0, -math.cos(t)])
+        assert int(np.argmax(N @ d)) == ci
+        far = sorted(range(len(N)), key=lambda j: -np.linalg.norm(np.cross(N[j] - N[ci], d)))[:2]
+        out.append(dict(kind="corner", name=f"one foot {M.node_names[i]} tilt {tilt:.0f}", d=d, n=d, g=1.0, touch=[ci], single=far))
+    return out
+
+
+def _row(M, c, r):
+    v = r["v_survive_mps"]; ff = r["first_failure"] or {}
+    return dict(case=c["name"], v=v, h_cm=round(100 * v * v / (2 * G0), 1), fail=ff.get("check"), where=(ff.get("where") or "")[:80],
+                g_fail=r.get("lambda_fail_g"), touch=r["touch"])
+
+
+def run(drone, sT, sB, drops=True, corners=True, sock=SOCK):
+    D = DR.load(drone)
+    M = model(D, sT, sB, sock)
+    res = dict(drone=drone, T=sT, B=sB, mass_model_g=round(float(M.total_mass), 1), cases=[], drops={})
+    strokeB = V.stroke(sB) if sB is not None else float("nan")
+    for nm, d in landings():
+        c = _case(M, d, nm); r = IM.run_case(M, c, v_ref=3.0)
+        res["cases"].append(_row(M, c, r))
+        if nm == "flat" and drops:
+            for h in DROPS:
+                rr = IM.run_case(M, c, v_ref=math.sqrt(2 * G0 * h)); a = rr["at_v_ref"]
+                feet = [s for s in a.get("springs", []) if s["role"] == "bumper"]
+                fb = max(feet, key=lambda s: s["force_N"]) if feet else {}
+                res["drops"][str(h)] = dict(decel_g=a.get("decel_g"), foot_N=a.get("peak_node_force_N"),
+                                            foot_travel_mm=round(fb.get("axial_mm", float("nan")), 2) if fb else None,
+                                            stroke_used=round(abs(fb.get("axial_mm", 0.0)) / strokeB, 2) if fb else None,
+                                            member_N=a.get("peak_member_force_N"), member=a.get("peak_member"),
+                                            broken=a.get("failed_before"))
+    if corners:
+        for c in one_foot(M):
+            r = IM.run_case(M, c, v_ref=3.0)
+            res["cases"].append(dict(_row(M, c, r), one_foot=True))
+    hs = [c["h_cm"] for c in res["cases"]]
+    res["worst_cm"] = min(hs)
+    res["worst_case"] = min(res["cases"], key=lambda c: c["h_cm"])
+    res["flat_cm"] = res["cases"][0]["h_cm"]
+    res["tilt_min_cm"] = min(c["h_cm"] for c in res["cases"][1:9])
+    one = [c["h_cm"] for c in res["cases"] if c.get("one_foot")]
+    res["one_foot_min_cm"] = min(one) if one else None
+    return res
+
+
+if __name__ == "__main__":
+    drone = sys.argv[1]
+    sT = json.loads(sys.argv[2]); sB = json.loads(sys.argv[3])
+    sT = V.spec(drone, **sT) if sT else None; sB = V.spec(drone, **sB) if sB else None
+    r = run(drone, sT, sB)
+    out = sys.argv[4] if len(sys.argv) > 4 else None
+    if out:
+        json.dump(r, open(out, "w"), indent=1, default=float)
+    print(drone, "worst", r["worst_cm"], "flat", r["flat_cm"], "tilt", r["tilt_min_cm"], "one foot", r["one_foot_min_cm"],
+          "|", r["worst_case"]["case"][:50], r["worst_case"]["fail"], r["worst_case"]["where"][:40])
+    for h, a in r["drops"].items():
+        print("  drop", h, a)
