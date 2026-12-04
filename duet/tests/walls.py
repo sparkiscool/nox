@@ -7,7 +7,7 @@ dome, 0.6 on a rod or the band), and the angle the flight controller needs to ar
 
   python3 duet/tests/walls.py duet/scout/scout_duet.assembly.json duet/scout/scout_duet.frame.json --out duet/results/scout_walls.json
 """
-import os, sys, json, math, argparse
+import os, re, sys, json, math, argparse
 import numpy as np
 import trimesh
 
@@ -21,7 +21,7 @@ def load(asm_path, frame_path):
     base = os.path.dirname(os.path.abspath(asm_path))
     pts, tags = [], []
     for p in A["parts"]:
-        if not p.get("mesh"):
+        if not p.get("mesh") or p["name"].startswith("carbon rods"):   # the rods: each on its own below
             continue
         fn = p["mesh"] if os.path.isabs(p["mesh"]) else os.path.join(base, p["mesh"])
         if not os.path.exists(fn):                                 # a path from another checkout: the assembly's own meshes
@@ -31,7 +31,7 @@ def load(asm_path, frame_path):
         if len(v) > 4000:
             v = v[np.random.default_rng(0).choice(len(v), 4000, replace=False)]
         nm = p["name"]
-        tag = ("dome" if nm.startswith("dome ") else "band" if p.get("group") == "wall band" else
+        tag = ("dome" if nm.startswith("dome ") else "band" if p.get("group") == "wall band" or re.fullmatch(r"node W\d", nm) else
                "protect" if p.get("protect") or p.get("role") == "bought" else "node")
         pts.append(v); tags += [(tag, nm)] * len(v)
     for c in A.get("carbon", []):                                 # each rod as its surface: points round its axis
@@ -42,7 +42,7 @@ def load(asm_path, frame_path):
         e2 = np.cross(d, e1)
         t = np.linspace(0, L, max(int(L / 3), 2)); ph = np.linspace(0, 2 * np.pi, 12, endpoint=False)
         P = a[None, None, :] + t[:, None, None] * d + r * (np.cos(ph)[None, :, None] * e1 + np.sin(ph)[None, :, None] * e2)
-        tag = "band" if c.get("role") == "band" else "rod"
+        tag = "band" if c.get("role") == "band" or re.search(r"(^|-)W\d($|-)", c["name"]) else "rod"   # the band's rods and fins
         pts.append(P.reshape(-1, 3)); tags += [(tag, c["name"])] * (P.shape[0] * P.shape[1])
     for pr in A["props"]:                                           # the swept discs
         c = np.asarray(pr["centre"], float); th = np.linspace(0, 2 * np.pi, 120, endpoint=False)

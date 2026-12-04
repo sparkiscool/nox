@@ -123,7 +123,9 @@ LADDER = ("slim_nodes", "cage_v2", "light_parts", "cage_tune", "carbon_tube", "f
           "arm_rear",                                        # the review's setup changes drawn (3 Dec): arm sockets 13, rear bars 12 x 12 (WEIGHT.md "Arm sockets and rear bars")
           "rods_back",                                       # Spark 3 Dec: carbon back wherever it is lighter than the printed bar (WEIGHT.md "Rods back where lighter")
           "deep_sockets",                                    # Spark 4 Dec: landing v2, deeper landing sockets, PCTG on the landing path (WEIGHT.md "Landing v2")
-          "face_domes")                                      # Spark 4 Dec: landing v2, raised faces and full uncut domes on M3 inserts (WEIGHT.md "Landing v2")
+          "face_domes",                                      # Spark 4 Dec: landing v2, raised faces and full uncut domes on M3 inserts (WEIGHT.md "Landing v2")
+          "wall_band",                                       # Spark 4 Dec: the bumper research's wall band at the CG's height
+          "led_strips")                                      # Spark 4 Dec: "we are just going to use lef light strips"
 STEPS = set(LADDER[:int(os.environ.get("DUET_LADDER", len(LADDER)))])
 if "slim_nodes" in STEPS:                          # the least wall the print rule allows round every socket bore
     P.update(SOCKET_WALL=2.0)
@@ -431,8 +433,10 @@ if "rods_back" in STEPS:
 LAND_DEPTH, LAND_WALL = 1.5, 3.0
 _LV = dict(kv.split("=") for kv in filter(None, os.environ.get("DUET_LAND", "").split(",")))   # a variant: wall=2.0,depth=1.25
 LAND_DEPTH, LAND_WALL = float(_LV.get("depth", LAND_DEPTH)), float(_LV.get("wall", LAND_WALL))
-MIN_EXPOSED = 6.0                                 # DEFAULT: bare rod kept between a member's two collars (a short tie's sockets
-                                                  # deepen only as far as that leaves: R0-CR0, B3-CQ, B3-CQr)
+MIN_EXPOSED = 4.0                                 # DEFAULT: bare rod kept between a member's two collars (a short tie's sockets
+                                                  # deepen only as far as that leaves: R0-CR0, R0-CR2, B3-CQ, B3-CQr), the core's end
+                                                  # first (the landing check: B3-CQ fails at its core end; 6 bare split evenly held
+                                                  # the one-node hit on B3 to 81.8 cm, 4 bare core-first 106.0, F)
 DEEP = "deep_sockets" in STEPS
 if DEEP:
     P["ARM_CORE_DEPTH"] = LAND_DEPTH * float(P.get("ARM_CORE_DEPTH") or 10.0)
@@ -456,6 +460,23 @@ if FACE:
     FACE_SPEC = FC.spec()
     P["DOMES"] = {k: dict(v, R=float(FACE_SPEC["rings"][k]["R"]), rho=float(FACE_SPEC["rings"][k]["rho"])) if k in "TB" else v
                   for k, v in P["DOMES"].items()}
+# Wall band (step 26, Spark 4 Dec, the bumper research's pick: "Wall hits: a bumper band at CG height", 3 mm stock): a ring of
+# 3 mm rods at the CG's height round the sides and the rear, open in front (the camera's 30 deg cone), on seven band nodes W:
+# at each side corner a node 30 out in plan from the corner post (T-B) on a fin of two rods (up to T, down to B), at each mid
+# post (M-B) a node on the post, the post in two. The layout from duet/tests/walls.py's model on step 25 (corner 0 to 35 out,
+# mids 0 to 30): corners 30, mids 0 cover every wall direction (level spin p95 990 to 60 deg/s, arrest 98 to 0.4 deg, E) and the
+# plan stays inside the nose dome's 174.8 (DEFAULT; corners 25: 97.5 %, mids 25: nothing more)
+BAND = bool(FACE and "wall_band" in STEPS)
+if BAND:
+    P["BAND"] = dict(z=float(os.environ.get("DUET_BAND_Z", -16.5)),     # the step-25 build's CG (z -16.3, C)
+                     s_corner=float(os.environ.get("DUET_BAND_S", 30.0)))
+# LED strips (step 27, Spark 4 Dec: "we are just going to use lef light strips"): the four usmile heads and their C-clips give
+# way to one 12 V strip a side, taped along the front diagonal (T0-B7, T6-B7) facing out, as the Overseer's (its elec layout:
+# 8 wide x 100, 12 V 2835 at 60 LED/m cut every 50, 12 g/m, E); the 12 V step-down and the switch stay in their core pockets.
+# The 100 mm on the rod out of the camera's 30 deg cone and >= 12 from the prop discs, highest first (the Overseer's rule)
+LEDSTRIP = "led_strips" in STEPS
+if LEDSTRIP:
+    P["LED_STRIP"] = dict(L=100.0, W=8.0, T=2.0, g_per_m=12.0, tape_g=0.5, disc_min=12.0)
 if os.environ.get("DUET_P"):                       # a variant: JSON of P keys to override (experiments only)
     P.update(json.loads(os.environ["DUET_P"]))
 if os.environ.get("DUET_NO_DOMES"):
@@ -494,8 +515,11 @@ def landing_sections():
 
 
 def on_landing_path(m):
-    """step 24: a member with an end on the bottom ring (B0 to B7), a cage-to-core tie or a motor arm"""
-    return m["role"] in ("tie", "arm") or any(re.fullmatch(r"B\d", e) for e in (m["a"], m["b"]))
+    """step 24: a member with an end on the bottom ring (B0 to B7), a cage-to-core tie or a motor arm; step 26: the band's fins
+    up to the top corners (T-W: a corner foot's load climbs its fin, the landing check's one-node hit on B1 failed T0-W0's
+    9 deep socket at W0, 90.1 cm; at 13.5 the worst is B6-B7, 104.7, F)"""
+    return (m["role"] in ("tie", "arm") or any(re.fullmatch(r"B\d", e) for e in (m["a"], m["b"]))
+            or bool(re.fullmatch(r"T\d", m["a"]) and re.fullmatch(r"W\d", m["b"])))
 
 
 if DEEP:
@@ -817,6 +841,29 @@ def build(p=P, outdir=None):
     for m in D.members:                         # capacity where the nose-down corner crash puts it
         if tuple(sorted((m["a"], m["b"]))) in {tuple(sorted(t)) for t in p["FLOOR_TUBES"]}:
             m["section"] = "tube64"
+    if p.get("BAND"):                           # step 26: the wall band (see BAND above)
+        zb_, s_c = float(p["BAND"]["z"]), float(p["BAND"]["s_corner"])
+        ring_, D.shell_chords = [], []
+        for top, bot in (("T0", "B0"), ("M1", "B1"), ("T2", "B2"), ("M3", "B3"), ("T4", "B4"), ("M5", "B5"), ("T6", "B6")):
+            A_, B_ = D.nodes[top]["p"], D.nodes[bot]["p"]
+            V_ = A_ + (A_[2] - zb_) / (A_[2] - B_[2]) * (B_ - A_)
+            w_ = "W" + top[1:]
+            if top[0] == "T":                   # a corner: 30 out in plan on a fin (the post stays whole)
+                o_ = np.array([V_[0], V_[1], 0.0]); o_ /= np.linalg.norm(o_)
+                D.node(w_, V_ + s_c * o_, "cage", body=w_)
+                D.member(top, w_, p["CAGE_SECTION"], "cage")
+                D.member(w_, bot, p["CAGE_SECTION"], "cage")
+            else:                               # a mid: on the post, the post in two (the shell keeps the post's line)
+                D.node(w_, V_, "cage", body=w_)
+                m_ = [m for m in D.members if {m["a"], m["b"]} == {top, bot}][0]
+                m_.update(a=top, b=w_, name=f"{top}-{w_}")
+                D.member(w_, bot, p["CAGE_SECTION"], "cage")
+                D.shell_chords.append((top, bot))
+            ring_.append(w_)
+        for a_, b_ in zip(ring_[:-1], ring_[1:]):
+            D.member(a_, b_, p["CAGE_SECTION"], "cage")
+        D.extra["wall_band"] = dict(z=zb_, corner_out_mm=s_c, nodes=ring_, open="the front (the camera's cone)",
+                                    nodes_at={n: [round(float(v), 2) for v in D.nodes[n]["p"]] for n in ring_})
     # merged groups: every member with both ends in one group is a printed bar of that group's single print
     for g in p.get("MERGE") or ():
         names, keep = g[1], {tuple(sorted(t)) for t in (g[2] if len(g) > 2 else ())}
@@ -868,6 +915,9 @@ def build(p=P, outdir=None):
             D.extra["faces"][n] = dict(z_f=zf, z_f_today=float(FACE_SPEC["nodes"][n]["z_f"]), mode=FACE_MODE, moved=moved)
     if DEEP:                                     # step 24: a short member's sockets deepen only while MIN_EXPOSED of rod stays bare
         D.extra["landing_depth_capped"] = []
+        # each build starts from the uncapped core depths (balanced() builds again on the same p: a capped depth read back as
+        # the base shrank the core ends build after build)
+        p["CORE_TIE_DEPTH"] = dict(p.setdefault("_CORE_TIE_DEPTH0", dict(p.get("CORE_TIE_DEPTH") or {})))
         stops_ = {n: D.socket_stops(n, gap=gap_) for n in D.nodes}
         for k, m in enumerate(D.members):
             if not m["section"].endswith("_L"):
@@ -878,8 +928,15 @@ def build(p=P, outdir=None):
             deep = sum(d_ for _, d_ in ends)
             if deep <= cut - MIN_EXPOSED:
                 continue
-            f = max(1.0, (cut - MIN_EXPOSED) / (deep / LAND_DEPTH)) / LAND_DEPTH      # the share of the deepening that fits
-            new = {e: round(d_ * f, 2) for e, d_ in ends}
+            budget = cut - MIN_EXPOSED
+            core_e = [e for e, _ in ends if D.nodes[e]["body"] == "core"]
+            if core_e:                           # the core's end first, the node's end at least its own base depth
+                ce = core_e[0]; dc = dict(ends)[ce]; ne_, dn = [(e, d_) for e, d_ in ends if e != ce][0]
+                c_ = max(dc / LAND_DEPTH, min(dc, budget - dn / LAND_DEPTH))
+                new = {e: round(c_ if e == ce else max(dn / LAND_DEPTH, min(dn, budget - c_)), 2) for e, _ in ends}
+            else:
+                f = max(1.0, budget / (deep / LAND_DEPTH)) / LAND_DEPTH      # the share of the deepening that fits
+                new = {e: round(d_ * f, 2) for e, d_ in ends}
             for e, d_ in new.items():
                 if D.nodes[e]["body"] == "core":
                     p["CORE_TIE_DEPTH"] = dict(p.get("CORE_TIE_DEPTH") or {}, **{m["name"]: d_})
@@ -1256,6 +1313,44 @@ def led_clip(D, k_top, k_bot, s, rod_d, led):
     solid = G.diff(G.union([clip, ring, stem]), [G.cyl(lens - ex * 14.0, lens + ex * 1.0, R_led + 0.15), G.cyl(q - r_ * 5.0, q + r_ * 5.0, rc)])
     return solid, led_s, dict(rod=f"{k_top}-{k_bot}", s=s, centre=[round(float(v), 2) for v in c], axis=[1.0, 0.0, 0.0],
                               clip_bore=round(2 * rc, 2))
+
+
+def led_strips(D, p, rod_d):
+    """step 27: one strip a side on the front diagonal (T0-B7, T6-B7): the L on the rod out of the camera's 30 deg cone, >= disc_min
+    from every prop disc, highest first (the Overseer's led_strip); the strip's back on the rod, facing out of the cage square to the
+    rod. Returns [dict(side, member, from_node, s_from_mm, s_to_mm, s_mid, ends, facing, disc_clear_mm, in_camera_view, solid, mass_g)]"""
+    LS, CAMP = p["LED_STRIP"], p["CAM"]
+    apex = np.array([CAMP["x1"] - CAMP["L"] / 2, 0.0, CAMP["zc"]]); ccos = np.cos(np.radians(30.0))
+    def in_cam(pts):
+        w = pts - apex; return bool(np.any(w[:, 0] > np.linalg.norm(w, axis=1) * ccos))
+    def disc_d(pts):
+        out = 1e9
+        for pr in D.props:
+            c = np.asarray(pr["centre"], float); q = pts - c
+            out = min(out, float(np.min(np.hypot(np.maximum(np.hypot(q[:, 0], q[:, 1]) - pr["r_mm"], 0.0),
+                                                 np.maximum(np.abs(q[:, 2]) - pr["half_t_mm"], 0.0)))))
+        return out
+    res = []
+    for k_top, side in (("T0", "left"), ("T6", "right")):
+        pa, pb = np.asarray(D.nodes[k_top]["p"], float), np.asarray(D.nodes["B7"]["p"], float)
+        Lr = float(np.linalg.norm(pb - pa)); ax = (pb - pa) / Lr
+        mid = (pa + pb) / 2; o_ = mid - np.array([0.0, 0.0, -10.0])
+        outn = o_ - (o_ @ ax) * ax; outn /= np.linalg.norm(outn); ey = np.cross(outn, ax)
+        best = None
+        for s0 in np.arange(15.0, Lr - LS["L"] - 15.0 + 0.1, 2.5):
+            t = np.linspace(s0, s0 + LS["L"], 21)
+            pts = np.vstack([pa + np.outer(t, ax) + outn * (rod_d / 2 + h) + ey * w for h in (0.0, LS["T"]) for w in (-LS["W"] / 2, LS["W"] / 2)])
+            cam, dd = in_cam(pts), disc_d(pts)
+            score = (not cam and dd >= LS["disc_min"], dd >= LS["disc_min"], -s0)
+            if best is None or score > best[0]:
+                best = (score, s0, cam, dd)
+        _, s0, cam, dd = best
+        solid = MT.obox(pa, ax, ey, outn, [s0, -LS["W"] / 2, rod_d / 2 + 0.1], [s0 + LS["L"], LS["W"] / 2, rod_d / 2 + 0.1 + LS["T"]])
+        res.append(dict(side=side, member=f"{k_top}-B7", from_node=k_top, s_from_mm=round(float(s0), 1),
+                        s_to_mm=round(float(s0 + LS["L"]), 1), s_mid=round(float((s0 + LS["L"] / 2) / Lr), 3), rod_len_mm=round(Lr, 1),
+                        facing=outn.round(3).tolist(), disc_clear_mm=round(dd, 1), in_camera_view=bool(cam), solid=solid,
+                        mass_g=round(LS["L"] / 1000 * LS["g_per_m"] + LS["tape_g"], 2), length_mm=LS["L"], width_mm=LS["W"]))
+    return res
 
 
 def strap_pack(D, p, xs, z0, mount_g):
@@ -1650,25 +1745,41 @@ def em_parts(D, p, x0, x1, z0, z1):
     itf.append(dict(part="head frame", kind="journal", at=[round(float(v), 2) for v in t], axis=[0, 1, 0], d=3.3, what="M3 idler"))
     itf.append(dict(part="camera cradle", kind="rails", lo=[cx0 - 1.0, -CAM["W"] / 2 - 0.6, zc - 7.0], hi=[cx0 + 16.0, CAM["W"] / 2 + 0.6, zc + 7.0],
                     what="camera case, 0.6 a side, two side-screw slots a rail"))
-    # the four usmile LEDs on the front diagonals, two a side, on drawn C-clips
-    LD = p["LED"]
     rod_d = SECTIONS[p["CAGE_SECTION"]]["d_out"]
-    leds = []
-    for k_top, side in (("T0", "left"), ("T6", "right")):
-        for j, s in enumerate(LD["s"]):
-            clip, led, info = led_clip(D, k_top, "B7", s, rod_d, LD)
-            r1 = D.part(f"LED clip {side} {j + 1}", clip, role="structure", material="pctg", printed=True, group="lights", color="#e8e4da",
-                        note=f"a C-clip on {k_top}-B7 (bore {info['clip_bore']:g}) and a ring round the LED (O11.3, 2.0 wall)")
-            r1["lump"] = {k_top: round(1 - s, 3), "B7": round(s, 3)}
-            r1["print_down"] = [-1.0, 0.0, 0.0]
-            r2 = D.part(f"LED {side} {j + 1}", led, role="bought", material="bought", mass_g=LD["g"], group="lights", color="#ffd166",
-                        tag="E", protect=False, note="usmile 12 V 1.5 W head light O11 x 26, 5 g with its 80 mm JST lead (listing, E)")
-            r2["lump"] = dict(r1["lump"])
-            leds.append(info)
-    mi["leds"] = dict(rods=["T0-B7", "T6-B7"], at=leds, supply="12 V step-down in the front plate's pocket (DEFAULT; the FC's 12 V pad "
-                                                                 "if it has one), through the switch under the UBEC tray",
-                      route="each pair's leads along its diagonal up to T0 / T6, along the roof rod to R0 and down into the core, a "
-                            "2.5 mm zip tie every 60 or so (E)")
+    if LEDSTRIP:                                # step 27: a strip a side on the front diagonal
+        strips = led_strips(D, p, rod_d)
+        for st_ in strips:
+            r_ = D.part(f"LED strip {st_['side']}", st_["solid"], role="bought", material="bought", mass_g=st_["mass_g"], group="lights",
+                        color="#ffd166", tag="E", protect=False,
+                        note=f"12 V LED strip 8 x 100 (2835, 60 LED/m, cut at the 50 mm marks; to buy, E: {p['LED_STRIP']['g_per_m']:g} g/m "
+                             f"+ {p['LED_STRIP']['tape_g']:g} g of tape) taped along {st_['member']} {st_['s_from_mm']:g} to "
+                             f"{st_['s_to_mm']:g} from {st_['from_node']}, facing out; its leads soldered at the top end")
+            r_["lump"] = {st_["from_node"]: round(1 - st_["s_mid"], 3), "B7": round(st_["s_mid"], 3)}
+        mi["leds"] = dict(kind="strips", rods=["T0-B7", "T6-B7"], at=[{k: v for k, v in st_.items() if k != "solid"} for st_ in strips],
+                          supply="12 V step-down in the front plate's pocket (DEFAULT; the FC's 12 V pad if it has one), through the "
+                                 "switch under the UBEC tray",
+                          route="each strip's lead from its top end up its diagonal to T0 / T6, along the roof rod to R0 and down into "
+                                "the core, a 2.5 mm zip tie every 60 or so (E)")
+        lead_s = {st_["from_node"]: st_["s_from_mm"] for st_ in strips}
+    else:
+        # the four usmile LEDs on the front diagonals, two a side, on drawn C-clips
+        LD = p["LED"]
+        leds = []
+        for k_top, side in (("T0", "left"), ("T6", "right")):
+            for j, s in enumerate(LD["s"]):
+                clip, led, info = led_clip(D, k_top, "B7", s, rod_d, LD)
+                r1 = D.part(f"LED clip {side} {j + 1}", clip, role="structure", material="pctg", printed=True, group="lights", color="#e8e4da",
+                            note=f"a C-clip on {k_top}-B7 (bore {info['clip_bore']:g}) and a ring round the LED (O11.3, 2.0 wall)")
+                r1["lump"] = {k_top: round(1 - s, 3), "B7": round(s, 3)}
+                r1["print_down"] = [-1.0, 0.0, 0.0]
+                r2 = D.part(f"LED {side} {j + 1}", led, role="bought", material="bought", mass_g=LD["g"], group="lights", color="#ffd166",
+                            tag="E", protect=False, note="usmile 12 V 1.5 W head light O11 x 26, 5 g with its 80 mm JST lead (listing, E)")
+                r2["lump"] = dict(r1["lump"])
+                leds.append(info)
+        mi["leds"] = dict(rods=["T0-B7", "T6-B7"], at=leds, supply="12 V step-down in the front plate's pocket (DEFAULT; the FC's 12 V pad "
+                                                                     "if it has one), through the switch under the UBEC tray",
+                          route="each pair's leads along its diagonal up to T0 / T6, along the roof rod to R0 and down into the core, a "
+                                "2.5 mm zip tie every 60 or so (E)")
     # leads and their ties (E): the LEDs' extensions, the camera's USB lead, the SG90's lead, the UBEC's leads
     # each side's twin lead in its three runs, each a point mass on its own run (the keep-out check reads a lead as a point at its
     # cg: one lump for both sides sat at (76, 0, 30), 8.1 off the front prop discs, where no lead runs). On the roof rod the lead
@@ -1678,7 +1789,8 @@ def em_parts(D, p, x0, x1, z0, z1):
     lead_mm = 0.0
     for k_top, side in (("T0", "left"), ("T6", "right")):
         a0 = np.asarray(D.nodes[k_top]["p"], float)
-        runs = [("diagonal", a0 + (b7 - a0) * max(LD["s"]) / 2, np.linalg.norm(b7 - a0) * max(LD["s"])),
+        s_d = (lead_s[k_top] / np.linalg.norm(b7 - a0)) if LEDSTRIP else max(p["LED"]["s"])
+        runs = [("diagonal", a0 + (b7 - a0) * s_d / 2, np.linalg.norm(b7 - a0) * s_d),
                 ("roof", (a0 + r0) / 2 + np.array([0.0, 0.0, rod_d / 2 + 1.0]), np.linalg.norm(r0 - a0)),
                 ("drop", np.array([r0[0], 0.0, (r0[2] + z1) / 2]), r0[2] - z1)]
         for run_, cg_, L_ in runs:
@@ -1686,7 +1798,8 @@ def em_parts(D, p, x0, x1, z0, z1):
             D.part(f"LED leads {side}, {run_} (E)", None, role="bought", material="bought", mass_g=round(L_ / 1000 * 2.6, 2),
                    cg=[round(float(v), 2) for v in cg_], tag="E", group="lights",
                    note=f"26 AWG twin, {L_:.0f} mm at 2.6 g/m (E): " + dict(
-                       diagonal=f"from the lower LED up {k_top}-B7 to {k_top}, the upper LED's joining it (JST at the LEDs' own leads)",
+                       diagonal=(f"from the strip's top end up {k_top}-B7 to {k_top}" if LEDSTRIP else
+                                 f"from the lower LED up {k_top}-B7 to {k_top}, the upper LED's joining it (JST at the LEDs' own leads)"),
                        roof=f"along the top of the roof rod {k_top}-R0, a 2.5 mm zip tie every 60 or so",
                        drop="down from R0 into the core's top to the 12 V buck")[run_])
     D.part("camera USB lead and plug (E)", None, role="bought", material="bought", mass_g=8.5,

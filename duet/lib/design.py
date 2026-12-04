@@ -278,6 +278,8 @@ class Design:
         cage_names = [n for n, v in self.nodes.items() if v["kind"] == "cage"]
         idx = {n: i for i, n in enumerate(cage_names)}
         shell_rods = [[idx[m["a"]], idx[m["b"]]] for m in self.members if m["role"] == "cage" and m["a"] in idx and m["b"] in idx]
+        shell_rods += [[idx[a], idx[b]] for a, b in getattr(self, "shell_chords", ()) if a in idx and b in idx]   # a post split by
+        # an in-line node: its line is still rod
         cage_open = [dict(o, ring=[idx[q] if isinstance(q, str) else int(q) for q in o["ring"]]) if "ring" in o else o
                      for o in (cage_open or [])]
         m_all, cg_all = self.mass_cg()
