@@ -127,6 +127,7 @@ LADDER = ("slim_nodes", "cage_v2", "light_parts", "cage_tune", "carbon_tube", "f
           "wall_band",                                       # Spark 4 Dec: the bumper research's wall band at the CG's height
           "led_strips")                                      # Spark 4 Dec: "we are just going to use lef light strips"
 STEPS = set(LADDER[:int(os.environ.get("DUET_LADDER", len(LADDER)))])
+STEPS -= set(filter(None, os.environ.get("DUET_SKIP", "").split(",")))   # DUET_SKIP=<step,...>: a reference row with those steps off
 if "slim_nodes" in STEPS:                          # the least wall the print rule allows round every socket bore
     P.update(SOCKET_WALL=2.0)
 V2 = "cage_v2" in STEPS
@@ -1000,15 +1001,22 @@ def build(p=P, outdir=None):
     lens = sorted((float(np.linalg.norm(D.nodes[m["a"]]["p"] - D.nodes[m["b"]]["p"])), m["name"]) for m in D.members
                   if not SECTIONS[m["section"]].get("printed"))                   # carbon only (a merged node's bars are printed)
     D.extra["shortest_members"] = [(round(L, 1), n) for L, n in lens[:4]]
-    if p.get("PRINT_DOWN"):                     # print directions set by the landing orientation search (duet/tests/orient.py)
-        for r_ in D.parts:
-            nm_ = r_["name"]
-            key = nm_[5:] if nm_.startswith("node ") else (f"P{int(nm_.split()[-1]) - 1}" if nm_.startswith("motor pod ") else None)
-            if key in p["PRINT_DOWN"]:
-                r_["print_down"] = [round(float(v), 4) for v in p["PRINT_DOWN"][key]]
-                r_["print_down_from"] = "the landing orientation search (duet/tests/orient.py, F)"
-        D.extra["print_down_set"] = sorted(p["PRINT_DOWN"])
     return D, props, p
+
+
+def print_down_override(D, p):
+    """print directions set by the landing orientation search (duet/tests/orient.py), on the node and pod parts. Run in make_parts
+    before socket_finish: the parts do not exist yet in build() (where this sat until the step-28 rows: L27O read the plain
+    build's 99.4)"""
+    if not p.get("PRINT_DOWN"):
+        return
+    for r_ in D.parts:
+        nm_ = r_["name"]
+        key = nm_[5:] if nm_.startswith("node ") else (f"P{int(nm_.split()[-1]) - 1}" if nm_.startswith("motor pod ") else None)
+        if key in p["PRINT_DOWN"]:
+            r_["print_down"] = [round(float(v), 4) for v in p["PRINT_DOWN"][key]]
+            r_["print_down_from"] = "the landing orientation search (duet/tests/orient.py, F)"
+    D.extra["print_down_set"] = sorted(k for k in p["PRINT_DOWN"] if k in D.nodes or k.startswith("P"))
 
 
 def swap_plug_x(p):
@@ -2433,6 +2441,10 @@ def make_parts(D, props, p):
     if D.extra.get("ubec_box"):                  # the CQ lug cubes (and from step 17 the core's tongues) stop at the UBEC tray's
         lo_, hi_ = D.extra["ubec_box"]           # floor: they stood up to 0.6 into the UBEC's bottom (fit 65.2 mm3 at step 16,
         em_cut = list(em_cut) + [G.box([lo_[0] - 0.15, lo_[1] - 0.15, lo_[2]], [hi_[0] + 0.15, hi_[1] + 0.15, hi_[2] + 2.0])]   # 16.6 at 17)
+    if LEDSTRIP and STRAP:                       # step 27: the strips' balance brings the pack 15.5 forward, under the CW / CWr hubs
+        zc_ = PK["ztop"] + p["STRAP"]["strip"]   # (z -18, their bottoms 1.35 into the pack's top: fit 15.7 mm3, L27e); the core gives
+        em_cut = list(em_cut) + [G.box([xs - PK["L"] / 2 - 0.3, -PK["W"] / 2 - 0.3, PK["ztop"] - PK["H"] - 1.0],   # way to the pack's
+                                       [xs + PK["L"] / 2 + 0.3, PK["W"] / 2 + 0.3, zc_])]   # box and its strip (the B1-CW bore keeps 3.3)
     core = G.union(sol + merged)
     if EM:                                       # step 16: the M3 inserts' bores, O4.0 x 7 from the posts' tops (Ruthex, on hand)
         fp = p["FC_POST"]
@@ -2647,6 +2659,7 @@ def make_parts(D, props, p):
     D.part("epoxy (E)", None, role="structure", material="epoxy", mass_g=n_joints * 0.08, cg=[0, 0, -5], tag="E", group="carbon")
     if EM:
         hardware_rows(D, p)
+    print_down_override(D, p)                    # before the sockets' finish: their teardrops and flat bores follow the build axis
     if SOCK:                                     # step 19: every socket re-cut to slide (socket_finish)
         socket_finish(D, p)
 
