@@ -105,9 +105,9 @@ ROWS = [
     ("Only the effective mass on one-foot hits", "meff:today"),
     ("Dynamic with damping, today's values", "dyn:today"),
     ("Pick, screen: quasi-static, glue 6, rate 1.2", "qs:v2"),
-    ("Pick: dynamic, glue 6, rate 1.2", "dyn:v2"),
-    ("Pick with rods able to fail", "dyn:v2 rods"),
-    ("Pick, floor sliding freely (worst case only)", "dynvar:friction free"),
+    ("Pick: dynamic, glue 6, rate 1.2, every case confirmed", "dyn:v2 confirmed"),
+    ("Pick with rods able to fail (six ladder cases)", "dyn:v2 rods"),
+    ("Pick, floor sliding freely (on each drone's six-case worst)", "dynvar:friction free"),
 ]
 
 
@@ -115,7 +115,7 @@ def main():
     T = json.load(open(os.path.join(ROOT, "duet/results/landing_model_field_table.json")))
     C = json.load(open(P))
     rows = [[lab, c(get(T, k), "scout"), c(get(T, k), "overseer")] for lab, k in ROWS if get(T, k)]
-    t, p, q = get(T, "qs:today"), get(T, "dyn:v2"), get(T, "qs:v2")
+    t, p, q = get(T, "qs:today"), get(T, "dyn:v2 confirmed"), get(T, "qs:v2")
     pr = get(T, "dyn:v2 rods")
     B = T.get("bump", {})
 
@@ -129,7 +129,7 @@ def main():
                 out[label] = "B" if cb["h"] > ca["h"] + 0.05 else "B_alt" if ca["h"] > cb["h"] + 0.05 else "tie"
                 hs[label] = (cb["h"], ca["h"])
         qs_t = out.get("QS, Today", "n/a")
-        pk = next((k for k in out if k.startswith("The pick")), None)
+        pk = next((k for k in out if k.startswith("The pick, confirmed")), None) or next((k for k in out if k.startswith("The pick")), None)
         dy = f"{out[pk]} ({hs[pk][0]:.0f} against {hs[pk][1]:.0f} cm)" if pk else "(not run)"
         n = {v: sum(1 for x in out.values() if x == v) for v in ("B", "B_alt", "tie")}
         return (f"Bumpers, {d.capitalize()} (B {b['forms'].get('B')}, B_alt {b['forms'].get('B_alt')}, on the bumper study's "
@@ -161,12 +161,13 @@ def main():
         flip("scout"), flip("overseer"),
         "What only a coupon settles: the glue strength in a printed socket, the socket bearing and layer factor, the bumper's "
         "rate factor, and the joint's strength at impact. The pictures below are the coupons. On one built frame, a tilted "
-        "drop on the real floor checks the slap, and a tap ring-down measures the damping (the Overseer's worst case, a side "
-        "hit on a corner node, moves from 14 to 109 cm across 10 to 2 % damping, F).",
+        "drop on the real floor checks the slap, and a tap ring-down measures the damping (the Overseer's side hit on a "
+        "corner node moves from 14 to 109 cm across 10 to 2 % damping, F).",
     ]
     lst.append("What it changes: the Scout's height is set by the head boom's whip, so the Scout cage search must score the "
-               "head boom on the slap (REDO 7, 11); the layer factor (8) and the glue depth (4) become the biggest levers; a "
-               "soft core mount (3) can only be judged dynamically.")
+               "head boom on the slap (REDO 7, 11); the Overseer's by the glue in its bottom ring on a tilted landing (4, 18); "
+               "the layer factor (8) is the next biggest lever; a soft core mount (3) can only be judged dynamically; the "
+               "bumper shape moves either drone by 5 to 7 %, inside the solve's 10 % (5).")
     shp = sheet()
     slap = "duet/results/landing_model_slap.png"
     card = dict(

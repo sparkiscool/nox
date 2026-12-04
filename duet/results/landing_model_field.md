@@ -165,6 +165,7 @@ B: hex column a14 H21, infill 0.2; B_alt: hex column a13 H23, infill 0.22
 | Model | B worst cm | B_alt worst cm | Pick |
 |---|---|---|---|
 | The pick: v2, every case screened dynamically, 3 worst solved | 25.2 (tilt20 az135, glue pull-out, B7-B0) | 23.6 (flat, pack strap, pack strap) | B |
+| The pick, confirmed: every case dropped again at its worst height | 25.2 (tilt20 az135, glue pull-out, B7-B0) | 23.6 (flat, pack strap, pack strap) | B |
 | QS, Today | 49.2 (one foot XB3 30 deg, pack strap, pack strap) | 58.4 (one foot XB3 30 deg, pack strap, pack strap) | B_alt |
 | QS, Glue 4 MPa | 25.7 (tilt20 az225, glue pull-out, B7-B0) | 28.1 (tilt20 az225, glue pull-out, B7-B0) | B_alt |
 | QS, Rods can fail | 13.6 (tilt20 az135, buckled rod, P1-B2) | 8.4 (tilt20 az135, buckled rod, P1-B2) | B |

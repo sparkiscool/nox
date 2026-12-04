@@ -12,14 +12,17 @@ Tags: P published or measured, M mesh, C CAD, E estimate, F frame model. Every h
 - Today's model (`duet/tests/landing.py`, v1): one quasi-static event, only printed parts fail, glue 10 MPa, bearing 40 MPa,
   layer factors 0.585 (PCTG) and 0.644 (PCTG-CF), strength rate 1.0, the bumper laws x 1.5 for impact. Scout 88.1 cm (one foot
   UB3 30 deg, socket moment CH-HB), Overseer 40.6 cm (one foot XB1 30 deg, socket moment B1-CS+) (F).
-- Tried: 98 model variants on both drones plus 27 bumper runs (B against B_alt) (`duet/results/landing_model_field.md`, every one with its case and joint).
-- Pick (DEFAULT): a dynamic solve with damping on every case, glue 6 MPa, every strength x 1.2 at impact, rods surviving
-  (`--model v2`). Scout 23.1 cm (the tail-first slap whips the head boom, socket CH-HB), Overseer 28.5 cm (corner XB7, glue
-  T7-T0) (F). Why: only the dynamic form sees the slap (Scout 88.1 QS against 13.0 dynamic on today's values, F), it agrees
-  with Spark's crashes (no rod breaks first), and it holds against damping, give-back and ground stiffness.
-- What flips: the bumper shape stops deciding anything (today's model picks B_alt on both drones by 14 and 19 %; under the pick
-  the Scout's are 5 % apart and the Overseer's OV_BUMP_SHORT, inside the solve's 10 %, F); the Scout's ranking moves to the head boom (REDO 7, 11); the layer factor (8) and glue depth (4)
-  become the biggest levers; a soft core mount (3) can only be judged dynamically.
+- Tried: 98 model variants on both drones plus 27 bumper runs (B against B_alt) (`duet/results/landing_model_field.md`,
+  every one with its case and joint).
+- Pick (DEFAULT): a dynamic solve with damping on every case, confirmed at the found height, glue 6 MPa, every strength x 1.2
+  at impact, rods surviving (`--model v2`). Scout 23.1 cm (the tail-first slap whips the head boom, socket CH-HB), Overseer
+  17.2 cm (a 20 deg tilt, glue pull-out at the bottom ring joint B7-B0) (F). Why: only the dynamic form sees the slap (Scout
+  88.1 QS against 13.0 dynamic on today's values, F), it agrees with Spark's crashes (no rod breaks first), and on the Scout
+  it holds against damping, give-back and ground stiffness.
+- What flips: the bumper shape stops deciding anything (today's model picks B_alt on both drones by 14 and 19 %; under the
+  pick the Scout's are 5 % apart and the Overseer's 7 % apart the other way, inside the solve's 10 %, F); the Scout's ranking
+  moves to the head boom (REDO 7, 11); the glue in the Overseer's bottom ring (4, 18), the layer factor (8) become the biggest
+  levers; a soft core mount (3) can only be judged dynamically.
 - Only a coupon settles: the glue strength in a printed socket, the socket bearing and layer factor in a socket, the bumper's
   impact rate, the joints' strength at impact, and on one built frame the tilted-landing slap (a drop on the real floor) and the
   damping (a ring-down). `duet/coupons/landing_model/`.
@@ -86,16 +89,17 @@ The key rows below; every row, with its case, check and joint, is in `duet/resul
 | QS, bumper rate 1.0 / 2.0 (today 1.5) | 69.9 / 85.6 | 41.6 / 41.8 | 5 on the Scout only |
 | QS, effective mass on one-node hits | 119.9: flat, R0-M1 | 40.8: corner XB7, RC-T7 | none |
 | QS on the pick's values (the fast pass) | 77.7: one foot UB3, glue R0-CR0 | 36.4: tilt20, glue B7-B0 | 4, 18 |
-| Dynamic, today's values | 13.0: tail first, socket moment CH-HB | 31.9: one foot XB1, socket moment B1-CS+ | 7 (head boom), 3, 11 |
-| **Dynamic, the pick's values (the pick)** | **23.1: tail first, socket moment CH-HB** | **28.5: corner XB7, glue T7-T0** | 7 (head boom), 3, 4, 11 |
-| Dynamic, the pick with rods able to fail | 23.1: same | 28.5: same | none: no rod breaks first |
-| Dynamic, v2 low (glue 4, bearing 30, rate 1.0) / v2 high (glue 8, rate 1.4) | 7.1< / 34.9 | 7.2< / 39.4 | the pick's bracket |
+| Dynamic, today's values (six ladder cases) | 13.0: tail first, socket moment CH-HB | 31.9: one foot XB1, socket moment B1-CS+ | 7 (head boom), 3, 11 |
+| Dynamic, the pick's values (six ladder cases) | 23.1: tail first, socket moment CH-HB | 28.5: side hit on corner XB7, glue T7-T0 | |
+| **The pick: confirmed, every case dropped again at that height** | **23.1: no other case breaks there** | **17.2: tilt20 az135, glue pull-out B7-B0** (az225 17.5, one foot XB2 20.2) | 7 (head boom), 3, 4, 18, 11 |
+| Dynamic, the pick with rods able to fail (six ladder cases) | 23.1: same | 28.5: same | none: no rod breaks first |
+| Dynamic, v2 low (glue 4, bearing 30, rate 1.0) / v2 high (glue 8, rate 1.4), six ladder cases | 7.1< / 34.9 | 7.2< / 39.4 | the pick's bracket |
 | Dynamic, layer factor 0.45 / 1.0 | 7.5< / 51.1 | 28.1 / 48.5: pack strap | 8 up, ahead of 4 |
 | Dynamic, bearing 20 / 50 | 3.2< / 26.2 | 20.7 / 36.2 | 4 (wall) |
 | Dynamic, bond length capped at 3 d | 13.0 | 8.0<: one foot XB5, glue B7-B0 | 4 |
-| Dynamic variants on the pick's worst case: damping 0.02 / 0.10, give-back 30 / 70 %, grass | 22.1 / 21.5, 18.6 / 22.1, 21.3 (base solved the same way 20.9) | 109.0 / 13.9, 27.9 / 28.4, 57.8 (side hit XB7, glue T7-T0) | Scout: none. Overseer: its side hit is fragile, see below |
+| Dynamic variants on the ladder's worst case: damping 0.02 / 0.10, give-back 30 / 70 %, grass | 22.1 / 21.5, 18.6 / 22.1, 21.3 (base solved the same way 20.9) | 109.0 / 13.9, 27.9 / 28.4, 57.8 (side hit XB7, glue T7-T0) | Scout: none. Overseer: its side hit is fragile, see below |
 | Dynamic variants: friction free / stuck, no Euler plateau | 15.9 / 104.2, 15.6 | 28.6 / 27.9, 3.4 | the floor matters on the Scout: a coupon |
-| Damping and friction on the Overseer's worst landing case (one foot XB1, 33.7) | (its worst case is a landing) | damping 0.02 / 0.10: 30.6 / 31.8 (B1-CS+); friction free / stuck: 25.4 (glue B6-B7) / 20.9 (B1-CS+) | the Overseer's landing height holds against damping; the floor matters |
+| Damping and friction on the Overseer's one-foot landing (one foot XB1, 33.7) | (its worst case is a landing) | damping 0.02 / 0.10: 30.6 / 31.8 (B1-CS+); friction free / stuck: 25.4 (glue B6-B7) / 20.9 (B1-CS+) | the Overseer's landing height holds against damping; the floor matters |
 
 Bumpers B against B_alt (`duet/bumpers/print_v2/choice.json`) on the bumper study's own model (`duet/bumpers/v2land.py`,
 sockets 1.5 x deep, so higher than the rows above):
@@ -107,8 +111,8 @@ sockets 1.5 x deep, so higher than the rows above):
 | QS, rods able to fail | 15.3 / 11.7: B | 13.6 / 8.4: B |
 | QS, the pick's values | 300.5 / 46.0: B | 49.2 / 58.4: B_alt |
 | QS, bumper rate 1.0 / 2.0 on the pick's values | 279.8 / 147.6, 281.1 / 42.5: B | 41.1 / 47.5, 57.7 / 70.2: B_alt |
-| **The pick (dynamic, every case, confirmed)** | **96.9 / 102.0: B_alt by 5 %** (B: tail-first slap, CH-HB; B_alt: one foot UB4, P2-B4) | **OV_BUMP_PICK** |
-| Over every bumper model tried (`landing_model_field.md`) | B 11, B_alt 4 | OV_BUMP_COUNT |
+| **The pick (dynamic, every case, confirmed)** | **96.9 / 102.0: B_alt by 5 %** (B: tail-first slap, CH-HB; B_alt: one foot UB4, P2-B4) | **25.2 / 23.6: B by 7 %** (B: tilt20 az135, glue B7-B0; B_alt: flat, pack strap) |
+| Over every bumper model tried (`landing_model_field.md`) | B 11, B_alt 4 | B 5, B_alt 8 |
 
 ## 3. The pick (DEFAULT, 4 Dec)
 
@@ -117,12 +121,16 @@ sockets 1.5 x deep, so higher than the rows above):
   30 deg) is dropped once in the time-step solve from one screen height (0.3 x the QS worst, 8 to 40 cm), and the three with the
   highest peak utilisation are solved to the height that breaks a joint. Then every case is dropped again at that height, and any
   other case that reaches 0.95 there is solved too, because the order of the cases changes with height (on the Scout's B_alt
-  bumpers the first screen ran at 13.8 cm and missed two one-foot cases: 223.5 cm became 102.0, F). The QS pass on the same values comes first as the fast look. Settings: damping 5 % at the first mode, friction 0.6, crush give-back 50 %, concrete, Euler plateau on (all E).
+  bumpers the first screen ran at 13.8 cm and missed two one-foot cases: 223.5 cm became 102.0; on the Overseer's frame the
+  six-case ladder read 28.5 and every case at 28.5 found two tilts at 17.2 and 17.5, F). The QS pass on the same values comes
+  first as the fast look. Settings: damping 5 % at the first mode, friction 0.6, crush give-back 50 %, concrete, Euler plateau
+  on (all E).
 - **Values:** glue 6 MPa (E), bearing 40 MPa (kept, E), Tsai-Hill layer factors 0.585 / 0.644 (kept), every printed and glue
   strength x 1.2 at impact (E), the bumper laws x 1.5 (kept, E). Rods survive, and the result with rods able to fail is reported
   beside it; the knock-down and the 3 d bond cap are reported, not applied.
-- **Result:** Scout 23.1 cm (tail-first slap, head boom socket CH-HB), Overseer 28.5 cm (corner XB7, glue pull-out T7-T0) (F).
-  Bracket from the sources' ends (v2 low, v2 high): Scout 7.1 to 34.9, Overseer 7.2 to 39.4 cm (F). The coupons narrow it.
+- **Result:** Scout 23.1 cm (tail-first slap, head boom socket CH-HB), Overseer 17.2 cm (20 deg tilt at az135, glue pull-out
+  at the bottom ring joint B7-B0) (F). Bracket from the sources' ends (v2 low, v2 high, on the six ladder cases): Scout 7.1 to
+  34.9, Overseer 7.2 to 39.4 cm (F). The coupons narrow it.
 
 Why:
 1. **The form changes the answer more than any value, and only the dynamic form sees the slap.** With today's values the Scout
@@ -130,19 +138,22 @@ Why:
    0.95 of its strength 35 ms after the first touch, when the nose slaps down, against 0.42 in the quasi-static model of the same
    drop (F, `duet/results/landing_model_slap.png`). Tilted cask drops show the same second hit (Bergmann and Ammerman 1991), and
    the small-drone drop literature validates time-step solves (Zhang et al. 2021, 2.2 to 7.7 %; McNeill et al. 2025, about 20 %),
-   not quasi-static ones. On the Overseer the two forms agree on the joint (B1-CS+) and differ by 21 % (40.6 against 31.9, F).
+   not quasi-static ones. On the Overseer the two forms agree on the case and joint under the pick's values (a 20 deg tilt,
+   glue pull-out at B7-B0) and differ by more than 2 x (36.4 QS against 17.2 dynamic, F).
 2. **On the Scout it holds against what cannot be measured cheaply.** Damping 0.02 to 0.10, give-back 30 to 70 % and grass move
    the Scout between 18.6 and 22.1 cm around 20.9 (F). Two things move it a lot: floor friction (free 15.9, stuck 104.2: a
    gripping foot stops the pivot) and the Euler plateau (15.6 without). Friction 0.6 is DEFAULT; the whole-frame drop on the
-   landing floor settles it. **On the Overseer it does not:** its worst case is a 35 g side hit on corner node XB7 (glue
-   pull-out at T7-T0), and that answer swings with the damping (zeta 0.02: 109.0, 0.10: 13.9 cm), the ground (grass 57.8) and
-   the Euler plateau (3.4 without), while give-back and friction leave it within 2 % (F). The damping is stiffness-proportional
-   (5 % at the first mode), which over-damps a struck node's local modes and so couples it harder to the frame (E, the likely
-   reason for the swing); how real that is, only a measured ring-down settles (section 5). Its worst landing case (one foot
-   XB1, 33.7 cm, socket moment B1-CS+) holds against the damping (30.6 at 0.02, 31.8 at 0.10) and moves with the floor's grip
-   (free 25.4, stuck 20.9), so the Overseer's landing height is 21 to 34 cm whichever way the side hit goes (F).
+   landing floor settles it. **On the Overseer it is checked only in part.** The variants ran before the confirm pass found its
+   worst case, on the ladder's worst (a 35 g side hit on corner node XB7, glue pull-out at T7-T0, 28.5 cm): that answer swings
+   with the damping (zeta 0.02: 109.0, 0.10: 13.9 cm), the ground (grass 57.8) and the Euler plateau (3.4 without), while
+   give-back and friction leave it within 2 % (F). The damping is stiffness-proportional (5 % at the first mode), which
+   over-damps a struck node's local modes and so couples it harder to the frame (E, the likely reason); only a measured
+   ring-down settles it (section 5). The one-foot landing (XB1, 33.7 cm, socket moment B1-CS+) holds against the damping (30.6
+   at 0.02, 31.8 at 0.10) and moves with the floor's grip (free 25.4, stuck 20.9) (F). The confirmed worst case (tilt az135,
+   17.2 cm) has not had its own damping and friction variants: open.
 3. **It agrees with Spark's crashes; the quasi-static model with breakable rods does not.** Quasi-static, rods break first on
-   both drones (Scout 33.0 at B5-B6, Overseer 13.6 at P1-B2); dynamic, no rod breaks first (23.1 and 28.5 unchanged, F). His
+   both drones (Scout 33.0 at B5-B6, Overseer 13.6 at P1-B2); dynamic, no rod breaks first on the six ladder cases (23.1 and
+   28.5 unchanged, F). His
    crashes crack nodes and leave the rods (P, Spark). So rods survive and their margin is reported.
 4. **Glue 6:** J-B Weld's own lap shear is 7.2 MPa on steel (P, J-B Weld 2013); on printed substrates epoxies hold 3.7 to 10.8
    MPa (P, Polymers 2025 x 2; 3M 2216 on PC 8.1). 6 is mid-range; today's 10 is above the glue's own steel value.
@@ -155,30 +166,35 @@ Why:
    comes back in the slap, which the dynamic form carries); Euler buckling as failure (2.8 and 0.5 cm, F: a bow that springs
    back is not a break); the knock-down 0.7 (scales every design alike; a coupon sets it).
 
-Alternatives weighed: QS on the pick's values (77.7 / 36.4: fast, 3.4 x high on the Scout); QS with rods able to fail (against
-the crashes); dynamic on today's values (13.0 / 31.9: glue above source, no rate); v2 low and v2 high (the bracket).
+Alternatives weighed: QS on the pick's values (77.7 / 36.4: fast, 3.4 x and 2.1 x high); QS with rods able to fail (against
+the crashes); dynamic on today's values (13.0 / 31.9: glue above source, no rate); dynamic on a few QS-chosen cases without the
+confirm pass (missed the Overseer's worst, 28.5 against 17.2); v2 low and v2 high (the bracket).
 
 ## 4. What flips in REDO.md
 
 - **1 (this):** dynamic with the v2 values, DEFAULT; `--model v2` until Spark switches the default.
 - **5 (bumpers):** the landing model does not settle the shape on either drone. Today's model favours B_alt on both (Scout by
-  14 %, Overseer by 19 %, F). Under the pick the Scout's two are 5 % apart (B 96.9, B_alt 102.0) and the Overseer's OV_BUMP_FLIP;
-  both margins sit inside the dynamic solve's resolution (the ladder and the secant differ by 10 % on the same case, F), and the
-  answer swings across the field (Scout: B in 11 of 15 models; Overseer: OV_BUMP_COUNT). The shape is a second-order lever
-  for landing height: the Scout's height is the head boom's, the Overseer's the side hit's and the one-foot socket's. Rank
-  item 5 on the pick together with mass and print, and let the node drop coupon's measured rate decide close calls.
+  14 %, Overseer by 19 %, F). Under the pick the Scout's two are 5 % apart (B 96.9, B_alt 102.0) and the Overseer's 7 % apart
+  the other way (B 25.2, B_alt 23.6); both margins sit inside the dynamic solve's resolution (the ladder and the secant differ
+  by 10 % on the same case, F), and the answer swings across the field (Scout: B in 11 of 15 models; Overseer: B in 5 of 13).
+  The shape is a second-order lever for landing height: the Scout's height is the head boom's, the Overseer's the bottom
+  ring's glue. Rank item 5 on the pick together with mass and print, and let the node drop coupon's measured rate decide
+  close calls.
 - **7 (Scout cage pattern), plus a new head boom line:** under the pick every Scout dynamic case fails at the head boom socket
   CH-HB in the slap (F). The member search must score the head boom's tie into the cage on the tail-first slap; today's model
   ranked the Scout on the one-foot case instead.
 - **8 (material, layer factor):** the layer factor moves the Scout's dynamic height from 7.5 to 51.1 cm (F), more than any design
   change compared so far. Item 8 and its layer coupon move up, ahead of 4.
-- **4 and 18 (socket depth, wall, finish):** under the pick the Overseer fails by glue pull-out (T7-T0) and the Scout by socket
-  moment (CH-HB). Capping the bond at 3 d drops the Overseer to 8.0 cm dynamic (F), so depth's real gain is unknown until the 9
-  against 13.5 deep pull-out pair is broken. Item 4 waits for that coupon.
+- **4 and 18 (socket depth, wall, finish), and a new Overseer bottom-ring line:** under the pick the Overseer fails by glue
+  pull-out in its bottom ring (B7-B0 and B6-B7 on the 20 deg tilts, 17.2 and 17.5 cm, F), the same joint the QS screen
+  names; the Scout by socket moment (CH-HB). The Overseer's bottom-ring sockets are its biggest lever. Capping the bond at
+  3 d drops the Overseer to 8.0 cm dynamic (F), so depth's real gain is unknown until the 9 against 13.5 deep pull-out pair
+  is broken. Item 4 waits for that coupon; it moves ahead of 2 for the Overseer.
 - **3 (soft core mount):** the whip is a dynamic effect, so only the dynamic form can credit a compliant joint; any QS ranking of
   item 3 is void. It moves up with the pick.
 - **11 (topology setups):** the Scout's topology cases need the tail-first slap; the QS cases understate CH-HB 2.3 x (0.95
-  against 0.42 at 20 cm, F).
+  against 0.42 at 20 cm, F). Any topology or member search scored with the dynamic model needs the confirm pass (a few
+  QS-chosen cases missed the Overseer's worst).
 - **9 (pack strap):** dynamically the strap governs the Overseer's flat and tilts (48.5 to 64.7 cm, F) and its 45 deg one-foot
   case; it is the second limit, not the first. Up one place.
 - **2, 7, 15 (carbon sections):** no rise for strength: no rod breaks first under the pick. Item 15's modulus test still matters
@@ -205,10 +221,11 @@ otherwise.
 - `python3 duet/tests/landing.py <frame> <assembly> --model v2 [--qs-only] [--out f.json]` and the same flag on
   `duet/tests/landing_s.py`: the pick (QS screen on the v2 capacities, then the dynamic solve on the governing cases). The default
   stays `--model v1` (today's) until Spark switches it.
-- `python3 duet/tests/landing_field.py <drone> qs|qscap|qsrest|dyn|dynvar|bump|bumpv2` reruns the field (run at most 2 at
+- `python3 duet/tests/landing_field.py <drone> qs|qscap|qsrest|dyn|dynvar|dynland|bump|bumpv2|confirm` reruns the field (run at most 2 at
   once, under `nice`, on a shared box); `landing_field_report.py` rewrites
   the tables. Times on this box with others running (M): QS stage 8 to 14 min a drone; dynamic ladders 14 min (Scout, about
-  25 s a drop) and 27 min (Overseer, about 55 s a drop); one `--model v2` run about 15 min on the Scout (10 screening and solving, 5 confirming) and OV_TIME on the Overseer.
+  25 s a drop) and 27 min (Overseer, about 55 s a drop); one `--model v2` run about 15 min on the Scout (10 screening and solving, 5 confirming) and about 20 min on the
+  Overseer (12 and 8).
 - A coupon result goes into `landing_model.py` `CAP_V2` in one PR with its photo; rerun `qscap` (a minute or two a drone), and
   `dyn` if a value leaves the field's range.
 
