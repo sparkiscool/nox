@@ -197,7 +197,8 @@ def main():
                 active.pop(p, None); peaks.pop(p, None)
 
     def outside():
-        r = subprocess.run(["pgrep", "-f", "duet/scout/topo_run.py"], capture_output=True, text=True)
+        # this worktree's runs only (4 Dec, the coordinator: the rod-room node test is another worker's and not in these 2 slots)
+        r = subprocess.run(["pgrep", "-f", os.path.join(HERE, "topo_run.py")], capture_output=True, text=True)
         return max(0, len(r.stdout.split()) - len(active))
 
     while queue or active:
