@@ -170,6 +170,9 @@ def layouts():
     for x, z in ((360, -34), (360, -20), (380, -20), (380, -5), (400, -5), (400, 10), (420, -5), (420, 10), (440, 10), (440, -5), (470, 10)):
         L.append(dict(name=f"B2 4-rod NA({x},{z}), rim B0-B7-B6 straight", family="B2: one apex, four rods, straight rim",
                       balls={"NA": (x, 0, z)}, rods=nose4("NA"), move_base={"B7": (211.5, 0, -121)}, shell_rods=[("B0", "B6")]))
+    for x, z in ((360, -28), (360, -12), (370, -15)):       # B2 round the pick, finer
+        L.append(dict(name=f"B2f 4-rod NA({x},{z}), rim B0-B7-B6 straight", family="B2: one apex, four rods, straight rim",
+                      balls={"NA": (x, 0, z)}, rods=nose4("NA"), move_base={"B7": (211.5, 0, -121)}, shell_rods=[("B0", "B6")]))
     for x, z in ((360, -34), (400, -5)):
         L.append(dict(name=f"W 4-rod NA({x},{z}), bottom window open", family="W: one apex, four rods, window under the nose",
                       balls={"NA": (x, 0, z)}, rods=nose4("NA")))

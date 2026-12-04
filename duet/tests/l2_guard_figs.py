@@ -1,9 +1,10 @@
 """The L2 guard's pictures (4 Dec): the L2's field before and after (duet/tests/l2_members.py, same style), the nose from the side
 before and after, and the field of guard layouts tested (duet/tests/l2_guard_field.py). PIL only.
 
-    python3 duet/tests/l2_guard_figs.py --before <asm> <frame> --after <asm> <frame> --field duet/results/overseer_l2_guard_field.json
-        --out duet/results
-writes overseer_l2_field_row29.png / _row30.png (+ .json), overseer_l2_guard_side.png, overseer_l2_guard_layouts.png
+    python3 duet/tests/l2_guard_figs.py --build row29 <asm> <frame> "Row 29 (today)" --build <tag> <asm> <frame> <label> ...
+        --field duet/results/overseer_l2_guard.json --out duet/results
+writes overseer_l2_field_<tag>.png (+ .json) for each build, overseer_l2_guard_side.png (one panel each),
+overseer_l2_guard_layouts.png (every layout tested)
 """
 import argparse, json, os, sys
 import numpy as np, trimesh
@@ -99,27 +100,28 @@ def layouts_chart(rows, pick, today, out, W=1100):
                 d.ellipse([cx - rr, cy - rr, cx + rr, cy + rr], fill=col)
             if r["name"] in (pick, today):
                 d.ellipse([cx - 11, cy - 11, cx + 11, cy + 11], outline=INK, width=2)
-                d.text((cx - 20, cy - 26), "pick" if r["name"] == pick else "today", fill=INK, font=LM._font(12))
+                d.text((cx - 20, cy - 26), "row 30" if r["name"] == pick else "today", fill=INK, font=LM._font(12))
     im.save(out, optimize=True)
 
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--before", nargs=2, required=True); ap.add_argument("--after", nargs=2, required=True)
+    ap.add_argument("--build", nargs=4, action="append", required=True, metavar=("TAG", "ASM", "FRAME", "LABEL"),
+                    help="one built frame: a short tag for the file names, its assembly, its frame, its label (first: today's)")
     ap.add_argument("--field", required=True); ap.add_argument("--out", default="duet/results")
-    ap.add_argument("--labels", nargs=2, default=["Row 29 (today)", "Row 30 (the pick)"])
     a = ap.parse_args()
-    res = {}
-    for tag, (asm, frm), lab in (("row29", a.before, a.labels[0]), ("row30", a.after, a.labels[1])):
-        r = LM.run(asm, frm, 2.0, label=lab, png=os.path.join(a.out, f"overseer_l2_field_{tag}.png"),
-                   title=f"{lab}: L2 field from the L2")
+    res, ims = {}, []
+    for tag, asm, frm, lab in a.build:
+        r = LM.run(asm, frm, 2.0, label=lab, png=os.path.join(a.out, f"overseer_l2_field_{tag}.png"), title=f"{lab}: the L2's field")
         r.pop("png", None); json.dump(r, open(os.path.join(a.out, f"overseer_l2_field_{tag}.json"), "w"), indent=1); res[tag] = r
-    ims = [side(asm, frm, f"{lab}: {res[t]['normal']['blocked_pct']:.2f} % blocked (E)")
-           for (asm, frm), lab, t in ((a.before, a.labels[0], "row29"), (a.after, a.labels[1], "row30"))]
-    im = Image.new("RGB", (sum(i.width for i in ims) + 10, max(i.height for i in ims)), "white")
-    im.paste(ims[0], (0, 0)); im.paste(ims[1], (ims[0].width + 10, 0)); im.save(os.path.join(a.out, "overseer_l2_guard_side.png"), optimize=True)
+        ims.append(side(asm, frm, f"{lab}: {r['normal']['blocked_pct']:.2f} % blocked (E)"))
+    im = Image.new("RGB", (sum(i.width for i in ims) + 10 * (len(ims) - 1), max(i.height for i in ims)), "white")
+    x = 0
+    for i in ims:
+        im.paste(i, (x, 0)); x += i.width + 10
+    im.save(os.path.join(a.out, "overseer_l2_guard_side.png"), optimize=True)
     J = json.load(open(a.field))
-    layouts_chart(J["layouts"], J["pick"], J["today"], os.path.join(a.out, "overseer_l2_guard_layouts.png"))
+    layouts_chart(J["layouts"], J.get("flagged", J["pick"]), J["today"], os.path.join(a.out, "overseer_l2_guard_layouts.png"))
     print({k: v["normal"]["blocked_pct"] for k, v in res.items()})
 
 

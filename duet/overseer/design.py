@@ -472,9 +472,10 @@ def _row30():
 # row 30, the L2 guard on the least blocked share (Spark 4 Dec: "make sure the guard for the lidar blocks as little of its viewing range
 # as possible"): duet/overseer/NOTES.md "The L2 field" has the research, every layout and why this one. Flip kept to "yes" to build it.
 STEPS.append(dict(
-    step="The L2 guard: NA-B7 out (the largest share of the field), B7 3.0 forward onto the straight line B0-B6 so the rim closes the "
-         "nose's bottom face, NA 14 up to (360, 0, -20); the L2 still inside the cage",
-    kept="no, ready (duet/overseer/NOTES.md, The L2 field): flip to yes to make it the build",
+    step="The L2 guard on the least blocked share: NA-B7 out, B7 3.0 forward onto the straight line B0-B6 so the rim closes the nose's "
+         "bottom face, NA 14 up to (360, 0, -20), B7-CF back (6 x 4); the L2 still inside the cage. 3.60 % of its field against 5.52 (E)",
+    kept="no: landing worst 35.2 cm against 40.5 and flat 68.9 against 93.0 (F; NA-B7 also stiffens B7, the front foot). Set to yes "
+         "to build it once B7 is braced another way (duet/overseer/NOTES.md, The L2 field)",
     set=_row30()))
 
 
