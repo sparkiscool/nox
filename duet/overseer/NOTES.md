@@ -91,8 +91,15 @@ at 30 deg; failure = the first printed node, socket or strap to fail (rods survi
 
 5.48 % blocked (E): NA-B7 1.46, node NA 1.38, NA-T0 / NA-T7 / NA-B0 / NA-B6 0.67 each. The least change under 3 %: a three-rod nose
 (NA-B0 and NA-B6 out, row 27's B7-T0 and T7-B7 back) with NA 40 forward: 2.72 % (E, built in scratch on the frame before the
-pedestal; rods 2.45, nodes 0.27), landing worst 39.7 cm (same limit, XB1 one foot), flat 69.5 cm (93 here), +1.3 g. Its cage first
-and shell are not checked (protection.py ran out of memory on that build). Not taken: open for the controller's call.
+pedestal; rods 2.45, nodes 0.27), landing worst 39.7 cm (same limit, XB1 one foot), flat 69.5 cm (93 here), +1.3 g.
+
+Not taken (DEFAULT, the controller's rule 4 Dec: the three-rod nose only if it passes cage first and the shell). Rebuilt on today's
+code (scratch v2tri2, XP -110.08): cage first 8.45 (camera rear; L2 33.3), shell closed, 55 rods, mirror 0 (protection.py's T6
+system_check without fit, probes or sphere: 2 s, 0.4 GB; the full check's 13.5 GB is the fit and probes), L2 2.72 %, landing worst
+39.4 cm (XB1 one foot, B1-CS+), flat 69.1. Both gates pass, but its two restored rods B7-T0 and T7-B7 (3 mm, 22.5 sockets) cross the
+front props' discs: 110 from the axis inside R 127, 8 off the disc's plane (the pair check: 161.6 mm3 each in props 1 and 4's
+sweep). The nose stays as built, 5.48 %. Alternative: a nose that closes the shell without the B7-T0 / T7-B7 diagonals (B0-B7-B6
+under NA with NA-B0 / NA-B6 back is today's).
 
 ### Grams, V1 to V2 (C/M by group)
 
@@ -148,14 +155,35 @@ interface.json still holds the 12 pre-V2 faces; `duet/results/overseer_os1_land.
 (T4 on that model): worst 45.9 cm (nose impact on XB0-XB7-NA, NA-T7), top 123.4, corner 36.8 (XT0, NA-T0). The headline stays
 landing.py's 40.5 (one model for every landing number).
 
+### Probes: the rear camera, the least change (not taken)
+
+The rear camera's back stands 14.2 mm behind the rear face (x -299.7 against -285.5, M): an edge from the side meets it with no
+cage member in its path (-104.5, E). Built in scratch, each with one pack balance (XP -111.5), checked with protection.py's T6
+system_check with probes (45 s, 0.4 GB), the pair check, landing.py:
+
+| CAM_IN_R (14 now) | CAM_OUT_R (21 now) | probes (E) | pairs (M) | grams (M/C) | landing worst / flat / tilt20 min (F) |
+|---|---|---|---|---|---|
+| 14 (today) | 21 | -104.5 FAIL | CMB / camera 3.6 mm3 (its posts) | 2353.9 | 40.5 / 93.0 / 72.5 |
+| 32.5 (+18.5) | 21 | 4.4 pass | CMB / camera 66.1, camera / a 3 mm rod 3.0, CMB / a rod 2.0 | -0.6 | 40.4 / 94.9 / 45.2 |
+| 31 (+17) | 21 | 4.4 pass | CMB / camera 57.0, camera / rod 1.6, CMB / rod 1.6 | | |
+| 29.5 (+15.5) | 21 | 3.6 pass | CMB / camera 48.5, CMB / rod 1.1 | -0.5 | |
+| 29.5 (+15.5) | 25 | 3.6 pass | clean (CMB / camera 1.5) | +5.0 (node CMB +5.7) | 40.3 / 81.2 / 46.1 |
+
+The least change that passes the probes is CAM_IN_R +15.5 with the node 4 further in (CAM_OUT_R 25): +5.0 g. Not taken (DEFAULT,
+the controller's rule: about 0 g and no other check changed): moving CMB 15 mm in tilts its four rods to the rear face, and the
+landing loses on the rear: flat 93.0 to 81.2 cm (CMB-RB), tilt20 az135 84.0 to 46.1 and az45 79.1 to 63.0 (CMB-T3), one foot XB7
+56.3 to 44.1; the worst stays XB1 (40.3). Without the node move the sockets cut the camera (48.5 mm3). Alternative: the camera in
+and the node's four rods resized for the new angle (a landing pass on CMB), or a guard behind the camera (shell change).
+
 ### Open
 
 - KM+-CA1 / KM--CA1 (6 x 4) is 24.7, under the 33 break-even: merge into a printed body in the topology step.
 - Prop keep-out (duet/tests/clearance.py, rule 12): the core's front corner 5.38 under prop 1's band and the head mount 9.84
   (M); rods 12.26. B raised the core 10 (row 27's body read 12.42). Both keep the layout's 2.0 outside the wash (WASH_MIN, DEFAULT).
 - 8 tops (T1, T2, T5, T6 included, DEFAULT) against duet/bumpers' 4: the 4-top set is about 25 g lighter (E) with those faces off.
-- Probes FAIL at the rear camera (as V1): an edge from the side reaches it through the rear cell.
-- The L2 field over 3 % (the three-rod nose above).
+- Probes FAIL at the rear camera (as V1): an edge from the side reaches it through the rear cell. The least change that passes
+  (+15.5 in, node 4 further) costs 5.0 g and lowers the rear landings (above), so it stays open.
+- The L2 field over 3 %: the three-rod nose crosses the front props (above), so 5.48 % stays.
 
 ## Electronics layout and fit coupons (Spark 4 Dec)
 

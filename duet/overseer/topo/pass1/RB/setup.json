@@ -1,0 +1,904 @@
+{
+ "key": "RB",
+ "name": "node RB",
+ "material": "PCTG",
+ "R_drone_to_print": [
+  [
+   1.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   1.0,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   1.0
+  ]
+ ],
+ "print_down_drone": [
+  0.0,
+  0.0,
+  -1.0
+ ],
+ "build": "+z",
+ "support": "sock RB-T3",
+ "supports_extra": {},
+ "regions": {
+  "sock RB-T3": "regions/r00.stl",
+  "sock RB-T3:mouth": "regions/r01.stl",
+  "sock RB-T3:floor": "regions/r02.stl",
+  "sock RB-T4": "regions/r03.stl",
+  "sock RB-T4:mouth": "regions/r04.stl",
+  "sock RB-T4:floor": "regions/r05.stl",
+  "sock RB-RC": "regions/r06.stl",
+  "sock RB-RC:mouth": "regions/r07.stl",
+  "sock RB-RC:floor": "regions/r08.stl",
+  "sock RB-CMB": "regions/r09.stl",
+  "sock RB-CMB:mouth": "regions/r10.stl",
+  "sock RB-CMB:floor": "regions/r11.stl"
+ },
+ "cases": [
+  {
+   "name": "landing one foot XB7 tilt 30: 56.3 cm (spring capacity: velcro pack: up the two strap )",
+   "cls": "crash",
+   "support": "default",
+   "score": 265.8,
+   "pieces": [
+    [
+     "sock RB-T4",
+     [
+      -0.5218,
+      -214.7513,
+      -3.7614
+     ]
+    ],
+    [
+     "sock RB-T4:mouth",
+     [
+      -17.7172,
+      0.0,
+      -72.4683
+     ]
+    ],
+    [
+     "sock RB-T4:floor",
+     [
+      17.7172,
+      0.0,
+      72.4683
+     ]
+    ],
+    [
+     "sock RB-RC",
+     [
+      -54.1732,
+      -0.0074,
+      -3.8236
+     ]
+    ],
+    [
+     "sock RB-RC:mouth",
+     [
+      0.0,
+      -0.2587,
+      -93.8946
+     ]
+    ],
+    [
+     "sock RB-RC:floor",
+     [
+      0.0,
+      0.2587,
+      93.8946
+     ]
+    ],
+    [
+     "sock RB-CMB",
+     [
+      52.7439,
+      0.2407,
+      15.7398
+     ]
+    ],
+    [
+     "sock RB-CMB:mouth",
+     [
+      69.3226,
+      0.7137,
+      19.2386
+     ]
+    ],
+    [
+     "sock RB-CMB:floor",
+     [
+      -69.3226,
+      -0.7137,
+      -19.2386
+     ]
+    ]
+   ],
+   "accel": [
+    48.2858,
+    -0.0563,
+    -83.6335
+   ]
+  },
+  {
+   "name": "landing tilt20 az225 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4: 114.8 cm (spring capacity: velcro pack: up the two st",
+   "cls": "crash",
+   "support": "default",
+   "score": 193.6,
+   "pieces": [
+    [
+     "sock RB-T4",
+     [
+      -0.1511,
+      133.2756,
+      4.3199
+     ]
+    ],
+    [
+     "sock RB-T4:mouth",
+     [
+      -8.2441,
+      0.0,
+      84.1216
+     ]
+    ],
+    [
+     "sock RB-T4:floor",
+     [
+      8.2441,
+      0.0,
+      -84.1216
+     ]
+    ],
+    [
+     "sock RB-RC",
+     [
+      -54.1756,
+      0.8352,
+      -3.4401
+     ]
+    ],
+    [
+     "sock RB-RC:mouth",
+     [
+      0.0,
+      25.4224,
+      -79.9779
+     ]
+    ],
+    [
+     "sock RB-RC:floor",
+     [
+      0.0,
+      -25.4224,
+      79.9779
+     ]
+    ],
+    [
+     "sock RB-CMB",
+     [
+      53.1172,
+      0.3684,
+      -0.5479
+     ]
+    ],
+    [
+     "sock RB-CMB:mouth",
+     [
+      64.0606,
+      4.4509,
+      17.7782
+     ]
+    ],
+    [
+     "sock RB-CMB:floor",
+     [
+      -64.0606,
+      -4.4509,
+      -17.7782
+     ]
+    ]
+   ],
+   "accel": [
+    -23.3554,
+    -23.3554,
+    -90.7477
+   ]
+  },
+  {
+   "name": "landing tilt20 az270 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4: 96.7 cm (pullout_i: B7-B0)",
+   "cls": "crash",
+   "support": "default",
+   "score": 188.0,
+   "pieces": [
+    [
+     "sock RB-T4",
+     [
+      0.6467,
+      133.2753,
+      4.3504
+     ]
+    ],
+    [
+     "sock RB-T4:mouth",
+     [
+      1.9704,
+      0.0,
+      80.4191
+     ]
+    ],
+    [
+     "sock RB-T4:floor",
+     [
+      -1.9704,
+      0.0,
+      -80.4191
+     ]
+    ],
+    [
+     "sock RB-RC",
+     [
+      -54.1765,
+      -0.0871,
+      -3.4753
+     ]
+    ],
+    [
+     "sock RB-RC:mouth",
+     [
+      0.0,
+      -1.9767,
+      -80.048
+     ]
+    ],
+    [
+     "sock RB-RC:floor",
+     [
+      0.0,
+      1.9767,
+      80.048
+     ]
+    ],
+    [
+     "sock RB-CMB",
+     [
+      53.0054,
+      1.789,
+      0.813
+     ]
+    ],
+    [
+     "sock RB-CMB:mouth",
+     [
+      62.9082,
+      12.8731,
+      17.4584
+     ]
+    ],
+    [
+     "sock RB-CMB:floor",
+     [
+      -62.9082,
+      -12.8731,
+      -17.4584
+     ]
+    ]
+   ],
+   "accel": [
+    -0.0,
+    -33.0279,
+    -90.7435
+   ]
+  },
+  {
+   "name": "landing flat on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4: 93.0 cm (spring capacity: velcro pack: up the two strap )",
+   "cls": "crash",
+   "support": "default",
+   "score": 186.0,
+   "pieces": [
+    [
+     "sock RB-T4",
+     [
+      -0.088,
+      133.274,
+      4.0331
+     ]
+    ],
+    [
+     "sock RB-T4:mouth",
+     [
+      -11.5283,
+      0.0,
+      76.5665
+     ]
+    ],
+    [
+     "sock RB-T4:floor",
+     [
+      11.5283,
+      0.0,
+      -76.5665
+     ]
+    ],
+    [
+     "sock RB-RC",
+     [
+      -54.1753,
+      -0.0128,
+      -3.5633
+     ]
+    ],
+    [
+     "sock RB-RC:mouth",
+     [
+      0.0,
+      -0.3932,
+      -83.9061
+     ]
+    ],
+    [
+     "sock RB-RC:floor",
+     [
+      0.0,
+      0.3932,
+      83.9061
+     ]
+    ],
+    [
+     "sock RB-CMB",
+     [
+      54.4078,
+      0.0129,
+      0.491
+     ]
+    ],
+    [
+     "sock RB-CMB:mouth",
+     [
+      65.9605,
+      -0.0708,
+      18.3055
+     ]
+    ],
+    [
+     "sock RB-CMB:floor",
+     [
+      -65.9605,
+      0.0708,
+      -18.3055
+     ]
+    ]
+   ],
+   "accel": [
+    0.0,
+    0.0,
+    -96.5717
+   ]
+  },
+  {
+   "name": "landing tilt20 az315 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4: 97.6 cm (moment_j: CMB-KL-)",
+   "cls": "crash",
+   "support": "default",
+   "score": 184.1,
+   "pieces": [
+    [
+     "sock RB-T4",
+     [
+      0.5049,
+      133.2737,
+      4.0837
+     ]
+    ],
+    [
+     "sock RB-T4:mouth",
+     [
+      -6.5701,
+      0.0,
+      74.1802
+     ]
+    ],
+    [
+     "sock RB-T4:floor",
+     [
+      6.5701,
+      0.0,
+      -74.1802
+     ]
+    ],
+    [
+     "sock RB-RC",
+     [
+      -54.1778,
+      -0.7141,
+      -3.5913
+     ]
+    ],
+    [
+     "sock RB-RC:mouth",
+     [
+      0.0,
+      -22.8939,
+      -81.7973
+     ]
+    ],
+    [
+     "sock RB-RC:floor",
+     [
+      0.0,
+      22.8939,
+      81.7973
+     ]
+    ],
+    [
+     "sock RB-CMB",
+     [
+      54.9134,
+      1.7839,
+      0.7232
+     ]
+    ],
+    [
+     "sock RB-CMB:mouth",
+     [
+      64.5646,
+      6.4269,
+      17.9181
+     ]
+    ],
+    [
+     "sock RB-CMB:floor",
+     [
+      -64.5646,
+      -6.4269,
+      -17.9181
+     ]
+    ]
+   ],
+   "accel": [
+    20.7103,
+    -20.7103,
+    -80.4701
+   ]
+  },
+  {
+   "name": "landing one foot XB1 tilt 30: 40.5 cm (moment_j: B1-CS+)",
+   "cls": "crash",
+   "support": "default",
+   "score": 101.8,
+   "pieces": [
+    [
+     "sock RB-T4",
+     [
+      -0.0175,
+      96.663,
+      0.1034
+     ]
+    ],
+    [
+     "sock RB-T4:mouth",
+     [
+      -0.468,
+      0.0,
+      1.8736
+     ]
+    ],
+    [
+     "sock RB-T4:floor",
+     [
+      0.468,
+      0.0,
+      -1.8736
+     ]
+    ],
+    [
+     "sock RB-RC",
+     [
+      -1.463,
+      0.0158,
+      -0.199
+     ]
+    ],
+    [
+     "sock RB-RC:mouth",
+     [
+      0.0,
+      0.1183,
+      -5.7398
+     ]
+    ],
+    [
+     "sock RB-RC:floor",
+     [
+      0.0,
+      -0.1183,
+      5.7398
+     ]
+    ],
+    [
+     "sock RB-CMB",
+     [
+      1.676,
+      -0.2431,
+      1.2563
+     ]
+    ],
+    [
+     "sock RB-CMB:mouth",
+     [
+      1.2268,
+      -1.0686,
+      0.3405
+     ]
+    ],
+    [
+     "sock RB-CMB:floor",
+     [
+      -1.2268,
+      1.0686,
+      -0.3405
+     ]
+    ]
+   ],
+   "accel": [
+    0.0366,
+    17.3898,
+    -30.1201
+   ]
+  },
+  {
+   "name": "corner hit 35 g on XB3 alone, dir (-0.96 -0.00 -0.28)",
+   "cls": "crash",
+   "support": "default",
+   "score": 167.8,
+   "pieces": [
+    [
+     "sock RB-T4",
+     [
+      -0.1864,
+      164.8494,
+      -0.141
+     ]
+    ],
+    [
+     "sock RB-T4:mouth",
+     [
+      -2.3776,
+      0.0,
+      -1.75
+     ]
+    ],
+    [
+     "sock RB-T4:floor",
+     [
+      2.3776,
+      0.0,
+      1.75
+     ]
+    ],
+    [
+     "sock RB-RC",
+     [
+      11.3376,
+      -0.0,
+      0.5793
+     ]
+    ],
+    [
+     "sock RB-RC:mouth",
+     [
+      0.0,
+      -0.0006,
+      16.1813
+     ]
+    ],
+    [
+     "sock RB-RC:floor",
+     [
+      0.0,
+      0.0006,
+      -16.1813
+     ]
+    ],
+    [
+     "sock RB-CMB",
+     [
+      -9.23,
+      0.001,
+      0.2174
+     ]
+    ],
+    [
+     "sock RB-CMB:mouth",
+     [
+      -13.1516,
+      0.0016,
+      -3.6498
+     ]
+    ],
+    [
+     "sock RB-CMB:floor",
+     [
+      13.1516,
+      -0.0016,
+      3.6498
+     ]
+    ]
+   ],
+   "accel": [
+    -33.5546,
+    -0.029,
+    -9.9541
+   ]
+  },
+  {
+   "name": "crash 35 g dir (+0.00 +0.00 +1.00) on XT0-XT7-XT4-XT3-XT2-XT5-XT6-XT1",
+   "cls": "crash",
+   "support": "default",
+   "score": 102.2,
+   "pieces": [
+    [
+     "sock RB-T4",
+     [
+      -0.0991,
+      -99.6359,
+      -0.1673
+     ]
+    ],
+    [
+     "sock RB-T4:mouth",
+     [
+      -1.0464,
+      0.0,
+      -2.7431
+     ]
+    ],
+    [
+     "sock RB-T4:floor",
+     [
+      1.0464,
+      0.0,
+      2.7431
+     ]
+    ],
+    [
+     "sock RB-RC",
+     [
+      6.6498,
+      0.0,
+      0.4495
+     ]
+    ],
+    [
+     "sock RB-RC:mouth",
+     [
+      0.0,
+      0.0008,
+      12.5246
+     ]
+    ],
+    [
+     "sock RB-RC:floor",
+     [
+      0.0,
+      -0.0008,
+      -12.5246
+     ]
+    ],
+    [
+     "sock RB-CMB",
+     [
+      -6.4515,
+      -0.0033,
+      -1.9247
+     ]
+    ],
+    [
+     "sock RB-CMB:mouth",
+     [
+      -10.089,
+      -0.0058,
+      -2.7999
+     ]
+    ],
+    [
+     "sock RB-CMB:floor",
+     [
+      10.089,
+      0.0058,
+      2.7999
+     ]
+    ]
+   ],
+   "accel": [
+    0.0,
+    0.0,
+    35.0
+   ]
+  },
+  {
+   "name": "corner hit 35 g on XB2 alone, dir (-0.69 +0.68 -0.25)",
+   "cls": "crash",
+   "support": "default",
+   "score": 99.6,
+   "pieces": [
+    [
+     "sock RB-T4",
+     [
+      0.026,
+      -96.3107,
+      -0.194
+     ]
+    ],
+    [
+     "sock RB-T4:mouth",
+     [
+      0.5323,
+      0.0,
+      -3.4799
+     ]
+    ],
+    [
+     "sock RB-T4:floor",
+     [
+      -0.5323,
+      0.0,
+      3.4799
+     ]
+    ],
+    [
+     "sock RB-RC",
+     [
+      4.7841,
+      -0.0682,
+      0.2012
+     ]
+    ],
+    [
+     "sock RB-RC:mouth",
+     [
+      0.0,
+      -0.9858,
+      5.6668
+     ]
+    ],
+    [
+     "sock RB-RC:floor",
+     [
+      0.0,
+      0.9858,
+      -5.6668
+     ]
+    ],
+    [
+     "sock RB-CMB",
+     [
+      -3.446,
+      -2.1766,
+      0.3882
+     ]
+    ],
+    [
+     "sock RB-CMB:mouth",
+     [
+      -5.0465,
+      -4.2213,
+      -1.4005
+     ]
+    ],
+    [
+     "sock RB-CMB:floor",
+     [
+      5.0465,
+      4.2213,
+      1.4005
+     ]
+    ]
+   ],
+   "accel": [
+    -24.2573,
+    23.6882,
+    -8.6862
+   ]
+  },
+  {
+   "name": "corner hit 35 g on XB4 alone, dir (-0.69 -0.68 -0.25)",
+   "cls": "crash",
+   "support": "default",
+   "score": 99.5,
+   "pieces": [
+    [
+     "sock RB-T4",
+     [
+      -0.11,
+      -97.3066,
+      0.0538
+     ]
+    ],
+    [
+     "sock RB-T4:mouth",
+     [
+      -1.0978,
+      0.0,
+      0.8999
+     ]
+    ],
+    [
+     "sock RB-T4:floor",
+     [
+      1.0978,
+      0.0,
+      -0.8999
+     ]
+    ],
+    [
+     "sock RB-RC",
+     [
+      4.7788,
+      0.0681,
+      0.201
+     ]
+    ],
+    [
+     "sock RB-RC:mouth",
+     [
+      0.0,
+      0.9843,
+      5.6601
+     ]
+    ],
+    [
+     "sock RB-RC:floor",
+     [
+      0.0,
+      -0.9843,
+      -5.6601
+     ]
+    ],
+    [
+     "sock RB-CMB",
+     [
+      -3.442,
+      2.1771,
+      0.3878
+     ]
+    ],
+    [
+     "sock RB-CMB:mouth",
+     [
+      -5.0408,
+      4.2218,
+      -1.3989
+     ]
+    ],
+    [
+     "sock RB-CMB:floor",
+     [
+      5.0408,
+      -4.2218,
+      1.3989
+     ]
+    ]
+   ],
+   "accel": [
+    -24.2335,
+    -23.7157,
+    -8.6777
+   ]
+  }
+ ],
+ "notes": [
+  "support: sock RB-T3 (the largest interface load over the cases)"
+ ],
+ "bumper": null,
+ "drawn_mm3": 1941.8,
+ "env_mm3": 10498.6,
+ "orig_mm3": 2076.0,
+ "h": 1.0
+}

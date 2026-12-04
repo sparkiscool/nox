@@ -1,0 +1,132 @@
+"""Run Spark's v2 topology engine (duet/topo) on one Duet Overseer part from its setup (duet/overseer/topo/<pass>/<part>/, written
+by topo_prep.py), then gate and record it. The Scout's runner (duet/scout/topo_run.py) with the Overseer's paths: its helpers are
+imported (read only).
+
+  python3 duet/overseer/topo_run.py <part> --pass pass1 --smoke            # 2 iterations a stage: s / iteration, peak memory
+  python3 duet/overseer/topo_run.py <part> --pass pass1 --time-limit 7200  # the full run -> duet/overseer/topo_runs/<part>/<pass>/
+
+After the engine: nox/solid_check.py on the exact file (the gate, erode 0.9) and at erode 1.0 (no wall under 2.0 mm); the drawn part's
+own strength on the same grid and cases (topo.build.strength on orig.stl); the print-pose STL (<part>_print.stl, build axis +z, on
+the bed) and the drone-pose STL (<part>_drone.stl, R^T). Accepted (summary.json "accepted"): gate PASS on the exact file, no wall
+under 2.0, worst index no worse than the drawn part's (or under 1 where the drawn part reads none), print extent <= 180.
+"""
+import os, sys, json, time, argparse, glob, resource
+import numpy as np
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+DUET = os.path.dirname(HERE)
+ROOT = os.path.dirname(DUET)
+sys.path.insert(0, DUET)                 # `topo` = duet/topo (v2)
+sys.path.insert(0, ROOT)
+import trimesh                           # noqa: E402
+from duet.scout.topo_run import make_setup, gate, drawn_strength, setup_hash   # noqa: E402  (read only)
+
+# DEFAULT caps (4 Dec, the Scout's pass-1 caps): each beta stage stops at 15 iterations, each held stage at 20; the big parts 25
+PASS_CAPS = dict(min_stage=6, max_stage=15, hold_stage=20)
+PART_CAPS = dict(core=dict(min_stage=10, max_stage=25, hold_stage=25), head=dict(min_stage=8, max_stage=20, hold_stage=20),
+                 carrier=dict(min_stage=8, max_stage=20, hold_stage=20))
+BIG = ("core", "head", "carrier")
+RHO = 1.21                               # g / cm3, PCTG (duet/lib/materials.py)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("part")
+    ap.add_argument("--pass", dest="pas", default="pass1")
+    ap.add_argument("--smoke", action="store_true")
+    ap.add_argument("--h", type=float)
+    ap.add_argument("--gen", type=float, help="generated volume, cm3 (default the drawn part less its interfaces, >= a share of the room)")
+    ap.add_argument("--time-limit", type=float, default=2 * 3600)
+    ap.add_argument("--set", action="append", default=[])
+    ap.add_argument("--tag", default="")
+    a = ap.parse_args()
+    from topo import Settings, optimise
+    from topo.run import parse_sets, Tee
+    from topo import build as B
+    sd = os.path.join(HERE, "topo", a.pas, a.part)
+    out = os.path.join(HERE, "topo_runs", a.part, a.pas + ("_smoke" if a.smoke else "") + (("_" + a.tag) if a.tag else ""))
+    os.makedirs(out, exist_ok=True)
+    for f in ("log.txt", "summary.json", "result.json"):
+        if os.path.exists(os.path.join(out, f)):
+            os.replace(os.path.join(out, f), os.path.join(out, f + ".prev"))
+    for f in glob.glob(os.path.join(out, "*ck*.npz")):
+        os.remove(f)
+    log = Tee(os.path.join(out, "log.txt"))
+    setup, js = make_setup(sd, log=log)
+    h = a.h or js.get("h") or 1.0
+    gen = a.gen
+    if not gen:                       # DEFAULT (the Scout's): the drawn part less the interfaces as the grid holds them, at least 10 % of
+        p0 = setup(h)                 # the room for a node or pod and 3 % for the big parts
+        solid_mm3 = float(p0.solid.sum()) * h ** 3; room_mm3 = float(p0.design.sum()) * h ** 3
+        frac = 0.03 if a.part in BIG else 0.1
+        gen = round(max(js["orig_mm3"] - solid_mm3, frac * room_mm3) / 1000.0, 2)
+        log(f"gen: drawn part {js['orig_mm3']:.0f} mm3, interfaces {solid_mm3:.0f}, room {room_mm3:.0f} -> {gen} cm3")
+        del p0
+    base = dict(audit="warn", backend="direct")
+    if not a.smoke:
+        base.update(PASS_CAPS); base.update(PART_CAPS.get(a.part, {}))
+    sets = dict(base, **parse_sets(a.set))
+    if a.smoke:
+        sets = dict(sets, **dict(min_stage=2, max_stage=2, hold_stage=2, early_beta=0))
+    s = Settings(time_limit_s=a.time_limit, **sets)
+    try:
+        import pypardiso  # noqa: F401
+        factor = "pardiso"
+    except ImportError:
+        factor = "splu (scipy; pypardiso not installed)"
+    shash = setup_hash(sd)
+    extra = dict(fmm_path=B.FMM_PATH, factor=factor, setup_hash=shash, pass_=a.pas, print_build_axis="+z (print frame)",
+                 print_down_drone=js["print_down_drone"], R_drone_to_print=js["R_drone_to_print"], engine="duet/topo v2")
+    log(f"duet overseer topo: {a.part} pass {a.pas} h {h} gen {gen} cm3 fmm {B.FMM_PATH} factor {factor} setup {shash}")
+    ds_path = os.path.join(sd, "drawn_strength.json")
+    drawn = json.load(open(ds_path)) if os.path.exists(ds_path) else None
+    if drawn and (drawn.get("h") != h or drawn.get("setup_hash") != shash):
+        drawn = None
+    if drawn is None:
+        t0 = time.time()
+        try:
+            drawn = drawn_strength(setup, h, gen, s, os.path.join(sd, "orig.stl"), log)
+        except Exception as e:                                    # noqa: BLE001
+            drawn = dict(worst=None, fail=f"{type(e).__name__}: {str(e)[:300]}")
+        drawn.update(h=h, setup_hash=shash, s=round(time.time() - t0, 1))
+        json.dump(drawn, open(ds_path, "w"), indent=1, default=str)
+    log(f"drawn part on the same grid and cases: worst {drawn.get('worst')} in {drawn.get('worst_case')} ({drawn.get('fail') or 'ok'})")
+    max_worst = max(0.5, float(drawn["worst"] or 0.0)) if drawn.get("worst") else 1.0
+    t0 = time.time()
+    try:
+        res = optimise(setup, h, gen, out, js["key"], settings=s, coarse=True, git=False, log=log, extra=extra, max_worst=max_worst)
+    except Exception as e:                                        # noqa: BLE001
+        import traceback
+        res = dict(name=js["key"], status="refused", fail=f"{type(e).__name__}: {str(e)[:2000]}", solid_ok=False, mass_g=None,
+                   strength=dict(worst=None), **extra)
+        log("REFUSED: " + res["fail"]); log(traceback.format_exc()[-3000:])
+        json.dump(res, open(os.path.join(out, "result.json"), "w"), indent=1, default=str)
+    stl = os.path.join(out, f"{js['key']}.stl")
+    peak = round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1e6, 2)
+    summ = dict(part=a.part, name=js["name"], pas=a.pas, smoke=a.smoke, h=h, backend=s.backend, caps=dict(min_stage=s.min_stage,
+                max_stage=s.max_stage, hold_stage=s.hold_stage), time_limit_s=a.time_limit, gen_cm3=gen, setup_hash=shash,
+                fmm_path=B.FMM_PATH, factor=factor, print_down_drone=js["print_down_drone"], status=res.get("status"), fail=res.get("fail"),
+                engine_solid_ok=res.get("solid_ok"), mass_drawn_g=round(js["orig_mm3"] * RHO * 1e-3, 2), mass_engine_g=res.get("mass_g"),
+                worst_topo=(res.get("strength") or {}).get("worst"), worst_topo_case=(res.get("strength") or {}).get("worst_case"),
+                worst_drawn=drawn.get("worst"), worst_drawn_case=drawn.get("worst_case"), total_s=round(time.time() - t0),
+                peak_gb=res.get("peak_gb") or peak, peak_rss_gb=peak,
+                iterations=len((res.get("layout") or {}).get("hist") or []) if isinstance(res.get("layout"), dict) else None)
+    if os.path.exists(stl):
+        summ["gate"] = gate(stl)
+        t = trimesh.load(stl, force="mesh")
+        pp = t.copy(); pp.apply_translation([0, 0, -pp.bounds[0][2]]); pp.export(os.path.join(out, f"{a.part}_print.stl"))
+        R = np.asarray(js["R_drone_to_print"], float); T = np.eye(4); T[:3, :3] = R.T
+        dd = t.copy(); dd.apply_transform(T); dd.export(os.path.join(out, f"{a.part}_drone.stl"))
+        summ["print_extent_mm"] = np.round(pp.extents, 1).tolist()
+        summ["mass_topo_g"] = round(float(t.volume) * RHO * 1e-3, 2)
+        wt, wd = summ["worst_topo"], summ["worst_drawn"]
+        summ["accepted"] = bool(summ["gate"]["gate"]["ok"] and summ["gate"]["wall2"]["ok"] and wt is not None and
+                                ((wd is not None and wt <= wd + 1e-9) or (wd is None and wt < 1.0)) and max(summ["print_extent_mm"]) <= 180)
+    else:
+        summ["accepted"] = False
+    json.dump(summ, open(os.path.join(out, "summary.json"), "w"), indent=1, default=str)
+    log("SUMMARY " + json.dumps(summ, default=str))
+
+
+if __name__ == "__main__":
+    main()
