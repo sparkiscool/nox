@@ -294,7 +294,7 @@ lighter. A modelled pick that loses to the control on the coupons goes back to t
 ## Slicing prompt
 
 ```
-Print and slicing session (opus, medium, computer control on the laptop). In the nox clone: git pull on main.
+Print and slicing session (opus, medium, computer control on the laptop). In the nox clone: git pull on main, then git fetch origin claude/duet-version-u2vinb && git checkout FETCH_HEAD -- duet/bumpers/print_v2 (the files only; stay on main).
 Parts: duet v2 bumpers, files duet/bumpers/print_v2/ (all solid_check PASS):
   coupons first: scout/scout_seat_coupon_pctg.stl, scout/scout_pull_puck_tpu.stl x2, scout/scout_foot_tpu.stl x1,
   scout/scout_foot_alt_tpu.stl x1 (the drop control), coupons_v3/scout/*.stl (2 feet),

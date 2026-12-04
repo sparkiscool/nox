@@ -56,7 +56,44 @@ def drone_rows(K, drone):
     return out
 
 
+COUPONS = ["scout_foot_alt_tpu", "scout_foot_tpu", "scout_foot_lattice_no_wall_honeycomb_35", "scout_foot_bellows_wall_2_0_honeycomb_31",
+           "overseer_foot_tpu", "overseer_foot_bellows_wall_1_2_honeycomb_20", "overseer_foot_column_concentric_34_cap26"]
+
+
+def coupon_sheet(w=520, cols=3, gap=14):
+    """one picture of every drop coupon print file (controls first), from duet/bumpers/print_v2/pics, into runs/v3/coupons_sheet.png"""
+    from PIL import Image, ImageChops, ImageDraw
+    pics = os.path.join(ROOT, "duet/bumpers/print_v2/pics")
+    ims = []
+    for f in COUPONS:
+        fp = os.path.join(pics, f + ".png")
+        if not os.path.exists(fp):
+            continue
+        im = Image.open(fp).convert("RGB")
+        bb = ImageChops.difference(im, Image.new("RGB", im.size, (255, 255, 255))).getbbox()
+        if bb:
+            im = im.crop((max(0, bb[0] - 10), max(0, bb[1] - 10), min(im.width, bb[2] + 10), min(im.height, bb[3] + 10)))
+        im = im.resize((w, round(im.height * w / im.width)), Image.LANCZOS)
+        lab = Image.new("RGB", (w, 26), (255, 255, 255))
+        ImageDraw.Draw(lab).text((4, 6), f + ".stl" + ("  (control)" if f in ("scout_foot_alt_tpu", "overseer_foot_tpu") else "  (pick)" if f == "scout_foot_tpu" else ""), fill=(0, 0, 0))
+        both = Image.new("RGB", (w, im.height + 26), (255, 255, 255))
+        both.paste(lab, (0, 0)); both.paste(im, (0, 26))
+        ims.append(both)
+    if not ims:
+        return
+    rows = [ims[i:i + cols] for i in range(0, len(ims), cols)]
+    H = sum(max(i.height for i in r) for r in rows) + gap * (len(rows) + 1)
+    S = Image.new("RGB", (cols * w + gap * (cols + 1), H), (255, 255, 255))
+    y = gap
+    for r in rows:
+        for j, i in enumerate(r):
+            S.paste(i, (gap + j * (w + gap), y))
+        y += max(i.height for i in r) + gap
+    S.save(os.path.join(RUN, "coupons_sheet.png"), optimize=True)
+
+
 def main():
+    coupon_sheet()
     K = json.load(open(os.path.join(RUN, "pick.json")))
     C = json.load(open(P))
     ov = C.setdefault("overnight", dict(lede="", groups=[]))
@@ -66,6 +103,7 @@ def main():
             + img("crush_scout.png", "Scout: force against crush for the finalists, the frame's failure force across", 900)
             + img("crush_overseer.png", "Overseer: force against crush for the finalists, the frame's failure force across", 900)
             + img("sections.png", "the finalists cut through the axis", 900)
+            + img("coupons_sheet.png", "every drop coupon print file: Scout control, pick, lattice, bellows; Overseer control, bellows, concentric", 1200)
             + '<p style="margin:8px 0 2px"><b>Scout</b></p>' + table_html(drone_rows(K, "scout"))
             + '<p style="margin:8px 0 2px"><b>Overseer</b></p>' + table_html(drone_rows(K, "overseer")))
     g = dict(title=TITLE, wide=True, svg=pics, text=K["sure"], list=K["coupons_short"], note=K["note"])
