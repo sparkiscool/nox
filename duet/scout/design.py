@@ -484,6 +484,8 @@ if LEDSTRIP:
     # the 3 mm rule); the alternative, the Radxa and its posts moved forward with the pack, not built (its front end would reach
     # x 41, past the 12 V step-down's x 33)
     P["PACK_X_MAX"] = -36.0
+if os.environ.get("DUET_LAND_SEL"):                # selective landing depths (a JSON file: {"node": {member: scale}, "core": {...},
+    P["LAND_SEL"] = json.load(open(os.environ["DUET_LAND_SEL"]))   # "default": scale}), from the landing gains search
 if os.environ.get("DUET_ORIENT"):                  # print directions from duet/tests/orient.py's output (its "print_down")
     P["PRINT_DOWN"] = json.load(open(os.environ["DUET_ORIENT"]))["print_down"]
 if os.environ.get("DUET_P"):                       # a variant: JSON of P keys to override (experiments only)
@@ -927,9 +929,32 @@ def build(p=P, outdir=None):
         # each build starts from the uncapped core depths (balanced() builds again on the same p: a capped depth read back as
         # the base shrank the core ends build after build)
         p["CORE_TIE_DEPTH"] = dict(p.setdefault("_CORE_TIE_DEPTH0", dict(p.get("CORE_TIE_DEPTH") or {})))
+        LS_ = p.get("LAND_SEL")                  # selective depths (the landing gains, WEIGHT.md "Landing v2"): per member, the
+        sc_ = {}                                 # scale over the base depth at its node ends ("node") and at its core end ("core");
+        for k, m in enumerate(D.members):        # a member not listed takes LAND_SEL["default"] (no LAND_SEL: LAND_DEPTH everywhere)
+            if not m["section"].endswith("_L"):
+                continue
+            for e in (m["a"], m["b"]):
+                kind_ = "core" if D.nodes[e]["body"] == "core" else "node"
+                sc_[(k, e)] = float((LS_ or {}).get(kind_, {}).get(m["name"], (LS_ or {}).get("default", LAND_DEPTH)))
+            if not LS_:
+                continue
+            sec = SECTIONS[m["section"]]
+            s_n = max([sc_[(k, e)] for e in (m["a"], m["b"]) if D.nodes[e]["body"] != "core"] or [LAND_DEPTH])
+            for e in (m["a"], m["b"]):
+                if D.nodes[e]["body"] == "core":   # the core's end: its base (CORE_TIE_DEPTH, the arms' ARM_CORE_DEPTH, else the
+                    p["CORE_TIE_DEPTH"][m["name"]] = round((arm_core_depth(D, p, k, e) or sec["depth"]) / LAND_DEPTH * sc_[(k, e)], 2)
+                else:                              # section's) times its scale
+                    sc_[(k, e)] = s_n               # one section a member: its node ends share the larger scale
+            if s_n != LAND_DEPTH:
+                nm_ = f"{m['section']}~{m['name']}"
+                SECTIONS[nm_] = dict(sec, depth=round(sec["depth"] / LAND_DEPTH * s_n, 2))
+                m["section"] = nm_
+        if LS_:
+            D.extra["landing_depth_scales"] = {f"{D.members[k]['name']}@{e}": v for (k, e), v in sc_.items()}
         stops_ = {n: D.socket_stops(n, gap=gap_) for n in D.nodes}
         for k, m in enumerate(D.members):
-            if not m["section"].endswith("_L"):
+            if "_L" not in m["section"]:
                 continue
             sec = SECTIONS[m["section"]]
             ends = [(e, arm_core_depth(D, p, k, e) or sec["depth"]) for e in (m["a"], m["b"])]
@@ -938,14 +963,15 @@ def build(p=P, outdir=None):
             if deep <= cut - MIN_EXPOSED:
                 continue
             budget = cut - MIN_EXPOSED
+            base_ = {e: d_ / sc_.get((k, e), LAND_DEPTH) for e, d_ in ends}   # each end's own base depth (scale 1)
             core_e = [e for e, _ in ends if D.nodes[e]["body"] == "core"]
             if core_e:                           # the core's end first, the node's end at least its own base depth
                 ce = core_e[0]; dc = dict(ends)[ce]; ne_, dn = [(e, d_) for e, d_ in ends if e != ce][0]
-                c_ = max(dc / LAND_DEPTH, min(dc, budget - dn / LAND_DEPTH))
-                new = {e: round(c_ if e == ce else max(dn / LAND_DEPTH, min(dn, budget - c_)), 2) for e, _ in ends}
+                c_ = max(base_[ce], min(dc, budget - base_[ne_]))
+                new = {e: round(c_ if e == ce else max(base_[ne_], min(dn, budget - c_)), 2) for e, _ in ends}
             else:
-                f = max(1.0, budget / (deep / LAND_DEPTH)) / LAND_DEPTH      # the share of the deepening that fits
-                new = {e: round(d_ * f, 2) for e, d_ in ends}
+                f = max(1.0, budget / sum(base_.values()))      # the share of the deepening that fits
+                new = {e: round(base_[e] * f, 2) for e, _ in ends}
             for e, d_ in new.items():
                 if D.nodes[e]["body"] == "core":
                     p["CORE_TIE_DEPTH"] = dict(p.get("CORE_TIE_DEPTH") or {}, **{m["name"]: d_})
