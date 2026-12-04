@@ -239,7 +239,7 @@ def main():
     # nodes they are over the audit's 30 % drawn share (M7 61 %: the collars are most of a node); every audit finding stays in result.json
     base = dict(audit="warn", backend=BACKEND.get(a.part, "direct"))
     if js.get("v4"):                  # pass 4: engine stage limits (no caps), skins that keep the WALL_MIN collars whole
-        base.update(skin_mm=SKIN_V4, near_sym=a.part in NEAR_SYM)
+        base.update(skin_mm=SKIN_V4, near_sym=a.part in NEAR_SYM and not js.get("centre"))   # pass 7: a mirrored core is held exactly symmetric
         if js.get("v5"):              # pass 5: the engine cleans and writes the print pose (and the twin's mirror of it) itself
             base.update(export_pose="bed_mirror" if js.get("pair") else "bed")
     elif not a.smoke:

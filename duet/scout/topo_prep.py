@@ -46,6 +46,8 @@ STAR_GROW_V5 = 5.0       # pass 5: a node's room round each collar (was 3.0: the
 STAR_BALL_V5 = 0.65      # pass 5: the node's hub ball, x its longest socket reach (was 0.55)
 V6 = False               # pass 6 (step 23): v5 + socket floors at WALL_MIN, the cradle held at the horn (the idler's share a load),
                          # every core interface with room round it, a drawn body's room contact read into setup.json
+V7 = False               # pass 7 (4 Dec, Spark: the core from topology, no drawn fallback): v6 + the core mirrored about y = 0 and every
+                         # drawn wall under the gate's thin rule after its cuts grown by WALL_MIN into the room (symmetrise_core, repair_walls)
 V5 = False               # pass 5 (3 Dec): v4 + the head and cradle from mounts.head, the core held to the bed, the print pose
 WALL_MIN = 2.6           # DEFAULT pass 4: every drawn collar / ring wall at least this (the 2.0 wall rule, read by solid_check at
 #                          erode 1.0, plus 0.6: a 2.4 wall keeps a 0.4 core there, 1.6 voxels, and parts of it split off)
@@ -729,6 +731,90 @@ def symmetrise(S):
     S.drawn, S.bores, S.keep = sym(S.drawn), sym(S.bores), sym(S.keep)
     S.notes.append(f"centre line: print direction {np.round(S.print_down, 4).tolist()} (snapped into y = 0), room, drawn and cuts "
                    f"mirrored about y = 0")
+    S.sym = True
+    return S
+
+
+def symmetrise_core(S):
+    """pass 7 (4 Dec, Spark: the core from topology, mirror within 0.5 mm): the core's print direction is already -z, so its frame
+    keeps y = 0 a grid plane; the room, the drawn and every cut are united with their y-mirrors as symmetrise does, except that a
+    mirrored interface landing in a real cut (a held part's body, a bore) is dropped, and so is its real twin, so no bought part is
+    entered and the drawn stays exactly mirrored (step 23 v3: 207 mm3 of the receiver's patch and a 51 mm3 strip by the Radxa)"""
+    mir = lambda m: m.mirror([0.0, 1.0, 0.0])                          # noqa: E731
+    D = U(S.drawn)
+    C = U(S.bores + [U(S.keep) - D])                                    # the real cuts, as write() will take them
+    clash = (mir(D) - D) ^ C
+    Ds = U([D, mir(D)]) - U([clash, mir(clash)])
+    lost = float(D.volume() - (D ^ Ds).volume())
+    S.env = U([S.env, mir(S.env)])
+    S.drawn = [Ds]
+    S.bores = [U([U(S.bores), mir(U(S.bores))])] if S.bores else []
+    S.keep = [U([U(S.keep), mir(U(S.keep))])] if S.keep else []
+    S.notes.append(f"mirrored about y = 0 (pass 7): drawn {D.volume():.0f} -> {Ds.volume():.0f} mm3, room and cuts united with their "
+                   f"mirrors; {clash.volume():.0f} mm3 of mirrored interface in a real cut dropped, with {lost:.0f} mm3 of its real twin")
+    S.sym = True
+    return S
+
+
+def repair_walls(S, rounds=4, margin=12.0, pitch=0.2, erode=1.05):
+    """pass 7 (4 Dec, Spark: every socket, bore and boss keeps WALL_MIN of room or frozen solid round it after its cut; the v3 core
+    read 0.7-1.0 mm drawn walls at the gate where the generated material left them bare): the engine's drawn_walls audit (the gate's
+    thin rule on the drawn bodies less the cuts) finds each wall under the rule; its residue (the opening's leftover, at 0.2 mm) grown
+    by WALL_MIN, inside the room (env less cuts), is frozen into the drawn (a mirrored part takes the mirror of each addition too).
+    A wall with no room on either face cannot grow and is named in the notes."""
+    from duet.topo.audit import drawn_walls
+    from duet.topo.build import _solid_check_module
+    from scipy.ndimage import distance_transform_edt as edt
+    SC = _solid_check_module()
+    sym = getattr(S, "sym", False)
+    mir = lambda m: m.mirror([0.0, 1.0, 0.0])                          # noqa: E731
+    total, left = 0.0, []
+    for rnd in range(rounds):
+        D = U(S.drawn); C = U(S.bores + S.keep)
+        walls = drawn_walls(D, C, erode_mm=erode)               # (1.05: the 2.0 wall check's rule too, acceptance needs it)
+        if not walls:
+            left = []
+            break
+        room = S.env - C
+        adds, left = [], []
+        for w in walls:
+            at = np.asarray(w["at"], float); lo = at - margin; hi = at + margin
+            bx = box(lo, hi)
+            shape = tuple(int(np.ceil((hi[k] - lo[k]) / pitch)) for k in range(3))
+            V = SC.voxels(to_tm((D - C) ^ bx), pitch, lo, shape)
+            R, labr, thin, _ = SC.thin_walls(V, pitch, erode, lo)
+            M = np.zeros(shape, bool)
+            dd = [(float(np.linalg.norm(np.asarray(t["at"]) - at)), t) for t in thin if t["kind"] == "wall"]
+            for d_, t in dd:                                     # the same wall on this finer local grid: its residue within 8 mm
+                if d_ < 8.0 or d_ == min(x[0] for x in dd):
+                    M |= labr == t["label"]
+            if not M.any():
+                left.append(dict(w, why="residue not found again")); continue
+            Gm = edt(~M) * pitch <= WALL_MIN
+            RV = SC.voxels(to_tm(room ^ bx), pitch, lo, shape)
+            A = Gm & RV & ~V
+            if A.sum() * pitch ** 3 < 1.0:
+                left.append(dict(w, why="no room on either face")); continue
+            mc = trimesh.voxel.ops.matrix_to_marching_cubes(np.pad(A, 1), pitch=pitch)
+            mc.apply_translation(lo - 0.5 * pitch)
+            if mc.volume < 0:
+                mc.invert()
+            am = mf.Manifold(mf.Mesh(vert_properties=np.asarray(mc.vertices, np.float32), tri_verts=np.asarray(mc.faces, np.uint32)))
+            if am.is_empty():
+                left.append(dict(w, why="addition not a closed solid")); continue
+            adds.append(am ^ room)
+        if not adds:
+            break
+        add = U(adds)
+        if sym:
+            add = U([add, mir(add)])
+        total += float((add - D).volume())
+        S.drawn = [U([D, add])]
+    D = U(S.drawn); C = U(S.bores + S.keep)
+    left = [dict(w, why="still thin") for w in drawn_walls(D, C, erode_mm=erode)]
+    S.notes.append(f"thin drawn walls (pass 7): {total:.0f} mm3 frozen to bring them to WALL_MIN {WALL_MIN} into the room; "
+                   + (f"{len(left)} left: " + "; ".join(f"{w.get('thick_mm')} mm at {w.get('at')} ({w.get('why', 'still thin')})" for w in left)
+                      if left else "none left by the gate's thin rule"))
     return S
 
 
@@ -798,7 +884,7 @@ def write(S, outdir, mirror_note=""):
     if V4:                     # exact volumes: the interfaces as the part keeps them (drawn less every cut) and the engine's room
         js.update(v4=True, drawn_net_mm3=round(float((drawn - cuts).volume()), 1),
                   room_mm3=round(float(((env + drawn) - drawn - cuts).volume()), 1),
-                  centre=S.key in CENTRE, pair=S.key in PAIRS, wall_min=WALL_MIN, ring_min=RING_MIN)
+                  centre=S.key in CENTRE or getattr(S, "sym", False), pair=S.key in PAIRS, wall_min=WALL_MIN, ring_min=RING_MIN)
     if V5:                     # topo_run.py: the engine cleans and writes the print pose (bed; bed_mirror for one of a pair)
         js.update(v5=True)
     if V6:                     # each drawn body's room contact: the room within 1.5 mm of it (a body with none is left an island)
@@ -821,10 +907,14 @@ def main():
                     "centre-line parts mirrored in a mirror-plane print frame, the four LED clips")
     ap.add_argument("--v6", action="store_true", help="pass 6 (3 Dec, step 23): --v5, socket floors at WALL_MIN, the cradle held at "
                     "the horn with the idler's share as a load, every core interface with room round it, drawn bodies' room contact read")
+    ap.add_argument("--v7", action="store_true", help="pass 7 (4 Dec, the core from topology): --v6, the core mirrored about y = 0 "
+                    "(a mirrored interface that lands in a real cut is dropped on both sides) and its thin drawn walls grown into the room")
     ap.add_argument("--v5", action="store_true", help="pass 5 (3 Dec): --v4, the head and cradle as mounts.head draws them, the core's "
                     "drawn and room held inside its own x extent (the 180 bed), the engine's print-pose export")
     a = ap.parse_args()
-    global PASS_BUMPER, V4, V5, V6
+    global PASS_BUMPER, V4, V5, V6, V7
+    V7 = a.v7
+    a.v6 = a.v6 or a.v7
     V6 = a.v6
     a.v5 = a.v5 or a.v6
     V5 = a.v5
@@ -837,7 +927,7 @@ def main():
     me = sys.modules[__name__]
     other = sys.modules.setdefault("duet.scout.topo_prep", me)
     if other is not me:
-        other.V4, other.V5, other.V6, other.PASS_BUMPER = V4, V5, V6, PASS_BUMPER
+        other.V4, other.V5, other.V6, other.V7, other.PASS_BUMPER = V4, V5, V6, V7, PASS_BUMPER
     if a.v4:
         a.pass3 = True
     if a.pass3:
@@ -900,8 +990,12 @@ def main():
         add_screw_keep(S, D)
         if V4 and key in CENTRE:
             symmetrise(S)
+        elif V7 and key == "core":
+            symmetrise_core(S)
         # nothing of the keep-outs may eat a drawn interface: keep-outs less the drawn (bores stay)
         S.keep = [U(S.keep) - U([d for d in S.drawn])]
+        if V7 and key == "core":
+            repair_walls(S)
         od = os.path.join(out0, key)
         js = write(S, od)
         to_tm(xf(orig, S.R)).export(os.path.join(od, "orig.stl"))
