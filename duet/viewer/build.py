@@ -1999,7 +1999,8 @@ def check(site=None):
             for v in (d["v"] or {}).values():
                 if v and not os.path.exists(os.path.join(site, v["f"].split("?")[0])): ok = False; log(f"  FAIL cfg points at a missing {v['f']}")
             dm = d.get("domes")
-            if d["v"].get("duet") and not dm: ok = False; log(f"  FAIL {d['k']}: no domes viewer data")
+            if d["v"].get("duet") and not dm and not d.get("domes_none"): ok = False; log(f"  FAIL {d['k']}: no domes viewer data")
+            elif not dm: log(f"  ok   {d['k']} domes viewer: none (hex-column bumpers, shown in their cards)")
             if dm:
                 lost, shapes, nb = [], set(), 0
                 for k in dm["order"]:
@@ -2093,7 +2094,14 @@ def main(argv=None):
                     dx = None; log(f"  {d['key']}_dome_*: FAILED {e!r}"); problems.append(f"{d['name']} domes viewer: export failed.")
                 if dx:
                     dfiles, dfns, dmiss = dx
-                    entry["domes"] = dict(dome_info(d, man, L, dfiles), missing=dmiss)
+                    if not dfiles and dmiss and all(not str(m).endswith(")") for m in dmiss):
+                        # every bumper has its mesh but no gyroid-dome data or centre screw: the V2 hex-column bumpers (4 Dec),
+                        # which the domes viewer's gyroid cut would misdraw; their own cards show each one cut through
+                        entry["domes_none"] = ("This drone's V2 bumpers are hex columns held by two M3 each, not gyroid domes; "
+                                               "the V2 bumpers cards show each one cut through.")
+                        log(f"  {d['key']}_dome_*: none drawn, {len(dmiss)} bumpers are hex columns (the V2 bumpers cards)")
+                    else:
+                        entry["domes"] = dict(dome_info(d, man, L, dfiles), missing=dmiss)
                     written += dfns
             sha = hashlib.sha1(open(fn, "rb").read()).hexdigest()[:10]       # cache-buster: a republish never shows stale meshes
             entry["v"][version] = {"f": "data/" + os.path.basename(fn) + "?v=" + sha, "b": os.path.getsize(fn), "mass": data["mass_g"],

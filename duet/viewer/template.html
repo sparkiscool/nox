@@ -707,7 +707,7 @@ th,td{padding:6px 4px}
   function dinfo() {
     var dm = dcfg(), el = $("dinfo"); el.textContent = "";
     function add(tag, txt, cls) { var e = document.createElement(tag); if (txt != null) e.textContent = txt; if (cls) e.className = cls; el.appendChild(e); return e; }
-    if (!dm) { add("p", "No domes for this drone yet.", "muted"); return; }
+    if (!dm) { var dd = droneCfg(dstate.drone); add("p", (dd && dd.domes_none) || "No domes for this drone yet.", "muted"); return; }
     $("dans").textContent = dm.ans || "";
     var it = dstate.sel && dm.items[dstate.sel];
     if (dm.lede) add("p", dm.lede, "small");
