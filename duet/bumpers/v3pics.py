@@ -37,7 +37,7 @@ def _axes(dr, box, xmax, ymax, xlab, ylab, f):
 
 def crush_chart(drone, parts, out):
     """parts: {role: dict(cands=[(label, spec)], caps=[(label, N)], th=deg)}"""
-    W, Hh = 1100, 470
+    W, Hh = 1240, 470
     img = Image.new("RGB", (W, Hh * len(parts) + 50), P.BG)
     dr = ImageDraw.Draw(img); f = P.font(13); fb = P.font(16)
     dr.text((16, 12), f"{drone.capitalize()}: force against crush along the load (E), the frame's failure force across (F)", fill=P.INK, font=fb)
@@ -59,7 +59,7 @@ def crush_chart(drone, parts, out):
             dr.line(pts, fill=LINE[k % len(LINE)], width=3 if k == 0 else 2)
             yy = y0 + 50 + 22 * k
             dr.line([(660, yy + 8), (690, yy + 8)], fill=LINE[k % len(LINE)], width=3)
-            dr.text((698, yy), lab[:58], fill=P.INK, font=f)
+            dr.text((698, yy), lab[:78], fill=P.INK, font=f)
     img = img.convert("P", palette=Image.ADAPTIVE, colors=64)
     img.save(out, optimize=True)
     return out

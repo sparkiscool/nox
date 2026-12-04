@@ -454,6 +454,41 @@ def _choose(rows):
     return p, "best worst case in the frame model, beats today's by 5 % or more under both overhang rules"
 
 
+GATE = os.path.join(OUT, "gate.json")
+
+
+def _geo_key(s):
+    """the drawn body depends on the shape only (pattern and density are slicer settings), the cap modifier on the cap"""
+    return json.dumps({k: v for k, v in s.items() if k not in ("pattern", "rho", "rho_cap") and not k.startswith("_")},
+                      sort_keys=True, default=str)
+
+
+def gate_ok(r):
+    """the solid check (nox/solid_check.py) on a row's drawn body and cap modifier, cached in runs/v3/gate.json: nothing is a
+    pick, a candidate or a coupon file unless it reads PASS (hard rule)"""
+    from duet.bumpers import v2build as VB
+    s = r["spec"]
+    if s.get("kind3") == "spring":
+        r["gate"] = "FAIL analytic only (no drawn body)"
+        return False
+    G0 = json.load(open(GATE)) if os.path.exists(GATE) else {}
+    k = _geo_key(s)
+    if k not in G0:
+        d = os.path.join(OUT, "_gate"); os.makedirs(d, exist_ok=True)
+        body, _ = V3.solid(s)
+        f = VB.save(body, os.path.join(d, "body.stl")); g, line = VB.gate(f)
+        if g == "PASS" and s.get("cap"):
+            fc = VB.save(body.trim_by_plane((0.0, 0.0, 1.0), V3.top(s) - s["cap"]), os.path.join(d, "cap.stl"))
+            g, line = VB.gate(fc)
+        for x in ("body.stl", "cap.stl"):
+            if os.path.exists(os.path.join(d, x)):
+                os.remove(os.path.join(d, x))
+        G0[k] = dict(gate=g, line=line, shape=r.get("shape") or shape_name(s))
+        json.dump(G0, open(GATE, "w"), indent=1)
+    r["gate"] = G0[k]["gate"] + " " + G0[k]["line"].split(" ", 1)[-1][:160] if G0[k]["gate"] == "FAIL" else "PASS"
+    return G0[k]["gate"] == "PASS"
+
+
 def report():
     from duet.bumpers import v3pics as PX
     parts, screens = [], []
@@ -461,40 +496,64 @@ def report():
         R = json.load(open(os.path.join(OUT, f"screen_{drone}_{role}.json")))
         X = json.load(open(os.path.join(OUT, f"frame_{drone}_{role}.json")))
         rows = [describe(R, X[0], "today: " + label(X[0]["spec"]))] + [describe(R, x) for x in X[1:]]
-        pick, why, cand = choose(rows)
+        out_g = []                                     # a pick or candidate that fails the solid check gives way to the next
+        while True:
+            pick, why, cand = choose([r for r in rows if r not in out_g])
+            bad = next((x for x in (pick, cand) if x is not None and x is not rows[0] and not gate_ok(x)), None)
+            if bad is None:
+                break
+            out_g.append(bad)
+        if out_g:
+            why += ("; " + ", ".join(x["label"] + ("" if " graded " in x["label"] else f" {round(100 * x['rho'])} %") for x in out_g)
+                    + " would have led but fail" + ("s" if len(out_g) == 1 else "") + " the solid check as drawn")
         fin = sorted(rows[1:], key=lambda r: -r["worst_cm"])
         nrows = len(R["rows"])
         parts.append(dict(drone=drone, role=role, name=NAME[(drone, role)], today=rows[0], pick=pick, why=why, finalists=fin, candidate=cand,
-                          changed=pick is not rows[0], worst_case=worst_case(R), field_rows=nrows))
+                          changed=pick is not rows[0], worst_case=worst_case(R), field_rows=nrows, gated_out=[x["label"] for x in out_g]))
         screens.append((NAME[(drone, role)], R))
     json.dump(dict(parts=parts), open(os.path.join(OUT, "report.json"), "w"), indent=1, default=float)
+    pictures()
+    for p in parts:
+        print(p["name"], "changed" if p["changed"] else "kept", p["pick"]["label"], round(100 * p["pick"]["rho"]), p["pick"]["worst_cm"],
+              "today", p["today"]["worst_cm"], "|", p["why"])
+
+
+def pictures():
+    """field.png, crush_<drone>.png, sections.png from report.json and the screens"""
+    from duet.bumpers import v3pics as PX
+    parts = json.load(open(os.path.join(OUT, "report.json")))["parts"]
+    screens = [(p["name"], json.load(open(os.path.join(OUT, f"screen_{p['drone']}_{p['role']}.json")))) for p in parts]
     PX.field_chart(screens, os.path.join(OUT, "field.png"))
+    nm = lambda r, tag="": f"{r['label']}{'' if ' graded ' in r['label'] else ' ' + str(round(100 * r['rho'])) + ' %'}{tag}"
     for drone in ("scout", "overseer"):
         d = {}
         for p in parts:
             if p["drone"] != drone:
                 continue
             R = dict(screens)[p["name"]]
-            cands = [(p["today"]["label"], p["today"]["spec"])] + [(r["label"], r["spec"]) for r in p["finalists"][:3]]
-            for r in (p["pick"], p.get("candidate")):
-                if r and r is not p["today"] and r["label"] not in [c[0] for c in cands]:
-                    cands.append((r["label"], r["spec"]))
+            cands, seen = [(nm(p["today"]), p["today"]["spec"])], {p["today"]["shape"]}
+            if p["changed"]:
+                cands.append((nm(p["pick"], " (pick)"), p["pick"]["spec"])); seen.add(p["pick"]["shape"])
+            if p.get("candidate"):
+                cands.append((nm(p["candidate"], " (coupon candidate)"), p["candidate"]["spec"])); seen.add(p["candidate"]["shape"])
+            for r in p["finalists"]:
+                if len(cands) >= 5:
+                    break
+                if r["shape"] not in seen:
+                    cands.append((nm(r), r["spec"])); seen.add(r["shape"])
             wc = worst_case(R)
             capl = [("worst case", wc["cap"])] + [(c["kind"], c["cap"]) for c in sorted(R["cases"], key=lambda c: c["cap"])[:1]]
             d[p["role"]] = dict(cands=cands, caps=capl, th=wc["th"])
         PX.crush_chart(drone, d, os.path.join(OUT, f"crush_{drone}.png"))
     items = []
     for p in parts:
-        items.append((p["name"] + ": today", p["today"]["spec"]))
+        items.append((p["name"] + ": today, " + nm(p["today"]).replace("today: ", ""), p["today"]["spec"]))
         if p["changed"]:
-            items.append((p["name"] + ": pick, " + p["pick"]["label"], p["pick"]["spec"]))
+            items.append((p["name"] + ": pick, " + nm(p["pick"]), p["pick"]["spec"]))
         if p.get("candidate"):
-            items.append((p["name"] + ": coupon candidate, " + p["candidate"]["label"], p["candidate"]["spec"]))
-    PX.sections(items, os.path.join(OUT, "sections.png"), "Today, the picks and the coupon candidate, cut through the axis (C); "
-                "dark 100 %, light the soft top")
-    for p in parts:
-        print(p["name"], "changed" if p["changed"] else "kept", p["pick"]["label"], round(100 * p["pick"]["rho"]), p["pick"]["worst_cm"],
-              "today", p["today"]["worst_cm"], "|", p["why"])
+            items.append((p["name"] + ": coupon candidate, " + nm(p["candidate"]), p["candidate"]["spec"]))
+    PX.sections(items, os.path.join(OUT, "sections.png"), "Today, the pick and the coupon candidate, cut through the axis (C); "
+                "dark 100 % (solid modifier), light the soft top (cap modifier)")
 
 
 # ------------------------------------------------------------------------------------------------------------- coupons
@@ -531,13 +590,20 @@ def coupons(rep):
         if p["role"] != "B" and not p["changed"]:      # a top that stays: no top candidate moves its crash case (report)
             continue
         seen, rows = {p["today"]["shape"]}, [p["today"]]
-        for r in ([p["pick"]] if p["changed"] else []) + ([p["candidate"]] if p.get("candidate") else []) + p["finalists"]:
-            k = r["shape"]
-            if k in seen:
+        pool = ([p["pick"]] if p["changed"] else []) + ([p["candidate"]] if p.get("candidate") else []) + p["finalists"]
+        pool = [r for r in pool if r is p["today"] or gate_ok(r)]   # a coupon file must pass the solid check too
+        for r in pool:                                 # one a shape first
+            if r["shape"] in seen or r in rows:
                 continue
-            seen.add(k); rows.append(r)
+            seen.add(r["shape"]); rows.append(r)
             if len(rows) >= 4:
                 break
+        pairs = {(r["shape"], r["pattern"]) for r in rows}
+        for r in pool:                                 # then another pattern on a shape already in
+            if len(rows) >= 4:
+                break
+            if (r["shape"], r["pattern"]) not in pairs:
+                pairs.add((r["shape"], r["pattern"])); rows.append(r)
         angs = (0, 15, 30) if p["role"] == "B" else (round(p["worst_case"]["th"]),)
         for r in rows:
             for a in angs:
@@ -714,24 +780,51 @@ def pickfile():
     kept = [p for p in rep["parts"] if not p["changed"]]
 
     def short(r):
-        return f"{r['label'].replace('today: ', '')} {_pct(r['rho'])}"
+        lab = r["label"].replace("today: ", "")
+        return lab if " graded " in lab else f"{lab} {_pct(r['rho'])}"
     one = ("; ".join(f"{p['name']}: {short(p['pick'])}, was {short(p['today'])} (worst {p['pick']['worst_cm']:.0f} against "
                      f"{p['today']['worst_cm']:.0f} cm, F)" for p in ch)
            + ("; " if ch else "") + ", ".join(p["name"] for p in kept) + (" stay as they are" if kept else "")
            + ". Honeycomb stays the pattern on every part.")
     fs = {k: field_summary(*k) for k in P}
     n_rows = sum(v[2] for v in fs.values())
-    best_pat = {k: v[1][0]["pattern"] for k, v in fs.items()}
-    sure = (f"The screen ran {n_rows} rows: {len(fs[('scout', 'B')][0])} to {len(fs[('overseer', 'B')][0])} shapes x "
-            f"{len([p for p, q in V3.PATTERNS.items() if q['tier'] in (1, 2, 3)])} Bambu patterns x densities 10 to 60 %, each scored on "
-            "the energy it takes before the force reaches the frame's failure force in every landing or crash case, at that case's "
-            "load angle (E laws, F caps). Sure from the model: shape matters more than pattern; straight-walled 2D patterns "
-            "(honeycomb, triangles, grid) lead on every part because their walls stand in the load; off axis the honeycomb's "
-            "buckling peak fades (peak over plateau about 1.06 at the Scout feet's 15 deg), so the peak that made it look harsh "
-            "is small in the cases that break things; gyroid and rectilinear are never near the top. Only the coupons can confirm: "
-            "the plateau of each pattern in TPU 95A off axis (no TPU test exists past 0 deg), how much a column over air carries "
-            "(posts and open lattices lean on it), and the gyroid law's level (it came from grid data, so it is probably about 20 % "
-            "high, E).")
+    best_pat = {f"{k[0]} {k[1]}": v[1][0]["pattern"] for k, v in fs.items()}
+    sb, st, ob, ot = P[("scout", "B")], P[("scout", "T")], P[("overseer", "B")], P[("overseer", "T")]
+    gy = {k: next(x for x in v[1] if x["pattern"] == "gyroid")["worst_ratio"] for k, v in fs.items()}
+    top_best = lambda p: max(r["worst_cm"] for r in p["finalists"])
+    c = ob.get("candidate")
+    sure = (f"The screen ran {n_rows} rows: about 20 shapes x {len([p for p, q in V3.PATTERNS.items() if q['tier'] in (1, 2, 3)])} "
+            "Bambu patterns x densities 10 to 60 % on each part, each scored on the energy it takes before the force reaches the "
+            "frame's failure force in every landing or crash case, at that case's load angle (E laws, F caps); the best few went "
+            "through the frame model. What the model is sure of: shape matters more than pattern (the spread across shapes is 0.1 "
+            "to 1.3 of today, across patterns on one shape about 0.8 to 1.2). Honeycomb is the best pattern on both Scout parts "
+            "and within 7 % of the best on the Overseer's. Off axis the honeycomb's buckling peak fades (peak over plateau "
+            f"{sb['today']['pk_pl']:.2f} at the feet's {sb['today']['theta']:.0f} deg against 1.5 flat), so it is not harsh in the "
+            "cases that break things. Gyroid never leads (best "
+            f"{min(gy.values()):.2f} to {max(gy.values()):.2f} of today); rectilinear, locked zag and curved TPU beams are well "
+            "under. The Scout foot gains most from a straight column under the full footprint: more crush before the failure "
+            f"force at 15 deg ({sb['pick']['J']:.2f} against {sb['today']['J']:.2f} J, E). The tops do not limit their crashes "
+            f"(best alternative {top_best(st):.1f} against {st['today']['worst_cm']:.1f} cm Scout, {top_best(ot):.1f} against "
+            f"{ot['today']['worst_cm']:.1f} Overseer, F). "
+            + (f"On the Overseer foot concentric rings lead ({short(c)}, {c['worst_cm']:.1f} against "
+               f"{ob['today']['worst_cm']:.1f} cm one foot first, but {c['flat_cm']:.0f} against {ob['today']['flat_cm']:.0f} flat and "
+               f"{c['g_tpu'] - ob['today']['g_tpu']:.1f} g more a foot), on laws no TPU test covers off axis, so it is the coupon to "
+               "beat, not the pick. " if c else "")
+            + (lambda cc: f"On the Overseer foot concentric rings lead the model ({short(cc)}, {cc['worst_cm']:.1f} against "
+               f"{ob['today']['worst_cm']:.1f} cm one foot first, F), but only on concentric's own share for a column over air "
+               f"(0.2, E, untested): at v2's 0.5 it falls to {cc['ratio_uniform']:.2f} of today"
+               + (f", and the {ob['gated_out'][0].split(',')[0]}, which held there, fails the solid check as drawn (a 1.0 mm "
+                  "floor over the plate and knife edges where its bore meets the counterbores)"
+                  if ob.get("gated_out") else "") + ". So today's foot stays and a concentric column is a drop coupon. "
+               if (cc is not None and not c) else "")(
+                next((r for r in ob["finalists"] if r["pattern"] == "concentric" and r.get("gate", "PASS") == "PASS"), None))
+            + ("Posts lead the Scout foot screen but carry 0.96 of their load on columns over air, and as drawn their base is "
+               "1.0 mm over the shelf and they join it on necks under 2 mm, so they fail the solid check: out until redrawn. "
+               if any(r["shape"].startswith(("3 posts", "4 posts", "6 posts")) and r.get("gate", "PASS") != "PASS"
+                      for r in sb["finalists"]) else "")
+            + "Only the coupons can confirm: each pattern's plateau in TPU 95A off axis (no TPU test exists past 0 deg), how much a "
+            "column over air carries (posts, open lattices and concentric lean on it), and the gyroid law's level (it came from "
+            "grid data, so it is probably about 20 % high, E).")
     lines = []
     for drone in ("scout", "overseer"):
         cs = [c for c in cps if c["drone"] == drone and c["role"] == "B"]
@@ -739,16 +832,19 @@ def pickfile():
         for c in cs:
             if c["label"] not in labs:
                 labs.append(c["label"])
-        lines.append(f"{drone.capitalize()} feet: " + "; ".join(
-            (f"{l.replace('today: ', '')} (control)" if l.startswith("today") else l) + " " +
-            _pct(next(c["rho"] for c in cs if c["label"] == l)) for l in labs) + ".")
+        def tag(l):
+            c = next(c for c in cs if c["label"] == l)
+            t = l.replace("today: ", "") + ("" if " graded " in l else " " + _pct(c["rho"]))
+            return t + (" (the v2 pick: the control)" if c["control"] else " (the pick)" if c["pick"] else "")
+        lines.append(f"{drone.capitalize()} feet: " + "; ".join(tag(l) for l in labs) + ".")
     coup = (["Drop coupons on the rig (seat block on concrete, 1.0 kg striker on a guide, clay over the screw head): each foot "
              "flat, then on a 15 deg and a 30 deg wedge, from 5 to 30 cm."] + lines +
-            ["Read the crush from the clay after each drop against the table in the README. A crush more than about 1 mm off at 10 "
-             "to 15 cm means that pattern's plateau is off: refit its C in duet/bumpers/v3.py and rerun the study.",
-             "Decision: the foot that takes the 20 to 25 cm (Scout) or 25 to 30 cm (Overseer) drops on the 30 deg wedge with the "
-             "least crush-to-head used and no bottoming, per gram, wins; a modelled pick that loses to the control on the coupons "
-             "goes back to the control."])
+            ["Read the crush from the clay after each drop against the table in the README. A flat crush more than about 1 mm off "
+             "at 10 to 15 cm means that pattern's plateau is off: refit its C in duet/bumpers/v3.py and rerun the study. On the "
+             "wedges the clay reads the crush at the screw, not along the load: compare the feet with each other there.",
+             "Decision: on the 30 deg wedge (the one-foot landing that breaks both frames) the foot that takes the highest drop "
+             "without flattening the clay to the head wins; at the same height the deeper crush (the lower force) wins, then the "
+             "lighter. A modelled pick that loses to the control on the coupons goes back to the control."])
     note = ("Tags: E crush laws and masses (duet/bumpers/v3.py), F frame model (v3land on the current frame: today's Scout foot "
             "lands 193 cm worst there, the README's 102.7 was the earlier branch frame), C drawn, P published. Method, the full "
             "field and the sources: duet/bumpers/STUDY.md, Shape and infill study (4 Dec).")
@@ -779,9 +875,15 @@ if __name__ == "__main__":
         densify_stage(sys.argv[2], sys.argv[3])
     elif st == "pick":
         pickfile()
+    elif st == "pics":
+        pictures()
     elif st == "build":
         rep = json.load(open(os.path.join(OUT, "report.json")))
         for f, g in build(rep):
             print(g, f)
+        for k, v in coupon_files(rep, coupons(rep)).items():
+            print(k, {f: g[0] for f, g in v.items()})
+    elif st == "coupons":
+        rep = json.load(open(os.path.join(OUT, "report.json")))
         for k, v in coupon_files(rep, coupons(rep)).items():
             print(k, {f: g[0] for f, g in v.items()})

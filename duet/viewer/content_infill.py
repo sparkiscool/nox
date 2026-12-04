@@ -30,7 +30,8 @@ HEAD = ["Part", "Shape and pattern", "Infill", "TPU g (E)", "J per g below the f
 
 
 def row(part, r, star=False):
-    return [part + (" (pick)" if star else ""), r["label"], f"{round(100 * r['rho'])} %", f"{r['g_tpu']:.2f}", f"{r['J_per_g']:.2f}",
+    lab = r["label"] + (" (fails the solid check as drawn)" if str(r.get("gate", "")).startswith("FAIL") else "")
+    return [part + (" (pick)" if star else ""), lab, f"{round(100 * r['rho'])} %", f"{r['g_tpu']:.2f}", f"{r['J_per_g']:.2f}",
             f"{r['pk_pl']:.2f}", f"{r['worst_cm']:.0f}"]
 
 
