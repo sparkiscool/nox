@@ -1,0 +1,654 @@
+{
+ "what": "lessons from long-travel vehicles and landing gear for the sprung cage sections; reasons in offroad_suspension.md",
+ "cases": {
+  "bottom": "30 cm drop, 2.43 m/s, flat (E / 4 a corner) or 30 deg corner first (0.5 E on one corner)",
+  "side": "side section hit at up to 1.5 m/s"
+ },
+ "energy_J": {
+  "bottom_total": {
+   "scout": 2.269,
+   "overseer": 6.929
+  },
+  "tag": "C (springs_candidates.json)"
+ },
+ "study": {
+  "H_m": 0.3009,
+  "corner_share": 0.5,
+  "curves": {
+   "linear": {
+    "name": "Linear spring (coil, carbon leaf, band)",
+    "eta_corner": 0.5,
+    "flat_uses_stroke": 0.707,
+    "g_15": {
+     "corner": 20.1,
+     "flat": 56.7,
+     "design": 56.7
+    },
+    "g_20": {
+     "corner": 15.0,
+     "flat": 42.6,
+     "design": 42.6
+    },
+    "flat_pads_20pc_weak_g": {
+     "15": 51.8,
+     "20": 38.8
+    }
+   },
+   "preload_50": {
+    "name": "Linear, preloaded to half its peak",
+    "eta_corner": 0.75,
+    "flat_uses_stroke": 0.581,
+    "g_15": {
+     "corner": 13.4,
+     "flat": 42.3,
+     "design": 42.3
+    },
+    "g_20": {
+     "corner": 10.0,
+     "flat": 31.7,
+     "design": 31.7
+    },
+    "flat_pads_20pc_weak_g": {
+     "15": 37.3,
+     "20": 28.0
+    }
+   },
+   "plateau": {
+    "name": "One flat plateau (friction, Euler rod, ideal oleo)",
+    "eta_corner": 0.95,
+    "flat_uses_stroke": 0.525,
+    "g_15": {
+     "corner": 10.6,
+     "flat": 42.2,
+     "design": 42.2
+    },
+    "g_20": {
+     "corner": 7.9,
+     "flat": 31.7,
+     "design": 31.7
+    },
+    "flat_pads_20pc_weak_g": {
+     "15": 35.2,
+     "20": 26.4
+    }
+   },
+   "honeycomb": {
+    "name": "TPU honeycomb alone (plateau then densification, E)",
+    "eta_corner": 0.348,
+    "flat_uses_stroke": 0.603,
+    "g_15": {
+     "corner": 28.8,
+     "flat": 36.6,
+     "design": 36.6
+    },
+    "g_20": {
+     "corner": 21.6,
+     "flat": 27.4,
+     "design": 27.4
+    },
+    "flat_pads_20pc_weak_g": {
+     "15": 31.1,
+     "20": 23.3
+    }
+   },
+   "two_step_ideal": {
+    "name": "Two flat steps 1 : 4 at 80 % (ideal)",
+    "eta_corner": 0.4,
+    "flat_uses_stroke": 0.8,
+    "g_15": {
+     "corner": 25.1,
+     "flat": 25.1,
+     "design": 25.1
+    },
+    "g_20": {
+     "corner": 18.8,
+     "flat": 18.8,
+     "design": 18.8
+    },
+    "flat_pads_20pc_weak_g": {
+     "15": 83.6,
+     "20": 62.7
+    }
+   },
+   "two_step_tpu": {
+    "name": "Honeycomb main + TPU stop at 84 %, x 3.9 (E shape)",
+    "eta_corner": 0.326,
+    "flat_uses_stroke": 0.714,
+    "g_15": {
+     "corner": 30.8,
+     "flat": 30.9,
+     "design": 30.9
+    },
+    "g_20": {
+     "corner": 23.1,
+     "flat": 23.2,
+     "design": 23.2
+    },
+    "flat_pads_20pc_weak_g": {
+     "15": 29.2,
+     "20": 21.9
+    }
+   },
+   "dual_rate_linear_best": {
+    "name": "Dual-rate linear (tender then main), best knee",
+    "knee_at": 0.83,
+    "k2_over_k1": 14.0,
+    "eta_corner": 0.214,
+    "flat_uses_stroke": 0.829,
+    "g_15": {
+     "corner": 46.8,
+     "flat": 48.4,
+     "design": 48.4
+    },
+    "g_20": {
+     "corner": 35.1,
+     "flat": 36.3,
+     "design": 36.3
+    }
+   }
+  },
+  "two_step_optimum": {
+   "step_at": 0.8,
+   "ratio_F2_F1": 4.0,
+   "g": {
+    "15": 25.1,
+    "20": 18.8
+   },
+   "rule": "a = 1 / (0.75 + c), F2 / F1 = (c - 0.25) a / (0.25 (1 - a)), n = (0.75 + c) H / s; c = corner share"
+  },
+  "tpu_two_step": {
+   "stop_at": 0.84,
+   "ratio": 3.9,
+   "g_15_sensitivity": {
+    "nominal": 30.9,
+    "flat_pads_20pc_weak": 29.2,
+    "stop_5pc_early": 28.5,
+    "stop_5pc_late": 34.5,
+    "ratio_x0p75": 33.8,
+    "ratio_x1p25": 35.1
+   }
+  },
+  "node_design_load_N": {
+   "linear": {
+    "scout": {
+     "15": 428.0,
+     "20": 321.0
+    },
+    "overseer": {
+     "15": 1305.0,
+     "20": 981.0
+    }
+   },
+   "plateau": {
+    "scout": {
+     "15": 318.0,
+     "20": 239.0
+    },
+    "overseer": {
+     "15": 972.0,
+     "20": 730.0
+    }
+   },
+   "two_step_ideal": {
+    "scout": {
+     "15": 189.0,
+     "20": 142.0
+    },
+    "overseer": {
+     "15": 578.0,
+     "20": 433.0
+    }
+   },
+   "two_step_tpu": {
+    "scout": {
+     "15": 233.0,
+     "20": 175.0
+    },
+    "overseer": {
+     "15": 711.0,
+     "20": 534.0
+    }
+   }
+  },
+  "reserve_fuse": {
+   "scout": {
+    "15": {
+     "extra_J": 0.499,
+     "crush_N": 279.0,
+     "crush_mm": 1.79
+    },
+    "20": {
+     "extra_J": 0.499,
+     "crush_N": 209.0,
+     "crush_mm": 2.39
+    }
+   },
+   "overseer": {
+    "15": {
+     "extra_J": 1.524,
+     "crush_N": 851.0,
+     "crush_mm": 1.79
+    },
+    "20": {
+     "extra_J": 1.524,
+     "crush_N": 638.0,
+     "crush_mm": 2.39
+    }
+   }
+  },
+  "side_two_step_g": {
+   "15": 9.6,
+   "20": 7.2
+  },
+  "ratios": {
+   "travel_over_width": {
+    "dakar_t1": 0.152,
+    "traxxas_udr": 0.258,
+    "scout_20mm": 0.068,
+    "overseer_20mm": 0.036
+   },
+   "drop_over_travel": {
+    "monster_jam_30ft_on_30in": 12.0,
+    "bell_205a_8fps_on_10p6in": 1.13,
+    "ours_15mm": 20.1,
+    "ours_20mm": 15.0
+   },
+   "peak_g_n_equals_h_over_eta_s": {
+    "monster_jam_flat_ground_eta0p8": 15.0,
+    "bell_205a_eta0p7": 1.61,
+    "ours_15mm_eta0p5": 40.1,
+    "ours_15mm_eta0p8": 25.1,
+    "ours_20mm_eta0p8": 18.8
+   },
+   "stroke_for_20g_at_eta0p8_mm": 18.8,
+   "far23_drop_in_to_m_s": [
+    2.14,
+    3.05
+   ]
+  },
+  "tags": "C (this script) on M masses and E curve shapes; peak g excludes 1 g and thrust; rotation of the tilted landing ignored (CG acceleration only)"
+ },
+ "entries": [
+  {
+   "id": "travel_vs_size",
+   "source": "off-road and RC",
+   "title": "How much travel, for what size",
+   "numbers": [
+    "Trophy truck: front 28-30 in, rear 34-36 in (P [1]); 24 / 36 in (P [2]); Spec Trophy Truck 24 / 29 in (P [3]); tyres 39 in or more (P [2])",
+    "Dakar T1+: travel capped at 350 mm, 37 in tyres, 2.3 m wide, 2000 kg minimum (P [10])",
+    "Monster Jam: up to 30 in, 8 nitrogen shocks of about 50 lb each, 30 ft jumps (P [8]); 10,000 lb minimum, four-link (P [9])",
+    "Traxxas UDR 1/7: 13.4 lb, 13.57 in wide, 3.25 / 3.5 in travel (P [12])",
+    "Travel / width: Dakar 0.15, UDR 0.26, Scout 0.068, Overseer 0.036 at 20 mm (C)",
+    "Drop / travel: Monster Jam at most 12 (C, an upper bound: they land on down ramps, E); Bell 205A skid 1.1 (C); ours 20 at 15 mm, 15 at 20 mm (C)"
+   ],
+   "carries_over": "Nothing in their geometry gives us their travel: we have 2 to 7 times less travel per size and a harsher drop per mm of travel than a monster truck. So the shape of the force curve, not the layout, decides our g.",
+   "doesnt": "Travel of 20 to 40 % of the width would add 60 to 120 mm to the Scout cage (C); the cage-first and box rules cost that twice.",
+   "sources": [
+    "https://off-road.com/trucks-4x4/suspension-savvy-18800.html",
+    "https://en.wikipedia.org/wiki/Trophy_truck",
+    "https://www.hagerty.com/media/?p=197684",
+    "https://www.motorsport.com/dakar/news/the-technical-and-regulatory-battle-of-the-dakar-2022/7057880/",
+    "https://www.monsterjam.com/wp-content/uploads/2023/12/Monster-Jam-Monster-Shocks-ENGLISH.pdf",
+    "https://en.wikipedia.org/wiki/Monster_truck",
+    "https://www.bigsquidrc.com/traxxas-unlimited-desert-racer-review/"
+   ],
+   "kind": "lesson"
+  },
+  {
+   "id": "efficiency_and_force_shape",
+   "source": "aircraft",
+   "title": "Shock absorber efficiency sets the peak force",
+   "numbers": [
+    "eta = energy absorbed / (peak force x stroke) (P [14] defines it on energy, peak load and stroke)",
+    "Oleo-pneumatic: 0.8 easy, above 0.85 and up to 0.9 with stroke-variable damping; light aircraft 0.8 to 0.9, not below 0.75 (P [14])",
+    "Bell liquid-spring skid: about 70 % at 8 ft/s, about 80 % optimal for comfort, about 90 % achievable (P [18])",
+    "Solid springs (steel, rubber) are less efficient than oleo (P [14], [17]); a linear spring is 0.5 (C)",
+    "Peak g for a free drop h on stroke s: n = h / (eta s) (C). Ours: 40 g at eta 0.5 and 15 mm, 25 g at eta 0.8 and 15 mm, 18.8 g at eta 0.8 and 20 mm"
+   ],
+   "carries_over": "Fully. Efficiency is the one lever that does not cost space: going from a linear spring (0.5) to a flat curve (0.8) cuts the peak g by 37 % on the same stroke (C).",
+   "doesnt": "Their 0.8-0.9 comes from oil through an orifice plus a gas spring; we have to get the flat curve from TPU cells, friction or preload.",
+   "sources": [
+    "https://yadda.icm.edu.pl/baztech/element/bwmeta1.element.baztech-article-BSW4-0021-0014/c/Wolejsza_state_PIL_181_2005.pdf",
+    "https://patents.google.com/patent/US3716208",
+    "https://www.globalspec.com/reference/21949/203279/chapter-5-shock-absorber-design"
+   ],
+   "kind": "lesson"
+  },
+  {
+   "id": "two_cases_two_steps",
+   "source": "study (C)",
+   "title": "Our two landings want two flat steps, 1 : 4",
+   "numbers": [
+    "Corner share c = 0.5 of E on the first corner, flat landing E / 4 a corner (C, DEFAULT bound)",
+    "Best curve: flat F1 to 80 % of the stroke, then flat F2 = 4 x F1 (C)",
+    "Then flat and corner both peak at n = 1.25 h / s: 25.1 g at 15 mm, 18.8 g at 20 mm (C)",
+    "Linear corners: 56.7 / 42.6 g; one plateau: 42.2 / 31.7 g; honeycomb alone: 36.6 / 27.4 g; honeycomb + TPU stop: 30.9 / 23.2 g (C, 15 / 20 mm)",
+    "The ideal sits on a knife edge: pads 20 % weak put the flat landing on the stop, 84 g (C). Made robust to that (DEFAULT spread), the TPU shape's best stop is at 84 % with 3.9 x: 30.9 / 23.2 g, and 28-35 g for the stop 5 % early or late or the ratio 25 % off (C, 15 mm)"
+   ],
+   "carries_over": "This is the off-road main spring plus hydraulic bump stop, and the aircraft two-stage strut: a soft zone the everyday landing uses, a stiff zone only the worst case reaches.",
+   "doesnt": "",
+   "sources": [],
+   "kind": "lesson"
+  },
+  {
+   "id": "metering_pin",
+   "source": "aircraft",
+   "title": "Metering pin: shape the force along the stroke",
+   "numbers": [
+    "A pin through the orifice sets the flow area along the stroke so the load stays nearly constant, for the least load and the least gear weight (P [15], McDonnell, 1953)",
+    "Small orifice first (tyre compresses first), large apertures, then a closing taper (P [15])",
+    "Damping set by position, not speed, so it is tuned for one landing case (P [14])"
+   ],
+   "carries_over": "Yes, as geometry: grade the TPU cell walls along the pad height (graded honeycombs: P [22]), or zone the grip of a friction collet along a rod. Our landing is one known case (30 cm), which is exactly what a metering pin is good at.",
+   "doesnt": "Oil, seals and a machined pin at 15 mm of stroke and grams of budget.",
+   "sources": [
+    "https://patents.google.com/patent/US2655232A/en",
+    "https://yadda.icm.edu.pl/baztech/element/bwmeta1.element.baztech-article-BSW4-0021-0014/c/Wolejsza_state_PIL_181_2005.pdf",
+    "https://research-information.bris.ac.uk/ws/files/183973872/1_s2.0_S0264127518308256_main.pdf"
+   ],
+   "kind": "lesson"
+  },
+  {
+   "id": "oleo_strut",
+   "source": "aircraft",
+   "title": "Oleo strut: a rising spring plus a falling damper sum to a flat force",
+   "numbers": [
+    "Gas spring carries the weight and stiffens as it compresses; oil through an orifice turns the energy to heat and damps rebound (P [16])",
+    "Two-stage struts: the low-pressure chamber works alone for about 50 to 65 % of the stroke, then both (P [14])",
+    "A coil spring stores the hit and gives it back as a bounce; the oleo does not (P [16])"
+   ],
+   "carries_over": "The principle: pair an element whose force is highest early (friction, viscous, rate-stiffened TPU) with one that rises late (spring, densifying cells). And: the energy has to leave as heat, or the drone bounces.",
+   "doesnt": "Gas and oil hardware; the smallest RC oil shocks are 6 g each and single-axis (P [25]).",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Oleo_strut",
+    "https://yadda.icm.edu.pl/baztech/element/bwmeta1.element.baztech-article-BSW4-0021-0014/c/Wolejsza_state_PIL_181_2005.pdf",
+    "https://toytooth.com/products/injora-53mm-6g-each-shocks-absorber-oil-threaded-damper-for-trx4m-trx4mt-1-18-rc-crawler-upgradered"
+   ],
+   "kind": "lesson"
+  },
+  {
+   "id": "bypass_zones",
+   "source": "off-road",
+   "title": "Bypass shocks: zones along the stroke",
+   "numbers": [
+    "Top-out zone (rebound from internal valving), ride zone (open tubes, soft), bump zone (all oil through the piston, the most damping) (P [4], 2021)",
+    "Not recommended with less than 5 in of up travel (P [4])"
+   ],
+   "carries_over": "Zoning along the stroke: a soft ride zone for sag, prop wash and the box funnel, a stiff bump zone at the end, a soft top-out.",
+   "doesnt": "Tubes and check valves at 20 mm; position zones are made in the spring curve (two-step pad) or in a friction rod's grip instead.",
+   "sources": [
+    "https://accutuneoffroad.com/byass-shocks-part-i/"
+   ],
+   "kind": "lesson"
+  },
+  {
+   "id": "bump_stops",
+   "source": "off-road",
+   "title": "Bump stops take the last of the stroke",
+   "numbers": [
+    "Radflo hydraulic bump stop: engages in the last few inches, progressively increases damping, 4.0 in travel, nitrogen 200 psi (P [5])",
+    "Elastomer bump stops are progressive: stiffness rising from k0 to k1 over the first part of the compression; example 50 to 2000 N/mm over 5 mm (P [6], a model)"
+   ],
+   "carries_over": "Yes: a stiffer TPU stop in parallel with the main pad, landing at about 80 to 85 % of the stroke. TPU also stiffens at impact rates, which acts like the hydraulic stop's speed term (P [22]).",
+   "doesnt": "The nitrogen and the reset valve.",
+   "sources": [
+    "https://www.vividracing.com/off-road-inch-hydraulic-bump-stop-inch-shaft-inch-travel-radflo-suspension-p-152492155.html",
+    "https://www.firgelliauto.com/blogs/mechanisms/bump-stop",
+    "https://research-information.bris.ac.uk/ws/files/183973872/1_s2.0_S0264127518308256_main.pdf"
+   ],
+   "kind": "lesson"
+  },
+  {
+   "id": "dual_rate_preload_stack",
+   "source": "off-road",
+   "title": "Dual-rate springs, preload, and spring stack",
+   "numbers": [
+    "Dual rate: soft primary for ride, stiff secondary for hits; crossover set by height, wire, rate and preload (P [7], ADS 2024)",
+    "Race fronts 12 to 14 in of stroke (P [7])",
+    "Preload 1 to 2 in to ride height; too much and the coils go solid first: spring stack, the hit goes into the mount and breaks it (P [7])",
+    "Preload p of the peak raises a linear spring's efficiency to (1 + p) / 2 (C): 0.75 at p = 0.5, 42.3 / 31.7 g against 56.7 / 42.6 g (C, 15 / 20 mm)",
+    "Best dual-rate linear (knee at 83 %, rate x 14.0): 48.4 / 36.3 g (C)"
+   ],
+   "carries_over": "Preload for coil, carbon and band springs (not TPU: compression set, P [23]). The stack rule: the stop ends the stroke, never a coil gone solid or a rod on a node.",
+   "doesnt": "A linear dual rate is beaten by flat steps; use it only where the spring is a coil or a carbon leaf.",
+   "sources": [
+    "https://www.holley.com/blog/post/off-road_springs_and_shocks_smart_setups_for_great_performance/",
+    "https://solutions.covestro.com/it/highlights/articles/theme/product-technology/mechanical-properties-tpu"
+   ],
+   "kind": "lesson"
+  },
+  {
+   "id": "limit_straps",
+   "source": "off-road",
+   "title": "Limit straps and top-out",
+   "numbers": [
+    "Limit straps for serious off-roading (P [1]); Bigfoot #8 (1989): triangulated four-links, bump stops, limit straps, nitrogen shocks (P [9])",
+    "Top-out zone damps full extension (P [4])"
+   ],
+   "carries_over": "A TPU strap or a TPU washer on the captive pin, so the section's rebound ends softly and preload is held.",
+   "doesnt": "",
+   "sources": [
+    "https://off-road.com/trucks-4x4/suspension-savvy-18800.html",
+    "https://en.wikipedia.org/wiki/Monster_truck",
+    "https://accutuneoffroad.com/byass-shocks-part-i/"
+   ],
+   "kind": "lesson"
+  },
+  {
+   "id": "unsprung_mass",
+   "source": "off-road",
+   "title": "Unsprung mass: keep what moves light",
+   "numbers": [
+    "Spec Trophy Truck: wheel and tyre over 125 lb; billet aluminium arms and knuckles (P [3])",
+    "Ultra4: solid axles are much heavier than independent and need lots of damping and tuning (P [11])",
+    "FAR 23.725 counts tyre deflection plus axle travel as the stroke (P [13])",
+    "The moving section's own energy m_u / m of E hits with no spring between: 40 g on the Scout is 5.2 % = 0.12 J (C, E mass)"
+   ],
+   "carries_over": "The sprung section is our unsprung mass. Keep it at most 5 % of the drone (DEFAULT), put a thin TPU foot at its contacts (the tyre), and count the foot's deflection as stroke.",
+   "doesnt": "",
+   "sources": [
+    "https://www.hagerty.com/media/?p=197684",
+    "https://drivingline.com/articles/no-limits-the-differences-in-4400-class-suspension",
+    "https://www.govinfo.gov/content/pkg/CFR-2010-title14-vol1/pdf/CFR-2010-title14-vol1-sec23-725.pdf"
+   ],
+   "kind": "lesson"
+  },
+  {
+   "id": "chassis_after_suspension",
+   "source": "off-road",
+   "title": "The chassis is sized for what the suspension lets through",
+   "numbers": [
+    "Trophy truck: 4130 chromoly tube frame (P [2]); Spec Trophy Truck 2 in DOM cell, 1.75 in fore and aft, 1/8 in wall (P [3])",
+    "Spring stack sends the hit into the mount (P [7])",
+    "Attach-node design load = peak g x weight: Scout 428 N linear vs 233 N TPU two-step at 15 mm; Overseer 1305 N vs 711 N (C)"
+   ],
+   "carries_over": "This is where the weight goes: every node, rod and mount above the springs is sized for the peak force. The two-step curve cuts that force by about 46 % against linear springs (C), so the light design is the efficient one, not the one with the lightest spring.",
+   "doesnt": "",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Trophy_truck",
+    "https://www.hagerty.com/media/?p=197684",
+    "https://www.holley.com/blog/post/off-road_springs_and_shocks_smart_setups_for_great_performance/"
+   ],
+   "kind": "lesson"
+  },
+  {
+   "id": "drops_and_g",
+   "source": "all",
+   "title": "Drop heights survived and design g",
+   "numbers": [
+    "Monster Jam: 30 ft jumps (P [8]); highest ramp jump 34 ft, 2020 (P [9])",
+    "FAR 23.725 limit drop h = 3.6 (W/S)^0.5 in, 9.2 to 18.7 in (P [13]) = 2.14 to 3.05 m/s (C); light aircraft 2.12 to 3.05 m/s (P [14])",
+    "Reserve energy 1.44 x the limit drop energy, lift factor 1 (FAR 23.727, P [14])",
+    "Bell 205A skid: about 8 ft/s sink, 10.6 in of travel (P [18]) = a 0.30 m drop (C), about 1.6 g at 70 % (C)",
+    "Monster Jam if it landed flat: about 15 g at eta 0.8 (C); no published design g for desert trucks found"
+   ],
+   "carries_over": "Our 30 cm drop (2.43 m/s) is a light aircraft's certification drop and a Bell 205A's sink rate. Adopt FAR 23's reserve case: 1.44 x E without the core touching (DEFAULT).",
+   "doesnt": "Aircraft assume wing lift carries up to 2/3 of the weight in the drop (P [13]); our thrust over 20 mm of stroke is a small term (C).",
+   "sources": [
+    "https://www.monsterjam.com/wp-content/uploads/2023/12/Monster-Jam-Monster-Shocks-ENGLISH.pdf",
+    "https://en.wikipedia.org/wiki/Monster_truck",
+    "https://www.govinfo.gov/content/pkg/CFR-2010-title14-vol1/pdf/CFR-2010-title14-vol1-sec23-725.pdf",
+    "https://yadda.icm.edu.pl/baztech/element/bwmeta1.element.baztech-article-BSW4-0021-0014/c/Wolejsza_state_PIL_181_2005.pdf",
+    "https://patents.google.com/patent/US3716208"
+   ],
+   "kind": "lesson"
+  },
+  {
+   "id": "solid_spring_gear",
+   "source": "aircraft",
+   "title": "Leaf-spring, rubber-donut and bungee gear",
+   "numbers": [
+    "Spring-steel legs: one-piece, low drag, maintenance-free; 37-40 lb a pair bare; too soft risks a prop strike (P [19], 1979)",
+    "Mooney rubber donut stacks: harden with age, then the hit passes into the wing structure; heavy models fail in 1-2 years, light ones last about 10 (P [21], 2020)",
+    "Bungee rings: hundreds of pounds of force, ounces of weight; AD replacement every 500 h or 3 years; overstress breaks strands (P [20], 2007)",
+    "Solid springs: simpler, more reliable, cheaper; weight penalty negligible on small utility aircraft (P [17])"
+   ],
+   "carries_over": "At small size the simple solid spring wins on weight. Our carbon rods are spring-steel legs (light, no damping, bounce); TPU is the rubber donut (ages: print the date on each pad and replace on a schedule); bands are bungees (replace on a schedule).",
+   "doesnt": "",
+   "sources": [
+    "https://www.eaa.org/eaa/aircraft-building/BuilderResources/while-youre-building/building-articles/landing-gear-wheels-and-brakes/spring-steel-landing-gears",
+    "https://planeandpilotmag.com/where-the-rubber-meets-the-load/",
+    "https://www.aopa.org/news-and-media/all-news/2007/february/01/airframe-and-powerplant-(2)",
+    "https://www.globalspec.com/reference/21949/203279/chapter-5-shock-absorber-design"
+   ],
+   "kind": "lesson"
+  },
+  {
+   "id": "helicopter_skid",
+   "source": "helicopter",
+   "title": "Skid gear: elastic for landings, plastic for crashes",
+   "numbers": [
+    "Elastic cross tubes return the energy and bounce; a liquid spring was added for rebound damping (P [18], Bell 1973)",
+    "Then the cross tube yields at a near-constant load for a crash, after the liquid spring bottoms at about 10.6 in (P [18])"
+   ],
+   "carries_over": "Two layers of protection: a sprung, damped stroke for every landing, and a cheap part that yields at a set force for the one that goes past it. This is the repo's breaks-in-the-right-order rule with a number on it.",
+   "doesnt": "Yielding metal tubes: carbon breaks instead of yielding; the yielding part is a printed crush insert.",
+   "sources": [
+    "https://patents.google.com/patent/US3716208"
+   ],
+   "kind": "lesson"
+  },
+  {
+   "id": "long_arms",
+   "source": "off-road",
+   "title": "Long arms and four-links",
+   "numbers": [
+    "A-arms, four-links, radius arms, swing arms (P [1]); long front arms keep the wheel from tucking at full bump (P [3]); four-links on monster trucks (P [9])"
+   ],
+   "carries_over": "Motion ratio: a trailing rod with the pad at its middle gives 2 x the pad's stroke at the contact, and its arc follows forward drift.",
+   "doesnt": "They exist to hold a tyre's camber and carry drive and braking; we have no tyre (suspension_layouts.md ranked them low for joints).",
+   "sources": [
+    "https://off-road.com/trucks-4x4/suspension-savvy-18800.html",
+    "https://www.hagerty.com/media/?p=197684",
+    "https://en.wikipedia.org/wiki/Monster_truck"
+   ],
+   "kind": "lesson"
+  },
+  {
+   "id": "two_step_pad",
+   "title": "Two-step TPU pad: honeycomb main + stiff stop",
+   "build": "At each attach node, a TPU 95A honeycomb main pad and, beside it inside the same cup, a stiffer TPU stop (denser cells or solid ribs) that touches at 84 % of the stroke with 3.9 x the main pad's force (C, best for the E shape). One print with two cell densities, or two parts.",
+   "curve": "flat F1 to the stop, then about 4 x F1 (ideal: 80 % and 4 x)",
+   "g": "25.1 / 18.8 g ideal, 30.9 / 23.2 g with an E shape (15 / 20 mm, C)",
+   "mass": "About the same TPU as one pad sized for the corner: 7.5 g Scout, 23 g Overseer for 4 corners (springs.md, E)",
+   "bounce": "TPU returns part of it; measure (E: half or less)",
+   "test": "Drop rig, 30 cm flat and 30 deg corner: peak g, stroke used, bounce height; quasi-static and drop force-stroke; 100 landings for drift",
+   "rank": 1,
+   "sources": [
+    "https://www.vividracing.com/off-road-inch-hydraulic-bump-stop-inch-shaft-inch-travel-radflo-suspension-p-152492155.html",
+    "https://accutuneoffroad.com/byass-shocks-part-i/",
+    "https://yadda.icm.edu.pl/baztech/element/bwmeta1.element.baztech-article-BSW4-0021-0014/c/Wolejsza_state_PIL_181_2005.pdf",
+    "https://research-information.bris.ac.uk/ws/files/183973872/1_s2.0_S0264127518308256_main.pdf"
+   ],
+   "kind": "candidate",
+   "from": "trophy truck coilover + bypass + hydraulic bump stop; two-stage oleo"
+  },
+  {
+   "id": "graded_cells",
+   "title": "Graded cells: the printed metering pin",
+   "build": "Grade the honeycomb wall thickness along the pad height so each step stays flat: thinner first rows, thicker last rows, to cancel the plateau's rise and the rate stiffening.",
+   "curve": "flatter steps (eta toward 0.85, E)",
+   "g": "toward the ideal two-step numbers",
+   "mass": "same as the pad",
+   "bounce": "as the pad",
+   "test": "Print 3 gradings, quasi-static plus drop curves, pick the flattest",
+   "rank": 2,
+   "sources": [
+    "https://patents.google.com/patent/US2655232A/en",
+    "https://research-information.bris.ac.uk/ws/files/183973872/1_s2.0_S0264127518308256_main.pdf"
+   ],
+   "kind": "candidate",
+   "from": "metering pin (McDonnell 1953)"
+  },
+  {
+   "id": "crush_fuse",
+   "title": "Crush fuse behind the stop for 1.44 x E",
+   "build": "A single-use PETG honeycomb insert under the stop's seat that crushes at 1.2 x the stop force. It takes the extra 0.44 x corner energy: Scout 0.50 J, Overseer 1.52 J, in about 1.8 mm (C). Replaced in the node after a hard hit.",
+   "curve": "flat yield after the stop",
+   "g": "same as the pad up to E; the fuse caps the force at 1.2 x for the reserve case",
+   "mass": "under 1 g a corner (E)",
+   "bounce": "none: it stays crushed",
+   "test": "Crush force spread over 10 prints; the node must survive 1.2 x the stop force",
+   "rank": 3,
+   "sources": [
+    "https://patents.google.com/patent/US3716208",
+    "https://yadda.icm.edu.pl/baztech/element/bwmeta1.element.baztech-article-BSW4-0021-0014/c/Wolejsza_state_PIL_181_2005.pdf"
+   ],
+   "kind": "candidate",
+   "from": "Bell plastic-yield cross tube; FAR 23.727 reserve energy"
+  },
+  {
+   "id": "limit_strap",
+   "title": "Limit strap and soft top-out",
+   "build": "A TPU strap (or a TPU washer on the captive pin) that ends the rebound softly and holds any preload.",
+   "curve": "only on extension",
+   "g": "none",
+   "mass": "under 1 g a corner (E)",
+   "bounce": "cuts the slap at top-out",
+   "test": "With the pad tests: watch the top-out in slow motion",
+   "rank": 4,
+   "sources": [
+    "https://off-road.com/trucks-4x4/suspension-savvy-18800.html",
+    "https://accutuneoffroad.com/byass-shocks-part-i/"
+   ],
+   "kind": "candidate",
+   "from": "limit straps; bypass top-out zone"
+  },
+  {
+   "id": "zoned_friction_strut",
+   "title": "Zoned friction strut",
+   "build": "A ball-ended strut beside the pads: a 3 mm carbon rod sliding in a split PETG or TPU collet, light grip in a ride zone, tight in the bump zone. The pads locate the section; the strut takes only axial load. A TPU strap returns it.",
+   "curve": "flat Coulomb steps (eta about 0.9, E)",
+   "g": "toward the ideal two-step numbers, with almost no bounce",
+   "mass": "about 2 to 3 g a corner with ball ends (E)",
+   "bounce": "almost none (E)",
+   "test": "Friction repeatability over 100 strokes, wear, return to full extension, a 30 deg hit",
+   "rank": 5,
+   "sources": [
+    "https://patents.google.com/patent/US2655232A/en",
+    "https://accutuneoffroad.com/byass-shocks-part-i/",
+    "https://en.wikipedia.org/wiki/Oleo_strut"
+   ],
+   "kind": "candidate",
+   "from": "oleo metering pin; bypass zones"
+  },
+  {
+   "id": "preloaded_band_or_coil",
+   "title": "Preloaded band or coil (bungee gear)",
+   "build": "A latex or TPU band, or a small stock coil, held at half its peak force by the captive pin. Not for TPU pads (compression set).",
+   "curve": "starts at p F_max, rises linearly",
+   "g": "42.3 / 31.7 g at p = 0.5 (C)",
+   "mass": "bands lightest (springs.md); coils heavier",
+   "bounce": "high: add a TPU stop for damping",
+   "test": "Preload loss after 100 landings and a week in sun; bounce height",
+   "rank": 6,
+   "sources": [
+    "https://www.aopa.org/news-and-media/all-news/2007/february/01/airframe-and-powerplant-(2)",
+    "https://www.holley.com/blog/post/off-road_springs_and_shocks_smart_setups_for_great_performance/",
+    "https://solutions.covestro.com/it/highlights/articles/theme/product-technology/mechanical-properties-tpu"
+   ],
+   "kind": "candidate",
+   "from": "Piper Cub bungee; preload 1-2 in"
+  }
+ ]
+}

@@ -1,0 +1,679 @@
+{
+ "key": "head",
+ "name": "head frame",
+ "material": "PCTG",
+ "R_drone_to_print": [
+  [
+   1.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   1.0,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   1.0
+  ]
+ ],
+ "print_down_drone": [
+  0.0,
+  0.0,
+  -1.0
+ ],
+ "build": "+z",
+ "support": "sock HB",
+ "supports_extra": {},
+ "regions": {
+  "sock HB": "regions/r00.stl",
+  "sock HB:mouth": "regions/r01.stl",
+  "sock HB:floor": "regions/r02.stl",
+  "sock HL": "regions/r03.stl",
+  "sock HL:mouth": "regions/r04.stl",
+  "sock HL:floor": "regions/r05.stl",
+  "sock HR": "regions/r06.stl",
+  "sock HR:mouth": "regions/r07.stl",
+  "sock HR:floor": "regions/r08.stl",
+  "servo": "regions/r09.stl",
+  "journal": "regions/r10.stl"
+ },
+ "cases": [
+  {
+   "name": "crash 35 g dir (+0.00 +0.00 +1.00) on UT0-UT2-UT4-UT6",
+   "cls": "crash",
+   "support": "default",
+   "score": 287.8,
+   "pieces": [
+    [
+     "sock HL",
+     [
+      -70.2159,
+      5.9759,
+      7.4548
+     ]
+    ],
+    [
+     "sock HL:mouth",
+     [
+      -1.5074,
+      -0.0621,
+      -10.5146
+     ]
+    ],
+    [
+     "sock HL:floor",
+     [
+      1.5074,
+      0.0621,
+      10.5146
+     ]
+    ],
+    [
+     "sock HR",
+     [
+      -70.2308,
+      -5.9804,
+      7.4635
+     ]
+    ],
+    [
+     "sock HR:mouth",
+     [
+      -1.5007,
+      0.0447,
+      -10.4783
+     ]
+    ],
+    [
+     "sock HR:floor",
+     [
+      1.5007,
+      -0.0447,
+      10.4783
+     ]
+    ],
+    [
+     "servo",
+     [
+      0.0,
+      0.0,
+      11.9503
+     ]
+    ],
+    [
+     "journal",
+     [
+      0.0,
+      0.0,
+      8.8601
+     ]
+    ]
+   ],
+   "accel": [
+    0.0,
+    0.0,
+    35.0
+   ]
+  },
+  {
+   "name": "crash 35 g dir (+0.00 +0.00 -1.00) on UB3-UB1-UB5-UB7-UB6-UB4-UB2-UB0",
+   "cls": "crash",
+   "support": "default",
+   "score": 287.8,
+   "pieces": [
+    [
+     "sock HL",
+     [
+      70.2159,
+      -5.9759,
+      -7.4548
+     ]
+    ],
+    [
+     "sock HL:mouth",
+     [
+      1.5074,
+      0.0621,
+      10.5146
+     ]
+    ],
+    [
+     "sock HL:floor",
+     [
+      -1.5074,
+      -0.0621,
+      -10.5146
+     ]
+    ],
+    [
+     "sock HR",
+     [
+      70.2308,
+      5.9804,
+      -7.4635
+     ]
+    ],
+    [
+     "sock HR:mouth",
+     [
+      1.5007,
+      -0.0447,
+      10.4783
+     ]
+    ],
+    [
+     "sock HR:floor",
+     [
+      -1.5007,
+      0.0447,
+      -10.4783
+     ]
+    ],
+    [
+     "servo",
+     [
+      0.0,
+      0.0,
+      -11.9503
+     ]
+    ],
+    [
+     "journal",
+     [
+      0.0,
+      0.0,
+      -8.8601
+     ]
+    ]
+   ],
+   "accel": [
+    0.0,
+    0.0,
+    -35.0
+   ]
+  },
+  {
+   "name": "corner hit 35 g on UB5 alone, dir (+0.00 -0.92 -0.38)",
+   "cls": "crash",
+   "support": "default",
+   "score": 149.3,
+   "pieces": [
+    [
+     "sock HL",
+     [
+      -18.3796,
+      2.0821,
+      2.5742
+     ]
+    ],
+    [
+     "sock HL:mouth",
+     [
+      -0.0362,
+      2.5388,
+      -1.7765
+     ]
+    ],
+    [
+     "sock HL:floor",
+     [
+      0.0362,
+      -2.5388,
+      1.7765
+     ]
+    ],
+    [
+     "sock HR",
+     [
+      72.1038,
+      6.6557,
+      -8.2816
+     ]
+    ],
+    [
+     "sock HR:mouth",
+     [
+      1.1863,
+      2.4979,
+      9.803
+     ]
+    ],
+    [
+     "sock HR:floor",
+     [
+      -1.1863,
+      -2.4979,
+      -9.803
+     ]
+    ],
+    [
+     "servo",
+     [
+      0.0214,
+      -11.042,
+      -4.5698
+     ]
+    ],
+    [
+     "journal",
+     [
+      0.0158,
+      -8.1867,
+      -3.3881
+     ]
+    ]
+   ],
+   "accel": [
+    0.0626,
+    -32.3398,
+    -13.3841
+   ]
+  },
+  {
+   "name": "corner hit 35 g on UB1 alone, dir (+0.00 +0.92 -0.38)",
+   "cls": "crash",
+   "support": "default",
+   "score": 149.2,
+   "pieces": [
+    [
+     "sock HL",
+     [
+      72.067,
+      -6.6515,
+      -8.2751
+     ]
+    ],
+    [
+     "sock HL:mouth",
+     [
+      1.1881,
+      -2.492,
+      9.812
+     ]
+    ],
+    [
+     "sock HL:floor",
+     [
+      -1.1881,
+      2.492,
+      -9.812
+     ]
+    ],
+    [
+     "sock HR",
+     [
+      -18.4298,
+      -2.0853,
+      2.577
+     ]
+    ],
+    [
+     "sock HR:mouth",
+     [
+      -0.0398,
+      -2.5328,
+      -1.7985
+     ]
+    ],
+    [
+     "sock HR:floor",
+     [
+      0.0398,
+      2.5328,
+      1.7985
+     ]
+    ],
+    [
+     "servo",
+     [
+      0.0213,
+      11.0451,
+      -4.5624
+     ]
+    ],
+    [
+     "journal",
+     [
+      0.0158,
+      8.189,
+      -3.3827
+     ]
+    ]
+   ],
+   "accel": [
+    0.0625,
+    32.3488,
+    -13.3624
+   ]
+  },
+  {
+   "name": "corner hit 35 g on UB7 alone, dir (+0.94 +0.00 -0.34)",
+   "cls": "crash",
+   "support": "default",
+   "score": 137.6,
+   "pieces": [
+    [
+     "sock HL",
+     [
+      28.0239,
+      -2.3886,
+      -3.1709
+     ]
+    ],
+    [
+     "sock HL:mouth",
+     [
+      0.4585,
+      0.018,
+      3.1987
+     ]
+    ],
+    [
+     "sock HL:floor",
+     [
+      -0.4585,
+      -0.018,
+      -3.1987
+     ]
+    ],
+    [
+     "sock HR",
+     [
+      28.0252,
+      2.3876,
+      -3.1739
+     ]
+    ],
+    [
+     "sock HR:mouth",
+     [
+      0.4568,
+      -0.0246,
+      3.1831
+     ]
+    ],
+    [
+     "sock HR:floor",
+     [
+      -0.4568,
+      0.0246,
+      -3.1831
+     ]
+    ],
+    [
+     "servo",
+     [
+      11.259,
+      0.0092,
+      -4.0055
+     ]
+    ],
+    [
+     "journal",
+     [
+      8.3476,
+      0.0068,
+      -2.9697
+     ]
+    ]
+   ],
+   "accel": [
+    32.9754,
+    0.027,
+    -11.7313
+   ]
+  },
+  {
+   "name": "corner hit 35 g on UT2 alone, dir (-0.68 +0.68 +0.29)",
+   "cls": "crash",
+   "support": "default",
+   "score": 132.8,
+   "pieces": [
+    [
+     "sock HL",
+     [
+      9.9683,
+      -1.2264,
+      -1.3759
+     ]
+    ],
+    [
+     "sock HL:mouth",
+     [
+      0.0532,
+      -1.8641,
+      1.4909
+     ]
+    ],
+    [
+     "sock HL:floor",
+     [
+      -0.0532,
+      1.8641,
+      -1.4909
+     ]
+    ],
+    [
+     "sock HR",
+     [
+      -56.5291,
+      -5.1935,
+      6.6026
+     ]
+    ],
+    [
+     "sock HR:mouth",
+     [
+      -0.8456,
+      -1.8287,
+      -7.0167
+     ]
+    ],
+    [
+     "sock HR:floor",
+     [
+      0.8456,
+      1.8287,
+      7.0167
+     ]
+    ],
+    [
+     "servo",
+     [
+      -8.0876,
+      8.1086,
+      3.4132
+     ]
+    ],
+    [
+     "journal",
+     [
+      -5.9963,
+      6.0119,
+      2.5306
+     ]
+    ]
+   ],
+   "accel": [
+    -23.687,
+    23.7485,
+    9.9967
+   ]
+  },
+  {
+   "name": "corner hit 35 g on UT4 alone, dir (-0.68 -0.68 +0.29)",
+   "cls": "crash",
+   "support": "default",
+   "score": 132.7,
+   "pieces": [
+    [
+     "sock HL",
+     [
+      -56.4609,
+      5.1875,
+      6.5919
+     ]
+    ],
+    [
+     "sock HL:mouth",
+     [
+      -0.8463,
+      1.828,
+      -7.0209
+     ]
+    ],
+    [
+     "sock HL:floor",
+     [
+      0.8463,
+      -1.828,
+      7.0209
+     ]
+    ],
+    [
+     "sock HR",
+     [
+      9.8636,
+      1.2172,
+      -1.3611
+     ]
+    ],
+    [
+     "sock HR:mouth",
+     [
+      0.0532,
+      1.8634,
+      1.4907
+     ]
+    ],
+    [
+     "sock HR:floor",
+     [
+      -0.0532,
+      -1.8634,
+      -1.4907
+     ]
+    ],
+    [
+     "servo",
+     [
+      -8.094,
+      -8.1012,
+      3.4159
+     ]
+    ],
+    [
+     "journal",
+     [
+      -6.001,
+      -6.0063,
+      2.5326
+     ]
+    ]
+   ],
+   "accel": [
+    -23.7056,
+    -23.7266,
+    10.0045
+   ]
+  },
+  {
+   "name": "corner hit 35 g on UB6 alone, dir (+0.68 -0.68 -0.28)",
+   "cls": "crash",
+   "support": "default",
+   "score": 132.3,
+   "pieces": [
+    [
+     "sock HL",
+     [
+      -10.1339,
+      1.2399,
+      1.3921
+     ]
+    ],
+    [
+     "sock HL:mouth",
+     [
+      -0.0576,
+      1.8608,
+      -1.5197
+     ]
+    ],
+    [
+     "sock HL:floor",
+     [
+      0.0576,
+      -1.8608,
+      1.5197
+     ]
+    ],
+    [
+     "sock HR",
+     [
+      56.2496,
+      5.1691,
+      -6.5726
+     ]
+    ],
+    [
+     "sock HR:mouth",
+     [
+      0.8397,
+      1.8257,
+      6.9735
+     ]
+    ],
+    [
+     "sock HR:floor",
+     [
+      -0.8397,
+      -1.8257,
+      -6.9735
+     ]
+    ],
+    [
+     "servo",
+     [
+      8.1183,
+      -8.0947,
+      -3.3733
+     ]
+    ],
+    [
+     "journal",
+     [
+      6.019,
+      -6.0015,
+      -2.501
+     ]
+    ]
+   ],
+   "accel": [
+    23.7768,
+    -23.7077,
+    -9.8797
+   ]
+  }
+ ],
+ "notes": [
+  "head v2 (mounts.head): held at the boom socket; the truss rods' ends at HL / HR, the SG90 with half the camera, cradle and horn on its skin (floor, ear bosses), the other half on the idler's journal; the cradle, camera and horn swept through the nod (-20.0, 45.0) kept out",
+  "3 finished sockets (design.py socket_finish) cut: bore, teardrop, lead-in, vent",
+  "2 screws: head room and driver path kept out (design.py's screw list)"
+ ],
+ "bumper": null,
+ "drawn_mm3": 5871.4,
+ "env_mm3": 69135.0,
+ "v4": true,
+ "drawn_net_mm3": 5119.7,
+ "room_mm3": 47769.6,
+ "centre": false,
+ "pair": false,
+ "wall_min": 2.6,
+ "ring_min": 2.6,
+ "v5": true,
+ "orig_mm3": 8901.7,
+ "ref_mm3": 9139.1
+}

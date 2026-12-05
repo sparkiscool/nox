@@ -14,6 +14,10 @@ Every number is F (frame model, quasi-static, single event: no fatigue, no dampi
 as the frame json has them, the print orientations from the assembly's meshes.
 
     python3 duet/tests/landing.py <frame.json> <assembly.json> [--sock 1.0] [--out results.json]
+
+--model v2 [--qs-only] runs the model picked in duet/LANDING_MODEL.md (REDO item 1, 4 Dec) instead: the same cases screened
+on the v2 capacities (glue 6 MPa, impact rate 1.2), then a dynamic solve with damping on the governing cases
+(duet/tests/landing_model.py run_v2). The default stays v1 until Spark switches it.
 """
 import os
 for _v in ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "MKL_NUM_THREADS"):
@@ -93,7 +97,22 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("frame"); ap.add_argument("assembly")
     ap.add_argument("--sock", type=float, default=1.0); ap.add_argument("--out")
+    ap.add_argument("--model", choices=("v1", "v2"), default="v1",
+                    help="v1 (default): today's QS node-only check; v2: duet/LANDING_MODEL.md's pick (QS screen on the v2 "
+                         "capacities, then the dynamic solve on the governing cases; about 10 to 30 min a drone)")
+    ap.add_argument("--qs-only", action="store_true", help="with --model v2: the QS screen alone (about 1 min)")
     a = ap.parse_args()
+    if a.model == "v2":
+        import landing_model as LM
+        r = LM.run_v2(model(a.frame, a.assembly, a.sock), dyn=not a.qs_only)
+        r.update(frame=a.frame, sock=a.sock)
+        if a.out:
+            json.dump(r, open(a.out, "w"), indent=1, default=float)
+        s = r["summary"]
+        print(f"landing ({s['model']}, F, sockets x{a.sock}): worst {s['worst_cm']} cm ({s['worst_case']}; {s['worst_fail']}), "
+              f"flat {s['flat_cm']}, tilt20 min {s['tilt20_min_cm']}, corner min {s['corner_min_cm']}, one foot 30 min "
+              f"{s['one_foot30_min_cm']}; QS screen {s['qs_screen_worst_cm']}; mass {r['mass_g']} g")
+        return
     r = run(model(a.frame, a.assembly, a.sock))
     r.update(frame=a.frame, sock=a.sock)
     if a.out:

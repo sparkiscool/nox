@@ -1,0 +1,70 @@
+{
+ "part": "M1",
+ "name": "node M1",
+ "pas": "pass5",
+ "smoke": true,
+ "interface_bound": true,
+ "h": 1.1,
+ "backend": "direct",
+ "caps": {
+  "min_stage": 2,
+  "max_stage": 2,
+  "hold_stage": 2
+ },
+ "time_limit_s": 14400,
+ "gen_cm3": 0.15,
+ "setup_hash": "608c9a7d70ae",
+ "fmm_path": "scipy_edt_fallback",
+ "factor": "splu (scipy; pypardiso not installed)",
+ "print_down_drone": [
+  0.564,
+  0.542,
+  -0.623
+ ],
+ "status": null,
+ "fail": null,
+ "engine_solid_ok": true,
+ "mass_topo_g": 2.75,
+ "mass_drawn_g": 2.07,
+ "mass_engine_g": 2.8,
+ "worst_topo": 0.055,
+ "worst_topo_case": "corner hit 35 g on UB1 alone, dir (+0.00 +0.92 -0.38)",
+ "worst_drawn": 0.06,
+ "worst_drawn_case": "corner hit 35 g on UB1 alone, dir (+0.00 +0.92 -0.38)",
+ "worst_ref": 0.066,
+ "mass_ref_g": 2.76,
+ "total_s": 381,
+ "peak_gb": 0.962468,
+ "iterations": 0,
+ "gate": {
+  "gate": {
+   "ok": true,
+   "line": "/home/user/nox/.claude/worktrees/agent-a67d740a32fdac20b/runs/duet_scout_topo/M1/pass5_smoke/M1_print.stl PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [923.7], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 0, 'ok': True}"
+  },
+  "wall2": {
+   "ok": true,
+   "line": "/home/user/nox/.claude/worktrees/agent-a67d740a32fdac20b/runs/duet_scout_topo/M1/pass5_smoke/M1_print.stl PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [744.0], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 0, 'ok': True}"
+  }
+ },
+ "gate_engine_file": "the print file",
+ "export_pose": "bed_mirror",
+ "print_extent_mm": [
+  26.6,
+  20.6,
+  22.5
+ ],
+ "bed_square_mm": 25.1,
+ "bed_turn_deg": 54.0,
+ "accepted": true,
+ "gate_mirror": {
+  "gate": {
+   "ok": true,
+   "line": "/home/user/nox/.claude/worktrees/agent-a67d740a32fdac20b/runs/duet_scout_topo/M1/pass5_smoke/M1_print_mirror.stl PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [923.9], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 0, 'ok': True}"
+  },
+  "wall2": {
+   "ok": true,
+   "line": "/home/user/nox/.claude/worktrees/agent-a67d740a32fdac20b/runs/duet_scout_topo/M1/pass5_smoke/M1_print_mirror.stl PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [744.9], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 0, 'ok': True}"
+  }
+ },
+ "accept_fail": []
+}

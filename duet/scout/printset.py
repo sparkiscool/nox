@@ -24,6 +24,21 @@ from duet.viewer.render_png import mesh_png                      # noqa: E402
 
 OUT = os.path.join(HERE, "print")
 BED = 180.0
+
+
+def bed_square(m):
+    """(3 Dec, step 23's core 181.9 long) the smallest square that holds the part's footprint over turns about z (0 to 90 deg in 0.5
+    steps; the slicer turns a part on the plate): (side mm, turn deg). A part fits when that side and its height are <= BED"""
+    from scipy.spatial import ConvexHull
+    p = np.asarray(m.vertices, float)[:, :2]
+    h = p[ConvexHull(p).vertices]
+    best = (1e9, 0.0)
+    for a in np.arange(0.0, 90.01, 0.5):
+        r = np.radians(a); q = h @ np.array([[np.cos(r), np.sin(r)], [-np.sin(r), np.cos(r)]])
+        side = float(max(q.max(0) - q.min(0)))
+        if side < best[0] - 1e-9:
+            best = (side, float(a))
+    return round(best[0], 1), best[1]
 NAMES = {"pctg": "PCTG", "pctg_cf": "PCTG-CF", "tpu_foam": "foaming TPU", "tpu": "TPU"}
 
 
@@ -112,7 +127,8 @@ def main(argv=None):
                          material=NAMES.get(mat, mat), material_key=mat,
                          grams=round(p["mass_g"], 2) if dome else round(vol * rho, 2),
                          infill=f'gyroid {dome["rho"] * 100:.0f} %, {dome.get("walls", 1)} wall' if dome else "solid", support_g_E=round(sup * rho, 2),
-                         time_min_E=round(tmin, 0), size_mm=ext, fits=bool(max(ext[:2]) <= BED and ext[2] <= BED),
+                         time_min_E=round(tmin, 0), size_mm=ext, fits=bool(bed_square(m)[0] <= BED and ext[2] <= BED),
+                         bed_turn_deg=bed_square(m)[1],
                          bed_contact_mm2=round(float(area), 0), down=[round(float(x), 3) for x in (down or n)],
                          from_mesh=os.path.relpath(runf or fix(p["mesh"]), ROOT), sha=sha(f)))
         png = mesh_png(f, view=(1, -1.3, 0.9), px=240)

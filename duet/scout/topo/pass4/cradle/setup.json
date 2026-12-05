@@ -1,0 +1,199 @@
+{
+ "key": "cradle",
+ "name": "camera cradle",
+ "material": "PCTG",
+ "R_drone_to_print": [
+  [
+   0.0,
+   0.0,
+   -1.0
+  ],
+  [
+   0.0,
+   1.0,
+   0.0
+  ],
+  [
+   1.0,
+   0.0,
+   0.0
+  ]
+ ],
+ "print_down_drone": [
+  -1.0,
+  0.0,
+  0.0
+ ],
+ "build": "+z",
+ "support": "hold",
+ "supports_extra": {},
+ "regions": {
+  "camera": "regions/r00.stl",
+  "hold": "regions/r01.stl"
+ },
+ "cases": [
+  {
+   "name": "crash 35 g +x: the camera on the cradle",
+   "cls": "crash",
+   "support": "default",
+   "score": 0,
+   "pieces": [
+    [
+     "camera",
+     [
+      0.0,
+      0.0,
+      15.4507
+     ]
+    ]
+   ],
+   "accel": [
+    0.0,
+    0.0,
+    35.0
+   ]
+  },
+  {
+   "name": "crash 35 g -x: the camera on the cradle",
+   "cls": "crash",
+   "support": "default",
+   "score": 0,
+   "pieces": [
+    [
+     "camera",
+     [
+      0.0,
+      0.0,
+      -15.4507
+     ]
+    ]
+   ],
+   "accel": [
+    0.0,
+    0.0,
+    -35.0
+   ]
+  },
+  {
+   "name": "crash 35 g +y: the camera on the cradle",
+   "cls": "crash",
+   "support": "default",
+   "score": 0,
+   "pieces": [
+    [
+     "camera",
+     [
+      0.0,
+      15.4507,
+      0.0
+     ]
+    ]
+   ],
+   "accel": [
+    0.0,
+    35.0,
+    0.0
+   ]
+  },
+  {
+   "name": "crash 35 g -y: the camera on the cradle",
+   "cls": "crash",
+   "support": "default",
+   "score": 0,
+   "pieces": [
+    [
+     "camera",
+     [
+      0.0,
+      -15.4507,
+      0.0
+     ]
+    ]
+   ],
+   "accel": [
+    0.0,
+    -35.0,
+    0.0
+   ]
+  },
+  {
+   "name": "crash 35 g +z: the camera on the cradle",
+   "cls": "crash",
+   "support": "default",
+   "score": 0,
+   "pieces": [
+    [
+     "camera",
+     [
+      -15.4507,
+      0.0,
+      0.0
+     ]
+    ]
+   ],
+   "accel": [
+    -35.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "crash 35 g -z: the camera on the cradle",
+   "cls": "crash",
+   "support": "default",
+   "score": 0,
+   "pieces": [
+    [
+     "camera",
+     [
+      15.4507,
+      0.0,
+      0.0
+     ]
+    ]
+   ],
+   "accel": [
+    35.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "nod hard stop: SG90 stall 0.18 Nm into the stop + 6 g",
+   "cls": "misuse",
+   "support": "default",
+   "score": 0,
+   "pieces": [
+    [
+     "camera",
+     [
+      -10.2276,
+      0.0,
+      0.0
+     ]
+    ]
+   ],
+   "accel": [
+    -6.0,
+    0.0,
+    0.0
+   ]
+  }
+ ],
+ "notes": [
+  "held at the servo horn and the pivot pin; the camera's inertia on its contact skins",
+  "5 screws: head room and driver path kept out (design.py's screw list)"
+ ],
+ "bumper": null,
+ "drawn_mm3": 2010.0,
+ "env_mm3": 100966.4,
+ "v4": true,
+ "drawn_net_mm3": 1996.2,
+ "room_mm3": 47827.3,
+ "centre": false,
+ "pair": false,
+ "wall_min": 2.6,
+ "ring_min": 2.6,
+ "orig_mm3": 5128.7,
+ "ref_mm3": 5157.7
+}

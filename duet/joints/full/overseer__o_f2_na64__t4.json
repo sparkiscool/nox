@@ -1,0 +1,63 @@
+{
+ "drone": "overseer",
+ "geom": "o_f2_na64",
+ "v_min_mps": 1.625,
+ "case": "impact dir (+0.00 +0.00 +1.00) on XT0-XT7-XT4-XT3-XT2-XT5-XT6-XT1",
+ "failure": {
+  "lam": 28.475650214821993,
+  "check": "buckled rod stress",
+  "where": "NA-B7",
+  "util": 1.0000000000000124
+ },
+ "v_mean_mps": 2.026,
+ "corner_v_min_mps": 0.871,
+ "corner_case": "corner hit 35 g on NA alone, dir (+1.00 -0.00 +0.07)",
+ "corner_failure": {
+  "lam": 13.871263797901694,
+  "check": "buckled rod stress",
+  "where": "NA-B7",
+  "util": 1.0000000000000988
+ },
+ "pass_1p5": true,
+ "through": [
+  [
+   {
+    "node": "B7",
+    "end": "j",
+    "pair": [
+     "B6-B7",
+     "B7-B0"
+    ],
+    "bore_mm": 40.0,
+    "was": {
+     "depth_mm": 22.5,
+     "bore_mm": 3.2,
+     "wall_mm": 3.0,
+     "printed_body": "B7",
+     "material": "pctg",
+     "bearing_MPa": 40.0
+    }
+   }
+  ],
+  [
+   {
+    "node": "B7",
+    "end": "i",
+    "pair": [
+     "B6-B7",
+     "B7-B0"
+    ],
+    "bore_mm": 40.0,
+    "was": {
+     "depth_mm": 22.5,
+     "bore_mm": 3.2,
+     "wall_mm": 3.0,
+     "printed_body": "B7",
+     "material": "pctg",
+     "bearing_MPa": 40.0
+    }
+   }
+  ]
+ ],
+ "tag": "F"
+}

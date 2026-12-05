@@ -9,6 +9,22 @@ run its tools, copy what you need into a scratch folder (or import from it read-
 
 Units: mm, g, N, MPa (N/mm2), s. Frame: x forward (nose), y left, z up.
 
+## 0. How a design choice is made (Spark, 4 Dec, standing rule for this build)
+
+Spark: "We need to stop comps comparing one or two structures I thought we are doing research and testing for each design
+choice" and "This includes the shape of the bumpers as well".
+
+- No choice is settled by comparing one or two options. That covers infill, bumper shape, node shapes, guards, layouts,
+  materials, fasteners, topology setups and anything else.
+- Every choice gets real research first: the literature and known practice, cited by name and year, with each number tagged
+  P (paper's measurement), M, C, E or F.
+- Then a broad tested comparison of the serious candidates on the drone's own models: landing.py / landing_s.py, the crash
+  cases, the system checks and the solid gate.
+- The method, the whole field tried (with each one's numbers), the sources and why the pick won are written in the part's
+  NOTES or STUDY file before the pick is used.
+- What only a physical test can settle is said, with the coupon plan that settles it.
+- A DEFAULT taken without that comparison is marked as such and listed for a redo.
+
 ## 1. Assembly manifest (`<drone>.assembly.json`)
 Exactly the repo's `tools/system_check.py` manifest format (read its docstring), so the repo's own tool runs on Duet and
 baseline alike: `parts[]` with name, mesh (STL path, drone frame) or box/cylinder, role (cage | protected | structure |

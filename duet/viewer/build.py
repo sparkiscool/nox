@@ -1442,7 +1442,9 @@ DROPPED = ("Carbon (on your stock)",)                                        # t
 
 
 ELEC = ("Overseer electronics on your mounts", "Overseer fit coupons")      # content_elec.py's cards: their own band near the top
-BUMP = ("V2 bumpers",)                                                       # content_bumpers.py's cards: their own band near the top
+BUMP = ("V2 bumpers", "Bumper shape and infill")                              # content_bumpers.py and content_infill.py: their own band near the top
+NODES = ("Nodes grown round the rods: one node up close",)
+JOINTS = ("Stronger joints for landings",)                                    # content_joints.py: its own band near the top                    # content_node_preview.py: its own band near the top
 
 
 def overnight_block(ov, only=None):
@@ -1453,7 +1455,7 @@ def overnight_block(ov, only=None):
     cards = []
     for g in ov.get("groups") or []:
         t = str(g.get("title", ""))
-        if (not t.startswith(only)) if only else t.startswith(ON_SHOW + DROPPED + ELEC + BUMP): continue
+        if (not t.startswith(only)) if only else t.startswith(ON_SHOW + DROPPED + ELEC + BUMP + NODES + JOINTS): continue
         hs = g.get("headers") or []
         rows = "".join("<tr>" + "".join(f'<td data-l="{T(hs[i] if i < len(hs) else "")}">{("<b>" + T(str(c)) + "</b>") if i == 0 else T(str(c))}</td>'
                                         for i, c in enumerate(r)) + "</tr>" for r in g.get("rows") or [])
@@ -1861,6 +1863,287 @@ def dome_info(drone, man, L, files=None):
                    "a model of the slicer's walls, skins and gyroid, not a scan."}
 
 
+# ---------------------------------------------------------------- V2 bumpers up close (Spark 4 Dec: "I don't see it in the
+# domes section"): each drone's V2 bumpers (Scout S2, Overseer OS1) from their print files in duet/bumpers/print_v2, one data
+# file per ring (foot, top), drawn as saved (crown up, the bed at z = 0), whole or cut on y = 0 with what the slicer lays down
+# (domecut.bumper: walls, skins, the solid modifier, the honeycomb by zone) and, on the Overseer, the captured PCTG plate.
+BUMP_DIR = os.path.join(REPO, "duet", "bumpers", "print_v2")
+BUMP_VERSION = 1                                        # bump when domecut.bumper or the budget changes, so the cache is rebuilt
+BUMP_PARTS = ("whole", "half", "wall", "skin", "solid", "plate", "plate_half", "plate_cut")
+BUMP_NEED = ("whole", "half", "wall", "skin", "solid")  # a bumper file without these cannot show it or its cut face
+RING_NAME = {"foot": "foot", "top": "top"}
+
+
+def _bv():
+    """duet/bumpers/v2.py's retention numbers (C), or None when it does not import"""
+    try:
+        from duet.bumpers import v2 as BV
+        return BV
+    except Exception:  # noqa: BLE001
+        return None
+
+
+def bumper_set(key):
+    """{"R": the drone's results.json entry, "foot": ring, "top": ring} when every V2 print file of this drone is there: each
+    ring's print file, solid modifier, honeycomb zones [(density, modifier path or None)], plate file, results part"""
+    rf = os.path.join(BUMP_DIR, "results.json")
+    if not os.path.exists(rf): return None
+    R = (json.load(open(rf)).get("drones") or {}).get(key)
+    if not R or not R.get("parts"): return None
+    out = {"R": R}
+    pl = (R["parts"].get("plate") or {}).get("file")
+    pl = os.path.join(REPO, pl) if pl else None
+    for ring in ("foot", "top"):
+        p = R["parts"].get(ring) or {}
+        sp = p.get("spec") or {}
+        if not p.get("file") or sp.get("law") != "hex" or not num(sp.get("rho")): return None
+        f, m, cm = (os.path.join(REPO, x) if x else None for x in (p["file"], p.get("modifier"), p.get("cap_modifier")))
+        if not all(os.path.exists(x) for x in (f, m, cm) if x): return None
+        zones = [(float(sp["rho"]), None)]
+        if cm and num(sp.get("rho_cap")): zones.append((float(sp["rho_cap"]), cm))
+        out[ring] = {"part": p, "spec": sp, "file": f, "solid": m, "zones": zones,
+                     "plate": pl if pl and os.path.exists(pl) and key == "overseer" else None}
+    return out
+
+
+def bumper_hw(key):
+    """the hardware in the print frame as ghost cylinders [x, y, z0, z1, r bottom, r top, "steel" | "brass"] (C, v2.py and
+    v2build.py; the installed node frame + the 0.2 squeeze, so each head or washer sits on the printed shelf or plate)"""
+    BV = _bv()
+    sq = 0.2
+    ins = lambda x: [x, 0.0, -5.7 + sq, sq, 2.3, 2.3, "brass"]              # Ruthex M3 x 5.7, OD 4.6
+    if key == "scout":
+        shelf = BV.SC["shelf_top"] if BV else 2.4; L = BV.SC["screw_L"] if BV else 8.0
+        wd, wt = BV.SC["washer"] if BV else (12.0, 1.0)
+        zh = shelf + wt
+        return [[0.0, 0.0, shelf, zh, wd / 2, wd / 2, "steel"], [0.0, 0.0, zh, zh + 1.65, 2.85, 2.85 * 0.75, "steel"],
+                [0.0, 0.0, zh - L, zh, 1.5, 1.5, "steel"], ins(0.0)]
+    pt = BV.OS["plate_top"] if BV else 6.4; L = BV.OS["screw_L"] if BV else 12.0; sx = BV.OS["screw_x"] if BV else 5.0
+    out = []
+    for x in (sx, -sx):
+        out += [[x, 0.0, pt, pt + 1.65, 2.85, 2.85 * 0.75, "steel"], [x, 0.0, pt - L, pt, 1.5, 1.5, "steel"], ins(x)]
+    return out
+
+
+def _load_stl(path):
+    m = trimesh.load(path, force="mesh", process=True)
+    return np.asarray(m.vertices, np.float64), np.asarray(m.faces, np.int64)
+
+
+def _plate_pose(path):
+    """the Overseer's plate in its bumper's print frame: turned over (bosses down) with its top face on the pocket's top
+    (v2.py OS plate_top, the layer before the pause), as v2build.py draws it installed"""
+    BV = _bv()
+    V, F = _load_stl(path)
+    V = V.copy(); V[:, 2] = (BV.OS["plate_top"] if BV else 6.4) - V[:, 2]
+    return V, F[:, [0, 2, 1]]
+
+
+def _bumper_job(args):
+    """one bumper ring through domecut.bumper, cached on its print files, zones and version"""
+    ring, ck = args
+    if ck and os.path.exists(ck):
+        z = np.load(ck)
+        m = {p: (z[p + "_V"].astype(np.float64), z[p + "_F"].astype(np.int64)) for p in BUMP_PARTS if p + "_V" in z}
+        m.update(json.loads(str(z["meta"])))
+        return m
+    try:
+        from . import domecut as DC
+    except ImportError:                                   # run as a plain script from duet/viewer
+        import domecut as DC
+    V, F = _load_stl(ring["file"])
+    zones = [(r, _load_stl(f) if f else None) for r, f in ring["zones"]]
+    m = DC.bumper(V, F, zones, solid=_load_stl(ring["solid"]) if ring["solid"] else None,
+                  plate=_plate_pose(ring["plate"]) if ring["plate"] else None, **DOME_BUDGET)
+    meta = {k: m[k] for k in ("top", "r", "layers", "areas", "sparse_area", "zone_areas", "sparse")}
+    if ck:
+        os.makedirs(CACHE, exist_ok=True)
+        tmp = ck + ".tmp.npz"
+        np.savez(tmp, meta=json.dumps(meta), **{p + "_V": m[p][0].astype(np.float32) for p in BUMP_PARTS if p in m},
+                 **{p + "_F": m[p][1].astype(np.int32) for p in BUMP_PARTS if p in m})
+        os.replace(tmp, ck)
+    return {**{p: m[p] for p in BUMP_PARTS if p in m}, **meta}
+
+
+def export_bumpers(drone, man, bs, jobs, use_cache):
+    """data/<drone>_dome_<ring>.json, one per ring (foot, top): the V2 bumper as saved for printing, whole and cut, its
+    inside by region and its honeycomb's sparse loops by zone (the page meshes the walls and draws their lines on the cut),
+    the hardware as ghosts. Every bumpered node of the assembly draws its ring's file; mx -1 draws the mirror.
+    -> ({dome key: {"g", "mx", "f", "b"}}, [files], [bumpers not drawn])"""
+    domes = dome_list(man)
+    if not domes: return None
+    pre = drone["key"]
+    for fn in os.listdir(DATA):                            # this build's own earlier dome files: shapes come and go
+        if re.fullmatch(rf"{pre}_dome_\w+\.json|{pre}_domes\.json", fn): os.remove(os.path.join(DATA, fn))
+    shapes, out = {}, {}
+    for k, dp, _, g in domes:
+        ring = "top" if k.startswith("T") else "foot"
+        det = 1 if np.linalg.det(pose_matrix(dp.get("pose"))[:3, :3]) > 0 else -1
+        sh = shapes.setdefault(ring, {"keys": [], "det": det, "col": display_colour(dp.get("color"), "cage")})
+        sh["keys"].append(k); out[k] = {"g": ring, "mx": det * sh["det"]}
+    rings = list(shapes)
+    jobs_in = []
+    for ring in rings:
+        r = bs[ring]
+        files = [r["file"], r["solid"], r["plate"]] + [f for _, f in r["zones"]]
+        ident = [[(f, os.path.getmtime(f), os.path.getsize(f)) for f in files if f], r["zones"], BUMP_VERSION, DOME_BUDGET]
+        key = hashlib.sha1(json.dumps(ident, default=str).encode()).hexdigest()[:20]
+        jobs_in.append((r, os.path.join(CACHE, f"bump{BUMP_VERSION}_{key}.npz") if use_cache else None))
+    if jobs > 1 and len(jobs_in) > 1:
+        from multiprocessing import Pool
+        with Pool(min(jobs, len(jobs_in))) as pool: res = pool.map(_bumper_job, jobs_in, chunksize=1)
+    else:
+        res = [_bumper_job(j) for j in jobs_in]
+    hw = bumper_hw(pre)
+    files, ntri = [], 0
+    for ring, m in zip(rings, res):
+        sh, r = shapes[ring], bs[ring]
+        sp = m["sparse"]
+        data = {"drone": pre, "g": ring, "law": "hex", "keys": sh["keys"], "col": sh["col"], "plate_col": "#f2b134",
+                "fill": sp["zones"][0]["rho"], "walls": 1, "cell": round(sp["zones"][0]["D"], 2), "layers": m["layers"],
+                "top": round(m["top"], 3), "r": round(m["r"], 3), "hw": hw, "plate": "plate" in m,
+                "cut_mm2": {k: round(v, 2) for k, v in m["areas"].items()}, "sparse_mm2": round(m["sparse_area"], 2),
+                "zones_mm2": [{k: round(v, 2) for k, v in z.items()} for z in m["zone_areas"]],
+                "parts": {p: _pack(*m[p]) for p in BUMP_PARTS if p in m and len(m[p][1])},
+                "sparse": {k: v for k, v in sp.items() if k not in ("loops", "zl")}}
+        # each layer's sparse loops as base64 int16 (0.01 mm) with their zones: the page meshes the honeycomb inside them
+        data["sparse"]["L"] = [[b64(np.asarray(lp, "<i2")) for lp in layer] for layer in sp["loops"]]
+        data["sparse"]["Z"] = sp["zl"]
+        ntri += sum(p["nt"] for p in data["parts"].values())
+        fn = os.path.join(DATA, f"{pre}_dome_{ring}.json")
+        with open(fn, "w") as f: json.dump(data, f, separators=(",", ":"))
+        url = f"data/{os.path.basename(fn)}?v=" + hashlib.sha1(open(fn, "rb").read()).hexdigest()[:10]
+        for k in sh["keys"]: out[k].update(f=url, b=os.path.getsize(fn))
+        files.append(fn)
+    log(f"  {pre}_dome_*: {len(out)} V2 bumpers in {len(files)} shapes, {ntri} tris, "
+        f"{sum(os.path.getsize(f) for f in files) / 1024:.0f} KB")
+    return out, files, []
+
+
+def _ring_fill(r):
+    """'30 %' or '20 % (the top 5 mm at 15 %)' for a ring's honeycomb"""
+    sp = r["spec"]
+    t = _pct(float(sp["rho"]))
+    if len(r["zones"]) > 1: t += f" (the top {num(sp.get('cap')):g} mm at {_pct(r['zones'][1][0])})"
+    return t
+
+
+def bumper_answer(key, bs):
+    """Spark asked if the domes are hollow: the one line by the viewer, for this drone's V2 bumpers"""
+    ft, tp = bs["foot"], bs["top"]
+    if _ring_fill(ft) == _ring_fill(tp): fill = _ring_fill(ft)
+    elif ft["spec"]["rho"] == tp["spec"]["rho"] and len(ft["zones"]) > 1:
+        fill = f"{_pct(float(ft['spec']['rho']))} (the feet's top {num(ft['spec'].get('cap')):g} mm at {_pct(ft['zones'][1][0])})"
+    else: fill = f"{_ring_fill(ft)} in the feet and {_ring_fill(tp)} in the tops"
+    held = "solid round the screws and plate" if ft["plate"] else "solid round the screw"
+    return (f"Not hollow. TPU 95A, one wall, a honeycomb inside at {fill}, {held}; a model of what the slicer lays down (E).")
+
+
+def _drops(d):
+    """the feet's drop tests in words: the highest whole and the first broken, with the stroke each used (F)"""
+    ds = sorted(((float(h), v) for h, v in (d or {}).items()), key=lambda x: x[0])
+    ok = [x for x in ds if not x[1].get("broken")]; bad = [x for x in ds if x[1].get("broken")]
+    t = []
+    if ok: t.append(f"a {ok[-1][0]:g} m flat drop uses {ok[-1][1]['stroke_used'] * 100:.0f} % of its stroke, whole")
+    if bad: t.append(f"at {bad[0][0]:g} m rod {bad[0][1].get('member')} breaks, not the foot")
+    return "; ".join(t)
+
+
+def bumper_info(drone, man, L, files, bs):
+    """the panel beside the viewer for the V2 bumpers: per node its form, how it prints, grams, proud, how it is held, the
+    plate, its stroke use in the frame model's worst case and what it survives"""
+    try:
+        from . import domecut as DC
+    except ImportError:
+        import domecut as DC
+    key, R = drone["key"], bs["R"]
+    contacts = (L or {}).get("contacts") or {}
+    rel = (R.get("release_N_E") or {}).get("tau 4 MPa")
+    items, uses = {}, {}
+    for k, dp, npart, g in dome_list(man):
+        ring = "top" if k.startswith("T") else "foot"
+        r = bs[ring]; p, sp = r["part"], r["spec"]
+        Ds = [DC.hex_cell(z) for z, _ in r["zones"]]
+        if sp.get("kind") == "dome":
+            form = (f"Flat dome: an R {num(sp.get('R')):g} crown {p['crown_over_floor_C']:.1f} mm over the floor (C), "
+                    f"{p['size_mm_M'][0]:.1f} mm across (M), on a straight honeycomb core.")
+        else:
+            form = (("Dual-rate column" if len(r["zones"]) > 1 else "Column") +
+                    f": radius {num(sp.get('a')):g}, {p['crown_over_floor_C']:.1f} mm over the floor (C), its top edge rounded"
+                    + (f"; the top {num(sp.get('cap')):g} mm is softer." if len(r["zones"]) > 1 else "."))
+        prints = (f"TPU 95A crown up, no supports: {DC.LAYER:g} mm layers, 1 wall {DC.WIDTH:g} wide, {DC.TOP} top and "
+                  f"{DC.BOTTOM} bottom layers, honeycomb {_pct(r['zones'][0][0])} (a cell {Ds[0]:.1f} mm across, E)")
+        if len(r["zones"]) > 1:
+            prints += (f", the top {num(sp.get('cap')):g} mm (from {num(p.get('z_split_C')):g} mm up) at {_pct(r['zones'][1][0])} "
+                       f"(cells {Ds[1]:.1f} mm, E)")
+        prints += (", solid under the plate (the modifier, 100 %); a pause at 6.6 mm drops the plate in." if r["plate"]
+                   else ", solid round the screw (the modifier, 100 %).")
+        hw = R.get("hardware_g_E")
+        if r["plate"]:
+            plate_g = (R["parts"].get("plate") or {}).get("g_E")
+            mass = (f"{p['part_g_E']:.2f} g fitted (E): TPU {p['tpu_g_E']:.2f} g, plate {plate_g:.2f} g, two screws {hw:.2f} g.")
+            held = ("Two M3 x 12 button heads through the captured plate into two Ruthex M3 inserts in the node (C)."
+                    + (f" Pulled, it lets go at about {rel:.0f} N (E), before the inserts." if rel else ""))
+        else:
+            mass = f"{p['part_g_E']:.2f} g fitted (E): TPU {p['tpu_g_E']:.2f} g, screw and washer {hw:.2f} g."
+            held = ("One M3 x 8 button head through an M3 x 12 x 1 washer into a Ruthex M3 insert in the node (C)."
+                    + (f" Pulled, it lets go at about {rel:.0f} N (E), before the insert." if rel else ""))
+        rows = [["Form", form], ["Prints as", prints], ["Mass", mass],
+                ["Proud", f"{p['proud_over_face_edge_C']:.1f} mm proud of the node face's edge (C)."], ["Held by", held]]
+        if r["plate"]:
+            sz = (R["parts"].get("plate") or {}).get("size_mm_M") or []
+            BV = _bv()
+            pt = f", {BV.OS['plate_t']:g} thick (C)" if BV else ""
+            rows.append(["Plate", (f"A PCTG stadium {sz[0]:g} x {sz[1]:g}{pt} with two bosses under it, {sz[2]:g} mm overall (M); "
+                                   if len(sz) == 3 else "A PCTG stadium with two bosses; ")
+                         + "dropped in at the pause and printed over. Orange in the view."])
+        dl = (L or {}).get("domes", {}).get(f"dome {k}") or {}
+        u = None
+        st = num(p.get("stroke_to_heads_C"))
+        if dl and st is not None and abs(num(dl.get("stroke_mm")) - st) < 0.3:     # the Load view runs this bumper
+            cl = case_label(dl["case"], contacts).replace(f"hit on dome {k}", "hit on it")
+            u = dl["u"]
+            rows.append(["Stroke used", f"{cl}: {_fx(dl.get('travel_mm'))} of {_fx(dl.get('stroke_mm'))} mm ({u * 100:.0f} %)"
+                                        + (f", {_fx(dl.get('force_N'), 0)} N" if u < 0.98 else ", bottomed") + " (F)."])
+        elif st is not None:                               # the Load view still runs a stand-in here: its numbers are not this one's
+            rows.append(["Stroke", f"{st:.1f} mm to the screw head (C). "
+                         + (f"The Load view still runs the stand-in dome ({_fx(dl.get('stroke_mm'))} mm), so its stroke use is "
+                            "not this bumper's yet." if dl else "Not in the Load view yet.")])
+        lf, cf = p.get("landing_cm_F"), p.get("crash_cm_F")
+        if lf:
+            wc = re.sub(r"one foot \S+ tilt (\d+)", r"on one foot tilted \1 deg", str(lf.get("worst_case", "")))
+            sv = f"Landings from {lf['worst']:.1f} cm {wc}, {lf['flat']:.1f} cm flat (F)"
+            dr = _drops(lf.get("drops"))
+            rows.append(["Survives", sv + (f"; {dr}." if dr else ".")])
+        elif cf:
+            rows.append(["Survives", f"Crashes from {cf['worst_cm']:.1f} cm in the worst case, {cf['top_cm']:.1f} cm onto the top (F)."])
+        nl = (L or {}).get("parts", {}).get(f"node {k}") or {}
+        if nl:
+            ck = re.sub(r"\s*\((\S+)\)$", r" at rod \1", str(nl["check"]))
+            rows.append(["Node load", f"{nl['u']:.2f} of its limit ({ck}); the rods into it peak at {nl.get('rods_peak', 0):.2f} (F)."])
+        it = {"name": f"{RING_NAME[ring]} {k}", "node": f"node {k}", "u": u, "rows": rows}
+        fx = (files or {}).get(k)
+        if fx and fx.get("f"): it.update(f=fx["f"], mx=fx["mx"], b=fx["b"])
+        items[k] = it
+        if u is not None: uses[k] = dl
+    nf = sum(1 for k in items if k.startswith("B")); nt = len(items) - nf
+    if key == "scout":
+        lede = [f"Scout S2: a flat hex-core dome under each of the {nf} bottom nodes and a hex column on each of the {nt} "
+                "top corners, one M3 each. One print file a ring."]
+    else:
+        lede = [f"Overseer OS1: a dual-rate hex column under each of the {nf} bottom nodes and a hex column on each of the "
+                f"{nt} top nodes, each on a captured PCTG plate and two M3. One print file a ring."]
+    if uses:
+        k, dl = max(uses.items(), key=lambda kv: kv[1]["u"])
+        cl = case_label(dl["case"], contacts).replace(f"hit on dome {k}", "hit on it")
+        lede.append(f"Hardest worked: {items[k]['name']} uses {dl['u'] * 100:.0f} % of its stroke in the {cl}.")
+    return {"items": items, "order": [k for k, _, _, _ in dome_list(man)], "lede": " ".join(lede), "ans": bumper_answer(key, bs),
+            "law": "hex",
+            "tag": ("E: the inside is a model of what the slicer lays down (walls, skins, the modifiers, the honeycomb), not a "
+                    "scan. Cell flat-to-flat D = 2 x line spacing / density (E, from wall length per area); the honeycomb's "
+                    "turn and offset on the bed are a guess. Grams E, sizes C, landings and stroke F.")}
+
+
 def render(metrics, content, mans, cur_mans, cfg, problems, loads=None):
     srcs = content.get("sources") or []
     srcmap = {}
@@ -1911,6 +2194,8 @@ def render(metrics, content, mans, cur_mans, cfg, problems, loads=None):
     hd["OVERNIGHT"] = overnight_block(content.get("overnight"))
     hd["ELEC"] = overnight_block(content.get("overnight"), only=ELEC)
     hd["BUMP"] = overnight_block(content.get("overnight"), only=BUMP)
+    hd["NODES"] = overnight_block(content.get("overnight"), only=NODES)
+    hd["JOINTS"] = overnight_block(content.get("overnight"), only=JOINTS)
     hd["PARTS"] = "".join(parts_block(d, mans.get(d["key"]), cur_mans.get(d["key"]), dcs.get(d["key"]) or {}) for d in DRONES)
     def wiring_block(drone, dc):
         rows = dc.get("wiring") or []
@@ -1939,6 +2224,25 @@ def render(metrics, content, mans, cur_mans, cfg, problems, loads=None):
     hd["BUILT"] = T(nice_time(time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())))
     hd["DOMEANS"] = T(next((d["domes"].get("ans") for d in cfg["drones"] if d.get("domes")), ""))
     hd["CFG"] = json.dumps(cfg, separators=(",", ":")).replace("</", "<\\/")
+    # Spark 5 Dec: "too much fucking data on that page no data just visuals". Every block keeps its pictures, 3D views, maps and
+    # plots with a short label each; the tables, paragraphs and lists stay in content.json and the NOTES, off the page
+    for k in ("BUMP", "NODES", "JOINTS", "ELEC"):
+        hd[k] = visual_only(hd[k])
+    folds = [("overnight", "Overnight Scout pass", hd["OVERNIGHT"]), ("weight", "Weight", hd["WEIGHT"]), ("shape", "Scout shape", hd["SHAPE"]),
+             ("sensors", "Sensors", hd["SENSORS"]), ("domes", "Old domes", hd["DOMES"]), ("pack", "Battery strap", hd["PACK"]),
+             ("fixes", "Battery swap and motor mounts", hd["FIXES"]), ("coupons", "Fit-test coupons", hd["COUPONS"]),
+             ("merged", "Short rods merged into printed bodies", hd["MERGED"]), ("materials", "Print materials", hd["MATERIALS"]),
+             ("layers", "Print layers", hd["LAYERS"]), ("carbon", "Carbon tubes", hd["CARBON"]),
+             ("changes", "What changed", f'<div class="cols">{hd["CHANGES"]}</div>'),
+             ("innovations", "What is new", f'<div class="inn-grid">{hd["INNOV"]}</div>'),
+             ("decisions", "Calls made along the way", f'<div class="inn-grid">{hd["DECISIONS"]}</div>'),
+             ("size", "Could they be smaller?", hd["SIZE"]), ("wiring", "Wiring", f'<div class="cols">{hd["WIRING"]}</div>')]
+    more = []
+    for fid, title, body in folds:
+        b = visual_only(body)
+        if b.strip():
+            more.append(f'<details class="more" id="{fid}"><summary><span class="mt">{T(title)}</span></summary><div class="mb">{b}</div></details>')
+    hd["MORE"] = "".join(more)
     tpl = open(os.path.join(HERE, "template.html")).read()
     for k, v in hd.items():
         tpl = tpl.replace("{{" + k + "}}", v)
@@ -1947,6 +2251,112 @@ def render(metrics, content, mans, cur_mans, cfg, problems, loads=None):
     tpl = tpl.replace("—", ", ")
     return tpl
 
+
+
+# ---------------------------------------------------------------- visuals only (Spark 5 Dec: "no data just visuals")
+VISUAL = ("img", "svg", "canvas", "video", "picture", "figure")
+RAW = ("style", "script", "template")
+HEADS = ("h2", "h3", "h4", "h5")
+
+
+def short_label(s, words=8):
+    """a short label: the text up to its first full stop, colon, semicolon or bracket, at most `words` words"""
+    s = re.sub(r"\s+", " ", str(s or "")).strip()
+    s = re.split(r"(?<=\w)[.:;](?:\s|$)|\s\(|\s[-\u2013]\s", s)[0].strip()
+    w = s.split()
+    return " ".join(w[:words])
+
+
+def webp_uri(src, quality=82):
+    """a PNG or JPEG data URI re-encoded as WebP, or the same URI when WebP is not smaller"""
+    import io
+    from PIL import Image
+    try:
+        raw = base64.b64decode(src.split(",", 1)[1])
+        im = Image.open(io.BytesIO(raw))
+        im = im.convert("RGBA" if im.mode in ("RGBA", "LA", "P") else "RGB")
+        o = io.BytesIO(); im.save(o, "WEBP", quality=quality, method=6)
+    except Exception:  # noqa: BLE001
+        return src
+    out = "data:image/webp;base64," + base64.b64encode(o.getvalue()).decode()
+    return out if len(out) < len(src) else src
+
+
+def visual_only(frag):
+    """keep a block's pictures (img, svg, canvas, figure, 3D views) and a short label each; drop its paragraphs, tables, lists and
+    loose text. A text block that holds a picture is replaced by the pictures it holds; a card left with no picture goes, title
+    and all; headings and figure captions are cut to a short label"""
+    if not frag or not str(frag).strip():
+        return ""
+    from bs4 import BeautifulSoup, Comment
+    s = BeautifulSoup(str(frag), "html.parser")
+
+    def alive(t):
+        r = t
+        while r.parent is not None: r = r.parent
+        return r is s
+
+    def vis(t):
+        return getattr(t, "name", None) in VISUAL or (hasattr(t, "find") and t.find(VISUAL) is not None)
+
+    def guarded(t):
+        return t.find_parent(("figure", "svg") + RAW) is not None
+
+    for t in s.find_all(["p", "table", "ul", "ol", "dl", "blockquote", "pre", "details"]):
+        if not alive(t) or guarded(t): continue
+        if not vis(t): t.decompose(); continue
+        pics = []
+        for v in t.find_all(VISUAL):
+            a, inner = v.parent, False
+            while a is not None and a is not t:
+                if a.name in VISUAL: inner = True; break
+                a = a.parent
+            if not inner: pics.append(v)
+        w = s.new_tag("div", attrs={"class": "pics"})
+        for v in pics: w.append(v.extract())
+        t.replace_with(w)
+    for st in list(s.find_all(string=True)):
+        if isinstance(st, Comment): st.extract(); continue
+        if not st.strip(): continue
+        if st.find_parent(("figure", "svg", "button", "label", "summary") + HEADS + RAW) is not None: continue
+        st.replace_with("")
+    for t in reversed(s.find_all(True)):
+        if not alive(t) or guarded(t) or t.name in VISUAL + RAW + HEADS or vis(t): continue
+        t.decompose()
+    for h in s.find_all(HEADS):
+        if not alive(h) or guarded(h): continue
+        if h.parent is s:
+            keep = False
+            for sib in h.next_siblings:
+                if getattr(sib, "name", None) in HEADS: break
+                if vis(sib): keep = True; break
+        else:
+            keep = vis(h.parent)
+        lab = short_label(re.split(r",\s*(?=\d)", h.get_text(" "))[0])
+        if keep and lab: h.clear(); h.append(lab)
+        else: h.decompose()
+    for im in s.find_all("img"):                          # pictures as WebP when that is smaller (the page holds under 10 MB)
+        if im.get("src", "").startswith(("data:image/png;base64,", "data:image/jpeg;base64,")): im["src"] = webp_uri(im["src"])
+    for fc in s.find_all("figcaption"):
+        bold = fc.find(("b", "strong"))                   # a print file's caption leads with its name in bold: that is the label
+        txt = bold.get_text(" ") if bold is not None else fc.get_text(" ")
+        lab = short_label(re.split(r",\s", txt)[0], 10)
+        if lab: fc.clear(); fc.append(lab)
+        else: fc.decompose()
+    return str(s)
+
+
+def visible_words(page):
+    """the words a reader sees outside the pictures, labels and controls (the page check holds this low)"""
+    from bs4 import BeautifulSoup
+    s = BeautifulSoup(page, "html.parser")
+    hide = {"tcnote", "undrawn", "lg-du-m", "lg-cu-m", "cdl", "dans", "dinfo"}
+    for t in s.find_all(list(VISUAL + RAW) + list(HEADS) + ["h1", "button", "label", "summary", "nav", "footer", "title", "head"]): t.decompose()
+    for t in s.find_all(True):
+        if t.decomposed: continue
+        cl = set(t.get("class") or [])
+        if t.get("id") in hide or cl & {"lede", "ms", "small"} or t.get("hidden") is not None: t.decompose()
+    return s.get_text(" ").split()
 
 
 # ---------------------------------------------------------------- names (Spark 4 Dec: "lets rename the drones on the artifact page
@@ -1999,23 +2409,50 @@ def check(site=None):
             for v in (d["v"] or {}).values():
                 if v and not os.path.exists(os.path.join(site, v["f"].split("?")[0])): ok = False; log(f"  FAIL cfg points at a missing {v['f']}")
             dm = d.get("domes")
-            if d["v"].get("duet") and not dm: ok = False; log(f"  FAIL {d['k']}: no domes viewer data")
+            v2 = bumper_set(d["k"])                       # a drone with V2 print files must show them (no domes_none skip)
+            if d["v"].get("duet") and not dm and (v2 or not d.get("domes_none")): ok = False; log(f"  FAIL {d['k']}: no domes viewer data")
+            elif not dm: log(f"  ok   {d['k']} domes viewer: none ({d.get('domes_none')})")
             if dm:
-                lost, shapes, nb = [], set(), 0
+                lost, shapes, nb, inside = [], set(), 0, []
                 for k in dm["order"]:
                     it = dm["items"].get(k) or {}
                     fp = os.path.join(site, str(it.get("f", "")).split("?")[0])
                     if not it.get("f") or not os.path.isfile(fp): lost.append(f"{k} (no file)"); continue
                     dd = json.load(open(fp))
-                    gone = [p for p in DOME_NEED if p not in dd.get("parts", {})]
-                    sl = (dd.get("sparse") or {}).get("L") or []
+                    sp = dd.get("sparse") or {}
+                    hexd = dd.get("law") == "hex"
+                    gone = [p for p in (BUMP_NEED if hexd else DOME_NEED) if p not in dd.get("parts", {})]
+                    if hexd and v2 and v2[dd.get("g")]["plate"] and not all(p in dd.get("parts", {}) for p in ("plate", "plate_half", "plate_cut")):
+                        gone.append("plate")
+                    sl = sp.get("L") or []
                     if len(sl) != dd.get("layers") or not any(sl): gone.append("sparse layers")
-                    if any(not (dd.get("sparse") or {}).get(f) for f in ("lh", "w", "s", "q", "bb")): gone.append("sparse fields")
+                    if any(not sp.get(f) for f in ("lh", "w", "q", "bb") + (("zones",) if hexd else ("s",))): gone.append("sparse fields")
+                    if hexd and (len(sp.get("Z") or []) != len(sl) or any(len(a) != len(b) for a, b in zip(sp.get("Z") or [], sl))):
+                        gone.append("sparse zones")
+                    if hexd and k.startswith("T") != (dd.get("g") == "top"): gone.append("ring")
+                    if hexd and not dd.get("hw"): gone.append("hardware")
                     if gone or k not in dd.get("keys", []) or it.get("mx") not in (1, -1): lost.append(f"{k} ({', '.join(gone) or 'keys or mx'})")
-                    if fp not in shapes: shapes.add(fp); nb += os.path.getsize(fp)
+                    if fp in shapes: continue
+                    shapes.add(fp); nb += os.path.getsize(fp)
+                    if hexd and not gone:                 # the hex inside: walls meshed from the page's own loops, lines on the cut
+                        try:
+                            from . import domecut as DC
+                        except ImportError:
+                            import domecut as DC
+                        loops = [[np.frombuffer(base64.b64decode(b), "<i2").astype(int).tolist() for b in layer] for layer in sl]
+                        hv, hf = DC.hex_mesh(dict(sp, loops=loops, zl=sp["Z"]))
+                        za = dd.get("zones_mm2") or []
+                        cover = [z["infill"] / z["sparse"] for z in za if z.get("sparse", 0) > 1]
+                        want = [2 * sp["w"] / zn["D"] for zn, z in zip(sp["zones"], za) if z.get("sparse", 0) > 1]
+                        bad = (len(hf) < 300 or not dd["cut_mm2"].get("infill") or not cover
+                               or any(abs(c - w) > 0.06 for c, w in zip(cover, want)))
+                        inside.append(f"{dd['g']} {len(hf)} wall tris, cut lines " + "/".join(f"{c * 100:.0f} %" for c in cover))
+                        if bad: lost.append(f"{k} (hex inside: {inside[-1]})")
                 if lost or dm.get("missing") or not dm.get("ans"):
                     ok = False; log(f"  FAIL {d['k']} domes viewer: {lost} not drawn, not exported {dm.get('missing')}, answer line {'set' if dm.get('ans') else 'missing'}")
-                else: log(f"  ok   {d['k']} domes viewer: {len(dm['order'])} domes in {len(shapes)} shapes, each whole and cut with its inside, {nb / 1024:.0f} KB")
+                else: log(f"  ok   {d['k']} domes viewer: {len(dm['order'])} {'V2 bumpers' if inside else 'domes'} in {len(shapes)} shapes, "
+                          f"each whole and cut with its inside{' (' + '; '.join(inside) + ')' if inside else ''}, {nb / 1024:.0f} KB")
+                if v2 and not inside: ok = False; log(f"  FAIL {d['k']} domes viewer: V2 print files exist but the viewer shows no hex bumper")
             ld = d.get("load")
             if d["v"].get("duet") and not ld: ok = False; log(f"  FAIL {d['k']}: no load view data")
             if ld:
@@ -2041,8 +2478,12 @@ def check(site=None):
     else: log(f"  ok   loads only from {sorted(hosts)}")
     if "\u2014" in page: ok = False; log("  FAIL an em dash is in the page")
     if re.search(r"\{\{[A-Z]+\}\}", page): ok = False; log("  FAIL unfilled template key")
+    vw = visible_words(page)                              # Spark 5 Dec: no data on the page, just visuals and short labels
+    if len(vw) > 250: ok = False; log(f"  FAIL {len(vw)} words of text outside the pictures (visuals only: at most 250): {' '.join(vw[:40])}")
+    else: log(f"  ok   {len(vw)} words of text outside the pictures and their labels")
     total = sum(os.path.getsize(os.path.join(dp, f)) for dp, _, fs in os.walk(site) for f in fs)
-    log(f"  {'ok  ' if total < 10 * 2 ** 20 else 'WARN'} site total {total / 2 ** 20:.2f} MB (target under 10 MB)")
+    if total >= 10 * 2 ** 20: ok = False
+    log(f"  {'ok  ' if total < 10 * 2 ** 20 else 'FAIL'} site total {total / 2 ** 20:.2f} MB (under 10 MB)")
     log("check: " + ("PASS" if ok else "FAIL"))
     return ok
 
@@ -2087,13 +2528,24 @@ def main(argv=None):
                     entry["load"] = lc
                     log(f"  load view: {d['name']} {len(lc['m'])} rods, {len(lc['p'])} printed parts, {len(lc['d'])} domes, "
                         f"range {lc['min']} to {lc['max']}" + (" (STALE)" if lc["stale"] else ""))
+                bs = bumper_set(d["key"])                  # the V2 bumpers' print files, when this drone has them
                 try:
-                    dx = export_domes(d, man, path, a.jobs, not a.no_cache)
+                    dx = (export_bumpers(d, man, bs, a.jobs, not a.no_cache) if bs
+                          else export_domes(d, man, path, a.jobs, not a.no_cache))
                 except Exception as e:  # noqa: BLE001
-                    dx = None; log(f"  {d['key']}_dome_*: FAILED {e!r}"); problems.append(f"{d['name']} domes viewer: export failed.")
+                    dx = None; log(f"  {d['key']}_dome_*: FAILED {e!r}"); problems.append(f"{d['name']} bumpers viewer: export failed.")
                 if dx:
                     dfiles, dfns, dmiss = dx
-                    entry["domes"] = dict(dome_info(d, man, L, dfiles), missing=dmiss)
+                    if bs:
+                        entry["domes"] = dict(bumper_info(d, man, L, dfiles, bs), missing=dmiss)
+                    elif not dfiles and dmiss and all(not str(m).endswith(")") for m in dmiss):
+                        # every bumper has its mesh but no gyroid-dome data or centre screw: the V2 hex-column bumpers (4 Dec),
+                        # which the domes viewer's gyroid cut would misdraw; their own cards show each one cut through
+                        entry["domes_none"] = ("This drone's V2 bumpers are hex columns held by two M3 each, not gyroid domes; "
+                                               "the V2 bumpers cards show each one cut through.")
+                        log(f"  {d['key']}_dome_*: none drawn, {len(dmiss)} bumpers are hex columns (the V2 bumpers cards)")
+                    else:
+                        entry["domes"] = dict(dome_info(d, man, L, dfiles), missing=dmiss)
                     written += dfns
             sha = hashlib.sha1(open(fn, "rb").read()).hexdigest()[:10]       # cache-buster: a republish never shows stale meshes
             entry["v"][version] = {"f": "data/" + os.path.basename(fn) + "?v=" + sha, "b": os.path.getsize(fn), "mass": data["mass_g"],

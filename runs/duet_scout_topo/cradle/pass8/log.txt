@@ -1,0 +1,236 @@
+gen (equal mass): drawn part 5129 mm3 (5458 at the wall rule), interfaces 3532 (exact), room 45980 -> 1.596 cm3 (x 1.0)
+duet scout topo: cradle pass pass8 h 1.4 gen 1.596 cm3 fmm scipy_edt_fallback factor splu (scipy; pypardiso not installed) setup c2e6f647f524
+drawn part on the same grid and cases: worst 0.189 in crash 35 g +y: the camera on the cradle (ok)
+=== cradle: h 1.4, generated 1.596 cm3, min member 3.2 mm, cores 4
+cradle: grid (40, 40, 40) h 1.4 = 64,000 cells; design 16,631 (45.6 cm3), drawn 1,379, void 45,990
+  support default: 33 cells, 136 nodes
+layout: min member 3.20 -> 6.25 mm so members survive the solid gate's 2.0 mm erosion round the drawn bodies
+audit: FAIL drawn_wall: a drawn body has a wall under 2 mm at [133.7, -4.2, -19.5] after its cuts (1.8 mm by the gate's rule, 97.8 mm3): the gate fails it wherever the engine leaves it exposed, and the cleanup may not cut drawn material (a 2.0 collar wall with 0.5 resin grooves is 1.5 at the grooves). Thicken the wall, shallow the cut, or declare it thin_ok.
+audit: FAIL cell_thick: 3 flat plates or walls are thicker in the grid than drawn, the worst 0.42 mm along z at [115.5, 26.6, 4.9] as 1.4 mm of cells over 29 mm2: the run reads 0.09 of the print's bending stress there. Draw it a whole number of cells thick (1.4 at this h) or move the grid so its cells round down; the model is never thicker than the print. 0.44 -> 1.4 along z at [111.3, -1.8, 4.9]; 3.5 -> 4.2 along y at [135.1, 28.0, -0.0]
+cradle: grid (24, 24, 24) h 2.8 = 13,824 cells; design 2,066 (45.4 cm3), drawn 163, void 11,595
+  support default: 25 cells, 78 nodes
+layout: organic finish: drawn bodies kept as 2.8 mm functional skins (2.39 cm3); 1.19 cm3 of drawn volume opened to the design
+layout: 4 cells (0 drawn, 4 design) round [106.4, 4.9, -8.4] are joined to no support at h 2.8: left out of the model; a load on them moves to the nearest cells the supports reach (_cases)
+layout: min member 6.25 mm (rods), plates 5.68 mm, filter radius 6.44 mm = 2.30 cells, erosion depth 1.71 mm; volfrac 0.060 of 2,116 design cells
+layout: WARNING nearly mirrored in x (6.5% of passive cells differ): no symmetry
+layout: WARNING nearly mirrored in y (6.3% of passive cells differ): no symmetry
+layout: nearly mirrored in z (1.0% of passive cells differ): the design is held symmetric on 1,030 design cells, free within 12 mm of the odd detail
+layout: 7 drawn bodies (109 cells), held solid in every realization; eroded filter: masked
+layout: gate ties: held bodies thinner than 2.0 mm (41 cells) count by their cover; 5 bodies tied to body 7
+layout: 7 load cases + 36 tie cases (6 bodies tied, 1 held by support 'default') + 30 gate ties + 0 held ties
+layout: 66 tie cases dropped; 6 drawn bodies held to body 7 by the connectivity row instead (limit 20.0 x the all-solid measure)
+fem: grid (24, 24, 24) = 13,824 elements, 10,362 active dofs; backend direct (direct estimate 0.0 GB, budget 11.8 GB)
+audit: memory: estimated peak 0.4 GB (held 0.25, factor 0.04, assembly 0.02, block 0.06, energies 0.0) for 7 cases on 10,362 active dofs (direct), limit 14 GB
+audit: memory: build from the envelope: estimated peak 0.5 GB (held 0.25, gate 0.29, mesh 0.0) for a 42.5 x 46.4 x 51.2 mm part (7 M gate cells at 0.25 mm; held + the larger of gate and mesh, one after the other), limit 14 GB
+cavity: no-sealed-void constraint on 2,225 cells (1,127 free nodes), T0 7.887
+connect: 6 drawn bodies must join the hub through material; 2,225 cells, 3,364 free nodes, T0 0.2628
+layout: connectivity 886.63 (limit 20.0); hottest body 2 at 982.72
+memory: peak 0.3 GB after the first iteration (estimate 0.38 GB, limit 14 GB)
+it   1 beta    1 J  10.0000 vol 0.0624 (dil 0.0763 g +0.042) grey 16.2% ch 0.100 worst nod hard stop: SG90 stall 0. 2.27e+04 cav 1.00 (off) 0.8s
+it   2 beta    1 J   1.3619 vol 0.0809 (dil 0.0979 g +0.337) grey 38.9% ch 0.100 worst nod hard stop: SG90 stall 0. 3.11e+03 cav 1.00 (off) 0.8s
+it   3 beta    1 J   0.3064 vol 0.1181 (dil 0.1410 g +0.925) grey 55.8% ch 0.100 worst nod hard stop: SG90 stall 0. 700 cav 1.00 (off) 0.7s
+it   4 beta    1 J   0.1227 vol 0.1538 (dil 0.1809 g +1.469) grey 58.4% ch 0.100 worst nod hard stop: SG90 stall 0. 280 cav 1.00 (off) 0.8s
+it   5 beta    1 J   0.0722 vol 0.1797 (dil 0.2084 g +1.845) grey 57.0% ch 0.100 worst nod hard stop: SG90 stall 0. 165 cav 1.00 (off) 0.8s
+layout: connectivity 24.06 (limit 20.0); hottest body 1 at 27.68
+it   6 beta    1 J   0.0682 vol 0.1889 (dil 0.2169 g +2.009) grey 54.2% ch 0.100 worst nod hard stop: SG90 stall 0. 156 cav 1.56 (off) 0.7s
+it   7 beta    1 J   0.0850 vol 0.1783 (dil 0.2043 g +1.834) grey 50.7% ch 0.100 worst nod hard stop: SG90 stall 0. 194 cav 2.38 (off) 0.7s
+layout: no-cavity row on at it 8 (measure 3.34, limit 5.0)
+it   8 beta    1 J   0.1173 vol 0.1603 (dil 0.1838 g +1.550) grey 46.6% ch 0.100 worst nod hard stop: SG90 stall 0. 268 cav 3.34 0.7s
+it   9 beta    1 J   0.1837 vol 0.1408 (dil 0.1616 g +1.242) grey 41.6% ch 0.100 worst nod hard stop: SG90 stall 0. 420 cav 5.26 0.8s
+it  10 beta    1 J   0.2605 vol 0.1228 (dil 0.1412 g +0.958) grey 37.1% ch 0.100 worst nod hard stop: SG90 stall 0. 595 cav 3.02 0.7s
+layout: connectivity 23.47 (limit 20.0); hottest body 1 at 29.02
+it  11 beta    1 J   0.3367 vol 0.1071 (dil 0.1233 g +0.735) grey 32.7% ch 0.100 worst nod hard stop: SG90 stall 0. 769 cav 1.25 0.8s
+it  12 beta    1 J   0.3835 vol 0.0988 (dil 0.1135 g +0.597) grey 29.1% ch 0.100 worst nod hard stop: SG90 stall 0. 876 cav 2.64 0.8s
+it  13 beta    1 J   0.4283 vol 0.0936 (dil 0.1072 g +0.509) grey 26.8% ch 0.100 worst nod hard stop: SG90 stall 0. 978 cav 1.88 0.8s
+it  14 beta    1 J   0.4499 vol 0.0920 (dil 0.1051 g +0.479) grey 26.1% ch 0.100 worst nod hard stop: SG90 stall 0. 1.03e+03 cav 2.45 0.9s
+it  15 beta    1 J   0.4637 vol 0.0902 (dil 0.1030 g +0.449) grey 25.7% ch 0.100 worst nod hard stop: SG90 stall 0. 1.06e+03 cav 2.19 0.8s
+layout: connectivity 19.92 (limit 20.0); hottest body 1 at 23.21
+it  16 beta    1 J   0.4704 vol 0.0893 (dil 0.1019 g +0.451) grey 25.3% ch 0.100 worst nod hard stop: SG90 stall 0. 1.07e+03 cav 2.08 0.8s
+it  17 beta    1 J   0.4748 vol 0.0886 (dil 0.1011 g +0.439) grey 25.3% ch 0.100 worst nod hard stop: SG90 stall 0. 1.08e+03 cav 2.00 0.7s
+it  18 beta    1 J   0.4772 vol 0.0882 (dil 0.1006 g +0.432) grey 25.1% ch 0.100 worst nod hard stop: SG90 stall 0. 1.09e+03 cav 1.96 0.7s
+it  19 beta    1 J   0.4788 vol 0.0879 (dil 0.1003 g +0.427) grey 25.0% ch 0.100 worst nod hard stop: SG90 stall 0. 1.09e+03 cav 2.06 0.8s
+it  20 beta    1 J   0.4800 vol 0.0877 (dil 0.1000 g +0.424) grey 24.8% ch 0.100 worst nod hard stop: SG90 stall 0. 1.1e+03 cav 2.17 0.7s
+layout: connectivity 19.97 (limit 20.0); hottest body 1 at 23.19
+it  21 beta    1 J   0.4814 vol 0.0875 (dil 0.0998 g +0.433) grey 24.8% ch 0.100 worst nod hard stop: SG90 stall 0. 1.1e+03 cav 2.35 0.8s
+it  22 beta    1 J   0.4829 vol 0.0873 (dil 0.0996 g +0.430) grey 24.8% ch 0.100 worst nod hard stop: SG90 stall 0. 1.1e+03 cav 2.84 0.8s
+it  23 beta    1 J   0.4844 vol 0.0871 (dil 0.0994 g +0.426) grey 24.6% ch 0.100 worst nod hard stop: SG90 stall 0. 1.11e+03 cav 3.20 0.8s
+it  24 beta    1 J   0.4861 vol 0.0869 (dil 0.0992 g +0.423) grey 24.6% ch 0.100 worst nod hard stop: SG90 stall 0. 1.11e+03 cav 3.39 0.8s
+it  25 beta    1 J   0.4872 vol 0.0867 (dil 0.0990 g +0.420) grey 24.6% ch 0.093 worst nod hard stop: SG90 stall 0. 1.11e+03 cav 3.59 0.8s
+layout: beta 1 done: eroded design 3 bodies, main 91.1%; drawn bodies outside the main body: 2
+layout: connectivity 33.18 (limit 20.0); hottest body 1 at 37.55
+it  26 beta    2 J   0.6015 vol 0.0793 (dil 0.1168 g +0.324) grey 20.3% ch 0.100 worst nod hard stop: SG90 stall 0. 1.37e+03 cav 3.83 0.8s
+it  27 beta    2 J   0.5527 vol 0.0855 (dil 0.1245 g +0.412) grey 21.2% ch 0.100 worst nod hard stop: SG90 stall 0. 1.26e+03 cav 3.25 0.8s
+it  28 beta    2 J   0.5189 vol 0.0907 (dil 0.1307 g +0.481) grey 22.2% ch 0.100 worst nod hard stop: SG90 stall 0. 1.19e+03 cav 2.74 0.8s
+it  29 beta    2 J   0.4956 vol 0.0952 (dil 0.1357 g +0.539) grey 22.6% ch 0.100 worst nod hard stop: SG90 stall 0. 1.13e+03 cav 3.19 0.8s
+it  30 beta    2 J   0.4797 vol 0.0987 (dil 0.1396 g +0.583) grey 22.9% ch 0.100 worst nod hard stop: SG90 stall 0. 1.1e+03 cav 3.79 0.8s
+layout: connectivity 19.91 (limit 20.0); hottest body 1 at 23.12
+it  31 beta    2 J   0.4818 vol 0.0976 (dil 0.1381 g +0.585) grey 22.4% ch 0.100 worst nod hard stop: SG90 stall 0. 1.1e+03 cav 3.37 0.8s
+it  32 beta    2 J   0.4846 vol 0.0969 (dil 0.1371 g +0.573) grey 22.1% ch 0.100 worst nod hard stop: SG90 stall 0. 1.11e+03 cav 3.57 0.9s
+it  33 beta    2 J   0.4871 vol 0.0963 (dil 0.1364 g +0.565) grey 22.2% ch 0.100 worst nod hard stop: SG90 stall 0. 1.11e+03 cav 2.99 0.8s
+it  34 beta    2 J   0.4893 vol 0.0959 (dil 0.1357 g +0.558) grey 22.2% ch 0.100 worst nod hard stop: SG90 stall 0. 1.12e+03 cav 2.36 0.8s
+it  35 beta    2 J   0.4906 vol 0.0956 (dil 0.1353 g +0.552) grey 22.0% ch 0.100 worst nod hard stop: SG90 stall 0. 1.12e+03 cav 2.33 0.8s
+layout: connectivity 19.97 (limit 20.0); hottest body 1 at 23.36
+it  36 beta    2 J   0.4920 vol 0.0953 (dil 0.1349 g +0.561) grey 22.0% ch 0.100 worst nod hard stop: SG90 stall 0. 1.12e+03 cav 2.39 0.8s
+it  37 beta    2 J   0.4932 vol 0.0951 (dil 0.1346 g +0.558) grey 21.9% ch 0.100 worst nod hard stop: SG90 stall 0. 1.13e+03 cav 2.54 0.8s
+it  38 beta    2 J   0.4943 vol 0.0949 (dil 0.1344 g +0.555) grey 21.9% ch 0.100 worst nod hard stop: SG90 stall 0. 1.13e+03 cav 2.61 0.9s
+it  39 beta    2 J   0.4955 vol 0.0948 (dil 0.1342 g +0.553) grey 21.6% ch 0.100 worst nod hard stop: SG90 stall 0. 1.13e+03 cav 2.92 0.7s
+it  40 beta    2 J   0.4964 vol 0.0947 (dil 0.1340 g +0.551) grey 21.6% ch 0.100 worst nod hard stop: SG90 stall 0. 1.13e+03 cav 3.24 0.8s
+layout: connectivity 19.99 (limit 20.0); hottest body 1 at 23.31
+it  41 beta    2 J   0.4968 vol 0.0945 (dil 0.1339 g +0.558) grey 21.6% ch 0.100 worst nod hard stop: SG90 stall 0. 1.14e+03 cav 3.02 0.7s
+it  42 beta    2 J   0.4971 vol 0.0945 (dil 0.1338 g +0.557) grey 21.6% ch 0.100 worst nod hard stop: SG90 stall 0. 1.14e+03 cav 2.71 0.7s
+it  43 beta    2 J   0.4974 vol 0.0944 (dil 0.1337 g +0.557) grey 21.6% ch 0.100 worst nod hard stop: SG90 stall 0. 1.14e+03 cav 2.65 0.7s
+it  44 beta    2 J   0.4975 vol 0.0944 (dil 0.1337 g +0.556) grey 21.6% ch 0.100 worst nod hard stop: SG90 stall 0. 1.14e+03 cav 2.73 0.7s
+it  45 beta    2 J   0.4979 vol 0.0944 (dil 0.1337 g +0.556) grey 21.6% ch 0.100 worst nod hard stop: SG90 stall 0. 1.14e+03 cav 2.86 0.8s
+layout: connectivity 20.00 (limit 20.0); hottest body 1 at 23.30
+it  46 beta    2 J   0.4984 vol 0.0944 (dil 0.1336 g +0.561) grey 21.6% ch 0.085 worst nod hard stop: SG90 stall 0. 1.14e+03 cav 3.13 0.8s
+it  47 beta    2 J   0.4985 vol 0.0944 (dil 0.1336 g +0.561) grey 21.6% ch 0.048 worst nod hard stop: SG90 stall 0. 1.14e+03 cav 3.35 0.7s
+it  48 beta    2 J   0.4984 vol 0.0944 (dil 0.1336 g +0.561) grey 21.6% ch 0.045 worst nod hard stop: SG90 stall 0. 1.14e+03 cav 3.34 0.8s
+it  49 beta    2 J   0.4983 vol 0.0944 (dil 0.1336 g +0.561) grey 21.6% ch 0.040 worst nod hard stop: SG90 stall 0. 1.14e+03 cav 3.33 0.9s
+it  50 beta    2 J   0.4983 vol 0.0944 (dil 0.1336 g +0.561) grey 21.6% ch 0.032 worst nod hard stop: SG90 stall 0. 1.14e+03 cav 3.33 0.7s
+layout: beta 2 done: eroded design 3 bodies, main 90.8%; drawn bodies outside the main body: 2
+layout: connectivity 36.35 (limit 20.0); hottest body 1 at 41.83
+it  51 beta    4 J   0.6837 vol 0.0821 (dil 0.1591 g +0.371) grey 13.7% ch 0.100 worst nod hard stop: SG90 stall 0. 1.56e+03 cav 3.32 0.8s
+it  52 beta    4 J   0.6455 vol 0.0867 (dil 0.1659 g +0.430) grey 14.4% ch 0.100 worst nod hard stop: SG90 stall 0. 1.47e+03 cav 4.42 0.8s
+it  53 beta    4 J   0.6172 vol 0.0909 (dil 0.1721 g +0.483) grey 14.7% ch 0.100 worst nod hard stop: SG90 stall 0. 1.41e+03 cav 4.50 0.9s
+it  54 beta    4 J   0.5913 vol 0.0954 (dil 0.1781 g +0.535) grey 15.2% ch 0.100 worst nod hard stop: SG90 stall 0. 1.35e+03 cav 4.33 0.8s
+it  55 beta    4 J   0.5680 vol 0.0999 (dil 0.1839 g +0.585) grey 15.5% ch 0.100 worst nod hard stop: SG90 stall 0. 1.3e+03 cav 4.27 0.8s
+layout: connectivity 21.46 (limit 20.0); hottest body 1 at 25.06
+it  56 beta    4 J   0.5473 vol 0.1041 (dil 0.1888 g +0.653) grey 16.2% ch 0.100 worst nod hard stop: SG90 stall 0. 1.25e+03 cav 5.16 0.8s
+it  57 beta    4 J   0.5302 vol 0.1075 (dil 0.1924 g +0.685) grey 16.3% ch 0.100 worst nod hard stop: SG90 stall 0. 1.21e+03 cav 4.04 0.8s
+it  58 beta    4 J   0.5292 vol 0.1064 (dil 0.1905 g +0.667) grey 16.0% ch 0.100 worst nod hard stop: SG90 stall 0. 1.21e+03 cav 3.77 0.7s
+it  59 beta    4 J   0.5293 vol 0.1056 (dil 0.1889 g +0.654) grey 15.9% ch 0.100 worst nod hard stop: SG90 stall 0. 1.21e+03 cav 4.40 0.9s
+it  60 beta    4 J   0.5305 vol 0.1048 (dil 0.1874 g +0.641) grey 15.8% ch 0.100 worst nod hard stop: SG90 stall 0. 1.21e+03 cav 4.69 0.8s
+layout: connectivity 19.93 (limit 20.0); hottest body 1 at 23.42
+it  61 beta    4 J   0.5322 vol 0.1041 (dil 0.1861 g +0.661) grey 15.9% ch 0.100 worst nod hard stop: SG90 stall 0. 1.22e+03 cav 4.71 0.7s
+it  62 beta    4 J   0.5347 vol 0.1035 (dil 0.1853 g +0.654) grey 15.9% ch 0.100 worst nod hard stop: SG90 stall 0. 1.22e+03 cav 4.60 0.8s
+it  63 beta    4 J   0.5355 vol 0.1033 (dil 0.1849 g +0.650) grey 15.7% ch 0.100 worst nod hard stop: SG90 stall 0. 1.22e+03 cav 4.29 0.7s
+it  64 beta    4 J   0.5359 vol 0.1031 (dil 0.1847 g +0.648) grey 15.7% ch 0.100 worst nod hard stop: SG90 stall 0. 1.22e+03 cav 4.08 0.8s
+it  65 beta    4 J   0.5363 vol 0.1030 (dil 0.1845 g +0.647) grey 15.5% ch 0.100 worst nod hard stop: SG90 stall 0. 1.23e+03 cav 3.97 0.8s
+layout: connectivity 19.99 (limit 20.0); hottest body 1 at 23.44
+it  66 beta    4 J   0.5362 vol 0.1029 (dil 0.1844 g +0.667) grey 15.6% ch 0.100 worst nod hard stop: SG90 stall 0. 1.22e+03 cav 3.85 0.7s
+it  67 beta    4 J   0.5359 vol 0.1029 (dil 0.1843 g +0.667) grey 15.6% ch 0.100 worst nod hard stop: SG90 stall 0. 1.22e+03 cav 3.72 0.8s
+it  68 beta    4 J   0.5355 vol 0.1028 (dil 0.1842 g +0.666) grey 15.6% ch 0.100 worst nod hard stop: SG90 stall 0. 1.22e+03 cav 3.65 0.7s
+it  69 beta    4 J   0.5351 vol 0.1028 (dil 0.1841 g +0.665) grey 15.6% ch 0.100 worst nod hard stop: SG90 stall 0. 1.22e+03 cav 3.60 0.7s
+it  70 beta    4 J   0.5347 vol 0.1028 (dil 0.1841 g +0.665) grey 15.6% ch 0.100 worst nod hard stop: SG90 stall 0. 1.22e+03 cav 3.61 0.8s
+layout: connectivity 20.00 (limit 20.0); hottest body 1 at 23.45
+it  71 beta    4 J   0.5345 vol 0.1028 (dil 0.1841 g +0.680) grey 15.6% ch 0.054 worst nod hard stop: SG90 stall 0. 1.22e+03 cav 3.67 0.7s
+it  72 beta    4 J   0.5346 vol 0.1028 (dil 0.1841 g +0.680) grey 15.7% ch 0.062 worst nod hard stop: SG90 stall 0. 1.22e+03 cav 3.74 0.8s
+it  73 beta    4 J   0.5347 vol 0.1028 (dil 0.1841 g +0.680) grey 15.7% ch 0.071 worst nod hard stop: SG90 stall 0. 1.22e+03 cav 3.81 0.7s
+it  74 beta    4 J   0.5348 vol 0.1028 (dil 0.1841 g +0.680) grey 15.7% ch 0.082 worst nod hard stop: SG90 stall 0. 1.22e+03 cav 3.88 0.7s
+it  75 beta    4 J   0.5350 vol 0.1028 (dil 0.1841 g +0.680) grey 15.7% ch 0.100 worst nod hard stop: SG90 stall 0. 1.22e+03 cav 3.96 0.7s
+layout: stopped (beta_stop) at it 75, beta 4, 58 s
+layout: beta 4 done: eroded design 5 bodies, main 44.4%; drawn bodies outside the main body: 4
+coarse stage done: 75 iterations, 66 s, peak 0.362356 GB
+cradle: grid (40, 40, 40) h 1.4 = 64,000 cells; design 16,631 (45.6 cm3), drawn 1,379, void 45,990
+  support default: 33 cells, 136 nodes
+layout: organic finish: drawn bodies kept as 2.8 mm functional skins (3.72 cm3); 0.07 cm3 of drawn volume opened to the design
+layout: min member 6.25 mm (rods), plates 5.68 mm, filter radius 6.44 mm = 4.60 cells, erosion depth 1.71 mm; volfrac 0.036 of 16,656 design cells
+layout: WARNING nearly mirrored in z (2.8% of passive cells differ): no symmetry
+layout: 3 drawn bodies (1,354 cells), held solid in every realization; eroded filter: masked
+layout: 7 load cases + 12 tie cases (2 bodies tied, 1 held by support 'default') + 0 gate ties + 0 held ties
+layout: 12 tie cases dropped; 2 drawn bodies held to body 3 by the connectivity row instead (limit 20.0 x the all-solid measure)
+layout: reachability OK: every drawn body can be joined by members of 6.25 mm
+fem: grid (40, 40, 40) = 64,000 elements, 69,225 active dofs; backend direct (direct estimate 0.5 GB, budget 11.8 GB)
+audit: memory: estimated peak 1.4 GB (held 0.33, factor 0.49, assembly 0.18, block 0.33, energies 0.02) for 7 cases on 69,225 active dofs (direct), limit 14 GB
+audit: memory: build from the envelope: estimated peak 0.6 GB (held 0.33, gate 0.29, mesh 0.0) for a 42.5 x 46.4 x 51.2 mm part (7 M gate cells at 0.25 mm; held + the larger of gate and mesh, one after the other), limit 14 GB
+cavity: no-sealed-void constraint on 18,010 cells (13,149 free nodes), T0 9.119
+audit: room_full 0.042 filled solid ('crash 35 g +z: the camera on the cradle'), budget 4% of the room, uniformly thinned ~1.15
+layout: warm start from a (24, 24, 24) grid (h 2.8): mean x 0.108
+connect: 2 drawn bodies must join the hub through material; 18,010 cells, 21,527 free nodes, T0 0.04375
+layout: connectivity 60.74 (limit 20.0); hottest body 2 at 66.23
+memory: peak 1.9 GB after the first iteration (estimate 1.35 GB, limit 14 GB)
+it   1 beta    4 J  10.0000 vol 0.0763 (dil 0.1652 g +1.095) grey 15.1% ch 0.100 worst nod hard stop: SG90 stall 0. 4.24e+03 cav 2.02 (off) 34.4s
+it   2 beta    4 J  10.3817 vol 0.0717 (dil 0.1613 g +1.045) grey 15.2% ch 0.100 worst nod hard stop: SG90 stall 0. 4.4e+03 cav 1.87 (off) 31.4s
+it   3 beta    4 J   9.8974 vol 0.0723 (dil 0.1620 g +1.054) grey 15.1% ch 0.100 worst nod hard stop: SG90 stall 0. 4.2e+03 cav 1.95 (off) 32.7s
+it   4 beta    4 J  10.1059 vol 0.0672 (dil 0.1557 g +0.974) grey 14.3% ch 0.100 worst nod hard stop: SG90 stall 0. 4.29e+03 cav 2.23 (off) 36.3s
+it   5 beta    4 J   9.8771 vol 0.0671 (dil 0.1543 g +0.957) grey 14.2% ch 0.100 worst nod hard stop: SG90 stall 0. 4.19e+03 cav 1.90 (off) 34.5s
+layout: connectivity 20.64 (limit 20.0); hottest body 2 at 20.67
+it   6 beta    4 J   9.8453 vol 0.0652 (dil 0.1504 g +0.872) grey 13.5% ch 0.100 worst nod hard stop: SG90 stall 0. 4.18e+03 cav 2.11 (off) 32.3s
+it   7 beta    4 J   9.8455 vol 0.0608 (dil 0.1424 g +0.773) grey 12.4% ch 0.100 worst nod hard stop: SG90 stall 0. 4.18e+03 cav 1.92 (off) 33.1s
+it   8 beta    4 J   9.8497 vol 0.0561 (dil 0.1336 g +0.663) grey 11.2% ch 0.100 worst nod hard stop: SG90 stall 0. 4.18e+03 cav 1.93 (off) 32.8s
+it   9 beta    4 J   9.8583 vol 0.0518 (dil 0.1247 g +0.552) grey 10.3% ch 0.100 worst nod hard stop: SG90 stall 0. 4.18e+03 cav 1.91 (off) 32.6s
+it  10 beta    4 J   9.8642 vol 0.0480 (dil 0.1160 g +0.444) grey  9.2% ch 0.100 worst nod hard stop: SG90 stall 0. 4.18e+03 cav 1.99 (off) 33.7s
+layout: connectivity 19.74 (limit 20.0); hottest body 2 at 19.84
+it  11 beta    4 J   9.8698 vol 0.0447 (dil 0.1077 g +0.305) grey  8.3% ch 0.100 worst nod hard stop: SG90 stall 0. 4.19e+03 cav 1.76 (off) 34.2s
+it  12 beta    4 J   9.8688 vol 0.0438 (dil 0.1063 g +0.287) grey  8.2% ch 0.100 worst nod hard stop: SG90 stall 0. 4.19e+03 cav 1.74 (off) 35.9s
+it  13 beta    4 J   9.8715 vol 0.0431 (dil 0.1051 g +0.273) grey  8.0% ch 0.100 worst nod hard stop: SG90 stall 0. 4.19e+03 cav 1.80 (off) 34.9s
+it  14 beta    4 J   9.8742 vol 0.0424 (dil 0.1039 g +0.258) grey  7.9% ch 0.100 worst nod hard stop: SG90 stall 0. 4.19e+03 cav 1.90 (off) 33.3s
+it  15 beta    4 J   9.8786 vol 0.0417 (dil 0.1027 g +0.244) grey  7.8% ch 0.100 worst nod hard stop: SG90 stall 0. 4.19e+03 cav 1.95 (off) 32.6s
+layout: connectivity 19.91 (limit 20.0); hottest body 2 at 20.23
+it  16 beta    4 J   9.8833 vol 0.0412 (dil 0.1017 g +0.202) grey  7.6% ch 0.100 worst nod hard stop: SG90 stall 0. 4.19e+03 cav 1.93 (off) 32.8s
+it  17 beta    4 J   9.8889 vol 0.0408 (dil 0.1010 g +0.194) grey  7.5% ch 0.100 worst nod hard stop: SG90 stall 0. 4.19e+03 cav 1.87 (off) 33.2s
+it  18 beta    4 J   9.8931 vol 0.0405 (dil 0.1004 g +0.187) grey  7.5% ch 0.100 worst nod hard stop: SG90 stall 0. 4.2e+03 cav 1.81 (off) 33.1s
+it  19 beta    4 J   9.8960 vol 0.0402 (dil 0.1000 g +0.182) grey  7.4% ch 0.100 worst nod hard stop: SG90 stall 0. 4.2e+03 cav 1.78 (off) 33.2s
+it  20 beta    4 J   9.8972 vol 0.0401 (dil 0.0997 g +0.178) grey  7.4% ch 0.100 worst nod hard stop: SG90 stall 0. 4.2e+03 cav 1.80 (off) 32.4s
+layout: connectivity 19.96 (limit 20.0); hottest body 2 at 20.07
+it  21 beta    4 J   9.8980 vol 0.0399 (dil 0.0994 g +0.151) grey  7.4% ch 0.100 worst nod hard stop: SG90 stall 0. 4.2e+03 cav 1.75 (off) 35.2s
+it  22 beta    4 J   9.8992 vol 0.0398 (dil 0.0992 g +0.148) grey  7.4% ch 0.100 worst nod hard stop: SG90 stall 0. 4.2e+03 cav 1.68 (off) 39.5s
+it  23 beta    4 J   9.9003 vol 0.0397 (dil 0.0990 g +0.146) grey  7.3% ch 0.100 worst nod hard stop: SG90 stall 0. 4.2e+03 cav 1.70 (off) 37.6s
+it  24 beta    4 J   9.9007 vol 0.0395 (dil 0.0988 g +0.144) grey  7.3% ch 0.100 worst nod hard stop: SG90 stall 0. 4.2e+03 cav 1.76 (off) 37.5s
+it  25 beta    4 J   9.9006 vol 0.0394 (dil 0.0986 g +0.142) grey  7.3% ch 0.100 worst nod hard stop: SG90 stall 0. 4.2e+03 cav 1.86 (off) 96.4s
+layout: connectivity 19.97 (limit 20.0); hottest body 2 at 20.17
+it  26 beta    4 J   9.9006 vol 0.0393 (dil 0.0984 g +0.121) grey  7.3% ch 0.100 worst nod hard stop: SG90 stall 0. 4.2e+03 cav 1.88 (off) 96.6s
+it  27 beta    4 J   9.9006 vol 0.0392 (dil 0.0982 g +0.119) grey  7.3% ch 0.100 worst nod hard stop: SG90 stall 0. 4.2e+03 cav 1.82 (off) 90.5s
+it  28 beta    4 J   9.9009 vol 0.0391 (dil 0.0980 g +0.117) grey  7.3% ch 0.100 worst nod hard stop: SG90 stall 0. 4.2e+03 cav 1.75 (off) 50.6s
+it  29 beta    4 J   9.9015 vol 0.0390 (dil 0.0979 g +0.115) grey  7.3% ch 0.100 worst nod hard stop: SG90 stall 0. 4.2e+03 cav 1.72 (off) 49.4s
+it  30 beta    4 J   9.9029 vol 0.0389 (dil 0.0977 g +0.114) grey  7.3% ch 0.100 worst nod hard stop: SG90 stall 0. 4.2e+03 cav 1.73 (off) 40.4s
+layout: connectivity 19.98 (limit 20.0); hottest body 2 at 20.15
+it  31 beta    4 J   9.9042 vol 0.0388 (dil 0.0976 g +0.098) grey  7.3% ch 0.100 worst nod hard stop: SG90 stall 0. 4.2e+03 cav 1.75 (off) 31.1s
+it  32 beta    4 J   9.9047 vol 0.0388 (dil 0.0975 g +0.097) grey  7.3% ch 0.100 worst nod hard stop: SG90 stall 0. 4.2e+03 cav 1.76 (off) 31.2s
+it  33 beta    4 J   9.9049 vol 0.0387 (dil 0.0974 g +0.096) grey  7.2% ch 0.100 worst nod hard stop: SG90 stall 0. 4.2e+03 cav 1.76 (off) 42.0s
+it  34 beta    4 J   9.9049 vol 0.0387 (dil 0.0973 g +0.095) grey  7.2% ch 0.100 worst nod hard stop: SG90 stall 0. 4.2e+03 cav 1.74 (off) 50.0s
+it  35 beta    4 J   9.9044 vol 0.0386 (dil 0.0972 g +0.094) grey  7.2% ch 0.100 worst nod hard stop: SG90 stall 0. 4.2e+03 cav 1.71 (off) 42.5s
+layout: built hold from it 35 (beta 4, index 0.20): each of 7 real cases keeps its strength index on the design as built within 1.05 x its own here (at least 0.5 x the worst, 0.20), and its compliance as built and gate-eroded within that of its own
+layout: beta 4 done: eroded design 1 bodies, main 100.0%; drawn bodies outside the main body: 0
+early check: index 0.20 after beta 4 (limit 1.50): the run goes on
+layout: connectivity 20.26 (limit 20.0); hottest body 2 at 20.48
+it  36 beta    8 J  10.0333 vol 0.0277 (dil 0.0931 g -0.147) grey  2.8% ch 0.100 worst nod hard stop: SG90 stall 0. 4.26e+03 hold s 0.994 c 1.000 e 1.001 conn 20.26 cav 1.69 (off) 262.7s
+it  37 beta    8 J   9.9422 vol 0.0320 (dil 0.1038 g -0.050) grey  3.3% ch 0.100 worst nod hard stop: SG90 stall 0. 4.22e+03 hold s 0.985 c 0.998 e 0.992 conn 17.66 cav 2.16 (off) 279.6s
+it  38 beta    8 J   9.8736 vol 0.0347 (dil 0.1073 g -0.018) grey  3.5% ch 0.100 worst nod hard stop: SG90 stall 0. 4.19e+03 hold s 0.938 c 0.996 e 0.987 conn 15.62 cav 1.93 (off) 287.3s
+it  39 beta    8 J   9.8290 vol 0.0360 (dil 0.1082 g -0.009) grey  3.6% ch 0.100 worst nod hard stop: SG90 stall 0. 4.17e+03 hold s 0.829 c 0.996 e 0.984 conn 14.73 cav 1.75 (off) 187.8s
+it  40 beta    8 J   9.8000 vol 0.0367 (dil 0.1086 g -0.006) grey  3.6% ch 0.100 worst nod hard stop: SG90 stall 0. 4.16e+03 hold s 0.781 c 0.996 e 0.982 conn 14.64 cav 1.77 (off) 182.3s
+layout: connectivity 14.77 (limit 20.0); hottest body 2 at 15.99
+it  41 beta    8 J   9.7803 vol 0.0372 (dil 0.1088 g -0.000) grey  3.5% ch 0.100 worst nod hard stop: SG90 stall 0. 4.15e+03 hold s 0.743 c 0.996 e 0.980 conn 14.77 cav 1.84 (off) 184.4s
+it  42 beta    8 J   9.7688 vol 0.0374 (dil 0.1085 g -0.003) grey  3.6% ch 0.100 worst nod hard stop: SG90 stall 0. 4.14e+03 hold s 0.728 c 0.996 e 0.979 conn 15.01 cav 1.84 (off) 186.6s
+it  43 beta    8 J   9.7588 vol 0.0378 (dil 0.1086 g -0.002) grey  3.6% ch 0.100 worst nod hard stop: SG90 stall 0. 4.14e+03 hold s 0.711 c 0.996 e 0.978 conn 14.97 cav 1.77 (off) 109.1s
+it  44 beta    8 J   9.7502 vol 0.0381 (dil 0.1087 g -0.002) grey  3.5% ch 0.100 worst nod hard stop: SG90 stall 0. 4.13e+03 hold s 0.690 c 0.996 e 0.977 conn 14.83 cav 1.64 (off) 93.2s
+it  45 beta    8 J   9.7422 vol 0.0384 (dil 0.1087 g -0.001) grey  3.5% ch 0.100 worst nod hard stop: SG90 stall 0. 4.13e+03 hold s 0.671 c 0.996 e 0.977 conn 14.62 cav 1.56 (off) 96.5s
+layout: beta 8 done: eroded design 1 bodies, main 100.0%; drawn bodies outside the main body: 0
+layout: connectivity 12.01 (limit 20.0); hottest body 2 at 13.07
+it  46 beta   16 J   9.7383 vol 0.0361 (dil 0.0980 g -0.010) grey  1.6% ch 0.100 worst nod hard stop: SG90 stall 0. 4.13e+03 hold s 0.660 c 0.996 e 0.976 conn 12.01 cav 1.61 (off) 98.5s
+it  47 beta   16 J   9.7337 vol 0.0366 (dil 0.0988 g -0.001) grey  1.7% ch 0.100 worst nod hard stop: SG90 stall 0. 4.13e+03 hold s 0.656 c 0.995 e 0.975 conn 11.47 cav 1.62 (off) 104.0s
+it  48 beta   16 J   9.7326 vol 0.0367 (dil 0.0989 g -0.001) grey  1.7% ch 0.100 worst nod hard stop: SG90 stall 0. 4.13e+03 hold s 0.654 c 0.995 e 0.975 conn 11.24 cav 1.59 (off) 99.0s
+layout: beta 16 done: eroded design 1 bodies, main 100.0%; drawn bodies outside the main body: 0
+it  49 beta   32 J   9.7295 vol 0.0363 (dil 0.0950 g -0.004) grey  0.8% ch 0.100 worst nod hard stop: SG90 stall 0. 4.13e+03 hold s 0.650 c 0.995 e 0.975 conn 9.75 cav 1.57 (off) 101.9s
+it  50 beta   32 J   9.7278 vol 0.0365 (dil 0.0952 g -0.001) grey  0.8% ch 0.100 worst nod hard stop: SG90 stall 0. 4.13e+03 hold s 0.649 c 0.995 e 0.975 conn 9.49 cav 1.57 (off) 97.8s
+layout: connectivity 9.35 (limit 20.0); hottest body 2 at 10.10
+it  51 beta   32 J   9.7271 vol 0.0366 (dil 0.0953 g +0.000) grey  0.8% ch 0.100 worst nod hard stop: SG90 stall 0. 4.13e+03 hold s 0.648 c 0.995 e 0.975 conn 9.35 cav 1.57 (off) 96.9s
+it  52 beta   32 J   9.7268 vol 0.0365 (dil 0.0952 g -0.000) grey  0.8% ch 0.100 worst nod hard stop: SG90 stall 0. 4.13e+03 hold s 0.647 c 0.995 e 0.975 conn 9.27 cav 1.58 (off) 101.0s
+it  53 beta   32 J   9.7263 vol 0.0365 (dil 0.0952 g -0.000) grey  0.9% ch 0.100 worst nod hard stop: SG90 stall 0. 4.12e+03 hold s 0.647 c 0.995 e 0.975 conn 9.18 cav 1.58 (off) 112.6s
+it  54 beta   32 J   9.7259 vol 0.0366 (dil 0.0952 g -0.000) grey  0.8% ch 0.100 worst nod hard stop: SG90 stall 0. 4.12e+03 hold s 0.648 c 0.995 e 0.975 conn 9.10 cav 1.58 (off) 130.2s
+it  55 beta   32 J   9.7256 vol 0.0365 (dil 0.0952 g -0.000) grey  0.9% ch 0.100 worst nod hard stop: SG90 stall 0. 4.12e+03 hold s 0.648 c 0.995 e 0.975 conn 9.04 cav 1.59 (off) 131.3s
+layout: connectivity 8.99 (limit 20.0); hottest body 2 at 9.66
+it  56 beta   32 J   9.7254 vol 0.0365 (dil 0.0952 g +0.001) grey  0.9% ch 0.100 worst nod hard stop: SG90 stall 0. 4.12e+03 hold s 0.648 c 0.995 e 0.975 conn 8.99 cav 1.60 (off) 153.1s
+it  57 beta   32 J   9.7255 vol 0.0364 (dil 0.0951 g -0.000) grey  0.9% ch 0.100 worst nod hard stop: SG90 stall 0. 4.12e+03 hold s 0.647 c 0.995 e 0.975 conn 8.97 cav 1.60 (off) 171.0s
+it  58 beta   32 J   9.7253 vol 0.0364 (dil 0.0951 g -0.000) grey  0.9% ch 0.100 worst nod hard stop: SG90 stall 0. 4.12e+03 hold s 0.647 c 0.995 e 0.975 conn 8.94 cav 1.62 (off) 179.6s
+layout: stopped (grey) at it 58, beta 32, 4947 s
+layout: beta 32 done: eroded design 1 bodies, main 100.0%; drawn bodies outside the main body: 0
+layout done: 5080 s, peak 1.993348 GB
+build: organic surface at pitch 0.280 mm (x5), skins 3.42 cm3, field 5.62 cm3, in env - cuts 5.38 cm3 (layout 5.38, level offset +1.207 mm), fillet 2.5 mm, rims 1.0 mm, mesh 111,388 faces, 70 s
+build: 3 shells, volumes [2868.1, 2205.7, 260.0] mm3; dropped specks []; sealed cavities filled [] mm3
+audit: memory: build before the export cleanup: estimated peak 1.0 GB (held 0.37, gate 0.2, mesh 0.62) for a 34.8 x 38.7 x 49.8 mm part (5 M gate cells at 0.25 mm, 111,388 faces; held + the larger of gate and mesh, one after the other), limit 14 GB
+build: export cleanup: nothing to remove (4 s)
+build: posed cleanup (bed): 1 round(s), 0.0 mm3 removed in all; the file is written +24.8929 mm in z
+build: export: 61,110 -> 61,110 faces, 0 degenerate + 0 folded faces dropped, 0 caps split (0 left), 0 shell(s) dropped [], 3 body(ies), first pass {'degenerate': 178, 'folded': 20, 'caps_split': 96, 'caps_left': 0, 'watertight': True, 'faces': 105112, 'n_dropped_shells': 0, 'dropped_shells': []}, simplified 0.005 mm, watertight
+audit: memory: build before the export cleanup: measured peak 0.70 GB (estimate 1.0 GB)
+audit: memory: build before the solid check: estimated peak 0.6 GB (held 0.39, gate 0.2, mesh 0.0) for a 34.8 x 38.7 x 49.8 mm part (5 M gate cells at 0.25 mm; held + the larger of gate and mesh, one after the other), limit 14 GB
+audit: memory: build before the solid check: measured peak 0.64 GB (estimate 0.59 GB)
+solid check: FAIL {"bodies_plain": 3, "specks_plain": 0, "bodies_eroded": 3, "eroded_volumes_mm3": [1695.8, 1344.2, 43.2], "sealed_voids": [], "inner_shells": [], "necks": [{"neck_under_mm": 1.8, "blob_thick_mm": 11.0, "joint_mm2": 0.0, "blob_mm3": 1344.2, "at": [119.8, 6.3, -18.8]}, {"neck_under_mm": 2.4, "blob_thick_mm": 11.0, "joint_mm2": 0.0, "blob_mm3": 1066.6, "at": [119.6, 6.2, -18.8]}, {"neck_under_mm": 3.0, "blob_thick_mm": 11.0, "joint_mm2": 0.0, "blob_mm3": 792.6, "at": [119.3, 6.0, -18.8]}], "drawn_not_in_main": [{"body": "0", "share": 0.596, "erode_mm": 0.9, "at": [121.7, 6.0, -16.9], "mm3": 530.19
+function check: {'skin_mm3': 440.4, 'skin_missing_mm3': 0.0, 'in_cuts_mm3': 0.0, 'outside_env_mm3': 0.0, 'ok': True}
+strength: worst index 0.12 in 'crash 35 g -y: the camera on the cradle' at [126.8, 7.0, 23.1]
+build: export: 61,102 -> 61,102 faces, 0 degenerate + 0 folded faces dropped, 0 caps split (0 left), 0 shell(s) dropped [], 3 body(ies), first pass {'degenerate': 182, 'folded': 20, 'caps_split': 96, 'caps_left': 0, 'watertight': True, 'faces': 105108, 'n_dropped_shells': 0, 'dropped_shells': []}, simplified 0.005 mm, watertight
+render failed: No module named 'matplotlib'
+RESULT {"name": "cradle", "solid_ok": false, "mass_g": 6.56, "worst": 0.12, "function_ok": true, "bodies": 3}
+early check vs final: 0.20 after beta 4 -> 0.12 built (ratio 1.63)
+final field vs built: 0.11 on the layout's field -> 0.12 built (built / field 1.10)
+SUMMARY {"part": "cradle", "name": "camera cradle", "pas": "pass8", "smoke": false, "interface_bound": false, "h": 1.4, "backend": "direct", "caps": {"min_stage": 10, "max_stage": 35, "hold_stage": 50}, "time_limit_s": 4800.0, "gen_cm3": 1.596, "setup_hash": "c2e6f647f524", "fmm_path": "scipy_edt_fallback", "factor": "splu (scipy; pypardiso not installed)", "print_down_drone": [0.0, -1.0, 0.0], "status": null, "fail": null, "engine_solid_ok": false, "mass_topo_g": 6.45, "mass_drawn_g": 6.21, "mass_engine_g": 6.56, "worst_topo": 0.12, "worst_topo_case": "crash 35 g -y: the camera on the cradle", "worst_drawn": 0.189, "worst_drawn_case": "crash 35 g +y: the camera on the cradle", "worst_ref": 0.19, "mass_ref_g": 6.6, "total_s": 5170, "peak_gb": 1.993348, "iterations": 0, "gate": {"gate": {"ok": false, "line": "/home/user/nox/.claude/worktrees/agent-a67d740a32fdac20b/runs/duet_scout_topo/cradle/pass8/cradle_print.stl FAIL {'bodies_plain': 3, 'bodies_eroded': 3, 'eroded_volumes_mm3': [1695.8, 1344.2, 43.2], 'necks': [{'neck_under_mm': 1.8, 'blob_thick_mm': 11.0, 'joint_mm2': 0.0, 'blob_mm3': 1344.2, 'at': [119.8, 6.3, 6.1]}, {'neck_under_mm': 2.4, 'blob_thick_mm': 11.0, 'joint_mm2': 0.0, 'blob_mm3': 1066.6, 'at': [119.6, 6.2, 6.1]}, {'neck_under_mm': 3.0, 'blob_thick_mm': 11.0, 'joint_mm2': 0.0, 'blob_mm3': 792.6, 'at': [119.3, 6.0, 6.1]}], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 0, "}, "wall2": {"ok": false, "line": "/home/user/nox/.claude/worktrees/agent-a67d740a32fdac20b/runs/duet_scout_topo/cradle/pass8/cradle_print.stl FAIL {'bodies_plain': 3, 'bodies_eroded': 3, 'eroded_volumes_mm3': [1474.2, 1194.3, 11.7], 'necks': [{'neck_under_mm': 1.8, 'blob_thick_mm': 11.0, 'joint_mm2': 0.0, 'blob_mm3': 1344.2, 'at': [119.8, 6.3, 6.1]}, {'neck_under_mm': 2.4, 'blob_thick_mm': 11.0, 'joint_mm2': 0.0, 'blob_mm3': 1066.6, 'at': [119.6, 6.2, 6.1]}, {'neck_under_mm': 3.0, 'blob_thick_mm': 11.0, 'joint_mm2': 0.0, 'blob_mm3': 792.6, 'at': [119.3, 6.0, 6.1]}], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 0, "}}, "gate_engine_file": "the print file", "export_pose": "bed", "print_extent_mm": [34.8, 38.7, 49.8], "bed_square_mm": 36.7, "bed_turn_deg": 6.0, "accepted": false, "mirror": {"max_mm": 14.412, "p95_mm": 9.933, "mean_mm": 1.622, "cg_y_mm": 2.55, "vol_mm3": 5333.2}, "accept_fail": ["gate FAIL", "wall under 2.0"]}

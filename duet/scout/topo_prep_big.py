@@ -25,14 +25,15 @@ def _rot_about(m, axis_pt, axis, deg):
 def _skin(orig, D, name, g=SKIN):
     t = D.solids[name]
     gb = grow_box_mesh(t, g)
-    if gb is None:
-        return None
+    if gb is None:                     # not a box (the SG90 with its tabs, pass 5): its hull grown, against the part's own material
+        gb = _hull_grow(to_man(t), g)
     s = orig ^ gb
     return None if s.is_empty() or s.volume() < 1.0 else s
 
 
 def _case_pick(per, k):
-    return sorted(per, key=lambda t: -t[2])[:k]
+    from duet.scout.topo_prep import pick_cases          # pass 8: the landing share as the nodes' pick
+    return pick_cases(per, k)
 
 
 def setup(key, name, DS, D, p, cases, keepout, Setup):
@@ -131,11 +132,14 @@ def setup(key, name, DS, D, p, cases, keepout, Setup):
         S.support = max(tot, key=tot.get)
         S.notes.append(f"support {S.support} (largest summed socket load over the kept cases)")
         for cs, pcs, score in kept:
-            S.cases.append(dict(name=cs["name"][:90], cls="crash" if cs["kind"] in ("crash", "corner") else "misuse", support="default",
+            S.cases.append(dict(name=cs["name"][:90], cls="crash" if cs["kind"] in ("crash", "corner", "landing") else "misuse", support="default",
                                 pieces=[(rg, F) for rg, F in pcs if not (rg == S.support or rg.startswith(S.support + ":"))],
                                 accel=(cs["d"] * cs["g"]).tolist(), score=round(score, 1)))
         return S
 
+    import duet.scout.topo_prep as TP
+    if key in ("head", "cradle") and TP.V5:
+        return head_v2(key, D, p, cases, keepout, Setup, orig)
     H, CAM = p["HEAD"], p["CAM"]
     cx0, cx1, zc = CAM["x1"] - CAM["L"], CAM["x1"], CAM["zc"]
     tx, xr = H["tilt_x"], H["xr"]
@@ -182,7 +186,7 @@ def setup(key, name, DS, D, p, cases, keepout, Setup):
             pieces.append(("pivot", 0.5 * (m_cam + m_cradle) * a))
             per.append((cs, pieces, score))
         for cs, pcs, score in _case_pick(per, CASES_PER_PART):
-            S.cases.append(dict(name=cs["name"][:90], cls="crash" if cs["kind"] in ("crash", "corner") else "misuse", support="default",
+            S.cases.append(dict(name=cs["name"][:90], cls="crash" if cs["kind"] in ("crash", "corner", "landing") else "misuse", support="default",
                                 pieces=pcs, accel=(cs["d"] * cs["g"]).tolist(), score=round(score, 1)))
         S.notes.append("held at the boom socket; the truss rods' ends, the servo (with half the camera and cradle) on the saddle, the "
                        "other half on the pivot boss")
@@ -239,7 +243,151 @@ CORE_GRAB_PACK = 1.6  # the pack: its 1 mm anti-slip strip lies between it and t
 CORE_CHUNK = 15.0     # the room outside the core's box: each 15 mm cube of the drawn core there, hulled and grown (a hull of the whole
                       # tray and lugs read 316 cm3, 3 Dec)
 CORE_THICK = 2.0      # each contact patch grown by this all round (pass 2, 3 Dec: 1.25 left drawn patch walls of 0.7 to 1.5 the gate failed, core pass 1 b)
+CORE_THICK_V4 = 2.8   # pass 4: the 2.0 wall rule as solid_check reads it at erode 1.0 (pass 3's audit: drawn walls of 1.0 to 1.1 after cuts)
+CORE_THICK_V6 = 2.2   # pass 6 (step 23 core: at 2.8 all round the held patches and collars were 100 % of the drawn core, gen 0 at
+                      # equal mass, ref 82 cm3 = +36 %). A patch is the core's CORE_GRAB layer on the part's face grown this all round,
+                      # less the 0.2 clearance: 0.6 + 2.2 - 0.2 = WALL_MIN 2.6 off the face (1.2 left 1.6 plates the smoke's gate failed)
+CORE_ROOM_V4 = 6.0    # pass 4: the room round the drawn core outside its box, and round each socketed node (was ROOM_GROW 3)
 CORE_PART_SKIP = ("carbon", "head ", "dome ", "motor ", "prop ", "camera ", "tilt servo", "screws", "hook-and-loop", "anti-slip")
+
+
+def head_v2(key, D, p, cases, keepout, Setup, orig):
+    """pass 5 (3 Dec): the head frame and the camera cradle as design.py draws them now (duet/scout/mounts.py head(): the SG90 on
+    a floor between two ear bosses, the cradle on the servo's horn (+y arm) and an M3 idler turning in the frame's journal (-y)).
+    Passes 1 to 4 set both parts up from the first head (a saddle and an M2 pin cheek at y -23..-20.6 that the frame no longer has:
+    the pin's boss sat 1.2 mm off the room, so every head run left it a loose body and failed the gate).
+      head    drawn: the three sockets (collars, WALL_MIN), the frame's skin on the SG90 (its floor and ear-boss faces), each ear
+              pilot's boss (WALL_MIN round the slotted pilot over its depth, inside the drawn frame), the journal's ring (WALL_MIN
+              round the 3.3 bore through the journal wall); loads: the frame's rod-end forces at HL / HR, the servo with half the
+              camera and cradle on its skin, the other half on the journal; support HB (the boom). Kept out: the SG90, the cradle,
+              camera and horn swept through the nod (-20 .. +45 deg, every 5), the ear screws' heads and drivers, the idler screw.
+      cradle  drawn: the camera's contact skin with each rail WALL_MIN thick outward from the case (design.py: 2.0), the +y arm's
+              paddle on the horn (channel and the two M1.6 holes, as drawn), the -y arm's idler boss (WALL_MIN round the M3 tap,
+              arm face to boss end); support: horn paddle and idler boss (the tilt axis); loads: the camera's 45 g at 35 g in six
+              directions and the SG90 stall (0.18 Nm) at the hard stop with 6 g. Kept out: the camera, the head frame and the SG90
+              seen from the nodding cradle (-20 .. +45), the horn, every screw's head and driver (the horn's centre screw through
+              the arm too)"""
+    from duet.lib import geom as G
+    from duet.scout import mounts as MT
+    import duet.scout.topo_prep as TP
+    W = TP.WALL_MIN
+    H, CAM = p["HEAD"], p["CAM"]
+    cx0, cx1, zc = CAM["x1"] - CAM["L"], CAM["x1"], CAM["zc"]
+    tx, xr = H["tilt_x"], H["xr"]
+    t = np.array([tx, 0.0, zc]); ty = [0, 1.0, 0]
+    SG, SO, YS, YB, CLR = MT.SG, MT.SO, MT.YS, MT.YB, MT.CLR
+    rho = {r["name"]: float(r.get("mass_g") or 0.0) for r in D.parts}
+    m_cam = rho.get("camera Arducam 12MP (metal case)", 45.0)
+    m_servo = rho.get("tilt servo SG90", 9.0)
+    m_cradle, m_horn = rho.get("camera cradle", 8.0), rho.get("SG90 horn (E)", 0.4)
+    cam = to_man(D.solids["camera Arducam 12MP (metal case)"])
+    servo = to_man(D.solids["tilt servo SG90"])
+    hn = to_man(D.solids["SG90 horn (E)"]) if "SG90 horn (E)" in D.solids else None
+    nod = [float(a) for a in np.arange(MT.NOD[0], MT.NOD[1] + 1e-6, 5.0)]
+
+    def turned(m, deg):                                  # mounts.nod_sweep's sign: + nose up
+        return _rot_about(m, t, ty, -deg)
+    if key == "head":
+        S = Setup("head", "head frame", print_down=[0, 0, -1.0])
+        socks = {}
+        for n, other in (("HB", "CH"), ("HL", "CB0"), ("HR", "CB3")):
+            c = D.nodes[n]["p"]; o = D.nodes[other]["p"]; u = (o - c) / np.linalg.norm(o - c)
+            k = next(i for i, m in enumerate(D.members) if {m["a"], m["b"]} == {n, other})
+            sec = __import__("duet.lib.design", fromlist=["SECTIONS"]).SECTIONS[D.members[k]["section"]]
+            socks[n] = S.collar(f"sock {n}", c, u, 0.0, sec["depth"], sec["bore"], sec["wall"],
+                                SMALL_BORE if sec["d_out"] < 3.3 else sec["bore"], floor=1.5)
+            socks[n]["other"] = other
+        sk = _skin(orig, D, "tilt servo SG90", SKIN)
+        S.drawn.append(sk); S.region("servo", sk)
+        x0b = SG["x"]; ye = YS - SG["tab_y"][1] - CLR
+        hl = SG["zc"] - SG["holes"] / 2; hu = SG["zc"] + SG["holes"] / 2
+        for h_ in (hl, hu):                               # the ear pilots: 1.6 slotted +-0.5 along z, 10 deep along -y
+            boss = orig ^ G.hull([G.cyl([tx, ye + 0.5, zc + h_ + d_], [tx, ye - 10.5, zc + h_ + d_], 0.8 + W) for d_ in (-0.5, 0.5)])
+            S.drawn.append(boss)
+            S.bores.append(G.hull([G.cyl([tx, ye + 0.5, zc + h_ + d_], [tx, ye - 10.0, zc + h_ + d_], 0.8) for d_ in (-0.5, 0.5)]))
+        yj0, yj1 = -13.4, YB - CLR
+        ring = orig ^ G.cyl([tx, yj0 - 0.5, zc], [tx, yj1 + 0.5, zc], 1.65 + W + 0.4)
+        S.drawn.append(ring)
+        S.bores.append(G.cyl([tx, yj0 - 1.0, zc], [tx, yj1 + 1.0, zc], 1.65))
+        S.region("journal", G.cyl([tx, yj0 - 0.5, zc], [tx, yj1 + 0.5, zc], 1.65 + 1.0))
+        moving = U([cam, to_man(D.solids["camera cradle"])] + ([hn] if hn is not None else []))
+        S.keep += [turned(moving, a) for a in nod]
+        S.keep.append(servo)
+        S.keep.append(G.cyl([tx, yj1 + 0.5, zc], [tx, -SO - 30.0, zc], 3.0) - orig)    # the idler screw's way (it turns in the journal)
+        S.env = _bb(orig, ROOM_GROW) + U(S.drawn)
+        S.keep.append(keepout)
+        for s in socks.values():
+            S.keep.append(s["mouth"] - U([G.cyl(q["c"] + q["u"] * -1.5, q["c"] + q["u"] * q["depth"], q["ro"] + 0.3) for q in socks.values() if q is not s]))
+        S.support = "sock HB"
+        per = []
+        half = 0.5 * (m_cam + m_cradle + m_horn)
+        for cs in cases:
+            pieces = []; score = 0.0
+            for n, s in socks.items():
+                fm = cs["nodes"].get(n, {}).get(s["other"])
+                if fm is None:
+                    continue
+                score += np.linalg.norm(fm[0])
+                if n != "HB":
+                    pieces += S.socket_load(s, fm[0], fm[1])
+            a = G_ACC * cs["g"] * np.asarray(cs["d"], float)
+            pieces.append(("servo", (m_servo + half) * a))
+            pieces.append(("journal", half * a))
+            per.append((cs, pieces, score))
+        for cs, pcs, score in _case_pick(per, CASES_PER_PART):
+            S.cases.append(dict(name=cs["name"][:90], cls="crash" if cs["kind"] in ("crash", "corner", "landing") else "misuse", support="default",
+                                pieces=pcs, accel=(np.asarray(cs["d"]) * cs["g"]).tolist(), score=round(score, 1)))
+        S.notes.append("head v2 (mounts.head): held at the boom socket; the truss rods' ends at HL / HR, the SG90 with half the camera, "
+                       "cradle and horn on its skin (floor, ear bosses), the other half on the idler's journal; the cradle, camera and "
+                       f"horn swept through the nod {MT.NOD} kept out")
+        return S
+    # the cradle
+    S = Setup("cradle", "camera cradle", print_down=[0, -1.0, 0])
+    yi, zr = SO - 2.0, 7.0
+    sk = _skin(orig, D, "camera Arducam 12MP (metal case)", SKIN)
+    rails = [box([cx0 - 1.0, sy * yi if sy > 0 else -(yi + W), zc - zr], [cx0 + 16.0, yi + W if sy > 0 else -yi, zc + zr]) for sy in (1, -1)]
+    cam_sk = U([sk] + rails) - cam
+    S.drawn.append(cam_sk); S.region("camera", cam_sk)
+    paddle = orig ^ box([tx - 6.5, SO - MT.ARM_P, zc - MT.HORN["arm_r"] - 2.5], [tx + 6.5, SO, zc + 6.0])
+    boss = orig ^ G.cyl([tx, -SO, zc], [tx, -13.9, zc], 1.3 + W + 0.6)
+    S.drawn += [paddle, boss]
+    a_ = SO - MT.ARM_P + MT.CH
+    hb = G.box([tx - MT.CHW / 2 - 1.0, SO - MT.ARM_P - 0.5, zc - MT.HORN["arm_r"] - 1.6], [tx + MT.CHW / 2 + 1.0, a_ + 1.0, zc + 1.0])
+    ib = G.cyl([tx, -SO, zc], [tx, -13.9, zc], 1.3 + 1.0)
+    if TP.V6:
+        # pass 6 (cradle pass 5 smoke: three bodies, each arm held on its own support, so nothing joined the two arms): held at the
+        # horn paddle only; the idler boss bears its share of every load (half, reversed: its reaction), so the load from the idler
+        # side crosses the cradle to the horn
+        S.region("hold", hb ^ paddle)
+        S.region("idler", ib ^ boss)
+    else:
+        S.region("hold", U([hb, ib]) ^ U([paddle, boss]))
+    S.bores += [G.cyl([tx, -SO - 1.0, zc], [tx, -13.0, zc], 1.3),                              # the M3 tap
+                G.cyl([tx, a_ - 0.1, zc], [tx, SO + 1.0, zc], 2.3)]                            # the horn centre screw's way through the arm
+    S.keep.append(G.cyl([tx, SO, zc], [tx, SO + 30.0, zc], 2.3))                                # ... and its driver from +y
+    S.keep.append(cam)
+    frame = to_man(D.solids["head frame"])
+    S.keep += [turned(frame, -a) for a in nod] + [turned(servo, -a) for a in nod[::2]]          # the frame seen from the nodding cradle
+    if hn is not None:
+        S.keep.append(hn - U([paddle]))
+    S.env = _bb(orig, ROOM_GROW) + U(S.drawn)
+    S.keep.append(keepout)
+    S.support = "hold"
+    lever = 0.5 * (cx0 + cx1) - tx
+    for d, nm in (([1, 0, 0], "+x"), ([-1, 0, 0], "-x"), ([0, 1, 0], "+y"), ([0, -1, 0], "-y"), ([0, 0, 1], "+z"), ([0, 0, -1], "-z")):
+        d = np.asarray(d, float)
+        S.cases.append(dict(name=f"crash 35 g {nm}: the camera on the cradle", cls="crash", support="default",
+                            pieces=[("camera", m_cam * G_ACC * 35.0 * d)], accel=(35.0 * d).tolist(), score=0))
+    S.cases.append(dict(name="nod hard stop: SG90 stall 0.18 Nm into the stop + 6 g", cls="misuse", support="default",
+                        pieces=[("camera", [0, 0, 180.0 / lever + m_cam * G_ACC * 6.0])], accel=[0, 0, 6.0], score=0))
+    if TP.V6:
+        for c in S.cases:
+            c["pieces"] = c["pieces"] + [("idler", (-0.5 * np.asarray(F, float)).tolist()) for nm_, F in c["pieces"] if nm_ == "camera"]
+        S.notes.append("pass 6: held at the horn paddle alone; the idler boss bears half of each load reversed (its reaction), so the "
+                       "two arms are joined by a load path")
+    S.notes.append(f"cradle v2 (mounts.head): held at the horn paddle and the idler boss (the tilt axis); the camera's inertia on its skin, "
+                   f"its rails {W} thick outward (design.py 2.0); the head frame and SG90 seen through the nod {MT.NOD} kept out")
+    return S
 
 
 def _ball(r):
@@ -261,14 +409,19 @@ def core_setup(DS, D, p, cases, keepout, Setup):
     merged = [n for n, _ in (p.get("CORE_MERGE") or ())]
     core_nodes = [n for n, v in D.nodes.items() if v["body"] == "core" and D.dirs_at(n, printed=False)] + merged
     node_reg, socks, sock_geo = {}, {}, {}
+    import duet.scout.topo_prep as TP
+    v4 = TP.V4
     for n in core_nodes:
         c = D.nodes[n]["p"]
-        S.drawn.append(to_man(D.node_solids[n]))
+        if not v4 or DS.capped(n):            # pass 4: a capped node (R0, its dome seat) as built; every other one its collars only
+            S.drawn.append(to_man(D.node_solids[n]))
         lin = []
         for k, u, sec in D.dirs_at(n, printed=False):
             m = D.members[k]; other = m["b"] if m["a"] == n else m["a"]
             st = D.stops.get((k, n), 4.0)
             bc = SMALL_BORE if sec["d_out"] < 3.3 else sec["bore"]
+            if v4 and not DS.capped(n):
+                S.collar(f"col {n}-{other}", c, u, st, sec["depth"], sec["bore"], sec["wall"], bc)
             S.bores.append(G.cyl(c + u * st, c + u * (st + sec["depth"] + 60.0), bc / 2, seg=32))
             lin.append(G.cyl(c + u * (st - 0.6), c + u * (st + sec["depth"]), bc / 2 + 1.0, seg=32))
             socks[(n, other)] = n
@@ -322,7 +475,8 @@ def core_setup(DS, D, p, cases, keepout, Setup):
         pieces = [q for q in patch.decompose() if q.volume() > 5.0]
         if not pieces:
             continue
-        thick = U([q.minkowski_sum(_ball(CORE_THICK)) for q in pieces]) ^ gb.minkowski_sum(_ball(CORE_THICK))
+        ct = CORE_THICK_V6 if TP.V6 else CORE_THICK_V4 if v4 else CORE_THICK
+        thick = U([q.minkowski_sum(_ball(ct)) for q in pieces]) ^ gb.minkowski_sum(_ball(ct))
         clear = grow_box_mesh(D.solids[nm], 0.2)
         clear = clear if clear is not None else _hull_grow(pm, 0.2)
         thick = thick - clear
@@ -341,7 +495,32 @@ def core_setup(DS, D, p, cases, keepout, Setup):
             for za in np.arange(bo[2], bo[5], CORE_CHUNK):
                 q = out ^ box([xa, ya, za], [xa + CORE_CHUNK, ya + CORE_CHUNK, za + CORE_CHUNK])
                 if not q.is_empty() and q.volume() > 0.5:
-                    room.append(_hull_grow(q, ROOM_GROW))
+                    room.append(_hull_grow(q, CORE_ROOM_V4 if v4 else ROOM_GROW))
+    if v4:
+        # pass 4 (core pass 3 split at the arm sockets on necks under 3 mm: 3 mm of room round 13 deep sockets): each socketed node's
+        # collars hulled with a ball at the node (reach + CORE_ROOM_V4) and with the core box face nearest it, so every socket has a
+        # thick root into the body; the room is held inside the drawn core's own x extent + 1 (the 180 bed)
+        cbx = np.asarray(orig.bounding_box(), float)
+        for n in core_nodes:
+            c = np.asarray(D.nodes[n]["p"], float)
+            near = np.clip(c, [x0, -cy, z0], [x1, cy, z1])
+            room.append(G.hull([G.sphere(c, 7.0 + CORE_ROOM_V4), G.sphere(near, 7.0 + CORE_ROOM_V4)]))
+        if TP.V6:
+            # pass 6 (core pass 4 smoke: four interface posts left as loose bodies): every drawn body with room round it, its hull
+            # grown CORE_ROOM_V4 (keep-outs still win), so the engine can reach each one
+            for d_ in S.drawn:
+                for q in d_.decompose():
+                    if q.volume() > 1.0:
+                        room.append(_hull_grow(q, CORE_ROOM_V4))
+        room = [U(room) ^ box([cbx[0] - 1.0, -1e3, -1e3], [cbx[3] + 1.0, 1e3, 1e3])]
+        if TP.V5:
+            # pass 5 (core pass 4 smoke 180.3 long, the envelope 185): the thickened held patches and the collars stood up to 2.0
+            # past the drawn core's own ends; the drawn and the room both held inside its x extent (177.6), so the print fits 180
+            xs = box([cbx[0], -1e3, -1e3], [cbx[3], 1e3, 1e3])
+            S.drawn = [d_ ^ xs for d_ in S.drawn]
+            S.drawn = [d_ for d_ in S.drawn if not d_.is_empty()]
+            room = [room[0] ^ xs]
+            S.notes.append(f"drawn and room held inside the core's own x extent {cbx[0]:.1f} .. {cbx[3]:.1f} (the 180 bed)")
     S.env = U(room + S.drawn)
     S.keep.append(keepout)
     # loads
@@ -381,7 +560,7 @@ def core_setup(DS, D, p, cases, keepout, Setup):
     S.support = max(tot, key=tot.get)
     S.notes.append(f"support {S.support} (largest summed node load over the kept cases); {len(core_nodes)} nodes, {len(held)} held parts")
     for cs, pcs, score in kept:
-        S.cases.append(dict(name=cs["name"][:90], cls="crash" if cs["kind"] in ("crash", "corner") else "misuse", support="default",
+        S.cases.append(dict(name=cs["name"][:90], cls="crash" if cs["kind"] in ("crash", "corner", "landing") else "misuse", support="default",
                             pieces=[(rg, F) for rg, F in pcs if rg != S.support], accel=(np.asarray(cs["d"]) * cs["g"]).tolist(),
                             score=round(score, 1)))
     return S

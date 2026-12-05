@@ -1,0 +1,36 @@
+{
+ "frame_worst": {
+  "value": 0.915,
+  "check": "euler",
+  "detail": {
+   "value": 0.915,
+   "member": "R0-T6",
+   "case": "corner hit 35 g on UB7 alone, dir (+0.94 +0.00 -0.34)"
+  }
+ },
+ "n_cases": 25,
+ "parts": {
+  "core": {
+   "name": "core",
+   "cases": 8,
+   "drawn_mm3": 57956.8,
+   "env_mm3": 444942.8,
+   "orig_mm3": 60320.1,
+   "s": 208.3
+  }
+ },
+ "twins": {
+  "node T6": "T0",
+  "node T4": "T2",
+  "node M5": "M1",
+  "node B6": "B0",
+  "node B5": "B1",
+  "node B4": "B2",
+  "motor pod 4": "pod1",
+  "motor pod 3": "pod2"
+ },
+ "rods": {
+  "small": "3.0 x 1.5 tube, bore 3.2",
+  "tube64": "as drawn"
+ }
+}

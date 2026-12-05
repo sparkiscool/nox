@@ -199,13 +199,14 @@ def clearance_block(sockets):
     off it (BORE + 0.1 with a flat-topped teardrop, its flat 0.1 over the circle, up; the lead-in; a 1.0 vent through the
     blind end). Raised dots (1.4 across, 0.5 high) on the plate beside each bore count it."""
     depth = {}
-    for od in BARS:
-        ds = sorted(s["depth"] for s in sockets if abs(s["tube_od"] - od) < 0.1)
-        depth[od] = round(float(np.median(ds)), 1) if ds else (12.0 if od < 4 else 18.0)
+    for od in BARS:                                              # landing v2 (step 24, Spark 4 Dec): the deepest socket of each tube
+        ds = sorted(s["depth"] for s in sockets if abs(s["tube_od"] - od) < 0.1)   # (the landing path's, the hardest slide)
+        depth[od] = round(float(max(ds)), 1) if ds else (12.0 if od < 4 else 18.0)
     # plate, walls, between bores, the dots' strip. The plate is 3.5: on a 2.0 plate each lying bar's foot (plate + the 2.0 wall
     # under its bore) splits off at the gate's 2.4 neck depth and hangs on 78 mm2 of plate (81 needed); at 3.5 the plate holds
     # at every neck depth and the bars stand on it whole
-    base_t, wall, gap, mark = 3.5, 2.0, 3.0, 9.0
+    base_t, wall, gap, mark = 3.5, float(getattr(S, "LAND_WALL", 2.0) if getattr(S, "DEEP", False) else 2.0), 3.0, 9.0   # the landing
+    # path's 3.0 wall round its deeper sockets (step 24), as the deepest sockets are built
     pitch = {od: 2 * ((BARS[od] + 6 * STEP + S.BORE_FLAT) / 2 + wall + 0.25) + gap for od in BARS}
     width = max(7 * pitch[od] for od in BARS) + 2.0
     solids, cuts, dots, rows_ = [], [], [], []
@@ -345,12 +346,15 @@ def build_coupons():
     # pilots and webs, the heatsink's air, the FC's four O10 posts with the insert bores, the deck's windows over the Radxa's screws
     rbox = np.asarray(M["radxa"]["box"], float)
     flo, fhi = bought_box(rows, "FC MicoAir743 AIO")
-    # Cut flat at the floor's underside, 6 behind the Radxa and 6.5 (or 9.5) ahead of it: 4 either side cut through a cross wall
+    # Cut flat at the floor's underside, 4 (or 6) behind the Radxa and 6.5 (or more) ahead of it: 4 either side cut through a cross wall
     # in front (a 1.5 slice) and the posts' joint. The cut floor alone (2.0) splits from the posts and rails at the gate's 3.0
     # neck depth (in the core the tray's ribs and bars under it join them), so the coupon stands on a 2.0 base under the floor,
     # coupon only: nothing of the fit is below the floor.
     variants = []
-    for xa_, xb_ in ((rbox[0][0] - 6.0, rbox[1][0] + 6.5), (rbox[0][0] - 6.0, rbox[1][0] + 9.5)):
+    # (step 27: the pack 15.5 forward and the core giving way to it left a 2.0 slab on 1.5 necks at both ends; more ends tried.
+    # The rear one: 6 behind the Radxa the cut leaves the cross wall at x -44.4 a 1 mm slab on necks (123 mm3 eroded apart, 4 Dec);
+    # 4 behind it stops short of that wall)
+    for xa_, xb_ in [(rbox[0][0] - b, rbox[1][0] + e) for b in (4.0, 6.0) for e in (6.5, 9.5, 3.5, 12.5, 15.5, 18.5)]:
         region = G.box([xa_, -cy - 1.0, z0], [xb_, cy + 1.0, flo[2] + 0.5])
         base = G.box([xa_, -cy, z0 - 2.0], [xb_, cy, z0 + 0.01])
         variants.append((f"x {xa_:g} to {xb_:g}, on a 2.0 base under the floor", G.union([intersect(core_m, region), base])))
@@ -404,9 +408,11 @@ def build_coupons():
     variants = []
     # 8 (or 12) over the floor's underside: lower, the side walls go and each corner guide hangs on the 2.0 floor alone (a neck
     # at the gate); 2.6 ahead of the pocket the cut falls in the gap before the next cross wall (3.5 sliced it to 1.0)
-    for top, fr in ((8.0, 2.6), (12.0, 2.6)):
-        region = G.box([X1 - ST["end_bar"] - 2.0, -cy - 3.0, min(zg, xlo[2]) - 2.5], [xhi[0] + fr, cy + 3.0, z0 + top])
-        variants.append((f"cut {top:g} mm over the floor's underside", intersect(core_m, region)))
+    # (4 Dec: with the pack 15.5 forward the rear cut 2.0 behind the front bar left a 1.1 wall at each side, y +-18.5; 3.0
+    # behind it, or 1.0, cuts clear)
+    for top, fr, rb in ((8.0, 2.6, 3.0), (8.0, 2.6, 1.0), (8.0, 2.6, 4.0), (12.0, 2.6, 3.0), (8.0, 2.6, 2.0)):
+        region = G.box([X1 - ST["end_bar"] - rb, -cy - 3.0, min(zg, xlo[2]) - 2.5], [xhi[0] + fr, cy + 3.0, z0 + top])
+        variants.append((f"cut {top:g} mm over the floor's underside and {rb:g} behind the front bar", intersect(core_m, region)))
     XW = p["XT60W"]
     out.append(dict(
         key="strap_tray_xt60w", name="Strap tray front end and XT60W pocket (core)", parent="core", material="pctg", variants=variants,
@@ -464,7 +470,9 @@ def build_coupons():
         measured=dict(box=M["buck"]["box"]),
         dims=[dim("12 V step-down", "17 x 11 x 4 (Mini-360 class)", 17.0, "not bought: E", "E")]))
 
-    # 07 / 08 rear joint: one strut's lap (the rear foot's outer tongue, the core's inner tongue with its two insert bores)
+    # 07 / 08 rear joint: one strut's lap (the rear foot's outer tongue, the core's inner tongue with its two insert bores). Step 23
+    # (rods back where lighter) put 6 x 4 tubes in node B3's and the core's CQ sockets in place of the lapped struts: no rear foot, so
+    # no lap coupons (DEFAULT, 3 Dec: the tube's 6.2 socket bore is coupon 00's 6 mm row, as every 6 mm socket); the numbers after close up
     if "rear foot B3" in rows and a.get("rear_foot"):
         R = p["REAR_PRINTED"]; jt = a["rear_foot"]["joints"][0]
         b = nodes[R["node"]]; q = nodes[jt["tie"]]
@@ -538,16 +546,17 @@ def build_coupons():
                                  dim("carbon tube 6 x 4", "outside diameter (socket bore 6.2)", 6.0, SRC["tube64"], "P"),
                                  dim("carbon tube 3.0 x 1.5", "outside diameter (socket bore 3.2)", 3.0, SRC["tube3"], "spec")]))
 
-    # 11 LED clip (all four are this file or its mirror's twin)
+    # 11 LED clip (all four are this file or its mirror's twin); step 27's LED strips are taped on (NOT_MADE)
     out.append(dict(
         key="led_clip", name="LED clip (whole part)", parent="LED clip left 1", material="pctg",
-        solid=to_mf(part_mesh(rows, "LED clip left 1")),
+        solid=to_mf(part_mesh(rows, "LED clip left 1")) if "LED clip left 1" in rows else None,
         checks="The C-clip snaps onto a 3.0 tube (bore %.2f) and the usmile LED (O11 x 26) pushes into its ring (O11.3, 2.0 "
-               "wall), lens forward; a drop of CA holds it if it turns." % M["leds"]["at"][0]["clip_bore"],
+               "wall), lens forward; a drop of CA holds it if it turns." % ((M.get("leds") or {}).get("at") or [{}])[0].get("clip_bore", 0.0),
         mates="usmile 12 V 1.5 W LED (O11 x 26), 3.0 x 1.5 carbon tube",
         cut="the whole part",
         dims=[dim("usmile LED head light", "O11 x 26, 5 g", 11.0, SRC["maker"] + " (usmile listing)", "E"),
               dim("carbon tube 3.0 x 1.5", "outside diameter", 3.0, SRC["tube3"], "spec")]))
+    out = [c for c in out if not ("solid" in c and c["solid"] is None)]   # only a coupon whose part is gone (the LED clips, step 27)
 
     # 12 / 13 a bumper node and its dome from this build: the node that the most domes' file is used by
     dome_rows = [r for r in a["parts"] if r["name"].startswith("dome ")]
@@ -557,6 +566,35 @@ def build_coupons():
     fname, nodes_ = max(count.items(), key=lambda kv: len(kv[1]))
     n = nodes_[0]
     g_ = a["domes"][n]
+    if "raised PCTG face" in str(g_.get("kind", "")):          # step 25 (landing v2): the raised face and its full dome
+        from duet.scout import faces as FC
+        fd = FC.dims(FC.spec())
+        out.append(dict(
+            key="bumper_node", name=f"Bumper node {n} (whole part)", parent=f"node {n}", material="pctg",
+            solid=to_mf(part_mesh(rows, f"node {n}")),
+            checks=("Set the Ruthex M3 x 5.7 insert in the %.1f x %g pilot under the dish floor with the iron, flush with the floor. "
+                    "Slide the tubes in dry (by hand) to the bottom of each socket. Set the dome (coupon {#bumper_dome}) in the dish, "
+                    "its hole round the PCTG ring; the 12 x 1 washer and the M3 x 8 button head down the counterbore with a 2.0 key "
+                    "until the washer lands on the ring. No glue." % (fd["PILOT_D"], fd["PILOT_L"])),
+            mates="dome (coupon {#bumper_dome}), M3 x 8 button (ISO 7380), M3 washer 12 x 1, Ruthex M3 x 5.7 insert, 3.0 x 1.5 tubes",
+            cut="the whole part",
+            measured=dict(screw=g_.get("screw"), z_f_mm=g_.get("z_f"), crown_mm=g_.get("crown"), stroke_mm=g_.get("stroke")),
+            dims=[dim("Ruthex M3 x 5.7 heat-set insert", "in a %.1f x %g pilot" % (fd["PILOT_D"], fd["PILOT_L"]), 5.7,
+                      "duet/bumpers/interface.json (on hand, nox/parts-list.md)", "P"),
+                  dim("M3 x 8 button (ISO 7380)", "head O5.7 x 1.65, 2.0 key", 5.7, SRC["hw"], "spec"),
+                  dim("M3 washer 12 x 1", "outside diameter", 12.0, "duet/bumpers/interface.json (E)", "E")]))
+        out.append(dict(
+            key="bumper_dome", name=f"Bumper dome R {g_['R']:g} (as node {n})", parent=f"dome {n}",
+            material=p.get("DOME_MAT", "tpu_foam"), solid=to_mf(part_mesh(rows, f"dome {n}")), mass_printed_g=g_["mass"],
+            checks="Prints crown up on its own flat bottom, every underside at 45 deg, no supports; sits in coupon "
+                   "{#bumper_node}'s dish round its ring.",
+            mates="bumper node (coupon {#bumper_node})",
+            cut=f"the print file itself ({fname}, used by {len(nodes_)} nodes: {', '.join(nodes_)}); a stand-in from the face spec's "
+                "ring numbers until duet/bumpers draws the dome",
+            print_note=f"foaming TPU printed unfoamed (about 190 C), gyroid {100 * g_.get('rho', 0.25):.0f} %: {g_['mass']:.2f} g with "
+                       "its screw, washer and insert (the bumper model, E)",
+            dims=[]))
+        return out, rows, a
     out.append(dict(
         key="bumper_node", name=f"Bumper node {n} (whole part)", parent=f"node {n}", material="pctg",
         solid=to_mf(part_mesh(rows, f"node {n}")),
@@ -583,6 +621,7 @@ def build_coupons():
 
 NOT_MADE = [
     ("Radxa microSD and USB-C", "reached from the -y side over the rail (coupon {#body_stack} shows it); no coupon of their own"),
+    ("LED strips (step 27)", "12 V strips taped along the front diagonal rods (T0-B7, T6-B7); nothing printed holds a strip"),
     ("Leads and ties", "the LEDs', the camera's USB, the SG90's and the UBEC's leads run along rods and the boom on 2.5 mm zip "
      "ties (E): nothing printed to test"),
 ]
@@ -760,9 +799,13 @@ def main():
         fn = f"{num[c['key']]}_{c['key']}.stl"
         path = os.path.join(OUT, fn)
         tried = []
+        whole_down = None                         # a whole part prints as the part does (its print_down), not on its own pick
+        if c["parent"] and c.get("cut") == "the whole part":
+            pd0 = rows.get(c["parent"], {}).get("print_down")
+            whole_down = np.asarray(pd0, float) if pd0 else None
         for label, solid in c.get("variants") or [(None, c["solid"])]:   # the first cut that passes the gate is kept
             t = to_tm(solid)
-            m, n_down, area = orient(t)
+            m, n_down, area = orient(t, down=whole_down)
             m.export(path)
             verdict, info = solid_check(path)
             tried.append(dict(variant=label, solid_check=verdict, info=info) if label else None)

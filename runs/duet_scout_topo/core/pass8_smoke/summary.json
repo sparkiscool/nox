@@ -1,0 +1,72 @@
+{
+ "part": "core",
+ "name": "core",
+ "pas": "pass8",
+ "smoke": true,
+ "interface_bound": false,
+ "h": 2.5,
+ "backend": "direct",
+ "caps": {
+  "min_stage": 2,
+  "max_stage": 2,
+  "hold_stage": 2
+ },
+ "time_limit_s": 14400,
+ "gen_cm3": 8.564,
+ "setup_hash": "49a76e356881",
+ "fmm_path": "scipy_edt_fallback",
+ "factor": "splu (scipy; pypardiso not installed)",
+ "print_down_drone": [
+  0.0,
+  0.0,
+  -1.0
+ ],
+ "status": null,
+ "fail": null,
+ "engine_solid_ok": false,
+ "mass_topo_g": 88.43,
+ "mass_drawn_g": 79.22,
+ "mass_engine_g": 89.89,
+ "worst_topo": 3.284,
+ "worst_topo_case": "landing one foot UB3 tilt 30",
+ "worst_drawn": 3.26,
+ "worst_drawn_case": "landing one foot UB3 tilt 30",
+ "worst_ref": 2.521,
+ "mass_ref_g": 97.44,
+ "total_s": 1622,
+ "peak_gb": 3.011028,
+ "iterations": 0,
+ "gate": {
+  "gate": {
+   "ok": false,
+   "line": "/home/user/nox/.claude/worktrees/agent-a67d740a32fdac20b/runs/duet_scout_topo/core/pass8_smoke/core_print.stl FAIL {'bodies_plain': 3, 'bodies_eroded': 3, 'eroded_volumes_mm3': [39666.2, 203.8, 203.3], 'necks': [{'neck_under_mm': 2.4, 'blob_thick_mm': 4.5, 'joint_mm2': 59.8, 'blob_mm3': 54.7, 'at': [-110.6, -0.0, 46.9]}, {'neck_under_mm': 3.0, 'blob_thick_mm': 9.3, 'joint_mm2': 209.6, 'blob_mm3': 507.1, 'at': [-108.4, 0.0, 33.0]}], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 14, 'ok': False}"
+  },
+  "wall2": {
+   "ok": false,
+   "line": "/home/user/nox/.claude/worktrees/agent-a67d740a32fdac20b/runs/duet_scout_topo/core/pass8_smoke/core_print.stl FAIL {'bodies_plain': 3, 'bodies_eroded': 3, 'eroded_volumes_mm3': [33187.1, 136.2, 135.9], 'necks': [{'neck_under_mm': 2.4, 'blob_thick_mm': 4.5, 'joint_mm2': 59.8, 'blob_mm3': 54.7, 'at': [-110.6, -0.0, 46.9]}, {'neck_under_mm': 3.0, 'blob_thick_mm': 9.3, 'joint_mm2': 209.6, 'blob_mm3': 507.1, 'at': [-108.4, 0.0, 33.0]}], 'drawn_not_in_main': [], 'thin_walls': [{'kind': 'wall', 'thick_mm': 2.0, 'core_mm3': 174.81, 'at': [-112.1, -0.0, 41.2], 'span': [6.2, 1.9, 0.4]}], 'acute_edges': "
+  }
+ },
+ "gate_engine_file": "the print file",
+ "export_pose": "bed",
+ "print_extent_mm": [
+  172.9,
+  79.6,
+  64.0
+ ],
+ "bed_square_mm": 139.5,
+ "bed_turn_deg": 45.0,
+ "accepted": false,
+ "mirror": {
+  "max_mm": 2.139,
+  "p95_mm": 0.006,
+  "mean_mm": 0.004,
+  "cg_y_mm": -0.003,
+  "vol_mm3": 73081.0
+ },
+ "accept_fail": [
+  "gate FAIL",
+  "wall under 2.0",
+  "off its mirror 2.139 mm",
+  "weaker (3.284 vs drawn 3.26)"
+ ]
+}
