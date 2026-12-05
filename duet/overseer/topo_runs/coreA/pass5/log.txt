@@ -69,75 +69,75 @@ layout: gate ties: held bodies thinner than 2.0 mm (59 cells) count by their cov
 layout: 14 load cases + 60 tie cases (10 bodies tied, 1 held by support 'default') + 54 gate ties + 0 held ties
 layout: 114 tie cases dropped; 10 drawn bodies held to body 2 by the connectivity row instead (limit 20.0 x the all-solid measure)
 fem: grid (32, 40, 32) = 40,960 elements, 28,413 active dofs; backend direct (direct estimate 0.2 GB, budget 11.7 GB)
-audit: memory: estimated peak 1.0 GB (held 0.62, factor 0.15, assembly 0.07, block 0.18, energies 0.02) for 14 cases on 28,413 active dofs (direct), limit 14 GB
-audit: memory: build from the envelope: estimated peak 4.7 GB (held 0.62, gate 4.07, mesh 0.0) for a 107.8 x 140.8 x 96.9 mm part (97 M gate cells at 0.25 mm; held + the larger of gate and mesh, one after the other), limit 14 GB
+audit: memory: estimated peak 1.1 GB (held 0.67, factor 0.15, assembly 0.07, block 0.18, energies 0.02) for 14 cases on 28,413 active dofs (direct), limit 14 GB
+audit: memory: build from the envelope: estimated peak 4.7 GB (held 0.67, gate 4.07, mesh 0.0) for a 107.8 x 140.8 x 96.9 mm part (97 M gate cells at 0.25 mm; held + the larger of gate and mesh, one after the other), limit 14 GB
 cavity: no-sealed-void constraint on 6,537 cells (3,824 free nodes), T0 37.01; 12 fixed-void cells no outside reaches (drawn chamber)
 connect: 10 drawn bodies must join the hub through material; 6,525 cells, 9,096 free nodes, T0 0.2158
 layout: connectivity 452.16 (limit 20.0); hottest body 5 at 571.62
-memory: peak 2.5 GB after the first iteration (estimate 1.04 GB, limit 14 GB)
+memory: peak 2.5 GB after the first iteration (estimate 1.09 GB, limit 14 GB)
 it   1 beta    1 J  10.0000 vol 0.1249 (dil 0.1509 g -0.028) grey 60.2% ch 0.100 worst hit wall -y on T6-T5-XB5 [x1 1.35e+03 cav 1.00 (off) 0.9s
-it   2 beta    1 J 177.8990 vol 0.1465 (dil 0.1750 g +0.128) grey 68.9% ch 0.100 worst handling 50 N at node P1 alo 2.63e+04 cav 1.00 (off) 0.8s
+it   2 beta    1 J 177.8990 vol 0.1465 (dil 0.1750 g +0.128) grey 68.9% ch 0.100 worst handling 50 N at node P1 alo 2.63e+04 cav 1.00 (off) 0.9s
 it   3 beta    1 J  35.2230 vol 0.1430 (dil 0.1696 g +0.093) grey 57.2% ch 0.100 worst landing tilt30 az45 on XB0 [ 5.53e+03 cav 1.00 (off) 0.9s
-it   4 beta    1 J 122.6604 vol 0.1546 (dil 0.1818 g +0.171) grey 58.4% ch 0.100 worst handling 50 N at node P1 alo 1.82e+04 cav 1.00 (off) 0.9s
-it   5 beta    1 J   6.6586 vol 0.1512 (dil 0.1775 g +0.143) grey 55.7% ch 0.100 worst landing tilt30 az45 on XB0 [ 1.1e+03 cav 2.30 (off) 1.0s
+it   4 beta    1 J 122.6604 vol 0.1546 (dil 0.1818 g +0.171) grey 58.4% ch 0.100 worst handling 50 N at node P1 alo 1.82e+04 cav 1.00 (off) 0.8s
+it   5 beta    1 J   6.6586 vol 0.1512 (dil 0.1775 g +0.143) grey 55.7% ch 0.100 worst landing tilt30 az45 on XB0 [ 1.1e+03 cav 2.30 (off) 0.8s
 layout: connectivity 38.29 (limit 20.0); hottest body 9 at 49.12
 layout: no-cavity row on at it 6 (measure 3.05, limit 5.0)
-it   6 beta    1 J  34.7579 vol 0.1268 (dil 0.1481 g -0.037) grey 43.3% ch 0.100 worst handling 50 N at the middle  5.14e+03 cav 3.05 1.1s
-it   7 beta    1 J  13.7144 vol 0.1250 (dil 0.1464 g -0.048) grey 43.8% ch 0.100 worst landing tilt30 az45 on XB0 [ 2.38e+03 cav 2.95 0.8s
-it   8 beta    1 J  10.0373 vol 0.1219 (dil 0.1428 g -0.072) grey 43.8% ch 0.100 worst landing tilt30 az45 on XB0 [ 1.77e+03 cav 2.32 0.9s
-it   9 beta    1 J   7.8905 vol 0.1266 (dil 0.1477 g -0.040) grey 43.7% ch 0.100 worst landing tilt30 az45 on XB0 [ 1.39e+03 cav 2.42 0.8s
-it  10 beta    1 J   3.0854 vol 0.1270 (dil 0.1483 g -0.036) grey 44.7% ch 0.100 worst handling 50 N at the middle  466 cav 2.06 0.8s
+it   6 beta    1 J  34.7579 vol 0.1268 (dil 0.1481 g -0.037) grey 43.3% ch 0.100 worst handling 50 N at the middle  5.14e+03 cav 3.05 0.9s
+it   7 beta    1 J  13.7144 vol 0.1250 (dil 0.1464 g -0.048) grey 43.8% ch 0.100 worst landing tilt30 az45 on XB0 [ 2.38e+03 cav 2.95 0.7s
+it   8 beta    1 J  10.0373 vol 0.1219 (dil 0.1428 g -0.072) grey 43.8% ch 0.100 worst landing tilt30 az45 on XB0 [ 1.77e+03 cav 2.32 0.7s
+it   9 beta    1 J   7.8905 vol 0.1266 (dil 0.1477 g -0.040) grey 43.7% ch 0.100 worst landing tilt30 az45 on XB0 [ 1.39e+03 cav 2.42 0.7s
+it  10 beta    1 J   3.0854 vol 0.1270 (dil 0.1483 g -0.036) grey 44.7% ch 0.100 worst handling 50 N at the middle  466 cav 2.06 0.7s
 layout: connectivity 21.04 (limit 20.0); hottest body 5 at 26.29
-it  11 beta    1 J   2.0893 vol 0.1273 (dil 0.1487 g -0.026) grey 45.1% ch 0.100 worst handling 50 N at the middle  312 cav 1.84 0.8s
-it  12 beta    1 J   1.6379 vol 0.1286 (dil 0.1499 g -0.018) grey 44.1% ch 0.100 worst handling 50 N at the middle  241 cav 1.48 0.8s
-it  13 beta    1 J   1.3836 vol 0.1296 (dil 0.1506 g -0.013) grey 43.3% ch 0.100 worst handling 50 N at the middle  200 cav 1.48 0.8s
-it  14 beta    1 J   1.2203 vol 0.1304 (dil 0.1510 g -0.011) grey 42.2% ch 0.100 worst handling 50 N at the middle  174 cav 1.48 0.8s
-it  15 beta    1 J   1.0955 vol 0.1310 (dil 0.1512 g -0.010) grey 41.3% ch 0.100 worst handling 50 N at the middle  156 cav 1.46 0.8s
+it  11 beta    1 J   2.0893 vol 0.1273 (dil 0.1487 g -0.026) grey 45.1% ch 0.100 worst handling 50 N at the middle  312 cav 1.84 0.7s
+it  12 beta    1 J   1.6379 vol 0.1286 (dil 0.1499 g -0.018) grey 44.1% ch 0.100 worst handling 50 N at the middle  241 cav 1.48 0.7s
+it  13 beta    1 J   1.3836 vol 0.1296 (dil 0.1506 g -0.013) grey 43.3% ch 0.100 worst handling 50 N at the middle  200 cav 1.48 0.7s
+it  14 beta    1 J   1.2203 vol 0.1304 (dil 0.1510 g -0.011) grey 42.2% ch 0.100 worst handling 50 N at the middle  174 cav 1.48 0.7s
+it  15 beta    1 J   1.0955 vol 0.1310 (dil 0.1512 g -0.010) grey 41.3% ch 0.100 worst handling 50 N at the middle  156 cav 1.46 0.7s
 layout: connectivity 19.85 (limit 20.0); hottest body 13 at 25.14
 it  16 beta    1 J   0.9920 vol 0.1315 (dil 0.1513 g -0.000) grey 40.3% ch 0.100 worst handling 50 N at the middle  140 cav 1.78 0.8s
-it  17 beta    1 J   0.9272 vol 0.1309 (dil 0.1502 g -0.008) grey 39.5% ch 0.100 worst handling 50 N at the middle  131 cav 1.43 0.9s
-it  18 beta    1 J   0.8566 vol 0.1314 (dil 0.1503 g -0.007) grey 38.7% ch 0.100 worst handling 50 N at the middle  120 cav 1.68 0.9s
-it  19 beta    1 J   0.7997 vol 0.1318 (dil 0.1504 g -0.006) grey 38.2% ch 0.100 worst handling 50 N at the middle  111 cav 2.23 0.9s
+it  17 beta    1 J   0.9272 vol 0.1309 (dil 0.1502 g -0.008) grey 39.5% ch 0.100 worst handling 50 N at the middle  131 cav 1.43 0.7s
+it  18 beta    1 J   0.8566 vol 0.1314 (dil 0.1503 g -0.007) grey 38.7% ch 0.100 worst handling 50 N at the middle  120 cav 1.68 0.8s
+it  19 beta    1 J   0.7997 vol 0.1318 (dil 0.1504 g -0.006) grey 38.2% ch 0.100 worst handling 50 N at the middle  111 cav 2.23 0.7s
 it  20 beta    1 J   0.7536 vol 0.1322 (dil 0.1505 g -0.005) grey 37.7% ch 0.100 worst handling 50 N at the middle  105 cav 1.76 0.8s
 layout: connectivity 19.88 (limit 20.0); hottest body 13 at 26.17
-it  21 beta    1 J   0.7161 vol 0.1326 (dil 0.1506 g +0.006) grey 37.5% ch 0.100 worst handling 50 N at the middle  99.2 cav 1.88 0.8s
-it  22 beta    1 J   0.7014 vol 0.1315 (dil 0.1492 g -0.004) grey 37.1% ch 0.100 worst hit wall +y on T1-T2-XB1 [x1 97.3 cav 1.92 0.9s
-it  23 beta    1 J   0.6738 vol 0.1318 (dil 0.1492 g -0.004) grey 36.9% ch 0.100 worst hit wall +y on T1-T2-XB1 [x1 93.9 cav 2.37 0.8s
-it  24 beta    1 J   0.6507 vol 0.1320 (dil 0.1493 g -0.003) grey 36.7% ch 0.100 worst hit wall +y on T1-T2-XB1 [x1 91 cav 2.43 0.8s
-it  25 beta    1 J   0.6302 vol 0.1323 (dil 0.1493 g -0.003) grey 36.4% ch 0.100 worst hit wall +y on T1-T2-XB1 [x1 88.6 cav 1.70 0.8s
+it  21 beta    1 J   0.7161 vol 0.1326 (dil 0.1506 g +0.006) grey 37.5% ch 0.100 worst handling 50 N at the middle  99.2 cav 1.88 0.7s
+it  22 beta    1 J   0.7014 vol 0.1315 (dil 0.1492 g -0.004) grey 37.1% ch 0.100 worst hit wall +y on T1-T2-XB1 [x1 97.3 cav 1.92 0.8s
+it  23 beta    1 J   0.6738 vol 0.1318 (dil 0.1492 g -0.004) grey 36.9% ch 0.100 worst hit wall +y on T1-T2-XB1 [x1 93.9 cav 2.37 0.7s
+it  24 beta    1 J   0.6507 vol 0.1320 (dil 0.1493 g -0.003) grey 36.7% ch 0.100 worst hit wall +y on T1-T2-XB1 [x1 91 cav 2.43 0.7s
+it  25 beta    1 J   0.6302 vol 0.1323 (dil 0.1493 g -0.003) grey 36.4% ch 0.100 worst hit wall +y on T1-T2-XB1 [x1 88.6 cav 1.70 0.7s
 layout: beta 1 done: eroded design 60 bodies, main 66.0%; drawn bodies outside the main body: 50
 layout: connectivity 30.45 (limit 20.0); hottest body 13 at 40.10
 it  26 beta    2 J   0.9956 vol 0.1234 (dil 0.1750 g -0.039) grey 30.1% ch 0.100 worst handling 50 N at the middle  136 cav 1.40 0.8s
-it  27 beta    2 J   1.1144 vol 0.1257 (dil 0.1786 g -0.020) grey 30.8% ch 0.100 worst handling 50 N at the middle  155 cav 1.84 0.8s
-it  28 beta    2 J   0.8938 vol 0.1279 (dil 0.1797 g -0.014) grey 30.9% ch 0.100 worst hit wall +y on T1-T2-XB1 [x1 124 cav 1.85 0.8s
-it  29 beta    2 J   0.8253 vol 0.1300 (dil 0.1812 g -0.005) grey 30.7% ch 0.100 worst hit wall +y on T1-T2-XB1 [x1 116 cav 1.75 0.9s
-it  30 beta    2 J   0.7902 vol 0.1309 (dil 0.1816 g -0.003) grey 30.7% ch 0.100 worst hit wall +y on T1-T2-XB1 [x1 111 cav 1.66 0.9s
+it  27 beta    2 J   1.1144 vol 0.1257 (dil 0.1786 g -0.020) grey 30.8% ch 0.100 worst handling 50 N at the middle  155 cav 1.84 0.7s
+it  28 beta    2 J   0.8938 vol 0.1279 (dil 0.1797 g -0.014) grey 30.9% ch 0.100 worst hit wall +y on T1-T2-XB1 [x1 124 cav 1.85 0.7s
+it  29 beta    2 J   0.8253 vol 0.1300 (dil 0.1812 g -0.005) grey 30.7% ch 0.100 worst hit wall +y on T1-T2-XB1 [x1 116 cav 1.75 0.7s
+it  30 beta    2 J   0.7902 vol 0.1309 (dil 0.1816 g -0.003) grey 30.7% ch 0.100 worst hit wall +y on T1-T2-XB1 [x1 111 cav 1.66 0.7s
 layout: connectivity 19.80 (limit 20.0); hottest body 13 at 25.67
-it  31 beta    2 J   0.7660 vol 0.1315 (dil 0.1818 g +0.004) grey 30.7% ch 0.100 worst hit wall +y on T1-T2-XB1 [x1 108 cav 1.42 0.8s
-it  32 beta    2 J   0.7645 vol 0.1309 (dil 0.1807 g -0.002) grey 30.5% ch 0.100 worst hit wall +y on T1-T2-XB1 [x1 107 cav 1.49 0.9s
-it  33 beta    2 J   0.7508 vol 0.1312 (dil 0.1807 g -0.001) grey 30.6% ch 0.100 worst hit wall +y on T1-T2-XB1 [x1 105 cav 1.53 0.8s
-it  34 beta    2 J   0.7404 vol 0.1315 (dil 0.1808 g -0.001) grey 30.5% ch 0.100 worst hit wall +y on T1-T2-XB1 [x1 104 cav 1.73 0.8s
-it  35 beta    2 J   0.7326 vol 0.1318 (dil 0.1808 g -0.001) grey 30.4% ch 0.100 worst hit wall +y on T1-T2-XB1 [x1 103 cav 1.60 0.8s
+it  31 beta    2 J   0.7660 vol 0.1315 (dil 0.1818 g +0.004) grey 30.7% ch 0.100 worst hit wall +y on T1-T2-XB1 [x1 108 cav 1.42 0.7s
+it  32 beta    2 J   0.7645 vol 0.1309 (dil 0.1807 g -0.002) grey 30.5% ch 0.100 worst hit wall +y on T1-T2-XB1 [x1 107 cav 1.49 0.7s
+it  33 beta    2 J   0.7508 vol 0.1312 (dil 0.1807 g -0.001) grey 30.6% ch 0.100 worst hit wall +y on T1-T2-XB1 [x1 105 cav 1.53 0.7s
+it  34 beta    2 J   0.7404 vol 0.1315 (dil 0.1808 g -0.001) grey 30.5% ch 0.100 worst hit wall +y on T1-T2-XB1 [x1 104 cav 1.73 0.7s
+it  35 beta    2 J   0.7326 vol 0.1318 (dil 0.1808 g -0.001) grey 30.4% ch 0.100 worst hit wall +y on T1-T2-XB1 [x1 103 cav 1.60 0.7s
 layout: connectivity 19.96 (limit 20.0); hottest body 13 at 26.06
-it  36 beta    2 J   0.7263 vol 0.1320 (dil 0.1809 g +0.007) grey 30.4% ch 0.100 worst hit wall +y on T1-T2-XB1 [x1 102 cav 1.59 0.8s
-it  37 beta    2 J   0.7389 vol 0.1307 (dil 0.1794 g -0.001) grey 30.2% ch 0.100 worst hit wall +y on T1-T2-XB1 [x1 103 cav 1.67 0.8s
+it  36 beta    2 J   0.7263 vol 0.1320 (dil 0.1809 g +0.007) grey 30.4% ch 0.100 worst hit wall +y on T1-T2-XB1 [x1 102 cav 1.59 0.7s
+it  37 beta    2 J   0.7389 vol 0.1307 (dil 0.1794 g -0.001) grey 30.2% ch 0.100 worst hit wall +y on T1-T2-XB1 [x1 103 cav 1.67 0.7s
 layout: beta 2 done: eroded design 62 bodies, main 66.0%; drawn bodies outside the main body: 51
 it  38 beta    4 J   1.7280 vol 0.1168 (dil 0.2097 g -0.091) grey 15.5% ch 0.100 worst handling 50 N at the middle  241 cav 1.73 0.8s
-it  39 beta    4 J   1.5394 vol 0.1257 (dil 0.2265 g -0.018) grey 17.4% ch 0.100 worst handling 50 N at the middle  221 cav 1.31 0.8s
-it  40 beta    4 J   2.4599 vol 0.1253 (dil 0.2267 g -0.017) grey 17.5% ch 0.100 worst handling 50 N at node P1 alo 356 cav 1.39 0.8s
+it  39 beta    4 J   1.5394 vol 0.1257 (dil 0.2265 g -0.018) grey 17.4% ch 0.100 worst handling 50 N at the middle  221 cav 1.31 0.7s
+it  40 beta    4 J   2.4599 vol 0.1253 (dil 0.2267 g -0.017) grey 17.5% ch 0.100 worst handling 50 N at node P1 alo 356 cav 1.39 0.7s
 layout: connectivity 20.21 (limit 20.0); hottest body 13 at 24.68
-it  41 beta    4 J   1.3296 vol 0.1280 (dil 0.2277 g -0.015) grey 17.2% ch 0.100 worst handling 50 N at the middle  187 cav 1.37 0.8s
+it  41 beta    4 J   1.3296 vol 0.1280 (dil 0.2277 g -0.015) grey 17.2% ch 0.100 worst handling 50 N at the middle  187 cav 1.37 0.7s
 it  42 beta    4 J   1.1118 vol 0.1307 (dil 0.2290 g -0.009) grey 17.4% ch 0.100 worst handling 50 N at the middle  154 cav 1.39 0.8s
 it  43 beta    4 J   1.0251 vol 0.1327 (dil 0.2301 g -0.005) grey 17.2% ch 0.100 worst handling 50 N at the middle  141 cav 1.29 0.8s
 it  44 beta    4 J   0.9760 vol 0.1341 (dil 0.2305 g -0.003) grey 17.0% ch 0.100 worst hit wall +y on T1-T2-XB1 [x1 135 cav 1.40 0.8s
-it  45 beta    4 J   0.9424 vol 0.1351 (dil 0.2307 g -0.002) grey 16.5% ch 0.100 worst hit wall +y on T1-T2-XB1 [x1 130 cav 1.40 0.9s
+it  45 beta    4 J   0.9424 vol 0.1351 (dil 0.2307 g -0.002) grey 16.5% ch 0.100 worst hit wall +y on T1-T2-XB1 [x1 130 cav 1.40 0.7s
 layout: connectivity 19.86 (limit 20.0); hottest body 13 at 25.56
-it  46 beta    4 J   0.9169 vol 0.1360 (dil 0.2308 g +0.014) grey 16.3% ch 0.100 worst hit wall +y on T1-T2-XB1 [x1 127 cav 1.35 0.8s
+it  46 beta    4 J   0.9169 vol 0.1360 (dil 0.2308 g +0.014) grey 16.3% ch 0.100 worst hit wall +y on T1-T2-XB1 [x1 127 cav 1.35 0.9s
 it  47 beta    4 J   0.9605 vol 0.1335 (dil 0.2270 g -0.002) grey 16.0% ch 0.100 worst hit wall +y on T1-T2-XB1 [x1 132 cav 1.41 0.8s
 it  48 beta    4 J   0.9397 vol 0.1342 (dil 0.2273 g -0.001) grey 16.0% ch 0.100 worst hit wall +y on T1-T2-XB1 [x1 130 cav 1.54 0.8s
-layout: stopped (beta_stop) at it 48, beta 4, 40 s
+layout: stopped (beta_stop) at it 48, beta 4, 36 s
 layout: beta 4 done: eroded design 62 bodies, main 52.9%; drawn bodies outside the main body: 51
-coarse stage done: 48 iterations, 177 s, peak 2.570048 GB
+coarse stage done: 48 iterations, 155 s, peak 2.573052 GB
 coreA: grid (56, 80, 56) h 2.0 = 250,880 cells; design 47,883 (383.1 cm3), drawn 4,546, void 198,451
   support default: 74 cells, 320 nodes
 layout: organic finish: drawn bodies kept as 2.5 mm functional skins (26.88 cm3); 9.49 cm3 of drawn volume opened to the design
@@ -150,30 +150,44 @@ layout: 14 load cases + 84 tie cases (14 bodies tied, 1 held by support 'default
 layout: 162 tie cases dropped; 14 drawn bodies held to body 5 by the connectivity row instead (limit 20.0 x the all-solid measure)
 layout: reachability OK: every drawn body can be joined by members of 6.25 mm
 fem: grid (56, 80, 56) = 250,880 elements, 193,395 active dofs; backend direct (direct estimate 1.9 GB, budget 11.7 GB)
-audit: memory: estimated peak 4.2 GB (held 0.87, factor 1.95, assembly 0.51, block 0.74, energies 0.15) for 14 cases on 193,395 active dofs (direct), limit 14 GB
-audit: memory: build from the envelope: estimated peak 4.9 GB (held 0.87, gate 4.07, mesh 0.0) for a 107.8 x 140.8 x 96.9 mm part (97 M gate cells at 0.25 mm; held + the larger of gate and mesh, one after the other), limit 14 GB
+audit: memory: estimated peak 4.2 GB (held 0.9, factor 1.95, assembly 0.51, block 0.74, energies 0.15) for 14 cases on 193,395 active dofs (direct), limit 14 GB
+audit: memory: build from the envelope: estimated peak 5.0 GB (held 0.9, gate 4.07, mesh 0.0) for a 107.8 x 140.8 x 96.9 mm part (97 M gate cells at 0.25 mm; held + the larger of gate and mesh, one after the other), limit 14 GB
 cavity: no-sealed-void constraint on 52,369 cells (40,541 free nodes), T0 44.81; 154 fixed-void cells no outside reaches (drawn chamber)
 audit: room_full 0.578 filled solid ('landing tilt30 az270 on XB5 [x2, limit 0.5]'), budget 13% of the room, uniformly thinned ~4.59
 layout: warm start from a (32, 40, 32) grid (h 4.0): mean x 0.163
 connect: 14 drawn bodies must join the hub through material; 52,215 cells, 62,967 free nodes, T0 0.3757
 layout: connectivity 110.97 (limit 20.0); hottest body 3 at 152.35
-memory: peak 3.1 GB after the first iteration (estimate 4.21 GB, limit 14 GB)
-it   1 beta    4 J  10.0000 vol 0.1391 (dil 0.2544 g +0.104) grey 22.9% ch 0.100 worst landing tilt30 az45 on XB0 [ 1.83e+03 cav 1.22 (off) 11.7s
-it   2 beta    4 J   5.7194 vol 0.1427 (dil 0.2595 g +0.126) grey 23.1% ch 0.100 worst landing tilt15 az90 on XB1 [ 923 cav 1.12 (off) 11.0s
-it   3 beta    4 J   4.5797 vol 0.1464 (dil 0.2643 g +0.147) grey 23.4% ch 0.100 worst landing tilt30 az90 on XB1 [ 771 cav 1.18 (off) 10.7s
-it   4 beta    4 J   3.8142 vol 0.1551 (dil 0.2752 g +0.194) grey 24.1% ch 0.100 worst landing tilt30 az90 on XB1 [ 617 cav 1.17 (off) 11.1s
-it   5 beta    4 J   3.0736 vol 0.1550 (dil 0.2734 g +0.186) grey 23.6% ch 0.100 worst landing tilt30 az90 on XB1 [ 486 cav 1.16 (off) 11.4s
+memory: peak 3.1 GB after the first iteration (estimate 4.23 GB, limit 14 GB)
+it   1 beta    4 J  10.0000 vol 0.1391 (dil 0.2544 g +0.104) grey 22.9% ch 0.100 worst landing tilt30 az45 on XB0 [ 1.83e+03 cav 1.22 (off) 10.2s
+it   2 beta    4 J   5.7194 vol 0.1427 (dil 0.2595 g +0.126) grey 23.1% ch 0.100 worst landing tilt15 az90 on XB1 [ 923 cav 1.12 (off) 9.3s
+it   3 beta    4 J   4.5797 vol 0.1464 (dil 0.2643 g +0.147) grey 23.4% ch 0.100 worst landing tilt30 az90 on XB1 [ 771 cav 1.18 (off) 8.4s
+it   4 beta    4 J   3.8142 vol 0.1551 (dil 0.2752 g +0.194) grey 24.1% ch 0.100 worst landing tilt30 az90 on XB1 [ 617 cav 1.17 (off) 9.8s
+it   5 beta    4 J   3.0736 vol 0.1550 (dil 0.2734 g +0.186) grey 23.6% ch 0.100 worst landing tilt30 az90 on XB1 [ 486 cav 1.16 (off) 9.9s
 layout: connectivity 28.95 (limit 20.0); hottest body 4 at 38.50
-it   6 beta    4 J   3.4487 vol 0.1533 (dil 0.2695 g +0.182) grey 22.8% ch 0.100 worst landing tilt15 az90 on XB1 [ 555 cav 1.10 (off) 10.7s
-it   7 beta    4 J   4.5732 vol 0.1499 (dil 0.2627 g +0.152) grey 21.8% ch 0.100 worst landing tilt30 az315 on XB6  719 cav 1.10 (off) 10.9s
-it   8 beta    4 J   7.4976 vol 0.1434 (dil 0.2523 g +0.107) grey 20.8% ch 0.100 worst landing tilt30 az315 on XB6  1.4e+03 cav 1.17 (off) 10.9s
-it   9 beta    4 J  11.5389 vol 0.1363 (dil 0.2412 g +0.058) grey 19.7% ch 0.100 worst landing tilt30 az315 on XB6  2.17e+03 cav 1.14 (off) 11.1s
-it  10 beta    4 J  15.6840 vol 0.1287 (dil 0.2291 g +0.005) grey 18.6% ch 0.100 worst landing tilt30 az315 on XB6  2.9e+03 cav 1.06 (off) 10.4s
+it   6 beta    4 J   3.4487 vol 0.1533 (dil 0.2695 g +0.182) grey 22.8% ch 0.100 worst landing tilt15 az90 on XB1 [ 555 cav 1.10 (off) 9.0s
+it   7 beta    4 J   4.5732 vol 0.1499 (dil 0.2627 g +0.152) grey 21.8% ch 0.100 worst landing tilt30 az315 on XB6  719 cav 1.10 (off) 9.4s
+it   8 beta    4 J   7.4976 vol 0.1434 (dil 0.2523 g +0.107) grey 20.8% ch 0.100 worst landing tilt30 az315 on XB6  1.4e+03 cav 1.17 (off) 8.6s
+it   9 beta    4 J  11.5389 vol 0.1363 (dil 0.2412 g +0.058) grey 19.7% ch 0.100 worst landing tilt30 az315 on XB6  2.17e+03 cav 1.14 (off) 9.2s
+it  10 beta    4 J  15.6840 vol 0.1287 (dil 0.2291 g +0.005) grey 18.6% ch 0.100 worst landing tilt30 az315 on XB6  2.9e+03 cav 1.06 (off) 8.2s
 layout: connectivity 19.91 (limit 20.0); hottest body 3 at 24.96
-it  11 beta    4 J   9.1533 vol 0.1268 (dil 0.2261 g -0.003) grey 18.3% ch 0.100 worst landing tilt30 az315 on XB6  1.64e+03 cav 1.09 (off) 10.4s
-it  12 beta    4 J   6.5309 vol 0.1263 (dil 0.2253 g -0.007) grey 18.3% ch 0.100 worst landing tilt15 az90 on XB1 [ 1.05e+03 cav 1.08 (off) 10.3s
-it  13 beta    4 J   5.4079 vol 0.1272 (dil 0.2256 g -0.006) grey 18.2% ch 0.100 worst landing tilt30 az135 on XB2  871 cav 1.05 (off) 10.4s
-it  14 beta    4 J   4.5657 vol 0.1282 (dil 0.2259 g -0.004) grey 18.2% ch 0.100 worst landing tilt30 az135 on XB2  737 cav 1.06 (off) 10.6s
-it  15 beta    4 J   3.8405 vol 0.1290 (dil 0.2261 g -0.003) grey 18.2% ch 0.100 worst landing tilt30 az135 on XB2  626 cav 1.08 (off) 10.6s
+it  11 beta    4 J   9.1533 vol 0.1268 (dil 0.2261 g -0.003) grey 18.3% ch 0.100 worst landing tilt30 az315 on XB6  1.64e+03 cav 1.09 (off) 8.5s
+it  12 beta    4 J   6.5309 vol 0.1263 (dil 0.2253 g -0.007) grey 18.3% ch 0.100 worst landing tilt15 az90 on XB1 [ 1.05e+03 cav 1.08 (off) 8.2s
+it  13 beta    4 J   5.4079 vol 0.1272 (dil 0.2256 g -0.006) grey 18.2% ch 0.100 worst landing tilt30 az135 on XB2  871 cav 1.05 (off) 8.3s
+it  14 beta    4 J   4.5657 vol 0.1282 (dil 0.2259 g -0.004) grey 18.2% ch 0.100 worst landing tilt30 az135 on XB2  737 cav 1.06 (off) 8.3s
+it  15 beta    4 J   3.8405 vol 0.1290 (dil 0.2261 g -0.003) grey 18.2% ch 0.100 worst landing tilt30 az135 on XB2  626 cav 1.08 (off) 8.4s
 layout: connectivity 19.95 (limit 20.0); hottest body 3 at 25.43
-it  16 beta    4 J   3.2422 vol 0.1296 (dil 0.2263 g +0.005) grey 18.1% ch 0.100 worst landing tilt30 az135 on XB2  531 cav 1.08 (off) 10.4s
+it  16 beta    4 J   3.2422 vol 0.1296 (dil 0.2263 g +0.005) grey 18.1% ch 0.100 worst landing tilt30 az135 on XB2  531 cav 1.08 (off) 8.3s
+it  17 beta    4 J   2.9101 vol 0.1286 (dil 0.2246 g -0.002) grey 17.9% ch 0.100 worst landing tilt30 az135 on XB2  466 cav 1.07 (off) 8.2s
+it  18 beta    4 J   2.5936 vol 0.1289 (dil 0.2247 g -0.002) grey 18.0% ch 0.100 worst landing tilt30 az135 on XB2  401 cav 1.07 (off) 8.3s
+it  19 beta    4 J   2.3874 vol 0.1293 (dil 0.2248 g -0.001) grey 18.0% ch 0.100 worst landing tilt30 az135 on XB2  353 cav 1.07 (off) 8.7s
+it  20 beta    4 J   2.2466 vol 0.1296 (dil 0.2248 g -0.001) grey 17.9% ch 0.100 worst landing tilt30 az135 on XB2  320 cav 1.10 (off) 8.6s
+layout: connectivity 19.98 (limit 20.0); hottest body 3 at 25.37
+it  21 beta    4 J   2.1487 vol 0.1299 (dil 0.2249 g +0.008) grey 17.9% ch 0.100 worst hit wall +y on T1-T2-XB1 [x1 309 cav 1.12 (off) 8.2s
+it  22 beta    4 J   2.1896 vol 0.1284 (dil 0.2229 g -0.001) grey 17.7% ch 0.100 worst hit wall +y on T1-T2-XB1 [x1 315 cav 1.12 (off) 8.0s
+it  23 beta    4 J   2.1249 vol 0.1286 (dil 0.2229 g -0.001) grey 17.7% ch 0.100 worst hit wall +y on T1-T2-XB1 [x1 309 cav 1.11 (off) 8.1s
+it  24 beta    4 J   2.0764 vol 0.1287 (dil 0.2230 g -0.001) grey 17.7% ch 0.100 worst hit wall +y on T1-T2-XB1 [x1 305 cav 1.11 (off) 8.2s
+it  25 beta    4 J   2.0328 vol 0.1289 (dil 0.2230 g -0.001) grey 17.7% ch 0.100 worst hit wall +y on T1-T2-XB1 [x1 301 cav 1.11 (off) 8.3s
+layout: built hold from it 25 (beta 4, index 4.18): each of 14 real cases keeps its strength index on the design as built within 1.05 x its own here (at least 0.5 x the worst, 4.25), and its compliance as built and gate-eroded within that of its own
+layout: beta 4 done: eroded design 5 bodies, main 96.1%; drawn bodies outside the main body: 1
+EARLY FAIL: early fail: index 4.18 in 'landing tilt30 az270 on XB5 [x2, limit 0.5]' at [19.9, -9.0, -78.6] after beta 4.0 (it 25), over 3.0 x max_worst 1.0; the run stops here (447 s): change the setup (room, volume, loads), do not wait for the rest
+SUMMARY {"part": "coreA", "name": "core piece A (x >= -17.0)", "pas": "pass5", "tag": "", "gen_scale": 1.0, "smoke": false, "h": 2.0, "backend": "direct", "caps": {"min_stage": 10, "max_stage": 25, "hold_stage": 25}, "time_limit_s": 10800.0, "gen_cm3": 39.77, "setup_hash": "1fdda5392dc6", "fmm_path": "skfmm", "factor": "pardiso", "print_down_drone": [0.0, 0.0, -1.0], "status": "early_fail", "fail": null, "engine_solid_ok": false, "mass_drawn_g": 92.13, "mass_engine_g": null, "worst_topo": 4.18, "worst_topo_case": "landing tilt30 az270 on XB5 [x2, limit 0.5]", "worst_drawn": 20.025, "worst_drawn_case": "landing tilt30 az270 on XB5 [x2, limit 0.5]", "total_s": 447, "peak_gb": 3.24, "peak_rss_gb": 3.24, "iterations": 0, "layout_stop": "beta_stop", "layout_s": 36, "hurried": false, "accepted": false}
