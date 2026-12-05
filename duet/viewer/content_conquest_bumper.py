@@ -1,7 +1,8 @@
 """add the card "Conquest side bumper (5 Dec)" at the top of content.json "overnight": pictures only.
 
-The left side bumper of the Conquest (the right one is its mirror) floating on eight RC oil shocks, over a placeholder core, and
-the shell pressed on its shocks for each hit direction (stroke drawn). Reads only committed pictures in
+The left side bumper of the Conquest (the right one is its mirror) floating on eight RC oil shocks with two anti-tilt bars,
+over a placeholder core, the shell pressed on its shocks for each hit direction (stroke drawn), and the held corner the bars
+fixed (v3). Reads only committed pictures in
 duet/conquest/side_bumper/pics (written by duet/conquest/side_bumper/bumper.py); method, numbers and sources:
 duet/conquest/side_bumper/NOTES.md. Pictures go in as JPEG to keep content.json small.
 
@@ -14,8 +15,10 @@ P = os.path.join(ROOT, "duet/viewer/content.json")
 PICS = os.path.join(ROOT, "duet/conquest/side_bumper/pics")
 TITLE = "Conquest side bumper (5 Dec)"
 
-ORDER = [("bumper_iso.png", "the left side bumper on its eight RC oil shocks over the placeholder core, the right bumper in grey", 1200),
+ORDER = [("bumper_iso.png", "the left side bumper on its eight RC oil shocks and two anti-tilt bars over the placeholder core, the right bumper in grey", 1200),
          ("bumper_legs.png", "the eight shocks seen from below: a pair pushing in and a pair pushing out, each upper and lower, front and rear", 1000),
+         ("bars.png", "one anti-tilt bar close up: a music wire torsion bar whose drop links tie the upper and lower inner shocks' nodes", 1100),
+         ("held_corner.png", "150 N held on a corner: without the bars a shock sits on its stop; with them it uses 59 % of its stroke", 1300),
          ("hit_centre.png", "straight in at the centre: the shell on its shocks, stroke drawn", 1300),
          ("hit_front_top_corner.png", "off centre, front top corner: stroke and tilt", 1300),
          ("hit_front_bottom_corner.png", "off centre, front bottom corner: stroke and tilt", 1300),
