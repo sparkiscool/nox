@@ -26,7 +26,12 @@ and crash. A "dep" item changes the frame for other parts.
 | 19 | Electronics fasteners (self-tap pilots, zip ties) | 1 each | coupons | light | no |
 | 20 | Lights switching | 2 | switch, FC output, relay | light | no |
 
-Order: 5 and 12 (running), then 1 (every other ranking is scored with it), then 2, 3, 6, 7, 15 as one system search per drone,
-then 4, 8, 9, 10, then 13, 14, 16, 17, then 11 benchmarked (node room field running), with 18-20 by coupon alongside.
+Done: 1 (4 Dec, duet/LANDING_MODEL.md: dynamic with damping, confirmed, DEFAULT; Scout V2 worst 23 cm, Overseer 17, F); 5 (4 Dec,
+shape x infill study, duet/bumpers/STUDY.md; both picks hold on the new model, within its 10 % resolution, so the drop coupons decide).
+Order after item 1 (DEFAULT, 4 Dec): 12 (running), then 4 with 18 on the Overseer bottom ring first (its glue B7-B0 governs on a
+20 deg tilt), then 2, 3, 6, 7, 15 as one system search per drone (no rod breaks first, so no strength rise for its own sake; the
+Scout's searches carry the tail-first slap case, its head boom joint CH-HB governs), then 8 (the layer factor moves the Scout
+7.5 to 51 cm), 9 (the pack strap is the Overseer's second limit), 10, then 13, 14, 16, 17, then 11 benchmarked with the slap case
+(node room field running). Every pick from here is confirmed with `--model v2`.
 Already broad (keep, write up method and sources): Scout body shape (14), feet angle (6), selective depths and print directions,
 Overseer LAND_SEC (7), rear camera probe fix (5), the bumper research's 8 landing variants.

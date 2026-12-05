@@ -1,0 +1,185 @@
+{
+ "dyn_variants": {
+  "case": "tilt20 az180 on UB3-UB1-UB5-UB2-UB4-UB6-UB0",
+  "caps": "v2",
+  "variants": {
+   "base (zeta 0.05, mu 0.6, crush returns 50 %, concrete)": {
+    "h": 23.1
+   },
+   "base, solved as the variants are": {
+    "h": 20.9,
+    "runs": [
+     [
+      23.1,
+      1.064,
+      "moment_i",
+      "CH-HB"
+     ],
+     [
+      20.4,
+      0.983,
+      "moment_i",
+      "CH-HB"
+     ]
+    ],
+    "wall_s": 47.9
+   },
+   "zeta 0.02": {
+    "h": 22.1,
+    "runs": [
+     [
+      23.1,
+      1.023,
+      "moment_i",
+      "CH-HB"
+     ]
+    ],
+    "wall_s": 25.7
+   },
+   "zeta 0.10": {
+    "h": 21.5,
+    "runs": [
+     [
+      23.1,
+      1.037,
+      "moment_i",
+      "CH-HB"
+     ]
+    ],
+    "wall_s": 23.9
+   },
+   "friction free": {
+    "h": 15.9,
+    "runs": [
+     [
+      23.1,
+      1.21,
+      "moment_i",
+      "CH-HB"
+     ],
+     [
+      15.8,
+      0.997,
+      "moment_i",
+      "CH-HB"
+     ]
+    ],
+    "wall_s": 37.7
+   },
+   "friction stick": {
+    "h": 104.2,
+    "runs": [
+     [
+      23.1,
+      0.635,
+      "moment_i",
+      "CH-HB"
+     ],
+     [
+      57.3,
+      0.733,
+      "moment_i",
+      "CH-HB"
+     ],
+     [
+      160.4,
+      1.248,
+      "pullout_j",
+      "R0-CR0"
+     ]
+    ],
+    "wall_s": 88.0
+   },
+   "crush returns 70 %": {
+    "h": 22.1,
+    "runs": [
+     [
+      23.1,
+      1.079,
+      "moment_i",
+      "CH-HB"
+     ],
+     [
+      19.9,
+      0.856,
+      "moment_i",
+      "CH-HB"
+     ],
+     [
+      21.9,
+      0.983,
+      "moment_i",
+      "CH-HB"
+     ]
+    ],
+    "wall_s": 83.0
+   },
+   "crush returns 30 %": {
+    "h": 18.6,
+    "runs": [
+     [
+      23.1,
+      1.06,
+      "moment_i",
+      "CH-HB"
+     ],
+     [
+      20.5,
+      1.049,
+      "moment_i",
+      "CH-HB"
+     ],
+     [
+      11.0,
+      0.777,
+      "moment_i",
+      "CH-HB"
+     ]
+    ],
+    "wall_s": 76.4
+   },
+   "soft ground (grass)": {
+    "h": 21.3,
+    "runs": [
+     [
+      23.1,
+      1.1,
+      "moment_i",
+      "CH-HB"
+     ],
+     [
+      19.1,
+      0.893,
+      "moment_i",
+      "CH-HB"
+     ],
+     [
+      21.1,
+      0.992,
+      "moment_i",
+      "CH-HB"
+     ]
+    ],
+    "wall_s": 43.9
+   },
+   "no Euler plateau": {
+    "h": 15.6,
+    "runs": [
+     [
+      23.1,
+      1.179,
+      "moment_i",
+      "CH-HB"
+     ],
+     [
+      16.6,
+      1.033,
+      "moment_i",
+      "CH-HB"
+     ]
+    ],
+    "wall_s": 39.3
+   }
+  }
+ }
+}

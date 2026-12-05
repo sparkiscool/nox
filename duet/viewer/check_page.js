@@ -97,6 +97,26 @@ for (const d of cfg.drones) {
   }
 }
 
+// nodes up close (4 Dec): every data/node_*.json the page names exists, its packed meshes decode to whole triangles, its rods are
+// [x0 y0 z0 x1 y1 z1 r]
+for (const src of new Set([...page.matchAll(/data-src="(data\/node_[^"]+)"/g)].map(m => m[1]))) {
+  const fp = path.join(SITE, src);
+  ok(fs.existsSync(fp), "node view file " + src + " exists");
+  if (!fs.existsSync(fp)) continue;
+  const N = JSON.parse(fs.readFileSync(fp, "utf8"));
+  for (const k of ["drawn", "grown"]) {
+    const P = N.parts && N.parts[k];
+    ok(P && Buffer.from(P.p, "base64").length === P.nv * 6 && Buffer.from(P.i, "base64").length === P.nt * 3 * P.it / 8
+       && P.mn.length === 3 && P.sp.length === 3 && P.sp.every(v => v > 0), src + " " + k + " mesh packs whole (" + (P ? P.nt : 0) + " tris)");
+    if (P) {
+      const ib = Buffer.from(P.i, "base64"), I = P.it === 16 ? new Uint16Array(ib.buffer, ib.byteOffset, ib.length / 2) : new Uint32Array(ib.buffer, ib.byteOffset, ib.length / 4);
+      ok(I.every(v => v < P.nv), src + " " + k + " indices in range");
+    }
+  }
+  ok(Array.isArray(N.rods) && N.rods.length > 0 && N.rods.every(r => r.length === 7 && r.every(num) && r[6] > 0), src + " rods (" + (N.rods || []).length + ")");
+  ok(!N.mark || (N.mark.at && N.mark.at.length === 3 && N.mark.at.every(num)), src + " thin-wall mark");
+}
+
 // ---------------------------------------------------------------- 2. run the page's script
 class El {
   constructor(tag, id) { this.tagName = tag; this.id = id || ""; this.children = []; this.attrs = {}; this.style = {}; this.listeners = {};

@@ -6,15 +6,17 @@ Reads only committed results: duet/bumpers/print_v2/results.json and its picture
 every print file per drone (pics/sheet_<drone>.png, each part's picture cropped, two to a row).
     python3 duet/viewer/content_bumpers.py
 """
-import base64, json, os
+import base64, json, os, sys
 from PIL import Image, ImageChops
 
-ROOT = "/home/user/nox"
+ROOT = sys.argv[1] if len(sys.argv) > 1 else "/home/user/nox"
 P = os.path.join(ROOT, "duet/viewer/content.json")
 D = "duet/bumpers/print_v2"
 PICS = os.path.join(ROOT, D, "pics")
 PRE = "V2 bumpers"
 FOLDER = "noxen/duet/bumpers_v2"
+SC_TODAY = 36.9          # g: today's Scout dome set, fitted (v2 study, E)
+SC_SET = SC_PLAIN = 0.0
 NAME = {"scout": "Scout", "overseer": "Overseer"}
 PRINT = {"scout": ["scout_foot_tpu", "scout_top_tpu", "scout_seat_coupon_pctg", "scout_pull_puck_tpu", "scout_foot_alt_tpu", "scout_foot_foam_alt"],
          "overseer": ["overseer_foot_tpu", "overseer_top_tpu", "overseer_plate_pctg", "overseer_seat_coupon_pctg", "overseer_pull_puck_tpu",
@@ -75,18 +77,22 @@ def main():
     C = json.load(open(P))
     OS_V2 = os_v2()
     R = json.load(open(os.path.join(ROOT, D, "results.json")))["drones"]
+    global SC_SET, SC_PLAIN
+    gs = R["scout"]["grams"]                                         # 8 feet and 4 tops, fitted (E)
+    SC_SET, SC_PLAIN = 8 * gs["B"] + 4 * gs["T"], 8 * gs["plain"] + 4 * gs["T_plain"]
     ov = C.get("overnight") or {"lede": "", "groups": []}
     ov["groups"] = [g for g in ov.get("groups", []) if not str(g.get("title", "")).startswith(PRE)]
     cards = []
     for dr in ("scout", "overseer"):
         x, n = R[dr], NAME[dr]
         g, pr, L, K = x["grams"], x["proud"], x["land"], x["crash"]
+        lab = x.get("labels") or {}                  # the shape and infill study (4 Dec) relabels a foot it changed
         rows = [
             ["Today's dome", "sunk gyroid dome, slotted, M2 screw", "", "", f'{L["S0"]["worst"]:.0f}', f'{L["S0"]["flat"]:.0f}',
              f'{L["S0"]["tilt"]:.0f}', drop(L["S0"])],
-            ["Foot (8)", "hex-core dome R32 H12" if dr == "scout" else "dual-rate hex column r14 H21", f'{g["B"]:.2f}', f'{pr["B"]:.1f}',
+            ["Foot (8)", lab.get("B") or ("hex-core dome R32 H12" if dr == "scout" else "dual-rate hex column r14 H21"), f'{g["B"]:.2f}', f'{pr["B"]:.1f}',
              f'{L["B"]["worst"]:.0f}', f'{L["B"]["flat"]:.0f}', f'{L["B"]["tilt"]:.0f}', drop(L["B"])],
-            ["Foot, other way", "hex column r14 H11" if dr == "scout" else "one-rate hex column r13 H23", f'{g["B_alt"]:.2f}',
+            ["Foot, other way", lab.get("B_alt") or ("hex column r14 H11" if dr == "scout" else "one-rate hex column r13 H23"), f'{g["B_alt"]:.2f}',
              f'{pr["B_alt"]:.1f}', f'{L["B_alt"]["worst"]:.0f}', f'{L["B_alt"]["flat"]:.0f}', f'{L["B_alt"]["tilt"]:.0f}', drop(L["B_alt"])],
             ["Plain dome", "gyroid dome, the plainest tried", f'{g["plain"]:.2f}', f'{pr["plain"]:.1f}', f'{L["plain"]["worst"]:.0f}',
              f'{L["plain"]["flat"]:.0f}', f'{L["plain"]["tilt"]:.0f}', drop(L["plain"])],
@@ -109,20 +115,22 @@ def main():
                   f"socket collars, so the landing load goes into the node, not the collars. {hold} {top}"),
             headers=["", "Form", "g fitted (E)", "mm proud (C)", "Worst cm (F)", "Flat cm", "Tilt cm", "Drops"], rows=rows,
             note=(f"Landing cm: the height each case survives, frame model with the 1.5x landing sockets (F); worst is over flat, eight "
-                  f"20 deg tilts and one foot first. Files: {D}/{dr}/ on the branch and the project folder {FOLDER}/{dr}.")))
+                  f"20 deg tilts and one foot first. Files: {D}/{dr}/ on the branch and the project folder {FOLDER}/{dr}."
+                  + (" " + x["land_note"] if x.get("land_note") else ""))))
     cards.append(dict(
         title=f"{PRE}: why these shapes and what they cost", wide=True,
         svg=img(f"{D}/pics/shape_study.png", "every bumper shape tried, cut through, with its grams and landing heights", 1500),
         list=[
             "Shape before density: a hex core printed upright crushes at one flat force over its whole stroke, so it takes the most "
             "energy per gram under the force that cracks a joint. That beat every plain gyroid dome on both drones.",
-            f"Scout set {39.7:.1f} g against {44.8:.1f} g for the plainest domes that meet the targets; Overseer {96.2:.1f} g with 8 tops "
+            f"Scout set {SC_SET:.1f} g against {SC_PLAIN:.1f} g for the plainest domes that meet the targets; Overseer {96.2:.1f} g with 8 tops "
             f"against {102.6:.1f} g for plain domes that still miss them (E). Tops on all 8 Overseer top nodes is the DEFAULT; 4 tops "
             f"would be {73.3:.1f} g, about 23 g lighter, and crash the same worst case (45.9 cm, F) but take side hits worse.",
-            "Bumpers against today's domes: Scout +2.8 g, Overseer +52 g with 8 tops (+29 with 4) (E). Most of it is the stronger "
-            "hold: M3 screws, washers and the Overseer plates.",
-            "Three numbers below today: Scout tilt 131 against 143 cm and Overseer tilt 58 against 60 cm, both still above each "
-            "drone's worst case; Overseer top 99 against 107 cm, not the governing case.",
+            f"Bumpers against today's domes: Scout +{SC_SET - SC_TODAY:.1f} g, Overseer +52 g with 8 tops (+29 with 4) (E). Most of it "
+            "is the stronger hold: M3 screws, washers and the Overseer plates; on the Scout 3.5 g is the 4 Dec foot (a column, "
+            "0.44 g more a foot, for a higher worst landing).",
+            "Two numbers below today: Overseer tilt 58 against 60 cm, still above the drone's worst case; Overseer top 99 against "
+            "107 cm, not the governing case.",
             OS_V2,
             "Foaming TPU: the same file comes out about 3 % lighter but lands worse in the model (E). Print the drop coupon first; "
             "swap only if it beats the TPU 95A foot.",
@@ -139,7 +147,7 @@ def main():
             "The sets fit the new node faces. The Overseer V2 frame carries them now; the table's numbers are the shape study on the "
             "branch frame, and the V2 numbers are in the line above.",
         ],
-        note=f"Settings, coupons and the slicing prompt: {D}/README.md. Every print file passes the solid check (20 of 20, modifiers included)."))
+        note=f"Settings, coupons and the slicing prompt: {D}/README.md. Every print file passes the solid check (20 of 20, modifiers included), and the 4 Dec drop coupons in {D}/coupons_v3 (9 of 9)."))
     ov["groups"][0:0] = cards
     C["overnight"] = ov
     json.dump(C, open(P, "w"), indent=1)
