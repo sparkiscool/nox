@@ -812,7 +812,7 @@ Every pick also passes the solid gate and the 2.0 wall on its print file and its
 **Why the runs failed, and the setup change.** The failing handling cases sit at a long rod's middle (RC-T1, RC-T3, RC-RB, B2-T3,
 T1-B1). Two gaps between the run and its check: (1) the run sees only each family's governing cases picked on the drawn node, and
 B2-T3, T1-B1 and RC-T1 were not among them; (2) the run's grid is 15 % coarser than the check's (T3: RC-T3 read 0.942 in the run,
-1.286 in the check, the same case). So the setup changes, not the criteria: the rerun (`duet/gh_runs/overseer_nodes2.json`,
+1.286 in the check, the same case). So the setup changes, not the criteria: the rerun (GitHub run 47507619063, `duet/gh_runs/overseer_nodes2.json`,
 `node_job.py --all-cases --h-scale 1.0`, run folders `<pass>_a<scale>`) runs T3 (x 1.0, 1.6), B2, B1, RB (x 1.6, 2.5) and B7 (x 1.0,
 1.6) on every case at the check's own grid.
 
