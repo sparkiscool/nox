@@ -4,7 +4,7 @@ built, full sockets, to rate the drawn node) and each rod-room variant's (pass r
 build (V2 as merged: the top ring bare, NO_DOME in v2.py) and one case set for all. The plain pass runs first: a rod room, once
 installed, stays in the process.
     python3 duet/tools/req_prep.py B1,B0,... [--plan "full26=B0,B1;full26_b7x=B7"] [--build /tmp/rr_overseer_bare] [--no-drawn]
-        [--cases thrust]
+        [--cases thrust] [--sfx _x]
 -> duet/overseer/topo/rq_drawn/<part>/, duet/overseer/topo/rq_<variant>/<part>/ (setup.json: cases = each family's governing cases,
 cases_all = every landing and hit case and the most loading handling cases, requirement, req_sockets)"""
 import os, sys, time, argparse
@@ -19,6 +19,7 @@ def main():
     ap.add_argument("--plan", default="", help="variant=part,part;variant=part ... (each variant's pass on its own parts)")
     ap.add_argument("--build", default="/tmp/rr_overseer_bare")
     ap.add_argument("--no-drawn", action="store_true")
+    ap.add_argument("--sfx", default="", help="a suffix on every pass name (a layout candidate's setups beside the committed ones)")
     ap.add_argument("--cases", default="all", choices=("all", "thrust"), help="all: the shared requirement's cases + the pods' "
                     "thrust (node_req.thrust_cases); thrust: the thrust case alone (passes named <pass>_thr, to merge into a "
                     "setup prepped without it: python3 -m duet.lib.node_req merge <src> <dst>)")
@@ -44,7 +45,7 @@ def main():
     DS.main = ds_main; RL.req_cases = req_cases
     NQ.install_req(TP)
     plan = [(v, ps) for v, ps in (x.split("=", 1) for x in a.plan.split(";") if x.strip())]
-    sfx = "_thr" if a.cases == "thrust" else ""
+    sfx = ("_thr" if a.cases == "thrust" else "") + a.sfx
     passes = ([] if a.no_drawn else [("rq_drawn" + sfx, None, a.parts)]) + [(f"rq_{v}{sfx}", v, ps) for v, ps in plan]
     for pas, v, ps in passes:
         if v:

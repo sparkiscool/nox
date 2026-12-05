@@ -100,9 +100,12 @@ def set_sections(p):
 
 
 def bn(D, n, p, **kw):
-    """a printed socket node: neck NECK where a tube lands, NECK_ROD where only rods do; the build's gap and hub size"""
+    """a printed socket node: neck NECK where a tube lands, NECK_ROD where only rods do; the build's gap and hub size. NECK_AT
+    (V2, 5 Dec, the nose apex): {node: neck radius}, None for full collars to the centre (no slim neck)"""
     tube = any(not sec.get("printed") and sec["d_out"] > 4.0 for _, _, sec in D.dirs_at(n, printed=False))
-    return D.build_node(n, neck_r=p["NECK"] if tube else p.get("NECK_ROD", p["NECK"]), gap=KNOB["gap"], hub_extra=KNOB["hub_extra"], **kw)
+    nk = p.get("NECK_AT", {})
+    neck = nk[n] if n in nk else (p["NECK"] if tube else p.get("NECK_ROD", p["NECK"]))
+    return D.build_node(n, neck_r=neck, gap=KNOB["gap"], hub_extra=KNOB["hub_extra"], **kw)
 P_R4B = dict(
     A=133.35,                    # motor offset on x and y: tip gap 12.7 = 0.05 D (was 139.5, 0.1 D; r4: smaller, 2 Dec)
     R=127.0, HALF_T=7.0,         # 1045 swept radius, band half thickness (overseer.cage.json, the baseline's protected disc)
