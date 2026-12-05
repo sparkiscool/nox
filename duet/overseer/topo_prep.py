@@ -38,6 +38,13 @@ from duet.scout.topo_prep import Setup, U, box, to_man, to_tm, xf, star_room, wr
 
 SKIN = 2.5
 ROOM_GROW = 3.0
+BODY_ROOM = 0.0     # pass2 (--body-room 8): room round every drawn body, each grown this much (axis offsets), so no socket, boss or
+#                     skin is boxed in: pass1's head left socket HU+-RC unjoined, pod 1 a motor-plate boss, the core a 10 x 7 mm column
+HSET = {}           # --h key=mm overrides
+STRAP_SKIN = 2.5    # a strap's skin: the part within this of the strap (pass2 --strap-skin 5: 2.5 left 0.5 mm slivers on the carrier)
+SLIDE_DIRS = None   # pass3 (--slide-first, 1): only each slide's first direction is kept clear, the one its build stage names (a
+#                     slide's other directions are alternatives system_check tries in turn): the FC's +z alternative took 6,253 of RC's
+#                     7,097 mm3 of free material (round 2), and RC's legs close the top by design
 CHUNK = 30.0
 WASH = 2.0                        # printed bodies off each prop's band (the layout's WASH_MIN, DEFAULT)
 CASES_PER_PART = 10
@@ -322,7 +329,7 @@ def part_setup(D, A, name, key, cases, keep_all, swap, rods_all, solids, hold):
             continue
         bb = np.asarray(solids[nm].bounding_box(), float)
         if "strap" in nm:      # a strap wraps the part: its box holds the part's whole section there (the carrier's light run hung
-            patch = orig ^ nudged(solids[nm], SKIN)     # that skin's ends on 3 mm necks), so only the part within SKIN of the strap
+            patch = orig ^ nudged(solids[nm], STRAP_SKIN)     # that skin's ends on 3 mm necks), so only the part near the strap
         else:
             patch = orig ^ box(bb[:3] - SKIN, bb[3:] + SKIN)
         if patch.is_empty():
@@ -343,9 +350,12 @@ def part_setup(D, A, name, key, cases, keep_all, swap, rods_all, solids, hold):
                        "the posts (its x component only)")
     if name.startswith(("node ", "motor pod")) and name not in CHUNK_ROOM:
         c = np.asarray(D.nodes[nodes[0]]["p"], float)
-        S.env = U([star_room(G, c, {q["nm"]: q for q in socks}, S.drawn), U(S.drawn)]) if socks else U([chunk_room(orig), U(S.drawn)])
+        S.env = U([star_room(G, c, {q["nm"]: q for q in socks}, S.drawn), U(S.drawn)]) if socks else U([chunk_room(orig, ROOM_GROW), U(S.drawn)])
     else:
-        S.env = U([chunk_room(orig), U(S.drawn)])
+        S.env = U([chunk_room(orig, ROOM_GROW), U(S.drawn)])
+    if BODY_ROOM > 0:
+        S.env = U([S.env] + [nudged(d, BODY_ROOM) for d in S.drawn])
+        S.notes.append(f"room: + every drawn body grown {BODY_ROOM} mm (body room), chunks grown {ROOM_GROW}")
     bb = np.asarray(S.env.bounding_box(), float); clip = box(bb[:3] - 2, bb[3:] + 2)
     others = [m ^ clip for nm, m in solids.items() if nm != name and not nm.startswith("carbon")]
     S.keep += [U(others), rods_all ^ clip, keep_all ^ clip]
@@ -363,7 +373,7 @@ def part_setup(D, A, name, key, cases, keep_all, swap, rods_all, solids, hold):
             if pn not in solids:
                 continue
             m0 = solids[pn].translate(list(sl.get("lift") or [0, 0, 0]))
-            for d_ in sl["dirs"]:
+            for d_ in sl["dirs"][:SLIDE_DIRS]:
                 S.keep.append(U([m0, m0.translate((np.asarray(d_, float) * sl["travel"]).tolist())]).hull() ^ clip)
     # loads
     per = []
@@ -423,7 +433,14 @@ def main():
     ap.add_argument("--pass", dest="pas", default="pass1")
     ap.add_argument("--only", default="")
     ap.add_argument("--build", default=os.path.join("/tmp", "duet_overseer_topo_build"))
+    ap.add_argument("--body-room", type=float, default=BODY_ROOM)
+    ap.add_argument("--room-grow", type=float, default=ROOM_GROW)
+    ap.add_argument("--strap-skin", type=float, default=STRAP_SKIN)
+    ap.add_argument("--slide-first", action="store_true", help="keep only each slide's first direction clear (pass3)")
+    ap.add_argument("--h", action="append", default=[], help="key=mm: that part's grid (pass2: head=2.25, the finest under the 300,000 cells)")
     a = ap.parse_args()
+    globals().update(BODY_ROOM=a.body_room, ROOM_GROW=a.room_grow, STRAP_SKIN=a.strap_skin, SLIDE_DIRS=1 if a.slide_first else None,
+                     HSET={k: float(v) for k, v in (x.split("=") for x in a.h)})
     only = [s for s in a.only.split(",") if s]
     from duet.overseer import design as DS
     from duet.lib import geom as G
@@ -477,7 +494,7 @@ def main():
         js = write(S, od)
         to_tm(xf(orig, S.R)).export(os.path.join(od, "orig.stl"))
         js["orig_mm3"] = round(float(orig.volume()), 1)
-        js["h"] = h_of(key, js["env_mm3"])
+        js["h"] = HSET.get(key) or h_of(key, js["env_mm3"])
         json.dump(js, open(os.path.join(od, "setup.json"), "w"), indent=1)
         summary[key] = dict(name=name, cases=len(js["cases"]), support=js["support"], drawn_mm3=js["drawn_mm3"], env_mm3=js["env_mm3"],
                             orig_mm3=js["orig_mm3"], case_names=[c["name"][:70] for c in js["cases"]], s=round(time.time() - t1, 1))

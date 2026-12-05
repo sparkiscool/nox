@@ -10,7 +10,7 @@ own strength on the same grid and cases (topo.build.strength on orig.stl); the p
 the bed) and the drone-pose STL (<part>_drone.stl, R^T). Accepted (summary.json "accepted"): gate PASS on the exact file, no wall
 under 2.0, worst index no worse than the drawn part's (or under 1 where the drawn part reads none), print extent <= 180.
 """
-import os, sys, json, time, argparse, glob, resource
+import os, re, sys, json, time, argparse, glob, resource
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -25,7 +25,8 @@ from duet.scout.topo_run import make_setup, gate, drawn_strength, setup_hash   #
 PASS_CAPS = dict(min_stage=6, max_stage=15, hold_stage=20)
 PART_CAPS = dict(core=dict(min_stage=10, max_stage=25, hold_stage=25), head=dict(min_stage=8, max_stage=20, hold_stage=20),
                  carrier=dict(min_stage=8, max_stage=20, hold_stage=20))
-BIG = ("core", "head", "carrier")
+PART_CAPS.update(coreA=PART_CAPS["core"], coreB=PART_CAPS["core"])     # the core's two pieces (topo_piece.py, round 2): the core's caps
+BIG = ("core", "head", "carrier", "coreA", "coreB")
 RHO = 1.21                               # g / cm3, PCTG (duet/lib/materials.py)
 
 
@@ -39,6 +40,10 @@ def main():
     ap.add_argument("--time-limit", type=float, default=2 * 3600)
     ap.add_argument("--set", action="append", default=[])
     ap.add_argument("--tag", default="")
+    ap.add_argument("--note", default="", help="a line for summary.json (a rerun says why)")
+    ap.add_argument("--room-floor", type=float, help="the least generated volume as a share of the room (default 0.03 for the big "
+                    "parts, 0.1 the rest); 0: the drawn part's free material alone (round 2: the nodes' rooms are 10 to 70 x their free "
+                    "material, so the floor alone made them heavier than drawn)")
     ap.add_argument("--gen-scale", type=float, default=1.0, help="x the default generated volume: under 1 a lighter part than drawn, "
                     "kept only if its worst case is still no higher than the drawn part's (the 'light' runs, DEFAULT 0.7)")
     ap.add_argument("--rebuild-from", help="a run folder whose density.npz (a finished layout of this setup) is built and checked again, "
@@ -62,7 +67,7 @@ def main():
     if not gen:                       # DEFAULT (the Scout's): the drawn part less the interfaces as the grid holds them, at least 10 % of
         p0 = setup(h)                 # the room for a node or pod and 3 % for the big parts
         solid_mm3 = float(p0.solid.sum()) * h ** 3; room_mm3 = float(p0.design.sum()) * h ** 3
-        frac = 0.03 if a.part in BIG else 0.1
+        frac = a.room_floor if a.room_floor is not None else (0.03 if a.part in BIG else 0.1)
         gen = round(a.gen_scale * max(js["orig_mm3"] - solid_mm3, frac * room_mm3) / 1000.0, 2)
         log(f"gen: drawn part {js['orig_mm3']:.0f} mm3, interfaces {solid_mm3:.0f}, room {room_mm3:.0f}, x {a.gen_scale} -> {gen} cm3")
         del p0
@@ -119,6 +124,15 @@ def main():
                 worst_drawn=drawn.get("worst"), worst_drawn_case=drawn.get("worst_case"), total_s=round(time.time() - t0),
                 peak_gb=res.get("peak_gb") or peak, peak_rss_gb=peak,
                 iterations=len((res.get("layout") or {}).get("hist") or []) if isinstance(res.get("layout"), dict) else None)
+    # the time limit is wall clock: past 75 % of it the engine ends each stage after 3 iterations (hurry), at 100 % it stops; a run
+    # that hurried or hit it is not accepted, and the queue reruns it (the controller, 4 Dec: RC pass3 ran at nice 19 on a loaded box)
+    stops = re.findall(r"layout: stopped \((\w+)\) at it (\d+), beta (\d+), (\d+) s", open(os.path.join(out, "log.txt")).read())
+    if stops:
+        why, _, _, ts = stops[-1]
+        summ.update(layout_stop=why, layout_s=int(ts),
+                    hurried=bool(why == "time" or (a.time_limit and int(ts) > 0.75 * a.time_limit)))
+    if a.note:
+        summ["note"] = a.note
     if os.path.exists(stl):
         summ["gate"] = gate(stl)
         t = trimesh.load(stl, force="mesh")
@@ -128,7 +142,7 @@ def main():
         summ["print_extent_mm"] = np.round(pp.extents, 1).tolist()
         summ["mass_topo_g"] = round(float(t.volume) * RHO * 1e-3, 2)
         wt, wd = summ["worst_topo"], summ["worst_drawn"]
-        summ["accepted"] = bool(summ["gate"]["gate"]["ok"] and summ["gate"]["wall2"]["ok"] and wt is not None and
+        summ["accepted"] = bool(not summ.get("hurried") and summ["gate"]["gate"]["ok"] and summ["gate"]["wall2"]["ok"] and wt is not None and
                                 ((wd is not None and wt <= wd + 1e-9) or (wd is None and wt < 1.0)) and max(summ["print_extent_mm"]) <= 180)
     else:
         summ["accepted"] = False
