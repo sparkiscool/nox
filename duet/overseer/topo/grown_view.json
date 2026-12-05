@@ -1,0 +1,32 @@
+{
+ "about": "The viewer's Overseer V2 (duet/viewer/build.py grown_overlay): each printed part drawn as its topology result, coloured by where it stands under the vm:1.54 / im strength check at h 1.0 (5 Dec). A part's own shape comes from topo_runs/<run>/<file> (drone frame, x forward, z up); 'copies' are its mirror twins (y mirror) or posed copies (the assembly's poses). Change a row's run and status when its rerun lands, then rebuild and republish the viewer. Viewer only: the assembly and the picks stay where they are.",
+ "date": "5 Dec",
+ "colours": {"pass": "#62d2a2", "drawn": "#b8e2f2", "regrowing": "#ecac48"},
+ "labels": {"pass": "Grown, passes", "drawn": "Passes as drawn", "regrowing": "Still regrowing"},
+ "parts": [
+  {"part": "node T0", "run": "T0/rq_full26_nd_Bx.cf.L_T7_T0_a250h100", "status": "pass", "copies": {"node T7": "mirror"}},
+  {"part": "node T2", "run": "T2/rq_full26_nd_Bx.cf.L_T7_T0_a400h71", "status": "pass", "copies": {"node T5": "mirror"}},
+  {"part": "node T3", "run": "T3/rq_full26_nd_Bx.cf.L_T7_T0_a400h100", "status": "pass", "copies": {"node T4": "mirror"}},
+  {"part": "node B2", "run": "B2/rq_full26_a250", "status": "pass", "copies": {"node B4": "mirror"}},
+  {"part": "node RC", "run": "RC/rq_full26_Bx.cf.L_T7_T0_a250", "status": "pass"},
+  {"part": "node CMB", "run": "CMB/pass5_g100h12", "status": "pass"},
+  {"part": "motor plate 1", "run": "plate1/pass5", "status": "pass", "copies": {"motor plate 2": "pose", "motor plate 3": "pose", "motor plate 4": "pose"}},
+  {"part": "motor pod 1", "run": "pod1/pass5_g100h12", "status": "pass", "copies": {"motor pod 4": "mirror"}},
+  {"part": "motor pod 2", "run": "pod2/pass5_g70", "status": "pass", "copies": {"motor pod 3": "mirror"}},
+  {"part": "node CML", "run": null, "status": "drawn", "copies": {"node CMR": "mirror"}},
+  {"part": "node T1", "run": "T1/rq_full26_nd_q100", "status": "regrowing", "copies": {"node T6": "mirror"}},
+  {"part": "node B0", "run": "B0/rq_full26_Bx_q160", "status": "regrowing", "copies": {"node B6": "mirror"}},
+  {"part": "node B1", "run": "B1/rq_full26_Bx.cf_a160", "status": "regrowing", "copies": {"node B5": "mirror"}},
+  {"part": "node B3", "run": "B3/rq_full26_q100", "status": "regrowing"},
+  {"part": "node B7", "run": "B7/rq_full26_b7x_Bx_a160", "status": "regrowing"},
+  {"part": "node RB", "run": "RB/rq_full26_Bx.cf_a250", "status": "regrowing"},
+  {"part": "node NA", "run": null, "status": "regrowing"},
+  {"part": "node S0", "new": {"mesh": "duet/overseer/topo/rq_drawn_Bx.cf.L_T7_T0/S0/orig.stl", "like": "node NA",
+                              "note": "split-nose node on the NA to B0 rods (v2 frame)"},
+   "run": null, "status": "regrowing", "copies": {"node S1": "mirror"}},
+  {"part": "core", "run": "core/pass6_g160", "status": "regrowing"},
+  {"part": "head mount", "run": "head/pass6_g160", "status": "regrowing"},
+  {"part": "pack carrier", "run": "carrier/pass6_g130", "status": "regrowing"},
+  {"part": "pack rear stop", "run": "rearstop/pass5", "status": "regrowing"}
+ ]
+}
