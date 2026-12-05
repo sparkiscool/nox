@@ -68,6 +68,13 @@ class Settings:
     smooth_cells: float = 0.6           # organic finish: Gaussian sigma (grid cells) on the generated distance field
     tie_moments: bool = True
     tie_min_cells: int = 4
+    # drawn bodies labelled by 26-connectivity (faces, edges, corners: one drawn body voxelised into diagonal cells stays one) or
+    # 6 (faces only; a part's own choice). 6: two drawn bodies whose cells touch only at an edge or a corner are two bodies for
+    # the connectivity row, the reach check and the ties, and their touching cells carry and conduct nothing in the model
+    # (_edge_contacts), so a link between them is built, never read through the edge. (5 Dec, the pack carrier: its KB--B3
+    # and KL--CMB sockets, 0.95 mm apart, share cell edges at h 1.8 to 2.2; read as one body, every pass5 / pass6 carrier
+    # built in 2 to 4 pieces)
+    body_conn: int = 26
     move: float = 0.1
     min_stage: int = 10
     max_stage: int = 35
@@ -244,9 +251,9 @@ class ReachabilityError(ValueError):
     pass
 
 
-def members_reach(part, m_mm):
+def members_reach(part, m_mm, conn=26):
     """True when every drawn body (>= 4 cells) can be joined to one common region of the design space that holds a
-    rod of m_mm (the test Layout._reach makes before a run)."""
+    rod of m_mm (the test Layout._reach makes before a run). conn: Settings.body_conn (26, or 6: bodies by faces)."""
     shape, h = part.shape, part.h
     A = (part.design | part.solid).reshape(shape)
     r = 0.45 * m_mm / h
@@ -256,7 +263,7 @@ def members_reach(part, m_mm):
         return False
     dist, ind = ndi.distance_transform_edt(~E, return_indices=True)
     near_lab = labE[tuple(ind)]
-    lab, nb = ndi.label(part.solid.reshape(shape), S26)
+    lab, nb = ndi.label(part.solid.reshape(shape), S6 if conn == 6 else S26)
     common = None
     for b in range(1, nb + 1):
         cells = lab == b
@@ -270,7 +277,7 @@ def members_reach(part, m_mm):
     return True
 
 
-def gate_member_mm(part, floor_mm, gate_erode_cap=2.0, gate_erode_min=0.9, margin_mm=2.25, log=print):
+def gate_member_mm(part, floor_mm, gate_erode_cap=2.0, gate_erode_min=0.9, margin_mm=2.25, log=print, conn=26):
     """minimum member that lets the solid gate pass. nox/solid_check.py erodes the part round every drawn body by
     clip(0.8 x its depth, 0.9, 2.0) mm (depth measured in the finished part, where generated material has fused onto
     the body) and requires the body's core to stay in the main eroded body. Members joining such a body must then be
@@ -285,17 +292,17 @@ def gate_member_mm(part, floor_mm, gate_erode_cap=2.0, gate_erode_min=0.9, margi
     d_own = float(ndi.distance_transform_edt(part.solid.reshape(part.shape)).max()) * part.h
     ef = float(np.clip(0.8 * (d_own + 0.5 * floor_mm), gate_erode_min, gate_erode_cap))
     want = max(floor_mm, 2.0 * ef + margin_mm)
-    if want <= floor_mm or members_reach(part, want):
+    if want <= floor_mm or members_reach(part, want, conn):
         if want > floor_mm:
             log(f"layout: min member {floor_mm:.2f} -> {want:.2f} mm so members survive the solid gate's "
                 f"{ef:.1f} mm erosion round the drawn bodies")
         return want
     lo, hi = floor_mm, want
-    if not members_reach(part, lo):
+    if not members_reach(part, lo, conn):
         return floor_mm
     for _ in range(8):
         mid = 0.5 * (lo + hi)
-        lo, hi = (mid, hi) if members_reach(part, mid) else (lo, mid)
+        lo, hi = (mid, hi) if members_reach(part, mid, conn) else (lo, mid)
     log(f"layout: WARNING the solid gate wants {want:.2f} mm members round the drawn bodies ({ef:.1f} mm erosion), "
         f"the design space routes at most {lo:.2f} mm to every body: using {lo:.2f} mm; the gate may fail on the setup")
     return lo
@@ -508,14 +515,40 @@ class _LayoutCore:
         # drawn bodies for the ties: inserts (Part.insert) are bonded in after printing, so they never join two drawn
         # bodies into one (a rod would chain a motor pad to a socket the PETG reaches, and the pad's ties would pass)
         ins3 = getattr(part, "insert_cells", np.zeros(self.nel, bool)).reshape(shape)
-        lab, nb = ndi.label(sol3 & ~ins3, S26)
+        if s.body_conn not in (6, 26):
+            raise ValueError(f"layout: body_conn must be 6 or 26, not {s.body_conn!r}")
+        lab, nb = ndi.label(sol3 & ~ins3, S6 if s.body_conn == 6 else S26)
         self.body_lab, self.nbody = lab.ravel(), nb
+        self.conn_cut = self._edge_contacts(lab, nb) if s.body_conn == 6 else np.zeros(self.nel, bool)
+        if self.conn_cut.any():
+            self.stiff = np.where(self.conn_cut, s.emin, self.stiff)
+            self.stiff_tie = np.where(self.conn_cut, s.emin, self.stiff_tie)
         if s.erosion == "anchored" or self.skin.any():
             self.log(f"layout: {nb} drawn bodies; anchored cores {int(self.anchor.sum()):,} cells, skins "
                      f"{int(self.skin.sum()):,} cells (eroded with the design); eroded filter: {s.erosion}")
         else:
             self.log(f"layout: {nb} drawn bodies ({int(self.solid.sum()):,} cells), held solid in every realization; "
                      f"eroded filter: {s.erosion}")
+
+    def _edge_contacts(self, lab, nb):
+        """body_conn 6: the cells of a drawn body that share an edge or a corner node with a cell of another drawn body (both of
+        tie_min_cells or more; a smaller piece is a voxel sliver of its neighbour and stays out of the ties and the row anyway). The
+        build at its fine pitch keeps the gap the grid closed there, so in the model these cells carry nothing (modulus x emin, as
+        void) and conduct nothing in the connectivity row: neither the FE nor the row can pass a reaction or heat across the edge."""
+        if nb < 2:
+            return np.zeros(self.nel, bool)
+        big = np.bincount(lab.ravel(), minlength=nb + 1) >= self.s.tie_min_cells
+        big[0] = False
+        L = np.where(big[lab], lab, 0)
+        hi = ndi.maximum_filter(L, footprint=S26, mode="constant", cval=0)
+        lo = ndi.minimum_filter(np.where(L > 0, L, nb + 1), footprint=S26, mode="constant", cval=nb + 1)
+        cut = (L > 0) & ((hi != L) | (lo != L))
+        if cut.any():
+            pairs = len({tuple(sorted((int(a), int(b)))) for a, b in zip(L[cut], np.where(hi[cut] != L[cut], hi[cut], lo[cut]))})
+            c = (np.argwhere(cut).mean(0) + 0.5) * self.h + np.asarray(self.part.origin)
+            self.log(f"layout: body_conn 6: {pairs} pairs of drawn bodies touch only at edges or corners ({int(cut.sum())} cells, "
+                     f"mean {np.round(c, 1).tolist()}): those cells carry and conduct nothing, so the bodies join only through the design")
+        return cut.ravel()
 
     def _node_mask(self, cells):
         nx, ny, nz = self.shape
@@ -1629,9 +1662,9 @@ class Layout(_LayoutCore):
     def _conn_setup(self):
         from .connect import Connect
         ins = getattr(self.part, "insert_cells", np.zeros(self.nel, bool))
-        active = ~self.void
+        active = ~self.void & ~self.conn_cut            # body_conn 6: cells at an edge contact between bodies conduct nothing
         self.connect = Connect(self.shape, self.h, active, [self.body_lab == b for b in self.conn_src],
-                               self.body_lab == self.conn_hub, ks=self.conn_ks, p=self.conn_p, log=self.log)
+                               (self.body_lab == self.conn_hub) & ~self.conn_cut, ks=self.conn_ks, p=self.conn_p, log=self.log)
         self._conn_ins = ins
 
     def connectivity(self, f, need_grad=True):

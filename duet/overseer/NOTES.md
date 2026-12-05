@@ -733,6 +733,33 @@ if none passes, the L2's load path goes back to the system pass (Hard rule: a br
 - the head g100 / g160 re-rated with the fixed rater.
 - pass7 setups (`duet/overseer/topo/pass7/`, built on the moved pack; all-up 2314.6 g M): core h 2.3 (217,620 box cells), head h 2.15 (202,005), rear stop h 1.0 (123,000), all under the runner's 300,000 (E).
 
+**Round 8, carrier** (5 Dec, DEFAULT; branch `carrier-conn`, `duet/gh_runs/overseer_topo_carrier8.json`, GitHub run RUNID):
+- Engine: one Settings option, `body_conn` (layout.py, default 26, so every other part runs as before). At 6 the drawn bodies are
+  labelled by faces in `Layout._anchors` (ties and the connectivity row) and in `members_reach` / `gate_member_mm` (run.py passes it
+  on). Labels alone are not enough: the FE and the row are node based, so two cells that share an edge share two nodes and still pass
+  load and heat. So `Layout._edge_contacts` takes the cells of two drawn bodies (each of `tie_min_cells` or more) that touch only at an
+  edge or a corner and gives them modulus x emin (as void) in the layout FE and leaves them out of the row's model: the two bodies join
+  only through the design. `Part.held_bodies`, the skins, `build.strength` and `topo_rate.py` keep 26 (they read `part.stiff`).
+- Check (M, h 2.2): pass6 carrier, 26 reads the two sockets as one held body of 580 cells; 6 reads KL--CMB 292 cells and KB--B3 288,
+  3 edge cells each. pass8: 678 cells at 26; 391 + 287 at 6, 6 edge cells at [-147.6, -57.0, 52.9]. A 24-cell box round the contact,
+  KL--CMB pushed 10 N, the design round KB--B3 emptied: compliance over the all-solid one x 1.5e3 at 26 (the edge carries the
+  reaction, a hinge) and x 2.1e5 at 6 (it carries nothing); the row reads 1.5 at 26 (the limit 20 met through the edge) and 49 at 6
+  (over: the run has to build the link; 0.23 with the design full). Without the edge cut 6 reads 5.3, which is why the cut is there.
+  Gate member 6.25 mm and every body reachable, same as 26.
+- Test: `t_body_conn` (two blocks sharing one edge) passes; the full engine test's other fails are the same on the base engine
+  (no duet/parts setup files, no assembly_check / print_queue, built hold 1.5e-3, the holder end to end's cell_thick audit).
+- Setup `duet/overseer/topo/pass8/carrier/`: the carrier on the current frame (ROW29 XP -112.45) with pass6's carrier options (h 2.2,
+  room 12 / 6, lining 0.5, slide first, body room 8, grow 3, patch fit, hold depth 3), the seven node picks' meshes kept out of its
+  room (B3's stale pick too: the conservative DEFAULT); 14 cases (landings 30 cm at 30 deg az 45 / 135 / 180 / 225 / 315, 15 deg
+  az 90 / 270 and flat, limit 0.5; wall hits -x, +y, -y; handling 50 N on KL--CA2 +-y and KL+-CA1 +y); drawn 49.97 cm3, room
+  433.3 cm3 (M).
+- Runs: x 1.0 / 1.3 / 1.6 (g100 / g130 / g160, as pass6) with `--set body_conn=6`, 9000 s, through `gh_job_verdict.sh`: gh_job.sh (the
+  engine, rate.json at h 1.0 under vm:1.54, PCTG 0.85, SF 1.1, solid_check), then `topo_verdict.py` writes `verdict.json` (every case
+  1.0 or under with the layer rule 0.585, split share 2 % or under, nox/solid_check.py plain and at erode 1.0 on carrier_print.stl
+  and its x-mirror). carrier_drone.stl sits in each out folder.
+- To know: topo_rate's FE is node based too, so an edge contact still carries in the rating; the split check (by faces) is what
+  reads a carrier that did not build the link.
+
 #### Round 6a: motor pod 1 and node CMB on their pass5 setups (GitHub run 47512940859, `duet/gh_runs/overseer_topo6a.json`)
 
 Pod 1 at x 1.0, 1.3 and 1.5 on finer grids (h 1.2 and 1.5; pass5's 1.8 left one-cell walls, 1.12 mm). CMB at h 1.5 and 1.2,
