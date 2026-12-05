@@ -3,23 +3,23 @@
  "run": "rq_full26_b7x_Bx_q100",
  "mass_g": 20.83,
  "drawn_g": 22.51,
- "worst_drawn": 0.75,
- "worst_topo": 0.936,
- "accepted": false,
+ "worst_drawn": 0.753,
+ "worst_topo": 0.937,
+ "accepted": true,
  "solid": {
-  "solid_check_print": false,
-  "wall2_print": false,
+  "solid_check_print": true,
+  "wall2_print": true,
   "solid_check_mirror": true,
   "wall2_mirror": true
  },
  "solid_lines": {
-  "solid_check_print": "duet/overseer/topo_runs/B7/rq_full26_b7x_Bx_q100/B7_print.stl FAIL {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [8716.7], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [{'kind': 'wall', 'thick_mm': 1.41, 'core_mm3': 11.42, 'at': [-110.0, -17.0, 42.9], 'span': [1.5, 0.8, 0.3]}], 'acute_edges': 0, 'ok': False}",
-  "wall2_print": "duet/overseer/topo_runs/B7/rq_full26_b7x_Bx_q100/B7_print.stl FAIL {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [7380.8], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [{'kind': 'wall', 'thick_mm': 1.41, 'core_mm3': 12.47, 'at': [-110.0, -16.9, 42.8], 'span': [1.5, 0.8, 0.4]}], 'acute_edges': 4, 'ok': False}",
-  "solid_check_mirror": "/home/runner/work/nox/nox/duet/gh_runs/work/B7_rq_full26_b7x_Bx_q100/B7_print_mirror.stl PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [8717.1], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 1, 'ok': True}",
-  "wall2_mirror": "/home/runner/work/nox/nox/duet/gh_runs/work/B7_rq_full26_b7x_Bx_q100/B7_print_mirror.stl PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [7366.0], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 5, 'ok': True}"
+  "solid_check_print": "duet/overseer/topo_runs/B7/rq_full26_b7x_Bx_q100/B7_print.stl PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [8730.7], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 0, 'ok': True}",
+  "wall2_print": "duet/overseer/topo_runs/B7/rq_full26_b7x_Bx_q100/B7_print.stl PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [7393.8], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 4, 'ok': True}",
+  "solid_check_mirror": "/home/runner/work/nox/nox/duet/gh_runs/work/B7_rq_full26_b7x_Bx_q100/B7_print_mirror.stl PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [8721.4], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 1, 'ok': True}",
+  "wall2_mirror": "/home/runner/work/nox/nox/duet/gh_runs/work/B7_rq_full26_b7x_Bx_q100/B7_print_mirror.stl PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [7371.0], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 5, 'ok': True}"
  },
  "req": {
-  "landing": 0.419,
+  "landing": 0.42,
   "hit": 0.106,
   "handling": 0.58,
   "thrust": 0.009,
@@ -43,10 +43,11 @@
   "node_k_socket": "B7-B0@B7 (tilt15 az135 on XB3-XB6-XB0-XB1-XB5-XB7-XB4-XB2)",
   "node_passes": true
  },
- "ok": false,
+ "ok": true,
  "h": 2.71,
  "gen_cm3": 2.07,
  "scale": 1.0,
  "layout": "Bx",
- "job_s": 775
+ "run_cases": 15,
+ "job_s": 912
 }
