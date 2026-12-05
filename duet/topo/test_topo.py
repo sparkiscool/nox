@@ -2320,6 +2320,44 @@ def t_queue_settings():
         check("print queue settings", False, repr(e)[:200])
 
 
+def t_body_conn():
+    """Settings.body_conn 6 (5 Dec, the pack carrier's KB--B3 and KL--CMB sockets): two drawn blocks 0.3 mm apart whose cells share
+    only an edge at h 1.0 are two bodies; the cells at the edge carry nothing in the FE and conduct nothing in the connectivity row,
+    so with the design empty the pushed block is off the support and the held block reads hot. The default (26) is unchanged."""
+    try:
+        import manifold3d as mf
+        from .part import Part
+        from .connect import Connect
+        box = lambda x0, x1, y0, y1, z0, z1: mf.Manifold.cube([x1 - x0, y1 - y0, z1 - z0]).translate([x0, y0, z0])
+        A, B = box(2, 5, 2, 5, 2, 6), box(5.3, 8, 5.3, 8, 2, 6)
+        p = Part("edgepair", 1.0, A + B, box(100, 101, 100, 101, 100, 101), box(0, 12, 0, 10, 0, 8), log=lambda s: None)
+        p.support("default", box(2, 3, 2, 5, 2, 6))
+        p.load("push", B, (0, 0, -10.0))
+        r = {}
+        for bc in (26, 6):
+            s = Settings(min_member_mm=3.2, backend="direct", reach_check="off", auto_sym=False, finish="drawn", no_cavity=False, body_conn=bc)
+            L = Layout(p, volfrac=0.3, settings=s, log=lambda s_: None)
+            drawn, full = np.where(L.solid, 1.0, 0.0), np.where(L.void, 0.0, 1.0)
+            ratio = float(L._compliance(drawn, need_grad=False)[0][0] / L._compliance(full, need_grad=False)[0][0])
+            r[bc] = dict(n=L.nbody, cut=int(L.conn_cut.sum()), ratio=ratio, src=len(L.conn_src))
+            if bc == 6 and L.conn_src:
+                L._conn_setup()
+                r[bc]["row_drawn"] = float(L.connect.measure(drawn)[0])
+                r[bc]["row_full"] = float(L.connect.measure(full)[0])
+                C0 = Connect(L.shape, L.h, ~L.void, [L.body_lab == b for b in L.conn_src], L.body_lab == L.conn_hub, ks=L.conn_ks,
+                             p=L.conn_p, log=lambda *a: None)
+                r[bc]["row_drawn_no_cut"] = float(C0.measure(drawn)[0])
+        a, b = r[26], r[6]
+        lim = Settings.conn_ratio
+        check("body_conn 6: blocks touching only at an edge are two bodies; the edge carries no reaction and no heat (26 unchanged)",
+              a["n"] == 1 and a["cut"] == 0 and b["n"] == 2 and b["cut"] == 8 and b["ratio"] > 100 * a["ratio"]
+              and b.get("row_drawn", 0) > lim > b.get("row_full", 1e9) and b.get("row_drawn_no_cut", 1e9) < lim,
+              f"26: {a}; 6: {b}")
+    except Exception as e:
+        traceback.print_exc()
+        check("body_conn", False, repr(e)[:200])
+
+
 def main():
     quick = "--quick" in sys.argv
     t0 = time.time()
@@ -2329,6 +2367,7 @@ def main():
     t_assembly_installation()
     t_assembly_tool_access()
     t_queue_settings()
+    t_body_conn()
     if not quick:
         t_end_to_end()
         t_slender_arm_gap()
