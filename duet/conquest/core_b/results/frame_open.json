@@ -1,0 +1,152 @@
+{
+ "tags": "F frame model on C geometry (results/build.json), masses C/E, loads E (the bumper's file)",
+ "limits": {
+  "flight": 0.5,
+  "bumper": 0.5,
+  "ground": 0.5,
+  "handling": 1.0
+ },
+ "gap_mm": 105.0,
+ "mount_band_hz": [
+  61.5,
+  201.2
+ ],
+ "preload_index": 0.173,
+ "preload_member": "side right front high to mid high",
+ "studs": {
+  "left inner upper front": {
+   "index": 0.221,
+   "member": "side left front high to mid high",
+   "boss_index": 0.023,
+   "capacity_N": 269
+  },
+  "left inner upper rear": {
+   "index": 0.233,
+   "member": "side left mid high to rear high",
+   "boss_index": 0.024,
+   "capacity_N": 269
+  },
+  "left inner lower front": {
+   "index": 0.181,
+   "member": "side left front high to mid high",
+   "boss_index": 0.023,
+   "capacity_N": 329
+  },
+  "left inner lower rear": {
+   "index": 0.182,
+   "member": "side left mid high to rear high",
+   "boss_index": 0.024,
+   "capacity_N": 344
+  },
+  "left outer upper front": {
+   "index": 0.193,
+   "member": "side left front high to mid high",
+   "boss_index": 0.045,
+   "capacity_N": 600
+  },
+  "left outer upper rear": {
+   "index": 0.193,
+   "member": "side left mid high to rear high",
+   "boss_index": 0.045,
+   "capacity_N": 600
+  },
+  "left outer lower front": {
+   "index": 0.2,
+   "member": "side left mid high to rear high",
+   "boss_index": 0.045,
+   "capacity_N": 576
+  },
+  "left outer lower rear": {
+   "index": 0.2,
+   "member": "side left front high to mid high",
+   "boss_index": 0.045,
+   "capacity_N": 575
+  },
+  "right inner upper front": {
+   "index": 0.221,
+   "member": "side right front high to mid high",
+   "boss_index": 0.023,
+   "capacity_N": 269
+  },
+  "right inner upper rear": {
+   "index": 0.233,
+   "member": "side right mid high to rear high",
+   "boss_index": 0.024,
+   "capacity_N": 269
+  },
+  "right inner lower front": {
+   "index": 0.181,
+   "member": "side right front high to mid high",
+   "boss_index": 0.023,
+   "capacity_N": 329
+  },
+  "right inner lower rear": {
+   "index": 0.182,
+   "member": "side right mid high to rear high",
+   "boss_index": 0.024,
+   "capacity_N": 344
+  },
+  "right outer upper front": {
+   "index": 0.193,
+   "member": "side right front high to mid high",
+   "boss_index": 0.045,
+   "capacity_N": 600
+  },
+  "right outer upper rear": {
+   "index": 0.193,
+   "member": "side right mid high to rear high",
+   "boss_index": 0.045,
+   "capacity_N": 600
+  },
+  "right outer lower front": {
+   "index": 0.2,
+   "member": "side right mid high to rear high",
+   "boss_index": 0.045,
+   "capacity_N": 576
+  },
+  "right outer lower rear": {
+   "index": 0.2,
+   "member": "side right front high to mid high",
+   "boss_index": 0.045,
+   "capacity_N": 575
+  }
+ },
+ "first_elastic_hz": 61.3,
+ "motor_mount_hz": 84.7,
+ "lidar_pod_hz": 102.3,
+ "back_pod_hz": 102.3,
+ "fc_deck_hz": 178.7,
+ "side_frame_hz": 61.3,
+ "camera_hz": 158.7,
+ "worst": {
+  "flight": {
+   "index": 0.176,
+   "member": "side right mid high to rear high",
+   "check": "stress",
+   "case": "thrust 25 deg, heading 0"
+  },
+  "bumper": {
+   "index": 0.427,
+   "member": "side rod right rear low",
+   "check": "stress",
+   "case": "bar block right inner upper rear -"
+  },
+  "ground": {
+   "index": 0.173,
+   "member": "side right front high to mid high",
+   "check": "stress",
+   "case": "ground right only: 58 N up through the low anchors"
+  },
+  "handling": {
+   "index": 0.232,
+   "member": "side rod right front low",
+   "check": "stress",
+   "case": "50 N at side node right front high"
+  }
+ },
+ "pass_strength": true,
+ "pass_mount": false,
+ "pass_sensors": true,
+ "pass": false,
+ "members_g": 167.4
+}
