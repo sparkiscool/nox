@@ -5,13 +5,19 @@ Worker draft for the Conquest (Spark's new Overseer: mechanical armour on spring
 M measured, C calculated, E estimate, F model (the impact and press models in `bumper.py`). Every number below comes from
 `bumper.json` of the committed run unless it is tagged P with a source.
 
+**v3 (5 Dec, afternoon).** A 150 N corner held on the v2 pick put an inner shock on its stop (106 %). Five fixes were
+flown over every hit and the spring and damper grid; anti-tilt bars on the inner pair are the lightest that clears
+(held 59 %, every hit clear). Springs stay 11 N/mm (below). Then come the rod and node check and the springs.
+
 ## What the part is
 
 Two large side shells cover almost the whole drone, one a side. Each shell is a curved cage of carbon rods on printed
 PETG nodes (6 mm stringers along x, 3 mm ribs round the section, 3 mm diagonals in every bay), and the shell itself is
 the suspension platform: no flat plate. It floats on eight RC oil shocks with a ball at each end, anchored on posts on
 the four duct rims of the core. A hit anywhere on the outer face (straight in, corners, glancing, top and bottom edges,
-steep presses) moves and tilts the shell on its shocks; the shocks take the energy and the oil takes it out. Front and
+steep presses) moves and tilts the shell on its shocks; the shocks take the energy and the oil takes it out. Two
+anti-tilt bars (an anti-roll bar turned on its side, one front, one rear) tie each upper inner shock to the lower one
+below it, so the shell keeps its stroke straight in but resists tilting and moving up and down. Front and
 back hits are not this part's job; landing is on hold.
 
 ## Why RC oil shocks
@@ -47,17 +53,19 @@ back hits are not this part's job; landing is on hold.
 
 ## The pick
 
-**Suspension: D, the wrap-around octopod (eight RC oil shocks, ball both ends, no links).**
+**Suspension: D, the wrap-around octopod (eight RC oil shocks, ball both ends, no links), with two anti-tilt bars on the
+inner pair (v3).**
 
 | | |
 |---|---|
 | inward pair (4) | INJORA DRX 90 mm (P, S10), 78.5 mm eye to eye at rest (mid stroke, +-10.5 mm usable, C). Anchors on posts on the top and bottom rims of the left front and rear duct rings, 120 deg round the ring (x +-69, y 255, z 64 / -34, C); all four run to the two middle-frame nodes at 70 deg (top and bottom stringers) |
 | outward pair (4) | INJORA DRX 120 mm (P, S10), 101 mm at rest (+-18 mm usable, C). Anchors on the duct rims at 15 deg (x +-270, y 175, C), to the end frames' 35 deg nodes |
-| springs | 11 N/mm a shock (DEFAULT, best of 6 / 8 / 11 flown); preload 93 N inward pair, 44 N outward pair (4 mm, DEFAULT) so every shock sits near mid stroke and the shell cannot rattle |
+| springs | 11 N/mm a shock (DEFAULT, best of 4 / 6 / 8 / 11 flown with the bars); preload 93 N inward pair, 44 N outward pair (4 mm, DEFAULT) so every shock sits near mid stroke and the shell cannot rattle |
+| anti-tilt bars (2) | 3.0 mm music wire torsion bar standing 97 mm up the duct ring's outer wall beside the inner pair's anchors (front and rear), 18 mm arms, drop links beside the upper and lower inner shocks to the same nodes; 20 N/mm at the link (DEFAULT, of 20 / 40 flown); peak link force 168 N, shear 568 of 600 MPa, twist 27 deg; 18.4 g each with links and bearing blocks (C, E) |
 | dampers | orifice 30 N s2/m2 a shock at the shaft (DEFAULT, best of 20 / 30 / 45 flown): about 5.3 mm2 of piston hole, five 1.2 mm holes in the 11 mm bore (C, silicone oil, E) |
-| stiffness at rest | 47 N/mm straight in, 17 N/mm fore and aft, 11 N/mm up and down; roll about the long axis 1.5e5 N mm/rad (the softest direction); every direction positive (C) |
+| stiffness at rest | 47 N/mm straight in, 17 N/mm fore and aft, 65 N/mm up and down (11 without the bars); about the long axis 1.7e5 N mm/rad (1.5e5), about the face normal 9.9e5 (1.4e5), about the vertical 3.5e6; every direction positive (C) |
 | shell | 20 stringers 6 mm, 20 ribs 3 mm, 16 diagonals 3 mm, 25 nodes; rods 74 to 175 mm, all longer than the 33 mm carbon break-even |
-| mass, one side | rods 96.8 g (C), nodes 124.6 g (M, the drawn meshes in PETG), shocks 140 g (P), stiffer springs over the kit ones 24 g (E), ball studs 16 g (E): **401.4 g** (E). Both sides about 800 g |
+| mass, one side | rods 96.8 g (C), nodes 124.6 g (M, the drawn meshes in PETG), shocks 140 g (P), stiffer springs over the kit ones 24 g (E), ball studs 16 g (E), rim posts 12.5 g (E), bars 36.8 g (C, E): **450.7 g** (E). Both sides about 900 g |
 | airflow | rods, nodes and shocks shade 3.6 % of the left duct discs from above and 3.7 % from below (C) |
 | print files | 15 node files in `meshes/nodes/` (the front half; the rear half is the same nodes mirrored in x), PETG, 7 mm hub, sockets with 2.0 walls (6.2 bore 12 deep for the 6 mm tube, 3.2 bore 10 deep for the 3 mm rod), M3 heat-set boss Ø12 with wall 3.9 for each ball stud. Solid check: PASS on all 15 (`bumper.json` solid_check) |
 
@@ -77,8 +85,37 @@ shorten the outward legs to the 90 and 110 mm shocks and lose stroke.
 | same | same, 28 mm post | 90 / 90 | 0.11 | 12 / 19 | 8, 19.9, 11, 30 |
 | **120 deg, mid frame 70 deg, 12 mm** | **15 deg, end frame 35 deg, 12 mm** | **90 / 120** | **0.55** | **8 / 18** | **14, 19.1, 11, 30** |
 
-Spring and damper grid on the pick with its drawn nodes (C, F): 11 N/mm takes all 14 hits at 30 and 45 N s2/m2 (peak g
-19.5 and 23.6) and 12 at 20; 8 N/mm takes 10 to 12; 6 N/mm takes 8. Softer springs run the shocks onto their stops.
+## The held corner (v3): five fixes compared
+
+Under 150 N pressed and held on a face corner, the v2 pick rolled about its long axis and pitched about the face normal
+(its two softest motions) until an inner shock sat on its stop (106 % of its stroke, 5.5 mm to the core). Each fix was
+flown over all 14 hits on the 4 x 3 spring and damper grid (4, 6, 8, 11 N/mm; 20, 30, 45 N s2/m2) and pressed with
+150 N held on every case at each rate (the press along the contact, the normal tilted by friction, C, F). A fix passes
+when all 14 hits clear and no held press reaches a stop; the lightest that passes wins, then the softest spring.
+
+| fix | shocks | mount mass (g) | hits clear of 14 | peak g | best spring, damper | stroke used, hits | held 150 N: stroke used, gap to core, tilt | passes |
+|---|---|---|---|---|---|---|---|---|
+| none: the v2 pick | 8 | 208.5 | 14 | 19.1 | 11, 30 | 96 % | 106 %, 5.5 mm, 12.8 deg | no |
+| a third shock pair (pushing in, top rim, 12 mm post, the end frames' 70 deg nodes) | 12 | 310.7 | 14 | 23.4 | 11, 20 | 80 % | 105 %, 16.2 mm, 10.7 deg | no |
+| stiffer roll geometry 1: inner pair on 28 mm posts | 8 | 228.8 | 8 | 24.3 | 6, 45 | 102 % | 61 %, 14.6 mm, 3.1 deg | no |
+| geometry 2: outer pair on 28 mm posts | 8 | 224.8 | 10 | 24.6 | 11, 45 | 103 % | 103 %, 3.5 mm, 10.2 deg | no |
+| geometry 3: outer pair to the frame 3 nodes | 8 | 200.5 | 12 | 23.6 | 11, 45 | 102 % | 105 %, 11.4 mm, 16.0 deg | no |
+| **anti-tilt bars, 20 N/mm at the link** | **8 + 2 bars** | **245.3** | **14** | **19.1** | **11, 30** | **63 %** | **59 %, 20.9 mm, 4.6 deg** | **yes** |
+| anti-tilt bars, 40 N/mm | 8 + 2 bars | 258.7 | 14 | 19.1 | 11, 30 | 63 % | 63 %, 22.5 mm, 4.8 deg | yes |
+
+The geometries are the layouts that cleared a quick held-corner screen at 11 N/mm (3 of 30); flown, each loses hits to
+the stops. A third pair adds 102 g and still bottoms a shock. The bars cost 36.8 g (two bars) and halve the stroke the
+corners use (75 to 95 % before, 40 to 49 % now), at the price of more g at the corners (2 to 6 g before, 6 to 13 g now,
+still under the 19.5 g of the straight-in hits).
+
+**Softer springs?** With the bars, 8 N/mm takes all 14 hits (peak g 16.4 at 20 N s2/m2) and 6 N/mm takes 14 at 45, but
+a 150 N held corner then puts a shock just on its stop (101 %) at 4, 6 and 8 N/mm alike (the stiffer 40 N/mm bars too),
+so the pick stays at 11 N/mm. If Spark accepts a shock touching its stop under a steady 150 N lean, 8 N/mm is the next
+step down: still 40 to 60 times the DRX kit springs (0.9 and 1.0 mm wire on the 14 mm body, about 0.14 to 0.2 N/mm, C
+from an estimated 13 active coils), so no kit spring either way (open item 1).
+
+Spring and damper grid on the pick (bars, drawn nodes; C, F): 11 N/mm takes all 14 hits at 20, 30 and 45 N s2/m2
+(peak g 19.9, 19.5, 23.6); 8 N/mm all 14 at each damper; 6 N/mm 14 at 45 and 12 at 20 and 30; 4 N/mm 11 to 12.
 
 ## Every hit, 1.5 m/s into a 120 mm post (F, `bumper.py` impact model; drone 2.347 kg, E)
 
@@ -88,27 +125,27 @@ Stroke is the hit point's move toward the core at the deepest moment; the pictur
 | hit | stroke at the hit (mm) | shell tilt (deg) | shock stroke used | g at the electronics | gap to core (mm) | post force (N) | largest shock force (N) | into the core (N) |
 |---|---|---|---|---|---|---|---|---|
 | straight in, centre | 7.3 | 0.1 | 40 % | 18.9 | 35 | 603 | 134 | 393 |
-| front top corner | 22.0 | 4.4 | 75 % | 2.4 | 22 | 285 | 151 | 63 |
-| front bottom corner | 27.4 | 5.2 | 95 % | 2.1 | 18 | 255 | 157 | 54 |
-| rear top corner | 22.0 | 4.4 | 75 % | 5.8 | 22 | 285 | 151 | 63 |
-| rear bottom corner | 27.4 | 5.2 | 95 % | 5.4 | 18 | 255 | 157 | 54 |
-| glancing 60 deg to the face, sliding aft | 6.5 | 0.3 | 56 % | 19.5 | 34 | 552 | 122 | 326 |
-| glancing 30 deg, sliding aft | 4.0 | 0.5 | 63 % | 15.9 | 39 | 284 | 127 | 202 |
-| glancing 60 deg, sliding down | 6.5 | 0.7 | 51 % | 15.3 | 36 | 544 | 124 | 320 |
-| glancing 30 deg, sliding down | 4.0 | 1.4 | 55 % | 9.6 | 38 | 255 | 117 | 199 |
-| steep, 15 deg to the face (75 off the normal), sliding aft | 2.5 | 1.3 | 34 % | 4.9 | 30 | 130 | 119 | 71 |
-| steep 15 deg at the front top | 4.8 | 1.4 | 28 % | 1.4 | 29 | 92 | 112 | 25 |
-| top edge | 17.6 | 7.4 | 71 % | 4.4 | 30 | 441 | 131 | 81 |
-| bottom edge | 17.3 | 7.3 | 70 % | 4.4 | 29 | 441 | 131 | 82 |
-| top edge, 30 deg, sliding down | 5.6 | 1.6 | 25 % | 1.2 | 29 | 182 | 118 | 25 |
-| 30 cm fall onto the side (2.43 m/s) | 10.4 | 0.2 | 56 % | 39.3 | 32 | 1051 | 231 | 818 |
+| front top corner | 11.0 | 3.8 | 40 % | 7.6 | 26 | 285 | 123 | 113 |
+| front bottom corner | 11.3 | 4.8 | 49 % | 6.4 | 26 | 255 | 142 | 100 |
+| rear top corner | 11.0 | 3.8 | 40 % | 12.8 | 26 | 285 | 123 | 113 |
+| rear bottom corner | 11.3 | 4.8 | 49 % | 11.9 | 26 | 255 | 142 | 100 |
+| glancing 60 deg to the face, sliding aft | 6.5 | 0.3 | 55 % | 19.5 | 34 | 552 | 122 | 326 |
+| glancing 30 deg, sliding aft | 4.0 | 0.5 | 63 % | 15.9 | 39 | 284 | 126 | 202 |
+| glancing 60 deg, sliding down | 6.5 | 0.8 | 40 % | 15.6 | 35 | 545 | 125 | 325 |
+| glancing 30 deg, sliding down | 3.8 | 1.2 | 27 % | 9.3 | 37 | 255 | 99 | 192 |
+| steep, 15 deg to the face (75 off the normal), sliding aft | 1.8 | 1.5 | 28 % | 5.9 | 30 | 130 | 110 | 86 |
+| steep 15 deg at the front top | 2.4 | 1.2 | 19 % | 2.7 | 30 | 92 | 104 | 51 |
+| top edge | 13.4 | 6.7 | 55 % | 8.2 | 33 | 443 | 119 | 142 |
+| bottom edge | 13.2 | 6.6 | 54 % | 8.1 | 32 | 443 | 119 | 142 |
+| top edge, 30 deg, sliding down | 3.9 | 1.6 | 11 % | 2.8 | 31 | 182 | 104 | 62 |
+| 30 cm fall onto the side (2.43 m/s) | 10.4 | 0.1 | 56 % | 39.3 | 32 | 1051 | 231 | 818 |
 
-No shock reaches its stop, no rod comes within 18 mm of the core, and no shock sees a side load (balls at both
+No shock reaches its stop, no rod comes within 25 mm of the core, and no shock sees a side load (balls at both
 ends). The shocks' rated end load is 450 N for a 3 mm rod end (E, `../rc_shocks.py`); the largest seen is 231 N.
 
-Static press, 150 N held (C): straight in 3.1 mm. Held on a corner, the shell rolls 12.7 deg about its long axis, one
-shock sits on its stop and the rod comes 5.9 mm from the core; on the top or bottom edge, 11.4 deg and 18.5 mm. The
-impacts are fine; a steady lean on a corner is the weak case (open item 3).
+Static press, 150 N held (C): straight in 3.1 mm. Held on a corner, the shell moves 19.6 mm and tilts 4.3 deg, the
+worst shock uses 57 % of its stroke, the rod stays 20.9 mm from the core and the bar's link carries 168 N; on the top or
+bottom edge, 4.6 deg, 46 % and 24.9 mm. v2 without the bars: 12.7 deg, a shock on its stop, 5.9 mm (`pics/held_corner.png`).
 
 ## The five mounts at the same straight-in stiffness (C, F)
 
@@ -117,7 +154,7 @@ impacts are fine; a steady lean on a corner is the weak case (open item 3).
 | A car double A-arm and pushrod | 2 + 5 | 2 | 53.3 | 12.0 | 0.1 | 19.7 | 78 |
 | B planar shock fans and x rods | 6 + 2 | 6 | 58.5 | 7.6 | 0.0 | 36.8 | 156 |
 | C hexapod, six shocks | 6 + 0 | 3 | 33.4 | 0 | -8.1 (moves the wrong way) | 28.2 | 144 |
-| **D wrap-around octopod (pick)** | **8 + 0** | **14** | **19.5** | **0** | **1.0** | **12.7** | **192** |
+| **D wrap-around octopod with anti-tilt bars (pick)** | **8 + 0 (+ 2 bars)** | **14** | **19.5** | **0** | **1.0** | **4.6** | **245** |
 | E rubber grommets only | 0 + 0 | 14 (bottoms at 4 mm) | 47.7 | 0 | 1.0 | 1.1 | 12 |
 
 `pics/mounts.png` shows the five from behind.
@@ -125,14 +162,17 @@ impacts are fine; a steady lean on a corner is the weak case (open item 3).
 ## Hard points for core_b
 
 `hardpoints_needed.json`: eight M3 ball studs on posts on the left duct rings (the right side mirrors in y), each with
-its position, standoff, line of action, static preload (44 or 93 N, always on) and peak load (151 to 231 N, F). Peak
-load into the core over every case: 393 N in a 1.5 m/s straight-in hit, 818 N in the 30 cm side fall (F). Keep clear:
-32 mm rod to core at rest, 18 mm at the worst hit.
+its position, standoff, line of action, static preload (44 or 93 N, always on) and peak load (119 to 231 N, F), and
+four bar bearing points (v3): each anti-tilt bar's bearing blocks sit on the inner pair's rim post pads beside the ball
+studs (E), with the bar standing up the duct ring's outer wall between them; peak link force 86 N in the hits (168 N held,
+C). Peak load into the core over every case: 393 N in a 1.5 m/s straight-in hit, 818 N in the 30 cm side fall (F). Keep
+clear: 32 mm rod to core at rest, 25.6 mm at the worst hit.
 
 ## press_model.json
 
 Shell 2714 tris (outer surface, rods, nodes), core 1328 tris, ref = shell CG, K 6 x 6 tangent at rest (N/mm, N/rad,
-N mm/rad), the eight shocks (a, b, J, stroke, rate 11, preload), no links (all two-force legs), three check presses at
+N mm/rad, bars included), the eight shocks (a, b, J, stroke, rate 11, preload), links: a note and the four bar links
+(each with its partner and 20 N/mm on the difference of the two shock lines), three check presses at
 150 N (centre, glancing 30 aft, top edge) with their q, and K samples at 50 % and 100 % shock stroke straight in
 (464 N and 933 N, C).
 
@@ -141,11 +181,11 @@ N mm/rad), the eight shocks (a, b, J, stroke, rate 11, preload), no links (all t
 1. **Springs (DEFAULT 11 N/mm).** The DRX kit springs are crawler springs (P, S10: 0.9 and 1.0 mm wire), far softer
    than 11 N/mm (E). The pick needs aftermarket or wound springs that fit the DRX body; 8 N/mm loses 2 to 4 hits to the
    stops.
-2. **Mass, 401 g a side (E).** The nodes (125 g, M, after the hub went from 8.5 to 7 mm) still weigh more than the
-   rods (97 g). Shorter sockets and hollow hubs are next; weight is reported, not a gate.
-3. **Roll about the long axis is the soft direction.** A held 150 N corner lean puts a shock on its stop. Taller rim
-   posts were searched and lost (shorter legs, less stroke); a third pair or anchors further out along x are next. It
-   also sets the springs: 11 N/mm is needed for roll, which makes straight in stiff (47 N/mm) and the centre hit 19 g.
+2. **Mass, 451 g a side (E), 401 g before the bars.** The nodes (125 g, M, after the hub went from 8.5 to 7 mm) still
+   weigh more than the rods (97 g). Shorter sockets and hollow hubs are next; weight is reported, not a gate.
+3. **Held corner: fixed by the anti-tilt bars (v3).** 59 % of stroke under a 150 N corner lean. Springs softer than
+   11 N/mm still put a shock just on its stop when leaned on (101 %); is a shock touching its stop under a steady
+   lean acceptable? Then 8 N/mm (peak g 16.4).
 4. **Centre and fall g.** The centre hit's 18.9 g and the fall's 39.3 g use only 40 % and 56 % of the stroke: the
    straight-in stiffness and the oil at first contact. A digressive piston (bleed plus blow-off, D3) and a softer
    straight-in rate (item 3) should cut both.
