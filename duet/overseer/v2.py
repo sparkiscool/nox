@@ -758,7 +758,11 @@ ROW29 = dict(
     ADD=NOSE_SPLIT_ADD + HEAD_ADD + CARRIER_ADD + KR_ADD, **CARRIER_V2,
     DROP=HEAD_DROP + KR_DROP, KR_DX=KR_DX_V2, KR_SEP=True, KL_DX=KL_DX_V2,
     MSEC={"HL+-B7": "tube64t", "HL--B7": "tube64t", "HL+-B0": "tube64t", "HL--B6": "tube64t",
-          "CML-B0": "rod3d", "CMR-B6": "rod3d", "CML-B2": "rod3d", "CMR-B4": "rod3d", **LAND_SEC, **RIM_SEC},
+          "CML-B0": "rod3d", "CMR-B6": "rod3d", "CML-B2": "rod3d", "CMR-B4": "rod3d", **LAND_SEC, **RIM_SEC,
+          # T7-T0 (the 428 mm front top rod) 22.5 deep at both ends, wall 3 (5 Dec, GitHub run 47519624293, Bx.cf.L_T7_T0): T0's
+          # handling 1.011 -> 0.710 grown (x 1.3 picked, 6.86 g); the drone +7.9 g (M) over the PCTG-CF frame, landing v1 39.5 cm,
+          # NA's hit 1.034, the L2's field 6.93 %
+          "T7-T0": "rod3L", "T0-T7": "rod3L"},
     CARBON=dict(rod3x=dict(od=3.0, id_=1.5, strength_MPa=1000.0, depth_mm=20.0, wall=2.0)),   # RIM_SEC's rod (20 x 1.5 = 30 deep)
     # S0 / S6's own sockets to NA and B0 / B6 22.5 deep, wall 3 (5 Dec, GitHub run 47509601071, nose_layout Bx.s0e): S0's handling
     # 1.18 -> 0.85 (NA-S0's middle), the only S0 fix that passed (15 deep 1.70, full collars 1.16); NA and B0 keep their sockets;

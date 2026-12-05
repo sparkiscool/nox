@@ -1,0 +1,48 @@
+duet overseer topo: RC pass rq_full26_hull_Bx.cf.p_RC_yp h 1.3 gen 15.5 cm3 fmm skfmm factor pardiso setup 7225e899f6f6
+RC: grid (64, 32, 48) h 1.3 = 98,304 cells; design 2,546 (5.6 cm3), drawn 4,691, void 91,067
+  support default: 188 cells, 601 nodes
+drawn part on the same grid and cases: worst None in None (ValueError: layout: no design cells)
+max worst 1.0 (the requirement, outright; the drawn part's None is not the bar)
+=== RC: h 1.3, generated 15.5 cm3, min member 3.2 mm, cores 4
+RC: grid (64, 32, 48) h 1.3 = 98,304 cells; design 2,546 (5.6 cm3), drawn 4,691, void 91,067
+  support default: 188 cells, 601 nodes
+audit: FAIL drawn_share: drawn solid is 65% of the part volume (limit 30 %). Attachments only: pads, collars, seats. Remove the drawn blocks and let the engine grow the body.
+audit: FAIL room: loaded drawn body 1 at [-9.3, 32.1, -0.0] has design room on only 0% of its surface (need 35 %): boxed in by cuts or the envelope. Open the envelope round it.
+audit: FAIL room: loaded drawn body 2 at [13.3, 23.1, -0.1] has design room on only 0% of its surface (need 35 %): boxed in by cuts or the envelope. Open the envelope round it.
+audit: FAIL room: loaded drawn body 3 at [14.8, 37.0, -15.8] has design room on only 0% of its surface (need 35 %): boxed in by cuts or the envelope. Open the envelope round it.
+audit: FAIL room: loaded drawn body 4 at [14.7, 37.0, 16.0] has design room on only 0% of its surface (need 35 %): boxed in by cuts or the envelope. Open the envelope round it.
+audit: FAIL room_depth: loaded drawn body 1 at [-9.3, 32.1, -0.0] has 0.0 mm of design room behind it (need 3 mm, one member): nothing can grow onto it. Extend the envelope behind it.
+audit: FAIL room_depth: loaded drawn body 3 at [14.8, 37.0, -15.8] has 0.0 mm of design room behind it (need 3 mm, one member): nothing can grow onto it. Extend the envelope behind it.
+audit: FAIL room_depth: loaded drawn body 4 at [14.7, 37.0, 16.0] has 0.0 mm of design room behind it (need 3 mm, one member): nothing can grow onto it. Extend the envelope behind it.
+audit: FAIL lone_post: loaded drawn body 1 at [-9.3, 32.1, -0.0] carries a fastener and has design room one member deep off only none of its faces: a lone post on one root, which the screw's tightening and any push on what it holds bend at that neck (across the layers when it stands along the build). Open the room off a second face (behind the screw, along what it holds) or join it to its twin with a drawn collar round the body it holds.
+audit: FAIL lone_post: loaded drawn body 3 at [14.8, 37.0, -15.8] carries a fastener and has design room one member deep off only none of its faces: a lone post on one root, which the screw's tightening and any push on what it holds bend at that neck (across the layers when it stands along the build). Open the room off a second face (behind the screw, along what it holds) or join it to its twin with a drawn collar round the body it holds.
+audit: FAIL lone_post: loaded drawn body 4 at [14.7, 37.0, 16.0] carries a fastener and has design room one member deep off only none of its faces: a lone post on one root, which the screw's tightening and any push on what it holds bend at that neck (across the layers when it stands along the build). Open the room off a second face (behind the screw, along what it holds) or join it to its twin with a drawn collar round the body it holds.
+audit: FAIL env_neck: loaded drawn body 1 at [-9.3, 32.1, -0.0] reaches the support only through room thinner than one member (3.2 mm): a slab or a stub the engine can only bridge with a blob on a neck. Widen the overlap or the room round it.
+audit: FAIL env_neck: loaded drawn body 3 at [14.8, 37.0, -15.8] reaches the support only through room thinner than one member (3.2 mm): a slab or a stub the engine can only bridge with a blob on a neck. Widen the overlap or the room round it.
+audit: FAIL env_neck: loaded drawn body 4 at [14.7, 37.0, 16.0] reaches the support only through room thinner than one member (3.2 mm): a slab or a stub the engine can only bridge with a blob on a neck. Widen the overlap or the room round it.
+audit: FAIL env_neck: loaded drawn body 5 at [43.4, 34.3, 0.3] reaches the support only through room thinner than one member (3.2 mm): a slab or a stub the engine can only bridge with a blob on a neck. Widen the overlap or the room round it.
+RC: grid (40, 24, 24) h 2.6 = 23,040 cells; design 308 (5.4 cm3), drawn 579, void 22,153
+  support default: 30 cells, 136 nodes
+layout: organic finish: drawn bodies kept as 2.5 mm functional skins (10.11 cm3); 0.07 cm3 of drawn volume opened to the design
+layout: 783 cells (471 drawn, 312 design) round [19.6, 33.7, 0.1] are joined to no support at h 2.6: left out of the model; a load on them moves to the nearest cells the supports reach (_cases)
+coarse stage skipped (the 2h grid cannot carry this setup: layout: no design cells); the fine layout starts cold
+RC: grid (64, 32, 48) h 1.3 = 98,304 cells; design 2,546 (5.6 cm3), drawn 4,691, void 91,067
+  support default: 188 cells, 601 nodes
+layout: organic finish: drawn bodies kept as 2.5 mm functional skins (10.13 cm3); 0.18 cm3 of drawn volume opened to the design
+layout: 6365 cells (3738 drawn, 2627 design) round [19.4, 33.7, 0.0] are joined to no support at h 1.3: left out of the model; a load on them moves to the nearest cells the supports reach (_cases)
+REFUSED: ValueError: layout: no design cells
+Traceback (most recent call last):
+  File "/home/runner/work/nox/nox/duet/overseer/topo_run.py", line 120, in main
+    res = optimise(setup, h, gen, out, js["key"], settings=s, coarse=True, git=False, log=log, extra=extra, max_worst=max_worst)
+  File "/home/runner/work/nox/nox/duet/topo/run.py", line 238, in optimise
+    return _optimise(setup, h, gen_cm3, out_dir, name, settings, coarse, git, log, maxit, extra, max_worst)
+  File "/home/runner/work/nox/nox/duet/topo/run.py", line 289, in _optimise
+    L = Layout(part, gen_cm3=gen_cm3, settings=s, log=log)
+  File "/home/runner/work/nox/nox/duet/topo/layout.py", line 1563, in __init__
+    super().__init__(*a, **k)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/runner/work/nox/nox/duet/topo/layout.py", line 364, in __init__
+    raise ValueError("layout: no design cells")
+ValueError: layout: no design cells
+
+SUMMARY {"part": "RC", "name": "node RC", "pas": "rq_full26_hull_Bx.cf.p_RC_yp", "tag": "a250", "gen_scale": 2.5, "smoke": false, "h": 1.3, "backend": "direct", "caps": {"min_stage": 3, "max_stage": 5, "hold_stage": 6}, "time_limit_s": 17183.0, "gen_cm3": 15.5, "setup_hash": "7225e899f6f6", "fmm_path": "skfmm", "factor": "pardiso", "print_down_drone": [0.0, 1.0, 0.0], "status": "refused", "fail": "ValueError: layout: no design cells", "engine_solid_ok": false, "mass_drawn_g": 20.09, "mass_engine_g": null, "worst_topo": null, "worst_topo_case": null, "worst_drawn": null, "worst_drawn_case": null, "total_s": 188, "peak_gb": 1.42, "peak_rss_gb": 1.42, "iterations": null, "accepted": false}
