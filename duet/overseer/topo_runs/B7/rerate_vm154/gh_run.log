@@ -1,0 +1,7 @@
+== attempt 1 (prev none) 2026-12-05T19:09:40Z
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/trimesh/triangles.py:550: RuntimeWarning: divide by zero encountered in divide
+  inverse_denominator = 1.0 / (dot00 * dot11 - dot01 * dot01)
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/trimesh/triangles.py:555: RuntimeWarning: invalid value encountered in subtract
+  barycentric[:, 0] = 1 - barycentric[:, 1] - barycentric[:, 2]
+strength: worst index 2.22 in 'handling 50 N at the middle of NA-B7 along its -z [x1, limit 1]' at [-110.6, 0.2, -217.8] (vm:1.54, im)
+B7: handling 2.218 (FAIL <= 1.0) hit 0.579 (pass <= 1.0) hit_z 0.192 (recorded <= 1.0) landing 0.454 (pass <= 0.5) thrust 0.015 (pass <= 0.5); pull-out worst sock B7-B0 0.379; FAIL (64 cases, h 1.0, 265.7 s)

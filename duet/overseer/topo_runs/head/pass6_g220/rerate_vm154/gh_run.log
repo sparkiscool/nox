@@ -1,0 +1,9 @@
+== attempt 1 (prev none) 2026-12-05T19:16:48Z
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/trimesh/triangles.py:550: RuntimeWarning: divide by zero encountered in divide
+  inverse_denominator = 1.0 / (dot00 * dot11 - dot01 * dot01)
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/trimesh/triangles.py:555: RuntimeWarning: invalid value encountered in subtract
+  barycentric[:, 0] = 1 - barycentric[:, 1] - barycentric[:, 2]
+head: grid (80, 128, 128) h 1.0 = 1,310,720 cells; design 19,759 (19.8 cm3), drawn 27,465, void 1,263,496
+  support default: 423 cells, 1118 nodes
+strength: worst index 8.58 in 'landing tilt15 az270 on XB5 [x2, limit 0.5]' at [223.6, -14.0, -41.4] (vm:1.54, im)
+RATE head pass6_g220_vm154 h 1.0: worst reading 8.577 (FAIL) in landing tilt15 az270 on XB5 [x2, limit 0.5]; landing as-built 4.288 (limit 0.5); hit as-built 0.671 (limit 1); handling as-built 2.469 (limit 1); loads and supports out; 92.3 s, 4.11 GB

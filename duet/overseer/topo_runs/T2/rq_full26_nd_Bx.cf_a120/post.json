@@ -1,0 +1,43 @@
+{
+ "node": "T2",
+ "run": "rq_full26_nd_Bx.cf_a120",
+ "mass_g": 4.92,
+ "drawn_g": 4.89,
+ "worst_drawn": 0.779,
+ "worst_topo": 1.921,
+ "accepted": false,
+ "solid": {
+  "solid_check_print": false,
+  "wall2_print": false,
+  "solid_check_mirror": false,
+  "wall2_mirror": false
+ },
+ "solid_lines": {
+  "solid_check_print": "duet/overseer/topo_runs/T2/rq_full26_nd_Bx.cf_a120/T2_print.stl FAIL {'bodies_plain': 1, 'bodies_eroded': 3, 'eroded_volumes_mm3': [1656.4, 26.4, 10.9], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [{'kind': 'wall', 'thick_mm': 1.5, 'core_mm3': 8.34, 'at': [-173.4, 279.1, 4.6], 'span': [2.2, 1.2, 0.5]}], 'acute_edges': 15, 'ok': False}",
+  "wall2_print": "duet/overseer/topo_runs/T2/rq_full26_nd_Bx.cf_a120/T2_print.stl FAIL {'bodies_plain': 1, 'bodies_eroded': 3, 'eroded_volumes_mm3': [1380.4, 18.0, 3.4], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [{'kind': 'wall', 'thick_mm': 1.58, 'core_mm3': 17.56, 'at': [-172.9, 278.7, 5.6], 'span': [3.0, 1.8, 0.9]}, {'kind': 'wall', 'thick_mm': 1.41, 'core_mm3': 8.45, 'at': [-193.7, 276.8, 7.6], 'span'",
+  "solid_check_mirror": "/home/runner/work/nox/nox/duet/gh_runs/work/T2_rq_full26_nd_Bx.cf_a120/T2_print_mirror.stl FAIL {'bodies_plain': 1, 'bodies_eroded': 3, 'eroded_volumes_mm3': [1626.6, 25.5, 11.1], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [{'kind': 'wall', 'thick_mm': 1.58, 'core_mm3': 41.59, 'at': [190.8, 272.7, 10.9], 'span': [6.8, 1.0, 0.6]}, {'kind': 'wall', 'thick_mm': 1.41, 'core_mm3': 3.42, 'at': ",
+  "wall2_mirror": "/home/runner/work/nox/nox/duet/gh_runs/work/T2_rq_full26_nd_Bx.cf_a120/T2_print_mirror.stl FAIL {'bodies_plain': 1, 'bodies_eroded': 4, 'eroded_volumes_mm3': [1358.2, 17.2, 1.4, 1.1], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [{'kind': 'wall', 'thick_mm': 1.8, 'core_mm3': 69.66, 'at': [191.1, 272.7, 12.9], 'span': [7.6, 1.1, 1.0]}, {'kind': 'wall', 'thick_mm': 1.5, 'core_mm3': 6.25, 'at'"
+ },
+ "req": {
+  "landing": 0.123,
+  "hit": 0.091,
+  "handling": 1.921,
+  "thrust": 0.001
+ },
+ "req_pass": false,
+ "pullout": 0.194,
+ "fields_grown_mm3": 0.0,
+ "fields_room_mm3": 0.0,
+ "landing_spec": "a120=duet/overseer/topo_runs/T2/rq_full26_nd_Bx.cf_a120@B1:0.981,B2:0.981,RC:0.972,T1:0.972,T3:0.983",
+ "land_v1_cm": 39.6,
+ "land_v1_fail": "moment_i: S6-T7",
+ "land_v1_node_cm": null,
+ "land_v1_rc": 0,
+ "ok": false,
+ "h": 1.4,
+ "gen_cm3": 0.68,
+ "scale": 1.2,
+ "layout": "Bx.cf",
+ "run_cases": 62,
+ "job_s": 609
+}

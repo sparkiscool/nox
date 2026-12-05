@@ -429,7 +429,7 @@ def install(mod, drone):
     if hasattr(mod, "socket_interfaces") and not getattr(mod.socket_interfaces, "_rr", False):
         orig_si = mod.socket_interfaces
 
-        def socket_interfaces(S, socks, orig):
+        def socket_interfaces(S, socks, orig, lining=0.0):
             """the Overseer's sockets: the module's own interfaces (holes as built, bore past the mouth, vent, regions, mouth
             cut), each drawn collar (the part's material within the collar) swapped for the part's material within the lining.
             SOCK_K {other node: k}: that socket k deep (its floor and the rod's end stay, its mouth moves in; the envelope and
@@ -443,7 +443,8 @@ def install(mod, drone):
                     q["a1"] = np.asarray(q["a0"], float) + u * q["depth"]; q["mid"] = np.asarray(q["a0"], float) + u * q["depth"] / 2
                     q["_rr_k"] = k
             n0 = len(S.drawn); nb0 = len(S.bores)
-            orig_si(S, socks, orig)
+            orig_si(S, socks, orig)                             # its own collar only: the per-part lining (topo_prep --lining)
+            lin_k = float(lining or 0.0)                        # is added to this lining below, so one lining body a socket
             if len(S.drawn) - n0 != len(socks):
                 raise RuntimeError(f"rod room: {len(S.drawn) - n0} drawn bodies for {len(socks)} sockets")
             deep = [q for q in socks if float(SOCK_K.get(q["other"], 1.0)) > 1.0 and not q.get("_rr_k")]
@@ -467,7 +468,7 @@ def install(mod, drone):
                                                             "the rod)" for q in deep))
             for k, q in enumerate(socks):
                 u = np.asarray(q["u"], float)
-                rl = q["R"] + LINING + (TEAR_OS if q.get("horiz") else 0.0)
+                rl = q["R"] + LINING + lin_k + (TEAR_OS if q.get("horiz") else 0.0)
                 top = q["a1"]
                 kb = float(BOND_K.get(q["other"], 1.0))
                 if kb < 1.0:                                        # the bonded length from the floor: lining and loads there only
@@ -477,7 +478,7 @@ def install(mod, drone):
                     S.region(q["nm"] + ":mouth", G.cyl(top - u * L3, top, rr, seg=40))
                     S.region(q["nm"] + ":floor", G.cyl(a0 - u * 0.6, a0 + u * L3, rr, seg=40))
                     q["bond_mm"] = round(Lb, 2)
-                cyl = G.cyl(q["a0"] - u * LINING, top, rl, seg=40)
+                cyl = G.cyl(q["a0"] - u * (LINING + lin_k), top, rl, seg=40)
                 S.drawn[n0 + k] = orig ^ cyl
                 if q.get("_rr_a1_0") is not None:                    # a deep socket: its lining runs on past the drawn mouth
                     S.drawn[n0 + k] = S.drawn[n0 + k] + G.cyl(np.asarray(q["_rr_a1_0"]) - u * 0.5, top, rl, seg=40)

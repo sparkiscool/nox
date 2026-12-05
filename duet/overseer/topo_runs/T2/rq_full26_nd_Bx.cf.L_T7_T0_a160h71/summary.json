@@ -1,0 +1,60 @@
+{
+ "part": "T2",
+ "name": "node T2",
+ "pas": "rq_full26_nd_Bx.cf.L_T7_T0",
+ "tag": "a160h71",
+ "gen_scale": 1.6,
+ "smoke": false,
+ "h": 1.0,
+ "backend": "direct",
+ "caps": {
+  "min_stage": 3,
+  "max_stage": 5,
+  "hold_stage": 6
+ },
+ "time_limit_s": 17189.0,
+ "gen_cm3": 0.91,
+ "setup_hash": "7fafe6b300b8",
+ "fmm_path": "skfmm",
+ "factor": "pardiso",
+ "print_down_drone": [
+  0.0,
+  0.0,
+  -1.0
+ ],
+ "status": "hold_released_fail",
+ "fail": "the hold was released for the gate and the built index 1.88 in 'handling 50 N at the middle of T1-T2 along its +z [x1, limit 1]' is over max_worst 1.0",
+ "engine_solid_ok": false,
+ "mass_drawn_g": 4.89,
+ "mass_engine_g": 5.6,
+ "worst_topo": 1.883,
+ "worst_topo_case": "handling 50 N at the middle of T1-T2 along its +z [x1, limit 1]",
+ "worst_drawn": 3.178,
+ "worst_drawn_case": "handling 50 N at the middle of T1-T2 along its +z [x1, limit 1]",
+ "total_s": 762,
+ "peak_gb": 2.254196,
+ "peak_rss_gb": 1.48,
+ "iterations": 0,
+ "layout_stop": "grey",
+ "layout_s": 26,
+ "hurried": false,
+ "gate": {
+  "gate": {
+   "ok": false,
+   "line": "/home/runner/work/nox/nox/duet/overseer/topo_runs/T2/rq_full26_nd_Bx.cf.L_T7_T0_a160h71/T2.stl FAIL {'bodies_plain': 1, 'bodies_eroded': 3, 'eroded_volumes_mm3': [1894.4, 30.4, 14.4], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [{'kind': 'wall', 'thick_mm': 1.58, 'core_mm3': 35.39, 'at': [-190.8, 273.3, 22.3], 'span': [2.8, 1.6, 0.8]}, {'kind': 'wall', 'thick_mm': 1.5, 'core_mm3': 28.22, 'at': [-191.3, 273.7, 37.2], 'span': [2.2, 1.9, 0.6]}, {'kind': 'wall', 'thick_mm': 1.41, 'core_mm3': 7.38, 'at': [-173.5, 280.0, 21.9], 'span': [2.1, 0.9, 0.3]}, {'kind': 'wall', 'thick_mm': 1.12, 'co"
+  },
+  "wall2": {
+   "ok": false,
+   "line": "/home/runner/work/nox/nox/duet/overseer/topo_runs/T2/rq_full26_nd_Bx.cf.L_T7_T0_a160h71/T2.stl FAIL {'bodies_plain': 1, 'bodies_eroded': 3, 'eroded_volumes_mm3': [1618.0, 18.8, 5.9], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [{'kind': 'wall', 'thick_mm': 1.58, 'core_mm3': 42.42, 'at': [-190.8, 273.5, 22.1], 'span': [3.0, 1.6, 0.8]}, {'kind': 'wall', 'thick_mm': 1.5, 'core_mm3': 29.86, 'at': [-191.3, 273.7, 37.4], 'span': [2.1, 1.9, 0.7]}, {'kind': 'wall', 'thick_mm': 1.41, 'core_mm3': 10.84, 'at': [-173.6, 280.0, 21.9], 'span': [2.3, 1.0, 0.4]}, {'kind': 'wall', 'thick_mm': 1.22, 'co"
+  }
+ },
+ "print_extent_mm": [
+  37.0,
+  22.8,
+  23.9
+ ],
+ "mass_topo_g": 5.29,
+ "accepted": false,
+ "max_worst": 1.0,
+ "rule": "requirement: worst <= 1.0 on the x 1 / limit loads (the fine-grid rate, topo_rate.py, is the final word)"
+}

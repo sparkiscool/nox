@@ -1,0 +1,184 @@
+{
+ "runs": [
+  {
+   "name": "vm-B0-pick",
+   "minutes": 240,
+   "out": "duet/overseer/topo_runs/B0/rerate_vm154",
+   "cmd": "mkdir -p duet/overseer/topo_runs/B0/rerate_vm154 && NOX_STRENGTH_MEASURE=vm:1.54 NOX_STRENGTH_ELEMENT=im python3 duet/tools/node_req_check.py duet/overseer/topo/rq_drawn_Bx.cf.L_T7_T0/B0 --h 1 --out duet/overseer/topo_runs/B0/rerate_vm154/req_check.json"
+  },
+  {
+   "name": "vm-B3-pick",
+   "minutes": 240,
+   "out": "duet/overseer/topo_runs/B3/rerate_vm154",
+   "cmd": "mkdir -p duet/overseer/topo_runs/B3/rerate_vm154 && NOX_STRENGTH_MEASURE=vm:1.54 NOX_STRENGTH_ELEMENT=im python3 duet/tools/node_req_check.py duet/overseer/topo/rq_full26/B3 --drone duet/overseer/topo_runs/B3/rq_full26_q60/B3_drone.stl --h 1 --out duet/overseer/topo_runs/B3/rerate_vm154/req_check.json"
+  },
+  {
+   "name": "vm-CML-pick",
+   "minutes": 240,
+   "out": "duet/overseer/topo_runs/CML/rerate_vm154",
+   "cmd": "mkdir -p duet/overseer/topo_runs/CML/rerate_vm154 && NOX_STRENGTH_MEASURE=vm:1.54 NOX_STRENGTH_ELEMENT=im python3 duet/tools/node_req_check.py duet/overseer/topo/rq_drawn_Bx.cf.L_T7_T0/CML --h 1 --out duet/overseer/topo_runs/CML/rerate_vm154/req_check.json"
+  },
+  {
+   "name": "vm-T1-pick",
+   "minutes": 240,
+   "out": "duet/overseer/topo_runs/T1/rerate_vm154",
+   "cmd": "mkdir -p duet/overseer/topo_runs/T1/rerate_vm154 && NOX_STRENGTH_MEASURE=vm:1.54 NOX_STRENGTH_ELEMENT=im python3 duet/tools/node_req_check.py duet/overseer/topo/rq_drawn_Bx.cf.L_T7_T0/T1 --h 1 --out duet/overseer/topo_runs/T1/rerate_vm154/req_check.json"
+  },
+  {
+   "name": "vm-NA-pick",
+   "minutes": 240,
+   "out": "duet/overseer/topo_runs/NA/rerate_vm154",
+   "cmd": "mkdir -p duet/overseer/topo_runs/NA/rerate_vm154 && NOX_STRENGTH_MEASURE=vm:1.54 NOX_STRENGTH_ELEMENT=im python3 duet/tools/node_req_check.py duet/overseer/topo/rq_drawn_Bx.cf.L_T7_T0/NA --h 1 --out duet/overseer/topo_runs/NA/rerate_vm154/req_check.json"
+  },
+  {
+   "name": "vm-B1-pick",
+   "minutes": 240,
+   "out": "duet/overseer/topo_runs/B1/rerate_vm154",
+   "cmd": "mkdir -p duet/overseer/topo_runs/B1/rerate_vm154 && NOX_STRENGTH_MEASURE=vm:1.54 NOX_STRENGTH_ELEMENT=im python3 duet/tools/node_req_check.py duet/overseer/topo/rq_drawn_Bx.cf.L_T7_T0/B1 --h 1 --out duet/overseer/topo_runs/B1/rerate_vm154/req_check.json"
+  },
+  {
+   "name": "vm-B2-pick",
+   "minutes": 240,
+   "out": "duet/overseer/topo_runs/B2/rerate_vm154",
+   "cmd": "mkdir -p duet/overseer/topo_runs/B2/rerate_vm154 && NOX_STRENGTH_MEASURE=vm:1.54 NOX_STRENGTH_ELEMENT=im python3 duet/tools/node_req_check.py duet/overseer/topo/rq_full26/B2 --drone duet/overseer/topo_runs/B2/rq_full26_a250/B2_drone.stl --h 1 --out duet/overseer/topo_runs/B2/rerate_vm154/req_check.json"
+  },
+  {
+   "name": "vm-B7-pick",
+   "minutes": 240,
+   "out": "duet/overseer/topo_runs/B7/rerate_vm154",
+   "cmd": "mkdir -p duet/overseer/topo_runs/B7/rerate_vm154 && NOX_STRENGTH_MEASURE=vm:1.54 NOX_STRENGTH_ELEMENT=im python3 duet/tools/node_req_check.py duet/overseer/topo_runs/B7/rq_full26_b7x_Bx_a100/setup --drone duet/overseer/topo_runs/B7/rq_full26_b7x_Bx_a100/B7_drone.stl --h 1 --out duet/overseer/topo_runs/B7/rerate_vm154/req_check.json"
+  },
+  {
+   "name": "vm-T0-pick",
+   "minutes": 240,
+   "out": "duet/overseer/topo_runs/T0/rerate_vm154",
+   "cmd": "mkdir -p duet/overseer/topo_runs/T0/rerate_vm154 && NOX_STRENGTH_MEASURE=vm:1.54 NOX_STRENGTH_ELEMENT=im python3 duet/tools/node_req_check.py duet/overseer/topo_runs/T0/rq_full26_nd_Bx.cf.L_T7_T0_a130/setup --drone duet/overseer/topo_runs/T0/rq_full26_nd_Bx.cf.L_T7_T0_a130/T0_drone.stl --h 1 --out duet/overseer/topo_runs/T0/rerate_vm154/req_check.json"
+  },
+  {
+   "name": "vm-T2-pick",
+   "minutes": 240,
+   "out": "duet/overseer/topo_runs/T2/rerate_vm154",
+   "cmd": "mkdir -p duet/overseer/topo_runs/T2/rerate_vm154 && NOX_STRENGTH_MEASURE=vm:1.54 NOX_STRENGTH_ELEMENT=im python3 duet/tools/node_req_check.py duet/overseer/topo_runs/T2/rq_full26_nd_Bx.cf.L_T7_T0_a100/setup --h 1 --out duet/overseer/topo_runs/T2/rerate_vm154/req_check.json"
+  },
+  {
+   "name": "vm-T3-pick",
+   "minutes": 240,
+   "out": "duet/overseer/topo_runs/T3/rerate_vm154",
+   "cmd": "mkdir -p duet/overseer/topo_runs/T3/rerate_vm154 && NOX_STRENGTH_MEASURE=vm:1.54 NOX_STRENGTH_ELEMENT=im python3 duet/tools/node_req_check.py duet/overseer/topo_runs/T3/rq_full26_nd_Bx.cf_a100/setup --drone duet/overseer/topo_runs/T3/rq_full26_nd_Bx.cf_a100/T3_drone.stl --h 1 --out duet/overseer/topo_runs/T3/rerate_vm154/req_check.json"
+  },
+  {
+   "name": "vm-RB-pick",
+   "minutes": 240,
+   "out": "duet/overseer/topo_runs/RB/rerate_vm154",
+   "cmd": "mkdir -p duet/overseer/topo_runs/RB/rerate_vm154 && NOX_STRENGTH_MEASURE=vm:1.54 NOX_STRENGTH_ELEMENT=im python3 duet/tools/node_req_check.py duet/overseer/topo_runs/RB/rq_full26_Bx.cf_a130/setup --drone duet/overseer/topo_runs/RB/rq_full26_Bx.cf_a130/RB_drone.stl --h 1 --out duet/overseer/topo_runs/RB/rerate_vm154/req_check.json"
+  },
+  {
+   "name": "vm-S0-pick",
+   "minutes": 240,
+   "out": "duet/overseer/topo_runs/S0/rerate_vm154",
+   "cmd": "mkdir -p duet/overseer/topo_runs/S0/rerate_vm154 && NOX_STRENGTH_MEASURE=vm:1.54 NOX_STRENGTH_ELEMENT=im python3 duet/tools/node_req_check.py duet/overseer/topo/rq_drawn_Bx.cf.L_T7_T0/S0 --h 1 --out duet/overseer/topo_runs/S0/rerate_vm154/req_check.json"
+  },
+  {
+   "name": "vm-RC-pick",
+   "minutes": 240,
+   "out": "duet/overseer/topo_runs/RC/rerate_vm154",
+   "cmd": "mkdir -p duet/overseer/topo_runs/RC/rerate_vm154 && NOX_STRENGTH_MEASURE=vm:1.54 NOX_STRENGTH_ELEMENT=im python3 duet/tools/node_req_check.py duet/overseer/topo_runs/RC/rq_full26_Bx.cf.L_T7_T0_a250/setup --drone duet/overseer/topo_runs/RC/rq_full26_Bx.cf.L_T7_T0_a250/RC_drone.stl --h 1 --out duet/overseer/topo_runs/RC/rerate_vm154/req_check.json"
+  },
+  {
+   "name": "vm-T0-a250h100",
+   "minutes": 240,
+   "out": "duet/overseer/topo_runs/T0/rerate_vm154_a250h100",
+   "cmd": "mkdir -p duet/overseer/topo_runs/T0/rerate_vm154_a250h100 && NOX_STRENGTH_MEASURE=vm:1.54 NOX_STRENGTH_ELEMENT=im python3 duet/tools/node_req_check.py duet/overseer/topo_runs/T0/rq_full26_nd_Bx.cf.L_T7_T0_a250h100/setup --drone duet/overseer/topo_runs/T0/rq_full26_nd_Bx.cf.L_T7_T0_a250h100/T0_drone.stl --h 1 --out duet/overseer/topo_runs/T0/rerate_vm154_a250h100/req_check.json"
+  },
+  {
+   "name": "vm-T3-a400h100",
+   "minutes": 240,
+   "out": "duet/overseer/topo_runs/T3/rerate_vm154_a400h100",
+   "cmd": "mkdir -p duet/overseer/topo_runs/T3/rerate_vm154_a400h100 && NOX_STRENGTH_MEASURE=vm:1.54 NOX_STRENGTH_ELEMENT=im python3 duet/tools/node_req_check.py duet/overseer/topo_runs/T3/rq_full26_nd_Bx.cf.L_T7_T0_a400h100/setup --drone duet/overseer/topo_runs/T3/rq_full26_nd_Bx.cf.L_T7_T0_a400h100/T3_drone.stl --h 1 --out duet/overseer/topo_runs/T3/rerate_vm154_a400h100/req_check.json"
+  },
+  {
+   "name": "vm-rearstop-pass5",
+   "minutes": 240,
+   "out": "duet/overseer/topo_runs/rearstop/pass5/rerate_vm154",
+   "cmd": "mkdir -p duet/overseer/topo_runs/rearstop/pass5/rerate_vm154 && NOX_STRENGTH_MEASURE=vm:1.54 NOX_STRENGTH_ELEMENT=im python3 -u duet/overseer/topo_rate.py rearstop --pass pass5 --h 1.0 --mesh duet/overseer/topo_runs/rearstop/pass5/rearstop.stl --tag pass5_vm154 --mem-gb 12 --copy-to duet/overseer/topo_runs/rearstop/pass5/rerate_vm154/rate.json"
+  },
+  {
+   "name": "vm-pod2-pass5_g70",
+   "minutes": 240,
+   "out": "duet/overseer/topo_runs/pod2/pass5_g70/rerate_vm154",
+   "cmd": "mkdir -p duet/overseer/topo_runs/pod2/pass5_g70/rerate_vm154 && NOX_STRENGTH_MEASURE=vm:1.54 NOX_STRENGTH_ELEMENT=im python3 -u duet/overseer/topo_rate.py pod2 --pass pass5 --h 1.0 --mesh duet/overseer/topo_runs/pod2/pass5_g70/pod2.stl --tag pass5_g70_vm154 --mem-gb 12 --copy-to duet/overseer/topo_runs/pod2/pass5_g70/rerate_vm154/rate.json"
+  },
+  {
+   "name": "vm-plate1-pass5",
+   "minutes": 240,
+   "out": "duet/overseer/topo_runs/plate1/pass5/rerate_vm154",
+   "cmd": "mkdir -p duet/overseer/topo_runs/plate1/pass5/rerate_vm154 && NOX_STRENGTH_MEASURE=vm:1.54 NOX_STRENGTH_ELEMENT=im python3 -u duet/overseer/topo_rate.py plate1 --pass pass5 --h 1.0 --mesh duet/overseer/topo_runs/plate1/pass5/plate1.stl --tag pass5_vm154 --mem-gb 12 --copy-to duet/overseer/topo_runs/plate1/pass5/rerate_vm154/rate.json"
+  },
+  {
+   "name": "vm-pod1-pass5_g100h12",
+   "minutes": 240,
+   "out": "duet/overseer/topo_runs/pod1/pass5_g100h12/rerate_vm154",
+   "cmd": "mkdir -p duet/overseer/topo_runs/pod1/pass5_g100h12/rerate_vm154 && NOX_STRENGTH_MEASURE=vm:1.54 NOX_STRENGTH_ELEMENT=im python3 -u duet/overseer/topo_rate.py pod1 --pass pass5 --h 1.0 --mesh duet/overseer/topo_runs/pod1/pass5_g100h12/pod1.stl --tag pass5_g100h12_vm154 --mem-gb 12 --copy-to duet/overseer/topo_runs/pod1/pass5_g100h12/rerate_vm154/rate.json"
+  },
+  {
+   "name": "vm-CMB-pass5_g100h12",
+   "minutes": 240,
+   "out": "duet/overseer/topo_runs/CMB/pass5_g100h12/rerate_vm154",
+   "cmd": "mkdir -p duet/overseer/topo_runs/CMB/pass5_g100h12/rerate_vm154 && NOX_STRENGTH_MEASURE=vm:1.54 NOX_STRENGTH_ELEMENT=im python3 -u duet/overseer/topo_rate.py CMB --pass pass5 --h 1.0 --mesh duet/overseer/topo_runs/CMB/pass5_g100h12/CMB.stl --tag pass5_g100h12_vm154 --mem-gb 12 --copy-to duet/overseer/topo_runs/CMB/pass5_g100h12/rerate_vm154/rate.json"
+  },
+  {
+   "name": "vm-core-pass6_g160",
+   "minutes": 240,
+   "out": "duet/overseer/topo_runs/core/pass6_g160/rerate_vm154",
+   "cmd": "mkdir -p duet/overseer/topo_runs/core/pass6_g160/rerate_vm154 && NOX_STRENGTH_MEASURE=vm:1.54 NOX_STRENGTH_ELEMENT=im python3 -u duet/overseer/topo_rate.py core --pass pass6 --h 1.0 --mesh duet/overseer/topo_runs/core/pass6_g160/core.stl --tag pass6_g160_vm154 --mem-gb 12 --copy-to duet/overseer/topo_runs/core/pass6_g160/rerate_vm154/rate.json"
+  },
+  {
+   "name": "vm-head-pass6_g100",
+   "minutes": 240,
+   "out": "duet/overseer/topo_runs/head/pass6_g100/rerate_vm154",
+   "cmd": "mkdir -p duet/overseer/topo_runs/head/pass6_g100/rerate_vm154 && NOX_STRENGTH_MEASURE=vm:1.54 NOX_STRENGTH_ELEMENT=im python3 -u duet/overseer/topo_rate.py head --pass pass6 --h 1.0 --mesh duet/overseer/topo_runs/head/pass6_g100/head.stl --tag pass6_g100_vm154 --mem-gb 12 --copy-to duet/overseer/topo_runs/head/pass6_g100/rerate_vm154/rate.json"
+  },
+  {
+   "name": "vm-head-pass6_g160",
+   "minutes": 240,
+   "out": "duet/overseer/topo_runs/head/pass6_g160/rerate_vm154",
+   "cmd": "mkdir -p duet/overseer/topo_runs/head/pass6_g160/rerate_vm154 && NOX_STRENGTH_MEASURE=vm:1.54 NOX_STRENGTH_ELEMENT=im python3 -u duet/overseer/topo_rate.py head --pass pass6 --h 1.0 --mesh duet/overseer/topo_runs/head/pass6_g160/head.stl --tag pass6_g160_vm154 --mem-gb 12 --copy-to duet/overseer/topo_runs/head/pass6_g160/rerate_vm154/rate.json"
+  },
+  {
+   "name": "vm-head-pass6_g220",
+   "minutes": 240,
+   "out": "duet/overseer/topo_runs/head/pass6_g220/rerate_vm154",
+   "cmd": "mkdir -p duet/overseer/topo_runs/head/pass6_g220/rerate_vm154 && NOX_STRENGTH_MEASURE=vm:1.54 NOX_STRENGTH_ELEMENT=im python3 -u duet/overseer/topo_rate.py head --pass pass6 --h 1.0 --mesh duet/overseer/topo_runs/head/pass6_g220/head.stl --tag pass6_g220_vm154 --mem-gb 12 --copy-to duet/overseer/topo_runs/head/pass6_g220/rerate_vm154/rate.json"
+  },
+  {
+   "name": "vm-carrier-pass6_g100",
+   "minutes": 240,
+   "out": "duet/overseer/topo_runs/carrier/pass6_g100/rerate_vm154",
+   "cmd": "mkdir -p duet/overseer/topo_runs/carrier/pass6_g100/rerate_vm154 && NOX_STRENGTH_MEASURE=vm:1.54 NOX_STRENGTH_ELEMENT=im python3 -u duet/overseer/topo_rate.py carrier --pass pass6 --h 1.0 --mesh duet/overseer/topo_runs/carrier/pass6_g100/carrier.stl --tag pass6_g100_vm154 --mem-gb 12 --copy-to duet/overseer/topo_runs/carrier/pass6_g100/rerate_vm154/rate.json"
+  },
+  {
+   "name": "vm-carrier-pass6_g130",
+   "minutes": 240,
+   "out": "duet/overseer/topo_runs/carrier/pass6_g130/rerate_vm154",
+   "cmd": "mkdir -p duet/overseer/topo_runs/carrier/pass6_g130/rerate_vm154 && NOX_STRENGTH_MEASURE=vm:1.54 NOX_STRENGTH_ELEMENT=im python3 -u duet/overseer/topo_rate.py carrier --pass pass6 --h 1.0 --mesh duet/overseer/topo_runs/carrier/pass6_g130/carrier.stl --tag pass6_g130_vm154 --mem-gb 12 --copy-to duet/overseer/topo_runs/carrier/pass6_g130/rerate_vm154/rate.json"
+  },
+  {
+   "name": "vm-carrier-pass6_g160",
+   "minutes": 240,
+   "out": "duet/overseer/topo_runs/carrier/pass6_g160/rerate_vm154",
+   "cmd": "mkdir -p duet/overseer/topo_runs/carrier/pass6_g160/rerate_vm154 && NOX_STRENGTH_MEASURE=vm:1.54 NOX_STRENGTH_ELEMENT=im python3 -u duet/overseer/topo_rate.py carrier --pass pass6 --h 1.0 --mesh duet/overseer/topo_runs/carrier/pass6_g160/carrier.stl --tag pass6_g160_vm154 --mem-gb 12 --copy-to duet/overseer/topo_runs/carrier/pass6_g160/rerate_vm154/rate.json"
+  },
+  {
+   "name": "vm-CMB-pass6_g100",
+   "minutes": 240,
+   "out": "duet/overseer/topo_runs/CMB/pass6_g100/rerate_vm154",
+   "cmd": "mkdir -p duet/overseer/topo_runs/CMB/pass6_g100/rerate_vm154 && NOX_STRENGTH_MEASURE=vm:1.54 NOX_STRENGTH_ELEMENT=im python3 -u duet/overseer/topo_rate.py CMB --pass pass6 --h 1.0 --mesh duet/overseer/topo_runs/CMB/pass6_g100/CMB.stl --tag pass6_g100_vm154 --mem-gb 12 --copy-to duet/overseer/topo_runs/CMB/pass6_g100/rerate_vm154/rate.json"
+  },
+  {
+   "name": "vm-CMB-pass6_g130",
+   "minutes": 240,
+   "out": "duet/overseer/topo_runs/CMB/pass6_g130/rerate_vm154",
+   "cmd": "mkdir -p duet/overseer/topo_runs/CMB/pass6_g130/rerate_vm154 && NOX_STRENGTH_MEASURE=vm:1.54 NOX_STRENGTH_ELEMENT=im python3 -u duet/overseer/topo_rate.py CMB --pass pass6 --h 1.0 --mesh duet/overseer/topo_runs/CMB/pass6_g130/CMB.stl --tag pass6_g130_vm154 --mem-gb 12 --copy-to duet/overseer/topo_runs/CMB/pass6_g130/rerate_vm154/rate.json"
+  }
+ ]
+}

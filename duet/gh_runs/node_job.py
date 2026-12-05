@@ -89,7 +89,7 @@ def last_json(txt):
         return None
 
 
-def post(part, pas, d, work, s):
+def post(part, pas, d, work, s, h_check=None):
     S_ = os.path.join("duet/overseer/topo", pas, part)
     row = dict(node=part, run=os.path.basename(d), mass_g=s.get("mass_topo_g"), drawn_g=s.get("mass_drawn_g"),
                worst_drawn=s.get("worst_drawn"), worst_topo=s.get("worst_topo"), accepted=s.get("accepted"))
@@ -113,7 +113,8 @@ def post(part, pas, d, work, s):
         row.setdefault("solid_lines", {})[k] = line[:400]
     # the requirement on every case
     rj = os.path.join(d, "req_check.json")
-    rc, txt = run([sys.executable, "duet/tools/node_req_check.py", S_, "--drone", drone, "--out", rj])
+    rc, txt = run([sys.executable, "duet/tools/node_req_check.py", S_, "--drone", drone, "--out", rj] +
+                  (["--h", h_check] if h_check else []))
     rq = json.load(open(os.path.join(ROOT, rj))) if os.path.exists(os.path.join(ROOT, rj)) else {}
     row["req"] = {f: x.get("index") for f, x in (rq.get("families") or {}).items()}
     row["req_pass"] = bool(rq.get("passes"))
@@ -176,6 +177,8 @@ def main():
     ap.add_argument("--h-scale", type=float, default=H_SCALE, help="the run's grid over the setup's (the roll-out's 2.25 / 1.95; 1.0 "
                     "runs on the check's own grid: the first GitHub runs read 15 %% coarser than node_req_check and under-read, T3's "
                     "RC-T3 handling 0.942 in the run, 1.286 in the check)")
+    ap.add_argument("--h-abs", type=float, default=0.0, help="the run's grid in mm, whatever the setup's (nodes10: the parts' h 1.0); "
+                    "its own folder <pass>_a<scale>h<h x 100>, the requirement checked on it")
     ap.add_argument("--all-cases", action="store_true", help="the run on every case the check rates (setup.json cases_all), not each "
                     "family's governing cases picked on the drawn node: the first GitHub runs (5 Dec) failed on handling cases they never "
                     "saw (T1, T3, B2, RB at a long rod's middle); run folders <pass>_a<scale x 100>")
@@ -185,6 +188,14 @@ def main():
     if a.layout and not pas.endswith("_" + a.layout):
         raise SystemExit(f"pass {pas} is not on layout {a.layout}")
     tag = ("a" if a.all_cases else "q") + f"{int(round(a.scale * 100))}"
+    # a finer grid than the check's (h-scale under 1; nodes9, 5 Dec: T2's drawn node reads 0.78 / 2.71 / 3.18 at h 1.4 / 1.2 / 1.0,
+    # thin skins in bending under-read on a coarse grid): its own folder <pass>_a<scale>h<h-scale x 100>, and the requirement checked
+    # on the run's grid (post)
+    fine = a.h_scale < 0.999 or a.h_abs > 0
+    if a.h_abs > 0:                         # nodes10 (5 Dec): every node on the parts' grid, h 1.0 mm: <pass>_a<scale>h100
+        tag += f"h{int(round(a.h_abs * 100))}"
+    elif fine:
+        tag += f"h{int(round(a.h_scale * 100))}"
     d = os.path.join("duet/overseer/topo_runs", part, f"{pas}_{tag}")
     work = os.path.join(ROOT, "duet/gh_runs/work", f"{part}_{pas}_{tag}")
     os.makedirs(d, exist_ok=True); os.makedirs(work, exist_ok=True)
@@ -208,7 +219,7 @@ def main():
         js["cases_gov"] = [c["name"] for c in js["cases"]]; js["cases"] = js["cases_all"]
         json.dump(js, open(os.path.join(sd, "setup.json"), "w"), indent=1)
         say(f"all cases: {len(js['cases'])} (governing {len(js['cases_gov'])})")
-    h = round(js["h"] * a.h_scale, 2)
+    h = a.h_abs if a.h_abs > 0 else round(js["h"] * a.h_scale, 2)
     gen = round((js["orig_mm3"] - js["rod_room"]["fixed_mm3"]) / 1000.0, 2)
     if gen <= 0.5:                          # the fixed bodies outweigh the drawn node: offer the fixed bodies' 15 %
         gen = round(0.15 * js["rod_room"]["fixed_mm3"] / 1000.0, 2)
@@ -227,7 +238,7 @@ def main():
     s = json.load(open(sm)) if os.path.exists(sm) else {}
     say(f"run: mass {s.get('mass_drawn_g')} -> {s.get('mass_topo_g')} g, worst {s.get('worst_drawn')} -> {s.get('worst_topo')}, "
         f"accepted {s.get('accepted')}")
-    row = post(part, pas, d, work, s)
+    row = post(part, pas, d, work, s, h_check=h if fine else None)
     row.update(h=h, gen_cm3=g, scale=a.scale, layout=a.layout or None, run_cases=len(js["cases"]), job_s=round(time.time() - T0))
     json.dump(row, open(os.path.join(d, "post.json"), "w"), indent=1, default=float)
     say("POST", json.dumps({k: row.get(k) for k in ("node", "run", "ok", "mass_g", "drawn_g", "req", "req_pass", "solid", "fields_grown_mm3",

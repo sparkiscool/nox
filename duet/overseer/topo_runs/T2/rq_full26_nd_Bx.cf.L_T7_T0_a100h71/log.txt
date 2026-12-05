@@ -1,0 +1,166 @@
+duet overseer topo: T2 pass rq_full26_nd_Bx.cf.L_T7_T0 h 1.0 gen 0.57 cm3 fmm skfmm factor pardiso setup 2c3c5de82ff1
+T2: grid (48, 40, 40) h 1.0 = 76,800 cells; design 20,823 (20.8 cm3), drawn 3,759, void 52,218
+  support default: 186 cells, 528 nodes
+strength: worst index 3.18 in 'handling 50 N at the middle of T1-T2 along its +z [x1, limit 1]' at [-174.6, 279.0, 33.2]
+drawn part on the same grid and cases: worst 3.178 in handling 50 N at the middle of T1-T2 along its +z [x1, limit 1] (ok)
+max worst 1.0 (the requirement, outright; the drawn part's 3.178 is not the bar)
+=== T2: h 1.0, generated 0.57 cm3, min member 3.2 mm, cores 4
+T2: grid (48, 40, 40) h 1.0 = 76,800 cells; design 20,823 (20.8 cm3), drawn 3,759, void 52,218
+  support default: 186 cells, 528 nodes
+layout: min member 3.20 -> 6.25 mm so members survive the solid gate's 2.0 mm erosion round the drawn bodies
+audit: FAIL parity: the room mesh has 11 grid columns with an odd number of crossings (near [[-197.6, 274.0], [-196.6, 275.0], [-195.6, 278.0]], crossings [18.8, 20.71, 48.85]): two bodies that only touch on a face (one flush on another) stay two shells, and the voxeliser empties or fills those columns from the shared face up. Overlap them (0.5 mm) instead of stacking them flush.
+T2: grid (32, 24, 24) h 2.0 = 18,432 cells; design 2,635 (21.1 cm3), drawn 462, void 15,335
+  support default: 17 cells, 81 nodes
+layout: organic finish: drawn bodies kept as 2.5 mm functional skins (3.70 cm3); 0.00 cm3 of drawn volume opened to the design
+layout: min member 6.25 mm (rods), plates 5.68 mm, filter radius 6.44 mm = 3.22 cells, erosion depth 1.71 mm; volfrac 0.027 of 2,635 design cells
+layout: WARNING nearly mirrored in x (6.4% of passive cells differ): no symmetry
+layout: WARNING nearly mirrored in y (7.0% of passive cells differ): no symmetry
+layout: WARNING nearly mirrored in z (5.1% of passive cells differ): no symmetry
+layout: 1 drawn bodies; anchored cores 39 cells, skins 423 cells (eroded with the design); eroded filter: masked
+layout: 62 load cases + 0 tie cases (0 bodies tied, 1 held by support 'default') + 0 gate ties + 0 held ties
+layout: 0 tie cases dropped; 0 drawn bodies held to body 1 by the connectivity row instead (limit 20.0 x the all-solid measure)
+fem: grid (32, 24, 24) = 18,432 elements, 12,327 active dofs; backend direct (direct estimate 0.0 GB, budget 11.5 GB)
+audit: memory: estimated peak 0.9 GB (held 0.71, factor 0.05, assembly 0.03, block 0.08, energies 0.04) for 62 cases on 12,327 active dofs (direct), limit 14 GB
+audit: memory: build from the envelope: estimated peak 0.9 GB (held 0.71, gate 0.18, mesh 0.0) for a 45.7 x 35.9 x 36.6 mm part (4 M gate cells at 0.25 mm; held + the larger of gate and mesh, one after the other), limit 14 GB
+cavity: no-sealed-void constraint on 3,103 cells (2,115 free nodes), T0 17.77; 6 fixed-void cells no outside reaches (drawn chamber)
+memory: peak 1.7 GB after the first iteration (estimate 0.91 GB, limit 14 GB)
+it   1 beta    1 J  10.0000 vol 0.0796 (dil 0.0954 g +1.945) grey 27.4% ch 0.027 worst handling 50 N at the middle  7.98 cav 1.14 (off) 0.6s
+it   2 beta    1 J  10.2778 vol 0.0619 (dil 0.0739 g +1.282) grey 22.9% ch 0.000 worst handling 50 N at the middle  8.22 cav 1.02 (off) 0.7s
+it   3 beta    1 J  10.2778 vol 0.0619 (dil 0.0739 g +1.282) grey 22.9% ch 0.000 worst handling 50 N at the middle  8.22 cav 1.02 (off) 0.8s
+it   4 beta    1 J  10.2778 vol 0.0619 (dil 0.0739 g +1.282) grey 22.9% ch 0.000 worst handling 50 N at the middle  8.22 cav 1.02 (off) 0.8s
+it   5 beta    1 J  10.2778 vol 0.0619 (dil 0.0739 g +1.282) grey 22.9% ch 0.000 worst handling 50 N at the middle  8.22 cav 1.02 (off) 0.7s
+it   6 beta    1 J  10.2778 vol 0.0619 (dil 0.0739 g +1.285) grey 22.9% ch 0.000 worst handling 50 N at the middle  8.22 cav 1.02 (off) 0.8s
+it   7 beta    1 J  10.2778 vol 0.0619 (dil 0.0739 g +1.285) grey 22.9% ch 0.000 worst handling 50 N at the middle  8.22 cav 1.02 (off) 0.6s
+it   8 beta    1 J  10.2778 vol 0.0619 (dil 0.0739 g +1.285) grey 22.9% ch 0.000 worst handling 50 N at the middle  8.22 cav 1.02 (off) 0.7s
+it   9 beta    1 J  10.2778 vol 0.0619 (dil 0.0739 g +1.285) grey 22.9% ch 0.000 worst handling 50 N at the middle  8.22 cav 1.02 (off) 0.7s
+it  10 beta    1 J  10.2778 vol 0.0619 (dil 0.0739 g +1.285) grey 22.9% ch 0.000 worst handling 50 N at the middle  8.22 cav 1.02 (off) 0.7s
+it  11 beta    1 J  10.2778 vol 0.0619 (dil 0.0739 g +1.286) grey 22.9% ch 0.000 worst handling 50 N at the middle  8.22 cav 1.02 (off) 0.6s
+it  12 beta    1 J  10.2778 vol 0.0619 (dil 0.0739 g +1.286) grey 22.9% ch 0.000 worst handling 50 N at the middle  8.22 cav 1.02 (off) 0.7s
+it  13 beta    1 J  10.2778 vol 0.0619 (dil 0.0739 g +1.286) grey 22.9% ch 0.000 worst handling 50 N at the middle  8.22 cav 1.02 (off) 0.7s
+it  14 beta    1 J  10.2778 vol 0.0619 (dil 0.0739 g +1.286) grey 22.9% ch 0.000 worst handling 50 N at the middle  8.22 cav 1.02 (off) 0.7s
+it  15 beta    1 J  10.2778 vol 0.0619 (dil 0.0739 g +1.286) grey 22.9% ch 0.000 worst handling 50 N at the middle  8.22 cav 1.02 (off) 0.7s
+it  16 beta    1 J  10.2778 vol 0.0619 (dil 0.0739 g +1.287) grey 22.9% ch 0.000 worst handling 50 N at the middle  8.22 cav 1.02 (off) 0.7s
+it  17 beta    1 J  10.2778 vol 0.0619 (dil 0.0739 g +1.287) grey 22.9% ch 0.000 worst handling 50 N at the middle  8.22 cav 1.02 (off) 0.7s
+it  18 beta    1 J  10.2778 vol 0.0619 (dil 0.0739 g +1.287) grey 22.9% ch 0.000 worst handling 50 N at the middle  8.22 cav 1.02 (off) 0.8s
+it  19 beta    1 J  10.2778 vol 0.0619 (dil 0.0739 g +1.287) grey 22.9% ch 0.000 worst handling 50 N at the middle  8.22 cav 1.02 (off) 0.6s
+it  20 beta    1 J  10.2778 vol 0.0619 (dil 0.0739 g +1.287) grey 22.9% ch 0.000 worst handling 50 N at the middle  8.22 cav 1.02 (off) 0.6s
+it  21 beta    1 J  10.2778 vol 0.0619 (dil 0.0739 g +1.288) grey 22.9% ch 0.000 worst handling 50 N at the middle  8.22 cav 1.02 (off) 0.6s
+it  22 beta    1 J  10.2778 vol 0.0619 (dil 0.0739 g +1.288) grey 22.9% ch 0.000 worst handling 50 N at the middle  8.22 cav 1.02 (off) 0.7s
+it  23 beta    1 J  10.2778 vol 0.0619 (dil 0.0739 g +1.288) grey 22.9% ch 0.000 worst handling 50 N at the middle  8.22 cav 1.02 (off) 0.7s
+it  24 beta    1 J  10.2778 vol 0.0619 (dil 0.0739 g +1.288) grey 22.9% ch 0.000 worst handling 50 N at the middle  8.22 cav 1.02 (off) 0.8s
+it  25 beta    1 J  10.2778 vol 0.0619 (dil 0.0739 g +1.288) grey 22.9% ch 0.000 worst handling 50 N at the middle  8.22 cav 1.02 (off) 0.7s
+layout: beta 1 done: eroded design 3 bodies, main 97.5%; drawn bodies outside the main body: 0
+it  26 beta    2 J  13.9352 vol 0.0500 (dil 0.0876 g +0.849) grey 18.2% ch 0.000 worst handling 50 N at the middle  11.4 cav 1.02 (off) 0.8s
+it  27 beta    2 J  13.9352 vol 0.0500 (dil 0.0876 g +0.849) grey 18.2% ch 0.000 worst handling 50 N at the middle  11.4 cav 1.02 (off) 0.7s
+it  28 beta    2 J  13.9352 vol 0.0500 (dil 0.0876 g +0.849) grey 18.2% ch 0.000 worst handling 50 N at the middle  11.4 cav 1.02 (off) 0.8s
+it  29 beta    2 J  13.9352 vol 0.0500 (dil 0.0876 g +0.849) grey 18.2% ch 0.000 worst handling 50 N at the middle  11.4 cav 1.02 (off) 0.7s
+it  30 beta    2 J  13.9352 vol 0.0500 (dil 0.0876 g +0.849) grey 18.2% ch 0.000 worst handling 50 N at the middle  11.4 cav 1.02 (off) 0.7s
+it  31 beta    2 J  13.9352 vol 0.0500 (dil 0.0876 g +0.849) grey 18.2% ch 0.000 worst handling 50 N at the middle  11.4 cav 1.02 (off) 0.7s
+it  32 beta    2 J  13.9352 vol 0.0500 (dil 0.0876 g +0.849) grey 18.2% ch 0.000 worst handling 50 N at the middle  11.4 cav 1.02 (off) 0.7s
+it  33 beta    2 J  13.9352 vol 0.0500 (dil 0.0876 g +0.849) grey 18.2% ch 0.000 worst handling 50 N at the middle  11.4 cav 1.02 (off) 0.7s
+it  34 beta    2 J  13.9352 vol 0.0500 (dil 0.0876 g +0.849) grey 18.2% ch 0.000 worst handling 50 N at the middle  11.4 cav 1.02 (off) 0.7s
+it  35 beta    2 J  13.9352 vol 0.0500 (dil 0.0876 g +0.849) grey 18.2% ch 0.000 worst handling 50 N at the middle  11.4 cav 1.02 (off) 0.7s
+it  36 beta    2 J  13.9352 vol 0.0500 (dil 0.0876 g +0.849) grey 18.2% ch 0.000 worst handling 50 N at the middle  11.4 cav 1.02 (off) 0.6s
+it  37 beta    2 J  13.9352 vol 0.0500 (dil 0.0876 g +0.849) grey 18.2% ch 0.000 worst handling 50 N at the middle  11.4 cav 1.02 (off) 0.7s
+it  38 beta    2 J  13.9352 vol 0.0500 (dil 0.0876 g +0.849) grey 18.2% ch 0.000 worst handling 50 N at the middle  11.4 cav 1.02 (off) 0.7s
+it  39 beta    2 J  13.9352 vol 0.0500 (dil 0.0876 g +0.849) grey 18.2% ch 0.000 worst handling 50 N at the middle  11.4 cav 1.02 (off) 0.8s
+it  40 beta    2 J  13.9352 vol 0.0500 (dil 0.0876 g +0.849) grey 18.2% ch 0.000 worst handling 50 N at the middle  11.4 cav 1.02 (off) 0.8s
+it  41 beta    2 J  13.9352 vol 0.0500 (dil 0.0876 g +0.849) grey 18.2% ch 0.000 worst handling 50 N at the middle  11.4 cav 1.02 (off) 0.7s
+it  42 beta    2 J  13.9352 vol 0.0500 (dil 0.0876 g +0.849) grey 18.2% ch 0.000 worst handling 50 N at the middle  11.4 cav 1.02 (off) 0.7s
+it  43 beta    2 J  13.9352 vol 0.0500 (dil 0.0876 g +0.849) grey 18.2% ch 0.000 worst handling 50 N at the middle  11.4 cav 1.02 (off) 0.8s
+it  44 beta    2 J  13.9352 vol 0.0500 (dil 0.0876 g +0.849) grey 18.2% ch 0.000 worst handling 50 N at the middle  11.4 cav 1.02 (off) 0.7s
+it  45 beta    2 J  13.9352 vol 0.0500 (dil 0.0876 g +0.849) grey 18.2% ch 0.000 worst handling 50 N at the middle  11.4 cav 1.02 (off) 0.6s
+it  46 beta    2 J  13.9352 vol 0.0500 (dil 0.0876 g +0.849) grey 18.2% ch 0.000 worst handling 50 N at the middle  11.4 cav 1.02 (off) 0.8s
+it  47 beta    2 J  13.9352 vol 0.0500 (dil 0.0876 g +0.849) grey 18.2% ch 0.000 worst handling 50 N at the middle  11.4 cav 1.02 (off) 0.7s
+it  48 beta    2 J  13.9352 vol 0.0500 (dil 0.0876 g +0.849) grey 18.2% ch 0.000 worst handling 50 N at the middle  11.4 cav 1.02 (off) 0.7s
+it  49 beta    2 J  13.9352 vol 0.0500 (dil 0.0876 g +0.849) grey 18.2% ch 0.000 worst handling 50 N at the middle  11.4 cav 1.02 (off) 0.6s
+it  50 beta    2 J  13.9352 vol 0.0500 (dil 0.0876 g +0.849) grey 18.2% ch 0.000 worst handling 50 N at the middle  11.4 cav 1.02 (off) 0.7s
+layout: beta 2 done: eroded design 1 bodies, main 100.0%; drawn bodies outside the main body: 0
+it  51 beta    4 J  22.3915 vol 0.0264 (dil 0.1035 g +0.276) grey  7.8% ch 0.000 worst handling 50 N at the middle  18.8 cav 1.02 (off) 0.7s
+it  52 beta    4 J  22.3915 vol 0.0264 (dil 0.1035 g +0.276) grey  7.8% ch 0.000 worst handling 50 N at the middle  18.8 cav 1.02 (off) 0.7s
+it  53 beta    4 J  22.3915 vol 0.0264 (dil 0.1035 g +0.276) grey  7.8% ch 0.000 worst handling 50 N at the middle  18.8 cav 1.02 (off) 0.7s
+it  54 beta    4 J  22.3915 vol 0.0264 (dil 0.1035 g +0.276) grey  7.8% ch 0.000 worst handling 50 N at the middle  18.8 cav 1.02 (off) 0.8s
+it  55 beta    4 J  22.3915 vol 0.0264 (dil 0.1035 g +0.276) grey  7.8% ch 0.000 worst handling 50 N at the middle  18.8 cav 1.02 (off) 0.7s
+it  56 beta    4 J  22.3915 vol 0.0264 (dil 0.1035 g +0.276) grey  7.8% ch 0.000 worst handling 50 N at the middle  18.8 cav 1.02 (off) 0.8s
+it  57 beta    4 J  22.3915 vol 0.0264 (dil 0.1035 g +0.276) grey  7.8% ch 0.000 worst handling 50 N at the middle  18.8 cav 1.02 (off) 0.8s
+it  58 beta    4 J  22.3915 vol 0.0264 (dil 0.1035 g +0.276) grey  7.8% ch 0.000 worst handling 50 N at the middle  18.8 cav 1.02 (off) 0.8s
+it  59 beta    4 J  22.3915 vol 0.0264 (dil 0.1035 g +0.276) grey  7.8% ch 0.000 worst handling 50 N at the middle  18.8 cav 1.02 (off) 0.7s
+it  60 beta    4 J  22.3915 vol 0.0264 (dil 0.1035 g +0.276) grey  7.8% ch 0.000 worst handling 50 N at the middle  18.8 cav 1.02 (off) 0.8s
+it  61 beta    4 J  22.3915 vol 0.0264 (dil 0.1035 g +0.276) grey  7.8% ch 0.000 worst handling 50 N at the middle  18.8 cav 1.02 (off) 0.8s
+it  62 beta    4 J  22.3915 vol 0.0264 (dil 0.1035 g +0.276) grey  7.8% ch 0.000 worst handling 50 N at the middle  18.8 cav 1.02 (off) 0.8s
+it  63 beta    4 J  22.3915 vol 0.0264 (dil 0.1035 g +0.276) grey  7.8% ch 0.000 worst handling 50 N at the middle  18.8 cav 1.02 (off) 0.8s
+it  64 beta    4 J  22.3915 vol 0.0264 (dil 0.1035 g +0.276) grey  7.8% ch 0.000 worst handling 50 N at the middle  18.8 cav 1.02 (off) 0.8s
+it  65 beta    4 J  22.3915 vol 0.0264 (dil 0.1035 g +0.276) grey  7.8% ch 0.000 worst handling 50 N at the middle  18.8 cav 1.02 (off) 0.7s
+it  66 beta    4 J  22.3915 vol 0.0264 (dil 0.1035 g +0.276) grey  7.8% ch 0.000 worst handling 50 N at the middle  18.8 cav 1.02 (off) 0.6s
+it  67 beta    4 J  22.3915 vol 0.0264 (dil 0.1035 g +0.276) grey  7.8% ch 0.000 worst handling 50 N at the middle  18.8 cav 1.02 (off) 0.7s
+it  68 beta    4 J  22.3915 vol 0.0264 (dil 0.1035 g +0.276) grey  7.8% ch 0.000 worst handling 50 N at the middle  18.8 cav 1.02 (off) 0.7s
+it  69 beta    4 J  22.3915 vol 0.0264 (dil 0.1035 g +0.276) grey  7.8% ch 0.000 worst handling 50 N at the middle  18.8 cav 1.02 (off) 0.7s
+it  70 beta    4 J  22.3915 vol 0.0264 (dil 0.1035 g +0.276) grey  7.8% ch 0.000 worst handling 50 N at the middle  18.8 cav 1.02 (off) 0.8s
+it  71 beta    4 J  22.3915 vol 0.0264 (dil 0.1035 g +0.276) grey  7.8% ch 0.000 worst handling 50 N at the middle  18.8 cav 1.02 (off) 0.7s
+it  72 beta    4 J  22.3915 vol 0.0264 (dil 0.1035 g +0.276) grey  7.8% ch 0.000 worst handling 50 N at the middle  18.8 cav 1.02 (off) 0.8s
+it  73 beta    4 J  22.3915 vol 0.0264 (dil 0.1035 g +0.276) grey  7.8% ch 0.000 worst handling 50 N at the middle  18.8 cav 1.02 (off) 0.8s
+it  74 beta    4 J  22.3915 vol 0.0264 (dil 0.1035 g +0.276) grey  7.8% ch 0.000 worst handling 50 N at the middle  18.8 cav 1.02 (off) 0.7s
+it  75 beta    4 J  22.3915 vol 0.0264 (dil 0.1035 g +0.276) grey  7.8% ch 0.000 worst handling 50 N at the middle  18.8 cav 1.02 (off) 0.7s
+layout: stopped (beta_stop) at it 75, beta 4, 54 s
+layout: beta 4 done: eroded design 2 bodies, main 98.2%; drawn bodies outside the main body: 1
+coarse stage done: 75 iterations, 80 s, peak 1.830304 GB
+T2: grid (48, 40, 40) h 1.0 = 76,800 cells; design 20,823 (20.8 cm3), drawn 3,759, void 52,218
+  support default: 186 cells, 528 nodes
+layout: organic finish: drawn bodies kept as 2.5 mm functional skins (3.76 cm3); 0.00 cm3 of drawn volume opened to the design
+layout: min member 6.25 mm (rods), plates 5.68 mm, filter radius 6.44 mm = 6.44 cells, erosion depth 1.71 mm; volfrac 0.027 of 20,823 design cells
+layout: 1 drawn bodies; anchored cores 238 cells, skins 3,521 cells (eroded with the design); eroded filter: masked
+layout: 62 load cases + 0 tie cases (0 bodies tied, 1 held by support 'default') + 0 gate ties + 0 held ties
+layout: 0 tie cases dropped; 0 drawn bodies held to body 1 by the connectivity row instead (limit 20.0 x the all-solid measure)
+layout: reachability OK: every drawn body can be joined by members of 6.25 mm
+fem: grid (48, 40, 40) = 76,800 elements, 86,484 active dofs; backend direct (direct estimate 0.7 GB, budget 11.5 GB)
+audit: memory: estimated peak 2.3 GB (held 0.82, factor 0.67, assembly 0.24, block 0.4, energies 0.17) for 62 cases on 86,484 active dofs (direct), limit 14 GB
+audit: memory: build from the envelope: estimated peak 1.0 GB (held 0.82, gate 0.18, mesh 0.0) for a 45.7 x 35.9 x 36.6 mm part (4 M gate cells at 0.25 mm; held + the larger of gate and mesh, one after the other), limit 14 GB
+cavity: no-sealed-void constraint on 24,659 cells (20,312 free nodes), T0 224.4; 77 fixed-void cells no outside reaches (drawn chamber)
+audit: FAIL budget: the budget is 3% of the room; thinned uniformly to it the room reads 17.86, over 6x max_worst (1.0; every passing part reads under 5.5x): the layout cannot reach max_worst on it. Raise gen_cm3 toward what the room needs (filled solid 0.49, so at least 8 % of the room) or shorten the load path.
+layout: warm start from a (32, 24, 24) grid (h 2.0): mean x 0.020
+memory: peak 2.2 GB after the first iteration (estimate 2.29 GB, limit 14 GB)
+it   1 beta    4 J  10.0000 vol 0.0355 (dil 0.1253 g +0.525) grey 10.8% ch 0.100 worst hit wall +y on T1-T2-XB1 [x1 12.7 cav 0.09 (off) 6.3s
+it   2 beta    4 J  10.2817 vol 0.0346 (dil 0.1233 g +0.501) grey 10.4% ch 0.100 worst hit wall +y on T1-T2-XB1 [x1 13 cav 0.09 (off) 6.5s
+it   3 beta    4 J  10.5705 vol 0.0338 (dil 0.1213 g +0.477) grey 10.2% ch 0.100 worst hit wall +y on T1-T2-XB1 [x1 13.4 cav 0.09 (off) 6.4s
+it   4 beta    4 J  10.8667 vol 0.0330 (dil 0.1194 g +0.454) grey 10.0% ch 0.100 worst hit wall +y on T1-T2-XB1 [x1 13.8 cav 0.09 (off) 5.8s
+it   5 beta    4 J  11.1706 vol 0.0322 (dil 0.1174 g +0.430) grey  9.7% ch 0.100 worst hit wall +y on T1-T2-XB1 [x1 14.1 cav 0.09 (off) 5.7s
+layout: built hold from it 5 (beta 4, index 2.45): each of 62 real cases keeps its strength index on the design as built within 1.05 x its own here (at least 0.5 x the worst, 2.23), and its compliance as built and gate-eroded within that of its own
+layout: beta 4 done: eroded design 3 bodies, main 99.6%; drawn bodies outside the main body: 2
+early check: index 2.45 after beta 4 (limit 3.00): the run goes on
+it   6 beta    8 J  17.0039 vol 0.0114 (dil 0.1110 g +0.352) grey  2.4% ch 0.100 worst hit wall +y on T1-T2-XB1 [x1 18.7 hold s 1.003 c 1.017 e 1.684 cav 0.09 (off) 23.6s
+it   7 beta    8 J  16.5910 vol 0.0111 (dil 0.1091 g +0.328) grey  2.3% ch 0.100 worst hit wall +y on T1-T2-XB1 [x1 18.8 hold s 1.006 c 1.021 e 1.063 cav 0.09 (off) 23.7s
+it   8 beta    8 J  16.5608 vol 0.0108 (dil 0.1071 g +0.304) grey  2.2% ch 0.100 worst hit wall +y on T1-T2-XB1 [x1 18.9 hold s 1.012 c 1.029 e 1.045 cav 0.09 (off) 23.6s
+it   9 beta    8 J  16.6346 vol 0.0105 (dil 0.1051 g +0.280) grey  2.2% ch 0.100 worst hit wall +y on T1-T2-XB1 [x1 19 hold s 1.017 c 1.037 e 1.045 cav 0.09 (off) 24.0s
+it  10 beta    8 J  16.7060 vol 0.0102 (dil 0.1031 g +0.256) grey  2.1% ch 0.100 worst hit wall +y on T1-T2-XB1 [x1 19.2 hold s 1.023 c 1.044 e 1.045 cav 0.09 (off) 25.0s
+layout: beta 8 done: eroded design 5 bodies, main 98.7%; drawn bodies outside the main body: 4
+it  11 beta   16 J  28.2221 vol 0.0050 (dil 0.0852 g +0.038) grey  0.9% ch 0.100 worst handling 50 N at the middle  34.9 hold s 1.027 c 1.049 e 1.046 cav 0.09 (off) 20.4s
+it  12 beta   16 J  22.4589 vol 0.0051 (dil 0.0854 g +0.039) grey  0.9% ch 0.090 worst handling 50 N at the middle  27 hold s 1.029 c 1.047 e 1.048 cav 0.09 (off) 20.6s
+it  13 beta   16 J  21.3422 vol 0.0051 (dil 0.0854 g +0.039) grey  0.9% ch 0.093 worst handling 50 N at the middle  25.3 hold s 1.032 c 1.046 e 1.049 cav 0.09 (off) 19.7s
+it  14 beta   16 J  20.6929 vol 0.0051 (dil 0.0854 g +0.039) grey  0.9% ch 0.091 worst handling 50 N at the middle  24.4 hold s 1.032 c 1.046 e 1.049 cav 0.09 (off) 19.5s
+it  15 beta   16 J  20.3660 vol 0.0051 (dil 0.0853 g +0.039) grey  0.9% ch 0.100 worst handling 50 N at the middle  23.9 hold s 1.031 c 1.046 e 1.049 cav 0.09 (off) 19.3s
+layout: beta 16 done: eroded design 5 bodies, main 98.6%; drawn bodies outside the main body: 4
+it  16 beta   32 J  28.2125 vol 0.0042 (dil 0.0794 g -0.034) grey  0.4% ch 0.100 worst handling 50 N at the middle  35 hold s 1.031 c 1.046 e 1.049 cav 0.09 (off) 16.8s
+it  17 beta   32 J  16.5126 vol 0.0048 (dil 0.0816 g -0.007) grey  0.5% ch 0.100 worst handling 50 N at the middle  17.3 hold s 1.030 c 1.045 e 1.036 cav 0.09 (off) 16.4s
+it  18 beta   32 J  15.0252 vol 0.0050 (dil 0.0818 g -0.004) grey  0.5% ch 0.100 worst hit wall +y on T1-T2-XB1 [x1 16.1 hold s 1.029 c 1.044 e 1.027 cav 0.09 (off) 16.5s
+it  19 beta   32 J  14.3201 vol 0.0052 (dil 0.0820 g -0.002) grey  0.5% ch 0.100 worst hit wall +y on T1-T2-XB1 [x1 15.6 hold s 1.031 c 1.041 e 0.997 cav 0.09 (off) 16.7s
+it  20 beta   32 J  13.7736 vol 0.0052 (dil 0.0820 g -0.001) grey  0.5% ch 0.100 worst hit wall +y on T1-T2-XB1 [x1 15.1 hold s 1.033 c 1.039 e 0.986 cav 0.09 (off) 17.2s
+it  21 beta   32 J  13.3449 vol 0.0052 (dil 0.0820 g -0.001) grey  0.5% ch 0.100 worst hit wall +y on T1-T2-XB1 [x1 14.8 hold s 1.031 c 1.036 e 0.976 cav 0.09 (off) 16.8s
+layout: stopped (grey) at it 21, beta 32, 362 s
+layout: beta 32 done: eroded design 3 bodies, main 99.5%; drawn bodies outside the main body: 2
+layout done: 468 s, peak 2.343548 GB
+build: organic surface at pitch 0.333 mm (x3), skins 3.78 cm3, field 4.61 cm3, in env - cuts 3.87 cm3 (layout 3.87, level offset -1.000 mm), fillet 2.5 mm, rims 1.0 mm, mesh 63,620 faces, 7 s
+build: 25 shells, volumes [3892.8, 0.0, 0.0, 0.0, 0.0, 0.0] mm3; dropped specks [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]; sealed cavities filled [0.0, 0.0, 0.0, 0.0, 0.0, 0.0] mm3
+audit: memory: build before the export cleanup: estimated peak 1.0 GB (held 0.67, gate 0.06, mesh 0.36) for a 36.9 x 22.3 x 23.9 mm part (1 M gate cells at 0.25 mm, 63,620 faces; held + the larger of gate and mesh, one after the other), limit 14 GB
+build: export cleanup: nothing to remove (1 s)
+build: export: 46,248 -> 46,248 faces, 0 degenerate + 0 folded faces dropped, 3 caps split (0 left), 0 shell(s) dropped [], 1 body(ies), first pass {'degenerate': 630, 'folded': 98, 'caps_split': 105, 'caps_left': 4, 'watertight': True, 'faces': 69922, 'n_dropped_shells': 0, 'dropped_shells': []}, simplified 0.005 mm, watertight
+audit: memory: build before the export cleanup: measured peak 0.98 GB (estimate 1.02 GB)
+audit: memory: build before the solid check: estimated peak 0.7 GB (held 0.68, gate 0.06, mesh 0.0) for a 36.9 x 22.3 x 23.9 mm part (1 M gate cells at 0.25 mm; held + the larger of gate and mesh, one after the other), limit 14 GB
+audit: memory: build before the solid check: measured peak 1.08 GB (estimate 0.74 GB)
+solid check: PASS {"bodies_plain": 1, "specks_plain": 0, "bodies_eroded": 1, "eroded_volumes_mm3": [1735.1], "sealed_voids": [], "inner_shells": [], "necks": [], "drawn_not_in_main": [], "thin_walls": [], "thin_allowed": [], "acute_edges": 2, "ok": true}
+function check: {'skin_mm3': 1633.9, 'skin_missing_mm3': 12.0, 'in_cuts_mm3': -0.0, 'outside_env_mm3': -0.0, 'ok': True}
+strength: worst index 2.48 in 'handling 50 N at the middle of T1-T2 along its +z [x1, limit 1]' at [-174.6, 280.0, 32.2]
+render failed: No module named 'matplotlib'
+RESULT {"name": "T2", "solid_ok": true, "mass_g": 4.98, "worst": 2.483, "function_ok": true, "bodies": 1}
+early check vs final: 2.45 after beta 4 -> 2.48 built (ratio 0.99)
+final field vs built: 2.28 on the layout's field -> 2.48 built (built / field 1.09)
+SUMMARY {"part": "T2", "name": "node T2", "pas": "rq_full26_nd_Bx.cf.L_T7_T0", "tag": "a100h71", "gen_scale": 1.0, "smoke": false, "h": 1.0, "backend": "direct", "caps": {"min_stage": 3, "max_stage": 5, "hold_stage": 6}, "time_limit_s": 17241.0, "gen_cm3": 0.57, "setup_hash": "2c3c5de82ff1", "fmm_path": "skfmm", "factor": "pardiso", "print_down_drone": [0.0, 0.0, -1.0], "status": null, "fail": null, "engine_solid_ok": true, "mass_drawn_g": 4.89, "mass_engine_g": 4.98, "worst_topo": 2.483, "worst_topo_case": "handling 50 N at the middle of T1-T2 along its +z [x1, limit 1]", "worst_drawn": 3.178, "worst_drawn_case": "handling 50 N at the middle of T1-T2 along its +z [x1, limit 1]", "total_s": 486, "peak_gb": 2.343548, "peak_rss_gb": 1.6, "iterations": 0, "layout_stop": "grey", "layout_s": 362, "hurried": false, "gate": {"gate": {"ok": true, "line": "/home/runner/work/nox/nox/duet/overseer/topo_runs/T2/rq_full26_nd_Bx.cf.L_T7_T0_a100h71/T2.stl PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [1735.2], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 2, 'ok': True}"}, "wall2": {"ok": true, "line": "/home/runner/work/nox/nox/duet/overseer/topo_runs/T2/rq_full26_nd_Bx.cf.L_T7_T0_a100h71/T2.stl PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [1433.5], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 4, 'ok': True}"}}, "print_extent_mm": [36.9, 22.3, 23.9], "mass_topo_g": 4.71, "accepted": false, "max_worst": 1.0, "rule": "requirement: worst <= 1.0 on the x 1 / limit loads (the fine-grid rate, topo_rate.py, is the final word)"}

@@ -1,0 +1,104 @@
+== attempt 1 (prev none) 2026-12-05T13:15:40Z
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/trimesh/triangles.py:302: RuntimeWarning: invalid value encountered in divide
+  center_mass = integrated[1:4] / volume
+all-up 2359.9 g (baseline 2907.8)  CG [  2.86   0.25 -54.66]  pack x -110.95
+printed 738.6 g (TPU 1.7)  carbon 212.7 g  members 119  cage nodes 32  crushers 8
+bodies: {'head': (296.2, [251.9, 0.0, -29.5]), 'core': (418.8, [3.1, 1.4, -50.3]), 'pack': (475.0, [-111.0, 0.0, -104.0])}
+  cg_pack_in_mm: 2.88
+  cg_pack_out_mm: 31.55
+  rod_clearance_min_mm: 12.22
+  cage_first_hull_margin_mm: {'mm': 0.3, 'part': 'camera rear', 'note': 'inside the hull of the domes and cage nodes by this much'}
+  l2_field_intruders: ['NA-B7', 'NA-S0', 'NA-S6', 'NA-T0', 'NA-T7', 'S0-B0', 'S0-B7', 'S0-T0', 'S6-B6', 'S6-B7', 'S6-T7', 'node NA', 'node S0', 'node S6']
+  camera_fields: {'camera left': {'clear_half_angle_deg': 46.4, 'first_in_view': 'carbon tubes 3 x 1.5: cage (77)', 'in_frame_89x73': ['carbon tubes 3 x 1.5: cage (77)']}, 'camera right': {'clear_half_angle_deg': 46.4, 'first_in_view': 'carbon tubes 3 x 1.5: cage (77)', 'in_frame_89x73': ['carbon tubes 3 x 1.5: cage (77)']}, 'camera rear': {'clear_half_angle_deg': 76.5, 'first_in_view': 'dome B3', 'in_frame_89x73': []}}
+  printed_over_180: {}
+  printed_largest_extent_mm: (163.9, 'core')
+    475.0  battery Zeee 4S 5200
+    230.0  Unitree L2
+    155.3  core
+    109.6  carbon tubes 3 x 1.5: cage (77)
+     81.0  motor 1
+     81.0  motor 2
+     81.0  motor 3
+     81.0  motor 4
+     80.0  wires and plugs
+     79.7  pack carrier
+     55.0  Pi 5 + Active Cooler
+     42.4  head mount
+     38.8  carbon tubes 6 x 4: tie (16)
+     38.5  carbon tubes 6 x 4: boom (12)
+system: Overseer built in 194 s, 2359.9 g
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/trimesh/triangles.py:550: RuntimeWarning: divide by zero encountered in divide
+  inverse_denominator = 1.0 / (dot00 * dot11 - dot01 * dot01)
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/trimesh/triangles.py:555: RuntimeWarning: invalid value encountered in subtract
+  barycentric[:, 0] = 1 - barycentric[:, 1] - barycentric[:, 2]
+  landing flat on XB6-XB0-XB3-XB1-XB5-XB7-XB2-XB4: 62.1 g (1 of 17)
+  landing tilt15 az0 on XB7: 50.5 g (2 of 17)
+  landing tilt15 az45 on XB0: 40.6 g (3 of 17)
+  landing tilt15 az90 on XB1: 28.0 g (4 of 17)
+  landing tilt15 az135 on XB2: 20.5 g (5 of 17)
+  landing tilt15 az180 on XB3: 42.8 g (6 of 17)
+  landing tilt15 az225 on XB4: 20.5 g (7 of 17)
+  landing tilt15 az270 on XB5: 28.0 g (8 of 17)
+  landing tilt15 az315 on XB6: 40.6 g (9 of 17)
+  landing tilt30 az0 on XB7: 60.2 g (10 of 17)
+  landing tilt30 az45 on XB0: 39.0 g (11 of 17)
+  landing tilt30 az90 on XB1: 29.8 g (12 of 17)
+  landing tilt30 az135 on XB2: 3.9 g (13 of 17)
+  landing tilt30 az180 on XB3: 57.3 g (14 of 17)
+  landing tilt30 az225 on XB4: 3.9 g (15 of 17)
+  landing tilt30 az270 on XB5: 29.7 g (16 of 17)
+  landing tilt30 az315 on XB6: 39.1 g (17 of 17)
+landing: 17 cases at 30 cm (2.43 m/s), decel 3.9 to 62.1 g; drawn frame gives first under 30 cm in 0 (32 s)
+  hit wall +x on NA-XB7-XB0: 14.7 g (1 of 6)
+  hit wall -x on XB3-T3-RB-T4: 31.9 g (2 of 6)
+  hit wall +y on T1-T2-XB1: 39.3 g (3 of 6)
+  hit wall -y on T6-T5-XB5: 39.3 g (4 of 6)
+  hit wall +z on T0-T1-T2-T3-T4-T5-T6-T7-RC-RB-R5-R4-R3-R2-R1-: 286.4 g (5 of 6)
+  hit wall -z on XB6-XB0-XB3-XB1-XB5-XB7-XB2-XB4: 46.9 g (6 of 6)
+hit: 6 cases at 1.5 m/s, decel 14.7 to 286.4 g (5 s)
+handling: 692 cases (50 N, feet held on the flat landing's supports)
+  record only, not gating: hit wall +z on T0-T1-T2-T3-T4-T5-T6-T7-RC-RB-R5-R4-R3-R2-R1- 286.4 g, drawn frame first fail 0.37 m/s
+  record only, not gating: hit wall -z on XB6-XB0-XB3-XB1-XB5-XB7-XB2-XB4 46.9 g, drawn frame first fail 4.105 m/s
+thrust: 4 pods x 13 N against the drone's inertia (2360 g, 2.25 g)
+motor plate 1 holds: {'motor 1': ('motor plate 1', 81.0)}
+holders: {'Unitree L2': 'head mount', 'Pi 5 + Active Cooler': 'core', 'UBEC 5 V': 'core', 'ESC cap': 'core', 'RX XR2': 'core', 'light switch': 'core', 'buck 12 V': 'core', 'wires and plugs': 'core', 'camera left': 'node CML', 'camera right': 'node CMR', 'camera rear': 'node CMB', 'XT60W-M (drone side)': 'core', 'battery Zeee 4S 5200': 'pack carrier', 'velcro strap aft': 'pack carrier', 'velcro strap fore': 'pack carrier', 'motor plate 1': 'motor pod 1', 'motor plate 2': 'motor pod 2', 'motor plate 3': 'motor pod 3', 'motor plate 4': 'motor pod 4', 'flow clip': 'core'}
+T0 {'name': 'node T0', 'cases': 15, 'support': 'sock T0-T1', 'drawn_mm3': 5665.6, 'env_mm3': 34555.8, 'orig_mm3': 5819.3, 's': 1.7}
+T1 {'name': 'node T1', 'cases': 15, 'support': 'sock T1-B1', 'drawn_mm3': 5269.1, 'env_mm3': 29997.3, 'orig_mm3': 5291.5, 's': 1.3}
+T2 {'name': 'node T2', 'cases': 15, 'support': 'sock T2-B1', 'drawn_mm3': 4272.0, 'env_mm3': 17948.4, 'orig_mm3': 4297.0, 's': 1.3}
+T3 {'name': 'node T3', 'cases': 15, 'support': 'sock T3-B3', 'drawn_mm3': 4669.0, 'env_mm3': 26750.4, 'orig_mm3': 5125.2, 's': 1.6}
+B0 {'name': 'node B0', 'cases': 15, 'support': 'face', 'drawn_mm3': 12791.5, 'env_mm3': 112901.9, 'orig_mm3': 14694.2, 's': 2.1}
+B1 {'name': 'node B1', 'cases': 15, 'support': 'face', 'drawn_mm3': 10810.8, 'env_mm3': 50159.9, 'orig_mm3': 11348.0, 's': 1.7}
+B2 {'name': 'node B2', 'cases': 15, 'support': 'face', 'drawn_mm3': 8302.1, 'env_mm3': 33261.7, 'orig_mm3': 8811.0, 's': 1.9}
+B3 {'name': 'node B3', 'cases': 15, 'support': 'face', 'drawn_mm3': 13245.6, 'env_mm3': 69433.1, 'orig_mm3': 13775.4, 's': 1.9}
+B7 {'name': 'node B7', 'cases': 15, 'support': 'face', 'drawn_mm3': 17617.1, 'env_mm3': 89737.2, 'orig_mm3': 18604.0, 's': 2.6}
+RC {'name': 'node RC', 'cases': 15, 'support': 'sock RC-CTF', 'drawn_mm3': 12161.5, 'env_mm3': 65795.0, 'orig_mm3': 18374.3, 's': 2.8}
+RB {'name': 'node RB', 'cases': 15, 'support': 'sock RB-T3', 'drawn_mm3': 2076.0, 'env_mm3': 10498.6, 'orig_mm3': 2076.0, 's': 1.0}
+CML {'name': 'node CML', 'cases': 15, 'support': 'sock CML-B2', 'drawn_mm3': 10203.6, 'env_mm3': 34932.5, 'orig_mm3': 11760.5, 's': 1.5}
+NA {'name': 'node NA', 'cases': 15, 'support': 'sock NA-S0', 'drawn_mm3': 4038.1, 'env_mm3': 25010.6, 'orig_mm3': 4186.2, 's': 1.2}
+S0 {'name': 'node S0', 'cases': 15, 'support': 'sock S0-NA', 'drawn_mm3': 3512.2, 'env_mm3': 12518.8, 'orig_mm3': 4808.7, 's': 1.1}
+R0 {'name': 'node R0', 'cases': 15, 'support': 'sock R0-RC', 'drawn_mm3': 3099.1, 'env_mm3': 17124.7, 'orig_mm3': 3099.1, 's': 1.0}
+R1 {'name': 'node R1', 'cases': 15, 'support': 'sock R1-T1', 'drawn_mm3': 3081.1, 'env_mm3': 16598.8, 'orig_mm3': 3081.1, 's': 1.0}
+R2 {'name': 'node R2', 'cases': 15, 'support': 'sock R2-T2', 'drawn_mm3': 3081.3, 'env_mm3': 16597.7, 'orig_mm3': 3081.3, 's': 1.0}
+R3 {'name': 'node R3', 'cases': 15, 'support': 'sock R3-T3', 'drawn_mm3': 3077.8, 'env_mm3': 16495.7, 'orig_mm3': 3077.8, 's': 1.0}
+pass rq_drawn_Bx.cf.L_T7_T0.ring50 (NA,S0,B0,B1,B2,B3,B7,T0,T1,T2,T3,RB,CML,RC,R0,R1,R2,R3): 263 s
+NA: handling 0.944 (pass <= 1.0) hit 1.041 (FAIL <= 1.0) landing 0.393 (pass <= 0.5) thrust 0.007 (pass <= 0.5); pull-out worst sock NA-S0 0.451; FAIL (62 cases, h 1.4, 32.8 s)
+S0: handling 0.772 (pass <= 1.0) hit 0.436 (pass <= 1.0) landing 0.23 (pass <= 0.5) thrust 0.004 (pass <= 0.5); pull-out worst sock S0-NA 0.451; PASS (62 cases, h 1.1, 16.4 s)
+B0: handling 0.97 (pass <= 1.0) hit 0.077 (pass <= 1.0) landing 0.319 (pass <= 0.5) thrust 0.014 (pass <= 0.5); pull-out worst sock B0-B7 0.387; PASS (62 cases, h 2.25, 32.2 s)
+B1: handling 0.929 (pass <= 1.0) hit 0.115 (pass <= 1.0) landing 0.175 (pass <= 0.5) thrust 0.003 (pass <= 0.5); pull-out worst sock B1-B0 0.356; PASS (62 cases, h 1.75, 25.9 s)
+B2: handling 2.215 (FAIL <= 1.0) hit 0.258 (pass <= 1.0) landing 0.422 (pass <= 0.5) thrust 0.019 (pass <= 0.5); pull-out worst sock B2-B1 0.289; FAIL (62 cases, h 1.5, 26.3 s)
+B3: handling 0.957 (pass <= 1.0) hit 0.223 (pass <= 1.0) landing 0.55 (FAIL <= 0.5) thrust 0.004 (pass <= 0.5); pull-out worst sock B3-T3 0.392; FAIL (62 cases, h 1.95, 50.0 s)
+B7: handling 1.065 (FAIL <= 1.0) hit 0.179 (pass <= 1.0) landing 0.449 (pass <= 0.5) thrust 0.015 (pass <= 0.5); pull-out worst sock B7-B0 0.387; FAIL (62 cases, h 2.1, 32.5 s)
+T0: handling 1.005 (FAIL <= 1.0) hit 0.039 (pass <= 1.0) landing 0.175 (pass <= 0.5) thrust 0.002 (pass <= 0.5); pull-out worst sock T0-T1 0.296; FAIL (62 cases, h 1.55, 23.3 s)
+T1: handling 3.943 (FAIL <= 1.0) hit 0.643 (pass <= 1.0) landing 0.465 (pass <= 0.5) thrust 0.009 (pass <= 0.5); pull-out worst sock T1-T0 0.296; FAIL (62 cases, h 1.45, 20.7 s)
+T2: handling 1.966 (FAIL <= 1.0) hit 0.273 (pass <= 1.0) landing 0.158 (pass <= 0.5) thrust 0.003 (pass <= 0.5); pull-out worst sock T2-B1 0.327; FAIL (62 cases, h 1.25, 21.4 s)
+T3: handling 1.032 (FAIL <= 1.0) hit 0.411 (pass <= 1.0) landing 0.385 (pass <= 0.5) thrust 0.012 (pass <= 0.5); pull-out worst sock T3-RB 0.635; FAIL (62 cases, h 1.4, 24.8 s)
+RB: handling 0.873 (pass <= 1.0) hit 0.04 (pass <= 1.0) landing 0.1 (pass <= 0.5) thrust 0.001 (pass <= 0.5); pull-out worst sock RB-T3 0.635; PASS (62 cases, h 1.05, 13.4 s)
+CML: handling 0.124 (pass <= 1.0) hit 0.004 (pass <= 1.0) landing 0.015 (pass <= 0.5) thrust 0.0 (pass <= 0.5); pull-out worst sock CML-B2 0.202; PASS (62 cases, h 1.55, 14.1 s)
+RC: handling 1.608 (FAIL <= 1.0) hit 0.2 (pass <= 1.0) landing 0.227 (pass <= 0.5) thrust 0.009 (pass <= 0.5); pull-out worst sock RC-HU+ 0.322; FAIL (62 cases, h 1.3, 149.7 s)
+R0: handling 1.42 (FAIL <= 1.0) hit 0.017 (pass <= 1.0) landing 0.117 (pass <= 0.5) thrust 0.011 (pass <= 0.5); pull-out worst sock R0-T0 0.067; FAIL (62 cases, h 1.2, 18.8 s)
+R1: handling 0.975 (pass <= 1.0) hit 0.042 (pass <= 1.0) landing 0.066 (pass <= 0.5) thrust 0.011 (pass <= 0.5); pull-out worst sock R1-T1 0.077; PASS (62 cases, h 1.2, 18.3 s)
+R2: handling 1.085 (FAIL <= 1.0) hit 0.043 (pass <= 1.0) landing 0.091 (pass <= 0.5) thrust 0.011 (pass <= 0.5); pull-out worst sock R2-RC 0.081; FAIL (62 cases, h 1.2, 18.6 s)
+R3: handling 1.257 (FAIL <= 1.0) hit 0.016 (pass <= 1.0) landing 0.104 (pass <= 0.5) thrust 0.011 (pass <= 0.5); pull-out worst sock R3-T3 0.09; FAIL (62 cases, h 1.2, 18.5 s)
+{"layout": "Bx.cf.L_T7_T0.ring50", "mass_g": 2359.9, "l2_field_blocked_pct": {"normal": 6.93, "negative": 6.89}, "prep_s": 264}
+{"label": "drawn", "model": "v1", "worst_cm": 40.4, "worst_case": "one foot XB1 tilt 30", "worst_fail": "moment_j: B1-CS+", "node_min_cm": null, "node_min_req_cm": null, "worst_u": null, "passes": null, "node_k_need": null, "node_k_socket": null, "node_passes": null, "mass_g": 2359.9, "s": 39, "rc": 0, "err": null}
+{"label": "drawn", "model": "v1", "worst_cm": 40.4, "worst_case": "one foot XB1 tilt 30", "worst_fail": "moment_j: B1-CS+", "node_min_cm": null, "node_min_req_cm": null, "worst_u": null, "passes": null, "node_k_need": null, "node_k_socket": null, "node_passes": null, "mass_g": 2359.9, "s": 39, "rc": 0, "err": null}

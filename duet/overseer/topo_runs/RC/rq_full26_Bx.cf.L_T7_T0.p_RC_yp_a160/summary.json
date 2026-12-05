@@ -1,0 +1,60 @@
+{
+ "part": "RC",
+ "name": "node RC",
+ "pas": "rq_full26_Bx.cf.L_T7_T0.p_RC_yp",
+ "tag": "a160",
+ "gen_scale": 1.6,
+ "smoke": false,
+ "h": 1.3,
+ "backend": "direct",
+ "caps": {
+  "min_stage": 3,
+  "max_stage": 5,
+  "hold_stage": 6
+ },
+ "time_limit_s": 17188.0,
+ "gen_cm3": 9.92,
+ "setup_hash": "15920f591723",
+ "fmm_path": "skfmm",
+ "factor": "pardiso",
+ "print_down_drone": [
+  0.0,
+  1.0,
+  0.0
+ ],
+ "status": null,
+ "fail": null,
+ "engine_solid_ok": true,
+ "mass_drawn_g": 20.09,
+ "mass_engine_g": 26.24,
+ "worst_topo": 1.87,
+ "worst_topo_case": "handling 50 N at the middle of RC-T7 along its -y [x1, limit 1]",
+ "worst_drawn": 2.196,
+ "worst_drawn_case": "handling 50 N at the middle of RC-T1 along its +z [x1, limit 1]",
+ "total_s": 597,
+ "peak_gb": 2.433944,
+ "peak_rss_gb": 2.1,
+ "iterations": 0,
+ "layout_stop": "max_stage",
+ "layout_s": 349,
+ "hurried": false,
+ "gate": {
+  "gate": {
+   "ok": true,
+   "line": "/home/runner/work/nox/nox/duet/overseer/topo_runs/RC/rq_full26_Bx.cf.L_T7_T0.p_RC_yp_a160/RC.stl PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [13239.3], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 1, 'ok': True}"
+  },
+  "wall2": {
+   "ok": true,
+   "line": "/home/runner/work/nox/nox/duet/overseer/topo_runs/RC/rq_full26_Bx.cf.L_T7_T0.p_RC_yp_a160/RC.stl PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [12099.2], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 6, 'ok': True}"
+  }
+ },
+ "print_extent_mm": [
+  74.0,
+  32.2,
+  49.9
+ ],
+ "mass_topo_g": 24.8,
+ "accepted": false,
+ "max_worst": 1.0,
+ "rule": "requirement: worst <= 1.0 on the x 1 / limit loads (the fine-grid rate, topo_rate.py, is the final word)"
+}
