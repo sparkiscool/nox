@@ -48,8 +48,9 @@ DRONES = [
     {"key": "overseer", "name": "Overseer",
      "duet": os.path.join(REPO, "duet/overseer/overseer_duet.assembly.json"),
      "current": os.path.join(NOXEN, "systems/overseer.assembly.json"), "current_label": "Overseer V1",
-     # the Conquest core (Spark 5 Dec: "make the conquest tab in the overseer section of the page just that core"): its own tab, alone
-     "conquest": os.path.join(REPO, "duet/conquest/core/conquest_core.assembly.json"), "conquest_label": "Overseer Conquest"},
+     # the Conquest core (Spark 5 Dec: "make the conquest tab in the overseer section of the page just that core"): its own tab, alone.
+     # Spark 5 Dec 9:28 PM set its layout (ducted props packed close, battery upright in the centre gap): core_b
+     "conquest": os.path.join(REPO, "duet/conquest/core_b/conquest_core_b.assembly.json"), "conquest_label": "Overseer Conquest"},
 ]
 GROUPS = [("cage", "Cage"), ("carbon", "Carbon"), ("pods", "Pods / arms"), ("core", "Core"),
           ("pack", "Pack"), ("electronics", "Electronics"), ("sensors", "Sensors"), ("props", "Props")]
