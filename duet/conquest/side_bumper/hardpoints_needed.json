@@ -1,0 +1,344 @@
+{
+ "note": "Hard points the Conquest core (duet/conquest/core_b) must give the LEFT side bumper; the right bumper's are the mirror (y -> -y). Drone frame, mm, x nose, y left, z up. load_static_N is the spring preload, always on; load_peak_N the largest shock force (spring, oil and stop) over every side hit at 1.5 m/s and a 30 cm side fall (F, bumper.py impact model on the placeholder core, E). The force on the core acts along load_dir_on_core (the shock pushes the core away from the shell).",
+ "points": [
+  {
+   "name": "inner upper front",
+   "at": [
+    69.0,
+    255.42,
+    63.72
+   ],
+   "on": "left front duct ring, top rim, on a 12 mm post",
+   "standoff_mm": 3.0,
+   "toward_shell": [
+    -0.673,
+    -0.46,
+    0.579
+   ],
+   "load_peak_N": 118.8,
+   "load_static_N": 93.4,
+   "load_dir_on_core": [
+    0.673,
+    0.46,
+    -0.579
+   ],
+   "interface": "M3 ball stud (RC shock end) in a PETG boss on the ring: pad \u00d812, wall >= 3 round an M3 heat-set insert, gusset into the ring; the shock's body end snaps on the ball"
+  },
+  {
+   "name": "inner upper rear",
+   "at": [
+    -69.0,
+    255.42,
+    63.72
+   ],
+   "on": "left rear duct ring, top rim, on a 12 mm post",
+   "standoff_mm": 3.0,
+   "toward_shell": [
+    0.673,
+    -0.46,
+    0.579
+   ],
+   "load_peak_N": 125.5,
+   "load_static_N": 93.4,
+   "load_dir_on_core": [
+    -0.673,
+    0.46,
+    -0.579
+   ],
+   "interface": "M3 ball stud (RC shock end) in a PETG boss on the ring: pad \u00d812, wall >= 3 round an M3 heat-set insert, gusset into the ring; the shock's body end snaps on the ball"
+  },
+  {
+   "name": "inner lower front",
+   "at": [
+    69.0,
+    255.42,
+    -33.72
+   ],
+   "on": "left front duct ring, bottom rim, on a 12 mm post",
+   "standoff_mm": 3.0,
+   "toward_shell": [
+    -0.673,
+    -0.46,
+    -0.579
+   ],
+   "load_peak_N": 118.9,
+   "load_static_N": 93.4,
+   "load_dir_on_core": [
+    0.673,
+    0.46,
+    0.579
+   ],
+   "interface": "M3 ball stud (RC shock end) in a PETG boss on the ring: pad \u00d812, wall >= 3 round an M3 heat-set insert, gusset into the ring; the shock's body end snaps on the ball"
+  },
+  {
+   "name": "inner lower rear",
+   "at": [
+    -69.0,
+    255.42,
+    -33.72
+   ],
+   "on": "left rear duct ring, bottom rim, on a 12 mm post",
+   "standoff_mm": 3.0,
+   "toward_shell": [
+    0.673,
+    -0.46,
+    -0.579
+   ],
+   "load_peak_N": 125.4,
+   "load_static_N": 93.4,
+   "load_dir_on_core": [
+    -0.673,
+    0.46,
+    0.579
+   ],
+   "interface": "M3 ball stud (RC shock end) in a PETG boss on the ring: pad \u00d812, wall >= 3 round an M3 heat-set insert, gusset into the ring; the shock's body end snaps on the ball"
+  },
+  {
+   "name": "outer upper front",
+   "at": [
+    270.42,
+    174.54,
+    62.05
+   ],
+   "on": "left front duct ring, top rim, on a 12 mm post",
+   "standoff_mm": 0.4,
+   "toward_shell": [
+    0.157,
+    0.976,
+    0.151
+   ],
+   "load_peak_N": 231.0,
+   "load_static_N": 44.0,
+   "load_dir_on_core": [
+    -0.157,
+    -0.976,
+    -0.151
+   ],
+   "interface": "M3 ball stud (RC shock end) in a PETG boss on the ring: pad \u00d812, wall >= 3 round an M3 heat-set insert, gusset into the ring; the shock's body end snaps on the ball"
+  },
+  {
+   "name": "outer upper rear",
+   "at": [
+    -270.42,
+    174.54,
+    62.05
+   ],
+   "on": "left rear duct ring, top rim, on a 12 mm post",
+   "standoff_mm": 0.4,
+   "toward_shell": [
+    -0.157,
+    0.976,
+    0.151
+   ],
+   "load_peak_N": 231.0,
+   "load_static_N": 44.0,
+   "load_dir_on_core": [
+    0.157,
+    -0.976,
+    -0.151
+   ],
+   "interface": "M3 ball stud (RC shock end) in a PETG boss on the ring: pad \u00d812, wall >= 3 round an M3 heat-set insert, gusset into the ring; the shock's body end snaps on the ball"
+  },
+  {
+   "name": "outer lower front",
+   "at": [
+    270.42,
+    174.54,
+    -32.05
+   ],
+   "on": "left front duct ring, bottom rim, on a 12 mm post",
+   "standoff_mm": 0.4,
+   "toward_shell": [
+    0.157,
+    0.976,
+    -0.151
+   ],
+   "load_peak_N": 230.6,
+   "load_static_N": 44.0,
+   "load_dir_on_core": [
+    -0.157,
+    -0.976,
+    0.151
+   ],
+   "interface": "M3 ball stud (RC shock end) in a PETG boss on the ring: pad \u00d812, wall >= 3 round an M3 heat-set insert, gusset into the ring; the shock's body end snaps on the ball"
+  },
+  {
+   "name": "outer lower rear",
+   "at": [
+    -270.42,
+    174.54,
+    -32.05
+   ],
+   "on": "left rear duct ring, bottom rim, on a 12 mm post",
+   "standoff_mm": 0.4,
+   "toward_shell": [
+    -0.157,
+    0.976,
+    -0.151
+   ],
+   "load_peak_N": 230.6,
+   "load_static_N": 44.0,
+   "load_dir_on_core": [
+    0.157,
+    -0.976,
+    0.151
+   ],
+   "interface": "M3 ball stud (RC shock end) in a PETG boss on the ring: pad \u00d812, wall >= 3 round an M3 heat-set insert, gusset into the ring; the shock's body end snaps on the ball"
+  },
+  {
+   "name": "bar inner upper front",
+   "at": [
+    69.0,
+    255.42,
+    63.72
+   ],
+   "on": "left front duct ring, top rim, on a 12 mm post, beside the shock's ball stud (E: the bar's bearing block sits on the same pad, the drop link alongside the shock)",
+   "toward_shell": [
+    -0.673,
+    -0.46,
+    0.579
+   ],
+   "load_peak_N": 86.4,
+   "load_static_N": 0.0,
+   "load_dir_on_core": "either way along toward_shell",
+   "interface": "anti-tilt bar bearing block: a 3.0 mm music wire bar standing 97 mm up the ring's outer wall between the upper and lower anchors, 18 mm arms; PETG block, pad \u00d812, M3 heat-set insert, wall >= 3"
+  },
+  {
+   "name": "bar inner lower front",
+   "at": [
+    69.0,
+    255.42,
+    -33.72
+   ],
+   "on": "left front duct ring, bottom rim, on a 12 mm post, beside the shock's ball stud (E: the bar's bearing block sits on the same pad, the drop link alongside the shock)",
+   "toward_shell": [
+    -0.673,
+    -0.46,
+    -0.579
+   ],
+   "load_peak_N": 86.4,
+   "load_static_N": 0.0,
+   "load_dir_on_core": "either way along toward_shell",
+   "interface": "anti-tilt bar bearing block: a 3.0 mm music wire bar standing 97 mm up the ring's outer wall between the upper and lower anchors, 18 mm arms; PETG block, pad \u00d812, M3 heat-set insert, wall >= 3"
+  },
+  {
+   "name": "bar inner upper rear",
+   "at": [
+    -69.0,
+    255.42,
+    63.72
+   ],
+   "on": "left rear duct ring, top rim, on a 12 mm post, beside the shock's ball stud (E: the bar's bearing block sits on the same pad, the drop link alongside the shock)",
+   "toward_shell": [
+    0.673,
+    -0.46,
+    0.579
+   ],
+   "load_peak_N": 86.4,
+   "load_static_N": 0.0,
+   "load_dir_on_core": "either way along toward_shell",
+   "interface": "anti-tilt bar bearing block: a 3.0 mm music wire bar standing 97 mm up the ring's outer wall between the upper and lower anchors, 18 mm arms; PETG block, pad \u00d812, M3 heat-set insert, wall >= 3"
+  },
+  {
+   "name": "bar inner lower rear",
+   "at": [
+    -69.0,
+    255.42,
+    -33.72
+   ],
+   "on": "left rear duct ring, bottom rim, on a 12 mm post, beside the shock's ball stud (E: the bar's bearing block sits on the same pad, the drop link alongside the shock)",
+   "toward_shell": [
+    0.673,
+    -0.46,
+    -0.579
+   ],
+   "load_peak_N": 86.4,
+   "load_static_N": 0.0,
+   "load_dir_on_core": "either way along toward_shell",
+   "interface": "anti-tilt bar bearing block: a 3.0 mm music wire bar standing 97 mm up the ring's outer wall between the upper and lower anchors, 18 mm arms; PETG block, pad \u00d812, M3 heat-set insert, wall >= 3"
+  }
+ ],
+ "keep_clear": {
+  "note": "shell rods to the core's left outer surface (ducts, boxes), mm",
+  "gap_rest_mm": 32.0,
+  "gap_min_in_hits_mm": 25.6
+ },
+ "placeholder_core": {
+  "ducts": {
+   "centres": [
+    [
+     139.0,
+     139.0
+    ],
+    [
+     -139.0,
+     139.0
+    ],
+    [
+     139.0,
+     -139.0
+    ],
+    [
+     -139.0,
+     -139.0
+    ]
+   ],
+   "r_in": 130.0,
+   "r_out": 136.0,
+   "z": [
+    -20.0,
+    50.0
+   ]
+  },
+  "boxes": {
+   "pack": [
+    [
+     0,
+     0,
+     -47.5
+    ],
+    [
+     180,
+     110,
+     45
+    ]
+   ],
+   "spine": [
+    [
+     0,
+     0,
+     15
+    ],
+    [
+     120,
+     120,
+     70
+    ]
+   ],
+   "electronics": [
+    [
+     -300,
+     0,
+     15
+    ],
+    [
+     60,
+     110,
+     60
+    ]
+   ],
+   "lidar": [
+    [
+     305,
+     0,
+     30
+    ],
+    [
+     50,
+     70,
+     60
+    ]
+   ]
+  }
+ }
+}

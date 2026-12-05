@@ -48,9 +48,9 @@ DRONES = [
     {"key": "overseer", "name": "Overseer",
      "duet": os.path.join(REPO, "duet/overseer/overseer_duet.assembly.json"),
      "current": os.path.join(NOXEN, "systems/overseer.assembly.json"), "current_label": "Overseer V1",
-     # the Conquest core (Spark 5 Dec: "make the conquest tab in the overseer section of the page just that core"): its own tab, alone.
-     # Spark 5 Dec 9:28 PM set its layout (ducted props packed close, battery upright in the centre gap): core_b
-     "conquest": os.path.join(REPO, "duet/conquest/core_b/conquest_core_b.assembly.json"), "conquest_label": "Overseer Conquest"},
+     # the Conquest (Spark 5 Dec: versions only, "Overseer should have V1, V2 Conquest"): both side bumpers round the current
+     # core; duet/conquest/view.py writes it and puts core_b in only once its printed files pass the solid check
+     "conquest": os.path.join(REPO, "duet/conquest/conquest_view.assembly.json"), "conquest_label": "Overseer Conquest"},
 ]
 GROUPS = [("cage", "Cage"), ("carbon", "Carbon"), ("pods", "Pods / arms"), ("core", "Core"),
           ("pack", "Pack"), ("electronics", "Electronics"), ("sensors", "Sensors"), ("props", "Props")]
@@ -1448,6 +1448,8 @@ ELEC = ("Overseer electronics on your mounts", "Overseer fit coupons")      # co
 BUMP = ("V2 bumpers", "Bumper shape and infill")                              # content_bumpers.py and content_infill.py: their own band near the top
 NODES = ("Nodes grown round the rods: one node up close",)
 TOPO = ("Overseer parts through topology",)
+# the Conquest tab: duet/conquest/view.py holds the gate (bumper nodes PASS; core_b in only once its files read PASS)
+CONQUEST_SHOWN = True
 CONQUEST = ("The Conquest core", "Conquest side bumper", "Conquest core B")
 # the Conquest side bumper's press model (Spark 5 Dec: "allow me to press in the shell from any direction on the shells outer surface")
 PRESS_MODEL = os.environ.get("PRESS_MODEL") or os.path.join(REPO, "duet/conquest/side_bumper/press_model.json")                                     # content_topo_parts.py: its own band near the top
@@ -1705,8 +1707,9 @@ def export_press():
     M = json.load(open(PRESS_MODEL))
     pk = lambda m: _pack(np.asarray(m["v"], np.float32), np.asarray(m["f"], np.int64)) if m and m.get("v") else None
     seg = lambda q: {k: q[k] for k in ("a", "b", "J", "stroke", "rate", "preload", "pivot") if k in q}
+    lst = lambda x: [q for q in x if isinstance(q, dict) and "a" in q and "b" in q] if isinstance(x, list) else []   # "links" may be a note
     data = {"shell": pk(M.get("shell")), "core": pk(M.get("core")), "ref": M["ref"], "K": M["K"],
-            "shocks": [seg(q) for q in M.get("shocks") or []], "links": [seg(q) for q in M.get("links") or []]}
+            "shocks": [seg(q) for q in lst(M.get("shocks"))], "links": [seg(q) for q in lst(M.get("links"))]}
     fn = os.path.join(DATA, "conquest_press.json")
     with open(fn, "w") as f: json.dump(data, f, separators=(",", ":"))
     sha = hashlib.sha1(open(fn, "rb").read()).hexdigest()[:10]
@@ -2540,6 +2543,8 @@ def main(argv=None):
         entry = {"k": d["key"], "n": (content.get("drones") or {}).get(d["key"], {}).get("name") or d["name"], "v": {}}
         versions = [("duet", d["duet"]), ("current", d["current"])] + ([("conquest", d["conquest"])] if d.get("conquest") else [])
         for version, path in versions:
+            if version == "conquest" and not CONQUEST_SHOWN:
+                log(f"  {d['key']}_conquest: drawn, solid check not passed yet, no tab"); continue
             if version == "conquest" and not os.path.exists(path):
                 log(f"  {d['key']}_conquest: not built yet, no tab ({path})"); continue
             if not os.path.exists(path):
@@ -2585,7 +2590,7 @@ def main(argv=None):
                     written += dfns
             sha = hashlib.sha1(open(fn, "rb").read()).hexdigest()[:10]       # cache-buster: a republish never shows stale meshes
             entry["v"][version] = {"f": "data/" + os.path.basename(fn) + "?v=" + sha, "b": os.path.getsize(fn), "mass": data["mass_g"],
-                                   "label": (d["current_label"] if version == "current" else d["conquest_label"] if version == "conquest"
+                                   "label": (d["current_label"] if version == "current" else (data.get("label") or d["conquest_label"]) if version == "conquest"
                                              else f"{d['name']} V2"),
                                    "nt": data["ntris"]}
             written.append(fn)

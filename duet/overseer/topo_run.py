@@ -46,6 +46,8 @@ def main():
                     "material, so the floor alone made them heavier than drawn)")
     ap.add_argument("--gen-scale", type=float, default=1.0, help="x the default generated volume: under 1 a lighter part than drawn, "
                     "kept only if its worst case is still no higher than the drawn part's (the 'light' runs, DEFAULT 0.7)")
+    ap.add_argument("--max-worst", type=float, default=0.0, help="the index the part must meet outright (duet/lib/node_req.py, 5 Dec: "
+                    "the requirement, its limits folded into the loads, so 1.0); accepted then on worst <= it, not on the drawn part's")
     ap.add_argument("--rebuild-from", help="a run folder whose density.npz (a finished layout of this setup) is built and checked again, "
                     "the layout not rerun (topo.run.rebuild): the core's layout finished and its build was killed by the box (4 Dec)")
     a = ap.parse_args()
@@ -105,6 +107,9 @@ def main():
     max_worst = max(0.5, float(drawn["worst"] or 0.0)) if drawn.get("worst") else 1.0
     if req:                                  # (Spark 5 Dec: every case's loads went in at x 1 / its limit, so 1.0 is the pass)
         max_worst = 1.0
+    if a.max_worst > 0:                      # the same from the command line (the nodes' requirement setups, duet/lib/node_req.py)
+        req = True; max_worst = a.max_worst
+        log(f"max worst {max_worst} (the requirement, outright; the drawn part's {drawn.get('worst')} is not the bar)")
     t0 = time.time()
     try:
         if a.rebuild_from:
@@ -146,9 +151,10 @@ def main():
         summ["print_extent_mm"] = np.round(pp.extents, 1).tolist()
         summ["mass_topo_g"] = round(float(t.volume) * RHO * 1e-3, 2)
         wt, wd = summ["worst_topo"], summ["worst_drawn"]
-        strong = (wt is not None and wt <= 1.0 + 1e-9) if req else (wt is not None and ((wd is not None and wt <= wd + 1e-9) or (wd is None and wt < 1.0)))
+        strong = (wt is not None and wt <= max_worst + 1e-9) if req else (wt is not None and ((wd is not None and wt <= wd + 1e-9) or (wd is None and wt < 1.0)))
         summ["accepted"] = bool(not summ.get("hurried") and summ["gate"]["gate"]["ok"] and summ["gate"]["wall2"]["ok"] and strong
                                 and max(summ["print_extent_mm"]) <= 180)
+        summ["max_worst"] = max_worst
         summ["rule"] = ("requirement: worst <= 1.0 on the x 1 / limit loads (the fine-grid rate, topo_rate.py, is the final word)" if req
                         else "no weaker than drawn")
     else:

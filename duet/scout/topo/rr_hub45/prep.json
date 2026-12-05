@@ -1,0 +1,49 @@
+{
+ "frame_worst": {
+  "value": 1.008,
+  "check": "euler",
+  "detail": {
+   "value": 1.008,
+   "member": "R0-T6",
+   "case": "corner hit 35 g on UB7 alone, dir (+0.94 +0.00 -0.35)"
+  }
+ },
+ "n_cases": 26,
+ "landing": {
+  "h_cm": 87.6,
+  "cases": 21,
+  "share": 4,
+  "decel_g": [
+   63.7,
+   214.3
+  ],
+  "source": "duet/tests/landing.py cases, impact.run_case at sqrt(2 g h) (F)"
+ },
+ "parts": {
+  "B1": {
+   "name": "node B1",
+   "cases": 8,
+   "drawn_mm3": 6609.7,
+   "env_mm3": 35118.9,
+   "orig_mm3": 8509.2,
+   "s": 10.4
+  }
+ },
+ "twins": {
+  "node T6": "T0",
+  "node T4": "T2",
+  "node M5": "M1",
+  "node B6": "B0",
+  "node B5": "B1",
+  "node B4": "B2",
+  "motor pod 4": "pod1",
+  "motor pod 3": "pod2",
+  "node W6": "W0",
+  "node W5": "W1",
+  "node W4": "W2"
+ },
+ "rods": {
+  "small": "3.0 x 1.5 tube, bore 3.2",
+  "tube64": "as drawn"
+ }
+}

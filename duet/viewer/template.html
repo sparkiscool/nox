@@ -259,9 +259,8 @@ th,td{padding:6px 4px}
           </div></div>
         <div class="ctl"><span class="cl" id="l-ver">Version</span>
           <div class="seg" role="group" aria-labelledby="l-ver" id="segVer">
-            <button type="button" id="v-duet" data-v="duet" aria-pressed="false">Duet</button>
-            <button type="button" id="v-current" data-v="current" aria-pressed="false">Current</button>
-            <button type="button" id="v-both" data-v="both" aria-pressed="true">Both</button>
+            <button type="button" id="v-current" data-v="current" aria-pressed="false">V1</button>
+            <button type="button" id="v-duet" data-v="duet" aria-pressed="true">V2</button>
             <button type="button" id="v-conquest" data-v="conquest" aria-pressed="false" hidden>Conquest</button>
           </div></div>
         <div class="ctl"><span class="cl" id="l-view">Colour by</span>
@@ -281,9 +280,9 @@ th,td{padding:6px 4px}
             <button type="button" id="g-props" data-g="props" aria-pressed="true">Props</button>
           </div></div>
         <div class="legend wide" id="legend" aria-live="polite">
-          <div class="lg" id="lg-du"><span class="sw du"></span><span id="lg-du-t">Duet, in colour</span><b id="lg-du-m"></b></div>
-          <div class="lg" id="lg-cu"><span class="sw cu"></span><span id="lg-cu-t">Current, grey ghost</span><b id="lg-cu-m"></b></div>
-          <p class="undrawn" id="tcnote">Both versions sit on their thrust centre (the mean of the prop centres); x forward, z up.</p>
+          <div class="lg" id="lg-du"><span class="sw du"></span><span id="lg-du-t">V2</span><b id="lg-du-m"></b></div>
+          <div class="lg" id="lg-cu"><span class="sw cu"></span><span id="lg-cu-t">V1</span><b id="lg-cu-m"></b></div>
+          <p class="undrawn" id="tcnote">On its thrust centre; x forward, z up.</p>
           <div class="lload" id="lgLoad" hidden>
             <p class="small" id="lgMeasure"></p>
             <div><div class="ramp" id="ramp" role="img" aria-label="Colour scale from least to most loaded"></div><div class="rampax" id="rampax"></div></div>
@@ -393,7 +392,7 @@ th,td{padding:6px 4px}
   var stage = $("stage"), loadEl = $("load"), lbar = $("lbar"), ltxt = $("ltxt"), card = $("card");
   var GROUP_NAME = {};
   cfg.groups.forEach(function (g) { GROUP_NAME[g.k] = g.n; });
-  var state = {drone: "scout", want: "both", ver: "both", groups: {}, sel: null, mode: "parts"};
+  var state = {drone: "scout", want: "duet", ver: "duet", groups: {}, sel: null, mode: "parts"};
   cfg.groups.forEach(function (g) { state.groups[g.k] = true; });
   function droneCfg(k) { for (var i = 0; i < cfg.drones.length; i++) if (cfg.drones[i].k === k) return cfg.drones[i]; return null; }
   function mb(b) { return (b / 1048576).toFixed(b > 10485760 ? 0 : 1); }
@@ -749,16 +748,16 @@ th,td{padding:6px 4px}
   function legend() {
     var d = droneCfg(state.drone); if (!d) return;
     var du = d.v.duet, cu = d.v.current, cq = d.v.conquest, isCq = state.ver === "conquest" && !!cq;
-    $("lg-du-t").textContent = isCq ? (cq.label || d.n + " Conquest") + ", core only" : du ? d.n + " Duet, in colour" : d.n + " Duet: not built yet";
+    $("lg-du-t").textContent = isCq ? (cq.label || d.n + " Conquest") : du ? d.n + " V2" : d.n + " V2: not built yet";
     $("lg-du-m").textContent = isCq ? fmtMass(cq.mass) : du ? fmtMass(du.mass) : "";
-    $("lg-cu-t").textContent = cu ? (cu.label || "Current") + (state.ver === "both" ? ", grey ghost" : "") : "Current design: not found";
+    $("lg-cu-t").textContent = cu ? (cu.label || d.n + " V1") : d.n + " V1: not found";
     $("lg-cu-m").textContent = cu ? fmtMass(cu.mass) : "";
     $("lg-du").className = "lg" + (state.ver === "current" || !du ? " off" : "");
-    $("lg-cu").className = "lg" + (state.ver === "duet" || isCq || !cu ? " off" : "");
+    $("lg-cu").className = "lg" + (state.ver !== "current" || !cu ? " off" : "");
     if (!d.load || !du) { state.mode = "parts"; }
     var lo = state.mode === "load";
     $("m-load").disabled = !d.load || !du; pressGroup($("segView"), "data-m", state.mode);
-    $("v-duet").disabled = !du; $("v-both").disabled = lo || !du || !cu; $("v-current").disabled = lo || !cu;
+    $("v-duet").disabled = !du; $("v-current").disabled = lo || !cu;
     $("v-conquest").hidden = !cq; $("v-conquest").disabled = lo || !cq;
     pressGroup($("segVer"), "data-v", lo ? "duet" : state.ver);
     $("hint").textContent = lo ? "Pink is load: the lighter, the harder worked. Tap a part, or hover with a mouse."
@@ -767,7 +766,7 @@ th,td{padding:6px 4px}
   }
   function loadLegend(d, lo) {
     var L = d.load;
-    $("lgLoad").hidden = !lo; $("lg-du").hidden = lo; $("lg-cu").hidden = lo; $("tcnote").hidden = lo;
+    $("lgLoad").hidden = !lo; $("lg-du").hidden = lo || state.ver === "current"; $("lg-cu").hidden = lo || state.ver !== "current"; $("tcnote").hidden = lo;
     if (!lo || !L) return;
     $("ramp").style.background = "linear-gradient(90deg," + LOAD_RAMP.join(",") + ")";
     var ax = $("rampax"); ax.textContent = "";
@@ -786,11 +785,10 @@ th,td{padding:6px 4px}
   }
   function normaliseVer() {
     var d = droneCfg(state.drone); if (!d) return;
-    state.ver = state.want;
-    if (state.ver === "conquest" && d.v.conquest) { pressGroup($("segVer"), "data-v", state.ver); return; }
-    if (state.ver === "conquest") state.ver = "both";
-    if (!d.v.duet) state.ver = "current";
-    else if (!d.v.current) state.ver = "duet";
+    state.ver = state.want;                                  // one version at a time: V1, V2, Conquest (Spark 5 Dec)
+    if (state.ver === "conquest" && !d.v.conquest) state.ver = "duet";
+    if (state.ver === "duet" && !d.v.duet) state.ver = "current";
+    if (state.ver === "current" && !d.v.current && d.v.duet) state.ver = "duet";
     pressGroup($("segVer"), "data-v", state.ver);
   }
 
@@ -1217,7 +1215,7 @@ th,td{padding:6px 4px}
       var d = droneCfg(drone), info = d && d.v[ver];
       if (!info) return Promise.resolve(null);
       var en = store[key] = {drone: drone, version: ver, grp: null, meshes: [], discs: [], rods: []};
-      var label = ver === "duet" ? d.n + " Duet" : (info.label || d.n + " current");
+      var label = ver === "duet" ? d.n + " V2" : (info.label || d.n + " V1");
       en.ready = seq = seq.then(function () {
         miniLoad = visibleEntries().some(function (x) { return x.drone === state.drone; });
         setLoad(true, "Loading " + label + ": 0 of " + mb(info.b) + " MB", 0);
@@ -1249,8 +1247,8 @@ th,td{padding:6px 4px}
         var isDu = en.version === "duet", isCq = en.version === "conquest";
         // the Conquest core shows alone, in colour, on its own tab (Spark 5 Dec)
         en.grp.visible = en.drone === state.drone && (lo ? isDu : isCq ? state.ver === "conquest"
-          : isDu ? (state.ver === "duet" || state.ver === "both") : (state.ver === "current" || state.ver === "both"));
-        var ghost = !isDu && !isCq && state.ver === "both";
+          : isDu ? state.ver === "duet" : state.ver === "current");
+        var ghost = false;                                     // one version at a time, never a ghost (Spark 5 Dec)
         en.meshes.forEach(function (m) {
           var p = m.userData.p;
           if (lo) {
@@ -1283,7 +1281,7 @@ th,td{padding:6px 4px}
         var en = store[state.drone + "_" + v];
         if (!en || !en.data || !en.grp.visible) return;
         var u = en.data.undrawn || [];
-        if (u.length) bits.push((v === "duet" ? "Duet" : "Current") + " not drawn: " + u.map(function (x) { return x.name + (x.mass != null ? " " + fmtMass(x.mass) : ""); }).join(", ") + ".");
+        if (u.length) bits.push((v === "duet" ? "V2" : "V1") + " not drawn: " + u.map(function (x) { return x.name + (x.mass != null ? " " + fmtMass(x.mass) : ""); }).join(", ") + ".");
       });
       $("undrawn").textContent = bits.join(" ");
     }
@@ -1333,7 +1331,7 @@ th,td{padding:6px 4px}
       var li = state.mode === "load" && L ? (mesh.userData.li || mesh.userData.rod) : null;
       var isCq = mesh.userData.ver === "conquest", isDu = isCq || mesh.userData.ver === "duet" || !!mesh.userData.rod;
       $("cver").textContent = (isCq ? (d.v.conquest && d.v.conquest.label) || d.n + " Conquest"
-        : isDu ? d.n + " Duet" : (d.v.current && d.v.current.label) || "Current") + (li ? ", load" : "");
+        : isDu ? d.n + " V2" : (d.v.current && d.v.current.label) || d.n + " V1") + (li ? ", load" : "");
       $("cver").className = "ver" + (isDu ? "" : " cu");
       $("cname").textContent = p.name;
       var dl = $("cdl"); dl.textContent = "";
@@ -1365,7 +1363,6 @@ th,td{padding:6px 4px}
     function targetsNow() {
       var t = [], lo = state.mode === "load";
       visibleEntries().forEach(function (en) {
-        if (!lo && en.version === "current" && state.ver === "both") return;
         en.meshes.forEach(function (m) { if (m.visible && (!lo || m.userData.lm)) t.push(m); });
         en.rods.forEach(function (m) { if (m.visible) t.push(m.children[0]); });
       });
