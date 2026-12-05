@@ -1,0 +1,210 @@
+"""One Overseer node's topology run as a GitHub job (duet/gh_runs/overseer_nodes.json; Spark 5 Dec: every V2 topology run on
+GitHub's runners, no local runs). From a fresh checkout: the drone build (design.main: V2 as committed, or a nose layout's), the
+node's setup on that layout when --layout (duet/tools/nose_layout.py; the committed setups otherwise), the run
+(duet/overseer/topo_run.py at the roll-out's grid and volume: h = the setup's h x 2.25 / 1.95, the generated volume = the drawn node
+less its fixed bodies, x --scale, the requirement folded in with --max-worst 1.0), then the accept checks into <run>/post.json:
+nox/solid_check.py on the print file and on its x-mirror (the twin), plain and --erode 1.0 (the 2.0 wall); the requirement on every
+case (duet/tools/node_req_check.py); no grown solid in a sensor field (node_room_fields.py); the assembled landing v1 at 30 cm or over
+(node_landing.py, each socket at its bonded depth from node_skin_check.py); for B7 also the 30 cm dynamic landing (l30, reported).
+    python3 duet/gh_runs/node_job.py --part B1 --pass rq_full26 --scale 1.6
+    python3 duet/gh_runs/node_job.py --part B7 --pass rq_full26_b7x_x --scale 1.0 --layout x
+    python3 duet/gh_runs/node_job.py --part T3 --pass rq_full26_nd --scale 1.0 --post-only
+The run folder duet/overseer/topo_runs/<part>/<pass>_q<scale x 100> is the job's out (its artifact); a layout's setup is copied
+into <run>/setup (and its prep record into <run>/setup_pass) so it can be committed with the result."""
+import os, sys, json, time, glob, shutil, argparse, subprocess
+import numpy as np
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+H_SCALE = 2.25 / 1.95          # B1's field grid over its rod-room setup grid; every node's runs at that ratio (DEFAULT, the roll-out)
+CAPS = ["--set", "min_stage=3", "--set", "max_stage=5", "--set", "hold_stage=6"]
+RESERVE_S = 45 * 60            # the build (if after), the checks and the upload after the run's time limit
+NPROC = str(os.cpu_count() or 4)
+ENV = dict(os.environ, OMP_NUM_THREADS=NPROC, MKL_NUM_THREADS=NPROC, OPENBLAS_NUM_THREADS=NPROC, PYTHONUNBUFFERED="1")
+T0 = time.time()
+
+
+def say(*a):
+    print(f"[node_job {time.time() - T0:7.0f} s]", *a, flush=True)
+
+
+def run(cmd, capture=True):
+    say(" ".join(str(x) for x in cmd))
+    r = subprocess.run([str(x) for x in cmd], cwd=ROOT, env=ENV, capture_output=capture, text=True)
+    if capture:
+        txt = (r.stdout or "") + (r.stderr or "")
+        if r.returncode:
+            say(f"rc {r.returncode}:", txt[-1500:])
+        return r.returncode, txt
+    return r.returncode, ""
+
+
+def build(work, layout, part, pas):
+    """the drone build in work/ (not uploaded); with a layout, the node's setup on it (nose_layout.py: v2 patched in its process)"""
+    if os.path.exists(os.path.join(work, "overseer_duet.assembly.json")):
+        return
+    if layout:
+        variant = pas[len("rq_"):-len("_" + layout)]
+        rc, _ = run([sys.executable, "duet/tools/nose_layout.py", layout, "--parts", part, "--plan", f"{variant}={part}", "--build", work,
+                     "--out", os.path.join(work, "layout"), "--no-drawn", "--no-field"], capture=False)
+    else:
+        rc, _ = run([sys.executable, "-c", "import sys; sys.path[:0] = ['.', 'duet']; import duet.overseer.design as DS; "
+                     f"DS.main(DS.P, outdir={work!r}, quiet=True)"], capture=False)
+    if rc or not os.path.exists(os.path.join(work, "overseer_duet.assembly.json")):
+        raise SystemExit(f"build failed (rc {rc})")
+
+
+def frame_depth(F, part, other):
+    """the frame's own depth of the part's socket toward other (skin_spec: a deep socket's k is over the drawn depth)"""
+    NN = F["node_names"]
+    for m in F["members"]:
+        a, b = NN[m["i"]], NN[m["j"]]
+        if (a, b) == (part, other) and m.get("socket_i"):
+            return float(m["socket_i"]["depth_mm"])
+        if (b, a) == (part, other) and m.get("socket_j"):
+            return float(m["socket_j"]["depth_mm"])
+    return None
+
+
+def last_json(txt):
+    ln = [x for x in txt.splitlines() if x.startswith("{")]
+    try:
+        return json.loads(ln[-1]) if ln else None
+    except ValueError:
+        return None
+
+
+def post(part, pas, d, work, s):
+    S_ = os.path.join("duet/overseer/topo", pas, part)
+    row = dict(node=part, run=os.path.basename(d), mass_g=s.get("mass_topo_g"), drawn_g=s.get("mass_drawn_g"),
+               worst_drawn=s.get("worst_drawn"), worst_topo=s.get("worst_topo"), accepted=s.get("accepted"))
+    drone, pr = os.path.join(d, f"{part}_drone.stl"), os.path.join(d, f"{part}_print.stl")
+    if not (os.path.exists(drone) and os.path.exists(pr)):
+        row.update(ok=False, why=f"no mesh ({str(s.get('fail') or s.get('status'))[:300]})")
+        return row
+    # the gate and the 2.0 wall on the exact print file and on its x-mirror (the twin, as printset.py writes it)
+    import trimesh
+    m = trimesh.load(os.path.join(ROOT, pr), force="mesh")
+    m.apply_transform(np.diag([-1.0, 1.0, 1.0, 1.0]))
+    if m.volume < 0:
+        m.invert()
+    mp = os.path.join(work, f"{part}_print_mirror.stl"); m.export(mp)
+    row["solid"] = {}
+    for k, f, ex in (("solid_check_print", pr, []), ("wall2_print", pr, ["--erode", "1.0"]),
+                     ("solid_check_mirror", mp, []), ("wall2_mirror", mp, ["--erode", "1.0"])):
+        rc, txt = run([sys.executable, "nox/solid_check.py", f] + ex)
+        line = txt.strip().splitlines()[-1] if txt.strip() else ""
+        row["solid"][k] = " PASS " in line
+        row.setdefault("solid_lines", {})[k] = line[:400]
+    # the requirement on every case
+    rj = os.path.join(d, "req_check.json")
+    rc, txt = run([sys.executable, "duet/tools/node_req_check.py", S_, "--drone", drone, "--out", rj])
+    rq = json.load(open(os.path.join(ROOT, rj))) if os.path.exists(os.path.join(ROOT, rj)) else {}
+    row["req"] = {f: x.get("index") for f, x in (rq.get("families") or {}).items()}
+    row["req_pass"] = bool(rq.get("passes"))
+    row["pullout"] = max((x["ratio"] for x in rq.get("sockets", [])), default=None)
+    if not rq:
+        row["req_err"] = txt[-600:]
+    # no grown solid in a sensor field
+    fj = os.path.join(d, "fields.json")
+    rc, txt = run([sys.executable, "duet/tools/node_room_fields.py", "overseer", part, "--pass", pas, "--build", work, "--mesh", drone,
+                   "--out", fj])
+    if os.path.exists(os.path.join(ROOT, fj)):
+        F = json.load(open(os.path.join(ROOT, fj)))["fields"]
+        row["fields_grown_mm3"] = round(sum(float(x) for f in F.values() for k, x in f.items() if k.endswith(".stl")), 2)
+        row["fields_room_mm3"] = round(sum(float(f.get("room_in_field_mm3", 0.0)) for f in F.values()), 2)
+    else:
+        row["fields_err"] = txt[-600:]
+    # each socket's bonded depth (node_skin_check), then the assembled landing v1 with those depths
+    sk = os.path.join(d, "skin_check.json")
+    rc, txt = run([sys.executable, "duet/tools/node_skin_check.py", S_, drone, "--out", sk])
+    ks = []
+    if os.path.exists(os.path.join(ROOT, sk)):
+        FR = json.load(open(os.path.join(work, "overseer_duet.frame.json")))
+        for r in json.load(open(os.path.join(ROOT, sk)))["sockets"]:
+            other = r["socket"].split()[-1].split("-")[-1]
+            fd = frame_depth(FR, part, other) or r["depth_mm"]
+            k = min(r["depth_mm"], r["L_full_mm"]) / fd
+            if abs(k - 1.0) > 0.005:
+                ks.append(f"{other}:{k:.3f}")
+    else:
+        row["skin_err"] = txt[-600:]
+    lab = row["run"].replace(pas + "_", "")
+    spec = f"{lab}={d}" + ("@" + ",".join(ks) if ks else "")
+    row["landing_spec"] = spec
+    rc, txt = run([sys.executable, "duet/tools/node_landing.py", "overseer", part, "--models", "v1", "--out", os.path.join(d, "landing_v1.json"),
+                   "--run", spec, "--base", work])
+    L1 = last_json(txt) or {}
+    row.update(land_v1_cm=L1.get("worst_cm"), land_v1_fail=L1.get("worst_fail"), land_v1_node_cm=L1.get("node_min_req_cm"), land_v1_rc=L1.get("rc"))
+    if not L1:
+        row["land_v1_err"] = txt[-600:]
+    if part == "B7":                       # the 30 cm dynamic landing of the front foot (counts as failing until the assembly passes)
+        rc, txt = run([sys.executable, "duet/tools/node_landing.py", "overseer", part, "--models", "l30", "--out", os.path.join(d, "landing30.json"),
+                       "--run", spec, "--base", work])
+        L2 = last_json(txt) or {}
+        row["l30"] = {k: L2.get(k) for k in ("worst_u", "passes", "worst_fail", "worst_case", "node_k_need", "node_k_socket", "node_passes")}
+        if not L2:
+            row["l30_err"] = txt[-600:]
+    row["ok"] = bool(all(row["solid"].values()) and row["req_pass"] and row.get("fields_grown_mm3", 1) == 0 and row.get("land_v1_rc") == 0
+                     and (row.get("land_v1_node_cm") is None or row["land_v1_node_cm"] >= 30.0))
+    return row
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--part", required=True)
+    ap.add_argument("--pass", dest="pas", required=True)
+    ap.add_argument("--scale", type=float, default=1.0)
+    ap.add_argument("--layout", default="", help="a nose layout (duet/tools/nose_layout.py letters); the pass is rq_<variant>_<layout>")
+    ap.add_argument("--minutes", type=float, default=335.0, help="the job's limit (the run list's minutes)")
+    ap.add_argument("--post-only", action="store_true", help="the checks on a committed run folder")
+    a = ap.parse_args()
+    os.chdir(ROOT)
+    part, pas = a.part, a.pas
+    if a.layout and not pas.endswith("_" + a.layout):
+        raise SystemExit(f"pass {pas} is not on layout {a.layout}")
+    tag = f"q{int(round(a.scale * 100))}"
+    d = os.path.join("duet/overseer/topo_runs", part, f"{pas}_{tag}")
+    work = os.path.join(ROOT, "duet/gh_runs/work", f"{part}_{pas}_{tag}")
+    os.makedirs(d, exist_ok=True); os.makedirs(work, exist_ok=True)
+    say(f"{part} {pas} {tag} on {NPROC} cores; layout {a.layout or 'as committed'}")
+    try:
+        import pypardiso  # noqa: F401
+        say("pypardiso here")
+    except ImportError:
+        say("no pypardiso: the engine's default solver")
+    build(work, a.layout, part, pas)
+    sd = os.path.join("duet/overseer/topo", pas, part)
+    if a.layout:                            # the layout's setup goes back with the result
+        shutil.copytree(sd, os.path.join(d, "setup"), dirs_exist_ok=True)
+        os.makedirs(os.path.join(d, "setup_pass"), exist_ok=True)
+        for f in glob.glob(os.path.join("duet/overseer/topo", pas, "*.json")):
+            shutil.copy(f, os.path.join(d, "setup_pass"))
+        if os.path.isdir(os.path.join(work, "layout")):
+            shutil.copytree(os.path.join(work, "layout"), os.path.join(d, "layout"), dirs_exist_ok=True)
+    js = json.load(open(os.path.join(sd, "setup.json")))
+    h = round(js["h"] * H_SCALE, 2)
+    gen = round((js["orig_mm3"] - js["rod_room"]["fixed_mm3"]) / 1000.0, 2)
+    if gen <= 0.5:                          # the fixed bodies outweigh the drawn node: offer the fixed bodies' 15 %
+        gen = round(0.15 * js["rod_room"]["fixed_mm3"] / 1000.0, 2)
+    g = round(a.scale * gen, 2)
+    sm = os.path.join(d, "summary.json")
+    if not a.post_only:
+        tl = max(1800, int(a.minutes * 60 - (time.time() - T0) - RESERVE_S))
+        say(f"h {h}, gen {gen} cm3 x {a.scale} = {g}, time limit {tl} s")
+        rc, _ = run([sys.executable, "duet/overseer/topo_run.py", part, "--pass", pas, "--h", h, "--tag", tag, "--gen-scale", a.scale,
+                     "--time-limit", tl, "--max-worst", "1.0"] + CAPS + ["--gen", g], capture=False)
+        say(f"topo_run rc {rc}")
+        for f in glob.glob(os.path.join(d, "*ck*.npz")) + glob.glob(os.path.join(d, f"{part}_view.stl")):
+            os.remove(f)
+    s = json.load(open(sm)) if os.path.exists(sm) else {}
+    say(f"run: mass {s.get('mass_drawn_g')} -> {s.get('mass_topo_g')} g, worst {s.get('worst_drawn')} -> {s.get('worst_topo')}, "
+        f"accepted {s.get('accepted')}")
+    row = post(part, pas, d, work, s)
+    row.update(h=h, gen_cm3=g, scale=a.scale, layout=a.layout or None, job_s=round(time.time() - T0))
+    json.dump(row, open(os.path.join(d, "post.json"), "w"), indent=1, default=float)
+    say("POST", json.dumps({k: row.get(k) for k in ("node", "run", "ok", "mass_g", "drawn_g", "req", "req_pass", "solid", "fields_grown_mm3",
+                                                     "land_v1_node_cm", "l30")}, default=float))
+
+
+if __name__ == "__main__":
+    main()
