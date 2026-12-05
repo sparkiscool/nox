@@ -3023,6 +3023,12 @@ def main(p=P, outdir=HERE, quiet=False):
     if V5:
         nn_ = lambda n: "node " + "+".join(next((g_ for g_ in p.get("MERGE", ()) if n in g_), [n]))   # merged bodies keep their pairs
         D.extra["contact_pairs"] = [["head mount", "Unitree L2", 250.0]] + [[nn_(cm["node"]), cm["name"], 60.0] for cm in cams_v5(p)]
+        names_ = {r["name"] for r in D.parts}
+        # V1's electronics models (V2, 5 Dec): V1's own Pi model has its cooler's base over the SoC, RAM and PMIC and its first fin
+        # in the Ethernet jack (821 mm3, as V1 draws it); the 4-in-1 sits inside the power board's keep-out
+        for a_, b_, v_ in (("Pi 5 + Active Cooler", "Pi 5 Active Cooler (fins and fan)", 900.0), ("power board keep-out", "power board", 6000.0)):
+            if a_ in names_ and b_ in names_:
+                D.extra["contact_pairs"].append([a_, b_, v_])
     else:
         D.extra["contact_pairs"] = [["camera rear", "rear camera plate", 900.0], ["core", "rear camera plate", 50.0],
                                     ["core", "camera rear", 40.0], ["head mount", "Unitree L2", 250.0],

@@ -192,8 +192,17 @@ def one(p, pas, max_s, tag="", gs=1.0, build=""):
     fl = ["--room-floor", "0"] if free else []
     run = lambda extra: subprocess.run(NICE + [sys.executable, os.path.join(HERE, "topo_run.py"), p, "--pass", pas] + fl + extra,
                                        cwd=ROOT, env=ENV, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode
+    def killed_wait(what, k):           # killed by the box's memory cgroup (other sessions' jobs grew): not a strike; wait, then again
+        log(f"{p} {pas}: {what} killed by the box's memory (try {k}); again once {peak_of(p, pas, free) * 1.15 + 1.0:.1f} GB is free")
+        time.sleep(120)
+        while avail_gb() < peak_of(p, pas, free) * 1.15 + 1.0 or disk_gb() < DISK_MIN_GB:
+            time.sleep(30)
     if smoke_of(p, pas, free) is None:
-        log(f"{p} {pas}: smoke{' (free)' if free else ''}"); rc = run(["--smoke"] + (["--tag", "free"] if free else [])); log(f"{p}: smoke rc {rc}")
+        for k in range(1, 4):
+            log(f"{p} {pas}: smoke{' (free)' if free else ''}"); rc = run(["--smoke"] + (["--tag", "free"] if free else [])); log(f"{p}: smoke rc {rc}")
+            if rc != -9 or k == 3:
+                break
+            killed_wait("smoke", k)
     s = smoke_of(p, pas, free)
     if s is None:
         log(f"{p}: no smoke, no full run"); return 1
@@ -212,7 +221,11 @@ def one(p, pas, max_s, tag="", gs=1.0, build=""):
     else:
         log(f"{p} {pas}: full run, time limit {tl} s (smoke {s.get('total_s')} s, peak {peak_of(p, pas, free)} GB)")
         ex = (["--tag", tag] if tag else []) + (["--gen-scale", str(gs)] if gs != 1.0 else [])
-        rc = run(["--time-limit", str(tl)] + ex); log(f"{p} {pas}: full rc {rc} {' '.join(ex)}")
+        for k in range(1, 4):
+            rc = run(["--time-limit", str(tl)] + ex); log(f"{p} {pas}: full rc {rc} {' '.join(ex)}")
+            if rc != -9 or k == 3:
+                break
+            killed_wait("full run", k)
         clean(d, keep_density=p.startswith("core"))
         hu = hurried(d, tl)
     if hu:                                     # the controller (4 Dec): a run that hurried or hit its wall-clock limit is rerun before it
