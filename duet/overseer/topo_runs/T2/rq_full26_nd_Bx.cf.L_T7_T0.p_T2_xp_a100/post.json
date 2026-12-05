@@ -1,0 +1,43 @@
+{
+ "node": "T2",
+ "run": "rq_full26_nd_Bx.cf.L_T7_T0.p_T2_xp_a100",
+ "mass_g": 4.45,
+ "drawn_g": 4.62,
+ "worst_drawn": 1.313,
+ "worst_topo": 1.06,
+ "accepted": false,
+ "solid": {
+  "solid_check_print": true,
+  "wall2_print": true,
+  "solid_check_mirror": false,
+  "wall2_mirror": false
+ },
+ "solid_lines": {
+  "solid_check_print": "duet/overseer/topo_runs/T2/rq_full26_nd_Bx.cf.L_T7_T0.p_T2_xp_a100/T2_print.stl PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [1542.2], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 2, 'ok': True}",
+  "wall2_print": "duet/overseer/topo_runs/T2/rq_full26_nd_Bx.cf.L_T7_T0.p_T2_xp_a100/T2_print.stl PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [1240.4], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 5, 'ok': True}",
+  "solid_check_mirror": "/home/runner/work/nox/nox/duet/gh_runs/work/T2_rq_full26_nd_Bx.cf.L_T7_T0.p_T2_xp_a100/T2_print_mirror.stl FAIL {'bodies_plain': 2, 'bodies_eroded': 1, 'eroded_volumes_mm3': [1534.3], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [{'kind': 'wall', 'thick_mm': 1.0, 'core_mm3': 2.27, 'at': [-23.5, 283.0, 3.8], 'span': [1.2, 0.9, 0.2]}], 'acute_edges': 3, 'ok': False}",
+  "wall2_mirror": "/home/runner/work/nox/nox/duet/gh_runs/work/T2_rq_full26_nd_Bx.cf.L_T7_T0.p_T2_xp_a100/T2_print_mirror.stl FAIL {'bodies_plain': 2, 'bodies_eroded': 2, 'eroded_volumes_mm3': [1239.3, 1.1], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [{'kind': 'wall', 'thick_mm': 1.22, 'core_mm3': 5.91, 'at': [-22.5, 282.0, 4.5], 'span': [1.8, 0.8, 0.6]}], 'acute_edges': 8, 'ok': False}"
+ },
+ "req": {
+  "landing": 0.144,
+  "hit": 0.169,
+  "handling": 1.06,
+  "thrust": 0.001
+ },
+ "req_pass": false,
+ "pullout": 0.194,
+ "fields_grown_mm3": 0.0,
+ "fields_room_mm3": 0.0,
+ "landing_spec": "a100=duet/overseer/topo_runs/T2/rq_full26_nd_Bx.cf.L_T7_T0.p_T2_xp_a100@B1:0.000,B2:0.000,RC:0.000,T1:0.000,T3:0.000",
+ "land_v1_cm": 0.0,
+ "land_v1_fail": "pullout_i: T2-T3",
+ "land_v1_node_cm": 0.0,
+ "land_v1_rc": 0,
+ "ok": false,
+ "h": 1.4,
+ "gen_cm3": 0.53,
+ "scale": 1.0,
+ "layout": "Bx.cf.L_T7_T0.p_T2_xp",
+ "run_cases": 62,
+ "job_s": 494
+}
