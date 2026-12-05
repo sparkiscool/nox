@@ -1,5 +1,5 @@
 {
- "title": "Conquest wheel layout (5 Dec night), basic shapes",
+ "title": "Conquest wheel layout (5 Dec, rework after Spark 1:07 to 1:11 PM), basic shapes",
  "params": {
   "gap": 105.0,
   "prop_D": 254.0,
@@ -9,18 +9,33 @@
   "cage_x": 328.0,
   "cage_y": 328.0,
   "cage_upper_z": 12.0,
-  "wheel_D": 200.0,
+  "cage_lower_z": -75.0,
+  "frame_top_bottom_z": [
+   19.0,
+   -82.0
+  ],
+  "wheel_D": 220.0,
   "wheel_width": 36.0,
   "wheel_axle": [
-   200.0,
-   357.0,
-   -75.0
+   34.0,
+   355.0,
+   -31.5
   ],
-  "wheel_inner_face_y": 339.0,
-  "stop_pad": 4.0,
-  "stop_gap": 4.0,
+  "wheel_inner_face_y": 337.0,
+  "axle_tube": "16 x 14 carbon",
+  "motor": "Pololu 25D HP 12 V 34:1 encoder (4844)",
+  "motor_axis": [
+   29.0,
+   -62.60064308016797
+  ],
+  "spur_ratio": 2.5,
+  "band_cut_x": [
+   -91.0,
+   159.0
+  ],
+  "axle_tie_y": 317.0,
   "fs3_optical_x": 338.0,
-  "battery_x": -226.6,
+  "battery_x": -189.0,
   "battery_z": [
    -42.0,
    6.0
@@ -30,22 +45,213 @@
    0,
    -28.0
   ],
-  "stand_leg": 127.0,
+  "stand_leg": 93.5,
   "omni_D": 40.0,
   "drive_clear_min": 10.0
  },
+ "wheel_size": {
+  "scan": [
+   {
+    "wheel_D": 200,
+    "inner_face_y": 325.0,
+    "nose_up_max_deg": 10.81,
+    "servo_deg": 88.0,
+    "over_top_mm": 49.5,
+    "under_bottom_mm": 49.5,
+    "span_y_mm": 722.0,
+    "mass_g": 2807.5,
+    "battery_x": -187.1
+   },
+   {
+    "wheel_D": 210,
+    "inner_face_y": 331.0,
+    "nose_up_max_deg": 11.54,
+    "servo_deg": 89.0,
+    "over_top_mm": 54.5,
+    "under_bottom_mm": 54.5,
+    "span_y_mm": 734.0,
+    "mass_g": 2826.4,
+    "battery_x": -188.0
+   },
+   {
+    "wheel_D": 220,
+    "inner_face_y": 337.0,
+    "nose_up_max_deg": 12.49,
+    "servo_deg": 91.0,
+    "over_top_mm": 59.5,
+    "under_bottom_mm": 59.5,
+    "span_y_mm": 746.0,
+    "mass_g": 2846.2,
+    "battery_x": -189.0
+   },
+   {
+    "wheel_D": 230,
+    "inner_face_y": 343.0,
+    "nose_up_max_deg": 13.24,
+    "servo_deg": 92.0,
+    "over_top_mm": 64.5,
+    "under_bottom_mm": 64.5,
+    "span_y_mm": 758.0,
+    "mass_g": 2867.0,
+    "battery_x": -190.0
+   },
+   {
+    "wheel_D": 240,
+    "inner_face_y": 349.0,
+    "nose_up_max_deg": 13.99,
+    "servo_deg": 93.0,
+    "over_top_mm": 69.5,
+    "under_bottom_mm": 69.5,
+    "span_y_mm": 770.0,
+    "mass_g": 2888.8,
+    "battery_x": -191.2
+   },
+   {
+    "wheel_D": 250,
+    "inner_face_y": 354.0,
+    "nose_up_max_deg": 15.0,
+    "servo_deg": 95.0,
+    "over_top_mm": 74.5,
+    "under_bottom_mm": 74.5,
+    "span_y_mm": 780.0,
+    "mass_g": 2911.3,
+    "battery_x": -192.4
+   },
+   {
+    "wheel_D": 260,
+    "inner_face_y": 360.0,
+    "nose_up_max_deg": 15.78,
+    "servo_deg": 96.0,
+    "over_top_mm": 79.5,
+    "under_bottom_mm": 79.5,
+    "span_y_mm": 792.0,
+    "mass_g": 2935.0,
+    "battery_x": -193.6
+   },
+   {
+    "wheel_D": 270,
+    "inner_face_y": 367.0,
+    "nose_up_max_deg": 16.57,
+    "servo_deg": 97.0,
+    "over_top_mm": 84.5,
+    "under_bottom_mm": 84.5,
+    "span_y_mm": 806.0,
+    "mass_g": 2959.8,
+    "battery_x": -195.0
+   },
+   {
+    "wheel_D": 280,
+    "inner_face_y": 373.0,
+    "nose_up_max_deg": 17.36,
+    "servo_deg": 98.0,
+    "over_top_mm": 89.5,
+    "under_bottom_mm": 89.5,
+    "span_y_mm": 818.0,
+    "mass_g": 2985.4,
+    "battery_x": -196.4
+   }
+  ],
+  "pick": {
+   "wheel_D": 220,
+   "inner_face_y": 337.0,
+   "nose_up_max_deg": 12.49,
+   "servo_deg": 91.0,
+   "over_top_mm": 59.5,
+   "under_bottom_mm": 59.5,
+   "span_y_mm": 746.0,
+   "mass_g": 2846.2,
+   "battery_x": -189.0
+  },
+  "bigger_wheel_cost": [
+   {
+    "wheel_D": 240,
+    "axle_back_mm": 19.0,
+    "or_inner_face_y": 349.0
+   },
+   {
+    "wheel_D": 260,
+    "axle_back_mm": null,
+    "or_inner_face_y": 360.0
+   },
+   {
+    "wheel_D": 280,
+    "axle_back_mm": null,
+    "or_inner_face_y": 373.0
+   }
+  ],
+  "rule": "smallest over 200 that stands 20 proud top and bottom and keeps the 12.4 deg nose-up range, at the axle spot (DEFAULT)",
+  "tag": "C/E"
+ },
+ "mount": {
+  "candidates": [
+   {
+    "name": "through-axle",
+    "wash_mm": 10.5,
+    "clears_wash": true,
+    "mass_g": 74.2,
+    "sag_mm": 1.76,
+    "root_stress_mpa": 28.8,
+    "parts": 1,
+    "joints": "one clamp in the core",
+    "load": "wheel to axle to core",
+    "note": "one straight tube, both wheels' moments meet in the tube itself",
+    "tag": "C wash on shapes, E mass, sag, stress"
+   },
+   {
+    "name": "stub axles",
+    "wash_mm": 10.5,
+    "clears_wash": true,
+    "mass_g": 106.9,
+    "sag_mm": 1.76,
+    "root_stress_mpa": 28.8,
+    "parts": 4,
+    "joints": "two moment clamps in the housing",
+    "load": "wheel to stub to a clamp in the housing",
+    "note": "same tube, but each root clamp carries the full wheel moment into the printed housing",
+    "tag": "C wash on shapes, E mass, sag, stress"
+   },
+   {
+    "name": "fork off the band",
+    "wash_mm": -4.4,
+    "clears_wash": false,
+    "mass_g": 191.9,
+    "sag_mm": null,
+    "root_stress_mpa": null,
+    "parts": 6,
+    "joints": "band nodes beside the wheel, fork pivot",
+    "load": "wheel to fork to band to cage diagonals to core",
+    "note": "loads the cage's nodes; needs the band beside the wheel; the bridge over the tyre sits in the inflow",
+    "tag": "C wash on shapes, E mass, sag, stress"
+   },
+   {
+    "name": "A-frame",
+    "wash_mm": 15.5,
+    "clears_wash": true,
+    "mass_g": 65.2,
+    "sag_mm": 0.09,
+    "root_stress_mpa": 3.2,
+    "parts": 6,
+    "joints": "four root sockets, two hub carriers",
+    "load": "wheel to two struts to core",
+    "note": "stiffest in the vertical plane, but fore-aft (drive and braking) loads bend the struts sideways: needs a third strut",
+    "tag": "C wash on shapes, E mass, sag, stress"
+   }
+  ],
+  "pick": "through-axle",
+  "why": "clears the wash with the fewest parts: one straight tube, one clamp in the core"
+ },
  "checks": {
   "mass_g": {
-   "value": 2569.9,
+   "value": 2846.2,
    "tag": "C/E"
   },
   "cg_mm": {
    "value": [
-    0.0,
-    0.0,
-    -29.16
+    -0.0,
+    0.03,
+    -29.24
    ],
-   "off_thrust_axis": 0.0,
+   "off_thrust_axis": 0.03,
    "tag": "C/E",
    "rule": "3 mm (DEFAULT)",
    "note": "battery x set by the balance"
@@ -58,8 +264,10 @@
    ],
    "nearest_mm": {
     "cage": 11.6,
-    "electronics": 34.6,
-    "frame": 17.1,
+    "core housing": 11.1,
+    "electronics": 17.2,
+    "frame": 42.0,
+    "axle": 10.5,
     "arm 1": -127.0,
     "motor 1": -122.5,
     "arm 2": -127.0,
@@ -70,43 +278,54 @@
     "motor 4": -122.5,
     "FS3 lidar": 45.1,
     "battery": 25.9,
-    "wheel left": 18.8,
-    "wheel drive left": 15.6,
-    "wheel stop left": 14.9,
-    "wheel right": 18.8,
-    "wheel drive right": 15.6,
-    "wheel stop right": 14.9,
-    "stand servo": 74.9,
-    "stand legs": 73.1,
-    "omni wheel": 78.1,
-    "stand legs (drive)": 73.1,
-    "omni wheel (drive)": 167.2
+    "wheel left": 10.6,
+    "wheel drive left": 31.0,
+    "wheel right": 10.6,
+    "wheel drive right": 31.2,
+    "stand servo": 56.1,
+    "stand bracket": 59.1,
+    "stand link": 59.6,
+    "stand legs": 74.6,
+    "omni wheel": 83.1,
+    "stand link (drive)": 59.6,
+    "stand legs (drive)": 64.1,
+    "omni wheel (drive)": 145.3
    },
    "margin_rule": 10.0,
    "tag": "C on the drawn shapes, E wash model",
    "how": "each body's surface points against every prop's keep-out at their height: the disc in plan or the inflow tube above and slipstream below, whichever is wider",
    "inside_margin": []
   },
-  "wheel_wash_clear_mm": {
-   "value": 18.8,
+  "wheel_set_wash_mm": {
+   "wheel": 10.6,
+   "drive": 31.0,
+   "axle": 10.5,
+   "axle_front_edge_behind_front_disc_mm": 10.5,
+   "motor_front_edge_behind_front_disc_mm": 11.0,
+   "plan_only_drive_and_axle": 10.5,
    "tag": "C/E"
   },
-  "wheel_at_stop": {
-   "plan_to_tip_circle_mm": 28.5,
-   "to_swept_disc_mm": 28.5,
-   "outside_wash_mm": 14.8,
-   "stop_gap_mm": 4.0,
-   "tag": "C/E"
-  },
-  "wheel_to_cage_mm": {
-   "value": 4.1,
+  "cage_first": {
+   "directions": 600,
+   "failing": 0,
+   "worst_margin_mm": 7.0,
+   "worst_body": "wheel drive right",
+   "worst_dir": [
+    -0.018,
+    -1.0,
+    0.012
+   ],
+   "fails": [],
+   "rule": "a guard 3 mm (DEFAULT) ahead of everything else, the FS3 excepted on its view side",
    "tag": "C"
   },
   "battery_gaps_mm": {
-   "to_stand_servo": 6.4,
-   "to_electronics": 82.6,
-   "tag": "C"
+   "to_stand_bracket": 40.0,
+   "to_housing": 50.0,
+   "tag": "C",
+   "to_stand_servo": 18.0
   },
+  "stand_load_path": "landing on the flat stop: omni wheel, legs (vertical, so no turning moment), 6 mm pivot shaft, two bearings, printed bracket, frame spar into the core; a forward rock goes into the hard stop, a rearward one into the torsion springs; the servo's slotted link carries nothing then",
   "fs3": {
    "optical_centre": [
     338.0,
@@ -116,37 +335,52 @@
    "drone_ahead_of_view_plane_mm": -3.0,
    "tag": "C",
    "note": "negative: the whole drone is behind the 180 deg view plane"
+  },
+  "housing_holds_electronics": true,
+  "axle_clears_electronics_mm": 6.0,
+  "protrusion_mm": {
+   "over_frame_top": 59.5,
+   "under_frame_bottom": 59.5,
+   "tag": "C"
+  },
+  "drive": {
+   "wheel_rpm_no_load": 120.0,
+   "speed_no_load_m_s": 1.38,
+   "wheel_torque_20deg_N_m": 0.53,
+   "gearbox_torque_20deg_N_m": 0.21,
+   "gearbox_continuous_limit_N_m": 0.39,
+   "tag": "C from P (Pololu 4844) and E (mass)"
   }
  },
  "span": {
   "flight": {
    "x": 675.9,
-   "y": 750.0,
-   "z": 226.9,
+   "y": 746.0,
+   "z": 220.0,
    "lo": [
     -334.9,
-    -375.0,
-    -175.0
+    -373.0,
+    -141.5
    ],
    "hi": [
     341.0,
-    375.0,
-    51.9
+    373.0,
+    78.5
    ]
   },
   "drive": {
-   "x": 789.5,
-   "y": 750.0,
-   "z": 224.1,
+   "x": 755.6,
+   "y": 746.0,
+   "z": 223.6,
    "lo": [
-    -656.1,
-    -375.0,
-    0.0
+    -450.8,
+    -373.0,
+    -0.6
    ],
    "hi": [
-    133.5,
-    375.0,
-    224.1
+    304.8,
+    373.0,
+    223.0
    ]
   }
  },
@@ -157,22 +391,24 @@
    "note": "props level on the two wheels and the omni wheel; the leg is vertical, so the load goes into the pivot and its hard stop, not the servo"
   },
   "drive_max": {
-   "leg_deg": 95.0,
-   "pitch_deg": 12.36,
-   "body_clear_mm": 11.7,
-   "leg_to_cage_mm": 5.6,
-   "omni_to_cage_mm": 87.5,
-   "stable": true
+   "leg_deg": 91.0,
+   "pitch_deg": 12.49,
+   "body_clear_mm": 10.2,
+   "leg_to_cage_mm": 6.7,
+   "omni_to_cage_mm": 55.3,
+   "stable": true,
+   "cg_ahead_of_omni_mm": 396.5,
+   "cg_behind_axle_mm": 33.7
   },
   "nose_up_range_deg": [
    0.0,
-   12.36
+   12.49
   ],
   "servo_range_deg": [
    0.0,
-   95.0
+   91.0
   ],
-  "weight_on_stand_flat_pct": 39.1,
+  "weight_on_stand_flat_pct": 9.8,
   "tag": "C"
  },
  "masses": [
@@ -340,21 +576,21 @@
    "name": "electronics (FC, 4-in-1 ESC, Pi 5, GMSL HAT, buck, UBEC, RX, wiring)",
    "g": 266.5,
    "cg": [
-    -15.0,
+    139.0,
     0.0,
     -22.0
    ],
    "tag": "C/E (core_b's list)"
   },
   {
-   "name": "core housing (printed)",
-   "g": 120.0,
+   "name": "core housing (printed PETG box, 2.0 walls)",
+   "g": 263.9,
    "cg": [
-    -15.0,
+    82.0,
     0.0,
-    -22.0
+    -29.0
    ],
-   "tag": "E"
+   "tag": "C/E (area x 2.0)"
   },
   {
    "name": "FS3 lidar",
@@ -380,7 +616,7 @@
    "name": "battery (Zeee 4S 5200)",
    "g": 475.0,
    "cg": [
-    -226.6,
+    -189.0,
     0.0,
     -18.0
    ],
@@ -388,121 +624,161 @@
   },
   {
    "name": "frame tubes",
-   "g": 71.8,
+   "g": 26.7,
    "cg": [
-    -1.4,
+    -1.2,
     0.0,
-    -35.3
+    -27.5
    ],
    "tag": "C"
   },
   {
    "name": "cage tubes",
-   "g": 235.0,
+   "g": 183.6,
    "cg": [
-    28.7,
-    0.0,
-    -17.4
+    -7.6,
+    -0.0,
+    -21.5
    ],
    "tag": "C"
   },
   {
    "name": "cage nodes",
-   "g": 328.0,
+   "g": 216.0,
    "cg": [
-    41.7,
+    -23.6,
     0.0,
-    -14.4
+    -25.5
    ],
    "tag": "E (8 g a node)"
   },
   {
+   "name": "axle (16 x 14 carbon tube)",
+   "g": 53.8,
+   "cg": [
+    34.0,
+    0.0,
+    -31.5
+   ],
+   "tag": "C"
+  },
+  {
+   "name": "axle clamp in the core",
+   "g": 20.0,
+   "cg": [
+    34.0,
+    0.0,
+    -31.5
+   ],
+   "tag": "E"
+  },
+  {
    "name": "wheel left (foaming TPU)",
-   "g": 90.0,
+   "g": 108.9,
    "cg": [
-    200.0,
-    357.0,
-    -75.0
+    34.0,
+    355.0,
+    -31.5
    ],
-   "tag": "E"
+   "tag": "E (area-scaled)"
   },
   {
-   "name": "wheel drive left (gearmotor, ring gear, axle, two bearings, hub)",
-   "g": 50.0,
+   "name": "wheel motor left (Pololu 25D 34:1 HP 12 V, encoder)",
+   "g": 110.0,
    "cg": [
-    210.0,
-    349.0,
-    -83.0
+    29.0,
+    290.0,
+    -62.6
    ],
-   "tag": "E"
+   "tag": "P (95 to 110)"
   },
   {
-   "name": "wheel stop left",
-   "g": 6.0,
+   "name": "wheel gears, bearing hub and motor clamp left",
+   "g": 35.0,
    "cg": [
-    200.0,
+    32.0,
     332.0,
-    2.0
+    -39.5
    ],
    "tag": "E"
   },
   {
    "name": "wheel right (foaming TPU)",
-   "g": 90.0,
+   "g": 108.9,
    "cg": [
-    200.0,
-    -357.0,
-    -75.0
+    34.0,
+    -355.0,
+    -31.5
+   ],
+   "tag": "E (area-scaled)"
+  },
+  {
+   "name": "wheel motor right (Pololu 25D 34:1 HP 12 V, encoder)",
+   "g": 110.0,
+   "cg": [
+    29.0,
+    -290.0,
+    -62.6
+   ],
+   "tag": "P (95 to 110)"
+  },
+  {
+   "name": "wheel gears, bearing hub and motor clamp right",
+   "g": 35.0,
+   "cg": [
+    32.0,
+    -332.0,
+    -39.5
    ],
    "tag": "E"
   },
   {
-   "name": "wheel drive right (gearmotor, ring gear, axle, two bearings, hub)",
+   "name": "stand servo, horn and mount",
    "g": 50.0,
    "cg": [
-    210.0,
-    -349.0,
-    -83.0
-   ],
-   "tag": "E"
-  },
-  {
-   "name": "wheel stop right",
-   "g": 6.0,
-   "cg": [
-    200.0,
-    -332.0,
-    2.0
-   ],
-   "tag": "E"
-  },
-  {
-   "name": "stand servo and mount",
-   "g": 45.0,
-   "cg": [
-    -312.0,
+    -286.0,
     0.0,
-    -25.0
+    -14.0
+   ],
+   "tag": "E"
+  },
+  {
+   "name": "stand bracket, shaft, two bearings, springs, stop",
+   "g": 40.0,
+   "cg": [
+    -310.0,
+    0.0,
+    -36.0
+   ],
+   "tag": "E"
+  },
+  {
+   "name": "stand slotted link",
+   "g": 4.0,
+   "cg": [
+    -299.0,
+    22.0,
+    -7.0
    ],
    "tag": "E"
   },
   {
    "name": "stand legs and pins",
-   "g": 17.1,
+   "g": 14.5,
    "cg": [
     -312.0,
     0.0,
-    -91.5
+    -74.8
    ],
    "tag": "C/E"
   },
   {
-   "name": "omni wheel",
-   "g": 20.0,
+   "name": "omni wheel (hub and eight rollers)",
+   "g": 25.0,
    "cg": [
     -312.0,
     0.0,
-    -155.0
+    -121.5
    ],
    "tag": "E"
   }
@@ -510,16 +786,19 @@
  "meshes": {
   "cage": "duet/conquest/layout_wheels/meshes/cage.stl",
   "frame": "duet/conquest/layout_wheels/meshes/frame.stl",
+  "core_housing": "duet/conquest/layout_wheels/meshes/core_housing.stl",
   "electronics": "duet/conquest/layout_wheels/meshes/electronics.stl",
   "fs3": "duet/conquest/layout_wheels/meshes/fs3.stl",
   "battery": "duet/conquest/layout_wheels/meshes/battery.stl",
   "motor": "duet/conquest/layout_wheels/meshes/motor.stl",
   "arm": "duet/conquest/layout_wheels/meshes/arm.stl",
+  "axle": "duet/conquest/layout_wheels/meshes/axle.stl",
   "wheel": "duet/conquest/layout_wheels/meshes/wheel.stl",
   "wheel_drive_left": "duet/conquest/layout_wheels/meshes/wheel_drive_left.stl",
   "wheel_drive_right": "duet/conquest/layout_wheels/meshes/wheel_drive_right.stl",
-  "wheel_stop": "duet/conquest/layout_wheels/meshes/wheel_stop.stl",
   "stand_servo": "duet/conquest/layout_wheels/meshes/stand_servo.stl",
+  "stand_bracket": "duet/conquest/layout_wheels/meshes/stand_bracket.stl",
+  "stand_link": "duet/conquest/layout_wheels/meshes/stand_link.stl",
   "stand_legs": "duet/conquest/layout_wheels/meshes/stand_legs.stl",
   "omni": "duet/conquest/layout_wheels/meshes/omni.stl",
   "prop_disc": "duet/conquest/layout_wheels/meshes/prop_disc.stl"
@@ -527,22 +806,29 @@
  "solid_check": {
   "cage": {
    "passed": true,
-   "pitch": 1.49,
-   "out": "PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [281896.8], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 0, 'ok': True}",
+   "pitch": 1.32,
+   "out": "PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [213995.9], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 0, 'ok': True}",
    "watertight": true,
-   "faces": 22462
+   "faces": 14702
   },
   "frame": {
    "passed": true,
-   "pitch": 1.28,
-   "out": "PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [681192.7], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 0, 'ok': True}",
+   "pitch": 1.0,
+   "out": "PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [533272.0], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 0, 'ok': True}",
    "watertight": true,
-   "faces": 564
+   "faces": 222
+  },
+  "core_housing": {
+   "passed": true,
+   "pitch": 0.33,
+   "out": "PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [1672493.0], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 0, 'ok': True}",
+   "watertight": true,
+   "faces": 12
   },
   "electronics": {
    "passed": true,
    "pitch": 0.25,
-   "out": "PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [781300.1], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 0, 'ok': True}",
+   "out": "PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [786664.1], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 0, 'ok': True}",
    "watertight": true,
    "faces": 12
   },
@@ -574,54 +860,68 @@
    "watertight": true,
    "faces": 48
   },
+  "axle": {
+   "passed": true,
+   "pitch": 0.25,
+   "out": "PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [118989.0], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 0, 'ok': True}",
+   "watertight": true,
+   "faces": 112
+  },
   "wheel": {
    "passed": true,
-   "pitch": 0.3,
-   "out": "PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [1047212.5], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 0, 'ok': True}",
+   "pitch": 0.33,
+   "out": "PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [1289120.4], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 0, 'ok': True}",
    "watertight": true,
    "faces": 112
   },
   "wheel_drive_left": {
    "passed": true,
    "pitch": 0.25,
-   "out": "PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [17670.1], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 0, 'ok': True}",
+   "out": "PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [64501.0], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 0, 'ok': True}",
    "watertight": true,
-   "faces": 386
+   "faces": 558
   },
   "wheel_drive_right": {
    "passed": true,
    "pitch": 0.25,
-   "out": "PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [17670.1], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 0, 'ok': True}",
+   "out": "PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [64501.0], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 0, 'ok': True}",
    "watertight": true,
-   "faces": 386
-  },
-  "wheel_stop": {
-   "passed": true,
-   "pitch": 0.25,
-   "out": "PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [9973.1], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 0, 'ok': True}",
-   "watertight": true,
-   "faces": 12
+   "faces": 566
   },
   "stand_servo": {
    "passed": true,
    "pitch": 0.25,
-   "out": "PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [32074.4], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 0, 'ok': True}",
+   "out": "PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [30013.4], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 0, 'ok': True}",
    "watertight": true,
-   "faces": 20
+   "faces": 142
+  },
+  "stand_bracket": {
+   "passed": true,
+   "pitch": 0.25,
+   "out": "PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [18815.6], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 0, 'ok': True}",
+   "watertight": true,
+   "faces": 760
+  },
+  "stand_link": {
+   "passed": true,
+   "pitch": 0.25,
+   "out": "PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [245.4], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 0, 'ok': True}",
+   "watertight": true,
+   "faces": 756
   },
   "stand_legs": {
    "passed": true,
    "pitch": 0.25,
-   "out": "PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [5274.9], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 0, 'ok': True}",
+   "out": "PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [3754.9], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 0, 'ok': True}",
    "watertight": true,
-   "faces": 184
+   "faces": 168
   },
   "omni": {
    "passed": true,
    "pitch": 0.25,
-   "out": "PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [16704.0], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 0, 'ok': True}",
+   "out": "PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [7174.1], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 0, 'ok': True}",
    "watertight": true,
-   "faces": 112
+   "faces": 896
   },
   "prop_disc": {
    "passed": true,
@@ -634,224 +934,280 @@
  "pictures": {
   "flight": "duet/conquest/layout_wheels/pics/flight.png",
   "plan": "duet/conquest/layout_wheels/pics/plan.png",
-  "drive": "duet/conquest/layout_wheels/pics/drive.png"
+  "section": "duet/conquest/layout_wheels/pics/section.png",
+  "drive": "duet/conquest/layout_wheels/pics/drive.png",
+  "candidates": "duet/conquest/layout_wheels/pics/candidates.png"
  },
  "sweep": [
   {
    "leg_deg": 0.0,
    "pitch_deg": -0.0,
-   "body_clear_mm": 64.0,
+   "body_clear_mm": 59.6,
    "leg_to_cage_mm": 14.6,
-   "omni_to_cage_mm": 117.9,
-   "stable": true
+   "omni_to_cage_mm": 84.7,
+   "stable": true,
+   "cg_ahead_of_omni_mm": 312.0,
+   "cg_behind_axle_mm": 34.0
   },
   {
    "leg_deg": 5.0,
-   "pitch_deg": 0.05,
-   "body_clear_mm": 64.0,
+   "pitch_deg": 0.06,
+   "body_clear_mm": 59.7,
    "leg_to_cage_mm": 14.6,
-   "omni_to_cage_mm": 116.6,
-   "stable": true
+   "omni_to_cage_mm": 83.4,
+   "stable": true,
+   "cg_ahead_of_omni_mm": 320.1,
+   "cg_behind_axle_mm": 34.0
   },
   {
    "leg_deg": 10.0,
-   "pitch_deg": 0.21,
-   "body_clear_mm": 64.2,
+   "pitch_deg": 0.22,
+   "body_clear_mm": 60.1,
    "leg_to_cage_mm": 14.6,
-   "omni_to_cage_mm": 115.2,
-   "stable": true
+   "omni_to_cage_mm": 82.1,
+   "stable": true,
+   "cg_ahead_of_omni_mm": 327.9,
+   "cg_behind_axle_mm": 34.0
   },
   {
    "leg_deg": 15.0,
-   "pitch_deg": 0.46,
-   "body_clear_mm": 64.4,
+   "pitch_deg": 0.49,
+   "body_clear_mm": 60.7,
    "leg_to_cage_mm": 14.6,
-   "omni_to_cage_mm": 113.7,
-   "stable": true
+   "omni_to_cage_mm": 80.6,
+   "stable": true,
+   "cg_ahead_of_omni_mm": 335.4,
+   "cg_behind_axle_mm": 34.0
   },
   {
    "leg_deg": 20.0,
-   "pitch_deg": 0.79,
-   "body_clear_mm": 64.6,
+   "pitch_deg": 0.86,
+   "body_clear_mm": 61.5,
    "leg_to_cage_mm": 14.6,
-   "omni_to_cage_mm": 112.2,
-   "stable": true
+   "omni_to_cage_mm": 79.1,
+   "stable": true,
+   "cg_ahead_of_omni_mm": 342.6,
+   "cg_behind_axle_mm": 34.0
   },
   {
    "leg_deg": 25.0,
-   "pitch_deg": 1.21,
-   "body_clear_mm": 65.0,
+   "pitch_deg": 1.31,
+   "body_clear_mm": 62.4,
    "leg_to_cage_mm": 14.6,
-   "omni_to_cage_mm": 110.5,
-   "stable": true
+   "omni_to_cage_mm": 77.5,
+   "stable": true,
+   "cg_ahead_of_omni_mm": 349.5,
+   "cg_behind_axle_mm": 34.0
   },
   {
    "leg_deg": 30.0,
-   "pitch_deg": 1.7,
-   "body_clear_mm": 65.3,
+   "pitch_deg": 1.83,
+   "body_clear_mm": 62.5,
    "leg_to_cage_mm": 14.6,
-   "omni_to_cage_mm": 108.8,
-   "stable": true
+   "omni_to_cage_mm": 75.9,
+   "stable": true,
+   "cg_ahead_of_omni_mm": 356.0,
+   "cg_behind_axle_mm": 34.1
   },
   {
    "leg_deg": 35.0,
-   "pitch_deg": 2.25,
-   "body_clear_mm": 65.8,
+   "pitch_deg": 2.43,
+   "body_clear_mm": 61.2,
    "leg_to_cage_mm": 14.6,
-   "omni_to_cage_mm": 107.1,
-   "stable": true
+   "omni_to_cage_mm": 74.2,
+   "stable": true,
+   "cg_ahead_of_omni_mm": 362.1,
+   "cg_behind_axle_mm": 34.1
   },
   {
    "leg_deg": 40.0,
-   "pitch_deg": 2.88,
-   "body_clear_mm": 66.0,
+   "pitch_deg": 3.1,
+   "body_clear_mm": 59.8,
    "leg_to_cage_mm": 14.6,
-   "omni_to_cage_mm": 105.3,
-   "stable": true
+   "omni_to_cage_mm": 72.4,
+   "stable": true,
+   "cg_ahead_of_omni_mm": 367.7,
+   "cg_behind_axle_mm": 34.1
   },
   {
    "leg_deg": 45.0,
-   "pitch_deg": 3.55,
-   "body_clear_mm": 66.1,
+   "pitch_deg": 3.83,
+   "body_clear_mm": 58.2,
    "leg_to_cage_mm": 14.5,
-   "omni_to_cage_mm": 103.6,
-   "stable": true
+   "omni_to_cage_mm": 70.7,
+   "stable": true,
+   "cg_ahead_of_omni_mm": 372.9,
+   "cg_behind_axle_mm": 34.1
   },
   {
    "leg_deg": 50.0,
-   "pitch_deg": 4.28,
-   "body_clear_mm": 66.1,
+   "pitch_deg": 4.61,
+   "body_clear_mm": 56.6,
    "leg_to_cage_mm": 14.2,
-   "omni_to_cage_mm": 101.8,
-   "stable": true
+   "omni_to_cage_mm": 68.9,
+   "stable": true,
+   "cg_ahead_of_omni_mm": 377.6,
+   "cg_behind_axle_mm": 34.1
   },
   {
    "leg_deg": 55.0,
-   "pitch_deg": 5.05,
-   "body_clear_mm": 66.1,
+   "pitch_deg": 5.44,
+   "body_clear_mm": 53.4,
    "leg_to_cage_mm": 13.8,
-   "omni_to_cage_mm": 100.0,
-   "stable": true
+   "omni_to_cage_mm": 67.1,
+   "stable": true,
+   "cg_ahead_of_omni_mm": 381.9,
+   "cg_behind_axle_mm": 34.1
   },
   {
    "leg_deg": 60.0,
-   "pitch_deg": 5.87,
-   "body_clear_mm": 66.2,
+   "pitch_deg": 6.32,
+   "body_clear_mm": 48.0,
    "leg_to_cage_mm": 13.3,
-   "omni_to_cage_mm": 98.2,
-   "stable": true
+   "omni_to_cage_mm": 65.3,
+   "stable": true,
+   "cg_ahead_of_omni_mm": 385.6,
+   "cg_behind_axle_mm": 34.0
   },
   {
    "leg_deg": 65.0,
-   "pitch_deg": 6.72,
-   "body_clear_mm": 62.6,
+   "pitch_deg": 7.24,
+   "body_clear_mm": 42.3,
    "leg_to_cage_mm": 12.5,
-   "omni_to_cage_mm": 96.4,
-   "stable": true
+   "omni_to_cage_mm": 63.5,
+   "stable": true,
+   "cg_ahead_of_omni_mm": 388.8,
+   "cg_behind_axle_mm": 34.0
   },
   {
    "leg_deg": 70.0,
-   "pitch_deg": 7.6,
-   "body_clear_mm": 54.7,
+   "pitch_deg": 8.19,
+   "body_clear_mm": 36.4,
    "leg_to_cage_mm": 11.7,
-   "omni_to_cage_mm": 94.7,
-   "stable": true
+   "omni_to_cage_mm": 61.8,
+   "stable": true,
+   "cg_ahead_of_omni_mm": 391.4,
+   "cg_behind_axle_mm": 34.0
   },
   {
    "leg_deg": 75.0,
-   "pitch_deg": 8.51,
-   "body_clear_mm": 46.4,
+   "pitch_deg": 9.17,
+   "body_clear_mm": 30.4,
    "leg_to_cage_mm": 10.7,
-   "omni_to_cage_mm": 93.1,
-   "stable": true
+   "omni_to_cage_mm": 60.1,
+   "stable": true,
+   "cg_ahead_of_omni_mm": 393.5,
+   "cg_behind_axle_mm": 33.9
   },
   {
    "leg_deg": 80.0,
-   "pitch_deg": 9.45,
-   "body_clear_mm": 38.0,
+   "pitch_deg": 10.19,
+   "body_clear_mm": 24.2,
    "leg_to_cage_mm": 9.6,
-   "omni_to_cage_mm": 91.6,
-   "stable": true
+   "omni_to_cage_mm": 58.5,
+   "stable": true,
+   "cg_ahead_of_omni_mm": 395.1,
+   "cg_behind_axle_mm": 33.9
   },
   {
    "leg_deg": 85.0,
-   "pitch_deg": 10.41,
-   "body_clear_mm": 29.3,
+   "pitch_deg": 11.22,
+   "body_clear_mm": 17.9,
    "leg_to_cage_mm": 8.3,
-   "omni_to_cage_mm": 90.1,
-   "stable": true
+   "omni_to_cage_mm": 57.0,
+   "stable": true,
+   "cg_ahead_of_omni_mm": 396.1,
+   "cg_behind_axle_mm": 33.8
   },
   {
    "leg_deg": 90.0,
-   "pitch_deg": 11.38,
-   "body_clear_mm": 20.5,
+   "pitch_deg": 12.27,
+   "body_clear_mm": 11.5,
    "leg_to_cage_mm": 7.0,
-   "omni_to_cage_mm": 88.8,
-   "stable": true
+   "omni_to_cage_mm": 55.6,
+   "stable": true,
+   "cg_ahead_of_omni_mm": 396.5,
+   "cg_behind_axle_mm": 33.7
   },
   {
    "leg_deg": 95.0,
-   "pitch_deg": 12.36,
-   "body_clear_mm": 11.7,
+   "pitch_deg": 13.34,
+   "body_clear_mm": 5.0,
    "leg_to_cage_mm": 5.6,
-   "omni_to_cage_mm": 87.5,
-   "stable": true
+   "omni_to_cage_mm": 54.3,
+   "stable": true,
+   "cg_ahead_of_omni_mm": 396.4,
+   "cg_behind_axle_mm": 33.6
   },
   {
    "leg_deg": 100.0,
-   "pitch_deg": 13.36,
-   "body_clear_mm": 2.8,
+   "pitch_deg": 14.42,
+   "body_clear_mm": -1.5,
    "leg_to_cage_mm": 4.0,
-   "omni_to_cage_mm": 86.4,
-   "stable": true
+   "omni_to_cage_mm": 53.1,
+   "stable": true,
+   "cg_ahead_of_omni_mm": 395.7,
+   "cg_behind_axle_mm": 33.5
   },
   {
    "leg_deg": 105.0,
-   "pitch_deg": 14.36,
-   "body_clear_mm": -6.2,
+   "pitch_deg": 15.51,
+   "body_clear_mm": -8.0,
    "leg_to_cage_mm": 2.4,
-   "omni_to_cage_mm": 83.8,
-   "stable": true
+   "omni_to_cage_mm": 52.2,
+   "stable": true,
+   "cg_ahead_of_omni_mm": 394.5,
+   "cg_behind_axle_mm": 33.4
   },
   {
    "leg_deg": 110.0,
-   "pitch_deg": 15.36,
-   "body_clear_mm": -15.1,
+   "pitch_deg": 16.61,
+   "body_clear_mm": -14.5,
    "leg_to_cage_mm": 0.7,
-   "omni_to_cage_mm": 80.4,
-   "stable": true
+   "omni_to_cage_mm": 49.1,
+   "stable": true,
+   "cg_ahead_of_omni_mm": 392.7,
+   "cg_behind_axle_mm": 33.2
   },
   {
    "leg_deg": 115.0,
-   "pitch_deg": 16.36,
-   "body_clear_mm": -24.0,
+   "pitch_deg": 17.7,
+   "body_clear_mm": -20.9,
    "leg_to_cage_mm": -1.0,
-   "omni_to_cage_mm": 77.0,
-   "stable": true
+   "omni_to_cage_mm": 45.7,
+   "stable": true,
+   "cg_ahead_of_omni_mm": 390.3,
+   "cg_behind_axle_mm": 33.1
   },
   {
    "leg_deg": 120.0,
-   "pitch_deg": 17.35,
-   "body_clear_mm": -32.7,
+   "pitch_deg": 18.8,
+   "body_clear_mm": -27.3,
    "leg_to_cage_mm": -2.7,
-   "omni_to_cage_mm": 73.9,
-   "stable": true
+   "omni_to_cage_mm": 42.3,
+   "stable": true,
+   "cg_ahead_of_omni_mm": 387.5,
+   "cg_behind_axle_mm": 32.9
   },
   {
    "leg_deg": 125.0,
-   "pitch_deg": 18.33,
-   "body_clear_mm": -41.4,
+   "pitch_deg": 19.88,
+   "body_clear_mm": -33.6,
    "leg_to_cage_mm": -4.5,
-   "omni_to_cage_mm": 71.0,
-   "stable": true
+   "omni_to_cage_mm": 39.1,
+   "stable": true,
+   "cg_ahead_of_omni_mm": 384.1,
+   "cg_behind_axle_mm": 32.7
   },
   {
    "leg_deg": 130.0,
-   "pitch_deg": 19.3,
-   "body_clear_mm": -49.9,
+   "pitch_deg": 20.96,
+   "body_clear_mm": -39.8,
    "leg_to_cage_mm": -5.7,
-   "omni_to_cage_mm": 68.3,
-   "stable": true
+   "omni_to_cage_mm": 36.1,
+   "stable": true,
+   "cg_ahead_of_omni_mm": 380.2,
+   "cg_behind_axle_mm": 32.6
   }
  ]
 }

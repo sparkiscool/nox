@@ -1,0 +1,216 @@
+{
+ "key": "rearstop",
+ "name": "pack rear stop",
+ "material": "PCTG",
+ "R_drone_to_print": [
+  [
+   1.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   1.0
+  ],
+  [
+   0.0,
+   -1.0,
+   0.0
+  ]
+ ],
+ "print_down_drone": [
+  0.0,
+  1.0,
+  0.0
+ ],
+ "build": "+z",
+ "support": "bond",
+ "supports_extra": {},
+ "regions": {
+  "bond": "regions/r00.stl",
+  "held battery Zeee 4S 5200": "regions/r01.stl"
+ },
+ "cases": [
+  {
+   "name": "landing tilt30 az180 on XB3 [x2, limit 0.5]",
+   "cls": "crash",
+   "support": "default",
+   "score": 265.3,
+   "pieces": [
+    [
+     "held battery Zeee 4S 5200",
+     [
+      -265.3449,
+      0.0,
+      0.0
+     ]
+    ]
+   ],
+   "accel": [
+    -56.944,
+    -98.6299,
+    -0.0
+   ]
+  },
+  {
+   "name": "landing tilt15 az180 on XB3 [x2, limit 0.5]",
+   "cls": "crash",
+   "support": "default",
+   "score": 103.4,
+   "pieces": [
+    [
+     "held battery Zeee 4S 5200",
+     [
+      -103.3721,
+      0.0,
+      0.0
+     ]
+    ]
+   ],
+   "accel": [
+    -22.184,
+    -82.792,
+    -0.0
+   ]
+  },
+  {
+   "name": "landing tilt15 az135 on XB2 [x2, limit 0.5]",
+   "cls": "crash",
+   "support": "default",
+   "score": 35.6,
+   "pieces": [
+    [
+     "held battery Zeee 4S 5200",
+     [
+      -35.589,
+      0.0,
+      0.0
+     ]
+    ]
+   ],
+   "accel": [
+    -7.6375,
+    -40.3103,
+    -7.6375
+   ]
+  },
+  {
+   "name": "landing tilt15 az225 on XB4 [x2, limit 0.5]",
+   "cls": "crash",
+   "support": "default",
+   "score": 35.6,
+   "pieces": [
+    [
+     "held battery Zeee 4S 5200",
+     [
+      -35.5729,
+      0.0,
+      0.0
+     ]
+    ]
+   ],
+   "accel": [
+    -7.6341,
+    -40.292,
+    7.6341
+   ]
+  },
+  {
+   "name": "landing tilt30 az135 on XB2 [x2, limit 0.5]",
+   "cls": "crash",
+   "support": "default",
+   "score": 9.5,
+   "pieces": [
+    [
+     "held battery Zeee 4S 5200",
+     [
+      -9.476,
+      0.0,
+      0.0
+     ]
+    ]
+   ],
+   "accel": [
+    -2.0336,
+    -4.9813,
+    -2.0336
+   ]
+  },
+  {
+   "name": "landing tilt30 az225 on XB4 [x2, limit 0.5]",
+   "cls": "crash",
+   "support": "default",
+   "score": 9.5,
+   "pieces": [
+    [
+     "held battery Zeee 4S 5200",
+     [
+      -9.4527,
+      0.0,
+      0.0
+     ]
+    ]
+   ],
+   "accel": [
+    -2.0286,
+    -4.969,
+    2.0286
+   ]
+  },
+  {
+   "name": "landing tilt30 az270 on XB5 [x2, limit 0.5]",
+   "cls": "crash",
+   "support": "default",
+   "score": 0.0,
+   "pieces": [],
+   "accel": [
+    -0.0,
+    -50.6519,
+    29.2439
+   ]
+  },
+  {
+   "name": "landing tilt15 az270 on XB5 [x2, limit 0.5]",
+   "cls": "crash",
+   "support": "default",
+   "score": 0.0,
+   "pieces": [],
+   "accel": [
+    -0.0,
+    -54.0256,
+    14.4761
+   ]
+  },
+  {
+   "name": "hit wall -x on XB3-T3-RB-T4 [x1, limit 1]",
+   "cls": "crash",
+   "support": "default",
+   "score": 141.7,
+   "pieces": [
+    [
+     "held battery Zeee 4S 5200",
+     [
+      -141.6714,
+      0.0,
+      0.0
+     ]
+    ]
+   ],
+   "accel": [
+    -30.4032,
+    0.0,
+    0.0
+   ]
+  }
+ ],
+ "notes": [
+  "support: the bond to the carrier's aft bar (its material within 0.8 of the carrier); the pack's push back on the posts (its x component only)",
+  "room: + every drawn body grown 8.0 mm (body room), chunks grown 3.0"
+ ],
+ "bumper": null,
+ "drawn_mm3": 528.5,
+ "env_mm3": 34622.8,
+ "orig_mm3": 7622.6,
+ "h": 1.0
+}

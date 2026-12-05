@@ -357,11 +357,11 @@
    "group": "cage nodes",
    "color": "#e8e4da",
    "note": "moment-free socket node (concurrent axes), dome seat",
-   "mass_g": 15.55,
+   "mass_g": 16.67,
    "cg": [
-    236.58,
-    0.0,
-    20.35
+    -275.33,
+    -0.0,
+    -114.68
    ],
    "print_down": [
     0.259,
@@ -370,48 +370,7 @@
    ],
    "stage": 0,
    "solid_check_fx": true,
-   "mesh": "duet/overseer/meshes_topo/B3_topo.stl",
-   "mesh_drawn": "duet/overseer/meshes/node_b3.stl",
-   "mass_drawn_g": 16.67,
-   "cg_drawn": [
-    -275.33,
-    -0.0,
-    -114.68
-   ],
-   "pose_drawn": null,
-   "pose": [
-    [
-     -0.965885549,
-     0.0,
-     -0.258969314,
-     -41.937946606
-    ],
-    [
-     0.0,
-     1.0,
-     0.0,
-     0.0
-    ],
-    [
-     0.258969314,
-     0.0,
-     -0.965885549,
-     -156.417206178
-    ],
-    [
-     0.0,
-     0.0,
-     0.0,
-     1.0
-    ]
-   ],
-   "topo": {
-    "run": "duet/overseer/topo_runs/B3/rq_full26_q60",
-    "accepted": true,
-    "worst_topo": 0.514,
-    "worst_drawn": 0.53,
-    "twin_of": null
-   }
+   "mesh": "duet/overseer/meshes/node_b3.stl"
   },
   {
    "name": "node B4",
@@ -2148,11 +2107,11 @@
    "group": "carrier",
    "color": "#e8e4da",
    "note": "the pack's rear stop: two 10 x 8 posts on its rear face tied across their tops, their arms bonded (epoxy) 8 mm under the aft strap bar; its own print, since on the carrier it would make that 187 mm long. Printed on its side, so the posts' bending and the arms' pull run along the layers",
-   "mass_g": 9.28,
+   "mass_g": 9.22,
    "cg": [
-    -177.61,
-    -67.74,
-    19.97
+    -183.16,
+    0.0,
+    -70.54
    ],
    "print_down": [
     0.0,
@@ -2160,48 +2119,7 @@
     0.0
    ],
    "stage": 0,
-   "mesh": "duet/overseer/meshes_topo/rearstop_topo.stl",
-   "mesh_drawn": "duet/overseer/meshes/pack_rear_stop.stl",
-   "mass_drawn_g": 9.22,
-   "cg_drawn": [
-    -183.16,
-    0.0,
-    -70.54
-   ],
-   "pose_drawn": null,
-   "pose": [
-    [
-     1.0,
-     0.0,
-     0.0,
-     0.0
-    ],
-    [
-     0.0,
-     0.0,
-     -1.0,
-     22.950962067
-    ],
-    [
-     0.0,
-     1.0,
-     0.0,
-     0.0
-    ],
-    [
-     0.0,
-     0.0,
-     0.0,
-     1.0
-    ]
-   ],
-   "topo": {
-    "run": "duet/overseer/topo_runs/rearstop/pass5",
-    "accepted": true,
-    "worst_topo": 0.967,
-    "worst_drawn": 2.163,
-    "twin_of": null
-   }
+   "mesh": "duet/overseer/meshes/pack_rear_stop.stl"
   },
   {
    "name": "anti-slip pad aft",
@@ -3250,7 +3168,7 @@
    "min_hz": 100
   }
  ],
- "mass_total_g": 2287.6,
+ "mass_total_g": 2288.6,
  "cg": [
   -0.03,
   0.26,
@@ -9738,16 +9656,6 @@
   "pass_": "duet/overseer/topo/pass5/picks.json",
   "swapped": [
    {
-    "part": "node B3",
-    "mass_drawn_g": 16.67,
-    "mass_topo_g": 15.55,
-    "delta_g": -1.12,
-    "run": "duet/overseer/topo_runs/B3/rq_full26_q60",
-    "accepted": true,
-    "worst_topo": 0.514,
-    "worst_drawn": 0.53
-   },
-   {
     "part": "node CMB",
     "mass_drawn_g": 26.4,
     "mass_topo_g": 26.39,
@@ -9836,16 +9744,6 @@
     "accepted": true,
     "worst_topo": 0.095,
     "worst_drawn": null
-   },
-   {
-    "part": "pack rear stop",
-    "mass_drawn_g": 9.22,
-    "mass_topo_g": 9.28,
-    "delta_g": 0.06,
-    "run": "duet/overseer/topo_runs/rearstop/pass5",
-    "accepted": true,
-    "worst_topo": 0.967,
-    "worst_drawn": 2.163
    }
   ],
   "kept_drawn": [
@@ -9856,6 +9754,7 @@
    "node B0",
    "node B1",
    "node B2",
+   "node B3",
    "node B7",
    "node RC",
    "node RB",
@@ -9863,7 +9762,8 @@
    "node NA",
    "core",
    "head mount",
-   "pack carrier"
+   "pack carrier",
+   "pack rear stop"
   ]
  }
 }

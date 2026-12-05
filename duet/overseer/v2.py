@@ -754,7 +754,11 @@ ROW29 = dict(
     RC_TIE="V", HU_U=40.0,
     CORE5=dict(x=2.5, L=115.0, W=64.0, z0=EL.FLOOR_Z0, z1=EL.FLOOR_Z0 + 64.0, zt_n=-22.5, zb_rear=3.5, zch=5.5),
     PACK_FRONT_CORE=True,
-    XP=-110.95,                  # pack centre x, balanced (build_v2 from -111.0: CG x -0.01 C); None re-solves it (6 builds)
+    # pack centre x, balanced (build_v2 from -111.0: CG x -0.01 C); None re-solves it (6 builds). 5 Dec (DEFAULT, round 7): 1.5 aft
+    # of -110.95: the frame's pack-in CG read 2.98 mm (e81562b55) and the vm:1.54 picks (pods 1 to 4, plates, CMB) put it at 3.20;
+    # the build reads CG x +2.59 (C; the carrier and band move with the pack), 2.83 mm with the picks (E). Alternative: the
+    # electronics 10 aft in the core (0.43 mm)
+    XP=-112.45,
     ADD=NOSE_SPLIT_ADD + HEAD_ADD + CARRIER_ADD + KR_ADD, **CARRIER_V2,
     DROP=HEAD_DROP + KR_DROP, KR_DX=KR_DX_V2, KR_SEP=True, KL_DX=KL_DX_V2,
     MSEC={"HL+-B7": "tube64t", "HL--B7": "tube64t", "HL+-B0": "tube64t", "HL--B6": "tube64t",

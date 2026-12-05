@@ -668,6 +668,71 @@ centre (x within about -26 to +3 mm, 0 best), so taking it out moves nothing. Th
 350 g at x -150. Alternative: keep the pack-out exception in dimensions.md L (the drone never flies without its pack; only the stand
 and the swap see it).
 
+#### Round 6b, the vm:1.54 re-rate and round 7 (5 Dec, DEFAULT; runs: GitHub run 47521176190, re-rate 47557456940, round 7 on this commit's push)
+
+The strength rating is now the coordinator's vm:1.54 on the im element (the failure index averaged over a 1.54 mm ball, L 1.0 mm,
+printed PETG; within -8 to +19 % of the fine-grid reference at h 1.0; the Settings default since e1d7be09a). Every pick below is
+read under it at h 1.0 with the layer rule 0.585, plus the gate (nox/solid_check.py plain and at erode 1.0) on the print file and
+its x-mirror.
+
+**topo_rate.py fixed.** Two pass6 cases stopped the rater: (1) the head g100 / g160: the layout's reachability check (a setup check:
+can the room join every drawn body at the least member) raised on a built link under 3.2 mm; a rating now runs with reach_check off.
+(2) the carrier: "mass target gives volfrac 578 to 740" was not a units bug. The support (sock KB--B3) sits on a 3.2 cm3 piece the
+build cut off, so the layout dropped 96 % of the part as joined to no support and sized its field over the few cells left. A part
+with over 2 % of its cells joined to no support at the rating's h is now rated FAIL ("split", with the shares; DEFAULT, alternative:
+rate the supported piece alone), and the rater's mass target is capped under the reachable design cells.
+
+| Part | Run | g (M) | Drawn g (M) | Gate plain / 1.0 | vm:1.54 at 0.585 (E) | Verdict |
+|---|---|---|---|---|---|---|
+| motor plate (x4) | pass5 | 3.47 | 3.96 | 0 / 0, mirror PASS | 0.097 landing flat | PASS, picked |
+| motor pod 1 (and 4) | pass5_g100h12 | 23.16 | 20.06 | 0 / 0, mirror PASS | 0.683 landing tilt30 az0 on XB7 | PASS, picked |
+| motor pod 2 (and 3) | pass5_g70 | 15.71 | 14.5 | 0 / 0, mirror PASS | 0.288 landing flat, handling 0.288 | PASS, picked |
+| node CMB | pass5_g100h12 | 26.39 | 26.4 | 0 / 0, mirror PASS | 0.456 landing flat, handling 0.359 | PASS, picked |
+| node CMB | pass6_g100 | 26.39 | 26.4 | 1 / 1 (1.8 mm neck at the rear camera bosses) | 0.452 | FAIL (gate) |
+| node CMB | pass6_g130 | 29.73 | 26.4 | 1 / 0 | 0.309 | FAIL (gate) |
+| pack rear stop | pass5 | 9.28 | 9.22 | 0 / 0, mirror PASS | 1.041 landing tilt30 az180 on XB3 (as-built 0.521 vs 0.5) | FAIL, dropped |
+| head mount | pass6_g220 | 53.5 | 42.35 | 1 / 1 | 8.577 landing tilt15 az270 on XB5, beside the L2 hold | FAIL |
+| head mount | pass6_g100 / g160 | 42.14 / 47.89 | 42.35 | 1 / 1 (3 mm necks; g160 3 bodies) | re-rated in round 7 | FAIL (gate) |
+| pack carrier | pass6_g100 / g130 / g160 | 80.59 / 85.97 / 91.29 | 79.68 | 1 / 1 | split: 96 % joined to no support | FAIL |
+| core | pass6_g160 | 200.71 | 154.56 | 0 / 0 | old measure 2.465 (landing tilt15 az270 on XB5); vm re-rate still running in 47557456940 | FAIL (E) |
+| core | pass6_g200 | 231.71 | 154.56 | 1 (2 bodies, a 354 mm3 piece) | old measure 1.556; attempt 2 still running | FAIL (gate) |
+| core | pass6_g130 | none | 154.56 | none | stopped early | FAIL |
+
+Node B3 rq_full26_q60 (the node worker's pick) reads handling 1.674 under vm:1.54 (`B3/rerate_vm154/req_check.json`), so the topo
+assembly takes the drawn B3 until the node worker re-picks it (DEFAULT; node_picks.json is theirs and unchanged).
+
+**Picks (DEFAULT, the lightest passing each):** motor plate (x4) pass5, motor pod 2 (and 3) pass5_g70, motor pod 1 (and 4)
+pass5_g100h12, node CMB pass5_g100h12: 9 printed parts pass. The rear stop and B3 go back to drawn. `topo_swap.py --picks`:
+9 printed parts swapped (node CMB, motor pods 1 to 4, motor plates 1 to 4), 17 kept drawn (the core, head mount, pack carrier and rear stop among them); nox/solid_check.py on 35 files, 0 fail; the 30 cm and 50 cm flat drops break nothing (the 1.0 m drop breaks KM--CA2, as before). Pack-in CG: the frame alone (e81562b55) reads 2.98 mm off the thrust centre and the picks (pods 1 to 4 heavier,
+plates lighter, CMB the same) take it to 3.20 mm (E), over the 3 mm rule. DEFAULT fix: the pack 1.5 mm aft (v2.py ROW29 XP -110.95
+to -112.45), which gives 2.83 mm (E: the pass7 prep's own build of the frame reads CG x +2.59 C, the carrier and band moving with the pack, plus the picks' 0.23 mm).
+Alternative: the electronics 10 mm aft in the core (0.43 mm). The pass7 setups below are built on the moved pack.
+
+**Why the carrier splits (all of pass5 and pass6).** Its support socket KB--B3 and the KL--CMB socket are two drawn bodies 0.95 mm
+apart (with the 0.5 lining; 1.95 without) at [-144.8, -56.5, 54]. At h 2.2 their cells share edges, the engine labels drawn bodies
+by 26-connectivity (layout.py), so it treats them as one body and never builds the link; the FE carries the support's reaction
+through that edge contact. The build at 0.37 mm keeps the gap, and the part comes out in 2 to 4 pieces (1.8 mm necks, 0 mm2 joints).
+No setup lever reaches it: the runner's cell cap holds the carrier at h 1.8 or over, and a gap under about h x 1.73 can leave
+two cells sharing an edge.
+It needs one of: the two sockets at least 4 mm apart (a frame change to KB--B3 or KL--CMB, the coordinator's), the engine labelling
+drawn bodies by faces (6-connectivity) for its connectivity row (the engine's owner), or a drawn bond between the two sockets
+(drawing more solid: not allowed). No carrier run in round 7.
+
+**Head mount: three strikes.** pass2, pass5 and pass6 all fail; its worst sits in the generated material beside the L2 hold
+(8.58 at 53.5 g, drawn 13.74). Round 7 gives it volume only (x 3.5, 5, 7 on the new frame, same room), the one setup lever left;
+if none passes, the L2's load path goes back to the system pass (Hard rule: a braced path into the core, never a stalk).
+
+**Round 7** (`duet/gh_runs/overseer_topo7.json`, GitHub run on this commit's push; rated by the jobs at h 1.0 under vm:1.54):
+- pack rear stop: the pass7 setup on the new frame and the moved pack, at h 1.0 (pass5 was h 2.2; its worst, 4 % over, sat on a
+  coarse grid), x 1.0 / 1.3 / 1.6; and the drawn rear stop rated on it, so it can stay drawn if it holds.
+- core: pass7 setup on the new frame (e81562b55), room 16 / 10 (was 12 / 8: g160's worst sat in a 2.5 mm pinch between the room
+  edge and a cut at [44.8, -30.5, -60.7]), x 1.6 / 2.0 / 2.4. Its h 1.0 rating takes 2 to 5 h (g160 2.2 h, g200 4.7 h), so the
+  engine gets 8000 s; x 2.4 may run out of time.
+- head mount: pass7 setup on the new frame, same room, x 3.5 / 5 / 7. Balance flag: each 10 g more head at x about 250 moves the
+  CG about 1.1 mm forward (E), so a heavy passing head needs the pack moved further aft (a re-solve of XP).
+- the head g100 / g160 re-rated with the fixed rater.
+- pass7 setups (`duet/overseer/topo/pass7/`, built on the moved pack; all-up 2314.6 g M): core h 2.3 (217,620 box cells), head h 2.15 (202,005), rear stop h 1.0 (123,000), all under the runner's 300,000 (E).
+
 #### Round 6a: motor pod 1 and node CMB on their pass5 setups (GitHub run 47512940859, `duet/gh_runs/overseer_topo6a.json`)
 
 Pod 1 at x 1.0, 1.3 and 1.5 on finer grids (h 1.2 and 1.5; pass5's 1.8 left one-cell walls, 1.12 mm). CMB at h 1.5 and 1.2,

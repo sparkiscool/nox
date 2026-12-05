@@ -280,8 +280,70 @@ def num(v):
         return None
 
 
+GROWN_VIEW = os.path.join(REPO, "duet/overseer/topo/grown_view.json")
+
+
+def grown_overlay(man):
+    """Spark (5 Dec): "i dont see any the generated materiuals on the artifact drone v2". The Overseer V2 in the viewer shows
+    each printed part as its topology result (duet/overseer/topo/grown_view.json), coloured pass / passes as drawn / still
+    regrowing; the assembly itself is not changed. Returns man with those rows swapped in, and man["_grown"] the counts."""
+    if not os.path.exists(GROWN_VIEW): return man
+    G = json.load(open(GROWN_VIEW))
+    cols, labels = G["colours"], G["labels"]
+    rows = {p.get("name"): p for p in man.get("parts", [])}
+    MIR = np.diag([1.0, -1.0, 1.0, 1.0])
+    counts = {k: 0 for k in cols}
+    vol = lambda f, T=None: abs(float(trimesh.load(f, force="mesh").volume))   # noqa: E731
+    add = []
+    for g in G["parts"]:
+        st = g["status"]; name = g["part"]
+        base = rows.get(name)
+        if g.get("new"):                                    # a node the assembly does not have yet (v2 frame)
+            like = rows.get(g["new"].get("like")) or {}
+            base = {k: v for k, v in like.items() if k not in ("mesh", "pose", "cg", "mass_g", "at_node", "print_down")}
+            f = os.path.join(REPO, g["new"]["mesh"])
+            dens = (num(like.get("mass_g")) or 0) / max(vol(resolve(like["mesh"], [REPO])), 1e-9) if like.get("mesh") else 1.21e-3
+            base.update(name=name, mesh=g["new"]["mesh"], mass_g=round(vol(f) * dens, 2), note=g["new"].get("note", ""))
+            add.append(base)
+        if base is None:
+            log(f"  grown view: {name} not in the assembly, skipped"); continue
+        src_pose = pose_matrix(base.get("pose"))
+        grown = None
+        if g.get("run"):
+            f = os.path.join(REPO, "duet/overseer/topo_runs", g["run"], g["run"].split("/")[0] + "_drone.stl")
+            if os.path.exists(f): grown = f
+            else: log(f"  grown view: {name} run mesh missing ({g['run']}), drawn shown")
+        drawn_f = resolve(base["mesh"], [REPO]) if base.get("mesh") else None
+        scale = 1.0
+        if grown and drawn_f:
+            vd = vol(drawn_f)
+            scale = vol(grown) / vd if vd > 0 else 1.0
+        note = labels[st] + (": its last grown shape" if st == "regrowing" and grown else
+                             ": not grown yet, drawn shape" if st == "regrowing" else "")
+        targets = [(base, None)] + [(rows[c], how) for c, how in (g.get("copies") or {}).items() if c in rows]
+        if g.get("new"):                                    # its mirror twin, also new
+            for c, how in (g.get("copies") or {}).items():
+                if c not in rows:
+                    twin = dict(base, name=c, pose=MIR.tolist()); add.append(twin); targets.append((twin, "mirror_new"))
+        for r, how in targets:
+            if grown:
+                if how is None: T = np.eye(4)
+                elif how == "pose": T = pose_matrix(r.get("pose")) @ np.linalg.inv(src_pose)
+                else: T = MIR
+                r["mesh"] = os.path.relpath(grown, REPO); r["pose"] = T.tolist()
+                if num(r.get("mass_g")) is not None: r["mass_g"] = round(num(r["mass_g"]) * scale, 2)
+            r["color"] = cols[st]; r["note"] = note
+            counts[st] += 1
+    man["parts"] = man.get("parts", []) + add
+    man["_grown"] = {"counts": counts, "colours": cols, "labels": labels}
+    log(f"  grown view: Overseer V2 " + ", ".join(f"{v} {k}" for k, v in counts.items()))
+    return man
+
+
 def export_version(drone, version, manifest_path, budget, jobs, use_cache):
     man = json.load(open(manifest_path))
+    if drone["key"] == "overseer" and version == "duet":
+        man = grown_overlay(man)
     bases = [os.path.dirname(manifest_path), NOXEN if manifest_path.startswith(NOXEN) else REPO, REPO, os.getcwd()]
     parts = man.get("parts", [])
     rows, undrawn = [], []
@@ -1455,10 +1517,12 @@ CONQUEST = ("The Conquest core", "Conquest side bumper", "Conquest core B")
 # the Conquest band: the wheel layout's pictures (duet/conquest/layout_wheels/layout.py), a short label each; the swing-arm
 # bumper's press view is gone with the bumper
 CONQUEST_PICS_DIR = os.path.join(REPO, "duet/conquest/layout_wheels/pics")
-CONQUEST_PICS = [("flight.png", "In flight", "the Conquest in flight: four props, a drive wheel each side, the cage on top", 1100, False),
-                 ("plan.png", "From above", "the Conquest from above: nothing under the prop discs but the arms", 1000, False),
+CONQUEST_PICS = [("plan.png", "From above", "the Conquest from above with the props' wash keep-outs: wheels right behind the front props", 1000, False),
                  ("drive.png", "Takeoff and drive", "the Conquest from the side: level on its stand for takeoff, nose up to drive",
-                  1400, True)]
+                  1400, True),
+                 ("section.png", "Beside the wheel", "a section beside the wheel: wheel, axle, gears and motor clear of the props' wash", 1300, True),
+                 ("candidates.png", "Wheel mounts", "four ways to carry the wheel: through-axle, stub axles, fork off the cage, A-frame", 1290, True),
+                 ("flight.png", "In flight", "the Conquest in flight: four props, a drive wheel each side on the through-axle", 1100, False)]
 JOINTS = ("Stronger joints for landings",)                                    # content_joints.py: its own band near the top                    # content_node_preview.py: its own band near the top
 
 
@@ -2559,6 +2623,7 @@ def main(argv=None):
                 entry["v"][version] = None; problems.append(f"{d['name']} {version}: mesh export failed.")
                 continue
             if version != "conquest": (mans if version == "duet" else cur_mans)[d["key"]] = man
+            if version == "duet" and man.get("_grown"): entry["grown"] = man["_grown"]
             if version == "duet":
                 L = loads[d["key"]] = loads_file(d["key"])
                 lc = load_cfg(L)

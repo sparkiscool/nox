@@ -282,6 +282,7 @@ th,td{padding:6px 4px}
         <div class="legend wide" id="legend" aria-live="polite">
           <div class="lg" id="lg-du"><span class="sw du"></span><span id="lg-du-t">V2</span><b id="lg-du-m"></b></div>
           <div class="lg" id="lg-cu"><span class="sw cu"></span><span id="lg-cu-t">V1</span><b id="lg-cu-m"></b></div>
+          <div id="lg-grown" hidden></div>
           <p class="undrawn" id="tcnote">On its thrust centre; x forward, z up.</p>
           <div class="lload" id="lgLoad" hidden>
             <p class="small" id="lgMeasure"></p>
@@ -763,6 +764,19 @@ th,td{padding:6px 4px}
     $("hint").textContent = lo ? "Pink is load: the lighter, the harder worked. Tap a part, or hover with a mouse."
                                : "Drag to turn, pinch or scroll to zoom, tap a part. Grid 50 mm; the arrow points forward.";
     loadLegend(d, lo);
+    grownLegend(d, du, lo, isCq);
+  }
+  function grownLegend(d, du, lo, isCq) {          /* the Overseer V2's printed parts: grown and passing, or still regrowing */
+    var g = d.grown, box = $("lg-grown"), show = !!(g && du && !lo && !isCq && state.ver === "duet");
+    box.hidden = !show; if (!show) return; box.textContent = "";
+    ["pass", "drawn", "regrowing"].forEach(function (k) {
+      var n = (g.counts || {})[k]; if (!n) return;
+      var row = document.createElement("div"); row.className = "lg";
+      var sw = document.createElement("span"); sw.className = "sw"; sw.style.background = g.colours[k];
+      var t = document.createElement("span"); t.textContent = g.labels[k];
+      var b = document.createElement("b"); b.textContent = n;
+      row.appendChild(sw); row.appendChild(t); row.appendChild(b); box.appendChild(row);
+    });
   }
   function loadLegend(d, lo) {
     var L = d.load;
