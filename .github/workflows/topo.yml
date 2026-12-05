@@ -1,8 +1,9 @@
 # Heavy topology runs on GitHub's runners instead of the cloud box (Spark 5 Dec: "lets make sure we completely move to
 # github and use as little claude usage as possible").
 # How: add or change a run list duet/gh_runs/<list>.json on any branch and push. Each run in a changed list gets its own
-# job (4 cores, 16 GB on a public repo's standard runner), all in parallel; each job uploads its out folder as an
-# artifact named after the run, even if it fails or times out. Format and the pull-back script: duet/gh_runs/README.md.
+# job (4 cores, 16 GB on a public repo's standard runner), all in parallel; each job commits its out folder back onto
+# the branch it ran from, even if it fails or times out (artifact downloads are blocked from the cloud boxes, git is
+# not). Format and the pull-back script: duet/gh_runs/README.md.
 name: topo
 
 on:
@@ -16,7 +17,7 @@ on:
         required: true
 
 permissions:
-  contents: read
+  contents: write
   actions: read
 
 jobs:
@@ -64,10 +65,36 @@ jobs:
           nproc; free -g
           set -o pipefail
           timeout "${MINUTES}m" bash -c "$CMD" 2>&1 | tee "$OUT/gh_run.log"
+      - name: commit results back
+        if: always()
+        env:
+          OUT: ${{ matrix.out }}
+          NAME: ${{ matrix.name }}
+          STATE: ${{ job.status }}
+          REF: ${{ github.ref_name }}
+        run: |
+          [ -d "$OUT" ] || { echo "no $OUT"; exit 0; }
+          # git rejects files over 100 MB and the repo keeps every file under 50 MB: leave bigger ones out, named in a note
+          find "$OUT" -type f -size +45M -printf '%P %s\n' > /tmp/big.txt
+          if [ -s /tmp/big.txt ]; then cp /tmp/big.txt "$OUT/gh_too_big.txt"; while read f sz; do rm -f "$OUT/$f"; done < /tmp/big.txt; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # one commit on top of the branch's current tip holding only this run's out folder, retried if another job won the race
+          for i in 1 2 3 4 5 6 7 8; do
+            git fetch -q --depth=1 origin "$REF"
+            export GIT_INDEX_FILE=$(mktemp -u)
+            git read-tree FETCH_HEAD
+            git add -f -- "$OUT"
+            c=$(git commit-tree "$(git write-tree)" -p FETCH_HEAD -m "gh run $NAME: results ($STATE)")
+            unset GIT_INDEX_FILE
+            git push -q origin "$c:refs/heads/$REF" && { echo "pushed $c"; exit 0; }
+            sleep $((RANDOM % 25 + 5))
+          done
+          exit 1
       - if: always()
         uses: actions/upload-artifact@v4
         with:
           name: ${{ matrix.name }}
           path: ${{ matrix.out }}
           if-no-files-found: warn
-          retention-days: 30
+          retention-days: 7
