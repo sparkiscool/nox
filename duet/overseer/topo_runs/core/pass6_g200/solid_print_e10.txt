@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "/home/runner/work/nox/nox/nox/solid_check.py", line 140, in <module>
+    ok, info = solid_check(trimesh.load(p, force="mesh"), pitch=pt, erode_mm=er)
+               ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/nox/nox/nox/solid_check.py", line 122, in solid_check
+    idx = np.argwhere(labc == k)
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/numpy/_core/numeric.py", line 668, in argwhere
+    return transpose(nonzero(a))
+                     ~~~~~~~^^^
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/numpy/_core/fromnumeric.py", line 2115, in nonzero
+    return _wrapfunc(a, 'nonzero')
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/numpy/_core/fromnumeric.py", line 54, in _wrapfunc
+    return bound(*args, **kwds)
+KeyboardInterrupt
