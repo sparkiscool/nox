@@ -541,6 +541,38 @@ and the node's four rods resized for the new angle (a landing pass on CMB), or a
 
 ## Topology on every printed part (V2, Spark 4 Dec)
 
+### The requirement (Spark 5 Dec: a hard pass / fail; DEFAULT as the coordinator set it)
+
+Spark, drone-duo 4 Dec 8:57 and 8:58 PM: "these curtrent meshes dont make the structural requirements right now anyways" and "i just
+want you to make this drone topology generated and actually pasws the strength we need it to be to function properly and not break
+apartt". From pass5 on every printed Overseer part is topology generated and must pass this outright; "no weaker than drawn" is
+dropped. Cases (`duet/overseer/req_loads.py`, F):
+- Landing: a 30 cm drop (2.43 m/s), tilt 0, 15 and 30 deg, azimuth every 45 deg (17 cases). landing.py's model (frame.py with the
+  print layers, impact.py's event path, v2land's node-only checks) followed to the state that stores m v^2 / 2 at 2.43 m/s: the
+  member-end forces there, not at the failure height; held parts' inertia at that state's g (22 to 62 g flat to tilted, F). Flat
+  on the hull face below (all 8 feet); a tilt first on the foot furthest along the fall, the drone turning about it until two more
+  points meet the ground (v2land.ground_stops / ground_supports), the construction the node worker uses (duet/lib/node_req.py), so
+  every part sees one landing set. Worst as-built index <= 0.5 (nox/dimensions.md L).
+- Hit: the cage into a wall at 1.5 m/s (his top speed), the 6 face directions, on the hull face it meets first, the same event path
+  at 1.5 m/s (12 to 47 g). Index <= 1.0.
+- Handling: 50 N on any one cage member or node (dimensions L): every cage and pod node along +-x, +-y, +-z, and the middle of every
+  member in its 4 directions across it (its fixed-end forces, rigid ends, P / 2 and P L / 8), the drone standing on its feet (the
+  flat landing's 3-2-1 supports), linear. Index <= 1.0. A hand on a part's own node goes onto the part's material within 6 of it.
+- Pods and the motor plate: 13 N thrust, <= 0.5. Rear stop: the pack's inertia in the landing cases (its push back), in place of
+  the 450 N hold. Dropped: the 35 g corner hits and the rest of frame.py's T3 (Spark: not worried about aerial collisions).
+- Each family's limit goes into its loads (landing and thrust x 2), so the engine's one criterion, worst <= 1.0, is the
+  requirement (max_worst 1.0); a case's as-built index is its reading over that factor. Classes as before (landing and hit crash
+  1.1, handling misuse 2.5, thrust flight 4.0), PCTG along the print direction, knockdown 0.85. Plus nox/solid_check.py PASS on
+  the exact print file, walls 2.0 (erode 1.0), one body, under 180.
+- Per part the run carries each family's worst cases by interface load (landing 8, hit 3, handling 3, thrust), DEFAULT; the fine
+  rate (`duet/overseer/topo_rate.py`) is the final word: the built part's own cells on a 1.0 grid (two cells across a 2.0 wall),
+  the engine's as-built strength. Taken: the lightest run that passes. A failed run changes the setup (room, grid, generated
+  volume, ties, run time), never the criteria; after three failed setups a part goes back to its system pass.
+- Alternatives: the landing loads from landing.py --model v2's dynamic solve (its peak forces; lower than the quasi-static energy
+  path, which puts all of m v^2 / 2 into the frame); every case in the run (17 + 6 + 544, the run's cost goes with them); the
+  node worker's handling (the drone held at its core, the hand only on the part's own nodes; here the feet hold it and a hand
+  anywhere loads every part it reaches).
+
 Engine: duet/topo (the Scout's, organic finish: the field inside its room, minus the cuts exactly), run through
 `duet/overseer/topo_run.py`; setups `duet/overseer/topo_prep.py` -> `duet/overseer/topo/pass1/<part>/`; queue
 `duet/overseer/topo_queue.py`; swap and assembled checks `duet/overseer/topo_swap.py` (landing.py, topo_check.py).

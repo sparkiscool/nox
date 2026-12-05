@@ -62,6 +62,8 @@ def main():
         os.remove(f)
     log = Tee(os.path.join(out, "log.txt"))
     setup, js = make_setup(sd, log=log)
+    pj = os.path.join(HERE, "topo", a.pas, "prep.json")
+    req = bool(json.load(open(pj)).get("req")) if os.path.exists(pj) else False   # pass5: the requirement, a hard pass at 1.0
     h = a.h or js.get("h") or 1.0
     gen = a.gen
     if not gen:                       # DEFAULT (the Scout's): the drawn part less the interfaces as the grid holds them, at least 10 % of
@@ -101,6 +103,8 @@ def main():
         json.dump(drawn, open(ds_path, "w"), indent=1, default=str)
     log(f"drawn part on the same grid and cases: worst {drawn.get('worst')} in {drawn.get('worst_case')} ({drawn.get('fail') or 'ok'})")
     max_worst = max(0.5, float(drawn["worst"] or 0.0)) if drawn.get("worst") else 1.0
+    if req:                                  # (Spark 5 Dec: every case's loads went in at x 1 / its limit, so 1.0 is the pass)
+        max_worst = 1.0
     t0 = time.time()
     try:
         if a.rebuild_from:
@@ -142,8 +146,11 @@ def main():
         summ["print_extent_mm"] = np.round(pp.extents, 1).tolist()
         summ["mass_topo_g"] = round(float(t.volume) * RHO * 1e-3, 2)
         wt, wd = summ["worst_topo"], summ["worst_drawn"]
-        summ["accepted"] = bool(not summ.get("hurried") and summ["gate"]["gate"]["ok"] and summ["gate"]["wall2"]["ok"] and wt is not None and
-                                ((wd is not None and wt <= wd + 1e-9) or (wd is None and wt < 1.0)) and max(summ["print_extent_mm"]) <= 180)
+        strong = (wt is not None and wt <= 1.0 + 1e-9) if req else (wt is not None and ((wd is not None and wt <= wd + 1e-9) or (wd is None and wt < 1.0)))
+        summ["accepted"] = bool(not summ.get("hurried") and summ["gate"]["gate"]["ok"] and summ["gate"]["wall2"]["ok"] and strong
+                                and max(summ["print_extent_mm"]) <= 180)
+        summ["rule"] = ("requirement: worst <= 1.0 on the x 1 / limit loads (the fine-grid rate, topo_rate.py, is the final word)" if req
+                        else "no weaker than drawn")
     else:
         summ["accepted"] = False
     json.dump(summ, open(os.path.join(out, "summary.json"), "w"), indent=1, default=str)
