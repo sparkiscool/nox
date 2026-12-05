@@ -27,6 +27,7 @@ def load(path, names, base):
         if r["name"] not in names or not r.get("mesh"):
             continue
         p = r["mesh"] if os.path.isabs(r["mesh"]) else os.path.join(base, r["mesh"])
+        if not os.path.exists(p) and os.path.exists(os.path.join(ROOT, r["mesh"])): p = os.path.join(ROOT, r["mesh"])  # repo-relative
         t = trimesh.load(p, force="mesh")
         pose = r.get("pose")
         if isinstance(pose, dict):
