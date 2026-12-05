@@ -4,7 +4,7 @@ load classes) on the part's own cells only (the room is the part itself, so a 1.
 Each case's loads went in at x 1 / its limit (topo_prep --req), so the part passes when every case reads 1.0 or under; the as-built
 index of a case is its reading / that factor.
 
-    python3 duet/overseer/topo_rate.py <part> --pass pass5 [--h 1.0] [--mesh <print-frame stl>] [--tag drawn] [--backend auto]
+    python3 duet/overseer/topo_rate.py <part> --pass pass5 [--h 1.0] [--mesh <run>/<part>.stl] [--tag drawn] [--backend auto]
       -> duet/overseer/topo_rates/<part>/<pass>_<tag>.json
 """
 import os
@@ -92,13 +92,19 @@ def main():
     ap.add_argument("part")
     ap.add_argument("--pass", dest="pas", default="pass5")
     ap.add_argument("--h", type=float, default=1.0)
-    ap.add_argument("--mesh", help="a print-frame STL (default the drawn part, orig.stl)")
+    ap.add_argument("--mesh", help="a run's <part>.stl, in the setup's frame (default the drawn part, orig.stl); a <part>_print.stl "
+                    "(shifted onto the bed) is read from its sibling <part>.stl")
     ap.add_argument("--tag", default="drawn")
     ap.add_argument("--backend", default="auto", help="auto: direct under 2.4 GB (E), else mg (mg alone took 20 min on pod 2)")
     ap.add_argument("--loads-in", action="store_true", help="rate the loaded regions' cells too (always, when nothing else is rated)")
     a = ap.parse_args()
     sd = os.path.join(HERE, "topo", a.pas, a.part)
     mesh = a.mesh or os.path.join(sd, "orig.stl")
+    if mesh.endswith("_print.stl"):          # the print file is the setup-frame mesh moved onto the bed: rate its unmoved sibling
+        sib = mesh[:-len("_print.stl")] + ".stl"
+        if not os.path.exists(sib):
+            sys.exit(f"{mesh}: rate the run's {os.path.basename(sib)} (the setup's frame); it is not there")
+        mesh = sib
     t0 = time.time()
     res = rate(sd, mesh, a.h, a.backend, loads_in=a.loads_in)
     t = trimesh.load(mesh, force="mesh")
