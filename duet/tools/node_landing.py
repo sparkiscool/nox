@@ -13,8 +13,13 @@ landing.py with each model, one at a time at nice 15 (OPENBLAS / OMP / MKL threa
 
     python3 duet/tools/node_landing.py overseer B1 --run drawn= --run lin26=duet/overseer/topo_runs/B1/rr_lin26_rk2 [--models v1,v2]
         [--out duet/overseer/topo/rodroom/landing_B1.json]
+
+A run spec may end in @k or @k_rod/k_tube: the node's and its twin's socket depths times k in the frame (the 3 mm rods' by k_rod,
+the 6 mm tubes' by k_tube), the check for shorter sockets: does any of the node's own sockets then fail below the drone's worst?
+Or @<other node>:k,<other node>:k: only the sockets toward those nodes (and the twin's toward their mirrors). Models: v1 (today's),
+v2 (the pick, dynamic), v2qs (the pick's quasi-static screen alone, about a minute).
 """
-import os, sys, json, argparse, subprocess, tempfile, time
+import os, sys, re, json, argparse, subprocess, tempfile, time
 import numpy as np
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -36,7 +41,19 @@ def twin_of(A, name):
     return best[1] if best and best[0] < 2.0 else None
 
 
-def variant(drone, part, run, tmp, label):
+def node_sockets(F, node, twin=None):
+    """[(member index, end key)] of every socket at the node (and its mirror twin)"""
+    nn = F["node_names"]; out = []
+    for nm in [node] + ([twin] if twin else []):
+        k = nn.index(nm)
+        for mi, m in enumerate(F["members"]):
+            for e, key in (("i", "socket_i"), ("j", "socket_j")):
+                if m[e] == k and m.get(key):
+                    out.append((mi, key))
+    return out
+
+
+def variant(drone, part, run, tmp, label, sock=None):
     F = json.load(open(os.path.join(ROOT, BASE[drone] + ".frame.json")))
     A = json.load(open(os.path.join(ROOT, BASE[drone] + ".assembly.json")))
     for q in A["parts"]:                                       # meshes: as listed, else this repo's copy
@@ -68,17 +85,48 @@ def variant(drone, part, run, tmp, label):
                     m["mass_g"] = round(m["mass_g"] + dm, 3)
         info.update(run=run, mass_change_g=round(dm, 3), mass_topo_g=s["mass_topo_g"], print_down=down.round(4).tolist(),
                     worst_index=s.get("worst_topo"), worst_index_drawn=s.get("worst_drawn"))
+    if sock:
+        tw_k = tw.split(" ", 1)[1] if tw else None
+        nn = F["node_names"]; P = np.asarray(F["nodes"], float)
+        per = {}
+        if isinstance(sock, dict):                             # by the socket's other node, mirrored for the twin
+            for o, k in sock.items():
+                per[(part, o)] = k
+                if tw_k:
+                    pm = P[nn.index(o)] * [1, -1, 1]
+                    per[(tw_k, nn[int(np.argmin(np.linalg.norm(P - pm, axis=1)))])] = k
+            kr = kt = None
+        else:
+            kr, kt = sock
+        ch = []
+        for mi, key in node_sockets(F, part, tw_k):
+            sk = F["members"][mi][key]; m = F["members"][mi]
+            at = nn[m["i"] if key == "socket_i" else m["j"]]; oth = nn[m["j"] if key == "socket_i" else m["i"]]
+            if per:
+                k = per.get((at, oth), 1.0)
+            else:
+                k = kt if float(sk.get("bore_mm", 3.2)) > 4.0 else kr
+            sk["depth_mm"] = round(sk["depth_mm"] * k, 2)
+            ch.append(f"{F['members'][mi].get('name', mi)}:{sk['depth_mm']}")
+        info.update(sock_k_rod=kr, sock_k_tube=kt, sock_depths=ch)
     fp = os.path.join(tmp, f"{label}.frame.json"); ap_ = os.path.join(tmp, f"{label}.assembly.json")
     json.dump(F, open(fp, "w")); json.dump(A, open(ap_, "w"))
     return fp, ap_, info
 
 
-def node_min(r, keys):
-    """the lowest height among the cases whose failure names the node or its twin (None when none does)"""
+def node_min(r, keys, F):
+    """the lowest height among the cases whose failure is at one of the node's (or its twin's) own sockets, read from
+    "<check>_<i|j>: <member>" (the end's node; None when none is)"""
+    nn = F["node_names"]; byname = {(m.get("name") or f"{nn[m['i']]}-{nn[m['j']]}"): m for m in F["members"]}
     hs = []
     for c in r.get("cases") or []:
-        w = f"{c.get('where', '')} {c.get('fail', '')}"
-        if any(k in w for k in keys) and c.get("h_cm") is not None:
+        w = f"{c.get('fail', '')}: {c.get('where', '')}"
+        hit = False
+        for chk, e, mem in re.findall(r"(\w+?)_(i|j): (\S+)", w):
+            m = byname.get(mem)
+            if m is not None and nn[m[e]] in keys:
+                hit = True
+        if hit and c.get("h_cm") is not None:
             hs.append(float(c["h_cm"]))
     return min(hs) if hs else None
 
@@ -96,25 +144,36 @@ def main():
     tmp = tempfile.mkdtemp(prefix="node_landing_")
     for spec in a.run:
         label, run = spec.split("=", 1)
-        fp, asm, info = variant(a.drone, a.part, run.strip() or None, tmp, label)
+        sock = None
+        if "@" in run:
+            run, ks = run.split("@", 1)
+            if ":" in ks:
+                sock = {o: float(k) for o, k in (t.split(":") for t in ks.split(","))}
+            else:
+                kr, kt = (float(x) for x in (ks.split("/") if "/" in ks else (ks, ks)))
+                sock = (kr, kt)
+        fp, asm, info = variant(a.drone, a.part, run.strip() or None, tmp, label, sock)
+        Fv = json.load(open(fp))
         keys = [a.part] + ([info["twin"].split(" ", 1)[1]] if info.get("twin") else [])
         for mdl in [m for m in a.models.split(",") if m]:
             t0 = time.time(); oj = os.path.join(tmp, f"{label}_{mdl}.json")
             cmd = ["nice", "-n", "15", sys.executable, os.path.join(ROOT, "duet/tests/landing.py"), fp, asm, "--out", oj]
-            if mdl != "v1":
-                cmd += ["--model", mdl]
+            if mdl == "v2":
+                cmd += ["--model", "v2"]
+            elif mdl == "v2qs":
+                cmd += ["--model", "v2", "--qs-only"]
             p = subprocess.run(cmd, cwd=ROOT, env=env, capture_output=True, text=True)
             row = dict(info, model=mdl, rc=p.returncode, s=round(time.time() - t0))
             if p.returncode == 0 and os.path.exists(oj):
                 r = json.load(open(oj)); s = r["summary"]
                 row.update(worst_cm=s.get("worst_cm"), worst_case=s.get("worst_case"), worst_fail=s.get("worst_fail"),
-                           flat_cm=s.get("flat_cm"), mass_g=r.get("mass_g"), node_min_cm=node_min(r, keys))
+                           flat_cm=s.get("flat_cm"), mass_g=r.get("mass_g"), node_min_cm=node_min(r, keys, Fv))
             else:
                 row["err"] = (p.stderr or "")[-600:]
             res["rows"] = [x for x in res["rows"] if not (x["label"] == label and x["model"] == mdl)] + [row]
             json.dump(res, open(out, "w"), indent=1, default=float)
             print(json.dumps({k: row.get(k) for k in ("label", "model", "worst_cm", "worst_case", "worst_fail", "node_min_cm",
-                                                       "mass_g", "s", "rc")}), flush=True)
+                                                       "mass_g", "s", "rc", "err")}), flush=True)
     res["note"] = ("landing.py (F) on the drone with the node and its twin at each run's mass and print direction; v1 today's model, "
                    "v2 the pick (duet/LANDING_MODEL.md). node_min_cm: the lowest case whose failure names the node or its twin")
     json.dump(res, open(out, "w"), indent=1, default=float)

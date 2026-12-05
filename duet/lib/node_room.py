@@ -40,6 +40,10 @@ NEIGH_DEG = 120.0     # DEFAULT: neighbouring sockets for a web, at most this fa
 SLEEVE = 0.0          # DEFAULT off: room along the rod past the mouth (see above)
 WEBS = True           # the pair webs (hull of each pair of neighbouring envelopes)
 FULL_HULL = False     # the room as one convex hull of the hub and every envelope (Arup / Galjaard's node domain)
+SOCK_K = {}           # the Overseer: {other node: k}, that socket k of its depth (its floor and the rod's end stay, the mouth moves in:
+                      # no cut list change); only where the frame model's bond and bearing still pass (node_landing.py's scan)
+BOND_K = {}           # the Overseer: {other node: k}, the lining fixed only over k of that socket's depth from its floor (the bonded
+                      # length); the bore stays full depth and its wall past the bonded length is room; the rod's loads act there
 VARIANT = "base"
 _LIN = []             # this process's bore linings (kept out of the "each other fixed body with the hub" hulls)
 _FIELDS = []          # this process's sensor fields as the setup keeps them out: (name, manifold), for the field check
@@ -64,18 +68,28 @@ VARIANTS = dict(
     s_nowebs=dict(lining_mm=2.6, webs=False),
     s_hub45=dict(lining_mm=2.6, hub_frac=0.45),
     s_hull=dict(lining_mm=2.6, full_hull=True),
+    # the Overseer's B1 (the coordinator, 4 Dec: its linings and seat are ~87 % of the node, so the grams go to the collars and no
+    # web forms): sockets shortened where the frame model's bond and bearing still pass, or the lining over the bonded length only
+    # (the ratios come from duet/tools/node_landing.py's socket scan; the gen x 1.3 / x 1.6 runs use lin26 with --gen-scale)
+    # B1's sockets toward T1 (half depth), B2 and CS+ (two thirds) keep the drone's landing on today's model (40.5 cm) and the
+    # pick's screen (36.4); shorter, or toward B0 and T2 (today's model) or CML (both), B1's own socket governs lower
+    # (duet/overseer/topo/rodroom/landing_sockets_B1.json, F)
+    o_short=dict(lining_mm=2.6, sock_k={"T1": 0.5, "B2": 0.667, "CS+": 0.667}),
+    o_bond=dict(lining_mm=2.6, bond_k={"T1": 0.5, "B2": 0.667, "CS+": 0.667}),
 )
 
 
 def params():
     return dict(variant=VARIANT, lining_mm=LINING, tear_scout_mm=TEAR_SCOUT, tear_overseer_mm=TEAR_OS, grow_mm=GROW, hub_frac=HUB_FRAC,
-                hub_min_mm=HUB_MIN, neigh_deg=NEIGH_DEG, webs=WEBS, full_hull=FULL_HULL, sleeve_mm=SLEEVE)
+                hub_min_mm=HUB_MIN, neigh_deg=NEIGH_DEG, webs=WEBS, full_hull=FULL_HULL, sleeve_mm=SLEEVE, sock_k=SOCK_K,
+                bond_k=BOND_K)
 
 
 def set_variant(name, **over):
     """set this process's room numbers to one entry of VARIANTS (over the DEFAULTs), with any overrides"""
-    global LINING, GROW, HUB_FRAC, HUB_MIN, NEIGH_DEG, WEBS, FULL_HULL, SLEEVE, VARIANT
+    global LINING, GROW, HUB_FRAC, HUB_MIN, NEIGH_DEG, WEBS, FULL_HULL, SLEEVE, VARIANT, SOCK_K, BOND_K
     kw = dict(VARIANTS.get(name, {}), **over)
+    SOCK_K = dict(kw.get("sock_k") or {}); BOND_K = dict(kw.get("bond_k") or {})
     LINING = float(kw.get("lining_mm", 2.0)); GROW = float(kw.get("grow_mm", 6.0)); HUB_FRAC = float(kw.get("hub_frac", 0.65))
     HUB_MIN = float(kw.get("hub_min_mm", 9.0)); NEIGH_DEG = float(kw.get("neigh_deg", 120.0)); WEBS = bool(kw.get("webs", True))
     FULL_HULL = bool(kw.get("full_hull", False)); SLEEVE = float(kw.get("sleeve_mm", 0.0)); VARIANT = name
@@ -151,7 +165,7 @@ def room(G, c, socks, drawn, linings=()):
     other fixed body hulled with the hub, and the sleeves (if any). socks: {name: dict(c, u, stop, depth, ro)}"""
     c = np.asarray(c, float)
     qs = list(socks.values())
-    reach = max(q["stop"] + q["depth"] for q in qs)
+    reach = max(q["stop"] + q.get("_rr_depth0", q["depth"]) for q in qs)   # (shortened sockets keep the drawn hub)
     hub = G.sphere(c, max(HUB_MIN, HUB_FRAC * reach))
     env = []
     for q in qs:
@@ -212,7 +226,17 @@ def install(mod, drone):
 
         def socket_interfaces(S, socks, orig):
             """the Overseer's sockets: the module's own interfaces (holes as built, bore past the mouth, vent, regions, mouth
-            cut), each drawn collar (the part's material within the collar) swapped for the part's material within the lining"""
+            cut), each drawn collar (the part's material within the collar) swapped for the part's material within the lining.
+            SOCK_K {other node: k}: that socket k deep (its floor and the rod's end stay, its mouth moves in; the envelope and
+            the mouth cut follow). BOND_K {other node: k}: the lining and the rod's load regions over k of the depth from the
+            floor only; the bore stays full depth and its wall past the bonded length is room"""
+            for q in socks:
+                k = float(SOCK_K.get(q["other"], 1.0))
+                if k < 1.0 and not q.get("_rr_k"):
+                    u = np.asarray(q["u"], float)
+                    q["_rr_depth0"] = q["depth"]; q["depth"] = q["depth"] * k
+                    q["a1"] = np.asarray(q["a0"], float) + u * q["depth"]; q["mid"] = np.asarray(q["a0"], float) + u * q["depth"] / 2
+                    q["_rr_k"] = k
             n0 = len(S.drawn)
             orig_si(S, socks, orig)
             if len(S.drawn) - n0 != len(socks):
@@ -220,7 +244,16 @@ def install(mod, drone):
             for k, q in enumerate(socks):
                 u = np.asarray(q["u"], float)
                 rl = q["R"] + LINING + (TEAR_OS if q.get("horiz") else 0.0)
-                cyl = G.cyl(q["a0"] - u * LINING, q["a1"], rl, seg=40)
+                top = q["a1"]
+                kb = float(BOND_K.get(q["other"], 1.0))
+                if kb < 1.0:                                        # the bonded length from the floor: lining and loads there only
+                    Lb = q["depth"] * kb; a0 = np.asarray(q["a0"], float); top = a0 + u * Lb
+                    L3 = Lb / 3.0; rr = q["R"] + 1.0
+                    S.region(q["nm"], G.cyl(a0 - u * 0.6, top, rr, seg=40))
+                    S.region(q["nm"] + ":mouth", G.cyl(top - u * L3, top, rr, seg=40))
+                    S.region(q["nm"] + ":floor", G.cyl(a0 - u * 0.6, a0 + u * L3, rr, seg=40))
+                    q["bond_mm"] = round(Lb, 2)
+                cyl = G.cyl(q["a0"] - u * LINING, top, rl, seg=40)
                 S.drawn[n0 + k] = orig ^ cyl
                 S.__dict__.setdefault("_rr_lin", []).append(S.drawn[n0 + k]); _LIN.append(S.drawn[n0 + k])
                 q["rl_lin"] = rl
