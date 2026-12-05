@@ -287,46 +287,6 @@
    -34.0
   ],
   [
-   255.5,
-   214.0,
-   37.0
-  ],
-  [
-   188.061,
-   279.45,
-   37.0
-  ],
-  [
-   -188.061,
-   279.45,
-   37.0
-  ],
-  [
-   -285.5,
-   182.011,
-   37.0
-  ],
-  [
-   -285.5,
-   -182.011,
-   37.0
-  ],
-  [
-   -188.061,
-   -279.45,
-   37.0
-  ],
-  [
-   188.061,
-   -279.45,
-   37.0
-  ],
-  [
-   255.5,
-   -214.0,
-   37.0
-  ],
-  [
    211.5,
    240.5,
    -121.0
@@ -435,14 +395,6 @@
   "HU-",
   "HL-",
   "NA",
-  "XT0",
-  "XT1",
-  "XT2",
-  "XT3",
-  "XT4",
-  "XT5",
-  "XT6",
-  "XT7",
   "XB0",
   "XB1",
   "XB2",
@@ -512,14 +464,6 @@
   "head",
   "head",
   "cage",
-  "tip",
-  "tip",
-  "tip",
-  "tip",
-  "tip",
-  "tip",
-  "tip",
-  "tip",
   "tip",
   "tip",
   "tip",
@@ -3008,8 +2952,8 @@
  ],
  "springs": [
   {
-   "i": 74,
-   "j": 73,
+   "i": 66,
+   "j": 65,
    "role": "seat",
    "isotropic": true,
    "k_axial": 100000.0,
@@ -3022,552 +2966,8 @@
    "note": "velcro pack: up the two strap bars' feet, sideways the guides (E about 300 N each off the wall's end), forward the claws' returns (about 600 N each), back the bonded rear stop (two posts, about 260 N each), down the two straps (about 400 N each: 2 legs x 200 N, 20 x 100 mm of hook-and-loop overlap). The model takes 450 N, under the rear stop's pair, the weakest, as the capacity in every direction (conservative)"
   },
   {
-   "i": 0,
-   "j": 57,
-   "role": "bumper",
-   "isotropic": true,
-   "curve": [
-    [
-     0.139,
-     45.7
-    ],
-    [
-     1.109,
-     207.5
-    ],
-    [
-     2.079,
-     221.5
-    ],
-    [
-     3.049,
-     225.5
-    ],
-    [
-     4.02,
-     226.0
-    ],
-    [
-     4.99,
-     226.5
-    ],
-    [
-     5.96,
-     227.0
-    ],
-    [
-     6.93,
-     227.5
-    ],
-    [
-     7.901,
-     228.0
-    ],
-    [
-     8.871,
-     343.1
-    ],
-    [
-     9.841,
-     2212.7
-    ],
-    [
-     10.95,
-     30459.8
-    ],
-    [
-     11.25,
-     121839.3
-    ]
-   ],
-   "k_rigid": 328.78,
-   "k_rot": 10000000.0,
-   "axis": [
-    0.5421,
-    0.454,
-    0.7071
-   ],
-   "note": "TPU 95A hex-core column a 13 x 19 over the floor, infill 20 % (E, duet/bumpers' OS1 pick c65ee625 and its law on the stadium plate), centred on its node (the push passes through the centre, no lever): 227 N at 6.0 mm, stop at 11.2 mm. No force limit of its own: past the stop the node and its rods take it (their checks)"
-  },
-  {
-   "i": 1,
-   "j": 58,
-   "role": "bumper",
-   "isotropic": true,
-   "curve": [
-    [
-     0.139,
-     45.7
-    ],
-    [
-     1.109,
-     207.5
-    ],
-    [
-     2.079,
-     221.5
-    ],
-    [
-     3.049,
-     225.5
-    ],
-    [
-     4.02,
-     226.0
-    ],
-    [
-     4.99,
-     226.5
-    ],
-    [
-     5.96,
-     227.0
-    ],
-    [
-     6.93,
-     227.5
-    ],
-    [
-     7.901,
-     228.0
-    ],
-    [
-     8.871,
-     343.1
-    ],
-    [
-     9.841,
-     2212.7
-    ],
-    [
-     10.95,
-     30459.8
-    ],
-    [
-     11.25,
-     121839.3
-    ]
-   ],
-   "k_rigid": 328.78,
-   "k_rot": 10000000.0,
-   "axis": [
-    0.3948,
-    0.5866,
-    0.7071
-   ],
-   "note": "TPU 95A hex-core column a 13 x 19 over the floor, infill 20 % (E, duet/bumpers' OS1 pick c65ee625 and its law on the stadium plate), centred on its node (the push passes through the centre, no lever): 227 N at 6.0 mm, stop at 11.2 mm. No force limit of its own: past the stop the node and its rods take it (their checks)"
-  },
-  {
-   "i": 2,
-   "j": 59,
-   "role": "bumper",
-   "isotropic": true,
-   "curve": [
-    [
-     0.139,
-     45.7
-    ],
-    [
-     1.109,
-     207.5
-    ],
-    [
-     2.079,
-     221.5
-    ],
-    [
-     3.049,
-     225.5
-    ],
-    [
-     4.02,
-     226.0
-    ],
-    [
-     4.99,
-     226.5
-    ],
-    [
-     5.96,
-     227.0
-    ],
-    [
-     6.93,
-     227.5
-    ],
-    [
-     7.901,
-     228.0
-    ],
-    [
-     8.871,
-     343.1
-    ],
-    [
-     9.841,
-     2212.7
-    ],
-    [
-     10.95,
-     30459.8
-    ],
-    [
-     11.25,
-     121839.3
-    ]
-   ],
-   "k_rigid": 328.78,
-   "k_rot": 10000000.0,
-   "axis": [
-    -0.3948,
-    0.5866,
-    0.7071
-   ],
-   "note": "TPU 95A hex-core column a 13 x 19 over the floor, infill 20 % (E, duet/bumpers' OS1 pick c65ee625 and its law on the stadium plate), centred on its node (the push passes through the centre, no lever): 227 N at 6.0 mm, stop at 11.2 mm. No force limit of its own: past the stop the node and its rods take it (their checks)"
-  },
-  {
-   "i": 3,
-   "j": 60,
-   "role": "bumper",
-   "isotropic": true,
-   "curve": [
-    [
-     0.139,
-     45.7
-    ],
-    [
-     1.109,
-     207.5
-    ],
-    [
-     2.079,
-     221.5
-    ],
-    [
-     3.049,
-     225.5
-    ],
-    [
-     4.02,
-     226.0
-    ],
-    [
-     4.99,
-     226.5
-    ],
-    [
-     5.96,
-     227.0
-    ],
-    [
-     6.93,
-     227.5
-    ],
-    [
-     7.901,
-     228.0
-    ],
-    [
-     8.871,
-     343.1
-    ],
-    [
-     9.841,
-     2212.7
-    ],
-    [
-     10.95,
-     30459.8
-    ],
-    [
-     11.25,
-     121839.3
-    ]
-   ],
-   "k_rigid": 328.78,
-   "k_rot": 10000000.0,
-   "axis": [
-    -0.5962,
-    0.3801,
-    0.7071
-   ],
-   "note": "TPU 95A hex-core column a 13 x 19 over the floor, infill 20 % (E, duet/bumpers' OS1 pick c65ee625 and its law on the stadium plate), centred on its node (the push passes through the centre, no lever): 227 N at 6.0 mm, stop at 11.2 mm. No force limit of its own: past the stop the node and its rods take it (their checks)"
-  },
-  {
-   "i": 4,
-   "j": 61,
-   "role": "bumper",
-   "isotropic": true,
-   "curve": [
-    [
-     0.139,
-     45.7
-    ],
-    [
-     1.109,
-     207.5
-    ],
-    [
-     2.079,
-     221.5
-    ],
-    [
-     3.049,
-     225.5
-    ],
-    [
-     4.02,
-     226.0
-    ],
-    [
-     4.99,
-     226.5
-    ],
-    [
-     5.96,
-     227.0
-    ],
-    [
-     6.93,
-     227.5
-    ],
-    [
-     7.901,
-     228.0
-    ],
-    [
-     8.871,
-     343.1
-    ],
-    [
-     9.841,
-     2212.7
-    ],
-    [
-     10.95,
-     30459.8
-    ],
-    [
-     11.25,
-     121839.3
-    ]
-   ],
-   "k_rigid": 328.78,
-   "k_rot": 10000000.0,
-   "axis": [
-    -0.5962,
-    -0.3801,
-    0.7071
-   ],
-   "note": "TPU 95A hex-core column a 13 x 19 over the floor, infill 20 % (E, duet/bumpers' OS1 pick c65ee625 and its law on the stadium plate), centred on its node (the push passes through the centre, no lever): 227 N at 6.0 mm, stop at 11.2 mm. No force limit of its own: past the stop the node and its rods take it (their checks)"
-  },
-  {
-   "i": 5,
-   "j": 62,
-   "role": "bumper",
-   "isotropic": true,
-   "curve": [
-    [
-     0.139,
-     45.7
-    ],
-    [
-     1.109,
-     207.5
-    ],
-    [
-     2.079,
-     221.5
-    ],
-    [
-     3.049,
-     225.5
-    ],
-    [
-     4.02,
-     226.0
-    ],
-    [
-     4.99,
-     226.5
-    ],
-    [
-     5.96,
-     227.0
-    ],
-    [
-     6.93,
-     227.5
-    ],
-    [
-     7.901,
-     228.0
-    ],
-    [
-     8.871,
-     343.1
-    ],
-    [
-     9.841,
-     2212.7
-    ],
-    [
-     10.95,
-     30459.8
-    ],
-    [
-     11.25,
-     121839.3
-    ]
-   ],
-   "k_rigid": 328.78,
-   "k_rot": 10000000.0,
-   "axis": [
-    -0.3948,
-    -0.5866,
-    0.7071
-   ],
-   "note": "TPU 95A hex-core column a 13 x 19 over the floor, infill 20 % (E, duet/bumpers' OS1 pick c65ee625 and its law on the stadium plate), centred on its node (the push passes through the centre, no lever): 227 N at 6.0 mm, stop at 11.2 mm. No force limit of its own: past the stop the node and its rods take it (their checks)"
-  },
-  {
-   "i": 6,
-   "j": 63,
-   "role": "bumper",
-   "isotropic": true,
-   "curve": [
-    [
-     0.139,
-     45.7
-    ],
-    [
-     1.109,
-     207.5
-    ],
-    [
-     2.079,
-     221.5
-    ],
-    [
-     3.049,
-     225.5
-    ],
-    [
-     4.02,
-     226.0
-    ],
-    [
-     4.99,
-     226.5
-    ],
-    [
-     5.96,
-     227.0
-    ],
-    [
-     6.93,
-     227.5
-    ],
-    [
-     7.901,
-     228.0
-    ],
-    [
-     8.871,
-     343.1
-    ],
-    [
-     9.841,
-     2212.7
-    ],
-    [
-     10.95,
-     30459.8
-    ],
-    [
-     11.25,
-     121839.3
-    ]
-   ],
-   "k_rigid": 328.78,
-   "k_rot": 10000000.0,
-   "axis": [
-    0.3948,
-    -0.5866,
-    0.7071
-   ],
-   "note": "TPU 95A hex-core column a 13 x 19 over the floor, infill 20 % (E, duet/bumpers' OS1 pick c65ee625 and its law on the stadium plate), centred on its node (the push passes through the centre, no lever): 227 N at 6.0 mm, stop at 11.2 mm. No force limit of its own: past the stop the node and its rods take it (their checks)"
-  },
-  {
-   "i": 7,
-   "j": 64,
-   "role": "bumper",
-   "isotropic": true,
-   "curve": [
-    [
-     0.139,
-     45.7
-    ],
-    [
-     1.109,
-     207.5
-    ],
-    [
-     2.079,
-     221.5
-    ],
-    [
-     3.049,
-     225.5
-    ],
-    [
-     4.02,
-     226.0
-    ],
-    [
-     4.99,
-     226.5
-    ],
-    [
-     5.96,
-     227.0
-    ],
-    [
-     6.93,
-     227.5
-    ],
-    [
-     7.901,
-     228.0
-    ],
-    [
-     8.871,
-     343.1
-    ],
-    [
-     9.841,
-     2212.7
-    ],
-    [
-     10.95,
-     30459.8
-    ],
-    [
-     11.25,
-     121839.3
-    ]
-   ],
-   "k_rigid": 328.78,
-   "k_rot": 10000000.0,
-   "axis": [
-    0.5421,
-    -0.454,
-    0.7071
-   ],
-   "note": "TPU 95A hex-core column a 13 x 19 over the floor, infill 20 % (E, duet/bumpers' OS1 pick c65ee625 and its law on the stadium plate), centred on its node (the push passes through the centre, no lever): 227 N at 6.0 mm, stop at 11.2 mm. No force limit of its own: past the stop the node and its rods take it (their checks)"
-  },
-  {
    "i": 8,
-   "j": 65,
+   "j": 57,
    "role": "bumper",
    "isotropic": true,
    "curve": [
@@ -3635,7 +3035,7 @@
   },
   {
    "i": 9,
-   "j": 66,
+   "j": 58,
    "role": "bumper",
    "isotropic": true,
    "curve": [
@@ -3703,7 +3103,7 @@
   },
   {
    "i": 10,
-   "j": 67,
+   "j": 59,
    "role": "bumper",
    "isotropic": true,
    "curve": [
@@ -3771,7 +3171,7 @@
   },
   {
    "i": 11,
-   "j": 68,
+   "j": 60,
    "role": "bumper",
    "isotropic": true,
    "curve": [
@@ -3839,7 +3239,7 @@
   },
   {
    "i": 12,
-   "j": 69,
+   "j": 61,
    "role": "bumper",
    "isotropic": true,
    "curve": [
@@ -3907,7 +3307,7 @@
   },
   {
    "i": 13,
-   "j": 70,
+   "j": 62,
    "role": "bumper",
    "isotropic": true,
    "curve": [
@@ -3975,7 +3375,7 @@
   },
   {
    "i": 14,
-   "j": 71,
+   "j": 63,
    "role": "bumper",
    "isotropic": true,
    "curve": [
@@ -4043,7 +3443,7 @@
   },
   {
    "i": 15,
-   "j": 72,
+   "j": 64,
    "role": "bumper",
    "isotropic": true,
    "curve": [
@@ -4133,16 +3533,16 @@
   },
   {
    "name": "core",
-   "mass_g": 415.54,
+   "mass_g": 415.32,
    "cg": [
-    2.501483611685998,
-    1.4293136641478554,
-    -50.765682485440635
+    2.493883029952807,
+    1.4167061542906672,
+    -50.76097105846095
    ],
    "I_gmm2": [
-    314925.0,
-    718843.0,
-    723036.0
+    318203.0,
+    711813.0,
+    719396.0
    ],
    "nodes": [
     25,
@@ -4188,7 +3588,7 @@
     49,
     50,
     51,
-    74
+    66
    ]
   },
   {
@@ -4205,64 +3605,64 @@
     841265.0
    ],
    "nodes": [
-    73
+    65
    ]
   }
  ],
  "masses": [
   {
    "node": 0,
-   "mass_g": 12.31,
+   "mass_g": 9.73,
    "what": "cage"
   },
   {
    "node": 1,
-   "mass_g": 13.91,
+   "mass_g": 11.5,
    "what": "cage"
   },
   {
    "node": 2,
-   "mass_g": 12.66,
+   "mass_g": 9.94,
    "what": "cage"
   },
   {
    "node": 3,
-   "mass_g": 13.33,
+   "mass_g": 10.8,
    "what": "cage"
   },
   {
    "node": 4,
-   "mass_g": 13.33,
+   "mass_g": 10.8,
    "what": "cage"
   },
   {
    "node": 5,
-   "mass_g": 12.66,
+   "mass_g": 9.94,
    "what": "cage"
   },
   {
    "node": 6,
-   "mass_g": 13.91,
+   "mass_g": 11.49,
    "what": "cage"
   },
   {
    "node": 7,
-   "mass_g": 12.31,
+   "mass_g": 9.73,
    "what": "cage"
   },
   {
    "node": 8,
-   "mass_g": 24.58,
+   "mass_g": 24.61,
    "what": "cage"
   },
   {
    "node": 9,
-   "mass_g": 20.71,
+   "mass_g": 20.74,
    "what": "cage"
   },
   {
    "node": 10,
-   "mass_g": 15.47,
+   "mass_g": 15.49,
    "what": "cage"
   },
   {
@@ -4272,17 +3672,17 @@
   },
   {
    "node": 12,
-   "mass_g": 15.47,
+   "mass_g": 15.5,
    "what": "cage"
   },
   {
    "node": 13,
-   "mass_g": 20.71,
+   "mass_g": 20.74,
    "what": "cage"
   },
   {
    "node": 14,
-   "mass_g": 24.58,
+   "mass_g": 24.61,
    "what": "cage"
   },
   {
@@ -4292,7 +3692,7 @@
   },
   {
    "node": 16,
-   "mass_g": 37.83,
+   "mass_g": 37.97,
    "what": "cage"
   },
   {
@@ -4342,86 +3742,54 @@
   },
   {
    "node": 57,
-   "mass_g": 6.32,
+   "mass_g": 6.9,
    "what": "tip"
   },
   {
    "node": 58,
-   "mass_g": 6.32,
+   "mass_g": 6.9,
    "what": "tip"
   },
   {
    "node": 59,
-   "mass_g": 6.32,
+   "mass_g": 6.9,
    "what": "tip"
   },
   {
    "node": 60,
-   "mass_g": 6.32,
+   "mass_g": 6.9,
    "what": "tip"
   },
   {
    "node": 61,
-   "mass_g": 6.32,
+   "mass_g": 6.9,
    "what": "tip"
   },
   {
    "node": 62,
-   "mass_g": 6.32,
+   "mass_g": 6.9,
    "what": "tip"
   },
   {
    "node": 63,
-   "mass_g": 6.32,
+   "mass_g": 6.9,
    "what": "tip"
   },
   {
    "node": 64,
-   "mass_g": 6.32,
-   "what": "tip"
-  },
-  {
-   "node": 65,
-   "mass_g": 6.9,
-   "what": "tip"
-  },
-  {
-   "node": 66,
-   "mass_g": 6.9,
-   "what": "tip"
-  },
-  {
-   "node": 67,
-   "mass_g": 6.9,
-   "what": "tip"
-  },
-  {
-   "node": 68,
-   "mass_g": 6.9,
-   "what": "tip"
-  },
-  {
-   "node": 69,
-   "mass_g": 6.9,
-   "what": "tip"
-  },
-  {
-   "node": 70,
-   "mass_g": 6.9,
-   "what": "tip"
-  },
-  {
-   "node": 71,
-   "mass_g": 6.9,
-   "what": "tip"
-  },
-  {
-   "node": 72,
    "mass_g": 6.9,
    "what": "tip"
   }
  ],
  "contact_nodes": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
   16,
   17,
   18,
@@ -4435,15 +3803,7 @@
   61,
   62,
   63,
-  64,
-  65,
-  66,
-  67,
-  68,
-  69,
-  70,
-  71,
-  72
+  64
  ],
  "capacities": {
   "socket_shear_MPa": 10.0,
@@ -4451,14 +3811,14 @@
   "node_MPa": 40.0
  },
  "landing_nodes": [
-  65,
-  66,
-  67,
-  68,
-  69,
-  70,
-  71,
-  72
+  57,
+  58,
+  59,
+  60,
+  61,
+  62,
+  63,
+  64
  ],
  "protected": [
   {
@@ -4636,44 +3996,44 @@
    0.0
   ],
   [
-   12.224,
-   10.238,
-   15.945
+   0.0,
+   0.0,
+   0.0
   ],
   [
-   8.804,
-   13.081,
-   15.768
+   0.0,
+   0.0,
+   0.0
   ],
   [
-   -8.804,
-   13.081,
-   15.768
+   0.0,
+   0.0,
+   0.0
   ],
   [
-   -13.295,
-   8.476,
-   15.768
+   0.0,
+   0.0,
+   0.0
   ],
   [
-   -13.295,
-   -8.476,
-   15.768
+   0.0,
+   0.0,
+   0.0
   ],
   [
-   -8.804,
-   -13.081,
-   15.768
+   0.0,
+   0.0,
+   0.0
   ],
   [
-   8.804,
-   -13.081,
-   15.768
+   0.0,
+   0.0,
+   0.0
   ],
   [
-   12.224,
-   -10.238,
-   15.945
+   0.0,
+   0.0,
+   0.0
   ],
   [
    0.0,

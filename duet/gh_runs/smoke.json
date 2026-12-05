@@ -1,0 +1,5 @@
+{"runs": [
+ {"name": "smoke-solvers", "minutes": 20,
+  "cmd": "python3 -c \"import pypardiso, skfmm, manifold3d, skimage, trimesh, scipy; import numpy as np, scipy.sparse as sp; A=sp.random(400,400,0.02,random_state=1)+sp.eye(400)*5; x=pypardiso.spsolve(A.tocsr(), np.ones(400)); print('pypardiso ok', float(abs(A@x-1).max()))\" && python3 nox/solid_check.py duet/conquest/side_bumper/meshes/core_placeholder.stl > duet/gh_runs/out/smoke/solid_check.txt; cat duet/gh_runs/out/smoke/solid_check.txt",
+  "out": "duet/gh_runs/out/smoke"}
+]}

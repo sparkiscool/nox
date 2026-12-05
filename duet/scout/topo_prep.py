@@ -57,6 +57,7 @@ RING_MIN = 2.6           # ... and the bumper seat's foot ring under the dome
 CENTRE = ("B3", "B7", "M3", "M7", "R0", "W3")   # centre-line parts: symmetrised about y = 0, printed with that plane a grid plane (pass 4)
 PAIRS = ("T0", "T2", "M1", "B0", "B1", "B2", "pod1", "pod2", "LEDL1", "LEDL2", "W0", "W1", "W2")   # one of a left / right pair: the twin is its mirror
 SEAT_SUPPORT_T = 2.0    # the dome's crush reaction is held on the seat cells within this of the dome (DEFAULT 3 Dec, seat_face)
+SEAT_EXACT = False       # --seat-exact (pass 8 seats, 4 Dec): the washer ring out of the dome's room cut, the land held flat
 SMALL_TUBE = (3.0, 1.5)
 MAX_THRUST_N = 9.6         # 975 g per motor (duet/results/scout_duet.json T2, E)
 YAW_NM = 0.12              # E: 5" prop at full thrust
@@ -419,14 +420,31 @@ def face_interface(S, G, DS, D, n):
     zf = float(D.extra["faces"][n]["z_f"]); keep_r = float(sp["nodes"][n]["dome_keep_out"]["r"])
     T4 = np.eye(4); T4[:3, :3] = G._rot_z_to(u); T4[:3, 3] = c
     W = lambda m: m.transform(T4[:3, :])                                  # noqa: E731
+    ring = W(FC.washer_ring(sp, zf))
     cuts = [W(x) for x in FC.face_cuts(sp, zf, keep_r)]
-    face = U([G.diff(W(FC.face_add(sp, zf, 3.0)), cuts), W(FC.washer_ring(sp, zf))])
+    if SEAT_EXACT:
+        # pass 8 seats (Spark 4 Dec 19:44 via the coordinator: "the TPU bumpers and their seats stay as the crush study drew
+        # them"). The washer ring stands on the floor inside the dome's room, so as a cut the room took it out of every build
+        # (the engine subtracts the cuts exactly): T0, T2, B3, B7's first pass 8 builds had no ring (75 mm3 each, M). The room
+        # is cut less the ring now, and a guard holds the land's top and side flat (a cut face is exact; a free skin rim is
+        # rounded by skin_round_mm: 39 mm3 of B3's land went, M): the space over the face out to the land + 2, and a 2 mm
+        # ring round the land's side
+        cuts[0] = cuts[0] - ring
+        dd = FC.dims(sp); zb = zf + dd["RISE"]; ro = dd["R_FACE"] + FC.LAND
+        guard = U([G.cyl([0, 0, zb], [0, 0, zb + FC.ROOM_H], ro + 2.0, seg=FC.SEG),
+                   G.diff(G.cyl([0, 0, zb - 1.0], [0, 0, zb + 0.01], ro + 2.0, seg=FC.SEG),
+                          [G.cyl([0, 0, zb - 2.0], [0, 0, zb + 1.0], ro, seg=FC.SEG)])])
+        S.keep.append(W(guard))
+    face = U([G.diff(W(FC.face_add(sp, zf, 3.0)), cuts), ring])
     S.drawn.append(face)
     S.bores += cuts
     dome = to_man(D.solids[f"dome {n}"])
     S.region("seat", seat_face(G, face, dome))
     S.support = "seat"
     S.notes.append(f"raised face (45 deg dish, floor z_f {zf:g}, M3 insert, washer ring) held: the dome's crush on the dish")
+    if SEAT_EXACT:
+        S.notes.append("seat exact (pass 8 seats): the washer ring kept out of the dome's room cut; the land's top and side held "
+                       "flat by a guard (the space over the face to the land + 2, a 2 mm ring round its side)")
     return S
 
 
@@ -1204,11 +1222,16 @@ def main():
                          "(duet/results/landing_scout.json, F)")
     ap.add_argument("--v7", action="store_true", help="pass 7 (4 Dec, the core from topology): --v6, the core mirrored about y = 0 "
                     "(a mirrored interface that lands in a real cut is dropped on both sides) and its thin drawn walls grown into the room")
+    ap.add_argument("--seat-exact", action="store_true", help="pass 8 seats (4 Dec, the coordinator: the TPU bumpers and their "
+                    "seats stay as the crush study drew them): the washer ring kept out of the dome's room cut, the land held flat")
+    ap.add_argument("--rod-room", action="store_true", help="nodes: only the bore linings, seat and bosses fixed, room round and between "
+                    "the sockets (duet/lib/node_room.py, Spark 4 Dec)")
     ap.add_argument("--v5", action="store_true", help="pass 5 (3 Dec): --v4, the head and cradle as mounts.head draws them, the core's "
                     "drawn and room held inside its own x extent (the 180 bed), the engine's print-pose export")
     a = ap.parse_args()
-    global PASS_BUMPER, V4, V5, V6, V7
+    global PASS_BUMPER, V4, V5, V6, V7, SEAT_EXACT
     V7 = a.v7
+    SEAT_EXACT = a.seat_exact
     a.v6 = a.v6 or a.v7
     V6 = a.v6
     a.v5 = a.v5 or a.v6
@@ -1223,6 +1246,10 @@ def main():
     other = sys.modules.setdefault("duet.scout.topo_prep", me)
     if other is not me:
         other.V4, other.V5, other.V6, other.V7, other.PASS_BUMPER = V4, V5, V6, V7, PASS_BUMPER
+        other.SEAT_EXACT = SEAT_EXACT
+    if a.rod_room:
+        from duet.lib import node_room
+        node_room.install(me, "scout")
     if a.v4:
         a.pass3 = True
     if a.pass3:

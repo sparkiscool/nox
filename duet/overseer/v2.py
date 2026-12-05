@@ -408,6 +408,13 @@ def core_v2(D, p):
     # the +y wall over the shelf thinned to 2.0 along the power board's keep-out (60 wide, E: its +y edge stood 1.5 into the 3.5 wall)
     pb_ = EL.PB
     bcut.append(G.box([-pb_[0] / 2 - 1.5, w - wy - 1.0, zt1], [pb_[0] / 2 + 1.5, w - 2.0, z1 - 4.0]))
+    # the Pi's USB-C and two micro HDMI (V1's model, drawn 2.0 past the board's edge, E) stood 1.5 into the +y wall: the wall thinned
+    # to 2.0 over each, 1.0 past its sides and 0.5 over and under (5 Dec; a cut, nothing added; 0 clearance on V1's model, the
+    # Pi is fed through the GPIO so nothing plugs in there). DEFAULT; the alternative, a through window, frees 2.0 more
+    from duet.overseer import elec_v1_models as V1M
+    for lo, hi in V1M.pi_side_jacks():
+        if hi[1] > w - wy:
+            bcut.append(G.box([lo[0] - 1.0, w - wy - 1.0, lo[2] - 0.5], [hi[0] + 1.0, w - 2.0, hi[2] + 0.5]))
     if fcore:
         # the plugs' window in the front wall (the Pi's ports face forward), the pack's front claws, returns and the XT60W-M's sleeve
         lo, hi = EL.pi_box("plugs")
@@ -455,34 +462,66 @@ def elec_v2(D, p):
     """the bought parts in the core at elec_layout's places, his flow clip (printed), the cameras on their nodes"""
     d = _d(); C = d.core_v5(p); z0 = C["z0"]
     zp = EL.Z_PI
+    # the drawings are V1's own models (Spark 5 Dec 04:11Z: "make sure that the electronics match the v1 overseer"; elec_v1_models.py)
+    # on V2's mounts; each row keeps V2's mass and its CG where V2's envelope put it (DEFAULT: the balance and the pack's place do not
+    # move for a drawing; alternative: each model's own CG)
+    from duet.overseer import elec_v1_models as V1M
+    V1C = V1M.V1_COL
+
+    def cg_of(solid):
+        return G.to_trimesh(solid).center_mass.tolist()
     pi = [G.box(*EL.pi_box(k)) for k in ("board", "cooler", "ports")]
-    D.part("Pi 5 + Active Cooler", G.union(pi), role="bought", material="bought", mass_g=d.MASS["pi"], protect=True, group="core",
-           color="#264653", tag="E", note="85 x 56 board on his four Ø7 posts (4 x M2.5 x 5 self-tapping from above through the shelf's Ø7 "
-                                          "holes), Active Cooler, ports " + ("forward" if EL.PI_DIR > 0 else "aft") + " (spec; envelope E)")
+    pi_body, pi_cool = V1M.pi5(zp)
+    D.part("Pi 5 + Active Cooler", pi_body, role="bought", material="bought", mass_g=d.MASS["pi"], protect=True, group="core",
+           color=V1C, tag="E", cg=cg_of(G.union(pi)),
+           note="85 x 56 board on his four Ø7 posts (4 x M2.5 x 5 self-tapping from above through the shelf's Ø7 holes), Active Cooler, "
+                "ports " + ("forward" if EL.PI_DIR > 0 else "aft") + " (spec); drawn as V1's model (bought_meshes.py: ports, GPIO 2 x "
+                "20, SoC, RAM, PMIC), turned to V2's ports; mass and CG as V2's envelope (E)")
+    D.part("Pi 5 Active Cooler (fins and fan)", pi_cool, role="bought", material="bought", mass_g=0.0, protect=True, group="core",
+           color=V1M.V1_COOLER, tag="C", cg=cg_of(pi_cool),
+           note="V1's model of the Active Cooler (63.5 x 42.5 x 13.7, fins and fan) on the Pi; its mass is in the Pi's 55 g (as V1)")
     for i, (x, y) in enumerate(EL.PI_HOLES):
         d.add_screw(D, f"Pi M2.5 x 5 {i + 1}", "Pi 5", 1, [x, y, zp + EL.PI_T], [0, 0, 1], "M2.5 x 6", "Ø2.2 x 4 pilot in the core's post",
                     washer=False, note="self-tapping, from above through the shelf's Ø7 hole (elec_layout)")
     pb = EL.PB
-    D.bought_box("power board", [-pb[0] / 2, -pb[1] / 2, EL.Z_PB], [pb[0] / 2, pb[1] / 2, EL.Z_PB + pb[2]], 14.0, color="#1b4332",
-                 group="core", note="keep-out 60 x 60 x 10 (E, board not on hand), on 4 x M3 x 30 studs up from under the shelf, 3.0 nylon "
-                                    "standoff nuts")
-    D.bought_box("FC MicoAir743-Lite", [-EL.FC[0] / 2, -EL.FC[1] / 2, EL.Z_FC], [EL.FC[0] / 2, EL.FC[1] / 2, EL.Z_FC + EL.FC[2]], 10.0,
-                 color="#1b4332", group="core", note="36 x 36 (spec) on the studs over the power board: 10 nylon standoffs and grommets, nylon "
-                                                     "nuts from above")
+    pb_lo, pb_hi = [-pb[0] / 2, -pb[1] / 2, EL.Z_PB], [pb[0] / 2, pb[1] / 2, EL.Z_PB + pb[2]]
+    D.part("power board", V1M.power_board(), role="bought", material="bought", mass_g=14.0, protect=True, group="core", color=V1C,
+           tag="E", cg=((np.asarray(pb_lo) + np.asarray(pb_hi)) / 2).tolist(),
+           note="on 4 x M3 x 30 studs up from under the shelf, 3.0 nylon standoff nuts; drawn as V1's 55A 4-in-1 (44 x 43.5, FETs, caps, "
+                "pads) with its posts to the FC, square on V2's studs (V1 turns its stack 45 deg); the board is not on hand: V2's 60 x 60 "
+                "x 10 keep-out is its own row")["viewer_group"] = "electronics"
+    D.part("power board keep-out", G.box(pb_lo, pb_hi), role="keep-out", material="none", mass_g=0.0, protect=False, group="core",
+           color="#1b4332", tag="E", cg=((np.asarray(pb_lo) + np.asarray(pb_hi)) / 2).tolist(),
+           note="the power board's keep-out, 60 x 60 x 10 (Spark 4 Dec 01:02Z: bigger round the edges; E, the board not on hand): no "
+                "mass; the topology room and the checks keep out of it")["opacity"] = 0.12
+    D.part("FC MicoAir743-Lite", V1M.fc(), role="bought", material="bought", mass_g=10.0, protect=True, group="core", color=V1C, tag="E",
+           cg=[0.0, 0.0, EL.Z_FC + EL.FC[2] / 2],
+           note="36 x 36 (spec) on the studs over the power board: 10 nylon standoffs and grommets, nylon nuts from above; drawn as V1's "
+                "model (USB-C, gyro, baro, MCU, plug rows), square (V1 45 deg)")
     for i, (x, y) in enumerate(EL.STUDS):
         d.add_screw(D, f"FC nylon nut {i + 1}", "FC stack", 4, [x, y, EL.Z_FC + 1.6 + EL.NUT_H], [0, 0, 1], "M3 x 30",
                     "M3 nylon nut on the stack's stud", washer=False, clamps=["FC MicoAir743-Lite", "power board"],
                     note="nut driver from above (elec_layout)")
+    zb = z0 + EL.FLOOR_T - EL.BUCK_SINK
+    # V1's models (each its own way round on V2's mount, DEFAULT where V2's mount leaves it open: the cap's leads and the UBEC's
+    # tails toward the side that is clear, the buck turned +90)
+    v1m = {"UBEC 5 V": V1M.ubec(-1), "ESC cap": V1M.esc_cap(1), "RX XR2": V1M.rx(), "buck 12 V": V1M.buck(zb, 1)}
     for nm, lo, hi, m in (("UBEC 5 V", *EL.shelf_box("UBEC 5 V"), d.MASS["ubec"]),
                           ("ESC cap", *EL.shelf_box("ESC cap"), d.MASS["esc_cap"]),
                           ("RX XR2", *EL.shelf_box("RX XR2"), d.MASS["rx"]),
                           ("light switch", *EL.shelf_box("light switch"), 3.0),
-                          ("buck 12 V", [33.0, -10.0, z0 + EL.FLOOR_T - EL.BUCK_SINK], [49.0, 10.0, z0 + EL.FLOOR_T - EL.BUCK_SINK + 8.0],
-                           d.MASS["buck"])):
-        D.bought_box(nm, lo, hi, m, color="#6c757d", group="core", note="elec_layout's place and mount (VHB and zip ties, E)")
+                          ("buck 12 V", [33.0, -10.0, zb], [49.0, 10.0, zb + 8.0], d.MASS["buck"])):
+        if nm in v1m:
+            D.part(nm, v1m[nm], role="bought", material="bought", mass_g=m, protect=True, group="core", color=V1C, tag="E",
+                   cg=((np.asarray(lo) + np.asarray(hi)) / 2).tolist(),
+                   note="elec_layout's place and mount (VHB and zip ties, E); drawn as V1's model")
+        else:                     # V1 has no light switch: V2's own box
+            D.bought_box(nm, lo, hi, m, color="#6c757d", group="core", note="elec_layout's place and mount (VHB and zip ties, E)")
     fl = EL.FLOW; fc = EL.FLOW_C
-    D.bought_box("flow MTF-02P", [fc[0] - fl[0] / 2, -fl[1] / 2, z0 - fl[2] - 0.3], [fc[0] + fl[0] / 2, fl[1] / 2, z0 - 0.3], d.MASS["flow"],
-                 color="#2a9d8f", group="core", note="MicoAir MTF-02P (spec) in his flow clip v1 under the floor's front, lens down")
+    D.part("flow MTF-02P", V1M.flow(z0), role="bought", material="bought", mass_g=d.MASS["flow"], protect=True, group="core", color=V1C,
+           tag="E", cg=[fc[0], 0.0, z0 - fl[2] / 2 - 0.3],
+           note="MicoAir MTF-02P (spec) in his flow clip v1 under the floor's front, lens down; drawn as V1's model, its plug toward the "
+                "clip's nose notch")
     # his clip v1 (pocket + 0.2 a side and 0.3 deep, 3.0 floor and walls, 12 x 10 window, nose notch, flange to the two bosses)
     pk = [fc[0] - fl[0] / 2 - 0.2, -fl[1] / 2 - 0.2, z0 - fl[2] - 0.3 - 0.01], [fc[0] + fl[0] / 2 + 0.2, fl[1] / 2 + 0.2, z0 + 0.1]
     zc = pk[0][2] - 3.0
@@ -501,14 +540,17 @@ def elec_v2(D, p):
     D.bought_box("wires and plugs", [-40.0, -11.0, z0 + EL.FLOOR_T + 0.5], [28.0, 11.0, zp - 0.5], d.MASS["wires"], color="#6c757d",
                  group="core", protect=False, note="80 g as the baseline (E): the bundle under the Pi; motor leads along the arms")
     for cm in d.cams_v5(p):
-        r = D.part(cm["name"], d.cam_env(cm), role="bought", material="bought", mass_g=d.MASS["cam"], protect=True, group="camera",
-                   color="#111111", tag="E", note=f"camera at {cm['yaw']:.0f} deg yaw, 10 deg down: DECXIN 2633V2 38 x 38 (P) on his four "
-                                                  f"Ø12 x 8 bosses, 4 x M2.5 x 6 from the front into heat-set inserts")
+        r = D.part(cm["name"], V1M.camera(cm, d.ELEC["cam_front"]), role="bought", material="bought", mass_g=d.MASS["cam"], protect=True,
+                   group="camera", color=V1C, tag="E", cg=cg_of(d.cam_env(cm)),
+                   note=f"camera at {cm['yaw']:.0f} deg yaw, 10 deg down: DECXIN 2633V2 38 x 38 (P) on his four Ø12 x 8 bosses, 4 x M2.5 "
+                        f"x 6 from the front into heat-set inserts; drawn as V1's model, its board's front on V2's")
         r["at_node"] = cm["node"]
     D.extra["slides_v2"] = [
-        dict(name="Pi 5 in from the -y side", parts=["Pi 5 + Active Cooler"], stage=1, lift=[0.0, 0.0, 0.5], dirs=[[0.0, -1.0, 0.0]],
+        dict(name="Pi 5 in from the -y side", parts=["Pi 5 + Active Cooler", "Pi 5 Active Cooler (fins and fan)"], stage=1,
+             lift=[0.0, 0.0, 0.5], dirs=[[0.0, -1.0, 0.0]],
              travel=80.0, note="the Pi slides in over its four Ø7 posts between the floor and the shelf (the -y side open, elec_layout)"),
-        dict(name="power board and FC in from the -y side", parts=["power board", "FC MicoAir743-Lite"], stage=4, lift=[0.0, 0.0, 0.5],
+        dict(name="power board and FC in from the -y side", parts=["power board", "power board keep-out", "FC MicoAir743-Lite"], stage=4,
+             lift=[0.0, 0.0, 0.5],
              dirs=[[0.0, -1.0, 0.0], [0.0, 0.0, 1.0]], travel=90.0,
              note="the stack goes in between the shelf and the top ring, the M3 x 30 studs up from under the shelf after it")]
     D.extra["access"] = access_v2(p)

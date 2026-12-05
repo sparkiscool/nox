@@ -1,0 +1,44 @@
+{
+ "drone": "overseer",
+ "part": "B0",
+ "rows": [
+  {
+   "label": "q100",
+   "node": "node B0",
+   "twin": null,
+   "run": "duet/overseer/topo_runs/B0/rq_skin26_bf_q100",
+   "mass_change_g": 1.05,
+   "mass_topo_g": 17.18,
+   "print_down": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "worst_index": 0.278,
+   "worst_index_drawn": 0.455,
+   "print_down_test": true,
+   "sock_k_rod": null,
+   "sock_k_tube": null,
+   "sock_depths": [
+    "T0-B0:9.0",
+    "B0-T1:9.0",
+    "B0-B1:10.0",
+    "B7-B0:10.26",
+    "CML-B0:10.25",
+    "P0-B0:10.25",
+    "HL+-B0:17.75",
+    "NA-B0:8.75"
+   ],
+   "model": "v1",
+   "rc": 0,
+   "s": 73,
+   "worst_cm": 28.2,
+   "worst_case": "corner hit 35 g on XB7 alone, dir (+0.93 -0.00 -0.37)",
+   "worst_fail": "moment_i: B0-T1",
+   "flat_cm": 93.0,
+   "mass_g": 2354.9,
+   "node_min_cm": 28.2
+  }
+ ],
+ "note": "landing.py (F) on the drone with the node and its twin at each run's mass and print direction; v1 today's model, v2 the pick (duet/LANDING_MODEL.md). node_min_cm: the lowest case whose failure names the node or its twin"
+}

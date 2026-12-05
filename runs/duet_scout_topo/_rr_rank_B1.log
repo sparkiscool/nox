@@ -1,0 +1,33 @@
+20:39:56 scout B1: ['base', 'e10', 'e3', 'nowebs', 'lin25', 'hub45'] at h 1.5, gen x 1.0, 2400 s each, 2 slots
+20:39:56 start rr_base_rk: /usr/bin/python3 /home/user/nox/.claude/worktrees/agent-a51e42291ec340253/duet/scout/topo_run.py B1 --pass rr_base --h 1.5 --tag rk --gen-scale 1.0 --time-limit 2400
+21:30:42 end rr_base_rk: rc 0, 3046 s, peak 1.40398 GB, mass 10.3 -> 10.31 g, worst 0.644 -> 0.566, gate True, wall2 False, accepted False ['wall under 2.0', 'mirrored print FAIL (2.0 wall)'] 
+21:30:56 start rr_e10_rk: /usr/bin/python3 /home/user/nox/.claude/worktrees/agent-a51e42291ec340253/duet/scout/topo_run.py B1 --pass rr_e10 --h 1.5 --tag rk --gen-scale 1.0 --time-limit 2400
+21:33:42 scout B1: ['lin26', 's_e10', 's_e3', 's_nowebs', 's_hub45', 'lin25', 'lin30'] at h 1.5, gen x 1.0, 2400 s each, 2 slots
+21:42:22 rr_lin26: equal mass x 1.0: gen 1.41 cm3 (drawn 8509 less fixed 7095 mm3, C)
+21:42:22 start rr_lin26_rk: /usr/bin/python3 /home/user/nox/.claude/worktrees/agent-a51e42291ec340253/duet/scout/topo_run.py B1 --pass rr_lin26 --h 1.5 --tag rk --gen-scale 1.0 --time-limit 2400 --gen 1.41
+21:46:22 rr_s_e10: equal mass x 1.0: gen 1.41 cm3 (drawn 8509 less fixed 7095 mm3, C)
+21:46:22 start rr_s_e10_rk: /usr/bin/python3 /home/user/nox/.claude/worktrees/agent-a51e42291ec340253/duet/scout/topo_run.py B1 --pass rr_s_e10 --h 1.5 --tag rk --gen-scale 1.0 --time-limit 2400 --gen 1.41
+21:59:06 scout B1: ['lin26', 's_e10', 's_e3', 's_nowebs', 's_hub45', 'base', 'lin25', 'lin30'] at h 1.75, gen x 1.0, 36000 s each, 2 slots
+21:59:06 rr_lin26: equal mass x 1.0: gen 1.41 cm3 (drawn 8509 less fixed 7095 mm3, C)
+21:59:06 start rr_lin26_rk2: /usr/bin/python3 /home/user/nox/.claude/worktrees/agent-a51e42291ec340253/duet/scout/topo_run.py B1 --pass rr_lin26 --h 1.75 --tag rk2 --gen-scale 1.0 --time-limit 36000 --set min_stage=3 --set max_stage=5 --set hold_stage=6 --gen 1.41
+22:03:06 rr_s_e10: equal mass x 1.0: gen 1.41 cm3 (drawn 8509 less fixed 7095 mm3, C)
+22:03:06 start rr_s_e10_rk2: /usr/bin/python3 /home/user/nox/.claude/worktrees/agent-a51e42291ec340253/duet/scout/topo_run.py B1 --pass rr_s_e10 --h 1.75 --tag rk2 --gen-scale 1.0 --time-limit 36000 --set min_stage=3 --set max_stage=5 --set hold_stage=6 --gen 1.41
+22:53:10 end rr_lin26_rk2: rc 0, 3244 s, peak 0.8407 GB, mass 10.3 -> 10.29 g, worst 0.595 -> 0.438, gate True, wall2 True, accepted True  
+22:53:27 rr_s_e3: equal mass x 1.0: gen 1.41 cm3 (drawn 8509 less fixed 7095 mm3, C)
+22:53:27 start rr_s_e3_rk2: /usr/bin/python3 /home/user/nox/.claude/worktrees/agent-a51e42291ec340253/duet/scout/topo_run.py B1 --pass rr_s_e3 --h 1.75 --tag rk2 --gen-scale 1.0 --time-limit 36000 --set min_stage=3 --set max_stage=5 --set hold_stage=6 --gen 1.41
+23:20:35 end rr_s_e3_rk2: rc 0, 1628 s, peak 0.850432 GB, mass 10.3 -> 10.08 g, worst 0.607 -> 0.544, gate True, wall2 True, accepted True  
+23:20:48 rr_s_nowebs: equal mass x 1.0: gen 1.41 cm3 (drawn 8509 less fixed 7095 mm3, C)
+23:20:48 start rr_s_nowebs_rk2: /usr/bin/python3 /home/user/nox/.claude/worktrees/agent-a51e42291ec340253/duet/scout/topo_run.py B1 --pass rr_s_nowebs --h 1.75 --tag rk2 --gen-scale 1.0 --time-limit 36000 --set min_stage=3 --set max_stage=5 --set hold_stage=6 --gen 1.41
+23:26:58 end rr_s_e10_rk2: rc 0, 5031 s, peak 1.097424 GB, mass 10.3 -> 10.03 g, worst 0.603 -> 0.581, gate True, wall2 True, accepted True  
+23:27:08 rr_s_hub45: equal mass x 1.0: gen 1.41 cm3 (drawn 8509 less fixed 7095 mm3, C)
+23:27:08 start rr_s_hub45_rk2: /usr/bin/python3 /home/user/nox/.claude/worktrees/agent-a51e42291ec340253/duet/scout/topo_run.py B1 --pass rr_s_hub45 --h 1.75 --tag rk2 --gen-scale 1.0 --time-limit 36000 --set min_stage=3 --set max_stage=5 --set hold_stage=6 --gen 1.41
+00:19:11 end rr_s_nowebs_rk2: rc 0, 3503 s, peak 0.84378 GB, mass 10.3 -> 10.28 g, worst 0.595 -> 0.438, gate True, wall2 True, accepted True  
+00:19:29 rr_base: equal mass x 1.0: gen 3.07 cm3 (drawn 8509 less fixed 5441 mm3, C)
+00:19:29 start rr_base_rk2: /usr/bin/python3 /home/user/nox/.claude/worktrees/agent-a51e42291ec340253/duet/scout/topo_run.py B1 --pass rr_base --h 1.75 --tag rk2 --gen-scale 1.0 --time-limit 36000 --set min_stage=3 --set max_stage=5 --set hold_stage=6 --gen 3.07
+00:35:30 end rr_s_hub45_rk2: rc 0, 4102 s, peak 0.843236 GB, mass 10.3 -> 10.28 g, worst 0.595 -> 0.438, gate True, wall2 True, accepted True  
+00:35:49 rr_lin25: equal mass x 1.0: gen 1.7 cm3 (drawn 8509 less fixed 6811 mm3, C)
+00:35:49 start rr_lin25_rk2: /usr/bin/python3 /home/user/nox/.claude/worktrees/agent-a51e42291ec340253/duet/scout/topo_run.py B1 --pass rr_lin25 --h 1.75 --tag rk2 --gen-scale 1.0 --time-limit 36000 --set min_stage=3 --set max_stage=5 --set hold_stage=6 --gen 1.7
+01:31:10 rr_lin30: equal mass x 1.0: gen 0.26 cm3 (drawn 8509 less fixed 8253 mm3, C)
+01:31:10 start rr_lin30_rk2: /usr/bin/python3 /home/user/nox/.claude/worktrees/agent-a51e42291ec340253/duet/scout/topo_run.py B1 --pass rr_lin30 --h 1.75 --tag rk2 --gen-scale 1.0 --time-limit 36000 --set min_stage=3 --set max_stage=5 --set hold_stage=6 --gen 0.26
+01:31:11 end rr_base_rk2: rc 0, 4302 s, peak 0.828348 GB, mass 10.3 -> 10.46 g, worst 0.595 -> 0.322, gate True, wall2 False, accepted False ['wall under 2.0', 'mirrored print FAIL (2.0 wall)'] 
+01:46:10 end rr_lin25_rk2: rc 0, 4221 s, peak 0.834576 GB, mass 10.3 -> 10.02 g, worst 0.595 -> 0.446, gate True, wall2 True, accepted True  

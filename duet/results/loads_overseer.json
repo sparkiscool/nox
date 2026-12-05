@@ -1,11 +1,11 @@
 {
  "drone": "overseer",
- "generated": "2026-12-04 19:14",
- "seconds": 9.1,
+ "generated": "2026-12-05 06:13",
+ "seconds": 22.5,
  "frame": "duet/overseer/overseer_duet.frame.json",
  "assembly": "duet/overseer/overseer_duet.assembly.json",
- "frame_sha1": "2ca8db6a6847",
- "assembly_sha1": "5e47d660fb41",
+ "frame_sha1": "4b30b33148d0",
+ "assembly_sha1": "25ad94f9f466",
  "measure": "peak load ratio over every case; 1.0 = the first check fails. Rods: buckling, stress and both sockets; printed parts: the sockets at their own ends; domes: the share of the crush stroke used (1.0 = bottomed on the node)",
  "tag": "E (frame model on C geometry and E masses)",
  "cases": [
@@ -15,22 +15,22 @@
    "note": null
   },
   {
-   "name": "crash 35 g dir (-1.00 +0.00 +0.00) on XT4-XT3-XB3",
+   "name": "crash 35 g dir (-1.00 +0.00 +0.00) on XB3-T3-RB-T4",
    "kind": "crash",
    "note": null
   },
   {
-   "name": "crash 35 g dir (+0.00 +1.00 +0.00) on XT1-XT2-XB1",
+   "name": "crash 35 g dir (+0.00 +1.00 +0.00) on T1-T2-XB1",
    "kind": "crash",
    "note": null
   },
   {
-   "name": "crash 35 g dir (+0.00 -1.00 +0.00) on XT6-XT5-XB5",
+   "name": "crash 35 g dir (+0.00 -1.00 +0.00) on T6-T5-XB5",
    "kind": "crash",
    "note": null
   },
   {
-   "name": "crash 35 g dir (+0.00 +0.00 +1.00) on XT0-XT7-XT4-XT3-XT2-XT5-XT6-XT1",
+   "name": "crash 35 g dir (+0.00 +0.00 +1.00) on T0-T1-T2-T3-T4-T5-T6-T7-RC-RB",
    "kind": "crash",
    "note": null
   },
@@ -65,72 +65,72 @@
    "note": null
   },
   {
-   "name": "side landing 6 g dir (+0.00 +1.00 +0.00) on XT1-XT2-XB1",
+   "name": "side landing 6 g dir (+0.00 +1.00 +0.00) on T1-T2-XB1",
    "kind": "landing",
    "note": null
   },
   {
-   "name": "side landing 6 g dir (+0.00 -1.00 +0.00) on XT6-XT5-XB5",
+   "name": "side landing 6 g dir (+0.00 -1.00 +0.00) on T6-T5-XB5",
    "kind": "landing",
    "note": null
   },
   {
-   "name": "corner hit 35 g on NA alone, dir (+1.00 -0.00 +0.07)",
+   "name": "corner hit 35 g on T0 alone, dir (+0.74 +0.61 +0.28)",
    "kind": "corner hit",
    "note": null
   },
   {
-   "name": "corner hit 35 g on XT0 alone, dir (+0.73 +0.61 +0.30)",
+   "name": "corner hit 35 g on T1 alone, dir (+0.54 +0.80 +0.28)",
    "kind": "corner hit",
    "note": null
   },
   {
-   "name": "corner hit 35 g on XT1 alone, dir (+0.53 +0.79 +0.30)",
+   "name": "corner hit 35 g on T2 alone, dir (-0.54 +0.80 +0.28)",
    "kind": "corner hit",
    "note": null
   },
   {
-   "name": "corner hit 35 g on XT2 alone, dir (-0.53 +0.79 +0.30)",
+   "name": "corner hit 35 g on T3 alone, dir (-0.81 +0.52 +0.28)",
    "kind": "corner hit",
    "note": null
   },
   {
-   "name": "corner hit 35 g on XT3 alone, dir (-0.80 +0.51 +0.30)",
+   "name": "corner hit 35 g on T4 alone, dir (-0.81 -0.52 +0.28)",
    "kind": "corner hit",
    "note": null
   },
   {
-   "name": "corner hit 35 g on XT4 alone, dir (-0.80 -0.51 +0.30)",
+   "name": "corner hit 35 g on T5 alone, dir (-0.53 -0.80 +0.28)",
    "kind": "corner hit",
    "note": null
   },
   {
-   "name": "corner hit 35 g on XT5 alone, dir (-0.53 -0.79 +0.30)",
+   "name": "corner hit 35 g on T6 alone, dir (+0.54 -0.80 +0.28)",
    "kind": "corner hit",
    "note": null
   },
   {
-   "name": "corner hit 35 g on XT6 alone, dir (+0.53 -0.79 +0.30)",
+   "name": "corner hit 35 g on T7 alone, dir (+0.74 -0.62 +0.28)",
    "kind": "corner hit",
    "note": null
   },
   {
-   "name": "corner hit 35 g on XT7 alone, dir (+0.73 -0.61 +0.30)",
+   "name": "corner hit 35 g on NA alone, dir (+1.00 -0.00 +0.08)",
    "kind": "corner hit",
    "note": null
   },
   {
-   "name": "corner hit 35 g on XB0 alone, dir (+0.64 +0.72 -0.26)",
+   "name": "corner hit 35 g on XB0 alone, dir (+0.64 +0.73 -0.25)",
    "kind": "corner hit",
    "note": null
   },
   {
-   "name": "corner hit 35 g on XB1 alone, dir (+0.00 +0.96 -0.29)",
+   "name": "corner hit 35 g on XB1 alone, dir (+0.00 +0.96 -0.28)",
    "kind": "corner hit",
    "note": null
   },
   {
-   "name": "corner hit 35 g on XB2 alone, dir (-0.69 +0.68 -0.25)",
+   "name": "corner hit 35 g on XB2 alone, dir (-0.69 +0.68 -0.24)",
    "kind": "corner hit",
    "note": null
   },
@@ -140,34 +140,34 @@
    "note": null
   },
   {
-   "name": "corner hit 35 g on XB4 alone, dir (-0.69 -0.68 -0.25)",
+   "name": "corner hit 35 g on XB4 alone, dir (-0.69 -0.68 -0.24)",
    "kind": "corner hit",
    "note": null
   },
   {
-   "name": "corner hit 35 g on XB5 alone, dir (+0.00 -0.96 -0.29)",
+   "name": "corner hit 35 g on XB5 alone, dir (+0.00 -0.96 -0.28)",
    "kind": "corner hit",
    "note": null
   },
   {
-   "name": "corner hit 35 g on XB6 alone, dir (+0.64 -0.72 -0.26)",
+   "name": "corner hit 35 g on XB6 alone, dir (+0.64 -0.73 -0.25)",
    "kind": "corner hit",
    "note": null
   },
   {
-   "name": "corner hit 35 g on XB7 alone, dir (+0.93 -0.00 -0.37)",
+   "name": "corner hit 35 g on XB7 alone, dir (+0.93 -0.00 -0.36)",
    "kind": "corner hit",
    "note": null
   },
   {
    "name": "hover",
    "kind": "hover",
-   "note": "588 g a motor"
+   "note": "571 g a motor"
   },
   {
    "name": "full throttle",
    "kind": "full throttle",
-   "note": "1400 g a motor, climbing at 1.4 g"
+   "note": "1400 g a motor, climbing at 1.5 g"
   },
   {
    "name": "swap: pack pushed in, 60 N up",
@@ -181,20 +181,20 @@
   }
  ],
  "contacts": {
+  "T0": "node T0",
+  "T1": "node T1",
+  "T2": "node T2",
+  "T3": "node T3",
+  "T4": "node T4",
+  "T5": "node T5",
+  "T6": "node T6",
+  "T7": "node T7",
   "RC": "node RC",
   "RB": "node RB",
   "CML": "node CML",
   "CMR": "node CMR",
   "CMB": "node CMB",
   "NA": "node NA",
-  "XT0": "dome T0",
-  "XT1": "dome T1",
-  "XT2": "dome T2",
-  "XT3": "dome T3",
-  "XT4": "dome T4",
-  "XT5": "dome T5",
-  "XT6": "dome T6",
-  "XT7": "dome T7",
   "XB0": "dome B0",
   "XB1": "dome B1",
   "XB2": "dome B2",
@@ -206,65 +206,65 @@
  },
  "range": {
   "min": 0.031,
-  "max": 14.534
+  "max": 14.057
  },
  "most": [
   {
    "name": "RC-T0",
-   "u": 14.534,
+   "u": 14.057,
    "check": "rod buckling",
-   "case": "corner hit 35 g on XT0 alone, dir (+0.73 +0.61 +0.30)"
+   "case": "corner hit 35 g on T0 alone, dir (+0.74 +0.61 +0.28)"
   },
   {
    "name": "RC-T7",
-   "u": 14.531,
+   "u": 14.054,
    "check": "rod buckling",
-   "case": "corner hit 35 g on XT7 alone, dir (+0.73 -0.61 +0.30)"
+   "case": "corner hit 35 g on T7 alone, dir (+0.74 -0.62 +0.28)"
   },
   {
    "name": "RC-T6",
-   "u": 13.381,
+   "u": 12.801,
    "check": "rod buckling",
-   "case": "corner hit 35 g on XT6 alone, dir (+0.53 -0.79 +0.30)"
+   "case": "corner hit 35 g on T6 alone, dir (+0.54 -0.80 +0.28)"
   }
  ],
  "least": [
   {
    "name": "CMR-B5",
-   "u": 0.08,
+   "u": 0.078,
    "check": "rod stress",
-   "case": "corner hit 35 g on XB4 alone, dir (-0.69 -0.68 -0.25)"
+   "case": "corner hit 35 g on XB4 alone, dir (-0.69 -0.68 -0.24)"
   },
   {
    "name": "CML-B1",
-   "u": 0.08,
+   "u": 0.078,
    "check": "rod stress",
-   "case": "corner hit 35 g on XB2 alone, dir (-0.69 +0.68 -0.25)"
+   "case": "corner hit 35 g on XB2 alone, dir (-0.69 +0.68 -0.24)"
   },
   {
    "name": "HU--RC",
-   "u": 0.106,
+   "u": 0.103,
    "check": "rod buckling",
-   "case": "corner hit 35 g on XB4 alone, dir (-0.69 -0.68 -0.25)"
+   "case": "corner hit 35 g on XB4 alone, dir (-0.69 -0.68 -0.24)"
   }
  ],
  "members": {
   "T0-T1": {
-   "u": 0.493,
+   "u": 0.494,
    "check": "rod buckling",
-   "case": "corner hit 35 g on XT1 alone, dir (+0.53 +0.79 +0.30)",
+   "case": "corner hit 35 g on T1 alone, dir (+0.54 +0.80 +0.28)",
    "kind": "corner hit",
-   "buckling": 0.493,
+   "buckling": 0.494,
    "stress": 0.066,
    "ends": [
     [
-     248.9,
-     220.41,
+     251.59,
+     217.8,
      37.0
     ],
     [
-     195.17,
-     272.56,
+     191.93,
+     275.69,
      37.0
     ]
    ],
@@ -277,12 +277,12 @@
    ]
   },
   "T1-T2": {
-   "u": 8.466,
+   "u": 8.305,
    "check": "rod buckling",
-   "case": "corner hit 35 g on XT2 alone, dir (-0.53 +0.79 +0.30)",
+   "case": "corner hit 35 g on T2 alone, dir (-0.54 +0.80 +0.28)",
    "kind": "corner hit",
-   "buckling": 8.466,
-   "stress": 0.053,
+   "buckling": 8.305,
+   "stress": 0.052,
    "ends": [
     [
      179.98,
@@ -304,21 +304,21 @@
    ]
   },
   "T2-T3": {
-   "u": 1.158,
+   "u": 1.153,
    "check": "rod buckling",
-   "case": "corner hit 35 g on XT2 alone, dir (-0.53 +0.79 +0.30)",
+   "case": "corner hit 35 g on T2 alone, dir (-0.54 +0.80 +0.28)",
    "kind": "corner hit",
-   "buckling": 1.158,
-   "stress": 0.073,
+   "buckling": 1.153,
+   "stress": 0.072,
    "ends": [
     [
-     -195.08,
-     272.44,
+     -192.07,
+     275.44,
      37.0
     ],
     [
-     -278.49,
-     189.03,
+     -281.49,
+     186.02,
      37.0
     ]
    ],
@@ -331,12 +331,12 @@
    ]
   },
   "T3-RB": {
-   "u": 1.237,
+   "u": 1.215,
    "check": "rod buckling",
    "case": "corner hit 35 g on XB3 alone, dir (-0.96 -0.00 -0.28)",
    "kind": "corner hit",
-   "buckling": 1.237,
-   "stress": 0.041,
+   "buckling": 1.215,
+   "stress": 0.04,
    "ends": [
     [
      -285.5,
@@ -358,12 +358,12 @@
    ]
   },
   "RB-T4": {
-   "u": 1.237,
+   "u": 1.215,
    "check": "rod buckling",
    "case": "corner hit 35 g on XB3 alone, dir (-0.96 -0.00 -0.28)",
    "kind": "corner hit",
-   "buckling": 1.237,
-   "stress": 0.041,
+   "buckling": 1.215,
+   "stress": 0.04,
    "ends": [
     [
      -285.5,
@@ -385,21 +385,21 @@
    ]
   },
   "T4-T5": {
-   "u": 1.159,
+   "u": 1.154,
    "check": "rod buckling",
-   "case": "corner hit 35 g on XT5 alone, dir (-0.53 -0.79 +0.30)",
+   "case": "corner hit 35 g on T5 alone, dir (-0.53 -0.80 +0.28)",
    "kind": "corner hit",
-   "buckling": 1.159,
-   "stress": 0.073,
+   "buckling": 1.154,
+   "stress": 0.072,
    "ends": [
     [
-     -278.49,
-     -189.03,
+     -281.49,
+     -186.02,
      37.0
     ],
     [
-     -195.08,
-     -272.44,
+     -192.07,
+     -275.44,
      37.0
     ]
    ],
@@ -412,12 +412,12 @@
    ]
   },
   "T5-T6": {
-   "u": 8.457,
+   "u": 8.297,
    "check": "rod buckling",
-   "case": "corner hit 35 g on XT5 alone, dir (-0.53 -0.79 +0.30)",
+   "case": "corner hit 35 g on T5 alone, dir (-0.53 -0.80 +0.28)",
    "kind": "corner hit",
-   "buckling": 8.457,
-   "stress": 0.053,
+   "buckling": 8.297,
+   "stress": 0.052,
    "ends": [
     [
      -179.98,
@@ -439,21 +439,21 @@
    ]
   },
   "T6-T7": {
-   "u": 0.494,
+   "u": 0.495,
    "check": "rod buckling",
-   "case": "corner hit 35 g on XT6 alone, dir (+0.53 -0.79 +0.30)",
+   "case": "corner hit 35 g on T6 alone, dir (+0.54 -0.80 +0.28)",
    "kind": "corner hit",
-   "buckling": 0.494,
+   "buckling": 0.495,
    "stress": 0.066,
    "ends": [
     [
-     195.17,
-     -272.56,
+     191.93,
+     -275.69,
      37.0
     ],
     [
-     248.9,
-     -220.41,
+     251.59,
+     -217.8,
      37.0
     ]
    ],
@@ -466,12 +466,12 @@
    ]
   },
   "RC-T0": {
-   "u": 14.534,
+   "u": 14.057,
    "check": "rod buckling",
-   "case": "corner hit 35 g on XT0 alone, dir (+0.73 +0.61 +0.30)",
+   "case": "corner hit 35 g on T0 alone, dir (+0.74 +0.61 +0.28)",
    "kind": "corner hit",
-   "buckling": 14.534,
-   "stress": 0.122,
+   "buckling": 14.057,
+   "stress": 0.118,
    "ends": [
     [
      14.36,
@@ -479,8 +479,8 @@
      37.0
     ],
     [
-     247.24,
-     207.08,
+     250.3,
+     209.64,
      37.0
     ]
    ],
@@ -493,12 +493,12 @@
    ]
   },
   "RC-T1": {
-   "u": 13.374,
+   "u": 12.794,
    "check": "rod buckling",
-   "case": "corner hit 35 g on XT1 alone, dir (+0.53 +0.79 +0.30)",
+   "case": "corner hit 35 g on T1 alone, dir (+0.54 +0.80 +0.28)",
    "kind": "corner hit",
-   "buckling": 13.374,
-   "stress": 0.115,
+   "buckling": 12.794,
+   "stress": 0.11,
    "ends": [
     [
      10.46,
@@ -506,8 +506,8 @@
      37.0
     ],
     [
-     182.05,
-     270.51,
+     184.56,
+     274.25,
      37.0
     ]
    ],
@@ -520,12 +520,12 @@
    ]
   },
   "RC-T2": {
-   "u": 12.816,
+   "u": 12.218,
    "check": "rod buckling",
-   "case": "corner hit 35 g on XT2 alone, dir (-0.53 +0.79 +0.30)",
+   "case": "corner hit 35 g on T2 alone, dir (-0.54 +0.80 +0.28)",
    "kind": "corner hit",
-   "buckling": 12.816,
-   "stress": 0.119,
+   "buckling": 12.218,
+   "stress": 0.115,
    "ends": [
     [
      -7.27,
@@ -533,8 +533,8 @@
      37.0
     ],
     [
-     -182.05,
-     270.51,
+     -184.56,
+     274.25,
      37.0
     ]
    ],
@@ -547,12 +547,12 @@
    ]
   },
   "RC-T3": {
-   "u": 12.934,
+   "u": 12.4,
    "check": "rod buckling",
-   "case": "corner hit 35 g on XT3 alone, dir (-0.80 +0.51 +0.30)",
+   "case": "corner hit 35 g on T3 alone, dir (-0.81 +0.52 +0.28)",
    "kind": "corner hit",
-   "buckling": 12.934,
-   "stress": 0.113,
+   "buckling": 12.4,
+   "stress": 0.109,
    "ends": [
     [
      -10.98,
@@ -560,8 +560,8 @@
      37.0
     ],
     [
-     -276.31,
-     176.15,
+     -280.11,
+     178.57,
      37.0
     ]
    ],
@@ -574,12 +574,12 @@
    ]
   },
   "RC-T4": {
-   "u": 12.93,
+   "u": 12.395,
    "check": "rod buckling",
-   "case": "corner hit 35 g on XT4 alone, dir (-0.80 -0.51 +0.30)",
+   "case": "corner hit 35 g on T4 alone, dir (-0.81 -0.52 +0.28)",
    "kind": "corner hit",
-   "buckling": 12.93,
-   "stress": 0.113,
+   "buckling": 12.395,
+   "stress": 0.109,
    "ends": [
     [
      -10.98,
@@ -587,8 +587,8 @@
      37.0
     ],
     [
-     -276.31,
-     -176.15,
+     -280.11,
+     -178.57,
      37.0
     ]
    ],
@@ -601,12 +601,12 @@
    ]
   },
   "RC-T5": {
-   "u": 12.825,
+   "u": 12.227,
    "check": "rod buckling",
-   "case": "corner hit 35 g on XT5 alone, dir (-0.53 -0.79 +0.30)",
+   "case": "corner hit 35 g on T5 alone, dir (-0.53 -0.80 +0.28)",
    "kind": "corner hit",
-   "buckling": 12.825,
-   "stress": 0.119,
+   "buckling": 12.227,
+   "stress": 0.115,
    "ends": [
     [
      -7.27,
@@ -614,8 +614,8 @@
      37.0
     ],
     [
-     -182.05,
-     -270.51,
+     -184.56,
+     -274.25,
      37.0
     ]
    ],
@@ -628,12 +628,12 @@
    ]
   },
   "RC-T6": {
-   "u": 13.381,
+   "u": 12.801,
    "check": "rod buckling",
-   "case": "corner hit 35 g on XT6 alone, dir (+0.53 -0.79 +0.30)",
+   "case": "corner hit 35 g on T6 alone, dir (+0.54 -0.80 +0.28)",
    "kind": "corner hit",
-   "buckling": 13.381,
-   "stress": 0.115,
+   "buckling": 12.801,
+   "stress": 0.11,
    "ends": [
     [
      10.46,
@@ -641,8 +641,8 @@
      37.0
     ],
     [
-     182.05,
-     -270.51,
+     184.56,
+     -274.25,
      37.0
     ]
    ],
@@ -655,12 +655,12 @@
    ]
   },
   "RC-T7": {
-   "u": 14.531,
+   "u": 14.054,
    "check": "rod buckling",
-   "case": "corner hit 35 g on XT7 alone, dir (+0.73 -0.61 +0.30)",
+   "case": "corner hit 35 g on T7 alone, dir (+0.74 -0.62 +0.28)",
    "kind": "corner hit",
-   "buckling": 14.531,
-   "stress": 0.122,
+   "buckling": 14.054,
+   "stress": 0.118,
    "ends": [
     [
      14.36,
@@ -668,8 +668,8 @@
      37.0
     ],
     [
-     247.24,
-     -207.08,
+     250.3,
+     -209.64,
      37.0
     ]
    ],
@@ -682,11 +682,11 @@
    ]
   },
   "RC-RB": {
-   "u": 0.147,
+   "u": 0.2,
    "check": "rod buckling",
-   "case": "corner hit 35 g on XB7 alone, dir (+0.93 -0.00 -0.37)",
-   "kind": "corner hit",
-   "buckling": 0.147,
+   "case": "crash 35 g dir (-1.00 +0.00 +0.00) on XB3-T3-RB-T4",
+   "kind": "crash",
+   "buckling": 0.2,
    "stress": 0.045,
    "ends": [
     [
@@ -709,12 +709,12 @@
    ]
   },
   "T7-T0": {
-   "u": 7.199,
+   "u": 6.985,
    "check": "rod buckling",
-   "case": "corner hit 35 g on XT7 alone, dir (+0.73 -0.61 +0.30)",
+   "case": "corner hit 35 g on T7 alone, dir (+0.74 -0.62 +0.28)",
    "kind": "corner hit",
-   "buckling": 7.199,
-   "stress": 0.064,
+   "buckling": 6.985,
+   "stress": 0.062,
    "ends": [
     [
      255.5,
@@ -736,17 +736,17 @@
    ]
   },
   "T0-B0": {
-   "u": 1.154,
+   "u": 1.137,
    "check": "rod buckling",
-   "case": "corner hit 35 g on XT0 alone, dir (+0.73 +0.61 +0.30)",
+   "case": "corner hit 35 g on T0 alone, dir (+0.74 +0.61 +0.28)",
    "kind": "corner hit",
-   "buckling": 1.154,
-   "stress": 0.054,
+   "buckling": 1.137,
+   "stress": 0.053,
    "ends": [
     [
-     253.2,
-     215.39,
-     28.73
+     254.06,
+     214.87,
+     31.81
     ],
     [
      214.03,
@@ -763,12 +763,12 @@
    ]
   },
   "B0-T1": {
-   "u": 0.894,
+   "u": 0.879,
    "check": "rod buckling",
-   "case": "corner hit 35 g on XT1 alone, dir (+0.53 +0.79 +0.30)",
+   "case": "corner hit 35 g on T1 alone, dir (+0.54 +0.80 +0.28)",
    "kind": "corner hit",
-   "buckling": 0.894,
-   "stress": 0.048,
+   "buckling": 0.879,
+   "stress": 0.047,
    "ends": [
     [
      210.14,
@@ -776,9 +776,9 @@
      -111.83
     ],
     [
-     189.31,
-     277.37,
-     28.55
+     188.92,
+     278.02,
+     31.19
     ]
    ],
    "od": 3.0,
@@ -790,12 +790,12 @@
    ]
   },
   "B0-B1": {
-   "u": 2.649,
+   "u": 2.61,
    "check": "rod buckling",
-   "case": "corner hit 35 g on XB2 alone, dir (-0.69 +0.68 -0.25)",
+   "case": "corner hit 35 g on XB2 alone, dir (-0.69 +0.68 -0.24)",
    "kind": "corner hit",
-   "buckling": 2.649,
-   "stress": 0.075,
+   "buckling": 2.61,
+   "stress": 0.074,
    "ends": [
     [
      199.24,
@@ -817,17 +817,17 @@
    ]
   },
   "T1-B1": {
-   "u": 1.631,
+   "u": 1.703,
    "check": "rod buckling",
-   "case": "corner hit 35 g on XT1 alone, dir (+0.53 +0.79 +0.30)",
+   "case": "corner hit 35 g on T1 alone, dir (+0.54 +0.80 +0.28)",
    "kind": "corner hit",
-   "buckling": 1.631,
-   "stress": 0.037,
+   "buckling": 1.703,
+   "stress": 0.039,
    "ends": [
     [
-     179.19,
+     181.87,
      279.45,
-     29.55
+     31.8
     ],
     [
      8.92,
@@ -844,12 +844,12 @@
    ]
   },
   "B1-T2": {
-   "u": 2.039,
+   "u": 2.12,
    "check": "rod buckling",
-   "case": "corner hit 35 g on XT2 alone, dir (-0.53 +0.79 +0.30)",
+   "case": "corner hit 35 g on T2 alone, dir (-0.54 +0.80 +0.28)",
    "kind": "corner hit",
-   "buckling": 2.039,
-   "stress": 0.051,
+   "buckling": 2.12,
+   "stress": 0.053,
    "ends": [
     [
      -7.36,
@@ -857,9 +857,9 @@
      -114.82
     ],
     [
-     -179.19,
+     -181.87,
      279.45,
-     29.55
+     31.8
     ]
    ],
    "od": 3.0,
@@ -871,12 +871,12 @@
    ]
   },
   "B1-B2": {
-   "u": 3.32,
+   "u": 3.179,
    "check": "rod buckling",
-   "case": "corner hit 35 g on XB2 alone, dir (-0.69 +0.68 -0.25)",
+   "case": "corner hit 35 g on XB2 alone, dir (-0.69 +0.68 -0.24)",
    "kind": "corner hit",
-   "buckling": 3.32,
-   "stress": 0.083,
+   "buckling": 3.179,
+   "stress": 0.08,
    "ends": [
     [
      -10.39,
@@ -898,17 +898,17 @@
    ]
   },
   "T2-B2": {
-   "u": 0.87,
+   "u": 0.871,
    "check": "rod buckling",
-   "case": "corner hit 35 g on XT2 alone, dir (-0.53 +0.79 +0.30)",
+   "case": "corner hit 35 g on T2 alone, dir (-0.54 +0.80 +0.28)",
    "kind": "corner hit",
-   "buckling": 0.87,
-   "stress": 0.057,
+   "buckling": 0.871,
+   "stress": 0.056,
    "ends": [
     [
-     -190.16,
-     277.35,
-     30.2
+     -189.66,
+     277.85,
+     31.8
     ],
     [
      -234.63,
@@ -925,12 +925,12 @@
    ]
   },
   "B2-T3": {
-   "u": 0.729,
+   "u": 0.732,
    "check": "rod buckling",
    "case": "corner hit 35 g on XB3 alone, dir (-0.96 -0.00 -0.28)",
    "kind": "corner hit",
-   "buckling": 0.729,
-   "stress": 0.065,
+   "buckling": 0.732,
+   "stress": 0.064,
    "ends": [
     [
      -239.92,
@@ -938,9 +938,9 @@
      -110.83
     ],
     [
-     -283.33,
-     184.18,
-     29.97
+     -283.9,
+     183.61,
+     31.8
     ]
    ],
    "od": 3.0,
@@ -952,12 +952,12 @@
    ]
   },
   "B2-B3": {
-   "u": 3.573,
+   "u": 3.426,
    "check": "rod buckling",
-   "case": "corner hit 35 g on XB2 alone, dir (-0.69 +0.68 -0.25)",
+   "case": "corner hit 35 g on XB2 alone, dir (-0.69 +0.68 -0.24)",
    "kind": "corner hit",
-   "buckling": 3.573,
-   "stress": 0.153,
+   "buckling": 3.426,
+   "stress": 0.148,
    "ends": [
     [
      -238.0,
@@ -979,12 +979,12 @@
    ]
   },
   "T3-B3": {
-   "u": 2.369,
+   "u": 2.377,
    "check": "rod buckling",
-   "case": "corner hit 35 g on XB2 alone, dir (-0.69 +0.68 -0.25)",
+   "case": "corner hit 35 g on XB2 alone, dir (-0.69 +0.68 -0.24)",
    "kind": "corner hit",
-   "buckling": 2.369,
-   "stress": 0.06,
+   "buckling": 2.377,
+   "stress": 0.061,
    "ends": [
     [
      -285.5,
@@ -1006,12 +1006,12 @@
    ]
   },
   "B3-T4": {
-   "u": 2.37,
+   "u": 2.377,
    "check": "rod buckling",
-   "case": "corner hit 35 g on XB4 alone, dir (-0.69 -0.68 -0.25)",
+   "case": "corner hit 35 g on XB4 alone, dir (-0.69 -0.68 -0.24)",
    "kind": "corner hit",
-   "buckling": 2.37,
-   "stress": 0.06,
+   "buckling": 2.377,
+   "stress": 0.061,
    "ends": [
     [
      -285.5,
@@ -1033,12 +1033,12 @@
    ]
   },
   "B3-B4": {
-   "u": 3.583,
+   "u": 3.436,
    "check": "rod buckling",
-   "case": "corner hit 35 g on XB4 alone, dir (-0.69 -0.68 -0.25)",
+   "case": "corner hit 35 g on XB4 alone, dir (-0.69 -0.68 -0.24)",
    "kind": "corner hit",
-   "buckling": 3.583,
-   "stress": 0.153,
+   "buckling": 3.436,
+   "stress": 0.149,
    "ends": [
     [
      -283.86,
@@ -1060,17 +1060,17 @@
    ]
   },
   "T4-B4": {
-   "u": 0.729,
+   "u": 0.732,
    "check": "rod buckling",
    "case": "corner hit 35 g on XB3 alone, dir (-0.96 -0.00 -0.28)",
    "kind": "corner hit",
-   "buckling": 0.729,
-   "stress": 0.065,
+   "buckling": 0.732,
+   "stress": 0.064,
    "ends": [
     [
-     -283.33,
-     -184.18,
-     29.97
+     -283.9,
+     -183.61,
+     31.8
     ],
     [
      -239.92,
@@ -1087,12 +1087,12 @@
    ]
   },
   "B4-T5": {
-   "u": 0.87,
+   "u": 0.871,
    "check": "rod buckling",
-   "case": "corner hit 35 g on XT5 alone, dir (-0.53 -0.79 +0.30)",
+   "case": "corner hit 35 g on T5 alone, dir (-0.53 -0.80 +0.28)",
    "kind": "corner hit",
-   "buckling": 0.87,
-   "stress": 0.057,
+   "buckling": 0.871,
+   "stress": 0.056,
    "ends": [
     [
      -234.63,
@@ -1100,9 +1100,9 @@
      -114.03
     ],
     [
-     -190.16,
-     -277.35,
-     30.2
+     -189.66,
+     -277.85,
+     31.8
     ]
    ],
    "od": 3.0,
@@ -1114,12 +1114,12 @@
    ]
   },
   "B4-B5": {
-   "u": 3.319,
+   "u": 3.177,
    "check": "rod buckling",
-   "case": "corner hit 35 g on XB4 alone, dir (-0.69 -0.68 -0.25)",
+   "case": "corner hit 35 g on XB4 alone, dir (-0.69 -0.68 -0.24)",
    "kind": "corner hit",
-   "buckling": 3.319,
-   "stress": 0.083,
+   "buckling": 3.177,
+   "stress": 0.08,
    "ends": [
     [
      -221.66,
@@ -1141,17 +1141,17 @@
    ]
   },
   "T5-B5": {
-   "u": 2.034,
+   "u": 2.115,
    "check": "rod buckling",
-   "case": "corner hit 35 g on XT5 alone, dir (-0.53 -0.79 +0.30)",
+   "case": "corner hit 35 g on T5 alone, dir (-0.53 -0.80 +0.28)",
    "kind": "corner hit",
-   "buckling": 2.034,
-   "stress": 0.051,
+   "buckling": 2.115,
+   "stress": 0.053,
    "ends": [
     [
-     -179.19,
+     -181.87,
      -279.45,
-     29.55
+     31.8
     ],
     [
      -7.36,
@@ -1168,12 +1168,12 @@
    ]
   },
   "B5-T6": {
-   "u": 1.627,
+   "u": 1.699,
    "check": "rod buckling",
-   "case": "corner hit 35 g on XT6 alone, dir (+0.53 -0.79 +0.30)",
+   "case": "corner hit 35 g on T6 alone, dir (+0.54 -0.80 +0.28)",
    "kind": "corner hit",
-   "buckling": 1.627,
-   "stress": 0.037,
+   "buckling": 1.699,
+   "stress": 0.038,
    "ends": [
     [
      8.92,
@@ -1181,9 +1181,9 @@
      -113.51
     ],
     [
-     179.19,
+     181.87,
      -279.45,
-     29.55
+     31.8
     ]
    ],
    "od": 3.0,
@@ -1195,12 +1195,12 @@
    ]
   },
   "B5-B6": {
-   "u": 2.648,
+   "u": 2.609,
    "check": "rod buckling",
-   "case": "corner hit 35 g on XB4 alone, dir (-0.69 -0.68 -0.25)",
+   "case": "corner hit 35 g on XB4 alone, dir (-0.69 -0.68 -0.24)",
    "kind": "corner hit",
-   "buckling": 2.648,
-   "stress": 0.075,
+   "buckling": 2.609,
+   "stress": 0.074,
    "ends": [
     [
      8.51,
@@ -1222,17 +1222,17 @@
    ]
   },
   "T6-B6": {
-   "u": 0.894,
+   "u": 0.879,
    "check": "rod buckling",
-   "case": "corner hit 35 g on XT6 alone, dir (+0.53 -0.79 +0.30)",
+   "case": "corner hit 35 g on T6 alone, dir (+0.54 -0.80 +0.28)",
    "kind": "corner hit",
-   "buckling": 0.894,
-   "stress": 0.048,
+   "buckling": 0.879,
+   "stress": 0.047,
    "ends": [
     [
-     189.31,
-     -277.37,
-     28.55
+     188.92,
+     -278.02,
+     31.19
     ],
     [
      210.14,
@@ -1249,12 +1249,12 @@
    ]
   },
   "B6-T7": {
-   "u": 1.153,
+   "u": 1.135,
    "check": "rod buckling",
-   "case": "corner hit 35 g on XT7 alone, dir (+0.73 -0.61 +0.30)",
+   "case": "corner hit 35 g on T7 alone, dir (+0.74 -0.62 +0.28)",
    "kind": "corner hit",
-   "buckling": 1.153,
-   "stress": 0.054,
+   "buckling": 1.135,
+   "stress": 0.053,
    "ends": [
     [
      214.03,
@@ -1262,9 +1262,9 @@
      -111.93
     ],
     [
-     253.2,
-     -215.39,
-     28.73
+     254.06,
+     -214.87,
+     31.81
     ]
    ],
    "od": 3.0,
@@ -1276,12 +1276,12 @@
    ]
   },
   "B6-B7": {
-   "u": 5.064,
+   "u": 4.976,
    "check": "rod buckling",
-   "case": "corner hit 35 g on XB6 alone, dir (+0.64 -0.72 -0.26)",
+   "case": "corner hit 35 g on XB6 alone, dir (+0.64 -0.73 -0.25)",
    "kind": "corner hit",
-   "buckling": 5.064,
-   "stress": 0.079,
+   "buckling": 4.976,
+   "stress": 0.078,
    "ends": [
     [
      211.24,
@@ -1303,12 +1303,12 @@
    ]
   },
   "B7-B0": {
-   "u": 5.054,
+   "u": 4.966,
    "check": "rod buckling",
-   "case": "corner hit 35 g on XB0 alone, dir (+0.64 +0.72 -0.26)",
+   "case": "corner hit 35 g on XB0 alone, dir (+0.64 +0.73 -0.25)",
    "kind": "corner hit",
-   "buckling": 5.054,
-   "stress": 0.079,
+   "buckling": 4.966,
+   "stress": 0.078,
    "ends": [
     [
      208.65,
@@ -1332,7 +1332,7 @@
   "CML-B0": {
    "u": 0.321,
    "check": "rod buckling",
-   "case": "corner hit 35 g on XB5 alone, dir (+0.00 -0.96 -0.29)",
+   "case": "corner hit 35 g on XB5 alone, dir (+0.00 -0.96 -0.28)",
    "kind": "corner hit",
    "buckling": 0.321,
    "stress": 0.02,
@@ -1357,12 +1357,12 @@
    ]
   },
   "CML-B1": {
-   "u": 0.08,
+   "u": 0.078,
    "check": "rod stress",
-   "case": "corner hit 35 g on XB2 alone, dir (-0.69 +0.68 -0.25)",
+   "case": "corner hit 35 g on XB2 alone, dir (-0.69 +0.68 -0.24)",
    "kind": "corner hit",
    "buckling": 0.046,
-   "stress": 0.08,
+   "stress": 0.078,
    "ends": [
     [
      17.02,
@@ -1384,11 +1384,11 @@
    ]
   },
   "CML-B2": {
-   "u": 0.584,
+   "u": 0.583,
    "check": "rod buckling",
-   "case": "corner hit 35 g on XB5 alone, dir (+0.00 -0.96 -0.29)",
+   "case": "corner hit 35 g on XB5 alone, dir (+0.00 -0.96 -0.28)",
    "kind": "corner hit",
-   "buckling": 0.584,
+   "buckling": 0.583,
    "stress": 0.045,
    "ends": [
     [
@@ -1413,7 +1413,7 @@
   "CMR-B6": {
    "u": 0.321,
    "check": "rod buckling",
-   "case": "corner hit 35 g on XB1 alone, dir (+0.00 +0.96 -0.29)",
+   "case": "corner hit 35 g on XB1 alone, dir (+0.00 +0.96 -0.28)",
    "kind": "corner hit",
    "buckling": 0.321,
    "stress": 0.02,
@@ -1438,12 +1438,12 @@
    ]
   },
   "CMR-B5": {
-   "u": 0.08,
+   "u": 0.078,
    "check": "rod stress",
-   "case": "corner hit 35 g on XB4 alone, dir (-0.69 -0.68 -0.25)",
+   "case": "corner hit 35 g on XB4 alone, dir (-0.69 -0.68 -0.24)",
    "kind": "corner hit",
    "buckling": 0.046,
-   "stress": 0.08,
+   "stress": 0.078,
    "ends": [
     [
      17.02,
@@ -1465,11 +1465,11 @@
    ]
   },
   "CMR-B4": {
-   "u": 0.584,
+   "u": 0.583,
    "check": "rod buckling",
-   "case": "corner hit 35 g on XB1 alone, dir (+0.00 +0.96 -0.29)",
+   "case": "corner hit 35 g on XB1 alone, dir (+0.00 +0.96 -0.28)",
    "kind": "corner hit",
-   "buckling": 0.584,
+   "buckling": 0.583,
    "stress": 0.045,
    "ends": [
     [
@@ -1492,12 +1492,12 @@
    ]
   },
   "CMB-T3": {
-   "u": 2.28,
+   "u": 2.274,
    "check": "rod buckling",
-   "case": "corner hit 35 g on XT4 alone, dir (-0.80 -0.51 +0.30)",
+   "case": "corner hit 35 g on T4 alone, dir (-0.81 -0.52 +0.28)",
    "kind": "corner hit",
-   "buckling": 2.28,
-   "stress": 0.082,
+   "buckling": 2.274,
+   "stress": 0.08,
    "ends": [
     [
      -268.4,
@@ -1519,12 +1519,12 @@
    ]
   },
   "CMB-T4": {
-   "u": 2.285,
+   "u": 2.279,
    "check": "rod buckling",
-   "case": "corner hit 35 g on XT3 alone, dir (-0.80 +0.51 +0.30)",
+   "case": "corner hit 35 g on T3 alone, dir (-0.81 +0.52 +0.28)",
    "kind": "corner hit",
-   "buckling": 2.285,
-   "stress": 0.082,
+   "buckling": 2.279,
+   "stress": 0.08,
    "ends": [
     [
      -268.4,
@@ -1546,12 +1546,12 @@
    ]
   },
   "CMB-B3": {
-   "u": 0.263,
+   "u": 0.259,
    "check": "rod buckling",
-   "case": "corner hit 35 g on XT4 alone, dir (-0.80 -0.51 +0.30)",
+   "case": "corner hit 35 g on T3 alone, dir (-0.81 +0.52 +0.28)",
    "kind": "corner hit",
-   "buckling": 0.263,
-   "stress": 0.064,
+   "buckling": 0.259,
+   "stress": 0.065,
    "ends": [
     [
      -269.01,
@@ -1573,12 +1573,12 @@
    ]
   },
   "CMB-RB": {
-   "u": 0.195,
+   "u": 0.198,
    "check": "rod stress",
-   "case": "crash 35 g dir (-1.00 +0.00 +0.00) on XT4-XT3-XB3",
+   "case": "crash 35 g dir (-1.00 +0.00 +0.00) on XB3-T3-RB-T4",
    "kind": "crash",
-   "buckling": 0.003,
-   "stress": 0.195,
+   "buckling": 0.034,
+   "stress": 0.198,
    "ends": [
     [
      -269.25,
@@ -1600,12 +1600,12 @@
    ]
   },
   "P0-CA0": {
-   "u": 0.217,
+   "u": 0.212,
    "check": "rod buckling",
-   "case": "corner hit 35 g on XB0 alone, dir (+0.64 +0.72 -0.26)",
+   "case": "corner hit 35 g on XB0 alone, dir (+0.64 +0.73 -0.25)",
    "kind": "corner hit",
-   "buckling": 0.217,
-   "stress": 0.12,
+   "buckling": 0.212,
+   "stress": 0.119,
    "ends": [
     [
      123.27,
@@ -1627,12 +1627,12 @@
    ]
   },
   "P0-B0": {
-   "u": 3.136,
+   "u": 3.072,
    "check": "rod buckling",
-   "case": "corner hit 35 g on XB0 alone, dir (+0.64 +0.72 -0.26)",
+   "case": "corner hit 35 g on XB0 alone, dir (+0.64 +0.73 -0.25)",
    "kind": "corner hit",
-   "buckling": 3.136,
-   "stress": 0.165,
+   "buckling": 3.072,
+   "stress": 0.162,
    "ends": [
     [
      136.02,
@@ -1654,12 +1654,12 @@
    ]
   },
   "P0-CQF+": {
-   "u": 0.791,
+   "u": 0.786,
    "check": "rod buckling",
-   "case": "crash 35 g dir (-1.00 +0.00 +0.00) on XT4-XT3-XB3",
+   "case": "crash 35 g dir (-1.00 +0.00 +0.00) on XB3-T3-RB-T4",
    "kind": "crash",
-   "buckling": 0.791,
-   "stress": 0.123,
+   "buckling": 0.786,
+   "stress": 0.12,
    "ends": [
     [
      123.16,
@@ -1681,12 +1681,12 @@
    ]
   },
   "P1-CA1": {
-   "u": 0.732,
+   "u": 0.716,
    "check": "rod stress",
-   "case": "corner hit 35 g on XB2 alone, dir (-0.69 +0.68 -0.25)",
+   "case": "corner hit 35 g on XB2 alone, dir (-0.69 +0.68 -0.24)",
    "kind": "corner hit",
-   "buckling": 0.245,
-   "stress": 0.732,
+   "buckling": 0.24,
+   "stress": 0.716,
    "ends": [
     [
      -122.32,
@@ -1708,12 +1708,12 @@
    ]
   },
   "P1-B2": {
-   "u": 3.145,
+   "u": 3.08,
    "check": "rod buckling",
-   "case": "corner hit 35 g on XB2 alone, dir (-0.69 +0.68 -0.25)",
+   "case": "corner hit 35 g on XB2 alone, dir (-0.69 +0.68 -0.24)",
    "kind": "corner hit",
-   "buckling": 3.145,
-   "stress": 0.549,
+   "buckling": 3.08,
+   "stress": 0.537,
    "ends": [
     [
      -136.69,
@@ -1735,12 +1735,12 @@
    ]
   },
   "P1-CKD+": {
-   "u": 0.612,
+   "u": 0.595,
    "check": "rod buckling",
-   "case": "corner hit 35 g on XB0 alone, dir (+0.64 +0.72 -0.26)",
+   "case": "corner hit 35 g on XB0 alone, dir (+0.64 +0.73 -0.25)",
    "kind": "corner hit",
-   "buckling": 0.612,
-   "stress": 0.268,
+   "buckling": 0.595,
+   "stress": 0.262,
    "ends": [
     [
      -122.18,
@@ -1762,12 +1762,12 @@
    ]
   },
   "P2-CA2": {
-   "u": 0.732,
+   "u": 0.716,
    "check": "rod stress",
-   "case": "corner hit 35 g on XB4 alone, dir (-0.69 -0.68 -0.25)",
+   "case": "corner hit 35 g on XB4 alone, dir (-0.69 -0.68 -0.24)",
    "kind": "corner hit",
-   "buckling": 0.245,
-   "stress": 0.732,
+   "buckling": 0.24,
+   "stress": 0.716,
    "ends": [
     [
      -122.32,
@@ -1789,12 +1789,12 @@
    ]
   },
   "P2-B4": {
-   "u": 3.143,
+   "u": 3.078,
    "check": "rod buckling",
-   "case": "corner hit 35 g on XB4 alone, dir (-0.69 -0.68 -0.25)",
+   "case": "corner hit 35 g on XB4 alone, dir (-0.69 -0.68 -0.24)",
    "kind": "corner hit",
-   "buckling": 3.143,
-   "stress": 0.549,
+   "buckling": 3.078,
+   "stress": 0.537,
    "ends": [
     [
      -136.69,
@@ -1816,12 +1816,12 @@
    ]
   },
   "P2-CKD-": {
-   "u": 0.612,
+   "u": 0.595,
    "check": "rod buckling",
-   "case": "corner hit 35 g on XB6 alone, dir (+0.64 -0.72 -0.26)",
+   "case": "corner hit 35 g on XB6 alone, dir (+0.64 -0.73 -0.25)",
    "kind": "corner hit",
-   "buckling": 0.612,
-   "stress": 0.268,
+   "buckling": 0.595,
+   "stress": 0.262,
    "ends": [
     [
      -122.18,
@@ -1843,12 +1843,12 @@
    ]
   },
   "P3-CA3": {
-   "u": 0.216,
+   "u": 0.212,
    "check": "rod buckling",
-   "case": "corner hit 35 g on XB6 alone, dir (+0.64 -0.72 -0.26)",
+   "case": "corner hit 35 g on XB6 alone, dir (+0.64 -0.73 -0.25)",
    "kind": "corner hit",
-   "buckling": 0.216,
-   "stress": 0.12,
+   "buckling": 0.212,
+   "stress": 0.119,
    "ends": [
     [
      123.27,
@@ -1870,12 +1870,12 @@
    ]
   },
   "P3-B6": {
-   "u": 3.134,
+   "u": 3.069,
    "check": "rod buckling",
-   "case": "corner hit 35 g on XB6 alone, dir (+0.64 -0.72 -0.26)",
+   "case": "corner hit 35 g on XB6 alone, dir (+0.64 -0.73 -0.25)",
    "kind": "corner hit",
-   "buckling": 3.134,
-   "stress": 0.165,
+   "buckling": 3.069,
+   "stress": 0.162,
    "ends": [
     [
      136.02,
@@ -1897,12 +1897,12 @@
    ]
   },
   "P3-CQF-": {
-   "u": 0.789,
+   "u": 0.784,
    "check": "rod buckling",
-   "case": "crash 35 g dir (-1.00 +0.00 +0.00) on XT4-XT3-XB3",
+   "case": "crash 35 g dir (-1.00 +0.00 +0.00) on XB3-T3-RB-T4",
    "kind": "crash",
-   "buckling": 0.789,
-   "stress": 0.123,
+   "buckling": 0.784,
+   "stress": 0.12,
    "ends": [
     [
      123.16,
@@ -1924,12 +1924,12 @@
    ]
   },
   "RC-CTF": {
-   "u": 0.167,
+   "u": 0.17,
    "check": "socket bending at core",
-   "case": "corner hit 35 g on XT2 alone, dir (-0.53 +0.79 +0.30)",
+   "case": "corner hit 35 g on T2 alone, dir (-0.54 +0.80 +0.28)",
    "kind": "corner hit",
-   "buckling": 0.022,
-   "stress": 0.152,
+   "buckling": 0.035,
+   "stress": 0.154,
    "ends": [
     [
      8.32,
@@ -1951,12 +1951,12 @@
    ]
   },
   "RC-CTR": {
-   "u": 0.178,
+   "u": 0.18,
    "check": "socket bending at core",
-   "case": "corner hit 35 g on XT5 alone, dir (-0.53 -0.79 +0.30)",
+   "case": "corner hit 35 g on T5 alone, dir (-0.53 -0.80 +0.28)",
    "kind": "corner hit",
-   "buckling": 0.033,
-   "stress": 0.159,
+   "buckling": 0.045,
+   "stress": 0.161,
    "ends": [
     [
      -5.86,
@@ -1978,12 +1978,12 @@
    ]
   },
   "B1-CS+": {
-   "u": 0.817,
+   "u": 0.795,
    "check": "rod buckling",
-   "case": "corner hit 35 g on XB1 alone, dir (+0.00 +0.96 -0.29)",
+   "case": "corner hit 35 g on XB1 alone, dir (+0.00 +0.96 -0.28)",
    "kind": "corner hit",
-   "buckling": 0.817,
-   "stress": 0.096,
+   "buckling": 0.795,
+   "stress": 0.092,
    "ends": [
     [
      0.11,
@@ -2005,12 +2005,12 @@
    ]
   },
   "B5-CS-": {
-   "u": 0.817,
+   "u": 0.795,
    "check": "rod buckling",
-   "case": "corner hit 35 g on XB5 alone, dir (+0.00 -0.96 -0.29)",
+   "case": "corner hit 35 g on XB5 alone, dir (+0.00 -0.96 -0.28)",
    "kind": "corner hit",
-   "buckling": 0.817,
-   "stress": 0.096,
+   "buckling": 0.795,
+   "stress": 0.092,
    "ends": [
     [
      0.11,
@@ -2032,12 +2032,12 @@
    ]
   },
   "KF+-CKT+": {
-   "u": 0.193,
+   "u": 0.189,
    "check": "socket pull-out at core",
-   "case": "corner hit 35 g on XB2 alone, dir (-0.69 +0.68 -0.25)",
+   "case": "corner hit 35 g on XB2 alone, dir (-0.69 +0.68 -0.24)",
    "kind": "corner hit",
-   "buckling": 0.014,
-   "stress": 0.066,
+   "buckling": 0.013,
+   "stress": 0.065,
    "ends": [
     [
      -91.59,
@@ -2059,12 +2059,12 @@
    ]
   },
   "KF+-CKB+": {
-   "u": 0.17,
+   "u": 0.168,
    "check": "socket pull-out at core",
-   "case": "corner hit 35 g on XB0 alone, dir (+0.64 +0.72 -0.26)",
+   "case": "corner hit 35 g on XB0 alone, dir (+0.64 +0.73 -0.25)",
    "kind": "corner hit",
    "buckling": 0.02,
-   "stress": 0.08,
+   "stress": 0.079,
    "ends": [
     [
      -90.47,
@@ -2086,12 +2086,12 @@
    ]
   },
   "KM+-CA1": {
-   "u": 0.226,
+   "u": 0.221,
    "check": "socket bending at carrier",
-   "case": "corner hit 35 g on XB2 alone, dir (-0.69 +0.68 -0.25)",
+   "case": "corner hit 35 g on XB2 alone, dir (-0.69 +0.68 -0.24)",
    "kind": "corner hit",
-   "buckling": 0.006,
-   "stress": 0.11,
+   "buckling": 0.005,
+   "stress": 0.107,
    "ends": [
     [
      -64.89,
@@ -2113,12 +2113,12 @@
    ]
   },
   "KB+-B3": {
-   "u": 0.229,
+   "u": 0.226,
    "check": "rod buckling",
-   "case": "corner hit 35 g on XB3 alone, dir (-0.96 -0.00 -0.28)",
+   "case": "corner hit 35 g on XB4 alone, dir (-0.69 -0.68 -0.24)",
    "kind": "corner hit",
-   "buckling": 0.229,
-   "stress": 0.169,
+   "buckling": 0.226,
+   "stress": 0.168,
    "ends": [
     [
      -141.49,
@@ -2140,12 +2140,12 @@
    ]
   },
   "KF--CKT-": {
-   "u": 0.193,
+   "u": 0.19,
    "check": "socket pull-out at core",
-   "case": "corner hit 35 g on XB4 alone, dir (-0.69 -0.68 -0.25)",
+   "case": "corner hit 35 g on XB4 alone, dir (-0.69 -0.68 -0.24)",
    "kind": "corner hit",
-   "buckling": 0.014,
-   "stress": 0.066,
+   "buckling": 0.013,
+   "stress": 0.065,
    "ends": [
     [
      -91.59,
@@ -2167,12 +2167,12 @@
    ]
   },
   "KF--CKB-": {
-   "u": 0.168,
+   "u": 0.167,
    "check": "socket pull-out at core",
-   "case": "corner hit 35 g on XB6 alone, dir (+0.64 -0.72 -0.26)",
+   "case": "corner hit 35 g on XB6 alone, dir (+0.64 -0.73 -0.25)",
    "kind": "corner hit",
    "buckling": 0.02,
-   "stress": 0.081,
+   "stress": 0.08,
    "ends": [
     [
      -90.47,
@@ -2194,12 +2194,12 @@
    ]
   },
   "KM--CA2": {
-   "u": 0.225,
+   "u": 0.22,
    "check": "socket bending at carrier",
-   "case": "corner hit 35 g on XB2 alone, dir (-0.69 +0.68 -0.25)",
+   "case": "corner hit 35 g on XB4 alone, dir (-0.69 -0.68 -0.24)",
    "kind": "corner hit",
-   "buckling": 0.006,
-   "stress": 0.11,
+   "buckling": 0.005,
+   "stress": 0.107,
    "ends": [
     [
      -64.89,
@@ -2221,12 +2221,12 @@
    ]
   },
   "KB--B3": {
-   "u": 0.228,
+   "u": 0.225,
    "check": "rod buckling",
-   "case": "corner hit 35 g on XB3 alone, dir (-0.96 -0.00 -0.28)",
+   "case": "corner hit 35 g on XB2 alone, dir (-0.69 +0.68 -0.24)",
    "kind": "corner hit",
-   "buckling": 0.228,
-   "stress": 0.169,
+   "buckling": 0.225,
+   "stress": 0.168,
    "ends": [
     [
      -141.49,
@@ -2248,11 +2248,11 @@
    ]
   },
   "HU+-RC": {
-   "u": 0.106,
+   "u": 0.104,
    "check": "rod buckling",
-   "case": "corner hit 35 g on XB2 alone, dir (-0.69 +0.68 -0.25)",
+   "case": "corner hit 35 g on XB2 alone, dir (-0.69 +0.68 -0.24)",
    "kind": "corner hit",
-   "buckling": 0.106,
+   "buckling": 0.104,
    "stress": 0.028,
    "ends": [
     [
@@ -2275,12 +2275,12 @@
    ]
   },
   "HL+-B7": {
-   "u": 0.338,
+   "u": 0.333,
    "check": "socket bending at head",
-   "case": "corner hit 35 g on XB7 alone, dir (+0.93 -0.00 -0.37)",
+   "case": "corner hit 35 g on XB7 alone, dir (+0.93 -0.00 -0.36)",
    "kind": "corner hit",
    "buckling": 0.016,
-   "stress": 0.262,
+   "stress": 0.258,
    "ends": [
     [
      207.23,
@@ -2302,12 +2302,12 @@
    ]
   },
   "HL+-CH+": {
-   "u": 0.305,
+   "u": 0.302,
    "check": "socket bending at core",
-   "case": "corner hit 35 g on XB2 alone, dir (-0.69 +0.68 -0.25)",
+   "case": "corner hit 35 g on XB2 alone, dir (-0.69 +0.68 -0.24)",
    "kind": "corner hit",
-   "buckling": 0.213,
-   "stress": 0.16,
+   "buckling": 0.211,
+   "stress": 0.159,
    "ends": [
     [
      181.94,
@@ -2329,12 +2329,12 @@
    ]
   },
   "HL+-B0": {
-   "u": 0.234,
+   "u": 0.232,
    "check": "rod buckling",
-   "case": "corner hit 35 g on XB2 alone, dir (-0.69 +0.68 -0.25)",
+   "case": "corner hit 35 g on XB2 alone, dir (-0.69 +0.68 -0.24)",
    "kind": "corner hit",
-   "buckling": 0.234,
-   "stress": 0.087,
+   "buckling": 0.232,
+   "stress": 0.086,
    "ends": [
     [
      207.33,
@@ -2356,11 +2356,11 @@
    ]
   },
   "HU--RC": {
-   "u": 0.106,
+   "u": 0.103,
    "check": "rod buckling",
-   "case": "corner hit 35 g on XB4 alone, dir (-0.69 -0.68 -0.25)",
+   "case": "corner hit 35 g on XB4 alone, dir (-0.69 -0.68 -0.24)",
    "kind": "corner hit",
-   "buckling": 0.106,
+   "buckling": 0.103,
    "stress": 0.028,
    "ends": [
     [
@@ -2383,12 +2383,12 @@
    ]
   },
   "HL--B7": {
-   "u": 0.283,
+   "u": 0.278,
    "check": "socket bending at head",
-   "case": "corner hit 35 g on XB7 alone, dir (+0.93 -0.00 -0.37)",
+   "case": "corner hit 35 g on XB7 alone, dir (+0.93 -0.00 -0.36)",
    "kind": "corner hit",
    "buckling": 0.016,
-   "stress": 0.262,
+   "stress": 0.258,
    "ends": [
     [
      207.23,
@@ -2410,12 +2410,12 @@
    ]
   },
   "HL--CH-": {
-   "u": 0.305,
+   "u": 0.302,
    "check": "socket bending at core",
-   "case": "corner hit 35 g on XB4 alone, dir (-0.69 -0.68 -0.25)",
+   "case": "corner hit 35 g on XB4 alone, dir (-0.69 -0.68 -0.24)",
    "kind": "corner hit",
-   "buckling": 0.214,
-   "stress": 0.16,
+   "buckling": 0.211,
+   "stress": 0.159,
    "ends": [
     [
      181.94,
@@ -2437,12 +2437,12 @@
    ]
   },
   "HL--B6": {
-   "u": 0.234,
+   "u": 0.232,
    "check": "rod buckling",
-   "case": "corner hit 35 g on XB4 alone, dir (-0.69 -0.68 -0.25)",
+   "case": "corner hit 35 g on XB4 alone, dir (-0.69 -0.68 -0.24)",
    "kind": "corner hit",
-   "buckling": 0.234,
-   "stress": 0.087,
+   "buckling": 0.232,
+   "stress": 0.086,
    "ends": [
     [
      207.33,
@@ -2464,12 +2464,12 @@
    ]
   },
   "NA-T0": {
-   "u": 5.427,
+   "u": 5.174,
    "check": "rod buckling",
-   "case": "corner hit 35 g on NA alone, dir (+1.00 -0.00 +0.07)",
+   "case": "corner hit 35 g on NA alone, dir (+1.00 -0.00 +0.08)",
    "kind": "corner hit",
-   "buckling": 5.427,
-   "stress": 0.085,
+   "buckling": 5.174,
+   "stress": 0.082,
    "ends": [
     [
      356.11,
@@ -2491,12 +2491,12 @@
    ]
   },
   "NA-T7": {
-   "u": 5.425,
+   "u": 5.172,
    "check": "rod buckling",
-   "case": "corner hit 35 g on NA alone, dir (+1.00 -0.00 +0.07)",
+   "case": "corner hit 35 g on NA alone, dir (+1.00 -0.00 +0.08)",
    "kind": "corner hit",
-   "buckling": 5.425,
-   "stress": 0.085,
+   "buckling": 5.172,
+   "stress": 0.082,
    "ends": [
     [
      356.11,
@@ -2518,12 +2518,12 @@
    ]
   },
   "NA-B0": {
-   "u": 5.338,
+   "u": 5.187,
    "check": "rod buckling",
-   "case": "corner hit 35 g on NA alone, dir (+1.00 -0.00 +0.07)",
+   "case": "corner hit 35 g on NA alone, dir (+1.00 -0.00 +0.08)",
    "kind": "corner hit",
-   "buckling": 5.338,
-   "stress": 0.059,
+   "buckling": 5.187,
+   "stress": 0.057,
    "ends": [
     [
      355.35,
@@ -2545,12 +2545,12 @@
    ]
   },
   "NA-B6": {
-   "u": 5.326,
+   "u": 5.176,
    "check": "rod buckling",
-   "case": "corner hit 35 g on NA alone, dir (+1.00 -0.00 +0.07)",
+   "case": "corner hit 35 g on NA alone, dir (+1.00 -0.00 +0.08)",
    "kind": "corner hit",
-   "buckling": 5.326,
-   "stress": 0.058,
+   "buckling": 5.176,
+   "stress": 0.057,
    "ends": [
     [
      355.35,
@@ -2572,12 +2572,12 @@
    ]
   },
   "NA-B7": {
-   "u": 1.643,
+   "u": 1.628,
    "check": "rod buckling",
    "case": "crash 35 g dir (+1.00 +0.00 +0.00) on NA-XB0-XB7",
    "kind": "crash",
-   "buckling": 1.643,
-   "stress": 0.089,
+   "buckling": 1.628,
+   "stress": 0.088,
    "ends": [
     [
      354.46,
@@ -2599,12 +2599,12 @@
    ]
   },
   "P0-B7": {
-   "u": 0.245,
+   "u": 0.236,
    "check": "rod buckling",
-   "case": "corner hit 35 g on XB7 alone, dir (+0.93 -0.00 -0.37)",
+   "case": "corner hit 35 g on XB7 alone, dir (+0.93 -0.00 -0.36)",
    "kind": "corner hit",
-   "buckling": 0.245,
-   "stress": 0.106,
+   "buckling": 0.236,
+   "stress": 0.103,
    "ends": [
     [
      141.85,
@@ -2626,12 +2626,12 @@
    ]
   },
   "P3-B7": {
-   "u": 0.244,
+   "u": 0.235,
    "check": "rod buckling",
-   "case": "corner hit 35 g on XB7 alone, dir (+0.93 -0.00 -0.37)",
+   "case": "corner hit 35 g on XB7 alone, dir (+0.93 -0.00 -0.36)",
    "kind": "corner hit",
-   "buckling": 0.244,
-   "stress": 0.105,
+   "buckling": 0.235,
+   "stress": 0.102,
    "ends": [
     [
      141.85,
@@ -2653,12 +2653,12 @@
    ]
   },
   "HL+-P0": {
-   "u": 0.299,
+   "u": 0.287,
    "check": "socket pull-out at P0",
-   "case": "corner hit 35 g on XB7 alone, dir (+0.93 -0.00 -0.37)",
+   "case": "corner hit 35 g on XB7 alone, dir (+0.93 -0.00 -0.36)",
    "kind": "corner hit",
-   "buckling": 0.04,
-   "stress": 0.123,
+   "buckling": 0.039,
+   "stress": 0.12,
    "ends": [
     [
      199.7,
@@ -2680,12 +2680,12 @@
    ]
   },
   "HL--P3": {
-   "u": 0.298,
+   "u": 0.287,
    "check": "socket pull-out at P3",
-   "case": "corner hit 35 g on XB7 alone, dir (+0.93 -0.00 -0.37)",
+   "case": "corner hit 35 g on XB7 alone, dir (+0.93 -0.00 -0.36)",
    "kind": "corner hit",
-   "buckling": 0.04,
-   "stress": 0.123,
+   "buckling": 0.039,
+   "stress": 0.12,
    "ends": [
     [
      199.7,
@@ -2707,12 +2707,12 @@
    ]
   },
   "HL+-CA0": {
-   "u": 0.307,
+   "u": 0.304,
    "check": "socket bending at core",
-   "case": "corner hit 35 g on XB2 alone, dir (-0.69 +0.68 -0.25)",
+   "case": "corner hit 35 g on XB2 alone, dir (-0.69 +0.68 -0.24)",
    "kind": "corner hit",
-   "buckling": 0.226,
-   "stress": 0.165,
+   "buckling": 0.224,
+   "stress": 0.163,
    "ends": [
     [
      182.05,
@@ -2734,12 +2734,12 @@
    ]
   },
   "HL--CA3": {
-   "u": 0.307,
+   "u": 0.304,
    "check": "socket bending at core",
-   "case": "corner hit 35 g on XB4 alone, dir (-0.69 -0.68 -0.25)",
+   "case": "corner hit 35 g on XB4 alone, dir (-0.69 -0.68 -0.24)",
    "kind": "corner hit",
-   "buckling": 0.226,
-   "stress": 0.165,
+   "buckling": 0.225,
+   "stress": 0.163,
    "ends": [
     [
      182.05,
@@ -2761,12 +2761,12 @@
    ]
   },
   "KL+-CA1": {
-   "u": 0.138,
+   "u": 0.136,
    "check": "socket pull-out at core",
-   "case": "corner hit 35 g on XB2 alone, dir (-0.69 +0.68 -0.25)",
+   "case": "corner hit 35 g on XB2 alone, dir (-0.69 +0.68 -0.24)",
    "kind": "corner hit",
-   "buckling": 0.032,
-   "stress": 0.044,
+   "buckling": 0.031,
+   "stress": 0.043,
    "ends": [
     [
      -134.27,
@@ -2788,12 +2788,12 @@
    ]
   },
   "KL--CA2": {
-   "u": 0.139,
+   "u": 0.137,
    "check": "socket pull-out at core",
-   "case": "corner hit 35 g on XB4 alone, dir (-0.69 -0.68 -0.25)",
+   "case": "corner hit 35 g on XB4 alone, dir (-0.69 -0.68 -0.24)",
    "kind": "corner hit",
    "buckling": 0.031,
-   "stress": 0.044,
+   "stress": 0.043,
    "ends": [
     [
      -134.27,
@@ -2815,12 +2815,12 @@
    ]
   },
   "CMB-KL+": {
-   "u": 0.17,
+   "u": 0.171,
    "check": "rod stress",
-   "case": "crash 35 g dir (-1.00 +0.00 +0.00) on XT4-XT3-XB3",
+   "case": "crash 35 g dir (-1.00 +0.00 +0.00) on XB3-T3-RB-T4",
    "kind": "crash",
-   "buckling": 0.138,
-   "stress": 0.17,
+   "buckling": 0.136,
+   "stress": 0.171,
    "ends": [
     [
      -256.06,
@@ -2842,12 +2842,12 @@
    ]
   },
   "CMB-KL-": {
-   "u": 0.17,
+   "u": 0.171,
    "check": "rod stress",
-   "case": "crash 35 g dir (-1.00 +0.00 +0.00) on XT4-XT3-XB3",
+   "case": "crash 35 g dir (-1.00 +0.00 +0.00) on XB3-T3-RB-T4",
    "kind": "crash",
-   "buckling": 0.138,
-   "stress": 0.17,
+   "buckling": 0.136,
+   "stress": 0.171,
    "ends": [
     [
      -256.06,
@@ -2871,102 +2871,102 @@
  },
  "parts": {
   "node T0": {
-   "u": 0.468,
+   "u": 0.389,
    "check": "socket pull-out (T7-T0)",
-   "case": "corner hit 35 g on NA alone, dir (+1.00 -0.00 +0.07)",
+   "case": "corner hit 35 g on NA alone, dir (+1.00 -0.00 +0.08)",
    "kind": "corner hit",
    "body": "T0",
-   "rods_peak": 14.534,
+   "rods_peak": 14.057,
    "sockets": 5
   },
   "node T1": {
-   "u": 0.297,
+   "u": 0.214,
    "check": "socket pull-out (RC-T1)",
-   "case": "corner hit 35 g on XT0 alone, dir (+0.73 +0.61 +0.30)",
+   "case": "corner hit 35 g on T0 alone, dir (+0.74 +0.61 +0.28)",
    "kind": "corner hit",
    "body": "T1",
-   "rods_peak": 13.374,
+   "rods_peak": 12.794,
    "sockets": 5
   },
   "node T2": {
-   "u": 0.326,
+   "u": 0.229,
    "check": "socket pull-out (RC-T2)",
-   "case": "corner hit 35 g on XT3 alone, dir (-0.80 +0.51 +0.30)",
+   "case": "corner hit 35 g on T3 alone, dir (-0.81 +0.52 +0.28)",
    "kind": "corner hit",
    "body": "T2",
-   "rods_peak": 12.816,
+   "rods_peak": 12.218,
    "sockets": 5
   },
   "node T3": {
-   "u": 0.316,
-   "check": "socket pull-out (RC-T3)",
-   "case": "corner hit 35 g on XT2 alone, dir (-0.53 +0.79 +0.30)",
+   "u": 0.236,
+   "check": "socket pull-out (T3-B3)",
+   "case": "corner hit 35 g on T4 alone, dir (-0.81 -0.52 +0.28)",
    "kind": "corner hit",
    "body": "T3",
-   "rods_peak": 12.934,
+   "rods_peak": 12.4,
    "sockets": 6
   },
   "node RB": {
-   "u": 0.117,
+   "u": 0.115,
    "check": "socket pull-out (T3-RB)",
-   "case": "crash 35 g dir (+0.00 +0.00 +1.00) on XT0-XT7-XT4-XT3-XT2-XT5-XT6-XT1",
-   "kind": "crash",
+   "case": "corner hit 35 g on XB2 alone, dir (-0.69 +0.68 -0.24)",
+   "kind": "corner hit",
    "body": "RB",
-   "rods_peak": 1.237,
+   "rods_peak": 1.215,
    "sockets": 4
   },
   "node T4": {
-   "u": 0.317,
-   "check": "socket pull-out (RC-T4)",
-   "case": "corner hit 35 g on XT5 alone, dir (-0.53 -0.79 +0.30)",
+   "u": 0.237,
+   "check": "socket pull-out (B3-T4)",
+   "case": "corner hit 35 g on T3 alone, dir (-0.81 +0.52 +0.28)",
    "kind": "corner hit",
    "body": "T4",
-   "rods_peak": 12.93,
+   "rods_peak": 12.395,
    "sockets": 6
   },
   "node T5": {
-   "u": 0.325,
+   "u": 0.228,
    "check": "socket pull-out (RC-T5)",
-   "case": "corner hit 35 g on XT4 alone, dir (-0.80 -0.51 +0.30)",
+   "case": "corner hit 35 g on T4 alone, dir (-0.81 -0.52 +0.28)",
    "kind": "corner hit",
    "body": "T5",
-   "rods_peak": 12.825,
+   "rods_peak": 12.227,
    "sockets": 5
   },
   "node T6": {
-   "u": 0.297,
+   "u": 0.214,
    "check": "socket pull-out (RC-T6)",
-   "case": "corner hit 35 g on XT7 alone, dir (+0.73 -0.61 +0.30)",
+   "case": "corner hit 35 g on T7 alone, dir (+0.74 -0.62 +0.28)",
    "kind": "corner hit",
    "body": "T6",
-   "rods_peak": 13.381,
+   "rods_peak": 12.801,
    "sockets": 5
   },
   "node T7": {
-   "u": 0.468,
+   "u": 0.389,
    "check": "socket pull-out (T7-T0)",
-   "case": "corner hit 35 g on NA alone, dir (+1.00 -0.00 +0.07)",
+   "case": "corner hit 35 g on NA alone, dir (+1.00 -0.00 +0.08)",
    "kind": "corner hit",
    "body": "T7",
-   "rods_peak": 14.531,
+   "rods_peak": 14.054,
    "sockets": 5
   },
   "node RC": {
-   "u": 0.286,
+   "u": 0.277,
    "check": "socket pull-out (RC-T4)",
-   "case": "corner hit 35 g on XT5 alone, dir (-0.53 -0.79 +0.30)",
+   "case": "corner hit 35 g on T5 alone, dir (-0.53 -0.80 +0.28)",
    "kind": "corner hit",
    "body": "RC",
-   "rods_peak": 14.534,
+   "rods_peak": 14.057,
    "sockets": 13
   },
   "node B0": {
-   "u": 0.359,
-   "check": "socket pull-out (P0-B0)",
-   "case": "crash 35 g dir (+0.00 +0.00 +1.00) on XT0-XT7-XT4-XT3-XT2-XT5-XT6-XT1",
-   "kind": "crash",
+   "u": 0.333,
+   "check": "socket pull-out (NA-B0)",
+   "case": "corner hit 35 g on T0 alone, dir (+0.74 +0.61 +0.28)",
+   "kind": "corner hit",
    "body": "B0",
-   "rods_peak": 5.338,
+   "rods_peak": 5.187,
    "sockets": 8
   },
   "node B1": {
@@ -2975,34 +2975,34 @@
    "case": "crash 35 g dir (+0.00 +0.00 -1.00) on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4",
    "kind": "crash",
    "body": "B1",
-   "rods_peak": 3.32,
+   "rods_peak": 3.179,
    "sockets": 6
   },
   "node B2": {
-   "u": 0.254,
+   "u": 0.249,
    "check": "socket bending (P1-B2)",
-   "case": "corner hit 35 g on XB2 alone, dir (-0.69 +0.68 -0.25)",
+   "case": "corner hit 35 g on XB2 alone, dir (-0.69 +0.68 -0.24)",
    "kind": "corner hit",
    "body": "B2",
-   "rods_peak": 3.573,
+   "rods_peak": 3.426,
    "sockets": 6
   },
   "node B3": {
-   "u": 0.268,
+   "u": 0.277,
    "check": "socket pull-out (B3-T4)",
-   "case": "corner hit 35 g on XT3 alone, dir (-0.80 +0.51 +0.30)",
+   "case": "corner hit 35 g on T3 alone, dir (-0.81 +0.52 +0.28)",
    "kind": "corner hit",
    "body": "B3",
-   "rods_peak": 3.583,
+   "rods_peak": 3.436,
    "sockets": 7
   },
   "node B4": {
-   "u": 0.254,
+   "u": 0.249,
    "check": "socket bending (P2-B4)",
-   "case": "corner hit 35 g on XB4 alone, dir (-0.69 -0.68 -0.25)",
+   "case": "corner hit 35 g on XB4 alone, dir (-0.69 -0.68 -0.24)",
    "kind": "corner hit",
    "body": "B4",
-   "rods_peak": 3.583,
+   "rods_peak": 3.436,
    "sockets": 6
   },
   "node B5": {
@@ -3011,299 +3011,211 @@
    "case": "crash 35 g dir (+0.00 +0.00 -1.00) on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4",
    "kind": "crash",
    "body": "B5",
-   "rods_peak": 3.319,
+   "rods_peak": 3.177,
    "sockets": 6
   },
   "node B6": {
-   "u": 0.359,
-   "check": "socket pull-out (P3-B6)",
-   "case": "crash 35 g dir (+0.00 +0.00 +1.00) on XT0-XT7-XT4-XT3-XT2-XT5-XT6-XT1",
-   "kind": "crash",
+   "u": 0.333,
+   "check": "socket pull-out (NA-B6)",
+   "case": "corner hit 35 g on T7 alone, dir (+0.74 -0.62 +0.28)",
+   "kind": "corner hit",
    "body": "B6",
-   "rods_peak": 5.326,
+   "rods_peak": 5.176,
    "sockets": 8
   },
   "node B7": {
-   "u": 0.224,
+   "u": 0.216,
    "check": "socket pull-out (B7-B0)",
-   "case": "corner hit 35 g on NA alone, dir (+1.00 -0.00 +0.07)",
+   "case": "corner hit 35 g on NA alone, dir (+1.00 -0.00 +0.08)",
    "kind": "corner hit",
    "body": "B7",
-   "rods_peak": 5.064,
+   "rods_peak": 4.976,
    "sockets": 7
   },
   "node CML": {
    "u": 0.031,
    "check": "socket pull-out (CML-B2)",
-   "case": "crash 35 g dir (+0.00 +1.00 +0.00) on XT1-XT2-XB1",
-   "kind": "crash",
+   "case": "corner hit 35 g on T1 alone, dir (+0.54 +0.80 +0.28)",
+   "kind": "corner hit",
    "body": "CML",
-   "rods_peak": 0.584,
+   "rods_peak": 0.583,
    "sockets": 3
   },
   "node CMR": {
    "u": 0.031,
    "check": "socket pull-out (CMR-B4)",
-   "case": "crash 35 g dir (+0.00 -1.00 +0.00) on XT6-XT5-XB5",
-   "kind": "crash",
+   "case": "corner hit 35 g on T6 alone, dir (+0.54 -0.80 +0.28)",
+   "kind": "corner hit",
    "body": "CMR",
-   "rods_peak": 0.584,
+   "rods_peak": 0.583,
    "sockets": 3
   },
   "node CMB": {
-   "u": 0.229,
+   "u": 0.227,
    "check": "socket pull-out (CMB-T3)",
-   "case": "corner hit 35 g on XB6 alone, dir (+0.64 -0.72 -0.26)",
+   "case": "corner hit 35 g on XB6 alone, dir (+0.64 -0.73 -0.25)",
    "kind": "corner hit",
    "body": "CMB",
-   "rods_peak": 2.285,
+   "rods_peak": 2.279,
    "sockets": 6
   },
   "motor pod 1": {
-   "u": 0.308,
-   "check": "socket pull-out (P0-B0)",
-   "case": "crash 35 g dir (+0.00 +0.00 +1.00) on XT0-XT7-XT4-XT3-XT2-XT5-XT6-XT1",
-   "kind": "crash",
+   "u": 0.296,
+   "check": "socket pull-out (P0-CQF+)",
+   "case": "corner hit 35 g on XB7 alone, dir (+0.93 -0.00 -0.36)",
+   "kind": "corner hit",
    "body": "P0",
-   "rods_peak": 3.136,
+   "rods_peak": 3.072,
    "sockets": 5
   },
   "motor plate 1": {
-   "u": 0.308,
-   "check": "socket pull-out (P0-B0)",
-   "case": "crash 35 g dir (+0.00 +0.00 +1.00) on XT0-XT7-XT4-XT3-XT2-XT5-XT6-XT1",
-   "kind": "crash",
+   "u": 0.296,
+   "check": "socket pull-out (P0-CQF+)",
+   "case": "corner hit 35 g on XB7 alone, dir (+0.93 -0.00 -0.36)",
+   "kind": "corner hit",
    "body": "P0",
-   "rods_peak": 3.136,
+   "rods_peak": 3.072,
    "sockets": 5
   },
   "core": {
-   "u": 0.381,
+   "u": 0.372,
    "check": "socket bending (P1-CA1)",
-   "case": "corner hit 35 g on XB2 alone, dir (-0.69 +0.68 -0.25)",
+   "case": "corner hit 35 g on XB2 alone, dir (-0.69 +0.68 -0.24)",
    "kind": "corner hit",
    "body": "core",
-   "rods_peak": 0.817,
+   "rods_peak": 0.795,
    "sockets": 24
   },
   "motor pod 2": {
-   "u": 0.505,
+   "u": 0.494,
    "check": "socket bending (P1-B2)",
-   "case": "corner hit 35 g on XB2 alone, dir (-0.69 +0.68 -0.25)",
+   "case": "corner hit 35 g on XB2 alone, dir (-0.69 +0.68 -0.24)",
    "kind": "corner hit",
    "body": "P1",
-   "rods_peak": 3.145,
+   "rods_peak": 3.08,
    "sockets": 3
   },
   "motor plate 2": {
-   "u": 0.505,
+   "u": 0.494,
    "check": "socket bending (P1-B2)",
-   "case": "corner hit 35 g on XB2 alone, dir (-0.69 +0.68 -0.25)",
+   "case": "corner hit 35 g on XB2 alone, dir (-0.69 +0.68 -0.24)",
    "kind": "corner hit",
    "body": "P1",
-   "rods_peak": 3.145,
+   "rods_peak": 3.08,
    "sockets": 3
   },
   "motor pod 3": {
-   "u": 0.505,
+   "u": 0.494,
    "check": "socket bending (P2-B4)",
-   "case": "corner hit 35 g on XB4 alone, dir (-0.69 -0.68 -0.25)",
+   "case": "corner hit 35 g on XB4 alone, dir (-0.69 -0.68 -0.24)",
    "kind": "corner hit",
    "body": "P2",
-   "rods_peak": 3.143,
+   "rods_peak": 3.078,
    "sockets": 3
   },
   "motor plate 3": {
-   "u": 0.505,
+   "u": 0.494,
    "check": "socket bending (P2-B4)",
-   "case": "corner hit 35 g on XB4 alone, dir (-0.69 -0.68 -0.25)",
+   "case": "corner hit 35 g on XB4 alone, dir (-0.69 -0.68 -0.24)",
    "kind": "corner hit",
    "body": "P2",
-   "rods_peak": 3.143,
+   "rods_peak": 3.078,
    "sockets": 3
   },
   "motor pod 4": {
-   "u": 0.308,
-   "check": "socket pull-out (P3-B6)",
-   "case": "crash 35 g dir (+0.00 +0.00 +1.00) on XT0-XT7-XT4-XT3-XT2-XT5-XT6-XT1",
-   "kind": "crash",
+   "u": 0.296,
+   "check": "socket pull-out (P3-CQF-)",
+   "case": "corner hit 35 g on XB7 alone, dir (+0.93 -0.00 -0.36)",
+   "kind": "corner hit",
    "body": "P3",
-   "rods_peak": 3.134,
+   "rods_peak": 3.069,
    "sockets": 5
   },
   "motor plate 4": {
-   "u": 0.308,
-   "check": "socket pull-out (P3-B6)",
-   "case": "crash 35 g dir (+0.00 +0.00 +1.00) on XT0-XT7-XT4-XT3-XT2-XT5-XT6-XT1",
-   "kind": "crash",
+   "u": 0.296,
+   "check": "socket pull-out (P3-CQF-)",
+   "case": "corner hit 35 g on XB7 alone, dir (+0.93 -0.00 -0.36)",
+   "kind": "corner hit",
    "body": "P3",
-   "rods_peak": 3.134,
+   "rods_peak": 3.069,
    "sockets": 5
   },
   "pack carrier": {
-   "u": 0.226,
+   "u": 0.221,
    "check": "socket bending (KM+-CA1)",
-   "case": "corner hit 35 g on XB2 alone, dir (-0.69 +0.68 -0.25)",
+   "case": "corner hit 35 g on XB2 alone, dir (-0.69 +0.68 -0.24)",
    "kind": "corner hit",
    "body": "carrier",
-   "rods_peak": 0.229,
+   "rods_peak": 0.226,
    "sockets": 12
   },
   "pack rear stop": {
-   "u": 0.226,
+   "u": 0.221,
    "check": "socket bending (KM+-CA1)",
-   "case": "corner hit 35 g on XB2 alone, dir (-0.69 +0.68 -0.25)",
+   "case": "corner hit 35 g on XB2 alone, dir (-0.69 +0.68 -0.24)",
    "kind": "corner hit",
    "body": "carrier",
-   "rods_peak": 0.229,
+   "rods_peak": 0.226,
    "sockets": 12
   },
   "head mount": {
-   "u": 0.338,
+   "u": 0.333,
    "check": "socket bending (HL+-B7)",
-   "case": "corner hit 35 g on XB7 alone, dir (+0.93 -0.00 -0.37)",
+   "case": "corner hit 35 g on XB7 alone, dir (+0.93 -0.00 -0.36)",
    "kind": "corner hit",
    "body": "head",
-   "rods_peak": 0.338,
+   "rods_peak": 0.333,
    "sockets": 12
   },
   "node NA": {
-   "u": 0.39,
+   "u": 0.396,
    "check": "socket pull-out (NA-B6)",
-   "case": "corner hit 35 g on XT7 alone, dir (+0.73 -0.61 +0.30)",
+   "case": "corner hit 35 g on T7 alone, dir (+0.74 -0.62 +0.28)",
    "kind": "corner hit",
    "body": "NA",
-   "rods_peak": 5.427,
+   "rods_peak": 5.187,
    "sockets": 5
   }
  },
  "domes": {
-  "dome T0": {
-   "u": 0.832,
-   "travel_mm": 9.11,
-   "stroke_mm": 10.95,
-   "force_N": 806.3,
-   "case": "corner hit 35 g on XT0 alone, dir (+0.73 +0.61 +0.30)",
-   "kind": "corner hit",
-   "node": "node T0",
-   "contact": "XT0",
-   "check": "crush stroke used"
-  },
-  "dome T1": {
-   "u": 0.832,
-   "travel_mm": 9.11,
-   "stroke_mm": 10.95,
-   "force_N": 806.4,
-   "case": "corner hit 35 g on XT1 alone, dir (+0.53 +0.79 +0.30)",
-   "kind": "corner hit",
-   "node": "node T1",
-   "contact": "XT1",
-   "check": "crush stroke used"
-  },
-  "dome T2": {
-   "u": 0.832,
-   "travel_mm": 9.11,
-   "stroke_mm": 10.95,
-   "force_N": 806.5,
-   "case": "corner hit 35 g on XT2 alone, dir (-0.53 +0.79 +0.30)",
-   "kind": "corner hit",
-   "node": "node T2",
-   "contact": "XT2",
-   "check": "crush stroke used"
-  },
-  "dome T3": {
-   "u": 0.832,
-   "travel_mm": 9.11,
-   "stroke_mm": 10.95,
-   "force_N": 806.4,
-   "case": "corner hit 35 g on XT3 alone, dir (-0.80 +0.51 +0.30)",
-   "kind": "corner hit",
-   "node": "node T3",
-   "contact": "XT3",
-   "check": "crush stroke used"
-  },
-  "dome T4": {
-   "u": 0.832,
-   "travel_mm": 9.11,
-   "stroke_mm": 10.95,
-   "force_N": 806.4,
-   "case": "corner hit 35 g on XT4 alone, dir (-0.80 -0.51 +0.30)",
-   "kind": "corner hit",
-   "node": "node T4",
-   "contact": "XT4",
-   "check": "crush stroke used"
-  },
-  "dome T5": {
-   "u": 0.832,
-   "travel_mm": 9.11,
-   "stroke_mm": 10.95,
-   "force_N": 806.5,
-   "case": "corner hit 35 g on XT5 alone, dir (-0.53 -0.79 +0.30)",
-   "kind": "corner hit",
-   "node": "node T5",
-   "contact": "XT5",
-   "check": "crush stroke used"
-  },
-  "dome T6": {
-   "u": 0.832,
-   "travel_mm": 9.11,
-   "stroke_mm": 10.95,
-   "force_N": 806.4,
-   "case": "corner hit 35 g on XT6 alone, dir (+0.53 -0.79 +0.30)",
-   "kind": "corner hit",
-   "node": "node T6",
-   "contact": "XT6",
-   "check": "crush stroke used"
-  },
-  "dome T7": {
-   "u": 0.832,
-   "travel_mm": 9.11,
-   "stroke_mm": 10.95,
-   "force_N": 806.3,
-   "case": "corner hit 35 g on XT7 alone, dir (+0.73 -0.61 +0.30)",
-   "kind": "corner hit",
-   "node": "node T7",
-   "contact": "XT7",
-   "check": "crush stroke used"
-  },
   "dome B0": {
-   "u": 0.835,
-   "travel_mm": 10.81,
+   "u": 0.833,
+   "travel_mm": 10.79,
    "stroke_mm": 12.95,
-   "force_N": 808.2,
-   "case": "corner hit 35 g on XB0 alone, dir (+0.64 +0.72 -0.26)",
+   "force_N": 783.8,
+   "case": "corner hit 35 g on XB0 alone, dir (+0.64 +0.73 -0.25)",
    "kind": "corner hit",
    "node": "node B0",
    "contact": "XB0",
    "check": "crush stroke used"
   },
   "dome B1": {
-   "u": 0.835,
-   "travel_mm": 10.81,
+   "u": 0.833,
+   "travel_mm": 10.79,
    "stroke_mm": 12.95,
-   "force_N": 809.8,
-   "case": "corner hit 35 g on XB1 alone, dir (+0.00 +0.96 -0.29)",
+   "force_N": 785.4,
+   "case": "corner hit 35 g on XB1 alone, dir (+0.00 +0.96 -0.28)",
    "kind": "corner hit",
    "node": "node B1",
    "contact": "XB1",
    "check": "crush stroke used"
   },
   "dome B2": {
-   "u": 0.835,
-   "travel_mm": 10.81,
+   "u": 0.833,
+   "travel_mm": 10.79,
    "stroke_mm": 12.95,
-   "force_N": 808.0,
-   "case": "corner hit 35 g on XB2 alone, dir (-0.69 +0.68 -0.25)",
+   "force_N": 783.6,
+   "case": "corner hit 35 g on XB2 alone, dir (-0.69 +0.68 -0.24)",
    "kind": "corner hit",
    "node": "node B2",
    "contact": "XB2",
    "check": "crush stroke used"
   },
   "dome B3": {
-   "u": 0.835,
-   "travel_mm": 10.81,
+   "u": 0.834,
+   "travel_mm": 10.8,
    "stroke_mm": 12.95,
-   "force_N": 815.1,
+   "force_N": 790.7,
    "case": "corner hit 35 g on XB3 alone, dir (-0.96 -0.00 -0.28)",
    "kind": "corner hit",
    "node": "node B3",
@@ -3311,44 +3223,44 @@
    "check": "crush stroke used"
   },
   "dome B4": {
-   "u": 0.835,
-   "travel_mm": 10.81,
+   "u": 0.833,
+   "travel_mm": 10.79,
    "stroke_mm": 12.95,
-   "force_N": 808.0,
-   "case": "corner hit 35 g on XB4 alone, dir (-0.69 -0.68 -0.25)",
+   "force_N": 783.6,
+   "case": "corner hit 35 g on XB4 alone, dir (-0.69 -0.68 -0.24)",
    "kind": "corner hit",
    "node": "node B4",
    "contact": "XB4",
    "check": "crush stroke used"
   },
   "dome B5": {
-   "u": 0.835,
-   "travel_mm": 10.81,
+   "u": 0.833,
+   "travel_mm": 10.79,
    "stroke_mm": 12.95,
-   "force_N": 809.8,
-   "case": "corner hit 35 g on XB5 alone, dir (+0.00 -0.96 -0.29)",
+   "force_N": 785.4,
+   "case": "corner hit 35 g on XB5 alone, dir (+0.00 -0.96 -0.28)",
    "kind": "corner hit",
    "node": "node B5",
    "contact": "XB5",
    "check": "crush stroke used"
   },
   "dome B6": {
-   "u": 0.835,
-   "travel_mm": 10.81,
+   "u": 0.833,
+   "travel_mm": 10.79,
    "stroke_mm": 12.95,
-   "force_N": 808.2,
-   "case": "corner hit 35 g on XB6 alone, dir (+0.64 -0.72 -0.26)",
+   "force_N": 783.8,
+   "case": "corner hit 35 g on XB6 alone, dir (+0.64 -0.73 -0.25)",
    "kind": "corner hit",
    "node": "node B6",
    "contact": "XB6",
    "check": "crush stroke used"
   },
   "dome B7": {
-   "u": 0.836,
-   "travel_mm": 10.82,
+   "u": 0.835,
+   "travel_mm": 10.81,
    "stroke_mm": 12.95,
-   "force_N": 832.1,
-   "case": "corner hit 35 g on XB7 alone, dir (+0.93 -0.00 -0.37)",
+   "force_N": 808.5,
+   "case": "corner hit 35 g on XB7 alone, dir (+0.93 -0.00 -0.36)",
    "kind": "corner hit",
    "node": "node B7",
    "contact": "XB7",

@@ -1,0 +1,35 @@
+{
+ "drone": "scout",
+ "part": "B1",
+ "rows": [
+  {
+   "label": "drawn",
+   "node": "node B1",
+   "twin": "node B5",
+   "model": "v1",
+   "rc": 0,
+   "s": 56,
+   "worst_cm": 88.1,
+   "worst_case": "one foot UB3 tilt 30",
+   "worst_fail": "moment_i: CH-HB",
+   "flat_cm": 119.9,
+   "mass_g": 768.6,
+   "node_min_cm": 131.6
+  },
+  {
+   "label": "drawn",
+   "node": "node B1",
+   "twin": "node B5",
+   "model": "v2",
+   "rc": 0,
+   "s": 580,
+   "worst_cm": 17.3,
+   "worst_case": "tilt20 az180 on UB3-UB1-UB5-UB2-UB4-UB6-UB0",
+   "worst_fail": "moment_i: CH-HB",
+   "flat_cm": 55.7,
+   "mass_g": 768.6,
+   "node_min_cm": null
+  }
+ ],
+ "note": "landing.py (F) on the drone with the node and its twin at each run's mass and print direction; v1 today's model, v2 the pick (duet/LANDING_MODEL.md). node_min_cm: the lowest case whose failure names the node or its twin"
+}
