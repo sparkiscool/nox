@@ -1,0 +1,784 @@
+{
+ "id": "Y05",
+ "label": "crown 33, 15 % one rate; front corners stop under 18; sides 20 % one rate",
+ "mass_g": 2291.1,
+ "info": {
+  "feet": {
+   "tpu": 5.379,
+   "part": 7.713,
+   "tip": 8.317
+  },
+  "tops": {
+   "tpu": 3.389,
+   "part": 5.723,
+   "tip": 6.32
+  },
+  "feet_top": 32.973,
+  "tops_top": 18.96,
+  "feet_E": {
+   "E270": 2.762,
+   "E600": 3.267,
+   "E1100": 3.481,
+   "stroke": 21.56
+  }
+ },
+ "run_v2": {
+  "mass_g": 2291.1,
+  "caps": {
+   "tau": 6.0,
+   "bearing": 40.0,
+   "r_pctg": null,
+   "r_cf": null,
+   "layer_rule": "tsai_hill",
+   "rate": 1.2,
+   "knock": 1.0,
+   "bond_cap_d": null,
+   "rods": "none",
+   "rod_strength": null,
+   "crush_c": 0.1
+  },
+  "summary": {
+   "model": "v2 dyn",
+   "worst_cm": 50.9,
+   "worst_case": "one foot XB3 tilt 30",
+   "worst_fail": "spring capacity: velcro pack: up the two strap bars' feet, sideways the guide",
+   "flat_cm": 112.2,
+   "tilt20_min_cm": null,
+   "corner_min_cm": null,
+   "one_foot30_min_cm": 50.9,
+   "qs_screen_worst_cm": 48.2,
+   "qs_screen_case": "tilt30 az45 on XB0-XB3-XB6-XB1-XB5-XB2-XB4-XB7",
+   "tag": "F"
+  },
+  "cases": [
+   {
+    "case": "flat on XB0-XB3-XB6-XB1-XB5-XB2-XB4-XB7",
+    "kind": "flat",
+    "h_qs": 115.4,
+    "qs_check": "spring capacity",
+    "qs_where": "velcro pack: up the two strap bars' feet, sideways the guide",
+    "h_cm": 112.2,
+    "check": "spring capacity",
+    "where": "velcro pack: up the two strap bars' feet, sideways the guide",
+    "runs": [
+     [
+      27.1,
+      0.862,
+      "spring capacity",
+      "velcro pack: up the two strap bars' feet"
+     ],
+     [
+      36.5,
+      0.883,
+      "spring capacity",
+      "velcro pack: up the two strap bars' feet"
+     ],
+     [
+      102.2,
+      0.925,
+      "spring capacity",
+      "velcro pack: up the two strap bars' feet"
+     ],
+     [
+      286.1,
+      1.985,
+      "pullout_j",
+      "CMB-T4"
+     ]
+    ]
+   },
+   {
+    "case": "tilt30 az270 on XB0-XB3-XB6-XB1-XB5-XB2-XB4-XB7",
+    "kind": "tilt30",
+    "h_qs": 51.8,
+    "qs_check": "pullout_j",
+    "qs_where": "KF--CKB-",
+    "h_cm": 61.1,
+    "check": "moment_i",
+    "where": "B5-CS-",
+    "runs": [
+     [
+      34.1,
+      0.66,
+      "moment_i",
+      "B5-CS-"
+     ],
+     [
+      78.4,
+      1.792,
+      "moment_i",
+      "B5-CS-"
+     ],
+     [
+      45.5,
+      0.662,
+      "moment_i",
+      "B5-CS-"
+     ],
+     [
+      54.4,
+      0.663,
+      "moment_i",
+      "B5-CS-"
+     ]
+    ]
+   },
+   {
+    "case": "one foot XB1 tilt 30",
+    "kind": "one foot 30",
+    "h_qs": 93.1,
+    "qs_check": "moment_i",
+    "qs_where": "P2-B4",
+    "h_cm": 61.0,
+    "check": "moment_i",
+    "where": "B1-CS+",
+    "runs": [
+     [
+      34.1,
+      0.66,
+      "moment_i",
+      "B1-CS+"
+     ],
+     [
+      78.4,
+      1.799,
+      "moment_i",
+      "B1-CS+"
+     ],
+     [
+      45.4,
+      0.662,
+      "moment_i",
+      "B1-CS+"
+     ],
+     [
+      54.3,
+      0.663,
+      "moment_i",
+      "B1-CS+"
+     ]
+    ]
+   },
+   {
+    "case": "one foot XB3 tilt 30",
+    "kind": "one foot 30",
+    "h_cm": 50.9,
+    "check": "spring capacity",
+    "where": "velcro pack: up the two strap bars' feet, sideways the guide",
+    "runs": [
+     [
+      52.4,
+      1.014,
+      "spring capacity",
+      "velcro pack: up the two strap bars' feet"
+     ]
+    ],
+    "from_confirm": true,
+    "h_qs": 60.4
+   },
+   {
+    "case": "tilt30 az180 on XB0-XB3-XB6-XB1-XB5-XB2-XB4-XB7",
+    "kind": "tilt30",
+    "h_cm": 50.9,
+    "check": "spring capacity",
+    "where": "velcro pack: up the two strap bars' feet, sideways the guide",
+    "runs": [
+     [
+      52.4,
+      1.014,
+      "spring capacity",
+      "velcro pack: up the two strap bars' feet"
+     ]
+    ],
+    "from_confirm": true,
+    "h_qs": 115.2
+   },
+   {
+    "case": "one foot XB0 tilt 30",
+    "kind": "one foot 30",
+    "h_cm": 58.3,
+    "check": "moment_j",
+    "where": "HL+-B0",
+    "runs": [
+     [
+      55.3,
+      0.974,
+      "moment_j",
+      "HL+-B0"
+     ]
+    ],
+    "from_confirm": true,
+    "h_qs": 92.6
+   }
+  ],
+  "screen": [
+   {
+    "case": "tilt30 az45 on XB0-XB3-XB6-XB1-XB5-XB2-XB4-XB7",
+    "kind": "tilt30",
+    "h_qs": 48.2,
+    "check": "moment_i",
+    "where": "HL+-B0",
+    "u_screen": 0.516,
+    "screen_check": "pullout_i",
+    "screen_where": "NA-B0"
+   },
+   {
+    "case": "tilt30 az270 on XB0-XB3-XB6-XB1-XB5-XB2-XB4-XB7",
+    "kind": "tilt30",
+    "h_qs": 51.8,
+    "check": "pullout_j",
+    "where": "KF--CKB-",
+    "u_screen": 0.651,
+    "screen_check": "moment_i",
+    "screen_where": "B5-CS-"
+   },
+   {
+    "case": "one foot XB3 tilt 30",
+    "kind": "one foot 30",
+    "h_qs": 60.4,
+    "check": "spring capacity",
+    "where": "velcro pack: up the two strap bars' feet, sideways the guide",
+    "u_screen": 0.553,
+    "screen_check": "pullout_j",
+    "screen_where": "CMB-T4"
+   },
+   {
+    "case": "one foot XB7 tilt 30",
+    "kind": "one foot 30",
+    "h_qs": 63.7,
+    "check": "spring capacity",
+    "where": "velcro pack: up the two strap bars' feet, sideways the guide",
+    "u_screen": 0.525,
+    "screen_check": "spring capacity",
+    "screen_where": "velcro pack: up the two strap bars' feet, sideways the guide"
+   },
+   {
+    "case": "tilt30 az135 on XB0-XB3-XB6-XB1-XB5-XB2-XB4-XB7",
+    "kind": "tilt30",
+    "h_qs": 81.3,
+    "check": "pullout_j",
+    "where": "CMB-T4",
+    "u_screen": 0.434,
+    "screen_check": "moment_j",
+    "screen_where": "P1-B2"
+   },
+   {
+    "case": "one foot XB0 tilt 30",
+    "kind": "one foot 30",
+    "h_qs": 92.6,
+    "check": "moment_i",
+    "where": "HL+-B0",
+    "u_screen": 0.456,
+    "screen_check": "spring capacity",
+    "screen_where": "velcro pack: up the two strap bars' feet, sideways the guide"
+   },
+   {
+    "case": "one foot XB1 tilt 30",
+    "kind": "one foot 30",
+    "h_qs": 93.1,
+    "check": "moment_i",
+    "where": "P2-B4",
+    "u_screen": 0.651,
+    "screen_check": "moment_i",
+    "screen_where": "B1-CS+"
+   },
+   {
+    "case": "tilt30 az90 on XB0-XB3-XB6-XB1-XB5-XB2-XB4-XB7",
+    "kind": "tilt30",
+    "h_qs": 93.1,
+    "check": "pullout_j",
+    "where": "KF+-CKB+",
+    "u_screen": 0.651,
+    "screen_check": "moment_i",
+    "screen_where": "B1-CS+"
+   },
+   {
+    "case": "one foot XB5 tilt 30",
+    "kind": "one foot 30",
+    "h_qs": 93.2,
+    "check": "moment_i",
+    "where": "P1-B2",
+    "u_screen": 0.651,
+    "screen_check": "moment_i",
+    "screen_where": "B5-CS-"
+   },
+   {
+    "case": "tilt30 az0 on XB0-XB3-XB6-XB1-XB5-XB2-XB4-XB7",
+    "kind": "tilt30",
+    "h_qs": 98.4,
+    "check": "pullout_j",
+    "where": "CMB-T4",
+    "u_screen": 0.513,
+    "screen_check": "spring capacity",
+    "screen_where": "velcro pack: up the two strap bars' feet, sideways the guide"
+   },
+   {
+    "case": "tilt20 az90 on XB0-XB3-XB6-XB1-XB5-XB2-XB4-XB7",
+    "kind": "tilt20",
+    "h_qs": 100.5,
+    "check": "pullout_j",
+    "where": "KF+-CKB+",
+    "u_screen": 0.6,
+    "screen_check": "pullout_i",
+    "screen_where": "P2-CKD-"
+   },
+   {
+    "case": "one foot XB6 tilt 30",
+    "kind": "one foot 30",
+    "h_qs": 103.5,
+    "check": "moment_i",
+    "where": "HL--B6",
+    "u_screen": 0.451,
+    "screen_check": "spring capacity",
+    "screen_where": "velcro pack: up the two strap bars' feet, sideways the guide"
+   },
+   {
+    "case": "tilt20 az315 on XB0-XB3-XB6-XB1-XB5-XB2-XB4-XB7",
+    "kind": "tilt20",
+    "h_qs": 109.3,
+    "check": "moment_i",
+    "where": "CMB-T4",
+    "u_screen": 0.484,
+    "screen_check": "spring capacity",
+    "screen_where": "velcro pack: up the two strap bars' feet, sideways the guide"
+   },
+   {
+    "case": "tilt20 az135 on XB0-XB3-XB6-XB1-XB5-XB2-XB4-XB7",
+    "kind": "tilt20",
+    "h_qs": 115.0,
+    "check": "pullout_j",
+    "where": "KM+-CA1",
+    "u_screen": 0.366,
+    "screen_check": "pullout_i",
+    "screen_where": "P1-CKD+"
+   },
+   {
+    "case": "tilt30 az180 on XB0-XB3-XB6-XB1-XB5-XB2-XB4-XB7",
+    "kind": "tilt30",
+    "h_qs": 115.2,
+    "check": "pullout_j",
+    "where": "KM+-CA1",
+    "u_screen": 0.548,
+    "screen_check": "pullout_j",
+    "screen_where": "CMB-T4"
+   },
+   {
+    "case": "flat on XB0-XB3-XB6-XB1-XB5-XB2-XB4-XB7",
+    "kind": "flat",
+    "h_qs": 115.4,
+    "check": "spring capacity",
+    "where": "velcro pack: up the two strap bars' feet, sideways the guide",
+    "u_screen": 0.73,
+    "screen_check": "spring capacity",
+    "screen_where": "velcro pack: up the two strap bars' feet, sideways the guide"
+   },
+   {
+    "case": "tilt20 az0 on XB0-XB3-XB6-XB1-XB5-XB2-XB4-XB7",
+    "kind": "tilt20",
+    "h_qs": 115.6,
+    "check": "moment_i",
+    "where": "HL+-B0",
+    "u_screen": 0.593,
+    "screen_check": "spring capacity",
+    "screen_where": "velcro pack: up the two strap bars' feet, sideways the guide"
+   },
+   {
+    "case": "tilt20 az45 on XB0-XB3-XB6-XB1-XB5-XB2-XB4-XB7",
+    "kind": "tilt20",
+    "h_qs": 119.1,
+    "check": "pullout_j",
+    "where": "KF+-CKB+",
+    "u_screen": 0.491,
+    "screen_check": "spring capacity",
+    "screen_where": "velcro pack: up the two strap bars' feet, sideways the guide"
+   },
+   {
+    "case": "tilt30 az315 on XB0-XB3-XB6-XB1-XB5-XB2-XB4-XB7",
+    "kind": "tilt30",
+    "h_qs": 119.7,
+    "check": "pullout_j",
+    "where": "KM--CA2",
+    "u_screen": 0.513,
+    "screen_check": "pullout_i",
+    "screen_where": "NA-B6"
+   },
+   {
+    "case": "tilt20 az270 on XB0-XB3-XB6-XB1-XB5-XB2-XB4-XB7",
+    "kind": "tilt20",
+    "h_qs": 129.6,
+    "check": "spring capacity",
+    "where": "velcro pack: up the two strap bars' feet, sideways the guide",
+    "u_screen": 0.635,
+    "screen_check": "pullout_i",
+    "screen_where": "P1-CKD+"
+   },
+   {
+    "case": "one foot XB2 tilt 30",
+    "kind": "one foot 30",
+    "h_qs": 130.0,
+    "check": "moment_i",
+    "where": "B2-B3",
+    "u_screen": 0.434,
+    "screen_check": "moment_j",
+    "screen_where": "P1-B2"
+   },
+   {
+    "case": "one foot XB4 tilt 30",
+    "kind": "one foot 30",
+    "h_qs": 130.0,
+    "check": "moment_j",
+    "where": "B3-B4",
+    "u_screen": 0.434,
+    "screen_check": "moment_j",
+    "screen_where": "P2-B4"
+   },
+   {
+    "case": "tilt30 az225 on XB0-XB3-XB6-XB1-XB5-XB2-XB4-XB7",
+    "kind": "tilt30",
+    "h_qs": 137.6,
+    "check": "moment_i",
+    "where": "HL+-B0",
+    "u_screen": 0.434,
+    "screen_check": "moment_j",
+    "screen_where": "P2-B4"
+   },
+   {
+    "case": "tilt20 az180 on XB0-XB3-XB6-XB1-XB5-XB2-XB4-XB7",
+    "kind": "tilt20",
+    "h_qs": 140.5,
+    "check": "pullout_j",
+    "where": "KM+-CA1",
+    "u_screen": 0.487,
+    "screen_check": "spring capacity",
+    "screen_where": "velcro pack: up the two strap bars' feet, sideways the guide"
+   },
+   {
+    "case": "tilt20 az225 on XB0-XB3-XB6-XB1-XB5-XB2-XB4-XB7",
+    "kind": "tilt20",
+    "h_qs": 150.4,
+    "check": "pullout_j",
+    "where": "KM+-CA1",
+    "u_screen": 0.344,
+    "screen_check": "pullout_i",
+    "screen_where": "P2-CKD-"
+   }
+  ],
+  "confirm": [
+   [
+    "tilt30 az45 on XB0-XB3-XB6-XB1-XB5-XB2-XB4-XB7",
+    1.015,
+    "moment_j",
+    "HL+-B0"
+   ],
+   [
+    "tilt30 az270 on XB0-XB3-XB6-XB1-XB5-XB2-XB4-XB7",
+    0.79,
+    "moment_i",
+    "B5-CS-"
+   ],
+   [
+    "one foot XB3 tilt 30",
+    1.079,
+    "spring capacity",
+    "velcro pack: up the two strap bars' feet, sideways the guide"
+   ],
+   [
+    "one foot XB7 tilt 30",
+    0.868,
+    "spring capacity",
+    "velcro pack: up the two strap bars' feet, sideways the guide"
+   ],
+   [
+    "tilt30 az135 on XB0-XB3-XB6-XB1-XB5-XB2-XB4-XB7",
+    0.971,
+    "moment_j",
+    "P1-B2"
+   ],
+   [
+    "one foot XB0 tilt 30",
+    1.05,
+    "moment_j",
+    "HL+-B0"
+   ],
+   [
+    "one foot XB1 tilt 30",
+    0.795,
+    "moment_i",
+    "B1-CS+"
+   ],
+   [
+    "tilt30 az90 on XB0-XB3-XB6-XB1-XB5-XB2-XB4-XB7",
+    0.795,
+    "moment_i",
+    "B1-CS+"
+   ],
+   [
+    "one foot XB5 tilt 30",
+    0.79,
+    "moment_i",
+    "B5-CS-"
+   ],
+   [
+    "tilt30 az0 on XB0-XB3-XB6-XB1-XB5-XB2-XB4-XB7",
+    0.85,
+    "spring capacity",
+    "velcro pack: up the two strap bars' feet, sideways the guide"
+   ],
+   [
+    "tilt20 az90 on XB0-XB3-XB6-XB1-XB5-XB2-XB4-XB7",
+    0.729,
+    "pullout_i",
+    "P1-CKD+"
+   ],
+   [
+    "one foot XB6 tilt 30",
+    1.049,
+    "moment_j",
+    "HL--B6"
+   ],
+   [
+    "tilt20 az315 on XB0-XB3-XB6-XB1-XB5-XB2-XB4-XB7",
+    0.753,
+    "pullout_i",
+    "NA-B6"
+   ],
+   [
+    "tilt20 az135 on XB0-XB3-XB6-XB1-XB5-XB2-XB4-XB7",
+    0.692,
+    "pullout_i",
+    "P2-CKD-"
+   ],
+   [
+    "tilt30 az180 on XB0-XB3-XB6-XB1-XB5-XB2-XB4-XB7",
+    1.079,
+    "spring capacity",
+    "velcro pack: up the two strap bars' feet, sideways the guide"
+   ],
+   [
+    "flat on XB0-XB3-XB6-XB1-XB5-XB2-XB4-XB7",
+    0.903,
+    "spring capacity",
+    "velcro pack: up the two strap bars' feet, sideways the guide"
+   ],
+   [
+    "tilt20 az0 on XB0-XB3-XB6-XB1-XB5-XB2-XB4-XB7",
+    0.67,
+    "spring capacity",
+    "velcro pack: up the two strap bars' feet, sideways the guide"
+   ],
+   [
+    "tilt20 az45 on XB0-XB3-XB6-XB1-XB5-XB2-XB4-XB7",
+    0.751,
+    "moment_j",
+    "HL+-B0"
+   ],
+   [
+    "tilt30 az315 on XB0-XB3-XB6-XB1-XB5-XB2-XB4-XB7",
+    1.013,
+    "moment_j",
+    "HL--B6"
+   ],
+   [
+    "tilt20 az270 on XB0-XB3-XB6-XB1-XB5-XB2-XB4-XB7",
+    0.716,
+    "pullout_i",
+    "P2-CKD-"
+   ],
+   [
+    "one foot XB2 tilt 30",
+    0.971,
+    "moment_j",
+    "P1-B2"
+   ],
+   [
+    "one foot XB4 tilt 30",
+    0.969,
+    "moment_j",
+    "P2-B4"
+   ],
+   [
+    "tilt30 az225 on XB0-XB3-XB6-XB1-XB5-XB2-XB4-XB7",
+    0.969,
+    "moment_j",
+    "P2-B4"
+   ],
+   [
+    "tilt20 az180 on XB0-XB3-XB6-XB1-XB5-XB2-XB4-XB7",
+    1.035,
+    "spring capacity",
+    "velcro pack: up the two strap bars' feet, sideways the guide"
+   ],
+   [
+    "tilt20 az225 on XB0-XB3-XB6-XB1-XB5-XB2-XB4-XB7",
+    0.708,
+    "pullout_i",
+    "P1-CKD+"
+   ]
+  ]
+ },
+ "rebound": {
+  "h_cm": 30.0,
+  "v_in": 2.426,
+  "v_up": 1.159,
+  "e": 0.478,
+  "bounce_cm": 6.85,
+  "t_peak_up_ms": 9.4,
+  "t_end_ms": 140.0,
+  "diverged": false,
+  "tag": "F"
+ },
+ "walls": [
+  {
+   "dir": "front",
+   "v": 1.5,
+   "u": 0.519,
+   "check": "spring capacity",
+   "where": "velcro pack: up the two strap bars' feet, sideways",
+   "u100": 0.649,
+   "clr_min_mm": 13.95,
+   "prop_gap0_mm": 99.6,
+   "prop_gap_min_mm": 96.4,
+   "head_gap0_mm": 133.2,
+   "head_gap_min_mm": 129.9,
+   "iso": null,
+   "v_safe": 2.89
+  },
+  {
+   "dir": "front 45",
+   "v": 1.5,
+   "u": 0.709,
+   "check": "pullout_i",
+   "where": "NA-B0",
+   "u100": 1.013,
+   "clr_min_mm": 12.51,
+   "prop_gap0_mm": 20.2,
+   "prop_gap_min_mm": 17.2,
+   "head_gap0_mm": 158.5,
+   "head_gap_min_mm": 155.9,
+   "iso": null,
+   "v_safe": 2.12
+  },
+  {
+   "dir": "side",
+   "v": 1.5,
+   "u": 0.841,
+   "check": "moment_i",
+   "where": "B1-CS+",
+   "u100": 1.202,
+   "clr_min_mm": 14.11,
+   "prop_gap0_mm": 28.6,
+   "prop_gap_min_mm": 20.4,
+   "head_gap0_mm": 258.9,
+   "head_gap_min_mm": 251.4,
+   "iso": null,
+   "v_safe": 1.78
+  },
+  {
+   "dir": "rear",
+   "v": 1.5,
+   "u": 0.541,
+   "check": "spring capacity",
+   "where": "velcro pack: up the two strap bars' feet, sideways",
+   "u100": 0.651,
+   "clr_min_mm": 14.24,
+   "prop_gap0_mm": 34.5,
+   "prop_gap_min_mm": 24.7,
+   "head_gap0_mm": 502.0,
+   "head_gap_min_mm": 494.4,
+   "iso": null,
+   "v_safe": 2.77
+  },
+  {
+   "dir": "top",
+   "v": 1.5,
+   "u": 0.828,
+   "check": "pullout_j",
+   "where": "P0-B0",
+   "u100": 1.183,
+   "clr_min_mm": 13.55,
+   "prop_gap0_mm": 33.8,
+   "prop_gap_min_mm": 31.3,
+   "head_gap0_mm": 18.0,
+   "head_gap_min_mm": 15.7,
+   "iso": null,
+   "v_safe": 1.81
+  }
+ ],
+ "vib": {
+  "iso_modes_hz": [],
+  "first_elastic_hz": 58.4,
+  "modes": [
+   {
+    "hz": 58.4,
+    "iso_energy": 0.0
+   },
+   {
+    "hz": 62.1,
+    "iso_energy": 0.0
+   },
+   {
+    "hz": 175.8,
+    "iso_energy": 0.0
+   },
+   {
+    "hz": 209.5,
+    "iso_energy": 0.0
+   },
+   {
+    "hz": 229.1,
+    "iso_energy": 0.0
+   },
+   {
+    "hz": 258.0,
+    "iso_energy": 0.0
+   },
+   {
+    "hz": 329.4,
+    "iso_energy": 0.0
+   },
+   {
+    "hz": 331.3,
+    "iso_energy": 0.0
+   },
+   {
+    "hz": 398.0,
+    "iso_energy": 0.0
+   },
+   {
+    "hz": 401.3,
+    "iso_energy": 0.0
+   }
+  ],
+  "core_mode_hz": 1671.1,
+  "sensors": [
+   {
+    "name": "FC",
+    "hz": 1671.1,
+    "ok": true
+   },
+   {
+    "name": "L2 (head)",
+    "hz": 1217.9,
+    "ok": true
+   },
+   {
+    "name": "camera left",
+    "hz": 228.1,
+    "ok": true
+   },
+   {
+    "name": "camera right",
+    "hz": 228.1,
+    "ok": true
+   },
+   {
+    "name": "camera rear",
+    "hz": 1873.1,
+    "ok": true
+   }
+  ]
+ },
+ "s": 1061,
+ "rss_mb": 219,
+ "tag": "F"
+}
