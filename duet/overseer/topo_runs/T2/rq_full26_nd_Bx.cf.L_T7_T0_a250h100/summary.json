@@ -1,0 +1,60 @@
+{
+ "part": "T2",
+ "name": "node T2",
+ "pas": "rq_full26_nd_Bx.cf.L_T7_T0",
+ "tag": "a250h100",
+ "gen_scale": 2.5,
+ "smoke": false,
+ "h": 1.0,
+ "backend": "direct",
+ "caps": {
+  "min_stage": 3,
+  "max_stage": 5,
+  "hold_stage": 6
+ },
+ "time_limit_s": 17290.0,
+ "gen_cm3": 1.42,
+ "setup_hash": "2c3c5de82ff1",
+ "fmm_path": "skfmm",
+ "factor": "pardiso",
+ "print_down_drone": [
+  0.0,
+  0.0,
+  -1.0
+ ],
+ "status": null,
+ "fail": null,
+ "engine_solid_ok": false,
+ "mass_drawn_g": 4.89,
+ "mass_engine_g": 6.72,
+ "worst_topo": 0.854,
+ "worst_topo_case": "handling 50 N at the middle of T1-T2 along its +z [x1, limit 1]",
+ "worst_drawn": 1.974,
+ "worst_drawn_case": "handling 50 N at the middle of T1-T2 along its +z [x1, limit 1]",
+ "total_s": 425,
+ "peak_gb": 2.183784,
+ "peak_rss_gb": 1.47,
+ "iterations": 0,
+ "layout_stop": "max_stage",
+ "layout_s": 22,
+ "hurried": false,
+ "gate": {
+  "gate": {
+   "ok": false,
+   "line": "/home/runner/work/nox/nox/duet/overseer/topo_runs/T2/rq_full26_nd_Bx.cf.L_T7_T0_a250h100/T2.stl FAIL {'bodies_plain': 2, 'bodies_eroded': 1, 'eroded_volumes_mm3': [2736.3], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [{'kind': 'wall', 'thick_mm': 1.12, 'core_mm3': 7.73, 'at': [-190.7, 272.0, 22.0], 'span': [2.0, 1.5, 0.4]}], 'acute_edges': 18, 'ok': False}"
+  },
+  "wall2": {
+   "ok": false,
+   "line": "/home/runner/work/nox/nox/duet/overseer/topo_runs/T2/rq_full26_nd_Bx.cf.L_T7_T0_a250h100/T2.stl FAIL {'bodies_plain': 2, 'bodies_eroded': 2, 'eroded_volumes_mm3': [2405.2, 1.6], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [{'kind': 'wall', 'thick_mm': 1.58, 'core_mm3': 17.58, 'at': [-191.0, 274.2, 20.6], 'span': [2.8, 1.4, 1.0]}, {'kind': 'wall', 'thick_mm': 1.12, 'core_mm3': 6.98, 'at': [-191.9, 275.6, 38.9], 'span': [1.8, 0.8, 0.3]}, {'kind': 'wall', 'thick_mm': 1.5, 'core_mm3': 6.77, 'at': [-191.5, 270.9, 37.2], 'span': [1.9, 0.8, 0.3]}], 'acute_edges': 12, 'ok': False}"
+  }
+ },
+ "print_extent_mm": [
+  36.9,
+  23.9,
+  24.4
+ ],
+ "mass_topo_g": 6.38,
+ "accepted": false,
+ "max_worst": 1.0,
+ "rule": "requirement: worst <= 1.0 on the x 1 / limit loads (the fine-grid rate, topo_rate.py, is the final word)"
+}

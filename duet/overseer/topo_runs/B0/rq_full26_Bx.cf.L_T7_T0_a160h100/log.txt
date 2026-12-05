@@ -1,0 +1,21 @@
+duet overseer topo: B0 pass rq_full26_Bx.cf.L_T7_T0 h 1.0 gen 4.86 cm3 fmm skfmm factor pardiso setup 9723b86aea8c
+B0: grid (72, 88, 72) h 1.0 = 456,192 cells; design 118,315 (118.3 cm3), drawn 11,577, void 326,300
+  support default: 236 cells, 574 nodes
+strength: worst index 1.42 in 'handling 50 N at the middle of T0-B0 along its +z [x1, limit 1]' at [211.8, -234.7, 112.8] (vm:1.54, im)
+drawn part on the same grid and cases: worst 1.424 in handling 50 N at the middle of T0-B0 along its +z [x1, limit 1] (ok)
+max worst 1.0 (the requirement, outright; the drawn part's 1.424 is not the bar)
+=== B0: h 1.0, generated 4.86 cm3, min member 3.2 mm, cores 4
+B0: grid (72, 88, 72) h 1.0 = 456,192 cells; design 118,315 (118.3 cm3), drawn 11,577, void 326,300
+  support default: 236 cells, 574 nodes
+REFUSED: SetupError: B0: 456,192 cells at h 1.0 (limit 300,000): coarsen h (cells scale with 1/h^3) or trim the envelope (the audit's envelope_waste says where); the multigrid fallback does not converge on grids this size.
+Traceback (most recent call last):
+  File "/home/runner/work/nox/nox/duet/overseer/topo_run.py", line 120, in main
+    res = optimise(setup, h, gen, out, js["key"], settings=s, coarse=True, git=False, log=log, extra=extra, max_worst=max_worst)
+  File "/home/runner/work/nox/nox/duet/topo/run.py", line 238, in optimise
+    return _optimise(setup, h, gen_cm3, out_dir, name, settings, coarse, git, log, maxit, extra, max_worst)
+  File "/home/runner/work/nox/nox/duet/topo/run.py", line 258, in _optimise
+    raise SetupError(f"{name}: {part0.nel:,} cells at h {h} (limit {MAX_CELLS:,}): coarsen h (cells scale with 1/h^3) or trim the "
+                     f"envelope (the audit's envelope_waste says where); the multigrid fallback does not converge on grids this size.")
+topo.audit.SetupError: B0: 456,192 cells at h 1.0 (limit 300,000): coarsen h (cells scale with 1/h^3) or trim the envelope (the audit's envelope_waste says where); the multigrid fallback does not converge on grids this size.
+
+SUMMARY {"part": "B0", "name": "node B0", "pas": "rq_full26_Bx.cf.L_T7_T0", "tag": "a160h100", "gen_scale": 1.6, "smoke": false, "h": 1.0, "backend": "direct", "caps": {"min_stage": 3, "max_stage": 5, "hold_stage": 6}, "time_limit_s": 17194.0, "gen_cm3": 4.86, "setup_hash": "9723b86aea8c", "fmm_path": "skfmm", "factor": "pardiso", "print_down_drone": [-0.0, -0.0, 1.0], "status": "refused", "fail": "SetupError: B0: 456,192 cells at h 1.0 (limit 300,000): coarsen h (cells scale with 1/h^3) or trim the envelope (the audit's envelope_waste says where); the multigrid fallback does not converge on grids this size.", "engine_solid_ok": false, "mass_drawn_g": 17.78, "mass_engine_g": null, "worst_topo": null, "worst_topo_case": null, "worst_drawn": 1.424, "worst_drawn_case": "handling 50 N at the middle of T0-B0 along its +z [x1, limit 1]", "total_s": 97, "peak_gb": 9.47, "peak_rss_gb": 9.47, "iterations": null, "accepted": false}
