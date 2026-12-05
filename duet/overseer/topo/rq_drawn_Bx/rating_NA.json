@@ -2,10 +2,10 @@
  "setup": "duet/overseer/topo/rq_drawn_Bx/NA",
  "mesh": "duet/overseer/topo/rq_drawn_Bx/NA/orig.stl",
  "h": 1.4,
- "cases": 64,
+ "cases": 62,
  "families": {
   "landing": {
-   "index": 0.409,
+   "index": 0.41,
    "case": "landing tilt15 az135 on XB2 [x2, limit 0.5]",
    "limit": 0.5,
    "n": 17,
@@ -13,7 +13,7 @@
    "gated": true
   },
   "hit": {
-   "index": 1.031,
+   "index": 1.033,
    "case": "hit wall +x on NA-XB0-XB7 [x1, limit 1]",
    "limit": 1.0,
    "n": 4,
@@ -35,27 +35,11 @@
    "n": 1,
    "pass": true,
    "gated": true
-  },
-  "hit_z": {
-   "index": 0.154,
-   "case": "hit wall +z on T0-T1-T2-T3-T4-T5-T6-T7-RC-RB [x1, limit 1]",
-   "limit": 1.0,
-   "n": 2,
-   "pass": true,
-   "gated": false
   }
  },
  "sockets": [
   {
    "socket": "sock NA-T0",
-   "pull_N": 94.3,
-   "bonded_mm": 9.0,
-   "need_mm": 1.84,
-   "ratio": 0.204,
-   "ok": true
-  },
-  {
-   "socket": "sock NA-T7",
    "pull_N": 94.4,
    "bonded_mm": 9.0,
    "need_mm": 1.84,
@@ -63,78 +47,86 @@
    "ok": true
   },
   {
+   "socket": "sock NA-T7",
+   "pull_N": 94.6,
+   "bonded_mm": 9.0,
+   "need_mm": 1.84,
+   "ratio": 0.204,
+   "ok": true
+  },
+  {
    "socket": "sock NA-B7",
-   "pull_N": 63.7,
+   "pull_N": 64.1,
    "bonded_mm": 22.5,
-   "need_mm": 1.24,
+   "need_mm": 1.25,
    "ratio": 0.055,
    "ok": true
   },
   {
    "socket": "sock NA-S0",
-   "pull_N": 209.9,
+   "pull_N": 210.0,
    "bonded_mm": 9.0,
-   "need_mm": 4.08,
+   "need_mm": 4.09,
    "ratio": 0.454,
    "ok": true
   },
   {
    "socket": "sock NA-S6",
-   "pull_N": 209.8,
+   "pull_N": 209.9,
    "bonded_mm": 9.0,
    "need_mm": 4.08,
-   "ratio": 0.453,
+   "ratio": 0.454,
    "ok": true
   }
  ],
  "strength_fail": null,
  "passes": false,
- "s": 21.4,
+ "s": 18.5,
  "rows": [
   {
    "case": "landing tilt15 az225 on XB4 [x2, limit 0.5]",
-   "inlayer": 0.665,
-   "across": 0.443
+   "inlayer": 0.666,
+   "across": 0.444
   },
   {
    "case": "landing tilt15 az135 on XB2 [x2, limit 0.5]",
-   "inlayer": 0.819,
-   "across": 0.534
+   "inlayer": 0.82,
+   "across": 0.535
   },
   {
    "case": "landing tilt15 az270 on XB5 [x2, limit 0.5]",
-   "inlayer": 0.32,
-   "across": 0.214
+   "inlayer": 0.323,
+   "across": 0.215
   },
   {
    "case": "landing tilt15 az90 on XB1 [x2, limit 0.5]",
-   "inlayer": 0.231,
-   "across": 0.183
+   "inlayer": 0.232,
+   "across": 0.184
   },
   {
    "case": "landing tilt30 az270 on XB5 [x2, limit 0.5]",
-   "inlayer": 0.178,
-   "across": 0.129
+   "inlayer": 0.177,
+   "across": 0.131
   },
   {
    "case": "landing tilt30 az90 on XB1 [x2, limit 0.5]",
    "inlayer": 0.196,
-   "across": 0.13
+   "across": 0.129
   },
   {
    "case": "landing tilt15 az0 on XB7 [x2, limit 0.5]",
-   "inlayer": 0.335,
-   "across": 0.296
+   "inlayer": 0.342,
+   "across": 0.302
   },
   {
    "case": "landing tilt30 az0 on XB7 [x2, limit 0.5]",
-   "inlayer": 0.281,
-   "across": 0.256
+   "inlayer": 0.293,
+   "across": 0.267
   },
   {
    "case": "landing tilt30 az315 on XB6 [x2, limit 0.5]",
    "inlayer": 0.229,
-   "across": 0.18
+   "across": 0.181
   },
   {
    "case": "landing tilt30 az45 on XB0 [x2, limit 0.5]",
@@ -153,23 +145,23 @@
   },
   {
    "case": "landing flat on XB3-XB6-XB0-XB1-XB5-XB7-XB4-XB2 [x2, limit 0.5]",
-   "inlayer": 0.217,
+   "inlayer": 0.215,
    "across": 0.154
   },
   {
    "case": "landing tilt30 az225 on XB4 [x2, limit 0.5]",
-   "inlayer": 0.227,
-   "across": 0.183
+   "inlayer": 0.228,
+   "across": 0.184
   },
   {
    "case": "landing tilt30 az135 on XB2 [x2, limit 0.5]",
-   "inlayer": 0.248,
+   "inlayer": 0.249,
    "across": 0.243
   },
   {
    "case": "landing tilt15 az180 on XB3 [x2, limit 0.5]",
-   "inlayer": 0.067,
-   "across": 0.027
+   "inlayer": 0.068,
+   "across": 0.028
   },
   {
    "case": "landing tilt30 az180 on XB3 [x2, limit 0.5]",
@@ -178,8 +170,8 @@
   },
   {
    "case": "hit wall +x on NA-XB0-XB7 [x1, limit 1]",
-   "inlayer": 1.031,
-   "across": 0.377
+   "inlayer": 1.033,
+   "across": 0.378
   },
   {
    "case": "hit wall -x on XB3-T3-RB-T4 [x1, limit 1]",
@@ -400,16 +392,6 @@
    "case": "thrust 13 N on every pod, the climb's inertia [x2, limit 0.5]",
    "inlayer": 0.014,
    "across": 0.013
-  },
-  {
-   "case": "hit wall +z on T0-T1-T2-T3-T4-T5-T6-T7-RC-RB [x1, limit 1]",
-   "inlayer": 0.154,
-   "across": 0.152
-  },
-  {
-   "case": "hit wall -z on XB3-XB6-XB0-XB1-XB5-XB7-XB4-XB2 [x1, limit 1]",
-   "inlayer": 0.109,
-   "across": 0.067
   }
  ]
 }
