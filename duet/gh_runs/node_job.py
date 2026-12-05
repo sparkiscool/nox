@@ -173,12 +173,18 @@ def main():
     ap.add_argument("--layout", default="", help="a nose layout (duet/tools/nose_layout.py letters); the pass is rq_<variant>_<layout>")
     ap.add_argument("--minutes", type=float, default=335.0, help="the job's limit (the run list's minutes)")
     ap.add_argument("--post-only", action="store_true", help="the checks on a committed run folder")
+    ap.add_argument("--h-scale", type=float, default=H_SCALE, help="the run's grid over the setup's (the roll-out's 2.25 / 1.95; 1.0 "
+                    "runs on the check's own grid: the first GitHub runs read 15 %% coarser than node_req_check and under-read, T3's "
+                    "RC-T3 handling 0.942 in the run, 1.286 in the check)")
+    ap.add_argument("--all-cases", action="store_true", help="the run on every case the check rates (setup.json cases_all), not each "
+                    "family's governing cases picked on the drawn node: the first GitHub runs (5 Dec) failed on handling cases they never "
+                    "saw (T1, T3, B2, RB at a long rod's middle); run folders <pass>_a<scale x 100>")
     a = ap.parse_args()
     os.chdir(ROOT)
     part, pas = a.part, a.pas
     if a.layout and not pas.endswith("_" + a.layout):
         raise SystemExit(f"pass {pas} is not on layout {a.layout}")
-    tag = f"q{int(round(a.scale * 100))}"
+    tag = ("a" if a.all_cases else "q") + f"{int(round(a.scale * 100))}"
     d = os.path.join("duet/overseer/topo_runs", part, f"{pas}_{tag}")
     work = os.path.join(ROOT, "duet/gh_runs/work", f"{part}_{pas}_{tag}")
     os.makedirs(d, exist_ok=True); os.makedirs(work, exist_ok=True)
@@ -198,7 +204,11 @@ def main():
         if os.path.isdir(os.path.join(work, "layout")):
             shutil.copytree(os.path.join(work, "layout"), os.path.join(d, "layout"), dirs_exist_ok=True)
     js = json.load(open(os.path.join(sd, "setup.json")))
-    h = round(js["h"] * H_SCALE, 2)
+    if a.all_cases and js.get("cases_all"):          # this checkout's setup only (the committed one keeps its governing cases)
+        js["cases_gov"] = [c["name"] for c in js["cases"]]; js["cases"] = js["cases_all"]
+        json.dump(js, open(os.path.join(sd, "setup.json"), "w"), indent=1)
+        say(f"all cases: {len(js['cases'])} (governing {len(js['cases_gov'])})")
+    h = round(js["h"] * a.h_scale, 2)
     gen = round((js["orig_mm3"] - js["rod_room"]["fixed_mm3"]) / 1000.0, 2)
     if gen <= 0.5:                          # the fixed bodies outweigh the drawn node: offer the fixed bodies' 15 %
         gen = round(0.15 * js["rod_room"]["fixed_mm3"] / 1000.0, 2)
@@ -218,7 +228,7 @@ def main():
     say(f"run: mass {s.get('mass_drawn_g')} -> {s.get('mass_topo_g')} g, worst {s.get('worst_drawn')} -> {s.get('worst_topo')}, "
         f"accepted {s.get('accepted')}")
     row = post(part, pas, d, work, s)
-    row.update(h=h, gen_cm3=g, scale=a.scale, layout=a.layout or None, job_s=round(time.time() - T0))
+    row.update(h=h, gen_cm3=g, scale=a.scale, layout=a.layout or None, run_cases=len(js["cases"]), job_s=round(time.time() - T0))
     json.dump(row, open(os.path.join(d, "post.json"), "w"), indent=1, default=float)
     say("POST", json.dumps({k: row.get(k) for k in ("node", "run", "ok", "mass_g", "drawn_g", "req", "req_pass", "solid", "fields_grown_mm3",
                                                      "land_v1_node_cm", "l30")}, default=float))

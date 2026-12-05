@@ -1,9 +1,16 @@
 {
- "variant": "skin26",
- "why": "the skin room (Spark 5 Dec): only each bore's bonded skin, the seat face and the insert bosses fixed; the 2.0 skin fails the 2.0 wall check, the 2.6 skin is the thinnest that passes. Equal mass is the pick (DEFAULT): x 1.3 and x 1.6 buy strength the node's cases do not need",
+ "variant": "full26",
+ "setup": "rq_full26",
+ "why": "x 1.6 (14.43 g) and x 2.5 (16.34 g) fail the 2.0 wall (a 2.1 mm3 island, print and mirror), the landing (0.782, 0.522: tilt 15 az 225 on XB4) and at x 2.5 handling 1.21 at T1-B1's middle (not in the run's cases); drawn handling 1.124",
+ "caption": "Overseer B1: fails, rerun on every case",
  "runs": [
-  ["rr_skin26_sk1", "grown"],
-  ["rr_skin26_sk13", "grown x 1.3"],
-  ["rr_skin26_sk16", "grown x 1.6"]
+  [
+   "rq_full26_q160",
+   "x 1.6"
+  ],
+  [
+   "rq_full26_q250",
+   "x 2.5"
+  ]
  ]
 }

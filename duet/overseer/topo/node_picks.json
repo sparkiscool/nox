@@ -1,0 +1,303 @@
+{
+ "date": "5 Dec",
+ "run": "47502993585 (GitHub, 32 jobs)",
+ "accept": "the solid gate and the 2.0 wall on the print file and on its x-mirror, the requirement on every case (node_req_check: 30 cm landing x 17 at half strength, the 1.5 m/s wall hit on +-x / +-y, 50 N handling, 13 N pod thrust), no growth in a sensor field, the assembled landing v1 at 30 cm or over; B7 also the 30 cm dynamic landing",
+ "nodes": {
+  "B0": {
+   "status": "PASS",
+   "pick": "drawn",
+   "setup": "rq_drawn_Bx",
+   "drawn_g": 17.78,
+   "pick_g": 17.78,
+   "families": {
+    "landing": 0.339,
+    "hit": 0.091,
+    "handling": 0.979,
+    "thrust": 0.013,
+    "hit_z": 0.207
+   },
+   "pullout": 0.379,
+   "commit": "58ae2906",
+   "why": "drawn on the split nose passes every case (handling 0.979, B0-B6's neighbours); the grown runs failed the landing (x 1.0 16.70 g: 0.515, tilt 15 az 90 on XB1; x 1.6 20.84 g: 0.576), cases the run's 15 never had",
+   "tried": [
+    [
+     "rq_full26_Bx_q100",
+     "grown x 1.0 (landing 0.515)"
+    ],
+    [
+     "rq_full26_Bx_q160",
+     "grown x 1.6 (landing 0.576)"
+    ]
+   ],
+   "node": "B0"
+  },
+  "B3": {
+   "status": "PASS",
+   "pick": "rq_full26_q60",
+   "setup": "rq_full26",
+   "drawn_g": 16.67,
+   "pick_g": 15.55,
+   "families": {
+    "landing": 0.212,
+    "hit": 0.08,
+    "hit_z": 0.137,
+    "handling": 0.711,
+    "thrust": 0.002
+   },
+   "pullout": 0.386,
+   "commit": "1e975897",
+   "why": "grown x 0.6 passes every check: the lightest pass, 1.12 g under drawn (drawn passes too, handling 0.719); x 0.8 and x 1.0 (15.56, 15.57 g) failed the mirror twin's gate (a second body)",
+   "tried": [
+    [
+     "rq_full26_q60",
+     "taken: grown x 0.6"
+    ],
+    [
+     "rq_full26_q100",
+     "x 1.0 (mirror: 2 bodies)"
+    ]
+   ],
+   "node": "B3"
+  },
+  "CML": {
+   "status": "PASS",
+   "pick": "drawn",
+   "setup": "rq_drawn",
+   "drawn_g": 14.23,
+   "pick_g": 14.23,
+   "families": {
+    "landing": 0.079,
+    "hit_z": 0.024,
+    "hit": 0.012,
+    "handling": 0.302
+   },
+   "pullout": 0.287,
+   "commit": "687bb146",
+   "why": "drawn passes (handling 0.302); every grown run (12.68 to 12.79 g) failed the gate on the print (a loose second body)",
+   "tried": [
+    [
+     "rq_full26_q100",
+     "grown x 1.0 (gate: 2 bodies)"
+    ]
+   ],
+   "node": "CML"
+  },
+  "T1": {
+   "status": "PASS",
+   "pick": "drawn",
+   "setup": "rq_drawn",
+   "drawn_g": 6.1,
+   "pick_g": 6.1,
+   "families": {
+    "landing": 0.063,
+    "hit": 0.055,
+    "hit_z": 0.021,
+    "handling": 0.481,
+    "thrust": 0.001
+   },
+   "pullout": 0.145,
+   "commit": "687bb146",
+   "why": "drawn passes (handling 0.481); the grown runs (6.05 to 6.13 g) failed handling 1.33 at RC-T1's middle (+z), a case not among the run's 15",
+   "tried": [
+    [
+     "rq_full26_nd_q100",
+     "grown x 1.0 (handling 1.33)"
+    ]
+   ],
+   "node": "T1"
+  },
+  "NA": {
+   "status": "PASS (Spark's waiver)",
+   "pick": "drawn",
+   "setup": "rq_drawn_Bx",
+   "drawn_g": 5.07,
+   "pick_g": 5.07,
+   "families": {
+    "landing": 0.409,
+    "hit": 1.031,
+    "handling": 0.947,
+    "thrust": 0.007,
+    "hit_z": 0.154
+   },
+   "pullout": 0.454,
+   "commit": "58ae2906",
+   "why": "option B as built, kept by Spark (5 Dec: \"its fine just keep it\", \"as is\"): +x wall hit 1.031 over the 1.0 limit, waived by Spark for NA only; everything else passes (handling 0.947)",
+   "tried": [],
+   "node": "NA"
+  },
+  "B1": {
+   "status": "FAIL",
+   "pick": null,
+   "setup": "rq_full26",
+   "drawn_g": 13.73,
+   "families_best": {
+    "landing": 0.522,
+    "hit": 0.148,
+    "hit_z": 0.051,
+    "handling": 1.21,
+    "thrust": 0.004
+   },
+   "commit": "88ed0a16",
+   "why": "x 1.6 (14.43 g) and x 2.5 (16.34 g) fail the 2.0 wall (a 2.1 mm3 island, print and mirror), the landing (0.782, 0.522: tilt 15 az 225 on XB4) and at x 2.5 handling 1.21 at T1-B1's middle (not in the run's cases); drawn handling 1.124",
+   "tried": [
+    [
+     "rq_full26_q160",
+     "x 1.6"
+    ],
+    [
+     "rq_full26_q250",
+     "x 2.5"
+    ]
+   ],
+   "node": "B1"
+  },
+  "B2": {
+   "status": "FAIL",
+   "pick": null,
+   "setup": "rq_full26",
+   "drawn_g": 10.66,
+   "families_best": {
+    "landing": 0.19,
+    "hit_z": 0.075,
+    "hit": 0.042,
+    "handling": 1.224,
+    "thrust": 0.008
+   },
+   "commit": "99411c2c",
+   "why": "handling 2.24 / 1.48 / 1.22 (x 1.0 / 1.6 / 2.5) at B2-T3's middle (+y), a case not among the run's 15; drawn 1.523",
+   "tried": [
+    [
+     "rq_full26_q160",
+     "x 1.6"
+    ],
+    [
+     "rq_full26_q250",
+     "x 2.5"
+    ]
+   ],
+   "node": "B2"
+  },
+  "B7": {
+   "status": "FAIL",
+   "pick": null,
+   "setup": "rq_full26_b7x_Bx",
+   "drawn_g": 22.51,
+   "families_best": {
+    "landing": 0.419,
+    "hit": 0.106,
+    "handling": 0.58,
+    "thrust": 0.009,
+    "hit_z": 0.113
+   },
+   "commit": "6f4e42a1",
+   "why": "every case passes (handling 0.58) and the 30 cm landing too (u 0.79, B7-B0's pull-out at B7), but the print file has a 1.41 mm wall (a 1.5 x 0.8 patch): gate FAIL (its mirror passes); drawn on the split fails handling 1.065 (B6-B7's middle)",
+   "tried": [
+    [
+     "rq_full26_b7x_Bx_q100",
+     "x 1.0 (a 1.41 wall)"
+    ],
+    [
+     "rq_full26_b7x_Bx_q160",
+     "x 1.6 (a 1.41 wall)"
+    ]
+   ],
+   "node": "B7"
+  },
+  "T0": {
+   "status": "FAIL",
+   "pick": null,
+   "setup": "rq_full26_nd_Bx",
+   "drawn_g": 5.25,
+   "families_best": {
+    "landing": 0.221,
+    "hit": 0.145,
+    "handling": 1.79,
+    "thrust": 0.004,
+    "hit_z": 0.13
+   },
+   "commit": "03426a5b",
+   "why": "handling 1.79 / 1.79 / 1.71 at T7-T0's middle (the 428 mm front top rod, 50 N there is 2.7 N m at each end), in the run's cases: x 2.5 built 2.12; the mirror twin 3 bodies; drawn 1.662. A layout change, not a run",
+   "tried": [
+    [
+     "rq_full26_nd_Bx_q100",
+     "x 1.0"
+    ],
+    [
+     "rq_full26_nd_Bx_q250",
+     "x 2.5"
+    ]
+   ],
+   "node": "T0"
+  },
+  "T2": {
+   "status": "FAIL",
+   "pick": null,
+   "setup": "rq_full26_nd",
+   "drawn_g": 4.89,
+   "families_best": null,
+   "commit": "589a56e6",
+   "why": "every run stopped early at 3.43 (x 1.0, 1.6, 2.5 alike: the room cannot carry it); drawn handling 3.677 at RC-T2's middle (+z). A layout change, not a run",
+   "tried": [],
+   "node": "T2"
+  },
+  "T3": {
+   "status": "FAIL",
+   "pick": null,
+   "setup": "rq_full26_nd",
+   "drawn_g": 5.9,
+   "families_best": {
+    "landing": 0.271,
+    "hit_z": 0.112,
+    "hit": 0.25,
+    "handling": 1.286
+   },
+   "commit": "f10e9a1b",
+   "why": "handling 1.29 / 1.49 / 1.84 (x 1.0 / 0.8 / 0.6) at RC-T3's middle (+z): x 1.0 read 0.942 in the run, on a grid 15 % coarser than the check's (1.85 against 1.6); drawn 1.855",
+   "tried": [
+    [
+     "rq_full26_nd_q100",
+     "x 1.0 (handling 1.29)"
+    ]
+   ],
+   "node": "T3"
+  },
+  "RB": {
+   "status": "FAIL",
+   "pick": null,
+   "setup": "rq_full26",
+   "drawn_g": 2.51,
+   "families_best": {
+    "landing": 0.212,
+    "hit_z": 0.125,
+    "hit": 0.052,
+    "handling": 1.379
+   },
+   "commit": "39aed214",
+   "why": "x 1.0 and x 0.8 not taken by the run (worst 1.79, 1.33) and too thin to rate; x 1.6 (2.79 g) handling 1.379 at RC-RB's middle (+z); drawn 1.029",
+   "tried": [
+    [
+     "rq_full26_q160",
+     "x 1.6 (handling 1.38)"
+    ]
+   ],
+   "node": "RB"
+  },
+  "S0": {
+   "status": "FAIL",
+   "pick": null,
+   "setup": "rq_drawn_Bx",
+   "drawn_g": 4.04,
+   "families_best": {
+    "landing": 0.395,
+    "hit": 0.747,
+    "handling": 1.18,
+    "thrust": 0.002,
+    "hit_z": 0.077
+   },
+   "commit": "306307e5",
+   "why": "no room: S0 sits in the L2's field (the run refused, no design cells); drawn handling 1.18 at NA-S0's middle (+z). A layout change (S0's sockets or collars), not a run",
+   "tried": [],
+   "node": "S0"
+  }
+ }
+}
