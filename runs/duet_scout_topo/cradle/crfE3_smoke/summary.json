@@ -1,0 +1,69 @@
+{
+ "part": "cradle",
+ "name": "camera cradle",
+ "pas": "crfE3",
+ "smoke": true,
+ "interface_bound": false,
+ "h": 1.4,
+ "backend": "direct",
+ "caps": {
+  "min_stage": 3,
+  "max_stage": 3,
+  "hold_stage": 3
+ },
+ "time_limit_s": 14400,
+ "gen_cm3": 2.087,
+ "setup_hash": "86b46249e7e4",
+ "fmm_path": "scipy_edt_fallback",
+ "factor": "splu (scipy; pypardiso not installed)",
+ "print_down_drone": [
+  0.0,
+  -1.0,
+  0.0
+ ],
+ "status": null,
+ "fail": null,
+ "engine_solid_ok": true,
+ "mass_topo_g": 9.8,
+ "mass_drawn_g": 6.21,
+ "mass_engine_g": 9.96,
+ "worst_topo": 0.96,
+ "worst_topo_case": "landing one foot UB1 tilt 30 (159 g): the camera at its CG",
+ "worst_drawn": 3.844,
+ "worst_drawn_case": "landing one foot UB3 tilt 30 (214 g): the camera at its CG",
+ "worst_ref": 4.007,
+ "mass_ref_g": 7.21,
+ "total_s": 3132,
+ "peak_gb": 2.065856,
+ "iterations": 0,
+ "gate": {
+  "gate": {
+   "ok": true,
+   "line": "/home/user/nox/.claude/worktrees/agent-a67d740a32fdac20b/runs/duet_scout_topo/cradle/crfE3_smoke/cradle_print.stl PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [4808.6], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 2, 'ok': True}"
+  },
+  "wall2": {
+   "ok": true,
+   "line": "/home/user/nox/.claude/worktrees/agent-a67d740a32fdac20b/runs/duet_scout_topo/cradle/crfE3_smoke/cradle_print.stl PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [4189.1], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 3, 'ok': True}"
+  }
+ },
+ "gate_engine_file": "the print file",
+ "export_pose": "bed",
+ "print_extent_mm": [
+  36.4,
+  36.7,
+  49.9
+ ],
+ "bed_square_mm": 36.6,
+ "bed_turn_deg": 0.5,
+ "accepted": false,
+ "mirror": {
+  "max_mm": 13.197,
+  "p95_mm": 5.636,
+  "mean_mm": 1.346,
+  "cg_y_mm": 2.365,
+  "vol_mm3": 8097.6
+ },
+ "accept_fail": [
+  "heavier (9.8 g vs drawn 6.21 g, 7.21 g at the wall rule, limit x 1.1)"
+ ]
+}

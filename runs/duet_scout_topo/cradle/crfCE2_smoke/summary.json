@@ -1,0 +1,72 @@
+{
+ "part": "cradle",
+ "name": "camera cradle",
+ "pas": "crfCE2",
+ "smoke": true,
+ "interface_bound": false,
+ "h": 1.4,
+ "backend": "direct",
+ "caps": {
+  "min_stage": 3,
+  "max_stage": 3,
+  "hold_stage": 3
+ },
+ "time_limit_s": 14400,
+ "gen_cm3": 2.854,
+ "setup_hash": "3e089c46a50a",
+ "fmm_path": "scipy_edt_fallback",
+ "factor": "splu (scipy; pypardiso not installed)",
+ "print_down_drone": [
+  0.0,
+  -1.0,
+  0.0
+ ],
+ "status": "hold_released_fail",
+ "fail": "the hold was released for the gate and the part was built weaker than the checked design: 'landing corner hit 35 g on UB1 alone, dir (+0.00 +0.92 -0.40) (78 g): the camera at its CG' built 0.79, 1.62x its beta-4 0.49 (limit 0.51) and 6 more case(s); over 1.05x is a FAIL: raise gen_cm3 or open the room so the budget buys the strength and the joints",
+ "engine_solid_ok": false,
+ "mass_topo_g": 8.88,
+ "mass_drawn_g": 6.21,
+ "mass_engine_g": 9.03,
+ "worst_topo": 0.995,
+ "worst_topo_case": "landing one foot UB1 tilt 30 (159 g): the camera at its CG",
+ "worst_drawn": 3.825,
+ "worst_drawn_case": "landing one foot UB3 tilt 30 (214 g): the camera at its CG",
+ "worst_ref": 3.848,
+ "mass_ref_g": 6.51,
+ "total_s": 3458,
+ "peak_gb": 2.524908,
+ "iterations": 0,
+ "gate": {
+  "gate": {
+   "ok": false,
+   "line": "/home/user/nox/.claude/worktrees/agent-a67d740a32fdac20b/runs/duet_scout_topo/cradle/crfCE2_smoke/cradle_print.stl FAIL {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [4270.2], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [{'kind': 'wall', 'thick_mm': 1.5, 'core_mm3': 18.3, 'at': [109.9, 17.2, 40.1], 'span': [3.6, 1.8, 0.2]}], 'acute_edges': 0, 'ok': False}"
+  },
+  "wall2": {
+   "ok": true,
+   "line": "/home/user/nox/.claude/worktrees/agent-a67d740a32fdac20b/runs/duet_scout_topo/cradle/crfCE2_smoke/cradle_print.stl FAIL {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [3733.2], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [{'kind': 'wall', 'thick_mm': 2.0, 'core_mm3': 71.55, 'at': [111.4, 17.1, 39.9], 'span': [2.8, 1.9, 0.4]}], 'acute_edges': 2, 'ok': False}",
+   "strict_ok": false,
+   "at_floor": true
+  }
+ },
+ "gate_engine_file": "the print file",
+ "export_pose": "bed",
+ "print_extent_mm": [
+  37.1,
+  36.7,
+  49.2
+ ],
+ "bed_square_mm": 37.0,
+ "bed_turn_deg": 89.5,
+ "accepted": false,
+ "mirror": {
+  "max_mm": 14.03,
+  "p95_mm": 8.005,
+  "mean_mm": 1.501,
+  "cg_y_mm": 2.839,
+  "vol_mm3": 7339.5
+ },
+ "accept_fail": [
+  "gate FAIL",
+  "heavier (8.88 g vs drawn 6.21 g, 6.51 g at the wall rule, limit x 1.1)"
+ ]
+}

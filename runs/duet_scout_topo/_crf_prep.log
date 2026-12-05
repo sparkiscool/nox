@@ -1,0 +1,23 @@
+/usr/local/lib/python3.13/dist-packages/trimesh/triangles.py:302: RuntimeWarning: invalid value encountered in divide
+  center_mass = integrated[1:4] / volume
+system: Scout built in 244 s
+cases: the field's 18 picked cases reused (frame and assembly unchanged)
+system and 47 cases in 245 s; 18 picked: landing one foot UB3 tilt 30 214 g; landing one foot UB5 tilt 30 159 g; landing one foot UB1 tilt 30 159 g; landing flat on UB3-UB1-UB5-UB2-UB4-UB6- 138 g; landing one foot UB7 tilt 30 112 g; landing corner hit 35 g on UB5 alone, di 78 g; landing corner hit 35 g on UB1 alone, di 78 g; landing corner hit 35 g on UB3 alone, di 74 g; landing corner hit 35 g on UB7 alone, di 64 g; crash 35 g dir (+0.00 +0.00 +1.00) on UT 35 g; crash 35 g dir (+0.58 +0.58 -0.58) on UB 35 g; corner hit 35 g on UT0 alone, dir (+0.68 35 g; corner hit 35 g on UT2 alone, dir (-0.68 35 g; corner hit 35 g on UT4 alone, dir (-0.68 35 g; corner hit 35 g on UT6 alone, dir (+0.68 35 g; corner hit 35 g on UB2 alone, dir (-0.67 35 g; corner hit 35 g on UB4 alone, dir (-0.68 35 g; corner hit 35 g on UB6 alone, dir (+0.68 35 g
+A: drawn 3426 mm3 net, room 45907, orig 5129 in 8 s
+B: drawn 2132 mm3 net, room 47201, orig 5129 in 8 s
+C: drawn 3244 mm3 net, room 46089, orig 5129 in 8 s
+D: drawn 3390 mm3 net, room 45943, orig 5129 in 8 s
+E2: drawn 3092 mm3 net, room 46265, orig 5129 in 12 s
+E3: drawn 3913 mm3 net, room 45444, orig 5129 in 15 s
+F: drawn 3426 mm3 net, room 103504, orig 5129 in 14 s
+A: interfaces 3426 mm3 (67% of the drawn part), room 93%, gen 1.702 cm3, audit PASS (min 0.64), join r 3.0
+B: interfaces 2132 mm3 (42% of the drawn part), room 96%, gen 2.996 cm3, audit PASS (min 0.57), join r 4.0
+C: interfaces 3244 mm3 (63% of the drawn part), room 93%, gen 1.885 cm3, audit PASS (min 0.64), join r 3.0
+D: interfaces 3390 mm3 (66% of the drawn part), room 93%, gen 1.739 cm3, audit PASS (min 0.64), join r 3.0
+/usr/local/lib/python3.13/dist-packages/trimesh/triangles.py:550: RuntimeWarning: divide by zero encountered in divide
+  inverse_denominator = 1.0 / (dot00 * dot11 - dot01 * dot01)
+/usr/local/lib/python3.13/dist-packages/trimesh/triangles.py:555: RuntimeWarning: invalid value encountered in subtract
+  barycentric[:, 0] = 1 - barycentric[:, 1] - barycentric[:, 2]
+E2: interfaces 3092 mm3 (60% of the drawn part), room 94%, gen 2.037 cm3, audit PASS (min 0.68), join r 3.0
+E3: interfaces 3913 mm3 (76% of the drawn part), room 92%, gen 1.216 cm3, audit PASS (min 0.68), join r 3.0
+F: interfaces 3426 mm3 (67% of the drawn part), room 97%, gen 1.702 cm3, audit PASS (min 0.64), join r 5.0
