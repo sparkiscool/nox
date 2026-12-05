@@ -1,0 +1,35 @@
+{
+ "skin_check": {
+  "rc": 0,
+  "lines": [
+   "sock B0        d 3 depth  9.90 skin 9.0 (pull needs 2.16) got all round  9.00, effective  8.96 mm; pull-out 507 N vs 122 N pass",
+   "sock B2        d 3 depth 10.80 skin 9.0 (pull needs 4.9) got all round  9.00, effective  8.96 mm; pull-out 507 N vs 277 N pass",
+   "sock CW        d 6 depth 18.00 skin 18.0 (pull needs 2.6) got all round 18.00, effective 17.96 mm; pull-out 2031 N vs 294 N pass",
+   "sock M1        d 3 depth 10.80 skin 9.0 (pull needs 0.28) got all round  9.00, effective  9.04 mm; pull-out 511 N vs 16 N pass",
+   "sock P0        d 3 depth  9.00 skin 9.0 (pull needs 2.76) got all round  9.00, effective  8.96 mm; pull-out 507 N vs 156 N pass",
+   "sock P1        d 3 depth  9.00 skin 9.0 (pull needs 5.32) got all round  9.00, effective  8.96 mm; pull-out 507 N vs 301 N pass",
+   "sock T0        d 3 depth  9.90 skin 9.0 (pull needs 6.46) got all round  9.00, effective  8.96 mm; pull-out 507 N vs 365 N pass",
+   "sock T2        d 3 depth  9.00 skin 9.0 (pull needs 3.32) got all round  9.00, effective  8.94 mm; pull-out 506 N vs 188 N pass"
+  ]
+ },
+ "solid_check_print": {
+  "file": "runs/duet_scout_topo/B1/rr_skin26_sk16f/B1_print.stl",
+  "rc": 0,
+  "line": "runs/duet_scout_topo/B1/rr_skin26_sk16f/B1_print.stl PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [6107.7], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 0, 'ok': True}"
+ },
+ "wall2_print": {
+  "file": "runs/duet_scout_topo/B1/rr_skin26_sk16f/B1_print.stl",
+  "rc": 0,
+  "line": "runs/duet_scout_topo/B1/rr_skin26_sk16f/B1_print.stl PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [5571.9], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 1, 'ok': True}"
+ },
+ "solid_check_mirror": {
+  "file": "runs/duet_scout_topo/B1/rr_skin26_sk16f/B1_print.stl mirrored in x (the twin, printset.py)",
+  "rc": 0,
+  "line": "/tmp/claude-0/-home-user-nox/d333daad-f30b-536f-9db5-403389da4471/scratchpad/mirror_scout_rr_skin26_sk16f.stl PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [6109.0], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 0, 'ok': True}"
+ },
+ "wall2_mirror": {
+  "file": "runs/duet_scout_topo/B1/rr_skin26_sk16f/B1_print.stl mirrored in x",
+  "rc": 0,
+  "line": "/tmp/claude-0/-home-user-nox/d333daad-f30b-536f-9db5-403389da4471/scratchpad/mirror_scout_rr_skin26_sk16f.stl PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [5573.8], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 1, 'ok': True}"
+ }
+}

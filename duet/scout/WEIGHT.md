@@ -51,6 +51,20 @@ Final against the baseline: -93.8 g (822.1 to 728.3; step 15 was 660.6, and step
 
 Cage (nodes, cage rods, domes): 292.1 to 150.8 g (146.5 at step 15, 147.0 at step 20, 152.8 at step 21, 155.3 at step 22; nodes 62.2 with R0 and B3 nodes again from step 23, rods 52.0, domes 36.7), under Spark's 199 g. That is 20.7 % of the take-off mass, against the research's 20 % target (`duet/research/cage_structure.md`); the share fell because the electronics, now counted, raised the mass, not because the cage lost grams. Only the dome-first concept reached 20 % on the old mass, and it fails the gates (below).
 
+## Node room (Spark 4 Dec, stopped 5 Dec)
+
+Spark asked the nodes to grow round and between the rod sockets, not from a drawn base (`duet/lib/node_room.py`, `--rod-room`;
+method and the Overseer's results in `duet/overseer/NOTES.md` "Node room (rod room)"). On the Scout it reached B1 only: the room
+shapes were ranked on B1 (`duet/scout/topo/rr_*`), then the skin room (each bore's bonded skin and the seat face fixed, the rest
+room) was run at 2.0 and 2.6 skin, x 1.0 / 1.3 / 1.6 of the drawn node's free volume, h 1.75, on the Scout's own pass-8 cases
+(`runs/duet_scout_topo/B1/rr_field_sk1.json`, `_sk13`, `_sk16`; M mass, F index):
+- 2.0 skin: fails the 2.0 wall check at the socket mouths and the seat skin's edge at x 1.3 and 1.6 (11.56 and 12.77 g; the x 1.0
+  run was lost to a full disk).
+- 2.6 skin x 1.0: 9.99 g against the drawn 10.3, worst 0.414 against the drawn 0.596, gate and walls PASS; x 1.3 10.81 g, 0.392;
+  x 1.6 11.66 g, 0.304 (over the drawn mass). The drone with x 1.0 in place lands (F) 66.5 cm on v1 and 20.0 cm on v2, v2's
+  worst not at B1 (`duet/scout/topo/rr_skin26/landing_B1.json`).
+Spark then stopped the Scout (5 Dec). No Scout node was taken; none was run on the 5 Dec requirement; the drawn nodes stand.
+
 ## Landing v2 (steps 24 to 29, Spark 4 Dec)
 
 Spark: "right now i think all of the damage has come from hard landings and not from any in the air collisions", "okay lets use those designs for the new v2 for both drones, keep in mind we need to stay as conpact and lightweight as possible still", "we are just going to use lef light strips". The pick (`duet/bumpers/`): landing-path sockets 1.5 x deeper, PCTG on the landing path, 8 feet and 4 top domes on raised PCTG faces with M3 inserts, a wall band at the CG height, LED strips. Then the coordinator: weight first; the band only if it costs 15 g or less and lowers no crash or landing case; landing gains (print directions, selective depths) only where every case holds at the plain 1.5 x heights.

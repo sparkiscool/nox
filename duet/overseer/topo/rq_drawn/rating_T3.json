@@ -1,0 +1,229 @@
+{
+ "setup": "duet/overseer/topo/rq_drawn/T3",
+ "mesh": "duet/overseer/topo/rq_drawn/T3/orig.stl",
+ "h": 1.65,
+ "cases": 29,
+ "families": {
+  "land30": {
+   "index": 0.83,
+   "case": "land30 tilt 15 az 135 on XB2 (28.7 g)",
+   "limit": 0.5,
+   "n": 17,
+   "pass": false
+  },
+  "hit": {
+   "index": 0.203,
+   "case": "hit +z 1.5 m/s (26.6 g)",
+   "limit": 1.0,
+   "n": 6,
+   "pass": true
+  },
+  "hand": {
+   "index": 0.078,
+   "case": "hand 50 N on T3 -x",
+   "limit": 1.0,
+   "n": 6,
+   "pass": true
+  }
+ },
+ "sockets": [
+  {
+   "socket": "sock T3-T2",
+   "pull_N": 99.4,
+   "bonded_mm": 15.0,
+   "need_mm": 1.93,
+   "ratio": 0.129,
+   "ok": true
+  },
+  {
+   "socket": "sock T3-RB",
+   "pull_N": 228.4,
+   "bonded_mm": 9.0,
+   "need_mm": 4.44,
+   "ratio": 0.494,
+   "ok": true
+  },
+  {
+   "socket": "sock T3-RC",
+   "pull_N": 72.6,
+   "bonded_mm": 9.0,
+   "need_mm": 1.41,
+   "ratio": 0.157,
+   "ok": true
+  },
+  {
+   "socket": "sock T3-B2",
+   "pull_N": 91.0,
+   "bonded_mm": 13.5,
+   "need_mm": 1.77,
+   "ratio": 0.131,
+   "ok": true
+  },
+  {
+   "socket": "sock T3-B3",
+   "pull_N": 266.2,
+   "bonded_mm": 13.5,
+   "need_mm": 5.18,
+   "ratio": 0.384,
+   "ok": true
+  },
+  {
+   "socket": "sock T3-CMB",
+   "pull_N": 232.4,
+   "bonded_mm": 9.0,
+   "need_mm": 4.52,
+   "ratio": 0.502,
+   "ok": true
+  }
+ ],
+ "strength_fail": null,
+ "passes": false,
+ "s": 12.4,
+ "rows": [
+  {
+   "case": "land30 tilt 15 az 135 on XB2 (28.7 g)",
+   "inlayer": 0.831,
+   "across": 1.66
+  },
+  {
+   "case": "land30 tilt 0 (62.2 g)",
+   "inlayer": 0.216,
+   "across": 0.305
+  },
+  {
+   "case": "land30 tilt 15 az 0 on XB7 (49.3 g)",
+   "inlayer": 0.448,
+   "across": 0.67
+  },
+  {
+   "case": "land30 tilt 30 az 0 on XB7 (59.0 g)",
+   "inlayer": 0.479,
+   "across": 0.759
+  },
+  {
+   "case": "land30 tilt 30 az 135 on XB2 (2.8 g)",
+   "inlayer": 0.264,
+   "across": 0.58
+  },
+  {
+   "case": "land30 tilt 15 az 180 on XB3 (42.6 g)",
+   "inlayer": 0.255,
+   "across": 0.391
+  },
+  {
+   "case": "land30 tilt 30 az 45 on XB0 (38.8 g)",
+   "inlayer": 0.323,
+   "across": 0.449
+  },
+  {
+   "case": "land30 tilt 30 az 180 on XB3 (56.2 g)",
+   "inlayer": 0.27,
+   "across": 0.355
+  },
+  {
+   "case": "land30 tilt 15 az 225 on XB4 (27.0 g)",
+   "inlayer": 0.163,
+   "across": 0.199
+  },
+  {
+   "case": "land30 tilt 15 az 315 on XB6 (40.7 g)",
+   "inlayer": 0.243,
+   "across": 0.358
+  },
+  {
+   "case": "land30 tilt 15 az 45 on XB0 (40.7 g)",
+   "inlayer": 0.374,
+   "across": 0.663
+  },
+  {
+   "case": "land30 tilt 15 az 90 on XB1 (27.2 g)",
+   "inlayer": 0.147,
+   "across": 0.181
+  },
+  {
+   "case": "land30 tilt 15 az 270 on XB5 (27.3 g)",
+   "inlayer": 0.202,
+   "across": 0.312
+  },
+  {
+   "case": "land30 tilt 30 az 315 on XB6 (38.8 g)",
+   "inlayer": 0.174,
+   "across": 0.357
+  },
+  {
+   "case": "land30 tilt 30 az 90 on XB1 (32.0 g)",
+   "inlayer": 0.132,
+   "across": 0.208
+  },
+  {
+   "case": "land30 tilt 30 az 270 on XB5 (32.1 g)",
+   "inlayer": 0.199,
+   "across": 0.275
+  },
+  {
+   "case": "land30 tilt 30 az 225 on XB4 (2.8 g)",
+   "inlayer": 0.199,
+   "across": 0.337
+  },
+  {
+   "case": "hit -z 1.5 m/s (47.4 g)",
+   "inlayer": 0.091,
+   "across": 0.112
+  },
+  {
+   "case": "hit -x 1.5 m/s (27.1 g)",
+   "inlayer": 0.137,
+   "across": 0.165
+  },
+  {
+   "case": "hit +z 1.5 m/s (26.6 g)",
+   "inlayer": 0.128,
+   "across": 0.203
+  },
+  {
+   "case": "hit +y 1.5 m/s (19.9 g)",
+   "inlayer": 0.158,
+   "across": 0.175
+  },
+  {
+   "case": "hit -y 1.5 m/s (19.9 g)",
+   "inlayer": 0.053,
+   "across": 0.051
+  },
+  {
+   "case": "hand 50 N on T3 +x",
+   "inlayer": 0.048,
+   "across": 0.04
+  },
+  {
+   "case": "hand 50 N on T3 -x",
+   "inlayer": 0.048,
+   "across": 0.078
+  },
+  {
+   "case": "hand 50 N on T3 +z",
+   "inlayer": 0.044,
+   "across": 0.075
+  },
+  {
+   "case": "hand 50 N on T3 -z",
+   "inlayer": 0.044,
+   "across": 0.045
+  },
+  {
+   "case": "hand 50 N on T3 +y",
+   "inlayer": 0.04,
+   "across": 0.052
+  },
+  {
+   "case": "hand 50 N on T3 -y",
+   "inlayer": 0.04,
+   "across": 0.034
+  },
+  {
+   "case": "hit +x 1.5 m/s (11.6 g)",
+   "inlayer": 0.013,
+   "across": 0.014
+  }
+ ]
+}

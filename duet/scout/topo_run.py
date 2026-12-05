@@ -196,6 +196,7 @@ def main():
     ap.add_argument("part")
     ap.add_argument("--pass", dest="pas", default="pass1")
     ap.add_argument("--smoke", action="store_true")
+    ap.add_argument("--smoke-it", type=int, default=2, help="the smoke's iterations a stage (the skin room's smokes, 5 Dec: 3)")
     ap.add_argument("--h", type=float)
     ap.add_argument("--gen", type=float, help="generated volume, cm3 (default 0.9 x (drawn part - interfaces))")
     ap.add_argument("--time-limit", type=float, default=4 * 3600)
@@ -272,7 +273,7 @@ def main():
     if a.smoke:
         # 09:55: 2 iterations a stage (was 3): a node's smoke read 15 min (B3 947 s, B1 ~16 min) of which the held stages are most,
         # and every smoke delays a full run on a shared box; 2 still gives the light and the held rate (each stage's first is a warm-up)
-        sets = dict(sets, **dict(min_stage=2, max_stage=2, hold_stage=2, early_beta=0))
+        sets = dict(sets, **dict(min_stage=a.smoke_it, max_stage=a.smoke_it, hold_stage=a.smoke_it, early_beta=0))
     ds_path = os.path.join(sd, "drawn_strength.json")
     s = Settings(time_limit_s=a.time_limit, **sets)
     try:

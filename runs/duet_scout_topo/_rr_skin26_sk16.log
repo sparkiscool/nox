@@ -1,0 +1,8 @@
+03:35:09 scout B1: ['skin26'] at h 1.75, gen x 1.6, 36000 s each, 3 slots
+03:35:09 rr_skin26: waiting (0.7 GB memory free, needs 2.0; 5.6 GB disk, needs 3.0)
+03:35:39 rr_skin26: equal mass x 1.6: gen 2.79 cm3 (drawn 8509 less fixed 6766 mm3, C)
+03:35:39 start rr_skin26_sk16: /usr/bin/python3 /home/user/nox/.claude/worktrees/agent-a51e42291ec340253/duet/scout/topo_run.py B1 --pass rr_skin26 --h 1.75 --tag sk16 --gen-scale 1.6 --time-limit 36000 --set min_stage=3 --set max_stage=5 --set hold_stage=6 --gen 2.79
+04:37:42 end rr_skin26_sk16: rc 0, 3723 s, peak 0.798236 GB, mass 10.3 -> 11.66 g, worst 0.596 -> 0.304, gate True, wall2 True, accepted False ['heavier (11.66 g vs drawn 10.3 g, 10.3 g at the wall rule, limit x 1.1)'] 
+04:37:42 skin     12.77 g (drawn 10.3), worst 0.224 (drawn 0.596), gate True, wall2 False, accepted False, 2891 s, 0.825348 GB, stopped max_stage at it 19 beta 32
+04:37:42 skin26   11.66 g (drawn 10.3), worst 0.304 (drawn 0.596), gate True, wall2 True, accepted False, 3610 s, 0.798236 GB, stopped max_stage at it 21 beta 32
+04:37:42 field: /home/user/nox/.claude/worktrees/agent-a51e42291ec340253/runs/duet_scout_topo/B1/rr_field_sk16.json

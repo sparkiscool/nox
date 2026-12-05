@@ -547,12 +547,17 @@ def main():
     ap.add_argument("--req", action="store_true", help="the requirement's cases (pass5, Spark 5 Dec: duet/overseer/req_loads.py)")
     ap.add_argument("--plates", action="store_true", help="run motor plate 1 too (2 to 4 its posed copies)")
     ap.add_argument("--room", action="append", default=[], help="key=body,grow: that part's body room and chunk growth")
+    ap.add_argument("--rod-room", action="store_true", help="nodes: only the bore linings, face and bosses fixed, room round and between "
+                    "the sockets (duet/lib/node_room.py, Spark 4 Dec)")
     a = ap.parse_args()
     globals().update(BODY_ROOM=a.body_room, ROOM_GROW=a.room_grow, STRAP_SKIN=a.strap_skin, SLIDE_DIRS=1 if a.slide_first else None,
                      HSET={k: float(v) for k, v in (x.split("=") for x in a.h)}, REQ=a.req, PLATES=a.plates,
                      ROOM_K={k: tuple(float(t) for t in v.split(",")) for k, v in (x.split("=") for x in a.room)})
     if a.plates:
         TWIN_OF.update({f"motor plate {k}": ("motor plate 1", "pose") for k in (2, 3, 4)})
+    if a.rod_room:
+        from duet.lib import node_room
+        node_room.install(sys.modules[__name__], "overseer")
     only = [s for s in a.only.split(",") if s]
     from duet.overseer import design as DS
     from duet.lib import geom as G

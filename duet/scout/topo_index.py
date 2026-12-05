@@ -18,7 +18,11 @@ def row(d):
     s = json.load(open(sm)) if os.path.exists(sm) else {}
     r = json.load(open(rj)) if os.path.exists(rj) else {}
     status = "done" if s else ("running" if os.path.exists(lg) and time.time() - os.path.getmtime(lg) < 900 else "stalled or queued")
-    if s.get("status"):
+    rv = os.path.join(RUNS, "revoked.json")
+    rv = json.load(open(rv)).get("runs", {}) if os.path.exists(rv) else {}
+    if f"{part}/{pas}" in rv:
+        status = "revoked: " + rv[f"{part}/{pas}"]
+    elif s.get("status"):
         status = s["status"]
     elif s:
         status = "accepted" if s.get("accepted") else "done, not accepted"
