@@ -230,6 +230,58 @@ def landing_loads(frame_path, asm_path, h_cm, log=print):
     return out
 
 
+SLAP_H_CM = None         # landing model v2 (--slap [cm]): the tail-first slap's loads at this drop join every part's cases
+SLAP_CASE = "tilt20 az180"
+
+
+def slap_h_default():
+    """0.5 under the drawn build's own landing model v2 worst (duet/results/landing_model_field_scout_confirm.json, F), as
+    LAND_H_CM is 0.5 under its v1 worst: the slap's sockets at their limit"""
+    j = json.load(open(os.path.join(ROOT, "duet", "results", "landing_model_field_scout_confirm.json")))
+    return round(float(j["field"]["hw"]) - 0.5, 1)
+
+
+def slap_loads(frame_path, asm_path, h_cm, log=print):
+    """landing model v2 (duet/LANDING_MODEL.md, the coordinator 4 Dec: "Topology load cases for the Scout should include the
+    slap case from here on"): the 20 deg tilt tail first (az 180), whose slap whips the head boom (socket CH-HB governs the
+    Scout, 23.1 cm, F), dropped from h_cm in the dynamic solve with damping (landing_model.Dyn, the pick's settings) on the
+    build's own frame. Its loads in frame_loads' form at the instant of the peak utilisation on the v2 capacities (CAP_V2):
+    per node the member-end forces then. The solve does not keep accelerations, so a massed node's inertia is its own balance
+    (minus the member ends on it, which also takes any spring or floor force on that node), and the part's own weight takes
+    the drone's mean deceleration through the feet at that instant (g). Kind "slap": pick_cases keeps it in every part."""
+    import frame as F
+    import landing_model as LM
+    t0 = time.time()
+    M = F.Model(json.load(open(frame_path)), layers=True, assembly=asm_path)
+    c = next(c for c in LM.case_set(M, corners=False, flat=False, foot_tilt=0) if c["name"].startswith(SLAP_CASE))
+    caps = LM.Caps(M, LM.capset(**LM.CAP_V2))
+    v = float(np.sqrt(2.0 * LM.G * h_cm / 100.0))
+    H = LM.Dyn(M, dt=0.05).run(c["d"], v)
+    U = LM.utils(M, caps, LM.raw_loads(M, H["f"]), H["buck"])
+    S = U.shape[0]
+    um = U.reshape(S, -1).max(1)
+    q = int(np.argmax(um))
+    mi, ck = divmod(int(np.argmax(U[q].reshape(-1))), U.shape[2])
+    f = np.asarray(H["f"][q], float)
+    names = M.node_names
+    nodes = {}
+    for k, m in enumerate(M.members):
+        Rm = m["R"]
+        for e, n in ((0, m["i"]), (1, m["j"])):
+            Fl = f[k, 6 * e:6 * e + 3]; Ml = f[k, 6 * e + 3:6 * e + 6]
+            other = m["j"] if e == 0 else m["i"]
+            nodes.setdefault(names[n], {})[names[other]] = (-(Rm.T @ Fl), -(Rm.T @ Ml), m["name"])
+    inertia = {names[i]: -sum((Fv for Fv, _, _ in nodes.get(names[i], {}).values()), np.zeros(3))
+               for i in range(M.n_nodes) if M.mass[i]}
+    g = float(H["Fb"][q] / (M.total_mass * LM.G_MM))
+    t_ms = float(H["t"][q])
+    out = dict(name=f"slap {c['name']} {h_cm:.1f} cm at {t_ms:.0f} ms", kind="slap", d=np.asarray(c["d"], float), g=g,
+               nodes=nodes, inertia=inertia, util=float(um[q]), where=f"{LM.CHECKS[ck]} {M.members[mi]['name']}", t_ms=t_ms)
+    log(f"slap: {c['name']} from {h_cm} cm ({v:.2f} m/s): peak {um[q]:.3f} at {t_ms:.0f} ms, {out['where']} (v2, F); "
+        f"mean decel {g:.0f} g; {time.time() - t0:.0f} s")
+    return out
+
+
 # ------------------------------------------------------------------------------------------------- the parts
 class Setup:
     """one part's setup in the drone frame (shapes as manifolds), written in the print frame"""
@@ -283,6 +335,9 @@ class Setup:
 def pick_cases(per_case, k=CASES_PER_PART):
     """per_case: [(case, pieces, score)] -> the k worst by score; with landing cases in the set (pass 8), up to LAND_SHARE of
     them and the rest from the crash and flight cases, so neither family crowds the other out (a landing's loads run larger)"""
+    slap = [t for t in per_case if t[0].get("kind") == "slap"]        # landing model v2: the slap is kept in every part, beside
+    if slap:                                                          # the k (DEFAULT; the other way: in place of the k-th)
+        return sorted(pick_cases([t for t in per_case if t[0].get("kind") != "slap"], k) + slap, key=lambda t: -t[2])
     srt = sorted(per_case, key=lambda t: -t[2])
     land = [t for t in srt if t[0].get("kind") == "landing"]
     if not land:
@@ -698,7 +753,7 @@ def node_setup(DS, D, p, n, cases, keepout):
                 score = max(score, np.linalg.norm(Fv) + np.linalg.norm(Mv) / max(socks[other]["depth"], 1.0))
         per.append((cs, pieces, score))
     for cs, pieces, score in pick_cases(per):
-        S.cases.append(dict(name=cs["name"][:90], cls="crash" if cs["kind"] in ("crash", "corner", "landing") else "misuse",
+        S.cases.append(dict(name=cs["name"][:90], cls="crash" if cs["kind"] in ("crash", "corner", "landing", "slap") else "misuse",
                             support="default", pieces=pieces, accel=(cs["d"] * cs["g"]).tolist(), score=round(score, 1)))
     return S
 
@@ -738,7 +793,7 @@ def pod_setup(DS, D, p, k, cases, keepout):
                 pieces += S.socket_load(socks[other], Fv, Mv); score += np.linalg.norm(Fv)
         per.append((cs, pieces, score))
     for cs, pieces, score in pick_cases(per, CASES_PER_PART - 2):
-        S.cases.append(dict(name=cs["name"][:90], cls="crash" if cs["kind"] in ("crash", "corner", "landing") else "misuse",
+        S.cases.append(dict(name=cs["name"][:90], cls="crash" if cs["kind"] in ("crash", "corner", "landing", "slap") else "misuse",
                             support="default", pieces=pieces, accel=(cs["d"] * cs["g"]).tolist(), score=round(score, 1)))
     # flight: held at its three sockets, max thrust and the yaw torque on the pad
     S.support_extra = {"sockets": [s["nm"] for s in socks.values()]}
@@ -1226,6 +1281,9 @@ def main():
                     "seats stay as the crush study drew them): the washer ring kept out of the dome's room cut, the land held flat")
     ap.add_argument("--v5", action="store_true", help="pass 5 (3 Dec): --v4, the head and cradle as mounts.head draws them, the core's "
                     "drawn and room held inside its own x extent (the 180 bed), the engine's print-pose export")
+    ap.add_argument("--slap", nargs="?", const=-1.0, type=float, default=None,
+                    help="landing model v2 (4 Dec): the tail-first slap at this drop (cm) joins every part's cases (kept beside "
+                         "the pick); bare: 0.5 under the drawn build's v2 worst (landing_model_field_scout_confirm.json, F)")
     a = ap.parse_args()
     global PASS_BUMPER, V4, V5, V6, V7, SEAT_EXACT
     V7 = a.v7
@@ -1269,6 +1327,13 @@ def main():
         cases = cases + lc
         land_note = dict(h_cm=LAND_H_CM, cases=len(lc), share=LAND_SHARE, decel_g=[round(min(x["g"] for x in lc), 1), round(max(x["g"] for x in lc), 1)],
                          source="duet/tests/landing.py cases, impact.run_case at sqrt(2 g h) (F)")
+    if a.slap is not None:
+        global SLAP_H_CM
+        SLAP_H_CM = slap_h_default() if a.slap < 0 else float(a.slap)
+        sl = slap_loads(os.path.join(HERE, "scout_duet.frame.json"), os.path.join(HERE, "scout_duet.assembly.json"), SLAP_H_CM)
+        cases = cases + [sl]
+        land_note = dict(land_note or {}, slap=dict(h_cm=SLAP_H_CM, case=sl["name"], peak=round(sl["util"], 3), where=sl["where"],
+                                                    decel_g=round(sl["g"], 1), source="duet/tests/landing_model.py Dyn, CAP_V2 (F)"))
     out0 = os.path.join(HERE, "topo", a.pas)
     os.makedirs(out0, exist_ok=True)
     # keep-outs shared by every part: props (band + CLR), sensor fields, the pack's swap path

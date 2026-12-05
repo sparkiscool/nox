@@ -1,0 +1,1469 @@
+{
+ "key": "cradle",
+ "name": "camera cradle",
+ "material": "PCTG",
+ "R_drone_to_print": [
+  [
+   1.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   -1.0
+  ],
+  [
+   0.0,
+   1.0,
+   0.0
+  ]
+ ],
+ "print_down_drone": [
+  0.0,
+  -1.0,
+  0.0
+ ],
+ "build": "+z",
+ "support": "hold",
+ "supports_extra": {},
+ "regions": {
+  "cam +y back": "regions/r00.stl",
+  "cam +y front": "regions/r01.stl",
+  "cam -y back": "regions/r02.stl",
+  "cam -y front": "regions/r03.stl",
+  "cam top": "regions/r04.stl",
+  "hold": "regions/r05.stl",
+  "idler": "regions/r06.stl"
+ },
+ "cases": [
+  {
+   "name": "landing one foot UB3 tilt 30 (214 g): the camera at its CG",
+   "cls": "crash",
+   "support": "default",
+   "score": 214.3,
+   "pieces": [
+    [
+     "cam +y back",
+     [
+      -12.9406,
+      6.2941,
+      0.0089
+     ]
+    ],
+    [
+     "cam +y front",
+     [
+      -18.1134,
+      25.3208,
+      0.01
+     ]
+    ],
+    [
+     "cam -y back",
+     [
+      -12.9391,
+      6.3022,
+      0.0089
+     ]
+    ],
+    [
+     "cam -y front",
+     [
+      -18.1115,
+      25.3309,
+      0.01
+     ]
+    ],
+    [
+     "cam top",
+     [
+      14.7974,
+      18.6905,
+      0.0059
+     ]
+    ],
+    [
+     "idler",
+     [
+      23.6536,
+      -40.9692,
+      -0.0219
+     ]
+    ]
+   ],
+   "accel": [
+    -107.1631,
+    185.612,
+    0.0992
+   ]
+  },
+  {
+   "name": "landing one foot UB5 tilt 30 (159 g): the camera at its CG",
+   "cls": "crash",
+   "support": "default",
+   "score": 158.6,
+   "pieces": [
+    [
+     "cam +y back",
+     [
+      0.0165,
+      13.616,
+      -7.1544
+     ]
+    ],
+    [
+     "cam +y front",
+     [
+      -0.7392,
+      17.7385,
+      -7.9881
+     ]
+    ],
+    [
+     "cam -y back",
+     [
+      -1.2011,
+      7.1133,
+      -7.1544
+     ]
+    ],
+    [
+     "cam -y front",
+     [
+      -2.2545,
+      9.6457,
+      -7.9881
+     ]
+    ],
+    [
+     "cam top",
+     [
+      4.2582,
+      12.5317,
+      -4.7285
+     ]
+    ],
+    [
+     "idler",
+     [
+      -0.0399,
+      -30.3226,
+      17.5067
+     ]
+    ]
+   ],
+   "accel": [
+    0.181,
+    137.3774,
+    -79.3146
+   ]
+  },
+  {
+   "name": "landing one foot UB1 tilt 30 (159 g): the camera at its CG",
+   "cls": "crash",
+   "support": "default",
+   "score": 158.6,
+   "pieces": [
+    [
+     "cam +y back",
+     [
+      -1.201,
+      7.1124,
+      7.1534
+     ]
+    ],
+    [
+     "cam +y front",
+     [
+      -2.2543,
+      9.6445,
+      7.9871
+     ]
+    ],
+    [
+     "cam -y back",
+     [
+      0.0164,
+      13.6142,
+      7.1534
+     ]
+    ],
+    [
+     "cam -y front",
+     [
+      -0.7392,
+      17.7362,
+      7.9871
+     ]
+    ],
+    [
+     "cam top",
+     [
+      4.2577,
+      12.5301,
+      4.7279
+     ]
+    ],
+    [
+     "idler",
+     [
+      -0.0399,
+      -30.3187,
+      -17.5044
+     ]
+    ]
+   ],
+   "accel": [
+    0.1806,
+    137.3595,
+    79.3043
+   ]
+  },
+  {
+   "name": "landing flat on UB3-UB1-UB5-UB2-UB4-UB6-UB0 (138 g): the camera at its CG",
+   "cls": "crash",
+   "support": "default",
+   "score": 138.0,
+   "pieces": [
+    [
+     "cam +y back",
+     [
+      -0.6156,
+      10.3991,
+      0.0
+     ]
+    ],
+    [
+     "cam +y front",
+     [
+      -1.531,
+      13.7664,
+      0.0
+     ]
+    ],
+    [
+     "cam -y back",
+     [
+      -0.6156,
+      10.3991,
+      0.0
+     ]
+    ],
+    [
+     "cam -y front",
+     [
+      -1.531,
+      13.7664,
+      0.0
+     ]
+    ],
+    [
+     "cam top",
+     [
+      4.293,
+      12.5922,
+      -0.0
+     ]
+    ],
+    [
+     "idler",
+     [
+      0.0,
+      -30.4617,
+      0.0
+     ]
+    ]
+   ],
+   "accel": [
+    0.0,
+    138.0073,
+    0.0
+   ]
+  },
+  {
+   "name": "landing one foot UB7 tilt 30 (112 g): the camera at its CG",
+   "cls": "crash",
+   "support": "default",
+   "score": 111.7,
+   "pieces": [
+    [
+     "cam +y back",
+     [
+      5.8782,
+      11.2897,
+      0.004
+     ]
+    ],
+    [
+     "cam +y front",
+     [
+      7.2901,
+      6.0952,
+      0.0045
+     ]
+    ],
+    [
+     "cam -y back",
+     [
+      5.8789,
+      11.2933,
+      0.004
+     ]
+    ],
+    [
+     "cam -y front",
+     [
+      7.291,
+      6.0998,
+      0.0045
+     ]
+    ],
+    [
+     "cam top",
+     [
+      -1.693,
+      7.9088,
+      0.0026
+     ]
+    ],
+    [
+     "idler",
+     [
+      -12.3226,
+      -21.3434,
+      -0.0098
+     ]
+    ]
+   ],
+   "accel": [
+    55.8279,
+    96.6968,
+    0.0444
+   ]
+  },
+  {
+   "name": "landing corner hit 35 g on UB5 alone, dir (+0.00 -0.92 -0.40) (78 g): the camera at its CG",
+   "cls": "crash",
+   "support": "default",
+   "score": 78.2,
+   "pieces": [
+    [
+     "cam +y back",
+     [
+      0.4307,
+      5.2936,
+      -6.4723
+     ]
+    ],
+    [
+     "cam +y front",
+     [
+      0.3654,
+      6.7486,
+      -7.2266
+     ]
+    ],
+    [
+     "cam -y back",
+     [
+      -0.6708,
+      -0.5891,
+      -6.4723
+     ]
+    ],
+    [
+     "cam -y front",
+     [
+      -1.0055,
+      -0.5726,
+      -7.2266
+     ]
+    ],
+    [
+     "cam top",
+     [
+      0.9524,
+      2.8314,
+      -4.2777
+     ]
+    ],
+    [
+     "idler",
+     [
+      -0.0361,
+      -6.856,
+      15.8377
+     ]
+    ]
+   ],
+   "accel": [
+    0.1637,
+    31.0611,
+    -71.7532
+   ]
+  },
+  {
+   "name": "landing corner hit 35 g on UB1 alone, dir (+0.00 +0.92 -0.40) (78 g): the camera at its CG",
+   "cls": "crash",
+   "support": "default",
+   "score": 77.9,
+   "pieces": [
+    [
+     "cam +y back",
+     [
+      -0.6684,
+      -0.5915,
+      6.4515
+     ]
+    ],
+    [
+     "cam +y front",
+     [
+      -1.0016,
+      -0.5765,
+      7.2034
+     ]
+    ],
+    [
+     "cam -y back",
+     [
+      0.4295,
+      5.2723,
+      6.4515
+     ]
+    ],
+    [
+     "cam -y front",
+     [
+      0.3648,
+      6.7213,
+      7.2034
+     ]
+    ],
+    [
+     "cam top",
+     [
+      0.9476,
+      2.8171,
+      4.264
+     ]
+    ],
+    [
+     "idler",
+     [
+      -0.036,
+      -6.8214,
+      -15.7869
+     ]
+    ]
+   ],
+   "accel": [
+    0.1629,
+    30.9043,
+    71.5229
+   ]
+  },
+  {
+   "name": "landing corner hit 35 g on UB3 alone, dir (-0.92 +0.00 -0.40) (74 g): the camera at its CG",
+   "cls": "crash",
+   "support": "default",
+   "score": 74.3,
+   "pieces": [
+    [
+     "cam +y back",
+     [
+      -7.841,
+      -2.684,
+      0.0057
+     ]
+    ],
+    [
+     "cam +y front",
+     [
+      -10.5447,
+      7.2606,
+      0.0064
+     ]
+    ],
+    [
+     "cam -y back",
+     [
+      -7.84,
+      -2.6788,
+      0.0057
+     ]
+    ],
+    [
+     "cam -y front",
+     [
+      -10.5434,
+      7.267,
+      0.0064
+     ]
+    ],
+    [
+     "cam top",
+     [
+      6.657,
+      3.7957,
+      0.0038
+     ]
+    ],
+    [
+     "idler",
+     [
+      15.056,
+      -6.4802,
+      -0.0139
+     ]
+    ]
+   ],
+   "accel": [
+    -68.2117,
+    29.3587,
+    0.0631
+   ]
+  },
+  {
+   "name": "landing corner hit 35 g on UB7 alone, dir (+0.94 +0.00 -0.35) (64 g): the camera at its CG",
+   "cls": "crash",
+   "support": "default",
+   "score": 63.7,
+   "pieces": [
+    [
+     "cam +y back",
+     [
+      6.652,
+      5.9491,
+      0.0043
+     ]
+    ],
+    [
+     "cam +y front",
+     [
+      8.7022,
+      -1.5935,
+      0.0048
+     ]
+    ],
+    [
+     "cam -y back",
+     [
+      6.6528,
+      5.953,
+      0.0043
+     ]
+    ],
+    [
+     "cam -y front",
+     [
+      8.7031,
+      -1.5886,
+      0.0048
+     ]
+    ],
+    [
+     "cam top",
+     [
+      -4.3419,
+      1.039,
+      0.0028
+     ]
+    ],
+    [
+     "idler",
+     [
+      -13.1841,
+      -4.8795,
+      -0.0105
+     ]
+    ]
+   ],
+   "accel": [
+    59.731,
+    22.1066,
+    0.0475
+   ]
+  },
+  {
+   "name": "crash 35 g dir (+0.00 +0.00 +1.00) on UT0-UT2-UT4-UT6 (35 g): the camera at its CG",
+   "cls": "crash",
+   "support": "default",
+   "score": 35.0,
+   "pieces": [
+    [
+     "cam +y back",
+     [
+      0.1561,
+      -2.6373,
+      -0.0
+     ]
+    ],
+    [
+     "cam +y front",
+     [
+      0.3883,
+      -3.4913,
+      -0.0
+     ]
+    ],
+    [
+     "cam -y back",
+     [
+      0.1561,
+      -2.6373,
+      -0.0
+     ]
+    ],
+    [
+     "cam -y front",
+     [
+      0.3883,
+      -3.4913,
+      -0.0
+     ]
+    ],
+    [
+     "cam top",
+     [
+      -1.0888,
+      -3.1935,
+      0.0
+     ]
+    ],
+    [
+     "idler",
+     [
+      0.0,
+      7.7254,
+      0.0
+     ]
+    ]
+   ],
+   "accel": [
+    0.0,
+    -35.0,
+    0.0
+   ]
+  },
+  {
+   "name": "crash 35 g dir (+0.58 +0.58 -0.58) on UB1-UB5-UB7-UB0-UB6-UB4-UB2-UB3 (35 g): the camera at its CG",
+   "cls": "crash",
+   "support": "default",
+   "score": 35.0,
+   "pieces": [
+    [
+     "cam +y back",
+     [
+      2.0387,
+      2.144,
+      1.8227
+     ]
+    ],
+    [
+     "cam +y front",
+     [
+      2.6099,
+      -0.2995,
+      2.0352
+     ]
+    ],
+    [
+     "cam -y back",
+     [
+      2.3489,
+      3.8007,
+      1.8227
+     ]
+    ],
+    [
+     "cam -y front",
+     [
+      2.996,
+      1.7623,
+      2.0352
+     ]
+    ],
+    [
+     "cam top",
+     [
+      -1.0729,
+      1.5129,
+      1.2047
+     ]
+    ],
+    [
+     "idler",
+     [
+      -4.4602,
+      -4.4602,
+      -4.4602
+     ]
+    ]
+   ],
+   "accel": [
+    20.2073,
+    20.2073,
+    20.2073
+   ]
+  },
+  {
+   "name": "corner hit 35 g on UT0 alone, dir (+0.68 +0.68 +0.29) (35 g): the camera at its CG",
+   "cls": "crash",
+   "support": "default",
+   "score": 35.0,
+   "pieces": [
+    [
+     "cam +y back",
+     [
+      2.541,
+      -0.0403,
+      2.1339
+     ]
+    ],
+    [
+     "cam +y front",
+     [
+      3.4355,
+      -3.7312,
+      2.3826
+     ]
+    ],
+    [
+     "cam -y back",
+     [
+      2.9042,
+      1.8992,
+      2.1339
+     ]
+    ],
+    [
+     "cam -y front",
+     [
+      3.8875,
+      -1.3175,
+      2.3826
+     ]
+    ],
+    [
+     "cam top",
+     [
+      -2.3122,
+      -1.3199,
+      1.4103
+     ]
+    ],
+    [
+     "idler",
+     [
+      -5.228,
+      2.2548,
+      -5.2216
+     ]
+    ]
+   ],
+   "accel": [
+    23.6855,
+    -10.2155,
+    23.6567
+   ]
+  },
+  {
+   "name": "corner hit 35 g on UT2 alone, dir (-0.68 +0.68 +0.29) (35 g): the camera at its CG",
+   "cls": "crash",
+   "support": "default",
+   "score": 35.0,
+   "pieces": [
+    [
+     "cam +y back",
+     [
+      -2.8073,
+      -3.4382,
+      2.1379
+     ]
+    ],
+    [
+     "cam +y front",
+     [
+      -3.6532,
+      -0.7281,
+      2.387
+     ]
+    ],
+    [
+     "cam -y back",
+     [
+      -2.4435,
+      -1.4951,
+      2.1379
+     ]
+    ],
+    [
+     "cam -y front",
+     [
+      -3.2004,
+      1.6902,
+      2.387
+     ]
+    ],
+    [
+     "cam top",
+     [
+      1.6716,
+      -0.5469,
+      1.413
+     ]
+    ],
+    [
+     "idler",
+     [
+      5.2164,
+      2.259,
+      -5.2314
+     ]
+    ]
+   ],
+   "accel": [
+    -23.633,
+    -10.2346,
+    23.7009
+   ]
+  },
+  {
+   "name": "corner hit 35 g on UT4 alone, dir (-0.68 -0.68 +0.29) (35 g): the camera at its CG",
+   "cls": "crash",
+   "support": "default",
+   "score": 35.0,
+   "pieces": [
+    [
+     "cam +y back",
+     [
+      -2.4457,
+      -1.4979,
+      -2.136
+     ]
+    ],
+    [
+     "cam +y front",
+     [
+      -3.2032,
+      1.6895,
+      -2.3849
+     ]
+    ],
+    [
+     "cam -y back",
+     [
+      -2.8092,
+      -3.4392,
+      -2.136
+     ]
+    ],
+    [
+     "cam -y front",
+     [
+      -3.6556,
+      -0.7266,
+      -2.3849
+     ]
+    ],
+    [
+     "cam top",
+     [
+      1.6729,
+      -0.5473,
+      -1.4117
+     ]
+    ],
+    [
+     "idler",
+     [
+      5.2203,
+      2.2607,
+      5.2267
+     ]
+    ]
+   ],
+   "accel": [
+    -23.6509,
+    -10.2423,
+    -23.6797
+   ]
+  },
+  {
+   "name": "corner hit 35 g on UT6 alone, dir (+0.68 -0.68 +0.29) (35 g): the camera at its CG",
+   "cls": "crash",
+   "support": "default",
+   "score": 35.0,
+   "pieces": [
+    [
+     "cam +y back",
+     [
+      2.906,
+      1.8991,
+      -2.132
+     ]
+    ],
+    [
+     "cam +y front",
+     [
+      3.89,
+      -1.3204,
+      -2.3804
+     ]
+    ],
+    [
+     "cam -y back",
+     [
+      2.5432,
+      -0.0387,
+      -2.132
+     ]
+    ],
+    [
+     "cam -y front",
+     [
+      3.4385,
+      -3.7321,
+      -2.3804
+     ]
+    ],
+    [
+     "cam top",
+     [
+      -2.3139,
+      -1.3209,
+      -1.4091
+     ]
+    ],
+    [
+     "idler",
+     [
+      -5.2319,
+      2.2565,
+      5.2169
+     ]
+    ]
+   ],
+   "accel": [
+    23.7034,
+    -10.2232,
+    -23.6355
+   ]
+  },
+  {
+   "name": "corner hit 35 g on UB2 alone, dir (-0.67 +0.68 -0.29) (35 g): the camera at its CG",
+   "cls": "crash",
+   "support": "default",
+   "score": 35.0,
+   "pieces": [
+    [
+     "cam +y back",
+     [
+      -2.8972,
+      -1.8913,
+      2.1374
+     ]
+    ],
+    [
+     "cam +y front",
+     [
+      -3.8786,
+      1.3176,
+      2.3865
+     ]
+    ],
+    [
+     "cam -y back",
+     [
+      -2.5335,
+      0.0514,
+      2.1374
+     ]
+    ],
+    [
+     "cam -y front",
+     [
+      -3.4259,
+      3.7354,
+      2.3865
+     ]
+    ],
+    [
+     "cam top",
+     [
+      2.3086,
+      1.3247,
+      1.4127
+     ]
+    ],
+    [
+     "idler",
+     [
+      5.2133,
+      -2.2689,
+      -5.2302
+     ]
+    ]
+   ],
+   "accel": [
+    -23.6189,
+    10.2793,
+    23.6956
+   ]
+  },
+  {
+   "name": "corner hit 35 g on UB4 alone, dir (-0.68 -0.68 -0.29) (35 g): the camera at its CG",
+   "cls": "crash",
+   "support": "default",
+   "score": 35.0,
+   "pieces": [
+    [
+     "cam +y back",
+     [
+      -2.536,
+      0.0497,
+      -2.1352
+     ]
+    ],
+    [
+     "cam +y front",
+     [
+      -3.4292,
+      3.7363,
+      -2.3841
+     ]
+    ],
+    [
+     "cam -y back",
+     [
+      -2.8994,
+      -1.8911,
+      -2.1352
+     ]
+    ],
+    [
+     "cam -y front",
+     [
+      -3.8815,
+      1.321,
+      -2.3841
+     ]
+    ],
+    [
+     "cam top",
+     [
+      2.3105,
+      1.3258,
+      -1.4112
+     ]
+    ],
+    [
+     "idler",
+     [
+      5.2177,
+      -2.2708,
+      5.2249
+     ]
+    ]
+   ],
+   "accel": [
+    -23.6391,
+    10.2881,
+    -23.6717
+   ]
+  },
+  {
+   "name": "corner hit 35 g on UB6 alone, dir (+0.68 -0.67 -0.29) (35 g): the camera at its CG",
+   "cls": "crash",
+   "support": "default",
+   "score": 35.0,
+   "pieces": [
+    [
+     "cam +y back",
+     [
+      2.814,
+      3.4421,
+      -2.1307
+     ]
+    ],
+    [
+     "cam +y front",
+     [
+      3.6619,
+      0.723,
+      -2.379
+     ]
+    ],
+    [
+     "cam -y back",
+     [
+      2.4514,
+      1.5055,
+      -2.1307
+     ]
+    ],
+    [
+     "cam -y front",
+     [
+      3.2106,
+      -1.6872,
+      -2.379
+     ]
+    ],
+    [
+     "cam top",
+     [
+      -1.6761,
+      0.5487,
+      -1.4083
+     ]
+    ],
+    [
+     "idler",
+     [
+      -5.2308,
+      -2.266,
+      5.2139
+     ]
+    ]
+   ],
+   "accel": [
+    23.6984,
+    10.2664,
+    -23.6218
+   ]
+  },
+  {
+   "name": "nod hard stop: SG90 stall 0.18 Nm into the stop + 6 g, the camera at its CG",
+   "cls": "misuse",
+   "support": "default",
+   "score": 0,
+   "pieces": [
+    [
+     "cam +y back",
+     [
+      0.1033,
+      -1.7458,
+      -0.0
+     ]
+    ],
+    [
+     "cam +y front",
+     [
+      0.257,
+      -2.3111,
+      -0.0
+     ]
+    ],
+    [
+     "cam -y back",
+     [
+      0.1033,
+      -1.7458,
+      -0.0
+     ]
+    ],
+    [
+     "cam -y front",
+     [
+      0.257,
+      -2.3111,
+      -0.0
+     ]
+    ],
+    [
+     "cam top",
+     [
+      -0.7207,
+      -2.1139,
+      0.0
+     ]
+    ],
+    [
+     "idler",
+     [
+      0.0,
+      5.1138,
+      0.0
+     ]
+    ]
+   ],
+   "accel": [
+    0.0,
+    -6.0,
+    0.0
+   ]
+  }
+ ],
+ "notes": [
+  "cradle field A ({'camera': 'A', 'paddle': 'A', 'boss': 'A', 'room': 'A'}): held at the horn paddle; the idler boss bears half of each camera load reversed; the camera (45 g, E) at its CG [135.2, 0.0, -8.0] on 5 pieces; 18 system cases (max g per 25 deg cone of the frame's T3 and the 87.6 cm landings) and the SG90 stall",
+  "5 screws: head room and driver path kept out (design.py's screw list)"
+ ],
+ "bumper": null,
+ "drawn_mm3": 3568.3,
+ "env_mm3": 100966.4,
+ "v4": true,
+ "drawn_net_mm3": 3426.5,
+ "room_mm3": 45906.6,
+ "centre": false,
+ "pair": false,
+ "wall_min": 2.6,
+ "ring_min": 2.6,
+ "v5": true,
+ "v6": true,
+ "drawn_room": [
+  {
+   "at": [
+    111.5,
+    8.0,
+    -17.2
+   ],
+   "mm3": 388.2,
+   "room_mm3": 488.2
+  },
+  {
+   "at": [
+    111.5,
+    14.2,
+    18.7
+   ],
+   "mm3": 999.3,
+   "room_mm3": 1426.6
+  },
+  {
+   "at": [
+    132.2,
+    1.2,
+    0.0
+   ],
+   "mm3": 2039.0,
+   "room_mm3": 6177.0
+  }
+ ],
+ "orig_mm3": 5128.7,
+ "ref_mm3": 5352.6,
+ "field": {
+  "code": "A",
+  "axes": {
+   "camera": "A",
+   "paddle": "A",
+   "boss": "A",
+   "room": "A"
+  },
+  "cases": [
+   {
+    "case": "landing one foot UB3 tilt 30",
+    "kind": "landing",
+    "g": 214.3,
+    "d": [
+     -0.5,
+     0.0,
+     -0.866
+    ],
+    "residual_N": 0.0
+   },
+   {
+    "case": "landing one foot UB5 tilt 30",
+    "kind": "landing",
+    "g": 158.6,
+    "d": [
+     0.001,
+     -0.5,
+     -0.866
+    ],
+    "residual_N": 0.0
+   },
+   {
+    "case": "landing one foot UB1 tilt 30",
+    "kind": "landing",
+    "g": 158.6,
+    "d": [
+     0.001,
+     0.5,
+     -0.866
+    ],
+    "residual_N": 0.0
+   },
+   {
+    "case": "landing flat on UB3-UB1-UB5-UB2-UB4-UB6-UB0",
+    "kind": "landing",
+    "g": 138.0,
+    "d": [
+     0.0,
+     0.0,
+     -1.0
+    ],
+    "residual_N": 0.0
+   },
+   {
+    "case": "landing one foot UB7 tilt 30",
+    "kind": "landing",
+    "g": 111.7,
+    "d": [
+     0.5,
+     0.0,
+     -0.866
+    ],
+    "residual_N": 0.0
+   },
+   {
+    "case": "landing corner hit 35 g on UB5 alone, dir (+0.00 -0.92 -0.40)",
+    "kind": "landing",
+    "g": 78.2,
+    "d": [
+     0.002,
+     -0.918,
+     -0.397
+    ],
+    "residual_N": 0.0
+   },
+   {
+    "case": "landing corner hit 35 g on UB1 alone, dir (+0.00 +0.92 -0.40)",
+    "kind": "landing",
+    "g": 77.9,
+    "d": [
+     0.002,
+     0.918,
+     -0.397
+    ],
+    "residual_N": 0.0
+   },
+   {
+    "case": "landing corner hit 35 g on UB3 alone, dir (-0.92 +0.00 -0.40)",
+    "kind": "landing",
+    "g": 74.3,
+    "d": [
+     -0.919,
+     0.001,
+     -0.395
+    ],
+    "residual_N": 0.0
+   },
+   {
+    "case": "landing corner hit 35 g on UB7 alone, dir (+0.94 +0.00 -0.35)",
+    "kind": "landing",
+    "g": 63.7,
+    "d": [
+     0.938,
+     0.001,
+     -0.347
+    ],
+    "residual_N": 0.0
+   },
+   {
+    "case": "crash 35 g dir (+0.00 +0.00 +1.00) on UT0-UT2-UT4-UT6",
+    "kind": "crash",
+    "g": 35.0,
+    "d": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "residual_N": 0.0
+   },
+   {
+    "case": "crash 35 g dir (+0.58 +0.58 -0.58) on UB1-UB5-UB7-UB0-UB6-UB4-UB2-UB3",
+    "kind": "crash",
+    "g": 35.0,
+    "d": [
+     0.577,
+     0.577,
+     -0.577
+    ],
+    "residual_N": 0.0
+   },
+   {
+    "case": "corner hit 35 g on UT0 alone, dir (+0.68 +0.68 +0.29)",
+    "kind": "corner",
+    "g": 35.0,
+    "d": [
+     0.677,
+     0.676,
+     0.292
+    ],
+    "residual_N": 0.0
+   },
+   {
+    "case": "corner hit 35 g on UT2 alone, dir (-0.68 +0.68 +0.29)",
+    "kind": "corner",
+    "g": 35.0,
+    "d": [
+     -0.675,
+     0.677,
+     0.292
+    ],
+    "residual_N": 0.0
+   },
+   {
+    "case": "corner hit 35 g on UT4 alone, dir (-0.68 -0.68 +0.29)",
+    "kind": "corner",
+    "g": 35.0,
+    "d": [
+     -0.676,
+     -0.677,
+     0.293
+    ],
+    "residual_N": 0.0
+   },
+   {
+    "case": "corner hit 35 g on UT6 alone, dir (+0.68 -0.68 +0.29)",
+    "kind": "corner",
+    "g": 35.0,
+    "d": [
+     0.677,
+     -0.675,
+     0.292
+    ],
+    "residual_N": 0.0
+   },
+   {
+    "case": "corner hit 35 g on UB2 alone, dir (-0.67 +0.68 -0.29)",
+    "kind": "corner",
+    "g": 35.0,
+    "d": [
+     -0.675,
+     0.677,
+     -0.294
+    ],
+    "residual_N": 0.0
+   },
+   {
+    "case": "corner hit 35 g on UB4 alone, dir (-0.68 -0.68 -0.29)",
+    "kind": "corner",
+    "g": 35.0,
+    "d": [
+     -0.675,
+     -0.676,
+     -0.294
+    ],
+    "residual_N": 0.0
+   },
+   {
+    "case": "corner hit 35 g on UB6 alone, dir (+0.68 -0.67 -0.29)",
+    "kind": "corner",
+    "g": 35.0,
+    "d": [
+     0.677,
+     -0.675,
+     -0.293
+    ],
+    "residual_N": 0.0
+   }
+  ],
+  "cam_pieces": [
+   "cam +y back",
+   "cam +y front",
+   "cam -y back",
+   "cam -y front",
+   "cam top"
+  ],
+  "cg": [
+   135.25,
+   0.0,
+   -8.0
+  ],
+  "m_cam_g": 45.0
+ }
+}

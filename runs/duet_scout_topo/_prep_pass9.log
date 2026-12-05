@@ -1,0 +1,22 @@
+/usr/local/lib/python3.13/dist-packages/trimesh/triangles.py:302: RuntimeWarning: invalid value encountered in divide
+  center_mass = integrated[1:4] / volume
+system: Scout built in 360 s
+frame: 26 cases in 34 s, worst util 1.008 (euler)
+landing: 21 of 21 cases at 87.6 cm (4.15 m/s) in 42 s, decel 64 to 214 g
+/home/user/nox/.claude/worktrees/agent-a67d740a32fdac20b/duet/tests/landing_model.py:498: RuntimeWarning: invalid value encountered in subtract
+  return np.maximum(0, (r[:, None] >= self.T_d0 - tol).sum(1) - 1)
+slap: tilt20 az180 on UB3-UB1-UB5-UB2-UB4-UB6-UB0 from 22.6 cm (2.11 m/s): peak 1.011 at 33 ms, moment_i CH-HB (v2, F); mean decel 35 g; 19 s
+pod1 {'name': 'motor pod 1', 'cases': 9, 'drawn_mm3': 4896.7, 'env_mm3': 18640.1, 'orig_mm3': 4731.0, 's': 5.3}
+pod2 {'name': 'motor pod 2', 'cases': 9, 'drawn_mm3': 4140.7, 'env_mm3': 12300.5, 'orig_mm3': 4049.5, 's': 3.7}
+core: access 44795 mm3, peak 0.82 GB
+/usr/local/lib/python3.13/dist-packages/trimesh/triangles.py:550: RuntimeWarning: divide by zero encountered in divide
+  inverse_denominator = 1.0 / (dot00 * dot11 - dot01 * dot01)
+/usr/local/lib/python3.13/dist-packages/trimesh/triangles.py:555: RuntimeWarning: invalid value encountered in subtract
+  barycentric[:, 0] = 1 - barycentric[:, 1] - barycentric[:, 2]
+/usr/local/lib/python3.13/dist-packages/trimesh/triangles.py:553: RuntimeWarning: invalid value encountered in multiply
+  barycentric[:, 2] = (dot00 * dot12 - dot01 * dot02) * inverse_denominator
+/usr/local/lib/python3.13/dist-packages/trimesh/triangles.py:554: RuntimeWarning: invalid value encountered in multiply
+  barycentric[:, 1] = (dot11 * dot02 - dot01 * dot12) * inverse_denominator
+core: wall repair done, peak 1.76 GB
+core: exact mirror +0.0 mm3, peak 1.76 GB
+core {'name': 'core', 'cases': 9, 'drawn_mm3': 58973.0, 'env_mm3': 443338.0, 'orig_mm3': 65470.3, 's': 1421.8}

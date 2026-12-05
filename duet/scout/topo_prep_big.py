@@ -132,7 +132,7 @@ def setup(key, name, DS, D, p, cases, keepout, Setup):
         S.support = max(tot, key=tot.get)
         S.notes.append(f"support {S.support} (largest summed socket load over the kept cases)")
         for cs, pcs, score in kept:
-            S.cases.append(dict(name=cs["name"][:90], cls="crash" if cs["kind"] in ("crash", "corner", "landing") else "misuse", support="default",
+            S.cases.append(dict(name=cs["name"][:90], cls="crash" if cs["kind"] in ("crash", "corner", "landing", "slap") else "misuse", support="default",
                                 pieces=[(rg, F) for rg, F in pcs if not (rg == S.support or rg.startswith(S.support + ":"))],
                                 accel=(cs["d"] * cs["g"]).tolist(), score=round(score, 1)))
         return S
@@ -186,7 +186,7 @@ def setup(key, name, DS, D, p, cases, keepout, Setup):
             pieces.append(("pivot", 0.5 * (m_cam + m_cradle) * a))
             per.append((cs, pieces, score))
         for cs, pcs, score in _case_pick(per, CASES_PER_PART):
-            S.cases.append(dict(name=cs["name"][:90], cls="crash" if cs["kind"] in ("crash", "corner", "landing") else "misuse", support="default",
+            S.cases.append(dict(name=cs["name"][:90], cls="crash" if cs["kind"] in ("crash", "corner", "landing", "slap") else "misuse", support="default",
                                 pieces=pcs, accel=(cs["d"] * cs["g"]).tolist(), score=round(score, 1)))
         S.notes.append("held at the boom socket; the truss rods' ends, the servo (with half the camera and cradle) on the saddle, the "
                        "other half on the pivot boss")
@@ -335,7 +335,7 @@ def head_v2(key, D, p, cases, keepout, Setup, orig):
             pieces.append(("journal", half * a))
             per.append((cs, pieces, score))
         for cs, pcs, score in _case_pick(per, CASES_PER_PART):
-            S.cases.append(dict(name=cs["name"][:90], cls="crash" if cs["kind"] in ("crash", "corner", "landing") else "misuse", support="default",
+            S.cases.append(dict(name=cs["name"][:90], cls="crash" if cs["kind"] in ("crash", "corner", "landing", "slap") else "misuse", support="default",
                                 pieces=pcs, accel=(np.asarray(cs["d"]) * cs["g"]).tolist(), score=round(score, 1)))
         S.notes.append("head v2 (mounts.head): held at the boom socket; the truss rods' ends at HL / HR, the SG90 with half the camera, "
                        "cradle and horn on its skin (floor, ear bosses), the other half on the idler's journal; the cradle, camera and "
@@ -560,7 +560,7 @@ def core_setup(DS, D, p, cases, keepout, Setup):
     S.support = max(tot, key=tot.get)
     S.notes.append(f"support {S.support} (largest summed node load over the kept cases); {len(core_nodes)} nodes, {len(held)} held parts")
     for cs, pcs, score in kept:
-        S.cases.append(dict(name=cs["name"][:90], cls="crash" if cs["kind"] in ("crash", "corner", "landing") else "misuse", support="default",
+        S.cases.append(dict(name=cs["name"][:90], cls="crash" if cs["kind"] in ("crash", "corner", "landing", "slap") else "misuse", support="default",
                             pieces=[(rg, F) for rg, F in pcs if rg != S.support], accel=(np.asarray(cs["d"]) * cs["g"]).tolist(),
                             score=round(score, 1)))
     return S
