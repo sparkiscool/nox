@@ -1,0 +1,60 @@
+{
+ "part": "CML",
+ "name": "node CML",
+ "pas": "rq_full26",
+ "tag": "q80",
+ "gen_scale": 0.8,
+ "smoke": false,
+ "h": 1.9,
+ "backend": "direct",
+ "caps": {
+  "min_stage": 3,
+  "max_stage": 5,
+  "hold_stage": 6
+ },
+ "time_limit_s": 17307.0,
+ "gen_cm3": 1.38,
+ "setup_hash": "c370bbb6e7e2",
+ "fmm_path": "skfmm",
+ "factor": "pardiso",
+ "print_down_drone": [
+  0.0,
+  0.0,
+  -1.0
+ ],
+ "status": null,
+ "fail": null,
+ "engine_solid_ok": true,
+ "mass_drawn_g": 14.23,
+ "mass_engine_g": 12.96,
+ "worst_topo": null,
+ "worst_topo_case": null,
+ "worst_drawn": 0.093,
+ "worst_drawn_case": "handling 50 N at the middle of CML-B2 along its +y [x1, limit 1]",
+ "total_s": 72,
+ "peak_gb": 0.80252,
+ "peak_rss_gb": 0.91,
+ "iterations": 0,
+ "layout_stop": "grey",
+ "layout_s": 30,
+ "hurried": false,
+ "gate": {
+  "gate": {
+   "ok": false,
+   "line": "/home/runner/work/nox/nox/duet/overseer/topo_runs/CML/rq_full26_q80/CML.stl FAIL {'bodies_plain': 2, 'bodies_eroded': 1, 'eroded_volumes_mm3': [6268.2], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 1, 'ok': False}"
+  },
+  "wall2": {
+   "ok": false,
+   "line": "/home/runner/work/nox/nox/duet/overseer/topo_runs/CML/rq_full26_q80/CML.stl FAIL {'bodies_plain': 2, 'bodies_eroded': 1, 'eroded_volumes_mm3': [5625.8], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 3, 'ok': False}"
+  }
+ },
+ "print_extent_mm": [
+  45.4,
+  30.1,
+  45.8
+ ],
+ "mass_topo_g": 12.75,
+ "accepted": false,
+ "max_worst": 1.0,
+ "rule": "requirement: worst <= 1.0 on the x 1 / limit loads (the fine-grid rate, topo_rate.py, is the final word)"
+}
