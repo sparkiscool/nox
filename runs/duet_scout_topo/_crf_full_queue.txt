@@ -1,3 +1,5 @@
 # the cradle field's full runs (duet/scout/cradle_full.sh reads this while it runs; one topo_run.py argument line per run)
 cradle --pass crfE2 --time-limit 14400
 cradle --pass crfCE2 --time-limit 14400
+after runs/duet_scout_topo/cradle/crfE2 cradle --pass crfE2 --rebuild-from runs/duet_scout_topo/cradle/crfE2 --set finish=drawn --tag d
+after runs/duet_scout_topo/cradle/crfCE2 cradle --pass crfCE2 --rebuild-from runs/duet_scout_topo/cradle/crfCE2 --set finish=drawn --tag d
