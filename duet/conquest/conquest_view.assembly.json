@@ -11,7 +11,7 @@
    "name": "cage",
    "viewer_group": "cage",
    "group": "cage",
-   "mass_g": 563.0,
+   "mass_g": 399.6,
    "tag": "C/E",
    "material": "carbon",
    "printed": false,
@@ -42,14 +42,14 @@
     ]
    ],
    "mesh": "duet/conquest/layout_wheels/meshes/cage.stl",
-   "note": "6 mm carbon tubes on printed nodes: a band round the props, on top of the wheels.",
+   "note": "6 mm carbon tubes on printed nodes: a band round the props, open where the wheels are.",
    "color": "#2b2b2b"
   },
   {
    "name": "frame tubes",
    "viewer_group": "carbon",
    "group": "carbon",
-   "mass_g": 71.8,
+   "mass_g": 26.7,
    "tag": "C",
    "material": "carbon",
    "printed": false,
@@ -80,14 +80,52 @@
     ]
    ],
    "mesh": "duet/conquest/layout_wheels/meshes/frame.stl",
-   "note": "Carbon spines and spars from the core to the lidar, the stand and the cage.",
+   "note": "Carbon spines from the core to the lidar, the stand and the cage.",
    "color": "#3a3a40"
   },
   {
-   "name": "electronics and core",
+   "name": "core housing",
    "viewer_group": "electronics",
    "group": "electronics",
-   "mass_g": 386.5,
+   "mass_g": 263.9,
+   "tag": "C/E",
+   "material": "petg",
+   "printed": true,
+   "pose": [
+    [
+     1.0,
+     -0.0,
+     0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0,
+     0.0
+    ],
+    [
+     0,
+     0,
+     1,
+     0.0
+    ],
+    [
+     0,
+     0,
+     0,
+     1
+    ]
+   ],
+   "mesh": "duet/conquest/layout_wheels/meshes/core_housing.stl",
+   "note": "Core housing round the hub and the electronics.",
+   "color": "#4a5868"
+  },
+  {
+   "name": "electronics",
+   "viewer_group": "electronics",
+   "group": "electronics",
+   "mass_g": 266.5,
    "tag": "C/E",
    "material": "",
    "printed": false,
@@ -118,8 +156,46 @@
     ]
    ],
    "mesh": "duet/conquest/layout_wheels/meshes/electronics.stl",
-   "note": "Electronics in the middle: FC, ESC, Pi 5, GMSL HAT.",
+   "note": "Electronics: FC, ESC, Pi 5, GMSL HAT.",
    "color": "#2b5d8a"
+  },
+  {
+   "name": "axle",
+   "viewer_group": "carbon",
+   "group": "carbon",
+   "mass_g": 73.8,
+   "tag": "C/E",
+   "material": "carbon",
+   "printed": false,
+   "pose": [
+    [
+     1.0,
+     -0.0,
+     0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0,
+     0.0
+    ],
+    [
+     0,
+     0,
+     1,
+     0.0
+    ],
+    [
+     0,
+     0,
+     0,
+     1
+    ]
+   ],
+   "mesh": "duet/conquest/layout_wheels/meshes/axle.stl",
+   "note": "Through-axle, carbon tube across the core.",
+   "color": "#1e1e22"
   },
   {
    "name": "FS3 lidar",
@@ -201,7 +277,7 @@
    "name": "tilt stand servo",
    "viewer_group": "pods",
    "group": "pods",
-   "mass_g": 45.0,
+   "mass_g": 50.0,
    "tag": "E",
    "material": "",
    "printed": false,
@@ -232,14 +308,90 @@
     ]
    ],
    "mesh": "duet/conquest/layout_wheels/meshes/stand_servo.stl",
-   "note": "Tilt stand servo.",
+   "note": "Tilt stand servo: sets the angle only.",
    "color": "#7a7a90"
+  },
+  {
+   "name": "tilt stand pivot",
+   "viewer_group": "pods",
+   "group": "pods",
+   "mass_g": 40.0,
+   "tag": "E",
+   "material": "petg",
+   "printed": true,
+   "pose": [
+    [
+     1.0,
+     -0.0,
+     0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0,
+     0.0
+    ],
+    [
+     0,
+     0,
+     1,
+     0.0
+    ],
+    [
+     0,
+     0,
+     0,
+     1
+    ]
+   ],
+   "mesh": "duet/conquest/layout_wheels/meshes/stand_bracket.stl",
+   "note": "Stand pivot: shaft, bearings, springs and hard stop.",
+   "color": "#c8c8d0"
+  },
+  {
+   "name": "tilt stand link",
+   "viewer_group": "pods",
+   "group": "pods",
+   "mass_g": 4.0,
+   "tag": "E",
+   "material": "",
+   "printed": false,
+   "pose": [
+    [
+     1.0,
+     -0.0,
+     0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0,
+     0.0
+    ],
+    [
+     0,
+     0,
+     1,
+     0.0
+    ],
+    [
+     0,
+     0,
+     0,
+     1
+    ]
+   ],
+   "mesh": "duet/conquest/layout_wheels/meshes/stand_link.stl",
+   "note": "Slotted link from the servo to the stand's lever.",
+   "color": "#8a8a96"
   },
   {
    "name": "tilt stand legs",
    "viewer_group": "pods",
    "group": "pods",
-   "mass_g": 17.1,
+   "mass_g": 14.5,
    "tag": "C/E",
    "material": "carbon",
    "printed": false,
@@ -277,7 +429,7 @@
    "name": "omni wheel",
    "viewer_group": "pods",
    "group": "pods",
-   "mass_g": 20.0,
+   "mass_g": 25.0,
    "tag": "E",
    "material": "",
    "printed": false,
@@ -308,7 +460,7 @@
     ]
    ],
    "mesh": "duet/conquest/layout_wheels/meshes/omni.stl",
-   "note": "Small omni wheel.",
+   "note": "Omni wheel: rollers round the rim.",
    "color": "#b060c0"
   },
   {
@@ -619,7 +771,7 @@
    "name": "wheel left",
    "viewer_group": "cage",
    "group": "cage",
-   "mass_g": 90.0,
+   "mass_g": 108.9,
    "tag": "E",
    "material": "tpu",
    "printed": true,
@@ -628,19 +780,19 @@
      1.0,
      -0.0,
      0,
-     200.0
+     34.0
     ],
     [
      0.0,
      1.0,
      0,
-     357.0
+     355.0
     ],
     [
      0,
      0,
      1,
-     -75.0
+     -31.5
     ],
     [
      0,
@@ -650,15 +802,15 @@
     ]
    ],
    "mesh": "duet/conquest/layout_wheels/meshes/wheel.stl",
-   "note": "Drive wheel and side bumper, foaming TPU.",
+   "note": "Drive wheel and guard on its side.",
    "color": "#5fae6e"
   },
   {
    "name": "wheel drive left",
    "viewer_group": "pods",
    "group": "pods",
-   "mass_g": 50.0,
-   "tag": "E",
+   "mass_g": 145.0,
+   "tag": "P/E",
    "material": "petg",
    "printed": true,
    "pose": [
@@ -688,52 +840,14 @@
     ]
    ],
    "mesh": "duet/conquest/layout_wheels/meshes/wheel_drive_left.stl",
-   "note": "Fixed axle, hub, gearmotor inside the wheel.",
+   "note": "Gearmotor, spur gears and bearing hub.",
    "color": "#c8c8d0"
-  },
-  {
-   "name": "wheel stop left",
-   "viewer_group": "cage",
-   "group": "cage",
-   "mass_g": 6.0,
-   "tag": "E",
-   "material": "petg",
-   "printed": true,
-   "pose": [
-    [
-     1.0,
-     -0.0,
-     0,
-     200.0
-    ],
-    [
-     0.0,
-     1.0,
-     0,
-     328.0
-    ],
-    [
-     0,
-     0,
-     1,
-     0.0
-    ],
-    [
-     0,
-     0,
-     0,
-     1
-    ]
-   ],
-   "mesh": "duet/conquest/layout_wheels/meshes/wheel_stop.stl",
-   "note": "Wheel stop: a pad on the cage the wheel meets first.",
-   "color": "#ff8c1a"
   },
   {
    "name": "wheel right",
    "viewer_group": "cage",
    "group": "cage",
-   "mass_g": 90.0,
+   "mass_g": 108.9,
    "tag": "E",
    "material": "tpu",
    "printed": true,
@@ -742,19 +856,19 @@
      1.0,
      -0.0,
      0,
-     200.0
+     34.0
     ],
     [
      0.0,
      1.0,
      0,
-     -357.0
+     -355.0
     ],
     [
      0,
      0,
      1,
-     -75.0
+     -31.5
     ],
     [
      0,
@@ -764,15 +878,15 @@
     ]
    ],
    "mesh": "duet/conquest/layout_wheels/meshes/wheel.stl",
-   "note": "Drive wheel and side bumper, foaming TPU.",
+   "note": "Drive wheel and guard on its side.",
    "color": "#5fae6e"
   },
   {
    "name": "wheel drive right",
    "viewer_group": "pods",
    "group": "pods",
-   "mass_g": 50.0,
-   "tag": "E",
+   "mass_g": 145.0,
+   "tag": "P/E",
    "material": "petg",
    "printed": true,
    "pose": [
@@ -802,46 +916,8 @@
     ]
    ],
    "mesh": "duet/conquest/layout_wheels/meshes/wheel_drive_right.stl",
-   "note": "Fixed axle, hub, gearmotor inside the wheel.",
+   "note": "Gearmotor, spur gears and bearing hub.",
    "color": "#c8c8d0"
-  },
-  {
-   "name": "wheel stop right",
-   "viewer_group": "cage",
-   "group": "cage",
-   "mass_g": 6.0,
-   "tag": "E",
-   "material": "petg",
-   "printed": true,
-   "pose": [
-    [
-     -1.0,
-     -0.0,
-     0,
-     200.0
-    ],
-    [
-     0.0,
-     -1.0,
-     0,
-     -328.0
-    ],
-    [
-     0,
-     0,
-     1,
-     0.0
-    ],
-    [
-     0,
-     0,
-     0,
-     1
-    ]
-   ],
-   "mesh": "duet/conquest/layout_wheels/meshes/wheel_stop.stl",
-   "note": "Wheel stop: a pad on the cage the wheel meets first.",
-   "color": "#ff8c1a"
   }
  ],
  "props": [
@@ -906,6 +982,6 @@
    "motor": "motor 4"
   }
  ],
- "mass_total_g": 2570.0,
+ "mass_total_g": 2846.4,
  "note": "Basic shapes: layout only, no part designed yet (duet/conquest/layout_wheels/NOTES.md)."
 }
