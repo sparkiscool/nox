@@ -1,0 +1,36 @@
+{
+ "smoke": "duet/overseer/topo_runs/B1/rr_skin_smoke_s3",
+ "h": 2.25,
+ "gen_cm3": 5.59,
+ "cases": 10,
+ "caps": {
+  "min_stage": 3,
+  "max_stage": 3,
+  "hold_stage": 3
+ },
+ "s_per_it_coarse_M": 0.9,
+ "s_per_it_fine_M": 73.6,
+ "layouts": [
+  {
+   "stop": "beta_stop",
+   "its": 41,
+   "beta": 4,
+   "s": 36
+  },
+  {
+   "stop": "grey",
+   "its": 12,
+   "beta": 32,
+   "s": 827
+  }
+ ],
+ "build_s_M": 412,
+ "smoke_total_s_M": 1275,
+ "peak_gb_M": 0.731896,
+ "start_when_free_gb": 1.84,
+ "full_run_wall_s_E": [
+  1791,
+  3389
+ ],
+ "basis": "coarse 60 to 90 its, the run's grid 18 to 24 its (--budget 3,5,6), the smoke's build; high x 1.5 for a busy box"
+}

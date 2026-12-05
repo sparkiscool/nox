@@ -1,0 +1,2559 @@
+{
+ "what": "v2 bumper face spec (bumper research pick, 4 Dec): one full uncut TPU dome or foot per bumpered node on a raised PCTG face beside the socket collars. The node workers draw the face, cup, lip, inserts' bosses and (Scout) the washer ring on their nodes; duet/bumpers draws the domes, feet and plates. Frame per node: origin the node centre, z the bumper axis (axis_world, away from the drone), x local_x_world. Tags: C drawn, E estimate.",
+ "face": {
+  "change": "v2 of this spec (after 5fb2346d): the cup with a lip became a 45 deg dish. A TPU plug under a lip leaves the dome's base overhanging flat over the bed (supports under TPU); the dish lets the dome print crown up on its own flat bottom with every underside at 45 deg, and its cone in the dish's cone takes side hits. z_f, the inserts and the Scout washer ring are unchanged.",
+  "z_f": "the floor's height over the node centre along the axis (C, per node): the dome's flat bottom sits on it",
+  "z_b": "the face edge's top, z_f + 2.0 (C)",
+  "dish": {
+   "floor_r": {
+    "scout": 6.5,
+    "overseer": 9.2
+   },
+   "rise": 2.0,
+   "face_r": {
+    "scout": 8.5,
+    "overseer": 11.2
+   },
+   "profile": "flat floor r <= floor_r at z_f, then a 45 deg cone up and out to face_r at z_b, then the pedestal's side straight down 1.0 and a 45 deg cone in to the node body (C); no lip"
+  },
+  "pedestal": "it may merge with the hub and the collars' tops (more wall there is welcome) but never past a socket's mouth or over a vent's exit; nothing of the node above the dome's underside (flat to floor_r, then 45 deg up and out) inside dome_keep_out (C)",
+  "clear": "outside the face the dome's 45 deg underside is at least 0.5 over every collar (today's walls on top nodes, wall 3.0 and depth x 1.5 on bottom nodes) inside its footprint; inside the face the floor is at least 2.0 over every bore; no dome is ever cut (C)"
+ },
+ "insert": {
+  "part": "Ruthex M3 x 5.7 brass heat-set (on hand, nox/parts-list.md, P)",
+  "pilot_d": 4.0,
+  "pilot_depth": 7.0,
+  "top": "flush with the cup floor z_f",
+  "boss_wall": 3.0,
+  "rule": "3.0 of PCTG round the pilot to every surface and every socket bore (Hard rule: boss wall >= 3)"
+ },
+ "floor_over_bores": 2.0,
+ "choice": "z_f works with today's socket starts. lowest_if_sockets_move gives the face the dome alone needs and the socket starts (bore start from the node centre, along the socket) that must move out for the insert's 3.0 wall: the node worker picks either per node (or between); every mm lower is a mm less proud (crown = z_b + H). Tell duet/bumpers (main) which z_f each node got.",
+ "scout": {
+  "retention": "one M3 x 8 button head (ISO 7380) on the axis through an M3 x 12 x 1 steel washer (CHECK on hand) on a solid TPU shelf 2.4 thick; the washer lands on a PCTG ring on the floor (the stop), squeezing the shelf 0.2; release when the washer punches the shelf: 4 MPa x pi x 12 x 2.4 = 362 N (E, range 3 to 6 MPa: 271 to 543 N; target 250 to 455 N, design 350 N); insert about 910 N (E), the dome goes first",
+  "chosen_by_scout_worker": {
+   "T0": 1.5,
+   "T2": 1.5,
+   "T4": 1.5,
+   "T6": 1.5,
+   "B0": 3.25,
+   "B2": 3.25,
+   "B3": 3.25,
+   "B4": 3.25,
+   "B6": 3.25,
+   "B7": 3.25,
+   "B1": 3.75,
+   "B5": 3.75,
+   "note": "their z_f (message, 4 Dec): the first spec's lowest, all at or over this spec's lowest, so they stand"
+  },
+  "washer_ring": {
+   "od": 8.0,
+   "bore": 4.0,
+   "height_over_floor": 2.2,
+   "note": "PCTG ring on the cup floor round the insert (the insert goes in through its \u00d84.0 bore); its wall 2.0 carries only the clamp, the insert's 3.0 wall is under the floor (C)"
+  },
+  "nodes": [
+   {
+    "node": "T0",
+    "centre_world": [
+     146.0,
+     146.0,
+     40.0
+    ],
+    "axis_world": [
+     0.5793,
+     0.5793,
+     0.5735
+    ],
+    "local_x_world": [
+     0.7867,
+     -0.2133,
+     -0.5793
+    ],
+    "z_f": 6.75,
+    "z_b": 8.75,
+    "set_by": "the insert pilot's 3.0 wall to the socket bores",
+    "inserts": {
+     "count": 1,
+     "local_xy": [
+      [
+       0.0,
+       0.0
+      ]
+     ],
+     "top_world": [
+      [
+       149.91,
+       149.91,
+       43.871
+      ]
+     ]
+    },
+    "lowest_if_sockets_move": {
+     "z_f": 0.0,
+     "z_b": 2.0,
+     "inserts_local": [
+      [
+       0.0,
+       0.0
+      ]
+     ],
+     "sockets_to_move": [
+      {
+       "socket": 0,
+       "dir_world": [
+        -0.692,
+        -0.722,
+        -0.0
+       ],
+       "bore": 3.2,
+       "stop_now": 7.51,
+       "stop_needed": 11.01
+      },
+      {
+       "socket": 2,
+       "dir_world": [
+        0.057,
+        -0.829,
+        -0.556
+       ],
+       "bore": 3.2,
+       "stop_now": 9.3,
+       "stop_needed": 10.3
+      },
+      {
+       "socket": 3,
+       "dir_world": [
+        -0.121,
+        -0.121,
+        -0.985
+       ],
+       "bore": 3.2,
+       "stop_now": 6.89,
+       "stop_needed": 9.39
+      },
+      {
+       "socket": 4,
+       "dir_world": [
+        -0.828,
+        -0.068,
+        -0.556
+       ],
+       "bore": 3.2,
+       "stop_now": 9.28,
+       "stop_needed": 11.28
+      }
+     ]
+    },
+    "z_b_needed_by_dome": -1.26,
+    "z_f_needed_by_floor": -1.75,
+    "dome_keep_out": {
+     "r": 16.1,
+     "z": [
+      8.75,
+      22.25
+     ]
+    },
+    "crown_over_centre": 21.75,
+    "crown_now": 13.64,
+    "prouder_by": 8.11,
+    "crown_if_lowest": 15.0,
+    "prouder_by_if_lowest": 1.36
+   },
+   {
+    "node": "T2",
+    "centre_world": [
+     -146.0,
+     146.0,
+     40.0
+    ],
+    "axis_world": [
+     -0.5793,
+     0.5793,
+     0.5735
+    ],
+    "local_x_world": [
+     0.7867,
+     0.2133,
+     0.5793
+    ],
+    "z_f": 6.75,
+    "z_b": 8.75,
+    "set_by": "the insert pilot's 3.0 wall to the socket bores",
+    "inserts": {
+     "count": 1,
+     "local_xy": [
+      [
+       0.0,
+       0.0
+      ]
+     ],
+     "top_world": [
+      [
+       -149.91,
+       149.91,
+       43.871
+      ]
+     ]
+    },
+    "lowest_if_sockets_move": {
+     "z_f": 0.0,
+     "z_b": 2.0,
+     "inserts_local": [
+      [
+       0.0,
+       0.0
+      ]
+     ],
+     "sockets_to_move": [
+      {
+       "socket": 0,
+       "dir_world": [
+        0.721,
+        -0.693,
+        0.0
+       ],
+       "bore": 3.2,
+       "stop_now": 7.51,
+       "stop_needed": 11.01
+      },
+      {
+       "socket": 3,
+       "dir_world": [
+        0.828,
+        -0.068,
+        -0.556
+       ],
+       "bore": 3.2,
+       "stop_now": 9.28,
+       "stop_needed": 11.28
+      },
+      {
+       "socket": 4,
+       "dir_world": [
+        0.121,
+        -0.121,
+        -0.985
+       ],
+       "bore": 3.2,
+       "stop_now": 6.89,
+       "stop_needed": 9.39
+      },
+      {
+       "socket": 5,
+       "dir_world": [
+        0.068,
+        -0.828,
+        -0.556
+       ],
+       "bore": 3.2,
+       "stop_now": 9.28,
+       "stop_needed": 11.28
+      }
+     ]
+    },
+    "z_b_needed_by_dome": -1.26,
+    "z_f_needed_by_floor": -1.75,
+    "dome_keep_out": {
+     "r": 16.1,
+     "z": [
+      8.75,
+      22.25
+     ]
+    },
+    "crown_over_centre": 21.75,
+    "crown_now": 13.64,
+    "prouder_by": 8.11,
+    "crown_if_lowest": 15.0,
+    "prouder_by_if_lowest": 1.36
+   },
+   {
+    "node": "T4",
+    "centre_world": [
+     -146.0,
+     -146.0,
+     40.0
+    ],
+    "axis_world": [
+     -0.5793,
+     -0.5793,
+     0.5735
+    ],
+    "local_x_world": [
+     0.7867,
+     -0.2133,
+     0.5793
+    ],
+    "z_f": 6.75,
+    "z_b": 8.75,
+    "set_by": "the insert pilot's 3.0 wall to the socket bores",
+    "inserts": {
+     "count": 1,
+     "local_xy": [
+      [
+       0.0,
+       0.0
+      ]
+     ],
+     "top_world": [
+      [
+       -149.91,
+       -149.91,
+       43.871
+      ]
+     ]
+    },
+    "lowest_if_sockets_move": {
+     "z_f": 0.0,
+     "z_b": 2.0,
+     "inserts_local": [
+      [
+       0.0,
+       0.0
+      ]
+     ],
+     "sockets_to_move": [
+      {
+       "socket": 0,
+       "dir_world": [
+        0.721,
+        0.693,
+        0.0
+       ],
+       "bore": 3.2,
+       "stop_now": 7.51,
+       "stop_needed": 11.01
+      },
+      {
+       "socket": 3,
+       "dir_world": [
+        0.068,
+        0.828,
+        -0.556
+       ],
+       "bore": 3.2,
+       "stop_now": 9.28,
+       "stop_needed": 11.28
+      },
+      {
+       "socket": 4,
+       "dir_world": [
+        0.121,
+        0.121,
+        -0.985
+       ],
+       "bore": 3.2,
+       "stop_now": 6.89,
+       "stop_needed": 9.39
+      },
+      {
+       "socket": 5,
+       "dir_world": [
+        0.828,
+        0.068,
+        -0.556
+       ],
+       "bore": 3.2,
+       "stop_now": 9.28,
+       "stop_needed": 11.28
+      }
+     ]
+    },
+    "z_b_needed_by_dome": -1.26,
+    "z_f_needed_by_floor": -1.75,
+    "dome_keep_out": {
+     "r": 16.1,
+     "z": [
+      8.75,
+      22.25
+     ]
+    },
+    "crown_over_centre": 21.75,
+    "crown_now": 13.64,
+    "prouder_by": 8.11,
+    "crown_if_lowest": 15.0,
+    "prouder_by_if_lowest": 1.36
+   },
+   {
+    "node": "T6",
+    "centre_world": [
+     146.0,
+     -146.0,
+     40.0
+    ],
+    "axis_world": [
+     0.5793,
+     -0.5793,
+     0.5735
+    ],
+    "local_x_world": [
+     0.7867,
+     0.2133,
+     -0.5793
+    ],
+    "z_f": 6.75,
+    "z_b": 8.75,
+    "set_by": "the insert pilot's 3.0 wall to the socket bores",
+    "inserts": {
+     "count": 1,
+     "local_xy": [
+      [
+       0.0,
+       0.0
+      ]
+     ],
+     "top_world": [
+      [
+       149.91,
+       -149.91,
+       43.871
+      ]
+     ]
+    },
+    "lowest_if_sockets_move": {
+     "z_f": 0.0,
+     "z_b": 2.0,
+     "inserts_local": [
+      [
+       0.0,
+       0.0
+      ]
+     ],
+     "sockets_to_move": [
+      {
+       "socket": 0,
+       "dir_world": [
+        -0.692,
+        0.722,
+        -0.0
+       ],
+       "bore": 3.2,
+       "stop_now": 7.51,
+       "stop_needed": 11.01
+      },
+      {
+       "socket": 3,
+       "dir_world": [
+        -0.828,
+        0.068,
+        -0.556
+       ],
+       "bore": 3.2,
+       "stop_now": 9.28,
+       "stop_needed": 11.28
+      },
+      {
+       "socket": 4,
+       "dir_world": [
+        -0.121,
+        0.121,
+        -0.985
+       ],
+       "bore": 3.2,
+       "stop_now": 6.89,
+       "stop_needed": 9.39
+      },
+      {
+       "socket": 5,
+       "dir_world": [
+        0.057,
+        0.829,
+        -0.556
+       ],
+       "bore": 3.2,
+       "stop_now": 9.3,
+       "stop_needed": 10.3
+      }
+     ]
+    },
+    "z_b_needed_by_dome": -1.26,
+    "z_f_needed_by_floor": -1.75,
+    "dome_keep_out": {
+     "r": 16.1,
+     "z": [
+      8.75,
+      22.25
+     ]
+    },
+    "crown_over_centre": 21.75,
+    "crown_now": 13.64,
+    "prouder_by": 8.11,
+    "crown_if_lowest": 15.0,
+    "prouder_by_if_lowest": 1.36
+   },
+   {
+    "node": "B0",
+    "centre_world": [
+     134.0,
+     134.0,
+     -58.0
+    ],
+    "axis_world": [
+     0.183,
+     0.183,
+     -0.9659
+    ],
+    "local_x_world": [
+     0.017,
+     -0.983,
+     -0.183
+    ],
+    "z_f": 9.25,
+    "z_b": 11.25,
+    "set_by": "the insert pilot's 3.0 wall to the socket bores",
+    "inserts": {
+     "count": 1,
+     "local_xy": [
+      [
+       0.0,
+       0.0
+      ]
+     ],
+     "top_world": [
+      [
+       135.693,
+       135.693,
+       -66.935
+      ]
+     ]
+    },
+    "lowest_if_sockets_move": {
+     "z_f": 2.75,
+     "z_b": 4.75,
+     "inserts_local": [
+      [
+       0.0,
+       0.0
+      ]
+     ],
+     "sockets_to_move": [
+      {
+       "socket": 0,
+       "dir_world": [
+        0.121,
+        0.121,
+        0.985
+       ],
+       "bore": 3.2,
+       "stop_now": 5.61,
+       "stop_needed": 10.36
+      },
+      {
+       "socket": 1,
+       "dir_world": [
+        -1.0,
+        -0.0,
+        -0.0
+       ],
+       "bore": 3.2,
+       "stop_now": 6.51,
+       "stop_needed": 6.76
+      },
+      {
+       "socket": 2,
+       "dir_world": [
+        0.162,
+        -0.987,
+        0.0
+       ],
+       "bore": 3.2,
+       "stop_now": 5.99,
+       "stop_needed": 6.74
+      },
+      {
+       "socket": 3,
+       "dir_world": [
+        -0.601,
+        -0.601,
+        0.527
+       ],
+       "bore": 3.2,
+       "stop_now": 6.51,
+       "stop_needed": 9.26
+      }
+     ]
+    },
+    "z_b_needed_by_dome": 3.74,
+    "z_f_needed_by_floor": 2.63,
+    "dome_keep_out": {
+     "r": 18.7,
+     "z": [
+      11.25,
+      26.75
+     ]
+    },
+    "crown_over_centre": 26.25,
+    "crown_now": 16.64,
+    "prouder_by": 9.61,
+    "crown_if_lowest": 19.75,
+    "prouder_by_if_lowest": 3.11
+   },
+   {
+    "node": "B1",
+    "centre_world": [
+     0.0,
+     134.0,
+     -58.0
+    ],
+    "axis_world": [
+     0.0,
+     0.2588,
+     -0.9659
+    ],
+    "local_x_world": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "z_f": 6.75,
+    "z_b": 8.75,
+    "set_by": "the insert pilot's 3.0 wall to the socket bores",
+    "inserts": {
+     "count": 1,
+     "local_xy": [
+      [
+       0.0,
+       0.0
+      ]
+     ],
+     "top_world": [
+      [
+       0.0,
+       135.747,
+       -64.52
+      ]
+     ]
+    },
+    "lowest_if_sockets_move": {
+     "z_f": 3.0,
+     "z_b": 5.0,
+     "inserts_local": [
+      [
+       0.0,
+       0.0
+      ]
+     ],
+     "sockets_to_move": [
+      {
+       "socket": 0,
+       "dir_world": [
+        0.0,
+        0.122,
+        0.993
+       ],
+       "bore": 3.2,
+       "stop_now": 6.85,
+       "stop_needed": 10.35
+      },
+      {
+       "socket": 7,
+       "dir_world": [
+        0.0,
+        -0.945,
+        0.326
+       ],
+       "bore": 6.2,
+       "stop_now": 9.35,
+       "stop_needed": 9.85
+      }
+     ]
+    },
+    "z_b_needed_by_dome": 4.84,
+    "z_f_needed_by_floor": -2.19,
+    "dome_keep_out": {
+     "r": 18.7,
+     "z": [
+      8.75,
+      24.25
+     ]
+    },
+    "crown_over_centre": 23.75,
+    "crown_now": 16.79,
+    "prouder_by": 6.96,
+    "crown_if_lowest": 20.0,
+    "prouder_by_if_lowest": 3.21
+   },
+   {
+    "node": "B2",
+    "centre_world": [
+     -134.0,
+     134.0,
+     -58.0
+    ],
+    "axis_world": [
+     -0.183,
+     0.183,
+     -0.9659
+    ],
+    "local_x_world": [
+     0.017,
+     0.983,
+     0.183
+    ],
+    "z_f": 8.25,
+    "z_b": 10.25,
+    "set_by": "the insert pilot's 3.0 wall to the socket bores",
+    "inserts": {
+     "count": 1,
+     "local_xy": [
+      [
+       0.0,
+       0.0
+      ]
+     ],
+     "top_world": [
+      [
+       -135.51,
+       135.51,
+       -65.969
+      ]
+     ]
+    },
+    "lowest_if_sockets_move": {
+     "z_f": 2.5,
+     "z_b": 4.5,
+     "inserts_local": [
+      [
+       0.0,
+       0.0
+      ]
+     ],
+     "sockets_to_move": [
+      {
+       "socket": 0,
+       "dir_world": [
+        1.0,
+        -0.0,
+        -0.0
+       ],
+       "bore": 3.2,
+       "stop_now": 6.5,
+       "stop_needed": 6.75
+      },
+      {
+       "socket": 1,
+       "dir_world": [
+        -0.121,
+        0.121,
+        0.985
+       ],
+       "bore": 3.2,
+       "stop_now": 5.61,
+       "stop_needed": 10.61
+      },
+      {
+       "socket": 2,
+       "dir_world": [
+        0.0,
+        -1.0,
+        -0.0
+       ],
+       "bore": 3.2,
+       "stop_now": 6.5,
+       "stop_needed": 6.75
+      },
+      {
+       "socket": 3,
+       "dir_world": [
+        0.6,
+        -0.6,
+        0.529
+       ],
+       "bore": 3.2,
+       "stop_now": 6.5,
+       "stop_needed": 9.25
+      }
+     ]
+    },
+    "z_b_needed_by_dome": 3.34,
+    "z_f_needed_by_floor": 2.29,
+    "dome_keep_out": {
+     "r": 18.7,
+     "z": [
+      10.25,
+      25.75
+     ]
+    },
+    "crown_over_centre": 25.25,
+    "crown_now": 16.64,
+    "prouder_by": 8.61,
+    "crown_if_lowest": 19.5,
+    "prouder_by_if_lowest": 2.86
+   },
+   {
+    "node": "B3",
+    "centre_world": [
+     -134.0,
+     0.0,
+     -58.0
+    ],
+    "axis_world": [
+     -0.2588,
+     0.0,
+     -0.9659
+    ],
+    "local_x_world": [
+     -0.9659,
+     0.0,
+     0.2588
+    ],
+    "z_f": 4.75,
+    "z_b": 6.75,
+    "set_by": "the insert pilot's 3.0 wall to the socket bores",
+    "inserts": {
+     "count": 1,
+     "local_xy": [
+      [
+       0.0,
+       0.0
+      ]
+     ],
+     "top_world": [
+      [
+       -135.229,
+       0.0,
+       -62.588
+      ]
+     ]
+    },
+    "lowest_if_sockets_move": {
+     "z_f": 3.0,
+     "z_b": 5.0,
+     "inserts_local": [
+      [
+       0.0,
+       0.0
+      ]
+     ],
+     "sockets_to_move": [
+      {
+       "socket": 0,
+       "dir_world": [
+        -0.122,
+        0.0,
+        0.993
+       ],
+       "bore": 3.2,
+       "stop_now": 8.75,
+       "stop_needed": 10.25
+      }
+     ]
+    },
+    "z_b_needed_by_dome": 4.84,
+    "z_f_needed_by_floor": -2.19,
+    "dome_keep_out": {
+     "r": 18.7,
+     "z": [
+      6.75,
+      22.25
+     ]
+    },
+    "crown_over_centre": 21.75,
+    "crown_now": 16.75,
+    "prouder_by": 5.0,
+    "crown_if_lowest": 20.0,
+    "prouder_by_if_lowest": 3.25
+   },
+   {
+    "node": "B4",
+    "centre_world": [
+     -134.0,
+     -134.0,
+     -58.0
+    ],
+    "axis_world": [
+     -0.183,
+     -0.183,
+     -0.9659
+    ],
+    "local_x_world": [
+     0.017,
+     -0.983,
+     0.183
+    ],
+    "z_f": 8.25,
+    "z_b": 10.25,
+    "set_by": "the insert pilot's 3.0 wall to the socket bores",
+    "inserts": {
+     "count": 1,
+     "local_xy": [
+      [
+       0.0,
+       0.0
+      ]
+     ],
+     "top_world": [
+      [
+       -135.51,
+       -135.51,
+       -65.969
+      ]
+     ]
+    },
+    "lowest_if_sockets_move": {
+     "z_f": 2.5,
+     "z_b": 4.5,
+     "inserts_local": [
+      [
+       0.0,
+       0.0
+      ]
+     ],
+     "sockets_to_move": [
+      {
+       "socket": 0,
+       "dir_world": [
+        0.0,
+        1.0,
+        -0.0
+       ],
+       "bore": 3.2,
+       "stop_now": 6.5,
+       "stop_needed": 6.75
+      },
+      {
+       "socket": 1,
+       "dir_world": [
+        -0.121,
+        -0.121,
+        0.985
+       ],
+       "bore": 3.2,
+       "stop_now": 5.61,
+       "stop_needed": 10.61
+      },
+      {
+       "socket": 2,
+       "dir_world": [
+        1.0,
+        0.0,
+        -0.0
+       ],
+       "bore": 3.2,
+       "stop_now": 6.5,
+       "stop_needed": 6.75
+      },
+      {
+       "socket": 3,
+       "dir_world": [
+        0.6,
+        0.6,
+        0.529
+       ],
+       "bore": 3.2,
+       "stop_now": 6.5,
+       "stop_needed": 9.25
+      }
+     ]
+    },
+    "z_b_needed_by_dome": 3.34,
+    "z_f_needed_by_floor": 2.29,
+    "dome_keep_out": {
+     "r": 18.7,
+     "z": [
+      10.25,
+      25.75
+     ]
+    },
+    "crown_over_centre": 25.25,
+    "crown_now": 16.64,
+    "prouder_by": 8.61,
+    "crown_if_lowest": 19.5,
+    "prouder_by_if_lowest": 2.86
+   },
+   {
+    "node": "B5",
+    "centre_world": [
+     0.0,
+     -134.0,
+     -58.0
+    ],
+    "axis_world": [
+     0.0,
+     -0.2588,
+     -0.9659
+    ],
+    "local_x_world": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "z_f": 6.75,
+    "z_b": 8.75,
+    "set_by": "the insert pilot's 3.0 wall to the socket bores",
+    "inserts": {
+     "count": 1,
+     "local_xy": [
+      [
+       0.0,
+       0.0
+      ]
+     ],
+     "top_world": [
+      [
+       0.0,
+       -135.747,
+       -64.52
+      ]
+     ]
+    },
+    "lowest_if_sockets_move": {
+     "z_f": 3.0,
+     "z_b": 5.0,
+     "inserts_local": [
+      [
+       0.0,
+       0.0
+      ]
+     ],
+     "sockets_to_move": [
+      {
+       "socket": 0,
+       "dir_world": [
+        0.0,
+        -0.122,
+        0.993
+       ],
+       "bore": 3.2,
+       "stop_now": 6.85,
+       "stop_needed": 10.35
+      },
+      {
+       "socket": 7,
+       "dir_world": [
+        0.0,
+        0.945,
+        0.326
+       ],
+       "bore": 6.2,
+       "stop_now": 9.35,
+       "stop_needed": 9.85
+      }
+     ]
+    },
+    "z_b_needed_by_dome": 4.84,
+    "z_f_needed_by_floor": -2.19,
+    "dome_keep_out": {
+     "r": 18.7,
+     "z": [
+      8.75,
+      24.25
+     ]
+    },
+    "crown_over_centre": 23.75,
+    "crown_now": 16.79,
+    "prouder_by": 6.96,
+    "crown_if_lowest": 20.0,
+    "prouder_by_if_lowest": 3.21
+   },
+   {
+    "node": "B6",
+    "centre_world": [
+     134.0,
+     -134.0,
+     -58.0
+    ],
+    "axis_world": [
+     0.183,
+     -0.183,
+     -0.9659
+    ],
+    "local_x_world": [
+     0.017,
+     0.983,
+     -0.183
+    ],
+    "z_f": 9.25,
+    "z_b": 11.25,
+    "set_by": "the insert pilot's 3.0 wall to the socket bores",
+    "inserts": {
+     "count": 1,
+     "local_xy": [
+      [
+       0.0,
+       0.0
+      ]
+     ],
+     "top_world": [
+      [
+       135.693,
+       -135.693,
+       -66.935
+      ]
+     ]
+    },
+    "lowest_if_sockets_move": {
+     "z_f": 2.75,
+     "z_b": 4.75,
+     "inserts_local": [
+      [
+       0.0,
+       0.0
+      ]
+     ],
+     "sockets_to_move": [
+      {
+       "socket": 0,
+       "dir_world": [
+        -1.0,
+        0.0,
+        -0.0
+       ],
+       "bore": 3.2,
+       "stop_now": 6.51,
+       "stop_needed": 6.76
+      },
+      {
+       "socket": 1,
+       "dir_world": [
+        0.121,
+        -0.121,
+        0.985
+       ],
+       "bore": 3.2,
+       "stop_now": 5.61,
+       "stop_needed": 10.36
+      },
+      {
+       "socket": 2,
+       "dir_world": [
+        0.162,
+        0.987,
+        0.0
+       ],
+       "bore": 3.2,
+       "stop_now": 5.99,
+       "stop_needed": 6.74
+      },
+      {
+       "socket": 3,
+       "dir_world": [
+        -0.601,
+        0.601,
+        0.527
+       ],
+       "bore": 3.2,
+       "stop_now": 6.51,
+       "stop_needed": 9.26
+      }
+     ]
+    },
+    "z_b_needed_by_dome": 3.74,
+    "z_f_needed_by_floor": 2.63,
+    "dome_keep_out": {
+     "r": 18.7,
+     "z": [
+      11.25,
+      26.75
+     ]
+    },
+    "crown_over_centre": 26.25,
+    "crown_now": 16.64,
+    "prouder_by": 9.61,
+    "crown_if_lowest": 19.75,
+    "prouder_by_if_lowest": 3.11
+   },
+   {
+    "node": "B7",
+    "centre_world": [
+     156.0,
+     0.0,
+     -58.0
+    ],
+    "axis_world": [
+     0.2588,
+     0.0,
+     -0.9659
+    ],
+    "local_x_world": [
+     -0.9659,
+     0.0,
+     -0.2588
+    ],
+    "z_f": 3.5,
+    "z_b": 5.5,
+    "set_by": "the insert pilot's 3.0 wall to the socket bores",
+    "inserts": {
+     "count": 1,
+     "local_xy": [
+      [
+       0.0,
+       0.0
+      ]
+     ],
+     "top_world": [
+      [
+       156.906,
+       0.0,
+       -61.381
+      ]
+     ]
+    },
+    "lowest_if_sockets_move": {
+     "z_f": 2.5,
+     "z_b": 4.5,
+     "inserts_local": [
+      [
+       0.0,
+       0.0
+      ]
+     ],
+     "sockets_to_move": [
+      {
+       "socket": 4,
+       "dir_world": [
+        -0.682,
+        0.584,
+        0.441
+       ],
+       "bore": 3.2,
+       "stop_now": 8.12,
+       "stop_needed": 8.37
+      },
+      {
+       "socket": 5,
+       "dir_world": [
+        -0.682,
+        -0.584,
+        0.441
+       ],
+       "bore": 3.2,
+       "stop_now": 8.12,
+       "stop_needed": 8.37
+      }
+     ]
+    },
+    "z_b_needed_by_dome": 4.29,
+    "z_f_needed_by_floor": -1.96,
+    "dome_keep_out": {
+     "r": 18.7,
+     "z": [
+      5.5,
+      21.0
+     ]
+    },
+    "crown_over_centre": 20.5,
+    "crown_now": 16.72,
+    "prouder_by": 3.78,
+    "crown_if_lowest": 19.5,
+    "prouder_by_if_lowest": 2.78
+   }
+  ]
+ },
+ "overseer": {
+  "retention": "two M3 x 12 button heads (ISO 7380) at +-5.0 on every node (one dome for all) through a printed PCTG stadium plate 21 x 11 x 2.4 (radius 5.5 round each screw) with two \u00d87.4 bosses 3.8 long under it; the plate lies on a solid TPU shelf 4.0 thick in a stadium pocket, the bosses go down through the shelf and land on the floor (the stop, PCTG on PCTG, the shelf squeezed 0.2); the cover printed over the plate after a pause at 6.4 captures it (dome and plate are one part); release when the shelf under the plate rim punches out: 796 N at 4 MPa (E, 3 to 6 MPa: 597 to 1195 N; target 700 to 910 N, design 800 N); plate bending about 25 MPa at the release (E); two inserts about 1820 N (E). The face (dish, floor, inserts at +-5.0) is unchanged from the first v2 spec (C)",
+  "plate": {
+   "shape": "stadium, radius 5.5 round each screw at +-5.0 (21 x 11)",
+   "t": 2.4,
+   "bosses": "2 x \u00d87.4 x 3.8 under it",
+   "holes": "2 x \u00d83.4 at +-5.0",
+   "on": "a solid TPU shelf 4.0 over the floor; the bosses land on the floor",
+   "material": "PCTG, 100 %",
+   "file": "duet/bumpers/print_v2/overseer/overseer_plate_pctg.stl"
+  },
+  "nodes": [
+   {
+    "node": "T0",
+    "centre_world": [
+     350.0,
+     117.511,
+     37.0
+    ],
+    "axis_world": [
+     0.6703,
+     0.2251,
+     0.7071
+    ],
+    "local_x_world": [
+     0.7368,
+     -0.0884,
+     -0.6703
+    ],
+    "z_f": 4.25,
+    "z_b": 6.25,
+    "set_by": "the insert pilot's 3.0 wall to the socket bores",
+    "inserts": {
+     "count": 2,
+     "local_xy": [
+      [
+       0.0,
+       5.0
+      ],
+      [
+       -0.0,
+       -5.0
+      ]
+     ],
+     "top_world": [
+      [
+       352.407,
+       123.319,
+       38.88
+      ],
+      [
+       353.291,
+       113.616,
+       41.131
+      ]
+     ]
+    },
+    "lowest_if_sockets_move": {
+     "z_f": 0.25,
+     "z_b": 2.25,
+     "inserts_local": [
+      [
+       0.0,
+       5.0
+      ],
+      [
+       -0.0,
+       -5.0
+      ]
+     ],
+     "sockets_to_move": [
+      {
+       "socket": 1,
+       "dir_world": [
+        -0.948,
+        -0.318,
+        -0.0
+       ],
+       "bore": 3.2,
+       "stop_now": 8.47,
+       "stop_needed": 8.97
+      },
+      {
+       "socket": 3,
+       "dir_world": [
+        -0.004,
+        -0.597,
+        -0.802
+       ],
+       "bore": 3.2,
+       "stop_now": 9.19,
+       "stop_needed": 11.19
+      },
+      {
+       "socket": 5,
+       "dir_world": [
+        -0.562,
+        -0.805,
+        -0.189
+       ],
+       "bore": 3.2,
+       "stop_now": 11.74,
+       "stop_needed": 14.49
+      },
+      {
+       "socket": 6,
+       "dir_world": [
+        -0.556,
+        -0.587,
+        -0.588
+       ],
+       "bore": 3.2,
+       "stop_now": 11.74,
+       "stop_needed": 14.49
+      }
+     ]
+    },
+    "z_b_needed_by_dome": 0.54,
+    "z_f_needed_by_floor": 0.0,
+    "dome_keep_out": {
+     "r": 19.3,
+     "z": [
+      6.25,
+      21.75
+     ]
+    },
+    "crown_over_centre": 21.25,
+    "crown_now": 17.16,
+    "prouder_by": 4.09,
+    "crown_if_lowest": 17.25,
+    "prouder_by_if_lowest": 0.09
+   },
+   {
+    "node": "T3",
+    "centre_world": [
+     -285.5,
+     182.011,
+     37.0
+    ],
+    "axis_world": [
+     -0.5962,
+     0.3801,
+     0.7071
+    ],
+    "local_x_world": [
+     0.7918,
+     0.1328,
+     0.5962
+    ],
+    "z_f": 9.0,
+    "z_b": 11.0,
+    "set_by": "the insert pilot's 3.0 wall to the socket bores",
+    "inserts": {
+     "count": 2,
+     "local_xy": [
+      [
+       -4.7,
+       1.71
+      ],
+      [
+       4.7,
+       -1.71
+      ]
+     ],
+     "top_world": [
+      [
+       -294.36,
+       186.373,
+       39.912
+      ],
+      [
+       -287.372,
+       184.491,
+       46.816
+      ]
+     ]
+    },
+    "lowest_if_sockets_move": {
+     "z_f": 2.75,
+     "z_b": 4.75,
+     "inserts_local": [
+      [
+       4.7,
+       1.71
+      ],
+      [
+       -4.7,
+       -1.71
+      ]
+     ],
+     "sockets_to_move": [
+      {
+       "socket": 0,
+       "dir_world": [
+        0.707,
+        0.707,
+        -0.0
+       ],
+       "bore": 3.2,
+       "stop_now": 5.67,
+       "stop_needed": 10.67
+      },
+      {
+       "socket": 2,
+       "dir_world": [
+        0.843,
+        -0.538,
+        -0.0
+       ],
+       "bore": 3.2,
+       "stop_now": 6.4,
+       "stop_needed": 10.4
+      },
+      {
+       "socket": 3,
+       "dir_world": [
+        0.283,
+        0.283,
+        -0.917
+       ],
+       "bore": 3.2,
+       "stop_now": 5.67,
+       "stop_needed": 6.67
+      }
+     ]
+    },
+    "z_b_needed_by_dome": 2.01,
+    "z_f_needed_by_floor": 2.65,
+    "dome_keep_out": {
+     "r": 19.3,
+     "z": [
+      11.0,
+      26.5
+     ]
+    },
+    "crown_over_centre": 26.0,
+    "crown_now": 17.16,
+    "prouder_by": 8.84,
+    "crown_if_lowest": 19.75,
+    "prouder_by_if_lowest": 2.59
+   },
+   {
+    "node": "T4",
+    "centre_world": [
+     -285.5,
+     -182.011,
+     37.0
+    ],
+    "axis_world": [
+     -0.5962,
+     -0.3801,
+     0.7071
+    ],
+    "local_x_world": [
+     0.7918,
+     -0.1328,
+     0.5962
+    ],
+    "z_f": 9.0,
+    "z_b": 11.0,
+    "set_by": "the insert pilot's 3.0 wall to the socket bores",
+    "inserts": {
+     "count": 2,
+     "local_xy": [
+      [
+       4.7,
+       1.71
+      ],
+      [
+       -4.7,
+       -1.71
+      ]
+     ],
+     "top_world": [
+      [
+       -287.372,
+       -184.491,
+       46.816
+      ],
+      [
+       -294.36,
+       -186.373,
+       39.912
+      ]
+     ]
+    },
+    "lowest_if_sockets_move": {
+     "z_f": 2.75,
+     "z_b": 4.75,
+     "inserts_local": [
+      [
+       -4.33,
+       2.5
+      ],
+      [
+       4.33,
+       -2.5
+      ]
+     ],
+     "sockets_to_move": [
+      {
+       "socket": 1,
+       "dir_world": [
+        0.707,
+        -0.707,
+        -0.0
+       ],
+       "bore": 3.2,
+       "stop_now": 5.67,
+       "stop_needed": 11.42
+      },
+      {
+       "socket": 2,
+       "dir_world": [
+        0.843,
+        0.538,
+        -0.0
+       ],
+       "bore": 3.2,
+       "stop_now": 6.4,
+       "stop_needed": 9.4
+      },
+      {
+       "socket": 4,
+       "dir_world": [
+        0.283,
+        -0.283,
+        -0.917
+       ],
+       "bore": 3.2,
+       "stop_now": 5.67,
+       "stop_needed": 6.92
+      }
+     ]
+    },
+    "z_b_needed_by_dome": 2.01,
+    "z_f_needed_by_floor": 2.65,
+    "dome_keep_out": {
+     "r": 19.3,
+     "z": [
+      11.0,
+      26.5
+     ]
+    },
+    "crown_over_centre": 26.0,
+    "crown_now": 17.16,
+    "prouder_by": 8.84,
+    "crown_if_lowest": 19.75,
+    "prouder_by_if_lowest": 2.59
+   },
+   {
+    "node": "T7",
+    "centre_world": [
+     350.0,
+     -117.511,
+     37.0
+    ],
+    "axis_world": [
+     0.6703,
+     -0.2251,
+     0.7071
+    ],
+    "local_x_world": [
+     0.7368,
+     0.0884,
+     -0.6703
+    ],
+    "z_f": 4.25,
+    "z_b": 6.25,
+    "set_by": "the insert pilot's 3.0 wall to the socket bores",
+    "inserts": {
+     "count": 2,
+     "local_xy": [
+      [
+       0.0,
+       5.0
+      ],
+      [
+       -0.0,
+       -5.0
+      ]
+     ],
+     "top_world": [
+      [
+       353.291,
+       -113.616,
+       41.131
+      ],
+      [
+       352.407,
+       -123.319,
+       38.88
+      ]
+     ]
+    },
+    "lowest_if_sockets_move": {
+     "z_f": 0.25,
+     "z_b": 2.25,
+     "inserts_local": [
+      [
+       0.0,
+       5.0
+      ],
+      [
+       -0.0,
+       -5.0
+      ]
+     ],
+     "sockets_to_move": [
+      {
+       "socket": 1,
+       "dir_world": [
+        -0.948,
+        0.318,
+        -0.0
+       ],
+       "bore": 3.2,
+       "stop_now": 8.47,
+       "stop_needed": 8.97
+      },
+      {
+       "socket": 3,
+       "dir_world": [
+        -0.004,
+        0.597,
+        -0.802
+       ],
+       "bore": 3.2,
+       "stop_now": 9.19,
+       "stop_needed": 11.19
+      },
+      {
+       "socket": 5,
+       "dir_world": [
+        -0.562,
+        0.805,
+        -0.189
+       ],
+       "bore": 3.2,
+       "stop_now": 11.74,
+       "stop_needed": 14.49
+      },
+      {
+       "socket": 6,
+       "dir_world": [
+        -0.556,
+        0.587,
+        -0.588
+       ],
+       "bore": 3.2,
+       "stop_now": 11.74,
+       "stop_needed": 14.49
+      }
+     ]
+    },
+    "z_b_needed_by_dome": 0.54,
+    "z_f_needed_by_floor": 0.0,
+    "dome_keep_out": {
+     "r": 19.3,
+     "z": [
+      6.25,
+      21.75
+     ]
+    },
+    "crown_over_centre": 21.25,
+    "crown_now": 17.16,
+    "prouder_by": 4.09,
+    "crown_if_lowest": 17.25,
+    "prouder_by_if_lowest": 0.09
+   },
+   {
+    "node": "B0",
+    "centre_world": [
+     269.03,
+     198.48,
+     -121.0
+    ],
+    "axis_world": [
+     0.1781,
+     0.1878,
+     -0.9659
+    ],
+    "local_x_world": [
+     0.0691,
+     -0.9816,
+     -0.1781
+    ],
+    "z_f": 6.75,
+    "z_b": 8.75,
+    "set_by": "the insert pilot's 3.0 wall to the socket bores",
+    "inserts": {
+     "count": 2,
+     "local_xy": [
+      [
+       4.7,
+       1.71
+      ],
+      [
+       -4.7,
+       -1.71
+      ]
+     ],
+     "top_world": [
+      [
+       268.879,
+       195.074,
+       -128.678
+      ],
+      [
+       271.586,
+       204.421,
+       -126.362
+      ]
+     ]
+    },
+    "lowest_if_sockets_move": {
+     "z_f": 3.0,
+     "z_b": 5.0,
+     "inserts_local": [
+      [
+       3.83,
+       3.21
+      ],
+      [
+       -3.83,
+       -3.21
+      ]
+     ],
+     "sockets_to_move": [
+      {
+       "socket": 1,
+       "dir_world": [
+        -0.415,
+        0.415,
+        0.81
+       ],
+       "bore": 3.2,
+       "stop_now": 7.5,
+       "stop_needed": 9.5
+      },
+      {
+       "socket": 5,
+       "dir_world": [
+        -0.819,
+        -0.393,
+        0.417
+       ],
+       "bore": 3.2,
+       "stop_now": 7.91,
+       "stop_needed": 11.91
+      }
+     ]
+    },
+    "z_b_needed_by_dome": 3.82,
+    "z_f_needed_by_floor": 2.75,
+    "dome_keep_out": {
+     "r": 19.3,
+     "z": [
+      8.75,
+      24.25
+     ]
+    },
+    "crown_over_centre": 23.75,
+    "crown_now": 17.16,
+    "prouder_by": 6.59,
+    "crown_if_lowest": 20.0,
+    "prouder_by_if_lowest": 2.84
+   },
+   {
+    "node": "B1",
+    "centre_world": [
+     0.0,
+     279.45,
+     -121.0
+    ],
+    "axis_world": [
+     0.0069,
+     0.2587,
+     -0.9659
+    ],
+    "local_x_world": [
+     0.9986,
+     -0.0524,
+     -0.0069
+    ],
+    "z_f": 9.0,
+    "z_b": 11.0,
+    "set_by": "the insert pilot's 3.0 wall to the socket bores",
+    "inserts": {
+     "count": 2,
+     "local_xy": [
+      [
+       3.83,
+       3.21
+      ],
+      [
+       -3.83,
+       -3.21
+      ]
+     ],
+     "top_world": [
+      [
+       3.719,
+       278.482,
+       -130.55
+      ],
+      [
+       -3.594,
+       285.075,
+       -128.836
+      ]
+     ]
+    },
+    "lowest_if_sockets_move": {
+     "z_f": 3.25,
+     "z_b": 5.25,
+     "inserts_local": [
+      [
+       -1.71,
+       4.7
+      ],
+      [
+       1.71,
+       -4.7
+      ]
+     ],
+     "sockets_to_move": [
+      {
+       "socket": 3,
+       "dir_world": [
+        -0.979,
+        -0.202,
+        0.0
+       ],
+       "bore": 3.2,
+       "stop_now": 7.86,
+       "stop_needed": 8.11
+      },
+      {
+       "socket": 5,
+       "dir_world": [
+        0.0,
+        -0.989,
+        0.146
+       ],
+       "bore": 6.2,
+       "stop_now": 8.92,
+       "stop_needed": 13.42
+      }
+     ]
+    },
+    "z_b_needed_by_dome": 4.44,
+    "z_f_needed_by_floor": 3.12,
+    "dome_keep_out": {
+     "r": 19.3,
+     "z": [
+      11.0,
+      26.5
+     ]
+    },
+    "crown_over_centre": 26.0,
+    "crown_now": 17.16,
+    "prouder_by": 8.84,
+    "crown_if_lowest": 20.25,
+    "prouder_by_if_lowest": 3.09
+   },
+   {
+    "node": "B2",
+    "centre_world": [
+     -236.78,
+     230.73,
+     -121.0
+    ],
+    "axis_world": [
+     -0.1827,
+     0.1833,
+     -0.9659
+    ],
+    "local_x_world": [
+     0.0203,
+     0.983,
+     0.1827
+    ],
+    "z_f": 10.5,
+    "z_b": 12.5,
+    "set_by": "the insert pilot's 3.0 wall to the socket bores",
+    "inserts": {
+     "count": 2,
+     "local_xy": [
+      [
+       -3.21,
+       3.83
+      ],
+      [
+       3.21,
+       -3.83
+      ]
+     ],
+     "top_world": [
+      [
+       -234.999,
+       229.552,
+       -132.431
+      ],
+      [
+       -242.398,
+       235.757,
+       -129.854
+      ]
+     ]
+    },
+    "lowest_if_sockets_move": {
+     "z_f": 2.75,
+     "z_b": 4.75,
+     "inserts_local": [
+      [
+       -4.7,
+       1.71
+      ],
+      [
+       4.7,
+       -1.71
+      ]
+     ],
+     "sockets_to_move": [
+      {
+       "socket": 1,
+       "dir_world": [
+        0.283,
+        0.283,
+        0.917
+       ],
+       "bore": 3.2,
+       "stop_now": 7.1,
+       "stop_needed": 11.6
+      },
+      {
+       "socket": 2,
+       "dir_world": [
+        -0.283,
+        -0.283,
+        0.917
+       ],
+       "bore": 3.2,
+       "stop_now": 7.1,
+       "stop_needed": 8.1
+      },
+      {
+       "socket": 3,
+       "dir_world": [
+        -0.207,
+        -0.978,
+        -0.0
+       ],
+       "bore": 3.2,
+       "stop_now": 5.88,
+       "stop_needed": 10.38
+      },
+      {
+       "socket": 4,
+       "dir_world": [
+        0.655,
+        -0.617,
+        0.437
+       ],
+       "bore": 3.2,
+       "stop_now": 6.08,
+       "stop_needed": 12.33
+      }
+     ]
+    },
+    "z_b_needed_by_dome": 3.23,
+    "z_f_needed_by_floor": 2.7,
+    "dome_keep_out": {
+     "r": 19.3,
+     "z": [
+      12.5,
+      28.0
+     ]
+    },
+    "crown_over_centre": 27.5,
+    "crown_now": 17.16,
+    "prouder_by": 10.34,
+    "crown_if_lowest": 19.75,
+    "prouder_by_if_lowest": 2.59
+   },
+   {
+    "node": "B3",
+    "centre_world": [
+     -285.5,
+     0.0,
+     -121.0
+    ],
+    "axis_world": [
+     -0.2588,
+     0.0,
+     -0.9659
+    ],
+    "local_x_world": [
+     -0.9659,
+     0.0,
+     0.2588
+    ],
+    "z_f": 6.25,
+    "z_b": 8.25,
+    "set_by": "the insert pilot's 3.0 wall to the socket bores",
+    "inserts": {
+     "count": 2,
+     "local_xy": [
+      [
+       5.0,
+       0.0
+      ],
+      [
+       -5.0,
+       -0.0
+      ]
+     ],
+     "top_world": [
+      [
+       -291.947,
+       0.0,
+       -125.743
+      ],
+      [
+       -282.288,
+       0.0,
+       -128.331
+      ]
+     ]
+    },
+    "lowest_if_sockets_move": {
+     "z_f": 3.25,
+     "z_b": 5.25,
+     "inserts_local": [
+      [
+       4.7,
+       1.71
+      ],
+      [
+       -4.7,
+       -1.71
+      ]
+     ],
+     "sockets_to_move": [
+      {
+       "socket": 5,
+       "dir_world": [
+        0.659,
+        0.524,
+        0.54
+       ],
+       "bore": 6.2,
+       "stop_now": 10.12,
+       "stop_needed": 10.62
+      },
+      {
+       "socket": 6,
+       "dir_world": [
+        0.659,
+        -0.524,
+        0.54
+       ],
+       "bore": 6.2,
+       "stop_now": 10.12,
+       "stop_needed": 13.62
+      }
+     ]
+    },
+    "z_b_needed_by_dome": 4.02,
+    "z_f_needed_by_floor": 3.12,
+    "dome_keep_out": {
+     "r": 19.3,
+     "z": [
+      8.25,
+      23.75
+     ]
+    },
+    "crown_over_centre": 23.25,
+    "crown_now": 17.16,
+    "prouder_by": 6.09,
+    "crown_if_lowest": 20.25,
+    "prouder_by_if_lowest": 3.09
+   },
+   {
+    "node": "B4",
+    "centre_world": [
+     -236.78,
+     -230.73,
+     -121.0
+    ],
+    "axis_world": [
+     -0.1827,
+     -0.1833,
+     -0.9659
+    ],
+    "local_x_world": [
+     0.0203,
+     -0.983,
+     0.1827
+    ],
+    "z_f": 10.5,
+    "z_b": 12.5,
+    "set_by": "the insert pilot's 3.0 wall to the socket bores",
+    "inserts": {
+     "count": 2,
+     "local_xy": [
+      [
+       3.21,
+       3.83
+      ],
+      [
+       -3.21,
+       -3.83
+      ]
+     ],
+     "top_world": [
+      [
+       -242.398,
+       -235.757,
+       -129.854
+      ],
+      [
+       -234.999,
+       -229.552,
+       -132.431
+      ]
+     ]
+    },
+    "lowest_if_sockets_move": {
+     "z_f": 2.75,
+     "z_b": 4.75,
+     "inserts_local": [
+      [
+       4.7,
+       1.71
+      ],
+      [
+       -4.7,
+       -1.71
+      ]
+     ],
+     "sockets_to_move": [
+      {
+       "socket": 0,
+       "dir_world": [
+        -0.207,
+        0.978,
+        -0.0
+       ],
+       "bore": 3.2,
+       "stop_now": 5.88,
+       "stop_needed": 10.38
+      },
+      {
+       "socket": 1,
+       "dir_world": [
+        -0.283,
+        0.283,
+        0.917
+       ],
+       "bore": 3.2,
+       "stop_now": 7.1,
+       "stop_needed": 8.1
+      },
+      {
+       "socket": 2,
+       "dir_world": [
+        0.283,
+        -0.283,
+        0.917
+       ],
+       "bore": 3.2,
+       "stop_now": 7.1,
+       "stop_needed": 11.6
+      },
+      {
+       "socket": 4,
+       "dir_world": [
+        0.655,
+        0.617,
+        0.437
+       ],
+       "bore": 3.2,
+       "stop_now": 6.08,
+       "stop_needed": 12.33
+      }
+     ]
+    },
+    "z_b_needed_by_dome": 3.23,
+    "z_f_needed_by_floor": 2.7,
+    "dome_keep_out": {
+     "r": 19.3,
+     "z": [
+      12.5,
+      28.0
+     ]
+    },
+    "crown_over_centre": 27.5,
+    "crown_now": 17.16,
+    "prouder_by": 10.34,
+    "crown_if_lowest": 19.75,
+    "prouder_by_if_lowest": 2.59
+   },
+   {
+    "node": "B5",
+    "centre_world": [
+     0.0,
+     -279.45,
+     -121.0
+    ],
+    "axis_world": [
+     0.0069,
+     -0.2587,
+     -0.9659
+    ],
+    "local_x_world": [
+     0.9986,
+     0.0524,
+     -0.0069
+    ],
+    "z_f": 9.0,
+    "z_b": 11.0,
+    "set_by": "the insert pilot's 3.0 wall to the socket bores",
+    "inserts": {
+     "count": 2,
+     "local_xy": [
+      [
+       -3.83,
+       3.21
+      ],
+      [
+       3.83,
+       -3.21
+      ]
+     ],
+     "top_world": [
+      [
+       -3.594,
+       -285.075,
+       -128.836
+      ],
+      [
+       3.719,
+       -278.482,
+       -130.55
+      ]
+     ]
+    },
+    "lowest_if_sockets_move": {
+     "z_f": 3.25,
+     "z_b": 5.25,
+     "inserts_local": [
+      [
+       1.71,
+       4.7
+      ],
+      [
+       -1.71,
+       -4.7
+      ]
+     ],
+     "sockets_to_move": [
+      {
+       "socket": 0,
+       "dir_world": [
+        -0.979,
+        0.202,
+        0.0
+       ],
+       "bore": 3.2,
+       "stop_now": 7.86,
+       "stop_needed": 8.11
+      },
+      {
+       "socket": 5,
+       "dir_world": [
+        0.0,
+        0.989,
+        0.146
+       ],
+       "bore": 6.2,
+       "stop_now": 8.92,
+       "stop_needed": 13.42
+      }
+     ]
+    },
+    "z_b_needed_by_dome": 4.44,
+    "z_f_needed_by_floor": 3.12,
+    "dome_keep_out": {
+     "r": 19.3,
+     "z": [
+      11.0,
+      26.5
+     ]
+    },
+    "crown_over_centre": 26.0,
+    "crown_now": 17.16,
+    "prouder_by": 8.84,
+    "crown_if_lowest": 20.25,
+    "prouder_by_if_lowest": 3.09
+   },
+   {
+    "node": "B6",
+    "centre_world": [
+     269.03,
+     -198.48,
+     -121.0
+    ],
+    "axis_world": [
+     0.1781,
+     -0.1878,
+     -0.9659
+    ],
+    "local_x_world": [
+     0.0691,
+     0.9816,
+     -0.1781
+    ],
+    "z_f": 6.75,
+    "z_b": 8.75,
+    "set_by": "the insert pilot's 3.0 wall to the socket bores",
+    "inserts": {
+     "count": 2,
+     "local_xy": [
+      [
+       -4.7,
+       1.71
+      ],
+      [
+       4.7,
+       -1.71
+      ]
+     ],
+     "top_world": [
+      [
+       271.586,
+       -204.421,
+       -126.362
+      ],
+      [
+       268.879,
+       -195.074,
+       -128.678
+      ]
+     ]
+    },
+    "lowest_if_sockets_move": {
+     "z_f": 3.0,
+     "z_b": 5.0,
+     "inserts_local": [
+      [
+       -3.83,
+       3.21
+      ],
+      [
+       3.83,
+       -3.21
+      ]
+     ],
+     "sockets_to_move": [
+      {
+       "socket": 1,
+       "dir_world": [
+        -0.415,
+        -0.415,
+        0.81
+       ],
+       "bore": 3.2,
+       "stop_now": 7.5,
+       "stop_needed": 9.5
+      },
+      {
+       "socket": 5,
+       "dir_world": [
+        -0.819,
+        0.393,
+        0.417
+       ],
+       "bore": 3.2,
+       "stop_now": 7.91,
+       "stop_needed": 11.91
+      }
+     ]
+    },
+    "z_b_needed_by_dome": 3.82,
+    "z_f_needed_by_floor": 2.75,
+    "dome_keep_out": {
+     "r": 19.3,
+     "z": [
+      8.75,
+      24.25
+     ]
+    },
+    "crown_over_centre": 23.75,
+    "crown_now": 17.16,
+    "prouder_by": 6.59,
+    "crown_if_lowest": 20.0,
+    "prouder_by_if_lowest": 2.84
+   },
+   {
+    "node": "B7",
+    "centre_world": [
+     349.25,
+     0.0,
+     -121.0
+    ],
+    "axis_world": [
+     0.2588,
+     0.0,
+     -0.9659
+    ],
+    "local_x_world": [
+     -0.9659,
+     0.0,
+     -0.2588
+    ],
+    "z_f": 4.0,
+    "z_b": 6.0,
+    "set_by": "the insert pilot's 3.0 wall to the socket bores",
+    "inserts": {
+     "count": 2,
+     "local_xy": [
+      [
+       4.92,
+       0.87
+      ],
+      [
+       -4.92,
+       -0.87
+      ]
+     ],
+     "top_world": [
+      [
+       345.533,
+       0.87,
+       -126.137
+      ],
+      [
+       355.038,
+       -0.87,
+       -123.59
+      ]
+     ]
+    },
+    "lowest_if_sockets_move": {
+     "z_f": 3.0,
+     "z_b": 5.0,
+     "inserts_local": [
+      [
+       5.0,
+       0.0
+      ],
+      [
+       -5.0,
+       -0.0
+      ]
+     ],
+     "sockets_to_move": [
+      {
+       "socket": 4,
+       "dir_world": [
+        -0.993,
+        0.0,
+        0.122
+       ],
+       "bore": 6.2,
+       "stop_now": 13.75,
+       "stop_needed": 14.25
+      }
+     ]
+    },
+    "z_b_needed_by_dome": 3.93,
+    "z_f_needed_by_floor": 2.81,
+    "dome_keep_out": {
+     "r": 19.3,
+     "z": [
+      6.0,
+      21.5
+     ]
+    },
+    "crown_over_centre": 21.0,
+    "crown_now": 17.16,
+    "prouder_by": 3.84,
+    "crown_if_lowest": 20.0,
+    "prouder_by_if_lowest": 2.84
+   }
+  ]
+ },
+ "domes": {
+  "overseer_T": {
+   "R": 20.0,
+   "H": 15.0,
+   "a": 18.8,
+   "rho": 0.2
+  },
+  "overseer_B": {
+   "R": 20.0,
+   "H": 15.0,
+   "a": 18.8,
+   "rho": 0.25
+  },
+  "scout_T": {
+   "R": 18.0,
+   "H": 13.0,
+   "a": 15.6,
+   "rho": 0.25
+  },
+  "scout_B": {
+   "R": 21.0,
+   "H": 15.0,
+   "a": 18.2,
+   "rho": 0.2
+  },
+  "note": "R sphere, H crown over z_b, a footprint radius (45 deg chamfer down to it), rho gyroid infill (C, DEFAULT; H may move by +-2 after the landing study, the face does not)"
+ }
+}

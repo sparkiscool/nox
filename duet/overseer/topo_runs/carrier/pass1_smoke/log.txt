@@ -1,0 +1,282 @@
+carrier: grid (56, 32, 64) h 2.5 = 114,688 cells; design 12,105 (189.1 cm3), drawn 2,027, void 100,556
+  support default: 20 cells, 92 nodes
+  load landing tilt20 az90 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4: 88.9 cm (spring capacity: velcro pack: up the two stra: no cell centre in the region at h 2.5; using the 522 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt20 az45 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4: 79.1 cm (moment_i: HL+-B0): no cell centre in the region at h 2.5; using the 522 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt20 az135 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4: 84.0 cm (moment_i: CMB-RB): no cell centre in the region at h 2.5; using the 522 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt20 az315 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4: 97.6 cm (moment_j: CMB-KL-): no cell centre in the region at h 2.5; using the 522 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt20 az225 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4: 114.8 cm (spring capacity: velcro pack: up the two st: no cell centre in the region at h 2.5; using the 522 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing one foot XB1 tilt 30: 40.5 cm (moment_j: B1-CS+): no cell centre in the region at h 2.5; using the 522 cells it intersects (3 x 3 x 3 samples per cell)
+  load corner hit 35 g on XB4 alone, dir (-0.69 -0.68 -0.25): no cell centre in the region at h 2.5; using the 522 cells it intersects (3 x 3 x 3 samples per cell)
+  load corner hit 35 g on XB2 alone, dir (-0.69 +0.68 -0.25): no cell centre in the region at h 2.5; using the 522 cells it intersects (3 x 3 x 3 samples per cell)
+  load corner hit 35 g on XB3 alone, dir (-0.96 -0.00 -0.28): no cell centre in the region at h 2.5; using the 522 cells it intersects (3 x 3 x 3 samples per cell)
+  load corner hit 35 g on XB0 alone, dir (+0.64 +0.72 -0.26): no cell centre in the region at h 2.5; using the 522 cells it intersects (3 x 3 x 3 samples per cell)
+gen: drawn part 65850 mm3, interfaces 31672, room 189141, x 1.0 -> 34.18 cm3
+duet overseer topo: carrier pass pass1 h 2.5 gen 34.18 cm3 fmm scipy_edt_fallback factor splu (scipy; pypardiso not installed) setup 4954633c22f0
+carrier: grid (56, 32, 64) h 2.5 = 114,688 cells; design 12,105 (189.1 cm3), drawn 2,027, void 100,556
+  support default: 20 cells, 92 nodes
+  load landing tilt20 az90 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4: 88.9 cm (spring capacity: velcro pack: up the two stra: no cell centre in the region at h 2.5; using the 522 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt20 az45 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4: 79.1 cm (moment_i: HL+-B0): no cell centre in the region at h 2.5; using the 522 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt20 az135 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4: 84.0 cm (moment_i: CMB-RB): no cell centre in the region at h 2.5; using the 522 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt20 az315 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4: 97.6 cm (moment_j: CMB-KL-): no cell centre in the region at h 2.5; using the 522 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt20 az225 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4: 114.8 cm (spring capacity: velcro pack: up the two st: no cell centre in the region at h 2.5; using the 522 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing one foot XB1 tilt 30: 40.5 cm (moment_j: B1-CS+): no cell centre in the region at h 2.5; using the 522 cells it intersects (3 x 3 x 3 samples per cell)
+  load corner hit 35 g on XB4 alone, dir (-0.69 -0.68 -0.25): no cell centre in the region at h 2.5; using the 522 cells it intersects (3 x 3 x 3 samples per cell)
+  load corner hit 35 g on XB2 alone, dir (-0.69 +0.68 -0.25): no cell centre in the region at h 2.5; using the 522 cells it intersects (3 x 3 x 3 samples per cell)
+  load corner hit 35 g on XB3 alone, dir (-0.96 -0.00 -0.28): no cell centre in the region at h 2.5; using the 522 cells it intersects (3 x 3 x 3 samples per cell)
+  load corner hit 35 g on XB0 alone, dir (+0.64 +0.72 -0.26): no cell centre in the region at h 2.5; using the 522 cells it intersects (3 x 3 x 3 samples per cell)
+strength: 13 cells of the built part are joined to no support at h 2.5 (a feature under the cell size): left out
+strength: worst index 20.68 in 'landing tilt20 az315 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4: 97.6 cm (moment_j: CMB-KL-)' at [-134.4, -56.3, 28.8]
+drawn part on the same grid and cases: worst 20.683 in landing tilt20 az315 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4: 97.6 cm (moment_j: CMB-KL-) (ok)
+=== carrier: h 2.5, generated 34.18 cm3, min member 3.2 mm, cores 4
+carrier: grid (56, 32, 64) h 2.5 = 114,688 cells; design 12,105 (189.1 cm3), drawn 2,027, void 100,556
+  support default: 20 cells, 92 nodes
+  load landing tilt20 az90 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4: 88.9 cm (spring capacity: velcro pack: up the two stra: no cell centre in the region at h 2.5; using the 522 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt20 az45 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4: 79.1 cm (moment_i: HL+-B0): no cell centre in the region at h 2.5; using the 522 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt20 az135 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4: 84.0 cm (moment_i: CMB-RB): no cell centre in the region at h 2.5; using the 522 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt20 az315 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4: 97.6 cm (moment_j: CMB-KL-): no cell centre in the region at h 2.5; using the 522 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt20 az225 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4: 114.8 cm (spring capacity: velcro pack: up the two st: no cell centre in the region at h 2.5; using the 522 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing one foot XB1 tilt 30: 40.5 cm (moment_j: B1-CS+): no cell centre in the region at h 2.5; using the 522 cells it intersects (3 x 3 x 3 samples per cell)
+  load corner hit 35 g on XB4 alone, dir (-0.69 -0.68 -0.25): no cell centre in the region at h 2.5; using the 522 cells it intersects (3 x 3 x 3 samples per cell)
+  load corner hit 35 g on XB2 alone, dir (-0.69 +0.68 -0.25): no cell centre in the region at h 2.5; using the 522 cells it intersects (3 x 3 x 3 samples per cell)
+  load corner hit 35 g on XB3 alone, dir (-0.96 -0.00 -0.28): no cell centre in the region at h 2.5; using the 522 cells it intersects (3 x 3 x 3 samples per cell)
+  load corner hit 35 g on XB0 alone, dir (+0.64 +0.72 -0.26): no cell centre in the region at h 2.5; using the 522 cells it intersects (3 x 3 x 3 samples per cell)
+layout: min member 3.20 -> 6.25 mm so members survive the solid gate's 2.0 mm erosion round the drawn bodies
+audit: FAIL drawn_thin: a drawn body at [-157.0, -77.8, 0.0] (162 mm3) is 0.5 mm across its smallest extent (limit 2.5): a plate or sliver the gate's 2 mm erosion leaves no core (a 2 mm tape land, a collar sheared by a keep-out). Thicken it, move it out of the cut, or declare it thin_ok.
+audit: FAIL drawn_thin: a drawn body at [-120.9, -77.8, 0.0] (162 mm3) is 0.5 mm across its smallest extent (limit 2.5): a plate or sliver the gate's 2 mm erosion leaves no core (a 2 mm tape land, a collar sheared by a keep-out). Thicken it, move it out of the cut, or declare it thin_ok.
+audit: FAIL drawn_wall: a drawn body has a wall under 2 mm at [-156.9, -55.7, -0.0] after its cuts (1.5 mm by the gate's rule, 873.3 mm3): the gate fails it wherever the engine leaves it exposed, and the cleanup may not cut drawn material (a 2.0 collar wall with 0.5 resin grooves is 1.5 at the grooves). Thicken the wall, shallow the cut, or declare it thin_ok.
+audit: FAIL drawn_wall: a drawn body has a wall under 2 mm at [-120.9, -55.7, -0.0] after its cuts (1.5 mm by the gate's rule, 873.3 mm3): the gate fails it wherever the engine leaves it exposed, and the cleanup may not cut drawn material (a 2.0 collar wall with 0.5 resin grooves is 1.5 at the grooves). Thicken the wall, shallow the cut, or declare it thin_ok.
+audit: FAIL drawn_wall: a drawn body has a wall under 2 mm at [-156.9, -67.0, -26.4] after its cuts (1.5 mm by the gate's rule, 347.3 mm3): the gate fails it wherever the engine leaves it exposed, and the cleanup may not cut drawn material (a 2.0 collar wall with 0.5 resin grooves is 1.5 at the grooves). Thicken the wall, shallow the cut, or declare it thin_ok.
+audit: FAIL drawn_wall: a drawn body has a wall under 2 mm at [-156.9, -67.0, 26.3] after its cuts (1.5 mm by the gate's rule, 347.3 mm3): the gate fails it wherever the engine leaves it exposed, and the cleanup may not cut drawn material (a 2.0 collar wall with 0.5 resin grooves is 1.5 at the grooves). Thicken the wall, shallow the cut, or declare it thin_ok.
+audit: FAIL drawn_wall: a drawn body has a wall under 2 mm at [-120.9, -67.0, -26.4] after its cuts (1.5 mm by the gate's rule, 347.3 mm3): the gate fails it wherever the engine leaves it exposed, and the cleanup may not cut drawn material (a 2.0 collar wall with 0.5 resin grooves is 1.5 at the grooves). Thicken the wall, shallow the cut, or declare it thin_ok.
+audit: FAIL drawn_wall: a drawn body has a wall under 2 mm at [-120.9, -67.0, 26.3] after its cuts (1.5 mm by the gate's rule, 347.3 mm3): the gate fails it wherever the engine leaves it exposed, and the cleanup may not cut drawn material (a 2.0 collar wall with 0.5 resin grooves is 1.5 at the grooves). Thicken the wall, shallow the cut, or declare it thin_ok.
+audit: FAIL cell_thick: 5 flat plates or walls are thicker in the grid than drawn, the worst 1.4 mm along y at [-158.1, -51.3, -5.0] as 2.5 mm of cells over 600 mm2: the run reads 0.31 of the print's bending stress there. Draw it a whole number of cells thick (2.5 at this h) or move the grid so its cells round down; the model is never thicker than the print. 4.6 -> 5.0 along z at [-158.1, -86.3, -25.0]; 4.6 -> 5.0 along z at [-158.1, -86.3, 25.0]; 4.6 -> 5.0 along z at [-120.6, -86.3, -25.0]; 4.6 -> 5.0 along z at [-120.6, -86.3, 25.0]
+carrier: grid (32, 16, 32) h 5.0 = 16,384 cells; design 1,599 (199.9 cm3), drawn 197, void 14,588
+  support default: 5 cells, 22 nodes
+  load landing tilt20 az90 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4: 88.9 cm (spring capacity: velcro pack: up the two stra: no cell centre in the region at h 5.0; using the 7 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt20 az90 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4: 88.9 cm (spring capacity: velcro pack: up the two stra: no cell centre in the region at h 5.0; using the 11 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt20 az90 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4: 88.9 cm (spring capacity: velcro pack: up the two stra: no cell centre in the region at h 5.0; using the 3 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt20 az90 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4: 88.9 cm (spring capacity: velcro pack: up the two stra: no cell centre in the region at h 5.0; using the 4 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt20 az90 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4: 88.9 cm (spring capacity: velcro pack: up the two stra: no cell centre in the region at h 5.0; using the 11 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt20 az90 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4: 88.9 cm (spring capacity: velcro pack: up the two stra: no cell centre in the region at h 5.0; using the 10 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt20 az90 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4: 88.9 cm (spring capacity: velcro pack: up the two stra: no cell centre in the region at h 5.0; using the 132 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt20 az90 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4: 88.9 cm (spring capacity: velcro pack: up the two stra: no cell centre in the region at h 5.0; using the 132 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt20 az45 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4: 79.1 cm (moment_i: HL+-B0): no cell centre in the region at h 5.0; using the 7 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt20 az45 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4: 79.1 cm (moment_i: HL+-B0): no cell centre in the region at h 5.0; using the 11 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt20 az45 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4: 79.1 cm (moment_i: HL+-B0): no cell centre in the region at h 5.0; using the 3 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt20 az45 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4: 79.1 cm (moment_i: HL+-B0): no cell centre in the region at h 5.0; using the 4 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt20 az45 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4: 79.1 cm (moment_i: HL+-B0): no cell centre in the region at h 5.0; using the 11 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt20 az45 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4: 79.1 cm (moment_i: HL+-B0): no cell centre in the region at h 5.0; using the 10 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt20 az45 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4: 79.1 cm (moment_i: HL+-B0): no cell centre in the region at h 5.0; using the 132 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt20 az45 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4: 79.1 cm (moment_i: HL+-B0): no cell centre in the region at h 5.0; using the 132 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt20 az135 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4: 84.0 cm (moment_i: CMB-RB): no cell centre in the region at h 5.0; using the 7 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt20 az135 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4: 84.0 cm (moment_i: CMB-RB): no cell centre in the region at h 5.0; using the 11 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt20 az135 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4: 84.0 cm (moment_i: CMB-RB): no cell centre in the region at h 5.0; using the 3 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt20 az135 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4: 84.0 cm (moment_i: CMB-RB): no cell centre in the region at h 5.0; using the 4 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt20 az135 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4: 84.0 cm (moment_i: CMB-RB): no cell centre in the region at h 5.0; using the 11 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt20 az135 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4: 84.0 cm (moment_i: CMB-RB): no cell centre in the region at h 5.0; using the 10 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt20 az135 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4: 84.0 cm (moment_i: CMB-RB): no cell centre in the region at h 5.0; using the 132 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt20 az135 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4: 84.0 cm (moment_i: CMB-RB): no cell centre in the region at h 5.0; using the 132 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt20 az315 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4: 97.6 cm (moment_j: CMB-KL-): no cell centre in the region at h 5.0; using the 7 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt20 az315 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4: 97.6 cm (moment_j: CMB-KL-): no cell centre in the region at h 5.0; using the 11 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt20 az315 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4: 97.6 cm (moment_j: CMB-KL-): no cell centre in the region at h 5.0; using the 3 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt20 az315 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4: 97.6 cm (moment_j: CMB-KL-): no cell centre in the region at h 5.0; using the 4 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt20 az315 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4: 97.6 cm (moment_j: CMB-KL-): no cell centre in the region at h 5.0; using the 11 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt20 az315 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4: 97.6 cm (moment_j: CMB-KL-): no cell centre in the region at h 5.0; using the 10 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt20 az315 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4: 97.6 cm (moment_j: CMB-KL-): no cell centre in the region at h 5.0; using the 132 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt20 az315 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4: 97.6 cm (moment_j: CMB-KL-): no cell centre in the region at h 5.0; using the 132 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt20 az225 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4: 114.8 cm (spring capacity: velcro pack: up the two st: no cell centre in the region at h 5.0; using the 7 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt20 az225 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4: 114.8 cm (spring capacity: velcro pack: up the two st: no cell centre in the region at h 5.0; using the 11 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt20 az225 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4: 114.8 cm (spring capacity: velcro pack: up the two st: no cell centre in the region at h 5.0; using the 3 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt20 az225 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4: 114.8 cm (spring capacity: velcro pack: up the two st: no cell centre in the region at h 5.0; using the 4 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt20 az225 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4: 114.8 cm (spring capacity: velcro pack: up the two st: no cell centre in the region at h 5.0; using the 11 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt20 az225 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4: 114.8 cm (spring capacity: velcro pack: up the two st: no cell centre in the region at h 5.0; using the 10 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt20 az225 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4: 114.8 cm (spring capacity: velcro pack: up the two st: no cell centre in the region at h 5.0; using the 132 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt20 az225 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4: 114.8 cm (spring capacity: velcro pack: up the two st: no cell centre in the region at h 5.0; using the 132 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing one foot XB1 tilt 30: 40.5 cm (moment_j: B1-CS+): no cell centre in the region at h 5.0; using the 7 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing one foot XB1 tilt 30: 40.5 cm (moment_j: B1-CS+): no cell centre in the region at h 5.0; using the 11 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing one foot XB1 tilt 30: 40.5 cm (moment_j: B1-CS+): no cell centre in the region at h 5.0; using the 3 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing one foot XB1 tilt 30: 40.5 cm (moment_j: B1-CS+): no cell centre in the region at h 5.0; using the 4 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing one foot XB1 tilt 30: 40.5 cm (moment_j: B1-CS+): no cell centre in the region at h 5.0; using the 11 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing one foot XB1 tilt 30: 40.5 cm (moment_j: B1-CS+): no cell centre in the region at h 5.0; using the 10 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing one foot XB1 tilt 30: 40.5 cm (moment_j: B1-CS+): no cell centre in the region at h 5.0; using the 132 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing one foot XB1 tilt 30: 40.5 cm (moment_j: B1-CS+): no cell centre in the region at h 5.0; using the 132 cells it intersects (3 x 3 x 3 samples per cell)
+  load corner hit 35 g on XB4 alone, dir (-0.69 -0.68 -0.25): no cell centre in the region at h 5.0; using the 7 cells it intersects (3 x 3 x 3 samples per cell)
+  load corner hit 35 g on XB4 alone, dir (-0.69 -0.68 -0.25): no cell centre in the region at h 5.0; using the 11 cells it intersects (3 x 3 x 3 samples per cell)
+  load corner hit 35 g on XB4 alone, dir (-0.69 -0.68 -0.25): no cell centre in the region at h 5.0; using the 3 cells it intersects (3 x 3 x 3 samples per cell)
+  load corner hit 35 g on XB4 alone, dir (-0.69 -0.68 -0.25): no cell centre in the region at h 5.0; using the 4 cells it intersects (3 x 3 x 3 samples per cell)
+  load corner hit 35 g on XB4 alone, dir (-0.69 -0.68 -0.25): no cell centre in the region at h 5.0; using the 11 cells it intersects (3 x 3 x 3 samples per cell)
+  load corner hit 35 g on XB4 alone, dir (-0.69 -0.68 -0.25): no cell centre in the region at h 5.0; using the 10 cells it intersects (3 x 3 x 3 samples per cell)
+  load corner hit 35 g on XB4 alone, dir (-0.69 -0.68 -0.25): no cell centre in the region at h 5.0; using the 132 cells it intersects (3 x 3 x 3 samples per cell)
+  load corner hit 35 g on XB4 alone, dir (-0.69 -0.68 -0.25): no cell centre in the region at h 5.0; using the 132 cells it intersects (3 x 3 x 3 samples per cell)
+  load corner hit 35 g on XB2 alone, dir (-0.69 +0.68 -0.25): no cell centre in the region at h 5.0; using the 7 cells it intersects (3 x 3 x 3 samples per cell)
+  load corner hit 35 g on XB2 alone, dir (-0.69 +0.68 -0.25): no cell centre in the region at h 5.0; using the 11 cells it intersects (3 x 3 x 3 samples per cell)
+  load corner hit 35 g on XB2 alone, dir (-0.69 +0.68 -0.25): no cell centre in the region at h 5.0; using the 3 cells it intersects (3 x 3 x 3 samples per cell)
+  load corner hit 35 g on XB2 alone, dir (-0.69 +0.68 -0.25): no cell centre in the region at h 5.0; using the 4 cells it intersects (3 x 3 x 3 samples per cell)
+  load corner hit 35 g on XB2 alone, dir (-0.69 +0.68 -0.25): no cell centre in the region at h 5.0; using the 11 cells it intersects (3 x 3 x 3 samples per cell)
+  load corner hit 35 g on XB2 alone, dir (-0.69 +0.68 -0.25): no cell centre in the region at h 5.0; using the 10 cells it intersects (3 x 3 x 3 samples per cell)
+  load corner hit 35 g on XB2 alone, dir (-0.69 +0.68 -0.25): no cell centre in the region at h 5.0; using the 132 cells it intersects (3 x 3 x 3 samples per cell)
+  load corner hit 35 g on XB2 alone, dir (-0.69 +0.68 -0.25): no cell centre in the region at h 5.0; using the 132 cells it intersects (3 x 3 x 3 samples per cell)
+  load corner hit 35 g on XB3 alone, dir (-0.96 -0.00 -0.28): no cell centre in the region at h 5.0; using the 7 cells it intersects (3 x 3 x 3 samples per cell)
+  load corner hit 35 g on XB3 alone, dir (-0.96 -0.00 -0.28): no cell centre in the region at h 5.0; using the 11 cells it intersects (3 x 3 x 3 samples per cell)
+  load corner hit 35 g on XB3 alone, dir (-0.96 -0.00 -0.28): no cell centre in the region at h 5.0; using the 3 cells it intersects (3 x 3 x 3 samples per cell)
+  load corner hit 35 g on XB3 alone, dir (-0.96 -0.00 -0.28): no cell centre in the region at h 5.0; using the 4 cells it intersects (3 x 3 x 3 samples per cell)
+  load corner hit 35 g on XB3 alone, dir (-0.96 -0.00 -0.28): no cell centre in the region at h 5.0; using the 11 cells it intersects (3 x 3 x 3 samples per cell)
+  load corner hit 35 g on XB3 alone, dir (-0.96 -0.00 -0.28): no cell centre in the region at h 5.0; using the 10 cells it intersects (3 x 3 x 3 samples per cell)
+  load corner hit 35 g on XB3 alone, dir (-0.96 -0.00 -0.28): no cell centre in the region at h 5.0; using the 132 cells it intersects (3 x 3 x 3 samples per cell)
+  load corner hit 35 g on XB3 alone, dir (-0.96 -0.00 -0.28): no cell centre in the region at h 5.0; using the 132 cells it intersects (3 x 3 x 3 samples per cell)
+  load corner hit 35 g on XB0 alone, dir (+0.64 +0.72 -0.26): no cell centre in the region at h 5.0; using the 7 cells it intersects (3 x 3 x 3 samples per cell)
+  load corner hit 35 g on XB0 alone, dir (+0.64 +0.72 -0.26): no cell centre in the region at h 5.0; using the 11 cells it intersects (3 x 3 x 3 samples per cell)
+  load corner hit 35 g on XB0 alone, dir (+0.64 +0.72 -0.26): no cell centre in the region at h 5.0; using the 3 cells it intersects (3 x 3 x 3 samples per cell)
+  load corner hit 35 g on XB0 alone, dir (+0.64 +0.72 -0.26): no cell centre in the region at h 5.0; using the 4 cells it intersects (3 x 3 x 3 samples per cell)
+  load corner hit 35 g on XB0 alone, dir (+0.64 +0.72 -0.26): no cell centre in the region at h 5.0; using the 11 cells it intersects (3 x 3 x 3 samples per cell)
+  load corner hit 35 g on XB0 alone, dir (+0.64 +0.72 -0.26): no cell centre in the region at h 5.0; using the 10 cells it intersects (3 x 3 x 3 samples per cell)
+  load corner hit 35 g on XB0 alone, dir (+0.64 +0.72 -0.26): no cell centre in the region at h 5.0; using the 132 cells it intersects (3 x 3 x 3 samples per cell)
+  load corner hit 35 g on XB0 alone, dir (+0.64 +0.72 -0.26): no cell centre in the region at h 5.0; using the 132 cells it intersects (3 x 3 x 3 samples per cell)
+layout: organic finish: drawn bodies kept as 2.5 mm functional skins (21.38 cm3); 3.25 cm3 of drawn volume opened to the design
+layout: min member 6.25 mm (rods), plates 5.68 mm, filter radius 6.44 mm = 1.29 cells, erosion depth 1.71 mm; volfrac 0.184 of 1,625 design cells
+layout: WARNING filter radius 1.29 cells < 2: the grid is too coarse for 6.25 mm members; use h <= 2.58
+layout: WARNING nearly mirrored in z (1.5% of passive cells differ): no symmetry
+layout: 9 drawn bodies (171 cells), held solid in every realization; eroded filter: masked
+layout: 10 load cases + 48 tie cases (8 bodies tied, 1 held by support 'default') + 0 gate ties + 0 held ties
+layout: 48 tie cases dropped; 8 drawn bodies held to body 2 by the connectivity row instead (limit 20.0 x the all-solid measure)
+fem: grid (32, 16, 32) = 16,384 elements, 9,174 active dofs; backend direct (direct estimate 0.0 GB, budget 11.8 GB)
+audit: memory: estimated peak 0.6 GB (held 0.45, factor 0.03, assembly 0.02, block 0.07, energies 0.01) for 10 cases on 9,174 active dofs (direct), limit 14 GB
+audit: memory: build from the envelope: estimated peak 3.4 GB (held 0.45, gate 2.96, mesh 0.0) for a 121.7 x 59.9 x 146.2 mm part (71 M gate cells at 0.25 mm; held + the larger of gate and mesh, one after the other), limit 14 GB
+cavity: no-sealed-void constraint on 1,827 cells (764 free nodes), T0 20.39; 31 fixed-void cells no outside reaches (drawn chamber)
+connect: 8 drawn bodies must join the hub through material; 1,796 cells, 2,857 free nodes, T0 0.4896
+layout: connectivity 300.50 (limit 20.0); hottest body 9 at 335.73
+memory: peak 1.3 GB after the first iteration (estimate 0.58 GB, limit 14 GB)
+it   1 beta    1 J  10.0000 vol 0.1686 (dil 0.2021 g -0.085) grey 99.8% ch 0.100 worst corner hit 35 g on XB4 alone 400 cav 1.00 (off) 0.5s
+it   2 beta    1 J   3.5763 vol 0.1975 (dil 0.2342 g +0.061) grey 83.2% ch 0.100 worst corner hit 35 g on XB2 alone 148 cav 1.00 (off) 0.5s
+it   3 beta    1 J   2.2261 vol 0.2120 (dil 0.2476 g +0.121) grey 71.4% ch 0.100 worst corner hit 35 g on XB2 alone 96.2 cav 1.00 (off) 0.6s
+it   4 beta    1 J   2.6134 vol 0.2132 (dil 0.2464 g +0.116) grey 65.3% ch 0.100 worst corner hit 35 g on XB3 alone 120 cav 1.01 (off) 0.5s
+layout: no-cavity row on at it 5 (measure 5.09, limit 5.0)
+it   5 beta    1 J   4.8113 vol 0.1904 (dil 0.2195 g -0.006) grey 56.1% ch 0.100 worst corner hit 35 g on XB3 alone 242 cav 5.09 0.5s
+layout: connectivity 24.43 (limit 20.0); hottest body 9 at 27.92
+it   6 beta    1 J   2.2752 vol 0.1842 (dil 0.2133 g -0.023) grey 56.9% ch 0.100 worst corner hit 35 g on XB4 alone 101 cav 2.02 0.5s
+it   7 beta    1 J   1.7491 vol 0.1852 (dil 0.2133 g -0.023) grey 53.8% ch 0.100 worst corner hit 35 g on XB0 alone 83 cav 2.31 0.5s
+it   8 beta    1 J   1.3198 vol 0.1870 (dil 0.2144 g -0.018) grey 51.5% ch 0.100 worst corner hit 35 g on XB2 alone 55.2 cav 2.30 0.5s
+it   9 beta    1 J   1.1143 vol 0.1889 (dil 0.2152 g -0.014) grey 49.7% ch 0.100 worst corner hit 35 g on XB0 alone 49.3 cav 3.37 0.5s
+it  10 beta    1 J   0.9646 vol 0.1904 (dil 0.2158 g -0.012) grey 47.8% ch 0.100 worst corner hit 35 g on XB0 alone 40.8 cav 5.69 0.6s
+layout: connectivity 11.91 (limit 20.0); hottest body 8 at 13.68
+it  11 beta    1 J   0.8355 vol 0.1917 (dil 0.2161 g +0.003) grey 45.5% ch 0.100 worst corner hit 35 g on XB0 alone 35.6 cav 5.89 0.5s
+it  12 beta    1 J   0.7574 vol 0.1902 (dil 0.2137 g -0.008) grey 43.8% ch 0.100 worst corner hit 35 g on XB0 alone 33.5 cav 5.51 0.5s
+it  13 beta    1 J   0.6736 vol 0.1909 (dil 0.2137 g -0.008) grey 42.1% ch 0.100 worst corner hit 35 g on XB0 alone 29.1 cav 2.91 0.5s
+it  14 beta    1 J   0.6079 vol 0.1920 (dil 0.2138 g -0.007) grey 40.5% ch 0.100 worst corner hit 35 g on XB0 alone 26.2 cav 2.90 0.5s
+it  15 beta    1 J   0.5633 vol 0.1931 (dil 0.2142 g -0.006) grey 39.4% ch 0.100 worst corner hit 35 g on XB0 alone 24 cav 3.63 0.5s
+layout: connectivity 8.71 (limit 20.0); hottest body 8 at 9.90
+it  16 beta    1 J   0.5335 vol 0.1941 (dil 0.2145 g +0.012) grey 38.5% ch 0.100 worst corner hit 35 g on XB0 alone 22.8 cav 2.76 0.5s
+it  17 beta    1 J   0.5316 vol 0.1914 (dil 0.2113 g -0.003) grey 37.8% ch 0.100 worst corner hit 35 g on XB3 alone 22.7 cav 4.02 0.5s
+it  18 beta    1 J   0.5147 vol 0.1919 (dil 0.2114 g -0.003) grey 37.1% ch 0.100 worst corner hit 35 g on XB3 alone 22.1 cav 4.90 0.5s
+it  19 beta    1 J   0.5001 vol 0.1923 (dil 0.2115 g -0.002) grey 36.2% ch 0.100 worst corner hit 35 g on XB3 alone 21.4 cav 3.53 0.5s
+it  20 beta    1 J   0.4871 vol 0.1927 (dil 0.2117 g -0.002) grey 36.0% ch 0.100 worst corner hit 35 g on XB0 alone 20.8 cav 4.05 0.5s
+layout: connectivity 8.31 (limit 20.0); hottest body 8 at 9.36
+it  21 beta    1 J   0.4754 vol 0.1929 (dil 0.2118 g +0.013) grey 35.9% ch 0.100 worst corner hit 35 g on XB0 alone 20.4 cav 4.25 0.6s
+it  22 beta    1 J   0.4811 vol 0.1901 (dil 0.2088 g -0.001) grey 35.3% ch 0.100 worst corner hit 35 g on XB0 alone 20.9 cav 4.36 0.5s
+it  23 beta    1 J   0.4732 vol 0.1902 (dil 0.2089 g -0.001) grey 35.2% ch 0.100 worst corner hit 35 g on XB0 alone 20.5 cav 5.48 0.5s
+it  24 beta    1 J   0.4672 vol 0.1903 (dil 0.2090 g -0.001) grey 35.0% ch 0.100 worst corner hit 35 g on XB0 alone 20.1 cav 4.99 0.5s
+it  25 beta    1 J   0.4638 vol 0.1903 (dil 0.2090 g -0.001) grey 35.0% ch 0.100 worst corner hit 35 g on XB0 alone 19.8 cav 5.14 0.5s
+layout: beta 1 done: eroded design 29 bodies, main 83.1%; drawn bodies outside the main body: 26
+layout: connectivity 11.52 (limit 20.0); hottest body 8 at 12.87
+it  26 beta    2 J   0.6469 vol 0.1847 (dil 0.2389 g +0.002) grey 33.3% ch 0.100 worst corner hit 35 g on XB0 alone 29.9 cav 5.09 0.5s
+it  27 beta    2 J   0.6446 vol 0.1839 (dil 0.2381 g -0.001) grey 33.3% ch 0.092 worst corner hit 35 g on XB0 alone 28.9 cav 5.29 0.5s
+it  28 beta    2 J   0.6374 vol 0.1843 (dil 0.2383 g -0.001) grey 33.2% ch 0.100 worst corner hit 35 g on XB0 alone 28.5 cav 5.05 0.5s
+it  29 beta    2 J   0.6316 vol 0.1844 (dil 0.2383 g -0.001) grey 33.3% ch 0.100 worst corner hit 35 g on XB0 alone 28.1 cav 5.02 0.5s
+it  30 beta    2 J   0.6254 vol 0.1847 (dil 0.2383 g -0.001) grey 33.4% ch 0.100 worst corner hit 35 g on XB0 alone 27.7 cav 5.03 0.5s
+layout: connectivity 10.98 (limit 20.0); hottest body 8 at 12.32
+it  31 beta    2 J   0.6198 vol 0.1849 (dil 0.2383 g +0.000) grey 33.4% ch 0.100 worst corner hit 35 g on XB0 alone 27.4 cav 5.03 0.5s
+it  32 beta    2 J   0.6167 vol 0.1850 (dil 0.2381 g -0.001) grey 33.2% ch 0.100 worst corner hit 35 g on XB0 alone 27.2 cav 5.02 0.5s
+it  33 beta    2 J   0.6121 vol 0.1852 (dil 0.2381 g -0.001) grey 33.0% ch 0.100 worst corner hit 35 g on XB0 alone 26.8 cav 5.18 0.5s
+it  34 beta    2 J   0.6080 vol 0.1854 (dil 0.2381 g -0.000) grey 33.0% ch 0.100 worst corner hit 35 g on XB0 alone 26.5 cav 4.23 0.5s
+it  35 beta    2 J   0.6041 vol 0.1857 (dil 0.2381 g -0.000) grey 32.9% ch 0.100 worst corner hit 35 g on XB0 alone 26.3 cav 2.10 0.5s
+layout: connectivity 10.56 (limit 20.0); hottest body 8 at 11.84
+it  36 beta    2 J   0.6000 vol 0.1859 (dil 0.2381 g +0.002) grey 32.9% ch 0.100 worst corner hit 35 g on XB0 alone 26.1 cav 1.03 0.6s
+it  37 beta    2 J   0.6010 vol 0.1856 (dil 0.2376 g -0.000) grey 32.9% ch 0.100 worst corner hit 35 g on XB0 alone 26.2 cav 1.01 0.5s
+it  38 beta    2 J   0.5984 vol 0.1857 (dil 0.2376 g -0.000) grey 32.8% ch 0.100 worst corner hit 35 g on XB0 alone 25.9 cav 1.00 0.7s
+layout: beta 2 done: eroded design 30 bodies, main 60.2%; drawn bodies outside the main body: 29
+it  39 beta    4 J   1.2515 vol 0.1781 (dil 0.2684 g -0.034) grey 16.9% ch 0.100 worst corner hit 35 g on XB0 alone 65.7 cav 1.00 0.5s
+it  40 beta    4 J   1.0234 vol 0.1824 (dil 0.2762 g -0.006) grey 17.3% ch 0.100 worst corner hit 35 g on XB0 alone 49.6 cav 1.00 0.5s
+layout: connectivity 15.09 (limit 20.0); hottest body 8 at 16.76
+it  41 beta    4 J   0.9669 vol 0.1837 (dil 0.2772 g -0.003) grey 18.1% ch 0.100 worst corner hit 35 g on XB0 alone 44.9 cav 1.01 0.5s
+it  42 beta    4 J   0.9366 vol 0.1848 (dil 0.2778 g -0.001) grey 18.1% ch 0.100 worst corner hit 35 g on XB0 alone 42.7 cav 1.03 0.5s
+it  43 beta    4 J   0.9187 vol 0.1856 (dil 0.2779 g -0.001) grey 17.7% ch 0.100 worst corner hit 35 g on XB0 alone 41.6 cav 1.60 0.6s
+it  44 beta    4 J   0.9059 vol 0.1863 (dil 0.2780 g -0.001) grey 17.2% ch 0.100 worst corner hit 35 g on XB0 alone 41.1 cav 1.03 0.5s
+it  45 beta    4 J   0.8951 vol 0.1871 (dil 0.2780 g -0.001) grey 17.2% ch 0.100 worst corner hit 35 g on XB0 alone 40.7 cav 1.36 0.6s
+layout: connectivity 13.59 (limit 20.0); hottest body 8 at 15.21
+it  46 beta    4 J   0.8840 vol 0.1878 (dil 0.2780 g +0.004) grey 17.4% ch 0.100 worst corner hit 35 g on XB0 alone 40.3 cav 1.02 0.5s
+it  47 beta    4 J   0.8913 vol 0.1874 (dil 0.2767 g -0.001) grey 17.1% ch 0.100 worst corner hit 35 g on XB0 alone 41.2 cav 1.85 0.6s
+it  48 beta    4 J   0.8795 vol 0.1880 (dil 0.2768 g -0.000) grey 17.0% ch 0.100 worst corner hit 35 g on XB0 alone 40.5 cav 1.02 0.6s
+it  49 beta    4 J   0.8693 vol 0.1883 (dil 0.2768 g -0.000) grey 16.8% ch 0.100 worst corner hit 35 g on XB0 alone 40.1 cav 1.02 0.6s
+it  50 beta    4 J   0.8632 vol 0.1884 (dil 0.2768 g -0.000) grey 16.7% ch 0.100 worst corner hit 35 g on XB0 alone 39.8 cav 1.02 0.5s
+layout: connectivity 12.95 (limit 20.0); hottest body 8 at 14.54
+it  51 beta    4 J   0.8599 vol 0.1885 (dil 0.2768 g +0.007) grey 16.8% ch 0.100 worst corner hit 35 g on XB0 alone 39.6 cav 1.01 0.5s
+it  52 beta    4 J   0.8938 vol 0.1866 (dil 0.2748 g -0.001) grey 16.6% ch 0.100 worst corner hit 35 g on XB0 alone 41.8 cav 1.01 0.5s
+it  53 beta    4 J   0.8824 vol 0.1869 (dil 0.2749 g -0.000) grey 16.4% ch 0.100 worst corner hit 35 g on XB0 alone 41 cav 1.01 0.5s
+it  54 beta    4 J   0.8769 vol 0.1870 (dil 0.2749 g -0.000) grey 16.4% ch 0.100 worst corner hit 35 g on XB0 alone 40.6 cav 1.01 0.5s
+it  55 beta    4 J   0.8723 vol 0.1871 (dil 0.2749 g -0.000) grey 16.6% ch 0.100 worst corner hit 35 g on XB0 alone 40.2 cav 1.01 0.5s
+layout: connectivity 13.01 (limit 20.0); hottest body 8 at 14.60
+it  56 beta    4 J   0.8679 vol 0.1872 (dil 0.2749 g +0.004) grey 16.6% ch 0.100 worst corner hit 35 g on XB0 alone 39.8 cav 1.02 0.5s
+it  57 beta    4 J   0.8815 vol 0.1864 (dil 0.2736 g -0.000) grey 16.2% ch 0.100 worst corner hit 35 g on XB0 alone 40.9 cav 1.02 0.5s
+layout: stopped (beta_stop) at it 57, beta 4, 29 s
+layout: beta 4 done: eroded design 46 bodies, main 28.9%; drawn bodies outside the main body: 38
+coarse stage done: 57 iterations, 124 s, peak 1.399096 GB
+carrier: grid (56, 32, 64) h 2.5 = 114,688 cells; design 12,105 (189.1 cm3), drawn 2,027, void 100,556
+  support default: 20 cells, 92 nodes
+  load landing tilt20 az90 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4: 88.9 cm (spring capacity: velcro pack: up the two stra: no cell centre in the region at h 2.5; using the 522 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt20 az45 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4: 79.1 cm (moment_i: HL+-B0): no cell centre in the region at h 2.5; using the 522 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt20 az135 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4: 84.0 cm (moment_i: CMB-RB): no cell centre in the region at h 2.5; using the 522 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt20 az315 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4: 97.6 cm (moment_j: CMB-KL-): no cell centre in the region at h 2.5; using the 522 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt20 az225 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4: 114.8 cm (spring capacity: velcro pack: up the two st: no cell centre in the region at h 2.5; using the 522 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing one foot XB1 tilt 30: 40.5 cm (moment_j: B1-CS+): no cell centre in the region at h 2.5; using the 522 cells it intersects (3 x 3 x 3 samples per cell)
+  load corner hit 35 g on XB4 alone, dir (-0.69 -0.68 -0.25): no cell centre in the region at h 2.5; using the 522 cells it intersects (3 x 3 x 3 samples per cell)
+  load corner hit 35 g on XB2 alone, dir (-0.69 +0.68 -0.25): no cell centre in the region at h 2.5; using the 522 cells it intersects (3 x 3 x 3 samples per cell)
+  load corner hit 35 g on XB3 alone, dir (-0.96 -0.00 -0.28): no cell centre in the region at h 2.5; using the 522 cells it intersects (3 x 3 x 3 samples per cell)
+  load corner hit 35 g on XB0 alone, dir (+0.64 +0.72 -0.26): no cell centre in the region at h 2.5; using the 522 cells it intersects (3 x 3 x 3 samples per cell)
+layout: organic finish: drawn bodies kept as 2.5 mm functional skins (30.80 cm3); 0.88 cm3 of drawn volume opened to the design
+layout: min member 6.25 mm (rods), plates 5.68 mm, filter radius 6.44 mm = 2.58 cells, erosion depth 1.71 mm; volfrac 0.184 of 12,161 design cells
+layout: WARNING nearly mirrored in z (1.6% of passive cells differ): no symmetry
+layout: 10 drawn bodies (1,971 cells), held solid in every realization; eroded filter: masked
+layout: gate ties: held bodies thinner than 2.0 mm (117 cells) count by their cover; 8 bodies tied to body 3
+layout: 10 load cases + 54 tie cases (9 bodies tied, 1 held by support 'default') + 48 gate ties + 0 held ties
+layout: 102 tie cases dropped; 9 drawn bodies held to body 3 by the connectivity row instead (limit 20.0 x the all-solid measure)
+layout: reachability OK: every drawn body can be joined by members of 6.25 mm
+fem: grid (56, 32, 64) = 114,688 elements, 59,172 active dofs; backend direct (direct estimate 0.4 GB, budget 11.8 GB)
+audit: memory: estimated peak 1.6 GB (held 0.57, factor 0.4, assembly 0.14, block 0.46, energies 0.05) for 10 cases on 59,172 active dofs (direct), limit 14 GB
+audit: memory: build from the envelope: estimated peak 3.5 GB (held 0.57, gate 2.96, mesh 0.0) for a 121.7 x 59.9 x 146.2 mm part (71 M gate cells at 0.25 mm; held + the larger of gate and mesh, one after the other), limit 14 GB
+cavity: no-sealed-void constraint on 14,145 cells (8,613 free nodes), T0 22.84; 13 fixed-void cells no outside reaches (drawn chamber)
+audit: room_full 1.147 filled solid ('landing tilt20 az315 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4: 97.6 cm (moment_j: CMB-KL-)'), budget 18% of the room, uniformly thinned ~6.22
+layout: warm start from a (32, 16, 32) grid (h 5.0): mean x 0.203
+connect: 9 drawn bodies must join the hub through material; 14,132 cells, 18,806 free nodes, T0 0.2979
+layout: connectivity 194.96 (limit 20.0); hottest body 9 at 226.52
+memory: peak 1.6 GB after the first iteration (estimate 1.63 GB, limit 14 GB)
+it   1 beta    4 J  10.0000 vol 0.1793 (dil 0.3484 g -0.028) grey 33.6% ch 0.100 worst corner hit 35 g on XB3 alone 2.31e+04 cav 1.86 (off) 18.2s
+it   2 beta    4 J  10.2569 vol 0.1868 (dil 0.3597 g +0.003) grey 35.2% ch 0.100 worst corner hit 35 g on XB3 alone 2.37e+04 cav 2.14 (off) 17.5s
+layout: beta 4 done: eroded design 19 bodies, main 34.6%; drawn bodies outside the main body: 13
+layout: no-cavity row on at it 3 (measure 3.76, limit 5.0)
+it   3 beta    8 J  24.1915 vol 0.1755 (dil 0.3944 g -0.049) grey 16.9% ch 0.100 worst corner hit 35 g on XB3 alone 5.23e+04 cav 3.76 17.8s
+it   4 beta    8 J  20.4630 vol 0.1878 (dil 0.4073 g -0.018) grey 17.7% ch 0.100 worst corner hit 35 g on XB3 alone 4.68e+04 cav 3.04 18.3s
+layout: beta 8 done: eroded design 17 bodies, main 35.4%; drawn bodies outside the main body: 13
+it   5 beta   16 J  28.8093 vol 0.1940 (dil 0.4085 g +0.052) grey  8.1% ch 0.100 worst corner hit 35 g on XB3 alone 6.51e+04 cav 3.09 17.1s
+layout: connectivity 111.76 (limit 20.0); hottest body 4 at 135.76
+it   6 beta   16 J  27.3326 vol 0.2041 (dil 0.4093 g +0.054) grey  7.9% ch 0.100 worst corner hit 35 g on XB3 alone 6.27e+04 cav 2.82 17.2s
+layout: beta 16 done: eroded design 18 bodies, main 36.1%; drawn bodies outside the main body: 12
+it   7 beta   32 J  27.9566 vol 0.1987 (dil 0.3965 g +0.077) grey  3.7% ch 0.100 worst corner hit 35 g on XB3 alone 6.42e+04 cav 2.60 17.9s
+it   8 beta   32 J  27.0935 vol 0.1885 (dil 0.3827 g +0.040) grey  3.8% ch 0.100 worst corner hit 35 g on XB3 alone 6.22e+04 cav 2.99 18.1s
+layout: stopped (max_stage) at it 8, beta 32, 142 s
+layout: beta 32 done: eroded design 13 bodies, main 66.6%; drawn bodies outside the main body: 12
+layout done: 322 s, peak 1.694064 GB
+build: organic surface at pitch 0.312 mm (x8), skins 26.73 cm3, field 69.22 cm3, in env - cuts 64.47 cm3 (layout 64.47, level offset +0.817 mm), fillet 2.5 mm, rims 1.0 mm, mesh 820,642 faces, 482 s
+build: 9 shells, volumes [58262.1, 2655.5, 895.8, 895.8, 895.8, 895.8] mm3; dropped specks [11.91, 0.0]; sealed cavities filled [] mm3
+audit: memory: build before the export cleanup: estimated peak 5.2 GB (held 0.64, gate 2.4, mesh 4.59) for a 115.8 x 53.9 x 137.8 mm part (57 M gate cells at 0.25 mm, 820,642 faces; held + the larger of gate and mesh, one after the other), limit 14 GB
+build: export cleanup: 1 speck(s) [0.016] mm3, 0 sliver(s) [] (thick, core mm3) removed, 0.01 mm3 in all; 0 thin wall(s) kept for the gate (over 10.0 mm3 of core, or drawn: 0); 55 s
+build: export: 502,626 -> 502,626 faces, 0 degenerate + 0 folded faces dropped, 2 caps split (2 left), 0 shell(s) dropped [], 7 body(ies), first pass {'degenerate': 522, 'folded': 56, 'caps_split': 88, 'caps_left': 2, 'watertight': True, 'faces': 740752, 'n_dropped_shells': 0, 'dropped_shells': []}, simplified 0.005 mm, watertight
+audit: memory: build before the export cleanup: measured peak 3.24 GB (estimate 5.22 GB)
+audit: memory: build before the solid check: estimated peak 3.2 GB (held 0.78, gate 2.4, mesh 0.0) for a 115.8 x 53.9 x 137.8 mm part (57 M gate cells at 0.25 mm; held + the larger of gate and mesh, one after the other), limit 14 GB
+audit: memory: build before the solid check: measured peak 3.41 GB (estimate 3.18 GB)
+solid check: FAIL {"bodies_plain": 7, "specks_plain": 0, "bodies_eroded": 8, "eroded_volumes_mm3": [30683.4, 8526.6, 1150.8, 410.6, 410.2, 410.1], "sealed_voids": [], "inner_shells": [], "necks": [{"neck_under_mm": 1.8, "blob_thick_mm": 13.9, "joint_mm2": 10.2, "blob_mm3": 8526.6, "at": [-146.4, -59.0, -44.6]}, {"neck_under_mm": 1.8, "blob_thick_mm": 3.5, "joint_mm2": 0.0, "blob_mm3": 410.2, "at": [-156.9, -85.0, -25.6]}, {"neck_under_mm": 1.8, "blob_thick_mm": 3.5, "joint_mm2": 0.0, "blob_mm3": 409.6, "at": [-156.9, -85.0, 25.6]}, {"neck_under_mm": 1.8, "blob_thick_mm": 4.1, "joint_mm2": 0.0, "blob_mm3": 1150.
+function check: {'skin_mm3': 7035.3, 'skin_missing_mm3': 0.0, 'in_cuts_mm3': 0.0, 'outside_env_mm3': 0.0, 'ok': True}
+strength: 1076 cells of the built part are joined to no support at h 2.5 (a feature under the cell size): left out
+strength: worst index 7.98 in 'landing tilt20 az90 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4: 88.9 cm (spring capacity: velcro pack: up the two stra' at [-76.9, -56.3, -13.8]
+render failed: No module named 'matplotlib'
+RESULT {"name": "carrier", "solid_ok": false, "mass_g": 79.47, "worst": 7.983, "function_ok": true, "bodies": 7}
+SUMMARY {"part": "carrier", "name": "pack carrier", "pas": "pass1", "tag": "", "gen_scale": 1.0, "smoke": true, "h": 2.5, "backend": "direct", "caps": {"min_stage": 2, "max_stage": 2, "hold_stage": 2}, "time_limit_s": 7200, "gen_cm3": 34.18, "setup_hash": "4954633c22f0", "fmm_path": "scipy_edt_fallback", "factor": "splu (scipy; pypardiso not installed)", "print_down_drone": [0.0, 1.0, 0.0], "status": null, "fail": null, "engine_solid_ok": false, "mass_drawn_g": 79.68, "mass_engine_g": 79.47, "worst_topo": 7.983, "worst_topo_case": "landing tilt20 az90 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4: 88.9 cm (spring capacity: velcro pack: up the two stra", "worst_drawn": 20.683, "worst_drawn_case": "landing tilt20 az315 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4: 97.6 cm (moment_j: CMB-KL-)", "total_s": 1180, "peak_gb": 1.694064, "peak_rss_gb": 3.57, "iterations": 0, "gate": {"gate": {"ok": false, "line": "/home/user/nox/.claude/worktrees/agent-a48e6d52963615620/duet/overseer/topo_runs/carrier/pass1_smoke/carrier.stl FAIL {'bodies_plain': 7, 'bodies_eroded': 8, 'eroded_volumes_mm3': [30683.4, 8526.6, 1150.8, 410.6, 410.2, 410.1], 'necks': [{'neck_under_mm': 1.8, 'blob_thick_mm': 13.9, 'joint_mm2': 10.2, 'blob_mm3': 8526.6, 'at': [-146.4, -59.0, -44.6]}, {'neck_under_mm': 1.8, 'blob_thick_mm': 3.5, 'joint_mm2': 0.0, 'blob_mm3': 410.2, 'at': [-156.9, -85.0, -25.6]}, {'neck_under_mm': 1.8, 'blob_thick_mm': 3.5, 'joint_mm2': 0.0, 'blob_mm3': 409.6, 'at': [-156.9, -85.0, 25.6]}, {'neck_under_mm': 1.8"}, "wall2": {"ok": false, "line": "/home/user/nox/.claude/worktrees/agent-a48e6d52963615620/duet/overseer/topo_runs/carrier/pass1_smoke/carrier.stl FAIL {'bodies_plain': 7, 'bodies_eroded': 8, 'eroded_volumes_mm3': [28507.7, 7810.9, 956.5, 281.9, 281.5, 281.4], 'necks': [{'neck_under_mm': 1.8, 'blob_thick_mm': 13.9, 'joint_mm2': 10.2, 'blob_mm3': 8526.6, 'at': [-146.4, -59.0, -44.6]}, {'neck_under_mm': 1.8, 'blob_thick_mm': 3.5, 'joint_mm2': 0.0, 'blob_mm3': 410.2, 'at': [-156.9, -85.0, -25.6]}, {'neck_under_mm': 1.8, 'blob_thick_mm': 3.5, 'joint_mm2': 0.0, 'blob_mm3': 409.6, 'at': [-156.9, -85.0, 25.6]}, {'neck_under_mm': 1.8,"}}, "print_extent_mm": [115.8, 53.9, 137.8], "mass_topo_g": 78.18, "accepted": false}

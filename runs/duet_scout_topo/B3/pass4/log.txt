@@ -1,0 +1,325 @@
+gen (equal mass): drawn part 15511 mm3 (15843 at the wall rule), interfaces 7306 (exact), room 30718 -> 8.204 cm3 (x 1.0)
+duet scout topo: B3 pass pass4 h 2.0 gen 8.204 cm3 fmm scipy_edt_fallback factor splu (scipy; pypardiso not installed) setup 36df82634416
+drawn part on the same grid and cases: worst 0.319 in corner hit 35 g on UB3 alone, dir (-0.92 +0.00 -0.38) (ok)
+=== B3: h 2.0, generated 8.204 cm3, min member 3.2 mm, cores 4
+B3: grid (40, 32, 32) h 2.0 = 40,960 cells; design 3,824 (30.6 cm3), drawn 906, void 36,230
+  support default: 80 cells, 183 nodes
+layout: min member 3.20 -> 6.25 mm so members survive the solid gate's 2.0 mm erosion round the drawn bodies
+audit: FAIL drawn_wall: a drawn body has a wall under 2 mm at [-58.6, 5.2, 90.8] after its cuts (1.1 mm by the gate's rule, 23.2 mm3): the gate fails it wherever the engine leaves it exposed, and the cleanup may not cut drawn material (a 2.0 collar wall with 0.5 resin grooves is 1.5 at the grooves). Thicken the wall, shallow the cut, or declare it thin_ok.
+audit: FAIL drawn_wall: a drawn body has a wall under 2 mm at [-58.6, -5.2, 90.8] after its cuts (1.1 mm by the gate's rule, 23.2 mm3): the gate fails it wherever the engine leaves it exposed, and the cleanup may not cut drawn material (a 2.0 collar wall with 0.5 resin grooves is 1.5 at the grooves). Thicken the wall, shallow the cut, or declare it thin_ok.
+B3: grid (24, 16, 16) h 4.0 = 6,144 cells; design 476 (30.5 cm3), drawn 120, void 5,548
+  support default: 12 cells, 42 nodes
+  load corner hit 35 g on UB3 alone, dir (-0.92 +0.00 -0.38): no cell centre in the region at h 4.0; using the 5 cells it intersects (3 x 3 x 3 samples per cell)
+  load corner hit 35 g on UB3 alone, dir (-0.92 +0.00 -0.38): no cell centre in the region at h 4.0; using the 6 cells it intersects (3 x 3 x 3 samples per cell)
+  load corner hit 35 g on UB3 alone, dir (-0.92 +0.00 -0.38): no cell centre in the region at h 4.0; using the 4 cells it intersects (3 x 3 x 3 samples per cell)
+  load corner hit 35 g on UB3 alone, dir (-0.92 +0.00 -0.38): no cell centre in the region at h 4.0; using the 2 cells it intersects (3 x 3 x 3 samples per cell)
+  load corner hit 35 g on UB3 alone, dir (-0.92 +0.00 -0.38): no cell centre in the region at h 4.0; using the 6 cells it intersects (3 x 3 x 3 samples per cell)
+  load corner hit 35 g on UB3 alone, dir (-0.92 +0.00 -0.38): no cell centre in the region at h 4.0; using the 4 cells it intersects (3 x 3 x 3 samples per cell)
+  load corner hit 35 g on UB3 alone, dir (-0.92 +0.00 -0.38): no cell centre in the region at h 4.0; using the 2 cells it intersects (3 x 3 x 3 samples per cell)
+  load corner hit 35 g on UB3 alone, dir (-0.92 +0.00 -0.38): no cell centre in the region at h 4.0; using the 5 cells it intersects (3 x 3 x 3 samples per cell)
+  load corner hit 35 g on UB7 alone, dir (+0.94 +0.00 -0.34): no cell centre in the region at h 4.0; using the 5 cells it intersects (3 x 3 x 3 samples per cell)
+  load corner hit 35 g on UB7 alone, dir (+0.94 +0.00 -0.34): no cell centre in the region at h 4.0; using the 6 cells it intersects (3 x 3 x 3 samples per cell)
+  load corner hit 35 g on UB7 alone, dir (+0.94 +0.00 -0.34): no cell centre in the region at h 4.0; using the 4 cells it intersects (3 x 3 x 3 samples per cell)
+  load corner hit 35 g on UB7 alone, dir (+0.94 +0.00 -0.34): no cell centre in the region at h 4.0; using the 2 cells it intersects (3 x 3 x 3 samples per cell)
+  load corner hit 35 g on UB7 alone, dir (+0.94 +0.00 -0.34): no cell centre in the region at h 4.0; using the 6 cells it intersects (3 x 3 x 3 samples per cell)
+  load corner hit 35 g on UB7 alone, dir (+0.94 +0.00 -0.34): no cell centre in the region at h 4.0; using the 4 cells it intersects (3 x 3 x 3 samples per cell)
+  load corner hit 35 g on UB7 alone, dir (+0.94 +0.00 -0.34): no cell centre in the region at h 4.0; using the 2 cells it intersects (3 x 3 x 3 samples per cell)
+  load corner hit 35 g on UB7 alone, dir (+0.94 +0.00 -0.34): no cell centre in the region at h 4.0; using the 5 cells it intersects (3 x 3 x 3 samples per cell)
+  load corner hit 35 g on UT4 alone, dir (-0.68 -0.68 +0.29): no cell centre in the region at h 4.0; using the 5 cells it intersects (3 x 3 x 3 samples per cell)
+  load corner hit 35 g on UT4 alone, dir (-0.68 -0.68 +0.29): no cell centre in the region at h 4.0; using the 6 cells it intersects (3 x 3 x 3 samples per cell)
+  load corner hit 35 g on UT4 alone, dir (-0.68 -0.68 +0.29): no cell centre in the region at h 4.0; using the 4 cells it intersects (3 x 3 x 3 samples per cell)
+  load corner hit 35 g on UT4 alone, dir (-0.68 -0.68 +0.29): no cell centre in the region at h 4.0; using the 2 cells it intersects (3 x 3 x 3 samples per cell)
+  load corner hit 35 g on UT4 alone, dir (-0.68 -0.68 +0.29): no cell centre in the region at h 4.0; using the 6 cells it intersects (3 x 3 x 3 samples per cell)
+  load corner hit 35 g on UT4 alone, dir (-0.68 -0.68 +0.29): no cell centre in the region at h 4.0; using the 4 cells it intersects (3 x 3 x 3 samples per cell)
+  load corner hit 35 g on UT4 alone, dir (-0.68 -0.68 +0.29): no cell centre in the region at h 4.0; using the 2 cells it intersects (3 x 3 x 3 samples per cell)
+  load corner hit 35 g on UT4 alone, dir (-0.68 -0.68 +0.29): no cell centre in the region at h 4.0; using the 5 cells it intersects (3 x 3 x 3 samples per cell)
+  load corner hit 35 g on UT2 alone, dir (-0.68 +0.68 +0.29): no cell centre in the region at h 4.0; using the 5 cells it intersects (3 x 3 x 3 samples per cell)
+  load corner hit 35 g on UT2 alone, dir (-0.68 +0.68 +0.29): no cell centre in the region at h 4.0; using the 6 cells it intersects (3 x 3 x 3 samples per cell)
+  load corner hit 35 g on UT2 alone, dir (-0.68 +0.68 +0.29): no cell centre in the region at h 4.0; using the 4 cells it intersects (3 x 3 x 3 samples per cell)
+  load corner hit 35 g on UT2 alone, dir (-0.68 +0.68 +0.29): no cell centre in the region at h 4.0; using the 2 cells it intersects (3 x 3 x 3 samples per cell)
+  load corner hit 35 g on UT2 alone, dir (-0.68 +0.68 +0.29): no cell centre in the region at h 4.0; using the 6 cells it intersects (3 x 3 x 3 samples per cell)
+  load corner hit 35 g on UT2 alone, dir (-0.68 +0.68 +0.29): no cell centre in the region at h 4.0; using the 4 cells it intersects (3 x 3 x 3 samples per cell)
+  load corner hit 35 g on UT2 alone, dir (-0.68 +0.68 +0.29): no cell centre in the region at h 4.0; using the 2 cells it intersects (3 x 3 x 3 samples per cell)
+  load corner hit 35 g on UT2 alone, dir (-0.68 +0.68 +0.29): no cell centre in the region at h 4.0; using the 5 cells it intersects (3 x 3 x 3 samples per cell)
+  load corner hit 35 g on UB4 alone, dir (-0.68 -0.68 -0.28): no cell centre in the region at h 4.0; using the 5 cells it intersects (3 x 3 x 3 samples per cell)
+  load corner hit 35 g on UB4 alone, dir (-0.68 -0.68 -0.28): no cell centre in the region at h 4.0; using the 6 cells it intersects (3 x 3 x 3 samples per cell)
+  load corner hit 35 g on UB4 alone, dir (-0.68 -0.68 -0.28): no cell centre in the region at h 4.0; using the 4 cells it intersects (3 x 3 x 3 samples per cell)
+  load corner hit 35 g on UB4 alone, dir (-0.68 -0.68 -0.28): no cell centre in the region at h 4.0; using the 2 cells it intersects (3 x 3 x 3 samples per cell)
+  load corner hit 35 g on UB4 alone, dir (-0.68 -0.68 -0.28): no cell centre in the region at h 4.0; using the 6 cells it intersects (3 x 3 x 3 samples per cell)
+  load corner hit 35 g on UB4 alone, dir (-0.68 -0.68 -0.28): no cell centre in the region at h 4.0; using the 4 cells it intersects (3 x 3 x 3 samples per cell)
+  load corner hit 35 g on UB4 alone, dir (-0.68 -0.68 -0.28): no cell centre in the region at h 4.0; using the 2 cells it intersects (3 x 3 x 3 samples per cell)
+  load corner hit 35 g on UB4 alone, dir (-0.68 -0.68 -0.28): no cell centre in the region at h 4.0; using the 5 cells it intersects (3 x 3 x 3 samples per cell)
+  load corner hit 35 g on UB2 alone, dir (-0.68 +0.68 -0.28): no cell centre in the region at h 4.0; using the 5 cells it intersects (3 x 3 x 3 samples per cell)
+  load corner hit 35 g on UB2 alone, dir (-0.68 +0.68 -0.28): no cell centre in the region at h 4.0; using the 6 cells it intersects (3 x 3 x 3 samples per cell)
+  load corner hit 35 g on UB2 alone, dir (-0.68 +0.68 -0.28): no cell centre in the region at h 4.0; using the 4 cells it intersects (3 x 3 x 3 samples per cell)
+  load corner hit 35 g on UB2 alone, dir (-0.68 +0.68 -0.28): no cell centre in the region at h 4.0; using the 2 cells it intersects (3 x 3 x 3 samples per cell)
+  load corner hit 35 g on UB2 alone, dir (-0.68 +0.68 -0.28): no cell centre in the region at h 4.0; using the 6 cells it intersects (3 x 3 x 3 samples per cell)
+  load corner hit 35 g on UB2 alone, dir (-0.68 +0.68 -0.28): no cell centre in the region at h 4.0; using the 4 cells it intersects (3 x 3 x 3 samples per cell)
+  load corner hit 35 g on UB2 alone, dir (-0.68 +0.68 -0.28): no cell centre in the region at h 4.0; using the 2 cells it intersects (3 x 3 x 3 samples per cell)
+  load corner hit 35 g on UB2 alone, dir (-0.68 +0.68 -0.28): no cell centre in the region at h 4.0; using the 5 cells it intersects (3 x 3 x 3 samples per cell)
+  load crash 35 g dir (+0.00 +0.00 +1.00) on UT0-UT2-UT4-UT6: no cell centre in the region at h 4.0; using the 5 cells it intersects (3 x 3 x 3 samples per cell)
+  load crash 35 g dir (+0.00 +0.00 +1.00) on UT0-UT2-UT4-UT6: no cell centre in the region at h 4.0; using the 6 cells it intersects (3 x 3 x 3 samples per cell)
+  load crash 35 g dir (+0.00 +0.00 +1.00) on UT0-UT2-UT4-UT6: no cell centre in the region at h 4.0; using the 4 cells it intersects (3 x 3 x 3 samples per cell)
+  load crash 35 g dir (+0.00 +0.00 +1.00) on UT0-UT2-UT4-UT6: no cell centre in the region at h 4.0; using the 2 cells it intersects (3 x 3 x 3 samples per cell)
+  load crash 35 g dir (+0.00 +0.00 +1.00) on UT0-UT2-UT4-UT6: no cell centre in the region at h 4.0; using the 6 cells it intersects (3 x 3 x 3 samples per cell)
+  load crash 35 g dir (+0.00 +0.00 +1.00) on UT0-UT2-UT4-UT6: no cell centre in the region at h 4.0; using the 4 cells it intersects (3 x 3 x 3 samples per cell)
+  load crash 35 g dir (+0.00 +0.00 +1.00) on UT0-UT2-UT4-UT6: no cell centre in the region at h 4.0; using the 2 cells it intersects (3 x 3 x 3 samples per cell)
+  load crash 35 g dir (+0.00 +0.00 +1.00) on UT0-UT2-UT4-UT6: no cell centre in the region at h 4.0; using the 5 cells it intersects (3 x 3 x 3 samples per cell)
+  load crash 35 g dir (+0.00 +0.00 -1.00) on UB3-UB1-UB5-UB7-UB6-UB4-UB2-UB0: no cell centre in the region at h 4.0; using the 5 cells it intersects (3 x 3 x 3 samples per cell)
+  load crash 35 g dir (+0.00 +0.00 -1.00) on UB3-UB1-UB5-UB7-UB6-UB4-UB2-UB0: no cell centre in the region at h 4.0; using the 6 cells it intersects (3 x 3 x 3 samples per cell)
+  load crash 35 g dir (+0.00 +0.00 -1.00) on UB3-UB1-UB5-UB7-UB6-UB4-UB2-UB0: no cell centre in the region at h 4.0; using the 4 cells it intersects (3 x 3 x 3 samples per cell)
+  load crash 35 g dir (+0.00 +0.00 -1.00) on UB3-UB1-UB5-UB7-UB6-UB4-UB2-UB0: no cell centre in the region at h 4.0; using the 2 cells it intersects (3 x 3 x 3 samples per cell)
+  load crash 35 g dir (+0.00 +0.00 -1.00) on UB3-UB1-UB5-UB7-UB6-UB4-UB2-UB0: no cell centre in the region at h 4.0; using the 6 cells it intersects (3 x 3 x 3 samples per cell)
+  load crash 35 g dir (+0.00 +0.00 -1.00) on UB3-UB1-UB5-UB7-UB6-UB4-UB2-UB0: no cell centre in the region at h 4.0; using the 4 cells it intersects (3 x 3 x 3 samples per cell)
+  load crash 35 g dir (+0.00 +0.00 -1.00) on UB3-UB1-UB5-UB7-UB6-UB4-UB2-UB0: no cell centre in the region at h 4.0; using the 2 cells it intersects (3 x 3 x 3 samples per cell)
+  load crash 35 g dir (+0.00 +0.00 -1.00) on UB3-UB1-UB5-UB7-UB6-UB4-UB2-UB0: no cell centre in the region at h 4.0; using the 5 cells it intersects (3 x 3 x 3 samples per cell)
+layout: organic finish: drawn bodies kept as 2.8 mm functional skins (7.04 cm3); 0.64 cm3 of drawn volume opened to the design
+layout: min member 6.25 mm (rods), plates 5.68 mm, filter radius 6.44 mm = 1.61 cells, erosion depth 1.71 mm; volfrac 0.284 of 486 design cells
+layout: WARNING filter radius 1.61 cells < 2: the grid is too coarse for 6.25 mm members; use h <= 2.58
+layout: drawn bodies and keep-outs mirror about y: the design is held symmetric there
+layout: WARNING nearly mirrored in z (8.0% of passive cells differ): no symmetry
+layout: 2 drawn bodies (110 cells), held solid in every realization; eroded filter: masked
+layout: 8 load cases + 6 tie cases (1 bodies tied, 1 held by support 'default') + 0 gate ties + 0 held ties
+layout: 6 tie cases dropped; 1 drawn bodies held to body 2 by the connectivity row instead (limit 20.0 x the all-solid measure)
+fem: grid (24, 16, 16) = 6,144 elements, 3,276 active dofs; backend direct (direct estimate 0.0 GB, budget 11.8 GB)
+audit: memory: estimated peak 0.3 GB (held 0.29, factor 0.01, assembly 0.01, block 0.03, energies 0.0) for 8 cases on 3,276 active dofs (direct), limit 14 GB
+audit: memory: build from the envelope: estimated peak 0.8 GB (held 0.29, gate 0.46, mesh 0.0) for a 72.9 x 45.5 x 48.9 mm part (11 M gate cells at 0.25 mm; held + the larger of gate and mesh, one after the other), limit 14 GB
+cavity: no-sealed-void constraint on 600 cells (211 free nodes), T0 19.28; 4 fixed-void cells no outside reaches (drawn chamber)
+connect: 1 drawn bodies must join the hub through material; 596 cells, 940 free nodes, T0 0.07262
+layout: connectivity 90.77 (limit 20.0); hottest body 1 at 90.77
+layout: no-cavity row on at it 1 (measure 3.98, limit 5.0)
+memory: peak 0.8 GB after the first iteration (estimate 0.34 GB, limit 14 GB)
+it   1 beta    1 J  10.0000 vol 0.2414 (dil 0.2837 g -0.151) grey 99.2% ch 0.100 worst corner hit 35 g on UB3 alone 68.9 cav 3.98 0.1s
+it   2 beta    1 J   3.9084 vol 0.2735 (dil 0.3176 g -0.050) grey 91.8% ch 0.100 worst corner hit 35 g on UB3 alone 26.8 cav 1.02 0.1s
+it   3 beta    1 J   2.4586 vol 0.2809 (dil 0.3228 g -0.034) grey 81.9% ch 0.100 worst corner hit 35 g on UB3 alone 16 cav 6.24 0.1s
+it   4 beta    1 J   1.7050 vol 0.2869 (dil 0.3270 g -0.021) grey 79.8% ch 0.100 worst corner hit 35 g on UB3 alone 11.4 cav 11.18 0.2s
+it   5 beta    1 J   1.4483 vol 0.2919 (dil 0.3305 g -0.011) grey 76.5% ch 0.100 worst corner hit 35 g on UB3 alone 9.55 cav 4.85 0.1s
+layout: connectivity 14.12 (limit 20.0); hottest body 1 at 14.12
+it   6 beta    1 J   1.2823 vol 0.2936 (dil 0.3314 g +0.003) grey 75.3% ch 0.100 worst corner hit 35 g on UB3 alone 8.53 cav 3.69 0.1s
+it   7 beta    1 J   1.1944 vol 0.2914 (dil 0.3281 g -0.007) grey 73.3% ch 0.100 worst corner hit 35 g on UB3 alone 7.88 cav 4.32 0.1s
+it   8 beta    1 J   1.0768 vol 0.2926 (dil 0.3282 g -0.007) grey 71.2% ch 0.100 worst corner hit 35 g on UB3 alone 7.09 cav 6.51 0.1s
+it   9 beta    1 J   0.9839 vol 0.2940 (dil 0.3285 g -0.006) grey 70.4% ch 0.100 worst corner hit 35 g on UB3 alone 6.51 cav 4.78 0.1s
+it  10 beta    1 J   0.9167 vol 0.2954 (dil 0.3290 g -0.004) grey 70.4% ch 0.100 worst corner hit 35 g on UB3 alone 6.03 cav 5.70 0.1s
+layout: connectivity 8.43 (limit 20.0); hottest body 1 at 8.43
+it  11 beta    1 J   0.8753 vol 0.2966 (dil 0.3294 g +0.010) grey 69.5% ch 0.100 worst corner hit 35 g on UB3 alone 5.81 cav 5.96 0.1s
+it  12 beta    1 J   0.8767 vol 0.2933 (dil 0.3255 g -0.002) grey 69.1% ch 0.100 worst corner hit 35 g on UB3 alone 5.79 cav 3.77 0.1s
+it  13 beta    1 J   0.8537 vol 0.2939 (dil 0.3256 g -0.002) grey 68.7% ch 0.100 worst corner hit 35 g on UB3 alone 5.66 cav 4.22 0.1s
+it  14 beta    1 J   0.8343 vol 0.2946 (dil 0.3257 g -0.002) grey 68.3% ch 0.100 worst corner hit 35 g on UB3 alone 5.52 cav 4.69 0.1s
+it  15 beta    1 J   0.8200 vol 0.2951 (dil 0.3258 g -0.001) grey 67.9% ch 0.100 worst corner hit 35 g on UB3 alone 5.42 cav 4.53 0.1s
+layout: connectivity 7.19 (limit 20.0); hottest body 1 at 7.19
+it  16 beta    1 J   0.8110 vol 0.2955 (dil 0.3260 g +0.011) grey 67.9% ch 0.100 worst corner hit 35 g on UB3 alone 5.38 cav 4.54 0.1s
+it  17 beta    1 J   0.8280 vol 0.2921 (dil 0.3223 g -0.001) grey 67.1% ch 0.100 worst corner hit 35 g on UB3 alone 5.48 cav 3.12 0.1s
+layout: beta 1 done: eroded design 8 bodies, main 94.5%; drawn bodies outside the main body: 7
+it  18 beta    2 J   1.2319 vol 0.2836 (dil 0.3736 g -0.002) grey 57.6% ch 0.100 worst corner hit 35 g on UB3 alone 8.08 cav 5.45 0.1s
+it  19 beta    2 J   1.2044 vol 0.2834 (dil 0.3738 g -0.002) grey 58.4% ch 0.063 worst corner hit 35 g on UB3 alone 8.03 cav 4.41 0.1s
+it  20 beta    2 J   1.1885 vol 0.2843 (dil 0.3743 g -0.001) grey 57.6% ch 0.082 worst corner hit 35 g on UB3 alone 7.9 cav 4.94 0.2s
+layout: connectivity 10.67 (limit 20.0); hottest body 1 at 10.67
+it  21 beta    2 J   1.1805 vol 0.2847 (dil 0.3743 g -0.000) grey 57.2% ch 0.075 worst corner hit 35 g on UB3 alone 7.83 cav 5.02 0.1s
+it  22 beta    2 J   1.1746 vol 0.2850 (dil 0.3743 g -0.000) grey 56.0% ch 0.092 worst corner hit 35 g on UB3 alone 7.77 cav 4.91 0.1s
+it  23 beta    2 J   1.1679 vol 0.2854 (dil 0.3743 g -0.000) grey 56.4% ch 0.100 worst corner hit 35 g on UB3 alone 7.71 cav 4.88 0.1s
+it  24 beta    2 J   1.1599 vol 0.2858 (dil 0.3742 g -0.001) grey 56.8% ch 0.100 worst corner hit 35 g on UB3 alone 7.65 cav 4.35 0.1s
+it  25 beta    2 J   1.1521 vol 0.2862 (dil 0.3743 g -0.000) grey 56.8% ch 0.100 worst corner hit 35 g on UB3 alone 7.58 cav 3.09 0.1s
+layout: connectivity 10.02 (limit 20.0); hottest body 1 at 10.02
+it  26 beta    2 J   1.1452 vol 0.2865 (dil 0.3743 g +0.002) grey 56.4% ch 0.100 worst corner hit 35 g on UB3 alone 7.51 cav 2.52 0.1s
+it  27 beta    2 J   1.1462 vol 0.2862 (dil 0.3735 g -0.000) grey 56.0% ch 0.100 worst corner hit 35 g on UB3 alone 7.48 cav 2.31 0.1s
+it  28 beta    2 J   1.1396 vol 0.2864 (dil 0.3735 g -0.000) grey 55.6% ch 0.100 worst corner hit 35 g on UB3 alone 7.45 cav 2.34 0.1s
+it  29 beta    2 J   1.1335 vol 0.2866 (dil 0.3735 g -0.000) grey 55.6% ch 0.100 worst corner hit 35 g on UB3 alone 7.43 cav 2.43 0.1s
+it  30 beta    2 J   1.1263 vol 0.2868 (dil 0.3735 g -0.000) grey 55.1% ch 0.100 worst corner hit 35 g on UB3 alone 7.39 cav 2.64 0.1s
+layout: connectivity 9.44 (limit 20.0); hottest body 1 at 9.44
+it  31 beta    2 J   1.1178 vol 0.2871 (dil 0.3735 g +0.002) grey 55.6% ch 0.100 worst corner hit 35 g on UB3 alone 7.35 cav 3.13 0.1s
+it  32 beta    2 J   1.1204 vol 0.2864 (dil 0.3725 g -0.000) grey 55.1% ch 0.100 worst corner hit 35 g on UB3 alone 7.38 cav 3.95 0.1s
+it  33 beta    2 J   1.1158 vol 0.2866 (dil 0.3726 g -0.000) grey 55.1% ch 0.100 worst corner hit 35 g on UB3 alone 7.35 cav 3.88 0.1s
+layout: beta 2 done: eroded design 10 bodies, main 92.8%; drawn bodies outside the main body: 9
+it  34 beta    4 J   5.8548 vol 0.2717 (dil 0.4342 g -0.045) grey 32.9% ch 0.100 worst crash 35 g dir (+0.00 +0.00  42.7 cav 3.43 0.1s
+it  35 beta    4 J   2.5665 vol 0.2807 (dil 0.4502 g -0.009) grey 34.6% ch 0.100 worst crash 35 g dir (+0.00 +0.00  17.6 cav 3.06 0.2s
+layout: connectivity 14.76 (limit 20.0); hottest body 1 at 14.76
+it  36 beta    4 J   1.9813 vol 0.2791 (dil 0.4518 g -0.007) grey 34.2% ch 0.100 worst corner hit 35 g on UB3 alone 13.6 cav 2.75 0.1s
+it  37 beta    4 J   1.8092 vol 0.2823 (dil 0.4535 g -0.003) grey 34.2% ch 0.100 worst corner hit 35 g on UB3 alone 12.4 cav 5.39 0.1s
+it  38 beta    4 J   1.7155 vol 0.2842 (dil 0.4537 g -0.003) grey 34.2% ch 0.100 worst corner hit 35 g on UB3 alone 11.8 cav 5.14 0.1s
+it  39 beta    4 J   1.6341 vol 0.2861 (dil 0.4538 g -0.002) grey 32.5% ch 0.100 worst corner hit 35 g on UB3 alone 11.2 cav 12.24 0.1s
+it  40 beta    4 J   1.5922 vol 0.2862 (dil 0.4543 g -0.001) grey 32.9% ch 0.100 worst corner hit 35 g on UB3 alone 10.8 cav 6.93 0.1s
+layout: connectivity 11.73 (limit 20.0); hottest body 1 at 11.73
+it  41 beta    4 J   1.5533 vol 0.2868 (dil 0.4543 g +0.001) grey 32.9% ch 0.100 worst corner hit 35 g on UB3 alone 10.5 cav 7.53 0.1s
+it  42 beta    4 J   1.5403 vol 0.2862 (dil 0.4535 g -0.001) grey 32.9% ch 0.100 worst corner hit 35 g on UB3 alone 10.4 cav 4.55 0.1s
+it  43 beta    4 J   1.5086 vol 0.2866 (dil 0.4535 g -0.001) grey 32.9% ch 0.100 worst corner hit 35 g on UB3 alone 10.2 cav 5.02 0.1s
+it  44 beta    4 J   1.4780 vol 0.2870 (dil 0.4535 g -0.001) grey 33.7% ch 0.100 worst corner hit 35 g on UB3 alone 9.92 cav 6.70 0.1s
+it  45 beta    4 J   1.4697 vol 0.2871 (dil 0.4536 g -0.000) grey 33.7% ch 0.100 worst corner hit 35 g on UB3 alone 9.83 cav 3.40 0.1s
+layout: connectivity 10.45 (limit 20.0); hottest body 1 at 10.45
+it  46 beta    4 J   1.4349 vol 0.2888 (dil 0.4535 g +0.002) grey 32.5% ch 0.100 worst corner hit 35 g on UB3 alone 9.56 cav 10.87 0.1s
+it  47 beta    4 J   1.4178 vol 0.2894 (dil 0.4520 g -0.001) grey 32.5% ch 0.100 worst corner hit 35 g on UB3 alone 9.41 cav 2.72 0.1s
+it  48 beta    4 J   1.3818 vol 0.2905 (dil 0.4521 g -0.001) grey 32.1% ch 0.100 worst corner hit 35 g on UB3 alone 9.2 cav 2.47 0.1s
+it  49 beta    4 J   1.3573 vol 0.2914 (dil 0.4523 g -0.000) grey 32.1% ch 0.100 worst corner hit 35 g on UB3 alone 9.02 cav 2.67 0.1s
+it  50 beta    4 J   1.3414 vol 0.2916 (dil 0.4523 g -0.000) grey 32.1% ch 0.100 worst corner hit 35 g on UB3 alone 8.95 cav 3.04 0.1s
+layout: connectivity 8.82 (limit 20.0); hottest body 1 at 8.82
+it  51 beta    4 J   1.3267 vol 0.2919 (dil 0.4523 g +0.007) grey 32.5% ch 0.100 worst corner hit 35 g on UB3 alone 8.88 cav 2.67 0.1s
+it  52 beta    4 J   1.3589 vol 0.2885 (dil 0.4486 g -0.001) grey 30.9% ch 0.100 worst corner hit 35 g on UB3 alone 9.11 cav 2.17 0.1s
+layout: stopped (beta_stop) at it 52, beta 4, 6 s
+layout: beta 4 done: eroded design 12 bodies, main 91.3%; drawn bodies outside the main body: 11
+coarse stage done: 52 iterations, 39 s, peak 0.8391 GB
+B3: grid (40, 32, 32) h 2.0 = 40,960 cells; design 3,824 (30.6 cm3), drawn 906, void 36,230
+  support default: 80 cells, 183 nodes
+layout: organic finish: drawn bodies kept as 2.8 mm functional skins (6.48 cm3); 0.77 cm3 of drawn volume opened to the design
+layout: 10 cells (0 drawn, 10 design) round [-49.1, 0.0, 86.9] are joined to no support at h 2.0: left out of the model; a load on them moves to the nearest cells the supports reach (_cases)
+layout: min member 6.25 mm (rods), plates 5.68 mm, filter radius 6.44 mm = 3.22 cells, erosion depth 1.71 mm; volfrac 0.287 of 3,910 design cells
+layout: drawn bodies and keep-outs mirror about y: the design is held symmetric there
+layout: 3 drawn bodies; anchored cores 330 cells, skins 480 cells (eroded with the design); eroded filter: masked
+layout: 8 load cases + 12 tie cases (2 bodies tied, 1 held by support 'default') + 0 gate ties + 0 held ties
+layout: 12 tie cases dropped; 2 drawn bodies held to body 2 by the connectivity row instead (limit 20.0 x the all-solid measure)
+layout: reachability OK: every drawn body can be joined by members of 6.25 mm
+fem: grid (40, 32, 32) = 40,960 elements, 20,148 active dofs; backend direct (direct estimate 0.1 GB, budget 11.8 GB)
+audit: memory: estimated peak 0.7 GB (held 0.33, factor 0.1, assembly 0.05, block 0.17, energies 0.01) for 8 cases on 20,148 active dofs (direct), limit 14 GB
+audit: memory: build from the envelope: estimated peak 0.8 GB (held 0.33, gate 0.46, mesh 0.0) for a 72.9 x 45.5 x 48.9 mm part (11 M gate cells at 0.25 mm; held + the larger of gate and mesh, one after the other), limit 14 GB
+cavity: no-sealed-void constraint on 4,720 cells (2,768 free nodes), T0 21.95
+audit: room_full 0.173 filled solid ('corner hit 35 g on UB3 alone, dir (-0.92 +0.00 -0.38)'), budget 29% of the room, uniformly thinned ~0.6
+layout: warm start from a (24, 16, 16) grid (h 4.0): mean x 0.327
+connect: 2 drawn bodies must join the hub through material; 4,720 cells, 6,330 free nodes, T0 0.08813
+layout: connectivity 25.99 (limit 20.0); hottest body 3 at 26.69
+memory: peak 0.8 GB after the first iteration (estimate 0.66 GB, limit 14 GB)
+it   1 beta    4 J  10.0000 vol 0.2961 (dil 0.4814 g +0.032) grey 39.2% ch 0.100 worst crash 35 g dir (+0.00 +0.00  46.2 cav 1.32 (off) 4.6s
+it   2 beta    4 J  10.0511 vol 0.3041 (dil 0.4893 g +0.049) grey 39.4% ch 0.100 worst crash 35 g dir (+0.00 +0.00  46.5 cav 1.29 (off) 4.0s
+it   3 beta    4 J  10.3668 vol 0.3099 (dil 0.4938 g +0.059) grey 39.1% ch 0.100 worst crash 35 g dir (+0.00 +0.00  48.1 cav 1.37 (off) 3.9s
+it   4 beta    4 J  12.0606 vol 0.2973 (dil 0.4782 g +0.025) grey 38.4% ch 0.100 worst crash 35 g dir (+0.00 +0.00  56 cav 1.36 (off) 3.8s
+it   5 beta    4 J  13.8693 vol 0.2863 (dil 0.4643 g -0.004) grey 37.2% ch 0.100 worst crash 35 g dir (+0.00 +0.00  64.6 cav 1.62 (off) 3.5s
+layout: connectivity 19.75 (limit 20.0); hottest body 1 at 20.75
+it   6 beta    4 J   8.0582 vol 0.2820 (dil 0.4625 g -0.007) grey 37.4% ch 0.100 worst crash 35 g dir (+0.00 +0.00  36.7 cav 1.77 (off) 3.8s
+it   7 beta    4 J   5.4179 vol 0.2796 (dil 0.4620 g -0.009) grey 37.7% ch 0.100 worst crash 35 g dir (+0.00 +0.00  22.8 cav 1.81 (off) 3.7s
+it   8 beta    4 J   4.4626 vol 0.2809 (dil 0.4629 g -0.007) grey 37.6% ch 0.100 worst corner hit 35 g on UB3 alone 18.6 cav 1.30 (off) 3.5s
+it   9 beta    4 J   3.9282 vol 0.2844 (dil 0.4637 g -0.005) grey 37.4% ch 0.100 worst corner hit 35 g on UB3 alone 16.3 cav 1.54 (off) 3.8s
+it  10 beta    4 J   3.5377 vol 0.2878 (dil 0.4642 g -0.004) grey 37.0% ch 0.100 worst corner hit 35 g on UB3 alone 14.6 cav 1.32 (off) 4.0s
+layout: connectivity 15.86 (limit 20.0); hottest body 1 at 17.07
+it  11 beta    4 J   3.2388 vol 0.2909 (dil 0.4646 g -0.001) grey 36.6% ch 0.100 worst corner hit 35 g on UB3 alone 13.3 cav 1.41 (off) 4.1s
+it  12 beta    4 J   3.0726 vol 0.2926 (dil 0.4639 g -0.002) grey 35.8% ch 0.100 worst corner hit 35 g on UB3 alone 12.5 cav 1.72 (off) 3.8s
+layout: no-cavity row on at it 13 (measure 2.75, limit 5.0)
+it  13 beta    4 J   2.9343 vol 0.2943 (dil 0.4642 g -0.002) grey 35.7% ch 0.100 worst corner hit 35 g on UB3 alone 12 cav 2.75 3.5s
+it  14 beta    4 J   2.8320 vol 0.2958 (dil 0.4644 g -0.001) grey 35.3% ch 0.100 worst corner hit 35 g on UB3 alone 11.5 cav 2.16 3.4s
+it  15 beta    4 J   2.7469 vol 0.2971 (dil 0.4645 g -0.001) grey 34.8% ch 0.100 worst corner hit 35 g on UB3 alone 11.2 cav 1.50 3.5s
+layout: connectivity 13.44 (limit 20.0); hottest body 1 at 14.52
+it  16 beta    4 J   2.6766 vol 0.2982 (dil 0.4646 g +0.010) grey 34.1% ch 0.100 worst corner hit 35 g on UB3 alone 10.9 cav 1.46 4.0s
+it  17 beta    4 J   2.7354 vol 0.2945 (dil 0.4595 g -0.001) grey 34.1% ch 0.100 worst corner hit 35 g on UB3 alone 11.1 cav 1.31 3.6s
+it  18 beta    4 J   2.6769 vol 0.2948 (dil 0.4596 g -0.001) grey 34.2% ch 0.100 worst corner hit 35 g on UB3 alone 10.9 cav 1.21 3.5s
+it  19 beta    4 J   2.6350 vol 0.2955 (dil 0.4597 g -0.001) grey 34.5% ch 0.100 worst corner hit 35 g on UB3 alone 10.8 cav 1.20 3.8s
+it  20 beta    4 J   2.6041 vol 0.2959 (dil 0.4597 g -0.000) grey 34.2% ch 0.100 worst corner hit 35 g on UB3 alone 10.6 cav 1.26 3.7s
+layout: connectivity 12.35 (limit 20.0); hottest body 1 at 13.37
+it  21 beta    4 J   2.5778 vol 0.2963 (dil 0.4598 g +0.009) grey 33.8% ch 0.100 worst corner hit 35 g on UB3 alone 10.5 cav 1.38 4.3s
+it  22 beta    4 J   2.6453 vol 0.2928 (dil 0.4553 g -0.001) grey 33.6% ch 0.100 worst corner hit 35 g on UB3 alone 10.7 cav 1.45 3.6s
+layout: beta 4 done: eroded design 7 bodies, main 99.2%; drawn bodies outside the main body: 6
+early check: skipped after beta 4: the field is not one body from the loads to the supports yet (3 bodies)
+it  23 beta    8 J  17.1958 vol 0.2778 (dil 0.4787 g -0.031) grey 16.7% ch 0.100 worst crash 35 g dir (+0.00 +0.00  80.5 cav 1.43 5.2s
+it  24 beta    8 J  10.5590 vol 0.2817 (dil 0.4901 g -0.008) grey 17.5% ch 0.100 worst crash 35 g dir (+0.00 +0.00  49.1 cav 1.36 4.1s
+it  25 beta    8 J   6.2325 vol 0.2766 (dil 0.4896 g -0.009) grey 18.5% ch 0.100 worst crash 35 g dir (+0.00 +0.00  28.1 cav 1.34 3.7s
+layout: connectivity 18.03 (limit 20.0); hottest body 1 at 19.65
+it  26 beta    8 J   4.6055 vol 0.2756 (dil 0.4907 g -0.015) grey 18.5% ch 0.100 worst crash 35 g dir (+0.00 +0.00  19.4 cav 1.47 3.3s
+it  27 beta    8 J   3.8439 vol 0.2815 (dil 0.4959 g -0.005) grey 18.7% ch 0.100 worst crash 35 g dir (+0.00 +0.00  15.5 cav 1.60 3.5s
+it  28 beta    8 J   3.5281 vol 0.2839 (dil 0.4966 g -0.003) grey 18.6% ch 0.100 worst corner hit 35 g on UB3 alone 14.2 cav 1.90 3.8s
+it  29 beta    8 J   3.3791 vol 0.2860 (dil 0.4972 g -0.002) grey 18.7% ch 0.100 worst corner hit 35 g on UB3 alone 13.6 cav 2.00 3.9s
+it  30 beta    8 J   3.2854 vol 0.2881 (dil 0.4975 g -0.002) grey 18.7% ch 0.100 worst corner hit 35 g on UB3 alone 13.1 cav 1.71 3.8s
+layout: connectivity 16.80 (limit 20.0); hottest body 1 at 18.32
+it  31 beta    8 J   3.2188 vol 0.2894 (dil 0.4977 g +0.001) grey 18.7% ch 0.100 worst corner hit 35 g on UB3 alone 12.8 cav 1.52 3.5s
+it  32 beta    8 J   3.1810 vol 0.2896 (dil 0.4970 g -0.001) grey 18.9% ch 0.100 worst corner hit 35 g on UB3 alone 12.7 cav 1.44 4.3s
+it  33 beta    8 J   3.0984 vol 0.2898 (dil 0.4970 g -0.001) grey 19.1% ch 0.100 worst corner hit 35 g on UB3 alone 12.5 cav 1.47 4.3s
+it  34 beta    8 J   3.0019 vol 0.2897 (dil 0.4968 g -0.001) grey 19.1% ch 0.100 worst corner hit 35 g on UB3 alone 12.3 cav 1.50 4.0s
+it  35 beta    8 J   2.9505 vol 0.2899 (dil 0.4970 g -0.001) grey 19.1% ch 0.100 worst corner hit 35 g on UB3 alone 12.1 cav 1.55 3.8s
+layout: connectivity 16.65 (limit 20.0); hottest body 1 at 18.15
+it  36 beta    8 J   2.9209 vol 0.2903 (dil 0.4971 g +0.003) grey 19.3% ch 0.100 worst corner hit 35 g on UB3 alone 12 cav 1.54 3.8s
+it  37 beta    8 J   2.9416 vol 0.2891 (dil 0.4955 g -0.000) grey 19.1% ch 0.100 worst corner hit 35 g on UB3 alone 12 cav 1.52 4.1s
+it  38 beta    8 J   2.9233 vol 0.2895 (dil 0.4955 g -0.000) grey 19.4% ch 0.100 worst corner hit 35 g on UB3 alone 12 cav 1.51 4.0s
+layout: built hold from it 38 (beta 8, index 0.29): each of 8 real cases keeps its strength index on the design as built within 1.05 x its own here (at least 0.5 x the worst, 0.30), and its compliance as built and gate-eroded within that of its own
+layout: beta 8 done: eroded design 7 bodies, main 99.1%; drawn bodies outside the main body: 6
+early check: index 0.29 after beta 8 (limit 1.50): the run goes on
+it  39 beta   16 J   8.7061 vol 0.2845 (dil 0.4924 g -0.008) grey  9.1% ch 0.100 worst crash 35 g dir (+0.00 +0.00  40.3 hold s 0.987 c 1.000 e 1.003 conn 17.94 cav 1.51 11.3s
+it  40 beta   16 J   6.4858 vol 0.2835 (dil 0.4940 g -0.005) grey  8.5% ch 0.100 worst crash 35 g dir (+0.00 +0.00  29.6 hold s 1.032 c 1.032 e 0.948 conn 18.35 cav 1.33 12.4s
+layout: connectivity 18.76 (limit 20.0); hottest body 1 at 20.46
+it  41 beta   16 J   4.3718 vol 0.2830 (dil 0.4943 g -0.006) grey  8.8% ch 0.100 worst crash 35 g dir (+0.00 +0.00  19.2 hold s 1.045 c 1.048 e 0.917 conn 18.76 cav 1.37 12.1s
+it  42 beta   16 J   3.7145 vol 0.2849 (dil 0.4961 g -0.003) grey  9.3% ch 0.100 worst crash 35 g dir (+0.00 +0.00  15.8 hold s 1.037 c 1.048 e 0.881 conn 18.92 cav 1.37 13.2s
+it  43 beta   16 J   3.5663 vol 0.2863 (dil 0.4967 g -0.002) grey  9.4% ch 0.100 worst crash 35 g dir (+0.00 +0.00  15.1 hold s 1.049 c 1.049 e 0.840 conn 18.89 cav 1.37 15.9s
+it  44 beta   16 J   3.5079 vol 0.2873 (dil 0.4969 g -0.001) grey  9.1% ch 0.100 worst crash 35 g dir (+0.00 +0.00  14.8 hold s 1.057 c 1.049 e 0.789 conn 18.78 cav 1.36 13.9s
+it  45 beta   16 J   3.4724 vol 0.2880 (dil 0.4969 g -0.001) grey  8.8% ch 0.100 worst crash 35 g dir (+0.00 +0.00  14.6 hold s 1.056 c 1.046 e 0.797 conn 18.64 cav 1.28 13.9s
+layout: connectivity 18.52 (limit 20.0); hottest body 1 at 20.20
+it  46 beta   16 J   3.4431 vol 0.2884 (dil 0.4970 g +0.001) grey  8.8% ch 0.100 worst crash 35 g dir (+0.00 +0.00  14.5 hold s 1.053 c 1.045 e 0.777 conn 18.52 cav 1.28 13.9s
+it  47 beta   16 J   3.4297 vol 0.2882 (dil 0.4964 g -0.001) grey  8.6% ch 0.100 worst crash 35 g dir (+0.00 +0.00  14.4 hold s 1.048 c 1.048 e 0.796 conn 18.49 cav 1.27 14.4s
+it  48 beta   16 J   3.4087 vol 0.2885 (dil 0.4965 g -0.000) grey  8.6% ch 0.100 worst crash 35 g dir (+0.00 +0.00  14.2 hold s 1.048 c 1.049 e 0.790 conn 18.40 cav 1.27 13.0s
+it  49 beta   16 J   3.3936 vol 0.2887 (dil 0.4966 g -0.000) grey  8.6% ch 0.100 worst crash 35 g dir (+0.00 +0.00  14.2 hold s 1.049 c 1.049 e 0.787 conn 18.31 cav 1.26 11.1s
+it  50 beta   16 J   3.3804 vol 0.2889 (dil 0.4966 g -0.000) grey  8.6% ch 0.100 worst crash 35 g dir (+0.00 +0.00  14.1 hold s 1.048 c 1.049 e 0.783 conn 18.20 cav 1.27 13.6s
+layout: connectivity 18.09 (limit 20.0); hottest body 1 at 19.73
+it  51 beta   16 J   3.3675 vol 0.2891 (dil 0.4966 g +0.002) grey  8.7% ch 0.100 worst crash 35 g dir (+0.00 +0.00  14 hold s 1.047 c 1.049 e 0.778 conn 18.09 cav 1.27 11.2s
+it  52 beta   16 J   3.3811 vol 0.2884 (dil 0.4955 g -0.000) grey  8.7% ch 0.100 worst crash 35 g dir (+0.00 +0.00  14.1 hold s 1.051 c 1.050 e 0.785 conn 18.05 cav 1.25 11.5s
+layout: beta 16 done: eroded design 7 bodies, main 99.1%; drawn bodies outside the main body: 6
+it  53 beta   32 J   6.5884 vol 0.2872 (dil 0.4920 g +0.001) grey  4.2% ch 0.100 worst crash 35 g dir (+0.00 +0.00  30.1 hold s 1.048 c 1.050 e 0.781 conn 19.07 cav 1.25 10.7s
+it  54 beta   32 J   5.6213 vol 0.2865 (dil 0.4904 g -0.002) grey  4.7% ch 0.100 worst crash 35 g dir (+0.00 +0.00  25.5 hold s 1.012 c 1.047 e 0.759 conn 19.64 cav 1.53 10.6s
+it  55 beta   32 J   5.0148 vol 0.2874 (dil 0.4905 g -0.002) grey  4.3% ch 0.100 worst crash 35 g dir (+0.00 +0.00  22.3 hold s 0.988 c 1.049 e 0.760 conn 19.70 cav 1.53 11.6s
+layout: connectivity 19.79 (limit 20.0); hottest body 1 at 21.59
+it  56 beta   32 J   4.4514 vol 0.2873 (dil 0.4905 g -0.001) grey  4.3% ch 0.100 worst crash 35 g dir (+0.00 +0.00  19.8 hold s 0.975 c 1.049 e 0.717 conn 19.79 cav 1.62 11.0s
+it  57 beta   32 J   4.7972 vol 0.2860 (dil 0.4897 g -0.002) grey  4.1% ch 0.100 worst crash 35 g dir (+0.00 +0.00  21.2 hold s 0.984 c 1.049 e 0.755 conn 19.95 cav 1.78 13.4s
+it  58 beta   32 J   3.9802 vol 0.2870 (dil 0.4897 g -0.002) grey  4.2% ch 0.100 worst crash 35 g dir (+0.00 +0.00  17.4 hold s 0.985 c 1.049 e 0.704 conn 19.95 cav 1.83 10.1s
+it  59 beta   32 J   3.9501 vol 0.2874 (dil 0.4900 g -0.002) grey  4.3% ch 0.100 worst crash 35 g dir (+0.00 +0.00  17.2 hold s 0.985 c 1.049 e 0.705 conn 19.98 cav 1.86 10.4s
+it  60 beta   32 J   3.8485 vol 0.2873 (dil 0.4901 g -0.001) grey  4.2% ch 0.100 worst crash 35 g dir (+0.00 +0.00  16.6 hold s 0.981 c 1.049 e 0.701 conn 19.98 cav 1.75 11.1s
+layout: connectivity 19.99 (limit 20.0); hottest body 1 at 21.79
+it  61 beta   32 J   3.8150 vol 0.2878 (dil 0.4902 g -0.000) grey  4.1% ch 0.100 worst crash 35 g dir (+0.00 +0.00  16.5 hold s 0.979 c 1.049 e 0.700 conn 19.99 cav 1.71 11.3s
+it  62 beta   32 J   3.8054 vol 0.2872 (dil 0.4899 g -0.001) grey  4.2% ch 0.100 worst crash 35 g dir (+0.00 +0.00  16.4 hold s 0.977 c 1.050 e 0.699 conn 19.99 cav 1.67 11.2s
+it  63 beta   32 J   3.7689 vol 0.2877 (dil 0.4900 g -0.001) grey  4.2% ch 0.100 worst crash 35 g dir (+0.00 +0.00  16.2 hold s 0.975 c 1.050 e 0.697 conn 19.99 cav 1.63 11.8s
+it  64 beta   32 J   3.7488 vol 0.2876 (dil 0.4902 g -0.000) grey  4.2% ch 0.100 worst crash 35 g dir (+0.00 +0.00  16.1 hold s 0.974 c 1.050 e 0.694 conn 19.99 cav 1.57 12.7s
+it  65 beta   32 J   3.7395 vol 0.2877 (dil 0.4903 g -0.000) grey  4.2% ch 0.100 worst crash 35 g dir (+0.00 +0.00  16.1 hold s 0.977 c 1.050 e 0.693 conn 19.99 cav 1.58 14.3s
+layout: connectivity 20.00 (limit 20.0); hottest body 1 at 21.81
+it  66 beta   32 J   3.7334 vol 0.2876 (dil 0.4903 g +0.001) grey  4.3% ch 0.100 worst crash 35 g dir (+0.00 +0.00  16 hold s 0.976 c 1.050 e 0.692 conn 20.00 cav 1.59 13.4s
+it  67 beta   32 J   3.7427 vol 0.2873 (dil 0.4898 g -0.000) grey  4.3% ch 0.100 worst crash 35 g dir (+0.00 +0.00  16.1 hold s 0.973 c 1.050 e 0.693 conn 20.00 cav 1.63 15.2s
+it  68 beta   32 J   3.7388 vol 0.2874 (dil 0.4898 g -0.000) grey  4.3% ch 0.100 worst crash 35 g dir (+0.00 +0.00  16.1 hold s 0.974 c 1.050 e 0.693 conn 20.00 cav 1.62 13.5s
+it  69 beta   32 J   3.7340 vol 0.2874 (dil 0.4899 g -0.000) grey  4.3% ch 0.100 worst crash 35 g dir (+0.00 +0.00  16 hold s 0.976 c 1.050 e 0.693 conn 20.00 cav 1.59 11.9s
+it  70 beta   32 J   3.7299 vol 0.2874 (dil 0.4899 g -0.000) grey  4.3% ch 0.100 worst crash 35 g dir (+0.00 +0.00  16 hold s 0.978 c 1.050 e 0.692 conn 20.00 cav 1.58 12.2s
+layout: connectivity 20.00 (limit 20.0); hottest body 1 at 21.81
+it  71 beta   32 J   3.7258 vol 0.2875 (dil 0.4899 g +0.001) grey  4.3% ch 0.100 worst crash 35 g dir (+0.00 +0.00  16 hold s 0.980 c 1.050 e 0.691 conn 20.00 cav 1.56 13.1s
+it  72 beta   32 J   3.7331 vol 0.2873 (dil 0.4895 g -0.000) grey  4.3% ch 0.100 worst crash 35 g dir (+0.00 +0.00  16 hold s 0.983 c 1.050 e 0.692 conn 19.99 cav 1.58 43.8s
+it  73 beta   32 J   3.7272 vol 0.2874 (dil 0.4895 g -0.000) grey  4.3% ch 0.100 worst crash 35 g dir (+0.00 +0.00  16 hold s 0.985 c 1.050 e 0.691 conn 19.99 cav 1.58 12.4s
+it  74 beta   32 J   3.7211 vol 0.2876 (dil 0.4896 g -0.000) grey  4.5% ch 0.100 worst crash 35 g dir (+0.00 +0.00  16 hold s 0.988 c 1.050 e 0.689 conn 19.96 cav 1.61 29.7s
+it  75 beta   32 J   3.7130 vol 0.2879 (dil 0.4896 g -0.000) grey  4.6% ch 0.100 worst crash 35 g dir (+0.00 +0.00  16 hold s 0.992 c 1.050 e 0.688 conn 19.91 cav 1.67 19.1s
+layout: connectivity 19.87 (limit 20.0); hottest body 1 at 21.66
+it  76 beta   32 J   3.7069 vol 0.2882 (dil 0.4895 g +0.001) grey  4.7% ch 0.100 worst crash 35 g dir (+0.00 +0.00  15.9 hold s 0.997 c 1.050 e 0.687 conn 19.87 cav 1.72 13.7s
+it  77 beta   32 J   3.7204 vol 0.2880 (dil 0.4890 g -0.000) grey  4.8% ch 0.100 worst crash 35 g dir (+0.00 +0.00  16 hold s 1.000 c 1.050 e 0.688 conn 19.90 cav 1.68 9.1s
+it  78 beta   32 J   3.7167 vol 0.2881 (dil 0.4890 g -0.000) grey  4.8% ch 0.100 worst crash 35 g dir (+0.00 +0.00  16 hold s 1.001 c 1.050 e 0.687 conn 19.89 cav 1.67 9.2s
+it  79 beta   32 J   3.7146 vol 0.2881 (dil 0.4890 g -0.000) grey  4.8% ch 0.070 worst crash 35 g dir (+0.00 +0.00  16 hold s 1.001 c 1.050 e 0.687 conn 19.89 cav 1.65 9.0s
+it  80 beta   32 J   3.7128 vol 0.2881 (dil 0.4890 g -0.000) grey  4.8% ch 0.100 worst crash 35 g dir (+0.00 +0.00  16 hold s 1.001 c 1.050 e 0.687 conn 19.88 cav 1.68 8.9s
+layout: connectivity 19.89 (limit 20.0); hottest body 1 at 21.69
+it  81 beta   32 J   3.7114 vol 0.2882 (dil 0.4890 g +0.001) grey  4.8% ch 0.100 worst crash 35 g dir (+0.00 +0.00  16 hold s 0.999 c 1.050 e 0.687 conn 19.89 cav 1.66 9.1s
+it  82 beta   32 J   3.7338 vol 0.2877 (dil 0.4883 g -0.000) grey  4.8% ch 0.100 worst crash 35 g dir (+0.00 +0.00  16.1 hold s 0.999 c 1.050 e 0.689 conn 19.94 cav 1.63 8.7s
+it  83 beta   32 J   3.7322 vol 0.2877 (dil 0.4883 g -0.000) grey  4.8% ch 0.100 worst crash 35 g dir (+0.00 +0.00  16.1 hold s 0.997 c 1.050 e 0.689 conn 19.95 cav 1.62 9.1s
+it  84 beta   32 J   3.7308 vol 0.2878 (dil 0.4883 g -0.000) grey  4.9% ch 0.075 worst crash 35 g dir (+0.00 +0.00  16.1 hold s 0.999 c 1.050 e 0.688 conn 19.92 cav 1.66 9.5s
+it  85 beta   32 J   3.7295 vol 0.2878 (dil 0.4883 g -0.000) grey  4.9% ch 0.100 worst crash 35 g dir (+0.00 +0.00  16.1 hold s 0.998 c 1.050 e 0.689 conn 19.93 cav 1.64 10.3s
+layout: connectivity 19.92 (limit 20.0); hottest body 1 at 21.73
+it  86 beta   32 J   3.7288 vol 0.2878 (dil 0.4883 g +0.001) grey  4.9% ch 0.100 worst crash 35 g dir (+0.00 +0.00  16.1 hold s 0.999 c 1.050 e 0.688 conn 19.92 cav 1.65 9.6s
+it  87 beta   32 J   3.7454 vol 0.2875 (dil 0.4878 g -0.000) grey  4.8% ch 0.100 worst crash 35 g dir (+0.00 +0.00  16.1 hold s 0.997 c 1.050 e 0.690 conn 19.96 cav 1.62 8.7s
+it  88 beta   32 J   3.7438 vol 0.2876 (dil 0.4878 g -0.000) grey  4.9% ch 0.100 worst crash 35 g dir (+0.00 +0.00  16.1 hold s 0.997 c 1.050 e 0.690 conn 19.95 cav 1.62 9.1s
+it  89 beta   32 J   3.7430 vol 0.2876 (dil 0.4878 g -0.000) grey  5.0% ch 0.100 worst crash 35 g dir (+0.00 +0.00  16.1 hold s 0.997 c 1.050 e 0.689 conn 19.95 cav 1.63 9.3s
+it  90 beta   32 J   3.7424 vol 0.2876 (dil 0.4878 g -0.000) grey  5.0% ch 0.100 worst crash 35 g dir (+0.00 +0.00  16.1 hold s 0.997 c 1.050 e 0.689 conn 19.96 cav 1.63 8.8s
+layout: connectivity 19.97 (limit 20.0); hottest body 1 at 21.78
+it  91 beta   32 J   3.7418 vol 0.2876 (dil 0.4878 g +0.001) grey  5.0% ch 0.100 worst crash 35 g dir (+0.00 +0.00  16.1 hold s 0.996 c 1.050 e 0.689 conn 19.97 cav 1.63 9.0s
+it  92 beta   32 J   3.7550 vol 0.2873 (dil 0.4874 g -0.000) grey  4.8% ch 0.094 worst crash 35 g dir (+0.00 +0.00  16.2 hold s 0.995 c 1.050 e 0.690 conn 20.00 cav 1.62 9.3s
+it  93 beta   32 J   3.7541 vol 0.2873 (dil 0.4875 g -0.000) grey  4.8% ch 0.100 worst crash 35 g dir (+0.00 +0.00  16.2 hold s 0.995 c 1.050 e 0.691 conn 20.00 cav 1.62 9.1s
+it  94 beta   32 J   3.7534 vol 0.2873 (dil 0.4875 g -0.000) grey  4.8% ch 0.100 worst crash 35 g dir (+0.00 +0.00  16.2 hold s 0.995 c 1.050 e 0.691 conn 20.00 cav 1.61 9.4s
+it  95 beta   32 J   3.7526 vol 0.2873 (dil 0.4875 g -0.000) grey  4.8% ch 0.074 worst crash 35 g dir (+0.00 +0.00  16.2 hold s 0.994 c 1.050 e 0.691 conn 20.00 cav 1.61 9.1s
+layout: connectivity 20.00 (limit 20.0); hottest body 1 at 21.81
+it  96 beta   32 J   3.7518 vol 0.2873 (dil 0.4874 g +0.000) grey  4.7% ch 0.078 worst crash 35 g dir (+0.00 +0.00  16.2 hold s 0.995 c 1.050 e 0.692 conn 20.00 cav 1.62 9.4s
+it  97 beta   32 J   3.7605 vol 0.2871 (dil 0.4872 g -0.000) grey  4.8% ch 0.074 worst crash 35 g dir (+0.00 +0.00  16.2 hold s 0.994 c 1.050 e 0.692 conn 20.00 cav 1.61 9.6s
+it  98 beta   32 J   3.7597 vol 0.2871 (dil 0.4872 g -0.000) grey  4.9% ch 0.090 worst crash 35 g dir (+0.00 +0.00  16.2 hold s 0.994 c 1.050 e 0.693 conn 20.00 cav 1.61 9.1s
+it  99 beta   32 J   3.7590 vol 0.2871 (dil 0.4872 g -0.000) grey  4.9% ch 0.078 worst crash 35 g dir (+0.00 +0.00  16.2 hold s 0.994 c 1.050 e 0.693 conn 20.00 cav 1.62 9.2s
+it 100 beta   32 J   3.7584 vol 0.2871 (dil 0.4872 g -0.000) grey  4.9% ch 0.062 worst crash 35 g dir (+0.00 +0.00  16.2 hold s 0.994 c 1.050 e 0.693 conn 20.00 cav 1.63 9.2s
+layout: connectivity 20.00 (limit 20.0); hottest body 1 at 21.81
+it 101 beta   32 J   3.7579 vol 0.2871 (dil 0.4872 g +0.000) grey  4.9% ch 0.072 worst crash 35 g dir (+0.00 +0.00  16.2 hold s 0.994 c 1.050 e 0.693 conn 20.00 cav 1.64 9.5s
+it 102 beta   32 J   3.7631 vol 0.2870 (dil 0.4871 g -0.000) grey  4.9% ch 0.059 worst crash 35 g dir (+0.00 +0.00  16.2 hold s 0.994 c 1.050 e 0.694 conn 20.00 cav 1.63 9.4s
+layout: stopped (max_stage) at it 102, beta 32, 925 s
+layout: beta 32 done: eroded design 7 bodies, main 99.1%; drawn bodies outside the main body: 6
+layout done: 977 s, peak 0.8391 GB
+build: organic surface at pitch 0.286 mm (x7), skins 6.81 cm3, field 17.66 cm3, in env - cuts 15.46 cm3 (layout 15.46, level offset +0.021 mm), fillet 2.5 mm, rims 1.0 mm, mesh 222,668 faces, 68 s
+build: 3 shells, volumes [15465.3, -0.0, -0.0] mm3; dropped specks []; sealed cavities filled [0.0, 0.0] mm3
+audit: memory: build before the export cleanup: estimated peak 1.6 GB (held 0.33, gate 0.29, mesh 1.24) for a 63.9 x 38.8 x 40.5 mm part (7 M gate cells at 0.25 mm, 222,668 faces; held + the larger of gate and mesh, one after the other), limit 14 GB
+build: export cleanup: 5 speck(s) [0.016, 0.016, 0.016, 0.016, 0.016] mm3, 0 sliver(s) [] (thick, core mm3) removed, 0.09 mm3 in all; 0 thin wall(s) kept for the gate (over 10.0 mm3 of core, or drawn: 0); 6 s
+build: export: 122,226 -> 122,226 faces, 0 degenerate + 0 folded faces dropped, 2 caps split (0 left), 0 shell(s) dropped [], 1 body(ies), first pass {'degenerate': 374, 'folded': 32, 'caps_split': 52, 'caps_left': 0, 'watertight': True, 'faces': 178324, 'n_dropped_shells': 0, 'dropped_shells': []}, simplified 0.005 mm, watertight
+audit: memory: build before the export cleanup: measured peak 0.81 GB (estimate 1.58 GB)
+audit: memory: build before the solid check: estimated peak 0.7 GB (held 0.38, gate 0.29, mesh 0.0) for a 63.9 x 38.8 x 40.5 mm part (7 M gate cells at 0.25 mm; held + the larger of gate and mesh, one after the other), limit 14 GB
+audit: memory: build before the solid check: measured peak 0.91 GB (estimate 0.67 GB)
+solid check: PASS {"bodies_plain": 1, "specks_plain": 0, "bodies_eroded": 1, "eroded_volumes_mm3": [10074.9], "sealed_voids": [], "inner_shells": [], "necks": [], "drawn_not_in_main": [], "thin_walls": [], "thin_allowed": [], "acute_edges": 0, "ok": true}
+function check: {'skin_mm3': 2668.2, 'skin_missing_mm3': 0.0, 'in_cuts_mm3': 0.0, 'outside_env_mm3': 0.0, 'ok': True}
+strength: worst index 0.33 in 'corner hit 35 g on UB3 alone, dir (-0.92 +0.00 -0.38)' at [-80.3, 3.0, 108.1]
+render failed: No module named 'matplotlib'
+RESULT {"name": "B3", "solid_ok": true, "mass_g": 19.02, "worst": 0.325, "function_ok": true, "bodies": 1}
+early check vs final: 0.29 after beta 8 -> 0.33 built (ratio 0.90)
+final field vs built: 0.29 on the layout's field -> 0.33 built (built / field 1.12)
+SUMMARY {"part": "B3", "name": "rear foot B3", "pas": "pass4", "smoke": false, "h": 2.0, "backend": "direct", "caps": {"min_stage": 10, "max_stage": 35, "hold_stage": 50}, "time_limit_s": 4800.0, "gen_cm3": 8.204, "setup_hash": "36df82634416", "fmm_path": "scipy_edt_fallback", "factor": "splu (scipy; pypardiso not installed)", "print_down_drone": [0.9477, 0.0, -0.3192], "status": null, "fail": null, "engine_solid_ok": true, "mass_topo_g": 18.71, "mass_drawn_g": 18.77, "mass_engine_g": 19.02, "worst_topo": 0.325, "worst_topo_case": "corner hit 35 g on UB3 alone, dir (-0.92 +0.00 -0.38)", "worst_drawn": 0.319, "worst_drawn_case": "corner hit 35 g on UB3 alone, dir (-0.92 +0.00 -0.38)", "worst_ref": 0.314, "mass_ref_g": 19.17, "total_s": 1082, "peak_gb": 0.8391, "iterations": 0, "gate": {"gate": {"ok": true, "line": "/home/user/nox/.claude/worktrees/agent-a67d740a32fdac20b/runs/duet_scout_topo/B3/pass4/B3.stl PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [10074.9], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 0, 'ok': True}"}, "wall2": {"ok": true, "line": "/home/user/nox/.claude/worktrees/agent-a67d740a32fdac20b/runs/duet_scout_topo/B3/pass4/B3.stl PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [9248.2], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 0, 'ok': True}"}}, "print_extent_mm": [63.9, 38.8, 40.5], "accepted": false, "mirror": {"max_mm": 0.078, "p95_mm": 0.004, "mean_mm": 0.001, "cg_y_mm": 0.0, "vol_mm3": 15464.6}, "accept_fail": ["weaker (0.325 vs drawn 0.319)"]}

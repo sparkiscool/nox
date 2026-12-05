@@ -1,0 +1,745 @@
+{
+ "key": "CML",
+ "name": "node CML",
+ "material": "PCTG",
+ "R_drone_to_print": [
+  [
+   1.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   1.0,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   1.0
+  ]
+ ],
+ "print_down_drone": [
+  0.0,
+  0.0,
+  -1.0
+ ],
+ "build": "+z",
+ "support": "sock CML-B2",
+ "supports_extra": {},
+ "regions": {
+  "sock CML-B0": "regions/r00.stl",
+  "sock CML-B0:mouth": "regions/r01.stl",
+  "sock CML-B0:floor": "regions/r02.stl",
+  "sock CML-B1": "regions/r03.stl",
+  "sock CML-B1:mouth": "regions/r04.stl",
+  "sock CML-B1:floor": "regions/r05.stl",
+  "sock CML-B2": "regions/r06.stl",
+  "sock CML-B2:mouth": "regions/r07.stl",
+  "sock CML-B2:floor": "regions/r08.stl",
+  "held camera left": "regions/r09.stl"
+ },
+ "cases": [
+  {
+   "name": "landing one foot XB1 tilt 30: 40.5 cm (moment_j: B1-CS+)",
+   "cls": "crash",
+   "support": "default",
+   "score": 260.0,
+   "pieces": [
+    [
+     "sock CML-B0",
+     [
+      171.568,
+      4.7834,
+      -74.4489
+     ]
+    ],
+    [
+     "sock CML-B0:mouth",
+     [
+      -8.4146,
+      27.4394,
+      -20.6861
+     ]
+    ],
+    [
+     "sock CML-B0:floor",
+     [
+      8.4146,
+      -27.4394,
+      20.6861
+     ]
+    ],
+    [
+     "sock CML-B1",
+     [
+      21.9702,
+      -4.2343,
+      148.5438
+     ]
+    ],
+    [
+     "sock CML-B1:mouth",
+     [
+      -8.0813,
+      72.4256,
+      35.4172
+     ]
+    ],
+    [
+     "sock CML-B1:floor",
+     [
+      8.0813,
+      -72.4256,
+      -35.4172
+     ]
+    ],
+    [
+     "held camera left",
+     [
+      0.0054,
+      2.5589,
+      -4.4322
+     ]
+    ]
+   ],
+   "accel": [
+    0.0366,
+    17.3898,
+    -30.1201
+   ]
+  },
+  {
+   "name": "landing one foot XB4 tilt 30: 103.7 cm (moment_j: B3-B4)",
+   "cls": "crash",
+   "support": "default",
+   "score": 227.8,
+   "pieces": [
+    [
+     "sock CML-B0",
+     [
+      155.5144,
+      4.8833,
+      -65.1642
+     ]
+    ],
+    [
+     "sock CML-B0:mouth",
+     [
+      -0.07,
+      34.4345,
+      -0.8213
+     ]
+    ],
+    [
+     "sock CML-B0:floor",
+     [
+      0.07,
+      -34.4345,
+      0.8213
+     ]
+    ],
+    [
+     "sock CML-B1",
+     [
+      25.3971,
+      4.7721,
+      131.0248
+     ]
+    ],
+    [
+     "sock CML-B1:mouth",
+     [
+      4.6557,
+      68.2155,
+      30.5934
+     ]
+    ],
+    [
+     "sock CML-B1:floor",
+     [
+      -4.6557,
+      -68.2155,
+      -30.5934
+     ]
+    ],
+    [
+     "held camera left",
+     [
+      -1.6404,
+      -1.6054,
+      -3.9755
+     ]
+    ]
+   ],
+   "accel": [
+    -11.1479,
+    -10.9097,
+    -27.0166
+   ]
+  },
+  {
+   "name": "landing one foot XB0 tilt 30: 67.7 cm (moment_i: HL+-B0)",
+   "cls": "crash",
+   "support": "default",
+   "score": 138.1,
+   "pieces": [
+    [
+     "sock CML-B0",
+     [
+      -83.118,
+      -3.9502,
+      30.5004
+     ]
+    ],
+    [
+     "sock CML-B0:mouth",
+     [
+      -27.6837,
+      -17.4388,
+      -66.0123
+     ]
+    ],
+    [
+     "sock CML-B0:floor",
+     [
+      27.6837,
+      17.4388,
+      66.0123
+     ]
+    ],
+    [
+     "sock CML-B1",
+     [
+      17.6589,
+      -5.1296,
+      -31.4945
+     ]
+    ],
+    [
+     "sock CML-B1:mouth",
+     [
+      47.4129,
+      -9.6797,
+      -15.1769
+     ]
+    ],
+    [
+     "sock CML-B1:floor",
+     [
+      -47.4129,
+      9.6797,
+      15.1769
+     ]
+    ],
+    [
+     "held camera left",
+     [
+      2.7989,
+      3.1698,
+      -7.3242
+     ]
+    ]
+   ],
+   "accel": [
+    19.0211,
+    21.541,
+    -49.7739
+   ]
+  },
+  {
+   "name": "landing tilt20 az0 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4: 72.5 cm (moment_i: HL+-B0)",
+   "cls": "crash",
+   "support": "default",
+   "score": 123.8,
+   "pieces": [
+    [
+     "sock CML-B0",
+     [
+      -77.4299,
+      -3.6959,
+      28.9583
+     ]
+    ],
+    [
+     "sock CML-B0:mouth",
+     [
+      -22.1922,
+      -22.4598,
+      -52.7566
+     ]
+    ],
+    [
+     "sock CML-B0:floor",
+     [
+      22.1922,
+      22.4598,
+      52.7566
+     ]
+    ],
+    [
+     "sock CML-B1",
+     [
+      10.9424,
+      1.6088,
+      -26.0937
+     ]
+    ],
+    [
+     "sock CML-B1:mouth",
+     [
+      29.9573,
+      -0.4953,
+      -6.9821
+     ]
+    ],
+    [
+     "sock CML-B1:floor",
+     [
+      -29.9573,
+      0.4953,
+      6.9821
+     ]
+    ],
+    [
+     "held camera left",
+     [
+      3.1496,
+      0.0,
+      -8.6535
+     ]
+    ]
+   ],
+   "accel": [
+    21.4042,
+    0.0,
+    -58.8075
+   ]
+  },
+  {
+   "name": "landing tilt20 az45 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4: 79.1 cm (moment_i: HL+-B0)",
+   "cls": "crash",
+   "support": "default",
+   "score": 122.6,
+   "pieces": [
+    [
+     "sock CML-B0",
+     [
+      -75.1948,
+      -4.2174,
+      27.7859
+     ]
+    ],
+    [
+     "sock CML-B0:mouth",
+     [
+      -22.1696,
+      -27.8531,
+      -52.6003
+     ]
+    ],
+    [
+     "sock CML-B0:floor",
+     [
+      22.1696,
+      27.8531,
+      52.6003
+     ]
+    ],
+    [
+     "sock CML-B1",
+     [
+      9.8907,
+      -4.1306,
+      -21.1145
+     ]
+    ],
+    [
+     "sock CML-B1:mouth",
+     [
+      24.9578,
+      -3.3803,
+      -7.1935
+     ]
+    ],
+    [
+     "sock CML-B1:floor",
+     [
+      -24.9578,
+      3.3803,
+      7.1935
+     ]
+    ],
+    [
+     "held camera left",
+     [
+      2.5878,
+      2.5878,
+      -10.0551
+     ]
+    ]
+   ],
+   "accel": [
+    17.5864,
+    17.5864,
+    -68.3325
+   ]
+  },
+  {
+   "name": "corner hit 35 g on XB5 alone, dir (+0.00 -0.96 -0.29)",
+   "cls": "crash",
+   "support": "default",
+   "score": 37.0,
+   "pieces": [
+    [
+     "sock CML-B0",
+     [
+      -29.7966,
+      0.2189,
+      12.5067
+     ]
+    ],
+    [
+     "sock CML-B0:mouth",
+     [
+      0.2875,
+      -0.4996,
+      0.6985
+     ]
+    ],
+    [
+     "sock CML-B0:floor",
+     [
+      -0.2875,
+      0.4996,
+      -0.6985
+     ]
+    ],
+    [
+     "sock CML-B1",
+     [
+      -4.4622,
+      10.0129,
+      -19.8918
+     ]
+    ],
+    [
+     "sock CML-B1:mouth",
+     [
+      0.2813,
+      0.9735,
+      0.3882
+     ]
+    ],
+    [
+     "sock CML-B1:floor",
+     [
+      -0.2813,
+      -0.9735,
+      -0.3882
+     ]
+    ],
+    [
+     "held camera left",
+     [
+      0.0104,
+      -4.9293,
+      -1.4925
+     ]
+    ]
+   ],
+   "accel": [
+    0.0704,
+    -33.4982,
+    -10.1424
+   ]
+  },
+  {
+   "name": "corner hit 35 g on XT1 alone, dir (+0.53 +0.79 +0.30)",
+   "cls": "crash",
+   "support": "default",
+   "score": 34.8,
+   "pieces": [
+    [
+     "sock CML-B0",
+     [
+      22.0011,
+      -0.2632,
+      -9.2121
+     ]
+    ],
+    [
+     "sock CML-B0:mouth",
+     [
+      -0.081,
+      -0.5276,
+      -0.1842
+     ]
+    ],
+    [
+     "sock CML-B0:floor",
+     [
+      0.081,
+      0.5276,
+      0.1842
+     ]
+    ],
+    [
+     "sock CML-B1",
+     [
+      3.1066,
+      -8.1527,
+      15.7067
+     ]
+    ],
+    [
+     "sock CML-B1:mouth",
+     [
+      -1.2887,
+      -1.0791,
+      -0.2101
+     ]
+    ],
+    [
+     "sock CML-B1:floor",
+     [
+      1.2887,
+      1.0791,
+      0.2101
+     ]
+    ],
+    [
+     "held camera left",
+     [
+      2.7505,
+      4.0702,
+      1.547
+     ]
+    ]
+   ],
+   "accel": [
+    18.6915,
+    27.6603,
+    10.5134
+   ]
+  },
+  {
+   "name": "crash 35 g dir (+0.00 -1.00 +0.00) on XT6-XT5-XB5",
+   "cls": "crash",
+   "support": "default",
+   "score": 34.6,
+   "pieces": [
+    [
+     "sock CML-B0",
+     [
+      -26.9339,
+      0.1936,
+      11.2964
+     ]
+    ],
+    [
+     "sock CML-B0:mouth",
+     [
+      0.1752,
+      -0.5569,
+      0.4305
+     ]
+    ],
+    [
+     "sock CML-B0:floor",
+     [
+      -0.1752,
+      0.5569,
+      -0.4305
+     ]
+    ],
+    [
+     "sock CML-B1",
+     [
+      -4.5635,
+      10.7854,
+      -21.3929
+     ]
+    ],
+    [
+     "sock CML-B1:mouth",
+     [
+      0.8459,
+      1.1589,
+      0.3469
+     ]
+    ],
+    [
+     "sock CML-B1:floor",
+     [
+      -0.8459,
+      -1.1589,
+      -0.3469
+     ]
+    ],
+    [
+     "held camera left",
+     [
+      0.0,
+      -5.1502,
+      0.0
+     ]
+    ]
+   ],
+   "accel": [
+    0.0,
+    -35.0,
+    0.0
+   ]
+  },
+  {
+   "name": "crash 35 g dir (+0.00 +1.00 +0.00) on XT1-XT2-XB1",
+   "cls": "crash",
+   "support": "default",
+   "score": 34.6,
+   "pieces": [
+    [
+     "sock CML-B0",
+     [
+      27.115,
+      -0.1731,
+      -11.3604
+     ]
+    ],
+    [
+     "sock CML-B0:mouth",
+     [
+      -0.1412,
+      0.7146,
+      -0.3519
+     ]
+    ],
+    [
+     "sock CML-B0:floor",
+     [
+      0.1412,
+      -0.7146,
+      0.3519
+     ]
+    ],
+    [
+     "sock CML-B1",
+     [
+      4.6752,
+      -10.7383,
+      21.5051
+     ]
+    ],
+    [
+     "sock CML-B1:mouth",
+     [
+      -0.5514,
+      -1.0809,
+      -0.3771
+     ]
+    ],
+    [
+     "sock CML-B1:floor",
+     [
+      0.5514,
+      1.0809,
+      0.3771
+     ]
+    ],
+    [
+     "held camera left",
+     [
+      0.0,
+      5.1502,
+      0.0
+     ]
+    ]
+   ],
+   "accel": [
+    0.0,
+    35.0,
+    0.0
+   ]
+  },
+  {
+   "name": "corner hit 35 g on XT2 alone, dir (-0.53 +0.79 +0.30)",
+   "cls": "crash",
+   "support": "default",
+   "score": 32.1,
+   "pieces": [
+    [
+     "sock CML-B0",
+     [
+      28.7181,
+      -0.1774,
+      -12.0204
+     ]
+    ],
+    [
+     "sock CML-B0:mouth",
+     [
+      -0.1129,
+      0.5524,
+      -0.2811
+     ]
+    ],
+    [
+     "sock CML-B0:floor",
+     [
+      0.1129,
+      -0.5524,
+      0.2811
+     ]
+    ],
+    [
+     "sock CML-B1",
+     [
+      3.6753,
+      -8.322,
+      16.5649
+     ]
+    ],
+    [
+     "sock CML-B1:mouth",
+     [
+      0.0617,
+      -0.7499,
+      -0.3617
+     ]
+    ],
+    [
+     "sock CML-B1:floor",
+     [
+      -0.0617,
+      0.7499,
+      0.3617
+     ]
+    ],
+    [
+     "held camera left",
+     [
+      -2.7376,
+      4.0778,
+      1.5499
+     ]
+    ]
+   ],
+   "accel": [
+    -18.6042,
+    27.7117,
+    10.5329
+   ]
+  }
+ ],
+ "notes": [
+  "held camera left: 9218 mm3 skin, 15.0 g",
+  "4 screws: head room and driver path kept out; 4 bosses drawn with their holes as built",
+  "room: + every drawn body grown 4.0 mm (body room), chunks grown 3.0",
+  "support: sock CML-B2 (the largest interface load over the cases)"
+ ],
+ "bumper": null,
+ "drawn_mm3": 10148.2,
+ "env_mm3": 40329.9,
+ "orig_mm3": 11760.5,
+ "h": 1.6
+}

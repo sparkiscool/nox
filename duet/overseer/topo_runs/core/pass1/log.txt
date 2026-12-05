@@ -1,0 +1,39 @@
+core: grid (72, 56, 48) h 2.5 = 193,536 cells; design 24,352 (380.5 cm3), drawn 3,644, void 165,540
+  support default: 15 cells, 79 nodes
+gen: drawn part 128543 mm3, interfaces 56938, room 380500 -> 71.61 cm3
+duet overseer topo: core pass pass1 h 2.5 gen 71.61 cm3 fmm scipy_edt_fallback factor splu (scipy; pypardiso not installed) setup baa51c090449
+drawn part on the same grid and cases: worst 6.08 in corner hit 35 g on XB5 alone, dir (+0.00 -0.96 -0.29) (ok)
+=== core: rebuild from /home/user/nox/.claude/worktrees/agent-a48e6d52963615620/duet/overseer/topo_runs/core/pass1_layout/density.npz (layout not rerun)
+core: grid (72, 56, 48) h 2.5 = 193,536 cells; design 24,352 (380.5 cm3), drawn 3,644, void 165,540
+  support default: 15 cells, 79 nodes
+layout: min member 3.20 -> 6.25 mm so members survive the solid gate's 2.0 mm erosion round the drawn bodies
+core: grid (72, 56, 48) h 2.5 = 193,536 cells; design 24,352 (380.5 cm3), drawn 3,644, void 165,540
+  support default: 15 cells, 79 nodes
+layout: organic finish: drawn bodies kept as 2.5 mm functional skins (53.00 cm3); 3.94 cm3 of drawn volume opened to the design
+layout: 1 cells (0 drawn, 1 design) round [-67.5, -23.8, -53.6] are joined to no support at h 2.5: left out of the model; a load on them moves to the nearest cells the supports reach (_cases)
+layout: min member 6.25 mm (rods), plates 5.68 mm, filter radius 6.44 mm = 2.58 cells, erosion depth 1.71 mm; volfrac 0.197 of 24,603 design cells
+layout: WARNING nearly mirrored in x (4.8% of passive cells differ): no symmetry
+layout: WARNING nearly mirrored in y (3.1% of passive cells differ): no symmetry
+layout: 20 drawn bodies (3,392 cells), held solid in every realization; eroded filter: masked
+layout: 10 load cases + 114 tie cases (19 bodies tied, 1 held by support 'default') + 0 gate ties + 0 held ties
+layout: 114 tie cases dropped; 19 drawn bodies held to body 8 by the connectivity row instead (limit 20.0 x the all-solid measure)
+layout: reachability OK: every drawn body can be joined by members of 6.25 mm
+fem: grid (72, 56, 48) = 193,536 elements, 114,159 active dofs; backend direct (direct estimate 1.0 GB, budget 11.8 GB)
+audit: memory: estimated peak 2.5 GB (held 0.52, factor 0.96, assembly 0.28, block 0.68, energies 0.09) for 10 cases on 114,159 active dofs (direct), limit 14 GB
+audit: memory: build from the envelope: estimated peak 6.5 GB (held 0.52, gate 6.03, mesh 0.0) for a 171.1 x 134.0 x 95.3 mm part (144 M gate cells at 0.25 mm; held + the larger of gate and mesh, one after the other), limit 14 GB
+cavity: no-sealed-void constraint on 28,039 cells (18,294 free nodes), T0 24.6; 44 fixed-void cells no outside reaches (drawn chamber)
+build: organic surface at pitch 0.417 mm (x6), skins 49.85 cm3, field 140.36 cm3, in env - cuts 128.66 cm3 (layout 128.66, level offset +0.464 mm), fillet 2.5 mm, rims 1.0 mm, mesh 937,740 faces, 283 s
+build: 2 shells, volumes [129139.4, 0.0] mm3; dropped specks [0.0]; sealed cavities filled [] mm3
+audit: memory: build before the export cleanup: estimated peak 5.9 GB (held 0.7, gate 4.74, mesh 5.24) for a 165.2 x 128.2 x 81.2 mm part (113 M gate cells at 0.25 mm, 937,740 faces; held + the larger of gate and mesh, one after the other), limit 14 GB
+build: export cleanup: nothing to remove (128 s)
+build: export: 647,548 -> 647,542 faces, 0 degenerate + 6 folded faces dropped, 4 caps split (2 left), 0 shell(s) dropped [], 1 body(ies), first pass {'degenerate': 1132, 'folded': 194, 'caps_split': 259, 'caps_left': 14, 'watertight': True, 'faces': 870312, 'n_dropped_shells': 1, 'dropped_shells': [{'faces': 6, 'mm3': 0.0, 'closed': True}]}, simplified 0.005 mm, watertight
+audit: memory: build before the export cleanup: measured peak 4.51 GB (estimate 5.94 GB)
+audit: memory: build before the solid check: estimated peak 5.6 GB (held 0.89, gate 4.74, mesh 0.0) for a 165.2 x 128.2 x 81.2 mm part (113 M gate cells at 0.25 mm; held + the larger of gate and mesh, one after the other), limit 14 GB
+audit: memory: build before the solid check: measured peak 5.66 GB (estimate 5.63 GB)
+solid check: PASS {"bodies_plain": 1, "specks_plain": 0, "bodies_eroded": 1, "eroded_volumes_mm3": [81816.6], "sealed_voids": [], "inner_shells": [], "necks": [], "drawn_not_in_main": [], "thin_walls": [], "thin_allowed": [], "acute_edges": 5, "ok": true}
+function check: {'skin_mm3': 15846.6, 'skin_missing_mm3': 0.14, 'in_cuts_mm3': -0.0, 'outside_env_mm3': -0.0, 'ok': True}
+strength: 17 cells of the built part are joined to no support at h 2.5 (a feature under the cell size): left out
+strength: worst index 8.77 in 'landing tilt20 az180 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4: 98.1 cm (moment_i: CMB-RB)' at [55.0, -28.8, -58.6]
+render failed: No module named 'matplotlib'
+RESULT {"name": "core", "solid_ok": true, "mass_g": 158.84, "worst": 8.768, "function_ok": true, "bodies": 1}
+SUMMARY {"part": "core", "name": "core", "pas": "pass1", "smoke": false, "h": 2.5, "backend": "direct", "caps": {"min_stage": 10, "max_stage": 25, "hold_stage": 25}, "time_limit_s": 10800.0, "gen_cm3": 71.61, "setup_hash": "baa51c090449", "fmm_path": "scipy_edt_fallback", "factor": "splu (scipy; pypardiso not installed)", "print_down_drone": [0.0, 0.0, -1.0], "status": null, "fail": null, "engine_solid_ok": true, "mass_drawn_g": 155.54, "mass_engine_g": 158.84, "worst_topo": 8.768, "worst_topo_case": "landing tilt20 az180 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4: 98.1 cm (moment_i: CMB-RB)", "worst_drawn": 6.08, "worst_drawn_case": "corner hit 35 g on XB5 alone, dir (+0.00 -0.96 -0.29)", "total_s": 1213, "peak_gb": 5.93, "peak_rss_gb": 5.93, "iterations": 0, "gate": {"gate": {"ok": false, "line": ""}, "wall2": {"ok": false, "line": ""}}, "print_extent_mm": [165.2, 128.2, 81.2], "mass_topo_g": 156.26, "accepted": false}

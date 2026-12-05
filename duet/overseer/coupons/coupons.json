@@ -1,0 +1,468 @@
+{
+ "title": "Overseer electronics fit coupons (Spark's mounts)",
+ "built_by": "python3 -m duet.overseer.elec_coupons",
+ "layout": "duet/results/overseer_elec_layout.json",
+ "tags": {
+  "P": "measured",
+  "spec": "maker datasheet",
+  "E": "estimated",
+  "confirmed": "every bought-part number the coupon depends on is P or spec"
+ },
+ "retired": {
+  "files": [
+   "01_core_floor.stl",
+   "02_shelf.stl",
+   "03_camera_mount.stl",
+   "04_l2_plate.stl",
+   "05_flow_cup.stl",
+   "08_motor_pod.stl",
+   "09_led_clip.stl"
+  ],
+  "why": "row 27's mounts (cut from its meshes); Spark's mounts replace them (4 Dec 6:42 PM)"
+ },
+ "coupons": [
+  {
+   "num": "01",
+   "file": "01_stack_shelf.stl",
+   "name": "FC stack shelf: 30.5 studs and the power board keep-out",
+   "checks": "4 x M3 x 30 go up through the \u00d83.4 holes on the 30.5 square from below (the 3.0 shelf), a 3.0 M3 nylon standoff nut on each, then the power board (60 x 60 E) drops on the studs between the four corner posts (1.0 play a side), a 10 M3 nylon standoff on each stud, the FC on its grommets, 4 x M3 nylon nuts. Tells you: the pattern, the stud length (about 6 left over the nuts) and whether the board fits the keep-out.",
+   "mates_with": "4 x M3 x 30, 4 x M3 nylon standoff nut 3.0, power board, 4 x M3 x 10 nylon standoff, MicoAir743-Lite, 4 x M3 nylon nut",
+   "same_as_his": "his studs, standoff nut and nylon nuts (core_v4); square, not turned 45 (no S500 slots): PX4 SENS_BOARD_ROT 0",
+   "material": "pctg",
+   "material_label": "PCTG",
+   "print_size_mm": [
+    70.0,
+    70.0,
+    9.0
+   ],
+   "on_180_bed": true,
+   "mass_g": 6.7,
+   "print_time_min_E": 29.0,
+   "solid_check": "PASS",
+   "solid_check_info": "PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [2065.8], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 0, 'ok': True}",
+   "bed_face_mm2": 1577.0,
+   "dims": [
+    {
+     "part": "FC stack",
+     "dimension": "hole pattern 30.5 square, \u00d84 board holes",
+     "value_mm": 30.5,
+     "source": "nox/dimensions.md M (MicoAir743-Lite)",
+     "tag": "spec"
+    },
+    {
+     "part": "power board",
+     "dimension": "outline (keep-out 60 x 60, corner posts 1.0 outside)",
+     "value_mm": 60.0,
+     "source": "Spark 4 Dec 01:02Z: bigger round the edges, not on hand",
+     "tag": "E"
+    },
+    {
+     "part": "power board",
+     "dimension": "height over its board (keep-out 10; the 10 standoff follows it)",
+     "value_mm": 10.0,
+     "source": "Spark 4 Dec 01:02Z",
+     "tag": "E"
+    },
+    {
+     "part": "M3 nylon standoff nut",
+     "dimension": "height under the bottom board",
+     "value_mm": 3.0,
+     "source": "nox/overseer/core_v4.py STANDOFF",
+     "tag": "E"
+    }
+   ],
+   "confirmed": false
+  },
+  {
+   "num": "02",
+   "file": "02_pi_posts.stl",
+   "name": "Pi 5 posts (his)",
+   "checks": "The Pi 5 sits on the four \u00d87 posts on its 58 x 49 holes, its underside 12.5 over the floor's bottom (posts 8.5, his 4: the turned Pi's plugs pass over the head ties' sockets), and 4 x M2.5 x 5 self-tapping go in from above into the \u00d82.2 x 4 pilots (3.4 of thread). Check the posts stand without wobble and the screws bite without splitting them.",
+   "mates_with": "Raspberry Pi 5, 4 x M2.5 x 5 self-tapping (pan head)",
+   "same_as_his": "his posts, pilots and screws (core_v4 PI_POST, core_coupons_v1), 8.5 tall in place of his 4; the real floor has \u00d87 driver holes in the shelf over them",
+   "material": "pctg",
+   "material_label": "PCTG",
+   "print_size_mm": [
+    70.0,
+    61.0,
+    12.5
+   ],
+   "on_180_bed": true,
+   "mass_g": 8.6,
+   "print_time_min_E": 36.0,
+   "solid_check": "PASS",
+   "solid_check_info": "PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [3454.0], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 0, 'ok': True}",
+   "bed_face_mm2": 1460.0,
+   "dims": [
+    {
+     "part": "Raspberry Pi 5",
+     "dimension": "mounting holes 58 x 49, \u00d82.7",
+     "value_mm": 58.0,
+     "source": "nox/dimensions.md M (Pi 5)",
+     "tag": "spec"
+    },
+    {
+     "part": "Raspberry Pi 5",
+     "dimension": "parts under the board (microSD), the posts give 4",
+     "value_mm": 1.5,
+     "source": "nox/overseer/core_v4.py",
+     "tag": "E"
+    },
+    {
+     "part": "M2.5 self-tapping",
+     "dimension": "pilot \u00d82.2 x 4 in the print",
+     "value_mm": 2.2,
+     "source": "nox/overseer/core_v4.py PI_POST (his DEFAULT)",
+     "tag": "E"
+    }
+   ],
+   "confirmed": false
+  },
+  {
+   "num": "03",
+   "file": "03_camera_bosses.stl",
+   "name": "Camera bosses (his; all three cameras)",
+   "checks": "Press 4 M2.5 heat-set inserts into the \u00d83.2 x 6 holes; the DECXIN 2633V2 board sits on the four \u00d812 bosses on its 28 x 28 holes and 4 x M2.5 x 6 go in from the front through its corner holes. Check its back parts clear the X plate (8 of room under the board, as on his plate).",
+   "mates_with": "DECXIN 2633V2 camera board, 4 x M2.5 heat-set inserts (\u00d83.2 hole), 4 x M2.5 x 6",
+   "same_as_his": "his camera plates' bosses and inserts (head_mount.py), not the row 27 self-tapping posts",
+   "material": "pctg",
+   "material_label": "PCTG",
+   "print_size_mm": [
+    40.0,
+    40.0,
+    12.0
+   ],
+   "on_180_bed": true,
+   "mass_g": 8.2,
+   "print_time_min_E": 34.0,
+   "solid_check": "PASS",
+   "solid_check_info": "PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [4071.7], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 0, 'ok': True}",
+   "bed_face_mm2": 844.0,
+   "dims": [
+    {
+     "part": "DECXIN 2633V2",
+     "dimension": "board 38 x 38, M2.5 holes on 28 x 28",
+     "value_mm": 28.0,
+     "source": "nox/dimensions.md M (Q3)",
+     "tag": "P"
+    },
+    {
+     "part": "DECXIN 2633V2",
+     "dimension": "back parts behind the board (room 8 here)",
+     "value_mm": 3.5,
+     "source": "duet/overseer/design.py ELEC (Q3 open)",
+     "tag": "E"
+    },
+    {
+     "part": "M2.5 heat-set insert",
+     "dimension": "hole \u00d83.2 x 6 blind, 2.0 floor",
+     "value_mm": 3.2,
+     "source": "nox/overseer/head_mount.py camera plates",
+     "tag": "E"
+    }
+   ],
+   "confirmed": false
+  },
+  {
+   "num": "04",
+   "file": "04_l2_seat.stl",
+   "name": "L2 seat (his head mount's bolt bosses)",
+   "checks": "The Unitree L2's base sits on the four \u00d816 bosses' faces (printed face down) with its four M3 holes (\u00d851, 22.5 deg off the cable axis) over the \u00d83.4 holes; 4 x M3 x 10 go in from behind down the \u00d89 counterbores (5 pad). The tab points along the cable axis: with the L2 rolled 180 its cable leaves the base there, downward.",
+   "mates_with": "Unitree L2, 4 x M3 x 10",
+   "same_as_his": "his seat (head_mount.py: \u00d816 x 11 bosses, 5 pad, \u00d83.4, \u00d89 counterbores, roll 180)",
+   "material": "pctg",
+   "material_label": "PCTG",
+   "print_size_mm": [
+    61.9,
+    59.0,
+    11.0
+   ],
+   "on_180_bed": true,
+   "mass_g": 12.7,
+   "print_time_min_E": 50.0,
+   "solid_check": "PASS",
+   "solid_check_info": "PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [5669.3], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 0, 'ok': True}",
+   "bed_face_mm2": 1605.0,
+   "dims": [
+    {
+     "part": "Unitree L2",
+     "dimension": "4 x M3 on \u00d851, 22.5 deg off the cable axis",
+     "value_mm": 51.0,
+     "source": "nox/dimensions.md M (L2)",
+     "tag": "spec"
+    },
+    {
+     "part": "Unitree L2",
+     "dimension": "M3 thread depth in its base (the M3 x 10 takes 5)",
+     "value_mm": 6.0,
+     "source": "duet/overseer/design.py ELEC l2",
+     "tag": "spec"
+    }
+   ],
+   "confirmed": true
+  },
+  {
+   "num": "05",
+   "file": "05_flow_clip.stl",
+   "name": "Flow clip v1 (his, whole part)",
+   "checks": "The MTF-02P drops into the 22 x 16.4 x 6.8 pocket lens down over the 12 x 10 window, its plug out the nose notch; the clip bolts up under the floor bosses (coupon 05b) with 2 x M3 x 10 through the \u00d812 flange discs into the inserts.",
+   "mates_with": "MicoAir MTF-02P, 2 x M3 x 10, flow bosses (coupon 05b)",
+   "same_as_his": "his flow clip v1 (core_v4 flow_clip): same pocket, window, flange and screws",
+   "material": "pctg",
+   "material_label": "PCTG",
+   "print_size_mm": [
+    46.0,
+    27.6,
+    9.8
+   ],
+   "on_180_bed": true,
+   "mass_g": 4.7,
+   "print_time_min_E": 23.0,
+   "solid_check": "PASS",
+   "solid_check_info": "PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [1671.4], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 0, 'ok': True}",
+   "bed_face_mm2": 498.0,
+   "dims": [
+    {
+     "part": "MicoAir MTF-02P",
+     "dimension": "body 21.6 x 16 x 6.5",
+     "value_mm": 21.6,
+     "source": "nox/dimensions.md M (MTF-02P)",
+     "tag": "spec"
+    }
+   ],
+   "confirmed": true
+  },
+  {
+   "num": "05b",
+   "file": "05b_flow_bosses.stl",
+   "name": "Flow bosses (the floor's two \u00d812 x 6.5)",
+   "checks": "Press a Ruthex M3 x 5.7 into each \u00d84.0 hole from the boss top (flush); the flow clip (coupon 05) goes under the bar and 2 x M3 x 10 come up through its 3.0 flange and the boss into the inserts (about 6 of thread).",
+   "mates_with": "2 x Ruthex M3 x 5.7, flow clip (coupon 05), 2 x M3 x 10",
+   "same_as_his": "his feet \u00d812 x 6.5, \u00d84.0 through, Ruthex inserts, M3 x 10 up through the clip flange (core_v4 FOOT_H, INSERT); on the Duet the floor and bosses are one print, so the insert goes in from the boss top",
+   "material": "pctg",
+   "material_label": "PCTG",
+   "print_size_mm": [
+    46.0,
+    12.0,
+    6.5
+   ],
+   "on_180_bed": true,
+   "mass_g": 2.2,
+   "print_time_min_E": 14.0,
+   "solid_check": "PASS",
+   "solid_check_info": "PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [882.8], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 0, 'ok': True}",
+   "bed_face_mm2": 336.0,
+   "dims": [
+    {
+     "part": "Ruthex M3 x 5.7 insert",
+     "dimension": "hole \u00d84.0",
+     "value_mm": 4.0,
+     "source": "nox/dimensions.md M heat-set inserts (Q17)",
+     "tag": "spec"
+    }
+   ],
+   "confirmed": true
+  },
+  {
+   "num": "06",
+   "file": "06_xt60w_pocket.stl",
+   "name": "XT60W pocket (V2: the core floor's sleeve, same pocket as row 27)",
+   "checks": "The Amass XT60W-M's body slides into the 8.7 x 16.1 sleeve 7.5 deep from below (a dry fit first, then J-B Weld), its solder cups up through the 6 x 12 window, and the pack's XT60W-F pushes up onto it.",
+   "mates_with": "Amass XT60W-M (on hand), the pack's XT60W-F",
+   "same_as_his": "Duet carrier (his pack sits in the latch receiver: open question)",
+   "material": "pctg",
+   "material_label": "PCTG",
+   "print_size_mm": [
+    27.9,
+    12.0,
+    20.5
+   ],
+   "on_180_bed": true,
+   "mass_g": 3.6,
+   "print_time_min_E": 20.0,
+   "solid_check": "PASS",
+   "solid_check_info": "PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [1412.6], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 0, 'ok': True}",
+   "kept_from": "row 27 (duet/overseer/coupons.py)",
+   "dims": [
+    {
+     "part": "Amass XT60W-M",
+     "dimension": "body 8.7 x 16.1 (slide fit)",
+     "value_mm": 16.1,
+     "source": "duet/overseer/design.py ELEC (as the Scout's XT60)",
+     "tag": "E"
+    }
+   ],
+   "confirmed": false
+  },
+  {
+   "num": "07",
+   "file": "07_motor_plate.stl",
+   "name": "Motor plate (kept from row 27)",
+   "checks": "The X2216 bolts to the plate with 4 x M3 x 6 and washers from below in the radial slots (its 16 and 19 pairs), its shaft end in the \u00d810 relief.",
+   "mates_with": "SunnySky X2216 II, 4 x M3 x 6, 4 x M3 washers",
+   "same_as_his": "unchanged",
+   "material": "pctg_cf",
+   "material_label": "PCTG-CF",
+   "print_size_mm": [
+    41.7,
+    41.7,
+    3.0
+   ],
+   "on_180_bed": true,
+   "mass_g": 4.2,
+   "print_time_min_E": 20.0,
+   "solid_check": "PASS",
+   "solid_check_info": "PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [1265.8], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 4, 'ok': True}",
+   "kept_from": "row 27 (duet/overseer/coupons.py)",
+   "dims": [
+    {
+     "part": "SunnySky X2216 II",
+     "dimension": "mount holes 16 / 19 (M3)",
+     "value_mm": 19.0,
+     "source": "nox/dimensions.md M",
+     "tag": "spec"
+    }
+   ],
+   "confirmed": true
+  },
+  {
+   "num": "08",
+   "file": "08_tie_slots.stl",
+   "name": "Zip-tie bays: UBEC, buck, RX, cap, switch",
+   "checks": "Each body lies on the strip over its slot pair (VHB under it on the real shelf) and a 3.6 zip tie goes up one slot, over the body and down the other; the UBEC (bay 24) and the buck (bay 18) sit between their 2.0 rails. Tells you the slot size for your ties and whether each bay is wide enough for the part you have.",
+   "mates_with": "UBEC 5 V, buck 12 V, RadioMaster XR2, ESC cap, light switch, 5 zip ties 3.6 wide",
+   "same_as_his": "his bays (core_v4 UBEC_BAY, BUCK_BAY: rails and zip ties, no screws) and his taped / tied RX and cap",
+   "material": "pctg",
+   "material_label": "PCTG",
+   "print_size_mm": [
+    132.0,
+    14.0,
+    6.0
+   ],
+   "on_180_bed": true,
+   "mass_g": 6.8,
+   "print_time_min_E": 29.0,
+   "solid_check": "PASS",
+   "solid_check_info": "PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [2210.6], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 0, 'ok': True}",
+   "bed_face_mm2": 1748.0,
+   "dims": [
+    {
+     "part": "5 V UBEC",
+     "dimension": "width (bay 24; makers 17 to 25)",
+     "value_mm": 20.0,
+     "source": "nox/dimensions.md M Q4 open",
+     "tag": "E"
+    },
+    {
+     "part": "12 V buck",
+     "dimension": "20 x 16 x 8 (bay 24 x 18)",
+     "value_mm": 16.0,
+     "source": "nox/overseer/core_v4.py BUCK_BAY (model open)",
+     "tag": "E"
+    },
+    {
+     "part": "RadioMaster XR2",
+     "dimension": "16 x 12 x 6",
+     "value_mm": 12.0,
+     "source": "nox/overseer/core_v4.py RX_TP",
+     "tag": "spec"
+    },
+    {
+     "part": "ESC cap",
+     "dimension": "\u00d810 x 20",
+     "value_mm": 10.0,
+     "source": "nox/overseer/core_v4.py CAP",
+     "tag": "E"
+    },
+    {
+     "part": "light switch",
+     "dimension": "10 x 20 x 10 (to buy)",
+     "value_mm": 10.0,
+     "source": "duet/overseer/design.py ELEC",
+     "tag": "E"
+    },
+    {
+     "part": "zip tie",
+     "dimension": "3.6 wide (slot 2.0 x 5.0)",
+     "value_mm": 3.6,
+     "source": "E",
+     "tag": "E"
+    }
+   ],
+   "confirmed": false,
+   "bays": [
+    [
+     "UBEC",
+     19.0,
+     24.0
+    ],
+    [
+     "buck",
+     53.0,
+     18.0
+    ],
+    [
+     "RX",
+     81.0,
+     16.0
+    ],
+    [
+     "cap",
+     103.0,
+     10.0
+    ],
+    [
+     "switch",
+     122.0,
+     10.0
+    ]
+   ]
+  },
+  {
+   "num": "09",
+   "file": "09_socket_slide.stl",
+   "name": "Slide-in sockets 6.2 and 3.2 (no injection port)",
+   "checks": "Sand a 6 x 4 tube end and a 3.0 rod end, slide each into its upright and its lying socket: it should go in by hand to the floor with full contact, the lead-in finding the bore, the air escaping through the \u00d81.0 vent at the floor. Then butter J-B Weld and push in as on the drone. No injection port or channel anywhere.",
+   "mates_with": "6 x 4 carbon tube, 3.0 carbon rod, J-B Weld Original",
+   "same_as_his": "Spark 4 Dec 6:50 PM: plain slide-in sockets, bores 6.2 / 3.2 (Spark 27 Oct, the coupons), lead-in and air escape",
+   "material": "pctg",
+   "material_label": "PCTG",
+   "print_size_mm": [
+    60.3,
+    37.4,
+    30.0
+   ],
+   "on_180_bed": true,
+   "mass_g": 12.5,
+   "print_time_min_E": 50.0,
+   "solid_check": "PASS",
+   "solid_check_info": "PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [5005.7], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 0, 'ok': True}",
+   "bed_face_mm2": 960.0,
+   "dims": [
+    {
+     "part": "carbon tube 6 x 4",
+     "dimension": "outside \u00d86 (bore 6.2)",
+     "value_mm": 6.0,
+     "source": "CLAUDE.md hard rules (Spark 27 Oct: bore 6.2 fits)",
+     "tag": "P"
+    },
+    {
+     "part": "carbon rod 3.0",
+     "dimension": "outside \u00d83 (bore 3.2)",
+     "value_mm": 3.0,
+     "source": "CLAUDE.md hard rules (Spark 27 Oct: bore 3.2 fits)",
+     "tag": "P"
+    }
+   ],
+   "confirmed": true,
+   "features": [
+    "6.2 upright: bore 6.2, 27 deep, wall 3.0",
+    "6.2 lying: bore 6.3 with a teardrop roof, 27 deep, wall 3.0 (+0.45 toward the roof)",
+    "3.2 upright: bore 3.2, 22 deep, wall 3.0",
+    "3.2 lying: bore 3.3 with a teardrop roof, 22 deep, wall 3.0 (+0.45 toward the roof)"
+   ]
+  }
+ ],
+ "total_g": 70.2,
+ "total_min_E": 305.0
+}

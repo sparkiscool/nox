@@ -1,0 +1,1260 @@
+{
+ "scout": {
+  "B": {
+   "kind": "dome",
+   "R": 32,
+   "H": 12,
+   "rho": 0.3,
+   "law": "hex"
+  },
+  "B_alt": {
+   "kind": "column",
+   "a": 14,
+   "H": 11,
+   "rho": 0.3,
+   "law": "hex"
+  },
+  "T": {
+   "kind": "column",
+   "a": 13,
+   "H": 13,
+   "rho": 0.28,
+   "law": "hex"
+  },
+  "land": {
+   "B": {
+    "worst": 102.7,
+    "flat": 203.7,
+    "tilt": 130.5,
+    "one_foot": 102.7,
+    "worst_case": "one foot UB1 tilt 30",
+    "worst_where": "B4-B5",
+    "drops": {
+     "0.3": {
+      "broken": false,
+      "foot_N": 245.8,
+      "stroke_used": 0.23,
+      "member": "CH-HB"
+     },
+     "0.5": {
+      "broken": false,
+      "foot_N": 323.4,
+      "stroke_used": 0.33,
+      "member": "CH-HB"
+     },
+     "1.0": {
+      "broken": false,
+      "foot_N": 427.4,
+      "stroke_used": 0.54,
+      "member": "CH-HB"
+     },
+     "1.5": {
+      "broken": false,
+      "foot_N": 461.6,
+      "stroke_used": 0.83,
+      "member": "CH-HB"
+     }
+    }
+   },
+   "B_alt": {
+    "worst": 102.5,
+    "flat": 195.7,
+    "tilt": 138.3,
+    "one_foot": 102.5,
+    "worst_case": "one foot UB1 tilt 30",
+    "worst_where": "B4-B5",
+    "drops": {
+     "0.3": {
+      "broken": false,
+      "foot_N": 312.0,
+      "stroke_used": 0.1,
+      "member": "CH-HB"
+     },
+     "0.5": {
+      "broken": false,
+      "foot_N": 352.6,
+      "stroke_used": 0.24,
+      "member": "CH-HB"
+     },
+     "1.0": {
+      "broken": false,
+      "foot_N": 363.0,
+      "stroke_used": 0.6,
+      "member": "CH-HB"
+     },
+     "1.5": {
+      "broken": false,
+      "foot_N": 448.0,
+      "stroke_used": 0.85,
+      "member": "CH-HB"
+     }
+    }
+   },
+   "plain": {
+    "worst": 100.2,
+    "flat": 135.3,
+    "tilt": 159.7,
+    "one_foot": 100.2,
+    "worst_case": "one foot UB1 tilt 30",
+    "worst_where": "B4-B5",
+    "drops": {
+     "0.3": {
+      "broken": false,
+      "foot_N": 162.8,
+      "stroke_used": 0.23,
+      "member": "CH-HB"
+     },
+     "0.5": {
+      "broken": false,
+      "foot_N": 214.1,
+      "stroke_used": 0.33,
+      "member": "CH-HB"
+     },
+     "1.0": {
+      "broken": false,
+      "foot_N": 289.9,
+      "stroke_used": 0.49,
+      "member": "CH-HB"
+     },
+     "1.5": {
+      "broken": true,
+      "foot_N": 329.5,
+      "stroke_used": 0.62,
+      "member": "CH-HB"
+     }
+    }
+   },
+   "S0": {
+    "worst": 93.5,
+    "flat": 174.2,
+    "tilt": 143.4,
+    "one_foot": 93.5,
+    "worst_case": "one foot UB1 tilt 30",
+    "worst_where": "B4-B5",
+    "drops": {
+     "0.3": {
+      "broken": false,
+      "foot_N": 112.1,
+      "stroke_used": NaN,
+      "member": "CH-HB"
+     },
+     "0.5": {
+      "broken": false,
+      "foot_N": 140.5,
+      "stroke_used": NaN,
+      "member": "CH-HB"
+     },
+     "1.0": {
+      "broken": false,
+      "foot_N": 195.4,
+      "stroke_used": NaN,
+      "member": "CH-HB"
+     },
+     "1.5": {
+      "broken": false,
+      "foot_N": 219.3,
+      "stroke_used": NaN,
+      "member": "CH-HB"
+     }
+    }
+   }
+  },
+  "crash": {
+   "T": {
+    "worst_cm": 199.3,
+    "worst_case": "impact dir (-0.58 +0.58 -0.58) on UB3-UB1-UB5-UB2-UB4-UB6-UB0",
+    "worst_fail": "R0-CR0",
+    "top_cm": 206.4,
+    "corner_cm": 157.1,
+    "mean_cm": 225.7
+   },
+   "T_plain": {
+    "worst_cm": 168.5,
+    "worst_case": "impact dir (+0.00 +0.00 +1.00) on UT0-UT2-UT4-UT6",
+    "worst_fail": "P3-CS3",
+    "top_cm": 168.5,
+    "corner_cm": 157.1,
+    "mean_cm": 210.9
+   },
+   "S0": {
+    "worst_cm": 174.2,
+    "worst_case": "impact dir (+0.00 +0.00 -1.00) on UB1-UB5-UB7-UB0-UB6-UB3-UB4-UB2",
+    "worst_fail": "B5-CWr",
+    "top_cm": 195.3,
+    "corner_cm": 155.3,
+    "mean_cm": 209.9
+   }
+  },
+  "grams": {
+   "B": 3.24,
+   "B_alt": 3.31,
+   "plain": 3.67,
+   "T": 3.45,
+   "T_plain": 3.87
+  },
+  "proud": {
+   "B": 9.3,
+   "B_alt": 9.0,
+   "plain": 12.0,
+   "T": 11.0,
+   "T_plain": 13.0
+  },
+  "foam": {
+   "wall_rho": 0.8,
+   "rho": 0.591,
+   "rho_cap": null,
+   "part_g": 3.13,
+   "tpu_g": 1.74,
+   "part_g_tpu95a": 3.24,
+   "landing_cm_E": {
+    "one_foot": 88.8
+   },
+   "landing_cm_E_tpu95a_same_proxy": {
+    "one_foot": 100.0
+   }
+  },
+  "drop_coupon_E": {
+   "B": {
+    "striker_kg": 1.0,
+    "crush_to_heads_mm": 6.5,
+    "by_height_cm": {
+     "5": {
+      "crush_mm": 2.5,
+      "force_N": 363
+     },
+     "10": {
+      "crush_mm": 3.7,
+      "force_N": 421
+     },
+     "15": {
+      "crush_mm": 4.8,
+      "force_N": 421
+     },
+     "20": {
+      "crush_mm": 5.9,
+      "force_N": 621
+     },
+     "25": {
+      "crush_mm": 6.4,
+      "force_N": 1314
+     },
+     "30": "bottoms"
+    }
+   },
+   "B_alt": {
+    "striker_kg": 1.0,
+    "crush_to_heads_mm": 6.2,
+    "by_height_cm": {
+     "5": {
+      "crush_mm": 1.7,
+      "force_N": 354
+     },
+     "10": {
+      "crush_mm": 3.0,
+      "force_N": 372
+     },
+     "15": {
+      "crush_mm": 4.3,
+      "force_N": 372
+     },
+     "20": {
+      "crush_mm": 5.5,
+      "force_N": 528
+     },
+     "25": "bottoms",
+     "30": "bottoms"
+    }
+   },
+   "foam": {
+    "striker_kg": 1.0,
+    "crush_to_heads_mm": 6.5,
+    "by_height_cm": {
+     "5": {
+      "crush_mm": 2.5,
+      "force_N": 364
+     },
+     "10": {
+      "crush_mm": 3.7,
+      "force_N": 422
+     },
+     "15": {
+      "crush_mm": 4.8,
+      "force_N": 562
+     },
+     "20": {
+      "crush_mm": 5.4,
+      "force_N": 1042
+     },
+     "25": {
+      "crush_mm": 5.8,
+      "force_N": 1653
+     },
+     "30": {
+      "crush_mm": 6.0,
+      "force_N": 2324
+     }
+    }
+   }
+  },
+  "chart_ref": 93.5,
+  "chart": [
+   [
+    "today (S0)\nTPU 2.18 g + M2",
+    {
+     "worst": 93.5,
+     "flat": 174.2,
+     "tilt": 143.4,
+     "one_foot": 93.5,
+     "worst_case": "one foot UB1 tilt 30",
+     "worst_where": "B4-B5",
+     "drops": {
+      "0.3": {
+       "broken": false,
+       "foot_N": 112.1,
+       "stroke_used": NaN,
+       "member": "CH-HB"
+      },
+      "0.5": {
+       "broken": false,
+       "foot_N": 140.5,
+       "stroke_used": NaN,
+       "member": "CH-HB"
+      },
+      "1.0": {
+       "broken": false,
+       "foot_N": 195.4,
+       "stroke_used": NaN,
+       "member": "CH-HB"
+      },
+      "1.5": {
+       "broken": false,
+       "foot_N": 219.3,
+       "stroke_used": NaN,
+       "member": "CH-HB"
+      }
+     }
+    }
+   ],
+   [
+    "plainest: gyroid dome\n(meets) 3.67 g",
+    {
+     "worst": 100.2,
+     "flat": 135.3,
+     "tilt": 159.7,
+     "one_foot": 100.2,
+     "worst_case": "one foot UB1 tilt 30",
+     "worst_where": "B4-B5",
+     "drops": {
+      "0.3": {
+       "broken": false,
+       "foot_N": 162.8,
+       "stroke_used": 0.23,
+       "member": "CH-HB"
+      },
+      "0.5": {
+       "broken": false,
+       "foot_N": 214.1,
+       "stroke_used": 0.33,
+       "member": "CH-HB"
+      },
+      "1.0": {
+       "broken": false,
+       "foot_N": 289.9,
+       "stroke_used": 0.49,
+       "member": "CH-HB"
+      },
+      "1.5": {
+       "broken": true,
+       "foot_N": 329.5,
+       "stroke_used": 0.62,
+       "member": "CH-HB"
+      }
+     }
+    }
+   ],
+   [
+    "DEFAULT: hex dome 3.24 g",
+    {
+     "worst": 102.7,
+     "flat": 203.7,
+     "tilt": 130.5,
+     "one_foot": 102.7,
+     "worst_case": "one foot UB1 tilt 30",
+     "worst_where": "B4-B5",
+     "drops": {
+      "0.3": {
+       "broken": false,
+       "foot_N": 245.8,
+       "stroke_used": 0.23,
+       "member": "CH-HB"
+      },
+      "0.5": {
+       "broken": false,
+       "foot_N": 323.4,
+       "stroke_used": 0.33,
+       "member": "CH-HB"
+      },
+      "1.0": {
+       "broken": false,
+       "foot_N": 427.4,
+       "stroke_used": 0.54,
+       "member": "CH-HB"
+      },
+      "1.5": {
+       "broken": false,
+       "foot_N": 461.6,
+       "stroke_used": 0.83,
+       "member": "CH-HB"
+      }
+     }
+    }
+   ],
+   [
+    "alternative: hex\ncolumn 3.31 g",
+    {
+     "worst": 102.5,
+     "flat": 195.7,
+     "tilt": 138.3,
+     "one_foot": 102.5,
+     "worst_case": "one foot UB1 tilt 30",
+     "worst_where": "B4-B5",
+     "drops": {
+      "0.3": {
+       "broken": false,
+       "foot_N": 312.0,
+       "stroke_used": 0.1,
+       "member": "CH-HB"
+      },
+      "0.5": {
+       "broken": false,
+       "foot_N": 352.6,
+       "stroke_used": 0.24,
+       "member": "CH-HB"
+      },
+      "1.0": {
+       "broken": false,
+       "foot_N": 363.0,
+       "stroke_used": 0.6,
+       "member": "CH-HB"
+      },
+      "1.5": {
+       "broken": false,
+       "foot_N": 448.0,
+       "stroke_used": 0.85,
+       "member": "CH-HB"
+      }
+     }
+    }
+   ]
+  ]
+ },
+ "overseer": {
+  "B": {
+   "kind": "column",
+   "a": 14,
+   "H": 21,
+   "rho": 0.2,
+   "law": "hex",
+   "cap": 5,
+   "rho_cap": 0.15
+  },
+  "B_alt": {
+   "kind": "column",
+   "a": 13,
+   "H": 23,
+   "rho": 0.22,
+   "law": "hex"
+  },
+  "T": {
+   "kind": "column",
+   "a": 13,
+   "H": 19,
+   "rho": 0.2,
+   "law": "hex"
+  },
+  "land": {
+   "B": {
+    "worst": 36.1,
+    "flat": 64.3,
+    "tilt": 58.0,
+    "one_foot": 36.1,
+    "worst_case": "one foot XB3 tilt 30",
+    "worst_where": "CMB-B3",
+    "drops": {
+     "0.3": {
+      "broken": false,
+      "foot_N": 252.7,
+      "stroke_used": 0.42,
+      "member": "B6-B7"
+     },
+     "0.5": {
+      "broken": false,
+      "foot_N": 287.5,
+      "stroke_used": 0.75,
+      "member": "B7-B0"
+     },
+     "1.0": {
+      "broken": true,
+      "foot_N": 563.7,
+      "stroke_used": 0.82,
+      "member": "B7-B0"
+     },
+     "1.5": {
+      "broken": true,
+      "foot_N": 772.7,
+      "stroke_used": 0.83,
+      "member": "B6-B7"
+     }
+    }
+   },
+   "B_alt": {
+    "worst": 42.3,
+    "flat": 55.4,
+    "tilt": 60.8,
+    "one_foot": 42.3,
+    "worst_case": "one foot XB3 tilt 30",
+    "worst_where": "CMB-B3",
+    "drops": {
+     "0.3": {
+      "broken": false,
+      "foot_N": 277.1,
+      "stroke_used": 0.41,
+      "member": "B7-B0"
+     },
+     "0.5": {
+      "broken": false,
+      "foot_N": 279.1,
+      "stroke_used": 0.7,
+      "member": "B7-B0"
+     },
+     "1.0": {
+      "broken": true,
+      "foot_N": 407.7,
+      "stroke_used": 0.74,
+      "member": "B7-B0"
+     },
+     "1.5": {
+      "broken": true,
+      "foot_N": 681.1,
+      "stroke_used": 0.78,
+      "member": "B6-B7"
+     }
+    }
+   },
+   "plain": {
+    "worst": 36.6,
+    "flat": 45.0,
+    "tilt": 47.5,
+    "one_foot": 36.6,
+    "worst_case": "one foot XB3 tilt 30",
+    "worst_where": "CMB-B3",
+    "drops": {
+     "0.3": {
+      "broken": false,
+      "foot_N": 321.3,
+      "stroke_used": 0.5,
+      "member": "B7-B0"
+     },
+     "0.5": {
+      "broken": true,
+      "foot_N": 403.0,
+      "stroke_used": 0.67,
+      "member": "B7-B0"
+     },
+     "1.0": {
+      "broken": true,
+      "foot_N": 654.9,
+      "stroke_used": 0.75,
+      "member": "B6-B7"
+     },
+     "1.5": {
+      "broken": true,
+      "foot_N": 811.2,
+      "stroke_used": 0.76,
+      "member": "B6-B7"
+     }
+    }
+   },
+   "S0": {
+    "worst": 35.3,
+    "flat": 51.6,
+    "tilt": 60.3,
+    "one_foot": 35.3,
+    "worst_case": "one foot XB3 tilt 30",
+    "worst_where": "CMB-B3",
+    "drops": {
+     "0.3": {
+      "broken": false,
+      "foot_N": 289.0,
+      "stroke_used": NaN,
+      "member": "B7-B0"
+     },
+     "0.5": {
+      "broken": true,
+      "foot_N": 367.8,
+      "stroke_used": NaN,
+      "member": "B7-B0"
+     },
+     "1.0": {
+      "broken": true,
+      "foot_N": 640.3,
+      "stroke_used": NaN,
+      "member": "B6-B7"
+     },
+     "1.5": {
+      "broken": true,
+      "foot_N": 787.5,
+      "stroke_used": NaN,
+      "member": "B6-B7"
+     }
+    }
+   }
+  },
+  "crash": {
+   "T": {
+    "worst_cm": 39.1,
+    "worst_case": "impact dir (+1.00 +0.00 +0.00) on XT7-XT0-XB7",
+    "worst_fail": "velcro pack: up the two strap bars' feet, sideways the guides (E about 300 N each off the wall's end), forward the claws' returns (about 600 N each), back the bonded rear stop (two posts, about 260 N each), down the two straps (about 400 N each: 2 legs x 200 N, 20 x 100 mm of hook-and-loop overlap). The model takes 450 N, under the rear stop's pair, the weakest, as the capacity in every direction (conservative)",
+    "top_cm": 99.2,
+    "corner_cm": 16.4,
+    "mean_cm": 72.6
+   },
+   "T_plain": {
+    "worst_cm": 28.9,
+    "worst_case": "impact dir (+1.00 +0.00 +0.00) on XB7-XT7-XT0",
+    "worst_fail": "velcro pack: up the two strap bars' feet, sideways the guides (E about 300 N each off the wall's end), forward the claws' returns (about 600 N each), back the bonded rear stop (two posts, about 260 N each), down the two straps (about 400 N each: 2 legs x 200 N, 20 x 100 mm of hook-and-loop overlap). The model takes 450 N, under the rear stop's pair, the weakest, as the capacity in every direction (conservative)",
+    "top_cm": 95.9,
+    "corner_cm": 16.4,
+    "mean_cm": 70.0
+   },
+   "S0": {
+    "worst_cm": 36.5,
+    "worst_case": "impact dir (+1.00 +0.00 +0.00) on XT7-XT0-XB7",
+    "worst_fail": "velcro pack: up the two strap bars' feet, sideways the guides (E about 300 N each off the wall's end), forward the claws' returns (about 600 N each), back the bonded rear stop (two posts, about 260 N each), down the two straps (about 400 N each: 2 legs x 200 N, 20 x 100 mm of hook-and-loop overlap). The model takes 450 N, under the rear stop's pair, the weakest, as the capacity in every direction (conservative)",
+    "top_cm": 106.5,
+    "corner_cm": 15.7,
+    "mean_cm": 69.6
+   }
+  },
+  "grams": {
+   "B": 6.3,
+   "B_alt": 6.49,
+   "plain": 7.22,
+   "T": 5.72,
+   "T_plain": 5.6
+  },
+  "proud": {
+   "B": 19.0,
+   "B_alt": 21.0,
+   "plain": 19.0,
+   "T": 17.0,
+   "T_plain": 15.0
+  },
+  "foam": {
+   "wall_rho": 0.8,
+   "rho": 0.394,
+   "rho_cap": 0.295,
+   "part_g": 6.14,
+   "tpu_g": 3.81,
+   "part_g_tpu95a": 6.3,
+   "landing_cm_E": {
+    "one_foot": 33.2,
+    "flat": 75.3,
+    "tilt": 56.5
+   },
+   "landing_cm_E_tpu95a_same_proxy": {
+    "one_foot": 38.1,
+    "flat": 77.3,
+    "tilt": 61.2
+   }
+  },
+  "drop_coupon_E": {
+   "B": {
+    "striker_kg": 1.0,
+    "crush_to_heads_mm": 12.9,
+    "by_height_cm": {
+     "5": {
+      "crush_mm": 3.4,
+      "force_N": 169
+     },
+     "10": {
+      "crush_mm": 5.6,
+      "force_N": 251
+     },
+     "15": {
+      "crush_mm": 7.6,
+      "force_N": 252
+     },
+     "20": {
+      "crush_mm": 9.5,
+      "force_N": 253
+     },
+     "25": {
+      "crush_mm": 11.0,
+      "force_N": 648
+     },
+     "30": {
+      "crush_mm": 11.5,
+      "force_N": 1515
+     }
+    }
+   },
+   "B_alt": {
+    "striker_kg": 1.0,
+    "crush_to_heads_mm": 14.9,
+    "by_height_cm": {
+     "5": {
+      "crush_mm": 2.3,
+      "force_N": 270
+     },
+     "10": {
+      "crush_mm": 4.1,
+      "force_N": 273
+     },
+     "15": {
+      "crush_mm": 5.9,
+      "force_N": 273
+     },
+     "20": {
+      "crush_mm": 7.7,
+      "force_N": 273
+     },
+     "25": {
+      "crush_mm": 9.5,
+      "force_N": 273
+     },
+     "30": {
+      "crush_mm": 11.2,
+      "force_N": 339
+     }
+    }
+   },
+   "foam": {
+    "striker_kg": 1.0,
+    "crush_to_heads_mm": 12.9,
+    "by_height_cm": {
+     "5": {
+      "crush_mm": 3.4,
+      "force_N": 168
+     },
+     "10": {
+      "crush_mm": 5.6,
+      "force_N": 251
+     },
+     "15": {
+      "crush_mm": 7.5,
+      "force_N": 252
+     },
+     "20": {
+      "crush_mm": 9.5,
+      "force_N": 282
+     },
+     "25": {
+      "crush_mm": 10.5,
+      "force_N": 821
+     },
+     "30": {
+      "crush_mm": 10.9,
+      "force_N": 1540
+     }
+    }
+   }
+  },
+  "chart_ref": 35.3,
+  "chart": [
+   [
+    "today (S0)\nTPU 3.28 g + M2",
+    {
+     "worst": 35.3,
+     "flat": 51.6,
+     "tilt": 60.3,
+     "one_foot": 35.3,
+     "worst_case": "one foot XB3 tilt 30",
+     "worst_where": "CMB-B3",
+     "drops": {
+      "0.3": {
+       "broken": false,
+       "foot_N": 289.0,
+       "stroke_used": NaN,
+       "member": "B7-B0"
+      },
+      "0.5": {
+       "broken": true,
+       "foot_N": 367.8,
+       "stroke_used": NaN,
+       "member": "B7-B0"
+      },
+      "1.0": {
+       "broken": true,
+       "foot_N": 640.3,
+       "stroke_used": NaN,
+       "member": "B6-B7"
+      },
+      "1.5": {
+       "broken": true,
+       "foot_N": 787.5,
+       "stroke_used": NaN,
+       "member": "B6-B7"
+      }
+     }
+    }
+   ],
+   [
+    "plainest: gyroid dome\n(fails flat, tilt) 7.22 g",
+    {
+     "worst": 36.6,
+     "flat": 45.0,
+     "tilt": 47.5,
+     "one_foot": 36.6,
+     "worst_case": "one foot XB3 tilt 30",
+     "worst_where": "CMB-B3",
+     "drops": {
+      "0.3": {
+       "broken": false,
+       "foot_N": 321.3,
+       "stroke_used": 0.5,
+       "member": "B7-B0"
+      },
+      "0.5": {
+       "broken": true,
+       "foot_N": 403.0,
+       "stroke_used": 0.67,
+       "member": "B7-B0"
+      },
+      "1.0": {
+       "broken": true,
+       "foot_N": 654.9,
+       "stroke_used": 0.75,
+       "member": "B6-B7"
+      },
+      "1.5": {
+       "broken": true,
+       "foot_N": 811.2,
+       "stroke_used": 0.76,
+       "member": "B6-B7"
+      }
+     }
+    }
+   ],
+   [
+    "DEFAULT: dual-rate hex\ncolumn 6.3 g",
+    {
+     "worst": 36.1,
+     "flat": 64.3,
+     "tilt": 58.0,
+     "one_foot": 36.1,
+     "worst_case": "one foot XB3 tilt 30",
+     "worst_where": "CMB-B3",
+     "drops": {
+      "0.3": {
+       "broken": false,
+       "foot_N": 252.7,
+       "stroke_used": 0.42,
+       "member": "B6-B7"
+      },
+      "0.5": {
+       "broken": false,
+       "foot_N": 287.5,
+       "stroke_used": 0.75,
+       "member": "B7-B0"
+      },
+      "1.0": {
+       "broken": true,
+       "foot_N": 563.7,
+       "stroke_used": 0.82,
+       "member": "B7-B0"
+      },
+      "1.5": {
+       "broken": true,
+       "foot_N": 772.7,
+       "stroke_used": 0.83,
+       "member": "B6-B7"
+      }
+     }
+    }
+   ],
+   [
+    "alternative: hex\ncolumn 6.49 g",
+    {
+     "worst": 42.3,
+     "flat": 55.4,
+     "tilt": 60.8,
+     "one_foot": 42.3,
+     "worst_case": "one foot XB3 tilt 30",
+     "worst_where": "CMB-B3",
+     "drops": {
+      "0.3": {
+       "broken": false,
+       "foot_N": 277.1,
+       "stroke_used": 0.41,
+       "member": "B7-B0"
+      },
+      "0.5": {
+       "broken": false,
+       "foot_N": 279.1,
+       "stroke_used": 0.7,
+       "member": "B7-B0"
+      },
+      "1.0": {
+       "broken": true,
+       "foot_N": 407.7,
+       "stroke_used": 0.74,
+       "member": "B7-B0"
+      },
+      "1.5": {
+       "broken": true,
+       "foot_N": 681.1,
+       "stroke_used": 0.78,
+       "member": "B6-B7"
+      }
+     }
+    }
+   ]
+  ]
+ },
+ "study": {
+  "scout": [
+   {
+    "name": "S0 today (sunk, slotted)",
+    "cfg": null,
+    "stl": "duet/bumpers/coupons/scout_b0_bumper_tpu.stl",
+    "lines": [
+     "TPU 2.18 g + the M2 screw (E)",
+     "worst 94, flat 174, tilt 143 cm (F)",
+     "drop 1.5 m whole"
+    ]
+   },
+   {
+    "name": "S1 sunk + chimney",
+    "cfg": null,
+    "stl": null,
+    "lines": [
+     "not run: sinking it needs the slots",
+     "round the socket collars; the pick",
+     "is one full uncut dome"
+    ]
+   },
+   {
+    "name": "L lifted: gyroid dome",
+    "cfg": {
+     "kind": "dome",
+     "R": 21,
+     "H": 15,
+     "rho": 0.3
+    },
+    "stl": null,
+    "lines": [
+     "3.67 g fitted (E), proud 12 (C)",
+     "worst 100, flat 135, tilt 160 cm (F)",
+     "drop breaks at 1.5 m"
+    ]
+   },
+   {
+    "name": "F flat spheroid",
+    "cfg": {
+     "kind": "spheroid",
+     "A": 20,
+     "C": 8,
+     "H": 13,
+     "rho": 0.3
+    },
+    "stl": null,
+    "lines": [
+     "3.76 g fitted (E), proud 11 (C)",
+     "worst 109, flat 206, tilt 141 cm (F)",
+     "drop 1.5 m whole"
+    ]
+   },
+   {
+    "name": "E elongated spheroid",
+    "cfg": null,
+    "stl": null,
+    "lines": [
+     "none meets 100 cm one foot",
+     "inside the footprint (E: 672",
+     "tried on the crush proxy)"
+    ]
+   },
+   {
+    "name": "RG ring",
+    "cfg": {
+     "kind": "ring",
+     "R": 40,
+     "H": 13,
+     "rho": 0.3
+    },
+    "stl": null,
+    "lines": [
+     "3.60 g fitted (E), proud 10 (C)",
+     "worst 103, flat 131, tilt 141 cm (F)",
+     "drop breaks at 1.5 m"
+    ]
+   },
+   {
+    "name": "BW bellows",
+    "cfg": {
+     "kind": "bellows",
+     "a": 11,
+     "H": 14,
+     "wall": 1.6
+    },
+    "stl": null,
+    "lines": [
+     "3.24 g fitted (E), proud 12 (C)",
+     "worst 104, flat 240, tilt 148 cm (F)",
+     "drop 1.5 m whole"
+    ]
+   },
+   {
+    "name": "CW cup on the node",
+    "cfg": null,
+    "stl": null,
+    "lines": [
+     "not run: a PCTG cup round the dome",
+     "adds node mass and no stroke;",
+     "the face is the node worker's"
+    ]
+   },
+   {
+    "name": "gyroid column",
+    "cfg": {
+     "kind": "column",
+     "a": 13,
+     "H": 14,
+     "rho": 0.3
+    },
+    "stl": null,
+    "lines": [
+     "3.71 g fitted (E), proud 12 (C)",
+     "worst 98, flat 243, tilt 154 cm (F)",
+     "drop 1.5 m whole"
+    ]
+   },
+   {
+    "name": "dual-rate hex dome",
+    "cfg": {
+     "kind": "dome",
+     "R": 40,
+     "H": 12,
+     "rho": 0.3,
+     "law": "hex",
+     "cap": 3,
+     "rho_cap": 0.15
+    },
+    "stl": null,
+    "lines": [
+     "3.26 g fitted (E), proud 10 (C)",
+     "worst 101, flat 133, tilt 133 cm (F)",
+     "drop breaks at 1.5 m"
+    ]
+   },
+   {
+    "name": "ALT hex column",
+    "cfg": {
+     "kind": "column",
+     "a": 14,
+     "H": 11,
+     "rho": 0.3,
+     "law": "hex"
+    },
+    "stl": null,
+    "lines": [
+     "3.31 g fitted (E), proud 9 (C)",
+     "worst 102, flat 196, tilt 138 cm (F)",
+     "drop 1.5 m whole"
+    ]
+   },
+   {
+    "name": "DEFAULT hex dome",
+    "cfg": {
+     "kind": "dome",
+     "R": 32,
+     "H": 12,
+     "rho": 0.3,
+     "law": "hex"
+    },
+    "stl": null,
+    "lines": [
+     "3.24 g fitted (E), proud 9 (C)",
+     "worst 103, flat 204, tilt 130 cm (F)",
+     "drop 1.5 m whole"
+    ]
+   }
+  ],
+  "overseer": [
+   {
+    "name": "S0 today (sunk, slotted)",
+    "cfg": null,
+    "stl": "duet/bumpers/coupons/overseer_b1_bumper_tpu.stl",
+    "lines": [
+     "TPU 3.28 g + the M2 screw (E)",
+     "worst 35, flat 52, tilt 60 cm (F)",
+     "drop breaks at 0.5 m"
+    ]
+   },
+   {
+    "name": "S1 sunk + chimney",
+    "cfg": null,
+    "stl": null,
+    "lines": [
+     "not run: sinking it needs the slots",
+     "round the socket collars; the pick",
+     "is one full uncut dome"
+    ]
+   },
+   {
+    "name": "L lifted: gyroid dome",
+    "cfg": {
+     "kind": "dome",
+     "R": 20,
+     "H": 21,
+     "rho": 0.25
+    },
+    "stl": null,
+    "lines": [
+     "7.22 g fitted (E), proud 19 (C)",
+     "worst 37, flat 45, tilt 48 cm (F)",
+     "drop breaks at 0.5 m"
+    ]
+   },
+   {
+    "name": "F flat spheroid",
+    "cfg": {
+     "kind": "spheroid",
+     "A": 14,
+     "C": 10,
+     "H": 20,
+     "rho": 0.28
+    },
+    "stl": null,
+    "lines": [
+     "6.23 g fitted (E), proud 18 (C)",
+     "worst 35, flat 42, tilt 40 cm (F)",
+     "drop breaks at 0.5 m"
+    ]
+   },
+   {
+    "name": "E elongated spheroid",
+    "cfg": {
+     "kind": "spheroid",
+     "A": 14,
+     "C": 22,
+     "H": 23,
+     "rho": 0.28
+    },
+    "stl": null,
+    "lines": [
+     "5.99 g fitted (E), proud 21 (C)",
+     "worst 34, flat 53, tilt 50 cm (F)",
+     "drop breaks at 0.5 m"
+    ]
+   },
+   {
+    "name": "RG ring",
+    "cfg": {
+     "kind": "ring",
+     "R": 20,
+     "H": 21,
+     "rho": 0.3
+    },
+    "stl": null,
+    "lines": [
+     "7.18 g fitted (E), proud 17 (C)",
+     "worst 37, flat 39, tilt 42 cm (F)",
+     "drop breaks at 0.5 m"
+    ]
+   },
+   {
+    "name": "BW bellows",
+    "cfg": {
+     "kind": "bellows",
+     "a": 13,
+     "H": 21,
+     "wall": 1.2
+    },
+    "stl": null,
+    "lines": [
+     "6.11 g fitted (E), proud 19 (C)",
+     "worst 37, flat 52, tilt 46 cm (F)",
+     "drop breaks at 1.0 m"
+    ]
+   },
+   {
+    "name": "CW cup on the node",
+    "cfg": null,
+    "stl": null,
+    "lines": [
+     "not run: a PCTG cup round the dome",
+     "adds node mass and no stroke;",
+     "the face is the node worker's"
+    ]
+   },
+   {
+    "name": "gyroid column",
+    "cfg": {
+     "kind": "column",
+     "a": 15,
+     "H": 19,
+     "rho": 0.25
+    },
+    "stl": null,
+    "lines": [
+     "6.93 g fitted (E), proud 17 (C)",
+     "worst 38, flat 40, tilt 42 cm (F)"
+    ]
+   },
+   {
+    "name": "dual-rate hex dome",
+    "cfg": {
+     "kind": "dome",
+     "R": 20,
+     "H": 21,
+     "rho": 0.2,
+     "law": "hex",
+     "cap": 2,
+     "rho_cap": 0.1
+    },
+    "stl": null,
+    "lines": [
+     "6.68 g fitted (E), proud 19 (C)",
+     "worst 36, flat 52, tilt 51 cm (F)",
+     "drop breaks at 0.5 m"
+    ]
+   },
+   {
+    "name": "ALT hex column",
+    "cfg": {
+     "kind": "column",
+     "a": 13,
+     "H": 23,
+     "rho": 0.22,
+     "law": "hex"
+    },
+    "stl": null,
+    "lines": [
+     "6.49 g fitted (E), proud 21 (C)",
+     "worst 42, flat 55, tilt 61 cm (F)",
+     "drop breaks at 1.0 m"
+    ]
+   },
+   {
+    "name": "DEFAULT dual-rate column",
+    "cfg": {
+     "kind": "column",
+     "a": 14,
+     "H": 21,
+     "rho": 0.2,
+     "law": "hex",
+     "cap": 5,
+     "rho_cap": 0.15
+    },
+    "stl": null,
+    "lines": [
+     "6.30 g fitted (E), proud 19 (C)",
+     "worst 36, flat 64, tilt 58 cm (F)",
+     "drop breaks at 1.0 m"
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,60 @@
+{
+ "part": "coreB",
+ "name": "core piece B (x <= -13.0)",
+ "pas": "pass5",
+ "tag": "",
+ "gen_scale": 1.0,
+ "smoke": false,
+ "h": 2.0,
+ "backend": "direct",
+ "caps": {
+  "min_stage": 10,
+  "max_stage": 25,
+  "hold_stage": 25
+ },
+ "time_limit_s": 10800.0,
+ "gen_cm3": 27.95,
+ "setup_hash": "e9b398a023c1",
+ "fmm_path": "skfmm",
+ "factor": "pardiso",
+ "print_down_drone": [
+  0.0,
+  0.0,
+  -1.0
+ ],
+ "status": null,
+ "fail": null,
+ "engine_solid_ok": false,
+ "mass_drawn_g": 65.43,
+ "mass_engine_g": 66.52,
+ "worst_topo": 2.008,
+ "worst_topo_case": "landing tilt30 az45 on XB0 [x2, limit 0.5]",
+ "worst_drawn": 2.15,
+ "worst_drawn_case": "landing tilt30 az225 on XB4 [x2, limit 0.5]",
+ "total_s": 1386,
+ "peak_gb": 2.749736,
+ "peak_rss_gb": 3.73,
+ "iterations": 0,
+ "layout_stop": "grey",
+ "layout_s": 836,
+ "hurried": false,
+ "gate": {
+  "gate": {
+   "ok": false,
+   "line": "/home/runner/work/nox/nox/duet/overseer/topo_runs/coreB/pass5/coreB.stl FAIL {'bodies_plain': 4, 'bodies_eroded': 4, 'eroded_volumes_mm3': [32624.4, 31.8, 27.7, 11.3], 'necks': [{'neck_under_mm': 1.8, 'blob_thick_mm': 4.0, 'joint_mm2': 0.0, 'blob_mm3': 27.7, 'at': [-15.1, -0.0, -73.9]}, {'neck_under_mm': 1.8, 'blob_thick_mm': 4.0, 'joint_mm2': 0.0, 'blob_mm3': 31.8, 'at': [-15.0, 28.6, -14.1]}, {'neck_under_mm': 2.4, 'blob_thick_mm': 4.0, 'joint_mm2': 0.0, 'blob_mm3': 14.8, 'at': [-15.1, -0.0, -73.9]}, {'neck_under_mm': 2.4, 'blob_thick_mm': 4.0, 'joint_mm2': 0.0, 'blob_mm3': 17.3, 'at': [-14."
+  },
+  "wall2": {
+   "ok": false,
+   "line": "/home/runner/work/nox/nox/duet/overseer/topo_runs/coreB/pass5/coreB.stl FAIL {'bodies_plain': 4, 'bodies_eroded': 3, 'eroded_volumes_mm3': [29223.2, 19.8, 17.4], 'necks': [{'neck_under_mm': 1.8, 'blob_thick_mm': 4.0, 'joint_mm2': 0.0, 'blob_mm3': 27.7, 'at': [-15.1, -0.0, -73.9]}, {'neck_under_mm': 1.8, 'blob_thick_mm': 4.0, 'joint_mm2': 0.0, 'blob_mm3': 31.8, 'at': [-15.0, 28.6, -14.1]}, {'neck_under_mm': 2.4, 'blob_thick_mm': 4.0, 'joint_mm2': 0.0, 'blob_mm3': 14.8, 'at': [-15.1, -0.0, -73.9]}, {'neck_under_mm': 2.4, 'blob_thick_mm': 4.0, 'joint_mm2': 0.0, 'blob_mm3': 17.3, 'at': [-14.9, 28."
+  }
+ },
+ "print_extent_mm": [
+  68.3,
+  128.1,
+  88.2
+ ],
+ "mass_topo_g": 65.44,
+ "accepted": false,
+ "max_worst": 1.0,
+ "rule": "requirement: worst <= 1.0 on the x 1 / limit loads (the fine-grid rate, topo_rate.py, is the final word)"
+}

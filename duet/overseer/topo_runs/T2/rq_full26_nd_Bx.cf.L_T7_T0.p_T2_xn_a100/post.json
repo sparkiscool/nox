@@ -1,0 +1,43 @@
+{
+ "node": "T2",
+ "run": "rq_full26_nd_Bx.cf.L_T7_T0.p_T2_xn_a100",
+ "mass_g": 4.4,
+ "drawn_g": 4.61,
+ "worst_drawn": 1.108,
+ "worst_topo": 1.596,
+ "accepted": false,
+ "solid": {
+  "solid_check_print": true,
+  "wall2_print": false,
+  "solid_check_mirror": false,
+  "wall2_mirror": false
+ },
+ "solid_lines": {
+  "solid_check_print": "duet/overseer/topo_runs/T2/rq_full26_nd_Bx.cf.L_T7_T0.p_T2_xn_a100/T2_print.stl PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [1566.2], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 0, 'ok': True}",
+  "wall2_print": "duet/overseer/topo_runs/T2/rq_full26_nd_Bx.cf.L_T7_T0.p_T2_xn_a100/T2_print.stl FAIL {'bodies_plain': 1, 'bodies_eroded': 4, 'eroded_volumes_mm3': [1265.2, 2.3, 1.5, 1.1], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 4, 'ok': False}",
+  "solid_check_mirror": "/home/runner/work/nox/nox/duet/gh_runs/work/T2_rq_full26_nd_Bx.cf.L_T7_T0.p_T2_xn_a100/T2_print_mirror.stl FAIL {'bodies_plain': 2, 'bodies_eroded': 1, 'eroded_volumes_mm3': [1567.2], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 0, 'ok': False}",
+  "wall2_mirror": "/home/runner/work/nox/nox/duet/gh_runs/work/T2_rq_full26_nd_Bx.cf.L_T7_T0.p_T2_xn_a100/T2_print_mirror.stl FAIL {'bodies_plain': 2, 'bodies_eroded': 1, 'eroded_volumes_mm3': [1264.3], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 3, 'ok': False}"
+ },
+ "req": {
+  "landing": 0.161,
+  "hit": 0.183,
+  "handling": 1.596,
+  "thrust": 0.001
+ },
+ "req_pass": false,
+ "pullout": 0.194,
+ "fields_grown_mm3": 0.0,
+ "fields_room_mm3": 0.0,
+ "landing_spec": "a100=duet/overseer/topo_runs/T2/rq_full26_nd_Bx.cf.L_T7_T0.p_T2_xn_a100@B1:0.981,B2:0.981,RC:0.972,T1:0.972,T3:0.983",
+ "land_v1_cm": 39.6,
+ "land_v1_fail": "moment_i: S6-T7",
+ "land_v1_node_cm": null,
+ "land_v1_rc": 0,
+ "ok": false,
+ "h": 1.4,
+ "gen_cm3": 0.53,
+ "scale": 1.0,
+ "layout": "Bx.cf.L_T7_T0.p_T2_xn",
+ "run_cases": 62,
+ "job_s": 488
+}

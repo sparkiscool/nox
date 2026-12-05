@@ -1,0 +1,118 @@
+{
+ "assembly": "duet/scout/scout_duet_topo.assembly.json",
+ "frame": "duet/scout/scout_duet_topo.frame.json",
+ "mass_total_g": 745.6,
+ "mass_total_g_drawn": 745.2,
+ "swapped": [
+  {
+   "part": "node B7",
+   "mass_drawn_g": 3.77,
+   "mass_topo_g": 4.18,
+   "delta_g": 0.41,
+   "run": "runs/duet_scout_topo/B7/pass3",
+   "accepted": true
+  }
+ ],
+ "kept_drawn": [
+  "node T0",
+  "node T2",
+  "node M1",
+  "node M3",
+  "node M7",
+  "node B0",
+  "node B1",
+  "node B2",
+  "rear foot B3",
+  "motor pod 1",
+  "motor pod 2",
+  "core",
+  "head frame",
+  "camera cradle"
+ ],
+ "overlaps": [],
+ "tests": [
+  {
+   "cmd": "duet/tests/run_struct.py duet/scout/scout_duet_topo.frame.json duet/scout/scout_duet_topo.assembly.json --out duet/results/scout_duet_topo.json --no-chart",
+   "rc": 0,
+   "tail": [
+    "T1 746 g, CG 0.16 mm off; T2 T/W 5.03, hover 178.8 W 5.96 min",
+    "  T3 worst 0.901 (euler: R0-T2, corner hit 35 g on UT2 alone, dir (-0.68 +0.68 +0.29))",
+    "  T4 v_survive min 2.74 m/s (moment_j B5-CWr), mean 3.11; corners 2.434",
+    "  T5 first elastic 129.6 Hz; sensors FC 546.3, camera 155.6",
+    "wrote /home/user/nox/duet/results/scout_duet_topo.json (17.4 s)"
+   ]
+  },
+  {
+   "cmd": "duet/tests/run_mesh.py duet/scout/scout_duet_topo.assembly.json --frame duet/scout/scout_duet_topo.frame.json --out duet/results/scout_duet_topo.mesh.json",
+   "rc": 0,
+   "tail": [
+    "  all_fit_bed: True 180 x 180 x 180 (M)",
+    "  solid_check_fails: 0 parts (M)",
+    "  carbon_cuts: 60 pieces (C)",
+    "  carbon_length_m: 7.842 m (C)",
+    "  prop_clearance_body_mm: 12.05 mm (least body part to a swept band; rule 12) (M)",
+    "  prop_clearance_cage_mm: 12.54 mm (least cage part to a swept band) (M)"
+   ]
+  },
+  {
+   "cmd": "duet/tests/clearance.py duet/scout/scout_duet_topo.assembly.json --merge duet/results/scout_duet_topo.mesh.json",
+   "rc": 0,
+   "tail": [
+    "    25.65",
+    "   ]",
+    "  ]",
+    " }",
+    "}",
+    "merged into /home/user/nox/duet/results/scout_duet_topo.mesh.json"
+   ]
+  }
+ ],
+ "base": "step 22 (c87eb943); node B7 from pass 3. Rechecked: run_struct --wash, run_mesh, clearance, pairwise overlaps.",
+ "placement": "each swapped part is its run's exact print file (the gated file) with a pose drone = pose @ print",
+ "drawn_step22": {
+  "mass_total_g": 745.2,
+  "hover_min": 6.11,
+  "t4_min": 2.741,
+  "t4_mean": 3.114,
+  "t4_corner": 2.434,
+  "first_hz": 129.6,
+  "t3": 0.901
+ },
+ "step21": {
+  "commit": "2233caae",
+  "mass_total_g": 742.7,
+  "hover_min": 6.13,
+  "t4_min": 2.199,
+  "t4_mean": 2.624,
+  "first_hz": 122.7
+ },
+ "final": {
+  "mass_total_g": 745.6,
+  "hover_min": 6.1,
+  "t4_min": 2.74,
+  "t4_mean": 3.11,
+  "t4_corner": 2.434,
+  "first_hz": 129.6,
+  "t3": 0.901,
+  "solid_check_fails": 0,
+  "overlaps": 0,
+  "probe_failures": 0,
+  "cage_first_mm": 18.94,
+  "cg_off_mm": 0.16
+ },
+ "decisions": [
+  "DEFAULT (3 Dec): rear foot B3 pass 3 (gate PASS, 2.0 wall ok, index 0.350 to 0.288, +0.09 g) kept drawn: the result is up to 4.3 mm off left-right mirror (p95 2.0 mm, CG 0.72 mm off the centre plane); Hard rule: perfect left-right mirror symmetry of nodes. Alternative: swap it in (the full swap 45a0b7ce read every check clean).",
+  "DEFAULT (3 Dec): node T0 and its twin T6 (pass 2, index 0.079 to 0.065, +0.27 g each) kept drawn: T0's run print file reads PASS, but the mirror print for T6 reads FAIL in nox/solid_check.py (4 to 6 face-connected plain bodies) in every placement tried; one side alone would break the mirror rule. Alternative: T0 topology and T6 drawn.",
+  "node B7 (centre line) swapped: gate PASS on its run print file, 2.0 wall ok, index 0.117 to 0.110, +0.41 g, off-mirror at most 0.42 mm (p95 0.14).",
+  "core kept drawn: pass 3 topology failed the gate (3 bodies, 4 necks under 3 mm). The engine's own UB7 corner case reads the drawn core at index 1.53 (topology 1.04): the next part to work on."
+ ],
+ "full_swap_45a0b7ce": {
+  "swapped": [
+   "node T0",
+   "node T6",
+   "node B7",
+   "rear foot B3"
+  ],
+  "mass_total_g": 746.3
+ }
+}

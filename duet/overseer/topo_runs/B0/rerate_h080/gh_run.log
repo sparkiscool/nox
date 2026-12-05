@@ -1,0 +1,19 @@
+== attempt 1 (prev none) 2026-12-05T15:30:51Z
+Traceback (most recent call last):
+  File "/home/runner/work/nox/nox/duet/tools/node_req_check.py", line 97, in <module>
+    main()
+    ~~~~^^
+  File "/home/runner/work/nox/nox/duet/tools/node_req_check.py", line 54, in main
+    st = drawn_strength(setup, h, 1.0, Settings(audit="warn", backend="direct"), mesh, print)
+  File "/home/runner/work/nox/nox/duet/scout/topo_run.py", line 132, in drawn_strength
+    L = Layout(part, gen_cm3=gen, settings=s, log=lambda *_: None)
+  File "/home/runner/work/nox/nox/duet/topo/layout.py", line 1563, in __init__
+    super().__init__(*a, **k)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/runner/work/nox/nox/duet/topo/layout.py", line 430, in __init__
+    self.mem = memory_fit(self, s.mem_limit_gb, log=log, hard=s.audit != "off")
+               ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/nox/nox/duet/topo/audit.py", line 204, in memory_fit
+    raise MemoryRefused("setup audit failed:\n  " + why, rep)
+topo.audit.MemoryRefused: setup audit failed:
+  memory: estimated peak 14.7 GB (held 2.02, factor 8.8, assembly 1.7, block 0.78, energies 1.44) for 62 cases on 599,943 active dofs (direct): over the 14 GB limit (the runner has 16 GB and kills a run over it with no log). Coarsen h, trim the envelope (fewer active dofs) or join drawn bodies (fewer tie cases: 6 per unheld body).

@@ -1,0 +1,1701 @@
+[
+ {
+  "label": "today",
+  "spec": {
+   "drone": "overseer",
+   "kind": "column",
+   "H": 19.0,
+   "rho": 0.2,
+   "law": "hex",
+   "wall_rho": 1.2,
+   "rf": 9.2,
+   "R": null,
+   "A": null,
+   "C": null,
+   "r_in": null,
+   "name": "today",
+   "cap": null,
+   "rho_cap": null,
+   "a": 13.0,
+   "kind3": "column",
+   "pattern": "honeycomb",
+   "at": null,
+   "aw": null,
+   "n": null,
+   "rp": null,
+   "rc": null,
+   "walls": true,
+   "beam": null,
+   "f": 3.0
+  },
+  "summary": {
+   "worst_cm": 32.4,
+   "worst_case": "corner hit 35 g on XT0 alone, dir (+0.73 +0.61 +0.30)",
+   "worst_fail": "moment_j: NA-T0",
+   "flat_cm": null,
+   "tilt20_min_cm": null,
+   "one_foot30_min_cm": null,
+   "crash_min_cm": 52.4,
+   "corner_min_cm": 32.4
+  },
+  "mass_model_g": 2344.3,
+  "rows": [
+   {
+    "case": "crash (+1.00 +0.00 +0.00) on NA-XB0-XB7",
+    "kind": "crash",
+    "h_cm": 61.0,
+    "fail": "moment_i",
+    "where": "NA-T0"
+   },
+   {
+    "case": "crash (-1.00 +0.00 +0.00) on XT4-XT3-XB3",
+    "kind": "crash",
+    "h_cm": 52.4,
+    "fail": "moment_j",
+    "where": "T3-RB"
+   },
+   {
+    "case": "crash (+0.00 +1.00 +0.00) on XT1-XT2-XB1",
+    "kind": "crash",
+    "h_cm": 112.5,
+    "fail": "moment_j",
+    "where": "RC-T1"
+   },
+   {
+    "case": "crash (+0.00 -1.00 +0.00) on XT6-XT5-XB5",
+    "kind": "crash",
+    "h_cm": 112.5,
+    "fail": "moment_j",
+    "where": "RC-T6"
+   },
+   {
+    "case": "crash (+0.00 +0.00 +1.00) on XT1-XT6-XT4-XT3-XT2-XT5-XT7-XT0",
+    "kind": "crash",
+    "h_cm": 127.6,
+    "fail": "moment_i",
+    "where": "HL+-B0"
+   },
+   {
+    "case": "crash (+0.00 +0.00 -1.00) on XB0-XB3-XB6-XB1-XB5-XB2-XB4-XB7",
+    "kind": "crash",
+    "h_cm": 88.8,
+    "fail": "spring capacity",
+    "where": "velcro pack: up the two strap bars' feet, sideways the guides (E about 300 N eac"
+   },
+   {
+    "case": "corner hit 35 g on NA alone, dir (+1.00 -0.00 +0.07)",
+    "kind": "corner",
+    "h_cm": 55.6,
+    "fail": "moment_i",
+    "where": "NA-T0"
+   },
+   {
+    "case": "corner hit 35 g on XT0 alone, dir (+0.73 +0.61 +0.30)",
+    "kind": "corner",
+    "h_cm": 32.4,
+    "fail": "moment_j",
+    "where": "NA-T0"
+   },
+   {
+    "case": "corner hit 35 g on XT1 alone, dir (+0.53 +0.79 +0.30)",
+    "kind": "corner",
+    "h_cm": 66.8,
+    "fail": "moment_i",
+    "where": "T1-T2"
+   },
+   {
+    "case": "corner hit 35 g on XT2 alone, dir (-0.53 +0.79 +0.30)",
+    "kind": "corner",
+    "h_cm": 58.4,
+    "fail": "moment_j",
+    "where": "T1-T2"
+   },
+   {
+    "case": "corner hit 35 g on XT3 alone, dir (-0.80 +0.51 +0.30)",
+    "kind": "corner",
+    "h_cm": 37.1,
+    "fail": "moment_i",
+    "where": "CMB-T3"
+   },
+   {
+    "case": "corner hit 35 g on XT4 alone, dir (-0.80 -0.51 +0.30)",
+    "kind": "corner",
+    "h_cm": 35.2,
+    "fail": "moment_i",
+    "where": "CMB-T4"
+   },
+   {
+    "case": "corner hit 35 g on XT5 alone, dir (-0.53 -0.79 +0.30)",
+    "kind": "corner",
+    "h_cm": 58.4,
+    "fail": "moment_i",
+    "where": "T5-T6"
+   },
+   {
+    "case": "corner hit 35 g on XT6 alone, dir (+0.53 -0.79 +0.30)",
+    "kind": "corner",
+    "h_cm": 66.8,
+    "fail": "moment_j",
+    "where": "T5-T6"
+   },
+   {
+    "case": "corner hit 35 g on XT7 alone, dir (+0.73 -0.61 +0.30)",
+    "kind": "corner",
+    "h_cm": 32.4,
+    "fail": "moment_j",
+    "where": "NA-T7"
+   },
+   {
+    "case": "corner hit 35 g on XB0 alone, dir (+0.64 +0.72 -0.26)",
+    "kind": "corner",
+    "h_cm": 72.8,
+    "fail": "moment_i",
+    "where": "HL+-B0"
+   },
+   {
+    "case": "corner hit 35 g on XB1 alone, dir (+0.00 +0.96 -0.29)",
+    "kind": "corner",
+    "h_cm": 438.7,
+    "fail": "moment_j",
+    "where": "B0-B1"
+   },
+   {
+    "case": "corner hit 35 g on XB2 alone, dir (-0.69 +0.68 -0.25)",
+    "kind": "corner",
+    "h_cm": 180.3,
+    "fail": "moment_i",
+    "where": "B2-B3"
+   },
+   {
+    "case": "corner hit 35 g on XB3 alone, dir (-0.96 -0.00 -0.28)",
+    "kind": "corner",
+    "h_cm": 80.2,
+    "fail": "spring capacity",
+    "where": "velcro pack: up the two strap bars' feet, sideways the guides (E about 300 N eac"
+   },
+   {
+    "case": "corner hit 35 g on XB4 alone, dir (-0.69 -0.68 -0.25)",
+    "kind": "corner",
+    "h_cm": 180.2,
+    "fail": "moment_j",
+    "where": "B3-B4"
+   },
+   {
+    "case": "corner hit 35 g on XB5 alone, dir (+0.00 -0.96 -0.29)",
+    "kind": "corner",
+    "h_cm": 438.6,
+    "fail": "moment_i",
+    "where": "B5-B6"
+   },
+   {
+    "case": "corner hit 35 g on XB6 alone, dir (+0.64 -0.72 -0.26)",
+    "kind": "corner",
+    "h_cm": 92.9,
+    "fail": "moment_i",
+    "where": "HL--B6"
+   },
+   {
+    "case": "corner hit 35 g on XB7 alone, dir (+0.93 -0.00 -0.37)",
+    "kind": "corner",
+    "h_cm": 96.6,
+    "fail": "spring capacity",
+    "where": "velcro pack: up the two strap bars' feet, sideways the guides (E about 300 N eac"
+   }
+  ],
+  "summary_densify": {
+   "worst_cm": 29.8,
+   "worst_case": "corner hit 35 g on XT0 alone, dir (+0.73 +0.61 +0.30)",
+   "worst_fail": "moment_j: NA-T0",
+   "flat_cm": null,
+   "tilt20_min_cm": null,
+   "one_foot30_min_cm": null,
+   "crash_min_cm": 42.8,
+   "corner_min_cm": 29.8
+  },
+  "g_tpu": 3.389,
+  "screen_worst_ratio": 0.999,
+  "ratio_v2rule": 1.0,
+  "ratio_densify": 0.999
+ },
+ {
+  "label": "bellows (wall 1.2), cubic 21 %",
+  "spec": {
+   "drone": "overseer",
+   "kind": "bellows",
+   "H": 19.0,
+   "rho": 0.212,
+   "law": "hex",
+   "wall_rho": 1.2,
+   "rf": 9.2,
+   "R": null,
+   "A": null,
+   "C": null,
+   "r_in": null,
+   "name": "bellows (wall 1.2), cubic 21 %",
+   "cap": null,
+   "rho_cap": null,
+   "a": 13.0,
+   "wall": 1.2,
+   "kind3": "bellows",
+   "pattern": "cubic",
+   "at": null,
+   "aw": null,
+   "n": null,
+   "rp": null,
+   "rc": null,
+   "walls": true,
+   "beam": null,
+   "f": 3.0
+  },
+  "summary": {
+   "worst_cm": 33.2,
+   "worst_case": "corner hit 35 g on XT0 alone, dir (+0.73 +0.61 +0.30)",
+   "worst_fail": "moment_j: NA-T0",
+   "flat_cm": null,
+   "tilt20_min_cm": null,
+   "one_foot30_min_cm": null,
+   "crash_min_cm": 54.2,
+   "corner_min_cm": 33.2
+  },
+  "mass_model_g": 2344.9,
+  "rows": [
+   {
+    "case": "crash (+1.00 +0.00 +0.00) on NA-XB0-XB7",
+    "kind": "crash",
+    "h_cm": 60.9,
+    "fail": "moment_i",
+    "where": "NA-T0"
+   },
+   {
+    "case": "crash (-1.00 +0.00 +0.00) on XT4-XT3-XB3",
+    "kind": "crash",
+    "h_cm": 54.2,
+    "fail": "moment_j",
+    "where": "T3-RB"
+   },
+   {
+    "case": "crash (+0.00 +1.00 +0.00) on XT1-XT2-XB1",
+    "kind": "crash",
+    "h_cm": 114.2,
+    "fail": "moment_j",
+    "where": "RC-T1"
+   },
+   {
+    "case": "crash (+0.00 -1.00 +0.00) on XT6-XT5-XB5",
+    "kind": "crash",
+    "h_cm": 114.2,
+    "fail": "moment_j",
+    "where": "RC-T6"
+   },
+   {
+    "case": "crash (+0.00 +0.00 +1.00) on XT1-XT6-XT4-XT3-XT2-XT5-XT7-XT0",
+    "kind": "crash",
+    "h_cm": 124.4,
+    "fail": "moment_i",
+    "where": "HL+-B0"
+   },
+   {
+    "case": "crash (+0.00 +0.00 -1.00) on XB0-XB3-XB6-XB1-XB5-XB2-XB4-XB7",
+    "kind": "crash",
+    "h_cm": 88.7,
+    "fail": "spring capacity",
+    "where": "velcro pack: up the two strap bars' feet, sideways the guides (E about 300 N eac"
+   },
+   {
+    "case": "corner hit 35 g on NA alone, dir (+1.00 -0.00 +0.07)",
+    "kind": "corner",
+    "h_cm": 55.5,
+    "fail": "moment_i",
+    "where": "NA-T0"
+   },
+   {
+    "case": "corner hit 35 g on XT0 alone, dir (+0.73 +0.61 +0.30)",
+    "kind": "corner",
+    "h_cm": 33.2,
+    "fail": "moment_j",
+    "where": "NA-T0"
+   },
+   {
+    "case": "corner hit 35 g on XT1 alone, dir (+0.53 +0.79 +0.30)",
+    "kind": "corner",
+    "h_cm": 67.6,
+    "fail": "moment_i",
+    "where": "T1-T2"
+   },
+   {
+    "case": "corner hit 35 g on XT2 alone, dir (-0.53 +0.79 +0.30)",
+    "kind": "corner",
+    "h_cm": 59.2,
+    "fail": "moment_j",
+    "where": "T1-T2"
+   },
+   {
+    "case": "corner hit 35 g on XT3 alone, dir (-0.80 +0.51 +0.30)",
+    "kind": "corner",
+    "h_cm": 37.8,
+    "fail": "moment_i",
+    "where": "CMB-T3"
+   },
+   {
+    "case": "corner hit 35 g on XT4 alone, dir (-0.80 -0.51 +0.30)",
+    "kind": "corner",
+    "h_cm": 36.0,
+    "fail": "moment_i",
+    "where": "CMB-T4"
+   },
+   {
+    "case": "corner hit 35 g on XT5 alone, dir (-0.53 -0.79 +0.30)",
+    "kind": "corner",
+    "h_cm": 59.2,
+    "fail": "moment_i",
+    "where": "T5-T6"
+   },
+   {
+    "case": "corner hit 35 g on XT6 alone, dir (+0.53 -0.79 +0.30)",
+    "kind": "corner",
+    "h_cm": 67.6,
+    "fail": "moment_j",
+    "where": "T5-T6"
+   },
+   {
+    "case": "corner hit 35 g on XT7 alone, dir (+0.73 -0.61 +0.30)",
+    "kind": "corner",
+    "h_cm": 33.2,
+    "fail": "moment_j",
+    "where": "NA-T7"
+   },
+   {
+    "case": "corner hit 35 g on XB0 alone, dir (+0.64 +0.72 -0.26)",
+    "kind": "corner",
+    "h_cm": 72.8,
+    "fail": "moment_i",
+    "where": "HL+-B0"
+   },
+   {
+    "case": "corner hit 35 g on XB1 alone, dir (+0.00 +0.96 -0.29)",
+    "kind": "corner",
+    "h_cm": 438.7,
+    "fail": "moment_j",
+    "where": "B0-B1"
+   },
+   {
+    "case": "corner hit 35 g on XB2 alone, dir (-0.69 +0.68 -0.25)",
+    "kind": "corner",
+    "h_cm": 180.2,
+    "fail": "moment_i",
+    "where": "B2-B3"
+   },
+   {
+    "case": "corner hit 35 g on XB3 alone, dir (-0.96 -0.00 -0.28)",
+    "kind": "corner",
+    "h_cm": 80.4,
+    "fail": "spring capacity",
+    "where": "velcro pack: up the two strap bars' feet, sideways the guides (E about 300 N eac"
+   },
+   {
+    "case": "corner hit 35 g on XB4 alone, dir (-0.69 -0.68 -0.25)",
+    "kind": "corner",
+    "h_cm": 180.1,
+    "fail": "moment_j",
+    "where": "B3-B4"
+   },
+   {
+    "case": "corner hit 35 g on XB5 alone, dir (+0.00 -0.96 -0.29)",
+    "kind": "corner",
+    "h_cm": 438.7,
+    "fail": "moment_i",
+    "where": "B5-B6"
+   },
+   {
+    "case": "corner hit 35 g on XB6 alone, dir (+0.64 -0.72 -0.26)",
+    "kind": "corner",
+    "h_cm": 93.0,
+    "fail": "moment_i",
+    "where": "HL--B6"
+   },
+   {
+    "case": "corner hit 35 g on XB7 alone, dir (+0.93 -0.00 -0.37)",
+    "kind": "corner",
+    "h_cm": 96.6,
+    "fail": "spring capacity",
+    "where": "velcro pack: up the two strap bars' feet, sideways the guides (E about 300 N eac"
+   }
+  ],
+  "summary_densify": {
+   "worst_cm": 29.8,
+   "worst_case": "corner hit 35 g on XT0 alone, dir (+0.73 +0.61 +0.30)",
+   "worst_fail": "moment_j: NA-T0",
+   "flat_cm": null,
+   "tilt20_min_cm": null,
+   "one_foot30_min_cm": null,
+   "crash_min_cm": 42.8,
+   "corner_min_cm": 29.8
+  },
+  "g_tpu": 3.473,
+  "screen_worst_ratio": 1.049,
+  "ratio_v2rule": 1.217,
+  "ratio_densify": 1.049
+ },
+ {
+  "label": "bellows (wall 1.2), triangles 21 %",
+  "spec": {
+   "drone": "overseer",
+   "kind": "bellows",
+   "H": 19.0,
+   "rho": 0.212,
+   "law": "hex",
+   "wall_rho": 1.2,
+   "rf": 9.2,
+   "R": null,
+   "A": null,
+   "C": null,
+   "r_in": null,
+   "name": "bellows (wall 1.2), triangles 21 %",
+   "cap": null,
+   "rho_cap": null,
+   "a": 13.0,
+   "wall": 1.2,
+   "kind3": "bellows",
+   "pattern": "triangles",
+   "at": null,
+   "aw": null,
+   "n": null,
+   "rp": null,
+   "rc": null,
+   "walls": true,
+   "beam": null,
+   "f": 3.0
+  },
+  "summary": {
+   "worst_cm": 33.0,
+   "worst_case": "corner hit 35 g on XT0 alone, dir (+0.73 +0.61 +0.30)",
+   "worst_fail": "moment_j: NA-T0",
+   "flat_cm": null,
+   "tilt20_min_cm": null,
+   "one_foot30_min_cm": null,
+   "crash_min_cm": 53.2,
+   "corner_min_cm": 33.0
+  },
+  "mass_model_g": 2344.9,
+  "rows": [
+   {
+    "case": "crash (+1.00 +0.00 +0.00) on NA-XB0-XB7",
+    "kind": "crash",
+    "h_cm": 60.9,
+    "fail": "moment_i",
+    "where": "NA-T0"
+   },
+   {
+    "case": "crash (-1.00 +0.00 +0.00) on XT4-XT3-XB3",
+    "kind": "crash",
+    "h_cm": 53.2,
+    "fail": "moment_j",
+    "where": "T3-RB"
+   },
+   {
+    "case": "crash (+0.00 +1.00 +0.00) on XT1-XT2-XB1",
+    "kind": "crash",
+    "h_cm": 113.3,
+    "fail": "moment_j",
+    "where": "RC-T1"
+   },
+   {
+    "case": "crash (+0.00 -1.00 +0.00) on XT6-XT5-XB5",
+    "kind": "crash",
+    "h_cm": 113.3,
+    "fail": "moment_j",
+    "where": "RC-T6"
+   },
+   {
+    "case": "crash (+0.00 +0.00 +1.00) on XT1-XT6-XT4-XT3-XT2-XT5-XT7-XT0",
+    "kind": "crash",
+    "h_cm": 121.5,
+    "fail": "moment_i",
+    "where": "HL+-B0"
+   },
+   {
+    "case": "crash (+0.00 +0.00 -1.00) on XB0-XB3-XB6-XB1-XB5-XB2-XB4-XB7",
+    "kind": "crash",
+    "h_cm": 88.8,
+    "fail": "spring capacity",
+    "where": "velcro pack: up the two strap bars' feet, sideways the guides (E about 300 N eac"
+   },
+   {
+    "case": "corner hit 35 g on NA alone, dir (+1.00 -0.00 +0.07)",
+    "kind": "corner",
+    "h_cm": 55.5,
+    "fail": "moment_i",
+    "where": "NA-T0"
+   },
+   {
+    "case": "corner hit 35 g on XT0 alone, dir (+0.73 +0.61 +0.30)",
+    "kind": "corner",
+    "h_cm": 33.0,
+    "fail": "moment_j",
+    "where": "NA-T0"
+   },
+   {
+    "case": "corner hit 35 g on XT1 alone, dir (+0.53 +0.79 +0.30)",
+    "kind": "corner",
+    "h_cm": 67.4,
+    "fail": "moment_i",
+    "where": "T1-T2"
+   },
+   {
+    "case": "corner hit 35 g on XT2 alone, dir (-0.53 +0.79 +0.30)",
+    "kind": "corner",
+    "h_cm": 59.1,
+    "fail": "moment_j",
+    "where": "T1-T2"
+   },
+   {
+    "case": "corner hit 35 g on XT3 alone, dir (-0.80 +0.51 +0.30)",
+    "kind": "corner",
+    "h_cm": 37.7,
+    "fail": "moment_i",
+    "where": "CMB-T3"
+   },
+   {
+    "case": "corner hit 35 g on XT4 alone, dir (-0.80 -0.51 +0.30)",
+    "kind": "corner",
+    "h_cm": 35.8,
+    "fail": "moment_i",
+    "where": "CMB-T4"
+   },
+   {
+    "case": "corner hit 35 g on XT5 alone, dir (-0.53 -0.79 +0.30)",
+    "kind": "corner",
+    "h_cm": 59.1,
+    "fail": "moment_i",
+    "where": "T5-T6"
+   },
+   {
+    "case": "corner hit 35 g on XT6 alone, dir (+0.53 -0.79 +0.30)",
+    "kind": "corner",
+    "h_cm": 67.4,
+    "fail": "moment_j",
+    "where": "T5-T6"
+   },
+   {
+    "case": "corner hit 35 g on XT7 alone, dir (+0.73 -0.61 +0.30)",
+    "kind": "corner",
+    "h_cm": 33.0,
+    "fail": "moment_j",
+    "where": "NA-T7"
+   },
+   {
+    "case": "corner hit 35 g on XB0 alone, dir (+0.64 +0.72 -0.26)",
+    "kind": "corner",
+    "h_cm": 72.8,
+    "fail": "moment_i",
+    "where": "HL+-B0"
+   },
+   {
+    "case": "corner hit 35 g on XB1 alone, dir (+0.00 +0.96 -0.29)",
+    "kind": "corner",
+    "h_cm": 438.6,
+    "fail": "moment_j",
+    "where": "B0-B1"
+   },
+   {
+    "case": "corner hit 35 g on XB2 alone, dir (-0.69 +0.68 -0.25)",
+    "kind": "corner",
+    "h_cm": 180.2,
+    "fail": "moment_i",
+    "where": "B2-B3"
+   },
+   {
+    "case": "corner hit 35 g on XB3 alone, dir (-0.96 -0.00 -0.28)",
+    "kind": "corner",
+    "h_cm": 80.2,
+    "fail": "spring capacity",
+    "where": "velcro pack: up the two strap bars' feet, sideways the guides (E about 300 N eac"
+   },
+   {
+    "case": "corner hit 35 g on XB4 alone, dir (-0.69 -0.68 -0.25)",
+    "kind": "corner",
+    "h_cm": 180.2,
+    "fail": "moment_j",
+    "where": "B3-B4"
+   },
+   {
+    "case": "corner hit 35 g on XB5 alone, dir (+0.00 -0.96 -0.29)",
+    "kind": "corner",
+    "h_cm": 438.6,
+    "fail": "moment_i",
+    "where": "B5-B6"
+   },
+   {
+    "case": "corner hit 35 g on XB6 alone, dir (+0.64 -0.72 -0.26)",
+    "kind": "corner",
+    "h_cm": 92.9,
+    "fail": "moment_i",
+    "where": "HL--B6"
+   },
+   {
+    "case": "corner hit 35 g on XB7 alone, dir (+0.93 -0.00 -0.37)",
+    "kind": "corner",
+    "h_cm": 96.7,
+    "fail": "spring capacity",
+    "where": "velcro pack: up the two strap bars' feet, sideways the guides (E about 300 N eac"
+   }
+  ],
+  "summary_densify": {
+   "worst_cm": 29.8,
+   "worst_case": "corner hit 35 g on XT0 alone, dir (+0.73 +0.61 +0.30)",
+   "worst_fail": "moment_j: NA-T0",
+   "flat_cm": null,
+   "tilt20_min_cm": null,
+   "one_foot30_min_cm": null,
+   "crash_min_cm": 42.8,
+   "corner_min_cm": 29.8
+  },
+  "g_tpu": 3.473,
+  "screen_worst_ratio": 1.025,
+  "ratio_v2rule": 1.17,
+  "ratio_densify": 1.025
+ },
+ {
+  "label": "bellows (wall 2.0), concentric 35 %",
+  "spec": {
+   "drone": "overseer",
+   "kind": "bellows",
+   "H": 19.0,
+   "rho": 0.354,
+   "law": "hex",
+   "wall_rho": 1.2,
+   "rf": 9.2,
+   "R": null,
+   "A": null,
+   "C": null,
+   "r_in": null,
+   "name": "bellows (wall 2.0), concentric 35 %",
+   "cap": null,
+   "rho_cap": null,
+   "a": 13.0,
+   "wall": 2.0,
+   "kind3": "bellows",
+   "pattern": "concentric",
+   "at": null,
+   "aw": null,
+   "n": null,
+   "rp": null,
+   "rc": null,
+   "walls": true,
+   "beam": null,
+   "f": 3.0
+  },
+  "summary": {
+   "worst_cm": 32.5,
+   "worst_case": "corner hit 35 g on XT0 alone, dir (+0.73 +0.61 +0.30)",
+   "worst_fail": "moment_j: NA-T0",
+   "flat_cm": null,
+   "tilt20_min_cm": null,
+   "one_foot30_min_cm": null,
+   "crash_min_cm": 52.7,
+   "corner_min_cm": 32.5
+  },
+  "mass_model_g": 2353.0,
+  "rows": [
+   {
+    "case": "crash (+1.00 +0.00 +0.00) on NA-XB0-XB7",
+    "kind": "crash",
+    "h_cm": 60.6,
+    "fail": "moment_i",
+    "where": "NA-T0"
+   },
+   {
+    "case": "crash (-1.00 +0.00 +0.00) on XT4-XT3-XB3",
+    "kind": "crash",
+    "h_cm": 52.7,
+    "fail": "moment_j",
+    "where": "T3-RB"
+   },
+   {
+    "case": "crash (+0.00 +1.00 +0.00) on XT1-XT2-XB1",
+    "kind": "crash",
+    "h_cm": 113.0,
+    "fail": "moment_j",
+    "where": "RC-T1"
+   },
+   {
+    "case": "crash (+0.00 -1.00 +0.00) on XT6-XT5-XB5",
+    "kind": "crash",
+    "h_cm": 113.0,
+    "fail": "moment_j",
+    "where": "RC-T6"
+   },
+   {
+    "case": "crash (+0.00 +0.00 +1.00) on XT1-XT6-XT4-XT3-XT2-XT5-XT7-XT0",
+    "kind": "crash",
+    "h_cm": 119.3,
+    "fail": "moment_i",
+    "where": "HL+-B0"
+   },
+   {
+    "case": "crash (+0.00 +0.00 -1.00) on XB0-XB3-XB6-XB1-XB5-XB2-XB4-XB7",
+    "kind": "crash",
+    "h_cm": 88.5,
+    "fail": "spring capacity",
+    "where": "velcro pack: up the two strap bars' feet, sideways the guides (E about 300 N eac"
+   },
+   {
+    "case": "corner hit 35 g on NA alone, dir (+1.00 -0.00 +0.07)",
+    "kind": "corner",
+    "h_cm": 55.3,
+    "fail": "moment_i",
+    "where": "NA-T0"
+   },
+   {
+    "case": "corner hit 35 g on XT0 alone, dir (+0.73 +0.61 +0.30)",
+    "kind": "corner",
+    "h_cm": 32.5,
+    "fail": "moment_j",
+    "where": "NA-T0"
+   },
+   {
+    "case": "corner hit 35 g on XT1 alone, dir (+0.53 +0.79 +0.30)",
+    "kind": "corner",
+    "h_cm": 67.2,
+    "fail": "moment_i",
+    "where": "T1-T2"
+   },
+   {
+    "case": "corner hit 35 g on XT2 alone, dir (-0.53 +0.79 +0.30)",
+    "kind": "corner",
+    "h_cm": 58.6,
+    "fail": "moment_j",
+    "where": "T1-T2"
+   },
+   {
+    "case": "corner hit 35 g on XT3 alone, dir (-0.80 +0.51 +0.30)",
+    "kind": "corner",
+    "h_cm": 37.7,
+    "fail": "moment_i",
+    "where": "CMB-T3"
+   },
+   {
+    "case": "corner hit 35 g on XT4 alone, dir (-0.80 -0.51 +0.30)",
+    "kind": "corner",
+    "h_cm": 35.8,
+    "fail": "moment_i",
+    "where": "CMB-T4"
+   },
+   {
+    "case": "corner hit 35 g on XT5 alone, dir (-0.53 -0.79 +0.30)",
+    "kind": "corner",
+    "h_cm": 58.6,
+    "fail": "moment_i",
+    "where": "T5-T6"
+   },
+   {
+    "case": "corner hit 35 g on XT6 alone, dir (+0.53 -0.79 +0.30)",
+    "kind": "corner",
+    "h_cm": 67.2,
+    "fail": "moment_j",
+    "where": "T5-T6"
+   },
+   {
+    "case": "corner hit 35 g on XT7 alone, dir (+0.73 -0.61 +0.30)",
+    "kind": "corner",
+    "h_cm": 32.5,
+    "fail": "moment_j",
+    "where": "NA-T7"
+   },
+   {
+    "case": "corner hit 35 g on XB0 alone, dir (+0.64 +0.72 -0.26)",
+    "kind": "corner",
+    "h_cm": 72.6,
+    "fail": "moment_i",
+    "where": "HL+-B0"
+   },
+   {
+    "case": "corner hit 35 g on XB1 alone, dir (+0.00 +0.96 -0.29)",
+    "kind": "corner",
+    "h_cm": 437.1,
+    "fail": "moment_j",
+    "where": "B0-B1"
+   },
+   {
+    "case": "corner hit 35 g on XB2 alone, dir (-0.69 +0.68 -0.25)",
+    "kind": "corner",
+    "h_cm": 179.6,
+    "fail": "moment_i",
+    "where": "B2-B3"
+   },
+   {
+    "case": "corner hit 35 g on XB3 alone, dir (-0.96 -0.00 -0.28)",
+    "kind": "corner",
+    "h_cm": 80.1,
+    "fail": "spring capacity",
+    "where": "velcro pack: up the two strap bars' feet, sideways the guides (E about 300 N eac"
+   },
+   {
+    "case": "corner hit 35 g on XB4 alone, dir (-0.69 -0.68 -0.25)",
+    "kind": "corner",
+    "h_cm": 179.5,
+    "fail": "moment_j",
+    "where": "B3-B4"
+   },
+   {
+    "case": "corner hit 35 g on XB5 alone, dir (+0.00 -0.96 -0.29)",
+    "kind": "corner",
+    "h_cm": 437.1,
+    "fail": "moment_i",
+    "where": "B5-B6"
+   },
+   {
+    "case": "corner hit 35 g on XB6 alone, dir (+0.64 -0.72 -0.26)",
+    "kind": "corner",
+    "h_cm": 92.6,
+    "fail": "moment_i",
+    "where": "HL--B6"
+   },
+   {
+    "case": "corner hit 35 g on XB7 alone, dir (+0.93 -0.00 -0.37)",
+    "kind": "corner",
+    "h_cm": 96.6,
+    "fail": "spring capacity",
+    "where": "velcro pack: up the two strap bars' feet, sideways the guides (E about 300 N eac"
+   }
+  ],
+  "g_tpu": 4.476,
+  "screen_worst_ratio": 1.054,
+  "ratio_v2rule": 1.063,
+  "ratio_densify": 1.054
+ },
+ {
+  "label": "column, concentric 35 %",
+  "spec": {
+   "drone": "overseer",
+   "kind": "column",
+   "H": 19.0,
+   "rho": 0.35,
+   "law": "hex",
+   "wall_rho": 1.2,
+   "rf": 9.2,
+   "R": null,
+   "A": null,
+   "C": null,
+   "r_in": null,
+   "name": "column, concentric 35 %",
+   "cap": null,
+   "rho_cap": null,
+   "a": 13.0,
+   "kind3": "column",
+   "pattern": "concentric",
+   "at": null,
+   "aw": null,
+   "n": null,
+   "rp": null,
+   "rc": null,
+   "walls": true,
+   "beam": null,
+   "f": 3.0
+  },
+  "summary": {
+   "worst_cm": 32.5,
+   "worst_case": "corner hit 35 g on XT0 alone, dir (+0.73 +0.61 +0.30)",
+   "worst_fail": "moment_j: NA-T0",
+   "flat_cm": null,
+   "tilt20_min_cm": null,
+   "one_foot30_min_cm": null,
+   "crash_min_cm": 52.7,
+   "corner_min_cm": 32.5
+  },
+  "mass_model_g": 2352.7,
+  "rows": [
+   {
+    "case": "crash (+1.00 +0.00 +0.00) on NA-XB0-XB7",
+    "kind": "crash",
+    "h_cm": 60.6,
+    "fail": "moment_i",
+    "where": "NA-T0"
+   },
+   {
+    "case": "crash (-1.00 +0.00 +0.00) on XT4-XT3-XB3",
+    "kind": "crash",
+    "h_cm": 52.7,
+    "fail": "moment_j",
+    "where": "T3-RB"
+   },
+   {
+    "case": "crash (+0.00 +1.00 +0.00) on XT1-XT2-XB1",
+    "kind": "crash",
+    "h_cm": 113.0,
+    "fail": "moment_j",
+    "where": "RC-T1"
+   },
+   {
+    "case": "crash (+0.00 -1.00 +0.00) on XT6-XT5-XB5",
+    "kind": "crash",
+    "h_cm": 113.0,
+    "fail": "moment_j",
+    "where": "RC-T6"
+   },
+   {
+    "case": "crash (+0.00 +0.00 +1.00) on XT1-XT6-XT4-XT3-XT2-XT5-XT7-XT0",
+    "kind": "crash",
+    "h_cm": 119.8,
+    "fail": "moment_i",
+    "where": "HL+-B0"
+   },
+   {
+    "case": "crash (+0.00 +0.00 -1.00) on XB0-XB3-XB6-XB1-XB5-XB2-XB4-XB7",
+    "kind": "crash",
+    "h_cm": 88.5,
+    "fail": "spring capacity",
+    "where": "velcro pack: up the two strap bars' feet, sideways the guides (E about 300 N eac"
+   },
+   {
+    "case": "corner hit 35 g on NA alone, dir (+1.00 -0.00 +0.07)",
+    "kind": "corner",
+    "h_cm": 55.3,
+    "fail": "moment_i",
+    "where": "NA-T0"
+   },
+   {
+    "case": "corner hit 35 g on XT0 alone, dir (+0.73 +0.61 +0.30)",
+    "kind": "corner",
+    "h_cm": 32.5,
+    "fail": "moment_j",
+    "where": "NA-T0"
+   },
+   {
+    "case": "corner hit 35 g on XT1 alone, dir (+0.53 +0.79 +0.30)",
+    "kind": "corner",
+    "h_cm": 67.1,
+    "fail": "moment_i",
+    "where": "T1-T2"
+   },
+   {
+    "case": "corner hit 35 g on XT2 alone, dir (-0.53 +0.79 +0.30)",
+    "kind": "corner",
+    "h_cm": 58.7,
+    "fail": "moment_j",
+    "where": "T1-T2"
+   },
+   {
+    "case": "corner hit 35 g on XT3 alone, dir (-0.80 +0.51 +0.30)",
+    "kind": "corner",
+    "h_cm": 37.6,
+    "fail": "moment_i",
+    "where": "CMB-T3"
+   },
+   {
+    "case": "corner hit 35 g on XT4 alone, dir (-0.80 -0.51 +0.30)",
+    "kind": "corner",
+    "h_cm": 35.8,
+    "fail": "moment_i",
+    "where": "CMB-T4"
+   },
+   {
+    "case": "corner hit 35 g on XT5 alone, dir (-0.53 -0.79 +0.30)",
+    "kind": "corner",
+    "h_cm": 58.7,
+    "fail": "moment_i",
+    "where": "T5-T6"
+   },
+   {
+    "case": "corner hit 35 g on XT6 alone, dir (+0.53 -0.79 +0.30)",
+    "kind": "corner",
+    "h_cm": 67.1,
+    "fail": "moment_j",
+    "where": "T5-T6"
+   },
+   {
+    "case": "corner hit 35 g on XT7 alone, dir (+0.73 -0.61 +0.30)",
+    "kind": "corner",
+    "h_cm": 32.5,
+    "fail": "moment_j",
+    "where": "NA-T7"
+   },
+   {
+    "case": "corner hit 35 g on XB0 alone, dir (+0.64 +0.72 -0.26)",
+    "kind": "corner",
+    "h_cm": 72.6,
+    "fail": "moment_i",
+    "where": "HL+-B0"
+   },
+   {
+    "case": "corner hit 35 g on XB1 alone, dir (+0.00 +0.96 -0.29)",
+    "kind": "corner",
+    "h_cm": 437.1,
+    "fail": "moment_j",
+    "where": "B0-B1"
+   },
+   {
+    "case": "corner hit 35 g on XB2 alone, dir (-0.69 +0.68 -0.25)",
+    "kind": "corner",
+    "h_cm": 179.6,
+    "fail": "moment_i",
+    "where": "B2-B3"
+   },
+   {
+    "case": "corner hit 35 g on XB3 alone, dir (-0.96 -0.00 -0.28)",
+    "kind": "corner",
+    "h_cm": 80.1,
+    "fail": "spring capacity",
+    "where": "velcro pack: up the two strap bars' feet, sideways the guides (E about 300 N eac"
+   },
+   {
+    "case": "corner hit 35 g on XB4 alone, dir (-0.69 -0.68 -0.25)",
+    "kind": "corner",
+    "h_cm": 179.6,
+    "fail": "moment_j",
+    "where": "B3-B4"
+   },
+   {
+    "case": "corner hit 35 g on XB5 alone, dir (+0.00 -0.96 -0.29)",
+    "kind": "corner",
+    "h_cm": 437.1,
+    "fail": "moment_i",
+    "where": "B5-B6"
+   },
+   {
+    "case": "corner hit 35 g on XB6 alone, dir (+0.64 -0.72 -0.26)",
+    "kind": "corner",
+    "h_cm": 92.6,
+    "fail": "moment_i",
+    "where": "HL--B6"
+   },
+   {
+    "case": "corner hit 35 g on XB7 alone, dir (+0.93 -0.00 -0.37)",
+    "kind": "corner",
+    "h_cm": 96.6,
+    "fail": "spring capacity",
+    "where": "velcro pack: up the two strap bars' feet, sideways the guides (E about 300 N eac"
+   }
+  ],
+  "g_tpu": 4.448,
+  "screen_worst_ratio": 1.052,
+  "ratio_v2rule": 1.067,
+  "ratio_densify": 1.052
+ },
+ {
+  "label": "tube (bore 4.5), concentric 35 %",
+  "spec": {
+   "drone": "overseer",
+   "kind": "column",
+   "H": 19.0,
+   "rho": 0.35,
+   "law": "hex",
+   "wall_rho": 1.2,
+   "rf": 9.2,
+   "R": null,
+   "A": null,
+   "C": null,
+   "r_in": 4.5,
+   "name": "tube (bore 4.5), concentric 35 %",
+   "cap": null,
+   "rho_cap": null,
+   "a": 13.0,
+   "kind3": "tube",
+   "pattern": "concentric",
+   "at": null,
+   "aw": null,
+   "n": null,
+   "rp": null,
+   "rc": null,
+   "walls": true,
+   "beam": null,
+   "f": 3.0
+  },
+  "summary": {
+   "worst_cm": 32.5,
+   "worst_case": "corner hit 35 g on XT0 alone, dir (+0.73 +0.61 +0.30)",
+   "worst_fail": "moment_j: NA-T0",
+   "flat_cm": null,
+   "tilt20_min_cm": null,
+   "one_foot30_min_cm": null,
+   "crash_min_cm": 52.6,
+   "corner_min_cm": 32.5
+  },
+  "mass_model_g": 2351.3,
+  "rows": [
+   {
+    "case": "crash (+1.00 +0.00 +0.00) on NA-XB0-XB7",
+    "kind": "crash",
+    "h_cm": 60.6,
+    "fail": "moment_i",
+    "where": "NA-T0"
+   },
+   {
+    "case": "crash (-1.00 +0.00 +0.00) on XT4-XT3-XB3",
+    "kind": "crash",
+    "h_cm": 52.6,
+    "fail": "moment_j",
+    "where": "T3-RB"
+   },
+   {
+    "case": "crash (+0.00 +1.00 +0.00) on XT1-XT2-XB1",
+    "kind": "crash",
+    "h_cm": 112.9,
+    "fail": "moment_j",
+    "where": "RC-T1"
+   },
+   {
+    "case": "crash (+0.00 -1.00 +0.00) on XT6-XT5-XB5",
+    "kind": "crash",
+    "h_cm": 112.9,
+    "fail": "moment_j",
+    "where": "RC-T6"
+   },
+   {
+    "case": "crash (+0.00 +0.00 +1.00) on XT1-XT6-XT4-XT3-XT2-XT5-XT7-XT0",
+    "kind": "crash",
+    "h_cm": 118.8,
+    "fail": "moment_i",
+    "where": "HL+-B0"
+   },
+   {
+    "case": "crash (+0.00 +0.00 -1.00) on XB0-XB3-XB6-XB1-XB5-XB2-XB4-XB7",
+    "kind": "crash",
+    "h_cm": 88.6,
+    "fail": "spring capacity",
+    "where": "velcro pack: up the two strap bars' feet, sideways the guides (E about 300 N eac"
+   },
+   {
+    "case": "corner hit 35 g on NA alone, dir (+1.00 -0.00 +0.07)",
+    "kind": "corner",
+    "h_cm": 55.3,
+    "fail": "moment_i",
+    "where": "NA-T0"
+   },
+   {
+    "case": "corner hit 35 g on XT0 alone, dir (+0.73 +0.61 +0.30)",
+    "kind": "corner",
+    "h_cm": 32.5,
+    "fail": "moment_j",
+    "where": "NA-T0"
+   },
+   {
+    "case": "corner hit 35 g on XT1 alone, dir (+0.53 +0.79 +0.30)",
+    "kind": "corner",
+    "h_cm": 66.9,
+    "fail": "moment_i",
+    "where": "T1-T2"
+   },
+   {
+    "case": "corner hit 35 g on XT2 alone, dir (-0.53 +0.79 +0.30)",
+    "kind": "corner",
+    "h_cm": 58.6,
+    "fail": "moment_j",
+    "where": "T1-T2"
+   },
+   {
+    "case": "corner hit 35 g on XT3 alone, dir (-0.80 +0.51 +0.30)",
+    "kind": "corner",
+    "h_cm": 37.5,
+    "fail": "moment_i",
+    "where": "CMB-T3"
+   },
+   {
+    "case": "corner hit 35 g on XT4 alone, dir (-0.80 -0.51 +0.30)",
+    "kind": "corner",
+    "h_cm": 35.6,
+    "fail": "moment_i",
+    "where": "CMB-T4"
+   },
+   {
+    "case": "corner hit 35 g on XT5 alone, dir (-0.53 -0.79 +0.30)",
+    "kind": "corner",
+    "h_cm": 58.6,
+    "fail": "moment_i",
+    "where": "T5-T6"
+   },
+   {
+    "case": "corner hit 35 g on XT6 alone, dir (+0.53 -0.79 +0.30)",
+    "kind": "corner",
+    "h_cm": 67.0,
+    "fail": "moment_j",
+    "where": "T5-T6"
+   },
+   {
+    "case": "corner hit 35 g on XT7 alone, dir (+0.73 -0.61 +0.30)",
+    "kind": "corner",
+    "h_cm": 32.5,
+    "fail": "moment_j",
+    "where": "NA-T7"
+   },
+   {
+    "case": "corner hit 35 g on XB0 alone, dir (+0.64 +0.72 -0.26)",
+    "kind": "corner",
+    "h_cm": 72.6,
+    "fail": "moment_i",
+    "where": "HL+-B0"
+   },
+   {
+    "case": "corner hit 35 g on XB1 alone, dir (+0.00 +0.96 -0.29)",
+    "kind": "corner",
+    "h_cm": 437.4,
+    "fail": "moment_j",
+    "where": "B0-B1"
+   },
+   {
+    "case": "corner hit 35 g on XB2 alone, dir (-0.69 +0.68 -0.25)",
+    "kind": "corner",
+    "h_cm": 179.7,
+    "fail": "moment_i",
+    "where": "B2-B3"
+   },
+   {
+    "case": "corner hit 35 g on XB3 alone, dir (-0.96 -0.00 -0.28)",
+    "kind": "corner",
+    "h_cm": 80.1,
+    "fail": "spring capacity",
+    "where": "velcro pack: up the two strap bars' feet, sideways the guides (E about 300 N eac"
+   },
+   {
+    "case": "corner hit 35 g on XB4 alone, dir (-0.69 -0.68 -0.25)",
+    "kind": "corner",
+    "h_cm": 179.7,
+    "fail": "moment_j",
+    "where": "B3-B4"
+   },
+   {
+    "case": "corner hit 35 g on XB5 alone, dir (+0.00 -0.96 -0.29)",
+    "kind": "corner",
+    "h_cm": 437.4,
+    "fail": "moment_i",
+    "where": "B5-B6"
+   },
+   {
+    "case": "corner hit 35 g on XB6 alone, dir (+0.64 -0.72 -0.26)",
+    "kind": "corner",
+    "h_cm": 92.7,
+    "fail": "moment_i",
+    "where": "HL--B6"
+   },
+   {
+    "case": "corner hit 35 g on XB7 alone, dir (+0.93 -0.00 -0.37)",
+    "kind": "corner",
+    "h_cm": 96.6,
+    "fail": "spring capacity",
+    "where": "velcro pack: up the two strap bars' feet, sideways the guides (E about 300 N eac"
+   }
+  ],
+  "g_tpu": 4.263,
+  "screen_worst_ratio": 1.028,
+  "ratio_v2rule": 1.028,
+  "ratio_densify": 1.05
+ },
+ {
+  "label": "bellows (wall 1.2), cubic 21 %, graded: top 3.3 mm at 18 % over 24 %",
+  "spec": {
+   "drone": "overseer",
+   "kind": "bellows",
+   "H": 19.0,
+   "rho": 0.244,
+   "law": "hex",
+   "wall_rho": 1.2,
+   "rf": 9.2,
+   "R": null,
+   "A": null,
+   "C": null,
+   "r_in": null,
+   "name": "bellows (wall 1.2), cubic 21 %, graded: top 3.3 mm at 18 % over 24 %",
+   "cap": 3.3,
+   "rho_cap": 0.183,
+   "a": 13.0,
+   "wall": 1.2,
+   "kind3": "bellows",
+   "pattern": "cubic",
+   "at": null,
+   "aw": null,
+   "n": null,
+   "rp": null,
+   "rc": null,
+   "walls": true,
+   "beam": null,
+   "f": 3.0
+  },
+  "summary": {
+   "worst_cm": 33.0,
+   "worst_case": "corner hit 35 g on XT0 alone, dir (+0.73 +0.61 +0.30)",
+   "worst_fail": "moment_j: NA-T0",
+   "flat_cm": null,
+   "tilt20_min_cm": null,
+   "one_foot30_min_cm": null,
+   "crash_min_cm": 55.0,
+   "corner_min_cm": 33.0
+  },
+  "mass_model_g": 2346.2,
+  "rows": [
+   {
+    "case": "crash (+1.00 +0.00 +0.00) on NA-XB0-XB7",
+    "kind": "crash",
+    "h_cm": 60.9,
+    "fail": "moment_i",
+    "where": "NA-T0"
+   },
+   {
+    "case": "crash (-1.00 +0.00 +0.00) on XT4-XT3-XB3",
+    "kind": "crash",
+    "h_cm": 55.0,
+    "fail": "moment_j",
+    "where": "T3-RB"
+   },
+   {
+    "case": "crash (+0.00 +1.00 +0.00) on XT1-XT2-XB1",
+    "kind": "crash",
+    "h_cm": 115.2,
+    "fail": "moment_j",
+    "where": "RC-T1"
+   },
+   {
+    "case": "crash (+0.00 -1.00 +0.00) on XT6-XT5-XB5",
+    "kind": "crash",
+    "h_cm": 115.2,
+    "fail": "moment_j",
+    "where": "RC-T6"
+   },
+   {
+    "case": "crash (+0.00 +0.00 +1.00) on XT1-XT6-XT4-XT3-XT2-XT5-XT7-XT0",
+    "kind": "crash",
+    "h_cm": 130.4,
+    "fail": "moment_i",
+    "where": "HL+-B0"
+   },
+   {
+    "case": "crash (+0.00 +0.00 -1.00) on XB0-XB3-XB6-XB1-XB5-XB2-XB4-XB7",
+    "kind": "crash",
+    "h_cm": 88.7,
+    "fail": "spring capacity",
+    "where": "velcro pack: up the two strap bars' feet, sideways the guides (E about 300 N eac"
+   },
+   {
+    "case": "corner hit 35 g on NA alone, dir (+1.00 -0.00 +0.07)",
+    "kind": "corner",
+    "h_cm": 55.5,
+    "fail": "moment_i",
+    "where": "NA-T0"
+   },
+   {
+    "case": "corner hit 35 g on XT0 alone, dir (+0.73 +0.61 +0.30)",
+    "kind": "corner",
+    "h_cm": 33.0,
+    "fail": "moment_j",
+    "where": "NA-T0"
+   },
+   {
+    "case": "corner hit 35 g on XT1 alone, dir (+0.53 +0.79 +0.30)",
+    "kind": "corner",
+    "h_cm": 67.6,
+    "fail": "moment_i",
+    "where": "T1-T2"
+   },
+   {
+    "case": "corner hit 35 g on XT2 alone, dir (-0.53 +0.79 +0.30)",
+    "kind": "corner",
+    "h_cm": 59.1,
+    "fail": "moment_j",
+    "where": "T1-T2"
+   },
+   {
+    "case": "corner hit 35 g on XT3 alone, dir (-0.80 +0.51 +0.30)",
+    "kind": "corner",
+    "h_cm": 38.1,
+    "fail": "moment_i",
+    "where": "CMB-T3"
+   },
+   {
+    "case": "corner hit 35 g on XT4 alone, dir (-0.80 -0.51 +0.30)",
+    "kind": "corner",
+    "h_cm": 36.2,
+    "fail": "moment_i",
+    "where": "CMB-T4"
+   },
+   {
+    "case": "corner hit 35 g on XT5 alone, dir (-0.53 -0.79 +0.30)",
+    "kind": "corner",
+    "h_cm": 59.1,
+    "fail": "moment_i",
+    "where": "T5-T6"
+   },
+   {
+    "case": "corner hit 35 g on XT6 alone, dir (+0.53 -0.79 +0.30)",
+    "kind": "corner",
+    "h_cm": 67.6,
+    "fail": "moment_j",
+    "where": "T5-T6"
+   },
+   {
+    "case": "corner hit 35 g on XT7 alone, dir (+0.73 -0.61 +0.30)",
+    "kind": "corner",
+    "h_cm": 33.1,
+    "fail": "moment_j",
+    "where": "NA-T7"
+   },
+   {
+    "case": "corner hit 35 g on XB0 alone, dir (+0.64 +0.72 -0.26)",
+    "kind": "corner",
+    "h_cm": 72.8,
+    "fail": "moment_i",
+    "where": "HL+-B0"
+   },
+   {
+    "case": "corner hit 35 g on XB1 alone, dir (+0.00 +0.96 -0.29)",
+    "kind": "corner",
+    "h_cm": 438.6,
+    "fail": "moment_j",
+    "where": "B0-B1"
+   },
+   {
+    "case": "corner hit 35 g on XB2 alone, dir (-0.69 +0.68 -0.25)",
+    "kind": "corner",
+    "h_cm": 180.1,
+    "fail": "moment_i",
+    "where": "B2-B3"
+   },
+   {
+    "case": "corner hit 35 g on XB3 alone, dir (-0.96 -0.00 -0.28)",
+    "kind": "corner",
+    "h_cm": 80.5,
+    "fail": "spring capacity",
+    "where": "velcro pack: up the two strap bars' feet, sideways the guides (E about 300 N eac"
+   },
+   {
+    "case": "corner hit 35 g on XB4 alone, dir (-0.69 -0.68 -0.25)",
+    "kind": "corner",
+    "h_cm": 180.1,
+    "fail": "moment_j",
+    "where": "B3-B4"
+   },
+   {
+    "case": "corner hit 35 g on XB5 alone, dir (+0.00 -0.96 -0.29)",
+    "kind": "corner",
+    "h_cm": 438.5,
+    "fail": "moment_i",
+    "where": "B5-B6"
+   },
+   {
+    "case": "corner hit 35 g on XB6 alone, dir (+0.64 -0.72 -0.26)",
+    "kind": "corner",
+    "h_cm": 92.9,
+    "fail": "moment_i",
+    "where": "HL--B6"
+   },
+   {
+    "case": "corner hit 35 g on XB7 alone, dir (+0.93 -0.00 -0.37)",
+    "kind": "corner",
+    "h_cm": 96.6,
+    "fail": "spring capacity",
+    "where": "velcro pack: up the two strap bars' feet, sideways the guides (E about 300 N eac"
+   }
+  ],
+  "g_tpu": 3.625,
+  "screen_worst_ratio": 0.45,
+  "ratio_v2rule": 1.241,
+  "ratio_densify": 0.45
+ },
+ {
+  "label": "bellows (wall 1.2), triangles 21 %, graded: top 3.3 mm at 18 % over 24 %",
+  "spec": {
+   "drone": "overseer",
+   "kind": "bellows",
+   "H": 19.0,
+   "rho": 0.244,
+   "law": "hex",
+   "wall_rho": 1.2,
+   "rf": 9.2,
+   "R": null,
+   "A": null,
+   "C": null,
+   "r_in": null,
+   "name": "bellows (wall 1.2), triangles 21 %, graded: top 3.3 mm at 18 % over 24 %",
+   "cap": 3.3,
+   "rho_cap": 0.183,
+   "a": 13.0,
+   "wall": 1.2,
+   "kind3": "bellows",
+   "pattern": "triangles",
+   "at": null,
+   "aw": null,
+   "n": null,
+   "rp": null,
+   "rc": null,
+   "walls": true,
+   "beam": null,
+   "f": 3.0
+  },
+  "summary": {
+   "worst_cm": 32.9,
+   "worst_case": "corner hit 35 g on XT0 alone, dir (+0.73 +0.61 +0.30)",
+   "worst_fail": "moment_j: NA-T0",
+   "flat_cm": null,
+   "tilt20_min_cm": null,
+   "one_foot30_min_cm": null,
+   "crash_min_cm": 53.8,
+   "corner_min_cm": 32.9
+  },
+  "mass_model_g": 2346.2,
+  "rows": [
+   {
+    "case": "crash (+1.00 +0.00 +0.00) on NA-XB0-XB7",
+    "kind": "crash",
+    "h_cm": 60.9,
+    "fail": "moment_i",
+    "where": "NA-T0"
+   },
+   {
+    "case": "crash (-1.00 +0.00 +0.00) on XT4-XT3-XB3",
+    "kind": "crash",
+    "h_cm": 53.8,
+    "fail": "moment_j",
+    "where": "T3-RB"
+   },
+   {
+    "case": "crash (+0.00 +1.00 +0.00) on XT1-XT2-XB1",
+    "kind": "crash",
+    "h_cm": 113.9,
+    "fail": "moment_j",
+    "where": "RC-T1"
+   },
+   {
+    "case": "crash (+0.00 -1.00 +0.00) on XT6-XT5-XB5",
+    "kind": "crash",
+    "h_cm": 113.9,
+    "fail": "moment_j",
+    "where": "RC-T6"
+   },
+   {
+    "case": "crash (+0.00 +0.00 +1.00) on XT1-XT6-XT4-XT3-XT2-XT5-XT7-XT0",
+    "kind": "crash",
+    "h_cm": 123.0,
+    "fail": "moment_i",
+    "where": "HL+-B0"
+   },
+   {
+    "case": "crash (+0.00 +0.00 -1.00) on XB0-XB3-XB6-XB1-XB5-XB2-XB4-XB7",
+    "kind": "crash",
+    "h_cm": 88.7,
+    "fail": "spring capacity",
+    "where": "velcro pack: up the two strap bars' feet, sideways the guides (E about 300 N eac"
+   },
+   {
+    "case": "corner hit 35 g on NA alone, dir (+1.00 -0.00 +0.07)",
+    "kind": "corner",
+    "h_cm": 55.5,
+    "fail": "moment_i",
+    "where": "NA-T0"
+   },
+   {
+    "case": "corner hit 35 g on XT0 alone, dir (+0.73 +0.61 +0.30)",
+    "kind": "corner",
+    "h_cm": 32.9,
+    "fail": "moment_j",
+    "where": "NA-T0"
+   },
+   {
+    "case": "corner hit 35 g on XT1 alone, dir (+0.53 +0.79 +0.30)",
+    "kind": "corner",
+    "h_cm": 67.5,
+    "fail": "moment_i",
+    "where": "T1-T2"
+   },
+   {
+    "case": "corner hit 35 g on XT2 alone, dir (-0.53 +0.79 +0.30)",
+    "kind": "corner",
+    "h_cm": 59.0,
+    "fail": "moment_j",
+    "where": "T1-T2"
+   },
+   {
+    "case": "corner hit 35 g on XT3 alone, dir (-0.80 +0.51 +0.30)",
+    "kind": "corner",
+    "h_cm": 37.9,
+    "fail": "moment_i",
+    "where": "CMB-T3"
+   },
+   {
+    "case": "corner hit 35 g on XT4 alone, dir (-0.80 -0.51 +0.30)",
+    "kind": "corner",
+    "h_cm": 36.0,
+    "fail": "moment_i",
+    "where": "CMB-T4"
+   },
+   {
+    "case": "corner hit 35 g on XT5 alone, dir (-0.53 -0.79 +0.30)",
+    "kind": "corner",
+    "h_cm": 59.0,
+    "fail": "moment_i",
+    "where": "T5-T6"
+   },
+   {
+    "case": "corner hit 35 g on XT6 alone, dir (+0.53 -0.79 +0.30)",
+    "kind": "corner",
+    "h_cm": 67.5,
+    "fail": "moment_j",
+    "where": "T5-T6"
+   },
+   {
+    "case": "corner hit 35 g on XT7 alone, dir (+0.73 -0.61 +0.30)",
+    "kind": "corner",
+    "h_cm": 32.9,
+    "fail": "moment_j",
+    "where": "NA-T7"
+   },
+   {
+    "case": "corner hit 35 g on XB0 alone, dir (+0.64 +0.72 -0.26)",
+    "kind": "corner",
+    "h_cm": 72.8,
+    "fail": "moment_i",
+    "where": "HL+-B0"
+   },
+   {
+    "case": "corner hit 35 g on XB1 alone, dir (+0.00 +0.96 -0.29)",
+    "kind": "corner",
+    "h_cm": 438.5,
+    "fail": "moment_j",
+    "where": "B0-B1"
+   },
+   {
+    "case": "corner hit 35 g on XB2 alone, dir (-0.69 +0.68 -0.25)",
+    "kind": "corner",
+    "h_cm": 180.1,
+    "fail": "moment_i",
+    "where": "B2-B3"
+   },
+   {
+    "case": "corner hit 35 g on XB3 alone, dir (-0.96 -0.00 -0.28)",
+    "kind": "corner",
+    "h_cm": 80.2,
+    "fail": "spring capacity",
+    "where": "velcro pack: up the two strap bars' feet, sideways the guides (E about 300 N eac"
+   },
+   {
+    "case": "corner hit 35 g on XB4 alone, dir (-0.69 -0.68 -0.25)",
+    "kind": "corner",
+    "h_cm": 180.1,
+    "fail": "moment_j",
+    "where": "B3-B4"
+   },
+   {
+    "case": "corner hit 35 g on XB5 alone, dir (+0.00 -0.96 -0.29)",
+    "kind": "corner",
+    "h_cm": 438.4,
+    "fail": "moment_i",
+    "where": "B5-B6"
+   },
+   {
+    "case": "corner hit 35 g on XB6 alone, dir (+0.64 -0.72 -0.26)",
+    "kind": "corner",
+    "h_cm": 92.9,
+    "fail": "moment_i",
+    "where": "HL--B6"
+   },
+   {
+    "case": "corner hit 35 g on XB7 alone, dir (+0.93 -0.00 -0.37)",
+    "kind": "corner",
+    "h_cm": 96.6,
+    "fail": "spring capacity",
+    "where": "velcro pack: up the two strap bars' feet, sideways the guides (E about 300 N eac"
+   }
+  ],
+  "g_tpu": 3.625,
+  "screen_worst_ratio": 0.447,
+  "ratio_v2rule": 1.206,
+  "ratio_densify": 0.447
+ }
+]

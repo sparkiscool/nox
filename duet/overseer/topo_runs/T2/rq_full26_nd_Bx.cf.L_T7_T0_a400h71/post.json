@@ -1,0 +1,43 @@
+{
+ "node": "T2",
+ "run": "rq_full26_nd_Bx.cf.L_T7_T0_a400h71",
+ "mass_g": 7.34,
+ "drawn_g": 4.89,
+ "worst_drawn": 3.178,
+ "worst_topo": 0.925,
+ "accepted": false,
+ "solid": {
+  "solid_check_print": false,
+  "wall2_print": false,
+  "solid_check_mirror": false,
+  "wall2_mirror": false
+ },
+ "solid_lines": {
+  "solid_check_print": "duet/overseer/topo_runs/T2/rq_full26_nd_Bx.cf.L_T7_T0_a400h71/T2_print.stl FAIL {'bodies_plain': 2, 'bodies_eroded': 1, 'eroded_volumes_mm3': [3409.9], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [{'kind': 'wall', 'thick_mm': 1.22, 'core_mm3': 16.05, 'at': [-191.2, 273.1, 5.2], 'span': [5.0, 1.7, 1.2]}], 'acute_edges': 16, 'ok': False}",
+  "wall2_print": "duet/overseer/topo_runs/T2/rq_full26_nd_Bx.cf.L_T7_T0_a400h71/T2_print.stl FAIL {'bodies_plain': 2, 'bodies_eroded': 2, 'eroded_volumes_mm3': [3056.5, 1.5], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [{'kind': 'wall', 'thick_mm': 1.5, 'core_mm3': 20.34, 'at': [-191.1, 273.7, 4.6], 'span': [4.8, 1.7, 1.2]}], 'acute_edges': 16, 'ok': False}",
+  "solid_check_mirror": "/home/runner/work/nox/nox/duet/gh_runs/work/T2_rq_full26_nd_Bx.cf.L_T7_T0_a400h71/T2_print_mirror.stl FAIL {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [3474.7], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [{'kind': 'wall', 'thick_mm': 1.0, 'core_mm3': 1.42, 'at': [173.6, 279.0, 3.8], 'span': [1.8, 0.8, 0.2]}], 'acute_edges': 10, 'ok': False}",
+  "wall2_mirror": "/home/runner/work/nox/nox/duet/gh_runs/work/T2_rq_full26_nd_Bx.cf.L_T7_T0_a400h71/T2_print_mirror.stl FAIL {'bodies_plain': 1, 'bodies_eroded': 2, 'eroded_volumes_mm3': [3117.8, 1.1], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [{'kind': 'wall', 'thick_mm': 1.0, 'core_mm3': 2.95, 'at': [173.3, 278.7, 4.3], 'span': [2.0, 1.1, 0.3]}], 'acute_edges': 11, 'ok': False}"
+ },
+ "req": {
+  "landing": 0.091,
+  "hit": 0.058,
+  "handling": 0.925,
+  "thrust": 0.001
+ },
+ "req_pass": true,
+ "pullout": 0.194,
+ "fields_grown_mm3": 0.0,
+ "fields_room_mm3": 0.0,
+ "landing_spec": "a400h71=duet/overseer/topo_runs/T2/rq_full26_nd_Bx.cf.L_T7_T0_a400h71@B1:0.000,B2:0.000,RC:0.000,T1:0.000,T3:0.000",
+ "land_v1_cm": 0.0,
+ "land_v1_fail": "side_i: T2-T3",
+ "land_v1_node_cm": 0.0,
+ "land_v1_rc": 0,
+ "ok": false,
+ "h": 1.0,
+ "gen_cm3": 2.28,
+ "scale": 4.0,
+ "layout": "Bx.cf.L_T7_T0",
+ "run_cases": 62,
+ "job_s": 844
+}

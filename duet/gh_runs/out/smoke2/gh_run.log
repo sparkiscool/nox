@@ -1,0 +1,11 @@
+pypardiso ok 3.3306690738754696e-16
+Traceback (most recent call last):
+  File "/home/runner/work/nox/nox/nox/solid_check.py", line 140, in <module>
+    ok, info = solid_check(trimesh.load(p, force="mesh"), pitch=pt, erode_mm=er)
+               ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/nox/nox/nox/solid_check.py", line 66, in solid_check
+    lab0, n0 = ndi.label(V, st)
+               ~~~~~~~~~^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/scipy/ndimage/_measurements.py", line 199, in label
+    output = np.empty(input.shape, np.intp if need_64bits else np.int32)
+numpy._core._exceptions._ArrayMemoryError: Unable to allocate 22.8 GiB for an array with shape (2644, 2204, 524) and data type int64

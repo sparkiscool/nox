@@ -1,0 +1,31 @@
+T0: grid (40, 40, 40) h 0.8 = 64,000 cells; design 5,845 (3.0 cm3), drawn 6,388, void 51,767
+  support default: 2059 cells, 2851 nodes
+gen: drawn part 3269 mm3, interfaces 3271, room 2993 -> 0.6 cm3
+duet scout topo: T0 pass pass1 h 0.8 gen 0.6 cm3 fmm scipy_edt_fallback factor splu (scipy; pypardiso not installed) setup 7d7c9069ead3
+T0: grid (40, 40, 40) h 0.8 = 64,000 cells; design 5,845 (3.0 cm3), drawn 6,388, void 51,767
+  support default: 2059 cells, 2851 nodes
+strength: FAIL: no built cell away from the loads and supports to rate
+drawn part on the same grid and cases: worst None in None (no built cell away from the loads and supports to rate)
+=== T0: h 0.8, generated 0.6 cm3, min member 3.2 mm, cores 4
+T0: grid (40, 40, 40) h 0.8 = 64,000 cells; design 5,845 (3.0 cm3), drawn 6,388, void 51,767
+  support default: 2059 cells, 2851 nodes
+layout: min member 3.20 -> 6.25 mm so members survive the solid gate's 2.0 mm erosion round the drawn bodies
+audit: FAIL drawn_share: drawn solid is 52% of the part volume (limit 30 %). Attachments only: pads, collars, seats. Remove the drawn blocks and let the engine grow the body.
+audit: FAIL drawn_blocks: drawn body 1 at [130.4, 121.9, -97.3] has a solid core 8 mm thick away from every hole and face (limit 8 mm): a drawn block, not an attachment. Delete it and open design room there instead.
+REFUSED: SetupError: setup audit failed:
+  drawn_share: drawn solid is 52% of the part volume (limit 30 %). Attachments only: pads, collars, seats. Remove the drawn blocks and let the engine grow the body.
+  drawn_blocks: drawn body 1 at [130.4, 121.9, -97.3] has a solid core 8 mm thick away from every hole and face (limit 8 mm): a drawn block, not an attachment. Delete it and open design room there instead.
+Traceback (most recent call last):
+  File "/home/user/nox/.claude/worktrees/agent-a9433f4ae804edcb2/duet/scout/topo_run.py", line 144, in main
+    res = optimise(setup, h, gen, out, js["key"], settings=s, coarse=True, git=False, log=log, extra=extra, max_worst=max_worst)
+  File "/home/user/nox/.claude/worktrees/agent-a9433f4ae804edcb2/duet/topo/run.py", line 235, in optimise
+    return _optimise(setup, h, gen_cm3, out_dir, name, settings, coarse, git, log, maxit, extra, max_worst)
+  File "/home/user/nox/.claude/worktrees/agent-a9433f4ae804edcb2/duet/topo/run.py", line 260, in _optimise
+    rep_audit = audit(part0, s.min_member_mm, log=log, hard=s.audit == "raise", floor_mm=settings.min_member_mm if settings else Settings.min_member_mm)
+  File "/home/user/nox/.claude/worktrees/agent-a9433f4ae804edcb2/duet/topo/audit.py", line 971, in audit
+    raise SetupError("setup audit failed:\n  " + "\n  ".join(fails))
+topo.audit.SetupError: setup audit failed:
+  drawn_share: drawn solid is 52% of the part volume (limit 30 %). Attachments only: pads, collars, seats. Remove the drawn blocks and let the engine grow the body.
+  drawn_blocks: drawn body 1 at [130.4, 121.9, -97.3] has a solid core 8 mm thick away from every hole and face (limit 8 mm): a drawn block, not an attachment. Delete it and open design room there instead.
+
+SUMMARY {"part": "T0", "name": "node T0", "pas": "pass1", "smoke": true, "h": 0.8, "gen_cm3": 0.6, "setup_hash": "7d7c9069ead3", "fmm_path": "scipy_edt_fallback", "factor": "splu (scipy; pypardiso not installed)", "print_down_drone": [0.3229, 0.5618, -0.7617], "status": "refused", "fail": "SetupError: setup audit failed:\n  drawn_share: drawn solid is 52% of the part volume (limit 30 %). Attachments only: pads, collars, seats. Remove the drawn blocks and let the engine grow the body.\n  drawn_blocks: drawn body 1 at [130.4, 121.9, -97.3] has a solid core 8 mm thick away from every hole and face (limit 8 mm): a drawn block, not an attachment. Delete it and open design room there instead.", "engine_solid_ok": false, "mass_topo_g": null, "mass_drawn_g": 3.96, "worst_topo": null, "worst_topo_case": null, "worst_drawn": null, "worst_drawn_case": null, "total_s": 10, "peak_gb": null, "iterations": null, "accepted": false}

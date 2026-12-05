@@ -1,0 +1,703 @@
+{
+ "name": "pod1",
+ "engine": "noxen d9773ad topo v2 (duet/topo copy)",
+ "solid_ok": true,
+ "solid": {
+  "bodies_plain": 1,
+  "specks_plain": 0,
+  "bodies_eroded": 1,
+  "eroded_volumes_mm3": [
+   1521.2
+  ],
+  "sealed_voids": [],
+  "inner_shells": [],
+  "necks": [],
+  "drawn_not_in_main": [],
+  "thin_walls": [],
+  "thin_allowed": [],
+  "acute_edges": 1,
+  "ok": true
+ },
+ "function_check": {
+  "skin_mm3": 1503.0,
+  "skin_missing_mm3": 0.0,
+  "in_cuts_mm3": 0.0,
+  "outside_env_mm3": 0.0,
+  "ok": true
+ },
+ "strength": {
+  "rows": [
+   {
+    "case": "corner hit 35 g on UB7 alone, dir (+0.94 +0.00 -0.34)",
+    "cls": "crash",
+    "inlayer": 0.435,
+    "across": 0.298,
+    "at": [
+     72.3,
+     -70.8,
+     4.7
+    ]
+   },
+   {
+    "case": "corner hit 35 g on UB0 alone, dir (+0.68 +0.68 -0.28)",
+    "cls": "crash",
+    "inlayer": 0.238,
+    "across": 0.109,
+    "at": [
+     72.3,
+     -70.8,
+     4.7
+    ]
+   },
+   {
+    "case": "crash 35 g dir (+1.00 +0.00 +0.00) on UB7-UT0-UT6",
+    "cls": "crash",
+    "inlayer": 0.228,
+    "across": 0.161,
+    "at": [
+     72.3,
+     -70.8,
+     4.7
+    ]
+   },
+   {
+    "case": "corner hit 35 g on UT0 alone, dir (+0.68 +0.68 +0.28)",
+    "cls": "crash",
+    "inlayer": 0.107,
+    "across": 0.055,
+    "at": [
+     72.3,
+     -70.8,
+     4.7
+    ]
+   },
+   {
+    "case": "corner hit 35 g on UB6 alone, dir (+0.68 -0.68 -0.28)",
+    "cls": "crash",
+    "inlayer": 0.101,
+    "across": 0.066,
+    "at": [
+     72.3,
+     -70.8,
+     4.7
+    ]
+   },
+   {
+    "case": "corner hit 35 g on UT6 alone, dir (+0.68 -0.68 +0.28)",
+    "cls": "crash",
+    "inlayer": 0.067,
+    "across": 0.052,
+    "at": [
+     72.3,
+     -70.8,
+     4.7
+    ]
+   },
+   {
+    "case": "max thrust 9.6 N + yaw 0.12 Nm",
+    "cls": "flight",
+    "inlayer": 0.181,
+    "across": 0.374,
+    "at": [
+     71.1,
+     -67.2,
+     1.1
+    ]
+   },
+   {
+    "case": "motor vibration 30 g + hover thrust",
+    "cls": "vibration",
+    "inlayer": 0.208,
+    "across": 0.463,
+    "at": [
+     71.1,
+     -67.2,
+     1.1
+    ]
+   }
+  ],
+  "worst": 0.463,
+  "worst_case": "motor vibration 30 g + hover thrust",
+  "worst_at": [
+   71.1,
+   -67.2,
+   1.1
+  ],
+  "ok": true
+ },
+ "mass_g": 4.67,
+ "watertight": true,
+ "export": {
+  "faces_in": 49050,
+  "degenerate": 0,
+  "folded": 0,
+  "caps_split": 0,
+  "pinch_vertices": 0,
+  "caps_left": 0,
+  "dropped_shells": [],
+  "n_dropped_shells": 0,
+  "bodies": 1,
+  "open_kept": [],
+  "faces": 49050,
+  "boundary_edges": 0,
+  "nonmanifold_edges": 0,
+  "watertight": true,
+  "simplified": true,
+  "first_pass": {
+   "degenerate": 180,
+   "folded": 18,
+   "caps_split": 26,
+   "caps_left": 2,
+   "watertight": true,
+   "faces": 61194,
+   "n_dropped_shells": 1,
+   "dropped_shells": [
+    {
+     "faces": 4,
+     "mm3": 0.0,
+     "closed": true
+    }
+   ]
+  },
+  "volume_mm3": 3795.2,
+  "exact_mm3": 3795.1
+ },
+ "bodies": {
+  "bodies_raw": 2,
+  "dropped_specks_mm3": [
+   0.0
+  ],
+  "cavities_mm3": [],
+  "bodies": 1
+ },
+ "volume_mm3": 3795.1,
+ "drawn_g": 3.94,
+ "export_cleanup": {
+  "pitch": 0.25,
+  "erode_mm": 0.9,
+  "core_limit_mm3": 10.0,
+  "specks_mm3": [
+   0.016
+  ],
+  "slivers": [],
+  "kept_walls": [],
+  "removed_mm3": 0.03,
+  "specks": 1,
+  "posed": "bed_mirror",
+  "rounds": 2,
+  "z_shift": 3.1839164818523185
+ },
+ "memory_build": [
+  {
+   "estimate_gb": 0.77,
+   "parts": {
+    "held": 0.25,
+    "gate": 0.04,
+    "mesh": 0.52
+   },
+   "limit_gb": 14.0,
+   "gate_cells": 974358,
+   "bounds_mm": [
+    27.5,
+    26.6,
+    18.1
+   ],
+   "faces": 93036,
+   "when": "before the export cleanup",
+   "cleanup_gb": 0.44,
+   "measured_gb": 0.5
+  },
+  {
+   "estimate_gb": 0.3,
+   "parts": {
+    "held": 0.26,
+    "gate": 0.04,
+    "mesh": 0.0
+   },
+   "limit_gb": 14.0,
+   "gate_cells": 974358,
+   "bounds_mm": [
+    27.5,
+    26.6,
+    18.1
+   ],
+   "faces": 0,
+   "when": "before the solid check",
+   "measured_gb": 0.64
+  }
+ ],
+ "stl": "pod1.stl",
+ "view_stl": "pod1_view.stl",
+ "view_faces": 49050,
+ "preview": null,
+ "layout": {
+  "settings": {
+   "min_member_mm": 6.25,
+   "eta": [
+    0.75,
+    0.5,
+    0.25
+   ],
+   "betas": [
+    1,
+    2,
+    4,
+    8,
+    16,
+    32
+   ],
+   "penal": 3.0,
+   "emin": 1e-06,
+   "pmean": 6.0,
+   "tie_weight": 0.5,
+   "conn_ratio": 20.0,
+   "robust_gamma": 0.0,
+   "local_w": 0.0,
+   "smooth_cells": 0.6,
+   "tie_moments": true,
+   "tie_min_cells": 4,
+   "move": 0.1,
+   "min_stage": 10,
+   "max_stage": 35,
+   "grey_stop": 0.02,
+   "vol_gain": 0.3,
+   "geometric": false,
+   "geo_margin": 0.05,
+   "geo_beta": 16.0,
+   "geo_eps": 0.0,
+   "erosion": "masked",
+   "gate_ties": true,
+   "gate_thin_mm": 2.0,
+   "case_norm": "solid",
+   "held_ties": true,
+   "gate_member": true,
+   "collar_mm": 0.0,
+   "finish": "organic",
+   "skin_mm": 2.8,
+   "fillet_mm": 2.5,
+   "skin_round_mm": 1.0,
+   "reach_check": "raise",
+   "audit": "warn",
+   "auto_sym": true,
+   "near_sym": false,
+   "backend": "direct",
+   "early_beta": 4,
+   "early_k": 3.0,
+   "nominal_hold": true,
+   "hold_beta": 4.0,
+   "hold_proj_beta": 32.0,
+   "hold_tol": 0.05,
+   "hold_p": 8.0,
+   "hold_q": 3.0,
+   "hold_damp": 0.5,
+   "hold_floor": 0.5,
+   "hold_stiff": true,
+   "hold_eroded": true,
+   "hold_stage": 50,
+   "no_cavity": true,
+   "cavity_ratio": 5.0,
+   "cavity_ks": 0.0001,
+   "cavity_p": 8.0,
+   "cavity_on": 0.5,
+   "mg_tol": 1e-05,
+   "time_limit_s": 3000.0,
+   "mem_limit_gb": 14.0,
+   "build_pitch": 0.0,
+   "checkpoint_every": 10,
+   "export_pose": "bed_mirror"
+  },
+  "R_mm": 6.44256687412536,
+  "R_cells": 5.3688057284378,
+  "calibration": {
+   "rod": 0.9701102250255644,
+   "plate": 0.8809289894691206,
+   "erode": 0.26588526507976606,
+   "dilate": 0.2668852650798993,
+   "rod_input": 1.2608727148268373,
+   "plate_input": 0.8849130530977847
+  },
+  "volfrac": 0.1115538278803585,
+  "nd": 3430,
+  "sym_axes": [],
+  "n_real": 8,
+  "n_ties": 0,
+  "backend": "direct",
+  "iterations": 130,
+  "stopped": "max_stage",
+  "checks": [
+   {
+    "it": 35,
+    "beta": 4.0,
+    "worst": 0.433,
+    "worst_case": "corner hit 35 g on UB7 alone, dir (+0.94 +0.00 -0.34)"
+   },
+   {
+    "it": 70,
+    "beta": 8.0,
+    "worst": 0.419,
+    "worst_case": "corner hit 35 g on UB7 alone, dir (+0.94 +0.00 -0.34)"
+   },
+   {
+    "it": 80,
+    "beta": 16.0,
+    "worst": 0.424,
+    "worst_case": "corner hit 35 g on UB7 alone, dir (+0.94 +0.00 -0.34)"
+   }
+  ],
+  "hold": {
+   "started_it": 35,
+   "beta": 4.0,
+   "index": 0.433,
+   "ref_built": 0.383,
+   "cases": {
+    "corner hit 35 g on UB7 alone, dir (+0.94 +0.00 -0.34)": 0.433,
+    "corner hit 35 g on UB0 alone, dir (+0.68 +0.68 -0.28)": 0.229,
+    "crash 35 g dir (+1.00 +0.00 +0.00) on UB7-UT0-UT6": 0.226,
+    "corner hit 35 g on UT0 alone, dir (+0.68 +0.68 +0.28)": 0.104,
+    "corner hit 35 g on UB6 alone, dir (+0.68 -0.68 -0.28)": 0.098,
+    "corner hit 35 g on UT6 alone, dir (+0.68 -0.68 +0.28)": 0.062,
+    "max thrust 9.6 N + yaw 0.12 Nm": 0.254,
+    "motor vibration 30 g + hover thrust": 0.348
+   }
+  },
+  "cavity": {
+   "last": 4.752152996634524,
+   "ratio": 5.0,
+   "T0": 6.322033073696611,
+   "row": true
+  },
+  "formulation": "v2: real loads + connectivity row",
+  "conn_ratio": 20.0,
+  "conn_last": 641.8631771492223,
+  "conn_bodies": 1,
+  "conn_hub": 1,
+  "robust_gamma": null,
+  "robust_last": null,
+  "robust_cases": 0
+ },
+ "grid": {
+  "name": "pod1",
+  "h": 1.2,
+  "shape": [
+   32,
+   32,
+   24
+  ],
+  "origin": [
+   52.4673,
+   -90.5837,
+   -7.9468
+  ],
+  "cells": 24576,
+  "design": 3427,
+  "drawn": 1834,
+  "cases": [
+   "corner hit 35 g on UB7 alone, dir (+0.94 +0.00 -0.34)",
+   "corner hit 35 g on UB0 alone, dir (+0.68 +0.68 -0.28)",
+   "crash 35 g dir (+1.00 +0.00 +0.00) on UB7-UT0-UT6",
+   "corner hit 35 g on UT0 alone, dir (+0.68 +0.68 +0.28)",
+   "corner hit 35 g on UB6 alone, dir (+0.68 -0.68 -0.28)",
+   "corner hit 35 g on UT6 alone, dir (+0.68 -0.68 +0.28)",
+   "max thrust 9.6 N + yaw 0.12 Nm",
+   "motor vibration 30 g + hover thrust"
+  ],
+  "supports": [
+   "default",
+   "sockets"
+  ]
+ },
+ "build_s": 30.4,
+ "layout_s": 2408,
+ "peak_gb": 0.814288,
+ "memory": {
+  "estimate_gb": 0.56,
+  "parts": {
+   "held": 0.26,
+   "factor": 0.11,
+   "assembly": 0.06,
+   "block": 0.12,
+   "energies": 0.01
+  },
+  "limit_gb": 14.0,
+  "cases": 8,
+  "active_dofs": 23142,
+  "backend": "direct",
+  "block": 64,
+  "build": {
+   "estimate_gb": 0.35,
+   "parts": {
+    "held": 0.26,
+    "gate": 0.09,
+    "mesh": 0.0
+   },
+   "limit_gb": 14.0,
+   "gate_cells": 2033080,
+   "bounds_mm": [
+    33.8,
+    33.2,
+    25.3
+   ],
+   "faces": 0,
+   "when": "from the envelope"
+  },
+  "peak_it1_gb": 0.78
+ },
+ "early": {
+  "rows": [
+   {
+    "case": "corner hit 35 g on UB7 alone, dir (+0.94 +0.00 -0.34)",
+    "cls": "crash",
+    "inlayer": 0.433,
+    "across": 0.3,
+    "at": [
+     72.3,
+     -73.2,
+     4.7
+    ]
+   },
+   {
+    "case": "corner hit 35 g on UB0 alone, dir (+0.68 +0.68 -0.28)",
+    "cls": "crash",
+    "inlayer": 0.229,
+    "across": 0.117,
+    "at": [
+     72.3,
+     -73.2,
+     4.7
+    ]
+   },
+   {
+    "case": "crash 35 g dir (+1.00 +0.00 +0.00) on UB7-UT0-UT6",
+    "cls": "crash",
+    "inlayer": 0.226,
+    "across": 0.159,
+    "at": [
+     72.3,
+     -73.2,
+     4.7
+    ]
+   },
+   {
+    "case": "corner hit 35 g on UT0 alone, dir (+0.68 +0.68 +0.28)",
+    "cls": "crash",
+    "inlayer": 0.104,
+    "across": 0.066,
+    "at": [
+     72.3,
+     -73.2,
+     4.7
+    ]
+   },
+   {
+    "case": "corner hit 35 g on UB6 alone, dir (+0.68 -0.68 -0.28)",
+    "cls": "crash",
+    "inlayer": 0.098,
+    "across": 0.07,
+    "at": [
+     72.3,
+     -73.2,
+     4.7
+    ]
+   },
+   {
+    "case": "corner hit 35 g on UT6 alone, dir (+0.68 -0.68 +0.28)",
+    "cls": "crash",
+    "inlayer": 0.062,
+    "across": 0.046,
+    "at": [
+     72.3,
+     -70.8,
+     4.7
+    ]
+   },
+   {
+    "case": "max thrust 9.6 N + yaw 0.12 Nm",
+    "cls": "flight",
+    "inlayer": 0.146,
+    "across": 0.254,
+    "at": [
+     71.1,
+     -67.2,
+     1.1
+    ]
+   },
+   {
+    "case": "motor vibration 30 g + hover thrust",
+    "cls": "vibration",
+    "inlayer": 0.188,
+    "across": 0.348,
+    "at": [
+     71.1,
+     -67.2,
+     1.1
+    ]
+   }
+  ],
+  "worst": 0.433,
+  "worst_case": "corner hit 35 g on UB7 alone, dir (+0.94 +0.00 -0.34)",
+  "worst_at": [
+   72.3,
+   -73.2,
+   4.7
+  ],
+  "ok": true,
+  "beta": 4.0,
+  "iteration": 35,
+  "max_worst": 0.5,
+  "k": 3.0
+ },
+ "field": {
+  "worst": 0.429,
+  "worst_case": "corner hit 35 g on UB7 alone, dir (+0.94 +0.00 -0.34)",
+  "worst_at": [
+   72.3,
+   -70.8,
+   4.7
+  ],
+  "beta": 32.0,
+  "iteration": 130
+ },
+ "gen_cm3": 0.656,
+ "h": 1.2,
+ "audit": {
+  "solid_ok": [],
+  "drawn_share": 0.349,
+  "load_room": [],
+  "bodies": [
+   {
+    "id": 1,
+    "cells": 1284,
+    "inscribed_mm": 3.0,
+    "touches_cut": true,
+    "touches_support": true,
+    "loaded": true,
+    "room": 0.61,
+    "room_depth_mm": 21.6,
+    "at": [
+     71.6,
+     -71.5,
+     7.1
+    ],
+    "core_mm": 2.2,
+    "free_cells": 1284,
+    "share_of_drawn": 0.7
+   },
+   {
+    "id": 2,
+    "cells": 550,
+    "inscribed_mm": 1.2,
+    "touches_cut": true,
+    "touches_support": true,
+    "loaded": true,
+    "room": 0.49,
+    "room_depth_mm": 16.8,
+    "at": [
+     71.9,
+     -72.0,
+     -1.9
+    ],
+    "core_mm": 1.2,
+    "free_cells": 550
+   }
+  ],
+  "lone_posts": [],
+  "envelope_waste": 0.0,
+  "plate": {
+   "L_mm": 33.6,
+   "W_mm": 33.6,
+   "H_mm": 25.2,
+   "fits": true
+  },
+  "drawn_thin": [
+   {
+    "extent_mm": 2.5,
+    "mm3": 984.8,
+    "at": [
+     72.0,
+     -72.0,
+     -1.5
+    ]
+   }
+  ],
+  "drawn_walls": [],
+  "bed": {
+   "build": "+z",
+   "drawn_mm2": 0.0,
+   "room_mm2": 0.8,
+   "min_mm2": null
+  },
+  "parity": [],
+  "paths": [],
+  "path_riders": [],
+  "neighbours": [],
+  "fit_sizes": {
+   "recorded": false,
+   "declared": [],
+   "refused": []
+  },
+  "held_load": [],
+  "interface_case": [],
+  "cell_thick": [],
+  "cases": 8,
+  "supports": 2,
+  "fails": [
+   "drawn_share: drawn solid is 35% of the part volume (limit 30 %). Attachments only: pads, collars, seats. Remove the drawn blocks and let the engine grow the body.",
+   "drawn_thin: a drawn body at [72.0, -72.0, -1.5] (985 mm3) is 2.5 mm across its smallest extent (limit 2.5): a plate or sliver the gate's 2 mm erosion leaves no core (a 2 mm tape land, a collar sheared by a keep-out). Thicken it, move it out of the cut, or declare it thin_ok."
+  ],
+  "room_full": {
+   "worst": 0.096,
+   "worst_case": "corner hit 35 g on UB7 alone, dir (+0.94 +0.00 -0.34)",
+   "worst_at": [
+    74.7,
+    -78.0,
+    2.3
+   ],
+   "budget_share": 0.112,
+   "thinned": 0.86,
+   "max_worst": 0.5,
+   "fin_cells": 397,
+   "worst_in_fin": true,
+   "fin": {
+    "cells": 52,
+    "lo": [
+     62.1,
+     -83.4,
+     -0.7
+    ],
+    "hi": [
+     81.3,
+     -76.2,
+     7.7
+    ]
+   }
+  }
+ },
+ "fmm_path": "scipy_edt_fallback",
+ "factor": "splu (scipy; pypardiso not installed)",
+ "setup_hash": "cc56065fefac",
+ "pass_": "pass6",
+ "print_build_axis": "+z (print frame)",
+ "print_down_drone": [
+  0.0,
+  0.0,
+  1.0
+ ],
+ "R_drone_to_print": [
+  [
+   1.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   -1.0
+  ]
+ ],
+ "total_s": 2439
+}

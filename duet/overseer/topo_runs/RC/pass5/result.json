@@ -1,0 +1,743 @@
+{
+ "name": "RC",
+ "engine": "duet/topo v2",
+ "status": "early_fail",
+ "solid_ok": false,
+ "strength": {
+  "rows": [
+   {
+    "case": "landing tilt30 az0 on XB7 [x2, limit 0.5]",
+    "cls": "crash",
+    "inlayer": 0.447,
+    "across": 0.322,
+    "at": [
+     18.3,
+     -2.2,
+     34.8
+    ]
+   },
+   {
+    "case": "landing tilt15 az0 on XB7 [x2, limit 0.5]",
+    "cls": "crash",
+    "inlayer": 0.312,
+    "across": 0.341,
+    "at": [
+     -11.7,
+     -3.8,
+     33.3
+    ]
+   },
+   {
+    "case": "landing tilt30 az225 on XB4 [x2, limit 0.5]",
+    "cls": "crash",
+    "inlayer": 0.574,
+    "across": 0.321,
+    "at": [
+     36.3,
+     -6.8,
+     34.8
+    ]
+   },
+   {
+    "case": "landing tilt30 az135 on XB2 [x2, limit 0.5]",
+    "cls": "crash",
+    "inlayer": 0.614,
+    "across": 0.37,
+    "at": [
+     36.3,
+     -6.8,
+     34.8
+    ]
+   },
+   {
+    "case": "landing flat on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4 [x2, limit 0.5]",
+    "cls": "crash",
+    "inlayer": 0.616,
+    "across": 0.519,
+    "at": [
+     -5.7,
+     8.2,
+     36.3
+    ]
+   },
+   {
+    "case": "landing tilt15 az135 on XB2 [x2, limit 0.5]",
+    "cls": "crash",
+    "inlayer": 0.415,
+    "across": 0.415,
+    "at": [
+     -5.7,
+     8.2,
+     36.3
+    ]
+   },
+   {
+    "case": "landing tilt15 az225 on XB4 [x2, limit 0.5]",
+    "cls": "crash",
+    "inlayer": 0.26,
+    "across": 0.21,
+    "at": [
+     -2.7,
+     5.2,
+     28.8
+    ]
+   },
+   {
+    "case": "landing tilt30 az45 on XB0 [x2, limit 0.5]",
+    "cls": "crash",
+    "inlayer": 0.432,
+    "across": 0.231,
+    "at": [
+     -4.2,
+     8.2,
+     34.8
+    ]
+   },
+   {
+    "case": "hit wall -x on XB3-T3-RB-T4 [x1, limit 1]",
+    "cls": "crash",
+    "inlayer": 0.085,
+    "across": 0.066,
+    "at": [
+     -5.7,
+     8.2,
+     36.3
+    ]
+   },
+   {
+    "case": "hit wall +y on T1-T2-XB1 [x1, limit 1]",
+    "cls": "crash",
+    "inlayer": 0.057,
+    "across": 0.049,
+    "at": [
+     36.3,
+     -6.8,
+     34.8
+    ]
+   },
+   {
+    "case": "hit wall -y on T6-T5-XB5 [x1, limit 1]",
+    "cls": "crash",
+    "inlayer": 0.08,
+    "across": 0.057,
+    "at": [
+     10.8,
+     -11.2,
+     33.3
+    ]
+   },
+   {
+    "case": "handling 50 N at the middle of RC-T5 along its +z [x1, limit 1]",
+    "cls": "misuse",
+    "inlayer": 2.045,
+    "across": 2.352,
+    "at": [
+     -8.7,
+     -6.8,
+     31.8
+    ]
+   },
+   {
+    "case": "handling 50 N at the middle of RC-T5 along its -z [x1, limit 1]",
+    "cls": "misuse",
+    "inlayer": 2.045,
+    "across": 2.936,
+    "at": [
+     -5.7,
+     -8.2,
+     37.8
+    ]
+   },
+   {
+    "case": "handling 50 N at the middle of RC-T2 along its +z [x1, limit 1]",
+    "cls": "misuse",
+    "inlayer": 2.637,
+    "across": 3.842,
+    "at": [
+     -7.2,
+     8.2,
+     33.3
+    ]
+   }
+  ],
+  "worst": 3.842,
+  "worst_case": "handling 50 N at the middle of RC-T2 along its +z [x1, limit 1]",
+  "worst_at": [
+   -7.2,
+   8.2,
+   33.3
+  ],
+  "ok": true,
+  "beta": 4.0,
+  "iteration": 15,
+  "max_worst": 1.0,
+  "k": 3.0
+ },
+ "early": {
+  "rows": [
+   {
+    "case": "landing tilt30 az0 on XB7 [x2, limit 0.5]",
+    "cls": "crash",
+    "inlayer": 0.447,
+    "across": 0.322,
+    "at": [
+     18.3,
+     -2.2,
+     34.8
+    ]
+   },
+   {
+    "case": "landing tilt15 az0 on XB7 [x2, limit 0.5]",
+    "cls": "crash",
+    "inlayer": 0.312,
+    "across": 0.341,
+    "at": [
+     -11.7,
+     -3.8,
+     33.3
+    ]
+   },
+   {
+    "case": "landing tilt30 az225 on XB4 [x2, limit 0.5]",
+    "cls": "crash",
+    "inlayer": 0.574,
+    "across": 0.321,
+    "at": [
+     36.3,
+     -6.8,
+     34.8
+    ]
+   },
+   {
+    "case": "landing tilt30 az135 on XB2 [x2, limit 0.5]",
+    "cls": "crash",
+    "inlayer": 0.614,
+    "across": 0.37,
+    "at": [
+     36.3,
+     -6.8,
+     34.8
+    ]
+   },
+   {
+    "case": "landing flat on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4 [x2, limit 0.5]",
+    "cls": "crash",
+    "inlayer": 0.616,
+    "across": 0.519,
+    "at": [
+     -5.7,
+     8.2,
+     36.3
+    ]
+   },
+   {
+    "case": "landing tilt15 az135 on XB2 [x2, limit 0.5]",
+    "cls": "crash",
+    "inlayer": 0.415,
+    "across": 0.415,
+    "at": [
+     -5.7,
+     8.2,
+     36.3
+    ]
+   },
+   {
+    "case": "landing tilt15 az225 on XB4 [x2, limit 0.5]",
+    "cls": "crash",
+    "inlayer": 0.26,
+    "across": 0.21,
+    "at": [
+     -2.7,
+     5.2,
+     28.8
+    ]
+   },
+   {
+    "case": "landing tilt30 az45 on XB0 [x2, limit 0.5]",
+    "cls": "crash",
+    "inlayer": 0.432,
+    "across": 0.231,
+    "at": [
+     -4.2,
+     8.2,
+     34.8
+    ]
+   },
+   {
+    "case": "hit wall -x on XB3-T3-RB-T4 [x1, limit 1]",
+    "cls": "crash",
+    "inlayer": 0.085,
+    "across": 0.066,
+    "at": [
+     -5.7,
+     8.2,
+     36.3
+    ]
+   },
+   {
+    "case": "hit wall +y on T1-T2-XB1 [x1, limit 1]",
+    "cls": "crash",
+    "inlayer": 0.057,
+    "across": 0.049,
+    "at": [
+     36.3,
+     -6.8,
+     34.8
+    ]
+   },
+   {
+    "case": "hit wall -y on T6-T5-XB5 [x1, limit 1]",
+    "cls": "crash",
+    "inlayer": 0.08,
+    "across": 0.057,
+    "at": [
+     10.8,
+     -11.2,
+     33.3
+    ]
+   },
+   {
+    "case": "handling 50 N at the middle of RC-T5 along its +z [x1, limit 1]",
+    "cls": "misuse",
+    "inlayer": 2.045,
+    "across": 2.352,
+    "at": [
+     -8.7,
+     -6.8,
+     31.8
+    ]
+   },
+   {
+    "case": "handling 50 N at the middle of RC-T5 along its -z [x1, limit 1]",
+    "cls": "misuse",
+    "inlayer": 2.045,
+    "across": 2.936,
+    "at": [
+     -5.7,
+     -8.2,
+     37.8
+    ]
+   },
+   {
+    "case": "handling 50 N at the middle of RC-T2 along its +z [x1, limit 1]",
+    "cls": "misuse",
+    "inlayer": 2.637,
+    "across": 3.842,
+    "at": [
+     -7.2,
+     8.2,
+     33.3
+    ]
+   }
+  ],
+  "worst": 3.842,
+  "worst_case": "handling 50 N at the middle of RC-T2 along its +z [x1, limit 1]",
+  "worst_at": [
+   -7.2,
+   8.2,
+   33.3
+  ],
+  "ok": true,
+  "beta": 4.0,
+  "iteration": 15,
+  "max_worst": 1.0,
+  "k": 3.0
+ },
+ "mass_g": null,
+ "layout": {
+  "settings": {
+   "min_member_mm": 6.25,
+   "eta": [
+    0.75,
+    0.5,
+    0.25
+   ],
+   "betas": [
+    1,
+    2,
+    4,
+    8,
+    16,
+    32
+   ],
+   "penal": 3.0,
+   "emin": 1e-06,
+   "pmean": 6.0,
+   "tie_weight": 0.5,
+   "conn_ratio": 20.0,
+   "robust_gamma": 0.0,
+   "local_w": 0.0,
+   "smooth_cells": 0.6,
+   "tie_moments": true,
+   "tie_min_cells": 4,
+   "move": 0.1,
+   "min_stage": 6,
+   "max_stage": 15,
+   "grey_stop": 0.02,
+   "vol_gain": 0.3,
+   "geometric": false,
+   "geo_margin": 0.05,
+   "geo_beta": 16.0,
+   "geo_eps": 0.0,
+   "erosion": "masked",
+   "gate_ties": true,
+   "gate_thin_mm": 2.0,
+   "case_norm": "solid",
+   "held_ties": true,
+   "gate_member": true,
+   "collar_mm": 0.0,
+   "finish": "organic",
+   "skin_mm": 2.5,
+   "fillet_mm": 2.5,
+   "skin_round_mm": 1.0,
+   "reach_check": "raise",
+   "audit": "warn",
+   "auto_sym": true,
+   "near_sym": false,
+   "backend": "direct",
+   "early_beta": 4,
+   "early_k": 3.0,
+   "nominal_hold": true,
+   "hold_beta": 4.0,
+   "hold_proj_beta": 32.0,
+   "hold_tol": 0.05,
+   "hold_p": 8.0,
+   "hold_q": 3.0,
+   "hold_damp": 0.5,
+   "hold_floor": 0.5,
+   "hold_stiff": true,
+   "hold_eroded": true,
+   "hold_stage": 20,
+   "no_cavity": true,
+   "cavity_ratio": 5.0,
+   "cavity_ks": 0.0001,
+   "cavity_p": 8.0,
+   "cavity_on": 0.5,
+   "mg_tol": 1e-05,
+   "time_limit_s": 7200.0,
+   "mem_limit_gb": 14.0,
+   "build_pitch": 0.0,
+   "checkpoint_every": 10,
+   "export_pose": ""
+  },
+  "R_mm": 6.44256687412536,
+  "R_cells": 4.29504458275024,
+  "calibration": {
+   "rod": 0.9701102250255644,
+   "plate": 0.8809289894691206,
+   "erode": 0.26588526507976606,
+   "dilate": 0.2668852650798993,
+   "rod_input": 1.2608727148268373,
+   "plate_input": 0.8849130530977847
+  },
+  "volfrac": 0.17193575179132,
+  "nd": 13155,
+  "sym_axes": [],
+  "n_real": 14,
+  "n_ties": 0,
+  "backend": "direct",
+  "iterations": 15,
+  "stopped": "maxit",
+  "checks": [
+   {
+    "it": 15,
+    "beta": 4.0,
+    "worst": 3.842,
+    "worst_case": "handling 50 N at the middle of RC-T2 along its +z [x1, limit 1]"
+   }
+  ],
+  "hold": {
+   "started_it": 15,
+   "beta": 4.0,
+   "index": 3.842,
+   "ref_built": 3.352,
+   "cases": {
+    "landing tilt30 az0 on XB7 [x2, limit 0.5]": 0.447,
+    "landing tilt15 az0 on XB7 [x2, limit 0.5]": 0.341,
+    "landing tilt30 az225 on XB4 [x2, limit 0.5]": 0.574,
+    "landing tilt30 az135 on XB2 [x2, limit 0.5]": 0.614,
+    "landing flat on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4 [x2, limit 0.5]": 0.616,
+    "landing tilt15 az135 on XB2 [x2, limit 0.5]": 0.415,
+    "landing tilt15 az225 on XB4 [x2, limit 0.5]": 0.26,
+    "landing tilt30 az45 on XB0 [x2, limit 0.5]": 0.432,
+    "hit wall -x on XB3-T3-RB-T4 [x1, limit 1]": 0.085,
+    "hit wall +y on T1-T2-XB1 [x1, limit 1]": 0.057,
+    "hit wall -y on T6-T5-XB5 [x1, limit 1]": 0.08,
+    "handling 50 N at the middle of RC-T5 along its +z [x1, limit 1]": 2.352,
+    "handling 50 N at the middle of RC-T5 along its -z [x1, limit 1]": 2.936,
+    "handling 50 N at the middle of RC-T2 along its +z [x1, limit 1]": 3.842
+   }
+  },
+  "cavity": {
+   "last": 0.9766111129178247,
+   "ratio": 5.0,
+   "T0": 35.53558518631069,
+   "row": false
+  },
+  "formulation": "v2: real loads + connectivity row",
+  "conn_ratio": 20.0,
+  "conn_last": 19.942649257538456,
+  "conn_bodies": 4,
+  "conn_hub": 1,
+  "robust_gamma": null,
+  "robust_last": null,
+  "robust_cases": 0
+ },
+ "grid": {
+  "name": "RC",
+  "h": 1.5,
+  "shape": [
+   64,
+   48,
+   32
+  ],
+  "origin": [
+   -33.4046,
+   -36.0,
+   2.5986
+  ],
+  "cells": 98304,
+  "design": 12762,
+  "drawn": 2990,
+  "cases": [
+   "landing tilt30 az0 on XB7 [x2, limit 0.5]",
+   "landing tilt15 az0 on XB7 [x2, limit 0.5]",
+   "landing tilt30 az225 on XB4 [x2, limit 0.5]",
+   "landing tilt30 az135 on XB2 [x2, limit 0.5]",
+   "landing flat on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4 [x2, limit 0.5]",
+   "landing tilt15 az135 on XB2 [x2, limit 0.5]",
+   "landing tilt15 az225 on XB4 [x2, limit 0.5]",
+   "landing tilt30 az45 on XB0 [x2, limit 0.5]",
+   "hit wall -x on XB3-T3-RB-T4 [x1, limit 1]",
+   "hit wall +y on T1-T2-XB1 [x1, limit 1]",
+   "hit wall -y on T6-T5-XB5 [x1, limit 1]",
+   "handling 50 N at the middle of RC-T5 along its +z [x1, limit 1]",
+   "handling 50 N at the middle of RC-T5 along its -z [x1, limit 1]",
+   "handling 50 N at the middle of RC-T2 along its +z [x1, limit 1]"
+  ],
+  "supports": [
+   "default"
+  ]
+ },
+ "gen_cm3": 6.26,
+ "h": 1.5,
+ "audit": {
+  "solid_ok": [],
+  "drawn_share": 0.19,
+  "load_room": [],
+  "bodies": [
+   {
+    "id": 1,
+    "cells": 1438,
+    "inscribed_mm": 8.4,
+    "touches_cut": true,
+    "touches_support": false,
+    "loaded": true,
+    "room": 0.84,
+    "room_depth_mm": 67.5,
+    "at": [
+     -9.4,
+     0.0,
+     32.6
+    ],
+    "core_mm": 8.4,
+    "free_cells": 1438,
+    "share_of_drawn": 0.48,
+    "room_faces": [
+     "+x",
+     "-x",
+     "+y",
+     "-y",
+     "+z",
+     "-z"
+    ]
+   },
+   {
+    "id": 2,
+    "cells": 530,
+    "inscribed_mm": 2.7,
+    "touches_cut": true,
+    "touches_support": true,
+    "loaded": false,
+    "room": 0.86,
+    "room_depth_mm": 43.5,
+    "at": [
+     13.6,
+     0.0,
+     23.1
+    ],
+    "core_mm": 2.7,
+    "free_cells": 530
+   },
+   {
+    "id": 3,
+    "cells": 257,
+    "inscribed_mm": 2.7,
+    "touches_cut": true,
+    "touches_support": false,
+    "loaded": true,
+    "room": 0.89,
+    "room_depth_mm": 46.5,
+    "at": [
+     15.0,
+     -16.5,
+     37.3
+    ],
+    "core_mm": 1.5,
+    "free_cells": 257,
+    "room_faces": [
+     "+x",
+     "-x",
+     "+y",
+     "-y",
+     "-z"
+    ]
+   },
+   {
+    "id": 4,
+    "cells": 257,
+    "inscribed_mm": 2.7,
+    "touches_cut": true,
+    "touches_support": false,
+    "loaded": true,
+    "room": 0.88,
+    "room_depth_mm": 46.5,
+    "at": [
+     15.0,
+     16.5,
+     37.3
+    ],
+    "core_mm": 1.5,
+    "free_cells": 257,
+    "room_faces": [
+     "+x",
+     "-x",
+     "+y",
+     "-y",
+     "-z"
+    ]
+   },
+   {
+    "id": 5,
+    "cells": 508,
+    "inscribed_mm": 2.7,
+    "touches_cut": true,
+    "touches_support": false,
+    "loaded": true,
+    "room": 0.81,
+    "room_depth_mm": 72.0,
+    "at": [
+     44.0,
+     0.0,
+     34.7
+    ],
+    "core_mm": 1.5,
+    "free_cells": 508,
+    "room_faces": [
+     "-x"
+    ]
+   }
+  ],
+  "lone_posts": [
+   {
+    "id": 5,
+    "at": [
+     44.0,
+     0.0,
+     34.7
+    ],
+    "faces": [
+     "-x"
+    ]
+   }
+  ],
+  "envelope_waste": 0.0,
+  "plate": {
+   "L_mm": 81.0,
+   "W_mm": 57.0,
+   "H_mm": 39.0,
+   "fits": true
+  },
+  "drawn_thin": [],
+  "drawn_walls": [],
+  "bed": {
+   "build": "+z",
+   "drawn_mm2": 0.0,
+   "room_mm2": 0.3,
+   "min_mm2": null
+  },
+  "parity": [],
+  "paths": [],
+  "path_riders": [],
+  "neighbours": [],
+  "fit_sizes": {
+   "recorded": false,
+   "declared": [],
+   "refused": []
+  },
+  "held_load": [],
+  "interface_case": [],
+  "cell_thick": [],
+  "cases": 14,
+  "supports": 1,
+  "fails": [
+   "drawn_blocks: drawn body 1 at [-9.4, 0.0, 32.6] has a solid core 8 mm thick away from every hole and face (limit 8 mm): a drawn block, not an attachment. Delete it and open design room there instead.",
+   "lone_post: loaded drawn body 5 at [44.0, 0.0, 34.7] carries a fastener and has design room one member deep off only ['-x'] of its faces: a lone post on one root, which the screw's tightening and any push on what it holds bend at that neck (across the layers when it stands along the build). Open the room off a second face (behind the screw, along what it holds) or join it to its twin with a drawn collar round the body it holds."
+  ],
+  "room_full": {
+   "worst": 0.758,
+   "worst_case": "handling 50 N at the middle of RC-T5 along its +z [x1, limit 1]",
+   "worst_at": [
+    -13.2,
+    -17.2,
+    31.8
+   ],
+   "budget_share": 0.172,
+   "thinned": 4.41,
+   "max_worst": 1.0,
+   "fin_cells": 494,
+   "worst_in_fin": true,
+   "fin": {
+    "cells": 2,
+    "lo": [
+     -13.9,
+     -19.5,
+     29.6
+    ],
+    "hi": [
+     -10.9,
+     -18.0,
+     31.1
+    ]
+   }
+  }
+ },
+ "total_s": 111,
+ "fmm_path": "skfmm",
+ "factor": "pardiso",
+ "setup_hash": "90e6fc52d03f",
+ "pass_": "pass5",
+ "print_build_axis": "+z (print frame)",
+ "print_down_drone": [
+  0.0,
+  0.0,
+  -1.0
+ ],
+ "R_drone_to_print": [
+  [
+   1.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   1.0,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   1.0
+  ]
+ ]
+}

@@ -1,0 +1,29 @@
+{
+ "part": "T0",
+ "name": "node T0",
+ "pas": "pass1",
+ "smoke": true,
+ "h": 0.8,
+ "gen_cm3": 0.6,
+ "setup_hash": "7d7c9069ead3",
+ "fmm_path": "scipy_edt_fallback",
+ "factor": "splu (scipy; pypardiso not installed)",
+ "print_down_drone": [
+  0.3229,
+  0.5618,
+  -0.7617
+ ],
+ "status": "refused",
+ "fail": "SetupError: setup audit failed:\n  drawn_share: drawn solid is 52% of the part volume (limit 30 %). Attachments only: pads, collars, seats. Remove the drawn blocks and let the engine grow the body.\n  drawn_blocks: drawn body 1 at [130.4, 121.9, -97.3] has a solid core 8 mm thick away from every hole and face (limit 8 mm): a drawn block, not an attachment. Delete it and open design room there instead.",
+ "engine_solid_ok": false,
+ "mass_topo_g": null,
+ "mass_drawn_g": 3.96,
+ "worst_topo": null,
+ "worst_topo_case": null,
+ "worst_drawn": null,
+ "worst_drawn_case": null,
+ "total_s": 10,
+ "peak_gb": null,
+ "iterations": null,
+ "accepted": false
+}

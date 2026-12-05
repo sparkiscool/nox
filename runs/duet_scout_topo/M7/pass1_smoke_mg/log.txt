@@ -1,0 +1,127 @@
+M7: grid (32, 40, 32) h 0.8 = 40,960 cells; design 8,935 (4.6 cm3), drawn 2,688, void 29,337
+  support default: 524 cells, 791 nodes
+gen: drawn part 1289 mm3, interfaces 1376, room 4575 -> 0.46 cm3
+duet scout topo: M7 pass pass1 h 0.8 gen 0.46 cm3 fmm scipy_edt_fallback factor splu (scipy; pypardiso not installed) setup dba95529cadd
+drawn part on the same grid and cases: worst 0.061 in crash 35 g dir (+0.00 +0.00 -1.00) on UB3-UB1-UB5-UB7-UB6-UB4-UB2-UB0 (ok)
+=== M7: h 0.8, generated 0.46 cm3, min member 3.2 mm, cores 4
+M7: grid (32, 40, 32) h 0.8 = 40,960 cells; design 8,935 (4.6 cm3), drawn 2,688, void 29,337
+  support default: 524 cells, 791 nodes
+layout: min member 3.20 -> 6.25 mm so members survive the solid gate's 2.0 mm erosion round the drawn bodies
+audit: OK  drawn 23%, 1 drawn bodies, room ok
+M7: grid (16, 24, 16) h 1.6 = 6,144 cells; design 1,104 (4.5 cm3), drawn 312, void 4,728
+  support default: 64 cells, 130 nodes
+layout: organic finish: drawn bodies kept as 2.5 mm functional skins (1.28 cm3); 0.00 cm3 of drawn volume opened to the design
+layout: min member 6.25 mm (rods), plates 5.68 mm, filter radius 6.44 mm = 4.03 cells, erosion depth 1.71 mm; volfrac 0.102 of 1,104 design cells
+layout: WARNING nearly mirrored in y (1.3% of passive cells differ): no symmetry
+layout: WARNING nearly mirrored in z (1.3% of passive cells differ): no symmetry
+layout: 1 drawn bodies; anchored cores 22 cells, skins 290 cells (eroded with the design); eroded filter: masked
+layout: 8 load cases + 0 tie cases (0 bodies tied, 1 held by support 'default') + 0 gate ties + 0 held ties
+layout: 0 tie cases dropped; 0 drawn bodies held to body 1 by the connectivity row instead (limit 20.0 x the all-solid measure)
+fem: grid (16, 24, 16) = 6,144 elements, 5,967 active dofs; backend mg (direct estimate 0.0 GB, budget 11.8 GB)
+fem: multigrid 1 levels [(np.int64(16), np.int64(24), np.int64(16))], coarsest 21,675 dofs (direct)
+fem: WARNING the grid does not coarsen (odd sizes); pad it to a multiple of 2^k for multigrid
+audit: memory: estimated peak 0.8 GB (held 0.15, factor 0.5, warm 0.01, block 0.1, energies 0.0) for 8 cases on 5,967 active dofs (mg), limit 14 GB
+audit: memory: build from the envelope: estimated peak 0.2 GB (held 0.15, gate 0.03, mesh 0.0) for a 22.2 x 26.8 x 18.0 mm part (1 M gate cells at 0.25 mm; held + the larger of gate and mesh, one after the other), limit 14 GB
+cavity: no-sealed-void constraint on 1,416 cells (891 free nodes), T0 5.567
+memory: peak 0.2 GB after the first iteration (estimate 0.77 GB, limit 14 GB)
+it   1 beta    1 J  10.0000 vol 0.1636 (dil 0.1950 g +0.608) grey 70.7% ch 0.100 worst crash 35 g dir (+0.00 -1.00  2.15 cav 1.00 (off) cg 79 0.7s
+it   2 beta    1 J   1.7698 vol 0.1128 (dil 0.1359 g +0.121) grey 46.6% ch 0.002 worst corner hit 35 g on UB7 alone 0.388 cav 1.00 (off) cg 80 0.8s
+it   3 beta    1 J   1.5360 vol 0.1120 (dil 0.1349 g +0.112) grey 45.8% ch 0.000 worst crash 35 g dir (+0.00 +0.00  0.351 cav 1.00 (off) cg 61 0.6s
+it   4 beta    1 J   1.5360 vol 0.1120 (dil 0.1349 g +0.112) grey 45.8% ch 0.000 worst crash 35 g dir (+0.00 +0.00  0.351 cav 1.00 (off) cg 0 0.1s
+it   5 beta    1 J   1.5360 vol 0.1120 (dil 0.1349 g +0.112) grey 45.8% ch 0.000 worst crash 35 g dir (+0.00 +0.00  0.351 cav 1.00 (off) cg 0 0.1s
+it   6 beta    1 J   1.5360 vol 0.1120 (dil 0.1349 g +0.109) grey 45.8% ch 0.000 worst crash 35 g dir (+0.00 +0.00  0.351 cav 1.00 (off) cg 0 0.1s
+it   7 beta    1 J   1.5360 vol 0.1120 (dil 0.1349 g +0.109) grey 45.8% ch 0.000 worst crash 35 g dir (+0.00 +0.00  0.351 cav 1.00 (off) cg 0 0.1s
+it   8 beta    1 J   1.5360 vol 0.1120 (dil 0.1349 g +0.109) grey 45.8% ch 0.000 worst crash 35 g dir (+0.00 +0.00  0.351 cav 1.00 (off) cg 0 0.1s
+it   9 beta    1 J   1.5360 vol 0.1120 (dil 0.1349 g +0.109) grey 45.8% ch 0.000 worst crash 35 g dir (+0.00 +0.00  0.351 cav 1.00 (off) cg 0 0.1s
+it  10 beta    1 J   1.5360 vol 0.1120 (dil 0.1349 g +0.109) grey 45.8% ch 0.000 worst crash 35 g dir (+0.00 +0.00  0.351 cav 1.00 (off) cg 0 0.1s
+it  11 beta    1 J   1.5360 vol 0.1120 (dil 0.1349 g +0.106) grey 45.8% ch 0.000 worst crash 35 g dir (+0.00 +0.00  0.351 cav 1.00 (off) cg 0 0.1s
+it  12 beta    1 J   1.5360 vol 0.1120 (dil 0.1349 g +0.106) grey 45.8% ch 0.000 worst crash 35 g dir (+0.00 +0.00  0.351 cav 1.00 (off) cg 0 0.1s
+it  13 beta    1 J   1.5360 vol 0.1120 (dil 0.1349 g +0.106) grey 45.8% ch 0.000 worst crash 35 g dir (+0.00 +0.00  0.351 cav 1.00 (off) cg 0 0.1s
+it  14 beta    1 J   1.5360 vol 0.1120 (dil 0.1349 g +0.106) grey 45.8% ch 0.000 worst crash 35 g dir (+0.00 +0.00  0.351 cav 1.00 (off) cg 0 0.1s
+it  15 beta    1 J   1.5360 vol 0.1120 (dil 0.1349 g +0.106) grey 45.8% ch 0.000 worst crash 35 g dir (+0.00 +0.00  0.351 cav 1.00 (off) cg 0 0.1s
+it  16 beta    1 J   1.5360 vol 0.1120 (dil 0.1349 g +0.105) grey 45.8% ch 0.000 worst crash 35 g dir (+0.00 +0.00  0.351 cav 1.00 (off) cg 0 0.1s
+it  17 beta    1 J   1.5360 vol 0.1120 (dil 0.1349 g +0.105) grey 45.8% ch 0.000 worst crash 35 g dir (+0.00 +0.00  0.351 cav 1.00 (off) cg 0 0.1s
+it  18 beta    1 J   1.5360 vol 0.1120 (dil 0.1349 g +0.105) grey 45.8% ch 0.000 worst crash 35 g dir (+0.00 +0.00  0.351 cav 1.00 (off) cg 0 0.1s
+it  19 beta    1 J   1.5360 vol 0.1120 (dil 0.1349 g +0.105) grey 45.8% ch 0.000 worst crash 35 g dir (+0.00 +0.00  0.351 cav 1.00 (off) cg 0 0.1s
+it  20 beta    1 J   1.5360 vol 0.1120 (dil 0.1349 g +0.105) grey 45.8% ch 0.000 worst crash 35 g dir (+0.00 +0.00  0.351 cav 1.00 (off) cg 0 0.1s
+it  21 beta    1 J   1.5360 vol 0.1120 (dil 0.1349 g +0.104) grey 45.8% ch 0.000 worst crash 35 g dir (+0.00 +0.00  0.351 cav 1.00 (off) cg 0 0.1s
+it  22 beta    1 J   1.5360 vol 0.1120 (dil 0.1349 g +0.104) grey 45.8% ch 0.000 worst crash 35 g dir (+0.00 +0.00  0.351 cav 1.00 (off) cg 0 0.1s
+it  23 beta    1 J   1.5360 vol 0.1120 (dil 0.1349 g +0.104) grey 45.8% ch 0.000 worst crash 35 g dir (+0.00 +0.00  0.351 cav 1.00 (off) cg 0 0.1s
+it  24 beta    1 J   1.5360 vol 0.1120 (dil 0.1349 g +0.104) grey 45.8% ch 0.000 worst crash 35 g dir (+0.00 +0.00  0.351 cav 1.00 (off) cg 0 0.2s
+it  25 beta    1 J   1.5360 vol 0.1120 (dil 0.1349 g +0.104) grey 45.8% ch 0.000 worst crash 35 g dir (+0.00 +0.00  0.351 cav 1.00 (off) cg 0 0.1s
+layout: beta 1 done: eroded design 1 bodies, main 100.0%; drawn bodies outside the main body: 0
+it  26 beta    2 J   1.9021 vol 0.0875 (dil 0.1591 g -0.140) grey 33.3% ch 0.100 worst crash 35 g dir (+0.00 +0.00  0.432 cav 1.00 (off) cg 73 0.7s
+it  27 beta    2 J   8.5412 vol 0.0999 (dil 0.1790 g -0.032) grey 37.8% ch 0.100 worst crash 35 g dir (+0.00 -1.00  1.88 cav 1.00 (off) cg 64 0.6s
+it  28 beta    2 J   3.6099 vol 0.0918 (dil 0.1659 g -0.103) grey 34.7% ch 0.100 worst corner hit 35 g on UT0 alone 0.724 cav 1.00 (off) cg 66 0.7s
+it  29 beta    2 J   2.4991 vol 0.0896 (dil 0.1625 g -0.121) grey 34.1% ch 0.100 worst crash 35 g dir (+0.00 +0.00  0.527 cav 1.00 (off) cg 60 0.5s
+it  30 beta    2 J   1.8987 vol 0.0876 (dil 0.1592 g -0.139) grey 33.3% ch 0.100 worst crash 35 g dir (+0.00 +0.00  0.431 cav 1.00 (off) cg 67 0.6s
+it  31 beta    2 J   6.9500 vol 0.0975 (dil 0.1751 g -0.053) grey 36.7% ch 0.100 worst crash 35 g dir (+0.00 -1.00  1.51 cav 1.00 (off) cg 66 0.7s
+it  32 beta    2 J   2.7230 vol 0.0897 (dil 0.1627 g -0.120) grey 33.9% ch 0.100 worst crash 35 g dir (+0.58 +0.58  0.567 cav 1.00 (off) cg 68 0.6s
+it  33 beta    2 J   2.1518 vol 0.0891 (dil 0.1616 g -0.126) grey 33.7% ch 0.100 worst crash 35 g dir (+0.00 +0.00  0.472 cav 1.00 (off) cg 60 0.5s
+it  34 beta    2 J   1.8987 vol 0.0876 (dil 0.1592 g -0.139) grey 33.3% ch 0.100 worst crash 35 g dir (+0.00 +0.00  0.431 cav 1.00 (off) cg 65 0.7s
+it  35 beta    2 J   6.7112 vol 0.0970 (dil 0.1743 g -0.058) grey 36.4% ch 0.100 worst crash 35 g dir (+0.00 -1.00  1.46 cav 1.00 (off) cg 67 0.6s
+it  36 beta    2 J   2.3589 vol 0.0891 (dil 0.1618 g -0.122) grey 33.5% ch 0.100 worst crash 35 g dir (+0.00 +0.00  0.512 cav 1.00 (off) cg 69 0.6s
+it  37 beta    2 J   2.0135 vol 0.0886 (dil 0.1608 g -0.128) grey 33.5% ch 0.100 worst crash 35 g dir (+0.00 +0.00  0.451 cav 1.00 (off) cg 61 0.6s
+it  38 beta    2 J   1.8957 vol 0.0877 (dil 0.1594 g -0.135) grey 33.3% ch 0.100 worst crash 35 g dir (+0.00 +0.00  0.43 cav 1.00 (off) cg 63 0.7s
+it  39 beta    2 J   5.3305 vol 0.0943 (dil 0.1701 g -0.077) grey 35.3% ch 0.100 worst crash 35 g dir (+0.00 -1.00  1.12 cav 1.00 (off) cg 69 0.7s
+it  40 beta    2 J   2.0090 vol 0.0884 (dil 0.1606 g -0.129) grey 33.5% ch 0.100 worst crash 35 g dir (+0.00 +0.00  0.446 cav 1.00 (off) cg 70 0.6s
+it  41 beta    2 J   1.9197 vol 0.0881 (dil 0.1601 g -0.132) grey 33.4% ch 0.100 worst crash 35 g dir (+0.00 +0.00  0.433 cav 1.00 (off) cg 57 0.5s
+it  42 beta    2 J   1.8940 vol 0.0879 (dil 0.1597 g -0.134) grey 33.4% ch 0.100 worst crash 35 g dir (+0.00 +0.00  0.43 cav 1.00 (off) cg 56 0.6s
+it  43 beta    2 J   3.7343 vol 0.0918 (dil 0.1660 g -0.100) grey 34.1% ch 0.100 worst crash 35 g dir (+0.58 +0.58  0.758 cav 1.00 (off) cg 67 0.7s
+it  44 beta    2 J   1.8945 vol 0.0878 (dil 0.1595 g -0.135) grey 33.3% ch 0.094 worst crash 35 g dir (+0.00 +0.00  0.43 cav 1.00 (off) cg 69 0.7s
+it  45 beta    2 J   3.5372 vol 0.0915 (dil 0.1655 g -0.102) grey 34.3% ch 0.094 worst corner hit 35 g on UT0 alone 0.723 cav 1.00 (off) cg 69 0.7s
+it  46 beta    2 J   1.9184 vol 0.0883 (dil 0.1603 g -0.130) grey 33.4% ch 0.019 worst crash 35 g dir (+0.00 +0.00  0.432 cav 1.00 (off) cg 68 0.6s
+it  47 beta    2 J   1.8943 vol 0.0878 (dil 0.1595 g -0.135) grey 33.3% ch 0.071 worst crash 35 g dir (+0.00 +0.00  0.43 cav 1.00 (off) cg 58 0.7s
+it  48 beta    2 J   2.7060 vol 0.0903 (dil 0.1635 g -0.113) grey 34.1% ch 0.071 worst crash 35 g dir (+0.58 +0.58  0.556 cav 1.00 (off) cg 67 0.7s
+it  49 beta    2 J   1.9143 vol 0.0882 (dil 0.1602 g -0.131) grey 33.3% ch 0.014 worst crash 35 g dir (+0.00 +0.00  0.432 cav 1.00 (off) cg 67 0.7s
+it  50 beta    2 J   1.8943 vol 0.0878 (dil 0.1595 g -0.134) grey 33.3% ch 0.052 worst crash 35 g dir (+0.00 +0.00  0.43 cav 1.00 (off) cg 57 0.5s
+layout: beta 2 done: eroded design 1 bodies, main 100.0%; drawn bodies outside the main body: 0
+it  51 beta    4 J   3.3059 vol 0.0411 (dil 0.1881 g -0.384) grey  9.9% ch 0.100 worst crash 35 g dir (+0.00 +0.00  0.73 cav 1.00 (off) cg 65 0.6s
+it  52 beta    4 J   2.9857 vol 0.0569 (dil 0.2376 g -0.222) grey 16.9% ch 0.100 worst corner hit 35 g on UB7 alone 0.637 cav 1.00 (off) cg 59 0.6s
+it  53 beta    4 J   2.5685 vol 0.0491 (dil 0.2112 g -0.308) grey 14.3% ch 0.100 worst corner hit 35 g on UB7 alone 0.562 cav 1.00 (off) cg 54 0.5s
+it  54 beta    4 J   2.5039 vol 0.0611 (dil 0.2448 g -0.198) grey 18.2% ch 0.100 worst corner hit 35 g on UB7 alone 0.533 cav 1.00 (off) cg 53 0.6s
+it  55 beta    4 J   2.3669 vol 0.0518 (dil 0.2178 g -0.286) grey 15.4% ch 0.100 worst corner hit 35 g on UB7 alone 0.515 cav 1.00 (off) cg 53 0.6s
+it  56 beta    4 J   2.3379 vol 0.0622 (dil 0.2455 g -0.196) grey 19.3% ch 0.100 worst corner hit 35 g on UB7 alone 0.497 cav 1.00 (off) cg 52 0.6s
+it  57 beta    4 J   2.2287 vol 0.0542 (dil 0.2232 g -0.269) grey 16.9% ch 0.100 worst corner hit 35 g on UB7 alone 0.483 cav 1.00 (off) cg 50 0.5s
+it  58 beta    4 J   2.1685 vol 0.0609 (dil 0.2402 g -0.213) grey 19.4% ch 0.100 worst corner hit 35 g on UB7 alone 0.462 cav 1.00 (off) cg 51 0.5s
+it  59 beta    4 J   2.0943 vol 0.0574 (dil 0.2308 g -0.244) grey 18.3% ch 0.100 worst corner hit 35 g on UB7 alone 0.447 cav 1.00 (off) cg 46 0.4s
+it  60 beta    4 J   2.0407 vol 0.0595 (dil 0.2356 g -0.228) grey 19.3% ch 0.100 worst corner hit 35 g on UB7 alone 0.431 cav 1.01 (off) cg 46 0.5s
+it  61 beta    4 J   2.0027 vol 0.0591 (dil 0.2345 g -0.232) grey 19.5% ch 0.100 worst corner hit 35 g on UB7 alone 0.421 cav 1.01 (off) cg 42 0.4s
+it  62 beta    4 J   1.9953 vol 0.0597 (dil 0.2361 g -0.226) grey 19.5% ch 0.100 worst corner hit 35 g on UB7 alone 0.418 cav 1.01 (off) cg 40 0.3s
+it  63 beta    4 J   1.9893 vol 0.0591 (dil 0.2345 g -0.231) grey 19.4% ch 0.100 worst corner hit 35 g on UB7 alone 0.418 cav 1.00 (off) cg 41 0.4s
+it  64 beta    4 J   1.9837 vol 0.0595 (dil 0.2356 g -0.228) grey 19.4% ch 0.100 worst corner hit 35 g on UB7 alone 0.417 cav 1.01 (off) cg 40 0.3s
+it  65 beta    4 J   1.9808 vol 0.0595 (dil 0.2355 g -0.228) grey 19.5% ch 0.100 worst corner hit 35 g on UB7 alone 0.416 cav 1.01 (off) cg 40 0.4s
+it  66 beta    4 J   1.9797 vol 0.0596 (dil 0.2359 g -0.227) grey 19.4% ch 0.100 worst corner hit 35 g on UB7 alone 0.416 cav 1.01 (off) cg 38 0.4s
+it  67 beta    4 J   1.9789 vol 0.0595 (dil 0.2356 g -0.228) grey 19.3% ch 0.100 worst corner hit 35 g on UB7 alone 0.417 cav 1.00 (off) cg 37 0.4s
+it  68 beta    4 J   1.9784 vol 0.0596 (dil 0.2360 g -0.227) grey 19.3% ch 0.100 worst corner hit 35 g on UB7 alone 0.418 cav 1.00 (off) cg 37 0.4s
+it  69 beta    4 J   1.9782 vol 0.0592 (dil 0.2352 g -0.229) grey 19.3% ch 0.100 worst corner hit 35 g on UB7 alone 0.418 cav 1.00 (off) cg 37 0.4s
+it  70 beta    4 J   1.9782 vol 0.0599 (dil 0.2367 g -0.224) grey 19.3% ch 0.100 worst corner hit 35 g on UB7 alone 0.418 cav 1.01 (off) cg 39 0.5s
+it  71 beta    4 J   1.9781 vol 0.0592 (dil 0.2351 g -0.230) grey 19.3% ch 0.100 worst corner hit 35 g on UB7 alone 0.418 cav 1.00 (off) cg 40 0.4s
+it  72 beta    4 J   1.9778 vol 0.0597 (dil 0.2364 g -0.225) grey 19.3% ch 0.100 worst corner hit 35 g on UB7 alone 0.417 cav 1.00 (off) cg 39 0.4s
+it  73 beta    4 J   1.9776 vol 0.0593 (dil 0.2355 g -0.228) grey 19.3% ch 0.100 worst corner hit 35 g on UB7 alone 0.417 cav 1.00 (off) cg 38 0.5s
+it  74 beta    4 J   1.9773 vol 0.0596 (dil 0.2360 g -0.227) grey 19.3% ch 0.085 worst corner hit 35 g on UB7 alone 0.417 cav 1.00 (off) cg 36 0.4s
+it  75 beta    4 J   1.9771 vol 0.0596 (dil 0.2360 g -0.227) grey 19.3% ch 0.072 worst corner hit 35 g on UB7 alone 0.417 cav 1.00 (off) cg 29 0.3s
+layout: stopped (beta_stop) at it 75, beta 4, 31 s
+layout: beta 4 done: eroded design 1 bodies, main 100.0%; drawn bodies outside the main body: 0
+coarse stage done: 75 iterations, 36 s, peak 0.19406 GB
+M7: grid (32, 40, 32) h 0.8 = 40,960 cells; design 8,935 (4.6 cm3), drawn 2,688, void 29,337
+  support default: 524 cells, 791 nodes
+layout: organic finish: drawn bodies kept as 2.5 mm functional skins (1.38 cm3); 0.00 cm3 of drawn volume opened to the design
+layout: min member 6.25 mm (rods), plates 5.68 mm, filter radius 6.44 mm = 8.05 cells, erosion depth 1.71 mm; volfrac 0.101 of 8,935 design cells
+layout: WARNING nearly mirrored in y (2.4% of passive cells differ): no symmetry
+layout: WARNING nearly mirrored in z (2.4% of passive cells differ): no symmetry
+layout: 1 drawn bodies; anchored cores 120 cells, skins 2,568 cells (eroded with the design); eroded filter: masked
+layout: 8 load cases + 0 tie cases (0 bodies tied, 1 held by support 'default') + 0 gate ties + 0 held ties
+layout: 0 tie cases dropped; 0 drawn bodies held to body 1 by the connectivity row instead (limit 20.0 x the all-solid measure)
+layout: reachability OK: every drawn body can be joined by members of 6.25 mm
+fem: grid (32, 40, 32) = 40,960 elements, 41,730 active dofs; backend mg (direct estimate 0.3 GB, budget 11.8 GB)
+fem: multigrid 2 levels [(np.int64(32), np.int64(40), np.int64(32)), (np.int64(16), np.int64(20), np.int64(16))], coarsest 18,207 dofs (direct)
+audit: memory: estimated peak 1.4 GB (held 0.17, factor 0.52, warm 0.03, block 0.64, energies 0.01) for 8 cases on 41,730 active dofs (mg), limit 14 GB
+audit: memory: build from the envelope: estimated peak 0.2 GB (held 0.17, gate 0.03, mesh 0.0) for a 22.2 x 26.8 x 18.0 mm part (1 M gate cells at 0.25 mm; held + the larger of gate and mesh, one after the other), limit 14 GB
+cavity: no-sealed-void constraint on 11,623 cells (9,432 free nodes), T0 5.972
+audit: room_full 0.016 filled solid ('crash 35 g dir (+0.00 +0.00 -1.00) on UB3-UB1-UB5-UB7-UB6-UB4-UB2-UB0'), budget 10% of the room, uniformly thinned ~0.16
+layout: warm start from a (16, 24, 16) grid (h 1.6): mean x 0.065
+memory: peak 1.3 GB after the first iteration (estimate 1.38 GB, limit 14 GB)
+it   1 beta    4 J  10.0000 vol 0.0709 (dil 0.2647 g -0.123) grey 21.9% ch 0.100 worst crash 35 g dir (+0.00 +0.00  0.363 cav 1.07 (off) cg 45 13.2s
+it   2 beta    4 J   9.6587 vol 0.0686 (dil 0.2589 g -0.142) grey 21.2% ch 0.100 worst crash 35 g dir (+0.00 +0.00  0.356 cav 1.05 (off) cg 37 11.9s
+it   3 beta    4 J   9.4060 vol 0.0677 (dil 0.2561 g -0.151) grey 21.0% ch 0.100 worst crash 35 g dir (+0.00 +0.00  0.347 cav 1.06 (off) cg 35 10.6s

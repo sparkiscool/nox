@@ -1,0 +1,16 @@
+{
+ "variant": "drawn_Bx.cf",
+ "setup": "rq_drawn_Bx.cf",
+ "why": "drawn in PCTG-CF (v2 NODE_MAT, with T0, T2, T3, RB, RC and the twins): every case passes (handling was 1.695 at T1-B1's middle in PCTG), gate and 2.0 wall on print and mirror, the drone's landing v1 39.6 cm; 14.53 g at 1.28 g/cm3 (13.96 in PCTG). Grown x 1.0 / 1.6 on PCTG-CF failed the mirror's gate or wall; grown with the ring and spoke rods 22.5 deep passes at 13.29 (PCTG's density) but costs the drone +39 g",
+ "caption": "Overseer B1: passes as drawn, in PCTG-CF",
+ "runs": [
+  [
+   "rq_full26_Bx.cf_a100",
+   "grown x 1.0, PCTG-CF (mirror gate)"
+  ],
+  [
+   "rq_full26_Bx.cf.L_T1_T2.L_T1_B1.L_B1_T2.L_T7_T0.L_RC_T0.L_RC_T2.L_RC_T3.L_RC_RB_a100",
+   "grown x 1.0, PCTG-CF, ring and spokes 22.5 (passes, +39 g drone)"
+  ]
+ ]
+}

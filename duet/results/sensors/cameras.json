@@ -1,0 +1,112 @@
+{
+ "layouts": [
+  {
+   "name": "Your Overseer: two cameras beside the L2, 45 deg out, 10 down",
+   "short": "yours: 2 at 45 out",
+   "horizon": 49.2,
+   "band": 45.0,
+   "sphere": 27.2,
+   "gap": 181.5,
+   "n": 2,
+   "cost": "2 cameras, 30 g, about 2 W, 2 of the Pi 5's 4 USB ports",
+   "cams": [
+    [
+     45,
+     89.0,
+     false
+    ],
+    [
+     -45,
+     89.0,
+     false
+    ]
+   ],
+   "l2": 60
+  },
+  {
+   "name": "Duet before: two 30 deg out, a third inside the cage looking back 40 deg down",
+   "short": "Duet before",
+   "horizon": 41.2,
+   "band": 49.5,
+   "sphere": 36.9,
+   "gap": 211.5,
+   "n": 3,
+   "cost": "3 cameras, 45 g, about 3 W, 3 of the Pi 5's 4 USB ports",
+   "cams": [
+    [
+     30,
+     89.0,
+     false
+    ],
+    [
+     -30,
+     89.0,
+     false
+    ],
+    [
+     180,
+     89.0,
+     true
+    ]
+   ],
+   "l2": 60
+  },
+  {
+   "name": "Duet now: three spaced 120 deg (two 60 deg out beside the L2, one at the tail), all 10 down, all outside the cage",
+   "short": "Duet now: 3 at 120",
+   "horizon": 73.8,
+   "band": 67.7,
+   "sphere": 41.0,
+   "gap": 31.5,
+   "n": 3,
+   "cost": "3 cameras, 45 g, about 3 W, 3 of the Pi 5's 4 USB ports",
+   "cams": [
+    [
+     60,
+     89.0,
+     false
+    ],
+    [
+     -60,
+     89.0,
+     false
+    ],
+    [
+     180,
+     89.0,
+     false
+    ]
+   ],
+   "l2": 60
+  },
+  {
+   "name": "Three at 120 deg the other way round (one on the nose, two rear quarters)",
+   "short": "3 at 120, nose one",
+   "horizon": 73.8,
+   "band": 67.7,
+   "sphere": 41.0,
+   "gap": 31.5,
+   "n": 3,
+   "cost": "3 cameras, 45 g, about 3 W, 3 of the Pi 5's 4 USB ports",
+   "cams": [
+    [
+     0,
+     89.0,
+     false
+    ],
+    [
+     120,
+     89.0,
+     false
+    ],
+    [
+     -120,
+     89.0,
+     false
+    ]
+   ],
+   "l2": 60
+  }
+ ],
+ "recommendation": "Three cameras spaced 120 degrees: two 60 degrees out beside the L2 and one at the tail, all outside the cage. It sees 74 % of the horizon against 41 % for the Duet layout before and 49 % for yours, and its largest blind gap shrinks from 212 to 32 degrees. It is the same three cameras, grams, watts and ports as the Duet layout before; against your two it adds one camera, 15 g, about 1 W and one USB port. The 31 degree gap dead ahead is the L2's field, so nothing is blind in the direction it flies. Flipping it (one camera on the nose) covers the same share but puts that camera in the L2's field."
+}

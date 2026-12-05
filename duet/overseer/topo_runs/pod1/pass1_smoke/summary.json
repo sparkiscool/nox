@@ -1,0 +1,55 @@
+{
+ "part": "pod1",
+ "name": "motor pod 1",
+ "pas": "pass1",
+ "tag": "",
+ "gen_scale": 1.0,
+ "smoke": true,
+ "h": 2.15,
+ "backend": "direct",
+ "caps": {
+  "min_stage": 2,
+  "max_stage": 2,
+  "hold_stage": 2
+ },
+ "time_limit_s": 7200,
+ "gen_cm3": 7.05,
+ "setup_hash": "36ff7e845fb5",
+ "fmm_path": "scipy_edt_fallback",
+ "factor": "splu (scipy; pypardiso not installed)",
+ "print_down_drone": [
+  0.0,
+  0.0,
+  -1.0
+ ],
+ "status": "hold_released_fail",
+ "fail": "the hold was released for the gate and the part was built weaker than the checked design: 'landing tilt20 az225 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4: 114.8 cm (spring capacity: velcro pack: up the two st' built 0.41, 1.12x its beta-4 0.36 (limit 0.38) and 2 more case(s); over 1.05x is a FAIL: raise gen_cm3 or open the room so the budget buys the strength and the joints",
+ "engine_solid_ok": false,
+ "mass_drawn_g": 20.06,
+ "mass_engine_g": 22.67,
+ "worst_topo": 0.783,
+ "worst_topo_case": "landing one foot XB7 tilt 30: 56.3 cm (spring capacity: velcro pack: up the two strap )",
+ "worst_drawn": 0.736,
+ "worst_drawn_case": "landing one foot XB7 tilt 30: 56.3 cm (spring capacity: velcro pack: up the two strap )",
+ "total_s": 815,
+ "peak_gb": 1.932448,
+ "peak_rss_gb": 1.83,
+ "iterations": 0,
+ "gate": {
+  "gate": {
+   "ok": false,
+   "line": "/home/user/nox/.claude/worktrees/agent-a48e6d52963615620/duet/overseer/topo_runs/pod1/pass1_smoke/pod1.stl FAIL {'bodies_plain': 2, 'bodies_eroded': 2, 'eroded_volumes_mm3': [11149.2, 199.8], 'necks': [{'neck_under_mm': 1.8, 'blob_thick_mm': 3.9, 'joint_mm2': 0.0, 'blob_mm3': 199.8, 'at': [136.4, 112.3, -42.9]}], 'drawn_not_in_main': [], 'thin_walls': [{'kind': 'wall', 'thick_mm': 1.12, 'core_mm3': 2.42, 'at': [138.7, 139.1, -52.9], 'span': [2.3, 1.1, 0.1]}], 'acute_edges': 4, 'ok': False}"
+  },
+  "wall2": {
+   "ok": false,
+   "line": "/home/user/nox/.claude/worktrees/agent-a48e6d52963615620/duet/overseer/topo_runs/pod1/pass1_smoke/pod1.stl FAIL {'bodies_plain': 2, 'bodies_eroded': 3, 'eroded_volumes_mm3': [10179.7, 143.6, 3.5], 'necks': [{'neck_under_mm': 1.8, 'blob_thick_mm': 3.9, 'joint_mm2': 0.0, 'blob_mm3': 199.8, 'at': [136.4, 112.3, -42.9]}], 'drawn_not_in_main': [], 'thin_walls': [{'kind': 'wall', 'thick_mm': 1.12, 'core_mm3': 3.05, 'at': [138.8, 139.2, -53.0], 'span': [2.4, 1.2, 0.1]}], 'acute_edges': 5, 'ok': False}"
+  }
+ },
+ "print_extent_mm": [
+  57.6,
+  65.7,
+  37.0
+ ],
+ "mass_topo_g": 22.3,
+ "accepted": false
+}

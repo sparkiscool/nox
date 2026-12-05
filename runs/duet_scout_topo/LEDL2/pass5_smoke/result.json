@@ -1,0 +1,547 @@
+{
+ "name": "LEDL2",
+ "engine": "noxen d9773ad topo v2 (duet/topo copy)",
+ "solid_ok": true,
+ "solid": {
+  "bodies_plain": 1,
+  "specks_plain": 0,
+  "bodies_eroded": 1,
+  "eroded_volumes_mm3": [
+   583.9
+  ],
+  "sealed_voids": [],
+  "inner_shells": [],
+  "necks": [],
+  "drawn_not_in_main": [],
+  "thin_walls": [],
+  "thin_allowed": [],
+  "acute_edges": 0,
+  "ok": true
+ },
+ "function_check": {
+  "skin_mm3": 715.5,
+  "skin_missing_mm3": 0.0,
+  "in_cuts_mm3": 0.0,
+  "outside_env_mm3": 0.0,
+  "ok": true
+ },
+ "strength": {
+  "rows": [
+   {
+    "case": "crash 35 g +x: the LED on its clip",
+    "cls": "crash",
+    "inlayer": 0.022,
+    "across": 0.025,
+    "at": [
+     23.6,
+     57.1,
+     147.1
+    ]
+   },
+   {
+    "case": "crash 35 g -x: the LED on its clip",
+    "cls": "crash",
+    "inlayer": 0.022,
+    "across": 0.019,
+    "at": [
+     22.8,
+     61.1,
+     151.9
+    ]
+   },
+   {
+    "case": "crash 35 g +y: the LED on its clip",
+    "cls": "crash",
+    "inlayer": 0.022,
+    "across": 0.023,
+    "at": [
+     26.0,
+     54.7,
+     149.5
+    ]
+   },
+   {
+    "case": "crash 35 g -y: the LED on its clip",
+    "cls": "crash",
+    "inlayer": 0.022,
+    "across": 0.015,
+    "at": [
+     26.0,
+     54.7,
+     149.5
+    ]
+   },
+   {
+    "case": "crash 35 g +z: the LED on its clip",
+    "cls": "crash",
+    "inlayer": 0.017,
+    "across": 0.013,
+    "at": [
+     22.0,
+     59.5,
+     148.7
+    ]
+   },
+   {
+    "case": "crash 35 g -z: the LED on its clip",
+    "cls": "crash",
+    "inlayer": 0.017,
+    "across": 0.02,
+    "at": [
+     22.8,
+     59.5,
+     147.9
+    ]
+   },
+   {
+    "case": "lead snag 10 N along -x",
+    "cls": "misuse",
+    "inlayer": 0.221,
+    "across": 0.192,
+    "at": [
+     22.8,
+     61.1,
+     151.9
+    ]
+   }
+  ],
+  "worst": 0.221,
+  "worst_case": "lead snag 10 N along -x",
+  "worst_at": [
+   22.8,
+   61.1,
+   151.9
+  ],
+  "ok": true
+ },
+ "mass_g": 2.03,
+ "watertight": true,
+ "export": {
+  "faces_in": 18496,
+  "degenerate": 0,
+  "folded": 0,
+  "caps_split": 0,
+  "pinch_vertices": 0,
+  "caps_left": 0,
+  "dropped_shells": [],
+  "n_dropped_shells": 0,
+  "bodies": 1,
+  "open_kept": [],
+  "faces": 18496,
+  "boundary_edges": 0,
+  "nonmanifold_edges": 0,
+  "watertight": true,
+  "simplified": true,
+  "first_pass": {
+   "degenerate": 14,
+   "folded": 0,
+   "caps_split": 2,
+   "caps_left": 0,
+   "watertight": true,
+   "faces": 37092,
+   "n_dropped_shells": 0,
+   "dropped_shells": []
+  },
+  "volume_mm3": 1650.6,
+  "exact_mm3": 1650.6
+ },
+ "bodies": {
+  "bodies_raw": 1,
+  "dropped_specks_mm3": [],
+  "cavities_mm3": [],
+  "bodies": 1
+ },
+ "volume_mm3": 1650.6,
+ "drawn_g": 2.07,
+ "export_cleanup": {
+  "pitch": 0.25,
+  "erode_mm": 0.9,
+  "core_limit_mm3": 10.0,
+  "specks_mm3": [],
+  "slivers": [],
+  "kept_walls": [],
+  "removed_mm3": 0.0,
+  "posed": "bed_mirror",
+  "rounds": 1,
+  "z_shift": -140.1999969482422
+ },
+ "memory_build": [
+  {
+   "estimate_gb": 0.56,
+   "parts": {
+    "held": 0.24,
+    "gate": 0.02,
+    "mesh": 0.32
+   },
+   "limit_gb": 14.0,
+   "gate_cells": 551950,
+   "bounds_mm": [
+    22.5,
+    19.6,
+    16.3
+   ],
+   "faces": 57252,
+   "when": "before the export cleanup",
+   "cleanup_gb": 0.34,
+   "measured_gb": 0.34
+  },
+  {
+   "estimate_gb": 0.27,
+   "parts": {
+    "held": 0.25,
+    "gate": 0.02,
+    "mesh": 0.0
+   },
+   "limit_gb": 14.0,
+   "gate_cells": 551950,
+   "bounds_mm": [
+    22.5,
+    19.6,
+    16.3
+   ],
+   "faces": 0,
+   "when": "before the solid check",
+   "measured_gb": 0.31
+  }
+ ],
+ "stl": "LEDL2.stl",
+ "view_stl": "LEDL2_view.stl",
+ "view_faces": 18496,
+ "preview": null,
+ "layout": {
+  "settings": {
+   "min_member_mm": 6.25,
+   "eta": [
+    0.75,
+    0.5,
+    0.25
+   ],
+   "betas": [
+    1,
+    2,
+    4,
+    8,
+    16,
+    32
+   ],
+   "penal": 3.0,
+   "emin": 1e-06,
+   "pmean": 6.0,
+   "tie_weight": 0.5,
+   "conn_ratio": 20.0,
+   "robust_gamma": 0.0,
+   "local_w": 0.0,
+   "smooth_cells": 0.6,
+   "tie_moments": true,
+   "tie_min_cells": 4,
+   "move": 0.1,
+   "min_stage": 2,
+   "max_stage": 2,
+   "grey_stop": 0.02,
+   "vol_gain": 0.3,
+   "geometric": false,
+   "geo_margin": 0.05,
+   "geo_beta": 16.0,
+   "geo_eps": 0.0,
+   "erosion": "masked",
+   "gate_ties": true,
+   "gate_thin_mm": 2.0,
+   "case_norm": "solid",
+   "held_ties": true,
+   "gate_member": true,
+   "collar_mm": 0.0,
+   "finish": "organic",
+   "skin_mm": 2.8,
+   "fillet_mm": 2.5,
+   "skin_round_mm": 1.0,
+   "reach_check": "raise",
+   "audit": "warn",
+   "auto_sym": true,
+   "near_sym": false,
+   "backend": "direct",
+   "early_beta": 0,
+   "early_k": 3.0,
+   "nominal_hold": true,
+   "hold_beta": 4.0,
+   "hold_proj_beta": 32.0,
+   "hold_tol": 0.05,
+   "hold_p": 8.0,
+   "hold_q": 3.0,
+   "hold_damp": 0.5,
+   "hold_floor": 0.5,
+   "hold_stiff": true,
+   "hold_eroded": true,
+   "hold_stage": 2,
+   "no_cavity": true,
+   "cavity_ratio": 5.0,
+   "cavity_ks": 0.0001,
+   "cavity_p": 8.0,
+   "cavity_on": 0.5,
+   "mg_tol": 1e-05,
+   "time_limit_s": 14400,
+   "mem_limit_gb": 14.0,
+   "build_pitch": 0.0,
+   "checkpoint_every": 10,
+   "export_pose": "bed_mirror"
+  },
+  "R_mm": 6.44256687412536,
+  "R_cells": 8.053208592656699,
+  "calibration": {
+   "rod": 0.9701102250255644,
+   "plate": 0.8809289894691206,
+   "erode": 0.26588526507976606,
+   "dilate": 0.2668852650798993,
+   "rod_input": 1.2608727148268373,
+   "plate_input": 0.8849130530977847
+  },
+  "volfrac": 0.03996845156889494,
+  "nd": 7330,
+  "sym_axes": [],
+  "n_real": 7,
+  "n_ties": 0,
+  "backend": "direct",
+  "iterations": 8,
+  "stopped": "grey",
+  "checks": [
+   {
+    "it": 2,
+    "beta": 4.0,
+    "worst": 0.351,
+    "worst_case": "lead snag 10 N along -x"
+   },
+   {
+    "it": 4,
+    "beta": 8.0,
+    "worst": 0.379,
+    "worst_case": "lead snag 10 N along -x"
+   },
+   {
+    "it": 6,
+    "beta": 16.0,
+    "worst": 0.379,
+    "worst_case": "lead snag 10 N along -x"
+   }
+  ],
+  "hold": {
+   "started_it": 2,
+   "beta": 4.0,
+   "index": 0.351,
+   "ref_built": 0.369,
+   "cases": {
+    "crash 35 g +x: the LED on its clip": 0.049,
+    "crash 35 g -x: the LED on its clip": 0.036,
+    "crash 35 g +y: the LED on its clip": 0.033,
+    "crash 35 g -y: the LED on its clip": 0.023,
+    "crash 35 g +z: the LED on its clip": 0.026,
+    "crash 35 g -z: the LED on its clip": 0.031,
+    "lead snag 10 N along -x": 0.351
+   }
+  },
+  "cavity": {
+   "last": 1.087514585196425,
+   "ratio": 5.0,
+   "T0": 6.3248624307938845,
+   "row": false
+  },
+  "formulation": "v2: real loads + connectivity row",
+  "conn_ratio": 20.0,
+  "conn_last": null,
+  "conn_bodies": 0,
+  "conn_hub": 1,
+  "robust_gamma": null,
+  "robust_last": null,
+  "robust_cases": 0
+ },
+ "grid": {
+  "name": "LEDL2",
+  "h": 0.8,
+  "shape": [
+   40,
+   40,
+   32
+  ],
+  "origin": [
+   11.2074,
+   44.7408,
+   137.0626
+  ],
+  "cells": 51200,
+  "design": 7330,
+  "drawn": 3265,
+  "cases": [
+   "crash 35 g +x: the LED on its clip",
+   "crash 35 g -x: the LED on its clip",
+   "crash 35 g +y: the LED on its clip",
+   "crash 35 g -y: the LED on its clip",
+   "crash 35 g +z: the LED on its clip",
+   "crash 35 g -z: the LED on its clip",
+   "lead snag 10 N along -x"
+  ],
+  "supports": [
+   "default"
+  ]
+ },
+ "build_s": 12.0,
+ "layout_s": 402,
+ "peak_gb": 1.190536,
+ "memory": {
+  "estimate_gb": 0.89,
+  "parts": {
+   "held": 0.29,
+   "factor": 0.24,
+   "assembly": 0.1,
+   "block": 0.23,
+   "energies": 0.02
+  },
+  "limit_gb": 14.0,
+  "cases": 7,
+  "active_dofs": 39987,
+  "backend": "direct",
+  "block": 64,
+  "build": {
+   "estimate_gb": 0.33,
+   "parts": {
+    "held": 0.29,
+    "gate": 0.04,
+    "mesh": 0.0
+   },
+   "limit_gb": 14.0,
+   "gate_cells": 1041810,
+   "bounds_mm": [
+    29.2,
+    25.1,
+    19.3
+   ],
+   "faces": 0,
+   "when": "from the envelope"
+  },
+  "peak_it1_gb": 1.14
+ },
+ "early": null,
+ "field": {
+  "worst": 0.375,
+  "worst_case": "lead snag 10 N along -x",
+  "worst_at": [
+   26.0,
+   54.7,
+   152.7
+  ],
+  "beta": 32.0,
+  "iteration": 8
+ },
+ "gen_cm3": 0.15,
+ "h": 0.8,
+ "audit": {
+  "solid_ok": [],
+  "drawn_share": 0.308,
+  "load_room": [],
+  "bodies": [
+   {
+    "id": 1,
+    "cells": 3265,
+    "inscribed_mm": 2.8,
+    "touches_cut": true,
+    "touches_support": true,
+    "loaded": true,
+    "room": 0.67,
+    "room_depth_mm": 17.6,
+    "at": [
+     28.8,
+     60.7,
+     147.4
+    ],
+    "core_mm": 2.8,
+    "free_cells": 3265,
+    "share_of_drawn": 1.0
+   }
+  ],
+  "lone_posts": [],
+  "envelope_waste": 0.0,
+  "plate": {
+   "L_mm": 30.5,
+   "W_mm": 22.7,
+   "H_mm": 19.2,
+   "fits": true
+  },
+  "drawn_thin": [],
+  "drawn_walls": [],
+  "bed": {
+   "build": "+z",
+   "drawn_mm2": 113.2,
+   "room_mm2": 294.7,
+   "min_mm2": null
+  },
+  "parity": [],
+  "paths": [],
+  "path_riders": [],
+  "neighbours": [],
+  "fit_sizes": {
+   "recorded": false,
+   "declared": [],
+   "refused": []
+  },
+  "held_load": [],
+  "interface_case": [],
+  "cell_thick": [],
+  "cases": 7,
+  "supports": 1,
+  "fails": [
+   "drawn_share: drawn solid is 31% of the part volume (limit 30 %). Attachments only: pads, collars, seats. Remove the drawn blocks and let the engine grow the body."
+  ],
+  "room_full": {
+   "worst": 0.028,
+   "worst_case": "lead snag 10 N along -x",
+   "worst_at": [
+    24.4,
+    54.7,
+    149.5
+   ],
+   "budget_share": 0.04,
+   "thinned": 0.7,
+   "max_worst": 0.5,
+   "fin_cells": 69,
+   "worst_in_fin": true,
+   "fin": {
+    "cells": 9,
+    "lo": [
+     23.2,
+     54.3,
+     149.1
+    ],
+    "hi": [
+     26.4,
+     57.5,
+     151.5
+    ]
+   }
+  }
+ },
+ "fmm_path": "scipy_edt_fallback",
+ "factor": "splu (scipy; pypardiso not installed)",
+ "setup_hash": "aa087cb166e2",
+ "pass_": "pass5",
+ "print_build_axis": "+z (print frame)",
+ "print_down_drone": [
+  -1.0,
+  0.0,
+  0.0
+ ],
+ "R_drone_to_print": [
+  [
+   0.0,
+   0.0,
+   -1.0
+  ],
+  [
+   0.0,
+   1.0,
+   0.0
+  ],
+  [
+   1.0,
+   0.0,
+   0.0
+  ]
+ ],
+ "total_s": 414
+}

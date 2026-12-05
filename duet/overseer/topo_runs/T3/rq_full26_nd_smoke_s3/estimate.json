@@ -1,0 +1,36 @@
+{
+ "smoke": "duet/overseer/topo_runs/T3/rq_full26_nd_smoke_s3",
+ "h": 1.85,
+ "gen_cm3": 0.64,
+ "cases": 14,
+ "caps": {
+  "min_stage": 3,
+  "max_stage": 3,
+  "hold_stage": 3
+ },
+ "s_per_it_coarse_M": 1.2,
+ "s_per_it_fine_M": 215.75,
+ "layouts": [
+  {
+   "stop": "beta_stop",
+   "its": 55,
+   "beta": 4,
+   "s": 68
+  },
+  {
+   "stop": "grey",
+   "its": 12,
+   "beta": 32,
+   "s": 2343
+  }
+ ],
+ "build_s_M": 456,
+ "smoke_total_s_M": 2867,
+ "peak_gb_M": 0.979276,
+ "start_when_free_gb": 2.13,
+ "full_run_wall_s_E": [
+  4412,
+  8613
+ ],
+ "basis": "coarse 60 to 90 its, the run's grid 18 to 24 its (--budget 3,5,6), the smoke's build; high x 1.5 for a busy box"
+}

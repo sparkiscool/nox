@@ -1,0 +1,55 @@
+{
+ "part": "head",
+ "name": "head mount",
+ "pas": "pass1",
+ "tag": "light",
+ "gen_scale": 0.6,
+ "smoke": false,
+ "h": 2.5,
+ "backend": "direct",
+ "caps": {
+  "min_stage": 8,
+  "max_stage": 20,
+  "hold_stage": 20
+ },
+ "time_limit_s": 8580.0,
+ "gen_cm3": 6.06,
+ "setup_hash": "16ac7865b677",
+ "fmm_path": "scipy_edt_fallback",
+ "factor": "splu (scipy; pypardiso not installed)",
+ "print_down_drone": [
+  -0.0087,
+  0.9112,
+  -0.4119
+ ],
+ "status": null,
+ "fail": null,
+ "engine_solid_ok": false,
+ "mass_drawn_g": 42.35,
+ "mass_engine_g": 38.0,
+ "worst_topo": 5.969,
+ "worst_topo_case": "landing tilt20 az225 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4: 114.8 cm (spring capacity: velcro pack: up the two st",
+ "worst_drawn": 7.885,
+ "worst_drawn_case": "landing tilt20 az225 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4: 114.8 cm (spring capacity: velcro pack: up the two st",
+ "total_s": 914,
+ "peak_gb": 1.0011,
+ "peak_rss_gb": 3.71,
+ "iterations": 0,
+ "gate": {
+  "gate": {
+   "ok": false,
+   "line": "/home/user/nox/.claude/worktrees/agent-a48e6d52963615620/duet/overseer/topo_runs/head/pass1_light/head.stl FAIL {'bodies_plain': 4, 'bodies_eroded': 2, 'eroded_volumes_mm3': [14845.1, 269.4], 'necks': [{'neck_under_mm': 3.0, 'blob_thick_mm': 12.0, 'joint_mm2': 393.6, 'blob_mm3': 942.3, 'at': [188.9, -58.0, 13.1]}, {'neck_under_mm': 3.0, 'blob_thick_mm': 7.9, 'joint_mm2': 68.2, 'blob_mm3': 260.7, 'at': [236.8, 24.6, -15.0]}], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 1, 'ok': False}"
+  },
+  "wall2": {
+   "ok": false,
+   "line": "/home/user/nox/.claude/worktrees/agent-a48e6d52963615620/duet/overseer/topo_runs/head/pass1_light/head.stl FAIL {'bodies_plain': 4, 'bodies_eroded': 4, 'eroded_volumes_mm3': [12439.6, 147.4, 2.9, 1.0], 'necks': [{'neck_under_mm': 3.0, 'blob_thick_mm': 12.0, 'joint_mm2': 393.6, 'blob_mm3': 942.3, 'at': [188.9, -58.0, 13.1]}, {'neck_under_mm': 3.0, 'blob_thick_mm': 7.9, 'joint_mm2': 68.2, 'blob_mm3': 260.7, 'at': [236.8, 24.6, -15.0]}], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 10, 'ok': False}"
+  }
+ },
+ "print_extent_mm": [
+  72.4,
+  119.8,
+  120.0
+ ],
+ "mass_topo_g": 37.38,
+ "accepted": false
+}

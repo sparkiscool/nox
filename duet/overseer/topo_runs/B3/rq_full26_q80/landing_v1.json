@@ -1,0 +1,44 @@
+{
+ "drone": "overseer",
+ "part": "B3",
+ "rows": [
+  {
+   "label": "q80",
+   "node": "node B3",
+   "twin": null,
+   "run": "duet/overseer/topo_runs/B3/rq_full26_q80",
+   "mass_change_g": -1.11,
+   "mass_topo_g": 15.56,
+   "print_down": [
+    0.259,
+    0.0,
+    0.9659
+   ],
+   "worst_index": 0.514,
+   "worst_index_drawn": 0.53,
+   "print_down_test": true,
+   "sock_k_rod": null,
+   "sock_k_tube": null,
+   "sock_depths": [
+    "B2-B3:13.24",
+    "T3-B3:13.24",
+    "B3-T4:13.24",
+    "B3-B4:13.24",
+    "CMB-B3:13.24",
+    "KB+-B3:26.76",
+    "KB--B3:27.0"
+   ],
+   "model": "v1",
+   "rc": 0,
+   "s": 24,
+   "worst_cm": 37.2,
+   "worst_case": "corner hit 35 g on XB7 alone, dir (+0.93 -0.00 -0.37)",
+   "worst_fail": "moment_j: RC-T7",
+   "flat_cm": 93.8,
+   "mass_g": 2302.8,
+   "node_min_cm": null,
+   "node_min_req_cm": null
+  }
+ ],
+ "note": "landing.py (F) on the drone with the node and its twin at each run's mass and print direction; v1 today's model, v2 the pick (duet/LANDING_MODEL.md). node_min_cm: the lowest case whose failure names the node or its twin; node_min_req_cm the same without the corner hits"
+}

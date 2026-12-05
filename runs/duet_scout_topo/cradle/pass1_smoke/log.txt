@@ -1,0 +1,149 @@
+cradle: grid (40, 64, 40) h 0.8 = 102,400 cells; design 29,366 (15.0 cm3), drawn 4,030, void 69,004
+  support default: 672 cells, 1104 nodes
+gen: drawn part 2858 mm3, interfaces 2063, room 15035 -> 3.01 cm3
+duet scout topo: cradle pass pass1 h 0.8 gen 3.01 cm3 fmm scipy_edt_fallback factor splu (scipy; pypardiso not installed) setup 4695131081f3
+cradle: grid (40, 64, 40) h 0.8 = 102,400 cells; design 29,366 (15.0 cm3), drawn 4,030, void 69,004
+  support default: 672 cells, 1104 nodes
+cradle: grid (24, 40, 24) h 1.4 = 23,040 cells; design 5,497 (15.1 cm3), drawn 1,048, void 16,495
+  support default: 148 cells, 324 nodes
+gen: drawn part 2858 mm3, interfaces 2876, room 15084 -> 1.51 cm3
+duet scout topo: cradle pass pass1 h 1.4 gen 1.51 cm3 fmm scipy_edt_fallback factor splu (scipy; pypardiso not installed) setup 4695131081f3
+cradle: grid (24, 40, 24) h 1.4 = 23,040 cells; design 5,497 (15.1 cm3), drawn 1,048, void 16,495
+  support default: 148 cells, 324 nodes
+strength: worst index 0.06 in 'nod hard stop: SG90 stall 0.18 Nm into the stop + 6 g' at [12.9, -18.9, 120.6]
+drawn part on the same grid and cases: worst 0.059 in nod hard stop: SG90 stall 0.18 Nm into the stop + 6 g (ok)
+=== cradle: h 1.4, generated 1.51 cm3, min member 3.2 mm, cores 4
+cradle: grid (24, 40, 24) h 1.4 = 23,040 cells; design 5,497 (15.1 cm3), drawn 1,048, void 16,495
+  support default: 148 cells, 324 nodes
+layout: min member 3.20 -> 6.25 mm so members survive the solid gate's 2.0 mm erosion round the drawn bodies
+audit: FAIL drawn_thin: a drawn body at [8.0, -19.6, 117.5] (73 mm3) is 2.0 mm across its smallest extent (limit 2.5): a plate or sliver the gate's 2 mm erosion leaves no core (a 2 mm tape land, a collar sheared by a keep-out). Thicken it, move it out of the cut, or declare it thin_ok.
+audit: FAIL drawn_wall: a drawn body has a wall under 2 mm at [8.0, 19.6, 131.6] after its cuts (1.8 mm by the gate's rule, 146.5 mm3): the gate fails it wherever the engine leaves it exposed, and the cleanup may not cut drawn material (a 2.0 collar wall with 0.5 resin grooves is 1.5 at the grooves). Thicken the wall, shallow the cut, or declare it thin_ok.
+audit: FAIL cell_thick: 2 flat plates or walls are thicker in the grid than drawn, the worst 0.71 mm along y at [17.3, -23.1, 118.1] as 1.4 mm of cells over 196 mm2: the run reads 0.26 of the print's bending stress there. Draw it a whole number of cells thick (1.4 at this h) or move the grid so its cells round down; the model is never thicker than the print. 2.0 -> 2.8 along z at [17.1, -0.0, 124.1]
+cradle: grid (16, 24, 16) h 2.8 = 6,144 cells; design 564 (12.4 cm3), drawn 72, void 5,508
+  support default: no cell centre in the region at h 2.8; using the 42 cells it intersects (3 x 3 x 3 samples per cell)
+  support default: 42 cells, 119 nodes
+layout: organic finish: drawn bodies kept as 2.5 mm functional skins (1.58 cm3); 0.00 cm3 of drawn volume opened to the design
+layout: min member 6.25 mm (rods), plates 5.68 mm, filter radius 6.44 mm = 2.30 cells, erosion depth 1.71 mm; volfrac 0.122 of 564 design cells
+layout: WARNING nearly mirrored in x (0.9% of passive cells differ): no symmetry
+layout: WARNING nearly mirrored in y (0.5% of passive cells differ): no symmetry
+layout: WARNING nearly mirrored in z (6.8% of passive cells differ): no symmetry
+layout: 1 drawn bodies (72 cells), held solid in every realization; eroded filter: masked
+layout: 7 load cases + 0 tie cases (0 bodies tied, 1 held by support 'default') + 0 gate ties + 0 held ties
+layout: 0 tie cases dropped; 0 drawn bodies held to body 1 by the connectivity row instead (limit 20.0 x the all-solid measure)
+fem: grid (16, 24, 16) = 6,144 elements, 3,333 active dofs; backend direct (direct estimate 0.0 GB, budget 11.8 GB)
+audit: memory: estimated peak 0.2 GB (held 0.18, factor 0.01, assembly 0.01, block 0.03, energies 0.0) for 7 cases on 3,333 active dofs (direct), limit 14 GB
+audit: memory: build from the envelope: estimated peak 0.3 GB (held 0.18, gate 0.12, mesh 0.0) for a 30.0 x 47.2 x 30.0 mm part (3 M gate cells at 0.25 mm; held + the larger of gate and mesh, one after the other), limit 14 GB
+cavity: no-sealed-void constraint on 636 cells (265 free nodes), T0 6.164
+memory: peak 0.5 GB after the first iteration (estimate 0.22 GB, limit 14 GB)
+it   1 beta    1 J  10.0000 vol 0.1054 (dil 0.1277 g -0.136) grey 35.6% ch 0.100 worst crash 35 g +x: the camera on 9.63 cav 1.00 (off) 0.1s
+it   2 beta    1 J   9.5821 vol 0.1140 (dil 0.1365 g -0.076) grey 46.5% ch 0.100 worst crash 35 g +x: the camera on 9.23 cav 1.00 (off) 0.1s
+it   3 beta    1 J   8.7521 vol 0.1184 (dil 0.1405 g -0.049) grey 45.9% ch 0.100 worst crash 35 g +x: the camera on 8.43 cav 0.99 (off) 0.1s
+it   4 beta    1 J   7.6795 vol 0.1204 (dil 0.1416 g -0.041) grey 44.0% ch 0.100 worst crash 35 g +x: the camera on 7.38 cav 0.96 (off) 0.1s
+it   5 beta    1 J   6.6980 vol 0.1237 (dil 0.1442 g -0.024) grey 41.5% ch 0.100 worst crash 35 g +x: the camera on 6.42 cav 0.96 (off) 0.1s
+layout: no-cavity row on at it 6 (measure 4.69, limit 5.0)
+it   6 beta    1 J   5.9809 vol 0.1254 (dil 0.1451 g -0.006) grey 40.4% ch 0.100 worst crash 35 g +x: the camera on 5.7 cav 4.69 0.1s
+it   7 beta    1 J   5.5300 vol 0.1251 (dil 0.1442 g -0.013) grey 37.9% ch 0.100 worst crash 35 g +x: the camera on 5.24 cav 5.62 0.1s
+it   8 beta    1 J   5.0996 vol 0.1262 (dil 0.1445 g -0.010) grey 37.2% ch 0.100 worst crash 35 g +x: the camera on 4.8 cav 6.90 0.1s
+it   9 beta    1 J   4.7670 vol 0.1271 (dil 0.1448 g -0.008) grey 36.5% ch 0.100 worst crash 35 g +x: the camera on 4.44 cav 4.51 0.1s
+it  10 beta    1 J   4.5386 vol 0.1280 (dil 0.1452 g -0.005) grey 35.1% ch 0.100 worst crash 35 g +x: the camera on 4.2 cav 3.23 0.1s
+it  11 beta    1 J   4.4782 vol 0.1286 (dil 0.1456 g +0.014) grey 35.1% ch 0.100 worst crash 35 g +x: the camera on 4.13 cav 3.57 0.1s
+it  12 beta    1 J   4.4915 vol 0.1266 (dil 0.1435 g -0.001) grey 34.9% ch 0.100 worst crash 35 g +x: the camera on 4.15 cav 4.71 0.1s
+it  13 beta    1 J   4.4777 vol 0.1268 (dil 0.1436 g -0.001) grey 34.9% ch 0.100 worst crash 35 g +x: the camera on 4.13 cav 5.02 0.1s
+it  14 beta    1 J   4.4700 vol 0.1268 (dil 0.1436 g -0.000) grey 35.1% ch 0.100 worst crash 35 g +x: the camera on 4.13 cav 4.89 0.1s
+layout: beta 1 done: eroded design 1 bodies, main 100.0%; drawn bodies outside the main body: 0
+it  15 beta    2 J   4.9450 vol 0.1169 (dil 0.1681 g -0.042) grey 28.4% ch 0.100 worst crash 35 g +x: the camera on 4.64 cav 4.45 0.1s
+it  16 beta    2 J   4.8403 vol 0.1217 (dil 0.1742 g -0.007) grey 29.6% ch 0.100 worst crash 35 g +x: the camera on 4.53 cav 5.17 0.1s
+it  17 beta    2 J   4.8088 vol 0.1226 (dil 0.1752 g -0.002) grey 29.8% ch 0.067 worst crash 35 g +x: the camera on 4.5 cav 5.01 0.1s
+it  18 beta    2 J   4.7953 vol 0.1228 (dil 0.1753 g -0.001) grey 29.8% ch 0.059 worst crash 35 g +x: the camera on 4.48 cav 4.96 0.1s
+it  19 beta    2 J   4.7883 vol 0.1229 (dil 0.1754 g -0.000) grey 29.8% ch 0.064 worst crash 35 g +x: the camera on 4.48 cav 4.95 0.1s
+it  20 beta    2 J   4.7831 vol 0.1230 (dil 0.1754 g -0.000) grey 29.8% ch 0.076 worst crash 35 g +x: the camera on 4.47 cav 4.93 0.1s
+layout: beta 2 done: eroded design 1 bodies, main 100.0%; drawn bodies outside the main body: 0
+it  21 beta    4 J   5.4686 vol 0.1041 (dil 0.2075 g -0.147) grey 17.0% ch 0.100 worst crash 35 g +x: the camera on 5.19 cav 4.89 0.1s
+it  22 beta    4 J   5.3120 vol 0.1168 (dil 0.2351 g -0.033) grey 19.7% ch 0.100 worst crash 35 g +x: the camera on 5.03 cav 6.56 0.1s
+it  23 beta    4 J   5.1562 vol 0.1218 (dil 0.2382 g -0.021) grey 21.1% ch 0.100 worst crash 35 g +x: the camera on 4.87 cav 4.55 0.1s
+it  24 beta    4 J   5.0374 vol 0.1255 (dil 0.2406 g -0.010) grey 20.4% ch 0.100 worst crash 35 g +x: the camera on 4.74 cav 6.49 0.1s
+it  25 beta    4 J   4.9701 vol 0.1274 (dil 0.2420 g -0.005) grey 20.4% ch 0.100 worst crash 35 g +x: the camera on 4.67 cav 4.99 0.1s
+it  26 beta    4 J   4.9249 vol 0.1284 (dil 0.2425 g +0.012) grey 20.4% ch 0.100 worst crash 35 g +x: the camera on 4.62 cav 4.88 0.1s
+it  27 beta    4 J   4.9384 vol 0.1265 (dil 0.2391 g -0.002) grey 19.7% ch 0.100 worst crash 35 g +x: the camera on 4.64 cav 4.94 0.1s
+it  28 beta    4 J   4.9147 vol 0.1270 (dil 0.2394 g -0.001) grey 19.5% ch 0.100 worst crash 35 g +x: the camera on 4.61 cav 4.93 0.1s
+it  29 beta    4 J   4.9012 vol 0.1272 (dil 0.2395 g -0.001) grey 19.3% ch 0.100 worst crash 35 g +x: the camera on 4.6 cav 4.95 0.1s
+layout: stopped (beta_stop) at it 29, beta 4, 2 s
+layout: beta 4 done: eroded design 1 bodies, main 100.0%; drawn bodies outside the main body: 0
+coarse stage done: 29 iterations, 10 s, peak 0.51422 GB
+cradle: grid (24, 40, 24) h 1.4 = 23,040 cells; design 5,497 (15.1 cm3), drawn 1,048, void 16,495
+  support default: 148 cells, 324 nodes
+layout: organic finish: drawn bodies kept as 2.5 mm functional skins (2.88 cm3); 0.00 cm3 of drawn volume opened to the design
+layout: min member 6.25 mm (rods), plates 5.68 mm, filter radius 6.44 mm = 4.60 cells, erosion depth 1.71 mm; volfrac 0.100 of 5,497 design cells
+layout: WARNING nearly mirrored in x (2.7% of passive cells differ): no symmetry
+layout: WARNING nearly mirrored in y (1.2% of passive cells differ): no symmetry
+layout: 2 drawn bodies (1,048 cells), held solid in every realization; eroded filter: masked
+layout: 7 load cases + 0 tie cases (0 bodies tied, 2 held by support 'default') + 0 gate ties + 6 held ties
+layout: 6 tie cases dropped; 1 drawn bodies held to body 1 by the connectivity row instead (limit 20.0 x the all-solid measure)
+layout: reachability OK: every drawn body can be joined by members of 6.25 mm
+fem: grid (24, 40, 24) = 23,040 elements, 26,712 active dofs; backend direct (direct estimate 0.1 GB, budget 11.8 GB)
+audit: memory: estimated peak 0.6 GB (held 0.25, factor 0.14, assembly 0.07, block 0.12, energies 0.01) for 7 cases on 26,712 active dofs (direct), limit 14 GB
+audit: memory: build from the envelope: estimated peak 0.4 GB (held 0.25, gate 0.12, mesh 0.0) for a 30.0 x 47.2 x 30.0 mm part (3 M gate cells at 0.25 mm; held + the larger of gate and mesh, one after the other), limit 14 GB
+cavity: no-sealed-void constraint on 6,545 cells (4,426 free nodes), T0 8.727
+audit: room_full 0.009 filled solid ('nod hard stop: SG90 stall 0.18 Nm into the stop + 6 g'), budget 10% of the room, uniformly thinned ~0.09
+layout: warm start from a (16, 24, 16) grid (h 2.8): mean x 0.137
+connect: 1 drawn bodies must join the hub through material; 6,545 cells, 7,040 free nodes, T0 0.03693
+layout: connectivity 23.09 (limit 20.0); hottest body 2 at 23.09
+memory: peak 0.6 GB after the first iteration (estimate 0.59 GB, limit 14 GB)
+it   1 beta    4 J  10.0000 vol 0.1153 (dil 0.2421 g +0.151) grey 20.1% ch 0.100 worst nod hard stop: SG90 stall 0. 17.6 cav 1.79 (off) 3.6s
+it   2 beta    4 J   8.8095 vol 0.1087 (dil 0.2346 g +0.116) grey 19.6% ch 0.100 worst nod hard stop: SG90 stall 0. 15.5 cav 1.93 (off) 3.1s
+it   3 beta    4 J   8.8715 vol 0.1004 (dil 0.2251 g +0.070) grey 19.0% ch 0.100 worst nod hard stop: SG90 stall 0. 15.5 cav 1.82 (off) 3.2s
+layout: built hold from it 3 (beta 4, index 0.02): each of 7 real cases keeps its strength index on the design as built within 1.05 x its own here (at least 0.5 x the worst, 0.03), and its compliance as built and gate-eroded within that of its own
+layout: beta 4 done: eroded design 1 bodies, main 100.0%; drawn bodies outside the main body: 0
+it   4 beta    8 J  13.9244 vol 0.0715 (dil 0.2150 g -0.284) grey  7.5% ch 0.100 worst nod hard stop: SG90 stall 0. 24.6 hold s 1.013 c 1.047 e 0.982 conn 28.39 cav 2.48 (off) 10.0s
+it   5 beta    8 J   9.6371 vol 0.0823 (dil 0.2338 g -0.222) grey  8.6% ch 0.100 worst nod hard stop: SG90 stall 0. 16.9 hold s 0.881 c 0.989 e 0.908 conn 20.04 cav 2.29 (off) 10.4s
+layout: connectivity 14.83 (limit 20.0); hottest body 2 at 14.83
+it   6 beta    8 J   6.9209 vol 0.0937 (dil 0.2535 g -0.142) grey  9.5% ch 0.100 worst nod hard stop: SG90 stall 0. 11.9 hold s 0.744 c 0.962 e 0.786 conn 14.83 cav 2.29 (off) 9.3s
+layout: beta 8 done: eroded design 1 bodies, main 100.0%; drawn bodies outside the main body: 0
+it   7 beta   16 J   4.6297 vol 0.0994 (dil 0.2561 g -0.007) grey  4.7% ch 0.100 worst crash 35 g +x: the camera on 7.08 hold s 0.677 c 0.958 e 0.689 conn 9.49 cav 2.29 (off) 9.8s
+layout: no-cavity row on at it 8 (measure 2.66, limit 5.0)
+it   8 beta   16 J   4.1012 vol 0.1001 (dil 0.2531 g -0.019) grey  4.5% ch 0.100 worst crash 35 g +x: the camera on 6.54 hold s 0.686 c 0.980 e 0.650 conn 7.68 cav 2.66 9.3s
+it   9 beta   16 J   3.7722 vol 0.1026 (dil 0.2538 g -0.016) grey  4.4% ch 0.100 worst crash 35 g +x: the camera on 6.12 hold s 0.637 c 1.017 e 0.598 conn 6.20 cav 2.41 9.6s
+layout: beta 16 done: eroded design 1 bodies, main 100.0%; drawn bodies outside the main body: 0
+it  10 beta   32 J   3.4497 vol 0.1043 (dil 0.2494 g +0.042) grey  2.1% ch 0.100 worst crash 35 g +x: the camera on 5.66 hold s 0.633 c 1.042 e 0.566 conn 4.49 cav 2.17 9.6s
+layout: connectivity 4.47 (limit 20.0); hottest body 2 at 4.47
+it  11 beta   32 J   3.4774 vol 0.0985 (dil 0.2366 g -0.012) grey  1.7% ch 0.100 worst crash 35 g +x: the camera on 5.71 hold s 0.636 c 1.044 e 0.566 conn 4.47 cav 2.01 9.8s
+it  12 beta   32 J   3.4269 vol 0.1016 (dil 0.2368 g -0.011) grey  1.8% ch 0.100 worst crash 35 g +x: the camera on 5.63 hold s 0.633 c 1.045 e 0.558 conn 4.27 cav 2.33 9.1s
+layout: stopped (grey) at it 12, beta 32, 104 s
+layout: beta 32 done: eroded design 1 bodies, main 100.0%; drawn bodies outside the main body: 0
+layout done: 122 s, peak 0.587332 GB
+build: organic surface at pitch 0.280 mm (x5), skins 2.12 cm3, field 4.43 cm3, in env - cuts 3.92 cm3 (layout 4.46, level offset +1.500 mm), fillet 2.5 mm, rims 1.0 mm, mesh 84,448 faces, 11 s
+build: 3 shells, volumes [3938.1, -0.0, -0.0] mm3; dropped specks []; sealed cavities filled [0.0, 0.0] mm3
+audit: memory: build before the export cleanup: estimated peak 0.7 GB (held 0.23, gate 0.07, mesh 0.47) for a 28.7 x 44.7 x 17.0 mm part (2 M gate cells at 0.25 mm, 84,448 faces; held + the larger of gate and mesh, one after the other), limit 14 GB
+build: export cleanup: nothing to remove (2 s)
+build: export: 64,966 -> 64,966 faces, 0 degenerate + 0 folded faces dropped, 0 caps split (0 left), 0 shell(s) dropped [], 1 body(ies), watertight
+audit: memory: build before the export cleanup: measured peak 0.33 GB (estimate 0.7 GB)
+audit: memory: build before the solid check: estimated peak 0.3 GB (held 0.25, gate 0.07, mesh 0.0) for a 28.7 x 44.7 x 17.0 mm part (2 M gate cells at 0.25 mm; held + the larger of gate and mesh, one after the other), limit 14 GB
+audit: memory: build before the solid check: measured peak 0.34 GB (estimate 0.31 GB)
+solid check: FAIL {"bodies_plain": 1, "specks_plain": 0, "bodies_eroded": 1, "eroded_volumes_mm3": [2286.4], "sealed_voids": [], "inner_shells": [], "necks": [{"neck_under_mm": 2.4, "blob_thick_mm": 7.0, "joint_mm2": 0.0, "blob_mm3": 250.3, "at": [10.2, 17.9, 122.7]}, {"neck_under_mm": 3.0, "blob_thick_mm": 7.0, "joint_mm2": 0.0, "blob_mm3": 167.0, "at": [10.2, 17.9, 122.6]}], "drawn_not_in_main": [], "thin_walls": [], "thin_allowed": [], "acute_edges": 2, "ok": false}
+function check: {'skin_mm3': 294.8, 'skin_missing_mm3': 0.0, 'in_cuts_mm3': 0.0, 'outside_env_mm3': 0.0, 'ok': True}
+strength: worst index 0.04 in 'crash 35 g +x: the camera on the cradle' at [-1.1, -13.3, 120.6]
+render failed: No module named 'matplotlib'
+RESULT {"name": "cradle", "solid_ok": false, "mass_g": 4.84, "worst": 0.042, "function_ok": true, "bodies": 1}
+layout: built hold released at it 12: the solid check failed with the hold on (built index 0.042)
+it   1 beta   32 J   3.3548 vol 0.1051 (dil 0.2370 g +0.050) grey  2.0% ch 0.100 worst crash 35 g +x: the camera on 5.52 cav 2.13 3.4s
+it   2 beta   32 J   3.4065 vol 0.0985 (dil 0.2231 g -0.012) grey  1.9% ch 0.100 worst crash 35 g +x: the camera on 5.6 cav 2.07 3.6s
+it   3 beta   32 J   3.3341 vol 0.1022 (dil 0.2235 g -0.010) grey  1.7% ch 0.100 worst crash 35 g +x: the camera on 5.49 cav 2.10 3.2s
+layout: stopped (grey) at it 3, beta 32, 10 s
+layout: beta 32 done: eroded design 1 bodies, main 100.0%; drawn bodies outside the main body: 0
+layout done: 152 s, peak 0.610716 GB
+build: organic surface at pitch 0.280 mm (x5), skins 2.12 cm3, field 4.25 cm3, in env - cuts 3.74 cm3 (layout 4.46, level offset +1.500 mm), fillet 2.5 mm, rims 1.0 mm, mesh 81,640 faces, 13 s
+build: 4 shells, volumes [3260.8, 498.1, -0.0, -0.0] mm3; dropped specks []; sealed cavities filled [0.0, 0.0] mm3
+audit: memory: build before the export cleanup: estimated peak 0.7 GB (held 0.24, gate 0.07, mesh 0.46) for a 28.6 x 44.3 x 17.2 mm part (2 M gate cells at 0.25 mm, 81,640 faces; held + the larger of gate and mesh, one after the other), limit 14 GB
+build: export cleanup: nothing to remove (2 s)
+build: export: 62,098 -> 62,098 faces, 0 degenerate + 0 folded faces dropped, 0 caps split (0 left), 0 shell(s) dropped [], 2 body(ies), watertight
+audit: memory: build before the export cleanup: measured peak 0.34 GB (estimate 0.7 GB)
+audit: memory: build before the solid check: estimated peak 0.3 GB (held 0.26, gate 0.07, mesh 0.0) for a 28.6 x 44.3 x 17.2 mm part (2 M gate cells at 0.25 mm; held + the larger of gate and mesh, one after the other), limit 14 GB
+audit: memory: build before the solid check: measured peak 0.37 GB (estimate 0.32 GB)
+solid check: FAIL {"bodies_plain": 2, "specks_plain": 0, "bodies_eroded": 2, "eroded_volumes_mm3": [1953.3, 227.7], "sealed_voids": [], "inner_shells": [], "necks": [{"neck_under_mm": 1.8, "blob_thick_mm": 6.2, "joint_mm2": 0.0, "blob_mm3": 227.7, "at": [8.9, 18.5, 123.0]}, {"neck_under_mm": 2.4, "blob_thick_mm": 6.2, "joint_mm2": 0.0, "blob_mm3": 155.7, "at": [8.9, 18.5, 123.1]}, {"neck_under_mm": 3.0, "blob_thick_mm": 6.2, "joint_mm2": 0.0, "blob_mm3": 96.5, "at": [9.0, 18.5, 123.0]}], "drawn_not_in_main": [{"body": "0", "share": 0.723, "erode_mm": 0.9, "at": [8.6, 18.7, 123.3], "mm3": 165.22}, {"body": "0.0"
+function check: {'skin_mm3': 294.8, 'skin_missing_mm3': 0.0, 'in_cuts_mm3': -0.0, 'outside_env_mm3': 0.0, 'ok': True}
+strength: worst index 0.04 in 'crash 35 g +x: the camera on the cradle' at [-1.1, -13.3, 120.6]
+render failed: No module named 'matplotlib'
+RESULT {"name": "cradle", "solid_ok": false, "mass_g": 4.62, "worst": 0.043, "function_ok": true, "bodies": 2}
+STRENGTH FAIL: the hold was released for the gate and the part was built weaker than the checked design: 'crash 35 g +x: the camera on the cradle' built 0.04, 5.37x its beta-4 0.01 (limit 0.01) and 4 more case(s); over 1.05x is a FAIL: raise gen_cm3 or open the room so the budget buys the strength and the joints
+final field vs built: 0.01 on the layout's field -> 0.04 built (built / field 3.07)
+SUMMARY {"part": "cradle", "name": "camera cradle", "pas": "pass1", "smoke": true, "h": 1.4, "gen_cm3": 1.51, "setup_hash": "4695131081f3", "fmm_path": "scipy_edt_fallback", "factor": "splu (scipy; pypardiso not installed)", "print_down_drone": [-1.0, 0.0, 0.0], "status": "hold_released_fail", "fail": "the hold was released for the gate and the part was built weaker than the checked design: 'crash 35 g +x: the camera on the cradle' built 0.04, 5.37x its beta-4 0.01 (limit 0.01) and 4 more case(s); over 1.05x is a FAIL: raise gen_cm3 or open the room so the budget buys the strength and the joints", "engine_solid_ok": false, "mass_topo_g": 4.62, "mass_drawn_g": 3.46, "worst_topo": 0.043, "worst_topo_case": "crash 35 g +x: the camera on the cradle", "worst_drawn": 0.059, "worst_drawn_case": "nod hard stop: SG90 stall 0.18 Nm into the stop + 6 g", "total_s": 174, "peak_gb": 0.610716, "iterations": 0, "gate": {"gate": {"ok": false, "line": "/home/user/nox/.claude/worktrees/agent-a9433f4ae804edcb2/runs/duet_scout_topo/cradle/pass1_smoke/cradle.stl FAIL {'bodies_plain': 2, 'bodies_eroded': 2, 'eroded_volumes_mm3': [1953.3, 227.7], 'necks': [{'neck_under_mm': 1.8, 'blob_thick_mm': 6.2, 'joint_mm2': 0.0, 'blob_mm3': 227.7, 'at': [8.9, 18.5, 123.0]}, {'neck_under_mm': 2.4, 'blob_thick_mm': 6.2, 'joint_mm2': 0.0, 'blob_mm3': 155.7, 'at': [8.9, 18.5, 123.1]}, {'neck_under_mm': 3.0, 'blob_thick_mm': 6.2, 'joint_mm2': 0.0, 'blob_mm3': 96.5, 'at': [9.0, 18.5, 123.0]}], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 2, 'ok': Fals"}, "wall2": {"ok": false, "line": "/home/user/nox/.claude/worktrees/agent-a9433f4ae804edcb2/runs/duet_scout_topo/cradle/pass1_smoke/cradle.stl FAIL {'bodies_plain': 2, 'bodies_eroded': 2, 'eroded_volumes_mm3': [1699.9, 191.4], 'necks': [{'neck_under_mm': 1.8, 'blob_thick_mm': 6.2, 'joint_mm2': 0.0, 'blob_mm3': 227.7, 'at': [8.9, 18.5, 123.0]}, {'neck_under_mm': 2.4, 'blob_thick_mm': 6.2, 'joint_mm2': 0.0, 'blob_mm3': 155.7, 'at': [8.9, 18.5, 123.1]}, {'neck_under_mm': 3.0, 'blob_thick_mm': 6.2, 'joint_mm2': 0.0, 'blob_mm3': 96.5, 'at': [9.0, 18.5, 123.0]}], 'drawn_not_in_main': [], 'thin_walls': [{'kind': 'wall', 'thick_mm': 2."}}, "print_extent_mm": [28.6, 44.3, 17.2], "accepted": false}

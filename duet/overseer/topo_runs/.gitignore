@@ -1,0 +1,10 @@
+# checkpoints and fields stay on the box; a run's final meshes, log, summary and result are committed
+*.npz
+*.prev
+*_view.stl
+_*.err
+# one drone-pose and one print-pose mesh a run (the engine's own frame and the view copy repeat them); none for a smoke
+*.stl
+!*_drone.stl
+!*_print.stl
+**/*_smoke/*.stl

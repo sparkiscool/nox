@@ -1,0 +1,274 @@
+{
+ "note": "Step 15 (Spark 3 Dec): every carbon member's exposed length measured on the build before (duet/scout/rodspan.py, M); under the 33 mm break-even only the roof hub's two ties to the core, so the hub R0 prints as part of the core on two 8 x 8 printed bars. The rest under 50 mm stay carbon (kept, with why). Sizes and grams M (meshes), crash numbers E (frame model, print-layer rule on).",
+ "limit_mm": 33.0,
+ "considered_mm": 50.0,
+ "items": [
+  {
+   "rod": "R0-CR0",
+   "exposed_mm": 13.4,
+   "centre_mm": 43.9,
+   "merged_into": "core",
+   "carbon_g_removed": 0.28,
+   "ends": [
+    [
+     6.0,
+     0.0,
+     40.0
+    ],
+    [
+     28.0,
+     0.0,
+     2.0
+    ]
+   ],
+   "section_before": "c_struct",
+   "cut_mm_before": 34.7,
+   "now": "a drawn 8 x 8 PCTG bar (bar88) inside the core, 35.6 mm node to node, no sockets",
+   "bodies_before": [
+    "node R0",
+    "core"
+   ]
+  },
+  {
+   "rod": "R0-CR2",
+   "exposed_mm": 17.2,
+   "centre_mm": 49.7,
+   "merged_into": "core",
+   "carbon_g_removed": 0.31,
+   "ends": [
+    [
+     6.0,
+     0.0,
+     40.0
+    ],
+    [
+     -32.0,
+     0.0,
+     8.0
+    ]
+   ],
+   "section_before": "c_struct",
+   "cut_mm_before": 38.3,
+   "now": "a drawn 8 x 8 PCTG bar (bar88) inside the core, 47.2 mm node to node, no sockets",
+   "bodies_before": [
+    "node R0",
+    "core"
+   ]
+  }
+ ],
+ "kept": [
+  {
+   "rod": "CH-HB",
+   "exposed_mm": 33.1,
+   "centre_mm": 72.1,
+   "section": "tube64",
+   "bodies": [
+    "core",
+    "head frame"
+   ],
+   "under_break_even": false,
+   "why": "together 226 x 80 x 55 mm, over the A1 mini's 180 bed",
+   "together_mm": [
+    226.0,
+    79.6,
+    54.6
+   ],
+   "materials": [
+    "pctg"
+   ]
+  },
+  {
+   "rod": "P1-CS1",
+   "exposed_mm": 35.6,
+   "centre_mm": 66.1,
+   "section": "c_struct",
+   "bodies": [
+    "motor pod 2",
+    "core"
+   ],
+   "under_break_even": false,
+   "why": "two materials (pctg and pctg_cf)",
+   "together_mm": [
+    163.5,
+    123.8,
+    54.6
+   ],
+   "materials": [
+    "pctg",
+    "pctg_cf"
+   ]
+  },
+  {
+   "rod": "P2-CS2",
+   "exposed_mm": 35.6,
+   "centre_mm": 66.1,
+   "section": "c_struct",
+   "bodies": [
+    "motor pod 3",
+    "core"
+   ],
+   "under_break_even": false,
+   "why": "two materials (pctg and pctg_cf)",
+   "together_mm": [
+    163.5,
+    123.8,
+    54.6
+   ],
+   "materials": [
+    "pctg",
+    "pctg_cf"
+   ]
+  },
+  {
+   "rod": "B3-CQ",
+   "exposed_mm": 42.7,
+   "centre_mm": 72.7,
+   "section": "tube64",
+   "bodies": [
+    "node B3",
+    "core"
+   ],
+   "under_break_even": false,
+   "why": "together 200 x 83 x 80 mm, over the A1 mini's 180 bed; B3 carries a crush dome (an impact point)",
+   "together_mm": [
+    200.1,
+    82.7,
+    79.6
+   ],
+   "materials": [
+    "pctg"
+   ]
+  },
+  {
+   "rod": "B3-CQr",
+   "exposed_mm": 42.7,
+   "centre_mm": 72.7,
+   "section": "tube64",
+   "bodies": [
+    "node B3",
+    "core"
+   ],
+   "under_break_even": false,
+   "why": "together 200 x 83 x 80 mm, over the A1 mini's 180 bed; B3 carries a crush dome (an impact point)",
+   "together_mm": [
+    200.1,
+    82.7,
+    79.6
+   ],
+   "materials": [
+    "pctg"
+   ]
+  },
+  {
+   "rod": "CB0-HL",
+   "exposed_mm": 46.5,
+   "centre_mm": 71.0,
+   "section": "c_struct",
+   "bodies": [
+    "core",
+    "head frame"
+   ],
+   "under_break_even": false,
+   "why": "together 226 x 80 x 55 mm, over the A1 mini's 180 bed",
+   "together_mm": [
+    226.0,
+    79.6,
+    54.6
+   ],
+   "materials": [
+    "pctg"
+   ]
+  },
+  {
+   "rod": "CB3-HR",
+   "exposed_mm": 46.5,
+   "centre_mm": 71.0,
+   "section": "c_struct",
+   "bodies": [
+    "core",
+    "head frame"
+   ],
+   "under_break_even": false,
+   "why": "together 226 x 80 x 55 mm, over the A1 mini's 180 bed",
+   "together_mm": [
+    226.0,
+    79.6,
+    54.6
+   ],
+   "materials": [
+    "pctg"
+   ]
+  }
+ ],
+ "bodies": [
+  {
+   "name": "core",
+   "size_mm": [
+    163.5,
+    79.6,
+    81.0
+   ],
+   "grams": 68.59,
+   "solid": "PASS",
+   "members_inside": [
+    "R0-CR0",
+    "R0-CR2"
+   ],
+   "impact_point": {
+    "node": "R0",
+    "dome": "dome R0",
+    "crown_axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "dome_R_mm": 17.5,
+    "note": "the roof hub's own dome: the top hit lands on it (and the top ring's domes beside it); the dome crushes first and the two printed bars carry what passes down to the core (the frame model checks the bars as 8 x 8 PCTG beams, the print-layer rule on)",
+    "hits": 5,
+    "worst_hit": {
+     "case": "impact dir (+0.00 +0.00 +1.00) on UT2-UT4-UR0",
+     "v_survive_mps": 3.02,
+     "first_failure": "CH-HB"
+    },
+    "top_hit": {
+     "case": "impact dir (+0.00 +0.00 +1.00) on UT2-UT4-UR0",
+     "v_survive_mps": 3.02,
+     "first_failure": "CH-HB"
+    },
+    "avoidable": false,
+    "why": "the merged node is the roof hub itself, the drone's highest point"
+   },
+   "nodes": [
+    "R0",
+    "CR0",
+    "CR2"
+   ],
+   "material": "pctg",
+   "print_down": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "fits_bed": true,
+   "merged_node_g": 4.89,
+   "bars_g": [
+    2.76,
+    3.66
+   ]
+  }
+ ],
+ "mass_before_g": 657.9,
+ "mass_after_g": 660.6,
+ "grams_detail": {
+  "core_before": 59.1,
+  "core_after": 68.59,
+  "node_before": {
+   "R0": 5.84
+  },
+  "carbon_before": 65.21,
+  "carbon_after": 64.63,
+  "rods_removed_g": 0.59
+ },
+ "rods_before": 64,
+ "rods_after": 62
+}

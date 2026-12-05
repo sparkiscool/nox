@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "/home/runner/work/nox/nox/duet/overseer/tpu2_field.py", line 580, in <module>
+    skid_one(sys.argv[2])
+    ~~~~~~~~^^^^^^^^^^^^^
+  File "/home/runner/work/nox/nox/duet/overseer/tpu2_field.py", line 284, in skid_one
+    d, info = frame_data(c)
+              ~~~~~~~~~~^^^
+  File "/home/runner/work/nox/nox/duet/overseer/tpu2_field.py", line 209, in frame_data
+    members, group = SMF.placement(d, DRONE, ic["place"])
+                     ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/nox/nox/duet/tests/soft_mount_field.py", line 131, in placement
+    return SM.crossing_group(data, HEAD[drone]), HEAD[drone]
+                                   ~~~~^^^^^^^
+KeyError: 'overseer+j'

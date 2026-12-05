@@ -1,0 +1,1343 @@
+{
+ "what": "v2 bumpers (bumper research pick, Spark 4 Dec): print files, gate, masses, laws, retention. Tags: C drawn, E estimate, M mesh, F frame model.",
+ "drones": {
+  "scout": {
+   "files": {
+    "scout_foot_tpu.stl": "PASS",
+    "scout_foot_foam_alt.stl": "PASS",
+    "scout_foot_alt_tpu.stl": "PASS",
+    "scout_top_tpu.stl": "PASS",
+    "scout_seat_coupon_pctg.stl": "PASS",
+    "scout_pull_puck_tpu.stl": "PASS"
+   },
+   "parts": {
+    "foot": {
+     "spec": {
+      "drone": "scout",
+      "kind": "column",
+      "H": 11.33,
+      "rho": 0.35,
+      "law": "hex",
+      "wall_rho": 1.2,
+      "rf": 6.5,
+      "R": null,
+      "A": null,
+      "C": null,
+      "r_in": null,
+      "name": "column, honeycomb 35 %",
+      "cap": null,
+      "rho_cap": null,
+      "a": 14.85,
+      "kind3": "column",
+      "pattern": "honeycomb",
+      "at": null,
+      "aw": null,
+      "n": null,
+      "rp": null,
+      "rc": null,
+      "walls": true,
+      "beam": null,
+      "f": 3.0,
+      "_top3": 11.314
+     },
+     "file": "duet/bumpers/print_v2/scout/scout_foot_tpu.stl",
+     "modifier": "duet/bumpers/print_v2/scout/scout_foot_tpu_solid_modifier.stl",
+     "cap_modifier": null,
+     "z_split_C": null,
+     "gate": "PASS",
+     "gate_line": "/home/user/nox/.claude/worktrees/agent-ad61e8e95d43f280e/duet/bumpers/print_v2/scout/scout_foot_tpu.stl PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [2182.8], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 0, 'ok': True}",
+     "tpu_g_E": 2.29,
+     "part_g_E": 3.68,
+     "crown_over_floor_C": 11.31,
+     "proud_over_face_edge_C": 9.31,
+     "footprint_r_C": 14.85,
+     "stroke_to_heads_C": 6.44,
+     "law_E": [
+      [
+       0.011,
+       31.6
+      ],
+      [
+       0.505,
+       530.5
+      ],
+      [
+       0.978,
+       531.0
+      ],
+      [
+       1.47,
+       542.4
+      ],
+      [
+       1.965,
+       561.9
+      ],
+      [
+       2.46,
+       571.6
+      ],
+      [
+       2.954,
+       577.7
+      ],
+      [
+       3.449,
+       578.2
+      ],
+      [
+       3.944,
+       578.7
+      ],
+      [
+       4.439,
+       611.0
+      ],
+      [
+       4.934,
+       813.3
+      ],
+      [
+       5.429,
+       1323.3
+      ],
+      [
+       5.923,
+       2479.3
+      ],
+      [
+       6.418,
+       5101.9
+      ],
+      [
+       6.718,
+       20407.4
+      ]
+     ],
+     "peak_N_E": 5102.0,
+     "volume_mm3_M": 3712.0,
+     "modifier_mm3_M": 268.0,
+     "size_mm_M": [
+      29.7,
+      29.7,
+      11.3
+     ],
+     "landing_cm_F": {
+      "worst": 206.2,
+      "flat": 355.2,
+      "tilt": 328.1,
+      "one_foot": 206.2,
+      "worst_case": "one foot UB5 tilt 30",
+      "worst_where": "moment_i: R0-M5",
+      "drops": {},
+      "model": "v3land, current frame"
+     },
+     "crash_cm_F": null,
+     "source": "duet/bumpers/v3study.py (shape and infill study, 4 Dec)"
+    },
+    "foot_foam_alt": {
+     "file": "duet/bumpers/print_v2/scout/scout_foot_foam_alt.stl",
+     "gate": "PASS",
+     "gate_line": "/home/user/nox/.claude/worktrees/agent-ad61e8e95d43f280e/duet/bumpers/print_v2/scout/scout_foot_foam_alt.stl PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [2182.8], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 0, 'ok': True}",
+     "wall_rho": 0.8,
+     "rho": 0.69,
+     "rho_cap": null,
+     "part_g": 3.67,
+     "tpu_g": 2.28,
+     "part_g_tpu95a": 3.68,
+     "landing_cm_E": {
+      "one_foot": 106.2
+     },
+     "landing_cm_E_tpu95a_same_proxy": {
+      "one_foot": 132.1
+     }
+    },
+    "foot_alt": {
+     "spec": {
+      "drone": "scout",
+      "kind": "dome",
+      "H": 12.0,
+      "rho": 0.3,
+      "law": "hex",
+      "wall_rho": 1.2,
+      "rf": 6.5,
+      "R": 32,
+      "A": null,
+      "C": null,
+      "r_in": null,
+      "name": "today",
+      "cap": null,
+      "rho_cap": null,
+      "a": 14.847164165695458,
+      "kind3": "dome",
+      "pattern": "honeycomb",
+      "at": null,
+      "aw": null,
+      "n": null,
+      "rp": null,
+      "rc": null,
+      "walls": true,
+      "beam": null,
+      "f": 3.0
+     },
+     "file": "duet/bumpers/print_v2/scout/scout_foot_alt_tpu.stl",
+     "modifier": "duet/bumpers/print_v2/scout/scout_foot_alt_tpu_solid_modifier.stl",
+     "cap_modifier": null,
+     "z_split_C": null,
+     "gate": "PASS",
+     "gate_line": "/home/user/nox/.claude/worktrees/agent-ad61e8e95d43f280e/duet/bumpers/print_v2/scout/scout_foot_alt_tpu.stl PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [1657.2], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 0, 'ok': True}",
+     "tpu_g_E": 1.85,
+     "part_g_E": 3.24,
+     "crown_over_floor_C": 11.29,
+     "proud_over_face_edge_C": 9.29,
+     "footprint_r_C": 14.85,
+     "stroke_to_heads_C": 6.44,
+     "law_E": [
+      [
+       0.011,
+       0.6
+      ],
+      [
+       0.505,
+       120.4
+      ],
+      [
+       1.0,
+       191.3
+      ],
+      [
+       1.495,
+       243.5
+      ],
+      [
+       1.989,
+       305.8
+      ],
+      [
+       2.484,
+       364.2
+      ],
+      [
+       2.978,
+       423.0
+      ],
+      [
+       3.473,
+       423.5
+      ],
+      [
+       3.968,
+       424.0
+      ],
+      [
+       4.462,
+       424.5
+      ],
+      [
+       4.957,
+       425.0
+      ],
+      [
+       5.451,
+       519.0
+      ],
+      [
+       5.946,
+       850.8
+      ],
+      [
+       6.441,
+       1764.8
+      ],
+      [
+       6.741,
+       7059.2
+      ]
+     ],
+     "peak_N_E": 1765.0,
+     "volume_mm3_M": 3066.0,
+     "modifier_mm3_M": 268.0,
+     "size_mm_M": [
+      29.7,
+      29.7,
+      11.3
+     ],
+     "landing_cm_F": {
+      "worst": 193.4,
+      "flat": 366.6,
+      "tilt": 324.7,
+      "one_foot": 193.4,
+      "worst_case": "one foot UB5 tilt 30",
+      "worst_where": "moment_i: R0-M5",
+      "drops": {},
+      "model": "v3land, current frame"
+     },
+     "crash_cm_F": null,
+     "source": "duet/bumpers/v3study.py (shape and infill study, 4 Dec)"
+    },
+    "top": {
+     "spec": {
+      "drone": "scout",
+      "kind": "column",
+      "H": 13.0,
+      "rho": 0.28,
+      "law": "hex",
+      "wall_rho": 1.2,
+      "rf": 6.5,
+      "R": null,
+      "A": null,
+      "C": null,
+      "r_in": null,
+      "name": null,
+      "cap": null,
+      "rho_cap": null,
+      "a": 13.0
+     },
+     "file": "duet/bumpers/print_v2/scout/scout_top_tpu.stl",
+     "modifier": "duet/bumpers/print_v2/scout/scout_top_tpu_solid_modifier.stl",
+     "cap_modifier": null,
+     "z_split_C": null,
+     "gate": "PASS",
+     "gate_line": "/home/user/nox/.claude/worktrees/agent-a25999e054bd9b57c/duet/bumpers/print_v2/scout/scout_top_tpu.stl PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [2293.1], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 0, 'ok': True}",
+     "tpu_g_E": 2.06,
+     "part_g_E": 3.45,
+     "crown_over_floor_C": 13.0,
+     "proud_over_face_edge_C": 11.0,
+     "footprint_r_C": 13.0,
+     "stroke_to_heads_C": 8.15,
+     "law_E": [
+      [
+       0.103,
+       69.2
+      ],
+      [
+       0.825,
+       233.0
+      ],
+      [
+       1.547,
+       259.1
+      ],
+      [
+       2.27,
+       272.8
+      ],
+      [
+       2.992,
+       276.4
+      ],
+      [
+       3.714,
+       276.9
+      ],
+      [
+       4.436,
+       277.4
+      ],
+      [
+       5.158,
+       277.9
+      ],
+      [
+       5.88,
+       278.4
+      ],
+      [
+       6.603,
+       293.9
+      ],
+      [
+       7.325,
+       548.3
+      ],
+      [
+       8.15,
+       1964.7
+      ],
+      [
+       8.45,
+       7858.6
+      ]
+     ],
+     "energy_J_E": {
+      "275": 0.59,
+      "325": 1.77,
+      "975": 2.29,
+      "2025": 2.88
+     },
+     "J_per_g_E": {
+      "275": 0.172,
+      "975": 0.663,
+      "2025": 0.837
+     },
+     "peak_N_E": 1965.0,
+     "volume_mm3_M": 3771.0,
+     "modifier_mm3_M": 268.0,
+     "size_mm_M": [
+      26.0,
+      26.0,
+      13.0
+     ],
+     "landing_cm_F": null,
+     "crash_cm_F": {
+      "worst_cm": 199.3,
+      "worst_case": "impact dir (-0.58 +0.58 -0.58) on UB3-UB1-UB5-UB2-UB4-UB6-UB0",
+      "worst_fail": "R0-CR0",
+      "top_cm": 206.4,
+      "corner_cm": 157.1,
+      "mean_cm": 225.7
+     }
+    }
+   },
+   "release_N_E": {
+    "tau 3 MPa": 271.0,
+    "tau 4 MPa": 362.0,
+    "tau 6 MPa": 543.0
+   },
+   "hardware": "M3 x 8 button head (ISO 7380) + M3 x 12 x 1 steel washer",
+   "hardware_g_E": 1.39,
+   "grams": {
+    "B": 3.68,
+    "B_alt": 3.24,
+    "plain": 3.67,
+    "T": 3.45,
+    "T_plain": 3.87
+   },
+   "proud": {
+    "B": 9.3,
+    "B_alt": 9.3,
+    "plain": 12.0,
+    "T": 11.0,
+    "T_plain": 13.0
+   },
+   "land": {
+    "B": {
+     "worst": 206.2,
+     "flat": 355.2,
+     "tilt": 328.1,
+     "one_foot": 206.2,
+     "worst_case": "one foot UB5 tilt 30",
+     "worst_where": "moment_i: R0-M5",
+     "drops": {},
+     "model": "v3land, current frame"
+    },
+    "B_alt": {
+     "worst": 193.4,
+     "flat": 366.6,
+     "tilt": 324.7,
+     "one_foot": 193.4,
+     "worst_case": "one foot UB5 tilt 30",
+     "worst_where": "moment_i: R0-M5",
+     "drops": {},
+     "model": "v3land, current frame"
+    },
+    "plain": {
+     "worst": 100.2,
+     "flat": 135.3,
+     "tilt": 159.7,
+     "one_foot": 100.2,
+     "worst_case": "one foot UB1 tilt 30",
+     "worst_where": "B4-B5",
+     "drops": {
+      "0.3": {
+       "broken": false,
+       "foot_N": 162.8,
+       "stroke_used": 0.23,
+       "member": "CH-HB"
+      },
+      "0.5": {
+       "broken": false,
+       "foot_N": 214.1,
+       "stroke_used": 0.33,
+       "member": "CH-HB"
+      },
+      "1.0": {
+       "broken": false,
+       "foot_N": 289.9,
+       "stroke_used": 0.49,
+       "member": "CH-HB"
+      },
+      "1.5": {
+       "broken": true,
+       "foot_N": 329.5,
+       "stroke_used": 0.62,
+       "member": "CH-HB"
+      }
+     }
+    },
+    "S0": {
+     "worst": 93.5,
+     "flat": 174.2,
+     "tilt": 143.4,
+     "one_foot": 93.5,
+     "worst_case": "one foot UB1 tilt 30",
+     "worst_where": "B4-B5",
+     "drops": {
+      "0.3": {
+       "broken": false,
+       "foot_N": 112.1,
+       "stroke_used": NaN,
+       "member": "CH-HB"
+      },
+      "0.5": {
+       "broken": false,
+       "foot_N": 140.5,
+       "stroke_used": NaN,
+       "member": "CH-HB"
+      },
+      "1.0": {
+       "broken": false,
+       "foot_N": 195.4,
+       "stroke_used": NaN,
+       "member": "CH-HB"
+      },
+      "1.5": {
+       "broken": false,
+       "foot_N": 219.3,
+       "stroke_used": NaN,
+       "member": "CH-HB"
+      }
+     }
+    }
+   },
+   "crash": {
+    "T": {
+     "worst_cm": 199.3,
+     "worst_case": "impact dir (-0.58 +0.58 -0.58) on UB3-UB1-UB5-UB2-UB4-UB6-UB0",
+     "worst_fail": "R0-CR0",
+     "top_cm": 206.4,
+     "corner_cm": 157.1,
+     "mean_cm": 225.7
+    },
+    "T_plain": {
+     "worst_cm": 168.5,
+     "worst_case": "impact dir (+0.00 +0.00 +1.00) on UT0-UT2-UT4-UT6",
+     "worst_fail": "P3-CS3",
+     "top_cm": 168.5,
+     "corner_cm": 157.1,
+     "mean_cm": 210.9
+    },
+    "S0": {
+     "worst_cm": 174.2,
+     "worst_case": "impact dir (+0.00 +0.00 -1.00) on UB1-UB5-UB7-UB0-UB6-UB3-UB4-UB2",
+     "worst_fail": "B5-CWr",
+     "top_cm": 195.3,
+     "corner_cm": 155.3,
+     "mean_cm": 209.9
+    }
+   },
+   "drop_coupon_E": {
+    "B": {
+     "striker_kg": 1.0,
+     "crush_to_heads_mm": 6.4,
+     "by_height_cm": {
+      "5": {
+       "crush_mm": 1.1,
+       "force_N": 522
+      },
+      "10": {
+       "crush_mm": 2.0,
+       "force_N": 561
+      },
+      "15": {
+       "crush_mm": 2.8,
+       "force_N": 577
+      },
+      "20": {
+       "crush_mm": 3.7,
+       "force_N": 578
+      },
+      "25": {
+       "crush_mm": 4.5,
+       "force_N": 625
+      },
+      "30": {
+       "crush_mm": 5.2,
+       "force_N": 981
+      }
+     },
+     "law": "v3 (shape and infill study, 4 Dec), 0 deg"
+    },
+    "B_alt": {
+     "striker_kg": 1.0,
+     "crush_to_heads_mm": 6.4,
+     "by_height_cm": {
+      "5": {
+       "crush_mm": 2.4,
+       "force_N": 356
+      },
+      "10": {
+       "crush_mm": 3.6,
+       "force_N": 423
+      },
+      "15": {
+       "crush_mm": 4.8,
+       "force_N": 423
+      },
+      "20": {
+       "crush_mm": 5.8,
+       "force_N": 686
+      },
+      "25": {
+       "crush_mm": 6.3,
+       "force_N": 1355
+      },
+      "30": "bottoms"
+     },
+     "law": "v3 (shape and infill study, 4 Dec), 0 deg"
+    },
+    "foam": {
+     "note": "the foam alt is now the 4 Dec column body at 69 %; no foam law in v3: compare it on the rig against the TPU 95A foot (README, foam rule)"
+    }
+   },
+   "labels": {
+    "B": "hex column r14.8 H11.3, 35 %",
+    "B_alt": "hex-core dome R32 H12, 30 % (the v2 pick)"
+   },
+   "land_note": "The two foot rows are the shape and infill study (4 Dec) on the current frame model (v3land, laws at each foot's load angle); the other rows are the v2 study on its branch frame, so compare within a group.",
+   "v3": {
+    "foot": {
+     "pick": "column, honeycomb",
+     "rho": 0.35,
+     "why": "lattice, no wall, honeycomb models a little lighter but it has no wall or top skin (open cell ends on gravel and grass, not modelled); this one is within 5 %",
+     "today": "today: dome, honeycomb",
+     "land_or_crash_F": {
+      "pick": {
+       "worst": 206.2,
+       "flat": 355.2,
+       "tilt": 328.1,
+       "one_foot": 206.2,
+       "worst_case": "one foot UB5 tilt 30",
+       "worst_where": "moment_i: R0-M5",
+       "drops": {},
+       "model": "v3land, current frame"
+      },
+      "today": {
+       "worst": 193.4,
+       "flat": 366.6,
+       "tilt": 324.7,
+       "one_foot": 193.4,
+       "worst_case": "one foot UB5 tilt 30",
+       "worst_where": "moment_i: R0-M5",
+       "drops": {},
+       "model": "v3land, current frame"
+      }
+     }
+    }
+   }
+  },
+  "overseer": {
+   "files": {
+    "overseer_foot_tpu.stl": "PASS",
+    "overseer_foot_foam_alt.stl": "PASS",
+    "overseer_foot_alt_tpu.stl": "PASS",
+    "overseer_top_tpu.stl": "PASS",
+    "overseer_plate_pctg.stl": "PASS",
+    "overseer_seat_coupon_pctg.stl": "PASS",
+    "overseer_pull_puck_tpu.stl": "PASS"
+   },
+   "parts": {
+    "foot": {
+     "spec": {
+      "drone": "overseer",
+      "kind": "column",
+      "H": 21.0,
+      "rho": 0.2,
+      "law": "hex",
+      "wall_rho": 1.2,
+      "rf": 9.2,
+      "R": null,
+      "A": null,
+      "C": null,
+      "r_in": null,
+      "name": null,
+      "cap": 5.0,
+      "rho_cap": 0.15,
+      "a": 14.0
+     },
+     "file": "duet/bumpers/print_v2/overseer/overseer_foot_tpu.stl",
+     "modifier": "duet/bumpers/print_v2/overseer/overseer_foot_tpu_solid_modifier.stl",
+     "cap_modifier": "duet/bumpers/print_v2/overseer/overseer_foot_tpu_cap_modifier.stl",
+     "z_split_C": 16.0,
+     "gate": "PASS",
+     "gate_line": "/home/user/nox/.claude/worktrees/agent-a25999e054bd9b57c/duet/bumpers/print_v2/overseer/overseer_foot_tpu.stl PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [7042.5], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 2, 'ok': True}",
+     "tpu_g_E": 3.96,
+     "part_g_E": 6.3,
+     "crown_over_floor_C": 21.0,
+     "proud_over_face_edge_C": 19.0,
+     "footprint_r_C": 14.0,
+     "stroke_to_heads_C": 12.95,
+     "law_E": [
+      [
+       0.164,
+       40.6
+      ],
+      [
+       1.311,
+       150.7
+      ],
+      [
+       2.459,
+       165.7
+      ],
+      [
+       3.606,
+       169.1
+      ],
+      [
+       4.754,
+       249.9
+      ],
+      [
+       5.901,
+       250.9
+      ],
+      [
+       7.049,
+       251.5
+      ],
+      [
+       8.196,
+       252.1
+      ],
+      [
+       9.344,
+       252.7
+      ],
+      [
+       10.491,
+       331.6
+      ],
+      [
+       11.639,
+       2056.7
+      ],
+      [
+       12.95,
+       31999.2
+      ],
+      [
+       13.25,
+       127997.0
+      ]
+     ],
+     "energy_J_E": {
+      "275": 2.15,
+      "325": 2.21,
+      "975": 2.64,
+      "2025": 3.21
+     },
+     "J_per_g_E": {
+      "275": 0.342,
+      "975": 0.42,
+      "2025": 0.509
+     },
+     "peak_N_E": 31999.0,
+     "volume_mm3_M": 9841.0,
+     "modifier_mm3_M": 616.0,
+     "size_mm_M": [
+      28.0,
+      28.0,
+      21.0
+     ],
+     "landing_cm_F": {
+      "worst": 36.1,
+      "flat": 64.3,
+      "tilt": 58.0,
+      "one_foot": 36.1,
+      "worst_case": "one foot XB3 tilt 30",
+      "worst_where": "CMB-B3",
+      "drops": {
+       "0.3": {
+        "broken": false,
+        "foot_N": 252.7,
+        "stroke_used": 0.42,
+        "member": "B6-B7"
+       },
+       "0.5": {
+        "broken": false,
+        "foot_N": 287.5,
+        "stroke_used": 0.75,
+        "member": "B7-B0"
+       },
+       "1.0": {
+        "broken": true,
+        "foot_N": 563.7,
+        "stroke_used": 0.82,
+        "member": "B7-B0"
+       },
+       "1.5": {
+        "broken": true,
+        "foot_N": 772.7,
+        "stroke_used": 0.83,
+        "member": "B6-B7"
+       }
+      }
+     },
+     "crash_cm_F": null
+    },
+    "foot_foam_alt": {
+     "file": "duet/bumpers/print_v2/overseer/overseer_foot_foam_alt.stl",
+     "gate": "PASS",
+     "gate_line": "/home/user/nox/.claude/worktrees/agent-a25999e054bd9b57c/duet/bumpers/print_v2/overseer/overseer_foot_foam_alt.stl PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [7042.5], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 2, 'ok': True}",
+     "wall_rho": 0.8,
+     "rho": 0.394,
+     "rho_cap": 0.295,
+     "part_g": 6.14,
+     "tpu_g": 3.81,
+     "part_g_tpu95a": 6.3,
+     "landing_cm_E": {
+      "one_foot": 33.2,
+      "flat": 75.3,
+      "tilt": 56.5
+     },
+     "landing_cm_E_tpu95a_same_proxy": {
+      "one_foot": 38.1,
+      "flat": 77.3,
+      "tilt": 61.2
+     }
+    },
+    "foot_alt": {
+     "spec": {
+      "drone": "overseer",
+      "kind": "column",
+      "H": 23.0,
+      "rho": 0.22,
+      "law": "hex",
+      "wall_rho": 1.2,
+      "rf": 9.2,
+      "R": null,
+      "A": null,
+      "C": null,
+      "r_in": null,
+      "name": null,
+      "cap": null,
+      "rho_cap": null,
+      "a": 13.0
+     },
+     "file": "duet/bumpers/print_v2/overseer/overseer_foot_alt_tpu.stl",
+     "modifier": "duet/bumpers/print_v2/overseer/overseer_foot_alt_tpu_solid_modifier.stl",
+     "cap_modifier": null,
+     "z_split_C": null,
+     "gate": "PASS",
+     "gate_line": "/home/user/nox/.claude/worktrees/agent-a25999e054bd9b57c/duet/bumpers/print_v2/overseer/overseer_foot_alt_tpu.stl PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [6519.4], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 2, 'ok': True}",
+     "tpu_g_E": 4.16,
+     "part_g_E": 6.49,
+     "crown_over_floor_C": 23.0,
+     "proud_over_face_edge_C": 21.0,
+     "footprint_r_C": 13.0,
+     "stroke_to_heads_C": 14.95,
+     "law_E": [
+      [
+       0.189,
+       59.4
+      ],
+      [
+       1.514,
+       259.5
+      ],
+      [
+       2.839,
+       272.6
+      ],
+      [
+       4.163,
+       273.1
+      ],
+      [
+       5.488,
+       273.6
+      ],
+      [
+       6.813,
+       274.1
+      ],
+      [
+       8.137,
+       274.6
+      ],
+      [
+       9.462,
+       275.1
+      ],
+      [
+       10.787,
+       275.6
+      ],
+      [
+       12.111,
+       844.1
+      ],
+      [
+       13.436,
+       6095.9
+      ],
+      [
+       14.95,
+       71838.1
+      ],
+      [
+       15.25,
+       287352.2
+      ]
+     ],
+     "energy_J_E": {
+      "275": 2.82,
+      "325": 2.92,
+      "975": 3.5,
+      "2025": 4.23
+     },
+     "J_per_g_E": {
+      "275": 0.435,
+      "975": 0.539,
+      "2025": 0.651
+     },
+     "peak_N_E": 71838.0,
+     "volume_mm3_M": 9346.0,
+     "modifier_mm3_M": 616.0,
+     "size_mm_M": [
+      26.0,
+      26.0,
+      23.0
+     ],
+     "landing_cm_F": {
+      "worst": 42.3,
+      "flat": 55.4,
+      "tilt": 60.8,
+      "one_foot": 42.3,
+      "worst_case": "one foot XB3 tilt 30",
+      "worst_where": "CMB-B3",
+      "drops": {
+       "0.3": {
+        "broken": false,
+        "foot_N": 277.1,
+        "stroke_used": 0.41,
+        "member": "B7-B0"
+       },
+       "0.5": {
+        "broken": false,
+        "foot_N": 279.1,
+        "stroke_used": 0.7,
+        "member": "B7-B0"
+       },
+       "1.0": {
+        "broken": true,
+        "foot_N": 407.7,
+        "stroke_used": 0.74,
+        "member": "B7-B0"
+       },
+       "1.5": {
+        "broken": true,
+        "foot_N": 681.1,
+        "stroke_used": 0.78,
+        "member": "B6-B7"
+       }
+      }
+     },
+     "crash_cm_F": null
+    },
+    "top": {
+     "spec": {
+      "drone": "overseer",
+      "kind": "column",
+      "H": 19.0,
+      "rho": 0.2,
+      "law": "hex",
+      "wall_rho": 1.2,
+      "rf": 9.2,
+      "R": null,
+      "A": null,
+      "C": null,
+      "r_in": null,
+      "name": null,
+      "cap": null,
+      "rho_cap": null,
+      "a": 13.0
+     },
+     "file": "duet/bumpers/print_v2/overseer/overseer_top_tpu.stl",
+     "modifier": "duet/bumpers/print_v2/overseer/overseer_top_tpu_solid_modifier.stl",
+     "cap_modifier": null,
+     "z_split_C": null,
+     "gate": "PASS",
+     "gate_line": "/home/user/nox/.claude/worktrees/agent-a25999e054bd9b57c/duet/bumpers/print_v2/overseer/overseer_top_tpu.stl PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [5096.4], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 2, 'ok': True}",
+     "tpu_g_E": 3.39,
+     "part_g_E": 5.72,
+     "crown_over_floor_C": 19.0,
+     "proud_over_face_edge_C": 17.0,
+     "footprint_r_C": 13.0,
+     "stroke_to_heads_C": 10.95,
+     "law_E": [
+      [
+       0.139,
+       45.7
+      ],
+      [
+       1.109,
+       207.5
+      ],
+      [
+       2.079,
+       221.5
+      ],
+      [
+       3.049,
+       225.5
+      ],
+      [
+       4.02,
+       226.0
+      ],
+      [
+       4.99,
+       226.5
+      ],
+      [
+       5.96,
+       227.0
+      ],
+      [
+       6.93,
+       227.5
+      ],
+      [
+       7.901,
+       228.0
+      ],
+      [
+       8.871,
+       343.1
+      ],
+      [
+       9.841,
+       2212.7
+      ],
+      [
+       10.95,
+       30459.8
+      ],
+      [
+       11.25,
+       121839.3
+      ]
+     ],
+     "energy_J_E": {
+      "275": 1.87,
+      "325": 1.91,
+      "975": 2.27,
+      "2025": 2.75
+     },
+     "J_per_g_E": {
+      "275": 0.326,
+      "975": 0.396,
+      "2025": 0.48
+     },
+     "peak_N_E": 30460.0,
+     "volume_mm3_M": 7531.0,
+     "modifier_mm3_M": 616.0,
+     "size_mm_M": [
+      26.0,
+      26.0,
+      19.0
+     ],
+     "landing_cm_F": null,
+     "crash_cm_F": {
+      "worst_cm": 39.1,
+      "worst_case": "impact dir (+1.00 +0.00 +0.00) on XT7-XT0-XB7",
+      "worst_fail": "velcro pack: up the two strap bars' feet, sideways the guides (E about 300 N each off the wall's end), forward the claws' returns (about 600 N each), back the bonded rear stop (two posts, about 260 N each), down the two straps (about 400 N each: 2 legs x 200 N, 20 x 100 mm of hook-and-loop overlap). The model takes 450 N, under the rear stop's pair, the weakest, as the capacity in every direction (conservative)",
+      "top_cm": 99.2,
+      "corner_cm": 16.4,
+      "mean_cm": 72.6
+     }
+    },
+    "plate": {
+     "file": "duet/bumpers/print_v2/overseer/overseer_plate_pctg.stl",
+     "gate": "PASS",
+     "gate_line": "/home/user/nox/.claude/worktrees/agent-a25999e054bd9b57c/duet/bumpers/print_v2/overseer/overseer_plate_pctg.stl PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [190.5], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 0, 'ok': True}",
+     "g_E": 0.85,
+     "size_mm_M": [
+      21.0,
+      11.0,
+      6.2
+     ]
+    }
+   },
+   "release_N_E": {
+    "tau 3 MPa": 597.0,
+    "tau 4 MPa": 796.0,
+    "tau 6 MPa": 1194.0
+   },
+   "hardware": "M3 x 12 button head (ISO 7380), two",
+   "hardware_g_E": 1.48,
+   "grams": {
+    "B": 6.3,
+    "B_alt": 6.49,
+    "plain": 7.22,
+    "T": 5.72,
+    "T_plain": 5.6
+   },
+   "proud": {
+    "B": 19.0,
+    "B_alt": 21.0,
+    "plain": 19.0,
+    "T": 17.0,
+    "T_plain": 15.0
+   },
+   "land": {
+    "B": {
+     "worst": 36.1,
+     "flat": 64.3,
+     "tilt": 58.0,
+     "one_foot": 36.1,
+     "worst_case": "one foot XB3 tilt 30",
+     "worst_where": "CMB-B3",
+     "drops": {
+      "0.3": {
+       "broken": false,
+       "foot_N": 252.7,
+       "stroke_used": 0.42,
+       "member": "B6-B7"
+      },
+      "0.5": {
+       "broken": false,
+       "foot_N": 287.5,
+       "stroke_used": 0.75,
+       "member": "B7-B0"
+      },
+      "1.0": {
+       "broken": true,
+       "foot_N": 563.7,
+       "stroke_used": 0.82,
+       "member": "B7-B0"
+      },
+      "1.5": {
+       "broken": true,
+       "foot_N": 772.7,
+       "stroke_used": 0.83,
+       "member": "B6-B7"
+      }
+     }
+    },
+    "B_alt": {
+     "worst": 42.3,
+     "flat": 55.4,
+     "tilt": 60.8,
+     "one_foot": 42.3,
+     "worst_case": "one foot XB3 tilt 30",
+     "worst_where": "CMB-B3",
+     "drops": {
+      "0.3": {
+       "broken": false,
+       "foot_N": 277.1,
+       "stroke_used": 0.41,
+       "member": "B7-B0"
+      },
+      "0.5": {
+       "broken": false,
+       "foot_N": 279.1,
+       "stroke_used": 0.7,
+       "member": "B7-B0"
+      },
+      "1.0": {
+       "broken": true,
+       "foot_N": 407.7,
+       "stroke_used": 0.74,
+       "member": "B7-B0"
+      },
+      "1.5": {
+       "broken": true,
+       "foot_N": 681.1,
+       "stroke_used": 0.78,
+       "member": "B6-B7"
+      }
+     }
+    },
+    "plain": {
+     "worst": 36.6,
+     "flat": 45.0,
+     "tilt": 47.5,
+     "one_foot": 36.6,
+     "worst_case": "one foot XB3 tilt 30",
+     "worst_where": "CMB-B3",
+     "drops": {
+      "0.3": {
+       "broken": false,
+       "foot_N": 321.3,
+       "stroke_used": 0.5,
+       "member": "B7-B0"
+      },
+      "0.5": {
+       "broken": true,
+       "foot_N": 403.0,
+       "stroke_used": 0.67,
+       "member": "B7-B0"
+      },
+      "1.0": {
+       "broken": true,
+       "foot_N": 654.9,
+       "stroke_used": 0.75,
+       "member": "B6-B7"
+      },
+      "1.5": {
+       "broken": true,
+       "foot_N": 811.2,
+       "stroke_used": 0.76,
+       "member": "B6-B7"
+      }
+     }
+    },
+    "S0": {
+     "worst": 35.3,
+     "flat": 51.6,
+     "tilt": 60.3,
+     "one_foot": 35.3,
+     "worst_case": "one foot XB3 tilt 30",
+     "worst_where": "CMB-B3",
+     "drops": {
+      "0.3": {
+       "broken": false,
+       "foot_N": 289.0,
+       "stroke_used": NaN,
+       "member": "B7-B0"
+      },
+      "0.5": {
+       "broken": true,
+       "foot_N": 367.8,
+       "stroke_used": NaN,
+       "member": "B7-B0"
+      },
+      "1.0": {
+       "broken": true,
+       "foot_N": 640.3,
+       "stroke_used": NaN,
+       "member": "B6-B7"
+      },
+      "1.5": {
+       "broken": true,
+       "foot_N": 787.5,
+       "stroke_used": NaN,
+       "member": "B6-B7"
+      }
+     }
+    }
+   },
+   "crash": {
+    "T": {
+     "worst_cm": 39.1,
+     "worst_case": "impact dir (+1.00 +0.00 +0.00) on XT7-XT0-XB7",
+     "worst_fail": "velcro pack: up the two strap bars' feet, sideways the guides (E about 300 N each off the wall's end), forward the claws' returns (about 600 N each), back the bonded rear stop (two posts, about 260 N each), down the two straps (about 400 N each: 2 legs x 200 N, 20 x 100 mm of hook-and-loop overlap). The model takes 450 N, under the rear stop's pair, the weakest, as the capacity in every direction (conservative)",
+     "top_cm": 99.2,
+     "corner_cm": 16.4,
+     "mean_cm": 72.6
+    },
+    "T_plain": {
+     "worst_cm": 28.9,
+     "worst_case": "impact dir (+1.00 +0.00 +0.00) on XB7-XT7-XT0",
+     "worst_fail": "velcro pack: up the two strap bars' feet, sideways the guides (E about 300 N each off the wall's end), forward the claws' returns (about 600 N each), back the bonded rear stop (two posts, about 260 N each), down the two straps (about 400 N each: 2 legs x 200 N, 20 x 100 mm of hook-and-loop overlap). The model takes 450 N, under the rear stop's pair, the weakest, as the capacity in every direction (conservative)",
+     "top_cm": 95.9,
+     "corner_cm": 16.4,
+     "mean_cm": 70.0
+    },
+    "S0": {
+     "worst_cm": 36.5,
+     "worst_case": "impact dir (+1.00 +0.00 +0.00) on XT7-XT0-XB7",
+     "worst_fail": "velcro pack: up the two strap bars' feet, sideways the guides (E about 300 N each off the wall's end), forward the claws' returns (about 600 N each), back the bonded rear stop (two posts, about 260 N each), down the two straps (about 400 N each: 2 legs x 200 N, 20 x 100 mm of hook-and-loop overlap). The model takes 450 N, under the rear stop's pair, the weakest, as the capacity in every direction (conservative)",
+     "top_cm": 106.5,
+     "corner_cm": 15.7,
+     "mean_cm": 69.6
+    }
+   },
+   "drop_coupon_E": {
+    "B": {
+     "striker_kg": 1.0,
+     "crush_to_heads_mm": 12.9,
+     "by_height_cm": {
+      "5": {
+       "crush_mm": 3.4,
+       "force_N": 169
+      },
+      "10": {
+       "crush_mm": 5.6,
+       "force_N": 251
+      },
+      "15": {
+       "crush_mm": 7.6,
+       "force_N": 252
+      },
+      "20": {
+       "crush_mm": 9.5,
+       "force_N": 253
+      },
+      "25": {
+       "crush_mm": 11.0,
+       "force_N": 648
+      },
+      "30": {
+       "crush_mm": 11.5,
+       "force_N": 1515
+      }
+     }
+    },
+    "B_alt": {
+     "striker_kg": 1.0,
+     "crush_to_heads_mm": 14.9,
+     "by_height_cm": {
+      "5": {
+       "crush_mm": 2.3,
+       "force_N": 270
+      },
+      "10": {
+       "crush_mm": 4.1,
+       "force_N": 273
+      },
+      "15": {
+       "crush_mm": 5.9,
+       "force_N": 273
+      },
+      "20": {
+       "crush_mm": 7.7,
+       "force_N": 273
+      },
+      "25": {
+       "crush_mm": 9.5,
+       "force_N": 273
+      },
+      "30": {
+       "crush_mm": 11.2,
+       "force_N": 339
+      }
+     }
+    },
+    "foam": {
+     "striker_kg": 1.0,
+     "crush_to_heads_mm": 12.9,
+     "by_height_cm": {
+      "5": {
+       "crush_mm": 3.4,
+       "force_N": 168
+      },
+      "10": {
+       "crush_mm": 5.6,
+       "force_N": 251
+      },
+      "15": {
+       "crush_mm": 7.5,
+       "force_N": 252
+      },
+      "20": {
+       "crush_mm": 9.5,
+       "force_N": 282
+      },
+      "25": {
+       "crush_mm": 10.5,
+       "force_N": 821
+      },
+      "30": {
+       "crush_mm": 10.9,
+       "force_N": 1540
+      }
+     }
+    }
+   }
+  }
+ }
+}

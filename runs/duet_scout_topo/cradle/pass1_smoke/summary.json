@@ -1,0 +1,44 @@
+{
+ "part": "cradle",
+ "name": "camera cradle",
+ "pas": "pass1",
+ "smoke": true,
+ "h": 1.4,
+ "gen_cm3": 1.51,
+ "setup_hash": "4695131081f3",
+ "fmm_path": "scipy_edt_fallback",
+ "factor": "splu (scipy; pypardiso not installed)",
+ "print_down_drone": [
+  -1.0,
+  0.0,
+  0.0
+ ],
+ "status": "hold_released_fail",
+ "fail": "the hold was released for the gate and the part was built weaker than the checked design: 'crash 35 g +x: the camera on the cradle' built 0.04, 5.37x its beta-4 0.01 (limit 0.01) and 4 more case(s); over 1.05x is a FAIL: raise gen_cm3 or open the room so the budget buys the strength and the joints",
+ "engine_solid_ok": false,
+ "mass_topo_g": 4.62,
+ "mass_drawn_g": 3.46,
+ "worst_topo": 0.043,
+ "worst_topo_case": "crash 35 g +x: the camera on the cradle",
+ "worst_drawn": 0.059,
+ "worst_drawn_case": "nod hard stop: SG90 stall 0.18 Nm into the stop + 6 g",
+ "total_s": 174,
+ "peak_gb": 0.610716,
+ "iterations": 0,
+ "gate": {
+  "gate": {
+   "ok": false,
+   "line": "/home/user/nox/.claude/worktrees/agent-a9433f4ae804edcb2/runs/duet_scout_topo/cradle/pass1_smoke/cradle.stl FAIL {'bodies_plain': 2, 'bodies_eroded': 2, 'eroded_volumes_mm3': [1953.3, 227.7], 'necks': [{'neck_under_mm': 1.8, 'blob_thick_mm': 6.2, 'joint_mm2': 0.0, 'blob_mm3': 227.7, 'at': [8.9, 18.5, 123.0]}, {'neck_under_mm': 2.4, 'blob_thick_mm': 6.2, 'joint_mm2': 0.0, 'blob_mm3': 155.7, 'at': [8.9, 18.5, 123.1]}, {'neck_under_mm': 3.0, 'blob_thick_mm': 6.2, 'joint_mm2': 0.0, 'blob_mm3': 96.5, 'at': [9.0, 18.5, 123.0]}], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 2, 'ok': Fals"
+  },
+  "wall2": {
+   "ok": false,
+   "line": "/home/user/nox/.claude/worktrees/agent-a9433f4ae804edcb2/runs/duet_scout_topo/cradle/pass1_smoke/cradle.stl FAIL {'bodies_plain': 2, 'bodies_eroded': 2, 'eroded_volumes_mm3': [1699.9, 191.4], 'necks': [{'neck_under_mm': 1.8, 'blob_thick_mm': 6.2, 'joint_mm2': 0.0, 'blob_mm3': 227.7, 'at': [8.9, 18.5, 123.0]}, {'neck_under_mm': 2.4, 'blob_thick_mm': 6.2, 'joint_mm2': 0.0, 'blob_mm3': 155.7, 'at': [8.9, 18.5, 123.1]}, {'neck_under_mm': 3.0, 'blob_thick_mm': 6.2, 'joint_mm2': 0.0, 'blob_mm3': 96.5, 'at': [9.0, 18.5, 123.0]}], 'drawn_not_in_main': [], 'thin_walls': [{'kind': 'wall', 'thick_mm': 2."
+  }
+ },
+ "print_extent_mm": [
+  28.6,
+  44.3,
+  17.2
+ ],
+ "accepted": false
+}

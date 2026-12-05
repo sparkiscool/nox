@@ -1,0 +1,68 @@
+== attempt 1 (prev none) 2026-12-05T16:57:39Z
+[conv       1 s] case pick at h 1.0 on 62 cases
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/trimesh/triangles.py:550: RuntimeWarning: divide by zero encountered in divide
+  inverse_denominator = 1.0 / (dot00 * dot11 - dot01 * dot01)
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/trimesh/triangles.py:555: RuntimeWarning: invalid value encountered in subtract
+  barycentric[:, 0] = 1 - barycentric[:, 1] - barycentric[:, 2]
+[conv      48 s] cases: ['handling 50 N at the middle of CML-B0 along its +y [x1, limit 1]', 'landing tilt30 az135 on XB2 [x2, limit 0.5]', 'hit wall +y on T1-T2-XB1 [x1, limit 1]', "thrust 13 N on every pod, the climb's inertia [x2, limit 0.5]"]
+[conv      48 s] h 1.0 im
+[conv      53 s] {"cells": 150528, "dofs": 49485, "backend": "direct", "s": 5.0, "rss_gb": 1.84, "pet_mm3": 11750.0}
+[conv      53 s]   handling 50 N at the middle of CML-B0 along its +y [x1, limi: peak 0.5702, peak_sub 0.8007, pm:0.5 0.5185, vm:1.54 0.5784, hsv:1.0 0.5969
+[conv      53 s]   landing tilt30 az135 on XB2 [x2, limit 0.5]: peak 0.1244, peak_sub 0.213, pm:0.5 0.1384, vm:1.54 0.176, hsv:1.0 0.1384
+[conv      53 s]   hit wall +y on T1-T2-XB1 [x1, limit 1]: peak 0.054, peak_sub 0.087, pm:0.5 0.0568, vm:1.54 0.0689, hsv:1.0 0.0568
+[conv      53 s]   thrust 13 N on every pod, the climb's inertia [x2, limit 0.5: peak 0.0029, peak_sub 0.0039, pm:0.5 0.0028, vm:1.54 0.0032, hsv:1.0 0.0031
+[conv      53 s] h 1.4 im
+[conv      55 s] {"cells": 51200, "dofs": 20061, "backend": "direct", "s": 1.8, "rss_gb": 1.84, "pet_mm3": 11755.3}
+[conv      55 s]   handling 50 N at the middle of CML-B0 along its +y [x1, limi: peak 0.359, peak_sub 0.4483, pm:0.5 0.3971, vm:1.54 0.4254, hsv:1.0 0.4233
+[conv      55 s]   landing tilt30 az135 on XB2 [x2, limit 0.5]: peak 0.0623, peak_sub 0.1108, pm:0.5 0.0841, vm:1.54 0.1175, hsv:1.0 0.0915
+[conv      55 s]   hit wall +y on T1-T2-XB1 [x1, limit 1]: peak 0.0295, peak_sub 0.0521, pm:0.5 0.0409, vm:1.54 0.0503, hsv:1.0 0.0426
+[conv      55 s]   thrust 13 N on every pod, the climb's inertia [x2, limit 0.5: peak 0.0011, peak_sub 0.0017, pm:0.5 0.0014, vm:1.54 0.0021, hsv:1.0 0.0016
+[conv      55 s] h 1.2 im
+[conv      57 s] {"cells": 92160, "dofs": 30210, "backend": "direct", "s": 2.9, "rss_gb": 1.84, "pet_mm3": 11764.2}
+[conv      57 s]   handling 50 N at the middle of CML-B0 along its +y [x1, limi: peak 0.4277, peak_sub 0.5245, pm:0.5 0.4385, vm:1.54 0.488, hsv:1.0 0.5011
+[conv      57 s]   landing tilt30 az135 on XB2 [x2, limit 0.5]: peak 0.0743, peak_sub 0.1463, pm:0.5 0.1078, vm:1.54 0.1469, hsv:1.0 0.0984
+[conv      57 s]   hit wall +y on T1-T2-XB1 [x1, limit 1]: peak 0.0373, peak_sub 0.0596, pm:0.5 0.0519, vm:1.54 0.0566, hsv:1.0 0.0479
+[conv      57 s]   thrust 13 N on every pod, the climb's inertia [x2, limit 0.5: peak 0.0017, peak_sub 0.0023, pm:0.5 0.002, vm:1.54 0.0027, hsv:1.0 0.0021
+[conv      57 s] h 0.8 im
+[conv      66 s] {"cells": 229376, "dofs": 91101, "backend": "direct", "s": 8.8, "rss_gb": 1.84, "pet_mm3": 11758.6}
+[conv      66 s]   handling 50 N at the middle of CML-B0 along its +y [x1, limi: peak 0.5765, peak_sub 0.7909, pm:0.5 0.5135, vm:1.54 0.5583, hsv:1.0 0.5902
+[conv      66 s]   landing tilt30 az135 on XB2 [x2, limit 0.5]: peak 0.1721, peak_sub 0.2488, pm:0.5 0.1518, vm:1.54 0.1935, hsv:1.0 0.1522
+[conv      66 s]   hit wall +y on T1-T2-XB1 [x1, limit 1]: peak 0.0804, peak_sub 0.1181, pm:0.5 0.073, vm:1.54 0.0713, hsv:1.0 0.0656
+[conv      66 s]   thrust 13 N on every pod, the climb's inertia [x2, limit 0.5: peak 0.003, peak_sub 0.0051, pm:0.5 0.0033, vm:1.54 0.0036, hsv:1.0 0.0031
+[conv      66 s] h 0.67 im
+[conv      82 s] {"cells": 368640, "dofs": 149139, "backend": "direct", "s": 15.6, "rss_gb": 2.2, "pet_mm3": 11755.0}
+[conv      82 s]   handling 50 N at the middle of CML-B0 along its +y [x1, limi: peak 0.6116, peak_sub 1.0301, pm:0.5 0.6978, vm:1.54 0.5986, hsv:1.0 0.5534
+[conv      82 s]   landing tilt30 az135 on XB2 [x2, limit 0.5]: peak 0.1802, peak_sub 0.3305, pm:0.5 0.1658, vm:1.54 0.1839, hsv:1.0 0.1505
+[conv      82 s]   hit wall +y on T1-T2-XB1 [x1, limit 1]: peak 0.0796, peak_sub 0.1501, pm:0.5 0.0722, vm:1.54 0.0685, hsv:1.0 0.0607
+[conv      82 s]   thrust 13 N on every pod, the climb's inertia [x2, limit 0.5: peak 0.0036, peak_sub 0.0059, pm:0.5 0.0036, vm:1.54 0.0035, hsv:1.0 0.003
+[conv      82 s] h 0.57 im
+[conv     111 s] {"cells": 619520, "dofs": 234150, "backend": "direct", "s": 29.6, "rss_gb": 3.48, "pet_mm3": 11736.4}
+[conv     111 s]   handling 50 N at the middle of CML-B0 along its +y [x1, limi: peak 1.1732, peak_sub 1.6866, pm:0.5 0.7876, vm:1.54 0.6273, hsv:1.0 0.8913
+[conv     111 s]   landing tilt30 az135 on XB2 [x2, limit 0.5]: peak 0.3444, peak_sub 0.5581, pm:0.5 0.2556, vm:1.54 0.2051, hsv:1.0 0.2855
+[conv     111 s]   hit wall +y on T1-T2-XB1 [x1, limit 1]: peak 0.163, peak_sub 0.234, pm:0.5 0.1045, vm:1.54 0.0773, hsv:1.0 0.1228
+[conv     111 s]   thrust 13 N on every pod, the climb's inertia [x2, limit 0.5: peak 0.0066, peak_sub 0.0084, pm:0.5 0.0055, vm:1.54 0.0042, hsv:1.0 0.0054
+[conv     111 s] h 0.5 im
+[conv     160 s] {"cells": 878592, "dofs": 339699, "backend": "direct", "s": 48.1, "rss_gb": 5.28, "pet_mm3": 11766.4}
+[conv     160 s]   handling 50 N at the middle of CML-B0 along its +y [x1, limi: peak 1.2254, peak_sub 1.8459, pm:0.5 0.7387, vm:1.54 0.6224, hsv:1.0 0.884
+[conv     160 s]   landing tilt30 az135 on XB2 [x2, limit 0.5]: peak 0.4214, peak_sub 0.6137, pm:0.5 0.2414, vm:1.54 0.1982, hsv:1.0 0.2745
+[conv     160 s]   hit wall +y on T1-T2-XB1 [x1, limit 1]: peak 0.1908, peak_sub 0.3165, pm:0.5 0.0984, vm:1.54 0.0785, hsv:1.0 0.112
+[conv     160 s]   thrust 13 N on every pod, the climb's inertia [x2, limit 0.5: peak 0.0064, peak_sub 0.0079, pm:0.5 0.0049, vm:1.54 0.004, hsv:1.0 0.005
+[conv     160 s] h 0.44 im
+[conv     233 s] {"cells": 1204224, "dofs": 485880, "backend": "direct", "s": 73.6, "rss_gb": 7.82, "pet_mm3": 11707.1}
+[conv     233 s]   handling 50 N at the middle of CML-B0 along its +y [x1, limi: peak 1.3343, peak_sub 1.9156, pm:0.5 0.8046, vm:1.54 0.6471, hsv:1.0 0.9104
+[conv     233 s]   landing tilt30 az135 on XB2 [x2, limit 0.5]: peak 0.4939, peak_sub 0.7998, pm:0.5 0.2773, vm:1.54 0.2084, hsv:1.0 0.2894
+[conv     233 s]   hit wall +y on T1-T2-XB1 [x1, limit 1]: peak 0.2095, peak_sub 0.2835, pm:0.5 0.115, vm:1.54 0.0818, hsv:1.0 0.1207
+[conv     233 s]   thrust 13 N on every pod, the climb's inertia [x2, limit 0.5: peak 0.0072, peak_sub 0.0104, pm:0.5 0.0055, vm:1.54 0.0041, hsv:1.0 0.0052
+[conv     233 s] h 0.4 im
+[conv     342 s] {"cells": 1597440, "dofs": 640923, "backend": "direct", "s": 108.7, "rss_gb": 10.68, "pet_mm3": 11757.6}
+[conv     342 s]   handling 50 N at the middle of CML-B0 along its +y [x1, limi: peak 1.4109, peak_sub 2.0869, pm:0.5 0.7541, vm:1.54 0.6267, hsv:1.0 0.885
+[conv     342 s]   landing tilt30 az135 on XB2 [x2, limit 0.5]: peak 0.4743, peak_sub 0.6756, pm:0.5 0.2116, vm:1.54 0.1956, hsv:1.0 0.2526
+[conv     342 s]   hit wall +y on T1-T2-XB1 [x1, limit 1]: peak 0.1997, peak_sub 0.2834, pm:0.5 0.0827, vm:1.54 0.0796, hsv:1.0 0.104
+[conv     342 s]   thrust 13 N on every pod, the climb's inertia [x2, limit 0.5: peak 0.0071, peak_sub 0.0115, pm:0.5 0.0044, vm:1.54 0.0041, hsv:1.0 0.0048
+[conv     342 s] h 0.33 im
+[conv    2768 s] {"cells": 2801664, "dofs": 1110984, "backend": "mg", "s": 2426.4, "rss_gb": 13.83, "pet_mm3": 11730.0, "mg_its": [300]}
+[conv    2768 s]   handling 50 N at the middle of CML-B0 along its +y [x1, limi: peak 1.0883, peak_sub 1.7211, pm:0.5 0.6358, vm:1.54 0.4554, hsv:1.0 0.6861
+[conv    2768 s]   landing tilt30 az135 on XB2 [x2, limit 0.5]: peak 0.3508, peak_sub 0.5928, pm:0.5 0.1964, vm:1.54 0.1757, hsv:1.0 0.1993
+[conv    2768 s]   hit wall +y on T1-T2-XB1 [x1, limit 1]: peak 0.1502, peak_sub 0.2548, pm:0.5 0.0674, vm:1.54 0.0643, hsv:1.0 0.0688
+[conv    2768 s]   thrust 13 N on every pod, the climb's inertia [x2, limit 0.5: peak 0.009, peak_sub 0.013, pm:0.5 0.005, vm:1.54 0.0038, hsv:1.0 0.0051
+[conv    2768 s] done

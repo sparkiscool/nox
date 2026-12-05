@@ -1,0 +1,9869 @@
+{
+ "name": "overseer_duet",
+ "machine": "overseer",
+ "title": "overseer_duet (Duet)",
+ "cg_ref": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "thrust_axis": [
+  0,
+  0,
+  1
+ ],
+ "cg_tol_mm": 3.0,
+ "cage_margin_mm": 3.0,
+ "balance_no_swap_gate": false,
+ "openings": [
+  {
+   "part": "battery Zeee 4S 5200",
+   "axis": [
+    0,
+    0,
+    -1
+   ],
+   "half_angle_deg": 40.0,
+   "skip_probes": true
+  },
+  {
+   "part": "flow MTF-02P",
+   "axis": [
+    0,
+    0,
+    -1
+   ],
+   "half_angle_deg": 40.0,
+   "skip_probes": true
+  },
+  {
+   "part": "Unitree L2",
+   "axis": [
+    0.9659,
+    0.0,
+    -0.2588
+   ],
+   "half_angle_deg": 75.0,
+   "min_mm": 3.0,
+   "skip_probes": true,
+   "note": "inside the cage hull (cage first gated everywhere, its field cone too); a sensor's view is a clear line out through a cell, so the line probes skip its field cone only"
+  },
+  {
+   "part": "camera left",
+   "axis": [
+    0.4924,
+    0.8529,
+    -0.1736
+   ],
+   "half_angle_deg": 55.0,
+   "min_mm": 3.0,
+   "skip_probes": true,
+   "note": "inside the cage hull (cage first gated everywhere, its field cone too); a sensor's view is a clear line out through a cell, so the line probes skip its field cone only"
+  },
+  {
+   "part": "camera right",
+   "axis": [
+    0.4924,
+    -0.8529,
+    -0.1736
+   ],
+   "half_angle_deg": 55.0,
+   "min_mm": 3.0,
+   "skip_probes": true,
+   "note": "inside the cage hull (cage first gated everywhere, its field cone too); a sensor's view is a clear line out through a cell, so the line probes skip its field cone only"
+  },
+  {
+   "part": "camera rear",
+   "axis": [
+    -0.9848,
+    0.0,
+    -0.1736
+   ],
+   "half_angle_deg": 55.0,
+   "min_mm": 3.0,
+   "skip_probes": true,
+   "note": "inside the cage hull (cage first gated everywhere, its field cone too); a sensor's view is a clear line out through a cell, so the line probes skip its field cone only"
+  }
+ ],
+ "parts": [
+  {
+   "name": "node T0",
+   "role": "cage",
+   "material": "pctg",
+   "printed": true,
+   "protect": false,
+   "tag": "M",
+   "group": "cage nodes",
+   "color": "#e8e4da",
+   "note": "moment-free socket node (concurrent axes)",
+   "mass_g": 4.73,
+   "cg": [
+    252.41,
+    212.57,
+    34.23
+   ],
+   "stage": 0,
+   "solid_check_fx": true,
+   "mesh": "duet/overseer/meshes/node_t0.stl"
+  },
+  {
+   "name": "node T1",
+   "role": "cage",
+   "material": "pctg",
+   "printed": true,
+   "protect": false,
+   "tag": "M",
+   "group": "cage nodes",
+   "color": "#e8e4da",
+   "note": "moment-free socket node (concurrent axes)",
+   "mass_g": 6.1,
+   "cg": [
+    183.69,
+    276.57,
+    31.13
+   ],
+   "stage": 0,
+   "solid_check_fx": true,
+   "mesh": "duet/overseer/meshes/node_t1.stl"
+  },
+  {
+   "name": "node T2",
+   "role": "cage",
+   "material": "pctg",
+   "printed": true,
+   "protect": false,
+   "tag": "M",
+   "group": "cage nodes",
+   "color": "#e8e4da",
+   "note": "moment-free socket node (concurrent axes)",
+   "mass_g": 4.89,
+   "cg": [
+    -185.47,
+    276.32,
+    32.44
+   ],
+   "stage": 0,
+   "solid_check_fx": true,
+   "mesh": "duet/overseer/meshes/node_t2.stl"
+  },
+  {
+   "name": "node T3",
+   "role": "cage",
+   "material": "pctg",
+   "printed": true,
+   "protect": false,
+   "tag": "M",
+   "group": "cage nodes",
+   "color": "#e8e4da",
+   "note": "moment-free socket node (concurrent axes)",
+   "mass_g": 5.9,
+   "cg": [
+    -282.72,
+    176.14,
+    31.65
+   ],
+   "stage": 0,
+   "solid_check_fx": true,
+   "mesh": "duet/overseer/meshes/node_t3.stl"
+  },
+  {
+   "name": "node T4",
+   "role": "cage",
+   "material": "pctg",
+   "printed": true,
+   "protect": false,
+   "tag": "M",
+   "group": "cage nodes",
+   "color": "#e8e4da",
+   "note": "moment-free socket node (concurrent axes)",
+   "mass_g": 5.9,
+   "cg": [
+    -282.71,
+    -176.14,
+    31.65
+   ],
+   "stage": 0,
+   "solid_check_fx": true,
+   "mesh": "duet/overseer/meshes/node_t4.stl"
+  },
+  {
+   "name": "node T5",
+   "role": "cage",
+   "material": "pctg",
+   "printed": true,
+   "protect": false,
+   "tag": "M",
+   "group": "cage nodes",
+   "color": "#e8e4da",
+   "note": "moment-free socket node (concurrent axes)",
+   "mass_g": 4.89,
+   "cg": [
+    -185.47,
+    -276.33,
+    32.44
+   ],
+   "stage": 0,
+   "solid_check_fx": true,
+   "mesh": "duet/overseer/meshes/node_t5.stl"
+  },
+  {
+   "name": "node T6",
+   "role": "cage",
+   "material": "pctg",
+   "printed": true,
+   "protect": false,
+   "tag": "M",
+   "group": "cage nodes",
+   "color": "#e8e4da",
+   "note": "moment-free socket node (concurrent axes)",
+   "mass_g": 6.1,
+   "cg": [
+    183.69,
+    -276.56,
+    31.13
+   ],
+   "stage": 0,
+   "solid_check_fx": true,
+   "mesh": "duet/overseer/meshes/node_t6.stl"
+  },
+  {
+   "name": "node T7",
+   "role": "cage",
+   "material": "pctg",
+   "printed": true,
+   "protect": false,
+   "tag": "M",
+   "group": "cage nodes",
+   "color": "#e8e4da",
+   "note": "moment-free socket node (concurrent axes)",
+   "mass_g": 4.73,
+   "cg": [
+    252.41,
+    212.57,
+    34.23
+   ],
+   "stage": 0,
+   "solid_check_fx": true,
+   "mesh": "duet/overseer/meshes/node_t0.stl",
+   "pose": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     -1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "node B0",
+   "role": "cage",
+   "material": "pctg",
+   "printed": true,
+   "protect": false,
+   "tag": "M",
+   "group": "cage nodes",
+   "color": "#e8e4da",
+   "note": "moment-free socket node (concurrent axes), dome seat",
+   "mass_g": 16.13,
+   "cg": [
+    208.35,
+    230.04,
+    -116.18
+   ],
+   "print_down": [
+    -0.0,
+    -0.0,
+    1.0
+   ],
+   "stage": 0,
+   "solid_check_fx": true,
+   "mesh": "duet/overseer/meshes/node_b0.stl"
+  },
+  {
+   "name": "node B1",
+   "role": "cage",
+   "material": "pctg",
+   "printed": true,
+   "protect": false,
+   "tag": "M",
+   "group": "cage nodes",
+   "color": "#e8e4da",
+   "note": "moment-free socket node (concurrent axes), dome seat",
+   "mass_g": 13.73,
+   "cg": [
+    1.71,
+    274.53,
+    -115.5
+   ],
+   "print_down": [
+    0.002,
+    -0.259,
+    0.966
+   ],
+   "stage": 0,
+   "solid_check_fx": true,
+   "mesh": "duet/overseer/meshes/node_b1.stl"
+  },
+  {
+   "name": "node B2",
+   "role": "cage",
+   "material": "pctg",
+   "printed": true,
+   "protect": false,
+   "tag": "M",
+   "group": "cage nodes",
+   "color": "#e8e4da",
+   "note": "moment-free socket node (concurrent axes), dome seat",
+   "mass_g": 10.66,
+   "cg": [
+    -230.83,
+    228.75,
+    -116.65
+   ],
+   "print_down": [
+    0.183,
+    -0.183,
+    0.966
+   ],
+   "stage": 0,
+   "solid_check_fx": true,
+   "mesh": "duet/overseer/meshes/node_b2.stl"
+  },
+  {
+   "name": "node B3",
+   "role": "cage",
+   "material": "pctg",
+   "printed": true,
+   "protect": false,
+   "tag": "M",
+   "group": "cage nodes",
+   "color": "#e8e4da",
+   "note": "moment-free socket node (concurrent axes), dome seat",
+   "mass_g": 15.55,
+   "cg": [
+    236.58,
+    0.0,
+    20.35
+   ],
+   "print_down": [
+    0.259,
+    -0.0,
+    0.966
+   ],
+   "stage": 0,
+   "solid_check_fx": true,
+   "mesh": "duet/overseer/meshes_topo/B3_topo.stl",
+   "mesh_drawn": "duet/overseer/meshes/node_b3.stl",
+   "mass_drawn_g": 16.67,
+   "cg_drawn": [
+    -275.33,
+    -0.0,
+    -114.68
+   ],
+   "pose_drawn": null,
+   "pose": [
+    [
+     -0.965885549,
+     0.0,
+     -0.258969314,
+     -41.937946606
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.258969314,
+     0.0,
+     -0.965885549,
+     -156.417206178
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "topo": {
+    "run": "duet/overseer/topo_runs/B3/rq_full26_q60",
+    "accepted": true,
+    "worst_topo": 0.514,
+    "worst_drawn": 0.53,
+    "twin_of": null
+   }
+  },
+  {
+   "name": "node B4",
+   "role": "cage",
+   "material": "pctg",
+   "printed": true,
+   "protect": false,
+   "tag": "M",
+   "group": "cage nodes",
+   "color": "#e8e4da",
+   "note": "moment-free socket node (concurrent axes), dome seat",
+   "mass_g": 10.66,
+   "cg": [
+    -230.83,
+    228.75,
+    -116.65
+   ],
+   "print_down": [
+    0.183,
+    0.183,
+    0.966
+   ],
+   "stage": 0,
+   "solid_check_fx": true,
+   "mesh": "duet/overseer/meshes/node_b2.stl",
+   "pose": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     -1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "node B5",
+   "role": "cage",
+   "material": "pctg",
+   "printed": true,
+   "protect": false,
+   "tag": "M",
+   "group": "cage nodes",
+   "color": "#e8e4da",
+   "note": "moment-free socket node (concurrent axes), dome seat",
+   "mass_g": 13.73,
+   "cg": [
+    1.71,
+    -274.53,
+    -115.5
+   ],
+   "print_down": [
+    0.002,
+    0.259,
+    0.966
+   ],
+   "stage": 0,
+   "solid_check_fx": true,
+   "mesh": "duet/overseer/meshes/node_b5.stl"
+  },
+  {
+   "name": "node B6",
+   "role": "cage",
+   "material": "pctg",
+   "printed": true,
+   "protect": false,
+   "tag": "M",
+   "group": "cage nodes",
+   "color": "#e8e4da",
+   "note": "moment-free socket node (concurrent axes), dome seat",
+   "mass_g": 16.13,
+   "cg": [
+    208.35,
+    230.04,
+    -116.18
+   ],
+   "print_down": [
+    -0.0,
+    -0.0,
+    1.0
+   ],
+   "stage": 0,
+   "solid_check_fx": true,
+   "mesh": "duet/overseer/meshes/node_b0.stl",
+   "pose": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     -1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "node B7",
+   "role": "cage",
+   "material": "pctg",
+   "printed": true,
+   "protect": false,
+   "tag": "M",
+   "group": "cage nodes",
+   "color": "#e8e4da",
+   "note": "moment-free socket node (concurrent axes), dome seat",
+   "mass_g": 19.26,
+   "cg": [
+    207.77,
+    0.4,
+    -113.34
+   ],
+   "print_down": [
+    -0.3747,
+    -0.9271,
+    0.0
+   ],
+   "stage": 0,
+   "solid_check_fx": true,
+   "mesh": "duet/overseer/meshes/node_b7.stl"
+  },
+  {
+   "name": "node RC",
+   "role": "cage",
+   "material": "pctg",
+   "printed": true,
+   "protect": false,
+   "tag": "M",
+   "group": "cage nodes",
+   "color": "#e8e4da",
+   "note": "moment-free socket node (concurrent axes)",
+   "mass_g": 19.79,
+   "cg": [
+    9.91,
+    0.0,
+    33.52
+   ],
+   "stage": 0,
+   "solid_check_fx": true,
+   "mesh": "duet/overseer/meshes/node_rc.stl"
+  },
+  {
+   "name": "node RB",
+   "role": "cage",
+   "material": "pctg",
+   "printed": true,
+   "protect": false,
+   "tag": "M",
+   "group": "cage nodes",
+   "color": "#e8e4da",
+   "note": "moment-free socket node (concurrent axes)",
+   "mass_g": 2.51,
+   "cg": [
+    -282.69,
+    0.0,
+    34.11
+   ],
+   "stage": 0,
+   "solid_check_fx": true,
+   "mesh": "duet/overseer/meshes/node_rb.stl"
+  },
+  {
+   "name": "node CML",
+   "role": "cage",
+   "material": "pctg",
+   "printed": true,
+   "protect": false,
+   "tag": "M",
+   "group": "cage nodes",
+   "color": "#e8e4da",
+   "note": "moment-free socket node (concurrent axes)",
+   "mass_g": 14.23,
+   "cg": [
+    20.08,
+    246.8,
+    -42.77
+   ],
+   "stage": 0,
+   "solid_check_fx": true,
+   "mesh": "duet/overseer/meshes/node_cml.stl"
+  },
+  {
+   "name": "node CMR",
+   "role": "cage",
+   "material": "pctg",
+   "printed": true,
+   "protect": false,
+   "tag": "M",
+   "group": "cage nodes",
+   "color": "#e8e4da",
+   "note": "moment-free socket node (concurrent axes)",
+   "mass_g": 14.23,
+   "cg": [
+    20.08,
+    246.8,
+    -42.77
+   ],
+   "stage": 0,
+   "solid_check_fx": true,
+   "mesh": "duet/overseer/meshes/node_cml.stl",
+   "pose": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     -1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "node CMB",
+   "role": "cage",
+   "material": "pctg",
+   "printed": true,
+   "protect": false,
+   "tag": "M",
+   "group": "cage nodes",
+   "color": "#e8e4da",
+   "note": "moment-free socket node (concurrent axes)",
+   "mass_g": 26.39,
+   "cg": [
+    -261.34,
+    -0.27,
+    22.08
+   ],
+   "stage": 0,
+   "solid_check_fx": true,
+   "mesh": "duet/overseer/meshes_topo/CMB_topo.stl",
+   "mesh_drawn": "duet/overseer/meshes/node_cmb.stl",
+   "mass_drawn_g": 26.4,
+   "cg_drawn": [
+    -262.39,
+    0.0,
+    -28.59
+   ],
+   "pose_drawn": null,
+   "pose": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     -48.602783203
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "topo": {
+    "run": "duet/overseer/topo_runs/CMB/pass5_g100h12",
+    "accepted": true,
+    "worst_topo": 0.533,
+    "worst_drawn": 1.674,
+    "twin_of": null
+   }
+  },
+  {
+   "name": "node NA",
+   "role": "cage",
+   "material": "pctg",
+   "printed": true,
+   "protect": false,
+   "tag": "M",
+   "group": "cage nodes",
+   "color": "#e8e4da",
+   "note": "moment-free socket node (concurrent axes)",
+   "mass_g": 5.07,
+   "cg": [
+    351.34,
+    0.0,
+    -37.23
+   ],
+   "stage": 0,
+   "solid_check_fx": true,
+   "mesh": "duet/overseer/meshes/node_na.stl"
+  },
+  {
+   "name": "dome B0",
+   "role": "cage",
+   "material": "tpu_foam",
+   "printed": true,
+   "protect": false,
+   "tag": "E",
+   "group": "crushers",
+   "color": "#3a7bd5",
+   "note": "TPU 95A hex-core column (foot, duet/bumpers OS1 pick c65ee625: radius 14, crown 21 over the dish floor z_f 3.5, 20 %, 5 mm cap at 15 %); its envelope here, duet/bumpers draws the part with its captured PCTG stadium plate (21 x 11 x 2.4, bosses to the floor); mass with the plate, two M3 x 12 and two Ruthex M3 (E)",
+   "mass_g": 6.9,
+   "cg": [
+    211.5,
+    240.5,
+    -135.53
+   ],
+   "stage": 0,
+   "mesh": "duet/overseer/meshes/dome_b0.stl"
+  },
+  {
+   "name": "dome B1",
+   "role": "cage",
+   "material": "tpu_foam",
+   "printed": true,
+   "protect": false,
+   "tag": "E",
+   "group": "crushers",
+   "color": "#3a7bd5",
+   "note": "TPU 95A hex-core column (foot, duet/bumpers OS1 pick c65ee625: radius 14, crown 21 over the dish floor z_f 4, 20 %, 5 mm cap at 15 %); its envelope here, duet/bumpers draws the part with its captured PCTG stadium plate (21 x 11 x 2.4, bosses to the floor); mass with the plate, two M3 x 12 and two Ruthex M3 (E)",
+   "mass_g": 6.9,
+   "cg": [
+    -0.03,
+    283.34,
+    -135.52
+   ],
+   "stage": 0,
+   "mesh": "duet/overseer/meshes/dome_b1.stl"
+  },
+  {
+   "name": "dome B2",
+   "role": "cage",
+   "material": "tpu_foam",
+   "printed": true,
+   "protect": false,
+   "tag": "E",
+   "group": "crushers",
+   "color": "#3a7bd5",
+   "note": "TPU 95A hex-core column (foot, duet/bumpers OS1 pick c65ee625: radius 14, crown 21 over the dish floor z_f 3.5, 20 %, 5 mm cap at 15 %); its envelope here, duet/bumpers draws the part with its captured PCTG stadium plate (21 x 11 x 2.4, bosses to the floor); mass with the plate, two M3 x 12 and two Ruthex M3 (E)",
+   "mass_g": 6.9,
+   "cg": [
+    -239.44,
+    233.39,
+    -135.03
+   ],
+   "stage": 0,
+   "mesh": "duet/overseer/meshes/dome_b2.stl"
+  },
+  {
+   "name": "dome B3",
+   "role": "cage",
+   "material": "tpu_foam",
+   "printed": true,
+   "protect": false,
+   "tag": "E",
+   "group": "crushers",
+   "color": "#3a7bd5",
+   "note": "TPU 95A hex-core column (foot, duet/bumpers OS1 pick c65ee625: radius 14, crown 21 over the dish floor z_f 3.75, 20 %, 5 mm cap at 15 %); its envelope here, duet/bumpers draws the part with its captured PCTG stadium plate (21 x 11 x 2.4, bosses to the floor); mass with the plate, two M3 x 12 and two Ruthex M3 (E)",
+   "mass_g": 6.9,
+   "cg": [
+    -289.33,
+    0.0,
+    -135.28
+   ],
+   "stage": 0,
+   "mesh": "duet/overseer/meshes/dome_b3.stl"
+  },
+  {
+   "name": "dome B4",
+   "role": "cage",
+   "material": "tpu_foam",
+   "printed": true,
+   "protect": false,
+   "tag": "E",
+   "group": "crushers",
+   "color": "#3a7bd5",
+   "note": "TPU 95A hex-core column (foot, duet/bumpers OS1 pick c65ee625: radius 14, crown 21 over the dish floor z_f 3.5, 20 %, 5 mm cap at 15 %); its envelope here, duet/bumpers draws the part with its captured PCTG stadium plate (21 x 11 x 2.4, bosses to the floor); mass with the plate, two M3 x 12 and two Ruthex M3 (E)",
+   "mass_g": 6.9,
+   "cg": [
+    -239.44,
+    233.39,
+    -135.03
+   ],
+   "stage": 0,
+   "mesh": "duet/overseer/meshes/dome_b2.stl",
+   "pose": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     -1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "dome B5",
+   "role": "cage",
+   "material": "tpu_foam",
+   "printed": true,
+   "protect": false,
+   "tag": "E",
+   "group": "crushers",
+   "color": "#3a7bd5",
+   "note": "TPU 95A hex-core column (foot, duet/bumpers OS1 pick c65ee625: radius 14, crown 21 over the dish floor z_f 4, 20 %, 5 mm cap at 15 %); its envelope here, duet/bumpers draws the part with its captured PCTG stadium plate (21 x 11 x 2.4, bosses to the floor); mass with the plate, two M3 x 12 and two Ruthex M3 (E)",
+   "mass_g": 6.9,
+   "cg": [
+    -0.03,
+    283.34,
+    -135.52
+   ],
+   "stage": 0,
+   "mesh": "duet/overseer/meshes/dome_b1.stl",
+   "pose": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     -1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "dome B6",
+   "role": "cage",
+   "material": "tpu_foam",
+   "printed": true,
+   "protect": false,
+   "tag": "E",
+   "group": "crushers",
+   "color": "#3a7bd5",
+   "note": "TPU 95A hex-core column (foot, duet/bumpers OS1 pick c65ee625: radius 14, crown 21 over the dish floor z_f 3.5, 20 %, 5 mm cap at 15 %); its envelope here, duet/bumpers draws the part with its captured PCTG stadium plate (21 x 11 x 2.4, bosses to the floor); mass with the plate, two M3 x 12 and two Ruthex M3 (E)",
+   "mass_g": 6.9,
+   "cg": [
+    211.5,
+    240.5,
+    -135.53
+   ],
+   "stage": 0,
+   "mesh": "duet/overseer/meshes/dome_b0.stl",
+   "pose": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     -1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "dome B7",
+   "role": "cage",
+   "material": "tpu_foam",
+   "printed": true,
+   "protect": false,
+   "tag": "E",
+   "group": "crushers",
+   "color": "#3a7bd5",
+   "note": "TPU 95A hex-core column (foot, duet/bumpers OS1 pick c65ee625: radius 14, crown 21 over the dish floor z_f 4.25, 20 %, 5 mm cap at 15 %); its envelope here, duet/bumpers draws the part with its captured PCTG stadium plate (21 x 11 x 2.4, bosses to the floor); mass with the plate, two M3 x 12 and two Ruthex M3 (E)",
+   "mass_g": 6.9,
+   "cg": [
+    212.45,
+    0.0,
+    -135.76
+   ],
+   "stage": 0,
+   "mesh": "duet/overseer/meshes/dome_b7.stl"
+  },
+  {
+   "name": "motor pod 1",
+   "role": "structure",
+   "material": "pctg",
+   "printed": true,
+   "protect": false,
+   "tag": "M",
+   "group": "pods",
+   "color": "#e8e4da",
+   "note": "the pod: hub on three members (arm, brace, leg) and four \u00d812 boss on \u00d86 ribs, 21 out on the diagonals, Ruthex M3 inserts (\u00d84.0 x 6.7) for the motor plate's screws",
+   "mass_g": 23.16,
+   "cg": [
+    131.69,
+    122.9,
+    23.0
+   ],
+   "stage": 0,
+   "solid_check_fx": true,
+   "mesh": "duet/overseer/meshes_topo/pod1_topo.stl",
+   "mesh_drawn": "duet/overseer/meshes/motor_pod_1.stl",
+   "mass_drawn_g": 20.06,
+   "cg_drawn": [
+    131.35,
+    122.76,
+    -51.09
+   ],
+   "pose_drawn": null,
+   "pose": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     -72.964317322
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "topo": {
+    "run": "duet/overseer/topo_runs/pod1/pass5_g100h12",
+    "accepted": true,
+    "worst_topo": 0.687,
+    "worst_drawn": 1.152,
+    "twin_of": null
+   }
+  },
+  {
+   "name": "motor plate 1",
+   "role": "structure",
+   "material": "pctg_cf",
+   "printed": true,
+   "protect": false,
+   "tag": "M",
+   "group": "pods",
+   "color": "#5a5a5a",
+   "note": "PCTG-CF motor plate, 3 thick: disc under the X2216, four lugs to the pod's bosses; radial slots take the 16 / 19 mm M3 pairs either way round, so one file serves all four (printed flat)",
+   "mass_g": 3.47,
+   "cg": [
+    133.35,
+    133.35,
+    2.13
+   ],
+   "print_down": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "stage": 8,
+   "mesh": "duet/overseer/meshes_topo/plate1_topo.stl",
+   "pose": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     -40.58253479
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mesh_drawn": "duet/overseer/meshes/motor_plate.stl",
+   "mass_drawn_g": 4.19,
+   "cg_drawn": [
+    0.0,
+    0.0,
+    1.5
+   ],
+   "pose_drawn": [
+    [
+     -0.590491566,
+     0.80704381,
+     0.0,
+     133.35
+    ],
+    [
+     -0.80704381,
+     -0.590491566,
+     0.0,
+     133.35
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     -40.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "topo": {
+    "run": "duet/overseer/topo_runs/plate1/pass5",
+    "accepted": true,
+    "worst_topo": 0.095,
+    "worst_drawn": null,
+    "twin_of": null
+   }
+  },
+  {
+   "name": "motor pod 2",
+   "role": "structure",
+   "material": "pctg",
+   "printed": true,
+   "protect": false,
+   "tag": "M",
+   "group": "pods",
+   "color": "#e8e4da",
+   "note": "the pod: hub on three members (arm, brace, leg) and four \u00d812 boss on \u00d86 ribs, 21 out on the diagonals, Ruthex M3 inserts (\u00d84.0 x 6.7) for the motor plate's screws",
+   "mass_g": 15.71,
+   "cg": [
+    -127.97,
+    126.32,
+    16.16
+   ],
+   "stage": 0,
+   "solid_check_fx": true,
+   "mesh": "duet/overseer/meshes_topo/pod2_topo.stl",
+   "mesh_drawn": "duet/overseer/meshes/motor_pod_2.stl",
+   "mass_drawn_g": 14.5,
+   "cg_drawn": [
+    -127.69,
+    125.89,
+    -48.33
+   ],
+   "pose_drawn": null,
+   "pose": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     -64.481269836
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "topo": {
+    "run": "duet/overseer/topo_runs/pod2/pass5_g70",
+    "accepted": true,
+    "worst_topo": 0.338,
+    "worst_drawn": 0.646,
+    "twin_of": null
+   }
+  },
+  {
+   "name": "motor plate 2",
+   "role": "structure",
+   "material": "pctg_cf",
+   "printed": true,
+   "protect": false,
+   "tag": "M",
+   "group": "pods",
+   "color": "#5a5a5a",
+   "note": "PCTG-CF motor plate, 3 thick: disc under the X2216, four lugs to the pod's bosses; radial slots take the 16 / 19 mm M3 pairs either way round, so one file serves all four (printed flat)",
+   "mass_g": 3.47,
+   "cg": [
+    133.35,
+    133.35,
+    2.13
+   ],
+   "print_down": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "stage": 8,
+   "mesh": "duet/overseer/meshes_topo/plate1_topo.stl",
+   "pose": [
+    [
+     0.273431311,
+     -0.961891531,
+     0.0,
+     -41.543829671
+    ],
+    [
+     0.961891531,
+     0.273431311,
+     0.0,
+     -31.380301082
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     -40.58253479
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mesh_drawn": "duet/overseer/meshes/motor_plate.stl",
+   "mass_drawn_g": 4.19,
+   "cg_drawn": [
+    -0.0,
+    0.0,
+    1.5
+   ],
+   "pose_drawn": [
+    [
+     0.614829723,
+     0.788659884,
+     0.0,
+     -133.35
+    ],
+    [
+     -0.788659884,
+     0.614829723,
+     0.0,
+     133.35
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     -40.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "topo": {
+    "run": "duet/overseer/topo_runs/plate1/pass5 (posed)",
+    "accepted": true,
+    "worst_topo": 0.095,
+    "worst_drawn": null,
+    "twin_of": "motor plate 1"
+   }
+  },
+  {
+   "name": "motor pod 3",
+   "role": "structure",
+   "material": "pctg",
+   "printed": true,
+   "protect": false,
+   "tag": "M",
+   "group": "pods",
+   "color": "#e8e4da",
+   "note": "the pod: hub on three members (arm, brace, leg) and four \u00d812 boss on \u00d86 ribs, 21 out on the diagonals, Ruthex M3 inserts (\u00d84.0 x 6.7) for the motor plate's screws",
+   "mass_g": 15.71,
+   "cg": [
+    -127.97,
+    -126.32,
+    16.16
+   ],
+   "stage": 0,
+   "solid_check_fx": true,
+   "mesh": "duet/overseer/meshes_topo/pod3_topo.stl",
+   "mesh_drawn": "duet/overseer/meshes/motor_pod_3.stl",
+   "mass_drawn_g": 14.5,
+   "cg_drawn": [
+    -127.69,
+    -125.89,
+    -48.33
+   ],
+   "pose_drawn": null,
+   "pose": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     -64.481269836
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "topo": {
+    "run": "duet/overseer/topo_runs/pod2/pass5_g70 (mirrored in y)",
+    "accepted": true,
+    "worst_topo": 0.338,
+    "worst_drawn": 0.646,
+    "twin_of": "motor pod 2"
+   }
+  },
+  {
+   "name": "motor plate 3",
+   "role": "structure",
+   "material": "pctg_cf",
+   "printed": true,
+   "protect": false,
+   "tag": "M",
+   "group": "pods",
+   "color": "#5a5a5a",
+   "note": "PCTG-CF motor plate, 3 thick: disc under the X2216, four lugs to the pod's bosses; radial slots take the 16 / 19 mm M3 pairs either way round, so one file serves all four (printed flat)",
+   "mass_g": 3.47,
+   "cg": [
+    133.35,
+    133.35,
+    2.13
+   ],
+   "print_down": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "stage": 8,
+   "mesh": "duet/overseer/meshes_topo/plate1_topo.stl",
+   "pose": [
+    [
+     -0.999534843,
+     -0.030497512,
+     0.0,
+     4.004814532
+    ],
+    [
+     0.030497512,
+     -0.999534843,
+     0.0,
+     -4.128871968
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     -40.58253479
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mesh_drawn": "duet/overseer/meshes/motor_plate.stl",
+   "mass_drawn_g": 4.19,
+   "cg_drawn": [
+    -0.0,
+    0.0,
+    1.5
+   ],
+   "pose_drawn": [
+    [
+     0.614829723,
+     -0.788659884,
+     0.0,
+     -133.35
+    ],
+    [
+     0.788659884,
+     0.614829723,
+     0.0,
+     -133.35
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     -40.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "topo": {
+    "run": "duet/overseer/topo_runs/plate1/pass5 (posed)",
+    "accepted": true,
+    "worst_topo": 0.095,
+    "worst_drawn": null,
+    "twin_of": "motor plate 1"
+   }
+  },
+  {
+   "name": "motor pod 4",
+   "role": "structure",
+   "material": "pctg",
+   "printed": true,
+   "protect": false,
+   "tag": "M",
+   "group": "pods",
+   "color": "#e8e4da",
+   "note": "the pod: hub on three members (arm, brace, leg) and four \u00d812 boss on \u00d86 ribs, 21 out on the diagonals, Ruthex M3 inserts (\u00d84.0 x 6.7) for the motor plate's screws",
+   "mass_g": 23.16,
+   "cg": [
+    131.69,
+    -122.9,
+    23.0
+   ],
+   "stage": 0,
+   "solid_check_fx": true,
+   "mesh": "duet/overseer/meshes_topo/pod4_topo.stl",
+   "mesh_drawn": "duet/overseer/meshes/motor_pod_4.stl",
+   "mass_drawn_g": 20.06,
+   "cg_drawn": [
+    131.36,
+    -122.76,
+    -51.09
+   ],
+   "pose_drawn": null,
+   "pose": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     -72.964317322
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "topo": {
+    "run": "duet/overseer/topo_runs/pod1/pass5_g100h12 (mirrored in y)",
+    "accepted": true,
+    "worst_topo": 0.687,
+    "worst_drawn": 1.152,
+    "twin_of": "motor pod 1"
+   }
+  },
+  {
+   "name": "motor plate 4",
+   "role": "structure",
+   "material": "pctg_cf",
+   "printed": true,
+   "protect": false,
+   "tag": "M",
+   "group": "pods",
+   "color": "#5a5a5a",
+   "note": "PCTG-CF motor plate, 3 thick: disc under the X2216, four lugs to the pod's bosses; radial slots take the 16 / 19 mm M3 pairs either way round, so one file serves all four (printed flat)",
+   "mass_g": 3.47,
+   "cg": [
+    133.35,
+    133.35,
+    2.13
+   ],
+   "print_down": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "stage": 8,
+   "mesh": "duet/overseer/meshes_topo/plate1_topo.stl",
+   "pose": [
+    [
+     -0.302639422,
+     0.953105126,
+     0.0,
+     46.610398352
+    ],
+    [
+     -0.953105126,
+     -0.302639422,
+     0.0,
+     34.103535364
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     -40.58253479
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mesh_drawn": "duet/overseer/meshes/motor_plate.stl",
+   "mass_drawn_g": 4.19,
+   "cg_drawn": [
+    0.0,
+    0.0,
+    1.5
+   ],
+   "pose_drawn": [
+    [
+     -0.590491566,
+     -0.80704381,
+     0.0,
+     133.35
+    ],
+    [
+     0.80704381,
+     -0.590491566,
+     0.0,
+     -133.35
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     -40.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "topo": {
+    "run": "duet/overseer/topo_runs/plate1/pass5 (posed)",
+    "accepted": true,
+    "worst_topo": 0.095,
+    "worst_drawn": null,
+    "twin_of": "motor plate 1"
+   }
+  },
+  {
+   "name": "core",
+   "role": "structure",
+   "material": "pctg",
+   "printed": true,
+   "protect": false,
+   "tag": "M",
+   "group": "core",
+   "color": "#e8e4da",
+   "note": "V2 core round Spark's mounts (elec_layout): floor tray with his \u00d87 Pi posts, the buck bay and the flow clip's two \u00d812 x 6.5 insert bosses; the 3.0 shelf with the stack's stud holes, \u00d87 driver holes and the UBEC bay; a top ring with the arm and roof hubs; front and +y walls (the -y side open for the Pi's side slide); the Pi's plugs out the front wall's window; the pack's front claws and returns and the XT60W-M's sleeve under the floor; 2 outside the props' wash. Drawn: the topology run replaces it",
+   "mass_g": 155.32,
+   "cg": [
+    2.71,
+    4.02,
+    -45.52
+   ],
+   "stage": 0,
+   "mesh": "duet/overseer/meshes/core.stl"
+  },
+  {
+   "name": "head mount",
+   "role": "structure",
+   "material": "pctg",
+   "printed": true,
+   "protect": false,
+   "tag": "M",
+   "group": "head",
+   "color": "#e8e4da",
+   "note": "the L2's plate (behind its base plane), four tube sockets, the two front cameras' plates",
+   "mass_g": 42.35,
+   "cg": [
+    211.46,
+    0.14,
+    -35.39
+   ],
+   "stage": 0,
+   "print_down": [
+    -0.0087,
+    0.9112,
+    -0.4119
+   ],
+   "mesh": "duet/overseer/meshes/head_mount.stl"
+  },
+  {
+   "name": "Unitree L2",
+   "role": "bought",
+   "material": "bought",
+   "printed": false,
+   "protect": true,
+   "tag": "M",
+   "group": "head",
+   "color": "#111111",
+   "note": "75 x 75 x 65, 230 g; axis 15 deg down; inside the cage hull at the nose, no prop in its 75 deg field (cage members may cross it, Spark 3 Dec)",
+   "mass_g": 230.0,
+   "cg": [
+    263.24,
+    0.0,
+    -28.41
+   ],
+   "stage": 7,
+   "mesh": "duet/overseer/meshes/unitree_l2.stl"
+  },
+  {
+   "name": "motor 1",
+   "role": "bought",
+   "material": "bought",
+   "printed": false,
+   "protect": true,
+   "tag": "E",
+   "group": "motors",
+   "color": "#444444",
+   "note": "SunnySky X2216 II 880 KV with screws (M)",
+   "mass_g": 81.0,
+   "cg": [
+    133.35,
+    133.35,
+    -24.0
+   ],
+   "stage": 8,
+   "mesh": "duet/overseer/meshes/motor_1.stl"
+  },
+  {
+   "name": "prop 1 (1045 swept)",
+   "role": "bought",
+   "material": "bought",
+   "printed": false,
+   "protect": true,
+   "tag": "E",
+   "group": "props",
+   "color": "#9aa5b1",
+   "note": "1045 swept disc",
+   "mass_g": 10.0,
+   "cg": [
+    133.35,
+    133.35,
+    0.0
+   ],
+   "stage": 12,
+   "mesh": "duet/overseer/meshes/prop_1__1045_swept.stl"
+  },
+  {
+   "name": "motor 2",
+   "role": "bought",
+   "material": "bought",
+   "printed": false,
+   "protect": true,
+   "tag": "E",
+   "group": "motors",
+   "color": "#444444",
+   "note": "SunnySky X2216 II 880 KV with screws (M)",
+   "mass_g": 81.0,
+   "cg": [
+    -133.35,
+    133.35,
+    -24.0
+   ],
+   "stage": 8,
+   "mesh": "duet/overseer/meshes/motor_2.stl"
+  },
+  {
+   "name": "prop 2 (1045 swept)",
+   "role": "bought",
+   "material": "bought",
+   "printed": false,
+   "protect": true,
+   "tag": "E",
+   "group": "props",
+   "color": "#9aa5b1",
+   "note": "1045 swept disc",
+   "mass_g": 10.0,
+   "cg": [
+    -133.35,
+    133.35,
+    0.0
+   ],
+   "stage": 12,
+   "mesh": "duet/overseer/meshes/prop_2__1045_swept.stl"
+  },
+  {
+   "name": "motor 3",
+   "role": "bought",
+   "material": "bought",
+   "printed": false,
+   "protect": true,
+   "tag": "E",
+   "group": "motors",
+   "color": "#444444",
+   "note": "SunnySky X2216 II 880 KV with screws (M)",
+   "mass_g": 81.0,
+   "cg": [
+    -133.35,
+    -133.35,
+    -24.0
+   ],
+   "stage": 8,
+   "mesh": "duet/overseer/meshes/motor_3.stl"
+  },
+  {
+   "name": "prop 3 (1045 swept)",
+   "role": "bought",
+   "material": "bought",
+   "printed": false,
+   "protect": true,
+   "tag": "E",
+   "group": "props",
+   "color": "#9aa5b1",
+   "note": "1045 swept disc",
+   "mass_g": 10.0,
+   "cg": [
+    -133.35,
+    -133.35,
+    0.0
+   ],
+   "stage": 12,
+   "mesh": "duet/overseer/meshes/prop_3__1045_swept.stl"
+  },
+  {
+   "name": "motor 4",
+   "role": "bought",
+   "material": "bought",
+   "printed": false,
+   "protect": true,
+   "tag": "E",
+   "group": "motors",
+   "color": "#444444",
+   "note": "SunnySky X2216 II 880 KV with screws (M)",
+   "mass_g": 81.0,
+   "cg": [
+    133.35,
+    -133.35,
+    -24.0
+   ],
+   "stage": 8,
+   "mesh": "duet/overseer/meshes/motor_4.stl"
+  },
+  {
+   "name": "prop 4 (1045 swept)",
+   "role": "bought",
+   "material": "bought",
+   "printed": false,
+   "protect": true,
+   "tag": "E",
+   "group": "props",
+   "color": "#9aa5b1",
+   "note": "1045 swept disc",
+   "mass_g": 10.0,
+   "cg": [
+    133.35,
+    -133.35,
+    0.0
+   ],
+   "stage": 12,
+   "mesh": "duet/overseer/meshes/prop_4__1045_swept.stl"
+  },
+  {
+   "name": "Pi 5 + Active Cooler",
+   "role": "bought",
+   "material": "bought",
+   "printed": false,
+   "protect": true,
+   "tag": "E",
+   "group": "core",
+   "color": "#1c1c1c",
+   "note": "85 x 56 board on his four \u00d87 posts (4 x M2.5 x 5 self-tapping from above through the shelf's \u00d87 holes), Active Cooler, ports forward (spec); drawn as V1's model (bought_meshes.py: ports, GPIO 2 x 20, SoC, RAM, PMIC), turned to V2's ports; mass and CG as V2's envelope (E)",
+   "mass_g": 55.0,
+   "cg": [
+    -0.07,
+    0.0,
+    -55.63
+   ],
+   "stage": 1,
+   "mesh": "duet/overseer/meshes/pi_5___active_cooler.stl"
+  },
+  {
+   "name": "Pi 5 Active Cooler (fins and fan)",
+   "role": "bought",
+   "material": "bought",
+   "printed": false,
+   "protect": true,
+   "tag": "C",
+   "group": "core",
+   "color": "#b8bcc0",
+   "note": "V1's model of the Active Cooler (63.5 x 42.5 x 13.7, fins and fan) on the Pi; its mass is in the Pi's 55 g (as V1)",
+   "mass_g": 0.0,
+   "cg": [
+    -7.05,
+    -0.0,
+    -56.25
+   ],
+   "stage": 1,
+   "mesh": "duet/overseer/meshes/pi_5_active_cooler__fins_and_fan.stl"
+  },
+  {
+   "name": "power board",
+   "role": "bought",
+   "material": "bought",
+   "printed": false,
+   "protect": true,
+   "tag": "E",
+   "group": "core",
+   "color": "#1c1c1c",
+   "note": "on 4 x M3 x 30 studs up from under the shelf, 3.0 nylon standoff nuts; drawn as V1's 55A 4-in-1 (44 x 43.5, FETs, caps, pads) with its posts to the FC, square on V2's studs (V1 turns its stack 45 deg); the board is not on hand: V2's 60 x 60 x 10 keep-out is its own row",
+   "mass_g": 14.0,
+   "cg": [
+    0.0,
+    0.0,
+    -32.5
+   ],
+   "viewer_group": "electronics",
+   "stage": 4,
+   "mesh": "duet/overseer/meshes/power_board.stl"
+  },
+  {
+   "name": "power board keep-out",
+   "role": "keep-out",
+   "material": "none",
+   "printed": false,
+   "protect": false,
+   "tag": "E",
+   "group": "core",
+   "color": "#1b4332",
+   "note": "the power board's keep-out, 60 x 60 x 10 (Spark 4 Dec 01:02Z: bigger round the edges; E, the board not on hand): no mass; the topology room and the checks keep out of it",
+   "mass_g": 0.0,
+   "cg": [
+    0.0,
+    0.0,
+    -32.5
+   ],
+   "opacity": 0.12,
+   "stage": 4,
+   "mesh": "duet/overseer/meshes/power_board_keep_out.stl"
+  },
+  {
+   "name": "FC MicoAir743-Lite",
+   "role": "bought",
+   "material": "bought",
+   "printed": false,
+   "protect": true,
+   "tag": "E",
+   "group": "core",
+   "color": "#1c1c1c",
+   "note": "36 x 36 (spec) on the studs over the power board: 10 nylon standoffs and grommets, nylon nuts from above; drawn as V1's model (USB-C, gyro, baro, MCU, plug rows), square (V1 45 deg)",
+   "mass_g": 10.0,
+   "cg": [
+    0.0,
+    0.0,
+    -20.9
+   ],
+   "stage": 4,
+   "mesh": "duet/overseer/meshes/fc_micoair743_lite.stl"
+  },
+  {
+   "name": "UBEC 5 V",
+   "role": "bought",
+   "material": "bought",
+   "printed": false,
+   "protect": true,
+   "tag": "E",
+   "group": "core",
+   "color": "#1c1c1c",
+   "note": "elec_layout's place and mount (VHB and zip ties, E); drawn as V1's model",
+   "mass_g": 15.0,
+   "cg": [
+    43.0,
+    0.0,
+    -36.0
+   ],
+   "stage": 2,
+   "mesh": "duet/overseer/meshes/ubec_5_v.stl"
+  },
+  {
+   "name": "ESC cap",
+   "role": "bought",
+   "material": "bought",
+   "printed": false,
+   "protect": true,
+   "tag": "E",
+   "group": "core",
+   "color": "#1c1c1c",
+   "note": "elec_layout's place and mount (VHB and zip ties, E); drawn as V1's model",
+   "mass_g": 5.0,
+   "cg": [
+    -37.0,
+    11.0,
+    -35.5
+   ],
+   "stage": 3,
+   "mesh": "duet/overseer/meshes/esc_cap.stl"
+  },
+  {
+   "name": "RX XR2",
+   "role": "bought",
+   "material": "bought",
+   "printed": false,
+   "protect": true,
+   "tag": "E",
+   "group": "core",
+   "color": "#1c1c1c",
+   "note": "elec_layout's place and mount (VHB and zip ties, E); drawn as V1's model",
+   "mass_g": 2.0,
+   "cg": [
+    41.0,
+    -29.0,
+    -34.5
+   ],
+   "stage": 2,
+   "mesh": "duet/overseer/meshes/rx_xr2.stl"
+  },
+  {
+   "name": "light switch",
+   "role": "bought",
+   "material": "bought",
+   "printed": false,
+   "protect": true,
+   "tag": "E",
+   "group": "core",
+   "color": "#6c757d",
+   "note": "elec_layout's place and mount (VHB and zip ties, E)",
+   "mass_g": 3.0,
+   "cg": [
+    -37.0,
+    -11.0,
+    -35.5
+   ],
+   "stage": 2,
+   "mesh": "duet/overseer/meshes/light_switch.stl"
+  },
+  {
+   "name": "buck 12 V",
+   "role": "bought",
+   "material": "bought",
+   "printed": false,
+   "protect": true,
+   "tag": "E",
+   "group": "core",
+   "color": "#1c1c1c",
+   "note": "elec_layout's place and mount (VHB and zip ties, E); drawn as V1's model",
+   "mass_g": 6.0,
+   "cg": [
+    41.0,
+    0.0,
+    -69.5
+   ],
+   "stage": 2,
+   "mesh": "duet/overseer/meshes/buck_12_v.stl"
+  },
+  {
+   "name": "flow MTF-02P",
+   "role": "bought",
+   "material": "bought",
+   "printed": false,
+   "protect": true,
+   "tag": "E",
+   "group": "core",
+   "color": "#1c1c1c",
+   "note": "MicoAir MTF-02P (spec) in his flow clip v1 under the floor's front, lens down; drawn as V1's model, its plug toward the clip's nose notch",
+   "mass_g": 1.5,
+   "cg": [
+    56.0,
+    0.0,
+    -79.55
+   ],
+   "stage": 5,
+   "mesh": "duet/overseer/meshes/flow_mtf_02p.stl"
+  },
+  {
+   "name": "flow clip",
+   "role": "structure",
+   "material": "pctg",
+   "printed": true,
+   "protect": false,
+   "tag": "M",
+   "group": "core",
+   "color": "#e8e4da",
+   "note": "Spark's flow clip v1 (core_v4 flow_clip): pocket for the MTF-02P, 12 x 10 window, nose notch, 3.0 flange on two M3 x 10 into the floor's insert bosses",
+   "mass_g": 4.73,
+   "cg": [
+    56.11,
+    -0.0,
+    -80.97
+   ],
+   "print_down": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "stage": 5,
+   "mesh": "duet/overseer/meshes/flow_clip.stl"
+  },
+  {
+   "name": "wires and plugs",
+   "role": "bought",
+   "material": "bought",
+   "printed": false,
+   "protect": false,
+   "tag": "E",
+   "group": "core",
+   "color": "#6c757d",
+   "note": "80 g as the baseline (E): the bundle under the Pi; motor leads along the arms",
+   "mass_g": 80.0,
+   "cg": [
+    -6.0,
+    0.0,
+    -67.75
+   ],
+   "stage": 10,
+   "mesh": "duet/overseer/meshes/wires_and_plugs.stl"
+  },
+  {
+   "name": "camera left",
+   "role": "bought",
+   "material": "bought",
+   "printed": false,
+   "protect": true,
+   "tag": "E",
+   "group": "camera",
+   "color": "#1c1c1c",
+   "note": "camera at 60 deg yaw, 10 deg down: DECXIN 2633V2 38 x 38 (P) on his four \u00d812 x 8 bosses, 4 x M2.5 x 6 from the front into heat-set inserts; drawn as V1's model, its board's front on V2's",
+   "mass_g": 15.0,
+   "cg": [
+    28.13,
+    259.26,
+    -43.84
+   ],
+   "at_node": "CML",
+   "stage": 6,
+   "mesh": "duet/overseer/meshes/camera_left.stl"
+  },
+  {
+   "name": "camera right",
+   "role": "bought",
+   "material": "bought",
+   "printed": false,
+   "protect": true,
+   "tag": "E",
+   "group": "camera",
+   "color": "#1c1c1c",
+   "note": "camera at -60 deg yaw, 10 deg down: DECXIN 2633V2 38 x 38 (P) on his four \u00d812 x 8 bosses, 4 x M2.5 x 6 from the front into heat-set inserts; drawn as V1's model, its board's front on V2's",
+   "mass_g": 15.0,
+   "cg": [
+    28.13,
+    -259.26,
+    -43.84
+   ],
+   "at_node": "CMR",
+   "stage": 6,
+   "mesh": "duet/overseer/meshes/camera_right.stl"
+  },
+  {
+   "name": "camera rear",
+   "role": "bought",
+   "material": "bought",
+   "printed": false,
+   "protect": true,
+   "tag": "E",
+   "group": "camera",
+   "color": "#1c1c1c",
+   "note": "camera at 180 deg yaw, 10 deg down: DECXIN 2633V2 38 x 38 (P) on his four \u00d812 x 8 bosses, 4 x M2.5 x 6 from the front into heat-set inserts; drawn as V1's model, its board's front on V2's",
+   "mass_g": 15.0,
+   "cg": [
+    -284.71,
+    0.0,
+    -29.86
+   ],
+   "at_node": "CMB",
+   "stage": 6,
+   "mesh": "duet/overseer/meshes/camera_rear.stl"
+  },
+  {
+   "name": "pack carrier",
+   "role": "structure",
+   "material": "pctg",
+   "printed": true,
+   "protect": false,
+   "tag": "M",
+   "group": "carrier",
+   "color": "#e8e4da",
+   "note": "the pack's carrier behind the core: spine plate, two strap bars (each a wall with a foot over the pack's top and side guides) the straps loop round, front claws whose returns stop the pack's front corners, the front tab with the XT60W-M's pocket sleeve (8.7 x 16.1, 7.5 deep, bonded) and its cups' window, its rod hubs. Printed on its side (y down): the plate's bending under the L2's nod, the guides' and walls' bending and the straps' pull all run along the layers",
+   "mass_g": 79.68,
+   "cg": [
+    -130.48,
+    -0.1,
+    -60.42
+   ],
+   "print_down": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "stage": 0,
+   "mesh": "duet/overseer/meshes/pack_carrier.stl"
+  },
+  {
+   "name": "pack rear stop",
+   "role": "structure",
+   "material": "pctg",
+   "printed": true,
+   "protect": false,
+   "tag": "M",
+   "group": "carrier",
+   "color": "#e8e4da",
+   "note": "the pack's rear stop: two 10 x 8 posts on its rear face tied across their tops, their arms bonded (epoxy) 8 mm under the aft strap bar; its own print, since on the carrier it would make that 187 mm long. Printed on its side, so the posts' bending and the arms' pull run along the layers",
+   "mass_g": 9.28,
+   "cg": [
+    -177.61,
+    -67.74,
+    19.97
+   ],
+   "print_down": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "stage": 0,
+   "mesh": "duet/overseer/meshes_topo/rearstop_topo.stl",
+   "mesh_drawn": "duet/overseer/meshes/pack_rear_stop.stl",
+   "mass_drawn_g": 9.22,
+   "cg_drawn": [
+    -183.16,
+    0.0,
+    -70.54
+   ],
+   "pose_drawn": null,
+   "pose": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     -1.0,
+     22.950962067
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "topo": {
+    "run": "duet/overseer/topo_runs/rearstop/pass5",
+    "accepted": true,
+    "worst_topo": 0.967,
+    "worst_drawn": 2.163,
+    "twin_of": null
+   }
+  },
+  {
+   "name": "anti-slip pad aft",
+   "role": "structure",
+   "material": "tpu",
+   "printed": true,
+   "protect": false,
+   "tag": "M",
+   "group": "carrier",
+   "color": "#3a7bd5",
+   "note": "TPU 95A strip 2 mm under a strap bar's foot: the pack's top grips it",
+   "mass_g": 0.84,
+   "cg": [
+    -156.95,
+    0.0,
+    -79.0
+   ],
+   "print_down": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "stage": 0,
+   "mesh": "duet/overseer/meshes/anti_slip_pad_aft.stl"
+  },
+  {
+   "name": "anti-slip pad fore",
+   "role": "structure",
+   "material": "tpu",
+   "printed": true,
+   "protect": false,
+   "tag": "M",
+   "group": "carrier",
+   "color": "#3a7bd5",
+   "note": "TPU 95A strip 2 mm under a strap bar's foot: the pack's top grips it",
+   "mass_g": 0.84,
+   "cg": [
+    -120.95,
+    0.0,
+    -79.0
+   ],
+   "print_down": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "stage": 0,
+   "mesh": "duet/overseer/meshes/anti_slip_pad_fore.stl"
+  },
+  {
+   "name": "XT60W-M (drone side)",
+   "role": "bought",
+   "material": "bought",
+   "printed": false,
+   "protect": false,
+   "tag": "E",
+   "group": "core",
+   "color": "#e9c46a",
+   "note": "Amass XT60W male (on hand): its body bonded (J-B Weld) 7.5 deep in the core floor's pocket sleeve, just ahead of the pack's front, open end down; the 12 AWG pair up through the window to the core",
+   "mass_g": 4.5,
+   "cg": [
+    -33.05,
+    0.0,
+    -84.0
+   ],
+   "stage": 0,
+   "mesh": "duet/overseer/meshes/xt60w_m__drone_side.stl"
+  },
+  {
+   "name": "XT60W-F plug (pack's own)",
+   "role": "bought",
+   "material": "bought",
+   "printed": false,
+   "protect": false,
+   "tag": "E",
+   "group": "pack",
+   "color": "#e9c46a",
+   "note": "the pack's XT60W female on its lead (in its 475 g), pushed up onto the drone's by hand",
+   "mass_g": 0.0,
+   "cg": [
+    -33.05,
+    0.0,
+    -98.0
+   ],
+   "swap": true,
+   "stage": 11,
+   "mesh": "duet/overseer/meshes/xt60w_f_plug__pack_s_own.stl"
+  },
+  {
+   "name": "battery Zeee 4S 5200",
+   "role": "bought",
+   "material": "bought",
+   "printed": false,
+   "protect": false,
+   "tag": "M",
+   "group": "pack",
+   "color": "#2d6a4f",
+   "note": "138 x 47 x 48, 475 g (brief); the swap part: straps open, it drops out of the open bottom",
+   "mass_g": 475.0,
+   "cg": [
+    -110.95,
+    0.0,
+    -104.0
+   ],
+   "swap": true,
+   "stage": 11,
+   "mesh": "duet/overseer/meshes/battery_zeee_4s_5200.stl"
+  },
+  {
+   "name": "velcro strap aft",
+   "role": "bought",
+   "material": "bought",
+   "printed": false,
+   "protect": false,
+   "tag": "E",
+   "group": "carrier",
+   "color": "#555555",
+   "note": "20 x 450 hook-and-loop strap (to buy, E 8 g): threaded once round its bar, it stays on the drone; opened for a swap, closed under the pack with about 100 mm of overlap",
+   "mass_g": 8.0,
+   "cg": [
+    -156.95,
+    0.0,
+    -89.88
+   ],
+   "stage": 11,
+   "mesh": "duet/overseer/meshes/velcro_strap_aft.stl"
+  },
+  {
+   "name": "velcro strap fore",
+   "role": "bought",
+   "material": "bought",
+   "printed": false,
+   "protect": false,
+   "tag": "E",
+   "group": "carrier",
+   "color": "#555555",
+   "note": "20 x 450 hook-and-loop strap (to buy, E 8 g): threaded once round its bar, it stays on the drone; opened for a swap, closed under the pack with about 100 mm of overlap",
+   "mass_g": 8.0,
+   "cg": [
+    -120.95,
+    0.0,
+    -89.88
+   ],
+   "stage": 11,
+   "mesh": "duet/overseer/meshes/velcro_strap_fore.stl"
+  },
+  {
+   "name": "carbon tubes 3 x 1.5: cage (55)",
+   "role": "cage",
+   "material": "carbon",
+   "printed": false,
+   "protect": false,
+   "tag": "C",
+   "group": "carbon",
+   "color": "#222222",
+   "note": "55 pieces, 11586 mm",
+   "mass_g": 98.26,
+   "cg": [
+    -3.59,
+    -0.0,
+    -23.9
+   ],
+   "stage": 0,
+   "mesh": "duet/overseer/meshes/carbon_tubes_3_x_1_5__cage__55.stl"
+  },
+  {
+   "name": "carbon tubes 3 x 1.5: arm (8)",
+   "role": "cage",
+   "material": "carbon",
+   "printed": false,
+   "protect": false,
+   "tag": "C",
+   "group": "carbon",
+   "color": "#222222",
+   "note": "8 pieces, 993 mm",
+   "mass_g": 8.42,
+   "cg": [
+    -6.3,
+    0.0,
+    -75.47
+   ],
+   "downwash": false,
+   "stage": 0,
+   "mesh": "duet/overseer/meshes/carbon_tubes_3_x_1_5__arm__8.stl"
+  },
+  {
+   "name": "carbon tubes 6 x 4: arm (6)",
+   "role": "cage",
+   "material": "carbon",
+   "printed": false,
+   "protect": false,
+   "tag": "C",
+   "group": "carbon",
+   "color": "#222222",
+   "note": "6 pieces, 689 mm",
+   "mass_g": 17.3,
+   "cg": [
+    68.53,
+    0.0,
+    -56.66
+   ],
+   "downwash": false,
+   "stage": 0,
+   "mesh": "duet/overseer/meshes/carbon_tubes_6_x_4__arm__6.stl"
+  },
+  {
+   "name": "carbon tubes 6 x 4: tie (16)",
+   "role": "cage",
+   "material": "carbon",
+   "printed": false,
+   "protect": false,
+   "tag": "C",
+   "group": "carbon",
+   "color": "#222222",
+   "note": "16 pieces, 1543 mm",
+   "mass_g": 38.76,
+   "cg": [
+    -92.99,
+    0.0,
+    -64.53
+   ],
+   "downwash": false,
+   "stage": 0,
+   "mesh": "duet/overseer/meshes/carbon_tubes_6_x_4__tie__16.stl"
+  },
+  {
+   "name": "carbon tubes 6 x 4: boom (12)",
+   "role": "cage",
+   "material": "carbon",
+   "printed": false,
+   "protect": false,
+   "tag": "C",
+   "group": "carbon",
+   "color": "#222222",
+   "note": "12 pieces, 1533 mm",
+   "mass_g": 38.54,
+   "cg": [
+    158.45,
+    -0.0,
+    -41.7
+   ],
+   "downwash": false,
+   "stage": 0,
+   "mesh": "duet/overseer/meshes/carbon_tubes_6_x_4__boom__12.stl"
+  },
+  {
+   "name": "epoxy (E)",
+   "role": "structure",
+   "material": "epoxy",
+   "printed": false,
+   "protect": false,
+   "tag": "E",
+   "group": "carbon",
+   "color": null,
+   "note": "",
+   "mass_g": 15.52,
+   "cg": [
+    -0.9,
+    0.0,
+    -40.8
+   ],
+   "stage": 0,
+   "sphere": {
+    "center": [
+     -0.9,
+     0.0,
+     -40.8
+    ],
+    "r": 0.3
+   }
+  },
+  {
+   "name": "LED strip left",
+   "role": "bought",
+   "material": "bought",
+   "printed": false,
+   "protect": false,
+   "tag": "E",
+   "group": "lights",
+   "color": "#f1faee",
+   "note": "12 V LED strip 8 x 100 (E, to buy: 12 g/m) on the B0-T1 rod's outer side, 37 to 137 from B0, clear tape every 25",
+   "mass_g": 1.2,
+   "cg": [
+    200.5,
+    262.86,
+    -37.57
+   ],
+   "at_nodes": [
+    "B0",
+    "T1"
+   ],
+   "stage": 9,
+   "mesh": "duet/overseer/meshes/led_strip_left.stl"
+  },
+  {
+   "name": "LED strip right",
+   "role": "bought",
+   "material": "bought",
+   "printed": false,
+   "protect": false,
+   "tag": "E",
+   "group": "lights",
+   "color": "#f1faee",
+   "note": "12 V LED strip 8 x 100 (E, to buy: 12 g/m) on the B6-T6 rod's outer side, 37 to 137 from B6, clear tape every 25",
+   "mass_g": 1.2,
+   "cg": [
+    200.5,
+    -262.86,
+    -37.57
+   ],
+   "at_nodes": [
+    "B6",
+    "T6"
+   ],
+   "stage": 9,
+   "mesh": "duet/overseer/meshes/led_strip_right.stl"
+  },
+  {
+   "name": "LED leads (E)",
+   "role": "bought",
+   "material": "bought",
+   "printed": false,
+   "protect": false,
+   "tag": "E",
+   "group": "core",
+   "color": null,
+   "note": "two 2-core 26 AWG leads along the front rods to the switch on the shelf (E)",
+   "mass_g": 4.0,
+   "cg": [
+    0.0,
+    0.0,
+    -45.0
+   ],
+   "stage": 9,
+   "sphere": {
+    "center": [
+     0.0,
+     0.0,
+     -45.0
+    ],
+    "r": 0.3
+   }
+  },
+  {
+   "name": "fasteners at CML (E)",
+   "role": "bought",
+   "material": "bought",
+   "printed": false,
+   "protect": false,
+   "tag": "E",
+   "group": "fasteners",
+   "color": null,
+   "note": "4 screws with their washers and inserts",
+   "mass_g": 4.0,
+   "cg": [
+    26.06,
+    255.68,
+    -43.11
+   ],
+   "at_node": "CML",
+   "stage": 0,
+   "sphere": {
+    "center": [
+     26.06,
+     255.68,
+     -43.11
+    ],
+    "r": 0.3
+   }
+  },
+  {
+   "name": "fasteners at CMR (E)",
+   "role": "bought",
+   "material": "bought",
+   "printed": false,
+   "protect": false,
+   "tag": "E",
+   "group": "fasteners",
+   "color": null,
+   "note": "4 screws with their washers and inserts",
+   "mass_g": 4.0,
+   "cg": [
+    26.06,
+    -255.68,
+    -43.11
+   ],
+   "at_node": "CMR",
+   "stage": 0,
+   "sphere": {
+    "center": [
+     26.06,
+     -255.68,
+     -43.11
+    ],
+    "r": 0.3
+   }
+  },
+  {
+   "name": "fasteners at CMB (E)",
+   "role": "bought",
+   "material": "bought",
+   "printed": false,
+   "protect": false,
+   "tag": "E",
+   "group": "fasteners",
+   "color": null,
+   "note": "4 screws with their washers and inserts",
+   "mass_g": 4.0,
+   "cg": [
+    -280.58,
+    0.0,
+    -29.13
+   ],
+   "at_node": "CMB",
+   "stage": 0,
+   "sphere": {
+    "center": [
+     -280.58,
+     0.0,
+     -29.13
+    ],
+    "r": 0.3
+   }
+  },
+  {
+   "name": "fasteners at P0 (E)",
+   "role": "bought",
+   "material": "bought",
+   "printed": false,
+   "protect": false,
+   "tag": "E",
+   "group": "fasteners",
+   "color": null,
+   "note": "8 screws with their washers and inserts",
+   "mass_g": 6.6,
+   "cg": [
+    133.35,
+    133.35,
+    -38.5
+   ],
+   "at_node": "P0",
+   "stage": 0,
+   "sphere": {
+    "center": [
+     133.35,
+     133.35,
+     -38.5
+    ],
+    "r": 0.3
+   }
+  },
+  {
+   "name": "fasteners at P1 (E)",
+   "role": "bought",
+   "material": "bought",
+   "printed": false,
+   "protect": false,
+   "tag": "E",
+   "group": "fasteners",
+   "color": null,
+   "note": "8 screws with their washers and inserts",
+   "mass_g": 6.6,
+   "cg": [
+    -133.35,
+    133.35,
+    -38.5
+   ],
+   "at_node": "P1",
+   "stage": 0,
+   "sphere": {
+    "center": [
+     -133.35,
+     133.35,
+     -38.5
+    ],
+    "r": 0.3
+   }
+  },
+  {
+   "name": "fasteners at P2 (E)",
+   "role": "bought",
+   "material": "bought",
+   "printed": false,
+   "protect": false,
+   "tag": "E",
+   "group": "fasteners",
+   "color": null,
+   "note": "8 screws with their washers and inserts",
+   "mass_g": 6.6,
+   "cg": [
+    -133.35,
+    -133.35,
+    -38.5
+   ],
+   "at_node": "P2",
+   "stage": 0,
+   "sphere": {
+    "center": [
+     -133.35,
+     -133.35,
+     -38.5
+    ],
+    "r": 0.3
+   }
+  },
+  {
+   "name": "fasteners at P3 (E)",
+   "role": "bought",
+   "material": "bought",
+   "printed": false,
+   "protect": false,
+   "tag": "E",
+   "group": "fasteners",
+   "color": null,
+   "note": "8 screws with their washers and inserts",
+   "mass_g": 6.6,
+   "cg": [
+    133.35,
+    -133.35,
+    -38.5
+   ],
+   "at_node": "P3",
+   "stage": 0,
+   "sphere": {
+    "center": [
+     133.35,
+     -133.35,
+     -38.5
+    ],
+    "r": 0.3
+   }
+  },
+  {
+   "name": "fasteners head (E)",
+   "role": "bought",
+   "material": "bought",
+   "printed": false,
+   "protect": false,
+   "tag": "E",
+   "group": "head",
+   "color": null,
+   "note": "4 screws with their washers and inserts",
+   "mass_g": 4.6,
+   "cg": [
+    227.99,
+    0.0,
+    -18.96
+   ],
+   "stage": 0,
+   "sphere": {
+    "center": [
+     227.99,
+     0.0,
+     -18.96
+    ],
+    "r": 0.3
+   }
+  },
+  {
+   "name": "fasteners core (E)",
+   "role": "bought",
+   "material": "bought",
+   "printed": false,
+   "protect": false,
+   "tag": "E",
+   "group": "core",
+   "color": null,
+   "note": "10 screws with their washers and inserts, 7 zip ties",
+   "mass_g": 14.2,
+   "cg": [
+    6.6,
+    0.0,
+    -48.28
+   ],
+   "stage": 0,
+   "sphere": {
+    "center": [
+     6.6,
+     0.0,
+     -48.28
+    ],
+    "r": 0.3
+   }
+  }
+ ],
+ "cage_shell": {
+  "nodes": [
+   [
+    255.5,
+    214.0,
+    37.0
+   ],
+   [
+    188.061,
+    279.45,
+    37.0
+   ],
+   [
+    -188.061,
+    279.45,
+    37.0
+   ],
+   [
+    -285.5,
+    182.011,
+    37.0
+   ],
+   [
+    -285.5,
+    -182.011,
+    37.0
+   ],
+   [
+    -188.061,
+    -279.45,
+    37.0
+   ],
+   [
+    188.061,
+    -279.45,
+    37.0
+   ],
+   [
+    255.5,
+    -214.0,
+    37.0
+   ],
+   [
+    211.5,
+    240.5,
+    -121.0
+   ],
+   [
+    0.0,
+    279.45,
+    -121.0
+   ],
+   [
+    -236.78,
+    230.73,
+    -121.0
+   ],
+   [
+    -285.5,
+    0.0,
+    -121.0
+   ],
+   [
+    -236.78,
+    -230.73,
+    -121.0
+   ],
+   [
+    0.0,
+    -279.45,
+    -121.0
+   ],
+   [
+    211.5,
+    -240.5,
+    -121.0
+   ],
+   [
+    208.5,
+    0.0,
+    -121.0
+   ],
+   [
+    0.0,
+    0.0,
+    37.0
+   ],
+   [
+    -285.5,
+    0.0,
+    37.0
+   ],
+   [
+    18.182,
+    242.031,
+    -40.332
+   ],
+   [
+    18.182,
+    -242.031,
+    -40.332
+   ],
+   [
+    -267.773,
+    -0.0,
+    -26.874
+   ],
+   [
+    360.0,
+    0.0,
+    -34.0
+   ]
+  ],
+  "node_names": [
+   "T0",
+   "T1",
+   "T2",
+   "T3",
+   "T4",
+   "T5",
+   "T6",
+   "T7",
+   "B0",
+   "B1",
+   "B2",
+   "B3",
+   "B4",
+   "B5",
+   "B6",
+   "B7",
+   "RC",
+   "RB",
+   "CML",
+   "CMR",
+   "CMB",
+   "NA"
+  ],
+  "rods": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    3,
+    17
+   ],
+   [
+    17,
+    4
+   ],
+   [
+    4,
+    5
+   ],
+   [
+    5,
+    6
+   ],
+   [
+    6,
+    7
+   ],
+   [
+    16,
+    0
+   ],
+   [
+    16,
+    1
+   ],
+   [
+    16,
+    2
+   ],
+   [
+    16,
+    3
+   ],
+   [
+    16,
+    4
+   ],
+   [
+    16,
+    5
+   ],
+   [
+    16,
+    6
+   ],
+   [
+    16,
+    7
+   ],
+   [
+    16,
+    17
+   ],
+   [
+    7,
+    0
+   ],
+   [
+    0,
+    8
+   ],
+   [
+    8,
+    1
+   ],
+   [
+    8,
+    9
+   ],
+   [
+    1,
+    9
+   ],
+   [
+    9,
+    2
+   ],
+   [
+    9,
+    10
+   ],
+   [
+    2,
+    10
+   ],
+   [
+    10,
+    3
+   ],
+   [
+    10,
+    11
+   ],
+   [
+    3,
+    11
+   ],
+   [
+    11,
+    4
+   ],
+   [
+    11,
+    12
+   ],
+   [
+    4,
+    12
+   ],
+   [
+    12,
+    5
+   ],
+   [
+    12,
+    13
+   ],
+   [
+    5,
+    13
+   ],
+   [
+    13,
+    6
+   ],
+   [
+    13,
+    14
+   ],
+   [
+    6,
+    14
+   ],
+   [
+    14,
+    7
+   ],
+   [
+    14,
+    15
+   ],
+   [
+    15,
+    8
+   ],
+   [
+    18,
+    8
+   ],
+   [
+    18,
+    9
+   ],
+   [
+    18,
+    10
+   ],
+   [
+    19,
+    14
+   ],
+   [
+    19,
+    13
+   ],
+   [
+    19,
+    12
+   ],
+   [
+    20,
+    3
+   ],
+   [
+    20,
+    4
+   ],
+   [
+    20,
+    11
+   ],
+   [
+    20,
+    17
+   ],
+   [
+    21,
+    0
+   ],
+   [
+    21,
+    7
+   ],
+   [
+    21,
+    8
+   ],
+   [
+    21,
+    14
+   ],
+   [
+    21,
+    15
+   ]
+  ],
+  "open": [
+   {
+    "ring": [
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ]
+   }
+  ],
+  "rod_r_mm": 1.5,
+  "node_r_mm": 6.0
+ },
+ "props": [
+  {
+   "centre": [
+    133.35,
+    133.35,
+    0.0
+   ],
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "r_mm": 127.0,
+   "half_t_mm": 7.0,
+   "motor": "motor 1",
+   "hub_r_mm": 13.85
+  },
+  {
+   "centre": [
+    -133.35,
+    133.35,
+    0.0
+   ],
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "r_mm": 127.0,
+   "half_t_mm": 7.0,
+   "motor": "motor 2",
+   "hub_r_mm": 13.85
+  },
+  {
+   "centre": [
+    -133.35,
+    -133.35,
+    0.0
+   ],
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "r_mm": 127.0,
+   "half_t_mm": 7.0,
+   "motor": "motor 3",
+   "hub_r_mm": 13.85
+  },
+  {
+   "centre": [
+    133.35,
+    -133.35,
+    0.0
+   ],
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "r_mm": 127.0,
+   "half_t_mm": 7.0,
+   "motor": "motor 4",
+   "hub_r_mm": 13.85
+  }
+ ],
+ "propulsion": {
+  "motor": "SunnySky X2216 II 880KV",
+  "kv": 880,
+  "prop": "1045",
+  "cells": 4,
+  "pack_mAh": 5200,
+  "pack_Wh": 76.96,
+  "chemistry": "lipo"
+ },
+ "sensors": [
+  {
+   "name": "FC",
+   "part": "core",
+   "min_hz": 100
+  },
+  {
+   "name": "L2",
+   "part": "head mount",
+   "min_hz": 100
+  }
+ ],
+ "mass_total_g": 2287.6,
+ "cg": [
+  -0.03,
+  0.26,
+  -56.39
+ ],
+ "carbon": [
+  {
+   "k": 0,
+   "name": "T0-T1",
+   "section": "rod3dL",
+   "role": "cage",
+   "a": "T0",
+   "b": "T1",
+   "ends": [
+    [
+     251.58677232967906,
+     217.79779779575122,
+     37.0
+    ],
+    [
+     191.93320612269315,
+     275.69174144943355,
+     37.0
+    ]
+   ],
+   "cut_mm": 83.1,
+   "centre_mm": 94.0,
+   "mass_g": 0.71
+  },
+  {
+   "k": 1,
+   "name": "T1-T2",
+   "section": "rod3d",
+   "role": "cage",
+   "a": "T1",
+   "b": "T2",
+   "ends": [
+    [
+     179.97691271660372,
+     279.45,
+     37.0
+    ],
+    [
+     -179.97691271660372,
+     279.45,
+     37.0
+    ]
+   ],
+   "cut_mm": 360.0,
+   "centre_mm": 376.1,
+   "mass_g": 3.05
+  },
+  {
+   "k": 2,
+   "name": "T2-T3",
+   "section": "rod3",
+   "role": "cage",
+   "a": "T2",
+   "b": "T3",
+   "ends": [
+    [
+     -192.0720772754858,
+     275.43864217381196,
+     37.0
+    ],
+    [
+     -281.48864217381197,
+     186.0220772754858,
+     37.0
+    ]
+   ],
+   "cut_mm": 126.5,
+   "centre_mm": 137.8,
+   "mass_g": 1.07
+  },
+  {
+   "k": 3,
+   "name": "T3-RB",
+   "section": "rod3d",
+   "role": "cage",
+   "a": "T3",
+   "b": "RB",
+   "ends": [
+    [
+     -285.5,
+     166.81543855163142,
+     37.0
+    ],
+    [
+     -285.5,
+     3.6,
+     37.0
+    ]
+   ],
+   "cut_mm": 163.2,
+   "centre_mm": 182.0,
+   "mass_g": 1.38
+  },
+  {
+   "k": 4,
+   "name": "RB-T4",
+   "section": "rod3d",
+   "role": "cage",
+   "a": "RB",
+   "b": "T4",
+   "ends": [
+    [
+     -285.5,
+     -3.6,
+     37.0
+    ],
+    [
+     -285.5,
+     -166.81543855163142,
+     37.0
+    ]
+   ],
+   "cut_mm": 163.2,
+   "centre_mm": 182.0,
+   "mass_g": 1.38
+  },
+  {
+   "k": 5,
+   "name": "T4-T5",
+   "section": "rod3",
+   "role": "cage",
+   "a": "T4",
+   "b": "T5",
+   "ends": [
+    [
+     -281.48864217381197,
+     -186.0220772754858,
+     37.0
+    ],
+    [
+     -192.0720772754858,
+     -275.43864217381196,
+     37.0
+    ]
+   ],
+   "cut_mm": 126.5,
+   "centre_mm": 137.8,
+   "mass_g": 1.07
+  },
+  {
+   "k": 6,
+   "name": "T5-T6",
+   "section": "rod3d",
+   "role": "cage",
+   "a": "T5",
+   "b": "T6",
+   "ends": [
+    [
+     -179.97691271660372,
+     -279.45,
+     37.0
+    ],
+    [
+     179.97691271660372,
+     -279.45,
+     37.0
+    ]
+   ],
+   "cut_mm": 360.0,
+   "centre_mm": 376.1,
+   "mass_g": 3.05
+  },
+  {
+   "k": 7,
+   "name": "T6-T7",
+   "section": "rod3dL",
+   "role": "cage",
+   "a": "T6",
+   "b": "T7",
+   "ends": [
+    [
+     191.93320612269315,
+     -275.69174144943355,
+     37.0
+    ],
+    [
+     251.58677232967906,
+     -217.79779779575122,
+     37.0
+    ]
+   ],
+   "cut_mm": 83.1,
+   "centre_mm": 94.0,
+   "mass_g": 0.71
+  },
+  {
+   "k": 8,
+   "name": "RC-T0",
+   "section": "rod3d",
+   "role": "cage",
+   "a": "RC",
+   "b": "T0",
+   "ends": [
+    [
+     14.364597590101205,
+     12.031404635153262,
+     37.0
+    ],
+    [
+     250.3,
+     209.64461839530333,
+     37.0
+    ]
+   ],
+   "cut_mm": 307.8,
+   "centre_mm": 333.3,
+   "mass_g": 2.61
+  },
+  {
+   "k": 9,
+   "name": "RC-T1",
+   "section": "rod3d",
+   "role": "cage",
+   "a": "RC",
+   "b": "T1",
+   "ends": [
+    [
+     10.461441243733407,
+     15.545243919740928,
+     37.0
+    ],
+    [
+     184.56128935040226,
+     274.25,
+     37.0
+    ]
+   ],
+   "cut_mm": 311.8,
+   "centre_mm": 336.8,
+   "mass_g": 2.65
+  },
+  {
+   "k": 10,
+   "name": "RC-T2",
+   "section": "rod3d",
+   "role": "cage",
+   "a": "RC",
+   "b": "T2",
+   "ends": [
+    [
+     -7.26842616794793,
+     10.800563236070474,
+     37.0
+    ],
+    [
+     -184.56128935040226,
+     274.25,
+     37.0
+    ]
+   ],
+   "cut_mm": 317.6,
+   "centre_mm": 336.8,
+   "mass_g": 2.69
+  },
+  {
+   "k": 11,
+   "name": "RC-T3",
+   "section": "rod3d",
+   "role": "cage",
+   "a": "RC",
+   "b": "T3",
+   "ends": [
+    [
+     -10.977502678921551,
+     6.998329808571295,
+     37.0
+    ],
+    [
+     -280.106647780733,
+     178.5723729775911,
+     37.0
+    ]
+   ],
+   "cut_mm": 319.2,
+   "centre_mm": 338.6,
+   "mass_g": 2.71
+  },
+  {
+   "k": 12,
+   "name": "RC-T4",
+   "section": "rod3d",
+   "role": "cage",
+   "a": "RC",
+   "b": "T4",
+   "ends": [
+    [
+     -10.977502678921551,
+     -6.998329808571295,
+     37.0
+    ],
+    [
+     -280.106647780733,
+     -178.5723729775911,
+     37.0
+    ]
+   ],
+   "cut_mm": 319.2,
+   "centre_mm": 338.6,
+   "mass_g": 2.71
+  },
+  {
+   "k": 13,
+   "name": "RC-T5",
+   "section": "rod3d",
+   "role": "cage",
+   "a": "RC",
+   "b": "T5",
+   "ends": [
+    [
+     -7.26842616794793,
+     -10.800563236070474,
+     37.0
+    ],
+    [
+     -184.56128935040226,
+     -274.25,
+     37.0
+    ]
+   ],
+   "cut_mm": 317.6,
+   "centre_mm": 336.8,
+   "mass_g": 2.69
+  },
+  {
+   "k": 14,
+   "name": "RC-T6",
+   "section": "rod3d",
+   "role": "cage",
+   "a": "RC",
+   "b": "T6",
+   "ends": [
+    [
+     10.461441243733407,
+     -15.545243919740928,
+     37.0
+    ],
+    [
+     184.56128935040226,
+     -274.25,
+     37.0
+    ]
+   ],
+   "cut_mm": 311.8,
+   "centre_mm": 336.8,
+   "mass_g": 2.65
+  },
+  {
+   "k": 15,
+   "name": "RC-T7",
+   "section": "rod3d",
+   "role": "cage",
+   "a": "RC",
+   "b": "T7",
+   "ends": [
+    [
+     14.364597590101205,
+     -12.031404635153262,
+     37.0
+    ],
+    [
+     250.3,
+     -209.64461839530333,
+     37.0
+    ]
+   ],
+   "cut_mm": 307.8,
+   "centre_mm": 333.3,
+   "mass_g": 2.61
+  },
+  {
+   "k": 16,
+   "name": "RC-RB",
+   "section": "rod3d",
+   "role": "cage",
+   "a": "RC",
+   "b": "RB",
+   "ends": [
+    [
+     -9.6732177815289,
+     0.0,
+     37.0
+    ],
+    [
+     -280.1034658522018,
+     0.0,
+     37.0
+    ]
+   ],
+   "cut_mm": 270.4,
+   "centre_mm": 285.5,
+   "mass_g": 2.29
+  },
+  {
+   "k": 17,
+   "name": "T7-T0",
+   "section": "rod3d",
+   "role": "cage",
+   "a": "T7",
+   "b": "T0",
+   "ends": [
+    [
+     255.5,
+     -203.77145481218878,
+     37.0
+    ],
+    [
+     255.5,
+     203.77145481218878,
+     37.0
+    ]
+   ],
+   "cut_mm": 407.5,
+   "centre_mm": 428.0,
+   "mass_g": 3.46
+  },
+  {
+   "k": 18,
+   "name": "T0-B0",
+   "section": "rod3dL",
+   "role": "cage",
+   "a": "T0",
+   "b": "B0",
+   "ends": [
+    [
+     254.0558037018523,
+     214.8698000432026,
+     31.81402238392419
+    ],
+    [
+     214.02656037012872,
+     238.9783215952634,
+     -111.92735139817417
+    ]
+   ],
+   "cut_mm": 151.1,
+   "centre_mm": 166.1,
+   "mass_g": 1.28
+  },
+  {
+   "k": 19,
+   "name": "B0-T1",
+   "section": "rod3dL",
+   "role": "cage",
+   "a": "B0",
+   "b": "T1",
+   "ends": [
+    [
+     210.13991370497402,
+     242.7601103765395,
+     -111.83190142507729
+    ],
+    [
+     188.92199787019882,
+     278.0187788316911,
+     31.194276133689232
+    ]
+   ],
+   "cut_mm": 148.8,
+   "centre_mm": 164.4,
+   "mass_g": 1.26
+  },
+  {
+   "k": 20,
+   "name": "B0-B1",
+   "section": "rod3dL",
+   "role": "cage",
+   "a": "B0",
+   "b": "B1",
+   "ends": [
+    [
+     199.23579471645357,
+     242.7585853229037,
+     -121.0
+    ],
+    [
+     8.506945504460903,
+     277.8833544803841,
+     -121.0
+    ]
+   ],
+   "cut_mm": 193.9,
+   "centre_mm": 215.1,
+   "mass_g": 1.65
+  },
+  {
+   "k": 21,
+   "name": "T1-B1",
+   "section": "rod3L",
+   "role": "cage",
+   "a": "T1",
+   "b": "B1",
+   "ends": [
+    [
+     181.87137931552343,
+     279.45,
+     31.8
+    ],
+    [
+     8.919784322260849,
+     279.45,
+     -113.50600589509509
+    ]
+   ],
+   "cut_mm": 225.9,
+   "centre_mm": 245.6,
+   "mass_g": 1.92
+  },
+  {
+   "k": 22,
+   "name": "B1-T2",
+   "section": "rod3dL",
+   "role": "cage",
+   "a": "B1",
+   "b": "T2",
+   "ends": [
+    [
+     -7.357865007461523,
+     279.45,
+     -114.81825894007414
+    ],
+    [
+     -181.87137931552343,
+     279.45,
+     31.8
+    ]
+   ],
+   "cut_mm": 227.9,
+   "centre_mm": 245.6,
+   "mass_g": 1.93
+  },
+  {
+   "k": 23,
+   "name": "B1-B2",
+   "section": "rod3dL",
+   "role": "cage",
+   "a": "B1",
+   "b": "B2",
+   "ends": [
+    [
+     -10.392292779779272,
+     277.3116944139465,
+     -121.0
+    ],
+    [
+     -221.66336432602876,
+     233.84081440391947,
+     -121.0
+    ]
+   ],
+   "cut_mm": 215.7,
+   "centre_mm": 241.7,
+   "mass_g": 1.83
+  },
+  {
+   "k": 24,
+   "name": "T2-B2",
+   "section": "rod3dL",
+   "role": "cage",
+   "a": "T2",
+   "b": "B2",
+   "ends": [
+    [
+     -189.66415064823337,
+     277.8465688010644,
+     31.8
+    ],
+    [
+     -234.6322447632662,
+     232.87847468603158,
+     -114.03356588882322
+    ]
+   ],
+   "cut_mm": 159.1,
+   "centre_mm": 172.4,
+   "mass_g": 1.35
+  },
+  {
+   "k": 25,
+   "name": "B2-T3",
+   "section": "rod3dL",
+   "role": "cage",
+   "a": "B2",
+   "b": "T3",
+   "ends": [
+    [
+     -239.91773815508944,
+     227.59298129420833,
+     -110.82533965341285
+    ],
+    [
+     -283.8965688010644,
+     183.61415064823336,
+     31.8
+    ]
+   ],
+   "cut_mm": 155.6,
+   "centre_mm": 172.4,
+   "mass_g": 1.32
+  },
+  {
+   "k": 26,
+   "name": "B2-B3",
+   "section": "rod3dL",
+   "role": "cage",
+   "a": "B2",
+   "b": "B3",
+   "ends": [
+    [
+     -237.99601777576973,
+     224.97314932957985,
+     -121.0
+    ],
+    [
+     -283.8591611946653,
+     7.770815335772789,
+     -121.0
+    ]
+   ],
+   "cut_mm": 222.0,
+   "centre_mm": 235.8,
+   "mass_g": 1.88
+  },
+  {
+   "k": 27,
+   "name": "T3-B3",
+   "section": "rod3dL",
+   "role": "cage",
+   "a": "T3",
+   "b": "B3",
+   "ends": [
+    [
+     -285.5,
+     171.62739175559483,
+     27.98643321355547
+    ],
+    [
+     -285.5,
+     5.964110402609571,
+     -115.82267062916141
+    ]
+   ],
+   "cut_mm": 219.4,
+   "centre_mm": 241.0,
+   "mass_g": 1.86
+  },
+  {
+   "k": 28,
+   "name": "B3-T4",
+   "section": "rod3dL",
+   "role": "cage",
+   "a": "B3",
+   "b": "T4",
+   "ends": [
+    [
+     -285.5,
+     -5.964110402609571,
+     -115.82267062916141
+    ],
+    [
+     -285.5,
+     -171.62739175559483,
+     27.98643321355547
+    ]
+   ],
+   "cut_mm": 219.4,
+   "centre_mm": 241.0,
+   "mass_g": 1.86
+  },
+  {
+   "k": 29,
+   "name": "B3-B4",
+   "section": "rod3dL",
+   "role": "cage",
+   "a": "B3",
+   "b": "B4",
+   "ends": [
+    [
+     -283.8591611946653,
+     -7.770815335772789,
+     -121.0
+    ],
+    [
+     -237.99601777576973,
+     -224.97314932957985,
+     -121.0
+    ]
+   ],
+   "cut_mm": 222.0,
+   "centre_mm": 235.8,
+   "mass_g": 1.88
+  },
+  {
+   "k": 30,
+   "name": "T4-B4",
+   "section": "rod3dL",
+   "role": "cage",
+   "a": "T4",
+   "b": "B4",
+   "ends": [
+    [
+     -283.8965688010644,
+     -183.61415064823336,
+     31.8
+    ],
+    [
+     -239.91773815508944,
+     -227.59298129420833,
+     -110.82533965341285
+    ]
+   ],
+   "cut_mm": 155.6,
+   "centre_mm": 172.4,
+   "mass_g": 1.32
+  },
+  {
+   "k": 31,
+   "name": "B4-T5",
+   "section": "rod3dL",
+   "role": "cage",
+   "a": "B4",
+   "b": "T5",
+   "ends": [
+    [
+     -234.6322447632662,
+     -232.87847468603158,
+     -114.03356588882322
+    ],
+    [
+     -189.66415064823337,
+     -277.8465688010644,
+     31.8
+    ]
+   ],
+   "cut_mm": 159.1,
+   "centre_mm": 172.4,
+   "mass_g": 1.35
+  },
+  {
+   "k": 32,
+   "name": "B4-B5",
+   "section": "rod3dL",
+   "role": "cage",
+   "a": "B4",
+   "b": "B5",
+   "ends": [
+    [
+     -221.66336432602876,
+     -233.84081440391947,
+     -121.0
+    ],
+    [
+     -10.392292779779272,
+     -277.3116944139465,
+     -121.0
+    ]
+   ],
+   "cut_mm": 215.7,
+   "centre_mm": 241.7,
+   "mass_g": 1.83
+  },
+  {
+   "k": 33,
+   "name": "T5-B5",
+   "section": "rod3dL",
+   "role": "cage",
+   "a": "T5",
+   "b": "B5",
+   "ends": [
+    [
+     -181.87137931552343,
+     -279.45,
+     31.8
+    ],
+    [
+     -7.357865007461523,
+     -279.45,
+     -114.81825894007414
+    ]
+   ],
+   "cut_mm": 227.9,
+   "centre_mm": 245.6,
+   "mass_g": 1.93
+  },
+  {
+   "k": 34,
+   "name": "B5-T6",
+   "section": "rod3L",
+   "role": "cage",
+   "a": "B5",
+   "b": "T6",
+   "ends": [
+    [
+     8.919784322260849,
+     -279.45,
+     -113.50600589509509
+    ],
+    [
+     181.87137931552343,
+     -279.45,
+     31.8
+    ]
+   ],
+   "cut_mm": 225.9,
+   "centre_mm": 245.6,
+   "mass_g": 1.92
+  },
+  {
+   "k": 35,
+   "name": "B5-B6",
+   "section": "rod3dL",
+   "role": "cage",
+   "a": "B5",
+   "b": "B6",
+   "ends": [
+    [
+     8.506945504460903,
+     -277.8833544803841,
+     -121.0
+    ],
+    [
+     199.23579471645357,
+     -242.7585853229037,
+     -121.0
+    ]
+   ],
+   "cut_mm": 193.9,
+   "centre_mm": 215.1,
+   "mass_g": 1.65
+  },
+  {
+   "k": 36,
+   "name": "T6-B6",
+   "section": "rod3dL",
+   "role": "cage",
+   "a": "T6",
+   "b": "B6",
+   "ends": [
+    [
+     188.92199787019882,
+     -278.0187788316911,
+     31.194276133689232
+    ],
+    [
+     210.13991370497402,
+     -242.7601103765395,
+     -111.83190142507729
+    ]
+   ],
+   "cut_mm": 148.8,
+   "centre_mm": 164.4,
+   "mass_g": 1.26
+  },
+  {
+   "k": 37,
+   "name": "B6-T7",
+   "section": "rod3dL",
+   "role": "cage",
+   "a": "B6",
+   "b": "T7",
+   "ends": [
+    [
+     214.02656037012872,
+     -238.9783215952634,
+     -111.92735139817417
+    ],
+    [
+     254.0558037018523,
+     -214.8698000432026,
+     31.81402238392419
+    ]
+   ],
+   "cut_mm": 151.1,
+   "centre_mm": 166.1,
+   "mass_g": 1.28
+  },
+  {
+   "k": 38,
+   "name": "B6-B7",
+   "section": "rod3L",
+   "role": "cage",
+   "a": "B6",
+   "b": "B7",
+   "ends": [
+    [
+     211.23644360660515,
+     -219.3715624628454,
+     -121.0
+    ],
+    [
+     208.6453109404991,
+     -11.649093730010557,
+     -121.0
+    ]
+   ],
+   "cut_mm": 207.7,
+   "centre_mm": 240.5,
+   "mass_g": 1.76
+  },
+  {
+   "k": 39,
+   "name": "B7-B0",
+   "section": "rod3L",
+   "role": "cage",
+   "a": "B7",
+   "b": "B0",
+   "ends": [
+    [
+     208.6453109404991,
+     11.649093730010557,
+     -121.0
+    ],
+    [
+     211.23644360660515,
+     219.3715624628454,
+     -121.0
+    ]
+   ],
+   "cut_mm": 207.7,
+   "centre_mm": 240.5,
+   "mass_g": 1.76
+  },
+  {
+   "k": 40,
+   "name": "CML-B0",
+   "section": "rod3dL",
+   "role": "cage",
+   "a": "CML",
+   "b": "B0",
+   "ends": [
+    [
+     23.039352761960078,
+     241.99268544295,
+     -42.35919053315495
+    ],
+    [
+     199.99163617414442,
+     240.59115095064558,
+     -116.19779296013388
+    ]
+   ],
+   "cut_mm": 191.7,
+   "centre_mm": 209.5,
+   "mass_g": 1.63
+  },
+  {
+   "k": 41,
+   "name": "CML-B1",
+   "section": "rod3L",
+   "role": "cage",
+   "a": "CML",
+   "b": "B1",
+   "ends": [
+    [
+     17.02147651732277,
+     244.4201223958743,
+     -45.482579829540484
+    ],
+    [
+     1.6349974227981536,
+     276.085206144109,
+     -113.7461764418962
+    ]
+   ],
+   "cut_mm": 76.8,
+   "centre_mm": 90.8,
+   "mass_g": 0.65
+  },
+  {
+   "k": 42,
+   "name": "CML-B2",
+   "section": "rod3dL",
+   "role": "cage",
+   "a": "CML",
+   "b": "B2",
+   "ends": [
+    [
+     12.662457268624145,
+     241.78649708983912,
+     -42.07886720905367
+    ],
+    [
+     -222.07872951458617,
+     231.3819849951375,
+     -116.34855593743941
+    ]
+   ],
+   "cut_mm": 246.4,
+   "centre_mm": 267.7,
+   "mass_g": 2.09
+  },
+  {
+   "k": 43,
+   "name": "CMR-B6",
+   "section": "rod3dL",
+   "role": "cage",
+   "a": "CMR",
+   "b": "B6",
+   "ends": [
+    [
+     23.039352761960078,
+     -241.99268544295,
+     -42.35919053315495
+    ],
+    [
+     199.99163617414442,
+     -240.59115095064558,
+     -116.19779296013388
+    ]
+   ],
+   "cut_mm": 191.7,
+   "centre_mm": 209.5,
+   "mass_g": 1.63
+  },
+  {
+   "k": 44,
+   "name": "CMR-B5",
+   "section": "rod3L",
+   "role": "cage",
+   "a": "CMR",
+   "b": "B5",
+   "ends": [
+    [
+     17.02147651732277,
+     -244.4201223958743,
+     -45.482579829540484
+    ],
+    [
+     1.6349974227981536,
+     -276.085206144109,
+     -113.7461764418962
+    ]
+   ],
+   "cut_mm": 76.8,
+   "centre_mm": 90.8,
+   "mass_g": 0.65
+  },
+  {
+   "k": 45,
+   "name": "CMR-B4",
+   "section": "rod3dL",
+   "role": "cage",
+   "a": "CMR",
+   "b": "B4",
+   "ends": [
+    [
+     12.662457268624145,
+     -241.78649708983912,
+     -42.07886720905367
+    ],
+    [
+     -222.07872951458617,
+     -231.3819849951375,
+     -116.34855593743941
+    ]
+   ],
+   "cut_mm": 246.4,
+   "centre_mm": 267.7,
+   "mass_g": 2.09
+  },
+  {
+   "k": 46,
+   "name": "CMB-T3",
+   "section": "rod3d",
+   "role": "cage",
+   "a": "CMB",
+   "b": "T3",
+   "ends": [
+    [
+     -268.39579417073406,
+     6.389933504502912,
+     -24.631867410483316
+    ],
+    [
+     -284.1094412407021,
+     167.73288482499342,
+     31.989376651858596
+    ]
+   ],
+   "cut_mm": 171.7,
+   "centre_mm": 193.7,
+   "mass_g": 1.46
+  },
+  {
+   "k": 47,
+   "name": "CMB-T4",
+   "section": "rod3d",
+   "role": "cage",
+   "a": "CMB",
+   "b": "T4",
+   "ends": [
+    [
+     -268.39579417073406,
+     -6.389933504502916,
+     -24.631867410483316
+    ],
+    [
+     -284.1094412407021,
+     -167.73288482499342,
+     31.989376651858596
+    ]
+   ],
+   "cut_mm": 171.7,
+   "centre_mm": 193.7,
+   "mass_g": 1.46
+  },
+  {
+   "k": 48,
+   "name": "CMB-B3",
+   "section": "rod3dL",
+   "role": "cage",
+   "a": "CMB",
+   "b": "B3",
+   "ends": [
+    [
+     -269.01391700268834,
+     -2.0189628773135336e-15,
+     -33.46099912183647
+    ],
+    [
+     -283.94351967514496,
+     -1.9061386477695397e-16,
+     -112.7352877244069
+    ]
+   ],
+   "cut_mm": 80.7,
+   "centre_mm": 95.8,
+   "mass_g": 0.68
+  },
+  {
+   "k": 49,
+   "name": "CMB-RB",
+   "section": "rod3",
+   "role": "cage",
+   "a": "CMB",
+   "b": "RB",
+   "ends": [
+    [
+     -269.2533718965176,
+     -1.9896381103867123e-15,
+     -21.54174342476511
+    ],
+    [
+     -284.0568850328709,
+     -1.7673061252962538e-16,
+     31.8
+    ]
+   ],
+   "cut_mm": 55.4,
+   "centre_mm": 66.3,
+   "mass_g": 0.47
+  },
+  {
+   "k": 50,
+   "name": "P0-CA0",
+   "section": "tube64L",
+   "role": "arm",
+   "a": "P0",
+   "b": "CA0",
+   "ends": [
+    [
+     123.2743322791955,
+     119.57926094740081,
+     -48.106978418287724
+    ],
+    [
+     62.96891233148147,
+     37.15790441113413,
+     -24.806259512491202
+    ]
+   ],
+   "cut_mm": 104.8,
+   "centre_mm": 132.6,
+   "mass_g": 2.63
+  },
+  {
+   "k": 51,
+   "name": "P0-B0",
+   "section": "rod3dL",
+   "role": "arm",
+   "a": "P0",
+   "b": "B0",
+   "ends": [
+    [
+     136.016028670038,
+     137.00534193211226,
+     -54.35388327872838
+    ],
+    [
+     205.11120472376803,
+     231.74044256112276,
+     -115.3592210612923
+    ]
+   ],
+   "cut_mm": 132.2,
+   "centre_mm": 149.5,
+   "mass_g": 1.12
+  },
+  {
+   "k": 52,
+   "name": "P0-CQF+",
+   "section": "rod3L",
+   "role": "arm",
+   "a": "P0",
+   "b": "CQF+",
+   "ends": [
+    [
+     123.16184339075295,
+     119.42551876653661,
+     -54.935683633312834
+    ],
+    [
+     58.74637590911812,
+     31.386828108925684,
+     -73.49678755729406
+    ]
+   ],
+   "cut_mm": 110.7,
+   "centre_mm": 131.2,
+   "mass_g": 0.94
+  },
+  {
+   "k": 53,
+   "name": "P1-CA1",
+   "section": "tube64L",
+   "role": "arm",
+   "a": "P1",
+   "b": "CA1",
+   "ends": [
+    [
+     -122.31903767402986,
+     119.20026528930568,
+     -47.999835419592884
+    ],
+    [
+     -59.858687916283955,
+     39.08056649126282,
+     -25.349800780951156
+    ]
+   ],
+   "cut_mm": 104.1,
+   "centre_mm": 135.6,
+   "mass_g": 2.62
+  },
+  {
+   "k": 54,
+   "name": "P1-B2",
+   "section": "rod3dL",
+   "role": "arm",
+   "a": "P1",
+   "b": "B2",
+   "ends": [
+    [
+     -136.6900621142976,
+     136.49469031200186,
+     -54.22820733196785
+    ],
+    [
+     -229.18335569997197,
+     223.57773077970342,
+     -115.9319205782692
+    ]
+   ],
+   "cut_mm": 141.2,
+   "centre_mm": 157.9,
+   "mass_g": 1.2
+  },
+  {
+   "k": 55,
+   "name": "P1-CKD+",
+   "section": "rod3dL",
+   "role": "arm",
+   "a": "P1",
+   "b": "CKD+",
+   "ends": [
+    [
+     -122.18144721153375,
+     119.02377401995756,
+     -54.81444784466574
+    ],
+    [
+     -53.8227414229895,
+     31.338083189784324,
+     -72.0406736426394
+    ]
+   ],
+   "cut_mm": 112.5,
+   "centre_mm": 133.9,
+   "mass_g": 0.95
+  },
+  {
+   "k": 56,
+   "name": "P2-CA2",
+   "section": "tube64L",
+   "role": "arm",
+   "a": "P2",
+   "b": "CA2",
+   "ends": [
+    [
+     -122.31903767402986,
+     -119.20026528930568,
+     -47.999835419592884
+    ],
+    [
+     -59.858687916283955,
+     -39.08056649126282,
+     -25.349800780951156
+    ]
+   ],
+   "cut_mm": 104.1,
+   "centre_mm": 135.6,
+   "mass_g": 2.62
+  },
+  {
+   "k": 57,
+   "name": "P2-B4",
+   "section": "rod3dL",
+   "role": "arm",
+   "a": "P2",
+   "b": "B4",
+   "ends": [
+    [
+     -136.6900621142976,
+     -136.49469031200186,
+     -54.22820733196785
+    ],
+    [
+     -229.18335569997197,
+     -223.57773077970342,
+     -115.9319205782692
+    ]
+   ],
+   "cut_mm": 141.2,
+   "centre_mm": 157.9,
+   "mass_g": 1.2
+  },
+  {
+   "k": 58,
+   "name": "P2-CKD-",
+   "section": "rod3dL",
+   "role": "arm",
+   "a": "P2",
+   "b": "CKD-",
+   "ends": [
+    [
+     -122.18144721153375,
+     -119.02377401995756,
+     -54.81444784466574
+    ],
+    [
+     -53.8227414229895,
+     -31.338083189784324,
+     -72.0406736426394
+    ]
+   ],
+   "cut_mm": 112.5,
+   "centre_mm": 133.9,
+   "mass_g": 0.95
+  },
+  {
+   "k": 59,
+   "name": "P3-CA3",
+   "section": "tube64L",
+   "role": "arm",
+   "a": "P3",
+   "b": "CA3",
+   "ends": [
+    [
+     123.2743322791955,
+     -119.57926094740081,
+     -48.106978418287724
+    ],
+    [
+     62.96891233148147,
+     -37.15790441113413,
+     -24.806259512491202
+    ]
+   ],
+   "cut_mm": 104.8,
+   "centre_mm": 132.6,
+   "mass_g": 2.63
+  },
+  {
+   "k": 60,
+   "name": "P3-B6",
+   "section": "rod3dL",
+   "role": "arm",
+   "a": "P3",
+   "b": "B6",
+   "ends": [
+    [
+     136.016028670038,
+     -137.00534193211226,
+     -54.35388327872838
+    ],
+    [
+     205.11120472376803,
+     -231.74044256112276,
+     -115.3592210612923
+    ]
+   ],
+   "cut_mm": 132.2,
+   "centre_mm": 149.5,
+   "mass_g": 1.12
+  },
+  {
+   "k": 61,
+   "name": "P3-CQF-",
+   "section": "rod3L",
+   "role": "arm",
+   "a": "P3",
+   "b": "CQF-",
+   "ends": [
+    [
+     123.16184339075295,
+     -119.42551876653661,
+     -54.935683633312834
+    ],
+    [
+     58.74637590911812,
+     -31.386828108925684,
+     -73.49678755729406
+    ]
+   ],
+   "cut_mm": 110.7,
+   "centre_mm": 131.2,
+   "mass_g": 0.94
+  },
+  {
+   "k": 62,
+   "name": "RC-CTF",
+   "section": "tube64tL",
+   "role": "tie",
+   "a": "RC",
+   "b": "CTF",
+   "ends": [
+    [
+     8.320092731755551,
+     0.0,
+     28.314990920360433
+    ],
+    [
+     54.924679338193584,
+     0.0,
+     -20.333656502149445
+    ]
+   ],
+   "cut_mm": 67.4,
+   "centre_mm": 82.4,
+   "mass_g": 1.69
+  },
+  {
+   "k": 63,
+   "name": "RC-CTR",
+   "section": "tube64tL",
+   "role": "tie",
+   "a": "RC",
+   "b": "CTR",
+   "ends": [
+    [
+     -5.85546218487395,
+     0.0,
+     30.3
+    ],
+    [
+     -50.02583041308167,
+     0.0,
+     -20.24109441496845
+    ]
+   ],
+   "cut_mm": 67.1,
+   "centre_mm": 79.0,
+   "mass_g": 1.69
+  },
+  {
+   "k": 64,
+   "name": "B1-CS+",
+   "section": "tube64tL",
+   "role": "tie",
+   "a": "B1",
+   "b": "CS+",
+   "ends": [
+    [
+     0.11193553977973592,
+     268.23629762486604,
+     -118.89561185214096
+    ],
+    [
+     2.47056909558815,
+     31.948388003979126,
+     -74.55330100294277
+    ]
+   ],
+   "cut_mm": 240.4,
+   "centre_mm": 254.8,
+   "mass_g": 6.04
+  },
+  {
+   "k": 65,
+   "name": "B5-CS-",
+   "section": "tube64tL",
+   "role": "tie",
+   "a": "B5",
+   "b": "CS-",
+   "ends": [
+    [
+     0.11193553977973592,
+     -268.23629762486604,
+     -118.89561185214096
+    ],
+    [
+     2.47056909558815,
+     -31.948388003979126,
+     -74.55330100294277
+    ]
+   ],
+   "cut_mm": 240.4,
+   "centre_mm": 254.8,
+   "mass_g": 6.04
+  },
+  {
+   "k": 66,
+   "name": "KF+-CKT+",
+   "section": "tube64t",
+   "role": "tie",
+   "a": "KF+",
+   "b": "CKT+",
+   "ends": [
+    [
+     -91.58643206749926,
+     20.953463866631814,
+     -49.33126261092233
+    ],
+    [
+     -54.47011399810707,
+     16.30908621457023,
+     -24.174216995588733
+    ]
+   ],
+   "cut_mm": 45.1,
+   "centre_mm": 58.2,
+   "mass_g": 1.13
+  },
+  {
+   "k": 67,
+   "name": "KF+-CKB+",
+   "section": "tube64t",
+   "role": "tie",
+   "a": "KF+",
+   "b": "CKB+",
+   "ends": [
+    [
+     -90.47317075532595,
+     20.814161095556948,
+     -58.45869680462557
+    ],
+    [
+     -54.798906969353745,
+     16.350228192202763,
+     -71.47850110607527
+    ]
+   ],
+   "cut_mm": 38.2,
+   "centre_mm": 51.4,
+   "mass_g": 0.96
+  },
+  {
+   "k": 68,
+   "name": "KM+-CA1",
+   "section": "tube64t",
+   "role": "tie",
+   "a": "KM+",
+   "b": "CA1",
+   "ends": [
+    [
+     -64.8859259675102,
+     17.03449731588338,
+     -52.413756710291544
+    ],
+    [
+     -55.697869041856045,
+     25.56626446113367,
+     -31.084338847165817
+    ]
+   ],
+   "cut_mm": 24.7,
+   "centre_mm": 37.7,
+   "mass_g": 0.62
+  },
+  {
+   "k": 69,
+   "name": "KB+-B3",
+   "section": "tube64L",
+   "role": "tie",
+   "a": "KB+",
+   "b": "B3",
+   "ends": [
+    [
+     -141.491333619236,
+     62.890171602653666,
+     -56.144510534763405
+    ],
+    [
+     -274.12329649788677,
+     4.968331792120422,
+     -115.87640783937582
+    ]
+   ],
+   "cut_mm": 156.6,
+   "centre_mm": 173.0,
+   "mass_g": 3.94
+  },
+  {
+   "k": 70,
+   "name": "KF--CKT-",
+   "section": "tube64t",
+   "role": "tie",
+   "a": "KF-",
+   "b": "CKT-",
+   "ends": [
+    [
+     -91.58643206749926,
+     -20.953463866631814,
+     -49.33126261092233
+    ],
+    [
+     -54.47011399810707,
+     -16.30908621457023,
+     -24.174216995588733
+    ]
+   ],
+   "cut_mm": 45.1,
+   "centre_mm": 58.2,
+   "mass_g": 1.13
+  },
+  {
+   "k": 71,
+   "name": "KF--CKB-",
+   "section": "tube64t",
+   "role": "tie",
+   "a": "KF-",
+   "b": "CKB-",
+   "ends": [
+    [
+     -90.47317075532595,
+     -20.814161095556948,
+     -58.45869680462557
+    ],
+    [
+     -54.798906969353745,
+     -16.350228192202763,
+     -71.47850110607527
+    ]
+   ],
+   "cut_mm": 38.2,
+   "centre_mm": 51.4,
+   "mass_g": 0.96
+  },
+  {
+   "k": 72,
+   "name": "KM--CA2",
+   "section": "tube64t",
+   "role": "tie",
+   "a": "KM-",
+   "b": "CA2",
+   "ends": [
+    [
+     -64.8859259675102,
+     -17.03449731588338,
+     -52.413756710291544
+    ],
+    [
+     -55.697869041856045,
+     -25.56626446113367,
+     -31.084338847165817
+    ]
+   ],
+   "cut_mm": 24.7,
+   "centre_mm": 37.7,
+   "mass_g": 0.62
+  },
+  {
+   "k": 73,
+   "name": "KB--B3",
+   "section": "tube64L",
+   "role": "tie",
+   "a": "KB-",
+   "b": "B3",
+   "ends": [
+    [
+     -141.491333619236,
+     -62.890171602653666,
+     -56.144510534763405
+    ],
+    [
+     -274.12329649788677,
+     -4.968331792120422,
+     -115.87640783937582
+    ]
+   ],
+   "cut_mm": 156.6,
+   "centre_mm": 173.0,
+   "mass_g": 3.94
+  },
+  {
+   "k": 74,
+   "name": "HU+-RC",
+   "section": "tube64t",
+   "role": "boom",
+   "a": "HU+",
+   "b": "RC",
+   "ends": [
+    [
+     223.7703994678448,
+     23.684843107858,
+     22.964892685697606
+    ],
+    [
+     38.95163903809821,
+     4.122812765250673,
+     34.55691353607188
+    ]
+   ],
+   "cut_mm": 186.2,
+   "centre_mm": 228.5,
+   "mass_g": 4.68
+  },
+  {
+   "k": 75,
+   "name": "HL+-B7",
+   "section": "tube64tL",
+   "role": "boom",
+   "a": "HL+",
+   "b": "B7",
+   "ends": [
+    [
+     207.23160997159584,
+     26.753660810593544,
+     -58.246813877214024
+    ],
+    [
+     208.28249789426792,
+     4.587687881516376,
+     -110.2391537165616
+    ]
+   ],
+   "cut_mm": 56.5,
+   "centre_mm": 76.5,
+   "mass_g": 1.42
+  },
+  {
+   "k": 76,
+   "name": "HL+-CH+",
+   "section": "tube64t",
+   "role": "boom",
+   "a": "HL+",
+   "b": "CH+",
+   "ends": [
+    [
+     181.9379992248041,
+     27.65484262937092,
+     -53.960300661992534
+    ],
+    [
+     59.96141619753652,
+     16.276255742500364,
+     -70.10795807659905
+    ]
+   ],
+   "cut_mm": 123.6,
+   "centre_mm": 152.0,
+   "mass_g": 3.11
+  },
+  {
+   "k": 77,
+   "name": "HL+-B0",
+   "section": "tube64tL",
+   "role": "boom",
+   "a": "HL+",
+   "b": "B0",
+   "ends": [
+    [
+     207.33074905287165,
+     42.04499836695442,
+     -54.65873207779657
+    ],
+    [
+     211.07907220705536,
+     220.46397269064374,
+     -114.30218213253006
+    ]
+   ],
+   "cut_mm": 188.2,
+   "centre_mm": 222.0,
+   "mass_g": 4.73
+  },
+  {
+   "k": 78,
+   "name": "HU--RC",
+   "section": "tube64t",
+   "role": "boom",
+   "a": "HU-",
+   "b": "RC",
+   "ends": [
+    [
+     223.7703994678448,
+     -23.684843107858,
+     22.964892685697606
+    ],
+    [
+     38.95163903809821,
+     -4.122812765250673,
+     34.55691353607188
+    ]
+   ],
+   "cut_mm": 186.2,
+   "centre_mm": 228.5,
+   "mass_g": 4.68
+  },
+  {
+   "k": 79,
+   "name": "HL--B7",
+   "section": "tube64tL",
+   "role": "boom",
+   "a": "HL-",
+   "b": "B7",
+   "ends": [
+    [
+     207.23160997159584,
+     -26.753660810593544,
+     -58.246813877214024
+    ],
+    [
+     208.28249789426792,
+     -4.587687881516376,
+     -110.2391537165616
+    ]
+   ],
+   "cut_mm": 56.5,
+   "centre_mm": 76.5,
+   "mass_g": 1.42
+  },
+  {
+   "k": 80,
+   "name": "HL--CH-",
+   "section": "tube64t",
+   "role": "boom",
+   "a": "HL-",
+   "b": "CH-",
+   "ends": [
+    [
+     181.9379992248041,
+     -27.65484262937092,
+     -53.960300661992534
+    ],
+    [
+     59.96141619753652,
+     -16.276255742500364,
+     -70.10795807659905
+    ]
+   ],
+   "cut_mm": 123.6,
+   "centre_mm": 152.0,
+   "mass_g": 3.11
+  },
+  {
+   "k": 81,
+   "name": "HL--B6",
+   "section": "tube64tL",
+   "role": "boom",
+   "a": "HL-",
+   "b": "B6",
+   "ends": [
+    [
+     207.33074905287165,
+     -42.04499836695442,
+     -54.65873207779657
+    ],
+    [
+     211.07907220705536,
+     -220.46397269064374,
+     -114.30218213253006
+    ]
+   ],
+   "cut_mm": 188.2,
+   "centre_mm": 222.0,
+   "mass_g": 4.73
+  },
+  {
+   "k": 82,
+   "name": "NA-T0",
+   "section": "rod3d",
+   "role": "cage",
+   "a": "NA",
+   "b": "T0",
+   "ends": [
+    [
+     356.10662144806537,
+     7.973043158985729,
+     -31.354738017345856
+    ],
+    [
+     259.8011658016757,
+     205.19187098986984,
+     34.07767682374187
+    ]
+   ],
+   "cut_mm": 229.0,
+   "centre_mm": 248.5,
+   "mass_g": 1.94
+  },
+  {
+   "k": 83,
+   "name": "NA-T7",
+   "section": "rod3d",
+   "role": "cage",
+   "a": "NA",
+   "b": "T7",
+   "ends": [
+    [
+     356.10662144806537,
+     -7.973043158985729,
+     -31.354738017345856
+    ],
+    [
+     259.8011658016757,
+     -205.19187098986984,
+     34.07767682374187
+    ]
+   ],
+   "cut_mm": 229.0,
+   "centre_mm": 248.5,
+   "mass_g": 1.94
+  },
+  {
+   "k": 84,
+   "name": "NA-B0",
+   "section": "rod3d",
+   "role": "cage",
+   "a": "NA",
+   "b": "B0",
+   "ends": [
+    [
+     355.3508633747858,
+     7.529409820633114,
+     -36.723736608711356
+    ],
+    [
+     217.97368478844606,
+     230.0156822113045,
+     -117.20733618454675
+    ]
+   ],
+   "cut_mm": 273.6,
+   "centre_mm": 295.7,
+   "mass_g": 2.32
+  },
+  {
+   "k": 85,
+   "name": "NA-B6",
+   "section": "rod3d",
+   "role": "cage",
+   "a": "NA",
+   "b": "B6",
+   "ends": [
+    [
+     355.3508633747858,
+     -7.529409820633114,
+     -36.723736608711356
+    ],
+    [
+     217.97368478844606,
+     -230.0156822113045,
+     -117.20733618454675
+    ]
+   ],
+   "cut_mm": 273.6,
+   "centre_mm": 295.7,
+   "mass_g": 2.32
+  },
+  {
+   "k": 86,
+   "name": "NA-B7",
+   "section": "rod3L",
+   "role": "cage",
+   "a": "NA",
+   "b": "B7",
+   "ends": [
+    [
+     354.4550221032647,
+     0.0,
+     -37.184244732778694
+    ],
+    [
+     214.97680807898516,
+     0.0,
+     -117.28064486553328
+    ]
+   ],
+   "cut_mm": 160.8,
+   "centre_mm": 174.7,
+   "mass_g": 1.36
+  },
+  {
+   "k": 87,
+   "name": "P0-B7",
+   "section": "tube64tL",
+   "role": "arm",
+   "a": "P0",
+   "b": "B7",
+   "ends": [
+    [
+     141.85159281907818,
+     118.26433928910076,
+     -59.80585368617958
+    ],
+    [
+     202.4799791879753,
+     10.68223253870254,
+     -115.47263558177372
+    ]
+   ],
+   "cut_mm": 135.5,
+   "centre_mm": 167.9,
+   "mass_g": 3.4
+  },
+  {
+   "k": 88,
+   "name": "P3-B7",
+   "section": "tube64tL",
+   "role": "arm",
+   "a": "P3",
+   "b": "B7",
+   "ends": [
+    [
+     141.85159281907818,
+     -118.26433928910076,
+     -59.80585368617958
+    ],
+    [
+     202.4799791879753,
+     -10.68223253870254,
+     -115.47263558177372
+    ]
+   ],
+   "cut_mm": 135.5,
+   "centre_mm": 167.9,
+   "mass_g": 3.4
+  },
+  {
+   "k": 89,
+   "name": "HL+-P0",
+   "section": "tube64t",
+   "role": "boom",
+   "a": "HL+",
+   "b": "P0",
+   "ends": [
+    [
+     199.70104174880072,
+     40.34045192988668,
+     -50.769074675296444
+    ],
+    [
+     144.38031782192556,
+     117.88792361586312,
+     -51.79536873591314
+    ]
+   ],
+   "cut_mm": 95.3,
+   "centre_mm": 127.0,
+   "mass_g": 2.39
+  },
+  {
+   "k": 90,
+   "name": "HL--P3",
+   "section": "tube64t",
+   "role": "boom",
+   "a": "HL-",
+   "b": "P3",
+   "ends": [
+    [
+     199.70104174880072,
+     -40.34045192988668,
+     -50.769074675296444
+    ],
+    [
+     144.38031782192556,
+     -117.88792361586312,
+     -51.79536873591314
+    ]
+   ],
+   "cut_mm": 95.3,
+   "centre_mm": 127.0,
+   "mass_g": 2.39
+  },
+  {
+   "k": 91,
+   "name": "HL+-CA0",
+   "section": "tube64t",
+   "role": "boom",
+   "a": "HL+",
+   "b": "CA0",
+   "ends": [
+    [
+     182.04697133413973,
+     29.833214863841906,
+     -45.940188043580385
+    ],
+    [
+     67.1904199024133,
+     29.067900959462605,
+     -24.41020507099957
+    ]
+   ],
+   "cut_mm": 116.9,
+   "centre_mm": 152.7,
+   "mass_g": 2.94
+  },
+  {
+   "k": 92,
+   "name": "HL--CA3",
+   "section": "tube64t",
+   "role": "boom",
+   "a": "HL-",
+   "b": "CA3",
+   "ends": [
+    [
+     182.04697133413973,
+     -29.833214863841906,
+     -45.940188043580385
+    ],
+    [
+     67.1904199024133,
+     -29.067900959462605,
+     -24.41020507099957
+    ]
+   ],
+   "cut_mm": 116.9,
+   "centre_mm": 152.7,
+   "mass_g": 2.94
+  },
+  {
+   "k": 93,
+   "name": "KL+-CA1",
+   "section": "tube64t",
+   "role": "tie",
+   "a": "KL+",
+   "b": "CA1",
+   "ends": [
+    [
+     -134.26983908206586,
+     46.977308137541705,
+     -53.25065865632134
+    ],
+    [
+     -64.01767191006651,
+     31.626058266719536,
+     -26.991941772020258
+    ]
+   ],
+   "cut_mm": 76.6,
+   "centre_mm": 94.7,
+   "mass_g": 1.92
+  },
+  {
+   "k": 94,
+   "name": "KL--CA2",
+   "section": "tube64t",
+   "role": "tie",
+   "a": "KL-",
+   "b": "CA2",
+   "ends": [
+    [
+     -134.26983908206586,
+     -46.977308137541705,
+     -53.25065865632134
+    ],
+    [
+     -64.01767191006651,
+     -31.626058266719536,
+     -26.991941772020258
+    ]
+   ],
+   "cut_mm": 76.6,
+   "centre_mm": 94.7,
+   "mass_g": 1.92
+  },
+  {
+   "k": 95,
+   "name": "CMB-KL+",
+   "section": "tube64L",
+   "role": "tie",
+   "a": "CMB",
+   "b": "KL+",
+   "ends": [
+    [
+     -256.06338169394644,
+     4.363209761195584,
+     -29.430961669880105
+    ],
+    [
+     -143.6320533241135,
+     46.25545316994464,
+     -53.97778034263602
+    ]
+   ],
+   "cut_mm": 122.5,
+   "centre_mm": 140.3,
+   "mass_g": 3.08
+  },
+  {
+   "k": 96,
+   "name": "CMB-KL-",
+   "section": "tube64L",
+   "role": "tie",
+   "a": "CMB",
+   "b": "KL-",
+   "ends": [
+    [
+     -256.06338169394644,
+     -4.363209761195588,
+     -29.430961669880105
+    ],
+    [
+     -143.6320533241135,
+     -46.25545316994464,
+     -53.97778034263602
+    ]
+   ],
+   "cut_mm": 122.5,
+   "centre_mm": 140.3,
+   "mass_g": 3.08
+  }
+ ],
+ "tips": {
+  "B0": {
+   "R": 20.0,
+   "theta": 44.4,
+   "sink": -4.5,
+   "infill": 0.2,
+   "rs": 0.0,
+   "wall": 0.0,
+   "curve": [
+    [
+     0.164,
+     40.6
+    ],
+    [
+     1.311,
+     150.7
+    ],
+    [
+     2.459,
+     165.7
+    ],
+    [
+     3.606,
+     169.1
+    ],
+    [
+     4.754,
+     249.9
+    ],
+    [
+     5.901,
+     250.9
+    ],
+    [
+     7.049,
+     251.5
+    ],
+    [
+     8.196,
+     252.1
+    ],
+    [
+     9.344,
+     252.7
+    ],
+    [
+     10.491,
+     331.6
+    ],
+    [
+     11.639,
+     2056.7
+    ],
+    [
+     12.95,
+     31999.2
+    ],
+    [
+     13.25,
+     127997.0
+    ]
+   ],
+   "stroke": 12.95,
+   "mass": 6.9,
+   "face": {
+    "z_f": 3.5,
+    "z_b": 5.5,
+    "angle": 100,
+    "inserts_local": [
+     [
+      -0.87,
+      4.92
+     ],
+     [
+      0.87,
+      -4.92
+     ]
+    ],
+    "moves": {},
+    "move_max": 0.0,
+    "z_f_now": 3.5,
+    "crown": 24.5,
+    "foot_r": 14.0
+   },
+   "proud": 24.5,
+   "law_note": "TPU 95A hex-core column a 14 x 21 over the floor, infill 20 % (E, duet/bumpers' OS1 pick c65ee625 and its law on the stadium plate), ",
+   "v": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "turned_deg": 15.0
+  },
+  "B1": {
+   "R": 20.0,
+   "theta": 44.4,
+   "sink": -5.0,
+   "infill": 0.2,
+   "rs": 0.0,
+   "wall": 0.0,
+   "curve": [
+    [
+     0.164,
+     40.6
+    ],
+    [
+     1.311,
+     150.7
+    ],
+    [
+     2.459,
+     165.7
+    ],
+    [
+     3.606,
+     169.1
+    ],
+    [
+     4.754,
+     249.9
+    ],
+    [
+     5.901,
+     250.9
+    ],
+    [
+     7.049,
+     251.5
+    ],
+    [
+     8.196,
+     252.1
+    ],
+    [
+     9.344,
+     252.7
+    ],
+    [
+     10.491,
+     331.6
+    ],
+    [
+     11.639,
+     2056.7
+    ],
+    [
+     12.95,
+     31999.2
+    ],
+    [
+     13.25,
+     127997.0
+    ]
+   ],
+   "stroke": 12.95,
+   "mass": 6.9,
+   "face": {
+    "z_f": 4.0,
+    "z_b": 6.0,
+    "angle": 140,
+    "inserts_local": [
+     [
+      -3.83,
+      3.21
+     ],
+     [
+      3.83,
+      -3.21
+     ]
+    ],
+    "moves": {
+     "20": 8.65,
+     "21": 11.65,
+     "22": 9.61,
+     "23": 10.61,
+     "64": 11.41
+    },
+    "move_max": 3.75,
+    "z_f_now": 10.75,
+    "crown": 25.0,
+    "foot_r": 14.0
+   },
+   "proud": 25.0,
+   "law_note": "TPU 95A hex-core column a 14 x 21 over the floor, infill 20 % (E, duet/bumpers' OS1 pick c65ee625 and its law on the stadium plate), ",
+   "v": [
+    -0.0017,
+    0.2588,
+    -0.9659
+   ],
+   "turned_deg": 0.0
+  },
+  "B2": {
+   "R": 20.0,
+   "theta": 44.4,
+   "sink": -4.5,
+   "infill": 0.2,
+   "rs": 0.0,
+   "wall": 0.0,
+   "curve": [
+    [
+     0.164,
+     40.6
+    ],
+    [
+     1.311,
+     150.7
+    ],
+    [
+     2.459,
+     165.7
+    ],
+    [
+     3.606,
+     169.1
+    ],
+    [
+     4.754,
+     249.9
+    ],
+    [
+     5.901,
+     250.9
+    ],
+    [
+     7.049,
+     251.5
+    ],
+    [
+     8.196,
+     252.1
+    ],
+    [
+     9.344,
+     252.7
+    ],
+    [
+     10.491,
+     331.6
+    ],
+    [
+     11.639,
+     2056.7
+    ],
+    [
+     12.95,
+     31999.2
+    ],
+    [
+     13.25,
+     127997.0
+    ]
+   ],
+   "stroke": 12.95,
+   "mass": 6.9,
+   "face": {
+    "z_f": 3.5,
+    "z_b": 5.5,
+    "angle": 100,
+    "inserts_local": [
+     [
+      -0.87,
+      4.92
+     ],
+     [
+      0.87,
+      -4.92
+     ]
+    ],
+    "moves": {
+     "24": 7.6,
+     "25": 11.1,
+     "54": 11.6
+    },
+    "move_max": 4.0,
+    "z_f_now": 7.5,
+    "crown": 24.5,
+    "foot_r": 14.0
+   },
+   "proud": 24.5,
+   "law_note": "TPU 95A hex-core column a 14 x 21 over the floor, infill 20 % (E, duet/bumpers' OS1 pick c65ee625 and its law on the stadium plate), ",
+   "v": [
+    -0.1827,
+    0.1833,
+    -0.9659
+   ],
+   "turned_deg": 0.0
+  },
+  "B3": {
+   "R": 20.0,
+   "theta": 44.4,
+   "sink": -4.75,
+   "infill": 0.2,
+   "rs": 0.0,
+   "wall": 0.0,
+   "curve": [
+    [
+     0.164,
+     40.6
+    ],
+    [
+     1.311,
+     150.7
+    ],
+    [
+     2.459,
+     165.7
+    ],
+    [
+     3.606,
+     169.1
+    ],
+    [
+     4.754,
+     249.9
+    ],
+    [
+     5.901,
+     250.9
+    ],
+    [
+     7.049,
+     251.5
+    ],
+    [
+     8.196,
+     252.1
+    ],
+    [
+     9.344,
+     252.7
+    ],
+    [
+     10.491,
+     331.6
+    ],
+    [
+     11.639,
+     2056.7
+    ],
+    [
+     12.95,
+     31999.2
+    ],
+    [
+     13.25,
+     127997.0
+    ]
+   ],
+   "stroke": 12.95,
+   "mass": 6.9,
+   "face": {
+    "z_f": 3.75,
+    "z_b": 5.75,
+    "angle": 0,
+    "inserts_local": [
+     [
+      5.0,
+      0.0
+     ],
+     [
+      -5.0,
+      -0.0
+     ]
+    ],
+    "moves": {
+     "48": 8.41,
+     "69": 13.43,
+     "73": 13.43
+    },
+    "move_max": 1.5,
+    "z_f_now": 6.0,
+    "crown": 24.75,
+    "foot_r": 14.0
+   },
+   "proud": 24.75,
+   "law_note": "TPU 95A hex-core column a 14 x 21 over the floor, infill 20 % (E, duet/bumpers' OS1 pick c65ee625 and its law on the stadium plate), ",
+   "v": [
+    -0.2588,
+    0.0,
+    -0.9659
+   ],
+   "turned_deg": 0.0
+  },
+  "B4": {
+   "R": 20.0,
+   "theta": 44.4,
+   "sink": -4.5,
+   "infill": 0.2,
+   "rs": 0.0,
+   "wall": 0.0,
+   "curve": [
+    [
+     0.164,
+     40.6
+    ],
+    [
+     1.311,
+     150.7
+    ],
+    [
+     2.459,
+     165.7
+    ],
+    [
+     3.606,
+     169.1
+    ],
+    [
+     4.754,
+     249.9
+    ],
+    [
+     5.901,
+     250.9
+    ],
+    [
+     7.049,
+     251.5
+    ],
+    [
+     8.196,
+     252.1
+    ],
+    [
+     9.344,
+     252.7
+    ],
+    [
+     10.491,
+     331.6
+    ],
+    [
+     11.639,
+     2056.7
+    ],
+    [
+     12.95,
+     31999.2
+    ],
+    [
+     13.25,
+     127997.0
+    ]
+   ],
+   "stroke": 12.95,
+   "mass": 6.9,
+   "face": {
+    "z_f": 3.5,
+    "z_b": 5.5,
+    "angle": 80,
+    "inserts_local": [
+     [
+      0.87,
+      4.92
+     ],
+     [
+      -0.87,
+      -4.92
+     ]
+    ],
+    "moves": {
+     "30": 11.1,
+     "31": 7.6,
+     "57": 11.6
+    },
+    "move_max": 4.0,
+    "z_f_now": 7.5,
+    "crown": 24.5,
+    "foot_r": 14.0
+   },
+   "proud": 24.5,
+   "law_note": "TPU 95A hex-core column a 14 x 21 over the floor, infill 20 % (E, duet/bumpers' OS1 pick c65ee625 and its law on the stadium plate), ",
+   "v": [
+    -0.1827,
+    -0.1833,
+    -0.9659
+   ],
+   "turned_deg": 0.0
+  },
+  "B5": {
+   "R": 20.0,
+   "theta": 44.4,
+   "sink": -5.0,
+   "infill": 0.2,
+   "rs": 0.0,
+   "wall": 0.0,
+   "curve": [
+    [
+     0.164,
+     40.6
+    ],
+    [
+     1.311,
+     150.7
+    ],
+    [
+     2.459,
+     165.7
+    ],
+    [
+     3.606,
+     169.1
+    ],
+    [
+     4.754,
+     249.9
+    ],
+    [
+     5.901,
+     250.9
+    ],
+    [
+     7.049,
+     251.5
+    ],
+    [
+     8.196,
+     252.1
+    ],
+    [
+     9.344,
+     252.7
+    ],
+    [
+     10.491,
+     331.6
+    ],
+    [
+     11.639,
+     2056.7
+    ],
+    [
+     12.95,
+     31999.2
+    ],
+    [
+     13.25,
+     127997.0
+    ]
+   ],
+   "stroke": 12.95,
+   "mass": 6.9,
+   "face": {
+    "z_f": 4.0,
+    "z_b": 6.0,
+    "angle": 40,
+    "inserts_local": [
+     [
+      3.83,
+      3.21
+     ],
+     [
+      -3.83,
+      -3.21
+     ]
+    ],
+    "moves": {
+     "32": 10.61,
+     "33": 9.61,
+     "34": 11.65,
+     "35": 8.65,
+     "65": 11.41
+    },
+    "move_max": 3.75,
+    "z_f_now": 10.75,
+    "crown": 25.0,
+    "foot_r": 14.0
+   },
+   "proud": 25.0,
+   "law_note": "TPU 95A hex-core column a 14 x 21 over the floor, infill 20 % (E, duet/bumpers' OS1 pick c65ee625 and its law on the stadium plate), ",
+   "v": [
+    -0.0017,
+    -0.2588,
+    -0.9659
+   ],
+   "turned_deg": 0.0
+  },
+  "B6": {
+   "R": 20.0,
+   "theta": 44.4,
+   "sink": -4.5,
+   "infill": 0.2,
+   "rs": 0.0,
+   "wall": 0.0,
+   "curve": [
+    [
+     0.164,
+     40.6
+    ],
+    [
+     1.311,
+     150.7
+    ],
+    [
+     2.459,
+     165.7
+    ],
+    [
+     3.606,
+     169.1
+    ],
+    [
+     4.754,
+     249.9
+    ],
+    [
+     5.901,
+     250.9
+    ],
+    [
+     7.049,
+     251.5
+    ],
+    [
+     8.196,
+     252.1
+    ],
+    [
+     9.344,
+     252.7
+    ],
+    [
+     10.491,
+     331.6
+    ],
+    [
+     11.639,
+     2056.7
+    ],
+    [
+     12.95,
+     31999.2
+    ],
+    [
+     13.25,
+     127997.0
+    ]
+   ],
+   "stroke": 12.95,
+   "mass": 6.9,
+   "face": {
+    "z_f": 3.5,
+    "z_b": 5.5,
+    "angle": 80,
+    "inserts_local": [
+     [
+      0.87,
+      4.92
+     ],
+     [
+      -0.87,
+      -4.92
+     ]
+    ],
+    "moves": {},
+    "move_max": 0.0,
+    "z_f_now": 3.5,
+    "crown": 24.5,
+    "foot_r": 14.0
+   },
+   "proud": 24.5,
+   "law_note": "TPU 95A hex-core column a 14 x 21 over the floor, infill 20 % (E, duet/bumpers' OS1 pick c65ee625 and its law on the stadium plate), ",
+   "v": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "turned_deg": 15.0
+  },
+  "B7": {
+   "R": 20.0,
+   "theta": 44.4,
+   "sink": -5.25,
+   "infill": 0.2,
+   "rs": 0.0,
+   "wall": 0.0,
+   "curve": [
+    [
+     0.164,
+     40.6
+    ],
+    [
+     1.311,
+     150.7
+    ],
+    [
+     2.459,
+     165.7
+    ],
+    [
+     3.606,
+     169.1
+    ],
+    [
+     4.754,
+     249.9
+    ],
+    [
+     5.901,
+     250.9
+    ],
+    [
+     7.049,
+     251.5
+    ],
+    [
+     8.196,
+     252.1
+    ],
+    [
+     9.344,
+     252.7
+    ],
+    [
+     10.491,
+     331.6
+    ],
+    [
+     11.639,
+     2056.7
+    ],
+    [
+     12.95,
+     31999.2
+    ],
+    [
+     13.25,
+     127997.0
+    ]
+   ],
+   "stroke": 12.95,
+   "mass": 6.9,
+   "face": {
+    "z_f": 4.25,
+    "z_b": 6.25,
+    "angle": 90,
+    "inserts_local": [
+     [
+      0.0,
+      5.0
+     ],
+     [
+      -0.0,
+      -5.0
+     ]
+    ],
+    "moves": {
+     "38": 11.65,
+     "39": 11.65,
+     "75": 11.7,
+     "79": 11.7,
+     "87": 13.45,
+     "88": 13.45
+    },
+    "move_max": 2.0,
+    "z_f_now": 7.75,
+    "crown": 25.25,
+    "foot_r": 14.0
+   },
+   "proud": 25.25,
+   "law_note": "TPU 95A hex-core column a 14 x 21 over the floor, infill 20 % (E, duet/bumpers' OS1 pick c65ee625 and its law on the stadium plate), ",
+   "v": [
+    0.2588,
+    0.0,
+    -0.9659
+   ],
+   "turned_deg": 0.0
+  }
+ },
+ "stop_out": {
+  "B1": {
+   "20": 8.65,
+   "21": 11.65,
+   "22": 9.61,
+   "23": 10.61,
+   "64": 11.41
+  },
+  "B2": {
+   "24": 7.6,
+   "25": 11.1,
+   "54": 11.6
+  },
+  "B3": {
+   "48": 8.41,
+   "69": 13.43,
+   "73": 13.43
+  },
+  "B4": {
+   "30": 11.1,
+   "31": 7.6,
+   "57": 11.6
+  },
+  "B5": {
+   "32": 10.61,
+   "33": 9.61,
+   "34": 11.65,
+   "35": 8.65,
+   "65": 11.41
+  },
+  "B7": {
+   "38": 11.65,
+   "39": 11.65,
+   "75": 11.7,
+   "79": 11.7,
+   "87": 13.45,
+   "88": 13.45
+  }
+ },
+ "shielded": {
+  "CML": 45.4,
+  "CMR": 45.4,
+  "CMB": 24.4
+ },
+ "rod_clearance_min": {
+  "mm": 12.22,
+  "rod": "B6-T7",
+  "worst5": [
+   [
+    12.22,
+    "B6-T7"
+   ],
+   [
+    12.22,
+    "T0-B0"
+   ],
+   [
+    12.67,
+    "HL+-CA0"
+   ],
+   [
+    12.67,
+    "HL--CA3"
+   ],
+   [
+    13.39,
+    "KL+-CA1"
+   ]
+  ]
+ },
+ "screws": [
+  {
+   "name": "camera left 1",
+   "group": "camera",
+   "stage": 6,
+   "seat": [
+    15.152,
+    264.782,
+    -29.324
+   ],
+   "out": [
+    0.4924,
+    0.8529,
+    -0.1736
+   ],
+   "size": "M2.5 x 6",
+   "head_d": 4.5,
+   "head_h": 2.5,
+   "washer_d": 6.0,
+   "washer_t": 1.0,
+   "into": "M2.5 heat-set insert in a \u00d83.2 x 6 blind hole (his camera mount)",
+   "bench": null,
+   "clamps": [],
+   "note": "through the board's corner hole into the post",
+   "node": "CML"
+  },
+  {
+   "name": "camera left 2",
+   "group": "camera",
+   "stage": 6,
+   "seat": [
+    12.721,
+    260.572,
+    -56.898
+   ],
+   "out": [
+    0.4924,
+    0.8529,
+    -0.1736
+   ],
+   "size": "M2.5 x 6",
+   "head_d": 4.5,
+   "head_h": 2.5,
+   "washer_d": 6.0,
+   "washer_t": 1.0,
+   "into": "M2.5 heat-set insert in a \u00d83.2 x 6 blind hole (his camera mount)",
+   "bench": null,
+   "clamps": [],
+   "note": "through the board's corner hole into the post",
+   "node": "CML"
+  },
+  {
+   "name": "camera left 3",
+   "group": "camera",
+   "stage": 6,
+   "seat": [
+    39.401,
+    250.782,
+    -29.324
+   ],
+   "out": [
+    0.4924,
+    0.8529,
+    -0.1736
+   ],
+   "size": "M2.5 x 6",
+   "head_d": 4.5,
+   "head_h": 2.5,
+   "washer_d": 6.0,
+   "washer_t": 1.0,
+   "into": "M2.5 heat-set insert in a \u00d83.2 x 6 blind hole (his camera mount)",
+   "bench": null,
+   "clamps": [],
+   "note": "through the board's corner hole into the post",
+   "node": "CML"
+  },
+  {
+   "name": "camera left 4",
+   "group": "camera",
+   "stage": 6,
+   "seat": [
+    36.97,
+    246.572,
+    -56.898
+   ],
+   "out": [
+    0.4924,
+    0.8529,
+    -0.1736
+   ],
+   "size": "M2.5 x 6",
+   "head_d": 4.5,
+   "head_h": 2.5,
+   "washer_d": 6.0,
+   "washer_t": 1.0,
+   "into": "M2.5 heat-set insert in a \u00d83.2 x 6 blind hole (his camera mount)",
+   "bench": null,
+   "clamps": [],
+   "note": "through the board's corner hole into the post",
+   "node": "CML"
+  },
+  {
+   "name": "camera right 1",
+   "group": "camera",
+   "stage": 6,
+   "seat": [
+    39.401,
+    -250.782,
+    -29.324
+   ],
+   "out": [
+    0.4924,
+    -0.8529,
+    -0.1736
+   ],
+   "size": "M2.5 x 6",
+   "head_d": 4.5,
+   "head_h": 2.5,
+   "washer_d": 6.0,
+   "washer_t": 1.0,
+   "into": "M2.5 heat-set insert in a \u00d83.2 x 6 blind hole (his camera mount)",
+   "bench": null,
+   "clamps": [],
+   "note": "through the board's corner hole into the post",
+   "node": "CMR"
+  },
+  {
+   "name": "camera right 2",
+   "group": "camera",
+   "stage": 6,
+   "seat": [
+    36.97,
+    -246.572,
+    -56.898
+   ],
+   "out": [
+    0.4924,
+    -0.8529,
+    -0.1736
+   ],
+   "size": "M2.5 x 6",
+   "head_d": 4.5,
+   "head_h": 2.5,
+   "washer_d": 6.0,
+   "washer_t": 1.0,
+   "into": "M2.5 heat-set insert in a \u00d83.2 x 6 blind hole (his camera mount)",
+   "bench": null,
+   "clamps": [],
+   "note": "through the board's corner hole into the post",
+   "node": "CMR"
+  },
+  {
+   "name": "camera right 3",
+   "group": "camera",
+   "stage": 6,
+   "seat": [
+    15.152,
+    -264.782,
+    -29.324
+   ],
+   "out": [
+    0.4924,
+    -0.8529,
+    -0.1736
+   ],
+   "size": "M2.5 x 6",
+   "head_d": 4.5,
+   "head_h": 2.5,
+   "washer_d": 6.0,
+   "washer_t": 1.0,
+   "into": "M2.5 heat-set insert in a \u00d83.2 x 6 blind hole (his camera mount)",
+   "bench": null,
+   "clamps": [],
+   "note": "through the board's corner hole into the post",
+   "node": "CMR"
+  },
+  {
+   "name": "camera right 4",
+   "group": "camera",
+   "stage": 6,
+   "seat": [
+    12.721,
+    -260.572,
+    -56.898
+   ],
+   "out": [
+    0.4924,
+    -0.8529,
+    -0.1736
+   ],
+   "size": "M2.5 x 6",
+   "head_d": 4.5,
+   "head_h": 2.5,
+   "washer_d": 6.0,
+   "washer_t": 1.0,
+   "into": "M2.5 heat-set insert in a \u00d83.2 x 6 blind hole (his camera mount)",
+   "bench": null,
+   "clamps": [],
+   "note": "through the board's corner hole into the post",
+   "node": "CMR"
+  },
+  {
+   "name": "camera rear 1",
+   "group": "camera",
+   "stage": 6,
+   "seat": [
+    -283.007,
+    -14.0,
+    -15.344
+   ],
+   "out": [
+    -0.9848,
+    0.0,
+    -0.1736
+   ],
+   "size": "M2.5 x 6",
+   "head_d": 4.5,
+   "head_h": 2.5,
+   "washer_d": 6.0,
+   "washer_t": 1.0,
+   "into": "M2.5 heat-set insert in a \u00d83.2 x 6 blind hole (his camera mount)",
+   "bench": null,
+   "clamps": [],
+   "note": "through the board's corner hole into the post",
+   "node": "CMB"
+  },
+  {
+   "name": "camera rear 2",
+   "group": "camera",
+   "stage": 6,
+   "seat": [
+    -278.145,
+    -14.0,
+    -42.919
+   ],
+   "out": [
+    -0.9848,
+    0.0,
+    -0.1736
+   ],
+   "size": "M2.5 x 6",
+   "head_d": 4.5,
+   "head_h": 2.5,
+   "washer_d": 6.0,
+   "washer_t": 1.0,
+   "into": "M2.5 heat-set insert in a \u00d83.2 x 6 blind hole (his camera mount)",
+   "bench": null,
+   "clamps": [],
+   "note": "through the board's corner hole into the post",
+   "node": "CMB"
+  },
+  {
+   "name": "camera rear 3",
+   "group": "camera",
+   "stage": 6,
+   "seat": [
+    -283.007,
+    14.0,
+    -15.344
+   ],
+   "out": [
+    -0.9848,
+    0.0,
+    -0.1736
+   ],
+   "size": "M2.5 x 6",
+   "head_d": 4.5,
+   "head_h": 2.5,
+   "washer_d": 6.0,
+   "washer_t": 1.0,
+   "into": "M2.5 heat-set insert in a \u00d83.2 x 6 blind hole (his camera mount)",
+   "bench": null,
+   "clamps": [],
+   "note": "through the board's corner hole into the post",
+   "node": "CMB"
+  },
+  {
+   "name": "camera rear 4",
+   "group": "camera",
+   "stage": 6,
+   "seat": [
+    -278.145,
+    14.0,
+    -42.919
+   ],
+   "out": [
+    -0.9848,
+    0.0,
+    -0.1736
+   ],
+   "size": "M2.5 x 6",
+   "head_d": 4.5,
+   "head_h": 2.5,
+   "washer_d": 6.0,
+   "washer_t": 1.0,
+   "into": "M2.5 heat-set insert in a \u00d83.2 x 6 blind hole (his camera mount)",
+   "bench": null,
+   "clamps": [],
+   "note": "through the board's corner hole into the post",
+   "node": "CMB"
+  },
+  {
+   "name": "face B0 M3 1",
+   "group": "bumper",
+   "stage": 0,
+   "seat": [
+    210.63,
+    235.58,
+    -130.9
+   ],
+   "out": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "size": "M3 x 12",
+   "head_d": 5.5,
+   "head_h": 3.0,
+   "washer_d": 0.0,
+   "washer_t": 0.0,
+   "into": "Ruthex M3 insert in the node's face",
+   "bench": null,
+   "clamps": [
+    "dome B0"
+   ],
+   "note": "button head through the dome's captured plate and its boss (the boss lands on the floor), into the face's insert",
+   "node": "B0"
+  },
+  {
+   "name": "face B0 M3 2",
+   "group": "bumper",
+   "stage": 0,
+   "seat": [
+    212.37,
+    245.42,
+    -130.9
+   ],
+   "out": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "size": "M3 x 12",
+   "head_d": 5.5,
+   "head_h": 3.0,
+   "washer_d": 0.0,
+   "washer_t": 0.0,
+   "into": "Ruthex M3 insert in the node's face",
+   "bench": null,
+   "clamps": [
+    "dome B0"
+   ],
+   "note": "button head through the dome's captured plate and its boss (the boss lands on the floor), into the face's insert",
+   "node": "B0"
+  },
+  {
+   "name": "face B1 M3 1",
+   "group": "bumper",
+   "stage": 0,
+   "seat": [
+    -3.806,
+    278.992,
+    -131.883
+   ],
+   "out": [
+    -0.0017,
+    0.2588,
+    -0.9659
+   ],
+   "size": "M3 x 12",
+   "head_d": 5.5,
+   "head_h": 3.0,
+   "washer_d": 0.0,
+   "washer_t": 0.0,
+   "into": "Ruthex M3 insert in the node's face",
+   "bench": null,
+   "clamps": [
+    "dome B1"
+   ],
+   "note": "button head through the dome's captured plate and its boss (the boss lands on the floor), into the face's insert",
+   "node": "B1"
+  },
+  {
+   "name": "face B1 M3 2",
+   "group": "bumper",
+   "stage": 0,
+   "seat": [
+    3.771,
+    285.291,
+    -130.208
+   ],
+   "out": [
+    -0.0017,
+    0.2588,
+    -0.9659
+   ],
+   "size": "M3 x 12",
+   "head_d": 5.5,
+   "head_h": 3.0,
+   "washer_d": 0.0,
+   "washer_t": 0.0,
+   "into": "Ruthex M3 insert in the node's face",
+   "bench": null,
+   "clamps": [
+    "dome B1"
+   ],
+   "note": "button head through the dome's captured plate and its boss (the boss lands on the floor), into the face's insert",
+   "node": "B1"
+  },
+  {
+   "name": "face B2 M3 1",
+   "group": "bumper",
+   "stage": 0,
+   "seat": [
+    -233.771,
+    231.758,
+    -131.624
+   ],
+   "out": [
+    -0.1827,
+    0.1833,
+    -0.9659
+   ],
+   "size": "M3 x 12",
+   "head_d": 5.5,
+   "head_h": 3.0,
+   "washer_d": 0.0,
+   "washer_t": 0.0,
+   "into": "Ruthex M3 insert in the node's face",
+   "bench": null,
+   "clamps": [
+    "dome B2"
+   ],
+   "note": "button head through the dome's captured plate and its boss (the boss lands on the floor), into the face's insert",
+   "node": "B2"
+  },
+  {
+   "name": "face B2 M3 2",
+   "group": "bumper",
+   "stage": 0,
+   "seat": [
+    -243.408,
+    233.332,
+    -129.502
+   ],
+   "out": [
+    -0.1827,
+    0.1833,
+    -0.9659
+   ],
+   "size": "M3 x 12",
+   "head_d": 5.5,
+   "head_h": 3.0,
+   "washer_d": 0.0,
+   "washer_t": 0.0,
+   "into": "Ruthex M3 insert in the node's face",
+   "bench": null,
+   "clamps": [
+    "dome B2"
+   ],
+   "note": "button head through the dome's captured plate and its boss (the boss lands on the floor), into the face's insert",
+   "node": "B2"
+  },
+  {
+   "name": "face B3 M3 1",
+   "group": "bumper",
+   "stage": 0,
+   "seat": [
+    -292.957,
+    0.0,
+    -129.51
+   ],
+   "out": [
+    -0.2588,
+    0.0,
+    -0.9659
+   ],
+   "size": "M3 x 12",
+   "head_d": 5.5,
+   "head_h": 3.0,
+   "washer_d": 0.0,
+   "washer_t": 0.0,
+   "into": "Ruthex M3 insert in the node's face",
+   "bench": null,
+   "clamps": [
+    "dome B3"
+   ],
+   "note": "button head through the dome's captured plate and its boss (the boss lands on the floor), into the face's insert",
+   "node": "B3"
+  },
+  {
+   "name": "face B3 M3 2",
+   "group": "bumper",
+   "stage": 0,
+   "seat": [
+    -283.297,
+    0.0,
+    -132.098
+   ],
+   "out": [
+    -0.2588,
+    0.0,
+    -0.9659
+   ],
+   "size": "M3 x 12",
+   "head_d": 5.5,
+   "head_h": 3.0,
+   "washer_d": 0.0,
+   "washer_t": 0.0,
+   "into": "Ruthex M3 insert in the node's face",
+   "bench": null,
+   "clamps": [
+    "dome B3"
+   ],
+   "note": "button head through the dome's captured plate and its boss (the boss lands on the floor), into the face's insert",
+   "node": "B3"
+  },
+  {
+   "name": "face B4 M3 1",
+   "group": "bumper",
+   "stage": 0,
+   "seat": [
+    -243.408,
+    -233.332,
+    -129.502
+   ],
+   "out": [
+    -0.1827,
+    -0.1833,
+    -0.9659
+   ],
+   "size": "M3 x 12",
+   "head_d": 5.5,
+   "head_h": 3.0,
+   "washer_d": 0.0,
+   "washer_t": 0.0,
+   "into": "Ruthex M3 insert in the node's face",
+   "bench": null,
+   "clamps": [
+    "dome B4"
+   ],
+   "note": "button head through the dome's captured plate and its boss (the boss lands on the floor), into the face's insert",
+   "node": "B4"
+  },
+  {
+   "name": "face B4 M3 2",
+   "group": "bumper",
+   "stage": 0,
+   "seat": [
+    -233.771,
+    -231.758,
+    -131.624
+   ],
+   "out": [
+    -0.1827,
+    -0.1833,
+    -0.9659
+   ],
+   "size": "M3 x 12",
+   "head_d": 5.5,
+   "head_h": 3.0,
+   "washer_d": 0.0,
+   "washer_t": 0.0,
+   "into": "Ruthex M3 insert in the node's face",
+   "bench": null,
+   "clamps": [
+    "dome B4"
+   ],
+   "note": "button head through the dome's captured plate and its boss (the boss lands on the floor), into the face's insert",
+   "node": "B4"
+  },
+  {
+   "name": "face B5 M3 1",
+   "group": "bumper",
+   "stage": 0,
+   "seat": [
+    3.771,
+    -285.291,
+    -130.208
+   ],
+   "out": [
+    -0.0017,
+    -0.2588,
+    -0.9659
+   ],
+   "size": "M3 x 12",
+   "head_d": 5.5,
+   "head_h": 3.0,
+   "washer_d": 0.0,
+   "washer_t": 0.0,
+   "into": "Ruthex M3 insert in the node's face",
+   "bench": null,
+   "clamps": [
+    "dome B5"
+   ],
+   "note": "button head through the dome's captured plate and its boss (the boss lands on the floor), into the face's insert",
+   "node": "B5"
+  },
+  {
+   "name": "face B5 M3 2",
+   "group": "bumper",
+   "stage": 0,
+   "seat": [
+    -3.806,
+    -278.992,
+    -131.883
+   ],
+   "out": [
+    -0.0017,
+    -0.2588,
+    -0.9659
+   ],
+   "size": "M3 x 12",
+   "head_d": 5.5,
+   "head_h": 3.0,
+   "washer_d": 0.0,
+   "washer_t": 0.0,
+   "into": "Ruthex M3 insert in the node's face",
+   "bench": null,
+   "clamps": [
+    "dome B5"
+   ],
+   "note": "button head through the dome's captured plate and its boss (the boss lands on the floor), into the face's insert",
+   "node": "B5"
+  },
+  {
+   "name": "face B6 M3 1",
+   "group": "bumper",
+   "stage": 0,
+   "seat": [
+    212.37,
+    -245.42,
+    -130.9
+   ],
+   "out": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "size": "M3 x 12",
+   "head_d": 5.5,
+   "head_h": 3.0,
+   "washer_d": 0.0,
+   "washer_t": 0.0,
+   "into": "Ruthex M3 insert in the node's face",
+   "bench": null,
+   "clamps": [
+    "dome B6"
+   ],
+   "note": "button head through the dome's captured plate and its boss (the boss lands on the floor), into the face's insert",
+   "node": "B6"
+  },
+  {
+   "name": "face B6 M3 2",
+   "group": "bumper",
+   "stage": 0,
+   "seat": [
+    210.63,
+    -235.58,
+    -130.9
+   ],
+   "out": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "size": "M3 x 12",
+   "head_d": 5.5,
+   "head_h": 3.0,
+   "washer_d": 0.0,
+   "washer_t": 0.0,
+   "into": "Ruthex M3 insert in the node's face",
+   "bench": null,
+   "clamps": [
+    "dome B6"
+   ],
+   "note": "button head through the dome's captured plate and its boss (the boss lands on the floor), into the face's insert",
+   "node": "B6"
+  },
+  {
+   "name": "face B7 M3 1",
+   "group": "bumper",
+   "stage": 0,
+   "seat": [
+    211.256,
+    5.0,
+    -131.287
+   ],
+   "out": [
+    0.2588,
+    0.0,
+    -0.9659
+   ],
+   "size": "M3 x 12",
+   "head_d": 5.5,
+   "head_h": 3.0,
+   "washer_d": 0.0,
+   "washer_t": 0.0,
+   "into": "Ruthex M3 insert in the node's face",
+   "bench": null,
+   "clamps": [
+    "dome B7"
+   ],
+   "note": "button head through the dome's captured plate and its boss (the boss lands on the floor), into the face's insert",
+   "node": "B7"
+  },
+  {
+   "name": "face B7 M3 2",
+   "group": "bumper",
+   "stage": 0,
+   "seat": [
+    211.256,
+    -5.0,
+    -131.287
+   ],
+   "out": [
+    0.2588,
+    0.0,
+    -0.9659
+   ],
+   "size": "M3 x 12",
+   "head_d": 5.5,
+   "head_h": 3.0,
+   "washer_d": 0.0,
+   "washer_t": 0.0,
+   "into": "Ruthex M3 insert in the node's face",
+   "bench": null,
+   "clamps": [
+    "dome B7"
+   ],
+   "note": "button head through the dome's captured plate and its boss (the boss lands on the floor), into the face's insert",
+   "node": "B7"
+  },
+  {
+   "name": "plate 1 to pod +45",
+   "group": "motor plate",
+   "stage": 8,
+   "seat": [
+    136.566,
+    112.598,
+    -37.0
+   ],
+   "out": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "size": "M3 x 8",
+   "head_d": 5.5,
+   "head_h": 3.0,
+   "washer_d": 9.0,
+   "washer_t": 0.8,
+   "into": "Ruthex M3 insert in the pod boss",
+   "bench": null,
+   "clamps": [],
+   "note": "through the plate's lug, washer under the head",
+   "node": "P0"
+  },
+  {
+   "name": "plate 1 to pod +135",
+   "group": "motor plate",
+   "stage": 8,
+   "seat": [
+    154.102,
+    136.566,
+    -37.0
+   ],
+   "out": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "size": "M3 x 8",
+   "head_d": 5.5,
+   "head_h": 3.0,
+   "washer_d": 9.0,
+   "washer_t": 0.8,
+   "into": "Ruthex M3 insert in the pod boss",
+   "bench": null,
+   "clamps": [],
+   "note": "through the plate's lug, washer under the head",
+   "node": "P0"
+  },
+  {
+   "name": "plate 1 to pod -135",
+   "group": "motor plate",
+   "stage": 8,
+   "seat": [
+    130.134,
+    154.102,
+    -37.0
+   ],
+   "out": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "size": "M3 x 8",
+   "head_d": 5.5,
+   "head_h": 3.0,
+   "washer_d": 9.0,
+   "washer_t": 0.8,
+   "into": "Ruthex M3 insert in the pod boss",
+   "bench": null,
+   "clamps": [],
+   "note": "through the plate's lug, washer under the head",
+   "node": "P0"
+  },
+  {
+   "name": "plate 1 to pod -45",
+   "group": "motor plate",
+   "stage": 8,
+   "seat": [
+    112.598,
+    130.134,
+    -37.0
+   ],
+   "out": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "size": "M3 x 8",
+   "head_d": 5.5,
+   "head_h": 3.0,
+   "washer_d": 9.0,
+   "washer_t": 0.8,
+   "into": "Ruthex M3 insert in the pod boss",
+   "bench": null,
+   "clamps": [],
+   "note": "through the plate's lug, washer under the head",
+   "node": "P0"
+  },
+  {
+   "name": "motor 1 16 +45",
+   "group": "motor",
+   "stage": 8,
+   "seat": [
+    134.575,
+    125.444,
+    -40.0
+   ],
+   "out": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "size": "M3 x 6",
+   "head_d": 5.5,
+   "head_h": 3.0,
+   "washer_d": 9.0,
+   "washer_t": 0.8,
+   "into": "the motor's base, M3 x 0.5, 2.8 deep (spec): 3.0 plate + 0.8 washer leave 2.2 in",
+   "bench": [
+    "motor plate 1",
+    "motor 1"
+   ],
+   "clamps": [],
+   "note": "on the bench, plate off the drone",
+   "node": "P0"
+  },
+  {
+   "name": "motor 1 19 +135",
+   "group": "motor",
+   "stage": 8,
+   "seat": [
+    142.738,
+    134.805,
+    -40.0
+   ],
+   "out": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "size": "M3 x 6",
+   "head_d": 5.5,
+   "head_h": 3.0,
+   "washer_d": 9.0,
+   "washer_t": 0.8,
+   "into": "the motor's base, M3 x 0.5, 2.8 deep (spec): 3.0 plate + 0.8 washer leave 2.2 in",
+   "bench": [
+    "motor plate 1",
+    "motor 1"
+   ],
+   "clamps": [],
+   "note": "on the bench, plate off the drone",
+   "node": "P0"
+  },
+  {
+   "name": "motor 1 16 -135",
+   "group": "motor",
+   "stage": 8,
+   "seat": [
+    132.125,
+    141.256,
+    -40.0
+   ],
+   "out": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "size": "M3 x 6",
+   "head_d": 5.5,
+   "head_h": 3.0,
+   "washer_d": 9.0,
+   "washer_t": 0.8,
+   "into": "the motor's base, M3 x 0.5, 2.8 deep (spec): 3.0 plate + 0.8 washer leave 2.2 in",
+   "bench": [
+    "motor plate 1",
+    "motor 1"
+   ],
+   "clamps": [],
+   "note": "on the bench, plate off the drone",
+   "node": "P0"
+  },
+  {
+   "name": "motor 1 19 -45",
+   "group": "motor",
+   "stage": 8,
+   "seat": [
+    123.962,
+    131.895,
+    -40.0
+   ],
+   "out": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "size": "M3 x 6",
+   "head_d": 5.5,
+   "head_h": 3.0,
+   "washer_d": 9.0,
+   "washer_t": 0.8,
+   "into": "the motor's base, M3 x 0.5, 2.8 deep (spec): 3.0 plate + 0.8 washer leave 2.2 in",
+   "bench": [
+    "motor plate 1",
+    "motor 1"
+   ],
+   "clamps": [],
+   "note": "on the bench, plate off the drone",
+   "node": "P0"
+  },
+  {
+   "name": "plate 2 to pod +45",
+   "group": "motor plate",
+   "stage": 8,
+   "seat": [
+    -112.509,
+    130.769,
+    -37.0
+   ],
+   "out": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "size": "M3 x 8",
+   "head_d": 5.5,
+   "head_h": 3.0,
+   "washer_d": 9.0,
+   "washer_t": 0.8,
+   "into": "Ruthex M3 insert in the pod boss",
+   "bench": null,
+   "clamps": [],
+   "note": "through the plate's lug, washer under the head",
+   "node": "P1"
+  },
+  {
+   "name": "plate 2 to pod +135",
+   "group": "motor plate",
+   "stage": 8,
+   "seat": [
+    -130.769,
+    154.191,
+    -37.0
+   ],
+   "out": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "size": "M3 x 8",
+   "head_d": 5.5,
+   "head_h": 3.0,
+   "washer_d": 9.0,
+   "washer_t": 0.8,
+   "into": "Ruthex M3 insert in the pod boss",
+   "bench": null,
+   "clamps": [],
+   "note": "through the plate's lug, washer under the head",
+   "node": "P1"
+  },
+  {
+   "name": "plate 2 to pod -135",
+   "group": "motor plate",
+   "stage": 8,
+   "seat": [
+    -154.191,
+    135.931,
+    -37.0
+   ],
+   "out": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "size": "M3 x 8",
+   "head_d": 5.5,
+   "head_h": 3.0,
+   "washer_d": 9.0,
+   "washer_t": 0.8,
+   "into": "Ruthex M3 insert in the pod boss",
+   "bench": null,
+   "clamps": [],
+   "note": "through the plate's lug, washer under the head",
+   "node": "P1"
+  },
+  {
+   "name": "plate 2 to pod -45",
+   "group": "motor plate",
+   "stage": 8,
+   "seat": [
+    -135.931,
+    112.509,
+    -37.0
+   ],
+   "out": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "size": "M3 x 8",
+   "head_d": 5.5,
+   "head_h": 3.0,
+   "washer_d": 9.0,
+   "washer_t": 0.8,
+   "into": "Ruthex M3 insert in the pod boss",
+   "bench": null,
+   "clamps": [],
+   "note": "through the plate's lug, washer under the head",
+   "node": "P1"
+  },
+  {
+   "name": "motor 2 16 +45",
+   "group": "motor",
+   "stage": 8,
+   "seat": [
+    -125.411,
+    132.367,
+    -40.0
+   ],
+   "out": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "size": "M3 x 6",
+   "head_d": 5.5,
+   "head_h": 3.0,
+   "washer_d": 9.0,
+   "washer_t": 0.8,
+   "into": "the motor's base, M3 x 0.5, 2.8 deep (spec): 3.0 plate + 0.8 washer leave 2.2 in",
+   "bench": [
+    "motor plate 2",
+    "motor 2"
+   ],
+   "clamps": [],
+   "note": "on the bench, plate off the drone",
+   "node": "P1"
+  },
+  {
+   "name": "motor 2 19 +135",
+   "group": "motor",
+   "stage": 8,
+   "seat": [
+    -132.182,
+    142.778,
+    -40.0
+   ],
+   "out": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "size": "M3 x 6",
+   "head_d": 5.5,
+   "head_h": 3.0,
+   "washer_d": 9.0,
+   "washer_t": 0.8,
+   "into": "the motor's base, M3 x 0.5, 2.8 deep (spec): 3.0 plate + 0.8 washer leave 2.2 in",
+   "bench": [
+    "motor plate 2",
+    "motor 2"
+   ],
+   "clamps": [],
+   "note": "on the bench, plate off the drone",
+   "node": "P1"
+  },
+  {
+   "name": "motor 2 16 -135",
+   "group": "motor",
+   "stage": 8,
+   "seat": [
+    -141.289,
+    134.333,
+    -40.0
+   ],
+   "out": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "size": "M3 x 6",
+   "head_d": 5.5,
+   "head_h": 3.0,
+   "washer_d": 9.0,
+   "washer_t": 0.8,
+   "into": "the motor's base, M3 x 0.5, 2.8 deep (spec): 3.0 plate + 0.8 washer leave 2.2 in",
+   "bench": [
+    "motor plate 2",
+    "motor 2"
+   ],
+   "clamps": [],
+   "note": "on the bench, plate off the drone",
+   "node": "P1"
+  },
+  {
+   "name": "motor 2 19 -45",
+   "group": "motor",
+   "stage": 8,
+   "seat": [
+    -134.518,
+    123.922,
+    -40.0
+   ],
+   "out": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "size": "M3 x 6",
+   "head_d": 5.5,
+   "head_h": 3.0,
+   "washer_d": 9.0,
+   "washer_t": 0.8,
+   "into": "the motor's base, M3 x 0.5, 2.8 deep (spec): 3.0 plate + 0.8 washer leave 2.2 in",
+   "bench": [
+    "motor plate 2",
+    "motor 2"
+   ],
+   "clamps": [],
+   "note": "on the bench, plate off the drone",
+   "node": "P1"
+  },
+  {
+   "name": "plate 3 to pod +45",
+   "group": "motor plate",
+   "stage": 8,
+   "seat": [
+    -135.931,
+    -112.509,
+    -37.0
+   ],
+   "out": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "size": "M3 x 8",
+   "head_d": 5.5,
+   "head_h": 3.0,
+   "washer_d": 9.0,
+   "washer_t": 0.8,
+   "into": "Ruthex M3 insert in the pod boss",
+   "bench": null,
+   "clamps": [],
+   "note": "through the plate's lug, washer under the head",
+   "node": "P2"
+  },
+  {
+   "name": "plate 3 to pod +135",
+   "group": "motor plate",
+   "stage": 8,
+   "seat": [
+    -154.191,
+    -135.931,
+    -37.0
+   ],
+   "out": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "size": "M3 x 8",
+   "head_d": 5.5,
+   "head_h": 3.0,
+   "washer_d": 9.0,
+   "washer_t": 0.8,
+   "into": "Ruthex M3 insert in the pod boss",
+   "bench": null,
+   "clamps": [],
+   "note": "through the plate's lug, washer under the head",
+   "node": "P2"
+  },
+  {
+   "name": "plate 3 to pod -135",
+   "group": "motor plate",
+   "stage": 8,
+   "seat": [
+    -130.769,
+    -154.191,
+    -37.0
+   ],
+   "out": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "size": "M3 x 8",
+   "head_d": 5.5,
+   "head_h": 3.0,
+   "washer_d": 9.0,
+   "washer_t": 0.8,
+   "into": "Ruthex M3 insert in the pod boss",
+   "bench": null,
+   "clamps": [],
+   "note": "through the plate's lug, washer under the head",
+   "node": "P2"
+  },
+  {
+   "name": "plate 3 to pod -45",
+   "group": "motor plate",
+   "stage": 8,
+   "seat": [
+    -112.509,
+    -130.769,
+    -37.0
+   ],
+   "out": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "size": "M3 x 8",
+   "head_d": 5.5,
+   "head_h": 3.0,
+   "washer_d": 9.0,
+   "washer_t": 0.8,
+   "into": "Ruthex M3 insert in the pod boss",
+   "bench": null,
+   "clamps": [],
+   "note": "through the plate's lug, washer under the head",
+   "node": "P2"
+  },
+  {
+   "name": "motor 3 16 +45",
+   "group": "motor",
+   "stage": 8,
+   "seat": [
+    -134.333,
+    -125.411,
+    -40.0
+   ],
+   "out": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "size": "M3 x 6",
+   "head_d": 5.5,
+   "head_h": 3.0,
+   "washer_d": 9.0,
+   "washer_t": 0.8,
+   "into": "the motor's base, M3 x 0.5, 2.8 deep (spec): 3.0 plate + 0.8 washer leave 2.2 in",
+   "bench": [
+    "motor plate 3",
+    "motor 3"
+   ],
+   "clamps": [],
+   "note": "on the bench, plate off the drone",
+   "node": "P2"
+  },
+  {
+   "name": "motor 3 19 +135",
+   "group": "motor",
+   "stage": 8,
+   "seat": [
+    -142.778,
+    -134.518,
+    -40.0
+   ],
+   "out": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "size": "M3 x 6",
+   "head_d": 5.5,
+   "head_h": 3.0,
+   "washer_d": 9.0,
+   "washer_t": 0.8,
+   "into": "the motor's base, M3 x 0.5, 2.8 deep (spec): 3.0 plate + 0.8 washer leave 2.2 in",
+   "bench": [
+    "motor plate 3",
+    "motor 3"
+   ],
+   "clamps": [],
+   "note": "on the bench, plate off the drone",
+   "node": "P2"
+  },
+  {
+   "name": "motor 3 16 -135",
+   "group": "motor",
+   "stage": 8,
+   "seat": [
+    -132.367,
+    -141.289,
+    -40.0
+   ],
+   "out": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "size": "M3 x 6",
+   "head_d": 5.5,
+   "head_h": 3.0,
+   "washer_d": 9.0,
+   "washer_t": 0.8,
+   "into": "the motor's base, M3 x 0.5, 2.8 deep (spec): 3.0 plate + 0.8 washer leave 2.2 in",
+   "bench": [
+    "motor plate 3",
+    "motor 3"
+   ],
+   "clamps": [],
+   "note": "on the bench, plate off the drone",
+   "node": "P2"
+  },
+  {
+   "name": "motor 3 19 -45",
+   "group": "motor",
+   "stage": 8,
+   "seat": [
+    -123.922,
+    -132.182,
+    -40.0
+   ],
+   "out": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "size": "M3 x 6",
+   "head_d": 5.5,
+   "head_h": 3.0,
+   "washer_d": 9.0,
+   "washer_t": 0.8,
+   "into": "the motor's base, M3 x 0.5, 2.8 deep (spec): 3.0 plate + 0.8 washer leave 2.2 in",
+   "bench": [
+    "motor plate 3",
+    "motor 3"
+   ],
+   "clamps": [],
+   "note": "on the bench, plate off the drone",
+   "node": "P2"
+  },
+  {
+   "name": "plate 4 to pod +45",
+   "group": "motor plate",
+   "stage": 8,
+   "seat": [
+    112.598,
+    -130.134,
+    -37.0
+   ],
+   "out": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "size": "M3 x 8",
+   "head_d": 5.5,
+   "head_h": 3.0,
+   "washer_d": 9.0,
+   "washer_t": 0.8,
+   "into": "Ruthex M3 insert in the pod boss",
+   "bench": null,
+   "clamps": [],
+   "note": "through the plate's lug, washer under the head",
+   "node": "P3"
+  },
+  {
+   "name": "plate 4 to pod +135",
+   "group": "motor plate",
+   "stage": 8,
+   "seat": [
+    130.134,
+    -154.102,
+    -37.0
+   ],
+   "out": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "size": "M3 x 8",
+   "head_d": 5.5,
+   "head_h": 3.0,
+   "washer_d": 9.0,
+   "washer_t": 0.8,
+   "into": "Ruthex M3 insert in the pod boss",
+   "bench": null,
+   "clamps": [],
+   "note": "through the plate's lug, washer under the head",
+   "node": "P3"
+  },
+  {
+   "name": "plate 4 to pod -135",
+   "group": "motor plate",
+   "stage": 8,
+   "seat": [
+    154.102,
+    -136.566,
+    -37.0
+   ],
+   "out": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "size": "M3 x 8",
+   "head_d": 5.5,
+   "head_h": 3.0,
+   "washer_d": 9.0,
+   "washer_t": 0.8,
+   "into": "Ruthex M3 insert in the pod boss",
+   "bench": null,
+   "clamps": [],
+   "note": "through the plate's lug, washer under the head",
+   "node": "P3"
+  },
+  {
+   "name": "plate 4 to pod -45",
+   "group": "motor plate",
+   "stage": 8,
+   "seat": [
+    136.566,
+    -112.598,
+    -37.0
+   ],
+   "out": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "size": "M3 x 8",
+   "head_d": 5.5,
+   "head_h": 3.0,
+   "washer_d": 9.0,
+   "washer_t": 0.8,
+   "into": "Ruthex M3 insert in the pod boss",
+   "bench": null,
+   "clamps": [],
+   "note": "through the plate's lug, washer under the head",
+   "node": "P3"
+  },
+  {
+   "name": "motor 4 16 +45",
+   "group": "motor",
+   "stage": 8,
+   "seat": [
+    125.444,
+    -132.125,
+    -40.0
+   ],
+   "out": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "size": "M3 x 6",
+   "head_d": 5.5,
+   "head_h": 3.0,
+   "washer_d": 9.0,
+   "washer_t": 0.8,
+   "into": "the motor's base, M3 x 0.5, 2.8 deep (spec): 3.0 plate + 0.8 washer leave 2.2 in",
+   "bench": [
+    "motor plate 4",
+    "motor 4"
+   ],
+   "clamps": [],
+   "note": "on the bench, plate off the drone",
+   "node": "P3"
+  },
+  {
+   "name": "motor 4 19 +135",
+   "group": "motor",
+   "stage": 8,
+   "seat": [
+    131.895,
+    -142.738,
+    -40.0
+   ],
+   "out": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "size": "M3 x 6",
+   "head_d": 5.5,
+   "head_h": 3.0,
+   "washer_d": 9.0,
+   "washer_t": 0.8,
+   "into": "the motor's base, M3 x 0.5, 2.8 deep (spec): 3.0 plate + 0.8 washer leave 2.2 in",
+   "bench": [
+    "motor plate 4",
+    "motor 4"
+   ],
+   "clamps": [],
+   "note": "on the bench, plate off the drone",
+   "node": "P3"
+  },
+  {
+   "name": "motor 4 16 -135",
+   "group": "motor",
+   "stage": 8,
+   "seat": [
+    141.256,
+    -134.575,
+    -40.0
+   ],
+   "out": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "size": "M3 x 6",
+   "head_d": 5.5,
+   "head_h": 3.0,
+   "washer_d": 9.0,
+   "washer_t": 0.8,
+   "into": "the motor's base, M3 x 0.5, 2.8 deep (spec): 3.0 plate + 0.8 washer leave 2.2 in",
+   "bench": [
+    "motor plate 4",
+    "motor 4"
+   ],
+   "clamps": [],
+   "note": "on the bench, plate off the drone",
+   "node": "P3"
+  },
+  {
+   "name": "motor 4 19 -45",
+   "group": "motor",
+   "stage": 8,
+   "seat": [
+    134.805,
+    -123.962,
+    -40.0
+   ],
+   "out": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "size": "M3 x 6",
+   "head_d": 5.5,
+   "head_h": 3.0,
+   "washer_d": 9.0,
+   "washer_t": 0.8,
+   "into": "the motor's base, M3 x 0.5, 2.8 deep (spec): 3.0 plate + 0.8 washer leave 2.2 in",
+   "bench": [
+    "motor plate 4",
+    "motor 4"
+   ],
+   "clamps": [],
+   "note": "on the bench, plate off the drone",
+   "node": "P3"
+  },
+  {
+   "name": "L2 1",
+   "group": "L2",
+   "stage": 7,
+   "seat": [
+    221.889,
+    9.758,
+    -41.721
+   ],
+   "out": [
+    -0.9659,
+    -0.0,
+    0.2588
+   ],
+   "size": "M3 x 10",
+   "head_d": 5.5,
+   "head_h": 3.0,
+   "washer_d": 9.0,
+   "washer_t": 0.8,
+   "into": "the L2's base, M3, 6 deep (spec)",
+   "bench": null,
+   "clamps": [],
+   "note": "from behind the head plate",
+   "node": null
+  },
+  {
+   "name": "L2 2",
+   "group": "L2",
+   "stage": 7,
+   "seat": [
+    230.512,
+    23.559,
+    -9.539
+   ],
+   "out": [
+    -0.9659,
+    -0.0,
+    0.2588
+   ],
+   "size": "M3 x 10",
+   "head_d": 5.5,
+   "head_h": 3.0,
+   "washer_d": 9.0,
+   "washer_t": 0.8,
+   "into": "the L2's base, M3, 6 deep (spec)",
+   "bench": null,
+   "clamps": [],
+   "note": "from behind the head plate",
+   "node": null
+  },
+  {
+   "name": "L2 3",
+   "group": "L2",
+   "stage": 7,
+   "seat": [
+    234.084,
+    -9.758,
+    3.791
+   ],
+   "out": [
+    -0.9659,
+    -0.0,
+    0.2588
+   ],
+   "size": "M3 x 10",
+   "head_d": 5.5,
+   "head_h": 3.0,
+   "washer_d": 9.0,
+   "washer_t": 0.8,
+   "into": "the L2's base, M3, 6 deep (spec)",
+   "bench": null,
+   "clamps": [],
+   "note": "from behind the head plate",
+   "node": null
+  },
+  {
+   "name": "L2 4",
+   "group": "L2",
+   "stage": 7,
+   "seat": [
+    225.461,
+    -23.559,
+    -28.391
+   ],
+   "out": [
+    -0.9659,
+    -0.0,
+    0.2588
+   ],
+   "size": "M3 x 10",
+   "head_d": 5.5,
+   "head_h": 3.0,
+   "washer_d": 9.0,
+   "washer_t": 0.8,
+   "into": "the L2's base, M3, 6 deep (spec)",
+   "bench": null,
+   "clamps": [],
+   "note": "from behind the head plate",
+   "node": null
+  },
+  {
+   "name": "Pi M2.5 x 5 1",
+   "group": "Pi 5",
+   "stage": 1,
+   "seat": [
+    16.5,
+    24.5,
+    -61.9
+   ],
+   "out": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "size": "M2.5 x 6",
+   "head_d": 4.5,
+   "head_h": 2.5,
+   "washer_d": 0.0,
+   "washer_t": 0.0,
+   "into": "\u00d82.2 x 4 pilot in the core's post",
+   "bench": null,
+   "clamps": [],
+   "note": "self-tapping, from above through the shelf's \u00d87 hole (elec_layout)",
+   "node": null
+  },
+  {
+   "name": "Pi M2.5 x 5 2",
+   "group": "Pi 5",
+   "stage": 1,
+   "seat": [
+    16.5,
+    -24.5,
+    -61.9
+   ],
+   "out": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "size": "M2.5 x 6",
+   "head_d": 4.5,
+   "head_h": 2.5,
+   "washer_d": 0.0,
+   "washer_t": 0.0,
+   "into": "\u00d82.2 x 4 pilot in the core's post",
+   "bench": null,
+   "clamps": [],
+   "note": "self-tapping, from above through the shelf's \u00d87 hole (elec_layout)",
+   "node": null
+  },
+  {
+   "name": "Pi M2.5 x 5 3",
+   "group": "Pi 5",
+   "stage": 1,
+   "seat": [
+    -41.5,
+    24.5,
+    -61.9
+   ],
+   "out": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "size": "M2.5 x 6",
+   "head_d": 4.5,
+   "head_h": 2.5,
+   "washer_d": 0.0,
+   "washer_t": 0.0,
+   "into": "\u00d82.2 x 4 pilot in the core's post",
+   "bench": null,
+   "clamps": [],
+   "note": "self-tapping, from above through the shelf's \u00d87 hole (elec_layout)",
+   "node": null
+  },
+  {
+   "name": "Pi M2.5 x 5 4",
+   "group": "Pi 5",
+   "stage": 1,
+   "seat": [
+    -41.5,
+    -24.5,
+    -61.9
+   ],
+   "out": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "size": "M2.5 x 6",
+   "head_d": 4.5,
+   "head_h": 2.5,
+   "washer_d": 0.0,
+   "washer_t": 0.0,
+   "into": "\u00d82.2 x 4 pilot in the core's post",
+   "bench": null,
+   "clamps": [],
+   "note": "self-tapping, from above through the shelf's \u00d87 hole (elec_layout)",
+   "node": null
+  },
+  {
+   "name": "FC nylon nut 1",
+   "group": "FC stack",
+   "stage": 4,
+   "seat": [
+    15.25,
+    15.25,
+    -19.3
+   ],
+   "out": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "size": "M3 x 30",
+   "head_d": 5.5,
+   "head_h": 3.0,
+   "washer_d": 0.0,
+   "washer_t": 0.0,
+   "into": "M3 nylon nut on the stack's stud",
+   "bench": null,
+   "clamps": [
+    "FC MicoAir743-Lite",
+    "power board"
+   ],
+   "note": "nut driver from above (elec_layout)",
+   "node": null
+  },
+  {
+   "name": "FC nylon nut 2",
+   "group": "FC stack",
+   "stage": 4,
+   "seat": [
+    15.25,
+    -15.25,
+    -19.3
+   ],
+   "out": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "size": "M3 x 30",
+   "head_d": 5.5,
+   "head_h": 3.0,
+   "washer_d": 0.0,
+   "washer_t": 0.0,
+   "into": "M3 nylon nut on the stack's stud",
+   "bench": null,
+   "clamps": [
+    "FC MicoAir743-Lite",
+    "power board"
+   ],
+   "note": "nut driver from above (elec_layout)",
+   "node": null
+  },
+  {
+   "name": "FC nylon nut 3",
+   "group": "FC stack",
+   "stage": 4,
+   "seat": [
+    -15.25,
+    15.25,
+    -19.3
+   ],
+   "out": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "size": "M3 x 30",
+   "head_d": 5.5,
+   "head_h": 3.0,
+   "washer_d": 0.0,
+   "washer_t": 0.0,
+   "into": "M3 nylon nut on the stack's stud",
+   "bench": null,
+   "clamps": [
+    "FC MicoAir743-Lite",
+    "power board"
+   ],
+   "note": "nut driver from above (elec_layout)",
+   "node": null
+  },
+  {
+   "name": "FC nylon nut 4",
+   "group": "FC stack",
+   "stage": 4,
+   "seat": [
+    -15.25,
+    -15.25,
+    -19.3
+   ],
+   "out": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "size": "M3 x 30",
+   "head_d": 5.5,
+   "head_h": 3.0,
+   "washer_d": 0.0,
+   "washer_t": 0.0,
+   "into": "M3 nylon nut on the stack's stud",
+   "bench": null,
+   "clamps": [
+    "FC MicoAir743-Lite",
+    "power board"
+   ],
+   "note": "nut driver from above (elec_layout)",
+   "node": null
+  },
+  {
+   "name": "flow M3 x 10 1",
+   "group": "flow",
+   "stage": 2,
+   "seat": [
+    58.0,
+    17.0,
+    -79.0
+   ],
+   "out": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "size": "M3 x 10",
+   "head_d": 5.5,
+   "head_h": 3.0,
+   "washer_d": 9.0,
+   "washer_t": 0.8,
+   "into": "Ruthex M3 insert in the floor boss",
+   "bench": null,
+   "clamps": [],
+   "note": "up through the clip's flange (his clip v1)",
+   "node": null
+  },
+  {
+   "name": "flow M3 x 10 2",
+   "group": "flow",
+   "stage": 2,
+   "seat": [
+    58.0,
+    -17.0,
+    -79.0
+   ],
+   "out": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "size": "M3 x 10",
+   "head_d": 5.5,
+   "head_h": 3.0,
+   "washer_d": 9.0,
+   "washer_t": 0.8,
+   "into": "Ruthex M3 insert in the floor boss",
+   "bench": null,
+   "clamps": [],
+   "note": "up through the clip's flange (his clip v1)",
+   "node": null
+  }
+ ],
+ "core_v5": {
+  "zsh": -43.5,
+  "xf": 0.0,
+  "xpi": 40.0,
+  "zf": -63.5
+ },
+ "access": [
+  {
+   "name": "Pi USB-A / RJ45 plugs (boot stick, FC USB, cameras, L2 Ethernet)",
+   "part": "Pi 5 + Active Cooler",
+   "from": [
+    42.0,
+    0.0,
+    -53.9
+   ],
+   "dir": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "length_mm": 40.0,
+   "tool": {
+    "type": "box",
+    "w": 53.0,
+    "h": 16.0,
+    "w_axis": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   "note": "the ports' block face swept PLUG_ROOM ahead: the plugs, their boots and the cables' bend (E)"
+  },
+  {
+   "name": "Pi GPIO 5 V plug (right-angle 2-pin housing, lifted off the pins)",
+   "part": "Pi 5 + Active Cooler",
+   "from": [
+    -35.33,
+    -25.77,
+    -59.4
+   ],
+   "dir": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "length_mm": 14.5,
+   "tool": {
+    "type": "box",
+    "w": 6.0,
+    "h": 5.0,
+    "w_axis": [
+     1.0,
+     0.0,
+     0.0
+    ]
+   },
+   "note": "the housing 8.5 tall on the header's 2.5 base, lifted 6 off the pins (E)"
+  },
+  {
+   "name": "FC USB-C (to the Pi), out the open -y side",
+   "part": "FC MicoAir743-Lite",
+   "from": [
+    0.0,
+    -18.0,
+    -21.9
+   ],
+   "dir": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "length_mm": 35.0,
+   "tool": {
+    "type": "box",
+    "w": 12.0,
+    "h": 7.0,
+    "w_axis": [
+     1.0,
+     0.0,
+     0.0
+    ]
+   },
+   "note": "USB-C plug and boot (E)"
+  },
+  {
+   "name": "pack's XT60W off the drone's (down)",
+   "part": "XT60W-F plug (pack's own)",
+   "dir": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "length_mm": 20.0,
+   "tool": "part"
+  },
+  {
+   "name": "pack swap (straps open, down)",
+   "part": "battery Zeee 4S 5200",
+   "dir": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "length_mm": 130.0,
+   "tool": "part",
+   "ignore": [
+    "velcro strap aft",
+    "velcro strap fore",
+    "XT60W-F plug (pack's own)"
+   ]
+  },
+  {
+   "name": "swap opening: the receiver + 30 a side under the pack",
+   "part": "battery Zeee 4S 5200",
+   "from": [
+    -110.95,
+    0.0,
+    -128.0
+   ],
+   "dir": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "length_mm": 20.0,
+   "tool": {
+    "type": "box",
+    "w": 107.0,
+    "h": 198.0,
+    "w_axis": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   "ignore": [
+    "velcro strap aft",
+    "velcro strap fore",
+    "XT60W-F plug (pack's own)"
+   ]
+  }
+ ],
+ "strap": {
+  "paths": {
+   "aft": [
+    [
+     -156.95,
+     0.0,
+     -53.15
+    ],
+    [
+     -156.95,
+     28.85,
+     -53.15
+    ],
+    [
+     -156.95,
+     28.85,
+     -93.5
+    ],
+    [
+     -156.95,
+     24.35,
+     -97.5
+    ],
+    [
+     -156.95,
+     24.35,
+     -128.85
+    ],
+    [
+     -156.95,
+     -24.35,
+     -128.85
+    ],
+    [
+     -156.95,
+     -24.35,
+     -97.5
+    ],
+    [
+     -156.95,
+     -28.85,
+     -93.5
+    ],
+    [
+     -156.95,
+     -28.85,
+     -53.15
+    ],
+    [
+     -156.95,
+     0.0,
+     -53.15
+    ]
+   ],
+   "fore": [
+    [
+     -120.95,
+     0.0,
+     -53.15
+    ],
+    [
+     -120.95,
+     28.85,
+     -53.15
+    ],
+    [
+     -120.95,
+     28.85,
+     -93.5
+    ],
+    [
+     -120.95,
+     24.35,
+     -97.5
+    ],
+    [
+     -120.95,
+     24.35,
+     -128.85
+    ],
+    [
+     -120.95,
+     -24.35,
+     -128.85
+    ],
+    [
+     -120.95,
+     -24.35,
+     -97.5
+    ],
+    [
+     -120.95,
+     -28.85,
+     -93.5
+    ],
+    [
+     -120.95,
+     -28.85,
+     -53.15
+    ],
+    [
+     -120.95,
+     0.0,
+     -53.15
+    ]
+   ]
+  },
+  "pack": [
+   [
+    -179.95,
+    -23.5,
+    -128.0
+   ],
+   [
+    -41.95,
+    23.5,
+    -80.0
+   ]
+  ],
+  "xt60": [
+   -33.05,
+   0.0,
+   -92.0
+  ],
+  "bars": [
+   [
+    [
+     -168.95,
+     -28.0
+    ],
+    [
+     -144.95,
+     -28.0
+    ],
+    [
+     -144.95,
+     28.0
+    ],
+    [
+     -168.95,
+     28.0
+    ]
+   ],
+   [
+    [
+     -132.95,
+     -28.0
+    ],
+    [
+     -108.95,
+     -28.0
+    ],
+    [
+     -108.95,
+     28.0
+    ],
+    [
+     -132.95,
+     28.0
+    ]
+   ]
+  ],
+  "claws": [
+   [
+    [
+     -61.95,
+     24.0
+    ],
+    [
+     -37.45,
+     24.0
+    ],
+    [
+     -37.45,
+     28.0
+    ],
+    [
+     -61.95,
+     28.0
+    ]
+   ],
+   [
+    [
+     -61.95,
+     -24.0
+    ],
+    [
+     -37.45,
+     -24.0
+    ],
+    [
+     -37.45,
+     -28.0
+    ],
+    [
+     -61.95,
+     -28.0
+    ]
+   ]
+  ],
+  "returns": [
+   [
+    [
+     -41.45,
+     17.5
+    ],
+    [
+     -37.45,
+     17.5
+    ],
+    [
+     -37.45,
+     28.0
+    ],
+    [
+     -41.45,
+     28.0
+    ]
+   ],
+   [
+    [
+     -41.45,
+     -17.5
+    ],
+    [
+     -37.45,
+     -17.5
+    ],
+    [
+     -37.45,
+     -28.0
+    ],
+    [
+     -41.45,
+     -28.0
+    ]
+   ]
+  ]
+ },
+ "lights": {
+  "rows": [
+   {
+    "side": "left",
+    "member": "B0-T1",
+    "from_mm": 37.0,
+    "to_mm": 137.0,
+    "rod_mm": 164.4,
+    "disc_clear_mm": 23.5,
+    "out_of_fields": true
+   },
+   {
+    "side": "right",
+    "member": "B6-T6",
+    "from_mm": 37.0,
+    "to_mm": 137.0,
+    "rod_mm": 164.4,
+    "disc_clear_mm": 23.5,
+    "out_of_fields": true
+   }
+  ],
+  "n": 2,
+  "note": "two plain 12 V LED strips (to buy), 12 V from the buck through the switch"
+ },
+ "stages": [
+  "frame: printed parts, carbon, epoxy, the XT60W-M bonded in its pocket",
+  "Pi 5 on its four posts (side slide, M2.5 self-tapping from above through the shelf's \u00d87 holes)",
+  "power deck: UBEC, buck, RX, light switch (zip ties)",
+  "ESC capacitor (saddles, zip ties)",
+  "FC stack (power board and FC in from the -y side under the top ring, the M3 x 30 studs up from under the shelf, nylon nuts from above)",
+  "flow sensor in its cup (screws from below)",
+  "cameras (screws from the front)",
+  "L2 (screws from behind its plate)",
+  "motors on their plates (bench), plates onto the pods (screws from above)",
+  "lights (clips snap on the rods)",
+  "wiring",
+  "pack (slides up, straps)",
+  "props"
+ ],
+ "slides": [
+  {
+   "name": "Pi 5 in from the -y side",
+   "parts": [
+    "Pi 5 + Active Cooler",
+    "Pi 5 Active Cooler (fins and fan)"
+   ],
+   "stage": 1,
+   "lift": [
+    0.0,
+    0.0,
+    0.5
+   ],
+   "dirs": [
+    [
+     0.0,
+     -1.0,
+     0.0
+    ]
+   ],
+   "travel": 80.0,
+   "note": "the Pi slides in over its four \u00d87 posts between the floor and the shelf (the -y side open, elec_layout)"
+  },
+  {
+   "name": "power board and FC in from the -y side",
+   "parts": [
+    "power board",
+    "power board keep-out",
+    "FC MicoAir743-Lite"
+   ],
+   "stage": 4,
+   "lift": [
+    0.0,
+    0.0,
+    0.5
+   ],
+   "dirs": [
+    [
+     0.0,
+     -1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "travel": 90.0,
+   "note": "the stack goes in between the shelf and the top ring, the M3 x 30 studs up from under the shelf after it"
+  }
+ ],
+ "socket_fx": {
+  "rule": {
+   "horiz_cos": 0.7071,
+   "horiz_add": 0.1,
+   "chamfer": 0.6,
+   "vent_d": 1.0,
+   "tear_top": 0.5,
+   "ecc": 0.25,
+   "grow": 0.45,
+   "lip": 0.3,
+   "back": 0.5
+  },
+  "sockets": 194,
+  "horizontal": 156,
+  "vents_blind": [],
+  "note": "bores 3.2 / 6.2 (one constant each), +0.1 teardrop on sockets within 45 deg of the bed, 0.6 lead-in, 1.0 vent from the floor; values other than 3.2 and 6.2 E"
+ },
+ "carbon_cut": {
+  "stock_mm": 300.0,
+  "kerf_mm": 1.0,
+  "n_pieces": 52,
+  "total_mm": 12579.0,
+  "stock_needed": 35,
+  "over_stock": [
+   {
+    "member": "T7-T0",
+    "cut_mm": 407.5
+   },
+   {
+    "member": "T1-T2",
+    "cut_mm": 360.0
+   },
+   {
+    "member": "T5-T6",
+    "cut_mm": 360.0
+   },
+   {
+    "member": "RC-T3",
+    "cut_mm": 319.2
+   },
+   {
+    "member": "RC-T4",
+    "cut_mm": 319.2
+   },
+   {
+    "member": "RC-T2",
+    "cut_mm": 317.6
+   },
+   {
+    "member": "RC-T5",
+    "cut_mm": 317.6
+   },
+   {
+    "member": "RC-T1",
+    "cut_mm": 311.8
+   },
+   {
+    "member": "RC-T6",
+    "cut_mm": 311.8
+   },
+   {
+    "member": "RC-T0",
+    "cut_mm": 307.8
+   },
+   {
+    "member": "RC-T7",
+    "cut_mm": 307.8
+   }
+  ],
+  "bins": [
+   {
+    "pieces": [
+     [
+      "NA-B0",
+      273.6
+     ]
+    ],
+    "left": 25.4
+   },
+   {
+    "pieces": [
+     [
+      "NA-B6",
+      273.6
+     ]
+    ],
+    "left": 25.4
+   },
+   {
+    "pieces": [
+     [
+      "RC-RB",
+      270.4
+     ]
+    ],
+    "left": 28.6
+   },
+   {
+    "pieces": [
+     [
+      "CML-B2",
+      246.4
+     ]
+    ],
+    "left": 52.6
+   },
+   {
+    "pieces": [
+     [
+      "CMR-B4",
+      246.4
+     ]
+    ],
+    "left": 52.6
+   },
+   {
+    "pieces": [
+     [
+      "NA-T0",
+      229.0
+     ],
+     [
+      "CMB-RB",
+      55.4
+     ]
+    ],
+    "left": 13.6
+   },
+   {
+    "pieces": [
+     [
+      "NA-T7",
+      229.0
+     ]
+    ],
+    "left": 70.0
+   },
+   {
+    "pieces": [
+     [
+      "B1-T2",
+      227.9
+     ]
+    ],
+    "left": 71.1
+   },
+   {
+    "pieces": [
+     [
+      "T5-B5",
+      227.9
+     ]
+    ],
+    "left": 71.1
+   },
+   {
+    "pieces": [
+     [
+      "T1-B1",
+      225.9
+     ]
+    ],
+    "left": 73.1
+   },
+   {
+    "pieces": [
+     [
+      "B5-T6",
+      225.9
+     ]
+    ],
+    "left": 73.1
+   },
+   {
+    "pieces": [
+     [
+      "B2-B3",
+      222.0
+     ]
+    ],
+    "left": 77.0
+   },
+   {
+    "pieces": [
+     [
+      "B3-B4",
+      222.0
+     ]
+    ],
+    "left": 77.0
+   },
+   {
+    "pieces": [
+     [
+      "T3-B3",
+      219.4
+     ],
+     [
+      "CML-B1",
+      76.8
+     ]
+    ],
+    "left": 1.8
+   },
+   {
+    "pieces": [
+     [
+      "B3-T4",
+      219.4
+     ],
+     [
+      "CMR-B5",
+      76.8
+     ]
+    ],
+    "left": 1.8
+   },
+   {
+    "pieces": [
+     [
+      "B1-B2",
+      215.7
+     ],
+     [
+      "CMB-B3",
+      80.7
+     ]
+    ],
+    "left": 1.6
+   },
+   {
+    "pieces": [
+     [
+      "B4-B5",
+      215.7
+     ]
+    ],
+    "left": 83.3
+   },
+   {
+    "pieces": [
+     [
+      "B6-B7",
+      207.7
+     ],
+     [
+      "T0-T1",
+      83.1
+     ]
+    ],
+    "left": 7.2
+   },
+   {
+    "pieces": [
+     [
+      "B7-B0",
+      207.7
+     ],
+     [
+      "T6-T7",
+      83.1
+     ]
+    ],
+    "left": 7.2
+   },
+   {
+    "pieces": [
+     [
+      "B0-B1",
+      193.9
+     ]
+    ],
+    "left": 105.1
+   },
+   {
+    "pieces": [
+     [
+      "B5-B6",
+      193.9
+     ]
+    ],
+    "left": 105.1
+   },
+   {
+    "pieces": [
+     [
+      "CML-B0",
+      191.7
+     ]
+    ],
+    "left": 107.3
+   },
+   {
+    "pieces": [
+     [
+      "CMR-B6",
+      191.7
+     ]
+    ],
+    "left": 107.3
+   },
+   {
+    "pieces": [
+     [
+      "CMB-T3",
+      171.7
+     ],
+     [
+      "P1-CKD+",
+      112.5
+     ]
+    ],
+    "left": 13.8
+   },
+   {
+    "pieces": [
+     [
+      "CMB-T4",
+      171.7
+     ],
+     [
+      "P2-CKD-",
+      112.5
+     ]
+    ],
+    "left": 13.8
+   },
+   {
+    "pieces": [
+     [
+      "T3-RB",
+      163.2
+     ],
+     [
+      "P0-B0",
+      132.2
+     ]
+    ],
+    "left": 2.6
+   },
+   {
+    "pieces": [
+     [
+      "RB-T4",
+      163.2
+     ],
+     [
+      "P3-B6",
+      132.2
+     ]
+    ],
+    "left": 2.6
+   },
+   {
+    "pieces": [
+     [
+      "NA-B7",
+      160.8
+     ],
+     [
+      "T2-T3",
+      126.5
+     ]
+    ],
+    "left": 10.7
+   },
+   {
+    "pieces": [
+     [
+      "T2-B2",
+      159.1
+     ],
+     [
+      "T4-T5",
+      126.5
+     ]
+    ],
+    "left": 12.4
+   },
+   {
+    "pieces": [
+     [
+      "B4-T5",
+      159.1
+     ],
+     [
+      "P0-CQF+",
+      110.7
+     ]
+    ],
+    "left": 28.2
+   },
+   {
+    "pieces": [
+     [
+      "B2-T3",
+      155.6
+     ],
+     [
+      "P1-B2",
+      141.2
+     ]
+    ],
+    "left": 1.2
+   },
+   {
+    "pieces": [
+     [
+      "T4-B4",
+      155.6
+     ],
+     [
+      "P2-B4",
+      141.2
+     ]
+    ],
+    "left": 1.2
+   },
+   {
+    "pieces": [
+     [
+      "T0-B0",
+      151.1
+     ],
+     [
+      "P3-CQF-",
+      110.7
+     ]
+    ],
+    "left": 36.2
+   },
+   {
+    "pieces": [
+     [
+      "B6-T7",
+      151.1
+     ]
+    ],
+    "left": 147.9
+   },
+   {
+    "pieces": [
+     [
+      "B0-T1",
+      148.8
+     ],
+     [
+      "T6-B6",
+      148.8
+     ]
+    ],
+    "left": 0.4
+   }
+  ],
+  "note": "3.0 x 1.5 x 300 pultruded tube (listing); cut = socket bottom to socket bottom (both socket depths in); kerf 1.0 E; the members over 300 need splitting at a node (listed, not changed in this pass)"
+ },
+ "self_checks": {
+  "cg_pack_in_mm": 0.26,
+  "cg_pack_out_mm": 29.11,
+  "rod_clearance_min_mm": 12.22,
+  "cage_first_hull_margin_mm": {
+   "mm": 0.3,
+   "part": "camera rear",
+   "note": "inside the hull of the domes and cage nodes by this much"
+  },
+  "l2_field_intruders": [
+   "NA-B0",
+   "NA-B6",
+   "NA-B7",
+   "NA-T0",
+   "NA-T7",
+   "node NA"
+  ],
+  "camera_fields": {
+   "camera left": {
+    "clear_half_angle_deg": 46.4,
+    "first_in_view": "carbon tubes 3 x 1.5: cage (55)",
+    "in_frame_89x73": [
+     "carbon tubes 3 x 1.5: cage (55)"
+    ]
+   },
+   "camera right": {
+    "clear_half_angle_deg": 46.4,
+    "first_in_view": "carbon tubes 3 x 1.5: cage (55)",
+    "in_frame_89x73": [
+     "carbon tubes 3 x 1.5: cage (55)"
+    ]
+   },
+   "camera rear": {
+    "clear_half_angle_deg": 76.5,
+    "first_in_view": "dome B3",
+    "in_frame_89x73": []
+   }
+  },
+  "printed_over_180": {},
+  "printed_largest_extent_mm": [
+   163.9,
+   "core"
+  ]
+ },
+ "contact_pairs": [
+  [
+   "head mount",
+   "Unitree L2",
+   250.0
+  ],
+  [
+   "node CML",
+   "camera left",
+   60.0
+  ],
+  [
+   "node CMR",
+   "camera right",
+   60.0
+  ],
+  [
+   "node CMB",
+   "camera rear",
+   60.0
+  ],
+  [
+   "Pi 5 + Active Cooler",
+   "Pi 5 Active Cooler (fins and fan)",
+   900.0
+  ],
+  [
+   "power board keep-out",
+   "power board",
+   6000.0
+  ]
+ ],
+ "design_params": {
+  "A": 133.35,
+  "R": 127.0,
+  "HALF_T": 7.0,
+  "CLR": 12.0,
+  "MOTOR_H": 26.0,
+  "MOTOR_R": 13.85,
+  "PROP_GAP": 11.0,
+  "PAD_T": 3.0,
+  "PAD_R": 14.0,
+  "FLAT": 350.0,
+  "DIAG": 330.58,
+  "FLAT_Y": 279.45,
+  "FLAT_R": 285.5,
+  "ZT": 37.0,
+  "ZB": -121.0,
+  "RD": 65.0,
+  "RD_R": 50.0,
+  "ZP": -52.0,
+  "CBF_DX": 4.0,
+  "ZK": -118.0,
+  "CORE": {
+   "L": 130.0,
+   "w": 34.0,
+   "z0": -66.0,
+   "z1": -20.0
+  },
+  "PACK": {
+   "L": 138.0,
+   "W": 47.0,
+   "H": 48.0,
+   "m": 475.0,
+   "ztop": -80.0
+  },
+  "XP": -110.95,
+  "PRELOAD_G": 10.0,
+  "STROKE": 12.0,
+  "K_AFTER": 9.0,
+  "L2": {
+   "base": [
+    231.85,
+    0.0,
+    -20.0
+   ],
+   "tilt": 15.0,
+   "side": 75.0,
+   "h": 65.0,
+   "m": 230.0,
+   "half": 75.0
+  },
+  "DOME_T": {
+   "R": 20.0,
+   "theta": 70.0,
+   "infill": 0.2,
+   "walls": 1,
+   "rs": 7.0,
+   "wall": 2.4,
+   "win": 0.5
+  },
+  "DOME_B": {
+   "R": 20.0,
+   "theta": 70.0,
+   "infill": 0.25,
+   "walls": 1,
+   "rs": 7.0,
+   "wall": 3.0,
+   "win": 0.3
+  },
+  "DOME_K": {
+   "R": 31.0,
+   "theta": 70.0,
+   "infill": 0.2,
+   "walls": 2,
+   "rs": 12.0,
+   "wall": 2.4,
+   "win": 0.0
+  },
+  "WIN": 0.4,
+  "NECK": 4.5,
+  "CKR": [
+   -6.0,
+   28.0,
+   7.0
+  ],
+  "CKF_D": 6.0,
+  "CTR": [
+   -97.0,
+   10.5
+  ],
+  "CTF_D": 7.0,
+  "CTF_DX": 4.0,
+  "SEC": {
+   "brace": "tube64",
+   "tie": "tube64"
+  },
+  "KEEL_DIAG": true,
+  "KEEL_SEC": "tube64t",
+  "FOOT_TIE": "CBR",
+  "FOOT_SEC": "tube64t",
+  "SKIRT_D": 14.0,
+  "SKIRT_R": 40.0,
+  "B7_IN": 0.75,
+  "DOMES": true,
+  "SOCK": {
+   "tube64": {
+    "wall": 2.0
+   },
+   "tube64s": {
+    "wall": 2.0
+   },
+   "tube64m": {
+    "wall": 2.0
+   },
+   "tube64t": {
+    "wall": 2.0
+   },
+   "rod3": {
+    "wall": 2.0
+   },
+   "rod3d": {
+    "wall": 2.0
+   }
+  },
+  "GAP": 2.0,
+  "HUB_EXTRA": 0.0,
+  "ROLESEC": {},
+  "NECK_ROD": 3.0,
+  "TOPO": "v5",
+  "RC_X": 0.0,
+  "CORE5": {
+   "x": 2.5,
+   "L": 115.0,
+   "W": 64.0,
+   "z0": -76.0,
+   "z1": -12.0,
+   "zt_n": -22.5,
+   "zb_rear": 3.5,
+   "zch": 5.5
+  },
+  "CAM_Z": -50.0,
+  "CAM_RZ": -30.0,
+  "CAM_OUT": 17.0,
+  "KR_DX": 35.0,
+  "KF_DX": 2.0,
+  "KC_DX": 25.0,
+  "HU_U": 40.0,
+  "HU_Y": 24.0,
+  "KR_SEC": "tube64",
+  "CORE_T": 4.0,
+  "CORE_INS": 7.0,
+  "CORE_TR": 4.0,
+  "CORE_TOPW": 6.0,
+  "SWAP": "strap",
+  "KF_Y": 22.0,
+  "CARRIER_DZ": 22.0,
+  "PLUG_END": "front",
+  "KR_Y": 48.0,
+  "POD_WEB": 6.0,
+  "KM_TO": "CA",
+  "KC_TO": "none",
+  "BRACE": "spoke",
+  "CHORD_SEC": "rod3d",
+  "POD_MAT": "pctg",
+  "CORE_MAT": "pctg",
+  "DOME_MAT": "tpu_foam",
+  "SENSORS_IN": true,
+  "DOMES_IN_L2": false,
+  "HEAD_B7": "L",
+  "HEAD_RIM": true,
+  "HEAD_LO_NOSE": true,
+  "CAM_IN": 18.5,
+  "CAM_IN_R": 14.0,
+  "CAM_RODS_L": [
+   "B0",
+   "B1",
+   "B2"
+  ],
+  "CAM_RODS_R": [
+   "B6",
+   "B5",
+   "B4"
+  ],
+  "KF_AT": null,
+  "KRB_TO": "KB",
+  "KB_Y": 64.0,
+  "KRB_SEC": "tube64",
+  "SPINE_R": -33.0,
+  "HUB_WEB": [
+   10.0,
+   8.0
+  ],
+  "FEET_TILT": 15.0,
+  "MERGE": [],
+  "MSEC": {
+   "CMB-RB": "rod3",
+   "CML-B0": "rod3d",
+   "CMR-B6": "rod3d",
+   "HU+-T0": "rod3",
+   "HU--T7": "rod3",
+   "HL+-B7": "tube64t",
+   "HL--B7": "tube64t",
+   "HL+-B0": "tube64t",
+   "HL--B6": "tube64t",
+   "HL+-T0": "rod3",
+   "HL--T7": "rod3",
+   "T1-B1": "rod3",
+   "B5-T6": "rod3",
+   "T2-T3": "rod3",
+   "T4-T5": "rod3",
+   "CML-T0": "tube64",
+   "CMR-T7": "tube64",
+   "CML-B1": "rod3",
+   "CMR-B5": "rod3",
+   "B6-B7": "rod3",
+   "B7-B0": "rod3",
+   "CML-B2": "rod3d",
+   "CMR-B4": "rod3d",
+   "T0-T1": "rod3dL",
+   "T6-T7": "rod3dL",
+   "P0-CQF+": "rod3",
+   "P3-CQF-": "rod3"
+  },
+  "PRINT_DOWN": {
+   "node B7": [
+    -0.3747,
+    -0.9271,
+    0.0
+   ],
+   "head mount": [
+    -0.0087,
+    0.9112,
+    -0.4119
+   ]
+  },
+  "ELEC": true,
+  "MOTOR_PLATE": true,
+  "LIGHTS": "strip",
+  "NO_DOME": [
+   "NA",
+   "T0",
+   "T1",
+   "T2",
+   "T3",
+   "T4",
+   "T5",
+   "T6",
+   "T7"
+  ],
+  "HL_U": 36.0,
+  "POST_A": 12.0,
+  "BUMPER": null,
+  "CAM_OUT_R": 21.0,
+  "WEB_DEG": 37.0,
+  "CARBON": {
+   "rod3": {
+    "od": 3.0,
+    "id_": 1.5,
+    "strength_MPa": 1000.0,
+    "depth_mm": 15.0,
+    "wall": 2.0
+   },
+   "rod3d": {
+    "od": 3.0,
+    "id_": 1.5,
+    "strength_MPa": 1000.0,
+    "depth_mm": 9.0,
+    "wall": 2.0
+   }
+  },
+  "EXTRA_TIES": [],
+  "CAM_OUT_F": 24.0,
+  "V2": true,
+  "FACES": true,
+  "LAND": {
+   "depth_x": 1.5,
+   "wall": 3.0
+  },
+  "ELEC2": true,
+  "NODE_AT": {
+   "T0": [
+    255.5,
+    214.0,
+    37.0
+   ],
+   "T7": [
+    255.5,
+    -214.0,
+    37.0
+   ],
+   "B0": [
+    211.5,
+    240.5,
+    -121.0
+   ],
+   "B6": [
+    211.5,
+    -240.5,
+    -121.0
+   ],
+   "B7": [
+    208.5,
+    0.0,
+    -121.0
+   ]
+  },
+  "NOSE": {
+   "NA": [
+    360.0,
+    0.0,
+    -34.0
+   ]
+  },
+  "FACE_EXTRA": {
+   "B7": [
+    0.05,
+    0.0,
+    -1.0
+   ]
+  },
+  "FRONT_EDGE": true,
+  "CAM_AT": {
+   "CML": [
+    30.0,
+    262.5,
+    -44.5
+   ],
+   "CMR": [
+    30.0,
+    -262.5,
+    -44.5
+   ]
+  },
+  "RC_TIE": "V",
+  "PACK_FRONT_CORE": true,
+  "ADD": [
+   [
+    "NA",
+    "T0",
+    "rod3d",
+    "cage"
+   ],
+   [
+    "NA",
+    "T7",
+    "rod3d",
+    "cage"
+   ],
+   [
+    "NA",
+    "B0",
+    "rod3d",
+    "cage"
+   ],
+   [
+    "NA",
+    "B6",
+    "rod3d",
+    "cage"
+   ],
+   [
+    "NA",
+    "B7",
+    "rod3L",
+    "cage"
+   ],
+   [
+    "P0",
+    "B7",
+    "tube64t",
+    "arm"
+   ],
+   [
+    "P3",
+    "B7",
+    "tube64t",
+    "arm"
+   ],
+   [
+    "HL+",
+    "P0",
+    "tube64t",
+    "boom"
+   ],
+   [
+    "HL-",
+    "P3",
+    "tube64t",
+    "boom"
+   ],
+   [
+    "HL+",
+    "CA0",
+    "tube64t",
+    "boom"
+   ],
+   [
+    "HL-",
+    "CA3",
+    "tube64t",
+    "boom"
+   ],
+   [
+    "KL+",
+    "CA1",
+    "tube64t",
+    "tie"
+   ],
+   [
+    "KL-",
+    "CA2",
+    "tube64t",
+    "tie"
+   ],
+   [
+    "CMB",
+    "KL+",
+    "tube64",
+    "tie"
+   ],
+   [
+    "CMB",
+    "KL-",
+    "tube64",
+    "tie"
+   ]
+  ],
+  "KF_PX": 11.0,
+  "KM_AT": 11.0,
+  "DROP": [
+   "HU+-T0",
+   "HU--T7",
+   "HU+-CF",
+   "HU--CF",
+   "HL+-T0",
+   "HL--T7",
+   "B7-CF",
+   "T7-B7",
+   "B7-T0",
+   "KR+-RB",
+   "KR--RB",
+   "KL+-KR+",
+   "KL--KR-",
+   "CMB-KR+",
+   "CMB-KR-"
+  ],
+  "KR_SEP": true,
+  "KL_DX": -41.0,
+  "ELEC_CAM": {
+   "cam_post_d": 12.0,
+   "cam_post_h": 8.0,
+   "pilot_d": 3.2,
+   "pilot_l": 6.0,
+   "cam_plate": 4.0,
+   "into": "M2.5 heat-set insert in a \u00d83.2 x 6 blind hole (his camera mount)"
+  }
+ },
+ "mass_total_g_drawn": 2282.9,
+ "topo_swap": {
+  "pass_": "duet/overseer/topo/pass5/picks.json",
+  "swapped": [
+   {
+    "part": "node B3",
+    "mass_drawn_g": 16.67,
+    "mass_topo_g": 15.55,
+    "delta_g": -1.12,
+    "run": "duet/overseer/topo_runs/B3/rq_full26_q60",
+    "accepted": true,
+    "worst_topo": 0.514,
+    "worst_drawn": 0.53
+   },
+   {
+    "part": "node CMB",
+    "mass_drawn_g": 26.4,
+    "mass_topo_g": 26.39,
+    "delta_g": -0.01,
+    "run": "duet/overseer/topo_runs/CMB/pass5_g100h12",
+    "accepted": true,
+    "worst_topo": 0.533,
+    "worst_drawn": 1.674
+   },
+   {
+    "part": "motor pod 1",
+    "mass_drawn_g": 20.06,
+    "mass_topo_g": 23.16,
+    "delta_g": 3.1,
+    "run": "duet/overseer/topo_runs/pod1/pass5_g100h12",
+    "accepted": true,
+    "worst_topo": 0.687,
+    "worst_drawn": 1.152
+   },
+   {
+    "part": "motor plate 1",
+    "mass_drawn_g": 4.19,
+    "mass_topo_g": 3.47,
+    "delta_g": -0.72,
+    "run": "duet/overseer/topo_runs/plate1/pass5",
+    "accepted": true,
+    "worst_topo": 0.095,
+    "worst_drawn": null
+   },
+   {
+    "part": "motor pod 2",
+    "mass_drawn_g": 14.5,
+    "mass_topo_g": 15.71,
+    "delta_g": 1.21,
+    "run": "duet/overseer/topo_runs/pod2/pass5_g70",
+    "accepted": true,
+    "worst_topo": 0.338,
+    "worst_drawn": 0.646
+   },
+   {
+    "part": "motor plate 2",
+    "mass_drawn_g": 4.19,
+    "mass_topo_g": 3.47,
+    "delta_g": -0.72,
+    "run": "duet/overseer/topo_runs/plate1/pass5 (posed)",
+    "accepted": true,
+    "worst_topo": 0.095,
+    "worst_drawn": null
+   },
+   {
+    "part": "motor pod 3",
+    "mass_drawn_g": 14.5,
+    "mass_topo_g": 15.71,
+    "delta_g": 1.21,
+    "run": "duet/overseer/topo_runs/pod2/pass5_g70 (mirrored in y)",
+    "accepted": true,
+    "worst_topo": 0.338,
+    "worst_drawn": 0.646
+   },
+   {
+    "part": "motor plate 3",
+    "mass_drawn_g": 4.19,
+    "mass_topo_g": 3.47,
+    "delta_g": -0.72,
+    "run": "duet/overseer/topo_runs/plate1/pass5 (posed)",
+    "accepted": true,
+    "worst_topo": 0.095,
+    "worst_drawn": null
+   },
+   {
+    "part": "motor pod 4",
+    "mass_drawn_g": 20.06,
+    "mass_topo_g": 23.16,
+    "delta_g": 3.1,
+    "run": "duet/overseer/topo_runs/pod1/pass5_g100h12 (mirrored in y)",
+    "accepted": true,
+    "worst_topo": 0.687,
+    "worst_drawn": 1.152
+   },
+   {
+    "part": "motor plate 4",
+    "mass_drawn_g": 4.19,
+    "mass_topo_g": 3.47,
+    "delta_g": -0.72,
+    "run": "duet/overseer/topo_runs/plate1/pass5 (posed)",
+    "accepted": true,
+    "worst_topo": 0.095,
+    "worst_drawn": null
+   },
+   {
+    "part": "pack rear stop",
+    "mass_drawn_g": 9.22,
+    "mass_topo_g": 9.28,
+    "delta_g": 0.06,
+    "run": "duet/overseer/topo_runs/rearstop/pass5",
+    "accepted": true,
+    "worst_topo": 0.967,
+    "worst_drawn": 2.163
+   }
+  ],
+  "kept_drawn": [
+   "node T0",
+   "node T1",
+   "node T2",
+   "node T3",
+   "node B0",
+   "node B1",
+   "node B2",
+   "node B7",
+   "node RC",
+   "node RB",
+   "node CML",
+   "node NA",
+   "core",
+   "head mount",
+   "pack carrier"
+  ]
+ }
+}

@@ -1,0 +1,6 @@
+03:03:08 overseer B1: ['skin'] at h 2.25, gen x 1.0, 36000 s each, 6 slots
+03:03:08 rr_skin: equal mass x 1.0: gen 5.59 cm3 (drawn 11348 less fixed 5756 mm3, C)
+03:03:08 start rr_skin_sk1: /usr/bin/python3 /home/user/nox/.claude/worktrees/agent-a51e42291ec340253/duet/overseer/topo_run.py B1 --pass rr_skin --h 2.25 --tag sk1 --gen-scale 1.0 --time-limit 36000 --set min_stage=3 --set max_stage=5 --set hold_stage=6 --gen 5.59
+03:38:44 end rr_skin_sk1: rc 0, 2135 s, peak 0.723452 GB, mass 13.73 -> 14.01 g, worst 0.445 -> 0.296, gate True, wall2 False, accepted False  
+03:38:44 skin     14.01 g (drawn 13.73), worst 0.296 (drawn 0.445), gate True, wall2 False, accepted False, 2115 s, 0.723452 GB, stopped grey at it 21 beta 32
+03:38:44 field: /home/user/nox/.claude/worktrees/agent-a51e42291ec340253/duet/overseer/topo_runs/B1/rr_field_sk1.json
