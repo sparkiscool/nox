@@ -18,7 +18,13 @@ public, so standard Linux runners are free: 4 cores and 16 GB each, up to 20 job
    `out` is the folder the job commits back onto the branch (one commit, "gh run <name>: results (<state>)"), also on a
    failure or a timeout; a file over 45 MB is left out and named in `out/gh_too_big.txt`, so write final meshes only. `minutes` (≤ 350)
    stops the command first, so a long run must checkpoint into `out` and be resumed by a second list.
-2. Commit and push the list. `.github/workflows/topo.yml` starts one job per run in every list the push added or changed.
+2. Commit and push the list. `.github/workflows/topo.yml` starts one job per run in every list the push added or changed
+   on the branch itself (a list that arrives through a merge does not run). A run whose `out` folder already holds a
+   finished `gh_state.json` (done, failed or capped) is skipped, so a list never runs twice; to run it again on purpose,
+   use a new `out` folder or add `"rerun": true` to the run (or to the list). A list with `"retired"` (a superseded design)
+   never runs again.
+3. Merge another branch with `git merge --no-ff`: a fast-forward puts that branch's commits on this branch's first-parent
+   line, and its lists would count as this branch's own.
 
 ## Self-healing (Spark 5 Dec)
 

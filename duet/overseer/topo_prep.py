@@ -387,7 +387,7 @@ def part_setup(D, A, name, key, cases, keep_all, swap, rods_all, solids, hold):
     row = next(r for r in D.parts if r["name"] == name)
     orig = solids[name]
     pd = row.get("print_down") or [0, 0, -1.0]
-    S = Setup(key, name, print_down=pd, material="PCTG")
+    S = Setup(key, name, print_down=pd, material="PCTG-CF" if name.startswith("node ") and row.get("material") == "pctg_cf" else "PCTG")
     nodes = part_nodes(D, name)
     socks = sockets(D, nodes, orig, pd)
     socket_interfaces(S, socks, orig, LINING.get(key, 0.0))

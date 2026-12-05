@@ -24,7 +24,7 @@ OLD = ("Nodes grown round the rods (4 Dec)", "Nodes grown round the rods (5 Dec)
 PAS = "rodroom"
 NODES = [  # (drone label, setup dir, runs dir, part, frame json); the Overseer only (Spark 4 Dec: "we dont ned to work on the scout")
     ("Overseer", "duet/overseer/topo", "duet/overseer/topo_runs", p, "duet/overseer/overseer_duet.frame.json")
-    for p in ("B0", "B1", "B2", "B3", "B7", "T0", "T1", "T2", "T3", "CML", "RB", "NA", "S0")
+    for p in ("B0", "B1", "B2", "B3", "B7", "T0", "T1", "T2", "T3", "CML", "RB", "NA", "S0", "RC")
 ]
 SCALES = (("g100", "equal mass"), ("g80", "x 0.8"), ("g60", "x 0.6"))
 TILE = 230

@@ -25,6 +25,13 @@ def _ring(*names):
     return [np.asarray(P[n], float) for n in names]
 
 
+TWIN = {"B0": "B6", "B1": "B5", "B2": "B4", "T0": "T7", "T1": "T6", "T2": "T5", "T3": "T4", "S0": "S6", "CML": "CMR"}
+TWIN.update({v: k for k, v in list(TWIN.items())})
+FAILING = ("T0", "T2", "T3", "B1", "RB", "RC")      # the nodes that failed handling at a long rod's middle after nodes3 (5 Dec)
+PD = {"xp": (1.0, 0.0, 0.0), "xn": (-1.0, 0.0, 0.0), "yp": (0.0, 1.0, 0.0), "yn": (0.0, -1.0, 0.0), "zp": (0.0, 0.0, 1.0),
+      "zn": (0.0, 0.0, -1.0)}                       # print_down (drone frame): the face that goes on the bed
+
+
 def _fix(R, tok):
     """one fix token (5 Dec, the nodes that failed every run: T0 on T7-T0, T2 on RC-T2, S0 in the L2's field; NA as built in all)"""
     msec = lambda d: R.__setitem__("MSEC", dict(R["MSEC"], **d))                         # noqa: E731
@@ -55,6 +62,32 @@ def _fix(R, tok):
         R["SOCK_AT"] = dict(R.get("SOCK_AT", {}), **{"S0:NA": sec, "S0:B0": sec, "S6:NA": sec, "S6:B6": sec})
     elif tok == "s0n":                        # full collars to the centre on S0 / S6 (no slim neck)
         R["NECK_AT"] = dict(R.get("NECK_AT", {}), S0=None, S6=None)
+    elif tok[:2] == "pd" and tok[2:] in PD:        # the failing nodes (FAILING and twins) printed with that face down
+        dn = PD[tok[2:]]
+        pdw = {}
+        for nd in FAILING:
+            pdw[f"node {nd}"] = dn
+            if TWIN.get(nd):
+                pdw[f"node {TWIN[nd]}"] = (dn[0], -dn[1], dn[2])
+        R["PRINT_DOWN"] = dict(R.get("PRINT_DOWN", {}), **pdw)
+    elif tok == "cf":                               # the failing nodes (and twins) in PCTG-CF
+        mats = {}
+        for nd in FAILING:
+            mats[nd] = "pctg_cf"
+            if TWIN.get(nd):
+                mats[TWIN[nd]] = "pctg_cf"
+        R["NODE_MAT"] = dict(R.get("NODE_MAT", {}), **mats)
+    elif tok.startswith("L_") and tok.count("_") == 2:   # that rod and its mirror 22.5 deep at both ends, wall 3 (rod3L)
+        a, b = tok.split("_")[1:]
+        ma, mb = TWIN.get(a, a), TWIN.get(b, b)
+        msec({f"{a}-{b}": "rod3L", f"{ma}-{mb}": "rod3L"})
+    elif tok[:2] in ("e_", "d_") and tok.count("_") == 1:   # every 3 mm socket of that node (and its twin) 22.5 / 15 deep, wall 3 /
+        nd = tok[2:]                                        # 2.4, only where deeper (design.py SOCK_AT "node:*"); nodes3: S0's fix
+        sec = "rod3L" if tok[0] == "e" else "rod3"
+        keys = {f"{nd}:*": sec}
+        if TWIN.get(nd):
+            keys[f"{TWIN[nd]}:*"] = sec
+        R["SOCK_AT"] = dict(R.get("SOCK_AT", {}), **keys)
     else:
         raise SystemExit(f"layout token? {tok}")
 

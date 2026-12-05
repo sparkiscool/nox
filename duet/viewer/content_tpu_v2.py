@@ -31,9 +31,10 @@ def main():
     C = json.load(open(P))
     ov = C.setdefault("overnight", dict(lede="", groups=[]))
     ov["groups"] = [g for g in ov.get("groups", []) if g.get("title") != TITLE]
-    pics = (img("before_after.png", "the Overseer from the side, today's feet and the pick's", 1100)
+    pics = (img("on_node.png", "the pick's foot in place on its node, beside today's, the ground under each", 1100)
+            + img("print_files.png", "the pick's print files, as printed and cut through", 1100)
+            + img("before_after.png", "the Overseer from the side, today's feet and the pick's", 1100)
             + img("field.png", "every option tried: safe drop height against the drone's weight, the pick ringed", 1100)
-            + img("section.png", "today's foot and the pick cut through on the node face", 1100)
             + img("curves.png", "how each foot pushes back as it crushes", 900)
             + img("coupons.png", "the drop coupons to print", 1100))
     g = dict(title=TITLE, wide=True, svg=pics, text=lines[0] if lines else "", list=lines[1:], note="")
