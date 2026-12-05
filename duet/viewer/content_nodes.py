@@ -21,9 +21,8 @@ P = os.path.join(ROOT, "duet/viewer/content.json")
 TITLE = "Nodes grown round the rods (5 Dec)"
 OLD = ("Nodes grown round the rods (4 Dec)",)          # cards this one replaces
 PAS = "rodroom"
-NODES = [  # (drone label, setup dir, runs dir, part, frame json)
+NODES = [  # (drone label, setup dir, runs dir, part, frame json); the Overseer only (Spark 4 Dec: "we dont ned to work on the scout")
     ("Overseer", "duet/overseer/topo", "duet/overseer/topo_runs", "B1", "duet/overseer/overseer_duet.frame.json"),
-    ("Scout", "duet/scout/topo", "runs/duet_scout_topo", "B1", "duet/scout/scout_duet.frame.json"),
 ]
 SCALES = (("g100", "equal mass"), ("g80", "x 0.8"), ("g60", "x 0.6"))
 TILE = 230
