@@ -25,6 +25,10 @@ ORDER = [("bumper_iso.png", "the left side bumper on its eight RC oil shocks ove
          ("hit_top_edge.png", "top edge hit", 1300),
          ("hit_bottom_edge.png", "bottom edge hit", 1300),
          ("mounts.png", "five ways to hang the shell, from behind: car A-arm, shock fans, six shocks, the eight-shock pick, grommets", 1300)]
+# on the page: the bumper and the five mounts only; the hit pictures carry numbers in their captions (Spark 4 Dec: "no data just
+# visuals") and the press view next to this card shows every hit live; the pictures stay in pics/ and NOTES.md
+SHOW = ("bumper_iso.png", "mounts.png")
+ORDER = [o for o in ORDER if o[0] in SHOW]
 
 
 def img(name, alt, w):

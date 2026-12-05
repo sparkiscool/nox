@@ -1707,8 +1707,9 @@ def export_press():
     M = json.load(open(PRESS_MODEL))
     pk = lambda m: _pack(np.asarray(m["v"], np.float32), np.asarray(m["f"], np.int64)) if m and m.get("v") else None
     seg = lambda q: {k: q[k] for k in ("a", "b", "J", "stroke", "rate", "preload", "pivot") if k in q}
+    lst = lambda x: [q for q in x if isinstance(q, dict) and "a" in q and "b" in q] if isinstance(x, list) else []   # "links" may be a note
     data = {"shell": pk(M.get("shell")), "core": pk(M.get("core")), "ref": M["ref"], "K": M["K"],
-            "shocks": [seg(q) for q in M.get("shocks") or []], "links": [seg(q) for q in M.get("links") or []]}
+            "shocks": [seg(q) for q in lst(M.get("shocks"))], "links": [seg(q) for q in lst(M.get("links"))]}
     fn = os.path.join(DATA, "conquest_press.json")
     with open(fn, "w") as f: json.dump(data, f, separators=(",", ":"))
     sha = hashlib.sha1(open(fn, "rb").read()).hexdigest()[:10]
