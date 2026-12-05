@@ -1,0 +1,34 @@
+15:52:30 queue ['RC@0.6@prep', 'rearstop@0.8', 'rearstop@1.0', 'CMB@0.4'] pass pass1, slots 2
+16:26:00 start RC@0.6@prep (11.9 GB free, needs 4.4)
+16:26:01 RC: prep
+16:26:33 queue ['head@0.8'] pass pass1, slots 1
+16:30:09 RC: prep rc 0
+16:30:10 RC: smoke
+16:31:31 RC: smoke rc 0
+16:31:31 RC: no smoke, no full run
+16:31:45 end RC@0.6@prep rc 1 345 s
+16:31:46 start rearstop@0.8 (8.8 GB free, needs 1.6)
+16:31:46 rearstop: full run, time limit 3503 s (smoke 343 s, peak 0.49 GB)
+16:44:01 start rearstop@1.0 (12.3 GB free, needs 1.6)
+16:44:01 rearstop: full run, time limit 3503 s (smoke 343 s, peak 0.49 GB)
+16:46:03 queue ['carrier@0.6@prep', 'CMB@0.4', 'head@0.8'] pass pass1, slots 2
+17:05:50 rearstop: full rc 0 --tag g80 --gen-scale 0.8
+17:06:04 start carrier@0.6@prep (12.4 GB free, needs 5.3)
+17:06:04 carrier: prep
+17:10:13 carrier: prep rc 0
+17:10:14 carrier: smoke
+17:12:49 rearstop: full rc 0 
+17:13:04 start CMB@0.4 (6.7 GB free, needs 2.7)
+17:13:05 CMB: full run, time limit 3993 s (smoke 391 s, peak 1.51 GB)
+17:37:54 carrier: smoke rc 0
+17:37:54 carrier: full run, time limit 10800 s (smoke 1180 s, peak 3.57 GB)
+17:41:36 CMB: full rc 0 --tag g40 --gen-scale 0.4
+17:41:49 end CMB@0.4 rc 0 1725 s
+17:41:49 start head@0.8 (10.9 GB free, needs 5.8)
+17:41:50 head: full run, time limit 8580 s (smoke 660 s, peak 4.17 GB)
+18:04:15 head: full rc 0 --tag g80 --gen-scale 0.8
+18:04:20 end head@0.8 rc 0 1350 s
+18:15:50 carrier: full rc 0 --tag g60 --gen-scale 0.6
+18:16:05 end carrier@0.6@prep rc 0 4200 s
+18:16:20 queue done
+q4 done 18:16

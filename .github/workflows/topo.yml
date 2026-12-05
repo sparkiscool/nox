@@ -1,0 +1,93 @@
+# Heavy topology runs on GitHub's runners instead of the cloud box (Spark 5 Dec: "lets make sure we completely move to
+# github and use as little claude usage as possible").
+# How: add or change a run list duet/gh_runs/<list>.json on any branch and push. Each run in a changed list gets its own
+# job (4 cores, 16 GB plus 16 GB swap on a public repo's standard runner), all in parallel, 20 at a time.
+# Self-healing (Spark 5 Dec): up to three attempts a job (a1 to a3, topo-attempt.yml). A timeout or an out-of-memory kill
+# resumes from its checkpoints on the next attempt; done, failed (a real error) and capped (third timeout or kill) stop.
+# Every attempt commits its out folder back onto the branch (gh_state.json says how it ended). The workflow run ends
+# when all attempts have, which is the one time to read results. Format and pull-back: duet/gh_runs/README.md.
+name: topo
+
+on:
+  push:
+    paths:
+      - "duet/gh_runs/*.json"
+  workflow_dispatch:
+    inputs:
+      lists:
+        description: "Run lists to start (space separated paths under duet/gh_runs/)"
+        required: true
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      matrix: ${{ steps.m.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - id: m
+        env:
+          BEFORE: ${{ github.event.before }}
+          LISTS: ${{ inputs.lists }}
+        run: python3 duet/gh_runs/plan.py >> "$GITHUB_OUTPUT"
+
+  a1:
+    needs: [plan]
+    if: ${{ !cancelled() && needs.plan.outputs.matrix != '[]' }}
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        include: ${{ fromJson(needs.plan.outputs.matrix) }}
+    name: a1 ${{ matrix.name }}
+    uses: ./.github/workflows/topo-attempt.yml
+    with:
+      name: ${{ matrix.name }}
+      cmd: ${{ matrix.cmd }}
+      out: ${{ matrix.out }}
+      minutes: ${{ matrix.minutes }}
+      attempt: 1
+      last: false
+
+  a2:
+    needs: [plan, a1]
+    if: ${{ !cancelled() && needs.plan.outputs.matrix != '[]' }}
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        include: ${{ fromJson(needs.plan.outputs.matrix) }}
+    name: a2 ${{ matrix.name }}
+    uses: ./.github/workflows/topo-attempt.yml
+    with:
+      name: ${{ matrix.name }}
+      cmd: ${{ matrix.cmd }}
+      out: ${{ matrix.out }}
+      minutes: ${{ matrix.minutes }}
+      attempt: 2
+      last: false
+
+  a3:
+    needs: [plan, a2]
+    if: ${{ !cancelled() && needs.plan.outputs.matrix != '[]' }}
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        include: ${{ fromJson(needs.plan.outputs.matrix) }}
+    name: a3 ${{ matrix.name }}
+    uses: ./.github/workflows/topo-attempt.yml
+    with:
+      name: ${{ matrix.name }}
+      cmd: ${{ matrix.cmd }}
+      out: ${{ matrix.out }}
+      minutes: ${{ matrix.minutes }}
+      attempt: 3
+      last: true

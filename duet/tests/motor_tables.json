@@ -1,0 +1,65 @@
+{
+ "note": "Motor + prop data for T2 (duet/tests/propulsion.py). Data, not code: add or swap a table here. Source: /mnt/project-files/noxen/duet/research/propulsion_and_parts.md (2 Dec 2026) sections 1.0 to 1.2; every hover number built from these is E. A manifest's propulsion block picks a table by motor and prop (the 'match' words) or by 'table' (its key); its own 'avionics_W', 'cage_thrust_factor', 'max_thrust_g', 'n_motors' override the defaults here.",
+ "chemistry": {"lipo": {"V_cell": 3.7, "usable": 0.80}, "li-ion": {"V_cell": 3.6, "usable": 0.85}},
+ "tables": {
+  "eco2_2004_sl5125": {
+   "motor": "EMAX ECO II 2004", "prop": "Gemfan Hurricane SL 5125 (3 blades)",
+   "match": {"motor": ["eco ii 2004", "eco2 2004", "ecoii 2004", "emax 2004"], "prop": ["5125"]},
+   "source": "propulsion_and_parts.md 1.1: EMAX maker table [1], 3000 KV, Gemfan SL5125, 16 V",
+   "tag": "E",
+   "table_kv": 3000, "table_V": 16.0,
+   "rows": [
+    {"throttle": 0.40, "A": 6.5, "g": 370, "W": 104, "rpm": 17800},
+    {"throttle": 0.50, "A": 9.5, "g": 476, "W": 152, "rpm": 19800},
+    {"throttle": 0.60, "A": 12.0, "g": 598, "W": 192, "rpm": 22200},
+    {"throttle": 0.70, "A": 17.8, "g": 764, "W": 285, "rpm": 24600},
+    {"throttle": 0.80, "A": 24.7, "g": 920, "W": 395, "rpm": 26400},
+    {"throttle": 0.90, "A": 29.6, "g": 1010, "W": 474, "rpm": 28680},
+    {"throttle": 1.00, "A": 30.2, "g": 1090, "W": 483, "rpm": null}
+   ],
+   "power_fit": {"exponent": 1.48, "g_min": 370, "g_max": 1010, "low_throttle_factor": 1.10,
+                 "note": "W = a g^1.48 a motor on the 6 rows 370..1010 g, x 1.10 for low-throttle motor and ESC losses (hover sits below the table)"},
+   "rpm_fit": {"law": "g = c rpm^2", "rows": "every row with rpm", "note": "c the mean g / rpm^2 (the research's hover rpm)"},
+   "throttle_rule": {"V_fraction": 0.95, "note": "throttle = rpm / (0.95 KV V_nominal), light-load estimate"},
+   "max_thrust_g_per_motor_by_kv": {"1600": 375, "2000": 530, "2400": 700, "3000": 975},
+   "max_thrust_rel_err": 0.20,
+   "max_thrust_note": "4S loaded rpm (about 62 % of no-load at full throttle for the 3000 KV), E +- 20 %; maker 1090 g at 16 V for the 3000 KV",
+   "kv_options": [1600, 2000, 2400, 3000],
+   "motor_peak_A": 32.0, "full_throttle_A_3000kv": 30.2,
+   "motor_mass_g": 16.4,
+   "defaults": {"cage_thrust_factor": 1.04, "avionics_W": 7.0,
+                "note": "cage rods in the wash 4 % (E, section 2); avionics FC, RX, flow 1.5 W, Radxa ~2.5 W, USB camera 1.75 W max, servo hold and BEC loss"},
+   "excitation_hz": {"hover_1P": [180, 225], "max_1P": [470, 500], "hover_blade_pass": [540, 670], "blades": 3}
+  },
+  "x2216_880_1045": {
+   "motor": "SunnySky X2216 880 KV (II)", "prop": "1045 (2 blades)",
+   "match": {"motor": ["x2216", "2216"], "prop": ["1045", "10x4.5", "10 x 4.5"]},
+   "source": "propulsion_and_parts.md 1.2: proxy X2216 880 KV (V3) + APC 10x4.7 at 14.8 V [2]; rpm from T-Motor AIR2216 II + T1045 [13]",
+   "tag": "E",
+   "table_kv": 880, "table_V": 14.8,
+   "rows": [
+    {"g": 300, "A": 2.3, "W": 34},
+    {"g": 500, "A": 4.7, "W": 70},
+    {"g": 600, "A": 6.0, "W": 89},
+    {"g": 700, "A": 7.6, "W": 112},
+    {"g": 800, "A": 9.05, "W": 134},
+    {"g": 1000, "A": 12.8, "W": 189},
+    {"g": 1200, "A": 16.95, "W": 251},
+    {"g": 1400, "A": 22.1, "W": 327},
+    {"g": 1650, "A": 27.2, "W": 403}
+   ],
+   "power_fit": {"exponent": 1.44, "g_min": 300, "g_max": 1650, "low_throttle_factor": 1.05,
+                 "note": "W = a g^1.44 a motor on the proxy rows, x 1.05 for a generic 1045 vs the APC 10x4.7"},
+   "rpm_rows": [{"rpm": 9857, "g": 1332, "note": "T-Motor T1045 at 16 V, full throttle [13]"}],
+   "rpm_fit": {"law": "g = c rpm^2", "rows": "rpm_rows"},
+   "throttle_rule": {"V_fraction": 0.95, "note": "throttle = rpm / (0.95 KV V_nominal), light-load estimate"},
+   "max_thrust_g_per_motor": 1400, "max_thrust_rel_err": 0.07,
+   "max_thrust_note": "about 1.4 kg a motor with a 1045 on 4S (E, 1.3 to 1.5)",
+   "motor_peak_A": 32.0,
+   "motor_mass_g": 81.0,
+   "defaults": {"cage_thrust_factor": 1.03, "avionics_W": 24.0,
+                "note": "cage 3 % (E); avionics L2 10 W, Pi 5 ~6 W, 3 cameras ~4.5 W, FC/flow/RX ~1.5 W, regulator losses ~2 W"},
+   "excitation_hz": {"hover_1P": [100, 125], "max_1P": [165, 175], "hover_blade_pass": [205, 250], "blades": 2}
+  }
+ }
+}

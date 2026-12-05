@@ -1,0 +1,16 @@
+{
+ "variant": "drawn_Bx.cf.L_T7_T0",
+ "setup": "rq_drawn_Bx.cf.L_T7_T0",
+ "why": "PCTG-CF with T7-T0 22.5 (v2). The requirement check is not settled on T2's grid: the drawn node reads handling 0.779 at the run setup's h 1.4 but 2.712 at h 1.2 and 3.178 at h 1.0 (T1-T2's middle +z, across the layers), so it does not pass drawn; the grown x 1.0 (0.879 at h 1.4, mirror's gate) reads 2.288 at h 1.2. nodes8 (run 47530114745): none passes at h 1.4 either: printed +x down 1.060, +y 1.087, -y 1.206, -x 1.596, +z 1.937 (the side faces also drop the drone's landing v1 to 0 by T2-T3 across the layers), x 1.1 / 1.2 / 1.4 1.93 / 1.91 / 1.80, sockets 15 deep 1.89 / 1.31 (drawn 2.718 at h 1.2). On nodes9 (run 47535617007): run and checked at h 1.0, x 1.0 / 1.6 / 2.5 / 4.0, z down, the v2 frame",
+ "caption": "Overseer T2: fails, on nodes9 (h 1.0)",
+ "runs": [
+  [
+   "rq_full26_nd_Bx.cf.L_T7_T0.p_T2_xp_a100",
+   "printed +x down (1.060; landing v1 0)"
+  ],
+  [
+   "rq_full26_nd_Bx.cf.L_T7_T0.p_T2_yp_a100",
+   "printed +y down (1.087; landing v1 0)"
+  ]
+ ]
+}

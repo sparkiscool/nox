@@ -1,0 +1,16 @@
+{
+ "note": "Spark 3 Dec, sensors inside the cage: how a crash object reaches each sensor with no field exemption (scratch runs; M geometry, E model)",
+ "edge_probe_margin_mm": {
+  "method": "nox/system_check.py crash probes (infinite edge, 12000 orientations), one sensor protected at a time, skipped only inside its own field cone (L2 75 deg, cameras 55 deg); negative = the sensor is met that far before any cage member",
+  "before": {"Unitree L2": -38.84, "camera left": -103.0, "camera rear": -108.0},
+  "after": {"Unitree L2": -103.24, "camera left": -57.97, "camera right": -57.97, "camera rear": -161.3}
+ },
+ "largest_ball_mm": {
+  "method": "duet/tests/protection.py sphere probe with the field exemption removed: the largest ball that touches the sensor before any cage member (smaller is better); a value at the cap means a ball that big or bigger reaches it",
+  "before_cap120_grid4": {"Unitree L2": 120.0, "camera left": 120.0, "camera right": 120.0, "camera rear": 120.0},
+  "before_cap300_grid8": {"Unitree L2": 300.0, "camera left": 300.0, "camera right": 300.0, "camera rear": 300.0},
+  "after_cap120_grid4": {"Unitree L2": 120.0, "camera left": 120.0, "camera right": 120.0, "camera rear": 120.0},
+  "after_cap300_grid8_core_5_back_variant": {"Unitree L2": 300.0, "camera left": 300.0, "camera right": 300.0, "camera rear": 300.0}
+ },
+ "reading": "Each sensor now sits inside the convex hull of nodes, rods and domes (inside.py), so a flat wall or a broad face hit meets the cage first. The frequency-2 cells (largest 197 mm) still let a pole, or a ball of 300 mm or more, reach each sensor, before and after."
+}

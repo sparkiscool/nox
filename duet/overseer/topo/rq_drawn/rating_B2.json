@@ -1,0 +1,423 @@
+{
+ "setup": "duet/overseer/topo/rq_drawn/B2",
+ "mesh": "duet/overseer/topo/rq_drawn/B2/orig.stl",
+ "h": 1.75,
+ "cases": 64,
+ "families": {
+  "landing": {
+   "index": 0.337,
+   "case": "landing tilt30 az135 on XB2 [x2, limit 0.5]",
+   "limit": 0.5,
+   "n": 17,
+   "pass": true,
+   "gated": true
+  },
+  "hit_z": {
+   "index": 0.174,
+   "case": "hit wall -z on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4 [x1, limit 1]",
+   "limit": 1.0,
+   "n": 2,
+   "pass": true,
+   "gated": false
+  },
+  "hit": {
+   "index": 0.155,
+   "case": "hit wall -x on XB3-T3-RB-T4 [x1, limit 1]",
+   "limit": 1.0,
+   "n": 4,
+   "pass": true,
+   "gated": true
+  },
+  "handling": {
+   "index": 1.523,
+   "case": "handling 50 N at the middle of B2-T3 along its -z [x1, limit 1]",
+   "limit": 1.0,
+   "n": 40,
+   "pass": false,
+   "gated": true
+  },
+  "thrust": {
+   "index": 0.015,
+   "case": "thrust 13 N on every pod, the climb's inertia [x2, limit 0.5]",
+   "limit": 0.5,
+   "n": 1,
+   "pass": true,
+   "gated": true
+  }
+ },
+ "sockets": [
+  {
+   "socket": "sock B2-B1",
+   "pull_N": 198.7,
+   "bonded_mm": 13.5,
+   "need_mm": 3.86,
+   "ratio": 0.286,
+   "ok": true
+  },
+  {
+   "socket": "sock B2-T2",
+   "pull_N": 53.7,
+   "bonded_mm": 13.5,
+   "need_mm": 1.04,
+   "ratio": 0.077,
+   "ok": true
+  },
+  {
+   "socket": "sock B2-T3",
+   "pull_N": 94.1,
+   "bonded_mm": 13.5,
+   "need_mm": 1.83,
+   "ratio": 0.136,
+   "ok": true
+  },
+  {
+   "socket": "sock B2-B3",
+   "pull_N": 165.2,
+   "bonded_mm": 13.5,
+   "need_mm": 3.21,
+   "ratio": 0.238,
+   "ok": true
+  },
+  {
+   "socket": "sock B2-CML",
+   "pull_N": 199.4,
+   "bonded_mm": 13.5,
+   "need_mm": 3.88,
+   "ratio": 0.287,
+   "ok": true
+  },
+  {
+   "socket": "sock B2-P1",
+   "pull_N": 87.7,
+   "bonded_mm": 13.5,
+   "need_mm": 1.71,
+   "ratio": 0.126,
+   "ok": true
+  }
+ ],
+ "strength_fail": null,
+ "passes": false,
+ "s": 173.3,
+ "rows": [
+  {
+   "case": "landing tilt15 az90 on XB1 [x2, limit 0.5]",
+   "inlayer": 0.348,
+   "across": 0.36
+  },
+  {
+   "case": "landing tilt30 az90 on XB1 [x2, limit 0.5]",
+   "inlayer": 0.366,
+   "across": 0.356
+  },
+  {
+   "case": "landing tilt15 az225 on XB4 [x2, limit 0.5]",
+   "inlayer": 0.318,
+   "across": 0.343
+  },
+  {
+   "case": "landing flat on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4 [x2, limit 0.5]",
+   "inlayer": 0.537,
+   "across": 0.566
+  },
+  {
+   "case": "landing tilt15 az135 on XB2 [x2, limit 0.5]",
+   "inlayer": 0.407,
+   "across": 0.418
+  },
+  {
+   "case": "landing tilt15 az45 on XB0 [x2, limit 0.5]",
+   "inlayer": 0.405,
+   "across": 0.408
+  },
+  {
+   "case": "landing tilt30 az315 on XB6 [x2, limit 0.5]",
+   "inlayer": 0.284,
+   "across": 0.248
+  },
+  {
+   "case": "landing tilt30 az180 on XB3 [x2, limit 0.5]",
+   "inlayer": 0.334,
+   "across": 0.277
+  },
+  {
+   "case": "landing tilt15 az315 on XB6 [x2, limit 0.5]",
+   "inlayer": 0.295,
+   "across": 0.236
+  },
+  {
+   "case": "landing tilt15 az180 on XB3 [x2, limit 0.5]",
+   "inlayer": 0.34,
+   "across": 0.271
+  },
+  {
+   "case": "landing tilt30 az270 on XB5 [x2, limit 0.5]",
+   "inlayer": 0.303,
+   "across": 0.237
+  },
+  {
+   "case": "landing tilt15 az270 on XB5 [x2, limit 0.5]",
+   "inlayer": 0.281,
+   "across": 0.213
+  },
+  {
+   "case": "landing tilt30 az135 on XB2 [x2, limit 0.5]",
+   "inlayer": 0.321,
+   "across": 0.674
+  },
+  {
+   "case": "landing tilt30 az0 on XB7 [x2, limit 0.5]",
+   "inlayer": 0.342,
+   "across": 0.325
+  },
+  {
+   "case": "landing tilt15 az0 on XB7 [x2, limit 0.5]",
+   "inlayer": 0.246,
+   "across": 0.236
+  },
+  {
+   "case": "landing tilt30 az45 on XB0 [x2, limit 0.5]",
+   "inlayer": 0.436,
+   "across": 0.423
+  },
+  {
+   "case": "landing tilt30 az225 on XB4 [x2, limit 0.5]",
+   "inlayer": 0.067,
+   "across": 0.08
+  },
+  {
+   "case": "hit wall -z on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4 [x1, limit 1]",
+   "inlayer": 0.166,
+   "across": 0.174
+  },
+  {
+   "case": "hit wall +z on T0-T1-T2-T3-T4-T5-T6-T7-RC-RB [x1, limit 1]",
+   "inlayer": 0.109,
+   "across": 0.113
+  },
+  {
+   "case": "hit wall -x on XB3-T3-RB-T4 [x1, limit 1]",
+   "inlayer": 0.132,
+   "across": 0.155
+  },
+  {
+   "case": "hit wall +y on T1-T2-XB1 [x1, limit 1]",
+   "inlayer": 0.037,
+   "across": 0.06
+  },
+  {
+   "case": "hit wall +x on NA-XB0-XB7 [x1, limit 1]",
+   "inlayer": 0.033,
+   "across": 0.048
+  },
+  {
+   "case": "hit wall -y on T6-T5-XB5 [x1, limit 1]",
+   "inlayer": 0.035,
+   "across": 0.042
+  },
+  {
+   "case": "handling 50 N at the middle of CML-B2 along its +y [x1, limit 1]",
+   "inlayer": 0.888,
+   "across": 0.911
+  },
+  {
+   "case": "handling 50 N at the middle of CML-B2 along its -y [x1, limit 1]",
+   "inlayer": 0.888,
+   "across": 0.845
+  },
+  {
+   "case": "handling 50 N at the middle of CML-B2 along its +z [x1, limit 1]",
+   "inlayer": 0.705,
+   "across": 0.828
+  },
+  {
+   "case": "handling 50 N at the middle of CML-B2 along its -z [x1, limit 1]",
+   "inlayer": 0.705,
+   "across": 0.799
+  },
+  {
+   "case": "handling 50 N at the middle of P1-B2 along its +y [x1, limit 1]",
+   "inlayer": 0.733,
+   "across": 0.828
+  },
+  {
+   "case": "handling 50 N at the middle of P1-B2 along its -y [x1, limit 1]",
+   "inlayer": 0.733,
+   "across": 0.835
+  },
+  {
+   "case": "handling 50 N at node CML along +y [x1, limit 1]",
+   "inlayer": 0.221,
+   "across": 0.284
+  },
+  {
+   "case": "handling 50 N at node CML along -y [x1, limit 1]",
+   "inlayer": 0.221,
+   "across": 0.21
+  },
+  {
+   "case": "handling 50 N at the middle of B1-B2 along its +z [x1, limit 1]",
+   "inlayer": 0.597,
+   "across": 0.653
+  },
+  {
+   "case": "handling 50 N at the middle of B1-B2 along its -z [x1, limit 1]",
+   "inlayer": 0.597,
+   "across": 0.664
+  },
+  {
+   "case": "handling 50 N at the middle of B2-B3 along its +y [x1, limit 1]",
+   "inlayer": 0.425,
+   "across": 0.425
+  },
+  {
+   "case": "handling 50 N at the middle of B2-B3 along its -y [x1, limit 1]",
+   "inlayer": 0.425,
+   "across": 0.357
+  },
+  {
+   "case": "handling 50 N at the middle of B2-B3 along its +z [x1, limit 1]",
+   "inlayer": 0.41,
+   "across": 0.716
+  },
+  {
+   "case": "handling 50 N at the middle of B2-B3 along its -z [x1, limit 1]",
+   "inlayer": 0.41,
+   "across": 0.415
+  },
+  {
+   "case": "handling 50 N at the middle of B1-B2 along its +y [x1, limit 1]",
+   "inlayer": 0.769,
+   "across": 0.581
+  },
+  {
+   "case": "handling 50 N at the middle of B1-B2 along its -y [x1, limit 1]",
+   "inlayer": 0.769,
+   "across": 0.492
+  },
+  {
+   "case": "handling 50 N at node P1 along +x [x1, limit 1]",
+   "inlayer": 0.24,
+   "across": 0.351
+  },
+  {
+   "case": "handling 50 N at node P1 along -x [x1, limit 1]",
+   "inlayer": 0.24,
+   "across": 0.246
+  },
+  {
+   "case": "handling 50 N at the middle of B2-T3 along its +y [x1, limit 1]",
+   "inlayer": 0.466,
+   "across": 0.77
+  },
+  {
+   "case": "handling 50 N at the middle of B2-T3 along its -y [x1, limit 1]",
+   "inlayer": 0.466,
+   "across": 0.406
+  },
+  {
+   "case": "handling 50 N at the middle of T2-B2 along its +z [x1, limit 1]",
+   "inlayer": 0.362,
+   "across": 0.41
+  },
+  {
+   "case": "handling 50 N at the middle of T2-B2 along its -z [x1, limit 1]",
+   "inlayer": 0.362,
+   "across": 0.406
+  },
+  {
+   "case": "handling 50 N at the middle of T2-B2 along its +y [x1, limit 1]",
+   "inlayer": 0.445,
+   "across": 0.617
+  },
+  {
+   "case": "handling 50 N at the middle of T2-B2 along its -y [x1, limit 1]",
+   "inlayer": 0.445,
+   "across": 0.662
+  },
+  {
+   "case": "handling 50 N at the middle of B2-T3 along its +z [x1, limit 1]",
+   "inlayer": 0.841,
+   "across": 0.809
+  },
+  {
+   "case": "handling 50 N at the middle of B2-T3 along its -z [x1, limit 1]",
+   "inlayer": 0.841,
+   "across": 1.523
+  },
+  {
+   "case": "handling 50 N at the middle of P1-B2 along its +z [x1, limit 1]",
+   "inlayer": 0.733,
+   "across": 1.495
+  },
+  {
+   "case": "handling 50 N at the middle of P1-B2 along its -z [x1, limit 1]",
+   "inlayer": 0.733,
+   "across": 0.915
+  },
+  {
+   "case": "handling 50 N at node P1 along +y [x1, limit 1]",
+   "inlayer": 0.173,
+   "across": 0.258
+  },
+  {
+   "case": "handling 50 N at node P1 along -y [x1, limit 1]",
+   "inlayer": 0.173,
+   "across": 0.179
+  },
+  {
+   "case": "handling 50 N at the middle of CML-B0 along its +y [x1, limit 1]",
+   "inlayer": 0.165,
+   "across": 0.206
+  },
+  {
+   "case": "handling 50 N at the middle of CML-B0 along its -y [x1, limit 1]",
+   "inlayer": 0.165,
+   "across": 0.151
+  },
+  {
+   "case": "handling 50 N at node CML along +z [x1, limit 1]",
+   "inlayer": 0.092,
+   "across": 0.118
+  },
+  {
+   "case": "handling 50 N at node CML along -z [x1, limit 1]",
+   "inlayer": 0.092,
+   "across": 0.087
+  },
+  {
+   "case": "handling 50 N at the middle of P1-CKD+ along its +y [x1, limit 1]",
+   "inlayer": 0.106,
+   "across": 0.153
+  },
+  {
+   "case": "handling 50 N at the middle of P1-CKD+ along its -y [x1, limit 1]",
+   "inlayer": 0.106,
+   "across": 0.108
+  },
+  {
+   "case": "handling 50 N at node B2 along +x [x1, limit 1]",
+   "inlayer": 0.091,
+   "across": 0.054
+  },
+  {
+   "case": "handling 50 N at node B2 along -x [x1, limit 1]",
+   "inlayer": 0.091,
+   "across": 0.068
+  },
+  {
+   "case": "handling 50 N at node B2 along +y [x1, limit 1]",
+   "inlayer": 0.033,
+   "across": 0.042
+  },
+  {
+   "case": "handling 50 N at node B2 along -y [x1, limit 1]",
+   "inlayer": 0.033,
+   "across": 0.029
+  },
+  {
+   "case": "thrust 13 N on every pod, the climb's inertia [x2, limit 0.5]",
+   "inlayer": 0.021,
+   "across": 0.029
+  }
+ ]
+}

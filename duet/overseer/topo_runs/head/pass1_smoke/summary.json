@@ -1,0 +1,55 @@
+{
+ "part": "head",
+ "name": "head mount",
+ "pas": "pass1",
+ "tag": "",
+ "gen_scale": 1.0,
+ "smoke": true,
+ "h": 2.5,
+ "backend": "direct",
+ "caps": {
+  "min_stage": 2,
+  "max_stage": 2,
+  "hold_stage": 2
+ },
+ "time_limit_s": 7200,
+ "gen_cm3": 10.11,
+ "setup_hash": "16ac7865b677",
+ "fmm_path": "scipy_edt_fallback",
+ "factor": "splu (scipy; pypardiso not installed)",
+ "print_down_drone": [
+  -0.0087,
+  0.9112,
+  -0.4119
+ ],
+ "status": null,
+ "fail": null,
+ "engine_solid_ok": false,
+ "mass_drawn_g": 42.35,
+ "mass_engine_g": 44.6,
+ "worst_topo": 5.789,
+ "worst_topo_case": "landing tilt20 az225 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4: 114.8 cm (spring capacity: velcro pack: up the two st",
+ "worst_drawn": 7.885,
+ "worst_drawn_case": "landing tilt20 az225 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4: 114.8 cm (spring capacity: velcro pack: up the two st",
+ "total_s": 660,
+ "peak_gb": 1.041756,
+ "peak_rss_gb": 4.17,
+ "iterations": 0,
+ "gate": {
+  "gate": {
+   "ok": false,
+   "line": "/home/user/nox/.claude/worktrees/agent-a48e6d52963615620/duet/overseer/topo_runs/head/pass1_smoke/head.stl FAIL {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [19771.2], 'necks': [{'neck_under_mm': 3.0, 'blob_thick_mm': 6.2, 'joint_mm2': 79.6, 'blob_mm3': 244.1, 'at': [229.5, -29.3, 21.9]}], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 0, 'ok': False}"
+  },
+  "wall2": {
+   "ok": false,
+   "line": ""
+  }
+ },
+ "print_extent_mm": [
+  72.6,
+  119.9,
+  120.0
+ ],
+ "mass_topo_g": 43.87,
+ "accepted": false
+}

@@ -1,0 +1,4936 @@
+{
+ "key": "CML",
+ "name": "node CML",
+ "material": "PCTG",
+ "R_drone_to_print": [
+  [
+   1.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   1.0,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   1.0
+  ]
+ ],
+ "print_down_drone": [
+  0.0,
+  0.0,
+  -1.0
+ ],
+ "build": "+z",
+ "support": "sock CML-B2",
+ "supports_extra": {},
+ "regions": {
+  "sock CML-B0": "regions/r00.stl",
+  "sock CML-B0:mouth": "regions/r01.stl",
+  "sock CML-B0:floor": "regions/r02.stl",
+  "sock CML-B1": "regions/r03.stl",
+  "sock CML-B1:mouth": "regions/r04.stl",
+  "sock CML-B1:floor": "regions/r05.stl",
+  "sock CML-B2": "regions/r06.stl",
+  "sock CML-B2:mouth": "regions/r07.stl",
+  "sock CML-B2:floor": "regions/r08.stl",
+  "held camera left": "regions/r09.stl",
+  "hand CML": "regions/r10.stl"
+ },
+ "cases": [
+  {
+   "name": "landing tilt30 az135 on XB2 [x2, limit 0.5]",
+   "cls": "crash",
+   "support": "default",
+   "score": 190.8,
+   "pieces": [
+    [
+     "sock CML-B0",
+     [
+      -117.1105,
+      -3.4056,
+      50.8944
+     ]
+    ],
+    [
+     "sock CML-B0:mouth",
+     [
+      8.5308,
+      -11.1501,
+      20.6554
+     ]
+    ],
+    [
+     "sock CML-B0:floor",
+     [
+      -8.5308,
+      11.1501,
+      -20.6554
+     ]
+    ],
+    [
+     "sock CML-B1",
+     [
+      1.2013,
+      0.4883,
+      -89.2975
+     ]
+    ],
+    [
+     "sock CML-B1:mouth",
+     [
+      34.2304,
+      -49.0048,
+      -30.4471
+     ]
+    ],
+    [
+     "sock CML-B1:floor",
+     [
+      -34.2304,
+      49.0048,
+      30.4471
+     ]
+    ],
+    [
+     "held camera left",
+     [
+      -0.2997,
+      0.2997,
+      -0.734
+     ]
+    ]
+   ],
+   "accel": [
+    -2.0364,
+    2.0364,
+    -4.9882
+   ]
+  },
+  {
+   "name": "landing flat on XB3-XB6-XB0-XB1-XB5-XB7-XB4-XB2 [x2, limit 0.5]",
+   "cls": "crash",
+   "support": "default",
+   "score": 73.7,
+   "pieces": [
+    [
+     "sock CML-B0",
+     [
+      -55.9854,
+      -0.7482,
+      21.8722
+     ]
+    ],
+    [
+     "sock CML-B0:mouth",
+     [
+      -4.9088,
+      -13.2692,
+      -11.512
+     ]
+    ],
+    [
+     "sock CML-B0:floor",
+     [
+      4.9088,
+      13.2692,
+      11.512
+     ]
+    ],
+    [
+     "sock CML-B1",
+     [
+      -0.6433,
+      -2.0529,
+      4.489
+     ]
+    ],
+    [
+     "sock CML-B1:mouth",
+     [
+      -3.1994,
+      5.6714,
+      3.3519
+     ]
+    ],
+    [
+     "sock CML-B1:floor",
+     [
+      3.1994,
+      -5.6714,
+      -3.3519
+     ]
+    ],
+    [
+     "held camera left",
+     [
+      0.0,
+      0.0,
+      -18.1735
+     ]
+    ]
+   ],
+   "accel": [
+    0.0,
+    0.0,
+    -123.5035
+   ]
+  },
+  {
+   "name": "landing tilt15 az315 on XB6 [x2, limit 0.5]",
+   "cls": "crash",
+   "support": "default",
+   "score": 67.3,
+   "pieces": [
+    [
+     "sock CML-B0",
+     [
+      -58.2929,
+      0.2826,
+      23.8854
+     ]
+    ],
+    [
+     "sock CML-B0:mouth",
+     [
+      -1.1915,
+      -1.9305,
+      -2.8187
+     ]
+    ],
+    [
+     "sock CML-B0:floor",
+     [
+      1.1915,
+      1.9305,
+      2.8187
+     ]
+    ],
+    [
+     "sock CML-B1",
+     [
+      -4.6701,
+      2.2521,
+      -14.6351
+     ]
+    ],
+    [
+     "sock CML-B1:mouth",
+     [
+      -2.6216,
+      -2.7669,
+      -0.6925
+     ]
+    ],
+    [
+     "sock CML-B1:floor",
+     [
+      2.6216,
+      2.7669,
+      0.6925
+     ]
+    ],
+    [
+     "held camera left",
+     [
+      2.1629,
+      -2.1629,
+      -11.4153
+     ]
+    ]
+   ],
+   "accel": [
+    14.6983,
+    -14.6983,
+    -77.5763
+   ]
+  },
+  {
+   "name": "landing tilt30 az0 on XB7 [x2, limit 0.5]",
+   "cls": "crash",
+   "support": "default",
+   "score": 67.2,
+   "pieces": [
+    [
+     "sock CML-B0",
+     [
+      -55.6668,
+      -0.4943,
+      23.226
+     ]
+    ],
+    [
+     "sock CML-B0:mouth",
+     [
+      -0.9227,
+      -8.9009,
+      -2.0422
+     ]
+    ],
+    [
+     "sock CML-B0:floor",
+     [
+      0.9227,
+      8.9009,
+      2.0422
+     ]
+    ],
+    [
+     "sock CML-B1",
+     [
+      -0.8672,
+      -1.7049,
+      2.4853
+     ]
+    ],
+    [
+     "sock CML-B1:mouth",
+     [
+      -5.0748,
+      0.6113,
+      1.4274
+     ]
+    ],
+    [
+     "sock CML-B1:floor",
+     [
+      5.0748,
+      -0.6113,
+      -1.4274
+     ]
+    ],
+    [
+     "held camera left",
+     [
+      8.8346,
+      0.0,
+      -15.302
+     ]
+    ]
+   ],
+   "accel": [
+    60.0381,
+    0.0,
+    -103.989
+   ]
+  },
+  {
+   "name": "landing tilt30 az315 on XB6 [x2, limit 0.5]",
+   "cls": "crash",
+   "support": "default",
+   "score": 65.9,
+   "pieces": [
+    [
+     "sock CML-B0",
+     [
+      -58.8668,
+      0.5757,
+      24.1954
+     ]
+    ],
+    [
+     "sock CML-B0:mouth",
+     [
+      -1.0888,
+      0.015,
+      -2.6097
+     ]
+    ],
+    [
+     "sock CML-B0:floor",
+     [
+      1.0888,
+      -0.015,
+      2.6097
+     ]
+    ],
+    [
+     "sock CML-B1",
+     [
+      -5.5167,
+      6.4097,
+      -17.3944
+     ]
+    ],
+    [
+     "sock CML-B1:mouth",
+     [
+      -2.8802,
+      0.0704,
+      0.6819
+     ]
+    ],
+    [
+     "sock CML-B1:floor",
+     [
+      2.8802,
+      -0.0704,
+      -0.6819
+     ]
+    ],
+    [
+     "held camera left",
+     [
+      4.0535,
+      -4.0535,
+      -9.929
+     ]
+    ]
+   ],
+   "accel": [
+    27.5468,
+    -27.5468,
+    -67.4756
+   ]
+  },
+  {
+   "name": "landing tilt15 az0 on XB7 [x2, limit 0.5]",
+   "cls": "crash",
+   "support": "default",
+   "score": 57.5,
+   "pieces": [
+    [
+     "sock CML-B0",
+     [
+      -45.8625,
+      -0.6404,
+      19.165
+     ]
+    ],
+    [
+     "sock CML-B0:mouth",
+     [
+      -0.8223,
+      -10.0364,
+      -1.7801
+     ]
+    ],
+    [
+     "sock CML-B0:floor",
+     [
+      0.8223,
+      10.0364,
+      1.7801
+     ]
+    ],
+    [
+     "sock CML-B1",
+     [
+      -0.3066,
+      -1.2928,
+      3.8061
+     ]
+    ],
+    [
+     "sock CML-B1:mouth",
+     [
+      -4.0717,
+      2.2669,
+      1.9693
+     ]
+    ],
+    [
+     "sock CML-B1:floor",
+     [
+      4.0717,
+      -2.2669,
+      -1.9693
+     ]
+    ],
+    [
+     "held camera left",
+     [
+      3.8554,
+      0.0,
+      -14.3885
+     ]
+    ]
+   ],
+   "accel": [
+    26.2003,
+    0.0,
+    -97.781
+   ]
+  },
+  {
+   "name": "landing tilt15 az135 on XB2 [x2, limit 0.5]",
+   "cls": "crash",
+   "support": "default",
+   "score": 56.9,
+   "pieces": [
+    [
+     "sock CML-B0",
+     [
+      8.779,
+      -3.0139,
+      -7.8779
+     ]
+    ],
+    [
+     "sock CML-B0:mouth",
+     [
+      -14.7423,
+      -38.0829,
+      -34.6067
+     ]
+    ],
+    [
+     "sock CML-B0:floor",
+     [
+      14.7423,
+      38.0829,
+      34.6067
+     ]
+    ],
+    [
+     "sock CML-B1",
+     [
+      -0.6815,
+      0.3459,
+      25.7948
+     ]
+    ],
+    [
+     "sock CML-B1:mouth",
+     [
+      -10.5903,
+      23.1371,
+      13.1195
+     ]
+    ],
+    [
+     "sock CML-B1:floor",
+     [
+      10.5903,
+      -23.1371,
+      -13.1195
+     ]
+    ],
+    [
+     "held camera left",
+     [
+      -1.1288,
+      1.1288,
+      -5.9578
+     ]
+    ]
+   ],
+   "accel": [
+    -7.6711,
+    7.6711,
+    -40.4876
+   ]
+  },
+  {
+   "name": "landing tilt15 az45 on XB0 [x2, limit 0.5]",
+   "cls": "crash",
+   "support": "default",
+   "score": 56.5,
+   "pieces": [
+    [
+     "sock CML-B0",
+     [
+      -42.4926,
+      -1.7035,
+      17.253
+     ]
+    ],
+    [
+     "sock CML-B0:mouth",
+     [
+      -2.689,
+      -14.4134,
+      -6.1705
+     ]
+    ],
+    [
+     "sock CML-B0:floor",
+     [
+      2.689,
+      14.4134,
+      6.1705
+     ]
+    ],
+    [
+     "sock CML-B1",
+     [
+      0.1335,
+      -5.7004,
+      -1.0295
+     ]
+    ],
+    [
+     "sock CML-B1:mouth",
+     [
+      -4.4826,
+      -4.2545,
+      -0.9631
+     ]
+    ],
+    [
+     "sock CML-B1:floor",
+     [
+      4.4826,
+      4.2545,
+      0.9631
+     ]
+    ],
+    [
+     "held camera left",
+     [
+      2.1639,
+      2.1639,
+      -11.4211
+     ]
+    ]
+   ],
+   "accel": [
+    14.7057,
+    14.7057,
+    -77.6152
+   ]
+  },
+  {
+   "name": "hit wall +y on T1-T2-XB1 [x1, limit 1]",
+   "cls": "crash",
+   "support": "default",
+   "score": 30.7,
+   "pieces": [
+    [
+     "sock CML-B0",
+     [
+      -18.2135,
+      -1.1137,
+      7.37
+     ]
+    ],
+    [
+     "sock CML-B0:mouth",
+     [
+      -0.8287,
+      -7.3285,
+      -1.847
+     ]
+    ],
+    [
+     "sock CML-B0:floor",
+     [
+      0.8287,
+      7.3285,
+      1.847
+     ]
+    ],
+    [
+     "sock CML-B1",
+     [
+      -2.3908,
+      -6.0278,
+      -13.7291
+     ]
+    ],
+    [
+     "sock CML-B1:mouth",
+     [
+      -1.0709,
+      -12.5553,
+      -5.5826
+     ]
+    ],
+    [
+     "sock CML-B1:floor",
+     [
+      1.0709,
+      12.5553,
+      5.5826
+     ]
+    ],
+    [
+     "held camera left",
+     [
+      0.0,
+      2.8023,
+      0.0
+     ]
+    ]
+   ],
+   "accel": [
+    0.0,
+    19.0435,
+    0.0
+   ]
+  },
+  {
+   "name": "hit wall -y on T6-T5-XB5 [x1, limit 1]",
+   "cls": "crash",
+   "support": "default",
+   "score": 18.9,
+   "pieces": [
+    [
+     "sock CML-B0",
+     [
+      -14.7987,
+      0.1008,
+      6.199
+     ]
+    ],
+    [
+     "sock CML-B0:mouth",
+     [
+      0.0743,
+      -0.3108,
+      0.184
+     ]
+    ],
+    [
+     "sock CML-B0:floor",
+     [
+      -0.0743,
+      0.3108,
+      -0.184
+     ]
+    ],
+    [
+     "sock CML-B1",
+     [
+      -2.5027,
+      5.8571,
+      -11.7368
+     ]
+    ],
+    [
+     "sock CML-B1:mouth",
+     [
+      0.4382,
+      0.5751,
+      0.168
+     ]
+    ],
+    [
+     "sock CML-B1:floor",
+     [
+      -0.4382,
+      -0.5751,
+      -0.168
+     ]
+    ],
+    [
+     "held camera left",
+     [
+      0.0,
+      -2.8022,
+      0.0
+     ]
+    ]
+   ],
+   "accel": [
+    0.0,
+    -19.0434,
+    0.0
+   ]
+  },
+  {
+   "name": "hit wall -x on XB3-T3-RB-T4 [x1, limit 1]",
+   "cls": "crash",
+   "support": "default",
+   "score": 14.9,
+   "pieces": [
+    [
+     "sock CML-B0",
+     [
+      -1.5072,
+      -0.1226,
+      0.3287
+     ]
+    ],
+    [
+     "sock CML-B0:mouth",
+     [
+      -1.692,
+      -0.4163,
+      -4.047
+     ]
+    ],
+    [
+     "sock CML-B0:floor",
+     [
+      1.692,
+      0.4163,
+      4.047
+     ]
+    ],
+    [
+     "sock CML-B1",
+     [
+      0.4074,
+      0.0458,
+      -4.1423
+     ]
+    ],
+    [
+     "sock CML-B1:mouth",
+     [
+      3.3719,
+      -1.2123,
+      -1.3224
+     ]
+    ],
+    [
+     "sock CML-B1:floor",
+     [
+      -3.3719,
+      1.2123,
+      1.3224
+     ]
+    ],
+    [
+     "held camera left",
+     [
+      -4.4482,
+      0.0,
+      0.0
+     ]
+    ]
+   ],
+   "accel": [
+    -30.2289,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "handling 50 N at the middle of CML-B2 along its +z [x1, limit 1]",
+   "cls": "misuse",
+   "support": "default",
+   "score": 148.9,
+   "pieces": [
+    [
+     "sock CML-B0",
+     [
+      28.2879,
+      0.8797,
+      -7.9912
+     ]
+    ],
+    [
+     "sock CML-B0:mouth",
+     [
+      21.8475,
+      17.8877,
+      52.0174
+     ]
+    ],
+    [
+     "sock CML-B0:floor",
+     [
+      -21.8475,
+      -17.8877,
+      -52.0174
+     ]
+    ],
+    [
+     "sock CML-B1",
+     [
+      14.0622,
+      1.4481,
+      -4.1861
+     ]
+    ],
+    [
+     "sock CML-B1:mouth",
+     [
+      60.03,
+      4.0143,
+      -11.6685
+     ]
+    ],
+    [
+     "sock CML-B1:floor",
+     [
+      -60.03,
+      -4.0143,
+      11.6685
+     ]
+    ]
+   ],
+   "accel": null
+  },
+  {
+   "name": "handling 50 N at the middle of CML-B2 along its -z [x1, limit 1]",
+   "cls": "misuse",
+   "support": "default",
+   "score": 148.9,
+   "pieces": [
+    [
+     "sock CML-B0",
+     [
+      -28.2879,
+      -0.8797,
+      7.9912
+     ]
+    ],
+    [
+     "sock CML-B0:mouth",
+     [
+      -21.8475,
+      -17.8877,
+      -52.0174
+     ]
+    ],
+    [
+     "sock CML-B0:floor",
+     [
+      21.8475,
+      17.8877,
+      52.0174
+     ]
+    ],
+    [
+     "sock CML-B1",
+     [
+      -14.0622,
+      -1.4481,
+      4.1861
+     ]
+    ],
+    [
+     "sock CML-B1:mouth",
+     [
+      -60.03,
+      -4.0143,
+      11.6685
+     ]
+    ],
+    [
+     "sock CML-B1:floor",
+     [
+      60.03,
+      4.0143,
+      -11.6685
+     ]
+    ]
+   ],
+   "accel": null
+  },
+  {
+   "name": "handling 50 N at the middle of CML-B2 along its +y [x1, limit 1]",
+   "cls": "misuse",
+   "support": "default",
+   "score": 142.3,
+   "pieces": [
+    [
+     "sock CML-B0",
+     [
+      -41.6227,
+      -4.1539,
+      16.4385
+     ]
+    ],
+    [
+     "sock CML-B0:mouth",
+     [
+      -6.0306,
+      -71.246,
+      -13.0998
+     ]
+    ],
+    [
+     "sock CML-B0:floor",
+     [
+      6.0306,
+      71.246,
+      13.0998
+     ]
+    ],
+    [
+     "sock CML-B1",
+     [
+      -1.3095,
+      25.8497,
+      -30.1563
+     ]
+    ],
+    [
+     "sock CML-B1:mouth",
+     [
+      27.429,
+      41.6384,
+      13.1321
+     ]
+    ],
+    [
+     "sock CML-B1:floor",
+     [
+      -27.429,
+      -41.6384,
+      -13.1321
+     ]
+    ]
+   ],
+   "accel": null
+  },
+  {
+   "name": "thrust 13 N on every pod, the climb's inertia [x2, limit 0.5]",
+   "cls": "flight",
+   "support": "default",
+   "score": 2.2,
+   "pieces": [
+    [
+     "sock CML-B0",
+     [
+      -1.961,
+      0.0096,
+      0.8198
+     ]
+    ],
+    [
+     "sock CML-B0:mouth",
+     [
+      -0.0019,
+      -0.0616,
+      -0.0034
+     ]
+    ],
+    [
+     "sock CML-B0:floor",
+     [
+      0.0019,
+      0.0616,
+      0.0034
+     ]
+    ],
+    [
+     "sock CML-B1",
+     [
+      0.0502,
+      -0.0846,
+      0.166
+     ]
+    ],
+    [
+     "sock CML-B1:mouth",
+     [
+      0.0344,
+      0.0197,
+      0.0014
+     ]
+    ],
+    [
+     "sock CML-B1:floor",
+     [
+      -0.0344,
+      -0.0197,
+      -0.0014
+     ]
+    ]
+   ],
+   "accel": null
+  }
+ ],
+ "notes": [
+  "held camera left: 9218 mm3 skin, 15.0 g",
+  "4 screws: head room and driver path kept out; 4 bosses drawn with their holes as built",
+  "support: sock CML-B2 (the largest interface load over the cases)",
+  "requirement: the shared cases (duet/overseer/req_loads.py, factors folded in by topo_prep); governing kept {'landing': 8, 'hit': 3, 'handling': 3, 'thrust': 1}, cases_all every landing and hit + 40 handling"
+ ],
+ "bumper": null,
+ "drawn_mm3": 10203.6,
+ "env_mm3": 34932.5,
+ "cases_all": [
+  {
+   "name": "landing tilt30 az135 on XB2 [x2, limit 0.5]",
+   "cls": "crash",
+   "support": "default",
+   "score": 190.8,
+   "pieces": [
+    [
+     "sock CML-B0",
+     [
+      -117.1105,
+      -3.4056,
+      50.8944
+     ]
+    ],
+    [
+     "sock CML-B0:mouth",
+     [
+      8.5308,
+      -11.1501,
+      20.6554
+     ]
+    ],
+    [
+     "sock CML-B0:floor",
+     [
+      -8.5308,
+      11.1501,
+      -20.6554
+     ]
+    ],
+    [
+     "sock CML-B1",
+     [
+      1.2013,
+      0.4883,
+      -89.2975
+     ]
+    ],
+    [
+     "sock CML-B1:mouth",
+     [
+      34.2304,
+      -49.0048,
+      -30.4471
+     ]
+    ],
+    [
+     "sock CML-B1:floor",
+     [
+      -34.2304,
+      49.0048,
+      30.4471
+     ]
+    ],
+    [
+     "held camera left",
+     [
+      -0.2997,
+      0.2997,
+      -0.734
+     ]
+    ]
+   ],
+   "accel": [
+    -2.0364,
+    2.0364,
+    -4.9882
+   ]
+  },
+  {
+   "name": "landing flat on XB3-XB6-XB0-XB1-XB5-XB7-XB4-XB2 [x2, limit 0.5]",
+   "cls": "crash",
+   "support": "default",
+   "score": 73.7,
+   "pieces": [
+    [
+     "sock CML-B0",
+     [
+      -55.9854,
+      -0.7482,
+      21.8722
+     ]
+    ],
+    [
+     "sock CML-B0:mouth",
+     [
+      -4.9088,
+      -13.2692,
+      -11.512
+     ]
+    ],
+    [
+     "sock CML-B0:floor",
+     [
+      4.9088,
+      13.2692,
+      11.512
+     ]
+    ],
+    [
+     "sock CML-B1",
+     [
+      -0.6433,
+      -2.0529,
+      4.489
+     ]
+    ],
+    [
+     "sock CML-B1:mouth",
+     [
+      -3.1994,
+      5.6714,
+      3.3519
+     ]
+    ],
+    [
+     "sock CML-B1:floor",
+     [
+      3.1994,
+      -5.6714,
+      -3.3519
+     ]
+    ],
+    [
+     "held camera left",
+     [
+      0.0,
+      0.0,
+      -18.1735
+     ]
+    ]
+   ],
+   "accel": [
+    0.0,
+    0.0,
+    -123.5035
+   ]
+  },
+  {
+   "name": "landing tilt15 az315 on XB6 [x2, limit 0.5]",
+   "cls": "crash",
+   "support": "default",
+   "score": 67.3,
+   "pieces": [
+    [
+     "sock CML-B0",
+     [
+      -58.2929,
+      0.2826,
+      23.8854
+     ]
+    ],
+    [
+     "sock CML-B0:mouth",
+     [
+      -1.1915,
+      -1.9305,
+      -2.8187
+     ]
+    ],
+    [
+     "sock CML-B0:floor",
+     [
+      1.1915,
+      1.9305,
+      2.8187
+     ]
+    ],
+    [
+     "sock CML-B1",
+     [
+      -4.6701,
+      2.2521,
+      -14.6351
+     ]
+    ],
+    [
+     "sock CML-B1:mouth",
+     [
+      -2.6216,
+      -2.7669,
+      -0.6925
+     ]
+    ],
+    [
+     "sock CML-B1:floor",
+     [
+      2.6216,
+      2.7669,
+      0.6925
+     ]
+    ],
+    [
+     "held camera left",
+     [
+      2.1629,
+      -2.1629,
+      -11.4153
+     ]
+    ]
+   ],
+   "accel": [
+    14.6983,
+    -14.6983,
+    -77.5763
+   ]
+  },
+  {
+   "name": "landing tilt30 az0 on XB7 [x2, limit 0.5]",
+   "cls": "crash",
+   "support": "default",
+   "score": 67.2,
+   "pieces": [
+    [
+     "sock CML-B0",
+     [
+      -55.6668,
+      -0.4943,
+      23.226
+     ]
+    ],
+    [
+     "sock CML-B0:mouth",
+     [
+      -0.9227,
+      -8.9009,
+      -2.0422
+     ]
+    ],
+    [
+     "sock CML-B0:floor",
+     [
+      0.9227,
+      8.9009,
+      2.0422
+     ]
+    ],
+    [
+     "sock CML-B1",
+     [
+      -0.8672,
+      -1.7049,
+      2.4853
+     ]
+    ],
+    [
+     "sock CML-B1:mouth",
+     [
+      -5.0748,
+      0.6113,
+      1.4274
+     ]
+    ],
+    [
+     "sock CML-B1:floor",
+     [
+      5.0748,
+      -0.6113,
+      -1.4274
+     ]
+    ],
+    [
+     "held camera left",
+     [
+      8.8346,
+      0.0,
+      -15.302
+     ]
+    ]
+   ],
+   "accel": [
+    60.0381,
+    0.0,
+    -103.989
+   ]
+  },
+  {
+   "name": "landing tilt30 az315 on XB6 [x2, limit 0.5]",
+   "cls": "crash",
+   "support": "default",
+   "score": 65.9,
+   "pieces": [
+    [
+     "sock CML-B0",
+     [
+      -58.8668,
+      0.5757,
+      24.1954
+     ]
+    ],
+    [
+     "sock CML-B0:mouth",
+     [
+      -1.0888,
+      0.015,
+      -2.6097
+     ]
+    ],
+    [
+     "sock CML-B0:floor",
+     [
+      1.0888,
+      -0.015,
+      2.6097
+     ]
+    ],
+    [
+     "sock CML-B1",
+     [
+      -5.5167,
+      6.4097,
+      -17.3944
+     ]
+    ],
+    [
+     "sock CML-B1:mouth",
+     [
+      -2.8802,
+      0.0704,
+      0.6819
+     ]
+    ],
+    [
+     "sock CML-B1:floor",
+     [
+      2.8802,
+      -0.0704,
+      -0.6819
+     ]
+    ],
+    [
+     "held camera left",
+     [
+      4.0535,
+      -4.0535,
+      -9.929
+     ]
+    ]
+   ],
+   "accel": [
+    27.5468,
+    -27.5468,
+    -67.4756
+   ]
+  },
+  {
+   "name": "landing tilt15 az0 on XB7 [x2, limit 0.5]",
+   "cls": "crash",
+   "support": "default",
+   "score": 57.5,
+   "pieces": [
+    [
+     "sock CML-B0",
+     [
+      -45.8625,
+      -0.6404,
+      19.165
+     ]
+    ],
+    [
+     "sock CML-B0:mouth",
+     [
+      -0.8223,
+      -10.0364,
+      -1.7801
+     ]
+    ],
+    [
+     "sock CML-B0:floor",
+     [
+      0.8223,
+      10.0364,
+      1.7801
+     ]
+    ],
+    [
+     "sock CML-B1",
+     [
+      -0.3066,
+      -1.2928,
+      3.8061
+     ]
+    ],
+    [
+     "sock CML-B1:mouth",
+     [
+      -4.0717,
+      2.2669,
+      1.9693
+     ]
+    ],
+    [
+     "sock CML-B1:floor",
+     [
+      4.0717,
+      -2.2669,
+      -1.9693
+     ]
+    ],
+    [
+     "held camera left",
+     [
+      3.8554,
+      0.0,
+      -14.3885
+     ]
+    ]
+   ],
+   "accel": [
+    26.2003,
+    0.0,
+    -97.781
+   ]
+  },
+  {
+   "name": "landing tilt15 az135 on XB2 [x2, limit 0.5]",
+   "cls": "crash",
+   "support": "default",
+   "score": 56.9,
+   "pieces": [
+    [
+     "sock CML-B0",
+     [
+      8.779,
+      -3.0139,
+      -7.8779
+     ]
+    ],
+    [
+     "sock CML-B0:mouth",
+     [
+      -14.7423,
+      -38.0829,
+      -34.6067
+     ]
+    ],
+    [
+     "sock CML-B0:floor",
+     [
+      14.7423,
+      38.0829,
+      34.6067
+     ]
+    ],
+    [
+     "sock CML-B1",
+     [
+      -0.6815,
+      0.3459,
+      25.7948
+     ]
+    ],
+    [
+     "sock CML-B1:mouth",
+     [
+      -10.5903,
+      23.1371,
+      13.1195
+     ]
+    ],
+    [
+     "sock CML-B1:floor",
+     [
+      10.5903,
+      -23.1371,
+      -13.1195
+     ]
+    ],
+    [
+     "held camera left",
+     [
+      -1.1288,
+      1.1288,
+      -5.9578
+     ]
+    ]
+   ],
+   "accel": [
+    -7.6711,
+    7.6711,
+    -40.4876
+   ]
+  },
+  {
+   "name": "landing tilt15 az45 on XB0 [x2, limit 0.5]",
+   "cls": "crash",
+   "support": "default",
+   "score": 56.5,
+   "pieces": [
+    [
+     "sock CML-B0",
+     [
+      -42.4926,
+      -1.7035,
+      17.253
+     ]
+    ],
+    [
+     "sock CML-B0:mouth",
+     [
+      -2.689,
+      -14.4134,
+      -6.1705
+     ]
+    ],
+    [
+     "sock CML-B0:floor",
+     [
+      2.689,
+      14.4134,
+      6.1705
+     ]
+    ],
+    [
+     "sock CML-B1",
+     [
+      0.1335,
+      -5.7004,
+      -1.0295
+     ]
+    ],
+    [
+     "sock CML-B1:mouth",
+     [
+      -4.4826,
+      -4.2545,
+      -0.9631
+     ]
+    ],
+    [
+     "sock CML-B1:floor",
+     [
+      4.4826,
+      4.2545,
+      0.9631
+     ]
+    ],
+    [
+     "held camera left",
+     [
+      2.1639,
+      2.1639,
+      -11.4211
+     ]
+    ]
+   ],
+   "accel": [
+    14.7057,
+    14.7057,
+    -77.6152
+   ]
+  },
+  {
+   "name": "landing tilt30 az45 on XB0 [x2, limit 0.5]",
+   "cls": "crash",
+   "support": "default",
+   "score": 54.7,
+   "pieces": [
+    [
+     "sock CML-B0",
+     [
+      -36.6988,
+      -2.5075,
+      14.6639
+     ]
+    ],
+    [
+     "sock CML-B0:mouth",
+     [
+      -3.8287,
+      -20.4103,
+      -8.7879
+     ]
+    ],
+    [
+     "sock CML-B0:floor",
+     [
+      3.8287,
+      20.4103,
+      8.7879
+     ]
+    ],
+    [
+     "sock CML-B1",
+     [
+      1.1069,
+      -8.7599,
+      1.7848
+     ]
+    ],
+    [
+     "sock CML-B1:mouth",
+     [
+      -4.9643,
+      -4.9921,
+      -1.1967
+     ]
+    ],
+    [
+     "sock CML-B1:floor",
+     [
+      4.9643,
+      4.9921,
+      1.1967
+     ]
+    ],
+    [
+     "held camera left",
+     [
+      4.0531,
+      4.0531,
+      -9.928
+     ]
+    ]
+   ],
+   "accel": [
+    27.5438,
+    27.5438,
+    -67.4683
+   ]
+  },
+  {
+   "name": "landing tilt30 az180 on XB3 [x2, limit 0.5]",
+   "cls": "crash",
+   "support": "default",
+   "score": 54.2,
+   "pieces": [
+    [
+     "sock CML-B0",
+     [
+      -32.5413,
+      0.1702,
+      13.5668
+     ]
+    ],
+    [
+     "sock CML-B0:mouth",
+     [
+      0.0876,
+      -0.7412,
+      0.2241
+     ]
+    ],
+    [
+     "sock CML-B0:floor",
+     [
+      -0.0876,
+      0.7412,
+      -0.2241
+     ]
+    ],
+    [
+     "sock CML-B1",
+     [
+      1.0033,
+      -2.3736,
+      4.3219
+     ]
+    ],
+    [
+     "sock CML-B1:mouth",
+     [
+      -0.1007,
+      0.0934,
+      0.066
+     ]
+    ],
+    [
+     "sock CML-B1:floor",
+     [
+      0.1007,
+      -0.0934,
+      -0.066
+     ]
+    ],
+    [
+     "held camera left",
+     [
+      -8.32,
+      0.0,
+      -14.4107
+     ]
+    ]
+   ],
+   "accel": [
+    -56.541,
+    0.0,
+    -97.9318
+   ]
+  },
+  {
+   "name": "landing tilt15 az270 on XB5 [x2, limit 0.5]",
+   "cls": "crash",
+   "support": "default",
+   "score": 48.8,
+   "pieces": [
+    [
+     "sock CML-B0",
+     [
+      -35.0327,
+      -1.1259,
+      14.3121
+     ]
+    ],
+    [
+     "sock CML-B0:mouth",
+     [
+      -1.7979,
+      -11.6732,
+      -4.0869
+     ]
+    ],
+    [
+     "sock CML-B0:floor",
+     [
+      1.7979,
+      11.6732,
+      4.0869
+     ]
+    ],
+    [
+     "sock CML-B1",
+     [
+      -0.6505,
+      3.913,
+      -6.1831
+     ]
+    ],
+    [
+     "sock CML-B1:mouth",
+     [
+      -1.9549,
+      2.3191,
+      1.5164
+     ]
+    ],
+    [
+     "sock CML-B1:floor",
+     [
+      1.9549,
+      -2.3191,
+      -1.5164
+     ]
+    ],
+    [
+     "held camera left",
+     [
+      -0.0,
+      -2.1332,
+      -7.9614
+     ]
+    ]
+   ],
+   "accel": [
+    -0.0,
+    -14.4971,
+    -54.1038
+   ]
+  },
+  {
+   "name": "landing tilt30 az270 on XB5 [x2, limit 0.5]",
+   "cls": "crash",
+   "support": "default",
+   "score": 48.7,
+   "pieces": [
+    [
+     "sock CML-B0",
+     [
+      -40.6794,
+      -0.0596,
+      16.9539
+     ]
+    ],
+    [
+     "sock CML-B0:mouth",
+     [
+      -0.193,
+      -3.7976,
+      -0.3904
+     ]
+    ],
+    [
+     "sock CML-B0:floor",
+     [
+      0.193,
+      3.7976,
+      0.3904
+     ]
+    ],
+    [
+     "sock CML-B1",
+     [
+      -2.8556,
+      8.069,
+      -12.8964
+     ]
+    ],
+    [
+     "sock CML-B1:mouth",
+     [
+      -0.8048,
+      2.5417,
+      1.3604
+     ]
+    ],
+    [
+     "sock CML-B1:floor",
+     [
+      0.8048,
+      -2.5417,
+      -1.3604
+     ]
+    ],
+    [
+     "held camera left",
+     [
+      -0.0,
+      -4.3146,
+      -7.473
+     ]
+    ]
+   ],
+   "accel": [
+    -0.0,
+    -29.3209,
+    -50.7853
+   ]
+  },
+  {
+   "name": "landing tilt15 az180 on XB3 [x2, limit 0.5]",
+   "cls": "crash",
+   "support": "default",
+   "score": 45.2,
+   "pieces": [
+    [
+     "sock CML-B0",
+     [
+      -33.9411,
+      0.1079,
+      14.073
+     ]
+    ],
+    [
+     "sock CML-B0:mouth",
+     [
+      -0.2228,
+      -1.0235,
+      -0.5145
+     ]
+    ],
+    [
+     "sock CML-B0:floor",
+     [
+      0.2228,
+      1.0235,
+      0.5145
+     ]
+    ],
+    [
+     "sock CML-B1",
+     [
+      0.0337,
+      -2.1131,
+      1.7711
+     ]
+    ],
+    [
+     "sock CML-B1:mouth",
+     [
+      -1.453,
+      -0.8562,
+      -0.0696
+     ]
+    ],
+    [
+     "sock CML-B1:floor",
+     [
+      1.453,
+      0.8562,
+      0.0696
+     ]
+    ],
+    [
+     "held camera left",
+     [
+      -3.2583,
+      0.0,
+      -12.1603
+     ]
+    ]
+   ],
+   "accel": [
+    -22.143,
+    0.0,
+    -82.639
+   ]
+  },
+  {
+   "name": "landing tilt15 az90 on XB1 [x2, limit 0.5]",
+   "cls": "crash",
+   "support": "default",
+   "score": 34.1,
+   "pieces": [
+    [
+     "sock CML-B0",
+     [
+      -23.8276,
+      0.0111,
+      10.2322
+     ]
+    ],
+    [
+     "sock CML-B0:mouth",
+     [
+      0.7437,
+      1.9286,
+      1.7456
+     ]
+    ],
+    [
+     "sock CML-B0:floor",
+     [
+      -0.7437,
+      -1.9286,
+      -1.7456
+     ]
+    ],
+    [
+     "sock CML-B1",
+     [
+      -0.6372,
+      -6.2819,
+      1.4339
+     ]
+    ],
+    [
+     "sock CML-B1:mouth",
+     [
+      -4.3498,
+      -6.6767,
+      -2.1167
+     ]
+    ],
+    [
+     "sock CML-B1:floor",
+     [
+      4.3498,
+      6.6767,
+      2.1167
+     ]
+    ],
+    [
+     "held camera left",
+     [
+      0.0,
+      2.1385,
+      -7.9811
+     ]
+    ]
+   ],
+   "accel": [
+    0.0,
+    14.5329,
+    -54.2375
+   ]
+  },
+  {
+   "name": "landing tilt15 az225 on XB4 [x2, limit 0.5]",
+   "cls": "crash",
+   "support": "default",
+   "score": 28.0,
+   "pieces": [
+    [
+     "sock CML-B0",
+     [
+      -21.6501,
+      -0.3378,
+      9.1072
+     ]
+    ],
+    [
+     "sock CML-B0:mouth",
+     [
+      -0.3023,
+      -5.2864,
+      -0.624
+     ]
+    ],
+    [
+     "sock CML-B0:floor",
+     [
+      0.3023,
+      5.2864,
+      0.624
+     ]
+    ],
+    [
+     "sock CML-B1",
+     [
+      -1.0374,
+      1.9247,
+      -2.8662
+     ]
+    ],
+    [
+     "sock CML-B1:mouth",
+     [
+      -1.123,
+      1.9368,
+      1.1515
+     ]
+    ],
+    [
+     "sock CML-B1:floor",
+     [
+      1.123,
+      -1.9368,
+      -1.1515
+     ]
+    ],
+    [
+     "held camera left",
+     [
+      -1.1283,
+      -1.1283,
+      -5.955
+     ]
+    ]
+   ],
+   "accel": [
+    -7.6676,
+    -7.6676,
+    -40.4691
+   ]
+  },
+  {
+   "name": "landing tilt30 az90 on XB1 [x2, limit 0.5]",
+   "cls": "crash",
+   "support": "default",
+   "score": 26.2,
+   "pieces": [
+    [
+     "sock CML-B0",
+     [
+      -17.0725,
+      -0.216,
+      7.0313
+     ]
+    ],
+    [
+     "sock CML-B0:mouth",
+     [
+      -0.2036,
+      0.2215,
+      -0.4921
+     ]
+    ],
+    [
+     "sock CML-B0:floor",
+     [
+      0.2036,
+      -0.2215,
+      0.4921
+     ]
+    ],
+    [
+     "sock CML-B1",
+     [
+      0.8052,
+      -10.9852,
+      5.9199
+     ]
+    ],
+    [
+     "sock CML-B1:mouth",
+     [
+      -2.9839,
+      -9.015,
+      -3.5092
+     ]
+    ],
+    [
+     "sock CML-B1:floor",
+     [
+      2.9839,
+      9.015,
+      3.5092
+     ]
+    ],
+    [
+     "held camera left",
+     [
+      0.0,
+      4.3236,
+      -7.4888
+     ]
+    ]
+   ],
+   "accel": [
+    0.0,
+    29.3825,
+    -50.892
+   ]
+  },
+  {
+   "name": "landing tilt30 az225 on XB4 [x2, limit 0.5]",
+   "cls": "crash",
+   "support": "default",
+   "score": 25.7,
+   "pieces": [
+    [
+     "sock CML-B0",
+     [
+      -18.7207,
+      -0.4732,
+      7.7347
+     ]
+    ],
+    [
+     "sock CML-B0:mouth",
+     [
+      -0.2656,
+      -3.4248,
+      -0.5716
+     ]
+    ],
+    [
+     "sock CML-B0:floor",
+     [
+      0.2656,
+      3.4248,
+      0.5716
+     ]
+    ],
+    [
+     "sock CML-B1",
+     [
+      -2.4735,
+      0.3995,
+      -12.7951
+     ]
+    ],
+    [
+     "sock CML-B1:mouth",
+     [
+      -0.8243,
+      -5.32,
+      -2.282
+     ]
+    ],
+    [
+     "sock CML-B1:floor",
+     [
+      0.8243,
+      5.32,
+      2.282
+     ]
+    ],
+    [
+     "held camera left",
+     [
+      -0.2989,
+      -0.2989,
+      -0.7322
+     ]
+    ]
+   ],
+   "accel": [
+    -2.0314,
+    -2.0314,
+    -4.9758
+   ]
+  },
+  {
+   "name": "hit wall +y on T1-T2-XB1 [x1, limit 1]",
+   "cls": "crash",
+   "support": "default",
+   "score": 30.7,
+   "pieces": [
+    [
+     "sock CML-B0",
+     [
+      -18.2135,
+      -1.1137,
+      7.37
+     ]
+    ],
+    [
+     "sock CML-B0:mouth",
+     [
+      -0.8287,
+      -7.3285,
+      -1.847
+     ]
+    ],
+    [
+     "sock CML-B0:floor",
+     [
+      0.8287,
+      7.3285,
+      1.847
+     ]
+    ],
+    [
+     "sock CML-B1",
+     [
+      -2.3908,
+      -6.0278,
+      -13.7291
+     ]
+    ],
+    [
+     "sock CML-B1:mouth",
+     [
+      -1.0709,
+      -12.5553,
+      -5.5826
+     ]
+    ],
+    [
+     "sock CML-B1:floor",
+     [
+      1.0709,
+      12.5553,
+      5.5826
+     ]
+    ],
+    [
+     "held camera left",
+     [
+      0.0,
+      2.8023,
+      0.0
+     ]
+    ]
+   ],
+   "accel": [
+    0.0,
+    19.0435,
+    0.0
+   ]
+  },
+  {
+   "name": "hit wall -y on T6-T5-XB5 [x1, limit 1]",
+   "cls": "crash",
+   "support": "default",
+   "score": 18.9,
+   "pieces": [
+    [
+     "sock CML-B0",
+     [
+      -14.7987,
+      0.1008,
+      6.199
+     ]
+    ],
+    [
+     "sock CML-B0:mouth",
+     [
+      0.0743,
+      -0.3108,
+      0.184
+     ]
+    ],
+    [
+     "sock CML-B0:floor",
+     [
+      -0.0743,
+      0.3108,
+      -0.184
+     ]
+    ],
+    [
+     "sock CML-B1",
+     [
+      -2.5027,
+      5.8571,
+      -11.7368
+     ]
+    ],
+    [
+     "sock CML-B1:mouth",
+     [
+      0.4382,
+      0.5751,
+      0.168
+     ]
+    ],
+    [
+     "sock CML-B1:floor",
+     [
+      -0.4382,
+      -0.5751,
+      -0.168
+     ]
+    ],
+    [
+     "held camera left",
+     [
+      0.0,
+      -2.8022,
+      0.0
+     ]
+    ]
+   ],
+   "accel": [
+    0.0,
+    -19.0434,
+    0.0
+   ]
+  },
+  {
+   "name": "hit wall -x on XB3-T3-RB-T4 [x1, limit 1]",
+   "cls": "crash",
+   "support": "default",
+   "score": 14.9,
+   "pieces": [
+    [
+     "sock CML-B0",
+     [
+      -1.5072,
+      -0.1226,
+      0.3287
+     ]
+    ],
+    [
+     "sock CML-B0:mouth",
+     [
+      -1.692,
+      -0.4163,
+      -4.047
+     ]
+    ],
+    [
+     "sock CML-B0:floor",
+     [
+      1.692,
+      0.4163,
+      4.047
+     ]
+    ],
+    [
+     "sock CML-B1",
+     [
+      0.4074,
+      0.0458,
+      -4.1423
+     ]
+    ],
+    [
+     "sock CML-B1:mouth",
+     [
+      3.3719,
+      -1.2123,
+      -1.3224
+     ]
+    ],
+    [
+     "sock CML-B1:floor",
+     [
+      -3.3719,
+      1.2123,
+      1.3224
+     ]
+    ],
+    [
+     "held camera left",
+     [
+      -4.4482,
+      0.0,
+      0.0
+     ]
+    ]
+   ],
+   "accel": [
+    -30.2289,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "hit wall +x on NA-XB0-XB7 [x1, limit 1]",
+   "cls": "crash",
+   "support": "default",
+   "score": 4.5,
+   "pieces": [
+    [
+     "sock CML-B0",
+     [
+      -3.3679,
+      -0.0689,
+      1.5623
+     ]
+    ],
+    [
+     "sock CML-B0:mouth",
+     [
+      0.341,
+      -0.4821,
+      0.8263
+     ]
+    ],
+    [
+     "sock CML-B0:floor",
+     [
+      -0.341,
+      0.4821,
+      -0.8263
+     ]
+    ],
+    [
+     "sock CML-B1",
+     [
+      -0.5041,
+      0.053,
+      -1.0412
+     ]
+    ],
+    [
+     "sock CML-B1:mouth",
+     [
+      -0.9816,
+      -0.5751,
+      -0.0455
+     ]
+    ],
+    [
+     "sock CML-B1:floor",
+     [
+      0.9816,
+      0.5751,
+      0.0455
+     ]
+    ],
+    [
+     "held camera left",
+     [
+      2.2696,
+      0.0,
+      0.0
+     ]
+    ]
+   ],
+   "accel": [
+    15.4238,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "handling 50 N at the middle of CML-B2 along its +z [x1, limit 1]",
+   "cls": "misuse",
+   "support": "default",
+   "score": 148.9,
+   "pieces": [
+    [
+     "sock CML-B0",
+     [
+      28.2879,
+      0.8797,
+      -7.9912
+     ]
+    ],
+    [
+     "sock CML-B0:mouth",
+     [
+      21.8475,
+      17.8877,
+      52.0174
+     ]
+    ],
+    [
+     "sock CML-B0:floor",
+     [
+      -21.8475,
+      -17.8877,
+      -52.0174
+     ]
+    ],
+    [
+     "sock CML-B1",
+     [
+      14.0622,
+      1.4481,
+      -4.1861
+     ]
+    ],
+    [
+     "sock CML-B1:mouth",
+     [
+      60.03,
+      4.0143,
+      -11.6685
+     ]
+    ],
+    [
+     "sock CML-B1:floor",
+     [
+      -60.03,
+      -4.0143,
+      11.6685
+     ]
+    ]
+   ],
+   "accel": null
+  },
+  {
+   "name": "handling 50 N at the middle of CML-B2 along its -z [x1, limit 1]",
+   "cls": "misuse",
+   "support": "default",
+   "score": 148.9,
+   "pieces": [
+    [
+     "sock CML-B0",
+     [
+      -28.2879,
+      -0.8797,
+      7.9912
+     ]
+    ],
+    [
+     "sock CML-B0:mouth",
+     [
+      -21.8475,
+      -17.8877,
+      -52.0174
+     ]
+    ],
+    [
+     "sock CML-B0:floor",
+     [
+      21.8475,
+      17.8877,
+      52.0174
+     ]
+    ],
+    [
+     "sock CML-B1",
+     [
+      -14.0622,
+      -1.4481,
+      4.1861
+     ]
+    ],
+    [
+     "sock CML-B1:mouth",
+     [
+      -60.03,
+      -4.0143,
+      11.6685
+     ]
+    ],
+    [
+     "sock CML-B1:floor",
+     [
+      60.03,
+      4.0143,
+      -11.6685
+     ]
+    ]
+   ],
+   "accel": null
+  },
+  {
+   "name": "handling 50 N at the middle of CML-B2 along its +y [x1, limit 1]",
+   "cls": "misuse",
+   "support": "default",
+   "score": 142.3,
+   "pieces": [
+    [
+     "sock CML-B0",
+     [
+      -41.6227,
+      -4.1539,
+      16.4385
+     ]
+    ],
+    [
+     "sock CML-B0:mouth",
+     [
+      -6.0306,
+      -71.246,
+      -13.0998
+     ]
+    ],
+    [
+     "sock CML-B0:floor",
+     [
+      6.0306,
+      71.246,
+      13.0998
+     ]
+    ],
+    [
+     "sock CML-B1",
+     [
+      -1.3095,
+      25.8497,
+      -30.1563
+     ]
+    ],
+    [
+     "sock CML-B1:mouth",
+     [
+      27.429,
+      41.6384,
+      13.1321
+     ]
+    ],
+    [
+     "sock CML-B1:floor",
+     [
+      -27.429,
+      -41.6384,
+      -13.1321
+     ]
+    ]
+   ],
+   "accel": null
+  },
+  {
+   "name": "handling 50 N at the middle of CML-B2 along its -y [x1, limit 1]",
+   "cls": "misuse",
+   "support": "default",
+   "score": 142.3,
+   "pieces": [
+    [
+     "sock CML-B0",
+     [
+      41.6227,
+      4.1539,
+      -16.4385
+     ]
+    ],
+    [
+     "sock CML-B0:mouth",
+     [
+      6.0306,
+      71.246,
+      13.0998
+     ]
+    ],
+    [
+     "sock CML-B0:floor",
+     [
+      -6.0306,
+      -71.246,
+      -13.0998
+     ]
+    ],
+    [
+     "sock CML-B1",
+     [
+      1.3095,
+      -25.8497,
+      30.1563
+     ]
+    ],
+    [
+     "sock CML-B1:mouth",
+     [
+      -27.429,
+      -41.6384,
+      -13.1321
+     ]
+    ],
+    [
+     "sock CML-B1:floor",
+     [
+      27.429,
+      41.6384,
+      13.1321
+     ]
+    ]
+   ],
+   "accel": null
+  },
+  {
+   "name": "handling 50 N at node CML along +y [x1, limit 1]",
+   "cls": "misuse",
+   "support": "default",
+   "score": 141.1,
+   "pieces": [
+    [
+     "sock CML-B0",
+     [
+      113.0724,
+      -1.0462,
+      -47.2934
+     ]
+    ],
+    [
+     "sock CML-B0:mouth",
+     [
+      -0.4929,
+      -0.9648,
+      -1.1629
+     ]
+    ],
+    [
+     "sock CML-B0:floor",
+     [
+      0.4929,
+      0.9648,
+      1.1629
+     ]
+    ],
+    [
+     "sock CML-B1",
+     [
+      20.1979,
+      -43.0286,
+      89.5329
+     ]
+    ],
+    [
+     "sock CML-B1:mouth",
+     [
+      -0.2313,
+      -1.3685,
+      -0.5826
+     ]
+    ],
+    [
+     "sock CML-B1:floor",
+     [
+      0.2313,
+      1.3685,
+      0.5826
+     ]
+    ],
+    [
+     "hand CML",
+     [
+      0.0,
+      50.0,
+      0.0
+     ]
+    ]
+   ],
+   "accel": null
+  },
+  {
+   "name": "handling 50 N at node CML along -y [x1, limit 1]",
+   "cls": "misuse",
+   "support": "default",
+   "score": 141.1,
+   "pieces": [
+    [
+     "sock CML-B0",
+     [
+      -113.0724,
+      1.0462,
+      47.2934
+     ]
+    ],
+    [
+     "sock CML-B0:mouth",
+     [
+      0.4929,
+      0.9648,
+      1.1629
+     ]
+    ],
+    [
+     "sock CML-B0:floor",
+     [
+      -0.4929,
+      -0.9648,
+      -1.1629
+     ]
+    ],
+    [
+     "sock CML-B1",
+     [
+      -20.1979,
+      43.0286,
+      -89.5329
+     ]
+    ],
+    [
+     "sock CML-B1:mouth",
+     [
+      0.2313,
+      1.3685,
+      0.5826
+     ]
+    ],
+    [
+     "sock CML-B1:floor",
+     [
+      -0.2313,
+      -1.3685,
+      -0.5826
+     ]
+    ],
+    [
+     "hand CML",
+     [
+      0.0,
+      -50.0,
+      0.0
+     ]
+    ]
+   ],
+   "accel": null
+  },
+  {
+   "name": "handling 50 N at the middle of CML-B0 along its +z [x1, limit 1]",
+   "cls": "misuse",
+   "support": "default",
+   "score": 114.1,
+   "pieces": [
+    [
+     "sock CML-B0",
+     [
+      39.2119,
+      -0.9285,
+      8.9417
+     ]
+    ],
+    [
+     "sock CML-B0:mouth",
+     [
+      42.3406,
+      -11.8151,
+      101.6924
+     ]
+    ],
+    [
+     "sock CML-B0:floor",
+     [
+      -42.3406,
+      11.8151,
+      -101.6924
+     ]
+    ],
+    [
+     "sock CML-B1",
+     [
+      -11.8476,
+      1.7086,
+      -1.9825
+     ]
+    ],
+    [
+     "sock CML-B1:mouth",
+     [
+      -45.7555,
+      -0.4411,
+      10.1086
+     ]
+    ],
+    [
+     "sock CML-B1:floor",
+     [
+      45.7555,
+      0.4411,
+      -10.1086
+     ]
+    ]
+   ],
+   "accel": null
+  },
+  {
+   "name": "handling 50 N at the middle of CML-B0 along its -z [x1, limit 1]",
+   "cls": "misuse",
+   "support": "default",
+   "score": 114.1,
+   "pieces": [
+    [
+     "sock CML-B0",
+     [
+      -39.2119,
+      0.9285,
+      -8.9417
+     ]
+    ],
+    [
+     "sock CML-B0:mouth",
+     [
+      -42.3406,
+      11.8151,
+      -101.6924
+     ]
+    ],
+    [
+     "sock CML-B0:floor",
+     [
+      42.3406,
+      -11.8151,
+      101.6924
+     ]
+    ],
+    [
+     "sock CML-B1",
+     [
+      11.8476,
+      -1.7086,
+      1.9825
+     ]
+    ],
+    [
+     "sock CML-B1:mouth",
+     [
+      45.7555,
+      0.4411,
+      -10.1086
+     ]
+    ],
+    [
+     "sock CML-B1:floor",
+     [
+      -45.7555,
+      -0.4411,
+      10.1086
+     ]
+    ]
+   ],
+   "accel": null
+  },
+  {
+   "name": "handling 50 N at the middle of CML-B0 along its +y [x1, limit 1]",
+   "cls": "misuse",
+   "support": "default",
+   "score": 101.0,
+   "pieces": [
+    [
+     "sock CML-B0",
+     [
+      39.1037,
+      20.7894,
+      -16.8117
+     ]
+    ],
+    [
+     "sock CML-B0:mouth",
+     [
+      -3.4189,
+      79.8544,
+      -9.7091
+     ]
+    ],
+    [
+     "sock CML-B0:floor",
+     [
+      3.4189,
+      -79.8544,
+      9.7091
+     ]
+    ],
+    [
+     "sock CML-B1",
+     [
+      12.1181,
+      -20.4543,
+      32.5071
+     ]
+    ],
+    [
+     "sock CML-B1:mouth",
+     [
+      19.0706,
+      -15.8311,
+      -11.642
+     ]
+    ],
+    [
+     "sock CML-B1:floor",
+     [
+      -19.0706,
+      15.8311,
+      11.642
+     ]
+    ]
+   ],
+   "accel": null
+  },
+  {
+   "name": "handling 50 N at the middle of CML-B0 along its -y [x1, limit 1]",
+   "cls": "misuse",
+   "support": "default",
+   "score": 101.0,
+   "pieces": [
+    [
+     "sock CML-B0",
+     [
+      -39.1037,
+      -20.7894,
+      16.8117
+     ]
+    ],
+    [
+     "sock CML-B0:mouth",
+     [
+      3.4189,
+      -79.8544,
+      9.7091
+     ]
+    ],
+    [
+     "sock CML-B0:floor",
+     [
+      -3.4189,
+      79.8544,
+      -9.7091
+     ]
+    ],
+    [
+     "sock CML-B1",
+     [
+      -12.1181,
+      20.4543,
+      -32.5071
+     ]
+    ],
+    [
+     "sock CML-B1:mouth",
+     [
+      -19.0706,
+      15.8311,
+      11.642
+     ]
+    ],
+    [
+     "sock CML-B1:floor",
+     [
+      19.0706,
+      -15.8311,
+      -11.642
+     ]
+    ]
+   ],
+   "accel": null
+  },
+  {
+   "name": "handling 50 N at node CML along +z [x1, limit 1]",
+   "cls": "misuse",
+   "support": "default",
+   "score": 63.7,
+   "pieces": [
+    [
+     "sock CML-B0",
+     [
+      58.1799,
+      -0.5137,
+      -24.3312
+     ]
+    ],
+    [
+     "sock CML-B0:mouth",
+     [
+      -0.2421,
+      -0.3138,
+      -0.5743
+     ]
+    ],
+    [
+     "sock CML-B0:floor",
+     [
+      0.2421,
+      0.3138,
+      0.5743
+     ]
+    ],
+    [
+     "sock CML-B1",
+     [
+      -1.7242,
+      3.0233,
+      -7.7755
+     ]
+    ],
+    [
+     "sock CML-B1:mouth",
+     [
+      -0.0329,
+      -0.531,
+      -0.2389
+     ]
+    ],
+    [
+     "sock CML-B1:floor",
+     [
+      0.0329,
+      0.531,
+      0.2389
+     ]
+    ],
+    [
+     "hand CML",
+     [
+      0.0,
+      0.0,
+      50.0
+     ]
+    ]
+   ],
+   "accel": null
+  },
+  {
+   "name": "handling 50 N at node CML along -z [x1, limit 1]",
+   "cls": "misuse",
+   "support": "default",
+   "score": 63.7,
+   "pieces": [
+    [
+     "sock CML-B0",
+     [
+      -58.1799,
+      0.5137,
+      24.3312
+     ]
+    ],
+    [
+     "sock CML-B0:mouth",
+     [
+      0.2421,
+      0.3138,
+      0.5743
+     ]
+    ],
+    [
+     "sock CML-B0:floor",
+     [
+      -0.2421,
+      -0.3138,
+      -0.5743
+     ]
+    ],
+    [
+     "sock CML-B1",
+     [
+      1.7242,
+      -3.0233,
+      7.7755
+     ]
+    ],
+    [
+     "sock CML-B1:mouth",
+     [
+      0.0329,
+      0.531,
+      0.2389
+     ]
+    ],
+    [
+     "sock CML-B1:floor",
+     [
+      -0.0329,
+      -0.531,
+      -0.2389
+     ]
+    ],
+    [
+     "hand CML",
+     [
+      0.0,
+      0.0,
+      -50.0
+     ]
+    ]
+   ],
+   "accel": null
+  },
+  {
+   "name": "handling 50 N at the middle of CML-B1 along its +z [x1, limit 1]",
+   "cls": "misuse",
+   "support": "default",
+   "score": 58.5,
+   "pieces": [
+    [
+     "sock CML-B0",
+     [
+      46.4355,
+      -1.0011,
+      -18.872
+     ]
+    ],
+    [
+     "sock CML-B0:mouth",
+     [
+      2.7558,
+      -9.5086,
+      6.7846
+     ]
+    ],
+    [
+     "sock CML-B0:floor",
+     [
+      -2.7558,
+      9.5086,
+      -6.7846
+     ]
+    ],
+    [
+     "sock CML-B1",
+     [
+      -3.2391,
+      3.1595,
+      32.825
+     ]
+    ],
+    [
+     "sock CML-B1:mouth",
+     [
+      -7.7885,
+      5.3413,
+      4.2331
+     ]
+    ],
+    [
+     "sock CML-B1:floor",
+     [
+      7.7885,
+      -5.3413,
+      -4.2331
+     ]
+    ]
+   ],
+   "accel": null
+  },
+  {
+   "name": "handling 50 N at the middle of CML-B1 along its -z [x1, limit 1]",
+   "cls": "misuse",
+   "support": "default",
+   "score": 58.5,
+   "pieces": [
+    [
+     "sock CML-B0",
+     [
+      -46.4355,
+      1.0011,
+      18.872
+     ]
+    ],
+    [
+     "sock CML-B0:mouth",
+     [
+      -2.7558,
+      9.5086,
+      -6.7846
+     ]
+    ],
+    [
+     "sock CML-B0:floor",
+     [
+      2.7558,
+      -9.5086,
+      6.7846
+     ]
+    ],
+    [
+     "sock CML-B1",
+     [
+      3.2391,
+      -3.1595,
+      -32.825
+     ]
+    ],
+    [
+     "sock CML-B1:mouth",
+     [
+      7.7885,
+      -5.3413,
+      -4.2331
+     ]
+    ],
+    [
+     "sock CML-B1:floor",
+     [
+      -7.7885,
+      5.3413,
+      4.2331
+     ]
+    ]
+   ],
+   "accel": null
+  },
+  {
+   "name": "handling 50 N at node CML along +x [x1, limit 1]",
+   "cls": "misuse",
+   "support": "default",
+   "score": 50.0,
+   "pieces": [
+    [
+     "sock CML-B0",
+     [
+      -24.2112,
+      0.1975,
+      10.1009
+     ]
+    ],
+    [
+     "sock CML-B0:mouth",
+     [
+      0.0199,
+      0.0679,
+      0.0465
+     ]
+    ],
+    [
+     "sock CML-B0:floor",
+     [
+      -0.0199,
+      -0.0679,
+      -0.0465
+     ]
+    ],
+    [
+     "sock CML-B1",
+     [
+      -0.5581,
+      0.8905,
+      -2.1001
+     ]
+    ],
+    [
+     "sock CML-B1:mouth",
+     [
+      -0.2026,
+      -0.1234,
+      -0.0116
+     ]
+    ],
+    [
+     "sock CML-B1:floor",
+     [
+      0.2026,
+      0.1234,
+      0.0116
+     ]
+    ],
+    [
+     "hand CML",
+     [
+      50.0,
+      0.0,
+      0.0
+     ]
+    ]
+   ],
+   "accel": null
+  },
+  {
+   "name": "handling 50 N at node CML along -x [x1, limit 1]",
+   "cls": "misuse",
+   "support": "default",
+   "score": 50.0,
+   "pieces": [
+    [
+     "sock CML-B0",
+     [
+      24.2112,
+      -0.1975,
+      -10.1009
+     ]
+    ],
+    [
+     "sock CML-B0:mouth",
+     [
+      -0.0199,
+      -0.0679,
+      -0.0465
+     ]
+    ],
+    [
+     "sock CML-B0:floor",
+     [
+      0.0199,
+      0.0679,
+      0.0465
+     ]
+    ],
+    [
+     "sock CML-B1",
+     [
+      0.5581,
+      -0.8905,
+      2.1001
+     ]
+    ],
+    [
+     "sock CML-B1:mouth",
+     [
+      0.2026,
+      0.1234,
+      0.0116
+     ]
+    ],
+    [
+     "sock CML-B1:floor",
+     [
+      -0.2026,
+      -0.1234,
+      -0.0116
+     ]
+    ],
+    [
+     "hand CML",
+     [
+      -50.0,
+      0.0,
+      0.0
+     ]
+    ]
+   ],
+   "accel": null
+  },
+  {
+   "name": "handling 50 N at the middle of CML-B1 along its +y [x1, limit 1]",
+   "cls": "misuse",
+   "support": "default",
+   "score": 40.9,
+   "pieces": [
+    [
+     "sock CML-B0",
+     [
+      -7.7172,
+      -0.2399,
+      4.1914
+     ]
+    ],
+    [
+     "sock CML-B0:mouth",
+     [
+      5.3699,
+      -4.8863,
+      12.9615
+     ]
+    ],
+    [
+     "sock CML-B0:floor",
+     [
+      -5.3699,
+      4.8863,
+      -12.9615
+     ]
+    ],
+    [
+     "sock CML-B1",
+     [
+      -22.5823,
+      -1.5063,
+      -13.226
+     ]
+    ],
+    [
+     "sock CML-B1:mouth",
+     [
+      -16.4865,
+      -3.5303,
+      2.0784
+     ]
+    ],
+    [
+     "sock CML-B1:floor",
+     [
+      16.4865,
+      3.5303,
+      -2.0784
+     ]
+    ]
+   ],
+   "accel": null
+  },
+  {
+   "name": "handling 50 N at the middle of CML-B1 along its -y [x1, limit 1]",
+   "cls": "misuse",
+   "support": "default",
+   "score": 40.9,
+   "pieces": [
+    [
+     "sock CML-B0",
+     [
+      7.7172,
+      0.2399,
+      -4.1914
+     ]
+    ],
+    [
+     "sock CML-B0:mouth",
+     [
+      -5.3699,
+      4.8863,
+      -12.9615
+     ]
+    ],
+    [
+     "sock CML-B0:floor",
+     [
+      5.3699,
+      -4.8863,
+      12.9615
+     ]
+    ],
+    [
+     "sock CML-B1",
+     [
+      22.5823,
+      1.5063,
+      13.226
+     ]
+    ],
+    [
+     "sock CML-B1:mouth",
+     [
+      16.4865,
+      3.5303,
+      -2.0784
+     ]
+    ],
+    [
+     "sock CML-B1:floor",
+     [
+      -16.4865,
+      -3.5303,
+      2.0784
+     ]
+    ]
+   ],
+   "accel": null
+  },
+  {
+   "name": "handling 50 N at the middle of B1-B2 along its +z [x1, limit 1]",
+   "cls": "misuse",
+   "support": "default",
+   "score": 15.1,
+   "pieces": [
+    [
+     "sock CML-B0",
+     [
+      -1.0645,
+      0.3978,
+      0.3735
+     ]
+    ],
+    [
+     "sock CML-B0:mouth",
+     [
+      -0.1095,
+      6.2564,
+      -0.3811
+     ]
+    ],
+    [
+     "sock CML-B0:floor",
+     [
+      0.1095,
+      -6.2564,
+      0.3811
+     ]
+    ],
+    [
+     "sock CML-B1",
+     [
+      6.217,
+      0.0194,
+      -0.2501
+     ]
+    ],
+    [
+     "sock CML-B1:mouth",
+     [
+      10.3446,
+      0.4203,
+      -2.1367
+     ]
+    ],
+    [
+     "sock CML-B1:floor",
+     [
+      -10.3446,
+      -0.4203,
+      2.1367
+     ]
+    ]
+   ],
+   "accel": null
+  },
+  {
+   "name": "handling 50 N at the middle of B1-B2 along its -z [x1, limit 1]",
+   "cls": "misuse",
+   "support": "default",
+   "score": 15.1,
+   "pieces": [
+    [
+     "sock CML-B0",
+     [
+      1.0645,
+      -0.3978,
+      -0.3735
+     ]
+    ],
+    [
+     "sock CML-B0:mouth",
+     [
+      0.1095,
+      -6.2564,
+      0.3811
+     ]
+    ],
+    [
+     "sock CML-B0:floor",
+     [
+      -0.1095,
+      6.2564,
+      -0.3811
+     ]
+    ],
+    [
+     "sock CML-B1",
+     [
+      -6.217,
+      -0.0194,
+      0.2501
+     ]
+    ],
+    [
+     "sock CML-B1:mouth",
+     [
+      -10.3446,
+      -0.4203,
+      2.1367
+     ]
+    ],
+    [
+     "sock CML-B1:floor",
+     [
+      10.3446,
+      0.4203,
+      -2.1367
+     ]
+    ]
+   ],
+   "accel": null
+  },
+  {
+   "name": "handling 50 N at the middle of B0-B1 along its +z [x1, limit 1]",
+   "cls": "misuse",
+   "support": "default",
+   "score": 13.2,
+   "pieces": [
+    [
+     "sock CML-B0",
+     [
+      5.8183,
+      -0.2462,
+      -1.1024
+     ]
+    ],
+    [
+     "sock CML-B0:mouth",
+     [
+      3.7618,
+      -4.7416,
+      9.1051
+     ]
+    ],
+    [
+     "sock CML-B0:floor",
+     [
+      -3.7618,
+      4.7416,
+      -9.1051
+     ]
+    ],
+    [
+     "sock CML-B1",
+     [
+      -4.8742,
+      0.1277,
+      1.4914
+     ]
+    ],
+    [
+     "sock CML-B1:mouth",
+     [
+      -7.8336,
+      -0.3974,
+      1.5813
+     ]
+    ],
+    [
+     "sock CML-B1:floor",
+     [
+      7.8336,
+      0.3974,
+      -1.5813
+     ]
+    ]
+   ],
+   "accel": null
+  },
+  {
+   "name": "handling 50 N at the middle of B0-B1 along its -z [x1, limit 1]",
+   "cls": "misuse",
+   "support": "default",
+   "score": 13.2,
+   "pieces": [
+    [
+     "sock CML-B0",
+     [
+      -5.8183,
+      0.2462,
+      1.1024
+     ]
+    ],
+    [
+     "sock CML-B0:mouth",
+     [
+      -3.7618,
+      4.7416,
+      -9.1051
+     ]
+    ],
+    [
+     "sock CML-B0:floor",
+     [
+      3.7618,
+      -4.7416,
+      9.1051
+     ]
+    ],
+    [
+     "sock CML-B1",
+     [
+      4.8742,
+      -0.1277,
+      -1.4914
+     ]
+    ],
+    [
+     "sock CML-B1:mouth",
+     [
+      7.8336,
+      0.3974,
+      -1.5813
+     ]
+    ],
+    [
+     "sock CML-B1:floor",
+     [
+      -7.8336,
+      -0.3974,
+      1.5813
+     ]
+    ]
+   ],
+   "accel": null
+  },
+  {
+   "name": "handling 50 N at the middle of B1-T2 along its +z [x1, limit 1]",
+   "cls": "misuse",
+   "support": "default",
+   "score": 10.1,
+   "pieces": [
+    [
+     "sock CML-B0",
+     [
+      -4.1025,
+      0.355,
+      1.2898
+     ]
+    ],
+    [
+     "sock CML-B0:mouth",
+     [
+      -2.0298,
+      5.2001,
+      -4.963
+     ]
+    ],
+    [
+     "sock CML-B0:floor",
+     [
+      2.0298,
+      -5.2001,
+      4.963
+     ]
+    ],
+    [
+     "sock CML-B1",
+     [
+      5.2899,
+      -0.0559,
+      -0.9562
+     ]
+    ],
+    [
+     "sock CML-B1:mouth",
+     [
+      6.2315,
+      0.5001,
+      -1.1726
+     ]
+    ],
+    [
+     "sock CML-B1:floor",
+     [
+      -6.2315,
+      -0.5001,
+      1.1726
+     ]
+    ]
+   ],
+   "accel": null
+  },
+  {
+   "name": "handling 50 N at the middle of B1-T2 along its -z [x1, limit 1]",
+   "cls": "misuse",
+   "support": "default",
+   "score": 10.1,
+   "pieces": [
+    [
+     "sock CML-B0",
+     [
+      4.1025,
+      -0.355,
+      -1.2898
+     ]
+    ],
+    [
+     "sock CML-B0:mouth",
+     [
+      2.0298,
+      -5.2001,
+      4.963
+     ]
+    ],
+    [
+     "sock CML-B0:floor",
+     [
+      -2.0298,
+      5.2001,
+      -4.963
+     ]
+    ],
+    [
+     "sock CML-B1",
+     [
+      -5.2899,
+      0.0559,
+      0.9562
+     ]
+    ],
+    [
+     "sock CML-B1:mouth",
+     [
+      -6.2315,
+      -0.5001,
+      1.1726
+     ]
+    ],
+    [
+     "sock CML-B1:floor",
+     [
+      6.2315,
+      0.5001,
+      -1.1726
+     ]
+    ]
+   ],
+   "accel": null
+  },
+  {
+   "name": "handling 50 N at the middle of T1-B1 along its +z [x1, limit 1]",
+   "cls": "misuse",
+   "support": "default",
+   "score": 10.0,
+   "pieces": [
+    [
+     "sock CML-B0",
+     [
+      3.1995,
+      -0.4327,
+      -1.1589
+     ]
+    ],
+    [
+     "sock CML-B0:mouth",
+     [
+      1.3002,
+      -5.92,
+      3.2281
+     ]
+    ],
+    [
+     "sock CML-B0:floor",
+     [
+      -1.3002,
+      5.92,
+      -3.2281
+     ]
+    ],
+    [
+     "sock CML-B1",
+     [
+      -5.3079,
+      0.2043,
+      0.7493
+     ]
+    ],
+    [
+     "sock CML-B1:mouth",
+     [
+      -6.2242,
+      -0.1899,
+      1.3148
+     ]
+    ],
+    [
+     "sock CML-B1:floor",
+     [
+      6.2242,
+      0.1899,
+      -1.3148
+     ]
+    ]
+   ],
+   "accel": null
+  },
+  {
+   "name": "handling 50 N at the middle of T1-B1 along its -z [x1, limit 1]",
+   "cls": "misuse",
+   "support": "default",
+   "score": 10.0,
+   "pieces": [
+    [
+     "sock CML-B0",
+     [
+      -3.1995,
+      0.4327,
+      1.1589
+     ]
+    ],
+    [
+     "sock CML-B0:mouth",
+     [
+      -1.3002,
+      5.92,
+      -3.2281
+     ]
+    ],
+    [
+     "sock CML-B0:floor",
+     [
+      1.3002,
+      -5.92,
+      3.2281
+     ]
+    ],
+    [
+     "sock CML-B1",
+     [
+      5.3079,
+      -0.2043,
+      -0.7493
+     ]
+    ],
+    [
+     "sock CML-B1:mouth",
+     [
+      6.2242,
+      0.1899,
+      -1.3148
+     ]
+    ],
+    [
+     "sock CML-B1:floor",
+     [
+      -6.2242,
+      -0.1899,
+      1.3148
+     ]
+    ]
+   ],
+   "accel": null
+  },
+  {
+   "name": "handling 50 N at the middle of B2-T3 along its +y [x1, limit 1]",
+   "cls": "misuse",
+   "support": "default",
+   "score": 8.6,
+   "pieces": [
+    [
+     "sock CML-B0",
+     [
+      -1.0488,
+      -0.0171,
+      0.2533
+     ]
+    ],
+    [
+     "sock CML-B0:mouth",
+     [
+      -1.0339,
+      -0.3656,
+      -2.4709
+     ]
+    ],
+    [
+     "sock CML-B0:floor",
+     [
+      1.0339,
+      0.3656,
+      2.4709
+     ]
+    ],
+    [
+     "sock CML-B1",
+     [
+      -1.1963,
+      -0.3788,
+      0.0968
+     ]
+    ],
+    [
+     "sock CML-B1:mouth",
+     [
+      -4.0717,
+      -1.1575,
+      0.3808
+     ]
+    ],
+    [
+     "sock CML-B1:floor",
+     [
+      4.0717,
+      1.1575,
+      -0.3808
+     ]
+    ]
+   ],
+   "accel": null
+  },
+  {
+   "name": "handling 50 N at the middle of B2-T3 along its -y [x1, limit 1]",
+   "cls": "misuse",
+   "support": "default",
+   "score": 8.6,
+   "pieces": [
+    [
+     "sock CML-B0",
+     [
+      1.0488,
+      0.0171,
+      -0.2533
+     ]
+    ],
+    [
+     "sock CML-B0:mouth",
+     [
+      1.0339,
+      0.3656,
+      2.4709
+     ]
+    ],
+    [
+     "sock CML-B0:floor",
+     [
+      -1.0339,
+      -0.3656,
+      -2.4709
+     ]
+    ],
+    [
+     "sock CML-B1",
+     [
+      1.1963,
+      0.3788,
+      -0.0968
+     ]
+    ],
+    [
+     "sock CML-B1:mouth",
+     [
+      4.0717,
+      1.1575,
+      -0.3808
+     ]
+    ],
+    [
+     "sock CML-B1:floor",
+     [
+      -4.0717,
+      -1.1575,
+      0.3808
+     ]
+    ]
+   ],
+   "accel": null
+  },
+  {
+   "name": "handling 50 N at the middle of B1-CS+ along its +z [x1, limit 1]",
+   "cls": "misuse",
+   "support": "default",
+   "score": 8.6,
+   "pieces": [
+    [
+     "sock CML-B0",
+     [
+      6.0186,
+      -0.0969,
+      -2.4714
+     ]
+    ],
+    [
+     "sock CML-B0:mouth",
+     [
+      0.1939,
+      -0.7332,
+      0.4786
+     ]
+    ],
+    [
+     "sock CML-B0:floor",
+     [
+      -0.1939,
+      0.7332,
+      -0.4786
+     ]
+    ],
+    [
+     "sock CML-B1",
+     [
+      0.8196,
+      0.5036,
+      4.6323
+     ]
+    ],
+    [
+     "sock CML-B1:mouth",
+     [
+      -0.0188,
+      1.3663,
+      0.638
+     ]
+    ],
+    [
+     "sock CML-B1:floor",
+     [
+      0.0188,
+      -1.3663,
+      -0.638
+     ]
+    ]
+   ],
+   "accel": null
+  },
+  {
+   "name": "handling 50 N at the middle of B1-CS+ along its -z [x1, limit 1]",
+   "cls": "misuse",
+   "support": "default",
+   "score": 8.6,
+   "pieces": [
+    [
+     "sock CML-B0",
+     [
+      -6.0186,
+      0.0969,
+      2.4714
+     ]
+    ],
+    [
+     "sock CML-B0:mouth",
+     [
+      -0.1939,
+      0.7332,
+      -0.4786
+     ]
+    ],
+    [
+     "sock CML-B0:floor",
+     [
+      0.1939,
+      -0.7332,
+      0.4786
+     ]
+    ],
+    [
+     "sock CML-B1",
+     [
+      -0.8196,
+      -0.5036,
+      -4.6323
+     ]
+    ],
+    [
+     "sock CML-B1:mouth",
+     [
+      0.0188,
+      -1.3663,
+      -0.638
+     ]
+    ],
+    [
+     "sock CML-B1:floor",
+     [
+      -0.0188,
+      1.3663,
+      0.638
+     ]
+    ]
+   ],
+   "accel": null
+  },
+  {
+   "name": "handling 50 N at the middle of T2-B2 along its +y [x1, limit 1]",
+   "cls": "misuse",
+   "support": "default",
+   "score": 8.3,
+   "pieces": [
+    [
+     "sock CML-B0",
+     [
+      1.7089,
+      0.1154,
+      -0.46
+     ]
+    ],
+    [
+     "sock CML-B0:mouth",
+     [
+      1.3953,
+      2.0191,
+      3.3055
+     ]
+    ],
+    [
+     "sock CML-B0:floor",
+     [
+      -1.3953,
+      -2.0191,
+      -3.3055
+     ]
+    ],
+    [
+     "sock CML-B1",
+     [
+      0.6988,
+      -0.2947,
+      0.1697
+     ]
+    ],
+    [
+     "sock CML-B1:mouth",
+     [
+      2.7555,
+      -0.727,
+      -0.9583
+     ]
+    ],
+    [
+     "sock CML-B1:floor",
+     [
+      -2.7555,
+      0.727,
+      0.9583
+     ]
+    ]
+   ],
+   "accel": null
+  },
+  {
+   "name": "handling 50 N at the middle of T2-B2 along its -y [x1, limit 1]",
+   "cls": "misuse",
+   "support": "default",
+   "score": 8.3,
+   "pieces": [
+    [
+     "sock CML-B0",
+     [
+      -1.7089,
+      -0.1154,
+      0.46
+     ]
+    ],
+    [
+     "sock CML-B0:mouth",
+     [
+      -1.3953,
+      -2.0191,
+      -3.3055
+     ]
+    ],
+    [
+     "sock CML-B0:floor",
+     [
+      1.3953,
+      2.0191,
+      3.3055
+     ]
+    ],
+    [
+     "sock CML-B1",
+     [
+      -0.6988,
+      0.2947,
+      -0.1697
+     ]
+    ],
+    [
+     "sock CML-B1:mouth",
+     [
+      -2.7555,
+      0.727,
+      0.9583
+     ]
+    ],
+    [
+     "sock CML-B1:floor",
+     [
+      2.7555,
+      -0.727,
+      -0.9583
+     ]
+    ]
+   ],
+   "accel": null
+  },
+  {
+   "name": "handling 50 N at the middle of B2-B3 along its +y [x1, limit 1]",
+   "cls": "misuse",
+   "support": "default",
+   "score": 8.3,
+   "pieces": [
+    [
+     "sock CML-B0",
+     [
+      0.902,
+      0.2879,
+      -0.3006
+     ]
+    ],
+    [
+     "sock CML-B0:mouth",
+     [
+      0.5152,
+      4.7418,
+      1.1447
+     ]
+    ],
+    [
+     "sock CML-B0:floor",
+     [
+      -0.5152,
+      -4.7418,
+      -1.1447
+     ]
+    ],
+    [
+     "sock CML-B1",
+     [
+      -0.2631,
+      -1.5253,
+      0.4632
+     ]
+    ],
+    [
+     "sock CML-B1:mouth",
+     [
+      -1.7777,
+      -4.0928,
+      -1.4978
+     ]
+    ],
+    [
+     "sock CML-B1:floor",
+     [
+      1.7777,
+      4.0928,
+      1.4978
+     ]
+    ]
+   ],
+   "accel": null
+  },
+  {
+   "name": "handling 50 N at the middle of B2-B3 along its -y [x1, limit 1]",
+   "cls": "misuse",
+   "support": "default",
+   "score": 8.3,
+   "pieces": [
+    [
+     "sock CML-B0",
+     [
+      -0.902,
+      -0.2879,
+      0.3006
+     ]
+    ],
+    [
+     "sock CML-B0:mouth",
+     [
+      -0.5152,
+      -4.7418,
+      -1.1447
+     ]
+    ],
+    [
+     "sock CML-B0:floor",
+     [
+      0.5152,
+      4.7418,
+      1.1447
+     ]
+    ],
+    [
+     "sock CML-B1",
+     [
+      0.2631,
+      1.5253,
+      -0.4632
+     ]
+    ],
+    [
+     "sock CML-B1:mouth",
+     [
+      1.7777,
+      4.0928,
+      1.4978
+     ]
+    ],
+    [
+     "sock CML-B1:floor",
+     [
+      -1.7777,
+      -4.0928,
+      -1.4978
+     ]
+    ]
+   ],
+   "accel": null
+  },
+  {
+   "name": "handling 50 N at the middle of P1-B2 along its +y [x1, limit 1]",
+   "cls": "misuse",
+   "support": "default",
+   "score": 7.7,
+   "pieces": [
+    [
+     "sock CML-B0",
+     [
+      0.0974,
+      -0.2122,
+      -0.0043
+     ]
+    ],
+    [
+     "sock CML-B0:mouth",
+     [
+      0.0468,
+      -3.5853,
+      0.1803
+     ]
+    ],
+    [
+     "sock CML-B0:floor",
+     [
+      -0.0468,
+      3.5853,
+      -0.1803
+     ]
+    ],
+    [
+     "sock CML-B1",
+     [
+      0.8488,
+      1.3036,
+      -0.0805
+     ]
+    ],
+    [
+     "sock CML-B1:mouth",
+     [
+      3.1034,
+      3.0837,
+      0.7309
+     ]
+    ],
+    [
+     "sock CML-B1:floor",
+     [
+      -3.1034,
+      -3.0837,
+      -0.7309
+     ]
+    ]
+   ],
+   "accel": null
+  },
+  {
+   "name": "handling 50 N at the middle of P1-B2 along its -y [x1, limit 1]",
+   "cls": "misuse",
+   "support": "default",
+   "score": 7.7,
+   "pieces": [
+    [
+     "sock CML-B0",
+     [
+      -0.0974,
+      0.2122,
+      0.0043
+     ]
+    ],
+    [
+     "sock CML-B0:mouth",
+     [
+      -0.0468,
+      3.5853,
+      -0.1803
+     ]
+    ],
+    [
+     "sock CML-B0:floor",
+     [
+      0.0468,
+      -3.5853,
+      0.1803
+     ]
+    ],
+    [
+     "sock CML-B1",
+     [
+      -0.8488,
+      -1.3036,
+      0.0805
+     ]
+    ],
+    [
+     "sock CML-B1:mouth",
+     [
+      -3.1034,
+      -3.0837,
+      -0.7309
+     ]
+    ],
+    [
+     "sock CML-B1:floor",
+     [
+      3.1034,
+      3.0837,
+      0.7309
+     ]
+    ]
+   ],
+   "accel": null
+  },
+  {
+   "name": "handling 50 N at the middle of B1-B2 along its +y [x1, limit 1]",
+   "cls": "misuse",
+   "support": "default",
+   "score": 7.7,
+   "pieces": [
+    [
+     "sock CML-B0",
+     [
+      -0.6386,
+      -0.4396,
+      0.097
+     ]
+    ],
+    [
+     "sock CML-B0:mouth",
+     [
+      -1.1125,
+      -7.2503,
+      -2.5285
+     ]
+    ],
+    [
+     "sock CML-B0:floor",
+     [
+      1.1125,
+      7.2503,
+      2.5285
+     ]
+    ],
+    [
+     "sock CML-B1",
+     [
+      0.7525,
+      1.6856,
+      -0.0576
+     ]
+    ],
+    [
+     "sock CML-B1:mouth",
+     [
+      2.2674,
+      4.1971,
+      1.4358
+     ]
+    ],
+    [
+     "sock CML-B1:floor",
+     [
+      -2.2674,
+      -4.1971,
+      -1.4358
+     ]
+    ]
+   ],
+   "accel": null
+  },
+  {
+   "name": "handling 50 N at the middle of B1-B2 along its -y [x1, limit 1]",
+   "cls": "misuse",
+   "support": "default",
+   "score": 7.7,
+   "pieces": [
+    [
+     "sock CML-B0",
+     [
+      0.6386,
+      0.4396,
+      -0.097
+     ]
+    ],
+    [
+     "sock CML-B0:mouth",
+     [
+      1.1125,
+      7.2503,
+      2.5285
+     ]
+    ],
+    [
+     "sock CML-B0:floor",
+     [
+      -1.1125,
+      -7.2503,
+      -2.5285
+     ]
+    ],
+    [
+     "sock CML-B1",
+     [
+      -0.7525,
+      -1.6856,
+      0.0576
+     ]
+    ],
+    [
+     "sock CML-B1:mouth",
+     [
+      -2.2674,
+      -4.1971,
+      -1.4358
+     ]
+    ],
+    [
+     "sock CML-B1:floor",
+     [
+      2.2674,
+      4.1971,
+      1.4358
+     ]
+    ]
+   ],
+   "accel": null
+  },
+  {
+   "name": "handling 50 N at the middle of T1-B1 along its +y [x1, limit 1]",
+   "cls": "misuse",
+   "support": "default",
+   "score": 6.9,
+   "pieces": [
+    [
+     "sock CML-B0",
+     [
+      -4.6265,
+      0.1556,
+      1.9796
+     ]
+    ],
+    [
+     "sock CML-B0:mouth",
+     [
+      0.3842,
+      2.3712,
+      0.8758
+     ]
+    ],
+    [
+     "sock CML-B0:floor",
+     [
+      -0.3842,
+      -2.3712,
+      -0.8758
+     ]
+    ],
+    [
+     "sock CML-B1",
+     [
+      -1.1668,
+      -0.4564,
+      -3.7678
+     ]
+    ],
+    [
+     "sock CML-B1:mouth",
+     [
+      -0.5929,
+      -1.1193,
+      -0.3856
+     ]
+    ],
+    [
+     "sock CML-B1:floor",
+     [
+      0.5929,
+      1.1193,
+      0.3856
+     ]
+    ]
+   ],
+   "accel": null
+  },
+  {
+   "name": "handling 50 N at the middle of T1-B1 along its -y [x1, limit 1]",
+   "cls": "misuse",
+   "support": "default",
+   "score": 6.9,
+   "pieces": [
+    [
+     "sock CML-B0",
+     [
+      4.6265,
+      -0.1556,
+      -1.9796
+     ]
+    ],
+    [
+     "sock CML-B0:mouth",
+     [
+      -0.3842,
+      -2.3712,
+      -0.8758
+     ]
+    ],
+    [
+     "sock CML-B0:floor",
+     [
+      0.3842,
+      2.3712,
+      0.8758
+     ]
+    ],
+    [
+     "sock CML-B1",
+     [
+      1.1668,
+      0.4564,
+      3.7678
+     ]
+    ],
+    [
+     "sock CML-B1:mouth",
+     [
+      0.5929,
+      1.1193,
+      0.3856
+     ]
+    ],
+    [
+     "sock CML-B1:floor",
+     [
+      -0.5929,
+      -1.1193,
+      -0.3856
+     ]
+    ]
+   ],
+   "accel": null
+  },
+  {
+   "name": "thrust 13 N on every pod, the climb's inertia [x2, limit 0.5]",
+   "cls": "flight",
+   "support": "default",
+   "score": 2.2,
+   "pieces": [
+    [
+     "sock CML-B0",
+     [
+      -1.961,
+      0.0096,
+      0.8198
+     ]
+    ],
+    [
+     "sock CML-B0:mouth",
+     [
+      -0.0019,
+      -0.0616,
+      -0.0034
+     ]
+    ],
+    [
+     "sock CML-B0:floor",
+     [
+      0.0019,
+      0.0616,
+      0.0034
+     ]
+    ],
+    [
+     "sock CML-B1",
+     [
+      0.0502,
+      -0.0846,
+      0.166
+     ]
+    ],
+    [
+     "sock CML-B1:mouth",
+     [
+      0.0344,
+      0.0197,
+      0.0014
+     ]
+    ],
+    [
+     "sock CML-B1:floor",
+     [
+      -0.0344,
+      -0.0197,
+      -0.0014
+     ]
+    ]
+   ],
+   "accel": null
+  }
+ ],
+ "requirement": {
+  "source": "duet/overseer/req_loads.py (topo_prep --req)",
+  "keep": {
+   "landing": 8,
+   "hit": 3,
+   "handling": 3,
+   "thrust": 1
+  },
+  "all_hand": 40,
+  "n_cases_part": 602,
+  "tau_MPa": 6.0,
+  "sf": 1.1,
+  "gated": [
+   "landing",
+   "hit",
+   "handling",
+   "thrust"
+  ],
+  "recorded_only": [
+   "hit_z: the 1.5 m/s wall hits along +-z (the coordinator 5 Dec, DEFAULT)"
+  ]
+ },
+ "req_sockets": [
+  {
+   "socket": "sock CML-B0",
+   "rod_d_mm": 3.0,
+   "depth_mm": 13.5,
+   "pull_N": 122.6,
+   "pull_case": "handling 50 N at node CML along +y",
+   "moment_Nmm": 997.1,
+   "moment_case": "handling 50 N at the middle of CML-B0 along its +z",
+   "L_pull_mm": 2.38,
+   "pullout_full_depth": 0.177
+  },
+  {
+   "socket": "sock CML-B1",
+   "rod_d_mm": 3.0,
+   "depth_mm": 22.5,
+   "pull_N": 101.4,
+   "pull_case": "handling 50 N at node CML along -y",
+   "moment_Nmm": 919.3,
+   "moment_case": "handling 50 N at the middle of CML-B2 along its +z",
+   "L_pull_mm": 1.97,
+   "pullout_full_depth": 0.088
+  },
+  {
+   "socket": "sock CML-B2",
+   "rod_d_mm": 3.0,
+   "depth_mm": 13.5,
+   "pull_N": 139.9,
+   "pull_case": "handling 50 N at node CML along +y",
+   "moment_Nmm": 1413.8,
+   "moment_case": "handling 50 N at the middle of CML-B2 along its +z",
+   "L_pull_mm": 2.72,
+   "pullout_full_depth": 0.202
+  }
+ ],
+ "orig_mm3": 11760.5,
+ "h": 1.55
+}

@@ -1,0 +1,113 @@
+{
+ "source": "duet/overseer/overseer_duet.assembly.json",
+ "removed_this_pass": {
+  "domes": [
+   "T1",
+   "T2",
+   "T5",
+   "T6"
+  ],
+  "why": "mid-side top domes: under the sensors' line, no sensor's depth rests on them, the top ring nodes take a ceiling touch (NO_DOME, Spark 3 Dec)"
+ },
+ "top_domes_kept": [
+  "dome T0",
+  "dome T3",
+  "dome T4",
+  "dome T7"
+ ],
+ "dome_g": {
+  "dome T0": 3.48,
+  "dome T3": 3.45,
+  "dome T4": 3.45,
+  "dome T7": 3.48
+ },
+ "variants": {
+  "as built (top domes T0, T3, T4, T7)": {
+   "dropped": [],
+   "grams_saved": 0,
+   "sensor_depth_mm": {
+    "Unitree L2": 3.64,
+    "camera left": 3.49,
+    "camera right": 3.49,
+    "camera rear": 4.13
+   },
+   "cage_first_all": true,
+   "ceiling": {
+    "first": "dome T4",
+    "z": 55.0,
+    "next": "dome T3",
+    "lead_mm": 0.0,
+    "sensor_top_z": 16.2,
+    "sensor_below_ceiling_mm": 38.8
+   }
+  },
+  "no top domes": {
+   "dropped": [
+    "dome T0",
+    "dome T3",
+    "dome T4",
+    "dome T7"
+   ],
+   "grams_saved": 13.9,
+   "sensor_depth_mm": {
+    "Unitree L2": -5.93,
+    "camera left": 0.2,
+    "camera right": 0.2,
+    "camera rear": -3.34
+   },
+   "cage_first_all": false,
+   "ceiling": {
+    "first": "node T4",
+    "z": 42.7,
+    "next": "node T3",
+    "lead_mm": 0.0,
+    "sensor_top_z": 16.2,
+    "sensor_below_ceiling_mm": 26.5
+   }
+  },
+  "nose pair only (T0, T7)": {
+   "dropped": [
+    "dome T3",
+    "dome T4"
+   ],
+   "grams_saved": 6.9,
+   "sensor_depth_mm": {
+    "Unitree L2": 3.64,
+    "camera left": 3.49,
+    "camera right": 3.49,
+    "camera rear": -3.34
+   },
+   "cage_first_all": false,
+   "ceiling": {
+    "first": "dome T7",
+    "z": 55.0,
+    "next": "dome T0",
+    "lead_mm": 0.0,
+    "sensor_top_z": 16.2,
+    "sensor_below_ceiling_mm": 38.8
+   }
+  },
+  "rear pair only (T3, T4)": {
+   "dropped": [
+    "dome T0",
+    "dome T7"
+   ],
+   "grams_saved": 7.0,
+   "sensor_depth_mm": {
+    "Unitree L2": -5.93,
+    "camera left": 0.2,
+    "camera right": 0.2,
+    "camera rear": 4.13
+   },
+   "cage_first_all": false,
+   "ceiling": {
+    "first": "dome T4",
+    "z": 55.0,
+    "next": "dome T3",
+    "lead_mm": 0.0,
+    "sensor_top_z": 16.2,
+    "sensor_below_ceiling_mm": 38.8
+   }
+  }
+ }
+}

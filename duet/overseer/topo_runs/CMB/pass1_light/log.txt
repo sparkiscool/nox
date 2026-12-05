@@ -1,0 +1,198 @@
+CMB: grid (40, 32, 32) h 1.95 = 40,960 cells; design 6,604 (49.0 cm3), drawn 1,616, void 32,740
+  support default: 17 cells, 73 nodes
+gen: drawn part 21818 mm3, interfaces 11982, room 48968, x 0.6 -> 5.9 cm3
+duet overseer topo: CMB pass pass1 h 1.95 gen 5.9 cm3 fmm scipy_edt_fallback factor splu (scipy; pypardiso not installed) setup f03356485730
+drawn part on the same grid and cases: worst 1.92 in landing tilt20 az315 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4: 97.6 cm (moment_j: CMB-KL-) (ok)
+=== CMB: h 1.95, generated 5.9 cm3, min member 3.2 mm, cores 4
+CMB: grid (40, 32, 32) h 1.95 = 40,960 cells; design 6,604 (49.0 cm3), drawn 1,616, void 32,740
+  support default: 17 cells, 73 nodes
+layout: min member 3.20 -> 6.25 mm so members survive the solid gate's 2.0 mm erosion round the drawn bodies
+audit: FAIL drawn_wall: a drawn body has a wall under 2 mm at [-272.0, 5.9, -18.7] after its cuts (1.5 mm by the gate's rule, 9.5 mm3): the gate fails it wherever the engine leaves it exposed, and the cleanup may not cut drawn material (a 2.0 collar wall with 0.5 resin grooves is 1.5 at the grooves). Thicken the wall, shallow the cut, or declare it thin_ok.
+audit: FAIL drawn_wall: a drawn body has a wall under 2 mm at [-272.0, -5.9, -18.7] after its cuts (1.5 mm by the gate's rule, 9.5 mm3): the gate fails it wherever the engine leaves it exposed, and the cleanup may not cut drawn material (a 2.0 collar wall with 0.5 resin grooves is 1.5 at the grooves). Thicken the wall, shallow the cut, or declare it thin_ok.
+CMB: grid (24, 16, 16) h 3.9 = 6,144 cells; design 821 (48.7 cm3), drawn 238, void 5,085
+  support default: 1 cells, 8 nodes
+  load landing tilt20 az315 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4: 97.6 cm (moment_j: CMB-KL-): no cell centre in the region at h 3.9; using the 3 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt20 az315 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4: 97.6 cm (moment_j: CMB-KL-): no cell centre in the region at h 3.9; using the 5 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt20 az0 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4: 72.5 cm (moment_i: HL+-B0): no cell centre in the region at h 3.9; using the 3 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt20 az0 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4: 72.5 cm (moment_i: HL+-B0): no cell centre in the region at h 3.9; using the 5 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt20 az45 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4: 79.1 cm (moment_i: HL+-B0): no cell centre in the region at h 3.9; using the 3 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt20 az45 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4: 79.1 cm (moment_i: HL+-B0): no cell centre in the region at h 3.9; using the 5 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt20 az90 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4: 88.9 cm (spring capacity: velcro pack: up the two stra: no cell centre in the region at h 3.9; using the 3 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt20 az90 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4: 88.9 cm (spring capacity: velcro pack: up the two stra: no cell centre in the region at h 3.9; using the 5 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing one foot XB7 tilt 30: 56.3 cm (spring capacity: velcro pack: up the two strap ): no cell centre in the region at h 3.9; using the 3 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing one foot XB7 tilt 30: 56.3 cm (spring capacity: velcro pack: up the two strap ): no cell centre in the region at h 3.9; using the 5 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing one foot XB1 tilt 30: 40.5 cm (moment_j: B1-CS+): no cell centre in the region at h 3.9; using the 3 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing one foot XB1 tilt 30: 40.5 cm (moment_j: B1-CS+): no cell centre in the region at h 3.9; using the 5 cells it intersects (3 x 3 x 3 samples per cell)
+  load corner hit 35 g on XB2 alone, dir (-0.69 +0.68 -0.25): no cell centre in the region at h 3.9; using the 3 cells it intersects (3 x 3 x 3 samples per cell)
+  load corner hit 35 g on XB2 alone, dir (-0.69 +0.68 -0.25): no cell centre in the region at h 3.9; using the 5 cells it intersects (3 x 3 x 3 samples per cell)
+  load corner hit 35 g on XB4 alone, dir (-0.69 -0.68 -0.25): no cell centre in the region at h 3.9; using the 3 cells it intersects (3 x 3 x 3 samples per cell)
+  load corner hit 35 g on XB4 alone, dir (-0.69 -0.68 -0.25): no cell centre in the region at h 3.9; using the 5 cells it intersects (3 x 3 x 3 samples per cell)
+  load corner hit 35 g on XT3 alone, dir (-0.80 +0.51 +0.30): no cell centre in the region at h 3.9; using the 3 cells it intersects (3 x 3 x 3 samples per cell)
+  load corner hit 35 g on XT3 alone, dir (-0.80 +0.51 +0.30): no cell centre in the region at h 3.9; using the 5 cells it intersects (3 x 3 x 3 samples per cell)
+  load corner hit 35 g on XT4 alone, dir (-0.80 -0.51 +0.30): no cell centre in the region at h 3.9; using the 3 cells it intersects (3 x 3 x 3 samples per cell)
+  load corner hit 35 g on XT4 alone, dir (-0.80 -0.51 +0.30): no cell centre in the region at h 3.9; using the 5 cells it intersects (3 x 3 x 3 samples per cell)
+layout: organic finish: drawn bodies kept as 2.5 mm functional skins (12.22 cm3); 1.90 cm3 of drawn volume opened to the design
+layout: min member 6.25 mm (rods), plates 5.68 mm, filter radius 6.44 mm = 1.65 cells, erosion depth 1.71 mm; volfrac 0.154 of 853 design cells
+layout: WARNING filter radius 1.65 cells < 2: the grid is too coarse for 6.25 mm members; use h <= 2.58
+layout: WARNING nearly mirrored in y (0.1% of passive cells differ): no symmetry
+layout: 4 drawn bodies (206 cells), held solid in every realization; eroded filter: masked
+layout: gate ties: held bodies thinner than 2.0 mm (110 cells) count by their cover; 2 bodies tied to body 4
+layout: 10 load cases + 18 tie cases (3 bodies tied, 1 held by support 'default') + 12 gate ties + 0 held ties
+layout: 30 tie cases dropped; 3 drawn bodies held to body 4 by the connectivity row instead (limit 20.0 x the all-solid measure)
+fem: grid (24, 16, 16) = 6,144 elements, 4,860 active dofs; backend direct (direct estimate 0.0 GB, budget 11.8 GB)
+audit: memory: estimated peak 0.4 GB (held 0.3, factor 0.01, assembly 0.01, block 0.03, energies 0.0) for 10 cases on 4,860 active dofs (direct), limit 14 GB
+audit: memory: build from the envelope: estimated peak 0.7 GB (held 0.3, gate 0.35, mesh 0.0) for a 62.2 x 45.6 x 43.7 mm part (8 M gate cells at 0.25 mm; held + the larger of gate and mesh, one after the other), limit 14 GB
+cavity: no-sealed-void constraint on 1,065 cells (553 free nodes), T0 31.96; 6 fixed-void cells no outside reaches (drawn chamber)
+connect: 3 drawn bodies must join the hub through material; 1,059 cells, 1,377 free nodes, T0 0.06426
+layout: connectivity 352.05 (limit 20.0); hottest body 2 at 370.33
+memory: peak 1.3 GB after the first iteration (estimate 0.36 GB, limit 14 GB)
+it   1 beta    1 J  10.0000 vol 0.1776 (dil 0.2110 g +0.152) grey 80.4% ch 0.100 worst corner hit 35 g on XB4 alone 129 cav 2.32 (off) 0.4s
+it   2 beta    1 J   2.3235 vol 0.2254 (dil 0.2645 g +0.445) grey 89.0% ch 0.100 worst corner hit 35 g on XB4 alone 29.5 cav 2.14 (off) 0.5s
+it   3 beta    1 J   1.3128 vol 0.2265 (dil 0.2635 g +0.439) grey 76.2% ch 0.100 worst corner hit 35 g on XB4 alone 15.3 cav 1.15 (off) 0.5s
+layout: no-cavity row on at it 4 (measure 3.38, limit 5.0)
+it   4 beta    1 J   1.0583 vol 0.2181 (dil 0.2511 g +0.372) grey 63.4% ch 0.100 worst landing tilt20 az0 on XB0-XB 11.8 cav 3.38 0.4s
+it   5 beta    1 J   1.0784 vol 0.1955 (dil 0.2240 g +0.223) grey 56.3% ch 0.100 worst landing tilt20 az0 on XB0-XB 12.4 cav 5.70 0.4s
+layout: connectivity 18.76 (limit 20.0); hottest body 1 at 20.35
+it   6 beta    1 J   1.2734 vol 0.1735 (dil 0.1987 g +0.097) grey 50.6% ch 0.100 worst landing tilt20 az0 on XB0-XB 14.7 cav 5.56 0.4s
+it   7 beta    1 J   1.3494 vol 0.1546 (dil 0.1775 g -0.020) grey 45.7% ch 0.100 worst landing tilt20 az0 on XB0-XB 15.7 cav 3.89 0.3s
+it   8 beta    1 J   1.0578 vol 0.1559 (dil 0.1776 g -0.019) grey 44.1% ch 0.100 worst landing tilt20 az0 on XB0-XB 12.3 cav 3.49 0.4s
+it   9 beta    1 J   0.8932 vol 0.1576 (dil 0.1784 g -0.015) grey 43.6% ch 0.100 worst landing tilt20 az0 on XB0-XB 10.4 cav 3.04 0.3s
+it  10 beta    1 J   0.7645 vol 0.1588 (dil 0.1787 g -0.013) grey 41.9% ch 0.100 worst landing tilt20 az0 on XB0-XB 8.85 cav 2.79 0.4s
+layout: connectivity 23.22 (limit 20.0); hottest body 1 at 24.24
+it  11 beta    1 J   0.6894 vol 0.1601 (dil 0.1794 g +0.004) grey 41.4% ch 0.100 worst landing tilt20 az0 on XB0-XB 7.97 cav 1.63 0.4s
+it  12 beta    1 J   0.6638 vol 0.1584 (dil 0.1775 g -0.007) grey 40.7% ch 0.100 worst landing tilt20 az0 on XB0-XB 7.66 cav 2.76 0.5s
+it  13 beta    1 J   0.6252 vol 0.1589 (dil 0.1777 g -0.006) grey 39.7% ch 0.100 worst landing tilt20 az0 on XB0-XB 7.2 cav 1.67 0.4s
+it  14 beta    1 J   0.5938 vol 0.1594 (dil 0.1780 g -0.004) grey 39.7% ch 0.100 worst landing tilt20 az0 on XB0-XB 6.82 cav 1.19 0.4s
+it  15 beta    1 J   0.5709 vol 0.1599 (dil 0.1783 g -0.003) grey 39.4% ch 0.100 worst landing tilt20 az0 on XB0-XB 6.53 cav 1.12 0.3s
+layout: connectivity 19.77 (limit 20.0); hottest body 3 at 20.81
+it  16 beta    1 J   0.5518 vol 0.1601 (dil 0.1784 g +0.009) grey 38.9% ch 0.100 worst landing tilt20 az0 on XB0-XB 6.28 cav 1.69 0.4s
+it  17 beta    1 J   0.5529 vol 0.1582 (dil 0.1764 g -0.002) grey 38.5% ch 0.100 worst landing tilt20 az0 on XB0-XB 6.27 cav 1.44 0.4s
+it  18 beta    1 J   0.5420 vol 0.1584 (dil 0.1764 g -0.001) grey 38.6% ch 0.100 worst landing tilt20 az0 on XB0-XB 6.13 cav 1.28 0.3s
+it  19 beta    1 J   0.5353 vol 0.1585 (dil 0.1765 g -0.001) grey 38.5% ch 0.100 worst landing tilt20 az0 on XB0-XB 6.04 cav 1.57 0.3s
+it  20 beta    1 J   0.5310 vol 0.1586 (dil 0.1765 g -0.001) grey 38.3% ch 0.100 worst landing tilt20 az0 on XB0-XB 5.99 cav 2.12 0.3s
+layout: connectivity 19.85 (limit 20.0); hottest body 3 at 20.79
+it  21 beta    1 J   0.5279 vol 0.1587 (dil 0.1765 g +0.008) grey 38.7% ch 0.100 worst landing tilt20 az0 on XB0-XB 5.95 cav 1.93 0.3s
+it  22 beta    1 J   0.5346 vol 0.1572 (dil 0.1750 g -0.001) grey 38.2% ch 0.100 worst landing tilt20 az0 on XB0-XB 6.01 cav 1.25 0.3s
+layout: beta 1 done: eroded design 20 bodies, main 74.5%; drawn bodies outside the main body: 19
+it  23 beta    2 J   0.6027 vol 0.1463 (dil 0.2005 g -0.051) grey 31.7% ch 0.100 worst landing tilt20 az0 on XB0-XB 6.84 cav 1.21 0.3s
+it  24 beta    2 J   0.6101 vol 0.1525 (dil 0.2088 g -0.011) grey 33.4% ch 0.100 worst landing tilt20 az0 on XB0-XB 6.94 cav 1.73 0.3s
+it  25 beta    2 J   0.5804 vol 0.1543 (dil 0.2096 g -0.008) grey 32.5% ch 0.100 worst landing tilt20 az0 on XB0-XB 6.58 cav 2.07 0.4s
+layout: connectivity 19.78 (limit 20.0); hottest body 3 at 20.56
+it  26 beta    2 J   0.5669 vol 0.1555 (dil 0.2105 g -0.001) grey 32.2% ch 0.100 worst landing tilt20 az0 on XB0-XB 6.41 cav 0.96 0.3s
+it  27 beta    2 J   0.5617 vol 0.1556 (dil 0.2103 g -0.002) grey 32.1% ch 0.100 worst landing tilt20 az0 on XB0-XB 6.35 cav 1.04 0.3s
+it  28 beta    2 J   0.5566 vol 0.1560 (dil 0.2104 g -0.001) grey 32.2% ch 0.100 worst landing tilt20 az0 on XB0-XB 6.3 cav 1.28 0.3s
+it  29 beta    2 J   0.5525 vol 0.1563 (dil 0.2105 g -0.001) grey 32.1% ch 0.100 worst landing tilt20 az0 on XB0-XB 6.25 cav 1.22 0.3s
+it  30 beta    2 J   0.5494 vol 0.1565 (dil 0.2105 g -0.001) grey 32.0% ch 0.100 worst landing tilt20 az0 on XB0-XB 6.22 cav 1.79 0.3s
+layout: connectivity 19.92 (limit 20.0); hottest body 3 at 20.37
+it  31 beta    2 J   0.5470 vol 0.1566 (dil 0.2106 g +0.004) grey 31.9% ch 0.100 worst landing tilt20 az0 on XB0-XB 6.2 cav 1.54 0.3s
+it  32 beta    2 J   0.5503 vol 0.1559 (dil 0.2096 g -0.001) grey 32.0% ch 0.100 worst landing tilt20 az0 on XB0-XB 6.24 cav 1.46 0.3s
+layout: beta 2 done: eroded design 21 bodies, main 71.0%; drawn bodies outside the main body: 20
+it  33 beta    4 J   0.9535 vol 0.1351 (dil 0.2408 g -0.123) grey 15.8% ch 0.100 worst landing tilt20 az315 on XB0- 11 cav 1.27 0.3s
+it  34 beta    4 J   0.7051 vol 0.1487 (dil 0.2686 g -0.022) grey 19.1% ch 0.100 worst landing tilt20 az0 on XB0-XB 8.13 cav 1.17 0.4s
+it  35 beta    4 J   0.7508 vol 0.1511 (dil 0.2698 g -0.018) grey 19.8% ch 0.100 worst landing tilt20 az0 on XB0-XB 8.67 cav 1.36 0.3s
+layout: connectivity 20.09 (limit 20.0); hottest body 3 at 21.23
+it  36 beta    4 J   0.6264 vol 0.1545 (dil 0.2717 g -0.011) grey 18.8% ch 0.100 worst landing tilt20 az0 on XB0-XB 7.2 cav 1.11 0.4s
+it  37 beta    4 J   0.5742 vol 0.1561 (dil 0.2718 g -0.011) grey 17.8% ch 0.100 worst landing tilt20 az0 on XB0-XB 6.56 cav 1.09 0.4s
+it  38 beta    4 J   0.5481 vol 0.1578 (dil 0.2730 g -0.006) grey 18.3% ch 0.100 worst landing tilt20 az0 on XB0-XB 6.23 cav 2.12 0.3s
+it  39 beta    4 J   0.5308 vol 0.1594 (dil 0.2737 g -0.004) grey 18.1% ch 0.100 worst landing tilt20 az0 on XB0-XB 6.01 cav 1.63 0.4s
+it  40 beta    4 J   0.5190 vol 0.1605 (dil 0.2742 g -0.002) grey 17.7% ch 0.100 worst landing tilt20 az0 on XB0-XB 5.86 cav 2.25 0.5s
+layout: connectivity 19.83 (limit 20.0); hottest body 3 at 22.00
+it  41 beta    4 J   0.5092 vol 0.1614 (dil 0.2742 g +0.011) grey 17.5% ch 0.100 worst landing tilt20 az0 on XB0-XB 5.73 cav 1.65 0.4s
+it  42 beta    4 J   0.5144 vol 0.1595 (dil 0.2707 g -0.002) grey 16.5% ch 0.100 worst landing tilt20 az0 on XB0-XB 5.79 cav 1.41 0.4s
+it  43 beta    4 J   0.5087 vol 0.1601 (dil 0.2711 g -0.001) grey 16.9% ch 0.100 worst landing tilt20 az0 on XB0-XB 5.72 cav 1.07 0.4s
+it  44 beta    4 J   0.5053 vol 0.1604 (dil 0.2711 g -0.001) grey 16.6% ch 0.100 worst landing tilt20 az0 on XB0-XB 5.68 cav 1.07 0.4s
+layout: stopped (beta_stop) at it 44, beta 4, 16 s
+layout: beta 4 done: eroded design 20 bodies, main 72.6%; drawn bodies outside the main body: 19
+coarse stage done: 44 iterations, 50 s, peak 1.40988 GB
+CMB: grid (40, 32, 32) h 1.95 = 40,960 cells; design 6,604 (49.0 cm3), drawn 1,616, void 32,740
+  support default: 17 cells, 73 nodes
+layout: organic finish: drawn bodies kept as 2.5 mm functional skins (10.60 cm3); 1.38 cm3 of drawn volume opened to the design
+layout: min member 6.25 mm (rods), plates 5.68 mm, filter radius 6.44 mm = 3.30 cells, erosion depth 1.71 mm; volfrac 0.145 of 6,790 design cells
+layout: drawn bodies and keep-outs mirror about y: the design is held symmetric there
+layout: 5 drawn bodies; anchored cores 942 cells, skins 488 cells (eroded with the design); eroded filter: masked
+layout: 10 load cases + 24 tie cases (4 bodies tied, 1 held by support 'default') + 0 gate ties + 0 held ties
+layout: 24 tie cases dropped; 4 drawn bodies held to body 5 by the connectivity row instead (limit 20.0 x the all-solid measure)
+layout: reachability OK: every drawn body can be joined by members of 6.25 mm
+fem: grid (40, 32, 32) = 40,960 elements, 31,884 active dofs; backend direct (direct estimate 0.2 GB, budget 11.8 GB)
+audit: memory: estimated peak 0.8 GB (held 0.38, factor 0.18, assembly 0.08, block 0.19, energies 0.02) for 10 cases on 31,884 active dofs (direct), limit 14 GB
+audit: memory: build from the envelope: estimated peak 0.7 GB (held 0.38, gate 0.35, mesh 0.0) for a 62.2 x 45.6 x 43.7 mm part (8 M gate cells at 0.25 mm; held + the larger of gate and mesh, one after the other), limit 14 GB
+cavity: no-sealed-void constraint on 8,228 cells (5,840 free nodes), T0 37.73; 8 fixed-void cells no outside reaches (drawn chamber)
+audit: room_full 0.232 filled solid ('landing tilt20 az315 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4: 97.6 cm (moment_j: CMB-KL-)'), budget 14% of the room, uniformly thinned ~1.6
+layout: warm start from a (24, 16, 16) grid (h 3.9): mean x 0.193
+connect: 4 drawn bodies must join the hub through material; 8,220 cells, 9,294 free nodes, T0 0.07512
+layout: connectivity 43.16 (limit 20.0); hottest body 2 at 47.07
+memory: peak 1.3 GB after the first iteration (estimate 0.84 GB, limit 14 GB)
+it   1 beta    4 J  10.0000 vol 0.1878 (dil 0.3284 g +0.299) grey 26.8% ch 0.100 worst landing tilt20 az0 on XB0-XB 28.1 cav 1.14 (off) 21.2s
+it   2 beta    4 J  11.5488 vol 0.1834 (dil 0.3218 g +0.273) grey 25.9% ch 0.100 worst landing tilt20 az0 on XB0-XB 32.5 cav 1.13 (off) 20.2s
+it   3 beta    4 J  13.2075 vol 0.1802 (dil 0.3161 g +0.251) grey 25.7% ch 0.100 worst landing tilt20 az0 on XB0-XB 37.3 cav 1.03 (off) 20.7s
+it   4 beta    4 J  16.9746 vol 0.1665 (dil 0.2988 g +0.182) grey 24.7% ch 0.100 worst landing tilt20 az0 on XB0-XB 48 cav 1.35 (off) 23.9s
+it   5 beta    4 J  21.0969 vol 0.1534 (dil 0.2815 g +0.114) grey 22.8% ch 0.100 worst landing tilt20 az0 on XB0-XB 59.5 cav 1.55 (off) 21.6s
+layout: connectivity 19.45 (limit 20.0); hottest body 3 at 21.21
+it   6 beta    4 J  25.3309 vol 0.1421 (dil 0.2663 g +0.038) grey 21.8% ch 0.100 worst landing tilt20 az0 on XB0-XB 71.3 cav 1.04 (off) 22.7s
+it   7 beta    4 J  27.7883 vol 0.1343 (dil 0.2562 g -0.001) grey 20.6% ch 0.100 worst landing tilt20 az0 on XB0-XB 77.8 cav 1.09 (off) 20.3s
+it   8 beta    4 J  20.9171 vol 0.1352 (dil 0.2549 g -0.006) grey 20.6% ch 0.100 worst landing tilt20 az0 on XB0-XB 58.4 cav 1.01 (off) 19.9s
+layout: beta 4 done: eroded design 3 bodies, main 90.0%; drawn bodies outside the main body: 2
+early check: skipped after beta 4: the field is not one body from the loads to the supports yet (2 bodies)
+it   9 beta    8 J  20.1282 vol 0.1189 (dil 0.2639 g -0.178) grey  8.5% ch 0.100 worst landing tilt20 az0 on XB0-XB 56.6 cav 1.16 (off) 21.4s
+it  10 beta    8 J  14.1231 vol 0.1362 (dil 0.2947 g -0.082) grey  9.4% ch 0.100 worst landing tilt20 az0 on XB0-XB 39.6 cav 1.09 (off) 23.0s
+layout: connectivity 14.96 (limit 20.0); hottest body 2 at 16.31
+it  11 beta    8 J  10.1126 vol 0.1519 (dil 0.3132 g -0.017) grey 10.6% ch 0.100 worst landing tilt20 az0 on XB0-XB 28.3 cav 1.01 (off) 20.7s
+it  12 beta    8 J   7.6672 vol 0.1586 (dil 0.3132 g -0.017) grey 10.4% ch 0.100 worst landing tilt20 az0 on XB0-XB 21.3 cav 1.06 (off) 21.0s
+it  13 beta    8 J   6.0989 vol 0.1653 (dil 0.3150 g -0.011) grey 10.0% ch 0.100 worst landing one foot XB7 tilt 30 16.9 cav 1.00 (off) 20.6s
+it  14 beta    8 J   5.1951 vol 0.1705 (dil 0.3167 g -0.006) grey  9.7% ch 0.100 worst landing one foot XB7 tilt 30 14.5 cav 0.95 (off) 19.9s
+it  15 beta    8 J   4.6224 vol 0.1743 (dil 0.3173 g -0.004) grey  9.5% ch 0.100 worst landing one foot XB7 tilt 30 12.9 cav 1.61 (off) 20.8s
+layout: connectivity 19.89 (limit 20.0); hottest body 3 at 21.69
+it  16 beta    8 J   4.2361 vol 0.1773 (dil 0.3177 g +0.056) grey  9.2% ch 0.100 worst landing one foot XB7 tilt 30 11.8 cav 0.97 (off) 20.5s
+it  17 beta    8 J   5.3772 vol 0.1653 (dil 0.3077 g +0.023) grey  9.3% ch 0.100 worst landing one foot XB7 tilt 30 15 cav 1.57 (off) 20.9s
+it  18 beta    8 J   5.5342 vol 0.1590 (dil 0.2997 g -0.004) grey  9.2% ch 0.100 worst landing one foot XB7 tilt 30 15.4 cav 1.21 (off) 21.0s
+it  19 beta    8 J   4.9870 vol 0.1618 (dil 0.3000 g -0.003) grey  9.0% ch 0.100 worst landing one foot XB7 tilt 30 13.9 cav 0.95 (off) 21.1s
+it  20 beta    8 J   4.6975 vol 0.1636 (dil 0.3002 g -0.002) grey  8.7% ch 0.100 worst landing one foot XB7 tilt 30 13.1 cav 0.96 (off) 21.4s
+layout: connectivity 19.95 (limit 20.0); hottest body 2 at 21.76
+it  21 beta    8 J   4.5336 vol 0.1649 (dil 0.3004 g +0.037) grey  8.5% ch 0.100 worst landing one foot XB7 tilt 30 12.6 cav 0.88 (off) 21.1s
+it  22 beta    8 J   5.6140 vol 0.1556 (dil 0.2930 g +0.011) grey  8.9% ch 0.100 worst landing one foot XB7 tilt 30 15.6 cav 0.98 (off) 20.2s
+it  23 beta    8 J   5.4217 vol 0.1535 (dil 0.2890 g -0.002) grey  8.7% ch 0.100 worst landing one foot XB7 tilt 30 15.1 cav 0.97 (off) 21.1s
+layout: beta 8 done: eroded design 3 bodies, main 91.4%; drawn bodies outside the main body: 2
+early check: skipped after beta 8: the field is not one body from the loads to the supports yet (2 bodies)
+it  24 beta   16 J   4.6532 vol 0.1510 (dil 0.2807 g +0.045) grey  3.6% ch 0.100 worst landing one foot XB7 tilt 30 12.9 cav 1.00 (off) 20.5s
+it  25 beta   16 J   5.8865 vol 0.1416 (dil 0.2727 g +0.015) grey  3.9% ch 0.100 worst landing one foot XB7 tilt 30 16.3 cav 1.19 (off) 20.8s
+layout: connectivity 19.83 (limit 20.0); hottest body 3 at 21.63
+it  26 beta   16 J   6.1027 vol 0.1375 (dil 0.2676 g -0.015) grey  3.8% ch 0.100 worst landing one foot XB7 tilt 30 16.9 cav 1.14 (off) 23.2s
+it  27 beta   16 J   5.3339 vol 0.1417 (dil 0.2706 g -0.004) grey  3.7% ch 0.100 worst landing one foot XB7 tilt 30 14.8 cav 1.28 (off) 22.0s
+it  28 beta   16 J   5.1467 vol 0.1429 (dil 0.2712 g -0.001) grey  3.7% ch 0.100 worst landing one foot XB7 tilt 30 14.3 cav 1.20 (off) 20.8s
+it  29 beta   16 J   5.0647 vol 0.1434 (dil 0.2714 g -0.001) grey  3.7% ch 0.100 worst landing one foot XB7 tilt 30 14.1 cav 1.15 (off) 20.5s
+it  30 beta   16 J   5.0102 vol 0.1438 (dil 0.2715 g -0.001) grey  3.6% ch 0.100 worst landing one foot XB7 tilt 30 13.9 cav 1.10 (off) 20.7s
+layout: connectivity 19.97 (limit 20.0); hottest body 3 at 21.77
+it  31 beta   16 J   4.9766 vol 0.1440 (dil 0.2715 g -0.002) grey  3.6% ch 0.100 worst landing one foot XB7 tilt 30 13.8 cav 1.06 (off) 21.6s
+it  32 beta   16 J   4.9269 vol 0.1445 (dil 0.2719 g -0.000) grey  3.6% ch 0.100 worst landing one foot XB7 tilt 30 13.7 cav 1.06 (off) 21.6s
+it  33 beta   16 J   4.9088 vol 0.1446 (dil 0.2720 g -0.000) grey  3.6% ch 0.100 worst landing one foot XB7 tilt 30 13.6 cav 1.05 (off) 22.0s
+it  34 beta   16 J   4.8969 vol 0.1447 (dil 0.2720 g -0.000) grey  3.5% ch 0.100 worst landing one foot XB7 tilt 30 13.6 cav 1.06 (off) 22.5s
+it  35 beta   16 J   4.8884 vol 0.1447 (dil 0.2720 g -0.000) grey  3.5% ch 0.100 worst landing one foot XB7 tilt 30 13.6 cav 1.08 (off) 20.6s
+layout: beta 16 done: eroded design 3 bodies, main 91.3%; drawn bodies outside the main body: 2
+early check: skipped after beta 16: the field is not one body from the loads to the supports yet (2 bodies)
+layout: connectivity 16.66 (limit 20.0); hottest body 2 at 18.17
+it  36 beta   32 J   4.5616 vol 0.1444 (dil 0.2680 g -0.001) grey  1.8% ch 0.100 worst landing one foot XB7 tilt 30 12.7 cav 1.09 (off) 22.0s
+it  37 beta   32 J   4.5107 vol 0.1443 (dil 0.2680 g -0.001) grey  1.8% ch 0.100 worst landing one foot XB7 tilt 30 12.5 cav 1.04 (off) 21.6s
+it  38 beta   32 J   4.4880 vol 0.1445 (dil 0.2682 g -0.000) grey  1.8% ch 0.100 worst landing one foot XB7 tilt 30 12.5 cav 1.01 (off) 23.7s
+it  39 beta   32 J   4.4692 vol 0.1445 (dil 0.2682 g -0.000) grey  1.9% ch 0.100 worst landing one foot XB7 tilt 30 12.4 cav 1.00 (off) 22.0s
+it  40 beta   32 J   4.4504 vol 0.1445 (dil 0.2682 g -0.000) grey  1.7% ch 0.100 worst landing one foot XB7 tilt 30 12.4 cav 1.02 (off) 21.0s
+layout: connectivity 19.92 (limit 20.0); hottest body 3 at 21.72
+it  41 beta   32 J   4.4319 vol 0.1444 (dil 0.2682 g -0.000) grey  1.8% ch 0.100 worst landing one foot XB7 tilt 30 12.3 cav 1.03 (off) 21.5s
+it  42 beta   32 J   4.4162 vol 0.1444 (dil 0.2683 g -0.000) grey  1.8% ch 0.100 worst landing one foot XB7 tilt 30 12.3 cav 1.04 (off) 22.0s
+it  43 beta   32 J   4.4076 vol 0.1444 (dil 0.2683 g -0.000) grey  1.9% ch 0.100 worst landing one foot XB7 tilt 30 12.3 cav 1.03 (off) 20.6s
+layout: stopped (grey) at it 43, beta 32, 917 s
+layout: beta 32 done: eroded design 3 bodies, main 91.4%; drawn bodies outside the main body: 2
+layout done: 1013 s, peak 1.40988 GB
+build: organic surface at pitch 0.325 mm (x6), skins 11.10 cm3, field 20.52 cm3, in env - cuts 17.87 cm3 (layout 17.88, level offset -0.212 mm), fillet 2.5 mm, rims 1.0 mm, mesh 215,836 faces, 50 s
+build: 2 shells, volumes [17940.1, -0.0] mm3; dropped specks []; sealed cavities filled [0.0] mm3
+audit: memory: build before the export cleanup: estimated peak 1.6 GB (held 0.34, gate 0.29, mesh 1.21) for a 54.4 x 43.1 x 42.4 mm part (7 M gate cells at 0.25 mm, 215,836 faces; held + the larger of gate and mesh, one after the other), limit 14 GB
+build: export cleanup: nothing to remove (8 s)
+build: export: 138,178 -> 138,178 faces, 0 degenerate + 0 folded faces dropped, 2 caps split (0 left), 0 shell(s) dropped [], 1 body(ies), first pass {'degenerate': 572, 'folded': 72, 'caps_split': 93, 'caps_left': 6, 'watertight': True, 'faces': 180990, 'n_dropped_shells': 0, 'dropped_shells': []}, simplified 0.005 mm, watertight
+audit: memory: build before the export cleanup: measured peak 1.11 GB (estimate 1.55 GB)
+audit: memory: build before the solid check: estimated peak 0.7 GB (held 0.4, gate 0.29, mesh 0.0) for a 54.4 x 43.1 x 42.4 mm part (7 M gate cells at 0.25 mm; held + the larger of gate and mesh, one after the other), limit 14 GB
+audit: memory: build before the solid check: measured peak 1.44 GB (estimate 0.68 GB)
+solid check: PASS {"bodies_plain": 1, "specks_plain": 0, "bodies_eroded": 1, "eroded_volumes_mm3": [11206.1], "sealed_voids": [], "inner_shells": [], "necks": [], "drawn_not_in_main": [], "thin_walls": [], "thin_allowed": [], "acute_edges": 1, "ok": true}
+function check: {'skin_mm3': 4963.3, 'skin_missing_mm3': 0.0, 'in_cuts_mm3': -0.0, 'outside_env_mm3': 0.0, 'ok': True}
+strength: worst index 0.65 in 'landing tilt20 az315 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4: 97.6 cm (moment_j: CMB-KL-)' at [-255.6, 4.9, -22.0]
+render failed: No module named 'matplotlib'
+RESULT {"name": "CMB", "solid_ok": true, "mass_g": 22.07, "worst": 0.65, "function_ok": true, "bodies": 1}
+SUMMARY {"part": "CMB", "name": "node CMB", "pas": "pass1", "tag": "light", "gen_scale": 0.6, "smoke": false, "h": 1.95, "backend": "direct", "caps": {"min_stage": 6, "max_stage": 15, "hold_stage": 20}, "time_limit_s": 3993.0, "gen_cm3": 5.9, "setup_hash": "f03356485730", "fmm_path": "scipy_edt_fallback", "factor": "splu (scipy; pypardiso not installed)", "print_down_drone": [0.0, 0.0, -1.0], "status": null, "fail": null, "engine_solid_ok": true, "mass_drawn_g": 26.4, "mass_engine_g": 22.07, "worst_topo": 0.65, "worst_topo_case": "landing tilt20 az315 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4: 97.6 cm (moment_j: CMB-KL-)", "worst_drawn": 1.92, "worst_drawn_case": "landing tilt20 az315 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4: 97.6 cm (moment_j: CMB-KL-)", "total_s": 1119, "peak_gb": 1.40988, "peak_rss_gb": 1.51, "iterations": 0, "gate": {"gate": {"ok": true, "line": "/home/user/nox/.claude/worktrees/agent-a48e6d52963615620/duet/overseer/topo_runs/CMB/pass1_light/CMB.stl PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [11206.2], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 1, 'ok': True}"}, "wall2": {"ok": true, "line": "/home/user/nox/.claude/worktrees/agent-a48e6d52963615620/duet/overseer/topo_runs/CMB/pass1_light/CMB.stl PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [10161.7], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 4, 'ok': True}"}}, "print_extent_mm": [54.4, 43.1, 42.4], "mass_topo_g": 21.71, "accepted": true}

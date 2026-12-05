@@ -1,0 +1,60 @@
+{
+ "part": "CMB",
+ "name": "node CMB",
+ "pas": "pass5",
+ "tag": "g130h15",
+ "gen_scale": 1.3,
+ "smoke": false,
+ "h": 1.5,
+ "backend": "direct",
+ "caps": {
+  "min_stage": 6,
+  "max_stage": 15,
+  "hold_stage": 20
+ },
+ "time_limit_s": 9000.0,
+ "gen_cm3": 11.76,
+ "setup_hash": "16b0ed615a40",
+ "fmm_path": "skfmm",
+ "factor": "pardiso",
+ "print_down_drone": [
+  0.0,
+  0.0,
+  -1.0
+ ],
+ "status": null,
+ "fail": null,
+ "engine_solid_ok": false,
+ "mass_drawn_g": 26.4,
+ "mass_engine_g": 30.18,
+ "worst_topo": 0.368,
+ "worst_topo_case": "handling 50 N at the middle of CMB-T3 along its +y [x1, limit 1]",
+ "worst_drawn": 1.55,
+ "worst_drawn_case": "landing tilt15 az0 on XB7 [x2, limit 0.5]",
+ "total_s": 832,
+ "peak_gb": 1.888556,
+ "peak_rss_gb": 1.93,
+ "iterations": 0,
+ "layout_stop": "max_stage",
+ "layout_s": 58,
+ "hurried": false,
+ "gate": {
+  "gate": {
+   "ok": false,
+   "line": "/home/runner/work/nox/nox/duet/overseer/topo_runs/CMB/pass5_g130h15/CMB.stl FAIL {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [17326.5], 'necks': [{'neck_under_mm': 2.4, 'blob_thick_mm': 4.6, 'joint_mm2': 17.3, 'blob_mm3': 228.4, 'at': [-277.2, 14.6, -15.1]}, {'neck_under_mm': 3.0, 'blob_thick_mm': 4.6, 'joint_mm2': 46.6, 'blob_mm3': 99.9, 'at': [-277.2, 14.8, -15.6]}], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 2, 'ok': False}"
+  },
+  "wall2": {
+   "ok": false,
+   "line": "/home/runner/work/nox/nox/duet/overseer/topo_runs/CMB/pass5_g130h15/CMB.stl FAIL {'bodies_plain': 1, 'bodies_eroded': 2, 'eroded_volumes_mm3': [15921.9, 298.7], 'necks': [{'neck_under_mm': 2.4, 'blob_thick_mm': 4.6, 'joint_mm2': 17.3, 'blob_mm3': 228.4, 'at': [-277.2, 14.6, -15.1]}, {'neck_under_mm': 3.0, 'blob_thick_mm': 4.6, 'joint_mm2': 46.6, 'blob_mm3': 99.9, 'at': [-277.2, 14.8, -15.6]}], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 5, 'ok': False}"
+  }
+ },
+ "print_extent_mm": [
+  54.0,
+  43.6,
+  42.8
+ ],
+ "mass_topo_g": 29.69,
+ "accepted": false,
+ "max_worst": 1.0,
+ "rule": "requirement: worst <= 1.0 on the x 1 / limit loads (the fine-grid rate, topo_rate.py, is the final word)"
+}

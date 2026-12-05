@@ -1,0 +1,52 @@
+{
+ "part": "pod2",
+ "name": "motor pod 2",
+ "pas": "pass2",
+ "smoke": false,
+ "h": 1.2,
+ "backend": "direct",
+ "caps": {
+  "min_stage": 6,
+  "max_stage": 15,
+  "hold_stage": 20
+ },
+ "time_limit_s": 300.0,
+ "gen_cm3": 0.5,
+ "setup_hash": "d62186347e3b",
+ "fmm_path": "scipy_edt_fallback",
+ "factor": "splu (scipy; pypardiso not installed)",
+ "print_down_drone": [
+  0.0,
+  0.0,
+  1.0
+ ],
+ "status": null,
+ "fail": null,
+ "engine_solid_ok": true,
+ "mass_topo_g": 3.95,
+ "mass_drawn_g": 3.8,
+ "mass_engine_g": 3.8,
+ "worst_topo": 0.21,
+ "worst_topo_case": "motor vibration 30 g + hover thrust",
+ "worst_drawn": 0.348,
+ "worst_drawn_case": "motor vibration 30 g + hover thrust",
+ "total_s": 360,
+ "peak_gb": 0.770116,
+ "iterations": 0,
+ "gate": {
+  "gate": {
+   "ok": true,
+   "line": "/home/user/nox/.claude/worktrees/agent-a9433f4ae804edcb2/runs/duet_scout_topo/pod2/pass2/pod2.stl PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [1065.1], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 1, 'ok': True}"
+  },
+  "wall2": {
+   "ok": false,
+   "line": "/home/user/nox/.claude/worktrees/agent-a9433f4ae804edcb2/runs/duet_scout_topo/pod2/pass2/pod2.stl FAIL {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [707.3], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [{'kind': 'wall', 'thick_mm': 1.66, 'core_mm3': 8.62, 'at': [-78.3, -64.6, 12.2], 'span': [1.4, 0.8, 0.4]}, {'kind': 'wall', 'thick_mm': 1.66, 'core_mm3': 8.55, 'at': [-64.6, -78.3, 12.2], 'span': [1.4, 0.8, 0.4]}], 'acute_edges': 7, 'ok': False}"
+  }
+ },
+ "print_extent_mm": [
+  25.1,
+  25.1,
+  17.2
+ ],
+ "accepted": false
+}

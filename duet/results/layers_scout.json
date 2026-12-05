@@ -1,0 +1,4633 @@
+{
+ "test": "print layers",
+ "assembly": "duet/scout/scout_duet.assembly.json",
+ "frame": "duet/scout/scout_duet.frame.json",
+ "generated": "2026-12-03 20:34",
+ "rule": "k(c) = 1 / sqrt(c^2 / r^2 + 1 - c^2), c = |s . b| (s the direction the printed wall is pulled, b the build direction), r = strength_z / strength_xy (materials.py); socket capacities x k: pull-out s = socket axis a; side s = the worse of v and a x v; moment s = the worst of a, M and a x M; printed bars x k(|axis . b|)",
+ "layer_rule": {
+  "on": true,
+  "note": "on (given)"
+ },
+ "tags": "utilisations E (frame model on C geometry, E strengths); orientations, sizes M (meshes)",
+ "materials": {
+  "pctg": {
+   "strength_xy": 35.9,
+   "strength_z": 21.0,
+   "ratio": 0.585
+  },
+  "pctg_cf": {
+   "strength_xy": 59.0,
+   "strength_z": 38.0,
+   "ratio": 0.644
+  },
+  "tpu_foam": {
+   "strength_xy": null,
+   "strength_z": null,
+   "ratio": null
+  }
+ },
+ "parts": [
+  {
+   "name": "node T0",
+   "material": "pctg",
+   "role": "cage",
+   "group": "cage nodes",
+   "down_normal": [
+    0.3229,
+    0.5618,
+    -0.7617
+   ],
+   "build_dir": [
+    -0.3229,
+    -0.5618,
+    0.7617
+   ],
+   "orientation_source": "the manifest's print_down",
+   "bed_face_mm2": 0.0,
+   "size_mm": [
+    30.5,
+    19.0,
+    26.7
+   ],
+   "fits_bed": true,
+   "t8_down_normal": [
+    0.5793,
+    0.5793,
+    0.5735
+   ],
+   "same_as_t8": false,
+   "print_axes": "x, y on the bed, z up (the build direction); dir_print = R dir, R drone -> print",
+   "R_drone_to_print": [
+    [
+     0.8067,
+     -0.58422,
+     -0.08894
+    ],
+    [
+     0.49496,
+     0.58574,
+     0.64181
+    ],
+    [
+     -0.32287,
+     -0.56177,
+     0.76169
+    ]
+   ],
+   "strength_xy_MPa": 35.9,
+   "strength_z_MPa": 21.0,
+   "loads": [
+    {
+     "dir": [
+      -0.8287,
+      -0.067,
+      -0.5557
+     ],
+     "dir_print": [
+      -0.5799,
+      -0.8061,
+      -0.1181
+     ],
+     "value": 139.5,
+     "unit": "N",
+     "case": "corner hit 35 g on UB7 alone, dir (+0.94 +0.00 -0.34)",
+     "feature": "socket T0-B1",
+     "moment_Nmm": 4.4
+    },
+    {
+     "dir": [
+      1.0,
+      -0.0,
+      -0.0006
+     ],
+     "dir_print": [
+      0.8068,
+      0.4945,
+      -0.3233
+     ],
+     "value": 124.2,
+     "unit": "N",
+     "case": "corner hit 35 g on UB1 alone, dir (-0.00 +0.92 -0.38)",
+     "feature": "socket T0-M1",
+     "moment_Nmm": 3.9
+    },
+    {
+     "dir": [
+      0.0558,
+      -0.8292,
+      -0.5562
+     ],
+     "dir_print": [
+      0.5789,
+      -0.815,
+      0.0242
+     ],
+     "value": 119.6,
+     "unit": "N",
+     "case": "corner hit 35 g on UB7 alone, dir (+0.94 +0.00 -0.34)",
+     "feature": "socket T0-B7",
+     "moment_Nmm": 23.5
+    }
+   ],
+   "sockets": 6,
+   "printed_bars": 0,
+   "util_in_plane": 0.164,
+   "util_layer": 0.167,
+   "case": "corner hit 35 g on UB7 alone, dir (+0.94 +0.00 -0.34)",
+   "feature": "socket T0-B1 (i end) pull-out",
+   "ok": true,
+   "suggest": null,
+   "topo": false
+  },
+  {
+   "name": "node T2",
+   "material": "pctg",
+   "role": "cage",
+   "group": "cage nodes",
+   "down_normal": [
+    -0.4129,
+    0.4929,
+    -0.7659
+   ],
+   "build_dir": [
+    0.4129,
+    -0.4929,
+    0.7659
+   ],
+   "orientation_source": "the manifest's print_down",
+   "bed_face_mm2": 0.0,
+   "size_mm": [
+    30.9,
+    19.3,
+    26.8
+   ],
+   "fits_bed": true,
+   "t8_down_normal": [
+    -0.5793,
+    0.5793,
+    0.5735
+   ],
+   "same_as_t8": false,
+   "print_axes": "x, y on the bed, z up (the build direction); dir_print = R dir, R drone -> print",
+   "R_drone_to_print": [
+    [
+     0.73387,
+     0.67807,
+     0.04073
+    ],
+    [
+     -0.53938,
+     0.54522,
+     0.64172
+    ],
+    [
+     0.41292,
+     -0.49291,
+     0.76586
+    ]
+   ],
+   "strength_xy_MPa": 35.9,
+   "strength_z_MPa": 21.0,
+   "loads": [
+    {
+     "dir": [
+      0.0001,
+      1.0,
+      -0.0006
+     ],
+     "dir_print": [
+      0.6781,
+      0.5448,
+      -0.4933
+     ],
+     "value": 133.1,
+     "unit": "N",
+     "case": "corner hit 35 g on UB3 alone, dir (-0.92 +0.00 -0.38)",
+     "feature": "socket T2-M3",
+     "moment_Nmm": 3.7
+    },
+    {
+     "dir": [
+      0.8282,
+      -0.0675,
+      -0.5564
+     ],
+     "dir_print": [
+      0.5393,
+      -0.8405,
+      -0.0509
+     ],
+     "value": 124.8,
+     "unit": "N",
+     "case": "corner hit 35 g on UB1 alone, dir (-0.00 +0.92 -0.38)",
+     "feature": "socket T2-B1",
+     "moment_Nmm": 3.7
+    },
+    {
+     "dir": [
+      -1.0,
+      0.0,
+      -0.0007
+     ],
+     "dir_print": [
+      -0.7339,
+      0.539,
+      -0.4134
+     ],
+     "value": 124.2,
+     "unit": "N",
+     "case": "corner hit 35 g on UB1 alone, dir (-0.00 +0.92 -0.38)",
+     "feature": "socket M1-T2",
+     "moment_Nmm": 4.2
+    }
+   ],
+   "sockets": 6,
+   "printed_bars": 0,
+   "util_in_plane": 0.147,
+   "util_layer": 0.157,
+   "case": "crash 35 g dir (+0.00 +0.00 +1.00) on UT0-UT2-UT4-UT6",
+   "feature": "socket T2-M3 (i end) pull-out",
+   "ok": true,
+   "suggest": null,
+   "topo": false
+  },
+  {
+   "name": "node T4",
+   "material": "pctg",
+   "role": "cage",
+   "group": "cage nodes",
+   "down_normal": [
+    -0.4129,
+    -0.4929,
+    -0.7659
+   ],
+   "build_dir": [
+    0.4129,
+    0.4929,
+    0.7659
+   ],
+   "orientation_source": "the manifest's print_down",
+   "bed_face_mm2": 0.0,
+   "size_mm": [
+    30.9,
+    19.3,
+    26.8
+   ],
+   "fits_bed": true,
+   "t8_down_normal": [
+    -0.5793,
+    -0.5793,
+    0.5735
+   ],
+   "same_as_t8": false,
+   "print_axes": "x, y on the bed, z up (the build direction); dir_print = R dir, R drone -> print",
+   "R_drone_to_print": [
+    [
+     -0.73387,
+     0.67807,
+     -0.04073
+    ],
+    [
+     -0.53938,
+     -0.54522,
+     0.64172
+    ],
+    [
+     0.41292,
+     0.49291,
+     0.76586
+    ]
+   ],
+   "strength_xy_MPa": 35.9,
+   "strength_z_MPa": 21.0,
+   "loads": [
+    {
+     "dir": [
+      0.0001,
+      -1.0,
+      -0.0006
+     ],
+     "dir_print": [
+      -0.6781,
+      0.5448,
+      -0.4933
+     ],
+     "value": 133.1,
+     "unit": "N",
+     "case": "corner hit 35 g on UB3 alone, dir (-0.92 +0.00 -0.38)",
+     "feature": "socket M3-T4",
+     "moment_Nmm": 3.7
+    },
+    {
+     "dir": [
+      0.8282,
+      0.0675,
+      -0.5564
+     ],
+     "dir_print": [
+      -0.5393,
+      -0.8405,
+      -0.0509
+     ],
+     "value": 124.3,
+     "unit": "N",
+     "case": "corner hit 35 g on UB5 alone, dir (-0.00 -0.92 -0.38)",
+     "feature": "socket T4-B5",
+     "moment_Nmm": 3.7
+    },
+    {
+     "dir": [
+      -1.0,
+      -0.0,
+      -0.0007
+     ],
+     "dir_print": [
+      0.7339,
+      0.539,
+      -0.4134
+     ],
+     "value": 123.7,
+     "unit": "N",
+     "case": "corner hit 35 g on UB5 alone, dir (-0.00 -0.92 -0.38)",
+     "feature": "socket T4-M5",
+     "moment_Nmm": 4.2
+    }
+   ],
+   "sockets": 6,
+   "printed_bars": 0,
+   "util_in_plane": 0.147,
+   "util_layer": 0.157,
+   "case": "crash 35 g dir (+0.00 +0.00 +1.00) on UT0-UT2-UT4-UT6",
+   "feature": "socket M3-T4 (j end) pull-out",
+   "ok": true,
+   "suggest": null,
+   "topo": false
+  },
+  {
+   "name": "node T6",
+   "material": "pctg",
+   "role": "cage",
+   "group": "cage nodes",
+   "down_normal": [
+    0.3229,
+    -0.5618,
+    -0.7617
+   ],
+   "build_dir": [
+    -0.3229,
+    0.5618,
+    0.7617
+   ],
+   "orientation_source": "the manifest's print_down",
+   "bed_face_mm2": 0.0,
+   "size_mm": [
+    30.5,
+    19.0,
+    26.7
+   ],
+   "fits_bed": true,
+   "t8_down_normal": [
+    0.5793,
+    -0.5793,
+    0.5735
+   ],
+   "same_as_t8": false,
+   "print_axes": "x, y on the bed, z up (the build direction); dir_print = R dir, R drone -> print",
+   "R_drone_to_print": [
+    [
+     -0.8067,
+     -0.58422,
+     0.08894
+    ],
+    [
+     0.49496,
+     -0.58574,
+     0.64181
+    ],
+    [
+     -0.32287,
+     0.56177,
+     0.76169
+    ]
+   ],
+   "strength_xy_MPa": 35.9,
+   "strength_z_MPa": 21.0,
+   "loads": [
+    {
+     "dir": [
+      -0.8287,
+      0.067,
+      -0.5557
+     ],
+     "dir_print": [
+      0.5799,
+      -0.8061,
+      -0.1181
+     ],
+     "value": 139.7,
+     "unit": "N",
+     "case": "corner hit 35 g on UB7 alone, dir (+0.94 +0.00 -0.34)",
+     "feature": "socket T6-B5",
+     "moment_Nmm": 4.3
+    },
+    {
+     "dir": [
+      1.0,
+      0.0,
+      -0.0006
+     ],
+     "dir_print": [
+      -0.8068,
+      0.4945,
+      -0.3233
+     ],
+     "value": 123.7,
+     "unit": "N",
+     "case": "corner hit 35 g on UB5 alone, dir (-0.00 -0.92 -0.38)",
+     "feature": "socket M5-T6",
+     "moment_Nmm": 3.9
+    },
+    {
+     "dir": [
+      0.0558,
+      0.8292,
+      -0.5562
+     ],
+     "dir_print": [
+      -0.5789,
+      -0.815,
+      0.0242
+     ],
+     "value": 119.9,
+     "unit": "N",
+     "case": "corner hit 35 g on UB7 alone, dir (+0.94 +0.00 -0.34)",
+     "feature": "socket T6-B7",
+     "moment_Nmm": 23.5
+    }
+   ],
+   "sockets": 6,
+   "printed_bars": 0,
+   "util_in_plane": 0.165,
+   "util_layer": 0.167,
+   "case": "corner hit 35 g on UB7 alone, dir (+0.94 +0.00 -0.34)",
+   "feature": "socket T6-B5 (i end) pull-out",
+   "ok": true,
+   "suggest": null,
+   "topo": false
+  },
+  {
+   "name": "node M1",
+   "material": "pctg",
+   "role": "cage",
+   "group": "cage nodes",
+   "down_normal": [
+    0.564,
+    0.542,
+    -0.623
+   ],
+   "build_dir": [
+    -0.564,
+    -0.542,
+    0.623
+   ],
+   "orientation_source": "the manifest's print_down",
+   "bed_face_mm2": 0.0,
+   "size_mm": [
+    26.7,
+    17.1,
+    21.9
+   ],
+   "fits_bed": true,
+   "t8_down_normal": [
+    0.0,
+    -0.1215,
+    -0.9926
+   ],
+   "same_as_t8": false,
+   "print_axes": "x, y on the bed, z up (the build direction); dir_print = R dir, R drone -> print",
+   "R_drone_to_print": [
+    [
+     -0.82577,
+     0.37019,
+     -0.42551
+    ],
+    [
+     0.0,
+     -0.75445,
+     -0.65636
+    ],
+    [
+     -0.564,
+     -0.542,
+     0.623
+    ]
+   ],
+   "strength_xy_MPa": 35.9,
+   "strength_z_MPa": 21.0,
+   "loads": [
+    {
+     "dir": [
+      -1.0,
+      0.0,
+      0.0006
+     ],
+     "dir_print": [
+      0.8255,
+      -0.0005,
+      0.5644
+     ],
+     "value": 124.2,
+     "unit": "N",
+     "case": "corner hit 35 g on UB1 alone, dir (-0.00 +0.92 -0.38)",
+     "feature": "socket T0-M1",
+     "moment_Nmm": 7.8
+    },
+    {
+     "dir": [
+      1.0,
+      -0.0,
+      0.0007
+     ],
+     "dir_print": [
+      -0.8261,
+      -0.0004,
+      -0.5636
+     ],
+     "value": 124.2,
+     "unit": "N",
+     "case": "corner hit 35 g on UB1 alone, dir (-0.00 +0.92 -0.38)",
+     "feature": "socket M1-T2",
+     "moment_Nmm": 8.2
+    },
+    {
+     "dir": [
+      0.0382,
+      0.3331,
+      -0.9421
+     ],
+     "dir_print": [
+      0.4926,
+      0.367,
+      -0.7891
+     ],
+     "value": 2.3,
+     "unit": "N",
+     "case": "crash 35 g dir (+0.00 +0.00 +1.00) on UT0-UT2-UT4-UT6",
+     "feature": "socket M1-B1",
+     "moment_Nmm": 35.6
+    }
+   ],
+   "sockets": 4,
+   "printed_bars": 0,
+   "util_in_plane": 0.027,
+   "util_layer": 0.035,
+   "case": "crash 35 g dir (+0.00 +0.00 -1.00) on UB1-UB5-UB7-UB0-UB6-UB3-UB4-UB2",
+   "feature": "socket T0-M1 (j end) pull-out",
+   "ok": true,
+   "suggest": null,
+   "topo": false
+  },
+  {
+   "name": "node M3",
+   "material": "pctg",
+   "role": "cage",
+   "group": "cage nodes",
+   "down_normal": [
+    -0.5559,
+    -0.5269,
+    -0.6429
+   ],
+   "build_dir": [
+    0.5559,
+    0.5269,
+    0.6429
+   ],
+   "orientation_source": "the manifest's print_down",
+   "bed_face_mm2": 0.0,
+   "size_mm": [
+    25.8,
+    17.1,
+    22.5
+   ],
+   "fits_bed": true,
+   "t8_down_normal": [
+    0.1215,
+    -0.0,
+    -0.9926
+   ],
+   "same_as_t8": false,
+   "print_axes": "x, y on the bed, z up (the build direction); dir_print = R dir, R drone -> print",
+   "R_drone_to_print": [
+    [
+     0.34465,
+     -0.84992,
+     0.39857
+    ],
+    [
+     0.75643,
+     0.0,
+     -0.65408
+    ],
+    [
+     0.55591,
+     0.52692,
+     0.6429
+    ]
+   ],
+   "strength_xy_MPa": 35.9,
+   "strength_z_MPa": 21.0,
+   "loads": [
+    {
+     "dir": [
+      -0.0001,
+      -1.0,
+      0.0006
+     ],
+     "dir_print": [
+      0.8501,
+      -0.0005,
+      -0.5266
+     ],
+     "value": 133.1,
+     "unit": "N",
+     "case": "corner hit 35 g on UB3 alone, dir (-0.92 +0.00 -0.38)",
+     "feature": "socket T2-M3",
+     "moment_Nmm": 8.4
+    },
+    {
+     "dir": [
+      -0.0001,
+      1.0,
+      0.0006
+     ],
+     "dir_print": [
+      -0.8497,
+      -0.0005,
+      0.5272
+     ],
+     "value": 133.1,
+     "unit": "N",
+     "case": "corner hit 35 g on UB3 alone, dir (-0.92 +0.00 -0.38)",
+     "feature": "socket M3-T4",
+     "moment_Nmm": 8.4
+    },
+    {
+     "dir": [
+      0.9861,
+      0.0,
+      0.1659
+     ],
+     "dir_print": [
+      0.406,
+      0.6374,
+      0.6549
+     ],
+     "value": 3.7,
+     "unit": "N",
+     "case": "corner hit 35 g on UB3 alone, dir (-0.92 +0.00 -0.38)",
+     "feature": "socket R0-M3",
+     "moment_Nmm": 39.9
+    }
+   ],
+   "sockets": 4,
+   "printed_bars": 0,
+   "util_in_plane": 0.129,
+   "util_layer": 0.16,
+   "case": "crash 35 g dir (+0.00 +0.00 +1.00) on UT0-UT2-UT4-UT6",
+   "feature": "socket M3-T4 (i end) pull-out",
+   "ok": true,
+   "suggest": null,
+   "topo": false
+  },
+  {
+   "name": "node M5",
+   "material": "pctg",
+   "role": "cage",
+   "group": "cage nodes",
+   "down_normal": [
+    0.564,
+    -0.542,
+    -0.623
+   ],
+   "build_dir": [
+    -0.564,
+    0.542,
+    0.623
+   ],
+   "orientation_source": "the manifest's print_down",
+   "bed_face_mm2": 0.0,
+   "size_mm": [
+    26.7,
+    17.1,
+    21.9
+   ],
+   "fits_bed": true,
+   "t8_down_normal": [
+    0.0,
+    0.1215,
+    -0.9926
+   ],
+   "same_as_t8": false,
+   "print_axes": "x, y on the bed, z up (the build direction); dir_print = R dir, R drone -> print",
+   "R_drone_to_print": [
+    [
+     0.82577,
+     0.37019,
+     0.42551
+    ],
+    [
+     0.0,
+     0.75445,
+     -0.65636
+    ],
+    [
+     -0.564,
+     0.542,
+     0.623
+    ]
+   ],
+   "strength_xy_MPa": 35.9,
+   "strength_z_MPa": 21.0,
+   "loads": [
+    {
+     "dir": [
+      -1.0,
+      -0.0,
+      0.0006
+     ],
+     "dir_print": [
+      -0.8255,
+      -0.0004,
+      0.5644
+     ],
+     "value": 123.7,
+     "unit": "N",
+     "case": "corner hit 35 g on UB5 alone, dir (-0.00 -0.92 -0.38)",
+     "feature": "socket M5-T6",
+     "moment_Nmm": 7.8
+    },
+    {
+     "dir": [
+      1.0,
+      0.0,
+      0.0007
+     ],
+     "dir_print": [
+      0.8261,
+      -0.0004,
+      -0.5636
+     ],
+     "value": 123.7,
+     "unit": "N",
+     "case": "corner hit 35 g on UB5 alone, dir (-0.00 -0.92 -0.38)",
+     "feature": "socket T4-M5",
+     "moment_Nmm": 8.2
+    },
+    {
+     "dir": [
+      0.0379,
+      -0.3365,
+      -0.9409
+     ],
+     "dir_print": [
+      -0.4937,
+      0.3637,
+      -0.79
+     ],
+     "value": 2.3,
+     "unit": "N",
+     "case": "crash 35 g dir (+0.00 +0.00 +1.00) on UT0-UT2-UT4-UT6",
+     "feature": "socket M5-B5",
+     "moment_Nmm": 35.5
+    }
+   ],
+   "sockets": 4,
+   "printed_bars": 0,
+   "util_in_plane": 0.028,
+   "util_layer": 0.035,
+   "case": "crash 35 g dir (+0.00 +0.00 -1.00) on UB1-UB5-UB7-UB0-UB6-UB3-UB4-UB2",
+   "feature": "socket M5-T6 (i end) pull-out",
+   "ok": true,
+   "suggest": null,
+   "topo": false
+  },
+  {
+   "name": "node M7",
+   "material": "pctg",
+   "role": "cage",
+   "group": "cage nodes",
+   "down_normal": [
+    -0.002,
+    0.032,
+    -0.9995
+   ],
+   "build_dir": [
+    0.002,
+    -0.032,
+    0.9995
+   ],
+   "orientation_source": "the manifest's print_down",
+   "bed_face_mm2": 0.0,
+   "size_mm": [
+    26.3,
+    16.7,
+    8.2
+   ],
+   "fits_bed": true,
+   "t8_down_normal": [
+    -1.0,
+    -0.0,
+    0.0
+   ],
+   "same_as_t8": false,
+   "print_axes": "x, y on the bed, z up (the build direction); dir_print = R dir, R drone -> print",
+   "R_drone_to_print": [
+    [
+     6e-05,
+     0.99949,
+     0.03198
+    ],
+    [
+     -1.0,
+     0.0,
+     0.002
+    ],
+    [
+     0.002,
+     -0.03198,
+     0.99949
+    ]
+   ],
+   "strength_xy_MPa": 35.9,
+   "strength_z_MPa": 21.0,
+   "loads": [
+    {
+     "dir": [
+      -0.0004,
+      -1.0,
+      -0.0034
+     ],
+     "dir_print": [
+      -0.9996,
+      0.0004,
+      0.0285
+     ],
+     "value": 70.0,
+     "unit": "N",
+     "case": "corner hit 35 g on UT0 alone, dir (+0.68 +0.68 +0.28)",
+     "feature": "socket M7-T0",
+     "moment_Nmm": 17.4
+    },
+    {
+     "dir": [
+      -0.0004,
+      1.0,
+      -0.0034
+     ],
+     "dir_print": [
+      0.9994,
+      0.0004,
+      -0.0354
+     ],
+     "value": 69.9,
+     "unit": "N",
+     "case": "corner hit 35 g on UT6 alone, dir (+0.68 -0.68 +0.28)",
+     "feature": "socket T6-M7",
+     "moment_Nmm": 17.4
+    },
+    {
+     "dir": [
+      1.0,
+      -0.0001,
+      -0.0098
+     ],
+     "dir_print": [
+      -0.0004,
+      -1.0,
+      -0.0078
+     ],
+     "value": 1.0,
+     "unit": "N",
+     "case": "crash 35 g dir (-1.00 +0.00 +0.00) on UB3-UT2-UT4",
+     "feature": "socket R0-M7",
+     "moment_Nmm": 2.4
+    }
+   ],
+   "sockets": 3,
+   "printed_bars": 0,
+   "util_in_plane": 0.075,
+   "util_layer": 0.075,
+   "case": "crash 35 g dir (+0.00 +0.00 -1.00) on UB1-UB5-UB7-UB0-UB6-UB3-UB4-UB2",
+   "feature": "socket T6-M7 (j end) pull-out",
+   "ok": true,
+   "suggest": null,
+   "topo": false
+  },
+  {
+   "name": "node B0",
+   "material": "pctg",
+   "role": "cage",
+   "group": "cage nodes",
+   "down_normal": [
+    -0.605,
+    -0.661,
+    -0.444
+   ],
+   "build_dir": [
+    0.605,
+    0.661,
+    0.444
+   ],
+   "orientation_source": "the manifest's print_down",
+   "bed_face_mm2": 0.0,
+   "size_mm": [
+    25.2,
+    20.0,
+    24.2
+   ],
+   "fits_bed": true,
+   "t8_down_normal": [
+    -0.183,
+    -0.183,
+    0.9659
+   ],
+   "same_as_t8": false,
+   "print_axes": "x, y on the bed, z up (the build direction); dir_print = R dir, R drone -> print",
+   "R_drone_to_print": [
+    [
+     0.77192,
+     -0.35007,
+     -0.53066
+    ],
+    [
+     -0.19532,
+     0.66375,
+     -0.722
+    ],
+    [
+     0.60498,
+     0.66097,
+     0.44398
+    ]
+   ],
+   "strength_xy_MPa": 35.9,
+   "strength_z_MPa": 21.0,
+   "loads": [
+    {
+     "dir": [
+      -0.6,
+      -0.5979,
+      0.5315
+     ],
+     "dir_print": [
+      -0.5359,
+      -0.6634,
+      -0.5222
+     ],
+     "value": 207.1,
+     "unit": "N",
+     "case": "corner hit 35 g on UB7 alone, dir (+0.94 +0.00 -0.34)",
+     "feature": "socket P0-B0",
+     "moment_Nmm": 50.7
+    },
+    {
+     "dir": [
+      1.0,
+      0.0001,
+      -0.0014
+     ],
+     "dir_print": [
+      0.7726,
+      -0.1943,
+      0.6044
+     ],
+     "value": 158.9,
+     "unit": "N",
+     "case": "corner hit 35 g on UB7 alone, dir (+0.94 +0.00 -0.34)",
+     "feature": "socket B0-B1",
+     "moment_Nmm": 34.1
+    },
+    {
+     "dir": [
+      -0.1679,
+      0.9858,
+      -0.0016
+     ],
+     "dir_print": [
+      -0.4739,
+      0.6883,
+      0.5493
+     ],
+     "value": 139.3,
+     "unit": "N",
+     "case": "corner hit 35 g on UB7 alone, dir (+0.94 +0.00 -0.34)",
+     "feature": "socket B7-B0",
+     "moment_Nmm": 50.1
+    }
+   ],
+   "sockets": 4,
+   "printed_bars": 0,
+   "util_in_plane": 0.244,
+   "util_layer": 0.302,
+   "case": "corner hit 35 g on UB7 alone, dir (+0.94 +0.00 -0.34)",
+   "feature": "socket P0-B0 (j end) pull-out",
+   "ok": true,
+   "suggest": null,
+   "topo": false
+  },
+  {
+   "name": "node B1",
+   "material": "pctg",
+   "role": "cage",
+   "group": "cage nodes",
+   "down_normal": [
+    -0.317,
+    -0.7891,
+    -0.5261
+   ],
+   "build_dir": [
+    0.317,
+    0.7891,
+    0.5261
+   ],
+   "orientation_source": "the manifest's print_down",
+   "bed_face_mm2": 0.0,
+   "size_mm": [
+    37.5,
+    29.6,
+    34.4
+   ],
+   "fits_bed": true,
+   "t8_down_normal": [
+    -0.3873,
+    -0.3005,
+    -0.8716
+   ],
+   "same_as_t8": false,
+   "print_axes": "x, y on the bed, z up (the build direction); dir_print = R dir, R drone -> print",
+   "R_drone_to_print": [
+    [
+     -0.94841,
+     0.2638,
+     0.17587
+    ],
+    [
+     -0.0,
+     -0.5547,
+     0.83205
+    ],
+    [
+     0.31705,
+     0.78912,
+     0.52608
+    ]
+   ],
+   "strength_xy_MPa": 35.9,
+   "strength_z_MPa": 21.0,
+   "loads": [
+    {
+     "dir": [
+      -0.0016,
+      0.9514,
+      -0.3081
+     ],
+     "dir_print": [
+      0.1983,
+      -0.7841,
+      0.5882
+     ],
+     "value": 240.7,
+     "unit": "N",
+     "case": "corner hit 35 g on UB1 alone, dir (-0.00 +0.92 -0.38)",
+     "feature": "socket B1-CW",
+     "moment_Nmm": 37.4
+    },
+    {
+     "dir": [
+      -1.0,
+      -0.0001,
+      0.0014
+     ],
+     "dir_print": [
+      0.9486,
+      0.0012,
+      -0.3164
+     ],
+     "value": 158.9,
+     "unit": "N",
+     "case": "corner hit 35 g on UB7 alone, dir (+0.94 +0.00 -0.34)",
+     "feature": "socket B0-B1",
+     "moment_Nmm": 26.8
+    },
+    {
+     "dir": [
+      -0.662,
+      0.567,
+      -0.4903
+     ],
+     "dir_print": [
+      0.6911,
+      -0.7224,
+      -0.0204
+     ],
+     "value": 153.1,
+     "unit": "N",
+     "case": "corner hit 35 g on UB7 alone, dir (+0.94 +0.00 -0.34)",
+     "feature": "socket P0-B1",
+     "moment_Nmm": 73.6
+    }
+   ],
+   "sockets": 8,
+   "printed_bars": 0,
+   "util_in_plane": 0.164,
+   "util_layer": 0.215,
+   "case": "corner hit 35 g on UB7 alone, dir (+0.94 +0.00 -0.34)",
+   "feature": "socket T0-B1 (j end) pull-out",
+   "ok": true,
+   "suggest": null,
+   "topo": false
+  },
+  {
+   "name": "node B2",
+   "material": "pctg",
+   "role": "cage",
+   "group": "cage nodes",
+   "down_normal": [
+    -0.5502,
+    -0.5742,
+    -0.6062
+   ],
+   "build_dir": [
+    0.5502,
+    0.5742,
+    0.6062
+   ],
+   "orientation_source": "the manifest's print_down",
+   "bed_face_mm2": 0.0,
+   "size_mm": [
+    23.6,
+    19.5,
+    24.0
+   ],
+   "fits_bed": true,
+   "t8_down_normal": [
+    0.183,
+    -0.183,
+    0.9659
+   ],
+   "same_as_t8": false,
+   "print_axes": "x, y on the bed, z up (the build direction); dir_print = R dir, R drone -> print",
+   "R_drone_to_print": [
+    [
+     0.81051,
+     -0.54189,
+     -0.22234
+    ],
+    [
+     0.20084,
+     0.6137,
+     -0.76357
+    ],
+    [
+     0.55022,
+     0.57423,
+     0.60624
+    ]
+   ],
+   "strength_xy_MPa": 35.9,
+   "strength_z_MPa": 21.0,
+   "loads": [
+    {
+     "dir": [
+      -0.6001,
+      0.6001,
+      -0.529
+     ],
+     "dir_print": [
+      -0.6939,
+      0.6517,
+      -0.3063
+     ],
+     "value": 161.3,
+     "unit": "N",
+     "case": "corner hit 35 g on UB2 alone, dir (-0.68 +0.68 -0.28)",
+     "feature": "socket P1-B2",
+     "moment_Nmm": 11.2
+    },
+    {
+     "dir": [
+      0.6007,
+      -0.5998,
+      0.5285
+     ],
+     "dir_print": [
+      0.6944,
+      -0.651,
+      0.3065
+     ],
+     "value": 137.0,
+     "unit": "N",
+     "case": "crash 35 g dir (+0.00 +0.00 +1.00) on UT0-UT2-UT4-UT6",
+     "feature": "socket P1-B2",
+     "moment_Nmm": 8.2
+    },
+    {
+     "dir": [
+      -1.0,
+      -0.0035,
+      -0.0016
+     ],
+     "dir_print": [
+      -0.8082,
+      -0.2018,
+      -0.5532
+     ],
+     "value": 92.0,
+     "unit": "N",
+     "case": "crash 35 g dir (+0.00 +0.00 +1.00) on UT0-UT2-UT4-UT6",
+     "feature": "socket B1-B2",
+     "moment_Nmm": 26.8
+    }
+   ],
+   "sockets": 4,
+   "printed_bars": 0,
+   "util_in_plane": 0.162,
+   "util_layer": 0.175,
+   "case": "crash 35 g dir (+0.00 +0.00 +1.00) on UT0-UT2-UT4-UT6",
+   "feature": "socket P1-B2 (j end) pull-out",
+   "ok": true,
+   "suggest": null,
+   "topo": false
+  },
+  {
+   "name": "node B3",
+   "material": "pctg",
+   "role": "cage",
+   "group": "cage nodes",
+   "down_normal": [
+    0.9474,
+    -0.025,
+    -0.3191
+   ],
+   "build_dir": [
+    -0.9474,
+    0.025,
+    0.3191
+   ],
+   "orientation_source": "the manifest's print_down",
+   "bed_face_mm2": 0.0,
+   "size_mm": [
+    44.1,
+    37.6,
+    32.4
+   ],
+   "fits_bed": true,
+   "t8_down_normal": [
+    -0.6605,
+    0.1789,
+    -0.7292
+   ],
+   "same_as_t8": false,
+   "print_axes": "x, y on the bed, z up (the build direction); dir_print = R dir, R drone -> print",
+   "R_drone_to_print": [
+    [
+     -0.31923,
+     -0.0,
+     -0.94768
+    ],
+    [
+     -0.0237,
+     -0.99969,
+     0.00798
+    ],
+    [
+     -0.94738,
+     0.02501,
+     0.31913
+    ]
+   ],
+   "strength_xy_MPa": 35.9,
+   "strength_z_MPa": 21.0,
+   "loads": [
+    {
+     "dir": [
+      -0.0647,
+      -0.8282,
+      0.5567
+     ],
+     "dir_print": [
+      -0.5069,
+      0.8339,
+      0.2182
+     ],
+     "value": 119.0,
+     "unit": "N",
+     "case": "corner hit 35 g on UB3 alone, dir (-0.92 +0.00 -0.38)",
+     "feature": "socket T4-B3",
+     "moment_Nmm": 60.3
+    },
+    {
+     "dir": [
+      -0.0647,
+      0.8282,
+      0.5567
+     ],
+     "dir_print": [
+      -0.5069,
+      -0.822,
+      0.2596
+     ],
+     "value": 118.5,
+     "unit": "N",
+     "case": "corner hit 35 g on UB3 alone, dir (-0.92 +0.00 -0.38)",
+     "feature": "socket T2-B3",
+     "moment_Nmm": 60.3
+    },
+    {
+     "dir": [
+      -0.9366,
+      0.1555,
+      -0.3139
+     ],
+     "dir_print": [
+      0.5965,
+      -0.1357,
+      0.7911
+     ],
+     "value": 113.1,
+     "unit": "N",
+     "case": "corner hit 35 g on UB3 alone, dir (-0.92 +0.00 -0.38)",
+     "feature": "socket B3-CQr",
+     "moment_Nmm": 290.2
+    }
+   ],
+   "sockets": 9,
+   "printed_bars": 0,
+   "util_in_plane": 0.14,
+   "util_layer": 0.191,
+   "case": "corner hit 35 g on UB3 alone, dir (-0.92 +0.00 -0.38)",
+   "feature": "socket M3-B3 (j end) end moment",
+   "ok": true,
+   "suggest": null,
+   "topo": false
+  },
+  {
+   "name": "node B4",
+   "material": "pctg",
+   "role": "cage",
+   "group": "cage nodes",
+   "down_normal": [
+    -0.5502,
+    0.5742,
+    -0.6062
+   ],
+   "build_dir": [
+    0.5502,
+    -0.5742,
+    0.6062
+   ],
+   "orientation_source": "the manifest's print_down",
+   "bed_face_mm2": 0.0,
+   "size_mm": [
+    23.6,
+    19.5,
+    24.0
+   ],
+   "fits_bed": true,
+   "t8_down_normal": [
+    0.183,
+    0.183,
+    0.9659
+   ],
+   "same_as_t8": false,
+   "print_axes": "x, y on the bed, z up (the build direction); dir_print = R dir, R drone -> print",
+   "R_drone_to_print": [
+    [
+     -0.81051,
+     -0.54189,
+     0.22234
+    ],
+    [
+     0.20084,
+     -0.6137,
+     -0.76357
+    ],
+    [
+     0.55022,
+     -0.57423,
+     0.60624
+    ]
+   ],
+   "strength_xy_MPa": 35.9,
+   "strength_z_MPa": 21.0,
+   "loads": [
+    {
+     "dir": [
+      -0.6001,
+      -0.6001,
+      -0.529
+     ],
+     "dir_print": [
+      0.6939,
+      0.6517,
+      -0.3063
+     ],
+     "value": 161.4,
+     "unit": "N",
+     "case": "corner hit 35 g on UB4 alone, dir (-0.68 -0.68 -0.28)",
+     "feature": "socket P2-B4",
+     "moment_Nmm": 11.2
+    },
+    {
+     "dir": [
+      0.6007,
+      0.5998,
+      0.5285
+     ],
+     "dir_print": [
+      -0.6945,
+      -0.651,
+      0.3065
+     ],
+     "value": 137.0,
+     "unit": "N",
+     "case": "crash 35 g dir (+0.00 +0.00 +1.00) on UT0-UT2-UT4-UT6",
+     "feature": "socket P2-B4",
+     "moment_Nmm": 8.0
+    },
+    {
+     "dir": [
+      -1.0,
+      0.0035,
+      -0.0016
+     ],
+     "dir_print": [
+      0.8082,
+      -0.2018,
+      -0.5532
+     ],
+     "value": 92.0,
+     "unit": "N",
+     "case": "crash 35 g dir (+0.00 +0.00 +1.00) on UT0-UT2-UT4-UT6",
+     "feature": "socket B4-B5",
+     "moment_Nmm": 26.8
+    }
+   ],
+   "sockets": 4,
+   "printed_bars": 0,
+   "util_in_plane": 0.162,
+   "util_layer": 0.175,
+   "case": "crash 35 g dir (+0.00 +0.00 +1.00) on UT0-UT2-UT4-UT6",
+   "feature": "socket P2-B4 (j end) pull-out",
+   "ok": true,
+   "suggest": null,
+   "topo": false
+  },
+  {
+   "name": "node B5",
+   "material": "pctg",
+   "role": "cage",
+   "group": "cage nodes",
+   "down_normal": [
+    -0.317,
+    0.7891,
+    -0.5261
+   ],
+   "build_dir": [
+    0.317,
+    -0.7891,
+    0.5261
+   ],
+   "orientation_source": "the manifest's print_down",
+   "bed_face_mm2": 0.0,
+   "size_mm": [
+    37.5,
+    29.6,
+    34.4
+   ],
+   "fits_bed": true,
+   "t8_down_normal": [
+    -0.3873,
+    0.3005,
+    -0.8716
+   ],
+   "same_as_t8": false,
+   "print_axes": "x, y on the bed, z up (the build direction); dir_print = R dir, R drone -> print",
+   "R_drone_to_print": [
+    [
+     0.94841,
+     0.2638,
+     -0.17587
+    ],
+    [
+     -0.0,
+     0.5547,
+     0.83205
+    ],
+    [
+     0.31705,
+     -0.78912,
+     0.52608
+    ]
+   ],
+   "strength_xy_MPa": 35.9,
+   "strength_z_MPa": 21.0,
+   "loads": [
+    {
+     "dir": [
+      -0.0015,
+      -0.9513,
+      -0.3083
+     ],
+     "dir_print": [
+      -0.1981,
+      -0.7842,
+      0.588
+     ],
+     "value": 240.7,
+     "unit": "N",
+     "case": "corner hit 35 g on UB5 alone, dir (-0.00 -0.92 -0.38)",
+     "feature": "socket B5-CWr",
+     "moment_Nmm": 36.4
+    },
+    {
+     "dir": [
+      -1.0,
+      0.0001,
+      0.0014
+     ],
+     "dir_print": [
+      -0.9486,
+      0.0012,
+      -0.3164
+     ],
+     "value": 159.1,
+     "unit": "N",
+     "case": "corner hit 35 g on UB7 alone, dir (+0.94 +0.00 -0.34)",
+     "feature": "socket B5-B6",
+     "moment_Nmm": 26.9
+    },
+    {
+     "dir": [
+      -0.662,
+      -0.567,
+      -0.4903
+     ],
+     "dir_print": [
+      -0.6912,
+      -0.7224,
+      -0.0204
+     ],
+     "value": 153.3,
+     "unit": "N",
+     "case": "corner hit 35 g on UB7 alone, dir (+0.94 +0.00 -0.34)",
+     "feature": "socket P3-B5",
+     "moment_Nmm": 73.8
+    }
+   ],
+   "sockets": 8,
+   "printed_bars": 0,
+   "util_in_plane": 0.165,
+   "util_layer": 0.216,
+   "case": "corner hit 35 g on UB7 alone, dir (+0.94 +0.00 -0.34)",
+   "feature": "socket T6-B5 (j end) pull-out",
+   "ok": true,
+   "suggest": null,
+   "topo": false
+  },
+  {
+   "name": "node B6",
+   "material": "pctg",
+   "role": "cage",
+   "group": "cage nodes",
+   "down_normal": [
+    -0.605,
+    0.661,
+    -0.444
+   ],
+   "build_dir": [
+    0.605,
+    -0.661,
+    0.444
+   ],
+   "orientation_source": "the manifest's print_down",
+   "bed_face_mm2": 0.0,
+   "size_mm": [
+    25.2,
+    20.0,
+    24.2
+   ],
+   "fits_bed": true,
+   "t8_down_normal": [
+    -0.183,
+    0.183,
+    0.9659
+   ],
+   "same_as_t8": false,
+   "print_axes": "x, y on the bed, z up (the build direction); dir_print = R dir, R drone -> print",
+   "R_drone_to_print": [
+    [
+     -0.77192,
+     -0.35007,
+     0.53066
+    ],
+    [
+     -0.19532,
+     -0.66375,
+     -0.722
+    ],
+    [
+     0.60498,
+     -0.66097,
+     0.44398
+    ]
+   ],
+   "strength_xy_MPa": 35.9,
+   "strength_z_MPa": 21.0,
+   "loads": [
+    {
+     "dir": [
+      -0.6,
+      0.5979,
+      0.5315
+     ],
+     "dir_print": [
+      0.5359,
+      -0.6634,
+      -0.5222
+     ],
+     "value": 207.4,
+     "unit": "N",
+     "case": "corner hit 35 g on UB7 alone, dir (+0.94 +0.00 -0.34)",
+     "feature": "socket P3-B6",
+     "moment_Nmm": 50.8
+    },
+    {
+     "dir": [
+      1.0,
+      -0.0001,
+      -0.0014
+     ],
+     "dir_print": [
+      -0.7726,
+      -0.1943,
+      0.6044
+     ],
+     "value": 159.1,
+     "unit": "N",
+     "case": "corner hit 35 g on UB7 alone, dir (+0.94 +0.00 -0.34)",
+     "feature": "socket B5-B6",
+     "moment_Nmm": 34.1
+    },
+    {
+     "dir": [
+      -0.1679,
+      -0.9858,
+      -0.0016
+     ],
+     "dir_print": [
+      0.4739,
+      0.6883,
+      0.5493
+     ],
+     "value": 139.5,
+     "unit": "N",
+     "case": "corner hit 35 g on UB7 alone, dir (+0.94 +0.00 -0.34)",
+     "feature": "socket B6-B7",
+     "moment_Nmm": 50.1
+    }
+   ],
+   "sockets": 4,
+   "printed_bars": 0,
+   "util_in_plane": 0.244,
+   "util_layer": 0.303,
+   "case": "corner hit 35 g on UB7 alone, dir (+0.94 +0.00 -0.34)",
+   "feature": "socket P3-B6 (j end) pull-out",
+   "ok": true,
+   "suggest": null,
+   "topo": false
+  },
+  {
+   "name": "node B7",
+   "material": "pctg",
+   "role": "cage",
+   "group": "cage nodes",
+   "down_normal": [
+    -0.822,
+    -0.022,
+    -0.569
+   ],
+   "build_dir": [
+    0.822,
+    0.022,
+    0.569
+   ],
+   "orientation_source": "the manifest's print_down",
+   "bed_face_mm2": 0.0,
+   "size_mm": [
+    38.3,
+    18.5,
+    18.0
+   ],
+   "fits_bed": true,
+   "t8_down_normal": [
+    0.2588,
+    0.0,
+    -0.9659
+   ],
+   "same_as_t8": false,
+   "print_axes": "x, y on the bed, z up (the build direction); dir_print = R dir, R drone -> print",
+   "R_drone_to_print": [
+    [
+     0.01689,
+     -0.99976,
+     0.01426
+    ],
+    [
+     0.56919,
+     -0.00211,
+     -0.8222
+    ],
+    [
+     0.82203,
+     0.022,
+     0.56902
+    ]
+   ],
+   "strength_xy_MPa": 35.9,
+   "strength_z_MPa": 21.0,
+   "loads": [
+    {
+     "dir": [
+      0.6894,
+      0.5774,
+      -0.4375
+     ],
+     "dir_print": [
+      -0.5719,
+      0.7508,
+      0.3304
+     ],
+     "value": 160.4,
+     "unit": "N",
+     "case": "corner hit 35 g on UB7 alone, dir (+0.94 +0.00 -0.34)",
+     "feature": "socket P3-B7",
+     "moment_Nmm": 82.2
+    },
+    {
+     "dir": [
+      0.6894,
+      -0.5774,
+      -0.4375
+     ],
+     "dir_print": [
+      0.5827,
+      0.7533,
+      0.305
+     ],
+     "value": 160.2,
+     "unit": "N",
+     "case": "corner hit 35 g on UB7 alone, dir (+0.94 +0.00 -0.34)",
+     "feature": "socket P0-B7",
+     "moment_Nmm": 82.1
+    },
+    {
+     "dir": [
+      0.1679,
+      0.9858,
+      0.0016
+     ],
+     "dir_print": [
+      -0.9827,
+      0.0922,
+      0.1606
+     ],
+     "value": 139.5,
+     "unit": "N",
+     "case": "corner hit 35 g on UB7 alone, dir (+0.94 +0.00 -0.34)",
+     "feature": "socket B6-B7",
+     "moment_Nmm": 69.1
+    }
+   ],
+   "sockets": 6,
+   "printed_bars": 0,
+   "util_in_plane": 0.141,
+   "util_layer": 0.152,
+   "case": "corner hit 35 g on UB7 alone, dir (+0.94 +0.00 -0.34)",
+   "feature": "socket T0-B7 (j end) pull-out",
+   "ok": true,
+   "suggest": null,
+   "topo": false
+  },
+  {
+   "name": "node R0",
+   "material": "pctg",
+   "role": "cage",
+   "group": "cage nodes",
+   "down_normal": [
+    -0.1149,
+    0.5387,
+    -0.8346
+   ],
+   "build_dir": [
+    0.1149,
+    -0.5387,
+    0.8346
+   ],
+   "orientation_source": "the manifest's print_down",
+   "bed_face_mm2": 0.0,
+   "size_mm": [
+    34.9,
+    30.7,
+    26.3
+   ],
+   "fits_bed": true,
+   "t8_down_normal": [
+    -0.8051,
+    0.0,
+    -0.5932
+   ],
+   "same_as_t8": false,
+   "print_axes": "x, y on the bed, z up (the build direction); dir_print = R dir, R drone -> print",
+   "R_drone_to_print": [
+    [
+     0.94071,
+     0.32895,
+     0.08278
+    ],
+    [
+     -0.31914,
+     0.7756,
+     0.54461
+    ],
+    [
+     0.11494,
+     -0.53874,
+     0.83459
+    ]
+   ],
+   "strength_xy_MPa": 35.9,
+   "strength_z_MPa": 21.0,
+   "loads": [
+    {
+     "dir": [
+      -0.805,
+      0.0004,
+      -0.5933
+     ],
+     "dir_print": [
+      -0.8063,
+      -0.0659,
+      -0.5879
+     ],
+     "value": 193.3,
+     "unit": "N",
+     "case": "crash 35 g dir (+0.00 +0.00 +1.00) on UT0-UT2-UT4-UT6",
+     "feature": "socket R0-CR2",
+     "moment_Nmm": 4.0
+    },
+    {
+     "dir": [
+      0.8047,
+      -0.0004,
+      0.5937
+     ],
+     "dir_print": [
+      0.806,
+      0.0662,
+      0.5882
+     ],
+     "value": 187.3,
+     "unit": "N",
+     "case": "crash 35 g dir (+0.00 +0.00 -1.00) on UB1-UB5-UB7-UB0-UB6-UB3-UB4-UB2",
+     "feature": "socket R0-CR2",
+     "moment_Nmm": 6.5
+    },
+    {
+     "dir": [
+      -0.623,
+      0.0008,
+      0.7822
+     ],
+     "dir_print": [
+      -0.521,
+      0.6255,
+      0.5808
+     ],
+     "value": 144.8,
+     "unit": "N",
+     "case": "crash 35 g dir (+0.00 +0.00 +1.00) on UT0-UT2-UT4-UT6",
+     "feature": "socket R0-CR0",
+     "moment_Nmm": 12.7
+    }
+   ],
+   "sockets": 10,
+   "printed_bars": 0,
+   "util_in_plane": 0.205,
+   "util_layer": 0.265,
+   "case": "crash 35 g dir (+0.00 +0.00 +1.00) on UT0-UT2-UT4-UT6",
+   "feature": "socket R0-CR2 (i end) pull-out",
+   "ok": true,
+   "suggest": null,
+   "topo": false
+  },
+  {
+   "name": "dome T0",
+   "material": "tpu_foam",
+   "role": "cage",
+   "group": "crush domes",
+   "down_normal": [
+    -0.579,
+    -0.579,
+    -0.574
+   ],
+   "build_dir": [
+    0.579,
+    0.579,
+    0.574
+   ],
+   "orientation_source": "the manifest's print_down",
+   "bed_face_mm2": 67.7,
+   "size_mm": [
+    29.6,
+    29.6,
+    13.9
+   ],
+   "fits_bed": true,
+   "t8_down_normal": [
+    -0.5793,
+    -0.5793,
+    -0.5735
+   ],
+   "same_as_t8": true,
+   "print_axes": "x, y on the bed, z up (the build direction); dir_print = R dir, R drone -> print",
+   "R_drone_to_print": [
+    [
+     -0.4401,
+     -0.3707,
+     0.81786
+    ],
+    [
+     0.68634,
+     -0.72617,
+     0.04018
+    ],
+    [
+     0.57901,
+     0.57901,
+     0.57401
+    ]
+   ],
+   "strength_xy_MPa": null,
+   "strength_z_MPa": null,
+   "loads": [
+    {
+     "dir": [
+      -0.6817,
+      -0.6826,
+      -0.2634
+     ],
+     "dir_print": [
+      0.3377,
+      0.0173,
+      -0.9411
+     ],
+     "value": 248.7,
+     "unit": "N",
+     "case": "corner hit 35 g on UT0 alone, dir (+0.68 +0.68 +0.28)",
+     "feature": "bumper spring gyroid TPU 95A crush dome R 18.0 (25 %), the domes study's i"
+    },
+    {
+     "dir": [
+      -0.6106,
+      0.3146,
+      0.7267
+     ],
+     "dir_print": [
+      0.7465,
+      -0.6184,
+      0.2458
+     ],
+     "value": 78.1,
+     "unit": "N",
+     "case": "corner hit 35 g on UB1 alone, dir (-0.00 +0.92 -0.38)",
+     "feature": "bumper spring gyroid TPU 95A crush dome R 18.0 (25 %), the domes study's i"
+    },
+    {
+     "dir": [
+      -0.0,
+      -0.0,
+      -1.0
+     ],
+     "dir_print": [
+      -0.8179,
+      -0.0402,
+      -0.574
+     ],
+     "value": 61.4,
+     "unit": "N",
+     "case": "crash 35 g dir (+0.00 +0.00 +1.00) on UT0-UT2-UT4-UT6",
+     "feature": "bumper spring gyroid TPU 95A crush dome R 18.0 (25 %), the domes study's i"
+    }
+   ],
+   "sockets": 0,
+   "printed_bars": 0,
+   "util_in_plane": null,
+   "util_layer": null,
+   "case": null,
+   "feature": null,
+   "ok": null,
+   "suggest": null,
+   "topo": false,
+   "note": "foaming TPU crush dome: no strength values (materials.py), its crush law is the domes study's, printed crown up so a hit crushes it across its layers in compression"
+  },
+  {
+   "name": "dome T2",
+   "material": "tpu_foam",
+   "role": "cage",
+   "group": "crush domes",
+   "down_normal": [
+    0.579,
+    -0.579,
+    -0.574
+   ],
+   "build_dir": [
+    -0.579,
+    0.579,
+    0.574
+   ],
+   "orientation_source": "the manifest's print_down",
+   "bed_face_mm2": 67.7,
+   "size_mm": [
+    29.6,
+    29.6,
+    13.9
+   ],
+   "fits_bed": true,
+   "t8_down_normal": [
+    0.5793,
+    -0.5793,
+    -0.5735
+   ],
+   "same_as_t8": true,
+   "print_axes": "x, y on the bed, z up (the build direction); dir_print = R dir, R drone -> print",
+   "R_drone_to_print": [
+    [
+     -0.4401,
+     0.3707,
+     -0.81786
+    ],
+    [
+     -0.68634,
+     -0.72617,
+     0.04018
+    ],
+    [
+     -0.57901,
+     0.57901,
+     0.57401
+    ]
+   ],
+   "strength_xy_MPa": null,
+   "strength_z_MPa": null,
+   "loads": [
+    {
+     "dir": [
+      0.682,
+      -0.6823,
+      -0.2632
+     ],
+     "dir_print": [
+      -0.3378,
+      0.0168,
+      -0.9411
+     ],
+     "value": 248.7,
+     "unit": "N",
+     "case": "corner hit 35 g on UT2 alone, dir (-0.68 +0.68 +0.28)",
+     "feature": "bumper spring gyroid TPU 95A crush dome R 18.0 (25 %), the domes study's i"
+    },
+    {
+     "dir": [
+      0.6132,
+      0.3144,
+      0.7247
+     ],
+     "dir_print": [
+      -0.746,
+      -0.6201,
+      0.243
+     ],
+     "value": 78.1,
+     "unit": "N",
+     "case": "corner hit 35 g on UB1 alone, dir (-0.00 +0.92 -0.38)",
+     "feature": "bumper spring gyroid TPU 95A crush dome R 18.0 (25 %), the domes study's i"
+    },
+    {
+     "dir": [
+      -0.314,
+      -0.6154,
+      0.723
+     ],
+     "dir_print": [
+      -0.6812,
+      0.6914,
+      0.2405
+     ],
+     "value": 78.0,
+     "unit": "N",
+     "case": "corner hit 35 g on UB3 alone, dir (-0.92 +0.00 -0.38)",
+     "feature": "bumper spring gyroid TPU 95A crush dome R 18.0 (25 %), the domes study's i"
+    }
+   ],
+   "sockets": 0,
+   "printed_bars": 0,
+   "util_in_plane": null,
+   "util_layer": null,
+   "case": null,
+   "feature": null,
+   "ok": null,
+   "suggest": null,
+   "topo": false,
+   "note": "foaming TPU crush dome: no strength values (materials.py), its crush law is the domes study's, printed crown up so a hit crushes it across its layers in compression"
+  },
+  {
+   "name": "dome T4",
+   "material": "tpu_foam",
+   "role": "cage",
+   "group": "crush domes",
+   "down_normal": [
+    0.579,
+    0.579,
+    -0.574
+   ],
+   "build_dir": [
+    -0.579,
+    -0.579,
+    0.574
+   ],
+   "orientation_source": "the manifest's print_down",
+   "bed_face_mm2": 67.7,
+   "size_mm": [
+    29.6,
+    29.6,
+    13.9
+   ],
+   "fits_bed": true,
+   "t8_down_normal": [
+    0.5793,
+    0.5793,
+    -0.5735
+   ],
+   "same_as_t8": true,
+   "print_axes": "x, y on the bed, z up (the build direction); dir_print = R dir, R drone -> print",
+   "R_drone_to_print": [
+    [
+     0.4401,
+     0.3707,
+     0.81786
+    ],
+    [
+     -0.68634,
+     0.72617,
+     0.04018
+    ],
+    [
+     -0.57901,
+     -0.57901,
+     0.57401
+    ]
+   ],
+   "strength_xy_MPa": null,
+   "strength_z_MPa": null,
+   "loads": [
+    {
+     "dir": [
+      0.6826,
+      0.6816,
+      -0.2635
+     ],
+     "dir_print": [
+      0.3376,
+      0.0159,
+      -0.9411
+     ],
+     "value": 248.7,
+     "unit": "N",
+     "case": "corner hit 35 g on UT4 alone, dir (-0.68 -0.68 +0.28)",
+     "feature": "bumper spring gyroid TPU 95A crush dome R 18.0 (25 %), the domes study's i"
+    },
+    {
+     "dir": [
+      -0.3144,
+      0.6106,
+      0.7269
+     ],
+     "dir_print": [
+      0.6825,
+      0.6884,
+      0.2458
+     ],
+     "value": 78.0,
+     "unit": "N",
+     "case": "corner hit 35 g on UB3 alone, dir (-0.92 +0.00 -0.38)",
+     "feature": "bumper spring gyroid TPU 95A crush dome R 18.0 (25 %), the domes study's i"
+    },
+    {
+     "dir": [
+      0.6131,
+      -0.315,
+      0.7245
+     ],
+     "dir_print": [
+      0.7456,
+      -0.6204,
+      0.2432
+     ],
+     "value": 77.8,
+     "unit": "N",
+     "case": "corner hit 35 g on UB5 alone, dir (-0.00 -0.92 -0.38)",
+     "feature": "bumper spring gyroid TPU 95A crush dome R 18.0 (25 %), the domes study's i"
+    }
+   ],
+   "sockets": 0,
+   "printed_bars": 0,
+   "util_in_plane": null,
+   "util_layer": null,
+   "case": null,
+   "feature": null,
+   "ok": null,
+   "suggest": null,
+   "topo": false,
+   "note": "foaming TPU crush dome: no strength values (materials.py), its crush law is the domes study's, printed crown up so a hit crushes it across its layers in compression"
+  },
+  {
+   "name": "dome T6",
+   "material": "tpu_foam",
+   "role": "cage",
+   "group": "crush domes",
+   "down_normal": [
+    -0.579,
+    0.579,
+    -0.574
+   ],
+   "build_dir": [
+    0.579,
+    -0.579,
+    0.574
+   ],
+   "orientation_source": "the manifest's print_down",
+   "bed_face_mm2": 67.7,
+   "size_mm": [
+    29.6,
+    29.6,
+    13.9
+   ],
+   "fits_bed": true,
+   "t8_down_normal": [
+    -0.5793,
+    0.5793,
+    -0.5735
+   ],
+   "same_as_t8": true,
+   "print_axes": "x, y on the bed, z up (the build direction); dir_print = R dir, R drone -> print",
+   "R_drone_to_print": [
+    [
+     0.4401,
+     -0.3707,
+     -0.81786
+    ],
+    [
+     0.68634,
+     0.72617,
+     0.04018
+    ],
+    [
+     0.57901,
+     -0.57901,
+     0.57401
+    ]
+   ],
+   "strength_xy_MPa": null,
+   "strength_z_MPa": null,
+   "loads": [
+    {
+     "dir": [
+      -0.6822,
+      0.6819,
+      -0.2636
+     ],
+     "dir_print": [
+      -0.3375,
+      0.0164,
+      -0.9412
+     ],
+     "value": 248.7,
+     "unit": "N",
+     "case": "corner hit 35 g on UT6 alone, dir (+0.68 -0.68 +0.28)",
+     "feature": "bumper spring gyroid TPU 95A crush dome R 18.0 (25 %), the domes study's i"
+    },
+    {
+     "dir": [
+      -0.6106,
+      -0.3152,
+      0.7265
+     ],
+     "dir_print": [
+      -0.7461,
+      -0.6187,
+      0.246
+     ],
+     "value": 77.8,
+     "unit": "N",
+     "case": "corner hit 35 g on UB5 alone, dir (-0.00 -0.92 -0.38)",
+     "feature": "bumper spring gyroid TPU 95A crush dome R 18.0 (25 %), the domes study's i"
+    },
+    {
+     "dir": [
+      -0.0,
+      0.0,
+      -1.0
+     ],
+     "dir_print": [
+      0.8179,
+      -0.0402,
+      -0.574
+     ],
+     "value": 61.5,
+     "unit": "N",
+     "case": "crash 35 g dir (+0.00 +0.00 +1.00) on UT0-UT2-UT4-UT6",
+     "feature": "bumper spring gyroid TPU 95A crush dome R 18.0 (25 %), the domes study's i"
+    }
+   ],
+   "sockets": 0,
+   "printed_bars": 0,
+   "util_in_plane": null,
+   "util_layer": null,
+   "case": null,
+   "feature": null,
+   "ok": null,
+   "suggest": null,
+   "topo": false,
+   "note": "foaming TPU crush dome: no strength values (materials.py), its crush law is the domes study's, printed crown up so a hit crushes it across its layers in compression"
+  },
+  {
+   "name": "dome B0",
+   "material": "tpu_foam",
+   "role": "cage",
+   "group": "crush domes",
+   "down_normal": [
+    -0.183,
+    -0.183,
+    0.9659
+   ],
+   "build_dir": [
+    0.183,
+    0.183,
+    -0.9659
+   ],
+   "orientation_source": "the manifest's print_down",
+   "bed_face_mm2": 54.5,
+   "size_mm": [
+    33.9,
+    33.9,
+    17.0
+   ],
+   "fits_bed": true,
+   "t8_down_normal": [
+    -0.183,
+    -0.183,
+    0.9659
+   ],
+   "same_as_t8": true,
+   "print_axes": "x, y on the bed, z up (the build direction); dir_print = R dir, R drone -> print",
+   "R_drone_to_print": [
+    [
+     0.98262,
+     -0.06524,
+     0.17379
+    ],
+    [
+     -0.03121,
+     -0.98095,
+     -0.19175
+    ],
+    [
+     0.18299,
+     0.18299,
+     -0.96594
+    ]
+   ],
+   "strength_xy_MPa": null,
+   "strength_z_MPa": null,
+   "loads": [
+    {
+     "dir": [
+      -0.6894,
+      -0.6905,
+      0.2189
+     ],
+     "dir_print": [
+      -0.5943,
+      0.6569,
+      -0.464
+     ],
+     "value": 248.9,
+     "unit": "N",
+     "case": "corner hit 35 g on UB0 alone, dir (+0.68 +0.68 -0.28)",
+     "feature": "bumper spring gyroid TPU 95A crush dome R 21.0 (20 %), the domes study's i"
+    },
+    {
+     "dir": [
+      -0.0004,
+      0.0,
+      1.0
+     ],
+     "dir_print": [
+      0.1734,
+      -0.1917,
+      -0.966
+     ],
+     "value": 25.2,
+     "unit": "N",
+     "case": "crash 35 g dir (+0.00 +0.00 -1.00) on UB1-UB5-UB7-UB0-UB6-UB3-UB4-UB2",
+     "feature": "bumper spring gyroid TPU 95A crush dome R 21.0 (20 %), the domes study's i"
+    },
+    {
+     "dir": [
+      -0.0005,
+      -0.9232,
+      -0.3843
+     ],
+     "dir_print": [
+      -0.007,
+      0.9793,
+      0.2022
+     ],
+     "value": 1.2,
+     "unit": "N",
+     "case": "corner hit 35 g on UB5 alone, dir (-0.00 -0.92 -0.38)",
+     "feature": "bumper spring gyroid TPU 95A crush dome R 21.0 (20 %), the domes study's i"
+    }
+   ],
+   "sockets": 0,
+   "printed_bars": 0,
+   "util_in_plane": null,
+   "util_layer": null,
+   "case": null,
+   "feature": null,
+   "ok": null,
+   "suggest": null,
+   "topo": false,
+   "note": "foaming TPU crush dome: no strength values (materials.py), its crush law is the domes study's, printed crown up so a hit crushes it across its layers in compression"
+  },
+  {
+   "name": "dome B1",
+   "material": "tpu_foam",
+   "role": "cage",
+   "group": "crush domes",
+   "down_normal": [
+    -0.0,
+    -0.259,
+    0.9659
+   ],
+   "build_dir": [
+    0.0,
+    0.259,
+    -0.9659
+   ],
+   "orientation_source": "the manifest's print_down",
+   "bed_face_mm2": 26.1,
+   "size_mm": [
+    32.4,
+    32.4,
+    16.0
+   ],
+   "fits_bed": true,
+   "t8_down_normal": [
+    0.0,
+    -0.872,
+    0.4895
+   ],
+   "same_as_t8": false,
+   "print_axes": "x, y on the bed, z up (the build direction); dir_print = R dir, R drone -> print",
+   "R_drone_to_print": [
+    [
+     -0.97003,
+     -0.23469,
+     -0.06292
+    ],
+    [
+     -0.24298,
+     0.93694,
+     0.25121
+    ],
+    [
+     0.0,
+     0.25897,
+     -0.96589
+    ]
+   ],
+   "strength_xy_MPa": null,
+   "strength_z_MPa": null,
+   "loads": [
+    {
+     "dir": [
+      -0.0003,
+      -0.9977,
+      -0.0674
+     ],
+     "dir_print": [
+      0.2387,
+      -0.9517,
+      -0.1933
+     ],
+     "value": 277.5,
+     "unit": "N",
+     "case": "corner hit 35 g on UB1 alone, dir (-0.00 +0.92 -0.38)",
+     "feature": "bumper spring gyroid TPU 95A crush dome R 21.0 (20 %), the domes study's i"
+    },
+    {
+     "dir": [
+      0.0014,
+      0.0,
+      1.0
+     ],
+     "dir_print": [
+      -0.0642,
+      0.2509,
+      -0.9659
+     ],
+     "value": 18.5,
+     "unit": "N",
+     "case": "crash 35 g dir (+0.00 +0.00 -1.00) on UB1-UB5-UB7-UB0-UB6-UB3-UB4-UB2",
+     "feature": "bumper spring gyroid TPU 95A crush dome R 21.0 (20 %), the domes study's i"
+    },
+    {
+     "dir": [
+      0.0006,
+      -0.8956,
+      0.4448
+     ],
+     "dir_print": [
+      0.1816,
+      -0.7276,
+      -0.6615
+     ],
+     "value": 16.3,
+     "unit": "N",
+     "case": "rough landing 6 g dir (+0.00 +0.34 -0.94) on UB1-UB5-UB7-UB0-UB6-UB3-UB4-UB2",
+     "feature": "bumper spring gyroid TPU 95A crush dome R 21.0 (20 %), the domes study's i"
+    }
+   ],
+   "sockets": 0,
+   "printed_bars": 0,
+   "util_in_plane": null,
+   "util_layer": null,
+   "case": null,
+   "feature": null,
+   "ok": null,
+   "suggest": null,
+   "topo": false,
+   "note": "foaming TPU crush dome: no strength values (materials.py), its crush law is the domes study's, printed crown up so a hit crushes it across its layers in compression"
+  },
+  {
+   "name": "dome B2",
+   "material": "tpu_foam",
+   "role": "cage",
+   "group": "crush domes",
+   "down_normal": [
+    0.183,
+    -0.183,
+    0.9659
+   ],
+   "build_dir": [
+    -0.183,
+    0.183,
+    -0.9659
+   ],
+   "orientation_source": "the manifest's print_down",
+   "bed_face_mm2": 54.6,
+   "size_mm": [
+    33.9,
+    33.9,
+    17.0
+   ],
+   "fits_bed": true,
+   "t8_down_normal": [
+    0.183,
+    -0.183,
+    0.9659
+   ],
+   "same_as_t8": true,
+   "print_axes": "x, y on the bed, z up (the build direction); dir_print = R dir, R drone -> print",
+   "R_drone_to_print": [
+    [
+     0.06524,
+     0.98262,
+     0.17379
+    ],
+    [
+     0.98095,
+     -0.03121,
+     -0.19175
+    ],
+    [
+     -0.18299,
+     0.18299,
+     -0.96594
+    ]
+   ],
+   "strength_xy_MPa": null,
+   "strength_z_MPa": null,
+   "loads": [
+    {
+     "dir": [
+      -0.0005,
+      0.0,
+      1.0
+     ],
+     "dir_print": [
+      0.1738,
+      -0.1923,
+      -0.9658
+     ],
+     "value": 5551.2,
+     "unit": "N",
+     "case": "crash 35 g dir (+0.00 +0.00 -1.00) on UB1-UB5-UB7-UB0-UB6-UB3-UB4-UB2",
+     "feature": "bumper spring gyroid TPU 95A crush dome R 21.0 (20 %), the domes study's i"
+    },
+    {
+     "dir": [
+      0.6898,
+      -0.6901,
+      0.2188
+     ],
+     "dir_print": [
+      -0.5951,
+      0.6563,
+      -0.4638
+     ],
+     "value": 248.9,
+     "unit": "N",
+     "case": "corner hit 35 g on UB2 alone, dir (-0.68 +0.68 -0.28)",
+     "feature": "bumper spring gyroid TPU 95A crush dome R 21.0 (20 %), the domes study's i"
+    },
+    {
+     "dir": [
+      0.9413,
+      0.0008,
+      -0.3375
+     ],
+     "dir_print": [
+      0.0035,
+      0.9881,
+      0.1539
+     ],
+     "value": 1.2,
+     "unit": "N",
+     "case": "corner hit 35 g on UB7 alone, dir (+0.94 +0.00 -0.34)",
+     "feature": "bumper spring gyroid TPU 95A crush dome R 21.0 (20 %), the domes study's i"
+    }
+   ],
+   "sockets": 0,
+   "printed_bars": 0,
+   "util_in_plane": null,
+   "util_layer": null,
+   "case": null,
+   "feature": null,
+   "ok": null,
+   "suggest": null,
+   "topo": false,
+   "note": "foaming TPU crush dome: no strength values (materials.py), its crush law is the domes study's, printed crown up so a hit crushes it across its layers in compression"
+  },
+  {
+   "name": "dome B3",
+   "material": "tpu_foam",
+   "role": "cage",
+   "group": "crush domes",
+   "down_normal": [
+    0.259,
+    -0.0,
+    0.9659
+   ],
+   "build_dir": [
+    -0.259,
+    0.0,
+    -0.9659
+   ],
+   "orientation_source": "the manifest's print_down",
+   "bed_face_mm2": 42.0,
+   "size_mm": [
+    33.0,
+    33.0,
+    16.4
+   ],
+   "fits_bed": true,
+   "t8_down_normal": [
+    0.872,
+    0.0,
+    0.4895
+   ],
+   "same_as_t8": false,
+   "print_axes": "x, y on the bed, z up (the build direction); dir_print = R dir, R drone -> print",
+   "R_drone_to_print": [
+    [
+     -0.57538,
+     0.80321,
+     0.15427
+    ],
+    [
+     0.77581,
+     0.5957,
+     -0.20801
+    ],
+    [
+     -0.25897,
+     0.0,
+     -0.96589
+    ]
+   ],
+   "strength_xy_MPa": null,
+   "strength_z_MPa": null,
+   "loads": [
+    {
+     "dir": [
+      0.9978,
+      0.0006,
+      -0.0666
+     ],
+     "dir_print": [
+      -0.5839,
+      0.7883,
+      -0.194
+     ],
+     "value": 277.4,
+     "unit": "N",
+     "case": "corner hit 35 g on UB3 alone, dir (-0.92 +0.00 -0.38)",
+     "feature": "bumper spring gyroid TPU 95A crush dome R 21.0 (20 %), the domes study's i"
+    },
+    {
+     "dir": [
+      0.8913,
+      -0.0005,
+      0.4534
+     ],
+     "dir_print": [
+      -0.4432,
+      0.5969,
+      -0.6688
+     ],
+     "value": 16.3,
+     "unit": "N",
+     "case": "rough landing 6 g dir (-0.34 +0.00 -0.94) on UB3-UB1-UB5-UB2-UB4-UB7-UB6-UB0",
+     "feature": "bumper spring gyroid TPU 95A crush dome R 21.0 (20 %), the domes study's i"
+    },
+    {
+     "dir": [
+      -0.0004,
+      -0.0,
+      1.0
+     ],
+     "dir_print": [
+      0.1545,
+      -0.2083,
+      -0.9658
+     ],
+     "value": 13.0,
+     "unit": "N",
+     "case": "crash 35 g dir (+0.00 +0.00 -1.00) on UB1-UB5-UB7-UB0-UB6-UB3-UB4-UB2",
+     "feature": "bumper spring gyroid TPU 95A crush dome R 21.0 (20 %), the domes study's i"
+    }
+   ],
+   "sockets": 0,
+   "printed_bars": 0,
+   "util_in_plane": null,
+   "util_layer": null,
+   "case": null,
+   "feature": null,
+   "ok": null,
+   "suggest": null,
+   "topo": false,
+   "note": "foaming TPU crush dome: no strength values (materials.py), its crush law is the domes study's, printed crown up so a hit crushes it across its layers in compression"
+  },
+  {
+   "name": "dome B4",
+   "material": "tpu_foam",
+   "role": "cage",
+   "group": "crush domes",
+   "down_normal": [
+    0.183,
+    0.183,
+    0.9659
+   ],
+   "build_dir": [
+    -0.183,
+    -0.183,
+    -0.9659
+   ],
+   "orientation_source": "the manifest's print_down",
+   "bed_face_mm2": 54.6,
+   "size_mm": [
+    33.9,
+    33.9,
+    17.0
+   ],
+   "fits_bed": true,
+   "t8_down_normal": [
+    0.183,
+    0.183,
+    0.9659
+   ],
+   "same_as_t8": true,
+   "print_axes": "x, y on the bed, z up (the build direction); dir_print = R dir, R drone -> print",
+   "R_drone_to_print": [
+    [
+     -0.98262,
+     0.06524,
+     0.17379
+    ],
+    [
+     0.03121,
+     0.98095,
+     -0.19175
+    ],
+    [
+     -0.18299,
+     -0.18299,
+     -0.96594
+    ]
+   ],
+   "strength_xy_MPa": null,
+   "strength_z_MPa": null,
+   "loads": [
+    {
+     "dir": [
+      -0.0005,
+      0.0,
+      1.0
+     ],
+     "dir_print": [
+      0.1743,
+      -0.1918,
+      -0.9658
+     ],
+     "value": 5551.2,
+     "unit": "N",
+     "case": "crash 35 g dir (+0.00 +0.00 -1.00) on UB1-UB5-UB7-UB0-UB6-UB3-UB4-UB2",
+     "feature": "bumper spring gyroid TPU 95A crush dome R 21.0 (20 %), the domes study's i"
+    },
+    {
+     "dir": [
+      0.6905,
+      0.6894,
+      0.2191
+     ],
+     "dir_print": [
+      -0.5954,
+      0.6558,
+      -0.4641
+     ],
+     "value": 248.9,
+     "unit": "N",
+     "case": "corner hit 35 g on UB4 alone, dir (-0.68 -0.68 -0.28)",
+     "feature": "bumper spring gyroid TPU 95A crush dome R 21.0 (20 %), the domes study's i"
+    },
+    {
+     "dir": [
+      0.6781,
+      -0.6778,
+      -0.2841
+     ],
+     "dir_print": [
+      -0.7599,
+      -0.5893,
+      0.2744
+     ],
+     "value": 1.2,
+     "unit": "N",
+     "case": "corner hit 35 g on UB6 alone, dir (+0.68 -0.68 -0.28)",
+     "feature": "bumper spring gyroid TPU 95A crush dome R 21.0 (20 %), the domes study's i"
+    }
+   ],
+   "sockets": 0,
+   "printed_bars": 0,
+   "util_in_plane": null,
+   "util_layer": null,
+   "case": null,
+   "feature": null,
+   "ok": null,
+   "suggest": null,
+   "topo": false,
+   "note": "foaming TPU crush dome: no strength values (materials.py), its crush law is the domes study's, printed crown up so a hit crushes it across its layers in compression"
+  },
+  {
+   "name": "dome B5",
+   "material": "tpu_foam",
+   "role": "cage",
+   "group": "crush domes",
+   "down_normal": [
+    -0.0,
+    0.259,
+    0.9659
+   ],
+   "build_dir": [
+    0.0,
+    -0.259,
+    -0.9659
+   ],
+   "orientation_source": "the manifest's print_down",
+   "bed_face_mm2": 26.1,
+   "size_mm": [
+    32.4,
+    32.4,
+    16.0
+   ],
+   "fits_bed": true,
+   "t8_down_normal": [
+    0.0,
+    0.872,
+    0.4895
+   ],
+   "same_as_t8": false,
+   "print_axes": "x, y on the bed, z up (the build direction); dir_print = R dir, R drone -> print",
+   "R_drone_to_print": [
+    [
+     0.97003,
+     0.23469,
+     -0.06292
+    ],
+    [
+     0.24298,
+     -0.93694,
+     0.25121
+    ],
+    [
+     0.0,
+     -0.25897,
+     -0.96589
+    ]
+   ],
+   "strength_xy_MPa": null,
+   "strength_z_MPa": null,
+   "loads": [
+    {
+     "dir": [
+      -0.0003,
+      0.9979,
+      -0.0655
+     ],
+     "dir_print": [
+      0.238,
+      -0.9515,
+      -0.1952
+     ],
+     "value": 277.4,
+     "unit": "N",
+     "case": "corner hit 35 g on UB5 alone, dir (-0.00 -0.92 -0.38)",
+     "feature": "bumper spring gyroid TPU 95A crush dome R 21.0 (20 %), the domes study's i"
+    },
+    {
+     "dir": [
+      0.0014,
+      -0.0,
+      1.0
+     ],
+     "dir_print": [
+      -0.0616,
+      0.2515,
+      -0.9659
+     ],
+     "value": 18.6,
+     "unit": "N",
+     "case": "crash 35 g dir (+0.00 +0.00 -1.00) on UB1-UB5-UB7-UB0-UB6-UB3-UB4-UB2",
+     "feature": "bumper spring gyroid TPU 95A crush dome R 21.0 (20 %), the domes study's i"
+    },
+    {
+     "dir": [
+      -0.7731,
+      -0.0,
+      0.6343
+     ],
+     "dir_print": [
+      -0.7898,
+      -0.0285,
+      -0.6126
+     ],
+     "value": 9.4,
+     "unit": "N",
+     "case": "rough landing 6 g dir (+0.34 +0.00 -0.94) on UB1-UB5-UB7-UB0-UB6-UB3-UB4-UB2",
+     "feature": "bumper spring gyroid TPU 95A crush dome R 21.0 (20 %), the domes study's i"
+    }
+   ],
+   "sockets": 0,
+   "printed_bars": 0,
+   "util_in_plane": null,
+   "util_layer": null,
+   "case": null,
+   "feature": null,
+   "ok": null,
+   "suggest": null,
+   "topo": false,
+   "note": "foaming TPU crush dome: no strength values (materials.py), its crush law is the domes study's, printed crown up so a hit crushes it across its layers in compression"
+  },
+  {
+   "name": "dome B6",
+   "material": "tpu_foam",
+   "role": "cage",
+   "group": "crush domes",
+   "down_normal": [
+    -0.183,
+    0.183,
+    0.9659
+   ],
+   "build_dir": [
+    0.183,
+    -0.183,
+    -0.9659
+   ],
+   "orientation_source": "the manifest's print_down",
+   "bed_face_mm2": 54.5,
+   "size_mm": [
+    33.9,
+    33.9,
+    17.0
+   ],
+   "fits_bed": true,
+   "t8_down_normal": [
+    -0.183,
+    0.183,
+    0.9659
+   ],
+   "same_as_t8": true,
+   "print_axes": "x, y on the bed, z up (the build direction); dir_print = R dir, R drone -> print",
+   "R_drone_to_print": [
+    [
+     -0.06524,
+     -0.98262,
+     0.17379
+    ],
+    [
+     -0.98095,
+     0.03121,
+     -0.19175
+    ],
+    [
+     0.18299,
+     -0.18299,
+     -0.96594
+    ]
+   ],
+   "strength_xy_MPa": null,
+   "strength_z_MPa": null,
+   "loads": [
+    {
+     "dir": [
+      -0.6901,
+      0.6897,
+      0.2192
+     ],
+     "dir_print": [
+      -0.5946,
+      0.6564,
+      -0.4642
+     ],
+     "value": 248.9,
+     "unit": "N",
+     "case": "corner hit 35 g on UB6 alone, dir (+0.68 -0.68 -0.28)",
+     "feature": "bumper spring gyroid TPU 95A crush dome R 21.0 (20 %), the domes study's i"
+    },
+    {
+     "dir": [
+      -0.0004,
+      -0.0,
+      1.0
+     ],
+     "dir_print": [
+      0.1738,
+      -0.1913,
+      -0.966
+     ],
+     "value": 25.3,
+     "unit": "N",
+     "case": "crash 35 g dir (+0.00 +0.00 -1.00) on UB1-UB5-UB7-UB0-UB6-UB3-UB4-UB2",
+     "feature": "bumper spring gyroid TPU 95A crush dome R 21.0 (20 %), the domes study's i"
+    },
+    {
+     "dir": [
+      -0.0005,
+      0.9235,
+      -0.3837
+     ],
+     "dir_print": [
+      -0.9741,
+      0.1029,
+      0.2015
+     ],
+     "value": 1.2,
+     "unit": "N",
+     "case": "corner hit 35 g on UB1 alone, dir (-0.00 +0.92 -0.38)",
+     "feature": "bumper spring gyroid TPU 95A crush dome R 21.0 (20 %), the domes study's i"
+    }
+   ],
+   "sockets": 0,
+   "printed_bars": 0,
+   "util_in_plane": null,
+   "util_layer": null,
+   "case": null,
+   "feature": null,
+   "ok": null,
+   "suggest": null,
+   "topo": false,
+   "note": "foaming TPU crush dome: no strength values (materials.py), its crush law is the domes study's, printed crown up so a hit crushes it across its layers in compression"
+  },
+  {
+   "name": "dome B7",
+   "material": "tpu_foam",
+   "role": "cage",
+   "group": "crush domes",
+   "down_normal": [
+    -0.259,
+    -0.0,
+    0.9659
+   ],
+   "build_dir": [
+    0.259,
+    0.0,
+    -0.9659
+   ],
+   "orientation_source": "the manifest's print_down",
+   "bed_face_mm2": 45.1,
+   "size_mm": [
+    33.3,
+    33.3,
+    16.6
+   ],
+   "fits_bed": true,
+   "t8_down_normal": [
+    -0.86,
+    0.1412,
+    0.4904
+   ],
+   "same_as_t8": false,
+   "print_axes": "x, y on the bed, z up (the build direction); dir_print = R dir, R drone -> print",
+   "R_drone_to_print": [
+    [
+     0.04739,
+     -0.9988,
+     0.01271
+    ],
+    [
+     -0.96472,
+     -0.04907,
+     -0.25866
+    ],
+    [
+     0.25897,
+     0.0,
+     -0.96589
+    ]
+   ],
+   "strength_xy_MPa": null,
+   "strength_z_MPa": null,
+   "loads": [
+    {
+     "dir": [
+      -0.9994,
+      -0.0003,
+      0.034
+     ],
+     "dir_print": [
+      -0.0466,
+      0.9554,
+      -0.2917
+     ],
+     "value": 260.9,
+     "unit": "N",
+     "case": "corner hit 35 g on UB7 alone, dir (+0.94 +0.00 -0.34)",
+     "feature": "bumper spring gyroid TPU 95A crush dome R 21.0 (20 %), the domes study's i"
+    },
+    {
+     "dir": [
+      -0.0008,
+      -0.0,
+      1.0
+     ],
+     "dir_print": [
+      0.0127,
+      -0.2579,
+      -0.9661
+     ],
+     "value": 25.9,
+     "unit": "N",
+     "case": "crash 35 g dir (+0.00 +0.00 -1.00) on UB1-UB5-UB7-UB0-UB6-UB3-UB4-UB2",
+     "feature": "bumper spring gyroid TPU 95A crush dome R 21.0 (20 %), the domes study's i"
+    },
+    {
+     "dir": [
+      0.6781,
+      -0.6778,
+      -0.2841
+     ],
+     "dir_print": [
+      0.7055,
+      -0.5475,
+      0.45
+     ],
+     "value": 1.1,
+     "unit": "N",
+     "case": "corner hit 35 g on UB6 alone, dir (+0.68 -0.68 -0.28)",
+     "feature": "bumper spring gyroid TPU 95A crush dome R 21.0 (20 %), the domes study's i"
+    }
+   ],
+   "sockets": 0,
+   "printed_bars": 0,
+   "util_in_plane": null,
+   "util_layer": null,
+   "case": null,
+   "feature": null,
+   "ok": null,
+   "suggest": null,
+   "topo": false,
+   "note": "foaming TPU crush dome: no strength values (materials.py), its crush law is the domes study's, printed crown up so a hit crushes it across its layers in compression"
+  },
+  {
+   "name": "motor pod 1",
+   "material": "pctg_cf",
+   "role": "structure",
+   "group": "pods",
+   "down_normal": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "build_dir": [
+    -0.0,
+    -0.0,
+    -1.0
+   ],
+   "orientation_source": "the manifest's print_down",
+   "bed_face_mm2": 406.3,
+   "size_mm": [
+    25.8,
+    24.6,
+    17.6
+   ],
+   "fits_bed": true,
+   "t8_down_normal": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "same_as_t8": true,
+   "print_axes": "x, y on the bed, z up (the build direction); dir_print = R dir, R drone -> print",
+   "R_drone_to_print": [
+    [
+     0.99773,
+     0.06733,
+     0.0
+    ],
+    [
+     0.06733,
+     -0.99773,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     -1.0
+    ]
+   ],
+   "strength_xy_MPa": 59.0,
+   "strength_z_MPa": 38.0,
+   "loads": [
+    {
+     "dir": [
+      0.6,
+      0.5979,
+      -0.5315
+     ],
+     "dir_print": [
+      0.6389,
+      -0.5561,
+      0.5315
+     ],
+     "value": 207.1,
+     "unit": "N",
+     "case": "corner hit 35 g on UB7 alone, dir (+0.94 +0.00 -0.34)",
+     "feature": "socket P0-B0",
+     "moment_Nmm": 81.7
+    },
+    {
+     "dir": [
+      -0.6797,
+      -0.7121,
+      -0.1761
+     ],
+     "dir_print": [
+      -0.7261,
+      0.6647,
+      0.1761
+     ],
+     "value": 181.9,
+     "unit": "N",
+     "case": "corner hit 35 g on UB7 alone, dir (+0.94 +0.00 -0.34)",
+     "feature": "socket P0-CS0",
+     "moment_Nmm": 199.3
+    },
+    {
+     "dir": [
+      -0.6894,
+      0.5774,
+      0.4375
+     ],
+     "dir_print": [
+      -0.6489,
+      -0.6225,
+      -0.4375
+     ],
+     "value": 160.2,
+     "unit": "N",
+     "case": "corner hit 35 g on UB7 alone, dir (+0.94 +0.00 -0.34)",
+     "feature": "socket P0-B7",
+     "moment_Nmm": 140.3
+    }
+   ],
+   "sockets": 4,
+   "printed_bars": 0,
+   "util_in_plane": 0.244,
+   "util_layer": 0.288,
+   "case": "corner hit 35 g on UB7 alone, dir (+0.94 +0.00 -0.34)",
+   "feature": "socket P0-B0 (i end) pull-out",
+   "ok": true,
+   "suggest": null,
+   "topo": true
+  },
+  {
+   "name": "motor pod 2",
+   "material": "pctg_cf",
+   "role": "structure",
+   "group": "pods",
+   "down_normal": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "build_dir": [
+    -0.0,
+    -0.0,
+    -1.0
+   ],
+   "orientation_source": "the manifest's print_down",
+   "bed_face_mm2": 406.3,
+   "size_mm": [
+    25.1,
+    24.7,
+    17.6
+   ],
+   "fits_bed": true,
+   "t8_down_normal": [
+    0.0,
+    -0.0,
+    1.0
+   ],
+   "same_as_t8": true,
+   "print_axes": "x, y on the bed, z up (the build direction); dir_print = R dir, R drone -> print",
+   "R_drone_to_print": [
+    [
+     -0.9997,
+     0.0247,
+     0.0
+    ],
+    [
+     0.0247,
+     0.9997,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     -1.0
+    ]
+   ],
+   "strength_xy_MPa": 59.0,
+   "strength_z_MPa": 38.0,
+   "loads": [
+    {
+     "dir": [
+      0.6001,
+      -0.6001,
+      0.529
+     ],
+     "dir_print": [
+      -0.6147,
+      -0.5851,
+      -0.529
+     ],
+     "value": 161.3,
+     "unit": "N",
+     "case": "corner hit 35 g on UB2 alone, dir (-0.68 +0.68 -0.28)",
+     "feature": "socket P1-B2",
+     "moment_Nmm": 5.4
+    },
+    {
+     "dir": [
+      -0.6996,
+      0.6969,
+      0.1574
+     ],
+     "dir_print": [
+      0.7166,
+      0.6794,
+      -0.1574
+     ],
+     "value": 144.8,
+     "unit": "N",
+     "case": "corner hit 35 g on UB2 alone, dir (-0.68 +0.68 -0.28)",
+     "feature": "socket P1-CS1",
+     "moment_Nmm": 10.7
+    },
+    {
+     "dir": [
+      -0.6007,
+      0.5998,
+      -0.5285
+     ],
+     "dir_print": [
+      0.6154,
+      0.5848,
+      0.5285
+     ],
+     "value": 137.0,
+     "unit": "N",
+     "case": "crash 35 g dir (+0.00 +0.00 +1.00) on UT0-UT2-UT4-UT6",
+     "feature": "socket P1-B2",
+     "moment_Nmm": 12.3
+    }
+   ],
+   "sockets": 4,
+   "printed_bars": 0,
+   "util_in_plane": 0.162,
+   "util_layer": 0.191,
+   "case": "crash 35 g dir (+0.00 +0.00 +1.00) on UT0-UT2-UT4-UT6",
+   "feature": "socket P1-B2 (i end) pull-out",
+   "ok": true,
+   "suggest": null,
+   "topo": true
+  },
+  {
+   "name": "motor pod 3",
+   "material": "pctg_cf",
+   "role": "structure",
+   "group": "pods",
+   "down_normal": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "build_dir": [
+    -0.0,
+    -0.0,
+    -1.0
+   ],
+   "orientation_source": "the manifest's print_down",
+   "bed_face_mm2": 406.3,
+   "size_mm": [
+    25.1,
+    24.7,
+    17.6
+   ],
+   "fits_bed": true,
+   "t8_down_normal": [
+    0.0,
+    -0.0,
+    1.0
+   ],
+   "same_as_t8": true,
+   "print_axes": "x, y on the bed, z up (the build direction); dir_print = R dir, R drone -> print",
+   "R_drone_to_print": [
+    [
+     -0.9997,
+     -0.0247,
+     0.0
+    ],
+    [
+     -0.0247,
+     0.9997,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     -1.0
+    ]
+   ],
+   "strength_xy_MPa": 59.0,
+   "strength_z_MPa": 38.0,
+   "loads": [
+    {
+     "dir": [
+      0.6001,
+      0.6001,
+      0.529
+     ],
+     "dir_print": [
+      -0.6147,
+      0.5851,
+      -0.529
+     ],
+     "value": 161.4,
+     "unit": "N",
+     "case": "corner hit 35 g on UB4 alone, dir (-0.68 -0.68 -0.28)",
+     "feature": "socket P2-B4",
+     "moment_Nmm": 5.4
+    },
+    {
+     "dir": [
+      -0.6996,
+      -0.6969,
+      0.1574
+     ],
+     "dir_print": [
+      0.7166,
+      -0.6794,
+      -0.1574
+     ],
+     "value": 144.9,
+     "unit": "N",
+     "case": "corner hit 35 g on UB4 alone, dir (-0.68 -0.68 -0.28)",
+     "feature": "socket P2-CS2",
+     "moment_Nmm": 10.8
+    },
+    {
+     "dir": [
+      -0.6007,
+      -0.5998,
+      -0.5285
+     ],
+     "dir_print": [
+      0.6154,
+      -0.5848,
+      0.5285
+     ],
+     "value": 137.0,
+     "unit": "N",
+     "case": "crash 35 g dir (+0.00 +0.00 +1.00) on UT0-UT2-UT4-UT6",
+     "feature": "socket P2-B4",
+     "moment_Nmm": 12.6
+    }
+   ],
+   "sockets": 4,
+   "printed_bars": 0,
+   "util_in_plane": 0.162,
+   "util_layer": 0.191,
+   "case": "crash 35 g dir (+0.00 +0.00 +1.00) on UT0-UT2-UT4-UT6",
+   "feature": "socket P2-B4 (i end) pull-out",
+   "ok": true,
+   "suggest": null,
+   "topo": true
+  },
+  {
+   "name": "motor pod 4",
+   "material": "pctg_cf",
+   "role": "structure",
+   "group": "pods",
+   "down_normal": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "build_dir": [
+    -0.0,
+    -0.0,
+    -1.0
+   ],
+   "orientation_source": "the manifest's print_down",
+   "bed_face_mm2": 406.3,
+   "size_mm": [
+    25.8,
+    24.6,
+    17.6
+   ],
+   "fits_bed": true,
+   "t8_down_normal": [
+    0.0,
+    -0.0,
+    1.0
+   ],
+   "same_as_t8": true,
+   "print_axes": "x, y on the bed, z up (the build direction); dir_print = R dir, R drone -> print",
+   "R_drone_to_print": [
+    [
+     0.99773,
+     -0.06733,
+     0.0
+    ],
+    [
+     -0.06733,
+     -0.99773,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     -1.0
+    ]
+   ],
+   "strength_xy_MPa": 59.0,
+   "strength_z_MPa": 38.0,
+   "loads": [
+    {
+     "dir": [
+      0.6,
+      -0.5979,
+      -0.5315
+     ],
+     "dir_print": [
+      0.6389,
+      0.5561,
+      0.5315
+     ],
+     "value": 207.4,
+     "unit": "N",
+     "case": "corner hit 35 g on UB7 alone, dir (+0.94 +0.00 -0.34)",
+     "feature": "socket P3-B6",
+     "moment_Nmm": 81.9
+    },
+    {
+     "dir": [
+      -0.6796,
+      0.7121,
+      -0.1761
+     ],
+     "dir_print": [
+      -0.7261,
+      -0.6647,
+      0.1761
+     ],
+     "value": 182.1,
+     "unit": "N",
+     "case": "corner hit 35 g on UB7 alone, dir (+0.94 +0.00 -0.34)",
+     "feature": "socket P3-CS3",
+     "moment_Nmm": 199.7
+    },
+    {
+     "dir": [
+      -0.6894,
+      -0.5774,
+      0.4375
+     ],
+     "dir_print": [
+      -0.6489,
+      0.6225,
+      -0.4375
+     ],
+     "value": 160.4,
+     "unit": "N",
+     "case": "corner hit 35 g on UB7 alone, dir (+0.94 +0.00 -0.34)",
+     "feature": "socket P3-B7",
+     "moment_Nmm": 140.5
+    }
+   ],
+   "sockets": 4,
+   "printed_bars": 0,
+   "util_in_plane": 0.244,
+   "util_layer": 0.288,
+   "case": "corner hit 35 g on UB7 alone, dir (+0.94 +0.00 -0.34)",
+   "feature": "socket P3-B6 (i end) pull-out",
+   "ok": true,
+   "suggest": null,
+   "topo": true
+  },
+  {
+   "name": "core",
+   "material": "pctg",
+   "role": "structure",
+   "group": "core",
+   "down_normal": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "build_dir": [
+    -0.0,
+    -0.0,
+    1.0
+   ],
+   "orientation_source": "the manifest's print_down",
+   "bed_face_mm2": 64.3,
+   "size_mm": [
+    182.4,
+    79.8,
+    60.9
+   ],
+   "fits_bed": false,
+   "t8_down_normal": [
+    -0.6604,
+    -0.1789,
+    -0.7293
+   ],
+   "same_as_t8": false,
+   "print_axes": "x, y on the bed, z up (the build direction); dir_print = R dir, R drone -> print",
+   "R_drone_to_print": [
+    [
+     0.97706,
+     -0.21296,
+     0.0
+    ],
+    [
+     0.21296,
+     0.97706,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "strength_xy_MPa": 35.9,
+   "strength_z_MPa": 21.0,
+   "loads": [
+    {
+     "dir": [
+      0.0016,
+      -0.9514,
+      0.3081
+     ],
+     "dir_print": [
+      0.2041,
+      -0.9292,
+      0.3081
+     ],
+     "value": 240.7,
+     "unit": "N",
+     "case": "corner hit 35 g on UB1 alone, dir (-0.00 +0.92 -0.38)",
+     "feature": "socket B1-CW",
+     "moment_Nmm": 522.2
+    },
+    {
+     "dir": [
+      0.0015,
+      0.9513,
+      0.3083
+     ],
+     "dir_print": [
+      -0.2011,
+      0.9298,
+      0.3083
+     ],
+     "value": 240.7,
+     "unit": "N",
+     "case": "corner hit 35 g on UB5 alone, dir (-0.00 -0.92 -0.38)",
+     "feature": "socket B5-CWr",
+     "moment_Nmm": 515.4
+    },
+    {
+     "dir": [
+      0.805,
+      -0.0004,
+      0.5933
+     ],
+     "dir_print": [
+      0.7866,
+      0.1711,
+      0.5933
+     ],
+     "value": 193.3,
+     "unit": "N",
+     "case": "crash 35 g dir (+0.00 +0.00 +1.00) on UT0-UT2-UT4-UT6",
+     "feature": "socket R0-CR2",
+     "moment_Nmm": 3.3
+    }
+   ],
+   "sockets": 13,
+   "printed_bars": 0,
+   "util_in_plane": 0.23,
+   "util_layer": 0.327,
+   "case": "corner hit 35 g on UB3 alone, dir (-0.92 +0.00 -0.38)",
+   "feature": "socket B3-CQ (j end) end moment",
+   "ok": true,
+   "suggest": null,
+   "topo": true,
+   "t4_first_failure": [
+    {
+     "case": "impact dir (+0.00 +0.00 -1.00) on UB1-UB5-UB7-UB0-UB6-UB3-UB4-UB2",
+     "check": "moment_j",
+     "member": "B5-CWr",
+     "lambda_g": 121.00748004329503
+    }
+   ],
+   "t4_suggest": {
+    "cases": [
+     {
+      "speed": "worst direction",
+      "case": "impact dir (+0.00 +0.00 -1.00) on UB1-UB5-UB7-UB0-UB6-UB3-UB4-UB2",
+      "v_before": 2.882,
+      "v_layer": 2.804,
+      "check": "moment_j",
+      "member": "B5-CWr"
+     }
+    ],
+    "best": {
+     "how": "current",
+     "down_normal": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "build_dir": [
+      -0.0,
+      -0.0,
+      1.0
+     ],
+     "fits_bed": false,
+     "bed_face_mm2": 64.3,
+     "v_mps": [
+      2.804
+     ],
+     "failure": [
+      "moment_j B5-CWr"
+     ],
+     "gain_mps": [
+      0.0
+     ]
+    },
+    "current_v_mps": [
+     2.804
+    ],
+    "note": "the same T4 case (pinned Euler) with only this part's build direction changed; the case's other parts as built",
+    "tried": [
+     {
+      "how": "current",
+      "v_mps": [
+       2.804
+      ],
+      "fits_bed": false,
+      "bed_face_mm2": 64.3,
+      "failure": [
+       "moment_j B5-CWr"
+      ]
+     },
+     {
+      "how": "+x face down (drone axes)",
+      "v_mps": [
+       2.725
+      ],
+      "fits_bed": false,
+      "bed_face_mm2": 0.0,
+      "failure": [
+       "moment_j B5-CWr"
+      ]
+     },
+     {
+      "how": "-x face down (drone axes)",
+      "v_mps": [
+       2.725
+      ],
+      "fits_bed": false,
+      "bed_face_mm2": 237.3,
+      "failure": [
+       "moment_j B5-CWr"
+      ]
+     },
+     {
+      "how": "+y face down (drone axes)",
+      "v_mps": [
+       2.791
+      ],
+      "fits_bed": false,
+      "bed_face_mm2": 0.0,
+      "failure": [
+       "moment_j B5-CWr"
+      ]
+     },
+     {
+      "how": "-y face down (drone axes)",
+      "v_mps": [
+       2.791
+      ],
+      "fits_bed": false,
+      "bed_face_mm2": 0.0,
+      "failure": [
+       "moment_j B5-CWr"
+      ]
+     },
+     {
+      "how": "+z face down (drone axes)",
+      "v_mps": [
+       2.804
+      ],
+      "fits_bed": false,
+      "bed_face_mm2": 0.0,
+      "failure": [
+       "moment_j B5-CWr"
+      ]
+     },
+     {
+      "how": "flat face 2 down (21 mm2)",
+      "v_mps": [
+       2.728
+      ],
+      "fits_bed": false,
+      "bed_face_mm2": 21.5,
+      "failure": [
+       "moment_j B1-CW"
+      ]
+     },
+     {
+      "how": "flat face 3 down (21 mm2)",
+      "v_mps": [
+       2.713
+      ],
+      "fits_bed": false,
+      "bed_face_mm2": 21.5,
+      "failure": [
+       "moment_j B5-CWr"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "head frame",
+   "material": "pctg",
+   "role": "structure",
+   "group": "head",
+   "down_normal": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "build_dir": [
+    -0.0,
+    -0.0,
+    1.0
+   ],
+   "orientation_source": "the manifest's print_down",
+   "bed_face_mm2": 72.0,
+   "size_mm": [
+    36.4,
+    32.8,
+    36.0
+   ],
+   "fits_bed": true,
+   "t8_down_normal": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "same_as_t8": false,
+   "print_axes": "x, y on the bed, z up (the build direction); dir_print = R dir, R drone -> print",
+   "R_drone_to_print": [
+    [
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "strength_xy_MPa": 35.9,
+   "strength_z_MPa": 21.0,
+   "loads": [
+    {
+     "dir": [
+      0.9619,
+      0.0,
+      -0.2734
+     ],
+     "dir_print": [
+      0.9619,
+      0.0,
+      -0.2734
+     ],
+     "value": 146.0,
+     "unit": "N",
+     "case": "crash 35 g dir (+0.00 +0.00 +1.00) on UT0-UT2-UT4-UT6",
+     "feature": "socket CH-HB",
+     "moment_Nmm": 890.0
+    },
+    {
+     "dir": [
+      -0.9619,
+      -0.0,
+      0.2734
+     ],
+     "dir_print": [
+      -0.9619,
+      -0.0,
+      0.2734
+     ],
+     "value": 146.0,
+     "unit": "N",
+     "case": "crash 35 g dir (+0.00 +0.00 -1.00) on UB1-UB5-UB7-UB0-UB6-UB3-UB4-UB2",
+     "feature": "socket CH-HB",
+     "moment_Nmm": 890.0
+    },
+    {
+     "dir": [
+      0.7451,
+      0.475,
+      -0.4682
+     ],
+     "dir_print": [
+      0.7451,
+      0.475,
+      -0.4682
+     ],
+     "value": 22.2,
+     "unit": "N",
+     "case": "corner hit 35 g on UT6 alone, dir (+0.68 -0.68 +0.28)",
+     "feature": "socket CH-HB",
+     "moment_Nmm": 442.4
+    }
+   ],
+   "sockets": 3,
+   "printed_bars": 0,
+   "util_in_plane": 0.075,
+   "util_layer": 0.117,
+   "case": "crash 35 g dir (+0.00 +0.00 +1.00) on UT0-UT2-UT4-UT6",
+   "feature": "socket CH-HB (j end) end moment",
+   "ok": true,
+   "suggest": null,
+   "topo": true
+  },
+  {
+   "name": "camera cradle",
+   "material": "pctg",
+   "role": "structure",
+   "group": "head",
+   "down_normal": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "build_dir": [
+    -0.0,
+    1.0,
+    -0.0
+   ],
+   "orientation_source": "the manifest's print_down",
+   "bed_face_mm2": 185.1,
+   "size_mm": [
+    45.8,
+    29.4,
+    45.2
+   ],
+   "fits_bed": true,
+   "t8_down_normal": [
+    -0.0,
+    1.0,
+    0.0
+   ],
+   "same_as_t8": false,
+   "print_axes": "x, y on the bed, z up (the build direction); dir_print = R dir, R drone -> print",
+   "R_drone_to_print": [
+    [
+     -0.89822,
+     0.0,
+     -0.43955
+    ],
+    [
+     -0.43955,
+     0.0,
+     0.89822
+    ],
+    [
+     0.0,
+     1.0,
+     0.0
+    ]
+   ],
+   "strength_xy_MPa": 35.9,
+   "strength_z_MPa": 21.0,
+   "loads": [],
+   "sockets": 0,
+   "printed_bars": 0,
+   "util_in_plane": null,
+   "util_layer": null,
+   "case": null,
+   "feature": null,
+   "ok": null,
+   "suggest": null,
+   "topo": true,
+   "note": "no socket, bar or latch of the frame model is in this part: no load path modelled, no check"
+  },
+  {
+   "name": "LED clip left 1",
+   "material": "pctg",
+   "role": "structure",
+   "group": "lights",
+   "down_normal": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "build_dir": [
+    1.0,
+    -0.0,
+    -0.0
+   ],
+   "orientation_source": "the manifest's print_down",
+   "bed_face_mm2": 83.0,
+   "size_mm": [
+    22.8,
+    15.3,
+    16.2
+   ],
+   "fits_bed": true,
+   "t8_down_normal": [
+    -1.0,
+    0.0,
+    -0.0
+   ],
+   "same_as_t8": true,
+   "print_axes": "x, y on the bed, z up (the build direction); dir_print = R dir, R drone -> print",
+   "R_drone_to_print": [
+    [
+     0.0,
+     -0.55732,
+     0.8303
+    ],
+    [
+     0.0,
+     -0.8303,
+     -0.55732
+    ],
+    [
+     1.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "strength_xy_MPa": 35.9,
+   "strength_z_MPa": 21.0,
+   "loads": [],
+   "sockets": 0,
+   "printed_bars": 0,
+   "util_in_plane": null,
+   "util_layer": null,
+   "case": null,
+   "feature": null,
+   "ok": null,
+   "suggest": null,
+   "topo": true,
+   "note": "no socket, bar or latch of the frame model is in this part: no load path modelled, no check"
+  },
+  {
+   "name": "LED clip left 2",
+   "material": "pctg",
+   "role": "structure",
+   "group": "lights",
+   "down_normal": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "build_dir": [
+    1.0,
+    -0.0,
+    -0.0
+   ],
+   "orientation_source": "the manifest's print_down",
+   "bed_face_mm2": 83.0,
+   "size_mm": [
+    22.8,
+    15.3,
+    16.2
+   ],
+   "fits_bed": true,
+   "t8_down_normal": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "same_as_t8": true,
+   "print_axes": "x, y on the bed, z up (the build direction); dir_print = R dir, R drone -> print",
+   "R_drone_to_print": [
+    [
+     0.0,
+     -0.55732,
+     0.8303
+    ],
+    [
+     0.0,
+     -0.8303,
+     -0.55732
+    ],
+    [
+     1.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "strength_xy_MPa": 35.9,
+   "strength_z_MPa": 21.0,
+   "loads": [],
+   "sockets": 0,
+   "printed_bars": 0,
+   "util_in_plane": null,
+   "util_layer": null,
+   "case": null,
+   "feature": null,
+   "ok": null,
+   "suggest": null,
+   "topo": true,
+   "note": "no socket, bar or latch of the frame model is in this part: no load path modelled, no check"
+  },
+  {
+   "name": "LED clip right 1",
+   "material": "pctg",
+   "role": "structure",
+   "group": "lights",
+   "down_normal": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "build_dir": [
+    1.0,
+    -0.0,
+    -0.0
+   ],
+   "orientation_source": "the manifest's print_down",
+   "bed_face_mm2": 83.0,
+   "size_mm": [
+    22.8,
+    15.3,
+    16.2
+   ],
+   "fits_bed": true,
+   "t8_down_normal": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "same_as_t8": true,
+   "print_axes": "x, y on the bed, z up (the build direction); dir_print = R dir, R drone -> print",
+   "R_drone_to_print": [
+    [
+     0.0,
+     0.55732,
+     0.8303
+    ],
+    [
+     0.0,
+     -0.8303,
+     0.55732
+    ],
+    [
+     1.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "strength_xy_MPa": 35.9,
+   "strength_z_MPa": 21.0,
+   "loads": [],
+   "sockets": 0,
+   "printed_bars": 0,
+   "util_in_plane": null,
+   "util_layer": null,
+   "case": null,
+   "feature": null,
+   "ok": null,
+   "suggest": null,
+   "topo": true,
+   "note": "no socket, bar or latch of the frame model is in this part: no load path modelled, no check"
+  },
+  {
+   "name": "LED clip right 2",
+   "material": "pctg",
+   "role": "structure",
+   "group": "lights",
+   "down_normal": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "build_dir": [
+    1.0,
+    -0.0,
+    -0.0
+   ],
+   "orientation_source": "the manifest's print_down",
+   "bed_face_mm2": 83.0,
+   "size_mm": [
+    22.8,
+    15.3,
+    16.2
+   ],
+   "fits_bed": true,
+   "t8_down_normal": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "same_as_t8": true,
+   "print_axes": "x, y on the bed, z up (the build direction); dir_print = R dir, R drone -> print",
+   "R_drone_to_print": [
+    [
+     0.0,
+     0.55732,
+     0.8303
+    ],
+    [
+     0.0,
+     -0.8303,
+     0.55732
+    ],
+    [
+     1.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "strength_xy_MPa": 35.9,
+   "strength_z_MPa": 21.0,
+   "loads": [],
+   "sockets": 0,
+   "printed_bars": 0,
+   "util_in_plane": null,
+   "util_layer": null,
+   "case": null,
+   "feature": null,
+   "ok": null,
+   "suggest": null,
+   "topo": true,
+   "note": "no socket, bar or latch of the frame model is in this part: no load path modelled, no check"
+  }
+ ],
+ "summary": {
+  "parts": 40,
+  "checked": 23,
+  "fail_layer": 0,
+  "fail_in_plane": 0,
+  "fail_layer_names": [],
+  "not_fitting_bed": [
+   "core"
+  ],
+  "worst": {
+   "name": "core",
+   "util_layer": 0.327,
+   "util_in_plane": 0.23,
+   "case": "corner hit 35 g on UB3 alone, dir (-0.92 +0.00 -0.38)",
+   "feature": "socket B3-CQ (j end) end moment"
+  }
+ },
+ "body_match": {
+  "B0": {
+   "part": "node B0",
+   "how": "name",
+   "dist_mm": 1.23
+  },
+  "B1": {
+   "part": "node B1",
+   "how": "name",
+   "dist_mm": 1.15
+  },
+  "B2": {
+   "part": "node B2",
+   "how": "name",
+   "dist_mm": 1.23
+  },
+  "B3": {
+   "part": "node B3",
+   "how": "name",
+   "dist_mm": 0.75
+  },
+  "B4": {
+   "part": "node B4",
+   "how": "name",
+   "dist_mm": 1.23
+  },
+  "B5": {
+   "part": "node B5",
+   "how": "name",
+   "dist_mm": 1.15
+  },
+  "B6": {
+   "part": "node B6",
+   "how": "name",
+   "dist_mm": 1.23
+  },
+  "B7": {
+   "part": "node B7",
+   "how": "name",
+   "dist_mm": 0.12
+  },
+  "M1": {
+   "part": "node M1",
+   "how": "name",
+   "dist_mm": 0.0
+  },
+  "M3": {
+   "part": "node M3",
+   "how": "name",
+   "dist_mm": 0.4
+  },
+  "M5": {
+   "part": "node M5",
+   "how": "name",
+   "dist_mm": 0.0
+  },
+  "M7": {
+   "part": "node M7",
+   "how": "name",
+   "dist_mm": 0.0
+  },
+  "P0": {
+   "part": "motor pod 1",
+   "how": "geometry",
+   "dist_mm": 1.25
+  },
+  "P1": {
+   "part": "motor pod 2",
+   "how": "geometry",
+   "dist_mm": 1.26
+  },
+  "P2": {
+   "part": "motor pod 3",
+   "how": "geometry",
+   "dist_mm": 1.26
+  },
+  "P3": {
+   "part": "motor pod 4",
+   "how": "geometry",
+   "dist_mm": 1.25
+  },
+  "R0": {
+   "part": "node R0",
+   "how": "name",
+   "dist_mm": 0.49
+  },
+  "T0": {
+   "part": "node T0",
+   "how": "name",
+   "dist_mm": 0.49
+  },
+  "T2": {
+   "part": "node T2",
+   "how": "name",
+   "dist_mm": 0.49
+  },
+  "T4": {
+   "part": "node T4",
+   "how": "name",
+   "dist_mm": 0.49
+  },
+  "T6": {
+   "part": "node T6",
+   "how": "name",
+   "dist_mm": 0.49
+  },
+  "core": {
+   "part": "core",
+   "how": "name",
+   "dist_mm": 1.0
+  },
+  "head": {
+   "part": "head frame",
+   "how": "name",
+   "dist_mm": 0.0
+  }
+ },
+ "t3_before": 0.244,
+ "t3_layer": 0.303,
+ "t3_detail": {
+  "before": {
+   "socket_pullout": {
+    "value": 0.244,
+    "member": "P3-B6",
+    "case": "corner hit 35 g on UB7 alone, dir (+0.94 +0.00 -0.34)"
+   },
+   "socket_side": {
+    "value": 0.013,
+    "member": "B3-CQ",
+    "case": "corner hit 35 g on UB3 alone, dir (-0.92 +0.00 -0.38)"
+   },
+   "socket_moment": {
+    "value": 0.23,
+    "member": "B3-CQ",
+    "case": "corner hit 35 g on UB3 alone, dir (-0.92 +0.00 -0.38)"
+   },
+   "stress": {
+    "value": 0.371,
+    "member": "B3-CQr",
+    "case": "corner hit 35 g on UB3 alone, dir (-0.92 +0.00 -0.38)"
+   }
+  },
+  "layer": {
+   "socket_pullout": {
+    "value": 0.303,
+    "member": "P3-B6",
+    "case": "corner hit 35 g on UB7 alone, dir (+0.94 +0.00 -0.34)"
+   },
+   "socket_side": {
+    "value": 0.02,
+    "member": "B3-CQ",
+    "case": "corner hit 35 g on UB3 alone, dir (-0.92 +0.00 -0.38)"
+   },
+   "socket_moment": {
+    "value": 0.327,
+    "member": "B3-CQ",
+    "case": "corner hit 35 g on UB3 alone, dir (-0.92 +0.00 -0.38)"
+   },
+   "stress": {
+    "value": 0.371,
+    "member": "B3-CQr",
+    "case": "corner hit 35 g on UB3 alone, dir (-0.92 +0.00 -0.38)"
+   }
+  },
+  "worst_util_layer": {
+   "value": 0.915,
+   "check": "euler",
+   "detail": {
+    "value": 0.915,
+    "member": "R0-T6",
+    "case": "corner hit 35 g on UB7 alone, dir (+0.94 +0.00 -0.34)"
+   }
+  },
+  "cases": 25,
+  "note": "the same T3 solutions (the rule changes capacities, not loads); before = every socket in-plane"
+ },
+ "t5": "unchanged: T5 has no strength check and the frame model holds printed bodies rigid",
+ "crash_keys": [
+  "worst direction (m/s)",
+  "mean of the 14 directions",
+  "worst corner hit",
+  "top hit (moving straight up)"
+ ],
+ "crash_before": [
+  2.882,
+  3.367,
+  2.457,
+  3.352
+ ],
+ "crash_layer": [
+  2.804,
+  3.176,
+  2.457,
+  3.352
+ ],
+ "crash_detail": {
+  "before": {
+   "worst": {
+    "value": 2.882,
+    "dir": [
+     -1.0,
+     0.0,
+     0.0
+    ],
+    "case": "impact dir (-1.00 +0.00 +0.00) on UB3-UT2-UT4",
+    "failure": {
+     "lam": 131.68867869986326,
+     "check": "stress",
+     "where": "B3-CQr",
+     "util": 1.0000000000000033
+    }
+   },
+   "corner": "corner hit 35 g on UB2 alone, dir (-0.68 +0.68 -0.28)",
+   "corner_failure": {
+    "lam": 97.731528177096,
+    "check": "buckled rod stress",
+    "where": "P1-B2",
+    "util": 1.0000000000000262
+   }
+  },
+  "layer": {
+   "worst": {
+    "value": 2.804,
+    "dir": [
+     0.0,
+     0.0,
+     -1.0
+    ],
+    "case": "impact dir (+0.00 +0.00 -1.00) on UB1-UB5-UB7-UB0-UB6-UB3-UB4-UB2",
+    "failure": {
+     "lam": 121.00748004329503,
+     "check": "moment_j",
+     "where": "B5-CWr",
+     "util": 1.0
+    }
+   },
+   "corner": "corner hit 35 g on UB2 alone, dir (-0.68 +0.68 -0.28)",
+   "corner_failure": {
+    "lam": 97.731528177096,
+    "check": "buckled rod stress",
+    "where": "P1-B2",
+    "util": 1.0000000000000262
+   }
+  }
+ },
+ "seconds": 23.5
+}

@@ -1,0 +1,328 @@
+{
+ "note": "Overseer short rods merged into printed bodies (Spark 3 Dec). Exposed carbon measured on the meshes (exposed.py: the stretch of each rod's axis not wrapped by a printed part), centre to centre from the frame. Every member with under 45 mm of carbon showing between two cage nodes is merged (Spark's rule says 33, the break-even of a 3 mm rod and its sockets against a 6 x 6 strut; 45 takes the two 42.5 mm rods from the front cameras' nodes CML / CMR down to the rim nodes B0 / B6 too). The rest under 45 join a cage node or the carrier to the core with 6 x 4 tubes, kept as carbon (see not_merged).",
+ "threshold_mm": 45.0,
+ "items": [
+  {
+   "rod": "CMB-RB",
+   "section": "rod3d",
+   "exposed_mm": 33.0,
+   "centre_mm": 66.1,
+   "merged_into": "node CMB+RB",
+   "carbon_cut_mm": 50.9,
+   "carbon_g_removed": 0.58,
+   "ends": [
+    "node CMB",
+    "node RB"
+   ],
+   "now": "a drawn 6 x 8 PCTG bar inside node CMB+RB (MSEC bar68, no sockets)"
+  },
+  {
+   "rod": "CML-B0",
+   "section": "rod3d",
+   "exposed_mm": 42.5,
+   "centre_mm": 75.1,
+   "merged_into": "node CML+B0",
+   "carbon_cut_mm": 60.6,
+   "carbon_g_removed": 0.69,
+   "ends": [
+    "node CML",
+    "node B0"
+   ],
+   "now": "a drawn 6 x 8 PCTG bar inside node CML+B0 (MSEC bar68, no sockets)"
+  },
+  {
+   "rod": "CMR-B6",
+   "section": "rod3d",
+   "exposed_mm": 42.5,
+   "centre_mm": 75.1,
+   "merged_into": "node CMR+B6",
+   "carbon_cut_mm": 60.6,
+   "carbon_g_removed": 0.69,
+   "ends": [
+    "node CMR",
+    "node B6"
+   ],
+   "now": "a drawn 6 x 8 PCTG bar inside node CMR+B6 (MSEC bar68, no sockets)"
+  }
+ ],
+ "bodies": [
+  {
+   "name": "node CMB+RB",
+   "nodes": [
+    "CMB",
+    "RB"
+   ],
+   "size_mm": [
+    39.5,
+    34.9,
+    86.8
+   ],
+   "grams": 15.94,
+   "solid": "PASS",
+   "members_inside": [
+    "CMB-RB"
+   ],
+   "material": "pctg",
+   "print_down": [
+    -0.993,
+    0.0,
+    -0.119
+   ],
+   "fits_180_bed": true,
+   "impact_point": {
+    "domes": [],
+    "first_touched_in": [],
+    "note": "no dome on it: it is reached only after the domes round it have crushed"
+   },
+   "layer_check": {
+    "util_layer": 0.531,
+    "util_in_plane": 0.312,
+    "feature": "socket RC-RB (j end) pull-out",
+    "case": "corner hit 35 g on XB3 alone, dir (-0.96 +0.00 -0.29)",
+    "bed_face_mm2": 0.0,
+    "source": "duet/results/layers_overseer.json (final build)"
+   }
+  },
+  {
+   "name": "node CML+B0",
+   "nodes": [
+    "CML",
+    "B0"
+   ],
+   "size_mm": [
+    34.1,
+    37.9,
+    99.5
+   ],
+   "grams": 14.53,
+   "solid": "PASS",
+   "members_inside": [
+    "CML-B0"
+   ],
+   "material": "pctg",
+   "print_down": [
+    -0.49,
+    -0.849,
+    -0.197
+   ],
+   "fits_180_bed": true,
+   "impact_point": {
+    "domes": [
+     "dome B0"
+    ],
+    "first_touched_in": [
+     {
+      "case": "impact dir (+0.00 +0.00 -1.00) on XB2-XB0-XB1-XB7-XB6-XB5-XB4-XB3",
+      "v_survive_mps": 2.147
+     },
+     {
+      "case": "corner hit 35 g on XB0 alone, dir (+0.78 +0.58 -0.25)",
+      "v_survive_mps": 1.434,
+      "fails_first": "buckled rod stress P0-B0"
+     }
+    ],
+    "note": "its dome(s) take the hit first; the bar sits behind the domes' crowns"
+   },
+   "layer_check": {
+    "util_layer": 0.511,
+    "util_in_plane": 0.392,
+    "feature": "socket B7-B0 (j end) pull-out",
+    "case": "corner hit 35 g on XB0 alone, dir (+0.78 +0.58 -0.25)",
+    "bed_face_mm2": 0.0,
+    "source": "duet/results/layers_overseer.json (final build)"
+   }
+  },
+  {
+   "name": "node CMR+B6",
+   "nodes": [
+    "CMR",
+    "B6"
+   ],
+   "size_mm": [
+    34.1,
+    37.9,
+    99.5
+   ],
+   "grams": 14.53,
+   "solid": "PASS",
+   "members_inside": [
+    "CMR-B6"
+   ],
+   "material": "pctg",
+   "print_down": [
+    -0.49,
+    0.849,
+    -0.197
+   ],
+   "fits_180_bed": true,
+   "impact_point": {
+    "domes": [
+     "dome B6"
+    ],
+    "first_touched_in": [
+     {
+      "case": "impact dir (+0.00 +0.00 -1.00) on XB2-XB0-XB1-XB7-XB6-XB5-XB4-XB3",
+      "v_survive_mps": 2.147
+     },
+     {
+      "case": "corner hit 35 g on XB6 alone, dir (+0.78 -0.58 -0.25)",
+      "v_survive_mps": 1.434,
+      "fails_first": "buckled rod stress P3-B6"
+     }
+    ],
+    "note": "its dome(s) take the hit first; the bar sits behind the domes' crowns"
+   },
+   "layer_check": {
+    "util_layer": 0.511,
+    "util_in_plane": 0.392,
+    "feature": "socket B6-B7 (i end) pull-out",
+    "case": "corner hit 35 g on XB6 alone, dir (+0.78 -0.58 -0.25)",
+    "bed_face_mm2": 0.0,
+    "source": "duet/results/layers_overseer.json (final build)"
+   }
+  }
+ ],
+ "not_merged": [
+  {
+   "rod": "KF+-CKB+",
+   "exposed_mm": 1.0,
+   "centre_mm": 33.2,
+   "ends": [
+    "pack carrier",
+    "core"
+   ],
+   "why": "a dowel between the pack carrier and the core: one print would be over 180 mm (core 170, carrier 172)"
+  },
+  {
+   "rod": "KF--CKB-",
+   "exposed_mm": 1.0,
+   "centre_mm": 33.2,
+   "ends": [
+    "pack carrier",
+    "core"
+   ],
+   "why": "a dowel between the pack carrier and the core: one print would be over 180 mm (core 170, carrier 172)"
+  },
+  {
+   "rod": "KF+-CKT+",
+   "exposed_mm": 3.0,
+   "centre_mm": 35.0,
+   "ends": [
+    "pack carrier",
+    "core"
+   ],
+   "why": "a dowel between the pack carrier and the core: one print would be over 180 mm (core 170, carrier 172)"
+  },
+  {
+   "rod": "KF--CKT-",
+   "exposed_mm": 3.0,
+   "centre_mm": 35.0,
+   "ends": [
+    "pack carrier",
+    "core"
+   ],
+   "why": "a dowel between the pack carrier and the core: one print would be over 180 mm (core 170, carrier 172)"
+  },
+  {
+   "rod": "RC-CA0",
+   "exposed_mm": 40.5,
+   "centre_mm": 82.3,
+   "ends": [
+    "node RC",
+    "core"
+   ],
+   "why": "a 6 x 4 tube tie from the roof centre RC to the core's arm hubs, 82 mm centre to centre: as a printed 6 x 8 bar it would be about 18 x softer along its axis (EA 0.1 against 1.7 MN), and these four carry the head's top booms (HU-RC) into the core, the L2 mount's 104 Hz"
+  },
+  {
+   "rod": "RC-CA1",
+   "exposed_mm": 40.5,
+   "centre_mm": 82.3,
+   "ends": [
+    "node RC",
+    "core"
+   ],
+   "why": "a 6 x 4 tube tie from the roof centre RC to the core's arm hubs, 82 mm centre to centre: as a printed 6 x 8 bar it would be about 18 x softer along its axis (EA 0.1 against 1.7 MN), and these four carry the head's top booms (HU-RC) into the core, the L2 mount's 104 Hz"
+  },
+  {
+   "rod": "RC-CA2",
+   "exposed_mm": 40.5,
+   "centre_mm": 82.3,
+   "ends": [
+    "node RC",
+    "core"
+   ],
+   "why": "a 6 x 4 tube tie from the roof centre RC to the core's arm hubs, 82 mm centre to centre: as a printed 6 x 8 bar it would be about 18 x softer along its axis (EA 0.1 against 1.7 MN), and these four carry the head's top booms (HU-RC) into the core, the L2 mount's 104 Hz"
+  },
+  {
+   "rod": "RC-CA3",
+   "exposed_mm": 40.5,
+   "centre_mm": 82.3,
+   "ends": [
+    "node RC",
+    "core"
+   ],
+   "why": "a 6 x 4 tube tie from the roof centre RC to the core's arm hubs, 82 mm centre to centre: as a printed 6 x 8 bar it would be about 18 x softer along its axis (EA 0.1 against 1.7 MN), and these four carry the head's top booms (HU-RC) into the core, the L2 mount's 104 Hz"
+  },
+  {
+   "rod": "CMB-KR+",
+   "exposed_mm": 41.0,
+   "centre_mm": 106.1,
+   "ends": [
+    "node CMB",
+    "pack carrier"
+   ],
+   "why": "node CMB to the pack carrier: one print of both would be 235 mm long (bed 180)"
+  },
+  {
+   "rod": "CMB-KR-",
+   "exposed_mm": 41.0,
+   "centre_mm": 106.1,
+   "ends": [
+    "node CMB",
+    "pack carrier"
+   ],
+   "why": "node CMB to the pack carrier: one print of both would be 235 mm long (bed 180)"
+  },
+  {
+   "rod": "KC-CKD+",
+   "exposed_mm": 58.0,
+   "centre_mm": 105.1,
+   "ends": [
+    "pack carrier",
+    "core"
+   ],
+   "why": "over the 45 mm line"
+  },
+  {
+   "rod": "KC-CKD-",
+   "exposed_mm": 58.0,
+   "centre_mm": 105.1,
+   "ends": [
+    "pack carrier",
+    "core"
+   ],
+   "why": "over the 45 mm line"
+  },
+  {
+   "rod": "CMB-B3",
+   "exposed_mm": 59.5,
+   "centre_mm": 92.7,
+   "ends": [
+    "node CMB",
+    "node B3"
+   ],
+   "why": "over the 45 mm line"
+  }
+ ],
+ "mass_before_g": 2111.5,
+ "mass_after_g": 2122.8,
+ "carbon_before": {
+  "pieces": 98,
+  "length_mm": 16647.0
+ },
+ "carbon_after": {
+  "pieces": 95,
+  "length_mm": 16484.0
+ },
+ "mass_note": "before: row 19's build; after: the final build (row 21, which also puts twelve rods in full 15 mm sockets)"
+}

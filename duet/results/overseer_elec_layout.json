@@ -1,0 +1,2406 @@
+{
+ "title": "Overseer electronics layout (before the geometry)",
+ "built_by": "python3 -m duet.overseer.elec_layout",
+ "spark": [
+  "4 Dec 6:42 PM: lay out the electronics first, fit coupons, the geometry after",
+  "4 Dec 01:02Z: power board not on hand, the same mounting, bigger round the edges, the FC on it with standoffs",
+  "4 Dec 01:05Z: all the electronics like his current version, the lidar too",
+  "4 Dec 02:51Z: LED strips for the lights"
+ ],
+ "tags": {
+  "spec": "maker datasheet",
+  "P": "measured",
+  "E": "estimated",
+  "C": "this layout",
+  "M": "row 27 mesh"
+ },
+ "sources": {
+  "core": "nox/overseer/core_v4.py",
+  "coup": "nox/overseer/core_coupons_v1.py",
+  "head": "nox/overseer/head_mount.py",
+  "dimM": "nox/dimensions.md M",
+  "parts": "nox/parts-list.md"
+ },
+ "levels": {
+  "floor_bottom": -76.0,
+  "floor_t": 4.0,
+  "pi_board_underside": -63.5,
+  "shelf": [
+   -43.5,
+   -40.5
+  ],
+  "power_board": [
+   -37.5,
+   -27.5
+  ],
+  "fc": [
+   -24.9,
+   -16.9
+  ],
+  "tag": "C (floor bottom M, row 27)"
+ },
+ "stack": {
+  "pattern_mm": 30.5,
+  "studs": "4 x M3 x 30 up from under the shelf (his)",
+  "standoff_nut_mm": 3.0,
+  "spacer_mm": 10.0,
+  "grommet_mm": 1.0,
+  "nut": "M3 nylon from above",
+  "stud_used_mm": 24.2,
+  "stud_proud_mm": 5.8,
+  "sens_board_rot_yaw_deg": 0,
+  "tag": "E (the spacer is set by the power board's height: measure)"
+ },
+ "power_switching": "12 V buck -> light switch (manual, on the shelf, lever aft) -> both strips (DEFAULT; alternative: an FC switched output (PINIO / relay pad), if the MicoAir743-Lite has one, so the radio switches them)",
+ "l2": {
+  "base": [
+   231.85,
+   0.0,
+   -20.0
+  ],
+  "axis": [
+   0.9659,
+   0.0,
+   -0.2588
+  ],
+  "back_from_row27_mm": 60.0,
+  "optical_centre": [
+   270.49,
+   0.0,
+   -30.35
+  ],
+  "tilt_deg": 15.0,
+  "roll_deg": 180.0,
+  "spark": "4 Dec 03:09Z: fully inside the cage, the cage in its view as minimal as it can be (some accepted)",
+  "nose": {
+   "note": "the least cage that closes round the L2: the cage research sets the final rods; this is the estimate",
+   "cases": [
+    {
+     "apex": [
+      396.1,
+      0.0,
+      -64.0
+     ],
+     "apex_ahead_of_optical_centre_mm": 130.0,
+     "ring": [
+      [
+       263.3,
+       180.0,
+       38.9
+      ],
+      [
+       263.3,
+       -180.0,
+       38.9
+      ],
+      [
+       231.3,
+       -30.0,
+       -113.0
+      ],
+      [
+       231.3,
+       30.0,
+       -113.0
+      ]
+     ],
+     "ring_highest_elev_deg": -7.4,
+     "rods": "4 x 3 mm, apex to ring",
+     "blocked_pct": 3.1,
+     "ring_outside_wash_mm": 11.1,
+     "ring_to_discs_mm": 33.7
+    },
+    {
+     "apex": [
+      415.4,
+      0.0,
+      -69.2
+     ],
+     "apex_ahead_of_optical_centre_mm": 150.0,
+     "ring": [
+      [
+       263.3,
+       180.0,
+       38.9
+      ],
+      [
+       263.3,
+       -180.0,
+       38.9
+      ],
+      [
+       231.3,
+       -30.0,
+       -113.0
+      ],
+      [
+       231.3,
+       30.0,
+       -113.0
+      ]
+     ],
+     "ring_highest_elev_deg": -7.4,
+     "rods": "4 x 3 mm, apex to ring",
+     "blocked_pct": 2.93,
+     "ring_outside_wash_mm": 11.1,
+     "ring_to_discs_mm": 33.7
+    }
+   ],
+   "tags": "C layout, E node size and ray model",
+   "row27_blocked_pct": 7.24,
+   "bound_note": "a 3-rod pyramid on a ring 200 wide round the axis with the apex 180 ahead reads 1.6 % (no room for it under the roof and clear of the wash: the bound)"
+  },
+  "tag": "C"
+ },
+ "parts": [
+  {
+   "name": "Pi 5 board",
+   "group": "core",
+   "mass_g": 46.0,
+   "size_tag": "spec 85 x 56 x 1.6",
+   "pos_tag": "C",
+   "mount": "4 posts \u00d87 x 8.5 on the floor bars (board underside 12.5 over the floor's bottom), \u00d82.2 x 4 pilots, 4 x M2.5 x 5 self-tapping from above through \u00d87 driver holes in the shelf; the Pi slides in from the side over the posts (3.2 over the posts' tops to the shelf, cooler on) before the power board goes on",
+   "his": "\u00d87 posts, board 8 over the plate, M2.5 self-tapping into \u00d82.2 x 4 from above (core_v4 PI_POST, Z_PI; core_coupons_v1)",
+   "row27": "4 x M2.5 x 8 F-F standoffs screwed up from below through \u00d812 pads, board 12 over the floor",
+   "same": "changed",
+   "why": "his posts (8.5 tall: the turned Pi's plugs clear the head ties' sockets), pilots and screws; turned 180 (ports forward); his top plate was off for the screws, here the shelf has \u00d87 driver holes",
+   "wires": "5 V in on the GPIO 5 V pins (-y edge, turned: the open side) from the UBEC; USB-A / RJ45 forward through the core's front window (USB stick boot, the FC USB, the cameras, the L2's Ethernet); microSD at the aft end, not reached (boots from the stick, his DEFAULT)",
+   "screws": [
+    {
+     "name": "Pi M2.5 x 5 self-tap 0",
+     "seat": [
+      16.5,
+      24.5,
+      -61.9
+     ],
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "d_tool": 5.0,
+     "length": 150.0,
+     "stage": 3,
+     "tool": "screwdriver through the shelf's \u00d87 hole"
+    },
+    {
+     "name": "Pi M2.5 x 5 self-tap 1",
+     "seat": [
+      16.5,
+      -24.5,
+      -61.9
+     ],
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "d_tool": 5.0,
+     "length": 150.0,
+     "stage": 3,
+     "tool": "screwdriver through the shelf's \u00d87 hole"
+    },
+    {
+     "name": "Pi M2.5 x 5 self-tap 2",
+     "seat": [
+      -41.5,
+      24.5,
+      -61.9
+     ],
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "d_tool": 5.0,
+     "length": 150.0,
+     "stage": 3,
+     "tool": "screwdriver through the shelf's \u00d87 hole"
+    },
+    {
+     "name": "Pi M2.5 x 5 self-tap 3",
+     "seat": [
+      -41.5,
+      -24.5,
+      -61.9
+     ],
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "d_tool": 5.0,
+     "length": 150.0,
+     "stage": 3,
+     "tool": "screwdriver through the shelf's \u00d87 hole"
+    }
+   ],
+   "holes": [
+    [
+     16.5,
+     24.5
+    ],
+    [
+     16.5,
+     -24.5
+    ],
+    [
+     -41.5,
+     24.5
+    ],
+    [
+     -41.5,
+     -24.5
+    ]
+   ],
+   "envelope_lo": [
+    -45.0,
+    -28.0,
+    -63.5
+   ],
+   "envelope_hi": [
+    40.0,
+    28.0,
+    -61.9
+   ],
+   "centre": [
+    -2.5,
+    0.0,
+    -62.7
+   ]
+  },
+  {
+   "name": "Pi Active Cooler",
+   "group": "core",
+   "mass_g": 9.0,
+   "size_tag": "spec 63.5 x 42.5 x 13.7",
+   "pos_tag": "C",
+   "mount": "on the Pi (its own clips)",
+   "his": "over the SoC end of the board (core_v4 COOL_X)",
+   "row27": "the same",
+   "same": "same",
+   "why": "",
+   "wires": "fan lead to the Pi's fan header",
+   "screws": [],
+   "parent": "Pi 5 board",
+   "envelope_lo": [
+    -47.0,
+    -21.2,
+    -61.9
+   ],
+   "envelope_hi": [
+    16.5,
+    21.2,
+    -48.2
+   ],
+   "centre": [
+    -15.2,
+    0.0,
+    -55.0
+   ]
+  },
+  {
+   "name": "Pi ports (USB-A / RJ45)",
+   "group": "core",
+   "mass_g": 0.0,
+   "size_tag": "spec 16 tall; footprint E",
+   "pos_tag": "C",
+   "mount": "on the Pi",
+   "his": "aft, in the open (core_v4 access: plugs aft)",
+   "row27": "forward",
+   "same": "turned",
+   "why": "his ports aft; turned forward (DEFAULT) since the pack's carrier ends 3 behind the core",
+   "wires": "plugs forward, 40 of plug room ahead through the core's front window (the access path, checked with the pack and carrier in)",
+   "screws": [],
+   "parent": "Pi 5 board",
+   "envelope_lo": [
+    20.0,
+    -26.5,
+    -61.9
+   ],
+   "envelope_hi": [
+    42.0,
+    26.5,
+    -45.9
+   ],
+   "centre": [
+    31.0,
+    0.0,
+    -53.9
+   ]
+  },
+  {
+   "name": "buck 12 V",
+   "group": "core",
+   "mass_g": 6.0,
+   "size_tag": "E 20 x 16 x 8 (bay 24 x 18 x 10; model open)",
+   "pos_tag": "C",
+   "mount": "in a bay on the floor under the Pi's front (x 32 to 50 between 2.0 rails), sunk 1.5 into the floor (2.0 under the board), VHB tape under it and one zip tie over it through the floor",
+   "his": "UBEC + buck bays ahead of the Pi on the hub deck, zip ties, no screws (core_v4 BUCK_BAY 24 x 18 x 10)",
+   "row27": "on the shelf between 2.0 rims, a zip tie",
+   "same": "same",
+   "why": "his bay and ties, on the floor ahead of the Pi as his",
+   "wires": "in: the power board's battery pads (up the shelf's front edge); out 12 V: forward to the L2 (with the L2 cable up the head) and to the light switch",
+   "screws": [],
+   "envelope_lo": [
+    33.0,
+    -10.0,
+    -73.5
+   ],
+   "envelope_hi": [
+    49.0,
+    10.0,
+    -65.5
+   ],
+   "centre": [
+    41.0,
+    0.0,
+    -69.5
+   ]
+  },
+  {
+   "name": "flow MTF-02P",
+   "group": "core",
+   "mass_g": 1.5,
+   "size_tag": "spec 21.6 x 16 x 6.5",
+   "pos_tag": "C",
+   "mount": "his flow clip v1 under the floor's front: the sensor in the pocket (21.6 x 16 + 0.2 a side, + 0.3 deep), lens down over the 12 x 10 window, 3.0 floor and walls, plug out the nose notch; the 3.0 flange clamped up by 2 x M3 x 10 into Ruthex M3 x 5.7 inserts in two \u00d812 x 6.5 bosses on the floor, 2 ahead of the flow's centre at +-17",
+   "his": "flow clip v1 clamped by the deck's 2 front M3 x 10 into M3 x 5.7 inserts in \u00d812 x 6.5 feet at (96, +-17), flow at (94, 0) (core_v4 flow_clip, FEET_XY, INSERT, FOOT_H)",
+   "row27": "flow cup under the Pi, 2 x M3 x 8 up into Ruthex inserts at +-18",
+   "same": "same",
+   "why": "his clip, his pair of screws, inserts and boss size; the bosses stand on the Duet floor's front",
+   "wires": "UART lead up the floor's front to the FC's front side, 150 mm (E)",
+   "screws": [
+    {
+     "name": "flow M3 x 10 0",
+     "seat": [
+      58.0,
+      17.0,
+      -79.0
+     ],
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "d_tool": 8.0,
+     "length": 150.0,
+     "stage": 2,
+     "tool": "screwdriver from below through the open bottom"
+    },
+    {
+     "name": "flow M3 x 10 1",
+     "seat": [
+      58.0,
+      -17.0,
+      -79.0
+     ],
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "d_tool": 8.0,
+     "length": 150.0,
+     "stage": 2,
+     "tool": "screwdriver from below through the open bottom"
+    }
+   ],
+   "envelope_lo": [
+    45.2,
+    -8.0,
+    -82.5
+   ],
+   "envelope_hi": [
+    66.8,
+    8.0,
+    -76.0
+   ],
+   "centre": [
+    56.0,
+    0.0,
+    -79.2
+   ]
+  },
+  {
+   "name": "flow boss +",
+   "group": "core structure",
+   "mass_g": 0.0,
+   "size_tag": "his \u00d812 x 6.5",
+   "pos_tag": "C",
+   "mount": "printed with the floor; Ruthex M3 x 5.7 from below",
+   "his": "his feet",
+   "row27": "\u00d812 bosses",
+   "same": "same",
+   "why": "",
+   "wires": "",
+   "screws": [],
+   "envelope_lo": [
+    52.0,
+    11.0,
+    -76.0
+   ],
+   "envelope_hi": [
+    64.0,
+    23.0,
+    -69.5
+   ],
+   "centre": [
+    58.0,
+    17.0,
+    -72.8
+   ]
+  },
+  {
+   "name": "flow boss -",
+   "group": "core structure",
+   "mass_g": 0.0,
+   "size_tag": "his \u00d812 x 6.5",
+   "pos_tag": "C",
+   "mount": "printed with the floor; Ruthex M3 x 5.7 from below",
+   "his": "his feet",
+   "row27": "\u00d812 bosses",
+   "same": "same",
+   "why": "",
+   "wires": "",
+   "screws": [],
+   "envelope_lo": [
+    52.0,
+    -23.0,
+    -76.0
+   ],
+   "envelope_hi": [
+    64.0,
+    -11.0,
+    -69.5
+   ],
+   "centre": [
+    58.0,
+    -17.0,
+    -72.8
+   ]
+  },
+  {
+   "name": "flow clip",
+   "group": "core structure",
+   "mass_g": 5.0,
+   "size_tag": "his clip v1 (mass E)",
+   "pos_tag": "C",
+   "mount": "his clip v1",
+   "his": "flow clip v1",
+   "row27": "flow cup",
+   "same": "same",
+   "why": "",
+   "wires": "",
+   "screws": [],
+   "parent": "flow MTF-02P",
+   "envelope_lo": [
+    42.2,
+    -11.2,
+    -85.8
+   ],
+   "envelope_hi": [
+    69.8,
+    11.2,
+    -76.0
+   ],
+   "centre": [
+    56.0,
+    0.0,
+    -80.9
+   ]
+  },
+  {
+   "name": "shelf (core, 3.0)",
+   "group": "core structure",
+   "mass_g": 0.0,
+   "size_tag": "C",
+   "pos_tag": "C",
+   "mount": "the core's shelf (geometry later)",
+   "his": "the S500 top plate (carbon 1.6)",
+   "row27": "the core's shelf",
+   "same": "changed",
+   "why": "the Duet's printed core in place of his carbon plates",
+   "wires": "",
+   "screws": [],
+   "outline_only": true,
+   "envelope_lo": [
+    -52.0,
+    -32.0,
+    -43.5
+   ],
+   "envelope_hi": [
+    57.0,
+    32.0,
+    -40.5
+   ],
+   "centre": [
+    2.5,
+    0.0,
+    -42.0
+   ]
+  },
+  {
+   "name": "power board keep-out",
+   "group": "core",
+   "mass_g": 14.0,
+   "size_tag": "E keep-out 60 x 60 x 10 (board not on hand; mass held at the 4-in-1's 14 g, E)",
+   "pos_tag": "C",
+   "mount": "on 4 x M3 x 30 studs up from under the shelf (30.5 square), a 3.0 M3 nylon standoff nut on each stud under it",
+   "his": "the 4-in-1 ESC on M3 x 30 up through the top plate's 30.5 holes, a 3.0 nylon standoff nut under it (core_v4 STACK_*, STANDOFF)",
+   "row27": "a 44 x 43.5 4-in-1 on 4 \u00d810 posts with Ruthex inserts, M3 x 18 down from above",
+   "same": "same",
+   "why": "his studs and standoff nut; square to the core (his turned 45 deg on the S500 slots)",
+   "wires": "battery 12 AWG pair in at its rear edge (the cap across the pads); the 4 motor lead sets out at its corners to the arms; UBEC and buck leads off its front edge",
+   "screws": [
+    {
+     "name": "stack stud M3 x 30 0",
+     "seat": [
+      15.25,
+      15.25,
+      -43.5
+     ],
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "d_tool": 3.0,
+     "length": 0.0,
+     "stage": 1,
+     "tool": "L-key from the side under the shelf (Pi not in yet), the standoff nut on top tightens it",
+     "side": [
+      0,
+      1.0,
+      0
+     ]
+    },
+    {
+     "name": "stack stud M3 x 30 1",
+     "seat": [
+      15.25,
+      -15.25,
+      -43.5
+     ],
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "d_tool": 3.0,
+     "length": 0.0,
+     "stage": 1,
+     "tool": "L-key from the side under the shelf (Pi not in yet), the standoff nut on top tightens it",
+     "side": [
+      0,
+      -1.0,
+      0
+     ]
+    },
+    {
+     "name": "stack stud M3 x 30 2",
+     "seat": [
+      -15.25,
+      15.25,
+      -43.5
+     ],
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "d_tool": 3.0,
+     "length": 0.0,
+     "stage": 1,
+     "tool": "L-key from the side under the shelf (Pi not in yet), the standoff nut on top tightens it",
+     "side": [
+      0,
+      1.0,
+      0
+     ]
+    },
+    {
+     "name": "stack stud M3 x 30 3",
+     "seat": [
+      -15.25,
+      -15.25,
+      -43.5
+     ],
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "d_tool": 3.0,
+     "length": 0.0,
+     "stage": 1,
+     "tool": "L-key from the side under the shelf (Pi not in yet), the standoff nut on top tightens it",
+     "side": [
+      0,
+      -1.0,
+      0
+     ]
+    }
+   ],
+   "envelope_lo": [
+    -30.0,
+    -30.0,
+    -37.5
+   ],
+   "envelope_hi": [
+    30.0,
+    30.0,
+    -27.5
+   ],
+   "centre": [
+    0.0,
+    0.0,
+    -32.5
+   ]
+  },
+  {
+   "name": "FC MicoAir743-Lite",
+   "group": "core",
+   "mass_g": 10.0,
+   "size_tag": "spec 36 x 36 x 8",
+   "pos_tag": "C",
+   "mount": "on the same studs over the power board: a 10 nylon standoff (E) and its own grommet on each stud, 4 x M3 nylon nuts from above",
+   "his": "on the ESC on its own grommets, 4.3 over it; nylon nuts from above; turned 45 deg (PX4 SENS_BOARD_ROT yaw 45)",
+   "row27": "on the 4-in-1 (the MicoAir stack), M3 x 18 down into the posts",
+   "same": "changed",
+   "why": "10 standoffs (his 4.3 gap) so the FC clears the power board's 10 keep-out by 2.6; square: SENS_BOARD_ROT 0 (his yaw 45)",
+   "wires": "USB-C to the Pi (down the stack's -y side to the Pi's aft USB); UART to the flow (down the front), to the RX (aft); ESC signal to the power board",
+   "screws": [
+    {
+     "name": "FC nylon nut 0",
+     "seat": [
+      15.25,
+      15.25,
+      -19.299999999999997
+     ],
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "d_tool": 8.0,
+     "length": 150.0,
+     "stage": 5,
+     "tool": "nut driver from above"
+    },
+    {
+     "name": "FC nylon nut 1",
+     "seat": [
+      15.25,
+      -15.25,
+      -19.299999999999997
+     ],
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "d_tool": 8.0,
+     "length": 150.0,
+     "stage": 5,
+     "tool": "nut driver from above"
+    },
+    {
+     "name": "FC nylon nut 2",
+     "seat": [
+      -15.25,
+      15.25,
+      -19.299999999999997
+     ],
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "d_tool": 8.0,
+     "length": 150.0,
+     "stage": 5,
+     "tool": "nut driver from above"
+    },
+    {
+     "name": "FC nylon nut 3",
+     "seat": [
+      -15.25,
+      -15.25,
+      -19.299999999999997
+     ],
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "d_tool": 8.0,
+     "length": 150.0,
+     "stage": 5,
+     "tool": "nut driver from above"
+    }
+   ],
+   "envelope_lo": [
+    -18.0,
+    -18.0,
+    -24.9
+   ],
+   "envelope_hi": [
+    18.0,
+    18.0,
+    -16.9
+   ],
+   "centre": [
+    0.0,
+    0.0,
+    -20.9
+   ]
+  },
+  {
+   "name": "UBEC 5 V",
+   "group": "core",
+   "mass_g": 15.0,
+   "size_tag": "E 48 x 20 x 9 (any 5 V 5 A, 43-50 x 17-25 x 7-10)",
+   "pos_tag": "C",
+   "mount": "in a bay on the shelf's front (x 31 to 55, y +-24, 2.0 rails), VHB tape under it and one zip tie over it through the shelf",
+   "his": "bay ahead of the Pi on the hub deck, zip ties, no screws (core_v4 UBEC_BAY)",
+   "row27": "on edge between 2.0 rims, a zip tie",
+   "same": "same",
+   "why": "his bay mount; crosswise (his along x): the Duet's wash-free square is short along x",
+   "wires": "in: the power board's front edge; out 5 V: down the shelf's -y edge to the Pi's GPIO 5 V (-y edge, turned), 120 mm (E)",
+   "screws": [],
+   "envelope_lo": [
+    33.0,
+    -24.0,
+    -40.5
+   ],
+   "envelope_hi": [
+    53.0,
+    24.0,
+    -31.5
+   ],
+   "centre": [
+    43.0,
+    0.0,
+    -36.0
+   ]
+  },
+  {
+   "name": "ESC cap",
+   "group": "core",
+   "mass_g": 5.0,
+   "size_tag": "E \u00d810 x 20 (470 \u00b5F 35 V)",
+   "pos_tag": "C",
+   "mount": "lying on the shelf behind the power board along y (+y side, inside the Pi's rear screw hole), soldered on its battery pads (a zip tie over it through the shelf)",
+   "his": "lying on the top plate behind the ESC, on the battery leads (core_v4 CAP)",
+   "row27": "two saddles with a zip tie each",
+   "same": "moved",
+   "why": "his place; to the +y side, along y, clear of the Pi's rear screw hole",
+   "wires": "its legs on the power board's battery pads",
+   "screws": [],
+   "envelope_lo": [
+    -42.0,
+    1.0,
+    -40.5
+   ],
+   "envelope_hi": [
+    -32.0,
+    21.0,
+    -30.5
+   ],
+   "centre": [
+    -37.0,
+    11.0,
+    -35.5
+   ]
+  },
+  {
+   "name": "RX XR2",
+   "group": "core",
+   "mass_g": 2.0,
+   "size_tag": "spec 16 x 12 x 6",
+   "pos_tag": "C",
+   "mount": "on its side (16 x 6 x 12) in the shelf's front -y strip beside the UBEC, taped and zip-tied through the shelf",
+   "his": "taped / zip-tied through the top plate beside the stack (core_v4 RX_TP)",
+   "row27": "between 2.0 rims, a zip tie",
+   "same": "moved",
+   "why": "his mount; on its side in the front bay's -y strip (the rear bay holds the cap and the switch between the Pi's screw holes)",
+   "wires": "UART + 5 V to the FC; antennas out the open -y side, away from the props",
+   "screws": [],
+   "envelope_lo": [
+    33.0,
+    -32.0,
+    -40.5
+   ],
+   "envelope_hi": [
+    49.0,
+    -26.0,
+    -28.5
+   ],
+   "centre": [
+    41.0,
+    -29.0,
+    -34.5
+   ]
+  },
+  {
+   "name": "light switch",
+   "group": "core",
+   "mass_g": 3.0,
+   "size_tag": "E 10 x 20 x 10 (to buy)",
+   "pos_tag": "C",
+   "mount": "VHB and a zip tie through the shelf (-y side, inside the Pi's rear screw hole), lever toward the open -y side (11 in from the shelf's edge)",
+   "his": "none (his Overseer has no light switch)",
+   "row27": "between 2.0 rims, a zip tie",
+   "same": "same",
+   "why": "as row 27 (the Duet's own part)",
+   "wires": "12 V in from the buck; out to the two LED strips (a lead up each front diagonal)",
+   "screws": [],
+   "envelope_lo": [
+    -42.0,
+    -21.0,
+    -40.5
+   ],
+   "envelope_hi": [
+    -32.0,
+    -1.0,
+    -30.5
+   ],
+   "centre": [
+    -37.0,
+    -11.0,
+    -35.5
+   ]
+  },
+  {
+   "name": "Unitree L2",
+   "group": "head",
+   "mass_g": 230.0,
+   "size_tag": "spec 75 x 75 x 65, 230 g",
+   "pos_tag": "C",
+   "mount": "his head mount seat: 4 x M3 on \u00d851 at 22.5 deg off the cable axis into the L2's base, through \u00d816 x 11 bosses (5 pad) with \u00d83.4 holes and \u00d89 head and driver counterbores behind; rolled 180 so the cable leaves the base downward",
+   "his": "head_mount.py: 4 x M3 on \u00d851, 22.5 deg off the cable axis, \u00d816 x 11 bosses, \u00d83.4, \u00d89 counterbores behind, L2_ROLL 180, tilt 15 down",
+   "row27": "a 4 mm plate, \u00d83.4 holes, M3 x 10 with washers",
+   "same": "same",
+   "why": "his seat and his 15 deg tilt; base 60 behind row 27's (Spark 03:09Z: fully inside the cage, the least cage in its field: a short nose, every prop >= 5 deg under its base plane)",
+   "wires": "the L2 cable leaves the base downward (local -x after the roll) into the 18 x 16 exit, then back along the head rods to the Pi's RJ45 (Ethernet) and the buck's 12 V, 450 mm (E)",
+   "screws": [
+    {
+     "name": "L2 M3 x 10 0",
+     "seat": [
+      237.94749926905556,
+      -9.75842752530979,
+      2.756177071229331
+     ],
+     "axis": [
+      -0.9659258262890683,
+      -0.0,
+      0.25881904510252074
+     ],
+     "d_tool": 9.0,
+     "length": 60.0,
+     "stage": 6,
+     "tool": "screwdriver from behind through the \u00d89 counterbore"
+    },
+    {
+     "name": "L2 M3 x 10 1",
+     "seat": [
+      229.3243331061972,
+      -23.558928079037813,
+      -29.425917170666843
+     ],
+     "axis": [
+      -0.9659258262890683,
+      -0.0,
+      0.25881904510252074
+     ],
+     "d_tool": 9.0,
+     "length": 60.0,
+     "stage": 6,
+     "tool": "screwdriver from behind through the \u00d89 counterbore"
+    },
+    {
+     "name": "L2 M3 x 10 2",
+     "seat": [
+      225.7525007309445,
+      9.758427525309786,
+      -42.75617707122933
+     ],
+     "axis": [
+      -0.9659258262890683,
+      -0.0,
+      0.25881904510252074
+     ],
+     "d_tool": 9.0,
+     "length": 60.0,
+     "stage": 6,
+     "tool": "screwdriver from behind through the \u00d89 counterbore"
+    },
+    {
+     "name": "L2 M3 x 10 3",
+     "seat": [
+      234.37566689380287,
+      23.55892807903781,
+      -10.574082829333149
+     ],
+     "axis": [
+      -0.9659258262890683,
+      -0.0,
+      0.25881904510252074
+     ],
+     "d_tool": 9.0,
+     "length": 60.0,
+     "stage": 6,
+     "tool": "screwdriver from behind through the \u00d89 counterbore"
+    }
+   ],
+   "bolts": [
+    [
+     237.95,
+     -9.76,
+     2.76
+    ],
+    [
+     229.32,
+     -23.56,
+     -29.43
+    ],
+    [
+     225.75,
+     9.76,
+     -42.76
+    ],
+    [
+     234.38,
+     23.56,
+     -10.57
+    ]
+   ],
+   "base": [
+    231.85000000000002,
+    0.0,
+    -20.0
+   ],
+   "axis": [
+    0.9659,
+    0.0,
+    -0.2588
+   ],
+   "cable_dir": [
+    -0.2588,
+    0.0,
+    -0.9659
+   ],
+   "envelope_lo": [
+    222.1,
+    -37.5,
+    -73.0
+   ],
+   "envelope_hi": [
+    304.3,
+    37.5,
+    16.2
+   ],
+   "centre": [
+    263.2,
+    0.0,
+    -28.4
+   ]
+  },
+  {
+   "name": "L2 cable exit",
+   "group": "head",
+   "mass_g": 0.0,
+   "size_tag": "his exit box (-50..-32, +-8, -40..2)",
+   "pos_tag": "C",
+   "mount": "kept clear in the head mount",
+   "his": "head_mount.py cable box",
+   "row27": "",
+   "same": "same",
+   "why": "",
+   "wires": "",
+   "screws": [],
+   "parent": "Unitree L2",
+   "envelope_lo": [
+    180.3,
+    -8.0,
+    -68.8
+   ],
+   "envelope_hi": [
+    225.5,
+    8.0,
+    -40.6
+   ],
+   "centre": [
+    202.9,
+    0.0,
+    -54.7
+   ]
+  },
+  {
+   "name": "camera left",
+   "group": "camera",
+   "mass_g": 15.0,
+   "size_tag": "P board 38 x 38, M2.5 holes on 28 x 28; lens block and back parts E",
+   "pos_tag": "C",
+   "mount": "his camera mount: 4 M2.5 heat-set inserts in \u00d812 x 8 bosses (\u00d83.2 x 6 blind holes, 2.0 floor), 9.5 to 1.5 behind the board's face, on the 28 x 28; 4 x M2.5 x 6 from the front through the board's corner holes",
+   "his": "head_mount.py camera plates: 4 x M2.5 heat-set inserts, \u00d812 x 8 bosses, holes \u00d83.2 x 6 blind, 2.0 floor",
+   "row27": "4 \u00d88.5 posts with \u00d82.2 pilots, M2.5 x 6 self-tapping",
+   "same": "changed",
+   "why": "his bosses and inserts; moved 41 back along the L2's axis, out of its field",
+   "wires": "USB lead from the board's back, along the camera node's rods to the core, into the Pi's USB (450 to 600 mm, E)",
+   "screws": [
+    {
+     "name": "camera left M2.5 x 6 0",
+     "seat": [
+      213.84,
+      199.48,
+      -23.95
+     ],
+     "axis": [
+      0.4923918435966657,
+      0.8528858720625431,
+      -0.1735971243874516
+     ],
+     "d_tool": 5.0,
+     "length": 60.0,
+     "stage": 7,
+     "tool": "screwdriver from the front"
+    },
+    {
+     "name": "camera left M2.5 x 6 1",
+     "seat": [
+      211.41,
+      195.27,
+      -51.53
+     ],
+     "axis": [
+      0.4923918435966657,
+      0.8528858720625431,
+      -0.1735971243874516
+     ],
+     "d_tool": 5.0,
+     "length": 60.0,
+     "stage": 7,
+     "tool": "screwdriver from the front"
+    },
+    {
+     "name": "camera left M2.5 x 6 2",
+     "seat": [
+      238.09,
+      185.48,
+      -23.95
+     ],
+     "axis": [
+      0.4923918435966657,
+      0.8528858720625431,
+      -0.1735971243874516
+     ],
+     "d_tool": 5.0,
+     "length": 60.0,
+     "stage": 7,
+     "tool": "screwdriver from the front"
+    },
+    {
+     "name": "camera left M2.5 x 6 3",
+     "seat": [
+      235.66,
+      181.27,
+      -51.53
+     ],
+     "axis": [
+      0.4923918435966657,
+      0.8528858720625431,
+      -0.1735971243874516
+     ],
+     "d_tool": 5.0,
+     "length": 60.0,
+     "stage": 7,
+     "tool": "screwdriver from the front"
+    }
+   ],
+   "moved_mm": 41.0,
+   "out": [
+    0.4924,
+    0.8529,
+    -0.1736
+   ],
+   "envelope_lo": [
+    204.1,
+    173.7,
+    -58.5
+   ],
+   "envelope_hi": [
+    248.8,
+    213.0,
+    -18.1
+   ],
+   "centre": [
+    226.4,
+    193.3,
+    -38.3
+   ]
+  },
+  {
+   "name": "camera right",
+   "group": "camera",
+   "mass_g": 15.0,
+   "size_tag": "P board 38 x 38, M2.5 holes on 28 x 28; lens block and back parts E",
+   "pos_tag": "C",
+   "mount": "his camera mount: 4 M2.5 heat-set inserts in \u00d812 x 8 bosses (\u00d83.2 x 6 blind holes, 2.0 floor), 9.5 to 1.5 behind the board's face, on the 28 x 28; 4 x M2.5 x 6 from the front through the board's corner holes",
+   "his": "head_mount.py camera plates: 4 x M2.5 heat-set inserts, \u00d812 x 8 bosses, holes \u00d83.2 x 6 blind, 2.0 floor",
+   "row27": "4 \u00d88.5 posts with \u00d82.2 pilots, M2.5 x 6 self-tapping",
+   "same": "changed",
+   "why": "his bosses and inserts; moved 41 back along the L2's axis, out of its field",
+   "wires": "USB lead from the board's back, along the camera node's rods to the core, into the Pi's USB (450 to 600 mm, E)",
+   "screws": [
+    {
+     "name": "camera right M2.5 x 6 0",
+     "seat": [
+      238.09,
+      -185.48,
+      -23.95
+     ],
+     "axis": [
+      0.4923918435966657,
+      -0.8528858720625431,
+      -0.1735971243874516
+     ],
+     "d_tool": 5.0,
+     "length": 60.0,
+     "stage": 7,
+     "tool": "screwdriver from the front"
+    },
+    {
+     "name": "camera right M2.5 x 6 1",
+     "seat": [
+      235.66,
+      -181.27,
+      -51.53
+     ],
+     "axis": [
+      0.4923918435966657,
+      -0.8528858720625431,
+      -0.1735971243874516
+     ],
+     "d_tool": 5.0,
+     "length": 60.0,
+     "stage": 7,
+     "tool": "screwdriver from the front"
+    },
+    {
+     "name": "camera right M2.5 x 6 2",
+     "seat": [
+      213.84,
+      -199.48,
+      -23.95
+     ],
+     "axis": [
+      0.4923918435966657,
+      -0.8528858720625431,
+      -0.1735971243874516
+     ],
+     "d_tool": 5.0,
+     "length": 60.0,
+     "stage": 7,
+     "tool": "screwdriver from the front"
+    },
+    {
+     "name": "camera right M2.5 x 6 3",
+     "seat": [
+      211.41,
+      -195.27,
+      -51.53
+     ],
+     "axis": [
+      0.4923918435966657,
+      -0.8528858720625431,
+      -0.1735971243874516
+     ],
+     "d_tool": 5.0,
+     "length": 60.0,
+     "stage": 7,
+     "tool": "screwdriver from the front"
+    }
+   ],
+   "moved_mm": 41.0,
+   "out": [
+    0.4924,
+    -0.8529,
+    -0.1736
+   ],
+   "envelope_lo": [
+    204.1,
+    -213.0,
+    -58.5
+   ],
+   "envelope_hi": [
+    248.8,
+    -173.7,
+    -18.1
+   ],
+   "centre": [
+    226.4,
+    -193.3,
+    -38.3
+   ]
+  },
+  {
+   "name": "camera rear",
+   "group": "camera",
+   "mass_g": 15.0,
+   "size_tag": "P board 38 x 38, M2.5 holes on 28 x 28; lens block and back parts E",
+   "pos_tag": "C",
+   "mount": "his camera mount: 4 M2.5 heat-set inserts in \u00d812 x 8 bosses (\u00d83.2 x 6 blind holes, 2.0 floor), 9.5 to 1.5 behind the board's face, on the 28 x 28; 4 x M2.5 x 6 from the front through the board's corner holes",
+   "his": "head_mount.py camera plates: 4 x M2.5 heat-set inserts, \u00d812 x 8 bosses, holes \u00d83.2 x 6 blind, 2.0 floor",
+   "row27": "4 \u00d88.5 posts with \u00d82.2 pilots, M2.5 x 6 self-tapping",
+   "same": "same",
+   "why": "his bosses and inserts; the Duet's node and aim kept",
+   "wires": "USB lead from the board's back, along the camera node's rods to the core, into the Pi's USB (450 to 600 mm, E)",
+   "screws": [
+    {
+     "name": "camera rear M2.5 x 6 0",
+     "seat": [
+      -283.01,
+      -14.0,
+      -15.34
+     ],
+     "axis": [
+      -0.9848157571781734,
+      0.0,
+      -0.1736027776666642
+     ],
+     "d_tool": 5.0,
+     "length": 60.0,
+     "stage": 7,
+     "tool": "screwdriver from the front"
+    },
+    {
+     "name": "camera rear M2.5 x 6 1",
+     "seat": [
+      -278.15,
+      -14.0,
+      -42.92
+     ],
+     "axis": [
+      -0.9848157571781734,
+      0.0,
+      -0.1736027776666642
+     ],
+     "d_tool": 5.0,
+     "length": 60.0,
+     "stage": 7,
+     "tool": "screwdriver from the front"
+    },
+    {
+     "name": "camera rear M2.5 x 6 2",
+     "seat": [
+      -283.01,
+      14.0,
+      -15.34
+     ],
+     "axis": [
+      -0.9848157571781734,
+      0.0,
+      -0.1736027776666642
+     ],
+     "d_tool": 5.0,
+     "length": 60.0,
+     "stage": 7,
+     "tool": "screwdriver from the front"
+    },
+    {
+     "name": "camera rear M2.5 x 6 3",
+     "seat": [
+      -278.15,
+      14.0,
+      -42.92
+     ],
+     "axis": [
+      -0.9848157571781734,
+      0.0,
+      -0.1736027776666642
+     ],
+     "d_tool": 5.0,
+     "length": 60.0,
+     "stage": 7,
+     "tool": "screwdriver from the front"
+    }
+   ],
+   "moved_mm": 0.0,
+   "out": [
+    -0.9848,
+    0.0,
+    -0.1736
+   ],
+   "envelope_lo": [
+    -295.7,
+    -19.0,
+    -49.9
+   ],
+   "envelope_hi": [
+    -272.3,
+    19.0,
+    -9.5
+   ],
+   "centre": [
+    -284.0,
+    0.0,
+    -29.7
+   ]
+  },
+  {
+   "name": "LED strip left",
+   "group": "lights",
+   "mass_g": 3.8,
+   "size_tag": "E 8 wide x 100 per side, 12 V 2835, 60 LED/m (cut every 50)",
+   "pos_tag": "C",
+   "mount": "taped along the B0-T1 rod (clear tape wraps every 25 mm, E), LEDs facing out of the cage",
+   "his": "none (his lights not drawn)",
+   "row27": "2 usmile 12 V LED heads in a printed clip on the rod",
+   "same": "changed",
+   "why": "Spark 4 Dec 02:51Z: plain 12 V LED strips on the two front diagonals",
+   "wires": "lead down the rod to the core (about 530 mm, 26 AWG pair, E) to the light switch",
+   "screws": [],
+   "strip": {
+    "side": "left",
+    "member": "B0-T1",
+    "from_node": "B0",
+    "s_from_mm": 80.0,
+    "s_to_mm": 180.0,
+    "rod_len_mm": 195.1,
+    "ends": [
+     [
+      235.8,
+      231.7,
+      -56.2
+     ],
+     [
+      194.3,
+      273.2,
+      24.7
+     ]
+    ],
+    "facing": [
+     0.705,
+     0.709,
+     -0.002
+    ],
+    "disc_clear_mm": 18.6,
+    "in_l2_field": false,
+    "in_camera_view": false,
+    "geo": {
+     "c": [
+      216.84916828470864,
+      254.19700570490627,
+      -15.743047370827378
+     ],
+     "R": [
+      [
+       -0.4149468126371616,
+       0.5752676923499281,
+       0.7049015710158751
+      ],
+      [
+       0.4149519373986462,
+       -0.5698299912501623,
+       0.7093015372328965
+      ],
+      [
+       0.8097123145484266,
+       0.5868226846418162,
+       -0.002259304849134494
+      ]
+     ],
+     "h": [
+      50.0,
+      4.0,
+      1.0
+     ]
+    },
+    "lead_mm": 530,
+    "mass_g": 3.8,
+    "length_mm": 100.0,
+    "width_mm": 8.0
+   },
+   "envelope_lo": [
+    193.1,
+    230.5,
+    -58.6
+   ],
+   "envelope_hi": [
+    240.6,
+    277.9,
+    27.1
+   ],
+   "centre": [
+    216.8,
+    254.2,
+    -15.7
+   ]
+  },
+  {
+   "name": "LED strip right",
+   "group": "lights",
+   "mass_g": 3.7,
+   "size_tag": "E 8 wide x 100 per side, 12 V 2835, 60 LED/m (cut every 50)",
+   "pos_tag": "C",
+   "mount": "taped along the B6-T6 rod (clear tape wraps every 25 mm, E), LEDs facing out of the cage",
+   "his": "none (his lights not drawn)",
+   "row27": "2 usmile 12 V LED heads in a printed clip on the rod",
+   "same": "changed",
+   "why": "Spark 4 Dec 02:51Z: plain 12 V LED strips on the two front diagonals",
+   "wires": "lead down the rod to the core (about 501 mm, 26 AWG pair, E) to the light switch",
+   "screws": [],
+   "strip": {
+    "side": "right",
+    "member": "B6-T6",
+    "from_node": "B6",
+    "s_from_mm": 80.0,
+    "s_to_mm": 180.0,
+    "rod_len_mm": 195.1,
+    "ends": [
+     [
+      235.8,
+      -231.7,
+      -56.2
+     ],
+     [
+      194.3,
+      -273.2,
+      24.7
+     ]
+    ],
+    "facing": [
+     0.705,
+     -0.709,
+     -0.002
+    ],
+    "disc_clear_mm": 18.6,
+    "in_l2_field": false,
+    "in_camera_view": false,
+    "geo": {
+     "c": [
+      216.84916828470864,
+      -254.19700570490627,
+      -15.743047370827378
+     ],
+     "R": [
+      [
+       -0.4149468126371616,
+       -0.5752676923499281,
+       0.7049015710158751
+      ],
+      [
+       -0.4149519373986462,
+       -0.5698299912501623,
+       -0.7093015372328965
+      ],
+      [
+       0.8097123145484266,
+       -0.5868226846418162,
+       -0.002259304849134494
+      ]
+     ],
+     "h": [
+      50.0,
+      4.0,
+      1.0
+     ]
+    },
+    "lead_mm": 501,
+    "mass_g": 3.7,
+    "length_mm": 100.0,
+    "width_mm": 8.0
+   },
+   "envelope_lo": [
+    193.1,
+    -277.9,
+    -58.6
+   ],
+   "envelope_hi": [
+    240.6,
+    -230.5,
+    27.1
+   ],
+   "centre": [
+    216.8,
+    -254.2,
+    -15.7
+   ]
+  }
+ ],
+ "checks": {
+  "pairs": [
+   {
+    "a": "Pi 5 board",
+    "b": "buck 12 V",
+    "gap_mm": 2.0,
+    "ok": true
+   },
+   {
+    "a": "power board keep-out",
+    "b": "ESC cap",
+    "gap_mm": 2.0,
+    "ok": true
+   },
+   {
+    "a": "power board keep-out",
+    "b": "light switch",
+    "gap_mm": 2.0,
+    "ok": true
+   },
+   {
+    "a": "UBEC 5 V",
+    "b": "RX XR2",
+    "gap_mm": 2.0,
+    "ok": true
+   },
+   {
+    "a": "ESC cap",
+    "b": "light switch",
+    "gap_mm": 2.0,
+    "ok": true
+   },
+   {
+    "a": "buck 12 V",
+    "b": "flow MTF-02P",
+    "gap_mm": 2.5,
+    "ok": true
+   },
+   {
+    "a": "buck 12 V",
+    "b": "flow clip",
+    "gap_mm": 2.5,
+    "ok": true
+   },
+   {
+    "a": "power board keep-out",
+    "b": "FC MicoAir743-Lite",
+    "gap_mm": 2.6,
+    "ok": true
+   },
+   {
+    "a": "buck 12 V",
+    "b": "flow boss +",
+    "gap_mm": 3.0,
+    "ok": true
+   },
+   {
+    "a": "buck 12 V",
+    "b": "flow boss -",
+    "gap_mm": 3.0,
+    "ok": true
+   },
+   {
+    "a": "flow MTF-02P",
+    "b": "flow boss +",
+    "gap_mm": 3.0,
+    "ok": true
+   },
+   {
+    "a": "flow MTF-02P",
+    "b": "flow boss -",
+    "gap_mm": 3.0,
+    "ok": true
+   },
+   {
+    "a": "power board keep-out",
+    "b": "UBEC 5 V",
+    "gap_mm": 3.0,
+    "ok": true
+   },
+   {
+    "a": "power board keep-out",
+    "b": "RX XR2",
+    "gap_mm": 3.0,
+    "ok": true
+   },
+   {
+    "a": "Pi ports (USB-A / RJ45)",
+    "b": "buck 12 V",
+    "gap_mm": 3.6,
+    "ok": true
+   },
+   {
+    "a": "Pi ports (USB-A / RJ45)",
+    "b": "UBEC 5 V",
+    "gap_mm": 5.4,
+    "ok": true
+   },
+   {
+    "a": "Pi ports (USB-A / RJ45)",
+    "b": "RX XR2",
+    "gap_mm": 5.4,
+    "ok": true
+   },
+   {
+    "a": "Pi Active Cooler",
+    "b": "ESC cap",
+    "gap_mm": 7.7,
+    "ok": true
+   },
+   {
+    "a": "Pi Active Cooler",
+    "b": "light switch",
+    "gap_mm": 7.7,
+    "ok": true
+   },
+   {
+    "a": "Pi ports (USB-A / RJ45)",
+    "b": "power board keep-out",
+    "gap_mm": 8.4,
+    "ok": true
+   },
+   {
+    "a": "Pi ports (USB-A / RJ45)",
+    "b": "flow boss +",
+    "gap_mm": 10.0,
+    "ok": true
+   },
+   {
+    "a": "Pi ports (USB-A / RJ45)",
+    "b": "flow boss -",
+    "gap_mm": 10.0,
+    "ok": true
+   },
+   {
+    "a": "Pi Active Cooler",
+    "b": "power board keep-out",
+    "gap_mm": 10.7,
+    "ok": true
+   },
+   {
+    "a": "Pi 5 board",
+    "b": "flow boss +",
+    "gap_mm": 12.0,
+    "ok": true
+   },
+   {
+    "a": "Pi 5 board",
+    "b": "flow boss -",
+    "gap_mm": 12.0,
+    "ok": true
+   },
+   {
+    "a": "Pi 5 board",
+    "b": "flow MTF-02P",
+    "gap_mm": 12.5,
+    "ok": true
+   },
+   {
+    "a": "Pi 5 board",
+    "b": "flow clip",
+    "gap_mm": 12.5,
+    "ok": true
+   },
+   {
+    "a": "FC MicoAir743-Lite",
+    "b": "ESC cap",
+    "gap_mm": 14.0,
+    "ok": true
+   },
+   {
+    "a": "FC MicoAir743-Lite",
+    "b": "light switch",
+    "gap_mm": 14.0,
+    "ok": true
+   },
+   {
+    "a": "Pi ports (USB-A / RJ45)",
+    "b": "flow MTF-02P",
+    "gap_mm": 14.1,
+    "ok": true
+   },
+   {
+    "a": "Pi ports (USB-A / RJ45)",
+    "b": "flow clip",
+    "gap_mm": 14.1,
+    "ok": true
+   }
+  ],
+  "wash": [
+   {
+    "part": "Pi 5 board",
+    "outside_disc_mm": 10.5,
+    "ok": true
+   },
+   {
+    "part": "Pi Active Cooler",
+    "outside_disc_mm": 14.5,
+    "ok": true
+   },
+   {
+    "part": "Pi ports (USB-A / RJ45)",
+    "outside_disc_mm": 13.6,
+    "ok": true
+   },
+   {
+    "part": "buck 12 V",
+    "outside_disc_mm": 22.4,
+    "ok": true
+   },
+   {
+    "part": "flow MTF-02P",
+    "outside_disc_mm": 14.9,
+    "ok": true
+   },
+   {
+    "part": "flow boss +",
+    "outside_disc_mm": 3.3,
+    "ok": true
+   },
+   {
+    "part": "flow boss -",
+    "outside_disc_mm": 3.3,
+    "ok": true
+   },
+   {
+    "part": "flow clip",
+    "outside_disc_mm": 10.7,
+    "ok": true
+   },
+   {
+    "part": "power board keep-out",
+    "outside_disc_mm": 19.2,
+    "ok": true
+   },
+   {
+    "part": "FC MicoAir743-Lite",
+    "outside_disc_mm": 36.1,
+    "ok": true
+   },
+   {
+    "part": "UBEC 5 V",
+    "outside_disc_mm": 8.7,
+    "ok": true
+   },
+   {
+    "part": "ESC cap",
+    "outside_disc_mm": 17.8,
+    "ok": true
+   },
+   {
+    "part": "RX XR2",
+    "outside_disc_mm": 4.9,
+    "ok": true
+   },
+   {
+    "part": "light switch",
+    "outside_disc_mm": 17.8,
+    "ok": true
+   },
+   {
+    "part": "Unitree L2",
+    "outside_disc_mm": 3.7,
+    "ok": true
+   },
+   {
+    "part": "L2 cable exit",
+    "outside_disc_mm": 6.8,
+    "ok": true
+   }
+  ],
+  "field": [
+   {
+    "part": "camera left",
+    "points_in_field": 0,
+    "highest_elev_deg": -5.0,
+    "field_edge_deg": -3.0,
+    "margin_deg": 2.0,
+    "ok": true
+   },
+   {
+    "part": "camera right",
+    "points_in_field": 0,
+    "highest_elev_deg": -5.0,
+    "field_edge_deg": -3.0,
+    "margin_deg": 2.0,
+    "ok": true
+   },
+   {
+    "part": "camera rear",
+    "points_in_field": 0,
+    "highest_elev_deg": -72.9,
+    "field_edge_deg": -3.0,
+    "margin_deg": 69.9,
+    "ok": true
+   },
+   {
+    "part": "LED strip left",
+    "points_in_field": 0,
+    "highest_elev_deg": -5.6,
+    "field_edge_deg": -3.0,
+    "margin_deg": 2.6,
+    "ok": true
+   },
+   {
+    "part": "LED strip right",
+    "points_in_field": 0,
+    "highest_elev_deg": -5.6,
+    "field_edge_deg": -3.0,
+    "margin_deg": 2.6,
+    "ok": true
+   }
+  ],
+  "tools": [
+   {
+    "screw": "Pi M2.5 x 5 self-tap 0",
+    "part": "Pi 5 board",
+    "stage": 3,
+    "tool": "screwdriver through the shelf's \u00d87 hole",
+    "blocked_by": [],
+    "row27_rods_in_path": [
+     "RC-T1"
+    ],
+    "ok": true
+   },
+   {
+    "screw": "Pi M2.5 x 5 self-tap 1",
+    "part": "Pi 5 board",
+    "stage": 3,
+    "tool": "screwdriver through the shelf's \u00d87 hole",
+    "blocked_by": [],
+    "row27_rods_in_path": [
+     "RC-T6"
+    ],
+    "ok": true
+   },
+   {
+    "screw": "Pi M2.5 x 5 self-tap 2",
+    "part": "Pi 5 board",
+    "stage": 3,
+    "tool": "screwdriver through the shelf's \u00d87 hole",
+    "blocked_by": [],
+    "row27_rods_in_path": [
+     "RC-T3",
+     "RC-CA1"
+    ],
+    "ok": true
+   },
+   {
+    "screw": "Pi M2.5 x 5 self-tap 3",
+    "part": "Pi 5 board",
+    "stage": 3,
+    "tool": "screwdriver through the shelf's \u00d87 hole",
+    "blocked_by": [],
+    "row27_rods_in_path": [
+     "RC-T4",
+     "RC-CA2"
+    ],
+    "ok": true
+   },
+   {
+    "screw": "flow M3 x 10 0",
+    "part": "flow MTF-02P",
+    "stage": 2,
+    "tool": "screwdriver from below through the open bottom",
+    "blocked_by": [],
+    "row27_rods_in_path": [
+     "HL+-CH+"
+    ],
+    "ok": true
+   },
+   {
+    "screw": "flow M3 x 10 1",
+    "part": "flow MTF-02P",
+    "stage": 2,
+    "tool": "screwdriver from below through the open bottom",
+    "blocked_by": [],
+    "row27_rods_in_path": [
+     "HL--CH-"
+    ],
+    "ok": true
+   },
+   {
+    "screw": "stack stud M3 x 30 0",
+    "part": "power board keep-out",
+    "stage": 1,
+    "tool": "L-key from the side under the shelf (Pi not in yet), the standoff nut on top tightens it",
+    "blocked_by": [],
+    "rods": [],
+    "ok": true
+   },
+   {
+    "screw": "stack stud M3 x 30 1",
+    "part": "power board keep-out",
+    "stage": 1,
+    "tool": "L-key from the side under the shelf (Pi not in yet), the standoff nut on top tightens it",
+    "blocked_by": [],
+    "rods": [],
+    "ok": true
+   },
+   {
+    "screw": "stack stud M3 x 30 2",
+    "part": "power board keep-out",
+    "stage": 1,
+    "tool": "L-key from the side under the shelf (Pi not in yet), the standoff nut on top tightens it",
+    "blocked_by": [],
+    "rods": [],
+    "ok": true
+   },
+   {
+    "screw": "stack stud M3 x 30 3",
+    "part": "power board keep-out",
+    "stage": 1,
+    "tool": "L-key from the side under the shelf (Pi not in yet), the standoff nut on top tightens it",
+    "blocked_by": [],
+    "rods": [],
+    "ok": true
+   },
+   {
+    "screw": "FC nylon nut 0",
+    "part": "FC MicoAir743-Lite",
+    "stage": 5,
+    "tool": "nut driver from above",
+    "blocked_by": [],
+    "row27_rods_in_path": [
+     "RC-T1",
+     "RC-CA0"
+    ],
+    "ok": true
+   },
+   {
+    "screw": "FC nylon nut 1",
+    "part": "FC MicoAir743-Lite",
+    "stage": 5,
+    "tool": "nut driver from above",
+    "blocked_by": [],
+    "row27_rods_in_path": [
+     "RC-T6",
+     "RC-CA3"
+    ],
+    "ok": true
+   },
+   {
+    "screw": "FC nylon nut 2",
+    "part": "FC MicoAir743-Lite",
+    "stage": 5,
+    "tool": "nut driver from above",
+    "blocked_by": [],
+    "row27_rods_in_path": [
+     "RC-T2",
+     "RC-T3",
+     "RC-CA1"
+    ],
+    "ok": true
+   },
+   {
+    "screw": "FC nylon nut 3",
+    "part": "FC MicoAir743-Lite",
+    "stage": 5,
+    "tool": "nut driver from above",
+    "blocked_by": [],
+    "row27_rods_in_path": [
+     "RC-T4",
+     "RC-T5",
+     "RC-CA2"
+    ],
+    "ok": true
+   },
+   {
+    "screw": "L2 M3 x 10 0",
+    "part": "Unitree L2",
+    "stage": 6,
+    "tool": "screwdriver from behind through the \u00d89 counterbore",
+    "blocked_by": [],
+    "row27_rods_in_path": [
+     "HU--RC"
+    ],
+    "ok": true
+   },
+   {
+    "screw": "L2 M3 x 10 1",
+    "part": "Unitree L2",
+    "stage": 6,
+    "tool": "screwdriver from behind through the \u00d89 counterbore",
+    "blocked_by": [],
+    "row27_rods_in_path": [],
+    "ok": true
+   },
+   {
+    "screw": "L2 M3 x 10 2",
+    "part": "Unitree L2",
+    "stage": 6,
+    "tool": "screwdriver from behind through the \u00d89 counterbore",
+    "blocked_by": [],
+    "row27_rods_in_path": [
+     "HU+-CF"
+    ],
+    "ok": true
+   },
+   {
+    "screw": "L2 M3 x 10 3",
+    "part": "Unitree L2",
+    "stage": 6,
+    "tool": "screwdriver from behind through the \u00d89 counterbore",
+    "blocked_by": [],
+    "row27_rods_in_path": [
+     "HU+-CF"
+    ],
+    "ok": true
+   },
+   {
+    "screw": "camera left M2.5 x 6 0",
+    "part": "camera left",
+    "stage": 7,
+    "tool": "screwdriver from the front",
+    "blocked_by": [],
+    "row27_rods_in_path": [],
+    "ok": true
+   },
+   {
+    "screw": "camera left M2.5 x 6 1",
+    "part": "camera left",
+    "stage": 7,
+    "tool": "screwdriver from the front",
+    "blocked_by": [],
+    "row27_rods_in_path": [],
+    "ok": true
+   },
+   {
+    "screw": "camera left M2.5 x 6 2",
+    "part": "camera left",
+    "stage": 7,
+    "tool": "screwdriver from the front",
+    "blocked_by": [],
+    "row27_rods_in_path": [],
+    "ok": true
+   },
+   {
+    "screw": "camera left M2.5 x 6 3",
+    "part": "camera left",
+    "stage": 7,
+    "tool": "screwdriver from the front",
+    "blocked_by": [],
+    "row27_rods_in_path": [
+     "CML-B1"
+    ],
+    "ok": true
+   },
+   {
+    "screw": "camera right M2.5 x 6 0",
+    "part": "camera right",
+    "stage": 7,
+    "tool": "screwdriver from the front",
+    "blocked_by": [],
+    "row27_rods_in_path": [],
+    "ok": true
+   },
+   {
+    "screw": "camera right M2.5 x 6 1",
+    "part": "camera right",
+    "stage": 7,
+    "tool": "screwdriver from the front",
+    "blocked_by": [],
+    "row27_rods_in_path": [
+     "CMR-B5"
+    ],
+    "ok": true
+   },
+   {
+    "screw": "camera right M2.5 x 6 2",
+    "part": "camera right",
+    "stage": 7,
+    "tool": "screwdriver from the front",
+    "blocked_by": [],
+    "row27_rods_in_path": [],
+    "ok": true
+   },
+   {
+    "screw": "camera right M2.5 x 6 3",
+    "part": "camera right",
+    "stage": 7,
+    "tool": "screwdriver from the front",
+    "blocked_by": [],
+    "row27_rods_in_path": [],
+    "ok": true
+   },
+   {
+    "screw": "camera rear M2.5 x 6 0",
+    "part": "camera rear",
+    "stage": 7,
+    "tool": "screwdriver from the front",
+    "blocked_by": [],
+    "row27_rods_in_path": [],
+    "ok": true
+   },
+   {
+    "screw": "camera rear M2.5 x 6 1",
+    "part": "camera rear",
+    "stage": 7,
+    "tool": "screwdriver from the front",
+    "blocked_by": [],
+    "row27_rods_in_path": [],
+    "ok": true
+   },
+   {
+    "screw": "camera rear M2.5 x 6 2",
+    "part": "camera rear",
+    "stage": 7,
+    "tool": "screwdriver from the front",
+    "blocked_by": [],
+    "row27_rods_in_path": [],
+    "ok": true
+   },
+   {
+    "screw": "camera rear M2.5 x 6 3",
+    "part": "camera rear",
+    "stage": 7,
+    "tool": "screwdriver from the front",
+    "blocked_by": [],
+    "row27_rods_in_path": [],
+    "ok": true
+   }
+  ],
+  "props_vs_l2_field": {
+   "highest_prop_elev_deg": -6.4,
+   "ok": true
+  }
+ },
+ "mass": {
+  "row27_total_g": 2168.7,
+  "total_g": 2146.5,
+  "change_g": -22.2,
+  "row27_cg": [
+   1.38,
+   0.12,
+   -54.31
+  ],
+  "cg": [
+   -7.91,
+   -0.0,
+   -53.9
+  ],
+  "cg_shift_xy_mm": 9.3,
+  "items": [
+   {
+    "item": "LED clip left",
+    "change_g": -2.69,
+    "tag": "M"
+   },
+   {
+    "item": "LED clip right",
+    "change_g": -2.69,
+    "tag": "M",
+    "note": "row 27's cg record for this part was the left one's; mirrored here"
+   },
+   {
+    "item": "LED left 1",
+    "change_g": -4.0,
+    "tag": "E"
+   },
+   {
+    "item": "LED left 2",
+    "change_g": -4.0,
+    "tag": "E"
+   },
+   {
+    "item": "LED right 1",
+    "change_g": -4.0,
+    "tag": "E"
+   },
+   {
+    "item": "LED right 2",
+    "change_g": -4.0,
+    "tag": "E"
+   },
+   {
+    "item": "LED leads (E)",
+    "change_g": -6.0,
+    "tag": "E"
+   },
+   {
+    "item": "Pi 5 standoffs",
+    "change_g": -3.6,
+    "tag": "E"
+   },
+   {
+    "item": "Pi 5 + Active Cooler",
+    "change_g": 0.0,
+    "moved_from": [
+     2.6,
+     0.8,
+     -66.2
+    ],
+    "to": [
+     -4.6,
+     0.0,
+     -61.4
+    ],
+    "tag": "C"
+   },
+   {
+    "item": "FC stack (MicoAir743-Lite on 55A 4-in-1)",
+    "change_g": 0.0,
+    "moved_from": [
+     21.0,
+     0.0,
+     -36.7
+    ],
+    "to": [
+     0.0,
+     0.0,
+     -27.7
+    ],
+    "tag": "C"
+   },
+   {
+    "item": "ESC cap",
+    "change_g": 0.0,
+    "moved_from": [
+     21.0,
+     27.5,
+     -43.0
+    ],
+    "to": [
+     -37.0,
+     11.0,
+     -35.5
+    ],
+    "tag": "C"
+   },
+   {
+    "item": "UBEC 5 V",
+    "change_g": 0.0,
+    "moved_from": [
+     -36.5,
+     0.0,
+     -38.0
+    ],
+    "to": [
+     43.0,
+     0.0,
+     -36.0
+    ],
+    "tag": "C"
+   },
+   {
+    "item": "buck 12 V",
+    "change_g": 0.0,
+    "moved_from": [
+     -21.4,
+     14.9,
+     -46.0
+    ],
+    "to": [
+     41.0,
+     0.0,
+     -69.5
+    ],
+    "tag": "C"
+   },
+   {
+    "item": "RX XR2",
+    "change_g": 0.0,
+    "moved_from": [
+     -23.0,
+     -14.0,
+     -45.0
+    ],
+    "to": [
+     41.0,
+     -29.0,
+     -34.5
+    ],
+    "tag": "C"
+   },
+   {
+    "item": "light switch",
+    "change_g": 0.0,
+    "moved_from": [
+     -7.0,
+     0.0,
+     -43.0
+    ],
+    "to": [
+     -37.0,
+     -11.0,
+     -35.5
+    ],
+    "tag": "C"
+   },
+   {
+    "item": "flow MTF-02P",
+    "change_g": 0.0,
+    "moved_from": [
+     -5.0,
+     2.0,
+     -90.1
+    ],
+    "to": [
+     56.0,
+     0.0,
+     -79.2
+    ],
+    "tag": "C"
+   },
+   {
+    "item": "flow cup",
+    "change_g": 1.3,
+    "moved_from": [
+     -4.1,
+     1.1,
+     -90.8
+    ],
+    "to": [
+     56.0,
+     0.0,
+     -80.9
+    ],
+    "tag": "C"
+   },
+   {
+    "item": "LED strip left",
+    "change_g": 3.8,
+    "tag": "E"
+   },
+   {
+    "item": "LED strip right",
+    "change_g": 3.7,
+    "tag": "E"
+   },
+   {
+    "item": "Unitree L2",
+    "change_g": 0.0,
+    "moved_back_mm": 60.0,
+    "tag": "C"
+   },
+   {
+    "item": "head mount",
+    "change_g": 0.0,
+    "moved_back_mm": 60.0,
+    "tag": "C"
+   },
+   {
+    "item": "fasteners head (E)",
+    "change_g": 0.0,
+    "moved_back_mm": 60.0,
+    "tag": "C"
+   },
+   {
+    "item": "camera left",
+    "change_g": 0.0,
+    "moved_back_mm": 41.0,
+    "tag": "C"
+   },
+   {
+    "item": "camera right",
+    "change_g": 0.0,
+    "moved_back_mm": 41.0,
+    "tag": "C"
+   }
+  ],
+  "note": "the pack carrier's XP re-balances the CG in the geometry step (row 27's rule: CG on the thrust axis within 3)"
+ },
+ "all_ok": true,
+ "failures": [],
+ "open_questions": [
+  "ESC placement: the power board in the old 4-in-1's place (a 4-in-1 ESC on it, or a PDB with 4 single ESCs on the arms)?",
+  "power board: model, outline and height (60 x 60 x 10 held, E); the FC spacer (10, E) follows its height",
+  "rear camera: the Duet has 3 (left, right, rear), his has 2 beside the L2",
+  "pack: the Duet's two straps (Spark 3 Dec) with the 5200 (475 g) vs his latch slot and his 4S 6000 (148 x 48 x 45, 590 to 650 g)",
+  "side cameras' aim: the Duet's 60 deg yaw out vs his 45",
+  "FC to Pi: USB (5 USB users with the 3 cameras and the boot stick on 4 ports) or a UART on the GPIO"
+ ]
+}

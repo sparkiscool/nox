@@ -1,0 +1,58 @@
+{
+ "part": "pod1",
+ "name": "motor pod 1",
+ "pas": "pass3",
+ "tag": "free",
+ "gen_scale": 1.0,
+ "smoke": true,
+ "h": 1.8,
+ "backend": "direct",
+ "caps": {
+  "min_stage": 2,
+  "max_stage": 2,
+  "hold_stage": 2
+ },
+ "time_limit_s": 7200,
+ "gen_cm3": 5.78,
+ "setup_hash": "7949c3c6e343",
+ "fmm_path": "scipy_edt_fallback",
+ "factor": "splu (scipy; pypardiso not installed)",
+ "print_down_drone": [
+  0.0,
+  0.0,
+  -1.0
+ ],
+ "status": "hold_released_fail",
+ "fail": "the hold was released for the gate and the built index 1.47 in 'landing corner hit 35 g on XB7 alone, dir (+0.93 -0.00 -: 40.7 cm (moment_j: RC-T7)' is over max_worst 0.826",
+ "engine_solid_ok": false,
+ "mass_drawn_g": 20.06,
+ "mass_engine_g": 19.51,
+ "worst_topo": 1.468,
+ "worst_topo_case": "landing corner hit 35 g on XB7 alone, dir (+0.93 -0.00 -: 40.7 cm (moment_j: RC-T7)",
+ "worst_drawn": 0.826,
+ "worst_drawn_case": "landing one foot XB7 tilt 30: 56.3 cm (spring capacity: velcro pack: up the two strap )",
+ "total_s": 2050,
+ "peak_gb": 3.168216,
+ "peak_rss_gb": 1.81,
+ "iterations": 0,
+ "layout_stop": "beta_stop",
+ "layout_s": 62,
+ "hurried": false,
+ "gate": {
+  "gate": {
+   "ok": false,
+   "line": "/home/user/nox/.claude/worktrees/agent-a48e6d52963615620/duet/overseer/topo_runs/pod1/pass3_smoke_free/pod1.stl FAIL {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [9193.0], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [{'kind': 'wall', 'thick_mm': 1.12, 'core_mm3': 2.05, 'at': [138.8, 139.2, -53.2], 'span': [2.5, 0.9, 0.1]}], 'acute_edges': 2, 'ok': False}"
+  },
+  "wall2": {
+   "ok": false,
+   "line": "/home/user/nox/.claude/worktrees/agent-a48e6d52963615620/duet/overseer/topo_runs/pod1/pass3_smoke_free/pod1.stl FAIL {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [8216.8], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [{'kind': 'wall', 'thick_mm': 1.12, 'core_mm3': 3.39, 'at': [138.9, 139.3, -52.9], 'span': [2.5, 1.2, 0.1]}], 'acute_edges': 2, 'ok': False}"
+  }
+ },
+ "print_extent_mm": [
+  57.9,
+  66.0,
+  37.4
+ ],
+ "mass_topo_g": 19.19,
+ "accepted": false
+}

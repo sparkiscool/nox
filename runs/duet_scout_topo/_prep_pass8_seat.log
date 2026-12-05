@@ -1,0 +1,23 @@
+/usr/local/lib/python3.13/dist-packages/trimesh/triangles.py:302: RuntimeWarning: invalid value encountered in divide
+  center_mass = integrated[1:4] / volume
+system: Scout built in 138 s
+frame: 26 cases in 15 s, worst util 1.008 (euler)
+landing: 21 of 21 cases at 87.6 cm (4.15 m/s) in 18 s, decel 64 to 214 g
+Traceback (most recent call last):
+  File "/home/user/nox/.claude/worktrees/agent-a67d740a32fdac20b/duet/scout/topo_prep.py", line 1358, in <module>
+    main()
+    ~~~~^^
+  File "/home/user/nox/.claude/worktrees/agent-a67d740a32fdac20b/duet/scout/topo_prep.py", line 1344, in main
+    js.update(wall_ref(od))
+              ~~~~~~~~^^^^
+  File "/home/user/nox/.claude/worktrees/agent-a67d740a32fdac20b/duet/scout/topo_prep.py", line 1140, in wall_ref
+    to_tm(ref).export(os.path.join(od, "ref.stl"))
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/trimesh/base.py", line 3045, in export
+    return export_mesh(mesh=self, file_obj=file_obj, file_type=file_type, **kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/trimesh/exchange/export.py", line 101, in export_mesh
+    result = util.write_encoded(file_obj, export)
+  File "/usr/local/lib/python3.13/dist-packages/trimesh/util.py", line 2301, in write_encoded
+    file_obj.write(stuff)
+    ~~~~~~~~~~~~~~^^^^^^^
+OSError: [Errno 28] No space left on device

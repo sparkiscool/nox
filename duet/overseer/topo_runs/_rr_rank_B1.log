@@ -1,0 +1,30 @@
+21:32:06 overseer B1: ['base', 'e10', 'e3', 'nowebs', 'lin25', 'lin26', 'hub45'] at h 1.75, gen x 1.0, 2100 s each, 2 slots
+21:33:42 overseer B1: ['lin26', 's_e10', 's_e3', 's_nowebs', 's_hub45', 'lin30'] at h 1.75, gen x 1.0, 2100 s each, 2 slots
+21:56:43 rr_lin26: equal mass x 1.0: gen 1.53 cm3 (drawn 11348 less fixed 9818 mm3, C)
+21:56:43 start rr_lin26_rk: /usr/bin/python3 /home/user/nox/.claude/worktrees/agent-a51e42291ec340253/duet/overseer/topo_run.py B1 --pass rr_lin26 --h 1.75 --tag rk --gen-scale 1.0 --time-limit 2100 --gen 1.53
+21:59:06 overseer B1: ['lin26', 's_e10', 's_nowebs', 's_e3', 'lin30'] at h 2.25, gen x 1.0, 36000 s each, 2 slots
+21:59:06 rr_lin26: equal mass x 1.0: gen 1.53 cm3 (drawn 11348 less fixed 9818 mm3, C)
+21:59:06 start rr_lin26_rk2: /usr/bin/python3 /home/user/nox/.claude/worktrees/agent-a51e42291ec340253/duet/overseer/topo_run.py B1 --pass rr_lin26 --h 2.25 --tag rk2 --gen-scale 1.0 --time-limit 36000 --set min_stage=3 --set max_stage=5 --set hold_stage=6 --gen 1.53
+22:51:18 end rr_lin26_rk2: rc 0, 3131 s, peak 0.788892 GB, mass 13.73 -> 12.55 g, worst 0.824 -> 0.366, gate True, wall2 False, accepted False  
+22:51:28 rr_s_e10: equal mass x 1.0: gen 1.53 cm3 (drawn 11348 less fixed 9818 mm3, C)
+22:51:28 start rr_s_e10_rk2: /usr/bin/python3 /home/user/nox/.claude/worktrees/agent-a51e42291ec340253/duet/overseer/topo_run.py B1 --pass rr_s_e10 --h 2.25 --tag rk2 --gen-scale 1.0 --time-limit 36000 --set min_stage=3 --set max_stage=5 --set hold_stage=6 --gen 1.53
+23:48:15 end rr_s_e10_rk2: rc 0, 3407 s, peak 1.0016 GB, mass 13.73 -> 12.63 g, worst 0.618 -> 0.9, gate True, wall2 True, accepted False  
+23:48:29 rr_s_nowebs: waiting (4.4 GB memory free, needs 4.4; 4.2 GB disk, needs 3.0)
+23:48:59 rr_s_nowebs: equal mass x 1.0: gen 1.53 cm3 (drawn 11348 less fixed 9818 mm3, C)
+23:48:59 start rr_s_nowebs_rk2: /usr/bin/python3 /home/user/nox/.claude/worktrees/agent-a51e42291ec340253/duet/overseer/topo_run.py B1 --pass rr_s_nowebs --h 2.25 --tag rk2 --gen-scale 1.0 --time-limit 36000 --set min_stage=3 --set max_stage=5 --set hold_stage=6 --gen 1.53
+00:43:27 overseer B1: ['lin26'] at h 2.25, gen x 1.3, 36000 s each, 2 slots
+00:43:29 overseer B1: ['lin26'] at h 2.25, gen x 1.6, 36000 s each, 2 slots
+00:58:39 end rr_s_nowebs_rk2: rc 0, 4179 s, peak 0.759812 GB, mass 13.73 -> 12.55 g, worst 0.824 -> 0.366, gate True, wall2 False, accepted False  
+00:58:41 rr_s_e3: equal mass x 1.0: gen 1.53 cm3 (drawn 11348 less fixed 9818 mm3, C)
+00:58:41 start rr_s_e3_rk2: /usr/bin/python3 /home/user/nox/.claude/worktrees/agent-a51e42291ec340253/duet/overseer/topo_run.py B1 --pass rr_s_e3 --h 2.25 --tag rk2 --gen-scale 1.0 --time-limit 36000 --set min_stage=3 --set max_stage=5 --set hold_stage=6 --gen 1.53
+01:17:49 rr_lin26: equal mass x 1.6: gen 2.45 cm3 (drawn 11348 less fixed 9818 mm3, C)
+01:17:49 start rr_lin26_g16: /usr/bin/python3 /home/user/nox/.claude/worktrees/agent-a51e42291ec340253/duet/overseer/topo_run.py B1 --pass rr_lin26 --h 2.25 --tag g16 --gen-scale 1.6 --time-limit 36000 --set min_stage=3 --set max_stage=5 --set hold_stage=6 --gen 2.45
+01:38:53 end rr_lin26_g16: rc 0, 1263 s, peak 0.788776 GB, mass 13.73 -> 14.91 g, worst 0.824 -> 0.301, gate True, wall2 False, accepted False  
+01:38:53 lin26    14.91 g (drawn 13.73), worst 0.301 (drawn 0.824), gate True, wall2 False, accepted False, 1227 s, 0.788776 GB, stopped grey at it 21 beta 32
+01:38:53 field: /home/user/nox/.claude/worktrees/agent-a51e42291ec340253/duet/overseer/topo_runs/B1/rr_field_g16.json
+01:38:59 overseer B1: ['o_short', 'o_bond'] at h 2.25, gen x 1.0, 36000 s each, 3 slots
+01:38:59 rr_o_short: equal mass x 1.0: gen 3.03 cm3 (drawn 11348 less fixed 8316 mm3, C)
+01:38:59 start rr_o_short_rk2: /usr/bin/python3 /home/user/nox/.claude/worktrees/agent-a51e42291ec340253/duet/overseer/topo_run.py B1 --pass rr_o_short --h 2.25 --tag rk2 --gen-scale 1.0 --time-limit 36000 --set min_stage=3 --set max_stage=5 --set hold_stage=6 --gen 3.03
+01:42:59 rr_o_bond: equal mass x 1.0: gen 3.02 cm3 (drawn 11348 less fixed 8324 mm3, C)
+01:42:59 start rr_o_bond_rk2: /usr/bin/python3 /home/user/nox/.claude/worktrees/agent-a51e42291ec340253/duet/overseer/topo_run.py B1 --pass rr_o_bond --h 2.25 --tag rk2 --gen-scale 1.0 --time-limit 36000 --set min_stage=3 --set max_stage=5 --set hold_stage=6 --gen 3.02
+01:50:29 end rr_s_e3_rk2: rc 0, 3108 s, peak 0.705204 GB, mass 13.73 -> 12.65 g, worst 0.831 -> 1.322, gate True, wall2 True, accepted False  

@@ -1,0 +1,160 @@
+interface-bound: equal mass with the wall-rule reference (5307 mm3) x 1.04
+gen (equal mass): drawn part 4995 mm3 (5307 at the wall rule), interfaces 5181 (exact), room 13170 -> 0.338 cm3 (x 1.0)
+duet scout topo: T0 pass pass8 h 1.25 gen 0.338 cm3 fmm scipy_edt_fallback factor splu (scipy; pypardiso not installed) setup 72943b3937fe
+T0: grid (40, 32, 40) h 1.25 = 51,200 cells; design 6,730 (13.1 cm3), drawn 2,642, void 41,828
+  support default: 331 cells, 762 nodes
+strength: worst index 0.62 in 'landing corner hit 35 g on UB1 alone, dir (+0.00 +0.92 -0.40)' at [115.8, 163.5, 19.0]
+T0: grid (40, 32, 40) h 1.25 = 51,200 cells; design 6,730 (13.1 cm3), drawn 2,642, void 41,828
+  support default: 331 cells, 762 nodes
+strength: worst index 0.53 in 'landing corner hit 35 g on UB1 alone, dir (+0.00 +0.92 -0.40)' at [114.6, 163.5, 17.7]
+drawn part on the same grid and cases: worst 0.621 in landing corner hit 35 g on UB1 alone, dir (+0.00 +0.92 -0.40) (ok)
+=== T0: h 1.25, generated 0.338 cm3, min member 3.2 mm, cores 4
+T0: grid (40, 32, 40) h 1.25 = 51,200 cells; design 6,730 (13.1 cm3), drawn 2,642, void 41,828
+  support default: 331 cells, 762 nodes
+layout: min member 3.20 -> 6.25 mm so members survive the solid gate's 2.0 mm erosion round the drawn bodies
+audit: OK  drawn 28%, 1 drawn bodies, room ok
+T0: grid (24, 24, 24) h 2.5 = 13,824 cells; design 844 (13.2 cm3), drawn 328, void 12,652
+  support default: 42 cells, 152 nodes
+layout: organic finish: drawn bodies kept as 2.8 mm functional skins (5.12 cm3); 0.00 cm3 of drawn volume opened to the design
+layout: min member 6.25 mm (rods), plates 5.68 mm, filter radius 6.44 mm = 2.58 cells, erosion depth 1.71 mm; volfrac 0.026 of 844 design cells
+layout: WARNING nearly mirrored in x (3.4% of passive cells differ): no symmetry
+layout: WARNING nearly mirrored in y (4.2% of passive cells differ): no symmetry
+layout: WARNING nearly mirrored in z (3.1% of passive cells differ): no symmetry
+layout: 1 drawn bodies (328 cells), held solid in every realization; eroded filter: masked
+layout: 8 load cases + 0 tie cases (0 bodies tied, 1 held by support 'default') + 0 gate ties + 0 held ties
+layout: 0 tie cases dropped; 0 drawn bodies held to body 1 by the connectivity row instead (limit 20.0 x the all-solid measure)
+fem: grid (24, 24, 24) = 13,824 elements, 5,235 active dofs; backend direct (direct estimate 0.0 GB, budget 11.8 GB)
+audit: memory: estimated peak 0.4 GB (held 0.35, factor 0.02, assembly 0.01, block 0.05, energies 0.0) for 8 cases on 5,235 active dofs (direct), limit 14 GB
+audit: memory: build from the envelope: estimated peak 0.5 GB (held 0.35, gate 0.17, mesh 0.0) for a 38.5 x 37.4 x 40.1 mm part (4 M gate cells at 0.25 mm; held + the larger of gate and mesh, one after the other), limit 14 GB
+cavity: no-sealed-void constraint on 1,187 cells (681 free nodes), T0 13.37; 15 fixed-void cells no outside reaches (drawn chamber)
+memory: peak 1.1 GB after the first iteration (estimate 0.43 GB, limit 14 GB)
+it   1 beta    1 J  10.0000 vol 0.1325 (dil 0.1564 g +4.171) grey 46.4% ch 0.026 worst landing corner hit 35 g on U 4.58 cav 2.02 (off) 0.3s
+it   2 beta    1 J   9.9977 vol 0.1177 (dil 0.1388 g +3.591) grey 41.0% ch 0.000 worst landing corner hit 35 g on U 4.58 cav 1.74 (off) 0.3s
+it   3 beta    1 J   9.9977 vol 0.1177 (dil 0.1388 g +3.591) grey 41.0% ch 0.000 worst landing corner hit 35 g on U 4.58 cav 1.74 (off) 0.3s
+it   4 beta    1 J   9.9977 vol 0.1177 (dil 0.1388 g +3.591) grey 41.0% ch 0.000 worst landing corner hit 35 g on U 4.58 cav 1.74 (off) 0.3s
+it   5 beta    1 J   9.9977 vol 0.1177 (dil 0.1388 g +3.591) grey 41.0% ch 0.000 worst landing corner hit 35 g on U 4.58 cav 1.74 (off) 0.3s
+it   6 beta    1 J   9.9977 vol 0.1177 (dil 0.1388 g +3.591) grey 41.0% ch 0.000 worst landing corner hit 35 g on U 4.58 cav 1.74 (off) 0.3s
+it   7 beta    1 J   9.9977 vol 0.1177 (dil 0.1388 g +3.591) grey 41.0% ch 0.000 worst landing corner hit 35 g on U 4.58 cav 1.74 (off) 0.3s
+it   8 beta    1 J   9.9977 vol 0.1177 (dil 0.1388 g +3.591) grey 41.0% ch 0.000 worst landing corner hit 35 g on U 4.58 cav 1.74 (off) 0.3s
+it   9 beta    1 J   9.9977 vol 0.1177 (dil 0.1388 g +3.591) grey 41.0% ch 0.000 worst landing corner hit 35 g on U 4.58 cav 1.74 (off) 0.3s
+it  10 beta    1 J   9.9977 vol 0.1177 (dil 0.1388 g +3.591) grey 41.0% ch 0.000 worst landing corner hit 35 g on U 4.58 cav 1.74 (off) 0.3s
+it  11 beta    1 J   9.9977 vol 0.1177 (dil 0.1388 g +3.591) grey 41.0% ch 0.000 worst landing corner hit 35 g on U 4.58 cav 1.74 (off) 0.4s
+it  12 beta    1 J   9.9977 vol 0.1177 (dil 0.1388 g +3.591) grey 41.0% ch 0.000 worst landing corner hit 35 g on U 4.58 cav 1.74 (off) 0.4s
+it  13 beta    1 J   9.9977 vol 0.1177 (dil 0.1388 g +3.591) grey 41.0% ch 0.000 worst landing corner hit 35 g on U 4.58 cav 1.74 (off) 0.3s
+it  14 beta    1 J   9.9977 vol 0.1177 (dil 0.1388 g +3.591) grey 41.0% ch 0.000 worst landing corner hit 35 g on U 4.58 cav 1.74 (off) 0.3s
+it  15 beta    1 J   9.9977 vol 0.1177 (dil 0.1388 g +3.591) grey 41.0% ch 0.000 worst landing corner hit 35 g on U 4.58 cav 1.74 (off) 0.3s
+it  16 beta    1 J   9.9977 vol 0.1177 (dil 0.1388 g +3.591) grey 41.0% ch 0.000 worst landing corner hit 35 g on U 4.58 cav 1.74 (off) 0.3s
+it  17 beta    1 J   9.9977 vol 0.1177 (dil 0.1388 g +3.591) grey 41.0% ch 0.000 worst landing corner hit 35 g on U 4.58 cav 1.74 (off) 0.3s
+it  18 beta    1 J   9.9977 vol 0.1177 (dil 0.1388 g +3.591) grey 41.0% ch 0.000 worst landing corner hit 35 g on U 4.58 cav 1.74 (off) 0.4s
+it  19 beta    1 J   9.9977 vol 0.1177 (dil 0.1388 g +3.591) grey 41.0% ch 0.000 worst landing corner hit 35 g on U 4.58 cav 1.74 (off) 0.4s
+it  20 beta    1 J   9.9977 vol 0.1177 (dil 0.1388 g +3.591) grey 41.0% ch 0.000 worst landing corner hit 35 g on U 4.58 cav 1.74 (off) 0.4s
+it  21 beta    1 J   9.9977 vol 0.1177 (dil 0.1388 g +3.591) grey 41.0% ch 0.000 worst landing corner hit 35 g on U 4.58 cav 1.74 (off) 0.3s
+it  22 beta    1 J   9.9977 vol 0.1177 (dil 0.1388 g +3.591) grey 41.0% ch 0.000 worst landing corner hit 35 g on U 4.58 cav 1.74 (off) 0.3s
+it  23 beta    1 J   9.9977 vol 0.1177 (dil 0.1388 g +3.591) grey 41.0% ch 0.000 worst landing corner hit 35 g on U 4.58 cav 1.74 (off) 0.3s
+it  24 beta    1 J   9.9977 vol 0.1177 (dil 0.1388 g +3.591) grey 41.0% ch 0.000 worst landing corner hit 35 g on U 4.58 cav 1.74 (off) 0.4s
+it  25 beta    1 J   9.9977 vol 0.1177 (dil 0.1388 g +3.591) grey 41.0% ch 0.000 worst landing corner hit 35 g on U 4.58 cav 1.74 (off) 0.4s
+layout: beta 1 done: eroded design 7 bodies, main 97.0%; drawn bodies outside the main body: 6
+it  26 beta    2 J   9.9977 vol 0.0989 (dil 0.1653 g +2.857) grey 33.3% ch 0.000 worst landing corner hit 35 g on U 4.58 cav 1.74 (off) 0.3s
+it  27 beta    2 J   9.9977 vol 0.0989 (dil 0.1653 g +2.857) grey 33.3% ch 0.000 worst landing corner hit 35 g on U 4.58 cav 1.74 (off) 0.4s
+it  28 beta    2 J   9.9977 vol 0.0989 (dil 0.1653 g +2.857) grey 33.3% ch 0.000 worst landing corner hit 35 g on U 4.58 cav 1.74 (off) 0.5s
+it  29 beta    2 J   9.9977 vol 0.0989 (dil 0.1653 g +2.857) grey 33.3% ch 0.000 worst landing corner hit 35 g on U 4.58 cav 1.74 (off) 0.4s
+it  30 beta    2 J   9.9977 vol 0.0989 (dil 0.1653 g +2.857) grey 33.3% ch 0.000 worst landing corner hit 35 g on U 4.58 cav 1.74 (off) 0.3s
+it  31 beta    2 J   9.9977 vol 0.0989 (dil 0.1653 g +2.857) grey 33.3% ch 0.000 worst landing corner hit 35 g on U 4.58 cav 1.74 (off) 0.3s
+it  32 beta    2 J   9.9977 vol 0.0989 (dil 0.1653 g +2.857) grey 33.3% ch 0.000 worst landing corner hit 35 g on U 4.58 cav 1.74 (off) 0.4s
+it  33 beta    2 J   9.9977 vol 0.0989 (dil 0.1653 g +2.857) grey 33.3% ch 0.000 worst landing corner hit 35 g on U 4.58 cav 1.74 (off) 0.3s
+it  34 beta    2 J   9.9977 vol 0.0989 (dil 0.1653 g +2.857) grey 33.3% ch 0.000 worst landing corner hit 35 g on U 4.58 cav 1.74 (off) 0.3s
+it  35 beta    2 J   9.9977 vol 0.0989 (dil 0.1653 g +2.857) grey 33.3% ch 0.000 worst landing corner hit 35 g on U 4.58 cav 1.74 (off) 0.3s
+it  36 beta    2 J   9.9977 vol 0.0989 (dil 0.1653 g +2.857) grey 33.3% ch 0.000 worst landing corner hit 35 g on U 4.58 cav 1.74 (off) 0.4s
+it  37 beta    2 J   9.9977 vol 0.0989 (dil 0.1653 g +2.857) grey 33.3% ch 0.000 worst landing corner hit 35 g on U 4.58 cav 1.74 (off) 0.4s
+it  38 beta    2 J   9.9977 vol 0.0989 (dil 0.1653 g +2.857) grey 33.3% ch 0.000 worst landing corner hit 35 g on U 4.58 cav 1.74 (off) 0.4s
+it  39 beta    2 J   9.9977 vol 0.0989 (dil 0.1653 g +2.857) grey 33.3% ch 0.000 worst landing corner hit 35 g on U 4.58 cav 1.74 (off) 0.3s
+it  40 beta    2 J   9.9977 vol 0.0989 (dil 0.1653 g +2.857) grey 33.3% ch 0.000 worst landing corner hit 35 g on U 4.58 cav 1.74 (off) 0.3s
+it  41 beta    2 J   9.9977 vol 0.0989 (dil 0.1653 g +2.857) grey 33.3% ch 0.000 worst landing corner hit 35 g on U 4.58 cav 1.74 (off) 0.3s
+it  42 beta    2 J   9.9977 vol 0.0989 (dil 0.1653 g +2.857) grey 33.3% ch 0.000 worst landing corner hit 35 g on U 4.58 cav 1.74 (off) 0.3s
+it  43 beta    2 J   9.9977 vol 0.0989 (dil 0.1653 g +2.857) grey 33.3% ch 0.000 worst landing corner hit 35 g on U 4.58 cav 1.74 (off) 0.4s
+it  44 beta    2 J   9.9977 vol 0.0989 (dil 0.1653 g +2.857) grey 33.3% ch 0.000 worst landing corner hit 35 g on U 4.58 cav 1.74 (off) 0.3s
+it  45 beta    2 J   9.9977 vol 0.0989 (dil 0.1653 g +2.857) grey 33.3% ch 0.000 worst landing corner hit 35 g on U 4.58 cav 1.74 (off) 0.3s
+it  46 beta    2 J   9.9977 vol 0.0989 (dil 0.1653 g +2.857) grey 33.3% ch 0.000 worst landing corner hit 35 g on U 4.58 cav 1.74 (off) 0.4s
+it  47 beta    2 J   9.9977 vol 0.0989 (dil 0.1653 g +2.857) grey 33.3% ch 0.000 worst landing corner hit 35 g on U 4.58 cav 1.74 (off) 0.3s
+it  48 beta    2 J   9.9977 vol 0.0989 (dil 0.1653 g +2.857) grey 33.3% ch 0.000 worst landing corner hit 35 g on U 4.58 cav 1.74 (off) 0.4s
+it  49 beta    2 J   9.9977 vol 0.0989 (dil 0.1653 g +2.857) grey 33.3% ch 0.000 worst landing corner hit 35 g on U 4.58 cav 1.74 (off) 0.4s
+it  50 beta    2 J   9.9977 vol 0.0989 (dil 0.1653 g +2.857) grey 33.3% ch 0.000 worst landing corner hit 35 g on U 4.58 cav 1.74 (off) 0.3s
+layout: beta 2 done: eroded design 7 bodies, main 97.0%; drawn bodies outside the main body: 6
+it  51 beta    4 J   9.9977 vol 0.0609 (dil 0.1989 g +1.587) grey 16.9% ch 0.000 worst landing corner hit 35 g on U 4.58 cav 1.74 (off) 0.4s
+it  52 beta    4 J   9.9977 vol 0.0609 (dil 0.1989 g +1.587) grey 16.9% ch 0.000 worst landing corner hit 35 g on U 4.58 cav 1.74 (off) 0.3s
+it  53 beta    4 J   9.9977 vol 0.0609 (dil 0.1989 g +1.587) grey 16.9% ch 0.000 worst landing corner hit 35 g on U 4.58 cav 1.74 (off) 0.3s
+it  54 beta    4 J   9.9977 vol 0.0609 (dil 0.1989 g +1.587) grey 16.9% ch 0.000 worst landing corner hit 35 g on U 4.58 cav 1.74 (off) 0.3s
+it  55 beta    4 J   9.9977 vol 0.0609 (dil 0.1989 g +1.587) grey 16.9% ch 0.000 worst landing corner hit 35 g on U 4.58 cav 1.74 (off) 0.3s
+it  56 beta    4 J   9.9977 vol 0.0609 (dil 0.1989 g +1.587) grey 16.9% ch 0.000 worst landing corner hit 35 g on U 4.58 cav 1.74 (off) 0.3s
+it  57 beta    4 J   9.9977 vol 0.0609 (dil 0.1989 g +1.587) grey 16.9% ch 0.000 worst landing corner hit 35 g on U 4.58 cav 1.74 (off) 0.3s
+it  58 beta    4 J   9.9977 vol 0.0609 (dil 0.1989 g +1.587) grey 16.9% ch 0.000 worst landing corner hit 35 g on U 4.58 cav 1.74 (off) 0.4s
+it  59 beta    4 J   9.9977 vol 0.0609 (dil 0.1989 g +1.587) grey 16.9% ch 0.000 worst landing corner hit 35 g on U 4.58 cav 1.74 (off) 0.4s
+it  60 beta    4 J   9.9977 vol 0.0609 (dil 0.1989 g +1.587) grey 16.9% ch 0.000 worst landing corner hit 35 g on U 4.58 cav 1.74 (off) 0.3s
+it  61 beta    4 J   9.9977 vol 0.0609 (dil 0.1989 g +1.587) grey 16.9% ch 0.000 worst landing corner hit 35 g on U 4.58 cav 1.74 (off) 0.3s
+it  62 beta    4 J   9.9977 vol 0.0609 (dil 0.1989 g +1.587) grey 16.9% ch 0.000 worst landing corner hit 35 g on U 4.58 cav 1.74 (off) 0.3s
+it  63 beta    4 J   9.9977 vol 0.0609 (dil 0.1989 g +1.587) grey 16.9% ch 0.000 worst landing corner hit 35 g on U 4.58 cav 1.74 (off) 0.3s
+it  64 beta    4 J   9.9977 vol 0.0609 (dil 0.1989 g +1.587) grey 16.9% ch 0.000 worst landing corner hit 35 g on U 4.58 cav 1.74 (off) 0.3s
+it  65 beta    4 J   9.9977 vol 0.0609 (dil 0.1989 g +1.587) grey 16.9% ch 0.000 worst landing corner hit 35 g on U 4.58 cav 1.74 (off) 0.4s
+it  66 beta    4 J   9.9977 vol 0.0609 (dil 0.1989 g +1.587) grey 16.9% ch 0.000 worst landing corner hit 35 g on U 4.58 cav 1.74 (off) 0.4s
+it  67 beta    4 J   9.9977 vol 0.0609 (dil 0.1989 g +1.587) grey 16.9% ch 0.000 worst landing corner hit 35 g on U 4.58 cav 1.74 (off) 0.3s
+it  68 beta    4 J   9.9977 vol 0.0609 (dil 0.1989 g +1.587) grey 16.9% ch 0.000 worst landing corner hit 35 g on U 4.58 cav 1.74 (off) 0.3s
+it  69 beta    4 J   9.9977 vol 0.0609 (dil 0.1989 g +1.587) grey 16.9% ch 0.000 worst landing corner hit 35 g on U 4.58 cav 1.74 (off) 0.3s
+it  70 beta    4 J   9.9977 vol 0.0609 (dil 0.1989 g +1.587) grey 16.9% ch 0.000 worst landing corner hit 35 g on U 4.58 cav 1.74 (off) 0.4s
+it  71 beta    4 J   9.9977 vol 0.0609 (dil 0.1989 g +1.587) grey 16.9% ch 0.000 worst landing corner hit 35 g on U 4.58 cav 1.74 (off) 0.3s
+it  72 beta    4 J   9.9977 vol 0.0609 (dil 0.1989 g +1.587) grey 16.9% ch 0.000 worst landing corner hit 35 g on U 4.58 cav 1.74 (off) 0.4s
+it  73 beta    4 J   9.9977 vol 0.0609 (dil 0.1989 g +1.587) grey 16.9% ch 0.000 worst landing corner hit 35 g on U 4.58 cav 1.74 (off) 0.4s
+it  74 beta    4 J   9.9977 vol 0.0609 (dil 0.1989 g +1.587) grey 16.9% ch 0.000 worst landing corner hit 35 g on U 4.58 cav 1.74 (off) 0.3s
+it  75 beta    4 J   9.9977 vol 0.0609 (dil 0.1989 g +1.587) grey 16.9% ch 0.000 worst landing corner hit 35 g on U 4.58 cav 1.74 (off) 0.3s
+layout: stopped (beta_stop) at it 75, beta 4, 26 s
+layout: beta 4 done: eroded design 7 bodies, main 97.0%; drawn bodies outside the main body: 6
+coarse stage done: 75 iterations, 42 s, peak 1.18368 GB
+T0: grid (40, 32, 40) h 1.25 = 51,200 cells; design 6,730 (13.1 cm3), drawn 2,642, void 41,828
+  support default: 331 cells, 762 nodes
+layout: organic finish: drawn bodies kept as 2.8 mm functional skins (5.16 cm3); 0.00 cm3 of drawn volume opened to the design
+layout: min member 6.25 mm (rods), plates 5.68 mm, filter radius 6.44 mm = 5.15 cells, erosion depth 1.71 mm; volfrac 0.026 of 6,730 design cells
+layout: WARNING nearly mirrored in z (7.7% of passive cells differ): no symmetry
+layout: 1 drawn bodies; anchored cores 104 cells, skins 2,538 cells (eroded with the design); eroded filter: masked
+layout: 8 load cases + 0 tie cases (0 bodies tied, 1 held by support 'default') + 0 gate ties + 0 held ties
+layout: 0 tie cases dropped; 0 drawn bodies held to body 1 by the connectivity row instead (limit 20.0 x the all-solid measure)
+layout: reachability OK: every drawn body can be joined by members of 6.25 mm
+fem: grid (40, 32, 40) = 51,200 elements, 35,532 active dofs; backend direct (direct estimate 0.2 GB, budget 11.8 GB)
+audit: memory: estimated peak 0.9 GB (held 0.38, factor 0.2, assembly 0.09, block 0.23, energies 0.02) for 8 cases on 35,532 active dofs (direct), limit 14 GB
+audit: memory: build from the envelope: estimated peak 0.5 GB (held 0.38, gate 0.17, mesh 0.0) for a 38.5 x 37.4 x 40.1 mm part (4 M gate cells at 0.25 mm; held + the larger of gate and mesh, one after the other), limit 14 GB
+cavity: no-sealed-void constraint on 9,393 cells (6,877 free nodes), T0 16.16; 21 fixed-void cells no outside reaches (drawn chamber)
+audit: room_full 0.094 filled solid ('landing one foot UB3 tilt 30'), budget 3% of the room, uniformly thinned ~3.66
+layout: warm start from a (24, 24, 24) grid (h 2.5): mean x 0.047
+memory: peak 1.3 GB after the first iteration (estimate 0.92 GB, limit 14 GB)
+it   1 beta    4 J  10.0000 vol 0.0845 (dil 0.2433 g +2.286) grey 22.6% ch 0.100 worst landing corner hit 35 g on U 65.7 cav 1.11 (off) 27.0s
+it   2 beta    4 J  10.5050 vol 0.0824 (dil 0.2395 g +2.234) grey 22.1% ch 0.100 worst landing corner hit 35 g on U 69 cav 1.09 (off) 28.6s
+layout: built hold from it 2 (beta 4, index 0.31): each of 8 real cases keeps its strength index on the design as built within 1.05 x its own here (at least 0.5 x the worst, 0.30), and its compliance as built and gate-eroded within that of its own
+layout: beta 4 done: eroded design 2 bodies, main 99.8%; drawn bodies outside the main body: 1
+it   3 beta    8 J 383.5654 vol 0.0467 (dil 0.2385 g +2.092) grey  8.2% ch 0.100 worst landing corner hit 35 g on U 2.52e+03 hold s 1.032 c 1.012 e 1.008 cav 1.09 (off) 79.4s
+it   4 beta    8 J 142.9660 vol 0.0469 (dil 0.2411 g +2.125) grey  8.5% ch 0.100 worst landing corner hit 35 g on U 940 hold s 1.061 c 1.019 e 0.998 cav 1.08 (off) 77.7s
+layout: beta 8 done: eroded design 7 bodies, main 97.7%; drawn bodies outside the main body: 6
+it   5 beta   16 J 6043.1119 vol 0.0352 (dil 0.2200 g +1.852) grey  3.7% ch 0.100 worst landing corner hit 35 g on U 3.96e+04 hold s 1.051 c 1.028 e 0.990 cav 1.08 (off) 80.0s
+it   6 beta   16 J 1370.4469 vol 0.0376 (dil 0.2285 g +1.962) grey  4.2% ch 0.100 worst landing corner hit 35 g on U 9.03e+03 hold s 1.040 c 1.036 e 0.912 cav 1.07 (off) 80.9s
+layout: beta 16 done: eroded design 7 bodies, main 94.7%; drawn bodies outside the main body: 6
+it   7 beta   32 J 8994.9691 vol 0.0377 (dil 0.2278 g +1.952) grey  2.2% ch 0.100 worst landing corner hit 35 g on U 5.88e+04 hold s 1.049 c 1.044 e 0.568 cav 1.08 (off) 84.6s
+it   8 beta   32 J 744.9887 vol 0.0432 (dil 0.2354 g +2.052) grey  2.3% ch 0.100 worst landing corner hit 35 g on U 4.91e+03 hold s 1.048 c 1.048 e 0.047 cav 1.21 (off) 81.7s
+layout: stopped (max_stage) at it 8, beta 32, 595 s
+layout: beta 32 done: eroded design 8 bodies, main 94.9%; drawn bodies outside the main body: 5
+layout done: 695 s, peak 1.374164 GB
+build: organic surface at pitch 0.312 mm (x4), skins 5.19 cm3, field 6.86 cm3, in env - cuts 5.79 cm3 (layout 5.79, level offset -0.653 mm), fillet 2.5 mm, rims 1.0 mm, mesh 94,324 faces, 15 s
+audit: memory: build before the export cleanup: estimated peak 0.8 GB (held 0.32, gate 0.09, mesh 0.53) for a 30.5 x 28.6 x 32.7 mm part (2 M gate cells at 0.25 mm, 94,324 faces; held + the larger of gate and mesh, one after the other), limit 14 GB
+build: export cleanup: 1 speck(s) [0.016] mm3, 0 sliver(s) [] (thick, core mm3) removed, 0.02 mm3 in all; 0 thin wall(s) kept for the gate (over 10.0 mm3 of core, or drawn: 0); 2 s
+build: export cleanup: nothing to remove (2 s)
+build: export cleanup: nothing to remove (2 s)
+build: export cleanup: nothing to remove (2 s)
+build: posed cleanup (bed_mirror): 2 round(s), 0.02 mm3 removed in all; the file is written -4.1216 mm in z
+build: export: 64,446 -> 64,446 faces, 0 degenerate + 0 folded faces dropped, 0 caps split (0 left), 0 shell(s) dropped [], 1 body(ies), first pass {'degenerate': 262, 'folded': 26, 'caps_split': 42, 'caps_left': 4, 'watertight': True, 'faces': 82260, 'n_dropped_shells': 0, 'dropped_shells': []}, simplified 0.005 mm, watertight
+audit: memory: build before the export cleanup: measured peak 0.59 GB (estimate 0.85 GB)
+audit: memory: build before the solid check: estimated peak 0.4 GB (held 0.34, gate 0.09, mesh 0.0) for a 30.5 x 28.6 x 32.7 mm part (2 M gate cells at 0.25 mm; held + the larger of gate and mesh, one after the other), limit 14 GB
+audit: memory: build before the solid check: measured peak 0.79 GB (estimate 0.43 GB)
+solid check: PASS {"bodies_plain": 1, "specks_plain": 0, "bodies_eroded": 1, "eroded_volumes_mm3": [3040.3], "sealed_voids": [], "inner_shells": [], "necks": [], "drawn_not_in_main": [], "thin_walls": [], "thin_allowed": [], "acute_edges": 0, "ok": true}
+function check: {'skin_mm3': 2341.0, 'skin_missing_mm3': 0.0, 'in_cuts_mm3': 0.0, 'outside_env_mm3': 0.0, 'ok': True}
+strength: worst index 0.33 in 'landing corner hit 35 g on UB1 alone, dir (+0.00 +0.92 -0.40)' at [113.3, 162.2, 16.5]
+build: export: 64,450 -> 64,450 faces, 0 degenerate + 0 folded faces dropped, 0 caps split (0 left), 0 shell(s) dropped [], 1 body(ies), first pass {'degenerate': 256, 'folded': 24, 'caps_split': 42, 'caps_left': 6, 'watertight': True, 'faces': 82268, 'n_dropped_shells': 0, 'dropped_shells': []}, simplified 0.005 mm, watertight
+render failed: No module named 'matplotlib'
+RESULT {"name": "T0", "solid_ok": true, "mass_g": 7.12, "worst": 0.327, "function_ok": true, "bodies": 1}
+final field vs built: 0.29 on the layout's field -> 0.33 built (built / field 1.11)
+SUMMARY {"part": "T0", "name": "node T0", "pas": "pass8", "smoke": true, "interface_bound": true, "h": 1.25, "backend": "direct", "caps": {"min_stage": 2, "max_stage": 2, "hold_stage": 2}, "time_limit_s": 14400, "gen_cm3": 0.338, "setup_hash": "72943b3937fe", "fmm_path": "scipy_edt_fallback", "factor": "splu (scipy; pypardiso not installed)", "print_down_drone": [-0.6245, 0.6056, -0.4932], "status": null, "fail": null, "engine_solid_ok": true, "mass_topo_g": 7.01, "mass_drawn_g": 6.04, "mass_engine_g": 7.12, "worst_topo": 0.327, "worst_topo_case": "landing corner hit 35 g on UB1 alone, dir (+0.00 +0.92 -0.40)", "worst_drawn": 0.621, "worst_drawn_case": "landing corner hit 35 g on UB1 alone, dir (+0.00 +0.92 -0.40)", "worst_ref": 0.527, "mass_ref_g": 6.42, "total_s": 733, "peak_gb": 1.374164, "iterations": 0, "gate": {"gate": {"ok": true, "line": "/home/user/nox/.claude/worktrees/agent-a67d740a32fdac20b/runs/duet_scout_topo/T0/pass8_smoke/T0_print.stl PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [3040.3], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 0, 'ok': True}"}, "wall2": {"ok": true, "line": "/home/user/nox/.claude/worktrees/agent-a67d740a32fdac20b/runs/duet_scout_topo/T0/pass8_smoke/T0_print.stl PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [2662.5], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 0, 'ok': True}"}}, "gate_engine_file": "the print file", "export_pose": "bed_mirror", "print_extent_mm": [30.5, 28.6, 32.7], "bed_square_mm": 29.7, "bed_turn_deg": 78.5, "accepted": true, "gate_mirror": {"gate": {"ok": true, "line": "/home/user/nox/.claude/worktrees/agent-a67d740a32fdac20b/runs/duet_scout_topo/T0/pass8_smoke/T0_print_mirror.stl PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [3037.8], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 0, 'ok': True}"}, "wall2": {"ok": true, "line": "/home/user/nox/.claude/worktrees/agent-a67d740a32fdac20b/runs/duet_scout_topo/T0/pass8_smoke/T0_print_mirror.stl PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [2661.1], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 0, 'ok': True}"}}, "accept_fail": []}

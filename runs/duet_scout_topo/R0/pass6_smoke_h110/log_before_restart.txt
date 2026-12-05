@@ -1,0 +1,47 @@
+interface-bound: equal mass with the wall-rule reference (5695 mm3) x 1.1
+gen (equal mass): drawn part 4447 mm3 (5695 at the wall rule), interfaces 5436 (exact), room 13583 -> 0.829 cm3 (x 1.0)
+duet scout topo: R0 pass pass6 h 1.0 gen 0.829 cm3 fmm scipy_edt_fallback factor splu (scipy; pypardiso not installed) setup d464495ad696
+resume: 2 checkpoint(s) of the same run line kept; the layout goes on from them
+drawn part on the same grid and cases: worst 0.315 in crash 35 g dir (+0.00 +0.00 +1.00) on UT0-UT2-UT4-UT6 (ok)
+=== R0: h 1.0, generated 0.829 cm3, min member 3.2 mm, cores 4
+R0: grid (48, 40, 40) h 1.0 = 76,800 cells; design 13,628 (13.6 cm3), drawn 5,392, void 57,780
+  support default: 262 cells, 435 nodes
+layout: min member 3.20 -> 6.25 mm so members survive the solid gate's 2.0 mm erosion round the drawn bodies
+audit: OK  drawn 28%, 1 drawn bodies, room ok
+R0: grid (48, 40, 40) h 1.0 = 76,800 cells; design 13,628 (13.6 cm3), drawn 5,392, void 57,780
+  support default: 262 cells, 435 nodes
+layout: organic finish: drawn bodies kept as 2.8 mm functional skins (5.39 cm3); 0.00 cm3 of drawn volume opened to the design
+layout: min member 6.25 mm (rods), plates 5.68 mm, filter radius 6.44 mm = 6.44 cells, erosion depth 1.71 mm; volfrac 0.061 of 13,628 design cells
+layout: drawn bodies and keep-outs mirror about y: the design is held symmetric there
+layout: WARNING nearly mirrored in x (7.7% of passive cells differ): no symmetry
+layout: 1 drawn bodies; anchored cores 80 cells, skins 5,312 cells (eroded with the design); eroded filter: masked
+layout: 8 load cases + 0 tie cases (0 bodies tied, 1 held by support 'default') + 0 gate ties + 0 held ties
+layout: 0 tie cases dropped; 0 drawn bodies held to body 1 by the connectivity row instead (limit 20.0 x the all-solid measure)
+layout: reachability OK: every drawn body can be joined by members of 6.25 mm
+fem: grid (48, 40, 40) = 76,800 elements, 69,069 active dofs; backend direct (direct estimate 0.5 GB, budget 11.8 GB)
+audit: memory: estimated peak 1.4 GB (held 0.36, factor 0.49, assembly 0.18, block 0.37, energies 0.03) for 8 cases on 69,069 active dofs (direct), limit 14 GB
+audit: memory: build from the envelope: estimated peak 0.5 GB (held 0.36, gate 0.13, mesh 0.0) for a 38.2 x 36.1 x 31.9 mm part (3 M gate cells at 0.25 mm; held + the larger of gate and mesh, one after the other), limit 14 GB
+cavity: no-sealed-void constraint on 19,022 cells (14,761 free nodes), T0 14.78; 2 fixed-void cells no outside reaches (drawn chamber)
+audit: room_full 0.056 filled solid ('crash 35 g dir (+0.00 +0.00 +1.00) on UT0-UT2-UT4-UT6'), budget 6% of the room, uniformly thinned ~0.92
+layout: resumed from /home/user/nox/.claude/worktrees/agent-a67d740a32fdac20b/runs/duet_scout_topo/R0/pass6_smoke_h110/ck.npz at it 4, beta 8
+it   5 beta    8 J  21.4920 vol 0.0492 (dil 0.2503 g +0.372) grey  8.5% ch 0.100 worst corner hit 35 g on UT6 alone 54.2 hold s 1.067 c 1.004 e 0.913 cav 1.47 (off) 408.1s
+layout: beta 8 done: eroded design 8 bodies, main 77.6%; drawn bodies outside the main body: 7
+it   6 beta   16 J  46.0506 vol 0.0365 (dil 0.2277 g +0.248) grey  3.8% ch 0.100 worst corner hit 35 g on UT2 alone 116 hold s 1.045 c 1.009 e 0.965 cav 1.47 (off) 422.5s
+it   7 beta   16 J  26.7479 vol 0.0368 (dil 0.2261 g +0.239) grey  3.7% ch 0.100 worst corner hit 35 g on UT6 alone 68.1 hold s 1.053 c 1.002 e 0.365 cav 1.50 (off) 406.3s
+layout: beta 16 done: eroded design 7 bodies, main 97.6%; drawn bodies outside the main body: 6
+it   8 beta   32 J  70.1991 vol 0.0335 (dil 0.2148 g +0.177) grey  1.7% ch 0.100 worst corner hit 35 g on UT0 alone 184 hold s 1.033 c 1.000 e 0.244 cav 1.44 (off) 403.1s
+it   9 beta   32 J  11.7273 vol 0.0349 (dil 0.2169 g +0.188) grey  1.7% ch 0.100 worst corner hit 35 g on UT6 alone 31 hold s 0.877 c 0.985 e 0.042 cav 1.16 (off) 373.1s
+layout: stopped (grey) at it 9, beta 32, 2017 s
+layout: beta 32 done: eroded design 5 bodies, main 98.4%; drawn bodies outside the main body: 4
+layout done: 2327 s, peak 3.504068 GB
+build: organic surface at pitch 0.333 mm (x3), skins 5.42 cm3, field 7.12 cm3, in env - cuts 5.86 cm3 (layout 5.84, level offset -1.000 mm), fillet 2.5 mm, rims 1.0 mm, mesh 90,188 faces, 7 s
+audit: memory: build before the export cleanup: estimated peak 0.9 GB (held 0.36, gate 0.08, mesh 0.5) for a 34.8 x 33.3 x 22.4 mm part (2 M gate cells at 0.25 mm, 90,188 faces; held + the larger of gate and mesh, one after the other), limit 14 GB
+build: export cleanup: 4 speck(s) [0.016, 0.016, 0.016, 0.016] mm3, 0 sliver(s) [] (thick, core mm3) removed, 0.07 mm3 in all; 0 thin wall(s) kept for the gate (over 10.0 mm3 of core, or drawn: 0); 2 s
+build: export cleanup: nothing to remove (2 s)
+build: posed cleanup (bed): 2 round(s), 0.07 mm3 removed in all; the file is written -24.3309 mm in z
+build: export: 64,402 -> 64,402 faces, 0 degenerate + 0 folded faces dropped, 2 caps split (0 left), 0 shell(s) dropped [], 1 body(ies), first pass {'degenerate': 392, 'folded': 14, 'caps_split': 34, 'caps_left': 0, 'watertight': True, 'faces': 90478, 'n_dropped_shells': 0, 'dropped_shells': []}, simplified 0.005 mm, watertight
+audit: memory: build before the export cleanup: measured peak 0.56 GB (estimate 0.86 GB)
+audit: memory: build before the solid check: estimated peak 0.5 GB (held 0.37, gate 0.08, mesh 0.0) for a 34.8 x 33.3 x 22.4 mm part (2 M gate cells at 0.25 mm; held + the larger of gate and mesh, one after the other), limit 14 GB
+audit: memory: build before the solid check: measured peak 0.81 GB (estimate 0.45 GB)
+solid check: PASS {"bodies_plain": 1, "specks_plain": 0, "bodies_eroded": 1, "eroded_volumes_mm3": [2694.2], "sealed_voids": [], "inner_shells": [], "necks": [], "drawn_not_in_main": [], "thin_walls": [], "thin_allowed": [], "acute_edges": 0, "ok": true}
+function check: {'skin_mm3': 2200.6, 'skin_missing_mm3': 0.0, 'in_cuts_mm3': 0.0, 'outside_env_mm3': 0.0, 'ok': True}

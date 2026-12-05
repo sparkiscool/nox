@@ -1,0 +1,60 @@
+{
+ "part": "B3",
+ "name": "node B3",
+ "pas": "rq_full26",
+ "tag": "q100",
+ "gen_scale": 1.0,
+ "smoke": false,
+ "h": 2.54,
+ "backend": "direct",
+ "caps": {
+  "min_stage": 3,
+  "max_stage": 5,
+  "hold_stage": 6
+ },
+ "time_limit_s": 17238.0,
+ "gen_cm3": 1.59,
+ "setup_hash": "1e3703761502",
+ "fmm_path": "skfmm",
+ "factor": "pardiso",
+ "print_down_drone": [
+  0.259,
+  -0.0,
+  0.9659
+ ],
+ "status": null,
+ "fail": null,
+ "engine_solid_ok": true,
+ "mass_drawn_g": 16.67,
+ "mass_engine_g": 15.83,
+ "worst_topo": 0.489,
+ "worst_topo_case": "landing tilt15 az0 on XB7 [x2, limit 0.5]",
+ "worst_drawn": 0.53,
+ "worst_drawn_case": "handling 50 N at the middle of B2-B3 along its +y [x1, limit 1]",
+ "total_s": 179,
+ "peak_gb": 2.094068,
+ "peak_rss_gb": 1.88,
+ "iterations": 0,
+ "layout_stop": "grey",
+ "layout_s": 39,
+ "hurried": false,
+ "gate": {
+  "gate": {
+   "ok": true,
+   "line": "/home/runner/work/nox/nox/duet/overseer/topo_runs/B3/rq_full26_q100/B3.stl PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [6722.8], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 1, 'ok': True}"
+  },
+  "wall2": {
+   "ok": true,
+   "line": "/home/runner/work/nox/nox/duet/overseer/topo_runs/B3/rq_full26_q100/B3.stl PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [5793.3], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 1, 'ok': True}"
+  }
+ },
+ "print_extent_mm": [
+  46.6,
+  43.9,
+  35.1
+ ],
+ "mass_topo_g": 15.57,
+ "accepted": true,
+ "max_worst": 1.0,
+ "rule": "requirement: worst <= 1.0 on the x 1 / limit loads (the fine-grid rate, topo_rate.py, is the final word)"
+}

@@ -1,0 +1,120 @@
+PASS  hex KE symmetric, PSD, 6 rigid modes  zero modes 6, min eig -3.81e-13
+PASS  voxelise: meshes reaching below the grid read inside  1.00, 1.00
+PASS  structured gather / scatter == assembled K  rel err 5.6e-16
+PASS  restrict = prolong^T  3.310601 vs 3.310601
+PASS  element-by-element Galerkin == P^T K P  rel err 4.3e-16
+PASS  multigrid CG == Pardiso (compliance, 2 rhs)  rel err 8.9e-14, 58 CG its, 3 levels
+PASS  warm start cuts CG iterations  52 vs 58 its
+PASS  MMA solves a constrained quadratic  max err 3.7e-13, mean x 0.4000
+PASS  length-scale calibration vs brute-force 3D cone filter  rod 0.970 R (brute 0.969), plate 0.881 R (brute 0.882), centre 0.750 / 0.750 (eta_e 0.75), erosion 0.266 R
+PASS  objective gradient vs finite differences  max rel err masked 6.0e-04, anchored 8.0e-06
+PASS  geometric-constraint gradients vs finite differences  max rel err 1.4e-07
+PASS  drawn-masked eroded filter punishes a 2 mm neck along a cut  eroded compliance neck / wide (min over 2 cases): masked 3.21e+03, frozen + nominal filter 3.7e+03
+PASS  connectivity row (replaces gate ties): gradient exact, a bridge between pads beats legs to the thin plate  max rel err 3.1e-07; measure empty 950, legs 324, bridge 40.5, full 1.41 (limit 20.0)
+PASS  anchored erosion (option) punishes a 2 mm neck at a pad  generated neck / wide: 2.89e+03; drawn stem / fat stem: anchored 3.34e+03, frozen pads 2.73
+PASS  thick drawn skins erode: a rim-mounted member leaves the pad's core off, a centred one joins it  skin cells 448, pad core 64; core off main: centre 0.00, rim 1.00; tie ratio rim / centre 72
+PASS  near symmetry: a detail on one side no longer costs the whole part its mirror  {'exact': {'axes': [1, 2], 'masked': False, 'asym': 0.0, 'held': 2880, 'free': 0}, 'near': {'axes': [2, 1], 'masked': True, 'asym': 0.0, 'held': 1912, 'free': 960}}
+gate specks: ok speck True/1 blob False/2 pad False/[{'body': '0', 'share': 0.0, 'erode_mm': 0.9, 'at': [14.0, 0.0, 0.0], 'mm3': 15.62}, {'body': '0.0', 'share': 0.0, 'erode_mm': 1.0, 'at': [14.0, 0.0, 0.0], 'mm3': 8.0}]
+PASS  export cleanup: fin and speck removed, cube, pad and a 100 mm3 wall untouched, gate passes after  slivers [{'at': [0.0, 12.1, 0.0], 'thick_mm': 1.0, 'core_mm3': 5.69, 'mm3': 15.0, 'drawn_share': 0.0}], specks [0.125], fin left 1.00, pad lost 0.000, cube lost 0.00 mm3, gate PASS []; wall kept [{'at': [0.0, -14.6, 0.0], 'thick_mm': 1.5, 'core_mm3': 89.12, 'mm3': 150.1}]
+/usr/local/lib/python3.13/dist-packages/trimesh/triangles.py:550: RuntimeWarning: divide by zero encountered in divide
+  inverse_denominator = 1.0 / (dot00 * dot11 - dot01 * dot01)
+/usr/local/lib/python3.13/dist-packages/trimesh/triangles.py:555: RuntimeWarning: invalid value encountered in subtract
+  barycentric[:, 0] = 1 - barycentric[:, 1] - barycentric[:, 2]
+PASS  organic drawn walls: a 2.5-wall node with a 1.2 post passes whole; a 2.0-wall node is refused (1.5 at its 4 groove rings), built anyway the gate fails the rings and the cleanup keeps them as drawn walls  (a) audit [] walls []; gate True thin [] allowed [{'kind': 'wall', 'thick_mm': 1.5, 'core_mm3': 50.97, 'at': [-0.0, 0.0, 13.1], 'span': [1.6, 1.6, 1.4], 'mm3': 91.6}] necks []; cleanup [] [{'at': [-0.0, 0.0, 13.1], 'thick_mm': 1.5, 'core_mm3': 50.97, 'mm3': 91.6}] removed 0.0; function {'skin_mm3': 416.2, 'skin_missing_mm3': 0.0, 'in_cuts_mm3': 0.0, 'outside_env_mm3': 0.0, 'ok': True}; post kept 1.000, drawn lost 9.0 mm3; (b) audit ['drawn_wall: a drawn body has a wall under 2 mm at [6.8, 11.8', 'drawn_wall: a drawn body has a wall under 2 mm at [10.3, 0.0', 'drawn_wall: a drawn body has a wall under 2 mm at [13.6, 0.0', 'drawn_wall: a drawn body has a wall under 2 mm at [5.0, 9.0,'] walls [{'thick_mm': 1.24, 'core_mm3': 7.08, 'mm3': 36.3, 'at': [6.8, 11.8, 0.0], 'pitch': 0.15}, {'thick_mm': 1.2, 'core_mm3': 6.91, 'mm3': 36.9, 'at': [10.3, 0.0, 0.0], 'pitch': 0.15}, {'thick_mm': 1.2, 'core_mm3': 6.91, 'mm3': 36.9, 'at': [13.6, 0.0, 0.0], 'pitch': 0.15}, {'thick_mm': 1.24, 'core_mm3': 6.81, 'mm3': 35.8, 'at': [5.0, 9.0, 0.0], 'pitch': 0.15}]; gate False thin [{'kind': 'wall', 'thick_mm': 1.22, 'core_mm3': 8.48, 'at': [6.7, 11.9, -0.1], 'span': [2.1, 2.1, 0.2], 'mm3': 28.1}]; cleanup slivers [] kept [{'at': [6.7, 11.9, -0.1], 'thick_mm': 1.22, 'core_mm3': 8.48, 'mm3': 28.1, 'drawn_share': 0.99, 'drawn': True}] removed 0.0, drawn lost 4.1 mm3
+  audit drawn wall, large body: plain []; with a 1.4 fin [(1.5, [52.0, 30.7, 5.5], 0.25), (1.5, [68.0, 30.7, 5.5], 0.25)]
+PASS  gate drawn bodies: own thickness, never split from itself, a pad on a sliver still fails with at / mm3  (a) True [] necks [] thin []; (b) True [] necks [] thin []; (c) False [{'body': '0', 'share': 0.0, 'erode_mm': 0.9, 'at': [14.5, 0.0, 0.0], 'mm3': 106.44}, {'body': '0.0', 'share': 0.0, 'erode_mm': 1.2, 'at': [14.5, 0.0, 0.0], 'mm3': 72.0}]
+PASS  gate thin_ok: a declared 1.2 mm post passes as thin_allowed, an undeclared fin still fails, its root on a 2.4 mm neck is allowed  undeclared False [{'kind': 'wall', 'thick_mm': 1.5, 'core_mm3': 53.44, 'at': [0.0, 0.0, 17.2], 'span': [1.6, 1.6, 1.5], 'mm3': 94.7}]; declared True allowed [{'kind': 'wall', 'thick_mm': 1.5, 'core_mm3': 53.44, 'at': [0.0, 0.0, 17.2], 'span': [1.6, 1.6, 1.5], 'mm3': 94.7}] walls []; + fin False [{'kind': 'wall', 'thick_mm': 1.0, 'core_mm3': 5.69, 'at': [0.0, 12.1, 0.0], 'span': [1.0, 0.9, 0.1], 'mm3': 15.0}]; neck: declared True [] allowed [{'neck_under_mm': 2.4, 'blob_thick_mm': 5.3, 'joint_mm2': 4.8, 'blob_mm3': 29.8, 'at': [0.0, 0.0, 15.1], 'kind': 'neck', 'thin_wall_mm': 1.5, 'neck_over_mm': 1.8}, {'neck_under_mm': 3.0, 'blob_thick_mm': 5.3, 'joint_mm2': 4.8, 'blob_mm3': 13.7, 'at': [0.0, 0.0, 14.9], 'kind': 'neck', 'thin_wall_mm': 1.5, 'neck_over_mm': 2.4}], undeclared False [{'neck_under_mm': 2.4, 'blob_thick_mm': 5.3, 'joint_mm2': 4.8, 'blob_mm3': 29.8, 'at': [0.0, 0.0, 15.1]}, {'neck_under_mm': 3.0, 'blob_thick_mm': 5.3, 'joint_mm2': 4.8, 'blob_mm3': 13.7, 'at': [0.0, 0.0, 14.9]}]
+/usr/local/lib/python3.13/dist-packages/trimesh/triangles.py:302: RuntimeWarning: invalid value encountered in divide
+  center_mass = integrated[1:4] / volume
+PASS  export: a coincident-cut part welds watertight at STL precision and survives a reload; folded slivers, open shells and specks go  raw sliver vertices 12, export {'faces_in': 176, 'degenerate': 0, 'folded': 0, 'caps_split': 0, 'pinch_vertices': 0, 'caps_left': 0, 'dropped_shells': [], 'n_dropped_shells': 0, 'bodies': 1, 'open_kept': [], 'faces': 176, 'boundary_edges': 0, 'nonmanifold_edges': 0, 'watertight': True, 'simplified': True, 'first_pass': {'degenerate': 12, 'folded': 4, 'caps_split': 2, 'caps_left': 0, 'watertight': True, 'faces': 542, 'n_dropped_shells': 0, 'dropped_shells': []}, 'volume_mm3': 7305.6, 'exact_mm3': 7305.6}, volume 7305.6 vs 7305.6, reload True; weld {'faces_in': 20, 'degenerate': 0, 'folded': 2, 'caps_split': 0, 'pinch_vertices': 0, 'caps_left': 0, 'dropped_shells': [{'faces': 4, 'mm3': 0.011, 'closed': True}, {'faces': 2, 'mm3': 0.0, 'closed': False}], 'n_dropped_shells': 2, 'bodies': 1, 'open_kept': [], 'faces': 12, 'boundary_edges': 0, 'nonmanifold_edges': 0, 'watertight': True}
+PASS  export: a manifold-refused simplify keeps the closed first pass; an empty export raises ExportError  refused True; fallback True {'manifold_status': 'NoError', 'winding_consistent': True, 'faces': 0, 'watertight': False, 'mm3': None, 'first_mm3': 7305.6} faces 542; raised True
+PASS  export: a pinch keeps both bodies watertight through a reload; an export that loses the body fails with its reason  pinch 4, bodies 2, 1999.844 mm3, watertight True, reload True; guard lost 1999.0 raised True
+Traceback (most recent call last):
+  File "/home/user/nox/.claude/worktrees/agent-a9433f4ae804edcb2/duet/topo/test_topo.py", line 864, in t_setup_sha
+    d = tempfile.mkdtemp(prefix="setup_sha_", dir=os.path.join(root, "parts"))      # under parts/, as the cache expects
+  File "/usr/lib/python3.13/tempfile.py", line 435, in mkdtemp
+    _os.mkdir(file, 0o700)
+    ~~~~~~~~~^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/user/nox/.claude/worktrees/agent-a9433f4ae804edcb2/duet/parts/setup_sha_gx6trcfn'
+FAIL  setup sha  [Errno 2] No such file or directory: '/home/user/nox/.claude/worktrees/agent-a9433f4ae804edcb2/duet/parts/setup_sha_gx6trcfn'
+Traceback (most recent call last):
+  File "/home/user/nox/.claude/worktrees/agent-a9433f4ae804edcb2/duet/topo/test_topo.py", line 812, in t_setup_reads
+    d = tempfile.mkdtemp(prefix="setup_reads_", dir=os.path.join(root, "parts"))
+  File "/usr/lib/python3.13/tempfile.py", line 435, in mkdtemp
+    _os.mkdir(file, 0o700)
+    ~~~~~~~~~^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/user/nox/.claude/worktrees/agent-a9433f4ae804edcb2/duet/parts/setup_reads_s_dozgcz'
+FAIL  setup reads  [Errno 2] No such file or directory: '/home/user/nox/.claude/worktrees/agent-a9433f4ae804edcb2/duet/parts/setup_reads_s_dozgcz'
+PASS  early check: index on a joined field, skipped on a broken one, EarlyFail over k x max_worst  index 0.314, skipped True, raised True
+PASS  strength: a build joined to no support is a FAIL with its reason, not a crash; a joined bar is rated  floating {'rows': [], 'worst': None, 'worst_case': None, 'worst_at': None, 'ok': False, 'fail': 'no built cell is joined to a support (208 floating cells, 64 built): the part carries no load'}; bar worst 0.261
+PASS  floating load: a pad no support reaches is left out and its load moves to the nearest carried material  floating 400 cells, moved True, c_ref 0.0868, nodes on material True; plain part floating 0
+audit plate: ok 224x64 False 170x170 True 200x40 True
+audit block measure: ok 8 mm -> [7.5, 6.0, 7.0]  12 mm -> [10.5, 10.0, 11.0]
+PASS  audit drawn_thin: a 2 mm land fails, 4 mm passes, a 2.5-wall collar and a O5.6 post pass (ring walls are the gate's), a pad sheared to 1.2 fails, a 3 mm hook passes  land 2 [(2.0, 2074.0, [30.5, 8.5, 1.0])] land 4 [] collar [] post [] post thin_ok [] sheared pad [(1.2, 120.0, [5.0, 5.0, 0.6])] hook []
+PASS  audit parity: a box flush on another is refused, overlapped 0.5 passes  flush 150 columns, overlapped 0
+PASS  audit env_neck: a loaded pad on a 2 mm slab of room is refused at member 4, on a 10 mm slab it passes  2 mm refused True, 10 mm refused False
+PASS  audit lone_post: a screw pad with room only under it is refused, the same pad in open room passes  alone refused True ['drawn_share: drawn solid is 83% of the p'], open refused False []
+PASS  audit load_room: a pad loaded 10 mm into the room above it is refused, loaded on itself it passes  room refused True, on the pad refused False
+PASS  audit held_load: a load on its own support's nodes only is refused, on the pad it passes  held refused True, pad refused False
+PASS  audit interface_case: a loaded interface held in every case is refused; with its own case on another support it passes  held only ["interface_case: A: the system's model loads this interface and no case does (held as the support in every case, a force on a fixed region is nothing): add its own cases on a support that leaves it free (the part held at its other interfaces)."], own case []
+PASS  audit cell_thick: a 2.6 plate as 3 cells of 1.0 is refused (reads 0.75); 3.0 (exact) and 2.4 (2 cells, thinner) pass  2.6: [{'axis': 'z', 'at': [12.0, 12.0, 1.5], 'cells_mm': 3.0, 'drawn_mm': 2.6, 'over': 0.154, 'reads': 0.75, 'area_mm2': 576.0}]; 3.0: []; 2.4: []
+PASS  audit solid_ok: a 14 mm drawn disc is refused as a block, passes declared solid_ok (listed), a block beside it still fails, the hash changes  refused True ('setup audit failed:\n  drawn_blocks: drawn body 2 at [20.0, 20.0, 9.5] has a solid core 13 mm thick away from every hole '), passes True (''), other block refused True, hash True
+design hash: ok same True, load/cut/budget distinct 4/4
+PASS  coarse: a setup that raises at 2h skips the coarse stage, the fine run goes on  2h setup raised True, skip logged True
+PASS  audit room_full: a room that holds its load passes, one that cannot even filled solid is refused  10 N 0.066, 20 kN 57.826 refused True, thinned 192.75
+PASS  audit room_full: a budget whose thinned room reads over 6x max_worst is refused, the same room at 0.3 is not  worst 0.066, max_worst 0.1100, thinned 1.32, refused True
+PASS  audit room_full: a peak in room one cell thin is named as a fin, a peak in a solid bar is not  fin 9.473 in_fin True {'cells': 186, 'lo': [3.0, 0.0, 4.0], 'hi': [24.0, 10.0, 5.0]}; bar in_fin False
+PASS  audit bed: the drawn solid's flat on the bed plane in each build direction; under the setup's bed_min_mm2 it is refused  {'+z': 99.0, '-z': 39.0, '+x': 60.0, '-x': 40.0, '+y': 58.0} refused True passed True
+PASS  memory: streamed solve = one solve of every case; over the limit refused before the solve, reason in result.json  streamed vs all (direct, mg) rel err 5.8e-16 5.8e-16, fits 14 GB True, refused True, result.json True
+PASS  gate memory: edt = scipy bit for bit, same verdict and report, peak under GATE_BYTES a cell  (a) True; (b) True (False, 2 drawn off, 1 thin, 2 necks); (c) peak 41 B a cell (old 67, limit 45) on 1,369,872 cells
+PASS  build memory gate: estimate by the gate grid, refused before the solve or before the gate with status mem_refused  (a) 3,495,744 -> 94,351,680 cells, 0.15 -> 4.7 GB; fits True; (b) refused before the solve True; (c) result.json mem_refused memory: build before the export cleanup: estimated peak 180304050.6 GB (held 0.19, gate 180304050.45, mesh 0.08) for a 2; (d) [0.27, 0.2]
+PASS  build memory, tall part: held + max(gate, mesh), the frame with the probe base 8.7 GB of 14; over-size still refused; peak per step  (a) 8.68 GB {'held': 1.75, 'gate': 6.5, 'mesh': 6.93}, 155,123,640 cells; envelope 9.29 GB; (b) refused [True, True]; (c) 0.53 then 0.23 GB (held 0.23)
+FAIL  built hold: rows inactive before it starts, at the reference after (strength as built, compliance both), gradients vs FD  rows [-0.0476, -0.0476, -0.8719, -0.0476, -0.0476, -0.0476, -0.0476, -0.0476, -0.0476], p-norm bounds True, max rel err 1.5e-03
+PASS  released hold: a build over (1 + tol) x its beta-4 index or over max_worst is a FAIL with the reason, never a pass  pass True, weak True (the hold was released for the gate and the part was built weaker than the checked design: 'arm' built 0.48, 1.61x its beta-4 0.30 (limit 0.32); over 1), text True, over max_worst True, no index True, no reference True, old checkpoint True / True, own fail kept True
+PASS  no sealed void: open rooms under the limit, sealed pockets over 4 x it, gradients vs FD, the export fills, the gate refuses  open [1.21, 1.82, 1.65], sealed [214.6, 119.2] (limit 5.0), grad err 3.9e-08, layout row -0.383 err 4.3e-09; hollow gate FAIL [{'mm3': 216.0, 'at': [0.0, 0.0, 0.0]}] [216.0], export filled [216.0] -> 8000 mm3, gate PASS
+PASS  audit path: a declared assembly path is cut through the room, the seat stays, a drawn wall in it is refused; the drone file's declaration cuts the same  open {'name': 'cam', 'why': '', 'cells': 3000, 'drawn_mm3': 0.0, 'at': None, 'design_cells': 3000} fails 0; back drawn 221.38 mm3 fails 1; declared same True
+PASS  audit path_riders: room left in the sweep of a part that rides on a declared path's piece is refused; cut in the setup, it passes  left [{'name': 't:cam', 'with': ['knob'], 'room_mm3': 331.72, 'at': [-5.3, 5.0, 11.8], 'extent_mm': [24.5, 4.5, 3.0]}]; cut [{'name': 't:cam', 'with': ['knob'], 'room_mm3': -0.0, 'at': [0.0, 0.0, 0.0], 'extent_mm': [0.0, 0.0, 0.0]}]; fails 1 / 0
+PASS  audit neighbours: room left in a part the live drone file places beside it is refused; cut from the drone file's mesh, it passes  stale [{'drone': 't', 'line': 'deck', 'with': 'ubec', 'mm3': 16.0, 'limit_mm3': 0.5, 'ok': False, 'at': [22.0, 5.0, 5.0], 'extent_mm': [4.0, 2.0, 2.0]}]; live []; contact [{'drone': 't', 'line': 'deck', 'with': 'ubec', 'mm3': 16.0, 'limit_mm3': 20.0, 'ok': True, 'at': [22.0, 5.0, 5.0], 'extent_mm': [4.0, 2.0, 2.0]}]; mirrored [{'drone': 't', 'line': 'deck_2', 'with': 'side', 'mm3': 96.0, 'limit_mm3': 0.5, 'ok': False, 'at': [6.0, 28.0, 3.0], 'extent_mm': [4.0, 4.0, 6.0]}]; fails 1 / 0
+PASS  audit fit: a bore from the table passes, a 3.25 by hand beside a declared 3 mm rod is refused; a declared insert boss gets its install and tighten cases  table []; by hand ["fit: a round of 3.25 mm is drawn next to a declared bought part of 3.0 (bond), at a size the fit table does not give for it (its sizes there: [3.2, 3.3]): take it from the table (topo/fit.py bore / across / insert, systems/fit_table.json), or add the coupon's row there, tagged."]; undeclared []; insert [] cases ['down', 'handling: insert at [20.0, 5.0, 10.0] install (30 N)', 'handling: insert at [20.0, 5.0, 10.0] tighten M3 (0.40 N m, 444 N)'] net [0.0, -0.0, 0.0] moment [-0.0, -0.0, -400.0] seat -444 (clamp 444 N)
+PASS  path sweep: grown by the full gap at faces, edges and corners, at most BALL_TOL more, the seated end not grown  [(0.25, [True, True, True, True, True], [False, False, False, False], 10.0), (0.95, [True, True, True, True, True], [False, False, False, False], 10.0)]
+Traceback (most recent call last):
+  File "/home/user/nox/.claude/worktrees/agent-a9433f4ae804edcb2/duet/topo/test_topo.py", line 2106, in t_assembly_riders
+    import assembly_check as AC
+ModuleNotFoundError: No module named 'assembly_check'
+FAIL  assembly riders  ModuleNotFoundError("No module named 'assembly_check'")
+Traceback (most recent call last):
+  File "/home/user/nox/.claude/worktrees/agent-a9433f4ae804edcb2/duet/topo/test_topo.py", line 2196, in t_assembly_installation
+    import assembly_check as AC
+ModuleNotFoundError: No module named 'assembly_check'
+FAIL  assembly installation  ModuleNotFoundError("No module named 'assembly_check'")
+Traceback (most recent call last):
+  File "/home/user/nox/.claude/worktrees/agent-a9433f4ae804edcb2/duet/topo/test_topo.py", line 2148, in t_assembly_tool_access
+    import assembly_check as AC
+ModuleNotFoundError: No module named 'assembly_check'
+FAIL  assembly tool access  ModuleNotFoundError("No module named 'assembly_check'")
+Traceback (most recent call last):
+  File "/home/user/nox/.claude/worktrees/agent-a9433f4ae804edcb2/duet/topo/test_topo.py", line 2247, in t_queue_settings
+    import print_queue as PQ
+ModuleNotFoundError: No module named 'print_queue'
+FAIL  print queue settings  ModuleNotFoundError("No module named 'print_queue'")
+=== holder_smoke: h 2.0, generated 6.0 cm3, min member 4.0 mm, cores 4
+holder: grid (32, 24, 24) h 2.0 = 18,432 cells; design 6,130 (49.0 cm3), drawn 506, void 11,796
+  support bolts: 64 cells, 192 nodes
+  support grab: 60 cells, 150 nodes
+  support pad: 96 cells, 189 nodes
+layout: min member 4.00 -> 6.25 mm so members survive the solid gate's 2.0 mm erosion round the drawn bodies
+audit: FAIL cell_thick: 2 flat plates or walls are thicker in the grid than drawn, the worst 7.0 mm along z at [16.0, 20.0, 25.0] as 8.0 mm of cells over 240 mm2: the run reads 0.77 of the print's bending stress there. Draw it a whole number of cells thick (8.0 at this h) or move the grid so its cel
+Traceback (most recent call last):
+  File "/home/user/nox/.claude/worktrees/agent-a9433f4ae804edcb2/duet/topo/test_topo.py", line 428, in t_end_to_end
+    res = optimise(setup, 2.0, 6.0, out, "holder_smoke", settings=s, coarse=False, maxit=60,
+                   log=lambda s_: print(s_[:300], flush=True))
+  File "/home/user/nox/.claude/worktrees/agent-a9433f4ae804edcb2/duet/topo/run.py", line 235, in optimise
+    return _optimise(setup, h, gen_cm3, out_dir, name, settings, coarse, git, log, maxit, extra, max_worst)
+  File "/home/user/nox/.claude/worktrees/agent-a9433f4ae804edcb2/duet/topo/run.py", line 260, in _optimise
+    rep_audit = audit(part0, s.min_member_mm, log=log, hard=s.audit == "raise", floor_mm=settings.min_member_mm if settings else Settings.min_member_mm)
+  File "/home/user/nox/.claude/worktrees/agent-a9433f4ae804edcb2/duet/topo/audit.py", line 971, in audit
+    raise SetupError("setup audit failed:\n  " + "\n  ".join(fails))
+topo.audit.SetupError: setup audit failed:
+  cell_thick: 2 flat plates or walls are thicker in the grid than drawn, the worst 7.0 mm along z at [16.0, 20.0, 25.0] as 8.0 mm of cells over 240 mm2: the run reads 0.77 of the print's bending stress there. Draw it a whole number of cells thick (8.0 at this h) or move the grid so its cells round down; the model is never thicker than the print. 7.0 -> 8.0 along z at [44.0, 20.0, 25.0]
+FAIL  end to end  setup audit failed:
+  cell_thick: 2 flat plates or walls are thicker in the grid than drawn, the worst 7.0 mm along z at [16.0, 20.0, 25.0] as 8.0 mm of cells over 240 mm2: the run reads 0.77 of the print's bending stress there. Draw it a whole number of cells thick (8.0 at this h) or move the grid so its cells round down; the model is never thicker than the print. 7.0 -> 8.0 along z at [44.0, 20.0, 25.0]

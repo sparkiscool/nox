@@ -1,0 +1,4223 @@
+{
+ "manifest": "/home/claude/sparkiscool/noxen/systems/scout_v5.assembly.json",
+ "overlay": "/home/user/nox/duet/tests/baselines/scout_v5.overlay.json",
+ "frame": null,
+ "started": "2026-12-02 11:02:33",
+ "tags": "P measured, M mesh, C CAD / manifest, E estimate (CLAUDE.md)",
+ "t6": {
+  "test": "T6 protection",
+  "manifest": {
+   "manifest": "/home/claude/sparkiscool/noxen/systems/scout_v5.assembly.json",
+   "overlay": "/home/user/nox/duet/tests/baselines/scout_v5.overlay.json",
+   "overlay_note": "Scout v5 baseline overlay (Duet harness, not Spark's): the repo's scout_v5.assembly.json declares no protected parts, openings, cg_ref or cage_shell, so T6 applies CLAUDE.md rule 3 here: protected = motors, FC, UBEC, Radxa, XR2, flow sensor, camera, pack (+ the 4 swept prop discs from props); the cage = the rods and the 26 printed cage nodes (role structure in the repo manifest, cage here); camera field cone +x 55 deg (the Overseer's camera value), flow sensor bottom 40 deg skip_probes (the Overseer's); cg_ref = the props' centre at the prop plane; cage_shell = tools/scout_v5_shape.py NODES / RODS (every rod, the chassis' and keel's printed sockets as nodes), mirror y; props from scout_v5_shape (C). Downwash: the chassis' pad / arm / tub Cd regions are tools/scout_v5_downwash.py arm_masks (pads r 15 at the motors, Cd 1.3; arms Cd 0.8, rounded nose rt 7; the rest tub 1.3)."
+  },
+  "declared": {
+   "pass_gates": true,
+   "summary": "System: Scout v5, cage first n/a (no protected part), fit 0.0 mm\u00b3 (E), bbox 10.9 L (E), extents 326 x 326 x 102 mm (E), mass 796 g (E), CG [0.9, 0.1, -0.9] (E, no cg_ref)",
+   "cage_first": {
+    "pass_": true,
+    "applies": false,
+    "error": null
+   },
+   "probes": {
+    "pass_": true,
+    "applies": false,
+    "skipped": false
+   },
+   "shell": {
+    "pass_": true,
+    "applies": false,
+    "error": null
+   },
+   "balance": {
+    "applies": false,
+    "cg": [
+     0.9,
+     0.15,
+     -0.88
+    ]
+   },
+   "mass_g": {
+    "value": 795.9,
+    "tag": "E"
+   },
+   "extents_mm": {
+    "value": [
+     326.0,
+     326.0,
+     102.3
+    ],
+    "tag": "E"
+   },
+   "bbox_L": {
+    "value": 10.872,
+    "tag": "E"
+   },
+   "hull_L": {
+    "value": 8.134,
+    "tag": "E"
+   }
+  },
+  "t6": {
+   "pass_gates": false,
+   "summary": "System: Scout v5, cage first 4.5 mm (E) at (-0.32, +0.01, -0.95) (battery: 4S 1500 LiPo (70 x 33 x 32, 165 g) and its lead (10 g E)) (field cones open: camera: Arducam 12MP autofocus USB in its metal case 55 deg, out 0 mm), shell 78 rods OPEN 38.1 %, h/w 0.28 FAIL, fit 0.0 mm\u00b3 (E), bbox 10.9 L (E), extents 326 x 326 x 102 mm (E), mass 796 g (E), CG 0.9 mm off thrust axis (E) [+0.9, +0.1, -27.1], probes -32.0 mm (E) edge at (-0.36, -0.93, -0.00) (battery: 4S 1500 LiPo (70 x 33 x 32, 165 g) and its lead (10 g E)) FAIL",
+   "cage_first": {
+    "pass_": true,
+    "margin_mm": {
+     "value": 4.47,
+     "tag": "E"
+    },
+    "required_mm": 3.0,
+    "worst_part": "battery: 4S 1500 LiPo (70 x 33 x 32, 165 g) and its lead (10 g E)",
+    "worst_dir": [
+     -0.323,
+     0.006,
+     -0.946
+    ],
+    "per_part_min_margin_mm": {
+     "battery: 4S 1500 LiPo (70 x 33 x 32, 165 g) and its lead (10 g E)": 4.47,
+     "camera: Arducam 12MP autofocus USB in its metal case": 15.5,
+     "motor 1 (EMAX ECO II 2004)": 17.6,
+     "motor 2 (EMAX ECO II 2004)": 17.6,
+     "motor 3 (EMAX ECO II 2004)": 17.6,
+     "motor 4 (EMAX ECO II 2004)": 17.6,
+     "FC MicoAir743 AIO": 37.3,
+     "UBEC": 40.3,
+     "Radxa Zero 3W": 36.08,
+     "XR2 receiver": 44.3,
+     "flow MTF-02P": 10.0,
+     "prop 1 swept disc": 22.52,
+     "prop 2 swept disc": 21.88,
+     "prop 3 swept disc": 22.85,
+     "prop 4 swept disc": 21.3
+    },
+    "per_part_min_outside_openings_mm": {
+     "battery: 4S 1500 LiPo (70 x 33 x 32, 165 g) and its lead (10 g E)": 4.47,
+     "camera: Arducam 12MP autofocus USB in its metal case": 23.01,
+     "motor 1 (EMAX ECO II 2004)": 17.6,
+     "motor 2 (EMAX ECO II 2004)": 17.6,
+     "motor 3 (EMAX ECO II 2004)": 17.6,
+     "motor 4 (EMAX ECO II 2004)": 17.6,
+     "FC MicoAir743 AIO": 37.3,
+     "UBEC": 40.3,
+     "Radxa Zero 3W": 36.08,
+     "XR2 receiver": 44.3,
+     "flow MTF-02P": 75.51,
+     "prop 1 swept disc": 22.52,
+     "prop 2 swept disc": 21.88,
+     "prop 3 swept disc": 22.85,
+     "prop 4 swept disc": 21.3
+    }
+   },
+   "probes": {
+    "pass_": false,
+    "worst": {
+     "probe": "edge",
+     "r_mm": 0.0,
+     "part": "battery: 4S 1500 LiPo (70 x 33 x 32, 165 g) and its lead (10 g E)",
+     "margin_mm": -32.0,
+     "unshielded": false,
+     "dir": [
+      -0.36,
+      -0.933,
+      -0.0
+     ],
+     "dir_label": "(-0.36, -0.93, -0.00)",
+     "axis": [
+      -0.885,
+      0.341,
+      0.317
+     ],
+     "roll_deg": 270.0,
+     "lateral_mm": -60.2,
+     "contact": [
+      -83.5,
+      3.5,
+      -36.4
+     ],
+     "pass_": false
+    },
+    "margin_mm": {
+     "value": -32.0,
+     "tag": "E"
+    },
+    "edge_worst": {
+     "probe": "edge",
+     "r_mm": 0.0,
+     "part": "battery: 4S 1500 LiPo (70 x 33 x 32, 165 g) and its lead (10 g E)",
+     "margin_mm": -32.0,
+     "unshielded": false,
+     "dir": [
+      -0.36,
+      -0.933,
+      -0.0
+     ],
+     "dir_label": "(-0.36, -0.93, -0.00)",
+     "axis": [
+      -0.885,
+      0.341,
+      0.317
+     ],
+     "roll_deg": 270.0,
+     "lateral_mm": -60.2,
+     "contact": [
+      -83.5,
+      3.5,
+      -36.4
+     ],
+     "pass_": false
+    },
+    "post_worst": {
+     "probe": "post r10",
+     "r_mm": 10.0,
+     "part": "battery: 4S 1500 LiPo (70 x 33 x 32, 165 g) and its lead (10 g E)",
+     "margin_mm": -31.07,
+     "unshielded": false,
+     "dir": [
+      -0.36,
+      -0.933,
+      -0.0
+     ],
+     "dir_label": "(-0.36, -0.93, -0.00)",
+     "axis": [
+      -0.885,
+      0.341,
+      0.317
+     ],
+     "roll_deg": 270.0,
+     "lateral_mm": -70.7,
+     "contact": [
+      -83.5,
+      7.5,
+      -36.4
+     ],
+     "pass_": false
+    },
+    "n_fail": 4,
+    "n_unshielded": 0,
+    "orientations": 12000,
+    "res_mm": 1.0
+   },
+   "shell": {
+    "pass_": false,
+    "closed": false,
+    "gap_share": 0.381,
+    "open_share": 0.0,
+    "mirror": {
+     "plane": "y",
+     "node_err_mm": 0.0,
+     "rods_unmatched": 0
+    },
+    "rods": 78,
+    "nodes": 45,
+    "triangles": 32,
+    "longest_rod_mm": {
+     "value": 183.8,
+     "tag": "C"
+    },
+    "largest_cell_mm": {
+     "value": 73.5,
+     "tag": "C"
+    },
+    "ratio_hw": 0.282
+   },
+   "balance": {
+    "pass_": true,
+    "tol_mm": 3.0,
+    "cg_off_axis_mm": {
+     "value": 0.91,
+     "tag": "E"
+    },
+    "cg_offset": [
+     0.9,
+     0.15,
+     -27.08
+    ],
+    "no_swap_off_axis_mm": null
+   },
+   "mass_g": {
+    "value": 795.9,
+    "tag": "E"
+   },
+   "extents_mm": {
+    "value": [
+     326.0,
+     326.0,
+     102.3
+    ],
+    "tag": "E"
+   },
+   "bbox_L": {
+    "value": 10.872,
+    "tag": "E"
+   },
+   "hull_L": {
+    "value": 8.134,
+    "tag": "E"
+   },
+   "protected": [
+    "battery: 4S 1500 LiPo (70 x 33 x 32, 165 g) and its lead (10 g E)",
+    "camera: Arducam 12MP autofocus USB in its metal case",
+    "motor 1 (EMAX ECO II 2004)",
+    "motor 2 (EMAX ECO II 2004)",
+    "motor 3 (EMAX ECO II 2004)",
+    "motor 4 (EMAX ECO II 2004)",
+    "FC MicoAir743 AIO",
+    "UBEC",
+    "Radxa Zero 3W",
+    "XR2 receiver",
+    "flow MTF-02P",
+    "prop 1 swept disc",
+    "prop 2 swept disc",
+    "prop 3 swept disc",
+    "prop 4 swept disc"
+   ],
+   "cage_parts": [
+    "full cage v5, rods (3.0 carbon): 78 rods, 7.10 m, cut floor to floor",
+    "cage node R0: a plain hub and 5 straight socket collars (drawn)",
+    "cage node P1: a plain hub and 4 straight socket collars (drawn)",
+    "cage node P2: a plain hub and 4 straight socket collars (drawn)",
+    "cage node P3: a plain hub and 5 straight socket collars (drawn)",
+    "cage node P4: a plain hub and 5 straight socket collars (drawn)",
+    "cage node P5: a plain hub and 4 straight socket collars (drawn)",
+    "cage node P6: a plain hub and 4 straight socket collars (drawn)",
+    "cage node R7: a plain hub and 5 straight socket collars (drawn)",
+    "cage node RF: a plain hub and 5 straight socket collars (drawn)",
+    "cage node RM: a plain hub and 4 straight socket collars (drawn)",
+    "cage node RB: a plain hub and 5 straight socket collars (drawn)",
+    "cage node RS0: a plain hub and 7 straight socket collars (drawn)",
+    "cage node RS1: a plain hub and 7 straight socket collars (drawn)",
+    "cage node TB: a plain hub and 8 straight socket collars (drawn)",
+    "cage node S0: a plain hub and 8 straight socket collars (drawn)",
+    "cage node S1: a plain hub and 8 straight socket collars (drawn)",
+    "cage node W0: a plain hub and 5 straight socket collars (drawn)",
+    "cage node W1: a plain hub and 5 straight socket collars (drawn)",
+    "cage node W2: a plain hub and 5 straight socket collars (drawn)",
+    "cage node W3: a plain hub and 5 straight socket collars (drawn)",
+    "cage node K0: a plain hub and 6 straight socket collars (drawn)",
+    "cage node K1: a plain hub and 5 straight socket collars (drawn)",
+    "cage node K2: a plain hub and 5 straight socket collars (drawn)",
+    "cage node K3: a plain hub and 6 straight socket collars (drawn)",
+    "cage node K4: a plain hub and 6 straight socket collars (drawn)"
+   ],
+   "sphere_probe": {
+    "applies": true,
+    "r_mm": {
+     "value": 120.0,
+     "tag": "M",
+     "note": ">= cap 120: unbounded at this cap"
+    },
+    "unbounded": true,
+    "r_grid_mm": 128.0,
+    "exact": null,
+    "where": {
+     "part": "battery: 4S 1500 LiPo (70 x 33 x 32, 165 g) and its lead (10 g E)",
+     "contact": [
+      -83.5,
+      -16.5,
+      -36.4
+     ],
+     "ball_centre": [
+      -145.4,
+      -17.9,
+      -150.9
+     ],
+     "approach_from": [
+      -0.64,
+      -0.743,
+      0.194
+     ],
+     "nearest_cage_point": [
+      -103.2,
+      -21.4,
+      -25.6
+     ],
+     "cage_distance_from_centre_mm": 132.27
+    },
+    "per_category": {
+     "body": {
+      "r_mm": {
+       "value": 120.0,
+       "tag": "M",
+       "note": ">= cap 120: unbounded at this cap"
+      },
+      "unbounded": true,
+      "r_grid_mm": 128.0,
+      "exact": null,
+      "where": {
+       "part": "battery: 4S 1500 LiPo (70 x 33 x 32, 165 g) and its lead (10 g E)",
+       "contact": [
+        -83.5,
+        -16.5,
+        -36.4
+       ],
+       "ball_centre": [
+        -145.5,
+        -17.8,
+        -150.6
+       ],
+       "approach_from": [
+        -0.64,
+        -0.743,
+        0.194
+       ],
+       "nearest_cage_point": [
+        -103.2,
+        -21.4,
+        -25.6
+       ],
+       "cage_distance_from_centre_mm": 131.95
+      },
+      "parts": [
+       "battery: 4S 1500 LiPo (70 x 33 x 32, 165 g) and its lead (10 g E)",
+       "FC MicoAir743 AIO",
+       "UBEC",
+       "Radxa Zero 3W",
+       "XR2 receiver",
+       "flow MTF-02P"
+      ]
+     },
+     "motors": {
+      "r_mm": {
+       "value": 39.18,
+       "tag": "M",
+       "note": ""
+      },
+      "unbounded": false,
+      "r_grid_mm": 37.93,
+      "exact": {
+       "r_mm": 39.18,
+       "centre": [
+        107.8,
+        75.6,
+        57.6
+       ]
+      },
+      "where": {
+       "part": "motor 3 (EMAX ECO II 2004)",
+       "contact": [
+        86.6,
+        74.3,
+        24.7
+       ],
+       "ball_centre": [
+        107.8,
+        75.6,
+        57.6
+       ],
+       "approach_from": [
+        0.244,
+        0.492,
+        0.836
+       ],
+       "nearest_cage_point": [
+        82.3,
+        49.7,
+        43.0
+       ],
+       "cage_distance_from_centre_mm": 39.18
+      },
+      "parts": [
+       "motor 1 (EMAX ECO II 2004)",
+       "motor 2 (EMAX ECO II 2004)",
+       "motor 3 (EMAX ECO II 2004)",
+       "motor 4 (EMAX ECO II 2004)"
+      ]
+     },
+     "props": {
+      "r_mm": {
+       "value": 47.87,
+       "tag": "M",
+       "note": ""
+      },
+      "unbounded": false,
+      "r_grid_mm": 46.63,
+      "exact": {
+       "r_mm": 47.87,
+       "centre": [
+        -107.7,
+        75.7,
+        74.4
+       ]
+      },
+      "where": {
+       "part": "prop 2 swept disc",
+       "contact": [
+        -108.3,
+        76.0,
+        26.6
+       ],
+       "ball_centre": [
+        -107.7,
+        75.7,
+        74.4
+       ],
+       "approach_from": [
+        -0.462,
+        -0.635,
+        0.619
+       ],
+       "nearest_cage_point": [
+        -81.2,
+        50.3,
+        43.6
+       ],
+       "cage_distance_from_centre_mm": 47.94
+      },
+      "parts": [
+       "prop 1 swept disc",
+       "prop 2 swept disc",
+       "prop 3 swept disc",
+       "prop 4 swept disc"
+      ]
+     }
+    },
+    "cap_mm": 120.0,
+    "grid_mm": 4.0,
+    "directions_tried": 260,
+    "n_coarse": 160,
+    "coarse_top": [
+     {
+      "r_mm": 128.0,
+      "approach_from": [
+       -0.64,
+       -0.743,
+       0.194
+      ]
+     },
+     {
+      "r_mm": 128.0,
+      "approach_from": [
+       -0.8,
+       0.576,
+       0.169
+      ]
+     },
+     {
+      "r_mm": 128.0,
+      "approach_from": [
+       -0.949,
+       -0.286,
+       0.131
+      ]
+     },
+     {
+      "r_mm": 128.0,
+      "approach_from": [
+       -0.369,
+       0.923,
+       0.106
+      ]
+     },
+     {
+      "r_mm": 128.0,
+      "approach_from": [
+       -0.352,
+       -0.931,
+       0.094
+      ]
+     }
+    ],
+    "per_part_lower_bound_mm": {
+     "battery: 4S 1500 LiPo (70 x 33 x 32, 165 g) and its lead (10 g E)": 120.0,
+     "camera: Arducam 12MP autofocus USB in its metal case": 0.0,
+     "motor 1 (EMAX ECO II 2004)": 38.1,
+     "motor 2 (EMAX ECO II 2004)": 36.5,
+     "motor 3 (EMAX ECO II 2004)": 37.0,
+     "motor 4 (EMAX ECO II 2004)": 36.5,
+     "FC MicoAir743 AIO": 24.5,
+     "UBEC": 26.8,
+     "Radxa Zero 3W": 27.6,
+     "XR2 receiver": 28.5,
+     "flow MTF-02P": 120.0,
+     "prop 1 swept disc": 45.8,
+     "prop 2 swept disc": 46.6,
+     "prop 3 swept disc": 46.0,
+     "prop 4 swept disc": 45.1
+    },
+    "groups": [
+     {
+      "category": "body",
+      "parts": [
+       "battery: 4S 1500 LiPo (70 x 33 x 32, 165 g) and its lead (10 g E)",
+       "FC MicoAir743 AIO",
+       "UBEC",
+       "Radxa Zero 3W",
+       "XR2 receiver"
+      ],
+      "exempt": []
+     },
+     {
+      "category": "exempt",
+      "parts": [
+       "camera: Arducam 12MP autofocus USB in its metal case"
+      ],
+      "exempt": "all"
+     },
+     {
+      "category": "motors",
+      "parts": [
+       "motor 1 (EMAX ECO II 2004)",
+       "motor 2 (EMAX ECO II 2004)",
+       "motor 3 (EMAX ECO II 2004)",
+       "motor 4 (EMAX ECO II 2004)"
+      ],
+      "exempt": []
+     },
+     {
+      "category": "body",
+      "parts": [
+       "flow MTF-02P"
+      ],
+      "exempt": [
+       {
+        "axis": [
+         0.0,
+         0.0,
+         -1.0
+        ],
+        "half_angle_deg": 40.0
+       }
+      ]
+     },
+     {
+      "category": "props",
+      "parts": [
+       "prop 1 swept disc",
+       "prop 2 swept disc",
+       "prop 3 swept disc",
+       "prop 4 swept disc"
+      ],
+      "exempt": []
+     }
+    ],
+    "blockers": "role cage parts + protected parts exempt in that direction",
+    "seconds": 93.9
+   }
+  }
+ },
+ "t7": {
+  "test": "T7 downwash",
+  "applies": true,
+  "manifest": {
+   "manifest": "/home/claude/sparkiscool/noxen/systems/scout_v5.assembly.json",
+   "overlay": "/home/user/nox/duet/tests/baselines/scout_v5.overlay.json",
+   "overlay_note": "Scout v5 baseline overlay (Duet harness, not Spark's): the repo's scout_v5.assembly.json declares no protected parts, openings, cg_ref or cage_shell, so T6 applies CLAUDE.md rule 3 here: protected = motors, FC, UBEC, Radxa, XR2, flow sensor, camera, pack (+ the 4 swept prop discs from props); the cage = the rods and the 26 printed cage nodes (role structure in the repo manifest, cage here); camera field cone +x 55 deg (the Overseer's camera value), flow sensor bottom 40 deg skip_probes (the Overseer's); cg_ref = the props' centre at the prop plane; cage_shell = tools/scout_v5_shape.py NODES / RODS (every rod, the chassis' and keel's printed sockets as nodes), mirror y; props from scout_v5_shape (C). Downwash: the chassis' pad / arm / tub Cd regions are tools/scout_v5_downwash.py arm_masks (pads r 15 at the motors, Cd 1.3; arms Cd 0.8, rounded nose rt 7; the rest tub 1.3)."
+  },
+  "loss_pct": {
+   "value": 7.584,
+   "tag": "E",
+   "note": "hover thrust lost to parts in the slipstream (actuator disc, Cd E)"
+  },
+  "hover_power_increase_pct": {
+   "value": 11.38,
+   "tag": "E"
+  },
+  "detail": {
+   "loss_pct": 7.584,
+   "loss_below_pct": 6.751,
+   "loss_above_pct": 0.833,
+   "drag_mN": 592.1,
+   "hover_T_per_prop_N": 1.9519,
+   "hover_power_increase_pct": 11.38,
+   "mass_g": 795.9,
+   "rows": [
+    {
+     "item": "rod",
+     "where": "below",
+     "area_mm2": 1564.7,
+     "mean_depth_mm": 48.0,
+     "v_ms": 12.36,
+     "drag_mN": 160.87,
+     "pct_hover": 2.06
+    },
+    {
+     "item": "arm",
+     "where": "below",
+     "area_mm2": 2404.9,
+     "mean_depth_mm": 15.3,
+     "v_ms": 9.67,
+     "drag_mN": 108.11,
+     "pct_hover": 1.385
+    },
+    {
+     "item": "scout_v5_lid",
+     "where": "below",
+     "area_mm2": 1348.0,
+     "mean_depth_mm": 9.7,
+     "v_ms": 9.03,
+     "drag_mN": 85.73,
+     "pct_hover": 1.098
+    },
+    {
+     "item": "node",
+     "where": "below",
+     "area_mm2": 654.5,
+     "mean_depth_mm": 65.8,
+     "v_ms": 13.47,
+     "drag_mN": 71.22,
+     "pct_hover": 0.912
+    },
+    {
+     "item": "rod",
+     "where": "above",
+     "area_mm2": 2629.7,
+     "mean_depth_mm": -17.0,
+     "v_ms": 5.86,
+     "drag_mN": 65.05,
+     "pct_hover": 0.833
+    },
+    {
+     "item": "tub",
+     "where": "below",
+     "area_mm2": 636.0,
+     "mean_depth_mm": 17.2,
+     "v_ms": 9.87,
+     "drag_mN": 48.43,
+     "pct_hover": 0.62
+    },
+    {
+     "item": "pad",
+     "where": "below",
+     "area_mm2": 349.6,
+     "mean_depth_mm": 19.7,
+     "v_ms": 10.15,
+     "drag_mN": 28.12,
+     "pct_hover": 0.36
+    },
+    {
+     "item": "wire",
+     "where": "below",
+     "area_mm2": 147.4,
+     "mean_depth_mm": 67.6,
+     "v_ms": 13.53,
+     "drag_mN": 19.45,
+     "pct_hover": 0.249
+    },
+    {
+     "item": "scout_v5_radxa",
+     "where": "below",
+     "area_mm2": 69.0,
+     "mean_depth_mm": 15.6,
+     "v_ms": 9.71,
+     "drag_mN": 5.08,
+     "pct_hover": 0.065
+    },
+    {
+     "item": "scout_v5_keel",
+     "where": "below",
+     "area_mm2": 1.1,
+     "mean_depth_mm": 26.7,
+     "v_ms": 10.86,
+     "drag_mN": 0.1,
+     "pct_hover": 0.001
+    }
+   ],
+   "per_prop": [
+    {
+     "prop": 1,
+     "drag_mN": 123.5,
+     "loss_pct": 6.327,
+     "v_h": 7.864
+    },
+    {
+     "prop": 2,
+     "drag_mN": 173.2,
+     "loss_pct": 8.872,
+     "v_h": 7.864
+    },
+    {
+     "prop": 3,
+     "drag_mN": 123.2,
+     "loss_pct": 6.311,
+     "v_h": 7.864
+    },
+    {
+     "prop": 4,
+     "drag_mN": 172.3,
+     "loss_pct": 8.827,
+     "v_h": 7.864
+    }
+   ]
+  },
+  "items": 128,
+  "rods": "mesh pieces",
+  "props": [
+   {
+    "centre": [
+     74.3,
+     -74.3,
+     26.2
+    ],
+    "r_mm": 64.7,
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "hub_r_mm": 12.3
+   },
+   {
+    "centre": [
+     -74.3,
+     74.3,
+     26.2
+    ],
+    "r_mm": 64.7,
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "hub_r_mm": 12.3
+   },
+   {
+    "centre": [
+     74.3,
+     74.3,
+     26.2
+    ],
+    "r_mm": 64.7,
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "hub_r_mm": 12.3
+   },
+   {
+    "centre": [
+     -74.3,
+     -74.3,
+     26.2
+    ],
+    "r_mm": 64.7,
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "hub_r_mm": 12.3
+   }
+  ],
+  "seconds": 2.4
+ },
+ "t8": {
+  "test": "T8 printability",
+  "manifest": {
+   "manifest": "/home/claude/sparkiscool/noxen/systems/scout_v5.assembly.json",
+   "overlay": "/home/user/nox/duet/tests/baselines/scout_v5.overlay.json",
+   "overlay_note": "Scout v5 baseline overlay (Duet harness, not Spark's): the repo's scout_v5.assembly.json declares no protected parts, openings, cg_ref or cage_shell, so T6 applies CLAUDE.md rule 3 here: protected = motors, FC, UBEC, Radxa, XR2, flow sensor, camera, pack (+ the 4 swept prop discs from props); the cage = the rods and the 26 printed cage nodes (role structure in the repo manifest, cage here); camera field cone +x 55 deg (the Overseer's camera value), flow sensor bottom 40 deg skip_probes (the Overseer's); cg_ref = the props' centre at the prop plane; cage_shell = tools/scout_v5_shape.py NODES / RODS (every rod, the chassis' and keel's printed sockets as nodes), mirror y; props from scout_v5_shape (C). Downwash: the chassis' pad / arm / tub Cd regions are tools/scout_v5_downwash.py arm_masks (pads r 15 at the motors, Cd 1.3; arms Cd 0.8, rounded nose rt 7; the rest tub 1.3)."
+  },
+  "printed_rule": "the part's printed flag, else a printable material (pctg / petg / tpu) on a part whose role is not bought",
+  "printed_parts": {
+   "value": 32,
+   "tag": "C"
+  },
+  "distinct_files": {
+   "value": 32,
+   "tag": "M"
+  },
+  "distinct_prints": {
+   "value": 32,
+   "tag": "M"
+  },
+  "bought_parts": {
+   "value": 30,
+   "tag": "C"
+  },
+  "all_parts": {
+   "value": 63,
+   "tag": "C"
+  },
+  "print_mass_g": {
+   "value": 354.5,
+   "tag": "M",
+   "note": "mesh volume x density, solid"
+  },
+  "manifest_printed_mass_g": {
+   "value": 354.3,
+   "tag": "C"
+  },
+  "print_time_h_E": {
+   "value": 25.13,
+   "tag": "E",
+   "note": "(volume + support) / 4.0 mm3/s + 6 min a print, every instance printed on its own"
+  },
+  "overhang_45_mm2": {
+   "value": 15569.0,
+   "tag": "M"
+  },
+  "support_volume_cm3_E": {
+   "value": 27.58,
+   "tag": "E"
+  },
+  "all_fit_bed": true,
+  "not_fitting": [],
+  "largest_face_down_fits_all": true,
+  "solid_check_fail": [],
+  "solid_check_not_run": [],
+  "stored_solid_fail": [],
+  "solid_pass_count": 32,
+  "carbon_cuts": {
+   "source": "carbon meshes split into pieces, length on each piece's axis (M)",
+   "count": 79,
+   "total_m": 7.161,
+   "longest_mm": 166.3,
+   "shortest_mm": 20.9,
+   "per_part": {
+    "scout_v5_boom": {
+     "count": 1,
+     "total_m": 0.066,
+     "diameters_mm": [
+      6.0
+     ]
+    },
+    "scout_v5_cage_rods": {
+     "count": 78,
+     "total_m": 7.095,
+     "diameters_mm": [
+      3.0
+     ]
+    }
+   }
+  },
+  "instances": [
+   {
+    "part": "scout_v5_chassis",
+    "name": "chassis: the tub round the electronics, four arms and solid motor pads, the fork and boom sockets, the plug's holder (drawn prototype, parts/scout_v5_chassis/make.py)",
+    "sha": "fdcbc2e98a7740bc",
+    "mirrored": false,
+    "material": "pctg",
+    "density": 1.23,
+    "manifest_mass_g": 125.6,
+    "print_mass_g": 125.63,
+    "fits": true,
+    "solid_ok": true,
+    "stored_solid_ok": true,
+    "print_time_min_E": 438.1,
+    "overhang_45_mm2": 1540.1
+   },
+   {
+    "part": "scout_v5_lid",
+    "name": "lid: the cover over the electronics (drawn prototype, parts/scout_v5_lid/make.py)",
+    "sha": "f35a1811a77a0f01",
+    "mirrored": false,
+    "material": "pctg",
+    "density": 1.23,
+    "manifest_mass_g": 13.3,
+    "print_mass_g": 13.33,
+    "fits": true,
+    "solid_ok": true,
+    "stored_solid_ok": true,
+    "print_time_min_E": 51.2,
+    "overhang_45_mm2": 0.0
+   },
+   {
+    "part": "scout_v5_keel",
+    "name": "keel: the battery tray under the floor, the flow sensor's land, the nose forks' sockets (drawn prototype, parts/scout_v5_keel/make.py)",
+    "sha": "ae9d8a22633aabc3",
+    "mirrored": false,
+    "material": "pctg",
+    "density": 1.23,
+    "manifest_mass_g": 58.7,
+    "print_mass_g": 58.7,
+    "fits": true,
+    "solid_ok": true,
+    "stored_solid_ok": true,
+    "print_time_min_E": 228.1,
+    "overhang_45_mm2": 1745.1
+   },
+   {
+    "part": "scout_v5_head_frame",
+    "name": "head frame: the SG90's saddle and the boom's socket (drawn prototype, parts/scout_v5_head_frame/make.py)",
+    "sha": "7ddeb8d334bf46ed",
+    "mirrored": false,
+    "material": "pctg",
+    "density": 1.23,
+    "manifest_mass_g": 18.7,
+    "print_mass_g": 18.74,
+    "fits": true,
+    "solid_ok": true,
+    "stored_solid_ok": true,
+    "print_time_min_E": 83.9,
+    "overhang_45_mm2": 1164.9
+   },
+   {
+    "part": "scout_v5_cradle",
+    "name": "camera cradle (drawn prototype, parts/scout_v5_cradle/make.py)",
+    "sha": "831eeb378b1e7f39",
+    "mirrored": false,
+    "material": "pctg",
+    "density": 1.23,
+    "manifest_mass_g": 10.0,
+    "print_mass_g": 10.01,
+    "fits": true,
+    "solid_ok": true,
+    "stored_solid_ok": true,
+    "print_time_min_E": 63.9,
+    "overhang_45_mm2": 1037.7
+   },
+   {
+    "part": "scout_v5_node_r0",
+    "name": "cage node R0: a plain hub and 5 straight socket collars (drawn)",
+    "sha": "e745708dcb18d61e",
+    "mirrored": false,
+    "material": "pctg",
+    "density": 1.23,
+    "manifest_mass_g": 4.5,
+    "print_mass_g": 4.52,
+    "fits": true,
+    "solid_ok": true,
+    "stored_solid_ok": true,
+    "print_time_min_E": 23.2,
+    "overhang_45_mm2": 304.0
+   },
+   {
+    "part": "scout_v5_node_p1",
+    "name": "cage node P1: a plain hub and 4 straight socket collars (drawn)",
+    "sha": "2fee62ea0f1fa25d",
+    "mirrored": false,
+    "material": "pctg",
+    "density": 1.23,
+    "manifest_mass_g": 4.3,
+    "print_mass_g": 4.33,
+    "fits": true,
+    "solid_ok": true,
+    "stored_solid_ok": true,
+    "print_time_min_E": 22.3,
+    "overhang_45_mm2": 281.7
+   },
+   {
+    "part": "scout_v5_node_p2",
+    "name": "cage node P2: a plain hub and 4 straight socket collars (drawn)",
+    "sha": "86c24959a8bb1447",
+    "mirrored": false,
+    "material": "pctg",
+    "density": 1.23,
+    "manifest_mass_g": 4.3,
+    "print_mass_g": 4.33,
+    "fits": true,
+    "solid_ok": true,
+    "stored_solid_ok": true,
+    "print_time_min_E": 22.3,
+    "overhang_45_mm2": 281.7
+   },
+   {
+    "part": "scout_v5_node_p3",
+    "name": "cage node P3: a plain hub and 5 straight socket collars (drawn)",
+    "sha": "9558ddd27b04eb26",
+    "mirrored": false,
+    "material": "pctg",
+    "density": 1.23,
+    "manifest_mass_g": 4.9,
+    "print_mass_g": 4.95,
+    "fits": true,
+    "solid_ok": true,
+    "stored_solid_ok": true,
+    "print_time_min_E": 25.1,
+    "overhang_45_mm2": 298.1
+   },
+   {
+    "part": "scout_v5_node_p4",
+    "name": "cage node P4: a plain hub and 5 straight socket collars (drawn)",
+    "sha": "8dfdb254d684e1a8",
+    "mirrored": false,
+    "material": "pctg",
+    "density": 1.23,
+    "manifest_mass_g": 4.9,
+    "print_mass_g": 4.95,
+    "fits": true,
+    "solid_ok": true,
+    "stored_solid_ok": true,
+    "print_time_min_E": 25.1,
+    "overhang_45_mm2": 298.1
+   },
+   {
+    "part": "scout_v5_node_p5",
+    "name": "cage node P5: a plain hub and 4 straight socket collars (drawn)",
+    "sha": "13faa1d4f6706b72",
+    "mirrored": false,
+    "material": "pctg",
+    "density": 1.23,
+    "manifest_mass_g": 4.3,
+    "print_mass_g": 4.33,
+    "fits": true,
+    "solid_ok": true,
+    "stored_solid_ok": true,
+    "print_time_min_E": 22.3,
+    "overhang_45_mm2": 281.7
+   },
+   {
+    "part": "scout_v5_node_p6",
+    "name": "cage node P6: a plain hub and 4 straight socket collars (drawn)",
+    "sha": "df69104a872f668e",
+    "mirrored": false,
+    "material": "pctg",
+    "density": 1.23,
+    "manifest_mass_g": 4.3,
+    "print_mass_g": 4.33,
+    "fits": true,
+    "solid_ok": true,
+    "stored_solid_ok": true,
+    "print_time_min_E": 22.3,
+    "overhang_45_mm2": 281.7
+   },
+   {
+    "part": "scout_v5_node_r7",
+    "name": "cage node R7: a plain hub and 5 straight socket collars (drawn)",
+    "sha": "4fca97a2299e934c",
+    "mirrored": false,
+    "material": "pctg",
+    "density": 1.23,
+    "manifest_mass_g": 4.5,
+    "print_mass_g": 4.52,
+    "fits": true,
+    "solid_ok": true,
+    "stored_solid_ok": true,
+    "print_time_min_E": 23.2,
+    "overhang_45_mm2": 304.0
+   },
+   {
+    "part": "scout_v5_node_rf",
+    "name": "cage node RF: a plain hub and 5 straight socket collars (drawn)",
+    "sha": "60c7ad3af41b8cf2",
+    "mirrored": false,
+    "material": "pctg",
+    "density": 1.23,
+    "manifest_mass_g": 3.5,
+    "print_mass_g": 3.47,
+    "fits": true,
+    "solid_ok": true,
+    "stored_solid_ok": true,
+    "print_time_min_E": 18.0,
+    "overhang_45_mm2": 244.9
+   },
+   {
+    "part": "scout_v5_node_rm",
+    "name": "cage node RM: a plain hub and 4 straight socket collars (drawn)",
+    "sha": "36bb3344f6ed0032",
+    "mirrored": false,
+    "material": "pctg",
+    "density": 1.23,
+    "manifest_mass_g": 2.3,
+    "print_mass_g": 2.27,
+    "fits": true,
+    "solid_ok": true,
+    "stored_solid_ok": true,
+    "print_time_min_E": 13.9,
+    "overhang_45_mm2": 167.2
+   },
+   {
+    "part": "scout_v5_node_rb",
+    "name": "cage node RB: a plain hub and 5 straight socket collars (drawn)",
+    "sha": "518e78f646113d50",
+    "mirrored": false,
+    "material": "pctg",
+    "density": 1.23,
+    "manifest_mass_g": 3.5,
+    "print_mass_g": 3.47,
+    "fits": true,
+    "solid_ok": true,
+    "stored_solid_ok": true,
+    "print_time_min_E": 18.0,
+    "overhang_45_mm2": 245.0
+   },
+   {
+    "part": "scout_v5_node_rs0",
+    "name": "cage node RS0: a plain hub and 7 straight socket collars (drawn)",
+    "sha": "13dae3548c074110",
+    "mirrored": false,
+    "material": "pctg",
+    "density": 1.23,
+    "manifest_mass_g": 6.6,
+    "print_mass_g": 6.64,
+    "fits": true,
+    "solid_ok": true,
+    "stored_solid_ok": true,
+    "print_time_min_E": 28.9,
+    "overhang_45_mm2": 464.0
+   },
+   {
+    "part": "scout_v5_node_rs1",
+    "name": "cage node RS1: a plain hub and 7 straight socket collars (drawn)",
+    "sha": "b840454926a814d4",
+    "mirrored": false,
+    "material": "pctg",
+    "density": 1.23,
+    "manifest_mass_g": 6.6,
+    "print_mass_g": 6.64,
+    "fits": true,
+    "solid_ok": true,
+    "stored_solid_ok": true,
+    "print_time_min_E": 28.9,
+    "overhang_45_mm2": 464.2
+   },
+   {
+    "part": "scout_v5_node_tb",
+    "name": "cage node TB: a plain hub and 8 straight socket collars (drawn)",
+    "sha": "a2d1c11c7215b5b0",
+    "mirrored": false,
+    "material": "pctg",
+    "density": 1.23,
+    "manifest_mass_g": 7.9,
+    "print_mass_g": 7.87,
+    "fits": true,
+    "solid_ok": true,
+    "stored_solid_ok": true,
+    "print_time_min_E": 37.2,
+    "overhang_45_mm2": 520.1
+   },
+   {
+    "part": "scout_v5_node_s0",
+    "name": "cage node S0: a plain hub and 8 straight socket collars (drawn)",
+    "sha": "4840b6ab4207184f",
+    "mirrored": false,
+    "material": "pctg",
+    "density": 1.23,
+    "manifest_mass_g": 7.9,
+    "print_mass_g": 7.93,
+    "fits": true,
+    "solid_ok": true,
+    "stored_solid_ok": true,
+    "print_time_min_E": 37.6,
+    "overhang_45_mm2": 596.2
+   },
+   {
+    "part": "scout_v5_node_s1",
+    "name": "cage node S1: a plain hub and 8 straight socket collars (drawn)",
+    "sha": "34014d3309351417",
+    "mirrored": false,
+    "material": "pctg",
+    "density": 1.23,
+    "manifest_mass_g": 7.9,
+    "print_mass_g": 7.93,
+    "fits": true,
+    "solid_ok": true,
+    "stored_solid_ok": true,
+    "print_time_min_E": 37.6,
+    "overhang_45_mm2": 596.2
+   },
+   {
+    "part": "scout_v5_node_w0",
+    "name": "cage node W0: a plain hub and 5 straight socket collars (drawn)",
+    "sha": "486de4cd43d12f38",
+    "mirrored": false,
+    "material": "pctg",
+    "density": 1.23,
+    "manifest_mass_g": 3.5,
+    "print_mass_g": 3.46,
+    "fits": true,
+    "solid_ok": true,
+    "stored_solid_ok": true,
+    "print_time_min_E": 19.1,
+    "overhang_45_mm2": 257.2
+   },
+   {
+    "part": "scout_v5_node_w1",
+    "name": "cage node W1: a plain hub and 5 straight socket collars (drawn)",
+    "sha": "3bd87b6762c10d84",
+    "mirrored": false,
+    "material": "pctg",
+    "density": 1.23,
+    "manifest_mass_g": 3.6,
+    "print_mass_g": 3.57,
+    "fits": true,
+    "solid_ok": true,
+    "stored_solid_ok": true,
+    "print_time_min_E": 19.5,
+    "overhang_45_mm2": 253.3
+   },
+   {
+    "part": "scout_v5_node_w2",
+    "name": "cage node W2: a plain hub and 5 straight socket collars (drawn)",
+    "sha": "2532718fe2a91dc7",
+    "mirrored": false,
+    "material": "pctg",
+    "density": 1.23,
+    "manifest_mass_g": 3.6,
+    "print_mass_g": 3.57,
+    "fits": true,
+    "solid_ok": true,
+    "stored_solid_ok": true,
+    "print_time_min_E": 19.5,
+    "overhang_45_mm2": 253.3
+   },
+   {
+    "part": "scout_v5_node_w3",
+    "name": "cage node W3: a plain hub and 5 straight socket collars (drawn)",
+    "sha": "39c61239d0854a86",
+    "mirrored": false,
+    "material": "pctg",
+    "density": 1.23,
+    "manifest_mass_g": 3.5,
+    "print_mass_g": 3.46,
+    "fits": true,
+    "solid_ok": true,
+    "stored_solid_ok": true,
+    "print_time_min_E": 19.1,
+    "overhang_45_mm2": 257.2
+   },
+   {
+    "part": "scout_v5_node_k0",
+    "name": "cage node K0: a plain hub and 6 straight socket collars (drawn)",
+    "sha": "c3a61b62fd01bbe9",
+    "mirrored": false,
+    "material": "pctg",
+    "density": 1.23,
+    "manifest_mass_g": 5.2,
+    "print_mass_g": 5.21,
+    "fits": true,
+    "solid_ok": true,
+    "stored_solid_ok": true,
+    "print_time_min_E": 25.0,
+    "overhang_45_mm2": 362.0
+   },
+   {
+    "part": "scout_v5_node_k1",
+    "name": "cage node K1: a plain hub and 5 straight socket collars (drawn)",
+    "sha": "2ea5a0a261937f3b",
+    "mirrored": false,
+    "material": "pctg",
+    "density": 1.23,
+    "manifest_mass_g": 3.9,
+    "print_mass_g": 3.86,
+    "fits": true,
+    "solid_ok": true,
+    "stored_solid_ok": true,
+    "print_time_min_E": 20.1,
+    "overhang_45_mm2": 254.7
+   },
+   {
+    "part": "scout_v5_node_k2",
+    "name": "cage node K2: a plain hub and 5 straight socket collars (drawn)",
+    "sha": "9ce6566c9678ad28",
+    "mirrored": false,
+    "material": "pctg",
+    "density": 1.23,
+    "manifest_mass_g": 3.9,
+    "print_mass_g": 3.86,
+    "fits": true,
+    "solid_ok": true,
+    "stored_solid_ok": true,
+    "print_time_min_E": 20.1,
+    "overhang_45_mm2": 254.7
+   },
+   {
+    "part": "scout_v5_node_k3",
+    "name": "cage node K3: a plain hub and 6 straight socket collars (drawn)",
+    "sha": "6c89911fd417823c",
+    "mirrored": false,
+    "material": "pctg",
+    "density": 1.23,
+    "manifest_mass_g": 5.2,
+    "print_mass_g": 5.21,
+    "fits": true,
+    "solid_ok": true,
+    "stored_solid_ok": true,
+    "print_time_min_E": 25.0,
+    "overhang_45_mm2": 361.6
+   },
+   {
+    "part": "scout_v5_node_k4",
+    "name": "cage node K4: a plain hub and 6 straight socket collars (drawn)",
+    "sha": "ff84e9a62042f0d3",
+    "mirrored": false,
+    "material": "pctg",
+    "density": 1.23,
+    "manifest_mass_g": 6.4,
+    "print_mass_g": 6.39,
+    "fits": true,
+    "solid_ok": true,
+    "stored_solid_ok": true,
+    "print_time_min_E": 29.2,
+    "overhang_45_mm2": 385.9
+   },
+   {
+    "part": "scout_v5_led_carrier_l",
+    "name": "light carrier, left: the strip's channel on the front member K4-R0 (drawn prototype, parts/scout_v5_led_carrier_l/make.py)",
+    "sha": "c3e6c8ab566497cb",
+    "mirrored": false,
+    "material": "pctg",
+    "density": 1.23,
+    "manifest_mass_g": 3.5,
+    "print_mass_g": 3.51,
+    "fits": true,
+    "solid_ok": true,
+    "stored_solid_ok": true,
+    "print_time_min_E": 20.0,
+    "overhang_45_mm2": 906.2
+   },
+   {
+    "part": "scout_v5_led_carrier_r",
+    "name": "light carrier, right: the strip's channel on the front member K4-R7 (drawn prototype, parts/scout_v5_led_carrier_r/make.py)",
+    "sha": "78c14de55151d869",
+    "mirrored": false,
+    "material": "pctg",
+    "density": 1.23,
+    "manifest_mass_g": 3.5,
+    "print_mass_g": 3.51,
+    "fits": true,
+    "solid_ok": true,
+    "stored_solid_ok": true,
+    "print_time_min_E": 20.0,
+    "overhang_45_mm2": 906.2
+   }
+  ],
+  "files": {
+   "fdcbc2e98a7740bc": {
+    "mesh": "/home/claude/sparkiscool/noxen/parts/scout_v5_chassis/part.stl",
+    "sha256": "fdcbc2e98a7740bceb2d5c4ec6c169c1628db345ed493504c5bea11c0e751f86",
+    "faces": 35252,
+    "watertight": false,
+    "volume_mm3": 102134.5,
+    "largest_face_mm2": 11757.4,
+    "largest_face_fits": true,
+    "fits": true,
+    "fits_repo_margin": true,
+    "orientation_face_mm2": 11757.4,
+    "down_normal": [
+     0.0,
+     0.0,
+     -1.0
+    ],
+    "print_extents_mm": [
+     175.0,
+     175.0,
+     15.2
+    ],
+    "bed_margin_mm": 5.0,
+    "bed_contact_mm2": 11833.1,
+    "overhang_45_mm2": 1540.1,
+    "overhang_40_mm2": 1424.3,
+    "support_volume_mm3_E": 1573.2,
+    "print_time_min_E": 438.1,
+    "cells_raw": 32215040.0,
+    "cells_oriented": 32215040.0,
+    "stored": {
+     "part_dir": "scout_v5_chassis",
+     "source": "print.json make.solid.ok",
+     "ok": true,
+     "print_sha256": "fdcbc2e98a7740bc",
+     "view_sha256": "fdcbc2e98a7740bc",
+     "print_faces": 35252,
+     "checked_file": "print/scout_v5_chassis.stl",
+     "manifest_mesh_is": "the print mesh"
+    },
+    "solid_check": {
+     "ok": true,
+     "info": {
+      "bodies_plain": 1,
+      "specks_plain": 0,
+      "bodies_eroded": 1,
+      "sealed_voids": [],
+      "inner_shells": [],
+      "necks": [],
+      "drawn_not_in_main": [],
+      "thin_walls": [],
+      "acute_edges": 20
+     },
+     "seconds": 54.9,
+     "frame": "file",
+     "est_gb": 1.29
+    }
+   },
+   "f35a1811a77a0f01": {
+    "mesh": "/home/claude/sparkiscool/noxen/parts/scout_v5_lid/part.stl",
+    "sha256": "f35a1811a77a0f0157157f5e0814092784535222c18d63141bcb774afa04a1b4",
+    "faces": 648,
+    "watertight": true,
+    "volume_mm3": 10838.0,
+    "largest_face_mm2": 5419.0,
+    "largest_face_fits": true,
+    "fits": true,
+    "fits_repo_margin": true,
+    "orientation_face_mm2": 5419.0,
+    "down_normal": [
+     0.0,
+     -0.0,
+     1.0
+    ],
+    "print_extents_mm": [
+     106.9,
+     79.8,
+     2.0
+    ],
+    "bed_margin_mm": 73.1,
+    "bed_contact_mm2": 5419.0,
+    "overhang_45_mm2": 0.0,
+    "overhang_40_mm2": 0.0,
+    "support_volume_mm3_E": 0.0,
+    "print_time_min_E": 51.2,
+    "cells_raw": 1819584.0,
+    "cells_oriented": 1819584.0,
+    "stored": {
+     "part_dir": "scout_v5_lid",
+     "source": "print.json make.solid.ok",
+     "ok": true,
+     "print_sha256": "f35a1811a77a0f01",
+     "view_sha256": "f35a1811a77a0f01",
+     "print_faces": 648,
+     "checked_file": "print/scout_v5_lid.stl",
+     "manifest_mesh_is": "the print mesh"
+    },
+    "solid_check": {
+     "ok": true,
+     "info": {
+      "bodies_plain": 1,
+      "specks_plain": 0,
+      "bodies_eroded": 1,
+      "sealed_voids": [],
+      "inner_shells": [],
+      "necks": [],
+      "drawn_not_in_main": [],
+      "thin_walls": [],
+      "acute_edges": 0
+     },
+     "seconds": 5.2,
+     "frame": "file",
+     "est_gb": 0.07
+    }
+   },
+   "ae9d8a22633aabc3": {
+    "mesh": "/home/claude/sparkiscool/noxen/parts/scout_v5_keel/part.stl",
+    "sha256": "ae9d8a22633aabc375000349cbec961c8af36339e1867e0fbb12db45dfdc79a2",
+    "faces": 36824,
+    "watertight": false,
+    "volume_mm3": 47721.9,
+    "largest_face_mm2": 3192.1,
+    "largest_face_fits": true,
+    "fits": true,
+    "fits_repo_margin": true,
+    "orientation_face_mm2": 3192.1,
+    "down_normal": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "print_extents_mm": [
+     121.9,
+     59.7,
+     44.1
+    ],
+    "bed_margin_mm": 58.1,
+    "bed_contact_mm2": 3915.2,
+    "overhang_45_mm2": 1745.1,
+    "overhang_40_mm2": 1324.7,
+    "support_volume_mm3_E": 5591.9,
+    "print_time_min_E": 228.1,
+    "cells_raw": 21639636.0,
+    "cells_oriented": 21639636.0,
+    "stored": {
+     "part_dir": "scout_v5_keel",
+     "source": "print.json make.solid.ok",
+     "ok": true,
+     "print_sha256": "ae9d8a22633aabc3",
+     "view_sha256": "ae9d8a22633aabc3",
+     "print_faces": 36824,
+     "checked_file": "print/scout_v5_keel.stl",
+     "manifest_mesh_is": "the print mesh"
+    },
+    "solid_check": {
+     "ok": true,
+     "info": {
+      "bodies_plain": 1,
+      "specks_plain": 0,
+      "bodies_eroded": 1,
+      "sealed_voids": [],
+      "inner_shells": [],
+      "necks": [],
+      "drawn_not_in_main": [],
+      "thin_walls": [],
+      "acute_edges": 5
+     },
+     "seconds": 27.5,
+     "frame": "file",
+     "est_gb": 0.87
+    }
+   },
+   "7ddeb8d334bf46ed": {
+    "mesh": "/home/claude/sparkiscool/noxen/parts/scout_v5_head_frame/part.stl",
+    "sha256": "7ddeb8d334bf46ed1ed22112c75b41544c7892a14b06f0116329a735e9539315",
+    "faces": 15550,
+    "watertight": false,
+    "volume_mm3": 15238.9,
+    "largest_face_mm2": 602.7,
+    "largest_face_fits": true,
+    "fits": true,
+    "fits_repo_margin": true,
+    "orientation_face_mm2": 602.7,
+    "down_normal": [
+     0.9848,
+     -0.0,
+     -0.1736
+    ],
+    "print_extents_mm": [
+     45.1,
+     30.4,
+     47.7
+    ],
+    "bed_margin_mm": 132.3,
+    "bed_contact_mm2": 658.1,
+    "overhang_45_mm2": 1164.9,
+    "overhang_40_mm2": 1110.3,
+    "support_volume_mm3_E": 3451.4,
+    "print_time_min_E": 83.9,
+    "cells_raw": 4898124.0,
+    "cells_oriented": 4545450.0,
+    "stored": {
+     "part_dir": "scout_v5_head_frame",
+     "source": "print.json make.solid.ok",
+     "ok": true,
+     "print_sha256": "7ddeb8d334bf46ed",
+     "view_sha256": "7ddeb8d334bf46ed",
+     "print_faces": 15550,
+     "checked_file": "print/scout_v5_head_frame.stl",
+     "manifest_mesh_is": "the print mesh"
+    },
+    "solid_check": {
+     "ok": true,
+     "info": {
+      "bodies_plain": 1,
+      "specks_plain": 0,
+      "bodies_eroded": 1,
+      "sealed_voids": [],
+      "inner_shells": [],
+      "necks": [],
+      "drawn_not_in_main": [],
+      "thin_walls": [],
+      "acute_edges": 0
+     },
+     "seconds": 5.4,
+     "frame": "file",
+     "est_gb": 0.2
+    }
+   },
+   "831eeb378b1e7f39": {
+    "mesh": "/home/claude/sparkiscool/noxen/parts/scout_v5_cradle/part.stl",
+    "sha256": "831eeb378b1e7f39d7ec8199c4ad117f733a8aa72352f66ac217b6364083985a",
+    "faces": 1224,
+    "watertight": true,
+    "volume_mm3": 8139.0,
+    "largest_face_mm2": 1110.4,
+    "largest_face_fits": true,
+    "fits": true,
+    "fits_repo_margin": true,
+    "orientation_face_mm2": 1110.4,
+    "down_normal": [
+     -0.0,
+     1.0,
+     0.0
+    ],
+    "print_extents_mm": [
+     41.3,
+     36.5,
+     41.3
+    ],
+    "bed_margin_mm": 138.7,
+    "bed_contact_mm2": 1110.4,
+    "overhang_45_mm2": 1037.7,
+    "overhang_40_mm2": 1037.7,
+    "support_volume_mm3_E": 5751.0,
+    "print_time_min_E": 63.9,
+    "cells_raw": 4335000.0,
+    "cells_oriented": 4335000.0,
+    "stored": {
+     "part_dir": "scout_v5_cradle",
+     "source": "print.json make.solid.ok",
+     "ok": true,
+     "print_sha256": "831eeb378b1e7f39",
+     "view_sha256": "831eeb378b1e7f39",
+     "print_faces": 1224,
+     "checked_file": "print/scout_v5_cradle.stl",
+     "manifest_mesh_is": "the print mesh"
+    },
+    "solid_check": {
+     "ok": true,
+     "info": {
+      "bodies_plain": 1,
+      "specks_plain": 2,
+      "bodies_eroded": 1,
+      "sealed_voids": [],
+      "inner_shells": [],
+      "necks": [],
+      "drawn_not_in_main": [],
+      "thin_walls": [],
+      "acute_edges": 2
+     },
+     "seconds": 3.2,
+     "frame": "file",
+     "est_gb": 0.17
+    }
+   },
+   "e745708dcb18d61e": {
+    "mesh": "/home/claude/sparkiscool/noxen/parts/scout_v5_node_r0/part.stl",
+    "sha256": "e745708dcb18d61eaa5f84863dba06c4a4463b57296fddf384e5519b594704bf",
+    "faces": 21102,
+    "watertight": false,
+    "volume_mm3": 3675.7,
+    "largest_face_mm2": 32.9,
+    "largest_face_fits": true,
+    "fits": true,
+    "fits_repo_margin": true,
+    "orientation_face_mm2": 32.9,
+    "down_normal": [
+     -0.2261,
+     -0.9741,
+     -0.0
+    ],
+    "print_extents_mm": [
+     24.7,
+     20.9,
+     27.7
+    ],
+    "bed_margin_mm": 152.3,
+    "bed_contact_mm2": 32.9,
+    "overhang_45_mm2": 304.0,
+    "overhang_40_mm2": 206.9,
+    "support_volume_mm3_E": 464.0,
+    "print_time_min_E": 23.2,
+    "cells_raw": 1177290.0,
+    "cells_oriented": 1042360.0,
+    "stored": {
+     "part_dir": "scout_v5_node_r0",
+     "source": "print.json make.solid.ok",
+     "ok": true,
+     "print_sha256": "e745708dcb18d61e",
+     "view_sha256": "e745708dcb18d61e",
+     "print_faces": 21102,
+     "checked_file": "print/scout_v5_node_r0.stl",
+     "manifest_mesh_is": "the print mesh"
+    },
+    "solid_check": {
+     "ok": true,
+     "info": {
+      "bodies_plain": 1,
+      "specks_plain": 0,
+      "bodies_eroded": 1,
+      "sealed_voids": [],
+      "inner_shells": [],
+      "necks": [],
+      "drawn_not_in_main": [],
+      "thin_walls": [],
+      "acute_edges": 0
+     },
+     "seconds": 3.2,
+     "frame": "file",
+     "est_gb": 0.05
+    }
+   },
+   "2fee62ea0f1fa25d": {
+    "mesh": "/home/claude/sparkiscool/noxen/parts/scout_v5_node_p1/part.stl",
+    "sha256": "2fee62ea0f1fa25d01f9b9903a12d9f238481602aa8f09dbd85ba31948d65c6a",
+    "faces": 17550,
+    "watertight": false,
+    "volume_mm3": 3516.7,
+    "largest_face_mm2": 32.9,
+    "largest_face_fits": true,
+    "fits": true,
+    "fits_repo_margin": true,
+    "orientation_face_mm2": 32.9,
+    "down_normal": [
+     0.398,
+     -0.3934,
+     -0.8287
+    ],
+    "print_extents_mm": [
+     31.3,
+     18.7,
+     23.4
+    ],
+    "bed_margin_mm": 148.7,
+    "bed_contact_mm2": 32.9,
+    "overhang_45_mm2": 281.7,
+    "overhang_40_mm2": 230.5,
+    "support_volume_mm3_E": 384.6,
+    "print_time_min_E": 22.3,
+    "cells_raw": 1052640.0,
+    "cells_oriented": 1006460.0,
+    "stored": {
+     "part_dir": "scout_v5_node_p1",
+     "source": "print.json make.solid.ok",
+     "ok": true,
+     "print_sha256": "2fee62ea0f1fa25d",
+     "view_sha256": "2fee62ea0f1fa25d",
+     "print_faces": 17550,
+     "checked_file": "print/scout_v5_node_p1.stl",
+     "manifest_mesh_is": "the print mesh"
+    },
+    "solid_check": {
+     "ok": true,
+     "info": {
+      "bodies_plain": 1,
+      "specks_plain": 1,
+      "bodies_eroded": 1,
+      "sealed_voids": [],
+      "inner_shells": [],
+      "necks": [],
+      "drawn_not_in_main": [],
+      "thin_walls": [],
+      "acute_edges": 0
+     },
+     "seconds": 2.6,
+     "frame": "file",
+     "est_gb": 0.04
+    }
+   },
+   "86c24959a8bb1447": {
+    "mesh": "/home/claude/sparkiscool/noxen/parts/scout_v5_node_p2/part.stl",
+    "sha256": "86c24959a8bb14473d287d6caefc597522ff3061bd175d0a701ac77492d4a729",
+    "faces": 17560,
+    "watertight": false,
+    "volume_mm3": 3516.7,
+    "largest_face_mm2": 32.9,
+    "largest_face_fits": true,
+    "fits": true,
+    "fits_repo_margin": true,
+    "orientation_face_mm2": 32.9,
+    "down_normal": [
+     -0.398,
+     -0.3934,
+     -0.8287
+    ],
+    "print_extents_mm": [
+     31.3,
+     18.7,
+     23.4
+    ],
+    "bed_margin_mm": 148.7,
+    "bed_contact_mm2": 32.9,
+    "overhang_45_mm2": 281.7,
+    "overhang_40_mm2": 230.7,
+    "support_volume_mm3_E": 384.6,
+    "print_time_min_E": 22.3,
+    "cells_raw": 1052640.0,
+    "cells_oriented": 1006460.0,
+    "stored": {
+     "part_dir": "scout_v5_node_p2",
+     "source": "print.json make.solid.ok",
+     "ok": true,
+     "print_sha256": "86c24959a8bb1447",
+     "view_sha256": "86c24959a8bb1447",
+     "print_faces": 17560,
+     "checked_file": "print/scout_v5_node_p2.stl",
+     "manifest_mesh_is": "the print mesh"
+    },
+    "solid_check": {
+     "ok": true,
+     "info": {
+      "bodies_plain": 1,
+      "specks_plain": 0,
+      "bodies_eroded": 1,
+      "sealed_voids": [],
+      "inner_shells": [],
+      "necks": [],
+      "drawn_not_in_main": [],
+      "thin_walls": [],
+      "acute_edges": 0
+     },
+     "seconds": 2.3,
+     "frame": "file",
+     "est_gb": 0.04
+    }
+   },
+   "9558ddd27b04eb26": {
+    "mesh": "/home/claude/sparkiscool/noxen/parts/scout_v5_node_p3/part.stl",
+    "sha256": "9558ddd27b04eb2614490be729f3b4bc7bec6204f486746d0faab4c125a241f5",
+    "faces": 21148,
+    "watertight": false,
+    "volume_mm3": 4023.0,
+    "largest_face_mm2": 32.9,
+    "largest_face_fits": true,
+    "fits": true,
+    "fits_repo_margin": true,
+    "orientation_face_mm2": 32.9,
+    "down_normal": [
+     0.0,
+     -0.9118,
+     -0.4105
+    ],
+    "print_extents_mm": [
+     22.7,
+     22.0,
+     33.3
+    ],
+    "bed_margin_mm": 146.7,
+    "bed_contact_mm2": 32.9,
+    "overhang_45_mm2": 298.1,
+    "overhang_40_mm2": 233.7,
+    "support_volume_mm3_E": 565.9,
+    "print_time_min_E": 25.1,
+    "cells_raw": 1325610.0,
+    "cells_oriented": 1206120.0,
+    "stored": {
+     "part_dir": "scout_v5_node_p3",
+     "source": "print.json make.solid.ok",
+     "ok": true,
+     "print_sha256": "9558ddd27b04eb26",
+     "view_sha256": "9558ddd27b04eb26",
+     "print_faces": 21148,
+     "checked_file": "print/scout_v5_node_p3.stl",
+     "manifest_mesh_is": "the print mesh"
+    },
+    "solid_check": {
+     "ok": true,
+     "info": {
+      "bodies_plain": 1,
+      "specks_plain": 1,
+      "bodies_eroded": 1,
+      "sealed_voids": [],
+      "inner_shells": [],
+      "necks": [],
+      "drawn_not_in_main": [],
+      "thin_walls": [],
+      "acute_edges": 0
+     },
+     "seconds": 3.4,
+     "frame": "file",
+     "est_gb": 0.05
+    }
+   },
+   "8dfdb254d684e1a8": {
+    "mesh": "/home/claude/sparkiscool/noxen/parts/scout_v5_node_p4/part.stl",
+    "sha256": "8dfdb254d684e1a86fc400892b5e2b899197252cafb72561c9beba3f771fffaa",
+    "faces": 21192,
+    "watertight": false,
+    "volume_mm3": 4023.0,
+    "largest_face_mm2": 32.9,
+    "largest_face_fits": true,
+    "fits": true,
+    "fits_repo_margin": true,
+    "orientation_face_mm2": 32.9,
+    "down_normal": [
+     0.0,
+     0.9118,
+     -0.4105
+    ],
+    "print_extents_mm": [
+     22.7,
+     22.0,
+     33.3
+    ],
+    "bed_margin_mm": 146.7,
+    "bed_contact_mm2": 32.9,
+    "overhang_45_mm2": 298.1,
+    "overhang_40_mm2": 233.7,
+    "support_volume_mm3_E": 565.9,
+    "print_time_min_E": 25.1,
+    "cells_raw": 1325610.0,
+    "cells_oriented": 1206120.0,
+    "stored": {
+     "part_dir": "scout_v5_node_p4",
+     "source": "print.json make.solid.ok",
+     "ok": true,
+     "print_sha256": "8dfdb254d684e1a8",
+     "view_sha256": "8dfdb254d684e1a8",
+     "print_faces": 21192,
+     "checked_file": "print/scout_v5_node_p4.stl",
+     "manifest_mesh_is": "the print mesh"
+    },
+    "solid_check": {
+     "ok": true,
+     "info": {
+      "bodies_plain": 1,
+      "specks_plain": 1,
+      "bodies_eroded": 1,
+      "sealed_voids": [],
+      "inner_shells": [],
+      "necks": [],
+      "drawn_not_in_main": [],
+      "thin_walls": [],
+      "acute_edges": 0
+     },
+     "seconds": 3.1,
+     "frame": "file",
+     "est_gb": 0.05
+    }
+   },
+   "13faa1d4f6706b72": {
+    "mesh": "/home/claude/sparkiscool/noxen/parts/scout_v5_node_p5/part.stl",
+    "sha256": "13faa1d4f6706b72cd15f59950e472346ddc5e081f2dd745e80d6a583b2f5872",
+    "faces": 17584,
+    "watertight": false,
+    "volume_mm3": 3516.7,
+    "largest_face_mm2": 32.9,
+    "largest_face_fits": true,
+    "fits": true,
+    "fits_repo_margin": true,
+    "orientation_face_mm2": 32.9,
+    "down_normal": [
+     -0.398,
+     0.3935,
+     -0.8287
+    ],
+    "print_extents_mm": [
+     31.3,
+     18.7,
+     23.4
+    ],
+    "bed_margin_mm": 148.7,
+    "bed_contact_mm2": 32.9,
+    "overhang_45_mm2": 281.7,
+    "overhang_40_mm2": 230.5,
+    "support_volume_mm3_E": 384.6,
+    "print_time_min_E": 22.3,
+    "cells_raw": 1052640.0,
+    "cells_oriented": 1006460.0,
+    "stored": {
+     "part_dir": "scout_v5_node_p5",
+     "source": "print.json make.solid.ok",
+     "ok": true,
+     "print_sha256": "13faa1d4f6706b72",
+     "view_sha256": "13faa1d4f6706b72",
+     "print_faces": 17584,
+     "checked_file": "print/scout_v5_node_p5.stl",
+     "manifest_mesh_is": "the print mesh"
+    },
+    "solid_check": {
+     "ok": true,
+     "info": {
+      "bodies_plain": 1,
+      "specks_plain": 0,
+      "bodies_eroded": 1,
+      "sealed_voids": [],
+      "inner_shells": [],
+      "necks": [],
+      "drawn_not_in_main": [],
+      "thin_walls": [],
+      "acute_edges": 0
+     },
+     "seconds": 2.2,
+     "frame": "file",
+     "est_gb": 0.04
+    }
+   },
+   "df69104a872f668e": {
+    "mesh": "/home/claude/sparkiscool/noxen/parts/scout_v5_node_p6/part.stl",
+    "sha256": "df69104a872f668e08f8e43c37416717cc448ffc4cf110312efdfa52b223a36d",
+    "faces": 17548,
+    "watertight": false,
+    "volume_mm3": 3516.7,
+    "largest_face_mm2": 32.9,
+    "largest_face_fits": true,
+    "fits": true,
+    "fits_repo_margin": true,
+    "orientation_face_mm2": 32.9,
+    "down_normal": [
+     0.398,
+     0.3934,
+     -0.8287
+    ],
+    "print_extents_mm": [
+     31.3,
+     18.7,
+     23.4
+    ],
+    "bed_margin_mm": 148.7,
+    "bed_contact_mm2": 32.9,
+    "overhang_45_mm2": 281.7,
+    "overhang_40_mm2": 230.5,
+    "support_volume_mm3_E": 384.6,
+    "print_time_min_E": 22.3,
+    "cells_raw": 1052640.0,
+    "cells_oriented": 1006460.0,
+    "stored": {
+     "part_dir": "scout_v5_node_p6",
+     "source": "print.json make.solid.ok",
+     "ok": true,
+     "print_sha256": "df69104a872f668e",
+     "view_sha256": "df69104a872f668e",
+     "print_faces": 17548,
+     "checked_file": "print/scout_v5_node_p6.stl",
+     "manifest_mesh_is": "the print mesh"
+    },
+    "solid_check": {
+     "ok": true,
+     "info": {
+      "bodies_plain": 1,
+      "specks_plain": 1,
+      "bodies_eroded": 1,
+      "sealed_voids": [],
+      "inner_shells": [],
+      "necks": [],
+      "drawn_not_in_main": [],
+      "thin_walls": [],
+      "acute_edges": 0
+     },
+     "seconds": 2.4,
+     "frame": "file",
+     "est_gb": 0.04
+    }
+   },
+   "4fca97a2299e934c": {
+    "mesh": "/home/claude/sparkiscool/noxen/parts/scout_v5_node_r7/part.stl",
+    "sha256": "4fca97a2299e934c87b3dc311ef646918b5416c19887572a81b5661eea70f7ea",
+    "faces": 21244,
+    "watertight": false,
+    "volume_mm3": 3675.7,
+    "largest_face_mm2": 32.9,
+    "largest_face_fits": true,
+    "fits": true,
+    "fits_repo_margin": true,
+    "orientation_face_mm2": 32.9,
+    "down_normal": [
+     -0.2261,
+     0.9741,
+     0.0
+    ],
+    "print_extents_mm": [
+     24.7,
+     20.9,
+     27.7
+    ],
+    "bed_margin_mm": 152.3,
+    "bed_contact_mm2": 32.9,
+    "overhang_45_mm2": 304.0,
+    "overhang_40_mm2": 206.9,
+    "support_volume_mm3_E": 464.0,
+    "print_time_min_E": 23.2,
+    "cells_raw": 1177290.0,
+    "cells_oriented": 1042360.0,
+    "stored": {
+     "part_dir": "scout_v5_node_r7",
+     "source": "print.json make.solid.ok",
+     "ok": true,
+     "print_sha256": "4fca97a2299e934c",
+     "view_sha256": "4fca97a2299e934c",
+     "print_faces": 21244,
+     "checked_file": "print/scout_v5_node_r7.stl",
+     "manifest_mesh_is": "the print mesh"
+    },
+    "solid_check": {
+     "ok": true,
+     "info": {
+      "bodies_plain": 1,
+      "specks_plain": 0,
+      "bodies_eroded": 1,
+      "sealed_voids": [],
+      "inner_shells": [],
+      "necks": [],
+      "drawn_not_in_main": [],
+      "thin_walls": [],
+      "acute_edges": 0
+     },
+     "seconds": 2.6,
+     "frame": "file",
+     "est_gb": 0.05
+    }
+   },
+   "60c7ad3af41b8cf2": {
+    "mesh": "/home/claude/sparkiscool/noxen/parts/scout_v5_node_rf/part.stl",
+    "sha256": "60c7ad3af41b8cf255d2ca323b090747bf863217732be27bfa3153614be68a0a",
+    "faces": 16112,
+    "watertight": false,
+    "volume_mm3": 2820.4,
+    "largest_face_mm2": 167.3,
+    "largest_face_fits": true,
+    "fits": true,
+    "fits_repo_margin": true,
+    "orientation_face_mm2": 167.3,
+    "down_normal": [
+     0.0,
+     0.0,
+     -1.0
+    ],
+    "print_extents_mm": [
+     27.2,
+     22.3,
+     8.3
+    ],
+    "bed_margin_mm": 152.8,
+    "bed_contact_mm2": 167.3,
+    "overhang_45_mm2": 244.9,
+    "overhang_40_mm2": 187.4,
+    "support_volume_mm3_E": 62.4,
+    "print_time_min_E": 18.0,
+    "cells_raw": 403636.0,
+    "cells_oriented": 403636.0,
+    "stored": {
+     "part_dir": "scout_v5_node_rf",
+     "source": "print.json make.solid.ok",
+     "ok": true,
+     "print_sha256": "60c7ad3af41b8cf2",
+     "view_sha256": "60c7ad3af41b8cf2",
+     "print_faces": 16112,
+     "checked_file": "print/scout_v5_node_rf.stl",
+     "manifest_mesh_is": "the print mesh"
+    },
+    "solid_check": {
+     "ok": true,
+     "info": {
+      "bodies_plain": 1,
+      "specks_plain": 0,
+      "bodies_eroded": 1,
+      "sealed_voids": [],
+      "inner_shells": [],
+      "necks": [],
+      "drawn_not_in_main": [],
+      "thin_walls": [],
+      "acute_edges": 0
+     },
+     "seconds": 1.7,
+     "frame": "file",
+     "est_gb": 0.02
+    }
+   },
+   "36bb3344f6ed0032": {
+    "mesh": "/home/claude/sparkiscool/noxen/parts/scout_v5_node_rm/part.stl",
+    "sha256": "36bb3344f6ed0032faf37337c2fe15be078f4ddd534897bccfdc7e7781972f55",
+    "faces": 10448,
+    "watertight": false,
+    "volume_mm3": 1846.8,
+    "largest_face_mm2": 120.7,
+    "largest_face_fits": true,
+    "fits": true,
+    "fits_repo_margin": true,
+    "orientation_face_mm2": 120.7,
+    "down_normal": [
+     0.0,
+     0.0,
+     -1.0
+    ],
+    "print_extents_mm": [
+     22.1,
+     22.1,
+     8.3
+    ],
+    "bed_margin_mm": 157.9,
+    "bed_contact_mm2": 120.7,
+    "overhang_45_mm2": 167.2,
+    "overhang_40_mm2": 123.7,
+    "support_volume_mm3_E": 49.5,
+    "print_time_min_E": 13.9,
+    "cells_raw": 350208.0,
+    "cells_oriented": 328662.0,
+    "stored": {
+     "part_dir": "scout_v5_node_rm",
+     "source": "print.json make.solid.ok",
+     "ok": true,
+     "print_sha256": "36bb3344f6ed0032",
+     "view_sha256": "36bb3344f6ed0032",
+     "print_faces": 10448,
+     "checked_file": "print/scout_v5_node_rm.stl",
+     "manifest_mesh_is": "the print mesh"
+    },
+    "solid_check": {
+     "ok": true,
+     "info": {
+      "bodies_plain": 1,
+      "specks_plain": 0,
+      "bodies_eroded": 1,
+      "sealed_voids": [],
+      "inner_shells": [],
+      "necks": [],
+      "drawn_not_in_main": [],
+      "thin_walls": [],
+      "acute_edges": 0
+     },
+     "seconds": 1.2,
+     "frame": "file",
+     "est_gb": 0.01
+    }
+   },
+   "518e78f646113d50": {
+    "mesh": "/home/claude/sparkiscool/noxen/parts/scout_v5_node_rb/part.stl",
+    "sha256": "518e78f646113d50954501a0efa248e7100cfe31a358cdf3cff233703c4fd04e",
+    "faces": 16170,
+    "watertight": false,
+    "volume_mm3": 2820.4,
+    "largest_face_mm2": 167.3,
+    "largest_face_fits": true,
+    "fits": true,
+    "fits_repo_margin": true,
+    "orientation_face_mm2": 167.3,
+    "down_normal": [
+     0.0,
+     0.0,
+     -1.0
+    ],
+    "print_extents_mm": [
+     27.2,
+     22.3,
+     8.3
+    ],
+    "bed_margin_mm": 152.8,
+    "bed_contact_mm2": 167.3,
+    "overhang_45_mm2": 245.0,
+    "overhang_40_mm2": 187.4,
+    "support_volume_mm3_E": 62.4,
+    "print_time_min_E": 18.0,
+    "cells_raw": 403636.0,
+    "cells_oriented": 403636.0,
+    "stored": {
+     "part_dir": "scout_v5_node_rb",
+     "source": "print.json make.solid.ok",
+     "ok": true,
+     "print_sha256": "518e78f646113d50",
+     "view_sha256": "518e78f646113d50",
+     "print_faces": 16170,
+     "checked_file": "print/scout_v5_node_rb.stl",
+     "manifest_mesh_is": "the print mesh"
+    },
+    "solid_check": {
+     "ok": true,
+     "info": {
+      "bodies_plain": 1,
+      "specks_plain": 0,
+      "bodies_eroded": 1,
+      "sealed_voids": [],
+      "inner_shells": [],
+      "necks": [],
+      "drawn_not_in_main": [],
+      "thin_walls": [],
+      "acute_edges": 0
+     },
+     "seconds": 1.7,
+     "frame": "file",
+     "est_gb": 0.02
+    }
+   },
+   "13dae3548c074110": {
+    "mesh": "/home/claude/sparkiscool/noxen/parts/scout_v5_node_rs0/part.stl",
+    "sha256": "13dae3548c07411019968f38ff3e056ac77a01387a74912db1ad7f3411afbf0f",
+    "faces": 22564,
+    "watertight": false,
+    "volume_mm3": 5400.5,
+    "largest_face_mm2": 260.0,
+    "largest_face_fits": true,
+    "fits": true,
+    "fits_repo_margin": true,
+    "orientation_face_mm2": 260.0,
+    "down_normal": [
+     0.0,
+     0.0,
+     -1.0
+    ],
+    "print_extents_mm": [
+     47.7,
+     24.4,
+     8.3
+    ],
+    "bed_margin_mm": 132.3,
+    "bed_contact_mm2": 260.0,
+    "overhang_45_mm2": 464.0,
+    "overhang_40_mm2": 369.0,
+    "support_volume_mm3_E": 97.0,
+    "print_time_min_E": 28.9,
+    "cells_raw": 755820.0,
+    "cells_oriented": 755820.0,
+    "stored": {
+     "part_dir": "scout_v5_node_rs0",
+     "source": "print.json make.solid.ok",
+     "ok": true,
+     "print_sha256": "13dae3548c074110",
+     "view_sha256": "13dae3548c074110",
+     "print_faces": 22564,
+     "checked_file": "print/scout_v5_node_rs0.stl",
+     "manifest_mesh_is": "the print mesh"
+    },
+    "solid_check": {
+     "ok": true,
+     "info": {
+      "bodies_plain": 1,
+      "specks_plain": 0,
+      "bodies_eroded": 1,
+      "sealed_voids": [],
+      "inner_shells": [],
+      "necks": [],
+      "drawn_not_in_main": [],
+      "thin_walls": [],
+      "acute_edges": 0
+     },
+     "seconds": 2.9,
+     "frame": "file",
+     "est_gb": 0.03
+    }
+   },
+   "b840454926a814d4": {
+    "mesh": "/home/claude/sparkiscool/noxen/parts/scout_v5_node_rs1/part.stl",
+    "sha256": "b840454926a814d4d3f6db7a7817fcea5717e4f761d15b816879c49f0fa94b73",
+    "faces": 22616,
+    "watertight": false,
+    "volume_mm3": 5400.5,
+    "largest_face_mm2": 260.0,
+    "largest_face_fits": true,
+    "fits": true,
+    "fits_repo_margin": true,
+    "orientation_face_mm2": 260.0,
+    "down_normal": [
+     0.0,
+     -0.0,
+     -1.0
+    ],
+    "print_extents_mm": [
+     47.7,
+     24.4,
+     8.3
+    ],
+    "bed_margin_mm": 132.3,
+    "bed_contact_mm2": 260.0,
+    "overhang_45_mm2": 464.2,
+    "overhang_40_mm2": 369.0,
+    "support_volume_mm3_E": 97.1,
+    "print_time_min_E": 28.9,
+    "cells_raw": 755820.0,
+    "cells_oriented": 755820.0,
+    "stored": {
+     "part_dir": "scout_v5_node_rs1",
+     "source": "print.json make.solid.ok",
+     "ok": true,
+     "print_sha256": "b840454926a814d4",
+     "view_sha256": "b840454926a814d4",
+     "print_faces": 22616,
+     "checked_file": "print/scout_v5_node_rs1.stl",
+     "manifest_mesh_is": "the print mesh"
+    },
+    "solid_check": {
+     "ok": true,
+     "info": {
+      "bodies_plain": 1,
+      "specks_plain": 0,
+      "bodies_eroded": 1,
+      "sealed_voids": [],
+      "inner_shells": [],
+      "necks": [],
+      "drawn_not_in_main": [],
+      "thin_walls": [],
+      "acute_edges": 0
+     },
+     "seconds": 2.8,
+     "frame": "file",
+     "est_gb": 0.03
+    }
+   },
+   "a2d1c11c7215b5b0": {
+    "mesh": "/home/claude/sparkiscool/noxen/parts/scout_v5_node_tb/part.stl",
+    "sha256": "a2d1c11c7215b5b0fb915a550080843b43d5fcc5aa5eb2f9e52a174044232e16",
+    "faces": 33898,
+    "watertight": false,
+    "volume_mm3": 6394.8,
+    "largest_face_mm2": 32.9,
+    "largest_face_fits": true,
+    "fits": true,
+    "fits_repo_margin": true,
+    "orientation_face_mm2": 32.9,
+    "down_normal": [
+     0.0,
+     -0.9118,
+     0.4105
+    ],
+    "print_extents_mm": [
+     28.8,
+     28.2,
+     39.8
+    ],
+    "bed_margin_mm": 140.2,
+    "bed_contact_mm2": 32.9,
+    "overhang_45_mm2": 520.1,
+    "overhang_40_mm2": 398.7,
+    "support_volume_mm3_E": 1085.6,
+    "print_time_min_E": 37.2,
+    "cells_raw": 1859256.0,
+    "cells_oriented": 2302560.0,
+    "stored": {
+     "part_dir": "scout_v5_node_tb",
+     "source": "print.json make.solid.ok",
+     "ok": true,
+     "print_sha256": "a2d1c11c7215b5b0",
+     "view_sha256": "a2d1c11c7215b5b0",
+     "print_faces": 33898,
+     "checked_file": "print/scout_v5_node_tb.stl",
+     "manifest_mesh_is": "the print mesh"
+    },
+    "solid_check": {
+     "ok": true,
+     "info": {
+      "bodies_plain": 1,
+      "specks_plain": 1,
+      "bodies_eroded": 1,
+      "sealed_voids": [],
+      "inner_shells": [],
+      "necks": [],
+      "drawn_not_in_main": [],
+      "thin_walls": [],
+      "acute_edges": 0
+     },
+     "seconds": 4.6,
+     "frame": "file",
+     "est_gb": 0.07
+    }
+   },
+   "4840b6ab4207184f": {
+    "mesh": "/home/claude/sparkiscool/noxen/parts/scout_v5_node_s0/part.stl",
+    "sha256": "4840b6ab4207184f3f795da21b9ca9c6f2e734c60820e459ded152c478e3efeb",
+    "faces": 33018,
+    "watertight": false,
+    "volume_mm3": 6444.1,
+    "largest_face_mm2": 32.9,
+    "largest_face_fits": true,
+    "fits": true,
+    "fits_repo_margin": true,
+    "orientation_face_mm2": 32.9,
+    "down_normal": [
+     0.015,
+     -0.9965,
+     0.0826
+    ],
+    "print_extents_mm": [
+     40.8,
+     24.1,
+     31.0
+    ],
+    "bed_margin_mm": 139.2,
+    "bed_contact_mm2": 32.9,
+    "overhang_45_mm2": 596.2,
+    "overhang_40_mm2": 535.9,
+    "support_volume_mm3_E": 1143.3,
+    "print_time_min_E": 37.6,
+    "cells_raw": 2074800.0,
+    "cells_oriented": 2171904.0,
+    "stored": {
+     "part_dir": "scout_v5_node_s0",
+     "source": "print.json make.solid.ok",
+     "ok": true,
+     "print_sha256": "4840b6ab4207184f",
+     "view_sha256": "4840b6ab4207184f",
+     "print_faces": 33018,
+     "checked_file": "print/scout_v5_node_s0.stl",
+     "manifest_mesh_is": "the print mesh"
+    },
+    "solid_check": {
+     "ok": true,
+     "info": {
+      "bodies_plain": 1,
+      "specks_plain": 1,
+      "bodies_eroded": 1,
+      "sealed_voids": [],
+      "inner_shells": [],
+      "necks": [],
+      "drawn_not_in_main": [],
+      "thin_walls": [],
+      "acute_edges": 0
+     },
+     "seconds": 3.8,
+     "frame": "file",
+     "est_gb": 0.08
+    }
+   },
+   "34014d3309351417": {
+    "mesh": "/home/claude/sparkiscool/noxen/parts/scout_v5_node_s1/part.stl",
+    "sha256": "34014d33093514176e4623ef0126f51d63e2c9ade0acac5d3db7a41655935f67",
+    "faces": 33222,
+    "watertight": false,
+    "volume_mm3": 6444.1,
+    "largest_face_mm2": 32.9,
+    "largest_face_fits": true,
+    "fits": true,
+    "fits_repo_margin": true,
+    "orientation_face_mm2": 32.9,
+    "down_normal": [
+     0.015,
+     0.9965,
+     0.0827
+    ],
+    "print_extents_mm": [
+     40.8,
+     24.1,
+     31.0
+    ],
+    "bed_margin_mm": 139.2,
+    "bed_contact_mm2": 32.9,
+    "overhang_45_mm2": 596.2,
+    "overhang_40_mm2": 535.9,
+    "support_volume_mm3_E": 1143.3,
+    "print_time_min_E": 37.6,
+    "cells_raw": 2074800.0,
+    "cells_oriented": 2171904.0,
+    "stored": {
+     "part_dir": "scout_v5_node_s1",
+     "source": "print.json make.solid.ok",
+     "ok": true,
+     "print_sha256": "34014d3309351417",
+     "view_sha256": "34014d3309351417",
+     "print_faces": 33222,
+     "checked_file": "print/scout_v5_node_s1.stl",
+     "manifest_mesh_is": "the print mesh"
+    },
+    "solid_check": {
+     "ok": true,
+     "info": {
+      "bodies_plain": 1,
+      "specks_plain": 2,
+      "bodies_eroded": 1,
+      "sealed_voids": [],
+      "inner_shells": [],
+      "necks": [],
+      "drawn_not_in_main": [],
+      "thin_walls": [],
+      "acute_edges": 0
+     },
+     "seconds": 4.1,
+     "frame": "file",
+     "est_gb": 0.08
+    }
+   },
+   "486de4cd43d12f38": {
+    "mesh": "/home/claude/sparkiscool/noxen/parts/scout_v5_node_w0/part.stl",
+    "sha256": "486de4cd43d12f3833d30486588e152c42048f3b2066d3aecf338e6dc174adac",
+    "faces": 22210,
+    "watertight": false,
+    "volume_mm3": 2812.7,
+    "largest_face_mm2": 32.9,
+    "largest_face_fits": true,
+    "fits": true,
+    "fits_repo_margin": true,
+    "orientation_face_mm2": 32.9,
+    "down_normal": [
+     -0.9844,
+     0.1759,
+     0.0075
+    ],
+    "print_extents_mm": [
+     23.7,
+     19.8,
+     22.8
+    ],
+    "bed_margin_mm": 156.3,
+    "bed_contact_mm2": 32.9,
+    "overhang_45_mm2": 257.2,
+    "overhang_40_mm2": 206.7,
+    "support_volume_mm3_E": 340.8,
+    "print_time_min_E": 19.1,
+    "cells_raw": 837045.0,
+    "cells_oriented": 798336.0,
+    "stored": {
+     "part_dir": "scout_v5_node_w0",
+     "source": "print.json make.solid.ok",
+     "ok": true,
+     "print_sha256": "486de4cd43d12f38",
+     "view_sha256": "486de4cd43d12f38",
+     "print_faces": 22210,
+     "checked_file": "print/scout_v5_node_w0.stl",
+     "manifest_mesh_is": "the print mesh"
+    },
+    "solid_check": {
+     "ok": true,
+     "info": {
+      "bodies_plain": 1,
+      "specks_plain": 0,
+      "bodies_eroded": 1,
+      "sealed_voids": [],
+      "inner_shells": [],
+      "necks": [],
+      "drawn_not_in_main": [],
+      "thin_walls": [],
+      "acute_edges": 0
+     },
+     "seconds": 2.4,
+     "frame": "file",
+     "est_gb": 0.03
+    }
+   },
+   "3bd87b6762c10d84": {
+    "mesh": "/home/claude/sparkiscool/noxen/parts/scout_v5_node_w1/part.stl",
+    "sha256": "3bd87b6762c10d84444b72c5b5141bfe6202e8b6551d744697fe335b0df78968",
+    "faces": 21994,
+    "watertight": false,
+    "volume_mm3": 2903.7,
+    "largest_face_mm2": 32.9,
+    "largest_face_fits": true,
+    "fits": true,
+    "fits_repo_margin": true,
+    "orientation_face_mm2": 32.9,
+    "down_normal": [
+     0.9844,
+     0.1759,
+     0.0075
+    ],
+    "print_extents_mm": [
+     21.6,
+     21.2,
+     23.1
+    ],
+    "bed_margin_mm": 156.9,
+    "bed_contact_mm2": 32.9,
+    "overhang_45_mm2": 253.3,
+    "overhang_40_mm2": 206.6,
+    "support_volume_mm3_E": 329.9,
+    "print_time_min_E": 19.5,
+    "cells_raw": 803136.0,
+    "cells_oriented": 785603.0,
+    "stored": {
+     "part_dir": "scout_v5_node_w1",
+     "source": "print.json make.solid.ok",
+     "ok": true,
+     "print_sha256": "3bd87b6762c10d84",
+     "view_sha256": "3bd87b6762c10d84",
+     "print_faces": 21994,
+     "checked_file": "print/scout_v5_node_w1.stl",
+     "manifest_mesh_is": "the print mesh"
+    },
+    "solid_check": {
+     "ok": true,
+     "info": {
+      "bodies_plain": 1,
+      "specks_plain": 1,
+      "bodies_eroded": 1,
+      "sealed_voids": [],
+      "inner_shells": [],
+      "necks": [],
+      "drawn_not_in_main": [],
+      "thin_walls": [],
+      "acute_edges": 0
+     },
+     "seconds": 2.4,
+     "frame": "file",
+     "est_gb": 0.03
+    }
+   },
+   "2532718fe2a91dc7": {
+    "mesh": "/home/claude/sparkiscool/noxen/parts/scout_v5_node_w2/part.stl",
+    "sha256": "2532718fe2a91dc718c3438124f96df9a30c29df236e6c388452a35b750a0b58",
+    "faces": 22232,
+    "watertight": false,
+    "volume_mm3": 2903.7,
+    "largest_face_mm2": 32.9,
+    "largest_face_fits": true,
+    "fits": true,
+    "fits_repo_margin": true,
+    "orientation_face_mm2": 32.9,
+    "down_normal": [
+     0.9844,
+     -0.1759,
+     0.0075
+    ],
+    "print_extents_mm": [
+     21.6,
+     21.2,
+     23.1
+    ],
+    "bed_margin_mm": 156.9,
+    "bed_contact_mm2": 32.9,
+    "overhang_45_mm2": 253.3,
+    "overhang_40_mm2": 206.6,
+    "support_volume_mm3_E": 329.9,
+    "print_time_min_E": 19.5,
+    "cells_raw": 803136.0,
+    "cells_oriented": 785603.0,
+    "stored": {
+     "part_dir": "scout_v5_node_w2",
+     "source": "print.json make.solid.ok",
+     "ok": true,
+     "print_sha256": "2532718fe2a91dc7",
+     "view_sha256": "2532718fe2a91dc7",
+     "print_faces": 22232,
+     "checked_file": "print/scout_v5_node_w2.stl",
+     "manifest_mesh_is": "the print mesh"
+    },
+    "solid_check": {
+     "ok": true,
+     "info": {
+      "bodies_plain": 1,
+      "specks_plain": 0,
+      "bodies_eroded": 1,
+      "sealed_voids": [],
+      "inner_shells": [],
+      "necks": [],
+      "drawn_not_in_main": [],
+      "thin_walls": [],
+      "acute_edges": 0
+     },
+     "seconds": 2.2,
+     "frame": "file",
+     "est_gb": 0.03
+    }
+   },
+   "39c61239d0854a86": {
+    "mesh": "/home/claude/sparkiscool/noxen/parts/scout_v5_node_w3/part.stl",
+    "sha256": "39c61239d0854a861b16a2b0dbab09a6b3b5d28798f6fcc561b6b47b2772ca9f",
+    "faces": 22260,
+    "watertight": false,
+    "volume_mm3": 2812.7,
+    "largest_face_mm2": 32.9,
+    "largest_face_fits": true,
+    "fits": true,
+    "fits_repo_margin": true,
+    "orientation_face_mm2": 32.9,
+    "down_normal": [
+     -0.9844,
+     -0.1759,
+     0.0075
+    ],
+    "print_extents_mm": [
+     23.7,
+     19.8,
+     22.8
+    ],
+    "bed_margin_mm": 156.3,
+    "bed_contact_mm2": 32.9,
+    "overhang_45_mm2": 257.2,
+    "overhang_40_mm2": 206.7,
+    "support_volume_mm3_E": 340.8,
+    "print_time_min_E": 19.1,
+    "cells_raw": 837045.0,
+    "cells_oriented": 798336.0,
+    "stored": {
+     "part_dir": "scout_v5_node_w3",
+     "source": "print.json make.solid.ok",
+     "ok": true,
+     "print_sha256": "39c61239d0854a86",
+     "view_sha256": "39c61239d0854a86",
+     "print_faces": 22260,
+     "checked_file": "print/scout_v5_node_w3.stl",
+     "manifest_mesh_is": "the print mesh"
+    },
+    "solid_check": {
+     "ok": true,
+     "info": {
+      "bodies_plain": 1,
+      "specks_plain": 0,
+      "bodies_eroded": 1,
+      "sealed_voids": [],
+      "inner_shells": [],
+      "necks": [],
+      "drawn_not_in_main": [],
+      "thin_walls": [],
+      "acute_edges": 0
+     },
+     "seconds": 2.0,
+     "frame": "file",
+     "est_gb": 0.03
+    }
+   },
+   "c3a61b62fd01bbe9": {
+    "mesh": "/home/claude/sparkiscool/noxen/parts/scout_v5_node_k0/part.stl",
+    "sha256": "c3a61b62fd01bbe9a9e0d4f720a90ade7adebab4956ba232208ce056645d5340",
+    "faces": 25058,
+    "watertight": false,
+    "volume_mm3": 4236.0,
+    "largest_face_mm2": 200.9,
+    "largest_face_fits": true,
+    "fits": true,
+    "fits_repo_margin": true,
+    "orientation_face_mm2": 200.9,
+    "down_normal": [
+     0.0,
+     0.0,
+     -1.0
+    ],
+    "print_extents_mm": [
+     29.6,
+     29.1,
+     22.3
+    ],
+    "bed_margin_mm": 150.4,
+    "bed_contact_mm2": 200.9,
+    "overhang_45_mm2": 362.0,
+    "overhang_40_mm2": 302.8,
+    "support_volume_mm3_E": 329.5,
+    "print_time_min_E": 25.0,
+    "cells_raw": 1476552.0,
+    "cells_oriented": 1399002.0,
+    "stored": {
+     "part_dir": "scout_v5_node_k0",
+     "source": "print.json make.solid.ok",
+     "ok": true,
+     "print_sha256": "c3a61b62fd01bbe9",
+     "view_sha256": "c3a61b62fd01bbe9",
+     "print_faces": 25058,
+     "checked_file": "print/scout_v5_node_k0.stl",
+     "manifest_mesh_is": "the print mesh"
+    },
+    "solid_check": {
+     "ok": true,
+     "info": {
+      "bodies_plain": 1,
+      "specks_plain": 0,
+      "bodies_eroded": 1,
+      "sealed_voids": [],
+      "inner_shells": [],
+      "necks": [],
+      "drawn_not_in_main": [],
+      "thin_walls": [],
+      "acute_edges": 0
+     },
+     "seconds": 3.2,
+     "frame": "file",
+     "est_gb": 0.06
+    }
+   },
+   "2ea5a0a261937f3b": {
+    "mesh": "/home/claude/sparkiscool/noxen/parts/scout_v5_node_k1/part.stl",
+    "sha256": "2ea5a0a261937f3bfd7901a9b397509d9b1a1359617a4f75401fe9ecb3f78c82",
+    "faces": 20632,
+    "watertight": false,
+    "volume_mm3": 3136.0,
+    "largest_face_mm2": 200.9,
+    "largest_face_fits": true,
+    "fits": true,
+    "fits_repo_margin": true,
+    "orientation_face_mm2": 200.9,
+    "down_normal": [
+     0.0,
+     0.0,
+     -1.0
+    ],
+    "print_extents_mm": [
+     26.2,
+     23.7,
+     20.1
+    ],
+    "bed_margin_mm": 153.8,
+    "bed_contact_mm2": 200.9,
+    "overhang_45_mm2": 254.7,
+    "overhang_40_mm2": 226.1,
+    "support_volume_mm3_E": 244.4,
+    "print_time_min_E": 20.1,
+    "cells_raw": 936360.0,
+    "cells_oriented": 917235.0,
+    "stored": {
+     "part_dir": "scout_v5_node_k1",
+     "source": "print.json make.solid.ok",
+     "ok": true,
+     "print_sha256": "2ea5a0a261937f3b",
+     "view_sha256": "2ea5a0a261937f3b",
+     "print_faces": 20632,
+     "checked_file": "print/scout_v5_node_k1.stl",
+     "manifest_mesh_is": "the print mesh"
+    },
+    "solid_check": {
+     "ok": true,
+     "info": {
+      "bodies_plain": 1,
+      "specks_plain": 0,
+      "bodies_eroded": 1,
+      "sealed_voids": [],
+      "inner_shells": [],
+      "necks": [],
+      "drawn_not_in_main": [],
+      "thin_walls": [],
+      "acute_edges": 0
+     },
+     "seconds": 2.7,
+     "frame": "file",
+     "est_gb": 0.04
+    }
+   },
+   "9ce6566c9678ad28": {
+    "mesh": "/home/claude/sparkiscool/noxen/parts/scout_v5_node_k2/part.stl",
+    "sha256": "9ce6566c9678ad2864b06dc6b4f0af602799bf8b1931e942c526052c36631a76",
+    "faces": 20682,
+    "watertight": false,
+    "volume_mm3": 3136.0,
+    "largest_face_mm2": 200.9,
+    "largest_face_fits": true,
+    "fits": true,
+    "fits_repo_margin": true,
+    "orientation_face_mm2": 200.9,
+    "down_normal": [
+     0.0,
+     0.0,
+     -1.0
+    ],
+    "print_extents_mm": [
+     26.2,
+     23.7,
+     20.1
+    ],
+    "bed_margin_mm": 153.8,
+    "bed_contact_mm2": 200.9,
+    "overhang_45_mm2": 254.7,
+    "overhang_40_mm2": 226.1,
+    "support_volume_mm3_E": 244.4,
+    "print_time_min_E": 20.1,
+    "cells_raw": 936360.0,
+    "cells_oriented": 917235.0,
+    "stored": {
+     "part_dir": "scout_v5_node_k2",
+     "source": "print.json make.solid.ok",
+     "ok": true,
+     "print_sha256": "9ce6566c9678ad28",
+     "view_sha256": "9ce6566c9678ad28",
+     "print_faces": 20682,
+     "checked_file": "print/scout_v5_node_k2.stl",
+     "manifest_mesh_is": "the print mesh"
+    },
+    "solid_check": {
+     "ok": true,
+     "info": {
+      "bodies_plain": 1,
+      "specks_plain": 0,
+      "bodies_eroded": 1,
+      "sealed_voids": [],
+      "inner_shells": [],
+      "necks": [],
+      "drawn_not_in_main": [],
+      "thin_walls": [],
+      "acute_edges": 0
+     },
+     "seconds": 2.4,
+     "frame": "file",
+     "est_gb": 0.04
+    }
+   },
+   "6c89911fd417823c": {
+    "mesh": "/home/claude/sparkiscool/noxen/parts/scout_v5_node_k3/part.stl",
+    "sha256": "6c89911fd417823c181e75d2510ec3ab5c1dec71a02d490f4c1f104e2991e288",
+    "faces": 25286,
+    "watertight": false,
+    "volume_mm3": 4236.0,
+    "largest_face_mm2": 200.9,
+    "largest_face_fits": true,
+    "fits": true,
+    "fits_repo_margin": true,
+    "orientation_face_mm2": 200.9,
+    "down_normal": [
+     0.0,
+     0.0,
+     -1.0
+    ],
+    "print_extents_mm": [
+     29.6,
+     29.1,
+     22.3
+    ],
+    "bed_margin_mm": 150.4,
+    "bed_contact_mm2": 200.9,
+    "overhang_45_mm2": 361.6,
+    "overhang_40_mm2": 302.8,
+    "support_volume_mm3_E": 329.2,
+    "print_time_min_E": 25.0,
+    "cells_raw": 1476552.0,
+    "cells_oriented": 1399002.0,
+    "stored": {
+     "part_dir": "scout_v5_node_k3",
+     "source": "print.json make.solid.ok",
+     "ok": true,
+     "print_sha256": "6c89911fd417823c",
+     "view_sha256": "6c89911fd417823c",
+     "print_faces": 25286,
+     "checked_file": "print/scout_v5_node_k3.stl",
+     "manifest_mesh_is": "the print mesh"
+    },
+    "solid_check": {
+     "ok": true,
+     "info": {
+      "bodies_plain": 1,
+      "specks_plain": 0,
+      "bodies_eroded": 1,
+      "sealed_voids": [],
+      "inner_shells": [],
+      "necks": [],
+      "drawn_not_in_main": [],
+      "thin_walls": [],
+      "acute_edges": 0
+     },
+     "seconds": 3.4,
+     "frame": "file",
+     "est_gb": 0.06
+    }
+   },
+   "ff84e9a62042f0d3": {
+    "mesh": "/home/claude/sparkiscool/noxen/parts/scout_v5_node_k4/part.stl",
+    "sha256": "ff84e9a62042f0d36f375147eb2f1e8b3cbd5cf22518587c57fd656c557ada72",
+    "faces": 24412,
+    "watertight": false,
+    "volume_mm3": 5198.0,
+    "largest_face_mm2": 200.9,
+    "largest_face_fits": true,
+    "fits": true,
+    "fits_repo_margin": true,
+    "orientation_face_mm2": 200.9,
+    "down_normal": [
+     0.0,
+     0.0,
+     -1.0
+    ],
+    "print_extents_mm": [
+     40.8,
+     23.4,
+     23.1
+    ],
+    "bed_margin_mm": 139.2,
+    "bed_contact_mm2": 200.9,
+    "overhang_45_mm2": 385.9,
+    "overhang_40_mm2": 308.8,
+    "support_volume_mm3_E": 381.7,
+    "print_time_min_E": 29.2,
+    "cells_raw": 1616020.0,
+    "cells_oriented": 1597008.0,
+    "stored": {
+     "part_dir": "scout_v5_node_k4",
+     "source": "print.json make.solid.ok",
+     "ok": true,
+     "print_sha256": "ff84e9a62042f0d3",
+     "view_sha256": "ff84e9a62042f0d3",
+     "print_faces": 24412,
+     "checked_file": "print/scout_v5_node_k4.stl",
+     "manifest_mesh_is": "the print mesh"
+    },
+    "solid_check": {
+     "ok": true,
+     "info": {
+      "bodies_plain": 1,
+      "specks_plain": 0,
+      "bodies_eroded": 1,
+      "sealed_voids": [],
+      "inner_shells": [],
+      "necks": [],
+      "drawn_not_in_main": [],
+      "thin_walls": [],
+      "acute_edges": 0
+     },
+     "seconds": 2.6,
+     "frame": "file",
+     "est_gb": 0.06
+    }
+   },
+   "c3e6c8ab566497cb": {
+    "mesh": "/home/claude/sparkiscool/noxen/parts/scout_v5_led_carrier_l/part.stl",
+    "sha256": "c3e6c8ab566497cbd68d579d015d2eb7a6dbebda2ec5b5281dd5ce3e39d79870",
+    "faces": 128,
+    "watertight": true,
+    "volume_mm3": 2854.8,
+    "largest_face_mm2": 906.2,
+    "largest_face_fits": true,
+    "fits": true,
+    "fits_repo_margin": true,
+    "orientation_face_mm2": 906.2,
+    "down_normal": [
+     -1.0,
+     0.0,
+     -0.0
+    ],
+    "print_extents_mm": [
+     77.0,
+     12.6,
+     7.9
+    ],
+    "bed_margin_mm": 103.0,
+    "bed_contact_mm2": 64.0,
+    "overhang_45_mm2": 906.2,
+    "overhang_40_mm2": 906.2,
+    "support_volume_mm3_E": 502.9,
+    "print_time_min_E": 20.0,
+    "cells_raw": 2356200.0,
+    "cells_oriented": 619740.0,
+    "stored": {
+     "part_dir": "scout_v5_led_carrier_l",
+     "source": "print.json make.solid.ok",
+     "ok": true,
+     "print_sha256": "c3e6c8ab566497cb",
+     "view_sha256": "c3e6c8ab566497cb",
+     "print_faces": 128,
+     "checked_file": "print/scout_v5_led_carrier_l.stl",
+     "manifest_mesh_is": "the print mesh"
+    },
+    "solid_check": {
+     "ok": true,
+     "info": {
+      "bodies_plain": 1,
+      "specks_plain": 0,
+      "bodies_eroded": 1,
+      "sealed_voids": [],
+      "inner_shells": [],
+      "necks": [],
+      "drawn_not_in_main": [],
+      "thin_walls": [],
+      "acute_edges": 0
+     },
+     "seconds": 2.2,
+     "frame": "file",
+     "est_gb": 0.09
+    }
+   },
+   "78c14de55151d869": {
+    "mesh": "/home/claude/sparkiscool/noxen/parts/scout_v5_led_carrier_r/part.stl",
+    "sha256": "78c14de55151d869f653d8ec6fb3c9da60fd920fa8adc980f4ddcb1bb105f7a6",
+    "faces": 128,
+    "watertight": true,
+    "volume_mm3": 2854.8,
+    "largest_face_mm2": 906.2,
+    "largest_face_fits": true,
+    "fits": true,
+    "fits_repo_margin": true,
+    "orientation_face_mm2": 906.2,
+    "down_normal": [
+     -1.0,
+     0.0,
+     0.0
+    ],
+    "print_extents_mm": [
+     77.0,
+     12.6,
+     7.9
+    ],
+    "bed_margin_mm": 103.0,
+    "bed_contact_mm2": 64.0,
+    "overhang_45_mm2": 906.2,
+    "overhang_40_mm2": 906.2,
+    "support_volume_mm3_E": 502.9,
+    "print_time_min_E": 20.0,
+    "cells_raw": 2356200.0,
+    "cells_oriented": 619740.0,
+    "stored": {
+     "part_dir": "scout_v5_led_carrier_r",
+     "source": "print.json make.solid.ok",
+     "ok": true,
+     "print_sha256": "78c14de55151d869",
+     "view_sha256": "78c14de55151d869",
+     "print_faces": 128,
+     "checked_file": "print/scout_v5_led_carrier_r.stl",
+     "manifest_mesh_is": "the print mesh"
+    },
+    "solid_check": {
+     "ok": true,
+     "info": {
+      "bodies_plain": 1,
+      "specks_plain": 0,
+      "bodies_eroded": 1,
+      "sealed_voids": [],
+      "inner_shells": [],
+      "necks": [],
+      "drawn_not_in_main": [],
+      "thin_walls": [],
+      "acute_edges": 0
+     },
+     "seconds": 2.1,
+     "frame": "file",
+     "est_gb": 0.09
+    }
+   }
+  },
+  "seconds": 88.3
+ },
+ "metrics": {
+  "cage_first_margin_mm": {
+   "value": 4.47,
+   "tag": "E",
+   "better": "higher",
+   "unit": "mm",
+   "worst_part": "battery: 4S 1500 LiPo (70 x 33 x 32, 165 g) and its lead (10 g E)",
+   "pass_": true
+  },
+  "probe_margin_mm": {
+   "value": -32.0,
+   "tag": "E",
+   "better": "higher",
+   "unit": "mm",
+   "probe": "edge",
+   "part": "battery: 4S 1500 LiPo (70 x 33 x 32, 165 g) and its lead (10 g E)",
+   "unshielded": false,
+   "pass_": false
+  },
+  "probe_failures": {
+   "value": 4,
+   "tag": "E",
+   "better": "lower",
+   "unit": "probe x part rows"
+  },
+  "shell_closed": {
+   "value": false,
+   "tag": "C",
+   "better": "true",
+   "unit": "",
+   "gap_share": 0.381,
+   "mirror_ok": true
+  },
+  "shell_largest_cell_mm": {
+   "value": 73.5,
+   "tag": "C",
+   "better": "lower",
+   "unit": "mm (inscribed circle between rod surfaces)"
+  },
+  "cg_off_thrust_axis_mm": {
+   "value": 0.91,
+   "tag": "E",
+   "better": "lower",
+   "unit": "mm",
+   "pass_": true
+  },
+  "t6_gates_pass": {
+   "value": false,
+   "tag": "M",
+   "better": "true",
+   "unit": "cage first, probes, shell, balance (system_check)"
+  },
+  "sphere_probe_r_mm": {
+   "value": 120.0,
+   "tag": "M",
+   "better": "lower",
+   "unit": "mm",
+   "unbounded": true,
+   "part": "battery: 4S 1500 LiPo (70 x 33 x 32, 165 g) and its lead (10 g E)"
+  },
+  "sphere_probe_body_r_mm": {
+   "value": 120.0,
+   "tag": "M",
+   "better": "lower",
+   "unit": "mm",
+   "unbounded": true,
+   "part": "battery: 4S 1500 LiPo (70 x 33 x 32, 165 g) and its lead (10 g E)"
+  },
+  "sphere_probe_motors_r_mm": {
+   "value": 39.18,
+   "tag": "M",
+   "better": "lower",
+   "unit": "mm",
+   "unbounded": false,
+   "part": "motor 3 (EMAX ECO II 2004)"
+  },
+  "sphere_probe_props_r_mm": {
+   "value": 47.87,
+   "tag": "M",
+   "better": "lower",
+   "unit": "mm",
+   "unbounded": false,
+   "part": "prop 2 swept disc"
+  },
+  "mass_g_system_check": {
+   "value": 795.9,
+   "tag": "E",
+   "better": "lower",
+   "unit": "g"
+  },
+  "hull_L": {
+   "value": 8.134,
+   "tag": "E",
+   "better": "lower",
+   "unit": "L"
+  },
+  "downwash_loss_pct": {
+   "value": 7.584,
+   "tag": "E",
+   "better": "lower",
+   "unit": "% of hover thrust"
+  },
+  "print_mass_g": {
+   "value": 354.5,
+   "tag": "M",
+   "better": "lower",
+   "unit": "g (solid mesh volume x density)"
+  },
+  "print_time_h": {
+   "value": 25.13,
+   "tag": "E",
+   "better": "lower",
+   "unit": "h"
+  },
+  "overhang_45_mm2": {
+   "value": 15569.0,
+   "tag": "M",
+   "better": "lower",
+   "unit": "mm2"
+  },
+  "support_volume_cm3": {
+   "value": 27.58,
+   "tag": "E",
+   "better": "lower",
+   "unit": "cm3"
+  },
+  "printed_parts": {
+   "value": 32,
+   "tag": "C",
+   "better": "lower",
+   "unit": "instances"
+  },
+  "distinct_printed_files": {
+   "value": 32,
+   "tag": "M",
+   "better": "lower",
+   "unit": "files"
+  },
+  "distinct_prints": {
+   "value": 32,
+   "tag": "M",
+   "better": "lower",
+   "unit": "file x mirror"
+  },
+  "all_parts": {
+   "value": 63,
+   "tag": "C",
+   "better": "lower",
+   "unit": "manifest parts"
+  },
+  "all_fit_bed": {
+   "value": true,
+   "tag": "M",
+   "better": "true",
+   "unit": "180 x 180 x 180",
+   "not_fitting": []
+  },
+  "solid_check_fails": {
+   "value": 0,
+   "tag": "M",
+   "better": "lower",
+   "unit": "parts",
+   "parts": [],
+   "not_run": []
+  },
+  "carbon_cuts": {
+   "value": 79,
+   "tag": "M",
+   "better": "lower",
+   "unit": "pieces"
+  },
+  "carbon_length_m": {
+   "value": 7.161,
+   "tag": "M",
+   "better": "lower",
+   "unit": "m"
+  },
+  "prop_clearance_body_mm": {
+   "value": 5.0,
+   "tag": "M",
+   "better": "higher",
+   "unit": "mm (least body part to a swept band; rule 12)",
+   "part": "lid: the cover over the electronics (drawn prototype, parts/scout_v5_lid/make.py)",
+   "under_rule": 6
+  },
+  "prop_clearance_cage_mm": {
+   "value": 10.8,
+   "tag": "M",
+   "better": "higher",
+   "unit": "mm (least cage part to a swept band)",
+   "part": "full cage v5, rods (3.0 carbon): 78 rods, 7.10 m, cut floor to floor"
+  }
+ },
+ "seconds": 207.2,
+ "clearance": {
+  "test": "T6 prop keep-out",
+  "rule_mm": 12.0,
+  "manifest": {
+   "manifest": "/home/claude/sparkiscool/noxen/systems/scout_v5.assembly.json",
+   "overlay": "duet/tests/baselines/scout_v5.overlay.json",
+   "overlay_note": "Scout v5 baseline overlay (Duet harness, not Spark's): the repo's scout_v5.assembly.json declares no protected parts, openings, cg_ref or cage_shell, so T6 applies CLAUDE.md rule 3 here: protected = motors, FC, UBEC, Radxa, XR2, flow sensor, camera, pack (+ the 4 swept prop discs from props); the cage = the rods and the 26 printed cage nodes (role structure in the repo manifest, cage here); camera field cone +x 55 deg (the Overseer's camera value), flow sensor bottom 40 deg skip_probes (the Overseer's); cg_ref = the props' centre at the prop plane; cage_shell = tools/scout_v5_shape.py NODES / RODS (every rod, the chassis' and keel's printed sockets as nodes), mirror y; props from scout_v5_shape (C). Downwash: the chassis' pad / arm / tub Cd regions are tools/scout_v5_downwash.py arm_masks (pads r 15 at the motors, Cd 1.3; arms Cd 0.8, rounded nose rt 7; the rest tub 1.3)."
+  },
+  "seconds": 3.7,
+  "body": {
+   "min_mm": 5.0,
+   "part": "lid: the cover over the electronics (drawn prototype, parts/scout_v5_lid/make.py)",
+   "under_rule": [
+    [
+     "lid: the cover over the electronics (drawn prototype, parts/scout_v5_lid/make.py)",
+     5.0
+    ],
+    [
+     "chassis: the tub round the electronics, four arms and solid motor pads, the fork and boom sockets, the plug's holder (drawn prototype, parts/scout_v5_chassis/make.py)",
+     7.0
+    ],
+    [
+     "head frame: the SG90's saddle and the boom's socket (drawn prototype, parts/scout_v5_head_frame/make.py)",
+     7.0
+    ],
+    [
+     "Radxa Zero 3W",
+     7.98
+    ],
+    [
+     "the drone's plug: Amass XT60W-M in its pocket on the chassis' nose wall",
+     10.55
+    ],
+    [
+     "camera cradle (drawn prototype, parts/scout_v5_cradle/make.py)",
+     10.57
+    ]
+   ],
+   "worst5": [
+    [
+     "lid: the cover over the electronics (drawn prototype, parts/scout_v5_lid/make.py)",
+     5.0
+    ],
+    [
+     "chassis: the tub round the electronics, four arms and solid motor pads, the fork and boom sockets, the plug's holder (drawn prototype, parts/scout_v5_chassis/make.py)",
+     7.0
+    ],
+    [
+     "head frame: the SG90's saddle and the boom's socket (drawn prototype, parts/scout_v5_head_frame/make.py)",
+     7.0
+    ],
+    [
+     "Radxa Zero 3W",
+     7.98
+    ],
+    [
+     "the drone's plug: Amass XT60W-M in its pocket on the chassis' nose wall",
+     10.55
+    ]
+   ]
+  },
+  "cage": {
+   "min_mm": 10.8,
+   "part": "full cage v5, rods (3.0 carbon): 78 rods, 7.10 m, cut floor to floor",
+   "under_rule": [
+    [
+     "full cage v5, rods (3.0 carbon): 78 rods, 7.10 m, cut floor to floor",
+     10.8
+    ],
+    [
+     "cage node RS0: a plain hub and 7 straight socket collars (drawn)",
+     11.54
+    ],
+    [
+     "cage node RS1: a plain hub and 7 straight socket collars (drawn)",
+     11.54
+    ],
+    [
+     "cage node R0: a plain hub and 5 straight socket collars (drawn)",
+     11.62
+    ],
+    [
+     "cage node P3: a plain hub and 5 straight socket collars (drawn)",
+     11.62
+    ],
+    [
+     "cage node P4: a plain hub and 5 straight socket collars (drawn)",
+     11.62
+    ],
+    [
+     "cage node R7: a plain hub and 5 straight socket collars (drawn)",
+     11.62
+    ]
+   ],
+   "worst5": [
+    [
+     "full cage v5, rods (3.0 carbon): 78 rods, 7.10 m, cut floor to floor",
+     10.8
+    ],
+    [
+     "cage node RS0: a plain hub and 7 straight socket collars (drawn)",
+     11.54
+    ],
+    [
+     "cage node RS1: a plain hub and 7 straight socket collars (drawn)",
+     11.54
+    ],
+    [
+     "cage node R0: a plain hub and 5 straight socket collars (drawn)",
+     11.62
+    ],
+    [
+     "cage node P3: a plain hub and 5 straight socket collars (drawn)",
+     11.62
+    ]
+   ]
+  },
+  "rows": [
+   {
+    "part": "chassis: the tub round the electronics, four arms and solid motor pads, the fork and boom sockets, the plug's holder (drawn prototype, parts/scout_v5_chassis/make.py)",
+    "category": "body",
+    "clearance_mm": 7.0,
+    "at": {
+     "prop": 0,
+     "at": [
+      42.5,
+      -28.0,
+      15.2
+     ]
+    },
+    "tag": "M"
+   },
+   {
+    "part": "lid: the cover over the electronics (drawn prototype, parts/scout_v5_lid/make.py)",
+    "category": "body",
+    "clearance_mm": 5.0,
+    "at": {
+     "prop": 1,
+     "at": [
+      -33.4,
+      36.5,
+      17.2
+     ]
+    },
+    "tag": "M"
+   },
+   {
+    "part": "keel: the battery tray under the floor, the flow sensor's land, the nose forks' sockets (drawn prototype, parts/scout_v5_keel/make.py)",
+    "category": "body",
+    "clearance_mm": 22.2,
+    "at": {
+     "prop": 1,
+     "at": [
+      -68.5,
+      19.4,
+      0.0
+     ]
+    },
+    "tag": "M"
+   },
+   {
+    "part": "battery: 4S 1500 LiPo (70 x 33 x 32, 165 g) and its lead (10 g E)",
+    "category": "body",
+    "clearance_mm": 26.6,
+    "at": {
+     "prop": 1,
+     "at": [
+      -83.5,
+      16.5,
+      -4.4
+     ]
+    },
+    "tag": "M"
+   },
+   {
+    "part": "the drone's plug: Amass XT60W-M in its pocket on the chassis' nose wall",
+    "category": "body",
+    "clearance_mm": 10.55,
+    "at": {
+     "prop": 2,
+     "at": [
+      44.7,
+      23.8,
+      11.6
+     ]
+    },
+    "tag": "M"
+   },
+   {
+    "part": "head frame: the SG90's saddle and the boom's socket (drawn prototype, parts/scout_v5_head_frame/make.py)",
+    "category": "body",
+    "clearance_mm": 7.0,
+    "at": {
+     "prop": 0,
+     "at": [
+      80.5,
+      -4.0,
+      18.4
+     ]
+    },
+    "tag": "M"
+   },
+   {
+    "part": "camera cradle (drawn prototype, parts/scout_v5_cradle/make.py)",
+    "category": "body",
+    "clearance_mm": 10.57,
+    "at": {
+     "prop": 2,
+     "at": [
+      111.5,
+      20.5,
+      11.6
+     ]
+    },
+    "tag": "M"
+   },
+   {
+    "part": "camera: Arducam 12MP autofocus USB in its metal case",
+    "category": "body",
+    "clearance_mm": 17.9,
+    "at": {
+     "prop": 0,
+     "at": [
+      128.0,
+      -18.0,
+      10.0
+     ]
+    },
+    "tag": "M"
+   },
+   {
+    "part": "tilt servo: SG90",
+    "category": "body",
+    "clearance_mm": 20.8,
+    "at": {
+     "prop": 2,
+     "at": [
+      109.9,
+      7.6,
+      4.5
+     ]
+    },
+    "tag": "M"
+   },
+   {
+    "part": "the SG90's single-arm horn and its centre screw (from its bag), screwed to the cradle's +y arm",
+    "category": "body",
+    "clearance_mm": 14.43,
+    "at": {
+     "prop": 2,
+     "at": [
+      110.7,
+      17.8,
+      8.0
+     ]
+    },
+    "tag": "M"
+   },
+   {
+    "part": "head boom: 6 x 4 carbon tube, 65.6 long",
+    "category": "cage",
+    "clearance_mm": 15.75,
+    "at": {
+     "prop": 2,
+     "at": [
+      74.3,
+      1.6,
+      8.6
+     ]
+    },
+    "tag": "M"
+   },
+   {
+    "part": "FC MicoAir743 AIO",
+    "category": "body",
+    "clearance_mm": 20.53,
+    "at": {
+     "prop": 0,
+     "at": [
+      18.0,
+      -18.0,
+      8.1
+     ]
+    },
+    "tag": "M"
+   },
+   {
+    "part": "UBEC",
+    "category": "body",
+    "clearance_mm": 12.2,
+    "at": {
+     "prop": 1,
+     "at": [
+      -37.5,
+      24.0,
+      10.0
+     ]
+    },
+    "tag": "M"
+   },
+   {
+    "part": "Radxa Zero 3W",
+    "category": "body",
+    "clearance_mm": 7.98,
+    "at": {
+     "prop": 3,
+     "at": [
+      -71.2,
+      -13.5,
+      14.2
+     ]
+    },
+    "tag": "M"
+   },
+   {
+    "part": "XR2 receiver",
+    "category": "body",
+    "clearance_mm": 16.2,
+    "at": {
+     "prop": 1,
+     "at": [
+      -71.0,
+      17.2,
+      6.0
+     ]
+    },
+    "tag": "M"
+   },
+   {
+    "part": "flow MTF-02P",
+    "category": "body",
+    "clearance_mm": 63.16,
+    "at": {
+     "prop": 1,
+     "at": [
+      -9.5,
+      11.3,
+      -35.5
+     ]
+    },
+    "tag": "M"
+   },
+   {
+    "part": "full cage v5, rods (3.0 carbon): 78 rods, 7.10 m, cut floor to floor",
+    "category": "cage",
+    "clearance_mm": 10.8,
+    "at": {
+     "prop": 3,
+     "at": [
+      -64.2,
+      -65.8,
+      41.0
+     ]
+    },
+    "tag": "M"
+   },
+   {
+    "part": "cage node R0: a plain hub and 5 straight socket collars (drawn)",
+    "category": "cage",
+    "clearance_mm": 11.62,
+    "at": {
+     "prop": 2,
+     "at": [
+      138.4,
+      108.1,
+      38.8
+     ]
+    },
+    "tag": "M"
+   },
+   {
+    "part": "cage node P1: a plain hub and 4 straight socket collars (drawn)",
+    "category": "cage",
+    "clearance_mm": 13.75,
+    "at": {
+     "prop": 2,
+     "at": [
+      88.9,
+      147.6,
+      39.6
+     ]
+    },
+    "tag": "M"
+   },
+   {
+    "part": "cage node P2: a plain hub and 4 straight socket collars (drawn)",
+    "category": "cage",
+    "clearance_mm": 13.75,
+    "at": {
+     "prop": 1,
+     "at": [
+      -88.9,
+      147.6,
+      39.6
+     ]
+    },
+    "tag": "M"
+   },
+   {
+    "part": "cage node P3: a plain hub and 5 straight socket collars (drawn)",
+    "category": "cage",
+    "clearance_mm": 11.62,
+    "at": {
+     "prop": 1,
+     "at": [
+      -138.4,
+      108.1,
+      38.8
+     ]
+    },
+    "tag": "M"
+   },
+   {
+    "part": "cage node P4: a plain hub and 5 straight socket collars (drawn)",
+    "category": "cage",
+    "clearance_mm": 11.62,
+    "at": {
+     "prop": 3,
+     "at": [
+      -138.4,
+      -108.1,
+      38.8
+     ]
+    },
+    "tag": "M"
+   },
+   {
+    "part": "cage node P5: a plain hub and 4 straight socket collars (drawn)",
+    "category": "cage",
+    "clearance_mm": 13.75,
+    "at": {
+     "prop": 3,
+     "at": [
+      -88.9,
+      -147.6,
+      39.6
+     ]
+    },
+    "tag": "M"
+   },
+   {
+    "part": "cage node P6: a plain hub and 4 straight socket collars (drawn)",
+    "category": "cage",
+    "clearance_mm": 13.75,
+    "at": {
+     "prop": 0,
+     "at": [
+      88.9,
+      -147.6,
+      39.6
+     ]
+    },
+    "tag": "M"
+   },
+   {
+    "part": "cage node R7: a plain hub and 5 straight socket collars (drawn)",
+    "category": "cage",
+    "clearance_mm": 11.62,
+    "at": {
+     "prop": 0,
+     "at": [
+      138.4,
+      -108.1,
+      38.8
+     ]
+    },
+    "tag": "M"
+   },
+   {
+    "part": "cage node RF: a plain hub and 5 straight socket collars (drawn)",
+    "category": "cage",
+    "clearance_mm": 15.56,
+    "at": {
+     "prop": 0,
+     "at": [
+      120.0,
+      -11.2,
+      38.4
+     ]
+    },
+    "tag": "M"
+   },
+   {
+    "part": "cage node RM: a plain hub and 4 straight socket collars (drawn)",
+    "category": "cage",
+    "clearance_mm": 31.56,
+    "at": {
+     "prop": 0,
+     "at": [
+      11.5,
+      -3.7,
+      40.5
+     ]
+    },
+    "tag": "M"
+   },
+   {
+    "part": "cage node RB: a plain hub and 5 straight socket collars (drawn)",
+    "category": "cage",
+    "clearance_mm": 15.56,
+    "at": {
+     "prop": 1,
+     "at": [
+      -120.0,
+      11.2,
+      38.4
+     ]
+    },
+    "tag": "M"
+   },
+   {
+    "part": "cage node RS0: a plain hub and 7 straight socket collars (drawn)",
+    "category": "cage",
+    "clearance_mm": 11.54,
+    "at": {
+     "prop": 1,
+     "at": [
+      -22.5,
+      124.8,
+      38.8
+     ]
+    },
+    "tag": "M"
+   },
+   {
+    "part": "cage node RS1: a plain hub and 7 straight socket collars (drawn)",
+    "category": "cage",
+    "clearance_mm": 11.54,
+    "at": {
+     "prop": 0,
+     "at": [
+      22.5,
+      -124.8,
+      38.8
+     ]
+    },
+    "tag": "M"
+   },
+   {
+    "part": "cage node TB: a plain hub and 8 straight socket collars (drawn)",
+    "category": "cage",
+    "clearance_mm": 34.05,
+    "at": {
+     "prop": 1,
+     "at": [
+      -137.1,
+      8.9,
+      0.2
+     ]
+    },
+    "tag": "M"
+   },
+   {
+    "part": "cage node S0: a plain hub and 8 straight socket collars (drawn)",
+    "category": "cage",
+    "clearance_mm": 32.62,
+    "at": {
+     "prop": 1,
+     "at": [
+      -9.6,
+      134.5,
+      -0.3
+     ]
+    },
+    "tag": "M"
+   },
+   {
+    "part": "cage node S1: a plain hub and 8 straight socket collars (drawn)",
+    "category": "cage",
+    "clearance_mm": 32.62,
+    "at": {
+     "prop": 3,
+     "at": [
+      -9.6,
+      -134.5,
+      -0.3
+     ]
+    },
+    "tag": "M"
+   },
+   {
+    "part": "cage node W0: a plain hub and 5 straight socket collars (drawn)",
+    "category": "cage",
+    "clearance_mm": 21.44,
+    "at": {
+     "prop": 2,
+     "at": [
+      125.4,
+      132.8,
+      5.1
+     ]
+    },
+    "tag": "M"
+   },
+   {
+    "part": "cage node W1: a plain hub and 5 straight socket collars (drawn)",
+    "category": "cage",
+    "clearance_mm": 21.44,
+    "at": {
+     "prop": 1,
+     "at": [
+      -132.8,
+      125.5,
+      5.2
+     ]
+    },
+    "tag": "M"
+   },
+   {
+    "part": "cage node W2: a plain hub and 5 straight socket collars (drawn)",
+    "category": "cage",
+    "clearance_mm": 21.44,
+    "at": {
+     "prop": 3,
+     "at": [
+      -132.8,
+      -125.5,
+      5.2
+     ]
+    },
+    "tag": "M"
+   },
+   {
+    "part": "cage node W3: a plain hub and 5 straight socket collars (drawn)",
+    "category": "cage",
+    "clearance_mm": 21.44,
+    "at": {
+     "prop": 0,
+     "at": [
+      125.4,
+      -132.8,
+      5.1
+     ]
+    },
+    "tag": "M"
+   },
+   {
+    "part": "cage node K0: a plain hub and 6 straight socket collars (drawn)",
+    "category": "cage",
+    "clearance_mm": 51.94,
+    "at": {
+     "prop": 2,
+     "at": [
+      40.5,
+      40.0,
+      -29.7
+     ]
+    },
+    "tag": "M"
+   },
+   {
+    "part": "cage node K1: a plain hub and 5 straight socket collars (drawn)",
+    "category": "cage",
+    "clearance_mm": 54.08,
+    "at": {
+     "prop": 1,
+     "at": [
+      -43.0,
+      42.3,
+      -31.9
+     ]
+    },
+    "tag": "M"
+   },
+   {
+    "part": "cage node K2: a plain hub and 5 straight socket collars (drawn)",
+    "category": "cage",
+    "clearance_mm": 54.08,
+    "at": {
+     "prop": 3,
+     "at": [
+      -43.0,
+      -42.3,
+      -31.9
+     ]
+    },
+    "tag": "M"
+   },
+   {
+    "part": "cage node K3: a plain hub and 6 straight socket collars (drawn)",
+    "category": "cage",
+    "clearance_mm": 51.94,
+    "at": {
+     "prop": 0,
+     "at": [
+      40.5,
+      -40.0,
+      -29.7
+     ]
+    },
+    "tag": "M"
+   },
+   {
+    "part": "cage node K4: a plain hub and 6 straight socket collars (drawn)",
+    "category": "cage",
+    "clearance_mm": 61.95,
+    "at": {
+     "prop": 0,
+     "at": [
+      152.1,
+      -14.1,
+      -29.8
+     ]
+    },
+    "tag": "M"
+   },
+   {
+    "part": "light carrier, left: the strip's channel on the front member K4-R0 (drawn prototype, parts/scout_v5_led_carrier_l/make.py)",
+    "category": "body",
+    "clearance_mm": 14.73,
+    "at": {
+     "prop": 2,
+     "at": [
+      153.1,
+      71.6,
+      18.1
+     ]
+    },
+    "tag": "M"
+   },
+   {
+    "part": "light strip, left: Clearhill 5 V COB, 3 x 25 = 75 x 8, 4000 K, CRI 90",
+    "category": "body",
+    "clearance_mm": 19.86,
+    "at": {
+     "prop": 2,
+     "at": [
+      158.8,
+      76.5,
+      22.3
+     ]
+    },
+    "tag": "M"
+   },
+   {
+    "part": "light lead, left, on the cage: two 28 AWG silicone wires from the strip's lower end down its member, along the rod from the nose node to the front hub and up the hub's rod to the keel",
+    "category": "body",
+    "clearance_mm": 33.2,
+    "at": {
+     "prop": 2,
+     "at": [
+      30.2,
+      27.4,
+      -11.0
+     ]
+    },
+    "tag": "M"
+   },
+   {
+    "part": "light lead, left, on the body: under the nose, up in front of the boom block and in through the window in the nose beam beside the boom's socket to the switch",
+    "category": "body",
+    "clearance_mm": 13.61,
+    "at": {
+     "prop": 0,
+     "at": [
+      41.0,
+      -7.9,
+      12.5
+     ]
+    },
+    "tag": "M"
+   },
+   {
+    "part": "light carrier, right: the strip's channel on the front member K4-R7 (drawn prototype, parts/scout_v5_led_carrier_r/make.py)",
+    "category": "body",
+    "clearance_mm": 14.73,
+    "at": {
+     "prop": 0,
+     "at": [
+      153.1,
+      -71.6,
+      18.1
+     ]
+    },
+    "tag": "M"
+   },
+   {
+    "part": "light strip, right: Clearhill 5 V COB, 3 x 25 = 75 x 8, 4000 K, CRI 90",
+    "category": "body",
+    "clearance_mm": 19.83,
+    "at": {
+     "prop": 0,
+     "at": [
+      158.8,
+      -75.9,
+      21.6
+     ]
+    },
+    "tag": "M"
+   },
+   {
+    "part": "light lead, right, on the cage: two 28 AWG silicone wires from the strip's lower end down its member, along the rod from the nose node to the front hub and up the hub's rod to the keel",
+    "category": "body",
+    "clearance_mm": 33.2,
+    "at": {
+     "prop": 0,
+     "at": [
+      30.2,
+      -27.4,
+      -11.0
+     ]
+    },
+    "tag": "M"
+   },
+   {
+    "part": "light lead, right, on the body: under the nose, up in front of the boom block and in through the window in the nose beam beside the boom's socket to the switch",
+    "category": "body",
+    "clearance_mm": 12.15,
+    "at": {
+     "prop": 0,
+     "at": [
+      41.0,
+      -10.4,
+      12.5
+     ]
+    },
+    "tag": "M"
+   },
+   {
+    "part": "light switch: 3-5 V RC switch (on over 1.5 ms) on a spare FC output",
+    "category": "body",
+    "clearance_mm": 13.17,
+    "at": {
+     "prop": 1,
+     "at": [
+      -36.0,
+      10.0,
+      13.8
+     ]
+    },
+    "tag": "M"
+   }
+  ]
+ }
+}

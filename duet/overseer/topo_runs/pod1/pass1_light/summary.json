@@ -1,0 +1,55 @@
+{
+ "part": "pod1",
+ "name": "motor pod 1",
+ "pas": "pass1",
+ "tag": "light",
+ "gen_scale": 0.6,
+ "smoke": false,
+ "h": 2.15,
+ "backend": "direct",
+ "caps": {
+  "min_stage": 6,
+  "max_stage": 15,
+  "hold_stage": 20
+ },
+ "time_limit_s": 8324.0,
+ "gen_cm3": 4.23,
+ "setup_hash": "36ff7e845fb5",
+ "fmm_path": "scipy_edt_fallback",
+ "factor": "splu (scipy; pypardiso not installed)",
+ "print_down_drone": [
+  0.0,
+  0.0,
+  -1.0
+ ],
+ "status": "hold_released_fail",
+ "fail": "the hold was released for the gate and the built index 1.22 in 'landing corner hit 35 g on XB7 alone, dir (+0.93 -0.00 -: 40.7 cm (moment_j: RC-T7)' is over max_worst 0.736",
+ "engine_solid_ok": false,
+ "mass_drawn_g": 20.06,
+ "mass_engine_g": 19.54,
+ "worst_topo": 1.222,
+ "worst_topo_case": "landing corner hit 35 g on XB7 alone, dir (+0.93 -0.00 -: 40.7 cm (moment_j: RC-T7)",
+ "worst_drawn": 0.736,
+ "worst_drawn_case": "landing one foot XB7 tilt 30: 56.3 cm (spring capacity: velcro pack: up the two strap )",
+ "total_s": 3909,
+ "peak_gb": 1.923456,
+ "peak_rss_gb": 1.83,
+ "iterations": 0,
+ "gate": {
+  "gate": {
+   "ok": false,
+   "line": "/home/user/nox/.claude/worktrees/agent-a48e6d52963615620/duet/overseer/topo_runs/pod1/pass1_light/pod1.stl FAIL {'bodies_plain': 2, 'bodies_eroded': 2, 'eroded_volumes_mm3': [8857.3, 189.8], 'necks': [{'neck_under_mm': 1.8, 'blob_thick_mm': 3.9, 'joint_mm2': 0.0, 'blob_mm3': 189.8, 'at': [136.6, 112.3, -42.9]}], 'drawn_not_in_main': [], 'thin_walls': [{'kind': 'wall', 'thick_mm': 1.12, 'core_mm3': 2.44, 'at': [138.7, 139.1, -52.9], 'span': [2.3, 1.1, 0.1]}], 'acute_edges': 3, 'ok': False}"
+  },
+  "wall2": {
+   "ok": false,
+   "line": "/home/user/nox/.claude/worktrees/agent-a48e6d52963615620/duet/overseer/topo_runs/pod1/pass1_light/pod1.stl FAIL {'bodies_plain': 2, 'bodies_eroded': 3, 'eroded_volumes_mm3': [7933.8, 133.5, 3.5], 'necks': [{'neck_under_mm': 1.8, 'blob_thick_mm': 3.9, 'joint_mm2': 0.0, 'blob_mm3': 189.8, 'at': [136.6, 112.3, -42.9]}], 'drawn_not_in_main': [], 'thin_walls': [{'kind': 'wall', 'thick_mm': 1.12, 'core_mm3': 3.02, 'at': [138.8, 139.2, -53.0], 'span': [2.4, 1.0, 0.1]}], 'acute_edges': 4, 'ok': False}"
+  }
+ },
+ "print_extent_mm": [
+  57.6,
+  65.7,
+  37.0
+ ],
+ "mass_topo_g": 19.22,
+ "accepted": false
+}

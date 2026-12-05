@@ -1,0 +1,22 @@
+{
+ "drone": "overseer",
+ "part": "RC",
+ "rows": [
+  {
+   "label": "drawn",
+   "node": "node RC",
+   "twin": null,
+   "model": "v1",
+   "rc": 0,
+   "s": 39,
+   "worst_cm": 40.4,
+   "worst_case": "one foot XB1 tilt 30",
+   "worst_fail": "moment_j: B1-CS+",
+   "flat_cm": 85.5,
+   "mass_g": 2357.4,
+   "node_min_cm": null,
+   "node_min_req_cm": null
+  }
+ ],
+ "note": "landing.py (F) on the drone with the node and its twin at each run's mass and print direction; v1 today's model, v2 the pick (duet/LANDING_MODEL.md). node_min_cm: the lowest case whose failure names the node or its twin; node_min_req_cm the same without the corner hits"
+}

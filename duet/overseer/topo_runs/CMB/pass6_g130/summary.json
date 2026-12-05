@@ -1,0 +1,60 @@
+{
+ "part": "CMB",
+ "name": "node CMB",
+ "pas": "pass6",
+ "tag": "g130",
+ "gen_scale": 1.3,
+ "smoke": false,
+ "h": 2.1,
+ "backend": "direct",
+ "caps": {
+  "min_stage": 6,
+  "max_stage": 15,
+  "hold_stage": 20
+ },
+ "time_limit_s": 9000.0,
+ "gen_cm3": 11.99,
+ "setup_hash": "97c3c6566c4a",
+ "fmm_path": "skfmm",
+ "factor": "pardiso",
+ "print_down_drone": [
+  0.0,
+  0.0,
+  -1.0
+ ],
+ "status": null,
+ "fail": null,
+ "engine_solid_ok": false,
+ "mass_drawn_g": 26.4,
+ "mass_engine_g": 30.22,
+ "worst_topo": 0.255,
+ "worst_topo_case": "handling 50 N at the middle of CMB-T3 along its +y [x1, limit 1]",
+ "worst_drawn": 1.361,
+ "worst_drawn_case": "landing tilt15 az0 on XB7 [x2, limit 0.5]",
+ "total_s": 359,
+ "peak_gb": 1.703264,
+ "peak_rss_gb": 1.76,
+ "iterations": 0,
+ "layout_stop": "max_stage",
+ "layout_s": 12,
+ "hurried": false,
+ "gate": {
+  "gate": {
+   "ok": false,
+   "line": "/home/runner/work/nox/nox/duet/overseer/topo_runs/CMB/pass6_g130/CMB.stl FAIL {'bodies_plain': 1, 'bodies_eroded': 3, 'eroded_volumes_mm3': [17512.4, 1.2, 1.2], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 2, 'ok': False}"
+  },
+  "wall2": {
+   "ok": true,
+   "line": "/home/runner/work/nox/nox/duet/overseer/topo_runs/CMB/pass6_g130/CMB.stl PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [16428.3], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 3, 'ok': True}"
+  }
+ },
+ "print_extent_mm": [
+  54.0,
+  43.6,
+  42.3
+ ],
+ "mass_topo_g": 29.73,
+ "accepted": false,
+ "max_worst": 1.0,
+ "rule": "requirement: worst <= 1.0 on the x 1 / limit loads (the fine-grid rate, topo_rate.py, is the final word)"
+}
