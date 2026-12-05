@@ -1,16 +1,16 @@
 {
- "variant": "drawn_Bx.cf",
- "setup": "rq_drawn_Bx.cf",
- "why": "PCTG-CF with T7-T0 22.5: drawn 2.115 (T1-T2's middle, across). Grown x 0.8 0.881 but the mirror's gate and wall; x 1.0 1.014; x 1.2 / 1.3 1.92 / 1.91. RC-T2 22.5 deep at both ends: drawn passes (6.76 g) but RC's drawn goes 2.09 -> 2.97, and its grown runs lost 13.6 mm3 in export. On nodes6 (run 47523715963): grown x 0.6 / 0.8 / 1.0 / 1.6 on the v2 frame, and with RC-T2 22.5 deep x 0.8 / 1.6",
- "caption": "Overseer T2: fails, on nodes6",
+ "variant": "drawn_Bx.cf.L_T7_T0",
+ "setup": "rq_drawn_Bx.cf.L_T7_T0",
+ "why": "PCTG-CF with T7-T0 22.5 (v2): drawn 2.115 (T1-T2's middle, across). Grown x 0.6 / 0.8 / 1.0 on the v2 frame (one mesh, 5.05 g) pass every case (handling 0.881, landing 0.101, hit 0.098) and the print file's gate and wall, but the x-mirror (T5's print file) reads 2 plain bodies: a 2-voxel island at a feather edge of the grown body; x 1.6 1.307 and thin walls. RC-T2 22.5 deep at both ends: drawn T2 passes (0.832) but RC's drawn reads 1.68 and its grown x 2.5 fails the 2.0 wall, and T2's grown runs lose 13.5 mm3 in export. On nodes7 (run 47527870439): T2 and T5 printed each other face down, x 1.1 / 1.2 / 1.4, and its 3 mm sockets 15 deep (x 1.0 / 1.3), all on the v2 frame",
+ "caption": "Overseer T2: fails, on nodes7",
  "runs": [
   [
-   "rq_full26_nd_Bx.cf_a80",
-   "grown x 0.8, PCTG-CF (0.881, mirror)"
+   "rq_full26_nd_Bx.cf.L_T7_T0_a100",
+   "grown x 1.0, v2 frame (0.879, the mirror's gate: a 2-voxel island)"
   ],
   [
-   "rq_full26_nd_Bx.cf_a100",
-   "grown x 1.0, PCTG-CF (1.014, gate)"
+   "rq_full26_nd_Bx.cf.L_T7_T0_a160",
+   "grown x 1.6, v2 frame (1.307, thin walls)"
   ]
  ]
 }

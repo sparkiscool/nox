@@ -994,14 +994,14 @@ number: `duet/overseer/topo/node_picks.json`; each node's `duet/overseer/topo_ru
 | B2 | grown x 2.5, every case | 10.66 -> 12.23 | PASS (rerun): handling 0.679, landing 0.128, hit 0.070, landing v1 37.0 cm; x 1.6 handling 1.657 | 1682be89 |
 | B7 | grown x 1.0, every case | 22.51 -> 22.12 | PASS (rerun): handling 0.594, landing 0.407, 30 cm landing u 0.787 (B7's own 0.755), landing v1 37.1 cm, no thin wall; x 1.6 passes at 23.99 | 356f9245 |
 | T0 | grown x 1.3, PCTG-CF, T7-T0 22.5 deep | 7.12 -> 6.86 (CF) | PASS (nodes5): handling 0.710, landing 0.051, hit 0.055, landing v1 39.5 cm; PCTG-CF alone x 0.8 to 1.2 passed the cases but not the 2.0 wall or the mirror | 6fd76d05 |
-| T2 | none | 4.89 | FAIL: PCTG-CF drawn 2.115; grown x 0.8 0.881 (mirror's gate), x 1.0 1.014, x 1.2 / 1.3 1.9; RC-T2 22.5 deep drawn passes (6.76 g) but RC 2.09 -> 2.97; on nodes6 | 250fc84c |
+| T2 | none | 4.89 | FAIL: PCTG-CF drawn 2.115; grown x 0.6 / 0.8 / 1.0 on the v2 frame 0.881 (5.05 g) but the mirror's gate (a 2-voxel island); x 1.6 1.307; RC-T2 22.5 deep drawn passes but RC fails there; on nodes7 | 58070988 |
 | T3 | grown x 1.0, PCTG-CF | 6.24 -> 6.15 (CF) | PASS (nodes4): handling 0.853 at RC-T3's middle, landing 0.363, hit 0.221, landing v1 39.6 cm; drawn in CF 1.194 | fc0e9a53 |
 | RB | grown x 1.3, PCTG-CF | 2.66 -> 2.80 (CF) | PASS (nodes5): handling 0.890 at RC-RB's middle, landing 0.141, hit 0.036, landing v1 39.6 cm; the drawn node fails the 2.0 wall | 9ff73c39 |
 | S0 | drawn (split), its NA / B0 sockets 22.5 deep | 4.04 -> 5.82 | PASS (nodes3): handling 0.850 at NA-S0's middle, hit 0.512, landing 0.263, landing v1 37.0 cm; +3.5 g on the drone | cdfac9a2 |
-| RC | none (the parts worker's until 5 Dec) | 20.11 | FAIL: PCTG-CF drawn 2.085 (RC-T0 / RC-T7, across); tube spokes no (landing v1 26.9 cm); every grown run had no room (the FC's +z slide path cut its hub, fixed); on nodes6 | f7dc09b0 |
+| RC | grown x 2.5, PCTG-CF, room back | 20.93 -> 33.06 (CF) | PASS (nodes6): handling 0.652 at RC-T2's middle, landing 0.121, hit 0.021, landing v1 39.4 cm; no ring, no rod change; x 1.6 0.714 failed the mirror's gate | 62472a49 |
 
 Every pick also passes the solid gate and the 2.0 wall on its print file and its mirror (the drawn ones checked on their setups'
-`orig.stl`, M). Twins follow: B6 = B0, CMR = CML, T6 = T1, B4 = B2, S6 = S0, B5 = B1, T4 = T3. 8 of the 14 (13 and RC) passed after nodes3, 10 after nodes4, 12 after nodes5.
+`orig.stl`, M). Twins follow: B6 = B0, CMR = CML, T6 = T1, B4 = B2, S6 = S0, B5 = B1, T4 = T3. 8 of the 14 (13 and RC) passed after nodes3, 10 after nodes4, 12 after nodes5, 13 after nodes6.
 
 **Why the runs failed, and the setup change.** The failing handling cases sit at a long rod's middle (RC-T1, RC-T3, RC-RB, B2-T3,
 T1-B1). Two gaps between the run and its check: (1) the run sees only each family's governing cases picked on the drawn node, and
@@ -1082,6 +1082,23 @@ inner ring (`nose_layout` `ring35` / `ring50`: R0..R7 at 35 / 50 % of each spoke
 a ring of 3 mm rods), every node and R0..R3 rated with the assembled landing. The ring is not in v2: it adds 8 printed nodes and 16
 rods on the roof and moves nothing of the core, head or carrier (the RC-CTF / RC-CTR core ties, RC-HU+ / RC-HU- head ties and RC-RB
 stay on RC); it goes in only if RC's grown runs fail and the probe passes.
+
+**nodes6's result (run 47523715963, 16 of 16 ran): RC passes, no ring, no frame change.** RC grown x 2.5 on the v2 frame with its
+room back: handling 0.652 at RC-T2's middle (+z), landing 0.121, hit 0.021, thrust 0.003, pull-out 0.25; the gate and 2.0 wall on
+print and mirror (rechecked here), nothing in a field, the assembled landing v1 39.4 cm; 33.06 g in PCTG-CF (drawn 20.93, +12.1 g on
+the drone, M). x 1.0 read 1.376; x 1.6 0.714 but its mirror read 7 plain bodies; y-down 1.87 / 1.15; with RC-T2 22.5 deep x 2.5 0.688
+but the 2.0 wall. The inner ring is not needed and stays out of v2: drawn, ring35 / ring50 add 42.1 / 44.6 g and leave RC at 1.51 /
+1.61 and T1 at 4.10 / 3.94 (R0 1.42 at 50 %). NA's hit (1.034) and the L2's field (6.93 %) do not move (no rod or frame change). CG
+with the pack in (E, from the picks' meshes): RC alone takes the drawn frame's 3.00 to 3.04 mm (RC sits 10 mm forward, x); with every
+grown pick in place (T0, T3, RB, B2, B3, B7 and RC) 2.78 mm, under the 3 mm limit. T2 still fails: grown x 0.6 / 0.8 / 1.0 on the v2
+frame came out one mesh (5.05 g) that passes every case (handling 0.881) and the print file's gate and wall, but its x-mirror (T5's
+print file) reads 2 plain bodies, a 2-voxel island at a feather edge of the grown body (M, here); x 1.6 1.307 with thin walls.
+RC-T2 22.5 deep passes T2 drawn (0.832) but RC fails on that frame (drawn 1.68, grown x 2.5 the 2.0 wall) and T2's grown runs lose
+13.5 mm3 in export, so it is not taken.
+
+**nodes7 (GitHub run 47527870439, 5 Dec, 10 jobs, `duet/gh_runs/overseer_nodes7.json`), T2 only, on the v2 frame.** New grown
+meshes with the same requirement: T2 (and T5) printed +x / -x / +y / -y / +z down (`p_T2_<dir>`, x 1.0), grown x 1.1 / 1.2 / 1.4, and
+T2's own 3 mm sockets 15 deep (`d_T2`, x 1.0 / 1.3). Each is T2's alone (a per-node fix): RC's pick holds on every one.
 
 ## Electronics layout and fit coupons (Spark 4 Dec)
 
