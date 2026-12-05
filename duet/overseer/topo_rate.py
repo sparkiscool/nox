@@ -97,6 +97,9 @@ def main():
     ap.add_argument("--tag", default="drawn")
     ap.add_argument("--backend", default="auto", help="auto: direct under 2.4 GB (E), else mg (mg alone took 20 min on pod 2)")
     ap.add_argument("--loads-in", action="store_true", help="rate the loaded regions' cells too (always, when nothing else is rated)")
+    ap.add_argument("--mem-gb", type=float, default=4.0, help="the direct solver's memory budget (4 on the shared box; 12 on a 16 GB "
+                    "GitHub runner, one job each)")
+    ap.add_argument("--copy-to", help="also write the rating to this file (a GitHub job's out folder, so the artifact carries it)")
     a = ap.parse_args()
     sd = os.path.join(HERE, "topo", a.pas, a.part)
     mesh = a.mesh or os.path.join(sd, "orig.stl")
@@ -106,13 +109,15 @@ def main():
             sys.exit(f"{mesh}: rate the run's {os.path.basename(sib)} (the setup's frame); it is not there")
         mesh = sib
     t0 = time.time()
-    res = rate(sd, mesh, a.h, a.backend, loads_in=a.loads_in)
+    res = rate(sd, mesh, a.h, a.backend, loads_in=a.loads_in, mem_gb=a.mem_gb)
     t = trimesh.load(mesh, force="mesh")
     res.update(part=a.part, pas=a.pas, tag=a.tag, mesh=os.path.relpath(mesh, ROOT), volume_mm3=round(float(t.volume), 1),
                s=round(time.time() - t0, 1), peak_rss_gb=round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1e6, 2),
                backend=a.backend)
     od = os.path.join(HERE, "topo_rates", a.part); os.makedirs(od, exist_ok=True)
     json.dump(res, open(os.path.join(od, f"{a.pas}_{a.tag}.json"), "w"), indent=1, default=str)
+    if a.copy_to:
+        json.dump(res, open(a.copy_to, "w"), indent=1, default=str)
     fam = {}
     for r in res["rows"]:
         k = (r["case"] or "").split(" ")[0]

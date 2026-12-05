@@ -595,6 +595,19 @@ the motor plate is 91 % interface (no cell left), so it is rated with its loaded
 | pack rear stop | 1.61 (tilt30 az180) | 1.72 (-x) | - | - | FAIL |
 | node CMB | 0.915 (tilt15 az0) | 0.207 | 1.17 | - | FAIL |
 | node RC | 0.697 | 0.19 | 2.61 (mid RC-T2 along +z) | - | FAIL |
+| head | 12.4 (tilt30 az0) | 2.79 | 2.84 | - | FAIL |
+
+Not rated on the box: the carrier (killed by the box's memory twice), core pieces A and B (mg solves over 35 min); their drawn
+index is in each GitHub run's log ("drawn part on the same grid and cases").
+
+#### pass5 runs on GitHub Actions (Spark 5 Dec: no local runs)
+
+Every pass5 run is a job in `duet/gh_runs/overseer_topo.json` (20 jobs, 4 cores and 16 GB each, pypardiso): `duet/overseer/gh_job.sh`
+runs topo_run, then the h 1.0 rating into `<out>/rate.json` and nox/solid_check.py on the print file at erode 0.9 and 1.0. Gen
+scales (DEFAULT): x 1.0 and x 1.3 for each part whose drawn part fails (head also x 1.6), x 1.0 and x 0.7 for pod 2, x 1.0 for the
+plate; alternative: one job per part at x 1.0 and a second list for the failures. The plate's early strength check is off
+(`--set early_beta=0`, DEFAULT): its field has no cell away from the loads, so the check read None and the box's full run stopped
+with a TypeError in duet/topo/run.py early_check (an engine edit is not mine; the rating is the plate's final word anyway).
 
 #### The carrier's system pass (5 Dec, after three failed setups; DEFAULT)
 
