@@ -145,3 +145,19 @@ it  21 beta   32 J   4.0793 vol 0.1019 (dil 0.1720 g +0.004) grey  1.3% ch 0.100
 layout: stopped (grey) at it 21, beta 32, 1624 s
 layout: beta 32 done: eroded design 1 bodies, main 100.0%; drawn bodies outside the main body: 0
 layout done: 1892 s, peak 0.723452 GB
+build: organic surface at pitch 0.281 mm (x8), skins 5.74 cm3, field 12.81 cm3, in env - cuts 11.54 cm3 (layout 11.54, level offset +0.081 mm), fillet 2.5 mm, rims 1.0 mm, mesh 149,004 faces, 188 s
+build: 2 shells, volumes [11575.7, 0.0] mm3; dropped specks [0.0]; sealed cavities filled [] mm3
+audit: memory: build before the export cleanup: estimated peak 1.1 GB (held 0.24, gate 0.11, mesh 0.83) for a 37.7 x 41.3 x 24.5 mm part (3 M gate cells at 0.25 mm, 149,004 faces; held + the larger of gate and mesh, one after the other), limit 14 GB
+build: export cleanup: nothing to remove (6 s)
+build: export: 84,758 -> 84,758 faces, 0 degenerate + 0 folded faces dropped, 0 caps split (0 left), 0 shell(s) dropped [], 1 body(ies), first pass {'degenerate': 328, 'folded': 22, 'caps_split': 48, 'caps_left': 6, 'watertight': True, 'faces': 128918, 'n_dropped_shells': 0, 'dropped_shells': []}, simplified 0.005 mm, watertight
+audit: memory: build before the export cleanup: measured peak 0.63 GB (estimate 1.07 GB)
+audit: memory: build before the solid check: estimated peak 0.4 GB (held 0.27, gate 0.11, mesh 0.0) for a 37.7 x 41.3 x 24.5 mm part (3 M gate cells at 0.25 mm; held + the larger of gate and mesh, one after the other), limit 14 GB
+audit: memory: build before the solid check: measured peak 0.50 GB (estimate 0.38 GB)
+solid check: PASS {"bodies_plain": 1, "specks_plain": 0, "bodies_eroded": 1, "eroded_volumes_mm3": [7854.9], "sealed_voids": [], "inner_shells": [], "necks": [], "drawn_not_in_main": [], "thin_walls": [], "thin_allowed": [], "acute_edges": 0, "ok": true}
+function check: {'skin_mm3': 2022.2, 'skin_missing_mm3': 0.0, 'in_cuts_mm3': 0.0, 'outside_env_mm3': 0.0, 'ok': True}
+strength: worst index 0.30 in 'landing one foot XB4 tilt 30: 102.1 cm (moment_j: B3-B4)' at [8.9, -230.2, 174.0]
+render failed: No module named 'matplotlib'
+RESULT {"name": "B1", "solid_ok": true, "mass_g": 14.24, "worst": 0.296, "function_ok": true, "bodies": 1}
+early check vs final: 0.31 after beta 4 -> 0.30 built (ratio 1.06)
+final field vs built: 0.31 on the layout's field -> 0.30 built (built / field 0.96)
+SUMMARY {"part": "B1", "name": "node B1", "pas": "rr_skin", "tag": "sk1", "gen_scale": 1.0, "smoke": false, "h": 2.25, "backend": "direct", "caps": {"min_stage": 3, "max_stage": 5, "hold_stage": 6}, "time_limit_s": 36000.0, "gen_cm3": 5.59, "setup_hash": "14d59a1ac6b5", "fmm_path": "scipy_edt_fallback", "factor": "splu (scipy; pypardiso not installed)", "print_down_drone": [0.002, -0.259, 0.9659], "status": null, "fail": null, "engine_solid_ok": true, "mass_drawn_g": 13.73, "mass_engine_g": 14.24, "worst_topo": 0.296, "worst_topo_case": "landing one foot XB4 tilt 30: 102.1 cm (moment_j: B3-B4)", "worst_drawn": 0.445, "worst_drawn_case": "landing one foot XB1 tilt 30: 40.5 cm (moment_j: B1-CS+)", "total_s": 2115, "peak_gb": 0.723452, "peak_rss_gb": 0.54, "iterations": 0, "gate": {"gate": {"ok": true, "line": "/home/user/nox/.claude/worktrees/agent-a51e42291ec340253/duet/overseer/topo_runs/B1/rr_skin_sk1/B1.stl PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [7854.9], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 0, 'ok': True}"}, "wall2": {"ok": false, "line": "/home/user/nox/.claude/worktrees/agent-a51e42291ec340253/duet/overseer/topo_runs/B1/rr_skin_sk1/B1.stl FAIL {'bodies_plain': 1, 'bodies_eroded': 4, 'eroded_volumes_mm3': [7241.7, 3.2, 1.6, 1.3], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 1, 'ok': False}"}}, "print_extent_mm": [37.7, 41.3, 24.5], "mass_topo_g": 14.01, "accepted": false}
