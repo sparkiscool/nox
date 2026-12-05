@@ -1,7 +1,9 @@
 {
- "_why": "pass5 picks (5 Dec, GitHub run 47503141998): per part the lightest run that passes the requirement on rate.json (h 1.0: landing 30 cm to 30 deg <= 0.5, wall 1.5 m/s on +-x / +-y <= 1.0, handling 50 N <= 1.0, thrust 13 N <= 0.5) and nox/solid_check.py plain and --erode 1.0 on its print file and the print file's x-mirror. B3 is the node worker's pick (duet/overseer/topo/node_picks.json). Every other part stays drawn. Used by topo_swap.py --picks.",
+ "_why": "pass5 picks (5 Dec, GitHub run 47503141998): per part the lightest run that passes the requirement on rate.json (h 1.0: landing 30 cm to 30 deg <= 0.5, wall 1.5 m/s on +-x / +-y <= 1.0, handling 50 N <= 1.0, thrust 13 N <= 0.5) and nox/solid_check.py plain and --erode 1.0 on its print file and the print file's x-mirror. B3 is the node worker's pick (duet/overseer/topo/node_picks.json). Used by topo_swap.py --picks. Round 6a (GitHub run 47512940859): motor pod 1 (and 4, its y-mirror) pass5_g100h12 and node CMB pass5_g100h12, the lightest passing variants, rated the same way. Every other part stays drawn.",
  "rearstop": "duet/overseer/topo_runs/rearstop/pass5",
  "pod2": "duet/overseer/topo_runs/pod2/pass5_g70",
  "plate1": "duet/overseer/topo_runs/plate1/pass5",
- "B3": "duet/overseer/topo_runs/B3/rq_full26_q60"
+ "B3": "duet/overseer/topo_runs/B3/rq_full26_q60",
+ "pod1": "duet/overseer/topo_runs/pod1/pass5_g100h12",
+ "CMB": "duet/overseer/topo_runs/CMB/pass5_g100h12"
 }

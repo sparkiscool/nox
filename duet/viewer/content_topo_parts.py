@@ -25,13 +25,13 @@ OUT = os.path.join(ROOT, "duet/overseer/topo_runs/topo_parts_sheet.jpg")
 TITLE = "Overseer parts through topology (5 Dec)"
 GREY, GREEN, AMBER = (159, 180, 201), (98, 210, 162), (236, 172, 72)
 # part, drawn mesh, run (its <part>_drone.stl), taken, label (short: Spark 5 Dec, no data on the page)
-PARTS = [   # pass5 (5 Dec, GitHub run 47503141998, the requirement): duet/overseer/topo/pass5/picks.json, NOTES "pass5 results"
+PARTS = [   # pass5 (5 Dec, GitHub runs 47503141998 and round 6a 47512940859, the requirement): duet/overseer/topo/pass5/picks.json, NOTES "pass5 results"
     ("Pack rear stop", "pack_rear_stop", "rearstop/pass5", True, "taken: passes, same grams"),
     ("Motor plate (x4)", "motor_plate", "plate1/pass5", True, "taken: passes, 0.7 g lighter"),
     ("Motor pod 2 (and 3)", "motor_pod_2", "pod2/pass5_g70", True, "taken: passes, 1.2 g heavier"),
     ("Node B3", "node_b3", "B3/rq_full26_q60", True, "taken: 1.1 g lighter, passes the requirement"),
-    ("Motor pod 1 (and 4)", "motor_pod_1", "pod1/pass5_g130", False, "not taken: strong, one wall too thin"),
-    ("Node CMB", "node_cmb", "CMB/pass5", False, "not taken: strong, two thin necks"),
+    ("Motor pod 1 (and 4)", "motor_pod_1", "pod1/pass5_g100h12", True, "taken: passes, 3.1 g heavier"),   # round 6a (47512940859)
+    ("Node CMB", "node_cmb", "CMB/pass5_g100h12", True, "taken: passes, same grams"),                    # round 6a
     ("Node RC", "node_rc", "RC/pass5_g130", False, "not taken: loose bits, weak to a push"),
     ("Pack carrier", "pack_carrier", "carrier/pass5_g130", False, "not taken: loose bits, weak landing"),
     ("Core (front piece)", "core", "coreA/pass5_g130", False, "not taken: weak in a tilted landing"),
