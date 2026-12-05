@@ -67,6 +67,68 @@ def hex_ke(h, C):
     return 0.5 * (KE + KE.T), bmat(0.0, 0.0, 0.0)
 
 
+def hex_b(h, xi, et, ze):
+    """B (6, 24) of the side-h brick at the local point (xi, et, ze) in [-1, 1]^3 (LOCAL node order, engineering shear)."""
+    s = 2.0 * np.array(LOCAL, float) - 1.0
+    J = h / 2.0
+    dN = np.empty((8, 3))
+    dN[:, 0] = s[:, 0] * (1 + s[:, 1] * et) * (1 + s[:, 2] * ze) / 8.0
+    dN[:, 1] = s[:, 1] * (1 + s[:, 0] * xi) * (1 + s[:, 2] * ze) / 8.0
+    dN[:, 2] = s[:, 2] * (1 + s[:, 0] * xi) * (1 + s[:, 1] * et) / 8.0
+    dN /= J
+    B = np.zeros((6, 24))
+    for i in range(8):
+        x, y, z = dN[i]
+        B[0, 3 * i] = x; B[1, 3 * i + 1] = y; B[2, 3 * i + 2] = z
+        B[3, 3 * i] = y; B[3, 3 * i + 1] = x
+        B[4, 3 * i + 1] = z; B[4, 3 * i + 2] = y
+        B[5, 3 * i] = z; B[5, 3 * i + 2] = x
+    return B
+
+
+def hex_g(h, xi, et, ze):
+    """G (6, 9): the strain of Wilson's nine incompatible modes (1 - xi^2, 1 - et^2, 1 - ze^2 per displacement component)
+    at a local point; mode m = 3 * direction + component"""
+    J = h / 2.0
+    d = np.array([-2.0 * xi, -2.0 * et, -2.0 * ze]) / J          # d(1 - xi_q^2)/dx_q
+    G = np.zeros((6, 9))
+    for q in range(3):
+        for c in range(3):
+            m = 3 * q + c
+            g = np.zeros(3); g[q] = d[q]                         # gradient of the mode's shape function
+            x, y, z = g
+            col = np.zeros((6, 3))
+            col[0, 0] = x; col[1, 1] = y; col[2, 2] = z
+            col[3, 0] = y; col[3, 1] = x
+            col[4, 1] = z; col[4, 2] = y
+            col[5, 0] = z; col[5, 2] = x
+            G[:, m] = col[:, c]
+    return G
+
+
+def hex_ke_im(h, C):
+    """the brick with Wilson's incompatible modes (Wilson, Taylor, Doherty & Ghaboussi 1973; exact for a cube, so the patch
+    test holds), the nine modes condensed out: no parasitic shear in bending, so a wall one or two cells thick is not too
+    stiff. Returns KE (24, 24), B at the centre (6, 24) (the modes' strain is zero there) and R (9, 24), the condensed
+    modes alpha = R u_e, so the strain anywhere is (B(p) + G(p) R) u_e"""
+    g = 1.0 / np.sqrt(3.0)
+    J = h / 2.0
+    Kuu = np.zeros((24, 24)); Kua = np.zeros((24, 9)); Kaa = np.zeros((9, 9))
+    for a in (-g, g):
+        for b in (-g, g):
+            for c in (-g, g):
+                B = hex_b(h, a, b, c); G = hex_g(h, a, b, c)
+                Kuu += B.T @ C @ B * J ** 3
+                Kua += B.T @ C @ G * J ** 3
+                Kaa += G.T @ C @ G * J ** 3
+    R = -np.linalg.solve(Kaa, Kua.T)
+    KE = Kuu + Kua @ R
+    return 0.5 * (KE + KE.T), hex_b(h, 0.0, 0.0, 0.0), R
+
+
+ELEMENTS = ("q1", "im")
+
+
 def child_prolongation():
     """P_c (8, 24, 24): trilinear interpolation from a coarse element's 8 nodes to the 8 nodes of its child c
     (c = 4 ci + 2 cj + ck, the octant), per component."""
@@ -264,10 +326,17 @@ class Solver:
     EMIN_MG = 1e-6
 
     def __init__(self, shape, h, C, fixed, active=None, backend="auto", mem_gb=None, log=print, mg_tol=1e-5,
-                 mg_maxit=300, nu_smooth=2, omega=0.6, coarse_dofs=40000):
+                 mg_maxit=300, nu_smooth=2, omega=0.6, coarse_dofs=40000, element="q1"):
         self.grid = Grid(shape)
         self.h = h
-        self.KE, self.B0 = hex_ke(h, C)
+        self.element = element
+        self.R_im = None                       # element "im": the condensed incompatible modes, alpha = R_im u_e
+        if element == "im":
+            self.KE, self.B0, self.R_im = hex_ke_im(h, C)
+        elif element == "q1":
+            self.KE, self.B0 = hex_ke(h, C)
+        else:
+            raise ValueError(f"element {element!r}: one of {ELEMENTS}")
         self.C = C
         self.fixed = fixed
         self.log = log

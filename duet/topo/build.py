@@ -665,11 +665,47 @@ def function_check(P, part, layout=None):
                 ok=bool(max(missing, in_cuts, in_keep) < 0.5))
 
 
-def strength(layout, part_mesh=None, log=print, mask=None):
-    """as-built voxel FE on the layout grid: every real load case at nominal loads, transversely isotropic material,
-    failure indices in-layer (von Mises / A_xy) and across layers (sqrt((sigma_n+ / A_z)^2 + (tau_n / A_s)^2)) at
-    element centres; elements touching a loaded or fixed node are left out (point-load singularities). The material is
-    the built mesh voxelised, or a cell mask (the early check on the layout's own field, topo/run.py early_check)."""
+# ------------------------------------------------------------------------------------------------------ strength
+# The rated number of a case (Settings.strength_measure; env NOX_STRENGTH_MEASURE overrides). The failure index of a point
+# is max(in-layer von Mises / A_xy, across-layer sqrt((sigma_n+ / A_z)^2 + (tau_n / A_s)^2)); a measure turns the field of
+# that index over the built PETG into one number per case (in-layer and across rated apart, as before):
+#   peak       the old rating: the largest index at an element centre, elements touching a loaded or fixed node out. It does
+#              not converge where the field is singular (re-entrant corners, the rod / PETG wedge at a socket mouth, voxel
+#              staircases): T2's drawn node read 0.78 / 2.71 / 3.18 / 3.99 at h 1.4 / 1.2 / 1.0 / 0.8.
+#   peak_sub   the largest index over the n^3 sub-points of every rated element (Settings.strength_sub = n).
+#   skin1      peak with the elements on the part's surface (a face on void) left out.
+#   pm:d       the theory of critical distances, point method (Taylor 2007): the index d mm under the surface, as the largest
+#              index over the rated sub-points at least d deep (linear between the grid's depths).
+#   vm:R       the TCD volume method (Bellett, Taylor et al. 2005: R = 1.54 L): the index averaged over the built PETG in a
+#              ball of radius R mm, the largest average centred on a rated sub-point.
+#   vmc:R      vm on the element centres alone (no sub-points).
+#   hsv:V      the index exceeded over V mm3 of the rated PETG (the highly stressed volume).
+#   pct:p      the p-th percentile of the index by volume over the rated PETG.
+# Element (Settings.strength_element; env NOX_STRENGTH_ELEMENT): "q1" the trilinear brick, "im" with Wilson's incompatible
+# modes (no parasitic shear in a wall one or two cells thick in bending).
+STRENGTH_MEASURES = ("peak", "peak_sub", "skin1", "pm", "vm", "vmc", "hsv", "pct")
+
+
+def _sub_local(n):
+    """local coordinates of the n^3 sub-cell centres of an element, in the order (a, b, c) -> a n^2 + b n + c"""
+    t = (np.arange(n) + 0.5) / n * 2.0 - 1.0
+    return [(x, y, z) for x in t for y in t for z in t]
+
+
+def strength_setting(layout, measure=None, element=None, sub=None):
+    """(measure, element, sub) for strength(): the arguments, else the env (NOX_STRENGTH_MEASURE / _ELEMENT / _SUB), else the
+    layout's Settings"""
+    s = getattr(layout, "s", None)
+    m = measure or os.environ.get("NOX_STRENGTH_MEASURE") or getattr(s, "strength_measure", "peak")
+    e = element or os.environ.get("NOX_STRENGTH_ELEMENT") or getattr(s, "strength_element", "q1")
+    n = int(sub or os.environ.get("NOX_STRENGTH_SUB") or getattr(s, "strength_sub", 2))
+    return m, e, n
+
+
+def strength_solve(layout, part_mesh=None, log=print, mask=None, element="q1", backend="auto", mg_tol=None, cases=None,
+                   mem_gb=None):
+    """the as-built voxel FE of strength(): the built cells, the solve of every real case (or the named ones) and what the
+    measures need. Returns a dict (with fail when nothing built carries load)."""
     part = layout.part
     ins = getattr(part, "insert_cells", np.zeros(part.nel, bool))
     A = (np.asarray(mask, bool).ravel() if mask is not None else voxelise(part_mesh, *part.axes).ravel()) | ins   # inserts (rods) sit in their bores
@@ -681,25 +717,29 @@ def strength(layout, part_mesh=None, log=print, mask=None):
     if fl.any():
         log(f"strength: {int(fl.sum())} cells of the built part are joined to no support at h {part.h} (a feature under the cell size): left out")
         A &= ~fl
-    real = [c for c in layout.cases if not c.tie]
+    real = [c for c in layout.cases if not c.tie and (cases is None or c.name in cases)]
     if not (A & ~ins).any():
         # nothing built is joined to a support (10 Nov: scout_v4_frame, the export lost its 95 cm3 main shell, the 55 mm3 left
         # floated and argmax of an empty set ended the run with no result): a FAIL with its reason, never a crash
         why = (f"no built cell is joined to a support ({int(fl.sum())} floating cells, "
                f"{int(np.asarray(mask, bool).sum()) if mask is not None else 'mesh'} built): the part carries no load")
-        log(f"strength: FAIL: {why}")
-        return dict(rows=[], worst=None, worst_case=None, worst_at=None, ok=False, fail=why)
+        return dict(fail=why)
     E = np.where(ins, getattr(part, "stiff", np.ones(part.nel)), np.where(A, 1.0, 1e-9))
-    sol = Solver(part.shape, part.h, layout.C, part.supports, active=(A | layout.solid) & ~fl, backend="auto",
-                 log=lambda s_: None)
+    kw = dict(element=element)
+    if mg_tol:
+        kw["mg_tol"] = mg_tol
+    if mem_gb:
+        kw["mem_gb"] = mem_gb
+    sol = Solver(part.shape, part.h, layout.C, part.supports, active=(A | layout.solid) & ~fl, backend=backend,
+                 log=lambda s_: None, **kw)
     g = sol.grid
-    wg = layout.mat.density * 1e-6 * part.h ** 3 * 9.81
     F = np.zeros((part.ndof, len(real)))
     for q, c in enumerate(real):
         F[:, q] = c.F
         if c.fe is not None:
             F[:, q] += g.to_flat(g.scatter((A.astype(float)[:, None] * c.fe[None, :])[None]))[:, 0]
-    U = sol.solve(E, F, [c.support for c in real], keys=[c.name for c in real])
+    U = sol.solve(E, F, [c.support for c in real], keys=[c.name for c in real]) if real else np.zeros((part.ndof, 0))
+    del F
     edof = g.edof()
     enodes = edof[:, ::3] // 3
     hot = np.zeros(part.nn, bool)
@@ -708,39 +748,236 @@ def strength(layout, part_mesh=None, log=print, mask=None):
             hot[c.nodes] = True
     for fx in part.supports.values():
         hot[fx.any(1)] = True
-    keep = A & ~ins & ~hot[enodes].any(1)                                  # inserts carry load, are not PETG
-    CB = layout.C @ sol.B0
-    ax = layout.build_axis
+    pet = A & ~ins                                                         # inserts carry load, are not PETG
+    keep = pet & ~hot[enodes].any(1)
+    return dict(part=part, A=A, ins=ins, pet=pet, keep=keep, real=real, U=U, edof=edof, sol=sol, ax=layout.build_axis,
+                mat=layout.mat, C=layout.C, backend=sol.backend, dofs=sol.n_active_dofs, element=element)
+
+
+_MVM = np.array([[1, -.5, -.5, 0, 0, 0], [-.5, 1, -.5, 0, 0, 0], [-.5, -.5, 1, 0, 0, 0],
+                 [0, 0, 0, 3, 0, 0], [0, 0, 0, 0, 3, 0], [0, 0, 0, 0, 0, 3.]])
+
+
+def _indices(sgm, ax, Axy, Az, As):
     lay = [k for k, (i, j) in {3: (0, 1), 4: (1, 2), 5: (2, 0)}.items() if ax in (i, j)]
-    M = np.array([[1, -.5, -.5, 0, 0, 0], [-.5, 1, -.5, 0, 0, 0], [-.5, -.5, 1, 0, 0, 0],
-                  [0, 0, 0, 3, 0, 0], [0, 0, 0, 0, 3, 0], [0, 0, 0, 0, 0, 3.]])
+    vm = np.sqrt(np.maximum(np.einsum("ei,ij,ej->e", sgm, _MVM, sgm), 0.0))
+    sn = np.maximum(sgm[:, ax], 0.0)
+    tau2 = sum(sgm[:, k] ** 2 for k in lay)
+    return vm / Axy, np.sqrt((sn / Az) ** 2 + tau2 / As ** 2)
+
+
+def case_fields(S, q, sub=2):
+    """the index fields of case q over the PETG cells: in-layer and across at the element centres (nc,) and at the n^3
+    sub-points (nc, n^3); with element "im" the condensed modes' strain is added at the sub-points (it is zero at the centre)"""
+    part, sol = S["part"], S["sol"]
+    c = S["real"][q]
+    Axy, Az, As = allowables(S["mat"], c.cls)
+    idx = np.where(S["pet"])[0]
+    ue = S["U"][:, q][S["edof"][idx]]
+    from .fem import hex_b, hex_g
+    C = S["C"]
+    f1c, f2c = _indices(ue @ (C @ sol.B0).T, S["ax"], Axy, Az, As)
+    f1s = np.empty((len(idx), sub ** 3), np.float32)
+    f2s = np.empty_like(f1s)
+    for k, p in enumerate(_sub_local(sub)):
+        Bp = hex_b(part.h, *p)
+        if sol.R_im is not None:
+            Bp = Bp + hex_g(part.h, *p) @ sol.R_im
+        f1s[:, k], f2s[:, k] = _indices(ue @ (C @ Bp).T, S["ax"], Axy, Az, As)
+    return idx, (f1c, f2c), (f1s, f2s)
+
+
+class _SubGrid:
+    """the sub-points of the grid's elements as a grid of pitch h / n: element (i, j, k) sub-point (a, b, c) at
+    (n i + a, n j + b, n k + c)"""
+
+    def __init__(self, part, n, solid_cells):
+        self.n, self.h = n, part.h
+        self.hs = part.h / n
+        self.shape0 = tuple(part.shape)
+        self.shape = tuple(int(v) * n for v in part.shape)
+        self.lo = np.array([ax_[0] for ax_ in part.axes]) - part.h / 2.0
+        so = np.asarray(solid_cells, bool).reshape(part.shape)
+        self.solid = np.repeat(np.repeat(np.repeat(so, n, 0), n, 1), n, 2)
+        self._depth = None
+
+    def put(self, idx, vals, fill=0.0):
+        """element values (len(idx), n^3) -> a sub-grid array"""
+        n = self.n
+        out = np.full(self.shape, fill, np.float32)
+        i, j, k = np.unravel_index(idx, self.shape0)
+        for s_, (a, b, c) in enumerate([(a, b, c) for a in range(n) for b in range(n) for c in range(n)]):
+            out[n * i + a, n * j + b, n * k + c] = vals[:, s_]
+        return out
+
+    def depth(self):
+        """depth under the part's surface (inserts count as material) of every sub-point, mm"""
+        if self._depth is None:
+            pad = np.pad(self.solid, 1, constant_values=False)
+            self._depth = (ndi.distance_transform_edt(pad)[1:-1, 1:-1, 1:-1] * self.hs - self.hs / 2.0).astype(np.float32)
+        return self._depth
+
+    def pos(self, flat):
+        ijk = np.array(np.unravel_index(flat, self.shape), float)
+        return self.lo + (ijk + 0.5) * self.hs
+
+
+def _ball(R, hs):
+    r = int(np.floor(R / hs + 1e-9))
+    d = np.arange(-r, r + 1) * hs
+    X, Y, Z = np.meshgrid(d, d, d, indexing="ij")
+    return ((X * X + Y * Y + Z * Z) <= R * R + 1e-9).astype(np.float32)
+
+
+def _conv(a, k):
+    if k.size == 1:
+        return a * float(k.ravel()[0])
+    from scipy.signal import fftconvolve
+    return fftconvolve(a, k, mode="same")
+
+
+def parse_measure(m):
+    nm, _, arg = str(m).partition(":")
+    if nm not in STRENGTH_MEASURES:
+        raise ValueError(f"strength measure {m!r}: one of {STRENGTH_MEASURES} (pm, vm, vmc, hsv, pct with :arg)")
+    if nm in ("pm", "vm", "vmc", "hsv", "pct") and not arg:
+        raise ValueError(f"strength measure {m!r} needs its argument (pm:0.5, vm:1.54, hsv:1, pct:99.9)")
+    return nm, (float(arg) if arg else None)
+
+
+def field_measures(S, q, measures, sub=2, G=None):
+    """every measure of `measures` on case q: {measure: (inlayer, across, at)}"""
+    part = S["part"]
+    keep = S["keep"]
+    idx, (f1c, f2c), (f1s, f2s) = case_fields(S, q, sub)
+    kp = keep[idx]
+    state = {}
+
+    def cen():
+        if "cen" not in state:
+            state["cen"] = part.cell_centres()
+        return state["cen"]
+
+    def sub_grid():
+        if "G" not in state:
+            state["G"] = G if G is not None else _SubGrid(part, sub, S["A"])
+            Gs = state["G"]
+            state["keep_s"] = Gs.put(idx[kp], np.ones((int(kp.sum()), sub ** 3), np.float32)) > 0
+            state["pet_s"] = Gs.put(idx, np.ones((len(idx), sub ** 3), np.float32)) > 0
+        return state["G"]
+
+    def sg(key, arr):
+        if key not in state:
+            state[key] = sub_grid().put(idx, arr)
+        return state[key]
+    out = {}
+    for m in measures:
+        nm, arg = parse_measure(m)
+        res = []
+        for f_c, f_s, key in ((f1c, f1s, "f1"), (f2c, f2s, "f2")):
+            if nm in ("peak", "skin1"):
+                ok = kp
+                if nm == "skin1":
+                    if "inner" not in state:
+                        so = np.pad(S["A"].reshape(part.shape), 1)
+                        state["inner"] = ndi.binary_erosion(so, structure=ndi.generate_binary_structure(3, 1))[1:-1, 1:-1, 1:-1].ravel()
+                    ok = kp & state["inner"][idx]
+                if not ok.any():
+                    res.append((None, None)); continue
+                j = int(np.argmax(np.where(ok, f_c, -1.0)))
+                res.append((float(f_c[j]), cen()[idx[j]]))
+                continue
+            if nm == "vmc":
+                so = np.zeros(part.nel, np.float32); so[idx] = f_c
+                pm_ = np.zeros(part.nel, np.float32); pm_[idx] = 1.0
+                kc = np.zeros(part.nel, bool); kc[idx[kp]] = True
+                k = _ball(arg, part.h)
+                num = _conv(so.reshape(part.shape), k); den = _conv(pm_.reshape(part.shape), k)
+                av = np.where(kc.reshape(part.shape) & (den > 0.5), num / np.maximum(den, 1e-6), -1.0)
+                j = int(np.argmax(av))
+                res.append((float(av.flat[j]) if av.flat[j] >= 0 else None, cen()[j]))
+                continue
+            Gs = sub_grid()
+            keep_s, pet_s = state["keep_s"], state["pet_s"]
+            F_ = sg(key, f_s)
+            if nm == "peak_sub":
+                v = np.where(keep_s, F_, -1.0)
+                j = int(np.argmax(v))
+                res.append((float(v.flat[j]) if v.flat[j] >= 0 else None, Gs.pos(j)))
+            elif nm == "pm":
+                D = Gs.depth()
+                dd, ff = D[keep_s], F_[keep_s]
+                if not len(ff):
+                    res.append((None, None)); continue
+                # the envelope M(d) = the largest index at least d deep, linear between the grid's depths
+                ud, inv = np.unique(dd, return_inverse=True)
+                mx = np.full(len(ud), -1.0)
+                np.maximum.at(mx, inv, ff)
+                env = np.maximum.accumulate(mx[::-1])[::-1]
+                if arg <= ud[0]:
+                    val = env[0]
+                elif arg >= ud[-1]:
+                    val = env[-1]
+                else:
+                    i1 = int(np.searchsorted(ud, arg)); i0 = i1 - 1
+                    t = (arg - ud[i0]) / (ud[i1] - ud[i0])
+                    val = (1 - t) * env[i0] + t * env[i1]
+                v = np.where(keep_s & (D >= min(arg, float(ud[-1])) - 1e-6), F_, -1.0)
+                j = int(np.argmax(v))
+                res.append((float(val), Gs.pos(j)))
+            elif nm == "vm":
+                kk = _ball(arg, Gs.hs)
+                num = _conv(np.where(pet_s, F_, 0.0).astype(np.float32), kk)
+                den = _conv(pet_s.astype(np.float32), kk)
+                av = np.where(keep_s & (den > 0.5), num / np.maximum(den, 1e-6), -1.0)
+                j = int(np.argmax(av))
+                res.append((float(av.flat[j]) if av.flat[j] >= 0 else None, Gs.pos(j)))
+            elif nm in ("hsv", "pct"):
+                ff = np.sort(F_[keep_s])[::-1]
+                if not len(ff):
+                    res.append((None, None)); continue
+                n_ = int(np.ceil(arg / Gs.hs ** 3)) if nm == "hsv" else int(np.ceil((1.0 - arg / 100.0) * len(ff)))
+                res.append((float(ff[min(max(n_, 1), len(ff)) - 1]), None))
+        (v1, at1), (v2, at2) = res
+        at = at1 if (v1 or 0) >= (v2 or 0) else at2
+        out[m] = (v1, v2, None if at is None else np.round(np.asarray(at, float), 1).tolist())
+    return out
+
+
+def strength(layout, part_mesh=None, log=print, mask=None, measure=None, element=None, sub=None):
+    """as-built voxel FE on the layout grid: every real load case at nominal loads, transversely isotropic material,
+    failure indices in-layer (von Mises / A_xy) and across layers (sqrt((sigma_n+ / A_z)^2 + (tau_n / A_s)^2)), each case
+    rated by the measure (strength_setting: Settings.strength_measure / strength_element / strength_sub, or the env
+    NOX_STRENGTH_MEASURE / _ELEMENT / _SUB; "peak" with "q1", the largest index at an element centre with the elements
+    touching a loaded or fixed node left out, is the old rating; STRENGTH_MEASURES above). The material is the built mesh
+    voxelised, or a cell mask (the early check on the layout's own field, topo/run.py early_check)."""
+    measure, element, sub = strength_setting(layout, measure, element, sub)
+    parse_measure(measure)
+    S = strength_solve(layout, part_mesh, log=log, mask=mask, element=element)
+    if S.get("fail"):
+        log(f"strength: FAIL: {S['fail']}")
+        return dict(rows=[], worst=None, worst_case=None, worst_at=None, ok=False, fail=S["fail"], measure=measure,
+                    element=element)
+    keep = S["keep"]
     rows = []
-    cen = part.cell_centres()
-    idx = np.where(keep)[0]
-    for q, c in enumerate(real):
+    G = None if parse_measure(measure)[0] in ("peak", "skin1", "vmc") else _SubGrid(S["part"], sub, S["A"])
+    for q, c in enumerate(S["real"]):
         if c.cls is None:
             continue
-        Axy, Az, As = allowables(layout.mat, c.cls)
-        if not len(idx):                                                   # every built cell touches a load or a support
+        if not keep.any():                                                 # every built cell touches a load or a support
             rows.append(dict(case=c.name, cls=c.cls, inlayer=None, across=None, at=None)); continue
-        ue = U[:, q][edof[idx]]
-        sgm = ue @ CB.T
-        vm = np.sqrt(np.maximum(np.einsum("ei,ij,ej->e", sgm, M, sgm), 0.0))
-        sn = np.maximum(sgm[:, ax], 0.0)
-        tau2 = sum(sgm[:, k] ** 2 for k in lay)
-        f1 = vm / Axy
-        f2 = np.sqrt((sn / Az) ** 2 + tau2 / As ** 2)
-        j1, j2 = int(np.argmax(f1)), int(np.argmax(f2))
-        rows.append(dict(case=c.name, cls=c.cls, inlayer=round(float(f1[j1]), 3), across=round(float(f2[j2]), 3),
-                         at=cen[idx[j1 if f1[j1] >= f2[j2] else j2]].round(1).tolist()))
+        v1, v2, at = field_measures(S, q, [measure], sub=sub, G=G)[measure]
+        rows.append(dict(case=c.name, cls=c.cls, inlayer=None if v1 is None else round(v1, 3),
+                         across=None if v2 is None else round(v2, 3), at=at))
     rated = [r for r in rows if r["inlayer"] is not None]
-    worst = max(rated, key=lambda r: max(r["inlayer"], r["across"])) if rated else None
+    worst = max(rated, key=lambda r: max(r["inlayer"], r["across"] or 0.0)) if rated else None
     fail = None if worst is not None or not rows else "no built cell away from the loads and supports to rate"
-    log(f"strength: worst index {max(worst['inlayer'], worst['across']):.2f} in '{worst['case']}' at {worst['at']}"
+    wv = None if worst is None else max(worst["inlayer"], worst["across"] or 0.0)
+    log(f"strength: worst index {wv:.2f} in '{worst['case']}' at {worst['at']} ({measure}, {element})"
         if worst else f"strength: FAIL: {fail}" if fail else "strength: no classed load cases")
-    return dict(rows=rows, worst=None if worst is None else max(worst["inlayer"], worst["across"]),
-                worst_case=None if worst is None else worst["case"], worst_at=None if worst is None else worst["at"],
-                ok=fail is None, **({"fail": fail} if fail else {}))
+    return dict(rows=rows, worst=wv, worst_case=None if worst is None else worst["case"],
+                worst_at=None if worst is None else worst["at"], ok=fail is None, measure=measure, element=element,
+                **({"fail": fail} if fail else {}))
 
 
 # ------------------------------------------------------------------------------------------------------ outputs
