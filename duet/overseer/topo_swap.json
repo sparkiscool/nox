@@ -1,28 +1,88 @@
 {
  "assembly": "duet/overseer/overseer_duet_topo.assembly.json",
  "frame": "duet/overseer/overseer_duet_topo.frame.json",
- "mass_total_g": 2346.9,
- "mass_total_g_drawn": 2353.9,
+ "mass_total_g": 2281.4,
+ "mass_total_g_drawn": 2282.9,
  "swapped": [
   {
-   "part": "node CMB",
-   "mass_drawn_g": 26.4,
-   "mass_topo_g": 19.39,
-   "delta_g": -7.01,
-   "run": "duet/overseer/topo_runs/CMB/pass1_g40",
+   "part": "node B3",
+   "mass_drawn_g": 16.67,
+   "mass_topo_g": 15.55,
+   "delta_g": -1.12,
+   "run": "duet/overseer/topo_runs/B3/rq_full26_q60",
    "accepted": true,
-   "worst_topo": 0.799,
-   "worst_drawn": 1.92
+   "worst_topo": 0.514,
+   "worst_drawn": 0.53
+  },
+  {
+   "part": "motor plate 1",
+   "mass_drawn_g": 4.19,
+   "mass_topo_g": 3.47,
+   "delta_g": -0.72,
+   "run": "duet/overseer/topo_runs/plate1/pass5",
+   "accepted": true,
+   "worst_topo": 0.095,
+   "worst_drawn": null
+  },
+  {
+   "part": "motor pod 2",
+   "mass_drawn_g": 14.5,
+   "mass_topo_g": 15.71,
+   "delta_g": 1.21,
+   "run": "duet/overseer/topo_runs/pod2/pass5_g70",
+   "accepted": true,
+   "worst_topo": 0.338,
+   "worst_drawn": 0.646
+  },
+  {
+   "part": "motor plate 2",
+   "mass_drawn_g": 4.19,
+   "mass_topo_g": 3.47,
+   "delta_g": -0.72,
+   "run": "duet/overseer/topo_runs/plate1/pass5 (posed)",
+   "accepted": true,
+   "worst_topo": 0.095,
+   "worst_drawn": null
+  },
+  {
+   "part": "motor pod 3",
+   "mass_drawn_g": 14.5,
+   "mass_topo_g": 15.71,
+   "delta_g": 1.21,
+   "run": "duet/overseer/topo_runs/pod2/pass5_g70 (mirrored in y)",
+   "accepted": true,
+   "worst_topo": 0.338,
+   "worst_drawn": 0.646
+  },
+  {
+   "part": "motor plate 3",
+   "mass_drawn_g": 4.19,
+   "mass_topo_g": 3.47,
+   "delta_g": -0.72,
+   "run": "duet/overseer/topo_runs/plate1/pass5 (posed)",
+   "accepted": true,
+   "worst_topo": 0.095,
+   "worst_drawn": null
+  },
+  {
+   "part": "motor plate 4",
+   "mass_drawn_g": 4.19,
+   "mass_topo_g": 3.47,
+   "delta_g": -0.72,
+   "run": "duet/overseer/topo_runs/plate1/pass5 (posed)",
+   "accepted": true,
+   "worst_topo": 0.095,
+   "worst_drawn": null
   },
   {
    "part": "pack rear stop",
    "mass_drawn_g": 9.22,
-   "mass_topo_g": 9.22,
-   "delta_g": 0.0,
-   "run": "duet/overseer/topo_runs/rearstop/pass1",
+   "mass_topo_g": 9.28,
+   "delta_g": 0.06,
+   "run": "duet/overseer/topo_runs/rearstop/pass5",
    "accepted": true,
-   "worst_topo": 0.716,
-   "worst_drawn": 5.51
+   "worst_topo": 0.967,
+   "worst_drawn": 2.163
   }
  ],
  "kept_drawn": [
@@ -33,55 +93,16 @@
   "node B0",
   "node B1",
   "node B2",
-  "node B3",
   "node B7",
   "node RC",
   "node RB",
   "node CML",
+  "node CMB",
   "node NA",
   "motor pod 1",
-  "motor pod 2",
   "core",
   "head mount",
   "pack carrier"
  ],
- "overlaps": [],
- "tests": [
-  {
-   "cmd": "duet/tests/landing.py duet/overseer/overseer_duet_topo.frame.json duet/overseer/overseer_duet_topo.assembly.json --out duet/results/overseer_duet_topo_landing.json",
-   "rc": 0,
-   "tail": [
-    "   103.9 cm  one foot 30 moment_j: B3-B4  | one foot XB4 tilt 30 ['XB1', 'XB6']",
-    "    40.6 cm  one foot 30 moment_j: B5-CS-  | one foot XB5 tilt 30 ['XB0', 'XB2']",
-    "    57.7 cm  one foot 30 moment_i: CMB-RB  | one foot XB6 tilt 30 ['XB0', 'XB3']",
-    "    56.6 cm  one foot 30 spring capacity: velcro pack: up the two strap bars' feet, sideways  | one foot XB7 tilt 30 ['XB6', 'XB3']",
-    "  flat drop 0.3 m: {'decel_g': 62.2, 'foot_N': 249.4, 'foot_travel_mm': 4.82, 'member_N': 520.6, 'member': 'B7-B0', 'broken': False}",
-    "  flat drop 0.5 m: {'decel_g': 70.1, 'foot_N': 287.7, 'foot_travel_mm': 9.79, 'member_N': 642.0, 'member': 'B7-B0', 'broken': False}",
-    "  flat drop 1.0 m: {'decel_g': 103.0, 'foot_N': 591.6, 'foot_travel_mm': 10.66, 'member_N': 903.4, 'member': 'KM--CA2', 'broken': True}",
-    "  flat drop 1.5 m: {'decel_g': 140.8, 'foot_N': 1018.4, 'foot_travel_mm': 10.94, 'member_N': 1411.5, 'member': 'KM--CA2', 'broken': True}",
-    "/usr/local/lib/python3.13/dist-packages/trimesh/triangles.py:550: RuntimeWarning: divide by zero encountered in divide",
-    "  inverse_denominator = 1.0 / (dot00 * dot11 - dot01 * dot01)",
-    "/usr/local/lib/python3.13/dist-packages/trimesh/triangles.py:555: RuntimeWarning: invalid value encountered in subtract",
-    "  barycentric[:, 0] = 1 - barycentric[:, 1] - barycentric[:, 2]"
-   ]
-  },
-  {
-   "cmd": "duet/overseer/topo_check.py duet/overseer/overseer_duet_topo.frame.json duet/overseer/overseer_duet_topo.assembly.json duet/results/overseer_duet_topo.json",
-   "rc": 0,
-   "tail": [
-    "T4 body_decel_g_max_at_3mps pack 67.7",
-    "T5 first_elastic_hz 58.1",
-    "T5 pod_first_mode_min_hz 50.5",
-    "T5 pod_thrust_defl_max_mm_per_N 0.003",
-    "T5 sensor_first_mode_min_hz 101.6",
-    "T5 modes_in_1P_band 1",
-    "t6: System: overseer_duet, cage first 8.4 mm (E) at -X (camera rear), shell 55 rods closed, h/w 0.24, fit 0.0 mm\u00b3 (E), bbox 85.1 L (E), extents 673 x 604 x 209 mm (E), mass 2347 g (E), CG 0.6 mm off thrust axis (E) [+0.5, +0.3, -53.4], 28.8 mm without swap parts (reported, L exception)",
-    "solid: 40 files, 1 fail ['core']",
-    "/usr/local/lib/python3.13/dist-packages/trimesh/triangles.py:550: RuntimeWarning: divide by zero encountered in divide",
-    "  inverse_denominator = 1.0 / (dot00 * dot11 - dot01 * dot01)",
-    "/usr/local/lib/python3.13/dist-packages/trimesh/triangles.py:555: RuntimeWarning: invalid value encountered in subtract",
-    "  barycentric[:, 0] = 1 - barycentric[:, 1] - barycentric[:, 2]"
-   ]
-  }
- ]
+ "overlaps": []
 }

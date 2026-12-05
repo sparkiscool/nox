@@ -1,5 +1,7 @@
 # Conquest side bumper (left; the right is its mirror), 5 Dec
 
+**Superseded, 5 Dec night.** The swing hinge bumper (two shocks a side, wheels on the bumper; `swing.py`, unfinished `swing_finish.py`) was screened and flown on GitHub (run 47503863917): XL, LK, SQ, TQ and SW each pass all 12 hit and drop cases at gaps 30 and 105 (89 to 144 g at the core, F); XH builds nothing. Record: `swing/results_from_logs.json`. Spark replaced it the same night with wheels that are the side bumpers and no springs (see `../wheels/`). The eight-shock notes below are older still.
+
 Worker draft for the Conquest (Spark's new Overseer: mechanical armour on springs). Script: `bumper.py` (writes
 `bumper.json`, `press_model.json`, `hardpoints_needed.json`, `meshes/`, `pics/`). Numbers are tagged P published,
 M measured, C calculated, E estimate, F model (the impact and press models in `bumper.py`). Every number below comes from

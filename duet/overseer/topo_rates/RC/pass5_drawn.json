@@ -1,0 +1,150 @@
+{
+ "worst": 2.614,
+ "worst_case": "handling 50 N at the middle of RC-T2 along its +z [x1, limit 1]",
+ "worst_at": [
+  -8.9,
+  5.5,
+  32.6
+ ],
+ "fail": null,
+ "passed": false,
+ "rows": [
+  {
+   "case": "landing tilt30 az0 on XB7 [x2, limit 0.5]",
+   "inlayer": 0.43,
+   "across": 0.511,
+   "reading": 0.511,
+   "as_built": 0.256,
+   "limit": 0.5,
+   "ok": true
+  },
+  {
+   "case": "landing tilt15 az0 on XB7 [x2, limit 0.5]",
+   "inlayer": 0.5,
+   "across": 0.454,
+   "reading": 0.5,
+   "as_built": 0.25,
+   "limit": 0.5,
+   "ok": true
+  },
+  {
+   "case": "landing tilt30 az225 on XB4 [x2, limit 0.5]",
+   "inlayer": 0.703,
+   "across": 1.394,
+   "reading": 1.394,
+   "as_built": 0.697,
+   "limit": 0.5,
+   "ok": false
+  },
+  {
+   "case": "landing tilt30 az135 on XB2 [x2, limit 0.5]",
+   "inlayer": 0.705,
+   "across": 1.387,
+   "reading": 1.387,
+   "as_built": 0.694,
+   "limit": 0.5,
+   "ok": false
+  },
+  {
+   "case": "landing flat on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4 [x2, limit 0.5]",
+   "inlayer": 0.561,
+   "across": 0.459,
+   "reading": 0.561,
+   "as_built": 0.281,
+   "limit": 0.5,
+   "ok": true
+  },
+  {
+   "case": "landing tilt15 az135 on XB2 [x2, limit 0.5]",
+   "inlayer": 0.287,
+   "across": 0.308,
+   "reading": 0.308,
+   "as_built": 0.154,
+   "limit": 0.5,
+   "ok": true
+  },
+  {
+   "case": "landing tilt15 az225 on XB4 [x2, limit 0.5]",
+   "inlayer": 0.418,
+   "across": 0.924,
+   "reading": 0.924,
+   "as_built": 0.462,
+   "limit": 0.5,
+   "ok": true
+  },
+  {
+   "case": "landing tilt30 az45 on XB0 [x2, limit 0.5]",
+   "inlayer": 0.341,
+   "across": 0.389,
+   "reading": 0.389,
+   "as_built": 0.195,
+   "limit": 0.5,
+   "ok": true
+  },
+  {
+   "case": "hit wall -x on XB3-T3-RB-T4 [x1, limit 1]",
+   "inlayer": 0.043,
+   "across": 0.034,
+   "reading": 0.043,
+   "as_built": 0.043,
+   "limit": 1.0,
+   "ok": true
+  },
+  {
+   "case": "hit wall +y on T1-T2-XB1 [x1, limit 1]",
+   "inlayer": 0.085,
+   "across": 0.189,
+   "reading": 0.189,
+   "as_built": 0.189,
+   "limit": 1.0,
+   "ok": true
+  },
+  {
+   "case": "hit wall -y on T6-T5-XB5 [x1, limit 1]",
+   "inlayer": 0.086,
+   "across": 0.19,
+   "reading": 0.19,
+   "as_built": 0.19,
+   "limit": 1.0,
+   "ok": true
+  },
+  {
+   "case": "handling 50 N at the middle of RC-T5 along its +z [x1, limit 1]",
+   "inlayer": 1.625,
+   "across": 2.61,
+   "reading": 2.61,
+   "as_built": 2.61,
+   "limit": 1.0,
+   "ok": false
+  },
+  {
+   "case": "handling 50 N at the middle of RC-T5 along its -z [x1, limit 1]",
+   "inlayer": 1.625,
+   "across": 2.378,
+   "reading": 2.378,
+   "as_built": 2.378,
+   "limit": 1.0,
+   "ok": false
+  },
+  {
+   "case": "handling 50 N at the middle of RC-T2 along its +z [x1, limit 1]",
+   "inlayer": 1.627,
+   "across": 2.614,
+   "reading": 2.614,
+   "as_built": 2.614,
+   "limit": 1.0,
+   "ok": false
+  }
+ ],
+ "h": 1.0,
+ "hot": "loads and supports out",
+ "cells": 179200,
+ "part": "RC",
+ "pas": "pass5",
+ "tag": "drawn",
+ "mesh": "duet/overseer/topo/pass5/RC/orig.stl",
+ "volume_mm3": 16351.8,
+ "s": 191.3,
+ "peak_rss_gb": 1.44,
+ "backend": "auto"
+}

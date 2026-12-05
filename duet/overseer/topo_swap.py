@@ -1,6 +1,12 @@
 """Put each accepted topology part into the Duet Overseer's assembly in pose and rerun the checks on the assembled drone.
 
   python3 duet/overseer/topo_swap.py [--pass pass1] [--gate-index] [--no-tests]
+  python3 duet/overseer/topo_swap.py --picks duet/overseer/topo/pass5/picks.json [--no-tests]
+
+--picks (pass5, 5 Dec): a JSON {part key: run folder} of runs already picked on the requirement (rate.json, the solid gate and
+the 2.0 wall on the print file and its x-mirror), taken as they are; every other part stays drawn. "plate1" swaps motor plate 1
+and poses its result on plates 2 to 4 (one mesh, four poses). A node worker's pick (duet/overseer/topo/node_picks.json) goes in
+the same way when its drone-pose mesh sits where the drawn node is (bounds within 3 mm).
 
 Per part in topo_prep.run_parts: the lightest accepted full run of that pass (duet/overseer/topo_runs/<part>/<pass>[_<tag>]/summary.json
 "accepted" and no heavier than the drawn part; --gate-index also takes one whose gate and 2.0 wall pass and whose index is no worse than the drawn part's at any mass)
@@ -66,31 +72,57 @@ def main():
     ap.add_argument("--pass", dest="pas", default="pass1")
     ap.add_argument("--gate-index", action="store_true")
     ap.add_argument("--no-tests", action="store_true")
+    ap.add_argument("--picks", help="a JSON {part key: run folder}: those runs, as picked, and no others")
     a = ap.parse_args()
+    picks = {k: v for k, v in json.load(open(a.picks)).items() if not k.startswith("_")} if a.picks else None
     asm = json.load(open(ASM)); fr = json.load(open(FRAME))
     out_mesh = os.path.join(HERE, "meshes_topo"); os.makedirs(out_mesh, exist_ok=True)
     rows = {r["name"]: r for r in asm["parts"]}
     keys = run_parts(asm)
+    plates = [r["name"] for r in asm["parts"] if r["name"].startswith("motor plate ")]
+    if picks is not None and "plate1" in picks and "motor plate 1" in rows:
+        keys["plate1"] = "motor plate 1"
     chosen, kept = {}, []
     for key, name in keys.items():
-        got = pick(key, a.pas, a.gate_index)
-        if got is None:
-            kept.append(name); continue
-        d, s = got
+        if picks is not None:
+            if key not in picks:
+                kept.append(name); continue
+            d = os.path.join(ROOT, picks[key]); s = json.load(open(os.path.join(d, "summary.json")))
+            rj = os.path.join(d, "rate.json")
+            if os.path.exists(rj):                     # the h 1.0 rating is the part's word (topo_rate.py)
+                s = dict(s, worst_topo=json.load(open(rj)).get("worst"))
+            s = dict(s, accepted=True)                 # picked on the requirement
+        else:
+            got = pick(key, a.pas, a.gate_index)
+            if got is None:
+                kept.append(name); continue
+            d, s = got
         R = np.asarray(json.load(open(os.path.join(d, "result.json")))["R_drone_to_print"], float)
         dr = trimesh.load(os.path.join(d, f"{key}_drone.stl"), force="mesh")
         pr, P = on_bed(dr, R.T @ np.array([0, 0, -1.0]))
         fn = os.path.join(out_mesh, f"{key}_topo.stl"); shutil.copyfile(os.path.join(d, f"{key}_print.stl"), fn)
         t = trimesh.load(fn, force="mesh"); chk = t.copy(); chk.apply_transform(P)
         assert np.abs(chk.bounds - dr.bounds).max() < 0.05, f"{key}: print file + pose does not land on the drone-pose file"
+        if picks is not None and rows[name].get("mesh"):   # a pick from another build must sit where the drawn part is
+            t0 = trimesh.load(os.path.join(ROOT, rows[name]["mesh"]), force="mesh")
+            if rows[name].get("pose"):
+                t0.apply_transform(np.asarray(rows[name]["pose"], float))
+            off = float(np.abs(t0.bounds - dr.bounds).max())
+            if off > 3.0:
+                print(f"{key}: the pick's drone-pose mesh is {off:.1f} mm off the drawn part's place: kept drawn")
+                kept.append(name); continue
         chosen[name] = dict(key=key, run=os.path.relpath(d, ROOT), mesh=fn, drone=dr, P=P, accepted=bool(s.get("accepted")),
                             worst_topo=s.get("worst_topo"), worst_drawn=s.get("worst_drawn"))
-    for tw, (base, how) in TWIN_OF.items():          # twins of a swapped base
+    twins = dict(TWIN_OF)
+    twins.update({pl: ("motor plate 1", "pose") for pl in plates if pl != "motor plate 1"})   # one plate mesh, four poses
+    for tw, (base, how) in twins.items():          # twins of a swapped base
         if base not in chosen or tw not in rows:
             continue
         c = chosen[base]
         if how == "mirror":
-            m = c["drone"].copy(); m.apply_transform(np.diag([1.0, -1.0, 1.0, 1.0])); m.invert()
+            m = c["drone"].copy(); m.apply_transform(np.diag([1.0, -1.0, 1.0, 1.0]))
+            if m.volume < 0:                         # trimesh 4+ already flips a reflection's faces; an extra invert() turned
+                m.invert()                           # the twin inside out (motor pod 3 at -15.7 g, 5 Dec)
             pd = rows[tw].get("print_down") or (np.diag([1.0, -1.0, 1.0]) @ np.asarray(rows[base].get("print_down") or [0, 0, -1.0])).tolist()
             pr, P = on_bed(m, pd)
             fn = os.path.join(out_mesh, f"{key_of(tw)}_topo.stl"); pr.export(fn)
@@ -102,6 +134,7 @@ def main():
             chosen[tw] = dict(c, P=Pb @ np.linalg.inv(Pbase) @ c["P"], twin_of=base, run=c["run"] + " (posed)")
     node_of = {f"node {n}": n for n in fr["node_names"]}
     node_of.update({f"motor pod {k + 1}": f"P{k}" for k in range(4)})
+    node_of.update({f"motor plate {k + 1}": f"P{k}" for k in range(4)})
     body_of = {"core": "core", "head mount": "head", "pack carrier": "carrier", "pack rear stop": "carrier"}
     delta_node, delta_body, report = {}, {}, []
     for r in asm["parts"]:
@@ -124,7 +157,7 @@ def main():
             delta_body[body_of[nm]] = delta_body.get(body_of[nm], 0.0) + dm
     tot = sum(r.get("mass_g", 0) or 0 for r in asm["parts"])
     asm["mass_total_g_drawn"] = asm.get("mass_total_g"); asm["mass_total_g"] = round(tot, 1)
-    asm["topo_swap"] = dict(pass_=a.pas, swapped=report, kept_drawn=kept)
+    asm["topo_swap"] = dict(pass_=a.pas if picks is None else os.path.relpath(a.picks, ROOT), swapped=report, kept_drawn=kept)
     asm_out = os.path.join(HERE, "overseer_duet_topo.assembly.json")
     from duet.overseer.relpaths import rel as _rel
     json.dump(_rel(asm), open(asm_out, "w"), indent=1)   # repo-relative mesh paths (coordinator, 5 Dec)
