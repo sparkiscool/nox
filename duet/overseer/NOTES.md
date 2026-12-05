@@ -797,13 +797,13 @@ number: `duet/overseer/topo/node_picks.json`; each node's `duet/overseer/topo_ru
 | CML | drawn | 14.23 | PASS: handling 0.302; every grown run (12.7 g) failed the gate, a loose second body | 687bb146 |
 | T1 | drawn | 6.10 | PASS: handling 0.481; grown (6.05 to 6.13) failed handling 1.33 at RC-T1's middle | 687bb146 |
 | NA | drawn (split) | 5.07 | PASS with Spark's waiver: hit 1.031, handling 0.947, landing 0.409, pull-out 0.454 | 58ae2906 |
-| B1 | none | 13.73 | FAIL: x 1.6 / 2.5 a 2.1 mm3 island at the 2.0 wall, landing 0.782 / 0.522, handling 1.21 (T1-B1) | 88ed0a16 |
-| B2 | none | 10.66 | FAIL: handling 2.24 / 1.48 / 1.22 at B2-T3's middle (+y) | 99411c2c |
-| B7 | none | 22.51 | FAIL: every case and the 30 cm landing pass (u 0.79), but the print has a 1.41 mm wall (gate); drawn handling 1.065 | 6f4e42a1 |
+| B1 | none | 13.73 | FAIL (rerun, every case): x 1.6 handling 1.177 at B1-T2's middle, landing 0.899; x 2.5 (17.03) handling 1.030, landing 0.524, mirror gate | b6edc27d |
+| B2 | grown x 2.5, every case | 10.66 -> 12.23 | PASS (rerun): handling 0.679, landing 0.128, hit 0.070, landing v1 37.0 cm; x 1.6 handling 1.657 | 1682be89 |
+| B7 | grown x 1.0, every case | 22.51 -> 22.12 | PASS (rerun): handling 0.594, landing 0.407, 30 cm landing u 0.787 (B7's own 0.755), landing v1 37.1 cm, no thin wall; x 1.6 passes at 23.99 | 356f9245 |
 | T0 | none | 5.25 | FAIL: handling 1.79 / 1.79 / 1.71 at T7-T0's middle; drawn 1.662 | 03426a5b |
 | T2 | none | 4.89 | FAIL: every run stopped early at 3.43; drawn handling 3.677 at RC-T2's middle | 589a56e6 |
-| T3 | none | 5.90 | FAIL: handling 1.29 / 1.49 / 1.84 at RC-T3's middle; drawn 1.855 | f10e9a1b |
-| RB | none | 2.51 | FAIL: x 1.6 handling 1.379 at RC-RB's middle; x 1.0 / 0.8 not taken by the run; drawn 1.029 | 39aed214 |
+| T3 | none | 5.90 | FAIL (rerun, every case): handling 1.317 / 1.265 (x 1.0 / 1.6) at RC-T3's middle; x 1.6 print gate | 402cd4d2 |
+| RB | none | 2.51 | FAIL (rerun, every case): x 2.5 (2.98) handling 1.237 at RC-RB's middle; x 1.6 made no mesh | 91821393 |
 | S0 | none | 4.04 | FAIL: no room (wholly in the L2's field); drawn handling 1.18 at NA-S0's middle | 306307e5 |
 
 Every pick also passes the solid gate and the 2.0 wall on its print file and its mirror (the drawn ones checked on their setups'
@@ -815,6 +815,8 @@ B2-T3, T1-B1 and RC-T1 were not among them; (2) the run's grid is 15 % coarser t
 1.286 in the check, the same case). So the setup changes, not the criteria: the rerun (GitHub run 47507619063, `duet/gh_runs/overseer_nodes2.json`,
 `node_job.py --all-cases --h-scale 1.0`, run folders `<pass>_a<scale>`) runs T3 (x 1.0, 1.6), B2, B1, RB (x 1.6, 2.5) and B7 (x 1.0,
 1.6) on every case at the check's own grid.
+
+**The rerun (GitHub run 47507619063, 5 Dec).** It took B2 (x 2.5, 12.23 g) and B7 (x 1.0, 22.12 g; its 1.41 mm wall was the coarse grid's). B1, T3 and RB still fail handling at a long rod's middle (B1-T2 1.03, RC-T3 1.27, RC-RB 1.24 at their best) with growth doubled: the rod's socket moment, the same as T0 and T2, so the fix is the rod (deeper sockets, a 6 x 4 tube or a middle node), not more growth. 7 of 13 pass now: B0, B3, CML, T1, NA (waiver), B2, B7; twins B6 = B0, CMR = CML, T6 = T1, B4 = B2. The landing checks read the 0.585 layer rule on every socket (local probe on the job's own build path, 5 Dec, F).
 
 **What in the layout must change (no run fixes these).** T0: 50 N at the middle of T7-T0, the 428 mm front top rod, is 2.7 N m
 (E) at each socket, past what T0's room carries (x 2.5 built 2.12); the rod's T0 / T7 sockets deeper (rod3dL, 13.5, as T0-T1), a

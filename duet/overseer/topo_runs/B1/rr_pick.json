@@ -1,16 +1,16 @@
 {
  "variant": "full26",
  "setup": "rq_full26",
- "why": "x 1.6 (14.43 g) and x 2.5 (16.34 g) fail the 2.0 wall (a 2.1 mm3 island, print and mirror), the landing (0.782, 0.522: tilt 15 az 225 on XB4) and at x 2.5 handling 1.21 at T1-B1's middle (not in the run's cases); drawn handling 1.124",
- "caption": "Overseer B1: fails, rerun on every case",
+ "why": "every case at the check's grid: x 1.6 (14.20 g) handling 1.177 at B1-T2's middle (+z) and landing 0.899 (tilt 15 az 225 on XB4); x 2.5 (17.03 g) handling 1.030, landing 0.524 and the mirror fails the gate. The rod's socket moment again: a rod fix (B1-T2 deeper or 6 mm), not more growth",
+ "caption": "Overseer B1: fails",
  "runs": [
   [
-   "rq_full26_q160",
-   "x 1.6"
+   "rq_full26_a250",
+   "x 2.5 all cases (handling 1.03)"
   ],
   [
-   "rq_full26_q250",
-   "x 2.5"
+   "rq_full26_a160",
+   "x 1.6 all cases (handling 1.18)"
   ]
  ]
 }

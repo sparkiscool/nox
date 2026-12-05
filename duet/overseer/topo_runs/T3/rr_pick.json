@@ -1,12 +1,16 @@
 {
  "variant": "full26_nd",
  "setup": "rq_full26_nd",
- "why": "handling 1.29 / 1.49 / 1.84 (x 1.0 / 0.8 / 0.6) at RC-T3's middle (+z): x 1.0 read 0.942 in the run, on a grid 15 % coarser than the check's (1.85 against 1.6); drawn 1.855",
- "caption": "Overseer T3: fails handling, rerun on every case",
+ "why": "every case at the check's grid: handling 1.317 / 1.265 (x 1.0 / 1.6) at RC-T3's middle (+z), x 1.0 landing 0.603, x 1.6 the print fails the gate. As T2 on RC-T2: a rod fix on RC-T3, not more growth",
+ "caption": "Overseer T3: fails",
  "runs": [
   [
-   "rq_full26_nd_q100",
-   "x 1.0 (handling 1.29)"
+   "rq_full26_nd_a160",
+   "x 1.6 all cases (handling 1.27)"
+  ],
+  [
+   "rq_full26_nd_a100",
+   "x 1.0 all cases (handling 1.32)"
   ]
  ]
 }

@@ -1197,6 +1197,13 @@ def build(p=P, outdir=HERE):
         for m in D.members:
             if V2.landing_member(D, m) and not SECTIONS[m["section"]].get("printed") and not m["section"].endswith("L"):
                 m["section"] = m["section"] + "L"
+    # SOCK_AT (V2, 5 Dec, the nose split's S0): {"node:other": section}, that node's socket of the member to other in that section
+    # (the same rod, a deeper socket at that end only; the other end keeps the member's)
+    for key_, sec_ in p.get("SOCK_AT", {}).items():
+        n_, o_ = key_.split(":")
+        for m in D.members:
+            if {m["a"], m["b"]} == {n_, o_}:
+                m.setdefault("sec_at", {})[n_] = sec_
 
     # ---- crusher tips: one on every hull node of the cage, along its outward normal
     cage = [n for n, v in D.nodes.items() if v["kind"] == "cage"]

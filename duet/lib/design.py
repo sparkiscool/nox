@@ -119,7 +119,7 @@ class Design:
                 continue
             if n in (m["a"], m["b"]):
                 q = self.nodes[m["b"] if m["a"] == n else m["a"]]["p"]
-                out.append((k, (q - p) / np.linalg.norm(q - p), SECTIONS[m["section"]]))
+                out.append((k, (q - p) / np.linalg.norm(q - p), SECTIONS[(m.get("sec_at") or {}).get(n, m["section"])]))
         return out
 
     def socket_stops(self, n, min_stop=3.0, gap=3.0):
@@ -313,7 +313,8 @@ class Design:
                 if s.get("printed"):
                     return None
                 mat = v.get("material", "pctg")
-                return dict(depth_mm=s["depth"], bore_mm=s["bore"], wall_mm=s["wall"], printed_body=v["body"] or n,
+                se = SECTIONS[(m.get("sec_at") or {}).get(n, m["section"])]      # one end's own socket (SOCK_AT), else the member's
+                return dict(depth_mm=se["depth"], bore_mm=se["bore"], wall_mm=se["wall"], printed_body=v["body"] or n,
                             material=mat, bearing_MPa=MATS.bearing(mat))
             mem.append(dict(i=idx[m["a"]], j=idx[m["b"]], section=m["section"], role=m["role"], name=m["name"],
                             socket_i=sock(m["a"]), socket_j=sock(m["b"])))
