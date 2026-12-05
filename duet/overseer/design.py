@@ -1199,11 +1199,20 @@ def build(p=P, outdir=HERE):
                 m["section"] = m["section"] + "L"
     # SOCK_AT (V2, 5 Dec, the nose split's S0): {"node:other": section}, that node's socket of the member to other in that section
     # (the same rod, a deeper socket at that end only; the other end keeps the member's)
+    # "node:*" (5 Dec, the nodes that fail handling at a long rod's middle): every 3 mm socket of that node, only where the new one is
+    # deeper and of the same bore (printed bars and tubes keep theirs)
     for key_, sec_ in p.get("SOCK_AT", {}).items():
         n_, o_ = key_.split(":")
         for m in D.members:
-            if {m["a"], m["b"]} == {n_, o_}:
-                m.setdefault("sec_at", {})[n_] = sec_
+            if n_ not in (m["a"], m["b"]):
+                continue
+            if o_ == "*":
+                cur_, new_ = SECTIONS[(m.get("sec_at") or {}).get(n_, m["section"])], SECTIONS[sec_]
+                if cur_.get("printed") or abs(cur_["bore"] - new_["bore"]) > 1e-6 or new_["depth"] <= cur_["depth"]:
+                    continue
+            elif o_ not in (m["a"], m["b"]):
+                continue
+            m.setdefault("sec_at", {})[n_] = sec_
 
     # ---- crusher tips: one on every hull node of the cage, along its outward normal
     cage = [n for n, v in D.nodes.items() if v["kind"] == "cage"]
@@ -1439,7 +1448,10 @@ def make_parts(D, props, p):
                 dn_ = -up_ / np.linalg.norm(up_) if np.linalg.norm(up_) > 1e-6 else np.array([-1.0, 0.0, 0.0])
                 D.parts[-1]["print_down"] = [round(float(c), 3) + 0.0 for c in dn_]
             continue
-        row_ = D.part(f"node {n}", s, role="cage", material="pctg", printed=True, group="cage nodes", color="#e8e4da",
+        if n in p.get("NODE_MAT", {}):          # NODE_MAT (5 Dec): a node in another material (its sockets' bearing in the frame too)
+            D.nodes[n]["material"] = p["NODE_MAT"][n]
+        row_ = D.part(f"node {n}", s, role="cage", material=p.get("NODE_MAT", {}).get(n, "pctg"), printed=True, group="cage nodes",
+                      color="#e8e4da",
                note="moment-free socket node (concurrent axes)" + (", dome seat" if n in tips else "")
                     + (", with the flow sensor's guard skirt under it (not a dome seat: the sensor looks down through it, and a "
                        "rod or post from below meets its rim 16.5 mm before the sensor)" if n == "BM" and p.get("SKIRT", True) else ""))
