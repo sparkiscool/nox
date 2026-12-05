@@ -712,6 +712,9 @@ LAND_SEC = {"CML-B1": "rod3", "CMR-B5": "rod3", "T0-T1": "rod3dL", "T6-T7": "rod
 # 150); the view apex c here, 60 deg yaw and 10 down as before, the side wall's T1-B1 rod out of its frame. Alternative: the front
 # diagonal bulged about 15 out at T0 / B0 for a camera there (longer rods, a wider nose, the L2's share up)
 CAM_C = (30.0, 262.5, -44.5)
+# the top ring bare (Spark 5 Dec: "we don't need bumpers on the none bottom nodes I mainly worry about landing"; "a bit sticking out
+# is okay"): no dome, face or seat on T0 .. T7; the 8 bottom domes B0 .. B7 stay as the landing gear (duet/overseer/TPU_V2.md)
+TOP_RING = tuple(f"T{i}" for i in range(8))
 
 
 def params():
@@ -724,7 +727,7 @@ ROW29 = dict(
     NODE_AT={"T0": T0, "T7": (T0[0], -T0[1], T0[2]), "B0": B0, "B6": (B0[0], -B0[1], B0[2]), "B7": B7},
     NOSE={"NA": NA},
     FACE_EXTRA={"B7": (0.05, 0.0, -1.0)},
-    NO_DOME=("NA",), DOMES_IN_L2=False, BUMPER=None,
+    NO_DOME=("NA",) + TOP_RING, DOMES_IN_L2=False, BUMPER=None,   # the top ring bare (Spark 5 Dec: "I mainly worry about landing")
     FRONT_EDGE=True,
     CAM_AT={"CML": CAM_C, "CMR": (CAM_C[0], -CAM_C[1], CAM_C[2])},
     CAM_RODS_L=("B0", "B1", "B2"), CAM_RODS_R=("B6", "B5", "B4"),
