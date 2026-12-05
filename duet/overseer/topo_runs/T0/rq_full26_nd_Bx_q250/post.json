@@ -1,0 +1,43 @@
+{
+ "node": "T0",
+ "run": "rq_full26_nd_Bx_q250",
+ "mass_g": 6.5,
+ "drawn_g": 5.25,
+ "worst_drawn": 1.898,
+ "worst_topo": 2.123,
+ "accepted": false,
+ "solid": {
+  "solid_check_print": true,
+  "wall2_print": true,
+  "solid_check_mirror": false,
+  "wall2_mirror": false
+ },
+ "solid_lines": {
+  "solid_check_print": "duet/overseer/topo_runs/T0/rq_full26_nd_Bx_q250/T0_print.stl PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [2790.0], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 9, 'ok': True}",
+  "wall2_print": "duet/overseer/topo_runs/T0/rq_full26_nd_Bx_q250/T0_print.stl PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [2428.4], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 12, 'ok': True}",
+  "solid_check_mirror": "/home/runner/work/nox/nox/duet/gh_runs/work/T0_rq_full26_nd_Bx_q250/T0_print_mirror.stl FAIL {'bodies_plain': 2, 'bodies_eroded': 1, 'eroded_volumes_mm3': [2821.0], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 4, 'ok': False}",
+  "wall2_mirror": "/home/runner/work/nox/nox/duet/gh_runs/work/T0_rq_full26_nd_Bx_q250/T0_print_mirror.stl FAIL {'bodies_plain': 2, 'bodies_eroded': 1, 'eroded_volumes_mm3': [2458.2], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 8, 'ok': False}"
+ },
+ "req": {
+  "landing": 0.136,
+  "hit": 0.122,
+  "handling": 1.705,
+  "thrust": 0.002,
+  "hit_z": 0.201
+ },
+ "req_pass": false,
+ "pullout": 0.204,
+ "fields_grown_mm3": 0.0,
+ "fields_room_mm3": 0.0,
+ "landing_spec": "q250=duet/overseer/topo_runs/T0/rq_full26_nd_Bx_q250@B0:0.000,NA:0.000,RC:0.000,S0:0.000,T1:0.000,T7:0.000",
+ "land_v1_cm": 0.0,
+ "land_v1_fail": "side_i: T0-T1",
+ "land_v1_node_cm": 0.0,
+ "land_v1_rc": 0,
+ "ok": false,
+ "h": 1.62,
+ "gen_cm3": 1.47,
+ "scale": 2.5,
+ "layout": "Bx",
+ "job_s": 448
+}
