@@ -14,6 +14,7 @@ holes mirror to other places).
 
   python3 duet/overseer/pod_heads.py prep                 # writes topo/pass5h/{prep.json, pod1, pod2}
   python3 duet/overseer/pod_heads.py job pod1 g100h12 1.0 --h 1.2    # one GitHub job (duet/gh_runs/overseer_pod_heads.json)
+  python3 duet/overseer/pod_heads.py job pod1 g100h12 1.0 --h 1.2 --pass pass8t   # the same on another pass's setup (arm_tube.py)
   python3 duet/overseer/pod_heads.py probe <part> <out folder>       # the screw probe with that result as pod k and its twin
 
 Numbers: M mesh, C CAD, E estimate. Run from the repo root.
@@ -61,6 +62,34 @@ def keepouts(part):
     return mf.Manifold.batch_boolean(cyl, mf.OpType.Add), [list(map(float, p)) for p in xy]
 
 
+def cut_heads(dst, part, label=PAS):
+    """the 8 head-and-washer cylinders cut into one pod setup in place (topo/<pass>/<part>: cuts + keep-outs, room - keep-outs);
+    its report row"""
+    ko, xy = keepouts(part)
+    cuts = trimesh.load(os.path.join(dst, "cuts.stl"), force="mesh"); env = trimesh.load(os.path.join(dst, "env.stl"), force="mesh")
+    hit = {}
+    for nm in ("drawn", "orig"):
+        hit[nm] = round(float((M(trimesh.load(os.path.join(dst, f"{nm}.stl"), force="mesh")) ^ ko).volume()), 2)
+    js = json.load(open(os.path.join(dst, "setup.json")))
+    for rn, fn in js["regions"].items():
+        v = float((M(trimesh.load(os.path.join(dst, fn), force="mesh")) ^ ko).volume())
+        if v > 0.01:
+            hit[f"region {rn}"] = round(v, 2)
+    env_before = float(env.volume)
+    new_cuts = T(M(cuts) + ko); new_env = T(M(env) - ko)
+    new_cuts.export(os.path.join(dst, "cuts.stl")); new_env.export(os.path.join(dst, "env.stl"))
+    js.setdefault("notes", []).append(
+        f"{label}: the motor screw heads and washers cut (8 cylinders r {WASHER_R + FIT:g}, z {SEAT_Z - DEPTH:g} to "
+        f"{SEAT_Z + ABOVE:g}: motor {TWIN[part][0]}'s and twin motor {TWIN[part][1]}'s mirrored in y; pod_heads.py)")
+    js["env_mm3"] = round(float(new_env.volume), 1)
+    json.dump(js, open(os.path.join(dst, "setup.json"), "w"), indent=1)
+    row = dict(keepout_mm3=round(float(ko.volume()), 1), env_mm3=[round(env_before, 1), round(float(new_env.volume), 1)],
+               keepout_in_drawn=hit, heads_xy=xy, cuts_watertight=bool(new_cuts.is_watertight),
+               env_watertight=bool(new_env.is_watertight))
+    print(part, json.dumps(row), flush=True)
+    return row
+
+
 def prep():
     os.makedirs(os.path.join(HERE, "topo", PAS), exist_ok=True)
     pj = json.load(open(os.path.join(HERE, "topo", SRC, "prep.json")))
@@ -72,28 +101,7 @@ def prep():
         if os.path.exists(dst):
             shutil.rmtree(dst)
         shutil.copytree(src, dst, ignore=shutil.ignore_patterns("drawn_strength.json", "smoke.json"))
-        ko, xy = keepouts(part)
-        cuts = trimesh.load(os.path.join(dst, "cuts.stl"), force="mesh"); env = trimesh.load(os.path.join(dst, "env.stl"), force="mesh")
-        hit = {}
-        for nm in ("drawn", "orig"):
-            hit[nm] = round(float((M(trimesh.load(os.path.join(dst, f"{nm}.stl"), force="mesh")) ^ ko).volume()), 2)
-        js = json.load(open(os.path.join(dst, "setup.json")))
-        for rn, fn in js["regions"].items():
-            v = float((M(trimesh.load(os.path.join(dst, fn), force="mesh")) ^ ko).volume())
-            if v > 0.01:
-                hit[f"region {rn}"] = round(v, 2)
-        env_before = float(env.volume)
-        new_cuts = T(M(cuts) + ko); new_env = T(M(env) - ko)
-        new_cuts.export(os.path.join(dst, "cuts.stl")); new_env.export(os.path.join(dst, "env.stl"))
-        js.setdefault("notes", []).append(
-            f"pass5h: the motor screw heads and washers cut (8 cylinders r {WASHER_R + FIT:g}, z {SEAT_Z - DEPTH:g} to "
-            f"{SEAT_Z + ABOVE:g}: motor {TWIN[part][0]}'s and twin motor {TWIN[part][1]}'s mirrored in y; pod_heads.py)")
-        js["env_mm3"] = round(float(new_env.volume), 1)
-        json.dump(js, open(os.path.join(dst, "setup.json"), "w"), indent=1)
-        rep[part] = dict(keepout_mm3=round(float(ko.volume()), 1), env_mm3=[round(env_before, 1), round(float(new_env.volume), 1)],
-                         keepout_in_drawn=hit, heads_xy=xy, cuts_watertight=bool(new_cuts.is_watertight),
-                         env_watertight=bool(new_env.is_watertight))
-        print(part, json.dumps(rep[part]), flush=True)
+        rep[part] = cut_heads(dst, part)
     json.dump(rep, open(os.path.join(HERE, "topo", PAS, "keepouts.json"), "w"), indent=1)
     return rep
 
@@ -135,15 +143,16 @@ def probe(part, od, opts=(("t3 one washer", "M3 x 6", 1), ("t4 two washers", "M3
     return out
 
 
-def job(part, tag, gen, h=None, tl=9000):
+def job(part, tag, gen, h=None, tl=9000, pas=PAS):
+    """one GitHub job on topo/<pas>/<part> (pas: pass5h, or another pass whose pod setups carry the same keep-outs, e.g. pass8t)"""
     from duet.overseer.plate_t import gate
-    od = os.path.join(HERE, "topo_runs", part, f"{PAS}_{tag}")
+    od = os.path.join(HERE, "topo_runs", part, f"{pas}_{tag}")
     os.makedirs(od, exist_ok=True)
     logf = open(os.path.join(od, "pod_heads.log"), "a"); t0 = time.time()
 
     def log(s):
         print(s, flush=True); logf.write(s + "\n"); logf.flush()
-    env = f"NOX_STRENGTH_MEASURE=vm:1.54 NOX_STRENGTH_ELEMENT=im GH_PASS={PAS}"
+    env = f"NOX_STRENGTH_MEASURE=vm:1.54 NOX_STRENGTH_ELEMENT=im GH_PASS={pas}"
     cmd = f"{env} bash duet/overseer/gh_job.sh {part} {tag} {gen} {tl}" + (f" --h {h}" if h else "")
     log(f"$ {cmd}")
     rc = subprocess.run(cmd, shell=True, cwd=ROOT).returncode
@@ -181,13 +190,13 @@ def main():
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("prep")
     a2 = sub.add_parser("job"); a2.add_argument("part"); a2.add_argument("tag"); a2.add_argument("gen")
-    a2.add_argument("--h"); a2.add_argument("--tl", type=int, default=9000)
+    a2.add_argument("--h"); a2.add_argument("--tl", type=int, default=9000); a2.add_argument("--pass", dest="pas", default=PAS)
     a3 = sub.add_parser("probe"); a3.add_argument("part"); a3.add_argument("od")
     a = ap.parse_args()
     if a.cmd == "prep":
         prep()
     elif a.cmd == "job":
-        sys.exit(job(a.part, a.tag, a.gen, a.h, a.tl))
+        sys.exit(job(a.part, a.tag, a.gen, a.h, a.tl, a.pas))
     else:
         print(json.dumps(probe(a.part, a.od), indent=1))
 

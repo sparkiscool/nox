@@ -2,6 +2,8 @@
 
   python3 duet/overseer/topo_swap.py [--pass pass1] [--gate-index] [--no-tests]
   python3 duet/overseer/topo_swap.py --picks duet/overseer/topo/pass5/picks.json [--no-tests]
+  python3 duet/overseer/topo_swap.py --picks <json> --asm <scratch>/overseer_duet.assembly.json --frame <...>.frame.json --out <scratch>
+      (a scratch build, swapped and tested there, nothing in the repo written: before / after comparisons)
 
 --picks (pass5, 5 Dec): a JSON {part key: run folder} of runs already picked on the requirement (rate.json, the solid gate and
 the 2.0 wall on the print file and its x-mirror), taken as they are; every other part stays drawn. "plate1" swaps motor plate 1
@@ -73,10 +75,15 @@ def main():
     ap.add_argument("--gate-index", action="store_true")
     ap.add_argument("--no-tests", action="store_true")
     ap.add_argument("--picks", help="a JSON {part key: run folder}: those runs, as picked, and no others")
+    ap.add_argument("--asm", default=ASM, help="the drawn assembly to swap into (default the committed build)")
+    ap.add_argument("--frame", default=FRAME, help="its frame model")
+    ap.add_argument("--out", help="write the topo assembly, frame, meshes_topo, topo_swap.json and results/ here (a scratch "
+                    "build; default this folder and duet/results)")
     a = ap.parse_args()
     picks = {k: v for k, v in json.load(open(a.picks)).items() if not k.startswith("_")} if a.picks else None
-    asm = json.load(open(ASM)); fr = json.load(open(FRAME))
-    out_mesh = os.path.join(HERE, "meshes_topo"); os.makedirs(out_mesh, exist_ok=True)
+    asm = json.load(open(a.asm)); fr = json.load(open(a.frame))
+    od = a.out or HERE; os.makedirs(od, exist_ok=True)
+    out_mesh = os.path.join(od, "meshes_topo"); os.makedirs(out_mesh, exist_ok=True)
     rows = {r["name"]: r for r in asm["parts"]}
     keys = run_parts(asm)
     plates = [r["name"] for r in asm["parts"] if r["name"].startswith("motor plate ")]
@@ -158,7 +165,7 @@ def main():
     tot = sum(r.get("mass_g", 0) or 0 for r in asm["parts"])
     asm["mass_total_g_drawn"] = asm.get("mass_total_g"); asm["mass_total_g"] = round(tot, 1)
     asm["topo_swap"] = dict(pass_=a.pas if picks is None else os.path.relpath(a.picks, ROOT), swapped=report, kept_drawn=kept)
-    asm_out = os.path.join(HERE, "overseer_duet_topo.assembly.json")
+    asm_out = os.path.join(od, "overseer_duet_topo.assembly.json")
     from duet.overseer.relpaths import rel as _rel
     json.dump(_rel(asm), open(asm_out, "w"), indent=1)   # repo-relative mesh paths (coordinator, 5 Dec)
     idx = {n: i for i, n in enumerate(fr["node_names"])}
@@ -167,7 +174,7 @@ def main():
     for b in fr["rigid_bodies"]:
         if b["name"] in delta_body:
             b["mass_g"] = round(b["mass_g"] + delta_body[b["name"]], 2)
-    fr_out = os.path.join(HERE, "overseer_duet_topo.frame.json")
+    fr_out = os.path.join(od, "overseer_duet_topo.frame.json")
     json.dump(fr, open(fr_out, "w"), indent=1)
     # fit: each swapped part against every other part in pose
     import manifold3d as mf
@@ -197,7 +204,7 @@ def main():
     summary = dict(assembly=os.path.relpath(asm_out, ROOT), frame=os.path.relpath(fr_out, ROOT), mass_total_g=asm["mass_total_g"],
                    mass_total_g_drawn=asm["mass_total_g_drawn"], swapped=report, kept_drawn=kept, overlaps=overlaps)
     if not a.no_tests:
-        res = os.path.join(ROOT, "duet", "results")
+        res = os.path.join(a.out, "results") if a.out else os.path.join(ROOT, "duet", "results"); os.makedirs(res, exist_ok=True)
         cmds = [["duet/tests/landing.py", fr_out, asm_out, "--out", os.path.join(res, "overseer_duet_topo_landing.json")],
                 [os.path.join(HERE, "topo_check.py"), fr_out, asm_out, os.path.join(res, "overseer_duet_topo.json")]]
         summary["tests"] = []
@@ -205,7 +212,7 @@ def main():
             r_ = subprocess.run(["nice", "-n", "15", sys.executable] + cmd, cwd=ROOT, capture_output=True, text=True, env=ENV)
             summary["tests"].append(dict(cmd=" ".join(os.path.relpath(c, ROOT) if os.path.isabs(c) else c for c in cmd),
                                          rc=r_.returncode, tail=(r_.stdout + r_.stderr).strip().splitlines()[-12:]))
-    json.dump(summary, open(os.path.join(HERE, "topo_swap.json"), "w"), indent=1, default=str)
+    json.dump(summary, open(os.path.join(od, "topo_swap.json"), "w"), indent=1, default=str)
     print(json.dumps({k: v for k, v in summary.items() if k != "tests"}, indent=1, default=str))
     for t in summary.get("tests", []):
         print(t["cmd"], t["rc"]); print("\n".join(t["tail"]))

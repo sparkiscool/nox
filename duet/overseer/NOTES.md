@@ -999,6 +999,66 @@ Alternative: 4 mm (+4.2 g, two washers on the motor screws), if a stiffer motor 
 as today: M3 x 6 with one 9 x 0.8 washer motor to plate (2.2 in the motor), M3 x 8 plate to pod (4.2 in the insert). The fix for the
 vibration is the arm (table above), not the plate.
 
+#### Front arm tube (5 Dec): the system pass, stopped (a check got worse)
+
+What changed (DEFAULT, the controller's pick above): pods 1 and 4's lower arm, P0-CQF+ and P3-CQF-, from the 3 x 1.5 rod in 3.2
+sockets 22.5 deep (rod3L) to a 6 x 4 tube in 6.2 sockets 18 deep with 3.0 walls (tube64t, on the landing path tube64tL), at P0, P3
+(pods 1, 4) and CQF+- (core). `v2.py FRONT_CHORD`; `DUET_FRONT_CHORD=rod3` builds the old rod (the alternative). Socket depth makes
+no difference to the frame (a screen at 18 and 27 deep read the same landing, F).
+
+How it was checked (`duet/overseer/arm_tube.py system`, record `duet/overseer/plate_t/arm_tube.json`): two fresh builds of the
+committed row, before (rod) and after (tube), each swapped with `topo/pass8t/picks.json` (pass5's picks less pod 1, whose results
+carry the 3.2 socket: pods 1 and 4 drawn in both) and tested there (`topo_swap.py --asm --frame --out`, nothing in the repo
+written): landing.py, topo_check (T1 to T6, nox/solid_check.py on 37 files), pod_vib's rotor model on each topo frame, and the
+tube's own checks. The committed `overseer_duet.*` model is older than the row (2282.9 g against the build's 2314.6 g, M), so
+both sides are fresh builds.
+
+| check | before (rod) | after (tube) | |
+|---|---|---|---|
+| pods 1 and 4, first mode with the rotor (F, rotor E) | 224.0 Hz (in the 205 to 250 band) | 259.3 Hz | out of the band |
+| pods 2 and 3, the same (F) | 49.9 Hz | 50.1 Hz | unchanged |
+| L2 (head) mount, T5 (F) | 103.9 Hz | 103.9 Hz | not lower |
+| FC / cameras L, R / rear, T5 (F) | 1203.6 / 216.7 / 1744.3 Hz | 1232.6 / 217.0 / 1744.4 Hz | |
+| landing worst (F): corner hit 35 g on XB7, moment at S6-T7 | 39.5 cm | **38.1 cm** | **1.4 cm worse** |
+| landing, the other 17 cases (F) | | 15 lower by 0.1 to 0.5 cm, 1 equal, 1 higher (+0.7) | worse |
+| T4 wall hit +z, top ring (F; first to go: the pack's velcro hold) | 0.372 m/s | **0.350 m/s** | **0.022 worse** |
+| T4 the other five directions (F) | 1.390 / 1.946 / 2.241 / 2.241 / 2.365 | 1.387 / 1.944 / 2.237 / 2.237 / 2.364 | 0.001 to 0.004 worse |
+| T3 worst euler / socket pull-out (F) | 14.171 RC-T0 / 2.392 B4-T5 | 14.174 / 2.398 | 0.003 / 0.006 worse |
+| T3 socket moment / stress / side (F) | 0.498 / 0.724 / 0.022 | 0.499 / 0.724 / 0.021 | |
+| T6 system check, cage first (E) | pass, 7.91 mm | pass, 7.91 mm | same |
+| nox/solid_check.py, 37 printed files (M) | 0 fail | 0 fail | same |
+| tube off the prop bands, 12 asked (C) | rod 46.4 mm | 45.6 mm | pass |
+| tube off the pack's swap path (C) | 101.2 mm | 99.7 mm | pass |
+| core on the 180 bed (C) | 89.3 x 127.9 x 165.1 mm | 89.3 x 127.9 x 165.1 mm | pass |
+| new sockets' 3.0 walls filled, core and pod ends (M) | | 1.0 and 1.0 | pass |
+| rods' least prop clearance (C) | 12.22 mm | 12.22 mm | same |
+| CG off the thrust axis, pack in (E) | 2.48 mm | 2.71 mm | under 3 |
+| hover (E) | 8.88 min | 8.85 min | |
+
+Grams (C/M, the build): 2314.6 to 2321.0 g, +6.4 g: the two tubes +3.5 g of carbon (2.68 g each, 106.7 mm cut, against the rods'
+0.94 g at 110.7 mm), pods 1 and 4 +0.97 g each (20.06 to 21.03 g, drawn), the core +1.2 g (154.33 to 155.53 g, drawn). The
+frame model's estimate was +4.23 g (F/E); the bigger sockets cost about 2 g more than it counted.
+
+Drawn added: the 6.2 x 18 sockets with 3.0 walls at P0, P3 (pods 1 and 4) and CQF+, CQF- (core), in place of the 3.2 x 22.5 sockets
+(+0.97 g a pod, +1.2 g the core, M); a frame change from the vibration study, not a fix for a failed run.
+
+Stopped here, as the brief asks when a check gets worse: the landing worst is 1.4 cm lower (still over the 30 cm requirement),
+the top wall hit 0.022 m/s lower, and T3 / T4 move by a few thousandths. Nothing patched, no pass8t setups built, no runs
+started; the committed model files are not rebuilt (v2.py's default is the tube, so the next build makes it). The tooling is
+ready for a go: `arm_tube.py prep` (pod 1 on pass5h's options with the head keep-outs, the core on round 7's), `arm_tube.py job`,
+and `topo_swap.py --asm/--frame/--out` for scratch comparisons.
+
+Pod 1's pass5h thin wall (GitHub run 47579092896, both masses, nox/solid_check.py FAIL, 1.12 mm at print [138.8, 139.2, 19.9],
+drone [138.8, 139.2, -53.1]), read on the result meshes (M): it is not at the head keep-outs (their floor is at z -44.9, over 5 mm
+above). The thin core sits 99 % inside the drawn collar of socket P0-B0, round its glue vent where the vent leaves the bore at the
+socket's floor (0.7 to 1.2 mm off the vent's axis, 1.5 to 2.1 mm along it). The organic finish keeps a drawn body only as its
+2.5 mm functional skins round the cuts; in pass5_g100h12 (which passed) generated material sat on the collar there, in pass5h
+the layout (stopped at 0 iterations, so the same at both masses) routed round the new head pockets and left that side bare, and
+the finish trimmed the collar to its skin (401 voxels of collar solid in pass5's result are empty in pass5h's). The fix belongs
+in the pod's next setup (pass8t has a different P0 hub, the 6.2 tube socket): keep the room or the finish from opening that
+collar (for example `--set finish=drawn` on pod 1, which keeps drawn bodies whole), and read the gate on its result; the drawn
+pod 1 alone passes nox/solid_check.py (pass5h orig.stl PASS, M), so the drawn check cannot see this.
+
 ### Nodes not run (DEFAULT)
 
 B0 B1 B2 B3 B7 T0 T1 T2 T3 CML NA RB: their drawn interfaces (sockets, faces, skins) are 84 to 95 % of each part (C), so

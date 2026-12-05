@@ -20,6 +20,7 @@ read only) built on row 27, with the electronics on Spark's mounts (duet/oversee
 Every number is C (drawn), E (estimate) or M (measured) as tagged; the frame model's are F.
 """
 import math
+import os
 import numpy as np
 
 from duet.lib import geom as G
@@ -710,7 +711,12 @@ KR_ADD = (("CMB", "KL+", "tube64", "tie"), ("CMB", "KL-", "tube64", "tie"))
 # side cameras' middle rods to 3 mm with the landing path's 22.5 sockets (with 6 x 4 and 18: 38.0 cm, 4.2 g more), the front top
 # ring's T0-T1 / T6-T7 sockets 9 to 13.5 (their moment at T7 limited the corner at 21.1), the front arms' chords to the core's floor
 # (P0-CQF+, P3-CQF-) 13.5 to 22.5 (their pull-out next). Worst 18.6 -> 39.6 cm with NA-B7
-LAND_SEC = {"CML-B1": "rod3", "CMR-B5": "rod3", "T0-T1": "rod3dL", "T6-T7": "rod3dL", "P0-CQF+": "rod3", "P3-CQF-": "rod3"}
+# the front pods' lower arm (P0-CQF+, P3-CQF-) a 6 x 4 tube (DEFAULT, 5 Dec, the motor pod vibration study, duet/overseer/NOTES.md
+# "Front arm tube"; duet/overseer/pod_vib.py): pods 1 and 4's first mode with the rotor (F) leaves the hover blade-pass band (205 to
+# 250 Hz, E), 224 to about 259; 6.2 sockets at P0 / P3 and the core's CQF+- (tube64t: on the landing path 18 deep, wall 3.0).
+# Alternative: the 3 x 1.5 rod in 22.5 sockets as before, DUET_FRONT_CHORD=rod3 (the build and every tool that imports this)
+FRONT_CHORD = os.environ.get("DUET_FRONT_CHORD", "tube64t")
+LAND_SEC = {"CML-B1": "rod3", "CMR-B5": "rod3", "T0-T1": "rod3dL", "T6-T7": "rod3dL", "P0-CQF+": FRONT_CHORD, "P3-CQF-": FRONT_CHORD}
 # B7's rim sockets 30 deep (DEFAULT, 5 Dec, the requirement's 30 cm landing, duet/tools/landing30.py on the bare build): the
 # front foot's worst is the pull-out of B7-B0 / B6-B7 at B7 (tilt 15, az 135): u 1.636 printed as drawn, 1.001 printed x down
 # (duet/overseer/topo/rq_full26_b7x/landing30_B7.json). Pull-out capacity goes as the socket's depth (pi d L tau, frame.py), so
