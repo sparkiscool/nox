@@ -882,6 +882,123 @@ Engine: duet/topo (the Scout's, organic finish: the field inside its room, minus
   2 jobs at once, each started only with free memory over its smoke peak x 1.15 + 1 GB (controller, 4 Dec). Logs
   `topo_runs/_queue_pass1_*.log`.
 
+#### Motor plate thickness (5 Dec)
+
+Spark's ask: should the motor plate be thicker? 3, 4, 5 and 6 mm compared for stiffness and motor vibration. Answer (DEFAULT): no,
+stay at 3 mm; the vibration to fix is pods 1 and 4's arm mode (below). Script
+`duet/overseer/plate_t.py` (prep, job, fe, frame, clear, screws). Runs `duet/gh_runs/overseer_plate_t.json`, one GitHub job a
+thickness, each writing `duet/overseer/topo_runs/plate1/pt<T>/plate_t.json` (drawn and grown plate: grams, rating, gate, FE, screws).
+
+Where the extra goes (DEFAULT): the motor and prop rise by t - 3 (PROP_GAP 11 - (t - 3)). The plate's underside stays at z -40 on
+the pods' insert bosses, so pods and nodes are unchanged. Alternative: the plate grows down into the pods (underside at -37 - t).
+The pod bosses then move, and pods 1 and 2 need a new prep, run, rating and pick, then a system recheck. Not run.
+
+The rise on the swapped drone (E, `plate_t/clear.json`; rods at least 12 off the prop bands, printed parts at least 2.0):
+
+| rise | closest rods to the bands | head mount | printed under the 2.0 wash | L2 field margin |
+|---|---|---|---|---|
+| 0 (t 3) | 12.22 (B6-T7, T0-B0) | 13.50 | none | 22.3 deg |
+| 1 (t 4) | 12.33; HU-RC 13.79 | 12.63 | none | 22.4 deg |
+| 2 (t 5) | 12.44; HU-RC 12.80 | 11.77 | none | 22.5 deg |
+| 3 (t 6) | **HU-RC 11.82, under 12** | 10.94 | none | 22.6 deg |
+
+So t 6 needs the plate-down option or the HU rods moved. Cage first for the props stays at 18 mm or more (21.1 - 3, E).
+
+The pod and arm mode (F, frame model, `plate_t/frame.json`, `plate_t.py frame --grams`; each plate's grams on its pod, the rotor raised; "rotor" = motor,
+prop and plate as one body at their own CG with their inertia):
+
+| t | plate g (M, the taken plate) | pods 2 and 3 | pods 2 and 3, rotor | pods 1 and 4, rotor |
+|---|---|---|---|---|
+| 3 | 3.67 | 50.6 Hz | 50.1 Hz | 224.1 Hz |
+| 4 | 4.72 | 50.2 | 49.6 | 216.6 |
+| 5 | 6.96 | 49.4 | 48.9 | 212.4 |
+| 6 | 8.38 | 48.8 | 48.4 | 208.2 |
+
+A thicker plate lowers the pod mode, never raises it: the plate is not the soft part. The drawn 3 mm plate on its own (E, h 1.0,
+PCTG-CF, motor and prop rigid on it): axial 28,600 N/mm, tilt 2,820 N m/rad, hub lateral 2,030 N/mm, first mode 1,060 Hz (rock).
+The pod it sits on (F): lateral 14.9 N/mm, vertical 387 N/mm, torsion 41 N m/rad. The plate is 70 to 250 times stiffer, so its own
+flex costs the pod mode about 0.1 Hz; each extra mm costs about 0.5 Hz through grams and the higher rotor.
+
+Rotor band (E, X2216 880 KV, 4S, 1045 two-blade): hover 6,620 rpm, 1P 110 Hz, blade pass 221 Hz; full throttle about 10,100 rpm,
+1P 168 Hz, blade pass 337 Hz. Pods 2 and 3 (50 Hz) sit under hover 1P at every t. Pods 1 and 4 (208 to 224 Hz, rotor model) sit in
+the hover blade-pass band (205 to 250 Hz) at every t: a pod 1 and 4 matter (their arm stiffness), not a plate one.
+
+Screws (sold lengths, M3 washer 0.8; X2216 threads 2.8 deep; Ruthex insert 5.7 long):
+
+| t | motor to plate | thread in the motor | plate to pod | thread in the insert |
+|---|---|---|---|---|
+| 3 | M3 x 6, 1 washer | 2.2 | M3 x 8 | 4.2 |
+| 4 | M3 x 8, 2 washers | 2.4 | M3 x 10 | 5.2 |
+| 5 | M3 x 8, 1 washer | 2.2 | M3 x 10 | 4.2 |
+| 6 | M3 x 10, 2 washers | 2.4 | M3 x 12 | 5.2 |
+
+At t 4 and t 6 no sold length takes one washer (one bottoms in the motor, the next is short). A counterbore for the 9 mm washers by
+the motor slots leaves 1.25 to the disc edge and 1.8 between pockets (under the 2.0 wall and the 3 boss wall), so t 4 and t 6 take a
+second washer (alternative: no washer, M3 x 6 or M3 x 8 at 2.0 in, the head then bears on the plate).
+
+Screw probe (duet/overseer/screws.py, plate_t.py screws, M): on the drawn pods every option passes, 32 of 32 motor and plate screws,
+at t 3 (M3 x 6 + 1 washer) and t 4 (two washers, and bare). On the grown pods in `overseer_duet_topo.assembly.json`
+(meshes_topo/pod*_topo.stl) 15 of 16 motor screw heads clash with the pod at every t, today's 3 mm included (up to 247 mm3 a head,
+motor 4 19 -45). The grown pods fill the head and washer pockets the drawn pods keep. The assembly's own probe read 73 of 74 because
+screws.py loaded `<assembly dir>/meshes/<basename>` and skipped a mesh it could not find there, so it never saw the meshes_topo parts.
+A pod matter (their room should keep out the motor screw heads and washers), not a plate one.
+
+screws.py now reads each mesh where the assembly names it (repo path, beside the assembly, or `<dir>/meshes/<file>`) and stops on a
+mesh it cannot find. On overseer_duet_topo.assembly.json: 58 of 74 (was 73). The only new failures are those 15 motor screws; the
+Pi's M2.5 x 5 number 1 (its head in the Pi's own body, 20 mm3) failed before too. Fix (DEFAULT): pass5h, pass5's pod1 and pod2 setups
+plus 8 head-and-washer cylinders a pod (r 4.5 + 0.3, from 0.5 above the plate's underside to 4.9 under it: two washers, so the 3, 4
+and 5 mm plates all fit; the pod's own motor's heads and its twin's mirrored in y, since plate 4 is plate 1 turned, not mirrored),
+`duet/overseer/pod_heads.py`. Runs `duet/gh_runs/overseer_pod_heads.json`: pod1 g100h12 (the pick's) and g130h12, pod2 g70 (the
+pick's) and g100, each rated, gated on the print file and its x-mirror, and probed with the result as pod k and its twin.
+GitHub run 47579092896. Pod 2 (M, PCTG): g70 15.51 g, strength 0.372, probe 16 of 16 (one and two washers), but its x-mirror (pod 3)
+reads 2 bodies in the gate (FAIL; the print file itself PASS). g100 18.01 g, strength 0.277, gate PASS on both, probe 16 of 16: the
+pod 2 pick (DEFAULT), +2.3 g a pod over pass5_g70 (15.71 g). Pod 1 (g100h12, g130h12): still running when this was written.
+
+Pods 1 and 4's mode: ways out (5 Dec, DEFAULT; frame model only, `duet/overseer/pod_vib.py` -> `plate_t/pod_vib.json`, F with the
+rotor model E, the 3.0 plate). Today it sits at 224 Hz, inside the hover blade-pass band (205 to 250 Hz). Its shape: each rotor
+sways fore and aft (x) and rocks about y on its arm; 95 % of its energy is in rotors 1 and 4, the core moves 0.1 % (the FC barely
+feels it: the FC already sits on its stack kit's grommets, design.py). Strain energy: the upper arms to the core 46 %, the head booms
+22 %, the B7 ties 18 %. Above 250 needs about 1.25 x the stiffness; above full throttle's blade pass (337 Hz) about 2.3 x.
+
+| option | carbon g (E, both pods) | pods 1 and 4 | pods 2 and 3 | what else changes |
+|---|---|---|---|---|
+| today | 0 | 224 Hz (in the band) | 50.0 Hz | |
+| lower arm rod 3 x 1.5 to CQF+- as a 6 x 4 tube (**pick, DEFAULT**) | +4.2 (+ about 3 g of bigger sockets, E) | 259 Hz | 50.2 | 6.2 sockets at P0, P3 (pods 1, 4) and CQF+- (core): pods and core rerun |
+| upper arm 8 x 6 tube | +2.6 (+ about 2.6 g of sockets, E) | 274 Hz | 50.1 | 8.2 sockets at P0, P3 and CA0, CA3; a third tube size (Spark's rule: 6 and 3 mm only) |
+| upper arm 6 mm solid | +5.2 | 237 Hz (still in) | 50.0 | nothing (fits the 6.2 sockets) |
+| new 6 x 4 brace P0-CS+ and P3-CS- | +10.6 | 266 Hz | 52.0 | two new members and four sockets, routing past the core unchecked |
+| pod node 5 mm higher (rotor stays) | 0 | 250 Hz (edge) | 50.0 | shorter pods 1 and 4, every member at P0 and P3 re-angled |
+| motor 5 / 10 mm lower with its prop | 0 | 250 / 280 Hz | 51.4 / 52.6 | fails the 12 mm rod rule from 3 mm lower (HL+-CA0 11.4) |
+
+Also tried: every 6 x 4 tube at pods 1 and 4 solid (+16.7 g, 247 Hz) and the 3 mm rods solid (+1.5 g, 225 Hz): not enough. Going
+below 205 means a softer arm or more mass on the rotor (the 6 mm plate only gets it to 208): not taken. Pick: the lower arm as a
+6 x 4 tube, the lightest option that clears the band and keeps the 6 and 3 mm tube set. Alternative: the 8 x 6 upper arm, lighter
+and higher (274 Hz) but a third tube size, which is Spark's call. An rpm notch filter on the FC (1P and 2P, over bidirectional
+DShot, if the ESC runs it; not checked) handles the gyro either way; moving the mode stops the arm amplifying the blade pass. Either change reruns pods 1 and 4
+(their 6.2 or 8.2 sockets) and the core.
+
+Run results (GitHub run 47578462488, all 4 jobs done; `duet/overseer/topo_runs/plate1/pt<T>/plate_t.json`). Strength: vm:1.54 on im
+at h 1.0, layer rule 0.585, PCTG-CF, knockdown 0.85, SF 1.1, worst reading (limit 1). Gate: nox/solid_check.py plain and at erode 1.0
+on the print file and its x-mirror. Stiffness, deflection and modes: the plate FE at h 0.5 with the motor and prop rigid on it (E).
+Every thickness passes both as drawn (Drawn first) and as grown; the engine stopped at 0 iterations each time. Taken at each t: the
+lighter of the two that passes.
+
+| t | taken (M, PCTG-CF) | drawn | strength | gate | axial / tilt stiffness | 2 x 13 N thrust | worst landing tilt | plate's first mode | pods 1 and 4, rotor model (F/E) | pods 2 and 3 (F) |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 3 | **grown 3.67 g** (today's pick) | 4.19 g | 0.059 | PASS | 28,700 N/mm, 2,760 N m/rad | 0.91 um | 0.21 mrad | 1,055 Hz (rock) | 224.1 Hz | 50.6 Hz |
+| 4 | grown 4.72 g | 5.59 g | 0.039 | PASS | 35,300, 3,040 | 0.74 um | 0.16 mrad | 1,099 Hz | 216.6 Hz | 50.2 Hz |
+| 5 | grown 6.96 g | 6.99 g | 0.021 | PASS | 51,200, 4,440 | 0.51 um | 0.14 mrad | 1,313 Hz | 212.4 Hz | 49.4 Hz |
+| 6 | drawn 8.38 g | 8.38 g | 0.013 | PASS | 64,500, 6,350 | 0.40 um | 0.10 mrad | 1,573 Hz | 208.2 Hz | 48.8 Hz |
+
+Screws: on the drawn pods every option at every t passes the probe (32 of 32 motor and plate screws); on today's grown pods 17 of 32
+at every t (the pods, above). Pick (DEFAULT): stay at 3 mm, today's grown plate (3.67 g a plate at PCTG-CF; the assembly lists it at
+3.47 g, PCTG's density). Each mm stiffens the plate, but the plate is already 70 to 250 times stiffer than its pod and its own modes
+sit above 1 kHz, far over the rotor band (110 to 337 Hz). The extra grams then lower both pod modes (pods 1 and 4: 224 to 208 Hz,
+still in the hover blade-pass band). Weight against 3 mm, four plates: +4.2 g at 4 mm, +13.2 g at 5 mm, +18.8 g at 6 mm (M).
+Alternative: 4 mm (+4.2 g, two washers on the motor screws), if a stiffer motor seat is wanted for its own sake. The screws stay
+as today: M3 x 6 with one 9 x 0.8 washer motor to plate (2.2 in the motor), M3 x 8 plate to pod (4.2 in the insert). The fix for the
+vibration is the arm (table above), not the plate.
+
 ### Nodes not run (DEFAULT)
 
 B0 B1 B2 B3 B7 T0 T1 T2 T3 CML NA RB: their drawn interfaces (sockets, faces, skins) are 84 to 95 % of each part (C), so

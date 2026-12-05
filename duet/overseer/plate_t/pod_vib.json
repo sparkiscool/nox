@@ -1,0 +1,1563 @@
+{
+ "band": {
+  "hover_1p": 110.4,
+  "hover_bp": 220.8,
+  "full_1p": 168.4,
+  "full_bp": 336.8,
+  "hover_bp_band": [
+   205.0,
+   250.0
+  ]
+ },
+ "plate_g": 4.19,
+ "rows": [
+  {
+   "option": "today (3.0 plate)",
+   "note": "frame model, rotor model",
+   "dg": 0.0,
+   "motor 1": {
+    "hz": 224.0,
+    "ke": 0.473,
+    "ke_bodies": {
+     "head": 0.002,
+     "core": 0.001,
+     "carrier": 0.0
+    },
+    "shape": {
+     "trans": [
+      -1.0,
+      -0.19,
+      -0.11
+     ],
+     "rot_mm": [
+      0.19,
+      -0.97,
+      -0.03
+     ]
+    },
+    "energy": [
+     [
+      "P3-CA3",
+      "tube64L",
+      0.232
+     ],
+     [
+      "P0-CA0",
+      "tube64L",
+      0.231
+     ],
+     [
+      "HL--P3",
+      "tube64t",
+      0.11
+     ],
+     [
+      "HL+-P0",
+      "tube64t",
+      0.11
+     ],
+     [
+      "P3-B7",
+      "tube64tL",
+      0.092
+     ],
+     [
+      "P0-B7",
+      "tube64tL",
+      0.091
+     ]
+    ]
+   },
+   "motor 2": {
+    "hz": 50.0,
+    "ke": 0.473,
+    "ke_bodies": {
+     "head": 0.013,
+     "core": 0.0,
+     "carrier": 0.0
+    },
+    "shape": {
+     "trans": [
+      1.0,
+      0.78,
+      -0.01
+     ],
+     "rot_mm": [
+      -0.16,
+      0.2,
+      -0.37
+     ]
+    },
+    "energy": [
+     [
+      "P1-CA1",
+      "tube64L",
+      0.339
+     ],
+     [
+      "P2-CA2",
+      "tube64L",
+      0.339
+     ],
+     [
+      "P1-B2",
+      "rod3dL",
+      0.078
+     ],
+     [
+      "P2-B4",
+      "rod3dL",
+      0.078
+     ],
+     [
+      "P1-CKD+",
+      "rod3dL",
+      0.021
+     ],
+     [
+      "P2-CKD-",
+      "rod3dL",
+      0.021
+     ]
+    ]
+   },
+   "low": [
+    50.0,
+    56.1,
+    106.8,
+    109.7,
+    144.5,
+    152.8
+   ]
+  },
+  {
+   "option": "arm 6 solid",
+   "note": "pods 1 and 4's arm to the core (tube 6 x 4) as 6 mm solid carbon; same sockets (6.2 bore)",
+   "dg": 5.17,
+   "motor 1": {
+    "hz": 237.2,
+    "ke": 0.445,
+    "ke_bodies": {
+     "head": 0.001,
+     "core": 0.0,
+     "carrier": 0.0
+    },
+    "shape": {
+     "trans": [
+      -1.0,
+      -0.12,
+      -0.01
+     ],
+     "rot_mm": [
+      0.12,
+      -0.97,
+      -0.01
+     ]
+    },
+    "energy": [
+     [
+      "P3-CA3",
+      "opt_arm 6 solid",
+      0.214
+     ],
+     [
+      "P0-CA0",
+      "opt_arm 6 solid",
+      0.213
+     ],
+     [
+      "HL--P3",
+      "tube64t",
+      0.113
+     ],
+     [
+      "HL+-P0",
+      "tube64t",
+      0.113
+     ],
+     [
+      "P3-B7",
+      "tube64tL",
+      0.093
+     ],
+     [
+      "P0-B7",
+      "tube64tL",
+      0.093
+     ]
+    ]
+   },
+   "motor 2": {
+    "hz": 50.0,
+    "ke": 0.473,
+    "ke_bodies": {
+     "head": 0.013,
+     "core": 0.0,
+     "carrier": 0.0
+    },
+    "shape": {
+     "trans": [
+      -1.0,
+      -0.78,
+      0.01
+     ],
+     "rot_mm": [
+      0.16,
+      -0.2,
+      0.37
+     ]
+    },
+    "energy": [
+     [
+      "P1-CA1",
+      "tube64L",
+      0.339
+     ],
+     [
+      "P2-CA2",
+      "tube64L",
+      0.339
+     ],
+     [
+      "P1-B2",
+      "rod3dL",
+      0.078
+     ],
+     [
+      "P2-B4",
+      "rod3dL",
+      0.078
+     ],
+     [
+      "P1-CKD+",
+      "rod3dL",
+      0.021
+     ],
+     [
+      "P2-CKD-",
+      "rod3dL",
+      0.021
+     ]
+    ]
+   },
+   "low": [
+    50.0,
+    56.2,
+    106.8,
+    110.0,
+    145.1,
+    155.7
+   ]
+  },
+  {
+   "option": "arm 8 x 6",
+   "note": "the same arm as an 8 x 6 tube (new 8.2 sockets at P0 and the core; breaks the 6 and 3 mm tube set)",
+   "dg": 2.58,
+   "motor 1": {
+    "hz": 274.1,
+    "ke": 0.489,
+    "ke_bodies": {
+     "head": 0.0,
+     "core": 0.0,
+     "carrier": 0.0
+    },
+    "shape": {
+     "trans": [
+      -1.0,
+      0.38,
+      -0.1
+     ],
+     "rot_mm": [
+      -0.38,
+      -0.95,
+      0.11
+     ]
+    },
+    "energy": [
+     [
+      "HL--P3",
+      "tube64t",
+      0.173
+     ],
+     [
+      "HL+-P0",
+      "tube64t",
+      0.173
+     ],
+     [
+      "P3-CA3",
+      "opt_arm 8 x 6",
+      0.163
+     ],
+     [
+      "P0-CA0",
+      "opt_arm 8 x 6",
+      0.163
+     ],
+     [
+      "P3-B7",
+      "tube64tL",
+      0.126
+     ],
+     [
+      "P0-B7",
+      "tube64tL",
+      0.126
+     ]
+    ]
+   },
+   "motor 2": {
+    "hz": 50.1,
+    "ke": 0.473,
+    "ke_bodies": {
+     "head": 0.013,
+     "core": 0.0,
+     "carrier": 0.0
+    },
+    "shape": {
+     "trans": [
+      -1.0,
+      -0.78,
+      0.01
+     ],
+     "rot_mm": [
+      0.16,
+      -0.2,
+      0.37
+     ]
+    },
+    "energy": [
+     [
+      "P1-CA1",
+      "tube64L",
+      0.338
+     ],
+     [
+      "P2-CA2",
+      "tube64L",
+      0.338
+     ],
+     [
+      "P1-B2",
+      "rod3dL",
+      0.077
+     ],
+     [
+      "P2-B4",
+      "rod3dL",
+      0.077
+     ],
+     [
+      "P1-CKD+",
+      "rod3dL",
+      0.021
+     ],
+     [
+      "P2-CKD-",
+      "rod3dL",
+      0.021
+     ]
+    ]
+   },
+   "low": [
+    50.1,
+    56.2,
+    106.9,
+    110.5,
+    145.4,
+    154.9
+   ]
+  },
+  {
+   "option": "arm 10 x 8",
+   "note": "the same arm as a 10 x 8 tube (new sockets)",
+   "dg": 5.17,
+   "motor 1": {
+    "hz": 312.7,
+    "ke": 0.473,
+    "ke_bodies": {
+     "head": 0.0,
+     "core": 0.0,
+     "carrier": 0.0
+    },
+    "shape": {
+     "trans": [
+      -1.0,
+      0.61,
+      -0.17
+     ],
+     "rot_mm": [
+      -0.61,
+      -0.93,
+      0.19
+     ]
+    },
+    "energy": [
+     [
+      "P3-CA3",
+      "opt_arm 10 x 8",
+      0.195
+     ],
+     [
+      "P0-CA0",
+      "opt_arm 10 x 8",
+      0.195
+     ],
+     [
+      "HL--P3",
+      "tube64t",
+      0.145
+     ],
+     [
+      "HL+-P0",
+      "tube64t",
+      0.145
+     ],
+     [
+      "P3-B7",
+      "tube64tL",
+      0.103
+     ],
+     [
+      "P0-B7",
+      "tube64tL",
+      0.103
+     ]
+    ]
+   },
+   "motor 2": {
+    "hz": 50.3,
+    "ke": 0.474,
+    "ke_bodies": {
+     "head": 0.012,
+     "core": 0.0,
+     "carrier": 0.0
+    },
+    "shape": {
+     "trans": [
+      -1.0,
+      -0.78,
+      0.01
+     ],
+     "rot_mm": [
+      0.17,
+      -0.2,
+      0.37
+     ]
+    },
+    "energy": [
+     [
+      "P1-CA1",
+      "tube64L",
+      0.337
+     ],
+     [
+      "P2-CA2",
+      "tube64L",
+      0.337
+     ],
+     [
+      "P1-B2",
+      "rod3dL",
+      0.077
+     ],
+     [
+      "P2-B4",
+      "rod3dL",
+      0.077
+     ],
+     [
+      "P1-CKD+",
+      "rod3dL",
+      0.021
+     ],
+     [
+      "P2-CKD-",
+      "rod3dL",
+      0.021
+     ]
+    ]
+   },
+   "low": [
+    50.3,
+    56.2,
+    107.1,
+    111.5,
+    146.3,
+    156.4
+   ]
+  },
+  {
+   "option": "all pod 1 and 4 tubes 6 solid",
+   "note": "every 6 x 4 tube at pods 1 and 4 (arm, B7 tie, head boom) as 6 mm solid",
+   "dg": 16.65,
+   "motor 1": {
+    "hz": 247.0,
+    "ke": 0.473,
+    "ke_bodies": {
+     "head": 0.015,
+     "core": 0.003,
+     "carrier": 0.0
+    },
+    "shape": {
+     "trans": [
+      1.0,
+      0.45,
+      -0.01
+     ],
+     "rot_mm": [
+      -0.36,
+      1.03,
+      0.04
+     ]
+    },
+    "energy": [
+     [
+      "P3-CA3",
+      "opt_all pod 1 and 4 tubes 6 solid",
+      0.268
+     ],
+     [
+      "P0-CA0",
+      "opt_all pod 1 and 4 tubes 6 solid",
+      0.268
+     ],
+     [
+      "HL--P3",
+      "opt_all pod 1 and 4 tubes 6 solid",
+      0.095
+     ],
+     [
+      "HL+-P0",
+      "opt_all pod 1 and 4 tubes 6 solid",
+      0.095
+     ],
+     [
+      "P3-B7",
+      "opt_all pod 1 and 4 tubes 6 solid",
+      0.072
+     ],
+     [
+      "P0-B7",
+      "opt_all pod 1 and 4 tubes 6 solid",
+      0.072
+     ]
+    ]
+   },
+   "motor 2": {
+    "hz": 50.1,
+    "ke": 0.472,
+    "ke_bodies": {
+     "head": 0.013,
+     "core": 0.0,
+     "carrier": 0.0
+    },
+    "shape": {
+     "trans": [
+      1.0,
+      0.78,
+      -0.01
+     ],
+     "rot_mm": [
+      -0.16,
+      0.2,
+      -0.37
+     ]
+    },
+    "energy": [
+     [
+      "P1-CA1",
+      "tube64L",
+      0.338
+     ],
+     [
+      "P2-CA2",
+      "tube64L",
+      0.338
+     ],
+     [
+      "P1-B2",
+      "rod3dL",
+      0.077
+     ],
+     [
+      "P2-B4",
+      "rod3dL",
+      0.077
+     ],
+     [
+      "P1-CKD+",
+      "rod3dL",
+      0.021
+     ],
+     [
+      "P2-CKD-",
+      "rod3dL",
+      0.021
+     ]
+    ]
+   },
+   "low": [
+    50.1,
+    56.2,
+    106.9,
+    111.2,
+    145.4,
+    155.9
+   ]
+  },
+  {
+   "option": "pod 3 mm rods solid",
+   "note": "pods 1 and 4's 3 x 1.5 rods as 3 mm solid",
+   "dg": 1.54,
+   "motor 1": {
+    "hz": 224.8,
+    "ke": 0.481,
+    "ke_bodies": {
+     "head": 0.003,
+     "core": 0.001,
+     "carrier": 0.0
+    },
+    "shape": {
+     "trans": [
+      -1.0,
+      -0.2,
+      -0.1
+     ],
+     "rot_mm": [
+      0.19,
+      -0.98,
+      -0.03
+     ]
+    },
+    "energy": [
+     [
+      "P3-CA3",
+      "tube64L",
+      0.235
+     ],
+     [
+      "P0-CA0",
+      "tube64L",
+      0.233
+     ],
+     [
+      "HL--P3",
+      "tube64t",
+      0.113
+     ],
+     [
+      "HL+-P0",
+      "tube64t",
+      0.112
+     ],
+     [
+      "P3-B7",
+      "tube64tL",
+      0.094
+     ],
+     [
+      "P0-B7",
+      "tube64tL",
+      0.093
+     ]
+    ]
+   },
+   "motor 2": {
+    "hz": 50.0,
+    "ke": 0.472,
+    "ke_bodies": {
+     "head": 0.013,
+     "core": 0.0,
+     "carrier": 0.0
+    },
+    "shape": {
+     "trans": [
+      1.0,
+      0.78,
+      -0.01
+     ],
+     "rot_mm": [
+      -0.16,
+      0.2,
+      -0.37
+     ]
+    },
+    "energy": [
+     [
+      "P1-CA1",
+      "tube64L",
+      0.338
+     ],
+     [
+      "P2-CA2",
+      "tube64L",
+      0.338
+     ],
+     [
+      "P1-B2",
+      "rod3dL",
+      0.078
+     ],
+     [
+      "P2-B4",
+      "rod3dL",
+      0.078
+     ],
+     [
+      "P1-CKD+",
+      "rod3dL",
+      0.021
+     ],
+     [
+      "P2-CKD-",
+      "rod3dL",
+      0.021
+     ]
+    ]
+   },
+   "low": [
+    50.0,
+    56.2,
+    106.8,
+    110.5,
+    145.2,
+    155.5
+   ]
+  },
+  {
+   "option": "lower arm 6 x 4",
+   "note": "pods 1 and 4's lower arm rod to the core (3 x 1.5 to CQF+-) as a 6 x 4 tube (6.2 sockets at P0, P3 and the core)",
+   "dg": 4.23,
+   "motor 1": {
+    "hz": 259.4,
+    "ke": 0.495,
+    "ke_bodies": {
+     "head": 0.002,
+     "core": 0.001,
+     "carrier": 0.0
+    },
+    "shape": {
+     "trans": [
+      1.0,
+      -0.18,
+      0.07
+     ],
+     "rot_mm": [
+      0.17,
+      0.97,
+      0.03
+     ]
+    },
+    "energy": [
+     [
+      "HL--P3",
+      "tube64t",
+      0.161
+     ],
+     [
+      "HL+-P0",
+      "tube64t",
+      0.161
+     ],
+     [
+      "P3-B7",
+      "tube64tL",
+      0.113
+     ],
+     [
+      "P0-B7",
+      "tube64tL",
+      0.113
+     ],
+     [
+      "P3-CA3",
+      "tube64L",
+      0.106
+     ],
+     [
+      "P0-CA0",
+      "tube64L",
+      0.106
+     ]
+    ]
+   },
+   "motor 2": {
+    "hz": 50.2,
+    "ke": 0.472,
+    "ke_bodies": {
+     "head": 0.013,
+     "core": 0.0,
+     "carrier": 0.0
+    },
+    "shape": {
+     "trans": [
+      1.0,
+      0.78,
+      -0.01
+     ],
+     "rot_mm": [
+      -0.16,
+      0.2,
+      -0.37
+     ]
+    },
+    "energy": [
+     [
+      "P1-CA1",
+      "tube64L",
+      0.337
+     ],
+     [
+      "P2-CA2",
+      "tube64L",
+      0.337
+     ],
+     [
+      "P1-B2",
+      "rod3dL",
+      0.077
+     ],
+     [
+      "P2-B4",
+      "rod3dL",
+      0.077
+     ],
+     [
+      "P1-CKD+",
+      "rod3dL",
+      0.021
+     ],
+     [
+      "P2-CKD-",
+      "rod3dL",
+      0.021
+     ]
+    ]
+   },
+   "low": [
+    50.2,
+    56.2,
+    106.9,
+    111.9,
+    146.8,
+    157.3
+   ]
+  },
+  {
+   "option": "both arms 6 x 4, upper 6 solid",
+   "note": "(with lower arm 6 x 4) the upper arm 6 mm solid too",
+   "dg": 9.4,
+   "motor 1": {
+    "hz": 265.7,
+    "ke": 0.495,
+    "ke_bodies": {
+     "head": 0.001,
+     "core": 0.001,
+     "carrier": 0.0
+    },
+    "shape": {
+     "trans": [
+      -1.0,
+      0.25,
+      -0.07
+     ],
+     "rot_mm": [
+      -0.24,
+      -0.97,
+      -0.01
+     ]
+    },
+    "energy": [
+     [
+      "HL--P3",
+      "tube64t",
+      0.167
+     ],
+     [
+      "HL+-P0",
+      "tube64t",
+      0.167
+     ],
+     [
+      "P3-B7",
+      "tube64tL",
+      0.117
+     ],
+     [
+      "P0-B7",
+      "tube64tL",
+      0.117
+     ],
+     [
+      "P3-CA3",
+      "opt_both arms 6 x 4, upper 6 solid",
+      0.111
+     ],
+     [
+      "P0-CA0",
+      "opt_both arms 6 x 4, upper 6 solid",
+      0.111
+     ]
+    ]
+   },
+   "motor 2": {
+    "hz": 50.2,
+    "ke": 0.473,
+    "ke_bodies": {
+     "head": 0.013,
+     "core": 0.0,
+     "carrier": 0.0
+    },
+    "shape": {
+     "trans": [
+      -1.0,
+      -0.78,
+      0.01
+     ],
+     "rot_mm": [
+      0.16,
+      -0.2,
+      0.37
+     ]
+    },
+    "energy": [
+     [
+      "P1-CA1",
+      "tube64L",
+      0.336
+     ],
+     [
+      "P2-CA2",
+      "tube64L",
+      0.336
+     ],
+     [
+      "P1-B2",
+      "rod3dL",
+      0.077
+     ],
+     [
+      "P2-B4",
+      "rod3dL",
+      0.077
+     ],
+     [
+      "P1-CKD+",
+      "rod3dL",
+      0.021
+     ],
+     [
+      "P2-CKD-",
+      "rod3dL",
+      0.021
+     ]
+    ]
+   },
+   "low": [
+    50.2,
+    56.3,
+    106.9,
+    112.2,
+    147.7,
+    160.2
+   ]
+  },
+  {
+   "option": "brace CS 3",
+   "note": "a new 3 x 1.5 rod from P0 to CS+ (and P3 to CS-), low under the props",
+   "dg": 5.17,
+   "motor 1": {
+    "hz": 228.4,
+    "ke": 0.46,
+    "ke_bodies": {
+     "head": 0.003,
+     "core": 0.001,
+     "carrier": 0.0
+    },
+    "shape": {
+     "trans": [
+      -1.0,
+      -0.17,
+      -0.12
+     ],
+     "rot_mm": [
+      0.17,
+      -0.98,
+      -0.03
+     ]
+    },
+    "energy": [
+     [
+      "P3-CA3",
+      "tube64L",
+      0.214
+     ],
+     [
+      "P0-CA0",
+      "tube64L",
+      0.211
+     ],
+     [
+      "HL--P3",
+      "tube64t",
+      0.108
+     ],
+     [
+      "HL+-P0",
+      "tube64t",
+      0.107
+     ],
+     [
+      "P3-B7",
+      "tube64tL",
+      0.089
+     ],
+     [
+      "P0-B7",
+      "tube64tL",
+      0.088
+     ]
+    ]
+   },
+   "motor 2": {
+    "hz": 51.4,
+    "ke": 0.479,
+    "ke_bodies": {
+     "head": 0.009,
+     "core": 0.0,
+     "carrier": 0.0
+    },
+    "shape": {
+     "trans": [
+      1.0,
+      0.79,
+      -0.02
+     ],
+     "rot_mm": [
+      -0.18,
+      0.21,
+      -0.36
+     ]
+    },
+    "energy": [
+     [
+      "P1-CA1",
+      "tube64L",
+      0.327
+     ],
+     [
+      "P2-CA2",
+      "tube64L",
+      0.327
+     ],
+     [
+      "P1-B2",
+      "rod3dL",
+      0.072
+     ],
+     [
+      "P2-B4",
+      "rod3dL",
+      0.072
+     ],
+     [
+      "P1-CKD+",
+      "rod3dL",
+      0.021
+     ],
+     [
+      "P2-CKD-",
+      "rod3dL",
+      0.021
+     ]
+    ]
+   },
+   "low": [
+    51.4,
+    56.2,
+    106.8,
+    110.9,
+    150.8,
+    154.9
+   ]
+  },
+  {
+   "option": "brace CS 6x4",
+   "note": "a new 6 x 4 tube from P0 to CS+ (and P3 to CS-)",
+   "dg": 10.62,
+   "motor 1": {
+    "hz": 266.1,
+    "ke": 0.496,
+    "ke_bodies": {
+     "head": 0.001,
+     "core": 0.001,
+     "carrier": 0.0
+    },
+    "shape": {
+     "trans": [
+      -1.0,
+      0.2,
+      -0.07
+     ],
+     "rot_mm": [
+      -0.2,
+      -0.97,
+      -0.02
+     ]
+    },
+    "energy": [
+     [
+      "HL--P3",
+      "tube64t",
+      0.157
+     ],
+     [
+      "HL+-P0",
+      "tube64t",
+      0.157
+     ],
+     [
+      "P3-B7",
+      "tube64tL",
+      0.112
+     ],
+     [
+      "P0-B7",
+      "tube64tL",
+      0.112
+     ],
+     [
+      "P3-CS- (option)",
+      "opt_brace CS 6x4",
+      0.108
+     ],
+     [
+      "P0-CS+ (option)",
+      "opt_brace CS 6x4",
+      0.108
+     ]
+    ]
+   },
+   "motor 2": {
+    "hz": 52.0,
+    "ke": 0.481,
+    "ke_bodies": {
+     "head": 0.008,
+     "core": 0.0,
+     "carrier": 0.0
+    },
+    "shape": {
+     "trans": [
+      -1.0,
+      -0.79,
+      0.02
+     ],
+     "rot_mm": [
+      0.18,
+      -0.22,
+      0.36
+     ]
+    },
+    "energy": [
+     [
+      "P1-CA1",
+      "tube64L",
+      0.322
+     ],
+     [
+      "P2-CA2",
+      "tube64L",
+      0.322
+     ],
+     [
+      "P1-B2",
+      "rod3dL",
+      0.07
+     ],
+     [
+      "P2-B4",
+      "rod3dL",
+      0.07
+     ],
+     [
+      "P1-CKD+",
+      "rod3dL",
+      0.021
+     ],
+     [
+      "P2-CKD-",
+      "rod3dL",
+      0.021
+     ]
+    ]
+   },
+   "low": [
+    52.0,
+    56.2,
+    106.9,
+    111.5,
+    154.1,
+    156.3
+   ]
+  },
+  {
+   "option": "rotor -5 lower",
+   "note": "motor, prop and plate 5 mm lower on the pod (a shorter pod; the prop plane moves too: fails the 12 mm rod rule from 3 mm, HL+-CA0 11.4, plate_t clear)",
+   "dg": 0.0,
+   "motor 1": {
+    "hz": 249.9,
+    "ke": 0.471,
+    "ke_bodies": {
+     "head": 0.016,
+     "core": 0.003,
+     "carrier": 0.0
+    },
+    "shape": {
+     "trans": [
+      -1.0,
+      -0.44,
+      0.01
+     ],
+     "rot_mm": [
+      0.41,
+      -1.23,
+      -0.05
+     ]
+    },
+    "energy": [
+     [
+      "P3-CA3",
+      "tube64L",
+      0.26
+     ],
+     [
+      "P0-CA0",
+      "tube64L",
+      0.26
+     ],
+     [
+      "HL--P3",
+      "tube64t",
+      0.095
+     ],
+     [
+      "HL+-P0",
+      "tube64t",
+      0.095
+     ],
+     [
+      "P3-B7",
+      "tube64tL",
+      0.073
+     ],
+     [
+      "P0-B7",
+      "tube64tL",
+      0.072
+     ]
+    ]
+   },
+   "motor 2": {
+    "hz": 51.4,
+    "ke": 0.468,
+    "ke_bodies": {
+     "head": 0.015,
+     "core": 0.0,
+     "carrier": 0.0
+    },
+    "shape": {
+     "trans": [
+      1.0,
+      0.78,
+      -0.01
+     ],
+     "rot_mm": [
+      -0.14,
+      0.17,
+      -0.38
+     ]
+    },
+    "energy": [
+     [
+      "P1-CA1",
+      "tube64L",
+      0.327
+     ],
+     [
+      "P2-CA2",
+      "tube64L",
+      0.327
+     ],
+     [
+      "P1-B2",
+      "rod3dL",
+      0.085
+     ],
+     [
+      "P2-B4",
+      "rod3dL",
+      0.085
+     ],
+     [
+      "P1-CKD+",
+      "rod3dL",
+      0.02
+     ],
+     [
+      "P2-CKD-",
+      "rod3dL",
+      0.02
+     ]
+    ]
+   },
+   "low": [
+    51.4,
+    58.4,
+    106.9,
+    110.3,
+    146.8,
+    153.7
+   ]
+  },
+  {
+   "option": "rotor -10 lower",
+   "note": "motor, prop and plate 10 mm lower on the pod (a shorter pod; the prop plane moves too: fails the 12 mm rod rule from 3 mm, HL+-CA0 11.4, plate_t clear)",
+   "dg": 0.0,
+   "motor 1": {
+    "hz": 279.8,
+    "ke": 0.476,
+    "ke_bodies": {
+     "head": 0.013,
+     "core": 0.005,
+     "carrier": 0.0
+    },
+    "shape": {
+     "trans": [
+      -1.0,
+      -0.42,
+      -0.01
+     ],
+     "rot_mm": [
+      0.46,
+      -1.51,
+      -0.05
+     ]
+    },
+    "energy": [
+     [
+      "P3-CA3",
+      "tube64L",
+      0.257
+     ],
+     [
+      "P0-CA0",
+      "tube64L",
+      0.257
+     ],
+     [
+      "HL--P3",
+      "tube64t",
+      0.099
+     ],
+     [
+      "HL+-P0",
+      "tube64t",
+      0.099
+     ],
+     [
+      "P3-B7",
+      "tube64tL",
+      0.074
+     ],
+     [
+      "P0-B7",
+      "tube64tL",
+      0.074
+     ]
+    ]
+   },
+   "motor 2": {
+    "hz": 52.6,
+    "ke": 0.464,
+    "ke_bodies": {
+     "head": 0.017,
+     "core": 0.0,
+     "carrier": 0.0
+    },
+    "shape": {
+     "trans": [
+      -1.0,
+      -0.78,
+      0.01
+     ],
+     "rot_mm": [
+      0.12,
+      -0.14,
+      0.4
+     ]
+    },
+    "energy": [
+     [
+      "P1-CA1",
+      "tube64L",
+      0.315
+     ],
+     [
+      "P2-CA2",
+      "tube64L",
+      0.315
+     ],
+     [
+      "P1-B2",
+      "rod3dL",
+      0.093
+     ],
+     [
+      "P2-B4",
+      "rod3dL",
+      0.093
+     ],
+     [
+      "P1-CKD+",
+      "rod3dL",
+      0.02
+     ],
+     [
+      "P2-CKD-",
+      "rod3dL",
+      0.02
+     ]
+    ]
+   },
+   "low": [
+    52.6,
+    60.4,
+    107.0,
+    110.8,
+    149.1,
+    154.7
+   ]
+  },
+  {
+   "option": "pod node 5 up",
+   "note": "pods 1 and 4's node 5 mm higher (closer under the plate), the rotor and props where they are: a shorter pod, every member at P0 and P3 re-angled",
+   "dg": 0.0,
+   "motor 1": {
+    "hz": 250.0,
+    "ke": 0.475,
+    "ke_bodies": {
+     "head": 0.015,
+     "core": 0.003,
+     "carrier": 0.0
+    },
+    "shape": {
+     "trans": [
+      -1.0,
+      -0.42,
+      0.0
+     ],
+     "rot_mm": [
+      0.39,
+      -1.23,
+      -0.09
+     ]
+    },
+    "energy": [
+     [
+      "P3-CA3",
+      "tube64L",
+      0.262
+     ],
+     [
+      "P0-CA0",
+      "tube64L",
+      0.261
+     ],
+     [
+      "HL--P3",
+      "tube64t",
+      0.098
+     ],
+     [
+      "HL+-P0",
+      "tube64t",
+      0.097
+     ],
+     [
+      "P3-B7",
+      "tube64tL",
+      0.073
+     ],
+     [
+      "P0-B7",
+      "tube64tL",
+      0.072
+     ]
+    ]
+   },
+   "motor 2": {
+    "hz": 50.0,
+    "ke": 0.473,
+    "ke_bodies": {
+     "head": 0.013,
+     "core": 0.0,
+     "carrier": 0.0
+    },
+    "shape": {
+     "trans": [
+      1.0,
+      0.78,
+      -0.01
+     ],
+     "rot_mm": [
+      -0.16,
+      0.2,
+      -0.37
+     ]
+    },
+    "energy": [
+     [
+      "P1-CA1",
+      "tube64L",
+      0.339
+     ],
+     [
+      "P2-CA2",
+      "tube64L",
+      0.339
+     ],
+     [
+      "P1-B2",
+      "rod3dL",
+      0.078
+     ],
+     [
+      "P2-B4",
+      "rod3dL",
+      0.078
+     ],
+     [
+      "P1-CKD+",
+      "rod3dL",
+      0.021
+     ],
+     [
+      "P2-CKD-",
+      "rod3dL",
+      0.021
+     ]
+    ]
+   },
+   "low": [
+    50.0,
+    56.2,
+    106.6,
+    109.3,
+    144.7,
+    149.8
+   ]
+  }
+ ],
+ "model": "frame model (F): T5's held modes, the pack held; pods lumped at their node, each rotor (motor, prop, plate) a rigid body at its CG with its inertia (E); sockets rigid (the model has no socket flex)"
+}

@@ -1,0 +1,9 @@
+{
+ "_why": "Motor pods 1 and 2 (3 and 4 their y-mirror twins) with the motor-to-plate screw heads and washers kept out (controller, 5 Dec, DEFAULT): the pass5 picks fill those pockets (15 of 16 motor screws blocked once screws.py loads meshes_topo). pass5h = pass5's setups plus 8 head cylinders a pod (r 4.8, 4.9 deep under the plate: two washers, so 3, 4 and 5 mm plates all fit), duet/overseer/pod_heads.py. Same loads, grid and gen as the picks (pod1 g100h12, pod2 g70) plus one heavier each. Each job: gh_job.sh (engine, h 1.0 rating vm:1.54 on im), the gate plain and erode 1.0 on the print file and its x-mirror, the screw probe with the result as pod k and its twin; summary <out>/pod_heads.json.",
+ "runs": [
+  {"name": "pod1-pass5h-g100h12", "cmd": "python3 -u duet/overseer/pod_heads.py job pod1 g100h12 1.0 --h 1.2", "out": "duet/overseer/topo_runs/pod1/pass5h_g100h12", "minutes": 200},
+  {"name": "pod1-pass5h-g130h12", "cmd": "python3 -u duet/overseer/pod_heads.py job pod1 g130h12 1.3 --h 1.2", "out": "duet/overseer/topo_runs/pod1/pass5h_g130h12", "minutes": 200},
+  {"name": "pod2-pass5h-g70", "cmd": "python3 -u duet/overseer/pod_heads.py job pod2 g70 0.7", "out": "duet/overseer/topo_runs/pod2/pass5h_g70", "minutes": 200},
+  {"name": "pod2-pass5h-g100", "cmd": "python3 -u duet/overseer/pod_heads.py job pod2 g100 1.0", "out": "duet/overseer/topo_runs/pod2/pass5h_g100", "minutes": 200}
+ ]
+}

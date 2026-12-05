@@ -1,0 +1,132 @@
+== attempt 1 (prev none) 2026-12-05T22:51:52Z
+plate_t job pt3: t 3.0, motor and prop up 0.0
+$ /opt/hostedtoolcache/Python/3.13.18/x64/bin/python3 duet/overseer/plate_t.py prep 3.0
+, 'first_in_view': 'dome B3', 'in_frame_89x73': []}}
+  printed_over_180: {}
+  printed_largest_extent_mm: (163.8, 'core')
+    475.0  battery Zeee 4S 5200
+    230.0  Unitree L2
+    154.3  core
+    102.6  carbon tubes 3 x 1.5: cage (61)
+     81.0  motor 1
+     81.0  motor 2
+     81.0  motor 3
+     81.0  motor 4
+     80.0  wires and plugs
+     79.9  pack carrier
+     55.0  Pi 5 + Active Cooler
+     42.4  head mount
+     38.8  carbon tubes 6 x 4: tie (16)
+     38.5  carbon tubes 6 x 4: boom (12)
+system: Overseer built in 92 s, 2314.6 g
+  landing flat on XB3-XB6-XB0-XB1-XB5-XB7-XB4-XB2: 62.0 g (1 of 17)
+  landing tilt15 az0 on XB7: 50.9 g (2 of 17)
+  landing tilt15 az45 on XB0: 40.5 g (3 of 17)
+  landing tilt15 az90 on XB1: 28.0 g (4 of 17)
+  landing tilt15 az135 on XB2: 20.9 g (5 of 17)
+  landing tilt15 az180 on XB3: 42.9 g (6 of 17)
+  landing tilt15 az225 on XB4: 20.9 g (7 of 17)
+  landing tilt15 az270 on XB5: 28.0 g (8 of 17)
+  landing tilt15 az315 on XB6: 40.5 g (9 of 17)
+  landing tilt30 az0 on XB7: 60.4 g (10 of 17)
+  landing tilt30 az45 on XB0: 39.1 g (11 of 17)
+  landing tilt30 az90 on XB1: 29.3 g (12 of 17)
+  landing tilt30 az135 on XB2: 2.9 g (13 of 17)
+  landing tilt30 az180 on XB3: 56.9 g (14 of 17)
+  landing tilt30 az225 on XB4: 2.9 g (15 of 17)
+  landing tilt30 az270 on XB5: 29.2 g (16 of 17)
+  landing tilt30 az315 on XB6: 39.2 g (17 of 17)
+landing: 17 cases at 30 cm (2.43 m/s), decel 2.9 to 62.0 g; drawn frame gives first under 30 cm in 0 (11 s)
+  hit wall +x on NA-XB0-XB7: 15.3 g (1 of 6)
+  hit wall -x on XB3-T3-RB-T4: 30.4 g (2 of 6)
+  hit wall +y on T1-T2-XB1: 19.0 g (3 of 6)
+  hit wall -y on T6-T5-XB5: 19.0 g (4 of 6)
+  hit wall +z on T0-T1-T2-T3-T4-T5-T6-T7-RC-RB: 319.8 g (5 of 6)
+  hit wall -z on XB3-XB6-XB0-XB1-XB5-XB7-XB4-XB2: 47.6 g (6 of 6)
+hit: 6 cases at 1.5 m/s, decel 15.3 to 319.8 g (1 s)
+handling: 580 cases (50 N, feet held on the flat landing's supports)
+  record only, not gating: hit wall +z on T0-T1-T2-T3-T4-T5-T6-T7-RC-RB 319.8 g, drawn frame first fail 0.372 m/s
+  record only, not gating: hit wall -z on XB3-XB6-XB0-XB1-XB5-XB7-XB4-XB2 47.6 g, drawn frame first fail 4.263 m/s
+motor plate 1 holds: {'motor 1': ('motor plate 1', 81.0)}
+holders: {'Unitree L2': 'head mount', 'Pi 5 + Active Cooler': 'core', 'UBEC 5 V': 'core', 'ESC cap': 'core', 'RX XR2': 'core', 'light switch': 'core', 'buck 12 V': 'core', 'wires and plugs': 'core', 'camera left': 'node CML', 'camera right': 'node CMR', 'camera rear': 'node CMB', 'XT60W-M (drone side)': 'core', 'battery Zeee 4S 5200': 'pack carrier', 'velcro strap aft': 'pack carrier', 'velcro strap fore': 'pack carrier', 'motor plate 1': 'motor pod 1', 'motor plate 2': 'motor pod 2', 'motor plate 3': 'motor pod 3', 'motor plate 4': 'motor pod 4', 'flow clip': 'core'}
+plate1 {'name': 'motor plate 1', 'cases': 12, 'support': 'pod bosses', 'drawn_mm3': 2992.8, 'env_mm3': 14642.2, 'orig_mm3': 3275.1, 's': 0.4}
+prep pt3: t 3.0 rise 0.0 -> /home/runner/work/nox/nox/duet/overseer/topo/pt3/plate1
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/trimesh/triangles.py:302: RuntimeWarning: invalid value encountered in divide
+  center_mass = integrated[1:4] / volume
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/trimesh/triangles.py:550: RuntimeWarning: divide by zero encountered in divide
+  inverse_denominator = 1.0 / (dot00 * dot11 - dot01 * dot01)
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/trimesh/triangles.py:555: RuntimeWarning: invalid value encountered in subtract
+  barycentric[:, 0] = 1 - barycentric[:, 1] - barycentric[:, 2]
+
+prep done 107 s
+$ NOX_STRENGTH_MEASURE=vm:1.54 NOX_STRENGTH_ELEMENT=im GH_PASS=pt3 bash duet/overseer/gh_job.sh plate1 - 1.0 3000 --set early_beta=0
+0) for a 53.3 x 53.3 x 3.9 mm part (1 M gate cells at 0.25 mm; held + the larger of gate and mesh, one after the other), limit 14 GB
+audit: memory: build before the solid check: measured peak 0.44 GB (estimate 0.39 GB)
+solid check: PASS {"bodies_plain": 1, "specks_plain": 0, "bodies_eroded": 1, "eroded_volumes_mm3": [979.9], "sealed_voids": [], "inner_shells": [], "necks": [], "drawn_not_in_main": [], "thin_walls": [], "thin_allowed": [], "acute_edges": 2, "ok": true}
+function check: {'skin_mm3': 959.9, 'skin_missing_mm3': 0.0, 'in_cuts_mm3': 0.0, 'outside_env_mm3': 0.0, 'ok': True}
+strength: FAIL: no built cell away from the loads and supports to rate
+render failed: No module named 'matplotlib'
+RESULT {"name": "plate1", "solid_ok": true, "mass_g": 3.67, "worst": null, "function_ok": true, "bodies": 1}
+SUMMARY {"part": "plate1", "name": "motor plate 1", "pas": "pt3", "tag": "", "gen_scale": 1.0, "smoke": false, "h": 1.0, "backend": "direct", "caps": {"min_stage": 6, "max_stage": 15, "hold_stage": 20}, "time_limit_s": 3000.0, "gen_cm3": 0.7, "setup_hash": "711a92a8a9c5", "fmm_path": "skfmm", "factor": "pardiso", "print_down_drone": [0.0, 0.0, -1.0], "status": null, "fail": null, "engine_solid_ok": true, "mass_drawn_g": 3.96, "mass_engine_g": 3.67, "worst_topo": null, "worst_topo_case": null, "worst_drawn": null, "worst_drawn_case": null, "total_s": 48, "peak_gb": 0.683716, "peak_rss_gb": 0.56, "iterations": 0, "layout_stop": "grey", "layout_s": 28, "hurried": false, "gate": {"gate": {"ok": true, "line": "/home/runner/work/nox/nox/duet/overseer/topo_runs/plate1/pt3/plate1.stl PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [979.9], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 2, 'ok': True}"}, "wall2": {"ok": true, "line": "/home/runner/work/nox/nox/duet/overseer/topo_runs/plate1/pt3/plate1.stl PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [578.2], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 2, 'ok': True}"}}, "print_extent_mm": [53.3, 53.3, 3.9], "mass_topo_g": 3.47, "accepted": false, "max_worst": 1.0, "rule": "requirement: worst <= 1.0 on the x 1 / limit loads (the fine-grid rate, topo_rate.py, is the final word)"}
+topo_run rc 0 2026-12-05T22:54:36Z
+plate1: grid (56, 56, 8) h 1.0 = 25,088 cells; design 39 (0.0 cm3), drawn 3,168, void 21,881
+  support default: 1248 cells, 2144 nodes
+strength: FAIL: no built cell away from the loads and supports to rate
+strength: worst index 0.06 in 'landing flat on XB3-XB6-XB0-XB1-XB5-XB7-XB4-XB2 [x2, limit 0.5]' at [132.6, 147.1, -39.4] (vm:1.54, im)
+RATE plate1 pt3 h 1.0: worst reading 0.059 (PASS) in landing flat on XB3-XB6-XB0-XB1-XB5-XB7-XB4-XB2 [x2, limit 0.5]; landing as-built 0.029 (limit 0.5); hit as-built 0.006 (limit 1); max as-built 0.028 (limit 0.5); loaded regions in, supports out; 2.3 s, 0.38 GB
+topo_rate rc 0 2026-12-05T22:54:38Z
+solid_check rc 0
+solid_check erode 1.0 rc 0
+gh_job done 2026-12-05T22:54:42Z
+
+engine and rating done 169 s, rc 0
+$ NOX_STRENGTH_MEASURE=vm:1.54 NOX_STRENGTH_ELEMENT=im python3 -u duet/overseer/topo_rate.py plate1 --pass pt3 --h 1.0 --tag drawn --mem-gb 12 --copy-to /home/runner/work/nox/nox/duet/overseer/topo_runs/plate1/pt3/rate_drawn.json
+plate1: grid (56, 56, 8) h 1.0 = 25,088 cells; design 518 (0.5 cm3), drawn 2,758, void 21,812
+  support default: 1248 cells, 2144 nodes
+strength: FAIL: no built cell away from the loads and supports to rate
+strength: worst index 0.04 in 'landing flat on XB3-XB6-XB0-XB1-XB5-XB7-XB4-XB2 [x2, limit 0.5]' at [132.6, 147.1, -37.8] (vm:1.54, im)
+RATE plate1 drawn h 1.0: worst reading 0.039 (PASS) in landing flat on XB3-XB6-XB0-XB1-XB5-XB7-XB4-XB2 [x2, limit 0.5]; landing as-built 0.019 (limit 0.5); hit as-built 0.004 (limit 1); max as-built 0.018 (limit 0.5); loaded regions in, supports out; 1.9 s, 0.33 GB
+
+$ python3 nox/solid_check.py /home/runner/work/nox/nox/duet/overseer/topo_runs/plate1/pt3/drawn_print.stl
+/home/runner/work/nox/nox/duet/overseer/topo_runs/plate1/pt3/drawn_print.stl PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [1265.0], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 4, 'ok': True}
+
+$ python3 nox/solid_check.py /home/runner/work/nox/nox/duet/overseer/topo_runs/plate1/pt3/drawn_print.stl --erode 1.0
+/home/runner/work/nox/nox/duet/overseer/topo_runs/plate1/pt3/drawn_print.stl PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [788.1], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 4, 'ok': True}
+
+$ python3 nox/solid_check.py /home/runner/work/nox/nox/duet/overseer/topo_runs/plate1/pt3/drawn_print_mirror.stl
+/home/runner/work/nox/nox/duet/overseer/topo_runs/plate1/pt3/drawn_print_mirror.stl PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [1264.9], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 4, 'ok': True}
+
+$ python3 nox/solid_check.py /home/runner/work/nox/nox/duet/overseer/topo_runs/plate1/pt3/drawn_print_mirror.stl --erode 1.0
+/home/runner/work/nox/nox/duet/overseer/topo_runs/plate1/pt3/drawn_print_mirror.stl PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [788.0], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 4, 'ok': True}
+
+plate FE: 3243 cells, 8454 dofs assembled in 0.1 s
+plate FE: factored in 0.2 s
+plate FE h 1.0: 3243 cells (3243 mm3), 8454 dofs, 0.2 s, peak 0.26 GB
+drawn FE h 1.0 done 177 s
+plate FE: 25956 cells, 56829 dofs assembled in 0.6 s
+plate FE: factored in 1.2 s
+plate FE h 0.5: 25956 cells (3244 mm3), 56829 dofs, 2.2 s, peak 0.98 GB
+drawn FE h 0.5 done 179 s
+$ python3 nox/solid_check.py /home/runner/work/nox/nox/duet/overseer/topo_runs/plate1/pt3/plate1_print.stl
+/home/runner/work/nox/nox/duet/overseer/topo_runs/plate1/pt3/plate1_print.stl PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [979.9], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 2, 'ok': True}
+
+$ python3 nox/solid_check.py /home/runner/work/nox/nox/duet/overseer/topo_runs/plate1/pt3/plate1_print.stl --erode 1.0
+/home/runner/work/nox/nox/duet/overseer/topo_runs/plate1/pt3/plate1_print.stl PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [578.2], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 2, 'ok': True}
+
+$ python3 nox/solid_check.py /home/runner/work/nox/nox/duet/overseer/topo_runs/plate1/pt3/plate1_print_mirror.stl
+/home/runner/work/nox/nox/duet/overseer/topo_runs/plate1/pt3/plate1_print_mirror.stl PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [982.1], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 2, 'ok': True}
+
+$ python3 nox/solid_check.py /home/runner/work/nox/nox/duet/overseer/topo_runs/plate1/pt3/plate1_print_mirror.stl --erode 1.0
+/home/runner/work/nox/nox/duet/overseer/topo_runs/plate1/pt3/plate1_print_mirror.stl PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [579.2], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 3, 'ok': True}
+
+plate FE: 2878 cells, 7488 dofs assembled in 0.2 s
+plate FE: factored in 0.2 s
+plate FE h 1.0: 2878 cells (2878 mm3), 7488 dofs, 0.3 s, peak 0.98 GB
+grown FE h 1.0 done 186 s
+plate FE: 22970 cells, 48759 dofs assembled in 0.6 s
+plate FE: factored in 1.0 s
+plate FE h 0.5: 22970 cells (2871 mm3), 48759 dofs, 1.9 s, peak 1.16 GB
+grown FE h 0.5 done 188 s
+screw probe std_drawn done 189 s
+screw probe std_grown done 192 s
+PLATE_T {"t": 3.0, "pick": "grown", "drawn": [4.19, 0.039, true], "grown": [3.67, 0.059, true], "screws": {"std_drawn": {"passed": "32 of 32", "all": "73 of 74", "fails": []}, "std_grown": {"passed": "17 of 32", "all": "58 of 74", "fails": [["motor 1 16 +45", {"motor pod 1": 242.68}], ["motor 1 19 +135", {"motor pod 1": 134.51}], ["motor 1 16 -135", {"motor pod 1": 137.2}], ["motor 1 19 -45", {"motor pod 1": 33.92}], ["motor 2 16 +45", {"motor pod 2": 13.53}], ["motor 2 19 +135", {"motor pod 2": 0.72}], ["motor 2 16 -135", {"motor pod 2": 0.02}], ["motor 2 19 -45", {"motor pod 2": 29.03}]]}}, "s": 192}

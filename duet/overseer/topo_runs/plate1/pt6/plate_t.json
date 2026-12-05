@@ -1,0 +1,1214 @@
+{
+ "t": 6.0,
+ "pas": "pt6",
+ "down": false,
+ "rise": 3.0,
+ "engine_rc": 0,
+ "drawn": {
+  "mass_g": 8.38,
+  "rate": {
+   "worst": 0.013,
+   "worst_case": "landing flat on XB3-XB6-XB0-XB1-XB5-XB7-XB4-XB2 [x2, limit 0.5]",
+   "passed": true,
+   "fail": null,
+   "hot": "loads and supports out",
+   "measure": "vm:1.54",
+   "families": {
+    "landing": {
+     "reading": 0.013,
+     "as_built": 0.006,
+     "limit": 0.5,
+     "inlayer": 0.013,
+     "across": 0.01,
+     "case": "landing flat on XB3-XB6-XB0-XB1-XB5-XB7-XB4-XB2 [x2, limit 0.5]"
+    },
+    "hit": {
+     "reading": 0.002,
+     "as_built": 0.002,
+     "limit": 1.0,
+     "inlayer": 0.002,
+     "across": 0.001,
+     "case": "hit wall -x on XB3-T3-RB-T4 [x1, limit 1]"
+    },
+    "max": {
+     "reading": 0.012,
+     "as_built": 0.006,
+     "limit": 0.5,
+     "inlayer": 0.012,
+     "across": 0.009,
+     "case": "max thrust 13.0 N on the motor skin [x2, limit 0.5]"
+    }
+   }
+  },
+  "gate": {
+   "print_plain": {
+    "rc": 0,
+    "ok": true,
+    "line": "/home/runner/work/nox/nox/duet/overseer/topo_runs/plate1/pt6/drawn_print.stl PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [3794.9], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 4, 'ok': True}"
+   },
+   "print_erode1.0": {
+    "rc": 0,
+    "ok": true,
+    "line": "/home/runner/work/nox/nox/duet/overseer/topo_runs/plate1/pt6/drawn_print.stl PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [3152.2], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 4, 'ok': True}"
+   },
+   "mirror_plain": {
+    "rc": 0,
+    "ok": true,
+    "line": "/home/runner/work/nox/nox/duet/overseer/topo_runs/plate1/pt6/drawn_print_mirror.stl PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [3794.6], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 4, 'ok': True}"
+   },
+   "mirror_erode1.0": {
+    "rc": 0,
+    "ok": true,
+    "line": "/home/runner/work/nox/nox/duet/overseer/topo_runs/plate1/pt6/drawn_print_mirror.stl PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [3152.0], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 4, 'ok': True}"
+   },
+   "ok": true
+  },
+  "fe_h1": {
+   "h": 1.0,
+   "cells": 6486,
+   "vox_mm3": 6486.0,
+   "dofs": 15951,
+   "material": "PCTG-CF printed flat (E 3571 / 2857 MPa, E)",
+   "support": "the plate within 6 of each pod screw, held",
+   "motor": "rigid on the plate's top within r 13.85",
+   "static": [
+    {
+     "case": "thrust 2 x 13 N",
+     "F_N": [
+      0.0,
+      0.0,
+      26.0
+     ],
+     "at": "prop plane",
+     "axial_um": 0.46,
+     "tilt_mrad": 0.0013,
+     "lateral_um": 0.0,
+     "hub_lateral_um": 0.05
+    },
+    {
+     "case": "landing flat on XB3-XB6-XB0-XB1-XB5-XB7-XB4-XB2 [x2, limit 0.5]",
+     "F_N": [
+      0.0,
+      0.0,
+      -97.96
+     ],
+     "at": "motor CG",
+     "axial_um": -1.71,
+     "tilt_mrad": 0.005,
+     "lateral_um": 0.01,
+     "hub_lateral_um": 0.19
+    },
+    {
+     "case": "landing tilt30 az0 on XB7 [x2, limit 0.5]",
+     "F_N": [
+      47.9,
+      0.0,
+      -82.97
+     ],
+     "at": "motor CG",
+     "axial_um": -1.49,
+     "tilt_mrad": 0.1163,
+     "lateral_um": 0.52,
+     "hub_lateral_um": 4.82
+    },
+    {
+     "case": "landing tilt30 az180 on XB3 [x2, limit 0.5]",
+     "F_N": [
+      -45.36,
+      0.0,
+      -78.56
+     ],
+     "at": "motor CG",
+     "axial_um": -1.34,
+     "tilt_mrad": 0.1022,
+     "lateral_um": 0.48,
+     "hub_lateral_um": 4.26
+    },
+    {
+     "case": "landing tilt15 az0 on XB7 [x2, limit 0.5]",
+     "F_N": [
+      20.95,
+      0.0,
+      -78.2
+     ],
+     "at": "motor CG",
+     "axial_um": -1.38,
+     "tilt_mrad": 0.053,
+     "lateral_um": 0.23,
+     "hub_lateral_um": 2.19
+    },
+    {
+     "case": "landing tilt15 az180 on XB3 [x2, limit 0.5]",
+     "F_N": [
+      -17.65,
+      0.0,
+      -65.87
+     ],
+     "at": "motor CG",
+     "axial_um": -1.14,
+     "tilt_mrad": 0.038,
+     "lateral_um": 0.18,
+     "hub_lateral_um": 1.59
+    },
+    {
+     "case": "landing tilt15 az45 on XB0 [x2, limit 0.5]",
+     "F_N": [
+      11.77,
+      11.77,
+      -62.13
+     ],
+     "at": "motor CG",
+     "axial_um": -1.09,
+     "tilt_mrad": 0.0405,
+     "lateral_um": 0.18,
+     "hub_lateral_um": 1.68
+    },
+    {
+     "case": "landing tilt15 az315 on XB6 [x2, limit 0.5]",
+     "F_N": [
+      11.77,
+      -11.77,
+      -62.1
+     ],
+     "at": "motor CG",
+     "axial_um": -1.1,
+     "tilt_mrad": 0.0405,
+     "lateral_um": 0.18,
+     "hub_lateral_um": 1.68
+    },
+    {
+     "case": "landing tilt30 az315 on XB6 [x2, limit 0.5]",
+     "F_N": [
+      21.96,
+      -21.96,
+      -53.79
+     ],
+     "at": "motor CG",
+     "axial_um": -0.96,
+     "tilt_mrad": 0.0728,
+     "lateral_um": 0.33,
+     "hub_lateral_um": 3.03
+    },
+    {
+     "case": "hit wall -x on XB3-T3-RB-T4 [x1, limit 1]",
+     "F_N": [
+      -24.28,
+      0.0,
+      0.0
+     ],
+     "at": "motor CG",
+     "axial_um": 0.02,
+     "tilt_mrad": 0.0568,
+     "lateral_um": 0.26,
+     "hub_lateral_um": 2.36
+    },
+    {
+     "case": "hit wall +y on T1-T2-XB1 [x1, limit 1]",
+     "F_N": [
+      0.0,
+      15.07,
+      0.0
+     ],
+     "at": "motor CG",
+     "axial_um": 0.0,
+     "tilt_mrad": 0.0339,
+     "lateral_um": 0.16,
+     "hub_lateral_um": 1.41
+    },
+    {
+     "case": "hit wall -y on T6-T5-XB5 [x1, limit 1]",
+     "F_N": [
+      0.0,
+      -15.07,
+      0.0
+     ],
+     "at": "motor CG",
+     "axial_um": -0.0,
+     "tilt_mrad": 0.0339,
+     "lateral_um": 0.16,
+     "hub_lateral_um": 1.41
+    }
+   ],
+   "stiffness": {
+    "axial_N_per_mm": 57129.0,
+    "tilt_Nm_per_rad": 5603.0,
+    "twist_Nm_per_rad": 14510.8,
+    "hub_lateral_N_per_mm": 3903.7
+   },
+   "modes": [
+    {
+     "hz": 1472.8,
+     "kind": "rock",
+     "motor_ke": 0.997
+    },
+    {
+     "hz": 1504.3,
+     "kind": "rock",
+     "motor_ke": 0.997
+    },
+    {
+     "hz": 2439.8,
+     "kind": "twist",
+     "motor_ke": 0.997
+    },
+    {
+     "hz": 3907.6,
+     "kind": "axial",
+     "motor_ke": 0.959
+    },
+    {
+     "hz": 6430.6,
+     "kind": "rock",
+     "motor_ke": 0.96
+    },
+    {
+     "hz": 6448.1,
+     "kind": "rock",
+     "motor_ke": 0.96
+    }
+   ],
+   "s": 0.6,
+   "tag": "E (voxel FE on the M mesh)",
+   "mesh": "duet/overseer/topo/pt6/plate1/orig.stl",
+   "mass_g": 8.38,
+   "t": 6.0
+  },
+  "fe_h0.5": {
+   "h": 0.5,
+   "cells": 51912,
+   "vox_mm3": 6489.0,
+   "dofs": 110595,
+   "material": "PCTG-CF printed flat (E 3571 / 2857 MPa, E)",
+   "support": "the plate within 6 of each pod screw, held",
+   "motor": "rigid on the plate's top within r 13.85",
+   "static": [
+    {
+     "case": "thrust 2 x 13 N",
+     "F_N": [
+      0.0,
+      0.0,
+      26.0
+     ],
+     "at": "prop plane",
+     "axial_um": 0.4,
+     "tilt_mrad": 0.0002,
+     "lateral_um": 0.0,
+     "hub_lateral_um": 0.01
+    },
+    {
+     "case": "landing flat on XB3-XB6-XB0-XB1-XB5-XB7-XB4-XB2 [x2, limit 0.5]",
+     "F_N": [
+      0.0,
+      0.0,
+      -97.96
+     ],
+     "at": "motor CG",
+     "axial_um": -1.52,
+     "tilt_mrad": 0.0006,
+     "lateral_um": 0.0,
+     "hub_lateral_um": 0.02
+    },
+    {
+     "case": "landing tilt30 az0 on XB7 [x2, limit 0.5]",
+     "F_N": [
+      47.9,
+      0.0,
+      -82.97
+     ],
+     "at": "motor CG",
+     "axial_um": -1.28,
+     "tilt_mrad": 0.0969,
+     "lateral_um": 0.46,
+     "hub_lateral_um": 4.04
+    },
+    {
+     "case": "landing tilt30 az180 on XB3 [x2, limit 0.5]",
+     "F_N": [
+      -45.36,
+      0.0,
+      -78.56
+     ],
+     "at": "motor CG",
+     "axial_um": -1.22,
+     "tilt_mrad": 0.0928,
+     "lateral_um": 0.44,
+     "hub_lateral_um": 3.87
+    },
+    {
+     "case": "landing tilt15 az0 on XB7 [x2, limit 0.5]",
+     "F_N": [
+      20.95,
+      0.0,
+      -78.2
+     ],
+     "at": "motor CG",
+     "axial_um": -1.21,
+     "tilt_mrad": 0.0421,
+     "lateral_um": 0.2,
+     "hub_lateral_um": 1.76
+    },
+    {
+     "case": "landing tilt15 az180 on XB3 [x2, limit 0.5]",
+     "F_N": [
+      -17.65,
+      0.0,
+      -65.87
+     ],
+     "at": "motor CG",
+     "axial_um": -1.02,
+     "tilt_mrad": 0.0363,
+     "lateral_um": 0.17,
+     "hub_lateral_um": 1.51
+    },
+    {
+     "case": "landing tilt15 az45 on XB0 [x2, limit 0.5]",
+     "F_N": [
+      11.77,
+      11.77,
+      -62.13
+     ],
+     "at": "motor CG",
+     "axial_um": -0.96,
+     "tilt_mrad": 0.0336,
+     "lateral_um": 0.16,
+     "hub_lateral_um": 1.4
+    },
+    {
+     "case": "landing tilt15 az315 on XB6 [x2, limit 0.5]",
+     "F_N": [
+      11.77,
+      -11.77,
+      -62.1
+     ],
+     "at": "motor CG",
+     "axial_um": -0.96,
+     "tilt_mrad": 0.0337,
+     "lateral_um": 0.16,
+     "hub_lateral_um": 1.41
+    },
+    {
+     "case": "landing tilt30 az315 on XB6 [x2, limit 0.5]",
+     "F_N": [
+      21.96,
+      -21.96,
+      -53.79
+     ],
+     "at": "motor CG",
+     "axial_um": -0.83,
+     "tilt_mrad": 0.0631,
+     "lateral_um": 0.3,
+     "hub_lateral_um": 2.63
+    },
+    {
+     "case": "hit wall -x on XB3-T3-RB-T4 [x1, limit 1]",
+     "F_N": [
+      -24.28,
+      0.0,
+      0.0
+     ],
+     "at": "motor CG",
+     "axial_um": -0.0,
+     "tilt_mrad": 0.0494,
+     "lateral_um": 0.23,
+     "hub_lateral_um": 2.06
+    },
+    {
+     "case": "hit wall +y on T1-T2-XB1 [x1, limit 1]",
+     "F_N": [
+      0.0,
+      15.07,
+      0.0
+     ],
+     "at": "motor CG",
+     "axial_um": 0.0,
+     "tilt_mrad": 0.0308,
+     "lateral_um": 0.14,
+     "hub_lateral_um": 1.29
+    },
+    {
+     "case": "hit wall -y on T6-T5-XB5 [x1, limit 1]",
+     "F_N": [
+      0.0,
+      -15.07,
+      0.0
+     ],
+     "at": "motor CG",
+     "axial_um": -0.0,
+     "tilt_mrad": 0.0308,
+     "lateral_um": 0.14,
+     "hub_lateral_um": 1.29
+    }
+   ],
+   "stiffness": {
+    "axial_N_per_mm": 64482.0,
+    "tilt_Nm_per_rad": 6348.4,
+    "twist_Nm_per_rad": 15451.8,
+    "hub_lateral_N_per_mm": 4443.0
+   },
+   "modes": [
+    {
+     "hz": 1573.2,
+     "kind": "rock",
+     "motor_ke": 0.997
+    },
+    {
+     "hz": 1577.1,
+     "kind": "rock",
+     "motor_ke": 0.997
+    },
+    {
+     "hz": 2517.9,
+     "kind": "twist",
+     "motor_ke": 0.997
+    },
+    {
+     "hz": 4149.8,
+     "kind": "axial",
+     "motor_ke": 0.959
+    },
+    {
+     "hz": 6660.2,
+     "kind": "rock",
+     "motor_ke": 0.961
+    },
+    {
+     "hz": 6661.4,
+     "kind": "rock",
+     "motor_ke": 0.961
+    }
+   ],
+   "s": 5.7,
+   "tag": "E (voxel FE on the M mesh)",
+   "mesh": "duet/overseer/topo/pt6/plate1/orig.stl",
+   "mass_g": 8.38,
+   "t": 6.0
+  }
+ },
+ "grown": {
+  "mass_g": 8.39,
+  "rate": {
+   "worst": 0.016,
+   "worst_case": "landing flat on XB3-XB6-XB0-XB1-XB5-XB7-XB4-XB2 [x2, limit 0.5]",
+   "passed": true,
+   "fail": null,
+   "hot": "loads and supports out",
+   "measure": "vm:1.54",
+   "families": {
+    "landing": {
+     "reading": 0.016,
+     "as_built": 0.008,
+     "limit": 0.5,
+     "inlayer": 0.016,
+     "across": 0.011,
+     "case": "landing flat on XB3-XB6-XB0-XB1-XB5-XB7-XB4-XB2 [x2, limit 0.5]"
+    },
+    "hit": {
+     "reading": 0.002,
+     "as_built": 0.002,
+     "limit": 1.0,
+     "inlayer": 0.002,
+     "across": 0.001,
+     "case": "hit wall -x on XB3-T3-RB-T4 [x1, limit 1]"
+    },
+    "max": {
+     "reading": 0.015,
+     "as_built": 0.007,
+     "limit": 0.5,
+     "inlayer": 0.015,
+     "across": 0.009,
+     "case": "max thrust 13.0 N on the motor skin [x2, limit 0.5]"
+    }
+   }
+  },
+  "gate": {
+   "print_plain": {
+    "rc": 0,
+    "ok": true,
+    "line": "/home/runner/work/nox/nox/duet/overseer/topo_runs/plate1/pt6/plate1_print.stl PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [3656.0], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 2, 'ok': True}"
+   },
+   "print_erode1.0": {
+    "rc": 0,
+    "ok": true,
+    "line": "/home/runner/work/nox/nox/duet/overseer/topo_runs/plate1/pt6/plate1_print.stl PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [3122.4], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 3, 'ok': True}"
+   },
+   "mirror_plain": {
+    "rc": 0,
+    "ok": true,
+    "line": "/home/runner/work/nox/nox/duet/overseer/topo_runs/plate1/pt6/plate1_print_mirror.stl PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [3659.6], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 2, 'ok': True}"
+   },
+   "mirror_erode1.0": {
+    "rc": 0,
+    "ok": true,
+    "line": "/home/runner/work/nox/nox/duet/overseer/topo_runs/plate1/pt6/plate1_print_mirror.stl PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [3123.2], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 4, 'ok': True}"
+   },
+   "ok": true
+  },
+  "fe_h1": {
+   "h": 1.0,
+   "cells": 6500,
+   "vox_mm3": 6500.0,
+   "dofs": 16761,
+   "material": "PCTG-CF printed flat (E 3571 / 2857 MPa, E)",
+   "support": "the plate within 6 of each pod screw, held",
+   "motor": "rigid on the plate's top within r 13.85",
+   "static": [
+    {
+     "case": "thrust 2 x 13 N",
+     "F_N": [
+      0.0,
+      0.0,
+      26.0
+     ],
+     "at": "prop plane",
+     "axial_um": 0.44,
+     "tilt_mrad": 0.001,
+     "lateral_um": 0.0,
+     "hub_lateral_um": 0.04
+    },
+    {
+     "case": "landing flat on XB3-XB6-XB0-XB1-XB5-XB7-XB4-XB2 [x2, limit 0.5]",
+     "F_N": [
+      0.0,
+      0.0,
+      -97.96
+     ],
+     "at": "motor CG",
+     "axial_um": -1.67,
+     "tilt_mrad": 0.0037,
+     "lateral_um": 0.01,
+     "hub_lateral_um": 0.14
+    },
+    {
+     "case": "landing tilt30 az0 on XB7 [x2, limit 0.5]",
+     "F_N": [
+      47.9,
+      0.0,
+      -82.97
+     ],
+     "at": "motor CG",
+     "axial_um": -1.44,
+     "tilt_mrad": 0.1315,
+     "lateral_um": 0.54,
+     "hub_lateral_um": 5.41
+    },
+    {
+     "case": "landing tilt30 az180 on XB3 [x2, limit 0.5]",
+     "F_N": [
+      -45.36,
+      0.0,
+      -78.56
+     ],
+     "at": "motor CG",
+     "axial_um": -1.32,
+     "tilt_mrad": 0.1185,
+     "lateral_um": 0.51,
+     "hub_lateral_um": 4.89
+    },
+    {
+     "case": "landing tilt15 az0 on XB7 [x2, limit 0.5]",
+     "F_N": [
+      20.95,
+      0.0,
+      -78.2
+     ],
+     "at": "motor CG",
+     "axial_um": -1.35,
+     "tilt_mrad": 0.0591,
+     "lateral_um": 0.24,
+     "hub_lateral_um": 2.43
+    },
+    {
+     "case": "landing tilt15 az180 on XB3 [x2, limit 0.5]",
+     "F_N": [
+      -17.65,
+      0.0,
+      -65.87
+     ],
+     "at": "motor CG",
+     "axial_um": -1.12,
+     "tilt_mrad": 0.0448,
+     "lateral_um": 0.2,
+     "hub_lateral_um": 1.85
+    },
+    {
+     "case": "landing tilt15 az45 on XB0 [x2, limit 0.5]",
+     "F_N": [
+      11.77,
+      11.77,
+      -62.13
+     ],
+     "at": "motor CG",
+     "axial_um": -1.07,
+     "tilt_mrad": 0.0429,
+     "lateral_um": 0.18,
+     "hub_lateral_um": 1.77
+    },
+    {
+     "case": "landing tilt15 az315 on XB6 [x2, limit 0.5]",
+     "F_N": [
+      11.77,
+      -11.77,
+      -62.1
+     ],
+     "at": "motor CG",
+     "axial_um": -1.07,
+     "tilt_mrad": 0.0389,
+     "lateral_um": 0.16,
+     "hub_lateral_um": 1.6
+    },
+    {
+     "case": "landing tilt30 az315 on XB6 [x2, limit 0.5]",
+     "F_N": [
+      21.96,
+      -21.96,
+      -53.79
+     ],
+     "at": "motor CG",
+     "axial_um": -0.93,
+     "tilt_mrad": 0.0705,
+     "lateral_um": 0.3,
+     "hub_lateral_um": 2.91
+    },
+    {
+     "case": "hit wall -x on XB3-T3-RB-T4 [x1, limit 1]",
+     "F_N": [
+      -24.28,
+      0.0,
+      0.0
+     ],
+     "at": "motor CG",
+     "axial_um": 0.01,
+     "tilt_mrad": 0.065,
+     "lateral_um": 0.27,
+     "hub_lateral_um": 2.68
+    },
+    {
+     "case": "hit wall +y on T1-T2-XB1 [x1, limit 1]",
+     "F_N": [
+      0.0,
+      15.07,
+      0.0
+     ],
+     "at": "motor CG",
+     "axial_um": -0.0,
+     "tilt_mrad": 0.0294,
+     "lateral_um": 0.13,
+     "hub_lateral_um": 1.22
+    },
+    {
+     "case": "hit wall -y on T6-T5-XB5 [x1, limit 1]",
+     "F_N": [
+      0.0,
+      -15.07,
+      0.0
+     ],
+     "at": "motor CG",
+     "axial_um": 0.0,
+     "tilt_mrad": 0.0294,
+     "lateral_um": 0.13,
+     "hub_lateral_um": 1.22
+    }
+   ],
+   "stiffness": {
+    "axial_N_per_mm": 58532.0,
+    "tilt_Nm_per_rad": 4974.8,
+    "twist_Nm_per_rad": 16657.2,
+    "hub_lateral_N_per_mm": 3445.1
+   },
+   "modes": [
+    {
+     "hz": 1380.8,
+     "kind": "rock",
+     "motor_ke": 0.997
+    },
+    {
+     "hz": 1623.7,
+     "kind": "rock",
+     "motor_ke": 0.997
+    },
+    {
+     "hz": 2614.4,
+     "kind": "twist",
+     "motor_ke": 0.997
+    },
+    {
+     "hz": 3962.2,
+     "kind": "axial",
+     "motor_ke": 0.963
+    },
+    {
+     "hz": 6429.2,
+     "kind": "rock",
+     "motor_ke": 0.96
+    },
+    {
+     "hz": 7081.7,
+     "kind": "rock",
+     "motor_ke": 0.963
+    }
+   ],
+   "s": 0.8,
+   "tag": "E (voxel FE on the M mesh)",
+   "mesh": "duet/overseer/topo_runs/plate1/pt6/plate1.stl",
+   "mass_g": 8.39,
+   "t": 6.0
+  },
+  "fe_h0.5": {
+   "h": 0.5,
+   "cells": 52240,
+   "vox_mm3": 6530.0,
+   "dofs": 116991,
+   "material": "PCTG-CF printed flat (E 3571 / 2857 MPa, E)",
+   "support": "the plate within 6 of each pod screw, held",
+   "motor": "rigid on the plate's top within r 13.85",
+   "static": [
+    {
+     "case": "thrust 2 x 13 N",
+     "F_N": [
+      0.0,
+      0.0,
+      26.0
+     ],
+     "at": "prop plane",
+     "axial_um": 0.38,
+     "tilt_mrad": 0.0004,
+     "lateral_um": 0.0,
+     "hub_lateral_um": 0.01
+    },
+    {
+     "case": "landing flat on XB3-XB6-XB0-XB1-XB5-XB7-XB4-XB2 [x2, limit 0.5]",
+     "F_N": [
+      0.0,
+      0.0,
+      -97.96
+     ],
+     "at": "motor CG",
+     "axial_um": -1.44,
+     "tilt_mrad": 0.0015,
+     "lateral_um": 0.01,
+     "hub_lateral_um": 0.05
+    },
+    {
+     "case": "landing tilt30 az0 on XB7 [x2, limit 0.5]",
+     "F_N": [
+      47.9,
+      0.0,
+      -82.97
+     ],
+     "at": "motor CG",
+     "axial_um": -1.23,
+     "tilt_mrad": 0.114,
+     "lateral_um": 0.49,
+     "hub_lateral_um": 4.7
+    },
+    {
+     "case": "landing tilt30 az180 on XB3 [x2, limit 0.5]",
+     "F_N": [
+      -45.36,
+      0.0,
+      -78.56
+     ],
+     "at": "motor CG",
+     "axial_um": -1.15,
+     "tilt_mrad": 0.1064,
+     "lateral_um": 0.46,
+     "hub_lateral_um": 4.39
+    },
+    {
+     "case": "landing tilt15 az0 on XB7 [x2, limit 0.5]",
+     "F_N": [
+      20.95,
+      0.0,
+      -78.2
+     ],
+     "at": "motor CG",
+     "axial_um": -1.15,
+     "tilt_mrad": 0.0503,
+     "lateral_um": 0.21,
+     "hub_lateral_um": 2.07
+    },
+    {
+     "case": "landing tilt15 az180 on XB3 [x2, limit 0.5]",
+     "F_N": [
+      -17.65,
+      0.0,
+      -65.87
+     ],
+     "at": "motor CG",
+     "axial_um": -0.96,
+     "tilt_mrad": 0.0411,
+     "lateral_um": 0.18,
+     "hub_lateral_um": 1.7
+    },
+    {
+     "case": "landing tilt15 az45 on XB0 [x2, limit 0.5]",
+     "F_N": [
+      11.77,
+      11.77,
+      -62.13
+     ],
+     "at": "motor CG",
+     "axial_um": -0.91,
+     "tilt_mrad": 0.0357,
+     "lateral_um": 0.16,
+     "hub_lateral_um": 1.48
+    },
+    {
+     "case": "landing tilt15 az315 on XB6 [x2, limit 0.5]",
+     "F_N": [
+      11.77,
+      -11.77,
+      -62.1
+     ],
+     "at": "motor CG",
+     "axial_um": -0.91,
+     "tilt_mrad": 0.0331,
+     "lateral_um": 0.15,
+     "hub_lateral_um": 1.37
+    },
+    {
+     "case": "landing tilt30 az315 on XB6 [x2, limit 0.5]",
+     "F_N": [
+      21.96,
+      -21.96,
+      -53.79
+     ],
+     "at": "motor CG",
+     "axial_um": -0.79,
+     "tilt_mrad": 0.061,
+     "lateral_um": 0.27,
+     "hub_lateral_um": 2.53
+    },
+    {
+     "case": "hit wall -x on XB3-T3-RB-T4 [x1, limit 1]",
+     "F_N": [
+      -24.28,
+      0.0,
+      0.0
+     ],
+     "at": "motor CG",
+     "axial_um": 0.0,
+     "tilt_mrad": 0.0574,
+     "lateral_um": 0.24,
+     "hub_lateral_um": 2.37
+    },
+    {
+     "case": "hit wall +y on T1-T2-XB1 [x1, limit 1]",
+     "F_N": [
+      0.0,
+      15.07,
+      0.0
+     ],
+     "at": "motor CG",
+     "axial_um": 0.0,
+     "tilt_mrad": 0.0249,
+     "lateral_um": 0.12,
+     "hub_lateral_um": 1.05
+    },
+    {
+     "case": "hit wall -y on T6-T5-XB5 [x1, limit 1]",
+     "F_N": [
+      0.0,
+      -15.07,
+      0.0
+     ],
+     "at": "motor CG",
+     "axial_um": -0.0,
+     "tilt_mrad": 0.0249,
+     "lateral_um": 0.12,
+     "hub_lateral_um": 1.05
+    }
+   ],
+   "stiffness": {
+    "axial_N_per_mm": 68148.0,
+    "tilt_Nm_per_rad": 5642.7,
+    "twist_Nm_per_rad": 18241.8,
+    "hub_lateral_N_per_mm": 3903.7
+   },
+   "modes": [
+    {
+     "hz": 1471.3,
+     "kind": "rock",
+     "motor_ke": 0.997
+    },
+    {
+     "hz": 1761.6,
+     "kind": "rock",
+     "motor_ke": 0.997
+    },
+    {
+     "hz": 2736.0,
+     "kind": "twist",
+     "motor_ke": 0.997
+    },
+    {
+     "hz": 4274.1,
+     "kind": "axial",
+     "motor_ke": 0.963
+    },
+    {
+     "hz": 6800.8,
+     "kind": "rock",
+     "motor_ke": 0.96
+    },
+    {
+     "hz": 7411.8,
+     "kind": "rock",
+     "motor_ke": 0.963
+    }
+   ],
+   "s": 6.0,
+   "tag": "E (voxel FE on the M mesh)",
+   "mesh": "duet/overseer/topo_runs/plate1/pt6/plate1.stl",
+   "mass_g": 8.39,
+   "t": 6.0
+  },
+  "engine": {
+   "gen_cm3": 1.72,
+   "iterations": 0,
+   "layout_stop": "max_stage",
+   "total_s": 149,
+   "peak_rss_gb": 0.7,
+   "accepted": true,
+   "status": null,
+   "fail": null,
+   "mass_drawn_g": 7.93,
+   "mass_topo_g": 7.93
+  }
+ },
+ "pick": "drawn",
+ "pick_mesh": "drawn_drone.stl",
+ "screw_sums": {
+  "motor M3 x 6, 0 washer": {
+   "in_mm": 0.0,
+   "threads": 0.0,
+   "ok": false,
+   "note": "short"
+  },
+  "motor M3 x 6, 1 washer": {
+   "in_mm": -0.8,
+   "threads": -1.6,
+   "ok": false,
+   "note": "short"
+  },
+  "motor M3 x 6, 2 washer": {
+   "in_mm": -1.6,
+   "threads": -3.2,
+   "ok": false,
+   "note": "short"
+  },
+  "pod M3 x 6": {
+   "in_mm": -0.8,
+   "ok": false,
+   "note": "short"
+  },
+  "motor M3 x 8, 0 washer": {
+   "in_mm": 2.0,
+   "threads": 4.0,
+   "ok": true,
+   "note": "ok"
+  },
+  "motor M3 x 8, 1 washer": {
+   "in_mm": 1.2,
+   "threads": 2.4,
+   "ok": false,
+   "note": "short"
+  },
+  "motor M3 x 8, 2 washer": {
+   "in_mm": 0.4,
+   "threads": 0.8,
+   "ok": false,
+   "note": "short"
+  },
+  "pod M3 x 8": {
+   "in_mm": 1.2,
+   "ok": false,
+   "note": "short"
+  },
+  "motor M3 x 10, 0 washer": {
+   "in_mm": 4.0,
+   "threads": 8.0,
+   "ok": false,
+   "note": "bottoms"
+  },
+  "motor M3 x 10, 1 washer": {
+   "in_mm": 3.2,
+   "threads": 6.4,
+   "ok": false,
+   "note": "bottoms"
+  },
+  "motor M3 x 10, 2 washer": {
+   "in_mm": 2.4,
+   "threads": 4.8,
+   "ok": true,
+   "note": "ok"
+  },
+  "pod M3 x 10": {
+   "in_mm": 3.2,
+   "ok": false,
+   "note": "short"
+  },
+  "motor M3 x 12, 0 washer": {
+   "in_mm": 6.0,
+   "threads": 12.0,
+   "ok": false,
+   "note": "bottoms"
+  },
+  "motor M3 x 12, 1 washer": {
+   "in_mm": 5.2,
+   "threads": 10.4,
+   "ok": false,
+   "note": "bottoms"
+  },
+  "motor M3 x 12, 2 washer": {
+   "in_mm": 4.4,
+   "threads": 8.8,
+   "ok": false,
+   "note": "bottoms"
+  },
+  "pod M3 x 12": {
+   "in_mm": 5.2,
+   "ok": true,
+   "note": "ok"
+  }
+ },
+ "screws_planned": [
+  {
+   "label": "two",
+   "motor": [
+    "M3 x 10",
+    2
+   ],
+   "pod": "M3 x 12"
+  },
+  {
+   "label": "bare",
+   "motor": [
+    "M3 x 8",
+    0
+   ],
+   "pod": "M3 x 12"
+  }
+ ],
+ "screw_probe": {
+  "two_drawn": {
+   "passed": "32 of 32",
+   "all": "73 of 74",
+   "fails": []
+  },
+  "two_grown": {
+   "passed": "17 of 32",
+   "all": "58 of 74",
+   "fails": [
+    [
+     "motor 1 16 +45",
+     {
+      "motor pod 1": 299.02
+     }
+    ],
+    [
+     "motor 1 19 +135",
+     {
+      "motor pod 1": 177.3
+     }
+    ],
+    [
+     "motor 1 16 -135",
+     {
+      "motor pod 1": 179.3
+     }
+    ],
+    [
+     "motor 1 19 -45",
+     {
+      "motor pod 1": 49.04
+     }
+    ],
+    [
+     "motor 2 16 +45",
+     {
+      "motor pod 2": 30.94
+     }
+    ],
+    [
+     "motor 2 19 +135",
+     {
+      "motor pod 2": 3.37
+     }
+    ],
+    [
+     "motor 2 16 -135",
+     {
+      "motor pod 2": 0.9
+     }
+    ],
+    [
+     "motor 2 19 -45",
+     {
+      "motor pod 2": 51.47
+     }
+    ]
+   ]
+  },
+  "bare_drawn": {
+   "passed": "32 of 32",
+   "all": "73 of 74",
+   "fails": []
+  },
+  "bare_grown": {
+   "passed": "22 of 32",
+   "all": "63 of 74",
+   "fails": [
+    [
+     "motor 1 16 +45",
+     {
+      "motor pod 1": 78.96
+     }
+    ],
+    [
+     "motor 1 19 +135",
+     {
+      "motor pod 1": 33.29
+     }
+    ],
+    [
+     "motor 1 16 -135",
+     {
+      "motor pod 1": 42.21
+     }
+    ],
+    [
+     "motor 1 19 -45",
+     {
+      "motor pod 1": 0.46
+     }
+    ],
+    [
+     "motor 2 19 -45",
+     {
+      "motor pod 2": 0.66
+     }
+    ],
+    [
+     "motor 3 19 -45",
+     {
+      "motor pod 3": 0.66
+     }
+    ],
+    [
+     "motor 4 16 +45",
+     {
+      "motor pod 4": 0.24
+     }
+    ],
+    [
+     "motor 4 19 +135",
+     {
+      "motor pod 4": 48.87
+     }
+    ]
+   ]
+  }
+ },
+ "s": 315
+}

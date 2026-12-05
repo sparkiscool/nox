@@ -48,19 +48,39 @@ def to_mf(t):
     return mf.Manifold(mf.Mesh(vert_properties=np.asarray(t.vertices, np.float32), tri_verts=np.asarray(t.faces, np.uint32)))
 
 
+def mesh_path(mesh, adir):
+    """the file an assembly's mesh entry names: the path itself (absolute, or from the repo root, or from the assembly's folder),
+    else its own folder's name and file beside the assembly (a build or a copied assembly: <adir>/meshes_topo/x.stl), else
+    <adir>/meshes/<file> (a bare file name). None when none exists"""
+    b = os.path.basename(mesh); d = os.path.basename(os.path.dirname(mesh))
+    cands = [mesh] if os.path.isabs(mesh) else [os.path.join(ROOT, mesh), os.path.join(adir, mesh)]
+    if d:
+        cands.append(os.path.join(adir, d, b))
+    cands.append(os.path.join(adir, "meshes", b))
+    return next((c for c in cands if os.path.exists(c)), None)
+
+
 def load_parts(assembly_path):
+    """every part's mesh as the assembly names it (meshes_topo included). A part that names a mesh no file matches stops the
+    probe (it used to be skipped, so the topo assembly's probe never saw its grown parts: 5 Dec, plate-thick worker)"""
     A = json.load(open(assembly_path))
-    out = []
+    adir = os.path.dirname(os.path.abspath(assembly_path))
+    out, missing = [], []
     for r in A["parts"]:
         if not r.get("mesh") or r.get("group") in SKIP_GROUPS:
             continue
-        f = os.path.join(os.path.dirname(os.path.abspath(assembly_path)), "meshes", os.path.basename(r["mesh"]))
-        if not os.path.exists(f):
+        f = mesh_path(r["mesh"], adir)
+        if f is None:
+            missing.append(f"{r['name']}: {r['mesh']}")
             continue
         t = trimesh.load(f, force="mesh")
         if "pose" in r:
             t.apply_transform(np.asarray(r["pose"], float))
-        out.append(dict(name=r["name"], group=r.get("group"), stage=r.get("stage", 0), t=t, m=to_mf(t), lo=t.bounds[0], hi=t.bounds[1]))
+        out.append(dict(name=r["name"], group=r.get("group"), stage=r.get("stage", 0), t=t, m=to_mf(t), lo=t.bounds[0], hi=t.bounds[1],
+                        mesh=os.path.relpath(f, ROOT) if f.startswith(ROOT) else f))
+    if missing:
+        raise FileNotFoundError(f"screws.py: {len(missing)} part mesh(es) not found (" + os.path.relpath(os.path.abspath(assembly_path), ROOT)
+                                + "): " + "; ".join(missing))
     return A, out
 
 
@@ -159,7 +179,7 @@ def run(assembly_path, log=print):
                by_group={k: f"{v[0]} of {v[1]}" for k, v in groups.items()},
                motor_screws=f"{sum(r['result'] == 'pass' for r in rows if r['group'] in STRICT)} of "
                             f"{sum(1 for r in rows if r['group'] in ('motor', 'motor plate'))}",
-               slides=slides, screws=rows)
+               meshes={q["name"]: q["mesh"] for q in parts}, slides=slides, screws=rows)
     for r in rows:
         if r["result"] != "pass":
             if r["result"].startswith("pass"):
