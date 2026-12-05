@@ -48,8 +48,8 @@ DRONES = [
     {"key": "overseer", "name": "Overseer",
      "duet": os.path.join(REPO, "duet/overseer/overseer_duet.assembly.json"),
      "current": os.path.join(NOXEN, "systems/overseer.assembly.json"), "current_label": "Overseer V1",
-     # the Conquest (Spark 5 Dec: versions only, "Overseer should have V1, V2 Conquest"): both side bumpers round the current
-     # core; duet/conquest/view.py writes it and puts core_b in only once its printed files pass the solid check
+     # the Conquest (Spark 5 Dec: versions only, "Overseer should have V1, V2 Conquest"): the wheel layout in basic shapes;
+     # duet/conquest/view.py writes it from duet/conquest/layout_wheels/ and refuses a mesh that does not read solid check PASS
      "conquest": os.path.join(REPO, "duet/conquest/conquest_view.assembly.json"), "conquest_label": "Overseer Conquest"},
 ]
 GROUPS = [("cage", "Cage"), ("carbon", "Carbon"), ("pods", "Pods / arms"), ("core", "Core"),
@@ -1447,13 +1447,35 @@ DROPPED = ("Carbon (on your stock)",)                                        # t
 ELEC = ("Overseer electronics on your mounts", "Overseer fit coupons")      # content_elec.py's cards: their own band near the top
 BUMP = ("V2 bumpers", "Bumper shape and infill")                              # content_bumpers.py and content_infill.py: their own band near the top
 NODES = ("Nodes grown round the rods: one node up close",)
-TOPO = ("Overseer parts through topology",)
-# the Conquest tab: duet/conquest/view.py holds the gate (bumper nodes PASS; core_b in only once its files read PASS)
+TOPO = ("Overseer parts through topology",)                                 # content_topo_parts.py: its own band near the top
+# the Conquest tab: duet/conquest/view.py holds the gate (every layout mesh reads solid check PASS)
 CONQUEST_SHOWN = True
+# the old Conquest cards (core, side bumper, core B): superseded by the wheel layout (5 Dec night), kept off the band and the folds
 CONQUEST = ("The Conquest core", "Conquest side bumper", "Conquest core B")
-# the Conquest side bumper's press model (Spark 5 Dec: "allow me to press in the shell from any direction on the shells outer surface")
-PRESS_MODEL = os.environ.get("PRESS_MODEL") or os.path.join(REPO, "duet/conquest/side_bumper/press_model.json")                                     # content_topo_parts.py: its own band near the top
+# the Conquest band: the wheel layout's pictures (duet/conquest/layout_wheels/layout.py), a short label each; the swing-arm
+# bumper's press view is gone with the bumper
+CONQUEST_PICS_DIR = os.path.join(REPO, "duet/conquest/layout_wheels/pics")
+CONQUEST_PICS = [("flight.png", "In flight", "the Conquest in flight: four props, a drive wheel each side, the cage on top", 1100, False),
+                 ("plan.png", "From above", "the Conquest from above: nothing under the prop discs but the arms", 1000, False),
+                 ("drive.png", "Takeoff and drive", "the Conquest from the side: level on its stand for takeoff, nose up to drive",
+                  1400, True)]
 JOINTS = ("Stronger joints for landings",)                                    # content_joints.py: its own band near the top                    # content_node_preview.py: its own band near the top
+
+
+def conquest_block():
+    """the Conquest band: the wheel layout's pictures as JPEG, a short label each; empty until layout.py has drawn them"""
+    import io
+    from PIL import Image
+    cards = []
+    for fn, lab, alt, w, wide in CONQUEST_PICS:
+        fp = os.path.join(CONQUEST_PICS_DIR, fn)
+        if not os.path.exists(fp): continue
+        buf = io.BytesIO(); Image.open(fp).convert("RGB").save(buf, "JPEG", quality=82, optimize=True)
+        u = "data:image/jpeg;base64," + base64.b64encode(buf.getvalue()).decode()
+        cards.append(f'<div class="col"{" style=\"grid-column:1/-1\"" if wide else ""}><h3>{T(lab)}</h3>'
+                     f'<figure style="margin:4px 0"><img src="{u}" alt="{E(alt)}" loading="lazy" style="width:100%;max-width:{w}px;'
+                     f'height:auto;display:block;margin:0 auto;background:#fff;border-radius:6px"></figure></div>')
+    return f'<div class="cols">{"".join(cards)}</div>' if cards else ""
 
 
 def overnight_block(ov, only=None):
@@ -1697,24 +1719,6 @@ def _pack(V, F):
     it = 16 if len(V) < 65536 else 32
     return {"mn": [round(float(v), 4) for v in mn], "sp": [round(float(v), 5) for v in sp], "p": b64(q),
             "i": b64(F.astype("<u2" if it == 16 else "<u4")), "it": it, "nv": int(len(V)), "nt": int(len(F))}
-
-
-def export_press():
-    """the press viewer's data: the side bumper's shell and the core packed, the shell's 6x6 stiffness about ref (N/mm, N.mm/rad), its
-    shocks and links (anchor a on the core, b on the shell, length gradient J, stroke, rate). None until press_model.json exists"""
-    if not os.path.exists(PRESS_MODEL):
-        log(f"  conquest press: no model yet ({PRESS_MODEL})"); return None
-    M = json.load(open(PRESS_MODEL))
-    pk = lambda m: _pack(np.asarray(m["v"], np.float32), np.asarray(m["f"], np.int64)) if m and m.get("v") else None
-    seg = lambda q: {k: q[k] for k in ("a", "b", "J", "stroke", "rate", "preload", "pivot") if k in q}
-    lst = lambda x: [q for q in x if isinstance(q, dict) and "a" in q and "b" in q] if isinstance(x, list) else []   # "links" may be a note
-    data = {"shell": pk(M.get("shell")), "core": pk(M.get("core")), "ref": M["ref"], "K": M["K"],
-            "shocks": [seg(q) for q in lst(M.get("shocks"))], "links": [seg(q) for q in lst(M.get("links"))]}
-    fn = os.path.join(DATA, "conquest_press.json")
-    with open(fn, "w") as f: json.dump(data, f, separators=(",", ":"))
-    sha = hashlib.sha1(open(fn, "rb").read()).hexdigest()[:10]
-    log(f"  conquest press: {len(data['shocks'])} shocks, {len(data['links'])} links, {os.path.getsize(fn) // 1024} kB")
-    return fn, "data/conquest_press.json?v=" + sha
 
 
 def _dome_job(args):
@@ -2223,7 +2227,7 @@ def render(metrics, content, mans, cur_mans, cfg, problems, loads=None):
     hd["BUMP"] = overnight_block(content.get("overnight"), only=BUMP)
     hd["NODES"] = overnight_block(content.get("overnight"), only=NODES)
     hd["TOPO"] = overnight_block(content.get("overnight"), only=TOPO)
-    hd["CONQUEST"] = overnight_block(content.get("overnight"), only=CONQUEST)
+    hd["CONQUEST"] = conquest_block()
     hd["JOINTS"] = overnight_block(content.get("overnight"), only=JOINTS)
     hd["PARTS"] = "".join(parts_block(d, mans.get(d["key"]), cur_mans.get(d["key"]), dcs.get(d["key"]) or {}) for d in DRONES)
     def wiring_block(drone, dc):
@@ -2257,11 +2261,7 @@ def render(metrics, content, mans, cur_mans, cfg, problems, loads=None):
     # plots with a short label each; the tables, paragraphs and lists stay in content.json and the NOTES, off the page
     for k in ("BUMP", "NODES", "JOINTS", "ELEC", "TOPO", "CONQUEST"):
         hd[k] = visual_only(hd[k])
-    press = (f'<figure class="pressv" data-src="{E(cfg["press"])}" role="group" aria-label="the Conquest side bumper in 3D: press it">'
-             f'<div class="nodestage pressstage"><p class="nodemsg">Loading the side bumper in 3D</p></div>'
-             f'<figcaption>Press and hold anywhere on the shell. Turn the view to press from another side.</figcaption></figure>'
-             ) if cfg.get("press") else ""
-    cq = press + hd["CONQUEST"]
+    cq = hd["CONQUEST"]
     hd["CONQUEST_BAND"] = (f'<section class="band" id="conquest"><div class="wrap"><h2>The Conquest</h2>{cq}</div></section>'
                            if cq.strip() else "")
     folds = [("overnight", "Overnight Scout pass", hd["OVERNIGHT"]), ("weight", "Weight", hd["WEIGHT"]), ("shape", "Scout shape", hd["SHAPE"]),
@@ -2595,8 +2595,6 @@ def main(argv=None):
                                    "nt": data["ntris"]}
             written.append(fn)
         cfg["drones"].append(entry)
-    pr = export_press()
-    if pr: cfg["press"] = pr[1]; written.append(pr[0])
     page = drone_names(render(metrics, content, mans, cur_mans, cfg, problems, loads))
     out = os.path.join(SITE, "index.html")
     with open(out, "w") as f: f.write(page)

@@ -1,0 +1,857 @@
+{
+ "title": "Conquest wheel layout (5 Dec night), basic shapes",
+ "params": {
+  "gap": 105.0,
+  "prop_D": 254.0,
+  "motors_at": 179.5,
+  "wash_margin": 10.0,
+  "cage_offset": 148.5,
+  "cage_x": 328.0,
+  "cage_y": 328.0,
+  "cage_upper_z": 12.0,
+  "wheel_D": 200.0,
+  "wheel_width": 36.0,
+  "wheel_axle": [
+   200.0,
+   357.0,
+   -75.0
+  ],
+  "wheel_inner_face_y": 339.0,
+  "stop_pad": 4.0,
+  "stop_gap": 4.0,
+  "fs3_optical_x": 338.0,
+  "battery_x": -226.6,
+  "battery_z": [
+   -42.0,
+   6.0
+  ],
+  "stand_pivot": [
+   -312.0,
+   0,
+   -28.0
+  ],
+  "stand_leg": 127.0,
+  "omni_D": 40.0,
+  "drive_clear_min": 10.0
+ },
+ "checks": {
+  "mass_g": {
+   "value": 2569.9,
+   "tag": "C/E"
+  },
+  "cg_mm": {
+   "value": [
+    0.0,
+    0.0,
+    -29.16
+   ],
+   "off_thrust_axis": 0.0,
+   "tag": "C/E",
+   "rule": "3 mm (DEFAULT)",
+   "note": "battery x set by the balance"
+  },
+  "wash": {
+   "inside": [],
+   "allowed_inside": [
+    "arm 1..4",
+    "motor 1..4 (they carry the props)"
+   ],
+   "nearest_mm": {
+    "cage": 11.6,
+    "electronics": 34.6,
+    "frame": 17.1,
+    "arm 1": -127.0,
+    "motor 1": -122.5,
+    "arm 2": -127.0,
+    "motor 2": -122.5,
+    "arm 3": -127.0,
+    "motor 3": -122.5,
+    "arm 4": -127.0,
+    "motor 4": -122.5,
+    "FS3 lidar": 45.1,
+    "battery": 25.9,
+    "wheel left": 18.8,
+    "wheel drive left": 15.6,
+    "wheel stop left": 14.9,
+    "wheel right": 18.8,
+    "wheel drive right": 15.6,
+    "wheel stop right": 14.9,
+    "stand servo": 74.9,
+    "stand legs": 73.1,
+    "omni wheel": 78.1,
+    "stand legs (drive)": 73.1,
+    "omni wheel (drive)": 167.2
+   },
+   "margin_rule": 10.0,
+   "tag": "C on the drawn shapes, E wash model",
+   "how": "each body's surface points against every prop's keep-out at their height: the disc in plan or the inflow tube above and slipstream below, whichever is wider",
+   "inside_margin": []
+  },
+  "wheel_wash_clear_mm": {
+   "value": 18.8,
+   "tag": "C/E"
+  },
+  "wheel_at_stop": {
+   "plan_to_tip_circle_mm": 28.5,
+   "to_swept_disc_mm": 28.5,
+   "outside_wash_mm": 14.8,
+   "stop_gap_mm": 4.0,
+   "tag": "C/E"
+  },
+  "wheel_to_cage_mm": {
+   "value": 4.1,
+   "tag": "C"
+  },
+  "battery_gaps_mm": {
+   "to_stand_servo": 6.4,
+   "to_electronics": 82.6,
+   "tag": "C"
+  },
+  "fs3": {
+   "optical_centre": [
+    338.0,
+    0.0,
+    -25.0
+   ],
+   "drone_ahead_of_view_plane_mm": -3.0,
+   "tag": "C",
+   "note": "negative: the whole drone is behind the 180 deg view plane"
+  }
+ },
+ "span": {
+  "flight": {
+   "x": 675.9,
+   "y": 750.0,
+   "z": 226.9,
+   "lo": [
+    -334.9,
+    -375.0,
+    -175.0
+   ],
+   "hi": [
+    341.0,
+    375.0,
+    51.9
+   ]
+  },
+  "drive": {
+   "x": 789.5,
+   "y": 750.0,
+   "z": 224.1,
+   "lo": [
+    -656.1,
+    -375.0,
+    0.0
+   ],
+   "hi": [
+    133.5,
+    375.0,
+    224.1
+   ]
+  }
+ },
+ "stand": {
+  "flat_stop": {
+   "leg_deg": 0.0,
+   "pitch_deg": 0.0,
+   "note": "props level on the two wheels and the omni wheel; the leg is vertical, so the load goes into the pivot and its hard stop, not the servo"
+  },
+  "drive_max": {
+   "leg_deg": 95.0,
+   "pitch_deg": 12.36,
+   "body_clear_mm": 11.7,
+   "leg_to_cage_mm": 5.6,
+   "omni_to_cage_mm": 87.5,
+   "stable": true
+  },
+  "nose_up_range_deg": [
+   0.0,
+   12.36
+  ],
+  "servo_range_deg": [
+   0.0,
+   95.0
+  ],
+  "weight_on_stand_flat_pct": 39.1,
+  "tag": "C"
+ },
+ "masses": [
+  {
+   "name": "motor 1 (X2216 880KV)",
+   "g": 81.0,
+   "cg": [
+    179.5,
+    179.5,
+    -24.0
+   ],
+   "tag": "C (core_b)"
+  },
+  {
+   "name": "prop 1 (1045)",
+   "g": 10.0,
+   "cg": [
+    179.5,
+    179.5,
+    3.5
+   ],
+   "tag": "C (core_b)"
+  },
+  {
+   "name": "motor mount 1",
+   "g": 30.0,
+   "cg": [
+    179.5,
+    179.5,
+    -45.0
+   ],
+   "tag": "E"
+  },
+  {
+   "name": "arm 1",
+   "g": 6.4,
+   "cg": [
+    89.8,
+    89.8,
+    -47.0
+   ],
+   "tag": "C"
+  },
+  {
+   "name": "motor 2 (X2216 880KV)",
+   "g": 81.0,
+   "cg": [
+    -179.5,
+    179.5,
+    -24.0
+   ],
+   "tag": "C (core_b)"
+  },
+  {
+   "name": "prop 2 (1045)",
+   "g": 10.0,
+   "cg": [
+    -179.5,
+    179.5,
+    3.5
+   ],
+   "tag": "C (core_b)"
+  },
+  {
+   "name": "motor mount 2",
+   "g": 30.0,
+   "cg": [
+    -179.5,
+    179.5,
+    -45.0
+   ],
+   "tag": "E"
+  },
+  {
+   "name": "arm 2",
+   "g": 6.4,
+   "cg": [
+    -89.8,
+    89.8,
+    -47.0
+   ],
+   "tag": "C"
+  },
+  {
+   "name": "motor 3 (X2216 880KV)",
+   "g": 81.0,
+   "cg": [
+    -179.5,
+    -179.5,
+    -24.0
+   ],
+   "tag": "C (core_b)"
+  },
+  {
+   "name": "prop 3 (1045)",
+   "g": 10.0,
+   "cg": [
+    -179.5,
+    -179.5,
+    3.5
+   ],
+   "tag": "C (core_b)"
+  },
+  {
+   "name": "motor mount 3",
+   "g": 30.0,
+   "cg": [
+    -179.5,
+    -179.5,
+    -45.0
+   ],
+   "tag": "E"
+  },
+  {
+   "name": "arm 3",
+   "g": 6.4,
+   "cg": [
+    -89.8,
+    -89.8,
+    -47.0
+   ],
+   "tag": "C"
+  },
+  {
+   "name": "motor 4 (X2216 880KV)",
+   "g": 81.0,
+   "cg": [
+    179.5,
+    -179.5,
+    -24.0
+   ],
+   "tag": "C (core_b)"
+  },
+  {
+   "name": "prop 4 (1045)",
+   "g": 10.0,
+   "cg": [
+    179.5,
+    -179.5,
+    3.5
+   ],
+   "tag": "C (core_b)"
+  },
+  {
+   "name": "motor mount 4",
+   "g": 30.0,
+   "cg": [
+    179.5,
+    -179.5,
+    -45.0
+   ],
+   "tag": "E"
+  },
+  {
+   "name": "arm 4",
+   "g": 6.4,
+   "cg": [
+    89.8,
+    -89.8,
+    -47.0
+   ],
+   "tag": "C"
+  },
+  {
+   "name": "electronics (FC, 4-in-1 ESC, Pi 5, GMSL HAT, buck, UBEC, RX, wiring)",
+   "g": 266.5,
+   "cg": [
+    -15.0,
+    0.0,
+    -22.0
+   ],
+   "tag": "C/E (core_b's list)"
+  },
+  {
+   "name": "core housing (printed)",
+   "g": 120.0,
+   "cg": [
+    -15.0,
+    0.0,
+    -22.0
+   ],
+   "tag": "E"
+  },
+  {
+   "name": "FS3 lidar",
+   "g": 160.0,
+   "cg": [
+    316.0,
+    0.0,
+    -25.0
+   ],
+   "tag": "P (spec, at most 160)"
+  },
+  {
+   "name": "FS3 mount",
+   "g": 30.0,
+   "cg": [
+    291.0,
+    0.0,
+    -25.0
+   ],
+   "tag": "E"
+  },
+  {
+   "name": "battery (Zeee 4S 5200)",
+   "g": 475.0,
+   "cg": [
+    -226.6,
+    0.0,
+    -18.0
+   ],
+   "tag": "C"
+  },
+  {
+   "name": "frame tubes",
+   "g": 71.8,
+   "cg": [
+    -1.4,
+    0.0,
+    -35.3
+   ],
+   "tag": "C"
+  },
+  {
+   "name": "cage tubes",
+   "g": 235.0,
+   "cg": [
+    28.7,
+    0.0,
+    -17.4
+   ],
+   "tag": "C"
+  },
+  {
+   "name": "cage nodes",
+   "g": 328.0,
+   "cg": [
+    41.7,
+    0.0,
+    -14.4
+   ],
+   "tag": "E (8 g a node)"
+  },
+  {
+   "name": "wheel left (foaming TPU)",
+   "g": 90.0,
+   "cg": [
+    200.0,
+    357.0,
+    -75.0
+   ],
+   "tag": "E"
+  },
+  {
+   "name": "wheel drive left (gearmotor, ring gear, axle, two bearings, hub)",
+   "g": 50.0,
+   "cg": [
+    210.0,
+    349.0,
+    -83.0
+   ],
+   "tag": "E"
+  },
+  {
+   "name": "wheel stop left",
+   "g": 6.0,
+   "cg": [
+    200.0,
+    332.0,
+    2.0
+   ],
+   "tag": "E"
+  },
+  {
+   "name": "wheel right (foaming TPU)",
+   "g": 90.0,
+   "cg": [
+    200.0,
+    -357.0,
+    -75.0
+   ],
+   "tag": "E"
+  },
+  {
+   "name": "wheel drive right (gearmotor, ring gear, axle, two bearings, hub)",
+   "g": 50.0,
+   "cg": [
+    210.0,
+    -349.0,
+    -83.0
+   ],
+   "tag": "E"
+  },
+  {
+   "name": "wheel stop right",
+   "g": 6.0,
+   "cg": [
+    200.0,
+    -332.0,
+    2.0
+   ],
+   "tag": "E"
+  },
+  {
+   "name": "stand servo and mount",
+   "g": 45.0,
+   "cg": [
+    -312.0,
+    0.0,
+    -25.0
+   ],
+   "tag": "E"
+  },
+  {
+   "name": "stand legs and pins",
+   "g": 17.1,
+   "cg": [
+    -312.0,
+    0.0,
+    -91.5
+   ],
+   "tag": "C/E"
+  },
+  {
+   "name": "omni wheel",
+   "g": 20.0,
+   "cg": [
+    -312.0,
+    0.0,
+    -155.0
+   ],
+   "tag": "E"
+  }
+ ],
+ "meshes": {
+  "cage": "duet/conquest/layout_wheels/meshes/cage.stl",
+  "frame": "duet/conquest/layout_wheels/meshes/frame.stl",
+  "electronics": "duet/conquest/layout_wheels/meshes/electronics.stl",
+  "fs3": "duet/conquest/layout_wheels/meshes/fs3.stl",
+  "battery": "duet/conquest/layout_wheels/meshes/battery.stl",
+  "motor": "duet/conquest/layout_wheels/meshes/motor.stl",
+  "arm": "duet/conquest/layout_wheels/meshes/arm.stl",
+  "wheel": "duet/conquest/layout_wheels/meshes/wheel.stl",
+  "wheel_drive_left": "duet/conquest/layout_wheels/meshes/wheel_drive_left.stl",
+  "wheel_drive_right": "duet/conquest/layout_wheels/meshes/wheel_drive_right.stl",
+  "wheel_stop": "duet/conquest/layout_wheels/meshes/wheel_stop.stl",
+  "stand_servo": "duet/conquest/layout_wheels/meshes/stand_servo.stl",
+  "stand_legs": "duet/conquest/layout_wheels/meshes/stand_legs.stl",
+  "omni": "duet/conquest/layout_wheels/meshes/omni.stl",
+  "prop_disc": "duet/conquest/layout_wheels/meshes/prop_disc.stl"
+ },
+ "solid_check": {
+  "cage": {
+   "passed": true,
+   "pitch": 1.49,
+   "out": "PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [281896.8], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 0, 'ok': True}",
+   "watertight": true,
+   "faces": 22462
+  },
+  "frame": {
+   "passed": true,
+   "pitch": 1.28,
+   "out": "PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [681192.7], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 0, 'ok': True}",
+   "watertight": true,
+   "faces": 564
+  },
+  "electronics": {
+   "passed": true,
+   "pitch": 0.25,
+   "out": "PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [781300.1], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 0, 'ok': True}",
+   "watertight": true,
+   "faces": 12
+  },
+  "fs3": {
+   "passed": true,
+   "pitch": 0.25,
+   "out": "PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [251096.6], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 0, 'ok': True}",
+   "watertight": true,
+   "faces": 12
+  },
+  "battery": {
+   "passed": true,
+   "pitch": 0.25,
+   "out": "PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [288799.9], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 0, 'ok': True}",
+   "watertight": true,
+   "faces": 12
+  },
+  "motor": {
+   "passed": true,
+   "pitch": 0.25,
+   "out": "PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [24815.9], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 0, 'ok': True}",
+   "watertight": true,
+   "faces": 224
+  },
+  "arm": {
+   "passed": true,
+   "pitch": 0.25,
+   "out": "PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [3458.4], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 0, 'ok': True}",
+   "watertight": true,
+   "faces": 48
+  },
+  "wheel": {
+   "passed": true,
+   "pitch": 0.3,
+   "out": "PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [1047212.5], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 0, 'ok': True}",
+   "watertight": true,
+   "faces": 112
+  },
+  "wheel_drive_left": {
+   "passed": true,
+   "pitch": 0.25,
+   "out": "PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [17670.1], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 0, 'ok': True}",
+   "watertight": true,
+   "faces": 386
+  },
+  "wheel_drive_right": {
+   "passed": true,
+   "pitch": 0.25,
+   "out": "PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [17670.1], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 0, 'ok': True}",
+   "watertight": true,
+   "faces": 386
+  },
+  "wheel_stop": {
+   "passed": true,
+   "pitch": 0.25,
+   "out": "PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [9973.1], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 0, 'ok': True}",
+   "watertight": true,
+   "faces": 12
+  },
+  "stand_servo": {
+   "passed": true,
+   "pitch": 0.25,
+   "out": "PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [32074.4], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 0, 'ok': True}",
+   "watertight": true,
+   "faces": 20
+  },
+  "stand_legs": {
+   "passed": true,
+   "pitch": 0.25,
+   "out": "PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [5274.9], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 0, 'ok': True}",
+   "watertight": true,
+   "faces": 184
+  },
+  "omni": {
+   "passed": true,
+   "pitch": 0.25,
+   "out": "PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [16704.0], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 0, 'ok': True}",
+   "watertight": true,
+   "faces": 112
+  },
+  "prop_disc": {
+   "passed": true,
+   "pitch": 0.25,
+   "out": "PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [274880.4], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 0, 'ok': True}",
+   "watertight": true,
+   "faces": 256
+  }
+ },
+ "pictures": {
+  "flight": "duet/conquest/layout_wheels/pics/flight.png",
+  "plan": "duet/conquest/layout_wheels/pics/plan.png",
+  "drive": "duet/conquest/layout_wheels/pics/drive.png"
+ },
+ "sweep": [
+  {
+   "leg_deg": 0.0,
+   "pitch_deg": -0.0,
+   "body_clear_mm": 64.0,
+   "leg_to_cage_mm": 14.6,
+   "omni_to_cage_mm": 117.9,
+   "stable": true
+  },
+  {
+   "leg_deg": 5.0,
+   "pitch_deg": 0.05,
+   "body_clear_mm": 64.0,
+   "leg_to_cage_mm": 14.6,
+   "omni_to_cage_mm": 116.6,
+   "stable": true
+  },
+  {
+   "leg_deg": 10.0,
+   "pitch_deg": 0.21,
+   "body_clear_mm": 64.2,
+   "leg_to_cage_mm": 14.6,
+   "omni_to_cage_mm": 115.2,
+   "stable": true
+  },
+  {
+   "leg_deg": 15.0,
+   "pitch_deg": 0.46,
+   "body_clear_mm": 64.4,
+   "leg_to_cage_mm": 14.6,
+   "omni_to_cage_mm": 113.7,
+   "stable": true
+  },
+  {
+   "leg_deg": 20.0,
+   "pitch_deg": 0.79,
+   "body_clear_mm": 64.6,
+   "leg_to_cage_mm": 14.6,
+   "omni_to_cage_mm": 112.2,
+   "stable": true
+  },
+  {
+   "leg_deg": 25.0,
+   "pitch_deg": 1.21,
+   "body_clear_mm": 65.0,
+   "leg_to_cage_mm": 14.6,
+   "omni_to_cage_mm": 110.5,
+   "stable": true
+  },
+  {
+   "leg_deg": 30.0,
+   "pitch_deg": 1.7,
+   "body_clear_mm": 65.3,
+   "leg_to_cage_mm": 14.6,
+   "omni_to_cage_mm": 108.8,
+   "stable": true
+  },
+  {
+   "leg_deg": 35.0,
+   "pitch_deg": 2.25,
+   "body_clear_mm": 65.8,
+   "leg_to_cage_mm": 14.6,
+   "omni_to_cage_mm": 107.1,
+   "stable": true
+  },
+  {
+   "leg_deg": 40.0,
+   "pitch_deg": 2.88,
+   "body_clear_mm": 66.0,
+   "leg_to_cage_mm": 14.6,
+   "omni_to_cage_mm": 105.3,
+   "stable": true
+  },
+  {
+   "leg_deg": 45.0,
+   "pitch_deg": 3.55,
+   "body_clear_mm": 66.1,
+   "leg_to_cage_mm": 14.5,
+   "omni_to_cage_mm": 103.6,
+   "stable": true
+  },
+  {
+   "leg_deg": 50.0,
+   "pitch_deg": 4.28,
+   "body_clear_mm": 66.1,
+   "leg_to_cage_mm": 14.2,
+   "omni_to_cage_mm": 101.8,
+   "stable": true
+  },
+  {
+   "leg_deg": 55.0,
+   "pitch_deg": 5.05,
+   "body_clear_mm": 66.1,
+   "leg_to_cage_mm": 13.8,
+   "omni_to_cage_mm": 100.0,
+   "stable": true
+  },
+  {
+   "leg_deg": 60.0,
+   "pitch_deg": 5.87,
+   "body_clear_mm": 66.2,
+   "leg_to_cage_mm": 13.3,
+   "omni_to_cage_mm": 98.2,
+   "stable": true
+  },
+  {
+   "leg_deg": 65.0,
+   "pitch_deg": 6.72,
+   "body_clear_mm": 62.6,
+   "leg_to_cage_mm": 12.5,
+   "omni_to_cage_mm": 96.4,
+   "stable": true
+  },
+  {
+   "leg_deg": 70.0,
+   "pitch_deg": 7.6,
+   "body_clear_mm": 54.7,
+   "leg_to_cage_mm": 11.7,
+   "omni_to_cage_mm": 94.7,
+   "stable": true
+  },
+  {
+   "leg_deg": 75.0,
+   "pitch_deg": 8.51,
+   "body_clear_mm": 46.4,
+   "leg_to_cage_mm": 10.7,
+   "omni_to_cage_mm": 93.1,
+   "stable": true
+  },
+  {
+   "leg_deg": 80.0,
+   "pitch_deg": 9.45,
+   "body_clear_mm": 38.0,
+   "leg_to_cage_mm": 9.6,
+   "omni_to_cage_mm": 91.6,
+   "stable": true
+  },
+  {
+   "leg_deg": 85.0,
+   "pitch_deg": 10.41,
+   "body_clear_mm": 29.3,
+   "leg_to_cage_mm": 8.3,
+   "omni_to_cage_mm": 90.1,
+   "stable": true
+  },
+  {
+   "leg_deg": 90.0,
+   "pitch_deg": 11.38,
+   "body_clear_mm": 20.5,
+   "leg_to_cage_mm": 7.0,
+   "omni_to_cage_mm": 88.8,
+   "stable": true
+  },
+  {
+   "leg_deg": 95.0,
+   "pitch_deg": 12.36,
+   "body_clear_mm": 11.7,
+   "leg_to_cage_mm": 5.6,
+   "omni_to_cage_mm": 87.5,
+   "stable": true
+  },
+  {
+   "leg_deg": 100.0,
+   "pitch_deg": 13.36,
+   "body_clear_mm": 2.8,
+   "leg_to_cage_mm": 4.0,
+   "omni_to_cage_mm": 86.4,
+   "stable": true
+  },
+  {
+   "leg_deg": 105.0,
+   "pitch_deg": 14.36,
+   "body_clear_mm": -6.2,
+   "leg_to_cage_mm": 2.4,
+   "omni_to_cage_mm": 83.8,
+   "stable": true
+  },
+  {
+   "leg_deg": 110.0,
+   "pitch_deg": 15.36,
+   "body_clear_mm": -15.1,
+   "leg_to_cage_mm": 0.7,
+   "omni_to_cage_mm": 80.4,
+   "stable": true
+  },
+  {
+   "leg_deg": 115.0,
+   "pitch_deg": 16.36,
+   "body_clear_mm": -24.0,
+   "leg_to_cage_mm": -1.0,
+   "omni_to_cage_mm": 77.0,
+   "stable": true
+  },
+  {
+   "leg_deg": 120.0,
+   "pitch_deg": 17.35,
+   "body_clear_mm": -32.7,
+   "leg_to_cage_mm": -2.7,
+   "omni_to_cage_mm": 73.9,
+   "stable": true
+  },
+  {
+   "leg_deg": 125.0,
+   "pitch_deg": 18.33,
+   "body_clear_mm": -41.4,
+   "leg_to_cage_mm": -4.5,
+   "omni_to_cage_mm": 71.0,
+   "stable": true
+  },
+  {
+   "leg_deg": 130.0,
+   "pitch_deg": 19.3,
+   "body_clear_mm": -49.9,
+   "leg_to_cage_mm": -5.7,
+   "omni_to_cage_mm": 68.3,
+   "stable": true
+  }
+ ]
+}

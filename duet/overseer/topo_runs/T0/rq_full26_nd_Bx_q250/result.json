@@ -1,0 +1,936 @@
+{
+ "name": "T0",
+ "engine": "duet/topo v2",
+ "solid_ok": false,
+ "solid": {
+  "bodies_plain": 1,
+  "specks_plain": 0,
+  "bodies_eroded": 1,
+  "eroded_volumes_mm3": [
+   2790.0
+  ],
+  "sealed_voids": [],
+  "inner_shells": [],
+  "necks": [],
+  "drawn_not_in_main": [],
+  "thin_walls": [],
+  "thin_allowed": [],
+  "acute_edges": 9,
+  "ok": true
+ },
+ "function_check": {
+  "skin_mm3": 1675.0,
+  "skin_missing_mm3": 1.67,
+  "in_cuts_mm3": 0.0,
+  "outside_env_mm3": 0.0,
+  "ok": true
+ },
+ "strength": {
+  "rows": [
+   {
+    "case": "landing tilt30 az135 on XB2 [x2, limit 0.5]",
+    "cls": "crash",
+    "inlayer": 0.222,
+    "across": 0.217,
+    "at": [
+     260.8,
+     208.1,
+     36.5
+    ]
+   },
+   {
+    "case": "landing tilt15 az90 on XB1 [x2, limit 0.5]",
+    "cls": "crash",
+    "inlayer": 0.227,
+    "across": 0.155,
+    "at": [
+     260.8,
+     208.1,
+     36.5
+    ]
+   },
+   {
+    "case": "landing tilt30 az90 on XB1 [x2, limit 0.5]",
+    "cls": "crash",
+    "inlayer": 0.174,
+    "across": 0.12,
+    "at": [
+     260.8,
+     208.1,
+     36.5
+    ]
+   },
+   {
+    "case": "landing tilt15 az135 on XB2 [x2, limit 0.5]",
+    "cls": "crash",
+    "inlayer": 0.185,
+    "across": 0.293,
+    "at": [
+     255.9,
+     201.6,
+     30.0
+    ]
+   },
+   {
+    "case": "landing tilt30 az225 on XB4 [x2, limit 0.5]",
+    "cls": "crash",
+    "inlayer": 0.11,
+    "across": 0.148,
+    "at": [
+     254.3,
+     219.4,
+     33.2
+    ]
+   },
+   {
+    "case": "landing tilt15 az225 on XB4 [x2, limit 0.5]",
+    "cls": "crash",
+    "inlayer": 0.108,
+    "across": 0.105,
+    "at": [
+     260.8,
+     208.1,
+     36.5
+    ]
+   },
+   {
+    "case": "landing tilt15 az270 on XB5 [x2, limit 0.5]",
+    "cls": "crash",
+    "inlayer": 0.108,
+    "across": 0.077,
+    "at": [
+     259.2,
+     209.7,
+     36.5
+    ]
+   },
+   {
+    "case": "landing tilt30 az270 on XB5 [x2, limit 0.5]",
+    "cls": "crash",
+    "inlayer": 0.108,
+    "across": 0.059,
+    "at": [
+     260.8,
+     208.1,
+     36.5
+    ]
+   },
+   {
+    "case": "hit wall +x on NA-XB0-XB7 [x1, limit 1]",
+    "cls": "crash",
+    "inlayer": 0.108,
+    "across": 0.146,
+    "at": [
+     254.3,
+     219.4,
+     33.2
+    ]
+   },
+   {
+    "case": "hit wall +y on T1-T2-XB1 [x1, limit 1]",
+    "cls": "crash",
+    "inlayer": 0.097,
+    "across": 0.052,
+    "at": [
+     246.2,
+     216.2,
+     38.1
+    ]
+   },
+   {
+    "case": "hit wall -y on T6-T5-XB5 [x1, limit 1]",
+    "cls": "crash",
+    "inlayer": 0.014,
+    "across": 0.012,
+    "at": [
+     260.8,
+     208.1,
+     36.5
+    ]
+   },
+   {
+    "case": "handling 50 N at the middle of T7-T0 along its +z [x1, limit 1]",
+    "cls": "misuse",
+    "inlayer": 1.494,
+    "across": 2.123,
+    "at": [
+     257.5,
+     198.4,
+     31.6
+    ]
+   },
+   {
+    "case": "handling 50 N at the middle of T7-T0 along its -z [x1, limit 1]",
+    "cls": "misuse",
+    "inlayer": 1.494,
+    "across": 1.539,
+    "at": [
+     257.5,
+     198.4,
+     31.6
+    ]
+   },
+   {
+    "case": "handling 50 N at the middle of T7-T0 along its +y [x1, limit 1]",
+    "cls": "misuse",
+    "inlayer": 1.412,
+    "across": 0.661,
+    "at": [
+     251.1,
+     201.6,
+     36.5
+    ]
+   },
+   {
+    "case": "thrust 13 N on every pod, the climb's inertia [x2, limit 0.5]",
+    "cls": "flight",
+    "inlayer": 0.005,
+    "across": 0.004,
+    "at": [
+     259.2,
+     208.1,
+     38.1
+    ]
+   }
+  ],
+  "worst": 2.123,
+  "worst_case": "handling 50 N at the middle of T7-T0 along its +z [x1, limit 1]",
+  "worst_at": [
+   257.5,
+   198.4,
+   31.6
+  ],
+  "ok": false,
+  "fail": "the hold was released for the gate and the part was built weaker than the checked design: 'handling 50 N at the middle of T7-T0 along its +z [x1, limit 1]' built 2.12, 1.36x its beta-4 1.56 (limit 1.63) and 1 more case(s); over 1.05x is a FAIL: raise gen_cm3 or open the room so the budget buys the strength and the joints"
+ },
+ "mass_g": 6.61,
+ "watertight": false,
+ "export": {
+  "faces_in": 83428,
+  "degenerate": 576,
+  "folded": 126,
+  "caps_split": 151,
+  "pinch_vertices": 195,
+  "caps_left": 20,
+  "dropped_shells": [
+   {
+    "faces": 4,
+    "mm3": 0.0,
+    "closed": true
+   }
+  ],
+  "n_dropped_shells": 1,
+  "bodies": 1,
+  "open_kept": [
+   {
+    "faces": 82722,
+    "mm3": 5384.8
+   }
+  ],
+  "faces": 82722,
+  "boundary_edges": 0,
+  "nonmanifold_edges": 2,
+  "watertight": false,
+  "simplified": false,
+  "first_pass": {
+   "degenerate": 576,
+   "folded": 126,
+   "caps_split": 151,
+   "caps_left": 20,
+   "watertight": false,
+   "faces": 82722,
+   "n_dropped_shells": 1,
+   "dropped_shells": [
+    {
+     "faces": 4,
+     "mm3": 0.0,
+     "closed": true
+    }
+   ]
+  },
+  "volume_mm3": 5372.3,
+  "exact_mm3": 5375.1
+ },
+ "bodies": {
+  "bodies_raw": 43,
+  "dropped_specks_mm3": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "cavities_mm3": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "bodies": 1
+ },
+ "volume_mm3": 5375.1,
+ "drawn_g": 4.87,
+ "export_cleanup": {
+  "pitch": 0.25,
+  "erode_mm": 0.9,
+  "core_limit_mm3": 10.0,
+  "specks_mm3": [
+   0.016,
+   0.016,
+   0.016,
+   0.016
+  ],
+  "slivers": [],
+  "kept_walls": [],
+  "removed_mm3": 0.06,
+  "specks": 4
+ },
+ "memory_build": [
+  {
+   "estimate_gb": 0.82,
+   "parts": {
+    "held": 0.42,
+    "gate": 0.08,
+    "mesh": 0.4
+   },
+   "limit_gb": 14.0,
+   "gate_cells": 1900320,
+   "bounds_mm": [
+    28.8,
+    35.8,
+    25.6
+   ],
+   "faces": 72312,
+   "when": "before the export cleanup",
+   "cleanup_gb": 0.65,
+   "measured_gb": 0.8
+  },
+  {
+   "estimate_gb": 0.52,
+   "parts": {
+    "held": 0.44,
+    "gate": 0.08,
+    "mesh": 0.0
+   },
+   "limit_gb": 14.0,
+   "gate_cells": 1900320,
+   "bounds_mm": [
+    28.8,
+    35.8,
+    25.6
+   ],
+   "faces": 0,
+   "when": "before the solid check",
+   "measured_gb": 1.02
+  }
+ ],
+ "stl": "T0.stl",
+ "view_stl": "T0_view.stl",
+ "view_faces": 82722,
+ "preview": null,
+ "layout": {
+  "settings": {
+   "min_member_mm": 6.25,
+   "eta": [
+    0.75,
+    0.5,
+    0.25
+   ],
+   "betas": [
+    1,
+    2,
+    4,
+    8,
+    16,
+    32
+   ],
+   "penal": 3.0,
+   "emin": 1e-06,
+   "pmean": 6.0,
+   "tie_weight": 0.5,
+   "conn_ratio": 20.0,
+   "robust_gamma": 0.0,
+   "local_w": 0.0,
+   "smooth_cells": 0.6,
+   "tie_moments": true,
+   "tie_min_cells": 4,
+   "move": 0.1,
+   "min_stage": 3,
+   "max_stage": 5,
+   "grey_stop": 0.02,
+   "vol_gain": 0.3,
+   "geometric": false,
+   "geo_margin": 0.05,
+   "geo_beta": 16.0,
+   "geo_eps": 0.0,
+   "erosion": "masked",
+   "gate_ties": true,
+   "gate_thin_mm": 2.0,
+   "case_norm": "solid",
+   "held_ties": true,
+   "gate_member": true,
+   "collar_mm": 0.0,
+   "finish": "organic",
+   "skin_mm": 2.5,
+   "fillet_mm": 2.5,
+   "skin_round_mm": 1.0,
+   "reach_check": "raise",
+   "audit": "warn",
+   "auto_sym": true,
+   "near_sym": false,
+   "backend": "direct",
+   "early_beta": 4,
+   "early_k": 3.0,
+   "nominal_hold": true,
+   "hold_beta": 4.0,
+   "hold_proj_beta": 32.0,
+   "hold_tol": 0.05,
+   "hold_p": 8.0,
+   "hold_q": 3.0,
+   "hold_damp": 0.5,
+   "hold_floor": 0.5,
+   "hold_stiff": true,
+   "hold_eroded": true,
+   "hold_stage": 6,
+   "no_cavity": true,
+   "cavity_ratio": 5.0,
+   "cavity_ks": 0.0001,
+   "cavity_p": 8.0,
+   "cavity_on": 0.5,
+   "mg_tol": 1e-05,
+   "time_limit_s": 17194.0,
+   "mem_limit_gb": 14.0,
+   "build_pitch": 0.0,
+   "checkpoint_every": 10,
+   "export_pose": ""
+  },
+  "R_mm": 6.44256687412536,
+  "R_cells": 3.976893132176148,
+  "calibration": {
+   "rod": 0.9701102250255644,
+   "plate": 0.8809289894691206,
+   "erode": 0.26588526507976606,
+   "dilate": 0.2668852650798993,
+   "rod_input": 1.2608727148268373,
+   "plate_input": 0.8849130530977847
+  },
+  "volfrac": 0.07493672361409875,
+  "nd": 4614,
+  "sym_axes": [],
+  "n_real": 15,
+  "n_ties": 0,
+  "backend": "direct",
+  "iterations": 26,
+  "stopped": "max_stage",
+  "checks": [
+   {
+    "it": 5,
+    "beta": 4.0,
+    "worst": 1.556,
+    "worst_case": "handling 50 N at the middle of T7-T0 along its +z [x1, limit 1]"
+   },
+   {
+    "it": 10,
+    "beta": 8.0,
+    "worst": 1.538,
+    "worst_case": "handling 50 N at the middle of T7-T0 along its +z [x1, limit 1]"
+   },
+   {
+    "it": 15,
+    "beta": 16.0,
+    "worst": 2.16,
+    "worst_case": "handling 50 N at the middle of T7-T0 along its +z [x1, limit 1]"
+   }
+  ],
+  "hold": {
+   "started_it": 5,
+   "beta": 4.0,
+   "index": 1.556,
+   "ref_built": 1.542,
+   "cases": {
+    "landing tilt30 az135 on XB2 [x2, limit 0.5]": 0.323,
+    "landing tilt15 az90 on XB1 [x2, limit 0.5]": 0.332,
+    "landing tilt30 az90 on XB1 [x2, limit 0.5]": 0.253,
+    "landing tilt15 az135 on XB2 [x2, limit 0.5]": 0.347,
+    "landing tilt30 az225 on XB4 [x2, limit 0.5]": 0.175,
+    "landing tilt15 az225 on XB4 [x2, limit 0.5]": 0.15,
+    "landing tilt15 az270 on XB5 [x2, limit 0.5]": 0.167,
+    "landing tilt30 az270 on XB5 [x2, limit 0.5]": 0.164,
+    "hit wall +x on NA-XB0-XB7 [x1, limit 1]": 0.171,
+    "hit wall +y on T1-T2-XB1 [x1, limit 1]": 0.141,
+    "hit wall -y on T6-T5-XB5 [x1, limit 1]": 0.02,
+    "handling 50 N at the middle of T7-T0 along its +z [x1, limit 1]": 1.556,
+    "handling 50 N at the middle of T7-T0 along its -z [x1, limit 1]": 1.556,
+    "handling 50 N at the middle of T7-T0 along its +y [x1, limit 1]": 1.308,
+    "thrust 13 N on every pod, the climb's inertia [x2, limit 0.5]": 0.008
+   },
+   "released_it": 21,
+   "why": "the solid check failed with the hold on (built index 1.502)",
+   "failed": {
+    "worst": 1.502,
+    "mass_g": 6.56
+   },
+   "released_fail": "the hold was released for the gate and the part was built weaker than the checked design: 'handling 50 N at the middle of T7-T0 along its +z [x1, limit 1]' built 2.12, 1.36x its beta-4 1.56 (limit 1.63) and 1 more case(s); over 1.05x is a FAIL: raise gen_cm3 or open the room so the budget buys the strength and the joints"
+  },
+  "cavity": {
+   "last": 1.1141498382921908,
+   "ratio": 5.0,
+   "T0": 18.43025885680154,
+   "row": false
+  },
+  "formulation": "v2: real loads + connectivity row",
+  "conn_ratio": 20.0,
+  "conn_last": null,
+  "conn_bodies": 0,
+  "conn_hub": 1,
+  "robust_gamma": null,
+  "robust_last": null,
+  "robust_cases": 0
+ },
+ "grid": {
+  "name": "T0",
+  "h": 1.62,
+  "shape": [
+   32,
+   32,
+   32
+  ],
+  "origin": [
+   227.5604,
+   187.844,
+   6.5156
+  ],
+  "cells": 32768,
+  "design": 4614,
+  "drawn": 916,
+  "cases": [
+   "landing tilt30 az135 on XB2 [x2, limit 0.5]",
+   "landing tilt15 az90 on XB1 [x2, limit 0.5]",
+   "landing tilt30 az90 on XB1 [x2, limit 0.5]",
+   "landing tilt15 az135 on XB2 [x2, limit 0.5]",
+   "landing tilt30 az225 on XB4 [x2, limit 0.5]",
+   "landing tilt15 az225 on XB4 [x2, limit 0.5]",
+   "landing tilt15 az270 on XB5 [x2, limit 0.5]",
+   "landing tilt30 az270 on XB5 [x2, limit 0.5]",
+   "hit wall +x on NA-XB0-XB7 [x1, limit 1]",
+   "hit wall +y on T1-T2-XB1 [x1, limit 1]",
+   "hit wall -y on T6-T5-XB5 [x1, limit 1]",
+   "handling 50 N at the middle of T7-T0 along its +z [x1, limit 1]",
+   "handling 50 N at the middle of T7-T0 along its -z [x1, limit 1]",
+   "handling 50 N at the middle of T7-T0 along its +y [x1, limit 1]",
+   "thrust 13 N on every pod, the climb's inertia [x2, limit 0.5]"
+  ],
+  "supports": [
+   "default"
+  ]
+ },
+ "build_s": 41.3,
+ "layout_s": 123,
+ "peak_gb": 1.03266,
+ "memory": {
+  "estimate_gb": 0.79,
+  "parts": {
+   "held": 0.47,
+   "factor": 0.1,
+   "assembly": 0.05,
+   "block": 0.14,
+   "energies": 0.02
+  },
+  "limit_gb": 14.0,
+  "cases": 15,
+  "active_dofs": 21207,
+  "backend": "direct",
+  "block": 64,
+  "build": {
+   "estimate_gb": 0.65,
+   "parts": {
+    "held": 0.47,
+    "gate": 0.18,
+    "mesh": 0.0
+   },
+   "limit_gb": 14.0,
+   "gate_cells": 4191360,
+   "bounds_mm": [
+    38.9,
+    43.1,
+    35.9
+   ],
+   "faces": 0,
+   "when": "from the envelope"
+  },
+  "peak_it1_gb": 1.15
+ },
+ "early": {
+  "rows": [
+   {
+    "case": "landing tilt30 az135 on XB2 [x2, limit 0.5]",
+    "cls": "crash",
+    "inlayer": 0.323,
+    "across": 0.235,
+    "at": [
+     259.2,
+     209.7,
+     34.9
+    ]
+   },
+   {
+    "case": "landing tilt15 az90 on XB1 [x2, limit 0.5]",
+    "cls": "crash",
+    "inlayer": 0.332,
+    "across": 0.268,
+    "at": [
+     259.2,
+     208.1,
+     36.5
+    ]
+   },
+   {
+    "case": "landing tilt30 az90 on XB1 [x2, limit 0.5]",
+    "cls": "crash",
+    "inlayer": 0.253,
+    "across": 0.206,
+    "at": [
+     259.2,
+     208.1,
+     36.5
+    ]
+   },
+   {
+    "case": "landing tilt15 az135 on XB2 [x2, limit 0.5]",
+    "cls": "crash",
+    "inlayer": 0.199,
+    "across": 0.347,
+    "at": [
+     252.7,
+     208.1,
+     31.6
+    ]
+   },
+   {
+    "case": "landing tilt30 az225 on XB4 [x2, limit 0.5]",
+    "cls": "crash",
+    "inlayer": 0.175,
+    "across": 0.153,
+    "at": [
+     249.4,
+     214.6,
+     38.1
+    ]
+   },
+   {
+    "case": "landing tilt15 az225 on XB4 [x2, limit 0.5]",
+    "cls": "crash",
+    "inlayer": 0.15,
+    "across": 0.095,
+    "at": [
+     259.2,
+     208.1,
+     36.5
+    ]
+   },
+   {
+    "case": "landing tilt15 az270 on XB5 [x2, limit 0.5]",
+    "cls": "crash",
+    "inlayer": 0.167,
+    "across": 0.102,
+    "at": [
+     259.2,
+     208.1,
+     36.5
+    ]
+   },
+   {
+    "case": "landing tilt30 az270 on XB5 [x2, limit 0.5]",
+    "cls": "crash",
+    "inlayer": 0.164,
+    "across": 0.075,
+    "at": [
+     259.2,
+     208.1,
+     36.5
+    ]
+   },
+   {
+    "case": "hit wall +x on NA-XB0-XB7 [x1, limit 1]",
+    "cls": "crash",
+    "inlayer": 0.171,
+    "across": 0.159,
+    "at": [
+     249.4,
+     214.6,
+     38.1
+    ]
+   },
+   {
+    "case": "hit wall +y on T1-T2-XB1 [x1, limit 1]",
+    "cls": "crash",
+    "inlayer": 0.141,
+    "across": 0.074,
+    "at": [
+     247.8,
+     214.6,
+     36.5
+    ]
+   },
+   {
+    "case": "hit wall -y on T6-T5-XB5 [x1, limit 1]",
+    "cls": "crash",
+    "inlayer": 0.02,
+    "across": 0.018,
+    "at": [
+     257.5,
+     206.5,
+     38.1
+    ]
+   },
+   {
+    "case": "handling 50 N at the middle of T7-T0 along its +z [x1, limit 1]",
+    "cls": "misuse",
+    "inlayer": 1.556,
+    "across": 1.523,
+    "at": [
+     257.5,
+     206.5,
+     38.1
+    ]
+   },
+   {
+    "case": "handling 50 N at the middle of T7-T0 along its -z [x1, limit 1]",
+    "cls": "misuse",
+    "inlayer": 1.556,
+    "across": 1.523,
+    "at": [
+     257.5,
+     206.5,
+     38.1
+    ]
+   },
+   {
+    "case": "handling 50 N at the middle of T7-T0 along its +y [x1, limit 1]",
+    "cls": "misuse",
+    "inlayer": 1.308,
+    "across": 0.695,
+    "at": [
+     252.7,
+     203.2,
+     38.1
+    ]
+   },
+   {
+    "case": "thrust 13 N on every pod, the climb's inertia [x2, limit 0.5]",
+    "cls": "flight",
+    "inlayer": 0.008,
+    "across": 0.003,
+    "at": [
+     257.5,
+     206.5,
+     38.1
+    ]
+   }
+  ],
+  "worst": 1.556,
+  "worst_case": "handling 50 N at the middle of T7-T0 along its +z [x1, limit 1]",
+  "worst_at": [
+   257.5,
+   206.5,
+   38.1
+  ],
+  "ok": true,
+  "beta": 4.0,
+  "iteration": 5,
+  "max_worst": 1.0,
+  "k": 3.0
+ },
+ "field": {
+  "worst": 2.182,
+  "worst_case": "handling 50 N at the middle of T7-T0 along its +z [x1, limit 1]",
+  "worst_at": [
+   257.5,
+   198.4,
+   31.6
+  ],
+  "beta": 32.0,
+  "iteration": 26
+ },
+ "gen_cm3": 1.47,
+ "h": 1.62,
+ "audit": {
+  "solid_ok": [],
+  "drawn_share": 0.166,
+  "load_room": [],
+  "bodies": [
+   {
+    "id": 1,
+    "cells": 916,
+    "inscribed_mm": 7.5,
+    "touches_cut": true,
+    "touches_support": true,
+    "loaded": true,
+    "room": 0.9,
+    "room_depth_mm": 32.4,
+    "at": [
+     253.0,
+     211.8,
+     33.5
+    ],
+    "core_mm": 6.3,
+    "free_cells": 916,
+    "share_of_drawn": 1.0
+   }
+  ],
+  "lone_posts": [],
+  "envelope_waste": 0.0,
+  "plate": {
+   "L_mm": 44.1,
+   "W_mm": 33.5,
+   "H_mm": 35.6,
+   "fits": true
+  },
+  "drawn_thin": [],
+  "drawn_walls": [],
+  "bed": {
+   "build": "+z",
+   "drawn_mm2": 0.0,
+   "room_mm2": 1.5,
+   "min_mm2": null
+  },
+  "parity": [
+   {
+    "mesh": "room",
+    "columns": 5,
+    "at": [
+     [
+      246.2,
+      217.8
+     ],
+     [
+      249.4,
+      214.6
+     ],
+     [
+      252.7,
+      217.8
+     ],
+     [
+      252.7,
+      219.4
+     ]
+    ],
+    "z": [
+     16.86,
+     17.58,
+     17.86,
+     17.94
+    ]
+   }
+  ],
+  "paths": [],
+  "path_riders": [],
+  "neighbours": [],
+  "fit_sizes": {
+   "recorded": false,
+   "declared": [],
+   "refused": []
+  },
+  "held_load": [],
+  "interface_case": [],
+  "cell_thick": [],
+  "cases": 15,
+  "supports": 1,
+  "fails": [
+   "parity: the room mesh has 5 grid columns with an odd number of crossings (near [[246.2, 217.8], [249.4, 214.6], [252.7, 217.8]], crossings [16.89, 19.39, 48.48]): two bodies that only touch on a face (one flush on another) stay two shells, and the voxeliser empties or fills those columns from the shared face up. Overlap them (0.5 mm) instead of stacking them flush."
+  ],
+  "room_full": {
+   "worst": 0.767,
+   "worst_case": "handling 50 N at the middle of T7-T0 along its +z [x1, limit 1]",
+   "worst_at": [
+    255.9,
+    195.1,
+    31.6
+   ],
+   "budget_share": 0.075,
+   "thinned": 10.24,
+   "max_worst": 1.0,
+   "fin_cells": 147,
+   "worst_in_fin": true,
+   "fin": {
+    "cells": 1,
+    "lo": [
+     253.5,
+     192.7,
+     29.2
+    ],
+    "hi": [
+     255.1,
+     194.3,
+     30.8
+    ]
+   },
+   "fail": "budget: the budget is 7% of the room; thinned uniformly to it the room reads 10.24, over 6x max_worst (1.0; every passing part reads under 5.5x): the layout cannot reach max_worst on it. Raise gen_cm3 toward what the room needs (filled solid 0.77, so at least 13 % of the room) or shorten the load path."
+  }
+ },
+ "fmm_path": "skfmm",
+ "factor": "pardiso",
+ "setup_hash": "71854d2eb718",
+ "pass_": "rq_full26_nd_Bx",
+ "print_build_axis": "+z (print frame)",
+ "print_down_drone": [
+  0.0,
+  0.0,
+  -1.0
+ ],
+ "R_drone_to_print": [
+  [
+   1.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   1.0,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   1.0
+  ]
+ ],
+ "status": "hold_released_fail",
+ "fail": "the hold was released for the gate and the part was built weaker than the checked design: 'handling 50 N at the middle of T7-T0 along its +z [x1, limit 1]' built 2.12, 1.36x its beta-4 1.56 (limit 1.63) and 1 more case(s); over 1.05x is a FAIL: raise gen_cm3 or open the room so the budget buys the strength and the joints",
+ "strength_ok": false,
+ "total_s": 164
+}

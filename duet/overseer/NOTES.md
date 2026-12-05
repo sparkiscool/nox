@@ -714,6 +714,116 @@ Checked with each V1 model against every other part of the assembly (M, booleans
   (CMB) into the same seats. Mounts kept as asked; the fix, if Spark wants it, is a 10 x 5 x 3.5 pocket in each seat under the plug
   (a cut; its wall to be checked at 2.0), not done here because the nodes belong to the rod-room worker.
 
+## Node room (rod room) (Spark 4 and 5 Dec)
+
+Spark: "I'm wondering why topology so far seems to just grow the base of the node and never webbing around the rod inserts that
+stick out why is that" and "it should grow around the rods instead"; on the first rod-room pictures: "It looks like the full tube
+for the rid is till there I thought we are not using base geometrical shapes to grow from"; then (5 Dec 8:58 PM, 4 Dec his time):
+"i just want you to make this drone topology generated and actually pasws the strength we need it to be to function properly and
+not break apartt". Code: `duet/lib/node_room.py` behind `--rod-room` in both `topo_prep.py`; the requirement's node setups
+`duet/lib/node_req.py` (`install_req`) and `duet/tools/req_prep.py`; the checks `duet/tools/node_req_check.py`,
+`duet/tools/node_landing.py`, `duet/tools/landing30.py`. Every number F (the frame model, the voxel model) unless tagged.
+
+**Why the old setup grew only the base.** `Setup.collar` drew each socket's whole collar fixed (bore / 2 + wall all round and its
+floor), `star_room` gave each socket only that collar's hull grown 3 to 5 with a hub ball, and the mouth cut stopped everything at
+the mouth plane: a thin shell over locked collars plus a ball, no room between neighbouring sockets for a web and none round a rod.
+On the Overseer the fixed bodies were 84 to 95 % of each node (C), so the 12 nodes were never run.
+
+**What printed space-frame nodes fix (research).** Arup's printed steel node (Galjaard, Hofman and Ren 2014 to 2015; Ren and
+Galjaard, Modelling Behaviour, Springer 2015): the member connections fixed, everything between them one design domain, loads the
+member forces of the global model; the result branches from each connection to the others with no solid hub. van der Linden (TU
+Delft with Arup 2015), gridshell joints by BESO: a solid block round the crossing, the beam ends fixed plus 2 x their depth of
+beam "so stresses can spread naturally", about 70 % lighter (P). Kanyilmaz et al. (Struct Multidisc Optim 63, 2021): the joint's
+whole core as the domain, material into stiffeners along the load paths, not a shell round the tubes. Abdelwahab and Tsavdaridis
+(2020): the central void filled to give "the large volume needed". Divergent (US 9,884,663 B2): the tube socket and its bond are the
+fixed interface, the hub between sockets free. Ascher and Spaeth (Materials 18, 2170, 2025): a sleeve over a CFRP tube carries its
+bond's peak at the overlap's ends, and the sleeve's own taper is what moves it. Shared: the interfaces fixed at the size the joint
+needs, a large domain round every connection, loads from the global model, no fixed hub or base.
+
+**The setup.**
+- Fixed: each bore's contact surface and a printable skin (2.6: 2.0 fails the 2.0 wall check at the socket mouths on both drones,
+  the solid check's erode 1.0 leaving 1.3 to 2.3 mm3 islands; 2.6 is the thinnest that passes, measured 2.0 / 2.5 / 2.6 / 3.0), every
+  finished cut kept (bore, teardrop roof, lead-in, vent), the bumper face and its insert bosses (wall 3 round each pilot) where the
+  node has a bumper. Nothing else of the drawn collar, pedestal or seat.
+- Room: a hub ball (0.65 x the longest socket reach, at least 9) hulled with each socket's envelope (2 behind the floor to the
+  mouth, the old collar radius + 6) and with each pair of neighbouring envelopes (under 120 deg apart), less every keep-out of the
+  drone's setup: other parts, every rod and its mouth cut, prop discs + wash, the swap, access and slide paths, the bumper path and
+  every sensor field. The L2's field is its whole view, the half-space ahead of its base plane tilted 3 deg back (93 deg from its
+  axis, from its optical centre 40 above the base, E; `duet/tests/l2_field.py`), not the 80 deg cone of the older setups: B0's room
+  lost 5.7 cm3 to it (85.4 to 79.8 cm3, C); NA lies 12.7 deg off the axis, wholly in the field (no room).
+- The room shapes were ranked first on B1 at equal mass, h 2.25, one iteration budget (at least 3 and at most 5 a beta stage, 6
+  in the last; no run hurried or stopped on time; `duet/overseer/topo_runs/B1/rr_field_rk2.json`, M mass, F the node's old cases):
+  the webbed room with the full 2.6 lining 12.55 g against the drawn 13.73, worst 0.366 against 0.824, but the mirror twin's wall
+  check failed; one hull of everything is within 0.6 to 2 % of the webbed room (C, not run); envelopes + 10 0.90 and + 3 1.32
+  (weaker than drawn); no webs the same as webs (the rods' own paths and mouth cuts take what webs would add). Then the skin room
+  (`rr_field_sk1/13/16.json`): the 2.0 skin fails the walls at every scale; the 2.6 skin x 1.0 13.84 g, 0.363 against the drawn
+  0.445 on the skin setup's cases, all checks PASS (x 1.3 15.23 g, 0.303; x 1.6 16.56 g, 0.274).
+- The skin's length (5 Dec): first only over the bonded length each bore needs, L = max(SF x worst pull / (tau pi d), 3 d, rule
+  24's sqrt(6 M / (d 20 MPa))) with tau 6 MPa (E, landing_model CAP_V2) and SF 1.1 (E, SAFETY crash). That shortened sockets in the
+  frame model, and the assembled landing paid: B0 grown that way (17.18 g against 16.13, every requirement case passed) put the
+  drone's v1 landing at 28.2 cm by the B0-T1 socket's moment at B0 (`duet/overseer/topo/rq_skin26_bf/landing_B0.json`). So the skin
+  now runs each socket's full depth (variant `full26`, DEFAULT; the alternative, the short skin with the sockets deepened,
+  `skin26_bfd`, measured below for B7): the rod's bond is the drawn one, and everything round the skin is room.
+
+**The requirement (Spark 5 Dec), every node rated on every case.** A 30 cm drop up to 30 deg tilt at half strength (landing index
+at most 0.5: 17 cases at tilt 0 / 15 / 30), the 1.5 m/s wall hit gated on +-x and +-y only (+-z recorded, the coordinator 5 Dec;
+at most 1.0), 50 N on any node or member middle (handling, fixed-end forces P / 2 and P L / 8; at most 1.0) and the pods' 13 N
+thrust against the climb's inertia (at most 0.5). `duet/overseer/req_loads.py`, `duet/lib/node_req.py`; each setup's `cases_all`
+holds every landing and hit case and the 40 most loading handling cases (63 to 64), and `duet/tools/node_req_check.py` rates a mesh
+on all of them at the setup's grid. A node is taken only if it passes outright: the solid gate and the 2.0 wall (`nox/solid_check.py`
+plain and `--erode 1.0`) on the print file and on its x-mirror (the twin), the requirement on every case, no grown solid in a sensor
+field (`duet/tools/node_room_fields.py`), the assembled landing v1 at 30 cm or over (`duet/tools/node_landing.py`, each socket at its
+bonded depth); B7 also the 30 cm dynamic landing (`landing30`). Drawn first: a drawn node that passes is the fallback, the lightest
+pass wins.
+
+**Layout changes (5 Dec, `duet/overseer/v2.py`).** B7's rim sockets B7-B0 / B6-B7 22.5 -> 30 deep (rod3xL; 89aa1d99): the 30 cm
+landing's worst was their pull-out at B7, u 1.636 drawn, 1.001 printed x-down; +2.6 g (M). The nose split (58ae2906): NA-B0 / NA-B6
+broken at their middles by S0 / S6, braced to T0 / T7 and B7 (3 mm, 9 mm sockets), Spark's option B kept as built ("its fine just
+keep it", "as is"). Three fixes compared for NA on the bare build (F): sockets 22.5 deep (handling 2.43, the print direction turned),
+NA-B0 / B6 in 6 x 4 (hit 1.15, handling 1.04), the split (handling 0.947, hit 1.03; +18.3 g; the L2's field 5.48 -> 6.78 % blocked).
+**Spark's waiver: NA's +x wall hit 1.031 against the 1.0 limit, accepted for NA only.** The split build (GitHub, drawn-Bx): 2303.9 g
+(M), CG 2.3 off the thrust centre with the pack in (31.7 out), rods 12.22 off the prop bands (C).
+
+**The runs (GitHub Actions, run 47502993585, 32 jobs, 5 to 15 min each; `duet/gh_runs/node_job.py`, list
+`duet/gh_runs/overseer_nodes.json`).** Each node's committed setup (T0, B7, B0, S0 prepped on the split in the job), the roll-out's
+grid (the setup's h x 2.25 / 1.95), the generated volume the drawn node less its fixed bodies x 0.6 to 2.5, the requirement folded in
+(`--max-worst 1.0`) on each family's governing cases (14 to 15, picked on the drawn node), then every check above. Picks and every
+number: `duet/overseer/topo/node_picks.json`; each node's `duet/overseer/topo_runs/<node>/post.json`.
+
+| Node | Pick | Grams (drawn -> pick, M) | Result | Commit |
+|---|---|---|---|---|
+| B3 | grown x 0.6 | 16.67 -> 15.55 | PASS: handling 0.711, landing 0.212, hit 0.080, thrust 0.002, pull-out 0.386 | 1e975897 |
+| B0 | drawn (split) | 17.78 | PASS: handling 0.979, landing 0.339; grown x 1.0 (16.70) and x 1.6 failed the landing 0.515 / 0.576 | 58ae2906 |
+| CML | drawn | 14.23 | PASS: handling 0.302; every grown run (12.7 g) failed the gate, a loose second body | 687bb146 |
+| T1 | drawn | 6.10 | PASS: handling 0.481; grown (6.05 to 6.13) failed handling 1.33 at RC-T1's middle | 687bb146 |
+| NA | drawn (split) | 5.07 | PASS with Spark's waiver: hit 1.031, handling 0.947, landing 0.409, pull-out 0.454 | 58ae2906 |
+| B1 | none | 13.73 | FAIL (rerun, every case): x 1.6 handling 1.177 at B1-T2's middle, landing 0.899; x 2.5 (17.03) handling 1.030, landing 0.524, mirror gate | b6edc27d |
+| B2 | grown x 2.5, every case | 10.66 -> 12.23 | PASS (rerun): handling 0.679, landing 0.128, hit 0.070, landing v1 37.0 cm; x 1.6 handling 1.657 | 1682be89 |
+| B7 | grown x 1.0, every case | 22.51 -> 22.12 | PASS (rerun): handling 0.594, landing 0.407, 30 cm landing u 0.787 (B7's own 0.755), landing v1 37.1 cm, no thin wall; x 1.6 passes at 23.99 | 356f9245 |
+| T0 | none | 5.25 | FAIL: handling 1.79 / 1.79 / 1.71 at T7-T0's middle; drawn 1.662 | 03426a5b |
+| T2 | none | 4.89 | FAIL: every run stopped early at 3.43; drawn handling 3.677 at RC-T2's middle | 589a56e6 |
+| T3 | none | 5.90 | FAIL (rerun, every case): handling 1.317 / 1.265 (x 1.0 / 1.6) at RC-T3's middle; x 1.6 print gate | 402cd4d2 |
+| RB | none | 2.51 | FAIL (rerun, every case): x 2.5 (2.98) handling 1.237 at RC-RB's middle; x 1.6 made no mesh | 91821393 |
+| S0 | none | 4.04 | FAIL: no room (wholly in the L2's field); drawn handling 1.18 at NA-S0's middle | 306307e5 |
+
+Every pick also passes the solid gate and the 2.0 wall on its print file and its mirror (the drawn ones checked on their setups'
+`orig.stl`, M). Twins follow: B6 = B0, CMR = CML, T6 = T1.
+
+**Why the runs failed, and the setup change.** The failing handling cases sit at a long rod's middle (RC-T1, RC-T3, RC-RB, B2-T3,
+T1-B1). Two gaps between the run and its check: (1) the run sees only each family's governing cases picked on the drawn node, and
+B2-T3, T1-B1 and RC-T1 were not among them; (2) the run's grid is 15 % coarser than the check's (T3: RC-T3 read 0.942 in the run,
+1.286 in the check, the same case). So the setup changes, not the criteria: the rerun (GitHub run 47507619063, `duet/gh_runs/overseer_nodes2.json`,
+`node_job.py --all-cases --h-scale 1.0`, run folders `<pass>_a<scale>`) runs T3 (x 1.0, 1.6), B2, B1, RB (x 1.6, 2.5) and B7 (x 1.0,
+1.6) on every case at the check's own grid.
+
+**The rerun (GitHub run 47507619063, 5 Dec).** It took B2 (x 2.5, 12.23 g) and B7 (x 1.0, 22.12 g; its 1.41 mm wall was the coarse grid's). B1, T3 and RB still fail handling at a long rod's middle (B1-T2 1.03, RC-T3 1.27, RC-RB 1.24 at their best) with growth doubled: the rod's socket moment, the same as T0 and T2, so the fix is the rod (deeper sockets, a 6 x 4 tube or a middle node), not more growth. 7 of 13 pass now: B0, B3, CML, T1, NA (waiver), B2, B7; twins B6 = B0, CMR = CML, T6 = T1, B4 = B2. The landing checks read the 0.585 layer rule on every socket (local probe on the job's own build path, 5 Dec, F).
+
+**What in the layout must change (no run fixes these).** T0: 50 N at the middle of T7-T0, the 428 mm front top rod, is 2.7 N m
+(E) at each socket, past what T0's room carries (x 2.5 built 2.12); the rod's T0 / T7 sockets deeper (rod3dL, 13.5, as T0-T1), a
+6 x 4 tube, or a node at its middle. T2: RC-T2 at 3.68 drawn, the same three choices on RC-T2. S0: in the L2's field, so no room;
+its NA-S0 / S0-B0 sockets deeper or full collars on S0 alone (NECK_AT; NA stays as built). None of these is done: each changes the
+frame, which a48e rebuilds, and the first two need Spark's look.
+
 ## Electronics layout and fit coupons (Spark 4 Dec)
 
 Spark, 4 Dec 6:42 PM: "let's lay out the electronics first, because I also want to print a coupon to test fit and let's do the
