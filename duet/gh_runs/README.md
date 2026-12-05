@@ -15,11 +15,16 @@ public, so standard Linux runners are free: 4 cores and 16 GB each, up to 20 job
    ```
 
    `cmd` runs from the repo root on a fresh checkout of the pushed commit, so everything it reads must be committed.
-   `out` is the folder uploaded as the artifact (named `name`), also on a failure or a timeout. `minutes` (≤ 350)
+   `out` is the folder the job commits back onto the branch (one commit, "gh run <name>: results (<state>)"), also on a
+   failure or a timeout; a file over 45 MB is left out and named in `out/gh_too_big.txt`, so write final meshes only. `minutes` (≤ 350)
    stops the command first, so a long run must checkpoint into `out` and be resumed by a second list.
 2. Commit and push the list. `.github/workflows/topo.yml` starts one job per run in every list the push added or changed.
 
 ## Pull results back
 
-`python3 duet/gh_runs/pull.py <list>` lists that branch's latest topo workflow run, each job's state, and unpacks every
-finished artifact into its `out` folder. Check sparingly: a run takes hours, and every check costs Claude usage.
+`python3 duet/gh_runs/pull.py [--branch B]` prints that branch's latest topo workflow run and each job's state, then
+`git pull`s the branch, which brings every finished job's out folder. Artifact downloads are blocked from the cloud boxes,
+so results come back through git only.
+
+No check-ins (Spark 5 Dec: no Claude usage on check-ins): after a push, wait shell-side for the run to finish (one
+background command that asks the GitHub API until the run completes) and read results once, when it has.
