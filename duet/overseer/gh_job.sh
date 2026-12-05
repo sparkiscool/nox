@@ -12,7 +12,8 @@ OUT=duet/overseer/topo_runs/$P/$RUN
 mkdir -p "$OUT"
 echo "gh_job $P $RUN gen x$G time limit $TL s $(date -u +%FT%TZ)"
 python3 -u duet/overseer/topo_run.py "$P" --pass pass5 --gen-scale "$G" --time-limit "$TL" ${TAG:+--tag "$TAG"} "$@"
-echo "topo_run rc $? $(date -u +%FT%TZ)"
+TRC=$?
+echo "topo_run rc $TRC $(date -u +%FT%TZ)"
 if [ -f "$OUT/$P.stl" ]; then
   python3 -u duet/overseer/topo_rate.py "$P" --pass pass5 --h 1.0 --mesh "$OUT/$P.stl" --tag "$RUN" --mem-gb 12 \
     --copy-to "$OUT/rate.json"
@@ -25,3 +26,4 @@ if [ -f "$OUT/${P}_print.stl" ]; then
   echo "solid_check erode 1.0 rc $?" | tee -a "$OUT/solid_print_e10.txt"
 fi
 echo "gh_job done $(date -u +%FT%TZ)"
+exit $TRC       # the engine's own end decides the attempt's state (duet/gh_runs/state.py)
