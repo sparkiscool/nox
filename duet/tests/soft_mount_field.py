@@ -174,6 +174,9 @@ def candidates(drone):
         add("S34", "head", "flyability", 20); add("S35", "full", "flyability", 10, preload=5.0)
         add("S36", "full", "flyability", 10, zeta=0.25); add("S37", "full", "flyability", 10, zeta=0.1)
         add("S38", "full", "flyability", 10, rot_L2=200.0); add("S39", "full", "tpu_flex", 10, zeta=0.5)
+        # the head alone (S24: 51 cm for 8 g, but the camera rides it at 33 Hz): a preload keeps it rigid in flight
+        add("S40", "head", "tpu_flex", 20, preload=5.0); add("S41", "head", "flyability", 20, preload=5.0)
+        add("S42", "head", "tpu_flex", 10, preload=5.0)
     else:
         add("O00", "none")
         for i, k in enumerate((2, 4, 8)):
@@ -192,6 +195,13 @@ def candidates(drone):
         add("O24", "feet", feet_k=15); add("O25", "feet", feet_k=40)
         add("O26", "pack", pack_k=30)
         add("O27", "full", "tpu_flex", 8, feet_k=40); add("O28", "head", "tpu_flex", 16, feet_k=40)
+        # round 2 (after the first screen: a full cut puts the side cameras and the L2 on the cage's mode, 33 to 77 Hz;
+        # a preload keeps them rigid in flight, damping and a stiffer rate move the mode up)
+        add("O29", "full", "flyability", 16, preload=15.0); add("O30", "full", "flyability", 32, preload=15.0)
+        add("O31", "full", "tpu_sleeve", 8, preload=15.0); add("O32", "full", "sorbothane", 32)
+        add("O33", "full", "flyability", 64); add("O34", "lower", "flyability", 16)
+        add("O35", "feet", feet_k=25); add("O36", "full", "flyability", 16, feet_k=40)
+        add("O37", "full", "flyability", 16, preload=15.0, feet_k=40)
     return C
 
 

@@ -3920,6 +3920,1732 @@
    "h_est_cm": 44.8,
    "wall_pass": true,
    "secs": 142.9
+  },
+  {
+   "id": "S17",
+   "place": "full",
+   "type": "tpu_flex",
+   "k": 10,
+   "preload": 5.0,
+   "n_iso": 18,
+   "n_joints": 18,
+   "added_g": 42.0,
+   "mass_g": 810.6,
+   "inside_g": 561.6,
+   "K_dir_N_mm": {
+    "x": 180.0,
+    "y": 180.0,
+    "z": 180.0
+   },
+   "sag_1g_mm": 0.0,
+   "f_rigid_body_hz": {
+    "x": 162.6,
+    "y": 162.6,
+    "z": 162.6
+   },
+   "cg_shift_mm": [
+    -0.89,
+    0.01,
+    0.64
+   ],
+   "drops": [
+    {
+     "case": "tilt20 az180 on UB3-UB1-UB5-UB2-UB4-UB6-UB0",
+     "u": 0.57,
+     "check": "moment_j",
+     "where": "M3-B3",
+     "u100": 0.814,
+     "h_est_cm": 92.4,
+     "clr_min_mm": 12.0,
+     "prop_gap0_mm": 90.5,
+     "prop_gap_min_mm": 85.2,
+     "head_gap0_mm": 128.3,
+     "head_gap_min_mm": 35.1,
+     "iso": {
+      "travel_max_mm": 4.26,
+      "F_max_N": 51.6,
+      "stop": false,
+      "n_stop": 0
+     }
+    },
+    {
+     "case": "tilt30 az180 on UB3-UB1-UB5-UB2-UB4-UB6-UB0",
+     "u": 0.657,
+     "check": "moment_j",
+     "where": "M3-B3",
+     "u100": 0.939,
+     "h_est_cm": 69.5,
+     "clr_min_mm": 12.0,
+     "prop_gap0_mm": 83.9,
+     "prop_gap_min_mm": 78.4,
+     "head_gap0_mm": 162.4,
+     "head_gap_min_mm": 51.7,
+     "iso": {
+      "travel_max_mm": 4.66,
+      "F_max_N": 53.8,
+      "stop": false,
+      "n_stop": 0
+     }
+    },
+    {
+     "case": "one foot UB3 tilt 30",
+     "u": 0.647,
+     "check": "moment_j",
+     "where": "M3-B3",
+     "u100": 0.924,
+     "h_est_cm": 71.7,
+     "clr_min_mm": 12.0,
+     "prop_gap0_mm": 83.9,
+     "prop_gap_min_mm": 78.3,
+     "head_gap0_mm": 162.4,
+     "head_gap_min_mm": 51.2,
+     "iso": {
+      "travel_max_mm": 4.66,
+      "F_max_N": 53.9,
+      "stop": false,
+      "n_stop": 0
+     }
+    },
+    {
+     "case": "flat on UB3-UB1-UB5-UB2-UB4-UB6-UB0",
+     "u": 0.856,
+     "check": "moment_j",
+     "where": "M3-B3",
+     "u100": 1.223,
+     "h_est_cm": 40.9,
+     "clr_min_mm": 12.0,
+     "prop_gap0_mm": 95.9,
+     "prop_gap_min_mm": 86.7,
+     "head_gap0_mm": 49.9,
+     "head_gap_min_mm": 29.6,
+     "iso": {
+      "travel_max_mm": 4.36,
+      "F_max_N": 50.8,
+      "stop": false,
+      "n_stop": 0
+     }
+    }
+   ],
+   "walls": [
+    {
+     "dir": "front",
+     "v": 1.5,
+     "u": 0.71,
+     "check": "moment_j",
+     "where": "M3-B3",
+     "u100": 1.014,
+     "clr_min_mm": 12.0,
+     "prop_gap0_mm": 24.5,
+     "prop_gap_min_mm": 16.4,
+     "head_gap0_mm": 61.2,
+     "head_gap_min_mm": 47.9,
+     "iso": {
+      "travel_max_mm": 2.71,
+      "F_max_N": 33.9,
+      "stop": false,
+      "n_stop": 0
+     }
+    },
+    {
+     "dir": "side",
+     "v": 1.5,
+     "u": 0.447,
+     "check": "moment_i",
+     "where": "R0-CR0",
+     "u100": 0.639,
+     "clr_min_mm": 12.0,
+     "prop_gap0_mm": 18.8,
+     "prop_gap_min_mm": 12.0,
+     "head_gap0_mm": 143.5,
+     "head_gap_min_mm": 132.7,
+     "iso": {
+      "travel_max_mm": 2.45,
+      "F_max_N": 29.5,
+      "stop": false,
+      "n_stop": 0
+     }
+    }
+   ],
+   "vib": {
+    "iso_modes_hz": [],
+    "first_elastic_hz": 51.4,
+    "modes": [
+     {
+      "hz": 51.4,
+      "iso_energy": 0.06
+     },
+     {
+      "hz": 124.8,
+      "iso_energy": 0.004
+     },
+     {
+      "hz": 125.8,
+      "iso_energy": 0.021
+     },
+     {
+      "hz": 127.7,
+      "iso_energy": 0.0
+     },
+     {
+      "hz": 128.1,
+      "iso_energy": 0.0
+     },
+     {
+      "hz": 128.2,
+      "iso_energy": 0.0
+     },
+     {
+      "hz": 128.2,
+      "iso_energy": 0.0
+     },
+     {
+      "hz": 128.2,
+      "iso_energy": 0.0
+     },
+     {
+      "hz": 128.3,
+      "iso_energy": 0.0
+     },
+     {
+      "hz": 128.3,
+      "iso_energy": 0.0
+     }
+    ],
+    "core_mode_hz": 13494.1,
+    "sensors": [
+     {
+      "name": "FC",
+      "hz": 13494.1,
+      "ok": true
+     },
+     {
+      "name": "camera",
+      "hz": 155.6,
+      "ok": true
+     }
+    ]
+   },
+   "u_worst": 0.856,
+   "u100_worst": 1.223,
+   "h_est_cm": 40.9,
+   "wall_pass": true,
+   "secs": 1111.5
+  },
+  {
+   "id": "S18",
+   "place": "full",
+   "type": "tpu_flex",
+   "k": 10,
+   "preload": 10.0,
+   "n_iso": 18,
+   "n_joints": 18,
+   "added_g": 42.0,
+   "mass_g": 810.6,
+   "inside_g": 561.6,
+   "K_dir_N_mm": {
+    "x": 180.0,
+    "y": 180.0,
+    "z": 180.0
+   },
+   "sag_1g_mm": 0.0,
+   "f_rigid_body_hz": {
+    "x": 162.6,
+    "y": 162.6,
+    "z": 162.6
+   },
+   "cg_shift_mm": [
+    -0.89,
+    0.01,
+    0.64
+   ],
+   "drops": [
+    {
+     "case": "tilt20 az180 on UB3-UB1-UB5-UB2-UB4-UB6-UB0",
+     "u": 0.652,
+     "check": "moment_j",
+     "where": "M3-B3",
+     "u100": 0.931,
+     "h_est_cm": 70.6,
+     "clr_min_mm": 12.0,
+     "prop_gap0_mm": 90.5,
+     "prop_gap_min_mm": 85.9,
+     "head_gap0_mm": 128.3,
+     "head_gap_min_mm": 35.4,
+     "iso": {
+      "travel_max_mm": 3.73,
+      "F_max_N": 51.6,
+      "stop": false,
+      "n_stop": 0
+     }
+    },
+    {
+     "case": "tilt30 az180 on UB3-UB1-UB5-UB2-UB4-UB6-UB0",
+     "u": 0.686,
+     "check": "moment_j",
+     "where": "M3-B3",
+     "u100": 0.98,
+     "h_est_cm": 63.7,
+     "clr_min_mm": 12.0,
+     "prop_gap0_mm": 83.9,
+     "prop_gap_min_mm": 79.0,
+     "head_gap0_mm": 162.4,
+     "head_gap_min_mm": 48.1,
+     "iso": {
+      "travel_max_mm": 4.06,
+      "F_max_N": 53.9,
+      "stop": false,
+      "n_stop": 0
+     }
+    },
+    {
+     "case": "one foot UB3 tilt 30",
+     "u": 0.691,
+     "check": "moment_j",
+     "where": "M3-B3",
+     "u100": 0.988,
+     "h_est_cm": 62.8,
+     "clr_min_mm": 12.0,
+     "prop_gap0_mm": 83.9,
+     "prop_gap_min_mm": 79.0,
+     "head_gap0_mm": 162.4,
+     "head_gap_min_mm": 48.4,
+     "iso": {
+      "travel_max_mm": 4.06,
+      "F_max_N": 53.9,
+      "stop": false,
+      "n_stop": 0
+     }
+    },
+    {
+     "case": "flat on UB3-UB1-UB5-UB2-UB4-UB6-UB0",
+     "u": 0.861,
+     "check": "moment_j",
+     "where": "M3-B3",
+     "u100": 1.229,
+     "h_est_cm": 40.5,
+     "clr_min_mm": 12.0,
+     "prop_gap0_mm": 95.9,
+     "prop_gap_min_mm": 87.3,
+     "head_gap0_mm": 49.9,
+     "head_gap_min_mm": 30.4,
+     "iso": {
+      "travel_max_mm": 3.9,
+      "F_max_N": 51.3,
+      "stop": false,
+      "n_stop": 0
+     }
+    }
+   ],
+   "walls": [
+    {
+     "dir": "front",
+     "v": 1.5,
+     "u": 0.756,
+     "check": "moment_j",
+     "where": "M3-B3",
+     "u100": 1.08,
+     "clr_min_mm": 12.0,
+     "prop_gap0_mm": 24.5,
+     "prop_gap_min_mm": 16.6,
+     "head_gap0_mm": 61.2,
+     "head_gap_min_mm": 48.3,
+     "iso": {
+      "travel_max_mm": 2.47,
+      "F_max_N": 37.3,
+      "stop": false,
+      "n_stop": 0
+     }
+    },
+    {
+     "dir": "side",
+     "v": 1.5,
+     "u": 0.454,
+     "check": "moment_j",
+     "where": "M3-B3",
+     "u100": 0.648,
+     "clr_min_mm": 12.0,
+     "prop_gap0_mm": 18.8,
+     "prop_gap_min_mm": 12.0,
+     "head_gap0_mm": 143.5,
+     "head_gap_min_mm": 133.7,
+     "iso": {
+      "travel_max_mm": 2.27,
+      "F_max_N": 32.7,
+      "stop": false,
+      "n_stop": 0
+     }
+    }
+   ],
+   "vib": {
+    "iso_modes_hz": [],
+    "first_elastic_hz": 51.4,
+    "modes": [
+     {
+      "hz": 51.4,
+      "iso_energy": 0.06
+     },
+     {
+      "hz": 124.8,
+      "iso_energy": 0.004
+     },
+     {
+      "hz": 125.8,
+      "iso_energy": 0.021
+     },
+     {
+      "hz": 127.7,
+      "iso_energy": 0.0
+     },
+     {
+      "hz": 128.1,
+      "iso_energy": 0.0
+     },
+     {
+      "hz": 128.2,
+      "iso_energy": 0.0
+     },
+     {
+      "hz": 128.2,
+      "iso_energy": 0.0
+     },
+     {
+      "hz": 128.2,
+      "iso_energy": 0.0
+     },
+     {
+      "hz": 128.3,
+      "iso_energy": 0.0
+     },
+     {
+      "hz": 128.3,
+      "iso_energy": 0.0
+     }
+    ],
+    "core_mode_hz": 13494.1,
+    "sensors": [
+     {
+      "name": "FC",
+      "hz": 13494.1,
+      "ok": true
+     },
+     {
+      "name": "camera",
+      "hz": 155.6,
+      "ok": true
+     }
+    ]
+   },
+   "u_worst": 0.861,
+   "u100_worst": 1.229,
+   "h_est_cm": 40.5,
+   "wall_pass": true,
+   "secs": 818.6
+  },
+  {
+   "id": "S19",
+   "place": "full",
+   "type": "tpu_flex",
+   "k": 4,
+   "stage": 8.0,
+   "k2": 20,
+   "n_iso": 18,
+   "n_joints": 18,
+   "added_g": 42.0,
+   "mass_g": 810.6,
+   "inside_g": 561.6,
+   "K_dir_N_mm": {
+    "x": 72.0,
+    "y": 72.0,
+    "z": 72.0
+   },
+   "sag_1g_mm": 0.077,
+   "f_rigid_body_hz": {
+    "x": 102.8,
+    "y": 102.8,
+    "z": 102.8
+   },
+   "cg_shift_mm": [
+    -0.89,
+    0.01,
+    0.64
+   ],
+   "drops": [
+    {
+     "case": "tilt20 az180 on UB3-UB1-UB5-UB2-UB4-UB6-UB0",
+     "u": 0.942,
+     "check": "moment_j",
+     "where": "M3-B3",
+     "u100": 1.345,
+     "h_est_cm": 33.8,
+     "clr_min_mm": 12.0,
+     "prop_gap0_mm": 90.5,
+     "prop_gap_min_mm": 83.3,
+     "head_gap0_mm": 128.3,
+     "head_gap_min_mm": 38.1,
+     "iso": {
+      "travel_max_mm": 4.06,
+      "F_max_N": 49.8,
+      "stop": false,
+      "n_stop": 0
+     }
+    },
+    {
+     "case": "tilt30 az180 on UB3-UB1-UB5-UB2-UB4-UB6-UB0",
+     "u": 0.826,
+     "check": "moment_j",
+     "where": "M3-B3",
+     "u100": 1.18,
+     "h_est_cm": 44.0,
+     "clr_min_mm": 12.0,
+     "prop_gap0_mm": 83.9,
+     "prop_gap_min_mm": 76.7,
+     "head_gap0_mm": 162.4,
+     "head_gap_min_mm": 63.3,
+     "iso": {
+      "travel_max_mm": 5.03,
+      "F_max_N": 68.9,
+      "stop": false,
+      "n_stop": 0
+     }
+    },
+    {
+     "case": "one foot UB3 tilt 30",
+     "u": 0.743,
+     "check": "moment_j",
+     "where": "M3-B3",
+     "u100": 1.061,
+     "h_est_cm": 54.4,
+     "clr_min_mm": 12.0,
+     "prop_gap0_mm": 83.9,
+     "prop_gap_min_mm": 76.6,
+     "head_gap0_mm": 162.4,
+     "head_gap_min_mm": 62.8,
+     "iso": {
+      "travel_max_mm": 4.96,
+      "F_max_N": 67.4,
+      "stop": false,
+      "n_stop": 0
+     }
+    },
+    {
+     "case": "flat on UB3-UB1-UB5-UB2-UB4-UB6-UB0",
+     "u": 0.823,
+     "check": "moment_i",
+     "where": "R0-M1",
+     "u100": 1.176,
+     "h_est_cm": 44.3,
+     "clr_min_mm": 12.0,
+     "prop_gap0_mm": 95.9,
+     "prop_gap_min_mm": 85.0,
+     "head_gap0_mm": 49.9,
+     "head_gap_min_mm": 27.8,
+     "iso": {
+      "travel_max_mm": 4.64,
+      "F_max_N": 61.2,
+      "stop": false,
+      "n_stop": 0
+     }
+    }
+   ],
+   "walls": [
+    {
+     "dir": "front",
+     "v": 1.5,
+     "u": 0.656,
+     "check": "moment_j",
+     "where": "M3-B3",
+     "u100": 0.938,
+     "clr_min_mm": 12.0,
+     "prop_gap0_mm": 24.5,
+     "prop_gap_min_mm": 14.7,
+     "head_gap0_mm": 61.2,
+     "head_gap_min_mm": 46.3,
+     "iso": {
+      "travel_max_mm": 3.61,
+      "F_max_N": 40.9,
+      "stop": false,
+      "n_stop": 0
+     }
+    },
+    {
+     "dir": "side",
+     "v": 1.5,
+     "u": 0.49,
+     "check": "moment_i",
+     "where": "R0-CR0",
+     "u100": 0.701,
+     "clr_min_mm": 12.0,
+     "prop_gap0_mm": 18.8,
+     "prop_gap_min_mm": 11.1,
+     "head_gap0_mm": 143.5,
+     "head_gap_min_mm": 130.8,
+     "iso": {
+      "travel_max_mm": 3.23,
+      "F_max_N": 32.6,
+      "stop": false,
+      "n_stop": 0
+     }
+    }
+   ],
+   "vib": {
+    "iso_modes_hz": [
+     32.6,
+     48.2,
+     48.7,
+     56.2,
+     61.7,
+     72.4,
+     76.1,
+     80.0
+    ],
+    "first_elastic_hz": 32.6,
+    "modes": [
+     {
+      "hz": 32.6,
+      "iso_energy": 0.35
+     },
+     {
+      "hz": 47.3,
+      "iso_energy": 0.28
+     },
+     {
+      "hz": 48.2,
+      "iso_energy": 0.523
+     },
+     {
+      "hz": 48.7,
+      "iso_energy": 0.449
+     },
+     {
+      "hz": 56.2,
+      "iso_energy": 0.438
+     },
+     {
+      "hz": 61.7,
+      "iso_energy": 0.359
+     },
+     {
+      "hz": 72.4,
+      "iso_energy": 0.472
+     },
+     {
+      "hz": 76.1,
+      "iso_energy": 0.646
+     },
+     {
+      "hz": 80.0,
+      "iso_energy": 0.486
+     },
+     {
+      "hz": 80.8,
+      "iso_energy": 0.442
+     }
+    ],
+    "core_mode_hz": 148.1,
+    "sensors": [
+     {
+      "name": "FC",
+      "hz": 148.1,
+      "ok": true
+     },
+     {
+      "name": "camera",
+      "hz": 155.6,
+      "ok": true
+     }
+    ]
+   },
+   "u_worst": 0.942,
+   "u100_worst": 1.345,
+   "h_est_cm": 33.8,
+   "wall_pass": true,
+   "secs": 124.9
+  },
+  {
+   "id": "S20",
+   "place": "full",
+   "type": "tpu_flex",
+   "k": 10,
+   "stroke": [
+    3.0,
+    3.0
+   ],
+   "n_iso": 18,
+   "n_joints": 18,
+   "added_g": 42.0,
+   "mass_g": 810.6,
+   "inside_g": 561.6,
+   "K_dir_N_mm": {
+    "x": 180.0,
+    "y": 180.0,
+    "z": 180.0
+   },
+   "sag_1g_mm": 0.031,
+   "f_rigid_body_hz": {
+    "x": 162.6,
+    "y": 162.6,
+    "z": 162.6
+   },
+   "cg_shift_mm": [
+    -0.89,
+    0.01,
+    0.64
+   ],
+   "drops": [
+    {
+     "case": "tilt20 az180 on UB3-UB1-UB5-UB2-UB4-UB6-UB0",
+     "u": 0.593,
+     "check": "moment_j",
+     "where": "M3-B3",
+     "u100": 0.847,
+     "h_est_cm": 85.4,
+     "clr_min_mm": 12.0,
+     "prop_gap0_mm": 90.5,
+     "prop_gap_min_mm": 84.3,
+     "head_gap0_mm": 128.3,
+     "head_gap_min_mm": 34.6,
+     "iso": {
+      "travel_max_mm": 3.0,
+      "F_max_N": 167.6,
+      "stop": true,
+      "n_stop": 3
+     }
+    },
+    {
+     "case": "tilt30 az180 on UB3-UB1-UB5-UB2-UB4-UB6-UB0",
+     "u": 0.606,
+     "check": "moment_j",
+     "where": "M3-B3",
+     "u100": 0.865,
+     "h_est_cm": 81.7,
+     "clr_min_mm": 12.0,
+     "prop_gap0_mm": 83.9,
+     "prop_gap_min_mm": 77.5,
+     "head_gap0_mm": 162.4,
+     "head_gap_min_mm": 58.4,
+     "iso": {
+      "travel_max_mm": 3.0,
+      "F_max_N": 614.2,
+      "stop": true,
+      "n_stop": 2
+     }
+    },
+    {
+     "case": "one foot UB3 tilt 30",
+     "u": 0.627,
+     "check": "moment_j",
+     "where": "M3-B3",
+     "u100": 0.896,
+     "h_est_cm": 76.3,
+     "clr_min_mm": 12.0,
+     "prop_gap0_mm": 83.9,
+     "prop_gap_min_mm": 77.5,
+     "head_gap0_mm": 162.4,
+     "head_gap_min_mm": 58.1,
+     "iso": {
+      "travel_max_mm": 3.0,
+      "F_max_N": 1321.7,
+      "stop": true,
+      "n_stop": 2
+     }
+    },
+    {
+     "case": "flat on UB3-UB1-UB5-UB2-UB4-UB6-UB0",
+     "u": 0.876,
+     "check": "moment_i",
+     "where": "R0-M1",
+     "u100": 1.252,
+     "h_est_cm": 39.1,
+     "clr_min_mm": 12.0,
+     "prop_gap0_mm": 95.9,
+     "prop_gap_min_mm": 86.2,
+     "head_gap0_mm": 49.9,
+     "head_gap_min_mm": 29.6,
+     "iso": {
+      "travel_max_mm": 3.0,
+      "F_max_N": 451.3,
+      "stop": true,
+      "n_stop": 1
+     }
+    }
+   ],
+   "walls": [
+    {
+     "dir": "front",
+     "v": 1.5,
+     "u": 0.675,
+     "check": "moment_j",
+     "where": "M3-B3",
+     "u100": 0.965,
+     "clr_min_mm": 12.0,
+     "prop_gap0_mm": 24.5,
+     "prop_gap_min_mm": 15.6,
+     "head_gap0_mm": 61.2,
+     "head_gap_min_mm": 47.2,
+     "iso": {
+      "travel_max_mm": 3.0,
+      "F_max_N": 115.1,
+      "stop": true,
+      "n_stop": 1
+     }
+    },
+    {
+     "dir": "side",
+     "v": 1.5,
+     "u": 0.447,
+     "check": "moment_i",
+     "where": "R0-CR0",
+     "u100": 0.639,
+     "clr_min_mm": 12.0,
+     "prop_gap0_mm": 18.8,
+     "prop_gap_min_mm": 12.0,
+     "head_gap0_mm": 143.5,
+     "head_gap_min_mm": 131.8,
+     "iso": {
+      "travel_max_mm": 2.74,
+      "F_max_N": 27.4,
+      "stop": false,
+      "n_stop": 0
+     }
+    }
+   ],
+   "vib": {
+    "iso_modes_hz": [
+     57.0,
+     63.4,
+     70.4,
+     71.8,
+     92.6,
+     101.4,
+     101.5,
+     104.1
+    ],
+    "first_elastic_hz": 37.6,
+    "modes": [
+     {
+      "hz": 37.6,
+      "iso_energy": 0.28
+     },
+     {
+      "hz": 52.6,
+      "iso_energy": 0.194
+     },
+     {
+      "hz": 57.0,
+      "iso_energy": 0.31
+     },
+     {
+      "hz": 63.4,
+      "iso_energy": 0.626
+     },
+     {
+      "hz": 70.4,
+      "iso_energy": 0.542
+     },
+     {
+      "hz": 71.8,
+      "iso_energy": 0.341
+     },
+     {
+      "hz": 92.6,
+      "iso_energy": 0.572
+     },
+     {
+      "hz": 101.4,
+      "iso_energy": 0.521
+     },
+     {
+      "hz": 101.5,
+      "iso_energy": 0.572
+     },
+     {
+      "hz": 104.1,
+      "iso_energy": 0.654
+     }
+    ],
+    "core_mode_hz": 157.4,
+    "sensors": [
+     {
+      "name": "FC",
+      "hz": 157.4,
+      "ok": true
+     },
+     {
+      "name": "camera",
+      "hz": 155.6,
+      "ok": true
+     }
+    ]
+   },
+   "u_worst": 0.876,
+   "u100_worst": 1.252,
+   "h_est_cm": 39.1,
+   "wall_pass": true,
+   "secs": 127.1
+  },
+  {
+   "id": "S21",
+   "place": "full",
+   "type": "tpu_flex",
+   "k": 10,
+   "stroke": [
+    9.0,
+    9.0
+   ],
+   "n_iso": 18,
+   "n_joints": 18,
+   "added_g": 42.0,
+   "mass_g": 810.6,
+   "inside_g": 561.6,
+   "K_dir_N_mm": {
+    "x": 180.0,
+    "y": 180.0,
+    "z": 180.0
+   },
+   "sag_1g_mm": 0.031,
+   "f_rigid_body_hz": {
+    "x": 162.6,
+    "y": 162.6,
+    "z": 162.6
+   },
+   "cg_shift_mm": [
+    -0.89,
+    0.01,
+    0.64
+   ],
+   "drops": [
+    {
+     "case": "tilt20 az180 on UB3-UB1-UB5-UB2-UB4-UB6-UB0",
+     "u": 0.77,
+     "check": "moment_j",
+     "where": "M3-B3",
+     "u100": 1.1,
+     "h_est_cm": 50.6,
+     "clr_min_mm": 12.0,
+     "prop_gap0_mm": 90.5,
+     "prop_gap_min_mm": 84.3,
+     "head_gap0_mm": 128.3,
+     "head_gap_min_mm": 35.1,
+     "iso": {
+      "travel_max_mm": 4.58,
+      "F_max_N": 47.1,
+      "stop": false,
+      "n_stop": 0
+     }
+    },
+    {
+     "case": "tilt30 az180 on UB3-UB1-UB5-UB2-UB4-UB6-UB0",
+     "u": 0.65,
+     "check": "moment_j",
+     "where": "M3-B3",
+     "u100": 0.928,
+     "h_est_cm": 71.1,
+     "clr_min_mm": 12.0,
+     "prop_gap0_mm": 83.9,
+     "prop_gap_min_mm": 77.5,
+     "head_gap0_mm": 162.4,
+     "head_gap_min_mm": 55.1,
+     "iso": {
+      "travel_max_mm": 5.38,
+      "F_max_N": 54.9,
+      "stop": false,
+      "n_stop": 0
+     }
+    },
+    {
+     "case": "one foot UB3 tilt 30",
+     "u": 0.636,
+     "check": "moment_j",
+     "where": "M3-B3",
+     "u100": 0.908,
+     "h_est_cm": 74.3,
+     "clr_min_mm": 12.0,
+     "prop_gap0_mm": 83.9,
+     "prop_gap_min_mm": 77.5,
+     "head_gap0_mm": 162.4,
+     "head_gap_min_mm": 56.0,
+     "iso": {
+      "travel_max_mm": 5.33,
+      "F_max_N": 54.4,
+      "stop": false,
+      "n_stop": 0
+     }
+    },
+    {
+     "case": "flat on UB3-UB1-UB5-UB2-UB4-UB6-UB0",
+     "u": 0.847,
+     "check": "moment_j",
+     "where": "M3-B3",
+     "u100": 1.209,
+     "h_est_cm": 41.9,
+     "clr_min_mm": 12.0,
+     "prop_gap0_mm": 95.9,
+     "prop_gap_min_mm": 86.1,
+     "head_gap0_mm": 49.9,
+     "head_gap_min_mm": 29.1,
+     "iso": {
+      "travel_max_mm": 4.67,
+      "F_max_N": 48.2,
+      "stop": false,
+      "n_stop": 0
+     }
+    }
+   ],
+   "walls": [
+    {
+     "dir": "front",
+     "v": 1.5,
+     "u": 0.679,
+     "check": "moment_j",
+     "where": "M3-B3",
+     "u100": 0.97,
+     "clr_min_mm": 12.0,
+     "prop_gap0_mm": 24.5,
+     "prop_gap_min_mm": 15.6,
+     "head_gap0_mm": 61.2,
+     "head_gap_min_mm": 47.2,
+     "iso": {
+      "travel_max_mm": 3.07,
+      "F_max_N": 32.6,
+      "stop": false,
+      "n_stop": 0
+     }
+    },
+    {
+     "dir": "side",
+     "v": 1.5,
+     "u": 0.447,
+     "check": "moment_i",
+     "where": "R0-CR0",
+     "u100": 0.639,
+     "clr_min_mm": 12.0,
+     "prop_gap0_mm": 18.8,
+     "prop_gap_min_mm": 12.0,
+     "head_gap0_mm": 143.5,
+     "head_gap_min_mm": 131.8,
+     "iso": {
+      "travel_max_mm": 2.74,
+      "F_max_N": 27.4,
+      "stop": false,
+      "n_stop": 0
+     }
+    }
+   ],
+   "vib": {
+    "iso_modes_hz": [
+     57.0,
+     63.4,
+     70.4,
+     71.8,
+     92.6,
+     101.4,
+     101.5,
+     104.1
+    ],
+    "first_elastic_hz": 37.6,
+    "modes": [
+     {
+      "hz": 37.6,
+      "iso_energy": 0.28
+     },
+     {
+      "hz": 52.6,
+      "iso_energy": 0.194
+     },
+     {
+      "hz": 57.0,
+      "iso_energy": 0.31
+     },
+     {
+      "hz": 63.4,
+      "iso_energy": 0.626
+     },
+     {
+      "hz": 70.4,
+      "iso_energy": 0.542
+     },
+     {
+      "hz": 71.8,
+      "iso_energy": 0.341
+     },
+     {
+      "hz": 92.6,
+      "iso_energy": 0.572
+     },
+     {
+      "hz": 101.4,
+      "iso_energy": 0.521
+     },
+     {
+      "hz": 101.5,
+      "iso_energy": 0.572
+     },
+     {
+      "hz": 104.1,
+      "iso_energy": 0.654
+     }
+    ],
+    "core_mode_hz": 157.4,
+    "sensors": [
+     {
+      "name": "FC",
+      "hz": 157.4,
+      "ok": true
+     },
+     {
+      "name": "camera",
+      "hz": 155.6,
+      "ok": true
+     }
+    ]
+   },
+   "u_worst": 0.847,
+   "u100_worst": 1.209,
+   "h_est_cm": 41.8,
+   "wall_pass": true,
+   "secs": 135.0
+  },
+  {
+   "id": "S22",
+   "place": "pods",
+   "type": "tpu_flex",
+   "k": 10,
+   "n_iso": 12,
+   "n_joints": 12,
+   "added_g": 21.6,
+   "mass_g": 790.2,
+   "inside_g": 561.6,
+   "K_dir_N_mm": {
+    "x": 120.0,
+    "y": 120.0,
+    "z": 120.0
+   },
+   "sag_1g_mm": 0.046,
+   "f_rigid_body_hz": {
+    "x": 136.8,
+    "y": 136.8,
+    "z": 136.8
+   },
+   "cg_shift_mm": [
+    0.0,
+    0.0,
+    0.38
+   ],
+   "drops": [
+    {
+     "case": "tilt20 az180 on UB3-UB1-UB5-UB2-UB4-UB6-UB0",
+     "u": 0.562,
+     "check": "moment_i",
+     "where": "R0-M7",
+     "u100": 0.802,
+     "h_est_cm": 95.1,
+     "clr_min_mm": 12.0,
+     "prop_gap0_mm": 90.5,
+     "prop_gap_min_mm": 82.5,
+     "head_gap0_mm": 128.3,
+     "head_gap_min_mm": 46.7,
+     "iso": {
+      "travel_max_mm": 2.35,
+      "F_max_N": 23.8,
+      "stop": false,
+      "n_stop": 0
+     }
+    },
+    {
+     "case": "tilt30 az180 on UB3-UB1-UB5-UB2-UB4-UB6-UB0",
+     "u": 0.412,
+     "check": "moment_j",
+     "where": "T4-B4",
+     "u100": 0.588,
+     "h_est_cm": 176.8,
+     "clr_min_mm": 12.0,
+     "prop_gap0_mm": 83.9,
+     "prop_gap_min_mm": 75.3,
+     "head_gap0_mm": 162.4,
+     "head_gap_min_mm": 60.7,
+     "iso": {
+      "travel_max_mm": 2.14,
+      "F_max_N": 21.8,
+      "stop": false,
+      "n_stop": 0
+     }
+    },
+    {
+     "case": "one foot UB3 tilt 30",
+     "u": 0.414,
+     "check": "moment_j",
+     "where": "T4-B4",
+     "u100": 0.591,
+     "h_est_cm": 175.2,
+     "clr_min_mm": 12.0,
+     "prop_gap0_mm": 83.9,
+     "prop_gap_min_mm": 75.3,
+     "head_gap0_mm": 162.4,
+     "head_gap_min_mm": 60.8,
+     "iso": {
+      "travel_max_mm": 2.14,
+      "F_max_N": 21.8,
+      "stop": false,
+      "n_stop": 0
+     }
+    },
+    {
+     "case": "flat on UB3-UB1-UB5-UB2-UB4-UB6-UB0",
+     "u": 0.928,
+     "check": "moment_i",
+     "where": "CH-HB",
+     "u100": 1.326,
+     "h_est_cm": 34.8,
+     "clr_min_mm": 12.0,
+     "prop_gap0_mm": 95.9,
+     "prop_gap_min_mm": 87.7,
+     "head_gap0_mm": 49.9,
+     "head_gap_min_mm": 36.1,
+     "iso": {
+      "travel_max_mm": 3.6,
+      "F_max_N": 36.1,
+      "stop": false,
+      "n_stop": 0
+     }
+    }
+   ],
+   "walls": [
+    {
+     "dir": "front",
+     "v": 1.5,
+     "u": 0.289,
+     "check": "moment_i",
+     "where": "CH-HB",
+     "u100": 0.412,
+     "clr_min_mm": 12.0,
+     "prop_gap0_mm": 24.5,
+     "prop_gap_min_mm": 15.2,
+     "head_gap0_mm": 61.2,
+     "head_gap_min_mm": 50.2,
+     "iso": {
+      "travel_max_mm": 2.08,
+      "F_max_N": 21.0,
+      "stop": false,
+      "n_stop": 0
+     }
+    },
+    {
+     "dir": "side",
+     "v": 1.5,
+     "u": 1.071,
+     "check": "moment_j",
+     "where": "R0-CR0",
+     "u100": 1.529,
+     "clr_min_mm": 12.0,
+     "prop_gap0_mm": 18.8,
+     "prop_gap_min_mm": 12.3,
+     "head_gap0_mm": 143.5,
+     "head_gap_min_mm": 135.2,
+     "iso": {
+      "travel_max_mm": 1.51,
+      "F_max_N": 15.1,
+      "stop": false,
+      "n_stop": 0
+     }
+    }
+   ],
+   "vib": {
+    "iso_modes_hz": [
+     103.2,
+     109.0,
+     109.4,
+     113.4,
+     126.0,
+     126.8,
+     127.0,
+     127.1
+    ],
+    "first_elastic_hz": 73.9,
+    "modes": [
+     {
+      "hz": 73.9,
+      "iso_energy": 0.097
+     },
+     {
+      "hz": 85.3,
+      "iso_energy": 0.275
+     },
+     {
+      "hz": 87.8,
+      "iso_energy": 0.262
+     },
+     {
+      "hz": 103.2,
+      "iso_energy": 0.628
+     },
+     {
+      "hz": 109.0,
+      "iso_energy": 0.543
+     },
+     {
+      "hz": 109.4,
+      "iso_energy": 0.615
+     },
+     {
+      "hz": 113.4,
+      "iso_energy": 0.565
+     },
+     {
+      "hz": 117.8,
+      "iso_energy": 0.134
+     },
+     {
+      "hz": 126.0,
+      "iso_energy": 0.613
+     },
+     {
+      "hz": 126.8,
+      "iso_energy": 0.392
+     }
+    ],
+    "core_mode_hz": 399.4,
+    "sensors": [
+     {
+      "name": "FC",
+      "hz": 399.4,
+      "ok": true
+     },
+     {
+      "name": "camera",
+      "hz": 155.6,
+      "ok": true
+     }
+    ]
+   },
+   "u_worst": 0.928,
+   "u100_worst": 1.326,
+   "h_est_cm": 34.8,
+   "wall_pass": false,
+   "secs": 124.4
+  },
+  {
+   "id": "S23",
+   "place": "ties",
+   "type": "tpu_flex",
+   "k": 10,
+   "n_iso": 6,
+   "n_joints": 6,
+   "added_g": 20.4,
+   "mass_g": 789.0,
+   "inside_g": 561.6,
+   "K_dir_N_mm": {
+    "x": 60.0,
+    "y": 60.0,
+    "z": 60.0
+   },
+   "sag_1g_mm": 0.092,
+   "f_rigid_body_hz": {
+    "x": 96.9,
+    "y": 96.9,
+    "z": 96.9
+   },
+   "cg_shift_mm": [
+    -0.92,
+    0.0,
+    0.27
+   ],
+   "drops": [
+    {
+     "case": "tilt20 az180 on UB3-UB1-UB5-UB2-UB4-UB6-UB0",
+     "u": 0.671,
+     "check": "moment_i",
+     "where": "P2-CS2",
+     "u100": 0.958,
+     "h_est_cm": 66.7,
+     "clr_min_mm": 12.0,
+     "prop_gap0_mm": 90.5,
+     "prop_gap_min_mm": 87.2,
+     "head_gap0_mm": 128.3,
+     "head_gap_min_mm": 40.7,
+     "iso": {
+      "travel_max_mm": 4.74,
+      "F_max_N": 49.4,
+      "stop": false,
+      "n_stop": 0
+     }
+    },
+    {
+     "case": "tilt30 az180 on UB3-UB1-UB5-UB2-UB4-UB6-UB0",
+     "u": 0.757,
+     "check": "moment_i",
+     "where": "P2-CS2",
+     "u100": 1.082,
+     "h_est_cm": 52.3,
+     "clr_min_mm": 12.0,
+     "prop_gap0_mm": 83.9,
+     "prop_gap_min_mm": 80.2,
+     "head_gap0_mm": 162.4,
+     "head_gap_min_mm": 69.3,
+     "iso": {
+      "travel_max_mm": 4.88,
+      "F_max_N": 51.2,
+      "stop": false,
+      "n_stop": 0
+     }
+    },
+    {
+     "case": "one foot UB3 tilt 30",
+     "u": 0.747,
+     "check": "moment_i",
+     "where": "P2-CS2",
+     "u100": 1.068,
+     "h_est_cm": 53.7,
+     "clr_min_mm": 12.0,
+     "prop_gap0_mm": 83.9,
+     "prop_gap_min_mm": 80.3,
+     "head_gap0_mm": 162.4,
+     "head_gap_min_mm": 69.7,
+     "iso": {
+      "travel_max_mm": 4.82,
+      "F_max_N": 50.5,
+      "stop": false,
+      "n_stop": 0
+     }
+    },
+    {
+     "case": "flat on UB3-UB1-UB5-UB2-UB4-UB6-UB0",
+     "u": 0.782,
+     "check": "moment_j",
+     "where": "M3-B3",
+     "u100": 1.117,
+     "h_est_cm": 49.1,
+     "clr_min_mm": 12.0,
+     "prop_gap0_mm": 95.9,
+     "prop_gap_min_mm": 90.1,
+     "head_gap0_mm": 49.9,
+     "head_gap_min_mm": 34.3,
+     "iso": {
+      "travel_max_mm": 3.52,
+      "F_max_N": 38.3,
+      "stop": false,
+      "n_stop": 0
+     }
+    }
+   ],
+   "walls": [
+    {
+     "dir": "front",
+     "v": 1.5,
+     "u": 0.451,
+     "check": "moment_i",
+     "where": "P2-CS2",
+     "u100": 0.644,
+     "clr_min_mm": 12.0,
+     "prop_gap0_mm": 24.5,
+     "prop_gap_min_mm": 16.2,
+     "head_gap0_mm": 61.2,
+     "head_gap_min_mm": 49.9,
+     "iso": {
+      "travel_max_mm": 1.55,
+      "F_max_N": 16.2,
+      "stop": false,
+      "n_stop": 0
+     }
+    },
+    {
+     "dir": "side",
+     "v": 1.5,
+     "u": 0.326,
+     "check": "moment_j",
+     "where": "P1-CS1",
+     "u100": 0.465,
+     "clr_min_mm": 12.0,
+     "prop_gap0_mm": 18.8,
+     "prop_gap_min_mm": 13.2,
+     "head_gap0_mm": 143.5,
+     "head_gap_min_mm": 135.9,
+     "iso": {
+      "travel_max_mm": 2.09,
+      "F_max_N": 21.6,
+      "stop": false,
+      "n_stop": 0
+     }
+    }
+   ],
+   "vib": {
+    "iso_modes_hz": [
+     95.1
+    ],
+    "first_elastic_hz": 46.9,
+    "modes": [
+     {
+      "hz": 46.9,
+      "iso_energy": 0.181
+     },
+     {
+      "hz": 66.8,
+      "iso_energy": 0.161
+     },
+     {
+      "hz": 68.3,
+      "iso_energy": 0.163
+     },
+     {
+      "hz": 95.1,
+      "iso_energy": 0.319
+     },
+     {
+      "hz": 103.4,
+      "iso_energy": 0.188
+     },
+     {
+      "hz": 115.3,
+      "iso_energy": 0.238
+     },
+     {
+      "hz": 127.7,
+      "iso_energy": 0.0
+     },
+     {
+      "hz": 128.2,
+      "iso_energy": 0.0
+     },
+     {
+      "hz": 128.2,
+      "iso_energy": 0.0
+     },
+     {
+      "hz": 128.2,
+      "iso_energy": 0.0
+     }
+    ],
+    "core_mode_hz": 199.9,
+    "sensors": [
+     {
+      "name": "FC",
+      "hz": 199.9,
+      "ok": true
+     },
+     {
+      "name": "camera",
+      "hz": 155.6,
+      "ok": true
+     }
+    ]
+   },
+   "u_worst": 0.782,
+   "u100_worst": 1.117,
+   "h_est_cm": 49.1,
+   "wall_pass": true,
+   "secs": 85.5
+  },
+  {
+   "id": "S24",
+   "place": "head",
+   "type": "tpu_flex",
+   "k": 20,
+   "n_iso": 3,
+   "n_joints": 3,
+   "added_g": 7.8,
+   "mass_g": 776.4,
+   "inside_g": 72.8,
+   "K_dir_N_mm": {
+    "x": 60.0,
+    "y": 60.0,
+    "z": 60.0
+   },
+   "sag_1g_mm": 0.012,
+   "f_rigid_body_hz": {
+    "x": 151.8,
+    "y": 151.8,
+    "z": 151.8
+   },
+   "cg_shift_mm": [
+    1.01,
+    0.0,
+    -0.04
+   ],
+   "drops": [
+    {
+     "case": "tilt20 az180 on UB3-UB1-UB5-UB2-UB4-UB6-UB0",
+     "u": 0.767,
+     "check": "moment_i",
+     "where": "CB0-HL",
+     "u100": 1.095,
+     "h_est_cm": 51.1,
+     "clr_min_mm": 12.0,
+     "prop_gap0_mm": 90.5,
+     "prop_gap_min_mm": 86.1,
+     "head_gap0_mm": 128.3,
+     "head_gap_min_mm": 50.1,
+     "iso": {
+      "travel_max_mm": 5.94,
+      "F_max_N": 118.9,
+      "stop": false,
+      "n_stop": 0
+     }
+    },
+    {
+     "case": "tilt30 az180 on UB3-UB1-UB5-UB2-UB4-UB6-UB0",
+     "u": 0.621,
+     "check": "moment_i",
+     "where": "CB0-HL",
+     "u100": 0.888,
+     "h_est_cm": 77.7,
+     "clr_min_mm": 12.0,
+     "prop_gap0_mm": 83.9,
+     "prop_gap_min_mm": 78.7,
+     "head_gap0_mm": 162.4,
+     "head_gap_min_mm": 62.6,
+     "iso": {
+      "travel_max_mm": 4.87,
+      "F_max_N": 97.5,
+      "stop": false,
+      "n_stop": 0
+     }
+    },
+    {
+     "case": "one foot UB3 tilt 30",
+     "u": 0.648,
+     "check": "moment_i",
+     "where": "CB0-HL",
+     "u100": 0.926,
+     "h_est_cm": 71.4,
+     "clr_min_mm": 12.0,
+     "prop_gap0_mm": 83.9,
+     "prop_gap_min_mm": 78.8,
+     "head_gap0_mm": 162.4,
+     "head_gap_min_mm": 61.3,
+     "iso": {
+      "travel_max_mm": 5.13,
+      "F_max_N": 103.1,
+      "stop": false,
+      "n_stop": 0
+     }
+    },
+    {
+     "case": "flat on UB1-UB5-UB7-UB0-UB6-UB4-UB2-UB3",
+     "u": 0.673,
+     "check": "pullout_j",
+     "where": "R0-CR0",
+     "u100": 0.961,
+     "h_est_cm": 66.2,
+     "clr_min_mm": 12.0,
+     "prop_gap0_mm": 95.9,
+     "prop_gap_min_mm": 90.5,
+     "head_gap0_mm": 49.9,
+     "head_gap_min_mm": 41.8,
+     "iso": {
+      "travel_max_mm": 4.56,
+      "F_max_N": 92.3,
+      "stop": false,
+      "n_stop": 0
+     }
+    }
+   ],
+   "walls": [
+    {
+     "dir": "front",
+     "v": 1.5,
+     "u": 0.33,
+     "check": "pullout_i",
+     "where": "P2-B4",
+     "u100": 0.472,
+     "clr_min_mm": 12.0,
+     "prop_gap0_mm": 24.5,
+     "prop_gap_min_mm": 15.9,
+     "head_gap0_mm": 61.2,
+     "head_gap_min_mm": 51.2,
+     "iso": {
+      "travel_max_mm": 1.59,
+      "F_max_N": 32.6,
+      "stop": false,
+      "n_stop": 0
+     }
+    },
+    {
+     "dir": "side",
+     "v": 1.5,
+     "u": 0.377,
+     "check": "moment_i",
+     "where": "CB3-HR",
+     "u100": 0.539,
+     "clr_min_mm": 12.0,
+     "prop_gap0_mm": 18.8,
+     "prop_gap_min_mm": 13.5,
+     "head_gap0_mm": 143.5,
+     "head_gap_min_mm": 137.1,
+     "iso": {
+      "travel_max_mm": 1.6,
+      "F_max_N": 32.8,
+      "stop": false,
+      "n_stop": 0
+     }
+    }
+   ],
+   "vib": {
+    "iso_modes_hz": [
+     38.2,
+     48.1,
+     113.6
+    ],
+    "first_elastic_hz": 38.2,
+    "modes": [
+     {
+      "hz": 38.2,
+      "iso_energy": 0.868
+     },
+     {
+      "hz": 48.1,
+      "iso_energy": 0.802
+     },
+     {
+      "hz": 113.6,
+      "iso_energy": 0.628
+     },
+     {
+      "hz": 127.5,
+      "iso_energy": 0.0
+     },
+     {
+      "hz": 127.7,
+      "iso_energy": 0.0
+     },
+     {
+      "hz": 128.0,
+      "iso_energy": 0.002
+     },
+     {
+      "hz": 128.2,
+      "iso_energy": 0.0
+     },
+     {
+      "hz": 128.2,
+      "iso_energy": 0.0
+     },
+     {
+      "hz": 128.2,
+      "iso_energy": 0.0
+     },
+     {
+      "hz": 128.3,
+      "iso_energy": 0.0
+     }
+    ],
+    "core_mode_hz": 566.3,
+    "sensors": [
+     {
+      "name": "FC",
+      "hz": 566.3,
+      "ok": true
+     },
+     {
+      "name": "camera",
+      "hz": 32.8,
+      "ok": false
+     }
+    ]
+   },
+   "u_worst": 0.767,
+   "u100_worst": 1.095,
+   "h_est_cm": 51.0,
+   "wall_pass": true,
+   "secs": 75.6
   }
  ]
 }

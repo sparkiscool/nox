@@ -53,15 +53,30 @@ WALLS = [("front", (1, 0, 0)), ("front 45", (1, 1, 0)), ("side", (0, 1, 0)), ("r
 KNOCK_100 = 0.7          # LANDING_MODEL.md: the repeat-landing knock-down for 1e2 to 1e3 hits (E, J. Compos. Sci. 5(3):76)
 
 
+# a drone key "scout+j" / "overseer+j" is that V2 frame with the joint study's pick on (duet/joints/STUDY.md, 4 Dec: the
+# coordinator, run the soft forms on top of it): duet/joints/frames.py apply_pick, nothing else changed
+JPICK = {"scout+j": "scout_brace", "overseer+j": "overseer_through"}
+
+
+def base(drone):
+    return drone.split("+")[0]
+
+
 def load_data(drone):
-    return json.load(open(os.path.join(ROOT, FRAMES[drone][0])))
+    d = json.load(open(os.path.join(ROOT, FRAMES[base(drone)][0])))
+    if drone in JPICK:
+        if ROOT not in sys.path:
+            sys.path.insert(0, ROOT)
+        from duet.joints import frames as JF
+        d = JF.apply_pick(base(drone), d, JPICK[drone])
+    return d
 
 
 def model_of(data, drone):
     """frame.Model with the assembly's prop discs on the model (sm_props: centre, axis, r, half thickness, its pod node)"""
-    M = F.Model(data, layers=True, assembly=os.path.join(ROOT, FRAMES[drone][1]))
-    asm = json.load(open(os.path.join(ROOT, FRAMES[drone][1])))
-    nn = data["node_names"]; pods = [nn.index(p) for p in PODS[drone]]
+    M = F.Model(data, layers=True, assembly=os.path.join(ROOT, FRAMES[base(drone)][1]))
+    asm = json.load(open(os.path.join(ROOT, FRAMES[base(drone)][1])))
+    nn = data["node_names"]; pods = [nn.index(p) for p in PODS[base(drone)]]
     props = []
     for p in asm.get("props") or []:
         c = np.asarray(p["centre"], float)
@@ -76,7 +91,7 @@ def side_nodes(data, drone):
     nn = data["node_names"]; s = set()
     for b in data.get("rigid_bodies") or []:
         s.update(int(i) for i in b["nodes"])
-    for p in PODS[drone]:
+    for p in PODS[base(drone)]:
         s.add(nn.index(p))
     # a node tied only to the stiff side (Scout PACK sits on SEAT through the seat spring) is on it too
     for sp in data.get("springs") or []:
@@ -132,6 +147,8 @@ def iso_spring_fields(p, axis):
     else:
         f.update(k_axial=float(p["k_ax"]), k_lateral=float(p["k_lat"]), stroke_mm=float(p["stroke_ax"]),
                  stroke_lateral_mm=float(p["stroke_lat"]))
+    if p.get("k_stop"):      # a softer end stop (a printed bottoming pad on a leg, N/mm) in place of frame.K_STOP
+        f["k_stop"] = float(p["k_stop"])
     return f
 
 
@@ -267,7 +284,10 @@ class DynIso(LM.Dyn):
         self.Id0 = np.full((ni, 3, S), np.inf); self.If0 = np.zeros((ni, 3, S)); self.Ik = np.zeros((ni, 3, S))
         for q, s in enumerate(sp):
             for a, law in enumerate(s["laws"]):
+                ks = s["data"].get("k_stop")
                 for t, (d0, f0, kk) in enumerate(law.segs):
+                    if ks and kk >= F.K_STOP * 0.99:
+                        kk = float(ks)
                     self.Id0[q, a, t], self.If0[q, a, t], self.Ik[q, a, t] = d0, f0, kk
         # dashpots on the soft rate (the segment past a preload, else the first)
         if ni:
@@ -364,7 +384,13 @@ class DynIso(LM.Dyn):
             E = c + (r * w / nw if nw > 1e-9 else 0.0) + ht * np.sign(a @ dw) * a
             PR.append((ref, E))
         HN = [int(i) for i in (self.full.body_by_name["head"]["nodes"] if "head" in self.full.body_by_name else [])]
-        hist["pgap"] = []; hist["hgap"] = []
+        hist["pgap"] = []; hist["hgap"] = []; hist["vcg"] = []
+        # the centre of mass's speed along the floor normal (mm/ms = m/s, + toward the floor): the rebound
+        rt = np.zeros(nr)
+        for i, c in m.col.items():
+            rt[c:c + 3] = dw
+        Mrt = self.M @ rt; mrt = float(rt @ Mrt)
+        diverged = False
         bump = [q for q, s in enumerate(self.sp) if s["role"] == "bumper"]
         ke0 = 0.5 * vel @ self.M @ vel
         self._cache = {}; self._stats = dict(n_iter=0, n_fact=0, unconverged=0, substeps=0)
@@ -374,6 +400,9 @@ class DynIso(LM.Dyn):
             u, vel, acc, out = self._advance(u, vel, acc, self.dt, rmax, n_g, s0, fext, 0)
             t += self.dt
             f, sd, pen, fn = out
+            if not np.all(np.isfinite(u)) or float(np.max(np.abs(u))) > 400.0:     # the solve ran away: stop and say so
+                diverged = True
+                break
             if it % rec_every == 0:
                 sdf = np.zeros((nsf, 6))
                 if len(self.oth_idx):
@@ -393,13 +422,14 @@ class DynIso(LM.Dyn):
                 hist["t"].append(t); hist["f"].append(f.astype(np.float32)); hist["sd"].append(sdf.astype(np.float32))
                 hist["Fn"].append(float(np.sum(fn)))
                 hist["ke"].append(float(0.5 * vel @ self.M @ vel))
+                hist["vcg"].append(float(Mrt @ vel) / mrt)
                 ul = np.einsum("kai,i->ka", self.G, u)
                 hist["buck"].append(self._buck_sigma(ul, f).astype(np.float32))
                 hist["pen"].append(float(np.max(pen)))
                 hist["Fb"].append(float(np.sum(np.abs(self.springs(sd.astype(float), rmax)[3][bump]))) if bump else 0.0)
         out = {k: np.array(v) for k, v in hist.items()}
         out.update(ke0=ke0, n_iter=self._stats["n_iter"], n_fact=self._stats["n_fact"], unconverged=self._stats["unconverged"],
-                   t_end=t_end, steps=steps, substeps=self._stats["substeps"])
+                   t_end=t_end, steps=steps, substeps=self._stats["substeps"], diverged=diverged)
         return out
 
 
@@ -429,12 +459,64 @@ def make_dyn(model, drone, gravity=True, **kw):
     return DynIso(model, rigid_w1(drone), m_share=m_shares(model, drone), gravity=gravity, dt=kw.pop("dt", 0.05), **kw)
 
 
+_DYN_PEAK0 = LM.dyn_peak
+_THR = {}
+
+
+def through_checks(model, caps):
+    """the joint study's through-bore checks (a rod glued through a node: the net pull over the bore against the bore's glue,
+    duet/joints/study.py Probe) for this model and capacity set; [] when no member carries a through mark"""
+    key = (id(model), round(float(caps.cs["knock"]), 4))
+    if key not in _THR:
+        if not any(m.get("through") for m in model.data["members"]):
+            _THR[key] = []
+        else:
+            if ROOT not in sys.path:
+                sys.path.insert(0, ROOT)
+            from duet.joints import study as ST
+            _THR[key] = ST.Probe(model, dict(name="soft mount", caps={"knock": float(caps.cs["knock"])})).through
+    return _THR[key]
+
+
+def dyn_peak_thr(model, hist, caps):
+    """landing_model.dyn_peak plus the through-bore glue (landing_model alone does not see a rod through a node)"""
+    r = _DYN_PEAK0(model, hist, caps)
+    th = through_checks(model, caps)
+    if not th:
+        return r
+    raw = LM.raw_loads(model, hist["f"])
+    for t in th:
+        net = np.abs(sum(raw["N"][:, k] * s for k, e, s in t["ends"])) / t["cap"]
+        q = int(np.argmax(net))
+        if net[q] > r[0]:
+            r = (float(net[q]), "through-bore glue", t["name"], float(hist["t"][q]))
+    return r
+
+
 def install(drone):
-    """landing_model.Dyn -> DynIso for run_v2, dyn_adaptive and confirm_pass (they build Dyn by its module name)"""
+    """landing_model.Dyn -> DynIso for run_v2, dyn_adaptive and confirm_pass (they build Dyn by its module name), and
+    landing_model.dyn_peak -> the same plus the through-bore glue"""
     def factory(model, **kw):
         kw.setdefault("dt", 0.05)
         return make_dyn(model, drone, **kw)
     LM.Dyn = factory
+    LM.dyn_peak = dyn_peak_thr
+
+
+def rebound(model, drone, h_cm=30.0, case=None, t_end=None):
+    """a flat drop from h_cm held long enough to see the bounce: the centre of mass's speed back off the floor (restitution
+    e = v_up / v_in) and the height it bounces to (e^2 h), F. case: the flat case (default)"""
+    case = case or next(c for c in LM.case_set(model) if c["name"].startswith("flat"))
+    D = make_dyn(model, drone)
+    v = math.sqrt(2.0 * LM.G * h_cm / 100.0)
+    H = D.run(case["d"], v, t_end=t_end or (110.0 if base(drone) == "scout" else 140.0))
+    vc = np.asarray(H["vcg"], float); t = np.asarray(H["t"], float)
+    k0 = int(np.argmax(vc < 0.5 * v)) if np.any(vc < 0.5 * v) else len(vc) - 1     # after the first touch has slowed it
+    up = float(max(0.0, -np.min(vc[k0:]))) if len(vc) else 0.0
+    e = up / v
+    tl = float(t[k0 + int(np.argmin(vc[k0:]))]) if len(vc) else 0.0
+    return dict(h_cm=h_cm, v_in=round(v, 3), v_up=round(up, 3), e=round(e, 3), bounce_cm=round(e * e * h_cm, 2),
+                t_peak_up_ms=round(tl, 1), t_end_ms=H["t_end"], diverged=bool(H.get("diverged")), tag="F")
 
 
 def iso_peaks(model, H):
