@@ -1,0 +1,39 @@
+{
+ "part": "B7",
+ "name": "node B7",
+ "pas": "rq_full26_b7x_Bx.cf.L_T7_T0",
+ "tag": "a250h100",
+ "gen_scale": 2.5,
+ "smoke": false,
+ "h": 1.0,
+ "backend": "direct",
+ "caps": {
+  "min_stage": 3,
+  "max_stage": 5,
+  "hold_stage": 6
+ },
+ "time_limit_s": 17243.0,
+ "gen_cm3": 5.17,
+ "setup_hash": "3235100ff29d",
+ "fmm_path": "skfmm",
+ "factor": "pardiso",
+ "print_down_drone": [
+  1.0,
+  0.0,
+  0.0
+ ],
+ "status": "refused",
+ "fail": "SetupError: B7: 360,448 cells at h 1.0 (limit 300,000): coarsen h (cells scale with 1/h^3) or trim the envelope (the audit's envelope_waste says where); the multigrid fallback does not converge on grids this size.",
+ "engine_solid_ok": false,
+ "mass_drawn_g": 22.51,
+ "mass_engine_g": null,
+ "worst_topo": null,
+ "worst_topo_case": null,
+ "worst_drawn": 1.504,
+ "worst_drawn_case": "handling 50 N at the middle of S0-B7 along its +y [x1, limit 1]",
+ "total_s": 84,
+ "peak_gb": 7.94,
+ "peak_rss_gb": 7.94,
+ "iterations": null,
+ "accepted": false
+}

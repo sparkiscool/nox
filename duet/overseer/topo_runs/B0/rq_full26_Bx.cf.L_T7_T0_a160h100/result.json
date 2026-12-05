@@ -1,0 +1,38 @@
+{
+ "name": "B0",
+ "status": "refused",
+ "fail": "SetupError: B0: 456,192 cells at h 1.0 (limit 300,000): coarsen h (cells scale with 1/h^3) or trim the envelope (the audit's envelope_waste says where); the multigrid fallback does not converge on grids this size.",
+ "solid_ok": false,
+ "mass_g": null,
+ "strength": {
+  "worst": null
+ },
+ "fmm_path": "skfmm",
+ "factor": "pardiso",
+ "setup_hash": "9723b86aea8c",
+ "pass_": "rq_full26_Bx.cf.L_T7_T0",
+ "print_build_axis": "+z (print frame)",
+ "print_down_drone": [
+  -0.0,
+  -0.0,
+  1.0
+ ],
+ "R_drone_to_print": [
+  [
+   1.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   -1.0
+  ]
+ ],
+ "engine": "duet/topo v2"
+}

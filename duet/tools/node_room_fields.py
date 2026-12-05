@@ -41,6 +41,7 @@ def main():
     room = env - drawn - cuts
     fixed = drawn - cuts
     angle = None
+    shadow = None
     if a.drone == "scout":
         DS, D, props, p = TP.build_system()
         CAM = p["CAM"]; x1, z0 = p["CORE"]["x1"], p["CORE"]["z0"]
@@ -67,6 +68,11 @@ def main():
             nm = f"L2 field ({90 + NR.L2_NEG_DEG:g} deg half-space)"
             fields[nm] = f if f is not None else G.box([1e6] * 3, [1e6 + 1e-3] * 3)
             angle = round(NR.l2_angle(A, (lo + hi) / 2), 1)
+            shp = os.path.join(os.path.dirname(sd), f"l2_shadow_{a.part}.stl")     # full26_l2s: the field's shadow is room
+            if f is not None and os.path.exists(shp):
+                whole = fields.pop(nm)
+                fields[f"L2 field ({90 + NR.L2_NEG_DEG:g} deg half-space, less its shadow)"] = whole - ld(shp)
+                shadow = dict(path=os.path.relpath(shp, ROOT), whole_field=whole)
     out = {}
     for nm, f in fields.items():
         fp = f.transform(T[:3, :].tolist())                    # drone -> print, the setup's frame
@@ -78,6 +84,10 @@ def main():
     print(json.dumps(out, indent=1))
     o = a.out or os.path.join(ROOT, f"duet/{a.drone}/topo", a.pas, f"rod_room_{a.part}" + ("_runs" if a.drone == "overseer" else "") + ".json")
     extra = dict(l2_angle_deg=angle) if angle is not None else {}
+    if shadow:                       # report only: the grown solid in the whole field (all of it in the shadow, which is room)
+        wf = shadow.pop("whole_field")
+        shadow["grown_in_whole_field_mm3"] = {os.path.relpath(m, ROOT): round((ld(os.path.join(ROOT, m)) ^ wf).volume(), 2) for m in a.mesh}
+        extra["l2_shadow"] = shadow
     json.dump(dict(part=a.part, fields=out, **extra, note="every room and result number must read 0 (duet/lib/node_room.py); "
                    "l2_angle_deg: the node's box centre off the L2's axis, seen from its optical centre (inside the field at 93 or less)"),
               open(o, "w"), indent=1)

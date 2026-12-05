@@ -1,0 +1,34 @@
+duet overseer topo: S0 pass rq_full26_l2s_Bx.cf.L_T7_T0 h 1.0 gen 6.16 cm3 fmm skfmm factor pardiso setup 76847178f8b7
+S0: grid (40, 48, 40) h 1.0 = 76,800 cells; design 4,147 (4.1 cm3), drawn 3,277, void 69,376
+  support default: 124 cells, 352 nodes
+drawn part on the same grid and cases: worst None in None (ValueError: layout: mass target gives volfrac 1.485; must be in (0, 1))
+max worst 1.0 (the requirement, outright; the drawn part's None is not the bar)
+=== S0: h 1.0, generated 6.16 cm3, min member 3.2 mm, cores 4
+S0: grid (40, 48, 40) h 1.0 = 76,800 cells; design 4,147 (4.1 cm3), drawn 3,277, void 69,376
+  support default: 124 cells, 352 nodes
+layout: min member 3.20 -> 6.25 mm so members survive the solid gate's 2.0 mm erosion round the drawn bodies
+audit: FAIL drawn_share: drawn solid is 44% of the part volume (limit 30 %). Attachments only: pads, collars, seats. Remove the drawn blocks and let the engine grow the body.
+audit: FAIL room: loaded drawn body 1 at [283.1, 119.6, -78.2] has design room on only 22% of its surface (need 35 %): boxed in by cuts or the envelope. Open the envelope round it.
+S0: grid (24, 32, 24) h 2.0 = 18,432 cells; design 511 (4.1 cm3), drawn 394, void 17,527
+  support default: 17 cells, 78 nodes
+layout: organic finish: drawn bodies kept as 2.5 mm functional skins (3.15 cm3); 0.00 cm3 of drawn volume opened to the design
+coarse stage skipped (the 2h grid cannot carry this setup: layout: mass target gives volfrac 1.507; must be in (0, 1)); the fine layout starts cold
+S0: grid (40, 48, 40) h 1.0 = 76,800 cells; design 4,147 (4.1 cm3), drawn 3,277, void 69,376
+  support default: 124 cells, 352 nodes
+layout: organic finish: drawn bodies kept as 2.5 mm functional skins (3.28 cm3); 0.00 cm3 of drawn volume opened to the design
+REFUSED: ValueError: layout: mass target gives volfrac 1.485; must be in (0, 1)
+Traceback (most recent call last):
+  File "/home/runner/work/nox/nox/duet/overseer/topo_run.py", line 120, in main
+    res = optimise(setup, h, gen, out, js["key"], settings=s, coarse=True, git=False, log=log, extra=extra, max_worst=max_worst)
+  File "/home/runner/work/nox/nox/duet/topo/run.py", line 238, in optimise
+    return _optimise(setup, h, gen_cm3, out_dir, name, settings, coarse, git, log, maxit, extra, max_worst)
+  File "/home/runner/work/nox/nox/duet/topo/run.py", line 289, in _optimise
+    L = Layout(part, gen_cm3=gen_cm3, settings=s, log=log)
+  File "/home/runner/work/nox/nox/duet/topo/layout.py", line 1570, in __init__
+    super().__init__(*a, **k)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/runner/work/nox/nox/duet/topo/layout.py", line 379, in __init__
+    raise ValueError(f"layout: mass target gives volfrac {self.volfrac:.3f}; must be in (0, 1)")
+ValueError: layout: mass target gives volfrac 1.485; must be in (0, 1)
+
+SUMMARY {"part": "S0", "name": "node S0", "pas": "rq_full26_l2s_Bx.cf.L_T7_T0", "tag": "a400h100", "gen_scale": 4.0, "smoke": false, "h": 1.0, "backend": "direct", "caps": {"min_stage": 3, "max_stage": 5, "hold_stage": 6}, "time_limit_s": 17275.0, "gen_cm3": 6.16, "setup_hash": "76847178f8b7", "fmm_path": "skfmm", "factor": "pardiso", "print_down_drone": [0.0, 0.0, -1.0], "status": "refused", "fail": "ValueError: layout: mass target gives volfrac 1.485; must be in (0, 1)", "engine_solid_ok": false, "mass_drawn_g": 5.82, "mass_engine_g": null, "worst_topo": null, "worst_topo_case": null, "worst_drawn": null, "worst_drawn_case": null, "total_s": 30, "peak_gb": 1.61, "peak_rss_gb": 1.61, "iterations": null, "accepted": false}

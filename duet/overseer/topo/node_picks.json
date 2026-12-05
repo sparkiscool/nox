@@ -286,7 +286,7 @@
    "drawn_g": 4.89,
    "families_best": null,
    "commit": "82c58a3e",
-   "why": "PCTG-CF with T7-T0 22.5 (v2). The requirement check is not settled on T2's grid: the drawn node reads handling 0.779 at the run setup's h 1.4 but 2.712 at h 1.2 and 3.178 at h 1.0 (T1-T2's middle +z, across the layers), so it does not pass drawn; the grown x 1.0 (0.879 at h 1.4, mirror's gate) reads 2.288 at h 1.2. nodes8 (run 47530114745): none passes at h 1.4 either: printed +x down 1.060, +y 1.087, -y 1.206, -x 1.596, +z 1.937 (the side faces also drop the drone's landing v1 to 0 by T2-T3 across the layers), x 1.1 / 1.2 / 1.4 1.93 / 1.91 / 1.80, sockets 15 deep 1.89 / 1.31 (drawn 2.718 at h 1.2). On nodes9 (run 47535617007): run and checked at h 1.0, x 1.0 / 1.6 / 2.5 / 4.0, z down, the v2 frame",
+   "why": "PCTG-CF with T7-T0 22.5 (v2). The requirement check is not settled on T2's grid: the drawn node reads handling 0.779 at the run setup's h 1.4 but 2.712 at h 1.2 and 3.178 at h 1.0 (T1-T2's middle +z, across the layers), so it does not pass drawn; the grown x 1.0 (0.879 at h 1.4, mirror's gate) reads 2.288 at h 1.2. nodes8 (run 47530114745): none passes at h 1.4 either: printed +x down 1.060, +y 1.087, -y 1.206, -x 1.596, +z 1.937 (the side faces also drop the drone's landing v1 to 0 by T2-T3 across the layers), x 1.1 / 1.2 / 1.4 1.93 / 1.91 / 1.80, sockets 15 deep 1.89 / 1.31 (drawn 2.718 at h 1.2). On nodes9 (run 47535617007): run and checked at h 1.0, x 1.0 / 1.6 / 2.5 / 4.0, z down, the v2 frame; nodes9 x 4.0 (rq_full26_nd_Bx.cf.L_T7_T0_a400h71, 7.34 g) meets the requirement (handling 0.925 on the old peak at h 1.0, landing 0.091, hit 0.058) but is not a pick: the solid gate FAILS on the print file (2 bodies, a 1.22 wall) and its mirror (a 1.0 wall), the 2.0 wall check fails on both, and the assembled landing v1 reads 0 cm (T2-T3, every bonded depth 0); T2 is regrown on nodes11 under vm:1.54 / im at h 1.0 (x 1.6 / 2.5 / 4.0)",
    "tried": [
     [
      "rq_full26_nd_Bx.cf.L_T7_T0.p_T2_xp_a100",
@@ -323,6 +323,10 @@
     [
      "rq_full26_nd_Bx.t2u_a160",
      "RC-T2 a 6 x 4 tube, grown (1.13)"
+    ],
+    [
+     "rq_full26_nd_Bx.cf.L_T7_T0_a400h71",
+     "grown x 4.0 at h 1.0 (requirement 0.925 passes; solid gate FAIL: 2 bodies, 1.0-1.5 walls; landing v1 0)"
     ]
    ]
   },
@@ -485,5 +489,6 @@
  "nodes7": "47527870439 (GitHub, 10 jobs, T2 only, all on the v2 frame: printed +x / -x / +y / -y / +z down x 1.0, grown x 1.1 / 1.2 / 1.4, its 3 mm sockets 15 deep x 1.0 / 1.3); stopped in setup on all 10 (node_room's socket_interfaces took 3 arguments, topo_prep passes 4)",
  "nodes8": "47530114745 (GitHub, the coordinator's rerun of nodes7 after the node_room fix, 10 jobs); result: none passes, best printed +x down 1.060 at h 1.4; the drawn node's 0.779 at h 1.4 is the grid's: 2.712 at h 1.2, 3.178 at h 1.0",
  "nodes9": "47535617007 (GitHub, 4 jobs, T2 only: grown x 1.0 / 1.6 / 2.5 / 4.0 at h 1.0, node_job --h-scale 0.7143, the requirement checked on the run's grid; z down, the v2 frame)",
- "grid_note": "5 Dec (nodes8 read): picks rated at their setup's grid under-read where a thin skin bends. At about 15 % finer: T0's pick 0.710 (h 1.4) -> 1.086 (h 1.2), T3's 0.853 (h 1.6) -> 1.049 (h 1.35), both past 1; RC's 0.652 (h 1.3) -> 0.895 (h 1.1), still passing. The parts' picks are rated at h 1.0 (pass5 picks.json)"
+ "grid_note": "5 Dec (nodes8 read): picks rated at their setup's grid under-read where a thin skin bends. At about 15 % finer: T0's pick 0.710 (h 1.4) -> 1.086 (h 1.2), T3's 0.853 (h 1.6) -> 1.049 (h 1.35), both past 1; RC's 0.652 (h 1.3) -> 0.895 (h 1.1), still passing. The parts' picks are rated at h 1.0 (pass5 picks.json)",
+ "vm154": "5 Dec (re-rate run 47557456940, strength vm:1.54 on the im brick at h 1.0): pass B2 0.77, CML 0.39, RC 0.73, T0 grown x 2.5 0.72, T3 grown x 4.0 0.57; fail on handling B0 1.47, B1 1.30, B3 1.67, B7 2.22, RB 1.54, S0 1.91, T1 2.98, T2 1.97, NA 3.10 (hit 1.46); the failing nodes and NA (Spark 5 Dec: \"Regrow it\") regrown on nodes11"
 }
