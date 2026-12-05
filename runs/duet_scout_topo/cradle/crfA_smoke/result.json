@@ -1,0 +1,881 @@
+{
+ "name": "cradle",
+ "engine": "noxen d9773ad topo v2 (duet/topo copy)",
+ "solid_ok": false,
+ "solid": {
+  "bodies_plain": 3,
+  "specks_plain": 0,
+  "bodies_eroded": 3,
+  "eroded_volumes_mm3": [
+   1510.7,
+   1233.2,
+   43.2
+  ],
+  "sealed_voids": [],
+  "inner_shells": [],
+  "necks": [
+   {
+    "neck_under_mm": 1.8,
+    "blob_thick_mm": 10.9,
+    "joint_mm2": 0.0,
+    "blob_mm3": 1233.2,
+    "at": [
+     120.4,
+     5.6,
+     -19.0
+    ]
+   },
+   {
+    "neck_under_mm": 2.4,
+    "blob_thick_mm": 10.9,
+    "joint_mm2": 0.0,
+    "blob_mm3": 964.6,
+    "at": [
+     120.1,
+     5.4,
+     -19.1
+    ]
+   },
+   {
+    "neck_under_mm": 3.0,
+    "blob_thick_mm": 10.9,
+    "joint_mm2": 0.0,
+    "blob_mm3": 707.6,
+    "at": [
+     120.0,
+     5.2,
+     -19.1
+    ]
+   }
+  ],
+  "drawn_not_in_main": [
+   {
+    "body": "0",
+    "share": 0.604,
+    "erode_mm": 0.9,
+    "at": [
+     122.2,
+     5.4,
+     -17.0
+    ],
+    "mm3": 516.75
+   },
+   {
+    "body": "0.0",
+    "share": 0.0,
+    "erode_mm": 1.13,
+    "at": [
+     112.6,
+     7.4,
+     -17.3
+    ],
+    "mm3": 148.3
+   },
+   {
+    "body": "0.1",
+    "share": 0.514,
+    "erode_mm": 0.9,
+    "at": [
+     129.2,
+     3.8,
+     -16.9
+    ],
+    "mm3": 305.64
+   }
+  ],
+  "thin_walls": [],
+  "thin_allowed": [],
+  "acute_edges": 0,
+  "ok": false
+ },
+ "function_check": {
+  "skin_mm3": 589.2,
+  "skin_missing_mm3": 0.0,
+  "in_cuts_mm3": 0.0,
+  "outside_env_mm3": 0.0,
+  "ok": true
+ },
+ "strength": {
+  "rows": [
+   {
+    "case": "landing one foot UB3 tilt 30 (214 g): the camera at its CG",
+    "cls": "crash",
+    "inlayer": 0.312,
+    "across": 0.201,
+    "at": [
+     119.8,
+     15.4,
+     17.5
+    ]
+   },
+   {
+    "case": "landing one foot UB5 tilt 30 (159 g): the camera at its CG",
+    "cls": "crash",
+    "inlayer": 0.3,
+    "across": 0.298,
+    "at": [
+     125.4,
+     4.2,
+     23.1
+    ]
+   },
+   {
+    "case": "landing one foot UB1 tilt 30 (159 g): the camera at its CG",
+    "cls": "crash",
+    "inlayer": 0.312,
+    "across": 0.254,
+    "at": [
+     126.8,
+     5.6,
+     23.1
+    ]
+   },
+   {
+    "case": "landing flat on UB3-UB1-UB5-UB2-UB4-UB6-UB0 (138 g): the camera at its CG",
+    "cls": "crash",
+    "inlayer": 0.232,
+    "across": 0.12,
+    "at": [
+     119.8,
+     15.4,
+     17.5
+    ]
+   },
+   {
+    "case": "landing one foot UB7 tilt 30 (112 g): the camera at its CG",
+    "cls": "crash",
+    "inlayer": 0.162,
+    "across": 0.083,
+    "at": [
+     119.8,
+     15.4,
+     17.5
+    ]
+   },
+   {
+    "case": "landing corner hit 35 g on UB5 alone, dir (+0.00 -0.92 -0.40) (78 g): the camera at its CG",
+    "cls": "crash",
+    "inlayer": 0.23,
+    "across": 0.21,
+    "at": [
+     125.4,
+     4.2,
+     23.1
+    ]
+   },
+   {
+    "case": "landing corner hit 35 g on UB1 alone, dir (+0.00 +0.92 -0.40) (78 g): the camera at its CG",
+    "cls": "crash",
+    "inlayer": 0.22,
+    "across": 0.178,
+    "at": [
+     126.8,
+     5.6,
+     23.1
+    ]
+   },
+   {
+    "case": "landing corner hit 35 g on UB3 alone, dir (-0.92 +0.00 -0.40) (74 g): the camera at its CG",
+    "cls": "crash",
+    "inlayer": 0.053,
+    "across": 0.056,
+    "at": [
+     126.8,
+     4.2,
+     23.1
+    ]
+   },
+   {
+    "case": "landing corner hit 35 g on UB7 alone, dir (+0.94 +0.00 -0.35) (64 g): the camera at its CG",
+    "cls": "crash",
+    "inlayer": 0.047,
+    "across": 0.038,
+    "at": [
+     126.8,
+     5.6,
+     23.1
+    ]
+   },
+   {
+    "case": "crash 35 g dir (+0.00 +0.00 +1.00) on UT0-UT2-UT4-UT6 (35 g): the camera at its CG",
+    "cls": "crash",
+    "inlayer": 0.059,
+    "across": 0.029,
+    "at": [
+     119.8,
+     15.4,
+     17.5
+    ]
+   },
+   {
+    "case": "crash 35 g dir (+0.58 +0.58 -0.58) on UB1-UB5-UB7-UB0-UB6-UB4-UB2-UB3 (35 g): the camera at its CG",
+    "cls": "crash",
+    "inlayer": 0.08,
+    "across": 0.065,
+    "at": [
+     126.8,
+     5.6,
+     23.1
+    ]
+   },
+   {
+    "case": "corner hit 35 g on UT0 alone, dir (+0.68 +0.68 +0.29) (35 g): the camera at its CG",
+    "cls": "crash",
+    "inlayer": 0.089,
+    "across": 0.074,
+    "at": [
+     125.4,
+     4.2,
+     23.1
+    ]
+   },
+   {
+    "case": "corner hit 35 g on UT2 alone, dir (-0.68 +0.68 +0.29) (35 g): the camera at its CG",
+    "cls": "crash",
+    "inlayer": 0.062,
+    "across": 0.051,
+    "at": [
+     125.4,
+     4.2,
+     23.1
+    ]
+   },
+   {
+    "case": "corner hit 35 g on UT4 alone, dir (-0.68 -0.68 +0.29) (35 g): the camera at its CG",
+    "cls": "crash",
+    "inlayer": 0.086,
+    "across": 0.077,
+    "at": [
+     125.4,
+     4.2,
+     23.1
+    ]
+   },
+   {
+    "case": "corner hit 35 g on UT6 alone, dir (+0.68 -0.68 +0.29) (35 g): the camera at its CG",
+    "cls": "crash",
+    "inlayer": 0.06,
+    "across": 0.055,
+    "at": [
+     126.8,
+     5.6,
+     23.1
+    ]
+   },
+   {
+    "case": "corner hit 35 g on UB2 alone, dir (-0.67 +0.68 -0.29) (35 g): the camera at its CG",
+    "cls": "crash",
+    "inlayer": 0.06,
+    "across": 0.049,
+    "at": [
+     126.8,
+     5.6,
+     23.1
+    ]
+   },
+   {
+    "case": "corner hit 35 g on UB4 alone, dir (-0.68 -0.68 -0.29) (35 g): the camera at its CG",
+    "cls": "crash",
+    "inlayer": 0.089,
+    "across": 0.082,
+    "at": [
+     125.4,
+     4.2,
+     23.1
+    ]
+   },
+   {
+    "case": "corner hit 35 g on UB6 alone, dir (+0.68 -0.67 -0.29) (35 g): the camera at its CG",
+    "cls": "crash",
+    "inlayer": 0.062,
+    "across": 0.056,
+    "at": [
+     125.4,
+     4.2,
+     23.1
+    ]
+   },
+   {
+    "case": "nod hard stop: SG90 stall 0.18 Nm into the stop + 6 g, the camera at its CG",
+    "cls": "misuse",
+    "inlayer": 0.085,
+    "across": 0.035,
+    "at": [
+     119.8,
+     15.4,
+     17.5
+    ]
+   }
+  ],
+  "worst": 0.312,
+  "worst_case": "landing one foot UB3 tilt 30 (214 g): the camera at its CG",
+  "worst_at": [
+   119.8,
+   15.4,
+   17.5
+  ],
+  "ok": true
+ },
+ "mass_g": 6.32,
+ "watertight": true,
+ "export": {
+  "faces_in": 63116,
+  "degenerate": 0,
+  "folded": 0,
+  "caps_split": 0,
+  "pinch_vertices": 0,
+  "caps_left": 0,
+  "dropped_shells": [],
+  "n_dropped_shells": 0,
+  "bodies": 3,
+  "open_kept": [],
+  "faces": 63116,
+  "boundary_edges": 0,
+  "nonmanifold_edges": 0,
+  "watertight": true,
+  "simplified": true,
+  "first_pass": {
+   "degenerate": 132,
+   "folded": 14,
+   "caps_split": 55,
+   "caps_left": 0,
+   "watertight": true,
+   "faces": 105866,
+   "n_dropped_shells": 0,
+   "dropped_shells": []
+  },
+  "volume_mm3": 5134.9,
+  "exact_mm3": 5135.6
+ },
+ "bodies": {
+  "bodies_raw": 3,
+  "dropped_specks_mm3": [],
+  "cavities_mm3": [],
+  "bodies": 3
+ },
+ "volume_mm3": 5135.6,
+ "drawn_g": 4.21,
+ "export_cleanup": {
+  "pitch": 0.25,
+  "erode_mm": 0.9,
+  "core_limit_mm3": 10.0,
+  "specks_mm3": [],
+  "slivers": [],
+  "kept_walls": [],
+  "removed_mm3": 0.0,
+  "posed": "bed",
+  "rounds": 1,
+  "z_shift": 24.821382522583008
+ },
+ "memory_build": [
+  {
+   "estimate_gb": 1.02,
+   "parts": {
+    "held": 0.37,
+    "gate": 0.2,
+    "mesh": 0.65
+   },
+   "limit_gb": 14.0,
+   "gate_cells": 4738200,
+   "bounds_mm": [
+    36.2,
+    38.7,
+    48.9
+   ],
+   "faces": 115728,
+   "when": "before the export cleanup",
+   "cleanup_gb": 0.57,
+   "measured_gb": 0.79
+  },
+  {
+   "estimate_gb": 0.59,
+   "parts": {
+    "held": 0.39,
+    "gate": 0.2,
+    "mesh": 0.0
+   },
+   "limit_gb": 14.0,
+   "gate_cells": 4738200,
+   "bounds_mm": [
+    36.2,
+    38.7,
+    48.9
+   ],
+   "faces": 0,
+   "when": "before the solid check",
+   "measured_gb": 0.66
+  }
+ ],
+ "stl": "cradle.stl",
+ "view_stl": "cradle_view.stl",
+ "view_faces": 63116,
+ "preview": null,
+ "layout": {
+  "settings": {
+   "min_member_mm": 6.25,
+   "eta": [
+    0.75,
+    0.5,
+    0.25
+   ],
+   "betas": [
+    1,
+    2,
+    4,
+    8,
+    16,
+    32
+   ],
+   "penal": 3.0,
+   "emin": 1e-06,
+   "pmean": 6.0,
+   "tie_weight": 0.5,
+   "conn_ratio": 20.0,
+   "robust_gamma": 0.0,
+   "local_w": 0.0,
+   "smooth_cells": 0.6,
+   "tie_moments": true,
+   "tie_min_cells": 4,
+   "move": 0.1,
+   "min_stage": 3,
+   "max_stage": 3,
+   "grey_stop": 0.02,
+   "vol_gain": 0.3,
+   "geometric": false,
+   "geo_margin": 0.05,
+   "geo_beta": 16.0,
+   "geo_eps": 0.0,
+   "erosion": "masked",
+   "gate_ties": true,
+   "gate_thin_mm": 2.0,
+   "case_norm": "solid",
+   "held_ties": true,
+   "gate_member": true,
+   "collar_mm": 0.0,
+   "finish": "organic",
+   "skin_mm": 2.8,
+   "fillet_mm": 2.5,
+   "skin_round_mm": 1.0,
+   "reach_check": "raise",
+   "audit": "warn",
+   "auto_sym": true,
+   "near_sym": true,
+   "backend": "direct",
+   "early_beta": 0,
+   "early_k": 3.0,
+   "nominal_hold": true,
+   "hold_beta": 4.0,
+   "hold_proj_beta": 32.0,
+   "hold_tol": 0.05,
+   "hold_p": 8.0,
+   "hold_q": 3.0,
+   "hold_damp": 0.5,
+   "hold_floor": 0.5,
+   "hold_stiff": true,
+   "hold_eroded": true,
+   "hold_stage": 3,
+   "no_cavity": true,
+   "cavity_ratio": 5.0,
+   "cavity_ks": 0.0001,
+   "cavity_p": 8.0,
+   "cavity_on": 0.5,
+   "mg_tol": 1e-05,
+   "time_limit_s": 14400,
+   "mem_limit_gb": 14.0,
+   "build_pitch": 0.0,
+   "checkpoint_every": 10,
+   "export_pose": "bed"
+  },
+  "R_mm": 6.44256687412536,
+  "R_cells": 4.601833481518114,
+  "calibration": {
+   "rod": 0.9701102250255644,
+   "plate": 0.8809289894691206,
+   "erode": 0.26588526507976606,
+   "dilate": 0.2668852650798993,
+   "rod_input": 1.2608727148268373,
+   "plate_input": 0.8849130530977847
+  },
+  "volfrac": 0.0387521704804849,
+  "nd": 16651,
+  "sym_axes": [],
+  "n_real": 19,
+  "n_ties": 0,
+  "backend": "direct",
+  "iterations": 15,
+  "stopped": "grey",
+  "checks": [
+   {
+    "it": 3,
+    "beta": 4.0,
+    "worst": 0.567,
+    "worst_case": "landing one foot UB5 tilt 30 (159 g): the camera at its CG"
+   },
+   {
+    "it": 6,
+    "beta": 8.0,
+    "worst": 0.513,
+    "worst_case": "landing one foot UB5 tilt 30 (159 g): the camera at its CG"
+   },
+   {
+    "it": 9,
+    "beta": 16.0,
+    "worst": 0.537,
+    "worst_case": "landing one foot UB3 tilt 30 (214 g): the camera at its CG"
+   }
+  ],
+  "hold": {
+   "started_it": 3,
+   "beta": 4.0,
+   "index": 0.567,
+   "ref_built": 0.526,
+   "cases": {
+    "landing one foot UB3 tilt 30 (214 g): the camera at its CG": 0.508,
+    "landing one foot UB5 tilt 30 (159 g): the camera at its CG": 0.567,
+    "landing one foot UB1 tilt 30 (159 g): the camera at its CG": 0.501,
+    "landing flat on UB3-UB1-UB5-UB2-UB4-UB6-UB0 (138 g): the camera at its CG": 0.383,
+    "landing one foot UB7 tilt 30 (112 g): the camera at its CG": 0.272,
+    "landing corner hit 35 g on UB5 alone, dir (+0.00 -0.92 -0.40) (78 g): the camera at its CG": 0.341,
+    "landing corner hit 35 g on UB1 alone, dir (+0.00 +0.92 -0.40) (78 g): the camera at its CG": 0.305,
+    "landing corner hit 35 g on UB3 alone, dir (-0.92 +0.00 -0.40) (74 g): the camera at its CG": 0.143,
+    "landing corner hit 35 g on UB7 alone, dir (+0.94 +0.00 -0.35) (64 g): the camera at its CG": 0.085,
+    "crash 35 g dir (+0.00 +0.00 +1.00) on UT0-UT2-UT4-UT6 (35 g): the camera at its CG": 0.097,
+    "crash 35 g dir (+0.58 +0.58 -0.58) on UB1-UB5-UB7-UB0-UB6-UB4-UB2-UB3 (35 g): the camera at its CG": 0.11,
+    "corner hit 35 g on UT0 alone, dir (+0.68 +0.68 +0.29) (35 g): the camera at its CG": 0.143,
+    "corner hit 35 g on UT2 alone, dir (-0.68 +0.68 +0.29) (35 g): the camera at its CG": 0.084,
+    "corner hit 35 g on UT4 alone, dir (-0.68 -0.68 +0.29) (35 g): the camera at its CG": 0.118,
+    "corner hit 35 g on UT6 alone, dir (+0.68 -0.68 +0.29) (35 g): the camera at its CG": 0.094,
+    "corner hit 35 g on UB2 alone, dir (-0.67 +0.68 -0.29) (35 g): the camera at its CG": 0.094,
+    "corner hit 35 g on UB4 alone, dir (-0.68 -0.68 -0.29) (35 g): the camera at its CG": 0.143,
+    "corner hit 35 g on UB6 alone, dir (+0.68 -0.67 -0.29) (35 g): the camera at its CG": 0.084,
+    "nod hard stop: SG90 stall 0.18 Nm into the stop + 6 g, the camera at its CG": 0.14
+   },
+   "released_it": 12,
+   "why": "the solid check failed with the hold on (built index 0.72)",
+   "failed": {
+    "worst": 0.72,
+    "mass_g": 6.66
+   },
+   "released_fail": null
+  },
+  "cavity": {
+   "last": 1.8051734919854425,
+   "ratio": 5.0,
+   "T0": 9.107355269896493,
+   "row": false
+  },
+  "formulation": "v2: real loads + connectivity row",
+  "conn_ratio": 20.0,
+  "conn_last": 12.034866210841153,
+  "conn_bodies": 2,
+  "conn_hub": 3,
+  "robust_gamma": null,
+  "robust_last": null,
+  "robust_cases": 0
+ },
+ "grid": {
+  "name": "cradle",
+  "h": 1.4,
+  "shape": [
+   40,
+   40,
+   40
+  ],
+  "origin": [
+   95.25,
+   -21.7,
+   -28.0
+  ],
+  "cells": 64000,
+  "design": 16626,
+  "drawn": 1327,
+  "cases": [
+   "landing one foot UB3 tilt 30 (214 g): the camera at its CG",
+   "landing one foot UB5 tilt 30 (159 g): the camera at its CG",
+   "landing one foot UB1 tilt 30 (159 g): the camera at its CG",
+   "landing flat on UB3-UB1-UB5-UB2-UB4-UB6-UB0 (138 g): the camera at its CG",
+   "landing one foot UB7 tilt 30 (112 g): the camera at its CG",
+   "landing corner hit 35 g on UB5 alone, dir (+0.00 -0.92 -0.40) (78 g): the camera at its CG",
+   "landing corner hit 35 g on UB1 alone, dir (+0.00 +0.92 -0.40) (78 g): the camera at its CG",
+   "landing corner hit 35 g on UB3 alone, dir (-0.92 +0.00 -0.40) (74 g): the camera at its CG",
+   "landing corner hit 35 g on UB7 alone, dir (+0.94 +0.00 -0.35) (64 g): the camera at its CG",
+   "crash 35 g dir (+0.00 +0.00 +1.00) on UT0-UT2-UT4-UT6 (35 g): the camera at its CG",
+   "crash 35 g dir (+0.58 +0.58 -0.58) on UB1-UB5-UB7-UB0-UB6-UB4-UB2-UB3 (35 g): the camera at its CG",
+   "corner hit 35 g on UT0 alone, dir (+0.68 +0.68 +0.29) (35 g): the camera at its CG",
+   "corner hit 35 g on UT2 alone, dir (-0.68 +0.68 +0.29) (35 g): the camera at its CG",
+   "corner hit 35 g on UT4 alone, dir (-0.68 -0.68 +0.29) (35 g): the camera at its CG",
+   "corner hit 35 g on UT6 alone, dir (+0.68 -0.68 +0.29) (35 g): the camera at its CG",
+   "corner hit 35 g on UB2 alone, dir (-0.67 +0.68 -0.29) (35 g): the camera at its CG",
+   "corner hit 35 g on UB4 alone, dir (-0.68 -0.68 -0.29) (35 g): the camera at its CG",
+   "corner hit 35 g on UB6 alone, dir (+0.68 -0.67 -0.29) (35 g): the camera at its CG",
+   "nod hard stop: SG90 stall 0.18 Nm into the stop + 6 g, the camera at its CG"
+  ],
+  "supports": [
+   "default"
+  ]
+ },
+ "build_s": 318.9,
+ "layout_s": 3777,
+ "peak_gb": 2.316812,
+ "memory": {
+  "estimate_gb": 1.43,
+  "parts": {
+   "held": 0.37,
+   "factor": 0.49,
+   "assembly": 0.18,
+   "block": 0.33,
+   "energies": 0.05
+  },
+  "limit_gb": 14.0,
+  "cases": 19,
+  "active_dofs": 69153,
+  "backend": "direct",
+  "block": 64,
+  "build": {
+   "estimate_gb": 0.66,
+   "parts": {
+    "held": 0.37,
+    "gate": 0.29,
+    "mesh": 0.0
+   },
+   "limit_gb": 14.0,
+   "gate_cells": 6909540,
+   "bounds_mm": [
+    42.5,
+    46.4,
+    51.2
+   ],
+   "faces": 0,
+   "when": "from the envelope"
+  },
+  "peak_it1_gb": 1.98
+ },
+ "early": null,
+ "field": {
+  "worst": 0.406,
+  "worst_case": "landing one foot UB1 tilt 30 (159 g): the camera at its CG",
+  "worst_at": [
+   118.4,
+   14.0,
+   20.3
+  ],
+  "beta": 32.0,
+  "iteration": 15
+ },
+ "gen_cm3": 1.702,
+ "h": 1.4,
+ "audit": {
+  "solid_ok": [],
+  "drawn_share": 0.074,
+  "load_room": [],
+  "bodies": [
+   {
+    "id": 1,
+    "cells": 370,
+    "inscribed_mm": 4.2,
+    "touches_cut": true,
+    "touches_support": true,
+    "loaded": false,
+    "room": 0.67,
+    "room_depth_mm": 37.8,
+    "at": [
+     111.3,
+     14.0,
+     19.1
+    ],
+    "core_mm": 3.4,
+    "free_cells": 370
+   },
+   {
+    "id": 2,
+    "cells": 155,
+    "inscribed_mm": 4.2,
+    "touches_cut": true,
+    "touches_support": false,
+    "loaded": true,
+    "room": 0.64,
+    "room_depth_mm": 35.0,
+    "at": [
+     111.5,
+     8.0,
+     -17.5
+    ],
+    "core_mm": 2.6,
+    "free_cells": 155,
+    "room_faces": [
+     "+x",
+     "-x",
+     "+y",
+     "-y"
+    ]
+   },
+   {
+    "id": 3,
+    "cells": 802,
+    "inscribed_mm": 2.6,
+    "touches_cut": true,
+    "touches_support": false,
+    "loaded": true,
+    "room": 0.55,
+    "room_depth_mm": 44.8,
+    "at": [
+     132.7,
+     2.3,
+     0.0
+    ],
+    "core_mm": 1.4,
+    "free_cells": 802,
+    "share_of_drawn": 0.6,
+    "room_faces": [
+     "+x",
+     "-x",
+     "+y",
+     "-y",
+     "+z",
+     "-z"
+    ]
+   }
+  ],
+  "lone_posts": [],
+  "envelope_waste": 0.0,
+  "plate": {
+   "L_mm": 47.6,
+   "W_mm": 42.0,
+   "H_mm": 50.4,
+   "fits": true
+  },
+  "drawn_thin": [],
+  "drawn_walls": [
+   {
+    "thick_mm": 1.8,
+    "core_mm3": 97.78,
+    "mm3": 294.1,
+    "at": [
+     133.7,
+     -4.2,
+     -19.5
+    ],
+    "pitch": 0.15
+   }
+  ],
+  "bed": {
+   "build": "+z",
+   "drawn_mm2": 0.0,
+   "room_mm2": 1609.7,
+   "min_mm2": null
+  },
+  "parity": [],
+  "paths": [],
+  "path_riders": [],
+  "neighbours": [],
+  "fit_sizes": {
+   "recorded": false,
+   "declared": [],
+   "refused": []
+  },
+  "held_load": [],
+  "interface_case": [],
+  "cell_thick": [
+   {
+    "axis": "z",
+    "at": [
+     115.5,
+     26.6,
+     4.9
+    ],
+    "cells_mm": 1.4,
+    "drawn_mm": 0.42,
+    "over": 2.366,
+    "reads": 0.09,
+    "area_mm2": 29.0
+   },
+   {
+    "axis": "z",
+    "at": [
+     111.3,
+     -1.8,
+     4.9
+    ],
+    "cells_mm": 1.4,
+    "drawn_mm": 0.44,
+    "over": 2.199,
+    "reads": 0.1,
+    "area_mm2": 63.0
+   },
+   {
+    "axis": "y",
+    "at": [
+     135.1,
+     28.0,
+     -0.0
+    ],
+    "cells_mm": 4.2,
+    "drawn_mm": 3.5,
+    "over": 0.2,
+    "reads": 0.69,
+    "area_mm2": 662.0
+   }
+  ],
+  "cases": 19,
+  "supports": 1,
+  "fails": [
+   "drawn_wall: a drawn body has a wall under 2 mm at [133.7, -4.2, -19.5] after its cuts (1.8 mm by the gate's rule, 97.8 mm3): the gate fails it wherever the engine leaves it exposed, and the cleanup may not cut drawn material (a 2.0 collar wall with 0.5 resin grooves is 1.5 at the grooves). Thicken the wall, shallow the cut, or declare it thin_ok.",
+   "cell_thick: 3 flat plates or walls are thicker in the grid than drawn, the worst 0.42 mm along z at [115.5, 26.6, 4.9] as 1.4 mm of cells over 29 mm2: the run reads 0.09 of the print's bending stress there. Draw it a whole number of cells thick (1.4 at this h) or move the grid so its cells round down; the model is never thicker than the print. 0.44 -> 1.4 along z at [111.3, -1.8, 4.9]; 3.5 -> 4.2 along y at [135.1, 28.0, -0.0]"
+  ],
+  "room_full": {
+   "worst": 0.155,
+   "worst_case": "landing one foot UB3 tilt 30 (214 g): the camera at its CG",
+   "worst_at": [
+    122.6,
+    26.6,
+    6.3
+   ],
+   "budget_share": 0.039,
+   "thinned": 4.0,
+   "max_worst": 0.922,
+   "fin_cells": 326,
+   "worst_in_fin": true,
+   "fin": {
+    "cells": 50,
+    "lo": [
+     109.2,
+     21.7,
+     -12.6
+    ],
+    "hi": [
+     126.0,
+     30.1,
+     7.0
+    ]
+   }
+  }
+ },
+ "fmm_path": "scipy_edt_fallback",
+ "factor": "splu (scipy; pypardiso not installed)",
+ "setup_hash": "af3ad7fb68de",
+ "pass_": "crfA",
+ "print_build_axis": "+z (print frame)",
+ "print_down_drone": [
+  0.0,
+  -1.0,
+  0.0
+ ],
+ "R_drone_to_print": [
+  [
+   1.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   -1.0
+  ],
+  [
+   0.0,
+   1.0,
+   0.0
+  ]
+ ],
+ "total_s": 4096
+}

@@ -1,0 +1,70 @@
+{
+ "part": "cradle",
+ "name": "camera cradle",
+ "pas": "crfC",
+ "smoke": true,
+ "interface_bound": false,
+ "h": 1.4,
+ "backend": "direct",
+ "caps": {
+  "min_stage": 3,
+  "max_stage": 3,
+  "hold_stage": 3
+ },
+ "time_limit_s": 14400,
+ "gen_cm3": 1.885,
+ "setup_hash": "9048449bdb0a",
+ "fmm_path": "scipy_edt_fallback",
+ "factor": "splu (scipy; pypardiso not installed)",
+ "print_down_drone": [
+  0.0,
+  -1.0,
+  0.0
+ ],
+ "status": "hold_released_fail",
+ "fail": "the hold was released for the gate and the part was built weaker than the checked design: 'landing flat on UB3-UB1-UB5-UB2-UB4-UB6-UB0 (138 g): the camera at its CG' built 0.32, 1.09x its beta-4 0.30 (limit 0.31); over 1.05x is a FAIL: raise gen_cm3 or open the room so the budget buys the strength and the joints",
+ "engine_solid_ok": false,
+ "mass_topo_g": 6.03,
+ "mass_drawn_g": 6.21,
+ "mass_engine_g": 6.13,
+ "worst_topo": 0.426,
+ "worst_topo_case": "landing one foot UB5 tilt 30 (159 g): the camera at its CG",
+ "worst_drawn": 0.922,
+ "worst_drawn_case": "landing one foot UB1 tilt 30 (159 g): the camera at its CG",
+ "worst_ref": 0.922,
+ "mass_ref_g": 6.48,
+ "total_s": 2289,
+ "peak_gb": 2.329344,
+ "iterations": 0,
+ "gate": {
+  "gate": {
+   "ok": false,
+   "line": "/home/user/nox/.claude/worktrees/agent-a67d740a32fdac20b/runs/duet_scout_topo/cradle/crfC_smoke/cradle_print.stl FAIL {'bodies_plain': 3, 'bodies_eroded': 3, 'eroded_volumes_mm3': [1568.7, 854.0, 41.1], 'necks': [{'neck_under_mm': 1.8, 'blob_thick_mm': 8.6, 'joint_mm2': 0.0, 'blob_mm3': 854.0, 'at': [120.9, 5.7, 4.5]}, {'neck_under_mm': 2.4, 'blob_thick_mm': 8.6, 'joint_mm2': 0.0, 'blob_mm3': 610.3, 'at': [120.4, 5.5, 4.5]}, {'neck_under_mm': 3.0, 'blob_thick_mm': 8.6, 'joint_mm2': 39.8, 'blob_mm3': 385.3, 'at': [120.0, 5.2, 4.5]}], 'drawn_not_in_main': [], 'thin_walls': [{'kind': 'wall', 'thi"
+  },
+  "wall2": {
+   "ok": false,
+   "line": "/home/user/nox/.claude/worktrees/agent-a67d740a32fdac20b/runs/duet_scout_topo/cradle/crfC_smoke/cradle_print.stl FAIL {'bodies_plain': 3, 'bodies_eroded': 3, 'eroded_volumes_mm3': [1332.4, 720.1, 13.9], 'necks': [{'neck_under_mm': 1.8, 'blob_thick_mm': 8.6, 'joint_mm2': 0.0, 'blob_mm3': 854.0, 'at': [120.9, 5.7, 4.5]}, {'neck_under_mm': 2.4, 'blob_thick_mm': 8.6, 'joint_mm2': 0.0, 'blob_mm3': 610.3, 'at': [120.4, 5.5, 4.5]}, {'neck_under_mm': 3.0, 'blob_thick_mm': 8.6, 'joint_mm2': 39.8, 'blob_mm3': 385.3, 'at': [120.0, 5.2, 4.5]}], 'drawn_not_in_main': [], 'thin_walls': [{'kind': 'wall', 'thi"
+  }
+ },
+ "gate_engine_file": "the print file",
+ "export_pose": "bed",
+ "print_extent_mm": [
+  37.4,
+  39.3,
+  47.5
+ ],
+ "bed_square_mm": 38.1,
+ "bed_turn_deg": 3.5,
+ "accepted": false,
+ "mirror": {
+  "max_mm": 14.539,
+  "p95_mm": 11.023,
+  "mean_mm": 2.324,
+  "cg_y_mm": 5.35,
+  "vol_mm3": 4981.3
+ },
+ "accept_fail": [
+  "gate FAIL",
+  "wall under 2.0"
+ ]
+}
