@@ -1,0 +1,15 @@
+$ NOX_STRENGTH_MEASURE=vm:1.54 NOX_STRENGTH_ELEMENT=im GH_PASS=pass5h bash duet/overseer/gh_job.sh pod1 g100h12 1.0 9000 --h 1.2
+gh_job rc 0 1580 s
+$ python3 nox/solid_check.py /home/runner/work/nox/nox/duet/overseer/topo_runs/pod1/pass5h_g100h12/pod1_print.stl
+/home/runner/work/nox/nox/duet/overseer/topo_runs/pod1/pass5h_g100h12/pod1_print.stl FAIL {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [11863.4], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [{'kind': 'wall', 'thick_mm': 1.12, 'core_mm3': 2.12, 'at': [138.8, 139.2, 19.9], 'span': [2.5, 0.9, 0.1]}], 'acute_edges': 7, 'ok': False}
+
+$ python3 nox/solid_check.py /home/runner/work/nox/nox/duet/overseer/topo_runs/pod1/pass5h_g100h12/pod1_print.stl --erode 1.0
+/home/runner/work/nox/nox/duet/overseer/topo_runs/pod1/pass5h_g100h12/pod1_print.stl FAIL {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [10811.2], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [{'kind': 'wall', 'thick_mm': 1.12, 'core_mm3': 3.16, 'at': [138.9, 139.3, 20.0], 'span': [2.5, 1.1, 0.1]}], 'acute_edges': 7, 'ok': False}
+
+$ python3 nox/solid_check.py /home/runner/work/nox/nox/duet/overseer/topo_runs/pod1/pass5h_g100h12/pod1_print_mirror.stl
+/home/runner/work/nox/nox/duet/overseer/topo_runs/pod1/pass5h_g100h12/pod1_print_mirror.stl FAIL {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [11856.9], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [{'kind': 'wall', 'thick_mm': 1.12, 'core_mm3': 2.56, 'at': [-139.1, 139.5, 19.9], 'span': [3.1, 1.1, 0.1]}], 'acute_edges': 7, 'ok': False}
+
+$ python3 nox/solid_check.py /home/runner/work/nox/nox/duet/overseer/topo_runs/pod1/pass5h_g100h12/pod1_print_mirror.stl --erode 1.0
+/home/runner/work/nox/nox/duet/overseer/topo_runs/pod1/pass5h_g100h12/pod1_print_mirror.stl FAIL {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [10806.9], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [{'kind': 'wall', 'thick_mm': 1.12, 'core_mm3': 3.56, 'at': [-139.1, 139.6, 19.9], 'span': [3.1, 1.1, 0.1]}], 'acute_edges': 8, 'ok': False}
+
+POD_HEADS {"part": "pod1", "tag": "g100h12", "rate": 0.737, "passed": true, "gate": false, "probe": {"t3 one washer": "16 of 16", "t4 two washers": "16 of 16"}, "s": 1640}
