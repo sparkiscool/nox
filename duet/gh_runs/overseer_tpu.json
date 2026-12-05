@@ -1,0 +1,71 @@
+{
+ "runs": [
+  {
+   "name": "tpu2-final-Y01",
+   "minutes": 340,
+   "out": "duet/results/tpu2/gh/tpu2-final-Y01",
+   "cmd": "TPU2_SAVE=$OUT python3 duet/overseer/tpu2_field.py gh 1 final1:Y01"
+  },
+  {
+   "name": "tpu2-final-Y04",
+   "minutes": 340,
+   "out": "duet/results/tpu2/gh/tpu2-final-Y04",
+   "cmd": "TPU2_SAVE=$OUT python3 duet/overseer/tpu2_field.py gh 1 final1:Y04"
+  },
+  {
+   "name": "tpu2-final-Y05",
+   "minutes": 340,
+   "out": "duet/results/tpu2/gh/tpu2-final-Y05",
+   "cmd": "TPU2_SAVE=$OUT python3 duet/overseer/tpu2_field.py gh 1 final1:Y05"
+  },
+  {
+   "name": "tpu2-final-Y06",
+   "minutes": 340,
+   "out": "duet/results/tpu2/gh/tpu2-final-Y06",
+   "cmd": "TPU2_SAVE=$OUT python3 duet/overseer/tpu2_field.py gh 1 final1:Y06"
+  },
+  {
+   "name": "tpu2-refine-a",
+   "minutes": 340,
+   "out": "duet/results/tpu2/gh/tpu2-refine-a",
+   "cmd": "TPU2_SAVE=$OUT python3 duet/overseer/tpu2_field.py gh 4 refine1:X10 refine1:X08 refine1:R02 refine1:X15"
+  },
+  {
+   "name": "tpu2-refine-b",
+   "minutes": 340,
+   "out": "duet/results/tpu2/gh/tpu2-refine-b",
+   "cmd": "TPU2_SAVE=$OUT python3 duet/overseer/tpu2_field.py gh 4 refine1:X13 refine1:X01 screenc1:Y05 screenc1:Y06"
+  },
+  {
+   "name": "tpu2-screen-a",
+   "minutes": 340,
+   "out": "duet/results/tpu2/gh/tpu2-screen-a",
+   "cmd": "TPU2_SAVE=$OUT python3 duet/overseer/tpu2_field.py gh 4 screenc1:X11 screenc1:R06 screenc1:R07 screenc1:R08 screenc1:F22 screenc1:F23 screenc1:F24 screenc1:F25"
+  },
+  {
+   "name": "tpu2-screen-b",
+   "minutes": 340,
+   "out": "duet/results/tpu2/gh/tpu2-screen-b",
+   "cmd": "TPU2_SAVE=$OUT python3 duet/overseer/tpu2_field.py gh 4 screenc1:F26 screenc1:F27 screenc1:F28 screenc1:F29 screenc1:F30 screenc1:F31 screenc1:I01 screenc1:I02"
+  },
+  {
+   "name": "tpu2-screen-c",
+   "minutes": 340,
+   "out": "duet/results/tpu2/gh/tpu2-screen-c",
+   "cmd": "TPU2_SAVE=$OUT python3 duet/overseer/tpu2_field.py gh 4 screenc1:I03 screenc1:I04 screenc1:I06 screenc1:I07 screenc1:F01 screenc1:F02 screenc1:F03"
+  },
+  {
+   "name": "tpu2-screen-d",
+   "minutes": 340,
+   "out": "duet/results/tpu2/gh/tpu2-screen-d",
+   "cmd": "TPU2_SAVE=$OUT python3 duet/overseer/tpu2_field.py gh 4 screenc1:F04 screenc1:F05 screenc1:F06 screenc1:F07 screenc1:F08 screenc1:F09"
+  },
+  {
+   "name": "tpu2-screen-e",
+   "minutes": 340,
+   "out": "duet/results/tpu2/gh/tpu2-screen-e",
+   "cmd": "TPU2_SAVE=$OUT python3 duet/overseer/tpu2_field.py gh 4 screenc1:F10 screenc1:F11 screenc1:F12 screenc1:F13 screenc1:F14 screenc1:F15 screenc1:F16"
+  }
+ ],
+ "launch": "2026-12-05 rerun with the socket layer rule pinned (duet/results/tpu2/print_dirs.json); run 47503147212 had it off (gh_layers_off); I05 left out (no head placement for overseer+j)"
+}

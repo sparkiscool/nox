@@ -4,6 +4,8 @@
   curves.png        force against crush: today's foot and the pick's (and the runners-up), the flat landing's share marked
   section.png       today's foot and the pick's cut through, on the node face, the infill zones coloured
   before_after.png  the Overseer from the side: today's feet and the pick's
+  on_node.png       the pick's foot in place on its node (a front corner), beside today's, the ground under each
+  print_files.png   the pick's print files, as printed and cut through with their slicer zones
 
     python3 duet/overseer/tpu2_pics.py
 """
@@ -60,7 +62,9 @@ def field_png(J, out):
         for yy in range(Tp, B, 12):
             dr.line([(x, yy), (x, yy + 6)], fill=GRID, width=1)
     pk = (J.get("pick") or {}).get("id"); ru = [r["id"] for r in J.get("runners_up", [])]
-    for r in sorted(rows, key=lambda r: r["durability"]["verdict"] == "pass" and r["rules"]["gate"]):
+    pr = next(((X(r["mass_g"]), Y(min(r["h_land"], 200.0))) for r in rows if r["id"] == pk), None)
+    ru_done = []
+    for r in sorted(rows, key=lambda r: (r["durability"]["verdict"] == "pass" and r["rules"]["gate"], r["id"] == pk)):
         ok = r["durability"]["verdict"] == "pass" and r["rules"]["gate"]
         c = FAM.get(r["family"], INK) if ok else (190, 190, 195)
         x, y = X(r["mass_g"]), Y(min(r["h_land"], 200.0))
@@ -74,7 +78,15 @@ def field_png(J, out):
             txt(dr, (x + 22, y - 2), "pick", 18, INK, "lm")
         elif r["id"] in ru:
             dr.ellipse([x - 14, y - 14, x + 14, y + 14], outline=MUTE, width=2)
-            txt(dr, (x + 18, y), "runner-up", 15, MUTE, "lm")
+            dp = math.hypot(x - pr[0], y - pr[1]) if pr else 1e9
+            if dp < 20:                                            # under the pick's dot: its label below, on a leader
+                dr.line([(x, y + 18), (x, y + 38 + 22 * len(ru_done))], fill=MUTE, width=1)
+                txt(dr, (x, y + 40 + 22 * len(ru_done)), "runner-up", 15, MUTE, "mt")
+            elif dp < 70:                                          # near it: the label on the far side
+                txt(dr, (x - 18, y), "runner-up", 15, MUTE, "rm")
+            else:
+                txt(dr, (x + 18, y), "runner-up", 15, MUTE, "lm")
+            ru_done.append(r["id"])
     ly = Tp + 10
     used = []
     for r in rows:
@@ -96,13 +108,21 @@ def curves_png(J, out):
     sets = [("today", T2.TODAY["B"], (150, 150, 156), 3)]
     if J.get("pick"):
         sp = J["pick"]["spec"].get("feet")
+        at = J["pick"]["spec"].get("feet_at") or {}
         if sp:
-            sets.append(("pick", sp, (220, 70, 80), 5))
-    for r, c in zip(J.get("runners_up", []), ((64, 140, 200), (90, 170, 160))):
+            sets.append(("pick" if not at else "pick, " + ("corner and end feet" if len(at) == 2 and "B1" in at else "most feet"),
+                         sp, (220, 70, 80), 5))
+        shades = iter([(240, 140, 120), (200, 100, 170), (240, 180, 180)])
+        for k, q in {json.dumps(v, sort_keys=True): (n, v) for n, v in at.items()}.items():
+            nodes = sorted(n for n, v in at.items() if json.dumps(v, sort_keys=True) == k)
+            sets.append(("pick, " + ("side feet" if set(nodes) == {"B1", "B5"} else "front corners" if set(nodes) == {"B0", "B6"}
+                                     else "its other feet"), q[1], next(shades, (240, 150, 150)), 4))
+    for r, c, nm in zip(J.get("runners_up", []), ((64, 140, 200), (90, 170, 160)), ("first runner-up", "second runner-up")):
         row = next(x for x in J["rows"] if x["id"] == r["id"])
         sp = row["spec"].get("feet")
         if sp:
-            sets.append(("runner-up", sp, c, 3))
+            same = J.get("pick") and json.dumps(sp, sort_keys=True) == json.dumps(J["pick"]["spec"].get("feet"), sort_keys=True)
+            sets.append((nm + (", under the pick's" if same else ""), sp, c, 3))
     curves = []
     for nm, sp, c, w in sets:
         q = {k: v for k, v in sp.items() if not k.startswith("_")}
@@ -118,13 +138,12 @@ def curves_png(J, out):
     ys = Yf(1100.0)                       # one foot first: the rim joint B7-B0 lets go near here (F, the field's tilt cases)
     for x in range(L, R, 12):
         dr.line([(x, ys), (x + 6, ys)], fill=MUTE, width=1)
-    txt(dr, (R + 10, ys), "one foot down: the frame's", 14, MUTE, "lb")
-    txt(dr, (R + 10, ys + 2), "weakest joint lets go", 14, MUTE, "lt")
+    txt(dr, (L + 12, ys - 4), "one foot down: the frame's weakest joint lets go", 14, MUTE, "lb")
     ly = Tp + 20
     for nm, a, c, w in curves:
-        pts = [(X(x), Yf(f)) for x, f in a]
-        dr.line(pts, fill=c, width=w)
         dr.line([(R + 10, ly), (R + 50, ly)], fill=c, width=w); txt(dr, (R + 58, ly), nm, 16, INK, "lm"); ly += 30
+    for nm, a, c, w in reversed(curves):                 # the pick drawn last, on top of a runner-up that shares its foot
+        dr.line([(X(x), Yf(f)) for x, f in a], fill=c, width=w)
     img.save(out, optimize=True)
 
 
@@ -170,6 +189,9 @@ def section_png(J, out):
 
 ASM = os.path.join(HERE, "overseer_duet.assembly.json")
 MESHES = os.path.join(HERE, "meshes")
+# V2 with the top ring bare (Spark 5 Dec), built by design.main into a folder of its own (TPU2_BARE_ASM, its meshes/ beside it); unset
+# or missing, the drawn V2 is used with its top domes left out
+ASM_BARE = os.environ.get("TPU2_BARE_ASM", "")
 
 
 def _hex(c):
@@ -177,16 +199,16 @@ def _hex(c):
     return tuple(int(c[i:i + 2], 16) for i in (0, 2, 4))
 
 
-def assembly():
+def assembly(asm=ASM, meshes=MESHES):
     """V2's parts as drawn (duet/overseer/overseer_duet.assembly.json, meshes/): [(name, trimesh in world, rgb)]"""
     import trimesh
-    A = json.load(open(ASM))
+    A = json.load(open(asm))
     out = []
     for p in A["parts"]:
         f = p.get("file") or p.get("mesh")
         if not f:
             continue
-        fp = os.path.join(MESHES, os.path.basename(f))
+        fp = os.path.join(meshes, os.path.basename(f))
         if not os.path.exists(fp):
             continue
         m = trimesh.load(fp, force="mesh")
@@ -212,21 +234,28 @@ def stretch(m, H_old, H_new, f=3.0):
 
 
 def before_after_png(J, out):
-    """V2 as drawn, from the side and three quarters: today's TPU feet and tops (blue) and the pick's (red), the ground under each"""
+    """V2 as drawn, from the side and three quarters: today's (top domes on, today's feet, blue) and the pick's (the top ring bare,
+    Spark 5 Dec, and the pick's feet, red), the ground under each"""
     pk = J.get("pick") or {}
     sp = pk.get("spec", {})
     parts = assembly()
+    if ASM_BARE and os.path.exists(ASM_BARE):
+        bare = assembly(ASM_BARE, os.path.join(os.path.dirname(ASM_BARE), "meshes"))
+    else:
+        bare = [q for q in parts if not q[0].startswith("dome T")]
     W, H = 1600, 900
     img = Image.new("RGB", (W, H), BG); dr = ImageDraw.Draw(img)
     from duet.bumpers import v2pics as P2
-    txt(dr, (24, 18), "Overseer V2 as drawn: today's TPU feet and the pick's", 24)
+    topped = any(q[0].startswith("dome T") for q in parts)     # the drawn V2 went bare on 5 Dec: then both rows are bare
+    txt(dr, (24, 18), "Overseer V2: today, and with the top ring bare and the pick's feet" if topped else
+        "Overseer V2, the top ring bare: today's feet, and the pick's", 24)
     drop = set(sp.get("drop") or [])
     views = [((0.0001, -1.0, 0.0001), "from the side"), ((0.9, -1.0, 0.45), "three quarters")]
     cells = [(24, 90, W // 2 - 12, H // 2 + 10), (W // 2 + 12, 90, W - 24, H // 2 + 10),
              (24, H // 2 + 60, W // 2 - 12, H - 70), (W // 2 + 12, H // 2 + 60, W - 24, H - 70)]
-    for row, (nm, spec) in enumerate((("today", {}), ("pick", sp))):
+    for row, (nm, spec, pp) in enumerate((("today", {}, parts), ("pick", sp, bare))):
         items = []
-        for name, m, col in parts:
+        for name, m, col in pp:
             if name.startswith("dome "):
                 n = name.split()[1]; role = n[0]
                 if n in drop and nm == "pick":
@@ -251,7 +280,97 @@ def before_after_png(J, out):
                 y = (box[1] + box[3]) / 2 - (np.array([0, 0, zmin]) - c) @ u * sc
                 dr.line([(box[0] + 20, y), (box[2] - 20, y)], fill=INK, width=2)
             txt(dr, (box[0] + 6, box[1] - 4), f"{nm}, {vn}", 18, INK)
-    txt(dr, (24, H - 40), "blue: today's TPU feet and tops; red: the pick's; the black line is the ground", 16, MUTE)
+    txt(dr, (24, H - 40), ("blue: today's TPU feet and tops" if topped else "blue: today's TPU feet") +
+        "; red: the pick's feet; the black line is the ground", 16, MUTE)
+    img.save(out, optimize=True)
+
+
+def _near(m, c, R):
+    """the faces of m within R of c (a close-up keeps only what is near the node)"""
+    k = np.where(np.linalg.norm(m.triangles_center - c, axis=1) < R)[0]
+    return None if len(k) == 0 else m.submesh([k], append=True)
+
+
+def on_node_png(J, out, node="B0"):
+    """the pick's foot in pose on its node (V2 as drawn, the foot stretched to the pick's crown as before_after draws it) beside
+    today's on the same node, the same view and scale: the node, its tubes and the foot; the black line is the ground the drone
+    stands on (the lowest foot)"""
+    from duet.bumpers import v2pics as P2
+    pk = J.get("pick") or {}
+    sp = pk.get("spec", {})
+    at = sp.get("feet_at") or {}
+    foot = at.get(node) or sp.get("feet")
+    parts = [q for q in assembly() if not q[0].startswith("dome T")]
+    dome = next(m for n, m, _ in parts if n == f"dome {node}")
+    c = next(m for n, m, _ in parts if n == f"node {node}").bounds.mean(0)
+    c = 0.5 * (c + dome.bounds.mean(0))
+    o = np.array([c[0], c[1], 0.0]); o /= np.linalg.norm(o)
+    t = np.array([-o[1], o[0], 0.0])
+    view = o + 0.7 * t + np.array([0.0, 0.0, 1e-4])
+    W, H = 1500, 640
+    img = Image.new("RGB", (W, H), BG); dr = ImageDraw.Draw(img)
+    txt(dr, (24, 18), "The pick's foot in place on its node, beside today's", 24)
+    where = {"B0": "a front corner", "B6": "a front corner", "B1": "a side node", "B5": "a side node"}.get(node, "a bottom node")
+    cells = [(24, 90, W // 2 - 12, H - 70), (W // 2 + 12, 90, W - 24, H - 70)]
+    for (nm, spec, col), box in zip((("today", None, (64, 140, 200)), ("the pick", foot, (220, 70, 80))), cells):
+        items, feet = [], []
+        for name, m, cl in parts:
+            if name.startswith("dome "):
+                if spec:
+                    n = name.split()[1]
+                    m = stretch(m, T2.TODAY["B"]["H"], float((at.get(n) or sp["feet"])["H"]))
+                feet.append(m)
+                cl = col if name == f"dome {node}" else tuple(int(0.4 * q + 0.6 * 235) for q in col)
+            else:
+                cl = tuple(int(0.75 * q + 0.25 * 235) for q in cl)
+            near = _near(m, c, 150.0)
+            if near is not None:
+                items.append((near, cl))
+        sub = Image.new("RGB", (box[2] - box[0], box[3] - box[1]), BG)
+        cv = c - np.array([0.0, 0.0, 20.0])                    # the node, its foot and the ground in the middle
+        sc = P2.draw_meshes(sub, (0, 0, sub.width, sub.height), items, view, scale=4.4, centre=cv)
+        d, r, u = P2.basis(view)
+        zg = min(float(m.vertices[:, 2].min()) for m in feet)
+        y = sub.height / 2 - (np.array([c[0], c[1], zg]) - cv) @ u * sc
+        ImageDraw.Draw(sub).line([(10, y), (sub.width - 10, y)], fill=INK, width=3)
+        img.paste(sub, box[:2])
+        dr.rectangle(box, outline=GRID, width=1)
+        txt(dr, (box[0] + 8, box[1] - 30), f"{nm}, on {where}", 20, INK)
+    txt(dr, (24, H - 40), "blue: today's foot; red: the pick's; the black line is the ground; the pick stands the drone higher", 16, MUTE)
+    img.save(out, optimize=True)
+
+
+def print_files_png(out):
+    """the pick's print files (tpu2_build.py: duet/overseer/print_tpu2/), each as printed and cut through its axis with its
+    slicer zones coloured (the stop, the solid base), the same scale, no numbers"""
+    import trimesh
+    from duet.bumpers import v2pics as P2
+    R = json.load(open(os.path.join(HERE, "print_tpu2", "results.json")))
+    name = lambda nodes: ("the front corners" if set(nodes) == {"B0", "B6"} else "the side feet, denser" if set(nodes) == {"B1", "B5"}
+                          else "the other four feet" if len(nodes) == 4 else "the feet")
+    ps = list(R["parts"].values())
+    W, H = 420 * len(ps) + 40, 760
+    img = Image.new("RGB", (W, H), BG); dr = ImageDraw.Draw(img)
+    txt(dr, (24, 18), "The pick's print files: as printed, and cut through", 24)
+    for i, x in enumerate(ps):
+        fs = {f["what"]: trimesh.load(os.path.join(ROOT, f["file"]), force="mesh") for f in x["files"]}
+        b = fs["body"]
+        box = (30 + i * 420, 110, 30 + (i + 1) * 420 - 20, 400)
+        P2.draw_meshes(img, box, [(b, ZONE["tpu"])], (0.8, -1.0, 0.6), scale=6.0, centre=b.bounds.mean(0))
+        from duet.bumpers import v2build as VB
+        q = {k: v for k, v in x["spec"].items() if not k.startswith("_")}
+        gb, gz = T2.body(q)
+        items = [(VB.tm(gb), ZONE["tpu"])]
+        for nm_, m, rho in T2.modifiers(q)[1:]:
+            items.append((VB.tm(gb ^ m), ZONE["stop"]))      # the slicer applies a modifier only where the part is
+        items.append((VB.tm(gz), ZONE["solid"]))
+        box2 = (30 + i * 420, 420, 30 + (i + 1) * 420 - 20, H - 70)
+        P2.draw_section(img, box2, items, scale=6.0, origin=np.zeros(3))
+        txt(dr, ((box[0] + box[2]) // 2, 80), name(x["nodes"]), 20, INK, "ma")
+    x = 40
+    for nm, c in (("honeycomb", ZONE["tpu"]), ("stiff stop", ZONE["stop"]), ("solid base", ZONE["solid"])):
+        dr.rectangle([x, H - 49, x + 18, H - 31], fill=c, outline=INK)
+        txt(dr, (x + 26, H - 40), nm, 15, INK, "lm"); x += 26 + int(dr.textlength(nm, font=font(15))) + 30
     img.save(out, optimize=True)
 
 
@@ -300,6 +419,9 @@ def main():
     curves_png(J, os.path.join(PICS, "curves.png"))
     section_png(J, os.path.join(PICS, "section.png"))
     before_after_png(J, os.path.join(PICS, "before_after.png"))
+    on_node_png(J, os.path.join(PICS, "on_node.png"))
+    if os.path.exists(os.path.join(HERE, "print_tpu2", "results.json")):
+        print_files_png(os.path.join(PICS, "print_files.png"))
     if os.path.exists(os.path.join(ROOT, "duet", "bumpers", "print_v3", "results.json")):
         coupons_png(os.path.join(PICS, "coupons.png"))
     print("pictures in", PICS)

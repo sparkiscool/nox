@@ -39,17 +39,27 @@ def knee(law):
 def durability(row, laws):
     """life class at the 30 cm design landing (the deepest foot crush of the five landings), landings, a year's stiffness loss,
     the static load, verdict (DEFAULT fail: under 1000 full-energy landings or over 10 % stiffness lost in a year)"""
-    lawB = laws.get(row["id"], laws["today"])["law"]
-    stroke = lawB[-2][0]; kn = knee(lawB)
-    crush = max((f[1] for c in row["cases"] for f in c["feet"] if f[0].startswith("XB")), default=0.0)
-    if crush >= stroke - 0.5:
-        cls = "bottomed"
-    elif crush >= kn:
-        cls = "densifying"
-    else:
-        cls = "plateau"
-    landings, why = LIFE[cls]
     sp = row.get("spec", {})
+
+    def law_of(x):                   # each foot's own law (a per-node foot where feet_at gives one), from its spec (E)
+        q = (sp.get("feet_at") or {}).get(x[1:]) or sp.get("feet")
+        if q is None:
+            return laws["today"]["law"]
+        from duet.overseer import tpu2_field as TF
+        return TF.part(q, "B")["law"]
+    order = ["plateau", "densifying", "bottomed"]
+    cls, crush, kn, stroke = "plateau", 0.0, None, None
+    for c in row["cases"]:
+        for f in c["feet"]:
+            if not f[0].startswith("XB"):
+                continue
+            lw = law_of(f[0]); st = lw[-2][0]; k_ = knee(lw)
+            c_ = "bottomed" if f[1] >= st - 0.5 else "densifying" if f[1] >= k_ else "plateau"
+            if (order.index(c_), f[1]) > (order.index(cls), crush):
+                cls, crush, kn, stroke = c_, f[1], k_, st
+    if kn is None:
+        lw = law_of("XB0"); stroke, kn = lw[-2][0], knee(lw)
+    landings, why = LIFE[cls]
     walls = all((sp.get(k) or {}).get("walls", True) for k in ("feet", "tops"))
     yl = YEAR_LOSS["walled" if walls else "open"]
     notes = [why, "softening " + SOFTENING]
@@ -73,8 +83,12 @@ def durability(row, laws):
 
 
 def rules(row):
-    """the hard rules a candidate meets or breaks (CLAUDE.md): side and front hits at 1.5 m/s, sensors >= 100 Hz, TPU place"""
+    """the hard rules a candidate meets or breaks (CLAUDE.md): side and front hits at 1.5 m/s, the skid onto one foot at 1.5 m/s
+    (the landing model's one-node corners, tpu2_field.skid_one; None: not run), sensors >= 100 Hz, TPU place"""
     out = dict(side_ok=all(w["u"] <= 1.0 for w in row["walls"]), v_side=row["v_side"])
+    sk = row.get("skid")
+    out["skid_ok"] = None if not sk else bool(sk["ok"])
+    out["v_skid"] = None if not sk else sk["v_safe"]
     sp = row.get("spec", {})
     if sp.get("iso"):
         vb = row.get("vib") or {}
@@ -85,8 +99,58 @@ def rules(row):
         out["tpu_isolators"] = sp["iso"]["type"].startswith("tpu")
     else:
         out["sensors_ok"] = True
-    out["gate"] = out["side_ok"] and out["sensors_ok"]
+    out["gate"] = out["side_ok"] and out["sensors_ok"] and out["skid_ok"] is not False
     return out
+
+
+def concept(r):
+    """what makes a design different (the runners-up are other designs, not the pick a few mm taller): the main foot's form,
+    pattern, stop and step (not its crown); the nodes with their own foot and whether it has a stop; a mount, a fuse, bare nodes, the splay"""
+    sp = r.get("spec") or {}
+    f = sp.get("feet") or {}
+    at = sp.get("feet_at") or {}
+    return json.dumps(dict(kind=f.get("kind", "column"), pattern=f.get("pattern", "honeycomb"),
+                           stop=bool(f.get("stop")), step=bool(f.get("step")), at=sorted(at),
+                           at_stop=sorted(n for n, v in at.items() if v.get("stop")), iso=(sp.get("iso") or {}).get("type"),
+                           fuse=bool(sp.get("fuse")), drop=sorted(sp.get("drop") or []), tilt=sp.get("feet_tilt")), sort_keys=True)
+
+
+MIRROR = {"XB0": "XB6", "XB1": "XB5", "XB2": "XB4", "az45": "az315", "az90": "az270", "az135": "az225"}
+MIRROR.update({v: k for k, v in MIRROR.items()})
+
+
+def _key(case):
+    """a case's name up to its foot list ('tilt30 az45', 'one foot XB0 tilt 30'), and its mirror's"""
+    k = case.split(" on ")[0]
+    return k, " ".join(MIRROR.get(w, w) for w in k.split())
+
+
+def final_read(f):
+    """what a final (run_v2 with the 30 deg tilts) shows, F: the lowest case (h_full) and what stops it; the feet's own limit
+    (h_feet: the lowest laddered case that is not the velcro pack strap, a part of the pack's carrier common to every option);
+    and the cases its confirm drop failed (u over 1.01) that it did not ladder, nor their mirror (unresolved: their height is
+    only known to be under the confirm drop's)"""
+    r = f.get("run_v2") or {}
+    s = r.get("summary") or {}
+    strap = lambda w: str(w or "").startswith("velcro pack")
+    lad = {_key(c["case"])[0]: c for c in r.get("cases", []) if c.get("h_cm") is not None}
+    joint = [c["h_cm"] for c in lad.values() if not strap(c.get("where"))]
+    un = []
+    for case, u, chk, where in r.get("confirm", []):
+        k, m = _key(case)
+        if u > 1.01 and k not in lad and m not in lad:
+            un.append(dict(case=k, u=round(u, 2), check=chk, where=str(where)[:40], strap=strap(where)))
+    return dict(h_full=s.get("worst_cm"), full_case=s.get("worst_case"), full_fail=s.get("worst_fail"),
+                h_feet=min(joint) if joint else None, strap_cm=min((c["h_cm"] for c in lad.values() if strap(c.get("where"))),
+                                                                 default=None),
+                unresolved=un, resolved=not any(not x["strap"] for x in un), strap_resolved=not any(x["strap"] for x in un),
+                bounce_cm=(f.get("rebound") or {}).get("bounce_cm"), mass_g=f.get("mass_g"))
+
+
+def full_score(J, cid, mass_g):
+    """the full landing model's worst height per kg (run_v2, F), or None without a final"""
+    s = ((J.get(cid) or {}).get("run_v2") or {}).get("summary") or {}
+    return None if s.get("worst_cm") is None else s["worst_cm"] / (mass_g / 1000.0)
 
 
 def collect():
@@ -99,32 +163,68 @@ def collect():
     for p in sorted(glob.glob(os.path.join(OUT, "screen", "*.json"))):
         r = json.load(open(p))
         r["durability"] = durability(r, laws)
+        sk = os.path.join(OUT, "skid", f"{r['id']}.json")
+        r["skid"] = json.load(open(sk)) if os.path.exists(sk) else None
         r["rules"] = rules(r)
         r["score"] = round(r["h_land"] / (r["mass_g"] / 1000.0), 2)              # cm of safe drop per kg
         rows.append(r)
     base = next((r for r in rows if r["id"] == "F00"), None)
-    ok = [r for r in rows if r["durability"]["verdict"] == "pass" and r["rules"]["gate"]]
     finals = {}
     for p in glob.glob(os.path.join(OUT, "final_*.json")):
         f = json.load(open(p)); finals[f["id"]] = f
+    ok = [r for r in rows if r["durability"]["verdict"] == "pass" and r["rules"]["gate"] and r["rules"]["skid_ok"]
+          and r["family"] != "soft mount"]   # no soft mount (TPU rule, 100 Hz); the skid run and passed
     rank = sorted(ok, key=lambda r: -r["score"])
     pick = None
     if rank:
         best = rank[0]["score"]
         near = [r for r in rank if r["score"] >= (1 - TIE) * best]
         pick = min(near, key=lambda r: r["mass_g"])
-        ru = [r for r in rank if r["id"] != pick["id"]][:2]
+        ru, seen = [], {concept(pick)}
+        for r in rank:                                   # the best of each other design (within 3 % of it, the lightest)
+            if concept(r) not in seen and len(ru) < 2:
+                same = [q for q in rank if concept(q) == concept(r) and q["score"] >= (1 - TIE) * r["score"]]
+                ru.append(min(same, key=lambda q: q["mass_g"])); seen.add(concept(r))
+        # the full landing model decides among the finalists (5 Dec, the layer rule on): every tall foot stops at the velcro pack
+        # strap on a rear 30 deg landing near 51 cm, so the feet are rated on their own limit (h_feet per kg), a final with a
+        # joint case left unresolved never outranks a resolved one, within 3 % the lightest; the runners-up are the next
+        # finalists of two other designs
+        fr = {cid: final_read(f) for cid, f in finals.items()}
+        fin = [r for r in ok if r["id"] in fr and fr[r["id"]]["h_feet"] is not None]
+        swapped = None
+        if fin:
+            sc = lambda r: fr[r["id"]]["h_feet"] / (r["mass_g"] / 1000.0)
+            pool = [r for r in fin if fr[r["id"]]["resolved"]] or fin
+            top = max(sc(r) for r in pool)
+            new = min((r for r in pool if sc(r) >= (1 - TIE) * top), key=lambda r: r["mass_g"])
+            if new["id"] != pick["id"]:
+                swapped = pick["id"]
+            pick = new
+            ru, seen = [], {concept(pick)}
+            for r in sorted(fin, key=lambda r: -sc(r)):
+                if concept(r) not in seen and len(ru) < 2:
+                    ru.append(r); seen.add(concept(r))
     else:
-        ru = []
+        ru, swapped = [], None
     slim = lambda r: dict(id=r["id"], family=r["family"], label=r["label"], mass_g=r["mass_g"], h_land=r["h_land"],
                           h_flat=r["h_flat"], h_tilt=r["h_tilt"], worst_case=r["worst_case"], v_side=r["v_side"], score=r["score"],
                           durability=r["durability"]["verdict"], life=r["durability"]["cls"], gate=r["rules"]["gate"],
-                          final=(finals.get(r["id"], {}).get("run_v2", {}).get("summary")))
-    J = dict(title="Overseer V2: the best TPU shock absorption (5 Dec)", drone="overseer+j (V2 with the joint pick)",
+                          v_skid=r["rules"]["v_skid"], skid_ok=r["rules"]["skid_ok"],
+                          final=(finals.get(r["id"], {}).get("run_v2", {}).get("summary")),
+                          final_read=(final_read(finals[r["id"]]) if r["id"] in finals else None))
+    J = dict(title="Overseer V2: the best TPU shock absorption (5 Dec)", drone="overseer+j (V2 with the joint pick), the top ring bare (Spark 5 Dec)",
              method="duet/overseer/TPU_V2.md", score="safe landing height (cm, lowest of five governing landings) per kg, F",
              baseline=slim(base) if base else None, field=[slim(r) for r in rows],
              pick=dict(slim(pick), spec=pick["spec"], parts=pick["spec"]) if pick else None,
-             runners_up=[slim(r) for r in ru], rows=rows, finals=finals, tag="F (grams E, durability E)")
+             runners_up=[slim(r) for r in ru], rows=rows, finals=finals, swapped_from=swapped,
+             pick_rule="the screen (cm per kg, within 3 % the lightest) picks the finalists; the full landing model (run_v2, 30 deg "
+                       "tilts) decides: every tall foot stops at the velcro pack strap (rear 30 deg, near 51 cm, the carrier's), so "
+                       "the feet are rated on their own joint limit per kg; a final that left a failing case unladdered is "
+                       "unproven and never outranks a resolved one; within 3 % the lightest; runners-up the next finalists",
+             tag="F (grams E, durability E)")
+    nj = os.path.join(OUT, "notes.json")                 # the page card's two lines (content_tpu_v2.py), written with the notes
+    if os.path.exists(nj):
+        J["page_lines"] = (json.load(open(nj)).get("page_lines") or [])[:2]
     json.dump(J, open(FIELD, "w"), indent=1, default=float)
     print(f"{len(rows)} rows; pick {pick['id'] if pick else None}; runners-up {[r['id'] for r in ru]}")
     for r in sorted(rows, key=lambda r: -r["score"]):
