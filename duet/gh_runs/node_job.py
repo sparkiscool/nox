@@ -38,10 +38,26 @@ def run(cmd, capture=True):
     return r.returncode, ""
 
 
+SEAT_SRC = "duet/overseer/topo/rq_full26_nd/seat_room/meshes"   # the domed build's T nodes (node_room VARIANTS full26_nd seat_room)
+
+
+def seats():
+    """the T nodes' prep takes its freed seat from the domed build's T meshes at node_room's seat_room path: put the committed copies there"""
+    sys.path[:0] = [ROOT, os.path.join(ROOT, "duet")]
+    from duet.lib import node_room as NR
+    dst = NR.VARIANTS["full26_nd"]["seat_room"]
+    os.makedirs(os.path.join(dst, "meshes"), exist_ok=True)
+    for f in glob.glob(os.path.join(ROOT, SEAT_SRC, "*.stl")):
+        if not os.path.exists(os.path.join(dst, "meshes", os.path.basename(f))):
+            shutil.copy(f, os.path.join(dst, "meshes"))
+
+
 def build(work, layout, part, pas):
     """the drone build in work/ (not uploaded); with a layout, the node's setup on it (nose_layout.py: v2 patched in its process)"""
     if os.path.exists(os.path.join(work, "overseer_duet.assembly.json")):
         return
+    if "_nd" in pas:
+        seats()
     if layout:
         variant = pas[len("rq_"):-len("_" + layout)]
         rc, _ = run([sys.executable, "duet/tools/nose_layout.py", layout, "--parts", part, "--plan", f"{variant}={part}", "--build", work,

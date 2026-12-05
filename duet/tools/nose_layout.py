@@ -7,7 +7,7 @@ on the real meshes (duet/tests/l2_field.py) and the build's mass, CG and checks 
         [--no-rate] [--no-field]
 Layout letters: B the split S0 / S6 at the middle of NA-B0 / NA-B6, braced to T0 / T7 and B7 (3 mm, 9 mm sockets); N full collars
 to the centre on NA (and on S0 / S6 with B): no slim neck, which carries the socket's moment (design.bn NECK_AT); x the committed
-layout (B7's 30 mm rim sockets, v2.RIM_SEC: a name only). The screen on the bare build (5 Dec, F unless tagged): today's NA
+layout (B7's 30 mm rim sockets, v2.RIM_SEC: a name only). Spark kept B (5 Dec): v2.py builds it, so B patches nothing now. The screen on the bare build (5 Dec, F unless tagged): today's NA
 handling 1.426 (NA-B6's middle), hit 0.718; A, NA-B0 / B6 sockets 22.5 deep: handling 2.43 (the print direction turned); B: handling
 0.947, +x wall hit 1.03; C, NA-B0 / B6 in 6 x 4: hit 1.15, handling 1.04."""
 import os, sys, json, time, argparse, subprocess
@@ -21,7 +21,7 @@ def patch(layout):
     from duet.overseer import v2 as V2
     R = V2.ROW29
     split = "B" in layout
-    if split:
+    if split and "S0" not in R["NOSE"]:      # the split is committed in v2.py since 5 Dec (Spark kept option B): then B is a name
         NA = np.asarray(V2.NA, float); B0 = np.asarray(V2.B0, float)
         S0 = tuple(float(x) for x in NA + 0.5 * (B0 - NA)); S6 = (S0[0], -S0[1], S0[2])
         R["NOSE"] = {"NA": V2.NA, "S0": S0, "S6": S6}
