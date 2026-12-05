@@ -1517,10 +1517,12 @@ CONQUEST = ("The Conquest core", "Conquest side bumper", "Conquest core B")
 # the Conquest band: the wheel layout's pictures (duet/conquest/layout_wheels/layout.py), a short label each; the swing-arm
 # bumper's press view is gone with the bumper
 CONQUEST_PICS_DIR = os.path.join(REPO, "duet/conquest/layout_wheels/pics")
-CONQUEST_PICS = [("flight.png", "In flight", "the Conquest in flight: four props, a drive wheel each side, the cage on top", 1100, False),
-                 ("plan.png", "From above", "the Conquest from above: nothing under the prop discs but the arms", 1000, False),
+CONQUEST_PICS = [("plan.png", "From above", "the Conquest from above with the props' wash keep-outs: wheels right behind the front props", 1000, False),
                  ("drive.png", "Takeoff and drive", "the Conquest from the side: level on its stand for takeoff, nose up to drive",
-                  1400, True)]
+                  1400, True),
+                 ("section.png", "Beside the wheel", "a section beside the wheel: wheel, axle, gears and motor clear of the props' wash", 1300, True),
+                 ("candidates.png", "Wheel mounts", "four ways to carry the wheel: through-axle, stub axles, fork off the cage, A-frame", 1290, True),
+                 ("flight.png", "In flight", "the Conquest in flight: four props, a drive wheel each side on the through-axle", 1100, False)]
 JOINTS = ("Stronger joints for landings",)                                    # content_joints.py: its own band near the top                    # content_node_preview.py: its own band near the top
 
 
