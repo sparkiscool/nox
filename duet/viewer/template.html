@@ -259,6 +259,7 @@ th,td{padding:6px 4px}
             <button type="button" id="v-duet" data-v="duet" aria-pressed="false">Duet</button>
             <button type="button" id="v-current" data-v="current" aria-pressed="false">Current</button>
             <button type="button" id="v-both" data-v="both" aria-pressed="true">Both</button>
+            <button type="button" id="v-conquest" data-v="conquest" aria-pressed="false" hidden>Conquest</button>
           </div></div>
         <div class="ctl"><span class="cl" id="l-view">Colour by</span>
           <div class="seg" role="group" aria-labelledby="l-view" id="segView">
@@ -293,9 +294,16 @@ th,td{padding:6px 4px}
         </div>
       </div>
     </div>
-    <nav class="jump" aria-label="Sections"><a href="#domeview">Bumpers up close</a><a href="#bumpers">Bumpers</a><a href="#nodes">Nodes</a><a href="#joints">Joints</a><a href="#elec">Electronics</a><a href="#more">More pictures</a></nav>
+    <nav class="jump" aria-label="Sections"><a href="#topo">Topology</a><a href="#domeview">Bumpers up close</a><a href="#bumpers">Bumpers</a><a href="#nodes">Nodes</a><a href="#joints">Joints</a><a href="#elec">Electronics</a><a href="#more">More pictures</a></nav>
   </div>
 </header>
+
+<section class="band" id="topo">
+  <div class="wrap">
+    <h2>Parts through topology</h2>
+    {{TOPO}}
+  </div>
+</section>
 
 <section class="band" id="domeview">
   <div class="wrap">
@@ -736,17 +744,18 @@ th,td{padding:6px 4px}
   }
   function legend() {
     var d = droneCfg(state.drone); if (!d) return;
-    var du = d.v.duet, cu = d.v.current;
-    $("lg-du-t").textContent = du ? d.n + " Duet, in colour" : d.n + " Duet: not built yet";
-    $("lg-du-m").textContent = du ? fmtMass(du.mass) : "";
+    var du = d.v.duet, cu = d.v.current, cq = d.v.conquest, isCq = state.ver === "conquest" && !!cq;
+    $("lg-du-t").textContent = isCq ? (cq.label || d.n + " Conquest") + ", core only" : du ? d.n + " Duet, in colour" : d.n + " Duet: not built yet";
+    $("lg-du-m").textContent = isCq ? fmtMass(cq.mass) : du ? fmtMass(du.mass) : "";
     $("lg-cu-t").textContent = cu ? (cu.label || "Current") + (state.ver === "both" ? ", grey ghost" : "") : "Current design: not found";
     $("lg-cu-m").textContent = cu ? fmtMass(cu.mass) : "";
     $("lg-du").className = "lg" + (state.ver === "current" || !du ? " off" : "");
-    $("lg-cu").className = "lg" + (state.ver === "duet" || !cu ? " off" : "");
+    $("lg-cu").className = "lg" + (state.ver === "duet" || isCq || !cu ? " off" : "");
     if (!d.load || !du) { state.mode = "parts"; }
     var lo = state.mode === "load";
     $("m-load").disabled = !d.load || !du; pressGroup($("segView"), "data-m", state.mode);
     $("v-duet").disabled = !du; $("v-both").disabled = lo || !du || !cu; $("v-current").disabled = lo || !cu;
+    $("v-conquest").hidden = !cq; $("v-conquest").disabled = lo || !cq;
     pressGroup($("segVer"), "data-v", lo ? "duet" : state.ver);
     $("hint").textContent = lo ? "Pink is load: the lighter, the harder worked. Tap a part, or hover with a mouse."
                                : "Drag to turn, pinch or scroll to zoom, tap a part. Grid 50 mm; the arrow points forward.";
@@ -774,6 +783,8 @@ th,td{padding:6px 4px}
   function normaliseVer() {
     var d = droneCfg(state.drone); if (!d) return;
     state.ver = state.want;
+    if (state.ver === "conquest" && d.v.conquest) { pressGroup($("segVer"), "data-v", state.ver); return; }
+    if (state.ver === "conquest") state.ver = "both";
     if (!d.v.duet) state.ver = "current";
     else if (!d.v.current) state.ver = "duet";
     pressGroup($("segVer"), "data-v", state.ver);
@@ -1231,9 +1242,11 @@ th,td{padding:6px 4px}
       var lo = state.mode === "load";
       Object.keys(store).forEach(function (k) {
         var en = store[k]; if (!en.grp) return;
-        var isDu = en.version === "duet";
-        en.grp.visible = en.drone === state.drone && (lo ? isDu : (isDu ? state.ver !== "current" : state.ver !== "duet"));
-        var ghost = !isDu && state.ver === "both";
+        var isDu = en.version === "duet", isCq = en.version === "conquest";
+        // the Conquest core shows alone, in colour, on its own tab (Spark 5 Dec)
+        en.grp.visible = en.drone === state.drone && (lo ? isDu : isCq ? state.ver === "conquest"
+          : isDu ? (state.ver === "duet" || state.ver === "both") : (state.ver === "current" || state.ver === "both"));
+        var ghost = !isDu && !isCq && state.ver === "both";
         en.meshes.forEach(function (m) {
           var p = m.userData.p;
           if (lo) {
@@ -1314,8 +1327,9 @@ th,td{padding:6px 4px}
     function fillCard(mesh) {
       var p = mesh.userData.p, d = droneCfg(state.drone), L = d.load;
       var li = state.mode === "load" && L ? (mesh.userData.li || mesh.userData.rod) : null;
-      var isDu = mesh.userData.ver === "duet" || !!mesh.userData.rod;
-      $("cver").textContent = (isDu ? d.n + " Duet" : (d.v.current && d.v.current.label) || "Current") + (li ? ", load" : "");
+      var isCq = mesh.userData.ver === "conquest", isDu = isCq || mesh.userData.ver === "duet" || !!mesh.userData.rod;
+      $("cver").textContent = (isCq ? (d.v.conquest && d.v.conquest.label) || d.n + " Conquest"
+        : isDu ? d.n + " Duet" : (d.v.current && d.v.current.label) || "Current") + (li ? ", load" : "");
       $("cver").className = "ver" + (isDu ? "" : " cu");
       $("cname").textContent = p.name;
       var dl = $("cdl"); dl.textContent = "";
@@ -1402,6 +1416,10 @@ th,td{padding:6px 4px}
     function load(drone) {
       var d = droneCfg(drone); if (!d) return;
       if (!d.v.duet && !d.v.current) { miniLoad = false; setLoad(true, "No 3D data for the " + d.n + " yet.", null); return; }
+      if (state.ver === "conquest" && d.v.conquest) {
+        ensure(drone, "conquest").then(function () { return ensure(drone, "duet"); }).then(function () { return ensure(drone, "current"); });
+        return;
+      }
       var first = state.ver === "current" ? "current" : "duet";
       ensure(drone, first).then(function () { return ensure(drone, first === "duet" ? "current" : "duet"); });
     }
@@ -1410,7 +1428,7 @@ th,td{padding:6px 4px}
       apply: function () {
         apply();
         if (!touched && visibleEntries().length) fit();          // reframe a view the reader has not moved
-        var d = droneCfg(state.drone); if (d) { ensure(state.drone, "duet"); ensure(state.drone, "current"); }
+        var d = droneCfg(state.drone); if (d) { if (state.ver === "conquest") ensure(state.drone, "conquest"); ensure(state.drone, "duet"); ensure(state.drone, "current"); }
       },
       droneChanged: function () { select(null); fitted[state.drone] = false; apply(); if (visibleEntries().length) fit(); load(state.drone); }
     };

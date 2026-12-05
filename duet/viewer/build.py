@@ -47,7 +47,9 @@ DRONES = [
      "current": os.path.join(NOXEN, "systems/scout_v5.assembly.json"), "current_label": "Scout V1"},
     {"key": "overseer", "name": "Overseer",
      "duet": os.path.join(REPO, "duet/overseer/overseer_duet.assembly.json"),
-     "current": os.path.join(NOXEN, "systems/overseer.assembly.json"), "current_label": "Overseer V1"},
+     "current": os.path.join(NOXEN, "systems/overseer.assembly.json"), "current_label": "Overseer V1",
+     # the Conquest core (Spark 5 Dec: "make the conquest tab in the overseer section of the page just that core"): its own tab, alone
+     "conquest": os.path.join(REPO, "duet/conquest/core/conquest_core.assembly.json"), "conquest_label": "Overseer Conquest"},
 ]
 GROUPS = [("cage", "Cage"), ("carbon", "Carbon"), ("pods", "Pods / arms"), ("core", "Core"),
           ("pack", "Pack"), ("electronics", "Electronics"), ("sensors", "Sensors"), ("props", "Props")]
@@ -1444,6 +1446,7 @@ DROPPED = ("Carbon (on your stock)",)                                        # t
 ELEC = ("Overseer electronics on your mounts", "Overseer fit coupons")      # content_elec.py's cards: their own band near the top
 BUMP = ("V2 bumpers", "Bumper shape and infill")                              # content_bumpers.py and content_infill.py: their own band near the top
 NODES = ("Nodes grown round the rods: one node up close",)
+TOPO = ("Overseer parts through topology",)                                     # content_topo_parts.py: its own band near the top
 JOINTS = ("Stronger joints for landings",)                                    # content_joints.py: its own band near the top                    # content_node_preview.py: its own band near the top
 
 
@@ -1455,7 +1458,7 @@ def overnight_block(ov, only=None):
     cards = []
     for g in ov.get("groups") or []:
         t = str(g.get("title", ""))
-        if (not t.startswith(only)) if only else t.startswith(ON_SHOW + DROPPED + ELEC + BUMP + NODES + JOINTS): continue
+        if (not t.startswith(only)) if only else t.startswith(ON_SHOW + DROPPED + ELEC + BUMP + NODES + JOINTS + TOPO): continue
         hs = g.get("headers") or []
         rows = "".join("<tr>" + "".join(f'<td data-l="{T(hs[i] if i < len(hs) else "")}">{("<b>" + T(str(c)) + "</b>") if i == 0 else T(str(c))}</td>'
                                         for i, c in enumerate(r)) + "</tr>" for r in g.get("rows") or [])
@@ -2195,6 +2198,7 @@ def render(metrics, content, mans, cur_mans, cfg, problems, loads=None):
     hd["ELEC"] = overnight_block(content.get("overnight"), only=ELEC)
     hd["BUMP"] = overnight_block(content.get("overnight"), only=BUMP)
     hd["NODES"] = overnight_block(content.get("overnight"), only=NODES)
+    hd["TOPO"] = overnight_block(content.get("overnight"), only=TOPO)
     hd["JOINTS"] = overnight_block(content.get("overnight"), only=JOINTS)
     hd["PARTS"] = "".join(parts_block(d, mans.get(d["key"]), cur_mans.get(d["key"]), dcs.get(d["key"]) or {}) for d in DRONES)
     def wiring_block(drone, dc):
@@ -2226,7 +2230,7 @@ def render(metrics, content, mans, cur_mans, cfg, problems, loads=None):
     hd["CFG"] = json.dumps(cfg, separators=(",", ":")).replace("</", "<\\/")
     # Spark 5 Dec: "too much fucking data on that page no data just visuals". Every block keeps its pictures, 3D views, maps and
     # plots with a short label each; the tables, paragraphs and lists stay in content.json and the NOTES, off the page
-    for k in ("BUMP", "NODES", "JOINTS", "ELEC"):
+    for k in ("BUMP", "NODES", "JOINTS", "ELEC", "TOPO"):
         hd[k] = visual_only(hd[k])
     folds = [("overnight", "Overnight Scout pass", hd["OVERNIGHT"]), ("weight", "Weight", hd["WEIGHT"]), ("shape", "Scout shape", hd["SHAPE"]),
              ("sensors", "Sensors", hd["SENSORS"]), ("domes", "Old domes", hd["DOMES"]), ("pack", "Battery strap", hd["PACK"]),
@@ -2505,7 +2509,10 @@ def main(argv=None):
     written = []
     for d in DRONES:
         entry = {"k": d["key"], "n": (content.get("drones") or {}).get(d["key"], {}).get("name") or d["name"], "v": {}}
-        for version, path in (("duet", d["duet"]), ("current", d["current"])):
+        versions = [("duet", d["duet"]), ("current", d["current"])] + ([("conquest", d["conquest"])] if d.get("conquest") else [])
+        for version, path in versions:
+            if version == "conquest" and not os.path.exists(path):
+                log(f"  {d['key']}_conquest: not built yet, no tab ({path})"); continue
             if not os.path.exists(path):
                 log(f"  {d['key']}_{version}: manifest not found, skipped ({path})")
                 entry["v"][version] = None
@@ -2517,7 +2524,7 @@ def main(argv=None):
                 log(f"  {d['key']}_{version}: FAILED {e!r}")
                 entry["v"][version] = None; problems.append(f"{d['name']} {version}: mesh export failed.")
                 continue
-            (mans if version == "duet" else cur_mans)[d["key"]] = man
+            if version != "conquest": (mans if version == "duet" else cur_mans)[d["key"]] = man
             if version == "duet":
                 L = loads[d["key"]] = loads_file(d["key"])
                 lc = load_cfg(L)
@@ -2549,7 +2556,8 @@ def main(argv=None):
                     written += dfns
             sha = hashlib.sha1(open(fn, "rb").read()).hexdigest()[:10]       # cache-buster: a republish never shows stale meshes
             entry["v"][version] = {"f": "data/" + os.path.basename(fn) + "?v=" + sha, "b": os.path.getsize(fn), "mass": data["mass_g"],
-                                   "label": d["current_label"] if version == "current" else f"{d['name']} V2",
+                                   "label": (d["current_label"] if version == "current" else d["conquest_label"] if version == "conquest"
+                                             else f"{d['name']} V2"),
                                    "nt": data["ntris"]}
             written.append(fn)
         cfg["drones"].append(entry)
