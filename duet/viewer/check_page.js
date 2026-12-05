@@ -156,13 +156,19 @@ const nodeViews = [...page.matchAll(/<figure class="nodev" data-src="([^"]+)"/g)
   st.appendChild(new El("img")).className = "nodeposter"; st.appendChild(new El("p")).className = "nodemsg";
   return fig;
 });
+// the Conquest side bumper's press view (5 Dec): each <figure class="pressv">
+const pressViews = [...page.matchAll(/<figure class="pressv" data-src="([^"]+)"/g)].map(m => {
+  const fig = new El("figure"); fig.className = "pressv"; fig.attrs["data-src"] = m[1].replace(/&amp;/g, "&");
+  const st = fig.appendChild(new El("div")); st.className = "nodestage pressstage"; st.appendChild(new El("p")).className = "nodemsg";
+  return fig;
+});
 if (nodeViews.length > 1) { const st = nodeViews[1].children[0]; st.clientWidth = 390; st.clientHeight = 700; }   // the second as on a phone
 const consoleErrors = [];
 const rafQ = [];
 let fakeNow = 0;
 const sandbox = {
   console: {log() {}, warn() {}, error: (...a) => consoleErrors.push(a.join(" "))},
-  document: {getElementById: get, createElement: t => new El(t), addEventListener() {}, querySelectorAll: sel => sel === ".nodev" ? nodeViews : []},
+  document: {getElementById: get, createElement: t => new El(t), addEventListener() {}, querySelectorAll: sel => sel === ".nodev" ? nodeViews : sel === ".pressv" ? pressViews : []},
   location: {hash: ""}, setTimeout, clearTimeout, Promise, Math, JSON, Object, Array, Number, String, Uint8Array, Uint16Array,
   Uint32Array, Int16Array, Float32Array, TextDecoder, atob, parseInt, isFinite, decodeURIComponent, Error, Date,
   performance: {now: () => performance.now() + fakeNow},
@@ -356,6 +362,36 @@ const btn = (box, attr, val) => get(box).querySelectorAll("button").find(b => b.
       ok(bx.every(b => corners(b).every(p => inView.containsPoint(p))), src + ": the camera sees both nodes whole (stage " + st.clientWidth + " x " + st.clientHeight + ")");
     }
     ok(st.querySelector(".nodeposter").hidden && st.querySelector(".nodemsg").hidden, src + ": the still and the loading line hide once the 3D view is up");
+  }
+  // the press view: it loads, a press on the shell moves the shell so the most-stroked shock reaches its stroke, letting go returns it
+  for (const fig of pressViews) {
+    const src = fig.attrs["data-src"].split("?")[0], N = JSON.parse(fs.readFileSync(path.join(SITE, src), "utf8"));
+    const st = fig.querySelector(".pressstage"), cv = st.children.find(c => c.tagName === "canvas"), r = cv && cv.__r;
+    ok(r && r.last, src + ": the press view started and rendered");
+    if (!r || !r.last) continue;
+    const shell = r.last.children.find(c => c.isMesh && c.matrixAutoUpdate === false);
+    ok(shell && shell.geometry.attributes.position.count / 3 === N.shell.nt, src + ": the shell drawn whole");
+    if (!shell) continue;
+    ok(st.querySelector(".nodemsg").hidden, src + ": the loading line hides");
+    const rc = new THREE.Raycaster(); let at = null;
+    for (let y = 60; y <= 540 && !at; y += 20) for (let x = 80; x <= 720 && !at; x += 20) {
+      rc.setFromCamera(new THREE.Vector2(x / 400 - 1, 1 - y / 300), r.cam); shell.updateMatrixWorld(true);
+      if (rc.intersectObject(shell, false).length) at = [x, y];
+    }
+    ok(!!at, src + ": the shell is on screen to press");
+    if (!at) continue;
+    const V = a => new THREE.Vector3(a[0], a[1], a[2]);
+    const strokes = () => N.shocks.map(q => V(q.a).distanceTo(V(q.b)) - V(q.a).distanceTo(V(q.b).applyMatrix4(shell.matrix)));
+    cv.fire("pointerdown", {clientX: at[0], clientY: at[1], pointerId: 1});
+    frames(40, 50);
+    const used = strokes(), worst = Math.max(...used.map((u, i) => Math.abs(u) / (N.shocks[i].stroke || 15)));
+    const moved = new THREE.Vector3().setFromMatrixPosition(shell.matrix).length();
+    ok(moved > 0.5 && worst > 0.85 && worst < 1.25, src + ": a held press moves the shell (" + moved.toFixed(1) + " mm) and strokes the shocks, most "
+       + Math.round(worst * 100) + " % of stroke (" + used.map(u => u.toFixed(1)).join(", ") + " mm)");
+    cv.fire("pointerup", {clientX: at[0], clientY: at[1], pointerId: 1});
+    frames(40, 50);
+    const back = Math.max(...strokes().map(Math.abs));
+    ok(back < 0.05, src + ": letting go returns the shell (" + back.toFixed(3) + " mm left)");
   }
   latLog.forEach(l => console.log("  " + l));
   ok(consoleErrors.length === 0, "no console errors (" + consoleErrors.slice(0, 3).join(" / ") + ")");
