@@ -1,9 +1,10 @@
 """Pull topo workflow results back from GitHub (.github/workflows/topo.yml).
 
 python3 duet/gh_runs/pull.py [--branch B] [--run ID] [--no-download]
-Prints the branch's latest topo workflow run and each job's state, then unpacks every artifact of that run into the
-`out` folder its run list names (duet/gh_runs/*.json on this checkout). Over REST only (cloud boxes block GraphQL)."""
-import argparse, glob, io, json, os, subprocess, sys, zipfile
+Prints the branch's latest topo workflow run and each job's state, then pulls the branch: every finished job has
+committed its out folder onto it (artifact downloads are blocked from the cloud boxes). Over REST only (cloud boxes block
+GraphQL)."""
+import argparse, glob, json, os, subprocess, sys
 
 REPO = "sparkiscool/nox"
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -45,18 +46,14 @@ def main():
         print(f"  {j['name']:<40} {j['status']:<12} {j.get('conclusion') or ''}")
     if a.no_download:
         return
-    where = outs()
-    for art in api(f"repos/{REPO}/actions/runs/{run['id']}/artifacts?per_page=100")["artifacts"]:
-        out = where.get(art["name"])
-        if not out or art.get("expired"):
-            print(f"  skip artifact {art['name']} ({'expired' if art.get('expired') else 'no list names it'})")
-            continue
-        z = zipfile.ZipFile(io.BytesIO(api(f"repos/{REPO}/actions/artifacts/{art['id']}/zip", raw=True)))
-        dest = os.path.join(ROOT, out)
-        os.makedirs(dest, exist_ok=True)
-        z.extractall(dest)
-        print(f"  {art['name']} -> {out} ({len(z.namelist())} files)")
-
+    br = run["head_branch"]
+    r = subprocess.run(["git", "-C", ROOT, "pull", "--no-edit", "-q", "origin", br], capture_output=True, text=True)
+    print(f"git pull origin {br}: {'ok' if r.returncode == 0 else r.stderr.strip()[:300]}")
+    for name, out in sorted(outs().items()):                 # how each job ended (duet/gh_runs/state.py)
+        f = os.path.join(ROOT, out, "gh_state.json")
+        if os.path.exists(f):
+            s = json.load(open(f))
+            print(f"  {name:<40} {s.get('state'):<8} attempt {s.get('attempt')} run {s.get('run_id')}")
 
 if __name__ == "__main__":
     main()
