@@ -553,12 +553,15 @@ apartt". From pass5 on every printed Overseer part is topology generated and mus
 dropped. Cases (`duet/overseer/req_loads.py`, F):
 - Landing: a 30 cm drop (2.43 m/s), tilt 0, 15 and 30 deg, azimuth every 45 deg (17 cases). landing.py's model (frame.py with the
   print layers, impact.py's event path, v2land's node-only checks) followed to the state that stores m v^2 / 2 at 2.43 m/s: the
-  member-end forces there, not at the failure height; held parts' inertia at that state's g (22 to 62 g flat to tilted, F). Flat
+  member-end forces there, not at the failure height; held parts' inertia at that state's g (bare top ring: 2.9 to 61.7 g, F; the drawn frame first fails at 2.87 m/s or more in every one). Flat
   on the hull face below (all 8 feet); a tilt first on the foot furthest along the fall, the drone turning about it until two more
   points meet the ground (v2land.ground_stops / ground_supports), the construction the node worker uses (duet/lib/node_req.py), so
   every part sees one landing set. Worst as-built index <= 0.5 (nox/dimensions.md L).
-- Hit: the cage into a wall at 1.5 m/s (his top speed), the 6 face directions, on the hull face it meets first, the same event path
-  at 1.5 m/s (12 to 47 g). Index <= 1.0.
+- Hit: the cage into a wall at 1.5 m/s (his top speed), the 4 horizontal directions (+-x, +-y), on the hull face it meets first, the
+  same event path at 1.5 m/s (bare top ring: 12.5 to 29.7 g, F). Index <= 1.0. The coordinator (5 Dec, DEFAULT): a wall is
+  horizontal, so +-z leave the gate: -z is inside the 30 cm landing, +z is a ceiling (Spark: "I mainly worry about landing"; no soft
+  tops on the top ring). For the record (F, not gating): +z on the bare top ring (T0..T7, RC, RB) reads 321 g, 4.3 kN at RC-CTR,
+  and the drawn frame already fails there at 0.37 m/s (the pack's velcro, spring capacity); -z 47.8 g, first fail 4.31 m/s.
 - Handling: 50 N on any one cage member or node (dimensions L): every cage and pod node along +-x, +-y, +-z, and the middle of every
   member in its 4 directions across it (its fixed-end forces, rigid ends, P / 2 and P L / 8), the drone standing on its feet (the
   flat landing's 3-2-1 supports), linear. Index <= 1.0. A hand on a part's own node goes onto the part's material within 6 of it.
