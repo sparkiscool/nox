@@ -141,6 +141,11 @@ class Settings:
     cavity_p: float = 8.0               # p-mean over the design cells
     cavity_on: float = 0.5              # the row joins MMA once the measure reaches cavity_on x cavity_ratio (none before)
     mg_tol: float = 1e-5
+    # the as-built strength rating (topo/build.py STRENGTH_MEASURES; env NOX_STRENGTH_MEASURE / _ELEMENT / _SUB override):
+    # "peak" / "q1" is the old rating (the largest element-centre index), which does not converge with h
+    strength_measure: str = "peak"
+    strength_element: str = "q1"
+    strength_sub: int = 2
     time_limit_s: float = 5.5 * 3600
     mem_limit_gb: float = 14.0         # memory gate (topo/audit.py memory_fit, build_fit: the solve and the build / gate): the GitHub runner has 16 GB and kills a run over it silently
     build_pitch: float = 0.0            # surface sampling pitch of the build (0: 0.3); the surface is capped at 60 M samples either way (topo/build.py surface: a 256,000-cell grid builds at 6 x per cell whatever is asked), so it only coarsens a small part

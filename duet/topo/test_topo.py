@@ -43,6 +43,72 @@ def t_ke():
           f"zero modes {nz}, min eig {w.min():.2e}")
 
 
+def t_ke_im():
+    """the incompatible-mode brick (fem.hex_ke_im): 6 rigid modes, the patch test (no mode in a linear field), and a cantilever
+    two cells thick within 10 % of beam theory where the trilinear brick locks (5 Dec: thin walls in bending under-read)"""
+    try:
+        C = _C()
+        KE, B0, R = fem.hex_ke_im(1.0, C)
+        w = np.linalg.eigvalsh(KE)
+        nz = int((np.abs(w) < 1e-8 * w.max()).sum())
+        X = np.array(fem.LOCAL, float)
+        eps = np.array([[1e-3, 2e-4, 0], [2e-4, -3e-4, 1e-4], [0, 1e-4, 5e-4]])
+        patch = float(np.abs(R @ (X @ eps.T).ravel()).max())
+        shape = (24, 2, 2)
+        g = fem.Grid(shape)
+        nodes = np.arange(g.nn).reshape(g.nshape)
+        fixed = np.zeros((g.nn, 3), bool); fixed[nodes[0].ravel()] = True
+        tip = nodes[-1].ravel()
+        F = np.zeros((g.ndof, 1)); F[3 * tip + 2, 0] = -1.0 / len(tip)
+        dz = {}
+        for el in fem.ELEMENTS:
+            s = fem.Solver(shape, 1.0, C, {"default": fixed}, backend="direct", element=el, log=lambda s_: None)
+            U = s.solve(np.ones(g.nel), F, ["default"])
+            dz[el] = -float(U[3 * tip + 2, 0].mean())
+        E = MATERIALS["PETG"].E                                         # bending about y: x is in-layer (build z)
+        Lb, I = 24.0, 2.0 * 2.0 ** 3 / 12.0
+        beam = Lb ** 3 / (3 * E * I)
+        ok = nz == 6 and patch < 1e-15 and abs(dz["im"] / beam - 1) < 0.1 and dz["q1"] < 0.92 * dz["im"]
+        check("incompatible-mode brick: 6 rigid modes, patch test, a 2-cell cantilever near beam theory (q1 locks)", ok,
+              f"zero modes {nz}, patch {patch:.1e}, tip / beam: im {dz['im'] / beam:.3f}, q1 {dz['q1'] / beam:.3f}")
+    except Exception as e:
+        traceback.print_exc()
+        check("incompatible-mode brick", False, repr(e)[:200])
+
+
+def t_strength_measures():
+    """strength (topo/build.py): every measure of STRENGTH_MEASURES rates a joined bar; "peak" with "q1" is the old rating
+    (the largest element-centre index away from the loads and supports); the ball average never exceeds the sub-point peak"""
+    try:
+        from .build import strength, strength_solve, field_measures, STRENGTH_MEASURES
+        p = _mini_part()
+        s = Settings(min_member_mm=3.2, backend="direct", reach_check="off", auto_sym=False, finish="drawn")
+        L = Layout(p, volfrac=0.3, settings=s, log=lambda s_: None)
+        cen = p.cell_centres()
+        bar = ((np.abs(cen[:, 1] - 5) < 3) & (np.abs(cen[:, 2] - 5) < 3)) | L.solid
+        S = strength_solve(L, mask=bar)
+        ms = ["peak", "peak_sub", "skin1", "pm:0.5", "vm:1.54", "vmc:1.54", "hsv:1", "pct:99"]
+        assert {m.split(":")[0] for m in ms} == set(STRENGTH_MEASURES)
+        r = field_measures(S, 0, ms)
+        # the old rating by hand: centre stress, elements touching loaded / fixed nodes out
+        from .material import allowables
+        from .build import _indices
+        c = S["real"][0]
+        idx = np.where(S["keep"])[0]
+        sg = S["U"][:, 0][S["edof"][idx]] @ (S["C"] @ S["sol"].B0).T
+        f1, f2 = _indices(sg, S["ax"], *allowables(S["mat"], c.cls))
+        old = max(f1.max(), f2.max())
+        st = strength(L, mask=bar, log=lambda s_: None, measure="peak", element="q1")
+        sv = strength(L, mask=bar, log=lambda s_: None, measure="vm:1.54", element="im")
+        ok = (all(v[0] is not None and v[0] > 0 for v in r.values()) and abs(st["worst"] - round(old, 3)) < 1e-9
+              and r["vm:1.54"][0] <= r["peak_sub"][0] + 1e-9 and sv["ok"] and sv["measure"] == "vm:1.54")
+        check("strength measures: each rates a bar, peak / q1 is the old rating, the ball average under the peak", ok,
+              ", ".join(f"{k} {v[0]:.3f}" for k, v in r.items()) + f"; old {old:.3f}")
+    except Exception as e:
+        traceback.print_exc()
+        check("strength measures", False, repr(e)[:200])
+
+
 def t_matvec():
     rng = np.random.default_rng(0)
     shape = (6, 4, 5)
@@ -2257,7 +2323,7 @@ def t_queue_settings():
 def main():
     quick = "--quick" in sys.argv
     t0 = time.time()
-    for t in (t_ke, t_voxelise, t_matvec, t_transfer, t_galerkin, t_mg_vs_direct, t_mma, t_calibration, t_gradients, t_masked_neck, t_gate_ties, t_neck, t_skin_core, t_near_symmetry, t_gate_specks, t_export_cleanup, t_organic_drawn_walls, t_audit_drawn_wall_large, t_gate_drawn_body, t_gate_thin_ok, t_export_mesh, t_export_fallback, t_export_pinch, t_setup_sha, t_setup_reads, t_early_check, t_strength_floating, t_floating_load, t_audit_plate, t_audit_block_measure, t_audit_drawn_thin, t_audit_parity, t_audit_env_neck, t_audit_lone_post, t_audit_load_room, t_audit_held_load, t_audit_interface_case, t_audit_cell_thick, t_audit_solid_ok, t_design_hash, t_coarse_setup_fails, t_audit_room_full, t_audit_bed, t_memory_gate, t_gate_memory, t_build_memory_gate, t_build_memory_tall, t_built_hold, t_released_check, t_no_cavity, t_audit_path, t_audit_path_riders, t_audit_neighbours, t_audit_fit, t_path_sweep_gap):
+    for t in (t_ke, t_ke_im, t_strength_measures, t_voxelise, t_matvec, t_transfer, t_galerkin, t_mg_vs_direct, t_mma, t_calibration, t_gradients, t_masked_neck, t_gate_ties, t_neck, t_skin_core, t_near_symmetry, t_gate_specks, t_export_cleanup, t_organic_drawn_walls, t_audit_drawn_wall_large, t_gate_drawn_body, t_gate_thin_ok, t_export_mesh, t_export_fallback, t_export_pinch, t_setup_sha, t_setup_reads, t_early_check, t_strength_floating, t_floating_load, t_audit_plate, t_audit_block_measure, t_audit_drawn_thin, t_audit_parity, t_audit_env_neck, t_audit_lone_post, t_audit_load_room, t_audit_held_load, t_audit_interface_case, t_audit_cell_thick, t_audit_solid_ok, t_design_hash, t_coarse_setup_fails, t_audit_room_full, t_audit_bed, t_memory_gate, t_gate_memory, t_build_memory_gate, t_build_memory_tall, t_built_hold, t_released_check, t_no_cavity, t_audit_path, t_audit_path_riders, t_audit_neighbours, t_audit_fit, t_path_sweep_gap):
         t()
     t_assembly_riders()
     t_assembly_installation()
