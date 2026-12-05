@@ -31,7 +31,7 @@ def main():
             if name in seen:
                 sys.exit(f"{path}: run name {name} twice")
             seen.add(name)
-            jobs.append({"name": name, "cmd": r["cmd"], "out": r["out"], "minutes": int(r.get("minutes", 340))})
+            jobs.append({"name": name, "cmd": r["cmd"], "out": r["out"], "minutes": min(int(r.get("minutes", 340)), 340)})
     print(f"plan: {len(jobs)} runs from {changed_lists()}", file=sys.stderr)
     print("matrix=" + json.dumps(jobs[:256]))
 

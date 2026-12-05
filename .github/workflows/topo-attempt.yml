@@ -1,0 +1,94 @@
+# One attempt of one topo job, called three times in a row by topo.yml (Spark 5 Dec: runs that time out or run out of
+# memory must carry on and finish without Claude checking on them).
+# Each attempt: restores the job's out folder (checkpoints included) from the cache of this workflow run, skips if an
+# earlier attempt ended done, failed or capped (duet/gh_runs/state.py), else adds 16 GB swap and runs the command, which
+# resumes from its checkpoints (duet/topo/run.py keeps ck*.npz in the out folder). Then, pass or fail: saves the out
+# folder to the cache for the next attempt and commits it (checkpoints left out) back onto the branch.
+name: topo-attempt
+
+on:
+  workflow_call:
+    inputs:
+      name: {type: string, required: true}
+      cmd: {type: string, required: true}
+      out: {type: string, required: true}
+      minutes: {type: number, required: true}
+      attempt: {type: number, required: true}
+      last: {type: boolean, required: true}
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 358
+    env:
+      NAME: ${{ inputs.name }}
+      CMD: ${{ inputs.cmd }}
+      OUT: ${{ inputs.out }}
+      MINUTES: ${{ inputs.minutes }}
+      ATTEMPT: ${{ inputs.attempt }}
+      LAST: ${{ inputs.last }}
+      REF: ${{ github.ref_name }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: earlier attempts
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ inputs.out }}
+          key: topo-${{ inputs.name }}-${{ github.run_id }}-a${{ inputs.attempt }}
+          restore-keys: topo-${{ inputs.name }}-${{ github.run_id }}-
+      - id: gate
+        run: python3 duet/gh_runs/state.py gate >> "$GITHUB_OUTPUT"
+      - if: steps.gate.outputs.go == 'true'
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: duet/gh_runs/requirements.txt
+      - if: steps.gate.outputs.go == 'true'
+        run: pip install -q -r duet/gh_runs/requirements.txt
+      - name: swap
+        if: steps.gate.outputs.go == 'true'
+        run: |
+          sudo fallocate -l 16G /mnt/gh_swap && sudo chmod 600 /mnt/gh_swap && sudo mkswap -q /mnt/gh_swap && sudo swapon /mnt/gh_swap || echo "no extra swap"
+          nproc; free -g; df -h / /mnt | tail -2
+      - name: run
+        if: steps.gate.outputs.go == 'true'
+        env:
+          GH_PREV: ${{ steps.gate.outputs.prev }}
+        run: |
+          mkdir -p "$OUT"
+          echo "== attempt $ATTEMPT (prev $GH_PREV) $(date -u +%FT%TZ)" >> "$OUT/gh_run.log"
+          start=$(date +%s)
+          set +e
+          timeout --signal=INT --kill-after=300 "${MINUTES}m" bash -c "$CMD" 2>&1 | tee -a "$OUT/gh_run.log"
+          rc=${PIPESTATUS[0]}
+          python3 duet/gh_runs/state.py record "$rc" "$(( $(date +%s) - start ))"
+      - name: save for the next attempt
+        if: always() && steps.gate.outputs.go == 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: ${{ inputs.out }}
+          key: topo-${{ inputs.name }}-${{ github.run_id }}-a${{ inputs.attempt }}
+      - name: commit results back
+        if: always() && steps.gate.outputs.go == 'true'
+        run: |
+          [ -d "$OUT" ] || { echo "no $OUT"; exit 0; }
+          # git rejects files over 100 MB and the repo keeps every file under 50 MB: bigger ones stay in the cache only
+          find "$OUT" -type f -size +45M -printf '%P %s\n' > /tmp/big.txt
+          [ -s /tmp/big.txt ] && cp /tmp/big.txt "$OUT/gh_too_big.txt"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          ST=$(python3 -c "import json;print(json.load(open('$OUT/gh_state.json'))['state'])" 2>/dev/null || echo "${{ job.status }}")
+          for i in 1 2 3 4 5 6 7 8; do
+            git fetch -q --depth=1 origin "$REF"
+            export GIT_INDEX_FILE=$(mktemp -u)
+            git read-tree FETCH_HEAD
+            git add -f -- "$OUT"
+            git rm -q -r --cached --ignore-unmatch -- ":(glob)$OUT/**/ck*.npz" > /dev/null
+            while read f sz; do git rm -q --cached --ignore-unmatch -- "$OUT/$f" > /dev/null; done < /tmp/big.txt
+            c=$(git commit-tree "$(git write-tree)" -p FETCH_HEAD -m "gh run $NAME: attempt $ATTEMPT $ST")
+            unset GIT_INDEX_FILE
+            git push -q origin "$c:refs/heads/$REF" && { echo "pushed $c"; exit 0; }
+            sleep $((RANDOM % 25 + 5))
+          done
+          exit 1
