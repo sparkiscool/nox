@@ -609,6 +609,65 @@ plate; alternative: one job per part at x 1.0 and a second list for the failures
 (`--set early_beta=0`, DEFAULT): its field has no cell away from the loads, so the check read None and the box's full run stopped
 with a TypeError in duet/topo/run.py early_check (an engine edit is not mine; the rating is the plate's final word anyway).
 
+#### pass5 results (GitHub run 47503141998, all 20 jobs done; picks `duet/overseer/topo/pass5/picks.json`)
+
+Each run rated on its `rate.json` (h 1.0, the requirement: landing 30 cm to 30 deg <= 0.5, wall 1.5 m/s on +-x / +-y <= 1.0,
+handling 50 N <= 1.0, thrust 13 N <= 0.5; PCTG, knockdown 0.85, crash SF 1.1) with the print-layer rule at 0.585 (the landing
+model's Tsai-Hill Z / XY: the engine's across-layer index, read at Zt = S = 0.5 Xt, x 0.5 / 0.585; the engine's own 0.5 reads the
+same on every pass below and higher on RC and the core), and nox/solid_check.py plain and --erode 1.0 on the print file and on its
+x-mirror (`<run>/solid_mirror.json`). As-built indices per family (F), grams M. Taken: the lightest pass of the runs (DEFAULT).
+
+| Part | Pick | Grams (drawn -> pick) | Result |
+|---|---|---|---|
+| pack rear stop | pass5 (x 1.0) | 9.22 -> 9.28 | PASS: landing 0.483 (tilt30 az180), hit 0.518 (-x); x 1.3 passes too (11.96 g) |
+| motor plate (x4) | pass5 (x 1.0) | 4.19 -> 3.47 | PASS: landing 0.048, hit 0.012, thrust 0.044 (loaded regions in) |
+| motor pod 2 (and 3, its y-mirror) | pass5_g70 (x 0.7) | 14.5 -> 15.71 | PASS: landing 0.158, hit 0.135, handling 0.338, thrust 0.043; pod 3's own print file PASS; x 1.0 passes too (18.23 g) |
+| motor pod 1 (and 4) | none | 20.06 | FAIL: x 1.3 holds every case (landing 0.367) but has a 1.12 mm wall (erode 1.0) in its print and its mirror; x 1.0 landing 0.663 (tilt30 az0) and a 1.0 mm wall |
+| node CMB | none | 26.4 | FAIL: both hold every case (x 1.0 handling 0.42, 0.453 at 0.5; landing 0.214) but fail the gate: two 2.4 mm necks under 4.7 mm blobs at y +-15 (print frame [-277, +-15, 33]) |
+| node RC | none | 19.79 | FAIL: x 1.3 handling 1.536 at RC-T2's middle along +z (1.797 at 0.5) and 3 bodies; x 1.0 stopped early at 3.84, same case |
+| pack carrier | none | 79.68 | FAIL: x 1.0 / 1.3 the engine's 9.44 / 5.38 (landing tilt30 az180 on XB3), 3 and 4 bodies (1.8 mm necks, 0 to 1 mm2 joints); h 1.0 rating refused (3 drawn bodies unreachable at 3.2 mm) |
+| core A | none | 92.13 | FAIL: x 1.3 landing 1.357 (tilt30 az270 on XB5; 1.577 at 0.5), hit 1.065 (-y), necks; x 1.0 stopped early at 4.18 |
+| core B | none | 65.43 | FAIL: x 1.3 landing 1.097 (tilt30 az315 on XB6), handling 1.252 (P1 +x); three 11 to 32 mm3 bodies at the cut (x -15); x 1.0 the engine's 2.01 |
+| head mount | none | 42.35 | FAIL: x 1.0 / 1.3 / 1.6 stopped early at 4.63 / 7.12 / 14.5 (landing tilt30 az0 on XB7); drawn 11.03 |
+
+Pod 2: the drawn pod (14.5 g) also passes (landing 0.411, handling 0.912), 1.2 g lighter; the topology result is taken (DEFAULT:
+Spark wants every printed part topology generated, and it holds 2.7 x the handling margin); alternative: keep the drawn pod.
+
+What each failing part needs (no runs started):
+- Pod 1: the 2.0 wall, not strength. x 1.3 on a finer grid (h 1.2 to 1.5, the run's 1.8 leaves one-cell walls) or a 2.4 mm least
+  member, same room.
+- CMB: the neck, not strength. The same setup with a 3 mm least member where the two blobs sit, or room opened round that drawn
+  feature so its joint is wider than 2.4.
+- RC: back to its system pass (pass1, pass3 and pass5 failed). The hand at RC-T2 / RC-T5's middle puts P L / 8 into RC through a short
+  room; the audit also flags a drawn block (an 8 mm core at [-9.4, 0, 32.6]) and a lone post (body 5, one root). Needs the block
+  opened as room, the post rooted twice, and either a larger room off RC along T2 / T5 or stiffer RC-T2 / RC-T5 members.
+- Carrier: back to its system pass (pass1, pass2 and pass5 after its first system pass failed). The tilted landing at az 180 bears the pack's inertia through bodies the
+  room cannot join (1.8 mm necks); needs the pack's bearing faces carried straight into the core (ties) and room wide enough to
+  join every drawn body at 3.2 mm.
+- Core A and B: back to the core's system pass. The tilt30 landings on XB4 / XB5 / XB6 go through the core at 1.1 to 1.4 x the
+  limit with 30 % more material; the audit flags drawn walls of 1.0 to 1.5 mm (collar grooves) and a 5.46 mm plate read as 6. Needs
+  the drawn walls to 2.0, the cut's keys made part of one piece, and a load path (rods or a stiffer room) from the leg sockets.
+- Head mount: back to its system pass. Every run stopped at 4.6 to 14.5 x on the tilt30 az0 landing on XB7 (the L2's 230 g one-sided
+  moment); needs the braced path into the core (Hard rule 5, never a stalk) and its drawn collar walls (1.4, 1.5 mm) to 2.0.
+
+The topology assembly (`duet/overseer/overseer_duet_topo.assembly.json`, `topo_swap.py --picks`, no tests run): the picks above
+and the node worker's B3 (grown x 0.6), on the bare build (no split); 2282.9 -> 2281.4 g (M), no overlaps. node T7 now takes the
+current node mesh (node_t0.stl, posed), the old pass's node_t7.stl and top domes are gone. topo_swap's y-mirror inverted the twin
+(trimesh flips a reflection itself): motor pod 3 read -15.7 g; fixed.
+
+#### CG pack in and out (F, not redesigned yet)
+
+The split build (2303.9 g, GitHub drawn-Bx) reads 2.3 mm off the thrust centre with the pack in and 31.7 mm with it out (the rule:
+within 3 both); the manifest's `balance_no_swap_gate: false` leaves the pack-out case ungated. The bare build here reads 0.26 / 29.1
+and the topology build 0.27 / 29.15 (the swapped parts move it under 0.1 mm). What moves it, along +x (the nose): the L2, 230 g at
+x +263 (33.5 mm of the 29.1), the head mount (5.0), the 6 x 4 boom tubes (3.4), the nose nodes B7, B0, B6 (1.8 to 2.2 each), the
+split's 18.3 g at the nose (2 more). With the pack in, the pack (475 g at x -111, 23 mm) cancels them, so only pack-out fails.
+What would fix it: the dry drone's own moment, 58 kg mm forward, down to 5.5 or less (3 x 1829 g), and the pack under the thrust
+centre (x within about -26 to +3 mm, 0 best), so taking it out moves nothing. That is about 52 kg mm moved aft: the electronics
+(Pi 5, power board, ESCs) and the rear camera aft, the L2 and head closer in, or a lighter nose; a counterweight would cost about
+350 g at x -150. Alternative: keep the pack-out exception in dimensions.md L (the drone never flies without its pack; only the stand
+and the swap see it).
+
 #### The carrier's system pass (5 Dec, after three failed setups; DEFAULT)
 
 The three carrier setups failed on where the pack's load went in, not on room: the pack's whole inertia on a box skin round it
