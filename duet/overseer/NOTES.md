@@ -994,7 +994,7 @@ number: `duet/overseer/topo/node_picks.json`; each node's `duet/overseer/topo_ru
 | B2 | grown x 2.5, every case | 10.66 -> 12.23 | PASS (rerun): handling 0.679, landing 0.128, hit 0.070, landing v1 37.0 cm; x 1.6 handling 1.657 | 1682be89 |
 | B7 | grown x 1.0, every case | 22.51 -> 22.12 | PASS (rerun): handling 0.594, landing 0.407, 30 cm landing u 0.787 (B7's own 0.755), landing v1 37.1 cm, no thin wall; x 1.6 passes at 23.99 | 356f9245 |
 | T0 | grown x 1.3, PCTG-CF, T7-T0 22.5 deep | 7.12 -> 6.86 (CF) | PASS (nodes5): handling 0.710, landing 0.051, hit 0.055, landing v1 39.5 cm; PCTG-CF alone x 0.8 to 1.2 passed the cases but not the 2.0 wall or the mirror | 6fd76d05 |
-| T2 | none | 4.89 | FAIL: PCTG-CF drawn 2.115; grown x 0.6 / 0.8 / 1.0 on the v2 frame 0.881 (5.05 g) but the mirror's gate (a 2-voxel island); x 1.6 1.307; RC-T2 22.5 deep drawn passes but RC fails there; on nodes7 | 58070988 |
+| T2 | none | 4.89 | FAIL: drawn 0.779 at h 1.4 but 2.712 / 3.178 at h 1.2 / 1.0; grown x 1.0 0.879 at h 1.4 (mirror's gate) but 2.288 at h 1.2; nodes8 best 1.060 (+x down, landing v1 0); on nodes9 at h 1.0 | e16ca951 |
 | T3 | grown x 1.0, PCTG-CF | 6.24 -> 6.15 (CF) | PASS (nodes4): handling 0.853 at RC-T3's middle, landing 0.363, hit 0.221, landing v1 39.6 cm; drawn in CF 1.194 | fc0e9a53 |
 | RB | grown x 1.3, PCTG-CF | 2.66 -> 2.80 (CF) | PASS (nodes5): handling 0.890 at RC-RB's middle, landing 0.141, hit 0.036, landing v1 39.6 cm; the drawn node fails the 2.0 wall | 9ff73c39 |
 | S0 | drawn (split), its NA / B0 sockets 22.5 deep | 4.04 -> 5.82 | PASS (nodes3): handling 0.850 at NA-S0's middle, hit 0.512, landing 0.263, landing v1 37.0 cm; +3.5 g on the drone | cdfac9a2 |
@@ -1099,6 +1099,20 @@ RC-T2 22.5 deep passes T2 drawn (0.832) but RC fails on that frame (drawn 1.68, 
 **nodes7 (GitHub run 47527870439, 5 Dec, 10 jobs, `duet/gh_runs/overseer_nodes7.json`), T2 only, on the v2 frame.** New grown
 meshes with the same requirement: T2 (and T5) printed +x / -x / +y / -y / +z down (`p_T2_<dir>`, x 1.0), grown x 1.1 / 1.2 / 1.4, and
 T2's own 3 mm sockets 15 deep (`d_T2`, x 1.0 / 1.3). Each is T2's alone (a per-node fix): RC's pick holds on every one.
+
+**nodes7 stopped in setup; nodes8 (GitHub run 47530114745, the coordinator's rerun, 10 of 10 ran): T2 still fails, and the check's
+grid is why.** No grown T2 passes at the run's h 1.4: printed +x down 1.060, +y 1.087, -y 1.206, -x 1.596, +z 1.937 (the side faces
+also take the drone's landing v1 to 0 by T2-T3 across the layers), x 1.1 / 1.2 / 1.4 1.93 / 1.91 / 1.80, sockets 15 deep 1.89 / 1.31;
+every miss is at T1-T2's middle. The runs saw the drawn node at 0.779, but that is the grid: the requirement check on the same
+drawn T2 reads handling 0.779 at h 1.4, 2.712 at h 1.2 and 3.178 at h 1.0 (T1-T2's middle +z, across the layers; F, here), and
+nodes6's grown x 1.0 0.879 at h 1.4 reads 2.288 at h 1.2 (15 deep sockets drawn 2.718 at h 1.2). A thin skin in bending under-reads
+on a coarse grid, so the run grows nothing where T2 fails. So the drawn T2 does not pass and is not picked. The same check on other
+picks about 15 % finer: T0 0.710 (h 1.4) -> 1.086 (h 1.2) and T3 0.853 (h 1.6) -> 1.049 (h 1.35) go past 1; RC 0.652 (h 1.3) ->
+0.895 (h 1.1) holds (F). The parts' picks are rated at h 1.0 (pass5 picks.json); the node picks at their setups' 1.05 to 1.95.
+
+**nodes9 (GitHub run 47535617007, 5 Dec, 4 jobs, `duet/gh_runs/overseer_nodes9.json`): T2 on the check's finer grid.** The setup
+change: T2 runs and is checked at h 1.0 (`node_job.py --h-scale 0.7143`: under 1 the run gets its own folder `<pass>_a<scale>h71`
+and the post's requirement check runs on the run's grid), grown x 1.0 / 1.6 / 2.5 / 4.0, z down, the v2 frame.
 
 ## Electronics layout and fit coupons (Spark 4 Dec)
 
