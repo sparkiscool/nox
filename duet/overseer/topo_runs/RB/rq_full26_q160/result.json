@@ -194,7 +194,7 @@
  "mass_g": 2.83,
  "watertight": true,
  "export": {
-  "faces_in": 32384,
+  "faces_in": 32380,
   "degenerate": 0,
   "folded": 0,
   "caps_split": 1,
@@ -204,7 +204,7 @@
   "n_dropped_shells": 0,
   "bodies": 1,
   "open_kept": [],
-  "faces": 32384,
+  "faces": 32380,
   "boundary_edges": 0,
   "nonmanifold_edges": 0,
   "watertight": true,
@@ -256,7 +256,7 @@
    ],
    "faces": 57196,
    "when": "before the export cleanup",
-   "cleanup_gb": 0.34,
+   "cleanup_gb": 0.33,
    "measured_gb": 0.44
   },
   {
@@ -275,12 +275,12 @@
    ],
    "faces": 0,
    "when": "before the solid check",
-   "measured_gb": 0.39
+   "measured_gb": 0.38
   }
  ],
  "stl": "RB.stl",
  "view_stl": "RB_view.stl",
- "view_faces": 32384,
+ "view_faces": 32380,
  "preview": null,
  "layout": {
   "settings": {
@@ -352,7 +352,7 @@
    "cavity_p": 8.0,
    "cavity_on": 0.5,
    "mg_tol": 1e-05,
-   "time_limit_s": 17272.0,
+   "time_limit_s": 17236.0,
    "mem_limit_gb": 14.0,
    "build_pitch": 0.0,
    "checkpoint_every": 10,
@@ -421,9 +421,9 @@
    }
   },
   "cavity": {
-   "last": 1.17681257394102,
+   "last": 1.1768125745663842,
    "ratio": 5.0,
-   "T0": 16.326347938398825,
+   "T0": 16.32634793839883,
    "row": false
   },
   "formulation": "v2: real loads + connectivity row",
@@ -471,13 +471,13 @@
    "default"
   ]
  },
- "build_s": 10.7,
- "layout_s": 41,
- "peak_gb": 0.536276,
+ "build_s": 14.2,
+ "layout_s": 60,
+ "peak_gb": 0.530124,
  "memory": {
   "estimate_gb": 0.6,
   "parts": {
-   "held": 0.32,
+   "held": 0.31,
    "factor": 0.11,
    "assembly": 0.06,
    "block": 0.1,
@@ -489,9 +489,9 @@
   "backend": "direct",
   "block": 64,
   "build": {
-   "estimate_gb": 0.4,
+   "estimate_gb": 0.39,
    "parts": {
-    "held": 0.32,
+    "held": 0.31,
     "gate": 0.08,
     "mesh": 0.0
    },
@@ -788,5 +788,5 @@
    1.0
   ]
  ],
- "total_s": 51
+ "total_s": 74
 }

@@ -1,22 +1,39 @@
 {
  "name": "B7",
  "engine": "duet/topo v2",
- "solid_ok": true,
+ "solid_ok": false,
  "solid": {
   "bodies_plain": 1,
   "specks_plain": 0,
   "bodies_eroded": 1,
   "eroded_volumes_mm3": [
-   8730.8
+   8716.8
   ],
   "sealed_voids": [],
   "inner_shells": [],
   "necks": [],
   "drawn_not_in_main": [],
-  "thin_walls": [],
+  "thin_walls": [
+   {
+    "kind": "wall",
+    "thick_mm": 1.41,
+    "core_mm3": 11.44,
+    "at": [
+     -110.0,
+     -17.0,
+     -193.7
+    ],
+    "span": [
+     1.5,
+     0.8,
+     0.3
+    ],
+    "mm3": 53.0
+   }
+  ],
   "thin_allowed": [],
   "acute_edges": 0,
-  "ok": true
+  "ok": false
  },
  "function_check": {
   "skin_mm3": 8028.1,
@@ -30,8 +47,8 @@
    {
     "case": "landing tilt30 az0 on XB7 [x2, limit 0.5]",
     "cls": "crash",
-    "inlayer": 0.937,
-    "across": 0.715,
+    "inlayer": 0.936,
+    "across": 0.713,
     "at": [
      -119.7,
      6.8,
@@ -193,7 +210,7 @@
     ]
    }
   ],
-  "worst": 0.937,
+  "worst": 0.936,
   "worst_case": "landing tilt30 az0 on XB7 [x2, limit 0.5]",
   "worst_at": [
    -119.7,
@@ -221,12 +238,12 @@
   "watertight": true,
   "simplified": true,
   "first_pass": {
-   "degenerate": 524,
-   "folded": 66,
-   "caps_split": 115,
-   "caps_left": 14,
+   "degenerate": 536,
+   "folded": 72,
+   "caps_split": 126,
+   "caps_left": 22,
    "watertight": true,
-   "faces": 250116,
+   "faces": 250004,
    "n_dropped_shells": 0,
    "dropped_shells": []
   },
@@ -252,9 +269,9 @@
  },
  "memory_build": [
   {
-   "estimate_gb": 2.13,
+   "estimate_gb": 2.12,
    "parts": {
-    "held": 0.45,
+    "held": 0.44,
     "gate": 0.44,
     "mesh": 1.68
    },
@@ -267,8 +284,8 @@
    ],
    "faces": 300572,
    "when": "before the export cleanup",
-   "cleanup_gb": 1.0,
-   "measured_gb": 1.14
+   "cleanup_gb": 0.99,
+   "measured_gb": 1.15
   },
   {
    "estimate_gb": 0.94,
@@ -286,7 +303,7 @@
    ],
    "faces": 0,
    "when": "before the solid check",
-   "measured_gb": 1.86
+   "measured_gb": 1.83
   }
  ],
  "stl": "B7.stl",
@@ -363,7 +380,7 @@
    "cavity_p": 8.0,
    "cavity_on": 0.5,
    "mg_tol": 1e-05,
-   "time_limit_s": 17191.0,
+   "time_limit_s": 17195.0,
    "mem_limit_gb": 14.0,
    "build_pitch": 0.0,
    "checkpoint_every": 10,
@@ -441,13 +458,13 @@
    "default"
   ]
  },
- "build_s": 116.6,
- "layout_s": 97,
- "peak_gb": 1.526688,
+ "build_s": 98.9,
+ "layout_s": 77,
+ "peak_gb": 1.499332,
  "memory": {
-  "estimate_gb": 0.73,
+  "estimate_gb": 0.69,
   "parts": {
-   "held": 0.45,
+   "held": 0.41,
    "factor": 0.1,
    "assembly": 0.05,
    "block": 0.11,
@@ -459,9 +476,9 @@
   "backend": "direct",
   "block": 64,
   "build": {
-   "estimate_gb": 1.27,
+   "estimate_gb": 1.23,
    "parts": {
-    "held": 0.45,
+    "held": 0.41,
     "gate": 0.82,
     "mesh": 0.0
    },
@@ -475,7 +492,7 @@
    "faces": 0,
    "when": "from the envelope"
   },
-  "peak_it1_gb": 1.46
+  "peak_it1_gb": 1.43
  },
  "early": null,
  "field": null,
@@ -537,7 +554,7 @@
   "supports": 1,
   "fails": [],
   "room_full": {
-   "worst": 0.127,
+   "worst": 0.126,
    "worst_case": "landing tilt30 az0 on XB7 [x2, limit 0.5]",
    "worst_at": [
     -125.1,
@@ -545,7 +562,7 @@
     -222.8
    ],
    "budget_share": 0.023,
-   "thinned": 5.63,
+   "thinned": 5.58,
    "max_worst": 1.0,
    "fin_cells": 160,
    "worst_in_fin": false
@@ -553,7 +570,7 @@
  },
  "fmm_path": "skfmm",
  "factor": "pardiso",
- "setup_hash": "3f786140f7de",
+ "setup_hash": "50716fa1148f",
  "pass_": "rq_full26_b7x_Bx",
  "print_build_axis": "+z (print frame)",
  "print_down_drone": [
@@ -578,5 +595,5 @@
    0.0
   ]
  ],
- "total_s": 213
+ "total_s": 176
 }

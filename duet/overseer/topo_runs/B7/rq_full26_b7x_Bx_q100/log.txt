@@ -1,4 +1,4 @@
-duet overseer topo: B7 pass rq_full26_b7x_Bx h 2.71 gen 2.07 cm3 fmm skfmm factor pardiso setup 3f786140f7de
+duet overseer topo: B7 pass rq_full26_b7x_Bx h 2.71 gen 2.07 cm3 fmm skfmm factor pardiso setup 50716fa1148f
 B7: grid (24, 40, 24) h 2.71 = 23,040 cells; design 4,608 (91.7 cm3), drawn 783, void 17,649
   support default: 24 cells, 86 nodes
   load landing tilt30 az0 on XB7 [x2, limit 0.5]: no cell centre in the region at h 2.71; using the 16 cells it intersects (3 x 3 x 3 samples per cell)
@@ -33,8 +33,8 @@ B7: grid (24, 40, 24) h 2.71 = 23,040 cells; design 4,608 (91.7 cm3), drawn 783,
   load thrust 13 N on every pod, the climb's inertia [x2, limit 0.5]: no cell centre in the region at h 2.71; using the 16 cells it intersects (3 x 3 x 3 samples per cell)
 strength: 3 cells of the built part are joined to no support at h 2.71 (a feature under the cell size): left out
 strength: worst index 0.75 in 'landing tilt30 az0 on XB7 [x2, limit 0.5]' at [-119.7, 6.8, -201.1]
-drawn part on the same grid and cases: worst 0.753 in landing tilt30 az0 on XB7 [x2, limit 0.5] (ok)
-max worst 1.0 (the requirement, outright; the drawn part's 0.753 is not the bar)
+drawn part on the same grid and cases: worst 0.75 in landing tilt30 az0 on XB7 [x2, limit 0.5] (ok)
+max worst 1.0 (the requirement, outright; the drawn part's 0.75 is not the bar)
 === B7: h 2.71, generated 2.07 cm3, min member 3.2 mm, cores 4
 B7: grid (24, 40, 24) h 2.71 = 23,040 cells; design 4,608 (91.7 cm3), drawn 783, void 17,649
   support default: 24 cells, 86 nodes
@@ -247,74 +247,74 @@ layout: 1 drawn bodies (93 cells), held solid in every realization; eroded filte
 layout: 15 load cases + 0 tie cases (0 bodies tied, 1 held by support 'default') + 0 gate ties + 0 held ties
 layout: 0 tie cases dropped; 0 drawn bodies held to body 1 by the connectivity row instead (limit 20.0 x the all-solid measure)
 fem: grid (16, 24, 16) = 6,144 elements, 3,375 active dofs; backend direct (direct estimate 0.0 GB, budget 11.7 GB)
-audit: memory: estimated peak 0.5 GB (held 0.41, factor 0.01, assembly 0.01, block 0.03, energies 0.0) for 15 cases on 3,375 active dofs (direct), limit 14 GB
-audit: memory: build from the envelope: estimated peak 1.2 GB (held 0.41, gate 0.82, mesh 0.0) for a 59.4 x 83.6 x 58.3 mm part (20 M gate cells at 0.25 mm; held + the larger of gate and mesh, one after the other), limit 14 GB
+audit: memory: estimated peak 0.4 GB (held 0.38, factor 0.01, assembly 0.01, block 0.03, energies 0.0) for 15 cases on 3,375 active dofs (direct), limit 14 GB
+audit: memory: build from the envelope: estimated peak 1.2 GB (held 0.38, gate 0.82, mesh 0.0) for a 59.4 x 83.6 x 58.3 mm part (20 M gate cells at 0.25 mm; held + the larger of gate and mesh, one after the other), limit 14 GB
 cavity: no-sealed-void constraint on 694 cells (305 free nodes), T0 36.55; 4 fixed-void cells no outside reaches (drawn chamber)
-memory: peak 1.5 GB after the first iteration (estimate 0.46 GB, limit 14 GB)
+memory: peak 1.4 GB after the first iteration (estimate 0.43 GB, limit 14 GB)
 it   1 beta    1 J  10.0000 vol 0.0466 (dil 0.0567 g +1.138) grey 10.2% ch 0.022 worst hit wall -x on XB3-T3-RB-T4  1.94e+04 cav 1.00 (off) 0.1s
-it   2 beta    1 J  35.4899 vol 0.0300 (dil 0.0363 g +0.370) grey 10.2% ch 0.100 worst hit wall -x on XB3-T3-RB-T4  6.86e+04 cav 1.00 (off) 0.1s
-it   3 beta    1 J   5.5883 vol 0.0303 (dil 0.0366 g +0.381) grey 10.2% ch 0.100 worst hit wall +x on NA-XB0-XB7 [x 1.24e+04 cav 1.00 (off) 0.1s
-it   4 beta    1 J  35.4899 vol 0.0300 (dil 0.0363 g +0.370) grey 10.2% ch 0.100 worst hit wall -x on XB3-T3-RB-T4  6.86e+04 cav 1.00 (off) 0.1s
-it   5 beta    1 J   5.5883 vol 0.0303 (dil 0.0366 g +0.381) grey 10.2% ch 0.100 worst hit wall +x on NA-XB0-XB7 [x 1.24e+04 cav 1.00 (off) 0.1s
-it   6 beta    1 J  35.4899 vol 0.0300 (dil 0.0363 g +0.373) grey 10.2% ch 0.079 worst hit wall -x on XB3-T3-RB-T4  6.86e+04 cav 1.00 (off) 0.1s
-it   7 beta    1 J   6.3852 vol 0.0302 (dil 0.0365 g +0.381) grey 10.2% ch 0.024 worst hit wall +x on NA-XB0-XB7 [x 1.4e+04 cav 1.00 (off) 0.1s
-it   8 beta    1 J   8.6842 vol 0.0302 (dil 0.0365 g +0.379) grey 10.2% ch 0.009 worst hit wall +x on NA-XB0-XB7 [x 1.84e+04 cav 1.00 (off) 0.1s
-it   9 beta    1 J   7.5095 vol 0.0302 (dil 0.0365 g +0.380) grey 10.2% ch 0.001 worst hit wall +x on NA-XB0-XB7 [x 1.62e+04 cav 1.00 (off) 0.1s
-it  10 beta    1 J   7.6116 vol 0.0302 (dil 0.0365 g +0.380) grey 10.2% ch 0.000 worst hit wall +x on NA-XB0-XB7 [x 1.64e+04 cav 1.00 (off) 0.1s
-it  11 beta    1 J   7.6273 vol 0.0302 (dil 0.0365 g +0.381) grey 10.2% ch 0.000 worst hit wall +x on NA-XB0-XB7 [x 1.64e+04 cav 1.00 (off) 0.1s
-it  12 beta    1 J   7.6381 vol 0.0302 (dil 0.0365 g +0.381) grey 10.2% ch 0.000 worst hit wall +x on NA-XB0-XB7 [x 1.65e+04 cav 1.00 (off) 0.1s
-it  13 beta    1 J   7.6424 vol 0.0302 (dil 0.0365 g +0.381) grey 10.2% ch 0.000 worst hit wall +x on NA-XB0-XB7 [x 1.65e+04 cav 1.00 (off) 0.1s
-it  14 beta    1 J   7.6435 vol 0.0302 (dil 0.0365 g +0.381) grey 10.2% ch 0.000 worst hit wall +x on NA-XB0-XB7 [x 1.65e+04 cav 1.00 (off) 0.1s
-it  15 beta    1 J   7.6453 vol 0.0302 (dil 0.0365 g +0.381) grey 10.2% ch 0.000 worst hit wall +x on NA-XB0-XB7 [x 1.65e+04 cav 1.00 (off) 0.1s
-it  16 beta    1 J   7.6465 vol 0.0302 (dil 0.0365 g +0.383) grey 10.2% ch 0.000 worst hit wall +x on NA-XB0-XB7 [x 1.65e+04 cav 1.00 (off) 0.1s
-it  17 beta    1 J   7.6517 vol 0.0302 (dil 0.0365 g +0.383) grey 10.2% ch 0.000 worst hit wall +x on NA-XB0-XB7 [x 1.65e+04 cav 1.00 (off) 0.1s
-it  18 beta    1 J   7.6549 vol 0.0302 (dil 0.0365 g +0.383) grey 10.2% ch 0.001 worst hit wall +x on NA-XB0-XB7 [x 1.65e+04 cav 1.00 (off) 0.1s
-it  19 beta    1 J   7.6641 vol 0.0302 (dil 0.0365 g +0.383) grey 10.2% ch 0.003 worst hit wall +x on NA-XB0-XB7 [x 1.65e+04 cav 1.00 (off) 0.1s
-it  20 beta    1 J   7.6804 vol 0.0302 (dil 0.0365 g +0.383) grey 10.2% ch 0.007 worst hit wall +x on NA-XB0-XB7 [x 1.65e+04 cav 1.00 (off) 0.1s
-it  21 beta    1 J   7.6961 vol 0.0302 (dil 0.0365 g +0.384) grey 10.2% ch 0.027 worst hit wall +x on NA-XB0-XB7 [x 1.66e+04 cav 1.00 (off) 0.1s
-it  22 beta    1 J   7.4448 vol 0.0302 (dil 0.0365 g +0.383) grey 10.2% ch 0.046 worst hit wall +x on NA-XB0-XB7 [x 1.61e+04 cav 1.00 (off) 0.1s
-it  23 beta    1 J   6.3146 vol 0.0301 (dil 0.0364 g +0.382) grey 10.2% ch 0.019 worst hit wall +x on NA-XB0-XB7 [x 1.39e+04 cav 1.00 (off) 0.1s
-it  24 beta    1 J   7.4557 vol 0.0301 (dil 0.0364 g +0.380) grey 10.2% ch 0.021 worst hit wall +x on NA-XB0-XB7 [x 1.61e+04 cav 1.00 (off) 0.1s
-it  25 beta    1 J   6.2409 vol 0.0301 (dil 0.0364 g +0.382) grey 10.2% ch 0.012 worst hit wall +x on NA-XB0-XB7 [x 1.37e+04 cav 1.00 (off) 0.1s
+it   2 beta    1 J  35.4871 vol 0.0300 (dil 0.0363 g +0.370) grey 10.2% ch 0.100 worst hit wall -x on XB3-T3-RB-T4  6.86e+04 cav 1.00 (off) 0.1s
+it   3 beta    1 J   5.5877 vol 0.0303 (dil 0.0366 g +0.381) grey 10.2% ch 0.100 worst hit wall +x on NA-XB0-XB7 [x 1.24e+04 cav 1.00 (off) 0.1s
+it   4 beta    1 J  35.4871 vol 0.0300 (dil 0.0363 g +0.370) grey 10.2% ch 0.100 worst hit wall -x on XB3-T3-RB-T4  6.86e+04 cav 1.00 (off) 0.1s
+it   5 beta    1 J   5.5877 vol 0.0303 (dil 0.0366 g +0.381) grey 10.2% ch 0.100 worst hit wall +x on NA-XB0-XB7 [x 1.24e+04 cav 1.00 (off) 0.1s
+it   6 beta    1 J  35.4871 vol 0.0300 (dil 0.0363 g +0.373) grey 10.2% ch 0.079 worst hit wall -x on XB3-T3-RB-T4  6.86e+04 cav 1.00 (off) 0.1s
+it   7 beta    1 J   6.3834 vol 0.0302 (dil 0.0365 g +0.381) grey 10.2% ch 0.024 worst hit wall +x on NA-XB0-XB7 [x 1.4e+04 cav 1.00 (off) 0.1s
+it   8 beta    1 J   8.6852 vol 0.0302 (dil 0.0365 g +0.379) grey 10.2% ch 0.009 worst hit wall +x on NA-XB0-XB7 [x 1.84e+04 cav 1.00 (off) 0.1s
+it   9 beta    1 J   7.5088 vol 0.0302 (dil 0.0365 g +0.380) grey 10.2% ch 0.001 worst hit wall +x on NA-XB0-XB7 [x 1.62e+04 cav 1.00 (off) 0.1s
+it  10 beta    1 J   7.6111 vol 0.0302 (dil 0.0365 g +0.380) grey 10.2% ch 0.000 worst hit wall +x on NA-XB0-XB7 [x 1.64e+04 cav 1.00 (off) 0.1s
+it  11 beta    1 J   7.6268 vol 0.0302 (dil 0.0365 g +0.381) grey 10.2% ch 0.000 worst hit wall +x on NA-XB0-XB7 [x 1.64e+04 cav 1.00 (off) 0.1s
+it  12 beta    1 J   7.6376 vol 0.0302 (dil 0.0365 g +0.381) grey 10.2% ch 0.000 worst hit wall +x on NA-XB0-XB7 [x 1.65e+04 cav 1.00 (off) 0.1s
+it  13 beta    1 J   7.6419 vol 0.0302 (dil 0.0365 g +0.381) grey 10.2% ch 0.000 worst hit wall +x on NA-XB0-XB7 [x 1.65e+04 cav 1.00 (off) 0.1s
+it  14 beta    1 J   7.6430 vol 0.0302 (dil 0.0365 g +0.381) grey 10.2% ch 0.000 worst hit wall +x on NA-XB0-XB7 [x 1.65e+04 cav 1.00 (off) 0.1s
+it  15 beta    1 J   7.6448 vol 0.0302 (dil 0.0365 g +0.381) grey 10.2% ch 0.000 worst hit wall +x on NA-XB0-XB7 [x 1.65e+04 cav 1.00 (off) 0.1s
+it  16 beta    1 J   7.6460 vol 0.0302 (dil 0.0365 g +0.383) grey 10.2% ch 0.000 worst hit wall +x on NA-XB0-XB7 [x 1.65e+04 cav 1.00 (off) 0.1s
+it  17 beta    1 J   7.6512 vol 0.0302 (dil 0.0365 g +0.383) grey 10.2% ch 0.000 worst hit wall +x on NA-XB0-XB7 [x 1.65e+04 cav 1.00 (off) 0.1s
+it  18 beta    1 J   7.6544 vol 0.0302 (dil 0.0365 g +0.383) grey 10.2% ch 0.001 worst hit wall +x on NA-XB0-XB7 [x 1.65e+04 cav 1.00 (off) 0.1s
+it  19 beta    1 J   7.6636 vol 0.0302 (dil 0.0365 g +0.383) grey 10.2% ch 0.003 worst hit wall +x on NA-XB0-XB7 [x 1.65e+04 cav 1.00 (off) 0.1s
+it  20 beta    1 J   7.6799 vol 0.0302 (dil 0.0365 g +0.383) grey 10.2% ch 0.007 worst hit wall +x on NA-XB0-XB7 [x 1.65e+04 cav 1.00 (off) 0.1s
+it  21 beta    1 J   7.6955 vol 0.0302 (dil 0.0365 g +0.384) grey 10.2% ch 0.027 worst hit wall +x on NA-XB0-XB7 [x 1.66e+04 cav 1.00 (off) 0.1s
+it  22 beta    1 J   7.4445 vol 0.0302 (dil 0.0365 g +0.383) grey 10.2% ch 0.046 worst hit wall +x on NA-XB0-XB7 [x 1.61e+04 cav 1.00 (off) 0.1s
+it  23 beta    1 J   6.3143 vol 0.0301 (dil 0.0364 g +0.382) grey 10.2% ch 0.019 worst hit wall +x on NA-XB0-XB7 [x 1.39e+04 cav 1.00 (off) 0.1s
+it  24 beta    1 J   7.4550 vol 0.0301 (dil 0.0364 g +0.380) grey 10.2% ch 0.021 worst hit wall +x on NA-XB0-XB7 [x 1.61e+04 cav 1.00 (off) 0.1s
+it  25 beta    1 J   6.2405 vol 0.0301 (dil 0.0364 g +0.382) grey 10.2% ch 0.012 worst hit wall +x on NA-XB0-XB7 [x 1.37e+04 cav 1.00 (off) 0.1s
 layout: beta 1 done: eroded design 12 bodies, main 72.0%; drawn bodies outside the main body: 11
-it  26 beta    2 J  22.3118 vol 0.0232 (dil 0.0427 g +0.065) grey 10.2% ch 0.100 worst hit wall -x on XB3-T3-RB-T4  4.29e+04 cav 1.00 (off) 0.1s
-it  27 beta    2 J   7.6177 vol 0.0233 (dil 0.0429 g +0.069) grey 10.2% ch 0.021 worst hit wall +x on NA-XB0-XB7 [x 1.64e+04 cav 1.00 (off) 0.1s
-it  28 beta    2 J   6.7207 vol 0.0233 (dil 0.0429 g +0.070) grey 10.2% ch 0.035 worst hit wall +x on NA-XB0-XB7 [x 1.47e+04 cav 1.00 (off) 0.1s
-it  29 beta    2 J   8.4329 vol 0.0233 (dil 0.0429 g +0.069) grey 10.2% ch 0.046 worst hit wall +x on NA-XB0-XB7 [x 1.79e+04 cav 1.00 (off) 0.1s
-it  30 beta    2 J   6.3799 vol 0.0234 (dil 0.0429 g +0.071) grey 10.2% ch 0.032 worst hit wall +x on NA-XB0-XB7 [x 1.4e+04 cav 1.00 (off) 0.1s
-it  31 beta    2 J   7.5913 vol 0.0233 (dil 0.0429 g +0.070) grey 10.2% ch 0.008 worst hit wall +x on NA-XB0-XB7 [x 1.64e+04 cav 1.00 (off) 0.1s
-it  32 beta    2 J   7.2047 vol 0.0233 (dil 0.0429 g +0.070) grey 10.2% ch 0.000 worst hit wall +x on NA-XB0-XB7 [x 1.56e+04 cav 1.00 (off) 0.1s
-it  33 beta    2 J   7.2025 vol 0.0233 (dil 0.0429 g +0.070) grey 10.2% ch 0.000 worst hit wall +x on NA-XB0-XB7 [x 1.56e+04 cav 1.00 (off) 0.1s
-it  34 beta    2 J   7.2017 vol 0.0233 (dil 0.0429 g +0.070) grey 10.2% ch 0.000 worst hit wall +x on NA-XB0-XB7 [x 1.56e+04 cav 1.00 (off) 0.1s
-it  35 beta    2 J   7.2015 vol 0.0233 (dil 0.0429 g +0.070) grey 10.2% ch 0.000 worst hit wall +x on NA-XB0-XB7 [x 1.56e+04 cav 1.00 (off) 0.1s
-it  36 beta    2 J   7.2015 vol 0.0233 (dil 0.0429 g +0.071) grey 10.2% ch 0.000 worst hit wall +x on NA-XB0-XB7 [x 1.56e+04 cav 1.00 (off) 0.1s
-it  37 beta    2 J   7.2025 vol 0.0233 (dil 0.0429 g +0.071) grey 10.2% ch 0.000 worst hit wall +x on NA-XB0-XB7 [x 1.56e+04 cav 1.00 (off) 0.1s
-it  38 beta    2 J   7.2022 vol 0.0233 (dil 0.0429 g +0.071) grey 10.2% ch 0.000 worst hit wall +x on NA-XB0-XB7 [x 1.56e+04 cav 1.00 (off) 0.1s
-it  39 beta    2 J   7.2022 vol 0.0233 (dil 0.0429 g +0.071) grey 10.2% ch 0.000 worst hit wall +x on NA-XB0-XB7 [x 1.56e+04 cav 1.00 (off) 0.1s
-it  40 beta    2 J   7.2022 vol 0.0233 (dil 0.0429 g +0.071) grey 10.2% ch 0.000 worst hit wall +x on NA-XB0-XB7 [x 1.56e+04 cav 1.00 (off) 0.1s
-it  41 beta    2 J   7.2022 vol 0.0233 (dil 0.0429 g +0.071) grey 10.2% ch 0.000 worst hit wall +x on NA-XB0-XB7 [x 1.56e+04 cav 1.00 (off) 0.1s
-it  42 beta    2 J   7.2028 vol 0.0233 (dil 0.0429 g +0.071) grey 10.2% ch 0.000 worst hit wall +x on NA-XB0-XB7 [x 1.56e+04 cav 1.00 (off) 0.1s
-it  43 beta    2 J   7.2027 vol 0.0233 (dil 0.0429 g +0.071) grey 10.2% ch 0.000 worst hit wall +x on NA-XB0-XB7 [x 1.56e+04 cav 1.00 (off) 0.1s
-it  44 beta    2 J   7.2027 vol 0.0233 (dil 0.0429 g +0.071) grey 10.2% ch 0.000 worst hit wall +x on NA-XB0-XB7 [x 1.56e+04 cav 1.00 (off) 0.1s
-it  45 beta    2 J   7.2027 vol 0.0233 (dil 0.0429 g +0.071) grey 10.2% ch 0.000 worst hit wall +x on NA-XB0-XB7 [x 1.56e+04 cav 1.00 (off) 0.1s
-it  46 beta    2 J   7.2027 vol 0.0233 (dil 0.0429 g +0.071) grey 10.2% ch 0.000 worst hit wall +x on NA-XB0-XB7 [x 1.56e+04 cav 1.00 (off) 0.1s
-it  47 beta    2 J   7.2031 vol 0.0233 (dil 0.0429 g +0.071) grey 10.2% ch 0.000 worst hit wall +x on NA-XB0-XB7 [x 1.56e+04 cav 1.00 (off) 0.1s
-it  48 beta    2 J   7.2031 vol 0.0233 (dil 0.0429 g +0.071) grey 10.2% ch 0.000 worst hit wall +x on NA-XB0-XB7 [x 1.56e+04 cav 1.00 (off) 0.1s
-it  49 beta    2 J   7.2031 vol 0.0233 (dil 0.0429 g +0.071) grey 10.2% ch 0.000 worst hit wall +x on NA-XB0-XB7 [x 1.56e+04 cav 1.00 (off) 0.1s
-it  50 beta    2 J   7.2031 vol 0.0233 (dil 0.0429 g +0.071) grey 10.2% ch 0.000 worst hit wall +x on NA-XB0-XB7 [x 1.56e+04 cav 1.00 (off) 0.1s
+it  26 beta    2 J  22.3121 vol 0.0232 (dil 0.0427 g +0.065) grey 10.2% ch 0.100 worst hit wall -x on XB3-T3-RB-T4  4.29e+04 cav 1.00 (off) 0.1s
+it  27 beta    2 J   7.6104 vol 0.0233 (dil 0.0429 g +0.069) grey 10.2% ch 0.021 worst hit wall +x on NA-XB0-XB7 [x 1.64e+04 cav 1.00 (off) 0.1s
+it  28 beta    2 J   6.7315 vol 0.0233 (dil 0.0429 g +0.070) grey 10.2% ch 0.034 worst hit wall +x on NA-XB0-XB7 [x 1.47e+04 cav 1.00 (off) 0.1s
+it  29 beta    2 J   8.3933 vol 0.0233 (dil 0.0429 g +0.069) grey 10.2% ch 0.045 worst hit wall +x on NA-XB0-XB7 [x 1.79e+04 cav 1.00 (off) 0.1s
+it  30 beta    2 J   6.3964 vol 0.0234 (dil 0.0429 g +0.071) grey 10.2% ch 0.031 worst hit wall +x on NA-XB0-XB7 [x 1.4e+04 cav 1.00 (off) 0.1s
+it  31 beta    2 J   7.5816 vol 0.0233 (dil 0.0429 g +0.070) grey 10.2% ch 0.008 worst hit wall +x on NA-XB0-XB7 [x 1.64e+04 cav 1.00 (off) 0.1s
+it  32 beta    2 J   7.2042 vol 0.0233 (dil 0.0429 g +0.070) grey 10.2% ch 0.000 worst hit wall +x on NA-XB0-XB7 [x 1.56e+04 cav 1.00 (off) 0.1s
+it  33 beta    2 J   7.2020 vol 0.0233 (dil 0.0429 g +0.070) grey 10.2% ch 0.000 worst hit wall +x on NA-XB0-XB7 [x 1.56e+04 cav 1.00 (off) 0.1s
+it  34 beta    2 J   7.2012 vol 0.0233 (dil 0.0429 g +0.070) grey 10.2% ch 0.000 worst hit wall +x on NA-XB0-XB7 [x 1.56e+04 cav 1.00 (off) 0.1s
+it  35 beta    2 J   7.2011 vol 0.0233 (dil 0.0429 g +0.070) grey 10.2% ch 0.000 worst hit wall +x on NA-XB0-XB7 [x 1.56e+04 cav 1.00 (off) 0.1s
+it  36 beta    2 J   7.2011 vol 0.0233 (dil 0.0429 g +0.071) grey 10.2% ch 0.000 worst hit wall +x on NA-XB0-XB7 [x 1.56e+04 cav 1.00 (off) 0.1s
+it  37 beta    2 J   7.2021 vol 0.0233 (dil 0.0429 g +0.071) grey 10.2% ch 0.000 worst hit wall +x on NA-XB0-XB7 [x 1.56e+04 cav 1.00 (off) 0.1s
+it  38 beta    2 J   7.2018 vol 0.0233 (dil 0.0429 g +0.071) grey 10.2% ch 0.000 worst hit wall +x on NA-XB0-XB7 [x 1.56e+04 cav 1.00 (off) 0.1s
+it  39 beta    2 J   7.2018 vol 0.0233 (dil 0.0429 g +0.071) grey 10.2% ch 0.000 worst hit wall +x on NA-XB0-XB7 [x 1.56e+04 cav 1.00 (off) 0.1s
+it  40 beta    2 J   7.2018 vol 0.0233 (dil 0.0429 g +0.071) grey 10.2% ch 0.000 worst hit wall +x on NA-XB0-XB7 [x 1.56e+04 cav 1.00 (off) 0.1s
+it  41 beta    2 J   7.2018 vol 0.0233 (dil 0.0429 g +0.071) grey 10.2% ch 0.000 worst hit wall +x on NA-XB0-XB7 [x 1.56e+04 cav 1.00 (off) 0.1s
+it  42 beta    2 J   7.2023 vol 0.0233 (dil 0.0429 g +0.071) grey 10.2% ch 0.000 worst hit wall +x on NA-XB0-XB7 [x 1.56e+04 cav 1.00 (off) 0.1s
+it  43 beta    2 J   7.2023 vol 0.0233 (dil 0.0429 g +0.071) grey 10.2% ch 0.000 worst hit wall +x on NA-XB0-XB7 [x 1.56e+04 cav 1.00 (off) 0.1s
+it  44 beta    2 J   7.2023 vol 0.0233 (dil 0.0429 g +0.071) grey 10.2% ch 0.000 worst hit wall +x on NA-XB0-XB7 [x 1.56e+04 cav 1.00 (off) 0.1s
+it  45 beta    2 J   7.2022 vol 0.0233 (dil 0.0429 g +0.071) grey 10.2% ch 0.000 worst hit wall +x on NA-XB0-XB7 [x 1.56e+04 cav 1.00 (off) 0.1s
+it  46 beta    2 J   7.2022 vol 0.0233 (dil 0.0429 g +0.071) grey 10.2% ch 0.000 worst hit wall +x on NA-XB0-XB7 [x 1.56e+04 cav 1.00 (off) 0.1s
+it  47 beta    2 J   7.2026 vol 0.0233 (dil 0.0429 g +0.071) grey 10.2% ch 0.000 worst hit wall +x on NA-XB0-XB7 [x 1.56e+04 cav 1.00 (off) 0.1s
+it  48 beta    2 J   7.2026 vol 0.0233 (dil 0.0429 g +0.071) grey 10.2% ch 0.000 worst hit wall +x on NA-XB0-XB7 [x 1.56e+04 cav 1.00 (off) 0.1s
+it  49 beta    2 J   7.2026 vol 0.0233 (dil 0.0429 g +0.071) grey 10.2% ch 0.000 worst hit wall +x on NA-XB0-XB7 [x 1.56e+04 cav 1.00 (off) 0.1s
+it  50 beta    2 J   7.2026 vol 0.0233 (dil 0.0429 g +0.071) grey 10.2% ch 0.000 worst hit wall +x on NA-XB0-XB7 [x 1.56e+04 cav 1.00 (off) 0.1s
 layout: beta 2 done: eroded design 12 bodies, main 72.0%; drawn bodies outside the main body: 11
-it  51 beta    4 J  39.4486 vol 0.0102 (dil 0.0486 g -0.257) grey  0.7% ch 0.100 worst hit wall -x on XB3-T3-RB-T4  7.63e+04 cav 1.00 (off) 0.1s
-it  52 beta    4 J  29.6715 vol 0.0133 (dil 0.0650 g -0.005) grey  1.2% ch 0.100 worst hit wall -x on XB3-T3-RB-T4  5.73e+04 cav 1.00 (off) 0.1s
-it  53 beta    4 J   9.2796 vol 0.0140 (dil 0.0642 g -0.018) grey  1.7% ch 0.100 worst hit wall +x on NA-XB0-XB7 [x 1.95e+04 cav 1.02 (off) 0.1s
-it  54 beta    4 J   5.0382 vol 0.0154 (dil 0.0642 g -0.017) grey  2.7% ch 0.100 worst hit wall +x on NA-XB0-XB7 [x 1.12e+04 cav 1.02 (off) 0.1s
-it  55 beta    4 J   4.6287 vol 0.0169 (dil 0.0643 g -0.015) grey  3.0% ch 0.100 worst hit wall +x on NA-XB0-XB7 [x 1.03e+04 cav 1.07 (off) 0.1s
-it  56 beta    4 J   4.5826 vol 0.0184 (dil 0.0647 g -0.010) grey  2.8% ch 0.100 worst hit wall +x on NA-XB0-XB7 [x 1.02e+04 cav 1.10 (off) 0.1s
-it  57 beta    4 J   4.5753 vol 0.0198 (dil 0.0647 g -0.009) grey  2.5% ch 0.100 worst hit wall +x on NA-XB0-XB7 [x 1.02e+04 cav 1.10 (off) 0.1s
-it  58 beta    4 J   4.5732 vol 0.0211 (dil 0.0650 g -0.005) grey  2.2% ch 0.100 worst hit wall +x on NA-XB0-XB7 [x 1.02e+04 cav 1.08 (off) 0.1s
-it  59 beta    4 J   4.5724 vol 0.0220 (dil 0.0651 g -0.003) grey  2.0% ch 0.100 worst hit wall +x on NA-XB0-XB7 [x 1.02e+04 cav 1.04 (off) 0.1s
-layout: stopped (beta_stop) at it 59, beta 4, 6 s
+it  51 beta    4 J  39.4491 vol 0.0102 (dil 0.0486 g -0.257) grey  0.7% ch 0.100 worst hit wall -x on XB3-T3-RB-T4  7.63e+04 cav 1.00 (off) 0.1s
+it  52 beta    4 J  29.6720 vol 0.0133 (dil 0.0650 g -0.005) grey  1.2% ch 0.100 worst hit wall -x on XB3-T3-RB-T4  5.73e+04 cav 1.00 (off) 0.1s
+it  53 beta    4 J   9.2791 vol 0.0140 (dil 0.0642 g -0.018) grey  1.7% ch 0.100 worst hit wall +x on NA-XB0-XB7 [x 1.95e+04 cav 1.02 (off) 0.1s
+it  54 beta    4 J   5.0378 vol 0.0154 (dil 0.0642 g -0.017) grey  2.7% ch 0.100 worst hit wall +x on NA-XB0-XB7 [x 1.12e+04 cav 1.02 (off) 0.1s
+it  55 beta    4 J   4.6283 vol 0.0169 (dil 0.0643 g -0.015) grey  3.0% ch 0.100 worst hit wall +x on NA-XB0-XB7 [x 1.03e+04 cav 1.07 (off) 0.1s
+it  56 beta    4 J   4.5822 vol 0.0184 (dil 0.0647 g -0.010) grey  2.8% ch 0.100 worst hit wall +x on NA-XB0-XB7 [x 1.02e+04 cav 1.10 (off) 0.1s
+it  57 beta    4 J   4.5749 vol 0.0198 (dil 0.0647 g -0.009) grey  2.5% ch 0.100 worst hit wall +x on NA-XB0-XB7 [x 1.02e+04 cav 1.10 (off) 0.1s
+it  58 beta    4 J   4.5728 vol 0.0211 (dil 0.0650 g -0.005) grey  2.2% ch 0.100 worst hit wall +x on NA-XB0-XB7 [x 1.02e+04 cav 1.08 (off) 0.1s
+it  59 beta    4 J   4.5720 vol 0.0220 (dil 0.0651 g -0.003) grey  2.0% ch 0.100 worst hit wall +x on NA-XB0-XB7 [x 1.02e+04 cav 1.04 (off) 0.1s
+layout: stopped (beta_stop) at it 59, beta 4, 5 s
 layout: beta 4 done: eroded design 11 bodies, main 77.1%; drawn bodies outside the main body: 10
-coarse stage done: 59 iterations, 64 s, peak 1.526688 GB
+coarse stage done: 59 iterations, 50 s, peak 1.499332 GB
 B7: grid (24, 40, 24) h 2.71 = 23,040 cells; design 4,608 (91.7 cm3), drawn 783, void 17,649
   support default: 24 cells, 86 nodes
   load landing tilt30 az0 on XB7 [x2, limit 0.5]: no cell centre in the region at h 2.71; using the 16 cells it intersects (3 x 3 x 3 samples per cell)
@@ -355,52 +355,52 @@ layout: 15 load cases + 0 tie cases (0 bodies tied, 1 held by support 'default')
 layout: 0 tie cases dropped; 0 drawn bodies held to body 1 by the connectivity row instead (limit 20.0 x the all-solid measure)
 layout: reachability OK: every drawn body can be joined by members of 6.25 mm
 fem: grid (24, 40, 24) = 23,040 elements, 21,411 active dofs; backend direct (direct estimate 0.1 GB, budget 11.7 GB)
-audit: memory: estimated peak 0.7 GB (held 0.45, factor 0.1, assembly 0.05, block 0.11, energies 0.01) for 15 cases on 21,411 active dofs (direct), limit 14 GB
-audit: memory: build from the envelope: estimated peak 1.3 GB (held 0.45, gate 0.82, mesh 0.0) for a 59.4 x 83.6 x 58.3 mm part (20 M gate cells at 0.25 mm; held + the larger of gate and mesh, one after the other), limit 14 GB
+audit: memory: estimated peak 0.7 GB (held 0.41, factor 0.1, assembly 0.05, block 0.11, energies 0.01) for 15 cases on 21,411 active dofs (direct), limit 14 GB
+audit: memory: build from the envelope: estimated peak 1.2 GB (held 0.41, gate 0.82, mesh 0.0) for a 59.4 x 83.6 x 58.3 mm part (20 M gate cells at 0.25 mm; held + the larger of gate and mesh, one after the other), limit 14 GB
 cavity: no-sealed-void constraint on 5,419 cells (3,703 free nodes), T0 39.18; 28 fixed-void cells no outside reaches (drawn chamber)
-audit: room_full 0.127 filled solid ('landing tilt30 az0 on XB7 [x2, limit 0.5]'), budget 2% of the room, uniformly thinned ~5.63
+audit: room_full 0.126 filled solid ('landing tilt30 az0 on XB7 [x2, limit 0.5]'), budget 2% of the room, uniformly thinned ~5.58
 layout: warm start from a (16, 24, 16) grid (h 5.42): mean x 0.056
-memory: peak 1.5 GB after the first iteration (estimate 0.73 GB, limit 14 GB)
-it   1 beta    4 J  10.0000 vol 0.0639 (dil 0.1500 g +1.831) grey 13.5% ch 0.100 worst hit wall +x on NA-XB0-XB7 [x 21.6 cav 1.31 (off) 0.7s
+memory: peak 1.4 GB after the first iteration (estimate 0.69 GB, limit 14 GB)
+it   1 beta    4 J  10.0000 vol 0.0639 (dil 0.1500 g +1.831) grey 13.5% ch 0.100 worst hit wall +x on NA-XB0-XB7 [x 21.6 cav 1.31 (off) 0.6s
 it   2 beta    4 J  10.4374 vol 0.0592 (dil 0.1444 g +1.725) grey 13.1% ch 0.100 worst hit wall +x on NA-XB0-XB7 [x 23 cav 1.39 (off) 0.7s
-it   3 beta    4 J  10.8140 vol 0.0545 (dil 0.1386 g +1.614) grey 12.7% ch 0.100 worst hit wall +x on NA-XB0-XB7 [x 24.2 cav 1.71 (off) 0.7s
-it   4 beta    4 J  11.0011 vol 0.0500 (dil 0.1325 g +1.499) grey 12.4% ch 0.100 worst hit wall +x on NA-XB0-XB7 [x 24.7 cav 1.22 (off) 0.7s
-it   5 beta    4 J  11.0540 vol 0.0456 (dil 0.1261 g +1.380) grey 12.0% ch 0.100 worst hit wall +x on NA-XB0-XB7 [x 24.9 cav 1.13 (off) 0.7s
+it   3 beta    4 J  10.8140 vol 0.0545 (dil 0.1386 g +1.614) grey 12.7% ch 0.100 worst hit wall +x on NA-XB0-XB7 [x 24.2 cav 1.71 (off) 0.6s
+it   4 beta    4 J  11.0011 vol 0.0500 (dil 0.1325 g +1.499) grey 12.4% ch 0.100 worst hit wall +x on NA-XB0-XB7 [x 24.7 cav 1.22 (off) 0.6s
+it   5 beta    4 J  11.0540 vol 0.0456 (dil 0.1261 g +1.380) grey 12.0% ch 0.100 worst hit wall +x on NA-XB0-XB7 [x 24.9 cav 1.13 (off) 0.6s
 layout: beta 4 done: eroded design 15 bodies, main 97.1%; drawn bodies outside the main body: 14
 early check: skipped after beta 4: the field is not one body from the loads to the supports yet (13 bodies)
-it   6 beta    8 J  11.0670 vol 0.0242 (dil 0.1233 g +0.821) grey  4.7% ch 0.100 worst hit wall +x on NA-XB0-XB7 [x 24.9 cav 1.15 (off) 0.7s
+it   6 beta    8 J  11.0670 vol 0.0242 (dil 0.1233 g +0.821) grey  4.7% ch 0.100 worst hit wall +x on NA-XB0-XB7 [x 24.9 cav 1.15 (off) 0.6s
 it   7 beta    8 J  11.0670 vol 0.0206 (dil 0.1160 g +0.713) grey  3.9% ch 0.100 worst hit wall +x on NA-XB0-XB7 [x 24.9 cav 1.47 (off) 0.6s
-it   8 beta    8 J  11.0670 vol 0.0175 (dil 0.1085 g +0.603) grey  3.3% ch 0.100 worst hit wall +x on NA-XB0-XB7 [x 24.9 cav 1.59 (off) 0.7s
-it   9 beta    8 J  11.0670 vol 0.0149 (dil 0.1011 g +0.493) grey  2.8% ch 0.100 worst hit wall +x on NA-XB0-XB7 [x 24.9 cav 1.92 (off) 0.7s
-it  10 beta    8 J  11.0670 vol 0.0128 (dil 0.0937 g +0.383) grey  2.6% ch 0.100 worst hit wall +x on NA-XB0-XB7 [x 24.9 cav 1.74 (off) 0.7s
+it   8 beta    8 J  11.0670 vol 0.0175 (dil 0.1085 g +0.603) grey  3.3% ch 0.100 worst hit wall +x on NA-XB0-XB7 [x 24.9 cav 1.59 (off) 0.6s
+it   9 beta    8 J  11.0670 vol 0.0149 (dil 0.1011 g +0.493) grey  2.8% ch 0.100 worst hit wall +x on NA-XB0-XB7 [x 24.9 cav 1.92 (off) 0.6s
+it  10 beta    8 J  11.0670 vol 0.0128 (dil 0.0937 g +0.383) grey  2.6% ch 0.100 worst hit wall +x on NA-XB0-XB7 [x 24.9 cav 1.74 (off) 0.6s
 layout: beta 8 done: eroded design 15 bodies, main 97.1%; drawn bodies outside the main body: 14
 early check: skipped after beta 8: the field is not one body from the loads to the supports yet (15 bodies)
-it  11 beta   16 J  11.0670 vol 0.0074 (dil 0.0766 g +0.132) grey  0.8% ch 0.064 worst hit wall +x on NA-XB0-XB7 [x 24.9 cav 1.63 (off) 0.7s
-it  12 beta   16 J  11.0670 vol 0.0074 (dil 0.0766 g +0.131) grey  0.8% ch 0.000 worst hit wall +x on NA-XB0-XB7 [x 24.9 cav 1.63 (off) 0.7s
-it  13 beta   16 J  11.0670 vol 0.0074 (dil 0.0766 g +0.131) grey  0.8% ch 0.000 worst hit wall +x on NA-XB0-XB7 [x 24.9 cav 1.63 (off) 0.7s
+it  11 beta   16 J  11.0670 vol 0.0074 (dil 0.0766 g +0.132) grey  0.8% ch 0.064 worst hit wall +x on NA-XB0-XB7 [x 24.9 cav 1.63 (off) 0.5s
+it  12 beta   16 J  11.0670 vol 0.0074 (dil 0.0766 g +0.131) grey  0.8% ch 0.000 worst hit wall +x on NA-XB0-XB7 [x 24.9 cav 1.63 (off) 0.5s
+it  13 beta   16 J  11.0670 vol 0.0074 (dil 0.0766 g +0.131) grey  0.8% ch 0.000 worst hit wall +x on NA-XB0-XB7 [x 24.9 cav 1.63 (off) 0.6s
 it  14 beta   16 J  11.0670 vol 0.0074 (dil 0.0766 g +0.131) grey  0.8% ch 0.000 worst hit wall +x on NA-XB0-XB7 [x 24.9 cav 1.63 (off) 0.6s
 it  15 beta   16 J  11.0670 vol 0.0074 (dil 0.0766 g +0.131) grey  0.8% ch 0.000 worst hit wall +x on NA-XB0-XB7 [x 24.9 cav 1.63 (off) 0.6s
 layout: beta 16 done: eroded design 15 bodies, main 97.1%; drawn bodies outside the main body: 14
 early check: skipped after beta 16: the field is not one body from the loads to the supports yet (15 bodies)
 it  16 beta   32 J  11.0670 vol 0.0070 (dil 0.0716 g +0.057) grey  0.5% ch 0.000 worst hit wall +x on NA-XB0-XB7 [x 24.9 cav 1.63 (off) 0.6s
-it  17 beta   32 J  11.0670 vol 0.0070 (dil 0.0716 g +0.057) grey  0.5% ch 0.000 worst hit wall +x on NA-XB0-XB7 [x 24.9 cav 1.63 (off) 0.7s
+it  17 beta   32 J  11.0670 vol 0.0070 (dil 0.0716 g +0.057) grey  0.5% ch 0.000 worst hit wall +x on NA-XB0-XB7 [x 24.9 cav 1.63 (off) 0.6s
 it  18 beta   32 J  11.0670 vol 0.0070 (dil 0.0716 g +0.057) grey  0.5% ch 0.000 worst hit wall +x on NA-XB0-XB7 [x 24.9 cav 1.63 (off) 0.6s
 it  19 beta   32 J  11.0670 vol 0.0070 (dil 0.0716 g +0.057) grey  0.5% ch 0.000 worst hit wall +x on NA-XB0-XB7 [x 24.9 cav 1.63 (off) 0.6s
 it  20 beta   32 J  11.0670 vol 0.0070 (dil 0.0716 g +0.057) grey  0.5% ch 0.000 worst hit wall +x on NA-XB0-XB7 [x 24.9 cav 1.63 (off) 0.6s
-layout: stopped (grey) at it 20, beta 32, 13 s
+layout: stopped (grey) at it 20, beta 32, 12 s
 layout: beta 32 done: eroded design 15 bodies, main 97.1%; drawn bodies outside the main body: 14
-layout done: 97 s, peak 1.526688 GB
-build: organic surface at pitch 0.301 mm (x9), skins 16.53 cm3, field 20.51 cm3, in env - cuts 17.24 cm3 (layout 16.23, level offset -1.000 mm), fillet 2.5 mm, rims 1.0 mm, mesh 300,572 faces, 60 s
-audit: memory: build before the export cleanup: estimated peak 2.1 GB (held 0.45, gate 0.44, mesh 1.68) for a 39.1 x 83.4 x 47.7 mm part (11 M gate cells at 0.25 mm, 300,572 faces; held + the larger of gate and mesh, one after the other), limit 14 GB
-build: export cleanup: nothing to remove (10 s)
-build: export: 152,268 -> 152,264 faces, 0 degenerate + 4 folded faces dropped, 7 caps split (0 left), 0 shell(s) dropped [], 1 body(ies), first pass {'degenerate': 524, 'folded': 66, 'caps_split': 115, 'caps_left': 14, 'watertight': True, 'faces': 250116, 'n_dropped_shells': 0, 'dropped_shells': []}, simplified 0.005 mm, watertight
-audit: memory: build before the export cleanup: measured peak 1.14 GB (estimate 2.13 GB)
+layout done: 77 s, peak 1.499332 GB
+build: organic surface at pitch 0.301 mm (x9), skins 16.53 cm3, field 20.51 cm3, in env - cuts 17.24 cm3 (layout 16.23, level offset -1.000 mm), fillet 2.5 mm, rims 1.0 mm, mesh 300,572 faces, 52 s
+audit: memory: build before the export cleanup: estimated peak 2.1 GB (held 0.44, gate 0.44, mesh 1.68) for a 39.1 x 83.4 x 47.7 mm part (11 M gate cells at 0.25 mm, 300,572 faces; held + the larger of gate and mesh, one after the other), limit 14 GB
+build: export cleanup: nothing to remove (7 s)
+build: export: 152,268 -> 152,264 faces, 0 degenerate + 4 folded faces dropped, 7 caps split (0 left), 0 shell(s) dropped [], 1 body(ies), first pass {'degenerate': 536, 'folded': 72, 'caps_split': 126, 'caps_left': 22, 'watertight': True, 'faces': 250004, 'n_dropped_shells': 0, 'dropped_shells': []}, simplified 0.005 mm, watertight
+audit: memory: build before the export cleanup: measured peak 1.15 GB (estimate 2.12 GB)
 audit: memory: build before the solid check: estimated peak 0.9 GB (held 0.5, gate 0.44, mesh 0.0) for a 39.1 x 83.4 x 47.7 mm part (11 M gate cells at 0.25 mm; held + the larger of gate and mesh, one after the other), limit 14 GB
-audit: memory: build before the solid check: measured peak 1.86 GB (estimate 0.94 GB)
-solid check: PASS {"bodies_plain": 1, "specks_plain": 0, "bodies_eroded": 1, "eroded_volumes_mm3": [8730.8], "sealed_voids": [], "inner_shells": [], "necks": [], "drawn_not_in_main": [], "thin_walls": [], "thin_allowed": [], "acute_edges": 0, "ok": true}
+audit: memory: build before the solid check: measured peak 1.83 GB (estimate 0.94 GB)
+solid check: FAIL {"bodies_plain": 1, "specks_plain": 0, "bodies_eroded": 1, "eroded_volumes_mm3": [8716.8], "sealed_voids": [], "inner_shells": [], "necks": [], "drawn_not_in_main": [], "thin_walls": [{"kind": "wall", "thick_mm": 1.41, "core_mm3": 11.44, "at": [-110.0, -17.0, -193.7], "span": [1.5, 0.8, 0.3], "mm3": 53.0}], "thin_allowed": [], "acute_edges": 0, "ok": false}
 function check: {'skin_mm3': 8028.1, 'skin_missing_mm3': 0.0, 'in_cuts_mm3': 0.0, 'outside_env_mm3': 0.0, 'ok': True}
 strength: 21 cells of the built part are joined to no support at h 2.71 (a feature under the cell size): left out
 strength: worst index 0.94 in 'landing tilt30 az0 on XB7 [x2, limit 0.5]' at [-119.7, 6.8, -203.8]
 render failed: No module named 'matplotlib'
-RESULT {"name": "B7", "solid_ok": true, "mass_g": 21.18, "worst": 0.937, "function_ok": true, "bodies": 1}
-SUMMARY {"part": "B7", "name": "node B7", "pas": "rq_full26_b7x_Bx", "tag": "q100", "gen_scale": 1.0, "smoke": false, "h": 2.71, "backend": "direct", "caps": {"min_stage": 3, "max_stage": 5, "hold_stage": 6}, "time_limit_s": 17191.0, "gen_cm3": 2.07, "setup_hash": "3f786140f7de", "fmm_path": "skfmm", "factor": "pardiso", "print_down_drone": [1.0, 0.0, 0.0], "status": null, "fail": null, "engine_solid_ok": true, "mass_drawn_g": 22.51, "mass_engine_g": 21.18, "worst_topo": 0.937, "worst_topo_case": "landing tilt30 az0 on XB7 [x2, limit 0.5]", "worst_drawn": 0.753, "worst_drawn_case": "landing tilt30 az0 on XB7 [x2, limit 0.5]", "total_s": 213, "peak_gb": 1.526688, "peak_rss_gb": 1.95, "iterations": 0, "layout_stop": "grey", "layout_s": 13, "hurried": false, "gate": {"gate": {"ok": true, "line": "/home/runner/work/nox/nox/duet/overseer/topo_runs/B7/rq_full26_b7x_Bx_q100/B7.stl PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [8730.7], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 0, 'ok': True}"}, "wall2": {"ok": true, "line": "/home/runner/work/nox/nox/duet/overseer/topo_runs/B7/rq_full26_b7x_Bx_q100/B7.stl PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [7393.8], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 4, 'ok': True}"}}, "print_extent_mm": [39.1, 83.4, 47.7], "mass_topo_g": 20.83, "accepted": true, "max_worst": 1.0, "rule": "requirement: worst <= 1.0 on the x 1 / limit loads (the fine-grid rate, topo_rate.py, is the final word)"}
+RESULT {"name": "B7", "solid_ok": false, "mass_g": 21.18, "worst": 0.936, "function_ok": true, "bodies": 1}
+SUMMARY {"part": "B7", "name": "node B7", "pas": "rq_full26_b7x_Bx", "tag": "q100", "gen_scale": 1.0, "smoke": false, "h": 2.71, "backend": "direct", "caps": {"min_stage": 3, "max_stage": 5, "hold_stage": 6}, "time_limit_s": 17195.0, "gen_cm3": 2.07, "setup_hash": "50716fa1148f", "fmm_path": "skfmm", "factor": "pardiso", "print_down_drone": [1.0, 0.0, 0.0], "status": null, "fail": null, "engine_solid_ok": false, "mass_drawn_g": 22.51, "mass_engine_g": 21.18, "worst_topo": 0.936, "worst_topo_case": "landing tilt30 az0 on XB7 [x2, limit 0.5]", "worst_drawn": 0.75, "worst_drawn_case": "landing tilt30 az0 on XB7 [x2, limit 0.5]", "total_s": 176, "peak_gb": 1.499332, "peak_rss_gb": 1.92, "iterations": 0, "layout_stop": "grey", "layout_s": 12, "hurried": false, "gate": {"gate": {"ok": false, "line": "/home/runner/work/nox/nox/duet/overseer/topo_runs/B7/rq_full26_b7x_Bx_q100/B7.stl FAIL {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [8716.7], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [{'kind': 'wall', 'thick_mm': 1.41, 'core_mm3': 11.42, 'at': [-110.0, -17.0, -193.7], 'span': [1.5, 0.8, 0.3]}], 'acute_edges': 0, 'ok': False}"}, "wall2": {"ok": false, "line": "/home/runner/work/nox/nox/duet/overseer/topo_runs/B7/rq_full26_b7x_Bx_q100/B7.stl FAIL {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [7380.8], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [{'kind': 'wall', 'thick_mm': 1.41, 'core_mm3': 12.47, 'at': [-110.0, -16.9, -193.7], 'span': [1.5, 0.8, 0.4]}], 'acute_edges': 4, 'ok': False}"}}, "print_extent_mm": [39.1, 83.4, 47.7], "mass_topo_g": 20.83, "accepted": false, "max_worst": 1.0, "rule": "requirement: worst <= 1.0 on the x 1 / limit loads (the fine-grid rate, topo_rate.py, is the final word)"}
