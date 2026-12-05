@@ -1,0 +1,55 @@
+{
+ "part": "RC",
+ "name": "node RC",
+ "pas": "pass3",
+ "tag": "",
+ "gen_scale": 1.0,
+ "smoke": true,
+ "h": 1.5,
+ "backend": "direct",
+ "caps": {
+  "min_stage": 2,
+  "max_stage": 2,
+  "hold_stage": 2
+ },
+ "time_limit_s": 7200,
+ "gen_cm3": 7.16,
+ "setup_hash": "2ff7ae7b94e7",
+ "fmm_path": "scipy_edt_fallback",
+ "factor": "splu (scipy; pypardiso not installed)",
+ "print_down_drone": [
+  0.0,
+  0.0,
+  -1.0
+ ],
+ "status": null,
+ "fail": null,
+ "engine_solid_ok": true,
+ "mass_drawn_g": 19.79,
+ "mass_engine_g": 20.91,
+ "worst_topo": 0.523,
+ "worst_topo_case": "landing one foot XB7 tilt 30: 56.3 cm (spring capacity: velcro pack: up the two strap )",
+ "worst_drawn": 0.678,
+ "worst_drawn_case": "corner hit 35 g on XT0 alone, dir (+0.73 +0.61 +0.30)",
+ "total_s": 2493,
+ "peak_gb": 2.313384,
+ "peak_rss_gb": 1.23,
+ "iterations": 0,
+ "gate": {
+  "gate": {
+   "ok": true,
+   "line": "/home/user/nox/.claude/worktrees/agent-a48e6d52963615620/duet/overseer/topo_runs/RC/pass3_smoke/RC.stl PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [9978.9], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 0, 'ok': True}"
+  },
+  "wall2": {
+   "ok": true,
+   "line": "/home/user/nox/.claude/worktrees/agent-a48e6d52963615620/duet/overseer/topo_runs/RC/pass3_smoke/RC.stl PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [8865.4], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 0, 'ok': True}"
+  }
+ },
+ "print_extent_mm": [
+  73.8,
+  50.5,
+  30.3
+ ],
+ "mass_topo_g": 20.57,
+ "accepted": true
+}

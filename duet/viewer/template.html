@@ -168,6 +168,9 @@ footer.band{border-top:1px solid var(--line);font-size:13px;color:var(--mut)}
 .nodeposter{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;z-index:1}
 .nodemsg{position:absolute;inset:auto 0 0 0;margin:0;padding:10px 12px;color:#dff1ff;font-size:.9em;z-index:2}
 .nodev figcaption{font-size:.85em;margin-top:4px}
+.pressv{margin:6px 0 14px}
+.pressv figcaption{font-size:.85em;margin-top:4px}
+.pressstage{height:clamp(320px,56svh,560px)}
 .nk{display:inline-block;padding:0 6px;border-radius:4px;color:#0a2540;font-weight:600}
 .nkd{background:#9fb4c9}.nkg{background:#62d2a2}.nkr{background:#c9ced6}
 .dans{margin:-8px 0 22px;max-width:70ch;padding:8px 12px;border-left:3px solid var(--sky);background:rgba(143,211,255,.07)}
@@ -256,9 +259,9 @@ th,td{padding:6px 4px}
           </div></div>
         <div class="ctl"><span class="cl" id="l-ver">Version</span>
           <div class="seg" role="group" aria-labelledby="l-ver" id="segVer">
-            <button type="button" id="v-duet" data-v="duet" aria-pressed="false">Duet</button>
-            <button type="button" id="v-current" data-v="current" aria-pressed="false">Current</button>
-            <button type="button" id="v-both" data-v="both" aria-pressed="true">Both</button>
+            <button type="button" id="v-current" data-v="current" aria-pressed="false">V1</button>
+            <button type="button" id="v-duet" data-v="duet" aria-pressed="true">V2</button>
+            <button type="button" id="v-conquest" data-v="conquest" aria-pressed="false" hidden>Conquest</button>
           </div></div>
         <div class="ctl"><span class="cl" id="l-view">Colour by</span>
           <div class="seg" role="group" aria-labelledby="l-view" id="segView">
@@ -277,9 +280,9 @@ th,td{padding:6px 4px}
             <button type="button" id="g-props" data-g="props" aria-pressed="true">Props</button>
           </div></div>
         <div class="legend wide" id="legend" aria-live="polite">
-          <div class="lg" id="lg-du"><span class="sw du"></span><span id="lg-du-t">Duet, in colour</span><b id="lg-du-m"></b></div>
-          <div class="lg" id="lg-cu"><span class="sw cu"></span><span id="lg-cu-t">Current, grey ghost</span><b id="lg-cu-m"></b></div>
-          <p class="undrawn" id="tcnote">Both versions sit on their thrust centre (the mean of the prop centres); x forward, z up.</p>
+          <div class="lg" id="lg-du"><span class="sw du"></span><span id="lg-du-t">V2</span><b id="lg-du-m"></b></div>
+          <div class="lg" id="lg-cu"><span class="sw cu"></span><span id="lg-cu-t">V1</span><b id="lg-cu-m"></b></div>
+          <p class="undrawn" id="tcnote">On its thrust centre; x forward, z up.</p>
           <div class="lload" id="lgLoad" hidden>
             <p class="small" id="lgMeasure"></p>
             <div><div class="ramp" id="ramp" role="img" aria-label="Colour scale from least to most loaded"></div><div class="rampax" id="rampax"></div></div>
@@ -293,9 +296,17 @@ th,td{padding:6px 4px}
         </div>
       </div>
     </div>
-    <nav class="jump" aria-label="Sections"><a href="#domeview">Bumpers up close</a><a href="#bumpers">Bumpers</a><a href="#nodes">Nodes</a><a href="#joints">Joints</a><a href="#elec">Electronics</a><a href="#more">More pictures</a></nav>
+    <nav class="jump" aria-label="Sections"><a href="#topo">Topology</a><a href="#domeview">Bumpers up close</a><a href="#bumpers">Bumpers</a><a href="#nodes">Nodes</a><a href="#joints">Joints</a><a href="#elec">Electronics</a><a href="#more">More pictures</a></nav>
   </div>
 </header>
+
+{{CONQUEST_BAND}}
+<section class="band" id="topo">
+  <div class="wrap">
+    <h2>Parts through topology</h2>
+    {{TOPO}}
+  </div>
+</section>
 
 <section class="band" id="domeview">
   <div class="wrap">
@@ -381,7 +392,7 @@ th,td{padding:6px 4px}
   var stage = $("stage"), loadEl = $("load"), lbar = $("lbar"), ltxt = $("ltxt"), card = $("card");
   var GROUP_NAME = {};
   cfg.groups.forEach(function (g) { GROUP_NAME[g.k] = g.n; });
-  var state = {drone: "scout", want: "both", ver: "both", groups: {}, sel: null, mode: "parts"};
+  var state = {drone: "scout", want: "duet", ver: "duet", groups: {}, sel: null, mode: "parts"};
   cfg.groups.forEach(function (g) { state.groups[g.k] = true; });
   function droneCfg(k) { for (var i = 0; i < cfg.drones.length; i++) if (cfg.drones[i].k === k) return cfg.drones[i]; return null; }
   function mb(b) { return (b / 1048576).toFixed(b > 10485760 ? 0 : 1); }
@@ -736,17 +747,18 @@ th,td{padding:6px 4px}
   }
   function legend() {
     var d = droneCfg(state.drone); if (!d) return;
-    var du = d.v.duet, cu = d.v.current;
-    $("lg-du-t").textContent = du ? d.n + " Duet, in colour" : d.n + " Duet: not built yet";
-    $("lg-du-m").textContent = du ? fmtMass(du.mass) : "";
-    $("lg-cu-t").textContent = cu ? (cu.label || "Current") + (state.ver === "both" ? ", grey ghost" : "") : "Current design: not found";
+    var du = d.v.duet, cu = d.v.current, cq = d.v.conquest, isCq = state.ver === "conquest" && !!cq;
+    $("lg-du-t").textContent = isCq ? (cq.label || d.n + " Conquest") : du ? d.n + " V2" : d.n + " V2: not built yet";
+    $("lg-du-m").textContent = isCq ? fmtMass(cq.mass) : du ? fmtMass(du.mass) : "";
+    $("lg-cu-t").textContent = cu ? (cu.label || d.n + " V1") : d.n + " V1: not found";
     $("lg-cu-m").textContent = cu ? fmtMass(cu.mass) : "";
     $("lg-du").className = "lg" + (state.ver === "current" || !du ? " off" : "");
-    $("lg-cu").className = "lg" + (state.ver === "duet" || !cu ? " off" : "");
+    $("lg-cu").className = "lg" + (state.ver !== "current" || !cu ? " off" : "");
     if (!d.load || !du) { state.mode = "parts"; }
     var lo = state.mode === "load";
     $("m-load").disabled = !d.load || !du; pressGroup($("segView"), "data-m", state.mode);
-    $("v-duet").disabled = !du; $("v-both").disabled = lo || !du || !cu; $("v-current").disabled = lo || !cu;
+    $("v-duet").disabled = !du; $("v-current").disabled = lo || !cu;
+    $("v-conquest").hidden = !cq; $("v-conquest").disabled = lo || !cq;
     pressGroup($("segVer"), "data-v", lo ? "duet" : state.ver);
     $("hint").textContent = lo ? "Pink is load: the lighter, the harder worked. Tap a part, or hover with a mouse."
                                : "Drag to turn, pinch or scroll to zoom, tap a part. Grid 50 mm; the arrow points forward.";
@@ -754,7 +766,7 @@ th,td{padding:6px 4px}
   }
   function loadLegend(d, lo) {
     var L = d.load;
-    $("lgLoad").hidden = !lo; $("lg-du").hidden = lo; $("lg-cu").hidden = lo; $("tcnote").hidden = lo;
+    $("lgLoad").hidden = !lo; $("lg-du").hidden = lo || state.ver === "current"; $("lg-cu").hidden = lo || state.ver !== "current"; $("tcnote").hidden = lo;
     if (!lo || !L) return;
     $("ramp").style.background = "linear-gradient(90deg," + LOAD_RAMP.join(",") + ")";
     var ax = $("rampax"); ax.textContent = "";
@@ -773,9 +785,10 @@ th,td{padding:6px 4px}
   }
   function normaliseVer() {
     var d = droneCfg(state.drone); if (!d) return;
-    state.ver = state.want;
-    if (!d.v.duet) state.ver = "current";
-    else if (!d.v.current) state.ver = "duet";
+    state.ver = state.want;                                  // one version at a time: V1, V2, Conquest (Spark 5 Dec)
+    if (state.ver === "conquest" && !d.v.conquest) state.ver = "duet";
+    if (state.ver === "duet" && !d.v.duet) state.ver = "current";
+    if (state.ver === "current" && !d.v.current && d.v.duet) state.ver = "duet";
     pressGroup($("segVer"), "data-v", state.ver);
   }
 
@@ -1202,7 +1215,7 @@ th,td{padding:6px 4px}
       var d = droneCfg(drone), info = d && d.v[ver];
       if (!info) return Promise.resolve(null);
       var en = store[key] = {drone: drone, version: ver, grp: null, meshes: [], discs: [], rods: []};
-      var label = ver === "duet" ? d.n + " Duet" : (info.label || d.n + " current");
+      var label = ver === "duet" ? d.n + " V2" : (info.label || d.n + " V1");
       en.ready = seq = seq.then(function () {
         miniLoad = visibleEntries().some(function (x) { return x.drone === state.drone; });
         setLoad(true, "Loading " + label + ": 0 of " + mb(info.b) + " MB", 0);
@@ -1231,9 +1244,11 @@ th,td{padding:6px 4px}
       var lo = state.mode === "load";
       Object.keys(store).forEach(function (k) {
         var en = store[k]; if (!en.grp) return;
-        var isDu = en.version === "duet";
-        en.grp.visible = en.drone === state.drone && (lo ? isDu : (isDu ? state.ver !== "current" : state.ver !== "duet"));
-        var ghost = !isDu && state.ver === "both";
+        var isDu = en.version === "duet", isCq = en.version === "conquest";
+        // the Conquest core shows alone, in colour, on its own tab (Spark 5 Dec)
+        en.grp.visible = en.drone === state.drone && (lo ? isDu : isCq ? state.ver === "conquest"
+          : isDu ? state.ver === "duet" : state.ver === "current");
+        var ghost = false;                                     // one version at a time, never a ghost (Spark 5 Dec)
         en.meshes.forEach(function (m) {
           var p = m.userData.p;
           if (lo) {
@@ -1266,7 +1281,7 @@ th,td{padding:6px 4px}
         var en = store[state.drone + "_" + v];
         if (!en || !en.data || !en.grp.visible) return;
         var u = en.data.undrawn || [];
-        if (u.length) bits.push((v === "duet" ? "Duet" : "Current") + " not drawn: " + u.map(function (x) { return x.name + (x.mass != null ? " " + fmtMass(x.mass) : ""); }).join(", ") + ".");
+        if (u.length) bits.push((v === "duet" ? "V2" : "V1") + " not drawn: " + u.map(function (x) { return x.name + (x.mass != null ? " " + fmtMass(x.mass) : ""); }).join(", ") + ".");
       });
       $("undrawn").textContent = bits.join(" ");
     }
@@ -1314,8 +1329,9 @@ th,td{padding:6px 4px}
     function fillCard(mesh) {
       var p = mesh.userData.p, d = droneCfg(state.drone), L = d.load;
       var li = state.mode === "load" && L ? (mesh.userData.li || mesh.userData.rod) : null;
-      var isDu = mesh.userData.ver === "duet" || !!mesh.userData.rod;
-      $("cver").textContent = (isDu ? d.n + " Duet" : (d.v.current && d.v.current.label) || "Current") + (li ? ", load" : "");
+      var isCq = mesh.userData.ver === "conquest", isDu = isCq || mesh.userData.ver === "duet" || !!mesh.userData.rod;
+      $("cver").textContent = (isCq ? (d.v.conquest && d.v.conquest.label) || d.n + " Conquest"
+        : isDu ? d.n + " V2" : (d.v.current && d.v.current.label) || d.n + " V1") + (li ? ", load" : "");
       $("cver").className = "ver" + (isDu ? "" : " cu");
       $("cname").textContent = p.name;
       var dl = $("cdl"); dl.textContent = "";
@@ -1347,7 +1363,6 @@ th,td{padding:6px 4px}
     function targetsNow() {
       var t = [], lo = state.mode === "load";
       visibleEntries().forEach(function (en) {
-        if (!lo && en.version === "current" && state.ver === "both") return;
         en.meshes.forEach(function (m) { if (m.visible && (!lo || m.userData.lm)) t.push(m); });
         en.rods.forEach(function (m) { if (m.visible) t.push(m.children[0]); });
       });
@@ -1402,6 +1417,10 @@ th,td{padding:6px 4px}
     function load(drone) {
       var d = droneCfg(drone); if (!d) return;
       if (!d.v.duet && !d.v.current) { miniLoad = false; setLoad(true, "No 3D data for the " + d.n + " yet.", null); return; }
+      if (state.ver === "conquest" && d.v.conquest) {
+        ensure(drone, "conquest").then(function () { return ensure(drone, "duet"); }).then(function () { return ensure(drone, "current"); });
+        return;
+      }
       var first = state.ver === "current" ? "current" : "duet";
       ensure(drone, first).then(function () { return ensure(drone, first === "duet" ? "current" : "duet"); });
     }
@@ -1410,11 +1429,196 @@ th,td{padding:6px 4px}
       apply: function () {
         apply();
         if (!touched && visibleEntries().length) fit();          // reframe a view the reader has not moved
-        var d = droneCfg(state.drone); if (d) { ensure(state.drone, "duet"); ensure(state.drone, "current"); }
+        var d = droneCfg(state.drone); if (d) { if (state.ver === "conquest") ensure(state.drone, "conquest"); ensure(state.drone, "duet"); ensure(state.drone, "current"); }
       },
       droneChanged: function () { select(null); fitted[state.drone] = false; apply(); if (visibleEntries().length) fit(); load(state.drone); }
     };
   }
+  /* the Conquest side bumper, pressed (Spark 5 Dec: "allow me to press in the shell from any direction on the shells outer surface"):
+     press and hold on the shell; the press runs along the view through that point, so turning the view turns the press. The shell
+     moves as a rigid body on its shocks and links, q = K^-1 w (the bumper's own 6x6 stiffness about ref), scaled so the shock that
+     strokes most reaches its full stroke at a full press; letting go returns it the way an oil shock does */
+  (function () {
+    var els = document.querySelectorAll ? document.querySelectorAll(".pressv") : [];
+    if (!els.length) return;
+    function solve6(K, w) {                                           // Gaussian elimination with partial pivoting, a little ridge
+      var n = 6, A = [], i, j, k, tr = 0;
+      for (i = 0; i < n; i++) tr += Math.abs(K[i][i]);
+      for (i = 0; i < n; i++) { A.push(K[i].slice()); A[i][i] += 1e-9 * tr; A[i].push(w[i]); }
+      for (k = 0; k < n; k++) {
+        var piv = k; for (i = k + 1; i < n; i++) if (Math.abs(A[i][k]) > Math.abs(A[piv][k])) piv = i;
+        var t = A[k]; A[k] = A[piv]; A[piv] = t;
+        if (Math.abs(A[k][k]) < 1e-30) continue;
+        for (i = k + 1; i < n; i++) { var f = A[i][k] / A[k][k]; for (j = k; j <= n; j++) A[i][j] -= f * A[k][j]; }
+      }
+      var x = [0, 0, 0, 0, 0, 0];
+      for (i = n - 1; i >= 0; i--) { var sm = A[i][n]; for (j = i + 1; j < n; j++) sm -= A[i][j] * x[j]; x[i] = Math.abs(A[i][i]) < 1e-30 ? 0 : sm / A[i][i]; }
+      return x;
+    }
+    function start(el) {
+      if (el.getAttribute("data-on")) return;
+      el.setAttribute("data-on", "1");
+      var stage = el.querySelector(".pressstage"), msg = el.querySelector(".nodemsg");
+      function say(t) { if (msg) { msg.hidden = !t; msg.textContent = t || ""; } }
+      if (!window.THREE || !THREE.OrbitControls) { say("The 3D view could not load its library."); return; }
+      var rr;
+      try { rr = new THREE.WebGLRenderer({antialias: true}); } catch (e) { say("This browser could not start WebGL for the bumper."); return; }
+      var lin = function (hex) { return new THREE.Color(hex).convertSRGBToLinear(); };
+      rr.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      rr.outputEncoding = THREE.sRGBEncoding;
+      rr.setClearColor(new THREE.Color("#0a2540"), 1);
+      stage.insertBefore(rr.domElement, stage.firstChild);
+      var scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(30, 1, 1, 8000);
+      cam.up.set(0, 0, 1);
+      var controls = new THREE.OrbitControls(cam, rr.domElement);
+      controls.enableDamping = true; controls.dampingFactor = 0.14; controls.screenSpacePanning = true;
+      var dirty = true, onscreen = true;
+      controls.addEventListener("change", function () { dirty = true; });
+      var hemi = new THREE.HemisphereLight(0xdff1ff, 0x0a2540, 0.8); hemi.position.set(0, 0, 1); scene.add(hemi);
+      var key = new THREE.DirectionalLight(0xffffff, 1.1); key.position.set(0.7, -0.9, 1.3); scene.add(key);
+      var rim = new THREE.DirectionalLight(0x8fd3ff, 0.6); rim.position.set(-1.0, 0.8, 0.35); scene.add(rim);
+      var under = new THREE.DirectionalLight(0xffffff, 0.3); under.position.set(-0.2, -0.3, -1); scene.add(under);
+      var UP = new THREE.Vector3(0, 1, 0), D = null, shell = null, ref = new THREE.Vector3(), segs = [];
+      var matBody = new THREE.MeshStandardMaterial({color: lin("#e9a23b"), roughness: 0.45, metalness: 0.35});
+      var matShaft = new THREE.MeshStandardMaterial({color: lin("#dfe6ee"), roughness: 0.25, metalness: 0.8});
+      var matLink = new THREE.MeshStandardMaterial({color: lin("#c9ced6"), roughness: 0.4, metalness: 0.3});
+      var arrow = new THREE.ArrowHelper(new THREE.Vector3(0, 0, -1), new THREE.Vector3(), 60, 0xff5c8a, 18, 10);
+      arrow.visible = false; arrow.renderOrder = 5; scene.add(arrow);
+      var dot = new THREE.Mesh(new THREE.SphereGeometry(3, 18, 12), new THREE.MeshBasicMaterial({color: lin("#ff5c8a"), depthTest: false}));
+      dot.visible = false; dot.renderOrder = 6; scene.add(dot);
+      function rod(mat, r) { var m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, 1, 18), mat); scene.add(m); return m; }
+      function place(m, a, b) {
+        var d = b.clone().sub(a), L = Math.max(d.length(), 1e-3);
+        m.position.copy(a).addScaledVector(d, 0.5); m.scale.set(1, L, 1); m.quaternion.setFromUnitVectors(UP, d.multiplyScalar(1 / L));
+      }
+      // the shell's pose for a 6-dof q (mm, rad) about ref
+      var M = new THREE.Matrix4(), Mr = new THREE.Matrix4(), Mt = new THREE.Matrix4();
+      function poseOf(q) {
+        var r = new THREE.Vector3(q[3], q[4], q[5]), ang = r.length();
+        Mr.identity(); if (ang > 1e-9) Mr.makeRotationAxis(r.clone().multiplyScalar(1 / ang), ang);
+        Mt.makeTranslation(-ref.x, -ref.y, -ref.z); M.multiplyMatrices(Mr, Mt);
+        Mt.makeTranslation(ref.x + q[0], ref.y + q[1], ref.z + q[2]); M.premultiply(Mt);
+        return M;
+      }
+      var q = [0, 0, 0, 0, 0, 0];
+      function show() {
+        if (!shell) return;
+        var P = poseOf(q);
+        shell.matrix.copy(P); shell.matrixWorldNeedsUpdate = true;
+        segs.forEach(function (s) {
+          var b = s.b0.clone().applyMatrix4(P), a = s.a;
+          if (s.shock) {                                                // body from the anchor, shaft from the shell end
+            var d = b.clone().sub(a), L = d.length(), u = d.clone().multiplyScalar(1 / Math.max(L, 1e-3));
+            var bl = Math.min(s.body, L * 0.9);
+            place(s.m1, a, a.clone().addScaledVector(u, bl)); place(s.m2, a.clone().addScaledVector(u, bl * 0.6), b);
+          } else place(s.m1, a, b);
+        });
+        if (press.on || press.f > 0.002) {
+          var hp = press.p.clone().applyMatrix4(P);
+          dot.position.copy(hp); dot.visible = true;
+          arrow.position.copy(hp.clone().addScaledVector(press.d, -70)); arrow.setDirection(press.d); arrow.visible = true;
+        } else { dot.visible = false; arrow.visible = false; }
+        dirty = true;
+      }
+      function v3(a) { return new THREE.Vector3(a[0], a[1], a[2]); }
+      function build(data) {
+        D = data; ref.copy(v3(data.ref));
+        if (data.core) scene.add(new THREE.Mesh(geomOf(data.core), new THREE.MeshStandardMaterial({color: lin("#9fb4c9"), roughness: 0.7, metalness: 0.02, side: THREE.DoubleSide})));
+        shell = new THREE.Mesh(geomOf(data.shell), new THREE.MeshStandardMaterial({color: lin("#62d2a2"), roughness: 0.55, metalness: 0.05, side: THREE.DoubleSide}));
+        shell.matrixAutoUpdate = false; scene.add(shell);
+        (data.shocks || []).forEach(function (s) {
+          var a = v3(s.a), b = v3(s.b), L = a.distanceTo(b);
+          segs.push({shock: true, a: a, b0: b, body: L * 0.55, m1: rod(matBody, 4.2), m2: rod(matShaft, 1.6)});
+        });
+        (data.links || []).forEach(function (s) { segs.push({shock: false, a: v3(s.a), b0: v3(s.b), m1: rod(matLink, 1.6)}); });
+        show(); scene.updateMatrixWorld(true);
+        fitBox = new THREE.Box3().setFromObject(shell); scene.children.forEach(function (c) { if (c.isMesh && c !== dot) fitBox.expandByObject(c); });
+        frame(); say("");
+      }
+      /* a press at hit point p along unit d: the response to 1 N, scaled so the most-stroked shock just reaches its stroke */
+      function unitResponse(p, d) {
+        var r = p.clone().sub(ref), m = r.clone().cross(d);
+        var x = solve6(D.K, [d.x, d.y, d.z, m.x, m.y, m.z]), full = Infinity;
+        (D.shocks || []).forEach(function (s) {
+          var c = -(s.J[0] * x[0] + s.J[1] * x[1] + s.J[2] * x[2] + s.J[3] * x[3] + s.J[4] * x[4] + s.J[5] * x[5]);   // mm per N, + = in
+          if (Math.abs(c) > 1e-12) full = Math.min(full, (s.stroke || 15) / Math.abs(c));
+        });
+        if (!isFinite(full)) full = 0;
+        var mx = Math.sqrt(x[0] * x[0] + x[1] * x[1] + x[2] * x[2]) * full;      // keep a stiff-link press from flying off
+        if (mx > 60) full *= 60 / mx;
+        return {x: x, full: full};
+      }
+      var press = {on: false, f: 0, p: new THREE.Vector3(), d: new THREE.Vector3(), x: null, full: 0, t0: 0};
+      var ray = new THREE.Raycaster(), ptr = new THREE.Vector2();
+      function hit(e) {
+        var r = rr.domElement.getBoundingClientRect();
+        ptr.set((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1);
+        ray.setFromCamera(ptr, cam); shell.updateMatrixWorld(true);
+        var h = ray.intersectObject(shell, false);
+        return h.length ? h[0] : null;
+      }
+      rr.domElement.addEventListener("pointerdown", function (e) {
+        if (!shell) return;
+        var h = hit(e); if (!h) return;
+        controls.enabled = false; e.preventDefault();
+        try { rr.domElement.setPointerCapture(e.pointerId); } catch (er) {}
+        var inv = new THREE.Matrix4().copy(shell.matrix).invert();
+        press.p.copy(h.point).applyMatrix4(inv);                    // the point on the shell at rest
+        press.d.copy(ray.ray.direction).normalize();                // along the view through that point: turn the view, turn the press
+        var u = unitResponse(press.p, press.d); press.x = u.x; press.full = u.full;
+        press.on = true; press.t0 = performance.now(); press.f0 = press.f;
+      });
+      function release() { if (!press.on) return; press.on = false; press.t0 = performance.now(); press.f0 = press.f; controls.enabled = true; }
+      rr.domElement.addEventListener("pointerup", release);
+      rr.domElement.addEventListener("pointercancel", release);
+      function step(now) {
+        if (!press.x) return;
+        var t = (now - press.t0) / 1000;
+        press.f = press.on ? 1 - (1 - press.f0) * Math.exp(-t / 0.22)      // a hold builds to a full press
+                           : press.f0 * Math.exp(-t / 0.16) * (1 + t / 0.16);   // an oil shock returns it, damped
+        if (!press.on && press.f < 0.002) { press.f = 0; }
+        var F = press.f * press.full;
+        for (var i = 0; i < 6; i++) q[i] = press.x[i] * F;
+        show();
+      }
+      var fitBox = null, touched = false, VIEW = new THREE.Vector3(0.35, 1, 0.45).normalize();
+      controls.addEventListener("start", function () { touched = true; });
+      function frame() {
+        if (!fitBox) return;
+        var c = fitBox.getCenter(new THREE.Vector3()), r = fitBox.getSize(new THREE.Vector3()).length() / 2;
+        var vf = cam.fov * Math.PI / 180, hf = 2 * Math.atan(Math.tan(vf / 2) * cam.aspect), d = r / Math.sin(Math.min(vf, hf) / 2) * 0.9;
+        controls.target.copy(c); cam.position.copy(c).addScaledVector(VIEW, d);
+        cam.near = d / 50; cam.far = d * 20; cam.updateProjectionMatrix(); controls.update(); dirty = true;
+      }
+      function size() {
+        var w = stage.clientWidth, h = stage.clientHeight; if (!w || !h) return;
+        rr.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); if (!touched) frame(); dirty = true;
+      }
+      if (window.ResizeObserver) new ResizeObserver(size).observe(stage); else window.addEventListener("resize", size);
+      size();
+      if ("IntersectionObserver" in window) {
+        new IntersectionObserver(function (es) { onscreen = es[0].isIntersecting; if (onscreen) dirty = true; }).observe(stage);
+      }
+      function loop(now) {
+        requestAnimationFrame(loop);
+        if (!onscreen) return;
+        if (press.on || press.f > 0) step(now || performance.now());
+        var moved = controls.update();
+        if (moved || dirty) { rr.render(scene, cam); dirty = false; }
+      }
+      requestAnimationFrame(loop);
+      var url = el.getAttribute("data-src");
+      var get = function (u) { return fetch(u).then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }); };
+      get(url).catch(function () { return get(url.split("?")[0]); })
+        .then(build).catch(function (e) { say("Could not load " + url.split("?")[0] + " (" + e.message + ")."); });
+    }
+    Array.prototype.forEach.call(els, function (el) {
+      if ("IntersectionObserver" in window) {
+        var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { io.disconnect(); start(el); } }, {rootMargin: "300px 0px"});
+        io.observe(el);
+      } else { setTimeout(function () { start(el); }, 0); }
+    });
+  })();
   /* nodes up close (4 Dec): the drawn node left, the node grown round its rods right, the rods in their sockets */
   (function () {
     var els = document.querySelectorAll ? document.querySelectorAll(".nodev") : [];

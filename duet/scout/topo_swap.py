@@ -45,6 +45,12 @@ def local_mesh_path(p):
 WALL2 = False
 
 
+def revoked(runs):
+    """runs/duet_scout_topo/revoked.json: runs once accepted and now not ({"<part>/<run>": reason})"""
+    f = os.path.join(runs, "revoked.json")
+    return json.load(open(f)).get("runs", {}) if os.path.exists(f) else {}
+
+
 def pick(part, pas, runs, all_passing, include_smoke=False):
     best = None
     ds = sorted(os.listdir(os.path.join(runs, part))) if os.path.isdir(os.path.join(runs, part)) else []
@@ -55,7 +61,7 @@ def pick(part, pas, runs, all_passing, include_smoke=False):
         if (d not in pl if len(pl) > 1 else not d.startswith(pas)) or ("smoke" in d and not include_smoke):
             continue
         sm = os.path.join(runs, part, d, "summary.json")
-        if not os.path.exists(sm):
+        if not os.path.exists(sm) or f"{part}/{d}" in revoked(runs):
             continue
         s = json.load(open(sm))
         gate_ok = bool((s.get("gate") or {}).get("gate", {}).get("ok"))

@@ -1,0 +1,58 @@
+03:03:58 overseer B1: ['skin'] at h 2.25, gen x 1.6, 36000 s each, 6 slots
+03:03:58 rr_skin: equal mass x 1.6: gen 8.95 cm3 (drawn 11348 less fixed 5756 mm3, C)
+03:03:58 start rr_skin_sk16: /usr/bin/python3 /home/user/nox/.claude/worktrees/agent-a51e42291ec340253/duet/overseer/topo_run.py B1 --pass rr_skin --h 2.25 --tag sk16 --gen-scale 1.6 --time-limit 36000 --set min_stage=3 --set max_stage=5 --set hold_stage=6 --gen 8.95
+Exception in thread Thread-1 (run):
+Traceback (most recent call last):
+  File "/usr/lib/python3.13/threading.py", line 1044, in _bootstrap_inner
+    self.run()
+    ~~~~~~~~^^
+  File "/usr/lib/python3.13/threading.py", line 995, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/nox/.claude/worktrees/agent-a51e42291ec340253/duet/tools/node_room_runs.py", line 93, in run
+    s = summ(drone, part, folder) or {}
+        ~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/nox/.claude/worktrees/agent-a51e42291ec340253/duet/tools/node_room_runs.py", line 82, in summ
+    return json.load(open(f)) if os.path.exists(f) else None
+           ~~~~~~~~~^^^^^^^^^
+  File "/usr/lib/python3.13/json/__init__.py", line 298, in load
+    return loads(fp.read(),
+        cls=cls, object_hook=object_hook,
+        parse_float=parse_float, parse_int=parse_int,
+        parse_constant=parse_constant, object_pairs_hook=object_pairs_hook, **kw)
+  File "/usr/lib/python3.13/json/__init__.py", line 352, in loads
+    return _default_decoder.decode(s)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/usr/lib/python3.13/json/decoder.py", line 345, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/json/decoder.py", line 363, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+Traceback (most recent call last):
+  File "/home/user/nox/.claude/worktrees/agent-a51e42291ec340253/duet/tools/room_rank.py", line 123, in <module>
+    main()
+    ~~~~^^
+  File "/home/user/nox/.claude/worktrees/agent-a51e42291ec340253/duet/tools/room_rank.py", line 112, in main
+    old[v] = dict(variant=v, budget=a.budget, **row(a.drone, a.part, f"rr_{v}_{a.tag}", a.tl))
+                                                ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/nox/.claude/worktrees/agent-a51e42291ec340253/duet/tools/room_rank.py", line 53, in row
+    s = NRR.summ(drone, part, folder) or {}
+        ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/nox/.claude/worktrees/agent-a51e42291ec340253/duet/tools/node_room_runs.py", line 82, in summ
+    return json.load(open(f)) if os.path.exists(f) else None
+           ~~~~~~~~~^^^^^^^^^
+  File "/usr/lib/python3.13/json/__init__.py", line 298, in load
+    return loads(fp.read(),
+        cls=cls, object_hook=object_hook,
+        parse_float=parse_float, parse_int=parse_int,
+        parse_constant=parse_constant, object_pairs_hook=object_pairs_hook, **kw)
+  File "/usr/lib/python3.13/json/__init__.py", line 352, in loads
+    return _default_decoder.decode(s)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/usr/lib/python3.13/json/decoder.py", line 345, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/json/decoder.py", line 363, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)

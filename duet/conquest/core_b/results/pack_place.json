@@ -1,0 +1,109 @@
+{
+ "tags": "C geometry, E loss (0.87 x blocked share)",
+ "pack": {
+  "L": 138.0,
+  "W": 47.0,
+  "H": 48.0,
+  "g": 475.0
+ },
+ "rows": [
+  {
+   "place": "upright in the centre diamond",
+   "plan_mm": [
+    48.0,
+    47.0
+   ],
+   "z_mm": [
+    -103.0,
+    35.0
+   ],
+   "clear_of_jets_mm": 22.7,
+   "blocked_share_pct": 0.0,
+   "thrust_loss_pct": 0.0,
+   "pack_z_cg": -34.0,
+   "pack_only_g": {
+    "value": 42.0,
+    "tag": "M",
+    "what": "collar low 15.2, four 3 mm tower rods 7.6, the cap 19.1 (design.py); the mid and top collars are the core's hub either way"
+   },
+   "crash": "inside the four ducts and the tower: side hits land on the ducts, the bumpers and the outriggers; its foot sits level with the low collar (z -103), its cap 14.5 over the lips",
+   "swap": "straight down out of the tower, 138 travel; the plug mates blind at the cap (a guided, floating XT60 seat needed)",
+   "height_mm": 141.5
+  },
+  {
+   "place": "under, flat along x (V2's place)",
+   "plan_mm": [
+    138.0,
+    47.0
+   ],
+   "z_mm": [
+    -128.0,
+    -80.0
+   ],
+   "clear_of_jets_mm": -4.9,
+   "blocked_share_pct": 0.02,
+   "thrust_loss_pct": 0.02,
+   "pack_z_cg": -104.0,
+   "pack_only_g": {
+    "value": 105.0,
+    "tag": "M",
+    "what": "V2's carrier 79.7, rear stop 9.2, two straps 16 (V2 assembly)"
+   },
+   "crash": "the lowest thing on the drone: it takes every bottom hit and every hard landing",
+   "swap": "V2's: slides out of its carrier along the swap path, the plug at the end (box-proven)",
+   "height_mm": 152.0
+  },
+  {
+   "place": "under, flat along y",
+   "plan_mm": [
+    138.0,
+    47.0
+   ],
+   "z_mm": [
+    -128.0,
+    -80.0
+   ],
+   "clear_of_jets_mm": -4.9,
+   "blocked_share_pct": 0.02,
+   "thrust_loss_pct": 0.02,
+   "pack_z_cg": -104.0,
+   "pack_only_g": {
+    "value": 105.0,
+    "tag": "M",
+    "what": "V2's carrier 79.7, rear stop 9.2, two straps 16 (V2 assembly)"
+   },
+   "crash": "the lowest thing on the drone: it takes every bottom hit and every hard landing",
+   "swap": "V2's: slides out of its carrier along the swap path, the plug at the end (box-proven)",
+   "height_mm": 152.0
+  },
+  {
+   "place": "under, flat along a diagonal",
+   "plan_mm": [
+    138.0,
+    47.0
+   ],
+   "z_mm": [
+    -128.0,
+    -80.0
+   ],
+   "clear_of_jets_mm": -10.4,
+   "blocked_share_pct": 0.47,
+   "thrust_loss_pct": 0.41,
+   "pack_z_cg": -104.0,
+   "pack_only_g": {
+    "value": 105.0,
+    "tag": "M",
+    "what": "V2's carrier 79.7, rear stop 9.2, two straps 16 (V2 assembly)"
+   },
+   "crash": "the lowest thing on the drone: it takes every bottom hit and every hard landing",
+   "swap": "V2's: slides out of its carrier along the swap path, the plug at the end (box-proven)",
+   "height_mm": 152.0
+  }
+ ],
+ "pick": {
+  "place": "upright in the centre diamond",
+  "why": "no blockage, the pack inside the ducts' shelter, the lowest and most compact; the pack sits on the thrust axis either way, so CG pack in and out holds in all four",
+  "tag": "DEFAULT",
+  "alternative": "under, flat along x: V2's proven carrier and swap, at 0.02 % thrust, 63 g more, 10 mm taller, and the pack as the landing skid"
+ }
+}

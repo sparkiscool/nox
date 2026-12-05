@@ -1,0 +1,4 @@
+20:12:07 start rodroom_smoke: /usr/bin/python3 /home/user/nox/.claude/worktrees/agent-a51e42291ec340253/duet/scout/topo_run.py B1 --pass rodroom --smoke --h 1.25
+21:08:55 end rodroom_smoke: rc 0, 3408 s, peak 2.542316 GB, mass 10.3 -> 10.18 g, worst 0.773 -> 0.401, gate True, wall2 False, accepted False ['wall under 2.0', 'mirrored print FAIL (2.0 wall)'] 
+21:08:55 smoke: 3135 s, peak 2.542316 GB; full runs at 1.0,0.8,0.6, time limit 10800 s, 2 slots
+21:08:55 start rodroom_g100: /usr/bin/python3 /home/user/nox/.claude/worktrees/agent-a51e42291ec340253/duet/scout/topo_run.py B1 --pass rodroom --h 1.25 --tag g100 --gen-scale 1.0 --time-limit 10800

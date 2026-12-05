@@ -1,0 +1,125 @@
+{
+ "name": "overseer_conquest",
+ "title": "Overseer Conquest, side bumpers",
+ "cg_ref": [
+  0,
+  0,
+  0
+ ],
+ "parts": [
+  {
+   "name": "left side bumper",
+   "viewer_group": "cage",
+   "group": "cage",
+   "mass_g": 401.4,
+   "tag": "E",
+   "material": "petg",
+   "printed": true,
+   "pose": [
+    [
+     1,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     1
+    ]
+   ],
+   "mesh": "duet/conquest/side_bumper/meshes/left_bumper_assembly_view.stl",
+   "note": "Carbon shell on printed nodes, floating on eight RC oil shocks."
+  },
+  {
+   "name": "right side bumper",
+   "viewer_group": "cage",
+   "group": "cage",
+   "mass_g": 401.4,
+   "tag": "E",
+   "material": "petg",
+   "printed": true,
+   "pose": [
+    [
+     1,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     1
+    ]
+   ],
+   "mesh": "duet/conquest/view/right_bumper_assembly_view.stl",
+   "note": "Carbon shell on printed nodes, floating on eight RC oil shocks."
+  },
+  {
+   "name": "core stand-in",
+   "viewer_group": "core",
+   "group": "core",
+   "mass_g": null,
+   "tag": "E",
+   "material": "",
+   "printed": false,
+   "pose": [
+    [
+     1,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     1
+    ]
+   ],
+   "color": "#9fb0c2",
+   "opacity": 0.35,
+   "mesh": "duet/conquest/side_bumper/meshes/core_placeholder.stl",
+   "note": "Grey stand-in until core B passes its solid check."
+  }
+ ],
+ "mass_total_g": 802.8
+}

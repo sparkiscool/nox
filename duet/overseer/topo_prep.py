@@ -38,6 +38,13 @@ from duet.scout.topo_prep import Setup, U, box, to_man, to_tm, xf, star_room, wr
 
 SKIN = 2.5
 ROOM_GROW = 3.0
+BODY_ROOM = 0.0     # pass2 (--body-room 8): room round every drawn body, each grown this much (axis offsets), so no socket, boss or
+#                     skin is boxed in: pass1's head left socket HU+-RC unjoined, pod 1 a motor-plate boss, the core a 10 x 7 mm column
+HSET = {}           # --h key=mm overrides
+STRAP_SKIN = 2.5    # a strap's skin: the part within this of the strap (pass2 --strap-skin 5: 2.5 left 0.5 mm slivers on the carrier)
+SLIDE_DIRS = None   # pass3 (--slide-first, 1): only each slide's first direction is kept clear, the one its build stage names (a
+#                     slide's other directions are alternatives system_check tries in turn): the FC's +z alternative took 6,253 of RC's
+#                     7,097 mm3 of free material (round 2), and RC's legs close the top by design
 CHUNK = 30.0
 WASH = 2.0                        # printed bodies off each prop's band (the layout's WASH_MIN, DEFAULT)
 CASES_PER_PART = 10
@@ -46,6 +53,14 @@ GOVERN = "one foot XB1 tilt 30"   # today's landing limit (40.5 cm, the core's B
 G_ACC = 9.81e-3                   # N per g per gram
 MAX_THRUST_N = 13.0               # T/W 2.26 x 2354 g / 4 (duet/results/overseer_duet.json, E)
 PACK_STOP_N = 450.0               # the frame model's pack hold, the rear stop's pair (design.py carrier note, E)
+REQ = False         # pass5 (--req, Spark 5 Dec): the requirement's cases (duet/overseer/req_loads.py) in place of the landing at failure
+#                     and T3: each case's loads go in x 1 / its limit (landing and thrust x 2), so every case passes at index 1.0
+REQ_KEEP = dict(landing=8, hit=3, handling=3)   # per part the worst of each family by interface load (DEFAULT; the alternative,
+#                     every case: 17 + 6 + 544, the run's cost goes with the cases)
+PLATES = False      # pass5 (--plates): the motor plate is run too (plate 1; 2 to 4 are its posed copies)
+PLATE_HOLD = {}     # what motor plate 1 holds (its motor), set in main before the pods take the plate's load
+PARAMS = {}         # the build's design parameters (main): the pack's holds (pack_holds)
+ROOM_K = {}         # --room key=body,grow: one part's body room and chunk growth (pass5: one build for every part)
 # mirror twins: (base, how). mirror: the base's result mirrored in y, its own print file (B4, B6 and CMR too: the drawn manifest
 # poses the base's file with a y-mirror, which a topology result, not mirror-symmetric in itself, cannot share)
 TWIN_OF = {"node T7": ("node T0", "mirror"), "node T6": ("node T1", "mirror"), "node T5": ("node T2", "mirror"),
@@ -69,7 +84,7 @@ def h_of(key, env_mm3):
 
 
 def key_of(name):
-    return {"core": "core", "head mount": "head", "pack carrier": "carrier", "pack rear stop": "rearstop"}.get(name) or \
+    return {"core": "core", "head mount": "head", "pack carrier": "carrier", "pack rear stop": "rearstop", "motor plate 1": "plate1"}.get(name) or \
         name.replace("node ", "").replace("motor pod ", "pod")
 
 
@@ -77,6 +92,8 @@ def run_parts(A):
     out = {}
     for p in A["parts"]:
         nm = p["name"]
+        if PLATES and nm == "motor plate 1":
+            out["plate1"] = nm; continue
         if not p.get("printed") or not p.get("material", "").startswith("pctg") or nm in TWIN_OF or nm.startswith(HIS):
             continue
         out[key_of(nm)] = nm
@@ -302,6 +319,39 @@ def holders(D, solids, printed, only=None):
     return out
 
 
+def pack_holds(name, orig, solids):
+    """pass5, the carrier's system pass (5 Dec; three setups failed: the pack's whole inertia on a box skin round it, the contact
+    skin, the strap patches unjoined): where the pack bears (design._strap_pack_v5): up on the strap bars' feet (through the TPU
+    pads), down on the straps round the bars, sideways on the bars' guides, back on the rear stop (bonded under the aft bar), forward
+    on the claws' returns, which V2 hangs from the core's floor. The pack is a stiff body on two bars: its CG (the pack's centre) is
+    ahead of both (x -10 and -46 from it), so a load along z or y goes to the fore bar's hold at 1.28 x and the aft bar's opposite
+    hold at 0.28 x (the lever rule; the core's claws' sideways share is left to the carrier's guides, DEFAULT, on the safe side).
+    Returns ({region: geometry} on this part, levers)"""
+    from duet.overseer import design as DS
+    pp = PARAMS; PK = pp["PACK"]; xp = pp["XP"]; L, W, zt = PK["L"], PK["W"], PK["ztop"]; S_ = DS.STRAP
+    yi = W / 2 + S_["gap"]; yo = yi + S_["gt"]
+    bars = [(xp + a_ - S_["bar"] / 2, xp + a_ + S_["bar"] / 2) for a_ in S_["at"]]          # aft, fore
+    out = {}
+    if name == "pack carrier":
+        for (b0, b1), nm in zip(bars, ("aft", "fore")):
+            xm = (b0 + b1) / 2
+            out[f"foot {nm}"] = orig ^ box([xm - S_["foot"] / 2 - 0.5, -W / 2 + 1.0, zt + S_["pad"] - 0.5],
+                                           [xm + S_["foot"] / 2 + 0.5, W / 2 - 1.0, zt + S_["pad"] + 1.5])
+            for sy, sn in ((1, "+y"), (-1, "-y")):
+                ya, yb = sorted((sy * (yi - 0.5), sy * (yi + 1.5)))
+                out[f"guide {nm} {sn}"] = orig ^ box([b0, ya, zt - S_["gd"]], [b1, yb, zt])
+        if "pack rear stop" in solids:
+            out["bond"] = orig ^ nudged(solids["pack rear stop"], 0.8)
+    elif name == "core":
+        xf = xp + L / 2 + S_["gap"]
+        for sy, sn in ((1, "+y"), (-1, "-y")):
+            ra, rb = sorted((sy * (W / 2 - S_["ret"]), sy * yo))
+            out[f"return {sn}"] = orig ^ box([xf - 0.5, ra, zt - S_["gd"]], [xf + 1.5, rb, zt - S_["ret_top"]])
+    out = {k: v for k, v in out.items() if not v.is_empty() and v.volume() > 3.0}
+    xa, xf_ = [(b0 + b1) / 2 for b0, b1 in bars]
+    return out, dict(x_cg=float(xp), x_aft=float(xa), x_fore=float(xf_), mass=float(PK["m"]))
+
+
 def part_setup(D, A, name, key, cases, keep_all, swap, rods_all, solids, hold):
     from duet.lib import geom as G
     row = next(r for r in D.parts if r["name"] == name)
@@ -317,12 +367,14 @@ def part_setup(D, A, name, key, cases, keep_all, swap, rods_all, solids, hold):
         if (tips.get(n) or {}).get("face"):
             face_interface(S, D, n, tips[n], orig)
     held = {}
-    for nm, (pn, mg) in hold.items():
+    for nm, (pn, mg) in dict(hold, **(PLATE_HOLD if name.startswith("motor plate") else {})).items():
         if pn != name:
+            continue
+        if REQ and name == "pack carrier" and nm.startswith("battery"):   # pass5: the pack bears on its holds (pack_holds)
             continue
         bb = np.asarray(solids[nm].bounding_box(), float)
         if "strap" in nm:      # a strap wraps the part: its box holds the part's whole section there (the carrier's light run hung
-            patch = orig ^ nudged(solids[nm], SKIN)     # that skin's ends on 3 mm necks), so only the part within SKIN of the strap
+            patch = orig ^ nudged(solids[nm], STRAP_SKIN)     # that skin's ends on 3 mm necks), so only the part near the strap
         else:
             patch = orig ^ box(bb[:3] - SKIN, bb[3:] + SKIN)
         if patch.is_empty():
@@ -331,6 +383,14 @@ def part_setup(D, A, name, key, cases, keep_all, swap, rods_all, solids, hold):
         held[nm] = (S.region(f"held {nm}", patch), mg)
         S.notes.append(f"held {nm}: {patch.volume():.0f} mm3 skin, {mg} g")
     screw_interfaces(S, D, orig)
+    if name.startswith("motor plate"):         # held on its pod by four M3 x 8 from the top: the plate's material round them holds
+        k_ = name.split()[-1]
+        pb_ = [orig ^ G.cyl(np.asarray(sc["seat"], float) - np.asarray(sc["out"], float) * 4.0,
+                            np.asarray(sc["seat"], float) + np.asarray(sc["out"], float) * 0.5, 6.0, seg=32)
+               for sc in D.extra.get("screws") or () if str(sc.get("name", "")).startswith(f"plate {k_} to pod")]
+        pb_ = U([m for m in pb_ if not m.is_empty()])
+        S.drawn.append(pb_); S.region("pod bosses", pb_); S.support = "pod bosses"
+        S.notes.append(f"support: the plate within 6 of its four pod screws ({pb_.volume():.0f} mm3)")
     if name == "pack rear stop":               # bonded under the carrier's aft bar: the bond holds; the pack bears on its posts
         bond = orig ^ nudged(solids["pack carrier"], 0.8)
         S.drawn.append(bond); S.region("bond", bond); S.support = "bond"
@@ -341,11 +401,22 @@ def part_setup(D, A, name, key, cases, keep_all, swap, rods_all, solids, hold):
         held[bat] = (S.region(f"held {bat}", patch), float(next(r["mass_g"] for r in D.parts if r["name"] == bat)))
         S.notes.append("support: the bond to the carrier's aft bar (its material within 0.8 of the carrier); the pack's push back on "
                        "the posts (its x component only)")
+    pk = None
+    if REQ and name in ("pack carrier", "core"):
+        rg_, lev_ = pack_holds(name, orig, solids)
+        for k_, m_ in rg_.items():
+            S.drawn.append(m_); S.region(f"pack {k_}", m_)
+        pk = lev_
+        S.notes.append(f"the pack's holds on this part (pass5 system pass): {sorted(rg_)}; levers {lev_}")
+    brm, rgw = ROOM_K.get(key, (BODY_ROOM, ROOM_GROW))
     if name.startswith(("node ", "motor pod")) and name not in CHUNK_ROOM:
         c = np.asarray(D.nodes[nodes[0]]["p"], float)
-        S.env = U([star_room(G, c, {q["nm"]: q for q in socks}, S.drawn), U(S.drawn)]) if socks else U([chunk_room(orig), U(S.drawn)])
+        S.env = U([star_room(G, c, {q["nm"]: q for q in socks}, S.drawn), U(S.drawn)]) if socks else U([chunk_room(orig, rgw), U(S.drawn)])
     else:
-        S.env = U([chunk_room(orig), U(S.drawn)])
+        S.env = U([chunk_room(orig, rgw), U(S.drawn)])
+    if brm > 0:
+        S.env = U([S.env] + [nudged(d, brm) for d in S.drawn])
+        S.notes.append(f"room: + every drawn body grown {brm} mm (body room), chunks grown {rgw}")
     bb = np.asarray(S.env.bounding_box(), float); clip = box(bb[:3] - 2, bb[3:] + 2)
     others = [m ^ clip for nm, m in solids.items() if nm != name and not nm.startswith("carbon")]
     S.keep += [U(others), rods_all ^ clip, keep_all ^ clip]
@@ -363,24 +434,56 @@ def part_setup(D, A, name, key, cases, keep_all, swap, rods_all, solids, hold):
             if pn not in solids:
                 continue
             m0 = solids[pn].translate(list(sl.get("lift") or [0, 0, 0]))
-            for d_ in sl["dirs"]:
+            for d_ in sl["dirs"][:SLIDE_DIRS]:
                 S.keep.append(U([m0, m0.translate((np.asarray(d_, float) * sl["travel"]).tolist())]).hull() ^ clip)
     # loads
     per = []
+    hands = {}
     for cs in cases:
         pieces, score = [], 0.0
+        fac = float(cs.get("factor", 1.0))
         for n in nodes:
             for other, (Fv, Mv, _) in (cs["nodes"].get(n) or {}).items():
                 q = by.get((n, other))
                 if q is None:
                     continue
-                pieces += S.socket_load(q, Fv, Mv)
-                score = max(score, float(np.linalg.norm(Fv) + np.linalg.norm(Mv) / max(q["depth"], 1.0)))
+                pieces += S.socket_load(q, Fv * fac, Mv * fac)
+                score = max(score, fac * float(np.linalg.norm(Fv) + np.linalg.norm(Mv) / max(q["depth"], 1.0)))
         for nm, (rg, mg) in held.items():
-            Fh = mg * G_ACC * cs["g"] * cs["d"]
+            Fh = mg * G_ACC * cs["g"] * cs["d"] * fac
             if name == "pack rear stop":           # the stop only pushes the pack forward: its share is the pack's push back
                 Fh = np.array([min(Fh[0], 0.0), 0.0, 0.0])
             pieces.append((rg, Fh)); score = max(score, float(np.linalg.norm(Fh)))
+        for n, P in (cs.get("ext") or {}).items():  # a hand on this part's own node: on the part's material round the node
+            if n not in nodes:
+                continue
+            if n not in hands:
+                hub = orig ^ G.sphere(np.asarray(D.nodes[n]["p"], float), 6.0)
+                hands[n] = None if hub.is_empty() or hub.volume() < 5.0 else S.region(f"hand {n}", hub)
+                if hands[n]:
+                    S.drawn.append(hub)
+            if hands[n]:
+                pieces.append((hands[n], np.asarray(P, float) * fac)); score = max(score, fac * float(np.linalg.norm(P)))
+        if pk is not None and cs["g"]:            # the pack's inertia on its holds (pack_holds)
+            Fp = pk["mass"] * G_ACC * cs["g"] * np.asarray(cs["d"], float) * fac
+            if name == "pack carrier":
+                rf = (pk["x_cg"] - pk["x_aft"]) / (pk["x_fore"] - pk["x_aft"]); sh = dict(fore=rf, aft=1.0 - rf)
+                for e, s_ in sh.items():
+                    fz = Fp[2] * s_                    # down with a positive share: that bar's strap; a negative share: its foot
+                    if abs(fz) > 1e-9:
+                        rg = f"held velcro strap {e}" if (Fp[2] < 0) == (s_ >= 0) else f"pack foot {e}"
+                        if rg in S.regions:
+                            pieces.append((rg, np.array([0.0, 0.0, fz])))
+                    fy = Fp[1] * s_
+                    if abs(fy) > 1e-9 and f"pack guide {e} {'+y' if fy > 0 else '-y'}" in S.regions:
+                        pieces.append((f"pack guide {e} {'+y' if fy > 0 else '-y'}", np.array([0.0, fy, 0.0])))
+                if Fp[0] < 0 and "pack bond" in S.regions:
+                    pieces.append(("pack bond", np.array([Fp[0], 0.0, 0.0])))
+            elif Fp[0] > 0:                           # the core: forward on the claws' returns, half each
+                rr = [r for r in ("pack return +y", "pack return -y") if r in S.regions]
+                for r in rr:
+                    pieces.append((r, np.array([Fp[0] / len(rr), 0.0, 0.0])))
+            score = max(score, float(np.linalg.norm(Fp)))
         per.append((cs, pieces, score))
     if S.support is None:                     # no face: the interface with the largest load over every case holds
         tot = {}
@@ -396,19 +499,32 @@ def part_setup(D, A, name, key, cases, keep_all, swap, rods_all, solids, hold):
         S.notes.append(f"support: {sup} (the largest interface load over the cases)")
     sup = S.support
     per = [(cs, [(nm, Fv) for nm, Fv in pieces if nm != sup and not nm.startswith(sup + ":")], sc) for cs, pieces, sc in per]
-    land = sorted([t for t in per if t[0]["kind"] == "drop" and t[2] > 0], key=lambda t: -t[2])
-    keep_l = land[:LAND_KEEP]
-    gov = [t for t in land if t[0].get("base") == GOVERN and all(t is not k for k in keep_l)][:1]
-    rest = sorted([t for t in per if t[0]["kind"] != "drop" and t[2] > 0], key=lambda t: -t[2])
-    chosen = keep_l + gov + rest[:max(CASES_PER_PART - len(keep_l) - len(gov), 3)]
-    for cs, pieces, score in chosen:
-        S.cases.append(dict(name=cs["name"][:110], cls="crash", support="default", pieces=pieces, accel=(cs["d"] * cs["g"]).tolist(),
-                            score=round(score, 1)))
+    if REQ:
+        chosen = []
+        for fam, k in REQ_KEEP.items():
+            chosen += sorted([t for t in per if t[0]["kind"] == fam and t[2] > 0], key=lambda t: -t[2])[:k]
+        for cs, pieces, score in chosen:
+            fac = float(cs.get("factor", 1.0))
+            S.cases.append(dict(name=(cs["name"][:96] + f" [x{fac:g}, limit {cs['limit']:g}]"), cls=cs["cls"], support="default",
+                                pieces=pieces, accel=(cs["d"] * cs["g"] * fac).tolist() if cs["g"] else None, score=round(score, 1)))
+    else:
+        land = sorted([t for t in per if t[0]["kind"] == "drop" and t[2] > 0], key=lambda t: -t[2])
+        keep_l = land[:LAND_KEEP]
+        gov = [t for t in land if t[0].get("base") == GOVERN and all(t is not k for k in keep_l)][:1]
+        rest = sorted([t for t in per if t[0]["kind"] != "drop" and t[2] > 0], key=lambda t: -t[2])
+        chosen = keep_l + gov + rest[:max(CASES_PER_PART - len(keep_l) - len(gov), 3)]
+        for cs, pieces, score in chosen:
+            S.cases.append(dict(name=cs["name"][:110], cls="crash", support="default", pieces=pieces, accel=(cs["d"] * cs["g"]).tolist(),
+                                score=round(score, 1)))
     rp = next((r for nm, (r, _) in held.items() if nm.startswith("motor plate")), None)
+    if rp is None and name.startswith("motor plate"):
+        rp = next((r for nm, (r, _) in held.items() if nm.startswith("motor ")), None)
     if rp:
-        S.cases.append(dict(name=f"max thrust {MAX_THRUST_N} N on the motor plate", cls="flight", support="default",
-                            pieces=[(rp, [0, 0, MAX_THRUST_N])], accel=None, score=0))
-    if name == "pack rear stop":
+        tf = 2.0 if REQ else 1.0
+        S.cases.append(dict(name=f"max thrust {MAX_THRUST_N} N on the motor {'plate' if name.startswith('motor pod') else 'skin'}"
+                                 + (f" [x{tf:g}, limit 0.5]" if REQ else ""), cls="flight", support="default",
+                            pieces=[(rp, [0, 0, MAX_THRUST_N * tf])], accel=None, score=0))
+    if name == "pack rear stop" and not REQ:
         rg = next((r for nm, (r, _) in held.items() if nm.startswith("battery")), None)
         if rg:
             S.cases.append(dict(name=f"pack back {PACK_STOP_N} N (the frame model's hold)", cls="crash", support="default",
@@ -423,17 +539,40 @@ def main():
     ap.add_argument("--pass", dest="pas", default="pass1")
     ap.add_argument("--only", default="")
     ap.add_argument("--build", default=os.path.join("/tmp", "duet_overseer_topo_build"))
+    ap.add_argument("--body-room", type=float, default=BODY_ROOM)
+    ap.add_argument("--room-grow", type=float, default=ROOM_GROW)
+    ap.add_argument("--strap-skin", type=float, default=STRAP_SKIN)
+    ap.add_argument("--slide-first", action="store_true", help="keep only each slide's first direction clear (pass3)")
+    ap.add_argument("--h", action="append", default=[], help="key=mm: that part's grid (pass2: head=2.25, the finest under the 300,000 cells)")
+    ap.add_argument("--req", action="store_true", help="the requirement's cases (pass5, Spark 5 Dec: duet/overseer/req_loads.py)")
+    ap.add_argument("--plates", action="store_true", help="run motor plate 1 too (2 to 4 its posed copies)")
+    ap.add_argument("--room", action="append", default=[], help="key=body,grow: that part's body room and chunk growth")
+    ap.add_argument("--rod-room", action="store_true", help="nodes: only the bore linings, face and bosses fixed, room round and between "
+                    "the sockets (duet/lib/node_room.py, Spark 4 Dec)")
     a = ap.parse_args()
+    globals().update(BODY_ROOM=a.body_room, ROOM_GROW=a.room_grow, STRAP_SKIN=a.strap_skin, SLIDE_DIRS=1 if a.slide_first else None,
+                     HSET={k: float(v) for k, v in (x.split("=") for x in a.h)}, REQ=a.req, PLATES=a.plates,
+                     ROOM_K={k: tuple(float(t) for t in v.split(",")) for k, v in (x.split("=") for x in a.room)})
+    if a.plates:
+        TWIN_OF.update({f"motor plate {k}": ("motor plate 1", "pose") for k in (2, 3, 4)})
+    if a.rod_room:
+        from duet.lib import node_room
+        node_room.install(sys.modules[__name__], "overseer")
     only = [s for s in a.only.split(",") if s]
     from duet.overseer import design as DS
     from duet.lib import geom as G
     from duet.lib.design import SECTIONS
     t0 = time.time()
     D, p = DS.main(DS.P, outdir=a.build, quiet=True)
+    PARAMS.update(p)
     print(f"system: Overseer built in {time.time() - t0:.0f} s, {D.mass_cg()[0]:.1f} g", flush=True)
     asm = os.path.join(a.build, "overseer_duet.assembly.json"); frm = os.path.join(a.build, "overseer_duet.frame.json")
     A = json.load(open(asm))
-    cases = frame_loads(frm, asm)
+    if REQ:
+        from duet.overseer.req_loads import req_cases
+        cases = req_cases(frm, asm)
+    else:
+        cases = frame_loads(frm, asm)
     keep = []
     for pr in A["props"]:
         c = np.asarray(pr["centre"], float); ht = pr.get("half_t_mm", 7.0)
@@ -453,6 +592,8 @@ def main():
     keys = run_parts(A)
     printed = [r["name"] for r in D.parts if r.get("printed") and r["name"] in solids and not r["name"].startswith("dome")]
     hold = holders(D, solids, printed)
+    PLATE_HOLD.update({k: v for k, v in hold.items() if v[0] == "motor plate 1"})
+    print("motor plate 1 holds:", PLATE_HOLD, flush=True)
     mine = [solids_nm for solids_nm in printed if not solids_nm.startswith(HIS)]
     for hp in [nm for nm in printed if nm.startswith(HIS)]:        # his mounts: their own mass and what they hold, on the part they sit on
         hm = holders(D, solids, mine, only=hp)
@@ -477,13 +618,14 @@ def main():
         js = write(S, od)
         to_tm(xf(orig, S.R)).export(os.path.join(od, "orig.stl"))
         js["orig_mm3"] = round(float(orig.volume()), 1)
-        js["h"] = h_of(key, js["env_mm3"])
+        js["h"] = HSET.get(key) or h_of(key, js["env_mm3"])
         json.dump(js, open(os.path.join(od, "setup.json"), "w"), indent=1)
         summary[key] = dict(name=name, cases=len(js["cases"]), support=js["support"], drawn_mm3=js["drawn_mm3"], env_mm3=js["env_mm3"],
                             orig_mm3=js["orig_mm3"], case_names=[c["name"][:70] for c in js["cases"]], s=round(time.time() - t1, 1))
         print(key, {k: v for k, v in summary[key].items() if k != "case_names"}, flush=True)
-    json.dump(dict(parts=summary, twins=TWIN_OF, his=HIS, wash_mm=WASH, govern=GOVERN, n_cases=len(cases),
-                   landing=[dict(name=c["name"], g=round(c["g"], 2), h_cm=c["h_cm"]) for c in cases if c["kind"] == "drop"],
+    json.dump(dict(parts=summary, twins=TWIN_OF, his=HIS, wash_mm=WASH, govern=GOVERN, n_cases=len(cases), req=REQ,
+                   landing=[dict(name=c["name"], g=round(c["g"], 2), h_cm=c.get("h_cm"), after_failure=c.get("after_failure"))
+                            for c in cases if c["kind"] in ("drop", "landing", "hit")],
                    holders={k: v[0] for k, v in hold.items()}), open(pj, "w"), indent=1)
 
 

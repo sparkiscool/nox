@@ -33,9 +33,10 @@ ENV = dict(os.environ, OMP_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1", MKL_NUM_TH
 def pick(part, pas, gate_index):
     """the accepted full runs of the pass, <pass> (equal mass) or <pass>_<tag> (lighter: x 0.4 to 0.8 generated volume), no heavier
     than drawn: the lightest one whose worst index is 1 or under, else the lightest"""
-    runs = []
+    runs, passes = [], [q for q in pas.split(",") if q]          # several passes: "pass1,pass2"
     for d in sorted(os.path.join(RUNS, part, x) for x in (os.listdir(os.path.join(RUNS, part)) if os.path.isdir(os.path.join(RUNS, part)) else [])
-                    if (x == pas or x.startswith(pas + "_")) and not x.endswith("_smoke") and "_smoke_" not in x and x != pas + "_layout"):
+                    if any(x == q or x.startswith(q + "_") for q in passes) and not x.endswith("_smoke") and "_smoke_" not in x
+                    and not x.endswith("_layout")):
         f = os.path.join(d, "summary.json")
         if not os.path.exists(f):
             continue
@@ -125,7 +126,8 @@ def main():
     asm["mass_total_g_drawn"] = asm.get("mass_total_g"); asm["mass_total_g"] = round(tot, 1)
     asm["topo_swap"] = dict(pass_=a.pas, swapped=report, kept_drawn=kept)
     asm_out = os.path.join(HERE, "overseer_duet_topo.assembly.json")
-    json.dump(asm, open(asm_out, "w"), indent=1)
+    from duet.overseer.relpaths import rel as _rel
+    json.dump(_rel(asm), open(asm_out, "w"), indent=1)   # repo-relative mesh paths (coordinator, 5 Dec)
     idx = {n: i for i, n in enumerate(fr["node_names"])}
     for n, dm in delta_node.items():
         fr.setdefault("masses", []).append(dict(node=idx[n], mass_g=round(dm, 3), what="topology swap (topo minus drawn)"))
