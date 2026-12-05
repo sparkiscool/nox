@@ -23,7 +23,7 @@ a:hover{color:#fff}
 .band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .wrap{max-width:1240px;margin-inline:auto}
 .top{margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + clamp(28px,3.4vw,48px));padding-bottom:22px}
-.first{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);grid-template-areas:"ttl kfs" "vw vw" "nav nav";gap:22px 56px;align-items:end}
+.first{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);grid-template-areas:"ttl ttl" "vw vw" "nav nav";gap:22px 56px;align-items:end}
 .ttl{grid-area:ttl}.kfs{grid-area:kfs}.vw{grid-area:vw}.jump{grid-area:nav}
 h1{font-weight:300;font-size:clamp(38px,4.6vw,52px);line-height:1.05;letter-spacing:-.02em;margin:0 0 14px}
 .find{font-size:clamp(19px,1.8vw,23px);line-height:1.32;margin:0 0 10px;max-width:36ch}
@@ -202,12 +202,12 @@ details.more>summary:hover .mt{color:var(--sky)}
 .mb{padding:6px 0 32px}
 .meth1{margin:0 0 20px;padding-left:1.2em}
 .meth1 li{margin-bottom:6px}
-@media(max-width:1000px){.first{grid-template-columns:minmax(0,1fr);grid-template-areas:"ttl" "kfs" "vw" "nav"}.cols,.meth{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:1000px){.first{grid-template-columns:minmax(0,1fr);grid-template-areas:"ttl" "vw" "nav"}.cols,.meth{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:820px){.vw{grid-template-columns:minmax(0,1fr)}.stage{order:1;height:clamp(320px,58svh,560px)}.panel{order:2;border-right:0;border-top:1px solid var(--line2);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px}.panel .wide{grid-column:1/-1}}
 @media(max-width:600px){
 .top{padding-bottom:16px}
 .kf-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 16px}
-.first{grid-template-areas:"ttl" "vw" "kfs" "nav";gap:18px}
+.first{grid-template-areas:"ttl" "vw" "nav";gap:18px}
 .stage{height:clamp(300px,52svh,520px)}
 .panel{grid-template-columns:minmax(0,1fr)}
 .card{right:8px;bottom:8px;width:calc(100% - 16px);max-height:55%}
@@ -223,6 +223,10 @@ th,td{padding:6px 4px}
 .stack tr.grp th{display:block;padding:14px 0 4px}
 .stack .cbar{display:none}
 }
+/* Spark 5 Dec: visuals only, no data on the page */
+#tcnote,#undrawn,.lload p.small,#lg-du-m,#lg-cu-m,#cdl,#dans,#dinfo,.lede,.ms{display:none!important}
+.pics{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin:8px 0}
+.pics>*{max-width:100%}
 @media(prefers-reduced-motion:reduce){.lbar i{transition:none}}
 </style>
 
@@ -230,11 +234,7 @@ th,td{padding:6px 4px}
   <div class="wrap first">
     <div class="ttl">
       <h1>Duet version</h1>
-      <p class="find">{{HEADLINE}}</p>
-      <p class="sub">{{SUBTITLE}}</p>
-      {{NOTICE}}
     </div>
-    <div class="kfs" aria-label="Key figures: the Duet value, with the current design's value and the change">{{KEYFIG}}</div>
     <div class="vw" aria-label="3D viewer">
       <div class="stage" id="stage">
         <button class="ov reset" id="reset" type="button">Reset view</button>
@@ -281,7 +281,7 @@ th,td{padding:6px 4px}
           <div class="lg" id="lg-cu"><span class="sw cu"></span><span id="lg-cu-t">Current, grey ghost</span><b id="lg-cu-m"></b></div>
           <p class="undrawn" id="tcnote">Both versions sit on their thrust centre (the mean of the prop centres); x forward, z up.</p>
           <div class="lload" id="lgLoad" hidden>
-            <p class="small" id="lgMeasure">Load: each part's peak over every case (crashes, landings, hover, full throttle, battery swap). 1.0 is where its first check fails.</p>
+            <p class="small" id="lgMeasure"></p>
             <div><div class="ramp" id="ramp" role="img" aria-label="Colour scale from least to most loaded"></div><div class="rampax" id="rampax"></div></div>
             <div class="lg"><span class="sw gr"></span><span>No load worked out (electronics, bought parts)</span><b></b></div>
             <p class="small" id="lgMost"></p>
@@ -293,14 +293,13 @@ th,td{padding:6px 4px}
         </div>
       </div>
     </div>
-    <nav class="jump" aria-label="Sections"><a href="#domeview">Bumpers up close</a><a href="#open">Still open</a><a href="#cutlist">Carbon to cut</a><a href="#measure">Measure first</a><a href="#more">Everything else</a></nav>
+    <nav class="jump" aria-label="Sections"><a href="#domeview">Bumpers up close</a><a href="#bumpers">Bumpers</a><a href="#nodes">Nodes</a><a href="#elec">Electronics</a><a href="#more">More pictures</a></nav>
   </div>
 </header>
 
 <section class="band" id="domeview">
   <div class="wrap">
     <h2>Bumpers up close</h2>
-    <p class="lede">Each V2 bumper on its own, from its print file: TPU 95A, crown up, as it goes on the bed. Scout S2 has a flat hex-core dome under every bottom node and a hex column on every top corner; Overseer OS1 has hex columns on a captured PCTG plate. Pick a node; Cut in half shows the wall, the skins, the solid round the screws and the honeycomb inside.</p>
     <p class="dans" id="dans">{{DOMEANS}}</p>
     <div class="vw dv" aria-label="Bumper viewer">
       <div class="stage dstage" id="dstage">
@@ -335,8 +334,7 @@ th,td{padding:6px 4px}
 
 <section class="band" id="bumpers">
   <div class="wrap">
-    <h2>V2 bumpers, ready to print</h2>
-    <p class="lede">The cage research pick on both drones: a full foot under every bottom node and a top bumper on every top corner, on raised node faces off the socket collars. Coupons first.</p>
+    <h2>Bumpers</h2>
     {{BUMP}}
   </div>
 </section>
@@ -344,73 +342,26 @@ th,td{padding:6px 4px}
 <section class="band" id="nodes">
   <div class="wrap">
     <h2>Nodes grown round the rods</h2>
-    <p class="lede">One node per drone, as drawn and as grown by the new setup that lets topology build round and between the rod sockets.</p>
     {{NODES}}
   </div>
 </section>
 
 <section class="band" id="elec">
   <div class="wrap">
-    <h2>Overseer electronics and fit coupons</h2>
-    <p class="lede">Your V1 mounts, laid out round V2's core, and one coupon per mount to print and test before the rods are redone.</p>
+    <h2>Overseer electronics</h2>
     {{ELEC}}
   </div>
 </section>
 
-<section class="band" id="next">
-  <div class="wrap">
-    <h2>What is left to do</h2>
-    <div class="nx" id="open">
-      <h3>Still open</h3>
-      {{OPEN}}
-    </div>
-    <div class="nx" id="cutlist">
-      <h3>Carbon to cut, on your stock</h3>
-      {{CUTLIST}}
-    </div>
-    <div class="nx" id="measure">
-      <h3>Measure these first ({{NMEASURE}})</h3>
-      {{MEASURE}}
-    </div>
-  </div>
-</section>
 
 <section class="band" id="more">
   <div class="wrap">
-    <h2>Everything else</h2>
-    <p class="lede">Closed until you open one. The rest of the work behind the two drones, as it was.</p>
-    <details class="more" id="compare"><summary><span class="mt">Duet against the current designs</span><span class="ms">every test, side by side</span></summary><div class="mb">
-      <p class="lede">Each row runs the same test on both designs. The change is Duet minus current; the bar is its size, pink where Duet is better and hatched where it is worse. Tags: P measured, M mesh, C CAD, E estimate, F frame model.</p>
-      {{COMPARE}}</div></details>
-    <details class="more" id="overnight"><summary><span class="mt">Overnight Scout pass</span><span class="ms">fit, mounts, screws, structure, topology, print files</span></summary><div class="mb">{{OVERNIGHT}}</div></details>
-    <details class="more" id="weight"><summary><span class="mt">Weight and hover time</span><span class="ms">where the grams go</span></summary><div class="mb">{{WEIGHT}}</div></details>
-    <details class="more" id="shape"><summary><span class="mt">Scout shape</span><span class="ms">why this outline</span></summary><div class="mb">{{SHAPE}}</div></details>
-    <details class="more" id="sensors"><summary><span class="mt">Sensors</span><span class="ms">where each one sits and what it sees</span></summary><div class="mb">{{SENSORS}}</div></details>
-    <details class="more" id="domes"><summary><span class="mt">Old domes study</span><span class="ms">the gyroid domes before the V2 bumpers: how they pointed and how deep they sat</span></summary><div class="mb">{{DOMES}}</div></details>
-    <details class="more" id="pack"><summary><span class="mt">Battery strap</span><span class="ms">velcro strap, slides in from below</span></summary><div class="mb">{{PACK}}</div></details>
-    <details class="more" id="fixes"><summary><span class="mt">Battery swap and motor mounts</span></summary><div class="mb">{{FIXES}}</div></details>
-    <details class="more" id="coupons"><summary><span class="mt">Fit-test coupons</span><span class="ms">what each one checks</span></summary><div class="mb">{{COUPONS}}</div></details>
-    <details class="more" id="merged"><summary><span class="mt">Short rods merged into printed bodies</span></summary><div class="mb">{{MERGED}}</div></details>
-    <details class="more" id="materials"><summary><span class="mt">Print materials</span><span class="ms">what each part is printed in</span></summary><div class="mb">{{MATERIALS}}</div></details>
-    <details class="more" id="layers"><summary><span class="mt">Print layers</span><span class="ms">strength across them</span></summary><div class="mb">{{LAYERS}}</div></details>
-    <details class="more" id="carbon"><summary><span class="mt">Carbon tubes</span><span class="ms">the best ones to buy</span></summary><div class="mb">{{CARBON}}</div></details>
-    <details class="more" id="changes"><summary><span class="mt">What changed</span><span class="ms">ranked by what it buys</span></summary><div class="mb"><div class="cols">{{CHANGES}}</div></div></details>
-    <details class="more" id="innovations"><summary><span class="mt">What is new in the Duet designs</span></summary><div class="mb"><div class="inn-grid">{{INNOV}}</div></div></details>
-    <details class="more" id="decisions"><summary><span class="mt">Calls made along the way</span></summary><div class="mb"><div class="inn-grid">{{DECISIONS}}</div></div></details>
-    <details class="more" id="size"><summary><span class="mt">Could they be smaller?</span></summary><div class="mb">{{SIZE}}</div></details>
-    <details class="more" id="parts"><summary><span class="mt">Parts list</span><span class="ms">printed, bought and carbon</span></summary><div class="mb">
-      <p class="lede">From the Duet assembly manifests: every printed part, every bought part and the carbon cut list, with the current design's totals for scale.</p>
-      <div class="cols">{{PARTS}}</div></div></details>
-    <details class="more" id="wiring"><summary><span class="mt">Wiring and electronics</span></summary><div class="mb"><div class="cols">{{WIRING}}</div></div></details>
-    <details class="more" id="upgrades"><summary><span class="mt">Upgrades</span><span class="ms">suggestions to buy later, not part of the build</span></summary><div class="mb">{{UPGRADES}}</div></details>
-    <details class="more" id="method"><summary><span class="mt">Method and sources</span></summary><div class="mb">
-      <ol class="meth1">{{METHOD}}</ol>
-      <h4>Sources</h4>
-      <ol class="srclist">{{SOURCES}}</ol></div></details>
+    <h2>More pictures</h2>
+    {{MORE}}
   </div>
 </section>
 
-<footer class="band"><div class="wrap">Content updated {{UPDATED}}. Page built {{BUILT}} by duet/viewer/build.py from the Duet and current assembly manifests, metrics.json and content.json.</div></footer>
+<footer class="band"><div class="wrap">Built {{BUILT}}</div></footer>
 
 <script type="application/json" id="cfg">{{CFG}}</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
