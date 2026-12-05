@@ -50,6 +50,7 @@ M3_FAIL = 4.8              # N m, 3 mm rod bending failure (E, rod3 in frame.jso
 M6_ALLOW = 0.6 * 1810.0 * (math.pi * (6.0 ** 4 - 4.0 ** 4) / (32 * 6.0)) / 1000   # N m, 6 x 4 tube at 60 % of 1810 MPa (C)
 PETG = 1.27e-3             # g/mm3 (P, typical)
 RIM_POST = 12.0           # mm, rim anchors stand on short posts off the duct rims (C, clears the lip)
+RIM_POSTS = (12.0, 28.0)  # post heights searched: a taller post spreads the upper and lower anchors for roll stiffness
 WALL_POST = 15.0          # mm, wall anchors stand on short radial brackets off the duct walls (C, clears the wall)
 EXT_PRE = 4.0              # mm a leg may extend before its spring unseats: preload = rate x this (DEFAULT: a stiff, rattle-free
                            # rest; more preload softens the shell sideways, as a compressed strut does, and past about 8 mm buckles it)
@@ -253,13 +254,14 @@ def anchor_point(spec, front, lower):
     """spec ('rim', psi): on a post on the top rim (upper leg) or the bottom rim (lower leg); spec ('wall', psi, h): on a
     bracket off the outer wall, h below mid height for the upper leg and h above it for the lower leg (the legs cross)"""
     if spec[0] == "rim":
-        return ring_point(front, spec[1], DUCT_Z[0] - RIM_POST if lower else DUCT_Z[1] + RIM_POST)
+        h = spec[2] if len(spec) > 2 else RIM_POST
+        return ring_point(front, spec[1], DUCT_Z[0] - h if lower else DUCT_Z[1] + h)
     return ring_point(front, spec[1], Z0 + spec[2] if lower else Z0 - spec[2], post=WALL_POST)
 
 
 def spec_where(spec, lower):
     if spec[0] == "rim":
-        return ("bottom" if lower else "top") + f" rim, on a {RIM_POST:.0f} mm post"
+        return ("bottom" if lower else "top") + f" rim, on a {(spec[2] if len(spec) > 2 else RIM_POST):.0f} mm post"
     h = spec[2]
     return (f"outer wall, {h:.0f} mm " + ("above" if lower else "below") + " mid height" if h else "outer wall at mid height") + \
         f", on a {WALL_POST:.0f} mm bracket"
@@ -284,7 +286,7 @@ def upper_options(nodes):
     """every single upper leg type (anchor spec, node frame, node theta) that fits a DRX and, with its three mirrors, clears
     the ducts"""
     out = []
-    specs = [("rim", float(p)) for p in range(0, 181, 15)] + [("wall", float(p), h) for p in range(0, 181, 15) for h in (0.0, 15.0, 30.0, 45.0)]
+    specs = [("rim", float(p), h) for p in range(0, 181, 15) for h in RIM_POSTS] + [("wall", float(p), h) for p in range(0, 181, 15) for h in (0.0, 15.0, 30.0, 45.0)]
     for sp in specs:
         for i in (2, 3, 4):
             for th in (0.0, 35.0, 70.0):
@@ -746,7 +748,7 @@ def node_members(nodes, mem, legs):
 
 
 SOCK = {6.0: (8.0, 12.0, 6.2), 3.0: (9.0, 10.0, 3.2)}   # rod: (socket bottom from the node centre, socket depth, bore) mm (C)
-HUB_R, BOSS_D, BOSS_L, INSERT_D = 8.5, 12.0, 14.0, 4.2  # hub sphere, ball stud boss (pad Ø12), its length, M3 heat-set insert hole
+HUB_R, BOSS_D, BOSS_L, INSERT_D = 7.0, 12.0, 14.0, 4.2  # hub sphere, ball stud boss (pad Ø12), its length, M3 heat-set insert hole
 
 
 def node_mesh(info, sec=24):
@@ -891,10 +893,13 @@ def design(log=print):
                 key = (sum(x["ok"] for x in rr), -max(x["g"] for x in rr))
                 if best is None or key > best[0]:
                     best = (key, kk, cc, max(x["use"] for x in rr), min(x["gap"] for x in rr))
-        r["flown"] = dict(n_ok=best[0][0], g_max=round(-best[0][1], 1), k=best[1], c=best[2], use_max=best[3], gap_min=best[4])
+        st_ = static_cases(L_, cg0, best[1], preloads(L_, cg0, best[1]), CS, sh0, co0)
+        r["flown"] = dict(n_ok=best[0][0], g_max=round(-best[0][1], 1), k=best[1], c=best[2], use_max=best[3], gap_min=best[4],
+                          held_use_max=max(x["use"] for x in st_), held_gap_min=min(x["gap"] for x in st_),
+                          held_tilt_max=max(x["tilt"] for x in st_))
         log(f"  flown {r['inner']} {r['outer']}: {r['flown']}")
     log(f"finalists flown: {len(fin)} layouts x {len(TUNE_K) * len(TUNE_C)} tunes x {len(CS)} hits in {time.time() - t1:.0f} s")
-    pk = max(fin, key=lambda r: (r["flown"]["n_ok"], -r["flown"]["g_max"]))
+    pk = max(fin, key=lambda r: (r["flown"]["n_ok"], r["flown"]["held_use_max"] <= 1.0, -r["flown"]["g_max"]))
     o_in, o_out = pk["_o"]
     pickl = wrap(o_in, o_out, nodes); fit_shocks(pickl)
     for r in rows:
