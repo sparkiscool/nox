@@ -1,0 +1,1479 @@
+{
+ "tags": "published points P (converted E), fits and losses E, geometry C; D 254",
+ "auw_base_g": 1700.0,
+ "target_loss_pct": 1.0,
+ "points": [
+  {
+   "key": "S1",
+   "label": "Zhou 2017 pair",
+   "gap_D": 0.05,
+   "gap_mm_at_1045": 12.7,
+   "measured": "fixed rpm thrust drop < 2 % (pair, D 240)",
+   "per_neighbour_eq_pct": 1.5,
+   "weight": 1.0,
+   "tag": "P converted E"
+  },
+  {
+   "key": "S3a",
+   "label": "Lee 2021 pair",
+   "gap_D": 0.065,
+   "gap_mm_at_1045": 16.5,
+   "measured": "fixed rpm thrust drop > 4 % (pair, D 76, Re 34-54k)",
+   "per_neighbour_eq_pct": 3.02,
+   "weight": 1.0,
+   "tag": "P converted E"
+  },
+  {
+   "key": "S3b",
+   "label": "Lee 2021 quad",
+   "gap_D": 0.065,
+   "gap_mm_at_1045": 16.5,
+   "measured": "fixed rpm thrust drop > 8 % (quad), split over 2 neighbours",
+   "per_neighbour_eq_pct": 3.05,
+   "weight": 1.0,
+   "tag": "P converted E"
+  },
+  {
+   "key": "S4",
+   "label": "Comunian 2026 pair",
+   "gap_D": 0.0333,
+   "gap_mm_at_1045": 8.5,
+   "measured": "hover thrust drop ~8 % (pair, D 300); efficiency ~4 %",
+   "per_neighbour_eq_pct": 6.1,
+   "weight": 1.0,
+   "tag": "P converted E"
+  },
+  {
+   "key": "S5a",
+   "label": "Intaratep 2016 pair",
+   "gap_D": 0.0355,
+   "gap_mm_at_1045": 9.0,
+   "measured": "thrust -5.8 % vs a scaled single rotor (Phantom II)",
+   "per_neighbour_eq_pct": 4.4,
+   "weight": 0.5,
+   "tag": "P converted E"
+  },
+  {
+   "key": "S5b",
+   "label": "Intaratep 2016 quad",
+   "gap_D": 0.0355,
+   "gap_mm_at_1045": 9.0,
+   "measured": "thrust -7.3 % (4 rotors), split over 2",
+   "per_neighbour_eq_pct": 2.78,
+   "weight": 0.5,
+   "tag": "P converted E"
+  },
+  {
+   "key": "S2",
+   "label": "Brazinskas 2016",
+   "gap_D": 0.0,
+   "gap_mm_at_1045": 0.0,
+   "measured": "~3 % power loss at d/D 1 (tandem, 0.05 D stagger, 16 in)",
+   "per_neighbour_eq_pct": 1.95,
+   "weight": 1.0,
+   "tag": "P converted E"
+  }
+ ],
+ "bands": {
+  "central": {
+   "lam_D": 0.2,
+   "A_pct": 3.548
+  },
+  "low": {
+   "lam_D": 0.14,
+   "A_pct": 3.878
+  },
+  "high": {
+   "lam_D": 0.29,
+   "A_pct": 3.327
+  }
+ },
+ "curve": [
+  {
+   "gap_D": 0.0,
+   "gap_mm": 0.0,
+   "centre_spacing_mm": 254.0,
+   "span_X_mm": 508.0,
+   "X_loss_pct": {
+    "central": 7.54,
+    "low": 7.96,
+    "high": 7.45
+   },
+   "H_loss_pct": {
+    "central": 3.9,
+    "low": 4.0,
+    "high": 4.13
+   },
+   "H_width_mm": 508.0,
+   "H_length_mm": 635.0,
+   "per_neighbour_pct": {
+    "central": 3.55,
+    "low": 3.88,
+    "high": 3.33
+   },
+   "aero_py_X_loss_pct": 3.81,
+   "extra_mass_X_g": 0.0,
+   "hover_X_min": {
+    "central": 12.796,
+    "low": 12.717,
+    "high": 12.813
+   },
+   "tag": "E (geometry C)"
+  },
+  {
+   "gap_D": 0.025,
+   "gap_mm": 6.4,
+   "centre_spacing_mm": 260.3,
+   "span_X_mm": 514.4,
+   "X_loss_pct": {
+    "central": 6.64,
+    "low": 6.64,
+    "high": 6.81
+   },
+   "H_loss_pct": {
+    "central": 3.48,
+    "low": 3.36,
+    "high": 3.84
+   },
+   "H_width_mm": 514.4,
+   "H_length_mm": 635.0,
+   "per_neighbour_pct": {
+    "central": 3.13,
+    "low": 3.24,
+    "high": 3.05
+   },
+   "aero_py_X_loss_pct": 1.13,
+   "extra_mass_X_g": 10.1,
+   "hover_X_min": {
+    "central": 12.868,
+    "low": 12.866,
+    "high": 12.835
+   },
+   "tag": "E (geometry C)"
+  },
+  {
+   "gap_D": 0.05,
+   "gap_mm": 12.7,
+   "centre_spacing_mm": 266.7,
+   "span_X_mm": 520.7,
+   "X_loss_pct": {
+    "central": 5.84,
+    "low": 5.55,
+    "high": 6.23
+   },
+   "H_loss_pct": {
+    "central": 3.11,
+    "low": 2.83,
+    "high": 3.58
+   },
+   "H_width_mm": 520.7,
+   "H_length_mm": 635.0,
+   "per_neighbour_pct": {
+    "central": 2.76,
+    "low": 2.71,
+    "high": 2.8
+   },
+   "aero_py_X_loss_pct": 0.33,
+   "extra_mass_X_g": 20.2,
+   "hover_X_min": {
+    "central": 12.918,
+    "low": 12.973,
+    "high": 12.846
+   },
+   "tag": "E (geometry C)"
+  },
+  {
+   "gap_D": 0.075,
+   "gap_mm": 19.1,
+   "centre_spacing_mm": 273.1,
+   "span_X_mm": 527.1,
+   "X_loss_pct": {
+    "central": 5.14,
+    "low": 4.63,
+    "high": 5.69
+   },
+   "H_loss_pct": {
+    "central": 2.78,
+    "low": 2.39,
+    "high": 3.34
+   },
+   "H_width_mm": 527.1,
+   "H_length_mm": 635.0,
+   "per_neighbour_pct": {
+    "central": 2.44,
+    "low": 2.27,
+    "high": 2.57
+   },
+   "aero_py_X_loss_pct": 0.09,
+   "extra_mass_X_g": 30.3,
+   "hover_X_min": {
+    "central": 12.95,
+    "low": 13.045,
+    "high": 12.847
+   },
+   "tag": "E (geometry C)"
+  },
+  {
+   "gap_D": 0.1,
+   "gap_mm": 25.4,
+   "centre_spacing_mm": 279.4,
+   "span_X_mm": 533.4,
+   "X_loss_pct": {
+    "central": 4.52,
+    "low": 3.87,
+    "high": 5.2
+   },
+   "H_loss_pct": {
+    "central": 2.49,
+    "low": 2.02,
+    "high": 3.12
+   },
+   "H_width_mm": 533.4,
+   "H_length_mm": 635.0,
+   "per_neighbour_pct": {
+    "central": 2.15,
+    "low": 1.9,
+    "high": 2.36
+   },
+   "aero_py_X_loss_pct": 0.03,
+   "extra_mass_X_g": 40.4,
+   "hover_X_min": {
+    "central": 12.966,
+    "low": 13.088,
+    "high": 12.839
+   },
+   "tag": "E (geometry C)"
+  },
+  {
+   "gap_D": 0.125,
+   "gap_mm": 31.8,
+   "centre_spacing_mm": 285.8,
+   "span_X_mm": 539.8,
+   "X_loss_pct": {
+    "central": 3.98,
+    "low": 3.23,
+    "high": 4.76
+   },
+   "H_loss_pct": {
+    "central": 2.24,
+    "low": 1.7,
+    "high": 2.92
+   },
+   "H_width_mm": 539.8,
+   "H_length_mm": 635.0,
+   "per_neighbour_pct": {
+    "central": 1.9,
+    "low": 1.59,
+    "high": 2.16
+   },
+   "aero_py_X_loss_pct": 0.01,
+   "extra_mass_X_g": 50.5,
+   "hover_X_min": {
+    "central": 12.967,
+    "low": 13.107,
+    "high": 12.824
+   },
+   "tag": "E (geometry C)"
+  },
+  {
+   "gap_D": 0.15,
+   "gap_mm": 38.1,
+   "centre_spacing_mm": 292.1,
+   "span_X_mm": 546.1,
+   "X_loss_pct": {
+    "central": 3.51,
+    "low": 2.7,
+    "high": 4.35
+   },
+   "H_loss_pct": {
+    "central": 2.01,
+    "low": 1.44,
+    "high": 2.73
+   },
+   "H_width_mm": 546.1,
+   "H_length_mm": 635.0,
+   "per_neighbour_pct": {
+    "central": 1.68,
+    "low": 1.33,
+    "high": 1.98
+   },
+   "aero_py_X_loss_pct": 0.0,
+   "extra_mass_X_g": 60.6,
+   "hover_X_min": {
+    "central": 12.957,
+    "low": 13.106,
+    "high": 12.802
+   },
+   "tag": "E (geometry C)"
+  },
+  {
+   "gap_D": 0.175,
+   "gap_mm": 44.4,
+   "centre_spacing_mm": 298.4,
+   "span_X_mm": 552.4,
+   "X_loss_pct": {
+    "central": 3.09,
+    "low": 2.26,
+    "high": 3.98
+   },
+   "H_loss_pct": {
+    "central": 1.81,
+    "low": 1.23,
+    "high": 2.56
+   },
+   "H_width_mm": 552.4,
+   "H_length_mm": 635.0,
+   "per_neighbour_pct": {
+    "central": 1.48,
+    "low": 1.11,
+    "high": 1.82
+   },
+   "aero_py_X_loss_pct": 0.0,
+   "extra_mass_X_g": 70.7,
+   "hover_X_min": {
+    "central": 12.937,
+    "low": 13.089,
+    "high": 12.773
+   },
+   "tag": "E (geometry C)"
+  },
+  {
+   "gap_D": 0.2,
+   "gap_mm": 50.8,
+   "centre_spacing_mm": 304.8,
+   "span_X_mm": 558.8,
+   "X_loss_pct": {
+    "central": 2.72,
+    "low": 1.89,
+    "high": 3.64
+   },
+   "H_loss_pct": {
+    "central": 1.63,
+    "low": 1.04,
+    "high": 2.4
+   },
+   "H_width_mm": 558.8,
+   "H_length_mm": 635.0,
+   "per_neighbour_pct": {
+    "central": 1.31,
+    "low": 0.93,
+    "high": 1.67
+   },
+   "aero_py_X_loss_pct": 0.0,
+   "extra_mass_X_g": 80.8,
+   "hover_X_min": {
+    "central": 12.907,
+    "low": 13.059,
+    "high": 12.74
+   },
+   "tag": "E (geometry C)"
+  },
+  {
+   "gap_D": 0.225,
+   "gap_mm": 57.1,
+   "centre_spacing_mm": 311.2,
+   "span_X_mm": 565.1,
+   "X_loss_pct": {
+    "central": 2.39,
+    "low": 1.58,
+    "high": 3.33
+   },
+   "H_loss_pct": {
+    "central": 1.48,
+    "low": 0.89,
+    "high": 2.26
+   },
+   "H_width_mm": 565.1,
+   "H_length_mm": 635.0,
+   "per_neighbour_pct": {
+    "central": 1.15,
+    "low": 0.78,
+    "high": 1.53
+   },
+   "aero_py_X_loss_pct": 0.0,
+   "extra_mass_X_g": 90.9,
+   "hover_X_min": {
+    "central": 12.87,
+    "low": 13.019,
+    "high": 12.701
+   },
+   "tag": "E (geometry C)"
+  },
+  {
+   "gap_D": 0.25,
+   "gap_mm": 63.5,
+   "centre_spacing_mm": 317.5,
+   "span_X_mm": 571.5,
+   "X_loss_pct": {
+    "central": 2.11,
+    "low": 1.32,
+    "high": 3.05
+   },
+   "H_loss_pct": {
+    "central": 1.34,
+    "low": 0.76,
+    "high": 2.12
+   },
+   "H_width_mm": 571.5,
+   "H_length_mm": 635.0,
+   "per_neighbour_pct": {
+    "central": 1.02,
+    "low": 0.65,
+    "high": 1.4
+   },
+   "aero_py_X_loss_pct": 0.0,
+   "extra_mass_X_g": 100.9,
+   "hover_X_min": {
+    "central": 12.826,
+    "low": 12.969,
+    "high": 12.658
+   },
+   "tag": "E (geometry C)"
+  },
+  {
+   "gap_D": 0.275,
+   "gap_mm": 69.9,
+   "centre_spacing_mm": 323.8,
+   "span_X_mm": 577.9,
+   "X_loss_pct": {
+    "central": 1.86,
+    "low": 1.1,
+    "high": 2.79
+   },
+   "H_loss_pct": {
+    "central": 1.22,
+    "low": 0.66,
+    "high": 2.0
+   },
+   "H_width_mm": 577.9,
+   "H_length_mm": 635.0,
+   "per_neighbour_pct": {
+    "central": 0.9,
+    "low": 0.54,
+    "high": 1.29
+   },
+   "aero_py_X_loss_pct": 0.0,
+   "extra_mass_X_g": 111.0,
+   "hover_X_min": {
+    "central": 12.777,
+    "low": 12.913,
+    "high": 12.611
+   },
+   "tag": "E (geometry C)"
+  },
+  {
+   "gap_D": 0.3,
+   "gap_mm": 76.2,
+   "centre_spacing_mm": 330.2,
+   "span_X_mm": 584.2,
+   "X_loss_pct": {
+    "central": 1.64,
+    "low": 0.92,
+    "high": 2.55
+   },
+   "H_loss_pct": {
+    "central": 1.11,
+    "low": 0.57,
+    "high": 1.89
+   },
+   "H_width_mm": 584.2,
+   "H_length_mm": 635.0,
+   "per_neighbour_pct": {
+    "central": 0.79,
+    "low": 0.45,
+    "high": 1.18
+   },
+   "aero_py_X_loss_pct": 0.0,
+   "extra_mass_X_g": 121.1,
+   "hover_X_min": {
+    "central": 12.723,
+    "low": 12.851,
+    "high": 12.561
+   },
+   "tag": "E (geometry C)"
+  },
+  {
+   "gap_D": 0.325,
+   "gap_mm": 82.5,
+   "centre_spacing_mm": 336.6,
+   "span_X_mm": 590.6,
+   "X_loss_pct": {
+    "central": 1.44,
+    "low": 0.77,
+    "high": 2.33
+   },
+   "H_loss_pct": {
+    "central": 1.01,
+    "low": 0.49,
+    "high": 1.78
+   },
+   "H_width_mm": 590.6,
+   "H_length_mm": 635.0,
+   "per_neighbour_pct": {
+    "central": 0.7,
+    "low": 0.38,
+    "high": 1.08
+   },
+   "aero_py_X_loss_pct": 0.0,
+   "extra_mass_X_g": 131.2,
+   "hover_X_min": {
+    "central": 12.665,
+    "low": 12.784,
+    "high": 12.507
+   },
+   "tag": "E (geometry C)"
+  },
+  {
+   "gap_D": 0.35,
+   "gap_mm": 88.9,
+   "centre_spacing_mm": 342.9,
+   "span_X_mm": 596.9,
+   "X_loss_pct": {
+    "central": 1.27,
+    "low": 0.64,
+    "high": 2.14
+   },
+   "H_loss_pct": {
+    "central": 0.93,
+    "low": 0.43,
+    "high": 1.69
+   },
+   "H_width_mm": 596.9,
+   "H_length_mm": 635.0,
+   "per_neighbour_pct": {
+    "central": 0.62,
+    "low": 0.32,
+    "high": 1.0
+   },
+   "aero_py_X_loss_pct": 0.0,
+   "extra_mass_X_g": 141.3,
+   "hover_X_min": {
+    "central": 12.603,
+    "low": 12.714,
+    "high": 12.451
+   },
+   "tag": "E (geometry C)"
+  },
+  {
+   "gap_D": 0.375,
+   "gap_mm": 95.2,
+   "centre_spacing_mm": 349.2,
+   "span_X_mm": 603.2,
+   "X_loss_pct": {
+    "central": 1.12,
+    "low": 0.54,
+    "high": 1.95
+   },
+   "H_loss_pct": {
+    "central": 0.86,
+    "low": 0.38,
+    "high": 1.6
+   },
+   "H_width_mm": 603.2,
+   "H_length_mm": 635.0,
+   "per_neighbour_pct": {
+    "central": 0.54,
+    "low": 0.27,
+    "high": 0.91
+   },
+   "aero_py_X_loss_pct": 0.0,
+   "extra_mass_X_g": 151.4,
+   "hover_X_min": {
+    "central": 12.539,
+    "low": 12.641,
+    "high": 12.393
+   },
+   "tag": "E (geometry C)"
+  },
+  {
+   "gap_D": 0.4,
+   "gap_mm": 101.6,
+   "centre_spacing_mm": 355.6,
+   "span_X_mm": 609.6,
+   "X_loss_pct": {
+    "central": 0.99,
+    "low": 0.45,
+    "high": 1.79
+   },
+   "H_loss_pct": {
+    "central": 0.79,
+    "low": 0.33,
+    "high": 1.52
+   },
+   "H_width_mm": 609.6,
+   "H_length_mm": 635.0,
+   "per_neighbour_pct": {
+    "central": 0.48,
+    "low": 0.22,
+    "high": 0.84
+   },
+   "aero_py_X_loss_pct": 0.0,
+   "extra_mass_X_g": 161.5,
+   "hover_X_min": {
+    "central": 12.472,
+    "low": 12.565,
+    "high": 12.333
+   },
+   "tag": "E (geometry C)"
+  },
+  {
+   "gap_D": 0.425,
+   "gap_mm": 108.0,
+   "centre_spacing_mm": 361.9,
+   "span_X_mm": 615.9,
+   "X_loss_pct": {
+    "central": 0.87,
+    "low": 0.38,
+    "high": 1.64
+   },
+   "H_loss_pct": {
+    "central": 0.73,
+    "low": 0.3,
+    "high": 1.45
+   },
+   "H_width_mm": 615.9,
+   "H_length_mm": 635.0,
+   "per_neighbour_pct": {
+    "central": 0.42,
+    "low": 0.19,
+    "high": 0.77
+   },
+   "aero_py_X_loss_pct": 0.0,
+   "extra_mass_X_g": 171.6,
+   "hover_X_min": {
+    "central": 12.403,
+    "low": 12.488,
+    "high": 12.271
+   },
+   "tag": "E (geometry C)"
+  },
+  {
+   "gap_D": 0.45,
+   "gap_mm": 114.3,
+   "centre_spacing_mm": 368.3,
+   "span_X_mm": 622.3,
+   "X_loss_pct": {
+    "central": 0.77,
+    "low": 0.31,
+    "high": 1.5
+   },
+   "H_loss_pct": {
+    "central": 0.68,
+    "low": 0.27,
+    "high": 1.38
+   },
+   "H_width_mm": 622.3,
+   "H_length_mm": 635.0,
+   "per_neighbour_pct": {
+    "central": 0.37,
+    "low": 0.16,
+    "high": 0.7
+   },
+   "aero_py_X_loss_pct": 0.0,
+   "extra_mass_X_g": 181.7,
+   "hover_X_min": {
+    "central": 12.333,
+    "low": 12.41,
+    "high": 12.207
+   },
+   "tag": "E (geometry C)"
+  },
+  {
+   "gap_D": 0.475,
+   "gap_mm": 120.6,
+   "centre_spacing_mm": 374.7,
+   "span_X_mm": 628.6,
+   "X_loss_pct": {
+    "central": 0.68,
+    "low": 0.26,
+    "high": 1.37
+   },
+   "H_loss_pct": {
+    "central": 0.64,
+    "low": 0.24,
+    "high": 1.31
+   },
+   "H_width_mm": 628.6,
+   "H_length_mm": 635.0,
+   "per_neighbour_pct": {
+    "central": 0.33,
+    "low": 0.13,
+    "high": 0.65
+   },
+   "aero_py_X_loss_pct": 0.0,
+   "extra_mass_X_g": 191.8,
+   "hover_X_min": {
+    "central": 12.261,
+    "low": 12.332,
+    "high": 12.143
+   },
+   "tag": "E (geometry C)"
+  },
+  {
+   "gap_D": 0.5,
+   "gap_mm": 127.0,
+   "centre_spacing_mm": 381.0,
+   "span_X_mm": 635.0,
+   "X_loss_pct": {
+    "central": 0.6,
+    "low": 0.22,
+    "high": 1.26
+   },
+   "H_loss_pct": {
+    "central": 0.6,
+    "low": 0.22,
+    "high": 1.26
+   },
+   "H_width_mm": 635.0,
+   "H_length_mm": 635.0,
+   "per_neighbour_pct": {
+    "central": 0.29,
+    "low": 0.11,
+    "high": 0.59
+   },
+   "aero_py_X_loss_pct": 0.0,
+   "extra_mass_X_g": 201.9,
+   "hover_X_min": {
+    "central": 12.188,
+    "low": 12.252,
+    "high": 12.077
+   },
+   "tag": "E (geometry C)"
+  },
+  {
+   "gap_D": 0.525,
+   "gap_mm": 133.3,
+   "centre_spacing_mm": 387.3,
+   "span_X_mm": 641.4,
+   "X_loss_pct": {
+    "central": 0.52,
+    "low": 0.18,
+    "high": 1.15
+   },
+   "H_loss_pct": {
+    "central": 0.56,
+    "low": 0.2,
+    "high": 1.2
+   },
+   "H_width_mm": 641.4,
+   "H_length_mm": 635.0,
+   "per_neighbour_pct": {
+    "central": 0.26,
+    "low": 0.09,
+    "high": 0.54
+   },
+   "aero_py_X_loss_pct": 0.0,
+   "extra_mass_X_g": 212.0,
+   "hover_X_min": {
+    "central": 12.115,
+    "low": 12.173,
+    "high": 12.01
+   },
+   "tag": "E (geometry C)"
+  },
+  {
+   "gap_D": 0.55,
+   "gap_mm": 139.7,
+   "centre_spacing_mm": 393.7,
+   "span_X_mm": 647.7,
+   "X_loss_pct": {
+    "central": 0.46,
+    "low": 0.15,
+    "high": 1.05
+   },
+   "H_loss_pct": {
+    "central": 0.53,
+    "low": 0.19,
+    "high": 1.15
+   },
+   "H_width_mm": 647.7,
+   "H_length_mm": 635.0,
+   "per_neighbour_pct": {
+    "central": 0.23,
+    "low": 0.08,
+    "high": 0.5
+   },
+   "aero_py_X_loss_pct": 0.0,
+   "extra_mass_X_g": 222.1,
+   "hover_X_min": {
+    "central": 12.041,
+    "low": 12.093,
+    "high": 11.942
+   },
+   "tag": "E (geometry C)"
+  },
+  {
+   "gap_D": 0.575,
+   "gap_mm": 146.0,
+   "centre_spacing_mm": 400.1,
+   "span_X_mm": 654.1,
+   "X_loss_pct": {
+    "central": 0.41,
+    "low": 0.13,
+    "high": 0.96
+   },
+   "H_loss_pct": {
+    "central": 0.5,
+    "low": 0.17,
+    "high": 1.11
+   },
+   "H_width_mm": 654.1,
+   "H_length_mm": 635.0,
+   "per_neighbour_pct": {
+    "central": 0.2,
+    "low": 0.06,
+    "high": 0.46
+   },
+   "aero_py_X_loss_pct": 0.0,
+   "extra_mass_X_g": 232.2,
+   "hover_X_min": {
+    "central": 11.967,
+    "low": 12.013,
+    "high": 11.874
+   },
+   "tag": "E (geometry C)"
+  },
+  {
+   "gap_D": 0.6,
+   "gap_mm": 152.4,
+   "centre_spacing_mm": 406.4,
+   "span_X_mm": 660.4,
+   "X_loss_pct": {
+    "central": 0.36,
+    "low": 0.11,
+    "high": 0.88
+   },
+   "H_loss_pct": {
+    "central": 0.48,
+    "low": 0.16,
+    "high": 1.07
+   },
+   "H_width_mm": 660.4,
+   "H_length_mm": 635.0,
+   "per_neighbour_pct": {
+    "central": 0.18,
+    "low": 0.05,
+    "high": 0.42
+   },
+   "aero_py_X_loss_pct": 0.0,
+   "extra_mass_X_g": 242.3,
+   "hover_X_min": {
+    "central": 11.892,
+    "low": 11.934,
+    "high": 11.806
+   },
+   "tag": "E (geometry C)"
+  },
+  {
+   "gap_D": 0.625,
+   "gap_mm": 158.8,
+   "centre_spacing_mm": 412.8,
+   "span_X_mm": 666.8,
+   "X_loss_pct": {
+    "central": 0.32,
+    "low": 0.09,
+    "high": 0.81
+   },
+   "H_loss_pct": {
+    "central": 0.46,
+    "low": 0.15,
+    "high": 1.03
+   },
+   "H_width_mm": 666.8,
+   "H_length_mm": 635.0,
+   "per_neighbour_pct": {
+    "central": 0.16,
+    "low": 0.04,
+    "high": 0.39
+   },
+   "aero_py_X_loss_pct": 0.0,
+   "extra_mass_X_g": 252.4,
+   "hover_X_min": {
+    "central": 11.818,
+    "low": 11.855,
+    "high": 11.737
+   },
+   "tag": "E (geometry C)"
+  },
+  {
+   "gap_D": 0.65,
+   "gap_mm": 165.1,
+   "centre_spacing_mm": 419.1,
+   "span_X_mm": 673.1,
+   "X_loss_pct": {
+    "central": 0.28,
+    "low": 0.07,
+    "high": 0.74
+   },
+   "H_loss_pct": {
+    "central": 0.44,
+    "low": 0.15,
+    "high": 0.99
+   },
+   "H_width_mm": 673.1,
+   "H_length_mm": 635.0,
+   "per_neighbour_pct": {
+    "central": 0.14,
+    "low": 0.04,
+    "high": 0.35
+   },
+   "aero_py_X_loss_pct": 0.0,
+   "extra_mass_X_g": 262.5,
+   "hover_X_min": {
+    "central": 11.743,
+    "low": 11.776,
+    "high": 11.668
+   },
+   "tag": "E (geometry C)"
+  },
+  {
+   "gap_D": 0.675,
+   "gap_mm": 171.5,
+   "centre_spacing_mm": 425.4,
+   "span_X_mm": 679.4,
+   "X_loss_pct": {
+    "central": 0.25,
+    "low": 0.06,
+    "high": 0.68
+   },
+   "H_loss_pct": {
+    "central": 0.42,
+    "low": 0.14,
+    "high": 0.96
+   },
+   "H_width_mm": 679.4,
+   "H_length_mm": 635.0,
+   "per_neighbour_pct": {
+    "central": 0.12,
+    "low": 0.03,
+    "high": 0.32
+   },
+   "aero_py_X_loss_pct": 0.0,
+   "extra_mass_X_g": 272.6,
+   "hover_X_min": {
+    "central": 11.668,
+    "low": 11.698,
+    "high": 11.598
+   },
+   "tag": "E (geometry C)"
+  },
+  {
+   "gap_D": 0.7,
+   "gap_mm": 177.8,
+   "centre_spacing_mm": 431.8,
+   "span_X_mm": 685.8,
+   "X_loss_pct": {
+    "central": 0.22,
+    "low": 0.05,
+    "high": 0.62
+   },
+   "H_loss_pct": {
+    "central": 0.4,
+    "low": 0.14,
+    "high": 0.93
+   },
+   "H_width_mm": 685.8,
+   "H_length_mm": 635.0,
+   "per_neighbour_pct": {
+    "central": 0.11,
+    "low": 0.03,
+    "high": 0.3
+   },
+   "aero_py_X_loss_pct": 0.0,
+   "extra_mass_X_g": 282.7,
+   "hover_X_min": {
+    "central": 11.594,
+    "low": 11.621,
+    "high": 11.529
+   },
+   "tag": "E (geometry C)"
+  },
+  {
+   "gap_D": 0.725,
+   "gap_mm": 184.2,
+   "centre_spacing_mm": 438.2,
+   "span_X_mm": 692.1,
+   "X_loss_pct": {
+    "central": 0.19,
+    "low": 0.04,
+    "high": 0.57
+   },
+   "H_loss_pct": {
+    "central": 0.39,
+    "low": 0.13,
+    "high": 0.91
+   },
+   "H_width_mm": 692.1,
+   "H_length_mm": 635.0,
+   "per_neighbour_pct": {
+    "central": 0.09,
+    "low": 0.02,
+    "high": 0.27
+   },
+   "aero_py_X_loss_pct": 0.0,
+   "extra_mass_X_g": 292.8,
+   "hover_X_min": {
+    "central": 11.52,
+    "low": 11.544,
+    "high": 11.459
+   },
+   "tag": "E (geometry C)"
+  },
+  {
+   "gap_D": 0.75,
+   "gap_mm": 190.5,
+   "centre_spacing_mm": 444.5,
+   "span_X_mm": 698.5,
+   "X_loss_pct": {
+    "central": 0.17,
+    "low": 0.04,
+    "high": 0.52
+   },
+   "H_loss_pct": {
+    "central": 0.38,
+    "low": 0.13,
+    "high": 0.88
+   },
+   "H_width_mm": 698.5,
+   "H_length_mm": 635.0,
+   "per_neighbour_pct": {
+    "central": 0.08,
+    "low": 0.02,
+    "high": 0.25
+   },
+   "aero_py_X_loss_pct": 0.0,
+   "extra_mass_X_g": 302.8,
+   "hover_X_min": {
+    "central": 11.446,
+    "low": 11.467,
+    "high": 11.39
+   },
+   "tag": "E (geometry C)"
+  },
+  {
+   "gap_D": 0.775,
+   "gap_mm": 196.8,
+   "centre_spacing_mm": 450.8,
+   "span_X_mm": 704.9,
+   "X_loss_pct": {
+    "central": 0.15,
+    "low": 0.03,
+    "high": 0.48
+   },
+   "H_loss_pct": {
+    "central": 0.37,
+    "low": 0.12,
+    "high": 0.86
+   },
+   "H_width_mm": 704.9,
+   "H_length_mm": 635.0,
+   "per_neighbour_pct": {
+    "central": 0.07,
+    "low": 0.02,
+    "high": 0.23
+   },
+   "aero_py_X_loss_pct": 0.0,
+   "extra_mass_X_g": 312.9,
+   "hover_X_min": {
+    "central": 11.373,
+    "low": 11.392,
+    "high": 11.321
+   },
+   "tag": "E (geometry C)"
+  },
+  {
+   "gap_D": 0.8,
+   "gap_mm": 203.2,
+   "centre_spacing_mm": 457.2,
+   "span_X_mm": 711.2,
+   "X_loss_pct": {
+    "central": 0.13,
+    "low": 0.03,
+    "high": 0.44
+   },
+   "H_loss_pct": {
+    "central": 0.36,
+    "low": 0.12,
+    "high": 0.84
+   },
+   "H_width_mm": 711.2,
+   "H_length_mm": 635.0,
+   "per_neighbour_pct": {
+    "central": 0.06,
+    "low": 0.01,
+    "high": 0.21
+   },
+   "aero_py_X_loss_pct": 0.0,
+   "extra_mass_X_g": 323.0,
+   "hover_X_min": {
+    "central": 11.3,
+    "low": 11.317,
+    "high": 11.252
+   },
+   "tag": "E (geometry C)"
+  },
+  {
+   "gap_D": 0.825,
+   "gap_mm": 209.5,
+   "centre_spacing_mm": 463.6,
+   "span_X_mm": 717.6,
+   "X_loss_pct": {
+    "central": 0.12,
+    "low": 0.02,
+    "high": 0.4
+   },
+   "H_loss_pct": {
+    "central": 0.35,
+    "low": 0.12,
+    "high": 0.82
+   },
+   "H_width_mm": 717.6,
+   "H_length_mm": 635.0,
+   "per_neighbour_pct": {
+    "central": 0.06,
+    "low": 0.01,
+    "high": 0.19
+   },
+   "aero_py_X_loss_pct": 0.0,
+   "extra_mass_X_g": 333.1,
+   "hover_X_min": {
+    "central": 11.228,
+    "low": 11.242,
+    "high": 11.183
+   },
+   "tag": "E (geometry C)"
+  },
+  {
+   "gap_D": 0.85,
+   "gap_mm": 215.9,
+   "centre_spacing_mm": 469.9,
+   "span_X_mm": 723.9,
+   "X_loss_pct": {
+    "central": 0.1,
+    "low": 0.02,
+    "high": 0.37
+   },
+   "H_loss_pct": {
+    "central": 0.35,
+    "low": 0.12,
+    "high": 0.8
+   },
+   "H_width_mm": 723.9,
+   "H_length_mm": 635.0,
+   "per_neighbour_pct": {
+    "central": 0.05,
+    "low": 0.01,
+    "high": 0.18
+   },
+   "aero_py_X_loss_pct": 0.0,
+   "extra_mass_X_g": 343.2,
+   "hover_X_min": {
+    "central": 11.156,
+    "low": 11.169,
+    "high": 11.115
+   },
+   "tag": "E (geometry C)"
+  },
+  {
+   "gap_D": 0.875,
+   "gap_mm": 222.2,
+   "centre_spacing_mm": 476.2,
+   "span_X_mm": 730.2,
+   "X_loss_pct": {
+    "central": 0.09,
+    "low": 0.02,
+    "high": 0.34
+   },
+   "H_loss_pct": {
+    "central": 0.34,
+    "low": 0.12,
+    "high": 0.78
+   },
+   "H_width_mm": 730.2,
+   "H_length_mm": 635.0,
+   "per_neighbour_pct": {
+    "central": 0.04,
+    "low": 0.01,
+    "high": 0.16
+   },
+   "aero_py_X_loss_pct": 0.0,
+   "extra_mass_X_g": 353.3,
+   "hover_X_min": {
+    "central": 11.084,
+    "low": 11.096,
+    "high": 11.046
+   },
+   "tag": "E (geometry C)"
+  },
+  {
+   "gap_D": 0.9,
+   "gap_mm": 228.6,
+   "centre_spacing_mm": 482.6,
+   "span_X_mm": 736.6,
+   "X_loss_pct": {
+    "central": 0.08,
+    "low": 0.01,
+    "high": 0.31
+   },
+   "H_loss_pct": {
+    "central": 0.33,
+    "low": 0.12,
+    "high": 0.77
+   },
+   "H_width_mm": 736.6,
+   "H_length_mm": 635.0,
+   "per_neighbour_pct": {
+    "central": 0.04,
+    "low": 0.01,
+    "high": 0.15
+   },
+   "aero_py_X_loss_pct": 0.0,
+   "extra_mass_X_g": 363.4,
+   "hover_X_min": {
+    "central": 11.014,
+    "low": 11.024,
+    "high": 10.979
+   },
+   "tag": "E (geometry C)"
+  },
+  {
+   "gap_D": 0.925,
+   "gap_mm": 235.0,
+   "centre_spacing_mm": 488.9,
+   "span_X_mm": 742.9,
+   "X_loss_pct": {
+    "central": 0.07,
+    "low": 0.01,
+    "high": 0.28
+   },
+   "H_loss_pct": {
+    "central": 0.33,
+    "low": 0.11,
+    "high": 0.75
+   },
+   "H_width_mm": 742.9,
+   "H_length_mm": 635.0,
+   "per_neighbour_pct": {
+    "central": 0.03,
+    "low": 0.01,
+    "high": 0.14
+   },
+   "aero_py_X_loss_pct": 0.0,
+   "extra_mass_X_g": 373.5,
+   "hover_X_min": {
+    "central": 10.943,
+    "low": 10.953,
+    "high": 10.911
+   },
+   "tag": "E (geometry C)"
+  },
+  {
+   "gap_D": 0.95,
+   "gap_mm": 241.3,
+   "centre_spacing_mm": 495.3,
+   "span_X_mm": 749.3,
+   "X_loss_pct": {
+    "central": 0.06,
+    "low": 0.01,
+    "high": 0.26
+   },
+   "H_loss_pct": {
+    "central": 0.32,
+    "low": 0.11,
+    "high": 0.74
+   },
+   "H_width_mm": 749.3,
+   "H_length_mm": 635.0,
+   "per_neighbour_pct": {
+    "central": 0.03,
+    "low": 0.0,
+    "high": 0.13
+   },
+   "aero_py_X_loss_pct": 0.0,
+   "extra_mass_X_g": 383.6,
+   "hover_X_min": {
+    "central": 10.874,
+    "low": 10.882,
+    "high": 10.844
+   },
+   "tag": "E (geometry C)"
+  },
+  {
+   "gap_D": 0.975,
+   "gap_mm": 247.7,
+   "centre_spacing_mm": 501.7,
+   "span_X_mm": 755.6,
+   "X_loss_pct": {
+    "central": 0.05,
+    "low": 0.01,
+    "high": 0.24
+   },
+   "H_loss_pct": {
+    "central": 0.32,
+    "low": 0.11,
+    "high": 0.73
+   },
+   "H_width_mm": 755.6,
+   "H_length_mm": 635.0,
+   "per_neighbour_pct": {
+    "central": 0.03,
+    "low": 0.0,
+    "high": 0.12
+   },
+   "aero_py_X_loss_pct": 0.0,
+   "extra_mass_X_g": 393.7,
+   "hover_X_min": {
+    "central": 10.805,
+    "low": 10.812,
+    "high": 10.777
+   },
+   "tag": "E (geometry C)"
+  },
+  {
+   "gap_D": 1.0,
+   "gap_mm": 254.0,
+   "centre_spacing_mm": 508.0,
+   "span_X_mm": 762.0,
+   "X_loss_pct": {
+    "central": 0.05,
+    "low": 0.01,
+    "high": 0.22
+   },
+   "H_loss_pct": {
+    "central": 0.32,
+    "low": 0.11,
+    "high": 0.72
+   },
+   "H_width_mm": 762.0,
+   "H_length_mm": 635.0,
+   "per_neighbour_pct": {
+    "central": 0.02,
+    "low": 0.0,
+    "high": 0.11
+   },
+   "aero_py_X_loss_pct": 0.0,
+   "extra_mass_X_g": 403.8,
+   "hover_X_min": {
+    "central": 10.736,
+    "low": 10.743,
+    "high": 10.711
+   },
+   "tag": "E (geometry C)"
+  }
+ ],
+ "gap_for_target": {
+  "central": {
+   "X_gap_mm": 101.0,
+   "X_span_mm": 609.0,
+   "H_side_gap_mm": 83.6,
+   "H_width_mm": 591.6,
+   "H_length_mm": 635.0,
+   "rect": {
+    "smallest_area": {
+     "gap_fore_aft_mm": 100.3,
+     "gap_side_mm": 101.6,
+     "length_mm": 608.3,
+     "width_mm": 609.6,
+     "area_dm2": 37.08,
+     "loss_pct": 1.0
+    },
+    "smallest_longest_side": {
+     "gap_fore_aft_mm": 100.3,
+     "gap_side_mm": 101.6,
+     "length_mm": 608.3,
+     "width_mm": 609.6,
+     "area_dm2": 37.08,
+     "loss_pct": 1.0
+    }
+   }
+  },
+  "low": {
+   "X_gap_mm": 73.3,
+   "X_span_mm": 581.3,
+   "H_side_gap_mm": 52.6,
+   "H_width_mm": 560.6,
+   "H_length_mm": 635.0,
+   "rect": {
+    "smallest_area": {
+     "gap_fore_aft_mm": 68.6,
+     "gap_side_mm": 78.7,
+     "length_mm": 576.6,
+     "width_mm": 586.7,
+     "area_dm2": 33.83,
+     "loss_pct": 1.0
+    },
+    "smallest_longest_side": {
+     "gap_fore_aft_mm": 73.7,
+     "gap_side_mm": 73.7,
+     "length_mm": 581.7,
+     "width_mm": 581.7,
+     "area_dm2": 33.83,
+     "loss_pct": 0.99
+    }
+   }
+  },
+  "high": {
+   "X_gap_mm": 143.5,
+   "X_span_mm": 651.5,
+   "H_side_gap_mm": 164.2,
+   "H_width_mm": 672.2,
+   "H_length_mm": 635.0,
+   "rect": {
+    "smallest_area": {
+     "gap_fore_aft_mm": 141.0,
+     "gap_side_mm": 146.0,
+     "length_mm": 649.0,
+     "width_mm": 654.1,
+     "area_dm2": 42.45,
+     "loss_pct": 1.0
+    },
+    "smallest_longest_side": {
+     "gap_fore_aft_mm": 143.5,
+     "gap_side_mm": 143.5,
+     "length_mm": 651.5,
+     "width_mm": 651.5,
+     "area_dm2": 42.45,
+     "loss_pct": 1.0
+    }
+   }
+  }
+ },
+ "hover_optimum_central": {
+  "gap_mm": 29.2,
+  "span_mm": 537.2,
+  "loss_pct": 4.19,
+  "hover_min": 12.968,
+  "tag": "E"
+ },
+ "point_scatter": {
+  "A_min_pct": 1.93,
+  "A_max_pct": 7.21,
+  "note": "the points' own spread round the central fit: about a factor 2 either way on the loss at a small gap"
+ },
+ "aero_py_check": {
+  "gap_D": 0.05,
+  "aero_py_pct": 0.33,
+  "recalibrated_pct": {
+   "central": 5.84,
+   "low": 5.55,
+   "high": 6.23
+  },
+  "tag": "E"
+ },
+ "pick": {
+  "layout": "X square (props on a square, as core_b)",
+  "gap_mm": 105,
+  "gap_D": 0.413,
+  "centre_spacing_mm": 359.0,
+  "span_mm": 613.0,
+  "loss_pct": {
+   "central": 0.92,
+   "low": 0.41,
+   "high": 1.71
+  },
+  "extra_mass_g": 166.9,
+  "hover_min": 12.44,
+  "tag": "E",
+  "note": "central fit, rounded up to 5 mm; the props' tips 1 % rule (coordinator)"
+ }
+}
