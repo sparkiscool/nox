@@ -96,8 +96,14 @@ def curves_png(J, out):
     sets = [("today", T2.TODAY["B"], (150, 150, 156), 3)]
     if J.get("pick"):
         sp = J["pick"]["spec"].get("feet")
+        at = J["pick"]["spec"].get("feet_at") or {}
         if sp:
-            sets.append(("pick", sp, (220, 70, 80), 5))
+            sets.append(("pick" if not at else "pick, " + ("corner and end feet" if len(at) == 2 and "B1" in at else "most feet"),
+                         sp, (220, 70, 80), 5))
+        for k, q in {json.dumps(v, sort_keys=True): (n, v) for n, v in at.items()}.items():
+            nodes = sorted(n for n, v in at.items() if json.dumps(v, sort_keys=True) == k)
+            sets.append(("pick, " + ("side feet" if set(nodes) == {"B1", "B5"} else "front corners" if set(nodes) == {"B0", "B6"}
+                                     else "its other feet"), q[1], (240, 150, 150), 4))
     for r, c in zip(J.get("runners_up", []), ((64, 140, 200), (90, 170, 160))):
         row = next(x for x in J["rows"] if x["id"] == r["id"])
         sp = row["spec"].get("feet")

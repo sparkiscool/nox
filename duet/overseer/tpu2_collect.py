@@ -39,17 +39,27 @@ def knee(law):
 def durability(row, laws):
     """life class at the 30 cm design landing (the deepest foot crush of the five landings), landings, a year's stiffness loss,
     the static load, verdict (DEFAULT fail: under 1000 full-energy landings or over 10 % stiffness lost in a year)"""
-    lawB = laws.get(row["id"], laws["today"])["law"]
-    stroke = lawB[-2][0]; kn = knee(lawB)
-    crush = max((f[1] for c in row["cases"] for f in c["feet"] if f[0].startswith("XB")), default=0.0)
-    if crush >= stroke - 0.5:
-        cls = "bottomed"
-    elif crush >= kn:
-        cls = "densifying"
-    else:
-        cls = "plateau"
-    landings, why = LIFE[cls]
     sp = row.get("spec", {})
+
+    def law_of(x):                   # each foot's own law (a per-node foot where feet_at gives one), from its spec (E)
+        q = (sp.get("feet_at") or {}).get(x[1:]) or sp.get("feet")
+        if q is None:
+            return laws["today"]["law"]
+        from duet.overseer import tpu2_field as TF
+        return TF.part(q, "B")["law"]
+    order = ["plateau", "densifying", "bottomed"]
+    cls, crush, kn, stroke = "plateau", 0.0, None, None
+    for c in row["cases"]:
+        for f in c["feet"]:
+            if not f[0].startswith("XB"):
+                continue
+            lw = law_of(f[0]); st = lw[-2][0]; k_ = knee(lw)
+            c_ = "bottomed" if f[1] >= st - 0.5 else "densifying" if f[1] >= k_ else "plateau"
+            if (order.index(c_), f[1]) > (order.index(cls), crush):
+                cls, crush, kn, stroke = c_, f[1], k_, st
+    if kn is None:
+        lw = law_of("XB0"); stroke, kn = lw[-2][0], knee(lw)
+    landings, why = LIFE[cls]
     walls = all((sp.get(k) or {}).get("walls", True) for k in ("feet", "tops"))
     yl = YEAR_LOSS["walled" if walls else "open"]
     notes = [why, "softening " + SOFTENING]
@@ -120,7 +130,7 @@ def collect():
                           h_flat=r["h_flat"], h_tilt=r["h_tilt"], worst_case=r["worst_case"], v_side=r["v_side"], score=r["score"],
                           durability=r["durability"]["verdict"], life=r["durability"]["cls"], gate=r["rules"]["gate"],
                           final=(finals.get(r["id"], {}).get("run_v2", {}).get("summary")))
-    J = dict(title="Overseer V2: the best TPU shock absorption (5 Dec)", drone="overseer+j (V2 with the joint pick)",
+    J = dict(title="Overseer V2: the best TPU shock absorption (5 Dec)", drone="overseer+j (V2 with the joint pick), the top ring bare (Spark 5 Dec)",
              method="duet/overseer/TPU_V2.md", score="safe landing height (cm, lowest of five governing landings) per kg, F",
              baseline=slim(base) if base else None, field=[slim(r) for r in rows],
              pick=dict(slim(pick), spec=pick["spec"], parts=pick["spec"]) if pick else None,

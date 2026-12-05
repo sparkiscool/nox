@@ -1,4 +1,5 @@
-"""TPU2 print files and drop coupons (5 Dec): the field's pick into duet/overseer/print_tpu2/ (V2's feet and tops when TPU2=pick)
+"""TPU2 print files and drop coupons (5 Dec): the field's pick into duet/overseer/print_tpu2/ (V2's feet when TPU2=pick; the top
+ring is bare, Spark 5 Dec; a per-node foot gets a file of its own)
 and the pick's and the best runner-up's drop coupons into duet/bumpers/print_v3/, every STL (modifiers included) through
 nox/solid_check.py, a picture of each body (v2pics.sheet) and the drop table (crush and force per striker height, E).
 
@@ -90,12 +91,13 @@ def stance(parts):
     ground to the lowest part that is not a foot (the pack's underside: what the pack swap from below and any landing pad clear);
     the CG over the ground; the tip-over angle (the CG over the nearest edge of the feet's footprint, from above)"""
     from duet.overseer import tpu2_pics as TP
-    A = json.load(open(TP.ASM))
-    cg = np.array(A["cg"], float)
+    bare = TP.ASM_BARE if TP.ASM_BARE and os.path.exists(TP.ASM_BARE) else None   # the pick stands on V2 with the top ring bare
     out = {}
     for nm, sp in (("today", {}), ("pick", parts)):
+        asm = bare if (nm == "pick" and bare) else TP.ASM
+        cg = np.array(json.load(open(asm))["cg"], float)
         feet, other = [], []
-        for name, m, _ in TP.assembly():
+        for name, m, _ in TP.assembly(asm, os.path.join(os.path.dirname(asm), "meshes")):
             if name.startswith("dome B"):
                 if sp.get("feet"):
                     m = TP.stretch(m, T2.TODAY["B"]["H"], float(sp["feet"]["H"]))
@@ -122,6 +124,18 @@ def stance(parts):
     return out
 
 
+def foot_sets(parts):
+    """[(file tag, spec, nodes)]: the main foot on every node no feet_at entry names, then each per-node spec on its nodes"""
+    at = parts.get("feet_at") or {}
+    out = []
+    if parts.get("feet"):
+        out.append(("foot", parts["feet"], sorted(n for n in (f"B{i}" for i in range(8)) if n not in at)))
+    for sp in {json.dumps(v, sort_keys=True): v for v in at.values()}.values():
+        nodes = sorted(n for n, v in at.items() if json.dumps(v, sort_keys=True) == json.dumps(sp, sort_keys=True))
+        out.append(("foot_" + "_".join(n.lower() for n in nodes), sp, nodes))
+    return out
+
+
 def main():
     J = json.load(open(T2.FIELD))
     pk = J["pick"]
@@ -129,17 +143,16 @@ def main():
     os.makedirs(os.path.join(PRINT, "pics"), exist_ok=True); os.makedirs(os.path.join(COUP, "pics"), exist_ok=True)
     res = dict(source="duet/overseer/tpu2_build.py (TPU2 field, 5 Dec)", pick=pk["id"], parts={}, rings={})
     # the pick's print files (V2 with TPU2=pick)
-    for role, key, nm in (("B", "feet", "foot"), ("T", "tops", "top")):
-        sp = pk["parts"].get(key)
-        if not sp:
-            continue
-        sp = dict(clean(sp), role=role)
+    for nm, sp0, nodes in foot_sets(pk["parts"]):
+        sp = dict(clean(sp0), role="B")
         res["parts"][nm] = export(sp, os.path.join(PRINT, f"overseer_v2_{nm}_tpu2"),
-                                  [f"Overseer V2 {nm}, TPU2 pick {pk['id']}: {pk['label']}", "TPU 95A, 1 wall, honeycomb"],
+                                  [f"Overseer V2 {nm.replace('_', ' ')}, TPU2 pick {pk['id']}", "TPU 95A, 1 wall, honeycomb"],
                                   os.path.join(PRINT, "pics"))
+        res["parts"][nm]["nodes"] = nodes
         if sp.get("r_face"):
             res["parts"][nm]["seat_block"] = seat_block(sp, os.path.join(PRINT, f"overseer_v2_{nm}_tpu2_seat_coupon_pctg"))
-        res["rings"][role] = T2.ring_entry(clean(sp), role)
+        if nm == "foot":
+            res["rings"]["B"] = T2.ring_entry(clean(sp0), "B")
     res["stance"] = stance(pk["parts"])
     json.dump(res, open(os.path.join(PRINT, "results.json"), "w"), indent=1, default=float)
     # the rings go into the field file so v2.py's hook reads them without recomputing
@@ -150,19 +163,16 @@ def main():
     todo = [("pick", pk["id"], pk["parts"])]
     for r in J["runners_up"]:
         sp_r = rows[r["id"]]["spec"]
-        if sp_r.get("feet") or sp_r.get("tops"):
+        if sp_r.get("feet"):
             todo.append(("runner-up", r["id"], sp_r))
             break
     for kind, cid, parts in todo:
-        for role, key, nm in (("B", "feet", "foot"), ("T", "tops", "top")):
-            sp = parts.get(key)
-            if not sp:
-                continue
-            sp = dict(clean(sp), role=role)
-            stem = os.path.join(COUP, f"overseer_{nm}_{cid.lower()}_{slug(rows[cid]['label'])[:40]}")
-            e = export(sp, stem, [f"Overseer V2 {nm} coupon, {kind} {cid}: {rows[cid]['label']}", "TPU 95A, 1 wall"],
+        for nm, sp0, nodes in foot_sets(parts):
+            sp = dict(clean(sp0), role="B")
+            stem = os.path.join(COUP, f"overseer_{nm}_{cid.lower()}")
+            e = export(sp, stem, [f"Overseer V2 {nm.replace('_', ' ')} coupon, {kind} {cid}", "TPU 95A, 1 wall"],
                        os.path.join(COUP, "pics"))
-            e.update(kind=kind, id=cid, label=rows[cid]["label"], role=nm)
+            e.update(kind=kind, id=cid, label=rows[cid]["label"], role=nm, nodes=nodes)
             if sp.get("r_face"):
                 e["seat_block"] = seat_block(sp, stem + "_seat_coupon_pctg")
             cres["coupons"].append(e)

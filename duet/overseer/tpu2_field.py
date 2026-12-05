@@ -258,9 +258,14 @@ def drop_one(M, D, c, h, caps):
                 feet=feet_peaks(M, D, H), members=top, watch=w, iso=SMF.iso_sum(M, H), clr_min_mm=SMF.clr_min(H)), D
 
 
-def screen_one(cid, log=print):
+WIDE = 1.2                                  # a bracket wider than this (hi / lo height) gets a drop inside it
+
+
+def screen_one(cid, log=print, resume=False):
+    """the screen; resume=True reloads the saved result, keeps its drops and walls, and refines the wide brackets"""
     import soft_mount as SM, landing_model as LM, soft_mount_field as SMF
     c = by_id(cid)
+    prev = json.load(open(os.path.join(OUT, "screen", f"{cid}.json"))) if resume else None
     t0 = time.time()
     d, info = frame_data(c)
     M = SM.model_of(d, DRONE)
@@ -270,6 +275,11 @@ def screen_one(cid, log=print):
     rows = []
     D = None
     for cs in select(M):
+        if prev is not None:
+            r = dict(next(x for x in prev["cases"] if x["case"] == cs["name"][:40]))
+            r["runs"] = [tuple(x) for x in r["runs"]]; r.pop("done", None)
+            rows.append((cs, r))
+            continue
         r, D = drop_one(M, D, cs, H0, caps)
         r["case"] = cs["name"][:40]; r["runs"] = [(H0, r["u"])]
         r["h_est"] = round(H0 / max(r["u"], 1e-3) ** 2, 1)
@@ -281,11 +291,25 @@ def screen_one(cid, log=print):
     def est(r):
         return r.get("h_cm", r["h_est"])
 
+    def bracket(r):
+        pts = sorted(r["runs"])
+        lo = [a for a, b in pts if b < 1.0]; hi = [a for a, b in pts if b >= 1.0]
+        return (max(lo), min(hi)) if lo and hi and max(lo) < min(hi) else None
+
+    def wide(r):
+        b = bracket(r)
+        return b is not None and b[1] / b[0] > WIDE and len(r["runs"]) < 6
+
     def ladder(cs, r):
         pts = sorted(r["runs"])
         u_hi = [b for a, b in pts if b >= 1.0]; u_lo = [(a, b) for a, b in pts if b < 1.0]
         if u_hi and u_lo:
-            h_next = None                                      # bracketed: interpolate
+            h_next = None                                      # bracketed: interpolate, and drop inside a wide bracket
+            if wide(r):
+                lo, hi = bracket(r)
+                ul = dict(pts)[lo]; uh = dict(pts)[hi]
+                hx = (math.sqrt(lo) + (1.0 - ul) / max(uh - ul, 1e-6) * (math.sqrt(hi) - math.sqrt(lo))) ** 2
+                h_next = float(np.clip(hx, 1.06 * lo, hi / 1.06))
         else:
             a, b = max(pts) if not u_hi else min(pts)
             h_next = float(np.clip(a / max(b, 1e-3) ** 2, 0.4 * H0, 4.0 * H0))
@@ -298,7 +322,7 @@ def screen_one(cid, log=print):
             h_next = None                                      # at the ladder's cap: no new height to try
         r["done"] = h_next is None
         if h_next is not None:
-            r2, _ = drop_one(M, Dh[0], cs, h_next, caps)
+            r2, Dh[0] = drop_one(M, Dh[0], cs, h_next, caps)
             r["runs"].append((round(h_next, 2), r2["u"]))
             r["second"] = r2
             log(f"  {cs['name'][:30]:30s} {h_next:.1f} cm u {r2['u']:.3f} {r2['check']} {r2['where']} [{time.time() - t0:.0f} s]",
@@ -313,7 +337,7 @@ def screen_one(cid, log=print):
     for _ in range(12):
         m = min(est(r) for _, r in rows)
         todo = [(cs, r) for cs, r in rows if est(r) <= 1.3 * m and not r.get("done") and
-                ("h_cm" not in r or (len(r["runs"]) < 4 and r["flag"] and
+                ("h_cm" not in r or (not r["flag"] and wide(r)) or (len(r["runs"]) < 4 and r["flag"] and
                                      abs(est(r) - min(r["runs"], key=lambda q: abs(q[0] - est(r)))[0]) > 0.1 * est(r)))]
         if not todo:
             break
@@ -323,9 +347,12 @@ def screen_one(cid, log=print):
             r["h_cm"], r["flag"] = r["h_est"], "1 drop"
     for cs, r in rows:
         log(f"  {cs['name'][:30]:30s} -> {r['h_cm']:.1f} cm {r['flag']} runs {r['runs']}", flush=True)
-    wl = SMF.walls(M, DRONE, V_WALL)
-    for w in wl:
-        w["v_safe"] = round(V_WALL / max(w["u"], 1e-3), 2)
+    if prev is not None:
+        wl = prev["walls"]
+    else:
+        wl = SMF.walls(M, DRONE, V_WALL)
+        for w in wl:
+            w["v_safe"] = round(V_WALL / max(w["u"], 1e-3), 2)
     log(f"  walls " + ", ".join(f"{w['dir']} u {w['u']:.3f} {w['where']}" for w in wl) + f" [{time.time() - t0:.0f} s]", flush=True)
     out = dict(id=cid, family=c["family"], label=c["label"], spec={k: v for k, v in c.items() if k not in ("id", "family", "label")},
                mass_g=round(float(M.total_mass), 1), cg=np.round(M.cg, 2).tolist(), info=info,
@@ -336,7 +363,9 @@ def screen_one(cid, log=print):
                v_side=min(w["v_safe"] for w in wl), s=round(time.time() - t0),
                rss_mb=round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024), tag="F (grams E)")
     if c.get("iso"):
-        out["vib"] = SMF.vib(M, DRONE)
+        out["vib"] = prev["vib"] if prev is not None and prev.get("vib") else SMF.vib(M, DRONE)
+    if prev is not None:
+        out["s"] = prev.get("s", 0) + out["s"]; out["refined"] = True
     os.makedirs(os.path.join(OUT, "screen"), exist_ok=True)
     json.dump(out, open(os.path.join(OUT, "screen", f"{cid}.json"), "w"), indent=1, default=float)
     log(f"=> {cid} land {out['h_land']} cm ({out['worst_case']}), flat {out['h_flat']}, side {out['v_side']} m/s, "
@@ -435,16 +464,18 @@ if __name__ == "__main__":
         laws()
     elif cmd == "screen1":
         screen_one(sys.argv[2])
+    elif cmd == "refine1":
+        screen_one(sys.argv[2], resume=True)
     elif cmd == "final1":
         final_one(sys.argv[2])
-    elif cmd in ("screen", "final"):
+    elif cmd in ("screen", "final", "refine"):
         a = sys.argv[2:]
         jobs = int(a[a.index("--jobs") + 1]) if "--jobs" in a else 3
         ids = [x for x in a if not x.startswith("--") and not x.isdigit()]
         if not ids:
             done = set(f[:-5] for f in os.listdir(os.path.join(OUT, "screen"))) if os.path.isdir(os.path.join(OUT, "screen")) else set()
             ids = [c["id"] for c in field() + combos() if c["id"] not in done]
-        drive(cmd, ids, jobs, PEAK_RSS_GB if cmd == "screen" else 1.0)
+        drive(cmd, ids, jobs, 1.0 if cmd == "final" else PEAK_RSS_GB)
     elif cmd == "collect":
         from duet.overseer import tpu2_collect as TC
         TC.collect()
