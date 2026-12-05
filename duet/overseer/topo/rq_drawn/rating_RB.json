@@ -1,0 +1,213 @@
+{
+ "setup": "duet/overseer/topo/rq_drawn/RB",
+ "mesh": "duet/overseer/topo/rq_drawn/RB/orig.stl",
+ "h": 1.2,
+ "cases": 29,
+ "families": {
+  "land30": {
+   "index": 1.044,
+   "case": "land30 tilt 15 az 0 on XB7 (49.3 g)",
+   "limit": 0.5,
+   "n": 17,
+   "pass": false
+  },
+  "hit": {
+   "index": 0.56,
+   "case": "hit -z 1.5 m/s (47.4 g)",
+   "limit": 1.0,
+   "n": 6,
+   "pass": true
+  },
+  "hand": {
+   "index": 0.124,
+   "case": "hand 50 N on RB +z",
+   "limit": 1.0,
+   "n": 6,
+   "pass": true
+  }
+ },
+ "sockets": [
+  {
+   "socket": "sock RB-T3",
+   "pull_N": 228.4,
+   "bonded_mm": 9.0,
+   "need_mm": 4.44,
+   "ratio": 0.494,
+   "ok": true
+  },
+  {
+   "socket": "sock RB-T4",
+   "pull_N": 228.4,
+   "bonded_mm": 9.0,
+   "need_mm": 4.44,
+   "ratio": 0.494,
+   "ok": true
+  },
+  {
+   "socket": "sock RB-RC",
+   "pull_N": 49.8,
+   "bonded_mm": 9.0,
+   "need_mm": 0.97,
+   "ratio": 0.108,
+   "ok": true
+  },
+  {
+   "socket": "sock RB-CMB",
+   "pull_N": 52.3,
+   "bonded_mm": 15.0,
+   "need_mm": 1.02,
+   "ratio": 0.068,
+   "ok": true
+  }
+ ],
+ "strength_fail": null,
+ "passes": false,
+ "s": 9.3,
+ "rows": [
+  {
+   "case": "land30 tilt 15 az 0 on XB7 (49.3 g)",
+   "inlayer": 0.878,
+   "across": 2.089
+  },
+  {
+   "case": "land30 tilt 30 az 0 on XB7 (59.0 g)",
+   "inlayer": 0.807,
+   "across": 1.913
+  },
+  {
+   "case": "land30 tilt 0 (62.2 g)",
+   "inlayer": 0.827,
+   "across": 1.981
+  },
+  {
+   "case": "land30 tilt 15 az 180 on XB3 (42.6 g)",
+   "inlayer": 0.385,
+   "across": 0.921
+  },
+  {
+   "case": "land30 tilt 30 az 180 on XB3 (56.2 g)",
+   "inlayer": 0.282,
+   "across": 0.404
+  },
+  {
+   "case": "land30 tilt 15 az 225 on XB4 (27.0 g)",
+   "inlayer": 0.233,
+   "across": 0.291
+  },
+  {
+   "case": "land30 tilt 15 az 315 on XB6 (40.7 g)",
+   "inlayer": 0.618,
+   "across": 1.503
+  },
+  {
+   "case": "land30 tilt 15 az 45 on XB0 (40.7 g)",
+   "inlayer": 0.667,
+   "across": 1.588
+  },
+  {
+   "case": "land30 tilt 15 az 270 on XB5 (27.3 g)",
+   "inlayer": 0.223,
+   "across": 0.164
+  },
+  {
+   "case": "land30 tilt 15 az 90 on XB1 (27.2 g)",
+   "inlayer": 0.214,
+   "across": 0.133
+  },
+  {
+   "case": "land30 tilt 30 az 270 on XB5 (32.1 g)",
+   "inlayer": 0.195,
+   "across": 0.095
+  },
+  {
+   "case": "land30 tilt 30 az 90 on XB1 (32.0 g)",
+   "inlayer": 0.183,
+   "across": 0.073
+  },
+  {
+   "case": "land30 tilt 30 az 135 on XB2 (2.8 g)",
+   "inlayer": 0.342,
+   "across": 0.762
+  },
+  {
+   "case": "land30 tilt 30 az 225 on XB4 (2.8 g)",
+   "inlayer": 0.367,
+   "across": 0.721
+  },
+  {
+   "case": "land30 tilt 30 az 45 on XB0 (38.8 g)",
+   "inlayer": 0.753,
+   "across": 1.807
+  },
+  {
+   "case": "land30 tilt 30 az 315 on XB6 (38.8 g)",
+   "inlayer": 0.685,
+   "across": 1.641
+  },
+  {
+   "case": "land30 tilt 15 az 135 on XB2 (28.7 g)",
+   "inlayer": 0.283,
+   "across": 0.574
+  },
+  {
+   "case": "hit -z 1.5 m/s (47.4 g)",
+   "inlayer": 0.243,
+   "across": 0.56
+  },
+  {
+   "case": "hit +z 1.5 m/s (26.6 g)",
+   "inlayer": 0.143,
+   "across": 0.155
+  },
+  {
+   "case": "hand 50 N on RB +z",
+   "inlayer": 0.063,
+   "across": 0.124
+  },
+  {
+   "case": "hand 50 N on RB -z",
+   "inlayer": 0.063,
+   "across": 0.06
+  },
+  {
+   "case": "hit -y 1.5 m/s (19.9 g)",
+   "inlayer": 0.067,
+   "across": 0.021
+  },
+  {
+   "case": "hit +y 1.5 m/s (19.9 g)",
+   "inlayer": 0.058,
+   "across": 0.019
+  },
+  {
+   "case": "hand 50 N on RB +x",
+   "inlayer": 0.052,
+   "across": 0.02
+  },
+  {
+   "case": "hand 50 N on RB -x",
+   "inlayer": 0.052,
+   "across": 0.025
+  },
+  {
+   "case": "hit -x 1.5 m/s (27.1 g)",
+   "inlayer": 0.102,
+   "across": 0.126
+  },
+  {
+   "case": "hand 50 N on RB +y",
+   "inlayer": 0.025,
+   "across": 0.007
+  },
+  {
+   "case": "hand 50 N on RB -y",
+   "inlayer": 0.025,
+   "across": 0.01
+  },
+  {
+   "case": "hit +x 1.5 m/s (11.6 g)",
+   "inlayer": 0.019,
+   "across": 0.028
+  }
+ ]
+}
