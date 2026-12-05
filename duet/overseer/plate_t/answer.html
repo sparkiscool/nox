@@ -1,0 +1,119 @@
+<title>Motor plate answer</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: an engineering answer to "should the plate be thicker"
+   IDEA a datasheet page: section cuts to scale, a frequency strip, the arm drawn
+   PICTURE the four plates cut to true thickness, then a shake-frequency strip with the blade-pass band
+   COLOUR white ground, black ink, cobalt strip, red for the band, green for the fix
+   TYPE Space Grotesk 600 titles + Inter text
+   LAYOUT laptop: cobalt title strip, plates left and strip right, arm fix full width below; phone: stacked */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0a0d18);--ink:light-dark(#0b0d12,#e9ecf5);--mut:light-dark(#5b6170,#9aa2b8);--zone:light-dark(#eef2ff,#141a2e);--blue:light-dark(#1240e0,#5b7cff);--red:light-dark(#e4002b,#ff5470);--grn:light-dark(#0a8f4e,#3ed68a);--rule:light-dark(#d5dae6,#28304a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;margin:0;overflow-x:clip}
+.band{padding-block:clamp(22px,3.5vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.strip{background:var(--blue);color:#fff;padding-block:22px}
+h1{font:600 clamp(28px,4.2vw,44px)/1.05 "Space Grotesk",sans-serif;letter-spacing:-.02em;margin:0}
+.strip p{margin:.4em 0 0;font-size:17px;opacity:.92}
+h2{font:600 22px/1.15 "Space Grotesk",sans-serif;margin:0 0 4px}
+.sub{color:var(--mut);margin:0 0 14px;font-size:15px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(18px,3vw,40px);max-width:1240px}
+.panel{background:var(--zone);border:1px solid var(--rule);border-radius:6px;padding:18px}
+.fig{position:relative;min-height:260px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.tall{min-height:300px}
+svg text{font:14px Inter,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--zone);stroke-width:4px}
+svg .m{fill:var(--mut)}
+svg .b{font-weight:600}
+.wrap{max-width:1240px}
+@media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}}
+</style>
+
+<div class="band strip">
+  <div class="wrap">
+    <h1>Keep the motor plate at 3 mm</h1>
+    <p>A thicker plate adds grams and calms nothing. The shake that matters is in the front arms.</p>
+  </div>
+</div>
+
+<div class="band">
+  <div class="grid">
+    <div class="panel">
+      <h2>Four plates, cut to true thickness</h2>
+      <p class="sub">Every one passes. Extra grams are for all four plates.</p>
+      <div class="fig" id="plates"></div>
+    </div>
+    <div class="panel">
+      <h2>What shakes, and at what speed</h2>
+      <p class="sub">Red band: blade hits at hover. A part shaking there gets pumped.</p>
+      <div class="fig" id="freq"></div>
+    </div>
+  </div>
+</div>
+
+<div class="band" style="padding-top:0">
+  <div class="panel wrap">
+    <h2>The fix I'm taking: a 6 mm tube on the front arms' lower rod</h2>
+    <p class="sub">Front pods 1 and 4 only. About 7 g. It moves their shake out of the red band.</p>
+    <div class="fig tall" id="arm"></div>
+  </div>
+</div>
+
+<script>
+{
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const plates=[{t:3,g:"+0 g",keep:true},{t:4,g:"+4 g"},{t:5,g:"+13 g"},{t:6,g:"+19 g"}];
+const P=document.getElementById("plates");
+const drawP=()=>{const W=P.clientWidth,H=P.clientHeight;const L=Math.min(W*0.55,260),x0=16,row=(H-20)/4,k=row*0.09;
+ P.innerHTML=`<svg>${plates.map((p,i)=>{const y=14+i*row,h=p.t*k*3.2,c=p.keep?"var(--blue)":"var(--mut)";
+  return `<rect x="${x0}" y="${y+row/2-h/2}" width="${L}" height="${h}" rx="1.5" fill="${c}" opacity="${p.keep?1:.55}"/>
+  <text x="${x0+L+14}" y="${y+row/2-2}" class="b">${p.t} mm</text>
+  <text x="${x0+L+14}" y="${y+row/2+17}" class="m">${p.keep?"keep":p.g}</text>`}).join("")}</svg>`};
+const F=document.getElementById("freq");
+const drawF=()=>{const W=F.clientWidth,H=F.clientHeight,ml=12,mr=12,lo=Math.log(30),hi=Math.log(2000);
+ const X=f=>ml+(Math.log(f)-lo)/(hi-lo)*(W-ml-mr),ax=H-40;
+ const pts=[{f:50,l:"rear pods",y:.25},{f:224,l:"front pods",y:.25,hot:true},{f:1055,l:"plate, 3 mm",y:.25},{f:1573,l:"plate, 6 mm",y:.55}];
+ const ticks=[50,100,200,500,1000,2000];
+ F.innerHTML=`<svg>
+ <rect x="${X(110)}" y="18" width="${X(337)-X(110)}" height="${ax-18}" fill="var(--red)" opacity=".1"/>
+ <rect x="${X(205)}" y="18" width="${X(250)-X(205)}" height="${ax-18}" fill="var(--red)" opacity=".35"/>
+ <text x="${X(110)+4}" y="${ax-8}" class="m">rotor speeds</text>
+ <line x1="${ml}" x2="${W-mr}" y1="${ax}" y2="${ax}" stroke="var(--ink)"/>
+ ${ticks.map(t=>`<line x1="${X(t)}" x2="${X(t)}" y1="${ax}" y2="${ax+5}" stroke="var(--ink)"/><text x="${X(t)}" y="${ax+22}" text-anchor="middle" class="m">${t>=1000?t/1000+"k":t}</text>`).join("")}
+ <text x="${W-mr}" y="${ax+38}" text-anchor="end" class="m">Hz</text>
+ ${pts.map(p=>{const x=X(p.f),y=18+(ax-18)*p.y;const c=p.hot?"var(--red)":"var(--ink)";const anc=x>W*0.75?"end":"middle";
+  return `<line x1="${x}" x2="${x}" y1="${y+10}" y2="${ax}" stroke="${c}" stroke-dasharray="3 3"/><circle cx="${x}" cy="${y}" r="8" fill="${c}"/><text x="${x}" y="${y-14}" text-anchor="${anc}" class="b">${p.l}</text>`}).join("")}
+ </svg>`};
+const A=document.getElementById("arm");
+const drawA=()=>{const W=A.clientWidth,H=A.clientHeight,narrow=W<620;
+ const sw=narrow?W:W*0.56,cy=H*0.5;
+ const core={x:12,y:cy-55,w:sw*0.22,h:110},pod={x:sw*0.80,y:cy-26,w:sw*0.13,h:52};
+ const ux1=core.x+core.w,uy1=core.y+18,lx1=core.x+core.w,ly1=core.y+core.h-14,px=pod.x,pyU=pod.y+8,pyL=pod.y+pod.h-8;
+ const fx0=narrow?0:sw+30,fw=narrow?0:W-fx0-12;
+ const lo=180,hi=300,X=f=>fx0+(f-lo)/(hi-lo)*fw,fy=H-60;
+ const opts=[{f:224,l:"today",c:"var(--red)",y:.22},{f:259,l:"6 mm tube",c:"var(--grn)",y:.22},{f:274,l:"8 mm tube",c:"var(--mut)",y:.52}];
+ A.innerHTML=`<svg>
+ <rect x="${core.x}" y="${core.y}" width="${core.w}" height="${core.h}" rx="6" fill="var(--mut)" opacity=".35"/>
+ <text x="${core.x+core.w/2}" y="${cy+5}" text-anchor="middle" class="b">core</text>
+ <line x1="${ux1}" y1="${uy1}" x2="${px}" y2="${pyU}" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/>
+ <line x1="${lx1}" y1="${ly1}" x2="${px}" y2="${pyL}" stroke="var(--grn)" stroke-width="10" stroke-linecap="round"/>
+ <rect x="${pod.x}" y="${pod.y}" width="${pod.w}" height="${pod.h}" rx="8" fill="var(--blue)"/>
+ <rect x="${pod.x+pod.w*0.12}" y="${pod.y-14}" width="${pod.w*0.76}" height="14" rx="3" fill="var(--ink)" opacity=".75"/>
+ <line x1="${pod.x+pod.w/2-sw*0.16}" x2="${pod.x+pod.w/2+sw*0.06}" y1="${pod.y-22}" y2="${pod.y-22}" stroke="var(--mut)" stroke-width="3"/>
+ <text x="${pod.x+pod.w/2}" y="${pod.y+pod.h+22}" text-anchor="middle" class="b">pod 1</text>
+ <text x="${(ux1+px)/2}" y="${(uy1+pyU)/2-12}" text-anchor="middle" class="m">upper arm, as is</text>
+ <text x="${(lx1+px)/2}" y="${(ly1+pyL)/2+28}" text-anchor="middle" class="b">lower rod: 3 mm rod → 6 mm tube</text>
+ ${narrow?"":`
+ <rect x="${X(205)}" y="20" width="${X(250)-X(205)}" height="${fy-20}" fill="var(--red)" opacity=".3"/>
+ <text x="${X(227.5)}" y="${fy-8}" text-anchor="middle" class="m">hover band</text>
+ <line x1="${fx0}" x2="${fx0+fw}" y1="${fy}" y2="${fy}" stroke="var(--ink)"/>
+ ${[180,200,220,240,260,280,300].map(t=>`<text x="${X(t)}" y="${fy+20}" text-anchor="middle" class="m">${t}</text>`).join("")}
+ <text x="${fx0+fw}" y="${fy+38}" text-anchor="end" class="m">Hz, front pods</text>
+ ${opts.map(o=>{const x=X(o.f),y=20+(fy-20)*o.y;return `<line x1="${x}" x2="${x}" y1="${y+10}" y2="${fy}" stroke="${o.c}" stroke-dasharray="3 3"/><circle cx="${x}" cy="${y}" r="9" fill="${o.c}"/><text x="${x}" y="${y-15}" text-anchor="middle" class="b">${o.l}</text>`}).join("")}
+ <text x="${X(274)}" y="${20+(fy-20)*.52+30}" text-anchor="middle" class="m">needs your OK</text>`}
+ </svg>`};
+const all=()=>{drawP();drawF();drawA()};
+const ro=new ResizeObserver(all);[P,F,A].forEach(e=>ro.observe(e));
+}
+</script>
