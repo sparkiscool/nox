@@ -89,7 +89,7 @@ def last_json(txt):
         return None
 
 
-def post(part, pas, d, work, s):
+def post(part, pas, d, work, s, h_check=None):
     S_ = os.path.join("duet/overseer/topo", pas, part)
     row = dict(node=part, run=os.path.basename(d), mass_g=s.get("mass_topo_g"), drawn_g=s.get("mass_drawn_g"),
                worst_drawn=s.get("worst_drawn"), worst_topo=s.get("worst_topo"), accepted=s.get("accepted"))
@@ -113,7 +113,8 @@ def post(part, pas, d, work, s):
         row.setdefault("solid_lines", {})[k] = line[:400]
     # the requirement on every case
     rj = os.path.join(d, "req_check.json")
-    rc, txt = run([sys.executable, "duet/tools/node_req_check.py", S_, "--drone", drone, "--out", rj])
+    rc, txt = run([sys.executable, "duet/tools/node_req_check.py", S_, "--drone", drone, "--out", rj] +
+                  (["--h", h_check] if h_check else []))
     rq = json.load(open(os.path.join(ROOT, rj))) if os.path.exists(os.path.join(ROOT, rj)) else {}
     row["req"] = {f: x.get("index") for f, x in (rq.get("families") or {}).items()}
     row["req_pass"] = bool(rq.get("passes"))
@@ -185,6 +186,12 @@ def main():
     if a.layout and not pas.endswith("_" + a.layout):
         raise SystemExit(f"pass {pas} is not on layout {a.layout}")
     tag = ("a" if a.all_cases else "q") + f"{int(round(a.scale * 100))}"
+    # a finer grid than the check's (h-scale under 1; nodes9, 5 Dec: T2's drawn node reads 0.78 / 2.71 / 3.18 at h 1.4 / 1.2 / 1.0,
+    # thin skins in bending under-read on a coarse grid): its own folder <pass>_a<scale>h<h-scale x 100>, and the requirement checked
+    # on the run's grid (post)
+    fine = a.h_scale < 0.999
+    if fine:
+        tag += f"h{int(round(a.h_scale * 100))}"
     d = os.path.join("duet/overseer/topo_runs", part, f"{pas}_{tag}")
     work = os.path.join(ROOT, "duet/gh_runs/work", f"{part}_{pas}_{tag}")
     os.makedirs(d, exist_ok=True); os.makedirs(work, exist_ok=True)
@@ -227,7 +234,7 @@ def main():
     s = json.load(open(sm)) if os.path.exists(sm) else {}
     say(f"run: mass {s.get('mass_drawn_g')} -> {s.get('mass_topo_g')} g, worst {s.get('worst_drawn')} -> {s.get('worst_topo')}, "
         f"accepted {s.get('accepted')}")
-    row = post(part, pas, d, work, s)
+    row = post(part, pas, d, work, s, h_check=h if fine else None)
     row.update(h=h, gen_cm3=g, scale=a.scale, layout=a.layout or None, run_cases=len(js["cases"]), job_s=round(time.time() - T0))
     json.dump(row, open(os.path.join(d, "post.json"), "w"), indent=1, default=float)
     say("POST", json.dumps({k: row.get(k) for k in ("node", "run", "ok", "mass_g", "drawn_g", "req", "req_pass", "solid", "fields_grown_mm3",

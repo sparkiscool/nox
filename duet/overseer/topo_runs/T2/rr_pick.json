@@ -1,16 +1,16 @@
 {
  "variant": "drawn_Bx.cf.L_T7_T0",
  "setup": "rq_drawn_Bx.cf.L_T7_T0",
- "why": "PCTG-CF with T7-T0 22.5 (v2): drawn 2.115 (T1-T2's middle, across). Grown x 0.6 / 0.8 / 1.0 on the v2 frame (one mesh, 5.05 g) pass every case (handling 0.881, landing 0.101, hit 0.098) and the print file's gate and wall, but the x-mirror (T5's print file) reads 2 plain bodies: a 2-voxel island at a feather edge of the grown body; x 1.6 1.307 and thin walls. RC-T2 22.5 deep at both ends: drawn T2 passes (0.832) but RC's drawn reads 1.68 and its grown x 2.5 fails the 2.0 wall, and T2's grown runs lose 13.5 mm3 in export. On nodes7 (run 47527870439): T2 and T5 printed each other face down, x 1.1 / 1.2 / 1.4, and its 3 mm sockets 15 deep (x 1.0 / 1.3), all on the v2 frame",
- "caption": "Overseer T2: fails, on nodes7",
+ "why": "PCTG-CF with T7-T0 22.5 (v2). The requirement check is not settled on T2's grid: the drawn node reads handling 0.779 at the run setup's h 1.4 but 2.712 at h 1.2 and 3.178 at h 1.0 (T1-T2's middle +z, across the layers), so it does not pass drawn; the grown x 1.0 (0.879 at h 1.4, mirror's gate) reads 2.288 at h 1.2. nodes8 (run 47530114745): none passes at h 1.4 either: printed +x down 1.060, +y 1.087, -y 1.206, -x 1.596, +z 1.937 (the side faces also drop the drone's landing v1 to 0 by T2-T3 across the layers), x 1.1 / 1.2 / 1.4 1.93 / 1.91 / 1.80, sockets 15 deep 1.89 / 1.31 (drawn 2.718 at h 1.2). On nodes9 (run 47535617007): run and checked at h 1.0, x 1.0 / 1.6 / 2.5 / 4.0, z down, the v2 frame",
+ "caption": "Overseer T2: fails, on nodes9 (h 1.0)",
  "runs": [
   [
-   "rq_full26_nd_Bx.cf.L_T7_T0_a100",
-   "grown x 1.0, v2 frame (0.879, the mirror's gate: a 2-voxel island)"
+   "rq_full26_nd_Bx.cf.L_T7_T0.p_T2_xp_a100",
+   "printed +x down (1.060; landing v1 0)"
   ],
   [
-   "rq_full26_nd_Bx.cf.L_T7_T0_a160",
-   "grown x 1.6, v2 frame (1.307, thin walls)"
+   "rq_full26_nd_Bx.cf.L_T7_T0.p_T2_yp_a100",
+   "printed +y down (1.087; landing v1 0)"
   ]
  ]
 }

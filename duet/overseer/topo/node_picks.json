@@ -286,8 +286,24 @@
    "drawn_g": 4.89,
    "families_best": null,
    "commit": "82c58a3e",
-   "why": "PCTG-CF with T7-T0 22.5 (v2): drawn 2.115 (T1-T2's middle, across). Grown x 0.6 / 0.8 / 1.0 on the v2 frame (one mesh, 5.05 g) pass every case (handling 0.881, landing 0.101, hit 0.098) and the print file's gate and wall, but the x-mirror (T5's print file) reads 2 plain bodies: a 2-voxel island at a feather edge of the grown body; x 1.6 1.307 and thin walls. RC-T2 22.5 deep at both ends: drawn T2 passes (0.832) but RC's drawn reads 1.68 and its grown x 2.5 fails the 2.0 wall, and T2's grown runs lose 13.5 mm3 in export. On nodes7 (run 47527870439): T2 and T5 printed each other face down, x 1.1 / 1.2 / 1.4, and its 3 mm sockets 15 deep (x 1.0 / 1.3), all on the v2 frame",
+   "why": "PCTG-CF with T7-T0 22.5 (v2). The requirement check is not settled on T2's grid: the drawn node reads handling 0.779 at the run setup's h 1.4 but 2.712 at h 1.2 and 3.178 at h 1.0 (T1-T2's middle +z, across the layers), so it does not pass drawn; the grown x 1.0 (0.879 at h 1.4, mirror's gate) reads 2.288 at h 1.2. nodes8 (run 47530114745): none passes at h 1.4 either: printed +x down 1.060, +y 1.087, -y 1.206, -x 1.596, +z 1.937 (the side faces also drop the drone's landing v1 to 0 by T2-T3 across the layers), x 1.1 / 1.2 / 1.4 1.93 / 1.91 / 1.80, sockets 15 deep 1.89 / 1.31 (drawn 2.718 at h 1.2). On nodes9 (run 47535617007): run and checked at h 1.0, x 1.0 / 1.6 / 2.5 / 4.0, z down, the v2 frame",
    "tried": [
+    [
+     "rq_full26_nd_Bx.cf.L_T7_T0.p_T2_xp_a100",
+     "printed +x down (1.060; landing v1 0)"
+    ],
+    [
+     "rq_full26_nd_Bx.cf.L_T7_T0.p_T2_yp_a100",
+     "printed +y down (1.087; landing v1 0)"
+    ],
+    [
+     "rq_full26_nd_Bx.cf.L_T7_T0_a140",
+     "grown x 1.4 (1.802)"
+    ],
+    [
+     "rq_full26_nd_Bx.cf.L_T7_T0.d_T2_a130",
+     "sockets 15 deep, x 1.3 (1.314)"
+    ],
     [
      "rq_full26_nd_Bx.cf.L_T7_T0_a100",
      "grown x 1.0, v2 frame (0.879, the mirror's gate: a 2-voxel island)"
@@ -466,5 +482,8 @@
  "nodes4": "47514961577 (GitHub, 38 jobs: T0, T2, T3, B1, RB, RC on print direction x 6, PCTG-CF, the governing rods 22.5 deep at both ends and mixes, drawn with every node rated; grown x 1.0 / 1.6 on PCTG-CF and on the full mix); result: PCTG-CF on the failing nodes (v2 NODE_MAT) took B1 (drawn) and T3 (grown x 1.0)",
  "nodes5": "47519624293 (GitHub, 27 jobs: T0, T2 grown x 0.8 / 1.2 / 1.3 and with their governing rod 22.5 deep; RB x 1.3 / 2.0 / 2.5 and with RC-RB 22.5; RC on a hull room, y-down; drawn L_T7_T0, L_RC_T2, L_RC_RB, the three, RC's spokes as tubes); result: T0 (T7-T0 22.5 deep, in v2) and RB (grown x 1.3) pass; T2 and RC on nodes6",
  "nodes6": "47523715963 (GitHub, 16 jobs: RC grown x 1.0 / 1.6 / 2.5 with its room back, y-down, with RC-T2 22.5; T2 grown x 0.6 to 1.6 and with RC-T2 22.5; drawn RC-T2 22.5 on the v2 frame and an inner ring at 35 / 50 % rated with every node); result: RC passes grown x 2.5 on the v2 frame (no ring, no rod change); T2 grown x 0.6 to 1.0 passes every case but its mirror's gate (a 2-voxel island), on nodes7",
- "nodes7": "47527870439 (GitHub, 10 jobs, T2 only, all on the v2 frame: printed +x / -x / +y / -y / +z down x 1.0, grown x 1.1 / 1.2 / 1.4, its 3 mm sockets 15 deep x 1.0 / 1.3)"
+ "nodes7": "47527870439 (GitHub, 10 jobs, T2 only, all on the v2 frame: printed +x / -x / +y / -y / +z down x 1.0, grown x 1.1 / 1.2 / 1.4, its 3 mm sockets 15 deep x 1.0 / 1.3); stopped in setup on all 10 (node_room's socket_interfaces took 3 arguments, topo_prep passes 4)",
+ "nodes8": "47530114745 (GitHub, the coordinator's rerun of nodes7 after the node_room fix, 10 jobs); result: none passes, best printed +x down 1.060 at h 1.4; the drawn node's 0.779 at h 1.4 is the grid's: 2.712 at h 1.2, 3.178 at h 1.0",
+ "nodes9": "47535617007 (GitHub, 4 jobs, T2 only: grown x 1.0 / 1.6 / 2.5 / 4.0 at h 1.0, node_job --h-scale 0.7143, the requirement checked on the run's grid; z down, the v2 frame)",
+ "grid_note": "5 Dec (nodes8 read): picks rated at their setup's grid under-read where a thin skin bends. At about 15 % finer: T0's pick 0.710 (h 1.4) -> 1.086 (h 1.2), T3's 0.853 (h 1.6) -> 1.049 (h 1.35), both past 1; RC's 0.652 (h 1.3) -> 0.895 (h 1.1), still passing. The parts' picks are rated at h 1.0 (pass5 picks.json)"
 }
