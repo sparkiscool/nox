@@ -1,16 +1,16 @@
 {
- "variant": "drawn_Bx.t0e",
- "setup": "rq_drawn_Bx.t0e",
- "why": "no T7-T0 fix passed (nodes3, every case): 13.5 deep drawn 1.578, grown 1.29; 22.5 deep drawn 1.607, grown 1.16; a 6 x 4 tube drawn 1.332 but the drone's landing v1 falls to 28.7 cm; a middle node FT: T0 grown 1.047 (print wall fails), FT 1.60 to 1.84. The worst moves between T7-T0's and RC-T0's middles: the node's own strength, not one rod. On nodes4",
- "caption": "Overseer T0: fails",
+ "variant": "full26_nd_Bx",
+ "setup": "rq_drawn_Bx.cf",
+ "why": "PCTG-CF: drawn 1.011 at T7-T0's middle (in-layer); grown x 1.0 0.883 but a 1.1 mm3 island at the 2.0 wall and the mirror's gate; x 1.6 1.162; with T7-T0 22.5 deep (and the ring) drawn 0.978. Print direction: no (best z-down). nodes3: no rod fix in PCTG. On nodes5 (run 47519624293): grown x 0.8 / 1.2 / 1.3, and with T7-T0 22.5 deep",
+ "caption": "Overseer T0: fails, on nodes5",
  "runs": [
   [
-   "rq_full26_nd_Bx.t0e_a100",
-   "T7-T0 22.5 deep, grown (1.16)"
+   "rq_full26_nd_Bx.cf_a100",
+   "grown x 1.0, PCTG-CF (0.883, wall)"
   ],
   [
-   "rq_full26_nd_Bx.t0m_a100",
-   "middle node, grown (1.05, wall)"
+   "rq_full26_nd_Bx.cf_a160",
+   "grown x 1.6, PCTG-CF (1.162)"
   ]
  ]
 }

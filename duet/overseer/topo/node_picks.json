@@ -127,20 +127,30 @@
   },
   "B1": {
    "node": "B1",
-   "status": "FAIL",
-   "pick": null,
-   "setup": "rq_full26",
-   "drawn_g": 13.73,
-   "families_best": {
-    "landing": 0.524,
-    "hit": 0.151,
-    "hit_z": 0.041,
-    "handling": 1.03,
-    "thrust": 0.004
+   "status": "PASS",
+   "pick": "drawn",
+   "material": "pctg_cf",
+   "setup": "rq_drawn_Bx.cf",
+   "drawn_g": 14.53,
+   "pick_g": 14.53,
+   "families": {
+    "landing": 0.268,
+    "hit": 0.128,
+    "handling": 0.937,
+    "thrust": 0.003
    },
-   "commit": "b6edc27d",
-   "why": "every case at the check's grid: x 1.6 (14.20 g) handling 1.177 at B1-T2's middle (+z) and landing 0.899 (tilt 15 az 225 on XB4); x 2.5 (17.03 g) handling 1.030, landing 0.524 and the mirror fails the gate. The rod's socket moment again: a rod fix (B1-T2 deeper or 6 mm), not more growth On nodes4 (run 47514961577): print direction, PCTG-CF, 22.5 rods",
+   "pullout": 0.355,
+   "commit": "c6bad35f",
+   "why": "drawn in PCTG-CF (v2 NODE_MAT, with T0, T2, T3, RB, RC and the twins): every case passes (handling was 1.695 at T1-B1's middle in PCTG), gate and 2.0 wall on print and mirror, the drone's landing v1 39.6 cm; 14.53 g at 1.28 g/cm3 (13.96 in PCTG). Grown x 1.0 / 1.6 on PCTG-CF failed the mirror's gate or wall; grown with the ring and spoke rods 22.5 deep passes at 13.29 (PCTG's density) but costs the drone +39 g",
    "tried": [
+    [
+     "rq_full26_Bx.cf_a100",
+     "grown x 1.0, PCTG-CF (mirror gate)"
+    ],
+    [
+     "rq_full26_Bx.cf.L_T1_T2.L_T1_B1.L_B1_T2.L_T7_T0.L_RC_T0.L_RC_T2.L_RC_T3.L_RC_RB_a100",
+     "grown x 1.0, PCTG-CF, ring and spokes 22.5 (passes, +39 g drone)"
+    ],
     [
      "rq_full26_a250",
      "x 2.5 all cases (handling 1.03)"
@@ -229,8 +239,16 @@
     "hit_z": 0.13
    },
    "commit": "4b1dc74d",
-   "why": "no T7-T0 fix passed (nodes3, every case): 13.5 deep drawn 1.578, grown 1.29; 22.5 deep drawn 1.607, grown 1.16; a 6 x 4 tube drawn 1.332 but the drone's landing v1 falls to 28.7 cm; a middle node FT: T0 grown 1.047 (print wall fails), FT 1.60 to 1.84. The worst moves between T7-T0's and RC-T0's middles: the node's own strength, not one rod. On nodes4",
+   "why": "PCTG-CF: drawn 1.011 at T7-T0's middle (in-layer); grown x 1.0 0.883 but a 1.1 mm3 island at the 2.0 wall and the mirror's gate; x 1.6 1.162; with T7-T0 22.5 deep (and the ring) drawn 0.978. Print direction: no (best z-down). nodes3: no rod fix in PCTG. On nodes5 (run 47519624293): grown x 0.8 / 1.2 / 1.3, and with T7-T0 22.5 deep",
    "tried": [
+    [
+     "rq_full26_nd_Bx.cf_a100",
+     "grown x 1.0, PCTG-CF (0.883, wall)"
+    ],
+    [
+     "rq_full26_nd_Bx.cf_a160",
+     "grown x 1.6, PCTG-CF (1.162)"
+    ],
     [
      "rq_full26_nd_Bx.t0e_a100",
      "T7-T0 22.5 deep, grown (1.16)"
@@ -257,8 +275,12 @@
    "drawn_g": 4.89,
    "families_best": null,
    "commit": "82c58a3e",
-   "why": "T2's worst on the split is T1-T2's middle (3.83, across the layers), not RC-T2: RC-T2 22.5 deep at both ends brings it to 1.504 drawn (the best), 13.5 deep 3.46, a 6 x 4 tube 5.52 (it stiffens T2, more moment), a middle node R2 3.83 (R2 1.45); grown runs on them made no mesh, the tube's x 1.6 1.13 with landing 0.51. On nodes4",
+   "why": "PCTG-CF: drawn 2.115 (T1-T2's middle, across the layers); with RC-T2 and the other spokes 22.5 deep drawn 0.832 (passes; the spokes cost the drone +26.6 g); printed z-up 1.057; grown x 1.0 1.014 and the gate (3 bodies), x 1.6 lost 17 % in export. On nodes5 (run 47519624293): grown x 0.8 / 1.2 / 1.3, and with RC-T2 alone 22.5 deep (drawn and grown)",
    "tried": [
+    [
+     "rq_full26_nd_Bx.cf_a100",
+     "grown x 1.0, PCTG-CF (1.014, gate)"
+    ],
     [
      "rq_full26_nd_Bx.t2u_a160",
      "RC-T2 a 6 x 4 tube, grown (1.13)"
@@ -267,19 +289,30 @@
   },
   "T3": {
    "node": "T3",
-   "status": "FAIL",
-   "pick": null,
-   "setup": "rq_full26_nd",
-   "drawn_g": 5.9,
-   "families_best": {
-    "landing": 0.47,
-    "hit_z": 0.102,
-    "hit": 0.299,
-    "handling": 1.265
+   "status": "PASS",
+   "pick": "rq_full26_nd_Bx.cf_a100",
+   "material": "pctg_cf",
+   "setup": "rq_drawn_Bx.cf",
+   "drawn_g": 6.24,
+   "pick_g": 6.15,
+   "families": {
+    "landing": 0.363,
+    "hit": 0.221,
+    "handling": 0.853,
+    "thrust": 0.01
    },
-   "commit": "402cd4d2",
-   "why": "every case at the check's grid: handling 1.317 / 1.265 (x 1.0 / 1.6) at RC-T3's middle (+z), x 1.0 landing 0.603, x 1.6 the print fails the gate. As T2 on RC-T2: a rod fix on RC-T3, not more growth On nodes4 (run 47514961577): print direction, PCTG-CF, 22.5 rods",
+   "pullout": 0.506,
+   "commit": "fc0e9a53",
+   "why": "grown x 1.0 in PCTG-CF on every case: handling 0.853 (RC-T3's middle; drawn in PCTG-CF 1.194), landing 0.363, hit 0.221; gate and 2.0 wall on print and mirror, nothing grown in a field, landing v1 39.6 cm; 6.15 g at 1.28 (drawn 6.24). x 1.6 failed the mirror's gate",
    "tried": [
+    [
+     "rq_full26_nd_Bx.cf_a100",
+     "taken: grown x 1.0, PCTG-CF (0.853)"
+    ],
+    [
+     "rq_full26_nd_Bx.cf_a160",
+     "grown x 1.6, PCTG-CF (mirror gate)"
+    ],
     [
      "rq_full26_nd_a160",
      "x 1.6 all cases (handling 1.27)"
@@ -303,8 +336,12 @@
     "handling": 1.237
    },
    "commit": "91821393",
-   "why": "every case at the check's grid: x 2.5 (2.98 g) handling 1.237 at RC-RB's middle (+z); x 1.6 made no mesh. A rod fix on RC-RB, not more growth On nodes4 (run 47514961577): print direction, PCTG-CF, 22.5 rods",
+   "why": "PCTG-CF: drawn passes every case but fails the 2.0 wall (a 1.1 mm3 island, print and mirror); grown on PCTG-CF died in the engine's early check (nothing yet to rate: fixed); with the ring and spokes 22.5 deep grown x 1.0 3.86 g passes (+39 g drone). On nodes5 (run 47519624293): grown x 1.3 / 2.0 / 2.5 on PCTG-CF, and with RC-RB alone 22.5 deep",
    "tried": [
+    [
+     "rq_full26_Bx.cf.L_T1_T2.L_T1_B1.L_B1_T2.L_T7_T0.L_RC_T0.L_RC_T2.L_RC_T3.L_RC_RB_a100",
+     "grown x 1.0, PCTG-CF, ring and spokes 22.5 (passes)"
+    ],
     [
      "rq_full26_a250",
      "x 2.5 all cases (handling 1.24)"
@@ -355,7 +392,7 @@
    "drawn_g": null,
    "families_best": null,
    "commit": "9e306ee7",
-   "why": "owned here from 5 Dec. The parts worker's RC fails handling at RC-T2's middle, +z (1.536 relayed; their grown x 1.3, pass5_g130, reads 1.797 and its print file fails the gate, 3 bodies). Every RC spoke 22.5 deep at RC (e_RC) read 4.11 at RC-T0 / RC-T7: no. On nodes4 (run 47514961577): print direction, PCTG-CF, 22.5 rods",
+   "why": "PCTG-CF: drawn 2.085 at RC-T0 / RC-T7's middle -z (across the layers; in-layer 1.70), every nodes4 variant 1.74 to 2.09 (y-down 1.74, spokes 22.5 deep 2.07); grown: no design cells (full26's room has no cell joined to its support, sock RC-CTF). The parts worker's grown x 1.3 (PCTG) 1.797, gate. On nodes5 (run 47519624293): grown on a hull room (+ 6, + 10) x 1.0 to 2.5, printed y-down, and drawn with its eight spokes as 6 x 4 tubes",
    "tried": [
     [
      "pass5_g130",
@@ -366,5 +403,6 @@
  },
  "rerun": "47507619063 (GitHub, 10 jobs: B1, B2, T3, RB, B7 on every case at the check's grid)",
  "nodes3": "47509601071 (GitHub, 32 jobs: T0, T2, S0 fixes drawn and grown)",
- "nodes4": "47514961577 (GitHub, 38 jobs: T0, T2, T3, B1, RB, RC on print direction x 6, PCTG-CF, the governing rods 22.5 deep at both ends and mixes, drawn with every node rated; grown x 1.0 / 1.6 on PCTG-CF and on the full mix)"
+ "nodes4": "47514961577 (GitHub, 38 jobs: T0, T2, T3, B1, RB, RC on print direction x 6, PCTG-CF, the governing rods 22.5 deep at both ends and mixes, drawn with every node rated; grown x 1.0 / 1.6 on PCTG-CF and on the full mix); result: PCTG-CF on the failing nodes (v2 NODE_MAT) took B1 (drawn) and T3 (grown x 1.0)",
+ "nodes5": "47519624293 (GitHub, 27 jobs: T0, T2 grown x 0.8 / 1.2 / 1.3 and with their governing rod 22.5 deep; RB x 1.3 / 2.0 / 2.5 and with RC-RB 22.5; RC on a hull room, y-down; drawn L_T7_T0, L_RC_T2, L_RC_RB, the three, RC's spokes as tubes)"
 }
