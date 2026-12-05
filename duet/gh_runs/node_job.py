@@ -210,6 +210,8 @@ def main():
         rc, _ = run([sys.executable, "duet/overseer/topo_run.py", part, "--pass", pas, "--h", h, "--tag", tag, "--gen-scale", a.scale,
                      "--time-limit", tl, "--max-worst", "1.0"] + CAPS + ["--gen", g], capture=False)
         say(f"topo_run rc {rc}")
+        if rc is not None and (rc < 0 or rc == 137):      # killed (memory): keep the checkpoints, the next attempt resumes
+            sys.exit(137)
         for f in glob.glob(os.path.join(d, "*ck*.npz")) + glob.glob(os.path.join(d, f"{part}_view.stl")):
             os.remove(f)
     s = json.load(open(sm)) if os.path.exists(sm) else {}
