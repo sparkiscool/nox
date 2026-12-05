@@ -147,6 +147,13 @@ def frame_data(c):
     fuse and the isolators"""
     import soft_mount as SM
     d = SM.load_data(DRONE)
+    # the sockets' layer rule (frame.Model) reads each printed part's build direction from the assembly's meshes; the branch's
+    # V2 rebuild (bare top ring) left overseer_duet_topo.assembly.json naming a node_t7.stl that is gone, so the rule switched
+    # itself off and every socket took its in-plane capacity (1 / 0.585 = 1.7 x on B1-CS+, P1-B2, B7-B0: GitHub run 47503147212,
+    # 5 Dec). The field pins the directions the local runs had (c7096fdb's assembly and meshes): duet/results/tpu2/print_dirs.json
+    pdj = os.path.join(OUT, "print_dirs.json")
+    if os.path.exists(pdj):
+        d["print_dirs"] = json.load(open(pdj))
     nn = d["node_names"]
     pt = {r: part(c.get(ROLE[r]) or INF[r], r) for r in ("B", "T")}
     top0 = {r: part(INF[r], r)["top"] for r in ("B", "T")}

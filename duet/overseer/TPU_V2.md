@@ -20,6 +20,12 @@ tooling (`duet/tests/soft_mount.py`, `soft_mount_field.py`): every member, joint
 capacity at every step; a foot is a force curve along its axis (its law). A bare top node meets the ground or a wall itself, 5.5
 out along its old dome axis (C).
 
+**The layer rule.** A printed socket loaded across its layers keeps 0.585 of its in-plane capacity (frame.Model's layer rule,
+from each part's print direction). The field pins those directions (`duet/results/tpu2/print_dirs.json`, the assembly and
+meshes the first rows ran on), since the V2 rebuild left the landing assembly naming a node mesh that is gone and the rule then
+switches itself off. The first GitHub batch (run 47503147212) ran with it off, so its numbers read the joints up to 1.7 x too
+strong; they are kept in `duet/results/tpu2/gh_layers_off/` as a record and are not used.
+
 **The laws.** Each foot is a part spec (`tpu2.py`): footprint, crown height, pattern and a stack of infill layers from the crown
 down, plus an optional stiff stop (a slicer modifier cylinder low in the column) or a stepped top. Its force curve comes from
 the 4 Dec bumper study's column model (`duet/bumpers/v3.py`: every column crushed as layers in series, the honeycomb's
