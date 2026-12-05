@@ -950,6 +950,9 @@ plus 8 head-and-washer cylinders a pod (r 4.5 + 0.3, from 0.5 above the plate's 
 and 5 mm plates all fit; the pod's own motor's heads and its twin's mirrored in y, since plate 4 is plate 1 turned, not mirrored),
 `duet/overseer/pod_heads.py`. Runs `duet/gh_runs/overseer_pod_heads.json`: pod1 g100h12 (the pick's) and g130h12, pod2 g70 (the
 pick's) and g100, each rated, gated on the print file and its x-mirror, and probed with the result as pod k and its twin.
+GitHub run 47579092896. Pod 2 (M, PCTG): g70 15.51 g, strength 0.372, probe 16 of 16 (one and two washers), but its x-mirror (pod 3)
+reads 2 bodies in the gate (FAIL; the print file itself PASS). g100 18.01 g, strength 0.277, gate PASS on both, probe 16 of 16: the
+pod 2 pick (DEFAULT), +2.3 g a pod over pass5_g70 (15.71 g). Pod 1 (g100h12, g130h12): still running when this was written.
 
 Pods 1 and 4's mode: ways out (5 Dec, DEFAULT; frame model only, `duet/overseer/pod_vib.py` -> `plate_t/pod_vib.json`, F with the
 rotor model E, the 3.0 plate). Today it sits at 224 Hz, inside the hover blade-pass band (205 to 250 Hz). Its shape: each rotor
