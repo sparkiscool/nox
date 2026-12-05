@@ -1,0 +1,295 @@
+{
+ "key": "plate1",
+ "name": "motor plate 1",
+ "material": "PCTG",
+ "R_drone_to_print": [
+  [
+   1.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   1.0,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   1.0
+  ]
+ ],
+ "print_down_drone": [
+  0.0,
+  0.0,
+  -1.0
+ ],
+ "build": "+z",
+ "support": "pod bosses",
+ "supports_extra": {},
+ "regions": {
+  "held motor 1": "regions/r00.stl",
+  "pod bosses": "regions/r01.stl"
+ },
+ "cases": [
+  {
+   "name": "landing flat on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4 [x2, limit 0.5]",
+   "cls": "crash",
+   "support": "default",
+   "score": 98.0,
+   "pieces": [
+    [
+     "held motor 1",
+     [
+      0.0,
+      0.0,
+      -98.0473
+     ]
+    ]
+   ],
+   "accel": [
+    0.0,
+    0.0,
+    -123.3905
+   ]
+  },
+  {
+   "name": "landing tilt30 az0 on XB7 [x2, limit 0.5]",
+   "cls": "crash",
+   "support": "default",
+   "score": 94.1,
+   "pieces": [
+    [
+     "held motor 1",
+     [
+      47.0627,
+      0.0,
+      -81.515
+     ]
+    ]
+   ],
+   "accel": [
+    59.2274,
+    0.0,
+    -102.5849
+   ]
+  },
+  {
+   "name": "landing tilt30 az180 on XB3 [x2, limit 0.5]",
+   "cls": "crash",
+   "support": "default",
+   "score": 89.3,
+   "pieces": [
+    [
+     "held motor 1",
+     [
+      -44.643,
+      0.0,
+      -77.324
+     ]
+    ]
+   ],
+   "accel": [
+    -56.1823,
+    0.0,
+    -97.3106
+   ]
+  },
+  {
+   "name": "landing tilt15 az0 on XB7 [x2, limit 0.5]",
+   "cls": "crash",
+   "support": "default",
+   "score": 78.8,
+   "pieces": [
+    [
+     "held motor 1",
+     [
+      20.398,
+      0.0,
+      -76.1262
+     ]
+    ]
+   ],
+   "accel": [
+    25.6704,
+    0.0,
+    -95.8033
+   ]
+  },
+  {
+   "name": "landing tilt15 az180 on XB3 [x2, limit 0.5]",
+   "cls": "crash",
+   "support": "default",
+   "score": 69.4,
+   "pieces": [
+    [
+     "held motor 1",
+     [
+      -17.9568,
+      0.0,
+      -67.0158
+     ]
+    ]
+   ],
+   "accel": [
+    -22.5983,
+    0.0,
+    -84.338
+   ]
+  },
+  {
+   "name": "landing tilt15 az45 on XB0 [x2, limit 0.5]",
+   "cls": "crash",
+   "support": "default",
+   "score": 63.1,
+   "pieces": [
+    [
+     "held motor 1",
+     [
+      11.553,
+      11.553,
+      -60.976
+     ]
+    ]
+   ],
+   "accel": [
+    14.5393,
+    14.5393,
+    -76.737
+   ]
+  },
+  {
+   "name": "landing tilt15 az315 on XB6 [x2, limit 0.5]",
+   "cls": "crash",
+   "support": "default",
+   "score": 63.1,
+   "pieces": [
+    [
+     "held motor 1",
+     [
+      11.5476,
+      -11.5476,
+      -60.9471
+     ]
+    ]
+   ],
+   "accel": [
+    14.5324,
+    -14.5324,
+    -76.7006
+   ]
+  },
+  {
+   "name": "landing tilt30 az315 on XB6 [x2, limit 0.5]",
+   "cls": "crash",
+   "support": "default",
+   "score": 61.4,
+   "pieces": [
+    [
+     "held motor 1",
+     [
+      21.6955,
+      -21.6955,
+      -53.143
+     ]
+    ]
+   ],
+   "accel": [
+    27.3034,
+    -27.3034,
+    -66.8793
+   ]
+  },
+  {
+   "name": "hit wall -x on XB3-T3-RB-T4 [x1, limit 1]",
+   "cls": "crash",
+   "support": "default",
+   "score": 23.6,
+   "pieces": [
+    [
+     "held motor 1",
+     [
+      -23.625,
+      0.0,
+      0.0
+     ]
+    ]
+   ],
+   "accel": [
+    -29.7316,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "hit wall +y on T1-T2-XB1 [x1, limit 1]",
+   "cls": "crash",
+   "support": "default",
+   "score": 15.1,
+   "pieces": [
+    [
+     "held motor 1",
+     [
+      0.0,
+      15.1234,
+      0.0
+     ]
+    ]
+   ],
+   "accel": [
+    0.0,
+    19.0324,
+    0.0
+   ]
+  },
+  {
+   "name": "hit wall -y on T6-T5-XB5 [x1, limit 1]",
+   "cls": "crash",
+   "support": "default",
+   "score": 15.1,
+   "pieces": [
+    [
+     "held motor 1",
+     [
+      0.0,
+      -15.1233,
+      0.0
+     ]
+    ]
+   ],
+   "accel": [
+    0.0,
+    -19.0323,
+    0.0
+   ]
+  },
+  {
+   "name": "max thrust 13.0 N on the motor skin [x2, limit 0.5]",
+   "cls": "flight",
+   "support": "default",
+   "score": 0,
+   "pieces": [
+    [
+     "held motor 1",
+     [
+      0.0,
+      0.0,
+      26.0
+     ]
+    ]
+   ],
+   "accel": null
+  }
+ ],
+ "notes": [
+  "held motor 1: 1723 mm3 skin, 81.0 g",
+  "8 screws: head room and driver path kept out; 8 bosses drawn with their holes as built",
+  "support: the plate within 6 of its four pod screws (1240 mm3)",
+  "room: + every drawn body grown 3.0 mm (body room), chunks grown 2.0"
+ ],
+ "bumper": null,
+ "drawn_mm3": 2992.8,
+ "env_mm3": 14642.2,
+ "orig_mm3": 3275.1,
+ "h": 1.0
+}

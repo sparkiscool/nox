@@ -25,16 +25,17 @@ OUT = os.path.join(ROOT, "duet/overseer/topo_runs/topo_parts_sheet.jpg")
 TITLE = "Overseer parts through topology (5 Dec)"
 GREY, GREEN, AMBER = (159, 180, 201), (98, 210, 162), (236, 172, 72)
 # part, drawn mesh, run (its <part>_drone.stl), taken, label (short: Spark 5 Dec, no data on the page)
-PARTS = [
-    ("Node CMB", "node_cmb", "CMB/pass1_g40", True, "taken: 7 g lighter"),
+PARTS = [   # pass5 (5 Dec, GitHub run 47503141998, the requirement): duet/overseer/topo/pass5/picks.json, NOTES "pass5 results"
+    ("Pack rear stop", "pack_rear_stop", "rearstop/pass5", True, "taken: passes, same grams"),
+    ("Motor plate (x4)", "motor_plate", "plate1/pass5", True, "taken: passes, 0.7 g lighter"),
+    ("Motor pod 2 (and 3)", "motor_pod_2", "pod2/pass5_g70", True, "taken: passes, 1.2 g heavier"),
     ("Node B3", "node_b3", "B3/rq_full26_q60", True, "taken: 1.1 g lighter, passes the requirement"),
-    ("Pack rear stop", "pack_rear_stop", "rearstop/pass1", True, "taken: same grams, 7x stronger"),
-    ("Core", "core", "core/pass1", False, "not taken: weaker, rerun in 2 pieces"),
-    ("Head mount", "head_mount", "head/pass2_g60", False, "not taken: a socket loose, rerun"),
-    ("Pack carrier", "pack_carrier", "carrier/pass1_g60", False, "not taken: thin necks, new layout"),
-    ("Motor pod 1", "motor_pod_1", "pod1/pass1_light", False, "not taken: weaker, running again"),
-    ("Motor pod 2", "motor_pod_2", "pod2/pass3_smoke_free", False, "not taken: heavier, running lighter"),
-    ("Node RC", "node_rc", "RC/pass3_g60", False, "not taken: a thin neck, rerun"),
+    ("Motor pod 1 (and 4)", "motor_pod_1", "pod1/pass5_g130", False, "not taken: strong, one wall too thin"),
+    ("Node CMB", "node_cmb", "CMB/pass5", False, "not taken: strong, two thin necks"),
+    ("Node RC", "node_rc", "RC/pass5_g130", False, "not taken: loose bits, weak to a push"),
+    ("Pack carrier", "pack_carrier", "carrier/pass5_g130", False, "not taken: loose bits, weak landing"),
+    ("Core (front piece)", "core", "coreA/pass5_g130", False, "not taken: weak in a tilted landing"),
+    ("Head mount", "head_mount", "head/pass2_g60", False, "not taken: new runs stopped early"),
 ]
 TW, TH, HEAD, GAP, COLS = 560, 300, 58, 14, 2
 BG = (10, 37, 64)
@@ -50,9 +51,22 @@ def mesh(path, target=2600):
     return decimate(np.asarray(m.vertices, float), np.asarray(m.faces, int), target)
 
 
+def drawn_pose(drawn):
+    """the assembly pose of the first row using meshes/<drawn>.stl (the motor plate's mesh is in its own frame, posed four times;
+    a run's <part>_drone.stl is in the drone's frame), else None"""
+    A = json.load(open(os.path.join(ROOT, "duet/overseer/overseer_duet.assembly.json")))
+    for r in A["parts"]:
+        if (r.get("mesh") or "").endswith("/" + drawn + ".stl"):
+            return np.asarray(r["pose"], float) if r.get("pose") else None
+    return None
+
+
 def tile(name, drawn, run, taken, label):
     part = run.split("/")[0]
     Vd, Fd = mesh(os.path.join(ROOT, "duet/overseer/meshes", drawn + ".stl"))
+    Pd = drawn_pose(drawn)
+    if Pd is not None:
+        Vd = Vd @ Pd[:3, :3].T + Pd[:3, 3]
     Vt, Ft = mesh(os.path.join(SRC, "duet/overseer/topo_runs", run, part + "_drone.stl"))
     c = (Vd.min(0) + Vd.max(0)) / 2
     Vd, Vt = Vd - c, Vt - c                                     # same pose: one shift keeps them registered
