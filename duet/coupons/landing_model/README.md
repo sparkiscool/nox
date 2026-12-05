@@ -1,7 +1,7 @@
 # Landing model coupons (REDO item 1, 4 Dec)
 
 Five tests (pull-out, side bend, node drop; on one built frame, a tilted drop and a ring-down) that settle the values the landing model cannot get from sources (`duet/LANDING_MODEL.md`, "What only a coupon
-settles"). Every file here reads PASS on `python3 nox/solid_check.py` (12 of 12, `coupons.json`). Made by `build.py`
+settles"), and two for the joint study's picks (tests 6 and 7, 4 Dec). Every file here reads PASS on `python3 nox/solid_check.py` (12 of 12, `coupons.json`; 4 of 4, `coupons_joints.json`). Made by `build.py`
 (`python3 duet/coupons/landing_model/build.py`: STLs, the gate, pictures in `pics/`). Sockets are drawn as the frame models
 draw them: bore 3.2 for the 3 mm rod, 6.2 for the 6 x 4 tube, depth and wall from the frame jsons (C). Tags: C drawn, E
 estimate, F frame model, M mesh, P published.
@@ -119,18 +119,18 @@ Maps to: zeta = ln(a_n / a_(n+k)) / (2 pi k), and the ring's frequency against t
 model's stiffness too). The value goes into `Dyn(zeta=...)` in `landing_model.py`; then rerun `dyn` and `dynvar`.
 
 ### 6. Deep and through-bore pull-out (the joint study's Overseer pick, 4 Dec)
-The joint study's Overseer pick (`duet/joints/STUDY.md`) runs the bottom ring's 3 mm rod through a 40 mm bore in B7 and
-deepens the ring's sockets at B0 / B6 to 30 mm. Both gain only if glue pull-out keeps growing with the bonded length past
-about 3 d = 9 mm. The picked model says it grows with the whole depth; shear lag says most of the load passes through the
-first 3 to 8 mm of each end (research 3.4, rule 25); tubular bonded joints in carbon level off past an overlap that depends
-on the adherends (P, Lavalette et al. 2020, Compos. Struct. 240:112077). With the bond capped at 3 d the pick reads 8.7 cm
-(F), today 5.4. Made by `build_joints.py` (same builders and gate; `coupons_joints.json`).
+The joint study's Overseer pick (`duet/joints/STUDY.md`) runs the bottom ring's 3 mm rod through a 40 mm bore in B7; its
+runner-up and its fallback deepen the ring's sockets at B0 / B6 to 30 mm. Both gain only if glue pull-out keeps growing
+with the bonded length past about 3 d = 9 mm. The picked model says it grows with the whole depth; shear lag says most of
+the load passes through the first 3 to 8 mm of each end (research 3.4, rule 25); tubular bonded joints in carbon level off
+past an overlap that depends on the adherends (P, Lavalette et al. 2020, Compos. Struct. 240:112077). With the bond capped
+at 3 d the pick reads 8.7 cm (F), today 5.4. Made by `build_joints.py` (same builders and gate; `coupons_joints.json`).
 
-| File | Count | What it settles | Size mm (C) |
-|---|---|---|---|
-| `pull_rod3_d30_w3.stl` | 3 | pull-out over 30 mm, wall 3.0 (the ring's B0 / B6 sockets) | 20 x 20 x 42 |
-| `pull_rod3_d40_w3.stl` | 3 | pull-out over 40 mm (the through-bore's bond length in B7, as a blind socket) | 20 x 20 x 52 |
-| `pull_rod3_anchor60.stl` | 6 | the far end of each d30 / d40 specimen, 60 deep (holds while the test end lets go) | 20 x 20 x 72 |
+| File | Count | What it settles | Size mm (C) | g solid (E) |
+|---|---|---|---|---|
+| `pull_rod3_d40_w3.stl` | 3 | pull-out over 40 mm (the pick's through-bore in B7, as a blind socket) | 20 x 20 x 52 | 8.6 |
+| `pull_rod3_d30_w3.stl` | 3 | pull-out over 30 mm, wall 3.0 (the runner-up's ring sockets at B0 / B6) | 20 x 20 x 42 | 7.9 |
+| `pull_rod3_anchor60.stl` | 6 | the far end of each d30 / d40 specimen, 60 deep (holds while the test end lets go) | 20 x 20 x 72 | 10.1 |
 
 Print and glue as tests 1 to 3 (the same 3 mm carbon the ring uses: 3 pieces of 110 mm for d30, 3 of 120 mm for d40, 20 mm
 free between the blocks). Test as test 1, through a 6:1 lever (the specimen 250 mm from the bolt, the scale 1500 mm): the
@@ -145,6 +145,20 @@ Maps to: F against depth over the four depths (d9 and d13.5 from test 1, d30, d4
 picked model (no cap) and the pick. A curve that levels off near d9 to d13.5 means `bond_cap_d` near 3: the through-bore and
 the deeper sockets then buy almost nothing, and the ring's next candidate is the 6 x 4 tube with a 2 mm cross pin at 0.7 L
 (rule 28: a second path after the bond lets go; `o_ring64` in the study, +9.3 g E).
+
+### 7. Boom socket bend at 22 deep (the joint study's Scout boom socket, 4 Dec)
+The joint study's cheapest Scout fix (third after the brace and the boom raised 12, `duet/joints/STUDY.md`) deepens the head boom's 6 x 4 socket in the core from 18 to 22 mm. Its model capacity there (bearing x
+d L^2 / 6 x 0.585: 11.7 N m static, F) passes the 6 x 4 roll-wrapped tube's own strength (about 10.2 N m, E from P, rules 13
+and 14), so its gain rests on which lets go first; the same question caps every deeper boom socket in the field. `bend_tube64_d22_w3.stl` (3 off, 12.6 g solid E, 28 x 28
+x 32 mm C), made by `build_joints.py`: glue a 140 mm piece of the 6 x 4 tube and load it as test 2 at 100 mm.
+
+| Specimen | Socket (F, sigma_b 40 MPa x 0.585) | Tube (E) | Load at 100 mm |
+|---|---|---|---|
+| tube, 22 deep, wall 3.1 | 11.7 N m | 10.2 N m | 117 N (11.9 kg) socket, 102 N (10.4 kg) tube |
+
+Maps to: the tube breaking (or kinking at the mouth) first means a deeper boom socket's gain ends at the tube (the carbon
+check, 21.1 cm F, for every depth past about 21 mm); the socket cracking first at about 117 N or more puts the 22 mm socket
+at its v2 height (38.7 cm F) for +0.46 g, cheaper than the brace (+1.36 g).
 
 ## What each result changes
 

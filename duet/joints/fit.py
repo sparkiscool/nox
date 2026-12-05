@@ -62,7 +62,8 @@ def _changes(drone, geom):
         for e in ("socket_i", "socket_j"):
             k = m.get(e) or {}
             trims.append(float(k.get("depth_mm") or 0.0) + float(k.get("wall_mm") or 0.0) + 1.0)
-        segs.append(dict(name=m["name"], a=a, b=b, A=X1[a], B=X1[b], r=d / 2, trims=trims, new=o is None))
+        segs.append(dict(name=m["name"], a=a, b=b, A=X1[a], B=X1[b], r=d / 2, trims=trims, new=o is None,
+                         A0=X0.get(a), B0=X0.get(b)))
     return segs, moved, F1
 
 
@@ -70,33 +71,43 @@ def fit(drone, geom, n=41, front=5.0):
     A = _asm(drone)
     segs, moved, F1 = _changes(drone, geom)
     parts = [p for p in A["parts"] if p.get("mesh") and os.path.exists(p["mesh"])]
-    meshes = {}
+    meshes, base = {}, {}
     for p in parts:
         try:
             m = _load(p)
         except Exception:
             continue
+        base[p["name"]] = m
         for nd, dv in moved.items():          # a moved node's printed parts (node, dome, face) move with it
             if p["name"] in (f"node {nd}", f"dome {nd}", f"face {nd}", f"foot {nd}"):
                 m = m.copy(); m.apply_translation(dv)
         meshes[p["name"]] = m
     out = dict(drone=drone, geom=geom, moved={k: np.round(v, 2).tolist() for k, v in moved.items()}, members=[], fields={})
-    # clearance: points on each changed member's surface, its socket ends trimmed, to every part
-    for s in segs:
-        u = s["B"] - s["A"]; L = float(np.linalg.norm(u)); u /= L
-        t0, t1 = s["trims"][0], L - s["trims"][1]
+    # clearance: points on each changed member's surface, its socket ends trimmed, to every part; a member that was there
+    # before is measured in today's pose too (the assembly's own meshes of it and its end nodes read as overlaps in both, so
+    # the change, with against base per part, is what a move costs)
+    def _clear(A_, B_, r, trims, ms):
+        u = B_ - A_; L = float(np.linalg.norm(u)); u = u / L
+        t0, t1 = trims[0], L - trims[1]
         if t1 <= t0:
+            return L, None
+        ts = np.linspace(t0, t1, max(8, int((t1 - t0) / 2)))
+        P = A_[None, :] + ts[:, None] * u[None, :]
+        return L, {nm: float((-trimesh.proximity.ProximityQuery(m).signed_distance(P)).min()) - r for nm, m in ms.items()}
+    for s in segs:
+        L, cw = _clear(s["A"], s["B"], s["r"], s["trims"], meshes)
+        if cw is None:
             out["members"].append(dict(name=s["name"], length_mm=round(L, 1), note="shorter than its two sockets"))
             continue
-        ts = np.linspace(t0, t1, max(8, int((t1 - t0) / 2)))
-        P = s["A"][None, :] + ts[:, None] * u[None, :]
-        best = []
-        for nm, m in meshes.items():
-            sd = trimesh.proximity.ProximityQuery(m).signed_distance(P)      # trimesh: > 0 inside
-            best.append((float((-sd).min()) - s["r"], nm))
-        best.sort()
-        out["members"].append(dict(name=s["name"], new=s["new"], length_mm=round(L, 1), dout_mm=2 * s["r"],
-                                   clear_mm=[(round(c, 1), nm) for c, nm in best[:4]]))
+        best = sorted((c, nm) for nm, c in cw.items())
+        rec = dict(name=s["name"], new=s["new"], length_mm=round(L, 1), dout_mm=2 * s["r"],
+                   clear_mm=[(round(c, 1), nm) for c, nm in best[:4]])
+        if not s["new"] and s["A0"] is not None:
+            _, cb = _clear(s["A0"], s["B0"], s["r"], s["trims"], base)
+            if cb:
+                rec["clear_base_mm"] = [(round(cb[nm], 1), nm) for _, nm in best[:4]]
+                rec["worse_mm"] = [(round(c - cb[nm], 1), nm) for c, nm in best if c < cb[nm] - 0.05 and c < 3.0][:4]
+        out["members"].append(rec)
     # fields: the openings with a field (or the Overseer's sensors), rays from each sensor's centroid + front along its axis
     ops = [o for o in A.get("openings", []) if o.get("field") or o["part"] in ("Unitree L2", "camera left", "camera right")]
     extra = [_cyl(s["A"], s["B"], s["r"]) for s in segs]

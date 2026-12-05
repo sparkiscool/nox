@@ -40,21 +40,25 @@ def main():
         if not d:
             continue
         for f in d.get("final", []):
-            rows.append([drone.capitalize(), f["label"], f"{f['dm_g']:+.1f}", f"{cm(f['worst_cm'])} ({mps(f['worst_cm']):.1f} m/s)",
-                         f"{f['case']}: {f['check']} {f['where']}", f"{cm(f['low'])} / {cm(f['high'])}" if f.get("low") else "n/a",
-                         f.get("crash", "n/a")])
+            pk = " (pick)" if f.get("top") == 1 else " (runner-up)" if f.get("top") == 2 else ""
+            rows.append([drone.capitalize(), f["label"] + pk, f"{f['dm_g']:+.1f}",
+                         f"{cm(f['worst_cm'])} ({mps(f['worst_cm']):.2f} m/s){' clears 30' if f['worst_cm'] >= 30 else ''}",
+                         f"{f['case']}: {f['check']} {f['where']}",
+                         f"{cm(f['low'])} / {cm(f['high'])}" if f.get("low") is not None and f.get("high") is not None else "n/a",
+                         f"{cm(f['rods'])}" if f.get("rods") is not None else "n/a",
+                         f.get("crash") or "n/a"])
         figs += img(d.get("fig"), f"the {drone} joint field", 1000)
         for n, p in (d.get("pick_figs") or {}).items():
             figs += img(p, f"the {drone} pick {n}", 1100)
         lst += d.get("card_lines", [])
-    s, o = R.get("scout", {}), R.get("overseer", {})
     text = R.get("card_text") or (
         "Each drone's worst landing on the picked model was set by one joint: the Scout's head boom socket at the core, the "
         "Overseer's bottom ring glued into B7. A field of rigid fixes (deeper or through sockets, sleeves, print directions, "
         "braces, member changes) was dropped on both V2 frames and scored by the height that breaks the first joint (F).")
     card = dict(
         title=TITLE, wide=True, text=text,
-        headers=["Drone", "Candidate", "g (E)", "Worst landing cm (F)", "Case and joint", "Low / high cm (F)", "Crash 1.5 m/s"],
+        headers=["Drone", "Candidate", "g (E)", "Worst landing to 30 deg, cm (F)", "Case and joint", "Low / high cm (F, screen)",
+                 "Carbon check cm (F, screen)", "Crash T4 (F)"],
         rows=rows, list=lst, svg=figs,
         note=("Method, the whole field, sources and the node rollout's socket specs: duet/joints/STUDY.md. Coupons: "
               "duet/coupons/landing_model/ (build_joints.py, README). The picks are frame changes behind a flag, off until you "

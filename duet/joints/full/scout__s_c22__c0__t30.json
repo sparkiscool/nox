@@ -1,0 +1,577 @@
+{
+ "drone": "scout",
+ "geom": "s_c22",
+ "probe": "c0",
+ "caps_over": null,
+ "tilt30": true,
+ "mass_g": 769.1,
+ "worst_mps": 2.76,
+ "dm_g": 0.46,
+ "cg": [
+  -0.3,
+  -0.13,
+  -17.76
+ ],
+ "worst_cm": 38.7,
+ "worst_case": "one foot UB4 tilt 30",
+ "worst_check": "moment_j",
+ "worst_where": "P2-B4",
+ "qs_worst_cm": 77.7,
+ "qs_case": "one foot UB3 tilt 30",
+ "cases": [
+  {
+   "case": "tilt20 az180 on UB3-UB1-UB5-UB2-UB4-UB6-UB0",
+   "kind": "tilt20",
+   "h_cm": 99.3,
+   "check": "moment_i",
+   "where": "CH-HB",
+   "h_qs": 139.3,
+   "runs": [
+    [
+     38.0,
+     0.893,
+     "pullout_j",
+     "R0-CR0"
+    ],
+    [
+     47.7,
+     0.959,
+     "pullout_j",
+     "R0-CR0"
+    ],
+    [
+     54.3,
+     0.965,
+     "moment_i",
+     "CH-HB"
+    ]
+   ]
+  },
+  {
+   "case": "flat on UB3-UB1-UB5-UB2-UB4-UB6-UB0",
+   "kind": "flat",
+   "h_cm": 55.6,
+   "check": "pullout_j",
+   "where": "R0-CR0",
+   "h_qs": 171.5,
+   "runs": [
+    [
+     41.3,
+     0.904,
+     "pullout_j",
+     "R0-CR0"
+    ],
+    [
+     50.5,
+     0.967,
+     "pullout_j",
+     "R0-CR0"
+    ]
+   ]
+  },
+  {
+   "case": "one foot UB4 tilt 30",
+   "kind": "one foot 30",
+   "h_cm": 38.7,
+   "check": "moment_j",
+   "where": "P2-B4",
+   "h_qs": 169.4,
+   "runs": [
+    [
+     57.1,
+     1.689,
+     "moment_j",
+     "P2-B4"
+    ],
+    [
+     20.0,
+     0.605,
+     "moment_j",
+     "P2-B4"
+    ],
+    [
+     31.3,
+     0.676,
+     "moment_j",
+     "P2-B4"
+    ],
+    [
+     87.7,
+     2.141,
+     "moment_j",
+     "P2-B4"
+    ]
+   ]
+  }
+ ],
+ "screen": [
+  {
+   "case": "one foot UB3 tilt 30",
+   "kind": "one foot 30",
+   "h_qs": 77.7,
+   "check": "pullout_j",
+   "where": "R0-CR0",
+   "u_screen": 0.5725023052779268,
+   "screen_check": "pullout_j",
+   "screen_where": "R0-CR0"
+  },
+  {
+   "case": "one foot UB1 tilt 30",
+   "kind": "one foot 30",
+   "h_qs": 105.4,
+   "check": "moment_i",
+   "where": "R0-M1",
+   "u_screen": 0.43295273017079766,
+   "screen_check": "pullout_j",
+   "screen_where": "R0-CR0"
+  },
+  {
+   "case": "one foot UB5 tilt 30",
+   "kind": "one foot 30",
+   "h_qs": 105.4,
+   "check": "moment_i",
+   "where": "R0-M5",
+   "u_screen": 0.4163941639408265,
+   "screen_check": "pullout_j",
+   "screen_where": "R0-CR0"
+  },
+  {
+   "case": "one foot UB0 tilt 30",
+   "kind": "one foot 30",
+   "h_qs": 108.7,
+   "check": "moment_i",
+   "where": "R0-M5",
+   "u_screen": 0.5032735558782815,
+   "screen_check": "pullout_i",
+   "screen_where": "T4-B3"
+  },
+  {
+   "case": "one foot UB6 tilt 30",
+   "kind": "one foot 30",
+   "h_qs": 108.7,
+   "check": "moment_i",
+   "where": "R0-M1",
+   "u_screen": 0.48579460264055285,
+   "screen_check": "pullout_i",
+   "screen_where": "T2-B3"
+  },
+  {
+   "case": "tilt30 az270 on UB3-UB1-UB5-UB2-UB4-UB6-UB0",
+   "kind": "tilt30",
+   "h_qs": 133.1,
+   "check": "moment_i",
+   "where": "R0-M5",
+   "u_screen": 0.42011364298704157,
+   "screen_check": "pullout_j",
+   "screen_where": "R0-CR0"
+  },
+  {
+   "case": "tilt20 az180 on UB3-UB1-UB5-UB2-UB4-UB6-UB0",
+   "kind": "tilt20",
+   "h_qs": 139.3,
+   "check": "pullout_j",
+   "where": "R0-CR0",
+   "u_screen": 0.7827371517257519,
+   "screen_check": "pullout_j",
+   "screen_where": "R0-CR0"
+  },
+  {
+   "case": "tilt30 az225 on UB3-UB1-UB5-UB2-UB4-UB6-UB0",
+   "kind": "tilt30",
+   "h_qs": 144.3,
+   "check": "moment_i",
+   "where": "R0-M5",
+   "u_screen": 0.6386747614480751,
+   "screen_check": "moment_j",
+   "screen_where": "P2-B4"
+  },
+  {
+   "case": "tilt20 az270 on UB3-UB1-UB5-UB2-UB4-UB6-UB0",
+   "kind": "tilt20",
+   "h_qs": 146.9,
+   "check": "moment_i",
+   "where": "R0-M5",
+   "u_screen": 0.5576933835348545,
+   "screen_check": "pullout_j",
+   "screen_where": "R0-CR0"
+  },
+  {
+   "case": "tilt20 az90 on UB3-UB1-UB5-UB2-UB4-UB6-UB0",
+   "kind": "tilt20",
+   "h_qs": 151.5,
+   "check": "moment_i",
+   "where": "R0-M5",
+   "u_screen": 0.5232844848410352,
+   "screen_check": "pullout_j",
+   "screen_where": "R0-CR0"
+  },
+  {
+   "case": "corner hit 35 g on UB5 alone, dir (+0.00 -0.92 -0.40)",
+   "kind": "corner",
+   "h_qs": 152.2,
+   "check": "moment_i",
+   "where": "B5-B6",
+   "u_screen": 0.5779419549783557,
+   "screen_check": "moment_j",
+   "screen_where": "T4-B4"
+  },
+  {
+   "case": "corner hit 35 g on UB1 alone, dir (+0.00 +0.92 -0.40)",
+   "kind": "corner",
+   "h_qs": 152.3,
+   "check": "moment_j",
+   "where": "B0-B1",
+   "u_screen": 0.5793907988499271,
+   "screen_check": "moment_j",
+   "screen_where": "T2-B2"
+  },
+  {
+   "case": "tilt20 az225 on UB3-UB1-UB5-UB2-UB4-UB6-UB0",
+   "kind": "tilt20",
+   "h_qs": 154.3,
+   "check": "moment_i",
+   "where": "R0-M5",
+   "u_screen": 0.5364741329831132,
+   "screen_check": "pullout_j",
+   "screen_where": "R0-CR0"
+  },
+  {
+   "case": "tilt30 az90 on UB3-UB1-UB5-UB2-UB4-UB6-UB0",
+   "kind": "tilt30",
+   "h_qs": 154.8,
+   "check": "moment_i",
+   "where": "P1-B1",
+   "u_screen": 0.42325295662111634,
+   "screen_check": "pullout_j",
+   "screen_where": "R0-CR0"
+  },
+  {
+   "case": "tilt30 az315 on UB1-UB5-UB7-UB0-UB6-UB4-UB2-UB3",
+   "kind": "tilt30",
+   "h_qs": 155.6,
+   "check": "moment_i",
+   "where": "R0-M1",
+   "u_screen": 0.4938671980524632,
+   "screen_check": "pullout_i",
+   "screen_where": "T2-B3"
+  },
+  {
+   "case": "corner hit 35 g on UB3 alone, dir (-0.92 +0.00 -0.40)",
+   "kind": "corner",
+   "h_qs": 162.7,
+   "check": "moment_i",
+   "where": "B3-B4",
+   "u_screen": 0.5632136882476736,
+   "screen_check": "moment_j",
+   "screen_where": "T2-B2"
+  },
+  {
+   "case": "tilt30 az0 on UB1-UB5-UB7-UB0-UB6-UB4-UB2-UB3",
+   "kind": "tilt30",
+   "h_qs": 167.4,
+   "check": "moment_i",
+   "where": "R0-M1",
+   "u_screen": 0.3317726806863064,
+   "screen_check": "pullout_j",
+   "screen_where": "R0-CR0"
+  },
+  {
+   "case": "tilt20 az135 on UB3-UB1-UB5-UB2-UB4-UB6-UB0",
+   "kind": "tilt20",
+   "h_qs": 168.4,
+   "check": "moment_i",
+   "where": "R0-M5",
+   "u_screen": 0.5377590796120885,
+   "screen_check": "pullout_j",
+   "screen_where": "R0-CR0"
+  },
+  {
+   "case": "tilt30 az135 on UB3-UB1-UB5-UB2-UB4-UB6-UB0",
+   "kind": "tilt30",
+   "h_qs": 168.8,
+   "check": "moment_i",
+   "where": "R0-M5",
+   "u_screen": 0.6382680530399083,
+   "screen_check": "moment_j",
+   "screen_where": "P1-B2"
+  },
+  {
+   "case": "tilt30 az180 on UB3-UB1-UB5-UB2-UB4-UB6-UB0",
+   "kind": "tilt30",
+   "h_qs": 169.0,
+   "check": "moment_i",
+   "where": "R0-M1",
+   "u_screen": 0.6101594316860588,
+   "screen_check": "pullout_j",
+   "screen_where": "R0-CR0"
+  },
+  {
+   "case": "one foot UB4 tilt 30",
+   "kind": "one foot 30",
+   "h_qs": 169.4,
+   "check": "moment_j",
+   "where": "T4-B4",
+   "u_screen": 0.6386819981028928,
+   "screen_check": "moment_j",
+   "screen_where": "P2-B4"
+  },
+  {
+   "case": "tilt20 az315 on UB1-UB5-UB7-UB0-UB6-UB4-UB2-UB3",
+   "kind": "tilt20",
+   "h_qs": 169.6,
+   "check": "moment_i",
+   "where": "R0-M5",
+   "u_screen": 0.5179832335492842,
+   "screen_check": "pullout_i",
+   "screen_where": "T2-B3"
+  },
+  {
+   "case": "one foot UB2 tilt 30",
+   "kind": "one foot 30",
+   "h_qs": 169.9,
+   "check": "moment_j",
+   "where": "T2-B2",
+   "u_screen": 0.6382871023971587,
+   "screen_check": "moment_j",
+   "screen_where": "P1-B2"
+  },
+  {
+   "case": "tilt30 az45 on UB1-UB5-UB7-UB0-UB6-UB4-UB2-UB3",
+   "kind": "tilt30",
+   "h_qs": 171.0,
+   "check": "moment_i",
+   "where": "R0-M1",
+   "u_screen": 0.5067993670315335,
+   "screen_check": "pullout_i",
+   "screen_where": "T4-B3"
+  },
+  {
+   "case": "flat on UB3-UB1-UB5-UB2-UB4-UB6-UB0",
+   "kind": "flat",
+   "h_qs": 171.5,
+   "check": "moment_i",
+   "where": "R0-M5",
+   "u_screen": 0.7510619831393551,
+   "screen_check": "pullout_j",
+   "screen_where": "R0-CR0"
+  },
+  {
+   "case": "tilt20 az0 on UB1-UB5-UB7-UB0-UB6-UB4-UB2-UB3",
+   "kind": "tilt20",
+   "h_qs": 178.6,
+   "check": "moment_i",
+   "where": "R0-M5",
+   "u_screen": 0.4119313146939415,
+   "screen_check": "pullout_j",
+   "screen_where": "R0-CR0"
+  },
+  {
+   "case": "tilt20 az45 on UB1-UB5-UB7-UB0-UB6-UB4-UB2-UB3",
+   "kind": "tilt20",
+   "h_qs": 192.4,
+   "check": "moment_i",
+   "where": "R0-M5",
+   "u_screen": 0.5218694791983051,
+   "screen_check": "pullout_i",
+   "screen_where": "T4-B3"
+  },
+  {
+   "case": "corner hit 35 g on UB7 alone, dir (+0.94 +0.00 -0.35)",
+   "kind": "corner",
+   "h_qs": 221.1,
+   "check": "moment_i",
+   "where": "B7-B0",
+   "u_screen": 0.5700449448624858,
+   "screen_check": "moment_j",
+   "screen_where": "P3-B7"
+  },
+  {
+   "case": "one foot UB7 tilt 30",
+   "kind": "one foot 30",
+   "h_qs": 312.2,
+   "check": "moment_i",
+   "where": "B7-B0",
+   "u_screen": 0.3287330444866161,
+   "screen_check": "moment_j",
+   "screen_where": "B3-CQr"
+  }
+ ],
+ "confirm": [
+  [
+   "one foot UB3 tilt 30",
+   0.711,
+   "pullout_j",
+   "R0-CR0"
+  ],
+  [
+   "one foot UB1 tilt 30",
+   0.511,
+   "pullout_j",
+   "R0-CR0"
+  ],
+  [
+   "one foot UB5 tilt 30",
+   0.505,
+   "moment_j",
+   "T4-B4"
+  ],
+  [
+   "one foot UB0 tilt 30",
+   0.556,
+   "pullout_i",
+   "T4-B3"
+  ],
+  [
+   "one foot UB6 tilt 30",
+   0.551,
+   "pullout_i",
+   "T2-B3"
+  ],
+  [
+   "tilt30 az270 on UB3-UB1-UB5-UB2-UB4-UB6-UB0",
+   0.52,
+   "moment_j",
+   "T4-B4"
+  ],
+  [
+   "tilt20 az180 on UB3-UB1-UB5-UB2-UB4-UB6-UB0",
+   0.888,
+   "moment_i",
+   "CH-HB"
+  ],
+  [
+   "tilt30 az225 on UB3-UB1-UB5-UB2-UB4-UB6-UB0",
+   0.682,
+   "moment_j",
+   "P2-B4"
+  ],
+  [
+   "tilt20 az270 on UB3-UB1-UB5-UB2-UB4-UB6-UB0",
+   0.579,
+   "pullout_j",
+   "R0-CR0"
+  ],
+  [
+   "tilt20 az90 on UB3-UB1-UB5-UB2-UB4-UB6-UB0",
+   0.586,
+   "pullout_j",
+   "R0-CR0"
+  ],
+  [
+   "corner hit 35 g on UB5 alone, dir (+0.00 -0.92 -0.40)",
+   0.682,
+   "moment_j",
+   "T4-B4"
+  ],
+  [
+   "corner hit 35 g on UB1 alone, dir (+0.00 +0.92 -0.40)",
+   0.683,
+   "moment_j",
+   "T2-B2"
+  ],
+  [
+   "tilt20 az225 on UB3-UB1-UB5-UB2-UB4-UB6-UB0",
+   0.631,
+   "pullout_j",
+   "R0-CR0"
+  ],
+  [
+   "tilt30 az90 on UB3-UB1-UB5-UB2-UB4-UB6-UB0",
+   0.518,
+   "moment_j",
+   "T2-B2"
+  ],
+  [
+   "tilt30 az315 on UB1-UB5-UB7-UB0-UB6-UB4-UB2-UB3",
+   0.559,
+   "pullout_i",
+   "T2-B3"
+  ],
+  [
+   "corner hit 35 g on UB3 alone, dir (-0.92 +0.00 -0.40)",
+   0.655,
+   "moment_j",
+   "T2-B2"
+  ],
+  [
+   "tilt30 az0 on UB1-UB5-UB7-UB0-UB6-UB4-UB2-UB3",
+   0.374,
+   "pullout_i",
+   "CB3-HR"
+  ],
+  [
+   "tilt20 az135 on UB3-UB1-UB5-UB2-UB4-UB6-UB0",
+   0.622,
+   "pullout_j",
+   "R0-CR0"
+  ],
+  [
+   "tilt30 az135 on UB3-UB1-UB5-UB2-UB4-UB6-UB0",
+   0.681,
+   "moment_j",
+   "P1-B2"
+  ],
+  [
+   "tilt30 az180 on UB3-UB1-UB5-UB2-UB4-UB6-UB0",
+   0.697,
+   "pullout_j",
+   "R0-CR0"
+  ],
+  [
+   "one foot UB4 tilt 30",
+   0.682,
+   "moment_j",
+   "P2-B4"
+  ],
+  [
+   "tilt20 az315 on UB1-UB5-UB7-UB0-UB6-UB4-UB2-UB3",
+   0.549,
+   "pullout_i",
+   "T2-B3"
+  ],
+  [
+   "one foot UB2 tilt 30",
+   0.681,
+   "moment_j",
+   "P1-B2"
+  ],
+  [
+   "tilt30 az45 on UB1-UB5-UB7-UB0-UB6-UB4-UB2-UB3",
+   0.557,
+   "pullout_i",
+   "T4-B3"
+  ],
+  [
+   "flat on UB3-UB1-UB5-UB2-UB4-UB6-UB0",
+   0.88,
+   "pullout_j",
+   "R0-CR0"
+  ],
+  [
+   "tilt20 az0 on UB1-UB5-UB7-UB0-UB6-UB4-UB2-UB3",
+   0.451,
+   "pullout_j",
+   "R0-CR0"
+  ],
+  [
+   "tilt20 az45 on UB1-UB5-UB7-UB0-UB6-UB4-UB2-UB3",
+   0.534,
+   "pullout_i",
+   "T4-B3"
+  ],
+  [
+   "corner hit 35 g on UB7 alone, dir (+0.94 +0.00 -0.35)",
+   0.867,
+   "moment_j",
+   "P3-B7"
+  ],
+  [
+   "one foot UB7 tilt 30",
+   0.413,
+   "pullout_i",
+   "CB3-HR"
+  ]
+ ],
+ "s": 1018,
+ "tag": "F (dm E)"
+}

@@ -176,9 +176,9 @@ _T70 = [("sock", "T7-T0", "*", dict(depth=13.5, wall=3.0))]
 PICKS = {
     # Overseer: the ring one rod through B7 (B7 onto the B0-B6 line), the next joint T7-T0 13.5 / 3.0
     "overseer_through": _THROUGH_B7 + _T70,
-    # and the ring's sockets at B0 / B6 30 deep (from 22.5)
-    "overseer_through_ring30": _THROUGH_B7 + _T70 + [("sock", "B7-B0", "j", dict(depth=30.0)),
-                                                     ("sock", "B6-B7", "i", dict(depth=30.0))],
+    # the margin: and the next two joints, the ring's sockets at B0 / B6 30 deep (from 22.5), B1-CS+ / B5-CS- 24 (from 18)
+    "overseer_margin": _THROUGH_B7 + _T70 + [("sock", "B7-B0", "j", dict(depth=30.0)), ("sock", "B6-B7", "i", dict(depth=30.0)),
+                                             ("sock", "B1-CS+", "*", dict(depth=24.0)), ("sock", "B5-CS-", "*", dict(depth=24.0))],
     # no move, no through-bore: B7 printed dish up, T7-T0 13.5 / 3.0, the ring's four sockets 30 (research rule 29: B7's two
     # ring sockets then lie in one layer band, so this one is the runner-up's alternative only)
     "overseer_printz": [("print_dir", "B7", (0.0, 0.0, 1.0))] + _T70 + [("sock", "B7-B0", "*", dict(depth=30.0)),
@@ -190,6 +190,7 @@ PICKS = {
     "scout_brace": [("node", "HT", (92.0, 0.0, 2.0), "head"), ("member", "HT", "CR0", "c_struct", "head", 10.0, 2.0)],
     # the boom's socket in the core 22 deep (from 18): rests on the boom tube surviving (see STUDY.md, the carbon check)
     "scout_boom22": [("sock", "CH-HB", "i", dict(depth=22.0))],
+    "scout_chup": [("move", ["CH"], [0.0, 0.0, 12.0], None)],     # the boom's core socket 12 up: boom and struts 18 apart
 }
 
 

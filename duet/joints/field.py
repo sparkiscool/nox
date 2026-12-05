@@ -74,9 +74,18 @@ RING_B0_30 = [("sock", "B7-B0", "j", dict(depth=30.0)), ("sock", "B6-B7", "i", d
 O["o_f1"] = dict(edits=O["o_through"]["edits"] + T70_13 + RING_B0_30,
                  what="through B7, T7-T0 13.5 / 3.0, the ring's B0 / B6 sockets 30")
 O["o_f2"] = dict(edits=O["o_through"]["edits"] + T70_13, what="through B7, T7-T0 13.5 / 3.0")
+# o_f2's full run: one foot XB1 at 30 deg (B1-CS+ moment) 30.9 cm, the ring's B0 end next: the margin needs both (F)
+O["o_f4"] = dict(edits=O["o_f2"]["edits"] + RING_B0_30 + [("sock", "B1-CS+", "*", dict(depth=24.0)),
+                                                         ("sock", "B5-CS-", "*", dict(depth=24.0))],
+                 what="through B7, T7-T0 13.5 / 3.0, the ring's B0 / B6 sockets 30, B1-CS+ / B5-CS- sockets 24")
 O["o_f3"] = dict(edits=[("print_dir", "B7", (0.0, 0.0, 1.0))] + T70_13 +
                  [("sock", "B7-B0", "*", dict(depth=30.0)), ("sock", "B6-B7", "*", dict(depth=30.0))],
                  what="B7 printed dish up (build dir z), T7-T0 13.5 / 3.0, the ring sockets 30")
+# the in-flight check (T4, 1.5 m/s) on the pick: the nose's two 3 mm rods to the top ring buckle first (today 1.28 m/s, the
+# pick 1.49); a pointer only, T4 alone (not a landing candidate)
+O["o_f2_na64"] = dict(edits=O["o_f2"]["edits"] + [("section", "NA-T0", "tube64t", 18.0, 3.0),
+                                                  ("section", "NA-T7", "tube64t", 18.0, 3.0)],
+                      what="o_f2 with the nose rods NA-T0 / NA-T7 as 6 x 4 tubes, 18 / 3.0 (T4 only)")
 for L in (20.0, 22.0, 24.0, 26.0):
     S[f"s_c{L:g}"] = dict(edits=[("sock", "CH-HB", "i", dict(depth=L))], what=f"the boom's core socket {L:g} deep (from 18)")
 S["s_c24_r15"] = dict(edits=[("sock", "CH-HB", "i", dict(depth=24.0)), ("sock", "R0-CR0", "*", dict(depth=15.0)),
@@ -183,7 +192,7 @@ PROBES = {"overseer": PO, "scout": PS}
 
 # the carbon check (a sensitivity, not the pick's model: --model v2 keeps the rods surviving, Spark's crashes): |N| / A + M c / I
 # over the section's strength (landing_model rods "bend"); a stronger socket can move the first failure into the rod or tube
-RODS_FOR = {"overseer": ["c0", "b7_z", "t70_13.5", "ring_30", "k_today_r30_t13.5_b18", "k_z_r30_t13.5_b18"],
+RODS_FOR = {"overseer": ["c0", "b7_z", "t70_13.5", "ring_30", "k_today_r30_t13.5_b18", "k_z_r30_t13.5_b18", "k_today_r30_t13.5_b24"],
             "scout": ["c0", "chhbI_20", "chhbI_22", "chhbI_24", "chhbI_26", "chhbI_30", "chhbI_36", "k_c24_r15", "r0c_15", "tie15"]}
 for _d, _P in PROBES.items():
     for _n in RODS_FOR[_d]:
@@ -193,7 +202,7 @@ for _d, _P in PROBES.items():
 # the sources' bracket (duet/tests/landing_field.py v2 low / v2 high) on chosen probes: name@low, name@high
 BRACKET = {"low": dict(tau=4.0, rate=1.0, bearing=30.0), "high": dict(tau=8.0, rate=1.4)}
 BRACKET_FOR = {"overseer": ["c0", "b7_z", "ring_36", "sleeveB7", "ring_30", "t70_13.5", "t70_18", "k_z_r22.5_t13.5_b18", "k_z_r30_t13.5_b18", "k_z_r30_t18_b24",
-                            "k_today_r30_t13.5_b18", "k_today_r36_t18_b18", "k_today_r36_t18_b24"],
+                            "k_today_r30_t13.5_b18", "k_today_r36_t18_b18", "k_today_r36_t18_b24", "k_today_r30_t13.5_b24"],
                "scout": ["c0", "chhbI_20", "chhbI_22", "chhbI_24", "chhbI_26", "chhbI_28", "chhbI_30", "chhbI_36",
                          "k_c24_r15", "k_c26_r15", "k_c28_r15", "k_c30_r15", "r0c_15", "tie15"]}
 for _d, _P in PROBES.items():
