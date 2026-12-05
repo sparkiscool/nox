@@ -7,15 +7,16 @@
 set -u
 P=$1; TAG=$2; G=$3; TL=$4; shift 4
 [ "$TAG" = "-" ] && TAG=""
-RUN=pass5${TAG:+_$TAG}
+PS=${GH_PASS:-pass5}      # GH_PASS=pass6 (the system pass, 5 Dec) picks another pass's setups
+RUN=$PS${TAG:+_$TAG}
 OUT=duet/overseer/topo_runs/$P/$RUN
 mkdir -p "$OUT"
 echo "gh_job $P $RUN gen x$G time limit $TL s $(date -u +%FT%TZ)"
-python3 -u duet/overseer/topo_run.py "$P" --pass pass5 --gen-scale "$G" --time-limit "$TL" ${TAG:+--tag "$TAG"} "$@"
+python3 -u duet/overseer/topo_run.py "$P" --pass "$PS" --gen-scale "$G" --time-limit "$TL" ${TAG:+--tag "$TAG"} "$@"
 TRC=$?
 echo "topo_run rc $TRC $(date -u +%FT%TZ)"
 if [ -f "$OUT/$P.stl" ]; then
-  python3 -u duet/overseer/topo_rate.py "$P" --pass pass5 --h 1.0 --mesh "$OUT/$P.stl" --tag "$RUN" --mem-gb 12 \
+  python3 -u duet/overseer/topo_rate.py "$P" --pass "$PS" --h 1.0 --mesh "$OUT/$P.stl" --tag "$RUN" --mem-gb 12 \
     --copy-to "$OUT/rate.json"
   echo "topo_rate rc $? $(date -u +%FT%TZ)"
 fi
