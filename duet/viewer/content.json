@@ -93217,6 +93217,39 @@
   "lede": "The Scout is drawn and solid-checked, every printed part: 745.6 g, 6.10 min hover, every electronic on a drawn mount at its maker's size, every one of the 44 screws with room for its head and a straight key path (44 of 44). Carbon: 18 of your 420 mm sticks of the 3 mm tube. Nothing in the checks blocks printing, but the slicer has to confirm the supports on core (about 38 g of supports for 79 g), camera cradle (about 5 g of supports for 6 g); 29 part sizes are not published by the makers, so print the coupons first and measure. Topology: node B7 prints as the topology result; every other part stays drawn, because its topology result failed the solid check, had walls under 2 mm, broke the left-right mirror or was no stronger.",
   "groups": [
    {
+    "title": "Nodes grown round the rods: one node up close (4 Dec)",
+    "wide": true,
+    "svg": "<p style=\"margin:2px 0 8px\"><b>The same node twice: as drawn, and grown by topology with room all round its rods. The Scout one is the same weight and about 26 % less loaded in its worst landing.</b></p><p style=\"margin:8px 0 2px\"><b>Scout</b></p><figure class=\"nodev\" data-src=\"data/node_scout_B1.json\" role=\"group\" aria-label=\"Scout node B1 in 3D: drawn on the left, grown round its rods on the right\"><div class=\"nodestage\"><p class=\"nodemsg\">Loading the Scout node in 3D</p></div><figcaption><span class=\"nk nkd\">drawn</span> left, <span class=\"nk nkg\">grown round the rods</span> right, <span class=\"nk nkr\">rods</span> in their sockets. Drag to turn, scroll to zoom.</figcaption></figure><p style=\"margin:8px 0 2px\"><b>Overseer</b> (the red dot is a wall 1.4 mm thick, under the 2 mm minimum)</p><figure class=\"nodev\" data-src=\"data/node_overseer_B1.json\" role=\"group\" aria-label=\"Overseer node B1 in 3D: drawn on the left, grown round its rods on the right\"><div class=\"nodestage\"><p class=\"nodemsg\">Loading the Overseer node in 3D</p></div><figcaption><span class=\"nk nkd\">drawn</span> left, <span class=\"nk nkg\">grown round the rods</span> right, <span class=\"nk nkr\">rods</span> in their sockets. Drag to turn, scroll to zoom.</figcaption></figure>",
+    "text": "The old setup drew each socket's whole collar and the hub as fixed and only let topology add a thin shell on top, so it could only grow the base. This one fixes just a 2 mm lining round each rod bore and the bumper seat; the rest of the collars, the hub and the space between neighbouring sockets are room, so material can run out along the rods and web between them. One node per drone so far; the other variants are still being ranked, then the winner runs on every node.",
+    "headers": [
+     "Node",
+     "Drawn g (M)",
+     "Grown g (M)",
+     "Drawn worst (F)",
+     "Grown worst (F)",
+     "Solid check"
+    ],
+    "rows": [
+     [
+      "Scout B1",
+      "10.3",
+      "10.3",
+      "0.59",
+      "0.44",
+      "passes"
+     ],
+     [
+      "Overseer B1",
+      "13.7",
+      "12.6",
+      "0.82",
+      "0.37",
+      "one wall under 2 mm, not fixed yet"
+     ]
+    ],
+    "note": "Worst: the highest strength use over the node's landing and 35 g crash cases, 1.0 breaks (F, frame model); both worst cases are one foot first at 30 deg. The page shows each node cut down to a few thousand triangles; the print files keep every one. Run rr_lin26_rk2 on the branch."
+   },
+   {
     "title": "How landings are scored, checked (4 Dec)",
     "wide": true,
     "text": "Every comparison on both drones is scored by the height each one survives a landing. That model was never checked, so it was run in 98 forms (F) on both V2 frames: failure values across their published ranges, tilts from 10 to 45 deg, the bumper rate from 1.0 to 2.0, effective mass, and a full dynamic solve with damping. Today's model gives the Scout 88 cm and the Overseer 41 cm (F). The pick gives 23 and 17 cm (F).",
