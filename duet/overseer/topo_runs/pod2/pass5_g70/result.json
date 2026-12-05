@@ -7,7 +7,7 @@
   "specks_plain": 0,
   "bodies_eroded": 1,
   "eroded_volumes_mm3": [
-   8131.6
+   8131.7
   ],
   "sealed_voids": [],
   "inner_shells": [],
@@ -205,7 +205,7 @@
  "mass_g": 15.97,
  "watertight": true,
  "export": {
-  "faces_in": 115016,
+  "faces_in": 115022,
   "degenerate": 0,
   "folded": 6,
   "caps_split": 5,
@@ -215,7 +215,7 @@
   "n_dropped_shells": 0,
   "bodies": 1,
   "open_kept": [],
-  "faces": 115010,
+  "faces": 115016,
   "boundary_edges": 0,
   "nonmanifold_edges": 0,
   "watertight": true,
@@ -252,9 +252,9 @@
  },
  "memory_build": [
   {
-   "estimate_gb": 1.65,
+   "estimate_gb": 1.62,
    "parts": {
-    "held": 0.57,
+    "held": 0.54,
     "gate": 0.33,
     "mesh": 1.09
    },
@@ -267,13 +267,13 @@
    ],
    "faces": 194744,
    "when": "before the export cleanup",
-   "cleanup_gb": 1.05,
-   "measured_gb": 1.23
+   "cleanup_gb": 1.04,
+   "measured_gb": 1.21
   },
   {
-   "estimate_gb": 0.92,
+   "estimate_gb": 0.9,
    "parts": {
-    "held": 0.6,
+    "held": 0.57,
     "gate": 0.33,
     "mesh": 0.0
    },
@@ -286,12 +286,12 @@
    ],
    "faces": 0,
    "when": "before the solid check",
-   "measured_gb": 1.59
+   "measured_gb": 1.54
   }
  ],
  "stl": "pod2.stl",
  "view_stl": "pod2_view.stl",
- "view_faces": 115010,
+ "view_faces": 115016,
  "preview": null,
  "layout": {
   "settings": {
@@ -431,14 +431,14 @@
    }
   },
   "cavity": {
-   "last": 0.9797921160450663,
+   "last": 0.979792027063976,
    "ratio": 5.0,
-   "T0": 54.21969440923547,
+   "T0": 54.21969440923548,
    "row": false
   },
   "formulation": "v2: real loads + connectivity row",
   "conn_ratio": 20.0,
-  "conn_last": 11.428528545117988,
+  "conn_last": 11.428529996172637,
   "conn_bodies": 5,
   "conn_hub": 2,
   "robust_gamma": null,
@@ -482,13 +482,13 @@
    "default"
   ]
  },
- "build_s": 95.9,
- "layout_s": 286,
- "peak_gb": 1.636512,
+ "build_s": 81.7,
+ "layout_s": 325,
+ "peak_gb": 1.634176,
  "memory": {
-  "estimate_gb": 1.42,
+  "estimate_gb": 1.41,
   "parts": {
-   "held": 0.61,
+   "held": 0.6,
    "factor": 0.32,
    "assembly": 0.13,
    "block": 0.32,
@@ -500,9 +500,9 @@
   "backend": "direct",
   "block": 64,
   "build": {
-   "estimate_gb": 1.48,
+   "estimate_gb": 1.47,
    "parts": {
-    "held": 0.61,
+    "held": 0.6,
     "gate": 0.87,
     "mesh": 0.0
    },
@@ -930,5 +930,5 @@
    1.0
   ]
  ],
- "total_s": 382
+ "total_s": 407
 }
