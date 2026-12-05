@@ -676,6 +676,27 @@ least member to 6.25 mm (gate_member), so a value under that is a no-op; the fin
 variant needed a new setup, so it runs in round 6b (pass6, body room 10). The first push of 6b (run 47519903237, on 0ad278db)
 was cancelled at its plan, before any job, to take the PCTG-CF nodes and the engine fixes; 6b runs on 2c755135.
 
+Results (rated 5 Dec on the 6a commits: rate.json at h 1.0, layer rule 0.585 on with every mesh present; gate = nox/solid_check.py
+rc 0 plain and at erode 1.0 on the print file, plus the same two on its x-mirror; 2.0 mm wall):
+
+| Part | Variant | Mass g (M) | Drawn g (M) | Gate plain / 1.0 | Worst at 0.585 (E) | Verdict |
+|---|---|---|---|---|---|---|
+| pod 1 | g100h12 | 23.16 | 20.06 | 0 / 0, mirror PASS | 0.677 landing tilt 30 az 0 on XB7 (as-built 0.339 vs 0.5) | PASS, picked |
+| pod 1 | g130h15 | 25.23 | 20.06 | 0 / 0, mirror PASS | 0.641 | PASS |
+| pod 1 | g130h12 | 25.92 | 20.06 | 0 / 0 | 0.692 | PASS |
+| pod 1 | g150h15 | 27.05 | 20.06 | 0 / 0 | 0.652 | PASS |
+| CMB | g100h12 | 26.39 | 26.4 | 0 / 0, mirror PASS | 0.533 landing flat (as-built 0.267); handling 0.423 mid CMB-T3 +y | PASS, picked |
+| CMB | g100h15 | 26.39 | 26.4 | 1 / 1 (hold released) | handling 0.992 | FAIL |
+| CMB | g130h15 | 29.69 | 26.4 | 1 / 1 | 0.517 | FAIL |
+| CMB | g100mm8 | 26.45 | 26.4 | 1 / 1 | 0.71 | FAIL |
+
+Picks (DEFAULT, the lightest passing variant each; alternative: pod 1 g130h15, 2.1 g heavier, worst 0.641): motor pod 1
+pass5_g100h12 (and pod 4, its y-mirror), 3.1 g over drawn (its finer grid is what clears the 1.12 mm walls of pass5); node CMB
+pass5_g100h12, the same grams as drawn. Both in `topo/pass5/picks.json`; `topo_swap.py --picks` rebuilt the topo assembly: 11
+swapped (B3, CMB, pods 1 to 4, plates 1 to 4, rear stop), 15 kept drawn, no overlaps, 35 solid files 0 fail, 2288 g (E), CG 0.4 mm
+off the thrust axis pack in (E); landing worst one foot XB5 tilt 30 at 41.9 cm (B5-CS-), flat drop 1.0 m breaks KM--CA2; first
+elastic mode 58.4 Hz, sensor 106.0 Hz, pod 50.7 Hz (F). Nothing in 6a still fails; round 6b (pass6) is rated when it finishes.
+
 #### pass6: the system pass for the core, the head mount and the pack carrier (5 Dec, DEFAULT; runs: GitHub run 47521176190)
 
 Base: one build on the coordinator's frame at 2c755135 (the node split, B7's rod3xL sockets, S0's 22.5 sockets at NA and B0, the
