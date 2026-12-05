@@ -54,6 +54,10 @@ def main():
         else:
             os.environ.pop("NODE_ROOM", None)
             flags = ["--req", "--build", a.build]
+        # each slide's first direction only (5 Dec, nodes5): the FC stack's +z alternative swept a 39 x 30 x 13 box through RC's hub
+        # and left RC's room no cell joined to its support (no design cells on every RC run); the parts worker's passes use the same
+        # (topo_prep --slide-first, pass3: "RC's legs close the top by design"); the FC slides out -y
+        flags.append("--slide-first")
         sys.argv = [TP.__file__, "--pass", pas, "--only", ps] + flags
         t0 = time.time()
         TP.main()

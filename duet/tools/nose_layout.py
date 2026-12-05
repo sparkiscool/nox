@@ -81,6 +81,15 @@ def _fix(R, tok):
         a, b = tok.split("_")[1:]
         ma, mb = TWIN.get(a, a), TWIN.get(b, b)
         msec({f"{a}-{b}": "rod3L", f"{ma}-{mb}": "rod3L"})
+    elif tok.startswith("ring") and tok[4:].isdigit():   # an inner ring on the roof (nodes6 probe, 5 Dec): R0..R7 at pct % of each
+        f = int(tok[4:]) / 100.0                          # spoke RC-Ti from RC, RC-Ti split there, the R nodes joined in a ring
+        T = ["T0", "T1", "T2", "T3", "T4", "T5", "T6", "T7"]
+        P = _ring("RC", *T)
+        rc = P[0]
+        nod({f"R{i}": tuple(float(x) for x in rc + f * (P[i + 1] - rc)) for i in range(8)})
+        R["DROP"] = tuple(R["DROP"]) + tuple(f"RC-{t}" for t in T)
+        R["ADD"] = tuple(R["ADD"]) + tuple(("RC", f"R{i}", "rod3", "cage") for i in range(8)) + \
+            tuple((f"R{i}", T[i], "rod3", "cage") for i in range(8)) + tuple((f"R{i}", f"R{(i + 1) % 8}", "rod3", "cage") for i in range(8))
     elif tok.startswith("U_") and tok.count("_") == 2:   # that rod and its mirror a 6 x 4 tube (tube64t; nodes5, RC's spokes)
         a, b = tok.split("_")[1:]
         ma, mb = TWIN.get(a, a), TWIN.get(b, b)
