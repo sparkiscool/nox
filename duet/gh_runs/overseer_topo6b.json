@@ -1,0 +1,13 @@
+{"runs": [
+ {"name": "overseer-core-pass6_g130", "cmd": "GH_PASS=pass6 bash duet/overseer/gh_job.sh core g130 1.3 9000", "out": "duet/overseer/topo_runs/core/pass6_g130", "minutes": 340},
+ {"name": "overseer-core-pass6_g160", "cmd": "GH_PASS=pass6 bash duet/overseer/gh_job.sh core g160 1.6 9000", "out": "duet/overseer/topo_runs/core/pass6_g160", "minutes": 340},
+ {"name": "overseer-core-pass6_g200", "cmd": "GH_PASS=pass6 bash duet/overseer/gh_job.sh core g200 2.0 9000", "out": "duet/overseer/topo_runs/core/pass6_g200", "minutes": 340},
+ {"name": "overseer-head-pass6_g100", "cmd": "GH_PASS=pass6 bash duet/overseer/gh_job.sh head g100 1.0 9000 --set early_beta=0", "out": "duet/overseer/topo_runs/head/pass6_g100", "minutes": 340},
+ {"name": "overseer-head-pass6_g160", "cmd": "GH_PASS=pass6 bash duet/overseer/gh_job.sh head g160 1.6 9000 --set early_beta=0", "out": "duet/overseer/topo_runs/head/pass6_g160", "minutes": 340},
+ {"name": "overseer-head-pass6_g220", "cmd": "GH_PASS=pass6 bash duet/overseer/gh_job.sh head g220 2.2 9000 --set early_beta=0", "out": "duet/overseer/topo_runs/head/pass6_g220", "minutes": 340},
+ {"name": "overseer-carrier-pass6_g100", "cmd": "GH_PASS=pass6 bash duet/overseer/gh_job.sh carrier g100 1.0 9000", "out": "duet/overseer/topo_runs/carrier/pass6_g100", "minutes": 340},
+ {"name": "overseer-carrier-pass6_g130", "cmd": "GH_PASS=pass6 bash duet/overseer/gh_job.sh carrier g130 1.3 9000", "out": "duet/overseer/topo_runs/carrier/pass6_g130", "minutes": 340},
+ {"name": "overseer-carrier-pass6_g160", "cmd": "GH_PASS=pass6 bash duet/overseer/gh_job.sh carrier g160 1.6 9000", "out": "duet/overseer/topo_runs/carrier/pass6_g160", "minutes": 340},
+ {"name": "overseer-CMB-pass6_g100", "cmd": "GH_PASS=pass6 bash duet/overseer/gh_job.sh CMB g100 1.0 9000", "out": "duet/overseer/topo_runs/CMB/pass6_g100", "minutes": 340},
+ {"name": "overseer-CMB-pass6_g130", "cmd": "GH_PASS=pass6 bash duet/overseer/gh_job.sh CMB g130 1.3 9000", "out": "duet/overseer/topo_runs/CMB/pass6_g130", "minutes": 340}
+]}

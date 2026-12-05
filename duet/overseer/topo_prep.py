@@ -63,11 +63,13 @@ PARAMS = {}         # the build's design parameters (main): the pack's holds (pa
 ROOM_K = {}         # --room key=body,grow: one part's body room and chunk growth (pass5: one build for every part)
 LINING = {}         # pass6 (--lining key=mm): that part's socket collars drawn this much thicker than built, so a 2.0 collar wall with
 #                     0.5 resin grooves keeps 2.0 at the grooves (pass5's audit: the core's and the head's collars read 1.0 to 1.5)
-PATCH_OPEN = 0.0    # pass6 (--patch-open mm): each held skin opened (eroded then grown back this much along the axes), so no slice
-#                     thinner than 2 x this stays drawn: a skin's box or a strap's skin cut a wall into a 1.2 to 1.5 mm slice (pass6's first
-#                     audit: the core's front wall under the UBEC's box 1,032 mm3 at 1.5, the L2's skin on the head 1.41, the carrier's
-#                     bars under the straps 3,739 mm3 at 1.5, the rear camera's on CMB 1.5); growing the skin 2.0 left 1.5 where the box
-#                     face sat 0.5 short of the wall. The slice goes back to room (the part had it, the engine may keep it)
+PATCH_FIT = False   # pass6 (--patch-fit): each held skin (and the rear stop's bond) grown into its part by the least of 0, 2, 4.5, 7 mm
+#                     that leaves no wall under 2.0 in it by the gate's own rule (topo.audit.drawn_walls): a skin's box or a strap's skin
+#                     cut a wall into a 0.8 to 1.5 mm slice (pass6's first audit: the core's front wall under the UBEC's box 1,032 mm3 at
+#                     1.5, the L2's skin on the head 1.41, the carrier's bars under the straps 3,739 mm3 at 1.5, the bond 0.8, the rear
+#                     camera's on CMB 1.5). One fixed growth (2.0) left 1.5 where the box face sat 0.5 short of a wall; an axis opening
+#                     broke the shelf's skins into 0.5 mm layers (manifold on coplanar copies)
+FIT_STEPS = (0.0, 2.0, 4.5, 7.0)
 CLIP = {}           # pass6 (--clip key=mm): that part's room clipped to its drawn part's box + mm a side (the whole core: 189 mm of room
 #                     on a 180 bed, over the grid's 300,000 cells at h 2.2)
 NODE_PICKS = None   # pass6 (--node-picks json): the node worker's picked results (duet/overseer/topo/node_picks.json) kept out as built
@@ -187,14 +189,20 @@ def chunk_room(orig, g=ROOM_GROW, chunk=CHUNK):
     return U(parts)
 
 
-def opened(m, t):
-    """m eroded t along each axis (the intersection of its six moved copies), then grown back t (nudged) inside m: every axis-aligned
-    slice of m thinner than 2 t goes"""
-    e = m
-    for ax in np.eye(3):
-        for sg in (1.0, -1.0):
-            e = e ^ m.translate((sg * t * ax).tolist())
-    return m ^ nudged(e, t) if not e.is_empty() else e
+def fit_patch(orig, patch):
+    """the skin grown into the part (nudged, inside orig) by the least of FIT_STEPS that leaves no wall under 2.0 in it by the gate's
+    rule (topo.audit.drawn_walls on the skin alone): (skin, growth mm). If none is clean, the part's whole section in the skin's box
+    ("box": a strap's U skin round a bar stayed 1.5 to 1.8 thick at every growth; the bar's own section there has no thin wall)"""
+    from duet.topo.audit import drawn_walls
+    for g_ in FIT_STEPS:
+        p_ = patch if g_ == 0 else orig ^ nudged(patch, g_)
+        try:
+            if not drawn_walls(p_, mf.Manifold()):
+                return p_, g_
+        except Exception:                                   # noqa: BLE001  (an empty or degenerate skin: take the next step)
+            continue
+    bb = np.asarray(patch.bounding_box(), float)
+    return orig ^ box(bb[:3] - 0.01, bb[3:] + 0.01), "box"
 
 
 def nudged(m, t):
@@ -372,6 +380,8 @@ def pack_holds(name, orig, solids):
                 out[f"guide {nm} {sn}"] = orig ^ box([b0, ya, zt - S_["gd"]], [b1, yb, zt])
         if "pack rear stop" in solids:
             out["bond"] = orig ^ nudged(solids["pack rear stop"], 0.8)
+            if PATCH_FIT:                      # the 0.8 skin alone is a 0.8 slice (pass6's audit): grown to a clean 2.0
+                out["bond"] = fit_patch(orig, out["bond"])[0]
     elif name == "core":
         xf = xp + L / 2 + S_["gap"]
         for sy, sn in ((1, "+y"), (-1, "-y")):
@@ -409,10 +419,9 @@ def part_setup(D, A, name, key, cases, keep_all, swap, rods_all, solids, hold):
             patch = orig ^ box(bb[:3] - SKIN, bb[3:] + SKIN)
         if patch.is_empty():
             continue
-        if PATCH_OPEN > 0:                          # no slice under 2 x PATCH_OPEN left drawn at the skin's faces
-            patch = opened(patch, PATCH_OPEN)
-            if patch.is_empty() or patch.volume() < 3.0:
-                continue
+        if PATCH_FIT:                               # no slice under 2.0 left drawn at the skin's faces
+            patch, g_ = fit_patch(orig, patch)
+            S.notes.append(f"held {nm}: skin grown {g_} mm into the part (no wall under 2.0 in it)")
         S.drawn.append(patch)
         held[nm] = (S.region(f"held {nm}", patch), mg)
         S.notes.append(f"held {nm}: {patch.volume():.0f} mm3 skin, {mg} g")
@@ -586,7 +595,7 @@ def main():
     ap.add_argument("--plates", action="store_true", help="run motor plate 1 too (2 to 4 its posed copies)")
     ap.add_argument("--room", action="append", default=[], help="key=body,grow: that part's body room and chunk growth")
     ap.add_argument("--lining", action="append", default=[], help="key=mm: that part's socket collars this much thicker (pass6)")
-    ap.add_argument("--patch-open", type=float, default=0.0, help="each held skin opened by this (no slice under 2 x; pass6)")
+    ap.add_argument("--patch-fit", action="store_true", help="each held skin grown into its part until no wall under 2.0 (pass6)")
     ap.add_argument("--hold-depth", type=float, default=1.5, help="mm of each pack bearing feature drawn as its hold (pass6: 3)")
     ap.add_argument("--clip", action="append", default=[], help="key=mm: that part's room within its drawn box + mm a side (pass6)")
     ap.add_argument("--node-picks", help="the node worker's picks JSON: picked node results kept out as built (pass6)")
@@ -596,7 +605,7 @@ def main():
     globals().update(BODY_ROOM=a.body_room, ROOM_GROW=a.room_grow, STRAP_SKIN=a.strap_skin, SLIDE_DIRS=1 if a.slide_first else None,
                      HSET={k: float(v) for k, v in (x.split("=") for x in a.h)}, REQ=a.req, PLATES=a.plates,
                      ROOM_K={k: tuple(float(t) for t in v.split(",")) for k, v in (x.split("=") for x in a.room)},
-                     LINING={k: float(v) for k, v in (x.split("=") for x in a.lining)}, PATCH_OPEN=a.patch_open, NODE_PICKS=a.node_picks,
+                     LINING={k: float(v) for k, v in (x.split("=") for x in a.lining)}, PATCH_FIT=a.patch_fit, NODE_PICKS=a.node_picks,
                      CLIP={k: float(v) for k, v in (x.split("=") for x in a.clip)}, HOLD_D=a.hold_depth)
     if a.plates:
         TWIN_OF.update({f"motor plate {k}": ("motor plate 1", "pose") for k in (2, 3, 4)})
