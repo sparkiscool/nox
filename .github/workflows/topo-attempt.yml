@@ -2,8 +2,9 @@
 # memory must carry on and finish without Claude checking on them).
 # Each attempt: restores the job's out folder (checkpoints included) from the cache of this workflow run, skips if an
 # earlier attempt ended done, failed or capped (duet/gh_runs/state.py), else adds 16 GB swap and runs the command, which
-# resumes from its checkpoints (duet/topo/run.py keeps ck*.npz in the out folder). Then, pass or fail: saves the out
-# folder to the cache for the next attempt and commits it (checkpoints left out) back onto the branch.
+# resumes from its checkpoints (duet/topo/run.py keeps ck*.npz in the out folder). Then commits the out folder (checkpoints
+# left out) back onto the branch, pass or fail, and on a timeout or out-of-memory stop saves it, checkpoints included, to the
+# cache for the next attempt.
 name: topo-attempt
 
 on:
@@ -30,6 +31,8 @@ jobs:
       REF: ${{ github.ref_name }}
     steps:
       - uses: actions/checkout@v4
+        with:      # attempt 2 and 3 start from the branch tip, which carries the earlier attempt's committed out folder and state
+          ref: ${{ inputs.attempt > 1 && github.ref_name || github.sha }}
       - name: earlier attempts
         uses: actions/cache/restore@v4
         with:
@@ -63,8 +66,11 @@ jobs:
           timeout --signal=INT --kill-after=300 "${MINUTES}m" bash -c "$CMD" 2>&1 | tee -a "$OUT/gh_run.log"
           rc=${PIPESTATUS[0]}
           python3 duet/gh_runs/state.py record "$rc" "$(( $(date +%s) - start ))"
-      - name: save for the next attempt
+      - id: st
         if: always() && steps.gate.outputs.go == 'true'
+        run: echo "state=$(python3 -c "import json;print(json.load(open('$OUT/gh_state.json'))['state'])" 2>/dev/null || echo none)" >> "$GITHUB_OUTPUT"
+      - name: save for the next attempt   # only what the next attempt resumes: a timeout or an out-of-memory stop
+        if: always() && (steps.st.outputs.state == 'timeout' || steps.st.outputs.state == 'oom')
         uses: actions/cache/save@v4
         with:
           path: ${{ inputs.out }}
