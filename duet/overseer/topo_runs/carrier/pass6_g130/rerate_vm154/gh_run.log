@@ -1,0 +1,21 @@
+== attempt 1 (prev none) 2026-12-05T19:14:52Z
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/trimesh/triangles.py:550: RuntimeWarning: divide by zero encountered in divide
+  inverse_denominator = 1.0 / (dot00 * dot11 - dot01 * dot01)
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/trimesh/triangles.py:555: RuntimeWarning: invalid value encountered in subtract
+  barycentric[:, 0] = 1 - barycentric[:, 1] - barycentric[:, 2]
+carrier: grid (120, 64, 144) h 1.0 = 1,105,920 cells; design 29,931 (29.9 cm3), drawn 49,851, void 1,026,138
+  support default: 584 cells, 1619 nodes
+Traceback (most recent call last):
+  File "/home/runner/work/nox/nox/duet/overseer/topo_rate.py", line 132, in <module>
+    main()
+    ~~~~^^
+  File "/home/runner/work/nox/nox/duet/overseer/topo_rate.py", line 112, in main
+    res = rate(sd, mesh, a.h, a.backend, loads_in=a.loads_in, mem_gb=a.mem_gb)
+  File "/home/runner/work/nox/nox/duet/overseer/topo_rate.py", line 61, in rate
+    L = Layout(p, gen_cm3=max(0.01, 0.5 * free_cm3), settings=s, log=lambda *_: None)   # rating reads the mesh): half the free part
+  File "/home/runner/work/nox/nox/duet/topo/layout.py", line 1570, in __init__
+    super().__init__(*a, **k)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/runner/work/nox/nox/duet/topo/layout.py", line 379, in __init__
+    raise ValueError(f"layout: mass target gives volfrac {self.volfrac:.3f}; must be in (0, 1)")
+ValueError: layout: mass target gives volfrac 739.629; must be in (0, 1)
