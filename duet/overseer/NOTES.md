@@ -733,7 +733,7 @@ if none passes, the L2's load path goes back to the system pass (Hard rule: a br
 - the head g100 / g160 re-rated with the fixed rater.
 - pass7 setups (`duet/overseer/topo/pass7/`, built on the moved pack; all-up 2314.6 g M): core h 2.3 (217,620 box cells), head h 2.15 (202,005), rear stop h 1.0 (123,000), all under the runner's 300,000 (E).
 
-**Round 8, carrier** (5 Dec, DEFAULT; branch `carrier-conn`, `duet/gh_runs/overseer_topo_carrier8.json`, GitHub run RUNID):
+**Round 8, carrier** (5 Dec, DEFAULT; branch `carrier-conn`, `duet/gh_runs/overseer_topo_carrier8.json`, GitHub run 47580215121):
 - Engine: one Settings option, `body_conn` (layout.py, default 26, so every other part runs as before). At 6 the drawn bodies are
   labelled by faces in `Layout._anchors` (ties and the connectivity row) and in `members_reach` / `gate_member_mm` (run.py passes it
   on). Labels alone are not enough: the FE and the row are node based, so two cells that share an edge share two nodes and still pass
