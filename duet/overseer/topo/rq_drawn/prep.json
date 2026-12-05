@@ -2,279 +2,303 @@
  "parts": {
   "T0": {
    "name": "node T0",
-   "cases": 12,
-   "support": "face",
-   "drawn_mm3": 5583.6,
-   "env_mm3": 19810.8,
-   "orig_mm3": 6092.3,
+   "cases": 14,
+   "support": "sock T0-T1",
+   "drawn_mm3": 3786.6,
+   "env_mm3": 14452.4,
+   "orig_mm3": 3908.2,
    "case_names": [
-    "land30 tilt 30 az 135 on XB2 (2.8 g)",
-    "land30 tilt 30 az 225 on XB4 (2.8 g)",
-    "land30 tilt 15 az 135 on XB2 (28.7 g)",
-    "land30 tilt 30 az 315 on XB6 (38.8 g)",
-    "land30 tilt 15 az 315 on XB6 (40.7 g)",
-    "land30 tilt 30 az 45 on XB0 (38.8 g)",
-    "hit +x 1.5 m/s (11.6 g)",
-    "hit +z 1.5 m/s (26.6 g)",
-    "hit +y 1.5 m/s (19.9 g)",
-    "hand 50 N on T0 +z",
-    "hand 50 N on T0 -z",
-    "hand 50 N on T0 +x"
+    "landing tilt30 az135 on XB2 [x2, limit 0.5]",
+    "landing tilt30 az225 on XB4 [x2, limit 0.5]",
+    "landing tilt15 az135 on XB2 [x2, limit 0.5]",
+    "landing tilt30 az315 on XB6 [x2, limit 0.5]",
+    "landing tilt30 az45 on XB0 [x2, limit 0.5]",
+    "landing tilt15 az315 on XB6 [x2, limit 0.5]",
+    "landing tilt15 az45 on XB0 [x2, limit 0.5]",
+    "landing tilt30 az180 on XB3 [x2, limit 0.5]",
+    "hit wall +x on NA-XB0-XB7 [x1, limit 1]",
+    "hit wall +z on T0-T1-T2-T3-T4-T5-T6-T7-RC-RB [x1, limit 1]",
+    "hit wall +y on T1-T2-XB1 [x1, limit 1]",
+    "handling 50 N at the middle of T7-T0 along its +z [x1, limit 1]",
+    "handling 50 N at the middle of T7-T0 along its -z [x1, limit 1]",
+    "handling 50 N at the middle of T7-T0 along its +y [x1, limit 1]"
    ],
-   "s": 2.0
+   "s": 3.0
   },
   "T1": {
    "name": "node T1",
-   "cases": 12,
-   "support": "face",
-   "drawn_mm3": 6632.9,
-   "env_mm3": 38792.8,
-   "orig_mm3": 7110.7,
+   "cases": 14,
+   "support": "sock T1-B1",
+   "drawn_mm3": 5016.3,
+   "env_mm3": 28538.8,
+   "orig_mm3": 5038.6,
    "case_names": [
-    "land30 tilt 30 az 135 on XB2 (2.8 g)",
-    "land30 tilt 15 az 135 on XB2 (28.7 g)",
-    "land30 tilt 30 az 315 on XB6 (38.8 g)",
-    "land30 tilt 30 az 90 on XB1 (32.0 g)",
-    "land30 tilt 15 az 90 on XB1 (27.2 g)",
-    "land30 tilt 15 az 225 on XB4 (27.0 g)",
-    "hit +y 1.5 m/s (19.9 g)",
-    "hit -z 1.5 m/s (47.4 g)",
-    "hit +x 1.5 m/s (11.6 g)",
-    "hand 50 N on T1 +z",
-    "hand 50 N on T1 -z",
-    "hand 50 N on T1 +y"
+    "landing tilt30 az135 on XB2 [x2, limit 0.5]",
+    "landing tilt15 az135 on XB2 [x2, limit 0.5]",
+    "landing tilt15 az90 on XB1 [x2, limit 0.5]",
+    "landing tilt30 az90 on XB1 [x2, limit 0.5]",
+    "landing tilt15 az225 on XB4 [x2, limit 0.5]",
+    "landing tilt30 az45 on XB0 [x2, limit 0.5]",
+    "landing tilt30 az315 on XB6 [x2, limit 0.5]",
+    "landing flat on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4 [x2, limit 0.5]",
+    "hit wall +y on T1-T2-XB1 [x1, limit 1]",
+    "hit wall +z on T0-T1-T2-T3-T4-T5-T6-T7-RC-RB [x1, limit 1]",
+    "hit wall -z on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4 [x1, limit 1]",
+    "handling 50 N at the middle of T1-T2 along its +y [x1, limit 1]",
+    "handling 50 N at the middle of T1-T2 along its -y [x1, limit 1]",
+    "handling 50 N at the middle of T1-T2 along its +z [x1, limit 1]"
    ],
-   "s": 2.0
+   "s": 3.9
   },
   "T2": {
    "name": "node T2",
-   "cases": 12,
-   "support": "face",
-   "drawn_mm3": 5959.6,
-   "env_mm3": 23095.7,
-   "orig_mm3": 6358.4,
+   "cases": 14,
+   "support": "sock T2-B1",
+   "drawn_mm3": 4019.2,
+   "env_mm3": 16512.9,
+   "orig_mm3": 4044.1,
    "case_names": [
-    "land30 tilt 30 az 135 on XB2 (2.8 g)",
-    "land30 tilt 15 az 135 on XB2 (28.7 g)",
-    "land30 tilt 15 az 90 on XB1 (27.2 g)",
-    "land30 tilt 30 az 90 on XB1 (32.0 g)",
-    "land30 tilt 15 az 225 on XB4 (27.0 g)",
-    "land30 tilt 30 az 315 on XB6 (38.8 g)",
-    "hit -x 1.5 m/s (27.1 g)",
-    "hit +y 1.5 m/s (19.9 g)",
-    "hit -z 1.5 m/s (47.4 g)",
-    "hand 50 N on T2 +y",
-    "hand 50 N on T2 -y",
-    "hand 50 N on T2 +z"
+    "landing tilt30 az135 on XB2 [x2, limit 0.5]",
+    "landing tilt15 az135 on XB2 [x2, limit 0.5]",
+    "landing tilt15 az90 on XB1 [x2, limit 0.5]",
+    "landing tilt30 az90 on XB1 [x2, limit 0.5]",
+    "landing tilt15 az225 on XB4 [x2, limit 0.5]",
+    "landing tilt30 az315 on XB6 [x2, limit 0.5]",
+    "landing tilt30 az45 on XB0 [x2, limit 0.5]",
+    "landing flat on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4 [x2, limit 0.5]",
+    "hit wall +z on T0-T1-T2-T3-T4-T5-T6-T7-RC-RB [x1, limit 1]",
+    "hit wall +y on T1-T2-XB1 [x1, limit 1]",
+    "hit wall -z on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4 [x1, limit 1]",
+    "handling 50 N at the middle of T1-T2 along its +y [x1, limit 1]",
+    "handling 50 N at the middle of T1-T2 along its -y [x1, limit 1]",
+    "handling 50 N at the middle of T1-T2 along its +z [x1, limit 1]"
    ],
-   "s": 1.9
+   "s": 4.8
   },
   "T3": {
    "name": "node T3",
-   "cases": 12,
-   "support": "face",
-   "drawn_mm3": 6222.9,
-   "env_mm3": 28028.3,
-   "orig_mm3": 7018.1,
+   "cases": 14,
+   "support": "sock T3-CMB",
+   "drawn_mm3": 4416.2,
+   "env_mm3": 25226.5,
+   "orig_mm3": 4872.3,
    "case_names": [
-    "land30 tilt 15 az 135 on XB2 (28.7 g)",
-    "land30 tilt 0 (62.2 g)",
-    "land30 tilt 15 az 0 on XB7 (49.3 g)",
-    "land30 tilt 30 az 0 on XB7 (59.0 g)",
-    "land30 tilt 30 az 135 on XB2 (2.8 g)",
-    "land30 tilt 15 az 180 on XB3 (42.6 g)",
-    "hit -z 1.5 m/s (47.4 g)",
-    "hit -x 1.5 m/s (27.1 g)",
-    "hit +z 1.5 m/s (26.6 g)",
-    "hand 50 N on T3 +x",
-    "hand 50 N on T3 -x",
-    "hand 50 N on T3 +z"
+    "landing tilt15 az135 on XB2 [x2, limit 0.5]",
+    "landing flat on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4 [x2, limit 0.5]",
+    "landing tilt15 az0 on XB7 [x2, limit 0.5]",
+    "landing tilt30 az0 on XB7 [x2, limit 0.5]",
+    "landing tilt30 az135 on XB2 [x2, limit 0.5]",
+    "landing tilt15 az180 on XB3 [x2, limit 0.5]",
+    "landing tilt30 az45 on XB0 [x2, limit 0.5]",
+    "landing tilt30 az180 on XB3 [x2, limit 0.5]",
+    "hit wall -z on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4 [x1, limit 1]",
+    "hit wall -x on XB3-T3-RB-T4 [x1, limit 1]",
+    "hit wall +z on T0-T1-T2-T3-T4-T5-T6-T7-RC-RB [x1, limit 1]",
+    "handling 50 N at the middle of RC-T3 along its +y [x1, limit 1]",
+    "handling 50 N at the middle of RC-T3 along its -y [x1, limit 1]",
+    "handling 50 N at the middle of RC-T3 along its +z [x1, limit 1]"
    ],
-   "s": 1.9
+   "s": 5.3
   },
   "B0": {
    "name": "node B0",
-   "cases": 12,
+   "cases": 14,
    "support": "face",
-   "drawn_mm3": 11453.4,
+   "drawn_mm3": 11556.7,
    "env_mm3": 77061.2,
    "orig_mm3": 13328.3,
    "case_names": [
-    "land30 tilt 15 az 315 on XB6 (40.7 g)",
-    "land30 tilt 30 az 315 on XB6 (38.8 g)",
-    "land30 tilt 0 (62.2 g)",
-    "land30 tilt 15 az 45 on XB0 (40.7 g)",
-    "land30 tilt 30 az 45 on XB0 (38.8 g)",
-    "land30 tilt 30 az 180 on XB3 (56.2 g)",
-    "hit -z 1.5 m/s (47.4 g)",
-    "hit +z 1.5 m/s (26.6 g)",
-    "hit -x 1.5 m/s (27.1 g)",
-    "hand 50 N on B0 +z",
-    "hand 50 N on B0 -z",
-    "hand 50 N on B0 +y"
+    "landing tilt30 az315 on XB6 [x2, limit 0.5]",
+    "landing tilt15 az315 on XB6 [x2, limit 0.5]",
+    "landing flat on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4 [x2, limit 0.5]",
+    "landing tilt15 az45 on XB0 [x2, limit 0.5]",
+    "landing tilt30 az180 on XB3 [x2, limit 0.5]",
+    "landing tilt15 az180 on XB3 [x2, limit 0.5]",
+    "landing tilt30 az45 on XB0 [x2, limit 0.5]",
+    "landing tilt15 az270 on XB5 [x2, limit 0.5]",
+    "hit wall -z on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4 [x1, limit 1]",
+    "hit wall +z on T0-T1-T2-T3-T4-T5-T6-T7-RC-RB [x1, limit 1]",
+    "hit wall -x on XB3-T3-RB-T4 [x1, limit 1]",
+    "handling 50 N at the middle of NA-B0 along its +z [x1, limit 1]",
+    "handling 50 N at the middle of NA-B0 along its -z [x1, limit 1]",
+    "handling 50 N at the middle of NA-B0 along its +y [x1, limit 1]"
    ],
-   "s": 1.9
+   "s": 8.0
   },
   "B1": {
    "name": "node B1",
-   "cases": 12,
+   "cases": 14,
    "support": "face",
-   "drawn_mm3": 10677.7,
+   "drawn_mm3": 10810.8,
    "env_mm3": 50159.9,
    "orig_mm3": 11348.0,
    "case_names": [
-    "land30 tilt 30 az 90 on XB1 (32.0 g)",
-    "land30 tilt 15 az 225 on XB4 (27.0 g)",
-    "land30 tilt 15 az 90 on XB1 (27.2 g)",
-    "land30 tilt 0 (62.2 g)",
-    "land30 tilt 30 az 135 on XB2 (2.8 g)",
-    "land30 tilt 30 az 180 on XB3 (56.2 g)",
-    "hit +y 1.5 m/s (19.9 g)",
-    "hit -z 1.5 m/s (47.4 g)",
-    "hit +z 1.5 m/s (26.6 g)",
-    "hand 50 N on B1 +y",
-    "hand 50 N on B1 -y",
-    "hand 50 N on B1 +z"
+    "landing tilt30 az90 on XB1 [x2, limit 0.5]",
+    "landing tilt15 az225 on XB4 [x2, limit 0.5]",
+    "landing tilt15 az90 on XB1 [x2, limit 0.5]",
+    "landing flat on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4 [x2, limit 0.5]",
+    "landing tilt30 az135 on XB2 [x2, limit 0.5]",
+    "landing tilt30 az180 on XB3 [x2, limit 0.5]",
+    "landing tilt15 az180 on XB3 [x2, limit 0.5]",
+    "landing tilt15 az315 on XB6 [x2, limit 0.5]",
+    "hit wall +y on T1-T2-XB1 [x1, limit 1]",
+    "hit wall -z on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4 [x1, limit 1]",
+    "hit wall -x on XB3-T3-RB-T4 [x1, limit 1]",
+    "handling 50 N at the middle of B1-T2 along its +y [x1, limit 1]",
+    "handling 50 N at the middle of B1-T2 along its -y [x1, limit 1]",
+    "handling 50 N at the middle of B1-B2 along its +y [x1, limit 1]"
    ],
-   "s": 1.4
+   "s": 5.2
   },
   "B2": {
    "name": "node B2",
-   "cases": 12,
+   "cases": 14,
    "support": "face",
-   "drawn_mm3": 8234.2,
+   "drawn_mm3": 8302.1,
    "env_mm3": 33261.7,
    "orig_mm3": 8811.0,
    "case_names": [
-    "land30 tilt 15 az 225 on XB4 (27.0 g)",
-    "land30 tilt 15 az 90 on XB1 (27.2 g)",
-    "land30 tilt 30 az 90 on XB1 (32.0 g)",
-    "land30 tilt 0 (62.2 g)",
-    "land30 tilt 15 az 135 on XB2 (28.7 g)",
-    "land30 tilt 15 az 45 on XB0 (40.7 g)",
-    "hit -z 1.5 m/s (47.4 g)",
-    "hit +z 1.5 m/s (26.6 g)",
-    "hit -x 1.5 m/s (27.1 g)",
-    "hand 50 N on B2 +y",
-    "hand 50 N on B2 -y",
-    "hand 50 N on B2 +x"
+    "landing tilt15 az90 on XB1 [x2, limit 0.5]",
+    "landing tilt30 az90 on XB1 [x2, limit 0.5]",
+    "landing tilt15 az225 on XB4 [x2, limit 0.5]",
+    "landing flat on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4 [x2, limit 0.5]",
+    "landing tilt15 az135 on XB2 [x2, limit 0.5]",
+    "landing tilt15 az45 on XB0 [x2, limit 0.5]",
+    "landing tilt30 az315 on XB6 [x2, limit 0.5]",
+    "landing tilt30 az180 on XB3 [x2, limit 0.5]",
+    "hit wall -z on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4 [x1, limit 1]",
+    "hit wall +z on T0-T1-T2-T3-T4-T5-T6-T7-RC-RB [x1, limit 1]",
+    "hit wall -x on XB3-T3-RB-T4 [x1, limit 1]",
+    "handling 50 N at the middle of CML-B2 along its +y [x1, limit 1]",
+    "handling 50 N at the middle of CML-B2 along its -y [x1, limit 1]",
+    "handling 50 N at the middle of CML-B2 along its +z [x1, limit 1]"
    ],
-   "s": 1.4
+   "s": 5.1
   },
   "B3": {
    "name": "node B3",
-   "cases": 12,
+   "cases": 14,
    "support": "face",
-   "drawn_mm3": 13128.1,
+   "drawn_mm3": 13245.6,
    "env_mm3": 69433.1,
    "orig_mm3": 13775.4,
    "case_names": [
-    "land30 tilt 30 az 180 on XB3 (56.2 g)",
-    "land30 tilt 15 az 0 on XB7 (49.3 g)",
-    "land30 tilt 15 az 135 on XB2 (28.7 g)",
-    "land30 tilt 30 az 0 on XB7 (59.0 g)",
-    "land30 tilt 30 az 45 on XB0 (38.8 g)",
-    "land30 tilt 30 az 315 on XB6 (38.8 g)",
-    "hit -x 1.5 m/s (27.1 g)",
-    "hit -z 1.5 m/s (47.4 g)",
-    "hit +z 1.5 m/s (26.6 g)",
-    "hand 50 N on B3 +y",
-    "hand 50 N on B3 -y",
-    "hand 50 N on B3 +z"
+    "landing tilt30 az180 on XB3 [x2, limit 0.5]",
+    "landing tilt15 az0 on XB7 [x2, limit 0.5]",
+    "landing tilt15 az135 on XB2 [x2, limit 0.5]",
+    "landing tilt30 az0 on XB7 [x2, limit 0.5]",
+    "landing tilt30 az225 on XB4 [x2, limit 0.5]",
+    "landing tilt30 az135 on XB2 [x2, limit 0.5]",
+    "landing tilt30 az45 on XB0 [x2, limit 0.5]",
+    "landing tilt30 az315 on XB6 [x2, limit 0.5]",
+    "hit wall -x on XB3-T3-RB-T4 [x1, limit 1]",
+    "hit wall -z on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4 [x1, limit 1]",
+    "hit wall +z on T0-T1-T2-T3-T4-T5-T6-T7-RC-RB [x1, limit 1]",
+    "handling 50 N at the middle of B2-B3 along its +y [x1, limit 1]",
+    "handling 50 N at the middle of B2-B3 along its -y [x1, limit 1]",
+    "handling 50 N at the middle of B3-T4 along its +y [x1, limit 1]"
    ],
-   "s": 1.5
+   "s": 5.6
   },
   "B7": {
    "name": "node B7",
-   "cases": 12,
+   "cases": 14,
    "support": "face",
-   "drawn_mm3": 14757.8,
+   "drawn_mm3": 14903.7,
    "env_mm3": 66049.1,
    "orig_mm3": 15917.2,
    "case_names": [
-    "land30 tilt 30 az 0 on XB7 (59.0 g)",
-    "land30 tilt 0 (62.2 g)",
-    "land30 tilt 15 az 135 on XB2 (28.7 g)",
-    "land30 tilt 15 az 315 on XB6 (40.7 g)",
-    "land30 tilt 15 az 45 on XB0 (40.7 g)",
-    "land30 tilt 15 az 0 on XB7 (49.3 g)",
-    "hit -z 1.5 m/s (47.4 g)",
-    "hit +x 1.5 m/s (11.6 g)",
-    "hit +z 1.5 m/s (26.6 g)",
-    "hand 50 N on B7 +x",
-    "hand 50 N on B7 -x",
-    "hand 50 N on B7 +y"
+    "landing tilt30 az0 on XB7 [x2, limit 0.5]",
+    "landing flat on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4 [x2, limit 0.5]",
+    "landing tilt15 az135 on XB2 [x2, limit 0.5]",
+    "landing tilt15 az315 on XB6 [x2, limit 0.5]",
+    "landing tilt15 az45 on XB0 [x2, limit 0.5]",
+    "landing tilt30 az180 on XB3 [x2, limit 0.5]",
+    "landing tilt15 az180 on XB3 [x2, limit 0.5]",
+    "landing tilt15 az0 on XB7 [x2, limit 0.5]",
+    "hit wall -z on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4 [x1, limit 1]",
+    "hit wall +x on NA-XB0-XB7 [x1, limit 1]",
+    "hit wall +z on T0-T1-T2-T3-T4-T5-T6-T7-RC-RB [x1, limit 1]",
+    "handling 50 N at the middle of B6-B7 along its +z [x1, limit 1]",
+    "handling 50 N at the middle of B6-B7 along its -z [x1, limit 1]",
+    "handling 50 N at the middle of B7-B0 along its +z [x1, limit 1]"
    ],
-   "s": 1.5
+   "s": 5.0
   },
   "RB": {
    "name": "node RB",
-   "cases": 12,
+   "cases": 14,
    "support": "sock RB-T3",
-   "drawn_mm3": 1941.8,
+   "drawn_mm3": 2076.0,
    "env_mm3": 10498.6,
    "orig_mm3": 2076.0,
    "case_names": [
-    "land30 tilt 15 az 0 on XB7 (49.3 g)",
-    "land30 tilt 30 az 0 on XB7 (59.0 g)",
-    "land30 tilt 0 (62.2 g)",
-    "land30 tilt 15 az 180 on XB3 (42.6 g)",
-    "land30 tilt 30 az 180 on XB3 (56.2 g)",
-    "land30 tilt 15 az 225 on XB4 (27.0 g)",
-    "hit -z 1.5 m/s (47.4 g)",
-    "hit +z 1.5 m/s (26.6 g)",
-    "hit -y 1.5 m/s (19.9 g)",
-    "hand 50 N on RB +z",
-    "hand 50 N on RB -z",
-    "hand 50 N on RB +x"
+    "landing tilt15 az0 on XB7 [x2, limit 0.5]",
+    "landing tilt30 az0 on XB7 [x2, limit 0.5]",
+    "landing flat on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4 [x2, limit 0.5]",
+    "landing tilt15 az180 on XB3 [x2, limit 0.5]",
+    "landing tilt30 az180 on XB3 [x2, limit 0.5]",
+    "landing tilt15 az225 on XB4 [x2, limit 0.5]",
+    "landing tilt15 az270 on XB5 [x2, limit 0.5]",
+    "landing tilt15 az90 on XB1 [x2, limit 0.5]",
+    "hit wall -z on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4 [x1, limit 1]",
+    "hit wall +z on T0-T1-T2-T3-T4-T5-T6-T7-RC-RB [x1, limit 1]",
+    "hit wall -x on XB3-T3-RB-T4 [x1, limit 1]",
+    "handling 50 N at the middle of RC-RB along its +z [x1, limit 1]",
+    "handling 50 N at the middle of RC-RB along its -z [x1, limit 1]",
+    "handling 50 N at the middle of RC-RB along its +y [x1, limit 1]"
    ],
-   "s": 0.6
+   "s": 2.4
   },
   "CML": {
    "name": "node CML",
-   "cases": 12,
+   "cases": 14,
    "support": "sock CML-B2",
-   "drawn_mm3": 10148.2,
+   "drawn_mm3": 10203.6,
    "env_mm3": 34932.5,
    "orig_mm3": 11760.5,
    "case_names": [
-    "land30 tilt 30 az 90 on XB1 (32.0 g)",
-    "land30 tilt 15 az 90 on XB1 (27.2 g)",
-    "land30 tilt 15 az 225 on XB4 (27.0 g)",
-    "land30 tilt 30 az 135 on XB2 (2.8 g)",
-    "land30 tilt 0 (62.2 g)",
-    "land30 tilt 30 az 0 on XB7 (59.0 g)",
-    "hit +z 1.5 m/s (26.6 g)",
-    "hit +y 1.5 m/s (19.9 g)",
-    "hit -z 1.5 m/s (47.4 g)",
-    "hand 50 N on CML +y",
-    "hand 50 N on CML -y",
-    "hand 50 N on CML +z"
+    "landing tilt30 az90 on XB1 [x2, limit 0.5]",
+    "landing tilt15 az90 on XB1 [x2, limit 0.5]",
+    "landing tilt15 az225 on XB4 [x2, limit 0.5]",
+    "landing tilt30 az135 on XB2 [x2, limit 0.5]",
+    "landing flat on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4 [x2, limit 0.5]",
+    "landing tilt30 az315 on XB6 [x2, limit 0.5]",
+    "landing tilt30 az0 on XB7 [x2, limit 0.5]",
+    "landing tilt15 az315 on XB6 [x2, limit 0.5]",
+    "hit wall +z on T0-T1-T2-T3-T4-T5-T6-T7-RC-RB [x1, limit 1]",
+    "hit wall +y on T1-T2-XB1 [x1, limit 1]",
+    "hit wall -z on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4 [x1, limit 1]",
+    "handling 50 N at the middle of CML-B2 along its +z [x1, limit 1]",
+    "handling 50 N at the middle of CML-B2 along its -z [x1, limit 1]",
+    "handling 50 N at the middle of CML-B2 along its +y [x1, limit 1]"
    ],
-   "s": 1.2
+   "s": 6.0
   },
   "NA": {
    "name": "node NA",
-   "cases": 12,
-   "support": "sock NA-B7",
-   "drawn_mm3": 3503.4,
+   "cases": 14,
+   "support": "sock NA-B0",
+   "drawn_mm3": 4038.1,
    "env_mm3": 25010.6,
    "orig_mm3": 4186.2,
    "case_names": [
-    "land30 tilt 15 az 0 on XB7 (49.3 g)",
-    "land30 tilt 30 az 0 on XB7 (59.0 g)",
-    "land30 tilt 30 az 45 on XB0 (38.8 g)",
-    "land30 tilt 30 az 315 on XB6 (38.8 g)",
-    "land30 tilt 15 az 45 on XB0 (40.7 g)",
-    "land30 tilt 15 az 315 on XB6 (40.7 g)",
-    "hit +x 1.5 m/s (11.6 g)",
-    "hit +z 1.5 m/s (26.6 g)",
-    "hit -z 1.5 m/s (47.4 g)",
-    "hand 50 N on NA +z",
-    "hand 50 N on NA -z",
-    "hand 50 N on NA +x"
+    "landing tilt15 az0 on XB7 [x2, limit 0.5]",
+    "landing tilt30 az0 on XB7 [x2, limit 0.5]",
+    "landing tilt30 az315 on XB6 [x2, limit 0.5]",
+    "landing tilt30 az45 on XB0 [x2, limit 0.5]",
+    "landing flat on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4 [x2, limit 0.5]",
+    "landing tilt15 az45 on XB0 [x2, limit 0.5]",
+    "landing tilt15 az315 on XB6 [x2, limit 0.5]",
+    "landing tilt30 az225 on XB4 [x2, limit 0.5]",
+    "hit wall +x on NA-XB0-XB7 [x1, limit 1]",
+    "hit wall +z on T0-T1-T2-T3-T4-T5-T6-T7-RC-RB [x1, limit 1]",
+    "hit wall -z on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4 [x1, limit 1]",
+    "handling 50 N at the middle of NA-B0 along its +y [x1, limit 1]",
+    "handling 50 N at the middle of NA-B0 along its -y [x1, limit 1]",
+    "handling 50 N at the middle of NA-B6 along its +y [x1, limit 1]"
    ],
-   "s": 1.0
+   "s": 3.6
   }
  },
  "twins": {
@@ -324,99 +348,152 @@
   "motor plate"
  ],
  "wash_mm": 2.0,
- "govern": "(none: the requirement's cases)",
- "n_cases": 383,
+ "govern": "one foot XB1 tilt 30",
+ "n_cases": 567,
+ "req": true,
  "landing": [
   {
-   "name": "land30 tilt 0 (62.2 g)",
-   "g": 62.17,
-   "h_cm": 93.0
+   "name": "landing flat on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4",
+   "g": 61.7,
+   "h_cm": 30.0,
+   "after_failure": false
   },
   {
-   "name": "land30 tilt 15 az 0 on XB7 (49.3 g)",
-   "g": 49.28,
-   "h_cm": 50.2
+   "name": "landing tilt15 az0 on XB7",
+   "g": 49.59,
+   "h_cm": 30.0,
+   "after_failure": false
   },
   {
-   "name": "land30 tilt 15 az 45 on XB0 (40.7 g)",
-   "g": 40.68,
-   "h_cm": 67.7
+   "name": "landing tilt15 az45 on XB0",
+   "g": 39.72,
+   "h_cm": 30.0,
+   "after_failure": false
   },
   {
-   "name": "land30 tilt 15 az 90 on XB1 (27.2 g)",
-   "g": 27.23,
-   "h_cm": 40.8
+   "name": "landing tilt15 az90 on XB1",
+   "g": 27.89,
+   "h_cm": 30.0,
+   "after_failure": false
   },
   {
-   "name": "land30 tilt 15 az 135 on XB2 (28.7 g)",
-   "g": 28.72,
-   "h_cm": 70.9
+   "name": "landing tilt15 az135 on XB2",
+   "g": 29.35,
+   "h_cm": 30.0,
+   "after_failure": false
   },
   {
-   "name": "land30 tilt 15 az 180 on XB3 (42.6 g)",
-   "g": 42.55,
-   "h_cm": 51.2
+   "name": "landing tilt15 az180 on XB3",
+   "g": 43.66,
+   "h_cm": 30.0,
+   "after_failure": false
   },
   {
-   "name": "land30 tilt 15 az 225 on XB4 (27.0 g)",
-   "g": 27.02,
-   "h_cm": 49.3
+   "name": "landing tilt15 az225 on XB4",
+   "g": 27.4,
+   "h_cm": 30.0,
+   "after_failure": false
   },
   {
-   "name": "land30 tilt 15 az 270 on XB5 (27.3 g)",
-   "g": 27.28,
-   "h_cm": 40.8
+   "name": "landing tilt15 az270 on XB5",
+   "g": 27.95,
+   "h_cm": 30.0,
+   "after_failure": false
   },
   {
-   "name": "land30 tilt 15 az 315 on XB6 (40.7 g)",
-   "g": 40.66,
-   "h_cm": 52.3
+   "name": "landing tilt15 az315 on XB6",
+   "g": 39.7,
+   "h_cm": 30.0,
+   "after_failure": false
   },
   {
-   "name": "land30 tilt 30 az 0 on XB7 (59.0 g)",
-   "g": 59.04,
-   "h_cm": 56.3
+   "name": "landing tilt30 az0 on XB7",
+   "g": 59.23,
+   "h_cm": 30.0,
+   "after_failure": false
   },
   {
-   "name": "land30 tilt 30 az 45 on XB0 (38.8 g)",
-   "g": 38.82,
-   "h_cm": 67.5
+   "name": "landing tilt30 az45 on XB0",
+   "g": 38.61,
+   "h_cm": 30.0,
+   "after_failure": false
   },
   {
-   "name": "land30 tilt 30 az 90 on XB1 (32.0 g)",
-   "g": 32.05,
-   "h_cm": 40.5
+   "name": "landing tilt30 az90 on XB1",
+   "g": 32.95,
+   "h_cm": 30.0,
+   "after_failure": false
   },
   {
-   "name": "land30 tilt 30 az 135 on XB2 (2.8 g)",
-   "g": 2.83,
-   "h_cm": 40.7
+   "name": "landing tilt30 az135 on XB2",
+   "g": 2.88,
+   "h_cm": 30.0,
+   "after_failure": false
   },
   {
-   "name": "land30 tilt 30 az 180 on XB3 (56.2 g)",
-   "g": 56.2,
-   "h_cm": 49.6
+   "name": "landing tilt30 az180 on XB3",
+   "g": 56.18,
+   "h_cm": 30.0,
+   "after_failure": false
   },
   {
-   "name": "land30 tilt 30 az 225 on XB4 (2.8 g)",
-   "g": 2.83,
-   "h_cm": 40.7
+   "name": "landing tilt30 az225 on XB4",
+   "g": 2.87,
+   "h_cm": 30.0,
+   "after_failure": false
   },
   {
-   "name": "land30 tilt 30 az 270 on XB5 (32.1 g)",
-   "g": 32.11,
-   "h_cm": 40.6
+   "name": "landing tilt30 az270 on XB5",
+   "g": 33.02,
+   "h_cm": 30.0,
+   "after_failure": false
   },
   {
-   "name": "land30 tilt 30 az 315 on XB6 (38.8 g)",
-   "g": 38.82,
-   "h_cm": 59.6
+   "name": "landing tilt30 az315 on XB6",
+   "g": 38.61,
+   "h_cm": 30.0,
+   "after_failure": false
+  },
+  {
+   "name": "hit wall +x on NA-XB0-XB7",
+   "g": 12.48,
+   "h_cm": 11.5,
+   "after_failure": false
+  },
+  {
+   "name": "hit wall -x on XB3-T3-RB-T4",
+   "g": 29.73,
+   "h_cm": 11.5,
+   "after_failure": false
+  },
+  {
+   "name": "hit wall +y on T1-T2-XB1",
+   "g": 19.03,
+   "h_cm": 11.5,
+   "after_failure": false
+  },
+  {
+   "name": "hit wall -y on T6-T5-XB5",
+   "g": 19.03,
+   "h_cm": 11.5,
+   "after_failure": false
+  },
+  {
+   "name": "hit wall +z on T0-T1-T2-T3-T4-T5-T6-T7-RC-RB",
+   "g": 321.0,
+   "h_cm": 11.5,
+   "after_failure": true
+  },
+  {
+   "name": "hit wall -z on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4",
+   "g": 47.84,
+   "h_cm": 11.5,
+   "after_failure": false
   }
  ],
  "holders": {
   "Unitree L2": "head mount",
   "Pi 5 + Active Cooler": "core",
-  "power board": "core",
   "UBEC 5 V": "core",
   "ESC cap": "core",
   "RX XR2": "core",

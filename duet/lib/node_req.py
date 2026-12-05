@@ -23,7 +23,7 @@ The run's setup keeps each family's governing cases (KEEP, by interface load, th
 case and duet/tools/node_req_check.py rates a mesh (the drawn node, a run's result) on all of them.
     install(duet.overseer.topo_prep)   # before its main(): frame_loads, part_setup, write
 """
-import math
+import math, re
 import numpy as np
 
 H_CM = 30.0                                   # cm, the drop (DEFAULT, the coordinator)
@@ -40,8 +40,105 @@ TAU, SF = 6.0, 1.1                            # bond shear MPa (landing_model CA
 AXES = (("+x", (1, 0, 0)), ("-x", (-1, 0, 0)), ("+y", (0, 1, 0)), ("-y", (0, -1, 0)), ("+z", (0, 0, 1)), ("-z", (0, 0, -1)))
 
 
+ALIAS = {"land30": "landing", "hand": "handling"}   # this module's own family names -> the shared requirement's (req_loads.py)
+KEEP_REQ = dict(landing=8, hit=3, handling=3, thrust=1)   # the run's governing cases a family on the shared cases (topo_prep REQ_KEEP)
+ALL_HAND = 40                                       # handling cases kept in cases_all (by load score: the rest load the node less)
+_TAG = re.compile(r"\[x([0-9.eE+-]+), limit ([0-9.eE+-]+)\]")
+
+
+REQUIRED = ("landing", "hit", "handling")         # every node has these; thrust only where the pods load it
+GATED = ("landing", "hit", "handling", "thrust")              # the families a node must pass; "hit_z" (the wall hits along +-z) is recorded
+_HZ = re.compile(r"wall [+-]z\b")                    # only (the coordinator, 5 Dec, DEFAULT: the 1.5 m/s hit gates on +-x and +-y;
+                                                    # -z is the 30 cm landing's, +z a ceiling hit Spark is not worried about)
+
+
 def family(name):
-    return str(name).split(" ", 1)[0]
+    f = str(name).split(" ", 1)[0]
+    f = ALIAS.get(f, f)
+    if f == "hit" and _HZ.search(str(name)):
+        return "hit_z"
+    return f
+
+
+THRUST_N = 13.0                                     # N a pod (topo_prep MAX_THRUST_N, E); limit 0.5 (req_loads LIMIT thrust)
+
+
+def thrust_cases(frame, assembly, log=print):
+    """the pods' full thrust as the nodes see it (the coordinator, 5 Dec: "pods"): THRUST_N up at every pod node, the drone's own
+    masses taking the rest as the climb's inertia (each mass m pushed down by m x sum T / M: the loads balance, so the one node
+    held, the core's master, carries none), the frame model linear (frame.py with the layers). In req_loads' case form, x 2."""
+    import json
+    import frame as FR
+    Mt = FR.Model(json.load(open(frame)), layers=True, assembly=assembly)
+    K, _ = Mt.assemble()
+    pods = [i for i, k in enumerate(json.load(open(frame))["node_kinds"]) if k == "pod"]
+    T = THRUST_N * len(pods)
+    F = Mt.load_vector(T / (Mt.total_mass * FR.G_ACC), [0.0, 0.0, -1.0])
+    for i in pods:
+        F[6 * i + 2] += THRUST_N
+    b = next((b_ for b_ in Mt.bodies if b_.get("name") == "core"), None) or max(Mt.bodies, key=lambda b_: b_["mass"])
+    m0 = b["master"]
+    cons = [(m0, e) for e in np.eye(3)] + [(m0, e, "r") for e in np.eye(3)]
+    (u, _), = Mt.solve(None, cons, K, None, rhs_list=[F])
+    f = Mt.member_forces(u)
+    from duet.overseer.req_loads import _nodes_of
+    log(f"thrust: {len(pods)} pods x {THRUST_N:g} N against the drone's inertia ({Mt.total_mass:.0f} g, {T / (Mt.total_mass * FR.G_ACC):.2f} g)")
+    return [dict(name=f"thrust {THRUST_N:g} N on every pod, the climb's inertia", kind="thrust", d=np.zeros(3), g=0.0,
+                 nodes=_nodes_of(Mt, f), factor=2.0, cls="flight", limit=0.5)]
+
+
+def pick(allc):
+    """(governing, every) of a part's cases: governing = each gated family's KEEP_REQ by load score (the run grows for these),
+    every = all landing and hit cases (+-z hits included, rated and recorded) and the ALL_HAND most loading handling cases"""
+    gov, every = [], []
+    for fam in GATED + ("hit_z",):
+        fc = sorted([c for c in allc if family(c["name"]) == fam], key=lambda c: -(c.get("score") or 0.0))
+        if fam in KEEP_REQ:
+            gov += fc[:KEEP_REQ[fam]]
+        every += fc[:ALL_HAND] if fam == "handling" else fc
+    rest = [c for c in allc if family(c["name"]) not in GATED + ("hit_z",)]
+    return gov + rest, every + rest
+
+
+def merge_cases(src, dst):
+    """add a setup's cases (src/setup.json, a prep of the same part, variant and build with other cases, e.g. --cases thrust) to
+    another's (dst): every region they load must be the same file in both (bytes), else nothing is merged; then re-picked"""
+    import json, os, filecmp
+    a = json.load(open(os.path.join(src, "setup.json"))); b = json.load(open(os.path.join(dst, "setup.json")))
+    if a["support"] != b["support"]:                   # a faceless node holds at its most loaded interface, chosen over its cases:
+        raise ValueError(f"{dst}: support {b['support']} differs from {src}'s {a['support']}: not merged")   # a load lost
+    new = [c for c in a.get("cases_all") or a["cases"] if c["name"] not in {x["name"] for x in b["cases_all"]}]
+    for c in new:
+        for nm, _ in c["pieces"]:
+            fa, fb = a["regions"].get(nm), b["regions"].get(nm)
+            if not fa or not fb or not filecmp.cmp(os.path.join(src, fa), os.path.join(dst, fb), shallow=False):
+                raise ValueError(f"{dst}: region {nm} differs from {src}'s: not merged")
+    b["cases_all"] = b["cases_all"] + new
+    b["cases"], _ = pick(b["cases_all"])
+    b.setdefault("requirement", {})["merged_from"] = sorted(set((b["requirement"].get("merged_from") or []) + [src]))
+    json.dump(b, open(os.path.join(dst, "setup.json"), "w"), indent=1)
+    return [c["name"] for c in new]
+
+
+def repick(path):
+    """re-pick a written setup.json's governing cases from its cases_all (after a change of the gated families)"""
+    import json
+    js = json.load(open(path))
+    gov, _ = pick(js["cases_all"])
+    js["cases"] = gov
+    js.setdefault("requirement", {})["gated"] = list(GATED)
+    js["requirement"]["recorded_only"] = ["hit_z: the 1.5 m/s wall hits along +-z (the coordinator 5 Dec, DEFAULT)"]
+    json.dump(js, open(path, "w"), indent=1)
+    return [c["name"] for c in gov]
+
+
+def fac_lim(name):
+    """(family, factor, limit) of a case: the shared cases carry theirs in the name (topo_prep REQ: " [x2, limit 0.5]")"""
+    f = family(name); m = _TAG.search(str(name))
+    if m:
+        return f, float(m.group(1)), float(m.group(2))
+    lim = LIMIT.get(f) or LIMIT.get({v: k for k, v in ALIAS.items()}.get(f, f))
+    return f, (1.0 / lim if lim else 1.0), lim
 
 
 def frame_loads(TP, frame, assembly, log=print):
@@ -170,3 +267,67 @@ def install(TP, log=print):
         json.dump(js, open(os.path.join(outdir, "setup.json"), "w"), indent=1)
         return js
     TP.write = write
+
+
+def install_req(TP, log=print):
+    """the nodes on the SHARED requirement (duet/overseer/req_loads.py through topo_prep --req, which folds each family's factor into
+    the loads and names each case " [xF, limit L]"): every case kept in the part's setup, then setup.json cases = each family's
+    governing ones (KEEP_REQ, by the prep's load score), cases_all = every landing and hit and the ALL_HAND most loading handling
+    cases; nothing rescaled here. Each socket's worst pull and end moment at the requirement's forces (unfactored) and its pull-out
+    at its full depth (req_sockets, SF 1.1, tau 6 MPa). Call before main() with --req in argv; a rod room installs over it."""
+    import json, os
+    if getattr(TP, "_req_installed", False):
+        return
+    TP._req_installed = True
+    TP.REQ_KEEP = dict(landing=999, hit=999, handling=9999, thrust=999)
+    orig_ps = TP.part_setup
+
+    def part_setup(D, A, name, key, cases, *a, **k):
+        S, orig = orig_ps(D, A, name, key, cases, *a, **k)
+        rows = []
+        for q in (S.socks.values() if isinstance(S.socks, dict) else S.socks):
+            u = np.asarray(q["u"], float); u /= np.linalg.norm(u)
+            d = 6.0 if 2 * float(q["R0"]) > 4.5 else 3.0
+            pull, mom, wp, wm = 0.0, 0.0, "", ""
+            for c in cases:
+                fm = (c["nodes"].get(q["node"]) or {}).get(q["other"])
+                if fm is None:
+                    continue
+                p = float(np.asarray(fm[0], float) @ u); Mv = np.asarray(fm[1], float); m = float(np.linalg.norm(Mv - u * (Mv @ u)))
+                if p > pull:
+                    pull, wp = p, c["name"]
+                if m > mom:
+                    mom, wm = m, c["name"]
+            depth = float(q.get("_rr_depth0", q["depth"]))
+            cap = TAU * math.pi * d * depth
+            rows.append(dict(socket=q["nm"], rod_d_mm=d, depth_mm=round(depth, 2), pull_N=round(pull, 1), pull_case=wp[:60],
+                             moment_Nmm=round(mom, 1), moment_case=wm[:60], L_pull_mm=round(SF * pull / (TAU * math.pi * d), 2),
+                             pullout_full_depth=round(SF * pull / cap, 3)))
+        S.req_sockets = rows
+        S.notes.append("requirement: the shared cases (duet/overseer/req_loads.py, factors folded in by topo_prep); "
+                       f"governing kept {KEEP_REQ}, cases_all every landing and hit + {ALL_HAND} handling")
+        return S, orig
+    TP.part_setup = part_setup
+    orig_w = TP.write
+
+    def write(S, outdir, *a, **k):
+        js = orig_w(S, outdir, *a, **k)
+        allc = js["cases"]
+        gov, every = pick(allc)
+        js["cases_all"] = every; js["cases"] = gov
+        js["requirement"] = dict(source="duet/overseer/req_loads.py (topo_prep --req)", keep=KEEP_REQ, all_hand=ALL_HAND,
+                                 n_cases_part=len(allc), tau_MPa=TAU, sf=SF, gated=list(GATED),
+                                 recorded_only=["hit_z: the 1.5 m/s wall hits along +-z (the coordinator 5 Dec, DEFAULT)"])
+        js["req_sockets"] = getattr(S, "req_sockets", [])
+        json.dump(js, open(os.path.join(outdir, "setup.json"), "w"), indent=1)
+        return js
+    TP.write = write
+
+
+if __name__ == "__main__":
+    import sys
+    if len(sys.argv) > 2 and sys.argv[1] == "repick":          # python3 -m duet.lib.node_req repick <setup.json> ...
+        for f in sys.argv[2:]:
+            print(f, len(repick(f)), "governing cases", flush=True)
+    elif len(sys.argv) > 3 and sys.argv[1] == "merge":         # python3 -m duet.lib.node_req merge <src setup dir> <dst setup dir>
+        print(sys.argv[3], "+", merge_cases(sys.argv[2], sys.argv[3]), flush=True)

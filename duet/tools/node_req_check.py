@@ -1,6 +1,6 @@
 """Rate a node mesh on the requirement (duet/lib/node_req.py): the engine's strength check (topo.build.strength, the drawn part's
 check in topo_run) on EVERY case of a requirement setup (setup.json cases_all), each family's index (the engine's over the family's
-load factor) against its limit (landing 0.5, hit 1.0, handling 1.0), and each socket's pull-out from the setup (req_sockets: at
+load factor) against its limit (landing 0.5, hit 1.0, handling 1.0; the shared cases carry theirs in the name), and each socket's pull-out from the setup (req_sockets: at
 its full depth; with a skin room, at its bonded skin, rod_room.skin). Every number F (the frame model's loads, the voxel model).
     python3 duet/tools/node_req_check.py duet/overseer/topo/rq_drawn/B1 [--mesh <print-frame stl> | --drone <drone-frame stl>]
         [--h 1.95] [--out rating.json]
@@ -65,14 +65,15 @@ def main():
         os.remove(tmp)
     fam = {}
     for r in st["rows"]:
-        f = NQ.family(r["case"])
-        idx = max(float(r.get("inlayer") or 0.0), float(r.get("across") or 0.0)) / NQ.FACTOR.get(f, 1.0)
+        f, fac, lim = NQ.fac_lim(r["case"])          # the shared cases carry " [xF, limit L]" in the name (topo_prep --req)
+        idx = max(float(r.get("inlayer") or 0.0), float(r.get("across") or 0.0)) / fac
         if f not in fam or idx > fam[f]["index"]:
-            fam[f] = dict(index=round(idx, 3), case=r["case"], limit=NQ.LIMIT.get(f), n=0)
+            fam[f] = dict(index=round(idx, 3), case=r["case"], limit=lim, n=0)
     for r in st["rows"]:
         f = NQ.family(r["case"]); fam[f]["n"] += 1
     for f, v in fam.items():
         v["pass"] = v["limit"] is not None and v["index"] <= v["limit"]
+        v["gated"] = f in NQ.GATED                    # hit_z (the +-z wall hits) recorded only (the coordinator, 5 Dec)
     socks = []
     skin = {s["socket"]: s for s in ((js.get("rod_room") or {}).get("skin") or [])}
     for s in js.get("req_sockets", []):
@@ -80,13 +81,13 @@ def main():
         cap = NQ.TAU * math.pi * s["rod_d_mm"] * L
         socks.append(dict(socket=s["socket"], pull_N=s["pull_N"], bonded_mm=L, need_mm=s["L_pull_mm"], ratio=round(NQ.SF * s["pull_N"] / cap, 3),
                           ok=NQ.SF * s["pull_N"] <= cap))
-    ok = all(v["pass"] for v in fam.values()) and all(s["ok"] for s in socks) and st.get("fail") is None and len(fam) == 3
+    ok = all(v["pass"] for v in fam.values() if v["gated"]) and all(s["ok"] for s in socks) and st.get("fail") is None and set(NQ.REQUIRED) <= set(fam)
     out = dict(setup=os.path.relpath(sd, ROOT), mesh=os.path.relpath(a.drone or mesh, ROOT) if not tmp or a.drone else mesh, h=h,
                cases=len(st["rows"]), families=fam, sockets=socks, strength_fail=st.get("fail"), passes=ok, s=round(time.time() - t0, 1),
                rows=st["rows"])
     if a.out:
         json.dump(out, open(a.out, "w"), indent=1)
-    line = " ".join(f"{f} {v['index']} ({'pass' if v['pass'] else 'FAIL'} <= {v['limit']})" for f, v in sorted(fam.items()))
+    line = " ".join(f"{f} {v['index']} ({('pass' if v['pass'] else 'FAIL') if v['gated'] else 'recorded'} <= {v['limit']})" for f, v in sorted(fam.items()))
     worst_s = max(socks, key=lambda s: s["ratio"]) if socks else None
     print(f"{js['key']}: {line}; pull-out worst {worst_s['socket'] if worst_s else '-'} {worst_s['ratio'] if worst_s else '-'}; "
           f"{'PASS' if ok else 'FAIL'} ({len(st['rows'])} cases, h {h}, {out['s']} s)", flush=True)

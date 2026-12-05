@@ -123,13 +123,16 @@ def variant(drone, part, run, tmp, label, sock=None, down=None):
     return fp, ap_, info
 
 
-def node_min(r, keys, F):
+def node_min(r, keys, F, corners=True):
     """the lowest height among the cases whose failure is at one of the node's (or its twin's) own sockets, read from
-    "<check>_<i|j>: <member>" (the end's node; None when none is)"""
+    "<check>_<i|j>: <member>" (the end's node; None when none is); corners=False leaves out the one-node corner hits (the
+    requirement has none, the coordinator 5 Dec)"""
     nn = F["node_names"]; byname = {(m.get("name") or f"{nn[m['i']]}-{nn[m['j']]}"): m for m in F["members"]}
     hs = []
     for c in r.get("cases") or []:
-        w = f"{c.get('fail', '')}: {c.get('where', '')}"
+        if not corners and str(c.get("case") or c.get("name") or "").startswith("corner"):
+            continue
+        w = f"{c.get('fail') or c.get('check') or ''}: {c.get('where', '')}"   # v1 rows: fail; v2 rows: check
         hit = False
         for chk, e, mem in re.findall(r"(\w+?)_(i|j): (\S+)", w):
             m = byname.get(mem)
@@ -182,15 +185,16 @@ def main():
             if p.returncode == 0 and os.path.exists(oj):
                 r = json.load(open(oj)); s = r["summary"]
                 row.update(worst_cm=s.get("worst_cm"), worst_case=s.get("worst_case"), worst_fail=s.get("worst_fail"),
-                           flat_cm=s.get("flat_cm"), mass_g=r.get("mass_g"), node_min_cm=node_min(r, keys, Fv))
+                           flat_cm=s.get("flat_cm"), mass_g=r.get("mass_g"), node_min_cm=node_min(r, keys, Fv),
+                           node_min_req_cm=node_min(r, keys, Fv, corners=False))
             else:
                 row["err"] = (p.stderr or "")[-600:]
             res["rows"] = [x for x in res["rows"] if not (x["label"] == label and x["model"] == mdl)] + [row]
             json.dump(res, open(out, "w"), indent=1, default=float)
-            print(json.dumps({k: row.get(k) for k in ("label", "model", "worst_cm", "worst_case", "worst_fail", "node_min_cm",
+            print(json.dumps({k: row.get(k) for k in ("label", "model", "worst_cm", "worst_case", "worst_fail", "node_min_cm", "node_min_req_cm",
                                                        "mass_g", "s", "rc", "err")}), flush=True)
     res["note"] = ("landing.py (F) on the drone with the node and its twin at each run's mass and print direction; v1 today's model, "
-                   "v2 the pick (duet/LANDING_MODEL.md). node_min_cm: the lowest case whose failure names the node or its twin")
+                   "v2 the pick (duet/LANDING_MODEL.md). node_min_cm: the lowest case whose failure names the node or its twin; node_min_req_cm the same without the corner hits")
     json.dump(res, open(out, "w"), indent=1, default=float)
 
 
