@@ -41,9 +41,16 @@ SLEEVE = 0.0          # DEFAULT off: room along the rod past the mouth (see abov
 WEBS = True           # the pair webs (hull of each pair of neighbouring envelopes)
 FULL_HULL = False     # the room as one convex hull of the hub and every envelope (Arup / Galjaard's node domain)
 SOCK_K = {}           # the Overseer: {other node: k}, that socket k of its depth (its floor and the rod's end stay, the mouth moves in:
-                      # no cut list change); only where the frame model's bond and bearing still pass (node_landing.py's scan)
+                      # no cut list change); only where the frame model's bond and bearing still pass (node_landing.py's scan).
+                      # k > 1 deepens it the same way, the mouth moving out along the rod: the bore runs on at the drawn bore's
+                      # radius, the skin covers the whole new depth (the bond the dynamic landing needs, landing_model v2), the
+                      # mouth cut and the envelope follow; the rod still ends at the same floor (no cut list change)
 BOND_K = {}           # the Overseer: {other node: k}, the lining fixed only over k of that socket's depth from its floor (the bonded
                       # length); the bore stays full depth and its wall past the bonded length is room; the rod's loads act there
+SEAT_ROOM = ""        # the Overseer: a domed build's folder; a node built bare here (NO_DOME) gets its domed twin's seat as room
+                      # (the domed node's mesh there less this node, Spark 5 Dec: the freed seat area is design room)
+PRINT_DOWN = {}       # the Overseer: {node: [x, y, z]}, that node printed with this drone-frame direction down (the setup's own print
+                      # frame: the engine's in-layer and across-layer checks, the print file); else the design's print_down
 SKIN = 0.0            # the skin room (Spark 5 Dec), off at 0: the fixed skin's thickness round each bore and under the seat
 SKIN_TAU = 6.0        # MPa, the glue's average shear: the landing model's pick (duet/tests/landing_model.py CAP_V2, J-B Weld in a
                       # printed socket, E); research rule 26 designs at 4 (duet/research/materials_and_joints.md, E)
@@ -102,12 +109,24 @@ VARIANTS = dict(
     # (duet/overseer/topo/rr_skin_b/landing_B1.json, F). So the skin's length is max(pull, 3 d, rule 24), at 2.6, the face drawn
     skin26_b=dict(skin_mm=2.6, skin_bend_MPa=20.0),
     skin26_bf=dict(skin_mm=2.6, skin_bend_MPa=20.0, skin_face=False),
+    # B7 (5 Dec): the drawn Overseer's dynamic landing (landing_model v2) fails at 17.6 cm by B6-B7's pull-out at B7 (the 3 mm rod's
+    # 22.5 bond); B7's two 3 mm sockets deepened, the mouths out along the rods (node_landing.py's @B6:k scan, F)
+    skin26_bfd=dict(skin_mm=2.6, skin_bend_MPa=20.0, skin_face=False, sock_k={"B6": 1.35, "B0": 1.35}),
+    # the requirement (5 Dec): every socket's bond at its full drawn depth (skin_floor_d 100 makes L the depth), so the drone keeps
+    # the drawn sockets' landing (the shortened skins took B0's landing v1 to 28.2 cm, B0-T1's moment); the 2.6 skin, faces drawn
+    full26=dict(skin_mm=2.6, skin_bend_MPa=20.0, skin_face=False, skin_floor_d=100.0),
+    # B7 printed on its side, +x down (5 Dec): the dynamic landing (v2) failed at 17.6 cm by B6-B7's pull-out at B7, the tie's two
+    # 3 mm sockets across B7's layers (the design's print_down, -y); with x down the tie and the head tubes run in the layers and
+    # the drone's v2 landing reads 30.7 cm without deeper sockets (node_landing #down=1,0,0; x 1.6 deep sockets on the old face 29.6)
+    full26_b7x=dict(skin_mm=2.6, skin_bend_MPa=20.0, skin_face=False, skin_floor_d=100.0, print_down={"B7": [1.0, 0.0, 0.0]}),
+    # the top ring bare (Spark 5 Dec: "we don't need bumpers on the none bottom nodes"): built with NO_DOME, the seat area as room
+    full26_nd=dict(skin_mm=2.6, skin_bend_MPa=20.0, skin_face=False, skin_floor_d=100.0, seat_room="/tmp/rr_overseer_domed"),  # the domed build's T meshes, copied aside
 )
 
 
 def params():
     return dict(variant=VARIANT, lining_mm=LINING, tear_scout_mm=TEAR_SCOUT, tear_overseer_mm=TEAR_OS, grow_mm=GROW, hub_frac=HUB_FRAC,
-                hub_min_mm=HUB_MIN, neigh_deg=NEIGH_DEG, webs=WEBS, full_hull=FULL_HULL, sleeve_mm=SLEEVE, sock_k=SOCK_K,
+                hub_min_mm=HUB_MIN, neigh_deg=NEIGH_DEG, webs=WEBS, full_hull=FULL_HULL, sleeve_mm=SLEEVE, sock_k=SOCK_K, print_down=PRINT_DOWN, seat_room=SEAT_ROOM,
                 bond_k=BOND_K, skin_mm=SKIN, skin_tau_MPa=SKIN_TAU, skin_sf=SKIN_SF, skin_floor_d=SKIN_FLOOR_D, skin_bend_MPa=SKIN_BEND,
                 skin_face=SKIN_FACE)
 
@@ -115,7 +134,10 @@ def params():
 def set_variant(name, **over):
     """set this process's room numbers to one entry of VARIANTS (over the DEFAULTs), with any overrides"""
     global LINING, GROW, HUB_FRAC, HUB_MIN, NEIGH_DEG, WEBS, FULL_HULL, SLEEVE, VARIANT, SOCK_K, BOND_K, SKIN, SKIN_TAU, SKIN_FLOOR_D, SKIN_BEND, SKIN_FACE
+    global PRINT_DOWN, SEAT_ROOM
     kw = dict(VARIANTS.get(name, {}), **over)
+    SEAT_ROOM = str(kw.get("seat_room") or "")
+    PRINT_DOWN = {k: [float(x) for x in v] for k, v in (kw.get("print_down") or {}).items()}
     SOCK_K = dict(kw.get("sock_k") or {}); BOND_K = dict(kw.get("bond_k") or {})
     SKIN = float(kw.get("skin_mm", 0.0)); SKIN_TAU = float(kw.get("skin_tau_MPa", 6.0)); SKIN_FLOOR_D = float(kw.get("skin_floor_d", 3.0))
     SKIN_BEND = float(kw.get("skin_bend_MPa", 0.0)); SKIN_FACE = bool(kw.get("skin_face", True))
@@ -193,10 +215,14 @@ def skin_sockets(S, G):
         Lf = SKIN_FLOOR_D * d
         Lb = math.sqrt(6.0 * mom / (d * (SKIN_BEND or 20.0))) if mom > 0 else 0.0
         L = min(depth, max(Lp, Lf, Lb if SKIN_BEND > 0 else 0.0))
+        if q.get("_rr_a1_0") is not None:                           # a deep socket (SOCK_K > 1): bonded over its whole new depth
+            L = depth
         old = q.get("_rr_lin_obj")
         new = G.cyl(a0 - u * floor_back, a0 + u * L, br + SKIN + tear, seg=40)
         if getattr(S, "_rr_orig", None) is not None:
             new = S._rr_orig ^ new
+        if q.get("_rr_a1_0") is not None:                           # and its skin runs on past the drawn mouth
+            new = new + G.cyl(np.asarray(q["_rr_a1_0"], float) - u * 0.5, a0 + u * L, br + SKIN + tear, seg=40)
         if old is not None:
             for lst in (S.drawn, S.__dict__.setdefault("_rr_lin", [])):
                 for i, x in enumerate(lst):
@@ -412,10 +438,29 @@ def install(mod, drone):
                     q["_rr_depth0"] = q["depth"]; q["depth"] = q["depth"] * k
                     q["a1"] = np.asarray(q["a0"], float) + u * q["depth"]; q["mid"] = np.asarray(q["a0"], float) + u * q["depth"] / 2
                     q["_rr_k"] = k
-            n0 = len(S.drawn)
+            n0 = len(S.drawn); nb0 = len(S.bores)
             orig_si(S, socks, orig)
             if len(S.drawn) - n0 != len(socks):
                 raise RuntimeError(f"rod room: {len(S.drawn) - n0} drawn bodies for {len(socks)} sockets")
+            deep = [q for q in socks if float(SOCK_K.get(q["other"], 1.0)) > 1.0 and not q.get("_rr_k")]
+            if deep:                                                # k > 1: the mouth moves out along the rod
+                ib = nb0
+                for q in socks:                                     # the module's cuts, in order: hole as built, past the mouth, vent
+                    q["_rr_ib"] = ib; ib += 2 + (1 if q.get("vent") is not None else 0)
+                for q in deep:
+                    k = float(SOCK_K[q["other"]]); u = np.asarray(q["u"], float); a0 = np.asarray(q["a0"], float)
+                    a1o = np.asarray(q["a1"], float)
+                    q["_rr_depth0"] = q["depth"]; q["_rr_a1_0"] = a1o; q["depth"] = q["depth"] * k; q["_rr_k"] = k
+                    q["a1"] = a0 + u * q["depth"]; q["mid"] = a0 + u * q["depth"] / 2
+                    S.bores[q["_rr_ib"]] = G.cyl(a0 - u * 0.3, a1o - u * 0.05, q["R0"] + q["w"] - 0.6, seg=40) - orig
+                    S.bores[q["_rr_ib"] + 1] =(G.cyl(a1o - u * 0.2, q["a1"] + u * 0.1, q["R"], seg=40)
+                                                + G.cyl(q["a1"] - u * 0.2, q["a1"] + u * 60.0, q["R"] + 0.9, seg=32))
+                    q["mouth"] = G.cyl(q["a1"] - u * 0.01, q["a1"] + u * 40.0, q["ro"] + 2.0, seg=40)
+                nk = len(socks)                                     # the module's mouth keep-outs, last, one a socket, in order
+                S.keep[-nk:] = [q["mouth"] - mod.U([G.cyl(np.asarray(o["a0"]) - np.asarray(o["u"]) * 2.0, o["a1"], o["ro"] + 0.3)
+                                                    for o in socks if o is not q]) for q in socks]
+                S.notes.append("deep sockets: " + ", ".join(f"{q['nm']} {q['_rr_depth0']:g} -> {q['depth']:g} mm (mouth out along "
+                                                            "the rod)" for q in deep))
             for k, q in enumerate(socks):
                 u = np.asarray(q["u"], float)
                 rl = q["R"] + LINING + (TEAR_OS if q.get("horiz") else 0.0)
@@ -430,6 +475,8 @@ def install(mod, drone):
                     q["bond_mm"] = round(Lb, 2)
                 cyl = G.cyl(q["a0"] - u * LINING, top, rl, seg=40)
                 S.drawn[n0 + k] = orig ^ cyl
+                if q.get("_rr_a1_0") is not None:                    # a deep socket: its lining runs on past the drawn mouth
+                    S.drawn[n0 + k] = S.drawn[n0 + k] + G.cyl(np.asarray(q["_rr_a1_0"]) - u * 0.5, top, rl, seg=40)
                 S.__dict__.setdefault("_rr_lin", []).append(S.drawn[n0 + k]); _LIN.append(S.drawn[n0 + k])
                 q["rl_lin"] = rl; q["_rr_lin_obj"] = S.drawn[n0 + k]
                 if SLEEVE > 0:
@@ -456,7 +503,27 @@ def install(mod, drone):
             """the Overseer's part setup; on a node, every sensor field kept out of its room (Spark 4 Dec, via the coordinator:
             the L2's above all): the setup keeps the L2's and the cameras' cones; the flow sensor's (straight down, 40 deg), which
             main() leaves out with the pack's, is added here for the nodes"""
-            S, orig = orig_ps(D, A, name, key, cases, keep_all, swap, rods_all, solids, hold)
+            pdn = PRINT_DOWN.get(name.split(" ", 1)[1]) if name.startswith("node ") else None
+            row = next((r for r in D.parts if r["name"] == name), None)
+            old = row.get("print_down") if row is not None else None
+            if pdn is not None and row is not None:                 # this node printed with another face down (the setup's frame)
+                row["print_down"] = list(pdn)
+            try:
+                S, orig = orig_ps(D, A, name, key, cases, keep_all, swap, rods_all, solids, hold)
+            finally:
+                if pdn is not None and row is not None:
+                    row["print_down"] = old
+            if pdn is not None:
+                S.notes.append(f"rod room: printed with {pdn} down (drone frame; the design's {old})")
+            if SEAT_ROOM and name.startswith("node ") and S.support != "face":   # a bare node (NO_DOME): its domed seat is room
+                import trimesh as _tm
+                fm = _os.path.join(SEAT_ROOM, "meshes", name.replace(" ", "_").lower() + ".stl")
+                if _os.path.exists(fm):
+                    seat = mod.to_man(_tm.load(fm, force="mesh")) - orig
+                    if not seat.is_empty() and seat.volume() > 1.0:
+                        S.env = S.env + seat
+                        S.notes.append(f"rod room: the domed build's seat ({seat.volume():.0f} mm3, {fm}) added to the room "
+                                       "(Spark 5 Dec: no dome on this node, its seat area is design room)")
             if not _FIELDS or not str(_FIELDS[0][0]).startswith("L2"):     # name the cones main() made (its openings, in order)
                 ops = [o for o in A["openings"] if o["part"] in solids and not o["part"].startswith(("battery", "flow"))]
                 for k, o in enumerate(ops[:len(_FIELDS)]):

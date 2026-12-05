@@ -2,6 +2,7 @@
 rq_drawn: the prep as built, full sockets, to rate the drawn node) and each rod-room variant's (pass rq_<variant>: the room the runs
 grow in), one drone build for all. The plain pass runs first: a rod room, once installed, stays in the process.
     python3 duet/tools/req_prep.py B1,B0,... [--variants skin26_bf] [--build /tmp/rr_overseer_build] [--no-drawn]
+        [--no-dome T0,...,T7 --suffix _nd --build /tmp/rr_overseer_build_nd]
 -> duet/overseer/topo/rq_drawn/<part>/, duet/overseer/topo/rq_<variant>/<part>/ (setup.json: cases = each family's governing cases,
 cases_all = every case, requirement, req_sockets)"""
 import os, sys, time, argparse
@@ -16,6 +17,9 @@ def main():
     ap.add_argument("--variants", default="skin26_bf")
     ap.add_argument("--build", default="/tmp/rr_overseer_build")
     ap.add_argument("--no-drawn", action="store_true")
+    ap.add_argument("--no-dome", default="", help="nodes built bare, no dome or seat (NO_DOME added to the build's params; "
+                    "Spark 5 Dec: bumpers only on the bottom nodes), e.g. T0,T1,...,T7")
+    ap.add_argument("--suffix", default="", help="appended to each pass name (rq_drawn<suffix>, rq_<variant><suffix>)")
     a = ap.parse_args()
     os.chdir(ROOT)
     import duet.overseer.topo_prep as TP
@@ -24,13 +28,17 @@ def main():
     cache = {}
     orig = DS.main
 
+    nd = tuple(x for x in a.no_dome.split(",") if x)
+
     def ds_main(P, outdir=None, quiet=False, **k):
+        if nd:                                        # the build's own NO_DOME, these nodes added (no edit to v2.py)
+            P = dict(P, NO_DOME=tuple(sorted(set(P.get("NO_DOME") or ()) | set(nd))))
         if outdir not in cache:
             cache[outdir] = orig(P, outdir=outdir, quiet=quiet, **k)
         return cache[outdir]
     DS.main = ds_main
     NQ.install(TP)
-    passes = ([] if a.no_drawn else [("rq_drawn", None)]) + [(f"rq_{v}", v) for v in a.variants.split(",") if v]
+    passes = ([] if a.no_drawn else [(f"rq_drawn{a.suffix}", None)]) + [(f"rq_{v}{a.suffix}", v) for v in a.variants.split(",") if v]
     for pas, v in passes:
         if v:
             os.environ["NODE_ROOM"] = v

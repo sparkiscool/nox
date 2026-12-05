@@ -53,7 +53,7 @@ def node_sockets(F, node, twin=None):
     return out
 
 
-def variant(drone, part, run, tmp, label, sock=None):
+def variant(drone, part, run, tmp, label, sock=None, down=None):
     F = json.load(open(os.path.join(ROOT, BASE[drone] + ".frame.json")))
     A = json.load(open(os.path.join(ROOT, BASE[drone] + ".assembly.json")))
     for q in A["parts"]:                                       # meshes: as listed, else this repo's copy
@@ -85,6 +85,15 @@ def variant(drone, part, run, tmp, label, sock=None):
                     m["mass_g"] = round(m["mass_g"] + dm, 3)
         info.update(run=run, mass_change_g=round(dm, 3), mass_topo_g=s["mass_topo_g"], print_down=down.round(4).tolist(),
                     worst_index=s.get("worst_topo"), worst_index_drawn=s.get("worst_drawn"))
+    if down is not None:                                       # a print direction to test (drone frame), the twin's mirrored
+        dn = np.asarray(down, float); dn = dn / np.linalg.norm(dn)
+        for nm, mirror in ((name, False), (tw, True)):
+            if nm is None:
+                continue
+            q = next(x for x in A["parts"] if x["name"] == nm)
+            q["print_down"] = (dn * ([1, -1, 1] if mirror else 1)).round(4).tolist()
+            q["print_down_from"] = "node_landing --run ...#down= (a print direction under test)"
+        info.update(print_down=dn.round(4).tolist(), print_down_test=True)
     if sock:
         tw_k = tw.split(" ", 1)[1] if tw else None
         nn = F["node_names"]; P = np.asarray(F["nodes"], float)
@@ -134,17 +143,23 @@ def node_min(r, keys, F):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("drone", choices=list(BASE)); ap.add_argument("part")
-    ap.add_argument("--run", action="append", default=[], help="label=run folder (empty for the drawn node)")
+    ap.add_argument("--run", action="append", default=[], help="label=run folder (empty for the drawn node)[@Other:k,...][#down=x,y,z]")
     ap.add_argument("--models", default="v1,v2")
     ap.add_argument("--out", default="")
+    ap.add_argument("--base", default="", help="another build's frame and assembly (<dir>/<drone>_duet), e.g. the bare-top build "
+                    "(NO_DOME T0 to T7, Spark 5 Dec) before it lands in the repo")
     a = ap.parse_args()
+    if a.base:
+        BASE[a.drone] = os.path.join(os.path.abspath(a.base), os.path.basename(BASE[a.drone]))
     env = dict(os.environ, OPENBLAS_NUM_THREADS="1", OMP_NUM_THREADS="1", MKL_NUM_THREADS="1")
     out = os.path.join(ROOT, a.out) if a.out else os.path.join(ROOT, SETUPS[a.drone], "rodroom", f"landing_{a.part}.json")
     res = json.load(open(out)) if os.path.exists(out) else dict(drone=a.drone, part=a.part, rows=[])
     tmp = tempfile.mkdtemp(prefix="node_landing_")
     for spec in a.run:
         label, run = spec.split("=", 1)
-        sock = None
+        sock = None; down = None
+        if "#down=" in run:                                    # label=folder@...#down=x,y,z: the node printed with that face down
+            run, dv = run.split("#down=", 1); down = [float(x) for x in dv.split(",")]
         if "@" in run:
             run, ks = run.split("@", 1)
             if ":" in ks:
@@ -152,7 +167,7 @@ def main():
             else:
                 kr, kt = (float(x) for x in (ks.split("/") if "/" in ks else (ks, ks)))
                 sock = (kr, kt)
-        fp, asm, info = variant(a.drone, a.part, run.strip() or None, tmp, label, sock)
+        fp, asm, info = variant(a.drone, a.part, run.strip() or None, tmp, label, sock, down)
         Fv = json.load(open(fp))
         keys = [a.part] + ([info["twin"].split(" ", 1)[1]] if info.get("twin") else [])
         for mdl in [m for m in a.models.split(",") if m]:

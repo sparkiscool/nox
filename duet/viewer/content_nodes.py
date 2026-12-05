@@ -6,8 +6,9 @@ Visuals only (Spark 5 Dec: "too much data on that page no data just visuals"): o
 the drawn node and each picked run, one view and one scale, and below each a cut through the sockets with the fixed skin in orange)
 and a one-line label. Every number lives in duet/overseer/NOTES.md and duet/scout/WEIGHT.md, "Node room (rod room)".
 
-The picture follows the pick (<runs>/<part>/rr_pick.json: {"variant", "why", "runs": [[folder, label], ...]}); without one, the
-first rod-room runs (rodroom_g100, _g80, _g60). Reads only committed files: each node's setup (duet/<drone>/topo/<pass>/<part>/:
+The picture follows the pick (<runs>/<part>/rr_pick.json: {"variant", "setup" (the setup pass, default rr_<variant>), "why",
+"caption" (the one-line label), "runs": [[folder, label], ...]}); without one, the first rod-room runs (rodroom_g100, _g80, _g60). A
+node with no pick and no runs (NA: no room, wholly in the L2's view) shows its drawn node and what is fixed. Reads only committed files: each node's setup (duet/<drone>/topo/<pass>/<part>/:
 orig.stl, drawn.stl, cuts.stl, setup.json) and runs (summary.json, <part>_drone.stl). Pictures: PIL only, PNG data URIs.
     python3 duet/viewer/content_nodes.py
 """
@@ -18,11 +19,12 @@ from PIL import Image, ImageDraw
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 P = os.path.join(ROOT, "duet/viewer/content.json")
-TITLE = "Nodes grown round the rods (5 Dec)"
-OLD = ("Nodes grown round the rods (4 Dec)",)          # cards this one replaces
+TITLE = "Nodes grown to the requirement (5 Dec)"
+OLD = ("Nodes grown round the rods (4 Dec)", "Nodes grown round the rods (5 Dec)")          # cards this one replaces
 PAS = "rodroom"
 NODES = [  # (drone label, setup dir, runs dir, part, frame json); the Overseer only (Spark 4 Dec: "we dont ned to work on the scout")
-    ("Overseer", "duet/overseer/topo", "duet/overseer/topo_runs", "B1", "duet/overseer/overseer_duet.frame.json"),
+    ("Overseer", "duet/overseer/topo", "duet/overseer/topo_runs", p, "duet/overseer/overseer_duet.frame.json")
+    for p in ("B0", "B1", "B2", "B3", "B7", "T0", "T1", "T2", "T3", "CML", "RB", "NA")
 ]
 SCALES = (("g100", "equal mass"), ("g80", "x 0.8"), ("g60", "x 0.6"))
 TILE = 230
@@ -144,7 +146,7 @@ def pick_of(rdir, part):
 
 def node_picture(drone, sdir, rdir, part, fj):
     pk = pick_of(rdir, part)
-    sd = os.path.join(sdir, f"rr_{pk['variant']}" if pk else PAS, part)
+    sd = os.path.join(sdir, (pk.get("setup") or f"rr_{pk['variant']}") if pk else PAS, part)
     js = json.load(open(os.path.join(ROOT, sd, "setup.json")))
     R = js["R_drone_to_print"]
     drawn = load_drone(os.path.join(sd, "orig.stl"), R)
@@ -191,7 +193,8 @@ def main():
             continue
         open(os.path.join(ROOT, rdir, part, f"{PAS}_picture.png"), "wb").write(png)
         u = "data:image/png;base64," + base64.b64encode(png).decode()
-        cap = f"{drone} {part}: fixed skins in orange, drawn in grey, grown in blue; cuts through the sockets below"
+        pk = pick_of(rdir, part) or {}
+        cap = pk.get("caption") or f"{drone} {part}: fixed skins in orange, drawn in grey, grown in blue; cuts through the sockets below"
         figs.append(f'<figure style="margin:4px 0"><img src="{u}" alt="{E(cap)}" style="width:100%;max-width:1200px;height:auto;'
                     f'display:block;margin:0 auto;background:#fff;border-radius:6px"><figcaption style="font-size:12px">{E(cap)}'
                     f'</figcaption></figure>')
