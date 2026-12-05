@@ -20,7 +20,8 @@ def fin(J, cid):
     f = J["finals"].get(cid) or {}
     s = (f.get("run_v2") or {}).get("summary") or {}
     w = {x["dir"]: x["v_safe"] for x in f.get("walls", [])}
-    return dict(worst=s.get("worst_cm"), case=s.get("worst_case"), bounce=(f.get("rebound") or {}).get("bounce_cm"), walls=w)
+    return dict(worst=s.get("worst_cm"), case=s.get("worst_case"), fail=s.get("worst_fail"),
+                bounce=(f.get("rebound") or {}).get("bounce_cm"), walls=w)
 
 
 def vs(r):
@@ -61,7 +62,12 @@ def main():
            f"| Safe landing height, screen (F) | {f1(base['h_land'])} cm ({short_case(base['worst_case'])}) | "
            f"{f1(pk['h_land'])} cm ({short_case(pk['worst_case'])}) |"]
     if fp["worst"] is not None and fb["worst"] is not None:
-        ans.append(f"| Safe landing height, full model with the eight 30 deg tilts (F) | {f1(fb['worst'])} cm | {f1(fp['worst'])} cm |")
+        ans.append(f"| Safe landing height, full model with the eight 30 deg tilts (F) | {f1(fb['worst'])} cm | {f1(fp['worst'])} cm "
+                   f"({'the velcro pack strap' if 'velcro' in str(fp['fail'] or '') else short_case(fp['case'])}) |")
+        rp, rb = pk.get("final_read") or {}, base.get("final_read") or {}
+        if rp.get("h_feet") is not None:
+            ans.append(f"| The feet's own limit, full model (joints, F) | {f1(rb.get('h_feet'))} cm | {f1(rp['h_feet'])} cm"
+                       f"{' (every case resolved)' if rp.get('resolved') else ''} |")
     ans += [f"| Flat landing (F) | {f1(base['h_flat'])} cm | {f1(pk['h_flat'])} cm |",
             f"| Side hit, safe speed (F) | {base['v_side']:.2f} m/s | {pk['v_side']:.2f} m/s |",
             f"| Skid onto one foot, safe speed (F) | {vs(base)} | {vs(pk)} |"]
@@ -78,8 +84,14 @@ def main():
             "", "**Runners-up.**"]
     for r in ru:
         fr = fin(J, r["id"])
-        ans.append(f"- {r['id']}, {r['label']}: {f1(r['h_land'])} cm ({short_case(r['worst_case'])}), flat {f1(r['h_flat'])}, "
-                   f"{r['mass_g']:.1f} g" + (f", full model {f1(fr['worst'])} cm" if fr["worst"] is not None else "") + ".")
+        rd = r.get("final_read") or {}
+        full = ""
+        if fr["worst"] is not None:
+            full = f"; full model {f1(fr['worst'])} cm, the feet's own {f1(rd.get('h_feet'))} cm"
+            if not rd.get("resolved"):
+                full += f" with {len(rd.get('unresolved', []))} failing cases left unladdered"
+        ans.append(f"- {r['id']}, {r['label']}: screen {f1(r['h_land'])} cm ({short_case(r['worst_case'])}), flat {f1(r['h_flat'])}, "
+                   f"{r['mass_g']:.1f} g, life {r['life']}{full}. " + (N.get("ru_why") or {}).get(r["id"], ""))
     s = s.replace("@@ANSWER@@", "\n".join(ans), 1)
 
     # 4. the field
@@ -105,8 +117,11 @@ def main():
     ch = ["## 5. What the pick changes", ""]
     for nm, x in (P.get("parts") or {}).items():
         files = ", ".join(f"`{os.path.relpath(f['file'], ROOT) if os.path.isabs(f['file']) else f['file']}`" for f in x["files"])
+        mi = x.get("mirror") or {}
+        mtx = ("" if not mi else f"; its mirror {'is the same body' if mi.get('self_mirror') else '`' + str(mi.get('file')) + '`'}, "
+               f"solid check {mi.get('gate')}")
         ch.append(f"- **{nm.replace('_', ' ')}** on {', '.join(x.get('nodes', []))}: {files} (solid check "
-                  f"{'PASS' if all(f['gate'] == 'PASS' for f in x['files']) else 'FAIL'}); {x.get('part_g_E', '')} g "
+                  f"{'PASS' if all(f['gate'] == 'PASS' for f in x['files']) else 'FAIL'}{mtx}); {x.get('part_g_E', '')} g "
                   "with its plate and screws (E).")
     if st:
         t, p = st["today"], st["pick"]
@@ -126,7 +141,8 @@ def main():
         for e in co:
             ok = all(f["gate"] == "PASS" for f in e["files"])
             ch.append(f"- {e['kind']} {e['id']}, {e['role'].replace('_', ' ')} ({', '.join(e['nodes'])}): "
-                      f"`{os.path.basename(e['files'][0]['file'])}` and {len(e['files']) - 1} modifiers, solid check "
+                      f"`{os.path.basename(e['files'][0]['file'])}` and {len(e['files']) - 1} "
+                      f"modifier{'' if len(e['files']) == 2 else 's'}, solid check "
                       f"{'PASS' if ok else 'FAIL'}, {e['tpu_g_E']} g TPU (E).")
     s = s.replace("@@CHANGES@@", "\n".join(ch), 1)
 

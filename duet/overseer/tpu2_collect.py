@@ -115,6 +115,38 @@ def concept(r):
                            fuse=bool(sp.get("fuse")), drop=sorted(sp.get("drop") or []), tilt=sp.get("feet_tilt")), sort_keys=True)
 
 
+MIRROR = {"XB0": "XB6", "XB1": "XB5", "XB2": "XB4", "az45": "az315", "az90": "az270", "az135": "az225"}
+MIRROR.update({v: k for k, v in MIRROR.items()})
+
+
+def _key(case):
+    """a case's name up to its foot list ('tilt30 az45', 'one foot XB0 tilt 30'), and its mirror's"""
+    k = case.split(" on ")[0]
+    return k, " ".join(MIRROR.get(w, w) for w in k.split())
+
+
+def final_read(f):
+    """what a final (run_v2 with the 30 deg tilts) shows, F: the lowest case (h_full) and what stops it; the feet's own limit
+    (h_feet: the lowest laddered case that is not the velcro pack strap, a part of the pack's carrier common to every option);
+    and the cases its confirm drop failed (u over 1.01) that it did not ladder, nor their mirror (unresolved: their height is
+    only known to be under the confirm drop's)"""
+    r = f.get("run_v2") or {}
+    s = r.get("summary") or {}
+    strap = lambda w: str(w or "").startswith("velcro pack")
+    lad = {_key(c["case"])[0]: c for c in r.get("cases", []) if c.get("h_cm") is not None}
+    joint = [c["h_cm"] for c in lad.values() if not strap(c.get("where"))]
+    un = []
+    for case, u, chk, where in r.get("confirm", []):
+        k, m = _key(case)
+        if u > 1.01 and k not in lad and m not in lad:
+            un.append(dict(case=k, u=round(u, 2), check=chk, where=str(where)[:40], strap=strap(where)))
+    return dict(h_full=s.get("worst_cm"), full_case=s.get("worst_case"), full_fail=s.get("worst_fail"),
+                h_feet=min(joint) if joint else None, strap_cm=min((c["h_cm"] for c in lad.values() if strap(c.get("where"))),
+                                                                 default=None),
+                unresolved=un, resolved=not any(not x["strap"] for x in un), strap_resolved=not any(x["strap"] for x in un),
+                bounce_cm=(f.get("rebound") or {}).get("bounce_cm"), mass_g=f.get("mass_g"))
+
+
 def full_score(J, cid, mass_g):
     """the full landing model's worst height per kg (run_v2, F), or None without a final"""
     s = ((J.get(cid) or {}).get("run_v2") or {}).get("summary") or {}
@@ -153,30 +185,46 @@ def collect():
             if concept(r) not in seen and len(ru) < 2:
                 same = [q for q in rank if concept(q) == concept(r) and q["score"] >= (1 - TIE) * r["score"]]
                 ru.append(min(same, key=lambda q: q["mass_g"])); seen.add(concept(r))
-        # the full landing model confirms: a runner-up whose full-model height per kg beats the pick's by more than 3 % takes its place
-        fp = full_score(finals, pick["id"], pick["mass_g"])
-        best = max(((full_score(finals, r["id"], r["mass_g"]), r) for r in ru if full_score(finals, r["id"], r["mass_g"])),
-                   key=lambda q: q[0], default=(None, None))
+        # the full landing model decides among the finalists (5 Dec, the layer rule on): every tall foot stops at the velcro pack
+        # strap on a rear 30 deg landing near 51 cm, so the feet are rated on their own limit (h_feet per kg), a final with a
+        # joint case left unresolved never outranks a resolved one, within 3 % the lightest; the runners-up are the next
+        # finalists of two other designs
+        fr = {cid: final_read(f) for cid, f in finals.items()}
+        fin = [r for r in ok if r["id"] in fr and fr[r["id"]]["h_feet"] is not None]
         swapped = None
-        if fp is not None and best[0] is not None and best[0] > (1 + TIE) * fp:
-            swapped = pick["id"]
-            ru = [pick if r["id"] == best[1]["id"] else r for r in ru]
-            pick = best[1]
+        if fin:
+            sc = lambda r: fr[r["id"]]["h_feet"] / (r["mass_g"] / 1000.0)
+            pool = [r for r in fin if fr[r["id"]]["resolved"]] or fin
+            top = max(sc(r) for r in pool)
+            new = min((r for r in pool if sc(r) >= (1 - TIE) * top), key=lambda r: r["mass_g"])
+            if new["id"] != pick["id"]:
+                swapped = pick["id"]
+            pick = new
+            ru, seen = [], {concept(pick)}
+            for r in sorted(fin, key=lambda r: -sc(r)):
+                if concept(r) not in seen and len(ru) < 2:
+                    ru.append(r); seen.add(concept(r))
     else:
         ru, swapped = [], None
     slim = lambda r: dict(id=r["id"], family=r["family"], label=r["label"], mass_g=r["mass_g"], h_land=r["h_land"],
                           h_flat=r["h_flat"], h_tilt=r["h_tilt"], worst_case=r["worst_case"], v_side=r["v_side"], score=r["score"],
                           durability=r["durability"]["verdict"], life=r["durability"]["cls"], gate=r["rules"]["gate"],
                           v_skid=r["rules"]["v_skid"], skid_ok=r["rules"]["skid_ok"],
-                          final=(finals.get(r["id"], {}).get("run_v2", {}).get("summary")))
+                          final=(finals.get(r["id"], {}).get("run_v2", {}).get("summary")),
+                          final_read=(final_read(finals[r["id"]]) if r["id"] in finals else None))
     J = dict(title="Overseer V2: the best TPU shock absorption (5 Dec)", drone="overseer+j (V2 with the joint pick), the top ring bare (Spark 5 Dec)",
              method="duet/overseer/TPU_V2.md", score="safe landing height (cm, lowest of five governing landings) per kg, F",
              baseline=slim(base) if base else None, field=[slim(r) for r in rows],
              pick=dict(slim(pick), spec=pick["spec"], parts=pick["spec"]) if pick else None,
              runners_up=[slim(r) for r in ru], rows=rows, finals=finals, swapped_from=swapped,
-             pick_rule="the best screen score (cm per kg); within 3 % the lightest; the runners-up the best of two other designs; "
-                       "a runner-up whose full landing model height per kg beats the pick's by over 3 % takes its place",
+             pick_rule="the screen (cm per kg, within 3 % the lightest) picks the finalists; the full landing model (run_v2, 30 deg "
+                       "tilts) decides: every tall foot stops at the velcro pack strap (rear 30 deg, near 51 cm, the carrier's), so "
+                       "the feet are rated on their own joint limit per kg; a final that left a failing case unladdered is "
+                       "unproven and never outranks a resolved one; within 3 % the lightest; runners-up the next finalists",
              tag="F (grams E, durability E)")
+    nj = os.path.join(OUT, "notes.json")                 # the page card's two lines (content_tpu_v2.py), written with the notes
+    if os.path.exists(nj):
+        J["page_lines"] = (json.load(open(nj)).get("page_lines") or [])[:2]
     json.dump(J, open(FIELD, "w"), indent=1, default=float)
     print(f"{len(rows)} rows; pick {pick['id'] if pick else None}; runners-up {[r['id'] for r in ru]}")
     for r in sorted(rows, key=lambda r: -r["score"]):

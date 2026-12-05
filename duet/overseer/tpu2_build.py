@@ -63,6 +63,7 @@ def export(p, stem, title, pics):
         out["files"].append(dict(file=os.path.relpath(fpath, ROOT), what=name, infill=rho, gate=g, gate_line=line))
         if name != "body":
             extra.append((VB.tm(m), P2.COL["zone"] if name == "solid" else P2.COL["cap"]))
+    out["mirror"] = mirror_check(b, stem)
     gr = T2.grams(p)
     L = T2.law(p)
     out.update(tpu_g_E=gr["tpu"], part_g_E=gr["part"], crown_over_floor_C=round(T2.top(p), 2), stroke_mm_E=L[-2][0],
@@ -73,6 +74,32 @@ def export(p, stem, title, pics):
         P2.sheet(f0, os.path.join(pics, os.path.basename(stem) + ".png"), os.path.basename(f0), title + [f"solid check {gl}"],
                  extra=extra)
     return out
+
+
+def mirror_check(b, stem):
+    """the body's mirror (x to -x, the drone's left-right) for the other node of a mirror pair: when it is the body itself to
+    0.01 mm (M) the same file prints both sides and the mirrored copy is gated in a temp folder; otherwise it is saved next to the
+    body as <stem>_mirror.stl and gated there"""
+    import tempfile
+    from scipy.spatial import cKDTree
+    from duet.bumpers import v2build as VB
+    m = VB.tm(b)
+    mm = m.copy()
+    mm.apply_transform(np.diag([-1.0, 1.0, 1.0, 1.0]))
+    mm.invert()                                            # a reflection turns the faces inside out
+    dev = float(max(cKDTree(m.vertices).query(mm.vertices)[0].max(), cKDTree(mm.vertices).query(m.vertices)[0].max()))
+    same = dev < 0.01
+    if same:
+        path = os.path.join(tempfile.mkdtemp(prefix="tpu2_mirror_"), os.path.basename(stem) + "_mirror.stl")
+    else:
+        path = stem + "_mirror.stl"
+    mm.export(path)
+    g, line = VB.gate(path)
+    if same:
+        import shutil
+        shutil.rmtree(os.path.dirname(path), ignore_errors=True)
+    return dict(self_mirror=same, dev_mm_M=round(dev, 4), file=None if same else os.path.relpath(path, ROOT), gate=g,
+                gate_line=line)
 
 
 def seat_block(p, stem):
@@ -326,6 +353,11 @@ def main():
     bad =[f for x in list(res["parts"].values()) + cres["coupons"] for f in x["files"] if f["gate"] != "PASS"]
     bad += [x["seat_block"] for x in list(res["parts"].values()) + cres["coupons"] if x.get("seat_block") and x["seat_block"]["gate"] != "PASS"]
     n = sum(len(x["files"]) for x in list(res["parts"].values()) + cres["coupons"])
+    for nm, x in list(res["parts"].items()) + [(c["id"] + " " + c["role"], c) for c in cres["coupons"]]:
+        mi = x["mirror"]
+        print(f"mirror {nm}: {'the body itself' if mi['self_mirror'] else mi['file']} (dev {mi['dev_mm_M']} mm) {mi['gate']}")
+        if mi["gate"] != "PASS":
+            bad.append(dict(file=f"{nm} mirror", gate_line=mi["gate_line"]))
     print(f"{n} files, {len(bad)} fail the solid check")
     for f in bad:
         print("FAIL", f["file"], f["gate_line"])

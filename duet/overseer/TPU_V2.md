@@ -10,7 +10,26 @@ Tags: P published, M mesh, C CAD, E estimate, F frame model (landing model v2). 
 
 ## 1. The answer
 
-@@ANSWER@@
+**The pick: Y01, crown 33, 15 % one rate; front corners stop under 16; sides 20 % one rate** (TPU 95A honeycomb columns on today's faces, plates and screws; the top ring bare). On the screen the four crown 33 options tie at 63.7 cm (F), twice today's 32.7. In the full model all of them stop first at the velcro pack strap on a rear 30 deg landing, 51.0 cm for Y01 (F): the pack carrier's strap, not the feet. On its own joints Y01 holds to 63.6 cm with every case dropped and bracketed, the only finalist whose full run left nothing open. The screen's 3 % rule named Y05 (0.2 g lighter, its stop 2 mm taller); its feet stop at 58.3 cm in the full model with cases still open, so Y01 takes the pick (DEFAULT).
+
+| | Today's feet | The pick |
+|---|---|---|
+| Safe landing height, screen (F) | 32.7 cm (20 deg tilt) | 63.7 cm (one rear corner foot) |
+| Safe landing height, full model with the eight 30 deg tilts (F) | 32.6 cm | 51.0 cm (the velcro pack strap) |
+| The feet's own limit, full model (joints, F) | 32.6 cm | 63.6 cm (every case resolved) |
+| Flat landing (F) | 53.8 cm | 128.3 cm |
+| Side hit, safe speed (F) | 2.19 m/s | 1.78 m/s |
+| Skid onto one foot, safe speed (F) | 3.33 m/s | 1.71 m/s |
+| Bounce from 30 cm (F) | 9.2 cm | 7.0 cm |
+| Whole drone (F model; drawn 2283.1 g with today's feet, M) | 2276.9 g | 2291.3 g (+14.4) |
+| Durability (E) | | densifying: 3000 landings, 5 % a year, pass |
+| Ride height (C) | | +11.6 mm |
+
+Against V2 as drawn with its top domes (2353.9 g, M): the top ring bare saves 70.8 g (M: eight domes with their PCTG plates, 16 M3 x 12 and 16 Ruthex M3 inserts, 50.6 g; the eight T nodes without seats, 21.1 g; the rods 0.9 g longer), and the pick's feet add +14.4 g (E), so the drone ends 56.4 g lighter.
+
+**Runners-up.**
+- Y06, crown 33, 15 % one rate; front corners and sides 20 % one rate: screen 63.7 cm (30 deg tilt), flat 123.4, 2291.6 g, life plateau; full model 63.3 cm, the feet's own 63.3 cm with 11 failing cases left unladdered. It lost on proof, not on height: the same crown and sides without the stop, plateau life (1e4 landings, E) and 0.3 g heavier; its full run stopped at 63.3 cm on a side tie's socket but left eleven cases that failed its 78.3 cm confirm drop (the strap among them) undropped, so its number is not proven. The best open candidate if the coupons favour the plateau foot.
+- Y04, crown 29, 5 mm at 15 % over 17 %; sides 22 % one rate: screen 59.5 cm (30 deg tilt), flat 108.8, 2286.6 g, life plateau; full model 50.9 cm, the feet's own 50.9 cm with 7 failing cases left unladdered. It lost on margin: 4.7 g lighter and 4 mm shorter, but its full run stops at 50.9 cm on the joint HL+-B0 at the front corner node (its own joints, no headroom over the strap) with seven cases open, and its side hit (1.68 m/s) and skid (1.59 m/s) margins are the thinnest of the finalists.
 
 ## 2. How every option was tested
 
@@ -40,7 +59,7 @@ case always, every case within 1.3 x the lowest, up to four drops): a 20 deg and
 (az 135), the two one-foot landings at 30 deg (XB2, XB1), and the flat landing on all eight feet. The safe landing height is the
 lowest of the five (F). The leading rows were then refined: a bracket wider than 1.2 x got a drop inside it, and every case
 not yet dropped that high was dropped once at the row's governing height (a stop that engages makes a one-drop estimate read
-high: X15's 30 deg tilt read 82 cm from one 30 cm drop and held to 64 when dropped). Side hits: front and side walls at
+high, so no row keeps one). Side hits: front and side walls at
 1.5 m/s, safe speed = 1.5 / u (F). A soft mount adds its modes.
 
 **The skid.** The landing model's one-node corners are a hit mostly sideways onto one foot (72 deg off vertical): a landing
@@ -58,6 +77,12 @@ up to 30 deg on every azimuth; F00 and X06 ran with them, and F00's corners do n
 per gram. Gates: durability (section 3), both side hits and the skid at 1.5 m/s. Within 3 % of the best score the lightest wins
 (DEFAULT). The runners-up are the best of two other designs (a different stop, step, per-node layout or form, not the pick a
 few mm taller), each the lightest within 3 % of its design's best.
+
+**The full model decides.** The screen names the finalists; their full runs pick. Every tall foot stops first at the velcro
+pack strap on a rear 30 deg landing near 51 cm (F), a part of the pack carrier and the same for each of them, so the feet are
+rated on their own limit: the lowest dropped case that is not the strap, per kg. A full run drops its worst three cases until
+they are bracketed; a case that failed the confirm drop but was not dropped again has no height, so a final that leaves one
+open is unproven and never outranks a resolved one (DEFAULT). Within 3 % the lightest.
 
 **Not tested, and why.**
 - Top domes (T01 to T04 in the first screen: tops at 15 %, crown 15, four tops, bellows): gone with the top ring (Spark 5 Dec).
@@ -101,9 +126,110 @@ verdict next to its landing number, and a fail greys it out of the pick. Sources
 - **Everything new:** pre-crush every pad 30 times by hand before fitting (the first 15 to 30 crushes take the 10 to 40 %
   softening; the model's laws are the stable ones). Keep the drone under 70 C (a closed car in summer goes past it).
 
-@@FIELD@@
+## 4. The field (bare top ring, F; grams E)
 
-@@CHANGES@@
+Every option on the same drone, safe landing height first (the lowest of the five landings), its governing landing, the flat landing, the side hit's safe speed, grams of the whole drone, the life class, and the score (cm per kg). A grey row in the picture fails durability or a gate. The first screen ran on V2 with its top domes (`duet/results/tpu2/screen_topped/`, 11 options, today's foot 30.1 cm there); the bare top ring changes the order (R11, a stop in every foot, led there at 71.0 cm and lands 45.1 bare), so every number here is the bare drone's. A c after a landing height: every case was dropped at that height (the refined, confirmed rows); the others carry the screen's estimate.
+
+| Id | Family | Option | Landing cm | Governs | Flat cm | Side m/s | Skid m/s | g | Life | Score |
+|---|---|---|---|---|---|---|---|---|---|---|
+| I07 | soft mount | full flyability k8 | 69.8 c | 20 deg tilt | 71.0 | 4.27 | 4.60 m/s | 2354.5 | plateau | 29.6 |
+| Y01 | per node | crown 33, 15 % one rate; front corners stop under 16; sides 20 % one rate | 63.7 c | one rear corner foot | 128.3 | 1.78 | 1.71 m/s | 2291.3 | densifying | 27.8 |
+| Y05 | per node | crown 33, 15 % one rate; front corners stop under 18; sides 20 % one rate | 63.7 c | 30 deg tilt | 128.3 | 1.78 | 1.71 m/s | 2291.1 | densifying | 27.8 |
+| Y06 | per node | crown 33, 15 % one rate; front corners and sides 20 % one rate | 63.7 c | 30 deg tilt | 123.4 | 1.78 | 1.71 m/s | 2291.6 | plateau | 27.8 |
+| Y02 | per node | crown 33, 15 % one rate; front corners stop under 16; sides 22 % one rate | 63.7 c | 30 deg tilt | 106.3 | 1.48 | not run | 2292.0 | densifying | 27.8 |
+| Y04 | per node | crown 29, 5 mm at 15 % over 17 %; sides 22 % one rate | 59.5 c | 30 deg tilt | 108.8 | 1.68 | 1.59 m/s | 2286.6 | plateau | 26.0 |
+| R04 | height | crown 33, 5 mm at 15 % over 20 % | 57.6 | one side foot | 59.8 | 2.34 | not run | 2293.9 | plateau | 25.1 |
+| R05 | footprint | crown 29, footprint 12 | 57.1 | 20 deg tilt | 106.7 | 2.25 | not run | 2278.9 | plateau | 25.1 |
+| Y03 | per node | crown 29, 5 mm at 15 % over 17 %; sides 20 % one rate | 56.4 c | 30 deg tilt | 91.2 | 2.01 | 1.95 m/s | 2286.1 | plateau | 24.7 |
+| I06 | soft mount | full tpu flex k8 preload 15 | 55.6 c | one side foot | 55.7 | 3.72 | 3.91 m/s | 2351.3 | plateau (fail) | 23.6 |
+| F21 | height | crown 29 | 53.5 | flat | 53.5 | 2.36 | not run | 2287.9 | plateau | 23.4 |
+| X03 | per node | crown 29, stop under 14; sides 15 % one rate | 53.0 | 30 deg tilt | 85.3 | 2.34 | not run | 2286.9 | densifying | 23.2 |
+| R14 | height | crown 33, 15 % one rate | 51.2 | one side foot | 150.0 | 2.41 | not run | 2288.2 | plateau | 22.4 |
+| R10 | two-step | crown 29, 15 %, stop 30 % under 12 mm | 50.9 | one side foot | 76.1 | 2.24 | not run | 2288.9 | densifying | 22.2 |
+| X04 | per node | crown 29, stop 35 % under 15; sides 15 % one rate | 50.2 | 30 deg tilt | 68.2 | 2.33 | not run | 2287.7 | densifying | 21.9 |
+| R03 | height | crown 33, 5 mm at 15 % over 18 % | 48.0 | one side foot | 129.8 | 2.37 | not run | 2291.6 | plateau | 20.9 |
+| F20 | height | crown 25 | 47.4 | 20 deg tilt | 57.2 | 2.26 | not run | 2282.3 | plateau | 20.8 |
+| R09 | two-step | crown 29, 15 %, stop 30 % under 14 mm | 46.6 | one side foot | 75.3 | 2.24 | not run | 2288.1 | densifying | 20.4 |
+| I01 | soft mount | full tpu flex k8 | 47.0 c | flat | 47.0 | 4.40 | 4.69 m/s | 2351.3 | plateau | 20.0 |
+| R13 | height | crown 29, 15 % one rate | 45.6 | 30 deg tilt | 63.8 | 2.34 | not run | 2283.2 | plateau | 20.0 |
+| I02 | soft mount | full tpu flex k16 | 46.3 c | flat | 46.3 | 3.72 | 3.85 m/s | 2351.3 | plateau | 19.7 |
+| R11 | two-step | crown 33, 15 %, stop 30 % under 16 mm | 45.1 | one side foot | 79.8 | 2.29 | not run | 2293.9 | densifying | 19.7 |
+| I03 | soft mount | full tpu sleeve k8 | 46.0 c | flat | 46.0 | 4.00 | 3.84 m/s | 2348.5 | plateau | 19.6 |
+| F24 | height | crown 25, 5 mm at 15 % over 22 % | 44.2 c | 20 deg tilt | 50.0 | 2.28 | 3.33 m/s | 2283.8 | plateau | 19.4 |
+| X10 | per node | crown 37, stop 30 % under 20; sides 15 % one rate | 44.2 c | one side foot | 111.2 | 2.48 | 2.81 m/s | 2297.6 | plateau | 19.2 |
+| R08 | two-step | crown 29, 15 / 17 %, stop 30 % under 17 mm | 44.0 c | one side foot | 80.6 | 2.29 | 1.78 m/s | 2288.4 | plateau | 19.2 |
+| R02 | height | crown 29, 8 mm at 15 % over 18 % | 41.2 c | one side foot | 127.9 | 2.28 | 3.12 m/s | 2285.6 | plateau | 18.0 |
+| F26 | footprint | footprint 16 on a face r 13.2 | 40.4 c | 20 deg tilt | 45.0 | 2.29 | 3.33 m/s | 2286.2 | plateau | 17.7 |
+| R12 | two-step | crown 33, 15 %, stop 30 % under 18 mm | 40.2 | one side foot | 79.6 | 2.29 | not run | 2293.2 | densifying | 17.5 |
+| X15 | per node | crown 33, 15 % one rate; front corners stop 35 % under 16 | 40.1 c | one side foot | 105.3 | 2.40 | 2.53 m/s | 2290.1 | densifying | 17.5 |
+| X01 | per node | crown 33, stop under 18; sides 15 % one rate | 40.0 c | one side foot | 100.1 | 2.40 | 2.52 m/s | 2292.0 | densifying | 17.4 |
+| R01 | height | crown 29, 5 mm at 15 % over 17 % | 39.8 c | one side foot | 129.4 | 2.29 | 2.65 m/s | 2285.1 | plateau | 17.4 |
+| X07 | per node | crown 33, 15 % one rate; front corners stop under 16 | 39.7 c | one side foot | 150.0 | 2.40 | 2.53 m/s | 2289.7 | densifying | 17.3 |
+| X02 | per node | crown 33, stop under 16; sides 15 % one rate | 39.7 c | one side foot | 89.9 | 2.40 | 2.52 m/s | 2292.5 | densifying | 17.3 |
+| X08 | per node | crown 33, stop 35 % under 18; sides 15 % one rate | 39.6 c | one side foot | 89.9 | 2.40 | 2.52 m/s | 2293.2 | densifying | 17.3 |
+| R15 | two-step | crown 25, 15 %, stop 30 % under 11 mm | 39.0 | 30 deg tilt | 72.6 | 2.20 | not run | 2283.0 | densifying | 17.1 |
+| R07 | height | crown 29, 6 mm at 12 % over 17 % | 38.0 c | one side foot | 56.9 | 2.18 | 2.07 m/s | 2284.3 | plateau | 16.6 |
+| F05 | curve | 5 mm at 15 % over 22 % | 37.5 c | 20 deg tilt | 46.9 | 2.20 | 3.33 m/s | 2278.0 | plateau | 16.5 |
+| X11 | per node | crown 33, stop under 18; sides stop under 26 | 37.3 c | one side foot | 93.6 | 2.33 | 2.28 m/s | 2292.4 | densifying | 16.3 |
+| F09 | two-step | two-step: 3 mm at 15 % over 20 %, stop 35 % under 9 mm | 37.1 c | flat | 37.1 | 2.25 | 3.33 m/s | 2281.0 | plateau | 16.3 |
+| R06 | height | crown 25, 5 mm at 15 % over 18 % | 36.8 c | one side foot | 48.5 | 2.23 | 3.33 m/s | 2280.8 | plateau | 16.1 |
+| F31 | fuse | today + crush fuse 900 N, 1.8 mm | 36.6 c | one side foot | 45.8 | 2.18 | 3.33 m/s | 2281.7 | densifying | 16.0 |
+| I04 | soft mount | lower tpu flex k8 | 36.9 c | flat | 36.9 | 2.68 | 3.09 m/s | 2326.1 | plateau | 15.9 |
+| F04 | curve | 3 mm at 15 % over 20 % | 35.2 c | 20 deg tilt | 37.5 | 2.25 | 3.33 m/s | 2277.3 | plateau | 15.5 |
+| X13 | per node | crown 29, 15 % one rate; front corners stop 35 % under 14 | 35.2 c | one side foot | 102.0 | 2.33 | 1.92 m/s | 2284.8 | densifying | 15.4 |
+| X14 | per node | crown 29, 15 % one rate; front corners stop under 11 | 35.2 c | one side foot | 102.0 | 2.33 | 1.92 m/s | 2284.7 | densifying | 15.4 |
+| X06 | per node | crown 29, 15 % one rate; front corners stop under 14 | 35.1 c | one side foot | 102.0 | 2.33 | 1.92 m/s | 2284.4 | densifying | 15.4 |
+| F07 | two-step | two-step: 15 / 20 %, stop 30 % under 9 mm | 34.4 c | 20 deg tilt | 43.0 | 2.19 | 3.33 m/s | 2279.4 | densifying | 15.1 |
+| F22 | height | crown 25, two-step: stop 35 % under 11 mm | 34.2 c | one side foot | 42.8 | 2.26 | 3.33 m/s | 2286.8 | plateau | 15.0 |
+| F23 | height | crown 29, two-step: stop 40 % under 13 mm | 34.0 c | one side foot | 42.5 | 2.36 | 1.50 m/s | 2295.0 | densifying | 14.8 |
+| F27 | place | feet vertical | 33.6 c | one side foot | 42.9 | 1.88 | 3.33 m/s | 2276.9 | densifying | 14.8 |
+| F00 | curve | today: 5 mm at 15 % over 20 % | 32.7 | 20 deg tilt | 53.8 | 2.19 | 3.33 m/s | 2276.9 | densifying | 14.4 |
+| F29 | count | 7 feet (no XB3) | 32.5 c | 20 deg tilt | 42.1 | 2.18 | 3.33 m/s | 2270.0 | densifying | 14.3 |
+| F06 | curve | 8 mm at 15 % over 25 % | 32.5 c | 20 deg tilt | 40.6 | 2.14 | 3.33 m/s | 2278.5 | plateau | 14.3 |
+| F11 | graded | graded 12 / 18 / 24 % | 30.2 c | 20 deg tilt | 45.2 | 2.12 | 3.33 m/s | 2277.8 | densifying | 13.3 |
+| F08 | two-step | two-step: 15 / 20 %, stop 40 % under 10 mm | 30.2 c | one side foot | 53.1 | 2.20 | 3.33 m/s | 2281.3 | densifying | 13.2 |
+| F03 | curve | 7 mm at 15 % over 20 % | 28.2 c | 20 deg tilt | 72.8 | 2.14 | 3.33 m/s | 2276.5 | densifying | 12.4 |
+| F10 | two-step | two-step, parallel: ring 20 %, centre 35 % 4 low | 28.2 c | one side foot | 52.5 | 2.19 | 3.33 m/s | 2279.8 | plateau | 12.4 |
+| F30 | count | 6 feet (no XB1, XB5) | 27.8 c | 20 deg tilt | 67.4 | 1.66 | 3.33 m/s | 2263.2 | densifying | 12.3 |
+| F12 | shape | cubic 3D infill, 15 / 20 % | 27.9 c | 20 deg tilt | 71.4 | 2.12 | 3.33 m/s | 2276.9 | densifying | 12.2 |
+| R16 | two-step | crown 29, 15 %, stop 35 % under 15 mm | 27.9 | one side foot | 75.3 | 2.24 | not run | 2289.3 | densifying | 12.2 |
+| F25 | footprint | footprint 12 | 27.4 c | 20 deg tilt | 59.7 | 2.10 | 3.33 m/s | 2270.8 | densifying | 12.1 |
+| F13 | shape | gyroid, 15 / 20 % | 27.0 c | 20 deg tilt | 72.1 | 2.11 | 3.33 m/s | 2276.9 | densifying | 11.9 |
+| F15 | shape | bellows wall 1.2 | 26.3 c | flat | 26.3 | 2.33 | 3.33 m/s | 2277.7 | plateau | 11.6 |
+| F01 | curve | one rate 20 % | 26.2 c | flat | 26.2 | 2.32 | 3.33 m/s | 2277.9 | plateau | 11.5 |
+| F16 | shape | frustum top 10 | 25.8 c | 20 deg tilt | 56.9 | 2.06 | 3.33 m/s | 2271.9 | densifying | 11.4 |
+| F02 | curve | one rate 22 % | 25.7 c | flat | 25.7 | 2.26 | 3.33 m/s | 2279.4 | plateau | 11.3 |
+| F14 | shape | concentric 30 % | 25.6 c | flat | 25.6 | 1.66 | 3.33 m/s | 2285.6 | plateau | 11.2 |
+| F28 | place | feet 30 deg out | 23.8 c | one rear corner foot | 50.9 | 2.93 | 3.32 m/s | 2276.9 | densifying | 10.4 |
+
+**What the field says (F).**
+- Height wins while the frame holds: the crown 33 feet (Y01, Y05, Y06) land twice today's height on the screen; past that the side hit and the skid at 1.5 m/s set how stiff the side feet may be (Y02, sides 22 %, fails the side hit at 1.48 m/s).
+- The layer rule changes the order: with the printed sockets read across their layers (0.585) the side tie's socket in the cage node and the bottom nodes' joints govern the tilted landings; the first batch without it read those joints up to 1.7 x too strong and is not used.
+- A stiff stop in the front corners lands no higher than none (Y01 and Y06 both 63.7 on the screen) but moves the life class from plateau to densifying (3e3 landings, E); both pass durability.
+- The first limit of every tall foot is not the foot: the velcro pack strap at about 51 cm on a rear 30 deg landing (F). Today's feet never reach it (32.6 cm).
+- The soft core mounts land higher (I07, the non-TPU reference, 69.8 cm) but move the sensor mounts under 100 Hz, and the TPU ones put TPU outside the feet; none is pickable.
+
+## 5. What the pick changes
+
+- **foot** on B2, B3, B4, B7: `duet/overseer/print_tpu2/overseer_v2_foot_tpu2.stl`, `duet/overseer/print_tpu2/overseer_v2_foot_tpu2_solid_modifier.stl` (solid check PASS; its mirror is the same body, solid check PASS); 7.713 g with its plate and screws (E).
+- **foot b0 b6** on B0, B6: `duet/overseer/print_tpu2/overseer_v2_foot_b0_b6_tpu2.stl`, `duet/overseer/print_tpu2/overseer_v2_foot_b0_b6_tpu2_solid_modifier.stl`, `duet/overseer/print_tpu2/overseer_v2_foot_b0_b6_tpu2_stop_30_modifier.stl` (solid check PASS; its mirror is the same body, solid check PASS); 8.424 g with its plate and screws (E).
+- **foot b1 b5** on B1, B5: `duet/overseer/print_tpu2/overseer_v2_foot_b1_b5_tpu2.stl`, `duet/overseer/print_tpu2/overseer_v2_foot_b1_b5_tpu2_solid_modifier.stl` (solid check PASS; its mirror is the same body, solid check PASS); 8.547 g with its plate and screws (E).
+
+**Stance (C, the drawn V2, columns stretched along their axes).** The crowns stand 11.6 mm lower, so the drone rides 11.6 mm higher: the gap under the lowest middle part (velcro strap aft) 18.7 to 30.3 mm, the CG over the ground 91.9 to 103.5 mm, the tip-over angle 65.7 to 63.4 deg.
+
+**Swap and box (C, the pick).** The pack hangs 31.9 mm over the ground (20.3 today) and the receiver 67.9 mm (56.3): the pack drops 12.0 mm to clear its guides, so the swap path has 11.6 mm more room under it; the swap opening (the receiver + 30 a side, 198 x 107 mm) clears the nearest foot by 64.2 mm, as today. The feet keep today's 28 mm footprint under the same nodes, so V2's plan outline does not change; there is no V2 box in duet yet (nox's catch has a 320 mm mouth, V2's rim is 497 x 559 mm), so the funnel stays a V2 box question.
+
+**In V2.** `v2.py` takes the pick's foot with `TPU2=pick` (its one hook line on RINGS, `tpu2.hook`): the drawn column, its law and grams. The hook gives every bottom foot the main foot's ring (crown 33, honeycomb 15 %). The per-node feet differ only inside: the same body with a stop modifier in B0 and B6 and 20 % in B1 and B5, a slicer setting, so the drawn shape is exact and the hook's grams read 3.1 g light (E); the per-node files are in `print_tpu2/`.
+
+## 6. Drop coupons before the set
+
+`duet/bumpers/print_v3/` (README: the print order, pre-crush, the rig, the expected crush per drop height and the decision). Each foot is dropped on with a 1.0 kg striker from 5 to 50 cm next to today's foot as the control; the set in `duet/overseer/print_tpu2/` is printed only when the pick's coupons crush where their laws say (E).
+
+- pick Y01, foot (B2, B3, B4, B7): `overseer_foot_y01.stl` and 1 modifier, solid check PASS, 5.379 g TPU (E).
+- pick Y01, foot b0 b6 (B0, B6): `overseer_foot_b0_b6_y01.stl` and 2 modifiers, solid check PASS, 6.09 g TPU (E).
+- pick Y01, foot b1 b5 (B1, B5): `overseer_foot_b1_b5_y01.stl` and 1 modifier, solid check PASS, 6.213 g TPU (E).
+- runner-up Y06, foot (B2, B3, B4, B7): `overseer_foot_y06.stl` and 1 modifier, solid check PASS, 5.379 g TPU (E).
+- runner-up Y06, foot b0 b1 b5 b6 (B0, B1, B5, B6): `overseer_foot_b0_b1_b5_b6_y06.stl` and 1 modifier, solid check PASS, 6.213 g TPU (E).
 
 ## 7. The sensors with the top ring bare (M)
 
@@ -122,6 +248,20 @@ where it works best. The L2 and the side cameras stay inside by more than the 3 
 stands 7.6 mm past the rear face (a wall coming square at the tail meets it before a node). The drawn bare top nodes pass the
 solid check (T0 to T3; T4 to T7 are their mirrors).
 
-@@SOFT@@
+## 8. The soft core mount (the alternative, not picked)
 
-@@OPEN@@
+The TPU soft core mount (`duet/tests/soft_mount_field.py` forms: the core on TPU flexures or sleeves) was tested alone with today's feet. It is not picked: it puts TPU outside the feet, skids, strips and bumpers (Spark's rule) and it moves the sensor mounts under the 100 Hz rule. It stays here as the alternative.
+
+| Id | Form | Landing cm | Flat cm | Side m/s | Added g | Sensors at 100 Hz | Life |
+|---|---|---|---|---|---|---|---|
+| I01 | full tpu flex k8 | 47.0 | 47.0 | 4.40 | 74.4 | no | plateau, 8 % a year, pass |
+| I02 | full tpu flex k16 | 46.3 | 46.3 | 3.72 | 74.4 | no | plateau, 8 % a year, pass |
+| I03 | full tpu sleeve k8 | 46.0 | 46.0 | 4.00 | 71.6 | no | plateau, 8 % a year, pass |
+| I04 | lower tpu flex k8 | 36.9 | 36.9 | 2.68 | 49.2 | no | plateau, 8 % a year, pass |
+| I06 | full tpu flex k8 preload 15 | 55.6 | 55.7 | 3.72 | 74.4 | yes | plateau, 50 % a year, fail |
+| I07 | full flyability k8 | 69.8 | 71.0 | 4.27 | 77.6 | no | plateau, 8 % a year, pass |
+
+## 9. Open questions and what is not verified
+
+- The velcro pack strap limits every tall foot at about 51 cm on a rear 30 deg landing (F). The pack carrier is the other worker's part: a second strap bar or a stronger strap lets the feet reach their own 63.6 cm. For Spark.
+- Y06 (no stop, plateau life) is not proven: its full run left eleven cases that failed its 78.3 cm confirm drop undropped. Drop the Y01 and Y06 coupons first (print_v3 README); if the plateau foot crushes as its law says, a final that drops every failing case settles whether it replaces Y01.
