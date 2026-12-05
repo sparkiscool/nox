@@ -673,12 +673,13 @@ and the swap see it).
 Pod 1 at x 1.0, 1.3 and 1.5 on finer grids (h 1.2 and 1.5; pass5's 1.8 left one-cell walls, 1.12 mm). CMB at h 1.5 and 1.2,
 x 1.3, and an 8 mm least member (DEFAULT). The "2.4 mm least member" asked for pod 1 changes nothing: the engine already lifts the
 least member to 6.25 mm (gate_member), so a value under that is a no-op; the finer grid is the lever instead. CMB's more-room
-variant needed a new setup, so it runs in round 6b (pass6, body room 10).
+variant needed a new setup, so it runs in round 6b (pass6, body room 10). The first push of 6b (run 47519903237, on 0ad278db)
+was cancelled at its plan, before any job, to take the PCTG-CF nodes and the engine fixes; 6b runs on 2c755135.
 
-#### pass6: the system pass for the core, the head mount and the pack carrier (5 Dec, DEFAULT; runs: GitHub run RUN6B_ID)
+#### pass6: the system pass for the core, the head mount and the pack carrier (5 Dec, DEFAULT; runs: GitHub run 47521176190)
 
-Base: one build on the coordinator's frame at 0ad278db (the node split, B7's rod3xL sockets, S0's 22.5 sockets at NA and B0):
-2306.7 g (M / F), the requirement's cases (17 landings at 30 cm, 6 wall hits at 1.5 m/s, 580 handling at 50 N; 14 kept per part).
+Base: one build on the coordinator's frame at 2c755135 (the node split, B7's rod3xL sockets, S0's 22.5 sockets at NA and B0, the
+10 PCTG-CF nodes of NODE_MAT and the node worker's two engine fixes): 2311.5 g (M / F), the requirement's cases (17 landings at 30 cm, 6 wall hits at 1.5 m/s, 580 handling at 50 N; 14 kept per part).
 The node worker's picked results (B2 rq_full26_a250, B3 rq_full26_q60, B7 rq_full26_b7x_Bx_a100) are unioned with their drawn
 nodes and kept out of every room (`topo_prep.py --node-picks duet/overseer/topo/node_picks.json`). NA's +x wall hit reads 1.033
 after S0's fix (Spark's waiver was given at 1.031); NA is not changed here. Setups `duet/overseer/topo/pass6/`, prep options:
@@ -727,23 +728,23 @@ checked in the job): core x 1.3 / 1.6 / 2.0; head mount x 1.0 / 1.6 / 2.2 (early
 
 #### Balance pack out: moves (5 Dec, F; DEFAULT, a layout decision for Spark)
 
-On the pass6 base (2306.7 g; system_check's mass rows, scratch os_bal7.py), along x, each move on top of the last:
+On the pass6 base (2311.5 g; system_check's mass rows, scratch os_bal7.py), along x, each move on top of the last:
 
 | Move | Pack in | Pack out |
 |---|---|---|
-| today | +2.7 | +32.2 |
-| the rear camera 20 aft | +2.6 | +32.0 |
-| + the L2 and head 3.8 in (as far as the front props' band lets them) | +2.5 | +31.9 |
-| + Pi, power board, UBEC, FC, buck and ESC cap 10 aft in the core | +2.0 | +31.4 |
-| the core group (372 g) and the pack swapped: core to x -110, pack to x 0 (under the thrust centre) | +7.5 | +9.4 |
-| the swap + the first two moves | +7.3 | +9.2 |
+| today | +2.6 | +32.0 |
+| the rear camera 20 aft | +2.5 | +31.8 |
+| + the L2 and head 3.8 in (as far as the front props' band lets them) | +2.4 | +31.8 |
+| + Pi, power board, UBEC, FC, buck and ESC cap 10 aft in the core | +2.0 | +31.2 |
+| the core group (372 g) and the pack swapped: core to x -110, pack to x 0 (under the thrust centre) | +7.4 | +9.3 |
+| the swap + the first two moves | +7.2 | +9.1 |
 
 Pack out within 3 needs the dry moment under 5.5 kg mm; it is 59 (the L2 alone 60.6). Moves inside today's layout buy 0.8 mm of
 29: the L2's 230 g at x +263 sets it and cannot come in past the front props' band. The swap is the one move that reaches near
-the rule, and only to 9.4 / 7.5: it puts the core's electronics under the rear props (the pack sits there today, 112 off the rear
+the rule, and only to 9.3 / 7.4: it puts the core's electronics under the rear props (the pack sits there today, 112 off the rear
 props' axes against their 129 band) and moves every core socket on nodes B1, B5, RC, CML and CMR (the node worker's), so it is a
 new layout, not a move. DEFAULT this round: no move built (the 0.8 mm is not worth the core's mounts moving), the pack-in case
-holds (2.7, under 3), the pack-out case stays ungated (the manifest's balance_no_swap_gate false: the drone never flies without
+holds (2.6, under 3), the pack-out case stays ungated (the manifest's balance_no_swap_gate false: the drone never flies without
 its pack), and the pass6 setups stay on today's frame so the node picks and these runs hold. No counterweight (Spark: moves, not
 mass; about 360 g at x -150 would do it). Alternatives for Spark: the core and pack swap above (then a lighter or closer L2 for
 the last 6 mm), or the rotors about 30 forward on the body (the front props then reach the L2's field).
