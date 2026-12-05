@@ -40,6 +40,8 @@ HAND_N = 50.0               # N, handling (dimensions.md L)
 LIMIT = dict(landing=0.5, hit=1.0, handling=1.0, thrust=0.5)
 CLS = dict(landing="crash", hit="crash", handling="misuse", thrust="flight")   # the load classes as before (topo/material.py)
 HAND_KINDS = ("cage", "pod")
+HIT_GATE = ("wall +x", "wall -x", "wall +y", "wall -y")   # the coordinator (5 Dec, DEFAULT): a wall hit is horizontal; -z is inside
+# the 30 cm landing, +z is a ceiling (Spark: "I mainly worry about landing"), both computed for the record and left out of the gate
 
 
 def _nodes_of(M, f, extra=None):
@@ -157,24 +159,42 @@ def handling_cases(FR, M, kinds, log=print):
 def req_cases(frame, assembly, log=print):
     """the cases, cached beside the frame file (req_cases.pkl, keyed on the frame's and assembly's contents and this file's), since
     the 23 event paths take about 30 min on a shared box (E)"""
-    import hashlib, pickle
-    key = hashlib.sha1()
-    for f in (frame, assembly, os.path.abspath(__file__)):
-        key.update(open(f, "rb").read() if isinstance(f, str) and os.path.exists(f) else json.dumps(f, default=str).encode())
-    key = key.hexdigest()
+    import pickle
+    key = cache_key(frame, assembly)
     cp = os.path.join(os.path.dirname(os.path.abspath(frame)), "req_cases.pkl") if isinstance(frame, str) else None
     if cp and os.path.exists(cp):
         try:
             k0, cs = pickle.load(open(cp, "rb"))
             if k0 == key:
                 log(f"requirement cases from {cp} ({len(cs)})")
-                return cs
+                return gate(cs, log)
         except Exception:
             pass
     cs = _req_cases(frame, assembly, log)
     if cp:
         pickle.dump((key, cs), open(cp, "wb"))
-    return cs
+    return gate(cs, log)
+
+
+def cache_key(frame, assembly):
+    import hashlib, inspect
+    key = hashlib.sha1()
+    for f in (frame, assembly):
+        key.update(open(f, "rb").read() if isinstance(f, str) and os.path.exists(f) else json.dumps(f, default=str).encode())
+    for fn in (_req_cases, energy_cases, handling_cases, tilted_case, _case, _nodes_of, landing_dirs, hit_dirs):   # the code that
+        key.update(inspect.getsource(fn).encode())                                                                # computes them
+    key.update(repr((H_CM, TILTS, V_HIT, HAND_N, LIMIT, CLS, HAND_KINDS)).encode())
+    return key.hexdigest()
+
+
+def gate(cs, log=print):
+    """the cases that gate: every landing and handling case, the horizontal hits (HIT_GATE); the rest logged for the record"""
+    out = [c for c in cs if c["kind"] != "hit" or c["name"].split(" on ")[0][len("hit "):] in HIT_GATE]
+    kept = {id(c) for c in out}
+    for c in cs:
+        if id(c) not in kept:
+            log(f"  record only, not gating: {c['name'][:60]} {c['g']:.1f} g, drawn frame first fail {c.get('v_first_fail')} m/s")
+    return out
 
 
 def _req_cases(frame, assembly, log=print):
