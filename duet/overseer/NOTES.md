@@ -939,8 +939,39 @@ Screw probe (duet/overseer/screws.py, plate_t.py screws, M): on the drawn pods e
 at t 3 (M3 x 6 + 1 washer) and t 4 (two washers, and bare). On the grown pods in `overseer_duet_topo.assembly.json`
 (meshes_topo/pod*_topo.stl) 15 of 16 motor screw heads clash with the pod at every t, today's 3 mm included (up to 247 mm3 a head,
 motor 4 19 -45). The grown pods fill the head and washer pockets the drawn pods keep. The assembly's own probe read 73 of 74 because
-screws.py loads `<assembly dir>/meshes/<basename>` and skips a mesh it cannot find there, so it never saw the meshes_topo parts.
+screws.py loaded `<assembly dir>/meshes/<basename>` and skipped a mesh it could not find there, so it never saw the meshes_topo parts.
 A pod matter (their room should keep out the motor screw heads and washers), not a plate one.
+
+screws.py now reads each mesh where the assembly names it (repo path, beside the assembly, or `<dir>/meshes/<file>`) and stops on a
+mesh it cannot find. On overseer_duet_topo.assembly.json: 58 of 74 (was 73). The only new failures are those 15 motor screws; the
+Pi's M2.5 x 5 number 1 (its head in the Pi's own body, 20 mm3) failed before too. Fix (DEFAULT): pass5h, pass5's pod1 and pod2 setups
+plus 8 head-and-washer cylinders a pod (r 4.5 + 0.3, from 0.5 above the plate's underside to 4.9 under it: two washers, so the 3, 4
+and 5 mm plates all fit; the pod's own motor's heads and its twin's mirrored in y, since plate 4 is plate 1 turned, not mirrored),
+`duet/overseer/pod_heads.py`. Runs `duet/gh_runs/overseer_pod_heads.json`: pod1 g100h12 (the pick's) and g130h12, pod2 g70 (the
+pick's) and g100, each rated, gated on the print file and its x-mirror, and probed with the result as pod k and its twin.
+
+Pods 1 and 4's mode: ways out (5 Dec, DEFAULT; frame model only, `duet/overseer/pod_vib.py` -> `plate_t/pod_vib.json`, F with the
+rotor model E, the 3.0 plate). Today it sits at 224 Hz, inside the hover blade-pass band (205 to 250 Hz). Its shape: each rotor
+sways fore and aft (x) and rocks about y on its arm; 95 % of its energy is in rotors 1 and 4, the core moves 0.1 % (the FC barely
+feels it: the FC already sits on its stack kit's grommets, design.py). Strain energy: the upper arms to the core 46 %, the head booms
+22 %, the B7 ties 18 %. Above 250 needs about 1.25 x the stiffness; above full throttle's blade pass (337 Hz) about 2.3 x.
+
+| option | carbon g (E, both pods) | pods 1 and 4 | pods 2 and 3 | what else changes |
+|---|---|---|---|---|
+| today | 0 | 224 Hz (in the band) | 50.0 Hz | |
+| lower arm rod 3 x 1.5 to CQF+- as a 6 x 4 tube (**pick, DEFAULT**) | +4.2 (+ about 3 g of bigger sockets, E) | 259 Hz | 50.2 | 6.2 sockets at P0, P3 (pods 1, 4) and CQF+- (core): pods and core rerun |
+| upper arm 8 x 6 tube | +2.6 (+ about 2.6 g of sockets, E) | 274 Hz | 50.1 | 8.2 sockets at P0, P3 and CA0, CA3; a third tube size (Spark's rule: 6 and 3 mm only) |
+| upper arm 6 mm solid | +5.2 | 237 Hz (still in) | 50.0 | nothing (fits the 6.2 sockets) |
+| new 6 x 4 brace P0-CS+ and P3-CS- | +10.6 | 266 Hz | 52.0 | two new members and four sockets, routing past the core unchecked |
+| pod node 5 mm higher (rotor stays) | 0 | 250 Hz (edge) | 50.0 | shorter pods 1 and 4, every member at P0 and P3 re-angled |
+| motor 5 / 10 mm lower with its prop | 0 | 250 / 280 Hz | 51.4 / 52.6 | fails the 12 mm rod rule from 3 mm lower (HL+-CA0 11.4) |
+
+Also tried: every 6 x 4 tube at pods 1 and 4 solid (+16.7 g, 247 Hz) and the 3 mm rods solid (+1.5 g, 225 Hz): not enough. Going
+below 205 means a softer arm or more mass on the rotor (the 6 mm plate only gets it to 208): not taken. Pick: the lower arm as a
+6 x 4 tube, the lightest option that clears the band and keeps the 6 and 3 mm tube set. Alternative: the 8 x 6 upper arm, lighter
+and higher (274 Hz) but a third tube size, which is Spark's call. An rpm notch filter on the FC (1P and 2P, over bidirectional
+DShot, if the ESC runs it; not checked) handles the gyro either way; moving the mode stops the arm amplifying the blade pass. Either change reruns pods 1 and 4
+(their 6.2 or 8.2 sockets) and the core.
 
 Run results (GitHub, h 1.0, vm:1.54 on im, layer 0.585, PCTG-CF, knockdown 0.85, SF 1.1; gate plain and erode 1.0 on the print
 file and its x-mirror): pending.
