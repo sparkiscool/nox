@@ -7,7 +7,8 @@ on the real meshes (duet/tests/l2_field.py) and the build's mass, CG and checks 
         [--no-rate] [--no-field]
 Layout letters: B the split S0 / S6 at the middle of NA-B0 / NA-B6, braced to T0 / T7 and B7 (3 mm, 9 mm sockets); N full collars
 to the centre on NA (and on S0 / S6 with B): no slim neck, which carries the socket's moment (design.bn NECK_AT); x the committed
-layout (B7's 30 mm rim sockets, v2.RIM_SEC: a name only). Spark kept B (5 Dec): v2.py builds it, so B patches nothing now. The screen on the bare build (5 Dec, F unless tagged): today's NA
+layout (B7's 30 mm rim sockets, v2.RIM_SEC: a name only). Spark kept B (5 Dec): v2.py builds it, so B patches nothing now. Fix tokens after a dot (Bx.t0d,
+...: duet/tools/nose_layout.py _fix): the T7-T0, RC-T2 and S0 fixes for the nodes no run passed (5 Dec). The screen on the bare build (5 Dec, F unless tagged): today's NA
 handling 1.426 (NA-B6's middle), hit 0.718; A, NA-B0 / B6 sockets 22.5 deep: handling 2.43 (the print direction turned); B: handling
 0.947, +x wall hit 1.03; C, NA-B0 / B6 in 6 x 4: hit 1.15, handling 1.04."""
 import os, sys, json, time, argparse, subprocess
@@ -17,10 +18,53 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 sys.path.insert(0, ROOT); sys.path.insert(0, os.path.join(ROOT, "duet")); sys.path.insert(0, os.path.join(ROOT, "duet", "tools"))
 
 
+def _ring(*names):
+    """node positions from the committed frame (the top ring and RC have not moved since the split)"""
+    F = json.load(open(os.path.join(ROOT, "duet/overseer/overseer_duet.frame.json")))
+    P = dict(zip(F["node_names"], F["nodes"]))
+    return [np.asarray(P[n], float) for n in names]
+
+
+def _fix(R, tok):
+    """one fix token (5 Dec, the nodes that failed every run: T0 on T7-T0, T2 on RC-T2, S0 in the L2's field; NA as built in all)"""
+    msec = lambda d: R.__setitem__("MSEC", dict(R["MSEC"], **d))                         # noqa: E731
+    nod = lambda d: (R.__setitem__("NOSE", dict(R["NOSE"], **d)), R.__setitem__("NO_DOME", tuple(R["NO_DOME"]) + tuple(d)))  # noqa: E731
+    if tok in ("t0d", "t0e", "t0u"):          # T7-T0 (428 mm, the front top): 13.5 deep (as T0-T1), 22.5 deep, a 6 x 4 tube
+        msec({"T7-T0": {"t0d": "rod3dL", "t0e": "rod3L", "t0u": "tube64t"}[tok]})
+    elif tok == "t0h":                        # T7-T0 out, T0 / T7 to the head mount's top nodes HU+ / HU- (the head as its middle)
+        R["DROP"] = tuple(R["DROP"]) + ("T7-T0",)
+        R["ADD"] = tuple(R["ADD"]) + (("T0", "HU+", "rod3d", "cage"), ("T7", "HU-", "rod3d", "cage"))
+    elif tok == "t0m":                        # a node FT at T7-T0's middle, braced to HU+ / HU- (40 mm, behind the L2's base plane)
+        T0, T7 = _ring("T0", "T7")
+        nod({"FT": tuple(float(x) for x in (T0 + T7) / 2)})
+        R["DROP"] = tuple(R["DROP"]) + ("T7-T0",)
+        R["ADD"] = tuple(R["ADD"]) + (("T0", "FT", "rod3d", "cage"), ("FT", "T7", "rod3d", "cage"), ("FT", "HU+", "rod3d", "cage"),
+                                      ("FT", "HU-", "rod3d", "cage"))
+    elif tok in ("t2d", "t2e", "t2u"):        # RC-T2 / RC-T5 (337 mm, the roof's spokes): 13.5 deep, 22.5 deep, a 6 x 4 tube
+        sec = {"t2d": "rod3dL", "t2e": "rod3L", "t2u": "tube64t"}[tok]
+        msec({"RC-T2": sec, "RC-T5": sec})
+    elif tok == "t2m":                        # a node at RC-T2's middle (R2, R5), unbraced: the coordinator's list
+        RC, T2 = _ring("RC", "T2")
+        m = (RC + T2) / 2
+        nod({"R2": tuple(float(x) for x in m), "R5": (float(m[0]), -float(m[1]), float(m[2]))})
+        R["DROP"] = tuple(R["DROP"]) + ("RC-T2", "RC-T5")
+        R["ADD"] = tuple(R["ADD"]) + (("RC", "R2", "rod3d", "cage"), ("R2", "T2", "rod3d", "cage"), ("RC", "R5", "rod3d", "cage"),
+                                      ("R5", "T5", "rod3d", "cage"))
+    elif tok in ("s0d", "s0e"):               # S0's own sockets to NA and B0 deeper (15 / 22.5; NA and B0 keep theirs: SOCK_AT)
+        sec = {"s0d": "rod3", "s0e": "rod3L"}[tok]
+        R["SOCK_AT"] = dict(R.get("SOCK_AT", {}), **{"S0:NA": sec, "S0:B0": sec, "S6:NA": sec, "S6:B6": sec})
+    elif tok == "s0n":                        # full collars to the centre on S0 / S6 (no slim neck)
+        R["NECK_AT"] = dict(R.get("NECK_AT", {}), S0=None, S6=None)
+    else:
+        raise SystemExit(f"layout token? {tok}")
+
+
 def patch(layout):
+    """<letters>[.<fix>...]: letters B (the split), N (full collars on NA), x (a name); then fix tokens (_fix)"""
     from duet.overseer import v2 as V2
     R = V2.ROW29
-    split = "B" in layout
+    base, toks = layout.split(".")[0], layout.split(".")[1:]
+    split = "B" in base
     if split and "S0" not in R["NOSE"]:      # the split is committed in v2.py since 5 Dec (Spark kept option B): then B is a name
         NA = np.asarray(V2.NA, float); B0 = np.asarray(V2.B0, float)
         S0 = tuple(float(x) for x in NA + 0.5 * (B0 - NA)); S6 = (S0[0], -S0[1], S0[2])
@@ -30,11 +74,13 @@ def patch(layout):
         add += [("NA", "S0", "rod3d", "cage"), ("S0", "B0", "rod3d", "cage"), ("S0", "T0", "rod3d", "cage"), ("S0", "B7", "rod3d", "cage"),
                 ("NA", "S6", "rod3d", "cage"), ("S6", "B6", "rod3d", "cage"), ("S6", "T7", "rod3d", "cage"), ("S6", "B7", "rod3d", "cage")]
         R["ADD"] = tuple(add)
-    if "N" in layout:
+    if "N" in base:
         R["NECK_AT"] = dict(R.get("NECK_AT", {}), NA=None, **({"S0": None, "S6": None} if split else {}))
-    bad = set(layout) - set("BNx")
+    bad = set(base) - set("BNx")
     if bad:
         raise SystemExit(f"layout letters? {sorted(bad)}")
+    for t in toks:
+        _fix(R, t)
 
 
 def main():
