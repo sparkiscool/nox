@@ -264,9 +264,9 @@
  },
  "memory_build": [
   {
-   "estimate_gb": 2.04,
+   "estimate_gb": 2.02,
    "parts": {
-    "held": 0.5,
+    "held": 0.48,
     "gate": 0.29,
     "mesh": 1.54
    },
@@ -279,8 +279,8 @@
    ],
    "faces": 275288,
    "when": "before the export cleanup",
-   "cleanup_gb": 1.01,
-   "measured_gb": 1.13
+   "cleanup_gb": 1.02,
+   "measured_gb": 1.12
   },
   {
    "estimate_gb": 0.83,
@@ -298,7 +298,7 @@
    ],
    "faces": 0,
    "when": "before the solid check",
-   "measured_gb": 1.64
+   "measured_gb": 1.58
   }
  ],
  "stl": "CMB.stl",
@@ -402,14 +402,14 @@
   "checks": [],
   "hold": null,
   "cavity": {
-   "last": 0.985230432114198,
+   "last": 0.9852304501150799,
    "ratio": 5.0,
    "T0": 36.302435247965576,
    "row": false
   },
   "formulation": "v2: real loads + connectivity row",
   "conn_ratio": 20.0,
-  "conn_last": 19.992624780546624,
+  "conn_last": 19.992624785936517,
   "conn_bodies": 4,
   "conn_hub": 1,
   "robust_gamma": null,
@@ -452,13 +452,13 @@
    "default"
   ]
  },
- "build_s": 66.2,
- "layout_s": 69,
- "peak_gb": 1.538868,
+ "build_s": 97.3,
+ "layout_s": 105,
+ "peak_gb": 1.5365,
  "memory": {
   "estimate_gb": 1.08,
   "parts": {
-   "held": 0.6,
+   "held": 0.59,
    "factor": 0.19,
    "assembly": 0.08,
    "block": 0.19,
@@ -470,9 +470,9 @@
   "backend": "direct",
   "block": 64,
   "build": {
-   "estimate_gb": 1.28,
+   "estimate_gb": 1.27,
    "parts": {
-    "held": 0.6,
+    "held": 0.59,
     "gate": 0.68,
     "mesh": 0.0
    },
@@ -703,5 +703,5 @@
    1.0
   ]
  ],
- "total_s": 135
+ "total_s": 203
 }
