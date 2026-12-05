@@ -1,0 +1,164 @@
+{
+ "worst": 58.722,
+ "worst_case": "landing flat on XB3-XB6-XB0-XB1-XB5-XB7-XB4-XB2 [x2, limit 0.5]",
+ "worst_at": [
+  -147.1,
+  -58.3,
+  -30.2
+ ],
+ "fail": null,
+ "passed": false,
+ "rows": [
+  {
+   "case": "landing tilt30 az45 on XB0 [x2, limit 0.5]",
+   "inlayer": 34.382,
+   "across": 53.138,
+   "reading": 53.138,
+   "as_built": 26.569,
+   "limit": 0.5,
+   "ok": false
+  },
+  {
+   "case": "landing tilt30 az315 on XB6 [x2, limit 0.5]",
+   "inlayer": 37.366,
+   "across": 50.344,
+   "reading": 50.344,
+   "as_built": 25.172,
+   "limit": 0.5,
+   "ok": false
+  },
+  {
+   "case": "landing tilt30 az180 on XB3 [x2, limit 0.5]",
+   "inlayer": 29.849,
+   "across": 48.312,
+   "reading": 48.312,
+   "as_built": 24.156,
+   "limit": 0.5,
+   "ok": false
+  },
+  {
+   "case": "landing tilt30 az225 on XB4 [x2, limit 0.5]",
+   "inlayer": 20.293,
+   "across": 34.613,
+   "reading": 34.613,
+   "as_built": 17.306,
+   "limit": 0.5,
+   "ok": false
+  },
+  {
+   "case": "landing tilt30 az135 on XB2 [x2, limit 0.5]",
+   "inlayer": 9.289,
+   "across": 15.219,
+   "reading": 15.219,
+   "as_built": 7.609,
+   "limit": 0.5,
+   "ok": false
+  },
+  {
+   "case": "landing tilt15 az90 on XB1 [x2, limit 0.5]",
+   "inlayer": 18.696,
+   "across": 31.109,
+   "reading": 31.109,
+   "as_built": 15.555,
+   "limit": 0.5,
+   "ok": false
+  },
+  {
+   "case": "landing tilt15 az270 on XB5 [x2, limit 0.5]",
+   "inlayer": 9.883,
+   "across": 17.3,
+   "reading": 17.3,
+   "as_built": 8.65,
+   "limit": 0.5,
+   "ok": false
+  },
+  {
+   "case": "landing flat on XB3-XB6-XB0-XB1-XB5-XB7-XB4-XB2 [x2, limit 0.5]",
+   "inlayer": 40.885,
+   "across": 58.722,
+   "reading": 58.722,
+   "as_built": 29.361,
+   "limit": 0.5,
+   "ok": false
+  },
+  {
+   "case": "hit wall -x on XB3-T3-RB-T4 [x1, limit 1]",
+   "inlayer": 13.234,
+   "across": 18.546,
+   "reading": 18.546,
+   "as_built": 18.546,
+   "limit": 1.0,
+   "ok": false
+  },
+  {
+   "case": "hit wall +y on T1-T2-XB1 [x1, limit 1]",
+   "inlayer": 2.602,
+   "across": 4.983,
+   "reading": 4.983,
+   "as_built": 4.983,
+   "limit": 1.0,
+   "ok": false
+  },
+  {
+   "case": "hit wall -y on T6-T5-XB5 [x1, limit 1]",
+   "inlayer": 2.126,
+   "across": 3.777,
+   "reading": 3.777,
+   "as_built": 3.777,
+   "limit": 1.0,
+   "ok": false
+  },
+  {
+   "case": "handling 50 N at the middle of KL--CA2 along its +y [x1, limit 1]",
+   "inlayer": 0.411,
+   "across": 0.724,
+   "reading": 0.724,
+   "as_built": 0.724,
+   "limit": 1.0,
+   "ok": true
+  },
+  {
+   "case": "handling 50 N at the middle of KL--CA2 along its -y [x1, limit 1]",
+   "inlayer": 0.411,
+   "across": 0.769,
+   "reading": 0.769,
+   "as_built": 0.769,
+   "limit": 1.0,
+   "ok": true
+  },
+  {
+   "case": "handling 50 N at the middle of KL+-CA1 along its +y [x1, limit 1]",
+   "inlayer": 6.706,
+   "across": 13.245,
+   "reading": 13.245,
+   "as_built": 13.245,
+   "limit": 1.0,
+   "ok": false
+  }
+ ],
+ "h": 1.0,
+ "hot": "loads and supports out",
+ "cells": 967680,
+ "split": {
+  "share": 0.0,
+  "floating_cm3": 0.0,
+  "active_cm3": 80.46,
+  "support_cm3": 80.46,
+  "support_at": [
+   -132.4,
+   -60.9,
+   3.5
+  ],
+  "bodies": 1,
+  "design_cm3": 30.9
+ },
+ "measure": "vm:1.54",
+ "part": "carrier",
+ "pas": "pass8",
+ "tag": "pass8_g130",
+ "mesh": "duet/overseer/topo_runs/carrier/pass8_g130/carrier.stl",
+ "volume_mm3": 71166.2,
+ "s": 99.9,
+ "peak_rss_gb": 5.04,
+ "backend": "auto"
+}
