@@ -52,6 +52,8 @@ SKIN_SF = 1.1         # the topology's safety factor on its crash class, which e
 SKIN_FLOOR_D = 3.0    # the bond floor, 3 d (duet/overseer/design.py: "3 d (18 mm), the research's bond floor"; E)
 SKIN_BEND = 0.0       # off at 0; else the mouth pressure (MPa) the skin's length must keep the end moment under, p = 6 M / (d L^2)
                       # (research rule 24: 20 MPa at the system's crash moment, E)
+SKIN_FACE = True      # the skin room skins the seat's face; False keeps the face as each drone's setup draws it (the coordinator, 5 Dec:
+                      # bumper nodes keep their faces drawn until the TPU bumper pick lands)
 VARIANT = "base"
 _LIN = []             # this process's bore linings (kept out of the "each other fixed body with the hub" hulls)
 _FULL = {}            # id(a skin-room face) -> the face as drawn: its hull with the hub stays in the room
@@ -95,22 +97,28 @@ VARIANTS = dict(
     skin=dict(skin_mm=2.0),
     skin26=dict(skin_mm=2.6),                           # the same at 2.6 (the Scout's WALL_MIN, lin26's wall-check fix)
     skin_b=dict(skin_mm=2.0, skin_bend_MPa=20.0),       # the same, the skin also long enough for the end moment (rule 24's 20 MPa)
+    # the roll-out (5 Dec): B1's skin26 sockets as grown (each 3 mm rod held over 9 mm, CML and T1 cut from 22.5) took the Overseer's
+    # landing from 40.5 to 5.8 cm (landing v1, the twin's CMR socket); at rule 24's bending length it reads 40.5 again
+    # (duet/overseer/topo/rr_skin_b/landing_B1.json, F). So the skin's length is max(pull, 3 d, rule 24), at 2.6, the face drawn
+    skin26_b=dict(skin_mm=2.6, skin_bend_MPa=20.0),
+    skin26_bf=dict(skin_mm=2.6, skin_bend_MPa=20.0, skin_face=False),
 )
 
 
 def params():
     return dict(variant=VARIANT, lining_mm=LINING, tear_scout_mm=TEAR_SCOUT, tear_overseer_mm=TEAR_OS, grow_mm=GROW, hub_frac=HUB_FRAC,
                 hub_min_mm=HUB_MIN, neigh_deg=NEIGH_DEG, webs=WEBS, full_hull=FULL_HULL, sleeve_mm=SLEEVE, sock_k=SOCK_K,
-                bond_k=BOND_K, skin_mm=SKIN, skin_tau_MPa=SKIN_TAU, skin_sf=SKIN_SF, skin_floor_d=SKIN_FLOOR_D, skin_bend_MPa=SKIN_BEND)
+                bond_k=BOND_K, skin_mm=SKIN, skin_tau_MPa=SKIN_TAU, skin_sf=SKIN_SF, skin_floor_d=SKIN_FLOOR_D, skin_bend_MPa=SKIN_BEND,
+                skin_face=SKIN_FACE)
 
 
 def set_variant(name, **over):
     """set this process's room numbers to one entry of VARIANTS (over the DEFAULTs), with any overrides"""
-    global LINING, GROW, HUB_FRAC, HUB_MIN, NEIGH_DEG, WEBS, FULL_HULL, SLEEVE, VARIANT, SOCK_K, BOND_K, SKIN, SKIN_TAU, SKIN_FLOOR_D, SKIN_BEND
+    global LINING, GROW, HUB_FRAC, HUB_MIN, NEIGH_DEG, WEBS, FULL_HULL, SLEEVE, VARIANT, SOCK_K, BOND_K, SKIN, SKIN_TAU, SKIN_FLOOR_D, SKIN_BEND, SKIN_FACE
     kw = dict(VARIANTS.get(name, {}), **over)
     SOCK_K = dict(kw.get("sock_k") or {}); BOND_K = dict(kw.get("bond_k") or {})
     SKIN = float(kw.get("skin_mm", 0.0)); SKIN_TAU = float(kw.get("skin_tau_MPa", 6.0)); SKIN_FLOOR_D = float(kw.get("skin_floor_d", 3.0))
-    SKIN_BEND = float(kw.get("skin_bend_MPa", 0.0))
+    SKIN_BEND = float(kw.get("skin_bend_MPa", 0.0)); SKIN_FACE = bool(kw.get("skin_face", True))
     LINING = float(kw.get("lining_mm", SKIN or 2.0)); GROW = float(kw.get("grow_mm", 6.0)); HUB_FRAC = float(kw.get("hub_frac", 0.65))
     HUB_MIN = float(kw.get("hub_min_mm", 9.0)); NEIGH_DEG = float(kw.get("neigh_deg", 120.0)); WEBS = bool(kw.get("webs", True))
     FULL_HULL = bool(kw.get("full_hull", False)); SLEEVE = float(kw.get("sleeve_mm", 0.0)); VARIANT = name
@@ -321,7 +329,7 @@ def install(mod, drone):
             dish (its floor and 45 deg wall: the land and the washer ring stay), and the insert's boss (pilot + 3.0, 3.0 under)"""
             n0 = len(S.drawn)
             r = orig_face(S, G_, DS, D, n)
-            if SKIN > 0 and len(S.drawn) == n0 + 1:
+            if SKIN > 0 and SKIN_FACE and len(S.drawn) == n0 + 1:
                 FC, sp = DS.FC, DS.FACE_SPEC
                 c = np.asarray(D.nodes[n]["p"], float); u = DS.cap_dir(n, c)
                 zf = float(D.extra["faces"][n]["z_f"]); dd = FC.dims(sp)
@@ -344,7 +352,7 @@ def install(mod, drone):
             dish, and each insert's boss at the minimum (pilot + boss_wall 3.0 round, SKIN under the pilot, the node's material)"""
             n0 = len(S.drawn)
             r = orig_face(S, D, n, q, orig)
-            if SKIN > 0 and len(S.drawn) == n0 + 1:
+            if SKIN > 0 and SKIN_FACE and len(S.drawn) == n0 + 1:
                 from duet.overseer import v2 as V2
                 f = q["face"]; zf, zb = float(f["z_f"]), float(f["z_b"])
                 v = np.asarray(q["v"], float); c = np.asarray(D.nodes[n]["p"], float); A = G._affine(G._rot_z_to(v), c)
