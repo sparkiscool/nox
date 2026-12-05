@@ -215,7 +215,7 @@ const btn = (box, attr, val) => get(box).querySelectorAll("button").find(b => b.
   ok(/^Most loaded rods: \S+ [\d.]+/.test(get("lgMost").textContent), "most loaded line: " + get("lgMost").textContent);
   ok(/^Least loaded rods:/.test(get("lgLeast").textContent), "least loaded line: " + get("lgLeast").textContent);
   ok(/Hardest worked dome: dome \S+, \d+ %/.test(get("lgDome").textContent), "dome line: " + get("lgDome").textContent);
-  ok(byId["v-current"].disabled === true && byId["v-both"].disabled === true, "Load view: Duet only");
+  ok(byId["v-current"].disabled === true && !byId["v-both"], "Load view: V2 only, no Both button (versions only, Spark 5 Dec)");
   const scene = () => canv.__r;
   // find a pixel that hits a loaded part: scan a grid
   let got = null;
