@@ -269,9 +269,9 @@
  },
  "memory_build": [
   {
-   "estimate_gb": 0.85,
+   "estimate_gb": 0.86,
    "parts": {
-    "held": 0.37,
+    "held": 0.39,
     "gate": 0.07,
     "mesh": 0.48
    },
@@ -285,12 +285,12 @@
    "faces": 85480,
    "when": "before the export cleanup",
    "cleanup_gb": 0.59,
-   "measured_gb": 0.72
+   "measured_gb": 0.73
   },
   {
-   "estimate_gb": 0.46,
+   "estimate_gb": 0.48,
    "parts": {
-    "held": 0.39,
+    "held": 0.4,
     "gate": 0.07,
     "mesh": 0.0
    },
@@ -303,7 +303,7 @@
    ],
    "faces": 0,
    "when": "before the solid check",
-   "measured_gb": 0.83
+   "measured_gb": 0.84
   }
  ],
  "stl": "T3.stl",
@@ -380,7 +380,7 @@
    "cavity_p": 8.0,
    "cavity_on": 0.5,
    "mg_tol": 1e-05,
-   "time_limit_s": 17244.0,
+   "time_limit_s": 17240.0,
    "mem_limit_gb": 14.0,
    "build_pitch": 0.0,
    "checkpoint_every": 10,
@@ -447,14 +447,14 @@
    }
   },
   "cavity": {
-   "last": 1.0035113075688031,
+   "last": 1.0035113100728403,
    "ratio": 5.0,
    "T0": 34.04982338498334,
    "row": false
   },
   "formulation": "v2: real loads + connectivity row",
   "conn_ratio": 20.0,
-  "conn_last": 9.733990096371597,
+  "conn_last": 9.733990104576273,
   "conn_bodies": 1,
   "conn_hub": 2,
   "robust_gamma": null,
@@ -497,13 +497,13 @@
    "default"
   ]
  },
- "build_s": 37.5,
- "layout_s": 71,
- "peak_gb": 0.957756,
+ "build_s": 35.9,
+ "layout_s": 61,
+ "peak_gb": 0.956568,
  "memory": {
   "estimate_gb": 0.69,
   "parts": {
-   "held": 0.39,
+   "held": 0.4,
    "factor": 0.1,
    "assembly": 0.06,
    "block": 0.12,
@@ -515,9 +515,9 @@
   "backend": "direct",
   "block": 64,
   "build": {
-   "estimate_gb": 0.64,
+   "estimate_gb": 0.65,
    "parts": {
-    "held": 0.39,
+    "held": 0.4,
     "gate": 0.25,
     "mesh": 0.0
    },
@@ -855,5 +855,5 @@
    1.0
   ]
  ],
- "total_s": 109
+ "total_s": 97
 }
