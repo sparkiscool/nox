@@ -348,9 +348,3 @@ SUMMARY {"part": "B3", "name": "node B3", "pas": "rq_full26", "tag": "q60", "gen
 [node_job     323 s] /opt/hostedtoolcache/Python/3.13.18/x64/bin/python3 duet/tools/node_skin_check.py duet/overseer/topo/rq_full26/B3 duet/overseer/topo_runs/B3/rq_full26_q60/B3_drone.stl --out duet/overseer/topo_runs/B3/rq_full26_q60/skin_check.json
 [node_job     324 s] /opt/hostedtoolcache/Python/3.13.18/x64/bin/python3 duet/tools/node_landing.py overseer B3 --models v1 --out duet/overseer/topo_runs/B3/rq_full26_q60/landing_v1.json --run q60=duet/overseer/topo_runs/B3/rq_full26_q60@B2:0.981,B4:0.981,CMB:0.981,KB+:0.991,:0.991,T3:0.981,T4:0.981 --base /home/runner/work/nox/nox/duet/gh_runs/work/B3_rq_full26_q60
 [node_job     344 s] POST {"node": "B3", "run": "rq_full26_q60", "ok": true, "mass_g": 15.55, "drawn_g": 16.67, "req": {"landing": 0.212, "hit": 0.08, "hit_z": 0.137, "handling": 0.711, "thrust": 0.002}, "req_pass": true, "solid": {"solid_check_print": true, "wall2_print": true, "solid_check_mirror": true, "wall2_mirror": true}, "fields_grown_mm3": 0.0, "land_v1_node_cm": null, "l30": null}
-== attempt 1 (prev none) 2026-12-05T10:29:08Z
-[node_job       0 s] B3 rq_full26 q60 on 4 cores; layout as committed
-[node_job       1 s] pypardiso here
-[node_job       1 s] /opt/hostedtoolcache/Python/3.13.18/x64/bin/python3 -c import sys; sys.path[:0] = ['.', 'duet']; import duet.overseer.design as DS; DS.main(DS.P, outdir='/home/runner/work/nox/nox/duet/gh_runs/work/B3_rq_full26_q60', quiet=True)
-/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/trimesh/triangles.py:302: RuntimeWarning: invalid value encountered in divide
-  center_mass = integrated[1:4] / volume

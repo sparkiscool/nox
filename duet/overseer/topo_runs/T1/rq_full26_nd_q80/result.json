@@ -261,9 +261,9 @@
  },
  "memory_build": [
   {
-   "estimate_gb": 0.83,
+   "estimate_gb": 0.84,
    "parts": {
-    "held": 0.38,
+    "held": 0.39,
     "gate": 0.08,
     "mesh": 0.45
    },
@@ -277,7 +277,7 @@
    "faces": 79956,
    "when": "before the export cleanup",
    "cleanup_gb": 0.56,
-   "measured_gb": 0.64
+   "measured_gb": 0.65
   },
   {
    "estimate_gb": 0.48,
@@ -372,7 +372,7 @@
    "cavity_p": 8.0,
    "cavity_on": 0.5,
    "mg_tol": 1e-05,
-   "time_limit_s": 17230.0,
+   "time_limit_s": 17271.0,
    "mem_limit_gb": 14.0,
    "build_pitch": 0.0,
    "checkpoint_every": 10,
@@ -440,9 +440,9 @@
    }
   },
   "cavity": {
-   "last": 1.071597765659696,
+   "last": 1.0715977731297874,
    "ratio": 5.0,
-   "T0": 30.2703684468899,
+   "T0": 30.270368446889897,
    "row": false
   },
   "formulation": "v2: real loads + connectivity row",
@@ -491,13 +491,13 @@
    "default"
   ]
  },
- "build_s": 26.8,
- "layout_s": 58,
- "peak_gb": 1.104104,
+ "build_s": 25.8,
+ "layout_s": 50,
+ "peak_gb": 1.108164,
  "memory": {
-  "estimate_gb": 0.71,
+  "estimate_gb": 0.72,
   "parts": {
-   "held": 0.41,
+   "held": 0.42,
    "factor": 0.11,
    "assembly": 0.06,
    "block": 0.12,
@@ -509,9 +509,9 @@
   "backend": "direct",
   "block": 64,
   "build": {
-   "estimate_gb": 0.71,
+   "estimate_gb": 0.72,
    "parts": {
-    "held": 0.41,
+    "held": 0.42,
     "gate": 0.3,
     "mesh": 0.0
    },
@@ -525,7 +525,7 @@
    "faces": 0,
    "when": "from the envelope"
   },
-  "peak_it1_gb": 1.05
+  "peak_it1_gb": 1.06
  },
  "early": {
   "rows": [
@@ -848,5 +848,5 @@
    1.0
   ]
  ],
- "total_s": 85
+ "total_s": 76
 }
