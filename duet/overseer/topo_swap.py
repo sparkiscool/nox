@@ -126,7 +126,8 @@ def main():
     asm["mass_total_g_drawn"] = asm.get("mass_total_g"); asm["mass_total_g"] = round(tot, 1)
     asm["topo_swap"] = dict(pass_=a.pas, swapped=report, kept_drawn=kept)
     asm_out = os.path.join(HERE, "overseer_duet_topo.assembly.json")
-    json.dump(asm, open(asm_out, "w"), indent=1)
+    from duet.overseer.relpaths import rel as _rel
+    json.dump(_rel(asm), open(asm_out, "w"), indent=1)   # repo-relative mesh paths (coordinator, 5 Dec)
     idx = {n: i for i, n in enumerate(fr["node_names"])}
     for n, dm in delta_node.items():
         fr.setdefault("masses", []).append(dict(node=idx[n], mass_g=round(dm, 3), what="topology swap (topo minus drawn)"))

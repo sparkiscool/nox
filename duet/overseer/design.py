@@ -3138,7 +3138,8 @@ def main(p=P, outdir=HERE, quiet=False):
         cs["rods"].append([ix[a_], ix[b_]])
         cs["note"] = (cs.get("note") or "cage nodes and rods") + (f"; the rim {a_}-{m_}-{b_} is one straight edge ({off:.2f} mm off "
                                                                    f"the line, C), listed as {a_}-{b_}")
-    json.dump(man, open(mp, "w"), indent=1)
+    from duet.overseer.relpaths import rel as _rel
+    json.dump(_rel(man), open(mp, "w"), indent=1)   # repo-relative mesh paths (coordinator, 5 Dec)
     printed = sum(r["mass_g"] for r in D.parts if r.get("printed"))
     carbon = sum(r["mass_g"] for r in D.parts if r["material"] == "carbon")
     tpu = sum(r["mass_g"] for r in D.parts if r.get("printed") and r["material"] == "tpu")

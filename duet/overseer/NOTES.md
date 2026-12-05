@@ -573,6 +573,30 @@ dropped. Cases (`duet/overseer/req_loads.py`, F):
   node worker's handling (the drone held at its core, the hand only on the part's own nodes; here the feet hold it and a hand
   anywhere loads every part it reaches).
 
+#### The carrier's system pass (5 Dec, after three failed setups; DEFAULT)
+
+The three carrier setups failed on where the pack's load went in, not on room: the pack's whole inertia on a box skin round it
+(necks), the strap contact skin (strap patches unjoined), the light run (9 bodies). The pass works out where the pack bears
+(design._strap_pack_v5, C) and loads only those faces (`topo_prep.pack_holds`, F):
+- Pack 475 g (C), centre XP -110.95 (M), L 138 x W 47, top z -80 (C). Strap bars at XP - 46 (aft) and XP - 10 (fore) (C).
+- The pack is a stiff body on two bars, its centre ahead of both, so a load along z or y splits by the lever rule: the fore bar
+  takes 1.28 x and the aft bar -0.28 x (F).
+- Up (the pack lifts off): on the bars' feet, through the TPU pads. Down: on the straps round the bars. A bar whose share
+  reverses takes it on the other face (foot for strap).
+- Sideways: on the bars' guides, by the same shares. The core's claws are left out of the sideways path (on the safe side).
+- Back (-x): on the rear stop's bond region on the carrier (the rear stop takes the rest in its own run).
+- Forward (+x): on the core's claw returns, half a side (the core's run carries it, not the carrier's).
+- The battery's box skin is no longer drawn on the carrier: only the foot, guide and bond regions are, so the generated body
+  has to join them through the part.
+Alternative: the straps' share spread over their whole contact (the second failed setup), or the claws taking half the sideways load.
+
+#### The motor plate (5 Dec, DEFAULT)
+
+Motor plate 1 is run once and its result posed for plates 2 to 4 (one print file for all four). Drawn: the motor's skin (2.5) and the plate's
+screw bosses. Held: motor 1 (13 N thrust x 2 on the motor skin, the landing and hit cases with the motor's inertia at each g).
+Support: the plate's material within 6 of its four plate-to-pod screws (the pod bosses). Grid 1.0. Alternative: plate and pod as one
+setup (the joint then carries no screw load, but the part is no longer printed alone).
+
 Engine: duet/topo (the Scout's, organic finish: the field inside its room, minus the cuts exactly), run through
 `duet/overseer/topo_run.py`; setups `duet/overseer/topo_prep.py` -> `duet/overseer/topo/pass1/<part>/`; queue
 `duet/overseer/topo_queue.py`; swap and assembled checks `duet/overseer/topo_swap.py` (landing.py, topo_check.py).
@@ -636,6 +660,55 @@ Alternative: run them at equal mass for strength only.
 T3 worst 14.48 (14.53), T4 1.28 m/s, T5 sensor 101.6 Hz, cage first 8.4 mm, CG 0.58 mm, no overlaps, solid_check PASS on all 40
 files (`duet/results/overseer_duet_topo.json`, `overseer_duet_topo_landing.json`). Print files with pictures:
 `duet/overseer/print/` (previews/_sheet.png).
+
+## V1's electronics models on V2's mounts (Spark 5 Dec 04:11Z)
+
+Spark: "make sure that the electronics match the v1 overseer like I want the details on the electronics to be the same the pi
+dosent look the same on v1 and v2 right now". V2's bought electronics are drawn with V1's own models (`elec_v1_models.py`, copied
+from Spark's noxen `tools/bought_meshes.py`: the models the page's V1 draws), each on V2's own mount (elec_layout's places and
+posts, unchanged). V2's structure did not change: every row keeps V2's name, mass and CG (all-up 2353.7 g after the Pi relief, CG and the
+pack's x unchanged, M). Pictures: `previews_elec/pi_v1_v2.png` (the Pi and its cooler, same view and scale) and
+`previews_elec/elec_v1_v2.png` (the whole set). The page's triangle budget draws the Pi (984) and its cooler (1346) whole in both
+versions (C, duet/viewer/build.py's rule), so they read the same.
+
+### Decisions (DEFAULT, each with its alternative)
+- V1 is the page's V1 (Spark's noxen Overseer, `bought_meshes.py`), not this repo's `design.py _elec_bought` boxes (row 27).
+  Alternative: the `_elec_bought` boxes.
+- Mass and CG stay where V2's envelopes put them, so the balance and the pack's place do not move for a drawing. Alternative: each
+  model's own CG (the balance then moves the pack).
+- The Active Cooler is its own 0 g row, as V1 draws it (its mass is in the Pi's 55 g). The power board's 60 x 60 x 10 keep-out (the
+  board not on hand, Spark 4 Dec 01:02Z) stays as its own 0 g row, faint on the page (0.12), so the topology room and the checks
+  still keep out of it. Alternative: drop it and keep out of V1's 44 x 43.5 board only.
+- V1's colours (the boards #1c1c1c, the cooler #b8bcc0); the light switch (V2 only, V1 has none) keeps V2's grey box.
+- Where V2's mount leaves the model's way round open: the cap's leads out its +y end (the -y end puts them 3.0 mm3 into the light
+  switch), the UBEC's tails out its -y end (toward the Pi's GPIO 5 V), the buck turned +90, the XR2's antenna at its rear end, the
+  flow sensor turned 180 so its plug meets the clip's nose notch; V1's four posts drawn with the 4-in-1 (in V1's one stack part they
+  run 28 mm3 into the FETs, so two rows would overlap there).
+- The cameras in V1's frame for its two front cameras (x = up x forward), all three. V1 draws its rear camera mirrored.
+
+### Every mount that differs from V1's
+
+- **Pi 5 + Active Cooler**: turned 180 deg (ports forward, V1 aft), on V2's four Ø7 x 8.5 posts (V1 8 over the plate); the GPIO header on the -y edge and the USB-C and micro HDMI on +y (V1 the other way round).
+- **Pi 5 Active Cooler (fins and fan)**: with the Pi (V1's place on the board, 47 from the ports edge; V2's envelope had it 2 past the SoC end).
+- **power board (V1: the 55A 4-in-1 of the FC stack)**: square on V2's studs (V1 turned 45 deg), its underside on 3.0 nylon standoff nuts on the shelf (V1 on the hub deck); V2 keeps its 60 x 60 x 10 keep-out (the board not on hand) as a ghost.
+- **FC MicoAir743-Lite**: square (V1 45 deg), 11.0 over the 4-in-1's top on 10 standoffs and grommets (V1 7.9 posts).
+- **ESC cap**: along y on the shelf behind the power board (V1 along x on the top plate behind the ESC).
+- **UBEC 5 V**: crosswise in the shelf's front bay (V1 along x in its bay ahead of the Pi on the hub deck).
+- **buck 12 V**: turned 90 deg in the floor's bay under the Pi's front, sunk 1.5 (V1 along x on the hub deck).
+- **RX XR2**: on its side in the front bay's -y strip, antenna out the open -y side (V1 flat on the top plate beside the stack).
+- **flow MTF-02P**: in Spark's clip v1 at (56, 0) under the floor, turned 180 deg so the plug faces the clip's nose notch (V1 at (94, 0) in his clip v3, plug aft).
+- **camera left / right / rear**: on V2's nodes CML / CMR / CMB at their view apexes (V1 on the head mount and node 21), the board on four Ø12 x 8 bosses (V1 Ø5.6 posts).
+- **The core's +y wall over the Pi's side jacks** (coordinator, 5 Dec): V1's USB-C and two micro HDMI stood 1.5 into it. The wall is cut to 2.0 over each jack, 1.0 past its sides and 0.5 over and under (a cut, no material added); 0 clash on V1's model, core 155.54 to 155.32 g, solid_check PASS (M). The Pi is fed through the GPIO, so the jacks need no opening. DEFAULT; alternative: a through window (the wall then opens to the side bay).
+
+### Clashes on V2's mounts (M; each mount kept, as asked)
+
+Checked with each V1 model against every other part of the assembly (M, booleans):
+- Pi body, cooler, power board, FC, UBEC, buck, RX, flow: 0. The cap's leads out +y: 0 (out -y would be 3.0 mm3 into the light
+  switch, so +y is drawn).
+- **Each camera's cable plug** (V1's model: 9 x 4 x 3.2 on the board's back, E) stands 3.2 into its node's seat: 25.6 mm3 in CML,
+  CMR and CMB each; the rear camera also 1.0 mm3 at a chip behind its board. V2's own camera envelope sat 7.65 (CML, CMR) and 3.6
+  (CMB) into the same seats. Mounts kept as asked; the fix, if Spark wants it, is a 10 x 5 x 3.5 pocket in each seat under the plug
+  (a cut; its wall to be checked at 2.0), not done here because the nodes belong to the rod-room worker.
 
 ## Electronics layout and fit coupons (Spark 4 Dec)
 
