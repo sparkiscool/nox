@@ -1,0 +1,836 @@
+{
+ "what": "suspension layouts for a floating rod-and-node cage section; reasons in suspension_layouts.md",
+ "cases": {
+  "bottom": "bottom cage section for landings: 30 cm drop (2.43 m/s), straight and 30 deg corner-first with a little drift (Spark DEFAULT)",
+  "side": "separate side section on its own springs: sideways hit up to 1.5 m/s (the speed cap)"
+ },
+ "energy_J": {
+  "bottom_total": {
+   "scout": 2.269,
+   "overseer": 6.929
+  },
+  "bottom_corner_design": {
+   "scout": 1.131,
+   "overseer": 3.453
+  },
+  "side_section": {
+   "scout": 0.865,
+   "overseer": 2.64
+  },
+  "tag": "C (springs_candidates.json)"
+ },
+ "weights": {
+  "mass": 3,
+  "motion": 3,
+  "damping": 2,
+  "simplicity": 2,
+  "buildable": 2,
+  "centring": 1
+ },
+ "criteria": {
+  "mass": "springs plus joints and guides at our scale (springs_candidates.json, E for hardware)",
+  "motion": "bottom: strokes a 30 deg corner-first hit with drift (load 30 deg off normal, friction 0.6 x normal in shear) without binding, corners independent; side: strokes an off-centre or glancing hit",
+  "damping": "own damping toward zeta 0.2-0.4 without an added damper",
+  "simplicity": "joints and parts per mount",
+  "buildable": "PETG nodes, 3 mm / 6 mm carbon, small stock coils, TPU strips; no machining; inside the repo rules",
+  "centring": "holds its place under weight, prop wash and in the box funnel, and comes back to it (no friction parking, no free mechanism mode)"
+ },
+ "score_tag": "E (judgement on the sources); weights DEFAULT",
+ "ranking": {
+  "bottom": [
+   "elastomer_pads",
+   "flexure_rods",
+   "cross_tube_skid",
+   "tension_bands",
+   "telescopic",
+   "wire_rope",
+   "trailing_link",
+   "euler_tripod",
+   "four_bar",
+   "hexapod",
+   "angled_coilovers",
+   "rocker_pushrod",
+   "macpherson",
+   "double_wishbone",
+   "multilink"
+  ],
+  "side": [
+   "elastomer_pads",
+   "flexure_rods",
+   "tension_bands",
+   "telescopic",
+   "four_bar",
+   "wire_rope",
+   "euler_tripod",
+   "trailing_link",
+   "hexapod",
+   "angled_coilovers",
+   "rocker_pushrod",
+   "macpherson",
+   "double_wishbone",
+   "multilink"
+  ]
+ },
+ "layouts": [
+  {
+   "id": "elastomer_pads",
+   "name": "Elastomer pads / studs at the attach nodes",
+   "family": "all-axis isolator",
+   "cases": [
+    "bottom",
+    "side"
+   ],
+   "how": "each attach node of the section sits on a TPU 95A pad (honeycomb, or solid ring) clamped between a PETG cup on the core and the section node; a loose captive pin is the travel stop",
+   "strokes": {
+    "normal": "pad compression; progressive (honeycomb hardens near densification)",
+    "shear": "pad shear; a block about as tall as wide is 3-5 x softer in shear than in compression (E: E = 3G plus bulge restraint, M rule 34)",
+    "corner": "near pad takes the corner, the others barely move; independent corners",
+    "twist": "pads in shear, soft; set by pad spacing"
+   },
+   "joints": "none moving; 2 bonded or clamped faces a pad",
+   "parts_per_mount": 3,
+   "mass_g": "Scout bottom about 14 (7.5 TPU + 4 cups and pins); Overseer about 35; side section Scout about 4, Overseer about 9 (E)",
+   "failure": "TPU tear at a sharp cup edge; compression set if hot; pad pulls out of its cup on rebound without the pin; heat near motors",
+   "used_in": "Flyability Elios 2 and 3 (thermoplastic-elastomer suspensions, modular cage), cage patent's elastomer studs, rubber gimbal and FC dampers, engine mounts",
+   "our_scale": "TPU 95A printed pads 30 mm tall for 15 mm (honeycomb, crush to half); 8.5 mm square a Scout corner, 15 mm Overseer (C, springs_candidates.json); cups and pins PETG; the TPU rule ('feet, skids and strips') needs Spark's reading",
+   "scores": {
+    "bottom": {
+     "mass": 5,
+     "motion": 5,
+     "damping": 4,
+     "simplicity": 5,
+     "buildable": 4,
+     "centring": 3
+    },
+    "side": {
+     "mass": 5,
+     "motion": 5,
+     "damping": 4,
+     "simplicity": 5,
+     "buildable": 4,
+     "centring": 4
+    }
+   },
+   "sources": [
+    "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/11661188",
+    "https://nexxis.com/wp-content/uploads/sites/3/2022/06/20220519_E3_Tech_Spec_web_version.pdf"
+   ],
+   "total": {
+    "bottom": 59,
+    "side": 60
+   },
+   "rank": {
+    "bottom": 1,
+    "side": 1
+   }
+  },
+  {
+   "id": "tension_bands",
+   "name": "Prestressed tension bands (tensegrity style)",
+   "family": "all-axis isolator",
+   "cases": [
+    "bottom",
+    "side"
+   ],
+   "how": "the section hangs on latex or TPU straps from core anchors, each band preloaded; tension-only, so full hold needs at least 7 bands (n + 1 for 6 freedoms, C) or bands plus a guide",
+   "strokes": {
+    "normal": "bands in that direction stretch, opposite ones relax",
+    "shear": "set by band angles; can be made equal to normal",
+    "corner": "the bands round that corner take it; a band that goes slack stops working",
+    "twist": "set by band spread"
+   },
+   "joints": "none moving; 2 anchors a band",
+   "parts_per_mount": 2,
+   "mass_g": "Scout bottom about 10 (4.5 latex or 7.4 TPU + anchors); Overseer about 30 (E)",
+   "failure": "latex ages (UV, ozone, about 5 year bungee life P); a band breaks or comes off its hook; slack band lets the section rattle; preload creeps",
+   "used_in": "Piper-type bungee gear, Zha et al. tensegrity drone (6 struts on nylon strings), seat and bed suspensions",
+   "our_scale": "latex tubing or TPU straps 60 mm long for 15 mm (C); 7-8 bands a section; preload above flight loads",
+   "scores": {
+    "bottom": {
+     "mass": 5,
+     "motion": 4,
+     "damping": 3,
+     "simplicity": 3,
+     "buildable": 3,
+     "centring": 3
+    },
+    "side": {
+     "mass": 5,
+     "motion": 4,
+     "damping": 3,
+     "simplicity": 3,
+     "buildable": 3,
+     "centring": 3
+    }
+   },
+   "sources": [
+    "https://ar5iv.labs.arxiv.org/html/2211.12045"
+   ],
+   "total": {
+    "bottom": 48,
+    "side": 48
+   },
+   "rank": {
+    "bottom": 4,
+    "side": 3
+   }
+  },
+  {
+   "id": "flexure_rods",
+   "name": "Flexure legs: carbon rods or leaves in bending",
+   "family": "flexure / leaf",
+   "cases": [
+    "bottom",
+    "side"
+   ],
+   "how": "3 mm carbon rods (or tapered carbon strips) cantilever from the core's nodes to the section's nodes and bend; the leg is spring and guide in one",
+   "strokes": {
+    "normal": "rod bending",
+    "shear": "round rod bends the same way in both lateral axes; stiff along its own axis",
+    "corner": "each corner leg on its own; combined bend",
+    "twist": "set by leg layout; stiff if legs are splayed"
+   },
+   "joints": "none moving; 2 epoxied sockets a rod",
+   "parts_per_mount": 2,
+   "mass_g": "Scout bottom 13-27 (strip 9.3 or rod 23 + clamps); Overseer 33-75; side Scout 3-6, Overseer 7-16 (C + E)",
+   "failure": "rod breaks at the socket mouth (moment there); epoxy fatigue; strip splits if clamped hard; bounces without damping",
+   "used_in": "Cessna / Wittman spring-steel gear, composite gear legs, Lynxmotion bend legs, CogniFly rods",
+   "our_scale": "3 mm rod 95 mm long, 27 N a rod at 15 mm tip travel and 0.75 % strain, about 5.5 rods a Scout corner (C); or a 1 mm tapered strip 45 mm long; socket mouth filleted and moment-checked; add a TPU stop for damping",
+   "scores": {
+    "bottom": {
+     "mass": 4,
+     "motion": 4,
+     "damping": 1,
+     "simplicity": 5,
+     "buildable": 5,
+     "centring": 4
+    },
+    "side": {
+     "mass": 4,
+     "motion": 4,
+     "damping": 1,
+     "simplicity": 5,
+     "buildable": 5,
+     "centring": 4
+    }
+   },
+   "sources": [
+    "https://www.eaa.org/eaa/aircraft-building/BuilderResources/while-youre-building/building-articles/landing-gear-wheels-and-brakes/spring-steel-landing-gears",
+    "https://ar5iv.arxiv.org/html/2107.11090"
+   ],
+   "total": {
+    "bottom": 50,
+    "side": 50
+   },
+   "rank": {
+    "bottom": 2,
+    "side": 2
+   }
+  },
+  {
+   "id": "cross_tube_skid",
+   "name": "Cross-tube skid (bowed cross rods)",
+   "family": "flexure / leaf",
+   "cases": [
+    "bottom"
+   ],
+   "how": "two or more rods run across under the core and carry the bottom section at their ends; they bow on landing",
+   "strokes": {
+    "normal": "cross rods bow",
+    "shear": "stiff across, the section slides on the ground",
+    "corner": "one side lands first: the rods bow on that side only (roll compliant)",
+    "twist": "soft (rods twist the section)"
+   },
+   "joints": "none moving; 2 clamps a rod",
+   "parts_per_mount": 2,
+   "mass_g": "Scout about 25, Overseer about 75 (as rod bending, C + E)",
+   "failure": "elastic bow is bouncy (Bell 1973); rods crack at clamps; fore-aft drift loads the rods sideways",
+   "used_in": "helicopter skid gear (Bell: elastic cross tubes, liquid spring, then plastic yield for crashes)",
+   "our_scale": "3 mm rods spanning about 190 mm bow 15 mm at 0.75 % strain (two 95 mm cantilevers, C); add TPU at the clamps for damping; bottom only",
+   "scores": {
+    "bottom": {
+     "mass": 4,
+     "motion": 4,
+     "damping": 1,
+     "simplicity": 5,
+     "buildable": 5,
+     "centring": 3
+    },
+    "side": null
+   },
+   "sources": [
+    "https://patents.google.com/patent/US3716208",
+    "https://patents.google.com/patent/US10858091"
+   ],
+   "total": {
+    "bottom": 49,
+    "side": null
+   },
+   "rank": {
+    "bottom": 3,
+    "side": null
+   }
+  },
+  {
+   "id": "four_bar",
+   "name": "Four-bar / parallelogram (links or two-rod flexure)",
+   "family": "linkage",
+   "cases": [
+    "bottom",
+    "side"
+   ],
+   "how": "the section rides on two parallel links (or two parallel rods clamped at both ends), so it translates without rotating; a spring sets the rate",
+   "strokes": {
+    "normal": "along the link arc only",
+    "shear": "rigid in the plane of the links (drift goes straight through)",
+    "corner": "keeps the section level: a corner hit moves the whole section",
+    "twist": "rigid"
+   },
+   "joints": "4 pins (or 4 clamps for the flexure) a mount",
+   "parts_per_mount": 5,
+   "mass_g": "Scout bottom about 30, Overseer about 75 (E)",
+   "failure": "pin wear and play; flexure rods crack at clamps; binds if out of square",
+   "used_in": "parallel-guided flexures in instruments, Watt and four-bar suspensions",
+   "our_scale": "good for a side section: an off-centre hit moves it parallel instead of tipping it into the props",
+   "scores": {
+    "bottom": {
+     "mass": 3,
+     "motion": 2,
+     "damping": 1,
+     "simplicity": 3,
+     "buildable": 4,
+     "centring": 5
+    },
+    "side": {
+     "mass": 3,
+     "motion": 4,
+     "damping": 1,
+     "simplicity": 3,
+     "buildable": 4,
+     "centring": 5
+    }
+   },
+   "sources": [],
+   "total": {
+    "bottom": 36,
+    "side": 42
+   },
+   "rank": {
+    "bottom": 9,
+    "side": 5
+   }
+  },
+  {
+   "id": "euler_tripod",
+   "name": "Euler-rod tripods (tetrahedral mount)",
+   "family": "buckling strut",
+   "cases": [
+    "bottom",
+    "side"
+   ],
+   "how": "three pinned 3 mm rods run from each section node to the core (a tetrahedron); a hit along a rod buckles it at a flat force",
+   "strokes": {
+    "normal": "rods near the hit buckle at a plateau (62 N at 287 mm, C)",
+    "shear": "stiff until the rod in that direction buckles; off-axis rods bend and stop working as springs (Klaptocz thesis)",
+    "corner": "works within the tripod's cone",
+    "twist": "rigid"
+   },
+   "joints": "6 pinned rod ends a tripod",
+   "parts_per_mount": 4,
+   "mass_g": "Scout bottom about 21 (15.3 rods + pinned ends), Overseer about 53 (C + E)",
+   "failure": "rod buckles the wrong way and kinks; pinned ends wear; with epoxied ends it is fixed-fixed (4 x load) and loads the node",
+   "used_in": "Klaptocz Euler-spring cage (24 rods, 40 g on 282 g)",
+   "our_scale": "needs 287 mm rods for 15 mm at 0.75 % (C), so it only fits on long cage members; plateau gives the lowest peak g (v^2 / x); no sag under weight",
+   "scores": {
+    "bottom": {
+     "mass": 4,
+     "motion": 3,
+     "damping": 1,
+     "simplicity": 2,
+     "buildable": 3,
+     "centring": 5
+    },
+    "side": {
+     "mass": 4,
+     "motion": 3,
+     "damping": 1,
+     "simplicity": 2,
+     "buildable": 3,
+     "centring": 5
+    }
+   },
+   "sources": [
+    "https://infoscience.epfl.ch/record/187769/files/cage-IROS.pdf?version=1"
+   ],
+   "total": {
+    "bottom": 38,
+    "side": 38
+   },
+   "rank": {
+    "bottom": 8,
+    "side": 7
+   }
+  },
+  {
+   "id": "trailing_link",
+   "name": "Trailing / leading link",
+   "family": "linkage",
+   "cases": [
+    "bottom",
+    "side"
+   ],
+   "how": "each corner hangs on a short arm pivoted on the core with a spring (coil, TPU or rod) between arm and core; leading link points the other way",
+   "strokes": {
+    "normal": "arm swings in an arc",
+    "shear": "trailing: a drift along the arm swings it up (turns drift into stroke); leading: digs in; lateral drift loads the pivot",
+    "corner": "independent corners",
+    "twist": "pivot bending"
+   },
+   "joints": "1 pin and 2 spring ends a corner",
+   "parts_per_mount": 4,
+   "mass_g": "Scout bottom 18-42, Overseer 40-110 (arm, pin, TPU or coil, E)",
+   "failure": "pin play and wear; pivot boss cracks under side load; arm breaks at the pin",
+   "used_in": "trailing-link aircraft gear (softer landings, more parts and weight), motorcycle swingarms, car trailing arms",
+   "our_scale": "3 mm carbon pin in a PETG boss (wall >= 3 per rule); arm along the usual drift; leading link dropped",
+   "scores": {
+    "bottom": {
+     "mass": 3,
+     "motion": 3,
+     "damping": 2,
+     "simplicity": 3,
+     "buildable": 4,
+     "centring": 4
+    },
+    "side": {
+     "mass": 3,
+     "motion": 2,
+     "damping": 2,
+     "simplicity": 3,
+     "buildable": 4,
+     "centring": 4
+    }
+   },
+   "sources": [
+    "https://www.flyingmag.com/how-it-works-trailing-link-landing-gear/"
+   ],
+   "total": {
+    "bottom": 40,
+    "side": 37
+   },
+   "rank": {
+    "bottom": 7,
+    "side": 8
+   }
+  },
+  {
+   "id": "telescopic",
+   "name": "Telescopic leg / sliding pillar / oleo",
+   "family": "slider",
+   "cases": [
+    "bottom",
+    "side"
+   ],
+   "how": "a carbon rod slides in a PETG bushing on the core with a coil round it (or a small RC oil shock); one straight stroke",
+   "strokes": {
+    "normal": "along the slide only",
+    "shear": "taken in bending by the slide; side load adds friction",
+    "corner": "a 30 deg load has a side share of half the axial load (sin 30): binds a short bushing",
+    "twist": "rigid"
+   },
+   "joints": "1 slide a leg",
+   "parts_per_mount": 3,
+   "mass_g": "Scout bottom about 42 (32 coil + rods and bushings) or 24 with four 6 g RC shocks; Overseer about 108 (E)",
+   "failure": "stiction and binding under side load; bushing wear; dirt; RC shock springs far too soft for 2.4 m/s (E)",
+   "used_in": "aircraft oleo legs (vertical dynamics only), Morgan sliding pillar since 1909, RC shocks, Liu and Karydis arm joint",
+   "our_scale": "bushing at least 3 x rod diameter long and the overhang short (E); friction damping is a bonus; best where the hit is along the leg",
+   "scores": {
+    "bottom": {
+     "mass": 3,
+     "motion": 2,
+     "damping": 4,
+     "simplicity": 4,
+     "buildable": 4,
+     "centring": 4
+    },
+    "side": {
+     "mass": 3,
+     "motion": 2,
+     "damping": 4,
+     "simplicity": 4,
+     "buildable": 4,
+     "centring": 4
+    }
+   },
+   "sources": [
+    "https://en.wikipedia.org/wiki/Sliding_pillar",
+    "https://mdpi.com/2226-4310/12/2/127",
+    "https://toytooth.com/products/injora-53mm-6g-each-shocks-absorber-oil-threaded-damper-for-trx4m-trx4mt-1-18-rc-crawler-upgradered",
+    "https://ar5iv.labs.arxiv.org/html/2011.02061"
+   ],
+   "total": {
+    "bottom": 43,
+    "side": 43
+   },
+   "rank": {
+    "bottom": 5,
+    "side": 4
+   }
+  },
+  {
+   "id": "angled_coilovers",
+   "name": "Angled coilovers with ball ends (corner struts)",
+   "family": "strut",
+   "cases": [
+    "bottom",
+    "side"
+   ],
+   "how": "four spring-damper struts with ball joints at both ends, splayed between core and section corners",
+   "strokes": {
+    "normal": "all struts share",
+    "shear": "struts at an angle take shear in their own axis",
+    "corner": "near strut takes most",
+    "twist": "4 ball-ended struts leave 2 freedoms with no stiffness (C), so the section needs a guide"
+   },
+   "joints": "2 ball joints a strut",
+   "parts_per_mount": 4,
+   "mass_g": "Scout bottom about 48, Overseer about 114 (coils + 8 ball ends + bodies, E)",
+   "failure": "free mechanism modes rattle; ball joints wear; strut bends if a ball seizes",
+   "used_in": "RC cars and crawlers, car coilovers, Ni et al. slanted ankle shocks",
+   "our_scale": "RC ball ends and 1/18 shocks fit by size but their springs are soft; a 5th and 6th link turns it into a hexapod",
+   "scores": {
+    "bottom": {
+     "mass": 2,
+     "motion": 3,
+     "damping": 4,
+     "simplicity": 2,
+     "buildable": 3,
+     "centring": 2
+    },
+    "side": {
+     "mass": 2,
+     "motion": 3,
+     "damping": 4,
+     "simplicity": 2,
+     "buildable": 3,
+     "centring": 2
+    }
+   },
+   "sources": [
+    "https://www.mdpi.com/2226-4310/9/12/776/html",
+    "https://toytooth.com/products/injora-53mm-6g-each-shocks-absorber-oil-threaded-damper-for-trx4m-trx4mt-1-18-rc-crawler-upgradered"
+   ],
+   "total": {
+    "bottom": 35,
+    "side": 35
+   },
+   "rank": {
+    "bottom": 11,
+    "side": 10
+   }
+  },
+  {
+   "id": "hexapod",
+   "name": "Hexapod (Stewart platform of spring struts)",
+   "family": "strut",
+   "cases": [
+    "bottom",
+    "side"
+   ],
+   "how": "six ball-ended spring struts in three V pairs; the only all-ball-joint layout that holds all 6 freedoms elastically",
+   "strokes": {
+    "normal": "k_z = 6 k cos^2(a), a = strut angle from the normal (C)",
+    "shear": "k_x = k_y = 3 k sin^2(a) (C): shear 1/5 to 1/2 of normal (Flyability's 2-5 x compliance) at a = 32-45 deg",
+    "corner": "all struts share",
+    "twist": "set by the V spread"
+   },
+   "joints": "12 ball joints",
+   "parts_per_mount": 18,
+   "mass_g": "Scout section about 31 with TPU straps, 56 with coils; Overseer 46-122 (E)",
+   "failure": "12 joints to wear and loosen; a strut that slips off its ball frees the section",
+   "used_in": "space and lab vibration isolation (CSA / Moog hexapod), flight simulators",
+   "our_scale": "full control of every stiffness, but the joint count; worth it only if one section must take hits from every side",
+   "scores": {
+    "bottom": {
+     "mass": 1,
+     "motion": 5,
+     "damping": 4,
+     "simplicity": 1,
+     "buildable": 2,
+     "centring": 4
+    },
+    "side": {
+     "mass": 1,
+     "motion": 5,
+     "damping": 4,
+     "simplicity": 1,
+     "buildable": 2,
+     "centring": 4
+    }
+   },
+   "sources": [
+    "https://moog.com/content/dam/moog/literature/sdg/space/white-papers/vibration-isolation-white-paper.pdf"
+   ],
+   "total": {
+    "bottom": 36,
+    "side": 36
+   },
+   "rank": {
+    "bottom": 10,
+    "side": 9
+   }
+  },
+  {
+   "id": "rocker_pushrod",
+   "name": "Rocker / pushrod with inboard coil",
+   "family": "linkage",
+   "cases": [
+    "bottom",
+    "side"
+   ],
+   "how": "the section node pushes a rod that turns a rocker on the core; the coil sits inboard, at a chosen motion ratio",
+   "strokes": {
+    "normal": "along the pushrod",
+    "shear": "needs arms to locate the section (pushrod carries only its own axis)",
+    "corner": "independent rockers; rockers can be coupled (heave and roll springs)",
+    "twist": "set by the locating arms"
+   },
+   "joints": "3-4 pins a corner plus the locating arms",
+   "parts_per_mount": 6,
+   "mass_g": "Scout bottom about 48, Overseer about 114 (E)",
+   "failure": "rocker pivot wear; pushrod buckles; locating arms needed anyway",
+   "used_in": "racing cars (inboard springs on double wishbones)",
+   "our_scale": "moves the coil into the core, out of the hit; worth it only with a wishbone-type locator",
+   "scores": {
+    "bottom": {
+     "mass": 2,
+     "motion": 2,
+     "damping": 3,
+     "simplicity": 2,
+     "buildable": 3,
+     "centring": 4
+    },
+    "side": {
+     "mass": 2,
+     "motion": 2,
+     "damping": 3,
+     "simplicity": 2,
+     "buildable": 3,
+     "centring": 4
+    }
+   },
+   "sources": [
+    "https://en.wikipedia.org/wiki/Double_wishbone_suspension"
+   ],
+   "total": {
+    "bottom": 32,
+    "side": 32
+   },
+   "rank": {
+    "bottom": 12,
+    "side": 11
+   }
+  },
+  {
+   "id": "double_wishbone",
+   "name": "Double wishbone",
+   "family": "linkage",
+   "cases": [
+    "bottom",
+    "side"
+   ],
+   "how": "two A-arms and an upright locate each corner; a coilover springs it",
+   "strokes": {
+    "normal": "one controlled arc",
+    "shear": "arms take it rigidly",
+    "corner": "independent",
+    "twist": "rigid"
+   },
+   "joints": "6 joints a corner",
+   "parts_per_mount": 5,
+   "mass_g": "Scout bottom about 66, Overseer about 140 (E)",
+   "failure": "many joints; play; the hit goes into the arms in shear",
+   "used_in": "sports and racing cars (camber control for tyres)",
+   "our_scale": "built to keep a tyre upright, which a cage section does not need",
+   "scores": {
+    "bottom": {
+     "mass": 1,
+     "motion": 2,
+     "damping": 3,
+     "simplicity": 1,
+     "buildable": 2,
+     "centring": 4
+    },
+    "side": {
+     "mass": 1,
+     "motion": 2,
+     "damping": 3,
+     "simplicity": 1,
+     "buildable": 2,
+     "centring": 4
+    }
+   },
+   "sources": [
+    "https://en.wikipedia.org/wiki/Double_wishbone_suspension"
+   ],
+   "total": {
+    "bottom": 25,
+    "side": 25
+   },
+   "rank": {
+    "bottom": 14,
+    "side": 13
+   }
+  },
+  {
+   "id": "multilink",
+   "name": "Multi-link",
+   "family": "linkage",
+   "cases": [
+    "bottom",
+    "side"
+   ],
+   "how": "five single links locate each corner",
+   "strokes": {
+    "normal": "one arc",
+    "shear": "links take it",
+    "corner": "independent",
+    "twist": "rigid"
+   },
+   "joints": "10 ball joints a corner",
+   "parts_per_mount": 7,
+   "mass_g": "Scout bottom about 75, Overseer about 160 (E)",
+   "failure": "many joints",
+   "used_in": "cars",
+   "our_scale": "no gain over a double wishbone here",
+   "scores": {
+    "bottom": {
+     "mass": 1,
+     "motion": 2,
+     "damping": 3,
+     "simplicity": 1,
+     "buildable": 1,
+     "centring": 4
+    },
+    "side": {
+     "mass": 1,
+     "motion": 2,
+     "damping": 3,
+     "simplicity": 1,
+     "buildable": 1,
+     "centring": 4
+    }
+   },
+   "sources": [],
+   "total": {
+    "bottom": 23,
+    "side": 23
+   },
+   "rank": {
+    "bottom": 15,
+    "side": 14
+   }
+  },
+  {
+   "id": "macpherson",
+   "name": "MacPherson strut",
+   "family": "slider",
+   "cases": [
+    "bottom",
+    "side"
+   ],
+   "how": "a sliding strut locates the corner and springs it; one lower arm",
+   "strokes": {
+    "normal": "along the strut",
+    "shear": "strut takes it in bending: friction and binding",
+    "corner": "binds under the side share",
+    "twist": "rigid"
+   },
+   "joints": "1 slide, 3 pins a corner",
+   "parts_per_mount": 4,
+   "mass_g": "Scout bottom about 52, Overseer about 118 (E)",
+   "failure": "stiction and binding, strut bending",
+   "used_in": "most small cars",
+   "our_scale": "the telescopic leg's binding plus an arm",
+   "scores": {
+    "bottom": {
+     "mass": 2,
+     "motion": 1,
+     "damping": 3,
+     "simplicity": 3,
+     "buildable": 3,
+     "centring": 3
+    },
+    "side": {
+     "mass": 2,
+     "motion": 1,
+     "damping": 3,
+     "simplicity": 3,
+     "buildable": 3,
+     "centring": 3
+    }
+   },
+   "sources": [],
+   "total": {
+    "bottom": 30,
+    "side": 30
+   },
+   "rank": {
+    "bottom": 13,
+    "side": 12
+   }
+  },
+  {
+   "id": "wire_rope",
+   "name": "Wire rope isolators",
+   "family": "all-axis isolator",
+   "cases": [
+    "bottom",
+    "side"
+   ],
+   "how": "a helix of stranded steel cable between two bars; friction between strands damps it",
+   "strokes": {
+    "normal": "compression and tension (hardens in tension)",
+    "shear": "shear and roll restoring forces close to each other (P)",
+    "corner": "all axes",
+    "twist": "roll mode"
+   },
+   "joints": "none moving",
+   "parts_per_mount": 1,
+   "mass_g": "smallest catalog part found 370 g (P), 4 x for a section: out of scale; home-made loops of 0.5-1 mm cable untested (E)",
+   "failure": "strands fret and break; damping drops when unloaded (zeta 0.05-0.09)",
+   "used_in": "military and shipboard electronics, galley equipment",
+   "our_scale": "best damping of all (zeta 0.21-0.43 loaded, P) but nothing small enough is sold",
+   "scores": {
+    "bottom": {
+     "mass": 1,
+     "motion": 5,
+     "damping": 5,
+     "simplicity": 4,
+     "buildable": 1,
+     "centring": 3
+    },
+    "side": {
+     "mass": 1,
+     "motion": 5,
+     "damping": 5,
+     "simplicity": 4,
+     "buildable": 1,
+     "centring": 3
+    }
+   },
+   "sources": [
+    "https://core.ac.uk/download/288471321.pdf",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC9557911",
+    "https://docs.rs-online.com/1c7f/A700000014727688.pdf"
+   ],
+   "total": {
+    "bottom": 41,
+    "side": 41
+   },
+   "rank": {
+    "bottom": 6,
+    "side": 6
+   }
+  }
+ ]
+}
