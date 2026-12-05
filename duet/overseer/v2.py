@@ -31,6 +31,10 @@ def _d():
     return d
 
 
+# the joint study's pick (duet/joints/STUDY.md, 4 Dec) as frame edits on the frame json (duet/joints/frames.py PICKS); None = off
+JOINTS = None
+
+
 # ------------------------------------------------------------------------------------------------ geometry of the front (C)
 # nose3 (scratch, 4 Dec): the apex nose on the least blocked share with the L2 box + 3 and the front prop rims + 3 inside the
 # hull, every ring node 2 deg (plus its node's angle) behind the field, every rod at a ring node 12 off the band (rod surface),
@@ -709,3 +713,15 @@ NOSE4_ADD = tuple(m for m in NOSE_ADD if tuple(m[:2]) != ("NA", "B7"))
 ROW30 = dict(NOSE={"NA": NA_L2}, NODE_AT={"B7": B7_LINE}, RIM_LINE=("B0", "B7", "B6"),
              ADD=NOSE4_ADD + HEAD_ADD + CARRIER_ADD + KR_ADD + (("B7", "CF", "tube64t", "boom"),),
              DROP=tuple(d for d in HEAD_DROP + KR_DROP if d != "B7-CF"))
+
+# ---- row 31, B7 braced behind the L2's field (the brace study, 4 Dec: duet/overseer/NOTES.md "The L2 field", B7 brace; every layout in
+# duet/results/overseer_l2_brace.json). Row 30's four-rod nose with NA 8 higher (360, 0, -12: 3.45 % blocked, E), B7 tied to the
+# core's side hubs CS+- and up to its top front CTF by 3 mm rods (all 107 deg or more off the L2's axis, outside its 93 deg field), and
+# the joints that then govern a landing one socket size deeper: the roof's RC-T0 / RC-T7 9 -> 15 mm (rod3), T0-T1 / T6-T7 13.5 -> 22.5
+# (rod3L), CMB-RB 15 -> 22.5 (rod3L) and B1 / B5-CS 18 -> 27 (tube64, landing path). Built: worst landing 44.2 cm against today's 40.5,
+# L2 mount 100.2 Hz (F), +29.0 g on row 29 (M).
+NA_L2B = (360.0, 0.0, -12.0)
+B7_BRACE_ADD = (("B7", "CS+", "rod3", "brace"), ("B7", "CS-", "rod3", "brace"), ("B7", "CTF", "rod3", "brace"))
+B7_BRACE_MSEC = {"RC-T0": "rod3", "RC-T7": "rod3", "T0-T1": "rod3L", "T6-T7": "rod3L", "CMB-RB": "rod3L", "B1-CS+": "tube64",
+                 "B5-CS-": "tube64"}
+ROW31 = dict(ROW30, NOSE={"NA": NA_L2B}, ADD=ROW30["ADD"] + B7_BRACE_ADD, MSEC=B7_BRACE_MSEC)   # MSEC merges onto row 29's

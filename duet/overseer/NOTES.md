@@ -97,7 +97,9 @@ rule stands (Sensors inside the cage, row 15): the L2 inside the cage hull, cage
 No layout that blocks less kept the landing (worst 40.5 cm, F). The least blocking guard that keeps the L2 inside the cage
 and passes every other gate is row 30 (3.60 %, E): NA-B7 out, B7 on the straight rim, NA 14 up, B7-CF back. It loses the
 landing (35.2 / 68.9 / 36.5 cm against 40.5 / 93.0 / 72.5, F), so it is in the
-ladder kept "no", one word from built once B7 is braced another way.
+ladder kept "no", one word from built once B7 is braced another way. The brace that followed (5 Dec, "The B7 brace field" below):
+row 31, B7 tied back to the core in 3 mm rods outside the field, 3.45 % blocked (E), worst landing 44.2 cm (F, today's model),
+L2 mount 100.2 Hz (F), +29.0 g (M); written and kept "no" until the core's solid check can run (out of memory on this box).
 
 **Research first (SPEC 0): how others guard a wide-field lidar, and what they give up.**
 
@@ -243,9 +245,213 @@ the L2 on the bench, one 3 mm carbon rod across its view at 100 and at 200 mm, p
 without NA-B7: a coupon of B7 with its rim rods and B7-CF, loaded on the foot as the 35 g front-foot case, against today's B7 with
 NA-B7.
 
-**Next.** Brace B7 without crossing the L2's field (a member from B7 back and down, behind the base plane), rebuild row 30 on it,
-and keep it if landing worst holds 40.5 cm. Before this study (row 29 pass): a three-rod nose with NA 40 forward read 2.72 % (E)
+**Next.** Done 5 Dec: the B7 brace field below (row 31). Before this study (row 29 pass): a three-rod nose with NA 40 forward read 2.72 % (E)
 but its two restored rods B7-T0 / T7-B7 crossed the front props' discs (161.6 mm3 each in props 1 and 4's sweep); not taken.
+
+#### The B7 brace field (4 to 5 Dec)
+
+Ask (4 Dec, from the Next line above): a brace for B7 behind the L2's field that keeps row 30's 3.60 % blocked or less, brings the
+worst landing back to 40.5 cm or more (today's `landing.py`, F) and keeps the L2 mount at 100 Hz or more.
+
+**Result.** Row 31: row 30's four-rod nose with NA at (360, 0, -12), B7 tied to the core's side hubs CS+ / CS- and up to its top
+front hub CTF by three 3 mm rods, and the joints that then govern a landing one socket size deeper. 3.45 % of the L2's field
+blocked (E, normal; 3.41 in the -3 deg mode) against 5.52 today, worst landing 44.2 cm against 40.5 (F), L2 mount 100.2 Hz (F),
++29.0 g on row 29 (M). Picture: `duet/results/overseer_l2_brace_layouts.png` (every layout, the scatter, the built six) and
+`duet/results/overseer_l2_brace_before_after.png` (rows 29, 30 and 31 side and top). Data: `duet/results/overseer_l2_brace.json`.
+Row 31 is written and kept "no": every changed print passes the solid check except the core, whose check this box could not run
+(killed for memory twice). The committed V2 (row 29) is unchanged. Setting row 31 to "yes" builds it once the core reads PASS.
+
+**Research (what others do to brace a node without a member in a sensor's view).**
+
+- Klaptocz, Briod, Daler, Zufferey, Floreano, *Euler Spring Collision Protection for Flying Robots* (EPFL, IROS 2013): a cage of
+  tetrahedral units whose rods sit on rotating joints, three per node so each end is held in three dimensions; 40 g of a 282 g
+  robot, about 1.5 J taken per rod, 4 rods damaged in 50 wall hits. What it sets: a node is held by three members that do not lie
+  in one plane, and the members are the fuse.
+- Setareh and Li, space frame stability notes (Virginia Tech, 2010): Maxwell's count; a pin-jointed node needs three or more
+  members that are not coplanar, and a tripod is the least stable form. B7 in row 30 sits on the straight rim B0-B6 (its two rim rods in
+  one line) and B7-CF behind it, NA-B7 out: the screen's flat and tilt losses are that missing third direction.
+- Mintchev, de Rivaz, Floreano, *Insect-Inspired Mechanical Resilience for Multicopters* (IEEE RA-L, 2017): a dual-stiffness frame
+  with magnetic release joints, 51 g, 4.66 g of it protection, drops from 0.5 and 1 m; stiff in flight, soft in a crash. What it
+  sets: the brace may be stiff for the L2 and still let a cheap joint go first (here the roof sockets, by design).
+- US 11,661,188 (named in the brief, priority about 2016, not reread here): narrow beams and a suspended cage with release joints;
+  the same lesson as the two above.
+- Not found: a published brace for a lidar node on a caged drone; the Elios 3 sources above give none.
+
+What the research sets: brace B7 out of the rim's plane (backwards and up, to the core), with few thin rods, and let the cheap
+roof sockets stay the first to go.
+
+**Method.** Two stages, each on the frame model (`duet/tests/frame.py`) with today's `landing.py` (the model v1, F) so the
+field scores like every earlier row; the landing model v2 (`--model v2`, dynamic with damping, merged 288c471a) rescored only
+the finalists, below.
+
+1. Screen (rounds 1 to 3, 61 layouts): row 30's built frame (scratch build, every mesh in pose) with each layout's rods added
+   as frame members, sockets by section (rod3 9, rod3L 22.5, tube64 18 / 27 on the landing path, as `design.py`'s MSEC). For
+   each: the least angle of every new rod off the L2's axis (more than 93 deg is outside the field, C), its gap to the prop
+   bands (12 mm rule, C), its gap to every part and rod (2 mm, DEFAULT, C), the landing cases (worst, flat, the eight 20 deg
+   tilts, the 35 g corner hit on XB7, the eight one-foot 30 deg drops, F), the L2 mount's first mode (`run_struct` T5, F) and the
+   carbon added (E).
+2. Rounds 4 and 5 (24 layouts): the same on built frames of the leaders (CS 3 with limiters; CML 6 with limiters; then CS 3 +
+   CTF 3 + limiters + T67), to close the screen-to-build gap (about -0.4 cm worst and -0.6 Hz, from the nodes' added mass).
+3. Built whole (6): `ov_var` ADD entries, the full build, then the checks: blocked % on the meshes (`l2_members.py`, E), mass
+   (M), landing (F), L2 mode (F), cage first, shell, mirror (light system_check, C), `clearance.py` (prop bands, C) and
+   `nox/solid_check.py` on every print that changed.
+
+Gates, in order: no new member in the L2's field (more than 93 deg), every new rod 12 mm or more off the prop bands, worst landing
+40.5 cm or more, L2 mount 100 Hz or more; then the fewest grams.
+
+**The field: 85 layouts in 17 families**, 22 pass the screen. Families, by what governs (F unless marked):
+
+| Family | Layouts | Best worst cm | Why it fails, or passes |
+|---|---|---|---|
+| No brace (row 30) | 4 | 44.0 (built pick frame) | 35.2 on row 30: the XB7 corner hit (RC-T7 bends), the tilt az180 36.5 (T1-T2 pulls out) |
+| B7 to the side rim B1 / B5 (3 and 6 mm) | 6 | 30.2 | tilt az0 about 30 cm: T1-T2 pulls out |
+| B7 to the core's side hubs CS (3 mm, 6 mm) | 16 | 40.7 (screen, with limiters) | CS 3 mm passes with limiters; CS 6 mm 24.2 (too stiff a tie: B1-CS+ bends at the hub) |
+| B7 to the core's front corners CQF | 2 | 9.7 | CMB-T3 pulls out on the tilt az180 |
+| B7 to the core's front hubs CH (B7-CF doubled) | 2 | 24.3 | B1-CS+ bends on the tilt az180, and fit under 2 mm |
+| B7-CF as a solid 6 mm rod | 3 | 44.1 (on the built frame) | no gain on its own; L2 99.8 Hz |
+| B7-CF out | 2 | 36.8 | L2 98.2 Hz |
+| B7 to the camera nodes CML / CMR (3 and 6 mm) | 11 | 46.0 (screen) | 6 mm with limiters passes, to NA (400, 10); 3 mm 11.1 (CMB-T4 pulls out) |
+| B7 to the rear pods P1 / P2 | 3 | 40.9 | the rod crosses B1-CS (fit -0.1 mm) |
+| B7 grown (sockets 1.5 / 2 x) | 3 | 36.5 | no gain: the corner hit stays on RC-T7, B7 is not where it breaks |
+| Lower triangles B0 / B6 to CF / CS | 2 | 16.5 | T3-B3 / T1-T2 pull out on the tilt az135; fit under 2 mm |
+| Limiters alone (deeper sockets) | 4 | 36.5 | the tilt az180 stays at 36.5 without a brace (B0-T1 / T1-T2 pull out) |
+| Control: NA-B7 back (row 29's nose) | 2 | 15.3 | in the L2's field (-1.2 deg); 15.3 on row 30's frame (HL+-B0 pulls out) |
+| B7 up to the core's top front CTF | 12 | 46.0 | alone 36.5 (T1-T2); with CS 3 or CML 6 it lifts the L2 mode over 100 Hz |
+| Limiters on the built frame (T67, RC, HL) | 5 | 44.2 | the L2 mode stays 99.8 Hz without CTF |
+| Limiters on the built CML frame (CB0) | 3 | 45.7 | 99.3 Hz without CTF |
+| The built pick, NA moved | 5 | 44.2 | passes to NA (380, -5); NA at x 400 drops the mode to 99.9 Hz |
+
+Limiters, one socket size deeper on the joints that govern once B7 is braced (C): LIM = RC-T0 / RC-T7 rod3d 9 to rod3 15,
+CMB-RB rod3 15 to rod3L 22.5, B1-CS+ / B5-CS- tube64t 18 to tube64 27; T67 = T0-T1 / T6-T7 rod3dL 13.5 to rod3L 22.5;
+CB0 = CML-B0 / CMR-B6 to rod3L. LIM2 is LIM without CMB-RB.
+
+Every passing screen row (round, layout, blocked % E, carbon g E, worst / flat / tilt / XB7 / one foot cm F, L2 Hz F):
+
+| Round | Layout (on) | Blocked % (E) | Carbon g (E) | Worst / flat / tilt / XB7 / one foot cm (F) | L2 Hz (F) |
+|---|---|---|---|---|---|
+| 2 | CS r3 + LIM (row 30 frame model) | 3.60 | 3.6 | 40.7 / 96.9 / 85.3 / 40.7 / 49.3 | 100.4 |
+| 2 | CS r3 + LIMT (row 30 frame model) | 3.60 | 3.6 | 40.7 / 96.9 / 85.3 / 40.7 / 49.3 | 100.4 |
+| 2 | CML t6 + LIM (row 30 frame model) | 3.60 | 16.0 | 42.3 / 97.2 / 88.8 / 42.3 / 49.2 | 100.3 |
+| 2 | CML t6 + LIMT (row 30 frame model) | 3.60 | 16.0 | 42.3 / 97.2 / 88.8 / 42.3 / 49.2 | 100.3 |
+| 3 | CS r3 + LIM2 (row 30 frame model) | 3.60 | 3.6 | 40.7 / 68.9 / 85.3 / 40.7 / 49.3 | 100.4 |
+| 3 | CML t6 + LIM2 (row 30 frame model) | 3.60 | 16.0 | 42.3 / 71.1 / 76.2 / 42.3 / 49.2 | 100.3 |
+| 3 | CML t6 + LIM NA(360,-12) (row 30 frame model) | 3.26 | 16.0 | 42.5 / 97.2 / 88.8 / 42.5 / 49.3 | 100.3 |
+| 3 | CML t6 + LIM NA(380,-5) (row 30 frame model) | 3.07 | 16.0 | 41.9 / 97.2 / 50.3 / 41.9 / 49.2 | 100.2 |
+| 3 | CML t6 + LIM NA(400,-5) (row 30 frame model) | 2.87 | 16.0 | 41.3 / 97.2 / 87.8 / 41.3 / 49.1 | 100.0 |
+| 3 | CML t6 + LIM NA(400,10) (row 30 frame model) | 2.64 | 16.0 | 41.5 / 97.2 / 82.9 / 41.5 / 49.2 | 100.0 |
+| 4 | T67 rod3L + CTF r3 (built CS 3 + limiters) | 3.60 | 1.6 | 44.2 / 96.0 / 84.1 / 44.2 / 49.1 | 100.6 |
+| 4 | T67 rod3L + CTF t6 (built CS 3 + limiters) | 3.60 | 4.6 | 44.1 / 96.0 / 84.1 / 44.1 / 49.1 | 101.4 |
+| 4 | CB0 rod3L + T67 rod3L + CTF t6 (built CML 6 + limiters) | 3.60 | 4.6 | 45.7 / 95.9 / 70.1 / 45.7 / 47.4 | 100.5 |
+| 5 | base (built CS 3 + CTF 3 + limiters + T67) | 3.60 | 0.0 | 44.0 / 95.7 / 85.8 / 44.0 / 49.0 | 100.2 |
+| 5 | NA(360,-12) (built CS 3 + CTF 3 + limiters + T67) | 3.26 | 0.0 | 44.2 / 95.7 / 84.4 / 44.2 / 49.0 | 100.2 |
+| 5 | NA(370,-15) (built CS 3 + CTF 3 + limiters + T67) | 3.45 | 0.0 | 43.8 / 95.6 / 62.4 / 43.8 / 49.0 | 100.1 |
+| 5 | NA(380,-5) (built CS 3 + CTF 3 + limiters + T67) | 3.07 | 0.0 | 43.6 / 95.6 / 61.4 / 43.6 / 49.0 | 100.0 |
+| 5 | CB0 rod3L + T67 rod3L + CTF t6 NA(360,-12) (built CML 6 + limiters) | 3.26 | 4.6 | 46.0 / 95.9 / 70.3 / 46.0 / 47.4 | 100.5 |
+| 5 | CB0 rod3L + T67 rod3L + CTF t6 NA(370,-15) (built CML 6 + limiters) | 3.45 | 4.6 | 45.3 / 95.9 / 69.2 / 45.3 / 47.4 | 100.4 |
+| 5 | CB0 rod3L + T67 rod3L + CTF t6 NA(380,-5) (built CML 6 + limiters) | 3.07 | 4.6 | 45.2 / 95.9 / 68.2 / 45.2 / 47.4 | 100.4 |
+| 5 | CB0 rod3L + T67 rod3L + CTF t6 NA(400,-5) (built CML 6 + limiters) | 2.87 | 4.6 | 44.7 / 95.8 / 65.3 / 44.7 / 47.3 | 100.2 |
+| 5 | CB0 rod3L + T67 rod3L + CTF t6 NA(400,10) (built CML 6 + limiters) | 2.64 | 4.6 | 44.8 / 95.9 / 65.7 / 44.8 / 47.4 | 100.2 |
+
+**Built whole** (M mass, F frame model and today's landing.py, C CAD; blocked on the meshes, E):
+
+| Built | Blocked % normal / -3 deg (E) | Mass g (M) | Worst / flat / tilt / XB7 / one foot cm (F) | Worst case (F) | L2 mount Hz (F) | Cage first mm (C) | Shell, mirror | Result |
+|---|---|---|---|---|---|---|---|---|
+| 1 CS3+LIM | 3.60 / 3.52 | 2374.9 (+21.0) | 40.3 / 96.1 / 84.1 / 40.3 / 49.1 | corner hit 35 g: T6-T7 | 99.8 | 8.45 | closed, 0.0 | fails |
+| 2 CML6+LIM | 3.60 / 3.52 | 2380.2 (+26.3) | 39.3 / 96.0 / 39.3 / 41.6 / 47.4 | tilt20 az180: CML-B0 | 99.3 | 8.45 | closed, 0.0 | fails |
+| 3 CS3+CTF3+LIM+T67 | 3.60 / 3.52 | 2383.2 (+29.3) | 44.0 / 95.7 / 85.8 / 44.0 / 49.0 | corner hit 35 g: RC-T6 | 100.2 | 8.45 | closed, 0.0 | passes |
+| 4 CS3+CTF6+LIM+T67 | 3.60 / 3.52 | 2384.3 (+30.4) | 43.9 / 95.5 / 85.9 / 43.9 / 49.0 | corner hit 35 g: RC-T6 | 100.9 | 8.45 | closed, 0.0 | passes |
+| 5 pick: 3 at NA (360,-12) | 3.45 / 3.41 | 2382.9 (+29.0) | 44.2 / 95.7 / 84.4 / 44.2 / 49.1 | corner hit 35 g: RC-T6 | 100.2 | 8.45 | closed, 0.0 | passes |
+| 6 4 at NA (360,-12) | 3.45 / 3.41 | 2384.0 (+30.1) | 29.7 / 95.5 / 29.7 / 44.1 / 49.0 | tilt20 az180: CML-B1 | 100.9 | 8.45 | closed, 0.0 | fails |
+
+Every build: cage first 8.45 mm on the camera rear (C, as today), shell closed, mirror 0 / 0; prop bands (`clearance.py`, C):
+cage 12.30 mm on the pick, 12.27 on build 4, against 12.26 on row 29 (body least gap 5.38 mm on the core in all three, as row 29:
+unchanged by the brace). New rods (C): B7-CS+- 167.3 mm, 107.3 deg off the L2's axis, 75.0 mm off the prop bands, 4.9 mm off the
+flow clip, 10.9 off the nearest rod; B7-CTF 153.2 mm, 107.3 deg, 29.1 mm off the bands, 14.4 off the UBEC, 17.1 off the nearest rod.
+Carbon (E): 1.42 g each for B7-CS+-, 1.30 g for B7-CTF.
+
+Per case, today's landing.py (cm, F; the member that fails first):
+
+| Case (F, today's landing.py) | 1 CS3+LIM | 2 CML6+LIM | 3 CS3+CTF3+LIM+T67 | 4 CS3+CTF6+LIM+T67 | 5 pick: 3 at NA (360,-12) | 6 4 at NA (360,-12) |
+|---|---|---|---|---|---|---|
+| flat | 96.1 CMB-KL+ | 96.0 CMB-KL+ | 95.7 CMB-KL+ | 95.5 CMB-KL+ | 95.7 CMB-KL+ | 95.5 CMB-KL+ |
+| tilt20 az0 | 96.6 CMB-KL- | 98.8 CMB-KL- | 96.3 CMB-KL- | 96.1 CMB-KL- | 96.3 CMB-KL- | 96.1 CMB-KL- |
+| tilt20 az45 | 100.0 CMB-KL- | 101.5 CMB-KL- | 99.4 CMB-KL- | 99.5 CMB-KL- | 99.7 CMB-KL- | 99.5 CMB-KL- |
+| tilt20 az90 | 92.1 velcro pack | 90.1 velcro pack | 90.9 velcro pack | 91.8 velcro pack | 91.9 velcro pack | 91.8 velcro pack |
+| tilt20 az135 | 92.0 velcro pack | 93.0 velcro pack | 95.0 velcro pack | 90.6 velcro pack | 90.8 velcro pack | 94.9 velcro pack |
+| tilt20 az180 | 125.5 velcro pack | 39.3 CML-B0 | 145.2 velcro pack | 145.6 velcro pack | 125.7 velcro pack | 29.7 CML-B1 |
+| tilt20 az225 | 93.9 velcro pack | 87.3 velcro pack | 93.2 velcro pack | 93.1 velcro pack | 93.1 velcro pack | 93.1 velcro pack |
+| tilt20 az270 | 92.0 velcro pack | 90.0 velcro pack | 91.8 velcro pack | 90.8 velcro pack | 91.8 velcro pack | 91.8 velcro pack |
+| tilt20 az315 | 84.1 P2-B4 | 88.6 P2-B4 | 85.8 P2-B4 | 85.9 P2-B4 | 84.4 P2-B4 | 85.8 P2-B4 |
+| corner hit 35 g on XB7 alone | 40.3 T6-T7 | 41.6 T6-T7 | 44.0 RC-T6 | 43.9 RC-T6 | 44.2 RC-T6 | 44.1 RC-T6 |
+| one foot XB0 tilt 30 | 53.4 HL+-B0 | 60.8 HL+-B0 | 54.0 HL+-B0 | 54.3 HL+-B0 | 53.7 HL+-B0 | 54.0 HL+-B0 |
+| one foot XB1 tilt 30 | 76.3 B0-B1 | 85.8 B1-CS+ | 75.8 B0-B1 | 75.6 B0-B1 | 76.0 B0-B1 | 75.8 B0-B1 |
+| one foot XB2 tilt 30 | 101.2 B2-B3 | 98.9 B2-B3 | 100.8 B2-B3 | 100.8 B2-B3 | 100.7 B2-B3 | 100.7 B2-B3 |
+| one foot XB3 tilt 30 | 49.1 velcro pack | 47.4 velcro pack | 49.0 velcro pack | 49.0 velcro pack | 49.1 velcro pack | 49.0 velcro pack |
+| one foot XB4 tilt 30 | 102.2 B3-B4 | 98.9 B3-B4 | 101.9 B3-B4 | 101.8 B3-B4 | 101.7 B3-B4 | 101.7 B3-B4 |
+| one foot XB5 tilt 30 | 76.3 B5-B6 | 85.9 B5-CS- | 75.8 B5-B6 | 75.7 B5-B6 | 76.0 B5-B6 | 75.9 B5-B6 |
+| one foot XB6 tilt 30 | 65.8 HL--B6 | 67.7 HL--B6 | 65.6 HL--B6 | 65.5 HL--B6 | 65.5 HL--B6 | 65.4 HL--B6 |
+| one foot XB7 tilt 30 | 61.2 HL+-B0 | 62.9 HL+-B0 | 60.1 HL+-B0 | 60.0 HL+-B0 | 60.1 HL+-B0 | 60.1 HL+-B0 |
+
+**The landing model v2** (`--model v2`, F, merged on claude/duet-version-u2vinb 288c471a; the finalists only, nice 15, one at a time):
+
+| Build | Today's model worst cm (F) | v2 worst cm (F) | v2 worst case and joint (F) | v2 tilt20 / corner XB7 / one foot min cm (F) | v2 QS screen worst cm (F) |
+|---|---|---|---|---|---|
+| Row 29 (today) | 40.5 | 17.6 | tilt20 az225 on XB0-XB3-XB6-XB: pullout_j: B6-B7 | 17.6 / 28.5 / 20.4 | 36.4 |
+| 5 the pick | 44.2 | 17.6 | tilt20 az225 on XB5-XB7-XB3-XB: pullout_j: B6-B7 | 17.6 / 29.0 / 18.2 | 6.3 |
+| 3 CS3+CTF3+LIM+T67 | 44.0 | 17.5 | tilt20 az135 on XB1-XB3-XB7-XB: pullout_i: B7-B0 | 17.5 / 29.5 / 17.9 | 6.3 |
+| 4 CS3+CTF6+LIM+T67 | 43.9 | 17.4 | tilt20 az135 on XB1-XB3-XB7-XB: pullout_i: B7-B0 | 17.4 / 29.5 / 20.2 | 6.3 |
+
+What v2 says: the brace leaves the worst where it was. Today and the pick both read 17.6 cm (F), on the same joints: the bottom
+ring's glue at B7 (B6-B7 and B7-B0 pull out) on a 20 deg tilt at az 135 / 225, reached in the confirm pass. The corner hit on
+XB7 alone is 29.0 on the pick against 28.5 today (T7-T0 pulls out); one foot XB2 at 30 deg is 18.2 against 20.4 (B7-B0). Builds 3 and 4 read 17.5 and 17.4 (B7-B0, tilt az135): the same joint. v2's
+QS screen reads the pick lower (6.3 cm, CMB-T4 pulling out on the tilt az180, against 36.4 today) but the dynamic solve does not
+confirm it. So on v2 the next limit is the rim sockets at B7 (B0-B7, B6-B7), which no brace layout here changed: they belong to
+the bottom ring's glue work in the v2 order (duet REDO, the Overseer bottom ring first), not to the L2's guard. v2's
+`run_v2` stopped at its summary line whenever the worst case came from the confirm pass (a KeyError on `qs_check`); fixed in
+`duet/tests/landing_model.py` in this branch, and the two runs before the fix are read from their logs (every solved case is
+printed there).
+
+**Why the pick won.** Builds 3, 4 and 5 pass every gate. Build 5 blocks the least (3.45 % against 3.60, E) and is the lightest
+(2382.9 g, M: 0.3 g under build 3, 1.4 under build 4). CS 3 mm is the brace that brings the tilt back (85 cm against 36.5) because
+it gives B7 its third direction (backwards and inwards, out of the rim's plane), and 3 mm rather than 6 mm because a stiff tie pulls
+the core's side hub out first (24.2 cm). CTF lifts the L2 mount over 100 Hz (99.8 without it). T67 moves the XB7 corner hit off the
+roof's T6-T7 (40.3, build 1) onto RC-T6 (44.2): that case is governed by the roof sockets whatever braces B7. Build 6 (CTF 6 mm at the
+same NA) shows how narrow the tilt is: the same tilt case az180 reads 29.7 cm (CML-B1) against 125.7 on the pick.
+
+Where it costs (M, against row 29): B7 19.26 to 31.06 g (+11.8: three brace sockets and the deeper landing sockets), core +9.25
+(CS+- and CTF sockets, B1 / B5-CS deeper), T0 / T7 +1.05 each, T1 / T6 +0.77 each, B1 / B5 +1.11 each, RB +1.11, CMB +0.83,
+RC +0.61, NA -2.17 (four sockets), B0 / B6 -0.26 each, epoxy +0.48, carbon +4.1 (E). The 29 g buys the L2 2.07 points of its field
+back and the landing 3.7 cm over today's.
+
+**Solid check** (`nox/solid_check.py`, the exact files): nodes T0, T1, T6, T7, B0, B1, B5, B6, B7, RC, RB, CMB, NA, domes B0 and B7,
+motor pods 1 and 4, the head mount: PASS. The core (164.79 g, M): not checked. `nox/solid_check.py` at its default 0.25 mm pitch was killed by the box's memory limit twice
+(00:04 UTC with 8.9 GB available and 01:18 UTC with 10.1 GB, 5 Dec; peak 6.7 GB at the kill, other sessions' runs sharing the box), as it was
+for row 30's core. A diagnostic at 0.35 mm pitch (peak 3.4 GB, M; not the gate) reads the same findings on the pick's core and on
+today's committed core (the same thin-wall flags at the same places, the main eroded body 73083 against 69014 mm3 plus the same 1.3 mm3 speck): the brace adds no
+new flag there, but only a PASS at the default pitch on the exact file counts. To finish: on a box with about 10 GB free (E), run
+`python3 nox/solid_check.py` on the core built by row 31 (`python3 -m duet.overseer.design` with row 31 set to "yes"), then keep
+it "yes" if it reads PASS.
+
+**DEFAULTs, each with what a redo needs.**
+- Today's nose length kept (compact): the CML 6 family passes the screen to NA (400, 0, 10) at 2.64 % (E), a nose 40 mm longer,
+  about +12 g more carbon than the pick (E). Redo: build CML 6 + CB0 + T67 + CTF 6 at NA (400, 10) and at (380, -5) (3.07 %).
+- CMB-RB kept deeper (rod3L) for the flat drop (69 to 96 cm, about 1.9 g, M): LIM2 (without it) passed the screen at 68.9 flat.
+  Redo: LIM2 if the flat drop's 40.5 is the only need.
+- CTF 3 mm over 6 mm for the fewest grams: 100.2 against 100.9 Hz (F), 1.1 g. The margin is 0.2 Hz; a redo that adds mass at
+  the nose takes CTF 6 mm.
+- The 2 mm fit gap to parts and rods (C): CS+- is 4.9 mm off the flow clip.
+- B7's brace sockets take the landing path's 22.5 mm (B7 touches a foot): a redo with 15 mm sockets for the brace rods alone
+  would cut part of B7's +11.8 g.
+- Not screened: mirrored front feet B7+ / B7- (the head booms, P0 / P3-B7 arms and dome B7 would change, outside the nose).
+- Today's landing model scores the field. Its tilt cases are chaotic: a post-buckling sequence (T7-T0, then P3-B6 buckling at a
+  slenderness of 20 to 25) gives az180 at 125 to 145 cm or at 29 to 39 cm for nearly the same frame; build 6 and round 3's NA
+  moves fell on the low side. Redo: score the next nose change with the model v2.
+
+**Only a physical test settles.** (1) The 3 mm rod's real cost to the L2 (bench, no print; as above). (2) B7 braced: a coupon of B7
+with its rim rods, B7-CF, B7-CS+- and B7-CTF (stubs to a printed core block), loaded on the foot as the 35 g corner hit and the
+20 deg tilt's az180 load, against row 29's B7 with NA-B7; read where it breaks and at what load. (3) Socket coupons for the
+deepened roof sockets: rod3 15 against rod3d 9 (RC-T0) and rod3L 22.5 against rod3dL 13.5 (T0-T1), pull-out and bend, three each,
+epoxied as built; these feed `duet/coupons/landing_model`'s sheet, which the model v2's glue strength needs too.
 
 ### Grams, V1 to V2 (C/M by group)
 

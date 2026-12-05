@@ -1443,6 +1443,8 @@ DROPPED = ("Carbon (on your stock)",)                                        # t
 
 ELEC = ("Overseer electronics on your mounts", "Overseer fit coupons")      # content_elec.py's cards: their own band near the top
 BUMP = ("V2 bumpers", "Bumper shape and infill")                              # content_bumpers.py and content_infill.py: their own band near the top
+NODES = ("Nodes grown round the rods: one node up close",)
+JOINTS = ("Stronger joints for landings",)                                    # content_joints.py: its own band near the top                    # content_node_preview.py: its own band near the top
 
 
 def overnight_block(ov, only=None):
@@ -1453,7 +1455,7 @@ def overnight_block(ov, only=None):
     cards = []
     for g in ov.get("groups") or []:
         t = str(g.get("title", ""))
-        if (not t.startswith(only)) if only else t.startswith(ON_SHOW + DROPPED + ELEC + BUMP): continue
+        if (not t.startswith(only)) if only else t.startswith(ON_SHOW + DROPPED + ELEC + BUMP + NODES + JOINTS): continue
         hs = g.get("headers") or []
         rows = "".join("<tr>" + "".join(f'<td data-l="{T(hs[i] if i < len(hs) else "")}">{("<b>" + T(str(c)) + "</b>") if i == 0 else T(str(c))}</td>'
                                         for i, c in enumerate(r)) + "</tr>" for r in g.get("rows") or [])
@@ -2192,6 +2194,8 @@ def render(metrics, content, mans, cur_mans, cfg, problems, loads=None):
     hd["OVERNIGHT"] = overnight_block(content.get("overnight"))
     hd["ELEC"] = overnight_block(content.get("overnight"), only=ELEC)
     hd["BUMP"] = overnight_block(content.get("overnight"), only=BUMP)
+    hd["NODES"] = overnight_block(content.get("overnight"), only=NODES)
+    hd["JOINTS"] = overnight_block(content.get("overnight"), only=JOINTS)
     hd["PARTS"] = "".join(parts_block(d, mans.get(d["key"]), cur_mans.get(d["key"]), dcs.get(d["key"]) or {}) for d in DRONES)
     def wiring_block(drone, dc):
         rows = dc.get("wiring") or []
@@ -2220,6 +2224,25 @@ def render(metrics, content, mans, cur_mans, cfg, problems, loads=None):
     hd["BUILT"] = T(nice_time(time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())))
     hd["DOMEANS"] = T(next((d["domes"].get("ans") for d in cfg["drones"] if d.get("domes")), ""))
     hd["CFG"] = json.dumps(cfg, separators=(",", ":")).replace("</", "<\\/")
+    # Spark 5 Dec: "too much fucking data on that page no data just visuals". Every block keeps its pictures, 3D views, maps and
+    # plots with a short label each; the tables, paragraphs and lists stay in content.json and the NOTES, off the page
+    for k in ("BUMP", "NODES", "JOINTS", "ELEC"):
+        hd[k] = visual_only(hd[k])
+    folds = [("overnight", "Overnight Scout pass", hd["OVERNIGHT"]), ("weight", "Weight", hd["WEIGHT"]), ("shape", "Scout shape", hd["SHAPE"]),
+             ("sensors", "Sensors", hd["SENSORS"]), ("domes", "Old domes", hd["DOMES"]), ("pack", "Battery strap", hd["PACK"]),
+             ("fixes", "Battery swap and motor mounts", hd["FIXES"]), ("coupons", "Fit-test coupons", hd["COUPONS"]),
+             ("merged", "Short rods merged into printed bodies", hd["MERGED"]), ("materials", "Print materials", hd["MATERIALS"]),
+             ("layers", "Print layers", hd["LAYERS"]), ("carbon", "Carbon tubes", hd["CARBON"]),
+             ("changes", "What changed", f'<div class="cols">{hd["CHANGES"]}</div>'),
+             ("innovations", "What is new", f'<div class="inn-grid">{hd["INNOV"]}</div>'),
+             ("decisions", "Calls made along the way", f'<div class="inn-grid">{hd["DECISIONS"]}</div>'),
+             ("size", "Could they be smaller?", hd["SIZE"]), ("wiring", "Wiring", f'<div class="cols">{hd["WIRING"]}</div>')]
+    more = []
+    for fid, title, body in folds:
+        b = visual_only(body)
+        if b.strip():
+            more.append(f'<details class="more" id="{fid}"><summary><span class="mt">{T(title)}</span></summary><div class="mb">{b}</div></details>')
+    hd["MORE"] = "".join(more)
     tpl = open(os.path.join(HERE, "template.html")).read()
     for k, v in hd.items():
         tpl = tpl.replace("{{" + k + "}}", v)
@@ -2228,6 +2251,112 @@ def render(metrics, content, mans, cur_mans, cfg, problems, loads=None):
     tpl = tpl.replace("—", ", ")
     return tpl
 
+
+
+# ---------------------------------------------------------------- visuals only (Spark 5 Dec: "no data just visuals")
+VISUAL = ("img", "svg", "canvas", "video", "picture", "figure")
+RAW = ("style", "script", "template")
+HEADS = ("h2", "h3", "h4", "h5")
+
+
+def short_label(s, words=8):
+    """a short label: the text up to its first full stop, colon, semicolon or bracket, at most `words` words"""
+    s = re.sub(r"\s+", " ", str(s or "")).strip()
+    s = re.split(r"(?<=\w)[.:;](?:\s|$)|\s\(|\s[-\u2013]\s", s)[0].strip()
+    w = s.split()
+    return " ".join(w[:words])
+
+
+def webp_uri(src, quality=82):
+    """a PNG or JPEG data URI re-encoded as WebP, or the same URI when WebP is not smaller"""
+    import io
+    from PIL import Image
+    try:
+        raw = base64.b64decode(src.split(",", 1)[1])
+        im = Image.open(io.BytesIO(raw))
+        im = im.convert("RGBA" if im.mode in ("RGBA", "LA", "P") else "RGB")
+        o = io.BytesIO(); im.save(o, "WEBP", quality=quality, method=6)
+    except Exception:  # noqa: BLE001
+        return src
+    out = "data:image/webp;base64," + base64.b64encode(o.getvalue()).decode()
+    return out if len(out) < len(src) else src
+
+
+def visual_only(frag):
+    """keep a block's pictures (img, svg, canvas, figure, 3D views) and a short label each; drop its paragraphs, tables, lists and
+    loose text. A text block that holds a picture is replaced by the pictures it holds; a card left with no picture goes, title
+    and all; headings and figure captions are cut to a short label"""
+    if not frag or not str(frag).strip():
+        return ""
+    from bs4 import BeautifulSoup, Comment
+    s = BeautifulSoup(str(frag), "html.parser")
+
+    def alive(t):
+        r = t
+        while r.parent is not None: r = r.parent
+        return r is s
+
+    def vis(t):
+        return getattr(t, "name", None) in VISUAL or (hasattr(t, "find") and t.find(VISUAL) is not None)
+
+    def guarded(t):
+        return t.find_parent(("figure", "svg") + RAW) is not None
+
+    for t in s.find_all(["p", "table", "ul", "ol", "dl", "blockquote", "pre", "details"]):
+        if not alive(t) or guarded(t): continue
+        if not vis(t): t.decompose(); continue
+        pics = []
+        for v in t.find_all(VISUAL):
+            a, inner = v.parent, False
+            while a is not None and a is not t:
+                if a.name in VISUAL: inner = True; break
+                a = a.parent
+            if not inner: pics.append(v)
+        w = s.new_tag("div", attrs={"class": "pics"})
+        for v in pics: w.append(v.extract())
+        t.replace_with(w)
+    for st in list(s.find_all(string=True)):
+        if isinstance(st, Comment): st.extract(); continue
+        if not st.strip(): continue
+        if st.find_parent(("figure", "svg", "button", "label", "summary") + HEADS + RAW) is not None: continue
+        st.replace_with("")
+    for t in reversed(s.find_all(True)):
+        if not alive(t) or guarded(t) or t.name in VISUAL + RAW + HEADS or vis(t): continue
+        t.decompose()
+    for h in s.find_all(HEADS):
+        if not alive(h) or guarded(h): continue
+        if h.parent is s:
+            keep = False
+            for sib in h.next_siblings:
+                if getattr(sib, "name", None) in HEADS: break
+                if vis(sib): keep = True; break
+        else:
+            keep = vis(h.parent)
+        lab = short_label(re.split(r",\s*(?=\d)", h.get_text(" "))[0])
+        if keep and lab: h.clear(); h.append(lab)
+        else: h.decompose()
+    for im in s.find_all("img"):                          # pictures as WebP when that is smaller (the page holds under 10 MB)
+        if im.get("src", "").startswith(("data:image/png;base64,", "data:image/jpeg;base64,")): im["src"] = webp_uri(im["src"])
+    for fc in s.find_all("figcaption"):
+        bold = fc.find(("b", "strong"))                   # a print file's caption leads with its name in bold: that is the label
+        txt = bold.get_text(" ") if bold is not None else fc.get_text(" ")
+        lab = short_label(re.split(r",\s", txt)[0], 10)
+        if lab: fc.clear(); fc.append(lab)
+        else: fc.decompose()
+    return str(s)
+
+
+def visible_words(page):
+    """the words a reader sees outside the pictures, labels and controls (the page check holds this low)"""
+    from bs4 import BeautifulSoup
+    s = BeautifulSoup(page, "html.parser")
+    hide = {"tcnote", "undrawn", "lg-du-m", "lg-cu-m", "cdl", "dans", "dinfo"}
+    for t in s.find_all(list(VISUAL + RAW) + list(HEADS) + ["h1", "button", "label", "summary", "nav", "footer", "title", "head"]): t.decompose()
+    for t in s.find_all(True):
+        if t.decomposed: continue
+        cl = set(t.get("class") or [])
+        if t.get("id") in hide or cl & {"lede", "ms", "small"} or t.get("hidden") is not None: t.decompose()
+    return s.get_text(" ").split()
 
 
 # ---------------------------------------------------------------- names (Spark 4 Dec: "lets rename the drones on the artifact page
@@ -2349,6 +2478,9 @@ def check(site=None):
     else: log(f"  ok   loads only from {sorted(hosts)}")
     if "\u2014" in page: ok = False; log("  FAIL an em dash is in the page")
     if re.search(r"\{\{[A-Z]+\}\}", page): ok = False; log("  FAIL unfilled template key")
+    vw = visible_words(page)                              # Spark 5 Dec: no data on the page, just visuals and short labels
+    if len(vw) > 250: ok = False; log(f"  FAIL {len(vw)} words of text outside the pictures (visuals only: at most 250): {' '.join(vw[:40])}")
+    else: log(f"  ok   {len(vw)} words of text outside the pictures and their labels")
     total = sum(os.path.getsize(os.path.join(dp, f)) for dp, _, fs in os.walk(site) for f in fs)
     if total >= 10 * 2 ** 20: ok = False
     log(f"  {'ok  ' if total < 10 * 2 ** 20 else 'FAIL'} site total {total / 2 ** 20:.2f} MB (under 10 MB)")
