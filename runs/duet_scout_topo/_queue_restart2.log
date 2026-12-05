@@ -1,0 +1,23 @@
+00:18:50 queue ['R0', 'cradle', 'M3', 'M7', 'LEDL1', 'LEDL2'], pass pass6, 4 slots, memory budget 12.4 GB, extra []
+00:18:50 R0: slot 1 of 4
+00:18:50 R0: smoke
+00:18:55 cradle: slot 2 of 4
+00:18:55 cradle: full run, time limit 4800 s
+00:19:00 M3: slot 3 of 4
+00:19:00 M3: smoke
+00:19:05 M7: slot 4 of 4
+00:19:05 M7: smoke
+00:22:27 M7: smoke 202 s, peak 0.884248 GB, gate True, mass 1.47 -> 1.98 g, worst None -> 0.039, accept_fail []
+00:22:27 M7: full run, time limit 3000 s
+00:23:15 M3: smoke 255 s, peak 0.872704 GB, gate True, mass 2.0 -> 2.7 g, worst 0.056 -> 0.075, accept_fail ['weaker (0.075 vs drawn 0.056)']
+00:23:15 M3: smoke failed ['weaker (0.075 vs drawn 0.056)']; no full run (fix the setup)
+00:23:25 LEDL1: slot 4 of 4
+00:23:25 LEDL1: smoke
+00:27:47 R0: smoke 537 s, peak 3.45122 GB, gate True, mass 5.38 -> 7.1 g, worst 0.315 -> 0.466, accept_fail ['weaker (0.466 vs drawn 0.315)']
+00:27:47 R0: smoke failed ['weaker (0.466 vs drawn 0.315)']; no full run (fix the setup)
+00:28:01 LEDL2: slot 4 of 4
+00:28:01 LEDL2: smoke
+00:30:56 LEDL1: smoke 451 s, peak 1.0292 GB, gate True, mass 1.69 -> 2.0 g, worst 0.317 -> 0.227, accept_fail []
+00:30:56 LEDL1: full run, time limit 3000 s
+00:35:55 LEDL2: smoke 475 s, peak 1.190536 GB, gate True, mass 1.69 -> 2.0 g, worst 0.317 -> 0.221, accept_fail []
+00:35:55 LEDL2: full run, time limit 3000 s

@@ -1,0 +1,148 @@
+interface-bound: equal mass with the wall-rule reference (1770 mm3)
+gen (equal mass): drawn part 1394 mm3 (1770 at the wall rule), interfaces 1679 (exact), room 3760 -> 0.15 cm3 (x 1.0)
+duet scout topo: LEDL2 pass pass5 h 0.8 gen 0.15 cm3 fmm scipy_edt_fallback factor splu (scipy; pypardiso not installed) setup aa087cb166e2
+drawn part on the same grid and cases: worst 0.317 in lead snag 10 N along -x (ok)
+=== LEDL2: h 0.8, generated 0.15 cm3, min member 3.2 mm, cores 4
+LEDL2: grid (40, 40, 32) h 0.8 = 51,200 cells; design 7,330 (3.8 cm3), drawn 3,265, void 40,605
+  support default: 161 cells, 419 nodes
+layout: min member 3.20 -> 6.25 mm so members survive the solid gate's 2.0 mm erosion round the drawn bodies
+audit: FAIL drawn_share: drawn solid is 31% of the part volume (limit 30 %). Attachments only: pads, collars, seats. Remove the drawn blocks and let the engine grow the body.
+LEDL2: grid (24, 24, 16) h 1.6 = 9,216 cells; design 958 (3.9 cm3), drawn 401, void 7,857
+  support default: 25 cells, 92 nodes
+layout: organic finish: drawn bodies kept as 2.8 mm functional skins (1.64 cm3); 0.00 cm3 of drawn volume opened to the design
+layout: min member 6.25 mm (rods), plates 5.68 mm, filter radius 6.44 mm = 4.03 cells, erosion depth 1.71 mm; volfrac 0.038 of 958 design cells
+layout: 1 drawn bodies (401 cells), held solid in every realization; eroded filter: masked
+layout: 7 load cases + 0 tie cases (0 bodies tied, 1 held by support 'default') + 0 gate ties + 0 held ties
+layout: 0 tie cases dropped; 0 drawn bodies held to body 1 by the connectivity row instead (limit 20.0 x the all-solid measure)
+fem: grid (24, 24, 16) = 9,216 elements, 6,210 active dofs; backend direct (direct estimate 0.0 GB, budget 11.8 GB)
+audit: memory: estimated peak 0.3 GB (held 0.19, factor 0.02, assembly 0.01, block 0.04, energies 0.0) for 7 cases on 6,210 active dofs (direct), limit 14 GB
+audit: memory: build from the envelope: estimated peak 0.2 GB (held 0.19, gate 0.04, mesh 0.0) for a 29.2 x 25.1 x 19.3 mm part (1 M gate cells at 0.25 mm; held + the larger of gate and mesh, one after the other), limit 14 GB
+cavity: no-sealed-void constraint on 1,359 cells (761 free nodes), T0 6.122
+memory: peak 0.3 GB after the first iteration (estimate 0.27 GB, limit 14 GB)
+it   1 beta    1 J  10.0000 vol 0.1469 (dil 0.1759 g +2.842) grey 66.5% ch 0.038 worst lead snag 10 N along -x 14.5 cav 1.06 (off) 0.3s
+it   2 beta    1 J   9.9993 vol 0.1310 (dil 0.1573 g +2.437) grey 59.0% ch 0.000 worst lead snag 10 N along -x 14.5 cav 1.00 (off) 0.3s
+it   3 beta    1 J   9.9993 vol 0.1310 (dil 0.1573 g +2.437) grey 59.0% ch 0.000 worst lead snag 10 N along -x 14.5 cav 1.00 (off) 0.3s
+it   4 beta    1 J   9.9993 vol 0.1310 (dil 0.1573 g +2.437) grey 59.0% ch 0.000 worst lead snag 10 N along -x 14.5 cav 1.00 (off) 0.3s
+it   5 beta    1 J   9.9993 vol 0.1310 (dil 0.1573 g +2.437) grey 59.0% ch 0.000 worst lead snag 10 N along -x 14.5 cav 1.00 (off) 0.3s
+it   6 beta    1 J   9.9993 vol 0.1310 (dil 0.1573 g +2.433) grey 59.0% ch 0.000 worst lead snag 10 N along -x 14.5 cav 1.00 (off) 0.3s
+it   7 beta    1 J   9.9993 vol 0.1310 (dil 0.1573 g +2.433) grey 59.0% ch 0.000 worst lead snag 10 N along -x 14.5 cav 1.00 (off) 0.3s
+it   8 beta    1 J   9.9993 vol 0.1310 (dil 0.1573 g +2.433) grey 59.0% ch 0.000 worst lead snag 10 N along -x 14.5 cav 1.00 (off) 0.3s
+it   9 beta    1 J   9.9993 vol 0.1310 (dil 0.1573 g +2.433) grey 59.0% ch 0.000 worst lead snag 10 N along -x 14.5 cav 1.00 (off) 0.3s
+it  10 beta    1 J   9.9993 vol 0.1310 (dil 0.1573 g +2.433) grey 59.0% ch 0.000 worst lead snag 10 N along -x 14.5 cav 1.00 (off) 0.3s
+it  11 beta    1 J   9.9993 vol 0.1310 (dil 0.1573 g +2.431) grey 59.0% ch 0.000 worst lead snag 10 N along -x 14.5 cav 1.00 (off) 0.3s
+it  12 beta    1 J   9.9993 vol 0.1310 (dil 0.1573 g +2.431) grey 59.0% ch 0.000 worst lead snag 10 N along -x 14.5 cav 1.00 (off) 0.3s
+it  13 beta    1 J   9.9993 vol 0.1310 (dil 0.1573 g +2.431) grey 59.0% ch 0.000 worst lead snag 10 N along -x 14.5 cav 1.00 (off) 0.3s
+it  14 beta    1 J   9.9993 vol 0.1310 (dil 0.1573 g +2.431) grey 59.0% ch 0.000 worst lead snag 10 N along -x 14.5 cav 1.00 (off) 0.3s
+it  15 beta    1 J   9.9993 vol 0.1310 (dil 0.1573 g +2.431) grey 59.0% ch 0.000 worst lead snag 10 N along -x 14.5 cav 1.00 (off) 0.3s
+it  16 beta    1 J   9.9993 vol 0.1310 (dil 0.1573 g +2.430) grey 59.0% ch 0.000 worst lead snag 10 N along -x 14.5 cav 1.00 (off) 0.3s
+it  17 beta    1 J   9.9993 vol 0.1310 (dil 0.1573 g +2.430) grey 59.0% ch 0.000 worst lead snag 10 N along -x 14.5 cav 1.00 (off) 0.3s
+it  18 beta    1 J   9.9993 vol 0.1310 (dil 0.1573 g +2.430) grey 59.0% ch 0.000 worst lead snag 10 N along -x 14.5 cav 1.00 (off) 0.3s
+it  19 beta    1 J   9.9993 vol 0.1310 (dil 0.1573 g +2.430) grey 59.0% ch 0.000 worst lead snag 10 N along -x 14.5 cav 1.00 (off) 0.3s
+it  20 beta    1 J   9.9993 vol 0.1310 (dil 0.1573 g +2.430) grey 59.0% ch 0.000 worst lead snag 10 N along -x 14.5 cav 1.00 (off) 0.3s
+it  21 beta    1 J   9.9993 vol 0.1310 (dil 0.1573 g +2.428) grey 59.0% ch 0.000 worst lead snag 10 N along -x 14.5 cav 1.00 (off) 0.3s
+it  22 beta    1 J   9.9993 vol 0.1310 (dil 0.1573 g +2.428) grey 59.0% ch 0.000 worst lead snag 10 N along -x 14.5 cav 1.00 (off) 0.3s
+it  23 beta    1 J   9.9993 vol 0.1310 (dil 0.1573 g +2.428) grey 59.0% ch 0.000 worst lead snag 10 N along -x 14.5 cav 1.00 (off) 0.3s
+it  24 beta    1 J   9.9993 vol 0.1310 (dil 0.1573 g +2.428) grey 59.0% ch 0.000 worst lead snag 10 N along -x 14.5 cav 1.00 (off) 0.3s
+it  25 beta    1 J   9.9993 vol 0.1310 (dil 0.1573 g +2.428) grey 59.0% ch 0.000 worst lead snag 10 N along -x 14.5 cav 1.00 (off) 0.3s
+layout: beta 1 done: eroded design 1 bodies, main 100.0%; drawn bodies outside the main body: 0
+it  26 beta    2 J   9.9993 vol 0.1035 (dil 0.1862 g +1.708) grey 41.1% ch 0.000 worst lead snag 10 N along -x 14.5 cav 1.00 (off) 0.3s
+it  27 beta    2 J   9.9993 vol 0.1035 (dil 0.1862 g +1.708) grey 41.1% ch 0.000 worst lead snag 10 N along -x 14.5 cav 1.00 (off) 0.3s
+it  28 beta    2 J   9.9993 vol 0.1035 (dil 0.1862 g +1.708) grey 41.1% ch 0.000 worst lead snag 10 N along -x 14.5 cav 1.00 (off) 0.3s
+it  29 beta    2 J   9.9993 vol 0.1035 (dil 0.1862 g +1.708) grey 41.1% ch 0.000 worst lead snag 10 N along -x 14.5 cav 1.00 (off) 0.3s
+it  30 beta    2 J   9.9993 vol 0.1035 (dil 0.1862 g +1.708) grey 41.1% ch 0.000 worst lead snag 10 N along -x 14.5 cav 1.00 (off) 0.4s
+it  31 beta    2 J   9.9993 vol 0.1035 (dil 0.1862 g +1.708) grey 41.1% ch 0.000 worst lead snag 10 N along -x 14.5 cav 1.00 (off) 0.4s
+it  32 beta    2 J   9.9993 vol 0.1035 (dil 0.1862 g +1.708) grey 41.1% ch 0.000 worst lead snag 10 N along -x 14.5 cav 1.00 (off) 0.3s
+it  33 beta    2 J   9.9993 vol 0.1035 (dil 0.1862 g +1.708) grey 41.1% ch 0.000 worst lead snag 10 N along -x 14.5 cav 1.00 (off) 0.4s
+it  34 beta    2 J   9.9993 vol 0.1035 (dil 0.1862 g +1.708) grey 41.1% ch 0.000 worst lead snag 10 N along -x 14.5 cav 1.00 (off) 0.3s
+it  35 beta    2 J   9.9993 vol 0.1035 (dil 0.1862 g +1.708) grey 41.1% ch 0.000 worst lead snag 10 N along -x 14.5 cav 1.00 (off) 0.3s
+it  36 beta    2 J   9.9993 vol 0.1035 (dil 0.1862 g +1.708) grey 41.1% ch 0.000 worst lead snag 10 N along -x 14.5 cav 1.00 (off) 0.3s
+it  37 beta    2 J   9.9993 vol 0.1035 (dil 0.1862 g +1.708) grey 41.1% ch 0.000 worst lead snag 10 N along -x 14.5 cav 1.00 (off) 0.3s
+it  38 beta    2 J   9.9993 vol 0.1035 (dil 0.1862 g +1.708) grey 41.1% ch 0.000 worst lead snag 10 N along -x 14.5 cav 1.00 (off) 0.3s
+it  39 beta    2 J   9.9993 vol 0.1035 (dil 0.1862 g +1.708) grey 41.1% ch 0.000 worst lead snag 10 N along -x 14.5 cav 1.00 (off) 0.3s
+it  40 beta    2 J   9.9993 vol 0.1035 (dil 0.1862 g +1.708) grey 41.1% ch 0.000 worst lead snag 10 N along -x 14.5 cav 1.00 (off) 0.3s
+it  41 beta    2 J   9.9993 vol 0.1035 (dil 0.1862 g +1.708) grey 41.1% ch 0.000 worst lead snag 10 N along -x 14.5 cav 1.00 (off) 0.3s
+it  42 beta    2 J   9.9993 vol 0.1035 (dil 0.1862 g +1.708) grey 41.1% ch 0.000 worst lead snag 10 N along -x 14.5 cav 1.00 (off) 0.3s
+it  43 beta    2 J   9.9993 vol 0.1035 (dil 0.1862 g +1.708) grey 41.1% ch 0.000 worst lead snag 10 N along -x 14.5 cav 1.00 (off) 0.3s
+it  44 beta    2 J   9.9993 vol 0.1035 (dil 0.1862 g +1.708) grey 41.1% ch 0.000 worst lead snag 10 N along -x 14.5 cav 1.00 (off) 0.3s
+it  45 beta    2 J   9.9993 vol 0.1035 (dil 0.1862 g +1.708) grey 41.1% ch 0.000 worst lead snag 10 N along -x 14.5 cav 1.00 (off) 0.3s
+it  46 beta    2 J   9.9993 vol 0.1035 (dil 0.1862 g +1.708) grey 41.1% ch 0.000 worst lead snag 10 N along -x 14.5 cav 1.00 (off) 0.3s
+it  47 beta    2 J   9.9993 vol 0.1035 (dil 0.1862 g +1.708) grey 41.1% ch 0.000 worst lead snag 10 N along -x 14.5 cav 1.00 (off) 0.4s
+it  48 beta    2 J   9.9993 vol 0.1035 (dil 0.1862 g +1.708) grey 41.1% ch 0.000 worst lead snag 10 N along -x 14.5 cav 1.00 (off) 0.4s
+it  49 beta    2 J   9.9993 vol 0.1035 (dil 0.1862 g +1.708) grey 41.1% ch 0.000 worst lead snag 10 N along -x 14.5 cav 1.00 (off) 0.3s
+it  50 beta    2 J   9.9993 vol 0.1035 (dil 0.1862 g +1.708) grey 41.1% ch 0.000 worst lead snag 10 N along -x 14.5 cav 1.00 (off) 0.3s
+layout: beta 2 done: eroded design 1 bodies, main 100.0%; drawn bodies outside the main body: 0
+it  51 beta    4 J   9.9993 vol 0.0490 (dil 0.2182 g +0.903) grey 12.5% ch 0.000 worst lead snag 10 N along -x 14.5 cav 1.00 (off) 0.4s
+it  52 beta    4 J   9.9993 vol 0.0490 (dil 0.2182 g +0.903) grey 12.5% ch 0.000 worst lead snag 10 N along -x 14.5 cav 1.00 (off) 0.3s
+it  53 beta    4 J   9.9993 vol 0.0490 (dil 0.2182 g +0.903) grey 12.5% ch 0.000 worst lead snag 10 N along -x 14.5 cav 1.00 (off) 0.3s
+it  54 beta    4 J   9.9993 vol 0.0490 (dil 0.2182 g +0.903) grey 12.5% ch 0.000 worst lead snag 10 N along -x 14.5 cav 1.00 (off) 0.3s
+it  55 beta    4 J   9.9993 vol 0.0490 (dil 0.2182 g +0.903) grey 12.5% ch 0.000 worst lead snag 10 N along -x 14.5 cav 1.00 (off) 0.3s
+it  56 beta    4 J   9.9993 vol 0.0490 (dil 0.2182 g +0.903) grey 12.5% ch 0.000 worst lead snag 10 N along -x 14.5 cav 1.00 (off) 0.3s
+it  57 beta    4 J   9.9993 vol 0.0490 (dil 0.2182 g +0.903) grey 12.5% ch 0.000 worst lead snag 10 N along -x 14.5 cav 1.00 (off) 0.4s
+it  58 beta    4 J   9.9993 vol 0.0490 (dil 0.2182 g +0.903) grey 12.5% ch 0.000 worst lead snag 10 N along -x 14.5 cav 1.00 (off) 0.3s
+it  59 beta    4 J   9.9993 vol 0.0490 (dil 0.2182 g +0.903) grey 12.5% ch 0.000 worst lead snag 10 N along -x 14.5 cav 1.00 (off) 0.5s
+it  60 beta    4 J   9.9993 vol 0.0490 (dil 0.2182 g +0.903) grey 12.5% ch 0.000 worst lead snag 10 N along -x 14.5 cav 1.00 (off) 0.4s
+it  61 beta    4 J   9.9993 vol 0.0490 (dil 0.2182 g +0.903) grey 12.5% ch 0.000 worst lead snag 10 N along -x 14.5 cav 1.00 (off) 0.3s
+it  62 beta    4 J   9.9993 vol 0.0490 (dil 0.2182 g +0.903) grey 12.5% ch 0.000 worst lead snag 10 N along -x 14.5 cav 1.00 (off) 0.3s
+it  63 beta    4 J   9.9993 vol 0.0490 (dil 0.2182 g +0.903) grey 12.5% ch 0.000 worst lead snag 10 N along -x 14.5 cav 1.00 (off) 0.3s
+it  64 beta    4 J   9.9993 vol 0.0490 (dil 0.2182 g +0.903) grey 12.5% ch 0.000 worst lead snag 10 N along -x 14.5 cav 1.00 (off) 0.3s
+it  65 beta    4 J   9.9993 vol 0.0490 (dil 0.2182 g +0.903) grey 12.5% ch 0.000 worst lead snag 10 N along -x 14.5 cav 1.00 (off) 0.3s
+it  66 beta    4 J   9.9993 vol 0.0490 (dil 0.2182 g +0.903) grey 12.5% ch 0.000 worst lead snag 10 N along -x 14.5 cav 1.00 (off) 0.3s
+it  67 beta    4 J   9.9993 vol 0.0490 (dil 0.2182 g +0.903) grey 12.5% ch 0.000 worst lead snag 10 N along -x 14.5 cav 1.00 (off) 0.3s
+it  68 beta    4 J   9.9993 vol 0.0490 (dil 0.2182 g +0.903) grey 12.5% ch 0.000 worst lead snag 10 N along -x 14.5 cav 1.00 (off) 0.3s
+it  69 beta    4 J   9.9993 vol 0.0490 (dil 0.2182 g +0.903) grey 12.5% ch 0.000 worst lead snag 10 N along -x 14.5 cav 1.00 (off) 0.3s
+it  70 beta    4 J   9.9993 vol 0.0490 (dil 0.2182 g +0.903) grey 12.5% ch 0.000 worst lead snag 10 N along -x 14.5 cav 1.00 (off) 0.3s
+it  71 beta    4 J   9.9993 vol 0.0490 (dil 0.2182 g +0.903) grey 12.5% ch 0.000 worst lead snag 10 N along -x 14.5 cav 1.00 (off) 0.3s
+it  72 beta    4 J   9.9993 vol 0.0490 (dil 0.2182 g +0.903) grey 12.5% ch 0.000 worst lead snag 10 N along -x 14.5 cav 1.00 (off) 0.3s
+it  73 beta    4 J   9.9993 vol 0.0490 (dil 0.2182 g +0.903) grey 12.5% ch 0.000 worst lead snag 10 N along -x 14.5 cav 1.00 (off) 0.4s
+it  74 beta    4 J   9.9993 vol 0.0490 (dil 0.2182 g +0.903) grey 12.5% ch 0.000 worst lead snag 10 N along -x 14.5 cav 1.00 (off) 0.3s
+it  75 beta    4 J   9.9993 vol 0.0490 (dil 0.2182 g +0.903) grey 12.5% ch 0.000 worst lead snag 10 N along -x 14.5 cav 1.00 (off) 0.3s
+layout: stopped (beta_stop) at it 75, beta 4, 24 s
+layout: beta 4 done: eroded design 1 bodies, main 100.0%; drawn bodies outside the main body: 0
+coarse stage done: 75 iterations, 27 s, peak 0.289812 GB
+LEDL2: grid (40, 40, 32) h 0.8 = 51,200 cells; design 7,330 (3.8 cm3), drawn 3,265, void 40,605
+  support default: 161 cells, 419 nodes
+layout: organic finish: drawn bodies kept as 2.8 mm functional skins (1.67 cm3); 0.00 cm3 of drawn volume opened to the design
+layout: min member 6.25 mm (rods), plates 5.68 mm, filter radius 6.44 mm = 8.05 cells, erosion depth 1.71 mm; volfrac 0.040 of 7,330 design cells
+layout: 1 drawn bodies (3,265 cells), held solid in every realization; eroded filter: masked
+layout: 7 load cases + 0 tie cases (0 bodies tied, 1 held by support 'default') + 0 gate ties + 0 held ties
+layout: 0 tie cases dropped; 0 drawn bodies held to body 1 by the connectivity row instead (limit 20.0 x the all-solid measure)
+layout: reachability OK: every drawn body can be joined by members of 6.25 mm
+fem: grid (40, 40, 32) = 51,200 elements, 39,987 active dofs; backend direct (direct estimate 0.2 GB, budget 11.8 GB)
+audit: memory: estimated peak 0.9 GB (held 0.29, factor 0.24, assembly 0.1, block 0.23, energies 0.02) for 7 cases on 39,987 active dofs (direct), limit 14 GB
+audit: memory: build from the envelope: estimated peak 0.3 GB (held 0.29, gate 0.04, mesh 0.0) for a 29.2 x 25.1 x 19.3 mm part (1 M gate cells at 0.25 mm; held + the larger of gate and mesh, one after the other), limit 14 GB
+cavity: no-sealed-void constraint on 10,595 cells (8,086 free nodes), T0 6.325
+audit: room_full 0.028 filled solid ('lead snag 10 N along -x'), budget 4% of the room, uniformly thinned ~0.7
+layout: warm start from a (24, 24, 16) grid (h 1.6): mean x 0.030
+memory: peak 1.1 GB after the first iteration (estimate 0.88 GB, limit 14 GB)
+it   1 beta    4 J  10.0000 vol 0.0595 (dil 0.2522 g +1.104) grey 17.0% ch 0.100 worst lead snag 10 N along -x 14.7 cav 1.15 (off) 20.3s
+it   2 beta    4 J  10.0000 vol 0.0586 (dil 0.2498 g +1.083) grey 16.6% ch 0.100 worst lead snag 10 N along -x 14.7 cav 1.13 (off) 20.4s
+it   3 beta    4 J  10.0000 vol 0.0578 (dil 0.2473 g +1.063) grey 16.2% ch 0.100 worst lead snag 10 N along -x 14.7 cav 1.12 (off) 19.8s
+it   4 beta    4 J  10.0000 vol 0.0570 (dil 0.2449 g +1.042) grey 15.7% ch 0.100 worst lead snag 10 N along -x 14.7 cav 1.10 (off) 21.1s
+it   5 beta    4 J  10.0000 vol 0.0561 (dil 0.2424 g +1.022) grey 15.5% ch 0.100 worst lead snag 10 N along -x 14.7 cav 1.08 (off) 27.3s
+it   6 beta    4 J   9.9999 vol 0.0553 (dil 0.2400 g +1.001) grey 15.2% ch 0.100 worst lead snag 10 N along -x 14.7 cav 1.06 (off) 29.3s
+it   7 beta    4 J   9.9999 vol 0.0545 (dil 0.2375 g +0.981) grey 14.9% ch 0.100 worst lead snag 10 N along -x 14.7 cav 1.04 (off) 28.2s
+it   8 beta    4 J   9.9999 vol 0.0537 (dil 0.2351 g +0.961) grey 14.6% ch 0.100 worst lead snag 10 N along -x 14.7 cav 1.02 (off) 25.4s
+it   9 beta    4 J   9.9999 vol 0.0529 (dil 0.2327 g +0.941) grey 14.1% ch 0.100 worst lead snag 10 N along -x 14.7 cav 1.01 (off) 22.6s
+it  10 beta    4 J   9.9999 vol 0.0522 (dil 0.2303 g +0.920) grey 13.6% ch 0.100 worst lead snag 10 N along -x 14.7 cav 1.00 (off) 18.7s
+it  11 beta    4 J   9.9999 vol 0.0514 (dil 0.2278 g +0.900) grey 13.2% ch 0.000 worst lead snag 10 N along -x 14.7 cav 1.00 (off) 20.4s
+it  12 beta    4 J   9.9999 vol 0.0514 (dil 0.2278 g +0.900) grey 13.2% ch 0.000 worst lead snag 10 N along -x 14.7 cav 1.00 (off) 18.4s
+it  13 beta    4 J   9.9999 vol 0.0514 (dil 0.2278 g +0.900) grey 13.2% ch 0.000 worst lead snag 10 N along -x 14.7 cav 1.00 (off) 19.1s
+it  14 beta    4 J   9.9999 vol 0.0514 (dil 0.2278 g +0.900) grey 13.2% ch 0.000 worst lead snag 10 N along -x 14.7 cav 1.00 (off) 20.2s
+it  15 beta    4 J   9.9999 vol 0.0514 (dil 0.2278 g +0.900) grey 13.2% ch 0.000 worst lead snag 10 N along -x 14.7 cav 1.00 (off) 18.5s
+it  16 beta    4 J   9.9999 vol 0.0514 (dil 0.2278 g +0.900) grey 13.2% ch 0.000 worst lead snag 10 N along -x 14.7 cav 1.00 (off) 18.5s
+it  17 beta    4 J   9.9999 vol 0.0514 (dil 0.2278 g +0.900) grey 13.2% ch 0.000 worst lead snag 10 N along -x 14.7 cav 1.00 (off) 20.7s
+it  18 beta    4 J   9.9999 vol 0.0514 (dil 0.2278 g +0.900) grey 13.2% ch 0.000 worst lead snag 10 N along -x 14.7 cav 1.00 (off) 19.9s
+it  19 beta    4 J   9.9999 vol 0.0514 (dil 0.2278 g +0.900) grey 13.2% ch 0.000 worst lead snag 10 N along -x 14.7 cav 1.00 (off) 14.0s
+it  20 beta    4 J   9.9999 vol 0.0514 (dil 0.2278 g +0.900) grey 13.2% ch 0.000 worst lead snag 10 N along -x 14.7 cav 1.00 (off) 15.2s
+it  21 beta    4 J   9.9999 vol 0.0514 (dil 0.2278 g +0.900) grey 13.2% ch 0.000 worst lead snag 10 N along -x 14.7 cav 1.00 (off) 20.2s
+it  22 beta    4 J   9.9999 vol 0.0514 (dil 0.2278 g +0.900) grey 13.2% ch 0.000 worst lead snag 10 N along -x 14.7 cav 1.00 (off) 21.1s
+it  23 beta    4 J   9.9999 vol 0.0514 (dil 0.2278 g +0.900) grey 13.2% ch 0.000 worst lead snag 10 N along -x 14.7 cav 1.00 (off) 20.9s
+it  24 beta    4 J   9.9999 vol 0.0514 (dil 0.2278 g +0.900) grey 13.2% ch 0.000 worst lead snag 10 N along -x 14.7 cav 1.00 (off) 19.7s
+it  25 beta    4 J   9.9999 vol 0.0514 (dil 0.2278 g +0.900) grey 13.2% ch 0.000 worst lead snag 10 N along -x 14.7 cav 1.00 (off) 21.1s
+it  26 beta    4 J   9.9999 vol 0.0514 (dil 0.2278 g +0.900) grey 13.2% ch 0.000 worst lead snag 10 N along -x 14.7 cav 1.00 (off) 20.9s
+it  27 beta    4 J   9.9999 vol 0.0514 (dil 0.2278 g +0.900) grey 13.2% ch 0.000 worst lead snag 10 N along -x 14.7 cav 1.00 (off) 28.7s
+it  28 beta    4 J   9.9999 vol 0.0514 (dil 0.2278 g +0.900) grey 13.2% ch 0.000 worst lead snag 10 N along -x 14.7 cav 1.00 (off) 28.6s
+it  29 beta    4 J   9.9999 vol 0.0514 (dil 0.2278 g +0.900) grey 13.2% ch 0.000 worst lead snag 10 N along -x 14.7 cav 1.00 (off) 29.4s
+it  30 beta    4 J   9.9999 vol 0.0514 (dil 0.2278 g +0.900) grey 13.2% ch 0.000 worst lead snag 10 N along -x 14.7 cav 1.00 (off) 24.4s
+it  31 beta    4 J   9.9999 vol 0.0514 (dil 0.2278 g +0.900) grey 13.2% ch 0.000 worst lead snag 10 N along -x 14.7 cav 1.00 (off) 19.7s
+it  32 beta    4 J   9.9999 vol 0.0514 (dil 0.2278 g +0.900) grey 13.2% ch 0.000 worst lead snag 10 N along -x 14.7 cav 1.00 (off) 17.6s

@@ -1,0 +1,5 @@
+interface-bound: equal mass with the wall-rule reference (8402 mm3) x 1.04
+gen (equal mass): drawn part 8509 mm3 (8402 at the wall rule), interfaces 7867 (exact), room 21377 -> 0.871 cm3 (x 1.0)
+duet scout topo: B1 pass pass8 h 1.1 gen 0.871 cm3 fmm scipy_edt_fallback factor splu (scipy; pypardiso not installed) setup c2d11303e435
+B1: grid (48, 48, 48) h 1.1 = 110,592 cells; design 16,040 (21.3 cm3), drawn 5,902, void 88,650
+  support default: 476 cells, 1049 nodes

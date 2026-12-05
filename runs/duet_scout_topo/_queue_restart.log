@@ -1,0 +1,21 @@
+23:38:38 queue ['core', 'R0', 'B3', 'cradle', 'pod2', 'M3', 'M7', 'LEDL1', 'LEDL2'], pass pass6, 4 slots, memory budget 12.4 GB, extra []
+23:38:38 core: slot 1 of 4
+23:38:38 core: full run, time limit 9000 s
+23:38:43 R0: slot 2 of 4
+23:38:43 R0: smoke
+23:38:48 B3: slot 3 of 4
+23:38:48 B3: full run, time limit 4800 s
+23:38:53 cradle: slot 4 of 4
+23:38:53 cradle: full run, time limit 4800 s
+23:49:28 B3: full 640 s, accepted True, mass 8.68 -> 12.15 g, worst 1.223 -> 0.979, mirror 0.049, accept_fail [] 
+23:49:44 pod2: slot 4 of 4
+23:49:44 pod2: full run, time limit 3000 s
+23:53:48 cradle: full 895 s, accepted False, mass 6.21 -> 6.45 g, worst 0.189 -> 0.118, mirror 14.405, accept_fail ['gate FAIL', 'wall under 2.0'] 
+23:53:49 M3: slot 4 of 4
+23:53:49 M3: smoke
+23:59:42 M3: smoke 354 s, peak 0.890076 GB, gate True, mass 2.0 -> 2.7 g, worst 0.056 -> 0.075, accept_fail ['weaker (0.075 vs drawn 0.056)']
+23:59:42 M3: smoke failed ['weaker (0.075 vs drawn 0.056)']; no full run (fix the setup)
+00:14:03 core: full 2125 s, accepted False, mass 72.99 -> 81.4 g, worst 2.944 -> 0.845, mirror 11.078, accept_fail ['gate FAIL', 'wall under 2.0'] 
+00:14:36 pod2: full 1492 s, accepted False, mass 3.8 -> 4.74 g, worst 0.177 -> 0.518, mirror None, accept_fail ['weaker (0.518 vs drawn 0.177)'] 
+00:14:40 M7: slot 2 of 4
+00:14:40 M7: smoke

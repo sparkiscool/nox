@@ -1,0 +1,18 @@
+gen (equal mass): drawn part 68614 mm3 (79516 at the wall rule), interfaces 47754 (exact), room 176399 -> 20.859 cm3 (x 1.0)
+duet scout topo: core pass pass4 h 2.5 gen 20.859 cm3 fmm scipy_edt_fallback factor splu (scipy; pypardiso not installed) setup 13f446fd2ecc
+drawn part on the same grid and cases: worst 1.533 in corner hit 35 g on UB7 alone, dir (+0.94 +0.00 -0.34) (ok)
+=== core: h 2.5, generated 20.859 cm3, min member 3.2 mm, cores 4
+core: grid (80, 40, 40) h 2.5 = 128,000 cells; design 11,111 (173.6 cm3), drawn 3,349, void 113,540
+  support default: 44 cells, 220 nodes
+  load corner hit 35 g on UB7 alone, dir (+0.94 +0.00 -0.34): no cell centre in the region at h 2.5; using the 8 cells it intersects (3 x 3 x 3 samples per cell)
+  load corner hit 35 g on UB7 alone, dir (+0.94 +0.00 -0.34): no cell centre in the region at h 2.5; using the 14 cells it intersects (3 x 3 x 3 samples per cell)
+  load corner hit 35 g on UB7 alone, dir (+0.94 +0.00 -0.34): no cell centre in the region at h 2.5; using the 4 cells it intersects (3 x 3 x 3 samples per cell)
+  load corner hit 35 g on UB7 alone, dir (+0.94 +0.00 -0.34): no cell centre in the region at h 2.5; using the 10 cells it intersects (3 x 3 x 3 samples per cell)
+  load crash 35 g dir (+0.00 +0.00 +1.00) on UT0-UT2-UT4-UT6: no cell centre in the region at h 2.5; using the 8 cells it intersects (3 x 3 x 3 samples per cell)
+  load crash 35 g dir (+0.00 +0.00 +1.00) on UT0-UT2-UT4-UT6: no cell centre in the region at h 2.5; using the 14 cells it intersects (3 x 3 x 3 samples per cell)
+  load crash 35 g dir (+0.00 +0.00 +1.00) on UT0-UT2-UT4-UT6: no cell centre in the region at h 2.5; using the 4 cells it intersects (3 x 3 x 3 samples per cell)
+  load crash 35 g dir (+0.00 +0.00 +1.00) on UT0-UT2-UT4-UT6: no cell centre in the region at h 2.5; using the 10 cells it intersects (3 x 3 x 3 samples per cell)
+  load crash 35 g dir (+0.00 +0.00 -1.00) on UB3-UB1-UB5-UB7-UB6-UB4-UB2-UB0: no cell centre in the region at h 2.5; using the 8 cells it intersects (3 x 3 x 3 samples per cell)
+  load crash 35 g dir (+0.00 +0.00 -1.00) on UB3-UB1-UB5-UB7-UB6-UB4-UB2-UB0: no cell centre in the region at h 2.5; using the 14 cells it intersects (3 x 3 x 3 samples per cell)
+  load crash 35 g dir (+0.00 +0.00 -1.00) on UB3-UB1-UB5-UB7-UB6-UB4-UB2-UB0: no cell centre in the region at h 2.5; using the 4 cells it intersects (3 x 3 x 3 samples per cell)
+  load crash 35 g dir (+0.00 +0.00 -1.00) on UB3-UB1-UB5-UB7-UB6-UB4-UB2-UB0: no cell centre in the region at h 2.5; using the 10 cells it intersects (3 x 3 x 3 samples per cell)

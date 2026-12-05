@@ -1,0 +1,37 @@
+18:39:44 queue ['core', 'head', 'B3', 'cradle', 'B1', 'T0', 'T2', 'B7', 'pod1', 'pod2', 'B0', 'B2', 'M1', 'M3', 'M7', 'LEDL1', 'LEDL2'], pass pass4, 3 slots, memory budget 12.4 GB, extra []
+18:39:44 core: slot 1 of 3
+18:39:44 core: smoke
+18:39:49 head: slot 2 of 3
+18:39:49 head: smoke
+18:39:54 B3: slot 3 of 3
+18:39:54 B3: smoke
+18:43:58 head: smoke 249 s, peak 0.835232 GB, gate False, mass 10.77 -> 11.0 g, worst 0.341 -> 0.073, accept_fail ['gate FAIL', 'wall under 2.0']
+18:43:58 head: full run, time limit 4800 s
+18:44:11 B3: smoke 257 s, peak 0.88298 GB, gate True, mass 18.77 -> 18.8 g, worst 0.319 -> 0.36, accept_fail ['weaker (0.36 vs drawn 0.319)']
+18:44:11 B3: full run, time limit 4800 s
+18:56:43 head: full 765 s, accepted False, mass 10.77 -> 10.84 g, worst 0.341 -> 0.106, mirror 23.452, accept_fail ['gate FAIL', 'wall under 2.0'] 
+18:56:45 cradle: slot 3 of 3
+18:56:45 cradle: smoke
+19:02:42 B3: full 1111 s, accepted False, mass 18.77 -> 18.71 g, worst 0.319 -> 0.325, mirror 0.078, accept_fail ['weaker (0.325 vs drawn 0.319)'] 
+19:02:50 B1: slot 3 of 3
+19:02:50 B1: smoke
+19:05:43 B1: smoke 173 s, peak 0.620724 GB, gate True, mass 5.87 -> 7.88 g, worst 0.082 -> 0.1, accept_fail ['mirrored print FAIL (gate) (2.0 wall)', 'weaker (0.1 vs drawn 0.082)']
+19:05:43 B1: full run, time limit 3600 s
+19:08:44 core: smoke 1740 s, peak 1.671488 GB, gate False, mass 83.02 -> 90.85 g, worst 1.533 -> 1.532, accept_fail ['gate FAIL', 'wall under 2.0', 'over the 180 bed']
+19:08:44 core: full run, time limit 9000 s
+19:09:07 core: full 23 s, accepted None, mass None -> None g, worst None -> None, mirror None, accept_fail None 
+19:09:07 cradle: smoke wrote no summary: ; no full run
+19:09:10 T0: slot 2 of 3
+19:09:10 T0: smoke
+19:09:15 T2: slot 3 of 3
+19:09:15 T2: smoke
+19:11:14 T0: smoke 124 s, peak 0.713896 GB, gate True, mass 3.7 -> 4.78 g, worst None -> 0.062, accept_fail []
+19:11:14 T0: full run, time limit 3000 s
+19:11:14 T2: smoke 119 s, peak 0.73168 GB, gate True, mass 3.69 -> 4.79 g, worst 0.077 -> 0.051, accept_fail ['mirrored print FAIL (gate) (2.0 wall)']
+19:11:14 T2: full run, time limit 3000 s
+19:25:36 B1: full 1192 s, accepted False, mass 5.87 -> 8.01 g, worst 0.082 -> 0.103, mirror None, accept_fail ['mirrored print FAIL (gate) (2.0 wall)', 'weaker (0.103 vs drawn 0.082)'] 
+19:25:50 B7: slot 3 of 3
+19:25:50 B7: smoke
+19:27:25 B7: smoke 95 s, peak 1.105128 GB, gate True, mass 3.77 -> 4.75 g, worst 0.133 -> 0.092, accept_fail []
+19:27:25 B7: full run, time limit 3000 s
+19:27:45 T2: full 991 s, accepted False, mass 3.69 -> 4.75 g, worst 0.077 -> 0.051, mirror None, accept_fail ['mirrored print FAIL (gate) (2.0 wall)'] 

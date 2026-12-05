@@ -1,0 +1,44 @@
+gen (equal mass): drawn part 5129 mm3 (5458 at the wall rule), interfaces 3532 (exact), room 45980 -> 1.596 cm3 (x 1.0)
+duet scout topo: cradle pass pass6 h 1.4 gen 1.596 cm3 fmm scipy_edt_fallback factor splu (scipy; pypardiso not installed) setup 378975f1cdd2
+resume: 2 checkpoint(s) of the same run line kept; the layout goes on from them
+drawn part on the same grid and cases: worst 0.189 in crash 35 g +y: the camera on the cradle (ok)
+=== cradle: h 1.4, generated 1.596 cm3, min member 3.2 mm, cores 4
+cradle: grid (40, 40, 40) h 1.4 = 64,000 cells; design 16,631 (45.6 cm3), drawn 1,379, void 45,990
+  support default: 33 cells, 136 nodes
+layout: min member 3.20 -> 6.25 mm so members survive the solid gate's 2.0 mm erosion round the drawn bodies
+audit: FAIL drawn_wall: a drawn body has a wall under 2 mm at [133.7, -4.2, -19.5] after its cuts (1.8 mm by the gate's rule, 97.8 mm3): the gate fails it wherever the engine leaves it exposed, and the cleanup may not cut drawn material (a 2.0 collar wall with 0.5 resin grooves is 1.5 at the grooves). Thicken the wall, shallow the cut, or declare it thin_ok.
+audit: FAIL cell_thick: 3 flat plates or walls are thicker in the grid than drawn, the worst 0.42 mm along z at [115.5, 26.6, 4.9] as 1.4 mm of cells over 29 mm2: the run reads 0.09 of the print's bending stress there. Draw it a whole number of cells thick (1.4 at this h) or move the grid so its cells round down; the model is never thicker than the print. 0.44 -> 1.4 along z at [111.3, -1.8, 4.9]; 3.5 -> 4.2 along y at [135.1, 28.0, -0.0]
+cradle: grid (40, 40, 40) h 1.4 = 64,000 cells; design 16,631 (45.6 cm3), drawn 1,379, void 45,990
+  support default: 33 cells, 136 nodes
+layout: organic finish: drawn bodies kept as 2.8 mm functional skins (3.72 cm3); 0.07 cm3 of drawn volume opened to the design
+layout: min member 6.25 mm (rods), plates 5.68 mm, filter radius 6.44 mm = 4.60 cells, erosion depth 1.71 mm; volfrac 0.036 of 16,656 design cells
+layout: WARNING nearly mirrored in z (2.8% of passive cells differ): no symmetry
+layout: 3 drawn bodies (1,354 cells), held solid in every realization; eroded filter: masked
+layout: 7 load cases + 12 tie cases (2 bodies tied, 1 held by support 'default') + 0 gate ties + 0 held ties
+layout: 12 tie cases dropped; 2 drawn bodies held to body 3 by the connectivity row instead (limit 5.0 x the all-solid measure)
+layout: reachability OK: every drawn body can be joined by members of 6.25 mm
+fem: grid (40, 40, 40) = 64,000 elements, 69,225 active dofs; backend direct (direct estimate 0.5 GB, budget 11.8 GB)
+audit: memory: estimated peak 1.3 GB (held 0.31, factor 0.49, assembly 0.18, block 0.33, energies 0.02) for 7 cases on 69,225 active dofs (direct), limit 14 GB
+audit: memory: build from the envelope: estimated peak 0.6 GB (held 0.31, gate 0.29, mesh 0.0) for a 42.5 x 46.4 x 51.2 mm part (7 M gate cells at 0.25 mm; held + the larger of gate and mesh, one after the other), limit 14 GB
+cavity: no-sealed-void constraint on 18,010 cells (13,149 free nodes), T0 9.119
+audit: room_full 0.042 filled solid ('crash 35 g +z: the camera on the cradle'), budget 4% of the room, uniformly thinned ~1.15
+layout: resumed from /home/user/nox/.claude/worktrees/agent-a67d740a32fdac20b/runs/duet_scout_topo/cradle/pass6_k5/ck.npz at it 35, beta 4
+connect: 2 drawn bodies must join the hub through material; 18,010 cells, 21,527 free nodes, T0 0.04375
+layout: connectivity 5.91 (limit 5.0); hottest body 2 at 5.97
+it  36 beta    4 J   9.9761 vol 0.0739 (dil 0.1411 g +1.027) grey 10.4% ch 0.100 worst nod hard stop: SG90 stall 0. 4.05e+03 hold s 0.995 c 1.000 e 1.000 conn 5.91 cav 1.83 160.8s
+layout: beta 4 done: eroded design 1 bodies, main 100.0%; drawn bodies outside the main body: 0
+early check: index 0.08 after beta 4 (limit 1.50): the run goes on
+it  37 beta    8 J  10.0449 vol 0.0644 (dil 0.1409 g +0.768) grey  4.8% ch 0.072 worst nod hard stop: SG90 stall 0. 4.08e+03 hold s 0.991 c 1.000 e 1.000 conn 5.66 cav 1.82 106.4s
+it  38 beta    8 J  10.0448 vol 0.0644 (dil 0.1409 g +0.768) grey  4.8% ch 0.075 worst nod hard stop: SG90 stall 0. 4.08e+03 hold s 0.988 c 1.000 e 1.000 conn 5.65 cav 1.83 146.6s
+it  39 beta    8 J  10.0447 vol 0.0645 (dil 0.1409 g +0.769) grey  4.8% ch 0.094 worst nod hard stop: SG90 stall 0. 4.08e+03 hold s 0.985 c 1.000 e 1.000 conn 5.64 cav 1.85 123.2s
+it  40 beta    8 J  10.0445 vol 0.0645 (dil 0.1410 g +0.769) grey  4.8% ch 0.100 worst nod hard stop: SG90 stall 0. 4.08e+03 hold s 0.982 c 1.000 e 1.000 conn 5.62 cav 1.87 91.2s
+layout: connectivity 5.61 (limit 5.0); hottest body 2 at 5.64
+it  41 beta    8 J  10.0444 vol 0.0646 (dil 0.1410 g +0.771) grey  4.8% ch 0.100 worst nod hard stop: SG90 stall 0. 4.08e+03 hold s 0.979 c 1.000 e 1.000 conn 5.61 cav 1.88 106.2s
+it  42 beta    8 J  10.0442 vol 0.0646 (dil 0.1411 g +0.771) grey  4.7% ch 0.100 worst nod hard stop: SG90 stall 0. 4.08e+03 hold s 0.975 c 1.000 e 1.000 conn 5.59 cav 1.88 91.0s
+it  43 beta    8 J  10.0440 vol 0.0647 (dil 0.1412 g +0.772) grey  4.7% ch 0.100 worst nod hard stop: SG90 stall 0. 4.08e+03 hold s 0.971 c 1.000 e 1.000 conn 5.58 cav 1.89 88.1s
+it  44 beta    8 J  10.0438 vol 0.0647 (dil 0.1412 g +0.773) grey  4.7% ch 0.100 worst nod hard stop: SG90 stall 0. 4.08e+03 hold s 0.968 c 1.000 e 1.000 conn 5.56 cav 1.91 111.4s
+it  45 beta    8 J  10.0437 vol 0.0647 (dil 0.1412 g +0.773) grey  4.7% ch 0.100 worst nod hard stop: SG90 stall 0. 4.07e+03 hold s 0.965 c 1.000 e 1.000 conn 5.55 cav 1.91 156.1s
+layout: connectivity 5.54 (limit 5.0); hottest body 2 at 5.59
+it  46 beta    8 J  10.0437 vol 0.0647 (dil 0.1412 g +0.774) grey  4.7% ch 0.100 worst nod hard stop: SG90 stall 0. 4.07e+03 hold s 0.963 c 1.000 e 1.000 conn 5.54 cav 1.92 121.0s
+it  47 beta    8 J  10.0436 vol 0.0647 (dil 0.1412 g +0.774) grey  4.7% ch 0.100 worst nod hard stop: SG90 stall 0. 4.07e+03 hold s 0.961 c 1.000 e 1.000 conn 5.53 cav 1.91 113.5s
+it  48 beta    8 J  10.0436 vol 0.0647 (dil 0.1412 g +0.774) grey  4.7% ch 0.100 worst nod hard stop: SG90 stall 0. 4.07e+03 hold s 0.959 c 1.000 e 1.000 conn 5.52 cav 1.88 128.8s

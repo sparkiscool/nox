@@ -1,0 +1,31 @@
+20:56:16 queue ['core', 'B3', 'R0', 'cradle', 'B1', 'pod1', 'pod2'], pass pass6, 4 slots, memory budget 12.4 GB, extra []
+20:56:16 core: slot 1 of 4
+20:56:16 core: smoke
+21:08:51 B3: slot 2 of 4
+21:08:51 B3: smoke
+21:10:57 R0: slot 3 of 4
+21:10:57 R0: smoke
+21:14:43 B3: smoke 352 s, peak 1.09272 GB, gate False, mass 8.68 -> 10.31 g, worst 1.223 -> 0.177, accept_fail ['gate FAIL', 'wall under 2.0']
+21:14:43 B3: smoke failed ['gate FAIL', 'wall under 2.0']; no full run (fix the setup)
+21:18:47 cradle: slot 3 of 4
+21:18:47 cradle: smoke
+21:28:05 core: smoke 1909 s, peak 2.556172 GB, gate False, mass 72.99 -> 82.85 g, worst 3.036 -> 0.64, accept_fail ['gate FAIL', 'wall under 2.0']
+21:28:05 core: smoke failed ['gate FAIL', 'wall under 2.0']; no full run (fix the setup)
+21:28:08 B1: slot 3 of 4
+21:28:08 B1: smoke
+21:33:28 B1: smoke 321 s, peak 0.665988 GB, gate True, mass 5.87 -> 8.04 g, worst 0.096 -> 0.084, accept_fail []
+21:33:28 B1: full run, time limit 3600 s
+21:38:24 cradle: smoke 1177 s, peak 2.325632 GB, gate False, mass 6.21 -> 6.39 g, worst 0.189 -> 0.214, accept_fail ['gate FAIL', 'wall under 2.0', 'weaker (0.214 vs drawn 0.189)']
+21:38:24 cradle: smoke failed ['gate FAIL', 'wall under 2.0', 'weaker (0.214 vs drawn 0.189)']; no full run (fix the setup)
+21:38:28 pod1: slot 3 of 4
+21:38:28 pod1: smoke
+21:45:52 pod1: smoke 443 s, peak 1.072196 GB, gate False, mass 3.81 -> 4.19 g, worst 0.336 -> 0.503, accept_fail ['gate FAIL', 'wall under 2.0', 'mirrored print FAIL (gate) (2.0 wall)', 'weaker (0.503 vs drawn 0.336)']
+21:45:52 pod1: smoke failed ['gate FAIL', 'wall under 2.0', 'mirrored print FAIL (gate) (2.0 wall)', 'weaker (0.503 vs drawn 0.336)']; no full run (fix the setup)
+22:08:25 B1: full 2096 s, accepted True, mass 5.87 -> 8.2 g, worst 0.096 -> 0.088, mirror None, accept_fail [] 
+22:10:36 pod2: slot 2 of 4
+22:10:36 pod2: smoke
+22:16:35 pod2: smoke 360 s, peak 0.815704 GB, gate True, mass 3.8 -> 4.26 g, worst 0.177 -> 0.576, accept_fail ['weaker (0.576 vs drawn 0.177)']
+22:16:35 pod2: smoke failed ['weaker (0.576 vs drawn 0.177)']; no full run (fix the setup)
+22:25:09 R0: smoke 4452 s, peak 3.523584 GB, gate True, mass 5.38 -> 7.1 g, worst 0.315 -> 0.466, accept_fail ['weaker (0.466 vs drawn 0.315)']
+22:25:09 R0: smoke failed ['weaker (0.466 vs drawn 0.315)']; no full run (fix the setup)
+22:25:11 queue done
