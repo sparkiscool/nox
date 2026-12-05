@@ -114,6 +114,7 @@ def energy_cases(FR, IM, M, dirs, v, kind, log=print):
                         v=v, h_cm=round(100.0 * v * v / (2 * 9.81), 1), v_first_fail=r.get("v_survive_mps"), after_failure=after,
                         first_fail=f"{ff.get('check')}: {(ff.get('where') or '')[:60]}" if ff else None,
                         factor=1.0 / LIMIT[kind], cls=CLS[kind], limit=LIMIT[kind]))
+        log(f"  {out[-1]['name'][:60]}: {lam:.1f} g ({len(out)} of {len(dirs)})")
     return out
 
 
@@ -154,6 +155,29 @@ def handling_cases(FR, M, kinds, log=print):
 
 
 def req_cases(frame, assembly, log=print):
+    """the cases, cached beside the frame file (req_cases.pkl, keyed on the frame's and assembly's contents and this file's), since
+    the 23 event paths take about 30 min on a shared box (E)"""
+    import hashlib, pickle
+    key = hashlib.sha1()
+    for f in (frame, assembly, os.path.abspath(__file__)):
+        key.update(open(f, "rb").read() if isinstance(f, str) and os.path.exists(f) else json.dumps(f, default=str).encode())
+    key = key.hexdigest()
+    cp = os.path.join(os.path.dirname(os.path.abspath(frame)), "req_cases.pkl") if isinstance(frame, str) else None
+    if cp and os.path.exists(cp):
+        try:
+            k0, cs = pickle.load(open(cp, "rb"))
+            if k0 == key:
+                log(f"requirement cases from {cp} ({len(cs)})")
+                return cs
+        except Exception:
+            pass
+    cs = _req_cases(frame, assembly, log)
+    if cp:
+        pickle.dump((key, cs), open(cp, "wb"))
+    return cs
+
+
+def _req_cases(frame, assembly, log=print):
     import landing as LD                        # the landing model (v2land's node-only checks, frame.py with the layers)
     import impact as IM
     import frame as FR

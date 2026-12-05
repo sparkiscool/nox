@@ -541,7 +541,11 @@ and the node's four rods resized for the new angle (a landing pass on CMB), or a
 
 ## Topology on every printed part (V2, Spark 4 Dec)
 
-### The requirement (Spark 5 Dec: a hard pass / fail; DEFAULT as the coordinator set it)
+### The requirement (Spark 5 Dec: a hard pass / fail; confirmed by Spark 5 Dec, relayed)
+
+Spark confirmed the targets (5 Dec, relayed by the coordinator): a 30 cm drop up to 30 deg tilt at half strength, a 1.5 m/s wall
+hit, 50 N handling, 13 N pod thrust. V2 also drops its top domes (T0 to T7; the 8 bottom domes stay, about -40 g E off the top
+ring): taken when that commit is merged, with no rerun for it (it barely moves these parts' loads).
 
 Spark, drone-duo 4 Dec 8:57 and 8:58 PM: "these curtrent meshes dont make the structural requirements right now anyways" and "i just
 want you to make this drone topology generated and actually pasws the strength we need it to be to function properly and not break
