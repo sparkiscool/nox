@@ -853,7 +853,7 @@ def build_and_check(layout, out_dir, name, clip_margin=0.5, pitch=None, log=prin
         res = dict(name=name, engine="nox/topo", status="mem_refused", fail=why, solid_ok=False, watertight=False,
                    strength=dict(rows=[], worst=None, worst_case=None, worst_at=None, ok=False, fail=why), mass_g=None,
                    memory_build=e.info, bodies=bod, volume_mm3=round(P.volume(), 1), layout=layout.meta(), grid=part.summary(),
-                   build_s=round(time.time() - t0, 1), **(extra or {}))
+                   build_s=round(time.time() - t0, 1), **{k_: v_ for k_, v_ in (extra or {}).items() if k_ not in ("name", "engine")})
         with open(os.path.join(out_dir, "result.json"), "w") as fh:
             json.dump(res, fh, indent=1, default=_json_default)
         log("RESULT " + json.dumps(dict(name=name, solid_ok=False, status="mem_refused"), default=_json_default))
@@ -866,7 +866,7 @@ def build_and_check(layout, out_dir, name, clip_margin=0.5, pitch=None, log=prin
         res = dict(name=name, engine="nox/topo", status="export_fail", fail=str(e), solid_ok=False, watertight=False,
                    strength=dict(rows=[], worst=None, worst_case=None, worst_at=None, ok=False, fail=str(e)), mass_g=None,
                    export=export, bodies=bod, export_cleanup=cleanup, volume_mm3=round(P.volume(), 1), layout=layout.meta(),
-                   grid=part.summary(), build_s=round(time.time() - t0, 1), **(extra or {}))
+                   grid=part.summary(), build_s=round(time.time() - t0, 1), **{k_: v_ for k_, v_ in (extra or {}).items() if k_ not in ("name", "engine")})
         with open(os.path.join(out_dir, "result.json"), "w") as fh:
             json.dump(res, fh, indent=1, default=_json_default)
         log("RESULT " + json.dumps(dict(name=name, solid_ok=False, status="export_fail"), default=_json_default))

@@ -1,0 +1,235 @@
+duet overseer topo: T3 pass rq_full26_nd_Bx.cf.L_T1_T2.L_T1_B1.L_B1_T2.L_T7_T0.L_RC_T0.L_RC_T2.L_RC_T3.L_RC_RB h 1.7 gen 1.36 cm3 fmm skfmm factor pardiso setup b167a06f1e7b
+T3: grid (32, 32, 32) h 1.7 = 32,768 cells; design 8,331 (40.9 cm3), drawn 1,072, void 23,365
+  support default: 46 cells, 155 nodes
+strength: worst index 1.20 in 'handling 50 N at the middle of RC-T3 along its +z [x1, limit 1]' at [-282.2, 173.0, 32.3]
+drawn part on the same grid and cases: worst 1.202 in handling 50 N at the middle of RC-T3 along its +z [x1, limit 1] (ok)
+max worst 1.0 (the requirement, outright; the drawn part's 1.202 is not the bar)
+=== T3: h 1.7, generated 1.36 cm3, min member 3.2 mm, cores 4
+T3: grid (32, 32, 32) h 1.7 = 32,768 cells; design 8,331 (40.9 cm3), drawn 1,072, void 23,365
+  support default: 46 cells, 155 nodes
+layout: min member 3.20 -> 6.25 mm so members survive the solid gate's 2.0 mm erosion round the drawn bodies
+audit: FAIL drawn_blocks: drawn body 2 at [-277.0, 180.6, 34.8] holds 65% of all drawn material with a 7 mm core: that is a drawn structure, not attachments. Keep only the collars, pads and seats; delete the blocks and bars; open design room where they were.
+T3: grid (24, 24, 16) h 3.4 = 9,216 cells; design 1,030 (40.5 cm3), drawn 133, void 8,053
+  support default: 4 cells, 26 nodes
+  load landing tilt15 az270 on XB5 [x2, limit 0.5]: no cell centre in the region at h 3.4; using the 6 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing flat on XB3-XB6-XB0-XB1-XB5-XB7-XB4-XB2 [x2, limit 0.5]: no cell centre in the region at h 3.4; using the 6 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt30 az270 on XB5 [x2, limit 0.5]: no cell centre in the region at h 3.4; using the 6 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt15 az0 on XB7 [x2, limit 0.5]: no cell centre in the region at h 3.4; using the 6 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt30 az0 on XB7 [x2, limit 0.5]: no cell centre in the region at h 3.4; using the 6 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt30 az135 on XB2 [x2, limit 0.5]: no cell centre in the region at h 3.4; using the 6 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt15 az180 on XB3 [x2, limit 0.5]: no cell centre in the region at h 3.4; using the 6 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt15 az135 on XB2 [x2, limit 0.5]: no cell centre in the region at h 3.4; using the 6 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt30 az45 on XB0 [x2, limit 0.5]: no cell centre in the region at h 3.4; using the 6 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt15 az225 on XB4 [x2, limit 0.5]: no cell centre in the region at h 3.4; using the 6 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt30 az180 on XB3 [x2, limit 0.5]: no cell centre in the region at h 3.4; using the 6 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt15 az315 on XB6 [x2, limit 0.5]: no cell centre in the region at h 3.4; using the 6 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt15 az45 on XB0 [x2, limit 0.5]: no cell centre in the region at h 3.4; using the 6 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt15 az90 on XB1 [x2, limit 0.5]: no cell centre in the region at h 3.4; using the 6 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt30 az315 on XB6 [x2, limit 0.5]: no cell centre in the region at h 3.4; using the 6 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt30 az90 on XB1 [x2, limit 0.5]: no cell centre in the region at h 3.4; using the 6 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt30 az225 on XB4 [x2, limit 0.5]: no cell centre in the region at h 3.4; using the 6 cells it intersects (3 x 3 x 3 samples per cell)
+  load hit wall -x on XB3-T3-RB-T4 [x1, limit 1]: no cell centre in the region at h 3.4; using the 6 cells it intersects (3 x 3 x 3 samples per cell)
+  load hit wall +y on T1-T2-XB1 [x1, limit 1]: no cell centre in the region at h 3.4; using the 6 cells it intersects (3 x 3 x 3 samples per cell)
+  load hit wall -y on T6-T5-XB5 [x1, limit 1]: no cell centre in the region at h 3.4; using the 6 cells it intersects (3 x 3 x 3 samples per cell)
+  load hit wall +x on NA-XB0-XB7 [x1, limit 1]: no cell centre in the region at h 3.4; using the 6 cells it intersects (3 x 3 x 3 samples per cell)
+  load handling 50 N at the middle of T3-RB along its +z [x1, limit 1]: no cell centre in the region at h 3.4; using the 6 cells it intersects (3 x 3 x 3 samples per cell)
+  load handling 50 N at the middle of T3-RB along its -z [x1, limit 1]: no cell centre in the region at h 3.4; using the 6 cells it intersects (3 x 3 x 3 samples per cell)
+  load handling 50 N at the middle of T3-RB along its +y [x1, limit 1]: no cell centre in the region at h 3.4; using the 6 cells it intersects (3 x 3 x 3 samples per cell)
+  load handling 50 N at the middle of T3-RB along its -y [x1, limit 1]: no cell centre in the region at h 3.4; using the 6 cells it intersects (3 x 3 x 3 samples per cell)
+  load handling 50 N at the middle of CMB-T3 along its +y [x1, limit 1]: no cell centre in the region at h 3.4; using the 6 cells it intersects (3 x 3 x 3 samples per cell)
+  load handling 50 N at the middle of CMB-T3 along its -y [x1, limit 1]: no cell centre in the region at h 3.4; using the 6 cells it intersects (3 x 3 x 3 samples per cell)
+  load handling 50 N at the middle of CMB-T3 along its +z [x1, limit 1]: no cell centre in the region at h 3.4; using the 6 cells it intersects (3 x 3 x 3 samples per cell)
+  load handling 50 N at the middle of CMB-T3 along its -z [x1, limit 1]: no cell centre in the region at h 3.4; using the 6 cells it intersects (3 x 3 x 3 samples per cell)
+  load handling 50 N at the middle of T3-B3 along its +z [x1, limit 1]: no cell centre in the region at h 3.4; using the 6 cells it intersects (3 x 3 x 3 samples per cell)
+  load handling 50 N at the middle of T3-B3 along its -z [x1, limit 1]: no cell centre in the region at h 3.4; using the 6 cells it intersects (3 x 3 x 3 samples per cell)
+  load handling 50 N at the middle of T3-B3 along its +y [x1, limit 1]: no cell centre in the region at h 3.4; using the 6 cells it intersects (3 x 3 x 3 samples per cell)
+  load handling 50 N at the middle of T3-B3 along its -y [x1, limit 1]: no cell centre in the region at h 3.4; using the 6 cells it intersects (3 x 3 x 3 samples per cell)
+  load handling 50 N at the middle of RC-T3 along its +y [x1, limit 1]: no cell centre in the region at h 3.4; using the 6 cells it intersects (3 x 3 x 3 samples per cell)
+  load handling 50 N at the middle of RC-T3 along its -y [x1, limit 1]: no cell centre in the region at h 3.4; using the 6 cells it intersects (3 x 3 x 3 samples per cell)
+  load handling 50 N at the middle of RC-T3 along its +z [x1, limit 1]: no cell centre in the region at h 3.4; using the 6 cells it intersects (3 x 3 x 3 samples per cell)
+  load handling 50 N at the middle of RC-T3 along its -z [x1, limit 1]: no cell centre in the region at h 3.4; using the 6 cells it intersects (3 x 3 x 3 samples per cell)
+  load handling 50 N at the middle of B2-T3 along its +z [x1, limit 1]: no cell centre in the region at h 3.4; using the 6 cells it intersects (3 x 3 x 3 samples per cell)
+  load handling 50 N at the middle of B2-T3 along its -z [x1, limit 1]: no cell centre in the region at h 3.4; using the 6 cells it intersects (3 x 3 x 3 samples per cell)
+  load handling 50 N at the middle of B2-T3 along its +y [x1, limit 1]: no cell centre in the region at h 3.4; using the 6 cells it intersects (3 x 3 x 3 samples per cell)
+  load handling 50 N at the middle of B2-T3 along its -y [x1, limit 1]: no cell centre in the region at h 3.4; using the 6 cells it intersects (3 x 3 x 3 samples per cell)
+  load handling 50 N at the middle of T2-T3 along its +y [x1, limit 1]: no cell centre in the region at h 3.4; using the 6 cells it intersects (3 x 3 x 3 samples per cell)
+  load handling 50 N at the middle of T2-T3 along its -y [x1, limit 1]: no cell centre in the region at h 3.4; using the 6 cells it intersects (3 x 3 x 3 samples per cell)
+  load handling 50 N at the middle of T2-T3 along its +z [x1, limit 1]: no cell centre in the region at h 3.4; using the 6 cells it intersects (3 x 3 x 3 samples per cell)
+  load handling 50 N at the middle of T2-T3 along its -z [x1, limit 1]: no cell centre in the region at h 3.4; using the 6 cells it intersects (3 x 3 x 3 samples per cell)
+  load handling 50 N at the middle of P1-B2 along its +y [x1, limit 1]: no cell centre in the region at h 3.4; using the 6 cells it intersects (3 x 3 x 3 samples per cell)
+  load handling 50 N at the middle of P1-B2 along its -y [x1, limit 1]: no cell centre in the region at h 3.4; using the 6 cells it intersects (3 x 3 x 3 samples per cell)
+  load handling 50 N at node T3 along +x [x1, limit 1]: no cell centre in the region at h 3.4; using the 6 cells it intersects (3 x 3 x 3 samples per cell)
+  load handling 50 N at node T3 along -x [x1, limit 1]: no cell centre in the region at h 3.4; using the 6 cells it intersects (3 x 3 x 3 samples per cell)
+  load handling 50 N at node T3 along +y [x1, limit 1]: no cell centre in the region at h 3.4; using the 6 cells it intersects (3 x 3 x 3 samples per cell)
+  load handling 50 N at node T3 along -y [x1, limit 1]: no cell centre in the region at h 3.4; using the 6 cells it intersects (3 x 3 x 3 samples per cell)
+  load handling 50 N at node T3 along +z [x1, limit 1]: no cell centre in the region at h 3.4; using the 6 cells it intersects (3 x 3 x 3 samples per cell)
+  load handling 50 N at node T3 along -z [x1, limit 1]: no cell centre in the region at h 3.4; using the 6 cells it intersects (3 x 3 x 3 samples per cell)
+  load handling 50 N at node P1 along +x [x1, limit 1]: no cell centre in the region at h 3.4; using the 6 cells it intersects (3 x 3 x 3 samples per cell)
+  load handling 50 N at node P1 along -x [x1, limit 1]: no cell centre in the region at h 3.4; using the 6 cells it intersects (3 x 3 x 3 samples per cell)
+  load handling 50 N at node P2 along +x [x1, limit 1]: no cell centre in the region at h 3.4; using the 6 cells it intersects (3 x 3 x 3 samples per cell)
+  load handling 50 N at node P2 along -x [x1, limit 1]: no cell centre in the region at h 3.4; using the 6 cells it intersects (3 x 3 x 3 samples per cell)
+  load handling 50 N at the middle of T1-T2 along its +y [x1, limit 1]: no cell centre in the region at h 3.4; using the 6 cells it intersects (3 x 3 x 3 samples per cell)
+  load handling 50 N at the middle of T1-T2 along its -y [x1, limit 1]: no cell centre in the region at h 3.4; using the 6 cells it intersects (3 x 3 x 3 samples per cell)
+  load handling 50 N at the middle of P2-B4 along its +y [x1, limit 1]: no cell centre in the region at h 3.4; using the 6 cells it intersects (3 x 3 x 3 samples per cell)
+  load handling 50 N at the middle of P2-B4 along its -y [x1, limit 1]: no cell centre in the region at h 3.4; using the 6 cells it intersects (3 x 3 x 3 samples per cell)
+  load thrust 13 N on every pod, the climb's inertia [x2, limit 0.5]: no cell centre in the region at h 3.4; using the 6 cells it intersects (3 x 3 x 3 samples per cell)
+layout: organic finish: drawn bodies kept as 2.5 mm functional skins (5.23 cm3); 0.00 cm3 of drawn volume opened to the design
+layout: min member 6.25 mm (rods), plates 5.68 mm, filter radius 6.44 mm = 1.89 cells, erosion depth 1.71 mm; volfrac 0.034 of 1,030 design cells
+layout: WARNING filter radius 1.89 cells < 2: the grid is too coarse for 6.25 mm members; use h <= 2.58
+layout: WARNING nearly mirrored in x (4.2% of passive cells differ): no symmetry
+layout: WARNING nearly mirrored in y (3.8% of passive cells differ): no symmetry
+layout: WARNING nearly mirrored in z (4.0% of passive cells differ): no symmetry
+layout: 1 drawn bodies (133 cells), held solid in every realization; eroded filter: masked
+layout: 62 load cases + 0 tie cases (0 bodies tied, 1 held by support 'default') + 0 gate ties + 0 held ties
+layout: 0 tie cases dropped; 0 drawn bodies held to body 1 by the connectivity row instead (limit 20.0 x the all-solid measure)
+fem: grid (24, 24, 16) = 9,216 elements, 4,953 active dofs; backend direct (direct estimate 0.0 GB, budget 11.7 GB)
+audit: memory: estimated peak 0.6 GB (held 0.51, factor 0.01, assembly 0.01, block 0.04, energies 0.02) for 62 cases on 4,953 active dofs (direct), limit 14 GB
+audit: memory: build from the envelope: estimated peak 0.8 GB (held 0.51, gate 0.32, mesh 0.0) for a 49.2 x 49.9 x 45.2 mm part (8 M gate cells at 0.25 mm; held + the larger of gate and mesh, one after the other), limit 14 GB
+cavity: no-sealed-void constraint on 1,180 cells (785 free nodes), T0 37.15; 17 fixed-void cells no outside reaches (drawn chamber)
+memory: peak 1.9 GB after the first iteration (estimate 0.6 GB, limit 14 GB)
+it   1 beta    1 J  10.0000 vol 0.0689 (dil 0.0832 g +1.052) grey 22.0% ch 0.034 worst thrust 13 N on every pod, th 1.15e+04 cav 1.00 (off) 0.2s
+it   2 beta    1 J 111.5510 vol 0.0449 (dil 0.0539 g +0.329) grey 19.7% ch 0.000 worst thrust 13 N on every pod, th 1.26e+05 cav 1.00 (off) 0.2s
+it   3 beta    1 J 111.5510 vol 0.0449 (dil 0.0539 g +0.329) grey 19.7% ch 0.000 worst thrust 13 N on every pod, th 1.26e+05 cav 1.00 (off) 0.2s
+it   4 beta    1 J 111.5510 vol 0.0449 (dil 0.0539 g +0.329) grey 19.7% ch 0.000 worst thrust 13 N on every pod, th 1.26e+05 cav 1.00 (off) 0.2s
+it   5 beta    1 J 111.5510 vol 0.0449 (dil 0.0539 g +0.329) grey 19.7% ch 0.000 worst thrust 13 N on every pod, th 1.26e+05 cav 1.00 (off) 0.2s
+it   6 beta    1 J 111.5510 vol 0.0449 (dil 0.0539 g +0.332) grey 19.7% ch 0.000 worst thrust 13 N on every pod, th 1.26e+05 cav 1.00 (off) 0.2s
+it   7 beta    1 J 111.5510 vol 0.0449 (dil 0.0539 g +0.332) grey 19.7% ch 0.000 worst thrust 13 N on every pod, th 1.26e+05 cav 1.00 (off) 0.2s
+it   8 beta    1 J 111.5510 vol 0.0449 (dil 0.0539 g +0.332) grey 19.7% ch 0.000 worst thrust 13 N on every pod, th 1.26e+05 cav 1.00 (off) 0.2s
+it   9 beta    1 J 111.5510 vol 0.0449 (dil 0.0539 g +0.332) grey 19.7% ch 0.000 worst thrust 13 N on every pod, th 1.26e+05 cav 1.00 (off) 0.2s
+it  10 beta    1 J 111.5510 vol 0.0449 (dil 0.0539 g +0.332) grey 19.7% ch 0.000 worst thrust 13 N on every pod, th 1.26e+05 cav 1.00 (off) 0.2s
+it  11 beta    1 J 111.5510 vol 0.0449 (dil 0.0539 g +0.333) grey 19.7% ch 0.000 worst thrust 13 N on every pod, th 1.26e+05 cav 1.00 (off) 0.2s
+it  12 beta    1 J 111.5510 vol 0.0449 (dil 0.0539 g +0.333) grey 19.7% ch 0.000 worst thrust 13 N on every pod, th 1.26e+05 cav 1.00 (off) 0.2s
+it  13 beta    1 J 111.5510 vol 0.0449 (dil 0.0539 g +0.333) grey 19.7% ch 0.000 worst thrust 13 N on every pod, th 1.26e+05 cav 1.00 (off) 0.2s
+it  14 beta    1 J 111.5510 vol 0.0449 (dil 0.0539 g +0.333) grey 19.7% ch 0.000 worst thrust 13 N on every pod, th 1.26e+05 cav 1.00 (off) 0.2s
+it  15 beta    1 J 111.5510 vol 0.0449 (dil 0.0539 g +0.333) grey 19.7% ch 0.000 worst thrust 13 N on every pod, th 1.26e+05 cav 1.00 (off) 0.2s
+it  16 beta    1 J 111.5510 vol 0.0449 (dil 0.0539 g +0.335) grey 19.7% ch 0.000 worst thrust 13 N on every pod, th 1.26e+05 cav 1.00 (off) 0.2s
+it  17 beta    1 J 111.5510 vol 0.0449 (dil 0.0539 g +0.335) grey 19.7% ch 0.000 worst thrust 13 N on every pod, th 1.26e+05 cav 1.00 (off) 0.2s
+it  18 beta    1 J 111.5510 vol 0.0449 (dil 0.0539 g +0.335) grey 19.7% ch 0.000 worst thrust 13 N on every pod, th 1.26e+05 cav 1.00 (off) 0.2s
+it  19 beta    1 J 111.5510 vol 0.0449 (dil 0.0539 g +0.335) grey 19.7% ch 0.000 worst thrust 13 N on every pod, th 1.26e+05 cav 1.00 (off) 0.2s
+it  20 beta    1 J 111.5510 vol 0.0449 (dil 0.0539 g +0.335) grey 19.7% ch 0.000 worst thrust 13 N on every pod, th 1.26e+05 cav 1.00 (off) 0.2s
+it  21 beta    1 J 111.5510 vol 0.0449 (dil 0.0539 g +0.335) grey 19.7% ch 0.000 worst thrust 13 N on every pod, th 1.26e+05 cav 1.00 (off) 0.2s
+it  22 beta    1 J 111.5510 vol 0.0449 (dil 0.0539 g +0.335) grey 19.7% ch 0.000 worst thrust 13 N on every pod, th 1.26e+05 cav 1.00 (off) 0.2s
+it  23 beta    1 J 111.5510 vol 0.0449 (dil 0.0539 g +0.335) grey 19.7% ch 0.000 worst thrust 13 N on every pod, th 1.26e+05 cav 1.00 (off) 0.2s
+it  24 beta    1 J 111.5510 vol 0.0449 (dil 0.0539 g +0.335) grey 19.7% ch 0.000 worst thrust 13 N on every pod, th 1.26e+05 cav 1.00 (off) 0.2s
+it  25 beta    1 J 111.5510 vol 0.0449 (dil 0.0539 g +0.335) grey 19.7% ch 0.000 worst thrust 13 N on every pod, th 1.26e+05 cav 1.00 (off) 0.2s
+layout: beta 1 done: eroded design 9 bodies, main 57.9%; drawn bodies outside the main body: 8
+it  26 beta    2 J 111.5510 vol 0.0357 (dil 0.0638 g +0.062) grey 14.5% ch 0.000 worst thrust 13 N on every pod, th 1.26e+05 cav 1.00 (off) 0.2s
+it  27 beta    2 J 111.5510 vol 0.0357 (dil 0.0638 g +0.062) grey 14.5% ch 0.000 worst thrust 13 N on every pod, th 1.26e+05 cav 1.00 (off) 0.2s
+it  28 beta    2 J 111.5510 vol 0.0357 (dil 0.0638 g +0.062) grey 14.5% ch 0.000 worst thrust 13 N on every pod, th 1.26e+05 cav 1.00 (off) 0.2s
+it  29 beta    2 J 111.5510 vol 0.0357 (dil 0.0638 g +0.062) grey 14.5% ch 0.000 worst thrust 13 N on every pod, th 1.26e+05 cav 1.00 (off) 0.2s
+it  30 beta    2 J 111.5510 vol 0.0357 (dil 0.0638 g +0.062) grey 14.5% ch 0.000 worst thrust 13 N on every pod, th 1.26e+05 cav 1.00 (off) 0.2s
+it  31 beta    2 J 111.5510 vol 0.0357 (dil 0.0638 g +0.062) grey 14.5% ch 0.000 worst thrust 13 N on every pod, th 1.26e+05 cav 1.00 (off) 0.2s
+it  32 beta    2 J 111.5510 vol 0.0357 (dil 0.0638 g +0.062) grey 14.5% ch 0.000 worst thrust 13 N on every pod, th 1.26e+05 cav 1.00 (off) 0.2s
+it  33 beta    2 J 111.5510 vol 0.0357 (dil 0.0638 g +0.062) grey 14.5% ch 0.000 worst thrust 13 N on every pod, th 1.26e+05 cav 1.00 (off) 0.2s
+it  34 beta    2 J 111.5510 vol 0.0357 (dil 0.0638 g +0.062) grey 14.5% ch 0.000 worst thrust 13 N on every pod, th 1.26e+05 cav 1.00 (off) 0.2s
+it  35 beta    2 J 111.5510 vol 0.0357 (dil 0.0638 g +0.062) grey 14.5% ch 0.000 worst thrust 13 N on every pod, th 1.26e+05 cav 1.00 (off) 0.2s
+it  36 beta    2 J 111.5510 vol 0.0357 (dil 0.0638 g +0.062) grey 14.5% ch 0.000 worst thrust 13 N on every pod, th 1.26e+05 cav 1.00 (off) 0.2s
+it  37 beta    2 J 111.5510 vol 0.0357 (dil 0.0638 g +0.062) grey 14.5% ch 0.000 worst thrust 13 N on every pod, th 1.26e+05 cav 1.00 (off) 0.2s
+it  38 beta    2 J 111.5510 vol 0.0357 (dil 0.0638 g +0.062) grey 14.5% ch 0.000 worst thrust 13 N on every pod, th 1.26e+05 cav 1.00 (off) 0.2s
+it  39 beta    2 J 111.5510 vol 0.0357 (dil 0.0638 g +0.062) grey 14.5% ch 0.000 worst thrust 13 N on every pod, th 1.26e+05 cav 1.00 (off) 0.2s
+it  40 beta    2 J 111.5510 vol 0.0357 (dil 0.0638 g +0.062) grey 14.5% ch 0.000 worst thrust 13 N on every pod, th 1.26e+05 cav 1.00 (off) 0.2s
+it  41 beta    2 J 111.5510 vol 0.0357 (dil 0.0638 g +0.062) grey 14.5% ch 0.000 worst thrust 13 N on every pod, th 1.26e+05 cav 1.00 (off) 0.2s
+it  42 beta    2 J 111.5510 vol 0.0357 (dil 0.0638 g +0.062) grey 14.5% ch 0.000 worst thrust 13 N on every pod, th 1.26e+05 cav 1.00 (off) 0.2s
+it  43 beta    2 J 111.5510 vol 0.0357 (dil 0.0638 g +0.062) grey 14.5% ch 0.000 worst thrust 13 N on every pod, th 1.26e+05 cav 1.00 (off) 0.2s
+it  44 beta    2 J 111.5510 vol 0.0357 (dil 0.0638 g +0.062) grey 14.5% ch 0.000 worst thrust 13 N on every pod, th 1.26e+05 cav 1.00 (off) 0.2s
+it  45 beta    2 J 111.5510 vol 0.0357 (dil 0.0638 g +0.062) grey 14.5% ch 0.000 worst thrust 13 N on every pod, th 1.26e+05 cav 1.00 (off) 0.2s
+it  46 beta    2 J 111.5510 vol 0.0357 (dil 0.0638 g +0.062) grey 14.5% ch 0.000 worst thrust 13 N on every pod, th 1.26e+05 cav 1.00 (off) 0.2s
+it  47 beta    2 J 111.5510 vol 0.0357 (dil 0.0638 g +0.062) grey 14.5% ch 0.000 worst thrust 13 N on every pod, th 1.26e+05 cav 1.00 (off) 0.2s
+it  48 beta    2 J 111.5510 vol 0.0357 (dil 0.0638 g +0.062) grey 14.5% ch 0.000 worst thrust 13 N on every pod, th 1.26e+05 cav 1.00 (off) 0.2s
+it  49 beta    2 J 111.5510 vol 0.0357 (dil 0.0638 g +0.062) grey 14.5% ch 0.000 worst thrust 13 N on every pod, th 1.26e+05 cav 1.00 (off) 0.2s
+it  50 beta    2 J 111.5510 vol 0.0357 (dil 0.0638 g +0.062) grey 14.5% ch 0.000 worst thrust 13 N on every pod, th 1.26e+05 cav 1.00 (off) 0.2s
+layout: beta 2 done: eroded design 9 bodies, main 57.9%; drawn bodies outside the main body: 8
+it  51 beta    4 J 111.5510 vol 0.0173 (dil 0.0750 g -0.256) grey  4.4% ch 0.100 worst thrust 13 N on every pod, th 1.26e+05 cav 1.00 (off) 0.2s
+it  52 beta    4 J 111.4762 vol 0.0225 (dil 0.1003 g -0.005) grey  5.3% ch 0.100 worst thrust 13 N on every pod, th 1.26e+05 cav 1.00 (off) 0.2s
+it  53 beta    4 J 108.8710 vol 0.0229 (dil 0.0988 g -0.020) grey  6.2% ch 0.100 worst thrust 13 N on every pod, th 1.23e+05 cav 1.00 (off) 0.2s
+it  54 beta    4 J  93.1550 vol 0.0241 (dil 0.0990 g -0.018) grey  6.8% ch 0.100 worst thrust 13 N on every pod, th 1.04e+05 cav 1.00 (off) 0.2s
+it  55 beta    4 J  61.2796 vol 0.0255 (dil 0.0992 g -0.016) grey  7.3% ch 0.100 worst handling 50 N at the middle  6.18e+04 cav 1.00 (off) 0.2s
+it  56 beta    4 J  27.0787 vol 0.0271 (dil 0.0996 g -0.012) grey  7.6% ch 0.100 worst handling 50 N at the middle  2.72e+04 cav 1.00 (off) 0.2s
+it  57 beta    4 J   7.4848 vol 0.0288 (dil 0.0999 g -0.008) grey  7.5% ch 0.100 worst handling 50 N at the middle  7.45e+03 cav 1.00 (off) 0.2s
+it  58 beta    4 J   1.7846 vol 0.0304 (dil 0.1002 g -0.005) grey  7.4% ch 0.100 worst handling 50 N at the middle  1.74e+03 cav 1.92 (off) 0.2s
+it  59 beta    4 J   0.5386 vol 0.0316 (dil 0.1004 g -0.004) grey  7.6% ch 0.100 worst handling 50 N at the middle  502 cav 1.19 (off) 0.2s
+it  60 beta    4 J   0.2278 vol 0.0327 (dil 0.1005 g -0.003) grey  7.6% ch 0.100 worst handling 50 N at the middle  224 cav 1.00 (off) 0.2s
+it  61 beta    4 J   0.1333 vol 0.0336 (dil 0.1006 g -0.002) grey  7.2% ch 0.100 worst handling 50 N at the middle  142 cav 1.14 (off) 0.2s
+it  62 beta    4 J   0.1059 vol 0.0344 (dil 0.1006 g -0.001) grey  7.1% ch 0.100 worst handling 50 N at the middle  117 cav 1.32 (off) 0.2s
+it  63 beta    4 J   0.1008 vol 0.0347 (dil 0.1007 g -0.001) grey  7.2% ch 0.100 worst handling 50 N at the middle  111 cav 1.45 (off) 0.2s
+it  64 beta    4 J   0.0979 vol 0.0349 (dil 0.1007 g -0.000) grey  7.3% ch 0.100 worst handling 50 N at the middle  109 cav 1.56 (off) 0.2s
+it  65 beta    4 J   0.0959 vol 0.0351 (dil 0.1007 g -0.000) grey  7.4% ch 0.100 worst handling 50 N at the middle  107 cav 1.25 (off) 0.2s
+it  66 beta    4 J   0.0944 vol 0.0352 (dil 0.1007 g +0.012) grey  7.2% ch 0.100 worst handling 50 N at the middle  105 cav 1.22 (off) 0.2s
+it  67 beta    4 J   0.1036 vol 0.0341 (dil 0.0994 g -0.001) grey  7.1% ch 0.100 worst handling 50 N at the middle  113 cav 1.25 (off) 0.2s
+it  68 beta    4 J   0.0992 vol 0.0343 (dil 0.0994 g -0.001) grey  6.9% ch 0.100 worst handling 50 N at the middle  109 cav 1.57 (off) 0.2s
+it  69 beta    4 J   0.0977 vol 0.0344 (dil 0.0994 g -0.001) grey  6.8% ch 0.100 worst handling 50 N at the middle  108 cav 1.42 (off) 0.2s
+it  70 beta    4 J   0.0960 vol 0.0345 (dil 0.0994 g -0.001) grey  6.8% ch 0.100 worst handling 50 N at the middle  106 cav 1.24 (off) 0.2s
+it  71 beta    4 J   0.0940 vol 0.0346 (dil 0.0994 g +0.008) grey  6.8% ch 0.100 worst handling 50 N at the middle  103 cav 1.11 (off) 0.2s
+it  72 beta    4 J   0.0962 vol 0.0342 (dil 0.0986 g -0.000) grey  6.8% ch 0.100 worst handling 50 N at the middle  105 cav 0.99 (off) 0.2s
+it  73 beta    4 J   0.0933 vol 0.0344 (dil 0.0986 g -0.001) grey  6.7% ch 0.100 worst handling 50 N at the middle  102 cav 1.05 (off) 0.2s
+it  74 beta    4 J   0.0909 vol 0.0345 (dil 0.0986 g -0.001) grey  6.9% ch 0.100 worst handling 50 N at the middle  99.3 cav 1.26 (off) 0.2s
+it  75 beta    4 J   0.0887 vol 0.0347 (dil 0.0986 g -0.001) grey  6.9% ch 0.100 worst handling 50 N at the middle  96.9 cav 1.23 (off) 0.2s
+layout: stopped (beta_stop) at it 75, beta 4, 15 s
+layout: beta 4 done: eroded design 8 bodies, main 94.9%; drawn bodies outside the main body: 7
+coarse stage done: 75 iterations, 65 s, peak 1.955976 GB
+T3: grid (32, 32, 32) h 1.7 = 32,768 cells; design 8,331 (40.9 cm3), drawn 1,072, void 23,365
+  support default: 46 cells, 155 nodes
+layout: organic finish: drawn bodies kept as 2.5 mm functional skins (4.28 cm3); 0.99 cm3 of drawn volume opened to the design
+layout: min member 6.25 mm (rods), plates 5.68 mm, filter radius 6.44 mm = 3.79 cells, erosion depth 1.71 mm; volfrac 0.056 of 8,532 design cells
+layout: 2 drawn bodies (871 cells), held solid in every realization; eroded filter: masked
+layout: 62 load cases + 6 tie cases (1 bodies tied, 1 held by support 'default') + 0 gate ties + 0 held ties
+layout: 6 tie cases dropped; 1 drawn bodies held to body 2 by the connectivity row instead (limit 20.0 x the all-solid measure)
+layout: reachability OK: every drawn body can be joined by members of 6.25 mm
+fem: grid (32, 32, 32) = 32,768 elements, 34,233 active dofs; backend direct (direct estimate 0.2 GB, budget 11.7 GB)
+audit: memory: estimated peak 1.1 GB (held 0.56, factor 0.19, assembly 0.09, block 0.17, energies 0.07) for 62 cases on 34,233 active dofs (direct), limit 14 GB
+audit: memory: build from the envelope: estimated peak 0.9 GB (held 0.56, gate 0.32, mesh 0.0) for a 49.2 x 49.9 x 45.2 mm part (8 M gate cells at 0.25 mm; held + the larger of gate and mesh, one after the other), limit 14 GB
+cavity: no-sealed-void constraint on 9,429 cells (7,451 free nodes), T0 41.77; 26 fixed-void cells no outside reaches (drawn chamber)
+audit: room_full 0.167 filled solid ('handling 50 N at the middle of T3-RB along its -z [x1, limit 1]'), budget 6% of the room, uniformly thinned ~2.98
+layout: warm start from a (24, 24, 16) grid (h 3.4): mean x 0.055
+connect: 1 drawn bodies must join the hub through material; 9,403 cells, 10,337 free nodes, T0 0.01535
+layout: connectivity 31.80 (limit 20.0); hottest body 1 at 31.80
+memory: peak 1.9 GB after the first iteration (estimate 1.08 GB, limit 14 GB)
+it   1 beta    4 J  10.0000 vol 0.0545 (dil 0.1332 g -0.026) grey 11.7% ch 0.100 worst handling 50 N at node T3 alo 521 cav 1.00 (off) 2.4s
+it   2 beta    4 J   7.7313 vol 0.0566 (dil 0.1353 g -0.010) grey 11.7% ch 0.100 worst handling 50 N at node T3 alo 398 cav 0.96 (off) 3.1s
+it   3 beta    4 J   8.8948 vol 0.0579 (dil 0.1361 g -0.005) grey 11.7% ch 0.100 worst handling 50 N at node T3 alo 464 cav 1.08 (off) 3.4s
+it   4 beta    4 J   8.6677 vol 0.0594 (dil 0.1370 g +0.002) grey 11.7% ch 0.100 worst handling 50 N at node T3 alo 452 cav 0.95 (off) 3.4s
+it   5 beta    4 J   8.9037 vol 0.0601 (dil 0.1365 g -0.002) grey 11.4% ch 0.100 worst handling 50 N at node T3 alo 463 cav 0.96 (off) 2.2s
+layout: built hold from it 5 (beta 4, index 1.45): each of 62 real cases keeps its strength index on the design as built within 1.05 x its own here (at least 0.5 x the worst, 1.30), and its compliance as built and gate-eroded within that of its own
+layout: beta 4 done: eroded design 1 bodies, main 100.0%; drawn bodies outside the main body: 0
+early check: index 1.45 after beta 4 (limit 3.00): the run goes on
+layout: connectivity 19.07 (limit 20.0); hottest body 1 at 19.07
+it   6 beta    8 J 157.3768 vol 0.0453 (dil 0.1363 g -0.189) grey  4.4% ch 0.100 worst handling 50 N at node T3 alo 8.1e+03 hold s 1.005 c 1.050 e 0.985 conn 19.07 cav 0.93 (off) 7.5s
+it   7 beta    8 J  76.1101 vol 0.0552 (dil 0.1627 g -0.032) grey  5.3% ch 0.100 worst handling 50 N at node T3 alo 3.96e+03 hold s 0.673 c 0.946 e 0.898 conn 16.61 cav 0.98 (off) 7.1s
+it   8 beta    8 J  11.7009 vol 0.0576 (dil 0.1630 g -0.030) grey  5.2% ch 0.100 worst handling 50 N at node T3 alo 606 hold s 0.694 c 0.944 e 0.860 conn 15.27 cav 1.00 (off) 7.1s
+it   9 beta    8 J   3.2051 vol 0.0589 (dil 0.1642 g -0.023) grey  5.4% ch 0.100 worst handling 50 N at the middle  149 hold s 0.679 c 0.970 e 0.859 conn 16.14 cav 1.02 (off) 7.5s
+it  10 beta    8 J   2.5656 vol 0.0638 (dil 0.1646 g -0.020) grey  5.4% ch 0.100 worst handling 50 N at the middle  118 hold s 0.674 c 0.929 e 0.801 conn 13.64 cav 0.96 (off) 7.1s
+layout: beta 8 done: eroded design 1 bodies, main 100.0%; drawn bodies outside the main body: 0
+layout: connectivity 11.04 (limit 20.0); hottest body 1 at 11.04
+it  11 beta   16 J   9.5713 vol 0.0637 (dil 0.1554 g +0.137) grey  2.5% ch 0.100 worst handling 50 N at node T3 alo 509 hold s 0.808 c 0.915 e 0.762 conn 11.04 cav 0.92 (off) 7.6s
+it  12 beta   16 J   3.6691 vol 0.0562 (dil 0.1433 g +0.049) grey  2.3% ch 0.100 worst handling 50 N at node T3 alo 173 hold s 0.697 c 0.976 e 0.886 conn 14.65 cav 1.05 (off) 7.6s
+it  13 beta   16 J   3.6501 vol 0.0514 (dil 0.1348 g -0.013) grey  2.2% ch 0.100 worst handling 50 N at node T3 alo 168 hold s 0.729 c 1.038 e 0.944 conn 15.86 cav 0.90 (off) 7.2s
+it  14 beta   16 J   2.7636 vol 0.0522 (dil 0.1349 g -0.012) grey  2.2% ch 0.100 worst handling 50 N at the middle  132 hold s 0.877 c 1.037 e 0.985 conn 16.71 cav 1.05 (off) 7.0s
+it  15 beta   16 J   2.2746 vol 0.0538 (dil 0.1352 g -0.010) grey  2.3% ch 0.100 worst handling 50 N at the middle  112 hold s 0.685 c 1.016 e 0.870 conn 14.76 cav 0.93 (off) 7.1s
+layout: beta 16 done: eroded design 1 bodies, main 100.0%; drawn bodies outside the main body: 0
+layout: connectivity 12.63 (limit 20.0); hottest body 1 at 12.63
+it  16 beta   32 J  33.8818 vol 0.0544 (dil 0.1312 g -0.029) grey  1.2% ch 0.100 worst handling 50 N at node T3 alo 1.79e+03 hold s 0.701 c 1.018 e 0.793 conn 12.63 cav 0.90 (off) 7.5s
+it  17 beta   32 J   2.0465 vol 0.0550 (dil 0.1329 g -0.016) grey  1.0% ch 0.100 worst handling 50 N at the middle  101 hold s 0.706 c 1.037 e 0.843 conn 14.07 cav 1.09 (off) 7.4s
+it  18 beta   32 J   1.7592 vol 0.0567 (dil 0.1338 g -0.010) grey  1.0% ch 0.100 worst handling 50 N at the middle  88.3 hold s 0.684 c 1.030 e 0.781 conn 12.18 cav 1.01 (off) 7.1s
+it  19 beta   32 J   1.6384 vol 0.0576 (dil 0.1341 g -0.008) grey  0.9% ch 0.100 worst handling 50 N at the middle  82.1 hold s 0.640 c 1.030 e 0.768 conn 11.43 cav 0.99 (off) 7.2s
+it  20 beta   32 J   1.5853 vol 0.0583 (dil 0.1345 g -0.004) grey  1.0% ch 0.100 worst handling 50 N at the middle  79.8 hold s 0.691 c 1.045 e 0.757 conn 11.01 cav 0.92 (off) 7.5s
+layout: connectivity 10.43 (limit 20.0); hottest body 1 at 10.43
+it  21 beta   32 J   4.2881 vol 0.0586 (dil 0.1346 g +0.009) grey  1.0% ch 0.100 worst handling 50 N at node T3 alo 228 hold s 0.796 c 1.044 e 0.746 conn 10.43 cav 0.95 (off) 7.7s
+layout: stopped (grey) at it 21, beta 32, 136 s
+layout: beta 32 done: eroded design 1 bodies, main 100.0%; drawn bodies outside the main body: 0
+layout done: 221 s, peak 1.955976 GB
+build: organic surface at pitch 0.283 mm (x6), skins 4.59 cm3, field 7.55 cm3, in env - cuts 6.64 cm3 (layout 6.64, level offset -0.311 mm), fillet 2.5 mm, rims 1.0 mm, mesh 122,544 faces, 31 s
+build: 17 shells, volumes [6623.6, 0.0, 0.0, 0.0, 0.0, 0.0] mm3; dropped specks [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]; sealed cavities filled [0.0, 0.0, 0.0] mm3
+audit: memory: build before the export cleanup: estimated peak 1.2 GB (held 0.52, gate 0.11, mesh 0.68) for a 32.5 x 41.7 x 27.4 mm part (3 M gate cells at 0.25 mm, 122,544 faces; held + the larger of gate and mesh, one after the other), limit 14 GB
+build: export cleanup: 1 speck(s) [0.234] mm3, 0 sliver(s) [] (thick, core mm3) removed, 0.0 mm3 in all; 0 thin wall(s) kept for the gate (over 10.0 mm3 of core, or drawn: 0); 3 s
+build: export: 73,392 -> 73,392 faces, 0 degenerate + 0 folded faces dropped, 3 caps split (0 left), 0 shell(s) dropped [], 1 body(ies), first pass {'degenerate': 668, 'folded': 64, 'caps_split': 110, 'caps_left': 10, 'watertight': True, 'faces': 126612, 'n_dropped_shells': 0, 'dropped_shells': []}, simplified 0.005 mm, watertight
+audit: memory: build before the export cleanup: measured peak 1.08 GB (estimate 1.2 GB)
+audit: memory: build before the solid check: estimated peak 0.7 GB (held 0.55, gate 0.11, mesh 0.0) for a 32.5 x 41.7 x 27.4 mm part (3 M gate cells at 0.25 mm; held + the larger of gate and mesh, one after the other), limit 14 GB
+audit: memory: build before the solid check: measured peak 1.56 GB (estimate 0.66 GB)
+solid check: PASS {"bodies_plain": 1, "specks_plain": 0, "bodies_eroded": 1, "eroded_volumes_mm3": [3555.9], "sealed_voids": [], "inner_shells": [], "necks": [], "drawn_not_in_main": [], "thin_walls": [], "thin_allowed": [], "acute_edges": 0, "ok": true}
+function check: {'skin_mm3': 1910.0, 'skin_missing_mm3': 2.34, 'in_cuts_mm3': 0.0, 'outside_env_mm3': 0.0, 'ok': True}
+strength: worst index 0.85 in 'handling 50 N at the middle of RC-T3 along its +z [x1, limit 1]' at [-277.1, 174.7, 32.3]
+render failed: No module named 'matplotlib'
+RESULT {"name": "T3", "solid_ok": true, "mass_g": 8.48, "worst": 0.85, "function_ok": true, "bodies": 1}
+early check vs final: 1.45 after beta 4 -> 0.85 built (ratio 1.71)
+final field vs built: 0.93 on the layout's field -> 0.85 built (built / field 0.91)
+SUMMARY {"part": "T3", "name": "node T3", "pas": "rq_full26_nd_Bx.cf.L_T1_T2.L_T1_B1.L_B1_T2.L_T7_T0.L_RC_T0.L_RC_T2.L_RC_T3.L_RC_RB", "tag": "a160", "gen_scale": 1.6, "smoke": false, "h": 1.7, "backend": "direct", "caps": {"min_stage": 3, "max_stage": 5, "hold_stage": 6}, "time_limit_s": 17166.0, "gen_cm3": 1.36, "setup_hash": "b167a06f1e7b", "fmm_path": "skfmm", "factor": "pardiso", "print_down_drone": [0.0, 0.0, -1.0], "status": null, "fail": null, "engine_solid_ok": true, "mass_drawn_g": 7.41, "mass_engine_g": 8.48, "worst_topo": 0.85, "worst_topo_case": "handling 50 N at the middle of RC-T3 along its +z [x1, limit 1]", "worst_drawn": 1.202, "worst_drawn_case": "handling 50 N at the middle of RC-T3 along its +z [x1, limit 1]", "total_s": 279, "peak_gb": 1.955976, "peak_rss_gb": 1.64, "iterations": 0, "layout_stop": "grey", "layout_s": 136, "hurried": false, "gate": {"gate": {"ok": true, "line": "/home/runner/work/nox/nox/duet/overseer/topo_runs/T3/rq_full26_nd_Bx.cf.L_T1_T2.L_T1_B1.L_B1_T2.L_T7_T0.L_RC_T0.L_RC_T2.L_RC_T3.L_RC_RB_a160/T3.stl PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [3555.8], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 0, 'ok': True}"}, "wall2": {"ok": true, "line": "/home/runner/work/nox/nox/duet/overseer/topo_runs/T3/rq_full26_nd_Bx.cf.L_T1_T2.L_T1_B1.L_B1_T2.L_T7_T0.L_RC_T0.L_RC_T2.L_RC_T3.L_RC_RB_a160/T3.stl PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [3108.0], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 0, 'ok': True}"}}, "print_extent_mm": [32.5, 41.7, 27.4], "mass_topo_g": 8.01, "accepted": true, "max_worst": 1.0, "rule": "requirement: worst <= 1.0 on the x 1 / limit loads (the fine-grid rate, topo_rate.py, is the final word)"}

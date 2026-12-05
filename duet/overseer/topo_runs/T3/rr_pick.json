@@ -1,16 +1,16 @@
 {
- "variant": "full26_nd",
- "setup": "rq_full26_nd",
- "why": "every case at the check's grid: handling 1.317 / 1.265 (x 1.0 / 1.6) at RC-T3's middle (+z), x 1.0 landing 0.603, x 1.6 the print fails the gate. As T2 on RC-T2: a rod fix on RC-T3, not more growth",
- "caption": "Overseer T3: fails",
+ "variant": "drawn_Bx.cf",
+ "setup": "rq_drawn_Bx.cf",
+ "why": "grown x 1.0 in PCTG-CF on every case: handling 0.853 (RC-T3's middle; drawn in PCTG-CF 1.194), landing 0.363, hit 0.221; gate and 2.0 wall on print and mirror, nothing grown in a field, landing v1 39.6 cm; 6.15 g at 1.28 (drawn 6.24). x 1.6 failed the mirror's gate",
+ "caption": "Overseer T3: passes grown x 1.0, in PCTG-CF",
  "runs": [
   [
-   "rq_full26_nd_a160",
-   "x 1.6 all cases (handling 1.27)"
+   "rq_full26_nd_Bx.cf_a100",
+   "taken: grown x 1.0, PCTG-CF (0.853)"
   ],
   [
-   "rq_full26_nd_a100",
-   "x 1.0 all cases (handling 1.32)"
+   "rq_full26_nd_Bx.cf_a160",
+   "grown x 1.6, PCTG-CF (mirror gate)"
   ]
  ]
 }

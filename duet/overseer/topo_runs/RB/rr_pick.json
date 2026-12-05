@@ -1,16 +1,16 @@
 {
  "variant": "full26",
- "setup": "rq_full26",
- "why": "every case at the check's grid: x 2.5 (2.98 g) handling 1.237 at RC-RB's middle (+z); x 1.6 made no mesh. A rod fix on RC-RB, not more growth",
- "caption": "Overseer RB: fails",
+ "setup": "rq_drawn_Bx.cf",
+ "why": "PCTG-CF: drawn passes every case but fails the 2.0 wall (a 1.1 mm3 island, print and mirror); grown on PCTG-CF died in the engine's early check (nothing yet to rate: fixed); with the ring and spokes 22.5 deep grown x 1.0 3.86 g passes (+39 g drone). On nodes5 (run 47519624293): grown x 1.3 / 2.0 / 2.5 on PCTG-CF, and with RC-RB alone 22.5 deep",
+ "caption": "Overseer RB: fails, on nodes5",
  "runs": [
+  [
+   "rq_full26_Bx.cf.L_T1_T2.L_T1_B1.L_B1_T2.L_T7_T0.L_RC_T0.L_RC_T2.L_RC_T3.L_RC_RB_a100",
+   "grown x 1.0, PCTG-CF, ring and spokes 22.5 (passes)"
+  ],
   [
    "rq_full26_a250",
    "x 2.5 all cases (handling 1.24)"
-  ],
-  [
-   "rq_full26_q160",
-   "x 1.6, 15 cases (handling 1.38)"
   ]
  ]
 }

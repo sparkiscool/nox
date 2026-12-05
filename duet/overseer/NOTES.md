@@ -968,18 +968,18 @@ number: `duet/overseer/topo/node_picks.json`; each node's `duet/overseer/topo_ru
 | CML | drawn | 14.23 | PASS: handling 0.302; every grown run (12.7 g) failed the gate, a loose second body | 687bb146 |
 | T1 | drawn | 6.10 | PASS: handling 0.481; grown (6.05 to 6.13) failed handling 1.33 at RC-T1's middle | 687bb146 |
 | NA | drawn (split) | 5.07 | PASS with Spark's waiver: hit 1.031, handling 0.947, landing 0.409, pull-out 0.454 | 58ae2906 |
-| B1 | none | 13.73 | FAIL (rerun, every case): x 1.6 handling 1.177 at B1-T2's middle, landing 0.899; x 2.5 (17.03) handling 1.030, landing 0.524, mirror gate; on nodes4 | b6edc27d |
+| B1 | drawn, PCTG-CF | 13.73 (PCTG) -> 14.53 (CF) | PASS (nodes4): every case in PCTG-CF (handling was 1.695 in PCTG), landing v1 39.6 cm; grown x 1.0 / 1.6 failed the mirror | c6bad35f |
 | B2 | grown x 2.5, every case | 10.66 -> 12.23 | PASS (rerun): handling 0.679, landing 0.128, hit 0.070, landing v1 37.0 cm; x 1.6 handling 1.657 | 1682be89 |
 | B7 | grown x 1.0, every case | 22.51 -> 22.12 | PASS (rerun): handling 0.594, landing 0.407, 30 cm landing u 0.787 (B7's own 0.755), landing v1 37.1 cm, no thin wall; x 1.6 passes at 23.99 | 356f9245 |
-| T0 | none | 5.25 | FAIL (nodes3, every case): T7-T0 13.5 deep 1.578 drawn, 1.29 grown; 22.5 deep 1.607 / 1.16; a 6 x 4 tube 1.332 but the drone's landing v1 28.7 cm; a middle node 1.047 grown, wall fails; on nodes4 | 4b1dc74d |
-| T2 | none | 4.89 | FAIL (nodes3): worst T1-T2's middle 3.83 across the layers; RC-T2 22.5 deep at both ends 1.504 drawn; a 6 x 4 tube 5.52; grown made no mesh (the tube's x 1.6 1.13, landing 0.51); on nodes4 | 82c58a3e |
-| T3 | none | 5.90 | FAIL (rerun, every case): handling 1.317 / 1.265 (x 1.0 / 1.6) at RC-T3's middle; x 1.6 print gate; on nodes4 | 402cd4d2 |
-| RB | none | 2.51 | FAIL (rerun, every case): x 2.5 (2.98) handling 1.237 at RC-RB's middle; x 1.6 made no mesh; on nodes4 | 91821393 |
+| T0 | none | 5.25 | FAIL: PCTG-CF drawn 1.011 (T7-T0, in-layer), grown x 1.0 0.883 with a 1.1 mm3 wall island and the mirror's gate, x 1.6 1.162; CF with T7-T0 22.5 deep drawn 0.978; nodes3 no rod fix in PCTG; on nodes5 | 50363755 |
+| T2 | none | 4.89 | FAIL: PCTG-CF drawn 2.115 (T1-T2, across); CF with the spokes 22.5 deep drawn 0.832 (+26.6 g drone); CF z-up 1.057; grown x 1.0 1.014, gate; on nodes5 | 898f0da4 |
+| T3 | grown x 1.0, PCTG-CF | 6.24 -> 6.15 (CF) | PASS (nodes4): handling 0.853 at RC-T3's middle, landing 0.363, hit 0.221, landing v1 39.6 cm; drawn in CF 1.194 | fc0e9a53 |
+| RB | none | 2.51 | FAIL: PCTG-CF drawn passes every case but the 2.0 wall (1.1 mm3 island); grown on CF died in the engine's early check (fixed); CF with ring and spokes 22.5 grown x 1.0 passes (+39 g drone); on nodes5 | 7c13fe59 |
 | S0 | drawn (split), its NA / B0 sockets 22.5 deep | 4.04 -> 5.82 | PASS (nodes3): handling 0.850 at NA-S0's middle, hit 0.512, landing 0.263, landing v1 37.0 cm; +3.5 g on the drone | cdfac9a2 |
-| RC | none (the parts worker's until 5 Dec) | - | FAIL: handling 1.536 at RC-T2's middle (+z); their grown x 1.3 (pass5_g130) 1.797, print gate 3 bodies; on nodes4 | 9e306ee7 |
+| RC | none (the parts worker's until 5 Dec) | 20.11 | FAIL: PCTG-CF drawn 2.085 at RC-T0 / RC-T7's middle -z (across), 1.74 to 2.09 on every nodes4 variant; grown: no design cells (no room joined to sock RC-CTF); parts worker's x 1.3 1.797; on nodes5 | c6bad35f |
 
 Every pick also passes the solid gate and the 2.0 wall on its print file and its mirror (the drawn ones checked on their setups'
-`orig.stl`, M). Twins follow: B6 = B0, CMR = CML, T6 = T1, B4 = B2, S6 = S0. 8 of the 14 (13 and RC) pass after nodes3.
+`orig.stl`, M). Twins follow: B6 = B0, CMR = CML, T6 = T1, B4 = B2, S6 = S0, B5 = B1, T4 = T3. 8 of the 14 (13 and RC) passed after nodes3, 10 after nodes4.
 
 **Why the runs failed, and the setup change.** The failing handling cases sit at a long rod's middle (RC-T1, RC-T3, RC-RB, B2-T3,
 T1-B1). Two gaps between the run and its check: (1) the run sees only each family's governing cases picked on the drawn node, and
@@ -1016,6 +1016,26 @@ only for a cage node whose row says pctg_cf, `topo_prep.py`) and the governing r
 T1-T2, T1-B1, B1-T2, T7-T0; the spokes RC-T0, RC-T2, RC-T3, RC-RB). 14 drawn variants rate every node and run the assembled landing
 on the six; grown x 1.0 / 1.6 on PCTG-CF and on PCTG-CF with every L rod, every case. A pick with PCTG-CF, a print direction or an
 L rod changes the frame (`NODE_MAT`, `PRINT_DOWN`, `MSEC` in v2), which a48e rebuilds.
+
+**nodes4's result: PCTG-CF on the failing nodes, in v2.** Every job ran (38 of 38). PCTG-CF is the shared fix: on Bx.cf B1 and RB
+pass every case as drawn, T3 passes grown x 1.0, T0 reads 1.011 drawn, T2 2.115, RC 2.085. The print direction did not beat z-down
+for T0 and RC on the whole (each direction helps one socket and hurts another: y-down T2 1.53 but T0 2.03; RC's best y-down 1.74),
+and in PCTG it was worse than PCTG-CF everywhere (x-down T0 5.44). The 22.5 rods helped only with PCTG-CF: the ring took T0 to 0.978
+and broke T1 (2.39), the spokes took T2 to 0.832 and T3 through but cost the drone +26.6 g, both +39.0 g. So `v2.py` ROW29 now holds
+`NODE_MAT` (DEFAULT): T0 / T7, T2 / T5, T3 / T4, B1 / B5, RB and RC in PCTG-CF, the configuration nodes4 rated (the drone +4.8 g, M;
+landing v1 37.0 -> 39.6 cm, stiffer nodes; NA's hit 1.033 and the L2's field 6.93 % unchanged; the other nodes' drawn ratings
+within 0.6 %, so B2, B3 and B7's grown picks hold). a48e's rebuild takes it; `topo_prep.py` gives a node marked pctg_cf the topo
+material `PCTG-CF`. No print direction and no rod change is picked. Picks: B1 drawn in PCTG-CF 14.53 g (1.28 g/cm3; the gate and 2.0
+wall pass on print and mirror, checked here), T3 grown x 1.0 6.15 g. RB's drawn mesh fails the 2.0 wall (a 1.1 mm3 island), so it is
+not taken. 10 of the 14 pass.
+
+**nodes5 (GitHub run 47519624293, 5 Dec, 27 jobs, `duet/gh_runs/overseer_nodes5.json`), on the PCTG-CF frame.** What each still
+needs: T0 a grown body without the wall island (grown x 0.8 / 1.2 / 1.3), or T7-T0 22.5 deep (`L_T7_T0`, drawn and grown); T2 more
+body (grown x 0.8 / 1.2 / 1.3) or RC-T2 alone 22.5 deep (`L_RC_T2`, drawn and grown); RB a grown body (x 1.3 / 2.0 / 2.5; the
+engine's early check no longer stops a run with nothing yet to rate, `duet/topo/run.py`) or RC-RB 22.5 deep; RC room: its full26
+room had no cell joined to its support, so RC runs on a hull room (`node_room` `full26_hull`, `full26_hull10`), also printed y-down
+(`p_RC_yp`), and drawn with its eight spokes as 6 x 4 tubes (`U_RC_T*`). The three rods together (`combo`) are rated as one frame.
+If RC still fails, the hub needs a system change (a48e): shorter spokes (a ring between RC and the top ring) or the spokes as tubes.
 
 ## Electronics layout and fit coupons (Spark 4 Dec)
 
