@@ -34,6 +34,7 @@ def main():
     ap.add_argument("part")
     ap.add_argument("--pass", dest="pas", default="pass1")
     ap.add_argument("--smoke", action="store_true")
+    ap.add_argument("--smoke-it", type=int, default=2, help="the smoke's iterations a stage (the skin room's smokes, 5 Dec: 3)")
     ap.add_argument("--h", type=float)
     ap.add_argument("--gen", type=float, help="generated volume, cm3 (default the drawn part less its interfaces, >= a share of the room)")
     ap.add_argument("--time-limit", type=float, default=2 * 3600)
@@ -71,7 +72,7 @@ def main():
         base.update(PASS_CAPS); base.update(PART_CAPS.get(a.part, {}))
     sets = dict(base, **parse_sets(a.set))
     if a.smoke:
-        sets = dict(sets, **dict(min_stage=2, max_stage=2, hold_stage=2, early_beta=0))
+        sets = dict(sets, **dict(min_stage=a.smoke_it, max_stage=a.smoke_it, hold_stage=a.smoke_it, early_beta=0))
     s = Settings(time_limit_s=a.time_limit, **sets)
     try:
         import pypardiso  # noqa: F401

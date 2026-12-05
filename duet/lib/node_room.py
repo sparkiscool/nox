@@ -44,8 +44,17 @@ SOCK_K = {}           # the Overseer: {other node: k}, that socket k of its dept
                       # no cut list change); only where the frame model's bond and bearing still pass (node_landing.py's scan)
 BOND_K = {}           # the Overseer: {other node: k}, the lining fixed only over k of that socket's depth from its floor (the bonded
                       # length); the bore stays full depth and its wall past the bonded length is room; the rod's loads act there
+SKIN = 0.0            # the skin room (Spark 5 Dec), off at 0: the fixed skin's thickness round each bore and under the seat
+SKIN_TAU = 6.0        # MPa, the glue's average shear: the landing model's pick (duet/tests/landing_model.py CAP_V2, J-B Weld in a
+                      # printed socket, E); research rule 26 designs at 4 (duet/research/materials_and_joints.md, E)
+SKIN_SF = 1.1         # the topology's safety factor on its crash class, which every landing and crash case here is
+                      # (duet/topo/material.py SAFETY["crash"]); set from there in install()
+SKIN_FLOOR_D = 3.0    # the bond floor, 3 d (duet/overseer/design.py: "3 d (18 mm), the research's bond floor"; E)
+SKIN_BEND = 0.0       # off at 0; else the mouth pressure (MPa) the skin's length must keep the end moment under, p = 6 M / (d L^2)
+                      # (research rule 24: 20 MPa at the system's crash moment, E)
 VARIANT = "base"
 _LIN = []             # this process's bore linings (kept out of the "each other fixed body with the hub" hulls)
+_FULL = {}            # id(a skin-room face) -> the face as drawn: its hull with the hub stays in the room
 _FIELDS = []          # this process's sensor fields as the setup keeps them out: (name, manifold), for the field check
 _NAMES = []           # the Scout's field names, in the order its main() makes the cones
 
@@ -76,21 +85,33 @@ VARIANTS = dict(
     # (duet/overseer/topo/rodroom/landing_sockets_B1.json, F)
     o_short=dict(lining_mm=2.6, sock_k={"T1": 0.5, "B2": 0.667, "CS+": 0.667}),
     o_bond=dict(lining_mm=2.6, bond_k={"T1": 0.5, "B2": 0.667, "CS+": 0.667}),
+    # the skin room (Spark 5 Dec, via the coordinator: "It looks like the full tube for the rid is till there I thought we are not
+    # using base geometrical shapes to grow from"; supersedes the full linings above). Fixed only: (a) each bore's contact surface
+    # with a SKIN skin over the bonded length the rod needs from its floor, L = max(SF x the socket's worst axial pull over every
+    # landing and crash case / (tau pi d), the bond floor 3 d), at most the socket's depth; (b) the seat's contact face with a SKIN
+    # skin (the dish's floor and its 45 deg wall, the land, the washer ring); (c) the inserts' bosses at the hard rule's minimum
+    # (3.0 round each pilot). The bore stays cut full depth (the rod seats as before); the rest of each tube, the pedestal and the
+    # hub are room; the rod's force and end moment act on the skin (the couple across its own thirds, so the moment is kept)
+    skin=dict(skin_mm=2.0),
+    skin26=dict(skin_mm=2.6),                           # the same at 2.6 (the Scout's WALL_MIN, lin26's wall-check fix)
+    skin_b=dict(skin_mm=2.0, skin_bend_MPa=20.0),       # the same, the skin also long enough for the end moment (rule 24's 20 MPa)
 )
 
 
 def params():
     return dict(variant=VARIANT, lining_mm=LINING, tear_scout_mm=TEAR_SCOUT, tear_overseer_mm=TEAR_OS, grow_mm=GROW, hub_frac=HUB_FRAC,
                 hub_min_mm=HUB_MIN, neigh_deg=NEIGH_DEG, webs=WEBS, full_hull=FULL_HULL, sleeve_mm=SLEEVE, sock_k=SOCK_K,
-                bond_k=BOND_K)
+                bond_k=BOND_K, skin_mm=SKIN, skin_tau_MPa=SKIN_TAU, skin_sf=SKIN_SF, skin_floor_d=SKIN_FLOOR_D, skin_bend_MPa=SKIN_BEND)
 
 
 def set_variant(name, **over):
     """set this process's room numbers to one entry of VARIANTS (over the DEFAULTs), with any overrides"""
-    global LINING, GROW, HUB_FRAC, HUB_MIN, NEIGH_DEG, WEBS, FULL_HULL, SLEEVE, VARIANT, SOCK_K, BOND_K
+    global LINING, GROW, HUB_FRAC, HUB_MIN, NEIGH_DEG, WEBS, FULL_HULL, SLEEVE, VARIANT, SOCK_K, BOND_K, SKIN, SKIN_TAU, SKIN_FLOOR_D, SKIN_BEND
     kw = dict(VARIANTS.get(name, {}), **over)
     SOCK_K = dict(kw.get("sock_k") or {}); BOND_K = dict(kw.get("bond_k") or {})
-    LINING = float(kw.get("lining_mm", 2.0)); GROW = float(kw.get("grow_mm", 6.0)); HUB_FRAC = float(kw.get("hub_frac", 0.65))
+    SKIN = float(kw.get("skin_mm", 0.0)); SKIN_TAU = float(kw.get("skin_tau_MPa", 6.0)); SKIN_FLOOR_D = float(kw.get("skin_floor_d", 3.0))
+    SKIN_BEND = float(kw.get("skin_bend_MPa", 0.0))
+    LINING = float(kw.get("lining_mm", SKIN or 2.0)); GROW = float(kw.get("grow_mm", 6.0)); HUB_FRAC = float(kw.get("hub_frac", 0.65))
     HUB_MIN = float(kw.get("hub_min_mm", 9.0)); NEIGH_DEG = float(kw.get("neigh_deg", 120.0)); WEBS = bool(kw.get("webs", True))
     FULL_HULL = bool(kw.get("full_hull", False)); SLEEVE = float(kw.get("sleeve_mm", 0.0)); VARIANT = name
     return params()
@@ -131,6 +152,76 @@ def l2_angle(A, p):
     ax = np.array([math.cos(t), 0.0, -math.sin(t)])
     d = np.asarray(p, float) - (np.asarray(L2["base"], float) + L2_OPT_H * ax)
     return float(np.degrees(np.arccos(np.clip(d @ ax / np.linalg.norm(d), -1, 1))))
+
+
+def _dish_skin(G, rf, zf, zt):
+    """the space within SKIN of a dish (local frame: its floor at zf out to r rf, then 45 deg up and out) up to zt: the floor's
+    plane and the wall's cone each moved SKIN out (their corner left sharp, so a hair over SKIN there)"""
+    s = SKIN * math.sqrt(2.0)
+    return G.cyl([0, 0, zf - SKIN], [0, 0, zt], rf + s - SKIN, rf + s + (zt - zf), seg=72)
+
+
+def skin_sockets(S, G):
+    """the skin room's sockets (write time, once every candidate case has been seen): each bore lining cut back to the bonded length
+    the rod needs from the socket's floor, L = min(depth, max(SKIN_SF x worst pull / (SKIN_TAU pi d), SKIN_FLOOR_D x d, and with
+    SKIN_BEND the length that keeps the worst end moment's mouth pressure 6 M / (d L^2) under it)), its load
+    regions moved onto that length and the end moment's couple scaled by depth / L (the same moment over the shorter arm). The
+    lining's freed wall inside a sensor field is kept out. Returns one row a socket"""
+    socks = list(S.socks.values()) if isinstance(S.socks, dict) else list(S.socks)
+    pulls = S.__dict__.get("_rr_pull", {})
+    rows, scale = [], {}
+    for q in socks:
+        u = np.asarray(q["u"], float); u = u / np.linalg.norm(u)
+        if "a0" in q:                                               # the Overseer
+            a0 = np.asarray(q["a0"], float); br = float(q["R"]); tear = TEAR_OS if q.get("horiz") else 0.0; db = 2 * float(q["R0"])
+            floor_back = SKIN
+        else:                                                       # the Scout
+            a0 = np.asarray(q["c"], float) + u * q["stop"]; br = q["bore_cut"] / 2.0; tear = TEAR_SCOUT; db = q["bore_cut"]
+            floor_back = min(SKIN, float(q["stop"]))
+        d = 6.0 if db > 4.5 else 3.0                                # the rod: 3 mm rod or 6 x 4 tube (the only two carbon sizes)
+        depth = float(q["depth"])
+        pull, push, mom = pulls.get(q["nm"], (0.0, 0.0, 0.0))
+        Lp = SKIN_SF * max(pull, 0.0) / (SKIN_TAU * math.pi * d)
+        Lf = SKIN_FLOOR_D * d
+        Lb = math.sqrt(6.0 * mom / (d * (SKIN_BEND or 20.0))) if mom > 0 else 0.0
+        L = min(depth, max(Lp, Lf, Lb if SKIN_BEND > 0 else 0.0))
+        old = q.get("_rr_lin_obj")
+        new = G.cyl(a0 - u * floor_back, a0 + u * L, br + SKIN + tear, seg=40)
+        if getattr(S, "_rr_orig", None) is not None:
+            new = S._rr_orig ^ new
+        if old is not None:
+            for lst in (S.drawn, S.__dict__.setdefault("_rr_lin", [])):
+                for i, x in enumerate(lst):
+                    if x is old:
+                        lst[i] = new
+            freed = old - new
+            for fn, f in _FIELDS:
+                g = freed ^ f
+                if not g.is_empty() and g.volume() > 1e-3:
+                    S.keep.append(g)
+        _LIN.append(new); q["_rr_lin_obj"] = new
+        rr = br + 1.0; L3 = L / 3.0; top = a0 + u * L
+        S.region(q["nm"], G.cyl(a0 - u * 0.6, top, rr, seg=40))
+        S.region(q["nm"] + ":mouth", G.cyl(top - u * L3, top, rr, seg=40))
+        S.region(q["nm"] + ":floor", G.cyl(a0 - u * 0.6, a0 + u * L3, rr, seg=40))
+        scale[q["nm"]] = depth / L
+        q["skin_mm"] = round(L, 2)
+        rows.append(dict(socket=q["nm"], rod_d_mm=d, depth_mm=round(depth, 2), pull_N=round(pull, 1), push_N=round(push, 1),
+                         moment_Nmm=round(mom, 1), L_pull_mm=round(Lp, 2), L_floor_mm=round(Lf, 2), L_skin_mm=round(L, 2),
+                         L_bend20_mm=round(Lb, 2), freed_mm3=round(float((old - new).volume()), 1) if old is not None else None))
+    for cs in S.cases:
+        ps = []
+        for nm, Fv in cs["pieces"]:
+            base, _, tag = str(nm).partition(":")
+            if tag in ("mouth", "floor") and base in scale:
+                Fv = (np.asarray(Fv, float) * scale[base]).tolist()
+            ps.append((nm, Fv))
+        cs["pieces"] = ps
+    S.notes.append("skin room: each bore's lining only over L = max(SF x worst pull / (tau pi d), 3 d) from its floor (SF "
+                   f"{SKIN_SF:g}, tau {SKIN_TAU:g} MPa, E), {SKIN:g} thick; the rest of each tube is room; the rod's force and end "
+                   "moment act on that length: " + ", ".join(f"{r['socket'].split()[-1]} {r['L_skin_mm']:g} of {r['depth_mm']:g}"
+                                                             for r in rows))
+    return rows
 
 
 def _U(ms):
@@ -183,7 +274,7 @@ def room(G, c, socks, drawn, linings=()):
             u = np.asarray(q["u"], float) / np.linalg.norm(q["u"]); m_ = np.asarray(q["c"], float) + u * (q["stop"] + q["depth"])
             parts.append(G.cyl(m_ - u * 0.5, m_ + u * SLEEVE, q.get("rl_lin", q["ro"]) + 3.0, seg=32))
     lin_ids = {id(x) for x in list(linings) + _LIN}
-    parts += [G.hull([d, hub]) for d in drawn if id(d) not in lin_ids and not d.is_empty()]
+    parts += [G.hull([_FULL.get(id(d), d), hub]) for d in drawn if id(d) not in lin_ids and not d.is_empty()]
     return _U(parts)
 
 
@@ -197,10 +288,86 @@ def install(mod, drone):
             kw = json.loads(v); set_variant(kw.pop("variant", "custom"), **kw)
         else:
             set_variant(v)
-    del _LIN[:]; del _FIELDS[:]
+    del _LIN[:]; del _FIELDS[:]; _FULL.clear()
     _NAMES[:] = ["camera field (30 deg)", "flow field (20 deg)"] if drone == "scout" else []
     Setup = mod.Setup
     TP = __import__("duet.scout.topo_prep", fromlist=["Setup"])
+    global SKIN_SF
+    try:
+        from duet.topo.material import SAFETY
+        SKIN_SF = float(SAFETY["crash"])
+    except Exception:                                              # noqa: BLE001
+        pass
+
+    if not getattr(Setup.socket_load, "_rr", False):
+        orig_sl = Setup.socket_load
+
+        def socket_load(self, s, Fv, Mv):
+            """the module's socket load, and for the skin room each socket's worst axial pull (the rod's end force on the node
+            along the socket's outward axis: tension in the member) and end moment over every candidate case"""
+            u = np.asarray(s["u"], float); u = u / np.linalg.norm(u)
+            Fv_ = np.asarray(Fv, float); Mv_ = np.asarray(Mv, float)
+            p = float(Fv_ @ u); m = float(np.linalg.norm(Mv_ - u * (Mv_ @ u)))
+            d = self.__dict__.setdefault("_rr_pull", {})
+            cur = d.get(s["nm"], (0.0, 0.0, 0.0))
+            d[s["nm"]] = (max(cur[0], p), min(cur[1], p), max(cur[2], m))
+            return orig_sl(self, s, Fv, Mv)
+        socket_load._rr = True
+        Setup.socket_load = socket_load
+
+    def face_skin_scout(orig_face):
+        def face_interface(S, G_, DS, D, n):
+            """the Scout's raised face; in the skin room only its contact face is fixed: the face less everything over SKIN from the
+            dish (its floor and 45 deg wall: the land and the washer ring stay), and the insert's boss (pilot + 3.0, 3.0 under)"""
+            n0 = len(S.drawn)
+            r = orig_face(S, G_, DS, D, n)
+            if SKIN > 0 and len(S.drawn) == n0 + 1:
+                FC, sp = DS.FC, DS.FACE_SPEC
+                c = np.asarray(D.nodes[n]["p"], float); u = DS.cap_dir(n, c)
+                zf = float(D.extra["faces"][n]["z_f"]); dd = FC.dims(sp)
+                T4 = np.eye(4); T4[:3, :3] = G._rot_z_to(u); T4[:3, 3] = c
+                full = S.drawn[-1]
+                skin = full ^ _U([_dish_skin(G, dd["R_FLOOR"], zf, zf + dd["RISE"] + 3.0).transform(T4[:3, :]),
+                                  G.cyl([0, 0, zf - dd["PILOT_L"] - dd["BOSS"]], [0, 0, zf + 0.01], dd["PILOT_D"] / 2 + dd["BOSS"],
+                                        seg=48).transform(T4[:3, :])])
+                S.drawn[-1] = skin; _FULL[id(skin)] = full
+                S.notes.append(f"skin room: the face fixed only within {SKIN:g} of the dish (floor, 45 deg wall, land, washer ring) and "
+                               f"the insert's boss (pilot + 3.0); {float(full.volume()) - float(skin.volume()):.0f} mm3 of the pedestal "
+                               f"is room")
+            return r
+        face_interface._rr = True
+        return face_interface
+
+    def face_skin_os(orig_face):
+        def face_interface(S, D, n, q, orig):
+            """the Overseer's face; in the skin room only its contact face is fixed: the face less everything over SKIN from the
+            dish, and each insert's boss at the minimum (pilot + boss_wall 3.0 round, SKIN under the pilot, the node's material)"""
+            n0 = len(S.drawn)
+            r = orig_face(S, D, n, q, orig)
+            if SKIN > 0 and len(S.drawn) == n0 + 1:
+                from duet.overseer import v2 as V2
+                f = q["face"]; zf, zb = float(f["z_f"]), float(f["z_b"])
+                v = np.asarray(q["v"], float); c = np.asarray(D.nodes[n]["p"], float); A = G._affine(G._rot_z_to(v), c)
+                rb = V2.FACE["pilot_d"] / 2 + V2.FACE["boss_wall"]
+                full = S.drawn[-1]
+                boss = [G.cyl([x, y, zf - V2.FACE["pilot_l"] - SKIN], [x, y, zf + 0.5], rb, seg=40) for x, y in f["inserts_local"]]
+                skin = _U([full ^ _dish_skin(G, V2.FACE["r_floor"], zf, max(zb, zf) + 3.0).transform(A),
+                           orig ^ _U(boss).transform(A)])
+                S.drawn[-1] = skin; _FULL[id(skin)] = full
+                S.notes.append(f"skin room: the face fixed only within {SKIN:g} of the dish (floor, 45 deg wall, land) and the inserts' "
+                               f"bosses (pilot + {V2.FACE['boss_wall']:g}); {float(full.volume()) - float(skin.volume()):.0f} mm3 of the "
+                               f"pedestal is room")
+            return r
+        face_interface._rr = True
+        return face_interface
+
+    if hasattr(mod, "face_interface") and not getattr(mod.face_interface, "_rr", False):
+        if drone == "scout":
+            mod.face_interface = face_skin_scout(mod.face_interface)
+            if mod is not TP and not getattr(TP.face_interface, "_rr", False):
+                TP.face_interface = face_skin_scout(TP.face_interface)
+        else:
+            mod.face_interface = face_skin_os(mod.face_interface)
 
     if not getattr(Setup, "_rr_installed", False):
         orig_collar = Setup.collar
@@ -214,7 +381,7 @@ def install(mod, drone):
             lin = G.cyl(a, m_, rl, seg=40)
             self.drawn[-1] = lin                                      # (the module's collar appends its collar last)
             self.__dict__.setdefault("_rr_lin", []).append(lin); _LIN.append(lin)
-            s["rl_lin"] = rl
+            s["rl_lin"] = rl; s["_rr_lin_obj"] = lin
             if SLEEVE > 0:
                 s["mouth"] = G.cyl(m_ + uu * SLEEVE, m_ + uu * 40.0, s["ro"] + 2.0, seg=40)
             return s
@@ -256,10 +423,11 @@ def install(mod, drone):
                 cyl = G.cyl(q["a0"] - u * LINING, top, rl, seg=40)
                 S.drawn[n0 + k] = orig ^ cyl
                 S.__dict__.setdefault("_rr_lin", []).append(S.drawn[n0 + k]); _LIN.append(S.drawn[n0 + k])
-                q["rl_lin"] = rl
+                q["rl_lin"] = rl; q["_rr_lin_obj"] = S.drawn[n0 + k]
                 if SLEEVE > 0:
                     a1 = np.asarray(q["a1"], float)
                     q["mouth"] = G.cyl(a1 + u * SLEEVE, a1 + u * 40.0, q["ro"] + 2.0, seg=40)
+            S._rr_orig = orig
         socket_interfaces._rr = True
         mod.socket_interfaces = socket_interfaces
 
@@ -328,6 +496,7 @@ def install(mod, drone):
     def write(S, outdir, *a, **k):
         """the module's write, with the rod room's own numbers in setup.json: the fixed bodies (linings and the rest), the room,
         and the face / seat / boss material inside the cuts (must read 0)"""
+        skin = skin_sockets(S, G) if SKIN > 0 and getattr(S, "socks", None) else None
         D = _U(S.drawn); B = _U(S.bores); C = _U(S.bores + S.keep)
         lin = _U(getattr(S, "_rr_lin", []))
         lin_net = lin - C
@@ -342,7 +511,8 @@ def install(mod, drone):
         js["rod_room"] = dict(params(), drone=drone, fixed_mm3=round(fixed, 1), lining_mm3=round(float(lin_net.volume()), 1),
                               rest_fixed_mm3=round(float((rest - C).volume()), 1), rest_in_cuts_mm3=round(rest_in_cuts, 2),
                               rest_in_bores_mm3=round(rest_in_bores, 2), room_mm3=round(room_v, 1),
-                              room_share=round(room_v / max(room_v + fixed, 1e-9), 3), sockets=len(getattr(S, "socks", {}) or {}))
+                              room_share=round(room_v / max(room_v + fixed, 1e-9), 3), sockets=len(getattr(S, "socks", {}) or {}),
+                              skin=skin)
         import os
         json.dump(js, open(os.path.join(outdir, "setup.json"), "w"), indent=1)
         # the field check (Spark 4 Dec): no room, and so no grown material, in any sensor field; the fixed bodies in a field are
