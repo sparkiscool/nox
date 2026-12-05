@@ -580,6 +580,22 @@ dropped. Cases (`duet/overseer/req_loads.py`, F):
   node worker's handling (the drone held at its core, the hand only on the part's own nodes; here the feet hold it and a hand
   anywhere loads every part it reaches).
 
+#### pass5 setups and the drawn parts on them (F, `duet/overseer/topo_rates/<part>/pass5_drawn.json`)
+
+Setups `duet/overseer/topo/pass5/` (topo_prep --req --plates --slide-first, body room 8 grown 3; core 8, 8; RC 4, 3; plate 3, 2;
+grids core 2.5 (its pieces 2.0, cut at x -15), head 2.0, RC 1.5, pods 1.8, plate 1.0, the rest as before). The rating
+(`topo_rate.py`, h 1.0, direct solves under 2.4 GB, E) leaves out the cells touching a loaded or fixed node, as the engine does;
+the motor plate is 91 % interface (no cell left), so it is rated with its loaded regions in and its supports out (DEFAULT).
+
+| Part | landing (<= 0.5) | hit (<= 1.0) | handling (<= 1.0) | thrust (<= 0.5) | drawn |
+|---|---|---|---|---|---|
+| motor plate 1 (x4) | 0.032 | 0.007 | - | 0.029 | PASS |
+| motor pod 2 (x2) | 0.411 | 0.327 | 0.912 | 0.168 | PASS |
+| motor pod 1 (x2) | 0.608 (tilt30 az0) | 0.155 | 0.181 | 0.122 | FAIL |
+| pack rear stop | 1.61 (tilt30 az180) | 1.72 (-x) | - | - | FAIL |
+| node CMB | 0.915 (tilt15 az0) | 0.207 | 1.17 | - | FAIL |
+| node RC | 0.697 | 0.19 | 2.61 (mid RC-T2 along +z) | - | FAIL |
+
 #### The carrier's system pass (5 Dec, after three failed setups; DEFAULT)
 
 The three carrier setups failed on where the pack's load went in, not on room: the pack's whole inertia on a box skin round it
