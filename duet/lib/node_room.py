@@ -59,6 +59,9 @@ SKIN_SF = 1.1         # the topology's safety factor on its crash class, which e
 SKIN_FLOOR_D = 3.0    # the bond floor, 3 d (duet/overseer/design.py: "3 d (18 mm), the research's bond floor"; E)
 SKIN_BEND = 0.0       # off at 0; else the mouth pressure (MPa) the skin's length must keep the end moment under, p = 6 M / (d L^2)
                       # (research rule 24: 20 MPa at the system's crash moment, E)
+L2_SHADOW = -1.0      # off below 0; else the L2 field's shadow is room (the coordinator, 5 Dec, DEFAULT: NA / S0 sit wholly in the
+                      # L2's field): the field cells behind a solid that stays (the node's socket skins with their rods, the carbon
+                      # members) as seen from the L2's optical centre; each caster shrunk this much (mm) for the grid's cells
 SKIN_FACE = True      # the skin room skins the seat's face; False keeps the face as each drone's setup draws it (the coordinator, 5 Dec:
                       # bumper nodes keep their faces drawn until the TPU bumper pick lands)
 VARIANT = "base"
@@ -125,6 +128,11 @@ VARIANTS = dict(
     full26_b7x=dict(skin_mm=2.6, skin_bend_MPa=20.0, skin_face=False, skin_floor_d=100.0, print_down={"B7": [1.0, 0.0, 0.0]}),
     # the top ring bare (Spark 5 Dec: "we don't need bumpers on the none bottom nodes"): built with NO_DOME, the seat area as room
     full26_nd=dict(skin_mm=2.6, skin_bend_MPa=20.0, skin_face=False, skin_floor_d=100.0, seat_room="/tmp/rr_overseer_domed"),  # the domed build's T meshes, copied aside
+    # NA and S0 / S1 (the coordinator, 5 Dec, DEFAULT): wholly inside the L2's 93 deg field, so full26 leaves them no room. Their
+    # room is the field's shadow only: the cells a ray from the L2's optical centre reaches only through a solid that stays
+    # (l2_shadow below), so growth there blocks nothing more; room outside the field as full26. Not taken: NA moved out of the
+    # field (a layout change through the nose), growth anywhere in the field (Spark's field rule)
+    full26_l2s=dict(skin_mm=2.6, skin_bend_MPa=20.0, skin_face=False, skin_floor_d=100.0, l2_shadow_mm=0.5),
 )
 
 
@@ -132,14 +140,15 @@ def params():
     return dict(variant=VARIANT, lining_mm=LINING, tear_scout_mm=TEAR_SCOUT, tear_overseer_mm=TEAR_OS, grow_mm=GROW, hub_frac=HUB_FRAC,
                 hub_min_mm=HUB_MIN, neigh_deg=NEIGH_DEG, webs=WEBS, full_hull=FULL_HULL, sleeve_mm=SLEEVE, sock_k=SOCK_K, print_down=PRINT_DOWN, seat_room=SEAT_ROOM,
                 bond_k=BOND_K, skin_mm=SKIN, skin_tau_MPa=SKIN_TAU, skin_sf=SKIN_SF, skin_floor_d=SKIN_FLOOR_D, skin_bend_MPa=SKIN_BEND,
-                skin_face=SKIN_FACE)
+                skin_face=SKIN_FACE, l2_shadow_mm=L2_SHADOW)
 
 
 def set_variant(name, **over):
     """set this process's room numbers to one entry of VARIANTS (over the DEFAULTs), with any overrides"""
     global LINING, GROW, HUB_FRAC, HUB_MIN, NEIGH_DEG, WEBS, FULL_HULL, SLEEVE, VARIANT, SOCK_K, BOND_K, SKIN, SKIN_TAU, SKIN_FLOOR_D, SKIN_BEND, SKIN_FACE
-    global PRINT_DOWN, SEAT_ROOM
+    global PRINT_DOWN, SEAT_ROOM, L2_SHADOW
     kw = dict(VARIANTS.get(name, {}), **over)
+    L2_SHADOW = float(kw.get("l2_shadow_mm", -1.0))
     SEAT_ROOM = str(kw.get("seat_room") or "")
     PRINT_DOWN = {k: [float(x) for x in v] for k, v in (kw.get("print_down") or {}).items()}
     SOCK_K = dict(kw.get("sock_k") or {}); BOND_K = dict(kw.get("bond_k") or {})
@@ -186,6 +195,107 @@ def l2_angle(A, p):
     ax = np.array([math.cos(t), 0.0, -math.sin(t)])
     d = np.asarray(p, float) - (np.asarray(L2["base"], float) + L2_OPT_H * ax)
     return float(np.degrees(np.arccos(np.clip(d @ ax / np.linalg.norm(d), -1, 1))))
+
+
+def _shadow_of(G, mf, c, O, reach):
+    """the shadow of a convex solid c seen from O, out to reach from O: every point O + t (p - O), p in c, t >= 1 (for a convex c
+    that set is the hull of c and c scaled about O; c itself is in it). None when O is within 1 mm of c"""
+    P = np.asarray(c.to_mesh().vert_properties, float)[:, :3]
+    dmin = float(np.linalg.norm(P - O, axis=1).min())
+    if dmin < 1.0:
+        return None
+    k = (reach + 5.0) / dmin
+    return mf.Manifold.hull_points(np.vstack([P, O + k * (P - O)]).tolist())
+
+
+def l2_shadow(A, S, orig, O, lo, hi, margin, log=print):
+    """the L2 field's shadow inside the box lo..hi (drone frame): the space a ray from the L2's optical centre O reaches only through
+    a solid that stays when the node is grown, so solid grown there adds no blocked view (the coordinator, 5 Dec, DEFAULT). The
+    casters, each a convex solid shrunk by margin (mm; the grid's cells straddle the shadow's edge):
+      each socket's skin with its rod in the bore: a cylinder of the bore radius + the skin - margin, from the skin's floor to the
+        least bonded length the skin keeps (min(depth, SKIN_FLOOR_D x d)), cut back from the mouth until the drawn node fills it
+        (the skin is the drawn node within that radius; the rod fills the bore, its 0.1 clearance taken as shut);
+      every carbon member of the assembly, each straight piece a cylinder of its outer radius - margin (a 6 x 4 tube counted solid:
+        both its ends sit in socket floors, so no ray runs down its bore).
+    The node's drawn body is no caster: the run replaces it. Nor are the faces, bosses or other parts (the safe side).
+    Returns (shadow or None, rows)"""
+    import os
+    import manifold3d as mf
+    import trimesh
+    from duet.lib import geom as G
+    lo = np.asarray(lo, float); hi = np.asarray(hi, float)
+    C = np.array([[x, y, z] for x in (lo[0], hi[0]) for y in (lo[1], hi[1]) for z in (lo[2], hi[2])])
+    reach = float(np.linalg.norm(C - O, axis=1).max())
+    B = G.box(lo, hi)
+    casters, rows = [], []
+    t = SKIN or LINING
+    socks = list(S.socks.values()) if isinstance(S.socks, dict) else list(S.socks)
+    for q in socks:
+        if "a0" not in q:
+            continue
+        u = np.asarray(q["u"], float); u = u / np.linalg.norm(u); a0 = np.asarray(q["a0"], float); R = float(q["R"])
+        r = R + t - margin
+        d = 6.0 if 2 * float(q.get("R0", R)) > 4.5 else 3.0
+        top = float(q["depth"]) if SKIN <= 0 else min(float(q["depth"]), SKIN_FLOOR_D * d)
+        solid = orig + G.cyl(a0 - u * 0.05, a0 + u * (float(q["depth"]) + 0.05), R + 0.02, seg=48)   # the rod in its bore
+
+        def res(s0, s1):
+            # the caster's outer 0.8 mm must be the drawn node's (the skin): a ray in through its side then meets solid first; the
+            # inside (the rod, its glue, the floor and its 2 mm vent) is taken as shut. Its ends: the floor's skin and the rod
+            c = G.cyl(a0 + u * s0, a0 + u * s1, r, seg=40)
+            ring = c - G.cyl(a0 + u * (s0 - 1.0), a0 + u * (s1 + 1.0), r - 0.8, seg=40)
+            return c, float((ring - solid).volume()) / max(float(ring.volume()), 1e-9)
+        got = None
+        for s0 in (-(t - margin), 0.0):
+            s1 = top
+            while s1 - s0 >= 2.0:
+                c, e = res(s0, s1)
+                if e < 0.01:
+                    got = (c, s0, s1, e); break
+                s1 -= 0.5
+            if got:
+                break
+        if got is None:
+            rows.append(dict(caster=f"skin {q['nm']}", used=False, why="the drawn node does not fill 2 mm of it"))
+            continue
+        casters.append(got[0])
+        rows.append(dict(caster=f"skin {q['nm']}", used=True, r_mm=round(r, 2), from_mm=round(got[1], 2), to_mm=round(got[2], 2),
+                         depth_mm=round(float(q["depth"]), 2), unfilled_share=round(got[3], 4)))
+    for p in A["parts"]:
+        if p.get("material") != "carbon" or not p.get("mesh"):
+            continue
+        f = p["mesh"]
+        if not os.path.exists(f):
+            continue
+        m = trimesh.load(f, force="mesh")
+        if p.get("pose"):
+            m.apply_transform(np.asarray(p["pose"], float))
+        for k, piece in enumerate(m.split(only_watertight=False) if len(m.faces) else []):
+            V = np.asarray(piece.vertices, float); c0 = V.mean(0)
+            w, vec = np.linalg.eigh(np.cov((V - c0).T)); ax = vec[:, -1]
+            s = (V - c0) @ ax; rad = np.linalg.norm((V - c0) - np.outer(s, ax), axis=1)
+            ro = float(rad.max())
+            outer = rad > ro - 0.15                                  # a tube's outer ring (its bore's ring lies inside)
+            if outer.mean() < 0.3 or ro - margin < 0.5 or (s.max() - s.min()) < 2 * ro:   # not a plain round member, or too thin
+                rows.append(dict(caster=f"{p['name']} [{k}]", used=False, why=f"not a plain cylinder (r {rad.min():.2f} to {ro:.2f})"))
+                continue
+            e0, e1 = c0 + ax * s.min(), c0 + ax * s.max()
+            # a member clear of the box's shadow cone is skipped by the box intersection below
+            casters.append(G.cyl(e0, e1, ro - margin, seg=24))
+            rows.append(dict(caster=f"{p['name']} [{k}]", used=True, r_mm=round(ro - margin, 2), length_mm=round(float(s.max() - s.min()), 1)))
+    sh = []
+    for c, rw in zip(casters, [x for x in rows if x["used"]]):
+        z = _shadow_of(G, mf, c, O, reach)
+        if z is None:
+            rw["used"] = False; rw["why"] = "the optical centre is at it"; continue
+        z = z ^ B
+        v = float(z.volume()) if not z.is_empty() else 0.0
+        rw["shadow_in_box_mm3"] = round(v, 1)
+        if v > 1e-3:
+            sh.append(z)
+    if not sh:
+        return None, rows
+    return _U(sh), rows
 
 
 def _dish_skin(G, rf, zf, zt):
@@ -513,8 +623,38 @@ def install(mod, drone):
             old = row.get("print_down") if row is not None else None
             if pdn is not None and row is not None:                 # this node printed with another face down (the setup's frame)
                 row["print_down"] = list(pdn)
+            pre = None
             try:
                 S, orig = orig_ps(D, A, name, key, cases, keep_all, swap, rods_all, solids, hold)
+                L2p = (A.get("design_params") or {}).get("L2")
+                if L2_SHADOW >= 0 and name.startswith("node ") and L2p:
+                    # full26_l2s: main()'s 75 deg L2 cone (in keep_all) loses the same shadow, and the setup is made again with it.
+                    # keep_all is the props' wash bands and the openings' cones (topo_prep.main), so the shadow comes off the L2
+                    # cone only where no other of them holds it
+                    bb0 = np.asarray(S.env.bounding_box(), float)
+                    f0, O0, _ = l2_field(A, bb0[:3] - 2, bb0[3:] + 2)
+                    if f0 is not None:
+                        pre = l2_shadow(A, S, orig, O0, bb0[:3] - 2, bb0[3:] + 2, L2_SHADOW)
+                    if pre is not None and pre[0] is not None:
+                        others_, l2c = [], None
+                        for pr in A.get("props", []):
+                            c_ = np.asarray(pr["centre"], float); ht = pr.get("half_t_mm", 7.0); w_ = float(getattr(mod, "WASH", 2.0))
+                            others_.append(G.cyl(c_ + [0, 0, -ht - w_], c_ + [0, 0, ht + w_], pr["r_mm"] + w_, seg=96))
+                        for o in A["openings"]:
+                            if o["part"] not in solids or o["part"].startswith(("battery", "flow")):
+                                continue
+                            ax_ = np.asarray(o["axis"], float); ax_ /= np.linalg.norm(ax_)
+                            b2 = np.asarray(solids[o["part"]].bounding_box(), float)
+                            cn = orig_cone((b2[:3] + b2[3:]) / 2 + ax_ * 10.0, ax_, min(o["half_angle_deg"], 80.0), 300.0)
+                            if o["part"].startswith("Unitree L2"):
+                                l2c = cn
+                            else:
+                                others_.append(cn)
+                        if l2c is not None:
+                            X = (l2c ^ pre[0]) - _U(others_)
+                            if not X.is_empty() and X.volume() > 1e-3:
+                                S, orig = orig_ps(D, A, name, key, cases, keep_all - X, swap, rods_all, solids, hold)
+                                S.notes.append(f"rod room: main()'s 75 deg L2 cone less the field's shadow ({float(X.volume()):.0f} mm3)")
             finally:
                 if pdn is not None and row is not None:
                     row["print_down"] = old
@@ -553,7 +693,15 @@ def install(mod, drone):
                 if "L2" in (A.get("design_params") or {}):
                     f, O, ax = l2_field(A, bb[:3] - 2, bb[3:] + 2)
                     nm = f"L2 field ({90 + L2_NEG_DEG:g} deg half-space)"
-                    _FIELDS[:] = [x for x in _FIELDS if x[0] != nm]
+                    _FIELDS[:] = [x for x in _FIELDS if not x[0].startswith(nm[:-1])]
+                    if f is not None and L2_SHADOW >= 0:          # the field's shadow is room (full26_l2s: NA, S0)
+                        sh, srows = pre if pre is not None else l2_shadow(A, S, orig, O, bb[:3] - 2, bb[3:] + 2, L2_SHADOW)
+                        S._rr_l2_whole = f; S._rr_l2_shadow = sh; S._rr_l2_rows = srows
+                        if sh is not None:
+                            f = f - sh
+                            nm = f"L2 field ({90 + L2_NEG_DEG:g} deg half-space, less its shadow)"
+                        S.notes.append(f"rod room: the L2 field's shadow is room ({float(sh.volume()) if sh is not None else 0.0:.0f} "
+                                       f"mm3 in the node's box; {sum(r['used'] for r in srows)} casters, each shrunk {L2_SHADOW:g} mm)")
                     if f is not None:
                         _FIELDS.append((nm, f))
                         S.keep = [_U(S.keep + [f]) - _U(S.drawn)]
@@ -604,6 +752,14 @@ def install(mod, drone):
             rows.append(dict(field=nm, room_in_field_mm3=round(float((R ^ f).volume()), 3),
                              fixed_in_field_mm3=round(float(((D - C) ^ f).volume()), 2),
                              env_in_field_mm3=round(float((S.env ^ f).volume()), 1)))
+        sh = getattr(S, "_rr_l2_shadow", None)
+        if getattr(S, "_rr_l2_whole", None) is not None:         # full26_l2s: the room in the whole field (the shadow), the casters
+            wf = S._rr_l2_whole
+            rows.append(dict(field="L2 whole field (report only: its shadow is room)", room_in_field_mm3=round(float((R ^ wf).volume()), 3),
+                             fixed_in_field_mm3=round(float(((D - C) ^ wf).volume()), 2), env_in_field_mm3=round(float((S.env ^ wf).volume()), 1),
+                             shadow_mm3=round(float(sh.volume()), 1) if sh is not None else 0.0, casters=S._rr_l2_rows))
+            if sh is not None:                                     # beside the part's folder (drone frame), for node_room_fields
+                G.save(sh, os.path.join(os.path.dirname(outdir), f"l2_shadow_{S.key}.stl"))
         chk = dict(part=S.name, key=S.key, variant=VARIANT, fields=rows, rest_in_cuts_mm3=round(rest_in_cuts, 2), rest_in_bores_mm3=round(rest_in_bores, 2),
                    fixed_mm3=round(fixed, 1), lining_mm3=round(float(lin_net.volume()), 1), room_mm3=round(room_v, 1))
         json.dump(chk, open(os.path.join(os.path.dirname(outdir), f"rod_room_{S.key}.json"), "w"), indent=1)

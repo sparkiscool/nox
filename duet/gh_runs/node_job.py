@@ -89,6 +89,73 @@ def last_json(txt):
         return None
 
 
+def l2_blocked(part, drone, work, grids=(2.0, 1.0)):
+    """the L2's blocked share (duet/tests/l2_field.py, equal-area rays every 2 deg (as the design quotes it) and every 1 deg) on the build as drawn and with the grown node
+    in place of the drawn one (its twin across y = 0 mirrored in too, where the drawn twin is the drawn node's mirror); M"""
+    import trimesh
+    sys.path[:0] = [ROOT, os.path.join(ROOT, "duet"), os.path.join(ROOT, "duet/tests")]
+    import l2_field as LF
+    import math
+    asm = os.path.join(work, "overseer_duet.assembly.json")
+    A = json.load(open(asm))
+
+    def share(path, d_az):                                       # l2_field.run's grid and scene, the rays cast in chunks (memory)
+        B = json.load(open(path)); L2 = B["design_params"]["L2"]; t = math.radians(L2["tilt"])
+        a, e1, e2 = LF.frame(np.array([math.cos(t), 0.0, -math.sin(t)]))
+        O = np.asarray(L2["base"], float) + LF.OPT_H * a
+        n_az = int(round(360.0 / d_az)); s0 = math.sin(math.radians(-LF.NEG_DEG))
+        n_el = int(round((1.0 - s0) / math.radians(d_az)))
+        el = np.arcsin(s0 + (np.arange(n_el) + 0.5) * (1.0 - s0) / n_el); az = np.radians((np.arange(n_az) + 0.5) * d_az)
+        E, Z = np.meshgrid(el, az, indexing="ij")
+        D = (np.cos(E)[..., None] * (np.cos(Z)[..., None] * e1 + np.sin(Z)[..., None] * e2) + np.sin(E)[..., None] * a).reshape(-1, 3)
+        S, _, _ = LF.scene(B, path, {"Unitree L2"})
+        hit = np.concatenate([S.ray.intersects_first(np.tile(O, (len(D[i:i + 4000]), 1)), D[i:i + 4000]) >= 0
+                              for i in range(0, len(D), 4000)])
+        elv = np.degrees(E.ravel())
+        return {m: round(100.0 * float((hit & (elv >= lo)).sum()) / int((elv >= lo).sum()), 3)
+                for m, lo in (("normal", 0.0), ("negative", -LF.NEG_DEG))}
+    out = dict(grids_deg=list(grids), tag="M", note="share of the L2 field's solid angle whose first hit is a part of the drone (l2_field.py); "
+               "before: the drone as drawn; after: the grown node (and its mirror twin) in place of the drawn one")
+    try:
+        out["before"] = {f"{d:g} deg": share(asm, d) for d in grids}
+        P = {p["name"]: p for p in A["parts"]}
+        me = P.get(f"node {part}")
+        if me is None:
+            out["err"] = f"no part 'node {part}' in the assembly"; return out
+
+        def drawn(p):
+            m = trimesh.load(LF.resolve(p["mesh"], asm), force="mesh")
+            if p.get("pose"):
+                m.apply_transform(np.asarray(p["pose"], float))
+            return m
+        g = trimesh.load(os.path.join(ROOT, drone), force="mesh")
+        me.update(mesh=os.path.abspath(os.path.join(ROOT, drone))); me.pop("pose", None)
+        twin = None
+        A0 = json.load(open(asm)); P0 = {p["name"]: p for p in A0["parts"]}
+        lo0, hi0 = drawn(P0[f"node {part}"]).bounds
+        mlo, mhi = np.array([lo0[0], -hi0[1], lo0[2]]), np.array([hi0[0], -lo0[1], hi0[2]])
+        if abs(lo0[1] + hi0[1]) > 1.0:                       # off the mid-plane: look for its mirror twin
+            for nm, p in P0.items():
+                if nm.startswith("node ") and nm != f"node {part}" and p.get("mesh"):
+                    lo, hi = drawn(p).bounds
+                    if np.abs(lo - mlo).max() < 0.5 and np.abs(hi - mhi).max() < 0.5:
+                        twin = nm; break
+        if twin:
+            gm = g.copy(); gm.apply_transform(np.diag([1.0, -1.0, 1.0, 1.0]))
+            if gm.volume < 0:
+                gm.invert()
+            tf = os.path.join(work, f"{part}_drone_twin.stl"); gm.export(tf)
+            P[twin].update(mesh=tf); P[twin].pop("pose", None)
+        out["twin"] = twin
+        a2 = os.path.join(work, "overseer_duet.grown_l2.assembly.json")
+        json.dump(A, open(a2, "w"), indent=1)
+        out["after"] = {f"{d:g} deg": share(a2, d) for d in grids}
+        out["change_pct"] = {g: {m: round(out["after"][g][m] - out["before"][g][m], 3) for m in ("normal", "negative")} for g in out["before"]}
+    except Exception as e:                                   # noqa: BLE001
+        out["err"] = repr(e)[:600]
+    return out
+
+
 def post(part, pas, d, work, s, h_check=None):
     S_ = os.path.join("duet/overseer/topo", pas, part)
     row = dict(node=part, run=os.path.basename(d), mass_g=s.get("mass_topo_g"), drawn_g=s.get("mass_drawn_g"),
@@ -131,6 +198,10 @@ def post(part, pas, d, work, s, h_check=None):
         row["fields_room_mm3"] = round(sum(float(f.get("room_in_field_mm3", 0.0)) for f in F.values()), 2)
     else:
         row["fields_err"] = txt[-600:]
+    # full26_l2s (the coordinator, 5 Dec): the node grows in the L2 field's shadow, so the L2's blocked share is read on the drone as
+    # drawn and with the grown node (and its mirror twin) in place; it must not rise (M)
+    if os.path.exists(os.path.join("duet/overseer/topo", pas, f"l2_shadow_{part}.stl")):
+        row["l2_blocked_pct"] = l2_blocked(part, drone, work)
     # each socket's bonded depth (node_skin_check), then the assembled landing v1 with those depths
     sk = os.path.join(d, "skin_check.json")
     rc, txt = run([sys.executable, "duet/tools/node_skin_check.py", S_, drone, "--out", sk])
@@ -210,7 +281,7 @@ def main():
     if a.layout:                            # the layout's setup goes back with the result
         shutil.copytree(sd, os.path.join(d, "setup"), dirs_exist_ok=True)
         os.makedirs(os.path.join(d, "setup_pass"), exist_ok=True)
-        for f in glob.glob(os.path.join("duet/overseer/topo", pas, "*.json")):
+        for f in glob.glob(os.path.join("duet/overseer/topo", pas, "*.json")) + glob.glob(os.path.join("duet/overseer/topo", pas, "l2_shadow_*.stl")):
             shutil.copy(f, os.path.join(d, "setup_pass"))
         if os.path.isdir(os.path.join(work, "layout")):
             shutil.copytree(os.path.join(work, "layout"), os.path.join(d, "layout"), dirs_exist_ok=True)
