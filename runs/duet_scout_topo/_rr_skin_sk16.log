@@ -1,3 +1,6 @@
 02:41:30 scout B1: ['skin'] at h 1.75, gen x 1.6, 36000 s each, 3 slots
 02:41:30 rr_skin: equal mass x 1.6: gen 5.43 cm3 (drawn 8509 less fixed 5116 mm3, C)
 02:41:30 start rr_skin_sk16: /usr/bin/python3 /home/user/nox/.claude/worktrees/agent-a51e42291ec340253/duet/scout/topo_run.py B1 --pass rr_skin --h 1.75 --tag sk16 --gen-scale 1.6 --time-limit 36000 --set min_stage=3 --set max_stage=5 --set hold_stage=6 --gen 5.43
+03:30:33 end rr_skin_sk16: rc 0, 2943 s, peak 0.825348 GB, mass 10.3 -> 12.77 g, worst 0.596 -> 0.224, gate True, wall2 False, accepted False ['wall under 2.0', 'mirrored print FAIL (2.0 wall)', 'heavier (12.77 g vs drawn 10.3 g, 10.3 g at the wall rule, limit x 1.1)'] 
+03:30:33 skin     12.77 g (drawn 10.3), worst 0.224 (drawn 0.596), gate True, wall2 False, accepted False, 2891 s, 0.825348 GB, stopped max_stage at it 19 beta 32
+03:30:33 field: /home/user/nox/.claude/worktrees/agent-a51e42291ec340253/runs/duet_scout_topo/B1/rr_field_sk16.json

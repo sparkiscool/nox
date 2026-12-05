@@ -809,6 +809,40 @@
    "flat_cm": 93.0,
    "mass_g": 2353.9,
    "node_min_cm": null
+  },
+  {
+   "label": "drawn",
+   "node": "node B1",
+   "twin": "node B5",
+   "model": "v2",
+   "rc": 1,
+   "s": 1622,
+   "err": " recent call last):\n  File \"/home/user/nox/.claude/worktrees/agent-a51e42291ec340253/duet/tests/landing.py\", line 130, in <module>\n    main()\n    ~~~~^^\n  File \"/home/user/nox/.claude/worktrees/agent-a51e42291ec340253/duet/tests/landing.py\", line 107, in main\n    r = LM.run_v2(model(a.frame, a.assembly, a.sock), dyn=not a.qs_only)\n  File \"/home/user/nox/.claude/worktrees/agent-a51e42291ec340253/duet/tests/landing_model.py\", line 879, in run_v2\n    worst_fail=f\"{w.get('check', w['qs_check'])}: {w.get('where', w['qs_where'])}\",\n                                 ~^^^^^^^^^^^^\nKeyError: 'qs_check'\n"
+  },
+  {
+   "label": "c_t1050",
+   "node": "node B1",
+   "twin": "node B5",
+   "sock_k_rod": null,
+   "sock_k_tube": null,
+   "sock_depths": [
+    "B0-B1:13.5",
+    "T1-B1:11.25",
+    "B1-T2:13.5",
+    "B1-B2:9.0",
+    "CML-B1:22.5",
+    "B1-CS+:12.01",
+    "B4-B5:9.0",
+    "T5-B5:13.5",
+    "B5-T6:11.25",
+    "B5-B6:13.5",
+    "CMR-B5:22.5",
+    "B5-CS-:12.01"
+   ],
+   "model": "v2",
+   "rc": 1,
+   "s": 2014,
+   "err": " recent call last):\n  File \"/home/user/nox/.claude/worktrees/agent-a51e42291ec340253/duet/tests/landing.py\", line 130, in <module>\n    main()\n    ~~~~^^\n  File \"/home/user/nox/.claude/worktrees/agent-a51e42291ec340253/duet/tests/landing.py\", line 107, in main\n    r = LM.run_v2(model(a.frame, a.assembly, a.sock), dyn=not a.qs_only)\n  File \"/home/user/nox/.claude/worktrees/agent-a51e42291ec340253/duet/tests/landing_model.py\", line 879, in run_v2\n    worst_fail=f\"{w.get('check', w['qs_check'])}: {w.get('where', w['qs_where'])}\",\n                                 ~^^^^^^^^^^^^\nKeyError: 'qs_check'\n"
   }
  ],
  "note": "landing.py (F) on the drone with the node and its twin at each run's mass and print direction; v1 today's model, v2 the pick (duet/LANDING_MODEL.md). node_min_cm: the lowest case whose failure names the node or its twin"

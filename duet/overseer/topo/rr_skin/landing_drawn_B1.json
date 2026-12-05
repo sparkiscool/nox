@@ -1,0 +1,35 @@
+{
+ "drone": "overseer",
+ "part": "B1",
+ "rows": [
+  {
+   "label": "drawn",
+   "node": "node B1",
+   "twin": "node B5",
+   "model": "v1",
+   "rc": 0,
+   "s": 80,
+   "worst_cm": 40.5,
+   "worst_case": "one foot XB1 tilt 30",
+   "worst_fail": "moment_j: B1-CS+",
+   "flat_cm": 93.0,
+   "mass_g": 2353.9,
+   "node_min_cm": null
+  },
+  {
+   "label": "drawn",
+   "node": "node B1",
+   "twin": "node B5",
+   "model": "v2",
+   "rc": 0,
+   "s": 1802,
+   "worst_cm": 17.6,
+   "worst_case": "tilt20 az225 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4",
+   "worst_fail": "pullout_j: B6-B7",
+   "flat_cm": null,
+   "mass_g": 2353.9,
+   "node_min_cm": null
+  }
+ ],
+ "note": "landing.py (F) on the drone with the node and its twin at each run's mass and print direction; v1 today's model, v2 the pick (duet/LANDING_MODEL.md). node_min_cm: the lowest case whose failure names the node or its twin"
+}
