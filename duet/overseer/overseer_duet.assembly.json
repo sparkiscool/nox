@@ -1460,11 +1460,11 @@
    "group": "core",
    "color": "#e8e4da",
    "note": "V2 core round Spark's mounts (elec_layout): floor tray with his \u00d87 Pi posts, the buck bay and the flow clip's two \u00d812 x 6.5 insert bosses; the 3.0 shelf with the stack's stud holes, \u00d87 driver holes and the UBEC bay; a top ring with the arm and roof hubs; front and +y walls (the -y side open for the Pi's side slide); the Pi's plugs out the front wall's window; the pack's front claws and returns and the XT60W-M's sleeve under the floor; 2 outside the props' wash. Drawn: the topology run replaces it",
-   "mass_g": 155.54,
+   "mass_g": 155.32,
    "cg": [
-    2.73,
-    4.05,
-    -45.54
+    2.71,
+    4.02,
+    -45.52
    ],
    "stage": 0,
    "mesh": "/home/user/nox/.claude/worktrees/agent-a48e6d52963615620/duet/overseer/meshes/core.stl"
@@ -1672,8 +1672,8 @@
    "protect": true,
    "tag": "E",
    "group": "core",
-   "color": "#264653",
-   "note": "85 x 56 board on his four \u00d87 posts (4 x M2.5 x 5 self-tapping from above through the shelf's \u00d87 holes), Active Cooler, ports forward (spec; envelope E)",
+   "color": "#1c1c1c",
+   "note": "85 x 56 board on his four \u00d87 posts (4 x M2.5 x 5 self-tapping from above through the shelf's \u00d87 holes), Active Cooler, ports forward (spec); drawn as V1's model (bought_meshes.py: ports, GPIO 2 x 20, SoC, RAM, PMIC), turned to V2's ports; mass and CG as V2's envelope (E)",
    "mass_g": 55.0,
    "cg": [
     -0.07,
@@ -1684,6 +1684,25 @@
    "mesh": "/home/user/nox/.claude/worktrees/agent-a48e6d52963615620/duet/overseer/meshes/pi_5___active_cooler.stl"
   },
   {
+   "name": "Pi 5 Active Cooler (fins and fan)",
+   "role": "bought",
+   "material": "bought",
+   "printed": false,
+   "protect": true,
+   "tag": "C",
+   "group": "core",
+   "color": "#b8bcc0",
+   "note": "V1's model of the Active Cooler (63.5 x 42.5 x 13.7, fins and fan) on the Pi; its mass is in the Pi's 55 g (as V1)",
+   "mass_g": 0.0,
+   "cg": [
+    -7.05,
+    -0.0,
+    -56.25
+   ],
+   "stage": 1,
+   "mesh": "/home/user/nox/.claude/worktrees/agent-a48e6d52963615620/duet/overseer/meshes/pi_5_active_cooler__fins_and_fan.stl"
+  },
+  {
    "name": "power board",
    "role": "bought",
    "material": "bought",
@@ -1691,16 +1710,37 @@
    "protect": true,
    "tag": "E",
    "group": "core",
-   "color": "#1b4332",
-   "note": "keep-out 60 x 60 x 10 (E, board not on hand), on 4 x M3 x 30 studs up from under the shelf, 3.0 nylon standoff nuts",
+   "color": "#1c1c1c",
+   "note": "on 4 x M3 x 30 studs up from under the shelf, 3.0 nylon standoff nuts; drawn as V1's 55A 4-in-1 (44 x 43.5, FETs, caps, pads) with its posts to the FC, square on V2's studs (V1 turns its stack 45 deg); the board is not on hand: V2's 60 x 60 x 10 keep-out is its own row",
    "mass_g": 14.0,
    "cg": [
     0.0,
     0.0,
     -32.5
    ],
+   "viewer_group": "electronics",
    "stage": 4,
    "mesh": "/home/user/nox/.claude/worktrees/agent-a48e6d52963615620/duet/overseer/meshes/power_board.stl"
+  },
+  {
+   "name": "power board keep-out",
+   "role": "keep-out",
+   "material": "none",
+   "printed": false,
+   "protect": false,
+   "tag": "E",
+   "group": "core",
+   "color": "#1b4332",
+   "note": "the power board's keep-out, 60 x 60 x 10 (Spark 4 Dec 01:02Z: bigger round the edges; E, the board not on hand): no mass; the topology room and the checks keep out of it",
+   "mass_g": 0.0,
+   "cg": [
+    0.0,
+    0.0,
+    -32.5
+   ],
+   "opacity": 0.12,
+   "stage": 4,
+   "mesh": "/home/user/nox/.claude/worktrees/agent-a48e6d52963615620/duet/overseer/meshes/power_board_keep_out.stl"
   },
   {
    "name": "FC MicoAir743-Lite",
@@ -1710,8 +1750,8 @@
    "protect": true,
    "tag": "E",
    "group": "core",
-   "color": "#1b4332",
-   "note": "36 x 36 (spec) on the studs over the power board: 10 nylon standoffs and grommets, nylon nuts from above",
+   "color": "#1c1c1c",
+   "note": "36 x 36 (spec) on the studs over the power board: 10 nylon standoffs and grommets, nylon nuts from above; drawn as V1's model (USB-C, gyro, baro, MCU, plug rows), square (V1 45 deg)",
    "mass_g": 10.0,
    "cg": [
     0.0,
@@ -1729,8 +1769,8 @@
    "protect": true,
    "tag": "E",
    "group": "core",
-   "color": "#6c757d",
-   "note": "elec_layout's place and mount (VHB and zip ties, E)",
+   "color": "#1c1c1c",
+   "note": "elec_layout's place and mount (VHB and zip ties, E); drawn as V1's model",
    "mass_g": 15.0,
    "cg": [
     43.0,
@@ -1748,8 +1788,8 @@
    "protect": true,
    "tag": "E",
    "group": "core",
-   "color": "#6c757d",
-   "note": "elec_layout's place and mount (VHB and zip ties, E)",
+   "color": "#1c1c1c",
+   "note": "elec_layout's place and mount (VHB and zip ties, E); drawn as V1's model",
    "mass_g": 5.0,
    "cg": [
     -37.0,
@@ -1767,8 +1807,8 @@
    "protect": true,
    "tag": "E",
    "group": "core",
-   "color": "#6c757d",
-   "note": "elec_layout's place and mount (VHB and zip ties, E)",
+   "color": "#1c1c1c",
+   "note": "elec_layout's place and mount (VHB and zip ties, E); drawn as V1's model",
    "mass_g": 2.0,
    "cg": [
     41.0,
@@ -1805,8 +1845,8 @@
    "protect": true,
    "tag": "E",
    "group": "core",
-   "color": "#6c757d",
-   "note": "elec_layout's place and mount (VHB and zip ties, E)",
+   "color": "#1c1c1c",
+   "note": "elec_layout's place and mount (VHB and zip ties, E); drawn as V1's model",
    "mass_g": 6.0,
    "cg": [
     41.0,
@@ -1824,8 +1864,8 @@
    "protect": true,
    "tag": "E",
    "group": "core",
-   "color": "#2a9d8f",
-   "note": "MicoAir MTF-02P (spec) in his flow clip v1 under the floor's front, lens down",
+   "color": "#1c1c1c",
+   "note": "MicoAir MTF-02P (spec) in his flow clip v1 under the floor's front, lens down; drawn as V1's model, its plug toward the clip's nose notch",
    "mass_g": 1.5,
    "cg": [
     56.0,
@@ -1886,8 +1926,8 @@
    "protect": true,
    "tag": "E",
    "group": "camera",
-   "color": "#111111",
-   "note": "camera at 60 deg yaw, 10 deg down: DECXIN 2633V2 38 x 38 (P) on his four \u00d812 x 8 bosses, 4 x M2.5 x 6 from the front into heat-set inserts",
+   "color": "#1c1c1c",
+   "note": "camera at 60 deg yaw, 10 deg down: DECXIN 2633V2 38 x 38 (P) on his four \u00d812 x 8 bosses, 4 x M2.5 x 6 from the front into heat-set inserts; drawn as V1's model, its board's front on V2's",
    "mass_g": 15.0,
    "cg": [
     28.13,
@@ -1906,8 +1946,8 @@
    "protect": true,
    "tag": "E",
    "group": "camera",
-   "color": "#111111",
-   "note": "camera at -60 deg yaw, 10 deg down: DECXIN 2633V2 38 x 38 (P) on his four \u00d812 x 8 bosses, 4 x M2.5 x 6 from the front into heat-set inserts",
+   "color": "#1c1c1c",
+   "note": "camera at -60 deg yaw, 10 deg down: DECXIN 2633V2 38 x 38 (P) on his four \u00d812 x 8 bosses, 4 x M2.5 x 6 from the front into heat-set inserts; drawn as V1's model, its board's front on V2's",
    "mass_g": 15.0,
    "cg": [
     28.13,
@@ -1926,8 +1966,8 @@
    "protect": true,
    "tag": "E",
    "group": "camera",
-   "color": "#111111",
-   "note": "camera at 180 deg yaw, 10 deg down: DECXIN 2633V2 38 x 38 (P) on his four \u00d812 x 8 bosses, 4 x M2.5 x 6 from the front into heat-set inserts",
+   "color": "#1c1c1c",
+   "note": "camera at 180 deg yaw, 10 deg down: DECXIN 2633V2 38 x 38 (P) on his four \u00d812 x 8 bosses, 4 x M2.5 x 6 from the front into heat-set inserts; drawn as V1's model, its board's front on V2's",
    "mass_g": 15.0,
    "cg": [
     -284.71,
@@ -3033,7 +3073,7 @@
    "min_hz": 100
   }
  ],
- "mass_total_g": 2353.9,
+ "mass_total_g": 2353.7,
  "cg": [
   -0.3,
   0.25,
@@ -9730,7 +9770,8 @@
   {
    "name": "Pi 5 in from the -y side",
    "parts": [
-    "Pi 5 + Active Cooler"
+    "Pi 5 + Active Cooler",
+    "Pi 5 Active Cooler (fins and fan)"
    ],
    "stage": 1,
    "lift": [
@@ -9752,6 +9793,7 @@
    "name": "power board and FC in from the -y side",
    "parts": [
     "power board",
+    "power board keep-out",
     "FC MicoAir743-Lite"
    ],
    "stage": 4,
@@ -10237,7 +10279,7 @@
   "cg_pack_out_mm": 27.68,
   "rod_clearance_min_mm": 12.22,
   "cage_first_hull_margin_mm": {
-   "mm": 5.8,
+   "mm": 13.6,
    "part": "camera rear",
    "note": "inside the hull of the domes and cage nodes by this much"
   },
@@ -10296,6 +10338,16 @@
    "node CMB",
    "camera rear",
    60.0
+  ],
+  [
+   "Pi 5 + Active Cooler",
+   "Pi 5 Active Cooler (fins and fan)",
+   900.0
+  ],
+  [
+   "power board keep-out",
+   "power board",
+   6000.0
   ]
  ],
  "design_params": {

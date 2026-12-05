@@ -96,6 +96,13 @@ def esc_cap_v1():
     return union([cylx(-62, -42, 0, 51.6, 5.0), cylx(-42, -38, 1.5, 48.5, 0.5, 12), cylx(-42, -38, -1.5, 48.5, 0.5, 12)])
 
 
+def _pi_side_v1():
+    """V1's USB-C and two micro HDMI on the board's long edge (y -28 in V1's frame), drawn 2.0 past it (E)"""
+    x0, z0 = -53.5, 8.0
+    return [cbox(x0 + 12, -28 + 1.5, z0 + PCB + 1.6, 9, 7, 3.2), cbox(x0 + 27, -28 + 1.5, z0 + PCB + 1.6, 7, 7, 3.2),
+            cbox(x0 + 41, -28 + 1.5, z0 + PCB + 1.6, 7, 7, 3.2)]
+
+
 def pi5_v1():
     """(board with its parts, the Active Cooler): ports edge x -53.5 (ports aft), board underside z 8.0"""
     x0, x1, z0 = -53.5, 31.5, 8.0
@@ -104,8 +111,7 @@ def pi5_v1():
     ports = [box(x0 - 3.0, x0 + 14.6, -28 + 47.0 - 6.55, -28 + 47.0 + 6.55, z0 + PCB, z0 + PCB + 15.6),
              box(x0 - 3.0, x0 + 14.6, -28 + 29.1 - 6.55, -28 + 29.1 + 6.55, z0 + PCB, z0 + PCB + 15.6),
              box(x0 - 3.0, x0 + 19.0, -28 + 10.2 - 7.7, -28 + 10.2 + 7.7, z0 + PCB, z0 + PCB + 13.5)]
-    side = [cbox(x0 + 12, -28 + 1.5, z0 + PCB + 1.6, 9, 7, 3.2), cbox(x0 + 27, -28 + 1.5, z0 + PCB + 1.6, 7, 7, 3.2),
-            cbox(x0 + 41, -28 + 1.5, z0 + PCB + 1.6, 7, 7, 3.2)]
+    side = _pi_side_v1()
     gpio = box(x0 + 27.5, x0 + 78.5, 28 - 6.5, 28 - 1.5, z0 + PCB, z0 + PCB + 8.5)
     soc = cbox(x0 + 47, 3, z0 + PCB + 0.7, 15, 15, 1.4); ram = cbox(x0 + 47, -14, z0 + PCB + 0.6, 12, 12, 1.2)
     pmic = cbox(x0 + 70, 10, z0 + PCB + 0.5, 6, 6, 1.0)
@@ -166,6 +172,19 @@ def pi5(z_board=EL.Z_PI):
     else:
         o, ex, ey = [EL.PI_X0 + 53.5, 0.0, z_board - 8.0], X, Y
     return frame(body, o, ex, ey, Z), frame(cooler, o, ex, ey, Z)
+
+
+def pi_side_jacks(z_board=EL.Z_PI):
+    """the USB-C and micro HDMI bounds on V2's posts, [(lo, hi)] (the core's +y wall relief, 5 Dec)"""
+    if EL.PI_DIR > 0:
+        o, ex, ey = [EL.PI_X0 - 53.5, 0.0, z_board - 8.0], -X, -Y
+    else:
+        o, ex, ey = [EL.PI_X0 + 53.5, 0.0, z_board - 8.0], X, Y
+    out = []
+    for s in _pi_side_v1():
+        b = np.asarray(frame(s, o, ex, ey, Z).bounding_box(), float)
+        out.append((b[:3].tolist(), b[3:].tolist()))
+    return out
 
 
 def power_board():

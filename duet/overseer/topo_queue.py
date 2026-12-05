@@ -14,10 +14,10 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, HERE)
 ORDER = ["core", "head", "carrier", "B1", "B3", "B2", "B0", "B7", "T1", "T2", "T3", "T0", "pod1", "pod2", "RC", "RB", "CML", "CMB",
-         "NA", "rearstop", "coreA", "coreB"]
+         "NA", "rearstop", "coreA", "coreB", "plate1"]
 PEAK_E = dict(core=6.0, head=6.0, carrier=6.0)       # GB before a smoke (E: the core's smoke 6.03 with its gate; the carrier's 5.0
 # in its gate when the box killed it, the finish's 0.25 mm gate sets the peak); any other part 3.0 (E) until its smoke measures it
-PEAK_E_PASS = dict(pass2=dict(core=8.5, coreA=7.0, coreB=6.0))   # E: pass2's core (room grown 8) was killed at 5.7 GB in its first fine solves next to the
+PEAK_E_PASS = dict(pass2=dict(core=8.5, coreA=7.0, coreB=6.0), pass5=dict(core=8.5, coreA=7.0, coreB=6.0))   # E: pass2's core (room grown 8) was killed at 5.7 GB in its first fine solves next to the
 # head's smoke; its build reads 8.3 GB from the envelope: it runs with no other job of this worker. Its pieces at h 2.0 (topo_piece.py):
 # 43,685 and 35,232 room cells against the whole core's 40,151 at 2.5, half its envelope each (E)
 ENV = dict(os.environ, OMP_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1", MKL_NUM_THREADS="1")
