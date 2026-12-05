@@ -84,6 +84,44 @@ def seat_block(p, stem):
     return dict(file=os.path.relpath(stem + ".stl", ROOT), gate=g, gate_line=line)
 
 
+def stance(parts):
+    """how the drone stands on its feet, today and with these parts (V2 as drawn, overseer_duet.assembly.json; the feet's
+    columns stretched along their axes as tpu2_pics draws them), mm, C: the ground under the lowest crown; the gap from the
+    ground to the lowest part that is not a foot (the pack's underside: what the pack swap from below and any landing pad clear);
+    the CG over the ground; the tip-over angle (the CG over the nearest edge of the feet's footprint, from above)"""
+    from duet.overseer import tpu2_pics as TP
+    A = json.load(open(TP.ASM))
+    cg = np.array(A["cg"], float)
+    out = {}
+    for nm, sp in (("today", {}), ("pick", parts)):
+        feet, other = [], []
+        for name, m, _ in TP.assembly():
+            if name.startswith("dome B"):
+                if sp.get("feet"):
+                    m = TP.stretch(m, T2.TODAY["B"]["H"], float(sp["feet"]["H"]))
+                feet.append(m)
+            elif not name.startswith("dome "):
+                other.append((name, m))
+        g = min(float(m.vertices[:, 2].min()) for m in feet)
+        low = min(other, key=lambda q: q[1].vertices[:, 2].min())
+        P = np.array([m.vertices[np.argmin(m.vertices[:, 2])][:2] for m in feet])
+        P = P[np.argsort(np.arctan2(P[:, 1] - P[:, 1].mean(), P[:, 0] - P[:, 0].mean()))]   # the feet ring, in order
+        d = []
+        for a, b in zip(P, np.roll(P, -1, axis=0)):
+            t = np.clip(np.dot(cg[:2] - a, b - a) / max(np.dot(b - a, b - a), 1e-9), 0.0, 1.0)
+            d.append(float(np.linalg.norm(cg[:2] - (a + t * (b - a)))))
+        edge = min(d)
+        h_cg = float(cg[2] - g)
+        mid = [q for q in other if not q[0].startswith("node ")]                     # the pack, its straps, the core
+        lowm = min(mid, key=lambda q: q[1].vertices[:, 2].min())
+        out[nm] = dict(ground_z=round(g, 1), lowest_other=low[0], gap_under_mm=round(float(low[1].vertices[:, 2].min()) - g, 1),
+                       lowest_middle=lowm[0], gap_under_middle_mm=round(float(lowm[1].vertices[:, 2].min()) - g, 1),
+                       cg_over_ground_mm=round(h_cg, 1), tip_deg=round(math.degrees(math.atan2(edge, h_cg)), 1))
+    out["rise_mm"] = round(out["today"]["ground_z"] - out["pick"]["ground_z"], 1)
+    out["tag"] = "C (drawn V2, columns stretched along their axes)"
+    return out
+
+
 def main():
     J = json.load(open(T2.FIELD))
     pk = J["pick"]
@@ -102,6 +140,7 @@ def main():
         if sp.get("r_face"):
             res["parts"][nm]["seat_block"] = seat_block(sp, os.path.join(PRINT, f"overseer_v2_{nm}_tpu2_seat_coupon_pctg"))
         res["rings"][role] = T2.ring_entry(clean(sp), role)
+    res["stance"] = stance(pk["parts"])
     json.dump(res, open(os.path.join(PRINT, "results.json"), "w"), indent=1, default=float)
     # the rings go into the field file so v2.py's hook reads them without recomputing
     J["pick"]["rings"] = {k: {kk: vv for kk, vv in v.items() if kk != "tpu2"} for k, v in res["rings"].items()}
@@ -110,8 +149,10 @@ def main():
     cres = dict(source="duet/overseer/tpu2_build.py (TPU2 field, 5 Dec)", coupons=[])
     todo = [("pick", pk["id"], pk["parts"])]
     for r in J["runners_up"]:
-        todo.append(("runner-up", r["id"], rows[r["id"]]["spec"]))
-        break
+        sp_r = rows[r["id"]]["spec"]
+        if sp_r.get("feet") or sp_r.get("tops"):
+            todo.append(("runner-up", r["id"], sp_r))
+            break
     for kind, cid, parts in todo:
         for role, key, nm in (("B", "feet", "foot"), ("T", "tops", "top")):
             sp = parts.get(key)

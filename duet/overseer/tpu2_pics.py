@@ -170,6 +170,9 @@ def section_png(J, out):
 
 ASM = os.path.join(HERE, "overseer_duet.assembly.json")
 MESHES = os.path.join(HERE, "meshes")
+# V2 with the top ring bare (Spark 5 Dec), built by design.main into a folder of its own (TPU2_BARE_ASM, its meshes/ beside it); unset
+# or missing, the drawn V2 is used with its top domes left out
+ASM_BARE = os.environ.get("TPU2_BARE_ASM", "")
 
 
 def _hex(c):
@@ -177,16 +180,16 @@ def _hex(c):
     return tuple(int(c[i:i + 2], 16) for i in (0, 2, 4))
 
 
-def assembly():
+def assembly(asm=ASM, meshes=MESHES):
     """V2's parts as drawn (duet/overseer/overseer_duet.assembly.json, meshes/): [(name, trimesh in world, rgb)]"""
     import trimesh
-    A = json.load(open(ASM))
+    A = json.load(open(asm))
     out = []
     for p in A["parts"]:
         f = p.get("file") or p.get("mesh")
         if not f:
             continue
-        fp = os.path.join(MESHES, os.path.basename(f))
+        fp = os.path.join(meshes, os.path.basename(f))
         if not os.path.exists(fp):
             continue
         m = trimesh.load(fp, force="mesh")
@@ -212,21 +215,26 @@ def stretch(m, H_old, H_new, f=3.0):
 
 
 def before_after_png(J, out):
-    """V2 as drawn, from the side and three quarters: today's TPU feet and tops (blue) and the pick's (red), the ground under each"""
+    """V2 as drawn, from the side and three quarters: today's (top domes on, today's feet, blue) and the pick's (the top ring bare,
+    Spark 5 Dec, and the pick's feet, red), the ground under each"""
     pk = J.get("pick") or {}
     sp = pk.get("spec", {})
     parts = assembly()
+    if ASM_BARE and os.path.exists(ASM_BARE):
+        bare = assembly(ASM_BARE, os.path.join(os.path.dirname(ASM_BARE), "meshes"))
+    else:
+        bare = [q for q in parts if not q[0].startswith("dome T")]
     W, H = 1600, 900
     img = Image.new("RGB", (W, H), BG); dr = ImageDraw.Draw(img)
     from duet.bumpers import v2pics as P2
-    txt(dr, (24, 18), "Overseer V2 as drawn: today's TPU feet and the pick's", 24)
+    txt(dr, (24, 18), "Overseer V2: today, and with the top ring bare and the pick's feet", 24)
     drop = set(sp.get("drop") or [])
     views = [((0.0001, -1.0, 0.0001), "from the side"), ((0.9, -1.0, 0.45), "three quarters")]
     cells = [(24, 90, W // 2 - 12, H // 2 + 10), (W // 2 + 12, 90, W - 24, H // 2 + 10),
              (24, H // 2 + 60, W // 2 - 12, H - 70), (W // 2 + 12, H // 2 + 60, W - 24, H - 70)]
-    for row, (nm, spec) in enumerate((("today", {}), ("pick", sp))):
+    for row, (nm, spec, pp) in enumerate((("today", {}, parts), ("pick", sp, bare))):
         items = []
-        for name, m, col in parts:
+        for name, m, col in pp:
             if name.startswith("dome "):
                 n = name.split()[1]; role = n[0]
                 if n in drop and nm == "pick":
@@ -251,7 +259,7 @@ def before_after_png(J, out):
                 y = (box[1] + box[3]) / 2 - (np.array([0, 0, zmin]) - c) @ u * sc
                 dr.line([(box[0] + 20, y), (box[2] - 20, y)], fill=INK, width=2)
             txt(dr, (box[0] + 6, box[1] - 4), f"{nm}, {vn}", 18, INK)
-    txt(dr, (24, H - 40), "blue: today's TPU feet and tops; red: the pick's; the black line is the ground", 16, MUTE)
+    txt(dr, (24, H - 40), "blue: today's TPU feet and tops; red: the pick's feet; the black line is the ground", 16, MUTE)
     img.save(out, optimize=True)
 
 

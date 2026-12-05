@@ -35,6 +35,11 @@ PEAK_RSS_GB = 0.75                          # measured: 626 MB (probe, 6 drops),
 WATCH = ["B7-B0", "B6-B7", "B1-CS+", "B0-B1", "T7-T0", "B7-CM"]     # joints whose peaks the rows carry
 
 ROLE = {"B": "feet", "T": "tops"}
+# the top ring bare (Spark 5 Dec: "we don't need bumpers on the none bottom nodes I mainly worry about landing"; v2.py TOP_RING): every
+# candidate is screened with T0 .. T7 as bare nodes, their seats gone (g per node: the seated node minus the bare one, M, design.main
+# builds of 5 Dec); the domes' own grams leave with the tips
+BARE = tuple(f"T{i}" for i in range(8))
+BARE_DM = {"T0": -2.64, "T1": -2.50, "T2": -2.80, "T3": -2.59, "T4": -2.59, "T5": -2.80, "T6": -2.50, "T7": -2.64}
 INF = T2.TODAY
 
 
@@ -84,11 +89,8 @@ def field():
     add("F29", "count", "7 feet (no XB3)", drop=["B3"])
     add("F30", "count", "6 feet (no XB1, XB5)", drop=["B1", "B5"])
     add("F31", "fuse", "today + crush fuse 900 N, 1.8 mm", fuse=(900.0, 1.8))
-    # 3. the tops
-    add("T01", "tops", "tops 15 %", tops=T(layers=[(0, 0.15)]))
-    add("T02", "tops", "tops crown 15", tops=T(H=15.0))
-    add("T03", "tops", "4 tops (no T1, T2, T5, T6)", drop=["T1", "T2", "T5", "T6"])
-    add("T04", "tops", "tops bellows wall 2.0, concentric", tops=T(kind="bellows", pattern="concentric", layers=[(0, 0.20)], wall=2.0))
+    # 3. the tops: none (Spark 5 Dec, the top ring bare: BARE); T01 .. T04 (tops 15 %, crown 15, 4 tops, bellows) were screened on
+    # the topped drone only and leave the field
     # 4. the TPU soft core mount (duet/tests/soft_mount_field.py forms), today's bumpers; one non-TPU form for reference
     for cid, place, t, k, kw in (("I01", "full", "tpu_flex", 8, {}), ("I02", "full", "tpu_flex", 16, {}),
                                  ("I03", "full", "tpu_sleeve", 8, {}), ("I04", "lower", "tpu_flex", 8, {}),
@@ -137,43 +139,57 @@ def frame_data(c):
     nn = d["node_names"]
     pt = {r: part(c.get(ROLE[r]) or INF[r], r) for r in ("B", "T")}
     top0 = {r: part(INF[r], r)["top"] for r in ("B", "T")}
-    drop = set(c.get("drop") or [])
+    drop = set(c.get("drop") or []) | set(BARE)
     law = {r: [list(x) for x in pt[r]["law"]] for r in ("B", "T")}
     if c.get("fuse"):
         law["B"] = T2.fuse(law["B"], *c["fuse"])
+    at = {n: part(sp, n[0]) for n, sp in (c.get("feet_at") or {}).items()}      # a foot of its own at these nodes (mirror pairs)
+
+    def pn(n):
+        return at.get(n) or pt[n[0]]
+
+    def lawn(n):
+        return [list(x) for x in at[n]["law"]] if n in at else law[n[0]]
     tip_of = {}
     for s in d["springs"]:
         if s.get("role") != "bumper":
             continue
         n, x = nn[s["i"]], nn[s["j"]]
         tip_of[x] = n
-        if n in drop:
-            s["curve"] = [[0.02, 2000.0], [0.05, 1.0e5]]; s["k_rigid"] = 1.0e5
+        if n in drop:                                            # a bare node: the ground meets the node itself (its contact
+            s["curve"] = [[1.0, 2.0], [100.0, 200.0]]; s["k_rigid"] = 2.0   # moves onto it below); the tip only rides along, on a
+            # spring as soft as its mass (a 0.05 g tip on a stiff one rang the step into a 279 mm, 1e5 N artefact, 5 Dec)
         else:
-            s["curve"] = law[n[0]]; s["k_rigid"] = law[n[0]][0][1] / law[n[0]][0][0]
+            s["curve"] = lawn(n); s["k_rigid"] = lawn(n)[0][1] / lawn(n)[0][0]
     fuse_g = 0.6 if c.get("fuse") else 0.0                       # a PETG honeycomb fuse ring under the seat (E, research cand. 3)
     for m in d["masses"]:
         x = nn[m["node"]]
         if x in tip_of:
             n = tip_of[x]
-            m["mass_g"] = 0.05 if n in drop else round(pt[n[0]]["grams"]["tip"] + (fuse_g if n[0] == "B" else 0.0), 3)
+            m["mass_g"] = 0.05 if n in drop else round(pn(n)["grams"]["tip"] + (fuse_g if n[0] == "B" else 0.0), 3)
         elif c.get("node_dm") and x in tip_of.values() and x[0] in c["node_dm"] and m.get("what") == "cage":
             m["mass_g"] = m["mass_g"] + c["node_dm"][x[0]]
-    rch = []
+        if x in BARE_DM and m.get("what") == "cage":
+            m["mass_g"] = m["mass_g"] + BARE_DM[x]
+    rch, cn = [], []
     tilt = c.get("feet_tilt")
     for i, r in zip(d["contact_nodes"], d["contact_reach"]):
         x = nn[i]
         if x not in tip_of:
-            rch.append(r); continue
+            rch.append(r); cn.append(i); continue
         n = tip_of[x]; r = np.asarray(r, float); L0 = float(np.linalg.norm(r)); ax = r / L0
-        if n in drop:
-            rch.append(np.round(ax * 5.5, 3).tolist()); continue
-        L1 = L0 - top0[n[0]] + pt[n[0]]["top"]
+        if n in drop:                                              # the node's own shell, 5.5 out along the dome's axis (C)
+            rch.append(np.round(ax * 5.5, 3).tolist()); cn.append(nn.index(n)); continue
+        cn.append(i)
+        L1 = L0 - top0[n[0]] + pn(n)["top"]
         if tilt is not None and n[0] == "B" and np.hypot(ax[0], ax[1]) > 0.05:
             h = ax[:2] / np.hypot(ax[0], ax[1]); t = math.radians(tilt)
             ax = np.array([h[0] * math.sin(t), h[1] * math.sin(t), -math.cos(t)])
         rch.append(np.round(ax * L1, 3).tolist())
     d["contact_reach"] = rch
+    swap = {i: j for i, j in zip(d["contact_nodes"], cn) if i != j}
+    d["contact_nodes"] = cn
+    d["landing_nodes"] = [swap.get(i, i) for i in d["landing_nodes"]]
     info = dict(feet=pt["B"]["grams"], tops=pt["T"]["grams"], feet_top=pt["B"]["top"], tops_top=pt["T"]["top"],
                 feet_E=dict(E270=pt["B"]["E270"], E600=pt["B"]["E600"], E1100=pt["B"]["E1100"], stroke=pt["B"]["stroke"]))
     if c.get("iso"):
@@ -196,7 +212,10 @@ def select(M):
     cs = LM.case_set(M, tilt=20.0)
     cs30 = LM.case_set(M, tilt=30.0, corners=False, flat=False, foot_tilt=0)
     allc = cs + [c for c in cs30 if c["name"].startswith("tilt30")]
-    return [next(c for c in allc if c["name"].startswith(nm)) for nm in CASES]
+    def find(nm):                    # a dropped foot's case is named after its bare node (XB1 -> B1)
+        return next((c for c in allc if c["name"].startswith(nm)), None) or next(c for c in allc if c["name"].startswith(
+            nm.replace(" XB", " B")))
+    return [find(nm) for nm in CASES]
 
 
 def member_peaks(M, H, caps):
@@ -270,8 +289,14 @@ def screen_one(cid, log=print):
         else:
             a, b = max(pts) if not u_hi else min(pts)
             h_next = float(np.clip(a / max(b, 1e-3) ** 2, 0.4 * H0, 4.0 * H0))
+            if len(pts) > 1 and not u_hi:                      # under 1 and flat with height (a plateau): step up, at most x 1.6
+                hx, _ = LM.ladder_height([q for q, _ in pts], [max(w, 1e-6) for _, w in pts])
+                h_next = float(np.clip(hx, a + 2.5, min(1.6 * a, 4.0 * H0)))
             if abs(h_next - a) < 2.0:
                 h_next = a + (2.5 if b < 1 else -2.5)
+        if h_next is not None and any(abs(h_next - q) < 1.0 for q, _ in pts):
+            h_next = None                                      # at the ladder's cap: no new height to try
+        r["done"] = h_next is None
         if h_next is not None:
             r2, _ = drop_one(M, Dh[0], cs, h_next, caps)
             r["runs"].append((round(h_next, 2), r2["u"]))
@@ -280,12 +305,14 @@ def screen_one(cid, log=print):
                 flush=True)
         pts = sorted(r["runs"])
         h, fl = LM.ladder_height([a for a, _ in pts], [max(b, 1e-6) for _, b in pts])
+        if fl == ">" and h > 1.25 * pts[-1][0]:                # an extrapolation far past the last drop is not trusted
+            h, fl = 1.25 * pts[-1][0], ">cap"
         r["h_cm"], r["flag"] = round(h, 1), fl
 
     Dh = [D]
     for _ in range(12):
         m = min(est(r) for _, r in rows)
-        todo = [(cs, r) for cs, r in rows if est(r) <= 1.3 * m and
+        todo = [(cs, r) for cs, r in rows if est(r) <= 1.3 * m and not r.get("done") and
                 ("h_cm" not in r or (len(r["runs"]) < 4 and r["flag"] and
                                      abs(est(r) - min(r["runs"], key=lambda q: abs(q[0] - est(r)))[0]) > 0.1 * est(r)))]
         if not todo:
