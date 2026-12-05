@@ -1,16 +1,16 @@
 {
- "variant": "full26_nd_Bx",
- "setup": "rq_drawn_Bx",
- "why": "handling 1.79 / 1.79 / 1.71 at T7-T0's middle (the 428 mm front top rod, 50 N there is 2.7 N m at each end), in the run's cases: x 2.5 built 2.12; the mirror twin 3 bodies; drawn 1.662. A layout change, not a run",
- "caption": "Overseer T0: fails handling on the long front rod; needs a layout change",
+ "variant": "drawn_Bx.t0e",
+ "setup": "rq_drawn_Bx.t0e",
+ "why": "no T7-T0 fix passed (nodes3, every case): 13.5 deep drawn 1.578, grown 1.29; 22.5 deep drawn 1.607, grown 1.16; a 6 x 4 tube drawn 1.332 but the drone's landing v1 falls to 28.7 cm; a middle node FT: T0 grown 1.047 (print wall fails), FT 1.60 to 1.84. The worst moves between T7-T0's and RC-T0's middles: the node's own strength, not one rod. On nodes4",
+ "caption": "Overseer T0: fails",
  "runs": [
   [
-   "rq_full26_nd_Bx_q100",
-   "x 1.0"
+   "rq_full26_nd_Bx.t0e_a100",
+   "T7-T0 22.5 deep, grown (1.16)"
   ],
   [
-   "rq_full26_nd_Bx_q250",
-   "x 2.5"
+   "rq_full26_nd_Bx.t0m_a100",
+   "middle node, grown (1.05, wall)"
   ]
  ]
 }
