@@ -1,0 +1,437 @@
+{
+ "parts": {
+  "RC": {
+   "name": "node RC",
+   "cases": 14,
+   "support": "sock RC-CTF",
+   "drawn_mm3": 10139.1,
+   "env_mm3": 61128.1,
+   "orig_mm3": 16351.8,
+   "case_names": [
+    "landing tilt30 az0 on XB7 [x2, limit 0.5]",
+    "landing tilt15 az0 on XB7 [x2, limit 0.5]",
+    "landing tilt30 az225 on XB4 [x2, limit 0.5]",
+    "landing tilt30 az135 on XB2 [x2, limit 0.5]",
+    "landing flat on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4 [x2, limit 0.5]",
+    "landing tilt15 az135 on XB2 [x2, limit 0.5]",
+    "landing tilt15 az225 on XB4 [x2, limit 0.5]",
+    "landing tilt30 az45 on XB0 [x2, limit 0.5]",
+    "hit wall -x on XB3-T3-RB-T4 [x1, limit 1]",
+    "hit wall +y on T1-T2-XB1 [x1, limit 1]",
+    "hit wall -y on T6-T5-XB5 [x1, limit 1]",
+    "handling 50 N at the middle of RC-T5 along its +z [x1, limit 1]",
+    "handling 50 N at the middle of RC-T5 along its -z [x1, limit 1]",
+    "handling 50 N at the middle of RC-T2 along its +z [x1, limit 1]"
+   ],
+   "s": 10.7
+  },
+  "CMB": {
+   "name": "node CMB",
+   "cases": 14,
+   "support": "sock CMB-KL+",
+   "drawn_mm3": 12656.2,
+   "env_mm3": 83059.3,
+   "orig_mm3": 21818.2,
+   "case_names": [
+    "landing tilt15 az0 on XB7 [x2, limit 0.5]",
+    "landing flat on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4 [x2, limit 0.5]",
+    "landing tilt30 az0 on XB7 [x2, limit 0.5]",
+    "landing tilt30 az225 on XB4 [x2, limit 0.5]",
+    "landing tilt30 az135 on XB2 [x2, limit 0.5]",
+    "landing tilt15 az135 on XB2 [x2, limit 0.5]",
+    "landing tilt30 az45 on XB0 [x2, limit 0.5]",
+    "landing tilt30 az315 on XB6 [x2, limit 0.5]",
+    "hit wall -x on XB3-T3-RB-T4 [x1, limit 1]",
+    "hit wall +y on T1-T2-XB1 [x1, limit 1]",
+    "hit wall -y on T6-T5-XB5 [x1, limit 1]",
+    "handling 50 N at the middle of CMB-T4 along its +y [x1, limit 1]",
+    "handling 50 N at the middle of CMB-T4 along its -y [x1, limit 1]",
+    "handling 50 N at the middle of CMB-T3 along its +y [x1, limit 1]"
+   ],
+   "s": 7.9
+  },
+  "pod1": {
+   "name": "motor pod 1",
+   "cases": 15,
+   "support": "sock P0-CA0",
+   "drawn_mm3": 11464.3,
+   "env_mm3": 102158.2,
+   "orig_mm3": 16574.9,
+   "case_names": [
+    "landing tilt30 az0 on XB7 [x2, limit 0.5]",
+    "landing tilt15 az0 on XB7 [x2, limit 0.5]",
+    "landing tilt30 az315 on XB6 [x2, limit 0.5]",
+    "landing tilt15 az270 on XB5 [x2, limit 0.5]",
+    "landing tilt30 az270 on XB5 [x2, limit 0.5]",
+    "landing flat on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4 [x2, limit 0.5]",
+    "landing tilt15 az315 on XB6 [x2, limit 0.5]",
+    "landing tilt30 az90 on XB1 [x2, limit 0.5]",
+    "hit wall -x on XB3-T3-RB-T4 [x1, limit 1]",
+    "hit wall +x on NA-XB0-XB7 [x1, limit 1]",
+    "hit wall +y on T1-T2-XB1 [x1, limit 1]",
+    "handling 50 N at node P1 along +x [x1, limit 1]",
+    "handling 50 N at node P1 along -x [x1, limit 1]",
+    "handling 50 N at the middle of P1-B2 along its +y [x1, limit 1]",
+    "max thrust 13.0 N on the motor plate [x2, limit 0.5]"
+   ],
+   "s": 7.2
+  },
+  "plate1": {
+   "name": "motor plate 1",
+   "cases": 12,
+   "support": "pod bosses",
+   "drawn_mm3": 2992.8,
+   "env_mm3": 14642.2,
+   "orig_mm3": 3275.1,
+   "case_names": [
+    "landing flat on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4 [x2, limit 0.5]",
+    "landing tilt30 az0 on XB7 [x2, limit 0.5]",
+    "landing tilt30 az180 on XB3 [x2, limit 0.5]",
+    "landing tilt15 az0 on XB7 [x2, limit 0.5]",
+    "landing tilt15 az180 on XB3 [x2, limit 0.5]",
+    "landing tilt15 az45 on XB0 [x2, limit 0.5]",
+    "landing tilt15 az315 on XB6 [x2, limit 0.5]",
+    "landing tilt30 az315 on XB6 [x2, limit 0.5]",
+    "hit wall -x on XB3-T3-RB-T4 [x1, limit 1]",
+    "hit wall +y on T1-T2-XB1 [x1, limit 1]",
+    "hit wall -y on T6-T5-XB5 [x1, limit 1]",
+    "max thrust 13.0 N on the motor skin [x2, limit 0.5]"
+   ],
+   "s": 2.1
+  },
+  "pod2": {
+   "name": "motor pod 2",
+   "cases": 15,
+   "support": "sock P1-CA1",
+   "drawn_mm3": 7924.4,
+   "env_mm3": 89594.5,
+   "orig_mm3": 11985.9,
+   "case_names": [
+    "landing flat on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4 [x2, limit 0.5]",
+    "landing tilt15 az135 on XB2 [x2, limit 0.5]",
+    "landing tilt15 az45 on XB0 [x2, limit 0.5]",
+    "landing tilt30 az90 on XB1 [x2, limit 0.5]",
+    "landing tilt15 az90 on XB1 [x2, limit 0.5]",
+    "landing tilt30 az315 on XB6 [x2, limit 0.5]",
+    "landing tilt15 az315 on XB6 [x2, limit 0.5]",
+    "landing tilt15 az225 on XB4 [x2, limit 0.5]",
+    "hit wall -x on XB3-T3-RB-T4 [x1, limit 1]",
+    "hit wall +y on T1-T2-XB1 [x1, limit 1]",
+    "hit wall +x on NA-XB0-XB7 [x1, limit 1]",
+    "handling 50 N at the middle of P1-B2 along its +y [x1, limit 1]",
+    "handling 50 N at the middle of P1-B2 along its -y [x1, limit 1]",
+    "handling 50 N at node P1 along +x [x1, limit 1]",
+    "max thrust 13.0 N on the motor plate [x2, limit 0.5]"
+   ],
+   "s": 5.4
+  },
+  "core": {
+   "name": "core",
+   "cases": 14,
+   "support": "sock CA0-P0",
+   "drawn_mm3": 57585.6,
+   "env_mm3": 916775.0,
+   "orig_mm3": 128360.5,
+   "case_names": [
+    "landing tilt30 az0 on XB7 [x2, limit 0.5]",
+    "landing tilt30 az90 on XB1 [x2, limit 0.5]",
+    "landing tilt30 az270 on XB5 [x2, limit 0.5]",
+    "landing tilt30 az45 on XB0 [x2, limit 0.5]",
+    "landing tilt30 az315 on XB6 [x2, limit 0.5]",
+    "landing tilt15 az90 on XB1 [x2, limit 0.5]",
+    "landing tilt30 az225 on XB4 [x2, limit 0.5]",
+    "landing tilt30 az135 on XB2 [x2, limit 0.5]",
+    "hit wall +y on T1-T2-XB1 [x1, limit 1]",
+    "hit wall -y on T6-T5-XB5 [x1, limit 1]",
+    "hit wall -x on XB3-T3-RB-T4 [x1, limit 1]",
+    "handling 50 N at node P1 along +x [x1, limit 1]",
+    "handling 50 N at node P1 along -x [x1, limit 1]",
+    "handling 50 N at the middle of P1-B2 along its +y [x1, limit 1]"
+   ],
+   "s": 37.8
+  },
+  "head": {
+   "name": "head mount",
+   "cases": 14,
+   "support": "sock HL--B6",
+   "drawn_mm3": 25568.2,
+   "env_mm3": 203727.3,
+   "orig_mm3": 34997.4,
+   "case_names": [
+    "landing tilt30 az0 on XB7 [x2, limit 0.5]",
+    "landing tilt15 az315 on XB6 [x2, limit 0.5]",
+    "landing tilt15 az45 on XB0 [x2, limit 0.5]",
+    "landing tilt30 az315 on XB6 [x2, limit 0.5]",
+    "landing tilt30 az45 on XB0 [x2, limit 0.5]",
+    "landing flat on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4 [x2, limit 0.5]",
+    "landing tilt15 az135 on XB2 [x2, limit 0.5]",
+    "landing tilt15 az225 on XB4 [x2, limit 0.5]",
+    "hit wall +x on NA-XB0-XB7 [x1, limit 1]",
+    "hit wall -x on XB3-T3-RB-T4 [x1, limit 1]",
+    "hit wall +y on T1-T2-XB1 [x1, limit 1]",
+    "handling 50 N at the middle of HU+-RC along its +y [x1, limit 1]",
+    "handling 50 N at the middle of HU+-RC along its -y [x1, limit 1]",
+    "handling 50 N at the middle of HU--RC along its +y [x1, limit 1]"
+   ],
+   "s": 13.8
+  },
+  "carrier": {
+   "name": "pack carrier",
+   "cases": 14,
+   "support": "sock KF--CKB-",
+   "drawn_mm3": 30207.0,
+   "env_mm3": 299791.9,
+   "orig_mm3": 65850.0,
+   "case_names": [
+    "landing tilt30 az45 on XB0 [x2, limit 0.5]",
+    "landing tilt30 az315 on XB6 [x2, limit 0.5]",
+    "landing tilt30 az180 on XB3 [x2, limit 0.5]",
+    "landing flat on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4 [x2, limit 0.5]",
+    "landing tilt30 az225 on XB4 [x2, limit 0.5]",
+    "landing tilt30 az135 on XB2 [x2, limit 0.5]",
+    "landing tilt15 az0 on XB7 [x2, limit 0.5]",
+    "landing tilt30 az0 on XB7 [x2, limit 0.5]",
+    "hit wall -x on XB3-T3-RB-T4 [x1, limit 1]",
+    "hit wall +y on T1-T2-XB1 [x1, limit 1]",
+    "hit wall -y on T6-T5-XB5 [x1, limit 1]",
+    "handling 50 N at the middle of KB--B3 along its +y [x1, limit 1]",
+    "handling 50 N at the middle of KB--B3 along its -y [x1, limit 1]",
+    "handling 50 N at node P1 along +x [x1, limit 1]"
+   ],
+   "s": 13.4
+  },
+  "rearstop": {
+   "name": "pack rear stop",
+   "cases": 9,
+   "support": "bond",
+   "drawn_mm3": 528.5,
+   "env_mm3": 34622.8,
+   "orig_mm3": 7622.6,
+   "case_names": [
+    "landing tilt30 az180 on XB3 [x2, limit 0.5]",
+    "landing tilt15 az180 on XB3 [x2, limit 0.5]",
+    "landing tilt15 az135 on XB2 [x2, limit 0.5]",
+    "landing tilt15 az225 on XB4 [x2, limit 0.5]",
+    "landing tilt30 az135 on XB2 [x2, limit 0.5]",
+    "landing tilt30 az225 on XB4 [x2, limit 0.5]",
+    "landing tilt30 az270 on XB5 [x2, limit 0.5]",
+    "landing tilt15 az270 on XB5 [x2, limit 0.5]",
+    "hit wall -x on XB3-T3-RB-T4 [x1, limit 1]"
+   ],
+   "s": 3.9
+  }
+ },
+ "twins": {
+  "node T7": [
+   "node T0",
+   "mirror"
+  ],
+  "node T6": [
+   "node T1",
+   "mirror"
+  ],
+  "node T5": [
+   "node T2",
+   "mirror"
+  ],
+  "node T4": [
+   "node T3",
+   "mirror"
+  ],
+  "node B5": [
+   "node B1",
+   "mirror"
+  ],
+  "node B6": [
+   "node B0",
+   "mirror"
+  ],
+  "node B4": [
+   "node B2",
+   "mirror"
+  ],
+  "node CMR": [
+   "node CML",
+   "mirror"
+  ],
+  "motor pod 4": [
+   "motor pod 1",
+   "mirror"
+  ],
+  "motor pod 3": [
+   "motor pod 2",
+   "mirror"
+  ],
+  "motor plate 2": [
+   "motor plate 1",
+   "pose"
+  ],
+  "motor plate 3": [
+   "motor plate 1",
+   "pose"
+  ],
+  "motor plate 4": [
+   "motor plate 1",
+   "pose"
+  ]
+ },
+ "his": [
+  "flow clip",
+  "motor plate"
+ ],
+ "wash_mm": 2.0,
+ "govern": "one foot XB1 tilt 30",
+ "n_cases": 565,
+ "req": true,
+ "landing": [
+  {
+   "name": "landing flat on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4",
+   "g": 61.7,
+   "h_cm": 30.0,
+   "after_failure": false
+  },
+  {
+   "name": "landing tilt15 az0 on XB7",
+   "g": 49.59,
+   "h_cm": 30.0,
+   "after_failure": false
+  },
+  {
+   "name": "landing tilt15 az45 on XB0",
+   "g": 39.72,
+   "h_cm": 30.0,
+   "after_failure": false
+  },
+  {
+   "name": "landing tilt15 az90 on XB1",
+   "g": 27.89,
+   "h_cm": 30.0,
+   "after_failure": false
+  },
+  {
+   "name": "landing tilt15 az135 on XB2",
+   "g": 29.35,
+   "h_cm": 30.0,
+   "after_failure": false
+  },
+  {
+   "name": "landing tilt15 az180 on XB3",
+   "g": 43.66,
+   "h_cm": 30.0,
+   "after_failure": false
+  },
+  {
+   "name": "landing tilt15 az225 on XB4",
+   "g": 27.4,
+   "h_cm": 30.0,
+   "after_failure": false
+  },
+  {
+   "name": "landing tilt15 az270 on XB5",
+   "g": 27.95,
+   "h_cm": 30.0,
+   "after_failure": false
+  },
+  {
+   "name": "landing tilt15 az315 on XB6",
+   "g": 39.7,
+   "h_cm": 30.0,
+   "after_failure": false
+  },
+  {
+   "name": "landing tilt30 az0 on XB7",
+   "g": 59.23,
+   "h_cm": 30.0,
+   "after_failure": false
+  },
+  {
+   "name": "landing tilt30 az45 on XB0",
+   "g": 38.61,
+   "h_cm": 30.0,
+   "after_failure": false
+  },
+  {
+   "name": "landing tilt30 az90 on XB1",
+   "g": 32.95,
+   "h_cm": 30.0,
+   "after_failure": false
+  },
+  {
+   "name": "landing tilt30 az135 on XB2",
+   "g": 2.88,
+   "h_cm": 30.0,
+   "after_failure": false
+  },
+  {
+   "name": "landing tilt30 az180 on XB3",
+   "g": 56.18,
+   "h_cm": 30.0,
+   "after_failure": false
+  },
+  {
+   "name": "landing tilt30 az225 on XB4",
+   "g": 2.87,
+   "h_cm": 30.0,
+   "after_failure": false
+  },
+  {
+   "name": "landing tilt30 az270 on XB5",
+   "g": 33.02,
+   "h_cm": 30.0,
+   "after_failure": false
+  },
+  {
+   "name": "landing tilt30 az315 on XB6",
+   "g": 38.61,
+   "h_cm": 30.0,
+   "after_failure": false
+  },
+  {
+   "name": "hit wall +x on NA-XB0-XB7",
+   "g": 12.48,
+   "h_cm": 11.5,
+   "after_failure": false
+  },
+  {
+   "name": "hit wall -x on XB3-T3-RB-T4",
+   "g": 29.73,
+   "h_cm": 11.5,
+   "after_failure": false
+  },
+  {
+   "name": "hit wall +y on T1-T2-XB1",
+   "g": 19.03,
+   "h_cm": 11.5,
+   "after_failure": false
+  },
+  {
+   "name": "hit wall -y on T6-T5-XB5",
+   "g": 19.03,
+   "h_cm": 11.5,
+   "after_failure": false
+  }
+ ],
+ "holders": {
+  "Unitree L2": "head mount",
+  "Pi 5 + Active Cooler": "core",
+  "UBEC 5 V": "core",
+  "ESC cap": "core",
+  "RX XR2": "core",
+  "light switch": "core",
+  "buck 12 V": "core",
+  "wires and plugs": "core",
+  "camera left": "node CML",
+  "camera right": "node CMR",
+  "camera rear": "node CMB",
+  "XT60W-M (drone side)": "core",
+  "battery Zeee 4S 5200": "pack carrier",
+  "velcro strap aft": "pack carrier",
+  "velcro strap fore": "pack carrier",
+  "motor plate 1": "motor pod 1",
+  "motor plate 2": "motor pod 2",
+  "motor plate 3": "motor pod 3",
+  "motor plate 4": "motor pod 4",
+  "flow clip": "core"
+ },
+ "note_pass5h": "pass5's pod1 and pod2 with the motor screw heads and washers cut (duet/overseer/pod_heads.py)"
+}

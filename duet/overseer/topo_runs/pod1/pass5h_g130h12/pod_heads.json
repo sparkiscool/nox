@@ -1,0 +1,63 @@
+{
+ "part": "pod1",
+ "tag": "g130h12",
+ "gen": "1.3",
+ "h": "1.2",
+ "engine_rc": 0,
+ "engine": {
+  "gen_cm3": 9.62,
+  "iterations": 0,
+  "layout_stop": "grey",
+  "total_s": 1400,
+  "peak_rss_gb": 2.34,
+  "accepted": false,
+  "status": null,
+  "fail": null,
+  "mass_drawn_g": 20.06,
+  "mass_topo_g": 25.63,
+  "h": 1.2
+ },
+ "rate": {
+  "worst": 0.662,
+  "worst_case": "landing tilt30 az0 on XB7 [x2, limit 0.5]",
+  "passed": true,
+  "fail": null,
+  "measure": "vm:1.54",
+  "hot": "loads and supports out"
+ },
+ "gate": {
+  "print_plain": {
+   "rc": 1,
+   "ok": false,
+   "line": "/home/runner/work/nox/nox/duet/overseer/topo_runs/pod1/pass5h_g130h12/pod1_print.stl FAIL {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [13898.2], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [{'kind': 'wall', 'thick_mm': 1.12, 'core_mm3': 2.12, 'at': [138.8, 139.2, 19.9], 'span': [2.5, 0.9, 0.1]}], 'acute_edges': 6, 'ok': False}"
+  },
+  "print_erode1.0": {
+   "rc": 1,
+   "ok": false,
+   "line": "/home/runner/work/nox/nox/duet/overseer/topo_runs/pod1/pass5h_g130h12/pod1_print.stl FAIL {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [12802.7], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [{'kind': 'wall', 'thick_mm': 1.12, 'core_mm3': 3.22, 'at': [138.9, 139.3, 20.0], 'span': [2.5, 1.2, 0.1]}], 'acute_edges': 6, 'ok': False}"
+  },
+  "mirror_plain": {
+   "rc": 1,
+   "ok": false,
+   "line": "/home/runner/work/nox/nox/duet/overseer/topo_runs/pod1/pass5h_g130h12/pod1_print_mirror.stl FAIL {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [13892.5], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [{'kind': 'wall', 'thick_mm': 1.12, 'core_mm3': 2.56, 'at': [-139.1, 139.5, 19.9], 'span': [3.1, 1.1, 0.1]}], 'acute_edges': 6, 'ok': False}"
+  },
+  "mirror_erode1.0": {
+   "rc": 1,
+   "ok": false,
+   "line": "/home/runner/work/nox/nox/duet/overseer/topo_runs/pod1/pass5h_g130h12/pod1_print_mirror.stl FAIL {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [12798.2], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [{'kind': 'wall', 'thick_mm': 1.12, 'core_mm3': 3.72, 'at': [-139.1, 139.6, 20.0], 'span': [3.1, 1.2, 0.1]}], 'acute_edges': 7, 'ok': False}"
+  },
+  "ok": false
+ },
+ "mass_g_cf": 27.11,
+ "screw_probe": {
+  "t3 one washer": {
+   "passed": "16 of 16",
+   "fails": []
+  },
+  "t4 two washers": {
+   "passed": "16 of 16",
+   "fails": []
+  }
+ },
+ "s": 1596
+}

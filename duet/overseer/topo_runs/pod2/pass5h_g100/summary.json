@@ -1,0 +1,60 @@
+{
+ "part": "pod2",
+ "name": "motor pod 2",
+ "pas": "pass5h",
+ "tag": "g100",
+ "gen_scale": 1.0,
+ "smoke": false,
+ "h": 1.8,
+ "backend": "direct",
+ "caps": {
+  "min_stage": 6,
+  "max_stage": 15,
+  "hold_stage": 20
+ },
+ "time_limit_s": 9000.0,
+ "gen_cm3": 6.71,
+ "setup_hash": "e55aef068ce3",
+ "fmm_path": "skfmm",
+ "factor": "pardiso",
+ "print_down_drone": [
+  0.0,
+  0.0,
+  -1.0
+ ],
+ "status": null,
+ "fail": null,
+ "engine_solid_ok": true,
+ "mass_drawn_g": 14.5,
+ "mass_engine_g": 18.31,
+ "worst_topo": 0.226,
+ "worst_topo_case": "handling 50 N at the middle of P1-B2 along its +y [x1, limit 1]",
+ "worst_drawn": 0.673,
+ "worst_drawn_case": "landing flat on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4 [x2, limit 0.5]",
+ "total_s": 511,
+ "peak_gb": 1.65194,
+ "peak_rss_gb": 1.6,
+ "iterations": 0,
+ "layout_stop": "max_stage",
+ "layout_s": 375,
+ "hurried": false,
+ "gate": {
+  "gate": {
+   "ok": true,
+   "line": "/home/runner/work/nox/nox/duet/overseer/topo_runs/pod2/pass5h_g100/pod2.stl PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [9683.8], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 5, 'ok': True}"
+  },
+  "wall2": {
+   "ok": true,
+   "line": "/home/runner/work/nox/nox/duet/overseer/topo_runs/pod2/pass5h_g100/pod2.stl PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [8889.9], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 5, 'ok': True}"
+  }
+ },
+ "print_extent_mm": [
+  59.5,
+  66.1,
+  29.0
+ ],
+ "mass_topo_g": 18.01,
+ "accepted": true,
+ "max_worst": 1.0,
+ "rule": "requirement: worst <= 1.0 on the x 1 / limit loads (the fine-grid rate, topo_rate.py, is the final word)"
+}

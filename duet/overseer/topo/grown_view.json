@@ -67,21 +67,21 @@
   },
   {
    "part": "motor pod 1",
-   "run": "pod1/pass5_g100h12",
+   "run": null,
    "status": "regrowing",
    "copies": {
     "motor pod 4": "mirror"
    },
-   "why": "grown pod fills the motor screw head and washer pockets (screw probe, 5 Dec); rerun with them kept out"
+   "why": "pass5h keeps the motor screw pockets clear but fails the solid check (1.12 mm wall from the setup); regrowing with the 6 x 4 lower arm tube",
+   "last_run": "pod1/pass5h_g100h12"
   },
   {
    "part": "motor pod 2",
-   "run": "pod2/pass5_g70",
-   "status": "regrowing",
+   "run": "pod2/pass5h_g100",
+   "status": "pass",
    "copies": {
     "motor pod 3": "mirror"
-   },
-   "why": "grown pod fills the motor screw head and washer pockets (screw probe, 5 Dec); rerun with them kept out"
+   }
   },
   {
    "part": "node CML",
@@ -117,8 +117,8 @@
   },
   {
    "part": "node B3",
-   "run": "B3/rq_full26_q100",
-   "status": "regrowing"
+   "run": "B3/rq_full26_Bx.cf.L_T7_T0_a250h100",
+   "status": "pass"
   },
   {
    "part": "node B7",
@@ -127,8 +127,10 @@
   },
   {
    "part": "node RB",
-   "run": "RB/rq_full26_Bx.cf_a250",
-   "status": "regrowing"
+   "run": null,
+   "status": "drawn",
+   "last_run": "RB/rq_full26_Bx.cf.L_T7_T0_a400h100",
+   "why": "passes as drawn (0.77, vm:1.54); the grown runs read worse (1.39 to 1.91)"
   },
   {
    "part": "node NA",

@@ -1,0 +1,15 @@
+$ NOX_STRENGTH_MEASURE=vm:1.54 NOX_STRENGTH_ELEMENT=im GH_PASS=pass5h bash duet/overseer/gh_job.sh pod2 g70 0.7 9000
+gh_job rc 0 544 s
+$ python3 nox/solid_check.py /home/runner/work/nox/nox/duet/overseer/topo_runs/pod2/pass5h_g70/pod2_print.stl
+/home/runner/work/nox/nox/duet/overseer/topo_runs/pod2/pass5h_g70/pod2_print.stl PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [7918.6], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 2, 'ok': True}
+
+$ python3 nox/solid_check.py /home/runner/work/nox/nox/duet/overseer/topo_runs/pod2/pass5h_g70/pod2_print.stl --erode 1.0
+/home/runner/work/nox/nox/duet/overseer/topo_runs/pod2/pass5h_g70/pod2_print.stl PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [7183.9], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 3, 'ok': True}
+
+$ python3 nox/solid_check.py /home/runner/work/nox/nox/duet/overseer/topo_runs/pod2/pass5h_g70/pod2_print_mirror.stl
+/home/runner/work/nox/nox/duet/overseer/topo_runs/pod2/pass5h_g70/pod2_print_mirror.stl FAIL {'bodies_plain': 2, 'bodies_eroded': 1, 'eroded_volumes_mm3': [7920.2], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 2, 'ok': False}
+
+$ python3 nox/solid_check.py /home/runner/work/nox/nox/duet/overseer/topo_runs/pod2/pass5h_g70/pod2_print_mirror.stl --erode 1.0
+/home/runner/work/nox/nox/duet/overseer/topo_runs/pod2/pass5h_g70/pod2_print_mirror.stl FAIL {'bodies_plain': 2, 'bodies_eroded': 1, 'eroded_volumes_mm3': [7184.9], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 3, 'ok': False}
+
+POD_HEADS {"part": "pod2", "tag": "g70", "rate": 0.372, "passed": true, "gate": false, "probe": {"t3 one washer": "16 of 16", "t4 two washers": "16 of 16"}, "s": 585}

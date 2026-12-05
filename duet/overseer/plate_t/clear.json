@@ -1,0 +1,233 @@
+{
+ "rows": [
+  {
+   "rise": 0.0,
+   "rods_min": [
+    [
+     12.22,
+     "B6-T7"
+    ],
+    [
+     12.22,
+     "T0-B0"
+    ],
+    [
+     14.41,
+     "HL+-CA0"
+    ],
+    [
+     14.41,
+     "HL--CA3"
+    ],
+    [
+     14.78,
+     "HU+-RC"
+    ]
+   ],
+   "rods_under_12": [],
+   "parts_min": [
+    [
+     5.38,
+     "core"
+    ],
+    [
+     13.5,
+     "head mount"
+    ],
+    [
+     14.46,
+     "carbon tubes 6 x 4: boom (12)"
+    ],
+    [
+     14.9,
+     "carbon tubes 6 x 4: arm (6)"
+    ],
+    [
+     17.24,
+     "carbon tubes 6 x 4: tie (16)"
+    ],
+    [
+     17.47,
+     "node T0"
+    ]
+   ],
+   "printed_under_wash": [],
+   "l2_field_margin_deg": 22.31
+  },
+  {
+   "rise": 1.0,
+   "rods_min": [
+    [
+     12.33,
+     "B6-T7"
+    ],
+    [
+     12.33,
+     "T0-B0"
+    ],
+    [
+     13.79,
+     "HU+-RC"
+    ],
+    [
+     13.79,
+     "HU--RC"
+    ],
+    [
+     15.41,
+     "HL+-CA0"
+    ]
+   ],
+   "rods_under_12": [],
+   "parts_min": [
+    [
+     6.32,
+     "core"
+    ],
+    [
+     12.63,
+     "head mount"
+    ],
+    [
+     15.46,
+     "carbon tubes 6 x 4: boom (12)"
+    ],
+    [
+     15.9,
+     "carbon tubes 6 x 4: arm (6)"
+    ],
+    [
+     16.79,
+     "node T0"
+    ],
+    [
+     16.79,
+     "node T7"
+    ]
+   ],
+   "printed_under_wash": [],
+   "l2_field_margin_deg": 22.4
+  },
+  {
+   "rise": 2.0,
+   "rods_min": [
+    [
+     12.44,
+     "B6-T7"
+    ],
+    [
+     12.44,
+     "T0-B0"
+    ],
+    [
+     12.8,
+     "HU+-RC"
+    ],
+    [
+     12.8,
+     "HU--RC"
+    ],
+    [
+     16.41,
+     "HL+-CA0"
+    ]
+   ],
+   "rods_under_12": [],
+   "parts_min": [
+    [
+     7.27,
+     "core"
+    ],
+    [
+     11.77,
+     "head mount"
+    ],
+    [
+     16.14,
+     "node T0"
+    ],
+    [
+     16.14,
+     "node T7"
+    ],
+    [
+     16.46,
+     "carbon tubes 6 x 4: boom (12)"
+    ],
+    [
+     16.9,
+     "carbon tubes 6 x 4: arm (6)"
+    ]
+   ],
+   "printed_under_wash": [],
+   "l2_field_margin_deg": 22.49
+  },
+  {
+   "rise": 3.0,
+   "rods_min": [
+    [
+     11.82,
+     "HU+-RC"
+    ],
+    [
+     11.82,
+     "HU--RC"
+    ],
+    [
+     12.56,
+     "B6-T7"
+    ],
+    [
+     12.56,
+     "T0-B0"
+    ],
+    [
+     17.41,
+     "HL+-CA0"
+    ]
+   ],
+   "rods_under_12": [
+    [
+     11.82,
+     "HU+-RC"
+    ],
+    [
+     11.82,
+     "HU--RC"
+    ]
+   ],
+   "parts_min": [
+    [
+     8.24,
+     "core"
+    ],
+    [
+     10.94,
+     "head mount"
+    ],
+    [
+     15.54,
+     "node T0"
+    ],
+    [
+     15.54,
+     "node T7"
+    ],
+    [
+     17.19,
+     "carbon tubes 6 x 4: boom (12)"
+    ],
+    [
+     17.9,
+     "carbon tubes 6 x 4: arm (6)"
+    ]
+   ],
+   "printed_under_wash": [],
+   "l2_field_margin_deg": 22.57
+  }
+ ],
+ "rule": "rods >= 12 off the prop bands (design.py rod_clearance; v2.py '12 needed'), printed bodies >= 2.0 (wash), cage first >= 3 (the props read 21.1 to 24.2 in system_check t6, E; a rise of d moves a disc's support by d at most)",
+ "topo_self_checks": {
+  "rod_clearance_min_mm": 12.22
+ }
+}

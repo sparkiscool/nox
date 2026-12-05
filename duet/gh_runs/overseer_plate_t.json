@@ -1,0 +1,9 @@
+{
+ "_why": "Motor plate thickness (Spark 5 Dec: 3, 4, 5, 6 mm compared for stiffness and motor vibration; worker plate-thick). One job a thickness, each the same pipeline (duet/overseer/plate_t.py job): the drone built with that plate (the motor and prop rise by t - 3, the plate's underside stays on the pods' bosses), topo_prep for motor plate 1 (pass5's options, PCTG-CF), topo_run x 1.0 and its h 1.0 rating (vm:1.54 on the im element), the drawn plate rated the same way (Drawn first), nox/solid_check.py plain and at erode 1.0 on both print files and their x-mirrors, the plate FE (stiffness and modes with the motor and prop on it, h 1.0 and 0.5), the screw probe; one summary <out>/plate_t.json.",
+ "runs": [
+  {"name": "plate-t3", "cmd": "python3 -u duet/overseer/plate_t.py job 3", "out": "duet/overseer/topo_runs/plate1/pt3", "minutes": 120},
+  {"name": "plate-t4", "cmd": "python3 -u duet/overseer/plate_t.py job 4", "out": "duet/overseer/topo_runs/plate1/pt4", "minutes": 120},
+  {"name": "plate-t5", "cmd": "python3 -u duet/overseer/plate_t.py job 5", "out": "duet/overseer/topo_runs/plate1/pt5", "minutes": 120},
+  {"name": "plate-t6", "cmd": "python3 -u duet/overseer/plate_t.py job 6", "out": "duet/overseer/topo_runs/plate1/pt6", "minutes": 120}
+ ]
+}
