@@ -1,0 +1,63 @@
+{
+ "part": "pod2",
+ "tag": "g70",
+ "gen": "0.7",
+ "h": null,
+ "engine_rc": 0,
+ "engine": {
+  "gen_cm3": 4.7,
+  "iterations": 0,
+  "layout_stop": "grey",
+  "total_s": 479,
+  "peak_rss_gb": 1.61,
+  "accepted": true,
+  "status": null,
+  "fail": null,
+  "mass_drawn_g": 14.5,
+  "mass_topo_g": 15.51,
+  "h": 1.8
+ },
+ "rate": {
+  "worst": 0.372,
+  "worst_case": "landing flat on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4 [x2, limit 0.5]",
+  "passed": true,
+  "fail": null,
+  "measure": "vm:1.54",
+  "hot": "loads and supports out"
+ },
+ "gate": {
+  "print_plain": {
+   "rc": 0,
+   "ok": true,
+   "line": "/home/runner/work/nox/nox/duet/overseer/topo_runs/pod2/pass5h_g70/pod2_print.stl PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [7918.6], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 2, 'ok': True}"
+  },
+  "print_erode1.0": {
+   "rc": 0,
+   "ok": true,
+   "line": "/home/runner/work/nox/nox/duet/overseer/topo_runs/pod2/pass5h_g70/pod2_print.stl PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [7183.9], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 3, 'ok': True}"
+  },
+  "mirror_plain": {
+   "rc": 1,
+   "ok": false,
+   "line": "/home/runner/work/nox/nox/duet/overseer/topo_runs/pod2/pass5h_g70/pod2_print_mirror.stl FAIL {'bodies_plain': 2, 'bodies_eroded': 1, 'eroded_volumes_mm3': [7920.2], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 2, 'ok': False}"
+  },
+  "mirror_erode1.0": {
+   "rc": 1,
+   "ok": false,
+   "line": "/home/runner/work/nox/nox/duet/overseer/topo_runs/pod2/pass5h_g70/pod2_print_mirror.stl FAIL {'bodies_plain': 2, 'bodies_eroded': 1, 'eroded_volumes_mm3': [7184.9], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 3, 'ok': False}"
+  },
+  "ok": false
+ },
+ "mass_g_cf": 16.41,
+ "screw_probe": {
+  "t3 one washer": {
+   "passed": "16 of 16",
+   "fails": []
+  },
+  "t4 two washers": {
+   "passed": "16 of 16",
+   "fails": []
+  }
+ },
+ "s": 585
+}
