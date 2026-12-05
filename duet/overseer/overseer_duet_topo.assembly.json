@@ -681,15 +681,56 @@
    "group": "cage nodes",
    "color": "#e8e4da",
    "note": "moment-free socket node (concurrent axes)",
-   "mass_g": 26.4,
+   "mass_g": 26.39,
    "cg": [
+    -261.34,
+    -0.27,
+    22.08
+   ],
+   "stage": 0,
+   "solid_check_fx": true,
+   "mesh": "duet/overseer/meshes_topo/CMB_topo.stl",
+   "mesh_drawn": "duet/overseer/meshes/node_cmb.stl",
+   "mass_drawn_g": 26.4,
+   "cg_drawn": [
     -262.39,
     0.0,
     -28.59
    ],
-   "stage": 0,
-   "solid_check_fx": true,
-   "mesh": "duet/overseer/meshes/node_cmb.stl"
+   "pose_drawn": null,
+   "pose": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     -48.602783203
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "topo": {
+    "run": "duet/overseer/topo_runs/CMB/pass5_g100h12",
+    "accepted": true,
+    "worst_topo": 0.533,
+    "worst_drawn": 1.674,
+    "twin_of": null
+   }
   },
   {
    "name": "node NA",
@@ -951,15 +992,56 @@
    "group": "pods",
    "color": "#e8e4da",
    "note": "the pod: hub on three members (arm, brace, leg) and four \u00d812 boss on \u00d86 ribs, 21 out on the diagonals, Ruthex M3 inserts (\u00d84.0 x 6.7) for the motor plate's screws",
-   "mass_g": 20.06,
+   "mass_g": 23.16,
    "cg": [
+    131.69,
+    122.9,
+    23.0
+   ],
+   "stage": 0,
+   "solid_check_fx": true,
+   "mesh": "duet/overseer/meshes_topo/pod1_topo.stl",
+   "mesh_drawn": "duet/overseer/meshes/motor_pod_1.stl",
+   "mass_drawn_g": 20.06,
+   "cg_drawn": [
     131.35,
     122.76,
     -51.09
    ],
-   "stage": 0,
-   "solid_check_fx": true,
-   "mesh": "duet/overseer/meshes/motor_pod_1.stl"
+   "pose_drawn": null,
+   "pose": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     -72.964317322
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "topo": {
+    "run": "duet/overseer/topo_runs/pod1/pass5_g100h12",
+    "accepted": true,
+    "worst_topo": 0.687,
+    "worst_drawn": 1.152,
+    "twin_of": null
+   }
   },
   {
    "name": "motor plate 1",
@@ -1363,15 +1445,56 @@
    "group": "pods",
    "color": "#e8e4da",
    "note": "the pod: hub on three members (arm, brace, leg) and four \u00d812 boss on \u00d86 ribs, 21 out on the diagonals, Ruthex M3 inserts (\u00d84.0 x 6.7) for the motor plate's screws",
-   "mass_g": 20.06,
+   "mass_g": 23.16,
    "cg": [
+    131.69,
+    -122.9,
+    23.0
+   ],
+   "stage": 0,
+   "solid_check_fx": true,
+   "mesh": "duet/overseer/meshes_topo/pod4_topo.stl",
+   "mesh_drawn": "duet/overseer/meshes/motor_pod_4.stl",
+   "mass_drawn_g": 20.06,
+   "cg_drawn": [
     131.36,
     -122.76,
     -51.09
    ],
-   "stage": 0,
-   "solid_check_fx": true,
-   "mesh": "duet/overseer/meshes/motor_pod_4.stl"
+   "pose_drawn": null,
+   "pose": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     -72.964317322
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "topo": {
+    "run": "duet/overseer/topo_runs/pod1/pass5_g100h12 (mirrored in y)",
+    "accepted": true,
+    "worst_topo": 0.687,
+    "worst_drawn": 1.152,
+    "twin_of": "motor pod 1"
+   }
   },
   {
    "name": "motor plate 4",
@@ -3127,7 +3250,7 @@
    "min_hz": 100
   }
  ],
- "mass_total_g": 2281.4,
+ "mass_total_g": 2287.6,
  "cg": [
   -0.03,
   0.26,
@@ -9625,6 +9748,26 @@
     "worst_drawn": 0.53
    },
    {
+    "part": "node CMB",
+    "mass_drawn_g": 26.4,
+    "mass_topo_g": 26.39,
+    "delta_g": -0.01,
+    "run": "duet/overseer/topo_runs/CMB/pass5_g100h12",
+    "accepted": true,
+    "worst_topo": 0.533,
+    "worst_drawn": 1.674
+   },
+   {
+    "part": "motor pod 1",
+    "mass_drawn_g": 20.06,
+    "mass_topo_g": 23.16,
+    "delta_g": 3.1,
+    "run": "duet/overseer/topo_runs/pod1/pass5_g100h12",
+    "accepted": true,
+    "worst_topo": 0.687,
+    "worst_drawn": 1.152
+   },
+   {
     "part": "motor plate 1",
     "mass_drawn_g": 4.19,
     "mass_topo_g": 3.47,
@@ -9675,6 +9818,16 @@
     "worst_drawn": null
    },
    {
+    "part": "motor pod 4",
+    "mass_drawn_g": 20.06,
+    "mass_topo_g": 23.16,
+    "delta_g": 3.1,
+    "run": "duet/overseer/topo_runs/pod1/pass5_g100h12 (mirrored in y)",
+    "accepted": true,
+    "worst_topo": 0.687,
+    "worst_drawn": 1.152
+   },
+   {
     "part": "motor plate 4",
     "mass_drawn_g": 4.19,
     "mass_topo_g": 3.47,
@@ -9707,9 +9860,7 @@
    "node RC",
    "node RB",
    "node CML",
-   "node CMB",
    "node NA",
-   "motor pod 1",
    "core",
    "head mount",
    "pack carrier"

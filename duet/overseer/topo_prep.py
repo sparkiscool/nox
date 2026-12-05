@@ -61,6 +61,18 @@ PLATES = False      # pass5 (--plates): the motor plate is run too (plate 1; 2 t
 PLATE_HOLD = {}     # what motor plate 1 holds (its motor), set in main before the pods take the plate's load
 PARAMS = {}         # the build's design parameters (main): the pack's holds (pack_holds)
 ROOM_K = {}         # --room key=body,grow: one part's body room and chunk growth (pass5: one build for every part)
+LINING = {}         # pass6 (--lining key=mm): that part's socket collars drawn this much thicker than built, so a 2.0 collar wall with
+#                     0.5 resin grooves keeps 2.0 at the grooves (pass5's audit: the core's and the head's collars read 1.0 to 1.5)
+PATCH_FIT = False   # pass6 (--patch-fit): each held skin (and the rear stop's bond) grown into its part by the least of 0, 2, 4.5, 7 mm
+#                     that leaves no wall under 2.0 in it by the gate's own rule (topo.audit.drawn_walls): a skin's box or a strap's skin
+#                     cut a wall into a 0.8 to 1.5 mm slice (pass6's first audit: the core's front wall under the UBEC's box 1,032 mm3 at
+#                     1.5, the L2's skin on the head 1.41, the carrier's bars under the straps 3,739 mm3 at 1.5, the bond 0.8, the rear
+#                     camera's on CMB 1.5). One fixed growth (2.0) left 1.5 where the box face sat 0.5 short of a wall; an axis opening
+#                     broke the shelf's skins into 0.5 mm layers (manifold on coplanar copies)
+FIT_STEPS = (0.0, 2.0, 4.5, 7.0)
+CLIP = {}           # pass6 (--clip key=mm): that part's room clipped to its drawn part's box + mm a side (the whole core: 189 mm of room
+#                     on a 180 bed, over the grid's 300,000 cells at h 2.2)
+NODE_PICKS = None   # pass6 (--node-picks json): the node worker's picked results (duet/overseer/topo/node_picks.json) kept out as built
 # mirror twins: (base, how). mirror: the base's result mirrored in y, its own print file (B4, B6 and CMR too: the drawn manifest
 # poses the base's file with a y-mirror, which a topology result, not mirror-symmetric in itself, cannot share)
 TWIN_OF = {"node T7": ("node T0", "mirror"), "node T6": ("node T1", "mirror"), "node T5": ("node T2", "mirror"),
@@ -177,6 +189,22 @@ def chunk_room(orig, g=ROOM_GROW, chunk=CHUNK):
     return U(parts)
 
 
+def fit_patch(orig, patch):
+    """the skin grown into the part (nudged, inside orig) by the least of FIT_STEPS that leaves no wall under 2.0 in it by the gate's
+    rule (topo.audit.drawn_walls on the skin alone): (skin, growth mm). If none is clean, the part's whole section in the skin's box
+    ("box": a strap's U skin round a bar stayed 1.5 to 1.8 thick at every growth; the bar's own section there has no thin wall)"""
+    from duet.topo.audit import drawn_walls
+    for g_ in FIT_STEPS:
+        p_ = patch if g_ == 0 else orig ^ nudged(patch, g_)
+        try:
+            if not drawn_walls(p_, mf.Manifold()):
+                return p_, g_
+        except Exception:                                   # noqa: BLE001  (an empty or degenerate skin: take the next step)
+            continue
+    bb = np.asarray(patch.bounding_box(), float)
+    return orig ^ box(bb[:3] - 0.01, bb[3:] + 0.01), "box"
+
+
 def nudged(m, t):
     """m moved +-t along each axis, unioned (a cheap offset for contact patches)"""
     return U([m.translate((s * t * e).tolist()) for e in np.eye(3) for s in (1.0, -1.0)])
@@ -224,11 +252,16 @@ def sockets(D, nodes, orig, down):
     return out
 
 
-def socket_interfaces(S, socks, orig):
+def socket_interfaces(S, socks, orig, lining=0.0):
     from duet.lib import geom as G
     for q in socks:
         u, a0, a1 = q["u"], q["a0"], q["a1"]
         S.drawn.append(orig ^ G.cyl(a0 - u * 2.0, a1, q["ro"] + 0.3, seg=40))
+        if lining > 0:                         # the collar this much thicker (LINING); its bore, grooves and vent cut below as built
+            ln_ = G.cyl(a0 - u * 0.3, a1, q["R0"] + q["w"] + lining, seg=40) - G.cyl(a0 - u * 1.0, a1 + u * 1.0, q["R"], seg=40)
+            if q["vent"] is not None:          # the vent's own keep (from the collar's face out) stays clear
+                ln_ = ln_ - G.cyl(q["vb"], q["vb"] + q["vent"] * (q["vlen"] + 13.0), 1.05, seg=12)
+            S.drawn.append(ln_)
         S.bores.append(G.cyl(a0 - u * 0.3, a1 + u * 0.5, q["R0"] + q["w"] - 0.6, seg=40) - orig)   # every hole as built
         S.bores.append(G.cyl(a1 - u * 0.2, a1 + u * 60.0, q["R"] + 0.9, seg=32))                     # bore and lead-in past the mouth
         if q["vent"] is not None:
@@ -241,7 +274,8 @@ def socket_interfaces(S, socks, orig):
         S.region(q["nm"] + ":floor", G.cyl(a0 - u * 0.6, a0 + u * L3, rl, seg=40))
         q["mouth"] = G.cyl(a1 - u * 0.01, a1 + u * 40.0, q["ro"] + 2.0, seg=40)
     for q in socks:                            # nothing grows on along a rod past its mouth (but the part's other collars)
-        S.keep.append(q["mouth"] - U([G.cyl(o["a0"] - o["u"] * 2.0, o["a1"], o["ro"] + 0.3) for o in socks if o is not q]))
+        S.keep.append(q["mouth"] - U([G.cyl(o["a0"] - o["u"] * 2.0, o["a1"], max(o["ro"] + 0.3, o["R0"] + o["w"] + lining + 0.1))
+                                       for o in socks if o is not q]))
 
 
 def face_interface(S, D, n, q, orig):
@@ -319,6 +353,10 @@ def holders(D, solids, printed, only=None):
     return out
 
 
+HOLD_D = 1.5        # mm of each bearing face's feature drawn as its hold (pass6 --hold-depth 3: 1.5 left the core's 5 mm returns and the
+#                     carrier's 4 mm guides a 1.5 slice drawn, under the 2.0 wall)
+
+
 def pack_holds(name, orig, solids):
     """pass5, the carrier's system pass (5 Dec; three setups failed: the pack's whole inertia on a box skin round it, the contact
     skin, the strap patches unjoined): where the pack bears (design._strap_pack_v5): up on the strap bars' feet (through the TPU
@@ -336,17 +374,19 @@ def pack_holds(name, orig, solids):
         for (b0, b1), nm in zip(bars, ("aft", "fore")):
             xm = (b0 + b1) / 2
             out[f"foot {nm}"] = orig ^ box([xm - S_["foot"] / 2 - 0.5, -W / 2 + 1.0, zt + S_["pad"] - 0.5],
-                                           [xm + S_["foot"] / 2 + 0.5, W / 2 - 1.0, zt + S_["pad"] + 1.5])
+                                           [xm + S_["foot"] / 2 + 0.5, W / 2 - 1.0, zt + S_["pad"] + HOLD_D])
             for sy, sn in ((1, "+y"), (-1, "-y")):
-                ya, yb = sorted((sy * (yi - 0.5), sy * (yi + 1.5)))
+                ya, yb = sorted((sy * (yi - 0.5), sy * (yi + HOLD_D)))
                 out[f"guide {nm} {sn}"] = orig ^ box([b0, ya, zt - S_["gd"]], [b1, yb, zt])
         if "pack rear stop" in solids:
             out["bond"] = orig ^ nudged(solids["pack rear stop"], 0.8)
+            if PATCH_FIT:                      # the 0.8 skin alone is a 0.8 slice (pass6's audit): grown to a clean 2.0
+                out["bond"] = fit_patch(orig, out["bond"])[0]
     elif name == "core":
         xf = xp + L / 2 + S_["gap"]
         for sy, sn in ((1, "+y"), (-1, "-y")):
             ra, rb = sorted((sy * (W / 2 - S_["ret"]), sy * yo))
-            out[f"return {sn}"] = orig ^ box([xf - 0.5, ra, zt - S_["gd"]], [xf + 1.5, rb, zt - S_["ret_top"]])
+            out[f"return {sn}"] = orig ^ box([xf - 0.5, ra, zt - S_["gd"]], [xf + HOLD_D, rb, zt - S_["ret_top"]])
     out = {k: v for k, v in out.items() if not v.is_empty() and v.volume() > 3.0}
     xa, xf_ = [(b0 + b1) / 2 for b0, b1 in bars]
     return out, dict(x_cg=float(xp), x_aft=float(xa), x_fore=float(xf_), mass=float(PK["m"]))
@@ -360,7 +400,7 @@ def part_setup(D, A, name, key, cases, keep_all, swap, rods_all, solids, hold):
     S = Setup(key, name, print_down=pd, material="PCTG-CF" if name.startswith("node ") and row.get("material") == "pctg_cf" else "PCTG")
     nodes = part_nodes(D, name)
     socks = sockets(D, nodes, orig, pd)
-    socket_interfaces(S, socks, orig)
+    socket_interfaces(S, socks, orig, LINING.get(key, 0.0))
     by = {(q["node"], q["other"]): q for q in socks}
     tips = D.extra.get("tips", {})
     for n in nodes:
@@ -379,6 +419,9 @@ def part_setup(D, A, name, key, cases, keep_all, swap, rods_all, solids, hold):
             patch = orig ^ box(bb[:3] - SKIN, bb[3:] + SKIN)
         if patch.is_empty():
             continue
+        if PATCH_FIT:                               # no slice under 2.0 left drawn at the skin's faces
+            patch, g_ = fit_patch(orig, patch)
+            S.notes.append(f"held {nm}: skin grown {g_} mm into the part (no wall under 2.0 in it)")
         S.drawn.append(patch)
         held[nm] = (S.region(f"held {nm}", patch), mg)
         S.notes.append(f"held {nm}: {patch.volume():.0f} mm3 skin, {mg} g")
@@ -417,6 +460,10 @@ def part_setup(D, A, name, key, cases, keep_all, swap, rods_all, solids, hold):
     if brm > 0:
         S.env = U([S.env] + [nudged(d, brm) for d in S.drawn])
         S.notes.append(f"room: + every drawn body grown {brm} mm (body room), chunks grown {rgw}")
+    if key in CLIP:
+        ob = np.asarray(orig.bounding_box(), float)
+        S.env = S.env ^ box(ob[:3] - CLIP[key], ob[3:] + CLIP[key])
+        S.notes.append(f"room: within the drawn part's box + {CLIP[key]} mm a side (the bed and the grid)")
     bb = np.asarray(S.env.bounding_box(), float); clip = box(bb[:3] - 2, bb[3:] + 2)
     others = [m ^ clip for nm, m in solids.items() if nm != name and not nm.startswith("carbon")]
     S.keep += [U(others), rods_all ^ clip, keep_all ^ clip]
@@ -547,12 +594,19 @@ def main():
     ap.add_argument("--req", action="store_true", help="the requirement's cases (pass5, Spark 5 Dec: duet/overseer/req_loads.py)")
     ap.add_argument("--plates", action="store_true", help="run motor plate 1 too (2 to 4 its posed copies)")
     ap.add_argument("--room", action="append", default=[], help="key=body,grow: that part's body room and chunk growth")
+    ap.add_argument("--lining", action="append", default=[], help="key=mm: that part's socket collars this much thicker (pass6)")
+    ap.add_argument("--patch-fit", action="store_true", help="each held skin grown into its part until no wall under 2.0 (pass6)")
+    ap.add_argument("--hold-depth", type=float, default=1.5, help="mm of each pack bearing feature drawn as its hold (pass6: 3)")
+    ap.add_argument("--clip", action="append", default=[], help="key=mm: that part's room within its drawn box + mm a side (pass6)")
+    ap.add_argument("--node-picks", help="the node worker's picks JSON: picked node results kept out as built (pass6)")
     ap.add_argument("--rod-room", action="store_true", help="nodes: only the bore linings, face and bosses fixed, room round and between "
                     "the sockets (duet/lib/node_room.py, Spark 4 Dec)")
     a = ap.parse_args()
     globals().update(BODY_ROOM=a.body_room, ROOM_GROW=a.room_grow, STRAP_SKIN=a.strap_skin, SLIDE_DIRS=1 if a.slide_first else None,
                      HSET={k: float(v) for k, v in (x.split("=") for x in a.h)}, REQ=a.req, PLATES=a.plates,
-                     ROOM_K={k: tuple(float(t) for t in v.split(",")) for k, v in (x.split("=") for x in a.room)})
+                     ROOM_K={k: tuple(float(t) for t in v.split(",")) for k, v in (x.split("=") for x in a.room)},
+                     LINING={k: float(v) for k, v in (x.split("=") for x in a.lining)}, PATCH_FIT=a.patch_fit, NODE_PICKS=a.node_picks,
+                     CLIP={k: float(v) for k, v in (x.split("=") for x in a.clip)}, HOLD_D=a.hold_depth)
     if a.plates:
         TWIN_OF.update({f"motor plate {k}": ("motor plate 1", "pose") for k in (2, 3, 4)})
     if a.rod_room:
@@ -578,6 +632,15 @@ def main():
         c = np.asarray(pr["centre"], float); ht = pr.get("half_t_mm", 7.0)
         keep.append(G.cyl(c + [0, 0, -ht - WASH], c + [0, 0, ht + WASH], pr["r_mm"] + WASH, seg=96))
     solids = {nm: to_man(t) for nm, t in D.solids.items()}
+    if NODE_PICKS:                                 # the picked node results, unioned with the drawn node, kept out of every room
+        npk = json.load(open(NODE_PICKS))["nodes"]
+        for n_, v_ in npk.items():
+            pk_, nm_ = v_.get("pick"), f"node {n_}"
+            fn_ = os.path.join(HERE, "topo_runs", n_, str(pk_), f"{n_}_drone.stl")
+            if not pk_ or pk_ == "drawn" or nm_ not in solids or not os.path.exists(fn_):
+                continue
+            solids[nm_] = U([solids[nm_], to_man(trimesh.load(fn_, force="mesh"))])
+            print(f"node pick {n_}: {pk_} kept out", flush=True)
     for o in A["openings"]:
         if o["part"] not in solids or o["part"].startswith(("battery", "flow")):
             continue

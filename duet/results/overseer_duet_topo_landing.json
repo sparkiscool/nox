@@ -1,13 +1,13 @@
 {
- "mass_g": 2346.9,
+ "mass_g": 2287.6,
  "layers": "on (layers.print_dirs(overseer_duet_topo.assembly.json))",
  "model": "v2land node-only",
  "cases": [
   {
    "case": "flat on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4",
    "kind": "flat",
-   "v": 4.276,
-   "h_cm": 93.2,
+   "v": 4.311,
+   "h_cm": 94.7,
    "fail": "spring capacity",
    "where": "velcro pack: up the two strap bars' feet, sideways the guides (E about 300 N each off the ",
    "g_fail": 96.57,
@@ -25,11 +25,11 @@
   {
    "case": "tilt20 az0 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4",
    "kind": "tilt20",
-   "v": 3.767,
-   "h_cm": 72.3,
+   "v": 3.806,
+   "h_cm": 73.8,
    "fail": "moment_i",
    "where": "HL+-B0",
-   "g_fail": 62.78,
+   "g_fail": 63.44,
    "touch": [
     "XB0",
     "XB3",
@@ -44,11 +44,11 @@
   {
    "case": "tilt20 az45 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4",
    "kind": "tilt20",
-   "v": 3.948,
-   "h_cm": 79.4,
+   "v": 3.608,
+   "h_cm": 66.3,
    "fail": "moment_i",
-   "where": "HL+-B0",
-   "g_fail": 72.99,
+   "where": "CMB-RB",
+   "g_fail": 70.45,
    "touch": [
     "XB0",
     "XB3",
@@ -63,8 +63,8 @@
   {
    "case": "tilt20 az90 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4",
    "kind": "tilt20",
-   "v": 4.181,
-   "h_cm": 89.1,
+   "v": 4.213,
+   "h_cm": 90.5,
    "fail": "spring capacity",
    "where": "velcro pack: up the two strap bars' feet, sideways the guides (E about 300 N each off the ",
    "g_fail": 96.57,
@@ -82,11 +82,11 @@
   {
    "case": "tilt20 az135 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4",
    "kind": "tilt20",
-   "v": 4.07,
-   "h_cm": 84.4,
+   "v": 4.052,
+   "h_cm": 83.7,
    "fail": "moment_i",
    "where": "CMB-RB",
-   "g_fail": 87.34,
+   "g_fail": 85.87,
    "touch": [
     "XB0",
     "XB3",
@@ -101,11 +101,11 @@
   {
    "case": "tilt20 az180 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4",
    "kind": "tilt20",
-   "v": 4.393,
-   "h_cm": 98.4,
+   "v": 4.412,
+   "h_cm": 99.2,
    "fail": "moment_i",
    "where": "CMB-RB",
-   "g_fail": 81.72,
+   "g_fail": 81.42,
    "touch": [
     "XB0",
     "XB3",
@@ -120,8 +120,8 @@
   {
    "case": "tilt20 az225 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4",
    "kind": "tilt20",
-   "v": 4.748,
-   "h_cm": 114.9,
+   "v": 4.808,
+   "h_cm": 117.8,
    "fail": "spring capacity",
    "where": "velcro pack: up the two strap bars' feet, sideways the guides (E about 300 N each off the ",
    "g_fail": 96.57,
@@ -139,8 +139,8 @@
   {
    "case": "tilt20 az270 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4",
    "kind": "tilt20",
-   "v": 4.358,
-   "h_cm": 96.8,
+   "v": 4.408,
+   "h_cm": 99.0,
    "fail": "spring capacity",
    "where": "velcro pack: up the two strap bars' feet, sideways the guides (E about 300 N each off the ",
    "g_fail": 96.57,
@@ -158,11 +158,11 @@
   {
    "case": "tilt20 az315 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4",
    "kind": "tilt20",
-   "v": 4.381,
-   "h_cm": 97.8,
+   "v": 4.432,
+   "h_cm": 100.1,
    "fail": "moment_j",
    "where": "CMB-KL-",
-   "g_fail": 85.75,
+   "g_fail": 85.97,
    "touch": [
     "XB0",
     "XB3",
@@ -175,13 +175,13 @@
    ]
   },
   {
-   "case": "corner hit 35 g on XB7 alone, dir (+0.93 -0.00 -0.37)",
+   "case": "corner hit 35 g on XB7 alone, dir (+0.93 -0.00 -0.36)",
    "kind": "corner",
-   "v": 2.83,
-   "h_cm": 40.8,
+   "v": 2.593,
+   "h_cm": 34.3,
    "fail": "moment_j",
    "where": "RC-T7",
-   "g_fail": 54.42,
+   "g_fail": 51.12,
    "touch": [
     "XB7"
    ]
@@ -189,11 +189,11 @@
   {
    "case": "one foot XB0 tilt 30",
    "kind": "one foot 30",
-   "v": 3.653,
-   "h_cm": 68.0,
+   "v": 3.719,
+   "h_cm": 70.5,
    "fail": "moment_i",
    "where": "HL+-B0",
-   "g_fail": 57.75,
+   "g_fail": 59.29,
    "touch": [
     "XB0"
    ],
@@ -205,11 +205,11 @@
   {
    "case": "one foot XB1 tilt 30",
    "kind": "one foot 30",
-   "v": 2.822,
-   "h_cm": 40.6,
+   "v": 2.865,
+   "h_cm": 41.8,
    "fail": "moment_j",
    "where": "B1-CS+",
-   "g_fail": 34.9,
+   "g_fail": 36.06,
    "touch": [
     "XB1"
    ],
@@ -221,11 +221,11 @@
   {
    "case": "one foot XB2 tilt 30",
    "kind": "one foot 30",
-   "v": 4.534,
-   "h_cm": 104.8,
-   "fail": "moment_i",
-   "where": "B2-B3",
-   "g_fail": 31.35,
+   "v": 4.437,
+   "h_cm": 100.3,
+   "fail": "moment_j",
+   "where": "B2-T3",
+   "g_fail": 31.82,
    "touch": [
     "XB2"
    ],
@@ -237,8 +237,8 @@
   {
    "case": "one foot XB3 tilt 30",
    "kind": "one foot 30",
-   "v": 3.123,
-   "h_cm": 49.7,
+   "v": 3.028,
+   "h_cm": 46.7,
    "fail": "spring capacity",
    "where": "velcro pack: up the two strap bars' feet, sideways the guides (E about 300 N each off the ",
    "g_fail": 96.57,
@@ -253,11 +253,11 @@
   {
    "case": "one foot XB4 tilt 30",
    "kind": "one foot 30",
-   "v": 4.515,
-   "h_cm": 103.9,
-   "fail": "moment_j",
-   "where": "B3-B4",
-   "g_fail": 31.28,
+   "v": 4.457,
+   "h_cm": 101.2,
+   "fail": "moment_i",
+   "where": "T4-B4",
+   "g_fail": 31.8,
    "touch": [
     "XB4"
    ],
@@ -269,11 +269,11 @@
   {
    "case": "one foot XB5 tilt 30",
    "kind": "one foot 30",
-   "v": 2.824,
-   "h_cm": 40.6,
+   "v": 2.868,
+   "h_cm": 41.9,
    "fail": "moment_j",
    "where": "B5-CS-",
-   "g_fail": 34.99,
+   "g_fail": 36.16,
    "touch": [
     "XB5"
    ],
@@ -285,11 +285,11 @@
   {
    "case": "one foot XB6 tilt 30",
    "kind": "one foot 30",
-   "v": 3.364,
-   "h_cm": 57.7,
+   "v": 3.403,
+   "h_cm": 59.0,
    "fail": "moment_i",
    "where": "CMB-RB",
-   "g_fail": 53.94,
+   "g_fail": 55.08,
    "touch": [
     "XB6"
    ],
@@ -301,8 +301,8 @@
   {
    "case": "one foot XB7 tilt 30",
    "kind": "one foot 30",
-   "v": 3.332,
-   "h_cm": 56.6,
+   "v": 3.286,
+   "h_cm": 55.0,
    "fail": "spring capacity",
    "where": "velcro pack: up the two strap bars' feet, sideways the guides (E about 300 N each off the ",
    "g_fail": 96.57,
@@ -310,53 +310,53 @@
     "XB7"
    ],
    "stops": [
-    "XB6",
+    "XB0",
     "XB3"
    ]
   }
  ],
  "drops": {
   "0.3": {
-   "decel_g": 62.2,
-   "foot_N": 249.4,
-   "foot_travel_mm": 4.82,
-   "member_N": 520.6,
+   "decel_g": 61.6,
+   "foot_N": 249.3,
+   "foot_travel_mm": 4.69,
+   "member_N": 523.3,
    "member": "B7-B0",
    "broken": false
   },
   "0.5": {
-   "decel_g": 70.1,
-   "foot_N": 287.7,
-   "foot_travel_mm": 9.79,
-   "member_N": 642.0,
+   "decel_g": 70.3,
+   "foot_N": 290.9,
+   "foot_travel_mm": 9.83,
+   "member_N": 654.0,
    "member": "B7-B0",
    "broken": false
   },
   "1.0": {
-   "decel_g": 103.0,
-   "foot_N": 591.6,
-   "foot_travel_mm": 10.66,
-   "member_N": 903.4,
+   "decel_g": 101.3,
+   "foot_N": 554.6,
+   "foot_travel_mm": 10.63,
+   "member_N": 877.5,
    "member": "KM--CA2",
    "broken": true
   },
   "1.5": {
-   "decel_g": 140.8,
-   "foot_N": 1018.4,
-   "foot_travel_mm": 10.94,
-   "member_N": 1411.5,
+   "decel_g": 138.2,
+   "foot_N": 961.6,
+   "foot_travel_mm": 10.9,
+   "member_N": 1380.7,
    "member": "KM--CA2",
    "broken": true
   }
  },
  "summary": {
-  "worst_cm": 40.6,
-  "worst_case": "one foot XB1 tilt 30",
-  "worst_fail": "moment_j: B1-CS+",
-  "flat_cm": 93.2,
-  "tilt20_min_cm": 72.3,
-  "corner_min_cm": 40.8,
-  "one_foot30_min_cm": 40.6,
+  "worst_cm": 34.3,
+  "worst_case": "corner hit 35 g on XB7 alone, dir (+0.93 -0.00 -0.36)",
+  "worst_fail": "moment_j: RC-T7",
+  "flat_cm": 94.7,
+  "tilt20_min_cm": 66.3,
+  "corner_min_cm": 34.3,
+  "one_foot30_min_cm": 41.8,
   "tag": "F"
  },
  "frame": "/home/user/nox/.claude/worktrees/agent-a48e6d52963615620/duet/overseer/overseer_duet_topo.frame.json",

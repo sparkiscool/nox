@@ -668,6 +668,108 @@ centre (x within about -26 to +3 mm, 0 best), so taking it out moves nothing. Th
 350 g at x -150. Alternative: keep the pack-out exception in dimensions.md L (the drone never flies without its pack; only the stand
 and the swap see it).
 
+#### Round 6a: motor pod 1 and node CMB on their pass5 setups (GitHub run 47512940859, `duet/gh_runs/overseer_topo6a.json`)
+
+Pod 1 at x 1.0, 1.3 and 1.5 on finer grids (h 1.2 and 1.5; pass5's 1.8 left one-cell walls, 1.12 mm). CMB at h 1.5 and 1.2,
+x 1.3, and an 8 mm least member (DEFAULT). The "2.4 mm least member" asked for pod 1 changes nothing: the engine already lifts the
+least member to 6.25 mm (gate_member), so a value under that is a no-op; the finer grid is the lever instead. CMB's more-room
+variant needed a new setup, so it runs in round 6b (pass6, body room 10). The first push of 6b (run 47519903237, on 0ad278db)
+was cancelled at its plan, before any job, to take the PCTG-CF nodes and the engine fixes; 6b runs on 2c755135.
+
+Results (rated 5 Dec on the 6a commits: rate.json at h 1.0, layer rule 0.585 on with every mesh present; gate = nox/solid_check.py
+rc 0 plain and at erode 1.0 on the print file, plus the same two on its x-mirror; 2.0 mm wall):
+
+| Part | Variant | Mass g (M) | Drawn g (M) | Gate plain / 1.0 | Worst at 0.585 (E) | Verdict |
+|---|---|---|---|---|---|---|
+| pod 1 | g100h12 | 23.16 | 20.06 | 0 / 0, mirror PASS | 0.677 landing tilt 30 az 0 on XB7 (as-built 0.339 vs 0.5) | PASS, picked |
+| pod 1 | g130h15 | 25.23 | 20.06 | 0 / 0, mirror PASS | 0.641 | PASS |
+| pod 1 | g130h12 | 25.92 | 20.06 | 0 / 0 | 0.692 | PASS |
+| pod 1 | g150h15 | 27.05 | 20.06 | 0 / 0 | 0.652 | PASS |
+| CMB | g100h12 | 26.39 | 26.4 | 0 / 0, mirror PASS | 0.533 landing flat (as-built 0.267); handling 0.423 mid CMB-T3 +y | PASS, picked |
+| CMB | g100h15 | 26.39 | 26.4 | 1 / 1 (hold released) | handling 0.992 | FAIL |
+| CMB | g130h15 | 29.69 | 26.4 | 1 / 1 | 0.517 | FAIL |
+| CMB | g100mm8 | 26.45 | 26.4 | 1 / 1 | 0.71 | FAIL |
+
+Picks (DEFAULT, the lightest passing variant each; alternative: pod 1 g130h15, 2.1 g heavier, worst 0.641): motor pod 1
+pass5_g100h12 (and pod 4, its y-mirror), 3.1 g over drawn (its finer grid is what clears the 1.12 mm walls of pass5); node CMB
+pass5_g100h12, the same grams as drawn. Both in `topo/pass5/picks.json`; `topo_swap.py --picks` rebuilt the topo assembly: 11
+swapped (B3, CMB, pods 1 to 4, plates 1 to 4, rear stop), 15 kept drawn, no overlaps, 35 solid files 0 fail, 2288 g (E), CG 0.4 mm
+off the thrust axis pack in (E); landing worst one foot XB5 tilt 30 at 41.9 cm (B5-CS-), flat drop 1.0 m breaks KM--CA2; first
+elastic mode 58.4 Hz, sensor 106.0 Hz, pod 50.7 Hz (F). Nothing in 6a still fails; round 6b (pass6) is rated when it finishes.
+
+#### pass6: the system pass for the core, the head mount and the pack carrier (5 Dec, DEFAULT; runs: GitHub run 47521176190)
+
+Base: one build on the coordinator's frame at 2c755135 (the node split, B7's rod3xL sockets, S0's 22.5 sockets at NA and B0, the
+10 PCTG-CF nodes of NODE_MAT and the node worker's two engine fixes): 2311.5 g (M / F), the requirement's cases (17 landings at 30 cm, 6 wall hits at 1.5 m/s, 580 handling at 50 N; 14 kept per part).
+The node worker's picked results (B2 rq_full26_a250, B3 rq_full26_q60, B7 rq_full26_b7x_Bx_a100) are unioned with their drawn
+nodes and kept out of every room (`topo_prep.py --node-picks duet/overseer/topo/node_picks.json`). NA's +x wall hit reads 1.033
+after S0's fix (Spark's waiver was given at 1.031); NA is not changed here. Setups `duet/overseer/topo/pass6/`, prep options:
+`--req --slide-first --body-room 8 --room-grow 3 --room core=12,8 --room head=12,6 --room carrier=12,6 --room CMB=10,3 --h core=2.3
+--h head=2.15 --h carrier=2.2 --clip core=7 --lining core=0.5 --lining head=0.5 --lining carrier=0.5 --patch-fit --hold-depth 3`.
+
+What changed (setup and cuts; nothing drawn added but the collar lining):
+- Core in one piece, no cut. The cut at x -15 left the slab's drawn islands (the floor's and top ring's -y strips, the shelf
+  between its holes: 16 to 56 cells each) joined by no piece (pass5 core A and B: 3 to 4 bodies at the cut), so the keys are gone
+  with the cut. The whole core at h 2.2 read 387,072 cells and 189 mm of room on the 180 bed; its room is clipped to the drawn
+  part's box + 7 a side (`--clip`): 179 x 142 x 103 mm, 245,760 cells at h 2.3. The plugs' window in the front wall opens to the
+  shelf's underside (v2.py: the plugs' box top -45.4 left a 1.9 strip under the shelf at -43.5, C). The leg sockets' load path:
+  room 12 round every drawn body and chunks grown 8 (pass5 8 / 8), so the B1 / B5 ties' hubs CS+-, the arm hubs and the front
+  hubs join through room, with no rod added (a rod would move the node worker's sockets).
+- Collar walls: every socket collar on the core, head and carrier drawn 0.5 thicker (2.5), so 2.0 stays at the 0.5 resin
+  grooves (`--lining`; pass5's audit read the collars 1.0 to 1.5).
+- Held skins: each held part's skin grown into the part by the least of 0 / 2 / 4.5 / 7 mm that leaves no wall under 2.0 in it
+  by the gate's own rule, else the part's whole section in the skin's box (the carrier's strap skins, U shells round the bars that
+  stayed 1.5 to 1.8 at every growth) (`--patch-fit`). One fixed growth (2.0) left 1.5 where a box face sat 0.5 short of a wall; an
+  axis opening broke the shelf's skins into 0.5 mm layers. The pack's holds are drawn 3 deep, not 1.5 (`--hold-depth 3`: the
+  core's 5 mm returns and the carrier's 4 mm guides were 1.5 slices); the rear stop's 0.8 bond skin is fitted the same way.
+- Head mount: the braced path is in the frame already (Hard rule 5): HL+- each take a triangle into the core's front face (6 x 4
+  to the top corners CA0 / CA3 and to the floor CH+-) and HU+- go back to RC, so the L2's moment is a couple across HU and HL, never
+  a stalk. Room 12 / 6 lets the part join HU, HL and the L2's four bosses; h 2.15 (2.0 with this room read 358,400 cells). Its runs
+  take `--set early_beta=0`: every pass5 run stopped early (tilt30 az0 on XB7) and left no result to rate.
+- Carrier: room 12 / 6 so every drawn body has room round it (pass5's h 1.0 rating refused 3 unreachable bodies), h 2.2 (2.5 left a
+  3.2 mm member at 1.3 cells). The pack's bearing goes into the core through the ties already in the frame (KF+- to CKT / CKB, KM+-
+  and KL+- to CA1 / CA2); the setup loads the bearing faces (pack_holds) and leaves the room between them and those hubs free.
+- CMB (round 6a's more-room variant): body room 10 (pass5 8).
+
+Before any run (the engine's own audit and tools/run_estimate.py's room audit on each setup, scratch os_audit6.py; M):
+
+| Part | h | Cells | Room audit, worst feature | Drawn walls under 2.0 left |
+|---|---|---|---|---|
+| core | 2.3 | 245,760 | 0.61 (18 loaded features) | 1.5 over 786 mm3 at the front wall [54.8, -1.4, -33.8] (the UBEC's skin after its cuts); 1.12 over 24 mm3 at [2.9, 31.5, -69.0] |
+| head mount | 2.15 | 248,832 | 0.59 (7) | 1.41 at the L2's two upper bosses [230, +-24, 18.2], 48 mm3 each (the bosses as built round their holes) |
+| pack carrier | 2.2 | 230,400 | 0.61 (10) | none |
+| node CMB | 2.1 | 51,200 | 0.66 (4) | 1.5 at the rear camera's mount [-273, +-5.7, -13.8], 59 mm3 each |
+
+No run below 35 % room. The walls left are the parts' own holes and bosses: the gate fails them only where the engine leaves them
+exposed (the job's solid check on the print file reads it); if a result shows one, the next pass draws it 2.0.
+
+Runs (`duet/gh_runs/overseer_topo6b.json`, 11 jobs, `GH_PASS=pass6 bash duet/overseer/gh_job.sh`, each rated at h 1.0 and solid
+checked in the job): core x 1.3 / 1.6 / 2.0; head mount x 1.0 / 1.6 / 2.2 (early_beta 0); pack carrier x 1.0 / 1.3 / 1.6; CMB x 1.0
+/ 1.3 (more room). RC is the node worker's and is not in it.
+
+#### Balance pack out: moves (5 Dec, F; DEFAULT, a layout decision for Spark)
+
+On the pass6 base (2311.5 g; system_check's mass rows, scratch os_bal7.py), along x, each move on top of the last:
+
+| Move | Pack in | Pack out |
+|---|---|---|
+| today | +2.6 | +32.0 |
+| the rear camera 20 aft | +2.5 | +31.8 |
+| + the L2 and head 3.8 in (as far as the front props' band lets them) | +2.4 | +31.8 |
+| + Pi, power board, UBEC, FC, buck and ESC cap 10 aft in the core | +2.0 | +31.2 |
+| the core group (372 g) and the pack swapped: core to x -110, pack to x 0 (under the thrust centre) | +7.4 | +9.3 |
+| the swap + the first two moves | +7.2 | +9.1 |
+
+Pack out within 3 needs the dry moment under 5.5 kg mm; it is 59 (the L2 alone 60.6). Moves inside today's layout buy 0.8 mm of
+29: the L2's 230 g at x +263 sets it and cannot come in past the front props' band. The swap is the one move that reaches near
+the rule, and only to 9.3 / 7.4: it puts the core's electronics under the rear props (the pack sits there today, 112 off the rear
+props' axes against their 129 band) and moves every core socket on nodes B1, B5, RC, CML and CMR (the node worker's), so it is a
+new layout, not a move. DEFAULT this round: no move built (the 0.8 mm is not worth the core's mounts moving), the pack-in case
+holds (2.6, under 3), the pack-out case stays ungated (the manifest's balance_no_swap_gate false: the drone never flies without
+its pack), and the pass6 setups stay on today's frame so the node picks and these runs hold. No counterweight (Spark: moves, not
+mass; about 360 g at x -150 would do it). Alternatives for Spark: the core and pack swap above (then a lighter or closer L2 for
+the last 6 mm), or the rotors about 30 forward on the body (the front props then reach the L2's field).
+
 #### The carrier's system pass (5 Dec, after three failed setups; DEFAULT)
 
 The three carrier setups failed on where the pack's load went in, not on room: the pack's whole inertia on a box skin round it

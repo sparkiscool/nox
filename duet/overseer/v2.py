@@ -418,7 +418,10 @@ def core_v2(D, p):
     if fcore:
         # the plugs' window in the front wall (the Pi's ports face forward), the pack's front claws, returns and the XT60W-M's sleeve
         lo, hi = EL.pi_box("plugs")
-        bcut.append(G.box([x1 - 7.0, lo[1], lo[2]], [x1 + 1.0, hi[1], hi[2]]))
+        # the window's top opened to the shelf's underside where it would leave a strip under 2.0 (5 Dec, pass6: the plugs' box top
+        # -45.4 left 1.9 of front wall under the shelf at -43.5, C; DEFAULT, nothing added; alternative: the window 0.1 lower)
+        ztop = zt0 if zt0 - hi[2] < 2.0 else hi[2]
+        bcut.append(G.box([x1 - 7.0, lo[1], lo[2]], [x1 + 1.0, hi[1], ztop]))
         PK = p["PACK"]; S = d.STRAP; xp = p["XP"]; L, W, zt = PK["L"], PK["W"], PK["ztop"]
         yi = W / 2 + S["gap"]; yo = yi + S["gt"]; xf = xp + L / 2 + S["gap"]
         for sy in (1, -1):
