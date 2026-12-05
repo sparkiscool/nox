@@ -707,6 +707,12 @@ KR_ADD = (("CMB", "KL+", "tube64", "tie"), ("CMB", "KL-", "tube64", "tie"))
 # ring's T0-T1 / T6-T7 sockets 9 to 13.5 (their moment at T7 limited the corner at 21.1), the front arms' chords to the core's floor
 # (P0-CQF+, P3-CQF-) 13.5 to 22.5 (their pull-out next). Worst 18.6 -> 39.6 cm with NA-B7
 LAND_SEC = {"CML-B1": "rod3", "CMR-B5": "rod3", "T0-T1": "rod3dL", "T6-T7": "rod3dL", "P0-CQF+": "rod3", "P3-CQF-": "rod3"}
+# B7's rim sockets 30 deep (DEFAULT, 5 Dec, the requirement's 30 cm landing, duet/tools/landing30.py on the bare build): the
+# front foot's worst is the pull-out of B7-B0 / B6-B7 at B7 (tilt 15, az 135): u 1.636 printed as drawn, 1.001 printed x down
+# (duet/overseer/topo/rq_full26_b7x/landing30_B7.json). Pull-out capacity goes as the socket's depth (pi d L tau, frame.py), so
+# 22.5 -> 30 (rod3x, 20 x the landing path's 1.5) gives about 0.75 (E). +2.6 g on the drone (M, the build). Alternative: B7 braced
+# back (row 31's B7-CS / CTF rods, +29 g) or B7's room grown, which the frame model does not see
+RIM_SEC = {"B7-B0": "rod3xL", "B6-B7": "rod3xL"}
 # the side cameras (DEFAULT): out of the front props' wash and the L2's field, the only room inside the hull is on the side wall
 # between the props (scratch cam_fit3: at the front diagonal the hull stands 137 to 143 from the prop's axis and the camera needs
 # 150); the view apex c here, 60 deg yaw and 10 down as before, the side wall's T1-B1 rod out of its frame. Alternative: the front
@@ -739,7 +745,8 @@ ROW29 = dict(
     ADD=NOSE_ADD + HEAD_ADD + CARRIER_ADD + KR_ADD, **CARRIER_V2,
     DROP=HEAD_DROP + KR_DROP, KR_DX=KR_DX_V2, KR_SEP=True, KL_DX=KL_DX_V2,
     MSEC={"HL+-B7": "tube64t", "HL--B7": "tube64t", "HL+-B0": "tube64t", "HL--B6": "tube64t",
-          "CML-B0": "rod3d", "CMR-B6": "rod3d", "CML-B2": "rod3d", "CMR-B4": "rod3d", **LAND_SEC},
+          "CML-B0": "rod3d", "CMR-B6": "rod3d", "CML-B2": "rod3d", "CMR-B4": "rod3d", **LAND_SEC, **RIM_SEC},
+    CARBON=dict(rod3x=dict(od=3.0, id_=1.5, strength_MPa=1000.0, depth_mm=20.0, wall=2.0)),   # RIM_SEC's rod (20 x 1.5 = 30 deep)
     ELEC_CAM=dict(cam_post_d=12.0, cam_post_h=8.0, pilot_d=3.2, pilot_l=6.0, cam_plate=4.0,   # 4.0 as the coupon (3.0: necks, CML)
                   into="M2.5 heat-set insert in a Ø3.2 x 6 blind hole (his camera mount)"),
 )
