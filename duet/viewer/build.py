@@ -1443,7 +1443,8 @@ DROPPED = ("Carbon (on your stock)",)                                        # t
 
 ELEC = ("Overseer electronics on your mounts", "Overseer fit coupons")      # content_elec.py's cards: their own band near the top
 BUMP = ("V2 bumpers", "Bumper shape and infill")                              # content_bumpers.py and content_infill.py: their own band near the top
-NODES = ("Nodes grown round the rods: one node up close",)                    # content_node_preview.py: its own band near the top
+NODES = ("Nodes grown round the rods: one node up close",)
+JOINTS = ("Stronger joints for landings",)                                    # content_joints.py: its own band near the top                    # content_node_preview.py: its own band near the top
 
 
 def overnight_block(ov, only=None):
@@ -1454,7 +1455,7 @@ def overnight_block(ov, only=None):
     cards = []
     for g in ov.get("groups") or []:
         t = str(g.get("title", ""))
-        if (not t.startswith(only)) if only else t.startswith(ON_SHOW + DROPPED + ELEC + BUMP + NODES): continue
+        if (not t.startswith(only)) if only else t.startswith(ON_SHOW + DROPPED + ELEC + BUMP + NODES + JOINTS): continue
         hs = g.get("headers") or []
         rows = "".join("<tr>" + "".join(f'<td data-l="{T(hs[i] if i < len(hs) else "")}">{("<b>" + T(str(c)) + "</b>") if i == 0 else T(str(c))}</td>'
                                         for i, c in enumerate(r)) + "</tr>" for r in g.get("rows") or [])
@@ -2194,6 +2195,7 @@ def render(metrics, content, mans, cur_mans, cfg, problems, loads=None):
     hd["ELEC"] = overnight_block(content.get("overnight"), only=ELEC)
     hd["BUMP"] = overnight_block(content.get("overnight"), only=BUMP)
     hd["NODES"] = overnight_block(content.get("overnight"), only=NODES)
+    hd["JOINTS"] = overnight_block(content.get("overnight"), only=JOINTS)
     hd["PARTS"] = "".join(parts_block(d, mans.get(d["key"]), cur_mans.get(d["key"]), dcs.get(d["key"]) or {}) for d in DRONES)
     def wiring_block(drone, dc):
         rows = dc.get("wiring") or []
@@ -2224,7 +2226,7 @@ def render(metrics, content, mans, cur_mans, cfg, problems, loads=None):
     hd["CFG"] = json.dumps(cfg, separators=(",", ":")).replace("</", "<\\/")
     # Spark 5 Dec: "too much fucking data on that page no data just visuals". Every block keeps its pictures, 3D views, maps and
     # plots with a short label each; the tables, paragraphs and lists stay in content.json and the NOTES, off the page
-    for k in ("BUMP", "NODES", "ELEC"):
+    for k in ("BUMP", "NODES", "JOINTS", "ELEC"):
         hd[k] = visual_only(hd[k])
     folds = [("overnight", "Overnight Scout pass", hd["OVERNIGHT"]), ("weight", "Weight", hd["WEIGHT"]), ("shape", "Scout shape", hd["SHAPE"]),
              ("sensors", "Sensors", hd["SENSORS"]), ("domes", "Old domes", hd["DOMES"]), ("pack", "Battery strap", hd["PACK"]),
@@ -2263,6 +2265,21 @@ def short_label(s, words=8):
     s = re.split(r"(?<=\w)[.:;](?:\s|$)|\s\(|\s[-\u2013]\s", s)[0].strip()
     w = s.split()
     return " ".join(w[:words])
+
+
+def webp_uri(src, quality=82):
+    """a PNG or JPEG data URI re-encoded as WebP, or the same URI when WebP is not smaller"""
+    import io
+    from PIL import Image
+    try:
+        raw = base64.b64decode(src.split(",", 1)[1])
+        im = Image.open(io.BytesIO(raw))
+        im = im.convert("RGBA" if im.mode in ("RGBA", "LA", "P") else "RGB")
+        o = io.BytesIO(); im.save(o, "WEBP", quality=quality, method=6)
+    except Exception:  # noqa: BLE001
+        return src
+    out = "data:image/webp;base64," + base64.b64encode(o.getvalue()).decode()
+    return out if len(out) < len(src) else src
 
 
 def visual_only(frag):
@@ -2318,6 +2335,8 @@ def visual_only(frag):
         lab = short_label(re.split(r",\s*(?=\d)", h.get_text(" "))[0])
         if keep and lab: h.clear(); h.append(lab)
         else: h.decompose()
+    for im in s.find_all("img"):                          # pictures as WebP when that is smaller (the page holds under 10 MB)
+        if im.get("src", "").startswith(("data:image/png;base64,", "data:image/jpeg;base64,")): im["src"] = webp_uri(im["src"])
     for fc in s.find_all("figcaption"):
         bold = fc.find(("b", "strong"))                   # a print file's caption leads with its name in bold: that is the label
         txt = bold.get_text(" ") if bold is not None else fc.get_text(" ")
