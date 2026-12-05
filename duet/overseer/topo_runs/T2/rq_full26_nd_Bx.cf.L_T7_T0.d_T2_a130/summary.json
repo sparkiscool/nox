@@ -1,0 +1,60 @@
+{
+ "part": "T2",
+ "name": "node T2",
+ "pas": "rq_full26_nd_Bx.cf.L_T7_T0.d_T2",
+ "tag": "a130",
+ "gen_scale": 1.3,
+ "smoke": false,
+ "h": 1.4,
+ "backend": "direct",
+ "caps": {
+  "min_stage": 3,
+  "max_stage": 5,
+  "hold_stage": 6
+ },
+ "time_limit_s": 17190.0,
+ "gen_cm3": 0.77,
+ "setup_hash": "7784efa6e58d",
+ "fmm_path": "skfmm",
+ "factor": "pardiso",
+ "print_down_drone": [
+  0.0,
+  0.0,
+  -1.0
+ ],
+ "status": null,
+ "fail": null,
+ "engine_solid_ok": true,
+ "mass_drawn_g": 4.85,
+ "mass_engine_g": 4.96,
+ "worst_topo": 1.314,
+ "worst_topo_case": "handling 50 N at the middle of T1-T2 along its +z [x1, limit 1]",
+ "worst_drawn": 0.764,
+ "worst_drawn_case": "handling 50 N at the middle of RC-T2 along its +z [x1, limit 1]",
+ "total_s": 243,
+ "peak_gb": 1.196336,
+ "peak_rss_gb": 0.96,
+ "iterations": 0,
+ "layout_stop": "grey",
+ "layout_s": 136,
+ "hurried": false,
+ "gate": {
+  "gate": {
+   "ok": false,
+   "line": "/home/runner/work/nox/nox/duet/overseer/topo_runs/T2/rq_full26_nd_Bx.cf.L_T7_T0.d_T2_a130/T2.stl FAIL {'bodies_plain': 2, 'bodies_eroded': 1, 'eroded_volumes_mm3': [1757.9], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 0, 'ok': False}"
+  },
+  "wall2": {
+   "ok": false,
+   "line": "/home/runner/work/nox/nox/duet/overseer/topo_runs/T2/rq_full26_nd_Bx.cf.L_T7_T0.d_T2_a130/T2.stl FAIL {'bodies_plain': 2, 'bodies_eroded': 4, 'eroded_volumes_mm3': [1439.8, 3.5, 2.9, 1.4], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 1, 'ok': False}"
+  }
+ },
+ "print_extent_mm": [
+  36.8,
+  22.7,
+  23.5
+ ],
+ "mass_topo_g": 4.69,
+ "accepted": false,
+ "max_worst": 1.0,
+ "rule": "requirement: worst <= 1.0 on the x 1 / limit loads (the fine-grid rate, topo_rate.py, is the final word)"
+}
