@@ -20,6 +20,16 @@ public, so standard Linux runners are free: 4 cores and 16 GB each, up to 20 job
    stops the command first, so a long run must checkpoint into `out` and be resumed by a second list.
 2. Commit and push the list. `.github/workflows/topo.yml` starts one job per run in every list the push added or changed.
 
+## Self-healing (Spark 5 Dec)
+
+Every job gets up to three attempts in the same workflow run (`a1` to `a3`, `.github/workflows/topo-attempt.yml`), each
+up to `minutes`, with 16 GB of swap on top of the runner's 16 GB. An attempt that times out or is killed for memory is
+resumed by the next one from its checkpoints (the out folder, `ck*.npz` included, rides in the Actions cache between
+attempts); one that ends with any other error is not retried. `out/gh_state.json` says how the job ended: done, failed,
+or capped (still timing out or out of memory after the third attempt). Each attempt commits its out folder back
+(checkpoints left out). `GH_PREV` (the last attempt's state) and `ATTEMPT` reach the command, so a job script can go
+coarser after an `oom`. The workflow run ends when every job has, which is the one time to read results.
+
 ## Pull results back
 
 `python3 duet/gh_runs/pull.py [--branch B]` prints that branch's latest topo workflow run and each job's state, then

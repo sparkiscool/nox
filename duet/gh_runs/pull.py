@@ -49,6 +49,11 @@ def main():
     br = run["head_branch"]
     r = subprocess.run(["git", "-C", ROOT, "pull", "--no-edit", "-q", "origin", br], capture_output=True, text=True)
     print(f"git pull origin {br}: {'ok' if r.returncode == 0 else r.stderr.strip()[:300]}")
+    for name, out in sorted(outs().items()):                 # how each job ended (duet/gh_runs/state.py)
+        f = os.path.join(ROOT, out, "gh_state.json")
+        if os.path.exists(f):
+            s = json.load(open(f))
+            print(f"  {name:<40} {s.get('state'):<8} attempt {s.get('attempt')} run {s.get('run_id')}")
 
 if __name__ == "__main__":
     main()
