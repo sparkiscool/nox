@@ -1,0 +1,1014 @@
+{
+ "arms": {
+  "ref": {
+   "arms": "a4 V2: 6x4 top + 3 mm low",
+   "head": "h5 + HL to CQF and HB to CQF",
+   "cams": "c3 core V 6x4 (CS and CM)",
+   "rear": "r2 + 3 mm to the core's top rear (CTR)",
+   "carrier": "k1 V2 less the cage (KF, KM, KL ties)",
+   "pods": "vert+lat",
+   "hard": "hp1 core box only"
+  },
+  "rows": [
+   {
+    "label": "a1 one 6x4 (top)",
+    "cases": {
+     "flight": {
+      "worst": 0.12,
+      "member": "P1t-CA1",
+      "check": "stress",
+      "case": "4 g + 2 g lateral (+0.71 +0.71)"
+     },
+     "landing": {
+      "worst": 1.178,
+      "member": "HL--P3",
+      "check": "moment_i",
+      "case": "LF- 711 N at 15 deg"
+     },
+     "hit": {
+      "worst": 0.679,
+      "member": "P2t-CA2",
+      "check": "stress",
+      "case": "R 711 N level, -30 deg"
+     },
+     "handling": {
+      "worst": 0.711,
+      "where": "CML-CM+ b (moment_j), 50 N at CML"
+     }
+    },
+    "pods_hz": [
+     62.5,
+     40.1,
+     40.1,
+     62.5
+    ],
+    "sensors_hz": {
+     "FC": 1582.3,
+     "L2 (head)": 171.3,
+     "camera CML": 49.4,
+     "camera CMR": 49.4,
+     "camera CMB": 278.1
+    },
+    "mass_g": 1922.4,
+    "cg": [
+     -0.0,
+     0.31,
+     -54.87
+    ],
+    "pass": false,
+    "layout": {
+     "arms": "a1 one 6x4 (top)",
+     "head": "h5 + HL to CQF and HB to CQF",
+     "cams": "c3 core V 6x4 (CS and CM)",
+     "rear": "r2 + 3 mm to the core's top rear (CTR)",
+     "carrier": "k1 V2 less the cage (KF, KM, KL ties)",
+     "pods": "vert+lat",
+     "hard": "hp1 core box only"
+    },
+    "s": 9.3,
+    "structure_g": 87.1
+   },
+   {
+    "label": "a2 one 6x4 (level)",
+    "cases": {
+     "flight": {
+      "worst": 0.123,
+      "member": "HL+-P0",
+      "check": "moment_i",
+      "case": "4 g + 2 g lateral (-0.71 -0.71)"
+     },
+     "landing": {
+      "worst": 1.163,
+      "member": "HL--P3",
+      "check": "moment_i",
+      "case": "LF- 711 N at 15 deg"
+     },
+     "hit": {
+      "worst": 0.689,
+      "member": "P2-CLR-",
+      "check": "stress",
+      "case": "R 711 N level, -30 deg"
+     },
+     "handling": {
+      "worst": 0.711,
+      "where": "CMR-CM- b (moment_j), 50 N at CMR"
+     }
+    },
+    "pods_hz": [
+     59.6,
+     38.4,
+     38.4,
+     59.6
+    ],
+    "sensors_hz": {
+     "FC": 646.3,
+     "L2 (head)": 166.6,
+     "camera CML": 49.4,
+     "camera CMR": 49.4,
+     "camera CMB": 278.1
+    },
+    "mass_g": 1923.6,
+    "cg": [
+     -0.0,
+     0.31,
+     -54.97
+    ],
+    "pass": false,
+    "layout": {
+     "arms": "a2 one 6x4 (level)",
+     "head": "h5 + HL to CQF and HB to CQF",
+     "cams": "c3 core V 6x4 (CS and CM)",
+     "rear": "r2 + 3 mm to the core's top rear (CTR)",
+     "carrier": "k1 V2 less the cage (KF, KM, KL ties)",
+     "pods": "vert+lat",
+     "hard": "hp1 core box only"
+    },
+    "s": 11.5,
+    "structure_g": 88.3
+   },
+   {
+    "label": "a3 one 3 mm (top)",
+    "cases": {
+     "flight": {
+      "worst": 0.494,
+      "member": "P2t-CA2",
+      "check": "stress",
+      "case": "4 g + 2 g lateral (+0.71 -0.71)"
+     },
+     "landing": {
+      "worst": 4.055,
+      "member": "P2t-CA2",
+      "check": "stress",
+      "case": "LR- 711 N at 15 deg"
+     },
+     "hit": {
+      "worst": 2.78,
+      "member": "P2t-CA2",
+      "check": "stress",
+      "case": "R 711 N level, -30 deg"
+     },
+     "handling": {
+      "worst": 2.639,
+      "where": "P1t-CA1 b (stress), 50 N at body:pod2"
+     }
+    },
+    "pods_hz": [
+     42.2,
+     10.9,
+     10.9,
+     42.2
+    ],
+    "sensors_hz": {
+     "FC": 632.3,
+     "L2 (head)": 171.4,
+     "camera CML": 49.4,
+     "camera CMR": 49.4,
+     "camera CMB": 278.1
+    },
+    "mass_g": 1915.3,
+    "cg": [
+     -0.0,
+     0.31,
+     -54.94
+    ],
+    "pass": false,
+    "layout": {
+     "arms": "a3 one 3 mm (top)",
+     "head": "h5 + HL to CQF and HB to CQF",
+     "cams": "c3 core V 6x4 (CS and CM)",
+     "rear": "r2 + 3 mm to the core's top rear (CTR)",
+     "carrier": "k1 V2 less the cage (KF, KM, KL ties)",
+     "pods": "vert+lat",
+     "hard": "hp1 core box only"
+    },
+    "s": 11.4,
+    "structure_g": 80.0
+   },
+   {
+    "label": "a4 V2: 6x4 top + 3 mm low",
+    "cases": {
+     "flight": {
+      "worst": 0.056,
+      "member": "P2t-CA2",
+      "check": "stress",
+      "case": "4 g + 2 g lateral (+0.71 -0.71)"
+     },
+     "landing": {
+      "worst": 0.516,
+      "member": "P2b-CKD-",
+      "check": "euler",
+      "case": "LR- 711 N at 0 deg"
+     },
+     "hit": {
+      "worst": 0.64,
+      "member": "P2t-CA2",
+      "check": "stress",
+      "case": "R 711 N level, -30 deg"
+     },
+     "handling": {
+      "worst": 0.711,
+      "where": "CML-CM+ b (moment_j), 50 N at CML"
+     }
+    },
+    "pods_hz": [
+     153.6,
+     41.4,
+     41.4,
+     153.6
+    ],
+    "sensors_hz": {
+     "FC": 1705.1,
+     "L2 (head)": 153.6,
+     "camera CML": 49.4,
+     "camera CMR": 49.4,
+     "camera CMB": 278.1
+    },
+    "mass_g": 1926.6,
+    "cg": [
+     -0.0,
+     0.31,
+     -54.9
+    ],
+    "pass": false,
+    "layout": {
+     "arms": "a4 V2: 6x4 top + 3 mm low",
+     "head": "h5 + HL to CQF and HB to CQF",
+     "cams": "c3 core V 6x4 (CS and CM)",
+     "rear": "r2 + 3 mm to the core's top rear (CTR)",
+     "carrier": "k1 V2 less the cage (KF, KM, KL ties)",
+     "pods": "vert+lat",
+     "hard": "hp1 core box only"
+    },
+    "s": 11.1,
+    "structure_g": 91.3
+   },
+   {
+    "label": "a5 6x4 top + 6x4 low",
+    "cases": {
+     "flight": {
+      "worst": 0.033,
+      "member": "P2t-CA2",
+      "check": "stress",
+      "case": "4 g + 2 g lateral (+0.71 -0.71)"
+     },
+     "landing": {
+      "worst": 0.298,
+      "member": "HL--CA3",
+      "check": "pullout_i",
+      "case": "LF- 711 N at 15 deg"
+     },
+     "hit": {
+      "worst": 0.39,
+      "member": "P2t-CA2",
+      "check": "stress",
+      "case": "R 711 N level, -30 deg"
+     },
+     "handling": {
+      "worst": 0.711,
+      "where": "CML-CM+ b (moment_j), 50 N at CML"
+     }
+    },
+    "pods_hz": [
+     218.1,
+     54.7,
+     54.7,
+     218.1
+    ],
+    "sensors_hz": {
+     "FC": 990.9,
+     "L2 (head)": 165.7,
+     "camera CML": 49.4,
+     "camera CMR": 49.4,
+     "camera CMB": 278.1
+    },
+    "mass_g": 1933.6,
+    "cg": [
+     -0.0,
+     0.31,
+     -54.96
+    ],
+    "pass": false,
+    "layout": {
+     "arms": "a5 6x4 top + 6x4 low",
+     "head": "h5 + HL to CQF and HB to CQF",
+     "cams": "c3 core V 6x4 (CS and CM)",
+     "rear": "r2 + 3 mm to the core's top rear (CTR)",
+     "carrier": "k1 V2 less the cage (KF, KM, KL ties)",
+     "pods": "vert+lat",
+     "hard": "hp1 core box only"
+    },
+    "s": 10.8,
+    "structure_g": 98.3
+   },
+   {
+    "label": "a6 twin 6x4 splayed (top)",
+    "cases": {
+     "flight": {
+      "worst": 0.101,
+      "member": "HL+-P0",
+      "check": "moment_i",
+      "case": "4 g + 2 g lateral (+0.00 +1.00)"
+     },
+     "landing": {
+      "worst": 0.977,
+      "member": "HL--P3",
+      "check": "moment_i",
+      "case": "LF- 711 N at 15 deg"
+     },
+     "hit": {
+      "worst": 0.275,
+      "member": "CMB-CTR",
+      "check": "euler",
+      "case": "F 711 N level, +0 deg"
+     },
+     "handling": {
+      "worst": 0.711,
+      "where": "CML-CM+ b (moment_j), 50 N at CML"
+     }
+    },
+    "pods_hz": [
+     74.7,
+     50.0,
+     50.0,
+     74.7
+    ],
+    "sensors_hz": {
+     "FC": 634.4,
+     "L2 (head)": 181.3,
+     "camera CML": 49.4,
+     "camera CMR": 49.4,
+     "camera CMB": 278.0
+    },
+    "mass_g": 1938.2,
+    "cg": [
+     -0.0,
+     0.31,
+     -54.7
+    ],
+    "pass": false,
+    "layout": {
+     "arms": "a6 twin 6x4 splayed (top)",
+     "head": "h5 + HL to CQF and HB to CQF",
+     "cams": "c3 core V 6x4 (CS and CM)",
+     "rear": "r2 + 3 mm to the core's top rear (CTR)",
+     "carrier": "k1 V2 less the cage (KF, KM, KL ties)",
+     "pods": "vert+lat",
+     "hard": "hp1 core box only"
+    },
+    "s": 12.4,
+    "structure_g": 102.9
+   },
+   {
+    "label": "a7 twin 3 mm splayed + 3 mm low",
+    "cases": {
+     "flight": {
+      "worst": 0.095,
+      "member": "P1v-CM+",
+      "check": "euler",
+      "case": "4 g + 2 g lateral (+0.71 +0.71)"
+     },
+     "landing": {
+      "worst": 0.654,
+      "member": "P2v-CA2",
+      "check": "stress",
+      "case": "LR- 711 N at 30 deg"
+     },
+     "hit": {
+      "worst": 0.69,
+      "member": "P2v-CA2",
+      "check": "stress",
+      "case": "R 711 N level, -30 deg"
+     },
+     "handling": {
+      "worst": 0.711,
+      "where": "CMR-CM- b (moment_j), 50 N at CMR"
+     }
+    },
+    "pods_hz": [
+     80.1,
+     29.7,
+     29.7,
+     80.1
+    ],
+    "sensors_hz": {
+     "FC": 710.1,
+     "L2 (head)": 174.0,
+     "camera CML": 49.4,
+     "camera CMR": 49.4,
+     "camera CMB": 278.0
+    },
+    "mass_g": 1925.2,
+    "cg": [
+     -0.0,
+     0.31,
+     -54.92
+    ],
+    "pass": false,
+    "layout": {
+     "arms": "a7 twin 3 mm splayed + 3 mm low",
+     "head": "h5 + HL to CQF and HB to CQF",
+     "cams": "c3 core V 6x4 (CS and CM)",
+     "rear": "r2 + 3 mm to the core's top rear (CTR)",
+     "carrier": "k1 V2 less the cage (KF, KM, KL ties)",
+     "pods": "vert+lat",
+     "hard": "hp1 core box only"
+    },
+    "s": 12.0,
+    "structure_g": 89.9
+   },
+   {
+    "label": "a8 twin 6x4 splayed + 3 mm low",
+    "cases": {
+     "flight": {
+      "worst": 0.035,
+      "member": "HL+-P0",
+      "check": "moment_j",
+      "case": "4 g + 2 g lateral (-0.71 +0.71)"
+     },
+     "landing": {
+      "worst": 0.528,
+      "member": "P2b-CKD-",
+      "check": "euler",
+      "case": "LR- 711 N at 15 deg"
+     },
+     "hit": {
+      "worst": 0.275,
+      "member": "CMB-CTR",
+      "check": "euler",
+      "case": "F 711 N level, +0 deg"
+     },
+     "handling": {
+      "worst": 0.711,
+      "where": "CML-CM+ b (moment_j), 50 N at CML"
+     }
+    },
+    "pods_hz": [
+     159.7,
+     98.6,
+     98.6,
+     159.7
+    ],
+    "sensors_hz": {
+     "FC": 1692.7,
+     "L2 (head)": 159.7,
+     "camera CML": 49.4,
+     "camera CMR": 49.4,
+     "camera CMB": 278.0
+    },
+    "mass_g": 1942.4,
+    "cg": [
+     -0.0,
+     0.3,
+     -54.73
+    ],
+    "pass": false,
+    "layout": {
+     "arms": "a8 twin 6x4 splayed + 3 mm low",
+     "head": "h5 + HL to CQF and HB to CQF",
+     "cams": "c3 core V 6x4 (CS and CM)",
+     "rear": "r2 + 3 mm to the core's top rear (CTR)",
+     "carrier": "k1 V2 less the cage (KF, KM, KL ties)",
+     "pods": "vert+lat",
+     "hard": "hp1 core box only"
+    },
+    "s": 13.1,
+    "structure_g": 107.1
+   },
+   {
+    "label": "a9 6x4 top + 3 mm low + 3 mm splayed low",
+    "cases": {
+     "flight": {
+      "worst": 0.085,
+      "member": "P2b-CS-",
+      "check": "euler",
+      "case": "4 g + 2 g lateral (+0.71 -0.71)"
+     },
+     "landing": {
+      "worst": 0.686,
+      "member": "P2b-CKD-",
+      "check": "euler",
+      "case": "LR- 711 N at 30 deg"
+     },
+     "hit": {
+      "worst": 0.798,
+      "member": "P2b-CS-",
+      "check": "euler",
+      "case": "S- 711 N level, +30 deg"
+     },
+     "handling": {
+      "worst": 0.711,
+      "where": "CML-CM+ b (moment_j), 50 N at CML"
+     }
+    },
+    "pods_hz": [
+     157.2,
+     67.2,
+     67.2,
+     157.2
+    ],
+    "sensors_hz": {
+     "FC": 1026.3,
+     "L2 (head)": 199.8,
+     "camera CML": 49.4,
+     "camera CMR": 49.4,
+     "camera CMB": 278.0
+    },
+    "mass_g": 1932.2,
+    "cg": [
+     -0.0,
+     0.31,
+     -54.95
+    ],
+    "pass": false,
+    "layout": {
+     "arms": "a9 6x4 top + 3 mm low + 3 mm splayed low",
+     "head": "h5 + HL to CQF and HB to CQF",
+     "cams": "c3 core V 6x4 (CS and CM)",
+     "rear": "r2 + 3 mm to the core's top rear (CTR)",
+     "carrier": "k1 V2 less the cage (KF, KM, KL ties)",
+     "pods": "vert+lat",
+     "hard": "hp1 core box only"
+    },
+    "s": 14.2,
+    "structure_g": 96.8
+   },
+   {
+    "label": "a10 V2 V + 3 mm side rail",
+    "cases": {
+     "flight": {
+      "worst": 0.076,
+      "member": "P0b-P1b",
+      "check": "euler",
+      "case": "4 g + 2 g lateral (+0.71 +0.71)"
+     },
+     "landing": {
+      "worst": 0.534,
+      "member": "P2b-CKD-",
+      "check": "euler",
+      "case": "LR- 711 N at 15 deg"
+     },
+     "hit": {
+      "worst": 0.71,
+      "member": "P3b-P2b",
+      "check": "euler",
+      "case": "S- 711 N level, +30 deg"
+     },
+     "handling": {
+      "worst": 0.711,
+      "where": "CMR-CM- b (moment_j), 50 N at CMR"
+     }
+    },
+    "pods_hz": [
+     154.6,
+     67.6,
+     67.6,
+     154.6
+    ],
+    "sensors_hz": {
+     "FC": 1705.5,
+     "L2 (head)": 154.6,
+     "camera CML": 49.4,
+     "camera CMR": 49.4,
+     "camera CMB": 278.1
+    },
+    "mass_g": 1930.9,
+    "cg": [
+     -0.0,
+     0.31,
+     -54.93
+    ],
+    "pass": false,
+    "layout": {
+     "arms": "a10 V2 V + 3 mm side rail",
+     "head": "h5 + HL to CQF and HB to CQF",
+     "cams": "c3 core V 6x4 (CS and CM)",
+     "rear": "r2 + 3 mm to the core's top rear (CTR)",
+     "carrier": "k1 V2 less the cage (KF, KM, KL ties)",
+     "pods": "vert+lat",
+     "hard": "hp1 core box only"
+    },
+    "s": 15.9,
+    "structure_g": 95.6
+   },
+   {
+    "label": "a11 printed box 24 x 16 (2.4 wall)",
+    "cases": {
+     "flight": {
+      "worst": 0.093,
+      "member": "HL+-P0",
+      "check": "moment_i",
+      "case": "4 g + 2 g lateral (-1.00 +0.00)"
+     },
+     "landing": {
+      "worst": 0.962,
+      "member": "HL--P3",
+      "check": "moment_i",
+      "case": "LF- 711 N at 15 deg"
+     },
+     "hit": {
+      "worst": 0.416,
+      "member": "P2-CLR-",
+      "check": "stress",
+      "case": "R 711 N level, -30 deg"
+     },
+     "handling": {
+      "worst": 0.711,
+      "where": "CMR-CM- b (moment_j), 50 N at CMR"
+     }
+    },
+    "pods_hz": [
+     63.6,
+     40.9,
+     40.9,
+     63.6
+    ],
+    "sensors_hz": {
+     "FC": 631.5,
+     "L2 (head)": 166.5,
+     "camera CML": 49.4,
+     "camera CMR": 49.4,
+     "camera CMB": 278.0
+    },
+    "mass_g": 2018.0,
+    "cg": [
+     -0.0,
+     0.29,
+     -54.83
+    ],
+    "pass": false,
+    "layout": {
+     "arms": "a11 printed box 24 x 16 (2.4 wall)",
+     "head": "h5 + HL to CQF and HB to CQF",
+     "cams": "c3 core V 6x4 (CS and CM)",
+     "rear": "r2 + 3 mm to the core's top rear (CTR)",
+     "carrier": "k1 V2 less the cage (KF, KM, KL ties)",
+     "pods": "vert+lat",
+     "hard": "hp1 core box only"
+    },
+    "s": 15.6,
+    "structure_g": 182.6
+   },
+   {
+    "label": "a12 printed plate 40 x 4",
+    "cases": {
+     "flight": {
+      "worst": 3.116,
+      "member": "P1-CLR+",
+      "check": "stress",
+      "case": "4 g + 2 g lateral (+1.00 +0.00)"
+     },
+     "landing": {
+      "worst": 28.014,
+      "member": "P2-CLR-",
+      "check": "stress",
+      "case": "LR- 711 N at 0 deg"
+     },
+     "hit": {
+      "worst": 19.221,
+      "member": "P2-CLR-",
+      "check": "stress",
+      "case": "R 711 N level, -30 deg"
+     },
+     "handling": {
+      "worst": 17.139,
+      "where": "P2-CLR- b (stress), 50 N at body:pod3"
+     }
+    },
+    "pods_hz": [
+     46.6,
+     9.2,
+     9.2,
+     46.6
+    ],
+    "sensors_hz": {
+     "FC": 628.3,
+     "L2 (head)": 168.6,
+     "camera CML": 49.4,
+     "camera CMR": 49.4,
+     "camera CMB": 278.0
+    },
+    "mass_g": 2012.3,
+    "cg": [
+     -0.0,
+     0.29,
+     -54.84
+    ],
+    "pass": false,
+    "layout": {
+     "arms": "a12 printed plate 40 x 4",
+     "head": "h5 + HL to CQF and HB to CQF",
+     "cams": "c3 core V 6x4 (CS and CM)",
+     "rear": "r2 + 3 mm to the core's top rear (CTR)",
+     "carrier": "k1 V2 less the cage (KF, KM, KL ties)",
+     "pods": "vert+lat",
+     "hard": "hp1 core box only"
+    },
+    "s": 15.1,
+    "structure_g": 177.0
+   },
+   {
+    "label": "a13 printed plates 30 x 3, top and low",
+    "cases": {
+     "flight": {
+      "worst": 1.687,
+      "member": "P1b-CKD+",
+      "check": "stress",
+      "case": "4 g + 2 g lateral (+0.71 +0.71)"
+     },
+     "landing": {
+      "worst": 11.981,
+      "member": "P2b-CKD-",
+      "check": "stress",
+      "case": "LR- 711 N at 30 deg"
+     },
+     "hit": {
+      "worst": 20.25,
+      "member": "P2b-CKD-",
+      "check": "stress",
+      "case": "R 711 N level, -30 deg"
+     },
+     "handling": {
+      "worst": 14.317,
+      "where": "P1b-CKD+ b (stress), 50 N at body:pod2"
+     }
+    },
+    "pods_hz": [
+     65.9,
+     8.7,
+     8.7,
+     65.9
+    ],
+    "sensors_hz": {
+     "FC": 639.4,
+     "L2 (head)": 169.3,
+     "camera CML": 49.4,
+     "camera CMR": 49.4,
+     "camera CMB": 278.0
+    },
+    "mass_g": 2014.0,
+    "cg": [
+     -0.0,
+     0.29,
+     -54.85
+    ],
+    "pass": false,
+    "layout": {
+     "arms": "a13 printed plates 30 x 3, top and low",
+     "head": "h5 + HL to CQF and HB to CQF",
+     "cams": "c3 core V 6x4 (CS and CM)",
+     "rear": "r2 + 3 mm to the core's top rear (CTR)",
+     "carrier": "k1 V2 less the cage (KF, KM, KL ties)",
+     "pods": "vert+lat",
+     "hard": "hp1 core box only"
+    },
+    "s": 15.5,
+    "structure_g": 178.6
+   },
+   {
+    "label": "a14 6x4 top + 6x4 low + 3 mm splayed top",
+    "cases": {
+     "flight": {
+      "worst": 0.088,
+      "member": "P2u-CM-",
+      "check": "euler",
+      "case": "4 g + 2 g lateral (+0.71 -0.71)"
+     },
+     "landing": {
+      "worst": 0.472,
+      "member": "P2u-CM-",
+      "check": "euler",
+      "case": "LR- 711 N at 30 deg"
+     },
+     "hit": {
+      "worst": 0.749,
+      "member": "P2u-CM-",
+      "check": "euler",
+      "case": "S- 711 N level, +30 deg"
+     },
+     "handling": {
+      "worst": 0.711,
+      "where": "CMR-CM- b (moment_j), 50 N at CMR"
+     }
+    },
+    "pods_hz": [
+     187.4,
+     116.3,
+     116.3,
+     187.4
+    ],
+    "sensors_hz": {
+     "FC": 1771.7,
+     "L2 (head)": 187.4,
+     "camera CML": 49.4,
+     "camera CMR": 49.4,
+     "camera CMB": 278.0
+    },
+    "mass_g": 1939.3,
+    "cg": [
+     -0.0,
+     0.31,
+     -54.9
+    ],
+    "pass": false,
+    "layout": {
+     "arms": "a14 6x4 top + 6x4 low + 3 mm splayed top",
+     "head": "h5 + HL to CQF and HB to CQF",
+     "cams": "c3 core V 6x4 (CS and CM)",
+     "rear": "r2 + 3 mm to the core's top rear (CTR)",
+     "carrier": "k1 V2 less the cage (KF, KM, KL ties)",
+     "pods": "vert+lat",
+     "hard": "hp1 core box only"
+    },
+    "s": 15.1,
+    "structure_g": 104.0
+   }
+  ]
+ },
+ "pods": {
+  "ref": {
+   "arms": "a4 V2: 6x4 top + 3 mm low",
+   "head": "h5 + HL to CQF and HB to CQF",
+   "cams": "c3 core V 6x4 (CS and CM)",
+   "rear": "r2 + 3 mm to the core's top rear (CTR)",
+   "carrier": "k1 V2 less the cage (KF, KM, KL ties)",
+   "pods": "vert+lat",
+   "hard": "hp1 core box only"
+  },
+  "rows": [
+   {
+    "label": "p1 V2: one node (z -52)",
+    "cases": {
+     "flight": {
+      "worst": 0.052,
+      "member": "P2-CA2",
+      "check": "stress",
+      "case": "4 g + 2 g lateral (+0.71 -0.71)"
+     },
+     "landing": {
+      "worst": 0.821,
+      "member": "P2-CKD-",
+      "check": "euler",
+      "case": "LR- 711 N at 0 deg"
+     },
+     "hit": {
+      "worst": 0.637,
+      "member": "P2-CA2",
+      "check": "stress",
+      "case": "R 711 N level, -30 deg"
+     },
+     "handling": {
+      "worst": 0.711,
+      "where": "CML-CM+ b (moment_j), 50 N at CML"
+     }
+    },
+    "pods_hz": [
+     190.9,
+     40.6,
+     40.6,
+     190.9
+    ],
+    "sensors_hz": {
+     "FC": 688.2,
+     "L2 (head)": 164.7,
+     "camera CML": 49.4,
+     "camera CMR": 49.4,
+     "camera CMB": 278.0
+    },
+    "mass_g": 1928.7,
+    "cg": [
+     -0.0,
+     0.31,
+     -54.89
+    ],
+    "pass": false,
+    "layout": {
+     "arms": "a4 V2: 6x4 top + 3 mm low",
+     "head": "h5 + HL to CQF and HB to CQF",
+     "cams": "c3 core V 6x4 (CS and CM)",
+     "rear": "r2 + 3 mm to the core's top rear (CTR)",
+     "carrier": "k1 V2 less the cage (KF, KM, KL ties)",
+     "pods": "one",
+     "hard": "hp1 core box only"
+    },
+    "s": 11.7,
+    "structure_g": 93.3
+   },
+   {
+    "label": "p2 top and low hubs (22 apart)",
+    "cases": {
+     "flight": {
+      "worst": 0.056,
+      "member": "P2t-CA2",
+      "check": "stress",
+      "case": "4 g + 2 g lateral (+0.71 -0.71)"
+     },
+     "landing": {
+      "worst": 0.516,
+      "member": "P2b-CKD-",
+      "check": "euler",
+      "case": "LR- 711 N at 0 deg"
+     },
+     "hit": {
+      "worst": 0.64,
+      "member": "P2t-CA2",
+      "check": "stress",
+      "case": "R 711 N level, -30 deg"
+     },
+     "handling": {
+      "worst": 0.711,
+      "where": "CML-CM+ b (moment_j), 50 N at CML"
+     }
+    },
+    "pods_hz": [
+     153.6,
+     41.4,
+     41.4,
+     153.6
+    ],
+    "sensors_hz": {
+     "FC": 1705.1,
+     "L2 (head)": 153.6,
+     "camera CML": 49.4,
+     "camera CMR": 49.4,
+     "camera CMB": 278.1
+    },
+    "mass_g": 1926.6,
+    "cg": [
+     -0.0,
+     0.31,
+     -54.9
+    ],
+    "pass": false,
+    "layout": {
+     "arms": "a4 V2: 6x4 top + 3 mm low",
+     "head": "h5 + HL to CQF and HB to CQF",
+     "cams": "c3 core V 6x4 (CS and CM)",
+     "rear": "r2 + 3 mm to the core's top rear (CTR)",
+     "carrier": "k1 V2 less the cage (KF, KM, KL ties)",
+     "pods": "vert",
+     "hard": "hp1 core box only"
+    },
+    "s": 11.8,
+    "structure_g": 91.3
+   },
+   {
+    "label": "p3 top, low and two side hubs",
+    "cases": {
+     "flight": {
+      "worst": 0.056,
+      "member": "P2t-CA2",
+      "check": "stress",
+      "case": "4 g + 2 g lateral (+0.71 -0.71)"
+     },
+     "landing": {
+      "worst": 0.516,
+      "member": "P2b-CKD-",
+      "check": "euler",
+      "case": "LR- 711 N at 0 deg"
+     },
+     "hit": {
+      "worst": 0.64,
+      "member": "P2t-CA2",
+      "check": "stress",
+      "case": "R 711 N level, -30 deg"
+     },
+     "handling": {
+      "worst": 0.711,
+      "where": "CML-CM+ b (moment_j), 50 N at CML"
+     }
+    },
+    "pods_hz": [
+     153.6,
+     41.4,
+     41.4,
+     153.6
+    ],
+    "sensors_hz": {
+     "FC": 1705.1,
+     "L2 (head)": 153.6,
+     "camera CML": 49.4,
+     "camera CMR": 49.4,
+     "camera CMB": 278.1
+    },
+    "mass_g": 1926.6,
+    "cg": [
+     -0.0,
+     0.31,
+     -54.9
+    ],
+    "pass": false,
+    "layout": {
+     "arms": "a4 V2: 6x4 top + 3 mm low",
+     "head": "h5 + HL to CQF and HB to CQF",
+     "cams": "c3 core V 6x4 (CS and CM)",
+     "rear": "r2 + 3 mm to the core's top rear (CTR)",
+     "carrier": "k1 V2 less the cage (KF, KM, KL ties)",
+     "pods": "vert+lat",
+     "hard": "hp1 core box only"
+    },
+    "s": 15.6,
+    "structure_g": 91.3
+   }
+  ]
+ }
+}
