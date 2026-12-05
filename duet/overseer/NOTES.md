@@ -884,7 +884,8 @@ Engine: duet/topo (the Scout's, organic finish: the field inside its room, minus
 
 #### Motor plate thickness (5 Dec)
 
-Spark's ask: should the motor plate be thicker? 3, 4, 5 and 6 mm compared for stiffness and motor vibration. Script
+Spark's ask: should the motor plate be thicker? 3, 4, 5 and 6 mm compared for stiffness and motor vibration. Answer (DEFAULT): no,
+stay at 3 mm; the vibration to fix is pods 1 and 4's arm mode (below). Script
 `duet/overseer/plate_t.py` (prep, job, fe, frame, clear, screws). Runs `duet/gh_runs/overseer_plate_t.json`, one GitHub job a
 thickness, each writing `duet/overseer/topo_runs/plate1/pt<T>/plate_t.json` (drawn and grown plate: grams, rating, gate, FE, screws).
 
@@ -903,14 +904,14 @@ The rise on the swapped drone (E, `plate_t/clear.json`; rods at least 12 off the
 
 So t 6 needs the plate-down option or the HU rods moved. Cage first for the props stays at 18 mm or more (21.1 - 3, E).
 
-The pod and arm mode (F, frame model, `plate_t/frame.json`; each plate's grams on its pod, the rotor raised; "rotor" = motor,
+The pod and arm mode (F, frame model, `plate_t/frame.json`, `plate_t.py frame --grams`; each plate's grams on its pod, the rotor raised; "rotor" = motor,
 prop and plate as one body at their own CG with their inertia):
 
-| t | plate g (E) | pods 2 and 3 | pods 2 and 3, rotor | pods 1 and 4, rotor |
+| t | plate g (M, the taken plate) | pods 2 and 3 | pods 2 and 3, rotor | pods 1 and 4, rotor |
 |---|---|---|---|---|
-| 3 | 4.19 | 50.4 Hz | 50.0 Hz | 224.0 Hz |
-| 4 | 5.59 | 49.9 | 49.5 | 216.4 |
-| 5 | 6.98 | 49.4 | 48.9 | 212.4 |
+| 3 | 3.67 | 50.6 Hz | 50.1 Hz | 224.1 Hz |
+| 4 | 4.72 | 50.2 | 49.6 | 216.6 |
+| 5 | 6.96 | 49.4 | 48.9 | 212.4 |
 | 6 | 8.38 | 48.8 | 48.4 | 208.2 |
 
 A thicker plate lowers the pod mode, never raises it: the plate is not the soft part. The drawn 3 mm plate on its own (E, h 1.0,
@@ -973,8 +974,27 @@ and higher (274 Hz) but a third tube size, which is Spark's call. An rpm notch f
 DShot, if the ESC runs it; not checked) handles the gyro either way; moving the mode stops the arm amplifying the blade pass. Either change reruns pods 1 and 4
 (their 6.2 or 8.2 sockets) and the core.
 
-Run results (GitHub, h 1.0, vm:1.54 on im, layer 0.585, PCTG-CF, knockdown 0.85, SF 1.1; gate plain and erode 1.0 on the print
-file and its x-mirror): pending.
+Run results (GitHub run 47578462488, all 4 jobs done; `duet/overseer/topo_runs/plate1/pt<T>/plate_t.json`). Strength: vm:1.54 on im
+at h 1.0, layer rule 0.585, PCTG-CF, knockdown 0.85, SF 1.1, worst reading (limit 1). Gate: nox/solid_check.py plain and at erode 1.0
+on the print file and its x-mirror. Stiffness, deflection and modes: the plate FE at h 0.5 with the motor and prop rigid on it (E).
+Every thickness passes both as drawn (Drawn first) and as grown; the engine stopped at 0 iterations each time. Taken at each t: the
+lighter of the two that passes.
+
+| t | taken (M, PCTG-CF) | drawn | strength | gate | axial / tilt stiffness | 2 x 13 N thrust | worst landing tilt | plate's first mode | pods 1 and 4, rotor model (F/E) | pods 2 and 3 (F) |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 3 | **grown 3.67 g** (today's pick) | 4.19 g | 0.059 | PASS | 28,700 N/mm, 2,760 N m/rad | 0.91 um | 0.21 mrad | 1,055 Hz (rock) | 224.1 Hz | 50.6 Hz |
+| 4 | grown 4.72 g | 5.59 g | 0.039 | PASS | 35,300, 3,040 | 0.74 um | 0.16 mrad | 1,099 Hz | 216.6 Hz | 50.2 Hz |
+| 5 | grown 6.96 g | 6.99 g | 0.021 | PASS | 51,200, 4,440 | 0.51 um | 0.14 mrad | 1,313 Hz | 212.4 Hz | 49.4 Hz |
+| 6 | drawn 8.38 g | 8.38 g | 0.013 | PASS | 64,500, 6,350 | 0.40 um | 0.10 mrad | 1,573 Hz | 208.2 Hz | 48.8 Hz |
+
+Screws: on the drawn pods every option at every t passes the probe (32 of 32 motor and plate screws); on today's grown pods 17 of 32
+at every t (the pods, above). Pick (DEFAULT): stay at 3 mm, today's grown plate (3.67 g a plate at PCTG-CF; the assembly lists it at
+3.47 g, PCTG's density). Each mm stiffens the plate, but the plate is already 70 to 250 times stiffer than its pod and its own modes
+sit above 1 kHz, far over the rotor band (110 to 337 Hz). The extra grams then lower both pod modes (pods 1 and 4: 224 to 208 Hz,
+still in the hover blade-pass band). Weight against 3 mm, four plates: +4.2 g at 4 mm, +13.2 g at 5 mm, +18.8 g at 6 mm (M).
+Alternative: 4 mm (+4.2 g, two washers on the motor screws), if a stiffer motor seat is wanted for its own sake. The screws stay
+as today: M3 x 6 with one 9 x 0.8 washer motor to plate (2.2 in the motor), M3 x 8 plate to pod (4.2 in the insert). The fix for the
+vibration is the arm (table above), not the plate.
 
 ### Nodes not run (DEFAULT)
 
