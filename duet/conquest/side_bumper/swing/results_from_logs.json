@@ -1,0 +1,626 @@
+{
+ "title": "Conquest side bumper on a swing hinge (5 Dec): SUPERSEDED the same night by the wheel design (Spark, 1:40 AM call)",
+ "source": "GitHub Actions run 47503863917 (commit b117efc9, list duet/gh_runs/conquest_bumper.json). The artifacts could not be pulled from this box (their storage host is not allowed through the proxy); these numbers are the runs' own log lines (each layout's best variants, the best linear spring and damper, cases passed of 12, peak g at the core)",
+ "cases": "12 cases: side centre, side off centre, glancing 30, top edge, bottom edge, a post from below, front corner, nose, tail (1.5 m/s into a 120 mm post), 30 cm drop onto the wheels, 30 cm fall onto the side, front wall 1.5 m/s",
+ "result": "every layout but XH passes all 12 cases at both gaps; peak 89 to 144 g at the core (F, swing.py impact model)",
+ "runs": {
+  "gap30 XL": {
+   "gap": 30,
+   "layout": "XL",
+   "variants": 216,
+   "built": 98,
+   "flown": [
+    {
+     "v": {
+      "yh": 200.0,
+      "zh": -180.0,
+      "xb": "tip",
+      "sn": [
+       3,
+       0
+      ],
+      "ext": 90,
+      "wst": 2
+     },
+     "k_N_mm": 9.0,
+     "c": 45.0,
+     "ok": 12,
+     "n": 12,
+     "g_max": 135.4
+    },
+    {
+     "v": {
+      "yh": 200.0,
+      "zh": -210.0,
+      "xb": "tip",
+      "sn": [
+       3,
+       1
+      ],
+      "ext": 90,
+      "wst": 2
+     },
+     "k_N_mm": 9.0,
+     "c": 45.0,
+     "ok": 12,
+     "n": 12,
+     "g_max": 143.7
+    },
+    {
+     "v": {
+      "yh": 200.0,
+      "zh": -210.0,
+      "xb": "pod",
+      "sn": [
+       3,
+       0
+      ],
+      "ext": 90,
+      "wst": 2
+     },
+     "k_N_mm": 9.0,
+     "c": 45.0,
+     "ok": 12,
+     "n": 12,
+     "g_max": 142.3
+    },
+    {
+     "v": {
+      "yh": 140.0,
+      "zh": -180.0,
+      "xb": "tip",
+      "sn": [
+       3,
+       1
+      ],
+      "ext": 120,
+      "wst": 2
+     },
+     "k_N_mm": 1.0,
+     "c": 45.0,
+     "ok": 12,
+     "n": 12,
+     "g_max": 115.4
+    }
+   ]
+  },
+  "gap30 SQ": {
+   "gap": 30,
+   "layout": "SQ",
+   "variants": 192,
+   "built": 107,
+   "flown": [
+    {
+     "v": {
+      "yi": 240.0,
+      "zi": -180.0,
+      "yo": 120.0,
+      "zo": -150.0,
+      "sn": [
+       5,
+       1
+      ],
+      "ext": 120,
+      "wst": 7
+     },
+     "k_N_mm": 6.0,
+     "c": 45.0,
+     "ok": 12,
+     "n": 12,
+     "g_max": 131.9
+    },
+    {
+     "v": {
+      "yi": 240.0,
+      "zi": -180.0,
+      "yo": 60.0,
+      "zo": -190.0,
+      "sn": [
+       5,
+       1
+      ],
+      "ext": 120,
+      "wst": 7
+     },
+     "k_N_mm": 13.0,
+     "c": 45.0,
+     "ok": 12,
+     "n": 12,
+     "g_max": 97.2
+    },
+    {
+     "v": {
+      "yi": 240.0,
+      "zi": -140.0,
+      "yo": 60.0,
+      "zo": -150.0,
+      "sn": [
+       5,
+       1
+      ],
+      "ext": 120,
+      "wst": 6
+     },
+     "k_N_mm": 1.0,
+     "c": 45.0,
+     "ok": 12,
+     "n": 12,
+     "g_max": 91.8
+    },
+    {
+     "v": {
+      "yi": 240.0,
+      "zi": -180.0,
+      "yo": 60.0,
+      "zo": -150.0,
+      "sn": [
+       5,
+       0
+      ],
+      "ext": 90,
+      "wst": 7
+     },
+     "k_N_mm": 13.0,
+     "c": 20.0,
+     "ok": 11,
+     "n": 12,
+     "g_max": 89.3
+    }
+   ]
+  },
+  "gap30 TQ": {
+   "gap": 30,
+   "layout": "TQ",
+   "variants": 24,
+   "built": 11,
+   "flown": [
+    {
+     "v": {
+      "zt": -130.0,
+      "sn": [
+       6,
+       0
+      ],
+      "ext": 120,
+      "wst": 7
+     },
+     "k_N_mm": 0.6,
+     "c": 45.0,
+     "ok": 12,
+     "n": 12,
+     "g_max": 107.4
+    },
+    {
+     "v": {
+      "zt": -170.0,
+      "sn": [
+       7,
+       1
+      ],
+      "ext": 90,
+      "wst": 6
+     },
+     "k_N_mm": 0.6,
+     "c": 45.0,
+     "ok": 12,
+     "n": 12,
+     "g_max": 89.2
+    }
+   ]
+  },
+  "gap105 XL": {
+   "gap": 105,
+   "layout": "XL",
+   "variants": 216,
+   "built": 106,
+   "flown": [
+    {
+     "v": {
+      "yh": 200.0,
+      "zh": -210.0,
+      "xb": "tip",
+      "sn": [
+       3,
+       1
+      ],
+      "ext": 120,
+      "wst": 2
+     },
+     "k_N_mm": 1.5,
+     "c": 45.0,
+     "ok": 12,
+     "n": 12,
+     "g_max": 137.3
+    },
+    {
+     "v": {
+      "yh": 200.0,
+      "zh": -180.0,
+      "xb": "pod",
+      "sn": [
+       3,
+       1
+      ],
+      "ext": 120,
+      "wst": 2
+     },
+     "k_N_mm": 1.0,
+     "c": 45.0,
+     "ok": 12,
+     "n": 12,
+     "g_max": 133.0
+    },
+    {
+     "v": {
+      "yh": 200.0,
+      "zh": -180.0,
+      "xb": "tip",
+      "sn": [
+       3,
+       0
+      ],
+      "ext": 120,
+      "wst": 2
+     },
+     "k_N_mm": 0.6,
+     "c": 45.0,
+     "ok": 12,
+     "n": 12,
+     "g_max": 131.6
+    },
+    {
+     "v": {
+      "yh": 200.0,
+      "zh": -210.0,
+      "xb": "pod",
+      "sn": [
+       3,
+       0
+      ],
+      "ext": 90,
+      "wst": 2
+     },
+     "k_N_mm": 6.0,
+     "c": 45.0,
+     "ok": 12,
+     "n": 12,
+     "g_max": 137.2
+    }
+   ]
+  },
+  "gap105 LK": {
+   "gap": 105,
+   "layout": "LK",
+   "variants": 72,
+   "built": 8,
+   "flown": [
+    {
+     "v": {
+      "ph": 55.0,
+      "al": 35.0,
+      "sn": [
+       3,
+       0
+      ],
+      "ext": 90,
+      "wst": 2
+     },
+     "k_N_mm": 0.6,
+     "c": 20.0,
+     "ok": 12,
+     "n": 12,
+     "g_max": 118.6
+    }
+   ]
+  },
+  "gap30 SW": {
+   "gap": 30,
+   "layout": "SW",
+   "variants": 72,
+   "built": 34,
+   "flown": [
+    {
+     "v": {
+      "yh": 140.0,
+      "zh": -210.0,
+      "xb": "tip",
+      "sn": [
+       4,
+       1
+      ],
+      "ext": 120,
+      "wst": 2
+     },
+     "k_N_mm": 2.5,
+     "c": 45.0,
+     "ok": 12,
+     "n": 12,
+     "g_max": 105.3
+    },
+    {
+     "v": {
+      "yh": 60.0,
+      "zh": -180.0,
+      "xb": "tip",
+      "sn": [
+       4,
+       1
+      ],
+      "ext": 120,
+      "wst": 2
+     },
+     "k_N_mm": 0.6,
+     "c": 45.0,
+     "ok": 12,
+     "n": 12,
+     "g_max": 124.2
+    },
+    {
+     "v": {
+      "yh": 200.0,
+      "zh": -180.0,
+      "xb": "pod",
+      "sn": [
+       4,
+       1
+      ],
+      "ext": 120,
+      "wst": 3
+     },
+     "k_N_mm": 2.5,
+     "c": 45.0,
+     "ok": 12,
+     "n": 12,
+     "g_max": 102.1
+    },
+    {
+     "v": {
+      "yh": 60.0,
+      "zh": -210.0,
+      "xb": "pod",
+      "sn": [
+       4,
+       1
+      ],
+      "ext": 90,
+      "wst": 3
+     },
+     "k_N_mm": 6.0,
+     "c": 45.0,
+     "ok": 12,
+     "n": 12,
+     "g_max": 110.9
+    }
+   ]
+  },
+  "gap105 SQ": {
+   "gap": 105,
+   "layout": "SQ",
+   "variants": 192,
+   "built": 101,
+   "flown": [
+    {
+     "v": {
+      "yi": 240.0,
+      "zi": -180.0,
+      "yo": 120.0,
+      "zo": -150.0,
+      "sn": [
+       5,
+       0
+      ],
+      "ext": 120,
+      "wst": 7
+     },
+     "k_N_mm": 4.0,
+     "c": 45.0,
+     "ok": 12,
+     "n": 12,
+     "g_max": 132.0
+    },
+    {
+     "v": {
+      "yi": 240.0,
+      "zi": -180.0,
+      "yo": 60.0,
+      "zo": -190.0,
+      "sn": [
+       5,
+       0
+      ],
+      "ext": 120,
+      "wst": 7
+     },
+     "k_N_mm": 2.5,
+     "c": 45.0,
+     "ok": 12,
+     "n": 12,
+     "g_max": 92.6
+    },
+    {
+     "v": {
+      "yi": 240.0,
+      "zi": -140.0,
+      "yo": 60.0,
+      "zo": -150.0,
+      "sn": [
+       5,
+       0
+      ],
+      "ext": 120,
+      "wst": 6
+     },
+     "k_N_mm": 1.0,
+     "c": 45.0,
+     "ok": 12,
+     "n": 12,
+     "g_max": 96.4
+    },
+    {
+     "v": {
+      "yi": 240.0,
+      "zi": -180.0,
+      "yo": 60.0,
+      "zo": -150.0,
+      "sn": [
+       5,
+       1
+      ],
+      "ext": 120,
+      "wst": 7
+     },
+     "k_N_mm": 1.5,
+     "c": 45.0,
+     "ok": 12,
+     "n": 12,
+     "g_max": 118.0
+    }
+   ]
+  },
+  "gap30 LK": {
+   "gap": 30,
+   "layout": "LK",
+   "variants": 72,
+   "built": 8,
+   "flown": [
+    {
+     "v": {
+      "ph": 55.0,
+      "al": 20.0,
+      "sn": [
+       3,
+       1
+      ],
+      "ext": 90,
+      "wst": 2
+     },
+     "k_N_mm": 13.0,
+     "c": 45.0,
+     "ok": 12,
+     "n": 12,
+     "g_max": 116.4
+    }
+   ]
+  },
+  "gap105 TQ": {
+   "gap": 105,
+   "layout": "TQ",
+   "variants": 24,
+   "built": 8,
+   "flown": [
+    {
+     "v": {
+      "zt": -170.0,
+      "sn": [
+       7,
+       1
+      ],
+      "ext": 90,
+      "wst": 6
+     },
+     "k_N_mm": 0.6,
+     "c": 45.0,
+     "ok": 12,
+     "n": 12,
+     "g_max": 98.0
+    }
+   ]
+  },
+  "gap105 SW": {
+   "gap": 105,
+   "layout": "SW",
+   "variants": 72,
+   "built": 36,
+   "flown": [
+    {
+     "v": {
+      "yh": 200.0,
+      "zh": -180.0,
+      "xb": "tip",
+      "sn": [
+       4,
+       1
+      ],
+      "ext": 120,
+      "wst": 2
+     },
+     "k_N_mm": 1.5,
+     "c": 45.0,
+     "ok": 12,
+     "n": 12,
+     "g_max": 106.1
+    },
+    {
+     "v": {
+      "yh": 140.0,
+      "zh": -210.0,
+      "xb": "tip",
+      "sn": [
+       4,
+       1
+      ],
+      "ext": 120,
+      "wst": 2
+     },
+     "k_N_mm": 1.0,
+     "c": 45.0,
+     "ok": 12,
+     "n": 12,
+     "g_max": 106.7
+    },
+    {
+     "v": {
+      "yh": 200.0,
+      "zh": -210.0,
+      "xb": "pod",
+      "sn": [
+       4,
+       1
+      ],
+      "ext": 120,
+      "wst": 3
+     },
+     "k_N_mm": 2.5,
+     "c": 45.0,
+     "ok": 12,
+     "n": 12,
+     "g_max": 103.5
+    },
+    {
+     "v": {
+      "yh": 140.0,
+      "zh": -180.0,
+      "xb": "pod",
+      "sn": [
+       4,
+       1
+      ],
+      "ext": 120,
+      "wst": 3
+     },
+     "k_N_mm": 0.6,
+     "c": 45.0,
+     "ok": 12,
+     "n": 12,
+     "g_max": 115.6
+    }
+   ]
+  },
+  "gap30 XH": {
+   "gap": 30,
+   "layout": "XH",
+   "variants": 48,
+   "built": 0,
+   "flown": [],
+   "note": "no variant builds: a high hinge moves the shell up and out, so a shock along that motion would anchor outboard of the shell, where there is no core"
+  },
+  "gap105 XH": {
+   "gap": 105,
+   "layout": "XH",
+   "variants": 48,
+   "built": 0,
+   "flown": [],
+   "note": "no variant builds: a high hinge moves the shell up and out, so a shock along that motion would anchor outboard of the shell, where there is no core"
+  }
+ }
+}

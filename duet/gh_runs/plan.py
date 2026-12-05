@@ -14,9 +14,11 @@ def changed_lists():
         rng = [before, "HEAD"]
     else:                                    # a new branch: the last commit only
         rng = ["HEAD~1", "HEAD"]
-    out = subprocess.run(["git", "diff", "--name-only", "--diff-filter=AM", *rng, "--", f"{HERE}/*.json"],
-                         capture_output=True, text=True).stdout
-    return [p for p in out.split() if p.endswith(".json")]
+    # only lists changed by commits made on this branch itself: a list that arrives through a merge (a worker merging the
+    # integration branch, or the other way round) belongs to the branch that launched it and must not run twice
+    out = subprocess.run(["git", "log", "--first-parent", "--no-merges", "--name-only", "--format=", "--diff-filter=AM",
+                          "..".join(rng), "--", f"{HERE}/*.json"], capture_output=True, text=True).stdout
+    return sorted({p for p in out.split() if p.endswith(".json") and os.path.exists(p)})
 
 
 def main():

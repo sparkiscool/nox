@@ -1,0 +1,33 @@
+{
+ "skin_check": {
+  "rc": 0,
+  "lines": [
+   "sock T3-B2     d 3 depth 13.50 skin 13.5 (pull needs 3.66) got all round 13.25, effective 13.19 mm; pull-out 746 N vs 207 N pass",
+   "sock T3-B3     d 3 depth 13.50 skin 13.5 (pull needs 10.42) got all round 13.25, effective 13.19 mm; pull-out 746 N vs 589 N pass",
+   "sock T3-CMB    d 3 depth  9.00 skin 9.0 (pull needs 9.06) got all round  8.75, effective  8.69 mm; pull-out 491 N vs 512 N FAIL",
+   "sock T3-RB     d 3 depth  9.00 skin 9.0 (pull needs 8.92) got all round  8.75, effective  8.69 mm; pull-out 491 N vs 504 N FAIL",
+   "sock T3-RC     d 3 depth  9.00 skin 9.0 (pull needs 2.94) got all round  8.75, effective  8.69 mm; pull-out 491 N vs 166 N pass",
+   "sock T3-T2     d 3 depth 15.00 skin 15.0 (pull needs 3.82) got all round 14.75, effective 14.69 mm; pull-out 831 N vs 216 N pass"
+  ]
+ },
+ "solid_check_print": {
+  "file": "duet/overseer/topo_runs/T3/rq_full26_nd_q100/T3_print.stl",
+  "rc": 0,
+  "line": "duet/overseer/topo_runs/T3/rq_full26_nd_q100/T3_print.stl PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [2308.0], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 0, 'ok': True}"
+ },
+ "wall2_print": {
+  "file": "duet/overseer/topo_runs/T3/rq_full26_nd_q100/T3_print.stl",
+  "rc": 0,
+  "line": "duet/overseer/topo_runs/T3/rq_full26_nd_q100/T3_print.stl PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [1952.4], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 0, 'ok': True}"
+ },
+ "solid_check_mirror": {
+  "file": "duet/overseer/topo_runs/T3/rq_full26_nd_q100/T3_print.stl mirrored in x (the twin, printset.py)",
+  "rc": 0,
+  "line": "/tmp/claude-0/-home-user-nox/d333daad-f30b-536f-9db5-403389da4471/scratchpad/mirror_overseer_T3_rq_full26_nd_q100.stl PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [2277.0], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 0, 'ok': True}"
+ },
+ "wall2_mirror": {
+  "file": "duet/overseer/topo_runs/T3/rq_full26_nd_q100/T3_print.stl mirrored in x",
+  "rc": 0,
+  "line": "/tmp/claude-0/-home-user-nox/d333daad-f30b-536f-9db5-403389da4471/scratchpad/mirror_overseer_T3_rq_full26_nd_q100.stl PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [1925.3], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 1, 'ok': True}"
+ }
+}

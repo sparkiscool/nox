@@ -17,7 +17,8 @@ landing.py with each model, one at a time at nice 15 (OPENBLAS / OMP / MKL threa
 A run spec may end in @k or @k_rod/k_tube: the node's and its twin's socket depths times k in the frame (the 3 mm rods' by k_rod,
 the 6 mm tubes' by k_tube), the check for shorter sockets: does any of the node's own sockets then fail below the drone's worst?
 Or @<other node>:k,<other node>:k: only the sockets toward those nodes (and the twin's toward their mirrors). Models: v1 (today's),
-v2 (the pick, dynamic), v2qs (the pick's quasi-static screen alone, about a minute).
+v2 (the pick, dynamic), v2qs (the pick's quasi-static screen alone, about a minute), l30 (the requirement's drop: landing30.py, v2
+dynamic at 30 cm, tilts 0 / 15 / 20 / 30 at 8 azimuths, no corners; node_k_need: the worst of the node's and its twin's sockets).
 """
 import os, sys, re, json, argparse, subprocess, tempfile, time
 import numpy as np
@@ -180,9 +181,19 @@ def main():
                 cmd += ["--model", "v2"]
             elif mdl == "v2qs":
                 cmd += ["--model", "v2", "--qs-only"]
+            elif mdl == "l30":                                  # the requirement's own drop: landing30.py (v2 dyn at 30 cm, no corners)
+                cmd = ["nice", "-n", "15", sys.executable, os.path.join(ROOT, "duet/tools/landing30.py"), fp, asm, "--out", oj]
             p = subprocess.run(cmd, cwd=ROOT, env=env, capture_output=True, text=True)
             row = dict(info, model=mdl, rc=p.returncode, s=round(time.time() - t0))
-            if p.returncode == 0 and os.path.exists(oj):
+            if p.returncode == 0 and os.path.exists(oj) and mdl == "l30":
+                r = json.load(open(oj)); s = r["summary"]
+                mine = [x for x in r["sockets"] if x["node"] in keys]
+                w = max(mine, key=lambda x: x["k_need"]) if mine else None
+                row.update(worst_u=s["worst_u"], worst_case=s["worst_case"], worst_fail=s["worst_fail"], passes=s["passes"],
+                           mass_g=r.get("mass_g"), node_k_need=w["k_need"] if w else None,
+                           node_k_socket=f"{w['member']}@{w['node']} ({w['case'][:50]})" if w else None,
+                           node_passes=bool(w is None or w["k_need"] < 1.0))
+            elif p.returncode == 0 and os.path.exists(oj):
                 r = json.load(open(oj)); s = r["summary"]
                 row.update(worst_cm=s.get("worst_cm"), worst_case=s.get("worst_case"), worst_fail=s.get("worst_fail"),
                            flat_cm=s.get("flat_cm"), mass_g=r.get("mass_g"), node_min_cm=node_min(r, keys, Fv),
@@ -192,6 +203,7 @@ def main():
             res["rows"] = [x for x in res["rows"] if not (x["label"] == label and x["model"] == mdl)] + [row]
             json.dump(res, open(out, "w"), indent=1, default=float)
             print(json.dumps({k: row.get(k) for k in ("label", "model", "worst_cm", "worst_case", "worst_fail", "node_min_cm", "node_min_req_cm",
+                                                       "worst_u", "passes", "node_k_need", "node_k_socket", "node_passes",
                                                        "mass_g", "s", "rc", "err")}), flush=True)
     res["note"] = ("landing.py (F) on the drone with the node and its twin at each run's mass and print direction; v1 today's model, "
                    "v2 the pick (duet/LANDING_MODEL.md). node_min_cm: the lowest case whose failure names the node or its twin; node_min_req_cm the same without the corner hits")

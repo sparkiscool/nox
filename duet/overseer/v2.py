@@ -707,6 +707,21 @@ KR_ADD = (("CMB", "KL+", "tube64", "tie"), ("CMB", "KL-", "tube64", "tie"))
 # ring's T0-T1 / T6-T7 sockets 9 to 13.5 (their moment at T7 limited the corner at 21.1), the front arms' chords to the core's floor
 # (P0-CQF+, P3-CQF-) 13.5 to 22.5 (their pull-out next). Worst 18.6 -> 39.6 cm with NA-B7
 LAND_SEC = {"CML-B1": "rod3", "CMR-B5": "rod3", "T0-T1": "rod3dL", "T6-T7": "rod3dL", "P0-CQF+": "rod3", "P3-CQF-": "rod3"}
+# B7's rim sockets 30 deep (DEFAULT, 5 Dec, the requirement's 30 cm landing, duet/tools/landing30.py on the bare build): the
+# front foot's worst is the pull-out of B7-B0 / B6-B7 at B7 (tilt 15, az 135): u 1.636 printed as drawn, 1.001 printed x down
+# (duet/overseer/topo/rq_full26_b7x/landing30_B7.json). Pull-out capacity goes as the socket's depth (pi d L tau, frame.py), so
+# 22.5 -> 30 (rod3x, 20 x the landing path's 1.5) gives about 0.75 (E). +2.6 g on the drone (M, the build). Alternative: B7 braced
+# back (row 31's B7-CS / CTF rods, +29 g) or B7's room grown, which the frame model does not see
+RIM_SEC = {"B7-B0": "rod3xL", "B6-B7": "rod3xL"}
+# the nose split (Spark 5 Dec, on option B as built: "its fine just keep it", "as is"): NA-B0 / NA-B6 broken at their middles by
+# S0 / S6, each braced to T0 / T7 and B7 (3 mm rods, 9 mm sockets; S0 / S6 bare like NA). On the bare build (F, 5 Dec): NA's
+# handling 1.426 -> 0.947 (the 50 N at NA-B6's middle), its +x wall hit 0.718 -> 1.03, kept at 1.03 by Spark (a waiver on the 1.0
+# hit limit, NA only); +18.3 g (M); the L2's field 5.48 -> 6.78 % blocked (F). Screened (5 Dec, duet/tools/nose_layout.py): NA-B0 /
+# B6 sockets 22.5 deep (handling 2.43, the print direction turned), NA-B0 / B6 in 6 x 4 (hit 1.15, handling 1.04)
+NOSE_S0 = tuple(float(NA[i] + 0.5 * (B0[i] - NA[i])) for i in range(3))
+NOSE_SPLIT_ADD = tuple(m for m in NOSE_ADD if tuple(m[:2]) not in (("NA", "B0"), ("NA", "B6"))) + (
+    ("NA", "S0", "rod3d", "cage"), ("S0", "B0", "rod3d", "cage"), ("S0", "T0", "rod3d", "cage"), ("S0", "B7", "rod3d", "cage"),
+    ("NA", "S6", "rod3d", "cage"), ("S6", "B6", "rod3d", "cage"), ("S6", "T7", "rod3d", "cage"), ("S6", "B7", "rod3d", "cage"))
 # the side cameras (DEFAULT): out of the front props' wash and the L2's field, the only room inside the hull is on the side wall
 # between the props (scratch cam_fit3: at the front diagonal the hull stands 137 to 143 from the prop's axis and the camera needs
 # 150); the view apex c here, 60 deg yaw and 10 down as before, the side wall's T1-B1 rod out of its frame. Alternative: the front
@@ -725,9 +740,9 @@ ROW29 = dict(
     V2=True, FACES=True, LAND=dict(depth_x=1.5, wall=3.0), ELEC2=True, LIGHTS="strip",
     L2=dict(base=L2_BASE, tilt=15.0, side=75.0, h=65.0, m=230.0, half=75.0),
     NODE_AT={"T0": T0, "T7": (T0[0], -T0[1], T0[2]), "B0": B0, "B6": (B0[0], -B0[1], B0[2]), "B7": B7},
-    NOSE={"NA": NA},
+    NOSE={"NA": NA, "S0": NOSE_S0, "S6": (NOSE_S0[0], -NOSE_S0[1], NOSE_S0[2])},
     FACE_EXTRA={"B7": (0.05, 0.0, -1.0)},
-    NO_DOME=("NA",) + TOP_RING, DOMES_IN_L2=False, BUMPER=None,   # the top ring bare (Spark 5 Dec: "I mainly worry about landing")
+    NO_DOME=("NA", "S0", "S6") + TOP_RING, DOMES_IN_L2=False, BUMPER=None,   # the top ring bare (Spark 5 Dec: "I mainly worry about landing")
     FRONT_EDGE=True,
     CAM_AT={"CML": CAM_C, "CMR": (CAM_C[0], -CAM_C[1], CAM_C[2])},
     CAM_RODS_L=("B0", "B1", "B2"), CAM_RODS_R=("B6", "B5", "B4"),
@@ -736,10 +751,11 @@ ROW29 = dict(
     CORE5=dict(x=2.5, L=115.0, W=64.0, z0=EL.FLOOR_Z0, z1=EL.FLOOR_Z0 + 64.0, zt_n=-22.5, zb_rear=3.5, zch=5.5),
     PACK_FRONT_CORE=True,
     XP=-110.95,                  # pack centre x, balanced (build_v2 from -111.0: CG x -0.01 C); None re-solves it (6 builds)
-    ADD=NOSE_ADD + HEAD_ADD + CARRIER_ADD + KR_ADD, **CARRIER_V2,
+    ADD=NOSE_SPLIT_ADD + HEAD_ADD + CARRIER_ADD + KR_ADD, **CARRIER_V2,
     DROP=HEAD_DROP + KR_DROP, KR_DX=KR_DX_V2, KR_SEP=True, KL_DX=KL_DX_V2,
     MSEC={"HL+-B7": "tube64t", "HL--B7": "tube64t", "HL+-B0": "tube64t", "HL--B6": "tube64t",
-          "CML-B0": "rod3d", "CMR-B6": "rod3d", "CML-B2": "rod3d", "CMR-B4": "rod3d", **LAND_SEC},
+          "CML-B0": "rod3d", "CMR-B6": "rod3d", "CML-B2": "rod3d", "CMR-B4": "rod3d", **LAND_SEC, **RIM_SEC},
+    CARBON=dict(rod3x=dict(od=3.0, id_=1.5, strength_MPa=1000.0, depth_mm=20.0, wall=2.0)),   # RIM_SEC's rod (20 x 1.5 = 30 deep)
     ELEC_CAM=dict(cam_post_d=12.0, cam_post_h=8.0, pilot_d=3.2, pilot_l=6.0, cam_plate=4.0,   # 4.0 as the coupon (3.0: necks, CML)
                   into="M2.5 heat-set insert in a Ø3.2 x 6 blind hole (his camera mount)"),
 )

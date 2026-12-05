@@ -27,6 +27,7 @@ GREY, GREEN, AMBER = (159, 180, 201), (98, 210, 162), (236, 172, 72)
 # part, drawn mesh, run (its <part>_drone.stl), taken, label (short: Spark 5 Dec, no data on the page)
 PARTS = [
     ("Node CMB", "node_cmb", "CMB/pass1_g40", True, "taken: 7 g lighter"),
+    ("Node B3", "node_b3", "B3/rq_full26_q60", True, "taken: 1.1 g lighter, passes the requirement"),
     ("Pack rear stop", "pack_rear_stop", "rearstop/pass1", True, "taken: same grams, 7x stronger"),
     ("Core", "core", "core/pass1", False, "not taken: weaker, rerun in 2 pieces"),
     ("Head mount", "head_mount", "head/pass2_g60", False, "not taken: a socket loose, rerun"),

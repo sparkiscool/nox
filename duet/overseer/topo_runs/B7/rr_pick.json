@@ -1,0 +1,16 @@
+{
+ "variant": "full26_b7x_Bx",
+ "setup": "rq_drawn_Bx",
+ "why": "every case passes (handling 0.58) and the 30 cm landing too (u 0.79, B7-B0's pull-out at B7), but the print file has a 1.41 mm wall (a 1.5 x 0.8 patch): gate FAIL (its mirror passes); drawn on the split fails handling 1.065 (B6-B7's middle)",
+ "caption": "Overseer B7: grown passes the loads, one thin wall; rerun on a finer grid",
+ "runs": [
+  [
+   "rq_full26_b7x_Bx_q100",
+   "x 1.0 (a 1.41 wall)"
+  ],
+  [
+   "rq_full26_b7x_Bx_q160",
+   "x 1.6 (a 1.41 wall)"
+  ]
+ ]
+}
