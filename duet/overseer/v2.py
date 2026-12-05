@@ -761,6 +761,11 @@ ROW29 = dict(
     # 1.18 -> 0.85 (NA-S0's middle), the only S0 fix that passed (15 deep 1.70, full collars 1.16); NA and B0 keep their sockets;
     # +3.5 g (M), the L2's field 6.78 -> 6.93 % blocked
     SOCK_AT={"S0:NA": "rod3L", "S0:B0": "rod3L", "S6:NA": "rod3L", "S6:B6": "rod3L"},
+    # the nodes that failed handling at a long rod's middle, and their twins, in PCTG-CF (5 Dec, GitHub run 47514961577, nose_layout
+    # Bx.cf): the arm path's material, 1.64 x PCTG's in-layer and 1.81 x its across-layer strength (E); B1 then passes as drawn, T3
+    # grown x 1.0; T0 1.011, T2 2.12, RB (2.0 wall) and RC 2.09 still fail (nodes5). The drone +4.8 g (M), landing v1 37.0 -> 39.6 cm,
+    # NA's hit 1.033 and the L2's field 6.93 % unchanged; the other nodes' drawn ratings within 0.6 %
+    NODE_MAT={n: "pctg_cf" for n in ("T0", "T7", "T2", "T5", "T3", "T4", "B1", "B5", "RB", "RC")},
     ELEC_CAM=dict(cam_post_d=12.0, cam_post_h=8.0, pilot_d=3.2, pilot_l=6.0, cam_plate=4.0,   # 4.0 as the coupon (3.0: necks, CML)
                   into="M2.5 heat-set insert in a Ø3.2 x 6 blind hole (his camera mount)"),
 )

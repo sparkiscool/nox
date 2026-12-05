@@ -1,0 +1,164 @@
+{
+ "layout": "Bx.cf.L_T1_T2.L_T1_B1.L_B1_T2.L_T7_T0.L_RC_T0.L_RC_T2.L_RC_T3.L_RC_RB",
+ "parts": "NA,S0,B0,B1,B2,B3,B7,T0,T1,T2,T3,RB,CML,RC",
+ "plan": "",
+ "prep_s": 236,
+ "mass_g": 2346.4,
+ "cg": [
+  2.31,
+  0.25,
+  -55.3
+ ],
+ "checks": {
+  "cg_pack_in_mm": 2.32,
+  "cg_pack_out_mm": 31.06,
+  "rod_clearance_min_mm": 12.22
+ },
+ "neck_at": null,
+ "ratings": {
+  "NA": {
+   "rc": 0,
+   "line": "NA: handling 0.947 (pass <= 1.0) hit 1.036 (FAIL <= 1.0) landing 0.412 (pass <= 0.5) thrust 0.007 (pass <= 0.5); pull-out worst sock NA-S0 0.455; FAIL (62 cases, h 1.4, 23.9 s)",
+   "families": {
+    "landing": 0.412,
+    "hit": 1.036,
+    "handling": 0.947,
+    "thrust": 0.007
+   }
+  },
+  "S0": {
+   "rc": 0,
+   "line": "S0: handling 0.772 (pass <= 1.0) hit 0.433 (pass <= 1.0) landing 0.236 (pass <= 0.5) thrust 0.004 (pass <= 0.5); pull-out worst sock S0-NA 0.455; PASS (62 cases, h 1.1, 12.4 s)",
+   "families": {
+    "landing": 0.236,
+    "hit": 0.433,
+    "handling": 0.772,
+    "thrust": 0.004
+   }
+  },
+  "B0": {
+   "rc": 0,
+   "line": "B0: handling 0.979 (pass <= 1.0) hit 0.1 (pass <= 1.0) landing 0.341 (pass <= 0.5) thrust 0.014 (pass <= 0.5); pull-out worst sock B0-B7 0.38; PASS (62 cases, h 2.25, 24.1 s)",
+   "families": {
+    "landing": 0.341,
+    "hit": 0.1,
+    "handling": 0.979,
+    "thrust": 0.014
+   }
+  },
+  "B1": {
+   "rc": 0,
+   "line": "B1: handling 0.673 (pass <= 1.0) hit 0.289 (pass <= 1.0) landing 0.31 (pass <= 0.5) thrust 0.003 (pass <= 0.5); pull-out worst sock B1-B0 0.356; PASS (62 cases, h 1.8, 19.5 s)",
+   "families": {
+    "landing": 0.31,
+    "hit": 0.289,
+    "handling": 0.673,
+    "thrust": 0.003
+   }
+  },
+  "B2": {
+   "rc": 0,
+   "line": "B2: handling 2.217 (FAIL <= 1.0) hit 0.252 (pass <= 1.0) landing 0.5 (pass <= 0.5) thrust 0.021 (pass <= 0.5); pull-out worst sock B2-B1 0.289; FAIL (62 cases, h 1.5, 19.8 s)",
+   "families": {
+    "landing": 0.5,
+    "hit": 0.252,
+    "handling": 2.217,
+    "thrust": 0.021
+   }
+  },
+  "B3": {
+   "rc": 0,
+   "line": "B3: handling 0.928 (pass <= 1.0) hit 0.218 (pass <= 1.0) landing 0.529 (FAIL <= 0.5) thrust 0.004 (pass <= 0.5); pull-out worst sock B3-T3 0.386; FAIL (62 cases, h 1.95, 36.5 s)",
+   "families": {
+    "landing": 0.529,
+    "hit": 0.218,
+    "handling": 0.928,
+    "thrust": 0.004
+   }
+  },
+  "B7": {
+   "rc": 0,
+   "line": "B7: handling 1.065 (FAIL <= 1.0) hit 0.178 (pass <= 1.0) landing 0.455 (pass <= 0.5) thrust 0.015 (pass <= 0.5); pull-out worst sock B7-B0 0.38; FAIL (62 cases, h 2.1, 23.7 s)",
+   "families": {
+    "landing": 0.455,
+    "hit": 0.178,
+    "handling": 1.065,
+    "thrust": 0.015
+   }
+  },
+  "T0": {
+   "rc": 0,
+   "line": "T0: handling 0.803 (pass <= 1.0) hit 0.048 (pass <= 1.0) landing 0.062 (pass <= 0.5) thrust 0.002 (pass <= 0.5); pull-out worst sock T0-NA 0.205; PASS (62 cases, h 1.6, 17.1 s)",
+   "families": {
+    "landing": 0.062,
+    "hit": 0.048,
+    "handling": 0.803,
+    "thrust": 0.002
+   }
+  },
+  "T1": {
+   "rc": 0,
+   "line": "T1: handling 2.394 (FAIL <= 1.0) hit 0.199 (pass <= 1.0) landing 0.182 (pass <= 0.5) thrust 0.002 (pass <= 0.5); pull-out worst sock T1-T0 0.151; FAIL (62 cases, h 1.5, 14.2 s)",
+   "families": {
+    "landing": 0.182,
+    "hit": 0.199,
+    "handling": 2.394,
+    "thrust": 0.002
+   }
+  },
+  "T2": {
+   "rc": 0,
+   "line": "T2: handling 1.452 (FAIL <= 1.0) hit 0.061 (pass <= 1.0) landing 0.101 (pass <= 0.5) thrust 0.001 (pass <= 0.5); pull-out worst sock T2-T3 0.128; FAIL (62 cases, h 1.6, 14.6 s)",
+   "families": {
+    "landing": 0.101,
+    "hit": 0.061,
+    "handling": 1.452,
+    "thrust": 0.001
+   }
+  },
+  "T3": {
+   "rc": 0,
+   "line": "T3: handling 0.947 (pass <= 1.0) hit 0.368 (pass <= 1.0) landing 0.288 (pass <= 0.5) thrust 0.008 (pass <= 0.5); pull-out worst sock T3-CMB 0.506; PASS (62 cases, h 1.5, 17.2 s)",
+   "families": {
+    "landing": 0.288,
+    "hit": 0.368,
+    "handling": 0.947,
+    "thrust": 0.008
+   }
+  },
+  "RB": {
+   "rc": 0,
+   "line": "RB: handling 0.478 (pass <= 1.0) hit 0.028 (pass <= 1.0) landing 0.065 (pass <= 0.5) thrust 0.001 (pass <= 0.5); pull-out worst sock RB-T3 0.493; PASS (62 cases, h 1.35, 11.0 s)",
+   "families": {
+    "landing": 0.065,
+    "hit": 0.028,
+    "handling": 0.478,
+    "thrust": 0.001
+   }
+  },
+  "CML": {
+   "rc": 0,
+   "line": "CML: handling 0.124 (pass <= 1.0) hit 0.005 (pass <= 1.0) landing 0.015 (pass <= 0.5) thrust 0.0 (pass <= 0.5); pull-out worst sock CML-B2 0.202; PASS (62 cases, h 1.55, 10.1 s)",
+   "families": {
+    "landing": 0.015,
+    "hit": 0.005,
+    "handling": 0.124,
+    "thrust": 0.0
+   }
+  },
+  "RC": {
+   "rc": 0,
+   "line": "RC: handling 2.071 (FAIL <= 1.0) hit 0.054 (pass <= 1.0) landing 0.197 (pass <= 0.5) thrust 0.009 (pass <= 0.5); pull-out worst sock RC-HU- 0.253; FAIL (62 cases, h 1.3, 220.4 s)",
+   "families": {
+    "landing": 0.197,
+    "hit": 0.054,
+    "handling": 2.071,
+    "thrust": 0.009
+   }
+  }
+ },
+ "l2_field_blocked_pct": {
+  "normal": 6.93,
+  "negative": 6.89
+ }
+}

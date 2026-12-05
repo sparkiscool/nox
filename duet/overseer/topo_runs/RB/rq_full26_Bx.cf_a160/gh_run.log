@@ -1,0 +1,220 @@
+== attempt 1 (prev none) 2026-12-05T11:53:21Z
+[node_job       0 s] RB rq_full26_Bx.cf a160 on 4 cores; layout Bx.cf
+[node_job       1 s] pypardiso here
+[node_job       1 s] /opt/hostedtoolcache/Python/3.13.18/x64/bin/python3 duet/tools/nose_layout.py Bx.cf --parts RB --plan full26=RB --build /home/runner/work/nox/nox/duet/gh_runs/work/RB_rq_full26_Bx.cf_a160 --out /home/runner/work/nox/nox/duet/gh_runs/work/RB_rq_full26_Bx.cf_a160/layout --no-drawn --no-field
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/trimesh/triangles.py:302: RuntimeWarning: invalid value encountered in divide
+  center_mass = integrated[1:4] / volume
+all-up 2312.2 g (baseline 2907.8)  CG [  2.65   0.26 -56.56]  pack x -110.95
+printed 700.5 g (TPU 1.7)  carbon 205.6 g  members 103  cage nodes 24  crushers 8
+bodies: {'head': (296.2, [251.9, 0.0, -29.5]), 'core': (416.3, [3.1, 1.4, -50.8]), 'pack': (475.0, [-111.0, 0.0, -104.0])}
+  cg_pack_in_mm: 2.66
+  cg_pack_out_mm: 32.02
+  rod_clearance_min_mm: 12.22
+  cage_first_hull_margin_mm: {'mm': 0.3, 'part': 'camera rear', 'note': 'inside the hull of the domes and cage nodes by this much'}
+  l2_field_intruders: ['NA-B7', 'NA-S0', 'NA-S6', 'NA-T0', 'NA-T7', 'S0-B0', 'S0-B7', 'S0-T0', 'S6-B6', 'S6-B7', 'S6-T7', 'node NA', 'node S0', 'node S6']
+  camera_fields: {'camera left': {'clear_half_angle_deg': 46.4, 'first_in_view': 'carbon tubes 3 x 1.5: cage (61)', 'in_frame_89x73': ['carbon tubes 3 x 1.5: cage (61)']}, 'camera right': {'clear_half_angle_deg': 46.4, 'first_in_view': 'carbon tubes 3 x 1.5: cage (61)', 'in_frame_89x73': ['carbon tubes 3 x 1.5: cage (61)']}, 'camera rear': {'clear_half_angle_deg': 76.5, 'first_in_view': 'dome B3', 'in_frame_89x73': []}}
+  printed_over_180: {}
+  printed_largest_extent_mm: (163.9, 'core')
+    475.0  battery Zeee 4S 5200
+    230.0  Unitree L2
+    155.3  core
+    102.6  carbon tubes 3 x 1.5: cage (61)
+     81.0  motor 1
+     81.0  motor 2
+     81.0  motor 3
+     81.0  motor 4
+     80.0  wires and plugs
+     79.7  pack carrier
+     55.0  Pi 5 + Active Cooler
+     42.4  head mount
+     38.8  carbon tubes 6 x 4: tie (16)
+     38.5  carbon tubes 6 x 4: boom (12)
+system: Overseer built in 129 s, 2312.2 g
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/trimesh/triangles.py:550: RuntimeWarning: divide by zero encountered in divide
+  inverse_denominator = 1.0 / (dot00 * dot11 - dot01 * dot01)
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/trimesh/triangles.py:555: RuntimeWarning: invalid value encountered in subtract
+  barycentric[:, 0] = 1 - barycentric[:, 1] - barycentric[:, 2]
+  landing flat on XB3-XB6-XB0-XB1-XB5-XB7-XB4-XB2: 61.8 g (1 of 17)
+  landing tilt15 az0 on XB7: 50.6 g (2 of 17)
+  landing tilt15 az45 on XB0: 40.2 g (3 of 17)
+  landing tilt15 az90 on XB1: 28.0 g (4 of 17)
+  landing tilt15 az135 on XB2: 20.9 g (5 of 17)
+  landing tilt15 az180 on XB3: 42.7 g (6 of 17)
+  landing tilt15 az225 on XB4: 20.9 g (7 of 17)
+  landing tilt15 az270 on XB5: 28.0 g (8 of 17)
+  landing tilt15 az315 on XB6: 40.2 g (9 of 17)
+  landing tilt30 az0 on XB7: 60.0 g (10 of 17)
+  landing tilt30 az45 on XB0: 39.0 g (11 of 17)
+  landing tilt30 az90 on XB1: 29.3 g (12 of 17)
+  landing tilt30 az135 on XB2: 2.9 g (13 of 17)
+  landing tilt30 az180 on XB3: 56.7 g (14 of 17)
+  landing tilt30 az225 on XB4: 2.9 g (15 of 17)
+  landing tilt30 az270 on XB5: 29.3 g (16 of 17)
+  landing tilt30 az315 on XB6: 39.0 g (17 of 17)
+landing: 17 cases at 30 cm (2.43 m/s), decel 2.9 to 61.8 g; drawn frame gives first under 30 cm in 0 (16 s)
+  hit wall +x on NA-XB0-XB7: 15.4 g (1 of 6)
+  hit wall -x on XB3-T3-RB-T4: 30.4 g (2 of 6)
+  hit wall +y on T1-T2-XB1: 19.0 g (3 of 6)
+  hit wall -y on T6-T5-XB5: 19.0 g (4 of 6)
+  hit wall +z on T0-T1-T2-T3-T4-T5-T6-T7-RC-RB: 318.5 g (5 of 6)
+  hit wall -z on XB3-XB6-XB0-XB1-XB5-XB7-XB4-XB2: 47.6 g (6 of 6)
+hit: 6 cases at 1.5 m/s, decel 15.4 to 318.5 g (2 s)
+handling: 580 cases (50 N, feet held on the flat landing's supports)
+  record only, not gating: hit wall +z on T0-T1-T2-T3-T4-T5-T6-T7-RC-RB 318.5 g, drawn frame first fail 0.373 m/s
+  record only, not gating: hit wall -z on XB3-XB6-XB0-XB1-XB5-XB7-XB4-XB2 47.6 g, drawn frame first fail 4.286 m/s
+thrust: 4 pods x 13 N against the drone's inertia (2312 g, 2.29 g)
+motor plate 1 holds: {'motor 1': ('motor plate 1', 81.0)}
+holders: {'Unitree L2': 'head mount', 'Pi 5 + Active Cooler': 'core', 'UBEC 5 V': 'core', 'ESC cap': 'core', 'RX XR2': 'core', 'light switch': 'core', 'buck 12 V': 'core', 'wires and plugs': 'core', 'camera left': 'node CML', 'camera right': 'node CMR', 'camera rear': 'node CMB', 'XT60W-M (drone side)': 'core', 'battery Zeee 4S 5200': 'pack carrier', 'velcro strap aft': 'pack carrier', 'velcro strap fore': 'pack carrier', 'motor plate 1': 'motor pod 1', 'motor plate 2': 'motor pod 2', 'motor plate 3': 'motor pod 3', 'motor plate 4': 'motor pod 4', 'flow clip': 'core'}
+rod room RB: {"part": "node RB", "key": "RB", "variant": "full26", "fields": [{"field": "L2 field (75 deg)", "room_in_field_mm3": 0.0, "fixed_in_field_mm3": 0.0, "env_in_field_mm3": 0.0}, {"field": "camera left field (55 deg)", "room_in_field_mm3": 0.0, "fixed_in_field_mm3": 0.0, "env_in_field_mm3": 0.0}, {"field": "camera right field (55 deg)", "room_in_field_mm3": 0.0, "fixed_in_field_mm3": 0.0, "env_in_field_mm3": 0.0}, {"field": "camera rear field (55 deg)", "room_in_field_mm3": 0.0, "fixed_in_field_mm3": 0.0, "env_in_field_mm3": 0.0}, {"field": "flow MTF-02P field (40 deg)", "room_in_field_mm3": 0.0, "fixed_in_field_mm3": 0.0, "env_in_field_mm3": 0.0}, {"field": "L2 field (93 deg half-space)", "room_in_field_mm3": 0.0, "fixed_in_field_mm3": 0.0, "env_in_field_mm3": 0.0}], "rest_in_cuts_mm3": 0.0, "rest_in_bores_mm3": 0.0, "fixed_mm3": 2071.4, "lining_mm3": 2000.7, "room_mm3": 14004.7}
+RB {'name': 'node RB', 'cases': 15, 'support': 'sock RB-T3', 'drawn_mm3': 2076.0, 'env_mm3': 16671.3, 'orig_mm3': 2076.0, 's': 1.8}
+pass rq_full26_Bx.cf (RB): 151 s
+{"layout": "Bx.cf", "mass_g": 2312.2, "l2_field_blocked_pct": null, "prep_s": 151}
+[node_job     153 s] all cases: 62 (governing 15)
+[node_job     153 s] h 1.2, gen 0.31 cm3 x 1.6 = 0.5, time limit 17246 s
+[node_job     153 s] /opt/hostedtoolcache/Python/3.13.18/x64/bin/python3 duet/overseer/topo_run.py RB --pass rq_full26_Bx.cf --h 1.2 --tag a160 --gen-scale 1.6 --time-limit 17246 --max-worst 1.0 --set min_stage=3 --set max_stage=5 --set hold_stage=6 --gen 0.5
+duet overseer topo: RB pass rq_full26_Bx.cf h 1.2 gen 0.5 cm3 fmm skfmm factor pardiso setup 7ae8d4771b7f
+RB: grid (32, 32, 32) h 1.2 = 32,768 cells; design 8,130 (14.0 cm3), drawn 1,154, void 23,484
+  support default: 64 cells, 211 nodes
+strength: FAIL: no built cell away from the loads and supports to rate
+drawn part on the same grid and cases: worst None in None (no built cell away from the loads and supports to rate)
+max worst 1.0 (the requirement, outright; the drawn part's None is not the bar)
+=== RB: h 1.2, generated 0.5 cm3, min member 3.2 mm, cores 4
+RB: grid (32, 32, 32) h 1.2 = 32,768 cells; design 8,130 (14.0 cm3), drawn 1,154, void 23,484
+  support default: 64 cells, 211 nodes
+layout: min member 3.20 -> 6.25 mm so members survive the solid gate's 2.0 mm erosion round the drawn bodies
+audit: OK  drawn 12%, 1 drawn bodies, room ok
+RB: grid (16, 16, 24) h 2.4 = 6,144 cells; design 1,000 (13.8 cm3), drawn 142, void 5,002
+  support default: 8 cells, 30 nodes
+layout: organic finish: drawn bodies kept as 2.5 mm functional skins (1.96 cm3); 0.00 cm3 of drawn volume opened to the design
+layout: min member 6.25 mm (rods), plates 5.68 mm, filter radius 6.44 mm = 2.68 cells, erosion depth 1.71 mm; volfrac 0.036 of 1,000 design cells
+layout: drawn bodies and keep-outs mirror about y: the design is held symmetric there
+layout: WARNING nearly mirrored in x (5.9% of passive cells differ): no symmetry
+layout: WARNING nearly mirrored in z (5.9% of passive cells differ): no symmetry
+layout: 1 drawn bodies (142 cells), held solid in every realization; eroded filter: masked
+layout: 62 load cases + 0 tie cases (0 bodies tied, 1 held by support 'default') + 0 gate ties + 0 held ties
+layout: 0 tie cases dropped; 0 drawn bodies held to body 1 by the connectivity row instead (limit 20.0 x the all-solid measure)
+fem: grid (16, 16, 24) = 6,144 elements, 4,815 active dofs; backend direct (direct estimate 0.0 GB, budget 11.5 GB)
+audit: memory: estimated peak 0.5 GB (held 0.42, factor 0.01, assembly 0.01, block 0.03, energies 0.01) for 62 cases on 4,815 active dofs (direct), limit 14 GB
+audit: memory: build from the envelope: estimated peak 0.5 GB (held 0.42, gate 0.08, mesh 0.0) for a 28.0 x 26.5 x 35.5 mm part (2 M gate cells at 0.25 mm; held + the larger of gate and mesh, one after the other), limit 14 GB
+cavity: no-sealed-void constraint on 1,148 cells (721 free nodes), T0 12.96; 6 fixed-void cells no outside reaches (drawn chamber)
+memory: peak 0.8 GB after the first iteration (estimate 0.49 GB, limit 14 GB)
+it   1 beta    1 J  10.0000 vol 0.0789 (dil 0.0952 g +1.181) grey 29.0% ch 0.036 worst handling 50 N at the middle  1.69e+04 cav 1.01 (off) 0.2s
+it   2 beta    1 J  78.6322 vol 0.0556 (dil 0.0670 g +0.536) grey 21.8% ch 0.000 worst handling 50 N at the middle  1.33e+05 cav 1.01 (off) 0.1s
+it   3 beta    1 J  78.6322 vol 0.0556 (dil 0.0670 g +0.536) grey 21.8% ch 0.000 worst handling 50 N at the middle  1.33e+05 cav 1.01 (off) 0.1s
+it   4 beta    1 J  78.6322 vol 0.0556 (dil 0.0670 g +0.536) grey 21.8% ch 0.000 worst handling 50 N at the middle  1.33e+05 cav 1.01 (off) 0.1s
+it   5 beta    1 J  78.6322 vol 0.0556 (dil 0.0670 g +0.536) grey 21.8% ch 0.000 worst handling 50 N at the middle  1.33e+05 cav 1.01 (off) 0.1s
+it   6 beta    1 J  78.6322 vol 0.0556 (dil 0.0670 g +0.537) grey 21.8% ch 0.000 worst handling 50 N at the middle  1.33e+05 cav 1.01 (off) 0.1s
+it   7 beta    1 J  78.6322 vol 0.0556 (dil 0.0670 g +0.537) grey 21.8% ch 0.000 worst handling 50 N at the middle  1.33e+05 cav 1.01 (off) 0.1s
+it   8 beta    1 J  78.6322 vol 0.0556 (dil 0.0670 g +0.537) grey 21.8% ch 0.000 worst handling 50 N at the middle  1.33e+05 cav 1.01 (off) 0.1s
+it   9 beta    1 J  78.6322 vol 0.0556 (dil 0.0670 g +0.537) grey 21.8% ch 0.000 worst handling 50 N at the middle  1.33e+05 cav 1.01 (off) 0.1s
+it  10 beta    1 J  78.6322 vol 0.0556 (dil 0.0670 g +0.537) grey 21.8% ch 0.000 worst handling 50 N at the middle  1.33e+05 cav 1.01 (off) 0.1s
+it  11 beta    1 J  78.6322 vol 0.0556 (dil 0.0670 g +0.537) grey 21.8% ch 0.000 worst handling 50 N at the middle  1.33e+05 cav 1.01 (off) 0.1s
+it  12 beta    1 J  78.6322 vol 0.0556 (dil 0.0670 g +0.537) grey 21.8% ch 0.000 worst handling 50 N at the middle  1.33e+05 cav 1.01 (off) 0.1s
+it  13 beta    1 J  78.6322 vol 0.0556 (dil 0.0670 g +0.537) grey 21.8% ch 0.000 worst handling 50 N at the middle  1.33e+05 cav 1.01 (off) 0.1s
+it  14 beta    1 J  78.6322 vol 0.0556 (dil 0.0670 g +0.537) grey 21.8% ch 0.000 worst handling 50 N at the middle  1.33e+05 cav 1.01 (off) 0.1s
+it  15 beta    1 J  78.6322 vol 0.0556 (dil 0.0670 g +0.537) grey 21.8% ch 0.000 worst handling 50 N at the middle  1.33e+05 cav 1.01 (off) 0.1s
+it  16 beta    1 J  78.6322 vol 0.0556 (dil 0.0670 g +0.538) grey 21.8% ch 0.000 worst handling 50 N at the middle  1.33e+05 cav 1.01 (off) 0.1s
+it  17 beta    1 J  78.6322 vol 0.0556 (dil 0.0670 g +0.538) grey 21.8% ch 0.000 worst handling 50 N at the middle  1.33e+05 cav 1.01 (off) 0.1s
+it  18 beta    1 J  78.6322 vol 0.0556 (dil 0.0670 g +0.538) grey 21.8% ch 0.000 worst handling 50 N at the middle  1.33e+05 cav 1.01 (off) 0.1s
+it  19 beta    1 J  78.6322 vol 0.0556 (dil 0.0670 g +0.538) grey 21.8% ch 0.000 worst handling 50 N at the middle  1.33e+05 cav 1.01 (off) 0.1s
+it  20 beta    1 J  78.6322 vol 0.0556 (dil 0.0670 g +0.538) grey 21.8% ch 0.000 worst handling 50 N at the middle  1.33e+05 cav 1.01 (off) 0.1s
+it  21 beta    1 J  78.6322 vol 0.0556 (dil 0.0670 g +0.538) grey 21.8% ch 0.000 worst handling 50 N at the middle  1.33e+05 cav 1.01 (off) 0.1s
+it  22 beta    1 J  78.6322 vol 0.0556 (dil 0.0670 g +0.538) grey 21.8% ch 0.000 worst handling 50 N at the middle  1.33e+05 cav 1.01 (off) 0.1s
+it  23 beta    1 J  78.6322 vol 0.0556 (dil 0.0670 g +0.538) grey 21.8% ch 0.000 worst handling 50 N at the middle  1.33e+05 cav 1.01 (off) 0.1s
+it  24 beta    1 J  78.6322 vol 0.0556 (dil 0.0670 g +0.538) grey 21.8% ch 0.000 worst handling 50 N at the middle  1.33e+05 cav 1.01 (off) 0.1s
+it  25 beta    1 J  78.6322 vol 0.0556 (dil 0.0670 g +0.538) grey 21.8% ch 0.000 worst handling 50 N at the middle  1.33e+05 cav 1.01 (off) 0.1s
+layout: beta 1 done: eroded design 5 bodies, main 85.9%; drawn bodies outside the main body: 4
+it  26 beta    2 J  78.6322 vol 0.0435 (dil 0.0788 g +0.203) grey 15.8% ch 0.000 worst handling 50 N at the middle  1.33e+05 cav 1.01 (off) 0.1s
+it  27 beta    2 J  78.6322 vol 0.0435 (dil 0.0788 g +0.203) grey 15.8% ch 0.000 worst handling 50 N at the middle  1.33e+05 cav 1.01 (off) 0.2s
+it  28 beta    2 J  78.6322 vol 0.0435 (dil 0.0788 g +0.203) grey 15.8% ch 0.000 worst handling 50 N at the middle  1.33e+05 cav 1.01 (off) 0.2s
+it  29 beta    2 J  78.6322 vol 0.0435 (dil 0.0788 g +0.203) grey 15.8% ch 0.000 worst handling 50 N at the middle  1.33e+05 cav 1.01 (off) 0.2s
+it  30 beta    2 J  78.6322 vol 0.0435 (dil 0.0788 g +0.203) grey 15.8% ch 0.000 worst handling 50 N at the middle  1.33e+05 cav 1.01 (off) 0.2s
+it  31 beta    2 J  78.6322 vol 0.0435 (dil 0.0788 g +0.203) grey 15.8% ch 0.000 worst handling 50 N at the middle  1.33e+05 cav 1.01 (off) 0.2s
+it  32 beta    2 J  78.6322 vol 0.0435 (dil 0.0788 g +0.203) grey 15.8% ch 0.000 worst handling 50 N at the middle  1.33e+05 cav 1.01 (off) 0.2s
+it  33 beta    2 J  78.6322 vol 0.0435 (dil 0.0788 g +0.203) grey 15.8% ch 0.000 worst handling 50 N at the middle  1.33e+05 cav 1.01 (off) 0.2s
+it  34 beta    2 J  78.6322 vol 0.0435 (dil 0.0788 g +0.203) grey 15.8% ch 0.000 worst handling 50 N at the middle  1.33e+05 cav 1.01 (off) 0.1s
+it  35 beta    2 J  78.6322 vol 0.0435 (dil 0.0788 g +0.203) grey 15.8% ch 0.000 worst handling 50 N at the middle  1.33e+05 cav 1.01 (off) 0.1s
+it  36 beta    2 J  78.6322 vol 0.0435 (dil 0.0788 g +0.203) grey 15.8% ch 0.000 worst handling 50 N at the middle  1.33e+05 cav 1.01 (off) 0.1s
+it  37 beta    2 J  78.6322 vol 0.0435 (dil 0.0788 g +0.203) grey 15.8% ch 0.000 worst handling 50 N at the middle  1.33e+05 cav 1.01 (off) 0.1s
+it  38 beta    2 J  78.6322 vol 0.0435 (dil 0.0788 g +0.203) grey 15.8% ch 0.000 worst handling 50 N at the middle  1.33e+05 cav 1.01 (off) 0.1s
+it  39 beta    2 J  78.6322 vol 0.0435 (dil 0.0788 g +0.203) grey 15.8% ch 0.000 worst handling 50 N at the middle  1.33e+05 cav 1.01 (off) 0.1s
+it  40 beta    2 J  78.6322 vol 0.0435 (dil 0.0788 g +0.203) grey 15.8% ch 0.000 worst handling 50 N at the middle  1.33e+05 cav 1.01 (off) 0.1s
+it  41 beta    2 J  78.6322 vol 0.0435 (dil 0.0788 g +0.203) grey 15.8% ch 0.000 worst handling 50 N at the middle  1.33e+05 cav 1.01 (off) 0.1s
+it  42 beta    2 J  78.6322 vol 0.0435 (dil 0.0788 g +0.203) grey 15.8% ch 0.000 worst handling 50 N at the middle  1.33e+05 cav 1.01 (off) 0.1s
+it  43 beta    2 J  78.6322 vol 0.0435 (dil 0.0788 g +0.203) grey 15.8% ch 0.000 worst handling 50 N at the middle  1.33e+05 cav 1.01 (off) 0.1s
+it  44 beta    2 J  78.6322 vol 0.0435 (dil 0.0788 g +0.203) grey 15.8% ch 0.000 worst handling 50 N at the middle  1.33e+05 cav 1.01 (off) 0.1s
+it  45 beta    2 J  78.6322 vol 0.0435 (dil 0.0788 g +0.203) grey 15.8% ch 0.000 worst handling 50 N at the middle  1.33e+05 cav 1.01 (off) 0.1s
+it  46 beta    2 J  78.6322 vol 0.0435 (dil 0.0788 g +0.203) grey 15.8% ch 0.000 worst handling 50 N at the middle  1.33e+05 cav 1.01 (off) 0.1s
+it  47 beta    2 J  78.6322 vol 0.0435 (dil 0.0788 g +0.203) grey 15.8% ch 0.000 worst handling 50 N at the middle  1.33e+05 cav 1.01 (off) 0.1s
+it  48 beta    2 J  78.6322 vol 0.0435 (dil 0.0788 g +0.203) grey 15.8% ch 0.000 worst handling 50 N at the middle  1.33e+05 cav 1.01 (off) 0.1s
+it  49 beta    2 J  78.6322 vol 0.0435 (dil 0.0788 g +0.203) grey 15.8% ch 0.000 worst handling 50 N at the middle  1.33e+05 cav 1.01 (off) 0.1s
+it  50 beta    2 J  78.6322 vol 0.0435 (dil 0.0788 g +0.203) grey 15.8% ch 0.000 worst handling 50 N at the middle  1.33e+05 cav 1.01 (off) 0.1s
+layout: beta 2 done: eroded design 5 bodies, main 85.9%; drawn bodies outside the main body: 4
+it  51 beta    4 J  78.6322 vol 0.0204 (dil 0.0902 g -0.169) grey  4.6% ch 0.094 worst handling 50 N at the middle  1.33e+05 cav 1.01 (off) 0.1s
+it  52 beta    4 J  78.5531 vol 0.0226 (dil 0.1009 g -0.070) grey  4.8% ch 0.100 worst handling 50 N at the middle  1.33e+05 cav 1.01 (off) 0.1s
+it  53 beta    4 J  75.8503 vol 0.0240 (dil 0.1069 g -0.014) grey  5.8% ch 0.100 worst handling 50 N at the middle  1.28e+05 cav 1.01 (off) 0.1s
+it  54 beta    4 J  69.6081 vol 0.0243 (dil 0.1074 g -0.010) grey  5.4% ch 0.100 worst handling 50 N at the middle  1.18e+05 cav 1.01 (off) 0.2s
+it  55 beta    4 J  61.9629 vol 0.0246 (dil 0.1078 g -0.006) grey  6.0% ch 0.100 worst handling 50 N at the middle  1.05e+05 cav 1.01 (off) 0.2s
+it  56 beta    4 J  55.1430 vol 0.0248 (dil 0.1080 g -0.005) grey  6.0% ch 0.100 worst handling 50 N at the middle  9.33e+04 cav 1.01 (off) 0.2s
+it  57 beta    4 J  50.8609 vol 0.0251 (dil 0.1082 g -0.003) grey  6.0% ch 0.100 worst handling 50 N at the middle  8.61e+04 cav 1.01 (off) 0.1s
+it  58 beta    4 J  47.5673 vol 0.0253 (dil 0.1082 g -0.003) grey  6.2% ch 0.100 worst handling 50 N at the middle  8.05e+04 cav 1.01 (off) 0.2s
+it  59 beta    4 J  45.2901 vol 0.0254 (dil 0.1083 g -0.002) grey  6.4% ch 0.100 worst handling 50 N at the middle  7.66e+04 cav 1.01 (off) 0.2s
+it  60 beta    4 J  43.8572 vol 0.0256 (dil 0.1084 g -0.001) grey  6.4% ch 0.100 worst handling 50 N at the middle  7.42e+04 cav 1.01 (off) 0.2s
+it  61 beta    4 J  42.6546 vol 0.0257 (dil 0.1084 g -0.001) grey  6.4% ch 0.100 worst handling 50 N at the middle  7.22e+04 cav 1.01 (off) 0.1s
+it  62 beta    4 J  41.8372 vol 0.0257 (dil 0.1085 g -0.000) grey  6.4% ch 0.100 worst handling 50 N at the middle  7.08e+04 cav 1.01 (off) 0.2s
+it  63 beta    4 J  41.3995 vol 0.0257 (dil 0.1085 g -0.000) grey  6.2% ch 0.100 worst handling 50 N at the middle  7e+04 cav 1.01 (off) 0.1s
+it  64 beta    4 J  41.0541 vol 0.0257 (dil 0.1085 g -0.000) grey  6.2% ch 0.100 worst handling 50 N at the middle  6.95e+04 cav 1.01 (off) 0.2s
+it  65 beta    4 J  40.8002 vol 0.0257 (dil 0.1085 g -0.000) grey  6.2% ch 0.100 worst handling 50 N at the middle  6.9e+04 cav 1.01 (off) 0.2s
+it  66 beta    4 J  40.5492 vol 0.0257 (dil 0.1085 g -0.000) grey  6.2% ch 0.100 worst handling 50 N at the middle  6.86e+04 cav 1.01 (off) 0.2s
+it  67 beta    4 J  40.3940 vol 0.0256 (dil 0.1085 g -0.000) grey  6.4% ch 0.071 worst handling 50 N at the middle  6.83e+04 cav 1.01 (off) 0.2s
+it  68 beta    4 J  40.2698 vol 0.0256 (dil 0.1085 g -0.000) grey  6.4% ch 0.075 worst handling 50 N at the middle  6.81e+04 cav 1.01 (off) 0.2s
+it  69 beta    4 J  40.1700 vol 0.0256 (dil 0.1085 g -0.000) grey  6.4% ch 0.083 worst handling 50 N at the middle  6.8e+04 cav 1.01 (off) 0.2s
+layout: stopped (beta_stop) at it 69, beta 4, 10 s
+layout: beta 4 done: eroded design 5 bodies, main 85.9%; drawn bodies outside the main body: 4
+coarse stage done: 69 iterations, 20 s, peak 0.823972 GB
+RB: grid (32, 32, 32) h 1.2 = 32,768 cells; design 8,130 (14.0 cm3), drawn 1,154, void 23,484
+  support default: 64 cells, 211 nodes
+layout: organic finish: drawn bodies kept as 2.5 mm functional skins (1.99 cm3); 0.00 cm3 of drawn volume opened to the design
+layout: min member 6.25 mm (rods), plates 5.68 mm, filter radius 6.44 mm = 5.37 cells, erosion depth 1.71 mm; volfrac 0.036 of 8,130 design cells
+layout: WARNING nearly mirrored in y (0.1% of passive cells differ): no symmetry
+layout: 1 drawn bodies; anchored cores 74 cells, skins 1,080 cells (eroded with the design); eroded filter: masked
+layout: 62 load cases + 0 tie cases (0 bodies tied, 1 held by support 'default') + 0 gate ties + 0 held ties
+layout: 0 tie cases dropped; 0 drawn bodies held to body 1 by the connectivity row instead (limit 20.0 x the all-solid measure)
+layout: reachability OK: every drawn body can be joined by members of 6.25 mm
+fem: grid (32, 32, 32) = 32,768 elements, 33,663 active dofs; backend direct (direct estimate 0.2 GB, budget 11.5 GB)
+audit: memory: estimated peak 1.0 GB (held 0.51, factor 0.19, assembly 0.09, block 0.17, energies 0.07) for 62 cases on 33,663 active dofs (direct), limit 14 GB
+audit: memory: build from the envelope: estimated peak 0.6 GB (held 0.51, gate 0.08, mesh 0.0) for a 28.0 x 26.5 x 35.5 mm part (2 M gate cells at 0.25 mm; held + the larger of gate and mesh, one after the other), limit 14 GB
+cavity: no-sealed-void constraint on 9,284 cells (7,373 free nodes), T0 16.27
+audit: FAIL budget: the budget is 4% of the room; thinned uniformly to it the room reads 8.09, over 6x max_worst (1.0; every passing part reads under 5.5x): the layout cannot reach max_worst on it. Raise gen_cm3 toward what the room needs (filled solid 0.29, so at least 5 % of the room) or shorten the load path.
+layout: warm start from a (16, 16, 24) grid (h 2.4): mean x 0.044
+memory: peak 1.0 GB after the first iteration (estimate 1.02 GB, limit 14 GB)
+it   1 beta    4 J  10.0000 vol 0.0389 (dil 0.1419 g +0.329) grey 12.2% ch 0.100 worst handling 50 N at the middle  10.3 cav 1.00 (off) 1.8s
+it   2 beta    4 J  10.3128 vol 0.0363 (dil 0.1360 g +0.274) grey 11.4% ch 0.100 worst handling 50 N at the middle  10.6 cav 1.00 (off) 1.7s
+it   3 beta    4 J  10.6354 vol 0.0339 (dil 0.1302 g +0.220) grey 10.6% ch 0.100 worst handling 50 N at the middle  11 cav 1.00 (off) 1.6s
+it   4 beta    4 J  10.9675 vol 0.0318 (dil 0.1247 g +0.167) grey  9.7% ch 0.100 worst handling 50 N at the middle  11.4 cav 0.99 (off) 1.7s
+it   5 beta    4 J  11.3087 vol 0.0300 (dil 0.1194 g +0.119) grey  8.7% ch 0.100 worst handling 50 N at the middle  11.8 cav 0.99 (off) 1.6s
+layout: beta 4 done: eroded design 1 bodies, main 100.0%; drawn bodies outside the main body: 0
+strength: FAIL: no built cell away from the loads and supports to rate
+REFUSED: TypeError: unsupported format string passed to NoneType.__format__
+Traceback (most recent call last):
+  File "/home/runner/work/nox/nox/duet/overseer/topo_run.py", line 120, in main
+    res = optimise(setup, h, gen, out, js["key"], settings=s, coarse=True, git=False, log=log, extra=extra, max_worst=max_worst)
+  File "/home/runner/work/nox/nox/duet/topo/run.py", line 235, in optimise
+    return _optimise(setup, h, gen_cm3, out_dir, name, settings, coarse, git, log, maxit, extra, max_worst)
+  File "/home/runner/work/nox/nox/duet/topo/run.py", line 299, in _optimise
+    L.run(maxit=maxit, checkpoint=ck, resume=ck, beta_start=2 if coarse else 0, on_checkpoint=hook, on_stage=on_stage)
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/nox/nox/duet/topo/layout.py", line 1170, in run
+    on_stage(bi, f)
+    ~~~~~~~~^^^^^^^
+  File "/home/runner/work/nox/nox/duet/topo/run.py", line 295, in on_stage
+    st = early_check(L, f, bi, max_worst, s.early_k, log=log)
+  File "/home/runner/work/nox/nox/duet/topo/run.py", line 154, in early_check
+    log(f"early check: index {st['worst']:.2f} after beta {L.s.betas[bi]:.0f} (limit {k * max_worst:.2f}): the run goes on")
+                             ^^^^^^^^^^^^^^^^^
+TypeError: unsupported format string passed to NoneType.__format__
+
+SUMMARY {"part": "RB", "name": "node RB", "pas": "rq_full26_Bx.cf", "tag": "a160", "gen_scale": 1.6, "smoke": false, "h": 1.2, "backend": "direct", "caps": {"min_stage": 3, "max_stage": 5, "hold_stage": 6}, "time_limit_s": 17246.0, "gen_cm3": 0.5, "setup_hash": "7ae8d4771b7f", "fmm_path": "skfmm", "factor": "pardiso", "print_down_drone": [0.0, 0.0, -1.0], "status": "refused", "fail": "TypeError: unsupported format string passed to NoneType.__format__", "engine_solid_ok": false, "mass_drawn_g": 2.51, "mass_engine_g": null, "worst_topo": null, "worst_topo_case": null, "worst_drawn": null, "worst_drawn_case": null, "total_s": 38, "peak_gb": 1.03, "peak_rss_gb": 1.03, "iterations": null, "layout_stop": "beta_stop", "layout_s": 10, "hurried": false, "accepted": false}
+[node_job     200 s] topo_run rc 0
+[node_job     200 s] run: mass 2.51 -> None g, worst None -> None, accepted False
+[node_job     200 s] POST {"node": "RB", "run": "rq_full26_Bx.cf_a160", "ok": false, "mass_g": null, "drawn_g": 2.51, "req": null, "req_pass": null, "solid": null, "fields_grown_mm3": null, "land_v1_node_cm": null, "l30": null}

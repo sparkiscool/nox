@@ -1,0 +1,60 @@
+{
+ "part": "T2",
+ "name": "node T2",
+ "pas": "rq_full26_nd_Bx.cf",
+ "tag": "a100",
+ "gen_scale": 1.0,
+ "smoke": false,
+ "h": 1.4,
+ "backend": "direct",
+ "caps": {
+  "min_stage": 3,
+  "max_stage": 5,
+  "hold_stage": 6
+ },
+ "time_limit_s": 17184.0,
+ "gen_cm3": 0.57,
+ "setup_hash": "8205f93d1802",
+ "fmm_path": "skfmm",
+ "factor": "pardiso",
+ "print_down_drone": [
+  0.0,
+  0.0,
+  -1.0
+ ],
+ "status": "hold_released_fail",
+ "fail": "the hold was released for the gate and the built index 1.01 in 'handling 50 N at the middle of T2-B2 along its -y [x1, limit 1]' is over max_worst 1.0",
+ "engine_solid_ok": false,
+ "mass_drawn_g": 4.89,
+ "mass_engine_g": 5.01,
+ "worst_topo": 1.014,
+ "worst_topo_case": "handling 50 N at the middle of T2-B2 along its -y [x1, limit 1]",
+ "worst_drawn": 0.779,
+ "worst_drawn_case": "handling 50 N at the middle of RC-T2 along its +z [x1, limit 1]",
+ "total_s": 347,
+ "peak_gb": 1.198936,
+ "peak_rss_gb": 1.03,
+ "iterations": 0,
+ "layout_stop": "grey",
+ "layout_s": 12,
+ "hurried": false,
+ "gate": {
+  "gate": {
+   "ok": false,
+   "line": "/home/runner/work/nox/nox/duet/overseer/topo_runs/T2/rq_full26_nd_Bx.cf_a100/T2.stl FAIL {'bodies_plain': 1, 'bodies_eroded': 3, 'eroded_volumes_mm3': [1507.8, 26.3, 10.9], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [{'kind': 'wall', 'thick_mm': 1.5, 'core_mm3': 8.72, 'at': [-173.4, 279.2, 22.3], 'span': [2.2, 1.2, 0.5]}], 'acute_edges': 15, 'ok': False}"
+  },
+  "wall2": {
+   "ok": false,
+   "line": "/home/runner/work/nox/nox/duet/overseer/topo_runs/T2/rq_full26_nd_Bx.cf_a100/T2.stl FAIL {'bodies_plain': 1, 'bodies_eroded': 3, 'eroded_volumes_mm3': [1235.8, 18.0, 3.4], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [{'kind': 'wall', 'thick_mm': 1.5, 'core_mm3': 17.89, 'at': [-172.9, 278.7, 23.3], 'span': [3.0, 1.7, 0.9]}, {'kind': 'wall', 'thick_mm': 1.41, 'core_mm3': 6.91, 'at': [-193.5, 276.9, 23.9], 'span': [5.0, 1.0, 0.5]}], 'acute_edges': 15, 'ok': False}"
+  }
+ },
+ "print_extent_mm": [
+  36.9,
+  22.1,
+  23.8
+ ],
+ "mass_topo_g": 4.73,
+ "accepted": false,
+ "max_worst": 1.0,
+ "rule": "requirement: worst <= 1.0 on the x 1 / limit loads (the fine-grid rate, topo_rate.py, is the final word)"
+}

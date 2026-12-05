@@ -1,0 +1,125 @@
+== attempt 1 (prev none) 2026-12-05T11:54:59Z
+[node_job       0 s] RC rq_full26_Bx.cf a160 on 4 cores; layout Bx.cf
+[node_job       1 s] pypardiso here
+[node_job       1 s] /opt/hostedtoolcache/Python/3.13.18/x64/bin/python3 duet/tools/nose_layout.py Bx.cf --parts RC --plan full26=RC --build /home/runner/work/nox/nox/duet/gh_runs/work/RC_rq_full26_Bx.cf_a160 --out /home/runner/work/nox/nox/duet/gh_runs/work/RC_rq_full26_Bx.cf_a160/layout --no-drawn --no-field
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/trimesh/triangles.py:302: RuntimeWarning: invalid value encountered in divide
+  center_mass = integrated[1:4] / volume
+all-up 2312.2 g (baseline 2907.8)  CG [  2.65   0.26 -56.56]  pack x -110.95
+printed 700.5 g (TPU 1.7)  carbon 205.6 g  members 103  cage nodes 24  crushers 8
+bodies: {'head': (296.2, [251.9, 0.0, -29.5]), 'core': (416.3, [3.1, 1.4, -50.8]), 'pack': (475.0, [-111.0, 0.0, -104.0])}
+  cg_pack_in_mm: 2.66
+  cg_pack_out_mm: 32.02
+  rod_clearance_min_mm: 12.22
+  cage_first_hull_margin_mm: {'mm': 0.3, 'part': 'camera rear', 'note': 'inside the hull of the domes and cage nodes by this much'}
+  l2_field_intruders: ['NA-B7', 'NA-S0', 'NA-S6', 'NA-T0', 'NA-T7', 'S0-B0', 'S0-B7', 'S0-T0', 'S6-B6', 'S6-B7', 'S6-T7', 'node NA', 'node S0', 'node S6']
+  camera_fields: {'camera left': {'clear_half_angle_deg': 46.4, 'first_in_view': 'carbon tubes 3 x 1.5: cage (61)', 'in_frame_89x73': ['carbon tubes 3 x 1.5: cage (61)']}, 'camera right': {'clear_half_angle_deg': 46.4, 'first_in_view': 'carbon tubes 3 x 1.5: cage (61)', 'in_frame_89x73': ['carbon tubes 3 x 1.5: cage (61)']}, 'camera rear': {'clear_half_angle_deg': 76.5, 'first_in_view': 'dome B3', 'in_frame_89x73': []}}
+  printed_over_180: {}
+  printed_largest_extent_mm: (163.9, 'core')
+    475.0  battery Zeee 4S 5200
+    230.0  Unitree L2
+    155.3  core
+    102.6  carbon tubes 3 x 1.5: cage (61)
+     81.0  motor 1
+     81.0  motor 2
+     81.0  motor 3
+     81.0  motor 4
+     80.0  wires and plugs
+     79.7  pack carrier
+     55.0  Pi 5 + Active Cooler
+     42.4  head mount
+     38.8  carbon tubes 6 x 4: tie (16)
+     38.5  carbon tubes 6 x 4: boom (12)
+system: Overseer built in 165 s, 2312.2 g
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/trimesh/triangles.py:550: RuntimeWarning: divide by zero encountered in divide
+  inverse_denominator = 1.0 / (dot00 * dot11 - dot01 * dot01)
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/trimesh/triangles.py:555: RuntimeWarning: invalid value encountered in subtract
+  barycentric[:, 0] = 1 - barycentric[:, 1] - barycentric[:, 2]
+  landing flat on XB3-XB6-XB0-XB1-XB5-XB7-XB4-XB2: 61.8 g (1 of 17)
+  landing tilt15 az0 on XB7: 50.6 g (2 of 17)
+  landing tilt15 az45 on XB0: 40.2 g (3 of 17)
+  landing tilt15 az90 on XB1: 28.0 g (4 of 17)
+  landing tilt15 az135 on XB2: 20.9 g (5 of 17)
+  landing tilt15 az180 on XB3: 42.7 g (6 of 17)
+  landing tilt15 az225 on XB4: 20.9 g (7 of 17)
+  landing tilt15 az270 on XB5: 28.0 g (8 of 17)
+  landing tilt15 az315 on XB6: 40.2 g (9 of 17)
+  landing tilt30 az0 on XB7: 60.0 g (10 of 17)
+  landing tilt30 az45 on XB0: 39.0 g (11 of 17)
+  landing tilt30 az90 on XB1: 29.3 g (12 of 17)
+  landing tilt30 az135 on XB2: 2.9 g (13 of 17)
+  landing tilt30 az180 on XB3: 56.7 g (14 of 17)
+  landing tilt30 az225 on XB4: 2.9 g (15 of 17)
+  landing tilt30 az270 on XB5: 29.3 g (16 of 17)
+  landing tilt30 az315 on XB6: 39.0 g (17 of 17)
+landing: 17 cases at 30 cm (2.43 m/s), decel 2.9 to 61.8 g; drawn frame gives first under 30 cm in 0 (29 s)
+  hit wall +x on NA-XB0-XB7: 15.4 g (1 of 6)
+  hit wall -x on XB3-T3-RB-T4: 30.4 g (2 of 6)
+  hit wall +y on T1-T2-XB1: 19.0 g (3 of 6)
+  hit wall -y on T6-T5-XB5: 19.0 g (4 of 6)
+  hit wall +z on T0-T1-T2-T3-T4-T5-T6-T7-RC-RB: 318.5 g (5 of 6)
+  hit wall -z on XB3-XB6-XB0-XB1-XB5-XB7-XB4-XB2: 47.6 g (6 of 6)
+hit: 6 cases at 1.5 m/s, decel 15.4 to 318.5 g (4 s)
+handling: 580 cases (50 N, feet held on the flat landing's supports)
+  record only, not gating: hit wall +z on T0-T1-T2-T3-T4-T5-T6-T7-RC-RB 318.5 g, drawn frame first fail 0.373 m/s
+  record only, not gating: hit wall -z on XB3-XB6-XB0-XB1-XB5-XB7-XB4-XB2 47.6 g, drawn frame first fail 4.286 m/s
+thrust: 4 pods x 13 N against the drone's inertia (2312 g, 2.29 g)
+motor plate 1 holds: {'motor 1': ('motor plate 1', 81.0)}
+holders: {'Unitree L2': 'head mount', 'Pi 5 + Active Cooler': 'core', 'UBEC 5 V': 'core', 'ESC cap': 'core', 'RX XR2': 'core', 'light switch': 'core', 'buck 12 V': 'core', 'wires and plugs': 'core', 'camera left': 'node CML', 'camera right': 'node CMR', 'camera rear': 'node CMB', 'XT60W-M (drone side)': 'core', 'battery Zeee 4S 5200': 'pack carrier', 'velcro strap aft': 'pack carrier', 'velcro strap fore': 'pack carrier', 'motor plate 1': 'motor pod 1', 'motor plate 2': 'motor pod 2', 'motor plate 3': 'motor pod 3', 'motor plate 4': 'motor pod 4', 'flow clip': 'core'}
+rod room RC: {"part": "node RC", "key": "RC", "variant": "full26", "fields": [{"field": "L2 field (75 deg)", "room_in_field_mm3": 0.0, "fixed_in_field_mm3": 0.0, "env_in_field_mm3": 0.0}, {"field": "camera left field (55 deg)", "room_in_field_mm3": 0.0, "fixed_in_field_mm3": 0.0, "env_in_field_mm3": 0.0}, {"field": "camera right field (55 deg)", "room_in_field_mm3": 0.0, "fixed_in_field_mm3": 0.0, "env_in_field_mm3": 0.0}, {"field": "camera rear field (55 deg)", "room_in_field_mm3": 0.0, "fixed_in_field_mm3": 0.0, "env_in_field_mm3": 0.0}, {"field": "flow MTF-02P field (40 deg)", "room_in_field_mm3": 0.0, "fixed_in_field_mm3": 0.0, "env_in_field_mm3": 0.0}, {"field": "L2 field (93 deg half-space)", "room_in_field_mm3": 0.0, "fixed_in_field_mm3": 0.0, "env_in_field_mm3": 0.0}], "rest_in_cuts_mm3": 0.0, "rest_in_bores_mm3": 0.0, "fixed_mm3": 10006.5, "lining_mm3": 9122.0, "room_mm3": 5797.6}
+RC {'name': 'node RC', 'cases': 15, 'support': 'sock RC-CTF', 'drawn_mm3': 10025.3, 'env_mm3': 59464.9, 'orig_mm3': 16351.8, 's': 8.7}
+pass rq_full26_Bx.cf (RC): 210 s
+{"layout": "Bx.cf", "mass_g": 2312.2, "l2_field_blocked_pct": null, "prep_s": 210}
+[node_job     212 s] all cases: 62 (governing 15)
+[node_job     212 s] h 1.3, gen 6.35 cm3 x 1.6 = 10.16, time limit 17187 s
+[node_job     212 s] /opt/hostedtoolcache/Python/3.13.18/x64/bin/python3 duet/overseer/topo_run.py RC --pass rq_full26_Bx.cf --h 1.3 --tag a160 --gen-scale 1.6 --time-limit 17187 --max-worst 1.0 --set min_stage=3 --set max_stage=5 --set hold_stage=6 --gen 10.16
+duet overseer topo: RC pass rq_full26_Bx.cf h 1.3 gen 10.16 cm3 fmm skfmm factor pardiso setup 8bbe89110db7
+RC: grid (64, 48, 32) h 1.3 = 98,304 cells; design 2,540 (5.6 cm3), drawn 4,515, void 91,249
+  support default: 203 cells, 606 nodes
+drawn part on the same grid and cases: worst None in None (ValueError: layout: no design cells)
+max worst 1.0 (the requirement, outright; the drawn part's None is not the bar)
+=== RC: h 1.3, generated 10.16 cm3, min member 3.2 mm, cores 4
+RC: grid (64, 48, 32) h 1.3 = 98,304 cells; design 2,540 (5.6 cm3), drawn 4,515, void 91,249
+  support default: 203 cells, 606 nodes
+audit: FAIL drawn_share: drawn solid is 64% of the part volume (limit 30 %). Attachments only: pads, collars, seats. Remove the drawn blocks and let the engine grow the body.
+audit: FAIL room: loaded drawn body 1 at [-9.2, 0.0, 33.3] has design room on only 0% of its surface (need 35 %): boxed in by cuts or the envelope. Open the envelope round it.
+audit: FAIL room: loaded drawn body 2 at [13.2, -0.0, 23.1] has design room on only 0% of its surface (need 35 %): boxed in by cuts or the envelope. Open the envelope round it.
+audit: FAIL room: loaded drawn body 3 at [14.5, -16.1, 37.3] has design room on only 0% of its surface (need 35 %): boxed in by cuts or the envelope. Open the envelope round it.
+audit: FAIL room: loaded drawn body 4 at [14.5, 16.1, 37.3] has design room on only 0% of its surface (need 35 %): boxed in by cuts or the envelope. Open the envelope round it.
+audit: FAIL room_depth: loaded drawn body 1 at [-9.2, 0.0, 33.3] has 0.0 mm of design room behind it (need 3 mm, one member): nothing can grow onto it. Extend the envelope behind it.
+audit: FAIL room_depth: loaded drawn body 3 at [14.5, -16.1, 37.3] has 0.0 mm of design room behind it (need 3 mm, one member): nothing can grow onto it. Extend the envelope behind it.
+audit: FAIL room_depth: loaded drawn body 4 at [14.5, 16.1, 37.3] has 0.0 mm of design room behind it (need 3 mm, one member): nothing can grow onto it. Extend the envelope behind it.
+audit: FAIL lone_post: loaded drawn body 1 at [-9.2, 0.0, 33.3] carries a fastener and has design room one member deep off only none of its faces: a lone post on one root, which the screw's tightening and any push on what it holds bend at that neck (across the layers when it stands along the build). Open the room off a second face (behind the screw, along what it holds) or join it to its twin with a drawn collar round the body it holds.
+audit: FAIL lone_post: loaded drawn body 3 at [14.5, -16.1, 37.3] carries a fastener and has design room one member deep off only none of its faces: a lone post on one root, which the screw's tightening and any push on what it holds bend at that neck (across the layers when it stands along the build). Open the room off a second face (behind the screw, along what it holds) or join it to its twin with a drawn collar round the body it holds.
+audit: FAIL lone_post: loaded drawn body 4 at [14.5, 16.1, 37.3] carries a fastener and has design room one member deep off only none of its faces: a lone post on one root, which the screw's tightening and any push on what it holds bend at that neck (across the layers when it stands along the build). Open the room off a second face (behind the screw, along what it holds) or join it to its twin with a drawn collar round the body it holds.
+audit: FAIL env_neck: loaded drawn body 1 at [-9.2, 0.0, 33.3] reaches the support only through room thinner than one member (3.2 mm): a slab or a stub the engine can only bridge with a blob on a neck. Widen the overlap or the room round it.
+audit: FAIL env_neck: loaded drawn body 3 at [14.5, -16.1, 37.3] reaches the support only through room thinner than one member (3.2 mm): a slab or a stub the engine can only bridge with a blob on a neck. Widen the overlap or the room round it.
+audit: FAIL env_neck: loaded drawn body 4 at [14.5, 16.1, 37.3] reaches the support only through room thinner than one member (3.2 mm): a slab or a stub the engine can only bridge with a blob on a neck. Widen the overlap or the room round it.
+audit: FAIL env_neck: loaded drawn body 5 at [43.5, 0.0, 34.6] reaches the support only through room thinner than one member (3.2 mm): a slab or a stub the engine can only bridge with a blob on a neck. Widen the overlap or the room round it.
+RC: grid (40, 24, 24) h 2.6 = 23,040 cells; design 302 (5.3 cm3), drawn 560, void 22,178
+  support default: 30 cells, 135 nodes
+layout: organic finish: drawn bodies kept as 2.5 mm functional skins (9.77 cm3); 0.07 cm3 of drawn volume opened to the design
+layout: 768 cells (462 drawn, 306 design) round [20.5, 0.0, 34.0] are joined to no support at h 2.6: left out of the model; a load on them moves to the nearest cells the supports reach (_cases)
+coarse stage skipped (the 2h grid cannot carry this setup: layout: no design cells); the fine layout starts cold
+RC: grid (64, 48, 32) h 1.3 = 98,304 cells; design 2,540 (5.6 cm3), drawn 4,515, void 91,249
+  support default: 203 cells, 606 nodes
+layout: organic finish: drawn bodies kept as 2.5 mm functional skins (9.75 cm3); 0.17 cm3 of drawn volume opened to the design
+layout: 6374 cells (3758 drawn, 2616 design) round [19.6, 0.0, 34.2] are joined to no support at h 1.3: left out of the model; a load on them moves to the nearest cells the supports reach (_cases)
+REFUSED: ValueError: layout: no design cells
+Traceback (most recent call last):
+  File "/home/runner/work/nox/nox/duet/overseer/topo_run.py", line 120, in main
+    res = optimise(setup, h, gen, out, js["key"], settings=s, coarse=True, git=False, log=log, extra=extra, max_worst=max_worst)
+  File "/home/runner/work/nox/nox/duet/topo/run.py", line 235, in optimise
+    return _optimise(setup, h, gen_cm3, out_dir, name, settings, coarse, git, log, maxit, extra, max_worst)
+  File "/home/runner/work/nox/nox/duet/topo/run.py", line 286, in _optimise
+    L = Layout(part, gen_cm3=gen_cm3, settings=s, log=log)
+  File "/home/runner/work/nox/nox/duet/topo/layout.py", line 1563, in __init__
+    super().__init__(*a, **k)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/runner/work/nox/nox/duet/topo/layout.py", line 364, in __init__
+    raise ValueError("layout: no design cells")
+ValueError: layout: no design cells
+
+SUMMARY {"part": "RC", "name": "node RC", "pas": "rq_full26_Bx.cf", "tag": "a160", "gen_scale": 1.6, "smoke": false, "h": 1.3, "backend": "direct", "caps": {"min_stage": 3, "max_stage": 5, "hold_stage": 6}, "time_limit_s": 17187.0, "gen_cm3": 10.16, "setup_hash": "8bbe89110db7", "fmm_path": "skfmm", "factor": "pardiso", "print_down_drone": [0.0, 0.0, -1.0], "status": "refused", "fail": "ValueError: layout: no design cells", "engine_solid_ok": false, "mass_drawn_g": 19.79, "mass_engine_g": null, "worst_topo": null, "worst_topo_case": null, "worst_drawn": null, "worst_drawn_case": null, "total_s": 251, "peak_gb": 0.73, "peak_rss_gb": 0.73, "iterations": null, "accepted": false}
+[node_job     564 s] topo_run rc 0
+[node_job     564 s] run: mass 19.79 -> None g, worst None -> None, accepted False
+[node_job     564 s] POST {"node": "RC", "run": "rq_full26_Bx.cf_a160", "ok": false, "mass_g": null, "drawn_g": 19.79, "req": null, "req_pass": null, "solid": null, "fields_grown_mm3": null, "land_v1_node_cm": null, "l30": null}

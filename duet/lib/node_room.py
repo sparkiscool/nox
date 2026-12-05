@@ -115,6 +115,10 @@ VARIANTS = dict(
     # the requirement (5 Dec): every socket's bond at its full drawn depth (skin_floor_d 100 makes L the depth), so the drone keeps
     # the drawn sockets' landing (the shortened skins took B0's landing v1 to 28.2 cm, B0-T1's moment); the 2.6 skin, faces drawn
     full26=dict(skin_mm=2.6, skin_bend_MPa=20.0, skin_face=False, skin_floor_d=100.0),
+    # RC (nodes4, 5 Dec): full26's room had no cell joined to RC's support (sock RC-CTF), so the run had no design: the same skins
+    # with one convex hull of the hub and every envelope (+ 6, + 10), less the same keep-outs
+    full26_hull=dict(skin_mm=2.6, skin_bend_MPa=20.0, skin_face=False, skin_floor_d=100.0, full_hull=True),
+    full26_hull10=dict(skin_mm=2.6, skin_bend_MPa=20.0, skin_face=False, skin_floor_d=100.0, full_hull=True, grow_mm=10.0),
     # B7 printed on its side, +x down (5 Dec): the dynamic landing (v2) failed at 17.6 cm by B6-B7's pull-out at B7, the tie's two
     # 3 mm sockets across B7's layers (the design's print_down, -y); with x down the tie and the head tubes run in the layers and
     # the drone's v2 landing reads 30.7 cm without deeper sockets (node_landing #down=1,0,0; x 1.6 deep sockets on the old face 29.6)

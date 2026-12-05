@@ -81,6 +81,16 @@ def _fix(R, tok):
         a, b = tok.split("_")[1:]
         ma, mb = TWIN.get(a, a), TWIN.get(b, b)
         msec({f"{a}-{b}": "rod3L", f"{ma}-{mb}": "rod3L"})
+    elif tok.startswith("U_") and tok.count("_") == 2:   # that rod and its mirror a 6 x 4 tube (tube64t; nodes5, RC's spokes)
+        a, b = tok.split("_")[1:]
+        ma, mb = TWIN.get(a, a), TWIN.get(b, b)
+        msec({f"{a}-{b}": "tube64t", f"{ma}-{mb}": "tube64t"})
+    elif tok.startswith("p_") and tok.count("_") == 2 and tok.split("_")[2] in PD:   # one node (and its twin) printed that face down
+        nd, dn = tok.split("_")[1], PD[tok.split("_")[2]]
+        pdw = {f"node {nd}": dn}
+        if TWIN.get(nd):
+            pdw[f"node {TWIN[nd]}"] = (dn[0], -dn[1], dn[2])
+        R["PRINT_DOWN"] = dict(R.get("PRINT_DOWN", {}), **pdw)
     elif tok[:2] in ("e_", "d_") and tok.count("_") == 1:   # every 3 mm socket of that node (and its twin) 22.5 / 15 deep, wall 3 /
         nd = tok[2:]                                        # 2.4, only where deeper (design.py SOCK_AT "node:*"); nodes3: S0's fix
         sec = "rod3L" if tok[0] == "e" else "rod3"

@@ -1,0 +1,568 @@
+{
+ "parts": {
+  "T0": {
+   "name": "node T0",
+   "cases": 15,
+   "support": "sock T0-T1",
+   "drawn_mm3": 4192.5,
+   "env_mm3": 15636.9,
+   "orig_mm3": 4340.9,
+   "case_names": [
+    "landing tilt30 az135 on XB2 [x2, limit 0.5]",
+    "landing tilt15 az90 on XB1 [x2, limit 0.5]",
+    "landing tilt30 az90 on XB1 [x2, limit 0.5]",
+    "landing tilt15 az135 on XB2 [x2, limit 0.5]",
+    "landing tilt30 az225 on XB4 [x2, limit 0.5]",
+    "landing tilt15 az225 on XB4 [x2, limit 0.5]",
+    "landing tilt15 az270 on XB5 [x2, limit 0.5]",
+    "landing tilt30 az270 on XB5 [x2, limit 0.5]",
+    "hit wall +x on NA-XB0-XB7 [x1, limit 1]",
+    "hit wall +y on T1-T2-XB1 [x1, limit 1]",
+    "hit wall -y on T6-T5-XB5 [x1, limit 1]",
+    "handling 50 N at the middle of T7-T0 along its +z [x1, limit 1]",
+    "handling 50 N at the middle of T7-T0 along its -z [x1, limit 1]",
+    "handling 50 N at the middle of T7-T0 along its +y [x1, limit 1]",
+    "thrust 13 N on every pod, the climb's inertia [x2, limit 0.5]"
+   ],
+   "s": 1.3
+  },
+  "T1": {
+   "name": "node T1",
+   "cases": 15,
+   "support": "sock T1-B1",
+   "drawn_mm3": 5016.3,
+   "env_mm3": 28538.8,
+   "orig_mm3": 5038.6,
+   "case_names": [
+    "landing tilt30 az135 on XB2 [x2, limit 0.5]",
+    "landing tilt15 az90 on XB1 [x2, limit 0.5]",
+    "landing tilt30 az90 on XB1 [x2, limit 0.5]",
+    "landing tilt15 az135 on XB2 [x2, limit 0.5]",
+    "landing tilt30 az315 on XB6 [x2, limit 0.5]",
+    "landing tilt30 az45 on XB0 [x2, limit 0.5]",
+    "landing tilt15 az270 on XB5 [x2, limit 0.5]",
+    "landing tilt15 az45 on XB0 [x2, limit 0.5]",
+    "hit wall +y on T1-T2-XB1 [x1, limit 1]",
+    "hit wall +x on NA-XB0-XB7 [x1, limit 1]",
+    "hit wall -x on XB3-T3-RB-T4 [x1, limit 1]",
+    "handling 50 N at the middle of T1-T2 along its +y [x1, limit 1]",
+    "handling 50 N at the middle of T1-T2 along its -y [x1, limit 1]",
+    "handling 50 N at the middle of T1-T2 along its +z [x1, limit 1]",
+    "thrust 13 N on every pod, the climb's inertia [x2, limit 0.5]"
+   ],
+   "s": 0.9
+  },
+  "T2": {
+   "name": "node T2",
+   "cases": 15,
+   "support": "sock T2-B1",
+   "drawn_mm3": 4019.2,
+   "env_mm3": 16512.9,
+   "orig_mm3": 4044.1,
+   "case_names": [
+    "landing tilt30 az135 on XB2 [x2, limit 0.5]",
+    "landing tilt15 az270 on XB5 [x2, limit 0.5]",
+    "landing tilt15 az135 on XB2 [x2, limit 0.5]",
+    "landing tilt30 az270 on XB5 [x2, limit 0.5]",
+    "landing tilt15 az90 on XB1 [x2, limit 0.5]",
+    "landing tilt30 az90 on XB1 [x2, limit 0.5]",
+    "landing tilt30 az315 on XB6 [x2, limit 0.5]",
+    "landing tilt30 az45 on XB0 [x2, limit 0.5]",
+    "hit wall +y on T1-T2-XB1 [x1, limit 1]",
+    "hit wall -x on XB3-T3-RB-T4 [x1, limit 1]",
+    "hit wall +x on NA-XB0-XB7 [x1, limit 1]",
+    "handling 50 N at the middle of T1-T2 along its +y [x1, limit 1]",
+    "handling 50 N at the middle of T1-T2 along its -y [x1, limit 1]",
+    "handling 50 N at the middle of T1-T2 along its +z [x1, limit 1]",
+    "thrust 13 N on every pod, the climb's inertia [x2, limit 0.5]"
+   ],
+   "s": 1.0
+  },
+  "T3": {
+   "name": "node T3",
+   "cases": 15,
+   "support": "sock T3-B3",
+   "drawn_mm3": 4416.2,
+   "env_mm3": 25226.5,
+   "orig_mm3": 4872.3,
+   "case_names": [
+    "landing tilt15 az270 on XB5 [x2, limit 0.5]",
+    "landing flat on XB3-XB6-XB0-XB1-XB5-XB7-XB4-XB2 [x2, limit 0.5]",
+    "landing tilt30 az270 on XB5 [x2, limit 0.5]",
+    "landing tilt15 az0 on XB7 [x2, limit 0.5]",
+    "landing tilt30 az0 on XB7 [x2, limit 0.5]",
+    "landing tilt30 az135 on XB2 [x2, limit 0.5]",
+    "landing tilt15 az180 on XB3 [x2, limit 0.5]",
+    "landing tilt15 az135 on XB2 [x2, limit 0.5]",
+    "hit wall -x on XB3-T3-RB-T4 [x1, limit 1]",
+    "hit wall +y on T1-T2-XB1 [x1, limit 1]",
+    "hit wall -y on T6-T5-XB5 [x1, limit 1]",
+    "handling 50 N at the middle of RC-T3 along its +y [x1, limit 1]",
+    "handling 50 N at the middle of RC-T3 along its -y [x1, limit 1]",
+    "handling 50 N at the middle of RC-T3 along its +z [x1, limit 1]",
+    "thrust 13 N on every pod, the climb's inertia [x2, limit 0.5]"
+   ],
+   "s": 1.2
+  },
+  "B0": {
+   "name": "node B0",
+   "cases": 15,
+   "support": "face",
+   "drawn_mm3": 12791.5,
+   "env_mm3": 112901.9,
+   "orig_mm3": 14694.2,
+   "case_names": [
+    "landing tilt15 az90 on XB1 [x2, limit 0.5]",
+    "landing tilt30 az315 on XB6 [x2, limit 0.5]",
+    "landing tilt15 az315 on XB6 [x2, limit 0.5]",
+    "landing tilt30 az90 on XB1 [x2, limit 0.5]",
+    "landing flat on XB3-XB6-XB0-XB1-XB5-XB7-XB4-XB2 [x2, limit 0.5]",
+    "landing tilt15 az45 on XB0 [x2, limit 0.5]",
+    "landing tilt30 az180 on XB3 [x2, limit 0.5]",
+    "landing tilt30 az45 on XB0 [x2, limit 0.5]",
+    "hit wall +x on NA-XB0-XB7 [x1, limit 1]",
+    "hit wall -x on XB3-T3-RB-T4 [x1, limit 1]",
+    "hit wall +y on T1-T2-XB1 [x1, limit 1]",
+    "handling 50 N at the middle of CML-B0 along its +y [x1, limit 1]",
+    "handling 50 N at the middle of CML-B0 along its -y [x1, limit 1]",
+    "handling 50 N at the middle of CML-B0 along its +z [x1, limit 1]",
+    "thrust 13 N on every pod, the climb's inertia [x2, limit 0.5]"
+   ],
+   "s": 1.6
+  },
+  "B1": {
+   "name": "node B1",
+   "cases": 15,
+   "support": "face",
+   "drawn_mm3": 10810.8,
+   "env_mm3": 50159.9,
+   "orig_mm3": 11348.0,
+   "case_names": [
+    "landing tilt30 az90 on XB1 [x2, limit 0.5]",
+    "landing tilt15 az270 on XB5 [x2, limit 0.5]",
+    "landing tilt30 az270 on XB5 [x2, limit 0.5]",
+    "landing flat on XB3-XB6-XB0-XB1-XB5-XB7-XB4-XB2 [x2, limit 0.5]",
+    "landing tilt30 az135 on XB2 [x2, limit 0.5]",
+    "landing tilt15 az90 on XB1 [x2, limit 0.5]",
+    "landing tilt30 az180 on XB3 [x2, limit 0.5]",
+    "landing tilt15 az180 on XB3 [x2, limit 0.5]",
+    "hit wall +y on T1-T2-XB1 [x1, limit 1]",
+    "hit wall -x on XB3-T3-RB-T4 [x1, limit 1]",
+    "hit wall +x on NA-XB0-XB7 [x1, limit 1]",
+    "handling 50 N at the middle of B1-T2 along its +y [x1, limit 1]",
+    "handling 50 N at the middle of B1-T2 along its -y [x1, limit 1]",
+    "handling 50 N at the middle of B1-B2 along its +y [x1, limit 1]",
+    "thrust 13 N on every pod, the climb's inertia [x2, limit 0.5]"
+   ],
+   "s": 1.3
+  },
+  "B2": {
+   "name": "node B2",
+   "cases": 15,
+   "support": "face",
+   "drawn_mm3": 8302.1,
+   "env_mm3": 33261.7,
+   "orig_mm3": 8811.0,
+   "case_names": [
+    "landing flat on XB3-XB6-XB0-XB1-XB5-XB7-XB4-XB2 [x2, limit 0.5]",
+    "landing tilt15 az45 on XB0 [x2, limit 0.5]",
+    "landing tilt15 az90 on XB1 [x2, limit 0.5]",
+    "landing tilt30 az180 on XB3 [x2, limit 0.5]",
+    "landing tilt30 az315 on XB6 [x2, limit 0.5]",
+    "landing tilt15 az315 on XB6 [x2, limit 0.5]",
+    "landing tilt15 az180 on XB3 [x2, limit 0.5]",
+    "landing tilt30 az90 on XB1 [x2, limit 0.5]",
+    "hit wall -x on XB3-T3-RB-T4 [x1, limit 1]",
+    "hit wall +y on T1-T2-XB1 [x1, limit 1]",
+    "hit wall +x on NA-XB0-XB7 [x1, limit 1]",
+    "handling 50 N at the middle of CML-B2 along its +y [x1, limit 1]",
+    "handling 50 N at the middle of CML-B2 along its -y [x1, limit 1]",
+    "handling 50 N at the middle of CML-B2 along its +z [x1, limit 1]",
+    "thrust 13 N on every pod, the climb's inertia [x2, limit 0.5]"
+   ],
+   "s": 1.5
+  },
+  "B3": {
+   "name": "node B3",
+   "cases": 15,
+   "support": "face",
+   "drawn_mm3": 13245.6,
+   "env_mm3": 69433.1,
+   "orig_mm3": 13775.4,
+   "case_names": [
+    "landing tilt30 az180 on XB3 [x2, limit 0.5]",
+    "landing tilt15 az90 on XB1 [x2, limit 0.5]",
+    "landing tilt15 az270 on XB5 [x2, limit 0.5]",
+    "landing tilt30 az270 on XB5 [x2, limit 0.5]",
+    "landing tilt30 az90 on XB1 [x2, limit 0.5]",
+    "landing tilt15 az0 on XB7 [x2, limit 0.5]",
+    "landing tilt30 az0 on XB7 [x2, limit 0.5]",
+    "landing tilt30 az225 on XB4 [x2, limit 0.5]",
+    "hit wall -x on XB3-T3-RB-T4 [x1, limit 1]",
+    "hit wall +x on NA-XB0-XB7 [x1, limit 1]",
+    "hit wall +y on T1-T2-XB1 [x1, limit 1]",
+    "handling 50 N at the middle of T3-B3 along its +y [x1, limit 1]",
+    "handling 50 N at the middle of T3-B3 along its -y [x1, limit 1]",
+    "handling 50 N at the middle of B3-T4 along its +y [x1, limit 1]",
+    "thrust 13 N on every pod, the climb's inertia [x2, limit 0.5]"
+   ],
+   "s": 1.5
+  },
+  "B7": {
+   "name": "node B7",
+   "cases": 15,
+   "support": "face",
+   "drawn_mm3": 17617.1,
+   "env_mm3": 89737.2,
+   "orig_mm3": 18604.0,
+   "case_names": [
+    "landing tilt30 az0 on XB7 [x2, limit 0.5]",
+    "landing tilt15 az90 on XB1 [x2, limit 0.5]",
+    "landing tilt15 az270 on XB5 [x2, limit 0.5]",
+    "landing flat on XB3-XB6-XB0-XB1-XB5-XB7-XB4-XB2 [x2, limit 0.5]",
+    "landing tilt30 az90 on XB1 [x2, limit 0.5]",
+    "landing tilt30 az270 on XB5 [x2, limit 0.5]",
+    "landing tilt15 az315 on XB6 [x2, limit 0.5]",
+    "landing tilt15 az45 on XB0 [x2, limit 0.5]",
+    "hit wall +x on NA-XB0-XB7 [x1, limit 1]",
+    "hit wall -x on XB3-T3-RB-T4 [x1, limit 1]",
+    "hit wall -y on T6-T5-XB5 [x1, limit 1]",
+    "handling 50 N at the middle of S6-B7 along its +z [x1, limit 1]",
+    "handling 50 N at the middle of S6-B7 along its -z [x1, limit 1]",
+    "handling 50 N at the middle of S0-B7 along its +z [x1, limit 1]",
+    "thrust 13 N on every pod, the climb's inertia [x2, limit 0.5]"
+   ],
+   "s": 1.9
+  },
+  "RC": {
+   "name": "node RC",
+   "cases": 15,
+   "support": "sock RC-CTF",
+   "drawn_mm3": 10139.1,
+   "env_mm3": 59464.9,
+   "orig_mm3": 16351.8,
+   "case_names": [
+    "landing tilt30 az0 on XB7 [x2, limit 0.5]",
+    "landing tilt15 az90 on XB1 [x2, limit 0.5]",
+    "landing tilt15 az270 on XB5 [x2, limit 0.5]",
+    "landing tilt15 az0 on XB7 [x2, limit 0.5]",
+    "landing tilt30 az225 on XB4 [x2, limit 0.5]",
+    "landing tilt30 az135 on XB2 [x2, limit 0.5]",
+    "landing flat on XB3-XB6-XB0-XB1-XB5-XB7-XB4-XB2 [x2, limit 0.5]",
+    "landing tilt30 az270 on XB5 [x2, limit 0.5]",
+    "hit wall -x on XB3-T3-RB-T4 [x1, limit 1]",
+    "hit wall +y on T1-T2-XB1 [x1, limit 1]",
+    "hit wall -y on T6-T5-XB5 [x1, limit 1]",
+    "handling 50 N at the middle of RC-T2 along its +z [x1, limit 1]",
+    "handling 50 N at the middle of RC-T2 along its -z [x1, limit 1]",
+    "handling 50 N at the middle of RC-T5 along its +z [x1, limit 1]",
+    "thrust 13 N on every pod, the climb's inertia [x2, limit 0.5]"
+   ],
+   "s": 2.1
+  },
+  "RB": {
+   "name": "node RB",
+   "cases": 15,
+   "support": "sock RB-T3",
+   "drawn_mm3": 2076.0,
+   "env_mm3": 10498.6,
+   "orig_mm3": 2076.0,
+   "case_names": [
+    "landing tilt15 az0 on XB7 [x2, limit 0.5]",
+    "landing tilt30 az0 on XB7 [x2, limit 0.5]",
+    "landing flat on XB3-XB6-XB0-XB1-XB5-XB7-XB4-XB2 [x2, limit 0.5]",
+    "landing tilt15 az180 on XB3 [x2, limit 0.5]",
+    "landing tilt15 az225 on XB4 [x2, limit 0.5]",
+    "landing tilt15 az135 on XB2 [x2, limit 0.5]",
+    "landing tilt30 az180 on XB3 [x2, limit 0.5]",
+    "landing tilt15 az315 on XB6 [x2, limit 0.5]",
+    "hit wall -x on XB3-T3-RB-T4 [x1, limit 1]",
+    "hit wall +y on T1-T2-XB1 [x1, limit 1]",
+    "hit wall -y on T6-T5-XB5 [x1, limit 1]",
+    "handling 50 N at the middle of RC-RB along its +z [x1, limit 1]",
+    "handling 50 N at the middle of RC-RB along its -z [x1, limit 1]",
+    "handling 50 N at the middle of RC-RB along its +y [x1, limit 1]",
+    "thrust 13 N on every pod, the climb's inertia [x2, limit 0.5]"
+   ],
+   "s": 0.7
+  },
+  "CML": {
+   "name": "node CML",
+   "cases": 15,
+   "support": "sock CML-B2",
+   "drawn_mm3": 10203.6,
+   "env_mm3": 34932.5,
+   "orig_mm3": 11760.5,
+   "case_names": [
+    "landing tilt30 az135 on XB2 [x2, limit 0.5]",
+    "landing flat on XB3-XB6-XB0-XB1-XB5-XB7-XB4-XB2 [x2, limit 0.5]",
+    "landing tilt15 az315 on XB6 [x2, limit 0.5]",
+    "landing tilt30 az0 on XB7 [x2, limit 0.5]",
+    "landing tilt30 az315 on XB6 [x2, limit 0.5]",
+    "landing tilt15 az0 on XB7 [x2, limit 0.5]",
+    "landing tilt15 az45 on XB0 [x2, limit 0.5]",
+    "landing tilt15 az135 on XB2 [x2, limit 0.5]",
+    "hit wall +y on T1-T2-XB1 [x1, limit 1]",
+    "hit wall -y on T6-T5-XB5 [x1, limit 1]",
+    "hit wall -x on XB3-T3-RB-T4 [x1, limit 1]",
+    "handling 50 N at the middle of CML-B2 along its +z [x1, limit 1]",
+    "handling 50 N at the middle of CML-B2 along its -z [x1, limit 1]",
+    "handling 50 N at the middle of CML-B2 along its +y [x1, limit 1]",
+    "thrust 13 N on every pod, the climb's inertia [x2, limit 0.5]"
+   ],
+   "s": 1.2
+  },
+  "NA": {
+   "name": "node NA",
+   "cases": 15,
+   "support": "sock NA-S6",
+   "drawn_mm3": 4038.1,
+   "env_mm3": 25010.6,
+   "orig_mm3": 4186.2,
+   "case_names": [
+    "landing tilt15 az225 on XB4 [x2, limit 0.5]",
+    "landing tilt15 az135 on XB2 [x2, limit 0.5]",
+    "landing tilt15 az270 on XB5 [x2, limit 0.5]",
+    "landing tilt15 az90 on XB1 [x2, limit 0.5]",
+    "landing tilt30 az270 on XB5 [x2, limit 0.5]",
+    "landing tilt30 az90 on XB1 [x2, limit 0.5]",
+    "landing tilt15 az0 on XB7 [x2, limit 0.5]",
+    "landing tilt30 az0 on XB7 [x2, limit 0.5]",
+    "hit wall +x on NA-XB0-XB7 [x1, limit 1]",
+    "hit wall -x on XB3-T3-RB-T4 [x1, limit 1]",
+    "hit wall -y on T6-T5-XB5 [x1, limit 1]",
+    "handling 50 N at the middle of NA-T0 along its +y [x1, limit 1]",
+    "handling 50 N at the middle of NA-T0 along its -y [x1, limit 1]",
+    "handling 50 N at the middle of NA-T7 along its +y [x1, limit 1]",
+    "thrust 13 N on every pod, the climb's inertia [x2, limit 0.5]"
+   ],
+   "s": 0.9
+  },
+  "S0": {
+   "name": "node S0",
+   "cases": 15,
+   "support": "sock S0-NA",
+   "drawn_mm3": 3512.2,
+   "env_mm3": 12518.8,
+   "orig_mm3": 4808.7,
+   "case_names": [
+    "landing tilt15 az135 on XB2 [x2, limit 0.5]",
+    "landing tilt15 az270 on XB5 [x2, limit 0.5]",
+    "landing tilt30 az270 on XB5 [x2, limit 0.5]",
+    "landing tilt15 az0 on XB7 [x2, limit 0.5]",
+    "landing tilt30 az0 on XB7 [x2, limit 0.5]",
+    "landing flat on XB3-XB6-XB0-XB1-XB5-XB7-XB4-XB2 [x2, limit 0.5]",
+    "landing tilt15 az45 on XB0 [x2, limit 0.5]",
+    "landing tilt30 az45 on XB0 [x2, limit 0.5]",
+    "hit wall +x on NA-XB0-XB7 [x1, limit 1]",
+    "hit wall -x on XB3-T3-RB-T4 [x1, limit 1]",
+    "hit wall -y on T6-T5-XB5 [x1, limit 1]",
+    "handling 50 N at the middle of NA-S0 along its +z [x1, limit 1]",
+    "handling 50 N at the middle of NA-S0 along its -z [x1, limit 1]",
+    "handling 50 N at the middle of S0-T0 along its +z [x1, limit 1]",
+    "thrust 13 N on every pod, the climb's inertia [x2, limit 0.5]"
+   ],
+   "s": 0.9
+  }
+ },
+ "twins": {
+  "node T7": [
+   "node T0",
+   "mirror"
+  ],
+  "node T6": [
+   "node T1",
+   "mirror"
+  ],
+  "node T5": [
+   "node T2",
+   "mirror"
+  ],
+  "node T4": [
+   "node T3",
+   "mirror"
+  ],
+  "node B5": [
+   "node B1",
+   "mirror"
+  ],
+  "node B6": [
+   "node B0",
+   "mirror"
+  ],
+  "node B4": [
+   "node B2",
+   "mirror"
+  ],
+  "node CMR": [
+   "node CML",
+   "mirror"
+  ],
+  "motor pod 4": [
+   "motor pod 1",
+   "mirror"
+  ],
+  "motor pod 3": [
+   "motor pod 2",
+   "mirror"
+  ]
+ },
+ "his": [
+  "flow clip",
+  "motor plate"
+ ],
+ "wash_mm": 2.0,
+ "govern": "one foot XB1 tilt 30",
+ "n_cases": 602,
+ "req": true,
+ "landing": [
+  {
+   "name": "landing flat on XB3-XB6-XB0-XB1-XB5-XB7-XB4-XB2",
+   "g": 61.77,
+   "h_cm": 30.0,
+   "after_failure": false
+  },
+  {
+   "name": "landing tilt15 az0 on XB7",
+   "g": 50.57,
+   "h_cm": 30.0,
+   "after_failure": false
+  },
+  {
+   "name": "landing tilt15 az45 on XB0",
+   "g": 40.23,
+   "h_cm": 30.0,
+   "after_failure": false
+  },
+  {
+   "name": "landing tilt15 az90 on XB1",
+   "g": 28.05,
+   "h_cm": 30.0,
+   "after_failure": false
+  },
+  {
+   "name": "landing tilt15 az135 on XB2",
+   "g": 20.89,
+   "h_cm": 30.0,
+   "after_failure": false
+  },
+  {
+   "name": "landing tilt15 az180 on XB3",
+   "g": 42.72,
+   "h_cm": 30.0,
+   "after_failure": false
+  },
+  {
+   "name": "landing tilt15 az225 on XB4",
+   "g": 20.89,
+   "h_cm": 30.0,
+   "after_failure": false
+  },
+  {
+   "name": "landing tilt15 az270 on XB5",
+   "g": 27.98,
+   "h_cm": 30.0,
+   "after_failure": false
+  },
+  {
+   "name": "landing tilt15 az315 on XB6",
+   "g": 40.21,
+   "h_cm": 30.0,
+   "after_failure": false
+  },
+  {
+   "name": "landing tilt30 az0 on XB7",
+   "g": 60.01,
+   "h_cm": 30.0,
+   "after_failure": false
+  },
+  {
+   "name": "landing tilt30 az45 on XB0",
+   "g": 38.96,
+   "h_cm": 30.0,
+   "after_failure": false
+  },
+  {
+   "name": "landing tilt30 az90 on XB1",
+   "g": 29.32,
+   "h_cm": 30.0,
+   "after_failure": false
+  },
+  {
+   "name": "landing tilt30 az135 on XB2",
+   "g": 2.88,
+   "h_cm": 30.0,
+   "after_failure": false
+  },
+  {
+   "name": "landing tilt30 az180 on XB3",
+   "g": 56.67,
+   "h_cm": 30.0,
+   "after_failure": false
+  },
+  {
+   "name": "landing tilt30 az225 on XB4",
+   "g": 2.87,
+   "h_cm": 30.0,
+   "after_failure": false
+  },
+  {
+   "name": "landing tilt30 az270 on XB5",
+   "g": 29.26,
+   "h_cm": 30.0,
+   "after_failure": false
+  },
+  {
+   "name": "landing tilt30 az315 on XB6",
+   "g": 38.97,
+   "h_cm": 30.0,
+   "after_failure": false
+  },
+  {
+   "name": "hit wall +x on NA-XB0-XB7",
+   "g": 15.37,
+   "h_cm": 11.5,
+   "after_failure": true
+  },
+  {
+   "name": "hit wall -x on XB3-T3-RB-T4",
+   "g": 30.39,
+   "h_cm": 11.5,
+   "after_failure": false
+  },
+  {
+   "name": "hit wall +y on T1-T2-XB1",
+   "g": 19.03,
+   "h_cm": 11.5,
+   "after_failure": false
+  },
+  {
+   "name": "hit wall -y on T6-T5-XB5",
+   "g": 19.03,
+   "h_cm": 11.5,
+   "after_failure": false
+  }
+ ],
+ "holders": {
+  "Unitree L2": "head mount",
+  "Pi 5 + Active Cooler": "core",
+  "UBEC 5 V": "core",
+  "ESC cap": "core",
+  "RX XR2": "core",
+  "light switch": "core",
+  "buck 12 V": "core",
+  "wires and plugs": "core",
+  "camera left": "node CML",
+  "camera right": "node CMR",
+  "camera rear": "node CMB",
+  "XT60W-M (drone side)": "core",
+  "battery Zeee 4S 5200": "pack carrier",
+  "velcro strap aft": "pack carrier",
+  "velcro strap fore": "pack carrier",
+  "motor plate 1": "motor pod 1",
+  "motor plate 2": "motor pod 2",
+  "motor plate 3": "motor pod 3",
+  "motor plate 4": "motor pod 4",
+  "flow clip": "core"
+ }
+}

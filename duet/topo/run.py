@@ -149,7 +149,10 @@ def early_check(L, f, bi, max_worst, k, log=print):
     else:
         st = strength(L, mask=A, log=log)
     st.update(beta=float(L.s.betas[bi]), iteration=len(L.hist), max_worst=max_worst, k=k)
-    if st["worst"] is not None and st["worst"] > k * max_worst:
+    if st["worst"] is None:            # nothing built away from the loads and supports to rate yet (RB, 5 Dec): the run goes on
+        log(f"early check: nothing to rate after beta {L.s.betas[bi]:.0f}: the run goes on")
+        return None
+    if st["worst"] > k * max_worst:
         raise EarlyFail(st)
     log(f"early check: index {st['worst']:.2f} after beta {L.s.betas[bi]:.0f} (limit {k * max_worst:.2f}): the run goes on")
     return st
