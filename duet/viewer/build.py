@@ -47,7 +47,9 @@ DRONES = [
      "current": os.path.join(NOXEN, "systems/scout_v5.assembly.json"), "current_label": "Scout V1"},
     {"key": "overseer", "name": "Overseer",
      "duet": os.path.join(REPO, "duet/overseer/overseer_duet.assembly.json"),
-     "current": os.path.join(NOXEN, "systems/overseer.assembly.json"), "current_label": "Overseer V1"},
+     "current": os.path.join(NOXEN, "systems/overseer.assembly.json"), "current_label": "Overseer V1",
+     # the Conquest core (Spark 5 Dec: "make the conquest tab in the overseer section of the page just that core"): its own tab, alone
+     "conquest": os.path.join(REPO, "duet/conquest/core/conquest_core.assembly.json"), "conquest_label": "Overseer Conquest"},
 ]
 GROUPS = [("cage", "Cage"), ("carbon", "Carbon"), ("pods", "Pods / arms"), ("core", "Core"),
           ("pack", "Pack"), ("electronics", "Electronics"), ("sensors", "Sensors"), ("props", "Props")]
@@ -2507,7 +2509,10 @@ def main(argv=None):
     written = []
     for d in DRONES:
         entry = {"k": d["key"], "n": (content.get("drones") or {}).get(d["key"], {}).get("name") or d["name"], "v": {}}
-        for version, path in (("duet", d["duet"]), ("current", d["current"])):
+        versions = [("duet", d["duet"]), ("current", d["current"])] + ([("conquest", d["conquest"])] if d.get("conquest") else [])
+        for version, path in versions:
+            if version == "conquest" and not os.path.exists(path):
+                log(f"  {d['key']}_conquest: not built yet, no tab ({path})"); continue
             if not os.path.exists(path):
                 log(f"  {d['key']}_{version}: manifest not found, skipped ({path})")
                 entry["v"][version] = None
@@ -2519,7 +2524,7 @@ def main(argv=None):
                 log(f"  {d['key']}_{version}: FAILED {e!r}")
                 entry["v"][version] = None; problems.append(f"{d['name']} {version}: mesh export failed.")
                 continue
-            (mans if version == "duet" else cur_mans)[d["key"]] = man
+            if version != "conquest": (mans if version == "duet" else cur_mans)[d["key"]] = man
             if version == "duet":
                 L = loads[d["key"]] = loads_file(d["key"])
                 lc = load_cfg(L)
@@ -2551,7 +2556,8 @@ def main(argv=None):
                     written += dfns
             sha = hashlib.sha1(open(fn, "rb").read()).hexdigest()[:10]       # cache-buster: a republish never shows stale meshes
             entry["v"][version] = {"f": "data/" + os.path.basename(fn) + "?v=" + sha, "b": os.path.getsize(fn), "mass": data["mass_g"],
-                                   "label": d["current_label"] if version == "current" else f"{d['name']} V2",
+                                   "label": (d["current_label"] if version == "current" else d["conquest_label"] if version == "conquest"
+                                             else f"{d['name']} V2"),
                                    "nt": data["ntris"]}
             written.append(fn)
         cfg["drones"].append(entry)
