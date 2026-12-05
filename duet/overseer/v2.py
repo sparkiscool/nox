@@ -403,6 +403,13 @@ def core_v2(D, p):
     # the +y wall over the shelf thinned to 2.0 along the power board's keep-out (60 wide, E: its +y edge stood 1.5 into the 3.5 wall)
     pb_ = EL.PB
     bcut.append(G.box([-pb_[0] / 2 - 1.5, w - wy - 1.0, zt1], [pb_[0] / 2 + 1.5, w - 2.0, z1 - 4.0]))
+    # the Pi's USB-C and two micro HDMI (V1's model, drawn 2.0 past the board's edge, E) stood 1.5 into the +y wall: the wall thinned
+    # to 2.0 over each, 1.0 past its sides and 0.5 over and under (5 Dec; a cut, nothing added; 0 clearance on V1's model, the
+    # Pi is fed through the GPIO so nothing plugs in there). DEFAULT; the alternative, a through window, frees 2.0 more
+    from duet.overseer import elec_v1_models as V1M
+    for lo, hi in V1M.pi_side_jacks():
+        if hi[1] > w - wy:
+            bcut.append(G.box([lo[0] - 1.0, w - wy - 1.0, lo[2] - 0.5], [hi[0] + 1.0, w - 2.0, hi[2] + 0.5]))
     if fcore:
         # the plugs' window in the front wall (the Pi's ports face forward), the pack's front claws, returns and the XT60W-M's sleeve
         lo, hi = EL.pi_box("plugs")
