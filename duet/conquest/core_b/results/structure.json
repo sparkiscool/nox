@@ -1,0 +1,871 @@
+{
+ "tags": "F frame model on C geometry, masses E",
+ "limits": {
+  "flight": 0.5,
+  "bumper": 0.5,
+  "handling": 1.0
+ },
+ "mount_target_hz": 201.2,
+ "ring_section": {
+  "E": 1722.0,
+  "G": 637.8,
+  "A": 153.0,
+  "Iy": 46625.1,
+  "Iz": 1634.9,
+  "J": 332.0,
+  "c": 27.6,
+  "cy": 12.1,
+  "cz": 27.6,
+  "strength": 35.9,
+  "g_per_mm": 0.0
+ },
+ "masses_g": {
+  "motor": 109.19,
+  "duct": 154.57595021235042,
+  "pack": 475.0,
+  "collar": 12.0,
+  "junction": 14.0,
+  "splice": 8.0,
+  "l2": 278.0,
+  "back": 262.0,
+  "camera": 23.0
+ },
+ "arms": [
+  {
+   "label": "A1 X arms 6x4",
+   "first_elastic_hz": 21.6,
+   "motor_mount_hz": 24.8,
+   "l2_hz": 24.8,
+   "back_pod_hz": 24.8,
+   "camera_hz": 45.3,
+   "wash_blocked_pct": 1.52,
+   "wash_loss_pct": 1.33,
+   "members_g": 129.8,
+   "carbon_g": 54.2,
+   "sockets": 56,
+   "frame_g": 201.5,
+   "worst": {
+    "flight": {
+     "index": 0.165,
+     "member": "arm 4",
+     "check": "stress",
+     "case": "thrust 25 deg, heading 225"
+    },
+    "bumper": {
+     "index": 8.728,
+     "member": "duct 4 ring",
+     "check": "printed",
+     "case": "Send3_top -30 deg"
+    },
+    "handling": {
+     "index": 0.742,
+     "member": "duct 3 ring",
+     "check": "printed",
+     "case": "50 N at Send2"
+    }
+   },
+   "pass_strength": false,
+   "pass_mount": false,
+   "pass_sensors": false,
+   "pass": false
+  },
+  {
+   "label": "A2 X arms 8x6",
+   "first_elastic_hz": 21.7,
+   "motor_mount_hz": 25.4,
+   "l2_hz": 25.4,
+   "back_pod_hz": 25.4,
+   "camera_hz": 51.5,
+   "wash_blocked_pct": 1.96,
+   "wash_loss_pct": 1.71,
+   "members_g": 135.5,
+   "carbon_g": 59.9,
+   "sockets": 56,
+   "frame_g": 207.2,
+   "worst": {
+    "flight": {
+     "index": 0.081,
+     "member": "arm 4",
+     "check": "stress",
+     "case": "thrust 25 deg, heading 225"
+    },
+    "bumper": {
+     "index": 8.731,
+     "member": "duct 4 ring",
+     "check": "printed",
+     "case": "Send3_top -30 deg"
+    },
+    "handling": {
+     "index": 0.742,
+     "member": "duct 3 ring",
+     "check": "printed",
+     "case": "50 N at Send2"
+    }
+   },
+   "pass_strength": false,
+   "pass_mount": false,
+   "pass_sensors": false,
+   "pass": false
+  },
+  {
+   "label": "A3 X arms 10x8",
+   "first_elastic_hz": 21.7,
+   "motor_mount_hz": 25.5,
+   "l2_hz": 25.5,
+   "back_pod_hz": 25.5,
+   "camera_hz": 52.4,
+   "wash_blocked_pct": 2.4,
+   "wash_loss_pct": 2.09,
+   "members_g": 141.3,
+   "carbon_g": 65.7,
+   "sockets": 56,
+   "frame_g": 213.0,
+   "worst": {
+    "flight": {
+     "index": 0.048,
+     "member": "arm 1",
+     "check": "stress",
+     "case": "thrust 25 deg, heading 135"
+    },
+    "bumper": {
+     "index": 8.733,
+     "member": "duct 4 ring",
+     "check": "printed",
+     "case": "Send3_top -30 deg"
+    },
+    "handling": {
+     "index": 0.742,
+     "member": "duct 3 ring",
+     "check": "printed",
+     "case": "50 N at Send2"
+    }
+   },
+   "pass_strength": false,
+   "pass_mount": false,
+   "pass_sensors": false,
+   "pass": false
+  },
+  {
+   "label": "A4 X arms 3 mm",
+   "first_elastic_hz": 9.6,
+   "motor_mount_hz": 9.6,
+   "l2_hz": 26.8,
+   "back_pod_hz": 26.8,
+   "camera_hz": 36.7,
+   "wash_blocked_pct": 0.87,
+   "wash_loss_pct": 0.76,
+   "members_g": 121.9,
+   "carbon_g": 46.3,
+   "sockets": 56,
+   "frame_g": 193.6,
+   "worst": {
+    "flight": {
+     "index": 0.634,
+     "member": "arm 1",
+     "check": "stress",
+     "case": "thrust 25 deg, heading 135"
+    },
+    "bumper": {
+     "index": 8.725,
+     "member": "duct 4 ring",
+     "check": "printed",
+     "case": "Send3_top -30 deg"
+    },
+    "handling": {
+     "index": 2.78,
+     "member": "arm 2",
+     "check": "stress",
+     "case": "50 N at M1"
+    }
+   },
+   "pass_strength": false,
+   "pass_mount": false,
+   "pass_sensors": false,
+   "pass": false
+  },
+  {
+   "label": "B1 X 6x4 + struts to both junctions 3 mm",
+   "first_elastic_hz": 23.5,
+   "motor_mount_hz": 28.8,
+   "l2_hz": 35.5,
+   "back_pod_hz": 35.5,
+   "camera_hz": 48.9,
+   "wash_blocked_pct": 2.83,
+   "wash_loss_pct": 2.47,
+   "members_g": 141.2,
+   "carbon_g": 65.6,
+   "sockets": 72,
+   "frame_g": 233.4,
+   "worst": {
+    "flight": {
+     "index": 0.106,
+     "member": "arm 1",
+     "check": "stress",
+     "case": "thrust 0 deg, heading 0"
+    },
+    "bumper": {
+     "index": 8.634,
+     "member": "duct 4 ring",
+     "check": "printed",
+     "case": "Send3_top -30 deg"
+    },
+    "handling": {
+     "index": 0.726,
+     "member": "duct 4 ring",
+     "check": "printed",
+     "case": "50 N at Send3"
+    }
+   },
+   "pass_strength": false,
+   "pass_mount": false,
+   "pass_sensors": false,
+   "pass": false
+  },
+  {
+   "label": "B2 X 6x4 + struts to both junctions 6x4",
+   "first_elastic_hz": 23.8,
+   "motor_mount_hz": 30.7,
+   "l2_hz": 39.4,
+   "back_pod_hz": 39.4,
+   "camera_hz": 51.9,
+   "wash_blocked_pct": 4.15,
+   "wash_loss_pct": 3.61,
+   "members_g": 155.2,
+   "carbon_g": 79.6,
+   "sockets": 72,
+   "frame_g": 247.3,
+   "worst": {
+    "flight": {
+     "index": 0.05,
+     "member": "junction strut 4 x",
+     "check": "stress",
+     "case": "thrust 25 deg, heading 135"
+    },
+    "bumper": {
+     "index": 8.79,
+     "member": "duct 4 ring",
+     "check": "printed",
+     "case": "Send3_top -30 deg"
+    },
+    "handling": {
+     "index": 0.739,
+     "member": "duct 3 ring",
+     "check": "printed",
+     "case": "50 N at Send2"
+    }
+   },
+   "pass_strength": false,
+   "pass_mount": false,
+   "pass_sensors": false,
+   "pass": false
+  },
+  {
+   "label": "C1 X 6x4 + radial strut to the side splice 3 mm",
+   "first_elastic_hz": 26.3,
+   "motor_mount_hz": 26.3,
+   "l2_hz": 32.7,
+   "back_pod_hz": 32.7,
+   "camera_hz": 53.6,
+   "wash_blocked_pct": 2.18,
+   "wash_loss_pct": 1.9,
+   "members_g": 135.5,
+   "carbon_g": 59.9,
+   "sockets": 64,
+   "frame_g": 217.4,
+   "worst": {
+    "flight": {
+     "index": 0.095,
+     "member": "arm 1",
+     "check": "stress",
+     "case": "thrust 0 deg, heading 0"
+    },
+    "bumper": {
+     "index": 6.795,
+     "member": "duct 4 ring",
+     "check": "printed",
+     "case": "Send3_top -30 deg"
+    },
+    "handling": {
+     "index": 0.583,
+     "member": "duct 4 ring",
+     "check": "printed",
+     "case": "50 N at Send3"
+    }
+   },
+   "pass_strength": false,
+   "pass_mount": false,
+   "pass_sensors": false,
+   "pass": false
+  },
+  {
+   "label": "C2 X 6x4 + side and end splice struts 3 mm",
+   "first_elastic_hz": 28.3,
+   "motor_mount_hz": 28.3,
+   "l2_hz": 34.1,
+   "back_pod_hz": 34.1,
+   "camera_hz": 45.6,
+   "wash_blocked_pct": 2.83,
+   "wash_loss_pct": 2.47,
+   "members_g": 141.2,
+   "carbon_g": 65.6,
+   "sockets": 72,
+   "frame_g": 233.4,
+   "worst": {
+    "flight": {
+     "index": 0.075,
+     "member": "arm 4",
+     "check": "stress",
+     "case": "thrust 0 deg, heading 0"
+    },
+    "bumper": {
+     "index": 5.949,
+     "member": "duct 4 ring",
+     "check": "printed",
+     "case": "Sside3_top -30 deg"
+    },
+    "handling": {
+     "index": 0.474,
+     "member": "duct 3 ring",
+     "check": "printed",
+     "case": "50 N at Sside2"
+    }
+   },
+   "pass_strength": false,
+   "pass_mount": false,
+   "pass_sensors": false,
+   "pass": false
+  },
+  {
+   "label": "D1 grid 6x4 (junctions and splices, no X)",
+   "first_elastic_hz": 32.4,
+   "motor_mount_hz": 32.4,
+   "l2_hz": 48.8,
+   "back_pod_hz": 48.8,
+   "camera_hz": 66.3,
+   "wash_blocked_pct": 5.46,
+   "wash_loss_pct": 4.75,
+   "members_g": 166.2,
+   "carbon_g": 90.6,
+   "sockets": 80,
+   "frame_g": 268.6,
+   "worst": {
+    "flight": {
+     "index": 0.031,
+     "member": "junction strut 4 x",
+     "check": "stress",
+     "case": "thrust 25 deg, heading 45"
+    },
+    "bumper": {
+     "index": 3.745,
+     "member": "duct 4 ring",
+     "check": "printed",
+     "case": "Sside3_top -30 deg"
+    },
+    "handling": {
+     "index": 0.311,
+     "member": "duct 3 ring",
+     "check": "printed",
+     "case": "50 N at Sside2"
+    }
+   },
+   "pass_strength": false,
+   "pass_mount": false,
+   "pass_sensors": false,
+   "pass": false
+  },
+  {
+   "label": "D2 grid 3 mm",
+   "first_elastic_hz": 22.3,
+   "motor_mount_hz": 22.3,
+   "l2_hz": 31.4,
+   "back_pod_hz": 32.6,
+   "camera_hz": 44.7,
+   "wash_blocked_pct": 2.84,
+   "wash_loss_pct": 2.47,
+   "members_g": 138.3,
+   "carbon_g": 62.7,
+   "sockets": 80,
+   "frame_g": 240.7,
+   "worst": {
+    "flight": {
+     "index": 0.081,
+     "member": "side strut 4",
+     "check": "stress",
+     "case": "thrust 25 deg, heading 90"
+    },
+    "bumper": {
+     "index": 6.04,
+     "member": "duct 4 ring",
+     "check": "printed",
+     "case": "Send3_top -30 deg"
+    },
+    "handling": {
+     "index": 0.622,
+     "member": "duct 4 ring",
+     "check": "printed",
+     "case": "50 N at Sside3"
+    }
+   },
+   "pass_strength": false,
+   "pass_mount": false,
+   "pass_sensors": false,
+   "pass": false
+  },
+  {
+   "label": "D3 grid 8x6",
+   "first_elastic_hz": 39.5,
+   "motor_mount_hz": 39.5,
+   "l2_hz": 61.5,
+   "back_pod_hz": 61.5,
+   "camera_hz": 74.4,
+   "wash_blocked_pct": 7.2,
+   "wash_loss_pct": 6.27,
+   "members_g": 186.5,
+   "carbon_g": 110.8,
+   "sockets": 80,
+   "frame_g": 288.9,
+   "worst": {
+    "flight": {
+     "index": 0.018,
+     "member": "junction strut 4 x",
+     "check": "stress",
+     "case": "thrust 25 deg, heading 45"
+    },
+    "bumper": {
+     "index": 2.896,
+     "member": "duct 4 ring",
+     "check": "printed",
+     "case": "Sside3_top -30 deg"
+    },
+    "handling": {
+     "index": 0.248,
+     "member": "duct 2 ring",
+     "check": "printed",
+     "case": "50 N at Send1_foot"
+    }
+   },
+   "pass_strength": false,
+   "pass_mount": false,
+   "pass_sensors": false,
+   "pass": false
+  },
+  {
+   "label": "E1 X 6x4 + under-brace 3 mm to the low collar",
+   "first_elastic_hz": 21.6,
+   "motor_mount_hz": 25.1,
+   "l2_hz": 25.1,
+   "back_pod_hz": 25.1,
+   "camera_hz": 50.2,
+   "wash_blocked_pct": 2.18,
+   "wash_loss_pct": 1.9,
+   "members_g": 136.6,
+   "carbon_g": 61.0,
+   "sockets": 64,
+   "frame_g": 218.5,
+   "worst": {
+    "flight": {
+     "index": 0.086,
+     "member": "arm 1",
+     "check": "stress",
+     "case": "thrust 25 deg, heading 135"
+    },
+    "bumper": {
+     "index": 8.735,
+     "member": "duct 4 ring",
+     "check": "printed",
+     "case": "Send3_top -30 deg"
+    },
+    "handling": {
+     "index": 0.742,
+     "member": "duct 3 ring",
+     "check": "printed",
+     "case": "50 N at Send2"
+    }
+   },
+   "pass_strength": false,
+   "pass_mount": false,
+   "pass_sensors": false,
+   "pass": false
+  },
+  {
+   "label": "E2 X 8x6 + under-brace 6x4",
+   "first_elastic_hz": 21.7,
+   "motor_mount_hz": 25.4,
+   "l2_hz": 25.4,
+   "back_pod_hz": 25.4,
+   "camera_hz": 51.9,
+   "wash_blocked_pct": 3.27,
+   "wash_loss_pct": 2.84,
+   "members_g": 150.7,
+   "carbon_g": 75.1,
+   "sockets": 64,
+   "frame_g": 232.6,
+   "worst": {
+    "flight": {
+     "index": 0.041,
+     "member": "duct 3 ring",
+     "check": "printed",
+     "case": "thrust 25 deg, heading 90"
+    },
+    "bumper": {
+     "index": 8.741,
+     "member": "duct 4 ring",
+     "check": "printed",
+     "case": "Send3_top -30 deg"
+    },
+    "handling": {
+     "index": 0.742,
+     "member": "duct 3 ring",
+     "check": "printed",
+     "case": "50 N at Send2"
+    }
+   },
+   "pass_strength": false,
+   "pass_mount": false,
+   "pass_sensors": false,
+   "pass": false
+  },
+  {
+   "label": "E3 X 6x4 + under-brace 6x4 + junction struts 3 mm",
+   "first_elastic_hz": 23.5,
+   "motor_mount_hz": 29.6,
+   "l2_hz": 35.8,
+   "back_pod_hz": 35.8,
+   "camera_hz": 49.1,
+   "wash_blocked_pct": 4.14,
+   "wash_loss_pct": 3.6,
+   "members_g": 156.4,
+   "carbon_g": 80.8,
+   "sockets": 80,
+   "frame_g": 258.8,
+   "worst": {
+    "flight": {
+     "index": 0.043,
+     "member": "duct 3 ring",
+     "check": "printed",
+     "case": "thrust 25 deg, heading 90"
+    },
+    "bumper": {
+     "index": 8.646,
+     "member": "duct 4 ring",
+     "check": "printed",
+     "case": "Send3_top -30 deg"
+    },
+    "handling": {
+     "index": 0.726,
+     "member": "duct 4 ring",
+     "check": "printed",
+     "case": "50 N at Send3"
+    }
+   },
+   "pass_strength": false,
+   "pass_mount": false,
+   "pass_sensors": false,
+   "pass": false
+  },
+  {
+   "label": "E4 X 6x4 + under-brace 6x4 + junction struts 6x4",
+   "first_elastic_hz": 23.9,
+   "motor_mount_hz": 30.6,
+   "l2_hz": 39.6,
+   "back_pod_hz": 39.6,
+   "camera_hz": 55.4,
+   "wash_blocked_pct": 5.45,
+   "wash_loss_pct": 4.74,
+   "members_g": 170.3,
+   "carbon_g": 94.7,
+   "sockets": 80,
+   "frame_g": 272.7,
+   "worst": {
+    "flight": {
+     "index": 0.044,
+     "member": "duct 3 ring",
+     "check": "printed",
+     "case": "thrust 25 deg, heading 90"
+    },
+    "bumper": {
+     "index": 8.829,
+     "member": "duct 4 ring",
+     "check": "printed",
+     "case": "Send3_top -30 deg"
+    },
+    "handling": {
+     "index": 0.741,
+     "member": "duct 3 ring",
+     "check": "printed",
+     "case": "50 N at Send2"
+    }
+   },
+   "pass_strength": false,
+   "pass_mount": false,
+   "pass_sensors": false,
+   "pass": false
+  },
+  {
+   "label": "C3 X 6x4 + side and end struts 6x4",
+   "first_elastic_hz": 33.2,
+   "motor_mount_hz": 33.2,
+   "l2_hz": 41.5,
+   "back_pod_hz": 41.5,
+   "camera_hz": 56.0,
+   "wash_blocked_pct": 4.15,
+   "wash_loss_pct": 3.61,
+   "members_g": 155.2,
+   "carbon_g": 79.6,
+   "sockets": 72,
+   "frame_g": 247.3,
+   "worst": {
+    "flight": {
+     "index": 0.047,
+     "member": "arm 4",
+     "check": "stress",
+     "case": "thrust 25 deg, heading 45"
+    },
+    "bumper": {
+     "index": 4.307,
+     "member": "duct 4 ring",
+     "check": "printed",
+     "case": "Send3_top -30 deg"
+    },
+    "handling": {
+     "index": 0.39,
+     "member": "duct 4 ring",
+     "check": "printed",
+     "case": "50 N at Sside3"
+    }
+   },
+   "pass_strength": false,
+   "pass_mount": false,
+   "pass_sensors": false,
+   "pass": false
+  },
+  {
+   "label": "C4 X 6x4 + under-brace 6x4 + side and end struts 3 mm",
+   "first_elastic_hz": 35.7,
+   "motor_mount_hz": 49.1,
+   "l2_hz": 35.7,
+   "back_pod_hz": 35.7,
+   "camera_hz": 49.1,
+   "wash_blocked_pct": 4.14,
+   "wash_loss_pct": 3.6,
+   "members_g": 156.4,
+   "carbon_g": 80.8,
+   "sockets": 80,
+   "frame_g": 258.8,
+   "worst": {
+    "flight": {
+     "index": 0.039,
+     "member": "end strut 4",
+     "check": "stress",
+     "case": "thrust 25 deg, heading 225"
+    },
+    "bumper": {
+     "index": 5.828,
+     "member": "duct 4 ring",
+     "check": "printed",
+     "case": "Sside3_top -30 deg"
+    },
+    "handling": {
+     "index": 0.459,
+     "member": "end strut 4",
+     "check": "stress",
+     "case": "50 N at Sside3"
+    }
+   },
+   "pass_strength": false,
+   "pass_mount": false,
+   "pass_sensors": false,
+   "pass": false
+  },
+  {
+   "label": "C5 X 6x4 + under-brace 6x4 + side and end struts 6x4",
+   "first_elastic_hz": 43.6,
+   "motor_mount_hz": 48.2,
+   "l2_hz": 43.6,
+   "back_pod_hz": 43.6,
+   "camera_hz": 62.5,
+   "wash_blocked_pct": 5.45,
+   "wash_loss_pct": 4.74,
+   "members_g": 170.3,
+   "carbon_g": 94.7,
+   "sockets": 80,
+   "frame_g": 272.7,
+   "worst": {
+    "flight": {
+     "index": 0.023,
+     "member": "end strut 4",
+     "check": "stress",
+     "case": "thrust 25 deg, heading 225"
+    },
+    "bumper": {
+     "index": 4.014,
+     "member": "duct 4 ring",
+     "check": "printed",
+     "case": "Sside3_top -30 deg"
+    },
+    "handling": {
+     "index": 0.24,
+     "member": "duct 4 ring",
+     "check": "printed",
+     "case": "50 N at Sside3_top"
+    }
+   },
+   "pass_strength": false,
+   "pass_mount": false,
+   "pass_sensors": false,
+   "pass": false
+  },
+  {
+   "label": "C6 X 8x6 + under-brace 6x4 + side and end struts 3 mm",
+   "first_elastic_hz": 36.8,
+   "motor_mount_hz": 49.6,
+   "l2_hz": 36.8,
+   "back_pod_hz": 36.8,
+   "camera_hz": 49.6,
+   "wash_blocked_pct": 4.58,
+   "wash_loss_pct": 3.98,
+   "members_g": 162.1,
+   "carbon_g": 86.5,
+   "sockets": 80,
+   "frame_g": 264.5,
+   "worst": {
+    "flight": {
+     "index": 0.032,
+     "member": "end strut 4",
+     "check": "stress",
+     "case": "thrust 25 deg, heading 225"
+    },
+    "bumper": {
+     "index": 5.801,
+     "member": "duct 4 ring",
+     "check": "printed",
+     "case": "Sside3_top -30 deg"
+    },
+    "handling": {
+     "index": 0.458,
+     "member": "end strut 4",
+     "check": "stress",
+     "case": "50 N at Sside3"
+    }
+   },
+   "pass_strength": false,
+   "pass_mount": false,
+   "pass_sensors": false,
+   "pass": false
+  },
+  {
+   "label": "F1 ducts only: 3 printed vanes a motor",
+   "first_elastic_hz": 22.4,
+   "motor_mount_hz": 22.4,
+   "l2_hz": 31.2,
+   "back_pod_hz": 33.2,
+   "camera_hz": 46.1,
+   "wash_blocked_pct": 5.46,
+   "wash_loss_pct": 4.75,
+   "members_g": 236.6,
+   "carbon_g": 39.8,
+   "sockets": 48,
+   "frame_g": 298.0,
+   "worst": {
+    "flight": {
+     "index": 0.117,
+     "member": "vane 1",
+     "check": "printed",
+     "case": "thrust 0 deg, heading 0"
+    },
+    "bumper": {
+     "index": 7.121,
+     "member": "duct 4 ring",
+     "check": "printed",
+     "case": "Send3_top -30 deg"
+    },
+    "handling": {
+     "index": 0.636,
+     "member": "duct 3 ring",
+     "check": "printed",
+     "case": "50 N at Send2"
+    }
+   },
+   "pass_strength": false,
+   "pass_mount": false,
+   "pass_sensors": false,
+   "pass": false
+  },
+  {
+   "label": "F2 ducts only + under-brace 6x4",
+   "first_elastic_hz": 31.2,
+   "motor_mount_hz": 42.6,
+   "l2_hz": 36.7,
+   "back_pod_hz": 36.7,
+   "camera_hz": 50.7,
+   "wash_blocked_pct": 6.77,
+   "wash_loss_pct": 5.89,
+   "members_g": 251.7,
+   "carbon_g": 55.0,
+   "sockets": 56,
+   "frame_g": 323.4,
+   "worst": {
+    "flight": {
+     "index": 0.042,
+     "member": "vane 1",
+     "check": "printed",
+     "case": "thrust 25 deg, heading 225"
+    },
+    "bumper": {
+     "index": 7.275,
+     "member": "vane 4",
+     "check": "printed",
+     "case": "Sside3_top -30 deg"
+    },
+    "handling": {
+     "index": 0.698,
+     "member": "vane 3",
+     "check": "printed",
+     "case": "50 N at Sside2"
+    }
+   },
+   "pass_strength": false,
+   "pass_mount": false,
+   "pass_sensors": false,
+   "pass": false
+  },
+  {
+   "label": "G1 X 8x6 + junction struts 6x4 + under-brace 6x4",
+   "first_elastic_hz": 23.9,
+   "motor_mount_hz": 30.7,
+   "l2_hz": 39.7,
+   "back_pod_hz": 39.7,
+   "camera_hz": 55.6,
+   "wash_blocked_pct": 5.89,
+   "wash_loss_pct": 5.12,
+   "members_g": 176.1,
+   "carbon_g": 100.4,
+   "sockets": 80,
+   "frame_g": 278.5,
+   "worst": {
+    "flight": {
+     "index": 0.044,
+     "member": "duct 3 ring",
+     "check": "printed",
+     "case": "thrust 25 deg, heading 90"
+    },
+    "bumper": {
+     "index": 8.835,
+     "member": "duct 4 ring",
+     "check": "printed",
+     "case": "Send3_top -30 deg"
+    },
+    "handling": {
+     "index": 0.742,
+     "member": "duct 3 ring",
+     "check": "printed",
+     "case": "50 N at Send2"
+    }
+   },
+   "pass_strength": false,
+   "pass_mount": false,
+   "pass_sensors": false,
+   "pass": false
+  }
+ ]
+}
