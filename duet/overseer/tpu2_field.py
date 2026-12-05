@@ -32,7 +32,7 @@ OUT = os.path.join(ROOT, "duet", "results", "tpu2")
 FIELD = os.path.join(ROOT, "duet", "results", "overseer_v2_tpu_field.json")
 # GitHub Actions (Spark 5 Dec: heavy runs off the box; duet/gh_runs/overseer_tpu.json): a job writes its screens, skids and finals
 # under TPU2_SAVE (its run folder, the artifact), and `gather` copies them back into OUT after duet/gh_runs/pull.py
-SAVE = os.environ.get("TPU2_SAVE") or OUT
+SAVE = os.path.abspath(os.environ.get("TPU2_SAVE") or OUT)
 
 
 def save_path(*parts):
