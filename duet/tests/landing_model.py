@@ -876,7 +876,7 @@ def run_v2(model, dyn=True, caps_kw=None, log=print, n_top=3, n_max=4, confirm=T
     def mn(k):
         return min((d[key] for d in out if d["kind"] == k), default=None)
     summary = dict(model="v2 dyn" if dyn else "v2 QS pass", worst_cm=w[key], worst_case=w["case"],
-                   worst_fail=f"{w.get('check') or w.get('qs_check')}: {w.get('where') or w.get('qs_where')}",
+                   worst_fail=f"{w.get('check') or w.get('qs_check')}: {w.get('where') or w.get('qs_where')}",   # confirm rows carry no qs_*
                    flat_cm=mn("flat"), tilt20_min_cm=mn("tilt20"), corner_min_cm=mn("corner"),
                    one_foot30_min_cm=mn("one foot 30"), qs_screen_worst_cm=wq["h_qs"], qs_screen_case=wq["case"], tag="F")
     return dict(mass_g=round(float(model.total_mass), 1), caps=kw, summary=summary, cases=out,

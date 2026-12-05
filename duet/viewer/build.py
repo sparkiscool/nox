@@ -47,7 +47,10 @@ DRONES = [
      "current": os.path.join(NOXEN, "systems/scout_v5.assembly.json"), "current_label": "Scout V1"},
     {"key": "overseer", "name": "Overseer",
      "duet": os.path.join(REPO, "duet/overseer/overseer_duet.assembly.json"),
-     "current": os.path.join(NOXEN, "systems/overseer.assembly.json"), "current_label": "Overseer V1"},
+     "current": os.path.join(NOXEN, "systems/overseer.assembly.json"), "current_label": "Overseer V1",
+     # the Conquest core (Spark 5 Dec: "make the conquest tab in the overseer section of the page just that core"): its own tab, alone.
+     # Spark 5 Dec 9:28 PM set its layout (ducted props packed close, battery upright in the centre gap): core_b
+     "conquest": os.path.join(REPO, "duet/conquest/core_b/conquest_core_b.assembly.json"), "conquest_label": "Overseer Conquest"},
 ]
 GROUPS = [("cage", "Cage"), ("carbon", "Carbon"), ("pods", "Pods / arms"), ("core", "Core"),
           ("pack", "Pack"), ("electronics", "Electronics"), ("sensors", "Sensors"), ("props", "Props")]
@@ -1443,7 +1446,12 @@ DROPPED = ("Carbon (on your stock)",)                                        # t
 
 ELEC = ("Overseer electronics on your mounts", "Overseer fit coupons")      # content_elec.py's cards: their own band near the top
 BUMP = ("V2 bumpers", "Bumper shape and infill")                              # content_bumpers.py and content_infill.py: their own band near the top
-NODES = ("Nodes grown round the rods: one node up close",)                    # content_node_preview.py: its own band near the top
+NODES = ("Nodes grown round the rods: one node up close",)
+TOPO = ("Overseer parts through topology",)
+CONQUEST = ("The Conquest core", "Conquest side bumper", "Conquest core B")
+# the Conquest side bumper's press model (Spark 5 Dec: "allow me to press in the shell from any direction on the shells outer surface")
+PRESS_MODEL = os.environ.get("PRESS_MODEL") or os.path.join(REPO, "duet/conquest/side_bumper/press_model.json")                                     # content_topo_parts.py: its own band near the top
+JOINTS = ("Stronger joints for landings",)                                    # content_joints.py: its own band near the top                    # content_node_preview.py: its own band near the top
 
 
 def overnight_block(ov, only=None):
@@ -1454,7 +1462,7 @@ def overnight_block(ov, only=None):
     cards = []
     for g in ov.get("groups") or []:
         t = str(g.get("title", ""))
-        if (not t.startswith(only)) if only else t.startswith(ON_SHOW + DROPPED + ELEC + BUMP + NODES): continue
+        if (not t.startswith(only)) if only else t.startswith(ON_SHOW + DROPPED + ELEC + BUMP + NODES + JOINTS + TOPO + CONQUEST): continue
         hs = g.get("headers") or []
         rows = "".join("<tr>" + "".join(f'<td data-l="{T(hs[i] if i < len(hs) else "")}">{("<b>" + T(str(c)) + "</b>") if i == 0 else T(str(c))}</td>'
                                         for i, c in enumerate(r)) + "</tr>" for r in g.get("rows") or [])
@@ -1687,6 +1695,23 @@ def _pack(V, F):
     it = 16 if len(V) < 65536 else 32
     return {"mn": [round(float(v), 4) for v in mn], "sp": [round(float(v), 5) for v in sp], "p": b64(q),
             "i": b64(F.astype("<u2" if it == 16 else "<u4")), "it": it, "nv": int(len(V)), "nt": int(len(F))}
+
+
+def export_press():
+    """the press viewer's data: the side bumper's shell and the core packed, the shell's 6x6 stiffness about ref (N/mm, N.mm/rad), its
+    shocks and links (anchor a on the core, b on the shell, length gradient J, stroke, rate). None until press_model.json exists"""
+    if not os.path.exists(PRESS_MODEL):
+        log(f"  conquest press: no model yet ({PRESS_MODEL})"); return None
+    M = json.load(open(PRESS_MODEL))
+    pk = lambda m: _pack(np.asarray(m["v"], np.float32), np.asarray(m["f"], np.int64)) if m and m.get("v") else None
+    seg = lambda q: {k: q[k] for k in ("a", "b", "J", "stroke", "rate", "preload", "pivot") if k in q}
+    data = {"shell": pk(M.get("shell")), "core": pk(M.get("core")), "ref": M["ref"], "K": M["K"],
+            "shocks": [seg(q) for q in M.get("shocks") or []], "links": [seg(q) for q in M.get("links") or []]}
+    fn = os.path.join(DATA, "conquest_press.json")
+    with open(fn, "w") as f: json.dump(data, f, separators=(",", ":"))
+    sha = hashlib.sha1(open(fn, "rb").read()).hexdigest()[:10]
+    log(f"  conquest press: {len(data['shocks'])} shocks, {len(data['links'])} links, {os.path.getsize(fn) // 1024} kB")
+    return fn, "data/conquest_press.json?v=" + sha
 
 
 def _dome_job(args):
@@ -2194,6 +2219,9 @@ def render(metrics, content, mans, cur_mans, cfg, problems, loads=None):
     hd["ELEC"] = overnight_block(content.get("overnight"), only=ELEC)
     hd["BUMP"] = overnight_block(content.get("overnight"), only=BUMP)
     hd["NODES"] = overnight_block(content.get("overnight"), only=NODES)
+    hd["TOPO"] = overnight_block(content.get("overnight"), only=TOPO)
+    hd["CONQUEST"] = overnight_block(content.get("overnight"), only=CONQUEST)
+    hd["JOINTS"] = overnight_block(content.get("overnight"), only=JOINTS)
     hd["PARTS"] = "".join(parts_block(d, mans.get(d["key"]), cur_mans.get(d["key"]), dcs.get(d["key"]) or {}) for d in DRONES)
     def wiring_block(drone, dc):
         rows = dc.get("wiring") or []
@@ -2222,6 +2250,32 @@ def render(metrics, content, mans, cur_mans, cfg, problems, loads=None):
     hd["BUILT"] = T(nice_time(time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())))
     hd["DOMEANS"] = T(next((d["domes"].get("ans") for d in cfg["drones"] if d.get("domes")), ""))
     hd["CFG"] = json.dumps(cfg, separators=(",", ":")).replace("</", "<\\/")
+    # Spark 5 Dec: "too much fucking data on that page no data just visuals". Every block keeps its pictures, 3D views, maps and
+    # plots with a short label each; the tables, paragraphs and lists stay in content.json and the NOTES, off the page
+    for k in ("BUMP", "NODES", "JOINTS", "ELEC", "TOPO", "CONQUEST"):
+        hd[k] = visual_only(hd[k])
+    press = (f'<figure class="pressv" data-src="{E(cfg["press"])}" role="group" aria-label="the Conquest side bumper in 3D: press it">'
+             f'<div class="nodestage pressstage"><p class="nodemsg">Loading the side bumper in 3D</p></div>'
+             f'<figcaption>Press and hold anywhere on the shell. Turn the view to press from another side.</figcaption></figure>'
+             ) if cfg.get("press") else ""
+    cq = press + hd["CONQUEST"]
+    hd["CONQUEST_BAND"] = (f'<section class="band" id="conquest"><div class="wrap"><h2>The Conquest</h2>{cq}</div></section>'
+                           if cq.strip() else "")
+    folds = [("overnight", "Overnight Scout pass", hd["OVERNIGHT"]), ("weight", "Weight", hd["WEIGHT"]), ("shape", "Scout shape", hd["SHAPE"]),
+             ("sensors", "Sensors", hd["SENSORS"]), ("domes", "Old domes", hd["DOMES"]), ("pack", "Battery strap", hd["PACK"]),
+             ("fixes", "Battery swap and motor mounts", hd["FIXES"]), ("coupons", "Fit-test coupons", hd["COUPONS"]),
+             ("merged", "Short rods merged into printed bodies", hd["MERGED"]), ("materials", "Print materials", hd["MATERIALS"]),
+             ("layers", "Print layers", hd["LAYERS"]), ("carbon", "Carbon tubes", hd["CARBON"]),
+             ("changes", "What changed", f'<div class="cols">{hd["CHANGES"]}</div>'),
+             ("innovations", "What is new", f'<div class="inn-grid">{hd["INNOV"]}</div>'),
+             ("decisions", "Calls made along the way", f'<div class="inn-grid">{hd["DECISIONS"]}</div>'),
+             ("size", "Could they be smaller?", hd["SIZE"]), ("wiring", "Wiring", f'<div class="cols">{hd["WIRING"]}</div>')]
+    more = []
+    for fid, title, body in folds:
+        b = visual_only(body)
+        if b.strip():
+            more.append(f'<details class="more" id="{fid}"><summary><span class="mt">{T(title)}</span></summary><div class="mb">{b}</div></details>')
+    hd["MORE"] = "".join(more)
     tpl = open(os.path.join(HERE, "template.html")).read()
     for k, v in hd.items():
         tpl = tpl.replace("{{" + k + "}}", v)
@@ -2230,6 +2284,112 @@ def render(metrics, content, mans, cur_mans, cfg, problems, loads=None):
     tpl = tpl.replace("—", ", ")
     return tpl
 
+
+
+# ---------------------------------------------------------------- visuals only (Spark 5 Dec: "no data just visuals")
+VISUAL = ("img", "svg", "canvas", "video", "picture", "figure")
+RAW = ("style", "script", "template")
+HEADS = ("h2", "h3", "h4", "h5")
+
+
+def short_label(s, words=8):
+    """a short label: the text up to its first full stop, colon, semicolon or bracket, at most `words` words"""
+    s = re.sub(r"\s+", " ", str(s or "")).strip()
+    s = re.split(r"(?<=\w)[.:;](?:\s|$)|\s\(|\s[-\u2013]\s", s)[0].strip()
+    w = s.split()
+    return " ".join(w[:words])
+
+
+def webp_uri(src, quality=82):
+    """a PNG or JPEG data URI re-encoded as WebP, or the same URI when WebP is not smaller"""
+    import io
+    from PIL import Image
+    try:
+        raw = base64.b64decode(src.split(",", 1)[1])
+        im = Image.open(io.BytesIO(raw))
+        im = im.convert("RGBA" if im.mode in ("RGBA", "LA", "P") else "RGB")
+        o = io.BytesIO(); im.save(o, "WEBP", quality=quality, method=6)
+    except Exception:  # noqa: BLE001
+        return src
+    out = "data:image/webp;base64," + base64.b64encode(o.getvalue()).decode()
+    return out if len(out) < len(src) else src
+
+
+def visual_only(frag):
+    """keep a block's pictures (img, svg, canvas, figure, 3D views) and a short label each; drop its paragraphs, tables, lists and
+    loose text. A text block that holds a picture is replaced by the pictures it holds; a card left with no picture goes, title
+    and all; headings and figure captions are cut to a short label"""
+    if not frag or not str(frag).strip():
+        return ""
+    from bs4 import BeautifulSoup, Comment
+    s = BeautifulSoup(str(frag), "html.parser")
+
+    def alive(t):
+        r = t
+        while r.parent is not None: r = r.parent
+        return r is s
+
+    def vis(t):
+        return getattr(t, "name", None) in VISUAL or (hasattr(t, "find") and t.find(VISUAL) is not None)
+
+    def guarded(t):
+        return t.find_parent(("figure", "svg") + RAW) is not None
+
+    for t in s.find_all(["p", "table", "ul", "ol", "dl", "blockquote", "pre", "details"]):
+        if not alive(t) or guarded(t): continue
+        if not vis(t): t.decompose(); continue
+        pics = []
+        for v in t.find_all(VISUAL):
+            a, inner = v.parent, False
+            while a is not None and a is not t:
+                if a.name in VISUAL: inner = True; break
+                a = a.parent
+            if not inner: pics.append(v)
+        w = s.new_tag("div", attrs={"class": "pics"})
+        for v in pics: w.append(v.extract())
+        t.replace_with(w)
+    for st in list(s.find_all(string=True)):
+        if isinstance(st, Comment): st.extract(); continue
+        if not st.strip(): continue
+        if st.find_parent(("figure", "svg", "button", "label", "summary") + HEADS + RAW) is not None: continue
+        st.replace_with("")
+    for t in reversed(s.find_all(True)):
+        if not alive(t) or guarded(t) or t.name in VISUAL + RAW + HEADS or vis(t): continue
+        t.decompose()
+    for h in s.find_all(HEADS):
+        if not alive(h) or guarded(h): continue
+        if h.parent is s:
+            keep = False
+            for sib in h.next_siblings:
+                if getattr(sib, "name", None) in HEADS: break
+                if vis(sib): keep = True; break
+        else:
+            keep = vis(h.parent)
+        lab = short_label(re.split(r",\s*(?=\d)", h.get_text(" "))[0])
+        if keep and lab: h.clear(); h.append(lab)
+        else: h.decompose()
+    for im in s.find_all("img"):                          # pictures as WebP when that is smaller (the page holds under 10 MB)
+        if im.get("src", "").startswith(("data:image/png;base64,", "data:image/jpeg;base64,")): im["src"] = webp_uri(im["src"])
+    for fc in s.find_all("figcaption"):
+        bold = fc.find(("b", "strong"))                   # a print file's caption leads with its name in bold: that is the label
+        txt = bold.get_text(" ") if bold is not None else fc.get_text(" ")
+        lab = short_label(re.split(r",\s", txt)[0], 10)
+        if lab: fc.clear(); fc.append(lab)
+        else: fc.decompose()
+    return str(s)
+
+
+def visible_words(page):
+    """the words a reader sees outside the pictures, labels and controls (the page check holds this low)"""
+    from bs4 import BeautifulSoup
+    s = BeautifulSoup(page, "html.parser")
+    hide = {"tcnote", "undrawn", "lg-du-m", "lg-cu-m", "cdl", "dans", "dinfo"}
+    for t in s.find_all(list(VISUAL + RAW) + list(HEADS) + ["h1", "button", "label", "summary", "nav", "footer", "title", "head"]): t.decompose()
+    for t in s.find_all(True):
+        if t.decomposed: continue
+        cl = set(t.get("class") or [])
+        if t.get("id") in hide or cl & {"lede", "ms", "small"} or t.get("hidden") is not None: t.decompose()
+    return s.get_text(" ").split()
 
 
 # ---------------------------------------------------------------- names (Spark 4 Dec: "lets rename the drones on the artifact page
@@ -2351,6 +2511,9 @@ def check(site=None):
     else: log(f"  ok   loads only from {sorted(hosts)}")
     if "\u2014" in page: ok = False; log("  FAIL an em dash is in the page")
     if re.search(r"\{\{[A-Z]+\}\}", page): ok = False; log("  FAIL unfilled template key")
+    vw = visible_words(page)                              # Spark 5 Dec: no data on the page, just visuals and short labels
+    if len(vw) > 250: ok = False; log(f"  FAIL {len(vw)} words of text outside the pictures (visuals only: at most 250): {' '.join(vw[:40])}")
+    else: log(f"  ok   {len(vw)} words of text outside the pictures and their labels")
     total = sum(os.path.getsize(os.path.join(dp, f)) for dp, _, fs in os.walk(site) for f in fs)
     if total >= 10 * 2 ** 20: ok = False
     log(f"  {'ok  ' if total < 10 * 2 ** 20 else 'FAIL'} site total {total / 2 ** 20:.2f} MB (under 10 MB)")
@@ -2375,7 +2538,10 @@ def main(argv=None):
     written = []
     for d in DRONES:
         entry = {"k": d["key"], "n": (content.get("drones") or {}).get(d["key"], {}).get("name") or d["name"], "v": {}}
-        for version, path in (("duet", d["duet"]), ("current", d["current"])):
+        versions = [("duet", d["duet"]), ("current", d["current"])] + ([("conquest", d["conquest"])] if d.get("conquest") else [])
+        for version, path in versions:
+            if version == "conquest" and not os.path.exists(path):
+                log(f"  {d['key']}_conquest: not built yet, no tab ({path})"); continue
             if not os.path.exists(path):
                 log(f"  {d['key']}_{version}: manifest not found, skipped ({path})")
                 entry["v"][version] = None
@@ -2387,7 +2553,7 @@ def main(argv=None):
                 log(f"  {d['key']}_{version}: FAILED {e!r}")
                 entry["v"][version] = None; problems.append(f"{d['name']} {version}: mesh export failed.")
                 continue
-            (mans if version == "duet" else cur_mans)[d["key"]] = man
+            if version != "conquest": (mans if version == "duet" else cur_mans)[d["key"]] = man
             if version == "duet":
                 L = loads[d["key"]] = loads_file(d["key"])
                 lc = load_cfg(L)
@@ -2419,10 +2585,13 @@ def main(argv=None):
                     written += dfns
             sha = hashlib.sha1(open(fn, "rb").read()).hexdigest()[:10]       # cache-buster: a republish never shows stale meshes
             entry["v"][version] = {"f": "data/" + os.path.basename(fn) + "?v=" + sha, "b": os.path.getsize(fn), "mass": data["mass_g"],
-                                   "label": d["current_label"] if version == "current" else f"{d['name']} V2",
+                                   "label": (d["current_label"] if version == "current" else d["conquest_label"] if version == "conquest"
+                                             else f"{d['name']} V2"),
                                    "nt": data["ntris"]}
             written.append(fn)
         cfg["drones"].append(entry)
+    pr = export_press()
+    if pr: cfg["press"] = pr[1]; written.append(pr[0])
     page = drone_names(render(metrics, content, mans, cur_mans, cfg, problems, loads))
     out = os.path.join(SITE, "index.html")
     with open(out, "w") as f: f.write(page)

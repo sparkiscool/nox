@@ -479,6 +479,23 @@ STEPS.append(dict(
     set=_row30()))
 
 
+def _row31():
+    from duet.overseer import v2 as V2
+    return V2.ROW31
+
+
+# row 31, B7 braced behind the L2's field (4 Dec: "find a brace for B7 behind the L2's field"; SPEC 0: research, then a broad tested
+# field): 85 layouts in 17 families screened on the frame model, 6 built whole (duet/overseer/NOTES.md "The L2 field", B7 brace;
+# duet/results/overseer_l2_brace.json). Applied on row 29 (row 30 stays the unbraced record, kept "no").
+STEPS.append(dict(
+    step="B7 braced behind the L2's field: row 30's four-rod nose with NA at (360, 0, -12), B7 to the core's side hubs CS+- and up to "
+         "CTF in 3 mm rods, the joints that then govern a landing one socket size deeper (RC-T0 / RC-T7, T0-T1 / T6-T7, CMB-RB, "
+         "B1 / B5-CS). 3.45 % of the L2's field against 5.52 (E), worst landing 44.2 cm against 40.5, L2 mount 100.2 Hz (F), +29.0 g (M)",
+    kept="no: every changed node, dome, pod and the head mount pass nox/solid_check.py; the core's check was killed for memory twice on "
+         "this box (OOM, 5 Dec; it needs about 9.5 GB, E), so it is built only once the core reads PASS; set yes then",
+    set=_row31()))
+
+
 P = final_params()
 QUADS = ((1, 1), (-1, 1), (-1, -1), (1, -1))
 
@@ -1019,6 +1036,10 @@ class OverseerDesign(Design):
             q = tips.get(n[1:]) if self.nodes[n]["kind"] == "tip" else None
             reach.append((np.asarray(q["v"]) * (q["R"] - q.get("sink", 0.0) - 0.2)).round(3).tolist() if q else [0.0, 0.0, 0.0])
         out["contact_reach"] = reach
+        from duet.overseer import v2 as V2_
+        if V2_.JOINTS:                           # the joint study's pick (duet/joints/STUDY.md), off by default
+            from duet.joints import frames as JF_
+            out = JF_.apply_pick("overseer", out, V2_.JOINTS)
         return out
 
 
@@ -3038,6 +3059,12 @@ def main(p=P, outdir=HERE, quiet=False):
     if V5:
         nn_ = lambda n: "node " + "+".join(next((g_ for g_ in p.get("MERGE", ()) if n in g_), [n]))   # merged bodies keep their pairs
         D.extra["contact_pairs"] = [["head mount", "Unitree L2", 250.0]] + [[nn_(cm["node"]), cm["name"], 60.0] for cm in cams_v5(p)]
+        names_ = {r["name"] for r in D.parts}
+        # V1's electronics models (V2, 5 Dec): V1's own Pi model has its cooler's base over the SoC, RAM and PMIC and its first fin
+        # in the Ethernet jack (821 mm3, as V1 draws it); the 4-in-1 sits inside the power board's keep-out
+        for a_, b_, v_ in (("Pi 5 + Active Cooler", "Pi 5 Active Cooler (fins and fan)", 900.0), ("power board keep-out", "power board", 6000.0)):
+            if a_ in names_ and b_ in names_:
+                D.extra["contact_pairs"].append([a_, b_, v_])
     else:
         D.extra["contact_pairs"] = [["camera rear", "rear camera plate", 900.0], ["core", "rear camera plate", 50.0],
                                     ["core", "camera rear", 40.0], ["head mount", "Unitree L2", 250.0],
@@ -3111,7 +3138,8 @@ def main(p=P, outdir=HERE, quiet=False):
         cs["rods"].append([ix[a_], ix[b_]])
         cs["note"] = (cs.get("note") or "cage nodes and rods") + (f"; the rim {a_}-{m_}-{b_} is one straight edge ({off:.2f} mm off "
                                                                    f"the line, C), listed as {a_}-{b_}")
-    json.dump(man, open(mp, "w"), indent=1)
+    from duet.overseer.relpaths import rel as _rel
+    json.dump(_rel(man), open(mp, "w"), indent=1)   # repo-relative mesh paths (coordinator, 5 Dec)
     printed = sum(r["mass_g"] for r in D.parts if r.get("printed"))
     carbon = sum(r["mass_g"] for r in D.parts if r["material"] == "carbon")
     tpu = sum(r["mass_g"] for r in D.parts if r.get("printed") and r["material"] == "tpu")

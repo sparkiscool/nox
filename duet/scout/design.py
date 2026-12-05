@@ -2836,7 +2836,12 @@ def main():
                     m_[e_] = dict(m_[e_], depth_mm=float(p["ARM_CORE_DEPTH"]))
         with open(os.path.join(D.outdir, f"{D.name}.frame.json"), "w") as f_:
             json.dump(fr, f_, indent=1)
-    printed = sum(r["mass_g"] for r in D.parts if r.get("printed"))
+    if p.get("JOINTS"):         # the joint study's pick (duet/joints/STUDY.md, 4 Dec) as frame edits, off by default
+        from duet.joints import frames as JF_
+        fr = JF_.apply_pick("scout", fr, p["JOINTS"])
+        with open(os.path.join(D.outdir, f"{D.name}.frame.json"), "w") as f_:
+            json.dump(fr, f_, indent=1)
+    printed =sum(r["mass_g"] for r in D.parts if r.get("printed"))
     carbon = sum(r["mass_g"] for r in D.parts if r["material"] == "carbon")
     print(f"all-up {m:.1f} g  CG {np.round(cg, 2)}  printed {printed:.1f} g  carbon {carbon:.1f} g  pack {pack_m:.0f}  core {core_m:.0f}")
     print("rods", len(D.members), "cage nodes", sum(1 for v in D.nodes.values() if v['kind'] == 'cage'),

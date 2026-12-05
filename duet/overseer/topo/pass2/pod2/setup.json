@@ -1,0 +1,762 @@
+{
+ "key": "pod2",
+ "name": "motor pod 2",
+ "material": "PCTG",
+ "R_drone_to_print": [
+  [
+   1.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   1.0,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   1.0
+  ]
+ ],
+ "print_down_drone": [
+  0.0,
+  0.0,
+  -1.0
+ ],
+ "build": "+z",
+ "support": "sock P1-CA1",
+ "supports_extra": {},
+ "regions": {
+  "sock P1-CA1": "regions/r00.stl",
+  "sock P1-CA1:mouth": "regions/r01.stl",
+  "sock P1-CA1:floor": "regions/r02.stl",
+  "sock P1-B2": "regions/r03.stl",
+  "sock P1-B2:mouth": "regions/r04.stl",
+  "sock P1-B2:floor": "regions/r05.stl",
+  "sock P1-CKD+": "regions/r06.stl",
+  "sock P1-CKD+:mouth": "regions/r07.stl",
+  "sock P1-CKD+:floor": "regions/r08.stl",
+  "held motor plate 2": "regions/r09.stl"
+ },
+ "cases": [
+  {
+   "name": "landing tilt20 az45 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4: 79.1 cm (moment_i: HL+-B0)",
+   "cls": "crash",
+   "support": "default",
+   "score": 335.9,
+   "pieces": [
+    [
+     "sock P1-B2",
+     [
+      -74.502,
+      60.9507,
+      -23.4535
+     ]
+    ],
+    [
+     "sock P1-B2:mouth",
+     [
+      -117.1571,
+      14.0171,
+      195.3997
+     ]
+    ],
+    [
+     "sock P1-B2:floor",
+     [
+      117.1571,
+      -14.0171,
+      -195.3997
+     ]
+    ],
+    [
+     "sock P1-CKD+",
+     [
+      -95.4609,
+      122.617,
+      25.627
+     ]
+    ],
+    [
+     "sock P1-CKD+:mouth",
+     [
+      2.2054,
+      -1.0843,
+      14.2707
+     ]
+    ],
+    [
+     "sock P1-CKD+:floor",
+     [
+      -2.2054,
+      1.0843,
+      -14.2707
+     ]
+    ],
+    [
+     "held motor plate 2",
+     [
+      14.6972,
+      14.6972,
+      -57.1064
+     ]
+    ]
+   ],
+   "accel": [
+    17.5864,
+    17.5864,
+    -68.3325
+   ]
+  },
+  {
+   "name": "landing tilt20 az90 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4: 88.9 cm (spring capacity: velcro pack: up the two stra",
+   "cls": "crash",
+   "support": "default",
+   "score": 316.9,
+   "pieces": [
+    [
+     "sock P1-B2",
+     [
+      102.6112,
+      -113.2492,
+      91.4759
+     ]
+    ],
+    [
+     "sock P1-B2:mouth",
+     [
+      -139.0765,
+      -42.0012,
+      149.1976
+     ]
+    ],
+    [
+     "sock P1-B2:floor",
+     [
+      139.0765,
+      42.0012,
+      -149.1976
+     ]
+    ],
+    [
+     "sock P1-CKD+",
+     [
+      -42.7126,
+      51.4445,
+      11.4588
+     ]
+    ],
+    [
+     "sock P1-CKD+:mouth",
+     [
+      -2.8706,
+      -4.3105,
+      10.5504
+     ]
+    ],
+    [
+     "sock P1-CKD+:floor",
+     [
+      2.8706,
+      4.3105,
+      -10.5504
+     ]
+    ],
+    [
+     "held motor plate 2",
+     [
+      0.0,
+      27.6032,
+      -75.8391
+     ]
+    ]
+   ],
+   "accel": [
+    0.0,
+    33.0295,
+    -90.7477
+   ]
+  },
+  {
+   "name": "landing flat on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4: 93.0 cm (spring capacity: velcro pack: up the two strap )",
+   "cls": "crash",
+   "support": "default",
+   "score": 311.0,
+   "pieces": [
+    [
+     "sock P1-B2",
+     [
+      106.2842,
+      -107.1837,
+      94.6257
+     ]
+    ],
+    [
+     "sock P1-B2:mouth",
+     [
+      -97.9421,
+      18.2573,
+      172.581
+     ]
+    ],
+    [
+     "sock P1-B2:floor",
+     [
+      97.9421,
+      -18.2573,
+      -172.581
+     ]
+    ],
+    [
+     "sock P1-CKD+",
+     [
+      -52.6289,
+      66.0074,
+      14.4005
+     ]
+    ],
+    [
+     "sock P1-CKD+:mouth",
+     [
+      0.6285,
+      -1.9886,
+      12.6164
+     ]
+    ],
+    [
+     "sock P1-CKD+:floor",
+     [
+      -0.6285,
+      1.9886,
+      -12.6164
+     ]
+    ],
+    [
+     "held motor plate 2",
+     [
+      0.0,
+      0.0,
+      -80.7063
+     ]
+    ]
+   ],
+   "accel": [
+    0.0,
+    0.0,
+    -96.5717
+   ]
+  },
+  {
+   "name": "landing tilt20 az0 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4: 72.5 cm (moment_i: HL+-B0)",
+   "cls": "crash",
+   "support": "default",
+   "score": 303.5,
+   "pieces": [
+    [
+     "sock P1-B2",
+     [
+      -72.5785,
+      62.2526,
+      -27.3135
+     ]
+    ],
+    [
+     "sock P1-B2:mouth",
+     [
+      -87.8117,
+      19.7227,
+      159.4638
+     ]
+    ],
+    [
+     "sock P1-B2:floor",
+     [
+      87.8117,
+      -19.7227,
+      -159.4638
+     ]
+    ],
+    [
+     "sock P1-CKD+",
+     [
+      -96.6242,
+      124.7381,
+      25.7287
+     ]
+    ],
+    [
+     "sock P1-CKD+:mouth",
+     [
+      2.6297,
+      -0.2453,
+      11.684
+     ]
+    ],
+    [
+     "sock P1-CKD+:floor",
+     [
+      -2.6297,
+      0.2453,
+      -11.684
+     ]
+    ],
+    [
+     "held motor plate 2",
+     [
+      17.8878,
+      0.0,
+      -49.1462
+     ]
+    ]
+   ],
+   "accel": [
+    21.4042,
+    0.0,
+    -58.8075
+   ]
+  },
+  {
+   "name": "landing tilt20 az225 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4: 114.8 cm (spring capacity: velcro pack: up the two st",
+   "cls": "crash",
+   "support": "default",
+   "score": 285.8,
+   "pieces": [
+    [
+     "sock P1-B2",
+     [
+      114.9857,
+      -100.3532,
+      91.337
+     ]
+    ],
+    [
+     "sock P1-B2:mouth",
+     [
+      -7.5749,
+      88.0942,
+      135.6829
+     ]
+    ],
+    [
+     "sock P1-B2:floor",
+     [
+      7.5749,
+      -88.0942,
+      -135.6829
+     ]
+    ],
+    [
+     "sock P1-CKD+",
+     [
+      -52.8663,
+      69.105,
+      14.5657
+     ]
+    ],
+    [
+     "sock P1-CKD+:mouth",
+     [
+      5.0808,
+      1.9323,
+      10.3263
+     ]
+    ],
+    [
+     "sock P1-CKD+:floor",
+     [
+      -5.0808,
+      -1.9323,
+      -10.3263
+     ]
+    ],
+    [
+     "held motor plate 2",
+     [
+      -19.5184,
+      -19.5184,
+      -75.8391
+     ]
+    ]
+   ],
+   "accel": [
+    -23.3554,
+    -23.3554,
+    -90.7477
+   ]
+  },
+  {
+   "name": "landing one foot XB1 tilt 30: 40.5 cm (moment_j: B1-CS+)",
+   "cls": "crash",
+   "support": "default",
+   "score": 214.6,
+   "pieces": [
+    [
+     "sock P1-B2",
+     [
+      111.3298,
+      -112.8366,
+      79.0537
+     ]
+    ],
+    [
+     "sock P1-B2:mouth",
+     [
+      -39.3061,
+      -35.6158,
+      8.6546
+     ]
+    ],
+    [
+     "sock P1-B2:floor",
+     [
+      39.3061,
+      35.6158,
+      -8.6546
+     ]
+    ],
+    [
+     "sock P1-CKD+",
+     [
+      18.9302,
+      -28.3527,
+      -5.2434
+     ]
+    ],
+    [
+     "sock P1-CKD+:mouth",
+     [
+      -5.6341,
+      -4.4967,
+      0.5318
+     ]
+    ],
+    [
+     "sock P1-CKD+:floor",
+     [
+      5.6341,
+      4.4967,
+      -0.5318
+     ]
+    ],
+    [
+     "held motor plate 2",
+     [
+      0.0306,
+      14.5329,
+      -25.1718
+     ]
+    ]
+   ],
+   "accel": [
+    0.0366,
+    17.3898,
+    -30.1201
+   ]
+  },
+  {
+   "name": "corner hit 35 g on XB2 alone, dir (-0.69 +0.68 -0.25)",
+   "cls": "crash",
+   "support": "default",
+   "score": 847.6,
+   "pieces": [
+    [
+     "sock P1-B2",
+     [
+      357.5337,
+      -351.6595,
+      241.8438
+     ]
+    ],
+    [
+     "sock P1-B2:mouth",
+     [
+      -77.3248,
+      -93.7705,
+      -16.43
+     ]
+    ],
+    [
+     "sock P1-B2:floor",
+     [
+      77.3248,
+      93.7705,
+      16.43
+     ]
+    ],
+    [
+     "sock P1-CKD+",
+     [
+      198.5298,
+      -262.1258,
+      -51.3143
+     ]
+    ],
+    [
+     "sock P1-CKD+:mouth",
+     [
+      -9.4097,
+      -6.99,
+      -1.7595
+     ]
+    ],
+    [
+     "sock P1-CKD+:floor",
+     [
+      9.4097,
+      6.99,
+      1.7595
+     ]
+    ],
+    [
+     "held motor plate 2",
+     [
+      -20.2722,
+      19.7966,
+      -7.2592
+     ]
+    ]
+   ],
+   "accel": [
+    -24.2573,
+    23.6882,
+    -8.6862
+   ]
+  },
+  {
+   "name": "corner hit 35 g on XB0 alone, dir (+0.64 +0.72 -0.26)",
+   "cls": "crash",
+   "support": "default",
+   "score": 364.0,
+   "pieces": [
+    [
+     "sock P1-B2",
+     [
+      -142.0744,
+      131.2511,
+      -92.3895
+     ]
+    ],
+    [
+     "sock P1-B2:mouth",
+     [
+      -18.1783,
+      -9.9808,
+      13.1631
+     ]
+    ],
+    [
+     "sock P1-B2:floor",
+     [
+      18.1783,
+      9.9808,
+      -13.1631
+     ]
+    ],
+    [
+     "sock P1-CKD+",
+     [
+      -92.0001,
+      117.2005,
+      23.2643
+     ]
+    ],
+    [
+     "sock P1-CKD+:mouth",
+     [
+      -0.8855,
+      -0.8691,
+      0.9102
+     ]
+    ],
+    [
+     "sock P1-CKD+:floor",
+     [
+      0.8855,
+      0.8691,
+      -0.9102
+     ]
+    ],
+    [
+     "held motor plate 2",
+     [
+      18.6848,
+      21.1602,
+      -7.6605
+     ]
+    ]
+   ],
+   "accel": [
+    22.3579,
+    25.3199,
+    -9.1664
+   ]
+  },
+  {
+   "name": "corner hit 35 g on XB4 alone, dir (-0.69 -0.68 -0.25)",
+   "cls": "crash",
+   "support": "default",
+   "score": 300.3,
+   "pieces": [
+    [
+     "sock P1-B2",
+     [
+      -95.638,
+      103.0814,
+      -67.8277
+     ]
+    ],
+    [
+     "sock P1-B2:mouth",
+     [
+      70.4957,
+      77.6155,
+      3.867
+     ]
+    ],
+    [
+     "sock P1-B2:floor",
+     [
+      -70.4957,
+      -77.6155,
+      -3.867
+     ]
+    ],
+    [
+     "sock P1-CKD+",
+     [
+      -71.1896,
+      97.5958,
+      18.8487
+     ]
+    ],
+    [
+     "sock P1-CKD+:mouth",
+     [
+      7.7658,
+      5.9108,
+      0.7295
+     ]
+    ],
+    [
+     "sock P1-CKD+:floor",
+     [
+      -7.7658,
+      -5.9108,
+      -0.7295
+     ]
+    ],
+    [
+     "held motor plate 2",
+     [
+      -20.2523,
+      -19.8195,
+      -7.252
+     ]
+    ]
+   ],
+   "accel": [
+    -24.2335,
+    -23.7157,
+    -8.6777
+   ]
+  },
+  {
+   "name": "crash 35 g dir (+0.00 +0.00 +1.00) on XT0-XT7-XT4-XT3-XT2-XT5-XT6-XT1",
+   "cls": "crash",
+   "support": "default",
+   "score": 207.6,
+   "pieces": [
+    [
+     "sock P1-B2",
+     [
+      -112.926,
+      111.8822,
+      -78.4014
+     ]
+    ],
+    [
+     "sock P1-B2:mouth",
+     [
+      33.7313,
+      28.853,
+      -9.8423
+     ]
+    ],
+    [
+     "sock P1-B2:floor",
+     [
+      -33.7313,
+      -28.853,
+      9.8423
+     ]
+    ],
+    [
+     "sock P1-CKD+",
+     [
+      -3.7658,
+      7.2569,
+      1.2138
+     ]
+    ],
+    [
+     "sock P1-CKD+:mouth",
+     [
+      2.8867,
+      2.3515,
+      -0.5144
+     ]
+    ],
+    [
+     "sock P1-CKD+:floor",
+     [
+      -2.8867,
+      -2.3515,
+      0.5144
+     ]
+    ],
+    [
+     "held motor plate 2",
+     [
+      0.0,
+      0.0,
+      29.25
+     ]
+    ]
+   ],
+   "accel": [
+    0.0,
+    0.0,
+    35.0
+   ]
+  },
+  {
+   "name": "max thrust 13.0 N on the motor plate",
+   "cls": "flight",
+   "support": "default",
+   "score": 0,
+   "pieces": [
+    [
+     "held motor plate 2",
+     [
+      0.0,
+      0.0,
+      13.0
+     ]
+    ]
+   ],
+   "accel": null
+  }
+ ],
+ "notes": [
+  "held motor plate 2: 1559 mm3 skin, 85.19 g",
+  "4 screws: head room and driver path kept out; 4 bosses drawn with their holes as built",
+  "room: + every drawn body grown 8.0 mm (body room), chunks grown 3.0",
+  "support: sock P1-CA1 (the largest interface load over the cases)"
+ ],
+ "bumper": null,
+ "drawn_mm3": 7168.1,
+ "env_mm3": 89594.5,
+ "orig_mm3": 11985.9,
+ "h": 2.1
+}

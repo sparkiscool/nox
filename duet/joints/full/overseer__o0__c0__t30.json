@@ -1,0 +1,628 @@
+{
+ "drone": "overseer",
+ "geom": "o0",
+ "probe": "c0",
+ "caps_over": null,
+ "tilt30": true,
+ "mass_g": 2346.9,
+ "worst_mps": 1.84,
+ "dm_g": 0.0,
+ "cg": [
+  0.15,
+  0.25,
+  -58.42
+ ],
+ "worst_cm": 17.2,
+ "worst_case": "tilt20 az135 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4",
+ "worst_check": "pullout_i",
+ "worst_where": "B7-B0",
+ "qs_worst_cm": 18.7,
+ "qs_case": "tilt30 az0 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4",
+ "cases": [
+  {
+   "case": "tilt20 az0 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4",
+   "kind": "tilt20",
+   "h_cm": 43.6,
+   "check": "spring capacity",
+   "where": "velcro pack: up the two strap bars' feet, sideways the guides (E about 300 N each off the wall's end), forward the claws' returns (about 600 N each), back the bonded rear stop (two posts, about 260 N each), down the two straps (about 400 N each: 2 legs x 200 N, 20 x 100 mm of hook-and-loop overlap). The model takes 450 N, under the rear stop's pair, the weakest, as the capacity in every direction (conservative)",
+   "h_qs": 81.8,
+   "runs": [
+    [
+     19.5,
+     0.661,
+     "spring capacity",
+     "velcro pack: up the two strap bars' feet, sideways the guides (E about 300 N each off the wall's end), forward the claws' returns (about 600 N each), back the bonded rear stop (two posts, about 260 N each), down the two straps (about 400 N each: 2 legs x 200 N, 20 x 100 mm of hook-and-loop overlap). The model takes 450 N, under the rear stop's pair, the weakest, as the capacity in every direction (conservative)"
+    ],
+    [
+     44.6,
+     1.011,
+     "spring capacity",
+     "velcro pack: up the two strap bars' feet, sideways the guides (E about 300 N each off the wall's end), forward the claws' returns (about 600 N each), back the bonded rear stop (two posts, about 260 N each), down the two straps (about 400 N each: 2 legs x 200 N, 20 x 100 mm of hook-and-loop overlap). The model takes 450 N, under the rear stop's pair, the weakest, as the capacity in every direction (conservative)"
+    ]
+   ]
+  },
+  {
+   "case": "tilt30 az0 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4",
+   "kind": "tilt30",
+   "h_cm": 47.7,
+   "check": "pullout_i",
+   "where": "T3-RB",
+   "h_qs": 18.7,
+   "runs": [
+    [
+     21.0,
+     0.544,
+     "spring capacity",
+     "velcro pack: up the two strap bars' feet, sideways the guides (E about 300 N each off the wall's end), forward the claws' returns (about 600 N each), back the bonded rear stop (two posts, about 260 N each), down the two straps (about 400 N each: 2 legs x 200 N, 20 x 100 mm of hook-and-loop overlap). The model takes 450 N, under the rear stop's pair, the weakest, as the capacity in every direction (conservative)"
+    ],
+    [
+     58.8,
+     1.24,
+     "pullout_j",
+     "RB-T4"
+    ],
+    [
+     43.6,
+     0.935,
+     "pullout_i",
+     "T3-RB"
+    ],
+    [
+     46.7,
+     0.976,
+     "pullout_i",
+     "T3-RB"
+    ]
+   ]
+  },
+  {
+   "case": "corner hit 35 g on XB7 alone, dir (+0.93 -0.00 -0.37)",
+   "kind": "corner",
+   "h_cm": 28.5,
+   "check": "pullout_i",
+   "where": "T7-T0",
+   "h_qs": 44.0,
+   "runs": [
+    [
+     23.2,
+     0.914,
+     "pullout_i",
+     "T7-T0"
+    ],
+    [
+     27.8,
+     0.989,
+     "pullout_i",
+     "T7-T0"
+    ]
+   ]
+  },
+  {
+   "case": "tilt20 az135 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4",
+   "kind": "tilt20",
+   "h_cm": 17.2,
+   "check": "pullout_i",
+   "where": "B7-B0",
+   "h_qs": 82.3,
+   "from_confirm": true,
+   "runs": [
+    [
+     11.5,
+     0.48,
+     "pullout_i",
+     "B7-B0"
+    ],
+    [
+     32.3,
+     1.66,
+     "pullout_i",
+     "B7-B0"
+    ],
+    [
+     19.4,
+     1.15,
+     "pullout_i",
+     "B7-B0"
+    ],
+    [
+     16.2,
+     0.93,
+     "pullout_i",
+     "B7-B0"
+    ]
+   ]
+  },
+  {
+   "case": "tilt20 az225 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4",
+   "kind": "tilt20",
+   "h_cm": 17.5,
+   "check": "pullout_j",
+   "where": "B6-B7",
+   "h_qs": 36.4,
+   "from_confirm": true,
+   "runs": [
+    [
+     11.7,
+     0.48,
+     "pullout_j",
+     "B6-B7"
+    ],
+    [
+     32.7,
+     1.651,
+     "pullout_j",
+     "B6-B7"
+    ],
+    [
+     19.7,
+     1.15,
+     "pullout_j",
+     "B6-B7"
+    ],
+    [
+     16.4,
+     0.922,
+     "pullout_j",
+     "B6-B7"
+    ]
+   ]
+  },
+  {
+   "case": "tilt30 az225 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4",
+   "kind": "tilt30",
+   "h_cm": 19.6,
+   "check": "pullout_j",
+   "where": "B6-B7",
+   "h_qs": 25.5,
+   "from_confirm": true,
+   "runs": [
+    [
+     13.3,
+     0.454,
+     "pullout_j",
+     "B6-B7"
+    ],
+    [
+     37.2,
+     1.604,
+     "pullout_j",
+     "B6-B7"
+    ],
+    [
+     23.2,
+     1.275,
+     "pullout_j",
+     "B6-B7"
+    ],
+    [
+     13.9,
+     0.501,
+     "pullout_j",
+     "B6-B7"
+    ]
+   ]
+  }
+ ],
+ "screen": [
+  {
+   "case": "tilt30 az0 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4",
+   "kind": "tilt30",
+   "h_qs": 18.7,
+   "check": "pullout_i",
+   "where": "NA-B6",
+   "u_screen": 0.6170841054774932,
+   "screen_check": "spring capacity",
+   "screen_where": "velcro pack: up the two strap bars' feet, sideways the guides (E about 300 N each off the wall's end), forward the claws' returns (about 600 N each), back the bonded rear stop (two posts, about 260 N each), down the two straps (about 400 N each: 2 legs x 200 N, 20 x 100 mm of hook-and-loop overlap). The model takes 450 N, under the rear stop's pair, the weakest, as the capacity in every direction (conservative)"
+  },
+  {
+   "case": "tilt30 az225 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4",
+   "kind": "tilt30",
+   "h_qs": 25.5,
+   "check": "pullout_i",
+   "where": "B7-B0",
+   "u_screen": 0.49095801764545616,
+   "screen_check": "pullout_j",
+   "screen_where": "B6-B7"
+  },
+  {
+   "case": "tilt20 az225 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4",
+   "kind": "tilt20",
+   "h_qs": 36.4,
+   "check": "pullout_i",
+   "where": "B7-B0",
+   "u_screen": 0.45815247928166825,
+   "screen_check": "pullout_j",
+   "screen_where": "B6-B7"
+  },
+  {
+   "case": "tilt30 az180 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4",
+   "kind": "tilt30",
+   "h_qs": 40.2,
+   "check": "pullout_i",
+   "where": "B7-B0",
+   "u_screen": 0.5139917528318713,
+   "screen_check": "spring capacity",
+   "screen_where": "velcro pack: up the two strap bars' feet, sideways the guides (E about 300 N each off the wall's end), forward the claws' returns (about 600 N each), back the bonded rear stop (two posts, about 260 N each), down the two straps (about 400 N each: 2 legs x 200 N, 20 x 100 mm of hook-and-loop overlap). The model takes 450 N, under the rear stop's pair, the weakest, as the capacity in every direction (conservative)"
+  },
+  {
+   "case": "corner hit 35 g on XB7 alone, dir (+0.93 -0.00 -0.37)",
+   "kind": "corner",
+   "h_qs": 44.0,
+   "check": "pullout_j",
+   "where": "HL+-P0",
+   "u_screen": 0.5866017824495927,
+   "screen_check": "pullout_i",
+   "screen_where": "T7-T0"
+  },
+  {
+   "case": "one foot XB1 tilt 30",
+   "kind": "one foot 30",
+   "h_qs": 47.5,
+   "check": "moment_j",
+   "where": "B1-CS+",
+   "u_screen": 0.5540212867206155,
+   "screen_check": "pullout_j",
+   "screen_where": "B6-B7"
+  },
+  {
+   "case": "one foot XB5 tilt 30",
+   "kind": "one foot 30",
+   "h_qs": 47.6,
+   "check": "moment_j",
+   "where": "B5-CS-",
+   "u_screen": 0.5569612615775084,
+   "screen_check": "pullout_i",
+   "screen_where": "B7-B0"
+  },
+  {
+   "case": "one foot XB3 tilt 30",
+   "kind": "one foot 30",
+   "h_qs": 49.7,
+   "check": "spring capacity",
+   "where": "velcro pack: up the two strap bars' feet, sideways the guides (E about 300 N each off the wall's end), forward the claws' returns (about 600 N each), back the bonded rear stop (two posts, about 260 N each), down the two straps (about 400 N each: 2 legs x 200 N, 20 x 100 mm of hook-and-loop overlap). The model takes 450 N, under the rear stop's pair, the weakest, as the capacity in every direction (conservative)",
+   "u_screen": 0.5117851248520316,
+   "screen_check": "spring capacity",
+   "screen_where": "velcro pack: up the two strap bars' feet, sideways the guides (E about 300 N each off the wall's end), forward the claws' returns (about 600 N each), back the bonded rear stop (two posts, about 260 N each), down the two straps (about 400 N each: 2 legs x 200 N, 20 x 100 mm of hook-and-loop overlap). The model takes 450 N, under the rear stop's pair, the weakest, as the capacity in every direction (conservative)"
+  },
+  {
+   "case": "tilt20 az180 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4",
+   "kind": "tilt20",
+   "h_qs": 50.2,
+   "check": "pullout_i",
+   "where": "B7-B0",
+   "u_screen": 0.5374505275746652,
+   "screen_check": "spring capacity",
+   "screen_where": "velcro pack: up the two strap bars' feet, sideways the guides (E about 300 N each off the wall's end), forward the claws' returns (about 600 N each), back the bonded rear stop (two posts, about 260 N each), down the two straps (about 400 N each: 2 legs x 200 N, 20 x 100 mm of hook-and-loop overlap). The model takes 450 N, under the rear stop's pair, the weakest, as the capacity in every direction (conservative)"
+  },
+  {
+   "case": "tilt30 az270 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4",
+   "kind": "tilt30",
+   "h_qs": 54.2,
+   "check": "pullout_i",
+   "where": "B7-B0",
+   "u_screen": 0.5650567770235616,
+   "screen_check": "pullout_i",
+   "screen_where": "B7-B0"
+  },
+  {
+   "case": "one foot XB7 tilt 30",
+   "kind": "one foot 30",
+   "h_qs": 55.4,
+   "check": "pullout_j",
+   "where": "HL+-P0",
+   "u_screen": 0.5638906618560249,
+   "screen_check": "spring capacity",
+   "screen_where": "velcro pack: up the two strap bars' feet, sideways the guides (E about 300 N each off the wall's end), forward the claws' returns (about 600 N each), back the bonded rear stop (two posts, about 260 N each), down the two straps (about 400 N each: 2 legs x 200 N, 20 x 100 mm of hook-and-loop overlap). The model takes 450 N, under the rear stop's pair, the weakest, as the capacity in every direction (conservative)"
+  },
+  {
+   "case": "tilt30 az45 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4",
+   "kind": "tilt30",
+   "h_qs": 56.0,
+   "check": "moment_i",
+   "where": "HL+-B0",
+   "u_screen": 0.45692873687690133,
+   "screen_check": "pullout_j",
+   "screen_where": "CMB-T4"
+  },
+  {
+   "case": "tilt30 az135 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4",
+   "kind": "tilt30",
+   "h_qs": 59.5,
+   "check": "pullout_j",
+   "where": "KM+-CA1",
+   "u_screen": 0.497463706443812,
+   "screen_check": "pullout_i",
+   "screen_where": "B7-B0"
+  },
+  {
+   "case": "tilt20 az270 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4",
+   "kind": "tilt20",
+   "h_qs": 71.7,
+   "check": "pullout_i",
+   "where": "B7-B0",
+   "u_screen": 0.5720911206099123,
+   "screen_check": "pullout_i",
+   "screen_where": "P1-CKD+"
+  },
+  {
+   "case": "tilt30 az90 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4",
+   "kind": "tilt30",
+   "h_qs": 76.9,
+   "check": "pullout_j",
+   "where": "KF+-CKB+",
+   "u_screen": 0.5620579980362543,
+   "screen_check": "pullout_j",
+   "screen_where": "B6-B7"
+  },
+  {
+   "case": "one foot XB0 tilt 30",
+   "kind": "one foot 30",
+   "h_qs": 77.1,
+   "check": "moment_i",
+   "where": "HL+-B0",
+   "u_screen": 0.5507810313048667,
+   "screen_check": "spring capacity",
+   "screen_where": "velcro pack: up the two strap bars' feet, sideways the guides (E about 300 N each off the wall's end), forward the claws' returns (about 600 N each), back the bonded rear stop (two posts, about 260 N each), down the two straps (about 400 N each: 2 legs x 200 N, 20 x 100 mm of hook-and-loop overlap). The model takes 450 N, under the rear stop's pair, the weakest, as the capacity in every direction (conservative)"
+  },
+  {
+   "case": "tilt20 az0 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4",
+   "kind": "tilt20",
+   "h_qs": 81.8,
+   "check": "moment_i",
+   "where": "HL+-B0",
+   "u_screen": 0.6409248523011377,
+   "screen_check": "spring capacity",
+   "screen_where": "velcro pack: up the two strap bars' feet, sideways the guides (E about 300 N each off the wall's end), forward the claws' returns (about 600 N each), back the bonded rear stop (two posts, about 260 N each), down the two straps (about 400 N each: 2 legs x 200 N, 20 x 100 mm of hook-and-loop overlap). The model takes 450 N, under the rear stop's pair, the weakest, as the capacity in every direction (conservative)"
+  },
+  {
+   "case": "tilt20 az135 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4",
+   "kind": "tilt20",
+   "h_qs": 82.3,
+   "check": "pullout_j",
+   "where": "KM+-CA1",
+   "u_screen": 0.467708365422093,
+   "screen_check": "pullout_i",
+   "screen_where": "B7-B0"
+  },
+  {
+   "case": "one foot XB6 tilt 30",
+   "kind": "one foot 30",
+   "h_qs": 87.5,
+   "check": "moment_i",
+   "where": "HL--B6",
+   "u_screen": 0.5504237279119678,
+   "screen_check": "spring capacity",
+   "screen_where": "velcro pack: up the two strap bars' feet, sideways the guides (E about 300 N each off the wall's end), forward the claws' returns (about 600 N each), back the bonded rear stop (two posts, about 260 N each), down the two straps (about 400 N each: 2 legs x 200 N, 20 x 100 mm of hook-and-loop overlap). The model takes 450 N, under the rear stop's pair, the weakest, as the capacity in every direction (conservative)"
+  },
+  {
+   "case": "tilt20 az90 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4",
+   "kind": "tilt20",
+   "h_qs": 88.3,
+   "check": "pullout_j",
+   "where": "KF+-CKB+",
+   "u_screen": 0.5559235290721902,
+   "screen_check": "pullout_i",
+   "screen_where": "P2-CKD-"
+  },
+  {
+   "case": "tilt20 az45 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4",
+   "kind": "tilt20",
+   "h_qs": 89.3,
+   "check": "moment_i",
+   "where": "HL+-B0",
+   "u_screen": 0.5617853541182567,
+   "screen_check": "spring capacity",
+   "screen_where": "velcro pack: up the two strap bars' feet, sideways the guides (E about 300 N each off the wall's end), forward the claws' returns (about 600 N each), back the bonded rear stop (two posts, about 260 N each), down the two straps (about 400 N each: 2 legs x 200 N, 20 x 100 mm of hook-and-loop overlap). The model takes 450 N, under the rear stop's pair, the weakest, as the capacity in every direction (conservative)"
+  },
+  {
+   "case": "tilt20 az315 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4",
+   "kind": "tilt20",
+   "h_qs": 92.8,
+   "check": "pullout_j",
+   "where": "KM--CA2",
+   "u_screen": 0.562260035864935,
+   "screen_check": "spring capacity",
+   "screen_where": "velcro pack: up the two strap bars' feet, sideways the guides (E about 300 N each off the wall's end), forward the claws' returns (about 600 N each), back the bonded rear stop (two posts, about 260 N each), down the two straps (about 400 N each: 2 legs x 200 N, 20 x 100 mm of hook-and-loop overlap). The model takes 450 N, under the rear stop's pair, the weakest, as the capacity in every direction (conservative)"
+  },
+  {
+   "case": "flat on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4",
+   "kind": "flat",
+   "h_qs": 93.2,
+   "check": "spring capacity",
+   "where": "velcro pack: up the two strap bars' feet, sideways the guides (E about 300 N each off the wall's end), forward the claws' returns (about 600 N each), back the bonded rear stop (two posts, about 260 N each), down the two straps (about 400 N each: 2 legs x 200 N, 20 x 100 mm of hook-and-loop overlap). The model takes 450 N, under the rear stop's pair, the weakest, as the capacity in every direction (conservative)",
+   "u_screen": 0.5806933875249278,
+   "screen_check": "spring capacity",
+   "screen_where": "velcro pack: up the two strap bars' feet, sideways the guides (E about 300 N each off the wall's end), forward the claws' returns (about 600 N each), back the bonded rear stop (two posts, about 260 N each), down the two straps (about 400 N each: 2 legs x 200 N, 20 x 100 mm of hook-and-loop overlap). The model takes 450 N, under the rear stop's pair, the weakest, as the capacity in every direction (conservative)"
+  },
+  {
+   "case": "tilt30 az315 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4",
+   "kind": "tilt30",
+   "h_qs": 111.9,
+   "check": "moment_i",
+   "where": "HL+-B0",
+   "u_screen": 0.45235342092355585,
+   "screen_check": "pullout_j",
+   "screen_where": "CMB-T3"
+  },
+  {
+   "case": "one foot XB2 tilt 30",
+   "kind": "one foot 30",
+   "h_qs": 123.4,
+   "check": "moment_i",
+   "where": "B2-B3",
+   "u_screen": 0.4557515139637463,
+   "screen_check": "pullout_i",
+   "screen_where": "B7-B0"
+  },
+  {
+   "case": "one foot XB4 tilt 30",
+   "kind": "one foot 30",
+   "h_qs": 123.4,
+   "check": "moment_j",
+   "where": "B3-B4",
+   "u_screen": 0.45858623220960465,
+   "screen_check": "pullout_j",
+   "screen_where": "B6-B7"
+  }
+ ],
+ "confirm": [
+  [
+   "tilt30 az0 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4",
+   0.63,
+   "spring capacity",
+   "velcro pack: up the two strap bars' feet, sideways the guides (E about 300 N each off the wall's end), forward the claws' returns (about 600 N each), back the bonded rear stop (two posts, about 260 N each), down the two straps (about 400 N each: 2 legs x 200 N, 20 x 100 mm of hook-and-loop overlap). The model takes 450 N, under the rear stop's pair, the weakest, as the capacity in every direction (conservative)"
+  ],
+  [
+   "tilt30 az225 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4",
+   1.464,
+   "pullout_j",
+   "B6-B7"
+  ],
+  [
+   "tilt20 az225 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4",
+   1.563,
+   "pullout_j",
+   "B6-B7"
+  ],
+  [
+   "tilt30 az180 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4",
+   0.729,
+   "spring capacity",
+   "velcro pack: up the two strap bars' feet, sideways the guides (E about 300 N each off the wall's end), forward the claws' returns (about 600 N each), back the bonded rear stop (two posts, about 260 N each), down the two straps (about 400 N each: 2 legs x 200 N, 20 x 100 mm of hook-and-loop overlap). The model takes 450 N, under the rear stop's pair, the weakest, as the capacity in every direction (conservative)"
+  ],
+  [
+   "corner hit 35 g on XB7 alone, dir (+0.93 -0.00 -0.37)",
+   1.0,
+   "pullout_i",
+   "T7-T0"
+  ],
+  [
+   "one foot XB1 tilt 30",
+   0.882,
+   "moment_i",
+   "B1-CS+"
+  ],
+  [
+   "one foot XB5 tilt 30",
+   0.876,
+   "moment_i",
+   "B5-CS-"
+  ],
+  [
+   "one foot XB3 tilt 30",
+   0.729,
+   "spring capacity",
+   "velcro pack: up the two strap bars' feet, sideways the guides (E about 300 N each off the wall's end), forward the claws' returns (about 600 N each), back the bonded rear stop (two posts, about 260 N each), down the two straps (about 400 N each: 2 legs x 200 N, 20 x 100 mm of hook-and-loop overlap). The model takes 450 N, under the rear stop's pair, the weakest, as the capacity in every direction (conservative)"
+  ],
+  [
+   "tilt20 az180 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4",
+   0.517,
+   "spring capacity",
+   "velcro pack: up the two strap bars' feet, sideways the guides (E about 300 N each off the wall's end), forward the claws' returns (about 600 N each), back the bonded rear stop (two posts, about 260 N each), down the two straps (about 400 N each: 2 legs x 200 N, 20 x 100 mm of hook-and-loop overlap). The model takes 450 N, under the rear stop's pair, the weakest, as the capacity in every direction (conservative)"
+  ],
+  [
+   "tilt30 az270 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4",
+   0.876,
+   "moment_i",
+   "B5-CS-"
+  ],
+  [
+   "one foot XB7 tilt 30",
+   0.653,
+   "spring capacity",
+   "velcro pack: up the two strap bars' feet, sideways the guides (E about 300 N each off the wall's end), forward the claws' returns (about 600 N each), back the bonded rear stop (two posts, about 260 N each), down the two straps (about 400 N each: 2 legs x 200 N, 20 x 100 mm of hook-and-loop overlap). The model takes 450 N, under the rear stop's pair, the weakest, as the capacity in every direction (conservative)"
+  ],
+  [
+   "tilt30 az45 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4",
+   0.532,
+   "pullout_i",
+   "NA-B0"
+  ],
+  [
+   "tilt30 az135 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4",
+   1.461,
+   "pullout_i",
+   "B7-B0"
+  ],
+  [
+   "tilt20 az270 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4",
+   0.698,
+   "pullout_i",
+   "B7-B0"
+  ],
+  [
+   "tilt30 az90 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4",
+   0.882,
+   "moment_i",
+   "B1-CS+"
+  ],
+  [
+   "one foot XB0 tilt 30",
+   0.572,
+   "pullout_i",
+   "NA-B0"
+  ],
+  [
+   "tilt20 az0 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4",
+   0.684,
+   "spring capacity",
+   "velcro pack: up the two strap bars' feet, sideways the guides (E about 300 N each off the wall's end), forward the claws' returns (about 600 N each), back the bonded rear stop (two posts, about 260 N each), down the two straps (about 400 N each: 2 legs x 200 N, 20 x 100 mm of hook-and-loop overlap). The model takes 450 N, under the rear stop's pair, the weakest, as the capacity in every direction (conservative)"
+  ],
+  [
+   "tilt20 az135 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4",
+   1.571,
+   "pullout_i",
+   "B7-B0"
+  ],
+  [
+   "one foot XB6 tilt 30",
+   0.594,
+   "pullout_i",
+   "NA-B6"
+  ],
+  [
+   "tilt20 az90 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4",
+   0.683,
+   "pullout_j",
+   "B6-B7"
+  ],
+  [
+   "tilt20 az45 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4",
+   0.575,
+   "pullout_i",
+   "NA-B0"
+  ],
+  [
+   "tilt20 az315 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4",
+   0.569,
+   "pullout_i",
+   "NA-B6"
+  ],
+  [
+   "flat on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4",
+   0.725,
+   "spring capacity",
+   "velcro pack: up the two strap bars' feet, sideways the guides (E about 300 N each off the wall's end), forward the claws' returns (about 600 N each), back the bonded rear stop (two posts, about 260 N each), down the two straps (about 400 N each: 2 legs x 200 N, 20 x 100 mm of hook-and-loop overlap). The model takes 450 N, under the rear stop's pair, the weakest, as the capacity in every direction (conservative)"
+  ],
+  [
+   "tilt30 az315 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4",
+   0.529,
+   "pullout_i",
+   "NA-B6"
+  ],
+  [
+   "one foot XB2 tilt 30",
+   1.463,
+   "pullout_i",
+   "B7-B0"
+  ],
+  [
+   "one foot XB4 tilt 30",
+   1.451,
+   "pullout_j",
+   "B6-B7"
+  ]
+ ],
+ "s": 2210,
+ "tag": "F (dm E)"
+}

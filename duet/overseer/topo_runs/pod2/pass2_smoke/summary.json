@@ -1,0 +1,55 @@
+{
+ "part": "pod2",
+ "name": "motor pod 2",
+ "pas": "pass2",
+ "tag": "",
+ "gen_scale": 1.0,
+ "smoke": true,
+ "h": 2.1,
+ "backend": "direct",
+ "caps": {
+  "min_stage": 2,
+  "max_stage": 2,
+  "hold_stage": 2
+ },
+ "time_limit_s": 7200,
+ "gen_cm3": 7.02,
+ "setup_hash": "28a4aac08472",
+ "fmm_path": "scipy_edt_fallback",
+ "factor": "splu (scipy; pypardiso not installed)",
+ "print_down_drone": [
+  0.0,
+  0.0,
+  -1.0
+ ],
+ "status": null,
+ "fail": null,
+ "engine_solid_ok": true,
+ "mass_drawn_g": 14.5,
+ "mass_engine_g": 19.28,
+ "worst_topo": 0.229,
+ "worst_topo_case": "landing tilt20 az45 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4: 79.1 cm (moment_i: HL+-B0)",
+ "worst_drawn": 0.484,
+ "worst_drawn_case": "corner hit 35 g on XB2 alone, dir (-0.69 +0.68 -0.25)",
+ "total_s": 544,
+ "peak_gb": 1.531816,
+ "peak_rss_gb": 1.45,
+ "iterations": 0,
+ "gate": {
+  "gate": {
+   "ok": true,
+   "line": "/home/user/nox/.claude/worktrees/agent-a48e6d52963615620/duet/overseer/topo_runs/pod2/pass2_smoke/pod2.stl PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [10643.6], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 4, 'ok': True}"
+  },
+  "wall2": {
+   "ok": false,
+   "line": "/home/user/nox/.claude/worktrees/agent-a48e6d52963615620/duet/overseer/topo_runs/pod2/pass2_smoke/pod2.stl FAIL {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [9897.1], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [{'kind': 'wall', 'thick_mm': 1.12, 'core_mm3': 4.66, 'at': [-154.5, 135.9, -47.1], 'span': [1.2, 0.9, 0.1]}, {'kind': 'wall', 'thick_mm': 1.12, 'core_mm3': 3.61, 'at': [-112.7, 130.9, -47.1], 'span': [1.2, 0.9, 0.1]}], 'acute_edges': 2, 'ok': False}"
+  }
+ },
+ "print_extent_mm": [
+  59.4,
+  66.2,
+  28.7
+ ],
+ "mass_topo_g": 18.96,
+ "accepted": false
+}

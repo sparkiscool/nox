@@ -1,0 +1,6124 @@
+{
+ "drone": "overseer",
+ "h_target_cm": 30.0,
+ "v_wall": 1.5,
+ "tag": "F",
+ "types": {
+  "tpu_sleeve": {
+   "label": "TPU 95A sleeve bushing printed into the socket (tube in shear along it, radial across)",
+   "ratio": 4.0,
+   "zeta": 0.07,
+   "rot_L2": 20.0,
+   "mass": {
+    "3": [
+     0.6,
+     0.9
+    ],
+    "6": [
+     1.5,
+     2.6
+    ]
+   },
+   "stroke": [
+    6.0,
+    3.0
+   ],
+   "src": "TPU 95A E 9.2 MPa (repo materials; Platek et al. 2020 Polymers 12:2120, 9.4 MPa); bonded bushing radial/axial 3 to 5 (E); TPU loss factor 0.1 to 0.2 (E)"
+  },
+  "tpu_flex": {
+   "label": "TPU 95A printed flexure spring (paired S beams round the socket, same rate along and across)",
+   "ratio": 1.0,
+   "zeta": 0.05,
+   "rot_L2": 30.0,
+   "mass": {
+    "3": [
+     0.8,
+     1.0
+    ],
+    "6": [
+     1.6,
+     2.6
+    ]
+   },
+   "stroke": [
+    6.0,
+    6.0
+   ],
+   "src": "printed TPU 95A flexible joints k 0.25 to 2.1 N/mm per beam, low damping (Rodriguez-Flores et al. 2025 PLOS ONE); TPU 95A E 9.2 MPa (repo)"
+  },
+  "flyability": {
+   "label": "high-loss TPE radial studs, Elios style (stiff in compression, 3x softer in shear and tension)",
+   "ratio": 0.3333333333333333,
+   "zeta": 0.5,
+   "rot_L2": 20.0,
+   "mass": {
+    "3": [
+     0.8,
+     1.0
+    ],
+    "6": [
+     1.8,
+     2.6
+    ]
+   },
+   "stroke": [
+    6.0,
+    6.0
+   ],
+   "src": "Flyability US 11,661,188 suspension (elastomer studs or radial beams, 80 to 200 % elongation); cage_and_crash.md rule 13 (damping ratio 0.4 to 0.6, shear and tension compliance 2 to 5x compression); Elios 3 spec 'thermoplastic elastomer suspensions'"
+  },
+  "sorbothane": {
+   "label": "Sorbothane 50 to 70 duro bushing (bought sheet, cut)",
+   "ratio": 0.3333333333333333,
+   "zeta": 0.25,
+   "rot_L2": 15.0,
+   "mass": {
+    "3": [
+     0.9,
+     1.2
+    ],
+    "6": [
+     2.2,
+     3.0
+    ]
+   },
+   "stroke": [
+    4.0,
+    2.5
+   ],
+   "src": "Sorbothane material data (30 to 70 Shore 00, dynamic strain < 40 % for > 1e6 cycles, 40 to 60 % for > 1000; tensile 107 to 191 psi); loss factor ~0.5 (E)"
+  },
+  "silicone": {
+   "label": "silicone rubber grommet (bought, M3 or M6 size)",
+   "ratio": 1.0,
+   "zeta": 0.15,
+   "rot_L2": 15.0,
+   "mass": {
+    "3": [
+     0.4,
+     1.0
+    ],
+    "6": [
+     0.7,
+     2.6
+    ]
+   },
+   "stroke": [
+    3.0,
+    3.0
+   ],
+   "src": "silicone loss factor 0.13 (filled) to 0.6 (NPTEL Module 3); grommet travel ~ its wall (E)"
+  },
+  "balls": {
+   "label": "silicone gimbal damper balls (bought, 1 per 3 mm joint, 2 per 6 mm joint)",
+   "ratio": 0.5,
+   "zeta": 0.15,
+   "rot_L2": 40.0,
+   "mass": {
+    "3": [
+     0.5,
+     1.2
+    ],
+    "6": [
+     1.0,
+     2.6
+    ]
+   },
+   "stroke": [
+    4.0,
+    4.0
+   ],
+   "src": "FlyingTech mini ball 65 g rating, 0.5 g; ShokiTech 120 to 180 g, 1.5 g (sellers' data, no rate published: k E)"
+  },
+  "shear": {
+   "label": "shear sandwich: elastomer pads sheared by motion along the member, compressed across",
+   "ratio": 6.0,
+   "zeta": 0.2,
+   "rot_L2": 25.0,
+   "mass": {
+    "3": [
+     1.0,
+     1.2
+    ],
+    "6": [
+     2.0,
+     3.0
+    ]
+   },
+   "stroke": [
+    6.0,
+    1.5
+   ],
+   "src": "compression/shear stiffness of a bonded pad 5 to 10 at shape factor ~1 (E)"
+  },
+  "wire": {
+   "label": "miniature helical wire rope isolator",
+   "ratio": 0.5,
+   "zeta": 0.12,
+   "rot_L2": 40.0,
+   "mass": {
+    "3": [
+     3.0,
+     1.5
+    ],
+    "6": [
+     5.0,
+     3.0
+    ]
+   },
+   "stroke": [
+    6.0,
+    6.0
+   ],
+   "src": "wire rope isolators: shear/roll 103 to 351, tension/compression 59 to 552 N/mm, energy dissipation 0.13 to 0.27 at 3 mm (Leblouba, Balaji, Muhammad 2022, Heliyon 8(10) e10944)"
+  }
+ },
+ "rigid_all": [
+  {
+   "case": "tilt20 az135 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4",
+   "u": 1.619,
+   "check": "pullout_i",
+   "where": "B7-B0",
+   "u100": 2.313,
+   "h_est_cm": 11.4,
+   "clr_min_mm": 14.18,
+   "iso": null
+  },
+  {
+   "case": "tilt20 az225 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4",
+   "u": 1.603,
+   "check": "pullout_j",
+   "where": "B6-B7",
+   "u100": 2.289,
+   "h_est_cm": 11.7,
+   "clr_min_mm": 14.18,
+   "iso": null
+  },
+  {
+   "case": "one foot XB2 tilt 30",
+   "u": 1.515,
+   "check": "pullout_i",
+   "where": "B7-B0",
+   "u100": 2.165,
+   "h_est_cm": 13.1,
+   "clr_min_mm": 14.05,
+   "iso": null
+  },
+  {
+   "case": "one foot XB4 tilt 30",
+   "u": 1.503,
+   "check": "pullout_j",
+   "where": "B6-B7",
+   "u100": 2.147,
+   "h_est_cm": 13.3,
+   "clr_min_mm": 14.05,
+   "iso": null
+  },
+  {
+   "case": "tilt30 az135 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4",
+   "u": 1.495,
+   "check": "pullout_i",
+   "where": "B7-B0",
+   "u100": 2.135,
+   "h_est_cm": 13.4,
+   "clr_min_mm": 14.08,
+   "iso": null
+  },
+  {
+   "case": "tilt30 az225 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4",
+   "u": 1.485,
+   "check": "pullout_j",
+   "where": "B6-B7",
+   "u100": 2.121,
+   "h_est_cm": 13.6,
+   "clr_min_mm": 14.06,
+   "iso": null
+  },
+  {
+   "case": "corner hit 35 g on XB7 alone, dir (+0.93 -0.00 -0.37)",
+   "u": 1.023,
+   "check": "pullout_i",
+   "where": "T7-T0",
+   "u100": 1.461,
+   "h_est_cm": 28.7,
+   "clr_min_mm": 13.66,
+   "iso": null
+  },
+  {
+   "case": "one foot XB1 tilt 30",
+   "u": 0.966,
+   "check": "moment_i",
+   "where": "B1-CS+",
+   "u100": 1.38,
+   "h_est_cm": 32.2,
+   "clr_min_mm": 14.18,
+   "iso": null
+  },
+  {
+   "case": "tilt30 az90 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4",
+   "u": 0.966,
+   "check": "moment_i",
+   "where": "B1-CS+",
+   "u100": 1.38,
+   "h_est_cm": 32.2,
+   "clr_min_mm": 14.19,
+   "iso": null
+  },
+  {
+   "case": "one foot XB5 tilt 30",
+   "u": 0.962,
+   "check": "moment_i",
+   "where": "B5-CS-",
+   "u100": 1.374,
+   "h_est_cm": 32.4,
+   "clr_min_mm": 14.18,
+   "iso": null
+  },
+  {
+   "case": "tilt30 az270 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4",
+   "u": 0.962,
+   "check": "moment_i",
+   "where": "B5-CS-",
+   "u100": 1.374,
+   "h_est_cm": 32.4,
+   "clr_min_mm": 14.17,
+   "iso": null
+  },
+  {
+   "case": "one foot XB3 tilt 30",
+   "u": 0.781,
+   "check": "spring capacity",
+   "where": "velcro pack: up the two strap bars' feet, sideways",
+   "u100": 0.781,
+   "h_est_cm": 49.2,
+   "clr_min_mm": 14.22,
+   "iso": null
+  },
+  {
+   "case": "tilt30 az180 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4",
+   "u": 0.781,
+   "check": "spring capacity",
+   "where": "velcro pack: up the two strap bars' feet, sideways",
+   "u100": 0.781,
+   "h_est_cm": 49.2,
+   "clr_min_mm": 14.22,
+   "iso": null
+  },
+  {
+   "case": "flat on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4",
+   "u": 0.732,
+   "check": "spring capacity",
+   "where": "velcro pack: up the two strap bars' feet, sideways",
+   "u100": 1.021,
+   "h_est_cm": 55.9,
+   "clr_min_mm": 14.17,
+   "iso": null
+  },
+  {
+   "case": "tilt20 az90 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4",
+   "u": 0.686,
+   "check": "pullout_j",
+   "where": "B6-B7",
+   "u100": 0.98,
+   "h_est_cm": 63.7,
+   "clr_min_mm": 14.17,
+   "iso": null
+  },
+  {
+   "case": "tilt20 az270 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4",
+   "u": 0.686,
+   "check": "pullout_i",
+   "where": "B7-B0",
+   "u100": 0.98,
+   "h_est_cm": 63.8,
+   "clr_min_mm": 14.17,
+   "iso": null
+  },
+  {
+   "case": "tilt20 az0 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4",
+   "u": 0.683,
+   "check": "spring capacity",
+   "where": "velcro pack: up the two strap bars' feet, sideways",
+   "u100": 0.768,
+   "h_est_cm": 64.4,
+   "clr_min_mm": 14.12,
+   "iso": null
+  },
+  {
+   "case": "one foot XB7 tilt 30",
+   "u": 0.661,
+   "check": "spring capacity",
+   "where": "velcro pack: up the two strap bars' feet, sideways",
+   "u100": 0.7,
+   "h_est_cm": 68.7,
+   "clr_min_mm": 14.14,
+   "iso": null
+  },
+  {
+   "case": "tilt30 az0 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4",
+   "u": 0.659,
+   "check": "spring capacity",
+   "where": "velcro pack: up the two strap bars' feet, sideways",
+   "u100": 0.689,
+   "h_est_cm": 69.1,
+   "clr_min_mm": 14.14,
+   "iso": null
+  },
+  {
+   "case": "one foot XB6 tilt 30",
+   "u": 0.611,
+   "check": "pullout_i",
+   "where": "NA-B6",
+   "u100": 0.873,
+   "h_est_cm": 80.3,
+   "clr_min_mm": 14.1,
+   "iso": null
+  },
+  {
+   "case": "one foot XB0 tilt 30",
+   "u": 0.606,
+   "check": "pullout_i",
+   "where": "NA-B0",
+   "u100": 0.866,
+   "h_est_cm": 81.7,
+   "clr_min_mm": 14.1,
+   "iso": null
+  },
+  {
+   "case": "tilt20 az180 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4",
+   "u": 0.588,
+   "check": "spring capacity",
+   "where": "velcro pack: up the two strap bars' feet, sideways",
+   "u100": 0.703,
+   "h_est_cm": 86.7,
+   "clr_min_mm": 14.16,
+   "iso": null
+  },
+  {
+   "case": "tilt20 az45 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4",
+   "u": 0.576,
+   "check": "pullout_i",
+   "where": "NA-B0",
+   "u100": 0.823,
+   "h_est_cm": 90.5,
+   "clr_min_mm": 14.13,
+   "iso": null
+  },
+  {
+   "case": "tilt20 az315 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4",
+   "u": 0.562,
+   "check": "pullout_i",
+   "where": "NA-B6",
+   "u100": 0.803,
+   "h_est_cm": 94.9,
+   "clr_min_mm": 14.13,
+   "iso": null
+  },
+  {
+   "case": "tilt30 az315 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4",
+   "u": 0.549,
+   "check": "pullout_i",
+   "where": "NA-B6",
+   "u100": 0.785,
+   "h_est_cm": 99.4,
+   "clr_min_mm": 14.1,
+   "iso": null
+  },
+  {
+   "case": "tilt30 az45 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4",
+   "u": 0.548,
+   "check": "pullout_i",
+   "where": "NA-B0",
+   "u100": 0.783,
+   "h_est_cm": 99.8,
+   "clr_min_mm": 14.11,
+   "iso": null
+  }
+ ],
+ "cases": [
+  "tilt20 az135 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4",
+  "one foot XB2 tilt 30",
+  "tilt30 az135 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4"
+ ],
+ "rows": [
+  {
+   "id": "O00",
+   "place": "none",
+   "type": null,
+   "k": null,
+   "n_iso": 0,
+   "n_joints": 0,
+   "added_g": 0.0,
+   "mass_g": 2346.9,
+   "cg_shift_mm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "drops": [
+    {
+     "case": "tilt20 az135 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4",
+     "u": 1.619,
+     "check": "pullout_i",
+     "where": "B7-B0",
+     "u100": 2.313,
+     "h_est_cm": 11.4,
+     "clr_min_mm": 14.18,
+     "iso": null
+    },
+    {
+     "case": "one foot XB2 tilt 30",
+     "u": 1.515,
+     "check": "pullout_i",
+     "where": "B7-B0",
+     "u100": 2.165,
+     "h_est_cm": 13.1,
+     "clr_min_mm": 14.05,
+     "iso": null
+    },
+    {
+     "case": "tilt30 az135 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4",
+     "u": 1.495,
+     "check": "pullout_i",
+     "where": "B7-B0",
+     "u100": 2.135,
+     "h_est_cm": 13.4,
+     "clr_min_mm": 14.08,
+     "iso": null
+    },
+    {
+     "case": "corner hit 35 g on XB7 alone, dir (+0.93 -0.00 -0.37)",
+     "u": 1.023,
+     "check": "pullout_i",
+     "where": "T7-T0",
+     "u100": 1.461,
+     "h_est_cm": 28.7,
+     "clr_min_mm": 13.66,
+     "iso": null
+    }
+   ],
+   "walls": [
+    {
+     "dir": "front",
+     "v": 1.5,
+     "u": 0.652,
+     "check": "pullout_i",
+     "where": "T7-T0",
+     "u100": 0.931,
+     "clr_min_mm": 13.95,
+     "iso": null
+    },
+    {
+     "dir": "side",
+     "v": 1.5,
+     "u": 0.569,
+     "check": "moment_j",
+     "where": "T0-T1",
+     "u100": 0.813,
+     "clr_min_mm": 14.22,
+     "iso": null
+    }
+   ],
+   "vib": {
+    "iso_modes_hz": [],
+    "first_elastic_hz": 58.1,
+    "modes": [
+     {
+      "hz": 58.1,
+      "iso_energy": 0.0
+     },
+     {
+      "hz": 62.0,
+      "iso_energy": 0.0
+     },
+     {
+      "hz": 171.6,
+      "iso_energy": 0.0
+     },
+     {
+      "hz": 208.1,
+      "iso_energy": 0.0
+     },
+     {
+      "hz": 228.9,
+      "iso_energy": 0.0
+     },
+     {
+      "hz": 254.5,
+      "iso_energy": 0.0
+     },
+     {
+      "hz": 322.9,
+      "iso_energy": 0.0
+     },
+     {
+      "hz": 323.1,
+      "iso_energy": 0.0
+     },
+     {
+      "hz": 389.4,
+      "iso_energy": 0.0
+     },
+     {
+      "hz": 396.3,
+      "iso_energy": 0.0
+     }
+    ],
+    "core_mode_hz": 1678.1,
+    "sensors": [
+     {
+      "name": "FC",
+      "hz": 1678.1,
+      "ok": true
+     },
+     {
+      "name": "L2 (head)",
+      "hz": 405.0,
+      "ok": true
+     },
+     {
+      "name": "camera left",
+      "hz": 227.7,
+      "ok": true
+     },
+     {
+      "name": "camera right",
+      "hz": 227.7,
+      "ok": true
+     },
+     {
+      "name": "camera rear",
+      "hz": 1877.0,
+      "ok": true
+     }
+    ]
+   },
+   "u_worst": 1.619,
+   "u100_worst": 2.313,
+   "h_est_cm": 11.4,
+   "wall_pass": true,
+   "secs": 148.0
+  },
+  {
+   "id": "O01",
+   "place": "full",
+   "type": "tpu_sleeve",
+   "k": 2,
+   "n_iso": 20,
+   "n_joints": 20,
+   "added_g": 71.6,
+   "mass_g": 2418.5,
+   "inside_g": 1796.5,
+   "K_dir_N_mm": {
+    "x": 113.1,
+    "y": 114.3,
+    "z": 132.6
+   },
+   "sag_1g_mm": 0.133,
+   "f_rigid_body_hz": {
+    "x": 78.8,
+    "y": 79.2,
+    "z": 85.2
+   },
+   "cg_shift_mm": [
+    1.7,
+    -0.01,
+    0.46
+   ],
+   "drops": [
+    {
+     "case": "tilt20 az135 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4",
+     "u": 0.904,
+     "check": "pullout_j",
+     "where": "CMB-T4",
+     "u100": 1.292,
+     "h_est_cm": 36.7,
+     "clr_min_mm": 8.42,
+     "prop_gap0_mm": 136.3,
+     "prop_gap_min_mm": 115.7,
+     "head_gap0_mm": 246.1,
+     "head_gap_min_mm": 87.4,
+     "iso": {
+      "travel_max_mm": 6.0,
+      "F_max_N": 1736.4,
+      "stop": true,
+      "n_stop": 13
+     }
+    },
+    {
+     "case": "one foot XB2 tilt 30",
+     "u": 0.656,
+     "check": "pullout_j",
+     "where": "CMB-T4",
+     "u100": 0.937,
+     "h_est_cm": 69.7,
+     "clr_min_mm": 10.57,
+     "prop_gap0_mm": 129.6,
+     "prop_gap_min_mm": 114.5,
+     "head_gap0_mm": 313.6,
+     "head_gap_min_mm": 96.4,
+     "iso": {
+      "travel_max_mm": 6.0,
+      "F_max_N": 1830.7,
+      "stop": true,
+      "n_stop": 14
+     }
+    },
+    {
+     "case": "tilt30 az135 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4",
+     "u": 0.669,
+     "check": "pullout_j",
+     "where": "CMB-T4",
+     "u100": 0.956,
+     "h_est_cm": 67.0,
+     "clr_min_mm": 10.41,
+     "prop_gap0_mm": 129.6,
+     "prop_gap_min_mm": 114.5,
+     "head_gap0_mm": 312.2,
+     "head_gap_min_mm": 96.7,
+     "iso": {
+      "travel_max_mm": 6.0,
+      "F_max_N": 2521.9,
+      "stop": true,
+      "n_stop": 14
+     }
+    }
+   ],
+   "walls": [
+    {
+     "dir": "front",
+     "v": 1.5,
+     "u": 0.707,
+     "check": "moment_i",
+     "where": "HL+-CH+",
+     "u100": 1.01,
+     "clr_min_mm": 8.27,
+     "prop_gap0_mm": 99.6,
+     "prop_gap_min_mm": 89.0,
+     "head_gap0_mm": 133.2,
+     "head_gap_min_mm": 123.0,
+     "iso": {
+      "travel_max_mm": 6.0,
+      "F_max_N": 2242.1,
+      "stop": true,
+      "n_stop": 7
+     }
+    },
+    {
+     "dir": "side",
+     "v": 1.5,
+     "u": 0.567,
+     "check": "pullout_i",
+     "where": "P2-B4",
+     "u100": 0.81,
+     "clr_min_mm": 10.2,
+     "prop_gap0_mm": 32.1,
+     "prop_gap_min_mm": 18.6,
+     "head_gap0_mm": 262.5,
+     "head_gap_min_mm": 251.5,
+     "iso": {
+      "travel_max_mm": 6.0,
+      "F_max_N": 1057.0,
+      "stop": true,
+      "n_stop": 9
+     }
+    }
+   ],
+   "vib": {
+    "iso_modes_hz": [
+     17.0,
+     20.1,
+     21.6,
+     23.9,
+     31.9,
+     33.2,
+     34.5,
+     38.1
+    ],
+    "first_elastic_hz": 17.0,
+    "modes": [
+     {
+      "hz": 17.0,
+      "iso_energy": 0.465
+     },
+     {
+      "hz": 20.1,
+      "iso_energy": 0.529
+     },
+     {
+      "hz": 21.6,
+      "iso_energy": 0.485
+     },
+     {
+      "hz": 23.9,
+      "iso_energy": 0.51
+     },
+     {
+      "hz": 31.9,
+      "iso_energy": 0.482
+     },
+     {
+      "hz": 33.2,
+      "iso_energy": 0.307
+     },
+     {
+      "hz": 34.5,
+      "iso_energy": 0.332
+     },
+     {
+      "hz": 38.1,
+      "iso_energy": 0.623
+     },
+     {
+      "hz": 44.3,
+      "iso_energy": 0.095
+     },
+     {
+      "hz": 48.2,
+      "iso_energy": 0.103
+     }
+    ],
+    "core_mode_hz": 1549.7,
+    "sensors": [
+     {
+      "name": "FC",
+      "hz": 1549.7,
+      "ok": true
+     },
+     {
+      "name": "L2 (head)",
+      "hz": 69.9,
+      "ok": false
+     },
+     {
+      "name": "camera left",
+      "hz": 33.1,
+      "ok": false
+     },
+     {
+      "name": "camera right",
+      "hz": 33.1,
+      "ok": false
+     },
+     {
+      "name": "camera rear",
+      "hz": 265.4,
+      "ok": true
+     }
+    ]
+   },
+   "u_worst": 0.904,
+   "u100_worst": 1.292,
+   "h_est_cm": 36.7,
+   "wall_pass": true,
+   "secs": 452.9
+  },
+  {
+   "id": "O02",
+   "place": "full",
+   "type": "tpu_sleeve",
+   "k": 4,
+   "n_iso": 20,
+   "n_joints": 20,
+   "added_g": 71.6,
+   "mass_g": 2418.5,
+   "inside_g": 1796.5,
+   "K_dir_N_mm": {
+    "x": 226.3,
+    "y": 228.6,
+    "z": 265.1
+   },
+   "sag_1g_mm": 0.066,
+   "f_rigid_body_hz": {
+    "x": 111.4,
+    "y": 112.0,
+    "z": 120.6
+   },
+   "cg_shift_mm": [
+    1.7,
+    -0.01,
+    0.46
+   ],
+   "drops": [
+    {
+     "case": "tilt20 az135 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4",
+     "u": 0.837,
+     "check": "pullout_j",
+     "where": "CMB-T3",
+     "u100": 1.195,
+     "h_est_cm": 42.9,
+     "clr_min_mm": 7.57,
+     "prop_gap0_mm": 136.3,
+     "prop_gap_min_mm": 116.6,
+     "head_gap0_mm": 246.1,
+     "head_gap_min_mm": 88.2,
+     "iso": {
+      "travel_max_mm": 6.0,
+      "F_max_N": 1580.9,
+      "stop": true,
+      "n_stop": 13
+     }
+    },
+    {
+     "case": "one foot XB2 tilt 30",
+     "u": 0.724,
+     "check": "pullout_j",
+     "where": "CMB-T3",
+     "u100": 1.035,
+     "h_est_cm": 57.2,
+     "clr_min_mm": 10.91,
+     "prop_gap0_mm": 129.6,
+     "prop_gap_min_mm": 114.7,
+     "head_gap0_mm": 313.6,
+     "head_gap_min_mm": 99.2,
+     "iso": {
+      "travel_max_mm": 6.0,
+      "F_max_N": 2038.4,
+      "stop": true,
+      "n_stop": 12
+     }
+    },
+    {
+     "case": "tilt30 az135 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4",
+     "u": 0.786,
+     "check": "pullout_j",
+     "where": "CMB-T4",
+     "u100": 1.123,
+     "h_est_cm": 48.5,
+     "clr_min_mm": 10.79,
+     "prop_gap0_mm": 129.6,
+     "prop_gap_min_mm": 114.7,
+     "head_gap0_mm": 312.2,
+     "head_gap_min_mm": 99.5,
+     "iso": {
+      "travel_max_mm": 6.0,
+      "F_max_N": 2711.0,
+      "stop": true,
+      "n_stop": 12
+     }
+    }
+   ],
+   "walls": [
+    {
+     "dir": "front",
+     "v": 1.5,
+     "u": 0.452,
+     "check": "moment_i",
+     "where": "HL+-CH+",
+     "u100": 0.645,
+     "clr_min_mm": 8.62,
+     "prop_gap0_mm": 99.6,
+     "prop_gap_min_mm": 89.4,
+     "head_gap0_mm": 133.2,
+     "head_gap_min_mm": 123.3,
+     "iso": {
+      "travel_max_mm": 6.0,
+      "F_max_N": 321.6,
+      "stop": true,
+      "n_stop": 2
+     }
+    },
+    {
+     "dir": "side",
+     "v": 1.5,
+     "u": 0.555,
+     "check": "moment_j",
+     "where": "RC-T1",
+     "u100": 0.792,
+     "clr_min_mm": 10.46,
+     "prop_gap0_mm": 32.1,
+     "prop_gap_min_mm": 19.3,
+     "head_gap0_mm": 262.5,
+     "head_gap_min_mm": 252.1,
+     "iso": {
+      "travel_max_mm": 6.0,
+      "F_max_N": 435.7,
+      "stop": true,
+      "n_stop": 5
+     }
+    }
+   ],
+   "vib": {
+    "iso_modes_hz": [
+     20.3,
+     24.2,
+     25.8,
+     28.9,
+     37.9,
+     37.9,
+     39.1,
+     50.6
+    ],
+    "first_elastic_hz": 20.3,
+    "modes": [
+     {
+      "hz": 20.3,
+      "iso_energy": 0.566
+     },
+     {
+      "hz": 24.2,
+      "iso_energy": 0.556
+     },
+     {
+      "hz": 25.8,
+      "iso_energy": 0.537
+     },
+     {
+      "hz": 28.9,
+      "iso_energy": 0.593
+     },
+     {
+      "hz": 37.9,
+      "iso_energy": 0.488
+     },
+     {
+      "hz": 37.9,
+      "iso_energy": 0.457
+     },
+     {
+      "hz": 39.1,
+      "iso_energy": 0.407
+     },
+     {
+      "hz": 43.1,
+      "iso_energy": 0.102
+     },
+     {
+      "hz": 50.6,
+      "iso_energy": 0.654
+     },
+     {
+      "hz": 50.7,
+      "iso_energy": 0.237
+     }
+    ],
+    "core_mode_hz": 1550.4,
+    "sensors": [
+     {
+      "name": "FC",
+      "hz": 1550.4,
+      "ok": true
+     },
+     {
+      "name": "L2 (head)",
+      "hz": 77.3,
+      "ok": false
+     },
+     {
+      "name": "camera left",
+      "hz": 37.9,
+      "ok": false
+     },
+     {
+      "name": "camera right",
+      "hz": 37.9,
+      "ok": false
+     },
+     {
+      "name": "camera rear",
+      "hz": 269.5,
+      "ok": true
+     }
+    ]
+   },
+   "u_worst": 0.837,
+   "u100_worst": 1.195,
+   "h_est_cm": 42.8,
+   "wall_pass": true,
+   "secs": 302.2
+  },
+  {
+   "id": "O03",
+   "place": "full",
+   "type": "tpu_sleeve",
+   "k": 8,
+   "n_iso": 20,
+   "n_joints": 20,
+   "added_g": 71.6,
+   "mass_g": 2418.5,
+   "inside_g": 1796.5,
+   "K_dir_N_mm": {
+    "x": 452.6,
+    "y": 457.2,
+    "z": 530.2
+   },
+   "sag_1g_mm": 0.033,
+   "f_rigid_body_hz": {
+    "x": 157.5,
+    "y": 158.3,
+    "z": 170.5
+   },
+   "cg_shift_mm": [
+    1.7,
+    -0.01,
+    0.46
+   ],
+   "drops": [
+    {
+     "case": "tilt20 az135 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4",
+     "u": 0.707,
+     "check": "pullout_j",
+     "where": "CMB-T3",
+     "u100": 1.01,
+     "h_est_cm": 60.0,
+     "clr_min_mm": 9.81,
+     "prop_gap0_mm": 136.3,
+     "prop_gap_min_mm": 120.2,
+     "head_gap0_mm": 246.1,
+     "head_gap_min_mm": 90.9,
+     "iso": {
+      "travel_max_mm": 6.0,
+      "F_max_N": 1307.6,
+      "stop": true,
+      "n_stop": 9
+     }
+    },
+    {
+     "case": "one foot XB2 tilt 30",
+     "u": 0.577,
+     "check": "pullout_j",
+     "where": "CMB-T4",
+     "u100": 0.825,
+     "h_est_cm": 90.1,
+     "clr_min_mm": 11.54,
+     "prop_gap0_mm": 129.6,
+     "prop_gap_min_mm": 115.1,
+     "head_gap0_mm": 313.6,
+     "head_gap_min_mm": 102.1,
+     "iso": {
+      "travel_max_mm": 6.0,
+      "F_max_N": 1616.7,
+      "stop": true,
+      "n_stop": 7
+     }
+    },
+    {
+     "case": "tilt30 az135 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4",
+     "u": 0.564,
+     "check": "pullout_j",
+     "where": "CMB-T4",
+     "u100": 0.805,
+     "h_est_cm": 94.4,
+     "clr_min_mm": 11.31,
+     "prop_gap0_mm": 129.6,
+     "prop_gap_min_mm": 115.0,
+     "head_gap0_mm": 312.2,
+     "head_gap_min_mm": 102.8,
+     "iso": {
+      "travel_max_mm": 6.0,
+      "F_max_N": 1726.3,
+      "stop": true,
+      "n_stop": 9
+     }
+    }
+   ],
+   "walls": [
+    {
+     "dir": "front",
+     "v": 1.5,
+     "u": 0.439,
+     "check": "pullout_i",
+     "where": "T7-T0",
+     "u100": 0.627,
+     "clr_min_mm": 9.66,
+     "prop_gap0_mm": 99.6,
+     "prop_gap_min_mm": 90.6,
+     "head_gap0_mm": 133.2,
+     "head_gap_min_mm": 124.7,
+     "iso": {
+      "travel_max_mm": 5.13,
+      "F_max_N": 45.7,
+      "stop": false,
+      "n_stop": 0
+     }
+    },
+    {
+     "dir": "side",
+     "v": 1.5,
+     "u": 0.552,
+     "check": "moment_j",
+     "where": "RC-T1",
+     "u100": 0.789,
+     "clr_min_mm": 11.05,
+     "prop_gap0_mm": 32.1,
+     "prop_gap_min_mm": 20.5,
+     "head_gap0_mm": 262.5,
+     "head_gap_min_mm": 253.4,
+     "iso": {
+      "travel_max_mm": 6.0,
+      "F_max_N": 320.4,
+      "stop": true,
+      "n_stop": 1
+     }
+    }
+   ],
+   "vib": {
+    "iso_modes_hz": [
+     25.1,
+     29.5,
+     31.5,
+     36.0,
+     46.1,
+     46.8,
+     58.0,
+     65.0
+    ],
+    "first_elastic_hz": 25.1,
+    "modes": [
+     {
+      "hz": 25.1,
+      "iso_energy": 0.666
+     },
+     {
+      "hz": 29.5,
+      "iso_energy": 0.586
+     },
+     {
+      "hz": 31.5,
+      "iso_energy": 0.617
+     },
+     {
+      "hz": 36.0,
+      "iso_energy": 0.661
+     },
+     {
+      "hz": 42.9,
+      "iso_energy": 0.242
+     },
+     {
+      "hz": 43.8,
+      "iso_energy": 0.119
+     },
+     {
+      "hz": 46.1,
+      "iso_energy": 0.571
+     },
+     {
+      "hz": 46.8,
+      "iso_energy": 0.607
+     },
+     {
+      "hz": 58.0,
+      "iso_energy": 0.559
+     },
+     {
+      "hz": 65.0,
+      "iso_energy": 0.76
+     }
+    ],
+    "core_mode_hz": 2071.1,
+    "sensors": [
+     {
+      "name": "FC",
+      "hz": 2071.1,
+      "ok": true
+     },
+     {
+      "name": "L2 (head)",
+      "hz": 58.8,
+      "ok": false
+     },
+     {
+      "name": "camera left",
+      "hz": 44.7,
+      "ok": false
+     },
+     {
+      "name": "camera right",
+      "hz": 44.7,
+      "ok": false
+     },
+     {
+      "name": "camera rear",
+      "hz": 276.4,
+      "ok": true
+     }
+    ]
+   },
+   "u_worst": 0.707,
+   "u100_worst": 1.01,
+   "h_est_cm": 60.0,
+   "wall_pass": true,
+   "secs": 278.4
+  },
+  {
+   "id": "O04",
+   "place": "full",
+   "type": "tpu_flex",
+   "k": 4,
+   "n_iso": 20,
+   "n_joints": 20,
+   "added_g": 74.4,
+   "mass_g": 2421.3,
+   "inside_g": 1796.5,
+   "K_dir_N_mm": {
+    "x": 80.0,
+    "y": 80.0,
+    "z": 80.0
+   },
+   "sag_1g_mm": 0.22,
+   "f_rigid_body_hz": {
+    "x": 66.1,
+    "y": 66.1,
+    "z": 66.1
+   },
+   "cg_shift_mm": [
+    1.73,
+    -0.01,
+    0.47
+   ],
+   "drops": [
+    {
+     "case": "tilt20 az135 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4",
+     "u": 0.693,
+     "check": "pullout_j",
+     "where": "CMB-T3",
+     "u100": 0.99,
+     "h_est_cm": 62.5,
+     "clr_min_mm": 7.15,
+     "prop_gap0_mm": 136.3,
+     "prop_gap_min_mm": 115.7,
+     "head_gap0_mm": 246.1,
+     "head_gap_min_mm": 88.4,
+     "iso": {
+      "travel_max_mm": 6.0,
+      "F_max_N": 1897.3,
+      "stop": true,
+      "n_stop": 12
+     }
+    },
+    {
+     "case": "one foot XB2 tilt 30",
+     "u": 0.66,
+     "check": "pullout_j",
+     "where": "CMB-T4",
+     "u100": 0.943,
+     "h_est_cm": 68.9,
+     "clr_min_mm": 11.05,
+     "prop_gap0_mm": 129.6,
+     "prop_gap_min_mm": 114.5,
+     "head_gap0_mm": 313.6,
+     "head_gap_min_mm": 98.0,
+     "iso": {
+      "travel_max_mm": 6.0,
+      "F_max_N": 2159.3,
+      "stop": true,
+      "n_stop": 13
+     }
+    },
+    {
+     "case": "tilt30 az135 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4",
+     "u": 0.817,
+     "check": "spring capacity",
+     "where": "velcro pack: up the two strap bars' feet, sideways",
+     "u100": 0.849,
+     "h_est_cm": 45.0,
+     "clr_min_mm": 11.06,
+     "prop_gap0_mm": 129.6,
+     "prop_gap_min_mm": 114.5,
+     "head_gap0_mm": 312.2,
+     "head_gap_min_mm": 98.7,
+     "iso": {
+      "travel_max_mm": 6.0,
+      "F_max_N": 2895.9,
+      "stop": true,
+      "n_stop": 12
+     }
+    }
+   ],
+   "walls": [
+    {
+     "dir": "front",
+     "v": 1.5,
+     "u": 0.557,
+     "check": "moment_i",
+     "where": "HL+-CH+",
+     "u100": 0.796,
+     "clr_min_mm": 8.47,
+     "prop_gap0_mm": 99.6,
+     "prop_gap_min_mm": 89.2,
+     "head_gap0_mm": 133.2,
+     "head_gap_min_mm": 123.1,
+     "iso": {
+      "travel_max_mm": 6.0,
+      "F_max_N": 143.4,
+      "stop": true,
+      "n_stop": 2
+     }
+    },
+    {
+     "dir": "side",
+     "v": 1.5,
+     "u": 0.531,
+     "check": "pullout_i",
+     "where": "P2-B4",
+     "u100": 0.759,
+     "clr_min_mm": 10.36,
+     "prop_gap0_mm": 32.1,
+     "prop_gap_min_mm": 18.9,
+     "head_gap0_mm": 262.5,
+     "head_gap_min_mm": 251.7,
+     "iso": {
+      "travel_max_mm": 6.0,
+      "F_max_N": 668.9,
+      "stop": true,
+      "n_stop": 7
+     }
+    }
+   ],
+   "vib": {
+    "iso_modes_hz": [
+     19.4,
+     22.5,
+     23.8,
+     27.5,
+     36.5,
+     37.7,
+     38.7,
+     47.7
+    ],
+    "first_elastic_hz": 19.4,
+    "modes": [
+     {
+      "hz": 19.4,
+      "iso_energy": 0.618
+     },
+     {
+      "hz": 22.5,
+      "iso_energy": 0.623
+     },
+     {
+      "hz": 23.8,
+      "iso_energy": 0.639
+     },
+     {
+      "hz": 27.5,
+      "iso_energy": 0.628
+     },
+     {
+      "hz": 36.5,
+      "iso_energy": 0.553
+     },
+     {
+      "hz": 37.7,
+      "iso_energy": 0.465
+     },
+     {
+      "hz": 38.7,
+      "iso_energy": 0.454
+     },
+     {
+      "hz": 42.6,
+      "iso_energy": 0.183
+     },
+     {
+      "hz": 47.7,
+      "iso_energy": 0.66
+     },
+     {
+      "hz": 49.9,
+      "iso_energy": 0.207
+     }
+    ],
+    "core_mode_hz": 1549.2,
+    "sensors": [
+     {
+      "name": "FC",
+      "hz": 1549.2,
+      "ok": true
+     },
+     {
+      "name": "L2 (head)",
+      "hz": 73.1,
+      "ok": false
+     },
+     {
+      "name": "camera left",
+      "hz": 37.6,
+      "ok": false
+     },
+     {
+      "name": "camera right",
+      "hz": 37.6,
+      "ok": false
+     },
+     {
+      "name": "camera rear",
+      "hz": 274.3,
+      "ok": true
+     }
+    ]
+   },
+   "u_worst": 0.817,
+   "u100_worst": 0.99,
+   "h_est_cm": 44.9,
+   "wall_pass": true,
+   "secs": 287.9
+  },
+  {
+   "id": "O05",
+   "place": "full",
+   "type": "tpu_flex",
+   "k": 8,
+   "n_iso": 20,
+   "n_joints": 20,
+   "added_g": 74.4,
+   "mass_g": 2421.3,
+   "inside_g": 1796.5,
+   "K_dir_N_mm": {
+    "x": 160.0,
+    "y": 160.0,
+    "z": 160.0
+   },
+   "sag_1g_mm": 0.11,
+   "f_rigid_body_hz": {
+    "x": 93.5,
+    "y": 93.5,
+    "z": 93.5
+   },
+   "cg_shift_mm": [
+    1.73,
+    -0.01,
+    0.47
+   ],
+   "drops": [
+    {
+     "case": "tilt20 az135 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4",
+     "u": 0.857,
+     "check": "spring capacity",
+     "where": "velcro pack: up the two strap bars' feet, sideways",
+     "u100": 0.976,
+     "h_est_cm": 40.9,
+     "clr_min_mm": 8.99,
+     "prop_gap0_mm": 136.3,
+     "prop_gap_min_mm": 119.7,
+     "head_gap0_mm": 246.1,
+     "head_gap_min_mm": 90.5,
+     "iso": {
+      "travel_max_mm": 6.0,
+      "F_max_N": 2160.0,
+      "stop": true,
+      "n_stop": 9
+     }
+    },
+    {
+     "case": "one foot XB2 tilt 30",
+     "u": 0.879,
+     "check": "spring capacity",
+     "where": "velcro pack: up the two strap bars' feet, sideways",
+     "u100": 1.09,
+     "h_est_cm": 38.8,
+     "clr_min_mm": 11.2,
+     "prop_gap0_mm": 129.6,
+     "prop_gap_min_mm": 114.9,
+     "head_gap0_mm": 313.6,
+     "head_gap_min_mm": 101.0,
+     "iso": {
+      "travel_max_mm": 6.0,
+      "F_max_N": 1418.2,
+      "stop": true,
+      "n_stop": 8
+     }
+    },
+    {
+     "case": "tilt30 az135 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4",
+     "u": 0.76,
+     "check": "spring capacity",
+     "where": "velcro pack: up the two strap bars' feet, sideways",
+     "u100": 0.989,
+     "h_est_cm": 51.9,
+     "clr_min_mm": 11.48,
+     "prop_gap0_mm": 129.6,
+     "prop_gap_min_mm": 114.8,
+     "head_gap0_mm": 312.2,
+     "head_gap_min_mm": 101.6,
+     "iso": {
+      "travel_max_mm": 6.0,
+      "F_max_N": 1673.5,
+      "stop": true,
+      "n_stop": 8
+     }
+    }
+   ],
+   "walls": [
+    {
+     "dir": "front",
+     "v": 1.5,
+     "u": 0.438,
+     "check": "pullout_i",
+     "where": "T7-T0",
+     "u100": 0.626,
+     "clr_min_mm": 9.42,
+     "prop_gap0_mm": 99.6,
+     "prop_gap_min_mm": 90.2,
+     "head_gap0_mm": 133.2,
+     "head_gap_min_mm": 124.4,
+     "iso": {
+      "travel_max_mm": 5.44,
+      "F_max_N": 43.8,
+      "stop": false,
+      "n_stop": 0
+     }
+    },
+    {
+     "dir": "side",
+     "v": 1.5,
+     "u": 0.535,
+     "check": "moment_j",
+     "where": "RC-T1",
+     "u100": 0.765,
+     "clr_min_mm": 10.94,
+     "prop_gap0_mm": 32.1,
+     "prop_gap_min_mm": 20.3,
+     "head_gap0_mm": 262.5,
+     "head_gap_min_mm": 253.1,
+     "iso": {
+      "travel_max_mm": 6.0,
+      "F_max_N": 430.0,
+      "stop": true,
+      "n_stop": 1
+     }
+    }
+   ],
+   "vib": {
+    "iso_modes_hz": [
+     24.3,
+     28.0,
+     30.0,
+     34.6,
+     45.9,
+     46.6,
+     56.8,
+     62.5
+    ],
+    "first_elastic_hz": 24.3,
+    "modes": [
+     {
+      "hz": 24.3,
+      "iso_energy": 0.685
+     },
+     {
+      "hz": 28.0,
+      "iso_energy": 0.63
+     },
+     {
+      "hz": 30.0,
+      "iso_energy": 0.681
+     },
+     {
+      "hz": 34.6,
+      "iso_energy": 0.698
+     },
+     {
+      "hz": 42.2,
+      "iso_energy": 0.271
+     },
+     {
+      "hz": 43.4,
+      "iso_energy": 0.097
+     },
+     {
+      "hz": 45.9,
+      "iso_energy": 0.583
+     },
+     {
+      "hz": 46.6,
+      "iso_energy": 0.612
+     },
+     {
+      "hz": 56.8,
+      "iso_energy": 0.565
+     },
+     {
+      "hz": 62.5,
+      "iso_energy": 0.827
+     }
+    ],
+    "core_mode_hz": 1549.6,
+    "sensors": [
+     {
+      "name": "FC",
+      "hz": 1549.6,
+      "ok": true
+     },
+     {
+      "name": "L2 (head)",
+      "hz": 58.1,
+      "ok": false
+     },
+     {
+      "name": "camera left",
+      "hz": 44.4,
+      "ok": false
+     },
+     {
+      "name": "camera right",
+      "hz": 44.4,
+      "ok": false
+     },
+     {
+      "name": "camera rear",
+      "hz": 274.8,
+      "ok": true
+     }
+    ]
+   },
+   "u_worst": 0.879,
+   "u100_worst": 1.09,
+   "h_est_cm": 38.8,
+   "wall_pass": true,
+   "secs": 239.8
+  },
+  {
+   "id": "O06",
+   "place": "full",
+   "type": "tpu_flex",
+   "k": 16,
+   "n_iso": 20,
+   "n_joints": 20,
+   "added_g": 74.4,
+   "mass_g": 2421.3,
+   "inside_g": 1796.5,
+   "K_dir_N_mm": {
+    "x": 320.0,
+    "y": 320.0,
+    "z": 320.0
+   },
+   "sag_1g_mm": 0.055,
+   "f_rigid_body_hz": {
+    "x": 132.2,
+    "y": 132.2,
+    "z": 132.2
+   },
+   "cg_shift_mm": [
+    1.73,
+    -0.01,
+    0.47
+   ],
+   "drops": [
+    {
+     "case": "tilt20 az135 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4",
+     "u": 0.527,
+     "check": "pullout_j",
+     "where": "CMB-T4",
+     "u100": 0.753,
+     "h_est_cm": 108.0,
+     "clr_min_mm": 12.36,
+     "prop_gap0_mm": 136.3,
+     "prop_gap_min_mm": 121.2,
+     "head_gap0_mm": 246.1,
+     "head_gap_min_mm": 90.6,
+     "iso": {
+      "travel_max_mm": 6.0,
+      "F_max_N": 1121.3,
+      "stop": true,
+      "n_stop": 4
+     }
+    },
+    {
+     "case": "one foot XB2 tilt 30",
+     "u": 0.521,
+     "check": "pullout_j",
+     "where": "CMB-T4",
+     "u100": 0.744,
+     "h_est_cm": 110.6,
+     "clr_min_mm": 12.1,
+     "prop_gap0_mm": 129.6,
+     "prop_gap_min_mm": 115.6,
+     "head_gap0_mm": 313.6,
+     "head_gap_min_mm": 103.8,
+     "iso": {
+      "travel_max_mm": 6.0,
+      "F_max_N": 1958.2,
+      "stop": true,
+      "n_stop": 3
+     }
+    },
+    {
+     "case": "tilt30 az135 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4",
+     "u": 0.605,
+     "check": "pullout_j",
+     "where": "CMB-T3",
+     "u100": 0.865,
+     "h_est_cm": 81.9,
+     "clr_min_mm": 11.75,
+     "prop_gap0_mm": 129.6,
+     "prop_gap_min_mm": 115.6,
+     "head_gap0_mm": 312.2,
+     "head_gap_min_mm": 104.3,
+     "iso": {
+      "travel_max_mm": 6.0,
+      "F_max_N": 1578.0,
+      "stop": true,
+      "n_stop": 4
+     }
+    }
+   ],
+   "walls": [
+    {
+     "dir": "front",
+     "v": 1.5,
+     "u": 0.464,
+     "check": "pullout_i",
+     "where": "T7-T0",
+     "u100": 0.663,
+     "clr_min_mm": 10.92,
+     "prop_gap0_mm": 99.6,
+     "prop_gap_min_mm": 92.1,
+     "head_gap0_mm": 133.2,
+     "head_gap_min_mm": 126.2,
+     "iso": {
+      "travel_max_mm": 3.36,
+      "F_max_N": 53.9,
+      "stop": false,
+      "n_stop": 0
+     }
+    },
+    {
+     "dir": "side",
+     "v": 1.5,
+     "u": 0.511,
+     "check": "moment_j",
+     "where": "RC-T2",
+     "u100": 0.731,
+     "clr_min_mm": 12.2,
+     "prop_gap0_mm": 32.1,
+     "prop_gap_min_mm": 21.8,
+     "head_gap0_mm": 262.5,
+     "head_gap_min_mm": 254.0,
+     "iso": {
+      "travel_max_mm": 4.82,
+      "F_max_N": 77.1,
+      "stop": false,
+      "n_stop": 0
+     }
+    }
+   ],
+   "vib": {
+    "iso_modes_hz": [
+     31.2,
+     34.8,
+     37.9,
+     43.1,
+     46.1,
+     58.2,
+     58.8,
+     72.4
+    ],
+    "first_elastic_hz": 31.2,
+    "modes": [
+     {
+      "hz": 31.2,
+      "iso_energy": 0.752
+     },
+     {
+      "hz": 34.8,
+      "iso_energy": 0.621
+     },
+     {
+      "hz": 37.9,
+      "iso_energy": 0.622
+     },
+     {
+      "hz": 43.1,
+      "iso_energy": 0.307
+     },
+     {
+      "hz": 45.6,
+      "iso_energy": 0.254
+     },
+     {
+      "hz": 46.1,
+      "iso_energy": 0.549
+     },
+     {
+      "hz": 58.2,
+      "iso_energy": 0.746
+     },
+     {
+      "hz": 58.8,
+      "iso_energy": 0.723
+     },
+     {
+      "hz": 72.4,
+      "iso_energy": 0.794
+     },
+     {
+      "hz": 83.6,
+      "iso_energy": 0.846
+     }
+    ],
+    "core_mode_hz": 1550.4,
+    "sensors": [
+     {
+      "name": "FC",
+      "hz": 1550.4,
+      "ok": true
+     },
+     {
+      "name": "L2 (head)",
+      "hz": 62.6,
+      "ok": false
+     },
+     {
+      "name": "camera left",
+      "hz": 56.9,
+      "ok": false
+     },
+     {
+      "name": "camera right",
+      "hz": 56.9,
+      "ok": false
+     },
+     {
+      "name": "camera rear",
+      "hz": 288.4,
+      "ok": true
+     }
+    ]
+   },
+   "u_worst": 0.605,
+   "u100_worst": 0.865,
+   "h_est_cm": 82.0,
+   "wall_pass": true,
+   "secs": 267.8
+  },
+  {
+   "id": "O07",
+   "place": "full",
+   "type": "tpu_flex",
+   "k": 32,
+   "n_iso": 20,
+   "n_joints": 20,
+   "added_g": 74.4,
+   "mass_g": 2421.3,
+   "inside_g": 1796.5,
+   "K_dir_N_mm": {
+    "x": 640.0,
+    "y": 640.0,
+    "z": 640.0
+   },
+   "sag_1g_mm": 0.028,
+   "f_rigid_body_hz": {
+    "x": 187.0,
+    "y": 187.0,
+    "z": 187.0
+   },
+   "cg_shift_mm": [
+    1.73,
+    -0.01,
+    0.47
+   ],
+   "drops": [
+    {
+     "case": "tilt20 az135 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4",
+     "u": 0.579,
+     "check": "pullout_j",
+     "where": "CMB-T3",
+     "u100": 0.827,
+     "h_est_cm": 89.6,
+     "clr_min_mm": 12.71,
+     "prop_gap0_mm": 136.3,
+     "prop_gap_min_mm": 123.0,
+     "head_gap0_mm": 246.1,
+     "head_gap_min_mm": 94.9,
+     "iso": {
+      "travel_max_mm": 5.79,
+      "F_max_N": 185.3,
+      "stop": false,
+      "n_stop": 0
+     }
+    },
+    {
+     "case": "one foot XB2 tilt 30",
+     "u": 0.556,
+     "check": "pullout_j",
+     "where": "CMB-T4",
+     "u100": 0.795,
+     "h_est_cm": 96.9,
+     "clr_min_mm": 12.88,
+     "prop_gap0_mm": 129.6,
+     "prop_gap_min_mm": 116.6,
+     "head_gap0_mm": 313.6,
+     "head_gap_min_mm": 106.3,
+     "iso": {
+      "travel_max_mm": 6.0,
+      "F_max_N": 440.9,
+      "stop": true,
+      "n_stop": 1
+     }
+    },
+    {
+     "case": "tilt30 az135 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4",
+     "u": 0.599,
+     "check": "pullout_j",
+     "where": "CMB-T4",
+     "u100": 0.856,
+     "h_est_cm": 83.6,
+     "clr_min_mm": 12.88,
+     "prop_gap0_mm": 129.6,
+     "prop_gap_min_mm": 116.6,
+     "head_gap0_mm": 312.2,
+     "head_gap_min_mm": 108.2,
+     "iso": {
+      "travel_max_mm": 6.0,
+      "F_max_N": 476.2,
+      "stop": true,
+      "n_stop": 1
+     }
+    }
+   ],
+   "walls": [
+    {
+     "dir": "front",
+     "v": 1.5,
+     "u": 0.537,
+     "check": "pullout_i",
+     "where": "T7-T0",
+     "u100": 0.767,
+     "clr_min_mm": 11.99,
+     "prop_gap0_mm": 99.6,
+     "prop_gap_min_mm": 93.4,
+     "head_gap0_mm": 133.2,
+     "head_gap_min_mm": 127.4,
+     "iso": {
+      "travel_max_mm": 2.17,
+      "F_max_N": 69.3,
+      "stop": false,
+      "n_stop": 0
+     }
+    },
+    {
+     "dir": "side",
+     "v": 1.5,
+     "u": 0.583,
+     "check": "moment_j",
+     "where": "RC-T2",
+     "u100": 0.833,
+     "clr_min_mm": 13.27,
+     "prop_gap0_mm": 32.1,
+     "prop_gap_min_mm": 23.0,
+     "head_gap0_mm": 262.5,
+     "head_gap_min_mm": 254.5,
+     "iso": {
+      "travel_max_mm": 3.14,
+      "F_max_N": 100.5,
+      "stop": false,
+      "n_stop": 0
+     }
+    }
+   ],
+   "vib": {
+    "iso_modes_hz": [
+     40.8,
+     41.9,
+     46.7,
+     54.1,
+     60.0,
+     76.2,
+     76.6,
+     96.9
+    ],
+    "first_elastic_hz": 40.8,
+    "modes": [
+     {
+      "hz": 40.8,
+      "iso_energy": 0.794
+     },
+     {
+      "hz": 41.9,
+      "iso_energy": 0.336
+     },
+     {
+      "hz": 43.4,
+      "iso_energy": 0.187
+     },
+     {
+      "hz": 46.7,
+      "iso_energy": 0.395
+     },
+     {
+      "hz": 54.1,
+      "iso_energy": 0.724
+     },
+     {
+      "hz": 60.0,
+      "iso_energy": 0.831
+     },
+     {
+      "hz": 76.2,
+      "iso_energy": 0.802
+     },
+     {
+      "hz": 76.6,
+      "iso_energy": 0.787
+     },
+     {
+      "hz": 96.9,
+      "iso_energy": 0.874
+     },
+     {
+      "hz": 112.0,
+      "iso_energy": 0.832
+     }
+    ],
+    "core_mode_hz": 171.5,
+    "sensors": [
+     {
+      "name": "FC",
+      "hz": 171.5,
+      "ok": true
+     },
+     {
+      "name": "L2 (head)",
+      "hz": 68.0,
+      "ok": false
+     },
+     {
+      "name": "camera left",
+      "hz": 74.1,
+      "ok": false
+     },
+     {
+      "name": "camera right",
+      "hz": 74.1,
+      "ok": false
+     },
+     {
+      "name": "camera rear",
+      "hz": 312.9,
+      "ok": true
+     }
+    ]
+   },
+   "u_worst": 0.599,
+   "u100_worst": 0.856,
+   "h_est_cm": 83.6,
+   "wall_pass": true,
+   "secs": 242.0
+  },
+  {
+   "id": "O08",
+   "place": "full",
+   "type": "flyability",
+   "k": 8,
+   "n_iso": 20,
+   "n_joints": 20,
+   "added_g": 77.6,
+   "mass_g": 2424.5,
+   "inside_g": 1796.5,
+   "K_dir_N_mm": {
+    "x": 95.0,
+    "y": 94.0,
+    "z": 77.7
+   },
+   "sag_1g_mm": 0.227,
+   "f_rigid_body_hz": {
+    "x": 71.9,
+    "y": 71.5,
+    "z": 65.0
+   },
+   "cg_shift_mm": [
+    1.81,
+    -0.01,
+    0.49
+   ],
+   "drops": [
+    {
+     "case": "tilt20 az135 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4",
+     "u": 0.475,
+     "check": "pullout_j",
+     "where": "CMB-T3",
+     "u100": 0.679,
+     "h_est_cm": 132.8,
+     "clr_min_mm": 12.53,
+     "prop_gap0_mm": 136.3,
+     "prop_gap_min_mm": 120.3,
+     "head_gap0_mm": 246.1,
+     "head_gap_min_mm": 88.5,
+     "iso": {
+      "travel_max_mm": 6.0,
+      "F_max_N": 1022.2,
+      "stop": true,
+      "n_stop": 7
+     }
+    },
+    {
+     "case": "one foot XB2 tilt 30",
+     "u": 0.447,
+     "check": "moment_j",
+     "where": "P1-B2",
+     "u100": 0.638,
+     "h_est_cm": 150.5,
+     "clr_min_mm": 12.61,
+     "prop_gap0_mm": 129.6,
+     "prop_gap_min_mm": 115.3,
+     "head_gap0_mm": 313.6,
+     "head_gap_min_mm": 99.9,
+     "iso": {
+      "travel_max_mm": 6.0,
+      "F_max_N": 1208.6,
+      "stop": true,
+      "n_stop": 5
+     }
+    },
+    {
+     "case": "tilt30 az135 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4",
+     "u": 0.446,
+     "check": "moment_j",
+     "where": "P1-B2",
+     "u100": 0.637,
+     "h_est_cm": 150.8,
+     "clr_min_mm": 12.61,
+     "prop_gap0_mm": 129.6,
+     "prop_gap_min_mm": 115.3,
+     "head_gap0_mm": 312.2,
+     "head_gap_min_mm": 100.0,
+     "iso": {
+      "travel_max_mm": 6.0,
+      "F_max_N": 995.6,
+      "stop": true,
+      "n_stop": 6
+     }
+    }
+   ],
+   "walls": [
+    {
+     "dir": "front",
+     "v": 1.5,
+     "u": 0.449,
+     "check": "pullout_i",
+     "where": "T7-T0",
+     "u100": 0.642,
+     "clr_min_mm": 9.97,
+     "prop_gap0_mm": 99.6,
+     "prop_gap_min_mm": 90.8,
+     "head_gap0_mm": 133.2,
+     "head_gap_min_mm": 124.9,
+     "iso": {
+      "travel_max_mm": 4.64,
+      "F_max_N": 37.2,
+      "stop": false,
+      "n_stop": 0
+     }
+    },
+    {
+     "dir": "side",
+     "v": 1.5,
+     "u": 0.49,
+     "check": "moment_j",
+     "where": "RC-T2",
+     "u100": 0.7,
+     "clr_min_mm": 11.26,
+     "prop_gap0_mm": 32.1,
+     "prop_gap_min_mm": 20.8,
+     "head_gap0_mm": 262.5,
+     "head_gap_min_mm": 253.3,
+     "iso": {
+      "travel_max_mm": 6.0,
+      "F_max_N": 171.4,
+      "stop": true,
+      "n_stop": 1
+     }
+    }
+   ],
+   "vib": {
+    "iso_modes_hz": [
+     23.5,
+     26.5,
+     28.7,
+     33.7,
+     41.6,
+     45.6,
+     46.4,
+     55.8
+    ],
+    "first_elastic_hz": 23.5,
+    "modes": [
+     {
+      "hz": 23.5,
+      "iso_energy": 0.728
+     },
+     {
+      "hz": 26.5,
+      "iso_energy": 0.689
+     },
+     {
+      "hz": 28.7,
+      "iso_energy": 0.738
+     },
+     {
+      "hz": 33.7,
+      "iso_energy": 0.725
+     },
+     {
+      "hz": 41.6,
+      "iso_energy": 0.314
+     },
+     {
+      "hz": 43.2,
+      "iso_energy": 0.092
+     },
+     {
+      "hz": 45.6,
+      "iso_energy": 0.591
+     },
+     {
+      "hz": 46.4,
+      "iso_energy": 0.623
+     },
+     {
+      "hz": 55.8,
+      "iso_energy": 0.561
+     },
+     {
+      "hz": 60.7,
+      "iso_energy": 0.862
+     }
+    ],
+    "core_mode_hz": 1549.2,
+    "sensors": [
+     {
+      "name": "FC",
+      "hz": 1549.2,
+      "ok": true
+     },
+     {
+      "name": "L2 (head)",
+      "hz": 57.5,
+      "ok": false
+     },
+     {
+      "name": "camera left",
+      "hz": 45.5,
+      "ok": false
+     },
+     {
+      "name": "camera right",
+      "hz": 45.5,
+      "ok": false
+     },
+     {
+      "name": "camera rear",
+      "hz": 273.7,
+      "ok": true
+     }
+    ]
+   },
+   "u_worst": 0.475,
+   "u100_worst": 0.679,
+   "h_est_cm": 133.0,
+   "wall_pass": true,
+   "secs": 251.5
+  },
+  {
+   "id": "O09",
+   "place": "full",
+   "type": "flyability",
+   "k": 16,
+   "n_iso": 20,
+   "n_joints": 20,
+   "added_g": 77.6,
+   "mass_g": 2424.5,
+   "inside_g": 1796.5,
+   "K_dir_N_mm": {
+    "x": 190.0,
+    "y": 187.9,
+    "z": 155.5
+   },
+   "sag_1g_mm": 0.113,
+   "f_rigid_body_hz": {
+    "x": 101.7,
+    "y": 101.1,
+    "z": 92.0
+   },
+   "cg_shift_mm": [
+    1.81,
+    -0.01,
+    0.49
+   ],
+   "drops": [
+    {
+     "case": "tilt20 az135 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4",
+     "u": 0.507,
+     "check": "pullout_j",
+     "where": "CMB-T3",
+     "u100": 0.724,
+     "h_est_cm": 116.8,
+     "clr_min_mm": 13.36,
+     "prop_gap0_mm": 136.3,
+     "prop_gap_min_mm": 121.9,
+     "head_gap0_mm": 246.1,
+     "head_gap_min_mm": 90.1,
+     "iso": {
+      "travel_max_mm": 6.0,
+      "F_max_N": 1021.0,
+      "stop": true,
+      "n_stop": 3
+     }
+    },
+    {
+     "case": "one foot XB2 tilt 30",
+     "u": 0.509,
+     "check": "pullout_j",
+     "where": "CMB-T4",
+     "u100": 0.727,
+     "h_est_cm": 115.7,
+     "clr_min_mm": 13.24,
+     "prop_gap0_mm": 129.6,
+     "prop_gap_min_mm": 116.2,
+     "head_gap0_mm": 313.6,
+     "head_gap_min_mm": 101.8,
+     "iso": {
+      "travel_max_mm": 6.0,
+      "F_max_N": 832.2,
+      "stop": true,
+      "n_stop": 2
+     }
+    },
+    {
+     "case": "tilt30 az135 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4",
+     "u": 0.487,
+     "check": "pullout_j",
+     "where": "CMB-T4",
+     "u100": 0.696,
+     "h_est_cm": 126.5,
+     "clr_min_mm": 13.32,
+     "prop_gap0_mm": 129.6,
+     "prop_gap_min_mm": 116.2,
+     "head_gap0_mm": 312.2,
+     "head_gap_min_mm": 102.4,
+     "iso": {
+      "travel_max_mm": 6.0,
+      "F_max_N": 972.8,
+      "stop": true,
+      "n_stop": 3
+     }
+    }
+   ],
+   "walls": [
+    {
+     "dir": "front",
+     "v": 1.5,
+     "u": 0.455,
+     "check": "pullout_i",
+     "where": "T7-T0",
+     "u100": 0.65,
+     "clr_min_mm": 11.31,
+     "prop_gap0_mm": 99.6,
+     "prop_gap_min_mm": 92.4,
+     "head_gap0_mm": 133.2,
+     "head_gap_min_mm": 126.5,
+     "iso": {
+      "travel_max_mm": 2.81,
+      "F_max_N": 45.0,
+      "stop": false,
+      "n_stop": 0
+     }
+    },
+    {
+     "dir": "side",
+     "v": 1.5,
+     "u": 0.535,
+     "check": "moment_j",
+     "where": "RC-T2",
+     "u100": 0.764,
+     "clr_min_mm": 12.44,
+     "prop_gap0_mm": 32.1,
+     "prop_gap_min_mm": 22.1,
+     "head_gap0_mm": 262.5,
+     "head_gap_min_mm": 254.2,
+     "iso": {
+      "travel_max_mm": 4.56,
+      "F_max_N": 73.0,
+      "stop": false,
+      "n_stop": 0
+     }
+    }
+   ],
+   "vib": {
+    "iso_modes_hz": [
+     30.5,
+     33.5,
+     36.9,
+     42.4,
+     45.5,
+     58.0,
+     58.7,
+     71.4
+    ],
+    "first_elastic_hz": 30.5,
+    "modes": [
+     {
+      "hz": 30.5,
+      "iso_energy": 0.772
+     },
+     {
+      "hz": 33.5,
+      "iso_energy": 0.663
+     },
+     {
+      "hz": 36.9,
+      "iso_energy": 0.66
+     },
+     {
+      "hz": 42.4,
+      "iso_energy": 0.359
+     },
+     {
+      "hz": 45.1,
+      "iso_energy": 0.248
+     },
+     {
+      "hz": 45.5,
+      "iso_energy": 0.499
+     },
+     {
+      "hz": 58.0,
+      "iso_energy": 0.75
+     },
+     {
+      "hz": 58.7,
+      "iso_energy": 0.727
+     },
+     {
+      "hz": 71.4,
+      "iso_energy": 0.812
+     },
+     {
+      "hz": 82.1,
+      "iso_energy": 0.875
+     }
+    ],
+    "core_mode_hz": 1549.6,
+    "sensors": [
+     {
+      "name": "FC",
+      "hz": 1549.6,
+      "ok": true
+     },
+     {
+      "name": "L2 (head)",
+      "hz": 62.3,
+      "ok": false
+     },
+     {
+      "name": "camera left",
+      "hz": 56.8,
+      "ok": false
+     },
+     {
+      "name": "camera right",
+      "hz": 56.8,
+      "ok": false
+     },
+     {
+      "name": "camera rear",
+      "hz": 278.0,
+      "ok": true
+     }
+    ]
+   },
+   "u_worst": 0.509,
+   "u100_worst": 0.727,
+   "h_est_cm": 115.8,
+   "wall_pass": true,
+   "secs": 225.4
+  },
+  {
+   "id": "O10",
+   "place": "full",
+   "type": "flyability",
+   "k": 32,
+   "n_iso": 20,
+   "n_joints": 20,
+   "added_g": 77.6,
+   "mass_g": 2424.5,
+   "inside_g": 1796.5,
+   "K_dir_N_mm": {
+    "x": 379.9,
+    "y": 375.8,
+    "z": 310.9
+   },
+   "sag_1g_mm": 0.057,
+   "f_rigid_body_hz": {
+    "x": 143.8,
+    "y": 143.0,
+    "z": 130.1
+   },
+   "cg_shift_mm": [
+    1.81,
+    -0.01,
+    0.49
+   ],
+   "drops": [
+    {
+     "case": "tilt20 az135 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4",
+     "u": 0.546,
+     "check": "pullout_j",
+     "where": "CMB-T4",
+     "u100": 0.779,
+     "h_est_cm": 100.8,
+     "clr_min_mm": 13.57,
+     "prop_gap0_mm": 136.3,
+     "prop_gap_min_mm": 123.6,
+     "head_gap0_mm": 246.1,
+     "head_gap_min_mm": 93.2,
+     "iso": {
+      "travel_max_mm": 5.12,
+      "F_max_N": 164.0,
+      "stop": false,
+      "n_stop": 0
+     }
+    },
+    {
+     "case": "one foot XB2 tilt 30",
+     "u": 0.539,
+     "check": "pullout_j",
+     "where": "CMB-T4",
+     "u100": 0.77,
+     "h_est_cm": 103.1,
+     "clr_min_mm": 13.66,
+     "prop_gap0_mm": 129.6,
+     "prop_gap_min_mm": 117.0,
+     "head_gap0_mm": 313.6,
+     "head_gap_min_mm": 104.7,
+     "iso": {
+      "travel_max_mm": 6.0,
+      "F_max_N": 577.0,
+      "stop": true,
+      "n_stop": 1
+     }
+    },
+    {
+     "case": "tilt30 az135 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4",
+     "u": 0.534,
+     "check": "pullout_j",
+     "where": "CMB-T4",
+     "u100": 0.763,
+     "h_est_cm": 105.2,
+     "clr_min_mm": 13.66,
+     "prop_gap0_mm": 129.6,
+     "prop_gap_min_mm": 117.0,
+     "head_gap0_mm": 312.2,
+     "head_gap_min_mm": 104.8,
+     "iso": {
+      "travel_max_mm": 6.0,
+      "F_max_N": 359.6,
+      "stop": true,
+      "n_stop": 1
+     }
+    }
+   ],
+   "walls": [
+    {
+     "dir": "front",
+     "v": 1.5,
+     "u": 0.463,
+     "check": "pullout_i",
+     "where": "T7-T0",
+     "u100": 0.661,
+     "clr_min_mm": 12.25,
+     "prop_gap0_mm": 99.6,
+     "prop_gap_min_mm": 93.5,
+     "head_gap0_mm": 133.2,
+     "head_gap_min_mm": 127.5,
+     "iso": {
+      "travel_max_mm": 2.13,
+      "F_max_N": 68.8,
+      "stop": false,
+      "n_stop": 0
+     }
+    },
+    {
+     "dir": "side",
+     "v": 1.5,
+     "u": 0.585,
+     "check": "moment_j",
+     "where": "RC-T2",
+     "u100": 0.836,
+     "clr_min_mm": 13.36,
+     "prop_gap0_mm": 32.1,
+     "prop_gap_min_mm": 23.1,
+     "head_gap0_mm": 262.5,
+     "head_gap_min_mm": 254.6,
+     "iso": {
+      "travel_max_mm": 2.77,
+      "F_max_N": 88.5,
+      "stop": false,
+      "n_stop": 0
+     }
+    }
+   ],
+   "vib": {
+    "iso_modes_hz": [
+     40.1,
+     40.9,
+     45.7,
+     53.5,
+     59.3,
+     76.0,
+     76.4,
+     96.1
+    ],
+    "first_elastic_hz": 40.1,
+    "modes": [
+     {
+      "hz": 40.1,
+      "iso_energy": 0.802
+     },
+     {
+      "hz": 40.9,
+      "iso_energy": 0.369
+     },
+     {
+      "hz": 42.6,
+      "iso_energy": 0.18
+     },
+     {
+      "hz": 45.7,
+      "iso_energy": 0.357
+     },
+     {
+      "hz": 53.5,
+      "iso_energy": 0.73
+     },
+     {
+      "hz": 59.3,
+      "iso_energy": 0.843
+     },
+     {
+      "hz": 76.0,
+      "iso_energy": 0.804
+     },
+     {
+      "hz": 76.4,
+      "iso_energy": 0.788
+     },
+     {
+      "hz": 96.1,
+      "iso_energy": 0.885
+     },
+     {
+      "hz": 110.8,
+      "iso_energy": 0.85
+     }
+    ],
+    "core_mode_hz": 170.3,
+    "sensors": [
+     {
+      "name": "FC",
+      "hz": 170.3,
+      "ok": true
+     },
+     {
+      "name": "L2 (head)",
+      "hz": 67.5,
+      "ok": false
+     },
+     {
+      "name": "camera left",
+      "hz": 74.0,
+      "ok": false
+     },
+     {
+      "name": "camera right",
+      "hz": 74.0,
+      "ok": false
+     },
+     {
+      "name": "camera rear",
+      "hz": 310.8,
+      "ok": true
+     }
+    ]
+   },
+   "u_worst": 0.546,
+   "u100_worst": 0.779,
+   "h_est_cm": 100.6,
+   "wall_pass": true,
+   "secs": 223.8
+  },
+  {
+   "id": "O11",
+   "place": "full",
+   "type": "sorbothane",
+   "k": 16,
+   "n_iso": 20,
+   "n_joints": 20,
+   "added_g": 91.6,
+   "mass_g": 2438.5,
+   "inside_g": 1796.5,
+   "K_dir_N_mm": {
+    "x": 190.0,
+    "y": 187.9,
+    "z": 155.5
+   },
+   "sag_1g_mm": 0.113,
+   "f_rigid_body_hz": {
+    "x": 100.9,
+    "y": 100.3,
+    "z": 91.2
+   },
+   "cg_shift_mm": [
+    2.13,
+    -0.01,
+    0.58
+   ],
+   "drops": [
+    {
+     "case": "tilt20 az135 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4",
+     "u": 0.712,
+     "check": "spring capacity",
+     "where": "velcro pack: up the two strap bars' feet, sideways",
+     "u100": 0.758,
+     "h_est_cm": 59.2,
+     "clr_min_mm": 12.72,
+     "prop_gap0_mm": 136.3,
+     "prop_gap_min_mm": 122.4,
+     "head_gap0_mm": 246.1,
+     "head_gap_min_mm": 91.3,
+     "iso": {
+      "travel_max_mm": 4.0,
+      "F_max_N": 2209.3,
+      "stop": true,
+      "n_stop": 10
+     }
+    },
+    {
+     "case": "one foot XB2 tilt 30",
+     "u": 0.533,
+     "check": "pullout_i",
+     "where": "B7-B0",
+     "u100": 0.761,
+     "h_est_cm": 105.6,
+     "clr_min_mm": 12.96,
+     "prop_gap0_mm": 129.6,
+     "prop_gap_min_mm": 116.7,
+     "head_gap0_mm": 313.7,
+     "head_gap_min_mm": 103.7,
+     "iso": {
+      "travel_max_mm": 4.0,
+      "F_max_N": 1137.8,
+      "stop": true,
+      "n_stop": 10
+     }
+    },
+    {
+     "case": "tilt30 az135 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4",
+     "u": 0.555,
+     "check": "pullout_i",
+     "where": "B7-B0",
+     "u100": 0.793,
+     "h_est_cm": 97.4,
+     "clr_min_mm": 12.81,
+     "prop_gap0_mm": 129.6,
+     "prop_gap_min_mm": 116.7,
+     "head_gap0_mm": 312.2,
+     "head_gap_min_mm": 104.2,
+     "iso": {
+      "travel_max_mm": 4.0,
+      "F_max_N": 928.5,
+      "stop": true,
+      "n_stop": 11
+     }
+    }
+   ],
+   "walls": [
+    {
+     "dir": "front",
+     "v": 1.5,
+     "u": 0.448,
+     "check": "pullout_i",
+     "where": "T7-T0",
+     "u100": 0.641,
+     "clr_min_mm": 11.07,
+     "prop_gap0_mm": 99.6,
+     "prop_gap_min_mm": 92.1,
+     "head_gap0_mm": 133.2,
+     "head_gap_min_mm": 126.2,
+     "iso": {
+      "travel_max_mm": 3.14,
+      "F_max_N": 50.3,
+      "stop": false,
+      "n_stop": 0
+     }
+    },
+    {
+     "dir": "side",
+     "v": 1.5,
+     "u": 0.513,
+     "check": "moment_j",
+     "where": "RC-T2",
+     "u100": 0.733,
+     "clr_min_mm": 12.47,
+     "prop_gap0_mm": 32.1,
+     "prop_gap_min_mm": 22.0,
+     "head_gap0_mm": 262.5,
+     "head_gap_min_mm": 254.1,
+     "iso": {
+      "travel_max_mm": 4.0,
+      "F_max_N": 420.3,
+      "stop": true,
+      "n_stop": 1
+     }
+    }
+   ],
+   "vib": {
+    "iso_modes_hz": [
+     30.4,
+     33.5,
+     36.8,
+     42.4,
+     45.4,
+     57.9,
+     58.6,
+     71.3
+    ],
+    "first_elastic_hz": 30.4,
+    "modes": [
+     {
+      "hz": 30.4,
+      "iso_energy": 0.771
+     },
+     {
+      "hz": 33.5,
+      "iso_energy": 0.662
+     },
+     {
+      "hz": 36.8,
+      "iso_energy": 0.66
+     },
+     {
+      "hz": 42.4,
+      "iso_energy": 0.356
+     },
+     {
+      "hz": 45.1,
+      "iso_energy": 0.247
+     },
+     {
+      "hz": 45.4,
+      "iso_energy": 0.501
+     },
+     {
+      "hz": 57.9,
+      "iso_energy": 0.75
+     },
+     {
+      "hz": 58.6,
+      "iso_energy": 0.727
+     },
+     {
+      "hz": 71.3,
+      "iso_energy": 0.812
+     },
+     {
+      "hz": 81.9,
+      "iso_energy": 0.875
+     }
+    ],
+    "core_mode_hz": 1546.7,
+    "sensors": [
+     {
+      "name": "FC",
+      "hz": 1546.7,
+      "ok": true
+     },
+     {
+      "name": "L2 (head)",
+      "hz": 62.0,
+      "ok": false
+     },
+     {
+      "name": "camera left",
+      "hz": 56.7,
+      "ok": false
+     },
+     {
+      "name": "camera right",
+      "hz": 56.7,
+      "ok": false
+     },
+     {
+      "name": "camera rear",
+      "hz": 285.8,
+      "ok": true
+     }
+    ]
+   },
+   "u_worst": 0.712,
+   "u100_worst": 0.793,
+   "h_est_cm": 59.2,
+   "wall_pass": true,
+   "secs": 263.0
+  },
+  {
+   "id": "O12",
+   "place": "full",
+   "type": "silicone",
+   "k": 8,
+   "n_iso": 20,
+   "n_joints": 20,
+   "added_g": 58.4,
+   "mass_g": 2405.3,
+   "inside_g": 1796.5,
+   "K_dir_N_mm": {
+    "x": 160.0,
+    "y": 160.0,
+    "z": 160.0
+   },
+   "sag_1g_mm": 0.11,
+   "f_rigid_body_hz": {
+    "x": 94.4,
+    "y": 94.4,
+    "z": 94.4
+   },
+   "cg_shift_mm": [
+    1.37,
+    -0.01,
+    0.37
+   ],
+   "drops": [
+    {
+     "case": "tilt20 az135 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4",
+     "u": 0.847,
+     "check": "pullout_j",
+     "where": "CMB-T4",
+     "u100": 1.211,
+     "h_est_cm": 41.8,
+     "clr_min_mm": 13.07,
+     "prop_gap0_mm": 136.3,
+     "prop_gap_min_mm": 122.1,
+     "head_gap0_mm": 246.1,
+     "head_gap_min_mm": 90.9,
+     "iso": {
+      "travel_max_mm": 3.0,
+      "F_max_N": 1295.2,
+      "stop": true,
+      "n_stop": 16
+     }
+    },
+    {
+     "case": "one foot XB2 tilt 30",
+     "u": 0.865,
+     "check": "pullout_j",
+     "where": "CMB-T4",
+     "u100": 1.235,
+     "h_est_cm": 40.1,
+     "clr_min_mm": 12.49,
+     "prop_gap0_mm": 129.6,
+     "prop_gap_min_mm": 117.1,
+     "head_gap0_mm": 313.6,
+     "head_gap_min_mm": 105.6,
+     "iso": {
+      "travel_max_mm": 3.0,
+      "F_max_N": 1685.9,
+      "stop": true,
+      "n_stop": 13
+     }
+    },
+    {
+     "case": "tilt30 az135 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4",
+     "u": 0.874,
+     "check": "pullout_j",
+     "where": "CMB-T4",
+     "u100": 1.249,
+     "h_est_cm": 39.2,
+     "clr_min_mm": 12.5,
+     "prop_gap0_mm": 129.6,
+     "prop_gap_min_mm": 117.1,
+     "head_gap0_mm": 312.2,
+     "head_gap_min_mm": 105.7,
+     "iso": {
+      "travel_max_mm": 3.0,
+      "F_max_N": 1715.0,
+      "stop": true,
+      "n_stop": 15
+     }
+    }
+   ],
+   "walls": [
+    {
+     "dir": "front",
+     "v": 1.5,
+     "u": 0.453,
+     "check": "moment_i",
+     "where": "HL+-CH+",
+     "u100": 0.647,
+     "clr_min_mm": 10.86,
+     "prop_gap0_mm": 99.6,
+     "prop_gap_min_mm": 91.8,
+     "head_gap0_mm": 133.2,
+     "head_gap_min_mm": 125.7,
+     "iso": {
+      "travel_max_mm": 3.0,
+      "F_max_N": 446.6,
+      "stop": true,
+      "n_stop": 9
+     }
+    },
+    {
+     "dir": "side",
+     "v": 1.5,
+     "u": 0.612,
+     "check": "spring capacity",
+     "where": "velcro pack: up the two strap bars' feet, sideways",
+     "u100": 0.81,
+     "clr_min_mm": 12.6,
+     "prop_gap0_mm": 32.1,
+     "prop_gap_min_mm": 21.8,
+     "head_gap0_mm": 262.5,
+     "head_gap_min_mm": 253.7,
+     "iso": {
+      "travel_max_mm": 3.0,
+      "F_max_N": 1264.0,
+      "stop": true,
+      "n_stop": 10
+     }
+    }
+   ],
+   "vib": {
+    "iso_modes_hz": [
+     24.2,
+     27.9,
+     29.9,
+     34.6,
+     46.0,
+     46.7,
+     56.8,
+     62.8
+    ],
+    "first_elastic_hz": 24.2,
+    "modes": [
+     {
+      "hz": 24.2,
+      "iso_energy": 0.682
+     },
+     {
+      "hz": 27.9,
+      "iso_energy": 0.625
+     },
+     {
+      "hz": 29.9,
+      "iso_energy": 0.679
+     },
+     {
+      "hz": 34.6,
+      "iso_energy": 0.697
+     },
+     {
+      "hz": 42.2,
+      "iso_energy": 0.267
+     },
+     {
+      "hz": 43.4,
+      "iso_energy": 0.087
+     },
+     {
+      "hz": 46.0,
+      "iso_energy": 0.588
+     },
+     {
+      "hz": 46.7,
+      "iso_energy": 0.611
+     },
+     {
+      "hz": 56.8,
+      "iso_energy": 0.564
+     },
+     {
+      "hz": 62.8,
+      "iso_energy": 0.827
+     }
+    ],
+    "core_mode_hz": 1549.6,
+    "sensors": [
+     {
+      "name": "FC",
+      "hz": 1549.6,
+      "ok": true
+     },
+     {
+      "name": "L2 (head)",
+      "hz": 58.5,
+      "ok": false
+     },
+     {
+      "name": "camera left",
+      "hz": 44.5,
+      "ok": false
+     },
+     {
+      "name": "camera right",
+      "hz": 44.5,
+      "ok": false
+     },
+     {
+      "name": "camera rear",
+      "hz": 279.7,
+      "ok": true
+     }
+    ]
+   },
+   "u_worst": 0.874,
+   "u100_worst": 1.249,
+   "h_est_cm": 39.3,
+   "wall_pass": true,
+   "secs": 264.2
+  },
+  {
+   "id": "O13",
+   "place": "full",
+   "type": "balls",
+   "k": 8,
+   "n_iso": 20,
+   "n_joints": 20,
+   "added_g": 64.4,
+   "mass_g": 2411.3,
+   "inside_g": 1796.5,
+   "K_dir_N_mm": {
+    "x": 111.2,
+    "y": 110.5,
+    "z": 98.3
+   },
+   "sag_1g_mm": 0.179,
+   "f_rigid_body_hz": {
+    "x": 78.4,
+    "y": 78.2,
+    "z": 73.7
+   },
+   "cg_shift_mm": [
+    1.49,
+    -0.01,
+    0.41
+   ],
+   "drops": [
+    {
+     "case": "tilt20 az135 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4",
+     "u": 0.898,
+     "check": "spring capacity",
+     "where": "velcro pack: up the two strap bars' feet, sideways",
+     "u100": 1.187,
+     "h_est_cm": 37.2,
+     "clr_min_mm": 12.35,
+     "prop_gap0_mm": 136.3,
+     "prop_gap_min_mm": 121.1,
+     "head_gap0_mm": 246.1,
+     "head_gap_min_mm": 91.5,
+     "iso": {
+      "travel_max_mm": 4.0,
+      "F_max_N": 2587.3,
+      "stop": true,
+      "n_stop": 13
+     }
+    },
+    {
+     "case": "one foot XB2 tilt 30",
+     "u": 0.847,
+     "check": "pullout_j",
+     "where": "CMB-T4",
+     "u100": 1.21,
+     "h_est_cm": 41.8,
+     "clr_min_mm": 12.12,
+     "prop_gap0_mm": 129.6,
+     "prop_gap_min_mm": 116.4,
+     "head_gap0_mm": 313.6,
+     "head_gap_min_mm": 104.1,
+     "iso": {
+      "travel_max_mm": 4.0,
+      "F_max_N": 1727.7,
+      "stop": true,
+      "n_stop": 11
+     }
+    },
+    {
+     "case": "tilt30 az135 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4",
+     "u": 0.875,
+     "check": "pullout_j",
+     "where": "CMB-T4",
+     "u100": 1.25,
+     "h_est_cm": 39.2,
+     "clr_min_mm": 12.12,
+     "prop_gap0_mm": 129.6,
+     "prop_gap_min_mm": 116.4,
+     "head_gap0_mm": 312.2,
+     "head_gap_min_mm": 104.2,
+     "iso": {
+      "travel_max_mm": 4.0,
+      "F_max_N": 1009.3,
+      "stop": true,
+      "n_stop": 12
+     }
+    }
+   ],
+   "walls": [
+    {
+     "dir": "front",
+     "v": 1.5,
+     "u": 0.462,
+     "check": "moment_i",
+     "where": "HL+-CH+",
+     "u100": 0.66,
+     "clr_min_mm": 10.14,
+     "prop_gap0_mm": 99.6,
+     "prop_gap_min_mm": 91.0,
+     "head_gap0_mm": 133.2,
+     "head_gap_min_mm": 125.0,
+     "iso": {
+      "travel_max_mm": 4.0,
+      "F_max_N": 889.7,
+      "stop": true,
+      "n_stop": 5
+     }
+    },
+    {
+     "dir": "side",
+     "v": 1.5,
+     "u": 0.531,
+     "check": "moment_j",
+     "where": "T0-T1",
+     "u100": 0.759,
+     "clr_min_mm": 12.0,
+     "prop_gap0_mm": 32.1,
+     "prop_gap_min_mm": 21.1,
+     "head_gap0_mm": 262.5,
+     "head_gap_min_mm": 253.3,
+     "iso": {
+      "travel_max_mm": 4.0,
+      "F_max_N": 595.8,
+      "stop": true,
+      "n_stop": 7
+     }
+    }
+   ],
+   "vib": {
+    "iso_modes_hz": [
+     23.9,
+     27.2,
+     29.2,
+     34.1,
+     45.9,
+     46.6,
+     56.3,
+     61.5
+    ],
+    "first_elastic_hz": 23.9,
+    "modes": [
+     {
+      "hz": 23.9,
+      "iso_energy": 0.712
+     },
+     {
+      "hz": 27.2,
+      "iso_energy": 0.667
+     },
+     {
+      "hz": 29.2,
+      "iso_energy": 0.719
+     },
+     {
+      "hz": 34.1,
+      "iso_energy": 0.715
+     },
+     {
+      "hz": 41.9,
+      "iso_energy": 0.297
+     },
+     {
+      "hz": 43.3,
+      "iso_energy": 0.093
+     },
+     {
+      "hz": 45.9,
+      "iso_energy": 0.589
+     },
+     {
+      "hz": 46.6,
+      "iso_energy": 0.617
+     },
+     {
+      "hz": 56.3,
+      "iso_energy": 0.565
+     },
+     {
+      "hz": 61.5,
+      "iso_energy": 0.851
+     }
+    ],
+    "core_mode_hz": 1548.7,
+    "sensors": [
+     {
+      "name": "FC",
+      "hz": 1548.7,
+      "ok": true
+     },
+     {
+      "name": "L2 (head)",
+      "hz": 58.0,
+      "ok": false
+     },
+     {
+      "name": "camera left",
+      "hz": 45.7,
+      "ok": false
+     },
+     {
+      "name": "camera right",
+      "hz": 45.7,
+      "ok": false
+     },
+     {
+      "name": "camera rear",
+      "hz": 276.5,
+      "ok": true
+     }
+    ]
+   },
+   "u_worst": 0.898,
+   "u100_worst": 1.25,
+   "h_est_cm": 37.2,
+   "wall_pass": true,
+   "secs": 230.0
+  },
+  {
+   "id": "O14",
+   "place": "full",
+   "type": "shear",
+   "k": 4,
+   "n_iso": 20,
+   "n_joints": 20,
+   "added_g": 88.8,
+   "mass_g": 2435.7,
+   "inside_g": 1796.5,
+   "K_dir_N_mm": {
+    "x": 323.8,
+    "y": 327.7,
+    "z": 388.5
+   },
+   "sag_1g_mm": 0.045,
+   "f_rigid_body_hz": {
+    "x": 131.9,
+    "y": 132.7,
+    "z": 144.5
+   },
+   "cg_shift_mm": [
+    2.05,
+    -0.01,
+    0.56
+   ],
+   "drops": [
+    {
+     "case": "tilt20 az135 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4",
+     "u": 0.839,
+     "check": "pullout_j",
+     "where": "CMB-T3",
+     "u100": 1.198,
+     "h_est_cm": 42.6,
+     "clr_min_mm": 8.57,
+     "prop_gap0_mm": 136.3,
+     "prop_gap_min_mm": 118.6,
+     "head_gap0_mm": 246.1,
+     "head_gap_min_mm": 88.4,
+     "iso": {
+      "travel_max_mm": 6.0,
+      "F_max_N": 2208.0,
+      "stop": true,
+      "n_stop": 12
+     }
+    },
+    {
+     "case": "one foot XB2 tilt 30",
+     "u": 0.667,
+     "check": "pullout_j",
+     "where": "CMB-T4",
+     "u100": 0.953,
+     "h_est_cm": 67.4,
+     "clr_min_mm": 11.29,
+     "prop_gap0_mm": 129.6,
+     "prop_gap_min_mm": 114.8,
+     "head_gap0_mm": 313.7,
+     "head_gap_min_mm": 99.4,
+     "iso": {
+      "travel_max_mm": 6.0,
+      "F_max_N": 1180.3,
+      "stop": true,
+      "n_stop": 11
+     }
+    },
+    {
+     "case": "tilt30 az135 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4",
+     "u": 0.665,
+     "check": "pullout_j",
+     "where": "CMB-T4",
+     "u100": 0.95,
+     "h_est_cm": 67.8,
+     "clr_min_mm": 11.3,
+     "prop_gap0_mm": 129.6,
+     "prop_gap_min_mm": 114.8,
+     "head_gap0_mm": 312.2,
+     "head_gap_min_mm": 100.0,
+     "iso": {
+      "travel_max_mm": 6.0,
+      "F_max_N": 2143.5,
+      "stop": true,
+      "n_stop": 12
+     }
+    }
+   ],
+   "walls": [
+    {
+     "dir": "front",
+     "v": 1.5,
+     "u": 0.448,
+     "check": "moment_j",
+     "where": "HU--RC",
+     "u100": 0.64,
+     "clr_min_mm": 8.7,
+     "prop_gap0_mm": 99.6,
+     "prop_gap_min_mm": 89.4,
+     "head_gap0_mm": 133.2,
+     "head_gap_min_mm": 123.3,
+     "iso": {
+      "travel_max_mm": 6.0,
+      "F_max_N": 92.4,
+      "stop": true,
+      "n_stop": 3
+     }
+    },
+    {
+     "dir": "side",
+     "v": 1.5,
+     "u": 0.535,
+     "check": "moment_j",
+     "where": "RC-T1",
+     "u100": 0.765,
+     "clr_min_mm": 10.6,
+     "prop_gap0_mm": 32.1,
+     "prop_gap_min_mm": 19.5,
+     "head_gap0_mm": 262.5,
+     "head_gap_min_mm": 252.4,
+     "iso": {
+      "travel_max_mm": 6.0,
+      "F_max_N": 484.2,
+      "stop": true,
+      "n_stop": 4
+     }
+    }
+   ],
+   "vib": {
+    "iso_modes_hz": [
+     20.7,
+     24.8,
+     26.4,
+     29.5,
+     37.9,
+     38.2,
+     39.2,
+     51.3
+    ],
+    "first_elastic_hz": 20.7,
+    "modes": [
+     {
+      "hz": 20.7,
+      "iso_energy": 0.571
+     },
+     {
+      "hz": 24.8,
+      "iso_energy": 0.55
+     },
+     {
+      "hz": 26.4,
+      "iso_energy": 0.521
+     },
+     {
+      "hz": 29.5,
+      "iso_energy": 0.584
+     },
+     {
+      "hz": 37.9,
+      "iso_energy": 0.457
+     },
+     {
+      "hz": 38.2,
+      "iso_energy": 0.492
+     },
+     {
+      "hz": 39.2,
+      "iso_energy": 0.386
+     },
+     {
+      "hz": 43.3,
+      "iso_energy": 0.1
+     },
+     {
+      "hz": 50.9,
+      "iso_energy": 0.239
+     },
+     {
+      "hz": 51.3,
+      "iso_energy": 0.643
+     }
+    ],
+    "core_mode_hz": 1547.9,
+    "sensors": [
+     {
+      "name": "FC",
+      "hz": 1547.9,
+      "ok": true
+     },
+     {
+      "name": "L2 (head)",
+      "hz": 78.3,
+      "ok": false
+     },
+     {
+      "name": "camera left",
+      "hz": 37.9,
+      "ok": false
+     },
+     {
+      "name": "camera right",
+      "hz": 37.9,
+      "ok": false
+     },
+     {
+      "name": "camera rear",
+      "hz": 267.3,
+      "ok": true
+     }
+    ]
+   },
+   "u_worst": 0.839,
+   "u100_worst": 1.198,
+   "h_est_cm": 42.6,
+   "wall_pass": true,
+   "secs": 252.9
+  },
+  {
+   "id": "O15",
+   "place": "full",
+   "type": "wire",
+   "k": 16,
+   "n_iso": 20,
+   "n_joints": 20,
+   "added_g": 146.0,
+   "mass_g": 2492.9,
+   "inside_g": 1796.5,
+   "K_dir_N_mm": {
+    "x": 222.5,
+    "y": 220.9,
+    "z": 196.6
+   },
+   "sag_1g_mm": 0.09,
+   "f_rigid_body_hz": {
+    "x": 106.0,
+    "y": 105.6,
+    "z": 99.6
+   },
+   "cg_shift_mm": [
+    3.21,
+    -0.01,
+    0.88
+   ],
+   "drops": [
+    {
+     "case": "tilt20 az135 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4",
+     "u": 0.549,
+     "check": "pullout_j",
+     "where": "CMB-T3",
+     "u100": 0.784,
+     "h_est_cm": 99.6,
+     "clr_min_mm": 12.57,
+     "prop_gap0_mm": 136.3,
+     "prop_gap_min_mm": 121.1,
+     "head_gap0_mm": 246.1,
+     "head_gap_min_mm": 89.9,
+     "iso": {
+      "travel_max_mm": 6.0,
+      "F_max_N": 612.0,
+      "stop": true,
+      "n_stop": 4
+     }
+    },
+    {
+     "case": "one foot XB2 tilt 30",
+     "u": 0.52,
+     "check": "pullout_j",
+     "where": "CMB-T4",
+     "u100": 0.743,
+     "h_est_cm": 110.9,
+     "clr_min_mm": 12.27,
+     "prop_gap0_mm": 129.6,
+     "prop_gap_min_mm": 115.5,
+     "head_gap0_mm": 313.9,
+     "head_gap_min_mm": 102.5,
+     "iso": {
+      "travel_max_mm": 6.0,
+      "F_max_N": 1081.2,
+      "stop": true,
+      "n_stop": 4
+     }
+    },
+    {
+     "case": "tilt30 az135 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4",
+     "u": 0.51,
+     "check": "pullout_j",
+     "where": "CMB-T4",
+     "u100": 0.729,
+     "h_est_cm": 115.2,
+     "clr_min_mm": 12.04,
+     "prop_gap0_mm": 129.6,
+     "prop_gap_min_mm": 115.5,
+     "head_gap0_mm": 312.2,
+     "head_gap_min_mm": 103.2,
+     "iso": {
+      "travel_max_mm": 6.0,
+      "F_max_N": 805.8,
+      "stop": true,
+      "n_stop": 3
+     }
+    }
+   ],
+   "walls": [
+    {
+     "dir": "front",
+     "v": 1.5,
+     "u": 0.455,
+     "check": "pullout_i",
+     "where": "T7-T0",
+     "u100": 0.65,
+     "clr_min_mm": 10.92,
+     "prop_gap0_mm": 99.6,
+     "prop_gap_min_mm": 91.9,
+     "head_gap0_mm": 133.2,
+     "head_gap_min_mm": 126.1,
+     "iso": {
+      "travel_max_mm": 3.32,
+      "F_max_N": 53.2,
+      "stop": false,
+      "n_stop": 0
+     }
+    },
+    {
+     "dir": "side",
+     "v": 1.5,
+     "u": 0.512,
+     "check": "moment_j",
+     "where": "RC-T2",
+     "u100": 0.731,
+     "clr_min_mm": 12.18,
+     "prop_gap0_mm": 32.1,
+     "prop_gap_min_mm": 21.6,
+     "head_gap0_mm": 262.5,
+     "head_gap_min_mm": 253.8,
+     "iso": {
+      "travel_max_mm": 4.89,
+      "F_max_N": 78.2,
+      "stop": false,
+      "n_stop": 0
+     }
+    }
+   ],
+   "vib": {
+    "iso_modes_hz": [
+     30.6,
+     34.0,
+     37.0,
+     42.4,
+     45.4,
+     57.5,
+     58.2,
+     71.1
+    ],
+    "first_elastic_hz": 30.6,
+    "modes": [
+     {
+      "hz": 30.6,
+      "iso_energy": 0.762
+     },
+     {
+      "hz": 34.0,
+      "iso_energy": 0.646
+     },
+     {
+      "hz": 37.0,
+      "iso_energy": 0.644
+     },
+     {
+      "hz": 42.4,
+      "iso_energy": 0.326
+     },
+     {
+      "hz": 44.9,
+      "iso_energy": 0.254
+     },
+     {
+      "hz": 45.4,
+      "iso_energy": 0.536
+     },
+     {
+      "hz": 57.5,
+      "iso_energy": 0.75
+     },
+     {
+      "hz": 58.2,
+      "iso_energy": 0.726
+     },
+     {
+      "hz": 71.1,
+      "iso_energy": 0.805
+     },
+     {
+      "hz": 81.3,
+      "iso_energy": 0.865
+     }
+    ],
+    "core_mode_hz": 1546.1,
+    "sensors": [
+     {
+      "name": "FC",
+      "hz": 1546.1,
+      "ok": true
+     },
+     {
+      "name": "L2 (head)",
+      "hz": 60.9,
+      "ok": false
+     },
+     {
+      "name": "camera left",
+      "hz": 56.3,
+      "ok": false
+     },
+     {
+      "name": "camera right",
+      "hz": 56.3,
+      "ok": false
+     },
+     {
+      "name": "camera rear",
+      "hz": 264.7,
+      "ok": true
+     }
+    ]
+   },
+   "u_worst": 0.549,
+   "u100_worst": 0.784,
+   "h_est_cm": 99.5,
+   "wall_pass": true,
+   "secs": 212.0
+  },
+  {
+   "id": "O16",
+   "place": "full",
+   "type": "tpu_flex",
+   "k": 8,
+   "preload": 15.0,
+   "n_iso": 20,
+   "n_joints": 20,
+   "added_g": 74.4,
+   "mass_g": 2421.3,
+   "inside_g": 1796.5,
+   "K_dir_N_mm": {
+    "x": 160.0,
+    "y": 160.0,
+    "z": 160.0
+   },
+   "sag_1g_mm": 0.0,
+   "f_rigid_body_hz": {
+    "x": 93.5,
+    "y": 93.5,
+    "z": 93.5
+   },
+   "cg_shift_mm": [
+    1.73,
+    -0.01,
+    0.47
+   ],
+   "drops": [
+    {
+     "case": "tilt20 az135 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4",
+     "u": 0.511,
+     "check": "pullout_j",
+     "where": "CMB-T3",
+     "u100": 0.729,
+     "h_est_cm": 115.1,
+     "clr_min_mm": 11.56,
+     "prop_gap0_mm": 136.3,
+     "prop_gap_min_mm": 123.5,
+     "head_gap0_mm": 246.1,
+     "head_gap_min_mm": 89.0,
+     "iso": {
+      "travel_max_mm": 6.0,
+      "F_max_N": 871.9,
+      "stop": true,
+      "n_stop": 7
+     }
+    },
+    {
+     "case": "one foot XB2 tilt 30",
+     "u": 0.499,
+     "check": "pullout_j",
+     "where": "CMB-T4",
+     "u100": 0.713,
+     "h_est_cm": 120.3,
+     "clr_min_mm": 11.74,
+     "prop_gap0_mm": 129.6,
+     "prop_gap_min_mm": 117.3,
+     "head_gap0_mm": 313.6,
+     "head_gap_min_mm": 101.5,
+     "iso": {
+      "travel_max_mm": 6.0,
+      "F_max_N": 827.3,
+      "stop": true,
+      "n_stop": 5
+     }
+    },
+    {
+     "case": "tilt30 az135 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4",
+     "u": 0.499,
+     "check": "pullout_j",
+     "where": "CMB-T4",
+     "u100": 0.712,
+     "h_est_cm": 120.7,
+     "clr_min_mm": 11.72,
+     "prop_gap0_mm": 129.6,
+     "prop_gap_min_mm": 117.3,
+     "head_gap0_mm": 312.2,
+     "head_gap_min_mm": 101.6,
+     "iso": {
+      "travel_max_mm": 6.0,
+      "F_max_N": 903.1,
+      "stop": true,
+      "n_stop": 5
+     }
+    }
+   ],
+   "walls": [
+    {
+     "dir": "front",
+     "v": 1.5,
+     "u": 0.471,
+     "check": "pullout_i",
+     "where": "T7-T0",
+     "u100": 0.673,
+     "clr_min_mm": 11.1,
+     "prop_gap0_mm": 99.6,
+     "prop_gap_min_mm": 92.2,
+     "head_gap0_mm": 133.2,
+     "head_gap_min_mm": 126.4,
+     "iso": {
+      "travel_max_mm": 3.33,
+      "F_max_N": 45.2,
+      "stop": false,
+      "n_stop": 0
+     }
+    },
+    {
+     "dir": "side",
+     "v": 1.5,
+     "u": 0.59,
+     "check": "moment_j",
+     "where": "RC-T2",
+     "u100": 0.844,
+     "clr_min_mm": 12.22,
+     "prop_gap0_mm": 32.1,
+     "prop_gap_min_mm": 22.1,
+     "head_gap0_mm": 262.5,
+     "head_gap_min_mm": 254.4,
+     "iso": {
+      "travel_max_mm": 5.98,
+      "F_max_N": 62.9,
+      "stop": false,
+      "n_stop": 0
+     }
+    }
+   ],
+   "vib": {
+    "iso_modes_hz": [],
+    "first_elastic_hz": 48.5,
+    "modes": [
+     {
+      "hz": 48.5,
+      "iso_energy": 0.011
+     },
+     {
+      "hz": 52.8,
+      "iso_energy": 0.013
+     },
+     {
+      "hz": 149.8,
+      "iso_energy": 0.008
+     },
+     {
+      "hz": 204.4,
+      "iso_energy": 0.016
+     },
+     {
+      "hz": 227.4,
+      "iso_energy": 0.002
+     },
+     {
+      "hz": 250.3,
+      "iso_energy": 0.006
+     },
+     {
+      "hz": 314.7,
+      "iso_energy": 0.025
+     },
+     {
+      "hz": 317.0,
+      "iso_energy": 0.007
+     },
+     {
+      "hz": 382.4,
+      "iso_energy": 0.006
+     },
+     {
+      "hz": 389.8,
+      "iso_energy": 0.005
+     }
+    ],
+    "core_mode_hz": 1623.6,
+    "sensors": [
+     {
+      "name": "FC",
+      "hz": 1623.6,
+      "ok": true
+     },
+     {
+      "name": "L2 (head)",
+      "hz": 1330.3,
+      "ok": true
+     },
+     {
+      "name": "camera left",
+      "hz": 226.6,
+      "ok": true
+     },
+     {
+      "name": "camera right",
+      "hz": 226.6,
+      "ok": true
+     },
+     {
+      "name": "camera rear",
+      "hz": 1327.0,
+      "ok": true
+     }
+    ]
+   },
+   "u_worst": 0.511,
+   "u100_worst": 0.729,
+   "h_est_cm": 114.9,
+   "wall_pass": true,
+   "secs": 759.2
+  },
+  {
+   "id": "O17",
+   "place": "full",
+   "type": "tpu_flex",
+   "k": 8,
+   "preload": 30.0,
+   "n_iso": 20,
+   "n_joints": 20,
+   "added_g": 74.4,
+   "mass_g": 2421.3,
+   "inside_g": 1796.5,
+   "K_dir_N_mm": {
+    "x": 160.0,
+    "y": 160.0,
+    "z": 160.0
+   },
+   "sag_1g_mm": 0.0,
+   "f_rigid_body_hz": {
+    "x": 93.5,
+    "y": 93.5,
+    "z": 93.5
+   },
+   "cg_shift_mm": [
+    1.73,
+    -0.01,
+    0.47
+   ],
+   "drops": [
+    {
+     "case": "tilt20 az135 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4",
+     "u": 0.646,
+     "check": "pullout_j",
+     "where": "CMB-T4",
+     "u100": 0.922,
+     "h_est_cm": 72.0,
+     "clr_min_mm": 12.78,
+     "prop_gap0_mm": 136.3,
+     "prop_gap_min_mm": 124.7,
+     "head_gap0_mm": 246.1,
+     "head_gap_min_mm": 90.5,
+     "iso": {
+      "travel_max_mm": 6.0,
+      "F_max_N": 522.3,
+      "stop": true,
+      "n_stop": 3
+     }
+    },
+    {
+     "case": "one foot XB2 tilt 30",
+     "u": 0.541,
+     "check": "pullout_j",
+     "where": "CMB-T4",
+     "u100": 0.772,
+     "h_est_cm": 102.6,
+     "clr_min_mm": 12.18,
+     "prop_gap0_mm": 129.6,
+     "prop_gap_min_mm": 117.7,
+     "head_gap0_mm": 313.6,
+     "head_gap_min_mm": 101.8,
+     "iso": {
+      "travel_max_mm": 6.0,
+      "F_max_N": 461.6,
+      "stop": true,
+      "n_stop": 3
+     }
+    },
+    {
+     "case": "tilt30 az135 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4",
+     "u": 0.539,
+     "check": "pullout_j",
+     "where": "CMB-T4",
+     "u100": 0.77,
+     "h_est_cm": 103.2,
+     "clr_min_mm": 12.17,
+     "prop_gap0_mm": 129.6,
+     "prop_gap_min_mm": 117.7,
+     "head_gap0_mm": 312.2,
+     "head_gap_min_mm": 101.8,
+     "iso": {
+      "travel_max_mm": 6.0,
+      "F_max_N": 287.9,
+      "stop": true,
+      "n_stop": 3
+     }
+    }
+   ],
+   "walls": [
+    {
+     "dir": "front",
+     "v": 1.5,
+     "u": 0.502,
+     "check": "pullout_i",
+     "where": "T7-T0",
+     "u100": 0.717,
+     "clr_min_mm": 12.2,
+     "prop_gap0_mm": 99.6,
+     "prop_gap_min_mm": 93.5,
+     "head_gap0_mm": 133.2,
+     "head_gap_min_mm": 127.6,
+     "iso": {
+      "travel_max_mm": 1.93,
+      "F_max_N": 56.3,
+      "stop": false,
+      "n_stop": 0
+     }
+    },
+    {
+     "dir": "side",
+     "v": 1.5,
+     "u": 0.61,
+     "check": "moment_j",
+     "where": "RC-T2",
+     "u100": 0.871,
+     "clr_min_mm": 12.82,
+     "prop_gap0_mm": 32.1,
+     "prop_gap_min_mm": 22.8,
+     "head_gap0_mm": 262.5,
+     "head_gap_min_mm": 255.0,
+     "iso": {
+      "travel_max_mm": 4.37,
+      "F_max_N": 65.0,
+      "stop": false,
+      "n_stop": 0
+     }
+    }
+   ],
+   "vib": {
+    "iso_modes_hz": [],
+    "first_elastic_hz": 48.5,
+    "modes": [
+     {
+      "hz": 48.5,
+      "iso_energy": 0.011
+     },
+     {
+      "hz": 52.8,
+      "iso_energy": 0.013
+     },
+     {
+      "hz": 149.8,
+      "iso_energy": 0.008
+     },
+     {
+      "hz": 204.4,
+      "iso_energy": 0.016
+     },
+     {
+      "hz": 227.4,
+      "iso_energy": 0.002
+     },
+     {
+      "hz": 250.3,
+      "iso_energy": 0.006
+     },
+     {
+      "hz": 314.7,
+      "iso_energy": 0.025
+     },
+     {
+      "hz": 317.0,
+      "iso_energy": 0.007
+     },
+     {
+      "hz": 382.4,
+      "iso_energy": 0.006
+     },
+     {
+      "hz": 389.8,
+      "iso_energy": 0.005
+     }
+    ],
+    "core_mode_hz": 1623.6,
+    "sensors": [
+     {
+      "name": "FC",
+      "hz": 1623.6,
+      "ok": true
+     },
+     {
+      "name": "L2 (head)",
+      "hz": 1330.3,
+      "ok": true
+     },
+     {
+      "name": "camera left",
+      "hz": 226.6,
+      "ok": true
+     },
+     {
+      "name": "camera right",
+      "hz": 226.6,
+      "ok": true
+     },
+     {
+      "name": "camera rear",
+      "hz": 1327.0,
+      "ok": true
+     }
+    ]
+   },
+   "u_worst": 0.646,
+   "u100_worst": 0.922,
+   "h_est_cm": 71.9,
+   "wall_pass": true,
+   "secs": 443.4
+  },
+  {
+   "id": "O18",
+   "place": "full",
+   "type": "tpu_flex",
+   "k": 3,
+   "stage": 9.0,
+   "k2": 16,
+   "n_iso": 20,
+   "n_joints": 20,
+   "added_g": 74.4,
+   "mass_g": 2421.3,
+   "inside_g": 1796.5,
+   "K_dir_N_mm": {
+    "x": 60.0,
+    "y": 60.0,
+    "z": 60.0
+   },
+   "sag_1g_mm": 0.294,
+   "f_rigid_body_hz": {
+    "x": 57.3,
+    "y": 57.3,
+    "z": 57.3
+   },
+   "cg_shift_mm": [
+    1.73,
+    -0.01,
+    0.47
+   ],
+   "drops": [
+    {
+     "case": "tilt20 az135 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4",
+     "u": 0.749,
+     "check": "pullout_j",
+     "where": "CMB-T4",
+     "u100": 1.07,
+     "h_est_cm": 53.5,
+     "clr_min_mm": 9.93,
+     "prop_gap0_mm": 136.3,
+     "prop_gap_min_mm": 117.3,
+     "head_gap0_mm": 246.1,
+     "head_gap_min_mm": 89.1,
+     "iso": {
+      "travel_max_mm": 6.0,
+      "F_max_N": 1476.2,
+      "stop": true,
+      "n_stop": 8
+     }
+    },
+    {
+     "case": "one foot XB2 tilt 30",
+     "u": 0.766,
+     "check": "spring capacity",
+     "where": "velcro pack: up the two strap bars' feet, sideways",
+     "u100": 0.866,
+     "h_est_cm": 51.2,
+     "clr_min_mm": 11.16,
+     "prop_gap0_mm": 129.6,
+     "prop_gap_min_mm": 114.4,
+     "head_gap0_mm": 313.6,
+     "head_gap_min_mm": 97.8,
+     "iso": {
+      "travel_max_mm": 6.0,
+      "F_max_N": 1873.4,
+      "stop": true,
+      "n_stop": 8
+     }
+    },
+    {
+     "case": "tilt30 az135 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4",
+     "u": 0.661,
+     "check": "spring capacity",
+     "where": "velcro pack: up the two strap bars' feet, sideways",
+     "u100": 0.679,
+     "h_est_cm": 68.7,
+     "clr_min_mm": 10.98,
+     "prop_gap0_mm": 129.6,
+     "prop_gap_min_mm": 114.4,
+     "head_gap0_mm": 312.2,
+     "head_gap_min_mm": 98.6,
+     "iso": {
+      "travel_max_mm": 6.0,
+      "F_max_N": 1274.9,
+      "stop": true,
+      "n_stop": 10
+     }
+    }
+   ],
+   "walls": [
+    {
+     "dir": "front",
+     "v": 1.5,
+     "u": 0.443,
+     "check": "pullout_i",
+     "where": "T7-T0",
+     "u100": 0.633,
+     "clr_min_mm": 8.72,
+     "prop_gap0_mm": 99.6,
+     "prop_gap_min_mm": 89.5,
+     "head_gap0_mm": 133.2,
+     "head_gap_min_mm": 123.6,
+     "iso": {
+      "travel_max_mm": 6.0,
+      "F_max_N": 144.4,
+      "stop": true,
+      "n_stop": 2
+     }
+    },
+    {
+     "dir": "side",
+     "v": 1.5,
+     "u": 0.547,
+     "check": "moment_j",
+     "where": "RC-T1",
+     "u100": 0.781,
+     "clr_min_mm": 10.38,
+     "prop_gap0_mm": 32.1,
+     "prop_gap_min_mm": 19.6,
+     "head_gap0_mm": 262.5,
+     "head_gap_min_mm": 252.2,
+     "iso": {
+      "travel_max_mm": 6.0,
+      "F_max_N": 699.0,
+      "stop": true,
+      "n_stop": 2
+     }
+    }
+   ],
+   "vib": {
+    "iso_modes_hz": [
+     17.8,
+     20.6,
+     21.8,
+     25.2,
+     33.6,
+     35.4,
+     36.4,
+     40.3
+    ],
+    "first_elastic_hz": 17.8,
+    "modes": [
+     {
+      "hz": 17.8,
+      "iso_energy": 0.594
+     },
+     {
+      "hz": 20.6,
+      "iso_energy": 0.619
+     },
+     {
+      "hz": 21.8,
+      "iso_energy": 0.625
+     },
+     {
+      "hz": 25.2,
+      "iso_energy": 0.595
+     },
+     {
+      "hz": 33.6,
+      "iso_energy": 0.591
+     },
+     {
+      "hz": 35.4,
+      "iso_energy": 0.404
+     },
+     {
+      "hz": 36.4,
+      "iso_energy": 0.415
+     },
+     {
+      "hz": 40.3,
+      "iso_energy": 0.595
+     },
+     {
+      "hz": 44.7,
+      "iso_energy": 0.232
+     },
+     {
+      "hz": 48.7,
+      "iso_energy": 0.136
+     }
+    ],
+    "core_mode_hz": 1549.1,
+    "sensors": [
+     {
+      "name": "FC",
+      "hz": 1549.1,
+      "ok": true
+     },
+     {
+      "name": "L2 (head)",
+      "hz": 70.0,
+      "ok": false
+     },
+     {
+      "name": "camera left",
+      "hz": 35.2,
+      "ok": false
+     },
+     {
+      "name": "camera right",
+      "hz": 35.2,
+      "ok": false
+     },
+     {
+      "name": "camera rear",
+      "hz": 268.1,
+      "ok": true
+     }
+    ]
+   },
+   "u_worst": 0.766,
+   "u100_worst": 1.07,
+   "h_est_cm": 51.1,
+   "wall_pass": true,
+   "secs": 225.9
+  },
+  {
+   "id": "O19",
+   "place": "full",
+   "type": "tpu_flex",
+   "k": 8,
+   "stroke": [
+    5.0,
+    5.0
+   ],
+   "n_iso": 20,
+   "n_joints": 20,
+   "added_g": 74.4,
+   "mass_g": 2421.3,
+   "inside_g": 1796.5,
+   "K_dir_N_mm": {
+    "x": 160.0,
+    "y": 160.0,
+    "z": 160.0
+   },
+   "sag_1g_mm": 0.11,
+   "f_rigid_body_hz": {
+    "x": 93.5,
+    "y": 93.5,
+    "z": 93.5
+   },
+   "cg_shift_mm": [
+    1.73,
+    -0.01,
+    0.47
+   ],
+   "drops": [
+    {
+     "case": "tilt20 az135 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4",
+     "u": 0.787,
+     "check": "spring capacity",
+     "where": "velcro pack: up the two strap bars' feet, sideways",
+     "u100": 1.082,
+     "h_est_cm": 48.4,
+     "clr_min_mm": 11.49,
+     "prop_gap0_mm": 136.3,
+     "prop_gap_min_mm": 120.2,
+     "head_gap0_mm": 246.1,
+     "head_gap_min_mm": 90.8,
+     "iso": {
+      "travel_max_mm": 5.0,
+      "F_max_N": 2557.2,
+      "stop": true,
+      "n_stop": 12
+     }
+    },
+    {
+     "case": "one foot XB2 tilt 30",
+     "u": 0.866,
+     "check": "spring capacity",
+     "where": "velcro pack: up the two strap bars' feet, sideways",
+     "u100": 1.173,
+     "h_est_cm": 40.0,
+     "clr_min_mm": 11.55,
+     "prop_gap0_mm": 129.6,
+     "prop_gap_min_mm": 115.6,
+     "head_gap0_mm": 313.6,
+     "head_gap_min_mm": 102.7,
+     "iso": {
+      "travel_max_mm": 5.0,
+      "F_max_N": 1299.1,
+      "stop": true,
+      "n_stop": 11
+     }
+    },
+    {
+     "case": "tilt30 az135 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4",
+     "u": 0.81,
+     "check": "pullout_j",
+     "where": "CMB-T4",
+     "u100": 1.157,
+     "h_est_cm": 45.7,
+     "clr_min_mm": 11.55,
+     "prop_gap0_mm": 129.6,
+     "prop_gap_min_mm": 115.6,
+     "head_gap0_mm": 312.2,
+     "head_gap_min_mm": 102.6,
+     "iso": {
+      "travel_max_mm": 5.0,
+      "F_max_N": 1645.7,
+      "stop": true,
+      "n_stop": 9
+     }
+    }
+   ],
+   "walls": [
+    {
+     "dir": "front",
+     "v": 1.5,
+     "u": 0.438,
+     "check": "pullout_i",
+     "where": "T7-T0",
+     "u100": 0.626,
+     "clr_min_mm": 9.56,
+     "prop_gap0_mm": 99.6,
+     "prop_gap_min_mm": 90.4,
+     "head_gap0_mm": 133.2,
+     "head_gap_min_mm": 124.4,
+     "iso": {
+      "travel_max_mm": 5.0,
+      "F_max_N": 140.8,
+      "stop": true,
+      "n_stop": 2
+     }
+    },
+    {
+     "dir": "side",
+     "v": 1.5,
+     "u": 0.499,
+     "check": "moment_j",
+     "where": "RC-T1",
+     "u100": 0.712,
+     "clr_min_mm": 11.37,
+     "prop_gap0_mm": 32.1,
+     "prop_gap_min_mm": 20.5,
+     "head_gap0_mm": 262.5,
+     "head_gap_min_mm": 253.1,
+     "iso": {
+      "travel_max_mm": 5.0,
+      "F_max_N": 690.6,
+      "stop": true,
+      "n_stop": 2
+     }
+    }
+   ],
+   "vib": {
+    "iso_modes_hz": [
+     24.3,
+     28.0,
+     30.0,
+     34.6,
+     45.9,
+     46.6,
+     56.8,
+     62.5
+    ],
+    "first_elastic_hz": 24.3,
+    "modes": [
+     {
+      "hz": 24.3,
+      "iso_energy": 0.685
+     },
+     {
+      "hz": 28.0,
+      "iso_energy": 0.63
+     },
+     {
+      "hz": 30.0,
+      "iso_energy": 0.681
+     },
+     {
+      "hz": 34.6,
+      "iso_energy": 0.698
+     },
+     {
+      "hz": 42.2,
+      "iso_energy": 0.271
+     },
+     {
+      "hz": 43.4,
+      "iso_energy": 0.097
+     },
+     {
+      "hz": 45.9,
+      "iso_energy": 0.583
+     },
+     {
+      "hz": 46.6,
+      "iso_energy": 0.612
+     },
+     {
+      "hz": 56.8,
+      "iso_energy": 0.565
+     },
+     {
+      "hz": 62.5,
+      "iso_energy": 0.827
+     }
+    ],
+    "core_mode_hz": 1549.6,
+    "sensors": [
+     {
+      "name": "FC",
+      "hz": 1549.6,
+      "ok": true
+     },
+     {
+      "name": "L2 (head)",
+      "hz": 58.1,
+      "ok": false
+     },
+     {
+      "name": "camera left",
+      "hz": 44.4,
+      "ok": false
+     },
+     {
+      "name": "camera right",
+      "hz": 44.4,
+      "ok": false
+     },
+     {
+      "name": "camera rear",
+      "hz": 274.8,
+      "ok": true
+     }
+    ]
+   },
+   "u_worst": 0.866,
+   "u100_worst": 1.173,
+   "h_est_cm": 40.0,
+   "wall_pass": true,
+   "secs": 261.6
+  },
+  {
+   "id": "O20",
+   "place": "full",
+   "type": "tpu_flex",
+   "k": 8,
+   "stroke": [
+    12.0,
+    12.0
+   ],
+   "n_iso": 20,
+   "n_joints": 20,
+   "added_g": 74.4,
+   "mass_g": 2421.3,
+   "inside_g": 1796.5,
+   "K_dir_N_mm": {
+    "x": 160.0,
+    "y": 160.0,
+    "z": 160.0
+   },
+   "sag_1g_mm": 0.11,
+   "f_rigid_body_hz": {
+    "x": 93.5,
+    "y": 93.5,
+    "z": 93.5
+   },
+   "cg_shift_mm": [
+    1.73,
+    -0.01,
+    0.47
+   ],
+   "drops": [
+    {
+     "case": "tilt20 az135 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4",
+     "u": 0.583,
+     "check": "moment_j",
+     "where": "CMB-B3",
+     "u100": 0.833,
+     "h_est_cm": 88.3,
+     "clr_min_mm": 10.34,
+     "prop_gap0_mm": 136.3,
+     "prop_gap_min_mm": 117.0,
+     "head_gap0_mm": 246.1,
+     "head_gap_min_mm": 86.2,
+     "iso": {
+      "travel_max_mm": 11.25,
+      "F_max_N": 90.1,
+      "stop": false,
+      "n_stop": 0
+     }
+    },
+    {
+     "case": "one foot XB2 tilt 30",
+     "u": 0.615,
+     "check": "moment_i",
+     "where": "CMB-RB",
+     "u100": 0.879,
+     "h_est_cm": 79.3,
+     "clr_min_mm": 6.28,
+     "prop_gap0_mm": 129.6,
+     "prop_gap_min_mm": 111.4,
+     "head_gap0_mm": 313.6,
+     "head_gap_min_mm": 99.0,
+     "iso": {
+      "travel_max_mm": 12.0,
+      "F_max_N": 775.8,
+      "stop": true,
+      "n_stop": 2
+     }
+    },
+    {
+     "case": "tilt30 az135 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4",
+     "u": 0.601,
+     "check": "moment_i",
+     "where": "CMB-RB",
+     "u100": 0.858,
+     "h_est_cm": 83.2,
+     "clr_min_mm": 6.58,
+     "prop_gap0_mm": 129.6,
+     "prop_gap_min_mm": 111.4,
+     "head_gap0_mm": 312.2,
+     "head_gap_min_mm": 100.0,
+     "iso": {
+      "travel_max_mm": 12.0,
+      "F_max_N": 581.9,
+      "stop": true,
+      "n_stop": 2
+     }
+    }
+   ],
+   "walls": [
+    {
+     "dir": "front",
+     "v": 1.5,
+     "u": 0.438,
+     "check": "pullout_i",
+     "where": "T7-T0",
+     "u100": 0.626,
+     "clr_min_mm": 9.42,
+     "prop_gap0_mm": 99.6,
+     "prop_gap_min_mm": 90.2,
+     "head_gap0_mm": 133.2,
+     "head_gap_min_mm": 124.4,
+     "iso": {
+      "travel_max_mm": 5.44,
+      "F_max_N": 43.8,
+      "stop": false,
+      "n_stop": 0
+     }
+    },
+    {
+     "dir": "side",
+     "v": 1.5,
+     "u": 0.519,
+     "check": "moment_j",
+     "where": "RC-T1",
+     "u100": 0.741,
+     "clr_min_mm": 10.84,
+     "prop_gap0_mm": 32.1,
+     "prop_gap_min_mm": 20.0,
+     "head_gap0_mm": 262.5,
+     "head_gap_min_mm": 253.0,
+     "iso": {
+      "travel_max_mm": 7.08,
+      "F_max_N": 56.7,
+      "stop": false,
+      "n_stop": 0
+     }
+    }
+   ],
+   "vib": {
+    "iso_modes_hz": [
+     24.3,
+     28.0,
+     30.0,
+     34.6,
+     45.9,
+     46.6,
+     56.8,
+     62.5
+    ],
+    "first_elastic_hz": 24.3,
+    "modes": [
+     {
+      "hz": 24.3,
+      "iso_energy": 0.685
+     },
+     {
+      "hz": 28.0,
+      "iso_energy": 0.63
+     },
+     {
+      "hz": 30.0,
+      "iso_energy": 0.681
+     },
+     {
+      "hz": 34.6,
+      "iso_energy": 0.698
+     },
+     {
+      "hz": 42.2,
+      "iso_energy": 0.271
+     },
+     {
+      "hz": 43.4,
+      "iso_energy": 0.097
+     },
+     {
+      "hz": 45.9,
+      "iso_energy": 0.583
+     },
+     {
+      "hz": 46.6,
+      "iso_energy": 0.612
+     },
+     {
+      "hz": 56.8,
+      "iso_energy": 0.565
+     },
+     {
+      "hz": 62.5,
+      "iso_energy": 0.827
+     }
+    ],
+    "core_mode_hz": 1549.6,
+    "sensors": [
+     {
+      "name": "FC",
+      "hz": 1549.6,
+      "ok": true
+     },
+     {
+      "name": "L2 (head)",
+      "hz": 58.1,
+      "ok": false
+     },
+     {
+      "name": "camera left",
+      "hz": 44.4,
+      "ok": false
+     },
+     {
+      "name": "camera right",
+      "hz": 44.4,
+      "ok": false
+     },
+     {
+      "name": "camera rear",
+      "hz": 274.8,
+      "ok": true
+     }
+    ]
+   },
+   "u_worst": 0.615,
+   "u100_worst": 0.879,
+   "h_est_cm": 79.3,
+   "wall_pass": true,
+   "secs": 251.0
+  },
+  {
+   "id": "O21",
+   "place": "lower",
+   "type": "tpu_flex",
+   "k": 8,
+   "n_iso": 14,
+   "n_joints": 14,
+   "added_g": 49.2,
+   "mass_g": 2396.1,
+   "inside_g": 1796.5,
+   "K_dir_N_mm": {
+    "x": 112.0,
+    "y": 112.0,
+    "z": 112.0
+   },
+   "sag_1g_mm": 0.157,
+   "f_rigid_body_hz": {
+    "x": 79.4,
+    "y": 79.4,
+    "z": 79.4
+   },
+   "cg_shift_mm": [
+    1.44,
+    -0.01,
+    0.05
+   ],
+   "drops": [
+    {
+     "case": "tilt20 az135 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4",
+     "u": 0.665,
+     "check": "pullout_j",
+     "where": "CMB-T4",
+     "u100": 0.95,
+     "h_est_cm": 67.8,
+     "clr_min_mm": 13.6,
+     "prop_gap0_mm": 136.3,
+     "prop_gap_min_mm": 125.6,
+     "head_gap0_mm": 246.1,
+     "head_gap_min_mm": 87.9,
+     "iso": {
+      "travel_max_mm": 6.0,
+      "F_max_N": 2589.8,
+      "stop": true,
+      "n_stop": 5
+     }
+    },
+    {
+     "case": "one foot XB2 tilt 30",
+     "u": 0.691,
+     "check": "pullout_j",
+     "where": "CMB-T4",
+     "u100": 0.987,
+     "h_est_cm": 62.9,
+     "clr_min_mm": 13.09,
+     "prop_gap0_mm": 129.6,
+     "prop_gap_min_mm": 118.9,
+     "head_gap0_mm": 313.6,
+     "head_gap_min_mm": 102.9,
+     "iso": {
+      "travel_max_mm": 6.0,
+      "F_max_N": 1024.6,
+      "stop": true,
+      "n_stop": 4
+     }
+    },
+    {
+     "case": "tilt30 az135 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4",
+     "u": 0.734,
+     "check": "pullout_j",
+     "where": "HU--RC",
+     "u100": 1.049,
+     "h_est_cm": 55.6,
+     "clr_min_mm": 13.09,
+     "prop_gap0_mm": 129.6,
+     "prop_gap_min_mm": 118.9,
+     "head_gap0_mm": 312.2,
+     "head_gap_min_mm": 104.0,
+     "iso": {
+      "travel_max_mm": 6.0,
+      "F_max_N": 1599.6,
+      "stop": true,
+      "n_stop": 7
+     }
+    }
+   ],
+   "walls": [
+    {
+     "dir": "front",
+     "v": 1.5,
+     "u": 0.723,
+     "check": "pullout_i",
+     "where": "T7-T0",
+     "u100": 1.032,
+     "clr_min_mm": 13.12,
+     "prop_gap0_mm": 99.6,
+     "prop_gap_min_mm": 94.3,
+     "head_gap0_mm": 133.2,
+     "head_gap_min_mm": 128.2,
+     "iso": {
+      "travel_max_mm": 3.13,
+      "F_max_N": 28.6,
+      "stop": false,
+      "n_stop": 0
+     }
+    },
+    {
+     "dir": "side",
+     "v": 1.5,
+     "u": 0.657,
+     "check": "moment_j",
+     "where": "RC-T2",
+     "u100": 0.939,
+     "clr_min_mm": 13.2,
+     "prop_gap0_mm": 32.1,
+     "prop_gap_min_mm": 24.8,
+     "head_gap0_mm": 262.5,
+     "head_gap_min_mm": 252.0,
+     "iso": {
+      "travel_max_mm": 5.66,
+      "F_max_N": 47.2,
+      "stop": false,
+      "n_stop": 0
+     }
+    }
+   ],
+   "vib": {
+    "iso_modes_hz": [
+     34.8,
+     35.3,
+     45.9,
+     46.7,
+     55.5,
+     121.7,
+     131.1,
+     146.1
+    ],
+    "first_elastic_hz": 34.8,
+    "modes": [
+     {
+      "hz": 34.8,
+      "iso_energy": 0.703
+     },
+     {
+      "hz": 35.3,
+      "iso_energy": 0.593
+     },
+     {
+      "hz": 43.2,
+      "iso_energy": 0.09
+     },
+     {
+      "hz": 45.2,
+      "iso_energy": 0.033
+     },
+     {
+      "hz": 45.9,
+      "iso_energy": 0.563
+     },
+     {
+      "hz": 46.7,
+      "iso_energy": 0.615
+     },
+     {
+      "hz": 55.5,
+      "iso_energy": 0.592
+     },
+     {
+      "hz": 69.4,
+      "iso_energy": 0.106
+     },
+     {
+      "hz": 121.7,
+      "iso_energy": 0.33
+     },
+     {
+      "hz": 131.1,
+      "iso_energy": 0.824
+     }
+    ],
+    "core_mode_hz": 3032.4,
+    "sensors": [
+     {
+      "name": "FC",
+      "hz": 3032.4,
+      "ok": true
+     },
+     {
+      "name": "L2 (head)",
+      "hz": 69.0,
+      "ok": false
+     },
+     {
+      "name": "camera left",
+      "hz": 45.5,
+      "ok": false
+     },
+     {
+      "name": "camera right",
+      "hz": 45.5,
+      "ok": false
+     },
+     {
+      "name": "camera rear",
+      "hz": 1902.9,
+      "ok": true
+     }
+    ]
+   },
+   "u_worst": 0.734,
+   "u100_worst": 1.049,
+   "h_est_cm": 55.7,
+   "wall_pass": true,
+   "secs": 210.8
+  },
+  {
+   "id": "O22",
+   "place": "head",
+   "type": "tpu_flex",
+   "k": 16,
+   "n_iso": 12,
+   "n_joints": 12,
+   "added_g": 50.4,
+   "mass_g": 2397.3,
+   "inside_g": 296.2,
+   "K_dir_N_mm": {
+    "x": 192.0,
+    "y": 192.0,
+    "z": 192.0
+   },
+   "sag_1g_mm": 0.015,
+   "f_rigid_body_hz": {
+    "x": 136.9,
+    "y": 136.9,
+    "z": 136.9
+   },
+   "cg_shift_mm": [
+    4.42,
+    -0.01,
+    0.42
+   ],
+   "drops": [
+    {
+     "case": "tilt20 az135 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4",
+     "u": 0.708,
+     "check": "moment_j",
+     "where": "HL+-CA0",
+     "u100": 1.011,
+     "h_est_cm": 59.9,
+     "clr_min_mm": 13.63,
+     "prop_gap0_mm": 136.3,
+     "prop_gap_min_mm": 128.9,
+     "head_gap0_mm": 246.1,
+     "head_gap_min_mm": 94.5,
+     "iso": {
+      "travel_max_mm": 6.0,
+      "F_max_N": 96.1,
+      "stop": false,
+      "n_stop": 0
+     }
+    },
+    {
+     "case": "one foot XB2 tilt 30",
+     "u": 0.586,
+     "check": "moment_j",
+     "where": "HL+-CA0",
+     "u100": 0.837,
+     "h_est_cm": 87.4,
+     "clr_min_mm": 13.86,
+     "prop_gap0_mm": 129.6,
+     "prop_gap_min_mm": 121.9,
+     "head_gap0_mm": 314.1,
+     "head_gap_min_mm": 104.2,
+     "iso": {
+      "travel_max_mm": 5.99,
+      "F_max_N": 95.9,
+      "stop": false,
+      "n_stop": 0
+     }
+    },
+    {
+     "case": "tilt30 az135 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4",
+     "u": 0.732,
+     "check": "moment_j",
+     "where": "HL+-CA0",
+     "u100": 1.046,
+     "h_est_cm": 56.0,
+     "clr_min_mm": 13.73,
+     "prop_gap0_mm": 129.6,
+     "prop_gap_min_mm": 121.9,
+     "head_gap0_mm": 312.2,
+     "head_gap_min_mm": 104.0,
+     "iso": {
+      "travel_max_mm": 6.0,
+      "F_max_N": 96.2,
+      "stop": true,
+      "n_stop": 1
+     }
+    }
+   ],
+   "walls": [
+    {
+     "dir": "front",
+     "v": 1.5,
+     "u": 0.615,
+     "check": "pullout_j",
+     "where": "CMB-T4",
+     "u100": 0.878,
+     "clr_min_mm": 12.92,
+     "prop_gap0_mm": 99.6,
+     "prop_gap_min_mm": 93.5,
+     "head_gap0_mm": 133.2,
+     "head_gap_min_mm": 128.4,
+     "iso": {
+      "travel_max_mm": 1.62,
+      "F_max_N": 27.5,
+      "stop": false,
+      "n_stop": 0
+     }
+    },
+    {
+     "dir": "side",
+     "v": 1.5,
+     "u": 0.532,
+     "check": "moment_j",
+     "where": "T0-T1",
+     "u100": 0.76,
+     "clr_min_mm": 14.15,
+     "prop_gap0_mm": 32.1,
+     "prop_gap_min_mm": 23.9,
+     "head_gap0_mm": 262.5,
+     "head_gap_min_mm": 254.5,
+     "iso": {
+      "travel_max_mm": 1.66,
+      "F_max_N": 26.9,
+      "stop": false,
+      "n_stop": 0
+     }
+    }
+   ],
+   "vib": {
+    "iso_modes_hz": [
+     48.6,
+     59.9,
+     73.8,
+     96.6,
+     104.6,
+     144.2,
+     146.3
+    ],
+    "first_elastic_hz": 48.6,
+    "modes": [
+     {
+      "hz": 48.6,
+      "iso_energy": 0.565
+     },
+     {
+      "hz": 56.3,
+      "iso_energy": 0.135
+     },
+     {
+      "hz": 59.9,
+      "iso_energy": 0.79
+     },
+     {
+      "hz": 61.1,
+      "iso_energy": 0.014
+     },
+     {
+      "hz": 73.8,
+      "iso_energy": 0.764
+     },
+     {
+      "hz": 89.2,
+      "iso_energy": 0.151
+     },
+     {
+      "hz": 96.6,
+      "iso_energy": 0.309
+     },
+     {
+      "hz": 104.6,
+      "iso_energy": 0.884
+     },
+     {
+      "hz": 122.3,
+      "iso_energy": 0.076
+     },
+     {
+      "hz": 144.2,
+      "iso_energy": 0.695
+     }
+    ],
+    "core_mode_hz": 3032.1,
+    "sensors": [
+     {
+      "name": "FC",
+      "hz": 3032.1,
+      "ok": true
+     },
+     {
+      "name": "L2 (head)",
+      "hz": 40.4,
+      "ok": false
+     },
+     {
+      "name": "camera left",
+      "hz": 222.2,
+      "ok": true
+     },
+     {
+      "name": "camera right",
+      "hz": 222.2,
+      "ok": true
+     },
+     {
+      "name": "camera rear",
+      "hz": 1876.5,
+      "ok": true
+     }
+    ]
+   },
+   "u_worst": 0.732,
+   "u100_worst": 1.046,
+   "h_est_cm": 56.0,
+   "wall_pass": true,
+   "secs": 176.7
+  },
+  {
+   "id": "O23",
+   "place": "carrier",
+   "type": "tpu_flex",
+   "k": 16,
+   "n_iso": 12,
+   "n_joints": 12,
+   "added_g": 50.4,
+   "mass_g": 2397.3,
+   "inside_g": 593.2,
+   "K_dir_N_mm": {
+    "x": 192.0,
+    "y": 192.0,
+    "z": 192.0
+   },
+   "sag_1g_mm": 0.03,
+   "f_rigid_body_hz": {
+    "x": 104.4,
+    "y": 104.4,
+    "z": 104.4
+   },
+   "cg_shift_mm": [
+    -2.4,
+    -0.01,
+    0.07
+   ],
+   "drops": [
+    {
+     "case": "tilt20 az135 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4",
+     "u": 1.473,
+     "check": "pullout_i",
+     "where": "B7-B0",
+     "u100": 2.104,
+     "h_est_cm": 13.8,
+     "clr_min_mm": 14.08,
+     "prop_gap0_mm": 136.3,
+     "prop_gap_min_mm": 129.8,
+     "head_gap0_mm": 246.1,
+     "head_gap_min_mm": 97.5,
+     "iso": {
+      "travel_max_mm": 3.54,
+      "F_max_N": 63.4,
+      "stop": false,
+      "n_stop": 0
+     }
+    },
+    {
+     "case": "one foot XB2 tilt 30",
+     "u": 1.584,
+     "check": "pullout_i",
+     "where": "B7-B0",
+     "u100": 2.263,
+     "h_est_cm": 12.0,
+     "clr_min_mm": 14.09,
+     "prop_gap0_mm": 129.6,
+     "prop_gap_min_mm": 122.7,
+     "head_gap0_mm": 312.9,
+     "head_gap_min_mm": 107.4,
+     "iso": {
+      "travel_max_mm": 3.38,
+      "F_max_N": 56.1,
+      "stop": false,
+      "n_stop": 0
+     }
+    },
+    {
+     "case": "tilt30 az135 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4",
+     "u": 1.585,
+     "check": "pullout_i",
+     "where": "B7-B0",
+     "u100": 2.264,
+     "h_est_cm": 11.9,
+     "clr_min_mm": 14.08,
+     "prop_gap0_mm": 129.6,
+     "prop_gap_min_mm": 122.7,
+     "head_gap0_mm": 312.2,
+     "head_gap_min_mm": 107.2,
+     "iso": {
+      "travel_max_mm": 3.38,
+      "F_max_N": 55.7,
+      "stop": false,
+      "n_stop": 0
+     }
+    }
+   ],
+   "walls": [
+    {
+     "dir": "front",
+     "v": 1.5,
+     "u": 0.846,
+     "check": "moment_j",
+     "where": "KL+-CA1",
+     "u100": 1.209,
+     "clr_min_mm": 14.0,
+     "prop_gap0_mm": 99.6,
+     "prop_gap_min_mm": 96.3,
+     "head_gap0_mm": 133.2,
+     "head_gap_min_mm": 129.8,
+     "iso": {
+      "travel_max_mm": 2.54,
+      "F_max_N": 50.0,
+      "stop": false,
+      "n_stop": 0
+     }
+    },
+    {
+     "dir": "side",
+     "v": 1.5,
+     "u": 0.635,
+     "check": "moment_j",
+     "where": "KL+-CA1",
+     "u100": 0.908,
+     "clr_min_mm": 14.12,
+     "prop_gap0_mm": 32.1,
+     "prop_gap_min_mm": 23.9,
+     "head_gap0_mm": 262.5,
+     "head_gap_min_mm": 256.0,
+     "iso": {
+      "travel_max_mm": 2.12,
+      "F_max_N": 34.5,
+      "stop": false,
+      "n_stop": 0
+     }
+    }
+   ],
+   "vib": {
+    "iso_modes_hz": [
+     31.9,
+     46.5,
+     86.7,
+     92.4,
+     112.3,
+     125.7,
+     157.3
+    ],
+    "first_elastic_hz": 31.9,
+    "modes": [
+     {
+      "hz": 31.9,
+      "iso_energy": 0.774
+     },
+     {
+      "hz": 46.5,
+      "iso_energy": 0.559
+     },
+     {
+      "hz": 55.1,
+      "iso_energy": 0.121
+     },
+     {
+      "hz": 55.2,
+      "iso_energy": 0.138
+     },
+     {
+      "hz": 86.7,
+      "iso_energy": 0.787
+     },
+     {
+      "hz": 92.4,
+      "iso_energy": 0.881
+     },
+     {
+      "hz": 112.3,
+      "iso_energy": 0.674
+     },
+     {
+      "hz": 125.7,
+      "iso_energy": 0.603
+     },
+     {
+      "hz": 157.3,
+      "iso_energy": 0.545
+     },
+     {
+      "hz": 157.6,
+      "iso_energy": 0.202
+     }
+    ],
+    "core_mode_hz": 498.5,
+    "sensors": [
+     {
+      "name": "FC",
+      "hz": 498.5,
+      "ok": true
+     },
+     {
+      "name": "L2 (head)",
+      "hz": 415.8,
+      "ok": true
+     },
+     {
+      "name": "camera left",
+      "hz": 225.5,
+      "ok": true
+     },
+     {
+      "name": "camera right",
+      "hz": 225.5,
+      "ok": true
+     },
+     {
+      "name": "camera rear",
+      "hz": 255.2,
+      "ok": true
+     }
+    ]
+   },
+   "u_worst": 1.585,
+   "u100_worst": 2.264,
+   "h_est_cm": 11.9,
+   "wall_pass": true,
+   "secs": 170.1
+  },
+  {
+   "id": "O24",
+   "place": "feet",
+   "type": null,
+   "k": null,
+   "feet_k": 15,
+   "n_iso": 8,
+   "n_joints": 0,
+   "added_g": 16.0,
+   "mass_g": 2362.9,
+   "cg_shift_mm": [
+    -0.12,
+    -0.0,
+    -0.56
+   ],
+   "drops": [
+    {
+     "case": "tilt20 az135 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4",
+     "u": 0.979,
+     "check": "pullout_j",
+     "where": "B6-B7",
+     "u100": 1.398,
+     "h_est_cm": 31.3,
+     "clr_min_mm": 14.26,
+     "prop_gap0_mm": 142.3,
+     "prop_gap_min_mm": 130.5,
+     "head_gap0_mm": 252.1,
+     "head_gap_min_mm": 92.0,
+     "iso": {
+      "travel_max_mm": 6.0,
+      "F_max_N": 1426.0,
+      "stop": true,
+      "n_stop": 5
+     }
+    },
+    {
+     "case": "one foot XB2 tilt 30",
+     "u": 0.587,
+     "check": "pullout_i",
+     "where": "T1-T2",
+     "u100": 0.838,
+     "h_est_cm": 87.1,
+     "clr_min_mm": 14.24,
+     "prop_gap0_mm": 135.4,
+     "prop_gap_min_mm": 123.1,
+     "head_gap0_mm": 319.1,
+     "head_gap_min_mm": 93.7,
+     "iso": {
+      "travel_max_mm": 6.0,
+      "F_max_N": 1559.3,
+      "stop": true,
+      "n_stop": 6
+     }
+    },
+    {
+     "case": "tilt30 az135 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4",
+     "u": 1480.724,
+     "check": "spring capacity",
+     "where": "velcro pack: up the two strap bars' feet, sideways",
+     "u100": 1857.167,
+     "h_est_cm": 0.0,
+     "clr_min_mm": -545.39,
+     "prop_gap0_mm": 135.4,
+     "prop_gap_min_mm": -103.8,
+     "head_gap0_mm": 318.0,
+     "head_gap_min_mm": 84.0,
+     "iso": {
+      "travel_max_mm": 2045.77,
+      "F_max_N": 2090601088.0,
+      "stop": true,
+      "n_stop": 8
+     }
+    }
+   ],
+   "walls": [
+    {
+     "dir": "front",
+     "v": 1.5,
+     "u": 0.651,
+     "check": "pullout_i",
+     "where": "T7-T0",
+     "u100": 0.93,
+     "clr_min_mm": 13.95,
+     "prop_gap0_mm": 99.6,
+     "prop_gap_min_mm": 96.4,
+     "head_gap0_mm": 133.2,
+     "head_gap_min_mm": 129.8,
+     "iso": {
+      "travel_max_mm": 0.39,
+      "F_max_N": 6.1,
+      "stop": false,
+      "n_stop": 0
+     }
+    },
+    {
+     "dir": "side",
+     "v": 1.5,
+     "u": 0.565,
+     "check": "moment_j",
+     "where": "T0-T1",
+     "u100": 0.808,
+     "clr_min_mm": 14.21,
+     "prop_gap0_mm": 32.1,
+     "prop_gap_min_mm": 23.6,
+     "head_gap0_mm": 262.5,
+     "head_gap_min_mm": 255.1,
+     "iso": {
+      "travel_max_mm": 0.82,
+      "F_max_N": 12.3,
+      "stop": false,
+      "n_stop": 0
+     }
+    }
+   ],
+   "vib": {
+    "iso_modes_hz": [
+     131.5,
+     133.1,
+     134.2,
+     134.3,
+     134.4,
+     134.5,
+     134.5,
+     134.5
+    ],
+    "first_elastic_hz": 58.0,
+    "modes": [
+     {
+      "hz": 58.0,
+      "iso_energy": 0.002
+     },
+     {
+      "hz": 61.9,
+      "iso_energy": 0.001
+     },
+     {
+      "hz": 131.5,
+      "iso_energy": 0.833
+     },
+     {
+      "hz": 133.1,
+      "iso_energy": 0.945
+     },
+     {
+      "hz": 134.2,
+      "iso_energy": 0.975
+     },
+     {
+      "hz": 134.3,
+      "iso_energy": 0.976
+     },
+     {
+      "hz": 134.4,
+      "iso_energy": 0.974
+     },
+     {
+      "hz": 134.5,
+      "iso_energy": 0.978
+     },
+     {
+      "hz": 134.5,
+      "iso_energy": 0.979
+     },
+     {
+      "hz": 134.5,
+      "iso_energy": 0.979
+     }
+    ],
+    "core_mode_hz": 3605.6,
+    "sensors": [
+     {
+      "name": "FC",
+      "hz": 3605.6,
+      "ok": true
+     },
+     {
+      "name": "L2 (head)",
+      "hz": 483.9,
+      "ok": true
+     },
+     {
+      "name": "camera left",
+      "hz": 230.1,
+      "ok": true
+     },
+     {
+      "name": "camera right",
+      "hz": 230.1,
+      "ok": true
+     },
+     {
+      "name": "camera rear",
+      "hz": 1887.1,
+      "ok": true
+     }
+    ]
+   },
+   "u_worst": 1480.724,
+   "u100_worst": 1857.167,
+   "h_est_cm": 0.0,
+   "wall_pass": true,
+   "secs": 3304.6
+  },
+  {
+   "id": "O25",
+   "place": "feet",
+   "type": null,
+   "k": null,
+   "feet_k": 40,
+   "n_iso": 8,
+   "n_joints": 0,
+   "added_g": 16.0,
+   "mass_g": 2362.9,
+   "cg_shift_mm": [
+    -0.12,
+    -0.0,
+    -0.56
+   ],
+   "drops": [
+    {
+     "case": "tilt20 az135 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4",
+     "u": 0.656,
+     "check": "pullout_i",
+     "where": "B7-B0",
+     "u100": 0.937,
+     "h_est_cm": 69.7,
+     "clr_min_mm": 14.2,
+     "prop_gap0_mm": 142.3,
+     "prop_gap_min_mm": 132.5,
+     "head_gap0_mm": 252.1,
+     "head_gap_min_mm": 103.5,
+     "iso": {
+      "travel_max_mm": 6.0,
+      "F_max_N": 326.4,
+      "stop": true,
+      "n_stop": 2
+     }
+    },
+    {
+     "case": "one foot XB2 tilt 30",
+     "u": 2.213,
+     "check": "pullout_i",
+     "where": "B7-B0",
+     "u100": 3.162,
+     "h_est_cm": 6.1,
+     "clr_min_mm": 14.04,
+     "prop_gap0_mm": 135.4,
+     "prop_gap_min_mm": 125.2,
+     "head_gap0_mm": 319.1,
+     "head_gap_min_mm": 101.5,
+     "iso": {
+      "travel_max_mm": 6.0,
+      "F_max_N": 5148.5,
+      "stop": true,
+      "n_stop": 3
+     }
+    },
+    {
+     "case": "tilt30 az135 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4",
+     "u": 1.2,
+     "check": "pullout_i",
+     "where": "T1-T2",
+     "u100": 1.714,
+     "h_est_cm": 20.8,
+     "clr_min_mm": 14.11,
+     "prop_gap0_mm": 135.4,
+     "prop_gap_min_mm": 125.2,
+     "head_gap0_mm": 318.0,
+     "head_gap_min_mm": 109.4,
+     "iso": {
+      "travel_max_mm": 6.0,
+      "F_max_N": 1468.0,
+      "stop": true,
+      "n_stop": 2
+     }
+    }
+   ],
+   "walls": [
+    {
+     "dir": "front",
+     "v": 1.5,
+     "u": 0.65,
+     "check": "pullout_i",
+     "where": "T7-T0",
+     "u100": 0.928,
+     "clr_min_mm": 13.96,
+     "prop_gap0_mm": 99.6,
+     "prop_gap_min_mm": 96.4,
+     "head_gap0_mm": 133.2,
+     "head_gap_min_mm": 129.8,
+     "iso": {
+      "travel_max_mm": 0.24,
+      "F_max_N": 10.0,
+      "stop": false,
+      "n_stop": 0
+     }
+    },
+    {
+     "dir": "side",
+     "v": 1.5,
+     "u": 0.566,
+     "check": "moment_j",
+     "where": "T0-T1",
+     "u100": 0.808,
+     "clr_min_mm": 14.21,
+     "prop_gap0_mm": 32.1,
+     "prop_gap_min_mm": 23.6,
+     "head_gap0_mm": 262.5,
+     "head_gap_min_mm": 255.1,
+     "iso": {
+      "travel_max_mm": 1.14,
+      "F_max_N": 45.6,
+      "stop": false,
+      "n_stop": 0
+     }
+    }
+   ],
+   "vib": {
+    "iso_modes_hz": [
+     196.2,
+     211.5,
+     212.7,
+     214.8,
+     215.3,
+     215.5,
+     215.9,
+     216.0
+    ],
+    "first_elastic_hz": 58.0,
+    "modes": [
+     {
+      "hz": 58.0,
+      "iso_energy": 0.001
+     },
+     {
+      "hz": 61.9,
+      "iso_energy": 0.0
+     },
+     {
+      "hz": 163.5,
+      "iso_energy": 0.117
+     },
+     {
+      "hz": 196.2,
+      "iso_energy": 0.359
+     },
+     {
+      "hz": 211.5,
+      "iso_energy": 0.745
+     },
+     {
+      "hz": 212.7,
+      "iso_energy": 0.786
+     },
+     {
+      "hz": 214.8,
+      "iso_energy": 0.933
+     },
+     {
+      "hz": 215.3,
+      "iso_energy": 0.932
+     },
+     {
+      "hz": 215.5,
+      "iso_energy": 0.937
+     },
+     {
+      "hz": 215.9,
+      "iso_energy": 0.944
+     }
+    ],
+    "core_mode_hz": 3606.5,
+    "sensors": [
+     {
+      "name": "FC",
+      "hz": 3606.5,
+      "ok": true
+     },
+     {
+      "name": "L2 (head)",
+      "hz": 1178.7,
+      "ok": true
+     },
+     {
+      "name": "camera left",
+      "hz": 230.4,
+      "ok": true
+     },
+     {
+      "name": "camera right",
+      "hz": 230.4,
+      "ok": true
+     },
+     {
+      "name": "camera rear",
+      "hz": 1887.4,
+      "ok": true
+     }
+    ]
+   },
+   "u_worst": 2.213,
+   "u100_worst": 3.162,
+   "h_est_cm": 6.1,
+   "wall_pass": true,
+   "secs": 244.5
+  },
+  {
+   "id": "O26",
+   "place": "pack",
+   "type": null,
+   "k": null,
+   "pack_k": 30,
+   "n_iso": 1,
+   "n_joints": 0,
+   "added_g": 6.0,
+   "mass_g": 2352.9,
+   "cg_shift_mm": [
+    -0.28,
+    -0.0,
+    -0.12
+   ],
+   "drops": [
+    {
+     "case": "tilt20 az135 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4",
+     "u": 1.344,
+     "check": "pullout_i",
+     "where": "B7-B0",
+     "u100": 1.92,
+     "h_est_cm": 16.6,
+     "clr_min_mm": 14.19,
+     "prop_gap0_mm": 136.3,
+     "prop_gap_min_mm": 130.0,
+     "head_gap0_mm": 246.1,
+     "head_gap_min_mm": 95.8,
+     "iso": {
+      "travel_max_mm": 4.98,
+      "F_max_N": 176.0,
+      "stop": false,
+      "n_stop": 0
+     }
+    },
+    {
+     "case": "one foot XB2 tilt 30",
+     "u": 1.447,
+     "check": "pullout_i",
+     "where": "B7-B0",
+     "u100": 2.068,
+     "h_est_cm": 14.3,
+     "clr_min_mm": 14.0,
+     "prop_gap0_mm": 129.6,
+     "prop_gap_min_mm": 122.9,
+     "head_gap0_mm": 313.3,
+     "head_gap_min_mm": 107.2,
+     "iso": {
+      "travel_max_mm": 4.99,
+      "F_max_N": 177.4,
+      "stop": false,
+      "n_stop": 0
+     }
+    },
+    {
+     "case": "tilt30 az135 on XB0-XB3-XB6-XB1-XB5-XB7-XB2-XB4",
+     "u": 1.426,
+     "check": "pullout_i",
+     "where": "B7-B0",
+     "u100": 2.037,
+     "h_est_cm": 14.7,
+     "clr_min_mm": 13.99,
+     "prop_gap0_mm": 129.6,
+     "prop_gap_min_mm": 122.8,
+     "head_gap0_mm": 312.2,
+     "head_gap_min_mm": 106.8,
+     "iso": {
+      "travel_max_mm": 4.98,
+      "F_max_N": 177.7,
+      "stop": false,
+      "n_stop": 0
+     }
+    }
+   ],
+   "walls": [
+    {
+     "dir": "front",
+     "v": 1.5,
+     "u": 0.62,
+     "check": "pullout_i",
+     "where": "T7-T0",
+     "u100": 0.886,
+     "clr_min_mm": 14.04,
+     "prop_gap0_mm": 99.6,
+     "prop_gap_min_mm": 96.6,
+     "head_gap0_mm": 133.2,
+     "head_gap_min_mm": 130.1,
+     "iso": {
+      "travel_max_mm": 4.97,
+      "F_max_N": 149.2,
+      "stop": false,
+      "n_stop": 0
+     }
+    },
+    {
+     "dir": "side",
+     "v": 1.5,
+     "u": 0.598,
+     "check": "moment_j",
+     "where": "T0-T1",
+     "u100": 0.855,
+     "clr_min_mm": 14.22,
+     "prop_gap0_mm": 32.1,
+     "prop_gap_min_mm": 24.5,
+     "head_gap0_mm": 262.5,
+     "head_gap_min_mm": 255.7,
+     "iso": {
+      "travel_max_mm": 4.4,
+      "F_max_N": 137.4,
+      "stop": false,
+      "n_stop": 0
+     }
+    }
+   ],
+   "vib": {
+    "iso_modes_hz": [
+     13.5,
+     13.5,
+     29.2,
+     44.1,
+     45.2,
+     47.5
+    ],
+    "first_elastic_hz": 13.5,
+    "modes": [
+     {
+      "hz": 13.5,
+      "iso_energy": 1.0
+     },
+     {
+      "hz": 13.5,
+      "iso_energy": 1.0
+     },
+     {
+      "hz": 29.2,
+      "iso_energy": 1.0
+     },
+     {
+      "hz": 44.1,
+      "iso_energy": 0.96
+     },
+     {
+      "hz": 45.2,
+      "iso_energy": 0.834
+     },
+     {
+      "hz": 47.5,
+      "iso_energy": 0.978
+     },
+     {
+      "hz": 62.3,
+      "iso_energy": 0.161
+     },
+     {
+      "hz": 63.3,
+      "iso_energy": 0.039
+     },
+     {
+      "hz": 190.5,
+      "iso_energy": 0.013
+     },
+     {
+      "hz": 208.9,
+      "iso_energy": 0.0
+     }
+    ],
+    "core_mode_hz": 4176.7,
+    "sensors": [
+     {
+      "name": "FC",
+      "hz": 4176.7,
+      "ok": true
+     },
+     {
+      "name": "L2 (head)",
+      "hz": 405.0,
+      "ok": true
+     },
+     {
+      "name": "camera left",
+      "hz": 227.7,
+      "ok": true
+     },
+     {
+      "name": "camera right",
+      "hz": 227.7,
+      "ok": true
+     },
+     {
+      "name": "camera rear",
+      "hz": 1877.1,
+      "ok": true
+     }
+    ]
+   },
+   "u_worst": 1.447,
+   "u100_worst": 2.068,
+   "h_est_cm": 14.3,
+   "wall_pass": true,
+   "secs": 124.3
+  }
+ ]
+}
