@@ -1,0 +1,60 @@
+{
+ "part": "plate1",
+ "name": "motor plate 1",
+ "pas": "pt4",
+ "tag": "",
+ "gen_scale": 1.0,
+ "smoke": false,
+ "h": 1.0,
+ "backend": "direct",
+ "caps": {
+  "min_stage": 6,
+  "max_stage": 15,
+  "hold_stage": 20
+ },
+ "time_limit_s": 3000.0,
+ "gen_cm3": 0.76,
+ "setup_hash": "bbdac7043233",
+ "fmm_path": "skfmm",
+ "factor": "pardiso",
+ "print_down_drone": [
+  0.0,
+  0.0,
+  -1.0
+ ],
+ "status": null,
+ "fail": null,
+ "engine_solid_ok": true,
+ "mass_drawn_g": 5.28,
+ "mass_engine_g": 4.72,
+ "worst_topo": null,
+ "worst_topo_case": null,
+ "worst_drawn": null,
+ "worst_drawn_case": null,
+ "total_s": 63,
+ "peak_gb": 0.734756,
+ "peak_rss_gb": 0.58,
+ "iterations": 0,
+ "layout_stop": "grey",
+ "layout_s": 38,
+ "hurried": false,
+ "gate": {
+  "gate": {
+   "ok": true,
+   "line": "/home/runner/work/nox/nox/duet/overseer/topo_runs/plate1/pt4/plate1.stl PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [1506.6], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 2, 'ok': True}"
+  },
+  "wall2": {
+   "ok": true,
+   "line": "/home/runner/work/nox/nox/duet/overseer/topo_runs/plate1/pt4/plate1.stl PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [1058.0], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 2, 'ok': True}"
+  }
+ },
+ "print_extent_mm": [
+  53.3,
+  53.3,
+  5.6
+ ],
+ "mass_topo_g": 4.46,
+ "accepted": false,
+ "max_worst": 1.0,
+ "rule": "requirement: worst <= 1.0 on the x 1 / limit loads (the fine-grid rate, topo_rate.py, is the final word)"
+}
