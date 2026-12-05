@@ -58,7 +58,17 @@ def load_data(drone):
 
 
 def model_of(data, drone):
-    return F.Model(data, layers=True, assembly=os.path.join(ROOT, FRAMES[drone][1]))
+    """frame.Model with the assembly's prop discs on the model (sm_props: centre, axis, r, half thickness, its pod node)"""
+    M = F.Model(data, layers=True, assembly=os.path.join(ROOT, FRAMES[drone][1]))
+    asm = json.load(open(os.path.join(ROOT, FRAMES[drone][1])))
+    nn = data["node_names"]; pods = [nn.index(p) for p in PODS[drone]]
+    props = []
+    for p in asm.get("props") or []:
+        c = np.asarray(p["centre"], float)
+        ref = min(pods, key=lambda q: float(np.linalg.norm((np.asarray(data["nodes"][q], float) - c)[:2])))
+        props.append((p["centre"], p.get("axis", [0, 0, 1]), float(p["r_mm"]), float(p.get("half_t_mm", 0.0)), ref))
+    M.sm_props = props
+    return M
 
 
 def side_nodes(data, drone):
@@ -346,6 +356,15 @@ class DynIso(LM.Dyn):
         # map: the cage's approach toward the part from its node or body), and the core's travel against the cage
         PA = [(pm["A"] @ self.full.T, pm["gap"]) if pm is not None else None for pm in self.full.prot_maps]
         core_c = self.full.col.get(self.full.body_by_name["core"]["master"]) if "core" in self.full.body_by_name else None
+        # the obstacle plane (s0) against each prop disc's leading point and the head's nodes: the clearance the cage keeps
+        # ahead of them through the hit (cage first, with the isolators' travel), mm
+        Xf = np.asarray(self.full.X, float); PR = []
+        for (c, a, r, ht, ref) in getattr(self.full, "sm_props", []) or []:
+            c, a = np.asarray(c, float), np.asarray(a, float); w = dw - (a @ dw) * a; nw = np.linalg.norm(w)
+            E = c + (r * w / nw if nw > 1e-9 else 0.0) + ht * np.sign(a @ dw) * a
+            PR.append((ref, E))
+        HN = [int(i) for i in (self.full.body_by_name["head"]["nodes"] if "head" in self.full.body_by_name else [])]
+        hist["pgap"] = []; hist["hgap"] = []
         bump = [q for q, s in enumerate(self.sp) if s["role"] == "bumper"]
         ke0 = 0.5 * vel @ self.M @ vel
         self._cache = {}; self._stats = dict(n_iter=0, n_fact=0, unconverged=0, substeps=0)
@@ -366,6 +385,11 @@ class DynIso(LM.Dyn):
                 hist["clr"].append([float(np.min(g - A @ u)) if A is not None else np.nan for A, g in
                                     ((x if x is not None else (None, None)) for x in PA)])
                 hist["ucore"].append(u[core_c:core_c + 3].astype(np.float32) if core_c is not None else np.zeros(3, np.float32))
+                if PR or HN:
+                    ufl = (self.full.T @ u).reshape(-1, 6)
+                    hist["pgap"].append(min((s0 - (E @ dw + (ufl[q, :3] + np.cross(ufl[q, 3:], E - Xf[q])) @ dw) for q, E in PR),
+                                            default=np.nan))
+                    hist["hgap"].append(float(s0 - max(((Xf[q] + ufl[q, :3]) @ dw for q in HN), default=-np.inf)))
                 hist["t"].append(t); hist["f"].append(f.astype(np.float32)); hist["sd"].append(sdf.astype(np.float32))
                 hist["Fn"].append(float(np.sum(fn)))
                 hist["ke"].append(float(0.5 * vel @ self.M @ vel))
@@ -429,11 +453,16 @@ def iso_peaks(model, H):
 
 
 # ------------------------------------------------------------------------------------------------- drops and hits
+def case_key(name):
+    """a case's name without what moves with the geometry (the touching nodes of a tilt, a corner's exact direction)"""
+    return name.split(" on ")[0] if name.startswith(("tilt", "flat")) else name.split(" alone")[0]
+
+
 def cases_by_name(model, names):
     cs = LM.case_set(model)
     out = []
     for nm in names:
-        hit = [c for c in cs if c["name"].startswith(nm)]
+        hit = [c for c in cs if case_key(c["name"]) == case_key(nm)] or [c for c in cs if c["name"].startswith(nm)]
         if not hit:
             raise KeyError(nm)
         out.append(hit[0])

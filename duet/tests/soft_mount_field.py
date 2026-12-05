@@ -73,7 +73,7 @@ def joint_size(m, e):
     return 6 if float(sk.get("bore_mm", 3.2)) > 4.5 else 3
 
 
-def spec_fn(t, k_ax, stroke=None, preload=0.0, stage=None, k2=None):
+def spec_fn(t, k_ax, stroke=None, preload=0.0, stage=None, k2=None, zeta=None, rot_L2=None):
     """the isolator spec per joint for family t at axial rate k_ax (N/mm)"""
     T = TYPES[t]
 
@@ -81,7 +81,8 @@ def spec_fn(t, k_ax, stroke=None, preload=0.0, stage=None, k2=None):
         sz = joint_size(m, e); sl, hs = T["mass"][sz]
         sa, sl_ = (stroke if stroke is not None else T["stroke"])
         k_lat = k_ax * T["ratio"]
-        p = dict(k_ax=k_ax, k_lat=k_lat, k_rot=k_lat * T["rot_L2"], stroke_ax=sa, stroke_lat=sl_, zeta=T["zeta"],
+        p = dict(k_ax=k_ax, k_lat=k_lat, k_rot=k_lat * (rot_L2 or T["rot_L2"]), stroke_ax=sa, stroke_lat=sl_,
+                 zeta=T["zeta"] if zeta is None else zeta,
                  mass_g=sl, housing_g=hs)
         if preload:
             p["preload"] = preload
@@ -167,6 +168,12 @@ def candidates(drone):
         add("S25", "feet", feet_k=10); add("S26", "feet", feet_k=30)
         add("S27", "pack", pack_k=20)
         add("S28", "full", "tpu_flex", 10, feet_k=30); add("S29", "full", "flyability", 20, feet_k=30)
+        # round 2 (after the first screen: damping is the lever, the cage loses the core's bracing)
+        add("S30", "full", "flyability", 5); add("S31", "full", "flyability", 10, stroke=(4.0, 4.0))
+        add("S32", "full", "flyability", 10, stroke=(9.0, 9.0)); add("S33", "full", "flyability", 10, feet_k=30)
+        add("S34", "head", "flyability", 20); add("S35", "full", "flyability", 10, preload=5.0)
+        add("S36", "full", "flyability", 10, zeta=0.25); add("S37", "full", "flyability", 10, zeta=0.1)
+        add("S38", "full", "flyability", 10, rot_L2=200.0); add("S39", "full", "tpu_flex", 10, zeta=0.5)
     else:
         add("O00", "none")
         for i, k in enumerate((2, 4, 8)):
@@ -192,7 +199,8 @@ def build(drone, c, data=None):
     """(frame dict with the candidate's isolators, info)"""
     data = data or SM.load_data(drone)
     members, group = placement(data, drone, c["place"])
-    p = spec_fn(c["type"], c["k"], c.get("stroke"), c.get("preload", 0.0), c.get("stage"), c.get("k2")) if c.get("type") else None
+    p = spec_fn(c["type"], c["k"], c.get("stroke"), c.get("preload", 0.0), c.get("stage"), c.get("k2"), c.get("zeta"),
+                c.get("rot_L2")) if c.get("type") else None
     feet = feet_of(data) if c.get("feet_k") else ()
     pf = foot_spec(c["feet_k"]) if c.get("feet_k") else None
     pk = pack_spec(c["pack_k"]) if c.get("pack_k") else None
@@ -273,7 +281,7 @@ def drops(model, drone, cases, h, D=None):
     for c in cases:
         (r1, r100), H, D = SM.drop(model, drone, c, h, [caps1, caps100], D=D)
         out.append(dict(case=c["name"], u=round(r1[0], 3), check=r1[1], where=r1[2][:50], u100=round(r100[0], 3),
-                        h_est_cm=round(h / max(r1[0], 1e-3) ** 2, 1), clr_min_mm=clr_min(H), iso=iso_sum(model, H)))
+                        h_est_cm=round(h / max(r1[0], 1e-3) ** 2, 1), clr_min_mm=clr_min(H), **gaps(H), iso=iso_sum(model, H)))
     return out, D
 
 
@@ -283,7 +291,7 @@ def walls(model, drone, v=V_WALL, dirs=(("front", (1, 0, 0)), ("side", (0, 1, 0)
     for nm, dvec in dirs:
         (r1, r100), H, D = SM.wall_hit(model, drone, dvec, v, [caps1, caps100], D=D)
         out.append(dict(dir=nm, v=v, u=round(r1[0], 3), check=r1[1], where=r1[2][:50], u100=round(r100[0], 3),
-                        clr_min_mm=clr_min(H), iso=iso_sum(model, H)))
+                        clr_min_mm=clr_min(H), **gaps(H), iso=iso_sum(model, H)))
     return out
 
 
@@ -292,6 +300,17 @@ def clr_min(H):
     if c.size == 0:
         return None
     return round(float(np.nanmin(c)), 2)
+
+
+def gaps(H):
+    """cage first through the hit: the props' leading points and the head's nodes against the obstacle plane, at the start
+    and at their closest (mm, F); the drop is the travel of the stiff side into the cage's lead"""
+    out = {}
+    for k, nm in (("pgap", "prop"), ("hgap", "head")):
+        g = np.asarray(H.get(k, []), float)
+        if g.size and np.isfinite(g).any():
+            out[f"{nm}_gap0_mm"] = round(float(g[0]), 1); out[f"{nm}_gap_min_mm"] = round(float(np.nanmin(g)), 1)
+    return out
 
 
 def iso_sum(model, H):
