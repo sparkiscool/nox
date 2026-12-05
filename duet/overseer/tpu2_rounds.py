@@ -8,6 +8,7 @@ tops, placement or the soft mount (written by combos3 below once the screen has 
 
     python3 duet/overseer/tpu2_rounds.py            # writes round2.json (rounds 2 and 2b)
     python3 duet/overseer/tpu2_rounds.py round3      # round 3: per-node feet
+    python3 duet/overseer/tpu2_rounds.py round4      # round 4: stiffer side feet (after the confirm pass)
     python3 duet/overseer/tpu2_rounds.py combos A B  # round 4: feet of A with the tops / placement / mount of each of B ...
 """
 import copy, json, os, sys
@@ -85,6 +86,28 @@ ROUND3 += [
          feet_at={n: B(H=33.0, layers=[[0, 0.15]], stop=[16.0, 0.35, 11.0]) for n in CORNER}),
 ]
 
+# round 4 (after the confirm pass): every tall foot ends at the side foot's one-foot landing (XB1 at 30 deg): its 15 % column runs
+# past its plateau near 17 mm and the side tie's socket in the cage node (B1-CS+) lets go at about 450 N (F). So the side feet get
+# a stiffer one rate, its plateau (310 / 375 N, E) under that force: more energy before the knee
+ROUND4 = [
+    dict(id="Y01", family="per node", label="crown 33, 15 % one rate; front corners stop under 16; sides 20 % one rate",
+         feet=ONE33, feet_at=dict({n: R["R11"]["feet"] for n in CORNER}, **{n: B(H=33.0, layers=[[0, 0.20]]) for n in SIDE})),
+    dict(id="Y02", family="per node", label="crown 33, 15 % one rate; front corners stop under 16; sides 22 % one rate",
+         feet=ONE33, feet_at=dict({n: R["R11"]["feet"] for n in CORNER}, **{n: B(H=33.0, layers=[[0, 0.22]]) for n in SIDE})),
+    dict(id="Y03", family="per node", label="crown 29, 5 mm at 15 % over 17 %; sides 20 % one rate", feet=R["R01"]["feet"],
+         feet_at={n: B(H=29.0, layers=[[0, 0.20]]) for n in SIDE}),
+    dict(id="Y04", family="per node", label="crown 29, 5 mm at 15 % over 17 %; sides 22 % one rate", feet=R["R01"]["feet"],
+         feet_at={n: B(H=29.0, layers=[[0, 0.22]]) for n in SIDE}),
+]
+# 4b: Y01 leads (63.7 cm, F); its 30 deg landings end at the pod arm's socket P1-B2 while the front corner foot sits on its stop
+# (about 440 N): a later stop, or the corners as stiff one-rate columns like the sides
+ROUND4 += [
+    dict(id="Y05", family="per node", label="crown 33, 15 % one rate; front corners stop under 18; sides 20 % one rate",
+         feet=ONE33, feet_at=dict({n: R["R12"]["feet"] for n in CORNER}, **{n: B(H=33.0, layers=[[0, 0.20]]) for n in SIDE})),
+    dict(id="Y06", family="per node", label="crown 33, 15 % one rate; front corners and sides 20 % one rate",
+         feet=ONE33, feet_at={n: B(H=33.0, layers=[[0, 0.20]]) for n in CORNER + SIDE}),
+]
+
 
 def write(rows):
     old = json.load(open(P)) if os.path.exists(P) else []
@@ -115,6 +138,8 @@ if __name__ == "__main__":
         rows = combos3(sys.argv[2], sys.argv[3:])
     elif len(sys.argv) > 1 and sys.argv[1] == "round3":
         rows = ROUND3
+    elif len(sys.argv) > 1 and sys.argv[1] == "round4":
+        rows = ROUND4
     else:
         rows = ROUND2
     print(len(write(rows)), "rows in", P)

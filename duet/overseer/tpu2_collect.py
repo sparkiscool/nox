@@ -83,8 +83,12 @@ def durability(row, laws):
 
 
 def rules(row):
-    """the hard rules a candidate meets or breaks (CLAUDE.md): side and front hits at 1.5 m/s, sensors >= 100 Hz, TPU place"""
+    """the hard rules a candidate meets or breaks (CLAUDE.md): side and front hits at 1.5 m/s, the skid onto one foot at 1.5 m/s
+    (the landing model's one-node corners, tpu2_field.skid_one; None: not run), sensors >= 100 Hz, TPU place"""
     out = dict(side_ok=all(w["u"] <= 1.0 for w in row["walls"]), v_side=row["v_side"])
+    sk = row.get("skid")
+    out["skid_ok"] = None if not sk else bool(sk["ok"])
+    out["v_skid"] = None if not sk else sk["v_safe"]
     sp = row.get("spec", {})
     if sp.get("iso"):
         vb = row.get("vib") or {}
@@ -95,8 +99,26 @@ def rules(row):
         out["tpu_isolators"] = sp["iso"]["type"].startswith("tpu")
     else:
         out["sensors_ok"] = True
-    out["gate"] = out["side_ok"] and out["sensors_ok"]
+    out["gate"] = out["side_ok"] and out["sensors_ok"] and out["skid_ok"] is not False
     return out
+
+
+def concept(r):
+    """what makes a design different (the runners-up are other designs, not the pick a few mm taller): the main foot's form,
+    pattern, stop and step (not its crown); the nodes with their own foot and whether it has a stop; a mount, a fuse, bare nodes, the splay"""
+    sp = r.get("spec") or {}
+    f = sp.get("feet") or {}
+    at = sp.get("feet_at") or {}
+    return json.dumps(dict(kind=f.get("kind", "column"), pattern=f.get("pattern", "honeycomb"),
+                           stop=bool(f.get("stop")), step=bool(f.get("step")), at=sorted(at),
+                           at_stop=sorted(n for n, v in at.items() if v.get("stop")), iso=(sp.get("iso") or {}).get("type"),
+                           fuse=bool(sp.get("fuse")), drop=sorted(sp.get("drop") or []), tilt=sp.get("feet_tilt")), sort_keys=True)
+
+
+def full_score(J, cid, mass_g):
+    """the full landing model's worst height per kg (run_v2, F), or None without a final"""
+    s = ((J.get(cid) or {}).get("run_v2") or {}).get("summary") or {}
+    return None if s.get("worst_cm") is None else s["worst_cm"] / (mass_g / 1000.0)
 
 
 def collect():
@@ -109,32 +131,52 @@ def collect():
     for p in sorted(glob.glob(os.path.join(OUT, "screen", "*.json"))):
         r = json.load(open(p))
         r["durability"] = durability(r, laws)
+        sk = os.path.join(OUT, "skid", f"{r['id']}.json")
+        r["skid"] = json.load(open(sk)) if os.path.exists(sk) else None
         r["rules"] = rules(r)
         r["score"] = round(r["h_land"] / (r["mass_g"] / 1000.0), 2)              # cm of safe drop per kg
         rows.append(r)
     base = next((r for r in rows if r["id"] == "F00"), None)
-    ok = [r for r in rows if r["durability"]["verdict"] == "pass" and r["rules"]["gate"]]
     finals = {}
     for p in glob.glob(os.path.join(OUT, "final_*.json")):
         f = json.load(open(p)); finals[f["id"]] = f
+    ok = [r for r in rows if r["durability"]["verdict"] == "pass" and r["rules"]["gate"] and r["rules"]["skid_ok"]
+          and r["family"] != "soft mount"]   # no soft mount (TPU rule, 100 Hz); the skid run and passed
     rank = sorted(ok, key=lambda r: -r["score"])
     pick = None
     if rank:
         best = rank[0]["score"]
         near = [r for r in rank if r["score"] >= (1 - TIE) * best]
         pick = min(near, key=lambda r: r["mass_g"])
-        ru = [r for r in rank if r["id"] != pick["id"]][:2]
+        ru, seen = [], {concept(pick)}
+        for r in rank:                                   # the best of each other design (within 3 % of it, the lightest)
+            if concept(r) not in seen and len(ru) < 2:
+                same = [q for q in rank if concept(q) == concept(r) and q["score"] >= (1 - TIE) * r["score"]]
+                ru.append(min(same, key=lambda q: q["mass_g"])); seen.add(concept(r))
+        # the full landing model confirms: a runner-up whose full-model height per kg beats the pick's by more than 3 % takes its place
+        fp = full_score(finals, pick["id"], pick["mass_g"])
+        best = max(((full_score(finals, r["id"], r["mass_g"]), r) for r in ru if full_score(finals, r["id"], r["mass_g"])),
+                   key=lambda q: q[0], default=(None, None))
+        swapped = None
+        if fp is not None and best[0] is not None and best[0] > (1 + TIE) * fp:
+            swapped = pick["id"]
+            ru = [pick if r["id"] == best[1]["id"] else r for r in ru]
+            pick = best[1]
     else:
-        ru = []
+        ru, swapped = [], None
     slim = lambda r: dict(id=r["id"], family=r["family"], label=r["label"], mass_g=r["mass_g"], h_land=r["h_land"],
                           h_flat=r["h_flat"], h_tilt=r["h_tilt"], worst_case=r["worst_case"], v_side=r["v_side"], score=r["score"],
                           durability=r["durability"]["verdict"], life=r["durability"]["cls"], gate=r["rules"]["gate"],
+                          v_skid=r["rules"]["v_skid"], skid_ok=r["rules"]["skid_ok"],
                           final=(finals.get(r["id"], {}).get("run_v2", {}).get("summary")))
     J = dict(title="Overseer V2: the best TPU shock absorption (5 Dec)", drone="overseer+j (V2 with the joint pick), the top ring bare (Spark 5 Dec)",
              method="duet/overseer/TPU_V2.md", score="safe landing height (cm, lowest of five governing landings) per kg, F",
              baseline=slim(base) if base else None, field=[slim(r) for r in rows],
              pick=dict(slim(pick), spec=pick["spec"], parts=pick["spec"]) if pick else None,
-             runners_up=[slim(r) for r in ru], rows=rows, finals=finals, tag="F (grams E, durability E)")
+             runners_up=[slim(r) for r in ru], rows=rows, finals=finals, swapped_from=swapped,
+             pick_rule="the best screen score (cm per kg); within 3 % the lightest; the runners-up the best of two other designs; "
+                       "a runner-up whose full landing model height per kg beats the pick's by over 3 % takes its place",
+             tag="F (grams E, durability E)")
     json.dump(J, open(FIELD, "w"), indent=1, default=float)
     print(f"{len(rows)} rows; pick {pick['id'] if pick else None}; runners-up {[r['id'] for r in ru]}")
     for r in sorted(rows, key=lambda r: -r["score"]):

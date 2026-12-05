@@ -9,6 +9,8 @@ in the landing model v2 (dynamic, CAP_V2; duet/tests/soft_mount.py's DynIso, whi
   final ids       landing_model.run_v2 with the eight 30 deg tilts added (as duet/joints' full runs), a flat rebound from 30 cm,
                   hits in three directions and the modes: duet/results/tpu2/final_<id>.json
   collect         durability, the pick and its runners-up: duet/results/overseer_v2_tpu_field.json
+  gh n items      a GitHub Actions job (duet/gh_runs/overseer_tpu.json): "<cmd>:<id>" items n at a time into TPU2_SAVE
+  gather          the GitHub runs' results (duet/results/tpu2/gh/<run>/, after duet/gh_runs/pull.py) copied into duet/results/tpu2
 
 Heights are the drop height (cm) at which the peak utilisation reaches 1 (F); grams are the whole drone's (F model's masses: frame
 json + the part's E grams). Run at nice 10.
@@ -28,6 +30,15 @@ from duet.overseer import tpu2 as T2  # noqa: E402
 DRONE = "overseer+j"
 OUT = os.path.join(ROOT, "duet", "results", "tpu2")
 FIELD = os.path.join(ROOT, "duet", "results", "overseer_v2_tpu_field.json")
+# GitHub Actions (Spark 5 Dec: heavy runs off the box; duet/gh_runs/overseer_tpu.json): a job writes its screens, skids and finals
+# under TPU2_SAVE (its run folder, the artifact), and `gather` copies them back into OUT after duet/gh_runs/pull.py
+SAVE = os.environ.get("TPU2_SAVE") or OUT
+
+
+def save_path(*parts):
+    p = os.path.join(SAVE, *parts)
+    os.makedirs(os.path.dirname(p), exist_ok=True)
+    return p
 H0 = 30.0                                   # cm, the first drop (the target, DEFAULT 4 Dec)
 V_WALL = 1.5                                # m/s, Spark 4 Dec
 CASES = ["tilt20 az135", "tilt30 az135", "one foot XB2 tilt 30", "one foot XB1 tilt 30", "flat"]
@@ -259,10 +270,39 @@ def drop_one(M, D, c, h, caps):
 
 
 WIDE = 1.2                                  # a bracket wider than this (hi / lo height) gets a drop inside it
+V_SKID = 1.5                                # m/s, Spark's speed cap (4 Dec): the one-node corner hits are a skid at the ground
+H_SKID = 100.0 * V_SKID ** 2 / (2 * 9.81)  # cm, the drop height of that speed (11.47)
 
 
-def screen_one(cid, log=print, resume=False):
-    """the screen; resume=True reloads the saved result, keeps its drops and walls, and refines the wide brackets"""
+def skid_one(cid, log=print):
+    """the landing model's one-node corners (a hit mostly sideways on one foot, 72 deg off vertical; landing_model.case_set's
+    corners) dropped at 1.5 m/s (H_SKID): with the top ring bare the side feet B1 / B5 are the first touch sideways, and a taller
+    foot is a longer lever on the side tie's socket B1-CS+ (X06's full run: 13.3 cm, 1.62 m/s). -> duet/results/tpu2/skid/<id>.json"""
+    import soft_mount as SM, landing_model as LM
+    c = by_id(cid)
+    t0 = time.time()
+    d, info = frame_data(c)
+    M = SM.model_of(d, DRONE)
+    SM.install(DRONE)
+    caps = SM.caps_pair(M)
+    D = None
+    rows = []
+    for cs in LM.case_set(M, tilt=0.0, foot_tilt=None, flat=False):
+        r, D = drop_one(M, D, cs, H_SKID, caps)
+        rows.append(dict(case=cs["name"][:60], u=r["u"], check=r["check"], where=r["where"], feet=r["feet"][:2]))
+        log(f"  {cs['name'][:50]:50s} {H_SKID:.1f} cm u {r['u']:.3f} {r['check']} {r['where']} [{time.time() - t0:.0f} s]", flush=True)
+    um = max(x["u"] for x in rows) if rows else 0.0
+    out = dict(id=cid, v=V_SKID, h_cm=round(H_SKID, 2), cases=rows, u_max=um, v_safe=round(V_SKID / max(um, 1e-3), 2),
+               ok=um <= 1.0, s=round(time.time() - t0), tag="F")
+    json.dump(out, open(save_path("skid", f"{cid}.json"), "w"), indent=1, default=float)
+    log(f"=> skid {cid}: u {um:.3f} at {V_SKID} m/s, safe {out['v_safe']} m/s [{out['s']} s]", flush=True)
+    return out
+
+
+def screen_one(cid, log=print, resume=False, confirm=False):
+    """the screen; resume=True reloads the saved result, keeps its drops and walls, and refines the wide brackets; confirm=True
+    drops every case not yet dropped that high at the governing height once (a stop engaging makes the one-drop 30 / u^2 read
+    high: X15's 30 deg tilt read 82 cm from 30 cm and held to 64), and ladders any case that fails there"""
     import soft_mount as SM, landing_model as LM, soft_mount_field as SMF
     c = by_id(cid)
     prev = json.load(open(os.path.join(OUT, "screen", f"{cid}.json"))) if resume else None
@@ -345,6 +385,28 @@ def screen_one(cid, log=print, resume=False):
     for cs, r in rows:
         if "h_cm" not in r:
             r["h_cm"], r["flag"] = r["h_est"], "1 drop"
+    if confirm:                                    # as run_v2's confirm pass: every case dropped at the governing height
+        for _ in range(3):
+            hw = min(r["h_cm"] for _, r in rows)
+            new = [(cs, r) for cs, r in rows if max(a for a, _ in r["runs"]) < 0.97 * hw]
+            if not new:
+                break
+            for cs, r in new:
+                r2, Dh[0] = drop_one(M, Dh[0], cs, hw, caps)
+                r["runs"].append((round(hw, 2), r2["u"])); r["confirm_u"] = r2["u"]
+                log(f"  {cs['name'][:30]:30s} {hw:.1f} cm u {r2['u']:.3f} {r2['check']} {r2['where']} (confirm) "
+                    f"[{time.time() - t0:.0f} s]", flush=True)
+                pts = sorted(r["runs"])
+                h, fl = LM.ladder_height([a for a, _ in pts], [max(b, 1e-6) for _, b in pts])
+                if fl == ">" and h > 1.25 * pts[-1][0]:
+                    h, fl = 1.25 * pts[-1][0], ">cap"
+                r["h_cm"], r["flag"] = round(h, 1), fl
+            for _ in range(6):                     # a case that failed at the governing height: bracket it
+                cs, r = min(rows, key=lambda q: q[1]["h_cm"])
+                if r["flag"] or not wide(r):
+                    break
+                r.pop("done", None)
+                ladder(cs, r)
     for cs, r in rows:
         log(f"  {cs['name'][:30]:30s} -> {r['h_cm']:.1f} cm {r['flag']} runs {r['runs']}", flush=True)
     if prev is not None:
@@ -366,14 +428,19 @@ def screen_one(cid, log=print, resume=False):
         out["vib"] = prev["vib"] if prev is not None and prev.get("vib") else SMF.vib(M, DRONE)
     if prev is not None:
         out["s"] = prev.get("s", 0) + out["s"]; out["refined"] = True
+    if confirm:
+        out["confirmed"] = True
     os.makedirs(os.path.join(OUT, "screen"), exist_ok=True)
-    json.dump(out, open(os.path.join(OUT, "screen", f"{cid}.json"), "w"), indent=1, default=float)
+    json.dump(out, open(save_path("screen", f"{cid}.json"), "w"), indent=1, default=float)
     log(f"=> {cid} land {out['h_land']} cm ({out['worst_case']}), flat {out['h_flat']}, side {out['v_side']} m/s, "
         f"{out['mass_g']} g [{out['s']} s]", flush=True)
     return out
 
 
 # ------------------------------------------------------------------------------------------------ finals
+CORNERS = os.environ.get("TPU2_CORNERS", "0") == "1"   # finals from 08:40, 5 Dec: the corners left to skid_one (F00, X06 ran with them)
+
+
 def final_one(cid, log=print):
     """landing_model.run_v2 on the candidate with the eight 30 deg tilts added (duet/joints/study.py full --t30), the rebound,
     hits in three directions at 1.5 m/s and the modes"""
@@ -388,7 +455,7 @@ def final_one(cid, log=print):
     def cs30(model, **kw):
         if kw:
             return cs0(model, **kw)
-        return cs0(model) + cs0(model, tilt=30.0, corners=False, flat=False, foot_tilt=None)
+        return cs0(model, corners=CORNERS) + cs0(model, tilt=30.0, corners=False, flat=False, foot_tilt=None)
     LM.case_set = cs30
     try:
         r = LM.run_v2(M, log=lambda s: log(s, flush=True))
@@ -405,9 +472,48 @@ def final_one(cid, log=print):
     vb = SMF.vib(M, DRONE)
     out = dict(id=cid, label=c["label"], mass_g=round(float(M.total_mass), 1), info=info, run_v2=r, rebound=rb, walls=wl, vib=vb,
                s=round(time.time() - t0), rss_mb=round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024), tag="F")
-    json.dump(out, open(os.path.join(OUT, f"final_{cid}.json"), "w"), indent=1, default=float)
+    json.dump(out, open(save_path(f"final_{cid}.json"), "w"), indent=1, default=float)
     log(f"=> final {cid}: {r['summary']['worst_cm']} cm, bounce {rb['bounce_cm']} cm [{out['s']} s]", flush=True)
     return out
+
+
+# ------------------------------------------------------------------------------------------------ GitHub Actions
+def gh_batch(par, items):
+    """one GitHub Actions job (4 cores, 16 GB): items "<cmd>:<id>" run par at a time, one BLAS thread each when par > 1; a screen
+    or refine is followed by its skid; logs in TPU2_SAVE/log"""
+    import subprocess
+    from concurrent.futures import ThreadPoolExecutor
+    env = dict(os.environ)
+    if par > 1:
+        env.update(OMP_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1", MKL_NUM_THREADS="1")
+    os.makedirs(os.path.join(SAVE, "log"), exist_ok=True)
+
+    def one(item):
+        cmd, cid = item.split(":")
+        rc = []
+        for s in [cmd] + (["skid1"] if cmd in ("screen1", "screenc1", "refine1") else []):
+            t0 = time.time()
+            with open(os.path.join(SAVE, "log", f"{s}_{cid}.log"), "w") as lg:
+                rc.append(subprocess.run([sys.executable, os.path.abspath(__file__), s, cid], stdout=lg, stderr=subprocess.STDOUT,
+                                         env=env).returncode)
+            print(f"{s} {cid} rc {rc[-1]} [{time.time() - t0:.0f} s]", flush=True)
+        return rc
+    with ThreadPoolExecutor(par) as ex:
+        res = list(ex.map(one, items))
+    print("gh batch done,", sum(1 for r in res if any(r)), "with errors", flush=True)
+
+
+def gather():
+    """copy the GitHub runs' results (duet/results/tpu2/gh/<run>/, unpacked by duet/gh_runs/pull.py) into OUT"""
+    import glob, shutil
+    n = 0
+    for d in sorted(glob.glob(os.path.join(OUT, "gh", "*"))):
+        for f in glob.glob(os.path.join(d, "screen", "*.json")) + glob.glob(os.path.join(d, "skid", "*.json")) + \
+                glob.glob(os.path.join(d, "final_*.json")) + glob.glob(os.path.join(d, "log", "*.log")):
+            to = os.path.join(OUT, os.path.relpath(f, d))
+            os.makedirs(os.path.dirname(to), exist_ok=True)
+            shutil.copyfile(f, to); n += 1
+    print("gathered", n, "files from", os.path.join(OUT, "gh"))
 
 
 # ------------------------------------------------------------------------------------------------ the driver
@@ -465,9 +571,17 @@ if __name__ == "__main__":
     elif cmd == "screen1":
         screen_one(sys.argv[2])
     elif cmd == "refine1":
-        screen_one(sys.argv[2], resume=True)
+        screen_one(sys.argv[2], resume=True, confirm=True)
     elif cmd == "final1":
         final_one(sys.argv[2])
+    elif cmd == "screenc1":                     # the screen with the confirm pass (round 4 on)
+        screen_one(sys.argv[2], confirm=True)
+    elif cmd == "skid1":
+        skid_one(sys.argv[2])
+    elif cmd == "gh":                           # python3 duet/overseer/tpu2_field.py gh <par> <cmd>:<id> ... (TPU2_SAVE=<run folder>)
+        gh_batch(int(sys.argv[2]), sys.argv[3:])
+    elif cmd == "gather":
+        gather()
     elif cmd in ("screen", "final", "refine"):
         a = sys.argv[2:]
         jobs = int(a[a.index("--jobs") + 1]) if "--jobs" in a else 3

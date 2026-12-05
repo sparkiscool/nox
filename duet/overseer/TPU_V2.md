@@ -32,13 +32,26 @@ level.
 **The cases.** Five governing landings, each from 30 cm first, then real drops until the safe height is bracketed (the lowest
 case always, every case within 1.3 x the lowest, up to four drops): a 20 deg and a 30 deg tilted landing on the corner foot
 (az 135), the two one-foot landings at 30 deg (XB2, XB1), and the flat landing on all eight feet. The safe landing height is the
-lowest of the five (F). Side hits: front and side walls at 1.5 m/s, safe speed = 1.5 / u (F). A soft mount adds its modes.
+lowest of the five (F). The leading rows were then refined: a bracket wider than 1.2 x got a drop inside it, and every case
+not yet dropped that high was dropped once at the row's governing height (a stop that engages makes a one-drop estimate read
+high: X15's 30 deg tilt read 82 cm from one 30 cm drop and held to 64 when dropped). Side hits: front and side walls at
+1.5 m/s, safe speed = 1.5 / u (F). A soft mount adds its modes.
+
+**The skid.** The landing model's one-node corners are a hit mostly sideways onto one foot (72 deg off vertical): a landing
+while drifting. With the top domes on, the top ring took them; with the top ring bare the side feet B1 and B5 touch first,
+and a taller foot is a longer lever on the side tie's socket in the cage node (B1-CS+). X06's full run found it: 13.3 cm,
+1.62 m/s, where the five landings above read 69.6 cm. So every option is also dropped onto each one-node corner at 1.5 m/s
+(11.5 cm, Spark's speed cap, the same as the walls; `tpu2_field.py skid1`), safe speed = 1.5 / u (F), and fails above u 1.
 
 **The finalists** go through the full landing model v2 run (`run_v2`: a quasi-static pass, a dynamic screen of every case with
 the eight 30 deg tilts, the worst three confirmed), the rebound from 30 cm and five wall directions (`tpu2_field.py final`).
+The finals run after the skid probe (Y01's and later) leave the corners to the skid above, so their height is the landings
+up to 30 deg on every azimuth; F00 and X06 ran with them, and F00's corners do not govern, so today's full number compares.
 
 **The score.** Safe landing height per kg of drone (cm / kg, F): a landing carries m g h, so height per mass ranks hit tolerance
-per gram. Gates: durability (section 3), both side hits at 1.5 m/s. Within 3 % of the best score the lightest wins (DEFAULT).
+per gram. Gates: durability (section 3), both side hits and the skid at 1.5 m/s. Within 3 % of the best score the lightest wins
+(DEFAULT). The runners-up are the best of two other designs (a different stop, step, per-node layout or form, not the pick a
+few mm taller), each the lightest within 3 % of its design's best.
 
 **Not tested, and why.**
 - Top domes (T01 to T04 in the first screen: tops at 15 %, crown 15, four tops, bellows): gone with the top ring (Spark 5 Dec).

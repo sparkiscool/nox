@@ -23,6 +23,12 @@ def fin(J, cid):
     return dict(worst=s.get("worst_cm"), case=s.get("worst_case"), bounce=(f.get("rebound") or {}).get("bounce_cm"), walls=w)
 
 
+def vs(r):
+    """the skid's safe speed (m/s, F) or a dash where it was not run"""
+    v = r.get("v_skid")
+    return "not run" if v is None else f"{v:.2f} m/s"
+
+
 def short_case(c):
     c = c or ""
     for k, v in (("tilt20", "20 deg tilt"), ("tilt30", "30 deg tilt"), ("one foot XB1", "one side foot"),
@@ -57,7 +63,8 @@ def main():
     if fp["worst"] is not None and fb["worst"] is not None:
         ans.append(f"| Safe landing height, full model with the eight 30 deg tilts (F) | {f1(fb['worst'])} cm | {f1(fp['worst'])} cm |")
     ans += [f"| Flat landing (F) | {f1(base['h_flat'])} cm | {f1(pk['h_flat'])} cm |",
-            f"| Side hit, safe speed (F) | {base['v_side']:.2f} m/s | {pk['v_side']:.2f} m/s |"]
+            f"| Side hit, safe speed (F) | {base['v_side']:.2f} m/s | {pk['v_side']:.2f} m/s |",
+            f"| Skid onto one foot, safe speed (F) | {vs(base)} | {vs(pk)} |"]
     if fp["bounce"] is not None and fb["bounce"] is not None:
         ans.append(f"| Bounce from 30 cm (F) | {f1(fb['bounce'])} cm | {f1(fp['bounce'])} cm |")
     ans += [f"| Whole drone (F model; drawn {BARE_G:.1f} g with today's feet, M) | {base['mass_g']:.1f} g | {pk['mass_g']:.1f} g "
@@ -80,13 +87,16 @@ def main():
           "Every option on the same drone, safe landing height first (the lowest of the five landings), its governing landing, the "
           "flat landing, the side hit's safe speed, grams of the whole drone, the life class, and the score (cm per kg). A grey row "
           "in the picture fails durability or a gate. The first screen ran on V2 with its top domes (`duet/results/tpu2/screen_topped/`,"
-          " 11 options): the ranking was the same, today's foot 30.1 cm there.", "",
-          "| Id | Family | Option | Landing cm | Governs | Flat cm | Side m/s | g | Life | Score |",
-          "|---|---|---|---|---|---|---|---|---|---|"]
+          " 11 options, today's foot 30.1 cm there); the bare top ring changes the order (R11, a stop in every foot, led there at "
+          "71.0 cm and lands 45.1 bare), so every number here is the bare drone's. A c after a landing height: every case was dropped at that "
+          "height (the refined, confirmed rows); the others carry the screen's estimate.", "",
+          "| Id | Family | Option | Landing cm | Governs | Flat cm | Side m/s | Skid m/s | g | Life | Score |",
+          "|---|---|---|---|---|---|---|---|---|---|---|"]
     for r in sorted(J["rows"], key=lambda r: -r["score"]):
         d = r["durability"]
-        fl.append(f"| {r['id']} | {r['family']} | {r['label']} | {f1(r['h_land'])} | {short_case(r['worst_case'])} | "
-                  f"{f1(r['h_flat'])} | {r['v_side']:.2f} | {r['mass_g']:.1f} | {d['cls']}{'' if d['verdict'] == 'pass' else ' (fail)'}"
+        fl.append(f"| {r['id']} | {r['family']} | {r['label']} | {f1(r['h_land'])}{' c' if r.get('confirmed') else ''} | "
+                  f"{short_case(r['worst_case'])} | "
+                  f"{f1(r['h_flat'])} | {r['v_side']:.2f} | {vs(r['rules'])} | {r['mass_g']:.1f} | {d['cls']}{'' if d['verdict'] == 'pass' else ' (fail)'}"
                   f" | {r['score']:.1f} |")
     fl += ["", "**What the field says (F).**"] + [f"- {x}" for x in N.get("lessons", [])]
     s = s.replace("@@FIELD@@", "\n".join(fl), 1)
@@ -107,6 +117,17 @@ def main():
     ch += ["", N.get("funnel", "")]
     ch += ["", "**In V2.** `v2.py` takes the pick's foot with `TPU2=pick` (its one hook line on RINGS, `tpu2.hook`): the drawn column, "
            "its law and grams. " + N.get("hook_note", "")]
+    co = C.get("coupons") or []
+    if co:
+        ch += ["", "## 6. Drop coupons before the set", "",
+               "`duet/bumpers/print_v3/` (README: the print order, pre-crush, the rig, the expected crush per drop height and the "
+               "decision). Each foot is dropped on with a 1.0 kg striker from 5 to 50 cm next to today's foot as the control; the "
+               "set in `duet/overseer/print_tpu2/` is printed only when the pick's coupons crush where their laws say (E).", ""]
+        for e in co:
+            ok = all(f["gate"] == "PASS" for f in e["files"])
+            ch.append(f"- {e['kind']} {e['id']}, {e['role'].replace('_', ' ')} ({', '.join(e['nodes'])}): "
+                      f"`{os.path.basename(e['files'][0]['file'])}` and {len(e['files']) - 1} modifiers, solid check "
+                      f"{'PASS' if ok else 'FAIL'}, {e['tpu_g_E']} g TPU (E).")
     s = s.replace("@@CHANGES@@", "\n".join(ch), 1)
 
     # 8. the soft mount
