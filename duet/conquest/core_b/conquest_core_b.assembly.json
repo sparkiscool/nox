@@ -1,0 +1,3498 @@
+{
+ "name": "conquest_core_b",
+ "machine": "conquest",
+ "title": "The Conquest core: four ducted props packed tight, the pack upright in the centre",
+ "cg_ref": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "thrust_axis": [
+  0,
+  0,
+  1
+ ],
+ "cg_tol_mm": 3.0,
+ "openings": [
+  {
+   "part": "battery Zeee 4S 5200",
+   "axis": [
+    0,
+    0,
+    -1
+   ],
+   "note": "the pack swaps straight down out of the tower"
+  },
+  {
+   "part": "Unitree L2",
+   "axis": [
+    0.9659,
+    0.0,
+    -0.2588
+   ],
+   "half_angle_deg": 90.0,
+   "note": "the forward hemisphere, 15 deg down: nothing of the drone ahead of its base plane"
+  }
+ ],
+ "parts": [
+  {
+   "name": "motor 1",
+   "group": "props",
+   "mass_g": 81.0,
+   "pose": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     -2.35
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     -2.35
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mesh": "duet/overseer/meshes/motor_1.stl",
+   "tag": "E",
+   "material": "bought",
+   "cg": [
+    131.0,
+    131.0,
+    -24.0
+   ]
+  },
+  {
+   "name": "prop 1 (1045 swept)",
+   "group": "props",
+   "mass_g": 10.0,
+   "pose": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     -2.35
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     -2.35
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mesh": "duet/overseer/meshes/prop_1__1045_swept.stl",
+   "tag": "E",
+   "material": "bought",
+   "cg": [
+    131.0,
+    131.0,
+    0.0
+   ]
+  },
+  {
+   "name": "motor plate 1",
+   "group": "core",
+   "mass_g": 4.19,
+   "pose": [
+    [
+     -0.590492,
+     0.807044,
+     0.0,
+     131.0
+    ],
+    [
+     -0.807044,
+     -0.590492,
+     0.0,
+     131.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     -40.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mesh": "duet/overseer/meshes/motor_plate.stl",
+   "tag": "M",
+   "material": "pctg_cf",
+   "printed": true,
+   "cg": [
+    131.0,
+    131.0,
+    -38.5
+   ]
+  },
+  {
+   "name": "motor 2",
+   "group": "props",
+   "mass_g": 81.0,
+   "pose": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     2.35
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     -2.35
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mesh": "duet/overseer/meshes/motor_2.stl",
+   "tag": "E",
+   "material": "bought",
+   "cg": [
+    -131.0,
+    131.0,
+    -24.0
+   ]
+  },
+  {
+   "name": "prop 2 (1045 swept)",
+   "group": "props",
+   "mass_g": 10.0,
+   "pose": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     2.35
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     -2.35
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mesh": "duet/overseer/meshes/prop_2__1045_swept.stl",
+   "tag": "E",
+   "material": "bought",
+   "cg": [
+    -131.0,
+    131.0,
+    0.0
+   ]
+  },
+  {
+   "name": "motor plate 2",
+   "group": "core",
+   "mass_g": 4.19,
+   "pose": [
+    [
+     0.61483,
+     0.78866,
+     0.0,
+     -131.0
+    ],
+    [
+     -0.78866,
+     0.61483,
+     0.0,
+     131.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     -40.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mesh": "duet/overseer/meshes/motor_plate.stl",
+   "tag": "M",
+   "material": "pctg_cf",
+   "printed": true,
+   "cg": [
+    -131.0,
+    131.0,
+    -38.5
+   ]
+  },
+  {
+   "name": "motor 3",
+   "group": "props",
+   "mass_g": 81.0,
+   "pose": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     2.35
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     2.35
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mesh": "duet/overseer/meshes/motor_3.stl",
+   "tag": "E",
+   "material": "bought",
+   "cg": [
+    -131.0,
+    -131.0,
+    -24.0
+   ]
+  },
+  {
+   "name": "prop 3 (1045 swept)",
+   "group": "props",
+   "mass_g": 10.0,
+   "pose": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     2.35
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     2.35
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mesh": "duet/overseer/meshes/prop_3__1045_swept.stl",
+   "tag": "E",
+   "material": "bought",
+   "cg": [
+    -131.0,
+    -131.0,
+    0.0
+   ]
+  },
+  {
+   "name": "motor plate 3",
+   "group": "core",
+   "mass_g": 4.19,
+   "pose": [
+    [
+     0.61483,
+     -0.78866,
+     0.0,
+     -131.0
+    ],
+    [
+     0.78866,
+     0.61483,
+     0.0,
+     -131.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     -40.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mesh": "duet/overseer/meshes/motor_plate.stl",
+   "tag": "M",
+   "material": "pctg_cf",
+   "printed": true,
+   "cg": [
+    -131.0,
+    -131.0,
+    -38.5
+   ]
+  },
+  {
+   "name": "motor 4",
+   "group": "props",
+   "mass_g": 81.0,
+   "pose": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     -2.35
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     2.35
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mesh": "duet/overseer/meshes/motor_4.stl",
+   "tag": "E",
+   "material": "bought",
+   "cg": [
+    131.0,
+    -131.0,
+    -24.0
+   ]
+  },
+  {
+   "name": "prop 4 (1045 swept)",
+   "group": "props",
+   "mass_g": 10.0,
+   "pose": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     -2.35
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     2.35
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mesh": "duet/overseer/meshes/prop_4__1045_swept.stl",
+   "tag": "E",
+   "material": "bought",
+   "cg": [
+    131.0,
+    -131.0,
+    0.0
+   ]
+  },
+  {
+   "name": "motor plate 4",
+   "group": "core",
+   "mass_g": 4.19,
+   "pose": [
+    [
+     -0.590492,
+     -0.807044,
+     0.0,
+     131.0
+    ],
+    [
+     0.807044,
+     -0.590492,
+     0.0,
+     -131.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     -40.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mesh": "duet/overseer/meshes/motor_plate.stl",
+   "tag": "M",
+   "material": "pctg_cf",
+   "printed": true,
+   "cg": [
+    131.0,
+    -131.0,
+    -38.5
+   ]
+  },
+  {
+   "name": "battery Zeee 4S 5200",
+   "group": "pack",
+   "mass_g": 475.0,
+   "pose": [
+    [
+     0.0,
+     0.0,
+     -1.0,
+     -104.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     1.0,
+     0.0,
+     0.0,
+     76.95
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mesh": "duet/overseer/meshes/battery_zeee_4s_5200.stl",
+   "tag": "M",
+   "material": "bought",
+   "cg": [
+    0.0,
+    0.0,
+    -34.0
+   ],
+   "swap": true
+  },
+  {
+   "name": "XT60W-F plug (pack's own)",
+   "group": "pack",
+   "mass_g": 0.0,
+   "pose": [
+    [
+     0.0,
+     0.0,
+     -1.0,
+     -104.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     1.0,
+     0.0,
+     0.0,
+     76.95
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mesh": "duet/overseer/meshes/xt60w_f_plug__pack_s_own.stl",
+   "tag": "E",
+   "material": "bought",
+   "cg": [
+    -6.0,
+    0.0,
+    43.9
+   ],
+   "swap": true
+  },
+  {
+   "name": "XT60W-M (drone side)",
+   "group": "electronics",
+   "mass_g": 4.5,
+   "pose": [
+    [
+     0.0,
+     0.0,
+     -1.0,
+     -104.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     1.0,
+     0.0,
+     0.0,
+     76.95
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mesh": "duet/overseer/meshes/xt60w_m__drone_side.stl",
+   "tag": "E",
+   "material": "bought",
+   "cg": [
+    -20.0,
+    0.0,
+    43.9
+   ],
+   "swap": false
+  },
+  {
+   "name": "Unitree L2",
+   "group": "sensors",
+   "mass_g": 230.0,
+   "pose": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     7.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mesh": "duet/overseer/meshes/unitree_l2.stl",
+   "tag": "C",
+   "material": "bought",
+   "cg": [
+    270.24,
+    0.0,
+    -28.41
+   ]
+  },
+  {
+   "name": "Pi 5 + Active Cooler",
+   "group": "electronics",
+   "mass_g": 55.0,
+   "pose": [
+    [
+     -1.0,
+     -0.0,
+     0.0,
+     -245.305844
+    ],
+    [
+     0.0,
+     -1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mesh": "duet/overseer/meshes/pi_5___active_cooler.stl",
+   "tag": "E",
+   "material": "bought",
+   "cg": [
+    -245.24,
+    -0.0,
+    -55.63
+   ],
+   "printed": false,
+   "opacity": null
+  },
+  {
+   "name": "Pi 5 Active Cooler (fins and fan)",
+   "group": "electronics",
+   "mass_g": 0.0,
+   "pose": [
+    [
+     -1.0,
+     -0.0,
+     0.0,
+     -245.305844
+    ],
+    [
+     0.0,
+     -1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mesh": "duet/overseer/meshes/pi_5_active_cooler__fins_and_fan.stl",
+   "tag": "C",
+   "material": "bought",
+   "cg": [
+    -238.26,
+    -0.0,
+    -56.25
+   ],
+   "printed": false,
+   "opacity": null
+  },
+  {
+   "name": "power board",
+   "group": "electronics",
+   "mass_g": 14.0,
+   "pose": [
+    [
+     -1.0,
+     -0.0,
+     0.0,
+     -245.305844
+    ],
+    [
+     0.0,
+     -1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mesh": "duet/overseer/meshes/power_board.stl",
+   "tag": "E",
+   "material": "bought",
+   "cg": [
+    -245.31,
+    0.0,
+    -32.5
+   ],
+   "printed": false,
+   "opacity": null
+  },
+  {
+   "name": "power board keep-out",
+   "group": "electronics",
+   "mass_g": 0.0,
+   "pose": [
+    [
+     -1.0,
+     -0.0,
+     0.0,
+     -245.305844
+    ],
+    [
+     0.0,
+     -1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mesh": "duet/overseer/meshes/power_board_keep_out.stl",
+   "tag": "E",
+   "material": "none",
+   "cg": [
+    -245.31,
+    0.0,
+    -32.5
+   ],
+   "printed": false,
+   "opacity": 0.12
+  },
+  {
+   "name": "FC MicoAir743-Lite",
+   "group": "electronics",
+   "mass_g": 10.0,
+   "pose": [
+    [
+     -1.0,
+     -0.0,
+     0.0,
+     -245.305844
+    ],
+    [
+     0.0,
+     -1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mesh": "duet/overseer/meshes/fc_micoair743_lite.stl",
+   "tag": "E",
+   "material": "bought",
+   "cg": [
+    -245.31,
+    0.0,
+    -20.9
+   ],
+   "printed": false,
+   "opacity": null
+  },
+  {
+   "name": "UBEC 5 V",
+   "group": "electronics",
+   "mass_g": 15.0,
+   "pose": [
+    [
+     -1.0,
+     -0.0,
+     0.0,
+     -245.305844
+    ],
+    [
+     0.0,
+     -1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mesh": "duet/overseer/meshes/ubec_5_v.stl",
+   "tag": "E",
+   "material": "bought",
+   "cg": [
+    -288.31,
+    0.0,
+    -36.0
+   ],
+   "printed": false,
+   "opacity": null
+  },
+  {
+   "name": "ESC cap",
+   "group": "electronics",
+   "mass_g": 5.0,
+   "pose": [
+    [
+     -1.0,
+     -0.0,
+     0.0,
+     -245.305844
+    ],
+    [
+     0.0,
+     -1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mesh": "duet/overseer/meshes/esc_cap.stl",
+   "tag": "E",
+   "material": "bought",
+   "cg": [
+    -208.31,
+    -11.0,
+    -35.5
+   ],
+   "printed": false,
+   "opacity": null
+  },
+  {
+   "name": "RX XR2",
+   "group": "electronics",
+   "mass_g": 2.0,
+   "pose": [
+    [
+     -1.0,
+     -0.0,
+     0.0,
+     -245.305844
+    ],
+    [
+     0.0,
+     -1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mesh": "duet/overseer/meshes/rx_xr2.stl",
+   "tag": "E",
+   "material": "bought",
+   "cg": [
+    -286.31,
+    29.0,
+    -34.5
+   ],
+   "printed": false,
+   "opacity": null
+  },
+  {
+   "name": "light switch",
+   "group": "electronics",
+   "mass_g": 3.0,
+   "pose": [
+    [
+     -1.0,
+     -0.0,
+     0.0,
+     -245.305844
+    ],
+    [
+     0.0,
+     -1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mesh": "duet/overseer/meshes/light_switch.stl",
+   "tag": "E",
+   "material": "bought",
+   "cg": [
+    -208.31,
+    11.0,
+    -35.5
+   ],
+   "printed": false,
+   "opacity": null
+  },
+  {
+   "name": "buck 12 V",
+   "group": "electronics",
+   "mass_g": 6.0,
+   "pose": [
+    [
+     -1.0,
+     -0.0,
+     0.0,
+     -245.305844
+    ],
+    [
+     0.0,
+     -1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mesh": "duet/overseer/meshes/buck_12_v.stl",
+   "tag": "E",
+   "material": "bought",
+   "cg": [
+    -286.31,
+    0.0,
+    -69.5
+   ],
+   "printed": false,
+   "opacity": null
+  },
+  {
+   "name": "flow MTF-02P",
+   "group": "electronics",
+   "mass_g": 1.5,
+   "pose": [
+    [
+     -1.0,
+     -0.0,
+     0.0,
+     -245.305844
+    ],
+    [
+     0.0,
+     -1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mesh": "duet/overseer/meshes/flow_mtf_02p.stl",
+   "tag": "E",
+   "material": "bought",
+   "cg": [
+    -301.31,
+    0.0,
+    -79.55
+   ],
+   "printed": false,
+   "opacity": null
+  },
+  {
+   "name": "flow clip",
+   "group": "electronics",
+   "mass_g": 4.73,
+   "pose": [
+    [
+     -1.0,
+     -0.0,
+     0.0,
+     -245.305844
+    ],
+    [
+     0.0,
+     -1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mesh": "duet/overseer/meshes/flow_clip.stl",
+   "tag": "M",
+   "material": "pctg",
+   "cg": [
+    -301.42,
+    0.0,
+    -80.97
+   ],
+   "printed": true,
+   "opacity": null
+  },
+  {
+   "name": "wires and plugs",
+   "group": "electronics",
+   "mass_g": 80.0,
+   "pose": [
+    [
+     -1.0,
+     -0.0,
+     0.0,
+     -245.305844
+    ],
+    [
+     0.0,
+     -1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mesh": "duet/overseer/meshes/wires_and_plugs.stl",
+   "tag": "E",
+   "material": "bought",
+   "cg": [
+    -239.31,
+    -0.0,
+    -67.75
+   ],
+   "printed": false,
+   "opacity": null
+  },
+  {
+   "name": "camera left",
+   "group": "sensors",
+   "mass_g": 15.0,
+   "pose": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     -28.13
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     -30.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mesh": "duet/overseer/meshes/camera_left.stl",
+   "tag": "C",
+   "material": "bought",
+   "cg": [
+    0.0,
+    229.26,
+    -43.84
+   ]
+  },
+  {
+   "name": "camera right",
+   "group": "sensors",
+   "mass_g": 15.0,
+   "pose": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     -28.13
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     30.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mesh": "duet/overseer/meshes/camera_right.stl",
+   "tag": "C",
+   "material": "bought",
+   "cg": [
+    0.0,
+    -229.26,
+    -43.84
+   ]
+  },
+  {
+   "name": "camera rear",
+   "group": "sensors",
+   "mass_g": 15.0,
+   "pose": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     -52.405844
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mesh": "duet/overseer/meshes/camera_rear.stl",
+   "tag": "C",
+   "material": "bought",
+   "cg": [
+    -337.12,
+    0.0,
+    -29.86
+   ]
+  },
+  {
+   "name": "duct 1 quarter 1",
+   "group": "core",
+   "mass_g": 30.06,
+   "pose": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     131.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     131.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mesh": "duet/conquest/core_b/meshes/duct_quarter.stl",
+   "tag": "C",
+   "material": "pctg",
+   "printed": true,
+   "note": "a 90 deg piece of a duct: 2.0 skin, quarter-round lip r 15; 12 printed",
+   "print_file": "duet/conquest/core_b/meshes/duct_quarter.stl",
+   "cg": [
+    215.01,
+    215.01,
+    0.53
+   ]
+  },
+  {
+   "name": "duct 1 quarter 2",
+   "group": "core",
+   "mass_g": 30.06,
+   "pose": [
+    [
+     0.0,
+     -1.0,
+     0.0,
+     131.0
+    ],
+    [
+     1.0,
+     0.0,
+     0.0,
+     131.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mesh": "duet/conquest/core_b/meshes/duct_quarter.stl",
+   "tag": "C",
+   "material": "pctg",
+   "printed": true,
+   "note": "a 90 deg piece of a duct: 2.0 skin, quarter-round lip r 15; 12 printed",
+   "print_file": "duet/conquest/core_b/meshes/duct_quarter.stl",
+   "cg": [
+    46.99,
+    215.01,
+    0.53
+   ]
+  },
+  {
+   "name": "duct 1 quarter 4",
+   "group": "core",
+   "mass_g": 30.06,
+   "pose": [
+    [
+     -0.0,
+     1.0,
+     0.0,
+     131.0
+    ],
+    [
+     -1.0,
+     -0.0,
+     0.0,
+     131.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mesh": "duet/conquest/core_b/meshes/duct_quarter.stl",
+   "tag": "C",
+   "material": "pctg",
+   "printed": true,
+   "note": "a 90 deg piece of a duct: 2.0 skin, quarter-round lip r 15; 12 printed",
+   "print_file": "duet/conquest/core_b/meshes/duct_quarter.stl",
+   "cg": [
+    215.01,
+    46.99,
+    0.53
+   ]
+  },
+  {
+   "name": "duct 2 quarter 1",
+   "group": "core",
+   "mass_g": 30.06,
+   "pose": [
+    [
+     0.0,
+     -1.0,
+     0.0,
+     -131.0
+    ],
+    [
+     1.0,
+     0.0,
+     0.0,
+     131.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mesh": "duet/conquest/core_b/meshes/duct_quarter.stl",
+   "tag": "C",
+   "material": "pctg",
+   "printed": true,
+   "note": "a 90 deg piece of a duct: 2.0 skin, quarter-round lip r 15; 12 printed",
+   "print_file": "duet/conquest/core_b/meshes/duct_quarter.stl",
+   "cg": [
+    -215.01,
+    215.01,
+    0.53
+   ]
+  },
+  {
+   "name": "duct 2 quarter 2",
+   "group": "core",
+   "mass_g": 30.06,
+   "pose": [
+    [
+     -1.0,
+     -0.0,
+     0.0,
+     -131.0
+    ],
+    [
+     0.0,
+     -1.0,
+     0.0,
+     131.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mesh": "duet/conquest/core_b/meshes/duct_quarter.stl",
+   "tag": "C",
+   "material": "pctg",
+   "printed": true,
+   "note": "a 90 deg piece of a duct: 2.0 skin, quarter-round lip r 15; 12 printed",
+   "print_file": "duet/conquest/core_b/meshes/duct_quarter.stl",
+   "cg": [
+    -215.01,
+    46.99,
+    0.53
+   ]
+  },
+  {
+   "name": "duct 2 quarter 4",
+   "group": "core",
+   "mass_g": 30.06,
+   "pose": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     -131.0
+    ],
+    [
+     -0.0,
+     1.0,
+     0.0,
+     131.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mesh": "duet/conquest/core_b/meshes/duct_quarter.stl",
+   "tag": "C",
+   "material": "pctg",
+   "printed": true,
+   "note": "a 90 deg piece of a duct: 2.0 skin, quarter-round lip r 15; 12 printed",
+   "print_file": "duet/conquest/core_b/meshes/duct_quarter.stl",
+   "cg": [
+    -46.99,
+    215.01,
+    0.53
+   ]
+  },
+  {
+   "name": "duct 3 quarter 1",
+   "group": "core",
+   "mass_g": 30.06,
+   "pose": [
+    [
+     -1.0,
+     -0.0,
+     0.0,
+     -131.0
+    ],
+    [
+     0.0,
+     -1.0,
+     0.0,
+     -131.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mesh": "duet/conquest/core_b/meshes/duct_quarter.stl",
+   "tag": "C",
+   "material": "pctg",
+   "printed": true,
+   "note": "a 90 deg piece of a duct: 2.0 skin, quarter-round lip r 15; 12 printed",
+   "print_file": "duet/conquest/core_b/meshes/duct_quarter.stl",
+   "cg": [
+    -215.01,
+    -215.01,
+    0.53
+   ]
+  },
+  {
+   "name": "duct 3 quarter 2",
+   "group": "core",
+   "mass_g": 30.06,
+   "pose": [
+    [
+     -0.0,
+     1.0,
+     0.0,
+     -131.0
+    ],
+    [
+     -1.0,
+     -0.0,
+     0.0,
+     -131.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mesh": "duet/conquest/core_b/meshes/duct_quarter.stl",
+   "tag": "C",
+   "material": "pctg",
+   "printed": true,
+   "note": "a 90 deg piece of a duct: 2.0 skin, quarter-round lip r 15; 12 printed",
+   "print_file": "duet/conquest/core_b/meshes/duct_quarter.stl",
+   "cg": [
+    -46.99,
+    -215.01,
+    0.53
+   ]
+  },
+  {
+   "name": "duct 3 quarter 4",
+   "group": "core",
+   "mass_g": 30.06,
+   "pose": [
+    [
+     0.0,
+     -1.0,
+     0.0,
+     -131.0
+    ],
+    [
+     1.0,
+     0.0,
+     0.0,
+     -131.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mesh": "duet/conquest/core_b/meshes/duct_quarter.stl",
+   "tag": "C",
+   "material": "pctg",
+   "printed": true,
+   "note": "a 90 deg piece of a duct: 2.0 skin, quarter-round lip r 15; 12 printed",
+   "print_file": "duet/conquest/core_b/meshes/duct_quarter.stl",
+   "cg": [
+    -215.01,
+    -46.99,
+    0.53
+   ]
+  },
+  {
+   "name": "duct 4 quarter 1",
+   "group": "core",
+   "mass_g": 30.06,
+   "pose": [
+    [
+     -0.0,
+     1.0,
+     0.0,
+     131.0
+    ],
+    [
+     -1.0,
+     -0.0,
+     0.0,
+     -131.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mesh": "duet/conquest/core_b/meshes/duct_quarter.stl",
+   "tag": "C",
+   "material": "pctg",
+   "printed": true,
+   "note": "a 90 deg piece of a duct: 2.0 skin, quarter-round lip r 15; 12 printed",
+   "print_file": "duet/conquest/core_b/meshes/duct_quarter.stl",
+   "cg": [
+    215.01,
+    -215.01,
+    0.53
+   ]
+  },
+  {
+   "name": "duct 4 quarter 2",
+   "group": "core",
+   "mass_g": 30.06,
+   "pose": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     131.0
+    ],
+    [
+     -0.0,
+     1.0,
+     0.0,
+     -131.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mesh": "duet/conquest/core_b/meshes/duct_quarter.stl",
+   "tag": "C",
+   "material": "pctg",
+   "printed": true,
+   "note": "a 90 deg piece of a duct: 2.0 skin, quarter-round lip r 15; 12 printed",
+   "print_file": "duet/conquest/core_b/meshes/duct_quarter.stl",
+   "cg": [
+    215.01,
+    -46.99,
+    0.53
+   ]
+  },
+  {
+   "name": "duct 4 quarter 4",
+   "group": "core",
+   "mass_g": 30.06,
+   "pose": [
+    [
+     -1.0,
+     -0.0,
+     0.0,
+     131.0
+    ],
+    [
+     0.0,
+     -1.0,
+     0.0,
+     -131.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mesh": "duet/conquest/core_b/meshes/duct_quarter.stl",
+   "tag": "C",
+   "material": "pctg",
+   "printed": true,
+   "note": "a 90 deg piece of a duct: 2.0 skin, quarter-round lip r 15; 12 printed",
+   "print_file": "duet/conquest/core_b/meshes/duct_quarter.stl",
+   "cg": [
+    46.99,
+    -215.01,
+    0.53
+   ]
+  },
+  {
+   "name": "duct 1 quarter 3",
+   "group": "core",
+   "mass_g": 29.32,
+   "pose": [
+    [
+     -1.0,
+     -0.0,
+     0.0,
+     131.0
+    ],
+    [
+     0.0,
+     -1.0,
+     0.0,
+     131.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mesh": "duet/conquest/core_b/meshes/duct_quarter_inner.stl",
+   "tag": "C",
+   "material": "pctg",
+   "printed": true,
+   "note": "the diamond-side quarter, the lip cut back round the pack tower; 4 printed",
+   "print_file": "duet/conquest/core_b/meshes/duct_quarter_inner.stl",
+   "cg": [
+    47.37,
+    47.37,
+    -0.02
+   ]
+  },
+  {
+   "name": "duct 2 quarter 3",
+   "group": "core",
+   "mass_g": 29.32,
+   "pose": [
+    [
+     -0.0,
+     1.0,
+     0.0,
+     -131.0
+    ],
+    [
+     -1.0,
+     -0.0,
+     0.0,
+     131.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mesh": "duet/conquest/core_b/meshes/duct_quarter_inner.stl",
+   "tag": "C",
+   "material": "pctg",
+   "printed": true,
+   "note": "the diamond-side quarter, the lip cut back round the pack tower; 4 printed",
+   "print_file": "duet/conquest/core_b/meshes/duct_quarter_inner.stl",
+   "cg": [
+    -47.37,
+    47.37,
+    -0.02
+   ]
+  },
+  {
+   "name": "duct 3 quarter 3",
+   "group": "core",
+   "mass_g": 29.32,
+   "pose": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     -131.0
+    ],
+    [
+     -0.0,
+     1.0,
+     0.0,
+     -131.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mesh": "duet/conquest/core_b/meshes/duct_quarter_inner.stl",
+   "tag": "C",
+   "material": "pctg",
+   "printed": true,
+   "note": "the diamond-side quarter, the lip cut back round the pack tower; 4 printed",
+   "print_file": "duet/conquest/core_b/meshes/duct_quarter_inner.stl",
+   "cg": [
+    -47.37,
+    -47.37,
+    -0.02
+   ]
+  },
+  {
+   "name": "duct 4 quarter 3",
+   "group": "core",
+   "mass_g": 29.32,
+   "pose": [
+    [
+     0.0,
+     -1.0,
+     0.0,
+     131.0
+    ],
+    [
+     1.0,
+     0.0,
+     0.0,
+     -131.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mesh": "duet/conquest/core_b/meshes/duct_quarter_inner.stl",
+   "tag": "C",
+   "material": "pctg",
+   "printed": true,
+   "note": "the diamond-side quarter, the lip cut back round the pack tower; 4 printed",
+   "print_file": "duet/conquest/core_b/meshes/duct_quarter_inner.stl",
+   "cg": [
+    47.37,
+    -47.37,
+    -0.02
+   ]
+  },
+  {
+   "name": "junction front",
+   "group": "core",
+   "mass_g": 36.22,
+   "pose": null,
+   "mesh": "duet/conquest/core_b/meshes/junction_front.stl",
+   "tag": "C",
+   "material": "pctg",
+   "printed": true,
+   "note": "the shared joint of two ducts: foot bar under them, posts in the notches bonded to both skins, the spines' sockets",
+   "print_file": "duet/conquest/core_b/meshes/junction_front.stl",
+   "cg": [
+    127.86,
+    -0.0,
+    -26.5
+   ]
+  },
+  {
+   "name": "junction left",
+   "group": "core",
+   "mass_g": 33.84,
+   "pose": null,
+   "mesh": "duet/conquest/core_b/meshes/junction_left.stl",
+   "tag": "C",
+   "material": "pctg",
+   "printed": true,
+   "note": "the shared joint of two ducts: foot bar under them, posts in the notches bonded to both skins, the spines' sockets",
+   "print_file": "duet/conquest/core_b/meshes/junction_left.stl",
+   "cg": [
+    0.0,
+    125.02,
+    -28.54
+   ]
+  },
+  {
+   "name": "junction back",
+   "group": "core",
+   "mass_g": 37.03,
+   "pose": null,
+   "mesh": "duet/conquest/core_b/meshes/junction_back.stl",
+   "tag": "C",
+   "material": "pctg",
+   "printed": true,
+   "note": "the shared joint of two ducts: foot bar under them, posts in the notches bonded to both skins, the spines' sockets",
+   "print_file": "duet/conquest/core_b/meshes/junction_back.stl",
+   "cg": [
+    -131.0,
+    0.0,
+    -27.57
+   ]
+  },
+  {
+   "name": "junction right",
+   "group": "core",
+   "mass_g": 33.84,
+   "pose": null,
+   "mesh": "duet/conquest/core_b/meshes/junction_right.stl",
+   "tag": "C",
+   "material": "pctg",
+   "printed": true,
+   "note": "the shared joint of two ducts: foot bar under them, posts in the notches bonded to both skins, the spines' sockets",
+   "print_file": "duet/conquest/core_b/meshes/junction_right.stl",
+   "cg": [
+    -0.0,
+    -125.02,
+    -28.54
+   ]
+  },
+  {
+   "name": "side splice 1",
+   "group": "core",
+   "mass_g": 14.13,
+   "pose": null,
+   "mesh": "duet/conquest/core_b/meshes/side_splice_1.stl",
+   "tag": "C",
+   "material": "pctg",
+   "printed": true,
+   "note": "the side splice of duct 1: joins two quarters, bonded on the skin; two side hard points (M3 inserts), the motor strut's socket",
+   "print_file": "duet/conquest/core_b/meshes/side_splice_1.stl",
+   "cg": [
+    131.0,
+    267.35,
+    -30.19
+   ]
+  },
+  {
+   "name": "end splice 1",
+   "group": "core",
+   "mass_g": 13.78,
+   "pose": null,
+   "mesh": "duet/conquest/core_b/meshes/end_splice_1.stl",
+   "tag": "C",
+   "material": "pctg",
+   "printed": true,
+   "note": "the end splice of duct 1: joins two quarters, bonded on the skin; one side hard point, the pod brace's socket",
+   "print_file": "duet/conquest/core_b/meshes/end_splice_1.stl",
+   "cg": [
+    267.82,
+    130.75,
+    -29.77
+   ]
+  },
+  {
+   "name": "side splice 2",
+   "group": "core",
+   "mass_g": 14.13,
+   "pose": null,
+   "mesh": "duet/conquest/core_b/meshes/side_splice_2.stl",
+   "tag": "C",
+   "material": "pctg",
+   "printed": true,
+   "note": "the side splice of duct 2: joins two quarters, bonded on the skin; two side hard points (M3 inserts), the motor strut's socket",
+   "print_file": "duet/conquest/core_b/meshes/side_splice_2.stl",
+   "cg": [
+    -131.0,
+    267.35,
+    -30.19
+   ]
+  },
+  {
+   "name": "end splice 2",
+   "group": "core",
+   "mass_g": 13.81,
+   "pose": null,
+   "mesh": "duet/conquest/core_b/meshes/end_splice_2.stl",
+   "tag": "C",
+   "material": "pctg",
+   "printed": true,
+   "note": "the end splice of duct 2: joins two quarters, bonded on the skin; one side hard point, the pod brace's socket",
+   "print_file": "duet/conquest/core_b/meshes/end_splice_2.stl",
+   "cg": [
+    -267.78,
+    130.75,
+    -29.8
+   ]
+  },
+  {
+   "name": "side splice 3",
+   "group": "core",
+   "mass_g": 14.13,
+   "pose": null,
+   "mesh": "duet/conquest/core_b/meshes/side_splice_3.stl",
+   "tag": "C",
+   "material": "pctg",
+   "printed": true,
+   "note": "the side splice of duct 3: joins two quarters, bonded on the skin; two side hard points (M3 inserts), the motor strut's socket",
+   "print_file": "duet/conquest/core_b/meshes/side_splice_3.stl",
+   "cg": [
+    -131.0,
+    -267.35,
+    -30.19
+   ]
+  },
+  {
+   "name": "end splice 3",
+   "group": "core",
+   "mass_g": 13.81,
+   "pose": null,
+   "mesh": "duet/conquest/core_b/meshes/end_splice_3.stl",
+   "tag": "C",
+   "material": "pctg",
+   "printed": true,
+   "note": "the end splice of duct 3: joins two quarters, bonded on the skin; one side hard point, the pod brace's socket",
+   "print_file": "duet/conquest/core_b/meshes/end_splice_3.stl",
+   "cg": [
+    -267.78,
+    -130.75,
+    -29.8
+   ]
+  },
+  {
+   "name": "side splice 4",
+   "group": "core",
+   "mass_g": 14.13,
+   "pose": null,
+   "mesh": "duet/conquest/core_b/meshes/side_splice_4.stl",
+   "tag": "C",
+   "material": "pctg",
+   "printed": true,
+   "note": "the side splice of duct 4: joins two quarters, bonded on the skin; two side hard points (M3 inserts), the motor strut's socket",
+   "print_file": "duet/conquest/core_b/meshes/side_splice_4.stl",
+   "cg": [
+    131.0,
+    -267.35,
+    -30.19
+   ]
+  },
+  {
+   "name": "end splice 4",
+   "group": "core",
+   "mass_g": 13.78,
+   "pose": null,
+   "mesh": "duet/conquest/core_b/meshes/end_splice_4.stl",
+   "tag": "C",
+   "material": "pctg",
+   "printed": true,
+   "note": "the end splice of duct 4: joins two quarters, bonded on the skin; one side hard point, the pod brace's socket",
+   "print_file": "duet/conquest/core_b/meshes/end_splice_4.stl",
+   "cg": [
+    267.82,
+    -130.75,
+    -29.77
+   ]
+  },
+  {
+   "name": "motor pod 1",
+   "group": "pods",
+   "mass_g": 22.24,
+   "pose": null,
+   "mesh": "duet/conquest/core_b/meshes/motor_pod_1.stl",
+   "tag": "C",
+   "material": "pctg",
+   "printed": true,
+   "note": "the motor's mount under V2's plate: hub, four M3 inserts, the arm sockets",
+   "print_file": "duet/conquest/core_b/meshes/motor_pod_1.stl",
+   "cg": [
+    127.34,
+    127.39,
+    -48.2
+   ]
+  },
+  {
+   "name": "motor pod 2",
+   "group": "pods",
+   "mass_g": 22.18,
+   "pose": null,
+   "mesh": "duet/conquest/core_b/meshes/motor_pod_2.stl",
+   "tag": "C",
+   "material": "pctg",
+   "printed": true,
+   "note": "the motor's mount under V2's plate: hub, four M3 inserts, the arm sockets",
+   "print_file": "duet/conquest/core_b/meshes/motor_pod_2.stl",
+   "cg": [
+    -127.33,
+    127.33,
+    -48.2
+   ]
+  },
+  {
+   "name": "motor pod 3",
+   "group": "pods",
+   "mass_g": 22.18,
+   "pose": null,
+   "mesh": "duet/conquest/core_b/meshes/motor_pod_3.stl",
+   "tag": "C",
+   "material": "pctg",
+   "printed": true,
+   "note": "the motor's mount under V2's plate: hub, four M3 inserts, the arm sockets",
+   "print_file": "duet/conquest/core_b/meshes/motor_pod_3.stl",
+   "cg": [
+    -127.33,
+    -127.33,
+    -48.2
+   ]
+  },
+  {
+   "name": "motor pod 4",
+   "group": "pods",
+   "mass_g": 22.24,
+   "pose": null,
+   "mesh": "duet/conquest/core_b/meshes/motor_pod_4.stl",
+   "tag": "C",
+   "material": "pctg",
+   "printed": true,
+   "note": "the motor's mount under V2's plate: hub, four M3 inserts, the arm sockets",
+   "print_file": "duet/conquest/core_b/meshes/motor_pod_4.stl",
+   "cg": [
+    127.34,
+    -127.39,
+    -48.2
+   ]
+  },
+  {
+   "name": "collar low",
+   "group": "core",
+   "mass_g": 21.23,
+   "pose": null,
+   "mesh": "duet/conquest/core_b/meshes/collar_low.stl",
+   "tag": "C",
+   "material": "pctg",
+   "printed": true,
+   "note": "the pack tower's low collar",
+   "print_file": "duet/conquest/core_b/meshes/collar_low.stl",
+   "cg": [
+    0.0,
+    0.0,
+    -94.57
+   ]
+  },
+  {
+   "name": "collar mid",
+   "group": "core",
+   "mass_g": 35.7,
+   "pose": null,
+   "mesh": "duet/conquest/core_b/meshes/collar_mid.stl",
+   "tag": "C",
+   "material": "pctg",
+   "printed": true,
+   "note": "the pack tower's mid collar",
+   "print_file": "duet/conquest/core_b/meshes/collar_mid.stl",
+   "cg": [
+    -0.0,
+    0.0,
+    -47.0
+   ]
+  },
+  {
+   "name": "collar top",
+   "group": "core",
+   "mass_g": 28.68,
+   "pose": null,
+   "mesh": "duet/conquest/core_b/meshes/collar_top.stl",
+   "tag": "C",
+   "material": "pctg",
+   "printed": true,
+   "note": "the pack tower's top collar",
+   "print_file": "duet/conquest/core_b/meshes/collar_top.stl",
+   "cg": [
+    -0.0,
+    -0.0,
+    3.0
+   ]
+  },
+  {
+   "name": "pack cap",
+   "group": "core",
+   "mass_g": 18.27,
+   "pose": null,
+   "mesh": "duet/conquest/core_b/meshes/pack_cap.stl",
+   "tag": "C",
+   "material": "pctg",
+   "printed": true,
+   "note": "the tower's cap: holds the drone's XT60W-M over the upright pack",
+   "print_file": "duet/conquest/core_b/meshes/pack_cap.stl",
+   "cg": [
+    0.0,
+    0.0,
+    35.79
+   ]
+  },
+  {
+   "name": "front pod",
+   "group": "pods",
+   "mass_g": 33.02,
+   "pose": null,
+   "mesh": "duet/conquest/core_b/meshes/front_pod.stl",
+   "tag": "C",
+   "material": "pctg",
+   "printed": true,
+   "note": "the L2's plate on its \u00d851 M3 circle, the pod spines' sockets",
+   "print_file": "duet/conquest/core_b/meshes/front_pod.stl",
+   "cg": [
+    157.22,
+    -0.0,
+    -21.93
+   ]
+  },
+  {
+   "name": "back pod",
+   "group": "pods",
+   "mass_g": 51.98,
+   "pose": null,
+   "mesh": "duet/conquest/core_b/meshes/back_pod.stl",
+   "tag": "C",
+   "material": "pctg",
+   "printed": true,
+   "note": "the electronics tray: floor, shelf, posts, the spines' wall",
+   "print_file": "duet/conquest/core_b/meshes/back_pod.stl",
+   "cg": [
+    -252.55,
+    0.0,
+    -50.25
+   ]
+  },
+  {
+   "name": "carbon 6 x 4 tube: arm (8)",
+   "group": "carbon",
+   "mass_g": 28.65,
+   "pose": null,
+   "mesh": "duet/conquest/core_b/meshes/carbon_6x4_arm.stl",
+   "tag": "C",
+   "material": "carbon",
+   "cg": [
+    0.0,
+    -0.0,
+    -61.68
+   ]
+  },
+  {
+   "name": "carbon 3 mm rod: arm (4)",
+   "group": "carbon",
+   "mass_g": 5.86,
+   "pose": null,
+   "mesh": "duet/conquest/core_b/meshes/carbon_3_arm.stl",
+   "tag": "C",
+   "material": "carbon",
+   "cg": [
+    0.0,
+    0.0,
+    -47.0
+   ]
+  },
+  {
+   "name": "carbon 6 x 4 tube: spine (8)",
+   "group": "carbon",
+   "mass_g": 10.82,
+   "pose": null,
+   "mesh": "duet/conquest/core_b/meshes/carbon_6x4_spine.stl",
+   "tag": "C",
+   "material": "carbon",
+   "cg": [
+    -0.0,
+    -0.0,
+    -22.0
+   ]
+  },
+  {
+   "name": "carbon 6 x 4 tube: pod (4)",
+   "group": "carbon",
+   "mass_g": 19.76,
+   "pose": null,
+   "mesh": "duet/conquest/core_b/meshes/carbon_6x4_pod.stl",
+   "tag": "C",
+   "material": "carbon",
+   "cg": [
+    -8.65,
+    0.0,
+    -22.0
+   ]
+  },
+  {
+   "name": "carbon 3 mm rod: pod (4)",
+   "group": "carbon",
+   "mass_g": 6.21,
+   "pose": null,
+   "mesh": "duet/conquest/core_b/meshes/carbon_3_pod.stl",
+   "tag": "C",
+   "material": "carbon",
+   "cg": [
+    14.89,
+    0.0,
+    -47.0
+   ]
+  },
+  {
+   "name": "carbon 3 mm rod: tower (12)",
+   "group": "carbon",
+   "mass_g": 7.57,
+   "pose": null,
+   "mesh": "duet/conquest/core_b/meshes/carbon_3_tower.stl",
+   "tag": "C",
+   "material": "carbon",
+   "cg": [
+    0.0,
+    0.0,
+    -29.73
+   ]
+  }
+ ],
+ "props": [
+  {
+   "centre": [
+    131.0,
+    131.0,
+    0.0
+   ],
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "r_mm": 127.0,
+   "half_t_mm": 7.0,
+   "motor": "motor 1",
+   "duct": {
+    "r_in": 129.0,
+    "wall": 2.0,
+    "z": [
+     -29.0,
+     9.0
+    ],
+    "lip_r": 15.0
+   }
+  },
+  {
+   "centre": [
+    -131.0,
+    131.0,
+    0.0
+   ],
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "r_mm": 127.0,
+   "half_t_mm": 7.0,
+   "motor": "motor 2",
+   "duct": {
+    "r_in": 129.0,
+    "wall": 2.0,
+    "z": [
+     -29.0,
+     9.0
+    ],
+    "lip_r": 15.0
+   }
+  },
+  {
+   "centre": [
+    -131.0,
+    -131.0,
+    0.0
+   ],
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "r_mm": 127.0,
+   "half_t_mm": 7.0,
+   "motor": "motor 3",
+   "duct": {
+    "r_in": 129.0,
+    "wall": 2.0,
+    "z": [
+     -29.0,
+     9.0
+    ],
+    "lip_r": 15.0
+   }
+  },
+  {
+   "centre": [
+    131.0,
+    -131.0,
+    0.0
+   ],
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "r_mm": 127.0,
+   "half_t_mm": 7.0,
+   "motor": "motor 4",
+   "duct": {
+    "r_in": 129.0,
+    "wall": 2.0,
+    "z": [
+     -29.0,
+     9.0
+    ],
+    "lip_r": 15.0
+   }
+  }
+ ],
+ "propulsion": {
+  "motor": "SunnySky X2216 II 880KV",
+  "kv": 880,
+  "prop": "1045",
+  "cells": 4,
+  "pack_mAh": 5200,
+  "pack_Wh": 76.96,
+  "chemistry": "lipo",
+  "cage_thrust_factor": 0.9147,
+  "note": "cage factor = 1 / (duct thrust at equal power x (1 - arm blockage)), aero.py and structure.py (E)"
+ },
+ "mass_total_g": 2418.7,
+ "cg": [
+  0.04,
+  0.01,
+  -26.67
+ ],
+ "carbon": [
+  {
+   "name": "arm 1",
+   "section": "6x4",
+   "role": "arm",
+   "a": "collar mid",
+   "b": "motor pod 1",
+   "ends": [
+    [
+     25.46,
+     25.46,
+     -47.0
+    ],
+    [
+     121.81,
+     121.81,
+     -47.0
+    ]
+   ],
+   "exposed_mm": 136.3,
+   "cut_mm": 136.3
+  },
+  {
+   "name": "under-brace 1",
+   "section": "6x4",
+   "role": "arm",
+   "a": "collar low",
+   "b": "motor pod 1",
+   "ends": [
+    [
+     24.04,
+     24.04,
+     -97.0
+    ],
+    [
+     121.81,
+     121.81,
+     -54.0
+    ]
+   ],
+   "exposed_mm": 144.8,
+   "cut_mm": 144.8
+  },
+  {
+   "name": "arm 2",
+   "section": "6x4",
+   "role": "arm",
+   "a": "collar mid",
+   "b": "motor pod 2",
+   "ends": [
+    [
+     -25.46,
+     25.46,
+     -47.0
+    ],
+    [
+     -121.81,
+     121.81,
+     -47.0
+    ]
+   ],
+   "exposed_mm": 136.3,
+   "cut_mm": 136.3
+  },
+  {
+   "name": "under-brace 2",
+   "section": "6x4",
+   "role": "arm",
+   "a": "collar low",
+   "b": "motor pod 2",
+   "ends": [
+    [
+     -24.04,
+     24.04,
+     -97.0
+    ],
+    [
+     -121.81,
+     121.81,
+     -54.0
+    ]
+   ],
+   "exposed_mm": 144.8,
+   "cut_mm": 144.8
+  },
+  {
+   "name": "arm 3",
+   "section": "6x4",
+   "role": "arm",
+   "a": "collar mid",
+   "b": "motor pod 3",
+   "ends": [
+    [
+     -25.46,
+     -25.46,
+     -47.0
+    ],
+    [
+     -121.81,
+     -121.81,
+     -47.0
+    ]
+   ],
+   "exposed_mm": 136.3,
+   "cut_mm": 136.3
+  },
+  {
+   "name": "under-brace 3",
+   "section": "6x4",
+   "role": "arm",
+   "a": "collar low",
+   "b": "motor pod 3",
+   "ends": [
+    [
+     -24.04,
+     -24.04,
+     -97.0
+    ],
+    [
+     -121.81,
+     -121.81,
+     -54.0
+    ]
+   ],
+   "exposed_mm": 144.8,
+   "cut_mm": 144.8
+  },
+  {
+   "name": "arm 4",
+   "section": "6x4",
+   "role": "arm",
+   "a": "collar mid",
+   "b": "motor pod 4",
+   "ends": [
+    [
+     25.46,
+     -25.46,
+     -47.0
+    ],
+    [
+     121.81,
+     -121.81,
+     -47.0
+    ]
+   ],
+   "exposed_mm": 136.3,
+   "cut_mm": 136.3
+  },
+  {
+   "name": "under-brace 4",
+   "section": "6x4",
+   "role": "arm",
+   "a": "collar low",
+   "b": "motor pod 4",
+   "ends": [
+    [
+     24.04,
+     -24.04,
+     -97.0
+    ],
+    [
+     121.81,
+     -121.81,
+     -54.0
+    ]
+   ],
+   "exposed_mm": 144.8,
+   "cut_mm": 144.8
+  },
+  {
+   "name": "side strut 1",
+   "section": "3",
+   "role": "arm",
+   "a": "motor pod 1",
+   "b": "side splice 1",
+   "ends": [
+    [
+     131.0,
+     143.0,
+     -47.0
+    ],
+    [
+     131.0,
+     262.0,
+     -47.0
+    ]
+   ],
+   "exposed_mm": 119.0,
+   "cut_mm": 119.0
+  },
+  {
+   "name": "side strut 2",
+   "section": "3",
+   "role": "arm",
+   "a": "motor pod 2",
+   "b": "side splice 2",
+   "ends": [
+    [
+     -131.0,
+     143.0,
+     -47.0
+    ],
+    [
+     -131.0,
+     262.0,
+     -47.0
+    ]
+   ],
+   "exposed_mm": 119.0,
+   "cut_mm": 119.0
+  },
+  {
+   "name": "side strut 3",
+   "section": "3",
+   "role": "arm",
+   "a": "motor pod 3",
+   "b": "side splice 3",
+   "ends": [
+    [
+     -131.0,
+     -143.0,
+     -47.0
+    ],
+    [
+     -131.0,
+     -262.0,
+     -47.0
+    ]
+   ],
+   "exposed_mm": 119.0,
+   "cut_mm": 119.0
+  },
+  {
+   "name": "side strut 4",
+   "section": "3",
+   "role": "arm",
+   "a": "motor pod 4",
+   "b": "side splice 4",
+   "ends": [
+    [
+     131.0,
+     -143.0,
+     -47.0
+    ],
+    [
+     131.0,
+     -262.0,
+     -47.0
+    ]
+   ],
+   "exposed_mm": 119.0,
+   "cut_mm": 119.0
+  },
+  {
+   "name": "spine front low",
+   "section": "6x4",
+   "role": "spine",
+   "a": "collar mid",
+   "b": "junction front",
+   "ends": [
+    [
+     34.0,
+     0.0,
+     -47.0
+    ],
+    [
+     83.0,
+     0.0,
+     -47.0
+    ]
+   ],
+   "exposed_mm": 49.0,
+   "cut_mm": 49.0
+  },
+  {
+   "name": "spine front high",
+   "section": "6x4",
+   "role": "spine",
+   "a": "collar top",
+   "b": "junction front",
+   "ends": [
+    [
+     34.0,
+     0.0,
+     3.0
+    ],
+    [
+     83.0,
+     0.0,
+     3.0
+    ]
+   ],
+   "exposed_mm": 49.0,
+   "cut_mm": 49.0
+  },
+  {
+   "name": "spine back low",
+   "section": "6x4",
+   "role": "spine",
+   "a": "collar mid",
+   "b": "junction back",
+   "ends": [
+    [
+     -34.0,
+     0.0,
+     -47.0
+    ],
+    [
+     -83.0,
+     0.0,
+     -47.0
+    ]
+   ],
+   "exposed_mm": 49.0,
+   "cut_mm": 49.0
+  },
+  {
+   "name": "spine back high",
+   "section": "6x4",
+   "role": "spine",
+   "a": "collar top",
+   "b": "junction back",
+   "ends": [
+    [
+     -34.0,
+     0.0,
+     3.0
+    ],
+    [
+     -83.0,
+     0.0,
+     3.0
+    ]
+   ],
+   "exposed_mm": 49.0,
+   "cut_mm": 49.0
+  },
+  {
+   "name": "spine left low",
+   "section": "6x4",
+   "role": "spine",
+   "a": "collar mid",
+   "b": "junction left",
+   "ends": [
+    [
+     0.0,
+     34.0,
+     -47.0
+    ],
+    [
+     0.0,
+     83.0,
+     -47.0
+    ]
+   ],
+   "exposed_mm": 49.0,
+   "cut_mm": 49.0
+  },
+  {
+   "name": "spine left high",
+   "section": "6x4",
+   "role": "spine",
+   "a": "collar top",
+   "b": "junction left",
+   "ends": [
+    [
+     0.0,
+     34.0,
+     3.0
+    ],
+    [
+     0.0,
+     83.0,
+     3.0
+    ]
+   ],
+   "exposed_mm": 49.0,
+   "cut_mm": 49.0
+  },
+  {
+   "name": "spine right low",
+   "section": "6x4",
+   "role": "spine",
+   "a": "collar mid",
+   "b": "junction right",
+   "ends": [
+    [
+     0.0,
+     -34.0,
+     -47.0
+    ],
+    [
+     0.0,
+     -83.0,
+     -47.0
+    ]
+   ],
+   "exposed_mm": 49.0,
+   "cut_mm": 49.0
+  },
+  {
+   "name": "spine right high",
+   "section": "6x4",
+   "role": "spine",
+   "a": "collar top",
+   "b": "junction right",
+   "ends": [
+    [
+     0.0,
+     -34.0,
+     3.0
+    ],
+    [
+     0.0,
+     -83.0,
+     3.0
+    ]
+   ],
+   "exposed_mm": 49.0,
+   "cut_mm": 49.0
+  },
+  {
+   "name": "front pod spine low",
+   "section": "6x4",
+   "role": "pod",
+   "a": "junction front",
+   "b": "front pod",
+   "ends": [
+    [
+     179.0,
+     0.0,
+     -47.0
+    ],
+    [
+     -196.31,
+     0.0,
+     -47.0
+    ]
+   ],
+   "exposed_mm": 375.3,
+   "cut_mm": 375.3
+  },
+  {
+   "name": "front pod spine high",
+   "section": "6x4",
+   "role": "pod",
+   "a": "junction front",
+   "b": "front pod",
+   "ends": [
+    [
+     179.0,
+     0.0,
+     3.0
+    ],
+    [
+     -196.31,
+     0.0,
+     3.0
+    ]
+   ],
+   "exposed_mm": 375.3,
+   "cut_mm": 375.3
+  },
+  {
+   "name": "back pod spine low",
+   "section": "6x4",
+   "role": "pod",
+   "a": "junction back",
+   "b": "back pod",
+   "ends": [
+    [
+     -179.0,
+     0.0,
+     -47.0
+    ],
+    [
+     -196.31,
+     0.0,
+     -47.0
+    ]
+   ],
+   "exposed_mm": 17.3,
+   "cut_mm": 17.3
+  },
+  {
+   "name": "back pod spine high",
+   "section": "6x4",
+   "role": "pod",
+   "a": "junction back",
+   "b": "back pod",
+   "ends": [
+    [
+     -179.0,
+     0.0,
+     3.0
+    ],
+    [
+     -196.31,
+     0.0,
+     3.0
+    ]
+   ],
+   "exposed_mm": 17.3,
+   "cut_mm": 17.3
+  },
+  {
+   "name": "front pod brace 1",
+   "section": "3",
+   "role": "pod",
+   "a": "end splice 1",
+   "b": "front pod",
+   "ends": [
+    [
+     264.0,
+     131.0,
+     -47.0
+    ],
+    [
+     213.85,
+     6.0,
+     -47.0
+    ]
+   ],
+   "exposed_mm": 134.7,
+   "cut_mm": 134.7
+  },
+  {
+   "name": "back pod brace 2",
+   "section": "3",
+   "role": "pod",
+   "a": "end splice 2",
+   "b": "back pod",
+   "ends": [
+    [
+     -264.0,
+     131.0,
+     -47.0
+    ],
+    [
+     -210.31,
+     24.0,
+     -47.0
+    ]
+   ],
+   "exposed_mm": 119.7,
+   "cut_mm": 119.7
+  },
+  {
+   "name": "back pod brace 3",
+   "section": "3",
+   "role": "pod",
+   "a": "end splice 3",
+   "b": "back pod",
+   "ends": [
+    [
+     -264.0,
+     -131.0,
+     -47.0
+    ],
+    [
+     -210.31,
+     -24.0,
+     -47.0
+    ]
+   ],
+   "exposed_mm": 119.7,
+   "cut_mm": 119.7
+  },
+  {
+   "name": "front pod brace 4",
+   "section": "3",
+   "role": "pod",
+   "a": "end splice 4",
+   "b": "front pod",
+   "ends": [
+    [
+     264.0,
+     -131.0,
+     -47.0
+    ],
+    [
+     213.85,
+     -6.0,
+     -47.0
+    ]
+   ],
+   "exposed_mm": 134.7,
+   "cut_mm": 134.7
+  },
+  {
+   "name": "tower rod 1 low-mid",
+   "section": "3",
+   "role": "tower",
+   "a": "collar low",
+   "b": "collar mid",
+   "ends": [
+    [
+     30.0,
+     30.5,
+     -96.0
+    ],
+    [
+     30.0,
+     30.5,
+     -48.0
+    ]
+   ],
+   "exposed_mm": 48.0,
+   "cut_mm": 48.0
+  },
+  {
+   "name": "tower rod 1 mid-top",
+   "section": "3",
+   "role": "tower",
+   "a": "collar mid",
+   "b": "collar top",
+   "ends": [
+    [
+     30.0,
+     30.5,
+     -46.0
+    ],
+    [
+     30.0,
+     30.5,
+     2.0
+    ]
+   ],
+   "exposed_mm": 48.0,
+   "cut_mm": 48.0
+  },
+  {
+   "name": "tower rod 1 top-cap",
+   "section": "3",
+   "role": "tower",
+   "a": "collar top",
+   "b": "pack cap",
+   "ends": [
+    [
+     30.0,
+     30.5,
+     4.0
+    ],
+    [
+     30.0,
+     30.5,
+     37.0
+    ]
+   ],
+   "exposed_mm": 33.0,
+   "cut_mm": 33.0
+  },
+  {
+   "name": "tower rod 2 low-mid",
+   "section": "3",
+   "role": "tower",
+   "a": "collar low",
+   "b": "collar mid",
+   "ends": [
+    [
+     -30.0,
+     30.5,
+     -96.0
+    ],
+    [
+     -30.0,
+     30.5,
+     -48.0
+    ]
+   ],
+   "exposed_mm": 48.0,
+   "cut_mm": 48.0
+  },
+  {
+   "name": "tower rod 2 mid-top",
+   "section": "3",
+   "role": "tower",
+   "a": "collar mid",
+   "b": "collar top",
+   "ends": [
+    [
+     -30.0,
+     30.5,
+     -46.0
+    ],
+    [
+     -30.0,
+     30.5,
+     2.0
+    ]
+   ],
+   "exposed_mm": 48.0,
+   "cut_mm": 48.0
+  },
+  {
+   "name": "tower rod 2 top-cap",
+   "section": "3",
+   "role": "tower",
+   "a": "collar top",
+   "b": "pack cap",
+   "ends": [
+    [
+     -30.0,
+     30.5,
+     4.0
+    ],
+    [
+     -30.0,
+     30.5,
+     37.0
+    ]
+   ],
+   "exposed_mm": 33.0,
+   "cut_mm": 33.0
+  },
+  {
+   "name": "tower rod 3 low-mid",
+   "section": "3",
+   "role": "tower",
+   "a": "collar low",
+   "b": "collar mid",
+   "ends": [
+    [
+     -30.0,
+     -30.5,
+     -96.0
+    ],
+    [
+     -30.0,
+     -30.5,
+     -48.0
+    ]
+   ],
+   "exposed_mm": 48.0,
+   "cut_mm": 48.0
+  },
+  {
+   "name": "tower rod 3 mid-top",
+   "section": "3",
+   "role": "tower",
+   "a": "collar mid",
+   "b": "collar top",
+   "ends": [
+    [
+     -30.0,
+     -30.5,
+     -46.0
+    ],
+    [
+     -30.0,
+     -30.5,
+     2.0
+    ]
+   ],
+   "exposed_mm": 48.0,
+   "cut_mm": 48.0
+  },
+  {
+   "name": "tower rod 3 top-cap",
+   "section": "3",
+   "role": "tower",
+   "a": "collar top",
+   "b": "pack cap",
+   "ends": [
+    [
+     -30.0,
+     -30.5,
+     4.0
+    ],
+    [
+     -30.0,
+     -30.5,
+     37.0
+    ]
+   ],
+   "exposed_mm": 33.0,
+   "cut_mm": 33.0
+  },
+  {
+   "name": "tower rod 4 low-mid",
+   "section": "3",
+   "role": "tower",
+   "a": "collar low",
+   "b": "collar mid",
+   "ends": [
+    [
+     30.0,
+     -30.5,
+     -96.0
+    ],
+    [
+     30.0,
+     -30.5,
+     -48.0
+    ]
+   ],
+   "exposed_mm": 48.0,
+   "cut_mm": 48.0
+  },
+  {
+   "name": "tower rod 4 mid-top",
+   "section": "3",
+   "role": "tower",
+   "a": "collar mid",
+   "b": "collar top",
+   "ends": [
+    [
+     30.0,
+     -30.5,
+     -46.0
+    ],
+    [
+     30.0,
+     -30.5,
+     2.0
+    ]
+   ],
+   "exposed_mm": 48.0,
+   "cut_mm": 48.0
+  },
+  {
+   "name": "tower rod 4 top-cap",
+   "section": "3",
+   "role": "tower",
+   "a": "collar top",
+   "b": "pack cap",
+   "ends": [
+    [
+     30.0,
+     -30.5,
+     4.0
+    ],
+    [
+     30.0,
+     -30.5,
+     37.0
+    ]
+   ],
+   "exposed_mm": 33.0,
+   "cut_mm": 33.0
+  }
+ ],
+ "hardpoints": "duet/conquest/core_b/hardpoints.json",
+ "design_params": {
+  "D": 254.0,
+  "R": 127.0,
+  "TIP": 2.0,
+  "RI": 129.0,
+  "WALL": 2.0,
+  "A": 131.0,
+  "SPACING": 262.0,
+  "TIP_TO_TIP": 8.0,
+  "Z_THROAT": 9.0,
+  "H_DUCT": 38.0,
+  "LIP": 15.0,
+  "Z_ARM": -47.0,
+  "PACK_Z": [
+   -103.0,
+   35.0
+  ],
+  "STRUCT": {
+   "arm": "6x4",
+   "side_strut": "3",
+   "under": "6x4",
+   "junc_strut": null,
+   "pod_brace": "3",
+   "tower_rod": "3"
+  },
+  "X_ELEC": -245.31,
+  "L2_DX": 7.0
+ },
+ "summary": {
+  "mass_g": {
+   "value": 2418.7,
+   "tag": "C/E",
+   "by_group": {
+    "props": 364.0,
+    "core": 851.3,
+    "pack": 475.0,
+    "electronics": 200.7,
+    "sensors": 275.0,
+    "pods": 173.8,
+    "carbon": 78.9
+   }
+  },
+  "cg_pack_in": {
+   "value": [
+    0.04,
+    0.01,
+    -26.67
+   ],
+   "horizontal_mm": 0.04,
+   "tag": "C/E"
+  },
+  "cg_pack_out": {
+   "value": [
+    0.05,
+    0.02,
+    -24.87
+   ],
+   "horizontal_mm": 0.05,
+   "tag": "C/E"
+  },
+  "duct": {
+   "name": "short duct, lip 0.06 D",
+   "thrust_at_equal_power": 1.11,
+   "tag": "E"
+  },
+  "wash_loss": 0.015,
+  "cage_thrust_factor": 0.9147,
+  "hover_min": {
+   "value": 10.1,
+   "tag": "E",
+   "hover_W": 365.9,
+   "rpm": 6352
+  },
+  "hover_min_ducts_off": {
+   "value": 11.89,
+   "tag": "E",
+   "note": "the same core with the ducts' grams and thrust off"
+  },
+  "v2": {
+   "mass_g": 2353.9,
+   "hover_min": 8.68,
+   "tag": "E",
+   "source": "duet/results/overseer_duet.json T1, T2"
+  },
+  "l2": {
+   "moved_forward_mm": 7.0,
+   "clear_of_ducts_mm": 5.3,
+   "tag": "C"
+  }
+ }
+}
