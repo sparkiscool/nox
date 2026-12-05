@@ -1,0 +1,79 @@
+{
+ "layout": "Bx",
+ "parts": "NA,S0,B7,B0,T0",
+ "plan": "",
+ "prep_s": 151,
+ "mass_g": 2303.9,
+ "cg": [
+  2.29,
+  0.26,
+  -56.61
+ ],
+ "checks": {
+  "cg_pack_in_mm": 2.3,
+  "cg_pack_out_mm": 31.7,
+  "rod_clearance_min_mm": 12.22
+ },
+ "neck_at": null,
+ "ratings": {
+  "NA": {
+   "rc": 0,
+   "line": "NA: handling 0.947 (pass <= 1.0) hit 1.031 (FAIL <= 1.0) hit_z 0.154 (recorded <= 1.0) landing 0.409 (pass <= 0.5) thrust 0.007 (pass <= 0.5); pull-out worst sock NA-S0 0.454; FAIL (64 cases, h 1.4, 21.4 s)",
+   "families": {
+    "landing": 0.409,
+    "hit": 1.031,
+    "handling": 0.947,
+    "thrust": 0.007,
+    "hit_z": 0.154
+   }
+  },
+  "S0": {
+   "rc": 0,
+   "line": "S0: handling 1.18 (FAIL <= 1.0) hit 0.747 (pass <= 1.0) hit_z 0.077 (recorded <= 1.0) landing 0.395 (pass <= 0.5) thrust 0.002 (pass <= 0.5); pull-out worst sock S0-NA 0.454; FAIL (64 cases, h 1.1, 10.8 s)",
+   "families": {
+    "landing": 0.395,
+    "hit": 0.747,
+    "handling": 1.18,
+    "thrust": 0.002,
+    "hit_z": 0.077
+   }
+  },
+  "B7": {
+   "rc": 0,
+   "line": "B7: handling 1.065 (FAIL <= 1.0) hit 0.176 (pass <= 1.0) hit_z 0.318 (recorded <= 1.0) landing 0.442 (pass <= 0.5) thrust 0.015 (pass <= 0.5); pull-out worst sock B7-B0 0.379; FAIL (64 cases, h 2.1, 21.2 s)",
+   "families": {
+    "landing": 0.442,
+    "hit": 0.176,
+    "handling": 1.065,
+    "thrust": 0.015,
+    "hit_z": 0.318
+   }
+  },
+  "B0": {
+   "rc": 0,
+   "line": "B0: handling 0.979 (pass <= 1.0) hit 0.091 (pass <= 1.0) hit_z 0.207 (recorded <= 1.0) landing 0.339 (pass <= 0.5) thrust 0.013 (pass <= 0.5); pull-out worst sock B0-B7 0.379; PASS (64 cases, h 2.25, 21.3 s)",
+   "families": {
+    "landing": 0.339,
+    "hit": 0.091,
+    "handling": 0.979,
+    "thrust": 0.013,
+    "hit_z": 0.207
+   }
+  },
+  "T0": {
+   "rc": 0,
+   "line": "T0: handling 1.662 (FAIL <= 1.0) hit 0.131 (pass <= 1.0) hit_z 0.226 (recorded <= 1.0) landing 0.28 (pass <= 0.5) thrust 0.004 (pass <= 0.5); pull-out worst sock T0-NA 0.204; FAIL (64 cases, h 1.2, 15.4 s)",
+   "families": {
+    "landing": 0.28,
+    "hit": 0.131,
+    "handling": 1.662,
+    "thrust": 0.004,
+    "hit_z": 0.226
+   }
+  }
+ },
+ "l2_field_blocked_pct": {
+  "normal": 6.78,
+  "negative": 6.74
+ }
+}
