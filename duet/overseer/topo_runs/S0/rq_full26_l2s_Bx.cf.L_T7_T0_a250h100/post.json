@@ -1,0 +1,82 @@
+{
+ "node": "S0",
+ "run": "rq_full26_l2s_Bx.cf.L_T7_T0_a250h100",
+ "mass_g": 7.76,
+ "drawn_g": 5.82,
+ "worst_drawn": 1.416,
+ "worst_topo": 1.784,
+ "accepted": false,
+ "solid": {
+  "solid_check_print": true,
+  "wall2_print": true,
+  "solid_check_mirror": false,
+  "wall2_mirror": false
+ },
+ "solid_lines": {
+  "solid_check_print": "duet/overseer/topo_runs/S0/rq_full26_l2s_Bx.cf.L_T7_T0_a250h100/S0_print.stl PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [3951.4], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 1, 'ok': True}",
+  "wall2_print": "duet/overseer/topo_runs/S0/rq_full26_l2s_Bx.cf.L_T7_T0_a250h100/S0_print.stl PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [3602.0], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 1, 'ok': True}",
+  "solid_check_mirror": "/home/runner/work/nox/nox/duet/gh_runs/work/S0_rq_full26_l2s_Bx.cf.L_T7_T0_a250h100/S0_print_mirror.stl FAIL {'bodies_plain': 2, 'bodies_eroded': 1, 'eroded_volumes_mm3': [3938.6], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 1, 'ok': False}",
+  "wall2_mirror": "/home/runner/work/nox/nox/duet/gh_runs/work/S0_rq_full26_l2s_Bx.cf.L_T7_T0_a250h100/S0_print_mirror.stl FAIL {'bodies_plain': 2, 'bodies_eroded': 1, 'eroded_volumes_mm3': [3584.5], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 1, 'ok': False}"
+ },
+ "req": {
+  "landing": 0.391,
+  "hit": 0.483,
+  "handling": 1.784,
+  "thrust": 0.004
+ },
+ "req_pass": false,
+ "pullout": 0.454,
+ "fields_grown_mm3": 1197.12,
+ "fields_room_mm3": 277.9,
+ "l2_blocked_pct": {
+  "grids_deg": [
+   2.0,
+   1.0
+  ],
+  "tag": "M",
+  "note": "share of the L2 field's solid angle whose first hit is a part of the drone (l2_field.py); before: the drone as drawn; after: the grown node (and its mirror twin) in place of the drawn one",
+  "before": {
+   "2 deg": {
+    "normal": 6.935,
+    "negative": 6.889
+   },
+   "1 deg": {
+    "normal": 6.559,
+    "negative": 6.481
+   }
+  },
+  "twin": "node S6",
+  "after": {
+   "2 deg": {
+    "normal": 6.743,
+    "negative": 6.704
+   },
+   "1 deg": {
+    "normal": 6.384,
+    "negative": 6.315
+   }
+  },
+  "change_pct": {
+   "2 deg": {
+    "normal": -0.192,
+    "negative": -0.185
+   },
+   "1 deg": {
+    "normal": -0.175,
+    "negative": -0.166
+   }
+  }
+ },
+ "landing_spec": "a250h100=duet/overseer/topo_runs/S0/rq_full26_l2s_Bx.cf.L_T7_T0_a250h100@B0:0.589,B7:0.981,NA:0.389,T0:0.972",
+ "land_v1_cm": 41.1,
+ "land_v1_fail": "moment_j: B1-CS+",
+ "land_v1_node_cm": 80.1,
+ "land_v1_rc": 0,
+ "ok": false,
+ "h": 1.0,
+ "gen_cm3": 3.85,
+ "scale": 2.5,
+ "layout": "Bx.cf.L_T7_T0",
+ "run_cases": 62,
+ "job_s": 611
+}
