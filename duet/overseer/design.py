@@ -1019,6 +1019,10 @@ class OverseerDesign(Design):
             q = tips.get(n[1:]) if self.nodes[n]["kind"] == "tip" else None
             reach.append((np.asarray(q["v"]) * (q["R"] - q.get("sink", 0.0) - 0.2)).round(3).tolist() if q else [0.0, 0.0, 0.0])
         out["contact_reach"] = reach
+        from duet.overseer import v2 as V2_
+        if V2_.JOINTS:                           # the joint study's pick (duet/joints/STUDY.md), off by default
+            from duet.joints import frames as JF_
+            out = JF_.apply_pick("overseer", out, V2_.JOINTS)
         return out
 
 

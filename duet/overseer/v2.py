@@ -31,6 +31,10 @@ def _d():
     return d
 
 
+# the joint study's pick (duet/joints/STUDY.md, 4 Dec) as frame edits on the frame json (duet/joints/frames.py PICKS); None = off
+JOINTS = None
+
+
 # ------------------------------------------------------------------------------------------------ geometry of the front (C)
 # nose3 (scratch, 4 Dec): the apex nose on the least blocked share with the L2 box + 3 and the front prop rims + 3 inside the
 # hull, every ring node 2 deg (plus its node's angle) behind the field, every rod at a ring node 12 off the band (rod surface),

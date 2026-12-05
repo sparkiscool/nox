@@ -56,11 +56,51 @@ CANDIDATES = {
         C("brace + roof 20", "s_brace", "r0c_20", "combo", "the 3 mm brace, roof ties 20"),
         C("brace + boom 24 + roof 15", "s_brace", "k_c24_r15", "combo", "the brace, boom core 24, roof ties 15"),
         C("brace 15/3 + roof 15", "s_brace_d", "r0c_15", "combo", "the brace 15 / 3, roof ties 15"),
-        C("brace + struts 6x4", "s_brace_strut", "c0", "combo", "the brace and 6 x 4 struts"),
+        C("boom core 20", "s0", "chhbI_20", "socket", "boom socket at the core 18 -> 20"),
+        C("boom core 22", "s0", "chhbI_22", "socket", "boom socket at the core 18 -> 22"),
     ],
 }
 # sensitivity rows (not candidates): the 3 d bond cap on today and on the leaders
 SENS = {"overseer": [("o0", "cap3d"), ("o_through", "cap3d")], "scout": [("s0", "cap3d"), ("s_brace", "cap3d")]}
 
-# the picks drawn on their frames (filled from the study's result; edits as duet/joints/frames.py)
-PICK_SPECS = {}
+# the finalists: a geometry with its sockets in the frame (field.py GEOM), its full --model v2 run with the 30 deg faces, and
+# the stage A candidate (geom, probe) its bracket and carbon check are read from
+F_ = lambda name, label, geom, ladder, what: dict(name=name, label=label, geom=geom, probe="c0", ladder=ladder, what=what)  # noqa: E731
+FINAL = {
+    "overseer": [
+        F_("today", "today", "o0", ("o0", "c0"), "V2 as built"),
+        F_("f2", "through B7 + T7-T0 13.5", "o_f2", ("o_through", "t70_13.5"),
+           "B7 3 forward onto the B0-B6 line, the ring one 3 mm rod through a 40 mm bore in B7; T7-T0 sockets 9 / 2.0 -> 13.5 / 3.0"),
+        F_("f1", "through B7 + T7-T0 13.5 + ring 30", "o_f1", ("o_through", "k_today_r30_t13.5_b18"),
+           "f2 and the ring's sockets at B0 / B6 22.5 -> 30"),
+        F_("f3", "B7 print z + T7-T0 13.5 + ring 30", "o_f3", ("o0", "k_z_r30_t13.5_b18"),
+           "B7 printed dish up (no move, no through-bore), T7-T0 13.5 / 3.0, the ring sockets 30 at both ends"),
+    ],
+    "scout": [
+        F_("today", "today", "s0", ("s0", "c0"), "V2 as built"),
+        F_("tie", "3 mm tie HB-B7", "s_hbb7", ("s_hbb7", "c0"),
+           "a 3 mm tie (c_struct, sockets 10 / 2.0) from the boom's head socket HB down to the cage's front bottom node B7"),
+        F_("tie15", "3 mm tie HB-B7, sockets 15", "s_tie15", ("s_hbb7", "tie15"),
+           "the tie with 15 / 3.0 sockets (its B7 socket governed the corner hit on UB7 at 10 / 2.0)"),
+        F_("brace", "3 mm brace HT-CR0", "s_brace", ("s_brace", "c0"),
+           "a 3 mm brace (c_struct, 10 / 2.0) from a new socket on the head frame's top (92, 0, 2) to the core's roof node CR0"),
+        F_("boom22", "boom core socket 22", "s_c22", ("s0", "chhbI_22"), "the boom's socket in the core 18 -> 22 deep"),
+    ],
+}
+
+# the picks drawn on their frames (edits as duet/joints/frames.py PICKS)
+from duet.joints.frames import PICKS as _P   # noqa: E402
+PICK_SPECS = {
+    "overseer": {
+        "through": dict(edits=_P["overseer_through"], title="the ring one rod through B7, T7-T0 sockets 13.5 / 3.0",
+                        highlight=["B6-B7", "B7-B0", "T7-T0"], zoom=((60.0, 320.0), (-280.0, 280.0), (-150.0, 80.0))),
+        "through_ring30": dict(edits=_P["overseer_through_ring30"], title="and the ring's B0 / B6 sockets 30",
+                               highlight=["B6-B7", "B7-B0", "T7-T0"], zoom=((60.0, 320.0), (-280.0, 280.0), (-150.0, 80.0))),
+    },
+    "scout": {
+        "brace": dict(edits=_P["scout_brace"], title="a 3 mm brace from the head frame's top (HT) to the core's roof node CR0",
+                      highlight=["CH-HB", "HT-CR0"], nodes=["HB", "CR0"], zoom=((-80.0, 180.0), (-120.0, 120.0), (-80.0, 60.0))),
+        "tie": dict(edits=_P["scout_tie"], title="a 3 mm tie from the boom's head socket HB to the cage's front bottom node B7",
+                    highlight=["CH-HB", "HB-B7"], nodes=["B7"], zoom=((-80.0, 180.0), (-120.0, 120.0), (-80.0, 60.0))),
+    },
+}

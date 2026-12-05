@@ -168,8 +168,29 @@ def apply(drone, F, edits, print_dirs=None):
 
 
 # ---------------------------------------------------------------------------------------------- the picks (DEFAULT, 4 Dec)
-# filled in by the study (duet/joints/STUDY.md); off until a frame script sets JOINTS to one of these names
-PICKS = {}
+# the study's finalists (duet/joints/STUDY.md); off until a frame script sets JOINTS to one of these names: the Overseer's
+# duet/overseer/v2.py JOINTS, the Scout's params key JOINTS (duet/scout/design.py). Mirror: every edit is on the centre line
+# or names both mirror members.
+_THROUGH_B7 = [("move", ["B7", "XB7"], [3.0, 0.0, 0.0], None), ("through", "B7", "B6-B7", "B7-B0", 40.0)]
+_T70 = [("sock", "T7-T0", "*", dict(depth=13.5, wall=3.0))]
+PICKS = {
+    # Overseer: the ring one rod through B7 (B7 onto the B0-B6 line), the next joint T7-T0 13.5 / 3.0
+    "overseer_through": _THROUGH_B7 + _T70,
+    # and the ring's sockets at B0 / B6 30 deep (from 22.5)
+    "overseer_through_ring30": _THROUGH_B7 + _T70 + [("sock", "B7-B0", "j", dict(depth=30.0)),
+                                                     ("sock", "B6-B7", "i", dict(depth=30.0))],
+    # no move, no through-bore: B7 printed dish up, T7-T0 13.5 / 3.0, the ring's four sockets 30 (research rule 29: B7's two
+    # ring sockets then lie in one layer band, so this one is the runner-up's alternative only)
+    "overseer_printz": [("print_dir", "B7", (0.0, 0.0, 1.0))] + _T70 + [("sock", "B7-B0", "*", dict(depth=30.0)),
+                                                                        ("sock", "B6-B7", "*", dict(depth=30.0))],
+    # Scout: a 3 mm tie from the boom's head socket HB to the cage's front bottom node B7 (below the camera), 15 / 3.0 sockets
+    # (at 10 / 2.0 its B7 socket was first in the corner hit on UB7)
+    "scout_tie": [("member", "HB", "B7", "c_struct", "head", 15.0, 3.0)],
+    # a 3 mm brace from a new socket on the head frame's top to the core's roof node CR0
+    "scout_brace": [("node", "HT", (92.0, 0.0, 2.0), "head"), ("member", "HT", "CR0", "c_struct", "head", 10.0, 2.0)],
+    # the boom's socket in the core 22 deep (from 18): rests on the boom tube surviving (see STUDY.md, the carbon check)
+    "scout_boom22": [("sock", "CH-HB", "i", dict(depth=22.0))],
+}
 
 
 def apply_pick(drone, F, pick):

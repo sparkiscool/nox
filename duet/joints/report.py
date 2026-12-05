@@ -12,7 +12,7 @@ ROOT = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, ROOT)
 from duet.joints import frames as JF            # noqa: E402
 from duet.joints.field import GEOM, PROBES      # noqa: E402
-from duet.joints.picks import CANDIDATES, PICK_SPECS   # noqa: E402
+from duet.joints.picks import CANDIDATES, PICK_SPECS, FINAL   # noqa: E402
 
 PICS = os.path.join(HERE, "pics")
 
@@ -39,6 +39,8 @@ def full_rows(drone):
     out = {}
     for f in sorted(glob.glob(os.path.join(HERE, "full", f"{drone}__*.json"))):
         r = json.load(open(f))
+        if "probe" not in r:              # the T4 and fit records sit beside the full runs
+            continue
         key = (r["geom"], r["probe"], json.dumps(r.get("caps_over"), sort_keys=True) if r.get("caps_over") else "")
         out[key] = r
     return out
@@ -131,6 +133,41 @@ def fig_pick(drone, name, spec):
     return os.path.relpath(out, ROOT)
 
 
+def final_rows(drone):
+    """the finalists: the full --model v2 run with the 30 deg faces (t30), the sources' bracket and the carbon check off the
+    stage A ladder of the matching candidate, T4 (crash) and the fit / field check"""
+    J = json.load(open(os.path.join(HERE, f"results_{drone}.json"))).get("A", {})
+    base_cg = None
+    out = []
+    for f in FINAL[drone]:
+        p = os.path.join(HERE, "full", f"{drone}__{f['geom']}__{f['probe']}__t30.json")
+        if not os.path.exists(p):
+            continue
+        r = json.load(open(p))
+        lg, lp = f["ladder"]
+        pr = (J.get(lg) or {}).get("probes", {})
+        get = lambda k: (pr.get(k) or {}).get("worst")              # noqa: E731
+        t4p = os.path.join(HERE, "full", f"{drone}__{f['geom']}__t4.json")
+        t4 = json.load(open(t4p)) if os.path.exists(t4p) else None
+        ftp = os.path.join(HERE, "full", f"{drone}__{f['geom']}__fit.json")
+        ft = json.load(open(ftp)) if os.path.exists(ftp) else None
+        if base_cg is None:
+            base_cg = np.array(r["cg"])
+        tilt20 = [c for c in r["cases"] if "tilt30" not in c["case"]]
+        w20 = min(tilt20, key=lambda c: c["h_cm"]) if tilt20 else None
+        row = dict(name=f["name"], label=f["label"], geom=f["geom"], dm_g=r["dm_g"], mass_g=r["mass_g"], worst_cm=r["worst_cm"],
+                   worst_mps=r["worst_mps"], case=r["worst_case"].split(" on ")[0], check=r["worst_check"], where=r["worst_where"],
+                   clears_30=bool(r["worst_cm"] >= 30.0), v2_cases_cm=w20["h_cm"] if w20 else None,
+                   low=get(f"{lp}@low"), high=get(f"{lp}@high"), ladder=get(lp), rods=get(f"{lp}_rods"),
+                   rods_where=((pr.get(f"{lp}_rods") or {}).get("check"), (pr.get(f"{lp}_rods") or {}).get("where")),
+                   cg_shift_mm=round(float(np.linalg.norm(np.array(r["cg"]) - base_cg)), 2), cg=r["cg"],
+                   crash=(f"{'pass' if t4['pass_1p5'] else 'FAIL'} {t4['v_min_mps']:.2f} m/s" if t4 else None),
+                   crash_where=((t4.get("failure") or {}).get("check"), (t4.get("failure") or {}).get("where")) if t4 else None,
+                   fit=ft, what=f.get("what"), top=f.get("top"))
+        out.append(row)
+    return out
+
+
 def main():
     res = {}
     for drone in ("overseer", "scout"):
@@ -149,6 +186,7 @@ def main():
                                      qs_cm=v["qs_worst_cm"], qs_case=v["qs_case"]) for k, v in fulls.items()],
                           fig=fig_field(drone, rows, base, picks))
         res[drone]["pick_figs"] = {n: fig_pick(drone, n, s) for n, s in PICK_SPECS.get(drone, {}).items()}
+        res[drone]["final"] = final_rows(drone)
         print(drone, len(rows), "candidates; base", base, "; full runs", len(fulls))
         for r in sorted(rows, key=lambda r: -r["worst"]):
             print(f"  {r['label']:26s} {r['dm']:+6.2f} g  {r['worst']:6.1f}{r['flag']:1s} cm  {str(r['case'])[:22]:22s} "

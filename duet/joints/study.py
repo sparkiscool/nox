@@ -509,6 +509,25 @@ if __name__ == "__main__":
         score(drone, sys.argv[4], gs)
     elif cmd == "full":                   # full <drone> <geom> <probe[+probe]> [low|high]
         full(drone, sys.argv[3], sys.argv[4], BRACKET.get(sys.argv[5]) if len(sys.argv) > 5 else None, tilt30="t30" in sys.argv[5:])
+    elif cmd == "crash":                  # crash <drone> <geoms>: T4 (impact.py, pinned, corners) on each geometry, the frame
+        import impact as IM               # model's own capacities; a through-bore is not in T4 (its sockets are null): noted
+        for g in sys.argv[3].split(","):
+            M = geom_model(drone, g); t0 = time.time()
+            r = IM.t4(M, "pinned", corners=True)
+            w = r["v_survive_min_mps"]; cr = r.get("corners", {})
+            res = dict(drone=drone, geom=g, v_min_mps=w["value"], case=w["case"], failure=w["failure"],
+                       v_mean_mps=r["v_survive_mean_mps"], corner_v_min_mps=cr.get("v_survive_min_mps"),
+                       corner_case=cr.get("case"), corner_failure=cr.get("failure"), pass_1p5=bool(w["value"] >= 1.5),
+                       through=[t["through"] for t in M.data["members"] if t.get("through")], tag="F")
+            os.makedirs(os.path.join(HERE, "full"), exist_ok=True)
+            json.dump(res, open(os.path.join(HERE, "full", f"{drone}__{g}__t4.json"), "w"), indent=1, default=float)
+            print(f"{drone} {g}: T4 v_min {w['value']:.2f} m/s ({w['case'][:50]}; {(w['failure'] or {}).get('check')} "
+                  f"{(w['failure'] or {}).get('where')}), corners {cr.get('v_survive_min_mps')} [{time.time() - t0:.0f} s]", flush=True)
+    elif cmd == "fit":                    # fit <drone> <geoms>: the changed carbon against every part, the sensor fields
+        from duet.joints import fit as FT
+        for g in sys.argv[3].split(","):
+            r = FT.fit(drone, g)
+            print(drone, g, json.dumps(r["members"])[:600], json.dumps(r["fields"]), flush=True)
     elif cmd == "qs":
         qs(drone, sys.argv[3])
     elif cmd == "cases":

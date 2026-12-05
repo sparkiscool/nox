@@ -118,6 +118,34 @@ record the ring with a phone's microphone next to it). Read the peak amplitudes 
 Maps to: zeta = ln(a_n / a_(n+k)) / (2 pi k), and the ring's frequency against the frame model's first mode (a check on the
 model's stiffness too). The value goes into `Dyn(zeta=...)` in `landing_model.py`; then rerun `dyn` and `dynvar`.
 
+### 6. Deep and through-bore pull-out (the joint study's Overseer pick, 4 Dec)
+The joint study's Overseer pick (`duet/joints/STUDY.md`) runs the bottom ring's 3 mm rod through a 40 mm bore in B7 and
+deepens the ring's sockets at B0 / B6 to 30 mm. Both gain only if glue pull-out keeps growing with the bonded length past
+about 3 d = 9 mm. The picked model says it grows with the whole depth; shear lag says most of the load passes through the
+first 3 to 8 mm of each end (research 3.4, rule 25); tubular bonded joints in carbon level off past an overlap that depends
+on the adherends (P, Lavalette et al. 2020, Compos. Struct. 240:112077). With the bond capped at 3 d the pick reads 8.7 cm
+(F), today 5.4. Made by `build_joints.py` (same builders and gate; `coupons_joints.json`).
+
+| File | Count | What it settles | Size mm (C) |
+|---|---|---|---|
+| `pull_rod3_d30_w3.stl` | 3 | pull-out over 30 mm, wall 3.0 (the ring's B0 / B6 sockets) | 20 x 20 x 42 |
+| `pull_rod3_d40_w3.stl` | 3 | pull-out over 40 mm (the through-bore's bond length in B7, as a blind socket) | 20 x 20 x 52 |
+| `pull_rod3_anchor60.stl` | 6 | the far end of each d30 / d40 specimen, 60 deep (holds while the test end lets go) | 20 x 20 x 72 |
+
+Print and glue as tests 1 to 3 (the same 3 mm carbon the ring uses: 3 pieces of 110 mm for d30, 3 of 120 mm for d40, 20 mm
+free between the blocks). Test as test 1, through a 6:1 lever (the specimen 250 mm from the bolt, the scale 1500 mm): the
+d40 can take over 2 kN.
+
+| Specimen | Model's capacity at tau 4 / 6 / 8 / 10 MPa (F: pi d L tau x 0.585, upright) | Capped at 3 d (F) |
+|---|---|---|
+| rod, 30 deep | 662 / 992 / 1323 / 1654 N | 198 / 298 / 397 / 496 N |
+| rod, 40 deep | 882 / 1323 / 1764 / 2205 N | the same |
+
+Maps to: F against depth over the four depths (d9 and d13.5 from test 1, d30, d40). A line through the origin keeps the
+picked model (no cap) and the pick. A curve that levels off near d9 to d13.5 means `bond_cap_d` near 3: the through-bore and
+the deeper sockets then buy almost nothing, and the ring's next candidate is the 6 x 4 tube with a 2 mm cross pin at 0.7 L
+(rule 28: a second path after the bond lets go; `o_ring64` in the study, +9.3 g E).
+
 ## What each result changes
 
 Each number goes into `duet/tests/landing_model.py` CAP_V2 (the pick) in one PR with its coupon's photo and the table filled

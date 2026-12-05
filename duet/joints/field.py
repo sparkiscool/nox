@@ -64,6 +64,9 @@ S["s_servo"] = dict(edits=[("body_mass", "head", -9.0, "CH")],
                     what="the tilt servo (9 g) off the head into the core (a pushrod tilt), a layout change")
 S["s_hbb7"] = dict(edits=[("member", "HB", "B7", "c_struct", "head", 10.0, 2.0)],
                    what="a 3 mm tie from HB to the cage's front bottom node B7 (below the camera: its field to check)")
+# the full run put the tie's B7 socket first in the corner hit on UB7 (moment, 19.4 cm, F): the tie with 15 / 3.0 sockets
+S["s_tie15"] = dict(edits=[("member", "HB", "B7", "c_struct", "head", 15.0, 3.0)],
+                    what="the HB-B7 tie with 15 / 3.0 sockets (moment capacity x 2.25 at each end)")
 
 # the finalists with their socket changes in the frame (so the dynamic solve has the deeper sockets' end stiffness too)
 T70_13 = [("sock", "T7-T0", "*", dict(depth=13.5, wall=3.0))]
@@ -175,14 +178,24 @@ for L in (19.0, 20.0, 21.0, 22.0, 26.0, 28.0):
 for cd, rd in itertools.product([20.0, 22.0, 26.0, 28.0], [12.5, 15.0]):
     PS[f"k_c{cd:g}_r{rd:g}"] = dict(sock=merge(sock(CHHB_I, cd), sock(R0C, rd)), what=f"boom core socket {cd:g}, roof ties {rd:g}")
 PS["chhbJ_24"] = dict(sock=sock([("CH-HB", "j")], 24.0), what="the boom's head socket 24 deep (from 18)")
+PS["tie15"] = dict(sock=sock([("HB-B7", "*")], 15.0, 3.0), what="the HB-B7 tie's sockets 15 / 3.0 (on s_hbb7: s_tie15's capacities)")
 PROBES = {"overseer": PO, "scout": PS}
+
+# the carbon check (a sensitivity, not the pick's model: --model v2 keeps the rods surviving, Spark's crashes): |N| / A + M c / I
+# over the section's strength (landing_model rods "bend"); a stronger socket can move the first failure into the rod or tube
+RODS_FOR = {"overseer": ["c0", "b7_z", "t70_13.5", "ring_30", "k_today_r30_t13.5_b18", "k_z_r30_t13.5_b18"],
+            "scout": ["c0", "chhbI_20", "chhbI_22", "chhbI_24", "chhbI_26", "chhbI_30", "chhbI_36", "k_c24_r15", "r0c_15", "tie15"]}
+for _d, _P in PROBES.items():
+    for _n in RODS_FOR[_d]:
+        _s = dict(_P[_n]); _s["caps"] = dict(_s.get("caps", {}), rods="bend"); _s["what"] = _P[_n]["what"] + " (carbon bend check)"
+        _P[f"{_n}_rods"] = _s
 
 # the sources' bracket (duet/tests/landing_field.py v2 low / v2 high) on chosen probes: name@low, name@high
 BRACKET = {"low": dict(tau=4.0, rate=1.0, bearing=30.0), "high": dict(tau=8.0, rate=1.4)}
-BRACKET_FOR = {"overseer": ["c0", "b7_z", "ring_36", "sleeveB7", "ring_30", "k_z_r22.5_t13.5_b18", "k_z_r30_t18_b24",
+BRACKET_FOR = {"overseer": ["c0", "b7_z", "ring_36", "sleeveB7", "ring_30", "t70_13.5", "t70_18", "k_z_r22.5_t13.5_b18", "k_z_r30_t13.5_b18", "k_z_r30_t18_b24",
                             "k_today_r30_t13.5_b18", "k_today_r36_t18_b18", "k_today_r36_t18_b24"],
                "scout": ["c0", "chhbI_20", "chhbI_22", "chhbI_24", "chhbI_26", "chhbI_28", "chhbI_30", "chhbI_36",
-                         "k_c24_r15", "k_c26_r15", "k_c28_r15", "k_c30_r15", "r0c_15"]}
+                         "k_c24_r15", "k_c26_r15", "k_c28_r15", "k_c30_r15", "r0c_15", "tie15"]}
 for _d, _P in PROBES.items():
     for _n in BRACKET_FOR[_d]:
         if _n not in _P:
