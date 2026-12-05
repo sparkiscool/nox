@@ -1,12 +1,16 @@
 {
- "variant": "pass5",
- "setup": "pass5",
- "why": "PCTG-CF: drawn 2.085 (RC-T0 / RC-T7's middle -z, across the layers); 6 x 4 tube spokes: RC unchanged, the drone's landing v1 26.9 cm, NA's hit 1.064, T1 and T2 break: no. Every grown run (nodes4, nodes5: full26, hull, hull + 10, y-down) had no design cells: the requirement setups kept the FC stack's +z slide alternative clear, a 39 x 30 x 13 box through RC's hub (5.3 of its 16.4 cm3), so nothing joined its support. Fixed: req_prep keeps each slide's first direction only (the parts worker's --slide-first; the FC slides out -y). On nodes6 (run 47523715963): grown x 1.0 / 1.6 / 2.5 with its room back, y-down, and with RC-T2 22.5 deep; an inner ring (R0..R7 at 35 / 50 % of each spoke) drawn as the fallback",
- "caption": "Overseer RC: fails, on nodes6",
+ "variant": "drawn_Bx.cf.L_T7_T0",
+ "setup": "rq_drawn_Bx.cf.L_T7_T0",
+ "why": "grown x 2.5 in PCTG-CF on the v2 frame with its room back (req_prep --slide-first), no ring and no rod change: handling 0.652 at RC-T2's middle (+z), landing 0.121, hit 0.021, thrust 0.003; gate and 2.0 wall on print and mirror, nothing in a field, landing v1 39.4 cm; 33.06 g (drawn 20.93 g, which reads 2.085). x 1.0 1.376; x 1.6 0.714 but the mirror's gate (7 plain bodies); y-down x 1.6 / 2.5 1.87 / 1.15; RC-T2 22.5 deep x 1.6 1.08, x 2.5 0.688 but the 2.0 wall. The inner ring was not needed: drawn, ring35 / ring50 add 42.1 / 44.6 g and leave RC at 1.51 / 1.61 and T1 at 4.10 / 3.94",
+ "caption": "Overseer RC: passes grown x 2.5, PCTG-CF",
  "runs": [
   [
-   "pass5_g130",
-   "grown x 1.3, parts worker (1.80 at RC-T2, gate fails)"
+   "rq_full26_Bx.cf.L_T7_T0_a250",
+   "taken: grown x 2.5, PCTG-CF (0.652)"
+  ],
+  [
+   "rq_full26_Bx.cf.L_T7_T0_a160",
+   "grown x 1.6, PCTG-CF (0.714, the mirror's gate)"
   ]
  ]
 }
