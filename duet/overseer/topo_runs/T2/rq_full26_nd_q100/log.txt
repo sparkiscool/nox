@@ -66,10 +66,10 @@ layout: 1 drawn bodies (116 cells), held solid in every realization; eroded filt
 layout: 15 load cases + 0 tie cases (0 bodies tied, 1 held by support 'default') + 0 gate ties + 0 held ties
 layout: 0 tie cases dropped; 0 drawn bodies held to body 1 by the connectivity row instead (limit 20.0 x the all-solid measure)
 fem: grid (24, 16, 16) = 6,144 elements, 3,354 active dofs; backend direct (direct estimate 0.0 GB, budget 11.7 GB)
-audit: memory: estimated peak 0.5 GB (held 0.42, factor 0.01, assembly 0.01, block 0.03, energies 0.0) for 15 cases on 3,354 active dofs (direct), limit 14 GB
-audit: memory: build from the envelope: estimated peak 0.6 GB (held 0.42, gate 0.18, mesh 0.0) for a 45.7 x 35.9 x 36.6 mm part (4 M gate cells at 0.25 mm; held + the larger of gate and mesh, one after the other), limit 14 GB
+audit: memory: estimated peak 0.5 GB (held 0.43, factor 0.01, assembly 0.01, block 0.03, energies 0.0) for 15 cases on 3,354 active dofs (direct), limit 14 GB
+audit: memory: build from the envelope: estimated peak 0.6 GB (held 0.43, gate 0.18, mesh 0.0) for a 45.7 x 35.9 x 36.6 mm part (4 M gate cells at 0.25 mm; held + the larger of gate and mesh, one after the other), limit 14 GB
 cavity: no-sealed-void constraint on 740 cells (418 free nodes), T0 17.13; 11 fixed-void cells no outside reaches (drawn chamber)
-memory: peak 1.0 GB after the first iteration (estimate 0.47 GB, limit 14 GB)
+memory: peak 1.0 GB after the first iteration (estimate 0.48 GB, limit 14 GB)
 it   1 beta    1 J  10.0000 vol 0.0819 (dil 0.0981 g +1.994) grey 29.4% ch 0.100 worst landing tilt15 az135 on XB2  1.12e+03 cav 1.00 (off) 0.1s
 it   2 beta    1 J  25.3779 vol 0.0641 (dil 0.0766 g +1.338) grey 25.4% ch 0.100 worst hit wall -x on XB3-T3-RB-T4  2.77e+03 cav 1.00 (off) 0.1s
 it   3 beta    1 J  20.1644 vol 0.0642 (dil 0.0767 g +1.341) grey 25.4% ch 0.092 worst hit wall -x on XB3-T3-RB-T4  2.21e+03 cav 1.00 (off) 0.1s
@@ -149,7 +149,7 @@ it  74 beta    4 J  39.8988 vol 0.0264 (dil 0.1068 g +0.302) grey  5.7% ch 0.000
 it  75 beta    4 J  39.8988 vol 0.0264 (dil 0.1068 g +0.302) grey  5.7% ch 0.000 worst hit wall -x on XB3-T3-RB-T4  4.2e+03 cav 1.00 (off) 0.1s
 layout: stopped (beta_stop) at it 75, beta 4, 7 s
 layout: beta 4 done: eroded design 11 bodies, main 84.5%; drawn bodies outside the main body: 10
-coarse stage done: 75 iterations, 24 s, peak 1.0853 GB
+coarse stage done: 75 iterations, 26 s, peak 1.082524 GB
 T2: grid (32, 32, 32) h 1.62 = 32,768 cells; design 4,959 (21.1 cm3), drawn 902, void 26,907
   support default: 44 cells, 157 nodes
 layout: organic finish: drawn bodies kept as 2.5 mm functional skins (3.83 cm3); 0.00 cm3 of drawn volume opened to the design
@@ -168,12 +168,12 @@ cavity: no-sealed-void constraint on 5,875 cells (4,383 free nodes), T0 21.15; 1
 audit: FAIL budget: the budget is 3% of the room; thinned uniformly to it the room reads 25.74, over 6x max_worst (1.0; every passing part reads under 5.5x): the layout cannot reach max_worst on it. Raise gen_cm3 toward what the room needs (filled solid 0.70, so at least 12 % of the room) or shorten the load path.
 layout: warm start from a (24, 16, 16) grid (h 3.24): mean x 0.040
 memory: peak 1.0 GB after the first iteration (estimate 0.79 GB, limit 14 GB)
-it   1 beta    4 J  10.0000 vol 0.0458 (dil 0.1515 g +0.868) grey 14.0% ch 0.100 worst landing tilt15 az225 on XB4  698 cav 1.00 (off) 0.8s
-it   2 beta    4 J  11.2438 vol 0.0438 (dil 0.1471 g +0.814) grey 13.4% ch 0.100 worst landing tilt15 az225 on XB4  785 cav 0.99 (off) 0.8s
+it   1 beta    4 J  10.0000 vol 0.0458 (dil 0.1515 g +0.868) grey 14.0% ch 0.100 worst landing tilt15 az225 on XB4  698 cav 1.00 (off) 0.7s
+it   2 beta    4 J  11.2438 vol 0.0438 (dil 0.1471 g +0.814) grey 13.4% ch 0.100 worst landing tilt15 az225 on XB4  785 cav 0.99 (off) 0.7s
 it   3 beta    4 J  12.6551 vol 0.0418 (dil 0.1428 g +0.760) grey 12.8% ch 0.100 worst landing tilt15 az225 on XB4  883 cav 1.01 (off) 0.7s
 it   4 beta    4 J  14.2574 vol 0.0399 (dil 0.1384 g +0.706) grey 12.3% ch 0.100 worst landing tilt15 az225 on XB4  995 cav 1.02 (off) 0.7s
-it   5 beta    4 J  16.0773 vol 0.0381 (dil 0.1340 g +0.652) grey 11.9% ch 0.100 worst landing tilt15 az225 on XB4  1.12e+03 cav 1.03 (off) 0.7s
+it   5 beta    4 J  16.0773 vol 0.0381 (dil 0.1340 g +0.652) grey 11.9% ch 0.100 worst landing tilt15 az225 on XB4  1.12e+03 cav 1.03 (off) 0.8s
 layout: built hold from it 5 (beta 4, index 3.43): each of 15 real cases keeps its strength index on the design as built within 1.05 x its own here (at least 0.5 x the worst, 1.66), and its compliance as built and gate-eroded within that of its own
 layout: beta 4 done: eroded design 32 bodies, main 80.4%; drawn bodies outside the main body: 31
-EARLY FAIL: early fail: index 3.431 in 'handling 50 N at the middle of T1-T2 along its +z [x1, limit 1]' at [-173.3, 279.6, 31.9] after beta 4.0 (it 5), over 3.0 x max_worst 1.0; the run stops here (33 s): change the setup (room, volume, loads), do not wait for the rest
-SUMMARY {"part": "T2", "name": "node T2", "pas": "rq_full26_nd", "tag": "q100", "gen_scale": 1.0, "smoke": false, "h": 1.62, "backend": "direct", "caps": {"min_stage": 3, "max_stage": 5, "hold_stage": 6}, "time_limit_s": 17234.0, "gen_cm3": 0.57, "setup_hash": "c47b033a770a", "fmm_path": "skfmm", "factor": "pardiso", "print_down_drone": [0.0, 0.0, -1.0], "status": "early_fail", "fail": null, "engine_solid_ok": false, "mass_drawn_g": 4.89, "mass_engine_g": null, "worst_topo": 3.431, "worst_topo_case": "handling 50 N at the middle of T1-T2 along its +z [x1, limit 1]", "worst_drawn": 1.162, "worst_drawn_case": "handling 50 N at the middle of T1-T2 along its +y [x1, limit 1]", "total_s": 33, "peak_gb": 1.09, "peak_rss_gb": 1.09, "iterations": 0, "layout_stop": "beta_stop", "layout_s": 7, "hurried": false, "accepted": false}
+EARLY FAIL: early fail: index 3.431 in 'handling 50 N at the middle of T1-T2 along its +z [x1, limit 1]' at [-173.3, 279.6, 31.9] after beta 4.0 (it 5), over 3.0 x max_worst 1.0; the run stops here (37 s): change the setup (room, volume, loads), do not wait for the rest
+SUMMARY {"part": "T2", "name": "node T2", "pas": "rq_full26_nd", "tag": "q100", "gen_scale": 1.0, "smoke": false, "h": 1.62, "backend": "direct", "caps": {"min_stage": 3, "max_stage": 5, "hold_stage": 6}, "time_limit_s": 17236.0, "gen_cm3": 0.57, "setup_hash": "c47b033a770a", "fmm_path": "skfmm", "factor": "pardiso", "print_down_drone": [0.0, 0.0, -1.0], "status": "early_fail", "fail": null, "engine_solid_ok": false, "mass_drawn_g": 4.89, "mass_engine_g": null, "worst_topo": 3.431, "worst_topo_case": "handling 50 N at the middle of T1-T2 along its +z [x1, limit 1]", "worst_drawn": 1.162, "worst_drawn_case": "handling 50 N at the middle of T1-T2 along its +y [x1, limit 1]", "total_s": 37, "peak_gb": 1.08, "peak_rss_gb": 1.08, "iterations": 0, "layout_stop": "beta_stop", "layout_s": 7, "hurried": false, "accepted": false}
