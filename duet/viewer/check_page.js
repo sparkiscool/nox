@@ -284,7 +284,9 @@ const btn = (box, attr, val) => get(box).querySelectorAll("button").find(b => b.
     ok(get("dans").textContent === D.ans, drone + ": the answer by the viewer is this drone's line");
     const chips = get("dlist").querySelectorAll("button");
     ok(chips.length === D.order.length && D.order.every(k => /^[TB]\d+$/.test(k)) && chips.every((c, i) => c.attrs["data-k"] === D.order[i]), drone + ": a chip per bumper (" + chips.length + ": " + D.order.join(" ") + ")");
-    ok(D.order.some(k => k[0] === "T") && D.order.some(k => k[0] === "B"), drone + ": tops and feet both listed");
+    // the feet always; tops only where the drone has them (Overseer V2: bottom bumpers only, Spark 5 Dec)
+    const tops = (DC.domes.files || []).some(f => /top/.test(f.file || f.src || f.k || "")) || D.order.some(k => k[0] === "T");
+    ok(D.order.some(k => k[0] === "B") && (drone !== "scout" || D.order.some(k => k[0] === "T")), drone + ": feet listed" + (tops ? ", tops too" : ", no tops"));
     ok(chips.filter(c => c.attrs["aria-pressed"] === "true").length === 1, drone + ": one dome picked on arrival");
     get("segDX").fire("click", {target: btn("segDX", "data-x", "0")}); get("segDS").fire("click", {target: btn("segDS", "data-s", "0")}); await settle();
     const seen = new Set();

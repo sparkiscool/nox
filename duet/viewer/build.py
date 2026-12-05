@@ -1448,6 +1448,8 @@ ELEC = ("Overseer electronics on your mounts", "Overseer fit coupons")      # co
 BUMP = ("V2 bumpers", "Bumper shape and infill")                              # content_bumpers.py and content_infill.py: their own band near the top
 NODES = ("Nodes grown round the rods: one node up close",)
 TOPO = ("Overseer parts through topology",)
+# the Conquest tab shows only once every printed core_b file reads PASS (hard rule: nothing shown before the solid check)
+CONQUEST_SHOWN = False
 CONQUEST = ("The Conquest core", "Conquest side bumper", "Conquest core B")
 # the Conquest side bumper's press model (Spark 5 Dec: "allow me to press in the shell from any direction on the shells outer surface")
 PRESS_MODEL = os.environ.get("PRESS_MODEL") or os.path.join(REPO, "duet/conquest/side_bumper/press_model.json")                                     # content_topo_parts.py: its own band near the top
@@ -2540,6 +2542,8 @@ def main(argv=None):
         entry = {"k": d["key"], "n": (content.get("drones") or {}).get(d["key"], {}).get("name") or d["name"], "v": {}}
         versions = [("duet", d["duet"]), ("current", d["current"])] + ([("conquest", d["conquest"])] if d.get("conquest") else [])
         for version, path in versions:
+            if version == "conquest" and not CONQUEST_SHOWN:
+                log(f"  {d['key']}_conquest: drawn, solid check not passed yet, no tab"); continue
             if version == "conquest" and not os.path.exists(path):
                 log(f"  {d['key']}_conquest: not built yet, no tab ({path})"); continue
             if not os.path.exists(path):
