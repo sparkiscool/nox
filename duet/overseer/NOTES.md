@@ -882,6 +882,69 @@ Engine: duet/topo (the Scout's, organic finish: the field inside its room, minus
   2 jobs at once, each started only with free memory over its smoke peak x 1.15 + 1 GB (controller, 4 Dec). Logs
   `topo_runs/_queue_pass1_*.log`.
 
+#### Motor plate thickness (5 Dec)
+
+Spark's ask: should the motor plate be thicker? 3, 4, 5 and 6 mm compared for stiffness and motor vibration. Script
+`duet/overseer/plate_t.py` (prep, job, fe, frame, clear, screws). Runs `duet/gh_runs/overseer_plate_t.json`, one GitHub job a
+thickness, each writing `duet/overseer/topo_runs/plate1/pt<T>/plate_t.json` (drawn and grown plate: grams, rating, gate, FE, screws).
+
+Where the extra goes (DEFAULT): the motor and prop rise by t - 3 (PROP_GAP 11 - (t - 3)). The plate's underside stays at z -40 on
+the pods' insert bosses, so pods and nodes are unchanged. Alternative: the plate grows down into the pods (underside at -37 - t).
+The pod bosses then move, and pods 1 and 2 need a new prep, run, rating and pick, then a system recheck. Not run.
+
+The rise on the swapped drone (E, `plate_t/clear.json`; rods at least 12 off the prop bands, printed parts at least 2.0):
+
+| rise | closest rods to the bands | head mount | printed under the 2.0 wash | L2 field margin |
+|---|---|---|---|---|
+| 0 (t 3) | 12.22 (B6-T7, T0-B0) | 13.50 | none | 22.3 deg |
+| 1 (t 4) | 12.33; HU-RC 13.79 | 12.63 | none | 22.4 deg |
+| 2 (t 5) | 12.44; HU-RC 12.80 | 11.77 | none | 22.5 deg |
+| 3 (t 6) | **HU-RC 11.82, under 12** | 10.94 | none | 22.6 deg |
+
+So t 6 needs the plate-down option or the HU rods moved. Cage first for the props stays at 18 mm or more (21.1 - 3, E).
+
+The pod and arm mode (F, frame model, `plate_t/frame.json`; each plate's grams on its pod, the rotor raised; "rotor" = motor,
+prop and plate as one body at their own CG with their inertia):
+
+| t | plate g (E) | pods 2 and 3 | pods 2 and 3, rotor | pods 1 and 4, rotor |
+|---|---|---|---|---|
+| 3 | 4.19 | 50.4 Hz | 50.0 Hz | 224.0 Hz |
+| 4 | 5.59 | 49.9 | 49.5 | 216.4 |
+| 5 | 6.98 | 49.4 | 48.9 | 212.4 |
+| 6 | 8.38 | 48.8 | 48.4 | 208.2 |
+
+A thicker plate lowers the pod mode, never raises it: the plate is not the soft part. The drawn 3 mm plate on its own (E, h 1.0,
+PCTG-CF, motor and prop rigid on it): axial 28,600 N/mm, tilt 2,820 N m/rad, hub lateral 2,030 N/mm, first mode 1,060 Hz (rock).
+The pod it sits on (F): lateral 14.9 N/mm, vertical 387 N/mm, torsion 41 N m/rad. The plate is 70 to 250 times stiffer, so its own
+flex costs the pod mode about 0.1 Hz; each extra mm costs about 0.5 Hz through grams and the higher rotor.
+
+Rotor band (E, X2216 880 KV, 4S, 1045 two-blade): hover 6,620 rpm, 1P 110 Hz, blade pass 221 Hz; full throttle about 10,100 rpm,
+1P 168 Hz, blade pass 337 Hz. Pods 2 and 3 (50 Hz) sit under hover 1P at every t. Pods 1 and 4 (208 to 224 Hz, rotor model) sit in
+the hover blade-pass band (205 to 250 Hz) at every t: a pod 1 and 4 matter (their arm stiffness), not a plate one.
+
+Screws (sold lengths, M3 washer 0.8; X2216 threads 2.8 deep; Ruthex insert 5.7 long):
+
+| t | motor to plate | thread in the motor | plate to pod | thread in the insert |
+|---|---|---|---|---|
+| 3 | M3 x 6, 1 washer | 2.2 | M3 x 8 | 4.2 |
+| 4 | M3 x 8, 2 washers | 2.4 | M3 x 10 | 5.2 |
+| 5 | M3 x 8, 1 washer | 2.2 | M3 x 10 | 4.2 |
+| 6 | M3 x 10, 2 washers | 2.4 | M3 x 12 | 5.2 |
+
+At t 4 and t 6 no sold length takes one washer (one bottoms in the motor, the next is short). A counterbore for the 9 mm washers by
+the motor slots leaves 1.25 to the disc edge and 1.8 between pockets (under the 2.0 wall and the 3 boss wall), so t 4 and t 6 take a
+second washer (alternative: no washer, M3 x 6 or M3 x 8 at 2.0 in, the head then bears on the plate).
+
+Screw probe (duet/overseer/screws.py, plate_t.py screws, M): on the drawn pods every option passes, 32 of 32 motor and plate screws,
+at t 3 (M3 x 6 + 1 washer) and t 4 (two washers, and bare). On the grown pods in `overseer_duet_topo.assembly.json`
+(meshes_topo/pod*_topo.stl) 15 of 16 motor screw heads clash with the pod at every t, today's 3 mm included (up to 247 mm3 a head,
+motor 4 19 -45). The grown pods fill the head and washer pockets the drawn pods keep. The assembly's own probe read 73 of 74 because
+screws.py loads `<assembly dir>/meshes/<basename>` and skips a mesh it cannot find there, so it never saw the meshes_topo parts.
+A pod matter (their room should keep out the motor screw heads and washers), not a plate one.
+
+Run results (GitHub, h 1.0, vm:1.54 on im, layer 0.585, PCTG-CF, knockdown 0.85, SF 1.1; gate plain and erode 1.0 on the print
+file and its x-mirror): pending.
+
 ### Nodes not run (DEFAULT)
 
 B0 B1 B2 B3 B7 T0 T1 T2 T3 CML NA RB: their drawn interfaces (sockets, faces, skins) are 84 to 95 % of each part (C), so
