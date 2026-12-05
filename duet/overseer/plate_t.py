@@ -485,8 +485,8 @@ def clear(rises=(0.0, 1.0, 2.0, 3.0), assembly_path=None):
 def screws(t, down=False, sd=None, od=None, opt=None, pods="grown"):
     """the screw probe (screws.py) on the topo assembly with plate t posed on pod 1 to 4 and every motor raised by the rise;
     opt: one of PLATE_SCREW[pas] (default the first); pods: "grown" (the assembly's picks, meshes_topo) or "drawn" (meshes/motor_pod_k,
-    drone frame). Every mesh is linked into <work>/meshes, because screws.py reads <assembly dir>/meshes/<basename> and skips a mesh
-    it cannot find there (the topo assembly's own probe never saw its meshes_topo parts)"""
+    drone frame). Every mesh is linked into <work>/meshes (screws.py finds a bare file name there; it used to read only that folder and
+    skip a mesh it could not find, so the topo assembly's own probe never saw its meshes_topo parts; it now stops on a missing mesh)"""
     from duet.overseer import screws as SC
     pas = pas_of(t, down)
     opt = opt or PLATE_SCREW[pas_of(t)][0]
