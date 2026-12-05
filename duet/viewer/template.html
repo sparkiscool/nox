@@ -165,7 +165,8 @@ footer.band{border-top:1px solid var(--line);font-size:13px;color:var(--mut)}
 .nodev{margin:6px 0 14px}
 .nodestage{position:relative;height:clamp(300px,46svh,460px);border-radius:8px;overflow:hidden;background:#0a2540}
 .nodestage canvas{display:block;width:100%;height:100%;touch-action:none}
-.nodemsg{position:absolute;inset:auto 0 0 0;margin:0;padding:10px 12px;color:#dff1ff;font-size:.9em}
+.nodeposter{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;z-index:1}
+.nodemsg{position:absolute;inset:auto 0 0 0;margin:0;padding:10px 12px;color:#dff1ff;font-size:.9em;z-index:2}
 .nodev figcaption{font-size:.85em;margin-top:4px}
 .nk{display:inline-block;padding:0 6px;border-radius:4px;color:#0a2540;font-weight:600}
 .nkd{background:#9fb4c9}.nkg{background:#62d2a2}.nkr{background:#c9ced6}
@@ -1464,7 +1465,7 @@ th,td{padding:6px 4px}
     function start(el) {
       if (el.getAttribute("data-on")) return;
       el.setAttribute("data-on", "1");
-      var stage = el.querySelector(".nodestage"), msg = el.querySelector(".nodemsg");
+      var stage = el.querySelector(".nodestage"), msg = el.querySelector(".nodemsg"), poster = el.querySelector(".nodeposter");
       function say(t) { if (msg) { msg.hidden = !t; msg.textContent = t || ""; } }
       if (!window.THREE || !THREE.OrbitControls) { say("The 3D view could not load its library."); return; }
       var rr;
@@ -1494,7 +1495,7 @@ th,td{padding:6px 4px}
         });
       }
       function build(data) {
-        var P = data.parts || {}, box = new THREE.Box3(), gap = 18;
+        var P = data.parts || {}, gap = 60;
         var drawn = new THREE.Group(), grown = new THREE.Group();
         if (P.drawn) drawn.add(new THREE.Mesh(geomOf(P.drawn), new THREE.MeshStandardMaterial({color: lin("#9fb4c9"), roughness: 0.7, metalness: 0.02, side: THREE.DoubleSide})));
         if (P.grown) grown.add(new THREE.Mesh(geomOf(P.grown), new THREE.MeshStandardMaterial({color: lin("#62d2a2"), roughness: 0.6, metalness: 0.02, side: THREE.DoubleSide})));
@@ -1503,21 +1504,33 @@ th,td{padding:6px 4px}
           var s = new THREE.Mesh(new THREE.SphereGeometry(2.2, 20, 14), new THREE.MeshBasicMaterial({color: lin("#ff5c8a"), depthTest: false}));
           s.position.set(data.mark.at[0], data.mark.at[1], data.mark.at[2]); s.renderOrder = 4; grown.add(s);
         }
-        var bd = new THREE.Box3().setFromObject(drawn.children[0] || drawn), bg = new THREE.Box3().setFromObject(grown.children[0] || grown);
-        var w = Math.max(bd.max.x - bd.min.x, bg.max.x - bg.min.x);
-        drawn.position.x = -(w / 2 + gap / 2); grown.position.x = w / 2 + gap / 2;
         scene.add(drawn); scene.add(grown);
-        box.setFromObject(drawn.children[0] || drawn).union(new THREE.Box3().setFromObject(grown.children[0] || grown));
-        var c = box.getCenter(new THREE.Vector3()), r = box.getSize(new THREE.Vector3()).length() / 2;
-        controls.target.copy(c);
-        var dir = new THREE.Vector3(0.25, -1, 0.55).normalize();
-        cam.position.copy(c).addScaledVector(dir, r / Math.sin(Math.PI * 15 / 180) * 0.92);
-        cam.near = r / 50; cam.far = r * 40; cam.updateProjectionMatrix();
-        controls.update(); say(""); dirty = true;
+        var bd = new THREE.Box3().setFromObject(drawn.children[0]), bg = new THREE.Box3().setFromObject(grown.children[0]);   // the nodes, at the origin here
+        var sz = function (b) { return b.getSize(new THREE.Vector3()); };
+        if (cam.aspect < 0.9) {                                                // a tall stage (a phone): drawn above, grown below
+          var hz = Math.max(sz(bd).z, sz(bg).z);
+          drawn.position.z = hz / 2 + gap / 2; grown.position.z = -(hz / 2 + gap / 2);
+        } else {
+          var w = Math.max(sz(bd).x, sz(bg).x);
+          drawn.position.x = -(w / 2 + gap / 2); grown.position.x = w / 2 + gap / 2;
+        }
+        drawn.updateMatrixWorld(true); grown.updateMatrixWorld(true);
+        fitBox = new THREE.Box3().setFromObject(drawn).union(new THREE.Box3().setFromObject(grown));
+        frame(); say(""); if (poster) poster.hidden = true;
+      }
+      /* fit the two nodes and their rods in the stage, whichever of its width or height is tighter */
+      var fitBox = null, touched = false, VIEW = new THREE.Vector3(0.25, -1, 0.55).normalize();
+      controls.addEventListener("start", function () { touched = true; });
+      function frame() {
+        if (!fitBox) return;
+        var c = fitBox.getCenter(new THREE.Vector3()), r = fitBox.getSize(new THREE.Vector3()).length() / 2;
+        var vf = cam.fov * Math.PI / 180, hf = 2 * Math.atan(Math.tan(vf / 2) * cam.aspect), d = r / Math.sin(Math.min(vf, hf) / 2) * 0.9;
+        controls.target.copy(c); cam.position.copy(c).addScaledVector(VIEW, d);
+        cam.near = d / 50; cam.far = d * 20; cam.updateProjectionMatrix(); controls.update(); dirty = true;
       }
       function size() {
         var w = stage.clientWidth, h = stage.clientHeight; if (!w || !h) return;
-        rr.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); dirty = true;
+        rr.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); if (!touched) frame(); dirty = true;
       }
       if (window.ResizeObserver) new ResizeObserver(size).observe(stage); else window.addEventListener("resize", size);
       size();

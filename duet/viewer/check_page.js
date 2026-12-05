@@ -129,6 +129,7 @@ class El {
   appendChild(c) { c.parentNode = this; this.children.push(c); return c; }
   insertBefore(c) { c.parentNode = this; this.children.unshift(c); return c; }
   querySelectorAll(sel) { const out = []; const w = n => n.children.forEach(c => { if (c.tagName === sel) out.push(c); w(c); }); w(this); return out; }
+  querySelector(sel) { let hit = null; const w = n => n.children.forEach(c => { if (!hit && sel[0] === "." && (" " + c.className + " ").includes(" " + sel.slice(1) + " ")) hit = c; if (!hit) w(c); }); w(this); return hit; }
   closest(sel) { let n = this; while (n) { if (n.tagName === sel) return n; n = n.parentNode; } return null; }
   getBoundingClientRect() { return {left: 0, top: 0, width: 800, height: 600}; }
   getContext() { return {createRadialGradient: () => ({addColorStop() {}}), fillRect() {}, fillStyle: ""}; }
@@ -148,12 +149,20 @@ for (const m of page.matchAll(/<div class="(?:seg|chips)[^"]*"[^>]*id="([^"]+)">
 ["lbar", "dlbar"].forEach(id => new El("div").appendChild(get(id)));
 get("cfg")._t = page.match(/<script type="application\/json" id="cfg">([\s\S]*?)<\/script>/)[1];
 for (const m of page.matchAll(/<(\w+)[^>]*\bid="([^"]+)"[^>]*\bhidden\b[^>]*>/g)) get(m[2]).hidden = true;   // hidden as written
+// nodes up close: each <figure class="nodev"> as the page writes it (the stage, its still picture and its message)
+const nodeViews = [...page.matchAll(/<figure class="nodev" data-src="([^"]+)"/g)].map(m => {
+  const fig = new El("figure"); fig.className = "nodev"; fig.attrs["data-src"] = m[1];
+  const st = fig.appendChild(new El("div")); st.className = "nodestage";
+  st.appendChild(new El("img")).className = "nodeposter"; st.appendChild(new El("p")).className = "nodemsg";
+  return fig;
+});
+if (nodeViews.length > 1) { const st = nodeViews[1].children[0]; st.clientWidth = 390; st.clientHeight = 700; }   // the second as on a phone
 const consoleErrors = [];
 const rafQ = [];
 let fakeNow = 0;
 const sandbox = {
   console: {log() {}, warn() {}, error: (...a) => consoleErrors.push(a.join(" "))},
-  document: {getElementById: get, createElement: t => new El(t), addEventListener() {}},
+  document: {getElementById: get, createElement: t => new El(t), addEventListener() {}, querySelectorAll: sel => sel === ".nodev" ? nodeViews : []},
   location: {hash: ""}, setTimeout, clearTimeout, Promise, Math, JSON, Object, Array, Number, String, Uint8Array, Uint16Array,
   Uint32Array, Int16Array, Float32Array, TextDecoder, atob, parseInt, isFinite, decodeURIComponent, Error, Date,
   performance: {now: () => performance.now() + fakeNow},
@@ -326,6 +335,28 @@ const btn = (box, attr, val) => get(box).querySelectorAll("button").find(b => b.
     ok(r.cam.position.distanceTo(before) < 1e-3, drone + ": Reset view returns to the dome's frame (" + r.cam.position.toArray().map(x => x.toFixed(1)).join(", ") + ")");
   }
   function dirtyKick() { frames(1); }
+  // nodes up close: each view started, loaded its file, drew the drawn and grown node side by side with every rod, hid its still
+  for (let i = 0; i < 4; i++) await settle();
+  for (const fig of nodeViews) {
+    const src = fig.attrs["data-src"], N = JSON.parse(fs.readFileSync(path.join(SITE, src), "utf8"));
+    const st = fig.querySelector(".nodestage"), cv = st.children.find(c => c.tagName === "canvas"), r = cv && cv.__r;
+    ok(r && r.last, src + ": the 3D view started and rendered");
+    if (!r || !r.last) continue;
+    const groups = r.last.children.filter(c => c.type === "Group");
+    const meshes = g => g.children.filter(c => c.isMesh);
+    ok(groups.length === 2 && groups.every(g => meshes(g).length >= 1 + N.rods.length), src + ": drawn and grown each with " + N.rods.length + " rods (" + groups.map(g => meshes(g).length).join(", ") + " meshes)");
+    if (groups.length === 2) {
+      const bx = groups.map(g => new THREE.Box3().setFromObject(g.children[0]));
+      ok(bx[0].max.x < bx[1].min.x || bx[1].max.z < bx[0].min.z, src + ": drawn and grown apart, side by side or one above the other (x " + bx[0].max.x.toFixed(1) + " < " + bx[1].min.x.toFixed(1) + ", z " + bx[1].max.z.toFixed(1) + " < " + bx[0].min.z.toFixed(1) + ")");
+      ok(bx.every(b => !b.isEmpty() && b.getSize(new THREE.Vector3()).length() > 10), src + ": both nodes have size");
+      const tris = groups.map(g => g.children[0].geometry.attributes.position.count / 3);
+      ok(tris[0] === N.parts.drawn.nt && tris[1] === N.parts.grown.nt, src + ": every triangle drawn (" + tris.join(", ") + ")");
+      const inView = new THREE.Frustum().setFromProjectionMatrix(new THREE.Matrix4().multiplyMatrices(r.cam.projectionMatrix, r.cam.matrixWorldInverse));
+      const corners = b => [0, 1].flatMap(i => [0, 1].flatMap(j => [0, 1].map(k => new THREE.Vector3(i ? b.max.x : b.min.x, j ? b.max.y : b.min.y, k ? b.max.z : b.min.z))));
+      ok(bx.every(b => corners(b).every(p => inView.containsPoint(p))), src + ": the camera sees both nodes whole (stage " + st.clientWidth + " x " + st.clientHeight + ")");
+    }
+    ok(st.querySelector(".nodeposter").hidden && st.querySelector(".nodemsg").hidden, src + ": the still and the loading line hide once the 3D view is up");
+  }
   latLog.forEach(l => console.log("  " + l));
   ok(consoleErrors.length === 0, "no console errors (" + consoleErrors.slice(0, 3).join(" / ") + ")");
   ok(renders > 10, "renders ran (" + renders + ")");

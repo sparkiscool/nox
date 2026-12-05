@@ -26,6 +26,7 @@ DRONES = {
                      run=f"duet/overseer/topo_runs/{NODE}/{RUN}"),
 }
 TARGET = {"drawn": 2200, "grown": 4200}          # triangles on the page (the page must stay under 10 MB)
+OS_FIXED = round(100 * 9818 / 11348)               # the Overseer B1 fixed share: drawn 11348 mm3, fixed 9818 (C, the run log)
 
 
 def b64(a):
@@ -69,7 +70,7 @@ def decimate(V, F, target):
 
 
 def rods(frame, V):
-    """each rod at the node as [x0, y0, z0, x1, y1, z1, r]: from the bottom of its socket to 40 mm past the mouth (C)"""
+    """each rod at the node as [x0, y0, z0, x1, y1, z1, r]: from the bottom of its socket to 20 mm past the mouth (C)"""
     J = json.load(open(os.path.join(ROOT, frame)))
     N, names = np.array(J["nodes"], float), J["node_names"]
     i = names.index(NODE)
@@ -84,7 +85,7 @@ def rods(frame, V):
         bore, wall = float(s.get("bore_mm", 3.2)), float(s.get("wall_mm", 3.0))
         near = rad <= bore / 2 + wall + 0.8
         mouth = float(t[near].max()) if near.any() else 10.0
-        a, b = (mouth - float(s.get("depth_mm", 10))) * u, (mouth + 40.0) * u
+        a, b = (mouth - float(s.get("depth_mm", 10))) * u, (mouth + 20.0) * u
         r = 3.0 if bore > 5 else 1.5
         out.append([round(float(x), 2) for x in (*a, *b)] + [r])
     return out
@@ -135,11 +136,21 @@ def one(drone):
     return info
 
 
+def poster(drone):
+    """a still of the 3D view's first frame (node_poster.py), shown while it loads and kept where WebGL cannot start"""
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import node_poster, tempfile
+    fp = os.path.join(tempfile.mkdtemp(prefix="nodeposter-"), f"{drone}.jpg")
+    node_poster.poster(os.path.join(DATA, f"node_{drone}_{NODE}.json"), fp)
+    return "data:image/jpeg;base64," + base64.b64encode(open(fp, "rb").read()).decode()
+
+
 def viewer(info):
     return (f'<figure class="nodev" data-src="data/node_{info["drone"]}_{NODE}.json" role="group" '
-            f'aria-label="{html.escape(info["name"])} node {NODE} in 3D: drawn on the left, grown round its rods on the right">'
-            f'<div class="nodestage"><p class="nodemsg">Loading the {html.escape(info["name"])} node in 3D</p></div>'
-            f'<figcaption><span class="nk nkd">drawn</span> left, <span class="nk nkg">grown round the rods</span> right, '
+            f'aria-label="{html.escape(info["name"])} node {NODE} in 3D: drawn in grey, grown round its rods in green">'
+            f'<div class="nodestage"><img class="nodeposter" alt="" src="{poster(info["drone"])}">'
+            f'<p class="nodemsg">Loading the {html.escape(info["name"])} node in 3D</p></div>'
+            f'<figcaption><span class="nk nkd">drawn</span> and <span class="nk nkg">grown round the rods</span> side by side, '
             f'<span class="nk nkr">rods</span> in their sockets. Drag to turn, scroll to zoom.</figcaption></figure>')
 
 
@@ -154,11 +165,17 @@ def main():
         note = "passes" if x["gate"] and x["wall2"] else ("one wall under 2 mm, not fixed yet" if x["gate"] else "fails the solid check")
         rows.append([x["name"] + " " + NODE, f'{x["g_drawn"]:.1f}', f'{x["g_grown"]:.1f}', f'{x["worst_drawn"]:.2f}',
                      f'{x["worst_grown"]:.2f}', note])
+    fixed = OS_FIXED
     svg = (f'<p style="margin:2px 0 8px"><b>The same node twice: as drawn, and grown by topology with room all round its rods. '
-           f'The {sc["name"]} one is the same weight and about {round(100 * (1 - sc["worst_grown"] / sc["worst_drawn"]))} % less '
-           f'loaded in its worst landing.</b></p>'
-           + '<p style="margin:8px 0 2px"><b>Scout</b></p>' + viewer(sc)
-           + '<p style="margin:8px 0 2px"><b>Overseer</b> (the red dot is a wall 1.4 mm thick, under the 2 mm minimum)</p>' + viewer(os_))
+           f'The {sc["name"]} one grew webs between its sockets: the same weight and about '
+           f'{round(100 * (1 - sc["worst_grown"] / sc["worst_drawn"]))} % less loaded in its worst landing. The {os_["name"]} one '
+           f'barely did, see under its view.</b></p>'
+           + '<p style="margin:8px 0 2px"><b>Scout B1</b></p>' + viewer(sc)
+           + '<p style="margin:8px 0 2px"><b>Overseer B1</b></p>' + viewer(os_)
+           + f'<p style="margin:2px 0 8px">The {os_["name"]} node grew almost no web: the 2 mm lining over its deep sockets (13.5 to 22.5 mm) '
+           f'and the bumper seat are about {fixed} % of the node (C), so at the drawn weight only about 2 g was free to place and it '
+           f'went into the collars. Runs with more grams, a lining only over the bonded length, and shorter sockets are being '
+           f'compared next. The red dot is one wall 1.4 mm thick, under the 2 mm minimum.</p>')
     g = dict(title=TITLE, wide=True, svg=svg,
              text=("The old setup drew each socket's whole collar and the hub as fixed and only let topology add a thin shell on "
                    "top, so it could only grow the base. This one fixes just a 2 mm lining round each rod bore and the bumper seat; "
