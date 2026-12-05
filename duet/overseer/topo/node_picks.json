@@ -139,7 +139,7 @@
     "thrust": 0.004
    },
    "commit": "b6edc27d",
-   "why": "every case at the check's grid: x 1.6 (14.20 g) handling 1.177 at B1-T2's middle (+z) and landing 0.899 (tilt 15 az 225 on XB4); x 2.5 (17.03 g) handling 1.030, landing 0.524 and the mirror fails the gate. The rod's socket moment again: a rod fix (B1-T2 deeper or 6 mm), not more growth",
+   "why": "every case at the check's grid: x 1.6 (14.20 g) handling 1.177 at B1-T2's middle (+z) and landing 0.899 (tilt 15 az 225 on XB4); x 2.5 (17.03 g) handling 1.030, landing 0.524 and the mirror fails the gate. The rod's socket moment again: a rod fix (B1-T2 deeper or 6 mm), not more growth On nodes4 (run 47514961577): print direction, PCTG-CF, 22.5 rods",
    "tried": [
     [
      "rq_full26_a250",
@@ -216,6 +216,7 @@
    ]
   },
   "T0": {
+   "node": "T0",
    "status": "FAIL",
    "pick": null,
    "setup": "rq_full26_nd_Bx",
@@ -227,9 +228,17 @@
     "thrust": 0.004,
     "hit_z": 0.13
    },
-   "commit": "03426a5b",
-   "why": "handling 1.79 / 1.79 / 1.71 at T7-T0's middle (the 428 mm front top rod, 50 N there is 2.7 N m at each end), in the run's cases: x 2.5 built 2.12; the mirror twin 3 bodies; drawn 1.662. A layout change, not a run",
+   "commit": "4b1dc74d",
+   "why": "no T7-T0 fix passed (nodes3, every case): 13.5 deep drawn 1.578, grown 1.29; 22.5 deep drawn 1.607, grown 1.16; a 6 x 4 tube drawn 1.332 but the drone's landing v1 falls to 28.7 cm; a middle node FT: T0 grown 1.047 (print wall fails), FT 1.60 to 1.84. The worst moves between T7-T0's and RC-T0's middles: the node's own strength, not one rod. On nodes4",
    "tried": [
+    [
+     "rq_full26_nd_Bx.t0e_a100",
+     "T7-T0 22.5 deep, grown (1.16)"
+    ],
+    [
+     "rq_full26_nd_Bx.t0m_a100",
+     "middle node, grown (1.05, wall)"
+    ],
     [
      "rq_full26_nd_Bx_q100",
      "x 1.0"
@@ -238,19 +247,23 @@
      "rq_full26_nd_Bx_q250",
      "x 2.5"
     ]
-   ],
-   "node": "T0"
+   ]
   },
   "T2": {
+   "node": "T2",
    "status": "FAIL",
    "pick": null,
    "setup": "rq_full26_nd",
    "drawn_g": 4.89,
    "families_best": null,
-   "commit": "589a56e6",
-   "why": "every run stopped early at 3.43 (x 1.0, 1.6, 2.5 alike: the room cannot carry it); drawn handling 3.677 at RC-T2's middle (+z). A layout change, not a run",
-   "tried": [],
-   "node": "T2"
+   "commit": "82c58a3e",
+   "why": "T2's worst on the split is T1-T2's middle (3.83, across the layers), not RC-T2: RC-T2 22.5 deep at both ends brings it to 1.504 drawn (the best), 13.5 deep 3.46, a 6 x 4 tube 5.52 (it stiffens T2, more moment), a middle node R2 3.83 (R2 1.45); grown runs on them made no mesh, the tube's x 1.6 1.13 with landing 0.51. On nodes4",
+   "tried": [
+    [
+     "rq_full26_nd_Bx.t2u_a160",
+     "RC-T2 a 6 x 4 tube, grown (1.13)"
+    ]
+   ]
   },
   "T3": {
    "node": "T3",
@@ -265,7 +278,7 @@
     "handling": 1.265
    },
    "commit": "402cd4d2",
-   "why": "every case at the check's grid: handling 1.317 / 1.265 (x 1.0 / 1.6) at RC-T3's middle (+z), x 1.0 landing 0.603, x 1.6 the print fails the gate. As T2 on RC-T2: a rod fix on RC-T3, not more growth",
+   "why": "every case at the check's grid: handling 1.317 / 1.265 (x 1.0 / 1.6) at RC-T3's middle (+z), x 1.0 landing 0.603, x 1.6 the print fails the gate. As T2 on RC-T2: a rod fix on RC-T3, not more growth On nodes4 (run 47514961577): print direction, PCTG-CF, 22.5 rods",
    "tried": [
     [
      "rq_full26_nd_a160",
@@ -290,7 +303,7 @@
     "handling": 1.237
    },
    "commit": "91821393",
-   "why": "every case at the check's grid: x 2.5 (2.98 g) handling 1.237 at RC-RB's middle (+z); x 1.6 made no mesh. A rod fix on RC-RB, not more growth",
+   "why": "every case at the check's grid: x 2.5 (2.98 g) handling 1.237 at RC-RB's middle (+z); x 1.6 made no mesh. A rod fix on RC-RB, not more growth On nodes4 (run 47514961577): print direction, PCTG-CF, 22.5 rods",
    "tried": [
     [
      "rq_full26_a250",
@@ -303,22 +316,55 @@
    ]
   },
   "S0": {
+   "node": "S0",
+   "status": "PASS",
+   "pick": "drawn",
+   "setup": "rq_drawn_Bx.s0e",
+   "drawn_g": 5.82,
+   "pick_g": 5.82,
+   "families": {
+    "landing": 0.263,
+    "hit": 0.512,
+    "handling": 0.85,
+    "thrust": 0.003,
+    "hit_z": 0.089
+   },
+   "pullout": 0.454,
+   "commit": "cdfac9a2",
+   "why": "drawn with its own NA-S0 / S0-B0 sockets 22.5 deep, wall 3 (v2.ROW29 SOCK_AT; NA and B0 keep theirs): handling 0.850 (NA-S0's middle, was 1.18), gate and 2.0 wall on print and mirror, assembled landing v1 37.0 cm; +1.78 g on S0 (4.04 drawn before), +3.5 g on the drone (M), the L2's field 6.78 -> 6.93 % blocked; NA's hit 1.031 -> 1.033. 15 deep: 1.70; full collars: 1.16; 15 deep and collars: 1.68",
+   "tried": [
+    [
+     "drawn Bx.s0e",
+     "taken: 22.5 deep (0.85)"
+    ],
+    [
+     "drawn Bx.s0n",
+     "full collars (1.16)"
+    ],
+    [
+     "drawn Bx.s0d",
+     "15 deep (1.70)"
+    ]
+   ]
+  },
+  "RC": {
+   "node": "RC",
    "status": "FAIL",
    "pick": null,
-   "setup": "rq_drawn_Bx",
-   "drawn_g": 4.04,
-   "families_best": {
-    "landing": 0.395,
-    "hit": 0.747,
-    "handling": 1.18,
-    "thrust": 0.002,
-    "hit_z": 0.077
-   },
-   "commit": "306307e5",
-   "why": "no room: S0 sits in the L2's field (the run refused, no design cells); drawn handling 1.18 at NA-S0's middle (+z). A layout change (S0's sockets or collars), not a run",
-   "tried": [],
-   "node": "S0"
+   "setup": "pass5",
+   "drawn_g": null,
+   "families_best": null,
+   "commit": "9e306ee7",
+   "why": "owned here from 5 Dec. The parts worker's RC fails handling at RC-T2's middle, +z (1.536 relayed; their grown x 1.3, pass5_g130, reads 1.797 and its print file fails the gate, 3 bodies). Every RC spoke 22.5 deep at RC (e_RC) read 4.11 at RC-T0 / RC-T7: no. On nodes4 (run 47514961577): print direction, PCTG-CF, 22.5 rods",
+   "tried": [
+    [
+     "pass5_g130",
+     "grown x 1.3, parts worker (1.80 at RC-T2, gate fails)"
+    ]
+   ]
   }
  },
- "rerun": "47507619063 (GitHub, 10 jobs: B1, B2, T3, RB, B7 on every case at the check's grid)"
+ "rerun": "47507619063 (GitHub, 10 jobs: B1, B2, T3, RB, B7 on every case at the check's grid)",
+ "nodes3": "47509601071 (GitHub, 32 jobs: T0, T2, S0 fixes drawn and grown)",
+ "nodes4": "47514961577 (GitHub, 38 jobs: T0, T2, T3, B1, RB, RC on print direction x 6, PCTG-CF, the governing rods 22.5 deep at both ends and mixes, drawn with every node rated; grown x 1.0 / 1.6 on PCTG-CF and on the full mix)"
 }

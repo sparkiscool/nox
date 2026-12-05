@@ -888,17 +888,18 @@ number: `duet/overseer/topo/node_picks.json`; each node's `duet/overseer/topo_ru
 | CML | drawn | 14.23 | PASS: handling 0.302; every grown run (12.7 g) failed the gate, a loose second body | 687bb146 |
 | T1 | drawn | 6.10 | PASS: handling 0.481; grown (6.05 to 6.13) failed handling 1.33 at RC-T1's middle | 687bb146 |
 | NA | drawn (split) | 5.07 | PASS with Spark's waiver: hit 1.031, handling 0.947, landing 0.409, pull-out 0.454 | 58ae2906 |
-| B1 | none | 13.73 | FAIL (rerun, every case): x 1.6 handling 1.177 at B1-T2's middle, landing 0.899; x 2.5 (17.03) handling 1.030, landing 0.524, mirror gate | b6edc27d |
+| B1 | none | 13.73 | FAIL (rerun, every case): x 1.6 handling 1.177 at B1-T2's middle, landing 0.899; x 2.5 (17.03) handling 1.030, landing 0.524, mirror gate; on nodes4 | b6edc27d |
 | B2 | grown x 2.5, every case | 10.66 -> 12.23 | PASS (rerun): handling 0.679, landing 0.128, hit 0.070, landing v1 37.0 cm; x 1.6 handling 1.657 | 1682be89 |
 | B7 | grown x 1.0, every case | 22.51 -> 22.12 | PASS (rerun): handling 0.594, landing 0.407, 30 cm landing u 0.787 (B7's own 0.755), landing v1 37.1 cm, no thin wall; x 1.6 passes at 23.99 | 356f9245 |
-| T0 | none | 5.25 | FAIL: handling 1.79 / 1.79 / 1.71 at T7-T0's middle; drawn 1.662 | 03426a5b |
-| T2 | none | 4.89 | FAIL: every run stopped early at 3.43; drawn handling 3.677 at RC-T2's middle | 589a56e6 |
-| T3 | none | 5.90 | FAIL (rerun, every case): handling 1.317 / 1.265 (x 1.0 / 1.6) at RC-T3's middle; x 1.6 print gate | 402cd4d2 |
-| RB | none | 2.51 | FAIL (rerun, every case): x 2.5 (2.98) handling 1.237 at RC-RB's middle; x 1.6 made no mesh | 91821393 |
-| S0 | none | 4.04 | FAIL: no room (wholly in the L2's field); drawn handling 1.18 at NA-S0's middle | 306307e5 |
+| T0 | none | 5.25 | FAIL (nodes3, every case): T7-T0 13.5 deep 1.578 drawn, 1.29 grown; 22.5 deep 1.607 / 1.16; a 6 x 4 tube 1.332 but the drone's landing v1 28.7 cm; a middle node 1.047 grown, wall fails; on nodes4 | 4b1dc74d |
+| T2 | none | 4.89 | FAIL (nodes3): worst T1-T2's middle 3.83 across the layers; RC-T2 22.5 deep at both ends 1.504 drawn; a 6 x 4 tube 5.52; grown made no mesh (the tube's x 1.6 1.13, landing 0.51); on nodes4 | 82c58a3e |
+| T3 | none | 5.90 | FAIL (rerun, every case): handling 1.317 / 1.265 (x 1.0 / 1.6) at RC-T3's middle; x 1.6 print gate; on nodes4 | 402cd4d2 |
+| RB | none | 2.51 | FAIL (rerun, every case): x 2.5 (2.98) handling 1.237 at RC-RB's middle; x 1.6 made no mesh; on nodes4 | 91821393 |
+| S0 | drawn (split), its NA / B0 sockets 22.5 deep | 4.04 -> 5.82 | PASS (nodes3): handling 0.850 at NA-S0's middle, hit 0.512, landing 0.263, landing v1 37.0 cm; +3.5 g on the drone | cdfac9a2 |
+| RC | none (the parts worker's until 5 Dec) | - | FAIL: handling 1.536 at RC-T2's middle (+z); their grown x 1.3 (pass5_g130) 1.797, print gate 3 bodies; on nodes4 | 9e306ee7 |
 
 Every pick also passes the solid gate and the 2.0 wall on its print file and its mirror (the drawn ones checked on their setups'
-`orig.stl`, M). Twins follow: B6 = B0, CMR = CML, T6 = T1.
+`orig.stl`, M). Twins follow: B6 = B0, CMR = CML, T6 = T1, B4 = B2, S6 = S0. 8 of the 14 (13 and RC) pass after nodes3.
 
 **Why the runs failed, and the setup change.** The failing handling cases sit at a long rod's middle (RC-T1, RC-T3, RC-RB, B2-T3,
 T1-B1). Two gaps between the run and its check: (1) the run sees only each family's governing cases picked on the drawn node, and
@@ -913,7 +914,28 @@ B2-T3, T1-B1 and RC-T1 were not among them; (2) the run's grid is 15 % coarser t
 (E) at each socket, past what T0's room carries (x 2.5 built 2.12); the rod's T0 / T7 sockets deeper (rod3dL, 13.5, as T0-T1), a
 6 x 4 tube, or a node at its middle. T2: RC-T2 at 3.68 drawn, the same three choices on RC-T2. S0: in the L2's field, so no room;
 its NA-S0 / S0-B0 sockets deeper or full collars on S0 alone (NECK_AT; NA stays as built). None of these is done: each changes the
-frame, which a48e rebuilds, and the first two need Spark's look.
+frame, which a48e rebuilds, and the first two need Spark's look. (S0's is done, nodes3 below; T0's and T2's did not pass.)
+
+**nodes3 (GitHub run 47509601071, 5 Dec, 32 jobs, `duet/gh_runs/overseer_nodes3.json`).** The rod fixes above on T0 (T7-T0), T2
+(RC-T2) and S0, each drawn on the split build with every node rated and the assembled landing, and grown (x 1.0, 1.6, every case).
+Only S0's deeper sockets passed: S0 / S6's own NA and B0 / B6 sockets 22.5 deep, wall 3 (rod3L), handling 1.18 -> 0.850, +1.78 g on
+S0, +3.5 g on the drone (M), the L2's field 6.78 -> 6.93 % blocked, NA's +x hit 1.031 -> 1.033 (past the waived 1.031 by 0.002);
+15 deep 1.70, full collars 1.16. Written in `v2.py` ROW29 `SOCK_AT` (`design.py` reads per-end sockets, `sec_at`; NA and B0 keep
+theirs); a48e rebuilds the topo frame from it. T0: no fix passed, the worst moves between T7-T0's and RC-T0's middles (T7-T0 22.5
+deep 1.607 drawn, 1.16 grown; a 6 x 4 tube 1.332 but the drone's landing v1 falls to 28.7 cm; a middle node FT: T0 1.047 grown with
+a thin wall, FT 1.60 to 1.84). T2: its worst on the split is T1-T2's middle (3.83, across the layers); RC-T2 22.5 deep at both ends
+1.504 drawn, a 6 x 4 tube 5.52 (the stiffer rod brings more moment into T2), a middle node R2 leaves T1-T2 at 3.83. Every socket of
+RC and T2 deep (`e_RC.e_T2`) moved the worst to RC-T0 / RC-T7 at 4.1. So the rod alone does not fix these: the node body is too weak
+where a long rod's moment enters it, across its layers most.
+
+**nodes4 (GitHub run 47514961577, 5 Dec, 38 jobs, `duet/gh_runs/overseer_nodes4.json`).** T0, T2, T3, B1, RB and RC (RC is this
+section's from 5 Dec) on three more families and their mixes, S0's fix in the base: the failing nodes' print direction (six,
+`nose_layout` `pd<dir>`, twins mirrored: the moment in-layer), the failing nodes in PCTG-CF (`cf`, `NODE_MAT`: the arm path's
+material, 1.64 x PCTG's in-layer and 1.81 x its across-layer strength, E; topo material `PCTG-CF`, `duet/topo/material.py`, used
+only for a cage node whose row says pctg_cf, `topo_prep.py`) and the governing rods 22.5 deep at both ends (`L_a_b`: the ring
+T1-T2, T1-B1, B1-T2, T7-T0; the spokes RC-T0, RC-T2, RC-T3, RC-RB). 14 drawn variants rate every node and run the assembled landing
+on the six; grown x 1.0 / 1.6 on PCTG-CF and on PCTG-CF with every L rod, every case. A pick with PCTG-CF, a print direction or an
+L rod changes the frame (`NODE_MAT`, `PRINT_DOWN`, `MSEC` in v2), which a48e rebuilds.
 
 ## Electronics layout and fit coupons (Spark 4 Dec)
 

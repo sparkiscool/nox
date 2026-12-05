@@ -757,6 +757,10 @@ ROW29 = dict(
     MSEC={"HL+-B7": "tube64t", "HL--B7": "tube64t", "HL+-B0": "tube64t", "HL--B6": "tube64t",
           "CML-B0": "rod3d", "CMR-B6": "rod3d", "CML-B2": "rod3d", "CMR-B4": "rod3d", **LAND_SEC, **RIM_SEC},
     CARBON=dict(rod3x=dict(od=3.0, id_=1.5, strength_MPa=1000.0, depth_mm=20.0, wall=2.0)),   # RIM_SEC's rod (20 x 1.5 = 30 deep)
+    # S0 / S6's own sockets to NA and B0 / B6 22.5 deep, wall 3 (5 Dec, GitHub run 47509601071, nose_layout Bx.s0e): S0's handling
+    # 1.18 -> 0.85 (NA-S0's middle), the only S0 fix that passed (15 deep 1.70, full collars 1.16); NA and B0 keep their sockets;
+    # +3.5 g (M), the L2's field 6.78 -> 6.93 % blocked
+    SOCK_AT={"S0:NA": "rod3L", "S0:B0": "rod3L", "S6:NA": "rod3L", "S6:B6": "rod3L"},
     ELEC_CAM=dict(cam_post_d=12.0, cam_post_h=8.0, pilot_d=3.2, pilot_l=6.0, cam_plate=4.0,   # 4.0 as the coupon (3.0: necks, CML)
                   into="M2.5 heat-set insert in a Ø3.2 x 6 blind hole (his camera mount)"),
 )
