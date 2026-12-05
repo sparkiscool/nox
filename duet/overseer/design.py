@@ -479,6 +479,23 @@ STEPS.append(dict(
     set=_row30()))
 
 
+def _row31():
+    from duet.overseer import v2 as V2
+    return V2.ROW31
+
+
+# row 31, B7 braced behind the L2's field (4 Dec: "find a brace for B7 behind the L2's field"; SPEC 0: research, then a broad tested
+# field): 85 layouts in 17 families screened on the frame model, 6 built whole (duet/overseer/NOTES.md "The L2 field", B7 brace;
+# duet/results/overseer_l2_brace.json). Applied on row 29 (row 30 stays the unbraced record, kept "no").
+STEPS.append(dict(
+    step="B7 braced behind the L2's field: row 30's four-rod nose with NA at (360, 0, -12), B7 to the core's side hubs CS+- and up to "
+         "CTF in 3 mm rods, the joints that then govern a landing one socket size deeper (RC-T0 / RC-T7, T0-T1 / T6-T7, CMB-RB, "
+         "B1 / B5-CS). 3.45 % of the L2's field against 5.52 (E), worst landing 44.2 cm against 40.5, L2 mount 100.2 Hz (F), +29.0 g (M)",
+    kept="no: every changed node, dome, pod and the head mount pass nox/solid_check.py; the core's check was killed for memory twice on "
+         "this box (OOM, 5 Dec; it needs about 9.5 GB, E), so it is built only once the core reads PASS; set yes then",
+    set=_row31()))
+
+
 P = final_params()
 QUADS = ((1, 1), (-1, 1), (-1, -1), (1, -1))
 
