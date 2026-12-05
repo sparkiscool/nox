@@ -35,3 +35,14 @@
 21:59:50 restarted (the controller, 4 Dec): every run at nice 10 (the launcher's nice 15 plus the queue's inner nice 15 put RC's at 19; the controller reniced RC's job to 10); a full run that hurried (past 75 % of its wall-clock limit) or hit it is marked not accepted and rerun with twice the time; RC x 0.6 (job 17836, started before this) gets a +rerun entry that checks it when it ends
 21:59:51 queue ['coreA@1.0@pass2', 'pod1@0.8@pass3+free', 'pod2@0.8@pass3+free', 'coreB@1.0@pass2', 'RC@0.6@pass3+rerun', 'RC@0.8@pass3', 'head@0.6@pass3'] pass pass2, slots 2
 21:59:51 other worktrees' Overseer jobs: 2
+22:04:21 other worktrees' Overseer jobs: 3
+22:04:51 other worktrees' Overseer jobs: 2
+22:25:52 other worktrees' Overseer jobs: 3
+22:26:07 other worktrees' Overseer jobs: 2
+22:51:23 other worktrees' Overseer jobs: 1
+22:51:38 other worktrees' Overseer jobs: 2
+23:48:25 other worktrees' Overseer jobs: 1
+23:49:10 other worktrees' Overseer jobs: 2
+01:17:48 RC pass3: full rc 0 --tag g60 --gen-scale 0.6
+01:17:58 other worktrees' Overseer jobs: 3
+01:18:59 RC x 0.6 (pass3_g60): hit its 14400 s wall-clock limit at it 61, beta 32 (the box at load 12 to 18): 16.37 g, worst 1.16 against the drawn 0.678, a 2.4 mm neck; marked hurried, not accepted; its +rerun entry reruns it with 28800 s. The queue waits for a slot: the other worktree's Overseer jobs (room_rank B1 runs, 36000 s limits) fill the 2-slot share and the box's lock is held by its node_room driver
