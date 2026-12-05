@@ -55,10 +55,26 @@ def rate(sd, mesh_path, h, backend="auto", log=print, loads_in=False, mem_gb=4.0
         k["backend"] = backend; k["mem_gb"] = mem_gb   # mem_gb (E), else mg (mg alone on pod 2's mostly void box: over 20 min)
         return orig_solver(*a, **k)
     B.Solver = solver; LY.Solver = solver
-    s = Settings(audit="off", backend=backend)
+    # reach_check off: the reachability check is the setup's (can the room join every drawn body at the least member), not the
+    # rating's; on a built part whose link is under 3.2 mm it stopped the rating (5 Dec, pass6 head g100 / g160: ReachabilityError)
+    s = Settings(audit="off", backend=backend, reach_check="off")
     s = replace(s, min_member_mm=round(gate_member_mm(p, s.min_member_mm, log=lambda *_: None), 2))
+    # a built part split from its support: the layout leaves out what no support reaches (floating_cells), so the rating would read
+    # the support's piece alone, and the mass target over the few design cells left gave volfrac 578 to 740 (5 Dec, pass6 carrier:
+    # sock KB--B3 on a 3.2 cm3 piece, 96 % of the part joined to no support). Rated a FAIL with the share instead (DEFAULT: over
+    # FLOAT_MAX of the part's cells; alternative: rate the supported piece alone)
+    sp = split_share(p, LY)
+    if sp["share"] > FLOAT_MAX:
+        B.Solver = orig_solver; LY.Solver = orig_ly
+        fail = (f"split: {sp['floating_cm3']:.2f} of {sp['active_cm3']:.2f} cm3 ({100 * sp['share']:.0f} %) of the part is joined to no "
+                f"support at h {h}; the support's piece is {sp['support_cm3']:.2f} cm3 at {sp['support_at']} (a built part in "
+                f"{sp['bodies']} pieces)")
+        log("RATE " + fail)
+        return dict(worst=None, worst_case=None, worst_at=None, fail=fail, passed=False, rows=[], h=h, hot="not rated (split)",
+                    cells=int(p.nel), split=sp, measure=getattr(s, "strength_measure", None))
     free_cm3 = max(0.0, float((part_m - drawn).volume()) / 1000.0)      # the layout's mass target only sizes its field (the
-    L = Layout(p, gen_cm3=max(0.01, 0.5 * free_cm3), settings=s, log=lambda *_: None)   # rating reads the mesh): half the free part
+    gen = min(0.5 * free_cm3, 0.45 * sp["design_cm3"])                    # rating reads the mesh): half the free part, under the
+    L = Layout(p, gen_cm3=max(0.01, gen), settings=s, log=lambda *_: None)   # design cells the support reaches (volfrac < 1)
     L.fe_solver = None                         # its factor is not needed again (strength sets up its own)
     import gc; gc.collect()
     pm = trimesh.load(mesh_path, force="mesh")
@@ -84,7 +100,37 @@ def rate(sd, mesh_path, h, backend="auto", log=print, loads_in=False, mem_gb=4.0
     worst = st.get("worst")
     return dict(worst=worst, worst_case=st.get("worst_case"), worst_at=st.get("worst_at"), fail=st.get("fail"),
                 passed=bool(worst is not None and worst <= 1.0 + 1e-9 and not st.get("fail")), rows=rows, h=h, hot=hot,
-                cells=int(p.nel) if hasattr(p, "nel") else None)
+                cells=int(p.nel) if hasattr(p, "nel") else None, split=sp, measure=getattr(s, "strength_measure", None))
+
+
+FLOAT_MAX = 0.02            # DEFAULT: a part with over 2 % of its cells joined to no support at the rating's h is rated split
+
+
+def split_share(p, LY):
+    """How much of the voxelised part (drawn + built) no support reaches, as the layout's floating_cells counts it, and the support's
+    piece: volume and centre (setup frame)."""
+    from scipy import ndimage as ndi
+    h = p.h
+    fixed_n = np.zeros(p.nshape, bool)
+    for fx in p.supports.values():
+        fixed_n |= fx.any(1).reshape(p.nshape)
+    act = (~p.void).reshape(p.shape)
+    fl = LY.floating_cells(act, fixed_n)
+    lab, n = ndi.label(act, LY.S6)
+    nx, ny, nz = act.shape
+    touch = np.zeros(act.shape, bool)
+    for di in (0, 1):
+        for dj in (0, 1):
+            for dk in (0, 1):
+                touch |= fixed_n[di:di + nx, dj:dj + ny, dk:dk + nz]
+    held = np.unique(lab[touch & act])
+    held = held[held > 0]
+    sup = np.isin(lab, held)
+    v = h ** 3 / 1000.0
+    at = (np.round((np.argwhere(sup).mean(0) + 0.5) * h + np.asarray(p.origin), 1).tolist() if sup.any() else None)
+    return dict(share=round(float(fl.sum()) / max(1, int(act.sum())), 4), floating_cm3=round(float(fl.sum()) * v, 2),
+                active_cm3=round(float(act.sum()) * v, 2), support_cm3=round(float(sup.sum()) * v, 2), support_at=at, bodies=int(n),
+                design_cm3=round(float((p.design.reshape(p.shape) & ~fl).sum()) * v, 2))
 
 
 def main():

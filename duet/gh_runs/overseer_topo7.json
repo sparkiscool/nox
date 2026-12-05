@@ -1,0 +1,90 @@
+{
+ "runs": [
+  {
+   "name": "overseer-rearstop-pass7_g100",
+   "cmd": "GH_PASS=pass7 bash duet/overseer/gh_job.sh rearstop g100 1.0 9000",
+   "out": "duet/overseer/topo_runs/rearstop/pass7_g100",
+   "minutes": 300,
+   "note": "round 7 (5 Dec): vm:1.54 / im rating at h 1.0 (Settings default, e1d7be09a), frame e81562b55; rear stop on an h 1.0 grid, x1.0"
+  },
+  {
+   "name": "overseer-rearstop-pass7_g130",
+   "cmd": "GH_PASS=pass7 bash duet/overseer/gh_job.sh rearstop g130 1.3 9000",
+   "out": "duet/overseer/topo_runs/rearstop/pass7_g130",
+   "minutes": 300,
+   "note": "round 7 (5 Dec): vm:1.54 / im rating at h 1.0 (Settings default, e1d7be09a), frame e81562b55; rear stop on an h 1.0 grid, x1.3"
+  },
+  {
+   "name": "overseer-rearstop-pass7_g160",
+   "cmd": "GH_PASS=pass7 bash duet/overseer/gh_job.sh rearstop g160 1.6 9000",
+   "out": "duet/overseer/topo_runs/rearstop/pass7_g160",
+   "minutes": 300,
+   "note": "round 7 (5 Dec): vm:1.54 / im rating at h 1.0 (Settings default, e1d7be09a), frame e81562b55; rear stop on an h 1.0 grid, x1.6"
+  },
+  {
+   "name": "overseer-rearstop-drawn_vm154",
+   "cmd": "mkdir -p duet/overseer/topo_runs/rearstop/drawn_vm154 && python3 -u duet/overseer/topo_rate.py rearstop --pass pass7 --h 1.0 --tag drawn_vm154 --mem-gb 12 --copy-to duet/overseer/topo_runs/rearstop/drawn_vm154/rate.json",
+   "out": "duet/overseer/topo_runs/rearstop/drawn_vm154",
+   "minutes": 60,
+   "note": "round 7 (5 Dec): vm:1.54 / im rating at h 1.0 (Settings default, e1d7be09a), frame e81562b55; the drawn rear stop rated, so it can stay drawn if it holds"
+  },
+  {
+   "name": "overseer-core-pass7_g160",
+   "cmd": "GH_PASS=pass7 bash duet/overseer/gh_job.sh core g160 1.6 8000",
+   "out": "duet/overseer/topo_runs/core/pass7_g160",
+   "minutes": 340,
+   "note": "round 7 (5 Dec): vm:1.54 / im rating at h 1.0 (Settings default, e1d7be09a), frame e81562b55; core room 16 / 10"
+  },
+  {
+   "name": "overseer-core-pass7_g200",
+   "cmd": "GH_PASS=pass7 bash duet/overseer/gh_job.sh core g200 2.0 8000",
+   "out": "duet/overseer/topo_runs/core/pass7_g200",
+   "minutes": 340,
+   "note": "round 7 (5 Dec): vm:1.54 / im rating at h 1.0 (Settings default, e1d7be09a), frame e81562b55; core room 16 / 10"
+  },
+  {
+   "name": "overseer-core-pass7_g240",
+   "cmd": "GH_PASS=pass7 bash duet/overseer/gh_job.sh core g240 2.4 8000",
+   "out": "duet/overseer/topo_runs/core/pass7_g240",
+   "minutes": 340,
+   "note": "round 7 (5 Dec): vm:1.54 / im rating at h 1.0 (Settings default, e1d7be09a), frame e81562b55; core room 16 / 10"
+  },
+  {
+   "name": "overseer-head-pass7_g350",
+   "cmd": "GH_PASS=pass7 bash duet/overseer/gh_job.sh head g350 3.5 9000 --set early_beta=0",
+   "out": "duet/overseer/topo_runs/head/pass7_g350",
+   "minutes": 340,
+   "note": "round 7 (5 Dec): vm:1.54 / im rating at h 1.0 (Settings default, e1d7be09a), frame e81562b55; head volume x3.5"
+  },
+  {
+   "name": "overseer-head-pass7_g500",
+   "cmd": "GH_PASS=pass7 bash duet/overseer/gh_job.sh head g500 5.0 9000 --set early_beta=0",
+   "out": "duet/overseer/topo_runs/head/pass7_g500",
+   "minutes": 340,
+   "note": "round 7 (5 Dec): vm:1.54 / im rating at h 1.0 (Settings default, e1d7be09a), frame e81562b55; head volume x5.0"
+  },
+  {
+   "name": "overseer-head-pass7_g700",
+   "cmd": "GH_PASS=pass7 bash duet/overseer/gh_job.sh head g700 7.0 9000 --set early_beta=0",
+   "out": "duet/overseer/topo_runs/head/pass7_g700",
+   "minutes": 340,
+   "note": "round 7 (5 Dec): vm:1.54 / im rating at h 1.0 (Settings default, e1d7be09a), frame e81562b55; head volume x7.0"
+  },
+  {
+   "name": "vm-head-pass6_g100-b",
+   "cmd": "mkdir -p duet/overseer/topo_runs/head/pass6_g100/rerate_vm154 && python3 -u duet/overseer/topo_rate.py head --pass pass6 --h 1.0 --mesh duet/overseer/topo_runs/head/pass6_g100/head.stl --tag pass6_g100_vm154 --mem-gb 12 --copy-to duet/overseer/topo_runs/head/pass6_g100/rerate_vm154/rate.json",
+   "out": "duet/overseer/topo_runs/head/pass6_g100/rerate_vm154",
+   "minutes": 60,
+   "rerun": true,
+   "note": "round 7 (5 Dec): vm:1.54 / im rating at h 1.0 (Settings default, e1d7be09a), frame e81562b55; topo_rate fixed (reach check off for a rating, a split part rated FAIL)"
+  },
+  {
+   "name": "vm-head-pass6_g160-b",
+   "cmd": "mkdir -p duet/overseer/topo_runs/head/pass6_g160/rerate_vm154 && python3 -u duet/overseer/topo_rate.py head --pass pass6 --h 1.0 --mesh duet/overseer/topo_runs/head/pass6_g160/head.stl --tag pass6_g160_vm154 --mem-gb 12 --copy-to duet/overseer/topo_runs/head/pass6_g160/rerate_vm154/rate.json",
+   "out": "duet/overseer/topo_runs/head/pass6_g160/rerate_vm154",
+   "minutes": 60,
+   "rerun": true,
+   "note": "round 7 (5 Dec): vm:1.54 / im rating at h 1.0 (Settings default, e1d7be09a), frame e81562b55; topo_rate fixed (reach check off for a rating, a split part rated FAIL)"
+  }
+ ]
+}
