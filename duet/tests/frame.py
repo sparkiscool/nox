@@ -42,7 +42,7 @@ make sure we account for that"): every printed body has a build direction b (its
 orientation (duet/tests/layers.py: the one the build records, else largest flat face down that fits the A1 mini). A printed
 part's strength in a direction s at c = |s . b| is the quadratic split of the load into the part crossing the layers and the
 part along them (Tsai-Hill for a transversely isotropic print): k(c) = sigma(s) / strength_xy = 1 / sqrt(c^2 / r^2 + 1 - c^2),
-r = strength_z / strength_xy of the body's material (duet/lib/materials.py: PCTG 21 / 35.9 = 0.58, PCTG-CF 38 / 59 = 0.64).
+r = strength_z / strength_xy of the body's material (duet/lib/materials.py: PCTG 25.7 / 44 = 0.58, PCTG-CF the same, est; was 38 / 59 = 0.64).
 Each socket capacity is scaled by k in the direction its printed wall is pulled (bearing_MPa already scales with strength_xy
 in materials.py, so its across-layer value scales by the same ratio):
   pull-out   the collar carries the pull along the socket axis a: k(|a . b|) (on the epoxy bond too, conservative where the
