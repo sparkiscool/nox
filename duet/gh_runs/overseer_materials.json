@@ -1,0 +1,185 @@
+{
+ "_why": "Spark's spools and split (6 Dec, the coordinator): every V2 printed part re-rated in its own material on the merged frame (layout Bx: v2.py as committed, every node PCTG; the motor plates PCTG-CF), vm:1.54 on the im brick at h 1.0; the node picks of round 13 and the drawn nodes (the print set), the parts' picks (pod 2, plate 1) and drawn parts; one mirror twin of each pair (the other is its mirror). Nothing regrown. Plus the system on the same build: run_struct (mass, CG, static frame with the layer rule, modes) and the landing (v1, the 30 cm drop).",
+ "runs": [
+  {
+   "name": "mat-B0-a250h100",
+   "minutes": 240,
+   "out": "duet/overseer/topo_runs/B0/rerate_mat_full26_c10_Bx_a250h100",
+   "cmd": "NOX_STRENGTH_MEASURE=vm:1.54 NOX_STRENGTH_ELEMENT=im python3 duet/gh_runs/rerate_node.py --part B0 --variant full26_c10 --layout Bx --drone duet/overseer/topo_runs/B0/rq_full26_c10_Bx.cf.L_T7_T0_a250h100/B0_drone.stl --out duet/overseer/topo_runs/B0/rerate_mat_full26_c10_Bx_a250h100"
+  },
+  {
+   "name": "mat-B0-drawn",
+   "minutes": 240,
+   "out": "duet/overseer/topo_runs/B0/rerate_mat_full26_c10_Bx_drawn",
+   "cmd": "NOX_STRENGTH_MEASURE=vm:1.54 NOX_STRENGTH_ELEMENT=im python3 duet/gh_runs/rerate_node.py --part B0 --variant full26_c10 --layout Bx --out duet/overseer/topo_runs/B0/rerate_mat_full26_c10_Bx_drawn"
+  },
+  {
+   "name": "mat-B1-drawn",
+   "minutes": 240,
+   "out": "duet/overseer/topo_runs/B1/rerate_mat_full26_Bx_drawn",
+   "cmd": "NOX_STRENGTH_MEASURE=vm:1.54 NOX_STRENGTH_ELEMENT=im python3 duet/gh_runs/rerate_node.py --part B1 --variant full26 --layout Bx --out duet/overseer/topo_runs/B1/rerate_mat_full26_Bx_drawn"
+  },
+  {
+   "name": "mat-B2-a250",
+   "minutes": 240,
+   "out": "duet/overseer/topo_runs/B2/rerate_mat_full26_Bx_a250",
+   "cmd": "NOX_STRENGTH_MEASURE=vm:1.54 NOX_STRENGTH_ELEMENT=im python3 duet/gh_runs/rerate_node.py --part B2 --variant full26 --layout Bx --drone duet/overseer/topo_runs/B2/rq_full26_a250/B2_drone.stl --out duet/overseer/topo_runs/B2/rerate_mat_full26_Bx_a250"
+  },
+  {
+   "name": "mat-B2-drawn",
+   "minutes": 240,
+   "out": "duet/overseer/topo_runs/B2/rerate_mat_full26_Bx_drawn",
+   "cmd": "NOX_STRENGTH_MEASURE=vm:1.54 NOX_STRENGTH_ELEMENT=im python3 duet/gh_runs/rerate_node.py --part B2 --variant full26 --layout Bx --out duet/overseer/topo_runs/B2/rerate_mat_full26_Bx_drawn"
+  },
+  {
+   "name": "mat-B3-drawn",
+   "minutes": 240,
+   "out": "duet/overseer/topo_runs/B3/rerate_mat_full26_Bx_drawn",
+   "cmd": "NOX_STRENGTH_MEASURE=vm:1.54 NOX_STRENGTH_ELEMENT=im python3 duet/gh_runs/rerate_node.py --part B3 --variant full26 --layout Bx --out duet/overseer/topo_runs/B3/rerate_mat_full26_Bx_drawn"
+  },
+  {
+   "name": "mat-B7-drawn",
+   "minutes": 240,
+   "out": "duet/overseer/topo_runs/B7/rerate_mat_full26_b7x_c4_Bx_drawn",
+   "cmd": "NOX_STRENGTH_MEASURE=vm:1.54 NOX_STRENGTH_ELEMENT=im python3 duet/gh_runs/rerate_node.py --part B7 --variant full26_b7x_c4 --layout Bx --out duet/overseer/topo_runs/B7/rerate_mat_full26_b7x_c4_Bx_drawn"
+  },
+  {
+   "name": "mat-T0-a250h100",
+   "minutes": 240,
+   "out": "duet/overseer/topo_runs/T0/rerate_mat_full26_nd_Bx_a250h100",
+   "cmd": "NOX_STRENGTH_MEASURE=vm:1.54 NOX_STRENGTH_ELEMENT=im python3 duet/gh_runs/rerate_node.py --part T0 --variant full26_nd --layout Bx --drone duet/overseer/topo_runs/T0/rq_full26_nd_Bx.cf.L_T7_T0_a250h100/T0_drone.stl --out duet/overseer/topo_runs/T0/rerate_mat_full26_nd_Bx_a250h100"
+  },
+  {
+   "name": "mat-T0-drawn",
+   "minutes": 240,
+   "out": "duet/overseer/topo_runs/T0/rerate_mat_full26_nd_Bx_drawn",
+   "cmd": "NOX_STRENGTH_MEASURE=vm:1.54 NOX_STRENGTH_ELEMENT=im python3 duet/gh_runs/rerate_node.py --part T0 --variant full26_nd --layout Bx --out duet/overseer/topo_runs/T0/rerate_mat_full26_nd_Bx_drawn"
+  },
+  {
+   "name": "mat-T1-drawn",
+   "minutes": 240,
+   "out": "duet/overseer/topo_runs/T1/rerate_mat_full26_nd_Bx_drawn",
+   "cmd": "NOX_STRENGTH_MEASURE=vm:1.54 NOX_STRENGTH_ELEMENT=im python3 duet/gh_runs/rerate_node.py --part T1 --variant full26_nd --layout Bx --out duet/overseer/topo_runs/T1/rerate_mat_full26_nd_Bx_drawn"
+  },
+  {
+   "name": "mat-T2-a250h100fd",
+   "minutes": 240,
+   "out": "duet/overseer/topo_runs/T2/rerate_mat_full26_nd_Bx_a250h100fd",
+   "cmd": "NOX_STRENGTH_MEASURE=vm:1.54 NOX_STRENGTH_ELEMENT=im python3 duet/gh_runs/rerate_node.py --part T2 --variant full26_nd --layout Bx --drone duet/overseer/topo_runs/T2/rq_full26_nd_Bx.cf.L_T7_T0_a250h100fd/T2_drone.stl --out duet/overseer/topo_runs/T2/rerate_mat_full26_nd_Bx_a250h100fd"
+  },
+  {
+   "name": "mat-T2-drawn",
+   "minutes": 240,
+   "out": "duet/overseer/topo_runs/T2/rerate_mat_full26_nd_Bx_drawn",
+   "cmd": "NOX_STRENGTH_MEASURE=vm:1.54 NOX_STRENGTH_ELEMENT=im python3 duet/gh_runs/rerate_node.py --part T2 --variant full26_nd --layout Bx --out duet/overseer/topo_runs/T2/rerate_mat_full26_nd_Bx_drawn"
+  },
+  {
+   "name": "mat-T3-a400h100",
+   "minutes": 240,
+   "out": "duet/overseer/topo_runs/T3/rerate_mat_full26_nd_Bx_a400h100",
+   "cmd": "NOX_STRENGTH_MEASURE=vm:1.54 NOX_STRENGTH_ELEMENT=im python3 duet/gh_runs/rerate_node.py --part T3 --variant full26_nd --layout Bx --drone duet/overseer/topo_runs/T3/rq_full26_nd_Bx.cf.L_T7_T0_a400h100/T3_drone.stl --out duet/overseer/topo_runs/T3/rerate_mat_full26_nd_Bx_a400h100"
+  },
+  {
+   "name": "mat-T3-drawn",
+   "minutes": 240,
+   "out": "duet/overseer/topo_runs/T3/rerate_mat_full26_nd_Bx_drawn",
+   "cmd": "NOX_STRENGTH_MEASURE=vm:1.54 NOX_STRENGTH_ELEMENT=im python3 duet/gh_runs/rerate_node.py --part T3 --variant full26_nd --layout Bx --out duet/overseer/topo_runs/T3/rerate_mat_full26_nd_Bx_drawn"
+  },
+  {
+   "name": "mat-RC-a250",
+   "minutes": 240,
+   "out": "duet/overseer/topo_runs/RC/rerate_mat_full26_Bx_a250",
+   "cmd": "NOX_STRENGTH_MEASURE=vm:1.54 NOX_STRENGTH_ELEMENT=im python3 duet/gh_runs/rerate_node.py --part RC --variant full26 --layout Bx --drone duet/overseer/topo_runs/RC/rq_full26_Bx.cf.L_T7_T0_a250/RC_drone.stl --out duet/overseer/topo_runs/RC/rerate_mat_full26_Bx_a250"
+  },
+  {
+   "name": "mat-RC-drawn",
+   "minutes": 240,
+   "out": "duet/overseer/topo_runs/RC/rerate_mat_full26_Bx_drawn",
+   "cmd": "NOX_STRENGTH_MEASURE=vm:1.54 NOX_STRENGTH_ELEMENT=im python3 duet/gh_runs/rerate_node.py --part RC --variant full26 --layout Bx --out duet/overseer/topo_runs/RC/rerate_mat_full26_Bx_drawn"
+  },
+  {
+   "name": "mat-RB-drawn",
+   "minutes": 240,
+   "out": "duet/overseer/topo_runs/RB/rerate_mat_full26_Bx_drawn",
+   "cmd": "NOX_STRENGTH_MEASURE=vm:1.54 NOX_STRENGTH_ELEMENT=im python3 duet/gh_runs/rerate_node.py --part RB --variant full26 --layout Bx --out duet/overseer/topo_runs/RB/rerate_mat_full26_Bx_drawn"
+  },
+  {
+   "name": "mat-CML-drawn",
+   "minutes": 240,
+   "out": "duet/overseer/topo_runs/CML/rerate_mat_full26_Bx_drawn",
+   "cmd": "NOX_STRENGTH_MEASURE=vm:1.54 NOX_STRENGTH_ELEMENT=im python3 duet/gh_runs/rerate_node.py --part CML --variant full26 --layout Bx --out duet/overseer/topo_runs/CML/rerate_mat_full26_Bx_drawn"
+  },
+  {
+   "name": "mat-CMB-drawn",
+   "minutes": 240,
+   "out": "duet/overseer/topo_runs/CMB/rerate_mat_full26_Bx_drawn",
+   "cmd": "NOX_STRENGTH_MEASURE=vm:1.54 NOX_STRENGTH_ELEMENT=im python3 duet/gh_runs/rerate_node.py --part CMB --variant full26 --layout Bx --out duet/overseer/topo_runs/CMB/rerate_mat_full26_Bx_drawn"
+  },
+  {
+   "name": "mat-NA-drawn",
+   "minutes": 240,
+   "out": "duet/overseer/topo_runs/NA/rerate_mat_full26_l2s_Bx_drawn",
+   "cmd": "NOX_STRENGTH_MEASURE=vm:1.54 NOX_STRENGTH_ELEMENT=im python3 duet/gh_runs/rerate_node.py --part NA --variant full26_l2s --layout Bx --out duet/overseer/topo_runs/NA/rerate_mat_full26_l2s_Bx_drawn"
+  },
+  {
+   "name": "mat-S0-drawn",
+   "minutes": 240,
+   "out": "duet/overseer/topo_runs/S0/rerate_mat_full26_l2s_Bx_drawn",
+   "cmd": "NOX_STRENGTH_MEASURE=vm:1.54 NOX_STRENGTH_ELEMENT=im python3 duet/gh_runs/rerate_node.py --part S0 --variant full26_l2s --layout Bx --out duet/overseer/topo_runs/S0/rerate_mat_full26_l2s_Bx_drawn"
+  },
+  {
+   "name": "mat-KBp-drawn",
+   "minutes": 240,
+   "out": "duet/overseer/topo_runs/KB+/rerate_mat_full26_Bx_drawn",
+   "cmd": "NOX_STRENGTH_MEASURE=vm:1.54 NOX_STRENGTH_ELEMENT=im python3 duet/gh_runs/rerate_node.py --part KB+ --variant full26 --layout Bx --out duet/overseer/topo_runs/KB+/rerate_mat_full26_Bx_drawn"
+  },
+  {
+   "name": "mat-core-drawn",
+   "minutes": 240,
+   "out": "duet/overseer/topo_runs/core/rerate_mat_drawn",
+   "cmd": "NOX_STRENGTH_MEASURE=vm:1.54 NOX_STRENGTH_ELEMENT=im python3 duet/gh_runs/rerate_part.py --part core --out duet/overseer/topo_runs/core/rerate_mat_drawn"
+  },
+  {
+   "name": "mat-head-drawn",
+   "minutes": 240,
+   "out": "duet/overseer/topo_runs/head/rerate_mat_drawn",
+   "cmd": "NOX_STRENGTH_MEASURE=vm:1.54 NOX_STRENGTH_ELEMENT=im python3 duet/gh_runs/rerate_part.py --part head --out duet/overseer/topo_runs/head/rerate_mat_drawn"
+  },
+  {
+   "name": "mat-carrier-drawn",
+   "minutes": 240,
+   "out": "duet/overseer/topo_runs/carrier/rerate_mat_drawn",
+   "cmd": "NOX_STRENGTH_MEASURE=vm:1.54 NOX_STRENGTH_ELEMENT=im python3 duet/gh_runs/rerate_part.py --part carrier --out duet/overseer/topo_runs/carrier/rerate_mat_drawn"
+  },
+  {
+   "name": "mat-rearstop-drawn",
+   "minutes": 240,
+   "out": "duet/overseer/topo_runs/rearstop/rerate_mat_drawn",
+   "cmd": "NOX_STRENGTH_MEASURE=vm:1.54 NOX_STRENGTH_ELEMENT=im python3 duet/gh_runs/rerate_part.py --part rearstop --out duet/overseer/topo_runs/rearstop/rerate_mat_drawn"
+  },
+  {
+   "name": "mat-pod1-drawn",
+   "minutes": 240,
+   "out": "duet/overseer/topo_runs/pod1/rerate_mat_drawn",
+   "cmd": "NOX_STRENGTH_MEASURE=vm:1.54 NOX_STRENGTH_ELEMENT=im python3 duet/gh_runs/rerate_part.py --part pod1 --out duet/overseer/topo_runs/pod1/rerate_mat_drawn"
+  },
+  {
+   "name": "mat-pod2-pass5h_g100",
+   "minutes": 240,
+   "out": "duet/overseer/topo_runs/pod2/rerate_mat_pass5h_g100",
+   "cmd": "NOX_STRENGTH_MEASURE=vm:1.54 NOX_STRENGTH_ELEMENT=im python3 duet/gh_runs/rerate_part.py --part pod2 --pick duet/overseer/topo_runs/pod2/pass5h_g100/pod2.stl --pick-pass pass5h --out duet/overseer/topo_runs/pod2/rerate_mat_pass5h_g100"
+  },
+  {
+   "name": "mat-plate1-pass5",
+   "minutes": 240,
+   "out": "duet/overseer/topo_runs/plate1/rerate_mat_pass5",
+   "cmd": "NOX_STRENGTH_MEASURE=vm:1.54 NOX_STRENGTH_ELEMENT=im python3 duet/gh_runs/rerate_part.py --part plate1 --pick duet/overseer/topo_runs/plate1/pass5/plate1.stl --pick-pass pass5 --out duet/overseer/topo_runs/plate1/rerate_mat_pass5"
+  },
+  {
+   "name": "mat-system",
+   "minutes": 330,
+   "out": "duet/overseer/topo_runs/system/rerate_mat",
+   "cmd": "NOX_STRENGTH_MEASURE=vm:1.54 NOX_STRENGTH_ELEMENT=im python3 duet/gh_runs/rerate_part.py --system --out duet/overseer/topo_runs/system/rerate_mat"
+  }
+ ]
+}
