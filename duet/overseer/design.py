@@ -689,7 +689,10 @@ def _topo_v5(D, p):
         D.node(f"KM{s}", [km_x(p), sy * 16.0, zc0 + p.get("KZ", 3.0)], "core", body="carrier")
         if p.get("KRB_TO") == "KB":           # KB (L2 mount): a hub out on KR's lug for the tie down to B3 alone, wide enough that
             q_ = D.nodes[f"K{'L' if p.get('KR_SEP') else 'R'}{s}"]["p"]   # the tie passes beside the cartridge (KR itself stays in, its tie up to RB 12 off the band)
-            D.node(f"KB{s}", [q_[0] + p.get("KB_DX", 0.0), sy * p["KB_Y"], q_[2]], "core", body="carrier")
+            if p.get("KB_SEP"):               # KB_SEP (5 Dec, the carrier's system pass): KB off the carrier, its own printed lug
+                D.node(f"KB{s}", [q_[0] + p.get("KB_DX", 0.0), sy * p["KB_Y"], q_[2]], "brace")   # node on carbon into the core
+            else:
+                D.node(f"KB{s}", [q_[0] + p.get("KB_DX", 0.0), sy * p["KB_Y"], q_[2]], "core", body="carrier")
     if p.get("KC_TO", "CKB") != "none":
         D.node("KC", [kc_x(p), 0.0, zc0 + p.get("KZ", 3.0)], "core", body="carrier")
     # head
