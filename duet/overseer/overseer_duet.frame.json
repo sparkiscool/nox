@@ -222,12 +222,12 @@
    -74.0
   ],
   [
-   -99.95,
+   -101.45,
    22.0,
    -55.0
   ],
   [
-   -138.95,
+   -140.45,
    48.0,
    -55.0
   ],
@@ -237,17 +237,17 @@
    -55.0
   ],
   [
-   -138.95,
+   -140.45,
    64.0,
    -55.0
   ],
   [
-   -99.95,
+   -101.45,
    -22.0,
    -55.0
   ],
   [
-   -138.95,
+   -140.45,
    -48.0,
    -55.0
   ],
@@ -257,7 +257,7 @@
    -55.0
   ],
   [
-   -138.95,
+   -140.45,
    -64.0,
    -55.0
   ],
@@ -285,6 +285,16 @@
    360.0,
    0.0,
    -34.0
+  ],
+  [
+   285.75,
+   120.25,
+   -77.5
+  ],
+  [
+   285.75,
+   -120.25,
+   -77.5
   ],
   [
    211.5,
@@ -327,12 +337,12 @@
    -121.0
   ],
   [
-   -110.95,
+   -112.45,
    0.0,
    -104.0
   ],
   [
-   -110.95,
+   -112.45,
    0.0,
    -104.0
   ]
@@ -395,6 +405,8 @@
   "HU-",
   "HL-",
   "NA",
+  "S0",
+  "S6",
   "XB0",
   "XB1",
   "XB2",
@@ -463,6 +475,8 @@
   "head",
   "head",
   "head",
+  "cage",
+  "cage",
   "cage",
   "tip",
   "tip",
@@ -644,6 +658,18 @@
    "material": "pctg",
    "strength_MPa": 35.9
   },
+  "rod3x": {
+   "E": 120000.0,
+   "G": 46153.84615384615,
+   "A": 5.301437602932776,
+   "I": 3.727573314562108,
+   "J": 7.455146629124216,
+   "g_per_mm": 0.008482300164692442,
+   "d_out": 3.0,
+   "d_in": 1.5,
+   "material": "carbon tube",
+   "strength_MPa": 1000.0
+  },
   "tube64L": {
    "E": 120000.0,
    "G": 46153.84615384615,
@@ -715,6 +741,18 @@
    "d_in": 1.5,
    "material": "carbon tube",
    "strength_MPa": 1000.0
+  },
+  "rod3xL": {
+   "E": 120000.0,
+   "G": 46153.84615384615,
+   "A": 5.301437602932776,
+   "I": 3.727573314562108,
+   "J": 7.455146629124216,
+   "g_per_mm": 0.008482300164692442,
+   "d_out": 3.0,
+   "d_in": 1.5,
+   "material": "carbon tube",
+   "strength_MPa": 1000.0
   }
  },
  "members": [
@@ -729,8 +767,8 @@
     "bore_mm": 3.2,
     "wall_mm": 3.0,
     "printed_body": "T0",
-    "material": "pctg",
-    "bearing_MPa": 40.0
+    "material": "pctg_cf",
+    "bearing_MPa": 65.7
    },
    "socket_j": {
     "depth_mm": 13.5,
@@ -760,8 +798,8 @@
     "bore_mm": 3.2,
     "wall_mm": 2.0,
     "printed_body": "T2",
-    "material": "pctg",
-    "bearing_MPa": 40.0
+    "material": "pctg_cf",
+    "bearing_MPa": 65.7
    }
   },
   {
@@ -775,16 +813,16 @@
     "bore_mm": 3.2,
     "wall_mm": 2.0,
     "printed_body": "T2",
-    "material": "pctg",
-    "bearing_MPa": 40.0
+    "material": "pctg_cf",
+    "bearing_MPa": 65.7
    },
    "socket_j": {
     "depth_mm": 15.0,
     "bore_mm": 3.2,
     "wall_mm": 2.0,
     "printed_body": "T3",
-    "material": "pctg",
-    "bearing_MPa": 40.0
+    "material": "pctg_cf",
+    "bearing_MPa": 65.7
    }
   },
   {
@@ -798,16 +836,16 @@
     "bore_mm": 3.2,
     "wall_mm": 2.0,
     "printed_body": "T3",
-    "material": "pctg",
-    "bearing_MPa": 40.0
+    "material": "pctg_cf",
+    "bearing_MPa": 65.7
    },
    "socket_j": {
     "depth_mm": 9.0,
     "bore_mm": 3.2,
     "wall_mm": 2.0,
     "printed_body": "RB",
-    "material": "pctg",
-    "bearing_MPa": 40.0
+    "material": "pctg_cf",
+    "bearing_MPa": 65.7
    }
   },
   {
@@ -821,16 +859,16 @@
     "bore_mm": 3.2,
     "wall_mm": 2.0,
     "printed_body": "RB",
-    "material": "pctg",
-    "bearing_MPa": 40.0
+    "material": "pctg_cf",
+    "bearing_MPa": 65.7
    },
    "socket_j": {
     "depth_mm": 9.0,
     "bore_mm": 3.2,
     "wall_mm": 2.0,
     "printed_body": "T4",
-    "material": "pctg",
-    "bearing_MPa": 40.0
+    "material": "pctg_cf",
+    "bearing_MPa": 65.7
    }
   },
   {
@@ -844,16 +882,16 @@
     "bore_mm": 3.2,
     "wall_mm": 2.0,
     "printed_body": "T4",
-    "material": "pctg",
-    "bearing_MPa": 40.0
+    "material": "pctg_cf",
+    "bearing_MPa": 65.7
    },
    "socket_j": {
     "depth_mm": 15.0,
     "bore_mm": 3.2,
     "wall_mm": 2.0,
     "printed_body": "T5",
-    "material": "pctg",
-    "bearing_MPa": 40.0
+    "material": "pctg_cf",
+    "bearing_MPa": 65.7
    }
   },
   {
@@ -867,8 +905,8 @@
     "bore_mm": 3.2,
     "wall_mm": 2.0,
     "printed_body": "T5",
-    "material": "pctg",
-    "bearing_MPa": 40.0
+    "material": "pctg_cf",
+    "bearing_MPa": 65.7
    },
    "socket_j": {
     "depth_mm": 9.0,
@@ -898,8 +936,8 @@
     "bore_mm": 3.2,
     "wall_mm": 3.0,
     "printed_body": "T7",
-    "material": "pctg",
-    "bearing_MPa": 40.0
+    "material": "pctg_cf",
+    "bearing_MPa": 65.7
    }
   },
   {
@@ -913,16 +951,16 @@
     "bore_mm": 3.2,
     "wall_mm": 2.0,
     "printed_body": "RC",
-    "material": "pctg",
-    "bearing_MPa": 40.0
+    "material": "pctg_cf",
+    "bearing_MPa": 65.7
    },
    "socket_j": {
     "depth_mm": 9.0,
     "bore_mm": 3.2,
     "wall_mm": 2.0,
     "printed_body": "T0",
-    "material": "pctg",
-    "bearing_MPa": 40.0
+    "material": "pctg_cf",
+    "bearing_MPa": 65.7
    }
   },
   {
@@ -936,8 +974,8 @@
     "bore_mm": 3.2,
     "wall_mm": 2.0,
     "printed_body": "RC",
-    "material": "pctg",
-    "bearing_MPa": 40.0
+    "material": "pctg_cf",
+    "bearing_MPa": 65.7
    },
    "socket_j": {
     "depth_mm": 9.0,
@@ -959,16 +997,16 @@
     "bore_mm": 3.2,
     "wall_mm": 2.0,
     "printed_body": "RC",
-    "material": "pctg",
-    "bearing_MPa": 40.0
+    "material": "pctg_cf",
+    "bearing_MPa": 65.7
    },
    "socket_j": {
     "depth_mm": 9.0,
     "bore_mm": 3.2,
     "wall_mm": 2.0,
     "printed_body": "T2",
-    "material": "pctg",
-    "bearing_MPa": 40.0
+    "material": "pctg_cf",
+    "bearing_MPa": 65.7
    }
   },
   {
@@ -982,16 +1020,16 @@
     "bore_mm": 3.2,
     "wall_mm": 2.0,
     "printed_body": "RC",
-    "material": "pctg",
-    "bearing_MPa": 40.0
+    "material": "pctg_cf",
+    "bearing_MPa": 65.7
    },
    "socket_j": {
     "depth_mm": 9.0,
     "bore_mm": 3.2,
     "wall_mm": 2.0,
     "printed_body": "T3",
-    "material": "pctg",
-    "bearing_MPa": 40.0
+    "material": "pctg_cf",
+    "bearing_MPa": 65.7
    }
   },
   {
@@ -1005,16 +1043,16 @@
     "bore_mm": 3.2,
     "wall_mm": 2.0,
     "printed_body": "RC",
-    "material": "pctg",
-    "bearing_MPa": 40.0
+    "material": "pctg_cf",
+    "bearing_MPa": 65.7
    },
    "socket_j": {
     "depth_mm": 9.0,
     "bore_mm": 3.2,
     "wall_mm": 2.0,
     "printed_body": "T4",
-    "material": "pctg",
-    "bearing_MPa": 40.0
+    "material": "pctg_cf",
+    "bearing_MPa": 65.7
    }
   },
   {
@@ -1028,16 +1066,16 @@
     "bore_mm": 3.2,
     "wall_mm": 2.0,
     "printed_body": "RC",
-    "material": "pctg",
-    "bearing_MPa": 40.0
+    "material": "pctg_cf",
+    "bearing_MPa": 65.7
    },
    "socket_j": {
     "depth_mm": 9.0,
     "bore_mm": 3.2,
     "wall_mm": 2.0,
     "printed_body": "T5",
-    "material": "pctg",
-    "bearing_MPa": 40.0
+    "material": "pctg_cf",
+    "bearing_MPa": 65.7
    }
   },
   {
@@ -1051,8 +1089,8 @@
     "bore_mm": 3.2,
     "wall_mm": 2.0,
     "printed_body": "RC",
-    "material": "pctg",
-    "bearing_MPa": 40.0
+    "material": "pctg_cf",
+    "bearing_MPa": 65.7
    },
    "socket_j": {
     "depth_mm": 9.0,
@@ -1074,16 +1112,16 @@
     "bore_mm": 3.2,
     "wall_mm": 2.0,
     "printed_body": "RC",
-    "material": "pctg",
-    "bearing_MPa": 40.0
+    "material": "pctg_cf",
+    "bearing_MPa": 65.7
    },
    "socket_j": {
     "depth_mm": 9.0,
     "bore_mm": 3.2,
     "wall_mm": 2.0,
     "printed_body": "T7",
-    "material": "pctg",
-    "bearing_MPa": 40.0
+    "material": "pctg_cf",
+    "bearing_MPa": 65.7
    }
   },
   {
@@ -1097,39 +1135,39 @@
     "bore_mm": 3.2,
     "wall_mm": 2.0,
     "printed_body": "RC",
-    "material": "pctg",
-    "bearing_MPa": 40.0
+    "material": "pctg_cf",
+    "bearing_MPa": 65.7
    },
    "socket_j": {
     "depth_mm": 9.0,
     "bore_mm": 3.2,
     "wall_mm": 2.0,
     "printed_body": "RB",
-    "material": "pctg",
-    "bearing_MPa": 40.0
+    "material": "pctg_cf",
+    "bearing_MPa": 65.7
    }
   },
   {
    "i": 7,
    "j": 0,
-   "section": "rod3d",
+   "section": "rod3L",
    "role": "cage",
    "name": "T7-T0",
    "socket_i": {
-    "depth_mm": 9.0,
+    "depth_mm": 22.5,
     "bore_mm": 3.2,
-    "wall_mm": 2.0,
+    "wall_mm": 3.0,
     "printed_body": "T7",
-    "material": "pctg",
-    "bearing_MPa": 40.0
+    "material": "pctg_cf",
+    "bearing_MPa": 65.7
    },
    "socket_j": {
-    "depth_mm": 9.0,
+    "depth_mm": 22.5,
     "bore_mm": 3.2,
-    "wall_mm": 2.0,
+    "wall_mm": 3.0,
     "printed_body": "T0",
-    "material": "pctg",
-    "bearing_MPa": 40.0
+    "material": "pctg_cf",
+    "bearing_MPa": 65.7
    }
   },
   {
@@ -1143,8 +1181,8 @@
     "bore_mm": 3.2,
     "wall_mm": 3.0,
     "printed_body": "T0",
-    "material": "pctg",
-    "bearing_MPa": 40.0
+    "material": "pctg_cf",
+    "bearing_MPa": 65.7
    },
    "socket_j": {
     "depth_mm": 13.5,
@@ -1197,8 +1235,8 @@
     "bore_mm": 3.2,
     "wall_mm": 3.0,
     "printed_body": "B1",
-    "material": "pctg",
-    "bearing_MPa": 40.0
+    "material": "pctg_cf",
+    "bearing_MPa": 65.7
    }
   },
   {
@@ -1220,8 +1258,8 @@
     "bore_mm": 3.2,
     "wall_mm": 3.0,
     "printed_body": "B1",
-    "material": "pctg",
-    "bearing_MPa": 40.0
+    "material": "pctg_cf",
+    "bearing_MPa": 65.7
    }
   },
   {
@@ -1235,16 +1273,16 @@
     "bore_mm": 3.2,
     "wall_mm": 3.0,
     "printed_body": "B1",
-    "material": "pctg",
-    "bearing_MPa": 40.0
+    "material": "pctg_cf",
+    "bearing_MPa": 65.7
    },
    "socket_j": {
     "depth_mm": 13.5,
     "bore_mm": 3.2,
     "wall_mm": 3.0,
     "printed_body": "T2",
-    "material": "pctg",
-    "bearing_MPa": 40.0
+    "material": "pctg_cf",
+    "bearing_MPa": 65.7
    }
   },
   {
@@ -1258,8 +1296,8 @@
     "bore_mm": 3.2,
     "wall_mm": 3.0,
     "printed_body": "B1",
-    "material": "pctg",
-    "bearing_MPa": 40.0
+    "material": "pctg_cf",
+    "bearing_MPa": 65.7
    },
    "socket_j": {
     "depth_mm": 13.5,
@@ -1281,8 +1319,8 @@
     "bore_mm": 3.2,
     "wall_mm": 3.0,
     "printed_body": "T2",
-    "material": "pctg",
-    "bearing_MPa": 40.0
+    "material": "pctg_cf",
+    "bearing_MPa": 65.7
    },
    "socket_j": {
     "depth_mm": 13.5,
@@ -1312,8 +1350,8 @@
     "bore_mm": 3.2,
     "wall_mm": 3.0,
     "printed_body": "T3",
-    "material": "pctg",
-    "bearing_MPa": 40.0
+    "material": "pctg_cf",
+    "bearing_MPa": 65.7
    }
   },
   {
@@ -1350,8 +1388,8 @@
     "bore_mm": 3.2,
     "wall_mm": 3.0,
     "printed_body": "T3",
-    "material": "pctg",
-    "bearing_MPa": 40.0
+    "material": "pctg_cf",
+    "bearing_MPa": 65.7
    },
    "socket_j": {
     "depth_mm": 13.5,
@@ -1381,8 +1419,8 @@
     "bore_mm": 3.2,
     "wall_mm": 3.0,
     "printed_body": "T4",
-    "material": "pctg",
-    "bearing_MPa": 40.0
+    "material": "pctg_cf",
+    "bearing_MPa": 65.7
    }
   },
   {
@@ -1419,8 +1457,8 @@
     "bore_mm": 3.2,
     "wall_mm": 3.0,
     "printed_body": "T4",
-    "material": "pctg",
-    "bearing_MPa": 40.0
+    "material": "pctg_cf",
+    "bearing_MPa": 65.7
    },
    "socket_j": {
     "depth_mm": 13.5,
@@ -1450,8 +1488,8 @@
     "bore_mm": 3.2,
     "wall_mm": 3.0,
     "printed_body": "T5",
-    "material": "pctg",
-    "bearing_MPa": 40.0
+    "material": "pctg_cf",
+    "bearing_MPa": 65.7
    }
   },
   {
@@ -1473,8 +1511,8 @@
     "bore_mm": 3.2,
     "wall_mm": 3.0,
     "printed_body": "B5",
-    "material": "pctg",
-    "bearing_MPa": 40.0
+    "material": "pctg_cf",
+    "bearing_MPa": 65.7
    }
   },
   {
@@ -1488,16 +1526,16 @@
     "bore_mm": 3.2,
     "wall_mm": 3.0,
     "printed_body": "T5",
-    "material": "pctg",
-    "bearing_MPa": 40.0
+    "material": "pctg_cf",
+    "bearing_MPa": 65.7
    },
    "socket_j": {
     "depth_mm": 13.5,
     "bore_mm": 3.2,
     "wall_mm": 3.0,
     "printed_body": "B5",
-    "material": "pctg",
-    "bearing_MPa": 40.0
+    "material": "pctg_cf",
+    "bearing_MPa": 65.7
    }
   },
   {
@@ -1511,8 +1549,8 @@
     "bore_mm": 3.2,
     "wall_mm": 3.0,
     "printed_body": "B5",
-    "material": "pctg",
-    "bearing_MPa": 40.0
+    "material": "pctg_cf",
+    "bearing_MPa": 65.7
    },
    "socket_j": {
     "depth_mm": 22.5,
@@ -1534,8 +1572,8 @@
     "bore_mm": 3.2,
     "wall_mm": 3.0,
     "printed_body": "B5",
-    "material": "pctg",
-    "bearing_MPa": 40.0
+    "material": "pctg_cf",
+    "bearing_MPa": 65.7
    },
    "socket_j": {
     "depth_mm": 13.5,
@@ -1588,18 +1626,18 @@
     "bore_mm": 3.2,
     "wall_mm": 3.0,
     "printed_body": "T7",
-    "material": "pctg",
-    "bearing_MPa": 40.0
+    "material": "pctg_cf",
+    "bearing_MPa": 65.7
    }
   },
   {
    "i": 14,
    "j": 15,
-   "section": "rod3L",
+   "section": "rod3xL",
    "role": "cage",
    "name": "B6-B7",
    "socket_i": {
-    "depth_mm": 22.5,
+    "depth_mm": 30.0,
     "bore_mm": 3.2,
     "wall_mm": 3.0,
     "printed_body": "B6",
@@ -1607,7 +1645,7 @@
     "bearing_MPa": 40.0
    },
    "socket_j": {
-    "depth_mm": 22.5,
+    "depth_mm": 30.0,
     "bore_mm": 3.2,
     "wall_mm": 3.0,
     "printed_body": "B7",
@@ -1618,11 +1656,11 @@
   {
    "i": 15,
    "j": 8,
-   "section": "rod3L",
+   "section": "rod3xL",
    "role": "cage",
    "name": "B7-B0",
    "socket_i": {
-    "depth_mm": 22.5,
+    "depth_mm": 30.0,
     "bore_mm": 3.2,
     "wall_mm": 3.0,
     "printed_body": "B7",
@@ -1630,7 +1668,7 @@
     "bearing_MPa": 40.0
    },
    "socket_j": {
-    "depth_mm": 22.5,
+    "depth_mm": 30.0,
     "bore_mm": 3.2,
     "wall_mm": 3.0,
     "printed_body": "B0",
@@ -1680,8 +1718,8 @@
     "bore_mm": 3.2,
     "wall_mm": 3.0,
     "printed_body": "B1",
-    "material": "pctg",
-    "bearing_MPa": 40.0
+    "material": "pctg_cf",
+    "bearing_MPa": 65.7
    }
   },
   {
@@ -1749,8 +1787,8 @@
     "bore_mm": 3.2,
     "wall_mm": 3.0,
     "printed_body": "B5",
-    "material": "pctg",
-    "bearing_MPa": 40.0
+    "material": "pctg_cf",
+    "bearing_MPa": 65.7
    }
   },
   {
@@ -1795,8 +1833,8 @@
     "bore_mm": 3.2,
     "wall_mm": 2.0,
     "printed_body": "T3",
-    "material": "pctg",
-    "bearing_MPa": 40.0
+    "material": "pctg_cf",
+    "bearing_MPa": 65.7
    }
   },
   {
@@ -1818,8 +1856,8 @@
     "bore_mm": 3.2,
     "wall_mm": 2.0,
     "printed_body": "T4",
-    "material": "pctg",
-    "bearing_MPa": 40.0
+    "material": "pctg_cf",
+    "bearing_MPa": 65.7
    }
   },
   {
@@ -1864,8 +1902,8 @@
     "bore_mm": 3.2,
     "wall_mm": 2.0,
     "printed_body": "RB",
-    "material": "pctg",
-    "bearing_MPa": 40.0
+    "material": "pctg_cf",
+    "bearing_MPa": 65.7
    }
   },
   {
@@ -1917,20 +1955,20 @@
   {
    "i": 21,
    "j": 37,
-   "section": "rod3L",
+   "section": "tube64tL",
    "role": "arm",
    "name": "P0-CQF+",
    "socket_i": {
-    "depth_mm": 22.5,
-    "bore_mm": 3.2,
+    "depth_mm": 18.0,
+    "bore_mm": 6.2,
     "wall_mm": 3.0,
     "printed_body": "P0",
     "material": "pctg",
     "bearing_MPa": 40.0
    },
    "socket_j": {
-    "depth_mm": 22.5,
-    "bore_mm": 3.2,
+    "depth_mm": 18.0,
+    "bore_mm": 6.2,
     "wall_mm": 3.0,
     "printed_body": "core",
     "material": "pctg",
@@ -2124,20 +2162,20 @@
   {
    "i": 24,
    "j": 43,
-   "section": "rod3L",
+   "section": "tube64tL",
    "role": "arm",
    "name": "P3-CQF-",
    "socket_i": {
-    "depth_mm": 22.5,
-    "bore_mm": 3.2,
+    "depth_mm": 18.0,
+    "bore_mm": 6.2,
     "wall_mm": 3.0,
     "printed_body": "P3",
     "material": "pctg",
     "bearing_MPa": 40.0
    },
    "socket_j": {
-    "depth_mm": 22.5,
-    "bore_mm": 3.2,
+    "depth_mm": 18.0,
+    "bore_mm": 6.2,
     "wall_mm": 3.0,
     "printed_body": "core",
     "material": "pctg",
@@ -2155,8 +2193,8 @@
     "bore_mm": 6.2,
     "wall_mm": 3.0,
     "printed_body": "RC",
-    "material": "pctg",
-    "bearing_MPa": 40.0
+    "material": "pctg_cf",
+    "bearing_MPa": 65.7
    },
    "socket_j": {
     "depth_mm": 18.0,
@@ -2178,8 +2216,8 @@
     "bore_mm": 6.2,
     "wall_mm": 3.0,
     "printed_body": "RC",
-    "material": "pctg",
-    "bearing_MPa": 40.0
+    "material": "pctg_cf",
+    "bearing_MPa": 65.7
    },
    "socket_j": {
     "depth_mm": 18.0,
@@ -2201,8 +2239,8 @@
     "bore_mm": 6.2,
     "wall_mm": 3.0,
     "printed_body": "B1",
-    "material": "pctg",
-    "bearing_MPa": 40.0
+    "material": "pctg_cf",
+    "bearing_MPa": 65.7
    },
    "socket_j": {
     "depth_mm": 18.0,
@@ -2224,8 +2262,8 @@
     "bore_mm": 6.2,
     "wall_mm": 3.0,
     "printed_body": "B5",
-    "material": "pctg",
-    "bearing_MPa": 40.0
+    "material": "pctg_cf",
+    "bearing_MPa": 65.7
    },
    "socket_j": {
     "depth_mm": 18.0,
@@ -2439,8 +2477,8 @@
     "bore_mm": 6.2,
     "wall_mm": 2.0,
     "printed_body": "RC",
-    "material": "pctg",
-    "bearing_MPa": 40.0
+    "material": "pctg_cf",
+    "bearing_MPa": 65.7
    }
   },
   {
@@ -2531,8 +2569,8 @@
     "bore_mm": 6.2,
     "wall_mm": 2.0,
     "printed_body": "RC",
-    "material": "pctg",
-    "bearing_MPa": 40.0
+    "material": "pctg_cf",
+    "bearing_MPa": 65.7
    }
   },
   {
@@ -2623,8 +2661,8 @@
     "bore_mm": 3.2,
     "wall_mm": 2.0,
     "printed_body": "T0",
-    "material": "pctg",
-    "bearing_MPa": 40.0
+    "material": "pctg_cf",
+    "bearing_MPa": 65.7
    }
   },
   {
@@ -2646,54 +2684,8 @@
     "bore_mm": 3.2,
     "wall_mm": 2.0,
     "printed_body": "T7",
-    "material": "pctg",
-    "bearing_MPa": 40.0
-   }
-  },
-  {
-   "i": 56,
-   "j": 8,
-   "section": "rod3d",
-   "role": "cage",
-   "name": "NA-B0",
-   "socket_i": {
-    "depth_mm": 9.0,
-    "bore_mm": 3.2,
-    "wall_mm": 2.0,
-    "printed_body": "NA",
-    "material": "pctg",
-    "bearing_MPa": 40.0
-   },
-   "socket_j": {
-    "depth_mm": 9.0,
-    "bore_mm": 3.2,
-    "wall_mm": 2.0,
-    "printed_body": "B0",
-    "material": "pctg",
-    "bearing_MPa": 40.0
-   }
-  },
-  {
-   "i": 56,
-   "j": 14,
-   "section": "rod3d",
-   "role": "cage",
-   "name": "NA-B6",
-   "socket_i": {
-    "depth_mm": 9.0,
-    "bore_mm": 3.2,
-    "wall_mm": 2.0,
-    "printed_body": "NA",
-    "material": "pctg",
-    "bearing_MPa": 40.0
-   },
-   "socket_j": {
-    "depth_mm": 9.0,
-    "bore_mm": 3.2,
-    "wall_mm": 2.0,
-    "printed_body": "B6",
-    "material": "pctg",
-    "bearing_MPa": 40.0
+    "material": "pctg_cf",
+    "bearing_MPa": 65.7
    }
   },
   {
@@ -2807,6 +2799,190 @@
     "bore_mm": 6.2,
     "wall_mm": 2.0,
     "printed_body": "P3",
+    "material": "pctg",
+    "bearing_MPa": 40.0
+   }
+  },
+  {
+   "i": 56,
+   "j": 57,
+   "section": "rod3d",
+   "role": "cage",
+   "name": "NA-S0",
+   "socket_i": {
+    "depth_mm": 9.0,
+    "bore_mm": 3.2,
+    "wall_mm": 2.0,
+    "printed_body": "NA",
+    "material": "pctg",
+    "bearing_MPa": 40.0
+   },
+   "socket_j": {
+    "depth_mm": 22.5,
+    "bore_mm": 3.2,
+    "wall_mm": 3.0,
+    "printed_body": "S0",
+    "material": "pctg",
+    "bearing_MPa": 40.0
+   }
+  },
+  {
+   "i": 57,
+   "j": 8,
+   "section": "rod3dL",
+   "role": "cage",
+   "name": "S0-B0",
+   "socket_i": {
+    "depth_mm": 22.5,
+    "bore_mm": 3.2,
+    "wall_mm": 3.0,
+    "printed_body": "S0",
+    "material": "pctg",
+    "bearing_MPa": 40.0
+   },
+   "socket_j": {
+    "depth_mm": 13.5,
+    "bore_mm": 3.2,
+    "wall_mm": 3.0,
+    "printed_body": "B0",
+    "material": "pctg",
+    "bearing_MPa": 40.0
+   }
+  },
+  {
+   "i": 57,
+   "j": 0,
+   "section": "rod3d",
+   "role": "cage",
+   "name": "S0-T0",
+   "socket_i": {
+    "depth_mm": 9.0,
+    "bore_mm": 3.2,
+    "wall_mm": 2.0,
+    "printed_body": "S0",
+    "material": "pctg",
+    "bearing_MPa": 40.0
+   },
+   "socket_j": {
+    "depth_mm": 9.0,
+    "bore_mm": 3.2,
+    "wall_mm": 2.0,
+    "printed_body": "T0",
+    "material": "pctg_cf",
+    "bearing_MPa": 65.7
+   }
+  },
+  {
+   "i": 57,
+   "j": 15,
+   "section": "rod3dL",
+   "role": "cage",
+   "name": "S0-B7",
+   "socket_i": {
+    "depth_mm": 13.5,
+    "bore_mm": 3.2,
+    "wall_mm": 3.0,
+    "printed_body": "S0",
+    "material": "pctg",
+    "bearing_MPa": 40.0
+   },
+   "socket_j": {
+    "depth_mm": 13.5,
+    "bore_mm": 3.2,
+    "wall_mm": 3.0,
+    "printed_body": "B7",
+    "material": "pctg",
+    "bearing_MPa": 40.0
+   }
+  },
+  {
+   "i": 56,
+   "j": 58,
+   "section": "rod3d",
+   "role": "cage",
+   "name": "NA-S6",
+   "socket_i": {
+    "depth_mm": 9.0,
+    "bore_mm": 3.2,
+    "wall_mm": 2.0,
+    "printed_body": "NA",
+    "material": "pctg",
+    "bearing_MPa": 40.0
+   },
+   "socket_j": {
+    "depth_mm": 22.5,
+    "bore_mm": 3.2,
+    "wall_mm": 3.0,
+    "printed_body": "S6",
+    "material": "pctg",
+    "bearing_MPa": 40.0
+   }
+  },
+  {
+   "i": 58,
+   "j": 14,
+   "section": "rod3dL",
+   "role": "cage",
+   "name": "S6-B6",
+   "socket_i": {
+    "depth_mm": 22.5,
+    "bore_mm": 3.2,
+    "wall_mm": 3.0,
+    "printed_body": "S6",
+    "material": "pctg",
+    "bearing_MPa": 40.0
+   },
+   "socket_j": {
+    "depth_mm": 13.5,
+    "bore_mm": 3.2,
+    "wall_mm": 3.0,
+    "printed_body": "B6",
+    "material": "pctg",
+    "bearing_MPa": 40.0
+   }
+  },
+  {
+   "i": 58,
+   "j": 7,
+   "section": "rod3d",
+   "role": "cage",
+   "name": "S6-T7",
+   "socket_i": {
+    "depth_mm": 9.0,
+    "bore_mm": 3.2,
+    "wall_mm": 2.0,
+    "printed_body": "S6",
+    "material": "pctg",
+    "bearing_MPa": 40.0
+   },
+   "socket_j": {
+    "depth_mm": 9.0,
+    "bore_mm": 3.2,
+    "wall_mm": 2.0,
+    "printed_body": "T7",
+    "material": "pctg_cf",
+    "bearing_MPa": 65.7
+   }
+  },
+  {
+   "i": 58,
+   "j": 15,
+   "section": "rod3dL",
+   "role": "cage",
+   "name": "S6-B7",
+   "socket_i": {
+    "depth_mm": 13.5,
+    "bore_mm": 3.2,
+    "wall_mm": 3.0,
+    "printed_body": "S6",
+    "material": "pctg",
+    "bearing_MPa": 40.0
+   },
+   "socket_j": {
+    "depth_mm": 13.5,
+    "bore_mm": 3.2,
+    "wall_mm": 3.0,
+    "printed_body": "B7",
     "material": "pctg",
     "bearing_MPa": 40.0
    }
@@ -2952,8 +3128,8 @@
  ],
  "springs": [
   {
-   "i": 66,
-   "j": 65,
+   "i": 68,
+   "j": 67,
    "role": "seat",
    "isotropic": true,
    "k_axial": 100000.0,
@@ -2967,7 +3143,7 @@
   },
   {
    "i": 8,
-   "j": 57,
+   "j": 59,
    "role": "bumper",
    "isotropic": true,
    "curve": [
@@ -3035,7 +3211,7 @@
   },
   {
    "i": 9,
-   "j": 58,
+   "j": 60,
    "role": "bumper",
    "isotropic": true,
    "curve": [
@@ -3103,7 +3279,7 @@
   },
   {
    "i": 10,
-   "j": 59,
+   "j": 61,
    "role": "bumper",
    "isotropic": true,
    "curve": [
@@ -3171,7 +3347,7 @@
   },
   {
    "i": 11,
-   "j": 60,
+   "j": 62,
    "role": "bumper",
    "isotropic": true,
    "curve": [
@@ -3239,7 +3415,7 @@
   },
   {
    "i": 12,
-   "j": 61,
+   "j": 63,
    "role": "bumper",
    "isotropic": true,
    "curve": [
@@ -3307,7 +3483,7 @@
   },
   {
    "i": 13,
-   "j": 62,
+   "j": 64,
    "role": "bumper",
    "isotropic": true,
    "curve": [
@@ -3375,7 +3551,7 @@
   },
   {
    "i": 14,
-   "j": 63,
+   "j": 65,
    "role": "bumper",
    "isotropic": true,
    "curve": [
@@ -3443,7 +3619,7 @@
   },
   {
    "i": 15,
-   "j": 64,
+   "j": 66,
    "role": "bumper",
    "isotropic": true,
    "curve": [
@@ -3533,16 +3709,16 @@
   },
   {
    "name": "core",
-   "mass_g": 415.32,
+   "mass_g": 418.23,
    "cg": [
-    2.493883029952807,
-    1.4167061542906672,
-    -50.76097105846095
+    3.352408961576166,
+    1.4051486024436315,
+    -50.9580704397102
    ],
    "I_gmm2": [
-    318203.0,
-    711813.0,
-    719396.0
+    321081.0,
+    721591.0,
+    730016.0
    ],
    "nodes": [
     25,
@@ -3568,16 +3744,16 @@
   },
   {
    "name": "carrier",
-   "mass_g": 118.23,
+   "mass_g": 118.46,
    "cg": [
-    -135.61740759536497,
-    -0.0673940624207054,
-    -64.92594434576672
+    -136.9133935505656,
+    -0.06743204457200742,
+    -64.90907985817996
    ],
    "I_gmm2": [
-    157102.0,
-    135011.0,
-    218971.0
+    156994.0,
+    137054.0,
+    220868.0
    ],
    "nodes": [
     44,
@@ -3588,14 +3764,14 @@
     49,
     50,
     51,
-    66
+    68
    ]
   },
   {
    "name": "pack",
    "mass_g": 475.0,
    "cg": [
-    -110.95,
+    -112.45,
     0.0,
     -104.0
    ],
@@ -3605,14 +3781,14 @@
     841265.0
    ],
    "nodes": [
-    65
+    67
    ]
   }
  ],
  "masses": [
   {
    "node": 0,
-   "mass_g": 9.73,
+   "mass_g": 12.69,
    "what": "cage"
   },
   {
@@ -3622,22 +3798,22 @@
   },
   {
    "node": 2,
-   "mass_g": 9.94,
+   "mass_g": 10.23,
    "what": "cage"
   },
   {
    "node": 3,
-   "mass_g": 10.8,
+   "mass_g": 11.14,
    "what": "cage"
   },
   {
    "node": 4,
-   "mass_g": 10.8,
+   "mass_g": 11.14,
    "what": "cage"
   },
   {
    "node": 5,
-   "mass_g": 9.94,
+   "mass_g": 10.23,
    "what": "cage"
   },
   {
@@ -3647,17 +3823,17 @@
   },
   {
    "node": 7,
-   "mass_g": 9.73,
+   "mass_g": 12.69,
    "what": "cage"
   },
   {
    "node": 8,
-   "mass_g": 24.61,
+   "mass_g": 25.64,
    "what": "cage"
   },
   {
    "node": 9,
-   "mass_g": 20.74,
+   "mass_g": 21.54,
    "what": "cage"
   },
   {
@@ -3667,7 +3843,7 @@
   },
   {
    "node": 11,
-   "mass_g": 24.69,
+   "mass_g": 24.65,
    "what": "cage"
   },
   {
@@ -3677,27 +3853,27 @@
   },
   {
    "node": 13,
-   "mass_g": 20.74,
+   "mass_g": 21.54,
    "what": "cage"
   },
   {
    "node": 14,
-   "mass_g": 24.61,
+   "mass_g": 25.64,
    "what": "cage"
   },
   {
    "node": 15,
-   "mass_g": 26.52,
+   "mass_g": 30.9,
    "what": "cage"
   },
   {
    "node": 16,
-   "mass_g": 37.97,
+   "mass_g": 39.11,
    "what": "cage"
   },
   {
    "node": 17,
-   "mass_g": 5.27,
+   "mass_g": 5.42,
    "what": "cage"
   },
   {
@@ -3712,12 +3888,12 @@
   },
   {
    "node": 20,
-   "mass_g": 50.51,
+   "mass_g": 50.47,
    "what": "cage"
   },
   {
    "node": 21,
-   "mass_g": 127.09,
+   "mass_g": 128.88,
    "what": "pod"
   },
   {
@@ -3732,23 +3908,23 @@
   },
   {
    "node": 24,
-   "mass_g": 127.09,
+   "mass_g": 128.88,
    "what": "pod"
   },
   {
    "node": 56,
-   "mass_g": 10.01,
+   "mass_g": 8.82,
    "what": "cage"
   },
   {
    "node": 57,
-   "mass_g": 6.9,
-   "what": "tip"
+   "mass_g": 8.07,
+   "what": "cage"
   },
   {
    "node": 58,
-   "mass_g": 6.9,
-   "what": "tip"
+   "mass_g": 8.07,
+   "what": "cage"
   },
   {
    "node": 59,
@@ -3779,6 +3955,16 @@
    "node": 64,
    "mass_g": 6.9,
    "what": "tip"
+  },
+  {
+   "node": 65,
+   "mass_g": 6.9,
+   "what": "tip"
+  },
+  {
+   "node": 66,
+   "mass_g": 6.9,
+   "what": "tip"
   }
  ],
  "contact_nodes": [
@@ -3803,7 +3989,9 @@
   61,
   62,
   63,
-  64
+  64,
+  65,
+  66
  ],
  "capacities": {
   "socket_shear_MPa": 10.0,
@@ -3811,14 +3999,14 @@
   "node_MPa": 40.0
  },
  "landing_nodes": [
-  57,
-  58,
   59,
   60,
   61,
   62,
   63,
-  64
+  64,
+  65,
+  66
  ],
  "protected": [
   {
@@ -3965,6 +4153,16 @@
  ],
  "note": "Overseer Duet: one carbon space frame (6 x 4 tubes, 3 mm rods), TPU crushers on every hull node, floating pack",
  "contact_reach": [
+  [
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   0.0
+  ],
   [
    0.0,
    0.0,
