@@ -1,0 +1,60 @@
+{
+ "part": "B1",
+ "name": "node B1",
+ "pas": "rq_full26_Bx.p_B1_zp",
+ "tag": "a900h100p14",
+ "gen_scale": 9.0,
+ "smoke": false,
+ "h": 1.0,
+ "backend": "direct",
+ "caps": {
+  "min_stage": 3,
+  "max_stage": 5,
+  "hold_stage": 6
+ },
+ "time_limit_s": 17268.0,
+ "gen_cm3": 12.6,
+ "setup_hash": "0d89f45a3237",
+ "fmm_path": "skfmm",
+ "factor": "pardiso",
+ "print_down_drone": [
+  0.0,
+  0.0,
+  1.0
+ ],
+ "status": null,
+ "fail": null,
+ "engine_solid_ok": true,
+ "mass_drawn_g": 13.96,
+ "mass_engine_g": 27.81,
+ "worst_topo": 0.58,
+ "worst_topo_case": "landing tilt30 az135 on XB2 [x2, limit 0.5]",
+ "worst_drawn": 2.272,
+ "worst_drawn_case": "handling 50 N at the middle of T1-B1 along its +z [x1, limit 1]",
+ "total_s": 1540,
+ "peak_gb": 5.760912,
+ "peak_rss_gb": 3.55,
+ "iterations": 0,
+ "layout_stop": "max_stage",
+ "layout_s": 1318,
+ "hurried": false,
+ "gate": {
+  "gate": {
+   "ok": true,
+   "line": "/home/runner/work/nox/nox/duet/overseer/topo_runs/B1/rq_full26_Bx.p_B1_zp_a900h100p14/B1.stl PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [16903.0], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 0, 'ok': True}"
+  },
+  "wall2": {
+   "ok": true,
+   "line": "/home/runner/work/nox/nox/duet/overseer/topo_runs/B1/rq_full26_Bx.p_B1_zp_a900h100p14/B1.stl PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [15999.2], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 1, 'ok': True}"
+  }
+ },
+ "print_extent_mm": [
+  53.7,
+  44.1,
+  38.6
+ ],
+ "mass_topo_g": 27.81,
+ "accepted": true,
+ "max_worst": 1.0,
+ "rule": "requirement: worst <= 1.0 on the x 1 / limit loads (the fine-grid rate, topo_rate.py, is the final word)"
+}
