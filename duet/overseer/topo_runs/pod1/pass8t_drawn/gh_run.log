@@ -1,0 +1,20 @@
+== attempt 1 (prev none) 2026-12-06T01:10:00Z
+$ NOX_STRENGTH_MEASURE=vm:1.54 NOX_STRENGTH_ELEMENT=im /opt/hostedtoolcache/Python/3.13.18/x64/bin/python3 -u duet/overseer/topo_rate.py pod1 --pass pass8t --h 1.0 --tag pass8t_drawn --mem-gb 12 --copy-to /home/runner/work/nox/nox/duet/overseer/topo_runs/pod1/pass8t_drawn/rate.json
+pod1: grid (64, 72, 48) h 1.0 = 221,184 cells; design 5,623 (5.6 cm3), drawn 11,817, void 203,744
+  support default: 598 cells, 1649 nodes
+strength: worst index 1.23 in 'landing tilt30 az0 on XB7 [x2, limit 0.5]' at [136.4, 120.0, -60.5] (vm:1.54, im)
+RATE pod1 pass8t_drawn h 1.0: worst reading 1.228 (FAIL) in landing tilt30 az0 on XB7 [x2, limit 0.5]; landing as-built 0.614 (limit 0.5); hit as-built 0.132 (limit 1); handling as-built 0.641 (limit 1); max as-built 0.083 (limit 0.5); loads and supports out; 18.7 s, 1.25 GB
+
+$ python3 nox/solid_check.py /home/runner/work/nox/nox/duet/overseer/topo_runs/pod1/pass8t_drawn/pod1_drawn_print.stl
+/home/runner/work/nox/nox/duet/overseer/topo_runs/pod1/pass8t_drawn/pod1_drawn_print.stl PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [9661.3], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 0, 'ok': True}
+
+$ python3 nox/solid_check.py /home/runner/work/nox/nox/duet/overseer/topo_runs/pod1/pass8t_drawn/pod1_drawn_print.stl --erode 1.0
+/home/runner/work/nox/nox/duet/overseer/topo_runs/pod1/pass8t_drawn/pod1_drawn_print.stl PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [8479.1], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 1, 'ok': True}
+
+$ python3 nox/solid_check.py /home/runner/work/nox/nox/duet/overseer/topo_runs/pod1/pass8t_drawn/pod1_drawn_print_mirror.stl
+/home/runner/work/nox/nox/duet/overseer/topo_runs/pod1/pass8t_drawn/pod1_drawn_print_mirror.stl PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [9650.6], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 0, 'ok': True}
+
+$ python3 nox/solid_check.py /home/runner/work/nox/nox/duet/overseer/topo_runs/pod1/pass8t_drawn/pod1_drawn_print_mirror.stl --erode 1.0
+/home/runner/work/nox/nox/duet/overseer/topo_runs/pod1/pass8t_drawn/pod1_drawn_print_mirror.stl PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [8473.4], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 2, 'ok': True}
+
+ARM_TUBE {"part": "pod1", "tag": "drawn", "rate": 1.228, "passed": false, "gate": true, "s": 72}

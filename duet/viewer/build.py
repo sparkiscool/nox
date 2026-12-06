@@ -340,10 +340,43 @@ def grown_overlay(man):
     return man
 
 
+# the Overseer V2's feet (Spark 6 Dec: "I think the current tpu feet seems too stiff"; "get a few options ready for printing"):
+# the soft-feet pick's print files (duet/overseer/tpu2_soft_print.py, TPU_V2.md section 10) drawn on the bottom nodes and in the
+# bumpers panel; the assembly itself is not changed. Missing: the drawn feet as the assembly has them.
+FEET_VIEW = os.path.join(REPO, "duet/overseer/print/tpu_soft/viewer_feet.json")
+
+
+def feet_view():
+    try:
+        return json.load(open(FEET_VIEW)) if os.path.exists(FEET_VIEW) else None
+    except Exception:  # noqa: BLE001
+        return None
+
+
+def feet_overlay(man):
+    """the Overseer V2's bottom domes drawn as the soft-feet pick's print file, placed on each node (viewer_feet.json: the print
+    frame into the drawn dome's frame, then the row's own pose, so a mirrored node stays mirrored)"""
+    J = feet_view()
+    if not J: return man
+    n = 0
+    for r in man.get("parts", []):
+        nm = str(r.get("name", ""))
+        if not nm.startswith("dome B"): continue
+        e = (J.get("nodes") or {}).get(nm.split()[1])
+        if not e or not os.path.exists(os.path.join(REPO, e["file"])): continue
+        r["mesh"] = e["file"]; r["pose"] = (pose_matrix(r.get("pose")) @ np.asarray(e["T"], float)).tolist()
+        r["mass_g"] = e["mass_g_E"]; r["material"] = "tpu"; r["note"] = J.get("note", r.get("note", ""))
+        n += 1
+    man["_feet"] = {"pick": J.get("pick"), "label": J.get("label"), "n": n}
+    log(f"  feet: Overseer V2 bottom domes drawn as the soft-feet pick {J.get('pick')} ({n} nodes)")
+    return man
+
+
 def export_version(drone, version, manifest_path, budget, jobs, use_cache):
     man = json.load(open(manifest_path))
     if drone["key"] == "overseer" and version == "duet":
         man = grown_overlay(man)
+        man = feet_overlay(man)
     bases = [os.path.dirname(manifest_path), NOXEN if manifest_path.startswith(NOXEN) else REPO, REPO, os.getcwd()]
     parts = man.get("parts", [])
     rows, undrawn = [], []
@@ -1988,6 +2021,12 @@ def bumper_set(key):
     out = {"R": R}
     pl = (R["parts"].get("plate") or {}).get("file")
     pl = os.path.join(REPO, pl) if pl else None
+    fv = feet_view() if key == "overseer" else None
+    if fv and fv.get("ring"):                              # the soft-feet pick's foot (FEET_VIEW) in place of OS1's
+        fr = fv["ring"]
+        R = dict(R, parts=dict(R["parts"], foot=dict(spec=fr["spec"], file=fr["file"], modifier=fr.get("modifier"),
+                                                     **{k: v for k, v in fr.items() if k.endswith(("_E", "_C", "_M", "_F"))})))
+        out = {"R": R, "feet_pick": fv.get("pick"), "feet_label": fv.get("label")}
     for ring in ("foot", "top"):
         p = R["parts"].get(ring) or {}
         sp = p.get("spec") or {}
@@ -2225,6 +2264,10 @@ def bumper_info(drone, man, L, files, bs):
     if key == "scout":
         lede = [f"Scout S2: a flat hex-core dome under each of the {nf} bottom nodes and a hex column on each of the {nt} "
                 "top corners, one M3 each. One print file a ring."]
+    elif bs.get("feet_pick"):
+        lede = [f"Overseer V2: the soft feet {bs['feet_pick']} ({bs['feet_label']}), a hex column under each of the {nf} bottom "
+                "nodes on a captured PCTG plate and two M3"
+                + (f", and a hex column on each of the {nt} top nodes." if nt else "; the top ring is bare.")]
     else:
         lede = [f"Overseer OS1: a dual-rate hex column under each of the {nf} bottom nodes and a hex column on each of the "
                 f"{nt} top nodes, each on a captured PCTG plate and two M3. One print file a ring."]

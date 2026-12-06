@@ -1,0 +1,71 @@
+{
+ "runs": [
+  {
+   "name": "tpu-soft-a",
+   "minutes": 240,
+   "out": "duet/results/tpu2/gh/soft-a",
+   "cmd": "TPU2_SAVE=$OUT python3 duet/overseer/tpu2_soft.py gh 3 Y01 S01 S02"
+  },
+  {
+   "name": "tpu-soft-b",
+   "minutes": 240,
+   "out": "duet/results/tpu2/gh/soft-b",
+   "cmd": "TPU2_SAVE=$OUT python3 duet/overseer/tpu2_soft.py gh 3 S03 S04 S05"
+  },
+  {
+   "name": "tpu-soft-c",
+   "minutes": 240,
+   "out": "duet/results/tpu2/gh/soft-c",
+   "cmd": "TPU2_SAVE=$OUT python3 duet/overseer/tpu2_soft.py gh 3 S06 S07 S08"
+  },
+  {
+   "name": "tpu-soft-d",
+   "minutes": 240,
+   "out": "duet/results/tpu2/gh/soft-d",
+   "cmd": "TPU2_SAVE=$OUT python3 duet/overseer/tpu2_soft.py gh 3 S09 S10 S11"
+  },
+  {
+   "name": "tpu-soft-e",
+   "minutes": 240,
+   "out": "duet/results/tpu2/gh/soft-e",
+   "cmd": "TPU2_SAVE=$OUT python3 duet/overseer/tpu2_soft.py gh 3 S12 S13 S14"
+  },
+  {
+   "name": "tpu-soft-f",
+   "minutes": 240,
+   "out": "duet/results/tpu2/gh/soft-f",
+   "cmd": "TPU2_SAVE=$OUT python3 duet/overseer/tpu2_soft.py gh 3 S15 S16 S17"
+  },
+  {
+   "name": "tpu-soft-g",
+   "minutes": 240,
+   "out": "duet/results/tpu2/gh/soft-g",
+   "cmd": "TPU2_SAVE=$OUT python3 duet/overseer/tpu2_soft.py gh 3 S18 S19 S20"
+  },
+  {
+   "name": "tpu-soft-h",
+   "minutes": 240,
+   "out": "duet/results/tpu2/gh/soft-h",
+   "cmd": "TPU2_SAVE=$OUT python3 duet/overseer/tpu2_soft.py gh 3 S21 S22 S23"
+  },
+  {
+   "name": "tpu-soft-i",
+   "minutes": 240,
+   "out": "duet/results/tpu2/gh/soft-i",
+   "cmd": "TPU2_SAVE=$OUT python3 duet/overseer/tpu2_soft.py gh 3 S24 S25 S26"
+  },
+  {
+   "name": "tpu-soft-j",
+   "minutes": 240,
+   "out": "duet/results/tpu2/gh/soft-j",
+   "cmd": "TPU2_SAVE=$OUT python3 duet/overseer/tpu2_soft.py gh 3 S27 S28 S29"
+  },
+  {
+   "name": "tpu-soft-k",
+   "minutes": 240,
+   "out": "duet/results/tpu2/gh/soft-k",
+   "cmd": "TPU2_SAVE=$OUT python3 duet/overseer/tpu2_soft.py gh 3 S30 S31 S32"
+  }
+ ],
+ "launch": "2026-12-06 softer feet round (duet/overseer/TPU_V2.md, Softer feet (6 Dec)): Y01 and S01 to S32, each scanned at 30 cm on 33 landings, laddered, walls, skids and bounce (tpu2_soft.py soft1)"
+}

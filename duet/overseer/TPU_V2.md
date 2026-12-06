@@ -265,3 +265,164 @@ The TPU soft core mount (`duet/tests/soft_mount_field.py` forms: the core on TPU
 
 - The velcro pack strap limits every tall foot at about 51 cm on a rear 30 deg landing (F). The pack carrier is the other worker's part: a second strap bar or a stronger strap lets the feet reach their own 63.6 cm. For Spark.
 - Y06 (no stop, plateau life) is not proven: its full run left eleven cases that failed its 78.3 cm confirm drop undropped. Drop the Y01 and Y06 coupons first (print_v3 README); if the plateau foot crushes as its law says, a final that drops every failing case settles whether it replaces Y01.
+
+## 10. Softer feet (6 Dec)
+
+Spark, 6 Dec: "I think the current tpu feet seems too stiff wouldn't making those softer be better", then "I mainly just don't want
+the drone to crack at the nodes", "Yes" to a softer-feet test that picks the feet keeping the nodes furthest from cracking, and
+"And then get a few options ready for printing". The 5 Dec field ranked by the safe drop height (the height where the first
+joint or the strap reaches capacity). This round ranks by how hard the nodes work at the landings the drone makes every day.
+
+**Why Y01 may be too stiff (our own data, F: the 5 Dec screen of Y01, 30 cm).**
+- The front corner foot is already on its stop in the tilted landings: XB0 crushed 14.8 to 15.1 mm at 436 N against its 142 N
+  soft plateau (E), and B7-B0 reads 0.58 on the 20 deg tilt (az 135).
+- The side feet's 20 % (311 N plateau, E) puts the side tie's socket B1-CS+ at 0.66 on the one-foot landing on XB1.
+- The main feet use 5.3 of their 21.6 mm on the flat landing: a quarter of the stroke, so there is room to be softer there.
+
+**What makes a TPU foot protect the frame (research, brief).**
+- A pad passes its plateau force to the node while it crushes. For a given energy and stroke the lowest peak is a flat plateau
+  that just reaches densification at the design energy: the "shoulder point" of the energy absorption diagram (Gibson and Ashby,
+  [MIT 3.054 lecture 16](https://ocw.mit.edu/courses/3-054-cellular-solids-structure-properties-and-applications-spring-2015/d7902e18aed019e6af0651e84a55e703_MIT3_054S15_L16_enab_trans.pdf), P).
+  Softer than that and it densifies before the energy is gone, and the force jumps (bottoming); stiffer and it passes more force
+  than it needs to. Packaging cushion curves show the same U shape: peak deceleration against static stress falls, bottoms, then
+  rises, and C = (G + 1) h / t ties the peak to drop height over pad thickness (Sun et al. 2025, Polymers,
+  [PMC12431602](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12431602/), P).
+- Crown height is stroke: at a fixed drop the least possible plateau force falls as 1 / (usable stroke) (the same h / t, P),
+  so a taller crown lets the foot be softer without bottoming, at the cost of a longer lever on the node in a side hit or skid
+  and a higher CG (X10, crown 37, 5 Dec: the side foot governed, F).
+- Infill sets the plateau as about its square (bending-dominated cells, Gibson and Ashby; the v3 law C rho^n, E) but moves the
+  densification strain only a little (about 1 - 1.5 rho for a honeycomb, GA97 in `duet/bumpers/v3.py`): halving the infill
+  quarters the force and the energy the pad can hold, so softness costs stroke fast.
+- Pattern: a honeycomb stacked along the axis has the highest plateau per gram and a first-crush peak (1.5 x, Bustihan 2025 and
+  Beloshenko 2021 in v3's SOURCES, P); the 3D patterns (gyroid, cubic, 3D honeycomb) have no peak and a rising plateau that
+  densifies a little later (Nace 2021, Leon-Calero 2021, P): a progressive curve spends the first millimetres at a lower force.
+- Graded: TPU honeycombs graded soft over firm beat uniform ones up to densification in drop tests (Bates et al. 2019, section 3,
+  P): the soft layer takes small landings, the firm one keeps the hard ones off the heads.
+- Walls: the column model counts the outer wall and top skin as mass, not load (E); a foot with no wall loses its outer cells to
+  buckling (v3's band rule, E) and ages faster in the light (12 % a year against 5 %, section 3, E). The model cannot tell one wall
+  loop from two; the bellows (the whole foot a thin wall) is the wall-only end.
+- Densification: past about 1 - 1.5 rho the cells touch and the force climbs exponentially (v3, E); a pad can do it many times
+  (Bates 2016, P) but its life class drops to "densifying" (3e3 landings, section 3, E), and onto the screw heads to "bottomed".
+
+**The variants (33, crown 33 and honeycomb unless named; feet B2 B3 B4 B7 / front corners B0 B6 / sides B1 B5).** Columns: plateau N
+/ energy to 85 % of the stroke J (column model, E); "short" when that energy is under the foot's first share of a 30 cm one-foot
+landing (m_eff g h: m_eff 570 g at a front corner, 578 g at a side, 526 g at B2, 858 g at B3, rigid-body
+impact, F); TPU g of one main foot (E). The rim stays level (one crown a variant) and every pair is mirrored.
+
+| Id | Family | Feet / front corners / sides | Feet N / J | Corners N / J | Sides N / J | TPU g |
+|---|---|---|---|---|---|---|
+| Y01 | per node | crown 33, 15 % one rate; front corners stop under 16; sides 20 % one rate | 175 / 3.86 | 142 / 9.38 | 311 / 9.17 | 5.4 |
+| S01 | one rate | all feet 5 % | 21 / 0.46 short | 21 / 0.46 short | 21 / 0.46 short | 3.7 |
+| S02 | one rate | all feet 8 % | 51 / 1.12 short | 51 / 1.12 short | 51 / 1.12 short | 4.2 |
+| S03 | one rate | all feet 10 % | 79 / 1.73 | 79 / 1.73 | 79 / 1.73 | 4.5 |
+| S04 | one rate | all feet 12 % | 113 / 2.48 | 113 / 2.48 | 113 / 2.48 | 4.9 |
+| S05 | one rate | all feet 15 % | 175 / 3.86 | 175 / 3.86 | 175 / 3.86 | 5.4 |
+| S06 | per node | 15 / 15 / 20 % (Y01 without its stop) | 175 / 3.86 | 175 / 3.86 | 311 / 9.17 | 5.4 |
+| S07 | per node | 15 / 15 / 17 % | 175 / 3.86 | 175 / 3.86 | 225 / 5.06 | 5.4 |
+| S08 | per node | 12 / 12 / 15 % | 113 / 2.48 | 113 / 2.48 | 175 / 3.86 | 4.9 |
+| S09 | per node | 12 / 12 / 17 % | 113 / 2.48 | 113 / 2.48 | 225 / 5.06 | 4.9 |
+| S10 | per node | 10 / 12 / 15 % | 79 / 1.73 | 113 / 2.48 | 175 / 3.86 | 4.5 |
+| S11 | per node | 12 / 15 / 17 % | 113 / 2.48 | 175 / 3.86 | 225 / 5.06 | 4.9 |
+| S12 | crown | crown 37, 12 / 12 / 15 % | 115 / 3.08 | 115 / 3.08 | 179 / 4.79 | 5.4 |
+| S13 | crown | crown 37, 10 / 10 / 12 % | 80 / 2.15 | 80 / 2.15 | 115 / 3.08 | 5.1 |
+| S14 | crown | crown 41, 10 / 10 / 12 % | 81 / 2.54 | 81 / 2.54 | 116 / 3.64 | 5.6 |
+| S15 | crown | crown 41, 8 / 8 / 10 % | 52 / 1.64 | 52 / 1.64 short | 81 / 2.54 | 5.1 |
+| S16 | pattern | gyroid 14 / 14 / 18 % | 91 / 2.18 | 91 / 2.18 | 151 / 3.63 | 5.2 |
+| S17 | pattern | cubic 14 / 14 / 17 % | 95 / 2.25 | 95 / 2.25 | 140 / 3.31 | 5.2 |
+| S18 | pattern | adaptive cubic 15 / 15 / 19 % | 94 / 2.25 | 94 / 2.25 | 151 / 4.07 | 5.4 |
+| S19 | pattern | 3D honeycomb 14 / 14 / 17 % | 101 / 2.45 | 101 / 2.45 | 149 / 3.61 | 5.2 |
+| S20 | pattern | concentric 14 / 14 / 17 % | 116 / 2.67 | 116 / 2.67 | 170 / 4.05 | 5.2 |
+| S21 | pattern | grid 13 / 13 / 16 % | 116 / 2.56 | 116 / 2.56 | 176 / 3.86 | 5.0 |
+| S22 | pattern | triangles 13 / 13 / 16 % | 127 / 2.79 | 127 / 2.79 | 192 / 4.21 | 5.0 |
+| S23 | pattern | tri-hexagon 13 / 13 / 16 % | 121 / 2.66 | 121 / 2.66 | 183 / 4.01 | 5.0 |
+| S24 | pattern | cross hatch 13 / 13 / 17 % | 97 / 2.19 | 97 / 2.19 | 165 / 3.72 | 5.0 |
+| S25 | pattern | rectilinear 19 / 19 / 24 % | 98 / 2.69 | 98 / 2.69 | 166 / 7.49 | 6.0 |
+| S26 | graded | 10 mm at 10 % over 15 %; sides 10 mm at 12 % over 17 % | 80 / 2.63 | 80 / 2.63 | 114 / 3.52 | 5.1 |
+| S27 | graded | 8 / 12 / 16 % (0, 8, 16 mm); sides 10 / 15 / 20 % | 79 / 2.51 | 79 / 2.51 | 123 / 4.15 | 5.0 |
+| S28 | stop | 12 / 12 / 15 %, each a 25 % stop under 20 | 91 / 3.54 | 91 / 3.54 | 142 / 4.69 | 5.3 |
+| S29 | stop | crown 37, 10 / 10 / 12 %, each a 25 % stop under 22 | 64 / 3.90 | 64 / 3.90 | 91 / 4.76 | 5.7 |
+| S30 | walls | no wall, open top: 12 / 12 / 15 % | 95 / 2.13 | 95 / 2.13 | 147 / 3.31 | 3.5 |
+| S31 | walls | bellows wall 0.8 | 134 / 2.95 | 134 / 2.95 | 134 / 2.95 | 5.1 |
+| S32 | walls | bellows wall 0.6 | 77 / 1.70 | 77 / 1.70 | 77 / 1.70 short | 4.5 |
+
+The pattern infills are the honeycomb 12 / 15 % plateau on v3's law (`tpu2_soft.rho_eq`), rounded to whole percent. A layered or
+stopped foot runs the general rule, which leaves the honeycomb's first-crush peak out, while a one-rate foot keeps it smeared over
+its plateau, so the same infill reads about 0.8 x as stiff above a stop or in a graded foot (Y01's corner 142 N against its main
+foot's 175 N, both 15 %, E). The coupon drops settle which is right.
+
+**How each is scored (`duet/overseer/tpu2_soft.py`, landing model v2 on overseer+j with the top ring bare and the layer rule
+pinned, F).**
+- **The nodes (the main score):** 30 cm onto flat, 10 / 20 / 30 deg tilts at all eight azimuths, and one foot first at 30 deg on
+  each of the eight feet (33 drops). For each drop the worst node or joint utilisation: every socket's glue pull-out, bearing and
+  moment with the 0.585 layer rule, the printed bodies' stress and the through-bore glue, against CAP_V2. The score is the worst
+  over all 33; lower is further from cracking. Y01 runs in the same set as the baseline.
+- **The velcro pack strap:** its peak over the 33, scored as it is held today (the carrier worker is rethinking it).
+- **Bottoming out hard (DEFAULT):** any foot in any of the 33 crushed past 85 % of its stroke to the screw heads, or its force
+  over 1.5 x the force 2 mm less crushed once past 4 mm (a steep part of its curve: densifying, or a stop just reached).
+- **Safe landing height:** the three worst cases (any check) and the nodes' worst case laddered until the utilisation reaches 1
+  (secant in sqrt(h), up to 150 cm), then every case within 0.6 of the worst dropped once at that height and laddered if it fails:
+  the height for anything (strap included) and for the nodes alone.
+- **Side and front hits at 1.5 m/s, the skids onto one foot at 1.5 m/s** (must pass), **the bounce** from 30 cm, **grams** (the
+  whole drone, F model masses with E foot grams), **ride height** against Y01 ((crown - 33) x cos 15 deg, C), **durability**
+  (section 3's rule on the deepest crush of the 33, E).
+- **The pick (DEFAULT):** gates: no hard bottoming at 30 cm, everything holds at 30 cm (strap included), side, front and skids at
+  1.5 m/s, durability, the nodes' safe landing height at least 45 cm (1.5 x the design landing). Then the lowest node utilisation;
+  within 3 % the higher nodes' safe height, then the lighter. Runners-up: the best of two or three other families.
+
+**Where it runs.** On GitHub Actions: `duet/gh_runs/overseer_tpu_soft.json`, 11 jobs of three variants (`tpu2_soft.py gh 3 ...`),
+workflow run 47588343860 (started 6 Dec 00:33 UTC from commit 89d255d49). Results land on this branch as `duet/results/tpu2/gh/soft-<a..k>/soft/<id>.json` (logs in `.../log/soft1_<id>.log`,
+`gh_state.json` per job). The cheap screen above ran here (`tpu2_soft.py laws`: `duet/results/tpu2/soft/laws.json`).
+
+**Collect.** `git pull` on `tpu-soft` (or `python3 duet/gh_runs/pull.py --branch tpu-soft`), then
+`python3 duet/overseer/tpu2_soft.py collect`: the table, the pick and the runners-up, into `duet/results/tpu2/soft/summary.json`.
+
+### 10.1 Result (run 47588343860, all 11 jobs, 33 variants)
+
+**The gate rule changed (DEFAULT, 6 Dec).** Under the strict hard-bottoming rule above no variant passes, Y01 included: the force
+jump test trips at the honeycomb's densification knee (78 to 83 % of the stroke) and at Y01's stop. The pick therefore uses the
+fallback: hard = a foot past 85 % of its stroke only; the jumps are counted as knee hits and reported (`summary.json`
+`knee_hits`, `gates.no_hard_strict`). Alternative: keep the strict rule and pick nothing until the coupons show whether the knee
+hurts. `tpu2_soft.py collect` applies the strict rule first and falls back only when nothing passes it.
+
+**Y01 on the full set (F).** The 5 Dec cases read the same: 20 deg at 135 deg, 0.599 at B7-B0 with the front corner foot on its
+stop (14.8 mm, 436 N); one foot on B1 at 30 deg, 0.658 at B1-CS+. Its worst of the 33 is one foot on a front corner at 30 deg,
+**0.793** at HL+-B0, that foot on its stop (13.2 mm, 393 N).
+
+**Ranking (F; grams E; gates as above).** Node use = the worst node or joint over the 33 landings at 30 cm.
+
+| Rank | Variant | Node use | vs Y01 | Nodes' safe height cm (worst / flat) | Bounce cm | Drone g | Past 85 % / knee hits | Gates |
+|---|---|---|---|---|---|---|---|---|
+| pick | **S05** all feet 15 % | 0.639 (flat, CMB-T4) | 1.24 x | 51.3 / 124.5 | 9.5 | 2280.2 | 0 / 8 | all pass |
+| 2 | S07 15 / 15 / 17 % | 0.658 (tilt 10, P2-CKD-) | 1.21 x | 51.0 / 126.5 | 8.2 | 2280.9 | 0 / 8 | all pass |
+| 3 | S06 15 / 15 / 20 % (Y01 without its stop) | 0.780 | 1.02 x | 51.5 / 89.0 | 6.8 | 2281.9 | 0 / 6 | all pass, within the tie of Y01 |
+| - | Y01 (5 Dec) | 0.793 | 1.00 x | 66.0 / 91.9 | 6.9 | 2283.3 | 0 / 11 | all pass |
+| near | S12 crown 37, 12 / 12 / 15 % | 0.619 (lowest) | 1.28 x | 37.6 / 47.0 | 11.6 | 2281.8 | 0 / 13 | safe height under 45 |
+| near | S11 12 / 15 / 17 % | 0.622 | 1.27 x | 43.2 / 54.2 | 10.0 | 2278.8 | 0 / 17 | safe height under 45 |
+| - | S26 graded | 0.672 | 1.18 x | 42.1 / 54.0 | 12.6 | 2278.7 | 5 / 15 | bottoms, safe height |
+| - | S19 3D honeycomb | 0.696 | 1.14 x | 39.1 / 48.9 | 12.7 | 2279.8 | 2 / 19 | bottoms, safe height |
+
+The rest (`summary.json` field): the stops (S28, S29 0.73), walls (S31 0.74, S30 0.90, S32 1.12), other patterns (S16 to S25,
+0.77 to 0.88) and crowns 37 / 41 at 10 % (S13, S14 0.96, 0.99) all load the nodes more than S05 and fail the 45 cm height. Every
+one-rate foot at 12 % or less (S01 to S04, S15, S32) bottoms at 30 cm and fails the skids.
+
+**Pick: S05, all eight feet 15 % honeycomb one rate, crown 33** (Y01's main foot on every node; the front corner stops and the
+20 % side feet go). Worst node 0.793 to **0.639**: 1.24 x further from cracking at 30 cm, margin to 1.0 from 0.21 to 0.36.
+Case by case: the corner one-foot landing 0.793 to 0.437 (that foot 178 N, not 393), 20 deg at 135 deg 0.599 to 0.463, one
+foot on B1 0.658 to 0.506. Its worst is now the flat landing (CMB-T4, the core's bottom member, 0.66 on Y01), which the feet
+barely change; that is why softer than 15 % buys little more at 30 cm. Also: strap 0.863 to 0.754 (scored as held today; the
+carrier worker is rethinking it), side hit passes to 2.48 m/s (was 1.76), skids to 2.58 (1.71), ride height unchanged, 3 g
+lighter (E), every foot in its plateau (durability: plateau class, was densifying). S07 is within the 3 % tie (0.658); S05 has
+the higher nodes' safe height.
+**What it gives up:** the nodes' safe landing height falls from 66.0 to 51.3 cm (tilt 30 at 45 deg; flat 124.5), still over the
+45 cm gate, and the bounce from 30 cm rises from 6.9 to 9.5 cm. The runners-up trade the same way: S12 and S11 load the nodes a
+little less at 30 cm but reach their limit by 37.6 and 43.2 cm.
+
+**Print files (nothing sent to a printer).** `duet/overseer/print/tpu_soft/` (`duet/overseer/tpu2_soft_print.py`): S05, S07, S12
+and S11, each foot type a body and its solid modifier, 16 STL, every one solid_check PASS, a picture of each body in `pics/`,
+`results.json` (grams, sizes, drop tables, stance) and `README.md` (print settings, files, stance, the 1 kg drop table and one
+filled laptop slicing prompt per option). Coupons first, as section 6: the 15 % foot is Y01's main foot, already a coupon
+(`duet/bumpers/print_v3/overseer_foot_y01.stl`).
+
+**Viewer.** `duet/viewer/build.py` draws the Overseer V2's bottom feet as S05's print file on each node and shows it in the
+bumpers panel (`duet/overseer/print/tpu_soft/viewer_feet.json`, FEET_VIEW); the assembly is not changed (the arm-tube work owns
+v2.py and its model files). The 5 Dec TPU card's pictures still show Y01.
