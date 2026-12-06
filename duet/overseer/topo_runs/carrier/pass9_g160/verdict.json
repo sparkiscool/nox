@@ -1,0 +1,210 @@
+{
+ "part": "carrier",
+ "run": "pass9_g160",
+ "layer_rule": 0.585,
+ "mass_g": 72.77,
+ "drawn_g": 62.42,
+ "engine": {
+  "status": null,
+  "fail": null,
+  "worst": 0.56,
+  "layout_stop": "max_stage",
+  "hurried": false
+ },
+ "rated": true,
+ "measure": "vm:1.54",
+ "h": 1.0,
+ "split": {
+  "share": 0.0,
+  "floating_cm3": 0.0,
+  "active_cm3": 65.09,
+  "support_cm3": 65.09,
+  "support_at": [
+   -123.0,
+   -61.5,
+   0.2
+  ],
+  "bodies": 1,
+  "design_cm3": 28.07
+ },
+ "split_ok": true,
+ "rate_fail": null,
+ "worst": {
+  "case": "landing tilt30 az0 on XB7 [x2, limit 0.5]",
+  "inlayer": 0.665,
+  "across_0585": 0.561,
+  "reading": 0.665,
+  "as_built": 0.333,
+  "limit": 0.5,
+  "ok": true
+ },
+ "families": {
+  "landing": {
+   "reading": 0.665,
+   "as_built": 0.333,
+   "limit": 0.5,
+   "case": "landing tilt30 az0 on XB7 [x2, limit 0.5]"
+  },
+  "hit": {
+   "reading": 0.369,
+   "as_built": 0.369,
+   "limit": 1.0,
+   "case": "hit wall -y on T6-T5-XB5 [x1, limit 1]"
+  },
+  "handling": {
+   "reading": 0.255,
+   "as_built": 0.255,
+   "limit": 1.0,
+   "case": "handling 50 N at the middle of KL+-CKT+ along its +z [x1, limit 1]"
+  }
+ },
+ "strength_ok": true,
+ "rows": [
+  {
+   "case": "landing tilt30 az0 on XB7 [x2, limit 0.5]",
+   "inlayer": 0.665,
+   "across_0585": 0.561,
+   "reading": 0.665,
+   "as_built": 0.333,
+   "limit": 0.5,
+   "ok": true
+  },
+  {
+   "case": "landing flat on XB3-XB6-XB0-XB1-XB5-XB7-XB4-XB2 [x2, limit 0.5]",
+   "inlayer": 0.533,
+   "across_0585": 0.484,
+   "reading": 0.533,
+   "as_built": 0.267,
+   "limit": 0.5,
+   "ok": true
+  },
+  {
+   "case": "landing tilt30 az180 on XB3 [x2, limit 0.5]",
+   "inlayer": 0.456,
+   "across_0585": 0.23,
+   "reading": 0.456,
+   "as_built": 0.228,
+   "limit": 0.5,
+   "ok": true
+  },
+  {
+   "case": "landing tilt15 az0 on XB7 [x2, limit 0.5]",
+   "inlayer": 0.478,
+   "across_0585": 0.434,
+   "reading": 0.478,
+   "as_built": 0.239,
+   "limit": 0.5,
+   "ok": true
+  },
+  {
+   "case": "landing tilt30 az315 on XB6 [x2, limit 0.5]",
+   "inlayer": 0.506,
+   "across_0585": 0.421,
+   "reading": 0.506,
+   "as_built": 0.253,
+   "limit": 0.5,
+   "ok": true
+  },
+  {
+   "case": "landing tilt30 az45 on XB0 [x2, limit 0.5]",
+   "inlayer": 0.528,
+   "across_0585": 0.397,
+   "reading": 0.528,
+   "as_built": 0.264,
+   "limit": 0.5,
+   "ok": true
+  },
+  {
+   "case": "landing tilt15 az180 on XB3 [x2, limit 0.5]",
+   "inlayer": 0.303,
+   "across_0585": 0.28,
+   "reading": 0.303,
+   "as_built": 0.151,
+   "limit": 0.5,
+   "ok": true
+  },
+  {
+   "case": "landing tilt15 az315 on XB6 [x2, limit 0.5]",
+   "inlayer": 0.445,
+   "across_0585": 0.391,
+   "reading": 0.445,
+   "as_built": 0.223,
+   "limit": 0.5,
+   "ok": true
+  },
+  {
+   "case": "hit wall +y on T1-T2-XB1 [x1, limit 1]",
+   "inlayer": 0.314,
+   "across_0585": 0.355,
+   "reading": 0.355,
+   "as_built": 0.355,
+   "limit": 1.0,
+   "ok": true
+  },
+  {
+   "case": "hit wall -y on T6-T5-XB5 [x1, limit 1]",
+   "inlayer": 0.314,
+   "across_0585": 0.369,
+   "reading": 0.369,
+   "as_built": 0.369,
+   "limit": 1.0,
+   "ok": true
+  },
+  {
+   "case": "hit wall -x on XB3-T3-RB-T4 [x1, limit 1]",
+   "inlayer": 0.243,
+   "across_0585": 0.205,
+   "reading": 0.243,
+   "as_built": 0.243,
+   "limit": 1.0,
+   "ok": true
+  },
+  {
+   "case": "handling 50 N at the middle of KL+-CKT+ along its +z [x1, limit 1]",
+   "inlayer": 0.255,
+   "across_0585": 0.251,
+   "reading": 0.255,
+   "as_built": 0.255,
+   "limit": 1.0,
+   "ok": true
+  },
+  {
+   "case": "handling 50 N at the middle of KL+-CKT+ along its -z [x1, limit 1]",
+   "inlayer": 0.255,
+   "across_0585": 0.224,
+   "reading": 0.255,
+   "as_built": 0.255,
+   "limit": 1.0,
+   "ok": true
+  },
+  {
+   "case": "handling 50 N at the middle of KL--CKT- along its +z [x1, limit 1]",
+   "inlayer": 0.239,
+   "across_0585": 0.232,
+   "reading": 0.239,
+   "as_built": 0.239,
+   "limit": 1.0,
+   "ok": true
+  }
+ ],
+ "gate": {
+  "print": {
+   "ok": true,
+   "line": "/home/runner/work/nox/nox/duet/overseer/topo_runs/carrier/pass9_g160/carrier_print.stl PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [39192.2], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 4, 'ok': True}"
+  },
+  "print_e10": {
+   "ok": true,
+   "line": "/home/runner/work/nox/nox/duet/overseer/topo_runs/carrier/pass9_g160/carrier_print.stl PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [34835.2], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 8, 'ok': True}"
+  },
+  "mirror": {
+   "ok": false,
+   "line": "/home/runner/work/nox/nox/duet/overseer/topo_runs/carrier/pass9_g160/carrier_print_mirror.stl FAIL {'bodies_plain': 2, 'bodies_eroded': 1, 'eroded_volumes_mm3': [39218.4], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 3, 'ok': False}"
+  },
+  "mirror_e10": {
+   "ok": false,
+   "line": "/home/runner/work/nox/nox/duet/overseer/topo_runs/carrier/pass9_g160/carrier_print_mirror.stl FAIL {'bodies_plain': 2, 'bodies_eroded': 1, 'eroded_volumes_mm3': [34857.5], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 6, 'ok': False}"
+  }
+ },
+ "gate_ok": false,
+ "passed": false
+}
