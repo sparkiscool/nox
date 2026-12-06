@@ -258,7 +258,7 @@ def _optimise(setup, h, gen_cm3, out_dir, name, settings, coarse, git, log, maxi
         raise SetupError(f"{name}: {part0.nel:,} cells at h {h} (limit {MAX_CELLS:,}): coarsen h (cells scale with 1/h^3) or trim the "
                          f"envelope (the audit's envelope_waste says where); the multigrid fallback does not converge on grids this size.")
     if s.gate_member:
-        s = replace(s, min_member_mm=round(gate_member_mm(part0, s.min_member_mm, log=log), 2))
+        s = replace(s, min_member_mm=round(gate_member_mm(part0, s.min_member_mm, log=log, conn=s.body_conn), 2))
     from .audit import audit
     rep_audit = audit(part0, s.min_member_mm, log=log, hard=s.audit == "raise", floor_mm=settings.min_member_mm if settings else Settings.min_member_mm)
     del part0
@@ -348,7 +348,7 @@ def rebuild(setup, h, gen_cm3, src_dir, out_dir, name, settings=None, log=None, 
     t0 = time.time()
     log(f"=== {name}: rebuild from {src_dir}/density.npz (layout not rerun)")
     if s.gate_member:
-        s = replace(s, min_member_mm=round(gate_member_mm(setup(h), s.min_member_mm, log=log), 2))
+        s = replace(s, min_member_mm=round(gate_member_mm(setup(h), s.min_member_mm, log=log, conn=s.body_conn), 2))
     part = setup(h)
     L = Layout(part, gen_cm3=gen_cm3, settings=s, log=log)
     d = np.load(os.path.join(src_dir, "density.npz"))

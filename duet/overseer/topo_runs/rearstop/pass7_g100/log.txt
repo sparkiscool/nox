@@ -1,0 +1,233 @@
+rearstop: grid (48, 56, 64) h 1.0 = 172,032 cells; design 31,435 (31.4 cm3), drawn 588, void 140,009
+  support default: 112 cells, 288 nodes
+gen: drawn part 7623 mm3, interfaces 588, room 31435, x 1.0 -> 7.03 cm3
+duet overseer topo: rearstop pass pass7 h 1.0 gen 7.03 cm3 fmm skfmm factor pardiso setup 605e94747e5e
+rearstop: grid (48, 56, 64) h 1.0 = 172,032 cells; design 31,435 (31.4 cm3), drawn 588, void 140,009
+  support default: 112 cells, 288 nodes
+strength: worst index 2.88 in 'landing tilt30 az180 on XB3 [x2, limit 0.5]' at [-179.5, -61.8, 14.2] (vm:1.54, im)
+drawn part on the same grid and cases: worst 2.883 in landing tilt30 az180 on XB3 [x2, limit 0.5] (ok)
+=== rearstop: h 1.0, generated 7.03 cm3, min member 3.2 mm, cores 4
+rearstop: grid (48, 56, 64) h 1.0 = 172,032 cells; design 31,435 (31.4 cm3), drawn 588, void 140,009
+  support default: 112 cells, 288 nodes
+layout: min member 3.20 -> 6.25 mm so members survive the solid gate's 2.0 mm erosion round the drawn bodies
+audit: FAIL drawn_thin: a drawn body at [-182.9, -84.8, -18.0] (223 mm3) is 2.0 mm across its smallest extent (limit 2.5): a plate or sliver the gate's 2 mm erosion leaves no core (a 2 mm tape land, a collar sheared by a keep-out). Thicken it, move it out of the cut, or declare it thin_ok.
+audit: FAIL drawn_thin: a drawn body at [-182.9, -84.8, 18.0] (223 mm3) is 2.0 mm across its smallest extent (limit 2.5): a plate or sliver the gate's 2 mm erosion leaves no core (a 2 mm tape land, a collar sheared by a keep-out). Thicken it, move it out of the cut, or declare it thin_ok.
+audit: FAIL drawn_thin: a drawn body at [-166.4, -58.4, -18.0] (41 mm3) is 0.8 mm across its smallest extent (limit 2.5): a plate or sliver the gate's 2 mm erosion leaves no core (a 2 mm tape land, a collar sheared by a keep-out). Thicken it, move it out of the cut, or declare it thin_ok.
+audit: FAIL drawn_thin: a drawn body at [-166.4, -58.4, 18.0] (41 mm3) is 0.8 mm across its smallest extent (limit 2.5): a plate or sliver the gate's 2 mm erosion leaves no core (a 2 mm tape land, a collar sheared by a keep-out). Thicken it, move it out of the cut, or declare it thin_ok.
+audit: FAIL drawn_wall: a drawn body has a wall under 2 mm at [-166.4, -58.4, -18.0] after its cuts (0.9 mm by the gate's rule, 6.2 mm3): the gate fails it wherever the engine leaves it exposed, and the cleanup may not cut drawn material (a 2.0 collar wall with 0.5 resin grooves is 1.5 at the grooves). Thicken the wall, shallow the cut, or declare it thin_ok.
+audit: FAIL drawn_wall: a drawn body has a wall under 2 mm at [-166.4, -58.4, 18.0] after its cuts (0.9 mm by the gate's rule, 6.2 mm3): the gate fails it wherever the engine leaves it exposed, and the cleanup may not cut drawn material (a 2.0 collar wall with 0.5 resin grooves is 1.5 at the grooves). Thicken the wall, shallow the cut, or declare it thin_ok.
+audit: FAIL cell_thick: 3 flat plates or walls are thicker in the grid than drawn, the worst 0.75 mm along y at [-166.2, -50.5, -18.0] as 1.0 mm of cells over 42 mm2: the run reads 0.56 of the print's bending stress there. Draw it a whole number of cells thick (1.0 at this h) or move the grid so its cells round down; the model is never thicker than the print. 0.75 -> 1.0 along y at [-166.2, -50.5, 18.0]; 0.75 -> 1.0 along y at [-165.2, -58.5, -8.5]
+rearstop: grid (24, 32, 32) h 2.0 = 24,576 cells; design 3,837 (30.7 cm3), drawn 56, void 20,683
+  support default: no cell centre in the region at h 2.0; using the 32 cells it intersects (3 x 3 x 3 samples per cell)
+  support default: 32 cells, 100 nodes
+layout: organic finish: drawn bodies kept as 2.5 mm functional skins (0.45 cm3); 0.00 cm3 of drawn volume opened to the design
+layout: min member 6.25 mm (rods), plates 5.68 mm, filter radius 6.44 mm = 3.22 cells, erosion depth 1.71 mm; volfrac 0.229 of 3,837 design cells
+layout: WARNING nearly mirrored in z (2.6% of passive cells differ): no symmetry
+layout: 2 drawn bodies (56 cells), held solid in every realization; eroded filter: masked
+layout: 9 load cases + 12 tie cases (2 bodies tied, 0 held by support 'default') + 0 gate ties + 0 held ties
+layout: 12 tie cases dropped; 1 drawn bodies held to body 1 by the connectivity row instead (limit 20.0 x the all-solid measure)
+fem: grid (24, 32, 32) = 24,576 elements, 15,705 active dofs; backend direct (direct estimate 0.1 GB, budget 11.5 GB)
+audit: memory: estimated peak 0.9 GB (held 0.63, factor 0.07, assembly 0.04, block 0.11, energies 0.01) for 9 cases on 15,705 active dofs (direct), limit 14 GB
+audit: memory: build from the envelope: estimated peak 1.0 GB (held 0.63, gate 0.35, mesh 0.0) for a 40.5 x 50.0 x 60.0 mm part (8 M gate cells at 0.25 mm; held + the larger of gate and mesh, one after the other), limit 14 GB
+cavity: no-sealed-void constraint on 3,893 cells (2,745 free nodes), T0 18.61
+connect: 1 drawn bodies must join the hub through material; 3,893 cells, 5,155 free nodes, T0 0.2456
+layout: connectivity 231.12 (limit 20.0); hottest body 2 at 231.12
+memory: peak 1.4 GB after the first iteration (estimate 0.85 GB, limit 14 GB)
+it   1 beta    1 J  10.0000 vol 0.1705 (dil 0.2043 g -0.256) grey 93.5% ch 0.100 worst landing tilt15 az135 on XB2  577 cav 1.00 (off) 0.4s
+it   2 beta    1 J   4.5518 vol 0.2361 (dil 0.2779 g +0.012) grey 95.0% ch 0.100 worst landing tilt15 az135 on XB2  261 cav 1.00 (off) 0.4s
+it   3 beta    1 J   8.7483 vol 0.2709 (dil 0.3144 g +0.145) grey 89.2% ch 0.100 worst landing tilt15 az225 on XB4  500 cav 1.00 (off) 0.3s
+layout: no-cavity row on at it 4 (measure 2.92, limit 5.0)
+it   4 beta    1 J  18.0024 vol 0.2615 (dil 0.3015 g +0.098) grey 80.8% ch 0.100 worst landing tilt15 az135 on XB2  1.03e+03 cav 2.92 0.5s
+it   5 beta    1 J  15.4369 vol 0.2352 (dil 0.2704 g -0.015) grey 70.2% ch 0.100 worst landing tilt15 az135 on XB2  889 cav 6.30 0.4s
+layout: connectivity 19.71 (limit 20.0); hottest body 2 at 19.71
+it   6 beta    1 J   5.0960 vol 0.2301 (dil 0.2640 g -0.026) grey 68.8% ch 0.100 worst landing tilt15 az135 on XB2  293 cav 2.90 0.3s
+it   7 beta    1 J   2.3331 vol 0.2290 (dil 0.2618 g -0.034) grey 67.3% ch 0.100 worst landing tilt15 az135 on XB2  134 cav 3.22 0.3s
+it   8 beta    1 J   1.2983 vol 0.2315 (dil 0.2637 g -0.027) grey 65.2% ch 0.100 worst landing tilt15 az225 on XB4  74.9 cav 3.38 0.3s
+it   9 beta    1 J   0.8348 vol 0.2338 (dil 0.2652 g -0.022) grey 62.7% ch 0.100 worst landing tilt15 az225 on XB4  48.3 cav 2.38 0.3s
+it  10 beta    1 J   0.5878 vol 0.2357 (dil 0.2664 g -0.017) grey 61.0% ch 0.100 worst landing tilt15 az225 on XB4  34 cav 2.57 0.3s
+layout: connectivity 19.89 (limit 20.0); hottest body 2 at 19.89
+it  11 beta    1 J   0.4415 vol 0.2377 (dil 0.2676 g +0.001) grey 59.2% ch 0.100 worst landing tilt15 az225 on XB4  25.6 cav 2.69 0.3s
+it  12 beta    1 J   0.3670 vol 0.2359 (dil 0.2647 g -0.010) grey 56.7% ch 0.100 worst landing tilt15 az225 on XB4  21.3 cav 2.15 0.3s
+it  13 beta    1 J   0.3019 vol 0.2374 (dil 0.2651 g -0.008) grey 55.2% ch 0.100 worst landing tilt15 az225 on XB4  17.5 cav 2.05 0.3s
+it  14 beta    1 J   0.2581 vol 0.2388 (dil 0.2656 g -0.007) grey 53.8% ch 0.100 worst landing tilt15 az135 on XB2  15 cav 2.65 0.3s
+it  15 beta    1 J   0.2300 vol 0.2402 (dil 0.2661 g -0.005) grey 52.4% ch 0.100 worst landing tilt15 az135 on XB2  13.3 cav 1.80 0.3s
+layout: connectivity 19.79 (limit 20.0); hottest body 2 at 19.79
+it  16 beta    1 J   0.2150 vol 0.2410 (dil 0.2665 g +0.013) grey 51.6% ch 0.100 worst landing tilt15 az135 on XB2  12.5 cav 1.71 0.3s
+it  17 beta    1 J   0.2140 vol 0.2375 (dil 0.2626 g -0.002) grey 50.6% ch 0.100 worst landing tilt15 az135 on XB2  12.4 cav 1.70 0.3s
+it  18 beta    1 J   0.2068 vol 0.2379 (dil 0.2628 g -0.002) grey 50.2% ch 0.100 worst landing tilt15 az135 on XB2  12 cav 1.62 0.3s
+it  19 beta    1 J   0.2016 vol 0.2381 (dil 0.2629 g -0.001) grey 50.0% ch 0.100 worst landing tilt15 az135 on XB2  11.7 cav 1.65 0.3s
+it  20 beta    1 J   0.1977 vol 0.2383 (dil 0.2630 g -0.001) grey 50.0% ch 0.100 worst landing tilt15 az135 on XB2  11.5 cav 1.86 0.3s
+layout: connectivity 19.95 (limit 20.0); hottest body 2 at 19.95
+it  21 beta    1 J   0.1948 vol 0.2384 (dil 0.2630 g +0.012) grey 50.1% ch 0.100 worst landing tilt15 az135 on XB2  11.3 cav 1.50 0.3s
+it  22 beta    1 J   0.1996 vol 0.2353 (dil 0.2598 g -0.001) grey 49.8% ch 0.100 worst landing tilt15 az135 on XB2  11.6 cav 1.60 0.3s
+layout: beta 1 done: eroded design 1 bodies, main 100.0%; drawn bodies outside the main body: 0
+it  23 beta    2 J   0.2964 vol 0.2291 (dil 0.3028 g +0.001) grey 45.2% ch 0.100 worst landing tilt15 az135 on XB2  17.2 cav 1.49 0.4s
+it  24 beta    2 J   0.3640 vol 0.2308 (dil 0.3083 g +0.019) grey 47.4% ch 0.100 worst landing tilt15 az135 on XB2  21.1 cav 1.63 0.5s
+it  25 beta    2 J   0.4970 vol 0.2314 (dil 0.3117 g +0.030) grey 48.7% ch 0.100 worst landing tilt15 az225 on XB4  28.8 cav 1.51 0.4s
+layout: connectivity 19.70 (limit 20.0); hottest body 2 at 19.70
+it  26 beta    2 J   0.8200 vol 0.2196 (dil 0.2997 g -0.016) grey 48.2% ch 0.100 worst landing tilt15 az225 on XB4  47.5 cav 2.61 0.4s
+it  27 beta    2 J   0.5452 vol 0.2232 (dil 0.3011 g -0.011) grey 47.7% ch 0.100 worst landing tilt15 az225 on XB4  31.6 cav 2.11 0.3s
+it  28 beta    2 J   0.4241 vol 0.2262 (dil 0.3018 g -0.009) grey 46.8% ch 0.100 worst landing tilt15 az225 on XB4  24.6 cav 1.76 0.4s
+it  29 beta    2 J   0.3605 vol 0.2291 (dil 0.3028 g -0.005) grey 45.6% ch 0.100 worst landing tilt15 az135 on XB2  20.9 cav 1.59 0.3s
+it  30 beta    2 J   0.3420 vol 0.2307 (dil 0.3038 g -0.002) grey 45.1% ch 0.100 worst landing tilt15 az135 on XB2  19.9 cav 1.68 0.3s
+layout: connectivity 19.91 (limit 20.0); hottest body 2 at 19.91
+it  31 beta    2 J   0.3338 vol 0.2313 (dil 0.3041 g +0.002) grey 44.9% ch 0.100 worst landing tilt15 az135 on XB2  19.4 cav 1.80 0.3s
+it  32 beta    2 J   0.3325 vol 0.2309 (dil 0.3034 g -0.001) grey 44.6% ch 0.100 worst landing tilt15 az135 on XB2  19.3 cav 1.87 0.3s
+it  33 beta    2 J   0.3290 vol 0.2311 (dil 0.3034 g -0.001) grey 44.4% ch 0.100 worst landing tilt15 az135 on XB2  19.1 cav 1.84 0.4s
+it  34 beta    2 J   0.3264 vol 0.2314 (dil 0.3035 g -0.000) grey 44.3% ch 0.100 worst landing tilt15 az135 on XB2  19 cav 1.76 0.3s
+it  35 beta    2 J   0.3244 vol 0.2315 (dil 0.3035 g -0.000) grey 44.1% ch 0.100 worst landing tilt15 az135 on XB2  18.8 cav 1.66 0.3s
+layout: connectivity 19.98 (limit 20.0); hottest body 2 at 19.98
+it  36 beta    2 J   0.3227 vol 0.2317 (dil 0.3035 g +0.003) grey 44.0% ch 0.100 worst landing tilt15 az135 on XB2  18.7 cav 1.59 0.4s
+it  37 beta    2 J   0.3255 vol 0.2308 (dil 0.3025 g -0.000) grey 43.9% ch 0.100 worst landing tilt15 az135 on XB2  18.9 cav 1.57 0.3s
+layout: beta 2 done: eroded design 1 bodies, main 100.0%; drawn bodies outside the main body: 0
+it  38 beta    4 J   0.5609 vol 0.2203 (dil 0.3586 g -0.038) grey 30.9% ch 0.100 worst landing tilt15 az135 on XB2  32.6 cav 1.54 0.4s
+it  39 beta    4 J   0.7261 vol 0.2229 (dil 0.3679 g -0.013) grey 32.3% ch 0.100 worst landing tilt15 az225 on XB4  42.2 cav 1.54 0.4s
+it  40 beta    4 J   1.2428 vol 0.2236 (dil 0.3735 g +0.002) grey 33.5% ch 0.100 worst landing tilt15 az225 on XB4  72.2 cav 1.71 0.4s
+layout: connectivity 21.49 (limit 20.0); hottest body 2 at 21.49
+it  41 beta    4 J   2.4120 vol 0.2242 (dil 0.3778 g +0.005) grey 33.7% ch 0.100 worst landing tilt15 az225 on XB4  140 cav 1.95 0.3s
+it  42 beta    4 J   1.8324 vol 0.2225 (dil 0.3730 g -0.007) grey 33.2% ch 0.100 worst landing tilt15 az225 on XB4  106 cav 2.12 0.3s
+it  43 beta    4 J   1.0492 vol 0.2255 (dil 0.3721 g -0.010) grey 32.5% ch 0.100 worst landing tilt15 az225 on XB4  61 cav 1.78 0.4s
+it  44 beta    4 J   0.7009 vol 0.2303 (dil 0.3729 g -0.008) grey 31.8% ch 0.100 worst landing tilt15 az225 on XB4  40.7 cav 1.73 0.3s
+it  45 beta    4 J   0.5904 vol 0.2340 (dil 0.3743 g -0.004) grey 31.1% ch 0.100 worst landing tilt15 az135 on XB2  34.3 cav 1.67 0.3s
+layout: connectivity 19.86 (limit 20.0); hottest body 2 at 19.86
+it  46 beta    4 J   0.5467 vol 0.2360 (dil 0.3750 g +0.006) grey 31.3% ch 0.100 worst landing tilt15 az135 on XB2  31.8 cav 1.77 0.3s
+it  47 beta    4 J   0.5505 vol 0.2347 (dil 0.3725 g -0.001) grey 30.9% ch 0.100 worst landing tilt15 az135 on XB2  32 cav 1.72 0.4s
+it  48 beta    4 J   0.5387 vol 0.2353 (dil 0.3726 g -0.001) grey 30.8% ch 0.100 worst landing tilt15 az135 on XB2  31.3 cav 1.62 0.4s
+it  49 beta    4 J   0.5308 vol 0.2358 (dil 0.3727 g -0.001) grey 30.8% ch 0.100 worst landing tilt15 az135 on XB2  30.9 cav 1.60 0.4s
+it  50 beta    4 J   0.5252 vol 0.2362 (dil 0.3728 g -0.000) grey 30.6% ch 0.100 worst landing tilt15 az135 on XB2  30.5 cav 1.61 0.3s
+layout: connectivity 19.97 (limit 20.0); hottest body 2 at 19.97
+it  51 beta    4 J   0.5206 vol 0.2365 (dil 0.3728 g +0.009) grey 30.7% ch 0.100 worst landing tilt15 az135 on XB2  30.3 cav 1.60 0.3s
+it  52 beta    4 J   0.5512 vol 0.2332 (dil 0.3690 g -0.001) grey 30.3% ch 0.100 worst landing tilt15 az135 on XB2  32 cav 1.55 0.3s
+it  53 beta    4 J   0.5418 vol 0.2337 (dil 0.3693 g -0.000) grey 30.4% ch 0.100 worst landing tilt15 az135 on XB2  31.5 cav 1.57 0.3s
+it  54 beta    4 J   0.5376 vol 0.2340 (dil 0.3694 g -0.000) grey 30.3% ch 0.100 worst landing tilt15 az135 on XB2  31.3 cav 1.59 0.3s
+it  55 beta    4 J   0.5349 vol 0.2341 (dil 0.3694 g -0.000) grey 30.4% ch 0.100 worst landing tilt15 az135 on XB2  31.1 cav 1.60 0.3s
+layout: connectivity 19.98 (limit 20.0); hottest body 2 at 19.98
+it  56 beta    4 J   0.5331 vol 0.2342 (dil 0.3694 g +0.007) grey 30.3% ch 0.100 worst landing tilt15 az135 on XB2  31 cav 1.60 0.4s
+it  57 beta    4 J   0.5541 vol 0.2319 (dil 0.3667 g -0.001) grey 30.2% ch 0.100 worst landing tilt15 az135 on XB2  32.2 cav 1.58 0.4s
+it  58 beta    4 J   0.5487 vol 0.2322 (dil 0.3669 g -0.000) grey 30.3% ch 0.100 worst landing tilt15 az135 on XB2  31.9 cav 1.59 0.3s
+it  59 beta    4 J   0.5467 vol 0.2324 (dil 0.3669 g -0.000) grey 30.4% ch 0.100 worst landing tilt15 az135 on XB2  31.8 cav 1.59 0.3s
+it  60 beta    4 J   0.5453 vol 0.2325 (dil 0.3670 g -0.000) grey 30.3% ch 0.100 worst landing tilt15 az135 on XB2  31.7 cav 1.58 0.4s
+layout: connectivity 19.99 (limit 20.0); hottest body 2 at 19.99
+it  61 beta    4 J   0.5439 vol 0.2326 (dil 0.3670 g +0.004) grey 30.3% ch 0.100 worst landing tilt15 az135 on XB2  31.6 cav 1.58 0.3s
+layout: stopped (beta_stop) at it 61, beta 4, 21 s
+layout: beta 4 done: eroded design 1 bodies, main 100.0%; drawn bodies outside the main body: 0
+coarse stage done: 61 iterations, 23 s, peak 1.504516 GB
+rearstop: grid (48, 56, 64) h 1.0 = 172,032 cells; design 31,435 (31.4 cm3), drawn 588, void 140,009
+  support default: 112 cells, 288 nodes
+layout: organic finish: drawn bodies kept as 2.5 mm functional skins (0.56 cm3); 0.03 cm3 of drawn volume opened to the design
+layout: 148 cells (0 drawn, 148 design) round [-164.0, -52.5, 0.0] are joined to no support at h 1.0: left out of the model; a load on them moves to the nearest cells the supports reach (_cases)
+layout: min member 6.25 mm (rods), plates 5.68 mm, filter radius 6.44 mm = 6.44 cells, erosion depth 1.71 mm; volfrac 0.225 of 31,319 design cells
+layout: WARNING nearly mirrored in z (2.4% of passive cells differ): no symmetry
+layout: 4 drawn bodies (556 cells), held solid in every realization; eroded filter: masked
+layout: gate ties: held bodies thinner than 2.0 mm (112 cells) count by their cover; 1 bodies tied to body 1
+layout: 9 load cases + 12 tie cases (2 bodies tied, 2 held by support 'default') + 6 gate ties + 12 held ties
+layout: 30 tie cases dropped; 3 drawn bodies held to body 1 by the connectivity row instead (limit 20.0 x the all-solid measure)
+layout: reachability OK: every drawn body can be joined by members of 6.25 mm
+fem: grid (48, 56, 64) = 172,032 elements, 111,729 active dofs; backend direct (direct estimate 0.9 GB, budget 11.5 GB)
+audit: memory: estimated peak 2.8 GB (held 0.77, factor 0.94, assembly 0.3, block 0.7, energies 0.07) for 9 cases on 111,729 active dofs (direct), limit 14 GB
+audit: memory: build from the envelope: estimated peak 1.1 GB (held 0.77, gate 0.35, mesh 0.0) for a 40.5 x 50.0 x 60.0 mm part (8 M gate cells at 0.25 mm; held + the larger of gate and mesh, one after the other), limit 14 GB
+cavity: no-sealed-void constraint on 31,875 cells (26,909 free nodes), T0 20.26
+audit: room_full 0.406 filled solid ('landing tilt30 az180 on XB3 [x2, limit 0.5]'), budget 23% of the room, uniformly thinned ~1.8
+layout: warm start from a (24, 32, 32) grid (h 2.0): mean x 0.273
+connect: 3 drawn bodies must join the hub through material; 31,875 cells, 36,840 free nodes, T0 0.4866
+layout: connectivity 27.22 (limit 20.0); hottest body 4 at 30.38
+memory: peak 1.8 GB after the first iteration (estimate 2.78 GB, limit 14 GB)
+it   1 beta    4 J  10.0000 vol 0.2174 (dil 0.3558 g -0.036) grey 30.4% ch 0.100 worst landing tilt15 az135 on XB2  67.6 cav 1.19 (off) 4.5s
+it   2 beta    4 J   9.5919 vol 0.2250 (dil 0.3656 g -0.009) grey 31.0% ch 0.100 worst landing tilt15 az135 on XB2  64.9 cav 1.21 (off) 4.3s
+it   3 beta    4 J   9.3117 vol 0.2319 (dil 0.3740 g +0.013) grey 31.4% ch 0.100 worst landing tilt15 az135 on XB2  63 cav 1.18 (off) 4.1s
+it   4 beta    4 J   8.9162 vol 0.2277 (dil 0.3672 g -0.005) grey 30.9% ch 0.100 worst landing tilt15 az135 on XB2  60.3 cav 1.24 (off) 4.1s
+it   5 beta    4 J   8.0212 vol 0.2288 (dil 0.3671 g -0.005) grey 30.6% ch 0.100 worst landing tilt15 az135 on XB2  54.2 cav 1.23 (off) 4.0s
+layout: connectivity 19.85 (limit 20.0); hottest body 4 at 21.17
+it   6 beta    4 J   7.3249 vol 0.2302 (dil 0.3678 g +0.003) grey 30.5% ch 0.100 worst landing tilt15 az135 on XB2  49.5 cav 1.23 (off) 3.9s
+it   7 beta    4 J   6.8924 vol 0.2297 (dil 0.3661 g -0.002) grey 30.4% ch 0.100 worst landing tilt15 az135 on XB2  46.6 cav 1.23 (off) 4.1s
+it   8 beta    4 J   6.4074 vol 0.2307 (dil 0.3662 g -0.002) grey 30.3% ch 0.100 worst landing tilt15 az135 on XB2  43.3 cav 1.22 (off) 4.1s
+it   9 beta    4 J   5.9766 vol 0.2316 (dil 0.3663 g -0.001) grey 30.3% ch 0.100 worst landing tilt15 az135 on XB2  40.4 cav 1.22 (off) 4.0s
+it  10 beta    4 J   5.5856 vol 0.2326 (dil 0.3664 g -0.001) grey 30.2% ch 0.100 worst landing tilt15 az135 on XB2  37.8 cav 1.29 (off) 4.1s
+layout: connectivity 19.93 (limit 20.0); hottest body 2 at 21.01
+it  11 beta    4 J   5.2248 vol 0.2337 (dil 0.3664 g +0.009) grey 30.1% ch 0.100 worst landing tilt15 az135 on XB2  35.4 cav 1.21 (off) 4.1s
+it  12 beta    4 J   5.3225 vol 0.2308 (dil 0.3627 g -0.002) grey 29.8% ch 0.100 worst landing tilt15 az135 on XB2  36 cav 1.19 (off) 4.2s
+it  13 beta    4 J   5.1164 vol 0.2315 (dil 0.3630 g -0.001) grey 29.7% ch 0.100 worst landing tilt15 az135 on XB2  34.6 cav 1.19 (off) 4.3s
+it  14 beta    4 J   5.0114 vol 0.2318 (dil 0.3631 g -0.001) grey 29.7% ch 0.100 worst landing tilt15 az135 on XB2  33.9 cav 1.19 (off) 4.2s
+it  15 beta    4 J   4.9551 vol 0.2320 (dil 0.3631 g -0.000) grey 29.7% ch 0.100 worst landing tilt15 az135 on XB2  33.5 cav 1.18 (off) 4.3s
+layout: built hold from it 15 (beta 4, index 1.02): each of 9 real cases keeps its strength index on the design as built within 1.05 x its own here (at least 0.5 x the worst, 0.66), and its compliance as built and gate-eroded within that of its own
+layout: beta 4 done: eroded design 1 bodies, main 100.0%; drawn bodies outside the main body: 0
+early check: index 1.02 after beta 4 (limit 3.00): the run goes on
+layout: connectivity 20.65 (limit 20.0); hottest body 4 at 21.88
+it  16 beta    8 J   8.9109 vol 0.2261 (dil 0.3833 g +0.003) grey 15.9% ch 0.100 worst landing tilt15 az135 on XB2  60.3 hold s 0.991 c 0.995 e 0.986 conn 20.65 cav 1.18 (off) 11.8s
+it  17 beta    8 J   9.2626 vol 0.2241 (dil 0.3814 g -0.002) grey 15.9% ch 0.100 worst landing tilt15 az135 on XB2  62.7 hold s 1.001 c 1.020 e 1.011 conn 19.87 cav 1.19 (off) 11.6s
+it  18 beta    8 J   8.9717 vol 0.2246 (dil 0.3819 g -0.001) grey 15.9% ch 0.100 worst landing tilt15 az135 on XB2  60.8 hold s 0.993 c 0.988 e 0.986 conn 19.96 cav 1.18 (off) 11.4s
+it  19 beta    8 J   8.8380 vol 0.2246 (dil 0.3821 g -0.001) grey 15.9% ch 0.100 worst landing tilt15 az135 on XB2  59.9 hold s 0.987 c 0.983 e 0.973 conn 19.97 cav 1.18 (off) 11.7s
+it  20 beta    8 J   8.7317 vol 0.2247 (dil 0.3821 g -0.001) grey 15.9% ch 0.100 worst landing tilt15 az135 on XB2  59.1 hold s 0.981 c 0.976 e 0.958 conn 19.97 cav 1.17 (off) 11.4s
+layout: connectivity 19.97 (limit 20.0); hottest body 4 at 21.13
+it  21 beta    8 J   8.6297 vol 0.2248 (dil 0.3821 g -0.001) grey 15.9% ch 0.100 worst landing tilt15 az135 on XB2  58.4 hold s 0.975 c 0.969 e 0.940 conn 19.97 cav 1.17 (off) 11.3s
+it  22 beta    8 J   8.4915 vol 0.2251 (dil 0.3824 g -0.001) grey 15.9% ch 0.100 worst landing tilt15 az135 on XB2  57.5 hold s 0.968 c 0.963 e 0.914 conn 19.97 cav 1.17 (off) 11.1s
+it  23 beta    8 J   8.3684 vol 0.2251 (dil 0.3824 g -0.001) grey 15.9% ch 0.100 worst landing tilt15 az135 on XB2  56.7 hold s 0.963 c 0.955 e 0.887 conn 19.97 cav 1.16 (off) 11.3s
+it  24 beta    8 J   8.2236 vol 0.2250 (dil 0.3824 g -0.001) grey 15.9% ch 0.100 worst landing tilt15 az135 on XB2  55.7 hold s 0.958 c 0.949 e 0.865 conn 19.97 cav 1.16 (off) 11.5s
+it  25 beta    8 J   8.0959 vol 0.2249 (dil 0.3825 g -0.001) grey 15.9% ch 0.100 worst landing tilt15 az135 on XB2  54.8 hold s 0.957 c 0.944 e 0.846 conn 19.97 cav 1.16 (off) 11.4s
+layout: connectivity 19.97 (limit 20.0); hottest body 4 at 21.10
+it  26 beta    8 J   8.0050 vol 0.2250 (dil 0.3825 g -0.001) grey 16.0% ch 0.100 worst landing tilt15 az135 on XB2  54.2 hold s 0.956 c 0.938 e 0.826 conn 19.97 cav 1.16 (off) 11.4s
+it  27 beta    8 J   7.9107 vol 0.2254 (dil 0.3828 g -0.000) grey 15.9% ch 0.100 worst landing tilt15 az135 on XB2  53.6 hold s 0.955 c 0.934 e 0.805 conn 19.98 cav 1.17 (off) 11.9s
+it  28 beta    8 J   7.8462 vol 0.2256 (dil 0.3828 g -0.000) grey 15.9% ch 0.100 worst landing tilt15 az135 on XB2  53.1 hold s 0.953 c 0.928 e 0.786 conn 19.98 cav 1.18 (off) 11.5s
+it  29 beta    8 J   7.7929 vol 0.2259 (dil 0.3828 g -0.000) grey 15.9% ch 0.100 worst landing tilt15 az135 on XB2  52.8 hold s 0.952 c 0.923 e 0.770 conn 19.98 cav 1.18 (off) 11.5s
+it  30 beta    8 J   7.7517 vol 0.2261 (dil 0.3828 g -0.000) grey 16.0% ch 0.100 worst landing tilt15 az135 on XB2  52.5 hold s 0.950 c 0.919 e 0.758 conn 19.99 cav 1.19 (off) 11.3s
+layout: beta 8 done: eroded design 1 bodies, main 100.0%; drawn bodies outside the main body: 0
+layout: connectivity 15.30 (limit 20.0); hottest body 4 at 16.28
+it  31 beta   16 J  15.6498 vol 0.2248 (dil 0.3805 g -0.003) grey  8.2% ch 0.100 worst landing tilt15 az135 on XB2  106 hold s 0.949 c 0.916 e 0.750 conn 15.30 cav 1.19 (off) 11.1s
+it  32 beta   16 J  15.2808 vol 0.2227 (dil 0.3801 g -0.004) grey  8.2% ch 0.100 worst landing tilt15 az135 on XB2  103 hold s 0.947 c 0.875 e 0.724 conn 22.22 cav 1.20 (off) 11.4s
+it  33 beta   16 J  15.0043 vol 0.2239 (dil 0.3810 g -0.002) grey  8.2% ch 0.100 worst landing tilt15 az135 on XB2  102 hold s 0.942 c 0.873 e 0.706 conn 19.83 cav 1.20 (off) 10.9s
+it  34 beta   16 J  14.7718 vol 0.2243 (dil 0.3813 g -0.001) grey  8.2% ch 0.100 worst landing tilt15 az135 on XB2  100 hold s 0.939 c 0.867 e 0.692 conn 19.75 cav 1.19 (off) 11.1s
+it  35 beta   16 J  14.5454 vol 0.2244 (dil 0.3813 g -0.001) grey  8.2% ch 0.100 worst landing tilt15 az135 on XB2  98.5 hold s 0.937 c 0.861 e 0.679 conn 19.83 cav 1.18 (off) 11.2s
+layout: connectivity 19.88 (limit 20.0); hottest body 4 at 21.01
+it  36 beta   16 J  14.2780 vol 0.2243 (dil 0.3813 g -0.002) grey  8.2% ch 0.100 worst landing tilt15 az135 on XB2  96.7 hold s 0.936 c 0.857 e 0.667 conn 19.88 cav 1.17 (off) 11.3s
+it  37 beta   16 J  14.0037 vol 0.2245 (dil 0.3818 g -0.001) grey  8.2% ch 0.100 worst landing tilt15 az135 on XB2  94.8 hold s 0.935 c 0.855 e 0.653 conn 19.90 cav 1.17 (off) 11.3s
+it  38 beta   16 J  13.8055 vol 0.2245 (dil 0.3819 g -0.001) grey  8.2% ch 0.100 worst landing tilt15 az135 on XB2  93.5 hold s 0.935 c 0.852 e 0.640 conn 19.93 cav 1.17 (off) 11.6s
+it  39 beta   16 J  13.6295 vol 0.2246 (dil 0.3820 g -0.001) grey  8.2% ch 0.100 worst landing tilt15 az135 on XB2  92.3 hold s 0.934 c 0.848 e 0.626 conn 19.94 cav 1.18 (off) 11.6s
+it  40 beta   16 J  13.4702 vol 0.2247 (dil 0.3820 g -0.000) grey  8.2% ch 0.100 worst landing tilt15 az135 on XB2  91.2 hold s 0.934 c 0.843 e 0.614 conn 19.95 cav 1.18 (off) 11.3s
+layout: connectivity 19.96 (limit 20.0); hottest body 2 at 21.00
+it  41 beta   16 J  13.3322 vol 0.2248 (dil 0.3820 g -0.001) grey  8.2% ch 0.100 worst landing tilt15 az135 on XB2  90.3 hold s 0.934 c 0.839 e 0.603 conn 19.96 cav 1.18 (off) 11.4s
+it  42 beta   16 J  13.2730 vol 0.2252 (dil 0.3824 g -0.000) grey  8.3% ch 0.100 worst landing tilt15 az135 on XB2  89.9 hold s 0.935 c 0.839 e 0.598 conn 19.97 cav 1.19 (off) 11.7s
+it  43 beta   16 J  13.2457 vol 0.2253 (dil 0.3825 g -0.000) grey  8.2% ch 0.100 worst landing tilt15 az135 on XB2  89.7 hold s 0.936 c 0.837 e 0.597 conn 19.97 cav 1.19 (off) 11.8s
+it  44 beta   16 J  13.2228 vol 0.2254 (dil 0.3825 g -0.000) grey  8.2% ch 0.100 worst landing tilt15 az135 on XB2  89.6 hold s 0.937 c 0.836 e 0.595 conn 19.98 cav 1.19 (off) 11.7s
+layout: beta 16 done: eroded design 1 bodies, main 100.0%; drawn bodies outside the main body: 0
+it  45 beta   32 J  17.7604 vol 0.2249 (dil 0.3809 g -0.003) grey  4.1% ch 0.100 worst landing tilt15 az135 on XB2  120 hold s 0.938 c 0.835 e 0.593 conn 15.93 cav 1.19 (off) 11.4s
+layout: connectivity 21.49 (limit 20.0); hottest body 4 at 22.61
+it  46 beta   32 J  17.2773 vol 0.2230 (dil 0.3806 g -0.004) grey  4.2% ch 0.100 worst landing tilt15 az135 on XB2  117 hold s 0.942 c 0.824 e 0.577 conn 21.49 cav 1.20 (off) 11.3s
+it  47 beta   32 J  17.1280 vol 0.2235 (dil 0.3813 g -0.002) grey  4.1% ch 0.100 worst landing tilt15 az135 on XB2  116 hold s 0.945 c 0.833 e 0.572 conn 20.07 cav 1.20 (off) 11.7s
+it  48 beta   32 J  17.0438 vol 0.2236 (dil 0.3815 g -0.001) grey  4.1% ch 0.100 worst landing tilt15 az135 on XB2  115 hold s 0.950 c 0.840 e 0.569 conn 19.85 cav 1.20 (off) 11.3s
+it  49 beta   32 J  16.9882 vol 0.2237 (dil 0.3817 g -0.001) grey  4.2% ch 0.100 worst landing tilt15 az135 on XB2  115 hold s 0.954 c 0.843 e 0.567 conn 19.90 cav 1.20 (off) 11.7s
+it  50 beta   32 J  16.9467 vol 0.2239 (dil 0.3816 g -0.001) grey  4.2% ch 0.100 worst landing tilt15 az135 on XB2  115 hold s 0.960 c 0.848 e 0.566 conn 19.93 cav 1.20 (off) 11.6s
+layout: connectivity 19.94 (limit 20.0); hottest body 2 at 20.98
+it  51 beta   32 J  16.9163 vol 0.2236 (dil 0.3816 g -0.003) grey  4.1% ch 0.100 worst landing tilt15 az135 on XB2  115 hold s 0.969 c 0.851 e 0.565 conn 19.94 cav 1.19 (off) 11.4s
+it  52 beta   32 J  16.8412 vol 0.2243 (dil 0.3823 g -0.001) grey  4.1% ch 0.100 worst landing tilt15 az135 on XB2  114 hold s 0.977 c 0.862 e 0.563 conn 19.95 cav 1.19 (off) 11.6s
+it  53 beta   32 J  16.7930 vol 0.2246 (dil 0.3825 g -0.001) grey  4.1% ch 0.100 worst landing tilt15 az135 on XB2  114 hold s 0.988 c 0.868 e 0.561 conn 19.96 cav 1.19 (off) 11.7s
+it  54 beta   32 J  16.7546 vol 0.2247 (dil 0.3825 g -0.000) grey  4.1% ch 0.100 worst landing tilt15 az135 on XB2  113 hold s 0.998 c 0.875 e 0.560 conn 19.97 cav 1.19 (off) 11.8s
+it  55 beta   32 J  16.7224 vol 0.2248 (dil 0.3826 g -0.000) grey  4.1% ch 0.100 worst landing tilt15 az135 on XB2  113 hold s 1.014 c 0.881 e 0.559 conn 19.97 cav 1.19 (off) 11.8s
+layout: connectivity 19.98 (limit 20.0); hottest body 2 at 21.03
+it  56 beta   32 J  16.7009 vol 0.2249 (dil 0.3826 g -0.001) grey  4.1% ch 0.100 worst landing tilt15 az135 on XB2  113 hold s 1.032 c 0.887 e 0.558 conn 19.98 cav 1.19 (off) 11.4s
+it  57 beta   32 J  16.6728 vol 0.2252 (dil 0.3829 g -0.000) grey  4.1% ch 0.100 worst landing tilt15 az135 on XB2  113 hold s 1.048 c 0.893 e 0.557 conn 19.98 cav 1.19 (off) 11.2s
+it  58 beta   32 J  16.6593 vol 0.2252 (dil 0.3829 g -0.000) grey  4.1% ch 0.100 worst landing tilt15 az135 on XB2  113 hold s 1.063 c 0.898 e 0.556 conn 19.99 cav 1.19 (off) 11.6s
+it  59 beta   32 J  16.6563 vol 0.2253 (dil 0.3829 g -0.000) grey  4.0% ch 0.100 worst landing tilt15 az135 on XB2  113 hold s 1.053 c 0.893 e 0.556 conn 19.99 cav 1.19 (off) 11.7s
+it  60 beta   32 J  16.6516 vol 0.2254 (dil 0.3830 g -0.000) grey  4.0% ch 0.100 worst landing tilt15 az135 on XB2  113 hold s 1.049 c 0.892 e 0.556 conn 19.99 cav 1.19 (off) 11.8s
+layout: connectivity 19.99 (limit 20.0); hottest body 2 at 21.05
+it  61 beta   32 J  16.6468 vol 0.2255 (dil 0.3830 g -0.000) grey  4.0% ch 0.100 worst landing tilt15 az135 on XB2  113 hold s 1.048 c 0.891 e 0.556 conn 19.99 cav 1.19 (off) 11.6s
+it  62 beta   32 J  16.6415 vol 0.2255 (dil 0.3830 g -0.000) grey  4.0% ch 0.100 worst landing tilt15 az135 on XB2  113 hold s 1.048 c 0.892 e 0.556 conn 19.99 cav 1.18 (off) 11.5s
+it  63 beta   32 J  16.6377 vol 0.2255 (dil 0.3830 g -0.000) grey  4.1% ch 0.100 worst landing tilt15 az135 on XB2  113 hold s 1.047 c 0.892 e 0.556 conn 19.99 cav 1.18 (off) 11.6s
+it  64 beta   32 J  16.6339 vol 0.2256 (dil 0.3830 g -0.000) grey  4.1% ch 0.100 worst landing tilt15 az135 on XB2  113 hold s 1.048 c 0.892 e 0.556 conn 19.99 cav 1.18 (off) 11.4s
+layout: stopped (max_stage) at it 64, beta 32, 638 s
+layout: beta 32 done: eroded design 1 bodies, main 100.0%; drawn bodies outside the main body: 0
+layout done: 675 s, peak 1.919692 GB
+build: organic surface at pitch 0.333 mm (x3), skins 0.50 cm3, field 7.61 cm3, in env - cuts 7.62 cm3 (layout 7.62, level offset +0.383 mm), fillet 2.5 mm, rims 1.0 mm, mesh 82,936 faces, 11 s
+audit: memory: build before the export cleanup: estimated peak 1.0 GB (held 0.58, gate 0.1, mesh 0.46) for a 25.5 x 26.2 x 47.6 mm part (2 M gate cells at 0.25 mm, 82,936 faces; held + the larger of gate and mesh, one after the other), limit 14 GB
+build: export cleanup: nothing to remove (1 s)
+build: export: 82,936 -> 82,936 faces, 0 degenerate + 0 folded faces dropped, 0 caps split (0 left), 0 shell(s) dropped [], 1 body(ies), watertight
+audit: memory: build before the export cleanup: measured peak 0.70 GB (estimate 1.04 GB)
+audit: memory: build before the solid check: estimated peak 0.7 GB (held 0.6, gate 0.1, mesh 0.0) for a 25.5 x 26.2 x 47.6 mm part (2 M gate cells at 0.25 mm; held + the larger of gate and mesh, one after the other), limit 14 GB
+audit: memory: build before the solid check: measured peak 0.75 GB (estimate 0.69 GB)
+solid check: PASS {"bodies_plain": 1, "specks_plain": 0, "bodies_eroded": 1, "eroded_volumes_mm3": [5305.8], "sealed_voids": [], "inner_shells": [], "necks": [], "drawn_not_in_main": [], "thin_walls": [], "thin_allowed": [], "acute_edges": 0, "ok": true}
+function check: {'skin_mm3': 0.0, 'skin_missing_mm3': 0.0, 'in_cuts_mm3': 0.0, 'outside_env_mm3': 0.0, 'ok': True}
+strength: worst index 0.88 in 'landing tilt30 az180 on XB3 [x2, limit 0.5]' at [-185.0, -80.8, 17.8] (vm:1.54, im)
+render failed: No module named 'matplotlib'
+RESULT {"name": "rearstop", "solid_ok": true, "mass_g": 9.39, "worst": 0.882, "function_ok": true, "bodies": 1}
+early check vs final: 1.02 after beta 4 -> 0.88 built (ratio 1.16)
+final field vs built: 0.75 on the layout's field -> 0.88 built (built / field 1.18)
+SUMMARY {"part": "rearstop", "name": "pack rear stop", "pas": "pass7", "tag": "g100", "gen_scale": 1.0, "smoke": false, "h": 1.0, "backend": "direct", "caps": {"min_stage": 6, "max_stage": 15, "hold_stage": 20}, "time_limit_s": 9000.0, "gen_cm3": 7.03, "setup_hash": "605e94747e5e", "fmm_path": "skfmm", "factor": "pardiso", "print_down_drone": [0.0, 1.0, 0.0], "status": null, "fail": null, "engine_solid_ok": true, "mass_drawn_g": 9.22, "mass_engine_g": 9.39, "worst_topo": 0.882, "worst_topo_case": "landing tilt30 az180 on XB3 [x2, limit 0.5]", "worst_drawn": 2.883, "worst_drawn_case": "landing tilt30 az180 on XB3 [x2, limit 0.5]", "total_s": 692, "peak_gb": 1.919692, "peak_rss_gb": 1.07, "iterations": 0, "layout_stop": "max_stage", "layout_s": 638, "hurried": false, "gate": {"gate": {"ok": true, "line": "/home/runner/work/nox/nox/duet/overseer/topo_runs/rearstop/pass7_g100/rearstop.stl PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [5305.8], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 0, 'ok': True}"}, "wall2": {"ok": true, "line": "/home/runner/work/nox/nox/duet/overseer/topo_runs/rearstop/pass7_g100/rearstop.stl PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [4979.3], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 0, 'ok': True}"}}, "print_extent_mm": [25.5, 26.2, 47.6], "mass_topo_g": 9.23, "accepted": true, "max_worst": 1.0, "rule": "requirement: worst <= 1.0 on the x 1 / limit loads (the fine-grid rate, topo_rate.py, is the final word)"}
