@@ -426,3 +426,128 @@ filled laptop slicing prompt per option). Coupons first, as section 6: the 15 % 
 **Viewer.** `duet/viewer/build.py` draws the Overseer V2's bottom feet as S05's print file on each node and shows it in the
 bumpers panel (`duet/overseer/print/tpu_soft/viewer_feet.json`, FEET_VIEW); the assembly is not changed (the arm-tube work owns
 v2.py and its model files). The 5 Dec TPU card's pictures still show Y01.
+
+## 11. Shape first, in the foaming spool (6 Dec)
+
+Spark, 6 Dec, on the 28 x 28 x 33 feet: "would it not make sense to choose a wider shape", "i just dont think we should be
+designing around the feet but desining around whats the best for reducing the impact and then fitting it to the nodes", then
+"because wouldent the best shape be a sphere". Then, relayed: "yes out sole goal here is to protect the drone i dont care about
+the bumpers", "these are easy to replace ... they are meant to break so the rest of the drone dosent", and "we will just be using
+the foaming so lets just make sure we have the settings right for those lets test the different settings for the spool we have
+and once the bumper design is ready we can test print". So this round picks the absorber's shape and the spool's setting
+together, on section 10's landing model, and fits the winner to the nodes after. TPU 95A and S05 are not candidates here; the
+only material is **Siraya Tech Flex TPU Air 65A-82A**. Script: `duet/overseer/tpu2_shape.py`.
+
+### 11.1 What the sources say
+
+- **The best absorber is a flat plateau that just reaches densification at the design energy** (Gibson and Ashby's shoulder
+  point, [MIT 3.054 lecture 16](https://ocw.mit.edu/courses/3-054-cellular-solids-structure-properties-and-applications-spring-2015/d7902e18aed019e6af0651e84a55e703_MIT3_054S15_L16_enab_trans.pdf),
+  P). For a set energy the peak force falls with the pad's area times its usable stroke, so width and height buy protection;
+  the outline matters through what it keeps in contact at every angle.
+- **Solid domes and hollow shells are the wrong law.** A solid dome snaps through; a lattice dome (re-entrant, chiral) mostly
+  does not ([Frontiers in Materials 2019](https://www.frontiersin.org/journals/materials/articles/10.3389/fmats.2019.00086/full), P).
+  A thin shell pressed flat stiffens linearly (Reissner) and then softens, F about E t^2.5 d^0.5 / R (Pogorelov;
+  [Nasto 2014](https://www.epfl.ch/labs/flexlab/wp-content/uploads/2017/12/43_2014_Nasto_JAM_LocalizedStructuresIndentedShells-compressed.pdf),
+  [arXiv 1604.03686](https://pdf.arxiv.org/pdf/1604.03686), P): a falling stiffness, not a plateau. Printed hollow elastomer
+  hemispheres peak near 20 N ([TU Delft](https://repository.tudelft.nl/record/uuid:94abbf4a-65e4-4652-a698-9afaa1586fcb), P),
+  where a foot here must pass a few hundred N.
+- **A sphere keeps its contact at any tilt** (rolling contact under its centre), where a flat-top column meets a tilted floor on
+  its rim and loses force fast: S05's law in 95A fell from 175 N at 0 deg to 110 N at 15 and 40 N at 30 (E, this round's angle
+  laws). But a sphere's contact starts as a point, so it spends stroke ramping up, and a hemisphere on a same-radius saucer has
+  only 6.7 mm before the saucer rim meets the floor at 45 deg (E). A sphere crown on a skirt (the "bullet") keeps both.
+- **Pattern and grading.** In TPU a honeycomb took about 42 % more energy than a gyroid, plateau 4.5 against 4.1 MPa,
+  densification 79 to 84 % against 83 to 86 % ([PMC8433625](https://pmc.ncbi.nlm.nih.gov/articles/PMC8433625/), P). Harder TPU
+  gives a steadier plateau, 70A the lowest peak and the most rebound (Bustihan 2025,
+  [PMC12656569](https://pmc.ncbi.nlm.nih.gov/articles/PMC12656569/), P). Graded honeycombs passed lower peaks only in the most
+  severe impacts (Bates 2019, [Bristol](https://research-information.bris.ac.uk/ws/files/183973872/1_s2.0_S0264127518308256_main.pdf),
+  P); a 3D auxetic re-entrant lattice wins above 13.3 mJ/cm3 ([Bath](https://researchportal.bath.ac.uk/en/publications/3d-auxetic-elastomeric-cellular-structures-for-impact-protection/), P).
+- **Sacrificial dampers are normal.** Ingenuity's legs pair a spring with a soft aluminium damper that yields and wears out over a
+  few hundred hard landings ([NASA](https://science.nasa.gov/blog/keeping-our-feet-firmly-on-the-ground), P): the same idea as
+  Spark's feet that break so the drone does not.
+
+**The spool** ([Siraya TDS](https://siraya.tech/pages/siraya-tech-flex-tpu-air-tds), P unless tagged; filament 1.15 g/cm3,
+230 to 270 C, fan 100, 30 to 60 mm/s, retraction 0, plate 30 to 45 C, dry 4 to 6 h at 70 to 80 C):
+
+| Nozzle C | Printed density g/cm3 | Shore A | Yield / break MPa | Starting flow (guide) | Flow used |
+|---|---|---|---|---|---|
+| 230 | 1.00 (E) | 82 (the spool's top, P) | 7.5 / 12.0 (E) | 85 to 90 % | 90 % (DEFAULT) |
+| 240 | 0.88 | 78 | 6.3 / 10.3 | 85 to 90 % | 85 % (DEFAULT) |
+| 250 | 0.70 | 71 | 4.4 / 7.2 | 65 to 70 % | 68 % |
+| 260 | 0.59 | 68 | 3.4 / 5.0 | 55 to 60 % | 58 % |
+| 270 | 0.51 | 63 | 2.8 / 3.8 | 50 to 55 % | 53 % |
+
+The TDS measures 240 to 270 C only; its own temperature guide reads harder (85A, 75A, 70A, 65A) than its measured table, which is
+used here. No modulus is given.
+
+### 11.2 How it is tested (F; laws E)
+
+Section 10's landing model v2 and cases (33 landings at 30 cm, ladders to the safe height, side hits, skids, bounce), with:
+- **Each foot at its real angle.** Every foot's law is taken, case by case, at the angle between its axis and the drop (the
+  splayed feet meet a flat floor at 15 deg, a 30 deg tilt up to 45 deg): v3's column law with the platen tilted, the pattern's
+  off-axis plateau. The ground meets the foot at its support point in that direction (a column's rim, a sphere's point under
+  its centre), so the moment on the node follows the shape.
+- **The saucer.** A foot wider than the node face (R 12.2, M) stands on a rigid PCTG saucer, 2.4 mm flange (DEFAULT) on the face
+  with the same two M3 (4.4 mm longer screws, C); its rim is a hard stop.
+- **The foam.** The solid's modulus scales by Gent's Shore relation against 95A (0.24 at 230 C to 0.09 at 270 C, E), the
+  lattice's densification by printed over filament density, grams by printed density. Shells use the Reissner then Pogorelov
+  law (`duet/lib/dome_model.py`), extra perimeters as a thin wall in parallel.
+- **Equal landing, lowest force.** Every lattice variant's infill is the energy-best one under the lowest force cap that still
+  takes a set energy along the foot's own axis: 2.5 J main (a one-foot 30 cm landing takes 1.6 to 3.8 J per foot, F), 1.7 J soft and 3.75 J
+  firm for the key shapes. Shells run as drawn. All eight feet alike (DEFAULT).
+
+**Variants: 220** (`tpu2_shape.py variants`): 34 shapes x the five settings at 2.5 J, plus the five key shapes (R 20 x 40 and
+R 24 x 48 columns, pad R 28 x 22, hemisphere R 24, bullet R 22 x 44) x five settings at 1.7 and 3.75 J.
+- Columns R 17 to 24, 33 to 48 tall, and R 14 x 45 on today's dish; a pad R 28 x 22; a flared frustum; a ring; square; oval.
+- Gyroid and 3D honeycomb; 2 and 3 walls; an open lattice; graded (soft top) and nested two-stage.
+- Spheres and domes: hemispheres R 20, 24, 28; a cap R 30 x 18; bullets R 18 x 36, R 22 x 44, R 16 x 48 (and in gyroid); an
+  egg; a sphere R 16 x 30 on today's dish; hollow hemisphere (12 walls) and hollow bullet (8 walls); a 4-wall shell over a
+  honeycomb core (hemisphere and bullet); and the round-3 crush dome about the node (R 31, gyroid, half-angle 61) re-tested.
+
+**Ranking (Spark: protect the drone; the feet are sacrificial).** Gate: no foot past 85 % of its stroke in any 30 cm landing
+(no bottoming). Score: the drone's worst utilisation over the 30 cm landings (every node and joint and the strap, F); within 3 %
+the lighter feet. A foot's stress against its break strength (tear risk), the safe height, side hits, skids, bounce and
+durability are reported, never gate. `tpu2_shape.py collect` writes `duet/results/tpu2/shape/summary.json` with the pick, the
+best per setting, and per family the best flat and tilted (spheres and domes against columns).
+
+### 11.3 Fitting a wider foot to the nodes (C; `duet/results/tpu2/shape/room.json`)
+
+- **Rods and parts: no blocker.** Nothing of the assembly (domes left out) stands within 90 mm in front of any bottom node's face
+  along its foot axis; the nearest part behind the face plane is the node itself, 0.27 to 0.78 mm behind it. A flat saucer on the
+  face clears; a wider foot only needs the saucer.
+- **Swap path:** the swap opening clears by 64 mm (C); feet under the bottom nodes stay outside it. V2 has no funnel yet; the box
+  funnel is designed round the cage and feet, so the wider outline is its input, not a limit.
+- **To check on the pick (not blockers):**
+  - the saucer flange past the R 12.2 face is a cantilever: ribs or a thicker flange on the pick, strength-checked;
+  - an edge-loaded wide foot puts a moment on the two M3 inserts: about 500 N per screw at 400 N 20 mm off axis (E) against
+    about 910 N an insert (E);
+  - hollow domes print crown down or with supports;
+  - ground clearance rises with the crown (`ride_mm_vs_y01` per variant);
+  - mass: about 4 to 8 g of saucer a foot (E); balance is checked on the pick (eight alike feet on mirror-placed nodes move
+    the CG left-right by nothing, fore-aft by their mass times the nodes' offset).
+- **No node change is needed** for any variant here (NOTES.md not touched). A wider node face would support a wider saucer
+  without a cantilever; that is an option for the node worker, not a requirement.
+
+### 11.4 DEFAULTs (and the alternative)
+
+- Gent's Shore-to-modulus law for the foam (alternative: the dome_model density fit, which would make the hot settings stiffer).
+- 230 C extrapolated (no TDS row; alternative: leave it out until a coupon measures it).
+- Flow 90 / 85 % at 230 / 240 C and mid-range above (alternative: Siraya's lower bounds, a little lighter and softer).
+- 2.5 J design energy (alternative: 1.7 or 3.75 J, run for the key shapes).
+- All eight feet alike; saucer flange 2.4 mm.
+
+### 11.5 Coupons (for the test print)
+
+Five small honeycomb cubes, one per setting (230, 240, 250, 260, 270 C, Siraya's flow for each), weighed and pressed by hand or
+dropped with a 1 kg mass, settle the setting faster than a full set of feet: they check the printed density and stiffness the
+model takes from the TDS. Files and the slicing prompt come with the pick.
+
+### 11.6 Run
+
+20 GitHub jobs, `tpu-shape-a` to `tpu-shape-t` (`duet/gh_runs/overseer_tpu_shape.json`), 11 variants a job, 4 at a time;
+results in `duet/results/tpu2/gh/shape-*/shape/<id>.json`, then `python3 duet/overseer/tpu2_shape.py collect`.
+- Smoke (shared box, M): P013 (R 20 x 40 column, 250 C), 3 landings and a ladder step, passed in 628 s. A tail check on P123
+  (bullet R 22 x 44, 250 C: ladder, side walls, a skid, bounce, save, collect) passed in 213 s.
+- Measured (M): about 28 s CPU a landing, 0.8 to 0.9 GB a variant. A variant is about 60 landings (scan, ladders, confirms,
+  skids), so about 30 min a core; a job 1 to 2.5 h (E), under its 240 min cap, and a timed-out job resumes on the saved ones.
+- The tuned infill spreads as meant (E): at 2.5 J along the axis, R 17 x 40 takes 0.26 infill and 410 N, R 24 x 40 0.18 and
+  300 N; the pad R 28 x 22 has only 18 mm of stroke and needs 1080 N.
