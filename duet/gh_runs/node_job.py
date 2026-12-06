@@ -253,6 +253,9 @@ def main():
     ap.add_argument("--all-cases", action="store_true", help="the run on every case the check rates (setup.json cases_all), not each "
                     "family's governing cases picked on the drawn node: the first GitHub runs (5 Dec) failed on handling cases they never "
                     "saw (T1, T3, B2, RB at a long rod's middle); run folders <pass>_a<scale x 100>")
+    ap.add_argument("--set", dest="sets", action="append", default=[], help="key=value for topo_run's Settings (nodes12: finish=drawn keeps "
+                    "the drawn bodies whole; the organic finish keeps them as 2.5 mm skins and left B1's and T2's walls at 1.1 to 1.6 "
+                    "round the cuts, as on pod 1); the run's folder gets a suffix per setting (finish=drawn: fd)")
     a = ap.parse_args()
     os.chdir(ROOT)
     part, pas = a.part, a.pas
@@ -267,6 +270,9 @@ def main():
         tag += f"h{int(round(a.h_abs * 100))}"
     elif fine:
         tag += f"h{int(round(a.h_scale * 100))}"
+    for kv in a.sets:                       # a run with other settings never lands in an older run's folder
+        k_, v_ = kv.split("=", 1)
+        tag += {"finish=drawn": "fd"}.get(kv, "".join(w[0] for w in k_.split("_")) + v_.replace(".", "p")[:6])
     d = os.path.join("duet/overseer/topo_runs", part, f"{pas}_{tag}")
     work = os.path.join(ROOT, "duet/gh_runs/work", f"{part}_{pas}_{tag}")
     os.makedirs(d, exist_ok=True); os.makedirs(work, exist_ok=True)
@@ -300,7 +306,7 @@ def main():
         tl = max(1800, int(a.minutes * 60 - (time.time() - T0) - RESERVE_S))
         say(f"h {h}, gen {gen} cm3 x {a.scale} = {g}, time limit {tl} s")
         rc, _ = run([sys.executable, "duet/overseer/topo_run.py", part, "--pass", pas, "--h", h, "--tag", tag, "--gen-scale", a.scale,
-                     "--time-limit", tl, "--max-worst", "1.0"] + CAPS + ["--gen", g], capture=False)
+                     "--time-limit", tl, "--max-worst", "1.0"] + CAPS + [x for kv in a.sets for x in ("--set", kv)] + ["--gen", g], capture=False)
         say(f"topo_run rc {rc}")
         if rc is not None and (rc < 0 or rc == 137):      # killed (memory): keep the checkpoints, the next attempt resumes
             sys.exit(137)
@@ -310,7 +316,7 @@ def main():
     say(f"run: mass {s.get('mass_drawn_g')} -> {s.get('mass_topo_g')} g, worst {s.get('worst_drawn')} -> {s.get('worst_topo')}, "
         f"accepted {s.get('accepted')}")
     row = post(part, pas, d, work, s, h_check=h if fine else None)
-    row.update(h=h, gen_cm3=g, scale=a.scale, layout=a.layout or None, run_cases=len(js["cases"]), job_s=round(time.time() - T0))
+    row.update(h=h, gen_cm3=g, scale=a.scale, layout=a.layout or None, sets=a.sets or None, run_cases=len(js["cases"]), job_s=round(time.time() - T0))
     json.dump(row, open(os.path.join(d, "post.json"), "w"), indent=1, default=float)
     say("POST", json.dumps({k: row.get(k) for k in ("node", "run", "ok", "mass_g", "drawn_g", "req", "req_pass", "solid", "fields_grown_mm3",
                                                      "land_v1_node_cm", "l30")}, default=float))

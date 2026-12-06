@@ -62,6 +62,8 @@ SKIN_BEND = 0.0       # off at 0; else the mouth pressure (MPa) the skin's lengt
 L2_SHADOW = -1.0      # off below 0; else the L2 field's shadow is room (the coordinator, 5 Dec, DEFAULT: NA / S0 sit wholly in the
                       # L2's field): the field cells behind a solid that stays (the node's socket skins with their rods, the carbon
                       # members) as seen from the L2's optical centre; each caster shrunk this much (mm) for the grid's cells
+CLIP_MM = {}          # node -> mm: its room clipped to the drawn node's box + mm a side (topo_prep CLIP; nodes12, 5 Dec: B0 and B7
+                      # read 456,192 / 360,448 cells at h 1.0 over the engine's 300,000; the far corners of their rod room are envelope waste)
 SKIN_FACE = True      # the skin room skins the seat's face; False keeps the face as each drone's setup draws it (the coordinator, 5 Dec:
                       # bumper nodes keep their faces drawn until the TPU bumper pick lands)
 VARIANT = "base"
@@ -133,6 +135,12 @@ VARIANTS = dict(
     # (l2_shadow below), so growth there blocks nothing more; room outside the field as full26. Not taken: NA moved out of the
     # field (a layout change through the nose), growth anywhere in the field (Spark's field rule)
     full26_l2s=dict(skin_mm=2.6, skin_bend_MPa=20.0, skin_face=False, skin_floor_d=100.0, l2_shadow_mm=0.5),
+    # B0 and B7 (nodes12, 5 Dec): over the engine's 300,000 cells at h 1.0 (456,192 / 360,448), so the room is clipped to the drawn
+    # node's box + 10 / + 4 mm a side (E, scratch clipest: 76 / 86 % of the room kept; M: B0 286,720 cells, B7 at + 6 still read
+    # 315,392); h stays 1.0 so the rating stays at h 1.0
+    full26_c10=dict(skin_mm=2.6, skin_bend_MPa=20.0, skin_face=False, skin_floor_d=100.0, clip_mm={"B0": 10.0, "B6": 10.0}),
+    full26_b7x_c4=dict(skin_mm=2.6, skin_bend_MPa=20.0, skin_face=False, skin_floor_d=100.0, print_down={"B7": [1.0, 0.0, 0.0]},
+                       clip_mm={"B7": 4.0}),
 )
 
 
@@ -140,15 +148,16 @@ def params():
     return dict(variant=VARIANT, lining_mm=LINING, tear_scout_mm=TEAR_SCOUT, tear_overseer_mm=TEAR_OS, grow_mm=GROW, hub_frac=HUB_FRAC,
                 hub_min_mm=HUB_MIN, neigh_deg=NEIGH_DEG, webs=WEBS, full_hull=FULL_HULL, sleeve_mm=SLEEVE, sock_k=SOCK_K, print_down=PRINT_DOWN, seat_room=SEAT_ROOM,
                 bond_k=BOND_K, skin_mm=SKIN, skin_tau_MPa=SKIN_TAU, skin_sf=SKIN_SF, skin_floor_d=SKIN_FLOOR_D, skin_bend_MPa=SKIN_BEND,
-                skin_face=SKIN_FACE, l2_shadow_mm=L2_SHADOW)
+                skin_face=SKIN_FACE, l2_shadow_mm=L2_SHADOW, clip_mm=CLIP_MM)
 
 
 def set_variant(name, **over):
     """set this process's room numbers to one entry of VARIANTS (over the DEFAULTs), with any overrides"""
     global LINING, GROW, HUB_FRAC, HUB_MIN, NEIGH_DEG, WEBS, FULL_HULL, SLEEVE, VARIANT, SOCK_K, BOND_K, SKIN, SKIN_TAU, SKIN_FLOOR_D, SKIN_BEND, SKIN_FACE
-    global PRINT_DOWN, SEAT_ROOM, L2_SHADOW
+    global PRINT_DOWN, SEAT_ROOM, L2_SHADOW, CLIP_MM
     kw = dict(VARIANTS.get(name, {}), **over)
     L2_SHADOW = float(kw.get("l2_shadow_mm", -1.0))
+    CLIP_MM = {k: float(v) for k, v in (kw.get("clip_mm") or {}).items()}
     SEAT_ROOM = str(kw.get("seat_room") or "")
     PRINT_DOWN = {k: [float(x) for x in v] for k, v in (kw.get("print_down") or {}).items()}
     SOCK_K = dict(kw.get("sock_k") or {}); BOND_K = dict(kw.get("bond_k") or {})
@@ -619,6 +628,9 @@ def install(mod, drone):
             the L2's above all): the setup keeps the L2's and the cameras' cones; the flow sensor's (straight down, 40 deg), which
             main() leaves out with the pack's, is added here for the nodes"""
             pdn = PRINT_DOWN.get(name.split(" ", 1)[1]) if name.startswith("node ") else None
+            cm = CLIP_MM.get(name.split(" ", 1)[1]) if name.startswith("node ") else None
+            if cm is not None and hasattr(mod, "CLIP"):          # topo_prep clips the room to the drawn node's box + cm a side
+                mod.CLIP[key] = cm
             row = next((r for r in D.parts if r["name"] == name), None)
             old = row.get("print_down") if row is not None else None
             if pdn is not None and row is not None:                 # this node printed with another face down (the setup's frame)
