@@ -1,0 +1,53 @@
+<title>Motor plate crack test</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0a0d18);--ink:light-dark(#0b0d12,#e9ecf5);--mut:light-dark(#5b6170,#9aa2b8);--zone:light-dark(#eef2ff,#141a2e);--blue:light-dark(#1240e0,#5b7cff);--grn:light-dark(#0a8f4e,#3ed68a);--rule:light-dark(#d5dae6,#28304a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;margin:0;overflow-x:clip}
+.band{padding-block:clamp(22px,3.5vw,44px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.strip{background:var(--blue);color:#fff;padding-block:22px}
+h1{font:600 clamp(28px,4.2vw,44px)/1.05 "Space Grotesk",sans-serif;letter-spacing:-.02em;margin:0}
+.strip p{margin:.4em 0 0;font-size:17px;opacity:.92}
+h2{font:600 22px/1.15 "Space Grotesk",sans-serif;margin:0 0 10px}
+h2 span{font:500 14px Inter,sans-serif;color:var(--mut);margin-left:8px}
+.wrap{max-width:1240px}
+.opt{margin-top:26px}
+.pics{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:14px}
+img{width:100%;height:auto;display:block;border-radius:4px;border:1px solid var(--rule);background:#fff}
+</style>
+
+<div class="band strip">
+  <div class="wrap">
+    <h1>Motor plate crack test</h1>
+    <p>3, 4, 5, 6 mm plates, each with its own screw length. Nothing sent to the printer.</p>
+  </div>
+</div>
+
+<div class="band">
+  <div class="wrap">
+    <h2>How it goes together<span>bench mount left, thrust stand right</span></h2>
+    <img src="pics/_assembly.png" alt="Plate on the bench mount and on the thrust stand adapter">
+
+    <div class="opt">
+      <h2>Plates<span>PCTG-CF, label on the underside</span></h2>
+      <div class="pics">
+        <img src="pics/plate_3S.png" alt="3 mm plate, M3 x 6">
+        <img src="pics/plate_4S.png" alt="4 mm plate, M3 x 7">
+        <img src="pics/plate_5S.png" alt="5 mm plate, M3 x 8">
+        <img src="pics/plate_6S.png" alt="6 mm plate, M3 x 9">
+        <img src="pics/plate_3G.png" alt="today's grown 3 mm plate">
+      </div>
+    </div>
+
+    <div class="opt">
+      <h2>Mount and stand adapter<span>PCTG</span></h2>
+      <div class="pics">
+        <img src="pics/mount.png" alt="bench mount">
+        <img src="pics/stand_adapter.png" alt="thrust stand adapter">
+      </div>
+    </div>
+  </div>
+</div>

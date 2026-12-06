@@ -81,11 +81,14 @@ def pi_box(name):
 SHELF_Z0, SHELF_T = Z_PI + PI_T + PORTS[2] + 2.4, 3.0   # shelf: 2.4 over the Pi's ports, 4.7 over the cooler (C); 3.0 printed (his plate is 1.6 carbon)
 SHELF_TOP = SHELF_Z0 + SHELF_T                          # -40.5
 STACK_P = 30.5                                          # FC stack pattern (spec), Ø4 board holes
-STANDOFF = 3.0                                          # his nylon standoff nut under the bottom board (core_v4 STANDOFF, E)
+STANDOFF = 3.0                                          # the stack's insert bosses on the shelf top, 3.0 (C, 6 Dec; was his nylon standoff nut, core_v4 STANDOFF): Z_PB unchanged
 PB = (60.0, 60.0, 10.0)                                 # power board keep-out (Spark 4 Dec 01:02Z: bigger round the edges; E)
 SPACER, GROM = 10.0, 1.0                                # M3 nylon standoff between the power board and the FC (E, set by the board's 10 keep-out + 2) + the FC's grommet (his GROM)
 FC = (36.0, 36.0, 8.0)                                  # MicoAir743-Lite (spec)
-NUT_H = 4.0                                             # M3 nylon nut (E)
+NUT_H = 4.0                                             # M3 nylon nut (E; the stack no longer uses one, 6 Dec)
+STACK_BOSS = 10.0                                       # Ø of the stack's 4 insert bosses on the shelf top: wall 3.0 round the insert (C, 6 Dec)
+STACK_INSERT = (4.0, 5.7)                               # Ruthex M3 x 5.7 heat-set insert, from above; hole Ø4.0 through boss + shelf (6.0), as the flow bosses (spec)
+STACK_SCREW = "M3 x 20"                                 # ISO 4762 (2.5 hex) down through FC, grommets, spacers and power board into the insert (C: 4.8 in it)
 # the shelf's items (C; 4 Dec, the turned Pi and the raised core), each 2.0 or more off the others and the power board's keep-out:
 # the UBEC in its front bay (1 behind the front wall's inner face), the RX on its side in the front bay's -y strip (16 x 6 x 12, 2.0
 # off the UBEC, antennas out the open -y side); behind the power board, between the board's keep-out (x -30) and the core's rear
@@ -216,30 +219,33 @@ def layout():
     add("flow clip", box([FLOW_C[0] - 13.8, -11.2, FLOOR_Z0 - FLOW[2] - 0.3 - CLIP_FLOOR], [FLOW_C[0] + 13.8, 11.2, FLOOR_Z0]), 5.0,
         "his clip v1 (mass E)", "his clip v1", "flow clip v1", "flow cup", "same", "", "", group="core structure", parent="flow MTF-02P")
 
-    # --- shelf: the stack (his studs) on the thrust axis, the UBEC bay ahead of it, the cap, RX and switch behind it
+    # --- shelf: the stack (on insert bosses, screws from above, 6 Dec) on the thrust axis, the UBEC bay ahead of it, the cap, RX and switch behind it
     add("shelf (core, 3.0)", box([-52.0, -32.0, SHELF_Z0], [57.0, 32.0, SHELF_TOP]), 0.0, "C", "the core's shelf (geometry later)",
         "the S500 top plate (carbon 1.6)", "the core's shelf", "changed", "the Duet's printed core in place of his carbon plates", "",
         group="core structure", outline_only=True)
     add("power board keep-out", box([-PB[0] / 2, -PB[1] / 2, Z_PB], [PB[0] / 2, PB[1] / 2, Z_PB + PB[2]]), 14.0,
         "E keep-out 60 x 60 x 10 (board not on hand; mass held at the 4-in-1's 14 g, E)",
-        "on 4 x M3 x 30 studs up from under the shelf (30.5 square), a 3.0 M3 nylon standoff nut on each stud under it",
+        "on 4 Ø10 x 3.0 bosses on the shelf top (30.5 square), a Ruthex M3 x 5.7 insert set from above in each; 4 x M3 x 20 down from "
+        "above through the FC, its grommets, 10 spacers and the board into them (6 Dec)",
         "the 4-in-1 ESC on M3 x 30 up through the top plate's 30.5 holes, a 3.0 nylon standoff nut under it (core_v4 STACK_*, STANDOFF)",
-        "a 44 x 43.5 4-in-1 on 4 Ø10 posts with Ruthex inserts, M3 x 18 down from above", "same",
-        "his studs and standoff nut; square to the core (his turned 45 deg on the S500 slots)",
+        "a 44 x 43.5 4-in-1 on 4 Ø10 posts with Ruthex inserts, M3 x 18 down from above", "changed",
+        "row 27's way (Ruthex in bosses, screws from above) in place of his studs from below (6 Dec, Spark: no way to screw it on): a stud "
+        "went in only before the Pi, up through the floor's open middle with the pack out, and could not be reached again with the Pi "
+        "in; now the stack goes on and off from above with the Pi in; square to the core (his turned 45 deg on the S500 slots)",
         "battery 12 AWG pair in at its rear edge (the cap across the pads); the 4 motor lead sets out at its corners to the arms; "
         "UBEC and buck leads off its front edge", screws=[
-            dict(name=f"stack stud M3 x 30 {k}", seat=[x, y, SHELF_Z0], axis=[0, 0, -1], d_tool=3.0, length=0.0, stage=1,
-                 tool="L-key from the side under the shelf (Pi not in yet), the standoff nut on top tightens it",
-                 side=[0, 1.0 if y > 0 else -1.0, 0]) for k, (x, y) in enumerate(STUDS)])
+            dict(name=f"stack insert M3 {k}", seat=[x, y, SHELF_TOP + STANDOFF], axis=[0, 0, 1], d_tool=10.0, length=60.0, stage=1,
+                 tool="heat-set iron from above (Ø5 tip on a Ø10 barrel, E), on the bench before anything goes in")
+            for k, (x, y) in enumerate(STUDS)])
     add("FC MicoAir743-Lite", box([-FC[0] / 2, -FC[1] / 2, Z_FC], [FC[0] / 2, FC[1] / 2, Z_FC + FC[2]]), 10.0, "spec 36 x 36 x 8",
-        "on the same studs over the power board: a 10 nylon standoff (E) and its own grommet on each stud, 4 x M3 nylon nuts from above",
+        "over the power board on the same 4 x M3 x 20 from above: a 10 M3 nylon spacer (E) and its own grommets on each (6 Dec)",
         "on the ESC on its own grommets, 4.3 over it; nylon nuts from above; turned 45 deg (PX4 SENS_BOARD_ROT yaw 45)",
         "on the 4-in-1 (the MicoAir stack), M3 x 18 down into the posts", "changed",
         "10 standoffs (his 4.3 gap) so the FC clears the power board's 10 keep-out by 2.6; square: SENS_BOARD_ROT 0 (his yaw 45)",
         "USB-C to the Pi (down the stack's -y side to the Pi's aft USB); UART to the flow (down the front), to the RX (aft); "
         "ESC signal to the power board", screws=[
-            dict(name=f"FC nylon nut {k}", seat=[x, y, Z_FC + 1.6 + NUT_H], axis=[0, 0, 1], d_tool=8.0, length=150.0, stage=5,
-                 tool="nut driver from above") for k, (x, y) in enumerate(STUDS)])
+            dict(name=f"FC stack M3 x 20 {k}", seat=[x, y, Z_FC + 1.6 + GROM], axis=[0, 0, 1], d_tool=5.0, length=150.0, stage=5,
+                 tool="2.5 hex key from above") for k, (x, y) in enumerate(STUDS)])
     add("UBEC 5 V", box(*shelf_box("UBEC 5 V")), 15.0, "E 48 x 20 x 9 (any 5 V 5 A, 43-50 x 17-25 x 7-10)",
         "in a bay on the shelf's front (x 31 to 55, y +-24, 2.0 rails), VHB tape under it and one zip tie over it through the shelf",
         "bay ahead of the Pi on the hub deck, zip ties, no screws (core_v4 UBEC_BAY)", "on edge between 2.0 rims, a zip tie",
@@ -754,7 +760,7 @@ def draw(A, P, l2b, l2a, strips, res, nose=None):
     dd.text((14, 36), "orange: the L2's whole field (360 x 96, negative mode)   red dashes: the least nose round the L2 (4 x 3 mm rods to one apex"
             + (f", about {nc['blocked_pct']} % of its field" if nc else "") + ")   blue: prop discs   grey: row 27 rods   hatched: power board keep-out   red dots: screws",
             fill=(60, 60, 60, 255), font=fsmall)
-    dd.text((14, 812), "core close-up: floor (Pi on his Ø7 posts, buck bay ahead, flow clip under the front), shelf (FC stack on his M3 x 30 studs, UBEC bay "
+    dd.text((14, 812), "core close-up: floor (Pi on his Ø7 posts, buck bay ahead, flow clip under the front), shelf (FC stack on 4 insert bosses, M3 x 20 from above, UBEC bay "
             "ahead, cap, RX and switch behind)", fill=(60, 60, 60, 255), font=fsmall)
     img.convert("RGB").save(OUT_PNG)
 
@@ -781,9 +787,10 @@ def main():
         tags=dict(spec="maker datasheet", P="measured", E="estimated", C="this layout", M="row 27 mesh"),
         sources=SPK, levels=dict(floor_bottom=FLOOR_Z0, floor_t=FLOOR_T, pi_board_underside=Z_PI, shelf=[SHELF_Z0, SHELF_TOP],
                                  power_board=[Z_PB, Z_PB + PB[2]], fc=[Z_FC, Z_FC + FC[2]], tag="C (floor bottom M, row 27)"),
-        stack=dict(pattern_mm=STACK_P, studs="4 x M3 x 30 up from under the shelf (his)", standoff_nut_mm=STANDOFF, spacer_mm=SPACER,
-                   grommet_mm=GROM, nut="M3 nylon from above", stud_used_mm=round(SHELF_T + STANDOFF + 1.6 + SPACER + GROM + 1.6 + NUT_H, 1),
-                   stud_proud_mm=round(30.0 - (SHELF_T + STANDOFF + 1.6 + SPACER + GROM + 1.6 + NUT_H), 1), sens_board_rot_yaw_deg=0,
+        stack=dict(pattern_mm=STACK_P, bosses=f"4 x Ø{STACK_BOSS:g} x {STANDOFF:g} on the shelf top, Ruthex M3 x {STACK_INSERT[1]:g} from above "
+                   f"(Ø{STACK_INSERT[0]:g} through)", screws=f"4 x {STACK_SCREW} ISO 4762 down from above", spacer_mm=SPACER, grommet_mm=GROM,
+                   screw_clamp_mm=round(1.6 + SPACER + GROM + 1.6 + GROM, 1),
+                   screw_in_insert_mm=round(float(STACK_SCREW.split(' x ')[1]) - (1.6 + SPACER + GROM + 1.6 + GROM), 1), sens_board_rot_yaw_deg=0,
                    tag="E (the spacer is set by the power board's height: measure)"),
         power_switching="12 V buck -> light switch (manual, on the shelf, lever aft) -> both strips (DEFAULT; alternative: an FC switched "
                         "output (PINIO / relay pad), if the MicoAir743-Lite has one, so the radio switches them)",

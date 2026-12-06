@@ -345,7 +345,7 @@ def face_walls(D):
 # ------------------------------------------------------------------------------------------------ the core on Spark's mounts
 def core_v2(D, p):
     """the core round Spark's mounts (elec_layout): floor tray (Pi posts, buck bay, the flow clip's insert bosses on a front tab),
-    the shelf (stack studs, Ø7 driver holes over the Pi's screws, UBEC bay, zip-tie slots), a top ring with the arm and roof
+    the shelf (the stack's four Ø10 insert bosses, Ø7 driver holes over the Pi's screws, UBEC bay, zip-tie slots), a top ring with the arm and roof
     hubs; a front wall and a +y wall join them; the -y side is open between floor and shelf for the Pi's side slide. Every stock
     piece keeps 2 outside the props' discs (the wash). V2 B (PACK_FRONT_CORE, 4 Dec): the Pi turned, its plugs out a window in the
     front wall; the pack's front tucks under the floor, which carries its front claws and returns and the XT60W-M's sleeve; the
@@ -388,9 +388,12 @@ def core_v2(D, p):
     if fcore:                                       # rear posts under the top rear hubs CKT, floor to top (CKB at their feet)
         for sy in (1, -1):
             sol.append(G.rbox([x0, sy * 16.0 - 3.0, z0], [x0 + 6.0, sy * 16.0 + 3.0, z1], 1.0))
-    # shelf holes: stack studs Ø3.4, Ø7 driver holes over the Pi's screws, zip-tie slot pairs
+    # the stack's mount (6 Dec, Spark: "no way to screw on"): a Ø10 x 3.0 boss on the shelf top at each of the 30.5 holes, a Ruthex
+    # M3 x 5.7 set from above in a Ø4.0 hole through boss and shelf; the stack screws down into them from above (was: Ø3.4 for his
+    # M3 x 30 studs up from under the shelf). Shelf holes: those, Ø7 driver holes over the Pi's screws, zip-tie slot pairs
     for (x, y) in EL.STUDS:
-        cuts.append(G.cyl([x, y, zt0 - 1], [x, y, zt1 + 1], 1.7, seg=20))
+        sol.append(G.cyl([x, y, zt1 - 0.5], [x, y, zt1 + EL.STANDOFF], EL.STACK_BOSS / 2, seg=40))
+        cuts.append(G.cyl([x, y, zt0 - 1], [x, y, zt1 + EL.STANDOFF + 1], EL.STACK_INSERT[0] / 2, seg=24))
     for (x, y) in EL.PI_HOLES:
         cuts.append(G.cyl([x, y, zt0 - 1], [x, y, zt1 + 1], 3.5, seg=28))
         bcut.append(G.cyl([x, y, z1 - 6.0], [x, y, z1 + 1.0], 3.0, seg=28))                  # the driver's notch in the top ring
@@ -446,7 +449,7 @@ def core_v2(D, p):
     D.part("core", G.diff(G.union([body] + hubs), d._rebore(D, "core", cuts)), role="structure", material=p.get("CORE_MAT", "pctg"),
            printed=True, group="core", color="#e8e4da",
            note="V2 core round Spark's mounts (elec_layout): floor tray with his Ø7 Pi posts, the buck bay and the flow clip's two Ø12 x "
-                "6.5 insert bosses; the 3.0 shelf with the stack's stud holes, Ø7 driver holes and the UBEC bay; a top ring with the "
+                "6.5 insert bosses; the 3.0 shelf with the stack's four Ø10 x 3 insert bosses, Ø7 driver holes and the UBEC bay; a top ring with the "
                 "arm and roof hubs; front and +y walls (the -y side open for the Pi's side slide); the Pi's plugs out the front wall's "
                 "window; the pack's front claws and returns and the XT60W-M's sleeve under the floor; 2 outside the props' wash. "
                 "Drawn: the topology run replaces it")
@@ -491,8 +494,9 @@ def elec_v2(D, p):
     pb_lo, pb_hi = [-pb[0] / 2, -pb[1] / 2, EL.Z_PB], [pb[0] / 2, pb[1] / 2, EL.Z_PB + pb[2]]
     D.part("power board", V1M.power_board(), role="bought", material="bought", mass_g=14.0, protect=True, group="core", color=V1C,
            tag="E", cg=((np.asarray(pb_lo) + np.asarray(pb_hi)) / 2).tolist(),
-           note="on 4 x M3 x 30 studs up from under the shelf, 3.0 nylon standoff nuts; drawn as V1's 55A 4-in-1 (44 x 43.5, FETs, caps, "
-                "pads) with its posts to the FC, square on V2's studs (V1 turns its stack 45 deg); the board is not on hand: V2's 60 x 60 "
+           note="on the shelf's four Ø10 x 3 insert bosses, 4 x M3 x 20 down from above through the FC into the Ruthex inserts (6 Dec); "
+                "drawn as V1's 55A 4-in-1 (44 x 43.5, FETs, caps, "
+                "pads) with its posts to the FC, square on V2's 30.5 holes (V1 turns its stack 45 deg); the board is not on hand: V2's 60 x 60 "
                 "x 10 keep-out is its own row")["viewer_group"] = "electronics"
     D.part("power board keep-out", G.box(pb_lo, pb_hi), role="keep-out", material="none", mass_g=0.0, protect=False, group="core",
            color="#1b4332", tag="E", cg=((np.asarray(pb_lo) + np.asarray(pb_hi)) / 2).tolist(),
@@ -500,12 +504,12 @@ def elec_v2(D, p):
                 "mass; the topology room and the checks keep out of it")["opacity"] = 0.12
     D.part("FC MicoAir743-Lite", V1M.fc(), role="bought", material="bought", mass_g=10.0, protect=True, group="core", color=V1C, tag="E",
            cg=[0.0, 0.0, EL.Z_FC + EL.FC[2] / 2],
-           note="36 x 36 (spec) on the studs over the power board: 10 nylon standoffs and grommets, nylon nuts from above; drawn as V1's "
+           note="36 x 36 (spec) over the power board on the same M3 x 20: 10 nylon spacers and its grommets, screws from above; drawn as V1's "
                 "model (USB-C, gyro, baro, MCU, plug rows), square (V1 45 deg)")
     for i, (x, y) in enumerate(EL.STUDS):
-        d.add_screw(D, f"FC nylon nut {i + 1}", "FC stack", 4, [x, y, EL.Z_FC + 1.6 + EL.NUT_H], [0, 0, 1], "M3 x 30",
-                    "M3 nylon nut on the stack's stud", washer=False, clamps=["FC MicoAir743-Lite", "power board"],
-                    note="nut driver from above (elec_layout)")
+        d.add_screw(D, f"FC stack {EL.STACK_SCREW} {i + 1}", "FC stack", 4, [x, y, EL.Z_FC + 1.6 + EL.GROM], [0, 0, 1], EL.STACK_SCREW,
+                    "Ruthex M3 x 5.7 insert in the shelf's Ø10 boss", washer=False, clamps=["FC MicoAir743-Lite", "power board"],
+                    note="2.5 hex key from above through the FC, grommets, 10 spacer and power board (elec_layout, 6 Dec)")
     zb = z0 + EL.FLOOR_T - EL.BUCK_SINK
     # V1's models (each its own way round on V2's mount, DEFAULT where V2's mount leaves it open: the cap's leads and the UBEC's
     # tails toward the side that is clear, the buck turned +90)
@@ -556,7 +560,7 @@ def elec_v2(D, p):
         dict(name="power board and FC in from the -y side", parts=["power board", "power board keep-out", "FC MicoAir743-Lite"], stage=4,
              lift=[0.0, 0.0, 0.5],
              dirs=[[0.0, -1.0, 0.0], [0.0, 0.0, 1.0]], travel=90.0,
-             note="the stack goes in between the shelf and the top ring, the M3 x 30 studs up from under the shelf after it")]
+             note="the stack goes in between the shelf and the top ring onto the insert bosses, the 4 x M3 x 20 down from above after it")]
     D.extra["access"] = access_v2(p)
 
 

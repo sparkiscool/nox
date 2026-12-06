@@ -1,0 +1,2734 @@
+{
+ "about": "Overseer V2 electronics stack: the core's interface (elec_stack.py). Drone frame, mm, N, g. Tags: C CAD, M mesh, E estimate, spec.",
+ "source": "duet/overseer/elec_stack.py",
+ "material": {
+  "stack": "pctg_cf (RANKI CF PCTG, Spark 6 Dec)",
+  "pads": "pctg (the core: 3D-Fuel Tough Pro)"
+ },
+ "pads": [
+  {
+   "name": "pad rear +y",
+   "centre": [
+    -48.5,
+    7.0,
+    -69.0
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "top_face_z": -69.0,
+   "d_min_mm": 12.0,
+   "height_mm": 7.0,
+   "web_min_mm": 2.0,
+   "boss_wall_mm": 4.0,
+   "contact": "deck 0's ear plate, \u00d812 face",
+   "clear_round_mm": 1.0,
+   "tag": "C"
+  },
+  {
+   "name": "pad rear -y",
+   "centre": [
+    -48.5,
+    -7.0,
+    -69.0
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "top_face_z": -69.0,
+   "d_min_mm": 12.0,
+   "height_mm": 7.0,
+   "web_min_mm": 2.0,
+   "boss_wall_mm": 4.0,
+   "contact": "deck 0's ear plate, \u00d812 face",
+   "clear_round_mm": 1.0,
+   "tag": "C"
+  },
+  {
+   "name": "pad front +y",
+   "centre": [
+    45.0,
+    22.0,
+    -69.0
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "top_face_z": -69.0,
+   "d_min_mm": 12.0,
+   "height_mm": 7.0,
+   "web_min_mm": 2.0,
+   "boss_wall_mm": 4.0,
+   "contact": "deck 0's ear plate, \u00d812 face",
+   "clear_round_mm": 1.0,
+   "tag": "C"
+  },
+  {
+   "name": "pad front -y",
+   "centre": [
+    45.0,
+    -22.0,
+    -69.0
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "top_face_z": -69.0,
+   "d_min_mm": 12.0,
+   "height_mm": 7.0,
+   "web_min_mm": 2.0,
+   "boss_wall_mm": 4.0,
+   "contact": "deck 0's ear plate, \u00d812 face",
+   "clear_round_mm": 1.0,
+   "tag": "C"
+  }
+ ],
+ "pad_rule": "drawn attachments on the core (CLAUDE.md: pads >= \u00d812 with >= 2.0 web, a gusset into the body, boss wall >= 3); the core grows each from its own structure under or beside it, nothing above its top face (z -69) inside the stack's envelope",
+ "bolt": {
+  "size": "M3 x 8",
+  "standard": "ISO 4762 (2.5 hex)",
+  "head_d": 5.5,
+  "head_h": 3.0,
+  "through_mm": 3.0,
+  "in_insert_mm": 5.0,
+  "insert": "Ruthex M3 x 5.7 in the pad, hole \u00d84.0 x 6.5 from the top (set by the core, from above)",
+  "washer": false
+ },
+ "stack": {
+  "mass_g": 259.3,
+  "cg": [
+   2.6,
+   -0.2,
+   -56.2
+  ],
+  "by_layer": {
+   "deck 0": 159.9,
+   "under deck 0": 6.5,
+   "deck 1": 69.5,
+   "hardware": 23.4
+  },
+  "items": [
+   {
+    "name": "Pi 5 board",
+    "g": 46.0,
+    "cg": [
+     -2.5,
+     0.0,
+     -62.7
+    ],
+    "tag": "spec",
+    "layer": "deck 0"
+   },
+   {
+    "name": "Pi Active Cooler",
+    "g": 9.0,
+    "cg": [
+     -15.2,
+     0.0,
+     -55.0
+    ],
+    "tag": "spec",
+    "layer": "deck 0"
+   },
+   {
+    "name": "buck 12 V",
+    "g": 6.0,
+    "cg": [
+     41.0,
+     0.0,
+     -69.5
+    ],
+    "tag": "E",
+    "layer": "deck 0"
+   },
+   {
+    "name": "flow MTF-02P",
+    "g": 1.5,
+    "cg": [
+     56.0,
+     0.0,
+     -79.2
+    ],
+    "tag": "spec",
+    "layer": "under deck 0"
+   },
+   {
+    "name": "power board keep-out",
+    "g": 14.0,
+    "cg": [
+     0.0,
+     0.0,
+     -30.9
+    ],
+    "tag": "E",
+    "layer": "deck 1"
+   },
+   {
+    "name": "FC MicoAir743-Lite",
+    "g": 10.0,
+    "cg": [
+     0.0,
+     0.0,
+     -19.3
+    ],
+    "tag": "spec",
+    "layer": "deck 1"
+   },
+   {
+    "name": "UBEC 5 V",
+    "g": 15.0,
+    "cg": [
+     43.0,
+     0.0,
+     -34.4
+    ],
+    "tag": "E",
+    "layer": "deck 1"
+   },
+   {
+    "name": "ESC cap",
+    "g": 5.0,
+    "cg": [
+     -37.0,
+     11.0,
+     -33.9
+    ],
+    "tag": "E",
+    "layer": "deck 1"
+   },
+   {
+    "name": "RX XR2",
+    "g": 2.0,
+    "cg": [
+     41.0,
+     -29.0,
+     -32.9
+    ],
+    "tag": "spec",
+    "layer": "deck 1"
+   },
+   {
+    "name": "light switch",
+    "g": 3.0,
+    "cg": [
+     -37.0,
+     -11.0,
+     -33.9
+    ],
+    "tag": "E",
+    "layer": "deck 1"
+   },
+   {
+    "name": "flow clip (his v1)",
+    "g": 5.0,
+    "cg": [
+     56.0,
+     0.0,
+     -80.9
+    ],
+    "tag": "E",
+    "layer": "under deck 0"
+   },
+   {
+    "name": "deck 0",
+    "g": 18.9,
+    "cg": [
+     8.6,
+     -0.0,
+     -72.3
+    ],
+    "tag": "M",
+    "layer": "deck 0"
+   },
+   {
+    "name": "deck 1",
+    "g": 20.51,
+    "cg": [
+     6.1,
+     -0.9,
+     -40.1
+    ],
+    "tag": "M",
+    "layer": "deck 1"
+   },
+   {
+    "name": "pad bolt M3 x 8 1",
+    "g": 0.75,
+    "cg": [
+     -48.5,
+     7.0,
+     -64.5
+    ],
+    "tag": "E",
+    "layer": "hardware"
+   },
+   {
+    "name": "pad bolt M3 x 8 2",
+    "g": 0.75,
+    "cg": [
+     -48.5,
+     -7.0,
+     -64.5
+    ],
+    "tag": "E",
+    "layer": "hardware"
+   },
+   {
+    "name": "pad bolt M3 x 8 3",
+    "g": 0.75,
+    "cg": [
+     45.0,
+     22.0,
+     -64.5
+    ],
+    "tag": "E",
+    "layer": "hardware"
+   },
+   {
+    "name": "pad bolt M3 x 8 4",
+    "g": 0.75,
+    "cg": [
+     45.0,
+     -22.0,
+     -64.5
+    ],
+    "tag": "E",
+    "layer": "hardware"
+   },
+   {
+    "name": "standoff M2.5 x 20 + 6 brass 1",
+    "g": 1.2,
+    "cg": [
+     16.5,
+     24.5,
+     -51.9
+    ],
+    "tag": "E",
+    "layer": "hardware"
+   },
+   {
+    "name": "standoff M2.5 x 20 + 6 brass 2",
+    "g": 1.2,
+    "cg": [
+     16.5,
+     -24.5,
+     -51.9
+    ],
+    "tag": "E",
+    "layer": "hardware"
+   },
+   {
+    "name": "standoff M2.5 x 20 + 6 brass 3",
+    "g": 1.2,
+    "cg": [
+     -41.5,
+     24.5,
+     -51.9
+    ],
+    "tag": "E",
+    "layer": "hardware"
+   },
+   {
+    "name": "standoff M2.5 x 20 + 6 brass 4",
+    "g": 1.2,
+    "cg": [
+     -41.5,
+     -24.5,
+     -51.9
+    ],
+    "tag": "E",
+    "layer": "hardware"
+   },
+   {
+    "name": "deck 1 screw M2.5 x 6 1",
+    "g": 0.4,
+    "cg": [
+     16.5,
+     24.5,
+     -37.9
+    ],
+    "tag": "E",
+    "layer": "hardware"
+   },
+   {
+    "name": "deck 1 screw M2.5 x 6 2",
+    "g": 0.4,
+    "cg": [
+     16.5,
+     -24.5,
+     -37.9
+    ],
+    "tag": "E",
+    "layer": "hardware"
+   },
+   {
+    "name": "deck 1 screw M2.5 x 6 3",
+    "g": 0.4,
+    "cg": [
+     -41.5,
+     24.5,
+     -37.9
+    ],
+    "tag": "E",
+    "layer": "hardware"
+   },
+   {
+    "name": "deck 1 screw M2.5 x 6 4",
+    "g": 0.4,
+    "cg": [
+     -41.5,
+     -24.5,
+     -37.9
+    ],
+    "tag": "E",
+    "layer": "hardware"
+   },
+   {
+    "name": "FC stack screw M3 x 20 1",
+    "g": 1.35,
+    "cg": [
+     15.2,
+     15.2,
+     -30.3
+    ],
+    "tag": "E",
+    "layer": "hardware"
+   },
+   {
+    "name": "FC stack screw M3 x 20 2",
+    "g": 1.35,
+    "cg": [
+     15.2,
+     -15.2,
+     -30.3
+    ],
+    "tag": "E",
+    "layer": "hardware"
+   },
+   {
+    "name": "FC stack screw M3 x 20 3",
+    "g": 1.35,
+    "cg": [
+     -15.2,
+     15.2,
+     -30.3
+    ],
+    "tag": "E",
+    "layer": "hardware"
+   },
+   {
+    "name": "FC stack screw M3 x 20 4",
+    "g": 1.35,
+    "cg": [
+     -15.2,
+     -15.2,
+     -30.3
+    ],
+    "tag": "E",
+    "layer": "hardware"
+   },
+   {
+    "name": "Ruthex M2.5 x 5.7 1",
+    "g": 0.25,
+    "cg": [
+     16.5,
+     24.5,
+     -66.5
+    ],
+    "tag": "E",
+    "layer": "hardware"
+   },
+   {
+    "name": "Ruthex M2.5 x 5.7 2",
+    "g": 0.25,
+    "cg": [
+     16.5,
+     -24.5,
+     -66.5
+    ],
+    "tag": "E",
+    "layer": "hardware"
+   },
+   {
+    "name": "Ruthex M2.5 x 5.7 3",
+    "g": 0.25,
+    "cg": [
+     -41.5,
+     24.5,
+     -66.5
+    ],
+    "tag": "E",
+    "layer": "hardware"
+   },
+   {
+    "name": "Ruthex M2.5 x 5.7 4",
+    "g": 0.25,
+    "cg": [
+     -41.5,
+     -24.5,
+     -66.5
+    ],
+    "tag": "E",
+    "layer": "hardware"
+   },
+   {
+    "name": "Ruthex M3 x 5.7 (deck 1) 1",
+    "g": 0.3,
+    "cg": [
+     15.2,
+     15.2,
+     -38.9
+    ],
+    "tag": "E",
+    "layer": "hardware"
+   },
+   {
+    "name": "Ruthex M3 x 5.7 (deck 1) 2",
+    "g": 0.3,
+    "cg": [
+     15.2,
+     -15.2,
+     -38.9
+    ],
+    "tag": "E",
+    "layer": "hardware"
+   },
+   {
+    "name": "Ruthex M3 x 5.7 (deck 1) 3",
+    "g": 0.3,
+    "cg": [
+     -15.2,
+     15.2,
+     -38.9
+    ],
+    "tag": "E",
+    "layer": "hardware"
+   },
+   {
+    "name": "Ruthex M3 x 5.7 (deck 1) 4",
+    "g": 0.3,
+    "cg": [
+     -15.2,
+     -15.2,
+     -38.9
+    ],
+    "tag": "E",
+    "layer": "hardware"
+   },
+   {
+    "name": "Ruthex M3 x 5.7 (flow bosses) 1",
+    "g": 0.3,
+    "cg": [
+     58.0,
+     17.0,
+     -78.0
+    ],
+    "tag": "E",
+    "layer": "hardware"
+   },
+   {
+    "name": "Ruthex M3 x 5.7 (flow bosses) 2",
+    "g": 0.3,
+    "cg": [
+     58.0,
+     -17.0,
+     -78.0
+    ],
+    "tag": "E",
+    "layer": "hardware"
+   },
+   {
+    "name": "flow screw M3 x 10 1",
+    "g": 0.85,
+    "cg": [
+     58.0,
+     17.0,
+     -78.0
+    ],
+    "tag": "E",
+    "layer": "hardware"
+   },
+   {
+    "name": "flow screw M3 x 10 2",
+    "g": 0.85,
+    "cg": [
+     58.0,
+     -17.0,
+     -78.0
+    ],
+    "tag": "E",
+    "layer": "hardware"
+   },
+   {
+    "name": "nylon spacer M3 x 10 1",
+    "g": 0.3,
+    "cg": [
+     15.2,
+     15.2,
+     -29.3
+    ],
+    "tag": "E",
+    "layer": "hardware"
+   },
+   {
+    "name": "nylon spacer M3 x 10 2",
+    "g": 0.3,
+    "cg": [
+     15.2,
+     -15.2,
+     -29.3
+    ],
+    "tag": "E",
+    "layer": "hardware"
+   },
+   {
+    "name": "nylon spacer M3 x 10 3",
+    "g": 0.3,
+    "cg": [
+     -15.2,
+     15.2,
+     -29.3
+    ],
+    "tag": "E",
+    "layer": "hardware"
+   },
+   {
+    "name": "nylon spacer M3 x 10 4",
+    "g": 0.3,
+    "cg": [
+     -15.2,
+     -15.2,
+     -29.3
+    ],
+    "tag": "E",
+    "layer": "hardware"
+   },
+   {
+    "name": "rubber grommet 1",
+    "g": 0.1,
+    "cg": [
+     15.2,
+     15.2,
+     -23.3
+    ],
+    "tag": "E",
+    "layer": "hardware"
+   },
+   {
+    "name": "rubber grommet 2",
+    "g": 0.1,
+    "cg": [
+     15.2,
+     -15.2,
+     -23.3
+    ],
+    "tag": "E",
+    "layer": "hardware"
+   },
+   {
+    "name": "rubber grommet 3",
+    "g": 0.1,
+    "cg": [
+     -15.2,
+     15.2,
+     -23.3
+    ],
+    "tag": "E",
+    "layer": "hardware"
+   },
+   {
+    "name": "rubber grommet 4",
+    "g": 0.1,
+    "cg": [
+     -15.2,
+     -15.2,
+     -23.3
+    ],
+    "tag": "E",
+    "layer": "hardware"
+   },
+   {
+    "name": "rubber grommet 5",
+    "g": 0.1,
+    "cg": [
+     15.2,
+     15.2,
+     -23.3
+    ],
+    "tag": "E",
+    "layer": "hardware"
+   },
+   {
+    "name": "rubber grommet 6",
+    "g": 0.1,
+    "cg": [
+     15.2,
+     -15.2,
+     -23.3
+    ],
+    "tag": "E",
+    "layer": "hardware"
+   },
+   {
+    "name": "rubber grommet 7",
+    "g": 0.1,
+    "cg": [
+     -15.2,
+     15.2,
+     -23.3
+    ],
+    "tag": "E",
+    "layer": "hardware"
+   },
+   {
+    "name": "rubber grommet 8",
+    "g": 0.1,
+    "cg": [
+     -15.2,
+     -15.2,
+     -23.3
+    ],
+    "tag": "E",
+    "layer": "hardware"
+   },
+   {
+    "name": "zip tie 100 mm 1",
+    "g": 0.3,
+    "cg": [
+     40.0,
+     0.0,
+     -73.0
+    ],
+    "tag": "E",
+    "layer": "hardware"
+   },
+   {
+    "name": "zip tie 100 mm 2",
+    "g": 0.3,
+    "cg": [
+     40.0,
+     0.0,
+     -73.0
+    ],
+    "tag": "E",
+    "layer": "hardware"
+   },
+   {
+    "name": "zip tie 100 mm 3",
+    "g": 0.3,
+    "cg": [
+     43.0,
+     0.0,
+     -38.9
+    ],
+    "tag": "E",
+    "layer": "hardware"
+   },
+   {
+    "name": "zip tie 100 mm 4",
+    "g": 0.3,
+    "cg": [
+     43.0,
+     0.0,
+     -38.9
+    ],
+    "tag": "E",
+    "layer": "hardware"
+   },
+   {
+    "name": "zip tie 100 mm 5",
+    "g": 0.3,
+    "cg": [
+     41.0,
+     -29.0,
+     -38.9
+    ],
+    "tag": "E",
+    "layer": "hardware"
+   },
+   {
+    "name": "zip tie 100 mm 6",
+    "g": 0.3,
+    "cg": [
+     -37.0,
+     11.0,
+     -38.9
+    ],
+    "tag": "E",
+    "layer": "hardware"
+   },
+   {
+    "name": "zip tie 100 mm 7",
+    "g": 0.3,
+    "cg": [
+     -37.0,
+     -11.0,
+     -38.9
+    ],
+    "tag": "E",
+    "layer": "hardware"
+   },
+   {
+    "name": "wires and plugs (the design's bundle under the Pi)",
+    "g": 80.0,
+    "cg": [
+     -6.0,
+     0.0,
+     -68.2
+    ],
+    "tag": "E",
+    "layer": "deck 0"
+   }
+  ]
+ },
+ "levels": {
+  "deck0_plate": [
+   -76.0,
+   -73.0
+  ],
+  "deck0_ears": [
+   -69.0,
+   -66.0
+  ],
+  "pi_board_underside": -63.5,
+  "deck1_plate": [
+   -41.9,
+   -38.9
+  ],
+  "power_board_underside": -35.9,
+  "fc_underside": -23.3,
+  "fc_screw_heads": -20.7,
+  "note": "deck 1 and its parts sit +1.6 over the old shelf (M2.5 x 20 standoffs)"
+ },
+ "envelope": [
+  {
+   "name": "deck 0 with its buck and the Pi's posts",
+   "lo": [
+    -54.5,
+    -28.5,
+    -76.0
+   ],
+   "hi": [
+    64.0,
+    28.5,
+    -63.5
+   ],
+   "tag": "C"
+  },
+  {
+   "name": "flow sensor in his clip, under deck 0",
+   "lo": [
+    45.2,
+    -11.2,
+    -85.8
+   ],
+   "hi": [
+    66.8,
+    11.2,
+    -76.0
+   ],
+   "tag": "E"
+  },
+  {
+   "name": "flow sensor's field (down, 30 deg half-angle cone from the lens, E)",
+   "apex": [
+    56.0,
+    0.0,
+    -82.4
+   ],
+   "axis": [
+    0,
+    0,
+    -1
+   ],
+   "half_deg": 30.0,
+   "tag": "E"
+  },
+  {
+   "name": "Pi 5 with cooler, ports and standoffs",
+   "lo": [
+    -47.0,
+    -28.0,
+    -63.5
+   ],
+   "hi": [
+    42.0,
+    28.0,
+    -41.9
+   ],
+   "tag": "spec/E"
+  },
+  {
+   "name": "Pi's plugs' room (USB-A / RJ45 cables, ahead of the ports: the core's front stays open here)",
+   "lo": [
+    42.0,
+    -27.5,
+    -62.4
+   ],
+   "hi": [
+    82.0,
+    27.5,
+    -45.4
+   ],
+   "tag": "C"
+  },
+  {
+   "name": "Pi's USB-C / micro HDMI side (+y edge, unused: the Pi is fed through the GPIO)",
+   "lo": [
+    -45.0,
+    28.0,
+    -64.5
+   ],
+   "hi": [
+    -1.0,
+    30.0,
+    -58.5
+   ],
+   "tag": "E"
+  },
+  {
+   "name": "deck 1 with UBEC, RX, cap, switch",
+   "lo": [
+    -46.5,
+    -33.5,
+    -41.9
+   ],
+   "hi": [
+    56.0,
+    29.5,
+    -28.9
+   ],
+   "tag": "C"
+  },
+  {
+   "name": "power board keep-out (60 x 60 x 10, E) and the FC on its grommets",
+   "lo": [
+    -30.0,
+    -30.0,
+    -35.9
+   ],
+   "hi": [
+    30.0,
+    30.0,
+    -15.299999999999997
+   ],
+   "tag": "E"
+  },
+  {
+   "name": "RX antennas out the -y side",
+   "lo": [
+    33.0,
+    -45.0,
+    -38.9
+   ],
+   "hi": [
+    49.0,
+    -33.5,
+    -26.9
+   ],
+   "tag": "E"
+  }
+ ],
+ "install": {
+  "default_way": "down from above",
+  "alternative_way": "in from the -y side, then down (the core keeps its -y side open from z -76 to the top)",
+  "order": [
+   "bench: flow sensor in his clip, the clip under deck 0 (2 x M3 x 10 into the bosses' inserts); the buck in its pocket with 2 ties; deck 1's inserts; UBEC, RX, cap, switch on deck 1 with their ties",
+   "deck 0 down onto the pads, 4 x M3 x 8 straight down into the pads' inserts",
+   "Pi 5 with its cooler down onto the posts; 4 standoffs turned down through its holes into the posts",
+   "the Pi's GPIO 5 V plug and the cables under deck 1",
+   "deck 1 down onto the standoffs, 4 x M2.5 x 6 from above",
+   "4-in-1 onto deck 1's bosses, spacers, grommets, FC; 4 x M3 x 20 from above"
+  ],
+  "fc_slide_out": "replaced: the FC is the top layer and lifts straight up after its 4 screws; deck 1 lifts off with all on it after its 4"
+ },
+ "tool_paths": [
+  {
+   "name": "pad rear +y bolt: hex key 2.5, straight down from above",
+   "seat": [
+    -48.5,
+    7.0,
+    -66.0
+   ],
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "d_mm": 5.0,
+   "length_mm": 60.0,
+   "when": "before the Pi goes on (step 2)"
+  },
+  {
+   "name": "pad rear -y bolt: hex key 2.5, straight down from above",
+   "seat": [
+    -48.5,
+    -7.0,
+    -66.0
+   ],
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "d_mm": 5.0,
+   "length_mm": 60.0,
+   "when": "before the Pi goes on (step 2)"
+  },
+  {
+   "name": "pad front +y bolt: hex key 2.5, straight down from above",
+   "seat": [
+    45.0,
+    22.0,
+    -66.0
+   ],
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "d_mm": 5.0,
+   "length_mm": 60.0,
+   "when": "before the Pi goes on (step 2)"
+  },
+  {
+   "name": "pad front -y bolt: hex key 2.5, straight down from above",
+   "seat": [
+    45.0,
+    -22.0,
+    -66.0
+   ],
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "d_mm": 5.0,
+   "length_mm": 60.0,
+   "when": "before the Pi goes on (step 2)"
+  },
+  {
+   "name": "FC stack screw 1: hex key 2.5 from above",
+   "seat": [
+    15.25,
+    15.25,
+    -20.699999999999996
+   ],
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "d_mm": 5.0,
+   "length_mm": 60.0,
+   "when": "last; also for taking the FC off in the drone"
+  },
+  {
+   "name": "FC stack screw 2: hex key 2.5 from above",
+   "seat": [
+    15.25,
+    -15.25,
+    -20.699999999999996
+   ],
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "d_mm": 5.0,
+   "length_mm": 60.0,
+   "when": "last; also for taking the FC off in the drone"
+  },
+  {
+   "name": "FC stack screw 3: hex key 2.5 from above",
+   "seat": [
+    -15.25,
+    15.25,
+    -20.699999999999996
+   ],
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "d_mm": 5.0,
+   "length_mm": 60.0,
+   "when": "last; also for taking the FC off in the drone"
+  },
+  {
+   "name": "FC stack screw 4: hex key 2.5 from above",
+   "seat": [
+    -15.25,
+    -15.25,
+    -20.699999999999996
+   ],
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "d_mm": 5.0,
+   "length_mm": 60.0,
+   "when": "last; also for taking the FC off in the drone"
+  },
+  {
+   "name": "deck 1 screw 1: hex key 2.0 from above",
+   "seat": [
+    16.5,
+    24.5,
+    -38.9
+   ],
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "d_mm": 5.0,
+   "length_mm": 60.0,
+   "when": "before the power board goes on"
+  },
+  {
+   "name": "deck 1 screw 2: hex key 2.0 from above",
+   "seat": [
+    16.5,
+    -24.5,
+    -38.9
+   ],
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "d_mm": 5.0,
+   "length_mm": 60.0,
+   "when": "before the power board goes on"
+  },
+  {
+   "name": "deck 1 screw 3: hex key 2.0 from above",
+   "seat": [
+    -41.5,
+    24.5,
+    -38.9
+   ],
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "d_mm": 5.0,
+   "length_mm": 60.0,
+   "when": "before the power board goes on"
+  },
+  {
+   "name": "deck 1 screw 4: hex key 2.0 from above",
+   "seat": [
+    -41.5,
+    -24.5,
+    -38.9
+   ],
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "d_mm": 5.0,
+   "length_mm": 60.0,
+   "when": "before the power board goes on"
+  }
+ ],
+ "loads": {
+  "rule": "rigid stack on four equal pads (least-norm pad forces carrying the case's force and moment); landing and wall hit at 35 g (E, the frame model's 35 g corner-hit level as the held parts' deceleration; req_loads' own decelerations replace it), landing x 2 (req_loads limit 0.5); handling 50 N on the FC stack's top in 6 directions and a 50 N plug push, each with the stack's weight. Tension: the ear pulling off the pad (the bolt carries it); compression: the ear pressing on the pad face",
+  "worst_per_pad": {
+   "pad rear +y": {
+    "tension": 20.05,
+    "compression": 44.35,
+    "shear": 22.24
+   },
+   "pad rear -y": {
+    "tension": 20.34,
+    "compression": 44.85,
+    "shear": 22.27
+   },
+   "pad front +y": {
+    "tension": 52.25,
+    "compression": 64.93,
+    "shear": 24.12
+   },
+   "pad front -y": {
+    "tension": 52.23,
+    "compression": 66.5,
+    "shear": 24.12
+   }
+  },
+  "cases": [
+   {
+    "case": "landing 0 deg",
+    "kind": "landing",
+    "factor": 2.0,
+    "F_N": [
+     0.0,
+     0.0,
+     -178.07
+    ],
+    "pads": {
+     "pad rear +y": {
+      "force_N": [
+       0.0,
+       0.0,
+       -40.1
+      ],
+      "tension_N": 0.0,
+      "compression_N": 40.1,
+      "shear_N": 0.0
+     },
+     "pad rear -y": {
+      "force_N": [
+       0.0,
+       0.0,
+       -40.68
+      ],
+      "tension_N": 0.0,
+      "compression_N": 40.68,
+      "shear_N": 0.0
+     },
+     "pad front +y": {
+      "force_N": [
+       0.0,
+       0.0,
+       -47.74
+      ],
+      "tension_N": 0.0,
+      "compression_N": 47.74,
+      "shear_N": 0.0
+     },
+     "pad front -y": {
+      "force_N": [
+       0.0,
+       0.0,
+       -49.56
+      ],
+      "tension_N": 0.0,
+      "compression_N": 49.56,
+      "shear_N": 0.0
+     }
+    }
+   },
+   {
+    "case": "landing 15 deg az 0",
+    "kind": "landing",
+    "factor": 2.0,
+    "F_N": [
+     46.09,
+     0.0,
+     -172.0
+    ],
+    "pads": {
+     "pad rear +y": {
+      "force_N": [
+       11.51,
+       -0.05,
+       -35.57
+      ],
+      "tension_N": 0.0,
+      "compression_N": 35.57,
+      "shear_N": 11.51
+     },
+     "pad rear -y": {
+      "force_N": [
+       11.53,
+       -0.05,
+       -36.13
+      ],
+      "tension_N": 0.0,
+      "compression_N": 36.13,
+      "shear_N": 11.53
+     },
+     "pad front +y": {
+      "force_N": [
+       11.5,
+       0.05,
+       -49.28
+      ],
+      "tension_N": 0.0,
+      "compression_N": 49.28,
+      "shear_N": 11.5
+     },
+     "pad front -y": {
+      "force_N": [
+       11.55,
+       0.05,
+       -51.03
+      ],
+      "tension_N": 0.0,
+      "compression_N": 51.03,
+      "shear_N": 11.55
+     }
+    }
+   },
+   {
+    "case": "landing 15 deg az 45",
+    "kind": "landing",
+    "factor": 2.0,
+    "F_N": [
+     32.59,
+     32.59,
+     -172.0
+    ],
+    "pads": {
+     "pad rear +y": {
+      "force_N": [
+       8.04,
+       7.44,
+       -39.24
+      ],
+      "tension_N": 0.0,
+      "compression_N": 39.24,
+      "shear_N": 10.95
+     },
+     "pad rear -y": {
+      "force_N": [
+       8.25,
+       7.44,
+       -34.31
+      ],
+      "tension_N": 0.0,
+      "compression_N": 34.31,
+      "shear_N": 11.11
+     },
+     "pad front +y": {
+      "force_N": [
+       7.81,
+       8.86,
+       -56.98
+      ],
+      "tension_N": 0.0,
+      "compression_N": 56.98,
+      "shear_N": 11.81
+     },
+     "pad front -y": {
+      "force_N": [
+       8.48,
+       8.86,
+       -41.47
+      ],
+      "tension_N": 0.0,
+      "compression_N": 41.47,
+      "shear_N": 12.27
+     }
+    }
+   },
+   {
+    "case": "landing 15 deg az 90",
+    "kind": "landing",
+    "factor": 2.0,
+    "F_N": [
+     0.0,
+     46.09,
+     -172.0
+    ],
+    "pads": {
+     "pad rear +y": {
+      "force_N": [
+       -0.14,
+       10.57,
+       -42.62
+      ],
+      "tension_N": 0.0,
+      "compression_N": 42.62,
+      "shear_N": 10.57
+     },
+     "pad rear -y": {
+      "force_N": [
+       0.14,
+       10.57,
+       -35.41
+      ],
+      "tension_N": 0.0,
+      "compression_N": 35.41,
+      "shear_N": 10.57
+     },
+     "pad front +y": {
+      "force_N": [
+       -0.45,
+       12.47,
+       -58.32
+      ],
+      "tension_N": 0.0,
+      "compression_N": 58.32,
+      "shear_N": 12.48
+     },
+     "pad front -y": {
+      "force_N": [
+       0.45,
+       12.47,
+       -35.66
+      ],
+      "tension_N": 0.0,
+      "compression_N": 35.66,
+      "shear_N": 12.48
+     }
+    }
+   },
+   {
+    "case": "landing 15 deg az 135",
+    "kind": "landing",
+    "factor": 2.0,
+    "F_N": [
+     -32.59,
+     32.59,
+     -172.0
+    ],
+    "pads": {
+     "pad rear +y": {
+      "force_N": [
+       -8.24,
+       7.51,
+       -43.72
+      ],
+      "tension_N": 0.0,
+      "compression_N": 43.72,
+      "shear_N": 11.15
+     },
+     "pad rear -y": {
+      "force_N": [
+       -8.05,
+       7.51,
+       -38.78
+      ],
+      "tension_N": 0.0,
+      "compression_N": 38.78,
+      "shear_N": 11.01
+     },
+     "pad front +y": {
+      "force_N": [
+       -8.45,
+       8.78,
+       -52.51
+      ],
+      "tension_N": 0.0,
+      "compression_N": 52.51,
+      "shear_N": 12.19
+     },
+     "pad front -y": {
+      "force_N": [
+       -7.85,
+       8.78,
+       -37.0
+      ],
+      "tension_N": 0.0,
+      "compression_N": 37.0,
+      "shear_N": 11.78
+     }
+    }
+   },
+   {
+    "case": "landing 15 deg az 180",
+    "kind": "landing",
+    "factor": 2.0,
+    "F_N": [
+     -46.09,
+     0.0,
+     -172.0
+    ],
+    "pads": {
+     "pad rear +y": {
+      "force_N": [
+       -11.51,
+       0.05,
+       -41.89
+      ],
+      "tension_N": 0.0,
+      "compression_N": 41.89,
+      "shear_N": 11.51
+     },
+     "pad rear -y": {
+      "force_N": [
+       -11.53,
+       0.05,
+       -42.45
+      ],
+      "tension_N": 0.0,
+      "compression_N": 42.45,
+      "shear_N": 11.53
+     },
+     "pad front +y": {
+      "force_N": [
+       -11.5,
+       -0.05,
+       -42.95
+      ],
+      "tension_N": 0.0,
+      "compression_N": 42.95,
+      "shear_N": 11.5
+     },
+     "pad front -y": {
+      "force_N": [
+       -11.55,
+       -0.05,
+       -44.71
+      ],
+      "tension_N": 0.0,
+      "compression_N": 44.71,
+      "shear_N": 11.55
+     }
+    }
+   },
+   {
+    "case": "landing 15 deg az 225",
+    "kind": "landing",
+    "factor": 2.0,
+    "F_N": [
+     -32.59,
+     -32.59,
+     -172.0
+    ],
+    "pads": {
+     "pad rear +y": {
+      "force_N": [
+       -8.04,
+       -7.44,
+       -38.22
+      ],
+      "tension_N": 0.0,
+      "compression_N": 38.22,
+      "shear_N": 10.95
+     },
+     "pad rear -y": {
+      "force_N": [
+       -8.25,
+       -7.44,
+       -44.27
+      ],
+      "tension_N": 0.0,
+      "compression_N": 44.27,
+      "shear_N": 11.11
+     },
+     "pad front +y": {
+      "force_N": [
+       -7.81,
+       -8.86,
+       -35.24
+      ],
+      "tension_N": 0.0,
+      "compression_N": 35.24,
+      "shear_N": 11.81
+     },
+     "pad front -y": {
+      "force_N": [
+       -8.48,
+       -8.86,
+       -54.26
+      ],
+      "tension_N": 0.0,
+      "compression_N": 54.26,
+      "shear_N": 12.27
+     }
+    }
+   },
+   {
+    "case": "landing 15 deg az 270",
+    "kind": "landing",
+    "factor": 2.0,
+    "F_N": [
+     -0.0,
+     -46.09,
+     -172.0
+    ],
+    "pads": {
+     "pad rear +y": {
+      "force_N": [
+       0.14,
+       -10.57,
+       -34.85
+      ],
+      "tension_N": 0.0,
+      "compression_N": 34.85,
+      "shear_N": 10.57
+     },
+     "pad rear -y": {
+      "force_N": [
+       -0.14,
+       -10.57,
+       -43.17
+      ],
+      "tension_N": 0.0,
+      "compression_N": 43.17,
+      "shear_N": 10.57
+     },
+     "pad front +y": {
+      "force_N": [
+       0.45,
+       -12.47,
+       -33.9
+      ],
+      "tension_N": 0.0,
+      "compression_N": 33.9,
+      "shear_N": 12.48
+     },
+     "pad front -y": {
+      "force_N": [
+       -0.45,
+       -12.47,
+       -60.08
+      ],
+      "tension_N": 0.0,
+      "compression_N": 60.08,
+      "shear_N": 12.48
+     }
+    }
+   },
+   {
+    "case": "landing 15 deg az 315",
+    "kind": "landing",
+    "factor": 2.0,
+    "F_N": [
+     32.59,
+     -32.59,
+     -172.0
+    ],
+    "pads": {
+     "pad rear +y": {
+      "force_N": [
+       8.24,
+       -7.51,
+       -33.75
+      ],
+      "tension_N": 0.0,
+      "compression_N": 33.75,
+      "shear_N": 11.15
+     },
+     "pad rear -y": {
+      "force_N": [
+       8.05,
+       -7.51,
+       -39.8
+      ],
+      "tension_N": 0.0,
+      "compression_N": 39.8,
+      "shear_N": 11.01
+     },
+     "pad front +y": {
+      "force_N": [
+       8.45,
+       -8.78,
+       -39.72
+      ],
+      "tension_N": 0.0,
+      "compression_N": 39.72,
+      "shear_N": 12.19
+     },
+     "pad front -y": {
+      "force_N": [
+       7.85,
+       -8.78,
+       -58.74
+      ],
+      "tension_N": 0.0,
+      "compression_N": 58.74,
+      "shear_N": 11.78
+     }
+    }
+   },
+   {
+    "case": "landing 30 deg az 0",
+    "kind": "landing",
+    "factor": 2.0,
+    "F_N": [
+     89.04,
+     0.0,
+     -154.21
+    ],
+    "pads": {
+     "pad rear +y": {
+      "force_N": [
+       22.24,
+       -0.1,
+       -28.61
+      ],
+      "tension_N": 0.0,
+      "compression_N": 28.61,
+      "shear_N": 22.24
+     },
+     "pad rear -y": {
+      "force_N": [
+       22.27,
+       -0.1,
+       -29.12
+      ],
+      "tension_N": 0.0,
+      "compression_N": 29.12,
+      "shear_N": 22.27
+     },
+     "pad front +y": {
+      "force_N": [
+       22.21,
+       0.1,
+       -47.45
+      ],
+      "tension_N": 0.0,
+      "compression_N": 47.45,
+      "shear_N": 22.21
+     },
+     "pad front -y": {
+      "force_N": [
+       22.31,
+       0.1,
+       -49.03
+      ],
+      "tension_N": 0.0,
+      "compression_N": 49.03,
+      "shear_N": 22.31
+     }
+    }
+   },
+   {
+    "case": "landing 30 deg az 45",
+    "kind": "landing",
+    "factor": 2.0,
+    "F_N": [
+     62.96,
+     62.96,
+     -154.21
+    ],
+    "pads": {
+     "pad rear +y": {
+      "force_N": [
+       15.53,
+       14.36,
+       -35.71
+      ],
+      "tension_N": 0.0,
+      "compression_N": 35.71,
+      "shear_N": 21.16
+     },
+     "pad rear -y": {
+      "force_N": [
+       15.95,
+       14.36,
+       -25.6
+      ],
+      "tension_N": 0.0,
+      "compression_N": 25.6,
+      "shear_N": 21.46
+     },
+     "pad front +y": {
+      "force_N": [
+       15.09,
+       17.12,
+       -62.34
+      ],
+      "tension_N": 0.0,
+      "compression_N": 62.34,
+      "shear_N": 22.82
+     },
+     "pad front -y": {
+      "force_N": [
+       16.39,
+       17.12,
+       -30.56
+      ],
+      "tension_N": 0.0,
+      "compression_N": 30.56,
+      "shear_N": 23.7
+     }
+    }
+   },
+   {
+    "case": "landing 30 deg az 90",
+    "kind": "landing",
+    "factor": 2.0,
+    "F_N": [
+     0.0,
+     89.04,
+     -154.21
+    ],
+    "pads": {
+     "pad rear +y": {
+      "force_N": [
+       -0.28,
+       20.42,
+       -42.23
+      ],
+      "tension_N": 0.0,
+      "compression_N": 42.23,
+      "shear_N": 20.42
+     },
+     "pad rear -y": {
+      "force_N": [
+       0.28,
+       20.42,
+       -27.72
+      ],
+      "tension_N": 0.0,
+      "compression_N": 27.72,
+      "shear_N": 20.42
+     },
+     "pad front +y": {
+      "force_N": [
+       -0.87,
+       24.1,
+       -64.93
+      ],
+      "tension_N": 0.0,
+      "compression_N": 64.93,
+      "shear_N": 24.12
+     },
+     "pad front -y": {
+      "force_N": [
+       0.87,
+       24.1,
+       -19.33
+      ],
+      "tension_N": 0.0,
+      "compression_N": 19.33,
+      "shear_N": 24.12
+     }
+    }
+   },
+   {
+    "case": "landing 30 deg az 135",
+    "kind": "landing",
+    "factor": 2.0,
+    "F_N": [
+     -62.96,
+     62.96,
+     -154.21
+    ],
+    "pads": {
+     "pad rear +y": {
+      "force_N": [
+       -15.92,
+       14.51,
+       -44.35
+      ],
+      "tension_N": 0.0,
+      "compression_N": 44.35,
+      "shear_N": 21.54
+     },
+     "pad rear -y": {
+      "force_N": [
+       -15.56,
+       14.51,
+       -34.24
+      ],
+      "tension_N": 0.0,
+      "compression_N": 34.24,
+      "shear_N": 21.27
+     },
+     "pad front +y": {
+      "force_N": [
+       -16.32,
+       16.97,
+       -53.7
+      ],
+      "tension_N": 0.0,
+      "compression_N": 53.7,
+      "shear_N": 23.54
+     },
+     "pad front -y": {
+      "force_N": [
+       -15.16,
+       16.97,
+       -21.92
+      ],
+      "tension_N": 0.0,
+      "compression_N": 21.92,
+      "shear_N": 22.75
+     }
+    }
+   },
+   {
+    "case": "landing 30 deg az 180",
+    "kind": "landing",
+    "factor": 2.0,
+    "F_N": [
+     -89.04,
+     0.0,
+     -154.21
+    ],
+    "pads": {
+     "pad rear +y": {
+      "force_N": [
+       -22.24,
+       0.1,
+       -40.84
+      ],
+      "tension_N": 0.0,
+      "compression_N": 40.84,
+      "shear_N": 22.24
+     },
+     "pad rear -y": {
+      "force_N": [
+       -22.27,
+       0.1,
+       -41.34
+      ],
+      "tension_N": 0.0,
+      "compression_N": 41.34,
+      "shear_N": 22.27
+     },
+     "pad front +y": {
+      "force_N": [
+       -22.21,
+       -0.1,
+       -35.23
+      ],
+      "tension_N": 0.0,
+      "compression_N": 35.23,
+      "shear_N": 22.21
+     },
+     "pad front -y": {
+      "force_N": [
+       -22.31,
+       -0.1,
+       -36.81
+      ],
+      "tension_N": 0.0,
+      "compression_N": 36.81,
+      "shear_N": 22.31
+     }
+    }
+   },
+   {
+    "case": "landing 30 deg az 225",
+    "kind": "landing",
+    "factor": 2.0,
+    "F_N": [
+     -62.96,
+     -62.96,
+     -154.21
+    ],
+    "pads": {
+     "pad rear +y": {
+      "force_N": [
+       -15.53,
+       -14.36,
+       -33.74
+      ],
+      "tension_N": 0.0,
+      "compression_N": 33.74,
+      "shear_N": 21.16
+     },
+     "pad rear -y": {
+      "force_N": [
+       -15.95,
+       -14.36,
+       -44.85
+      ],
+      "tension_N": 0.0,
+      "compression_N": 44.85,
+      "shear_N": 21.46
+     },
+     "pad front +y": {
+      "force_N": [
+       -15.09,
+       -17.12,
+       -20.35
+      ],
+      "tension_N": 0.0,
+      "compression_N": 20.35,
+      "shear_N": 22.82
+     },
+     "pad front -y": {
+      "force_N": [
+       -16.39,
+       -17.12,
+       -55.27
+      ],
+      "tension_N": 0.0,
+      "compression_N": 55.27,
+      "shear_N": 23.7
+     }
+    }
+   },
+   {
+    "case": "landing 30 deg az 270",
+    "kind": "landing",
+    "factor": 2.0,
+    "F_N": [
+     -0.0,
+     -89.04,
+     -154.21
+    ],
+    "pads": {
+     "pad rear +y": {
+      "force_N": [
+       0.28,
+       -20.42,
+       -27.22
+      ],
+      "tension_N": 0.0,
+      "compression_N": 27.22,
+      "shear_N": 20.42
+     },
+     "pad rear -y": {
+      "force_N": [
+       -0.28,
+       -20.42,
+       -42.73
+      ],
+      "tension_N": 0.0,
+      "compression_N": 42.73,
+      "shear_N": 20.42
+     },
+     "pad front +y": {
+      "force_N": [
+       0.87,
+       -24.1,
+       -17.76
+      ],
+      "tension_N": 0.0,
+      "compression_N": 17.76,
+      "shear_N": 24.12
+     },
+     "pad front -y": {
+      "force_N": [
+       -0.87,
+       -24.1,
+       -66.5
+      ],
+      "tension_N": 0.0,
+      "compression_N": 66.5,
+      "shear_N": 24.12
+     }
+    }
+   },
+   {
+    "case": "landing 30 deg az 315",
+    "kind": "landing",
+    "factor": 2.0,
+    "F_N": [
+     62.96,
+     -62.96,
+     -154.21
+    ],
+    "pads": {
+     "pad rear +y": {
+      "force_N": [
+       15.92,
+       -14.51,
+       -25.1
+      ],
+      "tension_N": 0.0,
+      "compression_N": 25.1,
+      "shear_N": 21.54
+     },
+     "pad rear -y": {
+      "force_N": [
+       15.56,
+       -14.51,
+       -36.21
+      ],
+      "tension_N": 0.0,
+      "compression_N": 36.21,
+      "shear_N": 21.27
+     },
+     "pad front +y": {
+      "force_N": [
+       16.32,
+       -16.97,
+       -28.99
+      ],
+      "tension_N": 0.0,
+      "compression_N": 28.99,
+      "shear_N": 23.54
+     },
+     "pad front -y": {
+      "force_N": [
+       15.16,
+       -16.97,
+       -63.92
+      ],
+      "tension_N": 0.0,
+      "compression_N": 63.92,
+      "shear_N": 22.75
+     }
+    }
+   },
+   {
+    "case": "wall hit +x",
+    "kind": "hit",
+    "factor": 1.0,
+    "F_N": [
+     89.04,
+     0.0,
+     0.0
+    ],
+    "pads": {
+     "pad rear +y": {
+      "force_N": [
+       22.24,
+       -0.1,
+       6.11
+      ],
+      "tension_N": 6.11,
+      "compression_N": 0.0,
+      "shear_N": 22.24
+     },
+     "pad rear -y": {
+      "force_N": [
+       22.27,
+       -0.1,
+       6.11
+      ],
+      "tension_N": 6.11,
+      "compression_N": 0.0,
+      "shear_N": 22.27
+     },
+     "pad front +y": {
+      "force_N": [
+       22.21,
+       0.1,
+       -6.11
+      ],
+      "tension_N": 0.0,
+      "compression_N": 6.11,
+      "shear_N": 22.21
+     },
+     "pad front -y": {
+      "force_N": [
+       22.31,
+       0.1,
+       -6.11
+      ],
+      "tension_N": 0.0,
+      "compression_N": 6.11,
+      "shear_N": 22.31
+     }
+    }
+   },
+   {
+    "case": "wall hit -x",
+    "kind": "hit",
+    "factor": 1.0,
+    "F_N": [
+     -89.04,
+     0.0,
+     0.0
+    ],
+    "pads": {
+     "pad rear +y": {
+      "force_N": [
+       -22.24,
+       0.1,
+       -6.11
+      ],
+      "tension_N": 0.0,
+      "compression_N": 6.11,
+      "shear_N": 22.24
+     },
+     "pad rear -y": {
+      "force_N": [
+       -22.27,
+       0.1,
+       -6.11
+      ],
+      "tension_N": 0.0,
+      "compression_N": 6.11,
+      "shear_N": 22.27
+     },
+     "pad front +y": {
+      "force_N": [
+       -22.21,
+       -0.1,
+       6.11
+      ],
+      "tension_N": 6.11,
+      "compression_N": 0.0,
+      "shear_N": 22.21
+     },
+     "pad front -y": {
+      "force_N": [
+       -22.31,
+       -0.1,
+       6.11
+      ],
+      "tension_N": 6.11,
+      "compression_N": 0.0,
+      "shear_N": 22.31
+     }
+    }
+   },
+   {
+    "case": "wall hit +y",
+    "kind": "hit",
+    "factor": 1.0,
+    "F_N": [
+     0.0,
+     89.04,
+     0.0
+    ],
+    "pads": {
+     "pad rear +y": {
+      "force_N": [
+       -0.28,
+       20.42,
+       -7.5
+      ],
+      "tension_N": 0.0,
+      "compression_N": 7.5,
+      "shear_N": 20.42
+     },
+     "pad rear -y": {
+      "force_N": [
+       0.28,
+       20.42,
+       7.5
+      ],
+      "tension_N": 7.5,
+      "compression_N": 0.0,
+      "shear_N": 20.42
+     },
+     "pad front +y": {
+      "force_N": [
+       -0.87,
+       24.1,
+       -23.58
+      ],
+      "tension_N": 0.0,
+      "compression_N": 23.58,
+      "shear_N": 24.12
+     },
+     "pad front -y": {
+      "force_N": [
+       0.87,
+       24.1,
+       23.58
+      ],
+      "tension_N": 23.58,
+      "compression_N": 0.0,
+      "shear_N": 24.12
+     }
+    }
+   },
+   {
+    "case": "wall hit -y",
+    "kind": "hit",
+    "factor": 1.0,
+    "F_N": [
+     0.0,
+     -89.04,
+     0.0
+    ],
+    "pads": {
+     "pad rear +y": {
+      "force_N": [
+       0.28,
+       -20.42,
+       7.5
+      ],
+      "tension_N": 7.5,
+      "compression_N": 0.0,
+      "shear_N": 20.42
+     },
+     "pad rear -y": {
+      "force_N": [
+       -0.28,
+       -20.42,
+       -7.5
+      ],
+      "tension_N": 0.0,
+      "compression_N": 7.5,
+      "shear_N": 20.42
+     },
+     "pad front +y": {
+      "force_N": [
+       0.87,
+       -24.1,
+       23.58
+      ],
+      "tension_N": 23.58,
+      "compression_N": 0.0,
+      "shear_N": 24.12
+     },
+     "pad front -y": {
+      "force_N": [
+       -0.87,
+       -24.1,
+       -23.58
+      ],
+      "tension_N": 0.0,
+      "compression_N": 23.58,
+      "shear_N": 24.12
+     }
+    }
+   },
+   {
+    "case": "wall hit +z",
+    "kind": "hit",
+    "factor": 1.0,
+    "F_N": [
+     0.0,
+     0.0,
+     89.04
+    ],
+    "pads": {
+     "pad rear +y": {
+      "force_N": [
+       -0.0,
+       -0.0,
+       20.05
+      ],
+      "tension_N": 20.05,
+      "compression_N": 0.0,
+      "shear_N": 0.0
+     },
+     "pad rear -y": {
+      "force_N": [
+       -0.0,
+       -0.0,
+       20.34
+      ],
+      "tension_N": 20.34,
+      "compression_N": 0.0,
+      "shear_N": 0.0
+     },
+     "pad front +y": {
+      "force_N": [
+       -0.0,
+       -0.0,
+       23.87
+      ],
+      "tension_N": 23.87,
+      "compression_N": 0.0,
+      "shear_N": 0.0
+     },
+     "pad front -y": {
+      "force_N": [
+       -0.0,
+       -0.0,
+       24.78
+      ],
+      "tension_N": 24.78,
+      "compression_N": 0.0,
+      "shear_N": 0.0
+     }
+    }
+   },
+   {
+    "case": "wall hit -z",
+    "kind": "hit",
+    "factor": 1.0,
+    "F_N": [
+     0.0,
+     0.0,
+     -89.04
+    ],
+    "pads": {
+     "pad rear +y": {
+      "force_N": [
+       0.0,
+       0.0,
+       -20.05
+      ],
+      "tension_N": 0.0,
+      "compression_N": 20.05,
+      "shear_N": 0.0
+     },
+     "pad rear -y": {
+      "force_N": [
+       0.0,
+       0.0,
+       -20.34
+      ],
+      "tension_N": 0.0,
+      "compression_N": 20.34,
+      "shear_N": 0.0
+     },
+     "pad front +y": {
+      "force_N": [
+       0.0,
+       0.0,
+       -23.87
+      ],
+      "tension_N": 0.0,
+      "compression_N": 23.87,
+      "shear_N": 0.0
+     },
+     "pad front -y": {
+      "force_N": [
+       0.0,
+       0.0,
+       -24.78
+      ],
+      "tension_N": 0.0,
+      "compression_N": 24.78,
+      "shear_N": 0.0
+     }
+    }
+   },
+   {
+    "case": "handling 50 N on the FC stack's top +x",
+    "kind": "handling",
+    "factor": 1.0,
+    "F_N": [
+     50.0,
+     0.0,
+     -2.54
+    ],
+    "pads": {
+     "pad rear +y": {
+      "force_N": [
+       12.5,
+       0.0,
+       13.14
+      ],
+      "tension_N": 13.14,
+      "compression_N": 0.0,
+      "shear_N": 12.5
+     },
+     "pad rear -y": {
+      "force_N": [
+       12.5,
+       0.0,
+       13.14
+      ],
+      "tension_N": 13.14,
+      "compression_N": 0.0,
+      "shear_N": 12.5
+     },
+     "pad front +y": {
+      "force_N": [
+       12.5,
+       0.0,
+       -14.4
+      ],
+      "tension_N": 0.0,
+      "compression_N": 14.4,
+      "shear_N": 12.5
+     },
+     "pad front -y": {
+      "force_N": [
+       12.5,
+       0.0,
+       -14.42
+      ],
+      "tension_N": 0.0,
+      "compression_N": 14.42,
+      "shear_N": 12.5
+     }
+    }
+   },
+   {
+    "case": "handling 50 N on the FC stack's top -x",
+    "kind": "handling",
+    "factor": 1.0,
+    "F_N": [
+     -50.0,
+     0.0,
+     -2.54
+    ],
+    "pads": {
+     "pad rear +y": {
+      "force_N": [
+       -12.5,
+       0.0,
+       -14.29
+      ],
+      "tension_N": 0.0,
+      "compression_N": 14.29,
+      "shear_N": 12.5
+     },
+     "pad rear -y": {
+      "force_N": [
+       -12.5,
+       0.0,
+       -14.3
+      ],
+      "tension_N": 0.0,
+      "compression_N": 14.3,
+      "shear_N": 12.5
+     },
+     "pad front +y": {
+      "force_N": [
+       -12.5,
+       0.0,
+       13.03
+      ],
+      "tension_N": 13.03,
+      "compression_N": 0.0,
+      "shear_N": 12.5
+     },
+     "pad front -y": {
+      "force_N": [
+       -12.5,
+       0.0,
+       13.01
+      ],
+      "tension_N": 13.01,
+      "compression_N": 0.0,
+      "shear_N": 12.5
+     }
+    }
+   },
+   {
+    "case": "handling 50 N on the FC stack's top +y",
+    "kind": "handling",
+    "factor": 1.0,
+    "F_N": [
+     0.0,
+     50.0,
+     -2.54
+    ],
+    "pads": {
+     "pad rear +y": {
+      "force_N": [
+       -0.06,
+       12.08,
+       -17.42
+      ],
+      "tension_N": 0.0,
+      "compression_N": 17.42,
+      "shear_N": 12.08
+     },
+     "pad rear -y": {
+      "force_N": [
+       0.06,
+       12.08,
+       16.26
+      ],
+      "tension_N": 16.26,
+      "compression_N": 0.0,
+      "shear_N": 12.08
+     },
+     "pad front +y": {
+      "force_N": [
+       -0.2,
+       12.92,
+       -53.62
+      ],
+      "tension_N": 0.0,
+      "compression_N": 53.62,
+      "shear_N": 12.92
+     },
+     "pad front -y": {
+      "force_N": [
+       0.2,
+       12.92,
+       52.23
+      ],
+      "tension_N": 52.23,
+      "compression_N": 0.0,
+      "shear_N": 12.92
+     }
+    }
+   },
+   {
+    "case": "handling 50 N on the FC stack's top -y",
+    "kind": "handling",
+    "factor": 1.0,
+    "F_N": [
+     0.0,
+     -50.0,
+     -2.54
+    ],
+    "pads": {
+     "pad rear +y": {
+      "force_N": [
+       0.06,
+       -12.08,
+       16.27
+      ],
+      "tension_N": 16.27,
+      "compression_N": 0.0,
+      "shear_N": 12.08
+     },
+     "pad rear -y": {
+      "force_N": [
+       -0.06,
+       -12.08,
+       -17.42
+      ],
+      "tension_N": 0.0,
+      "compression_N": 17.42,
+      "shear_N": 12.08
+     },
+     "pad front +y": {
+      "force_N": [
+       0.2,
+       -12.92,
+       52.25
+      ],
+      "tension_N": 52.25,
+      "compression_N": 0.0,
+      "shear_N": 12.92
+     },
+     "pad front -y": {
+      "force_N": [
+       -0.2,
+       -12.92,
+       -53.64
+      ],
+      "tension_N": 0.0,
+      "compression_N": 53.64,
+      "shear_N": 12.92
+     }
+    }
+   },
+   {
+    "case": "handling 50 N on the FC stack's top down",
+    "kind": "handling",
+    "factor": 1.0,
+    "F_N": [
+     0.0,
+     0.0,
+     -52.54
+    ],
+    "pads": {
+     "pad rear +y": {
+      "force_N": [
+       0.0,
+       0.0,
+       -12.6
+      ],
+      "tension_N": 0.0,
+      "compression_N": 12.6,
+      "shear_N": 0.0
+     },
+     "pad rear -y": {
+      "force_N": [
+       0.0,
+       0.0,
+       -12.61
+      ],
+      "tension_N": 0.0,
+      "compression_N": 12.61,
+      "shear_N": 0.0
+     },
+     "pad front +y": {
+      "force_N": [
+       0.0,
+       0.0,
+       -13.65
+      ],
+      "tension_N": 0.0,
+      "compression_N": 13.65,
+      "shear_N": 0.0
+     },
+     "pad front -y": {
+      "force_N": [
+       0.0,
+       0.0,
+       -13.68
+      ],
+      "tension_N": 0.0,
+      "compression_N": 13.68,
+      "shear_N": 0.0
+     }
+    }
+   },
+   {
+    "case": "handling 50 N on the FC stack's top up",
+    "kind": "handling",
+    "factor": 1.0,
+    "F_N": [
+     0.0,
+     0.0,
+     47.46
+    ],
+    "pads": {
+     "pad rear +y": {
+      "force_N": [
+       -0.0,
+       -0.0,
+       11.46
+      ],
+      "tension_N": 11.46,
+      "compression_N": 0.0,
+      "shear_N": 0.0
+     },
+     "pad rear -y": {
+      "force_N": [
+       -0.0,
+       -0.0,
+       11.45
+      ],
+      "tension_N": 11.45,
+      "compression_N": 0.0,
+      "shear_N": 0.0
+     },
+     "pad front +y": {
+      "force_N": [
+       -0.0,
+       -0.0,
+       12.29
+      ],
+      "tension_N": 12.29,
+      "compression_N": 0.0,
+      "shear_N": 0.0
+     },
+     "pad front -y": {
+      "force_N": [
+       -0.0,
+       -0.0,
+       12.26
+      ],
+      "tension_N": 12.26,
+      "compression_N": 0.0,
+      "shear_N": 0.0
+     }
+    }
+   },
+   {
+    "case": "handling 50 N plug pushed into the Pi's ports (-x)",
+    "kind": "handling",
+    "factor": 1.0,
+    "F_N": [
+     -50.0,
+     0.0,
+     -2.54
+    ],
+    "pads": {
+     "pad rear +y": {
+      "force_N": [
+       -12.5,
+       0.0,
+       -4.61
+      ],
+      "tension_N": 0.0,
+      "compression_N": 4.61,
+      "shear_N": 12.5
+     },
+     "pad rear -y": {
+      "force_N": [
+       -12.5,
+       0.0,
+       -4.62
+      ],
+      "tension_N": 0.0,
+      "compression_N": 4.62,
+      "shear_N": 12.5
+     },
+     "pad front +y": {
+      "force_N": [
+       -12.5,
+       0.0,
+       3.36
+      ],
+      "tension_N": 3.36,
+      "compression_N": 0.0,
+      "shear_N": 12.5
+     },
+     "pad front -y": {
+      "force_N": [
+       -12.5,
+       0.0,
+       3.33
+      ],
+      "tension_N": 3.33,
+      "compression_N": 0.0,
+      "shear_N": 12.5
+     }
+    }
+   }
+  ]
+ }
+}

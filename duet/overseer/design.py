@@ -2784,8 +2784,8 @@ def _finish_elec(D, p):
                                           f"the front tab with the XT60W-M's pocket sleeve (8.7 x 16.1, {ELEC['xt60w_depth']:g} deep, bonded) and its cups' window")
     D.extra["stages"] = STAGES if not p.get("ELEC2") else \
         [STAGES[0], "Pi 5 on its four posts (side slide, M2.5 self-tapping from above through the shelf's Ø7 holes)"] + STAGES[2:4] + \
-        ["FC stack (power board and FC in from the -y side under the top ring, the M3 x 30 studs up from under the shelf, nylon nuts "
-         "from above)"] + STAGES[5:]
+        ["FC stack (power board and FC in from the -y side under the top ring or down from above, onto the shelf's insert bosses, "
+         "4 x M3 x 20 from above)"] + STAGES[5:]
     D.extra["slides"] = [
         dict(name="Pi 5 in from the side", parts=["Pi 5 + Active Cooler", "Pi 5 standoffs"], stage=1, lift=[0.0, 0.0, 1.0],
              dirs=[[0.0, 1.0, 0.0], [0.0, -1.0, 0.0]], travel=75.0,

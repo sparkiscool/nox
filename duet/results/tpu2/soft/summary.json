@@ -1,0 +1,4654 @@
+{
+ "title": "Overseer V2: softer feet (6 Dec)",
+ "method": "duet/overseer/TPU_V2.md, Softer feet (6 Dec)",
+ "score": "the worst node or joint utilisation over the 30 cm landings (F); lower is further from cracking",
+ "baseline": {
+  "id": "Y01",
+  "family": "per node",
+  "label": "crown 33, 15 % one rate; front corners stop under 16; sides 20 % one rate",
+  "node_u30": 0.793,
+  "node_case": "one foot XB0 tilt 30",
+  "node_where": "HL+-B0",
+  "margin_vs_y01": 1.0,
+  "strap_u30": 0.863,
+  "all_u30": 0.863,
+  "stroke_max": {
+   "case": "tilt30 az180",
+   "foot": "XB3",
+   "crush": 17.79,
+   "F": 570.0,
+   "frac": 0.825,
+   "jump": 3.19
+  },
+  "hard": [
+   {
+    "case": "tilt10 az180",
+    "foot": "XB0",
+    "crush": 12.11,
+    "frac": 0.486,
+    "jump": 1.63,
+    "why": "a force jump on its curve"
+   },
+   {
+    "case": "tilt10 az180",
+    "foot": "XB6",
+    "crush": 12.11,
+    "frac": 0.486,
+    "jump": 1.62,
+    "why": "a force jump on its curve"
+   },
+   {
+    "case": "tilt20 az45",
+    "foot": "XB6",
+    "crush": 12.22,
+    "frac": 0.49,
+    "jump": 1.74,
+    "why": "a force jump on its curve"
+   }
+  ],
+  "past_85": 0,
+  "knee_hits": 11,
+  "h_land": {
+   "h": 66.0,
+   "flag": "",
+   "case": "one foot XB0 tilt 30"
+  },
+  "h_nodes": {
+   "h": 66.0,
+   "flag": "",
+   "case": "one foot XB0 tilt 30"
+  },
+  "h_flat": 91.9,
+  "v_side": 1.76,
+  "v_skid": 1.71,
+  "bounce_cm": 6.9,
+  "mass_g": 2283.3,
+  "ride_mm_vs_y01": 0.0,
+  "durability": {
+   "cls": "densifying",
+   "foot": "XB6",
+   "crush_mm": 15.26,
+   "landings": 3000,
+   "year_loss_pct": 5.0,
+   "verdict": "pass",
+   "tag": "E"
+  },
+  "gates": {
+   "no_hard": true,
+   "holds_30": true,
+   "side": true,
+   "skid": true,
+   "durability": true,
+   "safe": true,
+   "ok": true,
+   "no_hard_strict": false
+  },
+  "spec": {
+   "feet": {
+    "kind": "column",
+    "a": 14.0,
+    "H": 33.0,
+    "pattern": "honeycomb",
+    "layers": [
+     [
+      0,
+      0.15
+     ]
+    ]
+   },
+   "feet_at": {
+    "B0": {
+     "kind": "column",
+     "a": 14.0,
+     "H": 33.0,
+     "pattern": "honeycomb",
+     "layers": [
+      [
+       0,
+       0.15
+      ]
+     ],
+     "stop": [
+      16.0,
+      0.3,
+      11.0
+     ]
+    },
+    "B6": {
+     "kind": "column",
+     "a": 14.0,
+     "H": 33.0,
+     "pattern": "honeycomb",
+     "layers": [
+      [
+       0,
+       0.15
+      ]
+     ],
+     "stop": [
+      16.0,
+      0.3,
+      11.0
+     ]
+    },
+    "B1": {
+     "kind": "column",
+     "a": 14.0,
+     "H": 33.0,
+     "pattern": "honeycomb",
+     "layers": [
+      [
+       0,
+       0.2
+      ]
+     ]
+    },
+    "B5": {
+     "kind": "column",
+     "a": 14.0,
+     "H": 33.0,
+     "pattern": "honeycomb",
+     "layers": [
+      [
+       0,
+       0.2
+      ]
+     ]
+    }
+   }
+  }
+ },
+ "pick": {
+  "id": "S05",
+  "family": "one rate",
+  "label": "all feet 15 %",
+  "node_u30": 0.639,
+  "node_case": "flat",
+  "node_where": "CMB-T4",
+  "margin_vs_y01": 1.241,
+  "strap_u30": 0.754,
+  "all_u30": 0.754,
+  "stroke_max": {
+   "case": "tilt30 az180",
+   "foot": "XB3",
+   "crush": 17.79,
+   "F": 569.0,
+   "frac": 0.825,
+   "jump": 3.19
+  },
+  "hard": [
+   {
+    "case": "tilt20 az135",
+    "foot": "XB0",
+    "crush": 16.83,
+    "frac": 0.78,
+    "jump": 1.84,
+    "why": "a force jump on its curve"
+   },
+   {
+    "case": "tilt20 az225",
+    "foot": "XB6",
+    "crush": 16.83,
+    "frac": 0.78,
+    "jump": 1.83,
+    "why": "a force jump on its curve"
+   },
+   {
+    "case": "tilt30 az135",
+    "foot": "XB0",
+    "crush": 17.09,
+    "frac": 0.793,
+    "jump": 2.07,
+    "why": "a force jump on its curve"
+   }
+  ],
+  "past_85": 0,
+  "knee_hits": 8,
+  "h_land": {
+   "h": 51.3,
+   "flag": "",
+   "case": "tilt30 az45"
+  },
+  "h_nodes": {
+   "h": 51.3,
+   "flag": "",
+   "case": "tilt30 az45"
+  },
+  "h_flat": 124.5,
+  "v_side": 2.48,
+  "v_skid": 2.58,
+  "bounce_cm": 9.46,
+  "mass_g": 2280.2,
+  "ride_mm_vs_y01": 0.0,
+  "durability": {
+   "cls": "plateau",
+   "foot": "XB3",
+   "crush_mm": 17.79,
+   "landings": 10000,
+   "year_loss_pct": 5.0,
+   "verdict": "pass",
+   "tag": "E"
+  },
+  "gates": {
+   "no_hard": true,
+   "holds_30": true,
+   "side": true,
+   "skid": true,
+   "durability": true,
+   "safe": true,
+   "ok": true,
+   "no_hard_strict": false
+  },
+  "spec": {
+   "feet": {
+    "kind": "column",
+    "a": 14.0,
+    "H": 33.0,
+    "pattern": "honeycomb",
+    "layers": [
+     [
+      0,
+      0.15
+     ]
+    ]
+   }
+  }
+ },
+ "runners_up": [
+  {
+   "id": "S07",
+   "family": "per node",
+   "label": "15 / 15 / 17 %",
+   "node_u30": 0.658,
+   "node_case": "tilt10 az270",
+   "node_where": "P2-CKD-",
+   "margin_vs_y01": 1.205,
+   "strap_u30": 0.8,
+   "all_u30": 0.8,
+   "stroke_max": {
+    "case": "tilt30 az180",
+    "foot": "XB3",
+    "crush": 17.79,
+    "F": 569.0,
+    "frac": 0.825,
+    "jump": 3.19
+   },
+   "hard": [
+    {
+     "case": "tilt20 az135",
+     "foot": "XB0",
+     "crush": 16.61,
+     "frac": 0.77,
+     "jump": 1.64,
+     "why": "a force jump on its curve"
+    },
+    {
+     "case": "tilt20 az225",
+     "foot": "XB6",
+     "crush": 16.61,
+     "frac": 0.771,
+     "jump": 1.64,
+     "why": "a force jump on its curve"
+    },
+    {
+     "case": "tilt30 az135",
+     "foot": "XB0",
+     "crush": 17.02,
+     "frac": 0.789,
+     "jump": 2.01,
+     "why": "a force jump on its curve"
+    }
+   ],
+   "past_85": 0,
+   "knee_hits": 8,
+   "h_land": {
+    "h": 51.0,
+    "flag": "",
+    "case": "tilt30 az45"
+   },
+   "h_nodes": {
+    "h": 51.0,
+    "flag": "",
+    "case": "tilt30 az45"
+   },
+   "h_flat": 126.5,
+   "v_side": 2.45,
+   "v_skid": 2.44,
+   "bounce_cm": 8.16,
+   "mass_g": 2280.9,
+   "ride_mm_vs_y01": 0.0,
+   "durability": {
+    "cls": "plateau",
+    "foot": "XB3",
+    "crush_mm": 17.79,
+    "landings": 10000,
+    "year_loss_pct": 5.0,
+    "verdict": "pass",
+    "tag": "E"
+   },
+   "gates": {
+    "no_hard": true,
+    "holds_30": true,
+    "side": true,
+    "skid": true,
+    "durability": true,
+    "safe": true,
+    "ok": true,
+    "no_hard_strict": false
+   },
+   "spec": {
+    "feet": {
+     "kind": "column",
+     "a": 14.0,
+     "H": 33.0,
+     "pattern": "honeycomb",
+     "layers": [
+      [
+       0,
+       0.15
+      ]
+     ]
+    },
+    "feet_at": {
+     "B1": {
+      "kind": "column",
+      "a": 14.0,
+      "H": 33.0,
+      "pattern": "honeycomb",
+      "layers": [
+       [
+        0,
+        0.17
+       ]
+      ]
+     },
+     "B5": {
+      "kind": "column",
+      "a": 14.0,
+      "H": 33.0,
+      "pattern": "honeycomb",
+      "layers": [
+       [
+        0,
+        0.17
+       ]
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "S12",
+   "family": "crown",
+   "label": "crown 37, 12 / 12 / 15 %",
+   "node_u30": 0.619,
+   "node_case": "tilt10 az315",
+   "node_where": "CMB-T3",
+   "margin_vs_y01": 1.281,
+   "strap_u30": 0.574,
+   "all_u30": 0.619,
+   "stroke_max": {
+    "case": "tilt30 az180",
+    "foot": "XB3",
+    "crush": 20.63,
+    "F": 828.0,
+    "frac": 0.835,
+    "jump": 4.8
+   },
+   "hard": [
+    {
+     "case": "tilt20 az135",
+     "foot": "XB0",
+     "crush": 18.9,
+     "frac": 0.765,
+     "jump": 1.72,
+     "why": "a force jump on its curve"
+    },
+    {
+     "case": "tilt20 az180",
+     "foot": "XB3",
+     "crush": 19.64,
+     "frac": 0.795,
+     "jump": 2.4,
+     "why": "a force jump on its curve"
+    },
+    {
+     "case": "tilt20 az225",
+     "foot": "XB6",
+     "crush": 18.76,
+     "frac": 0.759,
+     "jump": 1.59,
+     "why": "a force jump on its curve"
+    }
+   ],
+   "past_85": 0,
+   "knee_hits": 13,
+   "h_land": {
+    "h": 37.6,
+    "flag": "",
+    "case": "one foot XB0 tilt 30"
+   },
+   "h_nodes": {
+    "h": 37.6,
+    "flag": "",
+    "case": "one foot XB0 tilt 30"
+   },
+   "h_flat": 47.0,
+   "v_side": 2.53,
+   "v_skid": 2.81,
+   "bounce_cm": 11.64,
+   "mass_g": 2281.8,
+   "ride_mm_vs_y01": 3.9,
+   "durability": {
+    "cls": "densifying",
+    "foot": "XB3",
+    "crush_mm": 20.63,
+    "landings": 3000,
+    "year_loss_pct": 5.0,
+    "verdict": "pass",
+    "tag": "E"
+   },
+   "gates": {
+    "no_hard": true,
+    "holds_30": true,
+    "side": true,
+    "skid": true,
+    "durability": true,
+    "safe": false,
+    "ok": false,
+    "no_hard_strict": false
+   },
+   "spec": {
+    "feet": {
+     "kind": "column",
+     "a": 14.0,
+     "H": 37.0,
+     "pattern": "honeycomb",
+     "layers": [
+      [
+       0,
+       0.12
+      ]
+     ]
+    },
+    "feet_at": {
+     "B1": {
+      "kind": "column",
+      "a": 14.0,
+      "H": 37.0,
+      "pattern": "honeycomb",
+      "layers": [
+       [
+        0,
+        0.15
+       ]
+      ]
+     },
+     "B5": {
+      "kind": "column",
+      "a": 14.0,
+      "H": 37.0,
+      "pattern": "honeycomb",
+      "layers": [
+       [
+        0,
+        0.15
+       ]
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "S11",
+   "family": "per node",
+   "label": "12 / 15 / 17 %",
+   "node_u30": 0.622,
+   "node_case": "tilt20 az315",
+   "node_where": "CMB-T3",
+   "margin_vs_y01": 1.275,
+   "strap_u30": 0.711,
+   "all_u30": 0.711,
+   "stroke_max": {
+    "case": "tilt30 az180",
+    "foot": "XB3",
+    "crush": 18.27,
+    "F": 972.0,
+    "frac": 0.848,
+    "jump": 6.32
+   },
+   "hard": [
+    {
+     "case": "tilt20 az45",
+     "foot": "XB2",
+     "crush": 16.86,
+     "frac": 0.782,
+     "jump": 1.85,
+     "why": "a force jump on its curve"
+    },
+    {
+     "case": "tilt20 az180",
+     "foot": "XB3",
+     "crush": 17.98,
+     "frac": 0.834,
+     "jump": 4.9,
+     "why": "a force jump on its curve"
+    },
+    {
+     "case": "tilt20 az315",
+     "foot": "XB4",
+     "crush": 16.76,
+     "frac": 0.777,
+     "jump": 1.76,
+     "why": "a force jump on its curve"
+    }
+   ],
+   "past_85": 0,
+   "knee_hits": 17,
+   "h_land": {
+    "h": 43.2,
+    "flag": "",
+    "case": "tilt30 az225"
+   },
+   "h_nodes": {
+    "h": 43.2,
+    "flag": "",
+    "case": "tilt30 az225"
+   },
+   "h_flat": 54.2,
+   "v_side": 2.45,
+   "v_skid": 2.44,
+   "bounce_cm": 10.02,
+   "mass_g": 2278.8,
+   "ride_mm_vs_y01": 0.0,
+   "durability": {
+    "cls": "plateau",
+    "foot": "XB3",
+    "crush_mm": 18.27,
+    "landings": 10000,
+    "year_loss_pct": 5.0,
+    "verdict": "pass",
+    "tag": "E"
+   },
+   "gates": {
+    "no_hard": true,
+    "holds_30": true,
+    "side": true,
+    "skid": true,
+    "durability": true,
+    "safe": false,
+    "ok": false,
+    "no_hard_strict": false
+   },
+   "spec": {
+    "feet": {
+     "kind": "column",
+     "a": 14.0,
+     "H": 33.0,
+     "pattern": "honeycomb",
+     "layers": [
+      [
+       0,
+       0.12
+      ]
+     ]
+    },
+    "feet_at": {
+     "B0": {
+      "kind": "column",
+      "a": 14.0,
+      "H": 33.0,
+      "pattern": "honeycomb",
+      "layers": [
+       [
+        0,
+        0.15
+       ]
+      ]
+     },
+     "B6": {
+      "kind": "column",
+      "a": 14.0,
+      "H": 33.0,
+      "pattern": "honeycomb",
+      "layers": [
+       [
+        0,
+        0.15
+       ]
+      ]
+     },
+     "B1": {
+      "kind": "column",
+      "a": 14.0,
+      "H": 33.0,
+      "pattern": "honeycomb",
+      "layers": [
+       [
+        0,
+        0.17
+       ]
+      ]
+     },
+     "B5": {
+      "kind": "column",
+      "a": 14.0,
+      "H": 33.0,
+      "pattern": "honeycomb",
+      "layers": [
+       [
+        0,
+        0.17
+       ]
+      ]
+     }
+    }
+   }
+  }
+ ],
+ "field": [
+  {
+   "id": "S12",
+   "family": "crown",
+   "label": "crown 37, 12 / 12 / 15 %",
+   "node_u30": 0.619,
+   "node_case": "tilt10 az315",
+   "node_where": "CMB-T3",
+   "margin_vs_y01": 1.281,
+   "strap_u30": 0.574,
+   "all_u30": 0.619,
+   "stroke_max": {
+    "case": "tilt30 az180",
+    "foot": "XB3",
+    "crush": 20.63,
+    "F": 828.0,
+    "frac": 0.835,
+    "jump": 4.8
+   },
+   "hard": [
+    {
+     "case": "tilt20 az135",
+     "foot": "XB0",
+     "crush": 18.9,
+     "frac": 0.765,
+     "jump": 1.72,
+     "why": "a force jump on its curve"
+    },
+    {
+     "case": "tilt20 az180",
+     "foot": "XB3",
+     "crush": 19.64,
+     "frac": 0.795,
+     "jump": 2.4,
+     "why": "a force jump on its curve"
+    },
+    {
+     "case": "tilt20 az225",
+     "foot": "XB6",
+     "crush": 18.76,
+     "frac": 0.759,
+     "jump": 1.59,
+     "why": "a force jump on its curve"
+    }
+   ],
+   "past_85": 0,
+   "knee_hits": 13,
+   "h_land": {
+    "h": 37.6,
+    "flag": "",
+    "case": "one foot XB0 tilt 30"
+   },
+   "h_nodes": {
+    "h": 37.6,
+    "flag": "",
+    "case": "one foot XB0 tilt 30"
+   },
+   "h_flat": 47.0,
+   "v_side": 2.53,
+   "v_skid": 2.81,
+   "bounce_cm": 11.64,
+   "mass_g": 2281.8,
+   "ride_mm_vs_y01": 3.9,
+   "durability": {
+    "cls": "densifying",
+    "foot": "XB3",
+    "crush_mm": 20.63,
+    "landings": 3000,
+    "year_loss_pct": 5.0,
+    "verdict": "pass",
+    "tag": "E"
+   },
+   "gates": {
+    "no_hard": true,
+    "holds_30": true,
+    "side": true,
+    "skid": true,
+    "durability": true,
+    "safe": false,
+    "ok": false,
+    "no_hard_strict": false
+   },
+   "spec": {
+    "feet": {
+     "kind": "column",
+     "a": 14.0,
+     "H": 37.0,
+     "pattern": "honeycomb",
+     "layers": [
+      [
+       0,
+       0.12
+      ]
+     ]
+    },
+    "feet_at": {
+     "B1": {
+      "kind": "column",
+      "a": 14.0,
+      "H": 37.0,
+      "pattern": "honeycomb",
+      "layers": [
+       [
+        0,
+        0.15
+       ]
+      ]
+     },
+     "B5": {
+      "kind": "column",
+      "a": 14.0,
+      "H": 37.0,
+      "pattern": "honeycomb",
+      "layers": [
+       [
+        0,
+        0.15
+       ]
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "S11",
+   "family": "per node",
+   "label": "12 / 15 / 17 %",
+   "node_u30": 0.622,
+   "node_case": "tilt20 az315",
+   "node_where": "CMB-T3",
+   "margin_vs_y01": 1.275,
+   "strap_u30": 0.711,
+   "all_u30": 0.711,
+   "stroke_max": {
+    "case": "tilt30 az180",
+    "foot": "XB3",
+    "crush": 18.27,
+    "F": 972.0,
+    "frac": 0.848,
+    "jump": 6.32
+   },
+   "hard": [
+    {
+     "case": "tilt20 az45",
+     "foot": "XB2",
+     "crush": 16.86,
+     "frac": 0.782,
+     "jump": 1.85,
+     "why": "a force jump on its curve"
+    },
+    {
+     "case": "tilt20 az180",
+     "foot": "XB3",
+     "crush": 17.98,
+     "frac": 0.834,
+     "jump": 4.9,
+     "why": "a force jump on its curve"
+    },
+    {
+     "case": "tilt20 az315",
+     "foot": "XB4",
+     "crush": 16.76,
+     "frac": 0.777,
+     "jump": 1.76,
+     "why": "a force jump on its curve"
+    }
+   ],
+   "past_85": 0,
+   "knee_hits": 17,
+   "h_land": {
+    "h": 43.2,
+    "flag": "",
+    "case": "tilt30 az225"
+   },
+   "h_nodes": {
+    "h": 43.2,
+    "flag": "",
+    "case": "tilt30 az225"
+   },
+   "h_flat": 54.2,
+   "v_side": 2.45,
+   "v_skid": 2.44,
+   "bounce_cm": 10.02,
+   "mass_g": 2278.8,
+   "ride_mm_vs_y01": 0.0,
+   "durability": {
+    "cls": "plateau",
+    "foot": "XB3",
+    "crush_mm": 18.27,
+    "landings": 10000,
+    "year_loss_pct": 5.0,
+    "verdict": "pass",
+    "tag": "E"
+   },
+   "gates": {
+    "no_hard": true,
+    "holds_30": true,
+    "side": true,
+    "skid": true,
+    "durability": true,
+    "safe": false,
+    "ok": false,
+    "no_hard_strict": false
+   },
+   "spec": {
+    "feet": {
+     "kind": "column",
+     "a": 14.0,
+     "H": 33.0,
+     "pattern": "honeycomb",
+     "layers": [
+      [
+       0,
+       0.12
+      ]
+     ]
+    },
+    "feet_at": {
+     "B0": {
+      "kind": "column",
+      "a": 14.0,
+      "H": 33.0,
+      "pattern": "honeycomb",
+      "layers": [
+       [
+        0,
+        0.15
+       ]
+      ]
+     },
+     "B6": {
+      "kind": "column",
+      "a": 14.0,
+      "H": 33.0,
+      "pattern": "honeycomb",
+      "layers": [
+       [
+        0,
+        0.15
+       ]
+      ]
+     },
+     "B1": {
+      "kind": "column",
+      "a": 14.0,
+      "H": 33.0,
+      "pattern": "honeycomb",
+      "layers": [
+       [
+        0,
+        0.17
+       ]
+      ]
+     },
+     "B5": {
+      "kind": "column",
+      "a": 14.0,
+      "H": 33.0,
+      "pattern": "honeycomb",
+      "layers": [
+       [
+        0,
+        0.17
+       ]
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "S05",
+   "family": "one rate",
+   "label": "all feet 15 %",
+   "node_u30": 0.639,
+   "node_case": "flat",
+   "node_where": "CMB-T4",
+   "margin_vs_y01": 1.241,
+   "strap_u30": 0.754,
+   "all_u30": 0.754,
+   "stroke_max": {
+    "case": "tilt30 az180",
+    "foot": "XB3",
+    "crush": 17.79,
+    "F": 569.0,
+    "frac": 0.825,
+    "jump": 3.19
+   },
+   "hard": [
+    {
+     "case": "tilt20 az135",
+     "foot": "XB0",
+     "crush": 16.83,
+     "frac": 0.78,
+     "jump": 1.84,
+     "why": "a force jump on its curve"
+    },
+    {
+     "case": "tilt20 az225",
+     "foot": "XB6",
+     "crush": 16.83,
+     "frac": 0.78,
+     "jump": 1.83,
+     "why": "a force jump on its curve"
+    },
+    {
+     "case": "tilt30 az135",
+     "foot": "XB0",
+     "crush": 17.09,
+     "frac": 0.793,
+     "jump": 2.07,
+     "why": "a force jump on its curve"
+    }
+   ],
+   "past_85": 0,
+   "knee_hits": 8,
+   "h_land": {
+    "h": 51.3,
+    "flag": "",
+    "case": "tilt30 az45"
+   },
+   "h_nodes": {
+    "h": 51.3,
+    "flag": "",
+    "case": "tilt30 az45"
+   },
+   "h_flat": 124.5,
+   "v_side": 2.48,
+   "v_skid": 2.58,
+   "bounce_cm": 9.46,
+   "mass_g": 2280.2,
+   "ride_mm_vs_y01": 0.0,
+   "durability": {
+    "cls": "plateau",
+    "foot": "XB3",
+    "crush_mm": 17.79,
+    "landings": 10000,
+    "year_loss_pct": 5.0,
+    "verdict": "pass",
+    "tag": "E"
+   },
+   "gates": {
+    "no_hard": true,
+    "holds_30": true,
+    "side": true,
+    "skid": true,
+    "durability": true,
+    "safe": true,
+    "ok": true,
+    "no_hard_strict": false
+   },
+   "spec": {
+    "feet": {
+     "kind": "column",
+     "a": 14.0,
+     "H": 33.0,
+     "pattern": "honeycomb",
+     "layers": [
+      [
+       0,
+       0.15
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "S07",
+   "family": "per node",
+   "label": "15 / 15 / 17 %",
+   "node_u30": 0.658,
+   "node_case": "tilt10 az270",
+   "node_where": "P2-CKD-",
+   "margin_vs_y01": 1.205,
+   "strap_u30": 0.8,
+   "all_u30": 0.8,
+   "stroke_max": {
+    "case": "tilt30 az180",
+    "foot": "XB3",
+    "crush": 17.79,
+    "F": 569.0,
+    "frac": 0.825,
+    "jump": 3.19
+   },
+   "hard": [
+    {
+     "case": "tilt20 az135",
+     "foot": "XB0",
+     "crush": 16.61,
+     "frac": 0.77,
+     "jump": 1.64,
+     "why": "a force jump on its curve"
+    },
+    {
+     "case": "tilt20 az225",
+     "foot": "XB6",
+     "crush": 16.61,
+     "frac": 0.771,
+     "jump": 1.64,
+     "why": "a force jump on its curve"
+    },
+    {
+     "case": "tilt30 az135",
+     "foot": "XB0",
+     "crush": 17.02,
+     "frac": 0.789,
+     "jump": 2.01,
+     "why": "a force jump on its curve"
+    }
+   ],
+   "past_85": 0,
+   "knee_hits": 8,
+   "h_land": {
+    "h": 51.0,
+    "flag": "",
+    "case": "tilt30 az45"
+   },
+   "h_nodes": {
+    "h": 51.0,
+    "flag": "",
+    "case": "tilt30 az45"
+   },
+   "h_flat": 126.5,
+   "v_side": 2.45,
+   "v_skid": 2.44,
+   "bounce_cm": 8.16,
+   "mass_g": 2280.9,
+   "ride_mm_vs_y01": 0.0,
+   "durability": {
+    "cls": "plateau",
+    "foot": "XB3",
+    "crush_mm": 17.79,
+    "landings": 10000,
+    "year_loss_pct": 5.0,
+    "verdict": "pass",
+    "tag": "E"
+   },
+   "gates": {
+    "no_hard": true,
+    "holds_30": true,
+    "side": true,
+    "skid": true,
+    "durability": true,
+    "safe": true,
+    "ok": true,
+    "no_hard_strict": false
+   },
+   "spec": {
+    "feet": {
+     "kind": "column",
+     "a": 14.0,
+     "H": 33.0,
+     "pattern": "honeycomb",
+     "layers": [
+      [
+       0,
+       0.15
+      ]
+     ]
+    },
+    "feet_at": {
+     "B1": {
+      "kind": "column",
+      "a": 14.0,
+      "H": 33.0,
+      "pattern": "honeycomb",
+      "layers": [
+       [
+        0,
+        0.17
+       ]
+      ]
+     },
+     "B5": {
+      "kind": "column",
+      "a": 14.0,
+      "H": 33.0,
+      "pattern": "honeycomb",
+      "layers": [
+       [
+        0,
+        0.17
+       ]
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "S26",
+   "family": "graded",
+   "label": "10 mm at 10 % over 15 %; sides 10 mm at 12 % over 17 %",
+   "node_u30": 0.672,
+   "node_case": "one foot XB4 tilt 30",
+   "node_where": "B6-B7",
+   "margin_vs_y01": 1.18,
+   "strap_u30": 0.548,
+   "all_u30": 0.672,
+   "stroke_max": {
+    "case": "tilt30 az180",
+    "foot": "XB3",
+    "crush": 21.39,
+    "F": 802.0,
+    "frac": 0.858,
+    "jump": 4.75
+   },
+   "hard": [
+    {
+     "case": "flat",
+     "foot": "XB0",
+     "crush": 9.74,
+     "frac": 0.391,
+     "jump": 1.73,
+     "why": "a force jump on its curve"
+    },
+    {
+     "case": "flat",
+     "foot": "XB6",
+     "crush": 9.71,
+     "frac": 0.39,
+     "jump": 1.75,
+     "why": "a force jump on its curve"
+    },
+    {
+     "case": "flat",
+     "foot": "XB7",
+     "crush": 9.79,
+     "frac": 0.393,
+     "jump": 1.7,
+     "why": "a force jump on its curve"
+    }
+   ],
+   "past_85": 5,
+   "knee_hits": 15,
+   "h_land": {
+    "h": 42.1,
+    "flag": "",
+    "case": "one foot XB0 tilt 30"
+   },
+   "h_nodes": {
+    "h": 42.1,
+    "flag": "",
+    "case": "one foot XB0 tilt 30"
+   },
+   "h_flat": 54.0,
+   "v_side": 2.24,
+   "v_skid": 2.72,
+   "bounce_cm": 12.6,
+   "mass_g": 2278.7,
+   "ride_mm_vs_y01": 0.0,
+   "durability": {
+    "cls": "densifying",
+    "foot": "XB3",
+    "crush_mm": 21.39,
+    "landings": 3000,
+    "year_loss_pct": 5.0,
+    "verdict": "pass",
+    "tag": "E"
+   },
+   "gates": {
+    "no_hard": false,
+    "holds_30": true,
+    "side": true,
+    "skid": true,
+    "durability": true,
+    "safe": false,
+    "ok": false,
+    "no_hard_strict": false
+   },
+   "spec": {
+    "feet": {
+     "kind": "column",
+     "a": 14.0,
+     "H": 33.0,
+     "pattern": "honeycomb",
+     "layers": [
+      [
+       0,
+       0.1
+      ],
+      [
+       10,
+       0.15
+      ]
+     ]
+    },
+    "feet_at": {
+     "B1": {
+      "kind": "column",
+      "a": 14.0,
+      "H": 33.0,
+      "pattern": "honeycomb",
+      "layers": [
+       [
+        0,
+        0.12
+       ],
+       [
+        10,
+        0.17
+       ]
+      ]
+     },
+     "B5": {
+      "kind": "column",
+      "a": 14.0,
+      "H": 33.0,
+      "pattern": "honeycomb",
+      "layers": [
+       [
+        0,
+        0.12
+       ],
+       [
+        10,
+        0.17
+       ]
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "S19",
+   "family": "pattern",
+   "label": "3D honeycomb 14 / 14 / 17 %",
+   "node_u30": 0.696,
+   "node_case": "one foot XB0 tilt 30",
+   "node_where": "HL+-B0",
+   "margin_vs_y01": 1.139,
+   "strap_u30": 0.649,
+   "all_u30": 0.696,
+   "stroke_max": {
+    "case": "tilt30 az180",
+    "foot": "XB3",
+    "crush": 21.39,
+    "F": 913.0,
+    "frac": 0.858,
+    "jump": 6.22
+   },
+   "hard": [
+    {
+     "case": "tilt20 az135",
+     "foot": "XB0",
+     "crush": 19.94,
+     "frac": 0.8,
+     "jump": 2.03,
+     "why": "a force jump on its curve"
+    },
+    {
+     "case": "tilt20 az180",
+     "foot": "XB3",
+     "crush": 20.35,
+     "frac": 0.817,
+     "jump": 2.59,
+     "why": "a force jump on its curve"
+    },
+    {
+     "case": "tilt20 az225",
+     "foot": "XB6",
+     "crush": 19.95,
+     "frac": 0.8,
+     "jump": 2.04,
+     "why": "a force jump on its curve"
+    }
+   ],
+   "past_85": 2,
+   "knee_hits": 19,
+   "h_land": {
+    "h": 39.1,
+    "flag": "",
+    "case": "one foot XB6 tilt 30"
+   },
+   "h_nodes": {
+    "h": 39.1,
+    "flag": "",
+    "case": "one foot XB6 tilt 30"
+   },
+   "h_flat": 48.9,
+   "v_side": 2.38,
+   "v_skid": 2.96,
+   "bounce_cm": 12.71,
+   "mass_g": 2279.8,
+   "ride_mm_vs_y01": 0.0,
+   "durability": {
+    "cls": "densifying",
+    "foot": "XB3",
+    "crush_mm": 21.39,
+    "landings": 3000,
+    "year_loss_pct": 5.0,
+    "verdict": "pass",
+    "tag": "E"
+   },
+   "gates": {
+    "no_hard": false,
+    "holds_30": true,
+    "side": true,
+    "skid": true,
+    "durability": true,
+    "safe": false,
+    "ok": false,
+    "no_hard_strict": false
+   },
+   "spec": {
+    "feet": {
+     "kind": "column",
+     "a": 14.0,
+     "H": 33.0,
+     "pattern": "honeycomb3d",
+     "layers": [
+      [
+       0,
+       0.14
+      ]
+     ]
+    },
+    "feet_at": {
+     "B1": {
+      "kind": "column",
+      "a": 14.0,
+      "H": 33.0,
+      "pattern": "honeycomb3d",
+      "layers": [
+       [
+        0,
+        0.17
+       ]
+      ]
+     },
+     "B5": {
+      "kind": "column",
+      "a": 14.0,
+      "H": 33.0,
+      "pattern": "honeycomb3d",
+      "layers": [
+       [
+        0,
+        0.17
+       ]
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "S29",
+   "family": "stop",
+   "label": "crown 37, 10 / 10 / 12 %, each a 25 % stop under 22",
+   "node_u30": 0.727,
+   "node_case": "one foot XB4 tilt 30",
+   "node_where": "B6-B7",
+   "margin_vs_y01": 1.091,
+   "strap_u30": 0.651,
+   "all_u30": 0.727,
+   "stroke_max": {
+    "case": "one foot XB4 tilt 30",
+    "foot": "XB6",
+    "crush": 23.32,
+    "F": 596.0,
+    "frac": 0.807,
+    "jump": 2.02
+   },
+   "hard": [
+    {
+     "case": "tilt10 az0",
+     "foot": "XB3",
+     "crush": 18.41,
+     "frac": 0.637,
+     "jump": 1.96,
+     "why": "a force jump on its curve"
+    },
+    {
+     "case": "tilt10 az0",
+     "foot": "XB7",
+     "crush": 17.26,
+     "frac": 0.597,
+     "jump": 2.72,
+     "why": "a force jump on its curve"
+    },
+    {
+     "case": "tilt10 az45",
+     "foot": "XB0",
+     "crush": 17.63,
+     "frac": 0.61,
+     "jump": 2.95,
+     "why": "a force jump on its curve"
+    }
+   ],
+   "past_85": 0,
+   "knee_hits": 82,
+   "h_land": {
+    "h": 42.0,
+    "flag": "",
+    "case": "tilt30 az90"
+   },
+   "h_nodes": {
+    "h": 42.0,
+    "flag": "",
+    "case": "tilt30 az90"
+   },
+   "h_flat": null,
+   "v_side": 2.17,
+   "v_skid": 1.76,
+   "bounce_cm": 13.56,
+   "mass_g": 2283.2,
+   "ride_mm_vs_y01": 3.9,
+   "durability": {
+    "cls": "densifying",
+    "foot": "XB6",
+    "crush_mm": 23.32,
+    "landings": 3000,
+    "year_loss_pct": 5.0,
+    "verdict": "pass",
+    "tag": "E"
+   },
+   "gates": {
+    "no_hard": true,
+    "holds_30": true,
+    "side": true,
+    "skid": true,
+    "durability": true,
+    "safe": false,
+    "ok": false,
+    "no_hard_strict": false
+   },
+   "spec": {
+    "feet": {
+     "kind": "column",
+     "a": 14.0,
+     "H": 37.0,
+     "pattern": "honeycomb",
+     "layers": [
+      [
+       0,
+       0.1
+      ]
+     ],
+     "stop": [
+      22.0,
+      0.25,
+      11.0
+     ]
+    },
+    "feet_at": {
+     "B1": {
+      "kind": "column",
+      "a": 14.0,
+      "H": 37.0,
+      "pattern": "honeycomb",
+      "layers": [
+       [
+        0,
+        0.12
+       ]
+      ],
+      "stop": [
+       22.0,
+       0.25,
+       11.0
+      ]
+     },
+     "B5": {
+      "kind": "column",
+      "a": 14.0,
+      "H": 37.0,
+      "pattern": "honeycomb",
+      "layers": [
+       [
+        0,
+        0.12
+       ]
+      ],
+      "stop": [
+       22.0,
+       0.25,
+       11.0
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "S28",
+   "family": "stop",
+   "label": "12 / 12 / 15 %, each a 25 % stop under 20",
+   "node_u30": 0.729,
+   "node_case": "one foot XB2 tilt 30",
+   "node_where": "B7-B0",
+   "margin_vs_y01": 1.088,
+   "strap_u30": 0.559,
+   "all_u30": 0.729,
+   "stroke_max": {
+    "case": "tilt30 az180",
+    "foot": "XB3",
+    "crush": 20.38,
+    "F": 662.0,
+    "frac": 0.818,
+    "jump": 2.19
+   },
+   "hard": [
+    {
+     "case": "tilt10 az0",
+     "foot": "XB3",
+     "crush": 16.59,
+     "frac": 0.666,
+     "jump": 2.15,
+     "why": "a force jump on its curve"
+    },
+    {
+     "case": "tilt10 az135",
+     "foot": "XB0",
+     "crush": 16.84,
+     "frac": 0.676,
+     "jump": 2.29,
+     "why": "a force jump on its curve"
+    },
+    {
+     "case": "tilt10 az180",
+     "foot": "XB0",
+     "crush": 16.66,
+     "frac": 0.668,
+     "jump": 2.19,
+     "why": "a force jump on its curve"
+    }
+   ],
+   "past_85": 0,
+   "knee_hits": 44,
+   "h_land": {
+    "h": 41.6,
+    "flag": "",
+    "case": "tilt30 az90"
+   },
+   "h_nodes": {
+    "h": 41.6,
+    "flag": "",
+    "case": "tilt30 az90"
+   },
+   "h_flat": null,
+   "v_side": 2.37,
+   "v_skid": 1.9,
+   "bounce_cm": 13.01,
+   "mass_g": 2280.6,
+   "ride_mm_vs_y01": 0.0,
+   "durability": {
+    "cls": "densifying",
+    "foot": "XB3",
+    "crush_mm": 20.38,
+    "landings": 3000,
+    "year_loss_pct": 5.0,
+    "verdict": "pass",
+    "tag": "E"
+   },
+   "gates": {
+    "no_hard": true,
+    "holds_30": true,
+    "side": true,
+    "skid": true,
+    "durability": true,
+    "safe": false,
+    "ok": false,
+    "no_hard_strict": false
+   },
+   "spec": {
+    "feet": {
+     "kind": "column",
+     "a": 14.0,
+     "H": 33.0,
+     "pattern": "honeycomb",
+     "layers": [
+      [
+       0,
+       0.12
+      ]
+     ],
+     "stop": [
+      20.0,
+      0.25,
+      11.0
+     ]
+    },
+    "feet_at": {
+     "B1": {
+      "kind": "column",
+      "a": 14.0,
+      "H": 33.0,
+      "pattern": "honeycomb",
+      "layers": [
+       [
+        0,
+        0.15
+       ]
+      ],
+      "stop": [
+       20.0,
+       0.25,
+       11.0
+      ]
+     },
+     "B5": {
+      "kind": "column",
+      "a": 14.0,
+      "H": 33.0,
+      "pattern": "honeycomb",
+      "layers": [
+       [
+        0,
+        0.15
+       ]
+      ],
+      "stop": [
+       20.0,
+       0.25,
+       11.0
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "S31",
+   "family": "walls",
+   "label": "bellows wall 0.8",
+   "node_u30": 0.736,
+   "node_case": "one foot XB2 tilt 30",
+   "node_where": "B7-B0",
+   "margin_vs_y01": 1.077,
+   "strap_u30": 0.593,
+   "all_u30": 0.736,
+   "stroke_max": {
+    "case": "tilt30 az180",
+    "foot": "XB3",
+    "crush": 18.08,
+    "F": 868.0,
+    "frac": 0.838,
+    "jump": 5.47
+   },
+   "hard": [
+    {
+     "case": "tilt20 az135",
+     "foot": "XB0",
+     "crush": 17.63,
+     "frac": 0.818,
+     "jump": 2.54,
+     "why": "a force jump on its curve"
+    },
+    {
+     "case": "tilt20 az180",
+     "foot": "XB3",
+     "crush": 17.77,
+     "frac": 0.824,
+     "jump": 3.02,
+     "why": "a force jump on its curve"
+    },
+    {
+     "case": "tilt20 az225",
+     "foot": "XB6",
+     "crush": 17.6,
+     "frac": 0.816,
+     "jump": 2.51,
+     "why": "a force jump on its curve"
+    }
+   ],
+   "past_85": 0,
+   "knee_hits": 17,
+   "h_land": {
+    "h": 32.3,
+    "flag": "",
+    "case": "tilt30 az90"
+   },
+   "h_nodes": {
+    "h": 32.3,
+    "flag": "",
+    "case": "tilt30 az90"
+   },
+   "h_flat": 40.4,
+   "v_side": 2.34,
+   "v_skid": 1.69,
+   "bounce_cm": 11.76,
+   "mass_g": 2277.6,
+   "ride_mm_vs_y01": 0.0,
+   "durability": {
+    "cls": "plateau",
+    "foot": "XB3",
+    "crush_mm": 18.08,
+    "landings": 10000,
+    "year_loss_pct": 5.0,
+    "verdict": "pass",
+    "tag": "E"
+   },
+   "gates": {
+    "no_hard": true,
+    "holds_30": true,
+    "side": true,
+    "skid": true,
+    "durability": true,
+    "safe": false,
+    "ok": false,
+    "no_hard_strict": false
+   },
+   "spec": {
+    "feet": {
+     "kind": "bellows",
+     "a": 14.0,
+     "H": 33.0,
+     "pattern": "honeycomb",
+     "wall": 0.8,
+     "layers": [
+      [
+       0,
+       0.13
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "S25",
+   "family": "pattern",
+   "label": "rectilinear 19 / 19 / 24 %",
+   "node_u30": 0.774,
+   "node_case": "one foot XB0 tilt 30",
+   "node_where": "HL+-B0",
+   "margin_vs_y01": 1.025,
+   "strap_u30": 0.599,
+   "all_u30": 0.774,
+   "stroke_max": {
+    "case": "tilt30 az180",
+    "foot": "XB3",
+    "crush": 21.2,
+    "F": 844.0,
+    "frac": 0.851,
+    "jump": 6.04
+   },
+   "hard": [
+    {
+     "case": "tilt20 az135",
+     "foot": "XB0",
+     "crush": 19.65,
+     "frac": 0.789,
+     "jump": 2.06,
+     "why": "a force jump on its curve"
+    },
+    {
+     "case": "tilt20 az180",
+     "foot": "XB3",
+     "crush": 20.1,
+     "frac": 0.807,
+     "jump": 2.87,
+     "why": "a force jump on its curve"
+    },
+    {
+     "case": "tilt20 az180",
+     "foot": "XB7",
+     "crush": 19.7,
+     "frac": 0.79,
+     "jump": 2.14,
+     "why": "a force jump on its curve"
+    }
+   ],
+   "past_85": 2,
+   "knee_hits": 24,
+   "h_land": {
+    "h": 40.6,
+    "flag": "",
+    "case": "one foot XB0 tilt 30"
+   },
+   "h_nodes": {
+    "h": 40.6,
+    "flag": "",
+    "case": "one foot XB0 tilt 30"
+   },
+   "h_flat": 50.8,
+   "v_side": 2.38,
+   "v_skid": 2.82,
+   "bounce_cm": 12.45,
+   "mass_g": 2287.2,
+   "ride_mm_vs_y01": 0.0,
+   "durability": {
+    "cls": "densifying",
+    "foot": "XB3",
+    "crush_mm": 21.2,
+    "landings": 3000,
+    "year_loss_pct": 5.0,
+    "verdict": "pass",
+    "tag": "E"
+   },
+   "gates": {
+    "no_hard": false,
+    "holds_30": true,
+    "side": true,
+    "skid": true,
+    "durability": true,
+    "safe": false,
+    "ok": false,
+    "no_hard_strict": false
+   },
+   "spec": {
+    "feet": {
+     "kind": "column",
+     "a": 14.0,
+     "H": 33.0,
+     "pattern": "rectilinear",
+     "layers": [
+      [
+       0,
+       0.19
+      ]
+     ]
+    },
+    "feet_at": {
+     "B1": {
+      "kind": "column",
+      "a": 14.0,
+      "H": 33.0,
+      "pattern": "rectilinear",
+      "layers": [
+       [
+        0,
+        0.24
+       ]
+      ]
+     },
+     "B5": {
+      "kind": "column",
+      "a": 14.0,
+      "H": 33.0,
+      "pattern": "rectilinear",
+      "layers": [
+       [
+        0,
+        0.24
+       ]
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "S06",
+   "family": "per node",
+   "label": "15 / 15 / 20 % (Y01 without its stop)",
+   "node_u30": 0.78,
+   "node_case": "tilt20 az270",
+   "node_where": "P1-CKD+",
+   "margin_vs_y01": 1.017,
+   "strap_u30": 0.869,
+   "all_u30": 0.869,
+   "stroke_max": {
+    "case": "tilt30 az180",
+    "foot": "XB3",
+    "crush": 17.79,
+    "F": 570.0,
+    "frac": 0.825,
+    "jump": 3.19
+   },
+   "hard": [
+    {
+     "case": "tilt30 az135",
+     "foot": "XB0",
+     "crush": 16.95,
+     "frac": 0.786,
+     "jump": 1.95,
+     "why": "a force jump on its curve"
+    },
+    {
+     "case": "tilt30 az180",
+     "foot": "XB3",
+     "crush": 17.79,
+     "frac": 0.825,
+     "jump": 3.19,
+     "why": "a force jump on its curve"
+    },
+    {
+     "case": "tilt30 az225",
+     "foot": "XB6",
+     "crush": 16.96,
+     "frac": 0.787,
+     "jump": 1.96,
+     "why": "a force jump on its curve"
+    }
+   ],
+   "past_85": 0,
+   "knee_hits": 6,
+   "h_land": {
+    "h": 51.5,
+    "flag": "",
+    "case": "tilt30 az315"
+   },
+   "h_nodes": {
+    "h": 51.5,
+    "flag": "",
+    "case": "tilt30 az315"
+   },
+   "h_flat": 89.0,
+   "v_side": 1.76,
+   "v_skid": 1.71,
+   "bounce_cm": 6.79,
+   "mass_g": 2281.9,
+   "ride_mm_vs_y01": 0.0,
+   "durability": {
+    "cls": "plateau",
+    "foot": "XB3",
+    "crush_mm": 17.79,
+    "landings": 10000,
+    "year_loss_pct": 5.0,
+    "verdict": "pass",
+    "tag": "E"
+   },
+   "gates": {
+    "no_hard": true,
+    "holds_30": true,
+    "side": true,
+    "skid": true,
+    "durability": true,
+    "safe": true,
+    "ok": true,
+    "no_hard_strict": false
+   },
+   "spec": {
+    "feet": {
+     "kind": "column",
+     "a": 14.0,
+     "H": 33.0,
+     "pattern": "honeycomb",
+     "layers": [
+      [
+       0,
+       0.15
+      ]
+     ]
+    },
+    "feet_at": {
+     "B1": {
+      "kind": "column",
+      "a": 14.0,
+      "H": 33.0,
+      "pattern": "honeycomb",
+      "layers": [
+       [
+        0,
+        0.2
+       ]
+      ]
+     },
+     "B5": {
+      "kind": "column",
+      "a": 14.0,
+      "H": 33.0,
+      "pattern": "honeycomb",
+      "layers": [
+       [
+        0,
+        0.2
+       ]
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "S17",
+   "family": "pattern",
+   "label": "cubic 14 / 14 / 17 %",
+   "node_u30": 0.785,
+   "node_case": "one foot XB0 tilt 30",
+   "node_where": "HL+-B0",
+   "margin_vs_y01": 1.01,
+   "strap_u30": 0.7,
+   "all_u30": 0.785,
+   "stroke_max": {
+    "case": "tilt30 az180",
+    "foot": "XB3",
+    "crush": 21.49,
+    "F": 961.0,
+    "frac": 0.863,
+    "jump": 6.61
+   },
+   "hard": [
+    {
+     "case": "tilt20 az135",
+     "foot": "XB0",
+     "crush": 20.26,
+     "frac": 0.813,
+     "jump": 2.42,
+     "why": "a force jump on its curve"
+    },
+    {
+     "case": "tilt20 az180",
+     "foot": "XB3",
+     "crush": 20.71,
+     "frac": 0.831,
+     "jump": 3.0,
+     "why": "a force jump on its curve"
+    },
+    {
+     "case": "tilt20 az180",
+     "foot": "XB7",
+     "crush": 20.4,
+     "frac": 0.818,
+     "jump": 2.6,
+     "why": "a force jump on its curve"
+    }
+   ],
+   "past_85": 4,
+   "knee_hits": 22,
+   "h_land": {
+    "h": 37.7,
+    "flag": "",
+    "case": "one foot XB6 tilt 30"
+   },
+   "h_nodes": {
+    "h": 37.7,
+    "flag": "",
+    "case": "one foot XB6 tilt 30"
+   },
+   "h_flat": 47.1,
+   "v_side": 2.35,
+   "v_skid": 2.23,
+   "bounce_cm": 12.97,
+   "mass_g": 2279.8,
+   "ride_mm_vs_y01": 0.0,
+   "durability": {
+    "cls": "densifying",
+    "foot": "XB3",
+    "crush_mm": 21.49,
+    "landings": 3000,
+    "year_loss_pct": 5.0,
+    "verdict": "pass",
+    "tag": "E"
+   },
+   "gates": {
+    "no_hard": false,
+    "holds_30": true,
+    "side": true,
+    "skid": true,
+    "durability": true,
+    "safe": false,
+    "ok": false,
+    "no_hard_strict": false
+   },
+   "spec": {
+    "feet": {
+     "kind": "column",
+     "a": 14.0,
+     "H": 33.0,
+     "pattern": "cubic",
+     "layers": [
+      [
+       0,
+       0.14
+      ]
+     ]
+    },
+    "feet_at": {
+     "B1": {
+      "kind": "column",
+      "a": 14.0,
+      "H": 33.0,
+      "pattern": "cubic",
+      "layers": [
+       [
+        0,
+        0.17
+       ]
+      ]
+     },
+     "B5": {
+      "kind": "column",
+      "a": 14.0,
+      "H": 33.0,
+      "pattern": "cubic",
+      "layers": [
+       [
+        0,
+        0.17
+       ]
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "S18",
+   "family": "pattern",
+   "label": "adaptive cubic 15 / 15 / 19 %",
+   "node_u30": 0.79,
+   "node_case": "one foot XB0 tilt 30",
+   "node_where": "HL+-B0",
+   "margin_vs_y01": 1.004,
+   "strap_u30": 0.698,
+   "all_u30": 0.79,
+   "stroke_max": {
+    "case": "tilt30 az180",
+    "foot": "XB3",
+    "crush": 21.48,
+    "F": 959.0,
+    "frac": 0.862,
+    "jump": 6.58
+   },
+   "hard": [
+    {
+     "case": "tilt20 az135",
+     "foot": "XB0",
+     "crush": 20.1,
+     "frac": 0.807,
+     "jump": 2.24,
+     "why": "a force jump on its curve"
+    },
+    {
+     "case": "tilt20 az180",
+     "foot": "XB3",
+     "crush": 20.67,
+     "frac": 0.829,
+     "jump": 2.97,
+     "why": "a force jump on its curve"
+    },
+    {
+     "case": "tilt20 az180",
+     "foot": "XB7",
+     "crush": 20.53,
+     "frac": 0.824,
+     "jump": 2.8,
+     "why": "a force jump on its curve"
+    }
+   ],
+   "past_85": 3,
+   "knee_hits": 23,
+   "h_land": {
+    "h": 37.9,
+    "flag": "",
+    "case": "one foot XB0 tilt 30"
+   },
+   "h_nodes": {
+    "h": 37.9,
+    "flag": "",
+    "case": "one foot XB0 tilt 30"
+   },
+   "h_flat": 47.4,
+   "v_side": 2.38,
+   "v_skid": 2.98,
+   "bounce_cm": 12.79,
+   "mass_g": 2281.5,
+   "ride_mm_vs_y01": 0.0,
+   "durability": {
+    "cls": "densifying",
+    "foot": "XB3",
+    "crush_mm": 21.48,
+    "landings": 3000,
+    "year_loss_pct": 5.0,
+    "verdict": "pass",
+    "tag": "E"
+   },
+   "gates": {
+    "no_hard": false,
+    "holds_30": true,
+    "side": true,
+    "skid": true,
+    "durability": true,
+    "safe": false,
+    "ok": false,
+    "no_hard_strict": false
+   },
+   "spec": {
+    "feet": {
+     "kind": "column",
+     "a": 14.0,
+     "H": 33.0,
+     "pattern": "adaptive_cubic",
+     "layers": [
+      [
+       0,
+       0.15
+      ]
+     ]
+    },
+    "feet_at": {
+     "B1": {
+      "kind": "column",
+      "a": 14.0,
+      "H": 33.0,
+      "pattern": "adaptive_cubic",
+      "layers": [
+       [
+        0,
+        0.19
+       ]
+      ]
+     },
+     "B5": {
+      "kind": "column",
+      "a": 14.0,
+      "H": 33.0,
+      "pattern": "adaptive_cubic",
+      "layers": [
+       [
+        0,
+        0.19
+       ]
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "Y01",
+   "family": "per node",
+   "label": "crown 33, 15 % one rate; front corners stop under 16; sides 20 % one rate",
+   "node_u30": 0.793,
+   "node_case": "one foot XB0 tilt 30",
+   "node_where": "HL+-B0",
+   "margin_vs_y01": 1.0,
+   "strap_u30": 0.863,
+   "all_u30": 0.863,
+   "stroke_max": {
+    "case": "tilt30 az180",
+    "foot": "XB3",
+    "crush": 17.79,
+    "F": 570.0,
+    "frac": 0.825,
+    "jump": 3.19
+   },
+   "hard": [
+    {
+     "case": "tilt10 az180",
+     "foot": "XB0",
+     "crush": 12.11,
+     "frac": 0.486,
+     "jump": 1.63,
+     "why": "a force jump on its curve"
+    },
+    {
+     "case": "tilt10 az180",
+     "foot": "XB6",
+     "crush": 12.11,
+     "frac": 0.486,
+     "jump": 1.62,
+     "why": "a force jump on its curve"
+    },
+    {
+     "case": "tilt20 az45",
+     "foot": "XB6",
+     "crush": 12.22,
+     "frac": 0.49,
+     "jump": 1.74,
+     "why": "a force jump on its curve"
+    }
+   ],
+   "past_85": 0,
+   "knee_hits": 11,
+   "h_land": {
+    "h": 66.0,
+    "flag": "",
+    "case": "one foot XB0 tilt 30"
+   },
+   "h_nodes": {
+    "h": 66.0,
+    "flag": "",
+    "case": "one foot XB0 tilt 30"
+   },
+   "h_flat": 91.9,
+   "v_side": 1.76,
+   "v_skid": 1.71,
+   "bounce_cm": 6.9,
+   "mass_g": 2283.3,
+   "ride_mm_vs_y01": 0.0,
+   "durability": {
+    "cls": "densifying",
+    "foot": "XB6",
+    "crush_mm": 15.26,
+    "landings": 3000,
+    "year_loss_pct": 5.0,
+    "verdict": "pass",
+    "tag": "E"
+   },
+   "gates": {
+    "no_hard": true,
+    "holds_30": true,
+    "side": true,
+    "skid": true,
+    "durability": true,
+    "safe": true,
+    "ok": true,
+    "no_hard_strict": false
+   },
+   "spec": {
+    "feet": {
+     "kind": "column",
+     "a": 14.0,
+     "H": 33.0,
+     "pattern": "honeycomb",
+     "layers": [
+      [
+       0,
+       0.15
+      ]
+     ]
+    },
+    "feet_at": {
+     "B0": {
+      "kind": "column",
+      "a": 14.0,
+      "H": 33.0,
+      "pattern": "honeycomb",
+      "layers": [
+       [
+        0,
+        0.15
+       ]
+      ],
+      "stop": [
+       16.0,
+       0.3,
+       11.0
+      ]
+     },
+     "B6": {
+      "kind": "column",
+      "a": 14.0,
+      "H": 33.0,
+      "pattern": "honeycomb",
+      "layers": [
+       [
+        0,
+        0.15
+       ]
+      ],
+      "stop": [
+       16.0,
+       0.3,
+       11.0
+      ]
+     },
+     "B1": {
+      "kind": "column",
+      "a": 14.0,
+      "H": 33.0,
+      "pattern": "honeycomb",
+      "layers": [
+       [
+        0,
+        0.2
+       ]
+      ]
+     },
+     "B5": {
+      "kind": "column",
+      "a": 14.0,
+      "H": 33.0,
+      "pattern": "honeycomb",
+      "layers": [
+       [
+        0,
+        0.2
+       ]
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "S27",
+   "family": "graded",
+   "label": "8 / 12 / 16 % (0, 8, 16 mm); sides 10 / 15 / 20 %",
+   "node_u30": 0.806,
+   "node_case": "one foot XB4 tilt 30",
+   "node_where": "B6-B7",
+   "margin_vs_y01": 0.984,
+   "strap_u30": 0.574,
+   "all_u30": 0.806,
+   "stroke_max": {
+    "case": "tilt30 az180",
+    "foot": "XB3",
+    "crush": 21.47,
+    "F": 809.0,
+    "frac": 0.862,
+    "jump": 4.24
+   },
+   "hard": [
+    {
+     "case": "tilt10 az45",
+     "foot": "XB4",
+     "crush": 8.04,
+     "frac": 0.323,
+     "jump": 1.84,
+     "why": "a force jump on its curve"
+    },
+    {
+     "case": "tilt10 az180",
+     "foot": "XB2",
+     "crush": 7.56,
+     "frac": 0.304,
+     "jump": 2.03,
+     "why": "a force jump on its curve"
+    },
+    {
+     "case": "tilt10 az180",
+     "foot": "XB4",
+     "crush": 7.56,
+     "frac": 0.303,
+     "jump": 2.03,
+     "why": "a force jump on its curve"
+    }
+   ],
+   "past_85": 8,
+   "knee_hits": 23,
+   "h_land": {
+    "h": 41.1,
+    "flag": "",
+    "case": "one foot XB2 tilt 30"
+   },
+   "h_nodes": {
+    "h": 41.1,
+    "flag": "",
+    "case": "one foot XB2 tilt 30"
+   },
+   "h_flat": 51.4,
+   "v_side": 2.17,
+   "v_skid": 2.29,
+   "bounce_cm": 12.52,
+   "mass_g": 2278.5,
+   "ride_mm_vs_y01": 0.0,
+   "durability": {
+    "cls": "densifying",
+    "foot": "XB3",
+    "crush_mm": 21.47,
+    "landings": 3000,
+    "year_loss_pct": 5.0,
+    "verdict": "pass",
+    "tag": "E"
+   },
+   "gates": {
+    "no_hard": false,
+    "holds_30": true,
+    "side": true,
+    "skid": true,
+    "durability": true,
+    "safe": false,
+    "ok": false,
+    "no_hard_strict": false
+   },
+   "spec": {
+    "feet": {
+     "kind": "column",
+     "a": 14.0,
+     "H": 33.0,
+     "pattern": "honeycomb",
+     "layers": [
+      [
+       0,
+       0.08
+      ],
+      [
+       8,
+       0.12
+      ],
+      [
+       16,
+       0.16
+      ]
+     ]
+    },
+    "feet_at": {
+     "B1": {
+      "kind": "column",
+      "a": 14.0,
+      "H": 33.0,
+      "pattern": "honeycomb",
+      "layers": [
+       [
+        0,
+        0.1
+       ],
+       [
+        8,
+        0.15
+       ],
+       [
+        16,
+        0.2
+       ]
+      ]
+     },
+     "B5": {
+      "kind": "column",
+      "a": 14.0,
+      "H": 33.0,
+      "pattern": "honeycomb",
+      "layers": [
+       [
+        0,
+        0.1
+       ],
+       [
+        8,
+        0.15
+       ],
+       [
+        16,
+        0.2
+       ]
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "S16",
+   "family": "pattern",
+   "label": "gyroid 14 / 14 / 18 %",
+   "node_u30": 0.81,
+   "node_case": "one foot XB0 tilt 30",
+   "node_where": "HL+-B0",
+   "margin_vs_y01": 0.979,
+   "strap_u30": 0.722,
+   "all_u30": 0.81,
+   "stroke_max": {
+    "case": "tilt30 az180",
+    "foot": "XB3",
+    "crush": 21.51,
+    "F": 979.0,
+    "frac": 0.863,
+    "jump": 6.73
+   },
+   "hard": [
+    {
+     "case": "tilt20 az135",
+     "foot": "XB0",
+     "crush": 20.21,
+     "frac": 0.811,
+     "jump": 2.38,
+     "why": "a force jump on its curve"
+    },
+    {
+     "case": "tilt20 az180",
+     "foot": "XB0",
+     "crush": 19.64,
+     "frac": 0.788,
+     "jump": 1.62,
+     "why": "a force jump on its curve"
+    },
+    {
+     "case": "tilt20 az180",
+     "foot": "XB3",
+     "crush": 20.84,
+     "frac": 0.836,
+     "jump": 3.2,
+     "why": "a force jump on its curve"
+    }
+   ],
+   "past_85": 8,
+   "knee_hits": 20,
+   "h_land": {
+    "h": 37.6,
+    "flag": "",
+    "case": "one foot XB0 tilt 30"
+   },
+   "h_nodes": {
+    "h": 37.6,
+    "flag": "",
+    "case": "one foot XB0 tilt 30"
+   },
+   "h_flat": 47.0,
+   "v_side": 2.38,
+   "v_skid": 3.03,
+   "bounce_cm": 12.92,
+   "mass_g": 2280.2,
+   "ride_mm_vs_y01": 0.0,
+   "durability": {
+    "cls": "densifying",
+    "foot": "XB3",
+    "crush_mm": 21.51,
+    "landings": 3000,
+    "year_loss_pct": 5.0,
+    "verdict": "pass",
+    "tag": "E"
+   },
+   "gates": {
+    "no_hard": false,
+    "holds_30": true,
+    "side": true,
+    "skid": true,
+    "durability": true,
+    "safe": false,
+    "ok": false,
+    "no_hard_strict": false
+   },
+   "spec": {
+    "feet": {
+     "kind": "column",
+     "a": 14.0,
+     "H": 33.0,
+     "pattern": "gyroid",
+     "layers": [
+      [
+       0,
+       0.14
+      ]
+     ]
+    },
+    "feet_at": {
+     "B1": {
+      "kind": "column",
+      "a": 14.0,
+      "H": 33.0,
+      "pattern": "gyroid",
+      "layers": [
+       [
+        0,
+        0.18
+       ]
+      ]
+     },
+     "B5": {
+      "kind": "column",
+      "a": 14.0,
+      "H": 33.0,
+      "pattern": "gyroid",
+      "layers": [
+       [
+        0,
+        0.18
+       ]
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "S23",
+   "family": "pattern",
+   "label": "tri-hexagon 13 / 13 / 16 %",
+   "node_u30": 0.828,
+   "node_case": "one foot XB2 tilt 30",
+   "node_where": "B7-B0",
+   "margin_vs_y01": 0.958,
+   "strap_u30": 0.667,
+   "all_u30": 0.828,
+   "stroke_max": {
+    "case": "tilt30 az180",
+    "foot": "XB3",
+    "crush": 18.19,
+    "F": 935.0,
+    "frac": 0.844,
+    "jump": 5.99
+   },
+   "hard": [
+    {
+     "case": "tilt20 az135",
+     "foot": "XB0",
+     "crush": 17.51,
+     "frac": 0.812,
+     "jump": 2.43,
+     "why": "a force jump on its curve"
+    },
+    {
+     "case": "tilt20 az180",
+     "foot": "XB3",
+     "crush": 17.9,
+     "frac": 0.83,
+     "jump": 4.39,
+     "why": "a force jump on its curve"
+    },
+    {
+     "case": "tilt20 az180",
+     "foot": "XB7",
+     "crush": 17.21,
+     "frac": 0.798,
+     "jump": 2.16,
+     "why": "a force jump on its curve"
+    }
+   ],
+   "past_85": 0,
+   "knee_hits": 22,
+   "h_land": {
+    "h": 36.4,
+    "flag": "",
+    "case": "one foot XB0 tilt 30"
+   },
+   "h_nodes": {
+    "h": 36.4,
+    "flag": "",
+    "case": "one foot XB0 tilt 30"
+   },
+   "h_flat": 50.6,
+   "v_side": 2.48,
+   "v_skid": 3.04,
+   "bounce_cm": 11.28,
+   "mass_g": 2278.5,
+   "ride_mm_vs_y01": 0.0,
+   "durability": {
+    "cls": "plateau",
+    "foot": "XB3",
+    "crush_mm": 18.19,
+    "landings": 10000,
+    "year_loss_pct": 5.0,
+    "verdict": "pass",
+    "tag": "E"
+   },
+   "gates": {
+    "no_hard": true,
+    "holds_30": true,
+    "side": true,
+    "skid": true,
+    "durability": true,
+    "safe": false,
+    "ok": false,
+    "no_hard_strict": false
+   },
+   "spec": {
+    "feet": {
+     "kind": "column",
+     "a": 14.0,
+     "H": 33.0,
+     "pattern": "trihex",
+     "layers": [
+      [
+       0,
+       0.13
+      ]
+     ]
+    },
+    "feet_at": {
+     "B1": {
+      "kind": "column",
+      "a": 14.0,
+      "H": 33.0,
+      "pattern": "trihex",
+      "layers": [
+       [
+        0,
+        0.16
+       ]
+      ]
+     },
+     "B5": {
+      "kind": "column",
+      "a": 14.0,
+      "H": 33.0,
+      "pattern": "trihex",
+      "layers": [
+       [
+        0,
+        0.16
+       ]
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "S24",
+   "family": "pattern",
+   "label": "cross hatch 13 / 13 / 17 %",
+   "node_u30": 0.845,
+   "node_case": "one foot XB6 tilt 30",
+   "node_where": "HL--B6",
+   "margin_vs_y01": 0.938,
+   "strap_u30": 0.733,
+   "all_u30": 0.845,
+   "stroke_max": {
+    "case": "tilt30 az180",
+    "foot": "XB3",
+    "crush": 20.4,
+    "F": 988.0,
+    "frac": 0.86,
+    "jump": 6.69
+   },
+   "hard": [
+    {
+     "case": "tilt10 az180",
+     "foot": "XB7",
+     "crush": 18.51,
+     "frac": 0.781,
+     "jump": 1.61,
+     "why": "a force jump on its curve"
+    },
+    {
+     "case": "tilt20 az135",
+     "foot": "XB0",
+     "crush": 19.2,
+     "frac": 0.81,
+     "jump": 2.39,
+     "why": "a force jump on its curve"
+    },
+    {
+     "case": "tilt20 az180",
+     "foot": "XB0",
+     "crush": 18.45,
+     "frac": 0.778,
+     "jump": 1.54,
+     "why": "a force jump on its curve"
+    }
+   ],
+   "past_85": 2,
+   "knee_hits": 28,
+   "h_land": {
+    "h": 35.8,
+    "flag": "",
+    "case": "one foot XB0 tilt 30"
+   },
+   "h_nodes": {
+    "h": 35.8,
+    "flag": "",
+    "case": "one foot XB0 tilt 30"
+   },
+   "h_flat": 44.8,
+   "v_side": 2.46,
+   "v_skid": 3.17,
+   "bounce_cm": 12.52,
+   "mass_g": 2278.8,
+   "ride_mm_vs_y01": 0.0,
+   "durability": {
+    "cls": "densifying",
+    "foot": "XB3",
+    "crush_mm": 20.4,
+    "landings": 3000,
+    "year_loss_pct": 5.0,
+    "verdict": "pass",
+    "tag": "E"
+   },
+   "gates": {
+    "no_hard": false,
+    "holds_30": true,
+    "side": true,
+    "skid": true,
+    "durability": true,
+    "safe": false,
+    "ok": false,
+    "no_hard_strict": false
+   },
+   "spec": {
+    "feet": {
+     "kind": "column",
+     "a": 14.0,
+     "H": 33.0,
+     "pattern": "crosshatch",
+     "layers": [
+      [
+       0,
+       0.13
+      ]
+     ]
+    },
+    "feet_at": {
+     "B1": {
+      "kind": "column",
+      "a": 14.0,
+      "H": 33.0,
+      "pattern": "crosshatch",
+      "layers": [
+       [
+        0,
+        0.17
+       ]
+      ]
+     },
+     "B5": {
+      "kind": "column",
+      "a": 14.0,
+      "H": 33.0,
+      "pattern": "crosshatch",
+      "layers": [
+       [
+        0,
+        0.17
+       ]
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "S22",
+   "family": "pattern",
+   "label": "triangles 13 / 13 / 16 %",
+   "node_u30": 0.85,
+   "node_case": "one foot XB4 tilt 30",
+   "node_where": "B6-B7",
+   "margin_vs_y01": 0.933,
+   "strap_u30": 0.663,
+   "all_u30": 0.85,
+   "stroke_max": {
+    "case": "tilt30 az180",
+    "foot": "XB3",
+    "crush": 17.5,
+    "F": 933.0,
+    "frac": 0.838,
+    "jump": 5.9
+   },
+   "hard": [
+    {
+     "case": "tilt20 az135",
+     "foot": "XB0",
+     "crush": 17.05,
+     "frac": 0.817,
+     "jump": 2.54,
+     "why": "a force jump on its curve"
+    },
+    {
+     "case": "tilt20 az180",
+     "foot": "XB3",
+     "crush": 17.25,
+     "frac": 0.826,
+     "jump": 4.53,
+     "why": "a force jump on its curve"
+    },
+    {
+     "case": "tilt20 az180",
+     "foot": "XB7",
+     "crush": 16.6,
+     "frac": 0.795,
+     "jump": 2.13,
+     "why": "a force jump on its curve"
+    }
+   ],
+   "past_85": 0,
+   "knee_hits": 21,
+   "h_land": {
+    "h": 36.6,
+    "flag": "",
+    "case": "one foot XB0 tilt 30"
+   },
+   "h_nodes": {
+    "h": 36.6,
+    "flag": "",
+    "case": "one foot XB0 tilt 30"
+   },
+   "h_flat": 53.0,
+   "v_side": 2.53,
+   "v_skid": 2.89,
+   "bounce_cm": 10.88,
+   "mass_g": 2278.5,
+   "ride_mm_vs_y01": 0.0,
+   "durability": {
+    "cls": "plateau",
+    "foot": "XB3",
+    "crush_mm": 17.5,
+    "landings": 10000,
+    "year_loss_pct": 5.0,
+    "verdict": "pass",
+    "tag": "E"
+   },
+   "gates": {
+    "no_hard": true,
+    "holds_30": true,
+    "side": true,
+    "skid": true,
+    "durability": true,
+    "safe": false,
+    "ok": false,
+    "no_hard_strict": false
+   },
+   "spec": {
+    "feet": {
+     "kind": "column",
+     "a": 14.0,
+     "H": 33.0,
+     "pattern": "triangles",
+     "layers": [
+      [
+       0,
+       0.13
+      ]
+     ]
+    },
+    "feet_at": {
+     "B1": {
+      "kind": "column",
+      "a": 14.0,
+      "H": 33.0,
+      "pattern": "triangles",
+      "layers": [
+       [
+        0,
+        0.16
+       ]
+      ]
+     },
+     "B5": {
+      "kind": "column",
+      "a": 14.0,
+      "H": 33.0,
+      "pattern": "triangles",
+      "layers": [
+       [
+        0,
+        0.16
+       ]
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "S21",
+   "family": "pattern",
+   "label": "grid 13 / 13 / 16 %",
+   "node_u30": 0.859,
+   "node_case": "one foot XB2 tilt 30",
+   "node_where": "B7-B0",
+   "margin_vs_y01": 0.923,
+   "strap_u30": 0.69,
+   "all_u30": 0.859,
+   "stroke_max": {
+    "case": "tilt30 az180",
+    "foot": "XB3",
+    "crush": 18.24,
+    "F": 955.0,
+    "frac": 0.846,
+    "jump": 6.17
+   },
+   "hard": [
+    {
+     "case": "tilt10 az180",
+     "foot": "XB7",
+     "crush": 16.48,
+     "frac": 0.764,
+     "jump": 1.51,
+     "why": "a force jump on its curve"
+    },
+    {
+     "case": "tilt20 az135",
+     "foot": "XB0",
+     "crush": 17.66,
+     "frac": 0.819,
+     "jump": 2.55,
+     "why": "a force jump on its curve"
+    },
+    {
+     "case": "tilt20 az180",
+     "foot": "XB0",
+     "crush": 16.55,
+     "frac": 0.768,
+     "jump": 1.58,
+     "why": "a force jump on its curve"
+    }
+   ],
+   "past_85": 0,
+   "knee_hits": 28,
+   "h_land": {
+    "h": 35.8,
+    "flag": "",
+    "case": "one foot XB0 tilt 30"
+   },
+   "h_nodes": {
+    "h": 35.8,
+    "flag": "",
+    "case": "one foot XB0 tilt 30"
+   },
+   "h_flat": 49.5,
+   "v_side": 2.47,
+   "v_skid": 2.6,
+   "bounce_cm": 11.57,
+   "mass_g": 2278.5,
+   "ride_mm_vs_y01": 0.0,
+   "durability": {
+    "cls": "plateau",
+    "foot": "XB3",
+    "crush_mm": 18.24,
+    "landings": 10000,
+    "year_loss_pct": 5.0,
+    "verdict": "pass",
+    "tag": "E"
+   },
+   "gates": {
+    "no_hard": true,
+    "holds_30": true,
+    "side": true,
+    "skid": true,
+    "durability": true,
+    "safe": false,
+    "ok": false,
+    "no_hard_strict": false
+   },
+   "spec": {
+    "feet": {
+     "kind": "column",
+     "a": 14.0,
+     "H": 33.0,
+     "pattern": "grid",
+     "layers": [
+      [
+       0,
+       0.13
+      ]
+     ]
+    },
+    "feet_at": {
+     "B1": {
+      "kind": "column",
+      "a": 14.0,
+      "H": 33.0,
+      "pattern": "grid",
+      "layers": [
+       [
+        0,
+        0.16
+       ]
+      ]
+     },
+     "B5": {
+      "kind": "column",
+      "a": 14.0,
+      "H": 33.0,
+      "pattern": "grid",
+      "layers": [
+       [
+        0,
+        0.16
+       ]
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "S09",
+   "family": "per node",
+   "label": "12 / 12 / 17 %",
+   "node_u30": 0.863,
+   "node_case": "one foot XB4 tilt 30",
+   "node_where": "B6-B7",
+   "margin_vs_y01": 0.919,
+   "strap_u30": 0.711,
+   "all_u30": 0.863,
+   "stroke_max": {
+    "case": "tilt30 az180",
+    "foot": "XB3",
+    "crush": 18.27,
+    "F": 971.0,
+    "frac": 0.848,
+    "jump": 6.32
+   },
+   "hard": [
+    {
+     "case": "tilt10 az180",
+     "foot": "XB7",
+     "crush": 16.82,
+     "frac": 0.78,
+     "jump": 1.81,
+     "why": "a force jump on its curve"
+    },
+    {
+     "case": "tilt20 az135",
+     "foot": "XB0",
+     "crush": 17.37,
+     "frac": 0.806,
+     "jump": 2.29,
+     "why": "a force jump on its curve"
+    },
+    {
+     "case": "tilt20 az180",
+     "foot": "XB0",
+     "crush": 16.8,
+     "frac": 0.779,
+     "jump": 1.79,
+     "why": "a force jump on its curve"
+    }
+   ],
+   "past_85": 0,
+   "knee_hits": 29,
+   "h_land": {
+    "h": 35.5,
+    "flag": "",
+    "case": "one foot XB6 tilt 30"
+   },
+   "h_nodes": {
+    "h": 35.5,
+    "flag": "",
+    "case": "one foot XB6 tilt 30"
+   },
+   "h_flat": 51.6,
+   "v_side": 2.45,
+   "v_skid": 2.44,
+   "bounce_cm": 10.61,
+   "mass_g": 2277.8,
+   "ride_mm_vs_y01": 0.0,
+   "durability": {
+    "cls": "plateau",
+    "foot": "XB3",
+    "crush_mm": 18.27,
+    "landings": 10000,
+    "year_loss_pct": 5.0,
+    "verdict": "pass",
+    "tag": "E"
+   },
+   "gates": {
+    "no_hard": true,
+    "holds_30": true,
+    "side": true,
+    "skid": true,
+    "durability": true,
+    "safe": false,
+    "ok": false,
+    "no_hard_strict": false
+   },
+   "spec": {
+    "feet": {
+     "kind": "column",
+     "a": 14.0,
+     "H": 33.0,
+     "pattern": "honeycomb",
+     "layers": [
+      [
+       0,
+       0.12
+      ]
+     ]
+    },
+    "feet_at": {
+     "B1": {
+      "kind": "column",
+      "a": 14.0,
+      "H": 33.0,
+      "pattern": "honeycomb",
+      "layers": [
+       [
+        0,
+        0.17
+       ]
+      ]
+     },
+     "B5": {
+      "kind": "column",
+      "a": 14.0,
+      "H": 33.0,
+      "pattern": "honeycomb",
+      "layers": [
+       [
+        0,
+        0.17
+       ]
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "S08",
+   "family": "per node",
+   "label": "12 / 12 / 15 %",
+   "node_u30": 0.866,
+   "node_case": "one foot XB4 tilt 30",
+   "node_where": "B6-B7",
+   "margin_vs_y01": 0.916,
+   "strap_u30": 0.711,
+   "all_u30": 0.866,
+   "stroke_max": {
+    "case": "tilt30 az180",
+    "foot": "XB3",
+    "crush": 18.27,
+    "F": 971.0,
+    "frac": 0.848,
+    "jump": 6.32
+   },
+   "hard": [
+    {
+     "case": "tilt10 az180",
+     "foot": "XB7",
+     "crush": 16.83,
+     "frac": 0.781,
+     "jump": 1.82,
+     "why": "a force jump on its curve"
+    },
+    {
+     "case": "tilt20 az135",
+     "foot": "XB0",
+     "crush": 17.78,
+     "frac": 0.824,
+     "jump": 3.04,
+     "why": "a force jump on its curve"
+    },
+    {
+     "case": "tilt20 az180",
+     "foot": "XB0",
+     "crush": 16.75,
+     "frac": 0.777,
+     "jump": 1.75,
+     "why": "a force jump on its curve"
+    }
+   ],
+   "past_85": 0,
+   "knee_hits": 29,
+   "h_land": {
+    "h": 35.6,
+    "flag": "",
+    "case": "one foot XB0 tilt 30"
+   },
+   "h_nodes": {
+    "h": 35.6,
+    "flag": "",
+    "case": "one foot XB0 tilt 30"
+   },
+   "h_flat": null,
+   "v_side": 2.47,
+   "v_skid": 2.59,
+   "bounce_cm": 11.76,
+   "mass_g": 2277.2,
+   "ride_mm_vs_y01": 0.0,
+   "durability": {
+    "cls": "plateau",
+    "foot": "XB3",
+    "crush_mm": 18.27,
+    "landings": 10000,
+    "year_loss_pct": 5.0,
+    "verdict": "pass",
+    "tag": "E"
+   },
+   "gates": {
+    "no_hard": true,
+    "holds_30": true,
+    "side": true,
+    "skid": true,
+    "durability": true,
+    "safe": false,
+    "ok": false,
+    "no_hard_strict": false
+   },
+   "spec": {
+    "feet": {
+     "kind": "column",
+     "a": 14.0,
+     "H": 33.0,
+     "pattern": "honeycomb",
+     "layers": [
+      [
+       0,
+       0.12
+      ]
+     ]
+    },
+    "feet_at": {
+     "B1": {
+      "kind": "column",
+      "a": 14.0,
+      "H": 33.0,
+      "pattern": "honeycomb",
+      "layers": [
+       [
+        0,
+        0.15
+       ]
+      ]
+     },
+     "B5": {
+      "kind": "column",
+      "a": 14.0,
+      "H": 33.0,
+      "pattern": "honeycomb",
+      "layers": [
+       [
+        0,
+        0.15
+       ]
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "S20",
+   "family": "pattern",
+   "label": "concentric 14 / 14 / 17 %",
+   "node_u30": 0.882,
+   "node_case": "one foot XB2 tilt 30",
+   "node_where": "B7-B0",
+   "margin_vs_y01": 0.899,
+   "strap_u30": 0.758,
+   "all_u30": 0.882,
+   "stroke_max": {
+    "case": "tilt30 az180",
+    "foot": "XB3",
+    "crush": 16.49,
+    "F": 1013.0,
+    "frac": 0.834,
+    "jump": 6.7
+   },
+   "hard": [
+    {
+     "case": "tilt10 az0",
+     "foot": "XB3",
+     "crush": 14.79,
+     "frac": 0.748,
+     "jump": 1.54,
+     "why": "a force jump on its curve"
+    },
+    {
+     "case": "tilt10 az135",
+     "foot": "XB0",
+     "crush": 14.9,
+     "frac": 0.753,
+     "jump": 1.63,
+     "why": "a force jump on its curve"
+    },
+    {
+     "case": "tilt10 az180",
+     "foot": "XB0",
+     "crush": 15.12,
+     "frac": 0.764,
+     "jump": 1.83,
+     "why": "a force jump on its curve"
+    }
+   ],
+   "past_85": 0,
+   "knee_hits": 38,
+   "h_land": {
+    "h": 34.9,
+    "flag": "",
+    "case": "one foot XB0 tilt 30"
+   },
+   "h_nodes": {
+    "h": 34.9,
+    "flag": "",
+    "case": "one foot XB0 tilt 30"
+   },
+   "h_flat": null,
+   "v_side": 2.46,
+   "v_skid": 1.85,
+   "bounce_cm": 11.72,
+   "mass_g": 2279.8,
+   "ride_mm_vs_y01": 0.0,
+   "durability": {
+    "cls": "plateau",
+    "foot": "XB3",
+    "crush_mm": 16.49,
+    "landings": 10000,
+    "year_loss_pct": 5.0,
+    "verdict": "pass",
+    "tag": "E"
+   },
+   "gates": {
+    "no_hard": true,
+    "holds_30": true,
+    "side": true,
+    "skid": true,
+    "durability": true,
+    "safe": false,
+    "ok": false,
+    "no_hard_strict": false
+   },
+   "spec": {
+    "feet": {
+     "kind": "column",
+     "a": 14.0,
+     "H": 33.0,
+     "pattern": "concentric",
+     "layers": [
+      [
+       0,
+       0.14
+      ]
+     ]
+    },
+    "feet_at": {
+     "B1": {
+      "kind": "column",
+      "a": 14.0,
+      "H": 33.0,
+      "pattern": "concentric",
+      "layers": [
+       [
+        0,
+        0.17
+       ]
+      ]
+     },
+     "B5": {
+      "kind": "column",
+      "a": 14.0,
+      "H": 33.0,
+      "pattern": "concentric",
+      "layers": [
+       [
+        0,
+        0.17
+       ]
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "S30",
+   "family": "walls",
+   "label": "no wall, open top: 12 / 12 / 15 %",
+   "node_u30": 0.895,
+   "node_case": "one foot XB0 tilt 30",
+   "node_where": "HL+-B0",
+   "margin_vs_y01": 0.886,
+   "strap_u30": 0.779,
+   "all_u30": 0.895,
+   "stroke_max": {
+    "case": "tilt30 az180",
+    "foot": "XB3",
+    "crush": 19.26,
+    "F": 1024.0,
+    "frac": 0.857,
+    "jump": 6.99
+   },
+   "hard": [
+    {
+     "case": "tilt10 az0",
+     "foot": "XB3",
+     "crush": 17.73,
+     "frac": 0.789,
+     "jump": 1.99,
+     "why": "a force jump on its curve"
+    },
+    {
+     "case": "tilt10 az135",
+     "foot": "XB0",
+     "crush": 17.69,
+     "frac": 0.787,
+     "jump": 1.95,
+     "why": "a force jump on its curve"
+    },
+    {
+     "case": "tilt10 az180",
+     "foot": "XB0",
+     "crush": 17.59,
+     "frac": 0.782,
+     "jump": 1.84,
+     "why": "a force jump on its curve"
+    }
+   ],
+   "past_85": 2,
+   "knee_hits": 41,
+   "h_land": {
+    "h": 35.3,
+    "flag": "",
+    "case": "one foot XB4 tilt 30"
+   },
+   "h_nodes": {
+    "h": 35.3,
+    "flag": "",
+    "case": "one foot XB4 tilt 30"
+   },
+   "h_flat": null,
+   "v_side": 2.39,
+   "v_skid": 1.96,
+   "bounce_cm": 13.06,
+   "mass_g": 2266.0,
+   "ride_mm_vs_y01": 0.0,
+   "durability": {
+    "cls": "densifying",
+    "foot": "XB3",
+    "crush_mm": 19.26,
+    "landings": 3000,
+    "year_loss_pct": 12.0,
+    "verdict": "fail",
+    "tag": "E"
+   },
+   "gates": {
+    "no_hard": false,
+    "holds_30": true,
+    "side": true,
+    "skid": true,
+    "durability": false,
+    "safe": false,
+    "ok": false,
+    "no_hard_strict": false
+   },
+   "spec": {
+    "feet": {
+     "kind": "lattice",
+     "a": 14.0,
+     "H": 33.0,
+     "pattern": "honeycomb",
+     "layers": [
+      [
+       0,
+       0.12
+      ]
+     ]
+    },
+    "feet_at": {
+     "B1": {
+      "kind": "lattice",
+      "a": 14.0,
+      "H": 33.0,
+      "pattern": "honeycomb",
+      "layers": [
+       [
+        0,
+        0.15
+       ]
+      ]
+     },
+     "B5": {
+      "kind": "lattice",
+      "a": 14.0,
+      "H": 33.0,
+      "pattern": "honeycomb",
+      "layers": [
+       [
+        0,
+        0.15
+       ]
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "S13",
+   "family": "crown",
+   "label": "crown 37, 10 / 10 / 12 %",
+   "node_u30": 0.957,
+   "node_case": "one foot XB6 tilt 30",
+   "node_where": "HL--B6",
+   "margin_vs_y01": 0.829,
+   "strap_u30": 0.768,
+   "all_u30": 0.957,
+   "stroke_max": {
+    "case": "tilt30 az180",
+    "foot": "XB3",
+    "crush": 21.08,
+    "F": 987.0,
+    "frac": 0.853,
+    "jump": 6.4
+   },
+   "hard": [
+    {
+     "case": "tilt10 az135",
+     "foot": "XB0",
+     "crush": 19.29,
+     "frac": 0.781,
+     "jump": 2.05,
+     "why": "a force jump on its curve"
+    },
+    {
+     "case": "tilt10 az180",
+     "foot": "XB0",
+     "crush": 19.08,
+     "frac": 0.772,
+     "jump": 1.86,
+     "why": "a force jump on its curve"
+    },
+    {
+     "case": "tilt10 az180",
+     "foot": "XB6",
+     "crush": 19.11,
+     "frac": 0.774,
+     "jump": 1.89,
+     "why": "a force jump on its curve"
+    }
+   ],
+   "past_85": 2,
+   "knee_hits": 49,
+   "h_land": {
+    "h": 31.3,
+    "flag": "",
+    "case": "tilt30 az90"
+   },
+   "h_nodes": {
+    "h": 31.3,
+    "flag": "",
+    "case": "tilt30 az90"
+   },
+   "h_flat": null,
+   "v_side": 2.28,
+   "v_skid": 1.58,
+   "bounce_cm": 13.6,
+   "mass_g": 2278.4,
+   "ride_mm_vs_y01": 3.9,
+   "durability": {
+    "cls": "densifying",
+    "foot": "XB3",
+    "crush_mm": 21.08,
+    "landings": 3000,
+    "year_loss_pct": 5.0,
+    "verdict": "pass",
+    "tag": "E"
+   },
+   "gates": {
+    "no_hard": false,
+    "holds_30": true,
+    "side": true,
+    "skid": true,
+    "durability": true,
+    "safe": false,
+    "ok": false,
+    "no_hard_strict": false
+   },
+   "spec": {
+    "feet": {
+     "kind": "column",
+     "a": 14.0,
+     "H": 37.0,
+     "pattern": "honeycomb",
+     "layers": [
+      [
+       0,
+       0.1
+      ]
+     ]
+    },
+    "feet_at": {
+     "B1": {
+      "kind": "column",
+      "a": 14.0,
+      "H": 37.0,
+      "pattern": "honeycomb",
+      "layers": [
+       [
+        0,
+        0.12
+       ]
+      ]
+     },
+     "B5": {
+      "kind": "column",
+      "a": 14.0,
+      "H": 37.0,
+      "pattern": "honeycomb",
+      "layers": [
+       [
+        0,
+        0.12
+       ]
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "S10",
+   "family": "per node",
+   "label": "10 / 12 / 15 %",
+   "node_u30": 0.977,
+   "node_case": "tilt30 az225",
+   "node_where": "B6-B7",
+   "margin_vs_y01": 0.812,
+   "strap_u30": 0.839,
+   "all_u30": 0.977,
+   "stroke_max": {
+    "case": "tilt30 az180",
+    "foot": "XB3",
+    "crush": 18.71,
+    "F": 1056.0,
+    "frac": 0.868,
+    "jump": 7.61
+   },
+   "hard": [
+    {
+     "case": "tilt10 az0",
+     "foot": "XB3",
+     "crush": 17.99,
+     "frac": 0.834,
+     "jump": 4.88,
+     "why": "a force jump on its curve"
+    },
+    {
+     "case": "tilt10 az180",
+     "foot": "XB7",
+     "crush": 16.8,
+     "frac": 0.779,
+     "jump": 1.78,
+     "why": "a force jump on its curve"
+    },
+    {
+     "case": "tilt20 az0",
+     "foot": "XB3",
+     "crush": 17.93,
+     "frac": 0.832,
+     "jump": 4.49,
+     "why": "a force jump on its curve"
+    }
+   ],
+   "past_85": 5,
+   "knee_hits": 35,
+   "h_land": {
+    "h": 30.8,
+    "flag": "",
+    "case": "tilt30 az225"
+   },
+   "h_nodes": {
+    "h": 30.8,
+    "flag": "",
+    "case": "tilt30 az225"
+   },
+   "h_flat": null,
+   "v_side": 2.45,
+   "v_skid": 2.6,
+   "bounce_cm": 12.41,
+   "mass_g": 2275.8,
+   "ride_mm_vs_y01": 0.0,
+   "durability": {
+    "cls": "plateau",
+    "foot": "XB3",
+    "crush_mm": 18.71,
+    "landings": 10000,
+    "year_loss_pct": 5.0,
+    "verdict": "pass",
+    "tag": "E"
+   },
+   "gates": {
+    "no_hard": false,
+    "holds_30": true,
+    "side": true,
+    "skid": true,
+    "durability": true,
+    "safe": false,
+    "ok": false,
+    "no_hard_strict": false
+   },
+   "spec": {
+    "feet": {
+     "kind": "column",
+     "a": 14.0,
+     "H": 33.0,
+     "pattern": "honeycomb",
+     "layers": [
+      [
+       0,
+       0.1
+      ]
+     ]
+    },
+    "feet_at": {
+     "B0": {
+      "kind": "column",
+      "a": 14.0,
+      "H": 33.0,
+      "pattern": "honeycomb",
+      "layers": [
+       [
+        0,
+        0.12
+       ]
+      ]
+     },
+     "B6": {
+      "kind": "column",
+      "a": 14.0,
+      "H": 33.0,
+      "pattern": "honeycomb",
+      "layers": [
+       [
+        0,
+        0.12
+       ]
+      ]
+     },
+     "B1": {
+      "kind": "column",
+      "a": 14.0,
+      "H": 33.0,
+      "pattern": "honeycomb",
+      "layers": [
+       [
+        0,
+        0.15
+       ]
+      ]
+     },
+     "B5": {
+      "kind": "column",
+      "a": 14.0,
+      "H": 33.0,
+      "pattern": "honeycomb",
+      "layers": [
+       [
+        0,
+        0.15
+       ]
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "S14",
+   "family": "crown",
+   "label": "crown 41, 10 / 10 / 12 %",
+   "node_u30": 0.99,
+   "node_case": "one foot XB6 tilt 30",
+   "node_where": "HL--B6",
+   "margin_vs_y01": 0.801,
+   "strap_u30": 0.672,
+   "all_u30": 0.99,
+   "stroke_max": {
+    "case": "tilt30 az180",
+    "foot": "XB3",
+    "crush": 23.57,
+    "F": 889.0,
+    "frac": 0.845,
+    "jump": 5.34
+   },
+   "hard": [
+    {
+     "case": "tilt20 az45",
+     "foot": "XB0",
+     "crush": 21.35,
+     "frac": 0.765,
+     "jump": 1.79,
+     "why": "a force jump on its curve"
+    },
+    {
+     "case": "tilt20 az135",
+     "foot": "XB0",
+     "crush": 22.39,
+     "frac": 0.802,
+     "jump": 2.66,
+     "why": "a force jump on its curve"
+    },
+    {
+     "case": "tilt20 az180",
+     "foot": "XB0",
+     "crush": 21.6,
+     "frac": 0.774,
+     "jump": 2.0,
+     "why": "a force jump on its curve"
+    }
+   ],
+   "past_85": 0,
+   "knee_hits": 36,
+   "h_land": {
+    "h": 30.5,
+    "flag": "",
+    "case": "one foot XB0 tilt 30"
+   },
+   "h_nodes": {
+    "h": 30.5,
+    "flag": "",
+    "case": "one foot XB0 tilt 30"
+   },
+   "h_flat": null,
+   "v_side": 2.34,
+   "v_skid": 1.71,
+   "bounce_cm": 13.5,
+   "mass_g": 2282.6,
+   "ride_mm_vs_y01": 7.7,
+   "durability": {
+    "cls": "densifying",
+    "foot": "XB3",
+    "crush_mm": 23.57,
+    "landings": 3000,
+    "year_loss_pct": 5.0,
+    "verdict": "pass",
+    "tag": "E"
+   },
+   "gates": {
+    "no_hard": true,
+    "holds_30": true,
+    "side": true,
+    "skid": true,
+    "durability": true,
+    "safe": false,
+    "ok": false,
+    "no_hard_strict": false
+   },
+   "spec": {
+    "feet": {
+     "kind": "column",
+     "a": 14.0,
+     "H": 41.0,
+     "pattern": "honeycomb",
+     "layers": [
+      [
+       0,
+       0.1
+      ]
+     ]
+    },
+    "feet_at": {
+     "B1": {
+      "kind": "column",
+      "a": 14.0,
+      "H": 41.0,
+      "pattern": "honeycomb",
+      "layers": [
+       [
+        0,
+        0.12
+       ]
+      ]
+     },
+     "B5": {
+      "kind": "column",
+      "a": 14.0,
+      "H": 41.0,
+      "pattern": "honeycomb",
+      "layers": [
+       [
+        0,
+        0.12
+       ]
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "S02",
+   "family": "one rate",
+   "label": "all feet 8 %",
+   "node_u30": 1.041,
+   "node_case": "one foot XB1 tilt 30",
+   "node_where": "P1-CKD+",
+   "margin_vs_y01": 0.762,
+   "strap_u30": 0.953,
+   "all_u30": 1.041,
+   "stroke_max": {
+    "case": "tilt30 az180",
+    "foot": "XB7",
+    "crush": 19.66,
+    "F": 1265.0,
+    "frac": 0.912,
+    "jump": 9.62
+   },
+   "hard": [
+    {
+     "case": "flat",
+     "foot": "XB0",
+     "crush": 17.53,
+     "frac": 0.813,
+     "jump": 2.33,
+     "why": "a force jump on its curve"
+    },
+    {
+     "case": "flat",
+     "foot": "XB6",
+     "crush": 17.49,
+     "frac": 0.811,
+     "jump": 2.3,
+     "why": "a force jump on its curve"
+    },
+    {
+     "case": "flat",
+     "foot": "XB7",
+     "crush": 17.37,
+     "frac": 0.805,
+     "jump": 2.2,
+     "why": "a force jump on its curve"
+    }
+   ],
+   "past_85": 52,
+   "knee_hits": 72,
+   "h_land": {
+    "h": 28.7,
+    "flag": "",
+    "case": "one foot XB1 tilt 30"
+   },
+   "h_nodes": {
+    "h": 28.7,
+    "flag": "",
+    "case": "one foot XB1 tilt 30"
+   },
+   "h_flat": null,
+   "v_side": 1.98,
+   "v_skid": 0.97,
+   "bounce_cm": 13.24,
+   "mass_g": 2270.8,
+   "ride_mm_vs_y01": 0.0,
+   "durability": {
+    "cls": "densifying",
+    "foot": "XB7",
+    "crush_mm": 19.66,
+    "landings": 3000,
+    "year_loss_pct": 5.0,
+    "verdict": "pass",
+    "tag": "E"
+   },
+   "gates": {
+    "no_hard": false,
+    "holds_30": false,
+    "side": true,
+    "skid": false,
+    "durability": true,
+    "safe": false,
+    "ok": false,
+    "no_hard_strict": false
+   },
+   "spec": {
+    "feet": {
+     "kind": "column",
+     "a": 14.0,
+     "H": 33.0,
+     "pattern": "honeycomb",
+     "layers": [
+      [
+       0,
+       0.08
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "S32",
+   "family": "walls",
+   "label": "bellows wall 0.6",
+   "node_u30": 1.124,
+   "node_case": "tilt30 az90",
+   "node_where": "B1-CS+",
+   "margin_vs_y01": 0.706,
+   "strap_u30": 0.842,
+   "all_u30": 1.124,
+   "stroke_max": {
+    "case": "tilt30 az180",
+    "foot": "XB7",
+    "crush": 18.89,
+    "F": 1184.0,
+    "frac": 0.876,
+    "jump": 7.99
+   },
+   "hard": [
+    {
+     "case": "tilt10 az0",
+     "foot": "XB3",
+     "crush": 17.52,
+     "frac": 0.813,
+     "jump": 2.39,
+     "why": "a force jump on its curve"
+    },
+    {
+     "case": "tilt10 az45",
+     "foot": "XB0",
+     "crush": 16.81,
+     "frac": 0.78,
+     "jump": 1.79,
+     "why": "a force jump on its curve"
+    },
+    {
+     "case": "tilt10 az45",
+     "foot": "XB2",
+     "crush": 16.85,
+     "frac": 0.782,
+     "jump": 1.82,
+     "why": "a force jump on its curve"
+    }
+   ],
+   "past_85": 14,
+   "knee_hits": 74,
+   "h_land": {
+    "h": 21.0,
+    "flag": "",
+    "case": "tilt30 az90"
+   },
+   "h_nodes": {
+    "h": 21.0,
+    "flag": "",
+    "case": "tilt30 az90"
+   },
+   "h_flat": null,
+   "v_side": 2.08,
+   "v_skid": 1.05,
+   "bounce_cm": 13.76,
+   "mass_g": 2273.4,
+   "ride_mm_vs_y01": 0.0,
+   "durability": {
+    "cls": "plateau",
+    "foot": "XB7",
+    "crush_mm": 18.89,
+    "landings": 10000,
+    "year_loss_pct": 5.0,
+    "verdict": "pass",
+    "tag": "E"
+   },
+   "gates": {
+    "no_hard": false,
+    "holds_30": false,
+    "side": true,
+    "skid": false,
+    "durability": true,
+    "safe": false,
+    "ok": false,
+    "no_hard_strict": false
+   },
+   "spec": {
+    "feet": {
+     "kind": "bellows",
+     "a": 14.0,
+     "H": 33.0,
+     "pattern": "honeycomb",
+     "wall": 0.6,
+     "layers": [
+      [
+       0,
+       0.1
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "S03",
+   "family": "one rate",
+   "label": "all feet 10 %",
+   "node_u30": 1.129,
+   "node_case": "tilt30 az90",
+   "node_where": "B1-CS+",
+   "margin_vs_y01": 0.702,
+   "strap_u30": 0.838,
+   "all_u30": 1.129,
+   "stroke_max": {
+    "case": "tilt30 az180",
+    "foot": "XB7",
+    "crush": 18.79,
+    "F": 1124.0,
+    "frac": 0.872,
+    "jump": 7.79
+   },
+   "hard": [
+    {
+     "case": "tilt10 az0",
+     "foot": "XB3",
+     "crush": 17.46,
+     "frac": 0.81,
+     "jump": 2.34,
+     "why": "a force jump on its curve"
+    },
+    {
+     "case": "tilt10 az45",
+     "foot": "XB0",
+     "crush": 16.7,
+     "frac": 0.775,
+     "jump": 1.69,
+     "why": "a force jump on its curve"
+    },
+    {
+     "case": "tilt10 az45",
+     "foot": "XB2",
+     "crush": 16.86,
+     "frac": 0.782,
+     "jump": 1.83,
+     "why": "a force jump on its curve"
+    }
+   ],
+   "past_85": 12,
+   "knee_hits": 73,
+   "h_land": {
+    "h": 21.1,
+    "flag": "",
+    "case": "tilt30 az90"
+   },
+   "h_nodes": {
+    "h": 21.1,
+    "flag": "",
+    "case": "tilt30 az90"
+   },
+   "h_flat": null,
+   "v_side": 2.08,
+   "v_skid": 1.06,
+   "bounce_cm": 13.78,
+   "mass_g": 2273.5,
+   "ride_mm_vs_y01": 0.0,
+   "durability": {
+    "cls": "plateau",
+    "foot": "XB7",
+    "crush_mm": 18.8,
+    "landings": 10000,
+    "year_loss_pct": 5.0,
+    "verdict": "pass",
+    "tag": "E"
+   },
+   "gates": {
+    "no_hard": false,
+    "holds_30": false,
+    "side": true,
+    "skid": false,
+    "durability": true,
+    "safe": false,
+    "ok": false,
+    "no_hard_strict": false
+   },
+   "spec": {
+    "feet": {
+     "kind": "column",
+     "a": 14.0,
+     "H": 33.0,
+     "pattern": "honeycomb",
+     "layers": [
+      [
+       0,
+       0.1
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "S04",
+   "family": "one rate",
+   "label": "all feet 12 %",
+   "node_u30": 1.16,
+   "node_case": "tilt30 az270",
+   "node_where": "B5-CS-",
+   "margin_vs_y01": 0.684,
+   "strap_u30": 0.71,
+   "all_u30": 1.16,
+   "stroke_max": {
+    "case": "tilt30 az180",
+    "foot": "XB3",
+    "crush": 18.27,
+    "F": 971.0,
+    "frac": 0.848,
+    "jump": 6.32
+   },
+   "hard": [
+    {
+     "case": "tilt10 az180",
+     "foot": "XB7",
+     "crush": 16.81,
+     "frac": 0.78,
+     "jump": 1.8,
+     "why": "a force jump on its curve"
+    },
+    {
+     "case": "tilt20 az45",
+     "foot": "XB2",
+     "crush": 16.88,
+     "frac": 0.783,
+     "jump": 1.87,
+     "why": "a force jump on its curve"
+    },
+    {
+     "case": "tilt20 az90",
+     "foot": "XB1",
+     "crush": 16.5,
+     "frac": 0.765,
+     "jump": 1.53,
+     "why": "a force jump on its curve"
+    }
+   ],
+   "past_85": 0,
+   "knee_hits": 37,
+   "h_land": {
+    "h": 27.8,
+    "flag": "",
+    "case": "tilt30 az90"
+   },
+   "h_nodes": {
+    "h": 27.8,
+    "flag": "",
+    "case": "tilt30 az90"
+   },
+   "h_flat": null,
+   "v_side": 2.23,
+   "v_skid": 1.3,
+   "bounce_cm": 12.91,
+   "mass_g": 2276.2,
+   "ride_mm_vs_y01": 0.0,
+   "durability": {
+    "cls": "plateau",
+    "foot": "XB3",
+    "crush_mm": 18.27,
+    "landings": 10000,
+    "year_loss_pct": 5.0,
+    "verdict": "pass",
+    "tag": "E"
+   },
+   "gates": {
+    "no_hard": true,
+    "holds_30": false,
+    "side": true,
+    "skid": false,
+    "durability": true,
+    "safe": false,
+    "ok": false,
+    "no_hard_strict": false
+   },
+   "spec": {
+    "feet": {
+     "kind": "column",
+     "a": 14.0,
+     "H": 33.0,
+     "pattern": "honeycomb",
+     "layers": [
+      [
+       0,
+       0.12
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "S15",
+   "family": "crown",
+   "label": "crown 41, 8 / 8 / 10 %",
+   "node_u30": 1.286,
+   "node_case": "tilt30 az90",
+   "node_where": "B1-CS+",
+   "margin_vs_y01": 0.617,
+   "strap_u30": 0.792,
+   "all_u30": 1.286,
+   "stroke_max": {
+    "case": "tilt30 az180",
+    "foot": "XB7",
+    "crush": 24.4,
+    "F": 1034.0,
+    "frac": 0.874,
+    "jump": 7.17
+   },
+   "hard": [
+    {
+     "case": "tilt10 az0",
+     "foot": "XB7",
+     "crush": 21.65,
+     "frac": 0.776,
+     "jump": 2.0,
+     "why": "a force jump on its curve"
+    },
+    {
+     "case": "tilt10 az45",
+     "foot": "XB0",
+     "crush": 22.11,
+     "frac": 0.792,
+     "jump": 2.37,
+     "why": "a force jump on its curve"
+    },
+    {
+     "case": "tilt10 az45",
+     "foot": "XB2",
+     "crush": 21.3,
+     "frac": 0.763,
+     "jump": 1.72,
+     "why": "a force jump on its curve"
+    }
+   ],
+   "past_85": 11,
+   "knee_hits": 78,
+   "h_land": {
+    "h": 24.7,
+    "flag": "",
+    "case": "tilt30 az90"
+   },
+   "h_nodes": {
+    "h": 24.7,
+    "flag": "",
+    "case": "tilt30 az90"
+   },
+   "h_flat": null,
+   "v_side": 2.15,
+   "v_skid": 1.17,
+   "bounce_cm": 13.44,
+   "mass_g": 2279.2,
+   "ride_mm_vs_y01": 7.7,
+   "durability": {
+    "cls": "densifying",
+    "foot": "XB7",
+    "crush_mm": 24.4,
+    "landings": 3000,
+    "year_loss_pct": 5.0,
+    "verdict": "pass",
+    "tag": "E"
+   },
+   "gates": {
+    "no_hard": false,
+    "holds_30": false,
+    "side": true,
+    "skid": false,
+    "durability": true,
+    "safe": false,
+    "ok": false,
+    "no_hard_strict": false
+   },
+   "spec": {
+    "feet": {
+     "kind": "column",
+     "a": 14.0,
+     "H": 41.0,
+     "pattern": "honeycomb",
+     "layers": [
+      [
+       0,
+       0.08
+      ]
+     ]
+    },
+    "feet_at": {
+     "B1": {
+      "kind": "column",
+      "a": 14.0,
+      "H": 41.0,
+      "pattern": "honeycomb",
+      "layers": [
+       [
+        0,
+        0.1
+       ]
+      ]
+     },
+     "B5": {
+      "kind": "column",
+      "a": 14.0,
+      "H": 41.0,
+      "pattern": "honeycomb",
+      "layers": [
+       [
+        0,
+        0.1
+       ]
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "S01",
+   "family": "one rate",
+   "label": "all feet 5 %",
+   "node_u30": 1.303,
+   "node_case": "tilt10 az90",
+   "node_where": "P1-CKD+",
+   "margin_vs_y01": 0.609,
+   "strap_u30": 1.018,
+   "all_u30": 1.303,
+   "stroke_max": {
+    "case": "tilt20 az180",
+    "foot": "XB7",
+    "crush": 20.45,
+    "F": 2296.0,
+    "frac": 0.948,
+    "jump": 11.1
+   },
+   "hard": [
+    {
+     "case": "flat",
+     "foot": "XB0",
+     "crush": 19.06,
+     "frac": 0.884,
+     "jump": 8.06,
+     "why": "past 85 % of its stroke"
+    },
+    {
+     "case": "flat",
+     "foot": "XB1",
+     "crush": 18.44,
+     "frac": 0.855,
+     "jump": 6.35,
+     "why": "past 85 % of its stroke"
+    },
+    {
+     "case": "flat",
+     "foot": "XB2",
+     "crush": 18.45,
+     "frac": 0.856,
+     "jump": 6.38,
+     "why": "past 85 % of its stroke"
+    }
+   ],
+   "past_85": 138,
+   "knee_hits": 24,
+   "h_land": {
+    "h": 18.3,
+    "flag": "",
+    "case": "tilt20 az90"
+   },
+   "h_nodes": {
+    "h": 18.3,
+    "flag": "",
+    "case": "tilt20 az90"
+   },
+   "h_flat": null,
+   "v_side": 1.88,
+   "v_skid": 0.89,
+   "bounce_cm": 7.78,
+   "mass_g": 2266.8,
+   "ride_mm_vs_y01": 0.0,
+   "durability": {
+    "cls": "densifying",
+    "foot": "XB7",
+    "crush_mm": 20.45,
+    "landings": 3000,
+    "year_loss_pct": 5.0,
+    "verdict": "pass",
+    "tag": "E"
+   },
+   "gates": {
+    "no_hard": false,
+    "holds_30": false,
+    "side": true,
+    "skid": false,
+    "durability": true,
+    "safe": false,
+    "ok": false,
+    "no_hard_strict": false
+   },
+   "spec": {
+    "feet": {
+     "kind": "column",
+     "a": 14.0,
+     "H": 33.0,
+     "pattern": "honeycomb",
+     "layers": [
+      [
+       0,
+       0.05
+      ]
+     ]
+    }
+   }
+  }
+ ],
+ "rule": {
+  "hard_frac": 0.85,
+  "jump": 1.5,
+  "jump_mm": 2.0,
+  "safe_min_cm": 45.0,
+  "tie": 0.03,
+  "no_hard": "fallback DEFAULT: past 85 % of the stroke only (no variant, Y01 included, passed the strict rule; the jumps are the honeycomb's densification knee and Y01's stop, reported as knee_hits)"
+ },
+ "tag": "F (grams E)"
+}
