@@ -27,7 +27,14 @@ PART_CAPS = dict(core=dict(min_stage=10, max_stage=25, hold_stage=25), head=dict
                  carrier=dict(min_stage=8, max_stage=20, hold_stage=20))
 PART_CAPS.update(coreA=PART_CAPS["core"], coreB=PART_CAPS["core"])     # the core's two pieces (topo_piece.py, round 2): the core's caps
 BIG = ("core", "head", "carrier", "coreA", "coreB")
-RHO = 1.21                               # g / cm3, PCTG (duet/lib/materials.py)
+from duet.lib import materials as MATS   # noqa: E402
+
+
+def _rho(js):
+    return MATS.MAT["pctg_cf" if str(js.get("material", "")).upper() == "PCTG-CF" else "pctg"]["rho"]
+
+
+RHO = MATS.MAT["pctg"]["rho"]            # g / cm3, PCTG (duet/lib/materials.py: 3D-Fuel Pro PCTG 1.23, was 1.21); a PCTG-CF setup its own
 
 
 def main():
@@ -129,7 +136,7 @@ def main():
     summ = dict(part=a.part, name=js["name"], pas=a.pas, tag=a.tag, gen_scale=a.gen_scale, smoke=a.smoke, h=h, backend=s.backend, caps=dict(min_stage=s.min_stage,
                 max_stage=s.max_stage, hold_stage=s.hold_stage), time_limit_s=a.time_limit, gen_cm3=gen, setup_hash=shash,
                 fmm_path=B.FMM_PATH, factor=factor, print_down_drone=js["print_down_drone"], status=res.get("status"), fail=res.get("fail"),
-                engine_solid_ok=res.get("solid_ok"), mass_drawn_g=round(js["orig_mm3"] * RHO * 1e-3, 2), mass_engine_g=res.get("mass_g"),
+                engine_solid_ok=res.get("solid_ok"), mass_drawn_g=round(js["orig_mm3"] * _rho(js) * 1e-3, 2), mass_engine_g=res.get("mass_g"),
                 worst_topo=(res.get("strength") or {}).get("worst"), worst_topo_case=(res.get("strength") or {}).get("worst_case"),
                 worst_drawn=drawn.get("worst"), worst_drawn_case=drawn.get("worst_case"), total_s=round(time.time() - t0),
                 peak_gb=res.get("peak_gb") or peak, peak_rss_gb=peak,
@@ -150,7 +157,7 @@ def main():
         R = np.asarray(js["R_drone_to_print"], float); T = np.eye(4); T[:3, :3] = R.T
         dd = t.copy(); dd.apply_transform(T); dd.export(os.path.join(out, f"{a.part}_drone.stl"))
         summ["print_extent_mm"] = np.round(pp.extents, 1).tolist()
-        summ["mass_topo_g"] = round(float(t.volume) * RHO * 1e-3, 2)
+        summ["mass_topo_g"] = round(float(t.volume) * _rho(js) * 1e-3, 2)
         wt, wd = summ["worst_topo"], summ["worst_drawn"]
         strong = (wt is not None and wt <= max_worst + 1e-9) if req else (wt is not None and ((wd is not None and wt <= wd + 1e-9) or (wd is None and wt < 1.0)))
         summ["accepted"] = bool(not summ.get("hurried") and summ["gate"]["gate"]["ok"] and summ["gate"]["wall2"]["ok"] and strong

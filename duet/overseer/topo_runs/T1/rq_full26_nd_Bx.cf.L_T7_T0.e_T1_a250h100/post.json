@@ -1,0 +1,44 @@
+{
+ "node": "T1",
+ "run": "rq_full26_nd_Bx.cf.L_T7_T0.e_T1_a250h100",
+ "mass_g": 9.5,
+ "drawn_g": 9.59,
+ "worst_drawn": 1.995,
+ "worst_topo": 1.693,
+ "accepted": false,
+ "solid": {
+  "solid_check_print": true,
+  "wall2_print": false,
+  "solid_check_mirror": true,
+  "wall2_mirror": false
+ },
+ "solid_lines": {
+  "solid_check_print": "duet/overseer/topo_runs/T1/rq_full26_nd_Bx.cf.L_T7_T0.e_T1_a250h100/T1_print.stl PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [3896.0], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 0, 'ok': True}",
+  "wall2_print": "duet/overseer/topo_runs/T1/rq_full26_nd_Bx.cf.L_T7_T0.e_T1_a250h100/T1_print.stl FAIL {'bodies_plain': 1, 'bodies_eroded': 2, 'eroded_volumes_mm3': [3200.1, 88.7], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 0, 'ok': False}",
+  "solid_check_mirror": "/home/runner/work/nox/nox/duet/gh_runs/work/T1_rq_full26_nd_Bx.cf.L_T7_T0.e_T1_a250h100/T1_print_mirror.stl PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [3895.6], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 0, 'ok': True}",
+  "wall2_mirror": "/home/runner/work/nox/nox/duet/gh_runs/work/T1_rq_full26_nd_Bx.cf.L_T7_T0.e_T1_a250h100/T1_print_mirror.stl FAIL {'bodies_plain': 1, 'bodies_eroded': 2, 'eroded_volumes_mm3': [3199.7, 88.8], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 0, 'ok': False}"
+ },
+ "req": {
+  "landing": 0.302,
+  "hit": 0.174,
+  "handling": 1.693,
+  "thrust": 0.004
+ },
+ "req_pass": false,
+ "pullout": 0.142,
+ "fields_grown_mm3": 0.0,
+ "fields_room_mm3": 0.0,
+ "landing_spec": "a250h100=duet/overseer/topo_runs/T1/rq_full26_nd_Bx.cf.L_T7_T0.e_T1_a250h100@B0:0.600,B1:0.989,RC:0.400,T0:0.600,T2:0.400",
+ "land_v1_cm": 39.5,
+ "land_v1_fail": "moment_i: S6-T7",
+ "land_v1_node_cm": null,
+ "land_v1_rc": 0,
+ "ok": false,
+ "h": 1.0,
+ "gen_cm3": 1.47,
+ "scale": 2.5,
+ "layout": "Bx.cf.L_T7_T0.e_T1",
+ "sets": null,
+ "run_cases": 62,
+ "job_s": 4334
+}

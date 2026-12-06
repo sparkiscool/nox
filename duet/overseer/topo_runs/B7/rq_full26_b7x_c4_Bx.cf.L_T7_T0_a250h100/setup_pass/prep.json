@@ -1,0 +1,230 @@
+{
+ "parts": {
+  "B7": {
+   "name": "node B7",
+   "cases": 15,
+   "support": "face",
+   "drawn_mm3": 16550.5,
+   "env_mm3": 112394.6,
+   "orig_mm3": 18604.0,
+   "case_names": [
+    "landing tilt30 az0 on XB7 [x2, limit 0.5]",
+    "landing tilt15 az90 on XB1 [x2, limit 0.5]",
+    "landing tilt15 az270 on XB5 [x2, limit 0.5]",
+    "landing flat on XB3-XB6-XB0-XB1-XB5-XB7-XB4-XB2 [x2, limit 0.5]",
+    "landing tilt30 az90 on XB1 [x2, limit 0.5]",
+    "landing tilt30 az270 on XB5 [x2, limit 0.5]",
+    "landing tilt15 az315 on XB6 [x2, limit 0.5]",
+    "landing tilt15 az45 on XB0 [x2, limit 0.5]",
+    "hit wall +x on NA-XB0-XB7 [x1, limit 1]",
+    "hit wall -x on XB3-T3-RB-T4 [x1, limit 1]",
+    "hit wall -y on T6-T5-XB5 [x1, limit 1]",
+    "handling 50 N at the middle of S6-B7 along its +z [x1, limit 1]",
+    "handling 50 N at the middle of S6-B7 along its -z [x1, limit 1]",
+    "handling 50 N at the middle of S0-B7 along its +z [x1, limit 1]",
+    "thrust 13 N on every pod, the climb's inertia [x2, limit 0.5]"
+   ],
+   "s": 4.8
+  }
+ },
+ "twins": {
+  "node T7": [
+   "node T0",
+   "mirror"
+  ],
+  "node T6": [
+   "node T1",
+   "mirror"
+  ],
+  "node T5": [
+   "node T2",
+   "mirror"
+  ],
+  "node T4": [
+   "node T3",
+   "mirror"
+  ],
+  "node B5": [
+   "node B1",
+   "mirror"
+  ],
+  "node B6": [
+   "node B0",
+   "mirror"
+  ],
+  "node B4": [
+   "node B2",
+   "mirror"
+  ],
+  "node CMR": [
+   "node CML",
+   "mirror"
+  ],
+  "motor pod 4": [
+   "motor pod 1",
+   "mirror"
+  ],
+  "motor pod 3": [
+   "motor pod 2",
+   "mirror"
+  ]
+ },
+ "his": [
+  "flow clip",
+  "motor plate"
+ ],
+ "wash_mm": 2.0,
+ "govern": "one foot XB1 tilt 30",
+ "n_cases": 602,
+ "req": true,
+ "landing": [
+  {
+   "name": "landing flat on XB3-XB6-XB0-XB1-XB5-XB7-XB4-XB2",
+   "g": 61.98,
+   "h_cm": 30.0,
+   "after_failure": false
+  },
+  {
+   "name": "landing tilt15 az0 on XB7",
+   "g": 50.93,
+   "h_cm": 30.0,
+   "after_failure": false
+  },
+  {
+   "name": "landing tilt15 az45 on XB0",
+   "g": 40.47,
+   "h_cm": 30.0,
+   "after_failure": false
+  },
+  {
+   "name": "landing tilt15 az90 on XB1",
+   "g": 28.03,
+   "h_cm": 30.0,
+   "after_failure": false
+  },
+  {
+   "name": "landing tilt15 az135 on XB2",
+   "g": 20.87,
+   "h_cm": 30.0,
+   "after_failure": false
+  },
+  {
+   "name": "landing tilt15 az180 on XB3",
+   "g": 42.86,
+   "h_cm": 30.0,
+   "after_failure": false
+  },
+  {
+   "name": "landing tilt15 az225 on XB4",
+   "g": 20.86,
+   "h_cm": 30.0,
+   "after_failure": false
+  },
+  {
+   "name": "landing tilt15 az270 on XB5",
+   "g": 27.97,
+   "h_cm": 30.0,
+   "after_failure": false
+  },
+  {
+   "name": "landing tilt15 az315 on XB6",
+   "g": 40.45,
+   "h_cm": 30.0,
+   "after_failure": false
+  },
+  {
+   "name": "landing tilt30 az0 on XB7",
+   "g": 60.39,
+   "h_cm": 30.0,
+   "after_failure": false
+  },
+  {
+   "name": "landing tilt30 az45 on XB0",
+   "g": 39.15,
+   "h_cm": 30.0,
+   "after_failure": false
+  },
+  {
+   "name": "landing tilt30 az90 on XB1",
+   "g": 29.31,
+   "h_cm": 30.0,
+   "after_failure": false
+  },
+  {
+   "name": "landing tilt30 az135 on XB2",
+   "g": 2.88,
+   "h_cm": 30.0,
+   "after_failure": false
+  },
+  {
+   "name": "landing tilt30 az180 on XB3",
+   "g": 56.94,
+   "h_cm": 30.0,
+   "after_failure": false
+  },
+  {
+   "name": "landing tilt30 az225 on XB4",
+   "g": 2.87,
+   "h_cm": 30.0,
+   "after_failure": false
+  },
+  {
+   "name": "landing tilt30 az270 on XB5",
+   "g": 29.24,
+   "h_cm": 30.0,
+   "after_failure": false
+  },
+  {
+   "name": "landing tilt30 az315 on XB6",
+   "g": 39.15,
+   "h_cm": 30.0,
+   "after_failure": false
+  },
+  {
+   "name": "hit wall +x on NA-XB0-XB7",
+   "g": 15.33,
+   "h_cm": 11.5,
+   "after_failure": true
+  },
+  {
+   "name": "hit wall -x on XB3-T3-RB-T4",
+   "g": 30.4,
+   "h_cm": 11.5,
+   "after_failure": false
+  },
+  {
+   "name": "hit wall +y on T1-T2-XB1",
+   "g": 19.02,
+   "h_cm": 11.5,
+   "after_failure": false
+  },
+  {
+   "name": "hit wall -y on T6-T5-XB5",
+   "g": 19.02,
+   "h_cm": 11.5,
+   "after_failure": false
+  }
+ ],
+ "holders": {
+  "Unitree L2": "head mount",
+  "Pi 5 + Active Cooler": "core",
+  "UBEC 5 V": "core",
+  "ESC cap": "core",
+  "RX XR2": "core",
+  "light switch": "core",
+  "buck 12 V": "core",
+  "wires and plugs": "core",
+  "camera left": "node CML",
+  "camera right": "node CMR",
+  "camera rear": "node CMB",
+  "XT60W-M (drone side)": "core",
+  "battery Zeee 4S 5200": "pack carrier",
+  "velcro strap aft": "pack carrier",
+  "velcro strap fore": "pack carrier",
+  "motor plate 1": "motor pod 1",
+  "motor plate 2": "motor pod 2",
+  "motor plate 3": "motor pod 3",
+  "motor plate 4": "motor pod 4",
+  "flow clip": "core"
+ }
+}

@@ -9,7 +9,8 @@ read only) built on row 27, with the electronics on Spark's mounts (duet/oversee
      bosses, each node on a tripod of 3 mm rods down to the rim
   c. sockets 1.5x deep, walls 3.0, on the landing path (every member at a bottom node, every cage-to-core and cage-to-carrier tie,
      the arms and chords)
-  d. core and pods in PCTG (no PCTG-CF on the landing path)
+  d. core and pods in PCTG (no PCTG-CF on the landing path); Spark's split (6 Dec): the core, every node, the pods and the head
+     mount PCTG (3D-Fuel Pro PCTG), only the small bolt-on mounts (motor plates, flow clip) PCTG-CF (RANKI CF PCTG)
   e. a raised PCTG face with a 45 deg dish on every bumpered node (duet/bumpers/interface.json b0be70a8), 8 feet, top domes on
      T0, T3, T4, T7 and T1, T2, T5, T6 (the research: ceiling cover 56 % without them)
   g. the roof's pyramid to the core's top corners replaced by a V on the centre line (CTF, CTR): clear of the core's driver paths
@@ -542,9 +543,9 @@ def elec_v2(D, p):
         cut.append(G.cyl([x, y, z0 - 4.0], [x, y, z0 + 1.0], 1.7, seg=24))
         d.add_screw(D, f"flow M3 x 10 {i + 1}", "flow", 2, [x, y, z0 - 3.0], [0, 0, -1], "M3 x 10", "Ruthex M3 insert in the floor boss",
                     note="up through the clip's flange (his clip v1)")
-    D.part("flow clip", G.diff(G.union(body), cut), role="structure", material="pctg", printed=True, group="core", color="#e8e4da",
+    D.part("flow clip", G.diff(G.union(body), cut), role="structure", material="pctg_cf", printed=True, group="core", color="#5a5a5a",
            note="Spark's flow clip v1 (core_v4 flow_clip): pocket for the MTF-02P, 12 x 10 window, nose notch, 3.0 flange on two M3 x 10 "
-                "into the floor's insert bosses")["print_down"] = [0.0, 0.0, 1.0]
+                "into the floor's insert bosses; PCTG-CF, a bolt-on sensor bracket (Spark's split, 6 Dec)")["print_down"] = [0.0, 0.0, 1.0]
     D.bought_box("wires and plugs", [-40.0, -11.0, z0 + EL.FLOOR_T + 0.5], [28.0, 11.0, zp - 0.5], d.MASS["wires"], color="#6c757d",
                  group="core", protect=False, note="80 g as the baseline (E): the bundle under the Pi; motor leads along the arms")
     for cm in d.cams_v5(p):
@@ -803,11 +804,11 @@ ROW29 = dict(
     # 1.18 -> 0.85 (NA-S0's middle), the only S0 fix that passed (15 deep 1.70, full collars 1.16); NA and B0 keep their sockets;
     # +3.5 g (M), the L2's field 6.78 -> 6.93 % blocked
     SOCK_AT={"S0:NA": "rod3L", "S0:B0": "rod3L", "S6:NA": "rod3L", "S6:B6": "rod3L", **KB_SOCK},
-    # the nodes that failed handling at a long rod's middle, and their twins, in PCTG-CF (5 Dec, GitHub run 47514961577, nose_layout
-    # Bx.cf): the arm path's material, 1.64 x PCTG's in-layer and 1.81 x its across-layer strength (E); B1 then passes as drawn, T3
-    # grown x 1.0; T0 1.011, T2 2.12, RB (2.0 wall) and RC 2.09 still fail (nodes5). The drone +4.8 g (M), landing v1 37.0 -> 39.6 cm,
-    # NA's hit 1.033 and the L2's field 6.93 % unchanged; the other nodes' drawn ratings within 0.6 %
-    NODE_MAT={n: "pctg_cf" for n in ("T0", "T7", "T2", "T5", "T3", "T4", "B1", "B5", "RB", "RC")},
+    # every node in PCTG (Spark's split, 6 Dec, relayed: "anything that would need flex we should go pctg and anything thats a mount
+    # we go cf so the core since it has nodes it should be pctg"): the 5 Dec NODE_MAT that moved T0, T7, T2, T5, T3, T4, B1, B5, RB
+    # and RC to PCTG-CF (GitHub run 47514961577: PCTG Z 21 against the PETG-CF proxy's 38) is dropped; on Spark's spools the two
+    # read the same strength (duet/research/print_materials.md). PCTG-CF is only for the small bolt-on mounts: the motor plates and
+    # the flow clip. Nodes that fail in PCTG are regrown by their owners.
     ELEC_CAM=dict(cam_post_d=12.0, cam_post_h=8.0, pilot_d=3.2, pilot_l=6.0, cam_plate=4.0,   # 4.0 as the coupon (3.0: necks, CML)
                   into="M2.5 heat-set insert in a Ø3.2 x 6 blind hole (his camera mount)"),
 )
