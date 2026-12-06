@@ -56,7 +56,7 @@ GROUPS = [("cage", "Cage"), ("carbon", "Carbon"), ("pods", "Pods / arms"), ("cor
           ("pack", "Pack"), ("electronics", "Electronics"), ("sensors", "Sensors"), ("props", "Props")]
 GROUP_KEYS = [g for g, _ in GROUPS]
 PRINTED_MATS = {"petg", "pctg", "tpu", "pla", "asa", "abs", "pa", "pa-cf", "petg-cf"}
-DECIMATE_VERSION = 2                                      # bump when decimate() changes, so the cache is rebuilt
+DECIMATE_VERSION = 3                                      # bump when decimate() changes, so the cache is rebuilt
 KEY_FIGURES = [("all-up mass", "Mass"), ("hover time", "Hover time"), ("survivable impact speed, worst", "Worst crash survived")]
 
 
@@ -157,42 +157,110 @@ def decimate_cluster(V, F, target):
     return best if best is not None and len(best[1]) >= 4 else cluster(V, F, lo)
 
 
+def mesh_topology(F):
+    """(pieces, genus) of a triangle mesh: pieces joined through shared edges, genus summed over the pieces, (2 - chi) / 2 each
+    (a through hole, a vent or a tunnel adds 1)"""
+    from scipy.sparse import coo_matrix
+    from scipy.sparse.csgraph import connected_components
+    F = np.asarray(F, np.int64).reshape(-1, 3)
+    if not len(F): return 0, 0.0
+    nv, nf = int(F.max()) + 1, len(F)
+    E = np.concatenate([F[:, [0, 1]], F[:, [1, 2]], F[:, [2, 0]]]); E.sort(1)
+    ek, ei = np.unique(E[:, 0] * nv + E[:, 1], return_inverse=True)
+    G = coo_matrix((np.ones(3 * nf, np.int8), (np.tile(np.arange(nf), 3), nf + ei.ravel())), shape=(nf + len(ek),) * 2)
+    n, lab = connected_components(G, directed=False)
+    fl = lab[:nf]
+    vk = np.unique(np.repeat(fl, 3) * nv + F.ravel())                       # (piece, vertex) pairs
+    chi = np.bincount(vk // nv, minlength=n) - np.bincount(lab[nf:], minlength=n) + np.bincount(fl, minlength=n)
+    return int(n), float(np.sum(2 - chi) / 2)
+
+
+def _mf_topology(S):
+    """(pieces, genus summed over the pieces) of a manifold3d Manifold"""
+    k = len(S.decompose())
+    return k, float(S.genus() + k - 1)
+
+
+def _shed_crumbs(S, keep, diag):
+    """S without the crumbs an edge collapse leaves (a vent pinched shut at both ends stays behind as a sealed bubble, T2 and T5 on
+    6 Dec): while it has more pieces than keep, drop its smallest piece if that is under 2 % of the triangles and 5 % of the
+    part's size; anything bigger stays, so the pass is refused"""
+    ps = S.decompose()
+    if len(ps) <= keep: return S
+    import manifold3d as mf
+    nt = S.num_tri()
+    ps.sort(key=lambda p: p.num_tri())
+    while len(ps) > keep:
+        b = ps[0].bounding_box()
+        if ps[0].num_tri() > 0.02 * nt or math.dist(b[:3], b[3:]) > 0.05 * diag: return S
+        ps.pop(0)
+    return mf.Manifold.compose(ps)
+
+
 def decimate(V, F, target):
-    """Manifold edge-collapse (shape kept within a tolerance) when the mesh is a manifold, else vertex clustering."""
-    if len(F) <= target: return V, F, "kept"
+    """Manifold edge-collapse (shape kept within a tolerance) when the mesh is a manifold, else vertex clustering.
+    Spark (6 Dec): "the meshes on the viewr shows ... floating parts ... is that just a viewer thing": a collapse pass may pinch
+    a thin wall, so a piece breaks off (T2 and T5 kept pinched-off vent bubbles as loose pieces) or a tunnel opens. Every pass is
+    checked against the source: never more pieces, never a higher genus (crumbs of < 2 % of the triangles are dropped instead);
+    the same genus while the target allows it, then a vent or bore may close. A part that cannot reach the target that way keeps
+    more triangles.
+    -> (V, F, how, (pieces, genus) of the source as the check sees it): how is simplify, simplify (holes closed): fewer through
+    holes than the source; simplify (over): above the target to keep the topology; cluster or kept."""
+    if len(F) <= target: return V, F, "kept", mesh_topology(F)
     try:
         import manifold3d as mf
         M = mf.Manifold(mf.Mesh(vert_properties=np.asarray(V, np.float32), tri_verts=np.asarray(F, np.uint32)))
         if M.status() == mf.Error.NoError and M.num_tri() > 0:
             diag = float(np.linalg.norm(V.max(0) - V.min(0))) or 1.0
+            p0, g0 = _mf_topology(M)
             # progressive passes: repeat a tolerance while it still removes triangles, then raise it
-            S, tol, n = M, diag * 2e-4, M.num_tri()
-            for _ in range(40):
+            S, tol, n, strict, fails = M, diag * 2e-4, M.num_tri(), True, 0
+            for _ in range(60):
                 if n <= target or tol > diag * 0.03: break
                 S2 = S.simplify(tol); n2 = S2.num_tri()
                 if n2 == 0: break
                 if n2 < target * 0.45 and n > target * 1.2: tol /= 1.3; continue       # one pass too far: smaller step
+                if n2 < n:
+                    S2 = _shed_crumbs(S2, p0, diag)
+                    p2, g2 = _mf_topology(S2)
+                    if p2 > p0 or g2 > g0 + 0.01 or (strict and g2 < g0 - 0.01):        # a split, a new tunnel or a closed hole
+                        fails += 1
+                        if fails >= 4:
+                            if not strict or n <= target * 1.6: break                  # stalled, and close enough to the target
+                            strict, fails = False, 0                                   # the same genus stalls: let a hole close
+                        tol /= 1.6; continue
+                    fails = 0
                 if n2 > n * 0.97: tol *= 1.6
-                if n2 < n: S, n = S2, n2
-            if n <= target * 1.6:
-                mm = S.to_mesh()
-                return np.asarray(mm.vert_properties[:, :3], np.float64), np.asarray(mm.tri_verts, np.int64), "simplify"
+                if n2 < n: S, n = S2, S2.num_tri()
+            mm = S.to_mesh()
+            g = _mf_topology(S)[1]
+            how = "simplify" if g > g0 - 0.01 else "simplify (holes closed)"
+            if n > target * 1.6: how = "simplify (over)"
+            return np.asarray(mm.vert_properties[:, :3], np.float64), np.asarray(mm.tri_verts, np.int64), how, (p0, g0)
     except Exception as e:  # noqa: BLE001
         log("   manifold simplify failed:", e)
-    NV, NF = decimate_cluster(V, F, target)
-    return NV, NF, "cluster"
+    # not a manifold: vertex clustering, finer until it keeps the pieces apart no more than the source does
+    tp = mesh_topology(F); t = target
+    while True:
+        NV, NF = decimate_cluster(V, F, t)
+        if mesh_topology(NF)[0] <= tp[0]: return NV, NF, "cluster", tp
+        if t >= len(F) / 1.5: return V, F, "kept", tp
+        t = int(t * 1.5)
 
 
 def _job(args):
+    """-> (V, F, how, [source pieces, source genus, viewer pieces, viewer genus])"""
     kind, detail, pose, target, ck = args
     if ck and os.path.exists(ck):
-        z = np.load(ck); return z["V"], z["F"], str(z["how"])
+        z = np.load(ck); return z["V"], z["F"], str(z["how"]), z["topo"].tolist()
     V, F = build_mesh(kind, detail, pose)
-    V2, F2, how = decimate(V, F, target)
+    V2, F2, how, tp = decimate(V, F, target)
+    topo = list(tp) + list(mesh_topology(F2))
     if ck:
         os.makedirs(CACHE, exist_ok=True)
-        tmp = ck + ".tmp.npz"; np.savez(tmp, V=V2.astype(np.float32), F=F2.astype(np.int32), how=how); os.replace(tmp, ck)
-    return V2.astype(np.float32), F2.astype(np.int32), how
+        tmp = ck + ".tmp.npz"
+        np.savez(tmp, V=V2.astype(np.float32), F=F2.astype(np.int32), how=how, topo=np.asarray(topo, float)); os.replace(tmp, ck)
+    return V2.astype(np.float32), F2.astype(np.int32), how, topo
 
 
 def mesh_stats(kind, detail, pose):
@@ -281,6 +349,10 @@ def num(v):
 
 
 GROWN_VIEW = os.path.join(REPO, "duet/overseer/topo/grown_view.json")
+# a grown node keeps at least this many triangles on the page (Spark 6 Dec, "the rear camera mount looks like it has floating
+# parts": at 2.2k the CMB's grown knobs over its top camera bosses read as loose shards with a crease across the boss face, at
+# 3.4k as the print file has them); the floor is on top of the drone's budget, so no other part loses triangles to it
+GROWN_FLOOR = 3500
 
 
 def grown_overlay(man):
@@ -331,6 +403,7 @@ def grown_overlay(man):
                 elif how == "pose": T = pose_matrix(r.get("pose")) @ np.linalg.inv(src_pose)
                 else: T = MIR
                 r["mesh"] = os.path.relpath(grown, REPO); r["pose"] = T.tolist()
+                if str(r.get("name", "")).startswith("node "): r["viewer_floor"] = GROWN_FLOOR
                 if num(r.get("mass_g")) is not None: r["mass_g"] = round(num(r["mass_g"]) * scale, 2)
             r["color"] = cols[st]; r["note"] = note
             counts[st] += 1
@@ -406,7 +479,8 @@ def export_version(drone, version, manifest_path, budget, jobs, use_cache):
                 st["verts_xy"] = None
             os.makedirs(CACHE, exist_ok=True); json.dump(st, open(sk, "w"))
         r["st"] = st
-    # budget: proportional to surface area, every part keeps at least min(nt, 120)
+    # budget: proportional to surface area, every part keeps at least min(nt, 120); then a grown node is raised to
+    # min(nt, GROWN_FLOOR) on top of the budget
     draw = [r for r in rows if not r["st"]["disc"]]
     tgt = {id(r): min(r["st"]["nt"], 120) for r in draw}
     left = budget - sum(tgt.values())
@@ -420,6 +494,8 @@ def export_version(drone, version, manifest_path, budget, jobs, use_cache):
             tgt[id(r)] += add; spent += add
         left -= spent
         if spent == 0: break
+    for r in draw:
+        tgt[id(r)] = max(tgt[id(r)], min(r["st"]["nt"], int(num(r["p"].get("viewer_floor")) or 0)))
     jobs_in = []
     for r in draw:
         t = max(12, int(tgt[id(r)]))
@@ -430,14 +506,18 @@ def export_version(drone, version, manifest_path, budget, jobs, use_cache):
         with Pool(jobs) as pool: res = pool.map(_job, jobs_in, chunksize=1)
     else:
         res = [_job(j) for j in jobs_in]
-    out_parts, ntris, hows = [], 0, {}
-    for r, (V, F, how) in zip(draw, res):
+    out_parts, ntris, hows, worse, closed = [], 0, {}, [], []
+    for r, (V, F, how, tp) in zip(draw, res):
         p = r["p"]; g = classify(p)
-        if len(F):
+        if len(F) and not how.startswith("simplify"):      # a simplify result is closed: dropping its flat slivers opens it
             tri = V[F].astype(np.float64)
             area2 = np.linalg.norm(np.cross(tri[:, 1] - tri[:, 0], tri[:, 2] - tri[:, 0]), axis=1)
             keep = area2 > 1e-9 * max(1.0, float(np.ptp(V, axis=0).max()) ** 2)
             if keep.any(): F = F[keep]
+        if how != "kept":                                  # the page's mesh against its source: no split, no new tunnel
+            pv, gv = mesh_topology(F)
+            if pv > tp[0] or gv > tp[1] + 0.01: worse.append(f"{p.get('name')} {tp[0]:.0f}/{tp[1]:.0f} -> {pv}/{gv:.0f}")
+            elif gv < tp[1] - 0.01: closed.append(f"{p.get('name')} {tp[1] - gv:.0f}")
         mn = V.min(0).astype(np.float64); mx = V.max(0).astype(np.float64); sp = np.maximum(mx - mn, 1e-6)
         q = np.clip(np.round((V - mn) / sp * 65535) - 32768, -32768, 32767).astype("<i2")
         it = 16 if len(V) < 65536 else 32
@@ -490,6 +570,8 @@ def export_version(drone, version, manifest_path, budget, jobs, use_cache):
     with open(fn, "w") as f: json.dump(data, f, separators=(",", ":"))
     log(f"  {drone['key']}_{version}: {len(out_parts)} parts drawn, {len(undrawn)} not drawn, {ntris} tris "
         f"({', '.join(f'{k} {v}' for k, v in hows.items())}), {time.time() - t0:.1f} s")
+    if closed: log(f"    through holes closed at this budget (part, holes): {'; '.join(closed)}")
+    if worse: log(f"    TOPOLOGY: more pieces or tunnels than the source (pieces/genus): {'; '.join(worse)}")
     return man, data, fn
 
 
