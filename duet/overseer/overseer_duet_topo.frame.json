@@ -466,11 +466,11 @@
   "core",
   "core",
   "core",
+  "brace",
   "core",
   "core",
   "core",
-  "core",
-  "core",
+  "brace",
   "head",
   "head",
   "head",
@@ -670,6 +670,30 @@
    "material": "carbon tube",
    "strength_MPa": 1000.0
   },
+  "tube64k": {
+   "E": 120000.0,
+   "G": 46153.84615384615,
+   "A": 15.707963267948966,
+   "I": 51.050880620834135,
+   "J": 102.10176124166827,
+   "g_per_mm": 0.025132741228718346,
+   "d_out": 6.0,
+   "d_in": 4.0,
+   "material": "carbon tube",
+   "strength_MPa": 600.0
+  },
+  "tube64c": {
+   "E": 120000.0,
+   "G": 46153.84615384615,
+   "A": 15.707963267948966,
+   "I": 51.050880620834135,
+   "J": 102.10176124166827,
+   "g_per_mm": 0.025132741228718346,
+   "d_out": 6.0,
+   "d_in": 4.0,
+   "material": "carbon tube",
+   "strength_MPa": 600.0
+  },
   "tube64L": {
    "E": 120000.0,
    "G": 46153.84615384615,
@@ -753,6 +777,30 @@
    "d_in": 1.5,
    "material": "carbon tube",
    "strength_MPa": 1000.0
+  },
+  "tube64kL": {
+   "E": 120000.0,
+   "G": 46153.84615384615,
+   "A": 15.707963267948966,
+   "I": 51.050880620834135,
+   "J": 102.10176124166827,
+   "g_per_mm": 0.025132741228718346,
+   "d_out": 6.0,
+   "d_in": 4.0,
+   "material": "carbon tube",
+   "strength_MPa": 600.0
+  },
+  "tube64cL": {
+   "E": 120000.0,
+   "G": 46153.84615384615,
+   "A": 15.707963267948966,
+   "I": 51.050880620834135,
+   "J": 102.10176124166827,
+   "g_per_mm": 0.025132741228718346,
+   "d_out": 6.0,
+   "d_in": 4.0,
+   "material": "carbon tube",
+   "strength_MPa": 600.0
   }
  },
  "members": [
@@ -2276,29 +2324,6 @@
   },
   {
    "i": 44,
-   "j": 34,
-   "section": "tube64t",
-   "role": "tie",
-   "name": "KF+-CKT+",
-   "socket_i": {
-    "depth_mm": 12.0,
-    "bore_mm": 6.2,
-    "wall_mm": 2.0,
-    "printed_body": "carrier",
-    "material": "pctg",
-    "bearing_MPa": 40.0
-   },
-   "socket_j": {
-    "depth_mm": 12.0,
-    "bore_mm": 6.2,
-    "wall_mm": 2.0,
-    "printed_body": "core",
-    "material": "pctg",
-    "bearing_MPa": 40.0
-   }
-  },
-  {
-   "i": 44,
    "j": 35,
    "section": "tube64t",
    "role": "tie",
@@ -2353,7 +2378,7 @@
     "depth_mm": 27.0,
     "bore_mm": 6.2,
     "wall_mm": 3.0,
-    "printed_body": "carrier",
+    "printed_body": "KB+",
     "material": "pctg",
     "bearing_MPa": 40.0
    },
@@ -2362,29 +2387,6 @@
     "bore_mm": 6.2,
     "wall_mm": 3.0,
     "printed_body": "B3",
-    "material": "pctg",
-    "bearing_MPa": 40.0
-   }
-  },
-  {
-   "i": 48,
-   "j": 40,
-   "section": "tube64t",
-   "role": "tie",
-   "name": "KF--CKT-",
-   "socket_i": {
-    "depth_mm": 12.0,
-    "bore_mm": 6.2,
-    "wall_mm": 2.0,
-    "printed_body": "carrier",
-    "material": "pctg",
-    "bearing_MPa": 40.0
-   },
-   "socket_j": {
-    "depth_mm": 12.0,
-    "bore_mm": 6.2,
-    "wall_mm": 2.0,
-    "printed_body": "core",
     "material": "pctg",
     "bearing_MPa": 40.0
    }
@@ -2445,7 +2447,7 @@
     "depth_mm": 27.0,
     "bore_mm": 6.2,
     "wall_mm": 3.0,
-    "printed_body": "carrier",
+    "printed_body": "KB-",
     "material": "pctg",
     "bearing_MPa": 40.0
    },
@@ -3035,10 +3037,10 @@
   },
   {
    "i": 45,
-   "j": 26,
+   "j": 34,
    "section": "tube64t",
    "role": "tie",
-   "name": "KL+-CA1",
+   "name": "KL+-CKT+",
    "socket_i": {
     "depth_mm": 12.0,
     "bore_mm": 6.2,
@@ -3058,10 +3060,56 @@
   },
   {
    "i": 49,
-   "j": 27,
+   "j": 40,
    "section": "tube64t",
    "role": "tie",
-   "name": "KL--CA2",
+   "name": "KL--CKT-",
+   "socket_i": {
+    "depth_mm": 12.0,
+    "bore_mm": 6.2,
+    "wall_mm": 2.0,
+    "printed_body": "carrier",
+    "material": "pctg",
+    "bearing_MPa": 40.0
+   },
+   "socket_j": {
+    "depth_mm": 12.0,
+    "bore_mm": 6.2,
+    "wall_mm": 2.0,
+    "printed_body": "core",
+    "material": "pctg",
+    "bearing_MPa": 40.0
+   }
+  },
+  {
+   "i": 44,
+   "j": 30,
+   "section": "tube64t",
+   "role": "tie",
+   "name": "KF+-CTR",
+   "socket_i": {
+    "depth_mm": 12.0,
+    "bore_mm": 6.2,
+    "wall_mm": 2.0,
+    "printed_body": "carrier",
+    "material": "pctg",
+    "bearing_MPa": 40.0
+   },
+   "socket_j": {
+    "depth_mm": 12.0,
+    "bore_mm": 6.2,
+    "wall_mm": 2.0,
+    "printed_body": "core",
+    "material": "pctg",
+    "bearing_MPa": 40.0
+   }
+  },
+  {
+   "i": 48,
+   "j": 30,
+   "section": "tube64t",
+   "role": "tie",
+   "name": "KF--CTR",
    "socket_i": {
     "depth_mm": 12.0,
     "bore_mm": 6.2,
@@ -3081,10 +3129,10 @@
   },
   {
    "i": 20,
-   "j": 45,
+   "j": 47,
    "section": "tube64L",
    "role": "tie",
-   "name": "CMB-KL+",
+   "name": "CMB-KB+",
    "socket_i": {
     "depth_mm": 27.0,
     "bore_mm": 6.2,
@@ -3097,17 +3145,17 @@
     "depth_mm": 27.0,
     "bore_mm": 6.2,
     "wall_mm": 3.0,
-    "printed_body": "carrier",
+    "printed_body": "KB+",
     "material": "pctg",
     "bearing_MPa": 40.0
    }
   },
   {
    "i": 20,
-   "j": 49,
+   "j": 51,
    "section": "tube64L",
    "role": "tie",
-   "name": "CMB-KL-",
+   "name": "CMB-KB-",
    "socket_i": {
     "depth_mm": 27.0,
     "bore_mm": 6.2,
@@ -3120,7 +3168,99 @@
     "depth_mm": 27.0,
     "bore_mm": 6.2,
     "wall_mm": 3.0,
-    "printed_body": "carrier",
+    "printed_body": "KB-",
+    "material": "pctg",
+    "bearing_MPa": 40.0
+   }
+  },
+  {
+   "i": 47,
+   "j": 26,
+   "section": "tube64k",
+   "role": "tie",
+   "name": "KB+-CA1",
+   "socket_i": {
+    "depth_mm": 27.0,
+    "bore_mm": 6.2,
+    "wall_mm": 3.0,
+    "printed_body": "KB+",
+    "material": "pctg",
+    "bearing_MPa": 40.0
+   },
+   "socket_j": {
+    "depth_mm": 22.0,
+    "bore_mm": 6.2,
+    "wall_mm": 3.0,
+    "printed_body": "core",
+    "material": "pctg",
+    "bearing_MPa": 40.0
+   }
+  },
+  {
+   "i": 51,
+   "j": 27,
+   "section": "tube64k",
+   "role": "tie",
+   "name": "KB--CA2",
+   "socket_i": {
+    "depth_mm": 27.0,
+    "bore_mm": 6.2,
+    "wall_mm": 3.0,
+    "printed_body": "KB-",
+    "material": "pctg",
+    "bearing_MPa": 40.0
+   },
+   "socket_j": {
+    "depth_mm": 22.0,
+    "bore_mm": 6.2,
+    "wall_mm": 3.0,
+    "printed_body": "core",
+    "material": "pctg",
+    "bearing_MPa": 40.0
+   }
+  },
+  {
+   "i": 47,
+   "j": 36,
+   "section": "tube64k",
+   "role": "tie",
+   "name": "KB+-CKD+",
+   "socket_i": {
+    "depth_mm": 27.0,
+    "bore_mm": 6.2,
+    "wall_mm": 3.0,
+    "printed_body": "KB+",
+    "material": "pctg",
+    "bearing_MPa": 40.0
+   },
+   "socket_j": {
+    "depth_mm": 22.0,
+    "bore_mm": 6.2,
+    "wall_mm": 3.0,
+    "printed_body": "core",
+    "material": "pctg",
+    "bearing_MPa": 40.0
+   }
+  },
+  {
+   "i": 51,
+   "j": 42,
+   "section": "tube64k",
+   "role": "tie",
+   "name": "KB--CKD-",
+   "socket_i": {
+    "depth_mm": 27.0,
+    "bore_mm": 6.2,
+    "wall_mm": 3.0,
+    "printed_body": "KB-",
+    "material": "pctg",
+    "bearing_MPa": 40.0
+   },
+   "socket_j": {
+    "depth_mm": 22.0,
+    "bore_mm": 6.2,
+    "wall_mm": 3.0,
+    "printed_body": "core",
     "material": "pctg",
     "bearing_MPa": 40.0
    }
@@ -3709,16 +3849,16 @@
   },
   {
    "name": "core",
-   "mass_g": 418.23,
+   "mass_g": 440.67,
    "cg": [
-    3.352408961576166,
-    1.4051486024436315,
-    -50.9580704397102
+    -0.41218394717135287,
+    1.3311498400163388,
+    -50.894295050718235
    ],
    "I_gmm2": [
-    321081.0,
-    721591.0,
-    730016.0
+    357849.0,
+    842953.0,
+    870034.0
    ],
    "nodes": [
     25,
@@ -3744,26 +3884,24 @@
   },
   {
    "name": "carrier",
-   "mass_g": 118.46,
+   "mass_g": 94.31,
    "cg": [
-    -136.9133935505656,
-    -0.06743204457200742,
-    -64.90907985817996
+    -134.00168062771712,
+    -0.03309299119923657,
+    -67.33843706923973
    ],
    "I_gmm2": [
-    156994.0,
-    137054.0,
-    220868.0
+    82867.0,
+    126825.0,
+    143316.0
    ],
    "nodes": [
     44,
     45,
     46,
-    47,
     48,
     49,
     50,
-    51,
     68
    ]
   },
@@ -3843,7 +3981,7 @@
   },
   {
    "node": 11,
-   "mass_g": 24.65,
+   "mass_g": 24.36,
    "what": "cage"
   },
   {
@@ -3868,7 +4006,7 @@
   },
   {
    "node": 16,
-   "mass_g": 39.11,
+   "mass_g": 39.08,
    "what": "cage"
   },
   {
@@ -3888,7 +4026,7 @@
   },
   {
    "node": 20,
-   "mass_g": 50.47,
+   "mass_g": 50.15,
    "what": "cage"
   },
   {
@@ -3898,18 +4036,28 @@
   },
   {
    "node": 22,
-   "mass_g": 118.67,
+   "mass_g": 118.59,
    "what": "pod"
   },
   {
    "node": 23,
-   "mass_g": 118.67,
+   "mass_g": 118.59,
    "what": "pod"
   },
   {
    "node": 24,
    "mass_g": 128.88,
    "what": "pod"
+  },
+  {
+   "node": 47,
+   "mass_g": 22.45,
+   "what": "brace"
+  },
+  {
+   "node": 51,
+   "mass_g": 22.45,
+   "what": "brace"
   },
   {
    "node": 56,
@@ -3965,11 +4113,6 @@
    "node": 66,
    "mass_g": 6.9,
    "what": "tip"
-  },
-  {
-   "node": 20,
-   "mass_g": 0.0,
-   "what": "topology swap (topo minus drawn)"
   },
   {
    "node": 21,

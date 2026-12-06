@@ -821,6 +821,26 @@ pass8: pass8 one body (split share 0) but its rating 54.1 / 50.2 / 126 at g100 /
   through `gh_job_verdict.sh` (rate.json, the split check, the gate plain and at erode 1.0 on the print file and its x-mirror,
   verdict.json, as round 8); out `duet/overseer/topo_runs/carrier/pass9_g100` .. `pass9_g160`. GitHub run 47592638206.
 
+**Round 9b, the merged frame** (6 Dec, branch `carrier-sys`): carrier-sys (the C3g lugs, KB+ / KB- their own nodes, the carrier off
+the cage) + arm-tube (the front arm tube, cbc0954af) + the integration branch claude/duet-version-u2vinb (aaa098b93), merged with no
+conflicts; the model files rebuilt (`design.main`), then `topo_swap.py --picks duet/overseer/topo/pass9/picks.json`.
+- Picks: pass8t's, less node CMB. CMB's two 6 x 4 ties now run to KB+ / KB- (16 mm further out in y than KL), so its sockets turn
+  5.9 deg (F) and the pick pass5_g100h12, bored for KL, no longer fits: CMB stays drawn until the node worker re-picks on this frame.
+  Pods 1 and 4 drawn (pass8t), pods 2 / 3 pass5h_g100, plates pass5.
+- Build (M) and frame (F): 2363.4 g drawn, 2367.5 g with the picks; CG pack in 1.04 mm (drawn), 0.7 mm (system_check, the picks);
+  pack out 29.6 (not gated). Core 177.1 mm with both socket sets (CQF+ / CQF- 6.2 for the arm tube, the four 22 mm KB sockets),
+  the largest printed extent, nothing over 180. Landing worst 41.6 cm (B1-CS+, tilt 30 az 135 on XB2), none under 30 (landing.py on
+  the picks: one foot 40.4 cm, flat 0.3 / 0.5 m whole, 1.0 m breaks KB+-CA1 at 865 N, reported). Hits +x 1.374 m/s (NA-S6, the
+  waiver), -x 2.265 (CMB-RB), +-y 2.218. L2 97.7 Hz with the pack held (the head mount's system pass), FC 1218, side cameras 220,
+  rear 308. Cage first 7.9 mm (rear camera), shell 61 rods closed, mirror 0.0 mm.
+- Fit (M): system_check fit 0.0 mm3, topo_swap overlaps none; no clash among the lugs, carrier, core, rear stop, pack, straps, B3,
+  CMB, CML / CMR, the four pods and the tie and arm tubes. Swap: the pack swept 130 down and the receiver + 30 a side box swept 20
+  down hit nothing. Gate (`nox/solid_check.py`, plain / erode 1.0): node KB+ and KB- (node_kb.stl, node_kb_m.stl) and node CMB PASS /
+  PASS; the core PASS / FAIL (its drawn walls at exactly 2.0 mm read thin at erode 1.0, 2059 mm3 at [0, 30.9, -28.2], and three islands of 1 to 2 mm3: the core is redrawn in round 9c); the drawn carrier PASS / FAIL (two 0.71 mm walls, as round 9: it is in its run); topo_swap: 39 print
+  files, 0 fail.
+- Superseded the same day (Spark, 6 Dec: the pack on two rods with a front and a rear stop, no printed carrier): round 9c. The carrier
+  pass9 run 47592638206 had already finished when the cancel came; its results are kept but no longer apply.
+
 #### Round 6a: motor pod 1 and node CMB on their pass5 setups (GitHub run 47512940859, `duet/gh_runs/overseer_topo6a.json`)
 
 Pod 1 at x 1.0, 1.3 and 1.5 on finer grids (h 1.2 and 1.5; pass5's 1.8 left one-cell walls, 1.12 mm). CMB at h 1.5 and 1.2,

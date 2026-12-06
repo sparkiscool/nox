@@ -640,56 +640,55 @@
    "group": "cage nodes",
    "color": "#e8e4da",
    "note": "moment-free socket node (concurrent axes)",
-   "mass_g": 26.39,
+   "mass_g": 26.1,
    "cg": [
-    -261.34,
-    -0.27,
-    22.08
+    -263.28,
+    -0.0,
+    -28.41
    ],
    "stage": 0,
    "solid_check_fx": true,
-   "mesh": "duet/overseer/meshes_topo/CMB_topo.stl",
-   "mesh_drawn": "duet/overseer/meshes/node_cmb.stl",
-   "mass_drawn_g": 26.39,
-   "cg_drawn": [
-    -262.43,
-    0.0,
-    -28.6
+   "mesh": "duet/overseer/meshes/node_cmb.stl"
+  },
+  {
+   "name": "node KB+",
+   "role": "cage",
+   "material": "pctg",
+   "printed": true,
+   "protect": false,
+   "tag": "M",
+   "group": "cage nodes",
+   "color": "#e8e4da",
+   "note": "moment-free socket node (concurrent axes)",
+   "mass_g": 17.45,
+   "cg": [
+    -139.15,
+    54.87,
+    -55.0
    ],
-   "pose_drawn": null,
-   "pose": [
-    [
-     1.0,
-     0.0,
-     0.0,
-     0.0
-    ],
-    [
-     0.0,
-     1.0,
-     0.0,
-     0.0
-    ],
-    [
-     0.0,
-     0.0,
-     1.0,
-     -48.602783203
-    ],
-    [
-     0.0,
-     0.0,
-     0.0,
-     1.0
-    ]
+   "stage": 0,
+   "solid_check_fx": true,
+   "mesh": "duet/overseer/meshes/node_kb.stl"
+  },
+  {
+   "name": "node KB-",
+   "role": "cage",
+   "material": "pctg",
+   "printed": true,
+   "protect": false,
+   "tag": "M",
+   "group": "cage nodes",
+   "color": "#e8e4da",
+   "note": "moment-free socket node (concurrent axes)",
+   "mass_g": 17.45,
+   "cg": [
+    -139.14,
+    -54.87,
+    -55.0
    ],
-   "topo": {
-    "run": "duet/overseer/topo_runs/CMB/pass5_g100h12",
-    "accepted": true,
-    "worst_topo": 0.533,
-    "worst_drawn": 1.674,
-    "twin_of": null
-   }
+   "stage": 0,
+   "solid_check_fx": true,
+   "mesh": "duet/overseer/meshes/node_kb_m.stl"
   },
   {
    "name": "node NA",
@@ -1513,11 +1512,11 @@
    "group": "core",
    "color": "#e8e4da",
    "note": "V2 core round Spark's mounts (elec_layout): floor tray with his \u00d87 Pi posts, the buck bay and the flow clip's two \u00d812 x 6.5 insert bosses; the 3.0 shelf with the stack's stud holes, \u00d87 driver holes and the UBEC bay; a top ring with the arm and roof hubs; front and +y walls (the -y side open for the Pi's side slide); the Pi's plugs out the front wall's window; the pack's front claws and returns and the XT60W-M's sleeve under the floor; 2 outside the props' wash. Drawn: the topology run replaces it",
-   "mass_g": 155.53,
+   "mass_g": 173.91,
    "cg": [
-    2.89,
-    4.01,
-    -45.69
+    -5.14,
+    3.58,
+    -46.19
    ],
    "stage": 0,
    "mesh": "duet/overseer/meshes/core.stl"
@@ -2041,11 +2040,11 @@
    "group": "carrier",
    "color": "#e8e4da",
    "note": "the pack's carrier behind the core: spine plate, two strap bars (each a wall with a foot over the pack's top and side guides) the straps loop round, front claws whose returns stop the pack's front corners, the front tab with the XT60W-M's pocket sleeve (8.7 x 16.1, 7.5 deep, bonded) and its cups' window, its rod hubs. Printed on its side (y down): the plate's bending under the L2's nod, the guides' and walls' bending and the straps' pull all run along the layers",
-   "mass_g": 79.88,
+   "mass_g": 62.42,
    "cg": [
-    -131.73,
-    -0.1,
-    -60.41
+    -126.19,
+    -0.05,
+    -61.76
    ],
    "print_down": [
     0.0,
@@ -2252,12 +2251,12 @@
    "tag": "C",
    "group": "carbon",
    "color": "#222222",
-   "note": "6 pieces, 772 mm",
-   "mass_g": 6.54,
+   "note": "6 pieces, 751 mm",
+   "mass_g": 6.38,
    "cg": [
-    -34.19,
+    -33.56,
     0.0,
-    -78.69
+    -78.9
    ],
    "downwash": false,
    "stage": 0,
@@ -2272,19 +2271,19 @@
    "tag": "C",
    "group": "carbon",
    "color": "#222222",
-   "note": "8 pieces, 894 mm",
-   "mass_g": 22.46,
+   "note": "8 pieces, 888 mm",
+   "mass_g": 22.28,
    "cg": [
-    73.13,
+    74.15,
     -0.0,
-    -58.62
+    -58.87
    ],
    "downwash": false,
    "stage": 0,
    "mesh": "duet/overseer/meshes/carbon_tubes_6_x_4__arm__8.stl"
   },
   {
-   "name": "carbon tubes 6 x 4: tie (16)",
+   "name": "carbon tubes 6 x 4: tie (20)",
    "role": "cage",
    "material": "carbon",
    "printed": false,
@@ -2292,16 +2291,16 @@
    "tag": "C",
    "group": "carbon",
    "color": "#222222",
-   "note": "16 pieces, 1545 mm",
-   "mass_g": 38.82,
+   "note": "20 pieces, 1806 mm",
+   "mass_g": 45.36,
    "cg": [
-    -93.02,
+    -93.32,
     0.0,
-    -64.44
+    -62.21
    ],
    "downwash": false,
    "stage": 0,
-   "mesh": "duet/overseer/meshes/carbon_tubes_6_x_4__tie__16.stl"
+   "mesh": "duet/overseer/meshes/carbon_tubes_6_x_4__tie__20.stl"
   },
   {
    "name": "carbon tubes 6 x 4: boom (12)",
@@ -2333,18 +2332,18 @@
    "group": "carbon",
    "color": null,
    "note": "",
-   "mass_g": 16.48,
+   "mass_g": 17.12,
    "cg": [
-    14.7,
+    10.5,
     0.0,
-    -42.3
+    -42.6
    ],
    "stage": 0,
    "sphere": {
     "center": [
-     14.7,
+     10.5,
      0.0,
-     -42.3
+     -42.6
     ],
     "r": 0.3
    }
@@ -3162,11 +3161,11 @@
    "min_hz": 100
   }
  ],
- "mass_total_g": 2325.2,
+ "mass_total_g": 2367.5,
  "cg": [
-  2.83,
+  1.01,
   0.25,
-  -56.45
+  -56.37
  ],
  "carbon": [
   {
@@ -4236,9 +4235,9 @@
    "b": "T3",
    "ends": [
     [
-     -268.39609150578246,
-     6.392986450392871,
-     -24.630796018191745
+     -268.4102336620237,
+     6.538193811601869,
+     -24.5798373529921
     ],
     [
      -284.1094412407021,
@@ -4246,7 +4245,7 @@
      31.989376651858596
     ]
    ],
-   "cut_mm": 171.7,
+   "cut_mm": 171.6,
    "centre_mm": 193.7,
    "mass_g": 1.46
   },
@@ -4259,9 +4258,9 @@
    "b": "T4",
    "ends": [
     [
-     -268.39609150578246,
-     -6.392986450392875,
-     -24.630796018191745
+     -268.4102336620237,
+     -6.5381938116018725,
+     -24.5798373529921
     ],
     [
      -284.1094412407021,
@@ -4269,7 +4268,7 @@
      31.989376651858596
     ]
    ],
-   "cut_mm": 171.7,
+   "cut_mm": 171.6,
    "centre_mm": 193.7,
    "mass_g": 1.46
   },
@@ -4282,9 +4281,9 @@
    "b": "B3",
    "ends": [
     [
-     -269.01399632662964,
-     -2.0189531629324524e-15,
-     -33.461420321861276
+     -269.01395096800985,
+     -2.0189587177613072e-15,
+     -33.461179473367494
     ],
     [
      -283.9416689256505,
@@ -4402,14 +4401,14 @@
      -47.999835419592884
     ],
     [
-     -59.830493726828806,
-     39.04440098825551,
-     -25.339576704873384
+     -61.85445792639281,
+     41.64059845874726,
+     -26.073528074106797
     ]
    ],
-   "cut_mm": 104.1,
+   "cut_mm": 100.8,
    "centre_mm": 135.6,
-   "mass_g": 2.62
+   "mass_g": 2.53
   },
   {
    "k": 54,
@@ -4448,14 +4447,14 @@
      -54.81444784466574
     ],
     [
-     -53.8227414229895,
-     31.338083189784324,
-     -72.0406736426394
+     -60.12299601583533,
+     39.4196021420088,
+     -70.45302497449755
     ]
    ],
-   "cut_mm": 112.5,
+   "cut_mm": 102.1,
    "centre_mm": 133.9,
-   "mass_g": 0.95
+   "mass_g": 0.87
   },
   {
    "k": 56,
@@ -4471,14 +4470,14 @@
      -47.999835419592884
     ],
     [
-     -59.830493726828806,
-     -39.04440098825551,
-     -25.339576704873384
+     -61.85445792639281,
+     -41.64059845874726,
+     -26.073528074106797
     ]
    ],
-   "cut_mm": 104.1,
+   "cut_mm": 100.8,
    "centre_mm": 135.6,
-   "mass_g": 2.62
+   "mass_g": 2.53
   },
   {
    "k": 57,
@@ -4517,14 +4516,14 @@
      -54.81444784466574
     ],
     [
-     -53.8227414229895,
-     -31.338083189784324,
-     -72.0406736426394
+     -60.12299601583533,
+     -39.4196021420088,
+     -70.45302497449755
     ]
    ],
-   "cut_mm": 112.5,
+   "cut_mm": 102.1,
    "centre_mm": 133.9,
-   "mass_g": 0.95
+   "mass_g": 0.87
   },
   {
    "k": 59,
@@ -4632,14 +4631,14 @@
      30.3
     ],
     [
-     -50.02583041308167,
+     -48.643911702238846,
      0.0,
-     -20.24109441496845
+     -18.659860505446368
     ]
    ],
-   "cut_mm": 67.1,
+   "cut_mm": 65.0,
    "centre_mm": 79.0,
-   "mass_g": 1.69
+   "mass_g": 1.63
   },
   {
    "k": 64,
@@ -4689,29 +4688,6 @@
   },
   {
    "k": 66,
-   "name": "KF+-CKT+",
-   "section": "tube64t",
-   "role": "tie",
-   "a": "KF+",
-   "b": "CKT+",
-   "ends": [
-    [
-     -92.85428880772128,
-     20.957042120249294,
-     -49.35064481801701
-    ],
-    [
-     -54.49422773270739,
-     16.30263632752769,
-     -24.139280107441657
-    ]
-   ],
-   "cut_mm": 46.1,
-   "centre_mm": 59.5,
-   "mass_g": 1.16
-  },
-  {
-   "k": 67,
    "name": "KF+-CKB+",
    "section": "tube64t",
    "role": "tie",
@@ -4719,9 +4695,9 @@
    "b": "CKB+",
    "ends": [
     [
-     -91.76673684883569,
-     20.82508434970706,
-     -58.42683731335441
+     -91.82632094401079,
+     20.832313966917386,
+     -58.40575092982429
     ],
     [
      -54.80980397717792,
@@ -4734,7 +4710,7 @@
    "mass_g": 0.99
   },
   {
-   "k": 68,
+   "k": 67,
    "name": "KM+-CA1",
    "section": "tube64t",
    "role": "tie",
@@ -4747,17 +4723,17 @@
      -52.413756710291544
     ],
     [
-     -55.69066494610716,
-     25.572953978614777,
-     -31.06761505346305
+     -55.48301181781335,
+     25.76577474060189,
+     -30.585563148495275
     ]
    ],
-   "cut_mm": 24.8,
+   "cut_mm": 25.3,
    "centre_mm": 37.7,
-   "mass_g": 0.62
+   "mass_g": 0.64
   },
   {
-   "k": 69,
+   "k": 68,
    "name": "KB+-B3",
    "section": "tube64L",
    "role": "tie",
@@ -4765,9 +4741,9 @@
    "b": "B3",
    "ends": [
     [
-     -142.98390622433402,
-     62.881971745209384,
-     -56.15296663775282
+     -152.8729938210129,
+     58.518637679801266,
+     -60.652654892704945
     ],
     [
      -274.2156709476324,
@@ -4775,35 +4751,12 @@
      -115.8654552398741
     ]
    ],
-   "cut_mm": 155.4,
+   "cut_mm": 143.7,
    "centre_mm": 171.7,
-   "mass_g": 3.9
+   "mass_g": 3.61
   },
   {
-   "k": 70,
-   "name": "KF--CKT-",
-   "section": "tube64t",
-   "role": "tie",
-   "a": "KF-",
-   "b": "CKT-",
-   "ends": [
-    [
-     -92.85428880772128,
-     -20.957042120249294,
-     -49.35064481801701
-    ],
-    [
-     -54.49422773270739,
-     -16.30263632752769,
-     -24.139280107441657
-    ]
-   ],
-   "cut_mm": 46.1,
-   "centre_mm": 59.5,
-   "mass_g": 1.16
-  },
-  {
-   "k": 71,
+   "k": 69,
    "name": "KF--CKB-",
    "section": "tube64t",
    "role": "tie",
@@ -4811,9 +4764,9 @@
    "b": "CKB-",
    "ends": [
     [
-     -91.76673684883569,
-     -20.82508434970706,
-     -58.42683731335441
+     -91.82632094401079,
+     -20.832313966917386,
+     -58.40575092982429
     ],
     [
      -54.80980397717792,
@@ -4826,7 +4779,7 @@
    "mass_g": 0.99
   },
   {
-   "k": 72,
+   "k": 70,
    "name": "KM--CA2",
    "section": "tube64t",
    "role": "tie",
@@ -4839,17 +4792,17 @@
      -52.413756710291544
     ],
     [
-     -55.69066494610716,
-     -25.572953978614777,
-     -31.06761505346305
+     -55.48301181781335,
+     -25.76577474060189,
+     -30.585563148495275
     ]
    ],
-   "cut_mm": 24.8,
+   "cut_mm": 25.3,
    "centre_mm": 37.7,
-   "mass_g": 0.62
+   "mass_g": 0.64
   },
   {
-   "k": 73,
+   "k": 71,
    "name": "KB--B3",
    "section": "tube64L",
    "role": "tie",
@@ -4857,9 +4810,9 @@
    "b": "B3",
    "ends": [
     [
-     -142.98390622433402,
-     -62.881971745209384,
-     -56.15296663775282
+     -152.8729938210129,
+     -58.518637679801266,
+     -60.652654892704945
     ],
     [
      -274.2156709476324,
@@ -4867,12 +4820,12 @@
      -115.8654552398741
     ]
    ],
-   "cut_mm": 155.4,
+   "cut_mm": 143.7,
    "centre_mm": 171.7,
-   "mass_g": 3.9
+   "mass_g": 3.61
   },
   {
-   "k": 74,
+   "k": 72,
    "name": "HU+-RC",
    "section": "tube64t",
    "role": "boom",
@@ -4895,7 +4848,7 @@
    "mass_g": 4.68
   },
   {
-   "k": 75,
+   "k": 73,
    "name": "HL+-B7",
    "section": "tube64tL",
    "role": "boom",
@@ -4918,7 +4871,7 @@
    "mass_g": 1.42
   },
   {
-   "k": 76,
+   "k": 74,
    "name": "HL+-CH+",
    "section": "tube64t",
    "role": "boom",
@@ -4941,7 +4894,7 @@
    "mass_g": 3.11
   },
   {
-   "k": 77,
+   "k": 75,
    "name": "HL+-B0",
    "section": "tube64tL",
    "role": "boom",
@@ -4964,7 +4917,7 @@
    "mass_g": 4.73
   },
   {
-   "k": 78,
+   "k": 76,
    "name": "HU--RC",
    "section": "tube64t",
    "role": "boom",
@@ -4987,7 +4940,7 @@
    "mass_g": 4.68
   },
   {
-   "k": 79,
+   "k": 77,
    "name": "HL--B7",
    "section": "tube64tL",
    "role": "boom",
@@ -5010,7 +4963,7 @@
    "mass_g": 1.42
   },
   {
-   "k": 80,
+   "k": 78,
    "name": "HL--CH-",
    "section": "tube64t",
    "role": "boom",
@@ -5033,7 +4986,7 @@
    "mass_g": 3.11
   },
   {
-   "k": 81,
+   "k": 79,
    "name": "HL--B6",
    "section": "tube64tL",
    "role": "boom",
@@ -5056,7 +5009,7 @@
    "mass_g": 4.73
   },
   {
-   "k": 82,
+   "k": 80,
    "name": "NA-T0",
    "section": "rod3d",
    "role": "cage",
@@ -5079,7 +5032,7 @@
    "mass_g": 1.94
   },
   {
-   "k": 83,
+   "k": 81,
    "name": "NA-T7",
    "section": "rod3d",
    "role": "cage",
@@ -5102,7 +5055,7 @@
    "mass_g": 1.94
   },
   {
-   "k": 84,
+   "k": 82,
    "name": "NA-B7",
    "section": "rod3L",
    "role": "cage",
@@ -5125,7 +5078,7 @@
    "mass_g": 1.36
   },
   {
-   "k": 85,
+   "k": 83,
    "name": "P0-B7",
    "section": "tube64tL",
    "role": "arm",
@@ -5148,7 +5101,7 @@
    "mass_g": 3.4
   },
   {
-   "k": 86,
+   "k": 84,
    "name": "P3-B7",
    "section": "tube64tL",
    "role": "arm",
@@ -5171,7 +5124,7 @@
    "mass_g": 3.4
   },
   {
-   "k": 87,
+   "k": 85,
    "name": "HL+-P0",
    "section": "tube64t",
    "role": "boom",
@@ -5194,7 +5147,7 @@
    "mass_g": 2.39
   },
   {
-   "k": 88,
+   "k": 86,
    "name": "HL--P3",
    "section": "tube64t",
    "role": "boom",
@@ -5217,7 +5170,7 @@
    "mass_g": 2.39
   },
   {
-   "k": 89,
+   "k": 87,
    "name": "NA-S0",
    "section": "rod3d",
    "role": "cage",
@@ -5240,7 +5193,7 @@
    "mass_g": 1.13
   },
   {
-   "k": 90,
+   "k": 88,
    "name": "S0-B0",
    "section": "rod3dL",
    "role": "cage",
@@ -5263,7 +5216,7 @@
    "mass_g": 1.1
   },
   {
-   "k": 91,
+   "k": 89,
    "name": "S0-T0",
    "section": "rod3d",
    "role": "cage",
@@ -5286,7 +5239,7 @@
    "mass_g": 1.15
   },
   {
-   "k": 92,
+   "k": 90,
    "name": "S0-B7",
    "section": "rod3dL",
    "role": "cage",
@@ -5309,7 +5262,7 @@
    "mass_g": 1.13
   },
   {
-   "k": 93,
+   "k": 91,
    "name": "NA-S6",
    "section": "rod3d",
    "role": "cage",
@@ -5332,7 +5285,7 @@
    "mass_g": 1.13
   },
   {
-   "k": 94,
+   "k": 92,
    "name": "S6-B6",
    "section": "rod3dL",
    "role": "cage",
@@ -5355,7 +5308,7 @@
    "mass_g": 1.1
   },
   {
-   "k": 95,
+   "k": 93,
    "name": "S6-T7",
    "section": "rod3d",
    "role": "cage",
@@ -5378,7 +5331,7 @@
    "mass_g": 1.15
   },
   {
-   "k": 96,
+   "k": 94,
    "name": "S6-B7",
    "section": "rod3dL",
    "role": "cage",
@@ -5401,7 +5354,7 @@
    "mass_g": 1.13
   },
   {
-   "k": 97,
+   "k": 95,
    "name": "HL+-CA0",
    "section": "tube64t",
    "role": "boom",
@@ -5424,7 +5377,7 @@
    "mass_g": 2.94
   },
   {
-   "k": 98,
+   "k": 96,
    "name": "HL--CA3",
    "section": "tube64t",
    "role": "boom",
@@ -5447,96 +5400,234 @@
    "mass_g": 2.94
   },
   {
-   "k": 99,
-   "name": "KL+-CA1",
+   "k": 97,
+   "name": "KL+-CKT+",
    "section": "tube64t",
    "role": "tie",
    "a": "KL+",
-   "b": "CA1",
+   "b": "CKT+",
    "ends": [
     [
-     -135.75736588012307,
-     46.99197232020734,
-     -53.275742126670444
+     -137.7836239774278,
+     47.03534163117794,
+     -54.0202688441651
     ],
     [
-     -64.00647041882632,
-     31.57911744440588,
-     -26.911648260167954
+     -54.66637602257221,
+     16.964658368822054,
+     -23.479731155834898
     ]
    ],
-   "cut_mm": 78.0,
-   "centre_mm": 96.1,
-   "mass_g": 1.96
+   "cut_mm": 93.5,
+   "centre_mm": 99.5,
+   "mass_g": 2.35
   },
   {
-   "k": 100,
-   "name": "KL--CA2",
+   "k": 98,
+   "name": "KL--CKT-",
    "section": "tube64t",
    "role": "tie",
    "a": "KL-",
-   "b": "CA2",
+   "b": "CKT-",
    "ends": [
     [
-     -135.75736588012307,
-     -46.99197232020734,
-     -53.275742126670444
+     -137.7836239774278,
+     -47.03534163117794,
+     -54.0202688441651
     ],
     [
-     -64.00647041882632,
-     -31.57911744440588,
-     -26.911648260167954
+     -54.66637602257221,
+     -16.964658368822054,
+     -23.479731155834898
     ]
    ],
-   "cut_mm": 78.0,
-   "centre_mm": 96.1,
-   "mass_g": 1.96
+   "cut_mm": 93.5,
+   "centre_mm": 99.5,
+   "mass_g": 2.35
+  },
+  {
+   "k": 99,
+   "name": "KF+-CTR",
+   "section": "tube64t",
+   "role": "tie",
+   "a": "KF+",
+   "b": "CTR",
+   "ends": [
+    [
+     -93.40162150950252,
+     18.419326050739237,
+     -49.71036802950115
+    ],
+    [
+     -61.83198976631384,
+     4.374191604831231,
+     -28.9618739616825
+    ]
+   ],
+   "cut_mm": 40.3,
+   "centre_mm": 63.1,
+   "mass_g": 1.01
+  },
+  {
+   "k": 100,
+   "name": "KF--CTR",
+   "section": "tube64t",
+   "role": "tie",
+   "a": "KF-",
+   "b": "CTR",
+   "ends": [
+    [
+     -93.40162150950252,
+     -18.419326050739237,
+     -49.71036802950115
+    ],
+    [
+     -61.83198976631384,
+     -4.374191604831231,
+     -28.9618739616825
+    ]
+   ],
+   "cut_mm": 40.3,
+   "centre_mm": 63.1,
+   "mass_g": 1.01
   },
   {
    "k": 101,
-   "name": "CMB-KL+",
+   "name": "CMB-KB+",
    "section": "tube64L",
    "role": "tie",
    "a": "CMB",
-   "b": "KL+",
+   "b": "KB+",
    "ends": [
     [
-     -256.184440372096,
-     4.368974591086691,
-     -29.434339580025323
+     -258.68726301955826,
+     4.5672386945989585,
+     -28.881467732278693
     ],
     [
-     -145.1233563322453,
-     46.23817933346777,
-     -53.96765871396974
+     -153.34262988159958,
+     57.519432243410094,
+     -52.152026687875505
     ]
    ],
-   "cut_mm": 121.2,
-   "centre_mm": 138.9,
-   "mass_g": 3.05
+   "cut_mm": 120.2,
+   "centre_mm": 145.3,
+   "mass_g": 3.02
   },
   {
    "k": 102,
-   "name": "CMB-KL-",
+   "name": "CMB-KB-",
    "section": "tube64L",
    "role": "tie",
    "a": "CMB",
-   "b": "KL-",
+   "b": "KB-",
    "ends": [
     [
-     -256.184440372096,
-     -4.368974591086695,
-     -29.434339580025323
+     -258.68726301955826,
+     -4.567238694598962,
+     -28.881467732278693
     ],
     [
-     -145.1233563322453,
-     -46.23817933346777,
-     -53.96765871396974
+     -153.34262988159958,
+     -57.519432243410094,
+     -52.152026687875505
     ]
    ],
-   "cut_mm": 121.2,
-   "centre_mm": 138.9,
-   "mass_g": 3.05
+   "cut_mm": 120.2,
+   "centre_mm": 145.3,
+   "mass_g": 3.02
+  },
+  {
+   "k": 103,
+   "name": "KB+-CA1",
+   "section": "tube64k",
+   "role": "tie",
+   "a": "KB+",
+   "b": "CA1",
+   "ends": [
+    [
+     -125.70076282331493,
+     58.16367098717945,
+     -49.58055163095235
+    ],
+    [
+     -66.44939211840963,
+     34.71767918761263,
+     -27.809273531354584
+    ]
+   ],
+   "cut_mm": 67.3,
+   "centre_mm": 100.5,
+   "mass_g": 1.69
+  },
+  {
+   "k": 104,
+   "name": "KB--CA2",
+   "section": "tube64k",
+   "role": "tie",
+   "a": "KB-",
+   "b": "CA2",
+   "ends": [
+    [
+     -125.70076282331493,
+     -58.16367098717945,
+     -49.58055163095235
+    ],
+    [
+     -66.44939211840963,
+     -34.71767918761263,
+     -27.809273531354584
+    ]
+   ],
+   "cut_mm": 67.3,
+   "centre_mm": 100.5,
+   "mass_g": 1.69
+  },
+  {
+   "k": 105,
+   "name": "KB+-CKD+",
+   "section": "tube64k",
+   "role": "tie",
+   "a": "KB+",
+   "b": "CKD+",
+   "ends": [
+    [
+     -125.12090833934029,
+     57.93422037170052,
+     -58.03288981414974
+    ],
+    [
+     -64.22633916669488,
+     33.838008714916015,
+     -70.08099564254199
+    ]
+   ],
+   "cut_mm": 66.6,
+   "centre_mm": 96.7,
+   "mass_g": 1.67
+  },
+  {
+   "k": 106,
+   "name": "KB--CKD-",
+   "section": "tube64k",
+   "role": "tie",
+   "a": "KB-",
+   "b": "CKD-",
+   "ends": [
+    [
+     -125.12090833934029,
+     -57.93422037170052,
+     -58.03288981414974
+    ],
+    [
+     -64.22633916669488,
+     -33.838008714916015,
+     -70.08099564254199
+    ]
+   ],
+   "cut_mm": 66.6,
+   "centre_mm": 96.7,
+   "mass_g": 1.67
   }
  ],
  "tips": {
@@ -5905,8 +5996,8 @@
     ],
     "moves": {
      "48": 8.42,
-     "69": 13.36,
-     "73": 13.36
+     "68": 13.36,
+     "71": 13.36
     },
     "move_max": 1.5,
     "z_f_now": 6.0,
@@ -6288,12 +6379,12 @@
     "moves": {
      "38": 11.65,
      "39": 11.65,
-     "75": 11.7,
-     "79": 11.7,
-     "85": 13.45,
-     "86": 13.45,
-     "92": 10.14,
-     "96": 10.14
+     "73": 11.7,
+     "77": 11.7,
+     "83": 13.45,
+     "84": 13.45,
+     "90": 10.14,
+     "94": 10.14
     },
     "move_max": 2.0,
     "z_f_now": 10.25,
@@ -6325,8 +6416,8 @@
   },
   "B3": {
    "48": 8.42,
-   "69": 13.36,
-   "73": 13.36
+   "68": 13.36,
+   "71": 13.36
   },
   "B4": {
    "30": 11.1,
@@ -6343,12 +6434,12 @@
   "B7": {
    "38": 11.65,
    "39": 11.65,
-   "75": 11.7,
-   "79": 11.7,
-   "85": 13.45,
-   "86": 13.45,
-   "92": 10.14,
-   "96": 10.14
+   "73": 11.7,
+   "77": 11.7,
+   "83": 13.45,
+   "84": 13.45,
+   "90": 10.14,
+   "94": 10.14
   }
  },
  "shielded": {
@@ -8811,8 +8902,8 @@
    "lip": 0.3,
    "back": 0.5
   },
-  "sockets": 206,
-  "horizontal": 163,
+  "sockets": 214,
+  "horizontal": 171,
   "vents_blind": [
    "node S0: NA-S0 at S0",
    "node S6: NA-S6 at S6"
@@ -8823,7 +8914,7 @@
   "stock_mm": 300.0,
   "kerf_mm": 1.0,
   "n_pieces": 56,
-  "total_mm": 12873.2,
+  "total_mm": 12852.2,
   "stock_needed": 36,
   "over_stock": [
    {
@@ -9054,18 +9145,26 @@
      [
       "B0-B1",
       193.9
+     ],
+     [
+      "P1-CKD+",
+      102.1
      ]
     ],
-    "left": 105.1
+    "left": 2.0
    },
    {
     "pieces": [
      [
       "B5-B6",
       193.9
+     ],
+     [
+      "P2-CKD-",
+      102.1
      ]
     ],
-    "left": 105.1
+    "left": 2.0
    },
    {
     "pieces": [
@@ -9089,27 +9188,19 @@
     "pieces": [
      [
       "CMB-T3",
-      171.7
-     ],
-     [
-      "P1-CKD+",
-      112.5
+      171.6
      ]
     ],
-    "left": 13.8
+    "left": 127.4
    },
    {
     "pieces": [
      [
       "CMB-T4",
-      171.7
-     ],
-     [
-      "P2-CKD-",
-      112.5
+      171.6
      ]
     ],
-    "left": 13.8
+    "left": 127.4
    },
    {
     "pieces": [
@@ -9280,8 +9371,8 @@
   "note": "3.0 x 1.5 x 300 pultruded tube (listing); cut = socket bottom to socket bottom (both socket depths in); kerf 1.0 E; the members over 300 need splitting at a node (listed, not changed in this pass)"
  },
  "self_checks": {
-  "cg_pack_in_mm": 2.84,
-  "cg_pack_out_mm": 32.49,
+  "cg_pack_in_mm": 1.04,
+  "cg_pack_out_mm": 29.56,
   "rod_clearance_min_mm": 12.22,
   "cage_first_hull_margin_mm": {
    "mm": 0.3,
@@ -9327,7 +9418,7 @@
   },
   "printed_over_180": {},
   "printed_largest_extent_mm": [
-   164.0,
+   177.1,
    "core"
   ]
  },
@@ -9641,6 +9732,20 @@
     "strength_MPa": 1000.0,
     "depth_mm": 20.0,
     "wall": 2.0
+   },
+   "tube64k": {
+    "od": 6.0,
+    "id_": 4.0,
+    "strength_MPa": 600.0,
+    "depth_mm": 27.0,
+    "wall": 3.0
+   },
+   "tube64c": {
+    "od": 6.0,
+    "id_": 4.0,
+    "strength_MPa": 600.0,
+    "depth_mm": 22.0,
+    "wall": 3.0
    }
   },
   "EXTRA_TIES": [],
@@ -9823,26 +9928,62 @@
    ],
    [
     "KL+",
+    "CKT+",
+    "tube64t",
+    "tie"
+   ],
+   [
+    "KL-",
+    "CKT-",
+    "tube64t",
+    "tie"
+   ],
+   [
+    "KF+",
+    "CTR",
+    "tube64t",
+    "tie"
+   ],
+   [
+    "KF-",
+    "CTR",
+    "tube64t",
+    "tie"
+   ],
+   [
+    "CMB",
+    "KB+",
+    "tube64",
+    "tie"
+   ],
+   [
+    "CMB",
+    "KB-",
+    "tube64",
+    "tie"
+   ],
+   [
+    "KB+",
     "CA1",
-    "tube64t",
+    "tube64k",
     "tie"
    ],
    [
-    "KL-",
+    "KB-",
     "CA2",
-    "tube64t",
+    "tube64k",
     "tie"
    ],
    [
-    "CMB",
-    "KL+",
-    "tube64",
+    "KB+",
+    "CKD+",
+    "tube64k",
     "tie"
    ],
    [
-    "CMB",
-    "KL-",
-    "tube64",
+    "KB-",
+    "CKD-",
+    "tube64k",
     "tie"
    ]
   ],
@@ -9863,15 +10004,22 @@
    "KL+-KR+",
    "KL--KR-",
    "CMB-KR+",
-   "CMB-KR-"
+   "CMB-KR-",
+   "KF+-CKT+",
+   "KF--CKT-"
   ],
   "KR_SEP": true,
   "KL_DX": -41.0,
+  "KB_SEP": true,
   "SOCK_AT": {
    "S0:NA": "rod3L",
    "S0:B0": "rod3L",
    "S6:NA": "rod3L",
-   "S6:B6": "rod3L"
+   "S6:B6": "rod3L",
+   "CA1:KB+": "tube64c",
+   "CA2:KB-": "tube64c",
+   "CKD+:KB+": "tube64c",
+   "CKD-:KB-": "tube64c"
   },
   "NODE_MAT": {
    "T0": "pctg_cf",
@@ -9894,20 +10042,10 @@
    "into": "M2.5 heat-set insert in a \u00d83.2 x 6 blind hole (his camera mount)"
   }
  },
- "mass_total_g_drawn": 2321.0,
+ "mass_total_g_drawn": 2363.4,
  "topo_swap": {
-  "pass_": "duet/overseer/topo/pass8t/picks.json",
+  "pass_": "duet/overseer/topo/pass9/picks.json",
   "swapped": [
-   {
-    "part": "node CMB",
-    "mass_drawn_g": 26.39,
-    "mass_topo_g": 26.39,
-    "delta_g": 0.0,
-    "run": "duet/overseer/topo_runs/CMB/pass5_g100h12",
-    "accepted": true,
-    "worst_topo": 0.533,
-    "worst_drawn": 1.674
-   },
    {
     "part": "motor plate 1",
     "mass_drawn_g": 4.19,
@@ -9982,6 +10120,9 @@
    "node RC",
    "node RB",
    "node CML",
+   "node CMB",
+   "node KB+",
+   "node KB-",
    "node NA",
    "node S0",
    "node S6",

@@ -1,19 +1,9 @@
 {
  "assembly": "duet/overseer/overseer_duet_topo.assembly.json",
  "frame": "duet/overseer/overseer_duet_topo.frame.json",
- "mass_total_g": 2325.2,
- "mass_total_g_drawn": 2321.0,
+ "mass_total_g": 2367.5,
+ "mass_total_g_drawn": 2363.4,
  "swapped": [
-  {
-   "part": "node CMB",
-   "mass_drawn_g": 26.39,
-   "mass_topo_g": 26.39,
-   "delta_g": 0.0,
-   "run": "duet/overseer/topo_runs/CMB/pass5_g100h12",
-   "accepted": true,
-   "worst_topo": 0.533,
-   "worst_drawn": 1.674
-  },
   {
    "part": "motor plate 1",
    "mass_drawn_g": 4.19,
@@ -88,6 +78,9 @@
   "node RC",
   "node RB",
   "node CML",
+  "node CMB",
+  "node KB+",
+  "node KB-",
   "node NA",
   "node S0",
   "node S6",
@@ -97,48 +90,42 @@
   "pack carrier",
   "pack rear stop"
  ],
- "overlaps": [
-  {
-   "part": "node CMB",
-   "other": "carbon tubes 6 x 4: tie (16)",
-   "mm3": 3.17
-  }
- ],
+ "overlaps": [],
  "tests": [
   {
    "cmd": "duet/tests/landing.py duet/overseer/overseer_duet_topo.frame.json duet/overseer/overseer_duet_topo.assembly.json --out duet/results/overseer_duet_topo_landing.json",
    "rc": 0,
    "tail": [
-    "   104.3 cm  one foot 30 moment_j: B3-B4  | one foot XB4 tilt 30 ['XB1', 'XB6']",
-    "    41.1 cm  one foot 30 moment_j: B5-CS-  | one foot XB5 tilt 30 ['XB0', 'XB2']",
-    "    59.0 cm  one foot 30 moment_i: CMB-RB  | one foot XB6 tilt 30 ['XB0', 'XB3']",
-    "    53.7 cm  one foot 30 spring capacity: velcro pack: up the two strap bars' feet, sideways  | one foot XB7 tilt 30 ['XB6', 'XB3']",
-    "  flat drop 0.3 m: {'decel_g': 61.7, 'foot_N': 254.1, 'foot_travel_mm': 4.8, 'member_N': 530.5, 'member': 'B7-B0', 'broken': False}",
-    "  flat drop 0.5 m: {'decel_g': 69.8, 'foot_N': 289.8, 'foot_travel_mm': 9.81, 'member_N': 668.7, 'member': 'B7-B0', 'broken': False}",
-    "  flat drop 1.0 m: {'decel_g': 103.1, 'foot_N': 602.2, 'foot_travel_mm': 10.67, 'member_N': 876.2, 'member': 'KM--CA2', 'broken': True}",
-    "  flat drop 1.5 m: {'decel_g': 140.6, 'foot_N': 1030.5, 'foot_travel_mm': 10.95, 'member_N': 1369.2, 'member': 'KM--CA2', 'broken': True}",
-    "/usr/local/lib/python3.13/dist-packages/trimesh/triangles.py:550: RuntimeWarning: divide by zero encountered in divide",
-    "  inverse_denominator = 1.0 / (dot00 * dot11 - dot01 * dot01)",
-    "/usr/local/lib/python3.13/dist-packages/trimesh/triangles.py:555: RuntimeWarning: invalid value encountered in subtract",
-    "  barycentric[:, 0] = 1 - barycentric[:, 1] - barycentric[:, 2]"
+    "    51.7 cm  one foot 30 moment_i: CMB-RB  | one foot XB0 tilt 30 ['XB3', 'XB6']",
+    "    40.4 cm  one foot 30 moment_j: B1-CS+  | one foot XB1 tilt 30 ['XB4', 'XB6']",
+    "   100.9 cm  one foot 30 moment_i: B2-B3  | one foot XB2 tilt 30 ['XB0', 'XB5']",
+    "    54.8 cm  one foot 30 spring capacity: velcro pack: up the two strap bars' feet, sideways  | one foot XB3 tilt 30 ['XB0', 'XB6']",
+    "   102.0 cm  one foot 30 moment_j: B3-B4  | one foot XB4 tilt 30 ['XB1', 'XB6']",
+    "    40.5 cm  one foot 30 moment_j: B5-CS-  | one foot XB5 tilt 30 ['XB0', 'XB2']",
+    "    73.9 cm  one foot 30 moment_i: P2-B4  | one foot XB6 tilt 30 ['XB0', 'XB3']",
+    "    54.0 cm  one foot 30 moment_i: CMB-RB  | one foot XB7 tilt 30 ['XB0', 'XB3']",
+    "  flat drop 0.3 m: {'decel_g': 54.5, 'foot_N': 225.6, 'foot_travel_mm': 4.36, 'member_N': 472.0, 'member': 'B7-B0', 'broken': False}",
+    "  flat drop 0.5 m: {'decel_g': 64.4, 'foot_N': 256.1, 'foot_travel_mm': 7.5, 'member_N': 600.5, 'member': 'B7-B0', 'broken': False}",
+    "  flat drop 1.0 m: {'decel_g': 82.0, 'foot_N': 381.9, 'foot_travel_mm': 10.52, 'member_N': 864.5, 'member': 'KB+-CA1', 'broken': True}",
+    "  flat drop 1.5 m: {'decel_g': 110.0, 'foot_N': 701.5, 'foot_travel_mm': 10.73, 'member_N': 1350.9, 'member': 'KB+-CA1', 'broken': True}"
    ]
   },
   {
    "cmd": "duet/overseer/topo_check.py duet/overseer/overseer_duet_topo.frame.json duet/overseer/overseer_duet_topo.assembly.json duet/results/overseer_duet_topo.json",
    "rc": 0,
    "tail": [
-    "T4 body_decel_g_max_at_3mps pack 483.7",
-    "T5 first_elastic_hz 58.1",
-    "T5 pod_first_mode_min_hz 50.4",
+    "T4 peak_node_force_N_at_3mps 9461.1",
+    "T4 body_decel_g_max_at_3mps head 487.4",
+    "T4 body_decel_g_max_at_3mps core 487.4",
+    "T4 body_decel_g_max_at_3mps carrier 487.4",
+    "T4 body_decel_g_max_at_3mps pack 487.4",
+    "T5 first_elastic_hz 56.3",
+    "T5 pod_first_mode_min_hz 47.8",
     "T5 pod_thrust_defl_max_mm_per_N 0.003",
-    "T5 sensor_first_mode_min_hz 103.9",
-    "T5 modes_in_1P_band 1",
-    "t6: System: overseer_duet, cage first 7.9 mm (E) at -X (camera rear), shell 61 rods closed, h/w 0.24, fit 0.0 mm\u00b3 (E), bbox 76.6 L (E), extents 669 x 598 x 191 mm (E), mass 2325 g (E), CG 2.5 mm off thrust axis (E) [+2.4, +0.2, -56.4], 31.9 mm without swap parts (reported, L exception)",
-    "solid: 37 files, 0 fail []",
-    "/usr/local/lib/python3.13/dist-packages/trimesh/triangles.py:550: RuntimeWarning: divide by zero encountered in divide",
-    "  inverse_denominator = 1.0 / (dot00 * dot11 - dot01 * dot01)",
-    "/usr/local/lib/python3.13/dist-packages/trimesh/triangles.py:555: RuntimeWarning: invalid value encountered in subtract",
-    "  barycentric[:, 0] = 1 - barycentric[:, 1] - barycentric[:, 2]"
+    "T5 sensor_first_mode_min_hz 97.7",
+    "T5 modes_in_1P_band 2",
+    "t6: System: overseer_duet, cage first 7.9 mm (E) at -X (camera rear), shell 61 rods closed, h/w 0.24, fit 0.0 mm\u00b3 (E), bbox 76.6 L (E), extents 669 x 598 x 191 mm (E), mass 2368 g (E), CG 0.7 mm off thrust axis (E) [+0.6, +0.2, -56.4], 29.0 mm without swap parts (reported, L exception)",
+    "solid: 39 files, 0 fail []"
    ]
   }
  ]
