@@ -222,11 +222,14 @@ def sockets(D, nodes, orig, down):
     for n in nodes:
         c = np.asarray(D.nodes[n]["p"], float)
         for k, m in enumerate(D.members):
-            if n not in (m["a"], m["b"]) or (k, n) not in D.stops or SECTIONS[m["section"]].get("printed"):
+            # this end's own socket (design.py SOCK_AT -> sec_at), else the member's: nodes12 (5 Dec) found S0's setups cut 9 mm bores
+            # where the drawn S0 has 22.5 (S0:NA, S0:B0), so the room could fill the rod's bore past 9 mm
+            sec = (m.get("sec_at") or {}).get(n, m["section"])
+            if n not in (m["a"], m["b"]) or (k, n) not in D.stops or SECTIONS[sec].get("printed"):
                 continue
             other = m["b"] if m["a"] == n else m["a"]
             u = np.asarray(D.nodes[other]["p"], float) - c; u /= np.linalg.norm(u)
-            raw.append((n, other, m["name"], c, u, D.stops[(k, n)], SECTIONS[m["section"]]))
+            raw.append((n, other, m["name"], c, u, D.stops[(k, n)], SECTIONS[sec]))
     out = []
     for n, other, mname, c, u, rs, S in raw:
         R0, w, L = S["bore"] / 2, S["wall"], S["depth"]

@@ -90,6 +90,16 @@ def _fix(R, tok):
         R["DROP"] = tuple(R["DROP"]) + tuple(f"RC-{t}" for t in T)
         R["ADD"] = tuple(R["ADD"]) + tuple(("RC", f"R{i}", "rod3", "cage") for i in range(8)) + \
             tuple((f"R{i}", T[i], "rod3", "cage") for i in range(8)) + tuple((f"R{i}", f"R{(i + 1) % 8}", "rod3", "cage") for i in range(8))
+    elif tok.startswith("s_") and tok.count("_") == 3:   # one socket (and its twin): s_<node>_<other>_<d | dL | m | L> -> that node's
+        nd, ot, k = tok.split("_")[1:]                    # socket on <other>'s rod 9 / 13.5 / 15 / 22.5 deep (SOCK_AT "<node>:<other>")
+        sec = {"d": "rod3d", "dL": "rod3dL", "m": "rod3", "L": "rod3L"}[k]
+        keys = {f"{nd}:{ot}": sec}
+        if TWIN.get(nd, nd) != nd or TWIN.get(ot, ot) != ot:
+            keys[f"{TWIN.get(nd, nd)}:{TWIN.get(ot, ot)}"] = sec
+        R["SOCK_AT"] = dict(R.get("SOCK_AT", {}), **keys)
+    elif tok.startswith("cf_") and tok.count("_") == 1:  # one node (and its twin) in PCTG-CF (nodes12: NA, S0 / S6)
+        nd = tok[3:]
+        R["NODE_MAT"] = dict(R.get("NODE_MAT", {}), **{nd: "pctg_cf"}, **({TWIN[nd]: "pctg_cf"} if TWIN.get(nd) else {}))
     elif tok.startswith("U_") and tok.count("_") == 2:   # that rod and its mirror a 6 x 4 tube (tube64t; nodes5, RC's spokes)
         a, b = tok.split("_")[1:]
         ma, mb = TWIN.get(a, a), TWIN.get(b, b)
