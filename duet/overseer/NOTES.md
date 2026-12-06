@@ -1237,6 +1237,77 @@ T3 worst 14.48 (14.53), T4 1.28 m/s, T5 sensor 101.6 Hz, cage first 8.4 mm, CG 0
 files (`duet/results/overseer_duet_topo.json`, `overseer_duet_topo_landing.json`). Print files with pictures:
 `duet/overseer/print/` (previews/_sheet.png).
 
+## Rod assembly check (6 Dec)
+
+Spark (relayed): "just like the core and battery how they could not be possibly assembled with the current rod layout i want you to check all the other rods that they are possible to assemble".
+
+Run: `python3 -m duet.overseer.rod_assembly` (about 3 min; any frame and assembly as arguments). Writes `duet/overseer/rod_assembly.json` and the page `duet/overseer/assembly_order/index.html` (inline SVG: the frame by rod status, one panel per glue-up with step numbers and move arrows, problem rods red). Frame: the merged frame (front arm tube + KB lugs, a83cfc184; same members and sockets as the branch tip c7876f2d7).
+
+Method:
+- Sockets from the frame (depth, bore, C), checked on each part's mesh by rays (wall run, floor, clear bore, M): all match.
+- Carbon is cut floor to floor, so a rod can never go in between two sockets that are already fixed. Each part joins in one straight move: a rod is glued into the part placed first and the next part slides onto all its rods at once. A rod seats if the move is within atan(allowance / (depth - 0.6)) of its axis. Allowance (E): half the bore play, the tilt in both bores, and the elastic S-bend between two ends (capped at half the carbon's strength over E and 15 N of hand force). A rod can instead be glued into the moving part first and ride in with it (the shallower socket decides).
+- Order: forward and backward beam searches, single-part moves, then annealing (3 seeds, fixed). It minimises rods that cannot seat, then rods that must bend. The run is deterministic.
+- Epoxy (J-B Weld Original, E): 20 min working time and 1.5 min a joint, so 13 joints a mix. A move that bends a rod needs that rod's first joint set (4 to 6 h), which forces a wait.
+- Access (M): each part's slide path, a fingertip push, each rod's path, a swab at each mouth, and every screw with `screws.py` on this order's stages. The FC studs from below are added as their own probe.
+
+Result:
+- 107 rods on 33 parts: 23 go in clean, 39 go in with a small elastic bend, **45 cannot go in**.
+  - 16 of the 45 are in the core / battery area, which is being redesigned: carrier to core 7, pods to core 4, KB lugs to core 2, RC-CTF, HL+-CH+, HL--CH-.
+  - 29 of the 45 are outside it.
+- 6 x 4 tubes barely bend, so 25 of the 40 tubes are problems, against 20 of the 67 3 mm rods.
+- Why: in a closed triangulated cage, the last node of each triangle meets rods from two or three fixed directions. One move cannot slide onto them all.
+- Every problem rod has a fix that passes the geometry check. The JSON gives each rod's why and every fix that passes.
+
+| Problem rods (outside the redesign area) | Fix (first that passes) | Owner |
+|---|---|---|
+| HL+-B7, HL--B7, HL+-B0, HL--B6, HL+-P0, HL--P3 | through-sockets at HL+ / HL- | head mount |
+| P0-B7, P3-B7, P3-B6, P0-B0 | through-socket at B7 / B6 / B0 | node B7, B6, B0 |
+| KB+-B3, KB--B3, CMB-KB- | through-socket at KB+ and B3; open-side slot at KB- (28 past the floor) | node KB+, B3, KB- |
+| B2-B3, B3-B4, B7-B0 | through-socket at B2 / B4 / B0 | node B2, B4, B0 |
+| B2-T3, T2-T3, T4-B4, T4-T5, B0-T1, S0-B0, S0-B7, B6-T7, T6-T7, T6-B6, T0-T1, T0-B0, NA-S6 | through-socket at one end (B2, T2, T4, T4, B0, B0, S0, B6, T6, T6, T0, T0, NA) | those nodes |
+
+Fixes in more detail:
+- A **through-socket** carries the bore on out of the part's back. The rod is fed in from behind along its axis and across into the other socket, and a depth mark sets it. It is checked for two things: the bore clears the part's other bores by 1.0 of wall (C), and the rod's whole length clears the parts and rods behind it (M).
+- An **open-side socket** with a printed cap, or an **open-side slot** run on past the floor, is the alternative where it fits.
+- Merging a short rod into a print shows only under 60 mm.
+- Where several through-sockets land on one node, their channels cross at the node centre. On a concurrent-axis node every axis meets there, but it is empty once the rods are home. The affected nodes are B0 (4), HL+ and HL- (3 each), and B7, B6, B2, T0, T4 and T6 (2 each). Each node's owner re-checks its strength with the channels in.
+
+Build order (20 glue-ups, 6 waits to set; a step spans two glue-ups where its joints spill over):
+
+| Glue-up | Steps |
+|---|---|
+| 1 | 1 core (first, on the bench), 2 KB- |
+| 2 | 3 KB+, 4 pod 3, 5 CMB |
+| 3 | 6 RB, 7 B1 |
+| 4 | 8 T4, 9 pod 1, 10 B5 |
+| 5, 6 | 11 T3, 12 CMR, 13 CML, 14 pack carrier |
+| 7, 8 (wait first) | 15 RC, 16 B3, 17 B6, 18 S6 |
+| 10 (wait first) | 19 B7, 20 pod 4, 21 pod 2 |
+| 12 to 14 (wait first) | 22 B2, 23 B0, 24 head mount |
+| 15, 16 (wait first) | 25 T2, 26 B4, 27 NA |
+| 17, 18 (wait first) | 28 T5, 29 T1, 30 S0, 31 T7 |
+| 19, 20 (wait first) | 32 T6, 33 T0 |
+
+Each problem rod's fix goes in at the step where its second part is in. Glue-ups 9 and 11 finish steps 18 and 21.
+
+Access (M):
+- Every slide path, finger push, rod path and swab is clear, except one: the pack carrier's slide (step 14) hits node KB+ (8 mm3 at 7.5 mm). The carrier is dropped (Spark 6 Dec).
+
+Electronics (screws M, `screws.py` probe on this order):
+- Stages 2 to 12 go in after the frame (glue-up 20 set) and the domes. Every screw passes there: cameras 12 of 12, L2 4 of 4, motor plates and motors 32 of 32, flow 2 of 2. Both side slides (the Pi 5, the power board and FC) pass.
+- Pi 5 (stage 1), after the frame: 3 of 4 screws pass. On Pi M2.5 x 5 1, the head meets the Pi 5 + Active Cooler model itself. `screws.py`'s own run says the same, so it is a model or seat issue, not an order issue.
+- **FC stack on the current core: no order works (confirms Spark's find).**
+  - The M3 x 30 stud heads sit under the shelf (z -43.5, M), with the Pi's cooler 15 below (z -58.9). Once the Pi is in, no driver gets to them.
+  - Fitting the stack before the Pi takes the path from Pi screws 1 and 2 (the power board keep-out sits over their holes).
+  - The fix on `core-bench` (7d39f3c6b: FC on 4 Ruthex bosses, M3 x 20 from above) is not on the frame branch yet. Re-run when it lands.
+
+Pending:
+- The battery's two carbon rods and their printed front and rear stops (round 9c). They are not in this frame. Re-run when they land; the carrier and rear-stop rows go then.
+- The FC fix (above).
+- The core / battery area's 16 problem rods are left to that redesign. The run marks them dashed on the page.
+
+Assumptions (E): bore play counted at half, 0.5 of the carbon's strength, 15 N hand force, 20 min working time, 1.5 min a joint, a 60 deg cap on any rod's cone, and a 10 mm swab and 16 mm fingertip. All are in the JSON.
+
 ## V1's electronics models on V2's mounts (Spark 5 Dec 04:11Z)
 
 Spark: "make sure that the electronics match the v1 overseer like I want the details on the electronics to be the same the pi

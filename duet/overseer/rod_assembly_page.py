@@ -159,7 +159,7 @@ def write(res, model, plan, path):
       f"Allowances E (assumptions at the end), sockets C and M, access M.</p>")
     a('<div class="kpis">')
     for k, v in (("rods", S["rods"]), ("go in clean", S["clean"]), ("go in with a bend", S["bend"]), ("can't go in", S["problems"]),
-                 ("glue-ups", S["glueups"])):
+                 ("glue-ups (epoxy mixes)", S["glueups"]), ("waits to set", S["set_waits"])):
         cls = ' class="bad"' if k == "can't go in" and v else ""
         a(f'<div class="kpi"><b{cls}>{v}</b>{_esc(k)}</div>')
     a("</div>")
@@ -188,11 +188,18 @@ def write(res, model, plan, path):
     a('<div class="grid">')
     seq = res["order"]
     for g in res["glueups"]:
+        if g["kind"] == "bench":
+            a('<div class="card"><h3>Glue-up ' + str(g["glueup"]) + f' <span class="muted">on the bench, {g["joints"]} joints</span></h3>'
+              "<p>Glue each rod into its part first and let it cure: the part later slides in with the rod and the rod bends to "
+              "reach its other socket.</p><p>" + "".join(f'<span class="tag">{_esc(b["rod"])} into {_esc(_short(b["into"]))}</span>'
+                                                         for b in g["bench"]) + "</p></div>")
+            continue
         before = set(seq[: g["steps"][0] - 1])
         focus = set(g["parts"])
         moves = {res["steps"][k - 1]["part"]: res["steps"][k - 1]["move"] for k in g["steps"]}
         a('<div class="card"><h3>Glue-up ' + str(g["glueup"]) + f' <span class="muted">steps {g["steps"][0]} to {g["steps"][-1]}, '
-          f'{g["joints"]} joints</span></h3>')
+          f'{g["joints"]} joints</span></h3>'
+          + (f'<p class="bad">Wait first: {_esc(g["why"])}.</p>' if g["wait_to_set_first"] else ""))
         a(svg_frame(res, model, w=420, h=280, focus=focus, before=before, moves=moves, title=f"glue-up {g['glueup']}"))
         a("</div>")
     a("</div>")
@@ -220,20 +227,29 @@ def write(res, model, plan, path):
       "move (a problem rod).</p>")
 
     # electronics
-    a("<h2>Electronics and screws</h2>")
-    a(f'<p>{_esc(S["screws"])} screws pass at their stage in this order. Frame steps 1 to {len(seq)}, bumper domes at step '
-      f'{res["domes_step"]}, then the assembly\'s electronics stages.</p>')
-    bad = [r for r in res["screws"] if not r["result"].startswith("pass")]
-    if bad:
-        a('<div class="tbl"><table><tr><th>Screw</th><th>Into</th><th>Blocked by</th><th>Earliest fix in this order</th></tr>')
-        for r in bad:
-            blk = {**r.get("head_blocked_by", {}), **r.get("tool_blocked_by", {})}
-            when = (f'goes in before step {r["latest_step"] + 1}' if r.get("latest_step") else "no tool path at any step")
-            a(f'<tr><td class="bad">{_esc(r["name"])}</td><td>{_esc(r["into"])}</td><td>{_esc(", ".join(blk) or "final head room")}</td>'
-              f"<td>{_esc(when)}</td></tr>")
-        a("</table></div>")
-    for sl in res["slides"]:
-        a(f'<p>{_esc(sl["name"])}: {_esc(sl["result"])}</p>')
+    a("<h2>Electronics: where each goes in</h2>")
+    a(f'<p class="muted">Frame steps 1 to {len(seq)}, bumper domes at step {res["domes_step"]}, then the assembly\'s electronics stages in '
+      f'their order. Every screw is probed with screws.py on this order (head room and a driver path, M); one that fails is tried at every '
+      f'earlier stage to find the latest it passes. {_esc(S["screws"])} screws pass at their own stage.</p>')
+    a('<div class="tbl"><table><tr><th>Stage</th><th>Goes in</th><th>Screws</th></tr>')
+    for e in res["electronics"]:
+        notes = []
+        for x in e["screws_early"]:
+            notes.append(f'{_esc(x["name"])}: {_esc(x["goes_in"])}')
+        for x in e["screws_no_tool_path"]:
+            notes.append(f'<span class="bad">{_esc(x)}: no tool path at any stage</span>')
+        for x in e["screws_blocked_by_own_item"]:
+            notes.append(f'<span class="bad">{_esc(x)}: head meets its own item\'s model</span>')
+        for c in e.get("then_fail", []):
+            notes.append(f'<span class="bad">{_esc(c["name"])} loses its path ({_esc(", ".join(c["blocked_by"]))})</span>')
+        for x in e["slides"]:
+            notes.append(f'{_esc(x["name"])}: {_esc(x["result"])}')
+        cls = ' class="bad"' if e.get("deadlock") or e["screws_no_tool_path"] else ""
+        a(f'<tr><td>{e["stage"]}. {_esc(e["what"])}</td><td{cls}>{_esc(e["goes_in"])}</td><td>{_esc(e["screws"])}'
+          + ("<br>" + "<br>".join(notes) if notes else "") + "</td></tr>")
+    a("</table></div>")
+    if res.get("pending"):
+        a("<h2>Pending</h2><ul>" + "".join(f"<li>{_esc(x)}</li>" for x in res["pending"]) + "</ul>")
 
     a("<h2>Assumptions (E)</h2><ul>")
     A = res["assumptions"]
@@ -242,7 +258,8 @@ def write(res, model, plan, path):
     a(f'<li>Play: {A["clear_frac"]:.0%} of the nominal radial clearance (3.2 on 3.0, 6.2 on 6.0), the rod tilting in both bores.</li>')
     a(f'<li>Lead-in {A["chamfer"]} mm (C). J-B Weld Original: {A["pot_min"]:g} min working, {A["joint_min"]:g} min a joint, so at most '
       f'{S["joints_per_glueup_cap"]} joints a glue-up; sets 4 to 6 h before the next.</li>')
-    a("<li>A move that bends a rod needs that rod's other joint cured, so the glue-ups break there.</li></ul>")
+    a("<li>A move that bends a rod needs that rod's first joint cured, so the glue-ups break there (a rod that rides in with its part "
+      "is glued into it on the bench first).</li></ul>")
     a("</main></body></html>")
     open(path, "w").write("".join(parts_html))
     return path

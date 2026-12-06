@@ -9,10 +9,13 @@ build as a sequence of straight moves on the built frame and assembly (any build
      strain 6 d r / S^2, force 12 E I d / S^3) capped by a safe strain (half the frame's carbon strength over E) and a hand force;
   3. the order: parts (nodes, pods, core, head, carrier, stops) join one at a time by one straight move m. A rod is glued into the
      part that comes first (a cantilever, slid in along its own axis) and the part that comes second slides onto every such rod at
-     once: rod i seats only if the angle between m and its axis is within atan(allow_i / (depth_i - lead-in)). A beam search over
-     the orders minimises the rods that cannot seat (problem rods), then the rods that must bend; each part's m is the direction
-     inside the most of its rods' cones (then refined minimax). A rod with both ends in one rigid part, or one that no order seats,
-     is a problem rod with a proposed fix (through-socket, open-side socket and cap, printed in, split, layout);
+     once: rod i seats only if the angle between m and its axis is within atan(allow_i / (depth_i - lead-in)) (or rides in, glued
+     into the moving part first, where that socket is the shallower one). Forward and backward beam searches, single-part moves and
+     annealing (three fixed seeds; deterministic) minimise the rods that cannot seat (problem rods), then the rods that must bend;
+     each part's m is the direction inside the most of its rods' cones (then refined minimax). A rod with both ends in one rigid
+     part, or one that no order seats, is a problem rod with its proposed fixes checked on the geometry (a through-socket: the bore
+     out of the part's back clear of its other bores and the rod's whole feed length clear behind it; an open-side socket and cap;
+     an open-side slot run on past the floor; printed in; split or layout);
   4. epoxy (J-B Weld Original): a part move that bends a rod needs that rod's other joint cured, so the glue-ups break there; a
      glue-up holds at most pot_min / joint_min joints (E);
   5. access (M, the meshes in pose): each part's sweep along m against what is in place (parts, finished rods), a fingertip behind
@@ -23,7 +26,7 @@ Writes a JSON and an HTML page with inline SVG pictures (the order by glue-up, p
 Run (repo root):
   python3 -m duet.overseer.rod_assembly [--frame duet/overseer/overseer_duet.frame.json]
       [--assembly duet/overseer/overseer_duet.assembly.json] [--out duet/overseer/rod_assembly.json]
-      [--html duet/overseer/assembly_order/index.html] [--redesign core,pack carrier,pack rear stop] [--beam 40]
+      [--html duet/overseer/assembly_order/index.html] [--redesign core,pack carrier,pack rear stop] [--beam 40] [--anneal 40000]
 Tags: C (frame / CAD), M (meshes), E (assumptions below), F (frame model).
 """
 import json, os, sys, math, argparse, time
@@ -54,6 +57,9 @@ ASSUME = dict(
     eps_mm3=0.05,       # a hit smaller than this is noise (mm3)
 )
 REDESIGN = ("core", "pack carrier", "pack rear stop")   # Spark 6 Dec: the core / battery area is being redesigned (another worker)
+PENDING = ("the battery's two carbon rods and their printed front and rear stops (Spark 6 Dec: the pack carrier and rear stop are "
+           "dropped, the pack straps to two rods; round 9c) are not in this frame yet; re-run when they land",
+           "the FC stack mount (core-bench worker): the stack's M3 studs come up through the shelf from below; re-run when the fix lands")
 
 
 def unit(v):
@@ -303,28 +309,32 @@ def step_eval(model, P, placed, cache):
     if key in cache:
         return cache[key]
     if not eng:
-        res = dict(part=P, eng=[], m=None, seat=[], fail=[], bend=[], ratio={})
+        res = dict(part=P, eng=[], m=None, seat=[], fail=[], bend=[], ratio={}, rides={})
     else:
         U = [rods[i]["ends"][k]["u"] for i, k in eng]
-        AL = [rods[i]["ends"][k]["alpha"] for i, k in eng]
+        # the rod goes in by the shallower socket: either it waits in the part in place and this part's socket slides onto it,
+        # or it is glued into this part first (on the bench) and rides in with it into the other part's socket
+        AL = [max(rods[i]["ends"][k]["alpha"], rods[i]["ends"][1 - k]["alpha"]) for i, k in eng]
         m, sub, R = best_move(U, AL)
-        seat, fail, bend, ratio = [], [], [], {}
+        seat, fail, bend, ratio, rides = [], [], [], {}, {}
         for (i, k), ok, rr in zip(eng, sub, R):
             e = rods[i]["ends"][k]
             th = math.acos(float(np.clip(np.dot(m, e["u"]), -1, 1)))
             ratio[i] = round(float(rr), 3)
+            o = rods[i]["ends"][1 - k]
             if ok:
                 seat.append(i)
-                if th > e["alpha_play"] + 1e-9:
+                if th > max(e["alpha_play"], o["alpha_play"]) + 1e-9:
                     bend.append(i)
+                rides[i] = o["alpha"] > e["alpha"]       # glued into the moving part first, rides in with it
             else:
                 fail.append(i)
-        res = dict(part=P, eng=eng, m=m, seat=seat, fail=fail, bend=bend, ratio=ratio)
+        res = dict(part=P, eng=eng, m=m, seat=seat, fail=fail, bend=bend, ratio=ratio, rides=rides)
     cache[key] = res
     return res
 
 
-def search(model, beam=40, log=print):
+def search(model, beam=40, anneal_iters=40000, log=print):
     parts, by_part = graph(model)
     rods = model["rods"]
     same = [i for i, r in enumerate(rods) if r["ends"][0]["part"] == r["ends"][1]["part"]]
@@ -340,7 +350,7 @@ def search(model, beam=40, log=print):
         nxt = {}
         for s in states:
             front = set().union(*(neigh[q] for q in s["placed"])) - s["placed"]
-            for P in front:
+            for P in sorted(front):
                 ev = step_eval(model, P, s["placed"], cache)
                 if not ev["eng"]:
                     continue
@@ -353,37 +363,191 @@ def search(model, beam=40, log=print):
                     nxt[pl] = cand
         if not nxt:
             break
-        states = sorted(nxt.values(), key=lambda s: (s["cost"], s["nb"], s["rs"]))[:beam]
-    best = states[0]
-    log(f"  order: {len(best['seq'])} parts, {best['cost']} rods unseatable by any part's move, {best['nb']} seated with a bend "
-        f"(beam {beam}, {len(cache)} moves evaluated)")
+        states = sorted(nxt.values(), key=lambda s: (s["cost"], s["nb"], s["rs"], s["seq"]))[:beam]
+    fwd = states[0]
+    rev = search_back(model, parts, neigh, cache, beam)
+    best = min([fwd, rev], key=lambda s: (s["cost"], s["nb"], s["rs"]))
+    how = "forward" if best is fwd else "backward (disassembly)"
+    c0 = best["cost"]
+    best = improve(model, best["seq"], neigh, cache)
+    c1 = best["cost"]
+    k_ = lambda s: (s["cost"], s["nb"], round(s["rs"], 6))
+    runs = [improve(model, anneal(model, best, neigh, cache, iters=anneal_iters, seed=sd)["seq"], neigh, cache)
+            for sd in (1, 2, 3)] if anneal_iters else []
+    best = min([best] + runs, key=k_)
+    how += f", then single-part moves ({c0} to {c1}) and annealing, three seeds ({c1} to {best['cost']})"
+    best["how"] = how
+    log(f"  order ({best['how']}): {len(best['seq'])} parts, {best['cost']} rods unseatable by any part's move, {best['nb']} seated "
+        f"with a bend (beam {beam}; forward {fwd['cost']}, backward {rev['cost']}; {len(cache)} moves evaluated)")
     best["same_part"] = same
     return best
 
 
+def evaluate(model, seq, neigh, cache):
+    placed = frozenset(); steps = []; c = nb = 0; rs = 0.0
+    for k, P in enumerate(seq):
+        if k and not (neigh[P] & placed):
+            return None
+        ev = step_eval(model, P, placed, cache)
+        steps.append(ev); c += len(ev["fail"]); nb += len(ev["bend"])
+        rs += max(ev["ratio"][i] for i in ev["seat"]) if ev["seat"] else 0.0
+        placed = placed | {P}
+    return dict(seq=list(seq), placed=placed, cost=c, nb=nb, rs=rs, steps=steps)
+
+
+def improve(model, seq, neigh, cache, rounds=6):
+    """local search on the order: take one part out and put it back anywhere else while that lowers (problems, bends, ratios)"""
+    best = evaluate(model, seq, neigh, cache)
+    key = lambda s: (s["cost"], s["nb"], round(s["rs"], 6))
+    for _ in range(rounds):
+        moved = False
+        for i in range(len(seq)):
+            for j in range(len(seq)):
+                if i == j:
+                    continue
+                s2 = best["seq"][:i] + best["seq"][i + 1:]
+                s2 = s2[:j] + [best["seq"][i]] + s2[j:]
+                ev = evaluate(model, s2, neigh, cache)
+                if ev is not None and key(ev) < key(best):
+                    best = ev; moved = True
+        if not moved:
+            break
+    return best
+
+
+def anneal(model, start, neigh, cache, iters=20000, seed=1, T0=3.0):
+    """simulated annealing on the order (one part moved anywhere per try; problems + 0.02 x bends; fixed seed, so it re-runs the same)"""
+    import random
+    rnd = random.Random(seed)
+    key = lambda s: s["cost"] + 0.02 * s["nb"] + 1e-4 * s["rs"]
+    cur = best = start
+    n = len(start["seq"])
+    for it in range(iters):
+        T = T0 * (1 - it / iters) + 0.05
+        seq = list(cur["seq"])
+        i, j = rnd.randrange(n), rnd.randrange(n)
+        if i == j:
+            continue
+        seq.insert(j, seq.pop(i))
+        ev = evaluate(model, seq, neigh, cache)
+        if ev is None:
+            continue
+        d = key(ev) - key(cur)
+        if d <= 0 or rnd.random() < math.exp(-d / T):
+            cur = ev
+            if key(cur) < key(best):
+                best = cur
+    return best
+
+
+def _connected(nodes, neigh):
+    nodes = set(nodes)
+    if not nodes:
+        return True
+    seen = set(); st = [next(iter(nodes))]
+    while st:
+        q = st.pop()
+        if q in seen:
+            continue
+        seen.add(q); st.extend((neigh[q] & nodes) - seen)
+    return seen == nodes
+
+
+def search_back(model, parts, neigh, cache, beam):
+    """the same search taken apart from the finished frame: the part that goes in last is the one whose rods to all the rest fit
+    one move best (the tightest steps decided first)"""
+    full = frozenset(parts)
+    states = [dict(rem=full, back=[], cost=0, nb=0, rs=0.0)]
+    for _ in range(len(parts) - 1):
+        nxt = {}
+        for s in states:
+            for P in sorted(s["rem"]):
+                rest = s["rem"] - {P}
+                if not (neigh[P] & rest) or not _connected(rest, neigh):
+                    continue
+                ev = step_eval(model, P, rest, cache)
+                c = s["cost"] + len(ev["fail"]); nb = s["nb"] + len(ev["bend"])
+                rs = s["rs"] + (max(ev["ratio"][i] for i in ev["seat"]) if ev["seat"] else 0.0)
+                o = nxt.get(rest)
+                if o is None or (c, nb, rs) < (o["cost"], o["nb"], o["rs"]):
+                    nxt[rest] = dict(rem=rest, back=s["back"] + [ev], cost=c, nb=nb, rs=rs)
+        states = sorted(nxt.values(), key=lambda s: (s["cost"], s["nb"], s["rs"], sorted(s["rem"])))[:beam]
+    s = states[0]
+    first = sorted(s["rem"])[0]
+    steps = [step_eval(model, first, frozenset(), cache)] + s["back"][::-1]
+    return dict(seq=[ev["part"] for ev in steps], placed=full, cost=s["cost"], nb=s["nb"], rs=s["rs"], steps=steps)
+
+
 # ------------------------------------------------------------------------------------------------------------ glue-ups
 def glueups(model, plan):
-    """steps into glue-ups: a move that bends a rod needs its other joint cured (an earlier glue-up); a glue-up holds at most
-    pot_min / joint_min joints (E)"""
-    rods = model["rods"]
+    """steps into glue-ups (one epoxy mix each). Each rod's two joints:
+      waits: glued into the part placed first at that part's step (a cantilever), its other end when the next part slides on;
+      rides: its socket in the moving part is the shallower one, so it is glued into the moving part first and rides in with it
+             (both joints at that step; one that bends is glued into its part on the bench first, a bench glue-up, and sets);
+      problem rods: both joints at their fix, when the second of their parts is in.
+    A move that bends a waiting rod needs that rod's first joint set: its part's glue-up must be an earlier one and the build waits
+    (4 to 6 h) before this one. A glue-up holds at most pot_min / joint_min joints (E); a step's joints in its moving part (the ones
+    wet as it slides on) stay in one glue-up, its new cantilevers may spill into the next"""
+    rods = model["rods"]; seq = plan["seq"]
     cap = int(ASSUME["pot_min"] // ASSUME["joint_min"])
-    gl = []; cur = dict(steps=[], joints=0, pre=[])
-    batch_of = {}                         # part -> glue-up index
+    step_of = {p: k for k, p in enumerate(seq)}
     problems = set(plan["problem_rods"])
+    kind = {}; bench = []
+    for si, ev in enumerate(plan["steps"]):
+        for i in ev["seat"]:
+            if ev["rides"].get(i):
+                kind[i] = "ride_bench" if i in ev["bend"] else "ride"
+                if i in ev["bend"]:
+                    bench.append((i, ev["part"]))
+            else:
+                kind[i] = "wait"
+    per = []                                     # (joints wet at the slide, joints that may spill)
     for si, ev in enumerate(plan["steps"]):
         P = ev["part"]
-        need_cured = [i for i in ev["bend"]]
-        first_parts = {rods[i]["ends"][1 - k]["part"] for i, k in ev["eng"] if i in need_cured}
-        j_here = len(ev["seat"]) * 2 + sum(2 for i in problems if P in (rods[i]["ends"][0]["part"], rods[i]["ends"][1]["part"])
-                                           and all(e["part"] in plan["seq"][:si + 1] for e in rods[i]["ends"]))
-        brk = any(batch_of.get(q) == len(gl) for q in first_parts) or (cur["joints"] + j_here > cap and cur["steps"])
-        if brk:
-            gl.append(cur); cur = dict(steps=[], joints=0, pre=[])
-        cur["steps"].append(si); cur["joints"] += j_here
-        batch_of[P] = len(gl)
+        wet = 0; spill = 0
+        for i in ev["seat"]:
+            wet += {"wait": 1, "ride": 2, "ride_bench": 1}[kind[i]]
+        for i, r in enumerate(rods):
+            ks = [e["part"] for e in r["ends"]]
+            if i in problems:
+                if max(step_of[q] for q in ks) == si:
+                    spill += 2
+            elif kind.get(i) == "wait" and P in ks and min(step_of[q] for q in ks) == si:
+                spill += 1                       # its cantilever into this part, for a later part
+        per.append((wet, spill))
+    gl = []; cur = dict(kind="frame", steps=[], joints=0, bench=[], wait=False, why="the first frame mix")
+    batch_of = {}
+    set_before = 0                               # glue-ups before this index have set (the last wait)
+    for si, ev in enumerate(plan["steps"]):
+        P = ev["part"]; wet, spill = per[si]
+        first_parts = {rods[i]["ends"][1 - k]["part"] for i, k in ev["eng"] if i in ev["bend"] and kind.get(i) == "wait"}
+        cure = any(batch_of.get(q, -1) >= set_before for q in first_parts)
+        pot = cur["joints"] + wet > cap and cur["steps"]
+        if cure or pot:
+            if cure:
+                set_before = len(gl) + 1
+            gl.append(cur)
+            cur = dict(kind="frame", steps=[], joints=0, bench=[], wait=bool(cure),
+                       why=("let the earlier glue-ups set (4 to 6 h): this glue-up bends rods held by them" if cure
+                            else "a new mix: the last one's working time is used up"))
+        cur["steps"].append(si); cur["joints"] += wet
+        while spill:
+            room = max(cap - cur["joints"], 0)
+            take = min(room, spill)
+            cur["joints"] += take; spill -= take
+            if spill:
+                gl.append(cur)
+                cur = dict(kind="frame", steps=[si], joints=0, bench=[], wait=False,
+                           why="a new mix for the rest of the step's joints (cantilevers, problem-rod fixes)")
+        batch_of[P] = len(gl)                    # where its last joints (its cantilevers) are
     if cur["steps"]:
         gl.append(cur)
-    return gl, cap
+    bgl = []
+    for k in range(0, len(bench), cap):
+        bgl.append(dict(kind="bench", steps=[], joints=len(bench[k:k + cap]), bench=bench[k:k + cap], wait=False,
+                        why="on the bench, before the frame: these rods ride in with their part and bend, so their first joint sets first"))
+    plan["rod_kind"] = kind
+    return bgl + gl, cap
 
 
 # ------------------------------------------------------------------------------------------------------------ access
@@ -407,7 +571,8 @@ def access(model, plan, log=print):
         row = dict(step=si + 1, part=Pn)
         if ev["m"] is not None:
             m = np.asarray(ev["m"])
-            T = max(rods[i]["ends"][k]["d"] / max(float(np.dot(m, rods[i]["ends"][k]["u"])), 0.2) for i, k in ev["eng"]) + 2.0
+            sk = [(i, k) for i, k in ev["eng"] if i in ev["seat"]] or ev["eng"]        # the travel that seats its rods (fixes go in later)
+            T = max(rods[i]["ends"][k]["d"] / max(float(np.dot(m, rods[i]["ends"][k]["u"])), 0.2) for i, k in sk) + 2.0
             first = None; blk = {}
             for s_ in np.arange(ASSUME["sweep_step"], T + 1e-6, ASSUME["sweep_step"]):
                 mm = part["m"].translate(tuple(float(c) for c in (-m * s_)))
@@ -426,7 +591,7 @@ def access(model, plan, log=print):
                     d = math.cos(a_) * (-m) + math.sin(a_) * (math.cos(b_) * e1 + math.sin(b_) * e2)
                     p0 = c0 + (-m) * (back + 1.0)
                     reg = cyl_mf(p0, p0 + d * ASSUME["hand_L"], ASSUME["hand_d"] / 2)
-                    if not hits(reg, obst_parts + obst_rods + [rodm[i] for i in eng]):
+                    if not hits(reg, obst_parts + obst_rods + [rodm[i] for i in ev["seat"]]):
                         ok = deg; break
                 if ok is not None:
                     break
@@ -479,13 +644,16 @@ def stud_probes(A, core):
         if "nut on the stack's stud" not in s.get("into", ""):
             continue
         p = np.asarray(s["seat"], float)
-        loc, _, _ = core["t"].ray.intersects_location([p], [[0.0, 0.0, -1.0]])
-        if not len(loc):
+        zs = []
+        for a_ in np.radians(np.arange(0, 360, 45)):              # rays beside the stud's clearance hole, under its head
+            q = p + 2.4 * np.array([math.cos(a_), math.sin(a_), 0.0])
+            loc, _, _ = core["t"].ray.intersects_location([q + [0, 0, 0.5]], [[0.0, 0.0, -1.0]])
+            z = np.sort(loc[:, 2])[::-1] if len(loc) else []
+            if len(z) >= 2:
+                zs.append(float(z[1]))                           # the shelf's top, then its underside
+        if not zs:
             continue
-        z = np.sort(loc[:, 2])[::-1]
-        if len(z) < 2:
-            continue
-        zb = float(z[1])                                         # the shelf's top, then its underside
+        zb = float(np.median(zs))
         out.append(dict(s, name=s["name"].replace("nylon nut", "stud head"), seat=[float(p[0]), float(p[1]), zb], out=[0.0, 0.0, -1.0],
                         washer_d=0.0, washer_t=0.0, head_d=5.5, head_h=3.0, clamps=[], into="M3 x 30 stud up through the shelf (its head under it)",
                         note="added by rod_assembly.py: the stud's head and driver from below (the assembly lists only the nut)"))
@@ -531,7 +699,12 @@ def screw_check(model, plan, log=print):
         s0["stage"] = DOMES if s["stage"] == 0 else DOMES + s["stage"]
         res = SC.probe_screw(s0, probe_parts)
         res["at"] = s0["stage"]
-        if not res["result"].startswith("pass") and not s.get("bench"):
+        stage_of = {q["name"]: q["stage"] for q in probe_parts}
+        blk = set(res.get("head_blocked_by", {})) | set(res.get("tool_blocked_by", {}))
+        own = sorted(b for b in blk if stage_of.get(b, 0) >= s0["stage"])
+        if own:
+            res["own_stage_blocked"] = own                       # its own item (or one of its stage): an earlier step cannot help
+        if not res["result"].startswith("pass") and not s.get("bench") and not own:
             host = None
             seat = np.asarray(s["seat"], float)
             dmin = 1e9
@@ -541,7 +714,7 @@ def screw_check(model, plan, log=print):
                     dmin, host = d, p
             lo = step_of.get(host, 1)
             found = None
-            for k in range(nF, lo - 1, -1):
+            for k in range(s0["stage"] - 1, lo - 1, -1):         # earlier electronics stages, the domes, then the frame steps
                 r1 = SC.probe_screw(dict(s0, stage=k), probe_parts)
                 if r1["head_room"] == "pass" and r1["tool_path"] == "pass" or r1["result"].startswith("pass"):
                     found = k; break
@@ -552,43 +725,138 @@ def screw_check(model, plan, log=print):
     for sl in A.get("slides", []):
         s0 = dict(sl, stage=DOMES + sl["stage"])
         slides.append(SC.probe_slide(s0, probe_parts))
+    model["probe_parts"] = probe_parts
     return rows, slides, DOMES
 
 
+def when_words(k, nF, DOMES, names, gl_of):
+    """a screw that passes with stages <= k in goes in before stage k + 1"""
+    if k is None:
+        return None
+    if k + 1 <= nF:
+        return f"in the frame build: after step {k}, before step {k + 1} (glue-up {gl_of[k + 1]})"
+    if k + 1 == DOMES:
+        return "after the frame, before the bumper domes"
+    return f"before electronics stage {k + 1 - DOMES} ({names[k + 1 - DOMES]})"
+
+
+def electronics(model, plan, gl, sc, sl, DOMES):
+    """where each electronics stage goes in relative to the frame's glue-ups: after the frame (cured) when every screw and slide of
+    the stage passes there; earlier when a screw passes only before a later part is in (a frame step or an earlier electronics
+    stage; for a stage that must jump ahead of another, the jumped stage's screws are probed again with it in place); flagged when
+    a screw has no tool path at any stage"""
+    A = model["A"]; names = A.get("stages", []); nF = len(plan["seq"])
+    gl_of = {}
+    for j, g in enumerate(gl):
+        for k in g["steps"]:
+            gl_of.setdefault(k + 1, j + 1)
+    last_gl = len(gl)
+    PP = model.get("probe_parts", [])
+    screws_all = {r["name"]: r for r in sc}
+    src = {s["name"]: s for s in A.get("screws", [])}
+    out = []
+    for st in range(1, len(names)):
+        items = [q["name"] for q in model["parts"] if q.get("stage") == st]
+        S = [r for r in sc if r["at"] == DOMES + st]
+        L = [x for x in sl if x.get("stage") == DOMES + st]
+        bad = [r for r in S if not r["result"].startswith("pass")]
+        early = [r["latest_step"] for r in bad if r.get("latest_step")]
+        own = [r["name"] for r in bad if r.get("own_stage_blocked")]
+        nopath = [r["name"] for r in bad if not r.get("latest_step") and not r.get("own_stage_blocked")]
+        row = dict(stage=st, what=names[st], items=items,
+                   screws=f"{len(S) - len(bad)} of {len(S)} pass after the frame",
+                   screws_early=[dict(name=r["name"], latest=r["latest_step"],
+                                      goes_in=when_words(r["latest_step"], nF, DOMES, names, gl_of)) for r in bad if r.get("latest_step")],
+                   screws_no_tool_path=nopath, screws_blocked_by_own_item=own,
+                   blocked_by=sorted({b for r in bad for b in list(r.get("head_blocked_by", {})) + list(r.get("tool_blocked_by", {}))}),
+                   slides=[dict(name=x["name"], result=x["result"], way_in=x.get("way_in")) for x in L])
+        if early:
+            k = min(early)
+            row["goes_in"] = when_words(k, nF, DOMES, names, gl_of)
+            if k + 1 > DOMES:                                      # jumps ahead of electronics stages k + 1 - DOMES .. st - 1
+                jumped = list(range(k + 1 - DOMES, st))
+                pp = [dict(q, stage=(k + 0.5 if q.get("stage") == DOMES + st else q["stage"])) for q in PP]
+                clash = []
+                for r in sc:
+                    js = r["at"] - DOMES
+                    if js in jumped:
+                        s0 = dict(src.get(r["name"], {}), stage=r["at"]) if r["name"] in src else None
+                        if s0 is None:
+                            continue
+                        r2 = SC.probe_screw(s0, pp)
+                        if not r2["result"].startswith("pass"):
+                            clash.append(dict(name=r["name"], stage=js, blocked_by=sorted(set(r2["tool_blocked_by"]) | set(r2["head_blocked_by"]))))
+                row["jumps_ahead_of"] = [names[j] for j in jumped]
+                row["then_fail"] = clash
+                if clash:
+                    row["goes_in"] += (f"; but with it in, {len(clash)} screws of the stage it jumps lose their path "
+                                       f"({', '.join(sorted({c['name'] for c in clash}))}): no order works, the mount needs a fix")
+                    row["deadlock"] = True
+        elif nopath or own:
+            row["goes_in"] = f"after the frame (glue-up {last_gl} cured); some screws have no path (see the list)"
+        else:
+            row["goes_in"] = f"after the frame (glue-up {last_gl} cured) and the domes"
+        out.append(row)
+    return out
+
+
 # ------------------------------------------------------------------------------------------------------------ fixes
-def through_ok(model, i, k):
-    """a through-socket at end k of rod i: the bore carried on through the part (C: no other bore of the part within 1.0 of wall of
-    its line for the other end's depth + 1), the rod's tail behind the part clear of every other part and rod (M)"""
-    rods = model["rods"]; r = rods[i]; e = r["ends"][k]; o = r["ends"][1 - k]
-    ext = o["d"] + 1.0
+def _bore_clear(model, i, k, ext):
+    """the bore of end k of rod i carried ext past its floor: clear of the part's other bores by 1.0 of wall (C)"""
+    rods = model["rods"]; e = rods[i]["ends"][k]
     p0, p1 = e["F"], e["F"] - e["u"] * ext
     rr = e["bore"] / 2
+    ts = np.linspace(0, 1, 25)
+    A_ = p0[None, :] + ts[:, None] * (p1 - p0)[None, :]
     for j, q in enumerate(rods):
         for kk, f in enumerate(q["ends"]):
             if f["part"] != e["part"] or (j == i and kk == k):
                 continue
-            # closest distance between the extension segment and the other bore's segment
-            a0, a1 = p0, p1; b0, b1 = f["F"], f["mouth"]
-            ts = np.linspace(0, 1, 25)
-            A_ = a0[None, :] + ts[:, None] * (a1 - a0)[None, :]
-            B_ = b0[None, :] + ts[:, None] * (b1 - b0)[None, :]
+            B_ = f["F"][None, :] + ts[:, None] * (f["mouth"] - f["F"])[None, :]
             dmin = float(np.min(np.linalg.norm(A_[:, None, :] - B_[None, :, :], axis=2)))
             if dmin < rr + f["bore"] / 2 + 1.0:
                 return False, f"meets the {q['name']} bore (wall {dmin - rr - f['bore'] / 2:.1f})"
-    reg = cyl_mf(p0, p1, r["d_out"] / 2)
+    return True, ""
+
+
+def _present(model, plan, i):
+    """parts and finished rods in place when rod i's second part is in (its fix goes in then)"""
+    rods = model["rods"]; seq = plan["seq"]
+    st = max(seq.index(e["part"]) for e in rods[i]["ends"])
+    parts = set(seq[:st + 1])
+    done = [j for j, r in enumerate(rods) if j != i and all(e["part"] in parts for e in r["ends"])]
+    return parts, done
+
+
+def through_ok(model, plan, i, k):
+    """a through-socket at end k of rod i: the bore runs on through the part and out of its back; the rod is fed in from behind
+    along its own axis, through the part and across the gap into the other end's socket. Needs: the bore through the part clear of
+    its other bores (1.0 of wall, C), and the rod's whole length clear behind the part's back face (parts and rods in place then, M)"""
+    rods = model["rods"]; r = rods[i]; e = r["ends"][k]
+    t = model["P"][e["part"]]["t"]
+    loc, _, _ = t.ray.intersects_location([e["F"] - e["u"] * 0.2], [-e["u"]])
+    back = float(max(np.dot(loc - e["F"], -e["u"]))) + 0.5 if len(loc) else 0.5
+    ok, why = _bore_clear(model, i, k, back)
+    if not ok:
+        return False, why
+    p0 = e["F"] - e["u"] * back
+    reg = cyl_mf(p0, p0 - e["u"] * (r["L"] + 5.0), r["d_out"] / 2 + 1.0)
+    parts, done = _present(model, plan, i)
     P = model["P"]
-    obst = [q for q in model["parts"] if q["name"] != e["part"] and q.get("group") != "carbon" and not q["name"].startswith("carbon")
-            and q["stage"] == 0]
+    obst = [P[q] for q in parts if q != e["part"]] + [dict(name="rod " + rods[j]["name"], m=rod_mf(rods[j])) for j in done]
+    for q in obst:
+        if "lo" not in q:
+            q["lo"], q["hi"] = bbox(q["m"])
     h = hits(reg, obst)
     if h:
-        return False, "tail hits " + ", ".join(h)
-    return True, f"bore through {e['part']} {ext:.1f} past the floor"
+        return False, "the feed line behind it hits " + ", ".join(sorted(h)[:3])
+    return True, f"bore {back:.0f} through {e['part']}, the rod fed {r['L']:.0f} from behind"
 
 
 def open_side_ok(model, i, k):
-    """an open-side socket with a printed cap at end k: the rod's far end goes fully home first, this end swings in from the side.
-    Its end must clear the node's hub while the far end slides in: a side throw of the collar's radius + the rod's + 1 (E) as a
-    cantilever (strain 3 d r / S^2, force 3 E I d / S^3)"""
+    """an open-side socket with a printed cap at end k: the rod's far end goes fully home first while this end is bent aside, then
+    springs into the open side. Its end must clear the node's hub while the far end slides in: a side throw of the collar's radius +
+    the rod's + 1 (E) as a cantilever (strain 3 d r / S^2, force 3 E I d / S^3)"""
     r = model["rods"][i]; e = r["ends"][k]
     need = e["bore"] / 2 + 3.0 + r["d_out"] / 2 + 1.0
     S = r["S"] + e["d"]
@@ -596,6 +864,14 @@ def open_side_ok(model, i, k):
     d_strain = r["eps"] * S ** 2 / (3 * ro); d_force = ASSUME["hand_N"] * S ** 3 / (3 * r["E"] * r["I"])
     have = min(d_strain, d_force)
     return have >= need, need, have
+
+
+def open_slot_ok(model, i, k):
+    """an open-side slot at end k run on past its floor by the other end's depth + 1: the rod drops in from the side, slides back
+    into the other socket, a printed plug sets its depth and a cap closes the slot. The slot's run past the floor must clear the
+    part's other bores (C)"""
+    r = model["rods"][i]; o = r["ends"][1 - k]
+    return _bore_clear(model, i, k, o["d"] + 1.0)
 
 
 def propose(model, plan):
@@ -609,10 +885,10 @@ def propose(model, plan):
                               note="both ends in one rigid part: the carbon cannot go in between two fixed sockets of one print"))
         for k in (0, 1):
             e = r["ends"][k]
-            ok, note = through_ok(model, i, k)
+            ok, note = through_ok(model, plan, i, k)
             if ok:
-                fixes.append(dict(fix=f"through-socket at {e['node']} ({e['part']})", owner=e["part"], note=note + "; slide the rod in "
-                                  "from behind, then back into the other end; a depth mark sets it; epoxy or a printed plug closes the back"))
+                fixes.append(dict(fix=f"through-socket at {e['node']} ({e['part']})", owner=e["part"], note=note + "; a depth mark "
+                                  "sets it; epoxy or a printed plug closes the back"))
         for k in (0, 1):
             e = r["ends"][k]
             ok, need, have = open_side_ok(model, i, k)
@@ -620,6 +896,14 @@ def propose(model, plan):
                 fixes.append(dict(fix=f"open-side socket and a printed cap at {e['node']} ({e['part']})", owner=e["part"],
                                   note=f"far end home first, this end swung in from the side: throw {need:.1f} needed, {have:.1f} at a safe "
                                        f"bend (E); the cap glued over"))
+        if not any(f["fix"].startswith("open-side socket") for f in fixes):
+            for k in (0, 1):
+                e = r["ends"][k]
+                ok, note = open_slot_ok(model, i, k)
+                if ok:
+                    fixes.append(dict(fix=f"open-side slot at {e['node']} ({e['part']}), run {r['ends'][1 - k]['d'] + 1:.0f} past the floor",
+                                      owner=e["part"], note="the rod drops in from the side, slides into the other socket; a printed "
+                                      "plug sets the depth, a printed cap closes the slot"))
         if r["L"] < 60.0 and a["part"] != b["part"]:
             fixes.append(dict(fix=f"print it into {a['part']} or {b['part']} (merge the two prints)", owner=f"{a['part']}, {b['part']}",
                               note=f"cut {r['L']:.1f} mm"))
@@ -640,13 +924,13 @@ def dir_words(m):
     return f"{best[0]} {ang(m, np.asarray(best[1], float)):.0f} deg off"
 
 
-def run(frame_path=FRAME, asm_path=ASSEMBLY, redesign=REDESIGN, beam=40, log=print):
+def run(frame_path=FRAME, asm_path=ASSEMBLY, redesign=REDESIGN, beam=40, anneal_iters=40000, log=print):
     t0 = time.time()
     model = load(frame_path, asm_path, redesign, log=log)
     log(f"  {len(model['rods'])} rods on {len({e['part'] for r in model['rods'] for e in r['ends']})} parts")
     measure_sockets(model, log=log)
     allowances(model)
-    plan = search(model, beam=beam, log=log)
+    plan = search(model, beam=beam, anneal_iters=anneal_iters, log=log)
     rods = model["rods"]
     prob, why = [], {}
     for i in plan["same_part"]:
@@ -657,8 +941,11 @@ def run(frame_path=FRAME, asm_path=ASSEMBLY, redesign=REDESIGN, beam=40, log=pri
             k = [kk for ii, kk in ev["eng"] if ii == i][0]
             e = rods[i]["ends"][k]
             th = ang(ev["m"], e["u"])
-            why[i] = (f"{ev['part']} slides on along {dir_words(ev['m'])}; this rod is {th:.1f} deg off that move, it gives "
-                      f"{math.degrees(e['alpha']):.1f} (depth {e['d']:g}, allowance {e['allow_mm']:.2f} mm E)")
+            o = rods[i]["ends"][1 - k]
+            g = e if e["alpha"] >= o["alpha"] else o
+            why[i] = (f"{ev['part']} slides on along {dir_words(ev['m'])}; this rod is {th:.1f} deg off that move and gives "
+                      f"{math.degrees(g['alpha']):.1f} at most (its {g['node']} socket, depth {g['d']:g}, allowance {g['allow_mm']:.2f} "
+                      f"mm E), the part's other rods pull the move their way")
     plan["problem_rods"] = prob; plan["why"] = why
     gl, cap = glueups(model, plan)
     log(f"  {len(gl)} glue-ups (cap {cap} joints each, E)")
@@ -694,6 +981,7 @@ def assemble_result(model, plan, gl, cap, acc, sc, sl, DOMES, fixes):
             step=k + 1, glueup=g + 1, part=ev["part"], move=None if ev["m"] is None else [round(float(c), 4) for c in ev["m"]],
             move_words=dir_words(ev["m"]),
             seats=[rods[i]["name"] for i in ev["seat"]], bends=[rods[i]["name"] for i in ev["bend"]],
+            ride_in=[rods[i]["name"] for i in ev["seat"] if ev["rides"].get(i)],
             fails=[rods[i]["name"] for i in ev["fail"]],
             fixed_here=[rods[i]["name"] for i in plan["problem_rods"] if i not in ev["fail"] and step_of[ev["part"]] ==
                         max(step_of[e["part"]] for e in rods[i]["ends"])] + [rods[i]["name"] for i in ev["fail"]],
@@ -706,20 +994,27 @@ def assemble_result(model, plan, gl, cap, acc, sc, sl, DOMES, fixes):
         redesign_area=model["redesign"],
         summary=dict(rods=n, clean=n - npb - nb, bend=nb, problems=npb,
                      problems_outside_redesign=sum(1 for i in plan["problem_rods"] if not rods[i]["redesign"]),
-                     parts=len(seq), glueups=len(gl), joints_per_glueup_cap=cap,
+                     parts=len(seq), glueups=len(gl), set_waits=sum(1 for g in gl if g["wait"]), joints_per_glueup_cap=cap,
+                     joints=sum(g["joints"] for g in gl),
                      sweeps_blocked=[s["part"] for s in steps if s["sweep"] and not s["sweep"]["clear"]],
                      push_blocked=[s["part"] for s in steps if s["push"] and not s["push"]["clear"]],
                      swabs_blocked=sum(len(s["swab_blocked"]) for s in steps),
                      rod_paths_blocked=sum(len(s["rod_paths_blocked"]) for s in steps),
                      screws=f"{sum(r['result'].startswith('pass') for r in sc)} of {len(sc)} at their stage",
                      screws_no_path=[r["name"] for r in sc if not r["result"].startswith("pass") and r.get("latest_step") is None],
-                     screws_early=[dict(name=r["name"], before_step=r["latest_step"] + 1 if r.get("latest_step") else None)
+                     screws_own_item=[dict(name=r["name"], blocked_by=r["own_stage_blocked"]) for r in sc
+                                      if not r["result"].startswith("pass") and r.get("own_stage_blocked")],
+                     screws_early=[dict(name=r["name"], goes_in=when_words(r["latest_step"], len(seq), DOMES, model["A"].get("stages", []),
+                                                                         {k + 1: j + 1 for j, g in enumerate(gl) for k in g["steps"]}))
                                    for r in sc if not r["result"].startswith("pass") and r.get("latest_step")],
                      slides=[dict(name=s["name"], result=s["result"]) for s in sl]),
         order=seq, steps=steps,
-        glueups=[dict(glueup=j + 1, steps=[k + 1 for k in g["steps"]], parts=[seq[k] for k in g["steps"]], joints=g["joints"])
+        glueups=[dict(glueup=j + 1, kind=g["kind"], steps=[k + 1 for k in g["steps"]], parts=[seq[k] for k in g["steps"]],
+                      joints=g["joints"], wait_to_set_first=g["wait"], why=g["why"],
+                      bench=[dict(rod=rods[i]["name"], into=P_) for i, P_ in g["bench"]])
                  for j, g in enumerate(gl)],
-        domes_step=DOMES, rods=rrows, problems=fixes, screws=sc, slides=sl)
+        pending=PENDING,
+        domes_step=DOMES, electronics=electronics(model, plan, gl, sc, sl, DOMES), rods=rrows, problems=fixes, screws=sc, slides=sl)
     return out
 
 
@@ -731,8 +1026,9 @@ def main():
     ap.add_argument("--html", default=os.path.join(HERE, "assembly_order", "index.html"))
     ap.add_argument("--redesign", default=",".join(REDESIGN))
     ap.add_argument("--beam", type=int, default=40)
+    ap.add_argument("--anneal", type=int, default=40000)
     a = ap.parse_args()
-    res, model, plan = run(a.frame, a.assembly, tuple(x.strip() for x in a.redesign.split(",") if x.strip()), a.beam)
+    res, model, plan = run(a.frame, a.assembly, tuple(x.strip() for x in a.redesign.split(",") if x.strip()), a.beam, a.anneal)
     json.dump(res, open(a.out, "w"), indent=1, default=lambda o: o.tolist() if hasattr(o, "tolist") else str(o))
     print(json.dumps(res["summary"], indent=1))
     if a.html:
