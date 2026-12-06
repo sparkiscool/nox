@@ -1,0 +1,256 @@
+{
+ "parts": {
+  "pod1": {
+   "name": "motor pod 1",
+   "cases": 15,
+   "support": "sock P0-CA0",
+   "drawn_mm3": 11792.7,
+   "env_mm3": 118363.2,
+   "orig_mm3": 17381.5,
+   "case_names": [
+    "landing tilt30 az0 on XB7 [x2, limit 0.5]",
+    "landing tilt15 az90 on XB1 [x2, limit 0.5]",
+    "landing tilt15 az0 on XB7 [x2, limit 0.5]",
+    "landing tilt30 az90 on XB1 [x2, limit 0.5]",
+    "landing tilt30 az315 on XB6 [x2, limit 0.5]",
+    "landing tilt15 az225 on XB4 [x2, limit 0.5]",
+    "landing flat on XB3-XB6-XB0-XB1-XB5-XB7-XB4-XB2 [x2, limit 0.5]",
+    "landing tilt15 az270 on XB5 [x2, limit 0.5]",
+    "hit wall -x on XB3-T3-RB-T4 [x1, limit 1]",
+    "hit wall +x on NA-XB0-XB7 [x1, limit 1]",
+    "hit wall +y on T1-T2-XB1 [x1, limit 1]",
+    "handling 50 N at node P1 along +x [x1, limit 1]",
+    "handling 50 N at node P1 along -x [x1, limit 1]",
+    "handling 50 N at the middle of P0-B0 along its +z [x1, limit 1]",
+    "max thrust 13.0 N on the motor plate [x2, limit 0.5]"
+   ],
+   "s": 6.0
+  },
+  "core": {
+   "name": "core",
+   "cases": 14,
+   "support": "sock CA0-P0",
+   "drawn_mm3": 62288.9,
+   "env_mm3": 1131042.2,
+   "orig_mm3": 128538.8,
+   "case_names": [
+    "landing tilt30 az0 on XB7 [x2, limit 0.5]",
+    "landing tilt30 az45 on XB0 [x2, limit 0.5]",
+    "landing tilt30 az315 on XB6 [x2, limit 0.5]",
+    "landing tilt15 az90 on XB1 [x2, limit 0.5]",
+    "landing tilt15 az270 on XB5 [x2, limit 0.5]",
+    "landing tilt15 az0 on XB7 [x2, limit 0.5]",
+    "landing tilt30 az225 on XB4 [x2, limit 0.5]",
+    "landing tilt30 az135 on XB2 [x2, limit 0.5]",
+    "hit wall +y on T1-T2-XB1 [x1, limit 1]",
+    "hit wall -y on T6-T5-XB5 [x1, limit 1]",
+    "hit wall -x on XB3-T3-RB-T4 [x1, limit 1]",
+    "handling 50 N at node P2 along +x [x1, limit 1]",
+    "handling 50 N at node P2 along -x [x1, limit 1]",
+    "handling 50 N at node P1 along +x [x1, limit 1]"
+   ],
+   "s": 127.6
+  }
+ },
+ "twins": {
+  "node T7": [
+   "node T0",
+   "mirror"
+  ],
+  "node T6": [
+   "node T1",
+   "mirror"
+  ],
+  "node T5": [
+   "node T2",
+   "mirror"
+  ],
+  "node T4": [
+   "node T3",
+   "mirror"
+  ],
+  "node B5": [
+   "node B1",
+   "mirror"
+  ],
+  "node B6": [
+   "node B0",
+   "mirror"
+  ],
+  "node B4": [
+   "node B2",
+   "mirror"
+  ],
+  "node CMR": [
+   "node CML",
+   "mirror"
+  ],
+  "motor pod 4": [
+   "motor pod 1",
+   "mirror"
+  ],
+  "motor pod 3": [
+   "motor pod 2",
+   "mirror"
+  ]
+ },
+ "his": [
+  "flow clip",
+  "motor plate"
+ ],
+ "wash_mm": 2.0,
+ "govern": "one foot XB1 tilt 30",
+ "n_cases": 601,
+ "req": true,
+ "landing": [
+  {
+   "name": "landing flat on XB3-XB6-XB0-XB1-XB5-XB7-XB4-XB2",
+   "g": 61.87,
+   "h_cm": 30.0,
+   "after_failure": false
+  },
+  {
+   "name": "landing tilt15 az0 on XB7",
+   "g": 50.89,
+   "h_cm": 30.0,
+   "after_failure": false
+  },
+  {
+   "name": "landing tilt15 az45 on XB0",
+   "g": 40.52,
+   "h_cm": 30.0,
+   "after_failure": false
+  },
+  {
+   "name": "landing tilt15 az90 on XB1",
+   "g": 28.03,
+   "h_cm": 30.0,
+   "after_failure": false
+  },
+  {
+   "name": "landing tilt15 az135 on XB2",
+   "g": 20.84,
+   "h_cm": 30.0,
+   "after_failure": false
+  },
+  {
+   "name": "landing tilt15 az180 on XB3",
+   "g": 42.9,
+   "h_cm": 30.0,
+   "after_failure": false
+  },
+  {
+   "name": "landing tilt15 az225 on XB4",
+   "g": 20.83,
+   "h_cm": 30.0,
+   "after_failure": false
+  },
+  {
+   "name": "landing tilt15 az270 on XB5",
+   "g": 27.96,
+   "h_cm": 30.0,
+   "after_failure": false
+  },
+  {
+   "name": "landing tilt15 az315 on XB6",
+   "g": 40.5,
+   "h_cm": 30.0,
+   "after_failure": false
+  },
+  {
+   "name": "landing tilt30 az0 on XB7",
+   "g": 60.76,
+   "h_cm": 30.0,
+   "after_failure": false
+  },
+  {
+   "name": "landing tilt30 az45 on XB0",
+   "g": 39.16,
+   "h_cm": 30.0,
+   "after_failure": false
+  },
+  {
+   "name": "landing tilt30 az90 on XB1",
+   "g": 29.24,
+   "h_cm": 30.0,
+   "after_failure": false
+  },
+  {
+   "name": "landing tilt30 az135 on XB2",
+   "g": 2.87,
+   "h_cm": 30.0,
+   "after_failure": false
+  },
+  {
+   "name": "landing tilt30 az180 on XB3",
+   "g": 57.0,
+   "h_cm": 30.0,
+   "after_failure": false
+  },
+  {
+   "name": "landing tilt30 az225 on XB4",
+   "g": 2.86,
+   "h_cm": 30.0,
+   "after_failure": false
+  },
+  {
+   "name": "landing tilt30 az270 on XB5",
+   "g": 29.18,
+   "h_cm": 30.0,
+   "after_failure": false
+  },
+  {
+   "name": "landing tilt30 az315 on XB6",
+   "g": 39.16,
+   "h_cm": 30.0,
+   "after_failure": false
+  },
+  {
+   "name": "hit wall +x on NA-XB0-XB7",
+   "g": 15.31,
+   "h_cm": 11.5,
+   "after_failure": true
+  },
+  {
+   "name": "hit wall -x on XB3-T3-RB-T4",
+   "g": 30.49,
+   "h_cm": 11.5,
+   "after_failure": false
+  },
+  {
+   "name": "hit wall +y on T1-T2-XB1",
+   "g": 19.01,
+   "h_cm": 11.5,
+   "after_failure": false
+  },
+  {
+   "name": "hit wall -y on T6-T5-XB5",
+   "g": 19.01,
+   "h_cm": 11.5,
+   "after_failure": false
+  }
+ ],
+ "holders": {
+  "Unitree L2": "head mount",
+  "Pi 5 + Active Cooler": "core",
+  "UBEC 5 V": "core",
+  "ESC cap": "core",
+  "RX XR2": "core",
+  "light switch": "core",
+  "buck 12 V": "core",
+  "wires and plugs": "core",
+  "camera left": "node CML",
+  "camera right": "node CMR",
+  "camera rear": "node CMB",
+  "XT60W-M (drone side)": "core",
+  "battery Zeee 4S 5200": "pack carrier",
+  "velcro strap aft": "pack carrier",
+  "velcro strap fore": "pack carrier",
+  "motor plate 1": "motor pod 1",
+  "motor plate 2": "motor pod 2",
+  "motor plate 3": "motor pod 3",
+  "motor plate 4": "motor pod 4",
+  "flow clip": "core"
+ },
+ "note_pass8t": "the front arm tube (5 Dec): pods 1 and 4's lower arm P0-CQF+ / P3-CQF- a 6 x 4 tube with 6.2 sockets (v2.py FRONT_CHORD). pod1 on pass5's prep options plus the motor screw heads and washers cut (as pass5h, pod_heads.cut_heads); core on pass7's (room 16 / 10). Options: {\"pod1\": \"--req --plates --slide-first --body-room 8 --room-grow 3\", \"core\": \"--req --slide-first --body-room 8 --room-grow 3 --room core=16,10 --h core=2.3 --clip core=7 --lining core=0.5 --patch-fit --hold-depth 3\"}"
+}
