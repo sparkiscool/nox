@@ -1,0 +1,39 @@
+{
+ "part": "pod1",
+ "name": "motor pod 1",
+ "pas": "pass8t",
+ "tag": "g130h12",
+ "gen_scale": 1.3,
+ "smoke": false,
+ "h": 1.2,
+ "backend": "direct",
+ "caps": {
+  "min_stage": 6,
+  "max_stage": 15,
+  "hold_stage": 20
+ },
+ "time_limit_s": 9000.0,
+ "gen_cm3": 11.37,
+ "setup_hash": "833d3196b7a1",
+ "fmm_path": "skfmm",
+ "factor": "pardiso",
+ "print_down_drone": [
+  0.0,
+  0.0,
+  -1.0
+ ],
+ "status": "refused",
+ "fail": "SetupError: pod1: 322,560 cells at h 1.2 (limit 300,000): coarsen h (cells scale with 1/h^3) or trim the envelope (the audit's envelope_waste says where); the multigrid fallback does not converge on grids this size.",
+ "engine_solid_ok": false,
+ "mass_drawn_g": 21.03,
+ "mass_engine_g": null,
+ "worst_topo": null,
+ "worst_topo_case": null,
+ "worst_drawn": 1.193,
+ "worst_drawn_case": "landing tilt30 az0 on XB7 [x2, limit 0.5]",
+ "total_s": 12,
+ "peak_gb": 3.39,
+ "peak_rss_gb": 3.39,
+ "iterations": null,
+ "accepted": false
+}
