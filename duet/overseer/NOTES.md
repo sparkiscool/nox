@@ -760,6 +760,87 @@ if none passes, the L2's load path goes back to the system pass (Hard rule: a br
 - To know: topo_rate's FE is node based too, so an edge contact still carries in the rating; the split check (by faces) is what
   reads a carrier that did not build the link.
 
+**Round 9, carrier: back to its system pass** (5 Dec, DEFAULT; branch `carrier-sys`, GitHub run 47592638206; three failed versions in a row, pass5, pass6,
+pass8: pass8 one body (split share 0) but its rating 54.1 / 50.2 / 126 at g100 / g130 / g160, necks 2.4 to 3.0 mm):
+- Cause (frame model on the pass8 build, F): the carrier was a frame member. The rear cage's ties ran into it (KB+-B3 / KB--B3 on
+  its rear lugs, CMB-KL+ / CMB-KL- to the rear camera's node) and its 8 core ties ran out, so the rear cage reached the core through
+  the printed carrier: 767 N into it from the cage (KB-B3 up to 399 N each, landing tilt 30 az 180 on XB3; 432 N from B3 in the -x
+  wall hit), socket peaks 521 N and 7.6 N m (x2 on the landings: 1042 N, 15.2 N m), against 361 N of its own load (pack, straps,
+  carrier). The setup held it at one socket (KB--B3) and loaded every other socket with those reactions: a cage member in PETG.
+- Concepts (frame model, F; landing = the lowest first-fail drop of the 17, gate 30 cm; hit -x = first-fail speed, gate 1.5 m/s;
+  L2 = the head's mode with the pack held, DEFAULT 100 Hz; tubes and CG by the frame's sections, E):
+
+| Concept | Into the carrier from the cage | Carrier socket peak | Landing worst | Hit -x | L2 | Tubes / CG x | Verdict |
+|---|---|---|---|---|---|---|---|
+| C0 as pass8 | 767 N | 521 N, 7.6 N m | 36.0 cm | 2.06 | 103.9 Hz | 0 / 0 | the carrier carries the cage |
+| C1 rear cage to the core on its own (CMB-CTR, CMB-B3 6 x 4) | 0 | 228 N, 0.16 | 23.8 cm | 1.43 | (SDOF) | -8.6 g / +0.84 | fails landing, hit |
+| C1c / C1f variants | 0 | 235 / 246 N | 34.7 / 31.5 cm | 2.33 / 2.57 | (SDOF) | -7.5 / -2.1 g | CMB to 52.7 N m, RB 33.7 N m |
+| C2 compliant carrier ties | 865 N | 474 N | 34.0 cm | 2.45 | 100.5 | +7.0 g | no gain |
+| C3b lugs at KL (KL off the carrier, cross tube) | 0 | 304 N | 36.1 cm | 2.05 | 85.1 | +7.0 g / -0.32 | L2 low, 7.5 mm off the pack |
+| C3e KB lugs, 12 deep at the core | 0 | | 16.7 cm | | 99.5 | | the core socket's moment |
+| C3g KB lugs, 27 deep at the core | 0 | 288 N, 0.17 | 36.3 cm | 2.27 | 99.5 | +10.2 g / -0.44 | taken, then re-tied (below) |
+| C4 cage ties dropped | 0 | 208 N | 17.1 cm (5 under 30) | 1.91 | 105.7 | -15.6 g | fails landing |
+| C5 split in two at the straps | 767 N (rear piece) | 518 N, 7.6 | 13.0 cm | 1.50 | 99.9 | 0 | fails landing |
+| C6 stiffer frame round it | 1331 N | 989 N, 4.3 | 35.5 cm | 2.11 | 111.8 | +7.0 g | worse |
+| C7 the carrier on the cage only | 136 N | 109 N | 3.2 cm | 2.02 | 2.1 | -12.4 g | fails |
+| C8 KB-B3 dropped only | 448 N | 337 N, 10.6 | 38.3 cm | 1.38 | 101.4 | -7.0 g | fails the hit |
+| C9a / C9b B3 and CMB straight to the core | 0 | 259 / 248 N | 37.0 / 38.3 cm | 2.73 | 97.6 / 97.4 | +8.2 / +2.6 g | 2.7 mm off the pack's rear top edge, through the rear stop |
+
+- Pick (DEFAULT): C3g's layout. KB comes off the carrier as its own printed lug node (`KB_SEP`), on B3-KB, CMB-KB and two 6 x 4 into
+  the core's outer rear corners (KB-CA1 / CA2 up, KB-CKD down), 27 deep at the lug. On the pass9 build the first version stood the
+  core out to 208.9 mm (over the A1 mini's 180): KB-CA1 lay 9 deg from the carrier's KL-CA1, so both sockets stood 59 out. So (F, on
+  that build): the lugs' core ends 22 deep (`KB_SOCK`, tube64c: the lug's 9.1 N m x2 at 47 % of the 19.4 a 22 mm socket holds;
+  27 deep at the lug, 30 to 35 %), and the carrier's ties regrouped so none cross and no two sockets at a core hub stand within
+  25 deg: KL up to CKT (inboard of KB-CA), KF's top ties to the core's top centre CTR (`CARRIER_KB`, `CARRIER_KB_DROP`).
+  Screened on the way (F / M): the lugs' top ties to CKT (they cross KL-CA1 at mid length), KL to CKT with KF kept at CKT (18 deg
+  apart: the core's boss 111 mm3 into the carrier), KL to CTR (7.7 mm between its axis and KF-CKT's), no KL ties (L2 85.0 Hz).
+- The pass9 build (`duet/overseer/v2.py` ROW29, `design.py` KB node; frame model F, build M):
+  - Carrier: nothing from the cage (0 N); socket peak 281 N, 0.18 N m (pass8: 1042 N and 15.2 N m x2 at its worst sockets); the
+    setup's support is now the front strap's bar (the largest interface), 14 cases (8 landings x2, 3 wall hits, 3 handling on KL-CKT).
+  - Frame: landing worst 41.7 cm (B1-CS+; pass8 build 36.0, HL+-B0), none under 30; hits +x 1.38 (NA, Spark's waiver), -x 2.26, +-y 2.22 m/s;
+    FC 1188 Hz, side cameras 220, rear camera 308 (1744 before), L2 97.7 Hz with the pack held (103.9 before; 413 with the core
+    held): 2.3 Hz under the DEFAULT 100, the carrier no longer stiffens the rear cage. Open: the cheapest fix not found here.
+  - Mass (M): 2314.6 -> 2357.0 g (+42.4): two lugs 17.45 g each, the core +18.4 (four 22 mm sockets), the carrier -17.5
+    (79.9 -> 62.4), 6 x 4 tubes +6.5, epoxy +0.6. Balance (C): pack in 0.82 mm off the thrust centre (2.60 before), pack out 29.4
+    (32.3; the no-swap balance is not gated). Core 177.1 mm long (fits 180). Lugs are mirrors within 0.09 mm (M).
+  - Clearances (M): the lugs 2.3 mm off the carrier, 12.7 off the core, 21 off the pack, 12.5 off the straps; the carrier 0.70 off
+    the core (0.76 before); no clash among the lugs, carrier, core, pack, rear stop, straps, B3, CMB, rear pods and the tie tubes.
+    Swap: KL-CKT 35 mm and KF-CTR 25 mm off the pack and its path down.
+  - Other parts' loads (F, max socket force / moment, landings x2 and hits, pass8 build -> pass9): B1 / B5 2.7 -> 6.3 N m
+    (CML-B1, landing tilt 15 az 270), B3 2.3 -> 4.6 N m (KB-B3), CMB 4.4 -> 6.9 N m (CMB-KB), CML / CMR 128 -> 302 N, T3 / T4
+    0.57 -> 1.49 N m (T2-T3), core 10.5 -> 10.8 N m (and four new sockets at 862 to 872 N); down: B0 / B6, B7, P0 / P3, the head.
+    Their picks were rated on the old frame and need a re-rate on this one.
+- Mesh names (`duet/lib/design.py` write): node KB+ and node KB- both slug to node_kb.stl and the second overwrote the first (they
+  differ by 0.09 mm, over the 0.02 mirror test); the second now keeps its sign (node_kb_m.stl), only when two names collide.
+- Drawn first (M): `nox/solid_check.py` on the drawn carrier (pass9 `orig.stl`, 51.58 cm3) and its x-mirror: PASS; at erode 1.0
+  FAIL (two 0.71 mm walls at the setup frame's [-84.6, -57.6 / -54.4, 1.9]). Strength, `topo_rate.py carrier --pass pass9 --h 1.0`
+  (drawn, vm:1.54, layer rule on, 148 s, 4.3 GB peak): worst 3.95 (landing tilt 30 az 0 on XB7, x2), all 14 cases over their limit
+  (landings 0.92 to 1.98 as built against 0.5, hits 1.77 to 2.19, handling 1.19 to 1.48; `duet/overseer/topo_rates/carrier/
+  pass9_drawn.json`). Not saved as drawn: the run starts.
+- Runs: `duet/gh_runs/overseer_topo_carrier9.json`, x 1.0 / 1.3 / 1.6 (g100 / g130 / g160) with `--set body_conn=6`, 9000 s,
+  through `gh_job_verdict.sh` (rate.json, the split check, the gate plain and at erode 1.0 on the print file and its x-mirror,
+  verdict.json, as round 8); out `duet/overseer/topo_runs/carrier/pass9_g100` .. `pass9_g160`. GitHub run 47592638206.
+
+**Round 9b, the merged frame** (6 Dec, branch `carrier-sys`): carrier-sys (the C3g lugs, KB+ / KB- their own nodes, the carrier off
+the cage) + arm-tube (the front arm tube, cbc0954af) + the integration branch claude/duet-version-u2vinb (aaa098b93), merged with no
+conflicts; the model files rebuilt (`design.main`), then `topo_swap.py --picks duet/overseer/topo/pass9/picks.json`.
+- Picks: pass8t's, less node CMB. CMB's two 6 x 4 ties now run to KB+ / KB- (16 mm further out in y than KL), so its sockets turn
+  5.9 deg (F) and the pick pass5_g100h12, bored for KL, no longer fits: CMB stays drawn until the node worker re-picks on this frame.
+  Pods 1 and 4 drawn (pass8t), pods 2 / 3 pass5h_g100, plates pass5.
+- Build (M) and frame (F): 2363.4 g drawn, 2367.5 g with the picks; CG pack in 1.04 mm (drawn), 0.7 mm (system_check, the picks);
+  pack out 29.6 (not gated). Core 177.1 mm with both socket sets (CQF+ / CQF- 6.2 for the arm tube, the four 22 mm KB sockets),
+  the largest printed extent, nothing over 180. Landing worst 41.6 cm (B1-CS+, tilt 30 az 135 on XB2), none under 30 (landing.py on
+  the picks: one foot 40.4 cm, flat 0.3 / 0.5 m whole, 1.0 m breaks KB+-CA1 at 865 N, reported). Hits +x 1.374 m/s (NA-S6, the
+  waiver), -x 2.265 (CMB-RB), +-y 2.218. L2 97.7 Hz with the pack held (the head mount's system pass), FC 1218, side cameras 220,
+  rear 308. Cage first 7.9 mm (rear camera), shell 61 rods closed, mirror 0.0 mm.
+- Fit (M): system_check fit 0.0 mm3, topo_swap overlaps none; no clash among the lugs, carrier, core, rear stop, pack, straps, B3,
+  CMB, CML / CMR, the four pods and the tie and arm tubes. Swap: the pack swept 130 down and the receiver + 30 a side box swept 20
+  down hit nothing. Gate (`nox/solid_check.py`, plain / erode 1.0): node KB+ and KB- (node_kb.stl, node_kb_m.stl) and node CMB PASS /
+  PASS; the core PASS / FAIL (its drawn walls at exactly 2.0 mm read thin at erode 1.0, 2059 mm3 at [0, 30.9, -28.2], and three islands of 1 to 2 mm3: the core is redrawn in round 9c); the drawn carrier PASS / FAIL (two 0.71 mm walls, as round 9: it is in its run); topo_swap: 39 print
+  files, 0 fail.
+- Superseded the same day (Spark, 6 Dec: the pack on two rods with a front and a rear stop, no printed carrier): round 9c. The carrier
+  pass9 run 47592638206 had already finished when the cancel came; its results are kept but no longer apply.
+
 #### Round 6a: motor pod 1 and node CMB on their pass5 setups (GitHub run 47512940859, `duet/gh_runs/overseer_topo6a.json`)
 
 Pod 1 at x 1.0, 1.3 and 1.5 on finer grids (h 1.2 and 1.5; pass5's 1.8 left one-cell walls, 1.12 mm). CMB at h 1.5 and 1.2,
@@ -1025,6 +1106,95 @@ still in the hover blade-pass band). Weight against 3 mm, four plates: +4.2 g at
 Alternative: 4 mm (+4.2 g, two washers on the motor screws), if a stiffer motor seat is wanted for its own sake. The screws stay
 as today: M3 x 6 with one 9 x 0.8 washer motor to plate (2.2 in the motor), M3 x 8 plate to pod (4.2 in the insert). The fix for the
 vibration is the arm (table above), not the plate.
+
+#### Front arm tube (5 Dec, DEFAULT): accepted, the pass8t runs
+
+What changed (DEFAULT, the controller's pick above): pods 1 and 4's lower arm, P0-CQF+ and P3-CQF-, from the 3 x 1.5 rod in 3.2
+sockets 22.5 deep (rod3L) to a 6 x 4 tube in 6.2 sockets 18 deep with 3.0 walls (tube64t, on the landing path tube64tL), at P0, P3
+(pods 1, 4) and CQF+- (core). `v2.py FRONT_CHORD`; `DUET_FRONT_CHORD=rod3` builds the old rod (the alternative). Socket depth makes
+no difference to the frame (a screen at 18 and 27 deep read the same landing, F).
+
+How it was checked (`duet/overseer/arm_tube.py system`, record `duet/overseer/plate_t/arm_tube.json`): two fresh builds of the
+committed row, before (rod) and after (tube), each swapped with `topo/pass8t/picks.json` (pass5's picks less pod 1, whose results
+carry the 3.2 socket: pods 1 and 4 drawn in both) and tested there (`topo_swap.py --asm --frame --out`, nothing in the repo
+written): landing.py, topo_check (T1 to T6, nox/solid_check.py on 37 files), pod_vib's rotor model on each topo frame, and the
+tube's own checks. The committed `overseer_duet.*` model is older than the row (2282.9 g against the build's 2314.6 g, M), so
+both sides are fresh builds.
+
+| check | before (rod) | after (tube) | |
+|---|---|---|---|
+| pods 1 and 4, first mode with the rotor (F, rotor E) | 224.0 Hz (in the 205 to 250 band) | 259.3 Hz | out of the band |
+| pods 2 and 3, the same (F) | 49.9 Hz | 50.1 Hz | unchanged |
+| L2 (head) mount, T5 (F) | 103.9 Hz | 103.9 Hz | not lower |
+| FC / cameras L, R / rear, T5 (F) | 1203.6 / 216.7 / 1744.3 Hz | 1232.6 / 217.0 / 1744.4 Hz | |
+| landing worst (F): corner hit 35 g on XB7, moment at S6-T7 | 39.5 cm | **38.1 cm** | **1.4 cm worse** |
+| landing, the other 17 cases (F) | | 15 lower by 0.1 to 0.5 cm, 1 equal, 1 higher (+0.7) | worse |
+| T4 wall hit +z, top ring (F; first to go: the pack's velcro hold) | 0.372 m/s | **0.350 m/s** | **0.022 worse** |
+| T4 the other five directions (F) | 1.390 / 1.946 / 2.241 / 2.241 / 2.365 | 1.387 / 1.944 / 2.237 / 2.237 / 2.364 | 0.001 to 0.004 worse |
+| T3 worst euler / socket pull-out (F) | 14.171 RC-T0 / 2.392 B4-T5 | 14.174 / 2.398 | 0.003 / 0.006 worse |
+| T3 socket moment / stress / side (F) | 0.498 / 0.724 / 0.022 | 0.499 / 0.724 / 0.021 | |
+| T6 system check, cage first (E) | pass, 7.91 mm | pass, 7.91 mm | same |
+| nox/solid_check.py, 37 printed files (M) | 0 fail | 0 fail | same |
+| tube off the prop bands, 12 asked (C) | rod 46.4 mm | 45.6 mm | pass |
+| tube off the pack's swap path (C) | 101.2 mm | 99.7 mm | pass |
+| core on the 180 bed (C) | 89.3 x 127.9 x 165.1 mm | 89.3 x 127.9 x 165.1 mm | pass |
+| new sockets' 3.0 walls filled, core and pod ends (M) | | 1.0 and 1.0 | pass |
+| rods' least prop clearance (C) | 12.22 mm | 12.22 mm | same |
+| CG off the thrust axis, pack in (E) | 2.48 mm | 2.71 mm | under 3 |
+| hover (E) | 8.88 min | 8.85 min | |
+
+Grams (C/M, the build): 2314.6 to 2321.0 g, +6.4 g: the two tubes +3.5 g of carbon (2.68 g each, 106.7 mm cut, against the rods'
+0.94 g at 110.7 mm), pods 1 and 4 +0.97 g each (20.06 to 21.03 g, drawn), the core +1.2 g (154.33 to 155.53 g, drawn). The
+frame model's estimate was +4.23 g (F/E); the bigger sockets cost about 2 g more than it counted.
+
+Drawn added: the 6.2 x 18 sockets with 3.0 walls at P0, P3 (pods 1 and 4) and CQF+, CQF- (core), in place of the 3.2 x 22.5 sockets
+(+0.97 g a pod, +1.2 g the core, M); a frame change from the vibration study, not a fix for a failed run.
+
+The two small drops, accepted (the controller's go, DEFAULT). The landing worst falls 1.4 cm, 39.5 to 38.1 cm (F), and is still
+over the 30 cm requirement (F), so the landing requirement holds. The +z top wall hit falls 0.022 m/s, 0.372 to 0.350 m/s (F),
+and Spark has dropped the +z hit as a requirement, so it is reported, not held. T3 and T4 move by a few thousandths (F), inside
+their margins. Against them the tube takes pods 1 and 4 out of the 205 to 250 Hz band (224.0 to 259.3 Hz, F, rotor E), which is
+what it is for. Alternative: `DUET_FRONT_CHORD=rod3` (the rod) keeps 39.5 cm and 0.372 m/s with pods 1 and 4 in the band.
+
+The model rebuilt in place (its own commit, so a conflict in `overseer_duet*` or `overseer_duet_topo*` is settled by rebuilding:
+`python3 -c "from duet.overseer import design as D; D.main()"`, then `python3 duet/overseer/topo_swap.py --picks
+duet/overseer/topo/pass8t/picks.json`). `topo/pass8t/picks.json` now takes pod 2 (and pod 3, its y-mirror) from pass5h_g100
+(rate 0.277, gate ok, screw probe 16 of 16, 18.01 g, M), not pass5_g70; pods 1 and 4 and the core stay drawn until the pass8t
+runs come back. On the rebuilt topo model (pass8t picks): 2325.2 g (E; drawn 2321.0 g, C/M), CG 2.45 mm off the thrust axis
+(E), hover 8.82 min (E), landing worst 38.0 cm (F, corner hit on XB7, S6-T7), T3 euler 14.196 RC-T0 / pull-out 2.397 B4-T5 (F),
+T4 +z 0.351 m/s (F), pods 1 and 4 259.3 Hz, pods 2 and 3 50.1 Hz (F, rotor E), L2 mount 103.9 Hz (F), T6 cage first 7.9 mm
+(E), nox/solid_check.py 37 printed files 0 fail (M). One overlap: CMB's grown body (pass5_g100h12) into the tie tube (16),
+3.17 mm³ (M), the same in both system pass builds (rod and tube), so it comes from the row's frame, not the tube; CMB's next
+setup should take it.
+
+Pod 1's pass5h thin wall (GitHub run 47579092896, both masses, nox/solid_check.py FAIL, 1.12 mm at print [138.8, 139.2, 19.9],
+drone [138.8, 139.2, -53.1]), read on the result meshes (M): it is not at the head keep-outs (their floor is at z -44.9, over 5 mm
+above). The thin core sits 99 % inside the drawn collar of socket P0-B0, round its glue vent where the vent leaves the bore at the
+socket's floor (0.7 to 1.2 mm off the vent's axis, 1.5 to 2.1 mm along it). The organic finish keeps a drawn body only as its
+2.5 mm functional skins round the cuts; in pass5_g100h12 (which passed) generated material sat on the collar there, in pass5h
+the layout (stopped at 0 iterations, so the same at both masses) routed round the new head pockets and left that side bare, and
+the finish trimmed the collar to its skin (401 voxels of collar solid in pass5's result are empty in pass5h's). The drawn pod 1
+alone passes nox/solid_check.py (pass5h orig.stl PASS, M), so the drawn check cannot see this. The fix, in the setup and not on
+the mesh: every grown pass8t job of pod 1 and the core runs `--set finish=drawn` (the engine's finish `(generated + drawn) ^ env
+- cuts`, duet/topo), so a drawn body stays whole and no socket collar, pod 1's P0-B0 nor the new 6.2 sockets at P0 and CQF+-,
+can be trimmed to its 2.5 mm skin whatever the layout leaves bare. The room stays pass5h's (pod 1) and round 7's (core): the
+trim came from the finish, not the room, so no room change was run.
+
+The pass8t setups (`python3 duet/overseer/arm_tube.py prep`, `topo/pass8t`, on the rebuilt frame and its 603 requirement
+cases; C): pod 1 on pass5's options (`--req --plates --slide-first --body-room 8 --room-grow 3`) plus the motor screw heads and
+washers kept out (1868.3 mm³, none of it in the drawn pod), room 116494.9 mm³ (pass5h 100289.9: the rebuilt frame and the
+bigger P0 socket, not traced further), drawn 11792.7 mm³ (11464.3), 15 cases, held at P0-CA0; the core on round 7's (room 16 /
+10, h 2.3, clip 7, lining 0.5, patch fit, hold depth 3), room 1131042.2 mm³ (pass7 1129678.8), drawn 62288.9 (61491.4), 14
+cases, held at CA0-P0. The drawn pod 1 alone passes nox/solid_check.py plain and at erode 1.0, print and mirror (M); the drawn
+core is the build's core.stl, which passed in the topo check above (M), and its drawn job gates it again.
+
+The runs (GitHub Actions, list `duet/gh_runs/overseer_arm_tube.json`, run 47591141216, 8 jobs), each as pass8: `arm_tube.py job`
+(gh_job.sh, GH_PASS=pass8t), strength vm:1.54 on the im element at h 1.0, PCTG / PCTG-CF knockdown 0.85, SF 1.1, the 0.585
+layer rule, gate nox/solid_check.py plain and at erode 1.0 on the print file and its x-mirror (pod 1 also the screw probe).
+Pod 1: drawn (rated and gated, Drawn first) and x1.0 / x1.3 / x1.6 on an h 1.2 grid, finish=drawn
+(`topo_runs/pod1/pass8t_drawn`, `pass8t_g100h12`, `pass8t_g130h12`, `pass8t_g160h12`); pod 4 is its y-mirror. Core: drawn and
+x1.6 / x2.0 / x2.4, finish=drawn (`topo_runs/core/pass8t_drawn`, `pass8t_g160`, `pass8t_g200`, `pass8t_g240`). Next: pick each
+by the gate and the rating, put the picks in `topo/pass8t/picks.json`, swap (`topo_swap.py --picks`) and recheck.
 
 ### Nodes not run (DEFAULT)
 
