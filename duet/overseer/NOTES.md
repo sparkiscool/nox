@@ -760,6 +760,67 @@ if none passes, the L2's load path goes back to the system pass (Hard rule: a br
 - To know: topo_rate's FE is node based too, so an edge contact still carries in the rating; the split check (by faces) is what
   reads a carrier that did not build the link.
 
+**Round 9, carrier: back to its system pass** (5 Dec, DEFAULT; branch `carrier-sys`; three failed versions in a row, pass5, pass6,
+pass8: pass8 one body (split share 0) but its rating 54.1 / 50.2 / 126 at g100 / g130 / g160, necks 2.4 to 3.0 mm):
+- Cause (frame model on the pass8 build, F): the carrier was a frame member. The rear cage's ties ran into it (KB+-B3 / KB--B3 on
+  its rear lugs, CMB-KL+ / CMB-KL- to the rear camera's node) and its 8 core ties ran out, so the rear cage reached the core through
+  the printed carrier: 767 N into it from the cage (KB-B3 up to 399 N each, landing tilt 30 az 180 on XB3; 432 N from B3 in the -x
+  wall hit), socket peaks 521 N and 7.6 N m (x2 on the landings: 1042 N, 15.2 N m), against 361 N of its own load (pack, straps,
+  carrier). The setup held it at one socket (KB--B3) and loaded every other socket with those reactions: a cage member in PETG.
+- Concepts (frame model, F; landing = the lowest first-fail drop of the 17, gate 30 cm; hit -x = first-fail speed, gate 1.5 m/s;
+  L2 = the head's mode with the pack held, DEFAULT 100 Hz; tubes and CG by the frame's sections, E):
+
+| Concept | Into the carrier from the cage | Carrier socket peak | Landing worst | Hit -x | L2 | Tubes / CG x | Verdict |
+|---|---|---|---|---|---|---|---|
+| C0 as pass8 | 767 N | 521 N, 7.6 N m | 36.0 cm | 2.06 | 103.9 Hz | 0 / 0 | the carrier carries the cage |
+| C1 rear cage to the core on its own (CMB-CTR, CMB-B3 6 x 4) | 0 | 228 N, 0.16 | 23.8 cm | 1.43 | (SDOF) | -8.6 g / +0.84 | fails landing, hit |
+| C1c / C1f variants | 0 | 235 / 246 N | 34.7 / 31.5 cm | 2.33 / 2.57 | (SDOF) | -7.5 / -2.1 g | CMB to 52.7 N m, RB 33.7 N m |
+| C2 compliant carrier ties | 865 N | 474 N | 34.0 cm | 2.45 | 100.5 | +7.0 g | no gain |
+| C3b lugs at KL (KL off the carrier, cross tube) | 0 | 304 N | 36.1 cm | 2.05 | 85.1 | +7.0 g / -0.32 | L2 low, 7.5 mm off the pack |
+| C3e KB lugs, 12 deep at the core | 0 | | 16.7 cm | | 99.5 | | the core socket's moment |
+| C3g KB lugs, 27 deep at the core | 0 | 288 N, 0.17 | 36.3 cm | 2.27 | 99.5 | +10.2 g / -0.44 | taken, then re-tied (below) |
+| C4 cage ties dropped | 0 | 208 N | 17.1 cm (5 under 30) | 1.91 | 105.7 | -15.6 g | fails landing |
+| C5 split in two at the straps | 767 N (rear piece) | 518 N, 7.6 | 13.0 cm | 1.50 | 99.9 | 0 | fails landing |
+| C6 stiffer frame round it | 1331 N | 989 N, 4.3 | 35.5 cm | 2.11 | 111.8 | +7.0 g | worse |
+| C7 the carrier on the cage only | 136 N | 109 N | 3.2 cm | 2.02 | 2.1 | -12.4 g | fails |
+| C8 KB-B3 dropped only | 448 N | 337 N, 10.6 | 38.3 cm | 1.38 | 101.4 | -7.0 g | fails the hit |
+| C9a / C9b B3 and CMB straight to the core | 0 | 259 / 248 N | 37.0 / 38.3 cm | 2.73 | 97.6 / 97.4 | +8.2 / +2.6 g | 2.7 mm off the pack's rear top edge, through the rear stop |
+
+- Pick (DEFAULT): C3g's layout. KB comes off the carrier as its own printed lug node (`KB_SEP`), on B3-KB, CMB-KB and two 6 x 4 into
+  the core's outer rear corners (KB-CA1 / CA2 up, KB-CKD down), 27 deep at the lug. On the pass9 build the first version stood the
+  core out to 208.9 mm (over the A1 mini's 180): KB-CA1 lay 9 deg from the carrier's KL-CA1, so both sockets stood 59 out. So (F, on
+  that build): the lugs' core ends 22 deep (`KB_SOCK`, tube64c: the lug's 9.1 N m x2 at 47 % of the 19.4 a 22 mm socket holds;
+  27 deep at the lug, 30 to 35 %), and the carrier's ties regrouped so none cross and no two sockets at a core hub stand within
+  25 deg: KL up to CKT (inboard of KB-CA), KF's top ties to the core's top centre CTR (`CARRIER_KB`, `CARRIER_KB_DROP`).
+  Screened on the way (F / M): the lugs' top ties to CKT (they cross KL-CA1 at mid length), KL to CKT with KF kept at CKT (18 deg
+  apart: the core's boss 111 mm3 into the carrier), KL to CTR (7.7 mm between its axis and KF-CKT's), no KL ties (L2 85.0 Hz).
+- The pass9 build (`duet/overseer/v2.py` ROW29, `design.py` KB node; frame model F, build M):
+  - Carrier: nothing from the cage (0 N); socket peak 281 N, 0.18 N m (pass8: 1042 N and 15.2 N m x2 at its worst sockets); the
+    setup's support is now the front strap's bar (the largest interface), 14 cases (8 landings x2, 3 wall hits, 3 handling on KL-CKT).
+  - Frame: landing worst 41.7 cm (B1-CS+; pass8 build 36.0, HL+-B0), none under 30; hits +x 1.38 (NA, Spark's waiver), -x 2.26, +-y 2.22 m/s;
+    FC 1188 Hz, side cameras 220, rear camera 308 (1744 before), L2 97.7 Hz with the pack held (103.9 before; 413 with the core
+    held): 2.3 Hz under the DEFAULT 100, the carrier no longer stiffens the rear cage. Open: the cheapest fix not found here.
+  - Mass (M): 2314.6 -> 2357.0 g (+42.4): two lugs 17.45 g each, the core +18.4 (four 22 mm sockets), the carrier -17.5
+    (79.9 -> 62.4), 6 x 4 tubes +6.5, epoxy +0.6. Balance (C): pack in 0.82 mm off the thrust centre (2.60 before), pack out 29.4
+    (32.3; the no-swap balance is not gated). Core 177.1 mm long (fits 180). Lugs are mirrors within 0.09 mm (M).
+  - Clearances (M): the lugs 2.3 mm off the carrier, 12.7 off the core, 21 off the pack, 12.5 off the straps; the carrier 0.70 off
+    the core (0.76 before); no clash among the lugs, carrier, core, pack, rear stop, straps, B3, CMB, rear pods and the tie tubes.
+    Swap: KL-CKT 35 mm and KF-CTR 25 mm off the pack and its path down.
+  - Other parts' loads (F, max socket force / moment, landings x2 and hits, pass8 build -> pass9): B1 / B5 2.7 -> 6.3 N m
+    (CML-B1, landing tilt 15 az 270), B3 2.3 -> 4.6 N m (KB-B3), CMB 4.4 -> 6.9 N m (CMB-KB), CML / CMR 128 -> 302 N, T3 / T4
+    0.57 -> 1.49 N m (T2-T3), core 10.5 -> 10.8 N m (and four new sockets at 862 to 872 N); down: B0 / B6, B7, P0 / P3, the head.
+    Their picks were rated on the old frame and need a re-rate on this one.
+- Mesh names (`duet/lib/design.py` write): node KB+ and node KB- both slug to node_kb.stl and the second overwrote the first (they
+  differ by 0.09 mm, over the 0.02 mirror test); the second now keeps its sign (node_kb_m.stl), only when two names collide.
+- Drawn first (M): `nox/solid_check.py` on the drawn carrier (pass9 `orig.stl`, 51.58 cm3) and its x-mirror: PASS; at erode 1.0
+  FAIL (two 0.71 mm walls at the setup frame's [-84.6, -57.6 / -54.4, 1.9]). Strength, `topo_rate.py carrier --pass pass9 --h 1.0`
+  (drawn, vm:1.54, layer rule on, 148 s, 4.3 GB peak): worst 3.95 (landing tilt 30 az 0 on XB7, x2), all 14 cases over their limit
+  (landings 0.92 to 1.98 as built against 0.5, hits 1.77 to 2.19, handling 1.19 to 1.48; `duet/overseer/topo_rates/carrier/
+  pass9_drawn.json`). Not saved as drawn: the run starts.
+- Runs: `duet/gh_runs/overseer_topo_carrier9.json`, x 1.0 / 1.3 / 1.6 (g100 / g130 / g160) with `--set body_conn=6`, 9000 s,
+  through `gh_job_verdict.sh` (rate.json, the split check, the gate plain and at erode 1.0 on the print file and its x-mirror,
+  verdict.json, as round 8); out `duet/overseer/topo_runs/carrier/pass9_g100` .. `pass9_g160`. GitHub run: RUN_ID.
+
 #### Round 6a: motor pod 1 and node CMB on their pass5 setups (GitHub run 47512940859, `duet/gh_runs/overseer_topo6a.json`)
 
 Pod 1 at x 1.0, 1.3 and 1.5 on finer grids (h 1.2 and 1.5; pass5's 1.8 left one-cell walls, 1.12 mm). CMB at h 1.5 and 1.2,
