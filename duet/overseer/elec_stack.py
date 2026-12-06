@@ -9,6 +9,9 @@ The electronics are a tower built bottom-up from above, every screw driven from 
                       his post height: board underside -63.5), the buck's pocket, rails and tie slots, and the flow clip's two Ø12 x 6.5
                       insert bosses (his flow clip v1 hangs under it, screwed on at the bench). Two raised ear plates (z -69..-66)
                       sit on the core's four pads and take 4 x M3 x 8 ISO 4762 straight down into Ruthex M3 inserts in the pads.
+                      It keeps HUB_CLEAR off the core's ten floor-level hubs (6 Dec, the core owner): the flow clip moved 33 back
+                      (sensor at x 23, unchanged clip: its ±17 screws sat on CH±), the plate ends at x 51.2, the side rails notch
+                      round CS± with an inboard bridge, the rear ear and the rails' rear ends are trimmed round CKB± and CKD±.
   Pi 5 + cooler       on the posts, held by 4 brass M2.5 x 20 + 6 M-F hex standoffs (5 AF, E) turned down through its holes into the
                       posts' inserts (fingers or a 5 mm socket).
   deck 1 (mid deck)   a 3.0 plate on the standoffs' tops (z -41.9..-38.9: 1.6 over the old shelf), 4 x M2.5 x 6 from above. It
@@ -64,6 +67,43 @@ PAD_BOLT = dict(size="M3 x 8", standard="ISO 4762 (2.5 hex)", head_d=5.5, head_h
                 insert="Ruthex M3 x 5.7 in the pad, hole Ø4.0 x 6.5 from the top (set by the core, from above)", washer=False)
 WAY_DEFAULT = "down from above"
 
+# ---------------------------------------------------------------------------------------------------- the flow sensor
+# 6 Dec (the core owner): his clip's two screws at (58, ±17) stood on the floor hubs CH± (57, ±16, -70.5) where the head booms land.
+# The clip and the sensor move back as one, unchanged (his clip v1, his ±17 screws 2 ahead of the sensor's centre) to x 23: the
+# bosses at (25, ±17) stand on the front cross bar and the buck plate, 1.4 off the Pi's front posts (closer, boss and post merge
+# into a neck); the clip (x 9 to 37) ends 2.0 behind the buck's first tie, which passes under deck 0 (BUCK_TIES; at x 29 the clip
+# sat under both: no order could build it).
+FLOW_C = (23.0, 0.0)                               # C (was elec_layout's (56, 0))
+FLOW_DX = FLOW_C[0] - EL.FLOW_C[0]                 # -33: his clip and the sensor, translated
+BUCK_TIES = (39.0, 46.0)                           # the buck's two tie slot pairs' x (was 36, 44: the clip is under x 37)
+FLOW_SCREWS = [(x + FLOW_DX, y) for x, y in EL.FLOW_SCREWS]
+
+# ---------------------------------------------------------------------------------------------------- the core's floor hubs
+# The merged frame's floor-level hubs as built (DS.bn on the merged frame, M, 6 Dec): ball radius and the socket collars along their
+# members (+y side; -y mirrored). Deck 0 keeps HUB_CLEAR off each; core_bench measures it on the built hubs and tubes.
+HUB_CLEAR = 1.0
+TUBE_R = 3.0                                       # the 6 mm tubes beyond the collars (spec)
+CORE_HUBS = [  # (name, centre, ball r, [(unit dir, collar length)])
+    ("CH", (57.0, 16.0, -70.5), 5.14, [((0.9871, 0.0921, 0.1307), 15.0)]),            # head boom HL-CH lands
+    ("CS", (2.5, 29.0, -74.0), 6.13, [((-0.0098, 0.9828, -0.1844), 21.0)]),           # side tie B1-CS
+    ("CQF", (57.0, 29.0, -74.0), 6.13, [((0.5821, 0.7956, 0.1677), 21.0)]),           # front pod chord P0-CQF
+    ("CKB", (-52.0, 16.0, -72.5), 5.14, [((-0.9366, 0.1136, 0.3315), 15.0)]),         # KF-CKB
+    ("CKD", (-52.0, 29.0, -72.5), 6.10, [((-0.6076, 0.7794, 0.1531), 33.65), ((-0.9145, 0.3619, 0.1809), 35.37)])]   # P1-CKD, KB-CKD
+
+
+def hub_keepout(extra=HUB_CLEAR + 0.2):
+    """the hubs, their collars and 80 of each tube, grown by extra (0.2 over HUB_CLEAR for the facets): deck 0's cutters"""
+    out = []
+    for nm, c, r, arms in CORE_HUBS:
+        for s in (1, -1):
+            cc = np.array([c[0], s * c[1], c[2]])
+            out.append(G.sphere(cc.tolist(), r + extra, seg=40))
+            for u, L in arms:
+                uu = np.array([u[0], s * u[1], u[2]])
+                out.append(G.cyl(cc.tolist(), (cc + uu * L).tolist(), r + extra, seg=40))
+                out.append(G.cyl(cc.tolist(), (cc + uu * (L + 80.0)).tolist(), TUBE_R + extra, seg=24))
+    return out
+
 
 def yr(a, b, s):
     return sorted((s * a, s * b))
@@ -75,21 +115,21 @@ def deck0():
     for s in (1, -1):
         ya, yb = yr(20.5, 28.5, s); sol.append(G.rbox([-45.5, ya, B0], [20.5, yb, B1], 1.0))          # side rails under the posts
         ya, yb = yr(8.0, 14.0, s); sol.append(G.rbox([12.5, ya, B0], [30.0, yb, B1], 1.0))            # to the buck plate
+        ya, yb = yr(15.5, 23.0, s); sol.append(G.rbox([-8.5, ya, B0], [13.5, yb, B1], 1.0))           # bridge inboard of CS's notch
     sol.append(G.rbox([-38.0, -28.5, B0], [-32.0, 28.5, B1], 1.0))                                   # rear cross bar
     sol.append(G.rbox([12.5, -28.5, B0], [20.5, 28.5, B1], 1.0))                                     # front cross bar
     sol.append(G.rbox([-38.0, -3.0, B0], [30.0, 3.0, B1], 1.0))                                      # centre bar
-    sol.append(G.rbox([28.0, -14.0, B0], [64.0, 14.0, B1], 1.0))                                     # buck and flow plate
-    sol.append(G.rbox([52.0, -23.0, B0], [64.0, 23.0, B1], 1.0))                                     # the flow bosses' tab
+    sol.append(G.rbox([28.0, -14.0, B0], [51.2, 14.0, B1], 1.0))                                     # buck plate (2.0 ahead of the pocket)
     for (x, y) in EL.PI_HOLES:                                                                        # the Pi's posts
         sol.append(G.cyl([x, y, B1 - 0.5], [x, y, EL.Z_PI], POST_D / 2, seg=40))
         cut.append(G.cyl([x, y, B0 - 1.0], [x, y, EL.Z_PI + 1.0], INS25[0] / 2, seg=24))           # through: no solid lump at the base
     for s in (1, -1):                                                                                 # buck rails (2.0 x 4)
         ya, yb = yr(10.3, 12.3, s); sol.append(G.box([32.0, ya, B1 - 0.5], [50.0, yb, B1 + 4.0]))
-    for xa in (36.0, 44.0):                                                                           # buck tie slots
+    for xa in BUCK_TIES:                                                                              # buck tie slots
         for s in (1, -1):
             ya, yb = yr(8.3, 11.5, s); cut.append(G.box([xa, ya, B0 - 1], [xa + 1.6, yb, B1 + 1]))
     cut.append(G.box([32.8, -10.2, B1 - 0.5], [49.2, 10.2, B1 + 1.0]))                              # buck pocket 0.5 (2.0 under the Pi)
-    for (x, y) in EL.FLOW_SCREWS:                                                                     # his flow feet, inserts from below
+    for (x, y) in FLOW_SCREWS:                                                                        # his flow feet, inserts from below
         sol.append(G.cyl([x, y, B0], [x, y, B0 + EL.BOSS[1]], EL.BOSS[0] / 2, seg=40))
         cut.append(G.cyl([x, y, B0 - 1.0], [x, y, B0 + 7.0], INS3[0] / 2, seg=24))
     # ears: the rear one over both rear pads on a riser off the rear cross bar; the front two on risers beside the buck rails
@@ -98,12 +138,13 @@ def deck0():
     for s in (1, -1):
         x, y = PADS[2]["xy"]; y *= s
         sol.append(G.cyl([x, y, E0], [x, y, E1], PAD_D / 2, seg=40))
-        ya, yb = yr(12.3, abs(y), s); sol.append(G.rbox([x - 6.0, ya, E0], [x + 6.0, yb, E1], 1.0))
-        ya, yb = yr(12.3, 15.0, s); sol.append(G.rbox([x - 6.0, ya, B0], [x + 6.0, yb, E1], 1.0))
+        ya, yb = yr(12.3, abs(y), s); sol.append(G.rbox([x - 6.0, ya, E0], [x + 5.5, yb, E1], 1.0))
+        ya, yb = yr(12.3, 14.6, s); sol.append(G.rbox([x - 6.5, ya, B0], [x + 3.0, yb, E1], 1.0))      # riser 2.3 (4.3 with the rail)
+        ya, yb = yr(10.0, 16.5, s); sol.append(G.rbox([x - 9.0, ya, B0], [x + 6.2, yb, B1], 1.0))      # the plate widened under the riser
     for P in PADS:
         x, y = P["xy"]; cut.append(G.cyl([x, y, E0 - 1.0], [x, y, E1 + 1.0], 1.7, seg=24))           # Ø3.4 bolt holes
         cut.append(G.cyl([x, y, B0 - 1.0], [x, y, E0], PAD_D / 2 + PAD_CLEAR, seg=48))             # the pad's room
-    return G.diff(G.union(sol), cut)
+    return G.diff(G.union(sol), cut + hub_keepout())
 
 
 # ---------------------------------------------------------------------------------------------------- deck 1
@@ -163,9 +204,9 @@ def hw_points(where):
     if where == "studs_fc":
         return [(x, y, Z_FC) for x, y in EL.STUDS]
     if where == "flow":
-        return [(x, y, B0 - 2.0) for x, y in EL.FLOW_SCREWS]
+        return [(x, y, B0 - 2.0) for x, y in FLOW_SCREWS]
     if where == "ties":
-        return [(40.0, 0.0, B1), (40.0, 0.0, B1), (43.0, 0.0, M1), (43.0, 0.0, M1), (41.0, -29.0, M1), (-37.0, 11.0, M1),
+        return [(BUCK_TIES[0] + 0.8, 0.0, B1), (BUCK_TIES[1] + 0.8, 0.0, B1), (43.0, 0.0, M1), (43.0, 0.0, M1), (41.0, -29.0, M1), (-37.0, 11.0, M1),
                 (-37.0, -11.0, M1)]
     raise KeyError(where)
 
@@ -183,8 +224,10 @@ def carried(P=None):
         lay = "deck 1" if d["name"] in UP else ("under deck 0" if d["name"].startswith("flow") else "deck 0")
         if d["name"] in UP:
             c[2] += DZ_UP
+        if d["name"].startswith("flow"):
+            c[0] += FLOW_DX
         out.append((d["name"], float(d["mass_g"]), c, d.get("size_tag", "E").split()[0] if d.get("size_tag") else "E", lay))
-    for nm, (lo, hi) in (("flow clip (his v1)", ([49.1, -11.2, -85.8], [62.9, 11.2, -76.0])),):
+    for nm, (lo, hi) in (("flow clip (his v1)", ([49.1 + FLOW_DX, -11.2, -85.8], [62.9 + FLOW_DX, 11.2, -76.0])),):
         out.append((nm, 5.0, (np.asarray(lo) + np.asarray(hi)) / 2, "E", "under deck 0"))
     rho = MATS.rho(MAT)
     for nm, fn, lay in (("deck 0", deck0, "deck 0"), ("deck 1", deck1, "deck 1")):
@@ -269,10 +312,15 @@ def envelope():
     """the stack's keep-out boxes (drone frame): the core keeps its structure 1.0 outside them"""
     lo_pi, hi_pi = EL.pi_box("board"); lo_c, hi_c = EL.pi_box("cooler"); lo_p, hi_p = EL.pi_box("ports"); lo_g, hi_g = EL.pi_box("plugs")
     return [
-        dict(name="deck 0 with its buck and the Pi's posts", lo=[-54.5, -28.5, B0], hi=[64.0, 28.5, EL.Z_PI], tag="C"),
-        dict(name="flow sensor in his clip, under deck 0", lo=[45.2, -11.2, -85.8], hi=[66.8, 11.2, B0], tag="E"),
-        dict(name="flow sensor's field (down, 30 deg half-angle cone from the lens, E)", apex=[56.0, 0.0, -82.4], axis=[0, 0, -1],
+        dict(name="deck 0 with its buck and the Pi's posts (less the hubs' keep-outs)", lo=[-54.5, -28.5, B0], hi=[51.2, 28.5, EL.Z_PI],
+             tag="C"),
+        dict(name="flow sensor in his clip, under deck 0", lo=[FLOW_C[0] - 14.0, -11.2, -85.8], hi=[FLOW_C[0] + 14.0, 11.2, B0], tag="C"),
+        dict(name="his clip's flange and screw heads, under deck 0", lo=[FLOW_SCREWS[0][0] - 6.0, -23.0, B0 - 6.5],
+             hi=[FLOW_SCREWS[0][0] + 6.0, 23.0, B0], tag="C"),
+        dict(name="flow sensor's field (down, 30 deg half-angle cone from the lens, E)", apex=[FLOW_C[0], 0.0, -82.4], axis=[0, 0, -1],
              half_deg=30.0, tag="E"),
+        dict(name="flow lead: out the clip's nose (+x), up ahead of the buck (x 51 to 56, y +-8) to deck 1's front edge, E",
+             lo=[FLOW_C[0] + 14.0, -8.0, -80.0], hi=[56.0, 8.0, M0], tag="E"),
         dict(name="Pi 5 with cooler, ports and standoffs", lo=[min(lo_pi[0], lo_c[0]), -28.0, EL.Z_PI], hi=[hi_p[0], 28.0, M0], tag="spec/E"),
         dict(name="Pi's plugs' room (USB-A / RJ45 cables, ahead of the ports: the core's front stays open here)", lo=lo_g, hi=hi_g, tag="C"),
         dict(name="Pi's USB-C / micro HDMI side (+y edge, unused: the Pi is fed through the GPIO)", lo=[-45.0, 28.0, EL.Z_PI - 1.0],
@@ -328,6 +376,14 @@ def interface():
                             "deck 1 down onto the standoffs, 4 x M2.5 x 6 from above",
                             "4-in-1 onto deck 1's bosses, spacers, grommets, FC; 4 x M3 x 20 from above"],
                      fc_slide_out="replaced: the FC is the top layer and lifts straight up after its 4 screws; deck 1 lifts off with all on it after its 4"),
+        flow=dict(sensor_centre=[FLOW_C[0], FLOW_C[1]], screws=[list(p) for p in FLOW_SCREWS], clip_pose_from_elec_layout=[FLOW_DX, 0.0, 0.0],
+                  note="his flow clip v1 and the MTF-02P, unchanged, moved 33 back from elec_layout's FLOW_C (56, 0): its screws at (58, "
+                       "+-17) stood on the floor hubs CH+- (6 Dec, the core owner). elec_layout's FLOW_C and the V2 flow parts follow this", tag="C"),
+        core_hubs=dict(clearance_mm=HUB_CLEAR, hubs=[dict(name=f"{nm}{'+' if s > 0 else '-'}", centre=[c[0], s * c[1], c[2]], ball_r=r,
+                                                          collars=[dict(u=[u[0], s * u[1], u[2]], length=L) for u, L in arms])
+                                                     for nm, c, r, arms in CORE_HUBS for s in (1, -1)],
+                       note="the merged frame's floor-level hubs as built (DS.bn, M): deck 0 is cut HUB_CLEAR + 0.2 round each hub, collar "
+                            "and its tube; core_bench.json 'core_hubs' gives the gaps measured on the built hubs and tubes"),
         tool_paths=tool_paths(),
         loads=dict(rule=f"rigid stack on four equal pads (least-norm pad forces carrying the case's force and moment); landing and wall hit "
                         f"at {G_HELD:g} g (E, the frame model's 35 g corner-hit level as the held parts' deceleration; req_loads' own "
