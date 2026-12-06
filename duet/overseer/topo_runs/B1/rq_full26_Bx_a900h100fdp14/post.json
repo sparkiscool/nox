@@ -1,0 +1,95 @@
+{
+ "node": "B1",
+ "run": "rq_full26_Bx_a900h100fdp14",
+ "mass_g": 27.67,
+ "drawn_g": 13.96,
+ "worst_drawn": 2.468,
+ "worst_topo": 0.604,
+ "accepted": true,
+ "solid": {
+  "solid_check_print": true,
+  "wall2_print": true,
+  "solid_check_mirror": true,
+  "wall2_mirror": true
+ },
+ "solid_lines": {
+  "solid_check_print": "duet/overseer/topo_runs/B1/rq_full26_Bx_a900h100fdp14/B1_print.stl PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [16962.7], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 0, 'ok': True}",
+  "wall2_print": "duet/overseer/topo_runs/B1/rq_full26_Bx_a900h100fdp14/B1_print.stl PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [16065.5], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 2, 'ok': True}",
+  "solid_check_mirror": "/home/runner/work/nox/nox/duet/gh_runs/work/B1_rq_full26_Bx_a900h100fdp14/B1_print_mirror.stl PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [16933.9], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 0, 'ok': True}",
+  "wall2_mirror": "/home/runner/work/nox/nox/duet/gh_runs/work/B1_rq_full26_Bx_a900h100fdp14/B1_print_mirror.stl PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [16031.5], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 1, 'ok': True}"
+ },
+ "req": {
+  "landing": 0.15,
+  "hit": 0.082,
+  "handling": 0.604,
+  "thrust": 0.004
+ },
+ "req_pass": true,
+ "pullout": 0.348,
+ "fields_grown_mm3": 0.0,
+ "fields_room_mm3": 0.0,
+ "landing_spec": "a900h100fdp14=duet/overseer/topo_runs/B1/rq_full26_Bx_a900h100fdp14@B0:0.981,B2:0.981,CML:0.989,CS+:0.986,T1:0.989,T2:0.981",
+ "land_v1_cm": 34.5,
+ "land_v1_fail": "moment_j: RC-T7",
+ "land_v1_node_cm": null,
+ "land_v1_rc": 0,
+ "print_face": {
+  "passes": false,
+  "error": null,
+  "hits": 60,
+  "flip_clear": null,
+  "best": [
+   [
+    [
+     -0.707,
+     0.0,
+     -0.707
+    ],
+    false,
+    false,
+    11
+   ],
+   [
+    [
+     -0.707,
+     0.707,
+     0.0
+    ],
+    false,
+    false,
+    14
+   ],
+   [
+    [
+     -1.0,
+     0.0,
+     0.0
+    ],
+    false,
+    false,
+    15
+   ],
+   [
+    [
+     0.0,
+     -0.707,
+     -0.707
+    ],
+    false,
+    false,
+    16
+   ]
+  ]
+ },
+ "print_face_ok": false,
+ "ok": false,
+ "h": 1.0,
+ "gen_cm3": 12.6,
+ "scale": 9.0,
+ "layout": "Bx",
+ "sets": [
+  "finish=drawn"
+ ],
+ "run_cases": 62,
+ "job_s": 2011
+}
