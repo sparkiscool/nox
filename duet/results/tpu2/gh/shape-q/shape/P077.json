@@ -1,0 +1,4604 @@
+{
+ "id": "P077",
+ "family": "walls",
+ "label": "R 20 x 40 column, 3 walls, 240 C",
+ "mat": "air240",
+ "level": "main",
+ "shape": "R 20 x 40 column, 3 walls",
+ "material": {
+  "name": "Flex TPU Air at 240 C",
+  "T": 240,
+  "shore": 78,
+  "rho_g": 0.88,
+  "yield_MPa": 6.3,
+  "break_MPa": 10.3,
+  "flow": 0.85,
+  "flow_range": "85 to 90 %",
+  "src": "Siraya TDS (P)",
+  "k": 0.1895,
+  "d": 0.7652
+ },
+ "foot_stress": {
+  "F_peak_N": 2050.0,
+  "wall_stress_MPa": 13.75,
+  "break_MPa": 10.3,
+  "may_tear": true,
+  "note": "the peak foot force over its footprint's solid wall area (footprint x infill x the foam's solid fraction), E; against Siraya's break strength (P). Reported only: the feet are sacrificial"
+ },
+ "spec": {
+  "kind": "column",
+  "pattern": "honeycomb",
+  "wall": 1.2,
+  "step": null,
+  "walls": 3,
+  "saucer": true,
+  "a": 20.0,
+  "H": 40.0,
+  "layers": [
+   [
+    0.0,
+    0.155
+   ]
+  ],
+  "mat": "air240",
+  "E_t": 2.5,
+  "F_t": 144.1,
+  "E_cap": 2.593,
+  "_tuned_from": [
+   0.15
+  ]
+ },
+ "specs_at": {},
+ "mass_g": 2396.0,
+ "feet_g": {
+  "tpu": 14.924,
+  "saucer": 4.531,
+  "part": 22.185,
+  "tip": 22.789
+ },
+ "crown_mm": 39.98,
+ "floor_mm": 4.4,
+ "footprint_r": 20.0,
+ "laws": {
+  "0.0": {
+   "sup": [
+    -2.73,
+    39.96
+   ],
+   "stroke": 26.71,
+   "hard_contact": false,
+   "th": 0.0,
+   "plateau": 140.7,
+   "F1J": 141.1,
+   "E85": 3.436
+  },
+  "15.0": {
+   "sup": [
+    17.35,
+    39.96
+   ],
+   "stroke": 33.28,
+   "hard_contact": false,
+   "th": 15.0,
+   "plateau": 77.0,
+   "F1J": 92.4,
+   "E85": 2.254
+  },
+  "30.0": {
+   "sup": [
+    18.64,
+    39.5
+   ],
+   "stroke": 32.63,
+   "hard_contact": false,
+   "th": 30.0,
+   "plateau": 27.6,
+   "F1J": 69.5,
+   "E85": 1.176
+  },
+  "45.0": {
+   "sup": [
+    18.82,
+    39.32
+   ],
+   "stroke": 26.62,
+   "hard_contact": false,
+   "th": 45.0,
+   "plateau": 7.8,
+   "F1J": 2050.1,
+   "E85": 0.381
+  }
+ },
+ "node_u30": 1.143,
+ "node_case": "one foot XB3 tilt 30",
+ "node_where": "NA-B6",
+ "node_check": "pullout_i",
+ "node_flat": 0.508,
+ "node_tilt": 1.143,
+ "node_tilt_case": "one foot XB3 tilt 30",
+ "strap_u30": 1.0,
+ "strap_case": "one foot XB3 tilt 30",
+ "all_u30": 1.143,
+ "stroke_max": {
+  "case": "tilt30 az180",
+  "foot": "XB7",
+  "crush": 26.92,
+  "F": 2050.0,
+  "frac": 1.011,
+  "jump": 47.36
+ },
+ "hard": [
+  {
+   "case": "tilt10 az0",
+   "foot": "XB3",
+   "crush": 28.27,
+   "frac": 0.856,
+   "jump": 1.37,
+   "why": "past 85 % of its stroke"
+  },
+  {
+   "case": "tilt10 az180",
+   "foot": "XB1",
+   "crush": 4.98,
+   "frac": 0.149,
+   "jump": 2.0,
+   "why": "a force jump on its curve"
+  },
+  {
+   "case": "tilt10 az180",
+   "foot": "XB5",
+   "crush": 4.93,
+   "frac": 0.148,
+   "jump": 2.02,
+   "why": "a force jump on its curve"
+  },
+  {
+   "case": "tilt20 az0",
+   "foot": "XB3",
+   "crush": 29.6,
+   "frac": 0.948,
+   "jump": 7.49,
+   "why": "past 85 % of its stroke"
+  },
+  {
+   "case": "tilt20 az45",
+   "foot": "XB0",
+   "crush": 28.6,
+   "frac": 0.859,
+   "jump": 1.72,
+   "why": "past 85 % of its stroke"
+  },
+  {
+   "case": "tilt20 az45",
+   "foot": "XB2",
+   "crush": 28.96,
+   "frac": 0.877,
+   "jump": 1.93,
+   "why": "past 85 % of its stroke"
+  },
+  {
+   "case": "tilt20 az45",
+   "foot": "XB7",
+   "crush": 5.81,
+   "frac": 0.175,
+   "jump": 1.68,
+   "why": "a force jump on its curve"
+  },
+  {
+   "case": "tilt20 az90",
+   "foot": "XB4",
+   "crush": 27.47,
+   "frac": 0.852,
+   "jump": 1.13,
+   "why": "past 85 % of its stroke"
+  },
+  {
+   "case": "tilt20 az90",
+   "foot": "XB5",
+   "crush": 29.85,
+   "frac": 0.956,
+   "jump": 9.14,
+   "why": "past 85 % of its stroke"
+  },
+  {
+   "case": "tilt20 az90",
+   "foot": "XB7",
+   "crush": 5.62,
+   "frac": 0.17,
+   "jump": 1.8,
+   "why": "a force jump on its curve"
+  },
+  {
+   "case": "tilt20 az135",
+   "foot": "XB5",
+   "crush": 28.78,
+   "frac": 0.892,
+   "jump": 1.77,
+   "why": "past 85 % of its stroke"
+  },
+  {
+   "case": "tilt20 az180",
+   "foot": "XB7",
+   "crush": 30.62,
+   "frac": 0.981,
+   "jump": 13.75,
+   "why": "past 85 % of its stroke"
+  },
+  {
+   "case": "tilt20 az225",
+   "foot": "XB1",
+   "crush": 29.03,
+   "frac": 0.9,
+   "jump": 1.89,
+   "why": "past 85 % of its stroke"
+  },
+  {
+   "case": "tilt20 az270",
+   "foot": "XB1",
+   "crush": 29.79,
+   "frac": 0.954,
+   "jump": 8.76,
+   "why": "past 85 % of its stroke"
+  },
+  {
+   "case": "tilt20 az270",
+   "foot": "XB7",
+   "crush": 5.81,
+   "frac": 0.176,
+   "jump": 1.75,
+   "why": "a force jump on its curve"
+  },
+  {
+   "case": "tilt20 az315",
+   "foot": "XB4",
+   "crush": 28.65,
+   "frac": 0.868,
+   "jump": 1.69,
+   "why": "past 85 % of its stroke"
+  },
+  {
+   "case": "tilt20 az315",
+   "foot": "XB6",
+   "crush": 28.6,
+   "frac": 0.859,
+   "jump": 1.71,
+   "why": "past 85 % of its stroke"
+  },
+  {
+   "case": "tilt20 az315",
+   "foot": "XB7",
+   "crush": 5.95,
+   "frac": 0.179,
+   "jump": 1.64,
+   "why": "a force jump on its curve"
+  },
+  {
+   "case": "tilt30 az0",
+   "foot": "XB3",
+   "crush": 26.72,
+   "frac": 1.004,
+   "jump": 17.43,
+   "why": "past 85 % of its stroke"
+  },
+  {
+   "case": "tilt30 az0",
+   "foot": "XB7",
+   "crush": 28.8,
+   "frac": 0.865,
+   "jump": 2.13,
+   "why": "past 85 % of its stroke"
+  },
+  {
+   "case": "tilt30 az45",
+   "foot": "XB0",
+   "crush": 30.41,
+   "frac": 0.932,
+   "jump": 4.95,
+   "why": "past 85 % of its stroke"
+  },
+  {
+   "case": "tilt30 az45",
+   "foot": "XB1",
+   "crush": 5.74,
+   "frac": 0.173,
+   "jump": 1.78,
+   "why": "a force jump on its curve"
+  },
+  {
+   "case": "tilt30 az45",
+   "foot": "XB2",
+   "crush": 29.89,
+   "frac": 0.927,
+   "jump": 3.25,
+   "why": "past 85 % of its stroke"
+  },
+  {
+   "case": "tilt30 az45",
+   "foot": "XB3",
+   "crush": 27.51,
+   "frac": 0.986,
+   "jump": 1.52,
+   "why": "past 85 % of its stroke"
+  },
+  {
+   "case": "tilt30 az45",
+   "foot": "XB4",
+   "crush": 25.42,
+   "frac": 0.955,
+   "jump": 1.14,
+   "why": "past 85 % of its stroke"
+  },
+  {
+   "case": "tilt30 az45",
+   "foot": "XB5",
+   "crush": 28.13,
+   "frac": 1.008,
+   "jump": 29.15,
+   "why": "past 85 % of its stroke"
+  },
+  {
+   "case": "tilt30 az45",
+   "foot": "XB7",
+   "crush": 4.38,
+   "frac": 0.132,
+   "jump": 2.39,
+   "why": "a force jump on its curve"
+  },
+  {
+   "case": "tilt30 az90",
+   "foot": "XB1",
+   "crush": 29.19,
+   "frac": 0.877,
+   "jump": 2.59,
+   "why": "past 85 % of its stroke"
+  },
+  {
+   "case": "tilt30 az90",
+   "foot": "XB4",
+   "crush": 25.25,
+   "frac": 0.905,
+   "jump": 1.08,
+   "why": "past 85 % of its stroke"
+  },
+  {
+   "case": "tilt30 az90",
+   "foot": "XB5",
+   "crush": 26.72,
+   "frac": 1.004,
+   "jump": 17.09,
+   "why": "past 85 % of its stroke"
+  },
+  {
+   "case": "tilt30 az135",
+   "foot": "XB0",
+   "crush": 30.28,
+   "frac": 0.928,
+   "jump": 3.6,
+   "why": "past 85 % of its stroke"
+  },
+  {
+   "case": "tilt30 az135",
+   "foot": "XB2",
+   "crush": 28.61,
+   "frac": 0.86,
+   "jump": 1.89,
+   "why": "past 85 % of its stroke"
+  },
+  {
+   "case": "tilt30 az135",
+   "foot": "XB3",
+   "crush": 4.55,
+   "frac": 0.137,
+   "jump": 2.35,
+   "why": "a force jump on its curve"
+  },
+  {
+   "case": "tilt30 az135",
+   "foot": "XB5",
+   "crush": 28.11,
+   "frac": 1.007,
+   "jump": 26.45,
+   "why": "past 85 % of its stroke"
+  },
+  {
+   "case": "tilt30 az180",
+   "foot": "XB3",
+   "crush": 30.41,
+   "frac": 0.914,
+   "jump": 2.96,
+   "why": "past 85 % of its stroke"
+  },
+  {
+   "case": "tilt30 az180",
+   "foot": "XB7",
+   "crush": 26.92,
+   "frac": 1.011,
+   "jump": 47.36,
+   "why": "past 85 % of its stroke"
+  },
+  {
+   "case": "tilt30 az225",
+   "foot": "XB1",
+   "crush": 28.07,
+   "frac": 1.006,
+   "jump": 21.68,
+   "why": "past 85 % of its stroke"
+  },
+  {
+   "case": "tilt30 az225",
+   "foot": "XB4",
+   "crush": 28.6,
+   "frac": 0.859,
+   "jump": 1.88,
+   "why": "past 85 % of its stroke"
+  },
+  {
+   "case": "tilt30 az225",
+   "foot": "XB6",
+   "crush": 30.39,
+   "frac": 0.931,
+   "jump": 4.74,
+   "why": "past 85 % of its stroke"
+  },
+  {
+   "case": "tilt30 az270",
+   "foot": "XB1",
+   "crush": 26.9,
+   "frac": 1.011,
+   "jump": 45.52,
+   "why": "past 85 % of its stroke"
+  },
+  {
+   "case": "tilt30 az270",
+   "foot": "XB2",
+   "crush": 26.05,
+   "frac": 0.933,
+   "jump": 1.15,
+   "why": "past 85 % of its stroke"
+  },
+  {
+   "case": "tilt30 az270",
+   "foot": "XB5",
+   "crush": 29.08,
+   "frac": 0.874,
+   "jump": 2.47,
+   "why": "past 85 % of its stroke"
+  },
+  {
+   "case": "tilt30 az315",
+   "foot": "XB1",
+   "crush": 28.1,
+   "frac": 1.007,
+   "jump": 25.7,
+   "why": "past 85 % of its stroke"
+  },
+  {
+   "case": "tilt30 az315",
+   "foot": "XB2",
+   "crush": 26.7,
+   "frac": 1.003,
+   "jump": 13.89,
+   "why": "past 85 % of its stroke"
+  },
+  {
+   "case": "tilt30 az315",
+   "foot": "XB3",
+   "crush": 27.99,
+   "frac": 1.003,
+   "jump": 12.63,
+   "why": "past 85 % of its stroke"
+  },
+  {
+   "case": "tilt30 az315",
+   "foot": "XB4",
+   "crush": 27.62,
+   "frac": 0.856,
+   "jump": 1.21,
+   "why": "past 85 % of its stroke"
+  },
+  {
+   "case": "tilt30 az315",
+   "foot": "XB5",
+   "crush": 5.57,
+   "frac": 0.168,
+   "jump": 1.83,
+   "why": "a force jump on its curve"
+  },
+  {
+   "case": "tilt30 az315",
+   "foot": "XB6",
+   "crush": 30.4,
+   "frac": 0.932,
+   "jump": 4.92,
+   "why": "past 85 % of its stroke"
+  },
+  {
+   "case": "one foot XB0 tilt 30",
+   "foot": "XB0",
+   "crush": 30.41,
+   "frac": 0.932,
+   "jump": 5.01,
+   "why": "past 85 % of its stroke"
+  },
+  {
+   "case": "one foot XB0 tilt 30",
+   "foot": "XB2",
+   "crush": 29.77,
+   "frac": 0.923,
+   "jump": 1.82,
+   "why": "past 85 % of its stroke"
+  },
+  {
+   "case": "one foot XB0 tilt 30",
+   "foot": "XB4",
+   "crush": 26.65,
+   "frac": 1.001,
+   "jump": 6.39,
+   "why": "past 85 % of its stroke"
+  },
+  {
+   "case": "one foot XB0 tilt 30",
+   "foot": "XB5",
+   "crush": 28.08,
+   "frac": 1.006,
+   "jump": 23.2,
+   "why": "past 85 % of its stroke"
+  },
+  {
+   "case": "one foot XB1 tilt 30",
+   "foot": "XB1",
+   "crush": 29.15,
+   "frac": 0.876,
+   "jump": 2.55,
+   "why": "past 85 % of its stroke"
+  },
+  {
+   "case": "one foot XB1 tilt 30",
+   "foot": "XB4",
+   "crush": 25.95,
+   "frac": 0.93,
+   "jump": 1.12,
+   "why": "past 85 % of its stroke"
+  },
+  {
+   "case": "one foot XB1 tilt 30",
+   "foot": "XB5",
+   "crush": 26.9,
+   "frac": 1.011,
+   "jump": 45.25,
+   "why": "past 85 % of its stroke"
+  },
+  {
+   "case": "one foot XB2 tilt 30",
+   "foot": "XB0",
+   "crush": 30.44,
+   "frac": 0.933,
+   "jump": 5.28,
+   "why": "past 85 % of its stroke"
+  },
+  {
+   "case": "one foot XB2 tilt 30",
+   "foot": "XB2",
+   "crush": 28.61,
+   "frac": 0.86,
+   "jump": 1.89,
+   "why": "past 85 % of its stroke"
+  },
+  {
+   "case": "one foot XB2 tilt 30",
+   "foot": "XB3",
+   "crush": 5.06,
+   "frac": 0.152,
+   "jump": 2.03,
+   "why": "a force jump on its curve"
+  },
+  {
+   "case": "one foot XB2 tilt 30",
+   "foot": "XB5",
+   "crush": 28.1,
+   "frac": 1.007,
+   "jump": 25.41,
+   "why": "past 85 % of its stroke"
+  },
+  {
+   "case": "one foot XB3 tilt 30",
+   "foot": "XB3",
+   "crush": 30.42,
+   "frac": 0.914,
+   "jump": 2.95,
+   "why": "past 85 % of its stroke"
+  },
+  {
+   "case": "one foot XB3 tilt 30",
+   "foot": "XB7",
+   "crush": 26.86,
+   "frac": 1.009,
+   "jump": 38.61,
+   "why": "past 85 % of its stroke"
+  },
+  {
+   "case": "one foot XB4 tilt 30",
+   "foot": "XB1",
+   "crush": 28.07,
+   "frac": 1.006,
+   "jump": 22.2,
+   "why": "past 85 % of its stroke"
+  },
+  {
+   "case": "one foot XB4 tilt 30",
+   "foot": "XB3",
+   "crush": 4.31,
+   "frac": 0.13,
+   "jump": 2.41,
+   "why": "a force jump on its curve"
+  },
+  {
+   "case": "one foot XB4 tilt 30",
+   "foot": "XB4",
+   "crush": 28.61,
+   "frac": 0.86,
+   "jump": 1.89,
+   "why": "past 85 % of its stroke"
+  },
+  {
+   "case": "one foot XB4 tilt 30",
+   "foot": "XB6",
+   "crush": 30.39,
+   "frac": 0.931,
+   "jump": 4.78,
+   "why": "past 85 % of its stroke"
+  },
+  {
+   "case": "one foot XB5 tilt 30",
+   "foot": "XB1",
+   "crush": 26.81,
+   "frac": 1.007,
+   "jump": 31.26,
+   "why": "past 85 % of its stroke"
+  },
+  {
+   "case": "one foot XB5 tilt 30",
+   "foot": "XB2",
+   "crush": 27.16,
+   "frac": 0.973,
+   "jump": 1.43,
+   "why": "past 85 % of its stroke"
+  },
+  {
+   "case": "one foot XB5 tilt 30",
+   "foot": "XB5",
+   "crush": 29.17,
+   "frac": 0.876,
+   "jump": 2.57,
+   "why": "past 85 % of its stroke"
+  },
+  {
+   "case": "one foot XB6 tilt 30",
+   "foot": "XB1",
+   "crush": 28.04,
+   "frac": 1.005,
+   "jump": 18.83,
+   "why": "past 85 % of its stroke"
+  },
+  {
+   "case": "one foot XB6 tilt 30",
+   "foot": "XB2",
+   "crush": 26.63,
+   "frac": 1.001,
+   "jump": 4.17,
+   "why": "past 85 % of its stroke"
+  },
+  {
+   "case": "one foot XB6 tilt 30",
+   "foot": "XB4",
+   "crush": 29.84,
+   "frac": 0.925,
+   "jump": 2.62,
+   "why": "past 85 % of its stroke"
+  },
+  {
+   "case": "one foot XB6 tilt 30",
+   "foot": "XB6",
+   "crush": 30.41,
+   "frac": 0.932,
+   "jump": 5.01,
+   "why": "past 85 % of its stroke"
+  },
+  {
+   "case": "one foot XB7 tilt 30",
+   "foot": "XB0",
+   "crush": 27.9,
+   "frac": 0.855,
+   "jump": 1.21,
+   "why": "past 85 % of its stroke"
+  },
+  {
+   "case": "one foot XB7 tilt 30",
+   "foot": "XB3",
+   "crush": 26.83,
+   "frac": 1.008,
+   "jump": 33.96,
+   "why": "past 85 % of its stroke"
+  },
+  {
+   "case": "one foot XB7 tilt 30",
+   "foot": "XB5",
+   "crush": 4.11,
+   "frac": 0.127,
+   "jump": 2.53,
+   "why": "a force jump on its curve"
+  },
+  {
+   "case": "one foot XB7 tilt 30",
+   "foot": "XB7",
+   "crush": 28.75,
+   "frac": 0.864,
+   "jump": 2.07,
+   "why": "past 85 % of its stroke"
+  }
+ ],
+ "bottomed_hard": true,
+ "scan": [
+  {
+   "case": "flat",
+   "h": 30.0,
+   "u_node": 0.508,
+   "check": "pullout_j",
+   "where": "CMB-T4",
+   "u_strap": 0.379,
+   "u_all": 0.508,
+   "all_where": "CMB-T4",
+   "feet": [
+    [
+     "XB0",
+     8.08,
+     141.0,
+     0.303,
+     1.0
+    ],
+    [
+     "XB6",
+     8.03,
+     141.0,
+     0.301,
+     1.0
+    ],
+    [
+     "XB2",
+     13.85,
+     90.0,
+     0.416,
+     1.03
+    ],
+    [
+     "XB3",
+     14.52,
+     90.0,
+     0.436,
+     1.03
+    ],
+    [
+     "XB4",
+     13.76,
+     89.0,
+     0.414,
+     1.03
+    ]
+   ],
+   "hard": [],
+   "decel_g": 34.5,
+   "members": [
+    [
+     "CMB-T4",
+     0.508
+    ],
+    [
+     "CMB-T3",
+     0.507
+    ],
+    [
+     "P1-B2",
+     0.29
+    ],
+    [
+     "P2-B4",
+     0.29
+    ]
+   ],
+   "th": {
+    "B0": 0.0,
+    "B1": 15.0,
+    "B2": 15.0,
+    "B3": 15.0,
+    "B4": 15.0,
+    "B5": 15.0,
+    "B6": 0.0,
+    "B7": 15.0
+   }
+  },
+  {
+   "case": "tilt10 az0",
+   "h": 30.0,
+   "u_node": 0.386,
+   "check": "pullout_j",
+   "where": "CMB-T3",
+   "u_strap": 0.293,
+   "u_all": 0.386,
+   "all_where": "CMB-T3",
+   "feet": [
+    [
+     "XB3",
+     28.27,
+     113.0,
+     0.856,
+     1.37
+    ],
+    [
+     "XB7",
+     13.23,
+     111.0,
+     0.421,
+     1.0
+    ],
+    [
+     "XB0",
+     13.11,
+     96.0,
+     0.397,
+     1.02
+    ],
+    [
+     "XB6",
+     13.07,
+     96.0,
+     0.396,
+     1.02
+    ],
+    [
+     "XB2",
+     23.52,
+     82.0,
+     0.708,
+     1.03
+    ]
+   ],
+   "hard": [
+    {
+     "foot": "XB3",
+     "crush": 28.27,
+     "frac": 0.856,
+     "jump": 1.37,
+     "why": "past 85 % of its stroke"
+    }
+   ],
+   "decel_g": 16.4,
+   "members": [
+    [
+     "CMB-T3",
+     0.386
+    ],
+    [
+     "CMB-T4",
+     0.386
+    ],
+    [
+     "NA-B6",
+     0.212
+    ],
+    [
+     "NA-B0",
+     0.212
+    ]
+   ],
+   "th": {
+    "B0": 10.0,
+    "B1": 17.5,
+    "B2": 22.5,
+    "B3": 25.0,
+    "B4": 22.5,
+    "B5": 17.5,
+    "B6": 10.0,
+    "B7": 5.0
+   }
+  },
+  {
+   "case": "tilt10 az45",
+   "h": 30.0,
+   "u_node": 0.413,
+   "check": "pullout_j",
+   "where": "CMB-T4",
+   "u_strap": 0.322,
+   "u_all": 0.413,
+   "all_where": "CMB-T4",
+   "feet": [
+    [
+     "XB0",
+     17.75,
+     99.0,
+     0.537,
+     1.02
+    ],
+    [
+     "XB6",
+     11.23,
+     94.0,
+     0.34,
+     1.02
+    ],
+    [
+     "XB1",
+     9.13,
+     92.0,
+     0.276,
+     1.05
+    ],
+    [
+     "XB7",
+     9.0,
+     92.0,
+     0.272,
+     1.06
+    ],
+    [
+     "XB2",
+     20.68,
+     91.0,
+     0.621,
+     1.03
+    ]
+   ],
+   "hard": [],
+   "decel_g": 16.9,
+   "members": [
+    [
+     "CMB-T4",
+     0.413
+    ],
+    [
+     "CMB-T3",
+     0.343
+    ],
+    [
+     "NA-B0",
+     0.256
+    ],
+    [
+     "P1-B2",
+     0.22
+    ]
+   ],
+   "th": {
+    "B0": 10.0,
+    "B1": 10.0,
+    "B2": 17.5,
+    "B3": 22.5,
+    "B4": 25.0,
+    "B5": 22.5,
+    "B6": 10.0,
+    "B7": 10.0
+   }
+  },
+  {
+   "case": "tilt10 az90",
+   "h": 30.0,
+   "u_node": 0.336,
+   "check": "pullout_j",
+   "where": "CMB-T3",
+   "u_strap": 0.259,
+   "u_all": 0.336,
+   "all_where": "CMB-T3",
+   "feet": [
+    [
+     "XB1",
+     10.72,
+     111.0,
+     0.341,
+     1.0
+    ],
+    [
+     "XB6",
+     20.57,
+     102.0,
+     0.623,
+     1.02
+    ],
+    [
+     "XB2",
+     7.84,
+     91.0,
+     0.237,
+     1.13
+    ],
+    [
+     "XB5",
+     27.49,
+     87.0,
+     0.832,
+     1.1
+    ],
+    [
+     "XB0",
+     6.52,
+     85.0,
+     0.197,
+     1.28
+    ]
+   ],
+   "hard": [],
+   "decel_g": 19.9,
+   "members": [
+    [
+     "CMB-T3",
+     0.336
+    ],
+    [
+     "B1-CS+",
+     0.32
+    ],
+    [
+     "P2-CKD-",
+     0.252
+    ],
+    [
+     "CMB-T4",
+     0.248
+    ]
+   ],
+   "th": {
+    "B0": 10.0,
+    "B1": 5.0,
+    "B2": 10.0,
+    "B3": 17.5,
+    "B4": 22.5,
+    "B5": 25.0,
+    "B6": 10.0,
+    "B7": 17.5
+   }
+  },
+  {
+   "case": "tilt10 az135",
+   "h": 30.0,
+   "u_node": 0.369,
+   "check": "moment_j",
+   "where": "P1-B2",
+   "u_strap": 0.198,
+   "u_all": 0.369,
+   "all_where": "P1-B2",
+   "feet": [
+    [
+     "XB2",
+     11.88,
+     111.0,
+     0.378,
+     1.0
+    ],
+    [
+     "XB6",
+     20.96,
+     102.0,
+     0.635,
+     1.02
+    ],
+    [
+     "XB0",
+     18.25,
+     100.0,
+     0.553,
+     1.02
+    ],
+    [
+     "XB1",
+     11.11,
+     94.0,
+     0.337,
+     1.02
+    ],
+    [
+     "XB4",
+     12.6,
+     81.0,
+     0.378,
+     1.05
+    ]
+   ],
+   "hard": [],
+   "decel_g": 19.1,
+   "members": [
+    [
+     "P1-B2",
+     0.369
+    ],
+    [
+     "B2-T3",
+     0.321
+    ],
+    [
+     "T2-B2",
+     0.306
+    ],
+    [
+     "P2-CKD-",
+     0.197
+    ]
+   ],
+   "th": {
+    "B0": 10.0,
+    "B1": 10.0,
+    "B2": 5.0,
+    "B3": 10.0,
+    "B4": 17.5,
+    "B5": 22.5,
+    "B6": 10.0,
+    "B7": 22.5
+   }
+  },
+  {
+   "case": "tilt10 az180",
+   "h": 30.0,
+   "u_node": 0.251,
+   "check": "pullout_j",
+   "where": "CMB-T4",
+   "u_strap": 0.279,
+   "u_all": 0.279,
+   "all_where": "velcro pack: up the two strap bars' feet",
+   "feet": [
+    [
+     "XB3",
+     14.49,
+     111.0,
+     0.461,
+     1.0
+    ],
+    [
+     "XB0",
+     22.03,
+     103.0,
+     0.667,
+     1.02
+    ],
+    [
+     "XB6",
+     21.98,
+     103.0,
+     0.666,
+     1.02
+    ],
+    [
+     "XB2",
+     7.87,
+     91.0,
+     0.238,
+     1.13
+    ],
+    [
+     "XB4",
+     7.85,
+     91.0,
+     0.238,
+     1.13
+    ]
+   ],
+   "hard": [
+    {
+     "foot": "XB1",
+     "crush": 4.98,
+     "frac": 0.149,
+     "jump": 2.0,
+     "why": "a force jump on its curve"
+    },
+    {
+     "foot": "XB5",
+     "crush": 4.93,
+     "frac": 0.148,
+     "jump": 2.02,
+     "why": "a force jump on its curve"
+    }
+   ],
+   "decel_g": 20.7,
+   "members": [
+    [
+     "CMB-T4",
+     0.251
+    ],
+    [
+     "CMB-T3",
+     0.25
+    ],
+    [
+     "T2-B2",
+     0.204
+    ],
+    [
+     "B4-T5",
+     0.203
+    ]
+   ],
+   "th": {
+    "B0": 10.0,
+    "B1": 17.5,
+    "B2": 10.0,
+    "B3": 5.0,
+    "B4": 10.0,
+    "B5": 17.5,
+    "B6": 10.0,
+    "B7": 25.0
+   }
+  },
+  {
+   "case": "tilt10 az225",
+   "h": 30.0,
+   "u_node": 0.369,
+   "check": "moment_j",
+   "where": "P2-B4",
+   "u_strap": 0.196,
+   "u_all": 0.369,
+   "all_where": "P2-B4",
+   "feet": [
+    [
+     "XB4",
+     11.85,
+     111.0,
+     0.377,
+     1.0
+    ],
+    [
+     "XB0",
+     20.81,
+     102.0,
+     0.63,
+     1.02
+    ],
+    [
+     "XB6",
+     17.87,
+     100.0,
+     0.541,
+     1.02
+    ],
+    [
+     "XB5",
+     10.81,
+     94.0,
+     0.327,
+     1.02
+    ],
+    [
+     "XB2",
+     12.61,
+     81.0,
+     0.379,
+     1.05
+    ]
+   ],
+   "hard": [],
+   "decel_g": 19.2,
+   "members": [
+    [
+     "P2-B4",
+     0.369
+    ],
+    [
+     "T4-B4",
+     0.321
+    ],
+    [
+     "B4-T5",
+     0.306
+    ],
+    [
+     "P1-CKD+",
+     0.196
+    ]
+   ],
+   "th": {
+    "B0": 10.0,
+    "B1": 22.5,
+    "B2": 17.5,
+    "B3": 10.0,
+    "B4": 5.0,
+    "B5": 10.0,
+    "B6": 10.0,
+    "B7": 22.5
+   }
+  },
+  {
+   "case": "tilt10 az270",
+   "h": 30.0,
+   "u_node": 0.333,
+   "check": "pullout_j",
+   "where": "CMB-T4",
+   "u_strap": 0.249,
+   "u_all": 0.333,
+   "all_where": "CMB-T4",
+   "feet": [
+    [
+     "XB5",
+     10.45,
+     110.0,
+     0.332,
+     1.0
+    ],
+    [
+     "XB0",
+     20.61,
+     102.0,
+     0.624,
+     1.02
+    ],
+    [
+     "XB4",
+     7.16,
+     88.0,
+     0.217,
+     1.15
+    ],
+    [
+     "XB1",
+     27.48,
+     87.0,
+     0.832,
+     1.1
+    ],
+    [
+     "XB2",
+     23.97,
+     83.0,
+     0.722,
+     1.03
+    ]
+   ],
+   "hard": [],
+   "decel_g": 20.8,
+   "members": [
+    [
+     "CMB-T4",
+     0.333
+    ],
+    [
+     "B5-CS-",
+     0.32
+    ],
+    [
+     "CMB-T3",
+     0.263
+    ],
+    [
+     "P1-CKD+",
+     0.236
+    ]
+   ],
+   "th": {
+    "B0": 10.0,
+    "B1": 25.0,
+    "B2": 22.5,
+    "B3": 17.5,
+    "B4": 10.0,
+    "B5": 5.0,
+    "B6": 10.0,
+    "B7": 17.5
+   }
+  },
+  {
+   "case": "tilt10 az315",
+   "h": 30.0,
+   "u_node": 0.412,
+   "check": "pullout_j",
+   "where": "CMB-T3",
+   "u_strap": 0.322,
+   "u_all": 0.412,
+   "all_where": "CMB-T3",
+   "feet": [
+    [
+     "XB6",
+     17.7,
+     99.0,
+     0.536,
+     1.02
+    ],
+    [
+     "XB0",
+     11.1,
+     94.0,
+     0.336,
+     1.02
+    ],
+    [
+     "XB5",
+     8.72,
+     92.0,
+     0.264,
+     1.07
+    ],
+    [
+     "XB7",
+     8.87,
+     92.0,
+     0.269,
+     1.06
+    ],
+    [
+     "XB4",
+     20.37,
+     91.0,
+     0.612,
+     1.03
+    ]
+   ],
+   "hard": [],
+   "decel_g": 16.9,
+   "members": [
+    [
+     "CMB-T3",
+     0.412
+    ],
+    [
+     "CMB-T4",
+     0.353
+    ],
+    [
+     "NA-B6",
+     0.254
+    ],
+    [
+     "P2-B4",
+     0.228
+    ]
+   ],
+   "th": {
+    "B0": 10.0,
+    "B1": 22.5,
+    "B2": 25.0,
+    "B3": 22.5,
+    "B4": 17.5,
+    "B5": 10.0,
+    "B6": 10.0,
+    "B7": 10.0
+   }
+  },
+  {
+   "case": "tilt20 az0",
+   "h": 30.0,
+   "u_node": 0.64,
+   "check": "pullout_i",
+   "where": "NA-B0",
+   "u_strap": 0.789,
+   "u_all": 0.789,
+   "all_where": "velcro pack: up the two strap bars' feet",
+   "feet": [
+    [
+     "XB3",
+     29.6,
+     556.0,
+     0.948,
+     7.49
+    ],
+    [
+     "XB7",
+     17.94,
+     112.0,
+     0.571,
+     1.0
+    ],
+    [
+     "XB0",
+     18.69,
+     82.0,
+     0.561,
+     1.03
+    ],
+    [
+     "XB6",
+     18.63,
+     82.0,
+     0.56,
+     1.03
+    ],
+    [
+     "XB2",
+     23.29,
+     62.0,
+     0.722,
+     1.05
+    ]
+   ],
+   "hard": [
+    {
+     "foot": "XB3",
+     "crush": 29.6,
+     "frac": 0.948,
+     "jump": 7.49,
+     "why": "past 85 % of its stroke"
+    }
+   ],
+   "decel_g": 29.8,
+   "members": [
+    [
+     "NA-B0",
+     0.64
+    ],
+    [
+     "NA-B6",
+     0.637
+    ],
+    [
+     "P0-CQF+",
+     0.483
+    ],
+    [
+     "P3-CQF-",
+     0.482
+    ]
+   ],
+   "th": {
+    "B0": 20.0,
+    "B1": 25.0,
+    "B2": 32.5,
+    "B3": 35.0,
+    "B4": 32.5,
+    "B5": 25.0,
+    "B6": 20.0,
+    "B7": 5.0
+   }
+  },
+  {
+   "case": "tilt20 az45",
+   "h": 30.0,
+   "u_node": 0.384,
+   "check": "pullout_j",
+   "where": "CMB-T4",
+   "u_strap": 0.338,
+   "u_all": 0.384,
+   "all_where": "CMB-T4",
+   "feet": [
+    [
+     "XB0",
+     28.6,
+     174.0,
+     0.859,
+     1.72
+    ],
+    [
+     "XB2",
+     28.96,
+     165.0,
+     0.877,
+     1.93
+    ],
+    [
+     "XB1",
+     14.43,
+     90.0,
+     0.434,
+     1.03
+    ],
+    [
+     "XB6",
+     22.54,
+     87.0,
+     0.677,
+     1.03
+    ],
+    [
+     "XB3",
+     26.68,
+     67.0,
+     0.827,
+     1.05
+    ]
+   ],
+   "hard": [
+    {
+     "foot": "XB0",
+     "crush": 28.6,
+     "frac": 0.859,
+     "jump": 1.72,
+     "why": "past 85 % of its stroke"
+    },
+    {
+     "foot": "XB2",
+     "crush": 28.96,
+     "frac": 0.877,
+     "jump": 1.93,
+     "why": "past 85 % of its stroke"
+    },
+    {
+     "foot": "XB7",
+     "crush": 5.81,
+     "frac": 0.175,
+     "jump": 1.68,
+     "why": "a force jump on its curve"
+    }
+   ],
+   "decel_g": 16.0,
+   "members": [
+    [
+     "CMB-T4",
+     0.384
+    ],
+    [
+     "NA-B0",
+     0.364
+    ],
+    [
+     "HL+-B0",
+     0.282
+    ],
+    [
+     "B0-B1",
+     0.277
+    ]
+   ],
+   "th": {
+    "B0": 20.0,
+    "B1": 15.0,
+    "B2": 25.0,
+    "B3": 32.5,
+    "B4": 35.0,
+    "B5": 32.5,
+    "B6": 20.0,
+    "B7": 15.0
+   }
+  },
+  {
+   "case": "tilt20 az90",
+   "h": 30.0,
+   "u_node": 0.766,
+   "check": "pullout_i",
+   "where": "P1-CKD+",
+   "u_strap": 0.585,
+   "u_all": 0.766,
+   "all_where": "P1-CKD+",
+   "feet": [
+    [
+     "XB5",
+     29.85,
+     702.0,
+     0.956,
+     9.14
+    ],
+    [
+     "XB1",
+     18.46,
+     112.0,
+     0.587,
+     1.0
+    ],
+    [
+     "XB2",
+     12.6,
+     88.0,
+     0.379,
+     1.03
+    ],
+    [
+     "XB6",
+     19.67,
+     83.0,
+     0.591,
+     1.03
+    ],
+    [
+     "XB0",
+     16.35,
+     79.0,
+     0.491,
+     1.04
+    ]
+   ],
+   "hard": [
+    {
+     "foot": "XB4",
+     "crush": 27.47,
+     "frac": 0.852,
+     "jump": 1.13,
+     "why": "past 85 % of its stroke"
+    },
+    {
+     "foot": "XB5",
+     "crush": 29.85,
+     "frac": 0.956,
+     "jump": 9.14,
+     "why": "past 85 % of its stroke"
+    },
+    {
+     "foot": "XB7",
+     "crush": 5.62,
+     "frac": 0.17,
+     "jump": 1.8,
+     "why": "a force jump on its curve"
+    }
+   ],
+   "decel_g": 38.7,
+   "members": [
+    [
+     "P1-CKD+",
+     0.766
+    ],
+    [
+     "T5-T6",
+     0.65
+    ],
+    [
+     "CMB-T3",
+     0.498
+    ],
+    [
+     "B6-B7",
+     0.475
+    ]
+   ],
+   "th": {
+    "B0": 20.0,
+    "B1": 5.0,
+    "B2": 15.0,
+    "B3": 25.0,
+    "B4": 32.5,
+    "B5": 35.0,
+    "B6": 20.0,
+    "B7": 25.0
+   }
+  },
+  {
+   "case": "tilt20 az135",
+   "h": 30.0,
+   "u_node": 0.198,
+   "check": "moment_i",
+   "where": "B1-CS+",
+   "u_strap": 0.194,
+   "u_all": 0.198,
+   "all_where": "B1-CS+",
+   "feet": [
+    [
+     "XB5",
+     28.78,
+     119.0,
+     0.892,
+     1.77
+    ],
+    [
+     "XB0",
+     28.02,
+     116.0,
+     0.841,
+     1.21
+    ],
+    [
+     "XB2",
+     18.36,
+     112.0,
+     0.584,
+     1.0
+    ],
+    [
+     "XB1",
+     18.49,
+     95.0,
+     0.556,
+     1.03
+    ],
+    [
+     "XB6",
+     23.75,
+     89.0,
+     0.713,
+     1.03
+    ]
+   ],
+   "hard": [
+    {
+     "foot": "XB5",
+     "crush": 28.78,
+     "frac": 0.892,
+     "jump": 1.77,
+     "why": "past 85 % of its stroke"
+    }
+   ],
+   "decel_g": 14.7,
+   "members": [
+    [
+     "B1-CS+",
+     0.198
+    ],
+    [
+     "P2-CKD-",
+     0.195
+    ],
+    [
+     "B7-B0",
+     0.185
+    ],
+    [
+     "B6-B7",
+     0.175
+    ]
+   ],
+   "th": {
+    "B0": 20.0,
+    "B1": 15.0,
+    "B2": 5.0,
+    "B3": 15.0,
+    "B4": 25.0,
+    "B5": 32.5,
+    "B6": 20.0,
+    "B7": 32.5
+   }
+  },
+  {
+   "case": "tilt20 az180",
+   "h": 30.0,
+   "u_node": 0.384,
+   "check": "pullout_j",
+   "where": "HL+-CH+",
+   "u_strap": 0.371,
+   "u_all": 0.384,
+   "all_where": "HL+-CH+",
+   "feet": [
+    [
+     "XB7",
+     30.62,
+     1167.0,
+     0.981,
+     13.75
+    ],
+    [
+     "XB3",
+     22.32,
+     113.0,
+     0.71,
+     1.0
+    ],
+    [
+     "XB6",
+     25.15,
+     91.0,
+     0.755,
+     1.03
+    ],
+    [
+     "XB0",
+     24.2,
+     89.0,
+     0.727,
+     1.03
+    ],
+    [
+     "XB2",
+     8.38,
+     77.0,
+     0.252,
+     1.27
+    ]
+   ],
+   "hard": [
+    {
+     "foot": "XB7",
+     "crush": 30.62,
+     "frac": 0.981,
+     "jump": 13.75,
+     "why": "past 85 % of its stroke"
+    }
+   ],
+   "decel_g": 59.6,
+   "members": [
+    [
+     "HL+-CH+",
+     0.384
+    ],
+    [
+     "HL--CH-",
+     0.381
+    ],
+    [
+     "NA-B0",
+     0.327
+    ],
+    [
+     "NA-B6",
+     0.327
+    ]
+   ],
+   "th": {
+    "B0": 20.0,
+    "B1": 25.0,
+    "B2": 15.0,
+    "B3": 5.0,
+    "B4": 15.0,
+    "B5": 25.0,
+    "B6": 20.0,
+    "B7": 35.0
+   }
+  },
+  {
+   "case": "tilt20 az225",
+   "h": 30.0,
+   "u_node": 0.203,
+   "check": "moment_i",
+   "where": "B5-CS-",
+   "u_strap": 0.184,
+   "u_all": 0.203,
+   "all_where": "B5-CS-",
+   "feet": [
+    [
+     "XB1",
+     29.03,
+     127.0,
+     0.9,
+     1.89
+    ],
+    [
+     "XB6",
+     27.97,
+     115.0,
+     0.84,
+     1.22
+    ],
+    [
+     "XB4",
+     18.32,
+     112.0,
+     0.583,
+     1.0
+    ],
+    [
+     "XB5",
+     18.08,
+     95.0,
+     0.543,
+     1.03
+    ],
+    [
+     "XB0",
+     23.3,
+     88.0,
+     0.7,
+     1.03
+    ]
+   ],
+   "hard": [
+    {
+     "foot": "XB1",
+     "crush": 29.03,
+     "frac": 0.9,
+     "jump": 1.89,
+     "why": "past 85 % of its stroke"
+    }
+   ],
+   "decel_g": 14.9,
+   "members": [
+    [
+     "B5-CS-",
+     0.203
+    ],
+    [
+     "CMB-T4",
+     0.19
+    ],
+    [
+     "B6-B7",
+     0.186
+    ],
+    [
+     "P1-CKD+",
+     0.172
+    ]
+   ],
+   "th": {
+    "B0": 20.0,
+    "B1": 32.5,
+    "B2": 25.0,
+    "B3": 15.0,
+    "B4": 5.0,
+    "B5": 15.0,
+    "B6": 20.0,
+    "B7": 32.5
+   }
+  },
+  {
+   "case": "tilt20 az270",
+   "h": 30.0,
+   "u_node": 0.722,
+   "check": "pullout_i",
+   "where": "P2-CKD-",
+   "u_strap": 0.528,
+   "u_all": 0.722,
+   "all_where": "P2-CKD-",
+   "feet": [
+    [
+     "XB1",
+     29.79,
+     667.0,
+     0.954,
+     8.76
+    ],
+    [
+     "XB5",
+     18.45,
+     112.0,
+     0.587,
+     1.0
+    ],
+    [
+     "XB4",
+     12.57,
+     88.0,
+     0.378,
+     1.03
+    ],
+    [
+     "XB0",
+     18.75,
+     82.0,
+     0.563,
+     1.03
+    ],
+    [
+     "XB6",
+     16.82,
+     80.0,
+     0.505,
+     1.04
+    ]
+   ],
+   "hard": [
+    {
+     "foot": "XB1",
+     "crush": 29.79,
+     "frac": 0.954,
+     "jump": 8.76,
+     "why": "past 85 % of its stroke"
+    },
+    {
+     "foot": "XB7",
+     "crush": 5.81,
+     "frac": 0.176,
+     "jump": 1.75,
+     "why": "a force jump on its curve"
+    }
+   ],
+   "decel_g": 37.9,
+   "members": [
+    [
+     "P2-CKD-",
+     0.722
+    ],
+    [
+     "T1-T2",
+     0.62
+    ],
+    [
+     "CMB-T4",
+     0.482
+    ],
+    [
+     "B7-B0",
+     0.465
+    ]
+   ],
+   "th": {
+    "B0": 20.0,
+    "B1": 35.0,
+    "B2": 32.5,
+    "B3": 25.0,
+    "B4": 15.0,
+    "B5": 5.0,
+    "B6": 20.0,
+    "B7": 25.0
+   }
+  },
+  {
+   "case": "tilt20 az315",
+   "h": 30.0,
+   "u_node": 0.345,
+   "check": "pullout_j",
+   "where": "CMB-T3",
+   "u_strap": 0.305,
+   "u_all": 0.345,
+   "all_where": "CMB-T3",
+   "feet": [
+    [
+     "XB6",
+     28.6,
+     173.0,
+     0.859,
+     1.71
+    ],
+    [
+     "XB4",
+     28.65,
+     142.0,
+     0.868,
+     1.69
+    ],
+    [
+     "XB5",
+     14.8,
+     91.0,
+     0.445,
+     1.03
+    ],
+    [
+     "XB0",
+     22.12,
+     87.0,
+     0.664,
+     1.03
+    ],
+    [
+     "XB3",
+     25.98,
+     66.0,
+     0.806,
+     1.05
+    ]
+   ],
+   "hard": [
+    {
+     "foot": "XB4",
+     "crush": 28.65,
+     "frac": 0.868,
+     "jump": 1.69,
+     "why": "past 85 % of its stroke"
+    },
+    {
+     "foot": "XB6",
+     "crush": 28.6,
+     "frac": 0.859,
+     "jump": 1.71,
+     "why": "past 85 % of its stroke"
+    },
+    {
+     "foot": "XB7",
+     "crush": 5.95,
+     "frac": 0.179,
+     "jump": 1.64,
+     "why": "a force jump on its curve"
+    }
+   ],
+   "decel_g": 14.3,
+   "members": [
+    [
+     "CMB-T3",
+     0.345
+    ],
+    [
+     "NA-B6",
+     0.311
+    ],
+    [
+     "HL--B6",
+     0.28
+    ],
+    [
+     "B5-B6",
+     0.252
+    ]
+   ],
+   "th": {
+    "B0": 20.0,
+    "B1": 32.5,
+    "B2": 35.0,
+    "B3": 32.5,
+    "B4": 25.0,
+    "B5": 15.0,
+    "B6": 20.0,
+    "B7": 15.0
+   }
+  },
+  {
+   "case": "tilt30 az0",
+   "h": 30.0,
+   "u_node": 0.505,
+   "check": "pullout_i",
+   "where": "T3-RB",
+   "u_strap": 0.661,
+   "u_all": 0.661,
+   "all_where": "velcro pack: up the two strap bars' feet",
+   "feet": [
+    [
+     "XB3",
+     26.72,
+     741.0,
+     1.004,
+     17.43
+    ],
+    [
+     "XB7",
+     28.8,
+     260.0,
+     0.865,
+     2.13
+    ],
+    [
+     "XB0",
+     27.33,
+     73.0,
+     0.838,
+     1.05
+    ],
+    [
+     "XB6",
+     27.26,
+     73.0,
+     0.835,
+     1.05
+    ],
+    [
+     "XB2",
+     18.99,
+     35.0,
+     0.68,
+     1.14
+    ]
+   ],
+   "hard": [
+    {
+     "foot": "XB3",
+     "crush": 26.72,
+     "frac": 1.004,
+     "jump": 17.43,
+     "why": "past 85 % of its stroke"
+    },
+    {
+     "foot": "XB7",
+     "crush": 28.8,
+     "frac": 0.865,
+     "jump": 2.13,
+     "why": "past 85 % of its stroke"
+    }
+   ],
+   "decel_g": 35.8,
+   "members": [
+    [
+     "T3-RB",
+     0.505
+    ],
+    [
+     "RB-T4",
+     0.505
+    ],
+    [
+     "NA-B0",
+     0.498
+    ],
+    [
+     "NA-B6",
+     0.496
+    ]
+   ],
+   "th": {
+    "B0": 30.0,
+    "B1": 32.5,
+    "B2": 42.5,
+    "B3": 45.0,
+    "B4": 42.5,
+    "B5": 32.5,
+    "B6": 30.0,
+    "B7": 15.0
+   }
+  },
+  {
+   "case": "tilt30 az45",
+   "h": 30.0,
+   "u_node": 0.667,
+   "check": "moment_j",
+   "where": "HL+-B0",
+   "u_strap": 0.384,
+   "u_all": 0.667,
+   "all_where": "HL+-B0",
+   "feet": [
+    [
+     "XB5",
+     28.13,
+     1546.0,
+     1.008,
+     29.15
+    ],
+    [
+     "XB0",
+     30.41,
+     532.0,
+     0.932,
+     4.95
+    ],
+    [
+     "XB2",
+     29.89,
+     287.0,
+     0.927,
+     3.25
+    ],
+    [
+     "XB3",
+     27.51,
+     72.0,
+     0.986,
+     1.52
+    ],
+    [
+     "XB6",
+     24.75,
+     69.0,
+     0.759,
+     1.04
+    ]
+   ],
+   "hard": [
+    {
+     "foot": "XB0",
+     "crush": 30.41,
+     "frac": 0.932,
+     "jump": 4.95,
+     "why": "past 85 % of its stroke"
+    },
+    {
+     "foot": "XB1",
+     "crush": 5.74,
+     "frac": 0.173,
+     "jump": 1.78,
+     "why": "a force jump on its curve"
+    },
+    {
+     "foot": "XB2",
+     "crush": 29.89,
+     "frac": 0.927,
+     "jump": 3.25,
+     "why": "past 85 % of its stroke"
+    },
+    {
+     "foot": "XB3",
+     "crush": 27.51,
+     "frac": 0.986,
+     "jump": 1.52,
+     "why": "past 85 % of its stroke"
+    },
+    {
+     "foot": "XB4",
+     "crush": 25.42,
+     "frac": 0.955,
+     "jump": 1.14,
+     "why": "past 85 % of its stroke"
+    },
+    {
+     "foot": "XB5",
+     "crush": 28.13,
+     "frac": 1.008,
+     "jump": 29.15,
+     "why": "past 85 % of its stroke"
+    },
+    {
+     "foot": "XB7",
+     "crush": 4.38,
+     "frac": 0.132,
+     "jump": 2.39,
+     "why": "a force jump on its curve"
+    }
+   ],
+   "decel_g": 71.1,
+   "members": [
+    [
+     "HL+-B0",
+     0.667
+    ],
+    [
+     "NA-B0",
+     0.484
+    ],
+    [
+     "T5-T6",
+     0.427
+    ],
+    [
+     "P0-B0",
+     0.398
+    ]
+   ],
+   "th": {
+    "B0": 30.0,
+    "B1": 22.5,
+    "B2": 32.5,
+    "B3": 42.5,
+    "B4": 45.0,
+    "B5": 42.5,
+    "B6": 30.0,
+    "B7": 22.5
+   }
+  },
+  {
+   "case": "tilt30 az90",
+   "h": 30.0,
+   "u_node": 0.768,
+   "check": "pullout_i",
+   "where": "T5-T6",
+   "u_strap": 0.53,
+   "u_all": 0.768,
+   "all_where": "T5-T6",
+   "feet": [
+    [
+     "XB5",
+     26.72,
+     726.0,
+     1.004,
+     17.09
+    ],
+    [
+     "XB1",
+     29.19,
+     332.0,
+     0.877,
+     2.59
+    ],
+    [
+     "XB2",
+     12.32,
+     64.0,
+     0.371,
+     1.15
+    ],
+    [
+     "XB0",
+     17.38,
+     57.0,
+     0.533,
+     1.11
+    ],
+    [
+     "XB6",
+     16.51,
+     55.0,
+     0.506,
+     1.12
+    ]
+   ],
+   "hard": [
+    {
+     "foot": "XB1",
+     "crush": 29.19,
+     "frac": 0.877,
+     "jump": 2.59,
+     "why": "past 85 % of its stroke"
+    },
+    {
+     "foot": "XB4",
+     "crush": 25.25,
+     "frac": 0.905,
+     "jump": 1.08,
+     "why": "past 85 % of its stroke"
+    },
+    {
+     "foot": "XB5",
+     "crush": 26.72,
+     "frac": 1.004,
+     "jump": 17.09,
+     "why": "past 85 % of its stroke"
+    }
+   ],
+   "decel_g": 52.5,
+   "members": [
+    [
+     "T5-T6",
+     0.768
+    ],
+    [
+     "P1-CKD+",
+     0.722
+    ],
+    [
+     "B1-CS+",
+     0.582
+    ],
+    [
+     "T6-B6",
+     0.538
+    ]
+   ],
+   "th": {
+    "B0": 30.0,
+    "B1": 15.0,
+    "B2": 22.5,
+    "B3": 32.5,
+    "B4": 42.5,
+    "B5": 45.0,
+    "B6": 30.0,
+    "B7": 32.5
+   }
+  },
+  {
+   "case": "tilt30 az135",
+   "h": 30.0,
+   "u_node": 0.788,
+   "check": "pullout_i",
+   "where": "T5-T6",
+   "u_strap": 0.681,
+   "u_all": 0.788,
+   "all_where": "T5-T6",
+   "feet": [
+    [
+     "XB5",
+     28.11,
+     1395.0,
+     1.007,
+     26.45
+    ],
+    [
+     "XB0",
+     30.28,
+     366.0,
+     0.928,
+     3.6
+    ],
+    [
+     "XB2",
+     28.61,
+     224.0,
+     0.86,
+     1.89
+    ],
+    [
+     "XB1",
+     15.35,
+     71.0,
+     0.462,
+     1.06
+    ],
+    [
+     "XB4",
+     26.11,
+     66.0,
+     0.81,
+     1.05
+    ]
+   ],
+   "hard": [
+    {
+     "foot": "XB0",
+     "crush": 30.28,
+     "frac": 0.928,
+     "jump": 3.6,
+     "why": "past 85 % of its stroke"
+    },
+    {
+     "foot": "XB2",
+     "crush": 28.61,
+     "frac": 0.86,
+     "jump": 1.89,
+     "why": "past 85 % of its stroke"
+    },
+    {
+     "foot": "XB3",
+     "crush": 4.55,
+     "frac": 0.137,
+     "jump": 2.35,
+     "why": "a force jump on its curve"
+    },
+    {
+     "foot": "XB5",
+     "crush": 28.11,
+     "frac": 1.007,
+     "jump": 26.45,
+     "why": "past 85 % of its stroke"
+    }
+   ],
+   "decel_g": 68.5,
+   "members": [
+    [
+     "T5-T6",
+     0.788
+    ],
+    [
+     "P1-CKD+",
+     0.742
+    ],
+    [
+     "T6-B6",
+     0.559
+    ],
+    [
+     "B6-B7",
+     0.53
+    ]
+   ],
+   "th": {
+    "B0": 30.0,
+    "B1": 22.5,
+    "B2": 15.0,
+    "B3": 22.5,
+    "B4": 32.5,
+    "B5": 42.5,
+    "B6": 30.0,
+    "B7": 42.5
+   }
+  },
+  {
+   "case": "tilt30 az180",
+   "h": 30.0,
+   "u_node": 0.972,
+   "check": "pullout_i",
+   "where": "NA-B6",
+   "u_strap": 0.838,
+   "u_all": 0.972,
+   "all_where": "NA-B6",
+   "feet": [
+    [
+     "XB7",
+     26.92,
+     2050.0,
+     1.011,
+     47.36
+    ],
+    [
+     "XB3",
+     30.41,
+     558.0,
+     0.914,
+     2.96
+    ],
+    [
+     "XB6",
+     20.46,
+     63.0,
+     0.627,
+     1.06
+    ],
+    [
+     "XB0",
+     20.16,
+     62.0,
+     0.618,
+     1.06
+    ],
+    [
+     "XB2",
+     7.91,
+     44.0,
+     0.238,
+     1.43
+    ]
+   ],
+   "hard": [
+    {
+     "foot": "XB3",
+     "crush": 30.41,
+     "frac": 0.914,
+     "jump": 2.96,
+     "why": "past 85 % of its stroke"
+    },
+    {
+     "foot": "XB7",
+     "crush": 26.92,
+     "frac": 1.011,
+     "jump": 47.36,
+     "why": "past 85 % of its stroke"
+    }
+   ],
+   "decel_g": 174.9,
+   "members": [
+    [
+     "NA-B6",
+     0.972
+    ],
+    [
+     "NA-B0",
+     0.968
+    ],
+    [
+     "HL+-B7",
+     0.796
+    ],
+    [
+     "HL--B7",
+     0.79
+    ]
+   ],
+   "th": {
+    "B0": 30.0,
+    "B1": 32.5,
+    "B2": 22.5,
+    "B3": 15.0,
+    "B4": 22.5,
+    "B5": 32.5,
+    "B6": 30.0,
+    "B7": 45.0
+   }
+  },
+  {
+   "case": "tilt30 az225",
+   "h": 30.0,
+   "u_node": 0.778,
+   "check": "pullout_i",
+   "where": "P2-CKD-",
+   "u_strap": 0.63,
+   "u_all": 0.778,
+   "all_where": "P2-CKD-",
+   "feet": [
+    [
+     "XB1",
+     28.07,
+     1131.0,
+     1.006,
+     21.68
+    ],
+    [
+     "XB6",
+     30.39,
+     505.0,
+     0.931,
+     4.74
+    ],
+    [
+     "XB4",
+     28.6,
+     224.0,
+     0.859,
+     1.88
+    ],
+    [
+     "XB5",
+     14.99,
+     71.0,
+     0.451,
+     1.07
+    ],
+    [
+     "XB2",
+     25.71,
+     66.0,
+     0.797,
+     1.05
+    ]
+   ],
+   "hard": [
+    {
+     "foot": "XB1",
+     "crush": 28.07,
+     "frac": 1.006,
+     "jump": 21.68,
+     "why": "past 85 % of its stroke"
+    },
+    {
+     "foot": "XB4",
+     "crush": 28.6,
+     "frac": 0.859,
+     "jump": 1.88,
+     "why": "past 85 % of its stroke"
+    },
+    {
+     "foot": "XB6",
+     "crush": 30.39,
+     "frac": 0.931,
+     "jump": 4.74,
+     "why": "past 85 % of its stroke"
+    }
+   ],
+   "decel_g": 53.6,
+   "members": [
+    [
+     "P2-CKD-",
+     0.778
+    ],
+    [
+     "T1-T2",
+     0.749
+    ],
+    [
+     "B0-T1",
+     0.542
+    ],
+    [
+     "B7-B0",
+     0.541
+    ]
+   ],
+   "th": {
+    "B0": 30.0,
+    "B1": 42.5,
+    "B2": 32.5,
+    "B3": 22.5,
+    "B4": 15.0,
+    "B5": 22.5,
+    "B6": 30.0,
+    "B7": 42.5
+   }
+  },
+  {
+   "case": "tilt30 az270",
+   "h": 30.0,
+   "u_node": 0.912,
+   "check": "pullout_i",
+   "where": "P2-CKD-",
+   "u_strap": 0.702,
+   "u_all": 0.912,
+   "all_where": "P2-CKD-",
+   "feet": [
+    [
+     "XB1",
+     26.9,
+     1968.0,
+     1.011,
+     45.52
+    ],
+    [
+     "XB5",
+     29.08,
+     313.0,
+     0.874,
+     2.47
+    ],
+    [
+     "XB4",
+     14.36,
+     69.0,
+     0.432,
+     1.08
+    ],
+    [
+     "XB6",
+     20.57,
+     63.0,
+     0.63,
+     1.06
+    ],
+    [
+     "XB0",
+     16.76,
+     55.0,
+     0.514,
+     1.12
+    ]
+   ],
+   "hard": [
+    {
+     "foot": "XB1",
+     "crush": 26.9,
+     "frac": 1.011,
+     "jump": 45.52,
+     "why": "past 85 % of its stroke"
+    },
+    {
+     "foot": "XB2",
+     "crush": 26.05,
+     "frac": 0.933,
+     "jump": 1.15,
+     "why": "past 85 % of its stroke"
+    },
+    {
+     "foot": "XB5",
+     "crush": 29.08,
+     "frac": 0.874,
+     "jump": 2.47,
+     "why": "past 85 % of its stroke"
+    }
+   ],
+   "decel_g": 88.4,
+   "members": [
+    [
+     "P2-CKD-",
+     0.912
+    ],
+    [
+     "T1-T2",
+     0.885
+    ],
+    [
+     "B0-T1",
+     0.605
+    ],
+    [
+     "T2-B2",
+     0.537
+    ]
+   ],
+   "th": {
+    "B0": 30.0,
+    "B1": 45.0,
+    "B2": 42.5,
+    "B3": 32.5,
+    "B4": 22.5,
+    "B5": 15.0,
+    "B6": 30.0,
+    "B7": 32.5
+   }
+  },
+  {
+   "case": "tilt30 az315",
+   "h": 30.0,
+   "u_node": 0.668,
+   "check": "moment_j",
+   "where": "HL--B6",
+   "u_strap": 0.545,
+   "u_all": 0.668,
+   "all_where": "HL--B6",
+   "feet": [
+    [
+     "XB1",
+     28.1,
+     1353.0,
+     1.007,
+     25.7
+    ],
+    [
+     "XB3",
+     27.99,
+     646.0,
+     1.003,
+     12.63
+    ],
+    [
+     "XB2",
+     26.7,
+     589.0,
+     1.003,
+     13.89
+    ],
+    [
+     "XB6",
+     30.4,
+     528.0,
+     0.932,
+     4.92
+    ],
+    [
+     "XB4",
+     27.62,
+     79.0,
+     0.856,
+     1.21
+    ]
+   ],
+   "hard": [
+    {
+     "foot": "XB1",
+     "crush": 28.1,
+     "frac": 1.007,
+     "jump": 25.7,
+     "why": "past 85 % of its stroke"
+    },
+    {
+     "foot": "XB2",
+     "crush": 26.7,
+     "frac": 1.003,
+     "jump": 13.89,
+     "why": "past 85 % of its stroke"
+    },
+    {
+     "foot": "XB3",
+     "crush": 27.99,
+     "frac": 1.003,
+     "jump": 12.63,
+     "why": "past 85 % of its stroke"
+    },
+    {
+     "foot": "XB4",
+     "crush": 27.62,
+     "frac": 0.856,
+     "jump": 1.21,
+     "why": "past 85 % of its stroke"
+    },
+    {
+     "foot": "XB5",
+     "crush": 5.57,
+     "frac": 0.168,
+     "jump": 1.83,
+     "why": "a force jump on its curve"
+    },
+    {
+     "foot": "XB6",
+     "crush": 30.4,
+     "frac": 0.932,
+     "jump": 4.92,
+     "why": "past 85 % of its stroke"
+    }
+   ],
+   "decel_g": 69.1,
+   "members": [
+    [
+     "HL--B6",
+     0.668
+    ],
+    [
+     "NA-B6",
+     0.424
+    ],
+    [
+     "T1-T2",
+     0.412
+    ],
+    [
+     "P3-B6",
+     0.398
+    ]
+   ],
+   "th": {
+    "B0": 30.0,
+    "B1": 42.5,
+    "B2": 45.0,
+    "B3": 42.5,
+    "B4": 32.5,
+    "B5": 22.5,
+    "B6": 30.0,
+    "B7": 22.5
+   }
+  },
+  {
+   "case": "one foot XB0 tilt 30",
+   "h": 30.0,
+   "u_node": 0.685,
+   "check": "moment_j",
+   "where": "HL+-B0",
+   "u_strap": 0.357,
+   "u_all": 0.685,
+   "all_where": "HL+-B0",
+   "feet": [
+    [
+     "XB5",
+     28.08,
+     1214.0,
+     1.006,
+     23.2
+    ],
+    [
+     "XB0",
+     30.41,
+     540.0,
+     0.932,
+     5.01
+    ],
+    [
+     "XB4",
+     26.65,
+     270.0,
+     1.001,
+     6.39
+    ],
+    [
+     "XB2",
+     29.77,
+     153.0,
+     0.923,
+     1.82
+    ],
+    [
+     "XB6",
+     17.93,
+     58.0,
+     0.55,
+     1.1
+    ]
+   ],
+   "hard": [
+    {
+     "foot": "XB0",
+     "crush": 30.41,
+     "frac": 0.932,
+     "jump": 5.01,
+     "why": "past 85 % of its stroke"
+    },
+    {
+     "foot": "XB2",
+     "crush": 29.77,
+     "frac": 0.923,
+     "jump": 1.82,
+     "why": "past 85 % of its stroke"
+    },
+    {
+     "foot": "XB4",
+     "crush": 26.65,
+     "frac": 1.001,
+     "jump": 6.39,
+     "why": "past 85 % of its stroke"
+    },
+    {
+     "foot": "XB5",
+     "crush": 28.08,
+     "frac": 1.006,
+     "jump": 23.2,
+     "why": "past 85 % of its stroke"
+    }
+   ],
+   "decel_g": 60.3,
+   "members": [
+    [
+     "HL+-B0",
+     0.685
+    ],
+    [
+     "P1-CKD+",
+     0.546
+    ],
+    [
+     "T5-T6",
+     0.532
+    ],
+    [
+     "CMB-T3",
+     0.447
+    ]
+   ],
+   "th": {
+    "B0": 30.0,
+    "B1": 20.0,
+    "B2": 32.5,
+    "B3": 42.5,
+    "B4": 45.0,
+    "B5": 42.5,
+    "B6": 30.0,
+    "B7": 22.5
+   }
+  },
+  {
+   "case": "one foot XB1 tilt 30",
+   "h": 30.0,
+   "u_node": 0.916,
+   "check": "pullout_i",
+   "where": "P1-CKD+",
+   "u_strap": 0.709,
+   "u_all": 0.916,
+   "all_where": "P1-CKD+",
+   "feet": [
+    [
+     "XB5",
+     26.9,
+     1956.0,
+     1.011,
+     45.25
+    ],
+    [
+     "XB1",
+     29.15,
+     324.0,
+     0.876,
+     2.55
+    ],
+    [
+     "XB2",
+     12.71,
+     65.0,
+     0.383,
+     1.15
+    ],
+    [
+     "XB0",
+     17.97,
+     58.0,
+     0.551,
+     1.1
+    ],
+    [
+     "XB6",
+     17.02,
+     56.0,
+     0.521,
+     1.11
+    ]
+   ],
+   "hard": [
+    {
+     "foot": "XB1",
+     "crush": 29.15,
+     "frac": 0.876,
+     "jump": 2.55,
+     "why": "past 85 % of its stroke"
+    },
+    {
+     "foot": "XB4",
+     "crush": 25.95,
+     "frac": 0.93,
+     "jump": 1.12,
+     "why": "past 85 % of its stroke"
+    },
+    {
+     "foot": "XB5",
+     "crush": 26.9,
+     "frac": 1.011,
+     "jump": 45.25,
+     "why": "past 85 % of its stroke"
+    }
+   ],
+   "decel_g": 88.4,
+   "members": [
+    [
+     "P1-CKD+",
+     0.916
+    ],
+    [
+     "T5-T6",
+     0.915
+    ],
+    [
+     "T6-B6",
+     0.623
+    ],
+    [
+     "B4-T5",
+     0.554
+    ]
+   ],
+   "th": {
+    "B0": 30.0,
+    "B1": 15.0,
+    "B2": 22.5,
+    "B3": 32.5,
+    "B4": 42.5,
+    "B5": 45.0,
+    "B6": 30.0,
+    "B7": 32.5
+   }
+  },
+  {
+   "case": "one foot XB2 tilt 30",
+   "h": 30.0,
+   "u_node": 0.568,
+   "check": "pullout_j",
+   "where": "B7-B0",
+   "u_strap": 0.437,
+   "u_all": 0.568,
+   "all_where": "B7-B0",
+   "feet": [
+    [
+     "XB5",
+     28.1,
+     1336.0,
+     1.007,
+     25.41
+    ],
+    [
+     "XB0",
+     30.44,
+     575.0,
+     0.933,
+     5.28
+    ],
+    [
+     "XB2",
+     28.61,
+     226.0,
+     0.86,
+     1.89
+    ],
+    [
+     "XB1",
+     14.06,
+     69.0,
+     0.423,
+     1.09
+    ],
+    [
+     "XB4",
+     26.18,
+     66.0,
+     0.812,
+     1.05
+    ]
+   ],
+   "hard": [
+    {
+     "foot": "XB0",
+     "crush": 30.44,
+     "frac": 0.933,
+     "jump": 5.28,
+     "why": "past 85 % of its stroke"
+    },
+    {
+     "foot": "XB2",
+     "crush": 28.61,
+     "frac": 0.86,
+     "jump": 1.89,
+     "why": "past 85 % of its stroke"
+    },
+    {
+     "foot": "XB3",
+     "crush": 5.06,
+     "frac": 0.152,
+     "jump": 2.03,
+     "why": "a force jump on its curve"
+    },
+    {
+     "foot": "XB5",
+     "crush": 28.1,
+     "frac": 1.007,
+     "jump": 25.41,
+     "why": "past 85 % of its stroke"
+    }
+   ],
+   "decel_g": 63.6,
+   "members": [
+    [
+     "B7-B0",
+     0.568
+    ],
+    [
+     "T5-T6",
+     0.551
+    ],
+    [
+     "P1-CKD+",
+     0.549
+    ],
+    [
+     "P1-B2",
+     0.471
+    ]
+   ],
+   "th": {
+    "B0": 30.0,
+    "B1": 22.5,
+    "B2": 15.0,
+    "B3": 22.5,
+    "B4": 32.5,
+    "B5": 42.5,
+    "B6": 30.0,
+    "B7": 42.5
+   }
+  },
+  {
+   "case": "one foot XB3 tilt 30",
+   "h": 30.0,
+   "u_node": 1.143,
+   "check": "pullout_i",
+   "where": "NA-B6",
+   "u_strap": 1.0,
+   "u_all": 1.143,
+   "all_where": "NA-B6",
+   "feet": [
+    [
+     "XB7",
+     26.86,
+     1662.0,
+     1.009,
+     38.61
+    ],
+    [
+     "XB3",
+     30.42,
+     560.0,
+     0.914,
+     2.95
+    ],
+    [
+     "XB0",
+     19.86,
+     62.0,
+     0.609,
+     1.06
+    ],
+    [
+     "XB6",
+     19.07,
+     60.0,
+     0.584,
+     1.07
+    ],
+    [
+     "XB4",
+     8.14,
+     45.0,
+     0.245,
+     1.4
+    ]
+   ],
+   "hard": [
+    {
+     "foot": "XB3",
+     "crush": 30.42,
+     "frac": 0.914,
+     "jump": 2.95,
+     "why": "past 85 % of its stroke"
+    },
+    {
+     "foot": "XB7",
+     "crush": 26.86,
+     "frac": 1.009,
+     "jump": 38.61,
+     "why": "past 85 % of its stroke"
+    }
+   ],
+   "decel_g": 156.0,
+   "members": [
+    [
+     "NA-B6",
+     1.143
+    ],
+    [
+     "NA-B0",
+     1.139
+    ],
+    [
+     "HL--CH-",
+     0.832
+    ],
+    [
+     "HL+-CH+",
+     0.83
+    ]
+   ],
+   "th": {
+    "B0": 30.0,
+    "B1": 32.5,
+    "B2": 22.5,
+    "B3": 15.0,
+    "B4": 22.5,
+    "B5": 32.5,
+    "B6": 30.0,
+    "B7": 45.0
+   }
+  },
+  {
+   "case": "one foot XB4 tilt 30",
+   "h": 30.0,
+   "u_node": 0.543,
+   "check": "pullout_i",
+   "where": "T1-T2",
+   "u_strap": 0.424,
+   "u_all": 0.543,
+   "all_where": "T1-T2",
+   "feet": [
+    [
+     "XB1",
+     28.07,
+     1160.0,
+     1.006,
+     22.2
+    ],
+    [
+     "XB6",
+     30.39,
+     509.0,
+     0.931,
+     4.78
+    ],
+    [
+     "XB4",
+     28.61,
+     225.0,
+     0.86,
+     1.89
+    ],
+    [
+     "XB5",
+     14.13,
+     69.0,
+     0.425,
+     1.09
+    ],
+    [
+     "XB2",
+     26.47,
+     67.0,
+     0.821,
+     1.05
+    ]
+   ],
+   "hard": [
+    {
+     "foot": "XB1",
+     "crush": 28.07,
+     "frac": 1.006,
+     "jump": 22.2,
+     "why": "past 85 % of its stroke"
+    },
+    {
+     "foot": "XB3",
+     "crush": 4.31,
+     "frac": 0.13,
+     "jump": 2.41,
+     "why": "a force jump on its curve"
+    },
+    {
+     "foot": "XB4",
+     "crush": 28.61,
+     "frac": 0.86,
+     "jump": 1.89,
+     "why": "past 85 % of its stroke"
+    },
+    {
+     "foot": "XB6",
+     "crush": 30.39,
+     "frac": 0.931,
+     "jump": 4.78,
+     "why": "past 85 % of its stroke"
+    }
+   ],
+   "decel_g": 60.9,
+   "members": [
+    [
+     "T1-T2",
+     0.543
+    ],
+    [
+     "B6-B7",
+     0.528
+    ],
+    [
+     "P2-CKD-",
+     0.528
+    ],
+    [
+     "P2-B4",
+     0.468
+    ]
+   ],
+   "th": {
+    "B0": 30.0,
+    "B1": 42.5,
+    "B2": 32.5,
+    "B3": 22.5,
+    "B4": 15.0,
+    "B5": 22.5,
+    "B6": 30.0,
+    "B7": 42.5
+   }
+  },
+  {
+   "case": "one foot XB5 tilt 30",
+   "h": 30.0,
+   "u_node": 0.832,
+   "check": "pullout_i",
+   "where": "T1-T2",
+   "u_strap": 0.636,
+   "u_all": 0.832,
+   "all_where": "T1-T2",
+   "feet": [
+    [
+     "XB1",
+     26.81,
+     1339.0,
+     1.007,
+     31.26
+    ],
+    [
+     "XB5",
+     29.17,
+     329.0,
+     0.876,
+     2.57
+    ],
+    [
+     "XB2",
+     27.16,
+     67.0,
+     0.973,
+     1.43
+    ],
+    [
+     "XB4",
+     13.48,
+     67.0,
+     0.406,
+     1.12
+    ],
+    [
+     "XB6",
+     18.42,
+     59.0,
+     0.564,
+     1.09
+    ]
+   ],
+   "hard": [
+    {
+     "foot": "XB1",
+     "crush": 26.81,
+     "frac": 1.007,
+     "jump": 31.26,
+     "why": "past 85 % of its stroke"
+    },
+    {
+     "foot": "XB2",
+     "crush": 27.16,
+     "frac": 0.973,
+     "jump": 1.43,
+     "why": "past 85 % of its stroke"
+    },
+    {
+     "foot": "XB5",
+     "crush": 29.17,
+     "frac": 0.876,
+     "jump": 2.57,
+     "why": "past 85 % of its stroke"
+    }
+   ],
+   "decel_g": 71.2,
+   "members": [
+    [
+     "T1-T2",
+     0.832
+    ],
+    [
+     "P2-CKD-",
+     0.822
+    ],
+    [
+     "B1-CS+",
+     0.606
+    ],
+    [
+     "B0-T1",
+     0.571
+    ]
+   ],
+   "th": {
+    "B0": 30.0,
+    "B1": 45.0,
+    "B2": 42.5,
+    "B3": 32.5,
+    "B4": 22.5,
+    "B5": 15.0,
+    "B6": 30.0,
+    "B7": 32.5
+   }
+  },
+  {
+   "case": "one foot XB6 tilt 30",
+   "h": 30.0,
+   "u_node": 0.749,
+   "check": "pullout_i",
+   "where": "P2-CKD-",
+   "u_strap": 0.448,
+   "u_all": 0.749,
+   "all_where": "P2-CKD-",
+   "feet": [
+    [
+     "XB1",
+     28.04,
+     977.0,
+     1.005,
+     18.83
+    ],
+    [
+     "XB6",
+     30.41,
+     539.0,
+     0.932,
+     5.01
+    ],
+    [
+     "XB4",
+     29.84,
+     226.0,
+     0.925,
+     2.62
+    ],
+    [
+     "XB2",
+     26.63,
+     176.0,
+     1.001,
+     4.17
+    ],
+    [
+     "XB0",
+     18.38,
+     59.0,
+     0.563,
+     1.09
+    ]
+   ],
+   "hard": [
+    {
+     "foot": "XB1",
+     "crush": 28.04,
+     "frac": 1.005,
+     "jump": 18.83,
+     "why": "past 85 % of its stroke"
+    },
+    {
+     "foot": "XB2",
+     "crush": 26.63,
+     "frac": 1.001,
+     "jump": 4.17,
+     "why": "past 85 % of its stroke"
+    },
+    {
+     "foot": "XB4",
+     "crush": 29.84,
+     "frac": 0.925,
+     "jump": 2.62,
+     "why": "past 85 % of its stroke"
+    },
+    {
+     "foot": "XB6",
+     "crush": 30.41,
+     "frac": 0.932,
+     "jump": 5.01,
+     "why": "past 85 % of its stroke"
+    }
+   ],
+   "decel_g": 47.0,
+   "members": [
+    [
+     "P2-CKD-",
+     0.749
+    ],
+    [
+     "T1-T2",
+     0.689
+    ],
+    [
+     "HL--B6",
+     0.686
+    ],
+    [
+     "CMB-T4",
+     0.5
+    ]
+   ],
+   "th": {
+    "B0": 30.0,
+    "B1": 42.5,
+    "B2": 45.0,
+    "B3": 42.5,
+    "B4": 32.5,
+    "B5": 20.0,
+    "B6": 30.0,
+    "B7": 22.5
+   }
+  },
+  {
+   "case": "one foot XB7 tilt 30",
+   "h": 30.0,
+   "u_node": 0.414,
+   "check": "pullout_i",
+   "where": "NA-B6",
+   "u_strap": 0.559,
+   "u_all": 0.559,
+   "all_where": "velcro pack: up the two strap bars' feet",
+   "feet": [
+    [
+     "XB3",
+     26.83,
+     1458.0,
+     1.008,
+     33.96
+    ],
+    [
+     "XB7",
+     28.75,
+     250.0,
+     0.864,
+     2.07
+    ],
+    [
+     "XB0",
+     27.9,
+     85.0,
+     0.855,
+     1.21
+    ],
+    [
+     "XB6",
+     27.07,
+     72.0,
+     0.83,
+     1.05
+    ],
+    [
+     "XB4",
+     20.33,
+     38.0,
+     0.728,
+     1.13
+    ]
+   ],
+   "hard": [
+    {
+     "foot": "XB0",
+     "crush": 27.9,
+     "frac": 0.855,
+     "jump": 1.21,
+     "why": "past 85 % of its stroke"
+    },
+    {
+     "foot": "XB3",
+     "crush": 26.83,
+     "frac": 1.008,
+     "jump": 33.96,
+     "why": "past 85 % of its stroke"
+    },
+    {
+     "foot": "XB5",
+     "crush": 4.11,
+     "frac": 0.127,
+     "jump": 2.53,
+     "why": "a force jump on its curve"
+    },
+    {
+     "foot": "XB7",
+     "crush": 28.75,
+     "frac": 0.864,
+     "jump": 2.07,
+     "why": "past 85 % of its stroke"
+    }
+   ],
+   "decel_g": 65.2,
+   "members": [
+    [
+     "NA-B6",
+     0.414
+    ],
+    [
+     "NA-B0",
+     0.411
+    ],
+    [
+     "T3-RB",
+     0.402
+    ],
+    [
+     "RB-T4",
+     0.402
+    ]
+   ],
+   "th": {
+    "B0": 30.0,
+    "B1": 32.5,
+    "B2": 42.5,
+    "B3": 45.0,
+    "B4": 42.5,
+    "B5": 32.5,
+    "B6": 30.0,
+    "B7": 15.0
+   }
+  }
+ ],
+ "heights": {
+  "flat": {
+   "all": [
+    100.4,
+    ""
+   ],
+   "nodes": [
+    110.2,
+    ""
+   ],
+   "strap": [
+    100.4,
+    ""
+   ],
+   "runs": [
+    [
+     30.0,
+     0.508,
+     0.508,
+     0.379,
+     "CMB-T4"
+    ],
+    [
+     54.0,
+     0.531,
+     0.531,
+     0.414,
+     "CMB-T4"
+    ],
+    [
+     97.2,
+     0.961,
+     0.794,
+     0.961,
+     "CMB-T3"
+    ],
+    [
+     111.78,
+     1.136,
+     1.024,
+     1.136,
+     "CMB-T3"
+    ]
+   ]
+  },
+  "tilt20 az0": {
+   "all": [
+    33.2,
+    ">"
+   ],
+   "nodes": [
+    35.9,
+    ">"
+   ],
+   "strap": [
+    33.2,
+    ">"
+   ],
+   "runs": [
+    [
+     27.8,
+     0.638,
+     0.497,
+     0.638,
+     "NA-B0"
+    ],
+    [
+     30.0,
+     0.789,
+     0.64,
+     0.789,
+     "NA-B0"
+    ]
+   ]
+  },
+  "tilt30 az180": {
+   "all": [
+    23.7,
+    "<"
+   ],
+   "nodes": [
+    23.7,
+    "<"
+   ],
+   "strap": [
+    27.4,
+    "<"
+   ],
+   "runs": [
+    [
+     27.8,
+     1.083,
+     1.083,
+     1.008,
+     "NA-B0"
+    ],
+    [
+     30.0,
+     0.972,
+     0.972,
+     0.838,
+     "NA-B6"
+    ]
+   ]
+  },
+  "tilt30 az270": {
+   "all": [
+    31.0,
+    ">"
+   ],
+   "nodes": [
+    31.0,
+    ">"
+   ],
+   "strap": [
+    33.6,
+    ">"
+   ],
+   "runs": [
+    [
+     27.8,
+     0.72,
+     0.72,
+     0.511,
+     "T1-T2"
+    ],
+    [
+     30.0,
+     0.912,
+     0.912,
+     0.702,
+     "P2-CKD-"
+    ]
+   ]
+  },
+  "one foot XB1 tilt 30": {
+   "all": [
+    31.3,
+    ">"
+   ],
+   "nodes": [
+    31.3,
+    ">"
+   ],
+   "strap": [
+    35.4,
+    ">"
+   ],
+   "runs": [
+    [
+     27.8,
+     0.773,
+     0.773,
+     0.584,
+     "T5-T6"
+    ],
+    [
+     30.0,
+     0.916,
+     0.916,
+     0.709,
+     "P1-CKD+"
+    ]
+   ]
+  },
+  "one foot XB3 tilt 30": {
+   "all": [
+    27.8,
+    ""
+   ],
+   "nodes": [
+    27.8,
+    ""
+   ],
+   "strap": [
+    30.0,
+    ""
+   ],
+   "runs": [
+    [
+     22.96,
+     0.748,
+     0.731,
+     0.748,
+     "NA-B6"
+    ],
+    [
+     27.34,
+     0.968,
+     0.968,
+     0.893,
+     "NA-B6"
+    ],
+    [
+     30.0,
+     1.143,
+     1.143,
+     1.0,
+     "NA-B6"
+    ]
+   ]
+  },
+  "one foot XB5 tilt 30": {
+   "all": [
+    32.0,
+    ">"
+   ],
+   "nodes": [
+    32.0,
+    ">"
+   ],
+   "strap": [
+    34.3,
+    ">"
+   ],
+   "runs": [
+    [
+     27.8,
+     0.639,
+     0.639,
+     0.441,
+     "P2-CKD-"
+    ],
+    [
+     30.0,
+     0.832,
+     0.832,
+     0.636,
+     "T1-T2"
+    ]
+   ]
+  }
+ },
+ "h_land": {
+  "h": 23.7,
+  "flag": "<",
+  "case": "tilt30 az180"
+ },
+ "h_nodes": {
+  "h": 23.7,
+  "flag": "<",
+  "case": "tilt30 az180"
+ },
+ "h_strap": {
+  "h": 27.4,
+  "flag": "<",
+  "case": "tilt30 az180"
+ },
+ "walls": [
+  {
+   "dir": "front",
+   "u": 0.516,
+   "check": "spring capacity",
+   "where": "velcro pack: up the two strap bars' feet",
+   "v_safe": 2.91
+  },
+  {
+   "dir": "side",
+   "u": 1.617,
+   "check": "moment_i",
+   "where": "B1-CS+",
+   "v_safe": 0.93
+  }
+ ],
+ "v_side": 0.93,
+ "side_ok": false,
+ "skid": [
+  {
+   "case": "corner hit 35 g",
+   "h": 11.47,
+   "u_node": 0.628,
+   "check": "moment_j",
+   "where": "CMB-B3",
+   "u_strap": 0.85,
+   "u_all": 0.85,
+   "all_where": "velcro pack: up the two strap bars' feet",
+   "feet": [
+    [
+     "XB3",
+     20.16,
+     1628.0,
+     1.012,
+     67.45
+    ],
+    [
+     "XB7",
+     2.71,
+     306.0,
+     1.015,
+     1.0
+    ],
+    [
+     "XB5",
+     10.74,
+     37.0,
+     1.0,
+     4.61
+    ],
+    [
+     "XB4",
+     15.18,
+     18.0,
+     0.895,
+     1.27
+    ],
+    [
+     "XB2",
+     14.53,
+     17.0,
+     0.788,
+     1.28
+    ]
+   ],
+   "hard": [
+    {
+     "foot": "XB3",
+     "crush": 20.16,
+     "frac": 1.012,
+     "jump": 67.45,
+     "why": "past 85 % of its stroke"
+    },
+    {
+     "foot": "XB4",
+     "crush": 15.18,
+     "frac": 0.895,
+     "jump": 1.27,
+     "why": "past 85 % of its stroke"
+    },
+    {
+     "foot": "XB5",
+     "crush": 10.74,
+     "frac": 1.0,
+     "jump": 4.61,
+     "why": "past 85 % of its stroke"
+    },
+    {
+     "foot": "XB6",
+     "crush": 9.32,
+     "frac": 0.868,
+     "jump": 1.47,
+     "why": "past 85 % of its stroke"
+    },
+    {
+     "foot": "XB7",
+     "crush": 2.71,
+     "frac": 1.015,
+     "jump": 1.0,
+     "why": "past 85 % of its stroke"
+    }
+   ],
+   "decel_g": 69.5,
+   "members": [
+    [
+     "CMB-B3",
+     0.628
+    ],
+    [
+     "KB--B3",
+     0.483
+    ],
+    [
+     "KB+-B3",
+     0.445
+    ],
+    [
+     "KM+-CA1",
+     0.413
+    ]
+   ],
+   "th": {
+    "B0": 72.5,
+    "B1": 70.0,
+    "B2": 60.0,
+    "B3": 57.5,
+    "B4": 62.5,
+    "B5": 72.5,
+    "B6": 72.5,
+    "B7": 85.0
+   }
+  },
+  {
+   "case": "corner hit 35 g",
+   "h": 11.47,
+   "u_node": 1.404,
+   "check": "moment_i",
+   "where": "B5-CS-",
+   "u_strap": 0.372,
+   "u_all": 1.404,
+   "all_where": "B5-CS-",
+   "feet": [
+    [
+     "XB5",
+     21.48,
+     966.0,
+     1.006,
+     35.56
+    ],
+    [
+     "XB1",
+     2.73,
+     420.0,
+     1.022,
+     1.0
+    ],
+    [
+     "XB0",
+     12.42,
+     381.0,
+     1.005,
+     37.97
+    ],
+    [
+     "XB6",
+     12.39,
+     165.0,
+     1.002,
+     16.53
+    ],
+    [
+     "XB2",
+     5.97,
+     98.0,
+     1.002,
+     20.36
+    ]
+   ],
+   "hard": [
+    {
+     "foot": "XB0",
+     "crush": 12.42,
+     "frac": 1.005,
+     "jump": 37.97,
+     "why": "past 85 % of its stroke"
+    },
+    {
+     "foot": "XB1",
+     "crush": 2.73,
+     "frac": 1.022,
+     "jump": 1.0,
+     "why": "past 85 % of its stroke"
+    },
+    {
+     "foot": "XB2",
+     "crush": 5.97,
+     "frac": 1.002,
+     "jump": 20.36,
+     "why": "past 85 % of its stroke"
+    },
+    {
+     "foot": "XB5",
+     "crush": 21.48,
+     "frac": 1.006,
+     "jump": 35.56,
+     "why": "past 85 % of its stroke"
+    },
+    {
+     "foot": "XB6",
+     "crush": 12.39,
+     "frac": 1.002,
+     "jump": 16.53,
+     "why": "past 85 % of its stroke"
+    },
+    {
+     "foot": "XB7",
+     "crush": 12.37,
+     "frac": 1.001,
+     "jump": 5.34,
+     "why": "past 85 % of its stroke"
+    }
+   ],
+   "decel_g": 43.4,
+   "members": [
+    [
+     "B5-CS-",
+     1.404
+    ],
+    [
+     "KM+-CA1",
+     0.292
+    ],
+    [
+     "CMR-B5",
+     0.288
+    ],
+    [
+     "HL+-CA0",
+     0.265
+    ]
+   ],
+   "th": {
+    "B0": 70.0,
+    "B1": 85.0,
+    "B2": 80.0,
+    "B3": 70.0,
+    "B4": 60.0,
+    "B5": 55.0,
+    "B6": 70.0,
+    "B7": 70.0
+   }
+  },
+  {
+   "case": "corner hit 35 g",
+   "h": 11.47,
+   "u_node": 1.103,
+   "check": "moment_j",
+   "where": "HL--B6",
+   "u_strap": 0.228,
+   "u_all": 1.103,
+   "all_where": "HL--B6",
+   "feet": [
+    [
+     "XB6",
+     10.83,
+     578.0,
+     1.008,
+     71.53
+    ],
+    [
+     "XB2",
+     2.7,
+     217.0,
+     1.01,
+     1.0
+    ],
+    [
+     "XB3",
+     4.32,
+     146.0,
+     1.004,
+     36.51
+    ],
+    [
+     "XB1",
+     4.3,
+     62.0,
+     1.001,
+     15.63
+    ],
+    [
+     "XB0",
+     10.51,
+     11.0,
+     0.978,
+     1.45
+    ]
+   ],
+   "hard": [
+    {
+     "foot": "XB0",
+     "crush": 10.51,
+     "frac": 0.978,
+     "jump": 1.45,
+     "why": "past 85 % of its stroke"
+    },
+    {
+     "foot": "XB1",
+     "crush": 4.3,
+     "frac": 1.001,
+     "jump": 15.63,
+     "why": "past 85 % of its stroke"
+    },
+    {
+     "foot": "XB2",
+     "crush": 2.7,
+     "frac": 1.01,
+     "jump": 1.0,
+     "why": "past 85 % of its stroke"
+    },
+    {
+     "foot": "XB3",
+     "crush": 4.32,
+     "frac": 1.004,
+     "jump": 36.51,
+     "why": "past 85 % of its stroke"
+    },
+    {
+     "foot": "XB4",
+     "crush": 9.85,
+     "frac": 0.917,
+     "jump": 1.46,
+     "why": "past 85 % of its stroke"
+    },
+    {
+     "foot": "XB6",
+     "crush": 10.83,
+     "frac": 1.008,
+     "jump": 71.53,
+     "why": "past 85 % of its stroke"
+    }
+   ],
+   "decel_g": 27.8,
+   "members": [
+    [
+     "HL--B6",
+     1.103
+    ],
+    [
+     "NA-B6",
+     0.721
+    ],
+    [
+     "T6-B6",
+     0.678
+    ],
+    [
+     "P3-B6",
+     0.646
+    ]
+   ],
+   "th": {
+    "B0": 72.5,
+    "B1": 82.5,
+    "B2": 85.0,
+    "B3": 82.5,
+    "B4": 72.5,
+    "B5": 62.5,
+    "B6": 72.5,
+    "B7": 62.5
+   }
+  },
+  {
+   "case": "corner hit 35 g",
+   "h": 11.47,
+   "u_node": 0.447,
+   "check": "pullout_i",
+   "where": "T7-T0",
+   "u_strap": 0.415,
+   "u_all": 0.447,
+   "all_where": "T7-T0",
+   "feet": [
+    [
+     "XB0",
+     15.46,
+     158.0,
+     1.001,
+     10.76
+    ],
+    [
+     "XB3",
+     5.98,
+     144.0,
+     1.004,
+     29.76
+    ],
+    [
+     "XB2",
+     8.5,
+     8.0,
+     0.93,
+     1.55
+    ],
+    [
+     "XB7",
+     7.77,
+     8.0,
+     0.323,
+     1.53
+    ],
+    [
+     "XB1",
+     8.75,
+     7.0,
+     0.567,
+     1.39
+    ]
+   ],
+   "hard": [
+    {
+     "foot": "XB0",
+     "crush": 15.46,
+     "frac": 1.001,
+     "jump": 10.76,
+     "why": "past 85 % of its stroke"
+    },
+    {
+     "foot": "XB2",
+     "crush": 8.5,
+     "frac": 0.93,
+     "jump": 1.55,
+     "why": "past 85 % of its stroke"
+    },
+    {
+     "foot": "XB3",
+     "crush": 5.98,
+     "frac": 1.004,
+     "jump": 29.76,
+     "why": "past 85 % of its stroke"
+    },
+    {
+     "foot": "XB4",
+     "crush": 7.58,
+     "frac": 0.999,
+     "jump": 1.42,
+     "why": "past 85 % of its stroke"
+    },
+    {
+     "foot": "XB7",
+     "crush": 7.77,
+     "frac": 0.323,
+     "jump": 1.53,
+     "why": "a force jump on its curve"
+    }
+   ],
+   "decel_g": 9.1,
+   "members": [
+    [
+     "T7-T0",
+     0.447
+    ],
+    [
+     "P3-CQF-",
+     0.349
+    ],
+    [
+     "P0-CQF+",
+     0.335
+    ],
+    [
+     "HL+-B7",
+     0.258
+    ]
+   ],
+   "th": {
+    "B0": 65.0,
+    "B1": 65.0,
+    "B2": 75.0,
+    "B3": 80.0,
+    "B4": 77.5,
+    "B5": 67.5,
+    "B6": 65.0,
+    "B7": 50.0
+   }
+  }
+ ],
+ "v_skid": 1.07,
+ "skid_ok": false,
+ "rebound": {
+  "h_cm": 30.0,
+  "v_in": 2.426,
+  "v_up": 1.536,
+  "e": 0.633,
+  "bounce_cm": 12.02,
+  "t_peak_up_ms": 18.3,
+  "t_end_ms": 140.0,
+  "diverged": false,
+  "tag": "F"
+ },
+ "bounce_cm": 12.02,
+ "durability": {
+  "cls": "bottomed",
+  "foot": "XB7",
+  "crush_mm": 30.62,
+  "landings": 500,
+  "year_loss_pct": 5.0,
+  "verdict": "fail",
+  "tag": "E"
+ },
+ "ride_mm_vs_y01": 11.0,
+ "s": 1154,
+ "rss_mb": 894,
+ "smoke": false,
+ "tag": "F (laws, grams E; crown, footprint C)"
+}
