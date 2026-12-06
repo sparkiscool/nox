@@ -1,0 +1,118 @@
+{
+ "runs": [
+  {
+   "name": "rr13-B2",
+   "minutes": 240,
+   "out": "duet/overseer/topo_runs/B2/rerate_mf13_full26_Bx.cf.L_T7_T0",
+   "cmd": "NOX_STRENGTH_MEASURE=vm:1.54 NOX_STRENGTH_ELEMENT=im python3 duet/gh_runs/rerate_node.py --part B2 --variant full26 --layout Bx.cf.L_T7_T0 --drone duet/overseer/topo_runs/B2/rq_full26_a250/B2_drone.stl --out duet/overseer/topo_runs/B2/rerate_mf13_full26_Bx.cf.L_T7_T0"
+  },
+  {
+   "name": "rr13-RC",
+   "minutes": 240,
+   "out": "duet/overseer/topo_runs/RC/rerate_mf13_full26_Bx.cf.L_T7_T0",
+   "cmd": "NOX_STRENGTH_MEASURE=vm:1.54 NOX_STRENGTH_ELEMENT=im python3 duet/gh_runs/rerate_node.py --part RC --variant full26 --layout Bx.cf.L_T7_T0 --drone duet/overseer/topo_runs/RC/rq_full26_Bx.cf.L_T7_T0_a250/RC_drone.stl --out duet/overseer/topo_runs/RC/rerate_mf13_full26_Bx.cf.L_T7_T0"
+  },
+  {
+   "name": "rr13-T0",
+   "minutes": 240,
+   "out": "duet/overseer/topo_runs/T0/rerate_mf13_full26_nd_Bx.cf.L_T7_T0",
+   "cmd": "NOX_STRENGTH_MEASURE=vm:1.54 NOX_STRENGTH_ELEMENT=im python3 duet/gh_runs/rerate_node.py --part T0 --variant full26_nd --layout Bx.cf.L_T7_T0 --drone duet/overseer/topo_runs/T0/rq_full26_nd_Bx.cf.L_T7_T0_a250h100/T0_drone.stl --out duet/overseer/topo_runs/T0/rerate_mf13_full26_nd_Bx.cf.L_T7_T0"
+  },
+  {
+   "name": "rr13-T3",
+   "minutes": 240,
+   "out": "duet/overseer/topo_runs/T3/rerate_mf13_full26_nd_Bx.cf.L_T7_T0",
+   "cmd": "NOX_STRENGTH_MEASURE=vm:1.54 NOX_STRENGTH_ELEMENT=im python3 duet/gh_runs/rerate_node.py --part T3 --variant full26_nd --layout Bx.cf.L_T7_T0 --drone duet/overseer/topo_runs/T3/rq_full26_nd_Bx.cf.L_T7_T0_a400h100/T3_drone.stl --out duet/overseer/topo_runs/T3/rerate_mf13_full26_nd_Bx.cf.L_T7_T0"
+  },
+  {
+   "name": "rr13-T2",
+   "minutes": 240,
+   "out": "duet/overseer/topo_runs/T2/rerate_mf13_full26_nd_Bx.cf.L_T7_T0",
+   "cmd": "NOX_STRENGTH_MEASURE=vm:1.54 NOX_STRENGTH_ELEMENT=im python3 duet/gh_runs/rerate_node.py --part T2 --variant full26_nd --layout Bx.cf.L_T7_T0 --drone duet/overseer/topo_runs/T2/rq_full26_nd_Bx.cf.L_T7_T0_a250h100fd/T2_drone.stl --out duet/overseer/topo_runs/T2/rerate_mf13_full26_nd_Bx.cf.L_T7_T0"
+  },
+  {
+   "name": "rr13-B0",
+   "minutes": 240,
+   "out": "duet/overseer/topo_runs/B0/rerate_mf13_full26_c10_Bx.cf.L_T7_T0",
+   "cmd": "NOX_STRENGTH_MEASURE=vm:1.54 NOX_STRENGTH_ELEMENT=im python3 duet/gh_runs/rerate_node.py --part B0 --variant full26_c10 --layout Bx.cf.L_T7_T0 --drone duet/overseer/topo_runs/B0/rq_full26_c10_Bx.cf.L_T7_T0_a250h100/B0_drone.stl --out duet/overseer/topo_runs/B0/rerate_mf13_full26_c10_Bx.cf.L_T7_T0"
+  },
+  {
+   "name": "rr13-CML",
+   "minutes": 240,
+   "out": "duet/overseer/topo_runs/CML/rerate_mf13_full26_Bx.cf.L_T7_T0_drawn",
+   "cmd": "NOX_STRENGTH_MEASURE=vm:1.54 NOX_STRENGTH_ELEMENT=im python3 duet/gh_runs/rerate_node.py --part CML --variant full26 --layout Bx.cf.L_T7_T0 --out duet/overseer/topo_runs/CML/rerate_mf13_full26_Bx.cf.L_T7_T0_drawn"
+  },
+  {
+   "name": "rr13-RB",
+   "minutes": 240,
+   "out": "duet/overseer/topo_runs/RB/rerate_mf13_full26_Bx.cf.L_T7_T0_drawn",
+   "cmd": "NOX_STRENGTH_MEASURE=vm:1.54 NOX_STRENGTH_ELEMENT=im python3 duet/gh_runs/rerate_node.py --part RB --variant full26 --layout Bx.cf.L_T7_T0 --out duet/overseer/topo_runs/RB/rerate_mf13_full26_Bx.cf.L_T7_T0_drawn"
+  },
+  {
+   "name": "rr13-B1",
+   "minutes": 240,
+   "out": "duet/overseer/topo_runs/B1/rerate_mf13_full26_Bx.cf.L_T7_T0_drawn",
+   "cmd": "NOX_STRENGTH_MEASURE=vm:1.54 NOX_STRENGTH_ELEMENT=im python3 duet/gh_runs/rerate_node.py --part B1 --variant full26 --layout Bx.cf.L_T7_T0 --out duet/overseer/topo_runs/B1/rerate_mf13_full26_Bx.cf.L_T7_T0_drawn"
+  },
+  {
+   "name": "rr13-S0",
+   "minutes": 240,
+   "out": "duet/overseer/topo_runs/S0/rerate_mf13_full26_l2s_Bx.cf.L_T7_T0.cf_NA.cf_S0_drawn",
+   "cmd": "NOX_STRENGTH_MEASURE=vm:1.54 NOX_STRENGTH_ELEMENT=im python3 duet/gh_runs/rerate_node.py --part S0 --variant full26_l2s --layout Bx.cf.L_T7_T0.cf_NA.cf_S0 --out duet/overseer/topo_runs/S0/rerate_mf13_full26_l2s_Bx.cf.L_T7_T0.cf_NA.cf_S0_drawn"
+  },
+  {
+   "name": "rr13-B3",
+   "minutes": 240,
+   "out": "duet/overseer/topo_runs/B3/rerate_mf13_full26_Bx.cf.L_T7_T0_drawn",
+   "cmd": "NOX_STRENGTH_MEASURE=vm:1.54 NOX_STRENGTH_ELEMENT=im python3 duet/gh_runs/rerate_node.py --part B3 --variant full26 --layout Bx.cf.L_T7_T0 --out duet/overseer/topo_runs/B3/rerate_mf13_full26_Bx.cf.L_T7_T0_drawn"
+  },
+  {
+   "name": "rr13-CMB",
+   "minutes": 240,
+   "out": "duet/overseer/topo_runs/CMB/rerate_mf13_full26_Bx.cf.L_T7_T0_drawn",
+   "cmd": "NOX_STRENGTH_MEASURE=vm:1.54 NOX_STRENGTH_ELEMENT=im python3 duet/gh_runs/rerate_node.py --part CMB --variant full26 --layout Bx.cf.L_T7_T0 --out duet/overseer/topo_runs/CMB/rerate_mf13_full26_Bx.cf.L_T7_T0_drawn"
+  },
+  {
+   "name": "B1-full26-Bx.cf.L_T7_T0-a160h100fdmf-vm",
+   "minutes": 335,
+   "out": "duet/overseer/topo_runs/B1/rq_full26_Bx.cf.L_T7_T0_a160h100fdmf",
+   "cmd": "NOX_STRENGTH_MEASURE=vm:1.54 NOX_STRENGTH_ELEMENT=im python3 duet/gh_runs/node_job.py --minutes 335 --all-cases --h-abs 1.0 --part B1 --pass rq_full26_Bx.cf.L_T7_T0 --scale 1.6 --layout Bx.cf.L_T7_T0 --set finish=drawn --sfx mf"
+  },
+  {
+   "name": "B1-full26-Bx.cf.L_T7_T0-a250h100fdmf-vm",
+   "minutes": 335,
+   "out": "duet/overseer/topo_runs/B1/rq_full26_Bx.cf.L_T7_T0_a250h100fdmf",
+   "cmd": "NOX_STRENGTH_MEASURE=vm:1.54 NOX_STRENGTH_ELEMENT=im python3 duet/gh_runs/node_job.py --minutes 335 --all-cases --h-abs 1.0 --part B1 --pass rq_full26_Bx.cf.L_T7_T0 --scale 2.5 --layout Bx.cf.L_T7_T0 --set finish=drawn --sfx mf"
+  },
+  {
+   "name": "T1-full26_nd-Bx.cf.L_T7_T0.cf_T1-a400h100mf-vm",
+   "minutes": 335,
+   "out": "duet/overseer/topo_runs/T1/rq_full26_nd_Bx.cf.L_T7_T0.cf_T1_a400h100mf",
+   "cmd": "NOX_STRENGTH_MEASURE=vm:1.54 NOX_STRENGTH_ELEMENT=im python3 duet/gh_runs/node_job.py --minutes 335 --all-cases --h-abs 1.0 --part T1 --pass rq_full26_nd_Bx.cf.L_T7_T0.cf_T1 --scale 4.0 --layout Bx.cf.L_T7_T0.cf_T1 --sfx mf"
+  },
+  {
+   "name": "T1-full26_nd-Bx.cf.L_T7_T0.cf_T1-a900h100mf-vm",
+   "minutes": 335,
+   "out": "duet/overseer/topo_runs/T1/rq_full26_nd_Bx.cf.L_T7_T0.cf_T1_a900h100mf",
+   "cmd": "NOX_STRENGTH_MEASURE=vm:1.54 NOX_STRENGTH_ELEMENT=im python3 duet/gh_runs/node_job.py --minutes 335 --all-cases --h-abs 1.0 --part T1 --pass rq_full26_nd_Bx.cf.L_T7_T0.cf_T1 --scale 9.0 --layout Bx.cf.L_T7_T0.cf_T1 --sfx mf"
+  },
+  {
+   "name": "B7-full26_b7x_c4-Bx.cf.L_T7_T0.cf_B7-a250h100fdmf-vm",
+   "minutes": 335,
+   "out": "duet/overseer/topo_runs/B7/rq_full26_b7x_c4_Bx.cf.L_T7_T0.cf_B7_a250h100fdmf",
+   "cmd": "NOX_STRENGTH_MEASURE=vm:1.54 NOX_STRENGTH_ELEMENT=im python3 duet/gh_runs/node_job.py --minutes 335 --all-cases --h-abs 1.0 --part B7 --pass rq_full26_b7x_c4_Bx.cf.L_T7_T0.cf_B7 --scale 2.5 --layout Bx.cf.L_T7_T0.cf_B7 --set finish=drawn --sfx mf"
+  },
+  {
+   "name": "B7-full26_b7x_c4-Bx.cf.L_T7_T0.cf_B7-a400h100fdmf-vm",
+   "minutes": 335,
+   "out": "duet/overseer/topo_runs/B7/rq_full26_b7x_c4_Bx.cf.L_T7_T0.cf_B7_a400h100fdmf",
+   "cmd": "NOX_STRENGTH_MEASURE=vm:1.54 NOX_STRENGTH_ELEMENT=im python3 duet/gh_runs/node_job.py --minutes 335 --all-cases --h-abs 1.0 --part B7 --pass rq_full26_b7x_c4_Bx.cf.L_T7_T0.cf_B7 --scale 4.0 --layout Bx.cf.L_T7_T0.cf_B7 --set finish=drawn --sfx mf"
+  },
+  {
+   "name": "NA-full26_l2s-Bx.cf.L_T7_T0.cf_NA.cf_S0.s_NA_T0_L-a250h100fdmf-vm",
+   "minutes": 335,
+   "out": "duet/overseer/topo_runs/NA/rq_full26_l2s_Bx.cf.L_T7_T0.cf_NA.cf_S0.s_NA_T0_L_a250h100fdmf",
+   "cmd": "NOX_STRENGTH_MEASURE=vm:1.54 NOX_STRENGTH_ELEMENT=im python3 duet/gh_runs/node_job.py --minutes 335 --all-cases --h-abs 1.0 --part NA --pass rq_full26_l2s_Bx.cf.L_T7_T0.cf_NA.cf_S0.s_NA_T0_L --scale 2.5 --layout Bx.cf.L_T7_T0.cf_NA.cf_S0.s_NA_T0_L --set finish=drawn --sfx mf"
+  }
+ ]
+}

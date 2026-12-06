@@ -261,6 +261,8 @@ def main():
     ap.add_argument("--set", dest="sets", action="append", default=[], help="key=value for topo_run's Settings (nodes12: finish=drawn keeps "
                     "the drawn bodies whole; the organic finish keeps them as 2.5 mm skins and left B1's and T2's walls at 1.1 to 1.6 "
                     "round the cuts, as on pod 1); the run's folder gets a suffix per setting (finish=drawn: fd)")
+    ap.add_argument("--sfx", default="", help="a suffix on the run's folder (nodes13, 6 Dec: mf, the merged frame: the KB lugs and the "
+                    "front arm tube; a run on a new frame never lands in an older frame's folder)")
     a = ap.parse_args()
     os.chdir(ROOT)
     part, pas = a.part, a.pas
@@ -278,6 +280,7 @@ def main():
     for kv in a.sets:                       # a run with other settings never lands in an older run's folder
         k_, v_ = kv.split("=", 1)
         tag += {"finish=drawn": "fd"}.get(kv, "".join(w[0] for w in k_.split("_")) + v_.replace(".", "p")[:6])
+    tag += a.sfx
     d = os.path.join("duet/overseer/topo_runs", part, f"{pas}_{tag}")
     work = os.path.join(ROOT, "duet/gh_runs/work", f"{part}_{pas}_{tag}")
     os.makedirs(d, exist_ok=True); os.makedirs(work, exist_ok=True)

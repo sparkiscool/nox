@@ -2435,10 +2435,15 @@ def apply_socket_features(D, p):
                                      "0.6 lead-in, 1.0 vent from the floor; values other than 3.2 and 6.2 E")
 
 
-def _drop_null_shells_rt(t, min_mm3=0.01):
+NULL_SHELL_MM3 = 1.0   # E: a sealed shell (body or pocket) under this is a graze sliver, never a feature (T1 and T6 kept a 0.67 mm3
+                       # pocket where two collars graze at (187, +-276, 34), 6 Dec: under 0.01 only the folded zero-volume faces went)
+
+
+def _drop_null_shells_rt(t, min_mm3=NULL_SHELL_MM3):
     """the part as its STL file reads (float32, vertices merged), less any closed shell under min_mm3: a boolean's folded
     zero-volume faces (the writer drops them in memory, where some still share vertices with the part and so do not split
-    off; T3 and T4 kept one, 3 off their T3-RB and CMB-T3 collars, which the gate counts as an inner shell). Unchanged if none"""
+    off; T3 and T4 kept one, 3 off their T3-RB and CMB-T3 collars, which the gate counts as an inner shell) and a graze's
+    sealed sliver pocket or loose sliver body (dropping a pocket fills it). Unchanged if none"""
     import io, trimesh
     r = trimesh.load(io.BytesIO(t.export(file_type="stl")), file_type="stl", force="mesh")
     bodies = r.split(only_watertight=False)
