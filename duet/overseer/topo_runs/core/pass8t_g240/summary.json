@@ -1,0 +1,60 @@
+{
+ "part": "core",
+ "name": "core",
+ "pas": "pass8t",
+ "tag": "g240",
+ "gen_scale": 2.4,
+ "smoke": false,
+ "h": 2.3,
+ "backend": "direct",
+ "caps": {
+  "min_stage": 10,
+  "max_stage": 25,
+  "hold_stage": 25
+ },
+ "time_limit_s": 8000.0,
+ "gen_cm3": 153.85,
+ "setup_hash": "2b291a3dc803",
+ "fmm_path": "skfmm",
+ "factor": "pardiso",
+ "print_down_drone": [
+  0.0,
+  0.0,
+  -1.0
+ ],
+ "status": null,
+ "fail": null,
+ "engine_solid_ok": false,
+ "mass_drawn_g": 155.53,
+ "mass_engine_g": 264.15,
+ "worst_topo": 1.585,
+ "worst_topo_case": "landing tilt30 az0 on XB7 [x2, limit 0.5]",
+ "worst_drawn": 15.067,
+ "worst_drawn_case": "landing tilt30 az225 on XB4 [x2, limit 0.5]",
+ "total_s": 2228,
+ "peak_gb": 4.623292,
+ "peak_rss_gb": 7.39,
+ "iterations": 0,
+ "layout_stop": "max_stage",
+ "layout_s": 1001,
+ "hurried": false,
+ "gate": {
+  "gate": {
+   "ok": false,
+   "line": "/home/runner/work/nox/nox/duet/overseer/topo_runs/core/pass8t_g240/core.stl FAIL {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [153209.6], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [{'kind': 'wall', 'thick_mm': 1.5, 'core_mm3': 245.14, 'at': [54.7, 0.9, -33.9], 'span': [11.9, 1.8, 0.3]}], 'acute_edges': 11, 'ok': False}"
+  },
+  "wall2": {
+   "ok": false,
+   "line": "/home/runner/work/nox/nox/duet/overseer/topo_runs/core/pass8t_g240/core.stl FAIL {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [142458.1], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [{'kind': 'wall', 'thick_mm': 1.5, 'core_mm3': 272.59, 'at': [54.7, 0.4, -34.1], 'span': [12.2, 1.9, 0.3]}, {'kind': 'wall', 'thick_mm': 2.0, 'core_mm3': 187.08, 'at': [-4.6, -0.3, -73.0], 'span': [7.3, 1.6, 0.4]}, {'kind': 'wall', 'thick_mm': 2.0, 'core_mm3': 58.44, 'at': [27.8, 2.8, -73.0], 'span': [4.6, 1.4, 0.4]}, {'kind': 'wall', 'thick_mm': 2.0, 'core_mm3': 44.77, 'at': [44.5, -11.3, "
+  }
+ },
+ "print_extent_mm": [
+  165.2,
+  128.1,
+  89.7
+ ],
+ "mass_topo_g": 259.85,
+ "accepted": false,
+ "max_worst": 1.0,
+ "rule": "requirement: worst <= 1.0 on the x 1 / limit loads (the fine-grid rate, topo_rate.py, is the final word)"
+}
