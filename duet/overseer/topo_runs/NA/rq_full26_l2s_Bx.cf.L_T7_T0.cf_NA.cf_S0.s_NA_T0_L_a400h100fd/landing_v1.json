@@ -1,0 +1,42 @@
+{
+ "drone": "overseer",
+ "part": "NA",
+ "rows": [
+  {
+   "label": "a400h100fd",
+   "node": "node NA",
+   "twin": null,
+   "run": "duet/overseer/topo_runs/NA/rq_full26_l2s_Bx.cf.L_T7_T0.cf_NA.cf_S0.s_NA_T0_L_a400h100fd",
+   "mass_change_g": 3.68,
+   "mass_topo_g": 11.02,
+   "print_down": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "worst_index": 0.943,
+   "worst_index_drawn": 1.142,
+   "print_down_test": true,
+   "sock_k_rod": null,
+   "sock_k_tube": null,
+   "sock_depths": [
+    "NA-T0:9.0",
+    "NA-T7:9.0",
+    "NA-B7:22.25",
+    "NA-S0:8.75",
+    "NA-S6:8.75"
+   ],
+   "model": "v1",
+   "rc": 0,
+   "s": 19,
+   "worst_cm": 41.1,
+   "worst_case": "one foot XB1 tilt 30",
+   "worst_fail": "moment_j: B1-CS+",
+   "flat_cm": 92.4,
+   "mass_g": 2321.7,
+   "node_min_cm": null,
+   "node_min_req_cm": null
+  }
+ ],
+ "note": "landing.py (F) on the drone with the node and its twin at each run's mass and print direction; v1 today's model, v2 the pick (duet/LANDING_MODEL.md). node_min_cm: the lowest case whose failure names the node or its twin; node_min_req_cm the same without the corner hits"
+}
