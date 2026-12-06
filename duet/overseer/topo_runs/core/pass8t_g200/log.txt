@@ -1,0 +1,549 @@
+core: grid (80, 64, 48) h 2.3 = 245,760 cells; design 67,700 (823.7 cm3), drawn 5,296, void 172,764
+  support default: 52 cells, 236 nodes
+gen: drawn part 128539 mm3, interfaces 64436, room 823706, x 2.0 -> 128.2 cm3
+duet overseer topo: core pass pass8t h 2.3 gen 128.2 cm3 fmm skfmm factor pardiso setup 2b291a3dc803
+core: grid (80, 64, 48) h 2.3 = 245,760 cells; design 67,700 (823.7 cm3), drawn 5,296, void 172,764
+  support default: 52 cells, 236 nodes
+strength: 2 cells of the built part are joined to no support at h 2.3 (a feature under the cell size): left out
+strength: worst index 15.07 in 'landing tilt30 az225 on XB4 [x2, limit 0.5]' at [-33.8, -25.9, -74.4] (vm:1.54, im)
+drawn part on the same grid and cases: worst 15.067 in landing tilt30 az225 on XB4 [x2, limit 0.5] (ok)
+=== core: h 2.3, generated 128.2 cm3, min member 3.2 mm, cores 4
+core: grid (80, 64, 48) h 2.3 = 245,760 cells; design 67,700 (823.7 cm3), drawn 5,296, void 172,764
+  support default: 52 cells, 236 nodes
+layout: min member 3.20 -> 6.25 mm so members survive the solid gate's 2.0 mm erosion round the drawn bodies
+audit: FAIL drawn_wall: a drawn body has a wall under 2 mm at [54.8, -1.4, -33.8] after its cuts (1.5 mm by the gate's rule, 342.5 mm3): the gate fails it wherever the engine leaves it exposed, and the cleanup may not cut drawn material (a 2.0 collar wall with 0.5 resin grooves is 1.5 at the grooves). Thicken the wall, shallow the cut, or declare it thin_ok.
+audit: FAIL drawn_wall: a drawn body has a wall under 2 mm at [2.9, 31.5, -69.0] after its cuts (1.1 mm by the gate's rule, 1.9 mm3): the gate fails it wherever the engine leaves it exposed, and the cleanup may not cut drawn material (a 2.0 collar wall with 0.5 resin grooves is 1.5 at the grooves). Thicken the wall, shallow the cut, or declare it thin_ok.
+audit: FAIL cell_thick: 2 flat plates or walls are thicker in the grid than drawn, the worst 3.5 mm along y at [-5.6, 46.0, -51.5] as 4.6 mm of cells over 1497 mm2: the run reads 0.58 of the print's bending stress there. Draw it a whole number of cells thick (4.6 at this h) or move the grid so its cells round down; the model is never thicker than the print. 2.0 -> 2.3 along y at [39.3, -24.1, -37.0]
+core: grid (48, 40, 32) h 4.6 = 61,440 cells; design 8,314 (809.3 cm3), drawn 651, void 52,475
+  support default: 5 cells, 33 nodes
+  load landing tilt30 az0 on XB7 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 7 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt30 az0 on XB7 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 9 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt30 az0 on XB7 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 7 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt30 az0 on XB7 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 9 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt30 az0 on XB7 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 7 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt30 az0 on XB7 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 7 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt30 az0 on XB7 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 14 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt30 az0 on XB7 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 4 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt30 az0 on XB7 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 8 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt30 az0 on XB7 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 9 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt30 az0 on XB7 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 8 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt30 az0 on XB7 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 5 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt30 az0 on XB7 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 7 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt30 az0 on XB7 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 6 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt30 az0 on XB7 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 12 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt30 az0 on XB7 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 9 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt30 az0 on XB7 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 8 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt30 az0 on XB7 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 5 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt30 az0 on XB7 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 7 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt30 az0 on XB7 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 6 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt30 az0 on XB7 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 12 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt30 az0 on XB7 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 25 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt30 az0 on XB7 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 10 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt30 az0 on XB7 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 14 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt30 az45 on XB0 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 7 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt30 az45 on XB0 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 9 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt30 az45 on XB0 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 7 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt30 az45 on XB0 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 9 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt30 az45 on XB0 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 7 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt30 az45 on XB0 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 7 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt30 az45 on XB0 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 14 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt30 az45 on XB0 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 4 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt30 az45 on XB0 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 8 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt30 az45 on XB0 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 9 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt30 az45 on XB0 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 8 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt30 az45 on XB0 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 5 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt30 az45 on XB0 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 7 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt30 az45 on XB0 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 6 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt30 az45 on XB0 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 12 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt30 az45 on XB0 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 9 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt30 az45 on XB0 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 8 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt30 az45 on XB0 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 5 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt30 az45 on XB0 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 7 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt30 az45 on XB0 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 6 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt30 az45 on XB0 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 12 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt30 az45 on XB0 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 25 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt30 az45 on XB0 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 10 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt30 az45 on XB0 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 14 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt30 az315 on XB6 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 7 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt30 az315 on XB6 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 9 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt30 az315 on XB6 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 7 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt30 az315 on XB6 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 9 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt30 az315 on XB6 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 7 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt30 az315 on XB6 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 7 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt30 az315 on XB6 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 14 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt30 az315 on XB6 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 4 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt30 az315 on XB6 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 8 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt30 az315 on XB6 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 9 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt30 az315 on XB6 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 8 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt30 az315 on XB6 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 5 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt30 az315 on XB6 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 7 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt30 az315 on XB6 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 6 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt30 az315 on XB6 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 12 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt30 az315 on XB6 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 9 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt30 az315 on XB6 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 8 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt30 az315 on XB6 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 5 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt30 az315 on XB6 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 7 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt30 az315 on XB6 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 6 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt30 az315 on XB6 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 12 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt30 az315 on XB6 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 25 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt30 az315 on XB6 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 10 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt30 az315 on XB6 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 14 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt15 az90 on XB1 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 7 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt15 az90 on XB1 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 9 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt15 az90 on XB1 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 7 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt15 az90 on XB1 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 9 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt15 az90 on XB1 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 7 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt15 az90 on XB1 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 7 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt15 az90 on XB1 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 14 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt15 az90 on XB1 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 4 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt15 az90 on XB1 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 8 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt15 az90 on XB1 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 9 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt15 az90 on XB1 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 8 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt15 az90 on XB1 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 5 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt15 az90 on XB1 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 7 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt15 az90 on XB1 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 6 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt15 az90 on XB1 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 12 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt15 az90 on XB1 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 9 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt15 az90 on XB1 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 8 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt15 az90 on XB1 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 5 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt15 az90 on XB1 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 7 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt15 az90 on XB1 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 6 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt15 az90 on XB1 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 12 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt15 az90 on XB1 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 25 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt15 az90 on XB1 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 10 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt15 az90 on XB1 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 14 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt15 az270 on XB5 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 7 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt15 az270 on XB5 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 9 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt15 az270 on XB5 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 7 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt15 az270 on XB5 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 9 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt15 az270 on XB5 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 7 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt15 az270 on XB5 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 7 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt15 az270 on XB5 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 14 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt15 az270 on XB5 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 4 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt15 az270 on XB5 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 8 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt15 az270 on XB5 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 9 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt15 az270 on XB5 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 8 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt15 az270 on XB5 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 5 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt15 az270 on XB5 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 7 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt15 az270 on XB5 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 6 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt15 az270 on XB5 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 12 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt15 az270 on XB5 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 9 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt15 az270 on XB5 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 8 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt15 az270 on XB5 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 5 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt15 az270 on XB5 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 7 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt15 az270 on XB5 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 6 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt15 az270 on XB5 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 12 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt15 az270 on XB5 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 25 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt15 az270 on XB5 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 10 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt15 az270 on XB5 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 14 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt15 az0 on XB7 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 7 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt15 az0 on XB7 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 9 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt15 az0 on XB7 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 7 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt15 az0 on XB7 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 9 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt15 az0 on XB7 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 7 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt15 az0 on XB7 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 7 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt15 az0 on XB7 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 14 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt15 az0 on XB7 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 4 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt15 az0 on XB7 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 8 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt15 az0 on XB7 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 9 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt15 az0 on XB7 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 8 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt15 az0 on XB7 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 5 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt15 az0 on XB7 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 7 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt15 az0 on XB7 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 6 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt15 az0 on XB7 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 12 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt15 az0 on XB7 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 9 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt15 az0 on XB7 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 8 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt15 az0 on XB7 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 5 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt15 az0 on XB7 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 7 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt15 az0 on XB7 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 6 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt15 az0 on XB7 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 12 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt15 az0 on XB7 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 25 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt15 az0 on XB7 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 10 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt15 az0 on XB7 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 14 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt30 az225 on XB4 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 7 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt30 az225 on XB4 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 9 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt30 az225 on XB4 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 7 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt30 az225 on XB4 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 9 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt30 az225 on XB4 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 7 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt30 az225 on XB4 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 7 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt30 az225 on XB4 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 14 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt30 az225 on XB4 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 4 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt30 az225 on XB4 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 8 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt30 az225 on XB4 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 9 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt30 az225 on XB4 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 8 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt30 az225 on XB4 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 5 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt30 az225 on XB4 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 7 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt30 az225 on XB4 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 6 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt30 az225 on XB4 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 12 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt30 az225 on XB4 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 9 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt30 az225 on XB4 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 8 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt30 az225 on XB4 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 5 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt30 az225 on XB4 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 7 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt30 az225 on XB4 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 6 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt30 az225 on XB4 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 12 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt30 az225 on XB4 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 25 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt30 az225 on XB4 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 10 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt30 az225 on XB4 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 14 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt30 az135 on XB2 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 7 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt30 az135 on XB2 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 9 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt30 az135 on XB2 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 7 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt30 az135 on XB2 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 9 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt30 az135 on XB2 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 7 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt30 az135 on XB2 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 7 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt30 az135 on XB2 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 14 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt30 az135 on XB2 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 4 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt30 az135 on XB2 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 8 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt30 az135 on XB2 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 9 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt30 az135 on XB2 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 8 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt30 az135 on XB2 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 5 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt30 az135 on XB2 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 7 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt30 az135 on XB2 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 6 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt30 az135 on XB2 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 12 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt30 az135 on XB2 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 9 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt30 az135 on XB2 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 8 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt30 az135 on XB2 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 5 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt30 az135 on XB2 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 7 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt30 az135 on XB2 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 6 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt30 az135 on XB2 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 12 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt30 az135 on XB2 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 25 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt30 az135 on XB2 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 10 cells it intersects (3 x 3 x 3 samples per cell)
+  load landing tilt30 az135 on XB2 [x2, limit 0.5]: no cell centre in the region at h 4.6; using the 14 cells it intersects (3 x 3 x 3 samples per cell)
+  load hit wall +y on T1-T2-XB1 [x1, limit 1]: no cell centre in the region at h 4.6; using the 7 cells it intersects (3 x 3 x 3 samples per cell)
+  load hit wall +y on T1-T2-XB1 [x1, limit 1]: no cell centre in the region at h 4.6; using the 9 cells it intersects (3 x 3 x 3 samples per cell)
+  load hit wall +y on T1-T2-XB1 [x1, limit 1]: no cell centre in the region at h 4.6; using the 7 cells it intersects (3 x 3 x 3 samples per cell)
+  load hit wall +y on T1-T2-XB1 [x1, limit 1]: no cell centre in the region at h 4.6; using the 9 cells it intersects (3 x 3 x 3 samples per cell)
+  load hit wall +y on T1-T2-XB1 [x1, limit 1]: no cell centre in the region at h 4.6; using the 7 cells it intersects (3 x 3 x 3 samples per cell)
+  load hit wall +y on T1-T2-XB1 [x1, limit 1]: no cell centre in the region at h 4.6; using the 7 cells it intersects (3 x 3 x 3 samples per cell)
+  load hit wall +y on T1-T2-XB1 [x1, limit 1]: no cell centre in the region at h 4.6; using the 14 cells it intersects (3 x 3 x 3 samples per cell)
+  load hit wall +y on T1-T2-XB1 [x1, limit 1]: no cell centre in the region at h 4.6; using the 4 cells it intersects (3 x 3 x 3 samples per cell)
+  load hit wall +y on T1-T2-XB1 [x1, limit 1]: no cell centre in the region at h 4.6; using the 8 cells it intersects (3 x 3 x 3 samples per cell)
+  load hit wall +y on T1-T2-XB1 [x1, limit 1]: no cell centre in the region at h 4.6; using the 9 cells it intersects (3 x 3 x 3 samples per cell)
+  load hit wall +y on T1-T2-XB1 [x1, limit 1]: no cell centre in the region at h 4.6; using the 8 cells it intersects (3 x 3 x 3 samples per cell)
+  load hit wall +y on T1-T2-XB1 [x1, limit 1]: no cell centre in the region at h 4.6; using the 5 cells it intersects (3 x 3 x 3 samples per cell)
+  load hit wall +y on T1-T2-XB1 [x1, limit 1]: no cell centre in the region at h 4.6; using the 7 cells it intersects (3 x 3 x 3 samples per cell)
+  load hit wall +y on T1-T2-XB1 [x1, limit 1]: no cell centre in the region at h 4.6; using the 6 cells it intersects (3 x 3 x 3 samples per cell)
+  load hit wall +y on T1-T2-XB1 [x1, limit 1]: no cell centre in the region at h 4.6; using the 12 cells it intersects (3 x 3 x 3 samples per cell)
+  load hit wall +y on T1-T2-XB1 [x1, limit 1]: no cell centre in the region at h 4.6; using the 9 cells it intersects (3 x 3 x 3 samples per cell)
+  load hit wall +y on T1-T2-XB1 [x1, limit 1]: no cell centre in the region at h 4.6; using the 8 cells it intersects (3 x 3 x 3 samples per cell)
+  load hit wall +y on T1-T2-XB1 [x1, limit 1]: no cell centre in the region at h 4.6; using the 5 cells it intersects (3 x 3 x 3 samples per cell)
+  load hit wall +y on T1-T2-XB1 [x1, limit 1]: no cell centre in the region at h 4.6; using the 7 cells it intersects (3 x 3 x 3 samples per cell)
+  load hit wall +y on T1-T2-XB1 [x1, limit 1]: no cell centre in the region at h 4.6; using the 6 cells it intersects (3 x 3 x 3 samples per cell)
+  load hit wall +y on T1-T2-XB1 [x1, limit 1]: no cell centre in the region at h 4.6; using the 12 cells it intersects (3 x 3 x 3 samples per cell)
+  load hit wall +y on T1-T2-XB1 [x1, limit 1]: no cell centre in the region at h 4.6; using the 25 cells it intersects (3 x 3 x 3 samples per cell)
+  load hit wall +y on T1-T2-XB1 [x1, limit 1]: no cell centre in the region at h 4.6; using the 10 cells it intersects (3 x 3 x 3 samples per cell)
+  load hit wall +y on T1-T2-XB1 [x1, limit 1]: no cell centre in the region at h 4.6; using the 14 cells it intersects (3 x 3 x 3 samples per cell)
+  load hit wall -y on T6-T5-XB5 [x1, limit 1]: no cell centre in the region at h 4.6; using the 7 cells it intersects (3 x 3 x 3 samples per cell)
+  load hit wall -y on T6-T5-XB5 [x1, limit 1]: no cell centre in the region at h 4.6; using the 9 cells it intersects (3 x 3 x 3 samples per cell)
+  load hit wall -y on T6-T5-XB5 [x1, limit 1]: no cell centre in the region at h 4.6; using the 7 cells it intersects (3 x 3 x 3 samples per cell)
+  load hit wall -y on T6-T5-XB5 [x1, limit 1]: no cell centre in the region at h 4.6; using the 9 cells it intersects (3 x 3 x 3 samples per cell)
+  load hit wall -y on T6-T5-XB5 [x1, limit 1]: no cell centre in the region at h 4.6; using the 7 cells it intersects (3 x 3 x 3 samples per cell)
+  load hit wall -y on T6-T5-XB5 [x1, limit 1]: no cell centre in the region at h 4.6; using the 7 cells it intersects (3 x 3 x 3 samples per cell)
+  load hit wall -y on T6-T5-XB5 [x1, limit 1]: no cell centre in the region at h 4.6; using the 14 cells it intersects (3 x 3 x 3 samples per cell)
+  load hit wall -y on T6-T5-XB5 [x1, limit 1]: no cell centre in the region at h 4.6; using the 4 cells it intersects (3 x 3 x 3 samples per cell)
+  load hit wall -y on T6-T5-XB5 [x1, limit 1]: no cell centre in the region at h 4.6; using the 8 cells it intersects (3 x 3 x 3 samples per cell)
+  load hit wall -y on T6-T5-XB5 [x1, limit 1]: no cell centre in the region at h 4.6; using the 9 cells it intersects (3 x 3 x 3 samples per cell)
+  load hit wall -y on T6-T5-XB5 [x1, limit 1]: no cell centre in the region at h 4.6; using the 8 cells it intersects (3 x 3 x 3 samples per cell)
+  load hit wall -y on T6-T5-XB5 [x1, limit 1]: no cell centre in the region at h 4.6; using the 5 cells it intersects (3 x 3 x 3 samples per cell)
+  load hit wall -y on T6-T5-XB5 [x1, limit 1]: no cell centre in the region at h 4.6; using the 7 cells it intersects (3 x 3 x 3 samples per cell)
+  load hit wall -y on T6-T5-XB5 [x1, limit 1]: no cell centre in the region at h 4.6; using the 6 cells it intersects (3 x 3 x 3 samples per cell)
+  load hit wall -y on T6-T5-XB5 [x1, limit 1]: no cell centre in the region at h 4.6; using the 12 cells it intersects (3 x 3 x 3 samples per cell)
+  load hit wall -y on T6-T5-XB5 [x1, limit 1]: no cell centre in the region at h 4.6; using the 9 cells it intersects (3 x 3 x 3 samples per cell)
+  load hit wall -y on T6-T5-XB5 [x1, limit 1]: no cell centre in the region at h 4.6; using the 8 cells it intersects (3 x 3 x 3 samples per cell)
+  load hit wall -y on T6-T5-XB5 [x1, limit 1]: no cell centre in the region at h 4.6; using the 5 cells it intersects (3 x 3 x 3 samples per cell)
+  load hit wall -y on T6-T5-XB5 [x1, limit 1]: no cell centre in the region at h 4.6; using the 7 cells it intersects (3 x 3 x 3 samples per cell)
+  load hit wall -y on T6-T5-XB5 [x1, limit 1]: no cell centre in the region at h 4.6; using the 6 cells it intersects (3 x 3 x 3 samples per cell)
+  load hit wall -y on T6-T5-XB5 [x1, limit 1]: no cell centre in the region at h 4.6; using the 12 cells it intersects (3 x 3 x 3 samples per cell)
+  load hit wall -y on T6-T5-XB5 [x1, limit 1]: no cell centre in the region at h 4.6; using the 25 cells it intersects (3 x 3 x 3 samples per cell)
+  load hit wall -y on T6-T5-XB5 [x1, limit 1]: no cell centre in the region at h 4.6; using the 10 cells it intersects (3 x 3 x 3 samples per cell)
+  load hit wall -y on T6-T5-XB5 [x1, limit 1]: no cell centre in the region at h 4.6; using the 14 cells it intersects (3 x 3 x 3 samples per cell)
+  load hit wall -x on XB3-T3-RB-T4 [x1, limit 1]: no cell centre in the region at h 4.6; using the 7 cells it intersects (3 x 3 x 3 samples per cell)
+  load hit wall -x on XB3-T3-RB-T4 [x1, limit 1]: no cell centre in the region at h 4.6; using the 9 cells it intersects (3 x 3 x 3 samples per cell)
+  load hit wall -x on XB3-T3-RB-T4 [x1, limit 1]: no cell centre in the region at h 4.6; using the 7 cells it intersects (3 x 3 x 3 samples per cell)
+  load hit wall -x on XB3-T3-RB-T4 [x1, limit 1]: no cell centre in the region at h 4.6; using the 9 cells it intersects (3 x 3 x 3 samples per cell)
+  load hit wall -x on XB3-T3-RB-T4 [x1, limit 1]: no cell centre in the region at h 4.6; using the 7 cells it intersects (3 x 3 x 3 samples per cell)
+  load hit wall -x on XB3-T3-RB-T4 [x1, limit 1]: no cell centre in the region at h 4.6; using the 7 cells it intersects (3 x 3 x 3 samples per cell)
+  load hit wall -x on XB3-T3-RB-T4 [x1, limit 1]: no cell centre in the region at h 4.6; using the 14 cells it intersects (3 x 3 x 3 samples per cell)
+  load hit wall -x on XB3-T3-RB-T4 [x1, limit 1]: no cell centre in the region at h 4.6; using the 4 cells it intersects (3 x 3 x 3 samples per cell)
+  load hit wall -x on XB3-T3-RB-T4 [x1, limit 1]: no cell centre in the region at h 4.6; using the 8 cells it intersects (3 x 3 x 3 samples per cell)
+  load hit wall -x on XB3-T3-RB-T4 [x1, limit 1]: no cell centre in the region at h 4.6; using the 9 cells it intersects (3 x 3 x 3 samples per cell)
+  load hit wall -x on XB3-T3-RB-T4 [x1, limit 1]: no cell centre in the region at h 4.6; using the 8 cells it intersects (3 x 3 x 3 samples per cell)
+  load hit wall -x on XB3-T3-RB-T4 [x1, limit 1]: no cell centre in the region at h 4.6; using the 5 cells it intersects (3 x 3 x 3 samples per cell)
+  load hit wall -x on XB3-T3-RB-T4 [x1, limit 1]: no cell centre in the region at h 4.6; using the 7 cells it intersects (3 x 3 x 3 samples per cell)
+  load hit wall -x on XB3-T3-RB-T4 [x1, limit 1]: no cell centre in the region at h 4.6; using the 6 cells it intersects (3 x 3 x 3 samples per cell)
+  load hit wall -x on XB3-T3-RB-T4 [x1, limit 1]: no cell centre in the region at h 4.6; using the 12 cells it intersects (3 x 3 x 3 samples per cell)
+  load hit wall -x on XB3-T3-RB-T4 [x1, limit 1]: no cell centre in the region at h 4.6; using the 9 cells it intersects (3 x 3 x 3 samples per cell)
+  load hit wall -x on XB3-T3-RB-T4 [x1, limit 1]: no cell centre in the region at h 4.6; using the 8 cells it intersects (3 x 3 x 3 samples per cell)
+  load hit wall -x on XB3-T3-RB-T4 [x1, limit 1]: no cell centre in the region at h 4.6; using the 5 cells it intersects (3 x 3 x 3 samples per cell)
+  load hit wall -x on XB3-T3-RB-T4 [x1, limit 1]: no cell centre in the region at h 4.6; using the 7 cells it intersects (3 x 3 x 3 samples per cell)
+  load hit wall -x on XB3-T3-RB-T4 [x1, limit 1]: no cell centre in the region at h 4.6; using the 6 cells it intersects (3 x 3 x 3 samples per cell)
+  load hit wall -x on XB3-T3-RB-T4 [x1, limit 1]: no cell centre in the region at h 4.6; using the 12 cells it intersects (3 x 3 x 3 samples per cell)
+  load hit wall -x on XB3-T3-RB-T4 [x1, limit 1]: no cell centre in the region at h 4.6; using the 25 cells it intersects (3 x 3 x 3 samples per cell)
+  load hit wall -x on XB3-T3-RB-T4 [x1, limit 1]: no cell centre in the region at h 4.6; using the 10 cells it intersects (3 x 3 x 3 samples per cell)
+  load hit wall -x on XB3-T3-RB-T4 [x1, limit 1]: no cell centre in the region at h 4.6; using the 14 cells it intersects (3 x 3 x 3 samples per cell)
+  load handling 50 N at node P2 along +x [x1, limit 1]: no cell centre in the region at h 4.6; using the 7 cells it intersects (3 x 3 x 3 samples per cell)
+  load handling 50 N at node P2 along +x [x1, limit 1]: no cell centre in the region at h 4.6; using the 9 cells it intersects (3 x 3 x 3 samples per cell)
+  load handling 50 N at node P2 along +x [x1, limit 1]: no cell centre in the region at h 4.6; using the 7 cells it intersects (3 x 3 x 3 samples per cell)
+  load handling 50 N at node P2 along +x [x1, limit 1]: no cell centre in the region at h 4.6; using the 9 cells it intersects (3 x 3 x 3 samples per cell)
+  load handling 50 N at node P2 along +x [x1, limit 1]: no cell centre in the region at h 4.6; using the 7 cells it intersects (3 x 3 x 3 samples per cell)
+  load handling 50 N at node P2 along +x [x1, limit 1]: no cell centre in the region at h 4.6; using the 7 cells it intersects (3 x 3 x 3 samples per cell)
+  load handling 50 N at node P2 along +x [x1, limit 1]: no cell centre in the region at h 4.6; using the 14 cells it intersects (3 x 3 x 3 samples per cell)
+  load handling 50 N at node P2 along +x [x1, limit 1]: no cell centre in the region at h 4.6; using the 4 cells it intersects (3 x 3 x 3 samples per cell)
+  load handling 50 N at node P2 along +x [x1, limit 1]: no cell centre in the region at h 4.6; using the 8 cells it intersects (3 x 3 x 3 samples per cell)
+  load handling 50 N at node P2 along +x [x1, limit 1]: no cell centre in the region at h 4.6; using the 9 cells it intersects (3 x 3 x 3 samples per cell)
+  load handling 50 N at node P2 along +x [x1, limit 1]: no cell centre in the region at h 4.6; using the 8 cells it intersects (3 x 3 x 3 samples per cell)
+  load handling 50 N at node P2 along +x [x1, limit 1]: no cell centre in the region at h 4.6; using the 5 cells it intersects (3 x 3 x 3 samples per cell)
+  load handling 50 N at node P2 along +x [x1, limit 1]: no cell centre in the region at h 4.6; using the 7 cells it intersects (3 x 3 x 3 samples per cell)
+  load handling 50 N at node P2 along +x [x1, limit 1]: no cell centre in the region at h 4.6; using the 6 cells it intersects (3 x 3 x 3 samples per cell)
+  load handling 50 N at node P2 along +x [x1, limit 1]: no cell centre in the region at h 4.6; using the 12 cells it intersects (3 x 3 x 3 samples per cell)
+  load handling 50 N at node P2 along +x [x1, limit 1]: no cell centre in the region at h 4.6; using the 9 cells it intersects (3 x 3 x 3 samples per cell)
+  load handling 50 N at node P2 along +x [x1, limit 1]: no cell centre in the region at h 4.6; using the 8 cells it intersects (3 x 3 x 3 samples per cell)
+  load handling 50 N at node P2 along +x [x1, limit 1]: no cell centre in the region at h 4.6; using the 5 cells it intersects (3 x 3 x 3 samples per cell)
+  load handling 50 N at node P2 along +x [x1, limit 1]: no cell centre in the region at h 4.6; using the 7 cells it intersects (3 x 3 x 3 samples per cell)
+  load handling 50 N at node P2 along +x [x1, limit 1]: no cell centre in the region at h 4.6; using the 6 cells it intersects (3 x 3 x 3 samples per cell)
+  load handling 50 N at node P2 along +x [x1, limit 1]: no cell centre in the region at h 4.6; using the 12 cells it intersects (3 x 3 x 3 samples per cell)
+  load handling 50 N at node P2 along -x [x1, limit 1]: no cell centre in the region at h 4.6; using the 7 cells it intersects (3 x 3 x 3 samples per cell)
+  load handling 50 N at node P2 along -x [x1, limit 1]: no cell centre in the region at h 4.6; using the 9 cells it intersects (3 x 3 x 3 samples per cell)
+  load handling 50 N at node P2 along -x [x1, limit 1]: no cell centre in the region at h 4.6; using the 7 cells it intersects (3 x 3 x 3 samples per cell)
+  load handling 50 N at node P2 along -x [x1, limit 1]: no cell centre in the region at h 4.6; using the 9 cells it intersects (3 x 3 x 3 samples per cell)
+  load handling 50 N at node P2 along -x [x1, limit 1]: no cell centre in the region at h 4.6; using the 7 cells it intersects (3 x 3 x 3 samples per cell)
+  load handling 50 N at node P2 along -x [x1, limit 1]: no cell centre in the region at h 4.6; using the 7 cells it intersects (3 x 3 x 3 samples per cell)
+  load handling 50 N at node P2 along -x [x1, limit 1]: no cell centre in the region at h 4.6; using the 14 cells it intersects (3 x 3 x 3 samples per cell)
+  load handling 50 N at node P2 along -x [x1, limit 1]: no cell centre in the region at h 4.6; using the 4 cells it intersects (3 x 3 x 3 samples per cell)
+  load handling 50 N at node P2 along -x [x1, limit 1]: no cell centre in the region at h 4.6; using the 8 cells it intersects (3 x 3 x 3 samples per cell)
+  load handling 50 N at node P2 along -x [x1, limit 1]: no cell centre in the region at h 4.6; using the 9 cells it intersects (3 x 3 x 3 samples per cell)
+  load handling 50 N at node P2 along -x [x1, limit 1]: no cell centre in the region at h 4.6; using the 8 cells it intersects (3 x 3 x 3 samples per cell)
+  load handling 50 N at node P2 along -x [x1, limit 1]: no cell centre in the region at h 4.6; using the 5 cells it intersects (3 x 3 x 3 samples per cell)
+  load handling 50 N at node P2 along -x [x1, limit 1]: no cell centre in the region at h 4.6; using the 7 cells it intersects (3 x 3 x 3 samples per cell)
+  load handling 50 N at node P2 along -x [x1, limit 1]: no cell centre in the region at h 4.6; using the 6 cells it intersects (3 x 3 x 3 samples per cell)
+  load handling 50 N at node P2 along -x [x1, limit 1]: no cell centre in the region at h 4.6; using the 12 cells it intersects (3 x 3 x 3 samples per cell)
+  load handling 50 N at node P2 along -x [x1, limit 1]: no cell centre in the region at h 4.6; using the 9 cells it intersects (3 x 3 x 3 samples per cell)
+  load handling 50 N at node P2 along -x [x1, limit 1]: no cell centre in the region at h 4.6; using the 8 cells it intersects (3 x 3 x 3 samples per cell)
+  load handling 50 N at node P2 along -x [x1, limit 1]: no cell centre in the region at h 4.6; using the 5 cells it intersects (3 x 3 x 3 samples per cell)
+  load handling 50 N at node P2 along -x [x1, limit 1]: no cell centre in the region at h 4.6; using the 7 cells it intersects (3 x 3 x 3 samples per cell)
+  load handling 50 N at node P2 along -x [x1, limit 1]: no cell centre in the region at h 4.6; using the 6 cells it intersects (3 x 3 x 3 samples per cell)
+  load handling 50 N at node P2 along -x [x1, limit 1]: no cell centre in the region at h 4.6; using the 12 cells it intersects (3 x 3 x 3 samples per cell)
+  load handling 50 N at node P1 along +x [x1, limit 1]: no cell centre in the region at h 4.6; using the 7 cells it intersects (3 x 3 x 3 samples per cell)
+  load handling 50 N at node P1 along +x [x1, limit 1]: no cell centre in the region at h 4.6; using the 9 cells it intersects (3 x 3 x 3 samples per cell)
+  load handling 50 N at node P1 along +x [x1, limit 1]: no cell centre in the region at h 4.6; using the 7 cells it intersects (3 x 3 x 3 samples per cell)
+  load handling 50 N at node P1 along +x [x1, limit 1]: no cell centre in the region at h 4.6; using the 9 cells it intersects (3 x 3 x 3 samples per cell)
+  load handling 50 N at node P1 along +x [x1, limit 1]: no cell centre in the region at h 4.6; using the 7 cells it intersects (3 x 3 x 3 samples per cell)
+  load handling 50 N at node P1 along +x [x1, limit 1]: no cell centre in the region at h 4.6; using the 7 cells it intersects (3 x 3 x 3 samples per cell)
+  load handling 50 N at node P1 along +x [x1, limit 1]: no cell centre in the region at h 4.6; using the 14 cells it intersects (3 x 3 x 3 samples per cell)
+  load handling 50 N at node P1 along +x [x1, limit 1]: no cell centre in the region at h 4.6; using the 4 cells it intersects (3 x 3 x 3 samples per cell)
+  load handling 50 N at node P1 along +x [x1, limit 1]: no cell centre in the region at h 4.6; using the 8 cells it intersects (3 x 3 x 3 samples per cell)
+  load handling 50 N at node P1 along +x [x1, limit 1]: no cell centre in the region at h 4.6; using the 9 cells it intersects (3 x 3 x 3 samples per cell)
+  load handling 50 N at node P1 along +x [x1, limit 1]: no cell centre in the region at h 4.6; using the 8 cells it intersects (3 x 3 x 3 samples per cell)
+  load handling 50 N at node P1 along +x [x1, limit 1]: no cell centre in the region at h 4.6; using the 5 cells it intersects (3 x 3 x 3 samples per cell)
+  load handling 50 N at node P1 along +x [x1, limit 1]: no cell centre in the region at h 4.6; using the 7 cells it intersects (3 x 3 x 3 samples per cell)
+  load handling 50 N at node P1 along +x [x1, limit 1]: no cell centre in the region at h 4.6; using the 6 cells it intersects (3 x 3 x 3 samples per cell)
+  load handling 50 N at node P1 along +x [x1, limit 1]: no cell centre in the region at h 4.6; using the 12 cells it intersects (3 x 3 x 3 samples per cell)
+  load handling 50 N at node P1 along +x [x1, limit 1]: no cell centre in the region at h 4.6; using the 9 cells it intersects (3 x 3 x 3 samples per cell)
+  load handling 50 N at node P1 along +x [x1, limit 1]: no cell centre in the region at h 4.6; using the 8 cells it intersects (3 x 3 x 3 samples per cell)
+  load handling 50 N at node P1 along +x [x1, limit 1]: no cell centre in the region at h 4.6; using the 5 cells it intersects (3 x 3 x 3 samples per cell)
+  load handling 50 N at node P1 along +x [x1, limit 1]: no cell centre in the region at h 4.6; using the 7 cells it intersects (3 x 3 x 3 samples per cell)
+  load handling 50 N at node P1 along +x [x1, limit 1]: no cell centre in the region at h 4.6; using the 6 cells it intersects (3 x 3 x 3 samples per cell)
+  load handling 50 N at node P1 along +x [x1, limit 1]: no cell centre in the region at h 4.6; using the 12 cells it intersects (3 x 3 x 3 samples per cell)
+layout: 7 cells (0 drawn, 7 design) round [-51.6, 5.6, -64.8] are joined to no support at h 4.6: left out of the model; a load on them moves to the nearest cells the supports reach (_cases)
+layout: min member 6.25 mm (rods), plates 5.68 mm, filter radius 6.44 mm = 1.40 cells, erosion depth 1.71 mm; volfrac 0.159 of 8,307 design cells
+layout: WARNING filter radius 1.40 cells < 2: the grid is too coarse for 6.25 mm members; use h <= 2.58
+layout: WARNING nearly mirrored in x (3.4% of passive cells differ): no symmetry
+layout: WARNING nearly mirrored in y (1.8% of passive cells differ): no symmetry
+layout: WARNING nearly mirrored in z (6.8% of passive cells differ): no symmetry
+layout: 19 drawn bodies (651 cells), held solid in every realization; eroded filter: masked
+layout: 14 load cases + 96 tie cases (16 bodies tied, 1 held by support 'default') + 0 gate ties + 0 held ties
+layout: 96 tie cases dropped; 16 drawn bodies held to body 10 by the connectivity row instead (limit 20.0 x the all-solid measure)
+fem: grid (48, 40, 32) = 61,440 elements, 39,531 active dofs; backend direct (direct estimate 0.2 GB, budget 11.7 GB)
+audit: memory: estimated peak 1.5 GB (held 0.9, factor 0.23, assembly 0.09, block 0.27, energies 0.04) for 14 cases on 39,531 active dofs (direct), limit 14 GB
+audit: memory: build from the envelope: estimated peak 8.1 GB (held 0.9, gate 7.22, mesh 0.0) for a 179.1 x 141.9 x 103.3 mm part (172 M gate cells at 0.25 mm; held + the larger of gate and mesh, one after the other), limit 14 GB
+cavity: no-sealed-void constraint on 9,095 cells (5,107 free nodes), T0 52.57; 137 fixed-void cells no outside reaches (drawn chamber)
+connect: 16 drawn bodies must join the hub through material; 8,958 cells, 12,654 free nodes, T0 0.1153
+layout: connectivity 312.80 (limit 20.0); hottest body 18 at 362.83
+memory: peak 3.5 GB after the first iteration (estimate 1.53 GB, limit 14 GB)
+it   1 beta    1 J  10.0000 vol 0.1465 (dil 0.1765 g -0.076) grey 89.8% ch 0.100 worst landing tilt30 az225 on XB4  383 cav 1.00 (off) 0.8s
+it   2 beta    1 J   8.8507 vol 0.1629 (dil 0.1939 g +0.015) grey 67.6% ch 0.100 worst landing tilt30 az225 on XB4  385 cav 1.00 (off) 0.8s
+it   3 beta    1 J   7.4844 vol 0.1534 (dil 0.1800 g -0.058) grey 54.7% ch 0.100 worst landing tilt30 az225 on XB4  292 cav 1.01 (off) 0.7s
+it   4 beta    1 J   3.9413 vol 0.1570 (dil 0.1825 g -0.045) grey 51.2% ch 0.100 worst handling 50 N at node P2 alo 135 cav 1.01 (off) 0.7s
+it   5 beta    1 J   2.5133 vol 0.1603 (dil 0.1849 g -0.032) grey 48.4% ch 0.100 worst handling 50 N at node P1 alo 89.9 cav 1.67 (off) 0.7s
+layout: connectivity 19.16 (limit 20.0); hottest body 16 at 22.90
+layout: no-cavity row on at it 6 (measure 2.94, limit 5.0)
+it   6 beta    1 J   1.7831 vol 0.1625 (dil 0.1861 g -0.013) grey 45.8% ch 0.100 worst handling 50 N at node P1 alo 64 cav 2.94 0.7s
+it   7 beta    1 J   1.3914 vol 0.1623 (dil 0.1847 g -0.021) grey 43.4% ch 0.100 worst handling 50 N at node P1 alo 49.7 cav 2.49 0.7s
+it   8 beta    1 J   1.0985 vol 0.1641 (dil 0.1851 g -0.018) grey 40.8% ch 0.100 worst landing tilt30 az135 on XB2  39.1 cav 2.51 0.7s
+it   9 beta    1 J   0.8918 vol 0.1662 (dil 0.1857 g -0.015) grey 38.0% ch 0.100 worst landing tilt30 az135 on XB2  31.9 cav 2.54 0.7s
+it  10 beta    1 J   0.7461 vol 0.1682 (dil 0.1863 g -0.012) grey 35.1% ch 0.100 worst landing tilt30 az135 on XB2  26.8 cav 2.62 0.6s
+layout: connectivity 15.28 (limit 20.0); hottest body 8 at 19.40
+it  11 beta    1 J   0.6547 vol 0.1699 (dil 0.1869 g +0.012) grey 33.1% ch 0.100 worst landing tilt30 az135 on XB2  23.4 cav 1.89 0.7s
+it  12 beta    1 J   0.6234 vol 0.1672 (dil 0.1834 g -0.006) grey 31.4% ch 0.100 worst handling 50 N at node P1 alo 22.3 cav 2.02 0.8s
+it  13 beta    1 J   0.5831 vol 0.1680 (dil 0.1837 g -0.005) grey 30.4% ch 0.100 worst handling 50 N at node P1 alo 21 cav 1.97 0.7s
+it  14 beta    1 J   0.5573 vol 0.1687 (dil 0.1839 g -0.003) grey 29.6% ch 0.100 worst handling 50 N at node P1 alo 20.1 cav 1.71 0.7s
+it  15 beta    1 J   0.5397 vol 0.1692 (dil 0.1841 g -0.002) grey 28.8% ch 0.100 worst handling 50 N at node P1 alo 19.4 cav 1.81 0.7s
+layout: connectivity 13.95 (limit 20.0); hottest body 8 at 19.19
+it  16 beta    1 J   0.5278 vol 0.1696 (dil 0.1843 g +0.019) grey 28.1% ch 0.100 worst handling 50 N at node P1 alo 18.9 cav 1.67 0.7s
+it  17 beta    1 J   0.5389 vol 0.1660 (dil 0.1806 g -0.002) grey 27.5% ch 0.100 worst handling 50 N at node P1 alo 19.2 cav 1.51 0.7s
+it  18 beta    1 J   0.5308 vol 0.1663 (dil 0.1807 g -0.001) grey 27.0% ch 0.100 worst handling 50 N at node P1 alo 18.9 cav 1.54 0.7s
+it  19 beta    1 J   0.5246 vol 0.1664 (dil 0.1807 g -0.001) grey 26.4% ch 0.100 worst handling 50 N at node P1 alo 18.7 cav 1.59 0.7s
+layout: beta 1 done: eroded design 19 bodies, main 98.5%; drawn bodies outside the main body: 18
+it  20 beta    2 J   0.6437 vol 0.1628 (dil 0.2040 g +0.027) grey 24.5% ch 0.100 worst landing tilt30 az135 on XB2  23 cav 1.64 0.8s
+layout: connectivity 22.01 (limit 20.0); hottest body 8 at 30.36
+it  21 beta    2 J   0.8532 vol 0.1523 (dil 0.1960 g -0.014) grey 26.4% ch 0.100 worst landing tilt30 az135 on XB2  30.4 cav 1.46 0.7s
+it  22 beta    2 J   0.7161 vol 0.1554 (dil 0.1970 g -0.009) grey 24.7% ch 0.100 worst landing tilt30 az135 on XB2  25.4 cav 1.43 0.7s
+it  23 beta    2 J   0.6822 vol 0.1573 (dil 0.1982 g -0.003) grey 24.3% ch 0.100 worst landing tilt30 az135 on XB2  24.3 cav 1.45 0.7s
+it  24 beta    2 J   0.6712 vol 0.1578 (dil 0.1984 g -0.001) grey 24.0% ch 0.100 worst landing tilt30 az135 on XB2  23.8 cav 1.43 0.7s
+it  25 beta    2 J   0.6644 vol 0.1581 (dil 0.1985 g -0.001) grey 23.8% ch 0.100 worst landing tilt30 az135 on XB2  23.6 cav 1.42 0.7s
+layout: connectivity 19.94 (limit 20.0); hottest body 11 at 25.54
+it  26 beta    2 J   0.6585 vol 0.1583 (dil 0.1985 g -0.001) grey 23.7% ch 0.100 worst landing tilt30 az135 on XB2  23.4 cav 1.43 0.8s
+it  27 beta    2 J   0.6522 vol 0.1586 (dil 0.1987 g -0.001) grey 23.5% ch 0.100 worst landing tilt30 az135 on XB2  23.2 cav 1.44 0.7s
+it  28 beta    2 J   0.6477 vol 0.1588 (dil 0.1987 g -0.001) grey 23.5% ch 0.100 worst landing tilt30 az135 on XB2  23 cav 1.48 0.7s
+it  29 beta    2 J   0.6438 vol 0.1590 (dil 0.1987 g -0.000) grey 23.4% ch 0.100 worst landing tilt30 az135 on XB2  22.9 cav 1.45 0.7s
+it  30 beta    2 J   0.6404 vol 0.1591 (dil 0.1987 g -0.000) grey 23.2% ch 0.100 worst landing tilt30 az135 on XB2  22.8 cav 1.45 0.7s
+layout: connectivity 19.98 (limit 20.0); hottest body 11 at 25.66
+it  31 beta    2 J   0.6375 vol 0.1593 (dil 0.1987 g +0.001) grey 23.1% ch 0.100 worst landing tilt30 az135 on XB2  22.7 cav 1.44 0.7s
+it  32 beta    2 J   0.6370 vol 0.1592 (dil 0.1985 g -0.000) grey 23.1% ch 0.100 worst landing tilt30 az135 on XB2  22.6 cav 1.36 0.7s
+it  33 beta    2 J   0.6350 vol 0.1592 (dil 0.1985 g -0.000) grey 23.1% ch 0.100 worst landing tilt30 az135 on XB2  22.5 cav 1.35 0.7s
+layout: beta 2 done: eroded design 21 bodies, main 98.3%; drawn bodies outside the main body: 19
+it  34 beta    4 J   0.9942 vol 0.1538 (dil 0.2220 g -0.030) grey  9.3% ch 0.100 worst landing tilt30 az135 on XB2  37.4 cav 1.39 0.7s
+it  35 beta    4 J   1.1490 vol 0.1523 (dil 0.2268 g -0.009) grey 13.2% ch 0.100 worst landing tilt30 az135 on XB2  41.9 cav 1.36 0.7s
+layout: connectivity 21.16 (limit 20.0); hottest body 8 at 25.88
+it  36 beta    4 J   0.8504 vol 0.1562 (dil 0.2269 g -0.018) grey 10.0% ch 0.100 worst landing tilt30 az135 on XB2  30.3 cav 1.35 0.8s
+it  37 beta    4 J   0.8112 vol 0.1586 (dil 0.2303 g -0.003) grey 10.4% ch 0.100 worst landing tilt30 az135 on XB2  28.8 cav 1.39 0.7s
+it  38 beta    4 J   0.7976 vol 0.1594 (dil 0.2307 g -0.002) grey 10.4% ch 0.100 worst landing tilt30 az135 on XB2  28.4 cav 1.58 0.7s
+it  39 beta    4 J   0.7879 vol 0.1601 (dil 0.2308 g -0.001) grey 10.3% ch 0.100 worst landing tilt30 az135 on XB2  28 cav 1.50 0.7s
+it  40 beta    4 J   0.7797 vol 0.1607 (dil 0.2309 g -0.001) grey 10.1% ch 0.100 worst landing tilt30 az135 on XB2  27.7 cav 1.75 0.7s
+layout: connectivity 19.96 (limit 20.0); hottest body 11 at 24.50
+it  41 beta    4 J   0.7723 vol 0.1613 (dil 0.2309 g +0.004) grey  9.9% ch 0.100 worst landing tilt30 az135 on XB2  27.4 cav 1.60 0.7s
+it  42 beta    4 J   0.7739 vol 0.1611 (dil 0.2299 g -0.001) grey  9.6% ch 0.100 worst landing tilt30 az135 on XB2  27.5 cav 1.56 0.7s
+it  43 beta    4 J   0.7663 vol 0.1616 (dil 0.2300 g -0.000) grey  9.5% ch 0.100 worst landing tilt30 az135 on XB2  27.2 cav 1.57 0.7s
+it  44 beta    4 J   0.7590 vol 0.1621 (dil 0.2300 g -0.000) grey  9.2% ch 0.100 worst landing tilt30 az135 on XB2  26.9 cav 1.54 0.7s
+it  45 beta    4 J   0.7528 vol 0.1624 (dil 0.2300 g -0.000) grey  9.0% ch 0.100 worst landing tilt30 az135 on XB2  26.7 cav 1.56 0.7s
+layout: connectivity 19.99 (limit 20.0); hottest body 11 at 25.27
+it  46 beta    4 J   0.7481 vol 0.1627 (dil 0.2300 g +0.007) grey  8.9% ch 0.100 worst landing tilt30 az135 on XB2  26.5 cav 1.55 0.7s
+it  47 beta    4 J   0.7641 vol 0.1614 (dil 0.2282 g -0.001) grey  8.7% ch 0.100 worst landing tilt30 az135 on XB2  27.1 cav 1.55 0.7s
+layout: stopped (beta_stop) at it 47, beta 4, 33 s
+layout: beta 4 done: eroded design 37 bodies, main 96.4%; drawn bodies outside the main body: 21
+coarse stage done: 47 iterations, 279 s, peak 3.633008 GB
+core: grid (80, 64, 48) h 2.3 = 245,760 cells; design 67,700 (823.7 cm3), drawn 5,296, void 172,764
+  support default: 52 cells, 236 nodes
+layout: 27 cells (0 drawn, 27 design) round [36.7, 0.6, -58.1] are joined to no support at h 2.3: left out of the model; a load on them moves to the nearest cells the supports reach (_cases)
+layout: min member 6.25 mm (rods), plates 5.68 mm, filter radius 6.44 mm = 2.80 cells, erosion depth 1.71 mm; volfrac 0.156 of 67,673 design cells
+layout: WARNING nearly mirrored in x (7.7% of passive cells differ): no symmetry
+layout: WARNING nearly mirrored in y (4.9% of passive cells differ): no symmetry
+layout: 18 drawn bodies (5,296 cells), held solid in every realization; eroded filter: masked
+layout: 14 load cases + 102 tie cases (17 bodies tied, 1 held by support 'default') + 0 gate ties + 0 held ties
+layout: 102 tie cases dropped; 17 drawn bodies held to body 8 by the connectivity row instead (limit 20.0 x the all-solid measure)
+layout: reachability OK: every drawn body can be joined by members of 6.25 mm
+fem: grid (80, 64, 48) = 245,760 elements, 275,325 active dofs; backend direct (direct estimate 3.1 GB, budget 11.7 GB)
+audit: memory: estimated peak 6.1 GB (held 1.31, factor 3.12, assembly 0.72, block 0.85, energies 0.14) for 14 cases on 275,325 active dofs (direct), limit 14 GB
+audit: memory: build from the envelope: estimated peak 8.5 GB (held 1.31, gate 7.22, mesh 0.0) for a 179.1 x 141.9 x 103.3 mm part (172 M gate cells at 0.25 mm; held + the larger of gate and mesh, one after the other), limit 14 GB
+cavity: no-sealed-void constraint on 73,138 cells (54,159 free nodes), T0 52.65; 169 fixed-void cells no outside reaches (drawn chamber)
+audit: FAIL budget: the budget is 16% of the room; thinned uniformly to it the room reads 6.06, over 6x max_worst (1.0; every passing part reads under 5.5x): the layout cannot reach max_worst on it. Raise gen_cm3 toward what the room needs (filled solid 0.94, so at least 16 % of the room) or shorten the load path.
+layout: warm start from a (48, 40, 32) grid (h 4.6): mean x 0.169
+connect: 17 drawn bodies must join the hub through material; 72,969 cells, 89,034 free nodes, T0 0.1146
+layout: connectivity 170.49 (limit 20.0); hottest body 10 at 232.78
+memory: peak 4.4 GB after the first iteration (estimate 6.14 GB, limit 14 GB)
+it   1 beta    4 J  10.0000 vol 0.1560 (dil 0.2668 g +0.002) grey 24.9% ch 0.100 worst landing tilt30 az0 on XB7 [x 197 cav 1.41 (off) 12.0s
+layout: no-cavity row on at it 2 (measure 2.69, limit 5.0)
+it   2 beta    4 J   9.1729 vol 0.1529 (dil 0.2657 g -0.002) grey 25.0% ch 0.100 worst landing tilt15 az90 on XB1 [ 160 cav 2.69 11.0s
+it   3 beta    4 J  10.7049 vol 0.1498 (dil 0.2639 g -0.009) grey 24.8% ch 0.100 worst landing tilt30 az135 on XB2  188 cav 1.64 10.9s
+it   4 beta    4 J  12.2206 vol 0.1486 (dil 0.2630 g -0.012) grey 24.5% ch 0.100 worst landing tilt30 az135 on XB2  218 cav 1.42 11.0s
+it   5 beta    4 J  12.5224 vol 0.1495 (dil 0.2633 g -0.011) grey 24.0% ch 0.100 worst landing tilt30 az225 on XB4  219 cav 1.86 11.0s
+layout: connectivity 47.94 (limit 20.0); hottest body 10 at 68.29
+it   6 beta    4 J  12.5067 vol 0.1516 (dil 0.2635 g -0.019) grey 23.5% ch 0.100 worst landing tilt30 az225 on XB4  230 cav 1.46 10.7s
+it   7 beta    4 J   7.8421 vol 0.1570 (dil 0.2656 g -0.012) grey 23.0% ch 0.100 worst landing tilt30 az225 on XB4  138 cav 1.44 10.6s
+it   8 beta    4 J   5.2760 vol 0.1601 (dil 0.2654 g -0.012) grey 22.3% ch 0.100 worst handling 50 N at node P1 alo 86.6 cav 1.30 10.7s
+it   9 beta    4 J   3.9398 vol 0.1645 (dil 0.2660 g -0.010) grey 21.5% ch 0.100 worst handling 50 N at node P1 alo 66.5 cav 1.19 10.7s
+it  10 beta    4 J   3.1575 vol 0.1691 (dil 0.2666 g -0.008) grey 20.8% ch 0.100 worst handling 50 N at node P1 alo 54.2 cav 1.51 10.7s
+layout: connectivity 19.43 (limit 20.0); hottest body 12 at 27.19
+it  11 beta    4 J   2.6595 vol 0.1733 (dil 0.2671 g +0.022) grey 20.0% ch 0.100 worst handling 50 N at node P1 alo 46.2 cav 1.59 10.7s
+it  12 beta    4 J   2.6512 vol 0.1681 (dil 0.2604 g -0.004) grey 19.6% ch 0.100 worst handling 50 N at node P1 alo 46.3 cav 1.22 10.7s
+it  13 beta    4 J   2.4421 vol 0.1700 (dil 0.2608 g -0.003) grey 19.3% ch 0.100 worst handling 50 N at node P1 alo 42.9 cav 1.25 10.8s
+it  14 beta    4 J   2.3005 vol 0.1711 (dil 0.2610 g -0.002) grey 19.2% ch 0.100 worst handling 50 N at node P1 alo 40.6 cav 1.18 10.9s
+it  15 beta    4 J   2.1866 vol 0.1721 (dil 0.2610 g -0.002) grey 19.0% ch 0.100 worst handling 50 N at node P1 alo 38.7 cav 1.10 10.5s
+layout: connectivity 19.94 (limit 20.0); hottest body 12 at 26.25
+it  16 beta    4 J   2.0927 vol 0.1729 (dil 0.2611 g +0.029) grey 18.8% ch 0.100 worst handling 50 N at node P1 alo 37.1 cav 1.05 10.7s
+it  17 beta    4 J   2.4541 vol 0.1629 (dil 0.2521 g -0.006) grey 18.8% ch 0.100 worst handling 50 N at node P1 alo 43 cav 1.12 10.5s
+it  18 beta    4 J   2.2572 vol 0.1653 (dil 0.2530 g -0.002) grey 18.5% ch 0.100 worst handling 50 N at node P1 alo 39.6 cav 1.07 10.7s
+it  19 beta    4 J   2.1958 vol 0.1660 (dil 0.2533 g -0.001) grey 18.5% ch 0.100 worst handling 50 N at node P1 alo 38.5 cav 1.06 10.9s
+it  20 beta    4 J   2.1563 vol 0.1664 (dil 0.2533 g -0.001) grey 18.4% ch 0.100 worst handling 50 N at node P1 alo 37.7 cav 1.06 10.7s
+layout: connectivity 19.98 (limit 20.0); hottest body 12 at 26.12
+it  21 beta    4 J   2.1242 vol 0.1667 (dil 0.2534 g +0.019) grey 18.3% ch 0.100 worst handling 50 N at node P1 alo 37.1 cav 1.10 10.7s
+it  22 beta    4 J   2.2991 vol 0.1609 (dil 0.2478 g -0.003) grey 18.3% ch 0.100 worst handling 50 N at node P1 alo 39.8 cav 1.09 10.9s
+it  23 beta    4 J   2.2315 vol 0.1619 (dil 0.2482 g -0.001) grey 18.2% ch 0.100 worst handling 50 N at node P1 alo 38.7 cav 1.12 10.9s
+it  24 beta    4 J   2.2065 vol 0.1622 (dil 0.2484 g -0.001) grey 18.2% ch 0.100 worst handling 50 N at node P1 alo 38.2 cav 1.15 11.0s
+it  25 beta    4 J   2.1873 vol 0.1624 (dil 0.2484 g -0.001) grey 18.1% ch 0.100 worst handling 50 N at node P1 alo 37.8 cav 1.19 11.0s
+layout: beta 4 done: eroded design 7 bodies, main 99.7%; drawn bodies outside the main body: 4
+early check: skipped after beta 4: the field is not one body from the loads to the supports yet (2 bodies)
+layout: connectivity 23.65 (limit 20.0); hottest body 12 at 32.71
+it  26 beta    8 J   2.2693 vol 0.1559 (dil 0.2591 g +0.001) grey  7.9% ch 0.100 worst handling 50 N at node P1 alo 38.5 cav 1.13 10.6s
+it  27 beta    8 J   2.2391 vol 0.1555 (dil 0.2586 g -0.001) grey  7.9% ch 0.100 worst handling 50 N at node P1 alo 38.5 cav 1.11 10.5s
+it  28 beta    8 J   2.2198 vol 0.1556 (dil 0.2586 g -0.001) grey  7.9% ch 0.100 worst handling 50 N at node P1 alo 38.1 cav 1.10 10.4s
+it  29 beta    8 J   2.2017 vol 0.1558 (dil 0.2587 g -0.001) grey  7.8% ch 0.100 worst handling 50 N at node P1 alo 37.8 cav 1.09 10.9s
+it  30 beta    8 J   2.1844 vol 0.1559 (dil 0.2587 g -0.001) grey  7.8% ch 0.100 worst handling 50 N at node P1 alo 37.5 cav 1.09 11.0s
+layout: connectivity 19.43 (limit 20.0); hottest body 12 at 26.78
+it  31 beta    8 J   2.1677 vol 0.1561 (dil 0.2587 g +0.000) grey  7.8% ch 0.100 worst handling 50 N at node P1 alo 37.1 cav 1.08 10.5s
+it  32 beta    8 J   2.1549 vol 0.1560 (dil 0.2585 g -0.001) grey  7.8% ch 0.100 worst handling 50 N at node P1 alo 36.9 cav 1.09 10.7s
+it  33 beta    8 J   2.1371 vol 0.1561 (dil 0.2585 g -0.001) grey  7.7% ch 0.100 worst handling 50 N at node P1 alo 36.5 cav 1.09 10.6s
+it  34 beta    8 J   2.1192 vol 0.1562 (dil 0.2585 g -0.001) grey  7.8% ch 0.100 worst handling 50 N at node P1 alo 36.2 cav 1.09 10.7s
+it  35 beta    8 J   2.1017 vol 0.1564 (dil 0.2585 g -0.000) grey  7.7% ch 0.100 worst handling 50 N at node P1 alo 35.8 cav 1.08 10.7s
+layout: connectivity 19.98 (limit 20.0); hottest body 12 at 27.76
+it  36 beta    8 J   2.0849 vol 0.1566 (dil 0.2585 g +0.001) grey  7.7% ch 0.100 worst handling 50 N at node P1 alo 35.5 cav 1.09 10.7s
+it  37 beta    8 J   2.0783 vol 0.1565 (dil 0.2582 g -0.000) grey  7.7% ch 0.100 worst handling 50 N at node P1 alo 35.4 cav 1.09 10.7s
+it  38 beta    8 J   2.0641 vol 0.1568 (dil 0.2582 g -0.000) grey  7.7% ch 0.100 worst handling 50 N at node P1 alo 35.1 cav 1.10 10.6s
+it  39 beta    8 J   2.0517 vol 0.1570 (dil 0.2582 g -0.000) grey  7.7% ch 0.100 worst handling 50 N at node P1 alo 34.9 cav 1.11 10.4s
+it  40 beta    8 J   2.0412 vol 0.1571 (dil 0.2582 g -0.000) grey  7.7% ch 0.100 worst handling 50 N at node P1 alo 34.7 cav 1.10 10.4s
+layout: connectivity 19.99 (limit 20.0); hottest body 12 at 27.53
+it  41 beta    8 J   2.0321 vol 0.1572 (dil 0.2582 g +0.003) grey  7.7% ch 0.100 worst handling 50 N at node P1 alo 34.6 cav 1.08 10.5s
+it  42 beta    8 J   2.0443 vol 0.1566 (dil 0.2575 g -0.000) grey  7.7% ch 0.100 worst handling 50 N at node P1 alo 34.8 cav 1.06 10.6s
+layout: beta 8 done: eroded design 5 bodies, main 99.8%; drawn bodies outside the main body: 4
+early check: skipped after beta 8: the field is not one body from the loads to the supports yet (2 bodies)
+it  43 beta   16 J   8.1778 vol 0.1556 (dil 0.2547 g -0.000) grey  3.6% ch 0.100 worst landing tilt30 az0 on XB7 [x 168 cav 1.06 10.5s
+it  44 beta   16 J   7.0181 vol 0.1534 (dil 0.2536 g -0.005) grey  3.7% ch 0.100 worst landing tilt30 az0 on XB7 [x 144 cav 1.18 10.4s
+it  45 beta   16 J   3.8752 vol 0.1527 (dil 0.2538 g -0.004) grey  3.8% ch 0.100 worst landing tilt30 az0 on XB7 [x 78.9 cav 1.11 10.5s
+layout: connectivity 13.05 (limit 20.0); hottest body 10 at 17.90
+it  46 beta   16 J   1.9449 vol 0.1531 (dil 0.2542 g -0.007) grey  3.8% ch 0.100 worst handling 50 N at node P1 alo 33.2 cav 1.09 10.6s
+it  47 beta   16 J   1.8487 vol 0.1549 (dil 0.2552 g -0.003) grey  3.7% ch 0.100 worst handling 50 N at node P1 alo 31.6 cav 1.16 10.6s
+it  48 beta   16 J   1.9169 vol 0.1557 (dil 0.2555 g -0.002) grey  3.7% ch 0.100 worst landing tilt30 az0 on XB7 [x 31.4 cav 1.14 10.6s
+it  49 beta   16 J   1.7874 vol 0.1562 (dil 0.2557 g -0.001) grey  3.7% ch 0.100 worst handling 50 N at node P1 alo 30.5 cav 1.13 10.8s
+it  50 beta   16 J   1.8109 vol 0.1565 (dil 0.2557 g -0.001) grey  3.6% ch 0.100 worst handling 50 N at node P1 alo 30.1 cav 1.12 10.6s
+layout: connectivity 12.06 (limit 20.0); hottest body 10 at 16.55
+it  51 beta   16 J   1.7608 vol 0.1567 (dil 0.2557 g +0.001) grey  3.6% ch 0.100 worst handling 50 N at node P1 alo 30 cav 1.15 10.6s
+it  52 beta   16 J   1.7573 vol 0.1566 (dil 0.2553 g -0.001) grey  3.6% ch 0.100 worst handling 50 N at node P1 alo 29.9 cav 1.16 10.8s
+it  53 beta   16 J   1.7479 vol 0.1567 (dil 0.2553 g -0.001) grey  3.6% ch 0.100 worst handling 50 N at node P1 alo 29.8 cav 1.17 10.6s
+it  54 beta   16 J   1.7390 vol 0.1569 (dil 0.2554 g -0.000) grey  3.6% ch 0.100 worst handling 50 N at node P1 alo 29.6 cav 1.19 10.8s
+it  55 beta   16 J   1.7318 vol 0.1571 (dil 0.2554 g -0.000) grey  3.6% ch 0.100 worst handling 50 N at node P1 alo 29.5 cav 1.23 10.7s
+layout: connectivity 12.70 (limit 20.0); hottest body 10 at 17.53
+it  56 beta   16 J   1.7256 vol 0.1572 (dil 0.2554 g +0.002) grey  3.6% ch 0.100 worst handling 50 N at node P1 alo 29.3 cav 1.27 10.7s
+it  57 beta   16 J   1.7332 vol 0.1567 (dil 0.2547 g -0.000) grey  3.6% ch 0.100 worst handling 50 N at node P1 alo 29.4 cav 1.22 10.7s
+layout: beta 16 done: eroded design 5 bodies, main 99.8%; drawn bodies outside the main body: 4
+early check: skipped after beta 16: the field is not one body from the loads to the supports yet (3 bodies)
+it  58 beta   32 J   5.6397 vol 0.1570 (dil 0.2528 g +0.008) grey  1.6% ch 0.100 worst landing tilt30 az0 on XB7 [x 116 cav 1.32 10.7s
+it  59 beta   32 J   1.7246 vol 0.1533 (dil 0.2497 g -0.004) grey  1.8% ch 0.100 worst handling 50 N at node P1 alo 29.2 cav 1.14 10.6s
+it  60 beta   32 J   8.2916 vol 0.1547 (dil 0.2501 g -0.003) grey  1.8% ch 0.100 worst landing tilt30 az0 on XB7 [x 170 cav 1.17 11.2s
+layout: connectivity 11.72 (limit 20.0); hottest body 10 at 16.33
+it  61 beta   32 J   1.6952 vol 0.1533 (dil 0.2497 g -0.005) grey  1.8% ch 0.100 worst handling 50 N at node P1 alo 28.8 cav 1.23 11.0s
+it  62 beta   32 J   4.8608 vol 0.1549 (dil 0.2502 g -0.003) grey  1.8% ch 0.100 worst landing tilt30 az0 on XB7 [x 99.6 cav 1.10 10.8s
+it  63 beta   32 J   1.6532 vol 0.1543 (dil 0.2501 g -0.004) grey  1.8% ch 0.100 worst handling 50 N at node P1 alo 28.1 cav 1.21 10.6s
+it  64 beta   32 J   1.6251 vol 0.1553 (dil 0.2506 g -0.002) grey  1.7% ch 0.100 worst handling 50 N at node P1 alo 27.6 cav 1.14 10.6s
+it  65 beta   32 J   1.6155 vol 0.1556 (dil 0.2509 g -0.001) grey  1.7% ch 0.100 worst handling 50 N at node P1 alo 27.4 cav 1.13 10.6s
+layout: connectivity 11.70 (limit 20.0); hottest body 10 at 16.24
+it  66 beta   32 J   1.6091 vol 0.1557 (dil 0.2509 g -0.001) grey  1.8% ch 0.100 worst handling 50 N at node P1 alo 27.3 cav 1.12 10.6s
+it  67 beta   32 J   1.6035 vol 0.1558 (dil 0.2510 g -0.000) grey  1.8% ch 0.100 worst handling 50 N at node P1 alo 27.2 cav 1.11 10.6s
+it  68 beta   32 J   1.5992 vol 0.1559 (dil 0.2510 g -0.000) grey  1.8% ch 0.100 worst handling 50 N at node P1 alo 27.1 cav 1.10 10.8s
+it  69 beta   32 J   1.5954 vol 0.1560 (dil 0.2510 g -0.000) grey  1.8% ch 0.100 worst handling 50 N at node P1 alo 27 cav 1.09 10.6s
+layout: stopped (grey) at it 69, beta 32, 740 s
+layout: beta 32 done: eroded design 5 bodies, main 99.8%; drawn bodies outside the main body: 4
+layout done: 1088 s, peak 4.59254 GB
+build: surface at pitch 0.383 mm (x6), generated field 160.35 cm3, mesh 1,084,252 faces, 47 s
+build: 9 shells, volumes [189536.2, 0.0, 0.0, 0.0, 0.0, 0.0] mm3; dropped specks [0.0, 0.0, 0.0, 0.0, 0.0]; sealed cavities filled [0.0, 0.0, 0.0] mm3
+audit: memory: build before the export cleanup: estimated peak 7.6 GB (held 1.57, gate 5.23, mesh 6.06) for a 165.2 x 128.1 x 89.7 mm part (125 M gate cells at 0.25 mm, 1,084,252 faces; held + the larger of gate and mesh, one after the other), limit 14 GB
+build: export cleanup: nothing to remove (76 s)
+ERROR build: export: 1,137,628 -> 1,105,412 faces, 28118 degenerate + 3844 folded faces dropped, 6225 caps split (1325 left), 25 shell(s) dropped [{'faces': 52, 'mm3': 0.0, 'closed': True}, {'faces': 46, 'mm3': 0.0, 'closed': True}, {'faces': 20, 'mm3': 0.0, 'closed': True}, {'faces': 18, 'mm3': 0.0, 'closed': True}], 1 body(ies), 335 pinch vertices unwelded, open shell(s) kept [{'faces': 1105412, 'mm3': 189536.2}], NOT WATERTIGHT: 0 open, 1 non-manifold edges
+audit: memory: build before the export cleanup: measured peak 8.62 GB (estimate 7.62 GB)
+audit: memory: build before the solid check: estimated peak 7.2 GB (held 1.93, gate 5.23, mesh 0.0) for a 165.2 x 128.1 x 89.7 mm part (125 M gate cells at 0.25 mm; held + the larger of gate and mesh, one after the other), limit 14 GB
+audit: memory: build before the solid check: measured peak 7.42 GB (estimate 7.16 GB)
+solid check: FAIL {"bodies_plain": 10, "specks_plain": 14, "bodies_eroded": 3, "eroded_volumes_mm3": [128818.3, 7.4, 1.3], "sealed_voids": [{"mm3": 0.7, "at": [-60.4, 38.8, -34.1]}, {"mm3": 0.64, "at": [-59.9, 40.8, -33.9]}], "inner_shells": [], "necks": [], "drawn_not_in_main": [], "thin_walls": [{"kind": "wall", "thick_mm": 1.5, "core_mm3": 225.45, "at": [54.7, 0.2, -34.0], "span": [10.9, 1.8, 0.3], "mm3": 383.0}, {"kind": "wall", "thick_mm": 1.66, "core_mm3": 125.97, "at": [-76.4, -52.3, -30.0], "span": [3.0, 2.1, 0.8], "mm3": 226.9}, {"kind": "wall", "thick_mm": 1.5, "core_mm3": 103.42, "at": [75.4, 48.4, -
+function check: {'drawn_missing_mm3': 0.0, 'in_cuts_mm3': 0.0, 'outside_env_mm3': 0.0, 'ok': True}
+strength: 1 cells of the built part are joined to no support at h 2.3 (a feature under the cell size): left out
+strength: worst index 1.52 in 'landing tilt15 az270 on XB5 [x2, limit 0.5]' at [43.3, -31.6, -61.7] (vm:1.54, im)
+render failed: No module named 'matplotlib'
+RESULT {"name": "core", "solid_ok": false, "mass_g": 233.13, "worst": 1.523, "function_ok": true, "bodies": 1}
+SUMMARY {"part": "core", "name": "core", "pas": "pass8t", "tag": "g200", "gen_scale": 2.0, "smoke": false, "h": 2.3, "backend": "direct", "caps": {"min_stage": 10, "max_stage": 25, "hold_stage": 25}, "time_limit_s": 8000.0, "gen_cm3": 128.2, "setup_hash": "2b291a3dc803", "fmm_path": "skfmm", "factor": "pardiso", "print_down_drone": [0.0, 0.0, -1.0], "status": null, "fail": null, "engine_solid_ok": false, "mass_drawn_g": 155.53, "mass_engine_g": 233.13, "worst_topo": 1.523, "worst_topo_case": "landing tilt15 az270 on XB5 [x2, limit 0.5]", "worst_drawn": 15.067, "worst_drawn_case": "landing tilt30 az225 on XB4 [x2, limit 0.5]", "total_s": 1661, "peak_gb": 4.59254, "peak_rss_gb": 7.78, "iterations": 0, "layout_stop": "grey", "layout_s": 740, "hurried": false, "gate": {"gate": {"ok": false, "line": "/home/runner/work/nox/nox/duet/overseer/topo_runs/core/pass8t_g200/core.stl FAIL {'bodies_plain': 24, 'bodies_eroded': 3, 'eroded_volumes_mm3': [128816.1, 7.1, 1.3], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [{'kind': 'wall', 'thick_mm': 1.5, 'core_mm3': 225.45, 'at': [54.7, 0.2, -34.0], 'span': [10.9, 1.8, 0.3]}, {'kind': 'wall', 'thick_mm': 1.66, 'core_mm3': 125.97, 'at': [-76.4, -52.3, -30.0], 'span': [3.0, 2.1, 0.8]}, {'kind': 'wall', 'thick_mm': 1.5, 'core_mm3': 103.42, 'at': [75.4, 48.4, -27.8], 'span': [5.8, 3.3, 0.7]}, {'kind': 'wall', 'thick_mm': 1.5, 'core_mm3': 17.2, 'at':"}, "wall2": {"ok": false, "line": "/home/runner/work/nox/nox/duet/overseer/topo_runs/core/pass8t_g200/core.stl FAIL {'bodies_plain': 24, 'bodies_eroded': 6, 'eroded_volumes_mm3': [118428.0, 2.3, 1.7, 1.6, 1.2, 1.0], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [{'kind': 'wall', 'thick_mm': 1.5, 'core_mm3': 253.64, 'at': [54.7, 0.3, -34.2], 'span': [11.3, 1.9, 0.3]}, {'kind': 'wall', 'thick_mm': 2.0, 'core_mm3': 175.84, 'at': [-5.1, -0.2, -73.0], 'span': [6.4, 1.6, 0.4]}, {'kind': 'wall', 'thick_mm': 1.8, 'core_mm3': 148.62, 'at': [75.3, 48.3, -27.3], 'span': [5.5, 3.4, 0.8]}, {'kind': 'wall', 'thick_mm': 1.66, 'core_mm3'"}}, "print_extent_mm": [165.2, 128.1, 89.7], "mass_topo_g": 229.34, "accepted": false, "max_worst": 1.0, "rule": "requirement: worst <= 1.0 on the x 1 / limit loads (the fine-grid rate, topo_rate.py, is the final word)"}
