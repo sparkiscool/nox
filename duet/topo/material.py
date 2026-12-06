@@ -23,12 +23,14 @@ class Material:
 MATERIALS = {
     "PLA": Material("PLA", E=2580.0, Ez=0.8 * 2580.0, nu=0.35, Xt=36.0, Zt=18.0, S=18.0, density=1.24),
     "PETG": Material("PETG", E=2780.0, Ez=0.8 * 2780.0, nu=0.38, Xt=51.0, Zt=25.5, S=25.5, density=1.27),
-    # PCTG (Spark 8 Nov: every printed part): E numbers until a coupon. E 90 % of PETG (Spark's figure), Xt 46 (generic PCTG
-    # filament data sheets 40-50), Zt = S = 0.5 Xt as for PLA / PETG, density 1.23
-    "PCTG": Material("PCTG", E=2500.0, Ez=0.8 * 2500.0, nu=0.38, Xt=46.0, Zt=23.0, S=23.0, density=1.23),
-    # PCTG-CF (5 Dec, cage nodes that fail handling): PCTG's numbers x duet/lib/materials.py's ratios (E 2460 / 1722, strength_xy
-    # 59 / 35.9, strength_z 38 / 21), density 1.28 (E, data sheets)
-    "PCTG-CF": Material("PCTG-CF", E=3571.0, Ez=0.8 * 3571.0, nu=0.38, Xt=75.6, Zt=41.6, S=41.6, density=1.28),
+    # PCTG = Spark's spool, 3D-Fuel Pro PCTG (6 Dec; duet/research/print_materials.md): E 1810 and Xt 44.0 the maker's printed XY
+    # (ISO 527-2), density 1.23 (TDS); Zt = S = 0.5 Xt as for PLA / PETG (the engine's layer factor; the frame model's 0.585 is
+    # topo_verdict's LAYER). Was E 2500, Xt 46, Zt = S 23 (generic PCTG sheets 40-50), density 1.23.
+    "PCTG": Material("PCTG", E=1810.0, Ez=0.8 * 1810.0, nu=0.38, Xt=44.0, Zt=22.0, S=22.0, density=1.23),
+    # PCTG-CF = Spark's spool, RANKI Carbon Fiber PCTG (6 Dec): nothing published, every value E (est): E 2460 (Bambu PETG-CF
+    # printed XY), Xt 44.0 (no credit for the fibre: the plain PCTG's), Zt = S = 0.5 Xt, density 1.28 (CF10 PCTG sheets). Only
+    # the small bolt-on mounts print in it (Spark's split, 6 Dec). Was E 3571, Xt 75.6, Zt = S 41.6 (PCTG x the PETG-CF proxy).
+    "PCTG-CF": Material("PCTG-CF", E=2460.0, Ez=0.8 * 2460.0, nu=0.38, Xt=44.0, Zt=22.0, S=22.0, density=1.28),
     "TPU95A": Material("TPU95A", E=9.8, Ez=0.8 * 9.8, nu=0.45, Xt=27.3, Zt=21.8, S=21.8, density=1.22),
 }
 

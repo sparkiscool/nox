@@ -18,13 +18,13 @@ C.setdefault("sources", []).extend(dict(id=f"mat_s{s['n']}", title=s["title"], u
 M = MATS.MAT
 f0 = lambda v, u="": "not found" if v is None else f"{v:.0f}{u}"
 rows = [
-    dict(label="PCTG-CF", use="arms, pods, motor mounts, the sockets on the arm path", rho=f'{M["pctg_cf"]["rho"]:.2f} g/cm3',
+    dict(label="PCTG-CF (RANKI Carbon Fiber PCTG)", use="small bolt-on mounts only: motor plates, electronics adapters and stack layers, sensor brackets (the flow clip); Spark's split, 6 Dec; every value est (RANKI publishes none)", rho=f'{M["pctg_cf"]["rho"]:.2f} g/cm3',
          E=f'{f0(M["pctg_cf"]["E"], " MPa")}, {M["pctg_cf"]["E"] / M["pctg"]["E"]:.1f} x PCTG',
          strength=f'{f0(M["pctg_cf"]["strength_xy"])} / {f0(M["pctg_cf"]["strength_z"], " MPa")}', hdt=f0(M["pctg_cf"]["hdt"], " C"),
-         sources=["mat_s3", "mat_s2", "mat_s6"]),
-    dict(label="PCTG", use="cage nodes, core and hubs (tougher in a hit than CF-filled)", rho=f'{M["pctg"]["rho"]:.2f} g/cm3',
+         sources=["mat_s20", "mat_s21", "mat_s6", "mat_s22"]),
+    dict(label="PCTG (3D-Fuel Pro PCTG, translucent black)", use="everything with sockets or nodes or crash loads: the core, every node, the motor pods, the head mount (Spark's split, 6 Dec)", rho=f'{M["pctg"]["rho"]:.2f} g/cm3',
          E=f0(M["pctg"]["E"], " MPa"), strength=f'{f0(M["pctg"]["strength_xy"])} / {f0(M["pctg"]["strength_z"], " MPa")}',
-         hdt=f0(M["pctg"]["hdt"], " C"), sources=["mat_s1"]),
+         hdt=f0(M["pctg"]["hdt"], " C"), sources=["mat_s17", "mat_s18", "mat_s19"]),
     dict(label="Foaming TPU", use="crush domes", rho=f'{M["tpu_foam"]["rho_foamed"]:.2f} foamed to {M["tpu_foam"]["rho"]:.2f} unfoamed',
          E="about 65A foamed, 92A unfoamed", strength="not found", hdt="not found", sources=["mat_s5", "mat_s10"]),
     dict(label="Foaming PLA", use="covers and fairings with no load, under 45 C", rho=f'{M["pla_foam"]["rho"]:.2f} g/cm3',
