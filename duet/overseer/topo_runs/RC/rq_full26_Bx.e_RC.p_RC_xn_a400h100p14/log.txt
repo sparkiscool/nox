@@ -1,0 +1,21 @@
+duet overseer topo: RC pass rq_full26_Bx.e_RC.p_RC_xn h 1.0 gen 29.44 cm3 fmm skfmm factor pardiso setup 95980595a091
+RC: grid (48, 88, 96) h 1.0 = 405,504 cells; design 56,117 (56.1 cm3), drawn 17,377, void 332,010
+  support default: 421 cells, 1123 nodes
+strength: worst index 2.93 in 'handling 50 N at the middle of RC-T4 along its -y [x1, limit 1]' at [-37.8, -16.8, -17.7] (vm:1.54, im)
+drawn part on the same grid and cases: worst 2.931 in handling 50 N at the middle of RC-T4 along its -y [x1, limit 1] (ok)
+max worst 1.0 (the requirement, outright; the drawn part's 2.931 is not the bar)
+=== RC: h 1.0, generated 29.44 cm3, min member 3.2 mm, cores 4
+RC: grid (48, 88, 96) h 1.0 = 405,504 cells; design 56,117 (56.1 cm3), drawn 17,377, void 332,010
+  support default: 421 cells, 1123 nodes
+REFUSED: SetupError: RC: 405,504 cells at h 1.0 (limit 300,000): coarsen h (cells scale with 1/h^3) or trim the envelope (the audit's envelope_waste says where); the multigrid fallback does not converge on grids this size.
+Traceback (most recent call last):
+  File "/home/runner/work/nox/nox/duet/overseer/topo_run.py", line 127, in main
+    res = optimise(setup, h, gen, out, js["key"], settings=s, coarse=True, git=False, log=log, extra=extra, max_worst=max_worst)
+  File "/home/runner/work/nox/nox/duet/topo/run.py", line 238, in optimise
+    return _optimise(setup, h, gen_cm3, out_dir, name, settings, coarse, git, log, maxit, extra, max_worst)
+  File "/home/runner/work/nox/nox/duet/topo/run.py", line 258, in _optimise
+    raise SetupError(f"{name}: {part0.nel:,} cells at h {h} (limit {MAX_CELLS:,}): coarsen h (cells scale with 1/h^3) or trim the "
+                     f"envelope (the audit's envelope_waste says where); the multigrid fallback does not converge on grids this size.")
+topo.audit.SetupError: RC: 405,504 cells at h 1.0 (limit 300,000): coarsen h (cells scale with 1/h^3) or trim the envelope (the audit's envelope_waste says where); the multigrid fallback does not converge on grids this size.
+
+SUMMARY {"part": "RC", "name": "node RC", "pas": "rq_full26_Bx.e_RC.p_RC_xn", "tag": "a400h100p14", "gen_scale": 4.0, "smoke": false, "h": 1.0, "backend": "direct", "caps": {"min_stage": 3, "max_stage": 5, "hold_stage": 6}, "time_limit_s": 17163.0, "gen_cm3": 29.44, "setup_hash": "95980595a091", "fmm_path": "skfmm", "factor": "pardiso", "print_down_drone": [-1.0, 0.0, 0.0], "status": "refused", "fail": "SetupError: RC: 405,504 cells at h 1.0 (limit 300,000): coarsen h (cells scale with 1/h^3) or trim the envelope (the audit's envelope_waste says where); the multigrid fallback does not converge on grids this size.", "engine_solid_ok": false, "mass_drawn_g": 30.64, "mass_engine_g": null, "worst_topo": null, "worst_topo_case": null, "worst_drawn": 2.931, "worst_drawn_case": "handling 50 N at the middle of RC-T4 along its -y [x1, limit 1]", "total_s": 136, "peak_gb": 4.89, "peak_rss_gb": 4.89, "iterations": null, "accepted": false}
