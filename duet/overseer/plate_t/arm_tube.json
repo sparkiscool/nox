@@ -1,0 +1,698 @@
+{
+ "before": {
+  "pods_rotor_hz": {
+   "motor 1": 224.0,
+   "motor 2": 49.9,
+   "motor 3": 49.9,
+   "motor 4": 224.0
+  },
+  "held_rotor_hz": [
+   49.9,
+   56.2,
+   104.5,
+   107.5,
+   141.9,
+   152.6
+  ],
+  "tube": {
+   "members": {
+    "P0-CQF+": {
+     "section": "rod3L",
+     "d_out": 3.0,
+     "band_clear_mm": 46.44,
+     "band_ok": true,
+     "swap_clear_mm": 101.2,
+     "length_mm": 110.7,
+     "carbon_g": 0.94,
+     "sockets": {
+      "core": {
+       "bore": 3.2,
+       "depth": 22.5,
+       "wall": 3.0,
+       "wall_filled": 1.0
+      },
+      "pod": {
+       "bore": 3.2,
+       "depth": 22.5,
+       "wall": 3.0,
+       "wall_filled": 1.0
+      }
+     }
+    },
+    "P3-CQF-": {
+     "section": "rod3L",
+     "d_out": 3.0,
+     "band_clear_mm": 46.44,
+     "band_ok": true,
+     "swap_clear_mm": 101.2,
+     "length_mm": 110.7,
+     "carbon_g": 0.94,
+     "sockets": {
+      "core": {
+       "bore": 3.2,
+       "depth": 22.5,
+       "wall": 3.0,
+       "wall_filled": 1.0
+      },
+      "pod": {
+       "bore": 3.2,
+       "depth": 22.5,
+       "wall": 3.0,
+       "wall_filled": 1.0
+      }
+     }
+    }
+   },
+   "rods_min": [
+    [
+     12.22,
+     "B6-T7"
+    ],
+    [
+     12.22,
+     "T0-B0"
+    ],
+    [
+     12.52,
+     "S0-T0"
+    ]
+   ],
+   "core_bed_mm": [
+    89.3,
+    127.9,
+    165.1
+   ],
+   "core_bed_ok": true,
+   "core_swap_overlap_mm3": 0.0,
+   "self_checks": {
+    "cg_pack_in_mm": 2.6,
+    "cg_pack_out_mm": 32.29,
+    "rod_clearance_min_mm": 12.22,
+    "cage_first_hull_margin_mm": {
+     "mm": 0.3,
+     "part": "camera rear",
+     "note": "inside the hull of the domes and cage nodes by this much"
+    },
+    "printed_over_180": {},
+    "printed_largest_extent_mm": [
+     163.8,
+     "core"
+    ]
+   },
+   "mass_total_g": 2314.6
+  },
+  "mass_g": 2314.1,
+  "cg_mm": 2.48,
+  "hover_min": 8.88,
+  "landing": {
+   "flat on XB3-XB6-XB0-XB1-XB5-XB7-XB4-XB2": 92.7,
+   "tilt20 az0 on XB3-XB6-XB0-XB1-XB5-XB7-XB4-XB2": 90.9,
+   "tilt20 az45 on XB3-XB6-XB0-XB1-XB5-XB7-XB4-XB2": 98.7,
+   "tilt20 az90 on XB3-XB6-XB0-XB1-XB5-XB7-XB4-XB2": 80.4,
+   "tilt20 az135 on XB3-XB6-XB0-XB1-XB5-XB7-XB4-XB2": 74.1,
+   "tilt20 az180 on XB3-XB6-XB0-XB1-XB5-XB7-XB4-XB2": 66.1,
+   "tilt20 az225 on XB3-XB6-XB0-XB1-XB5-XB7-XB4-XB2": 75.5,
+   "tilt20 az270 on XB3-XB6-XB0-XB1-XB5-XB7-XB4-XB2": 100.5,
+   "tilt20 az315 on XB3-XB6-XB0-XB1-XB5-XB7-XB4-XB2": 91.2,
+   "corner hit 35 g on XB7 alone, dir (+0.93 -0.00 -0.37)": 39.5,
+   "one foot XB0 tilt 30": 71.6,
+   "one foot XB1 tilt 30": 41.3,
+   "one foot XB2 tilt 30": 104.8,
+   "one foot XB3 tilt 30": 45.4,
+   "one foot XB4 tilt 30": 104.8,
+   "one foot XB5 tilt 30": 41.3,
+   "one foot XB6 tilt 30": 59.3,
+   "one foot XB7 tilt 30": 53.9
+  },
+  "landing_worst": {
+   "case": "corner hit 35 g on XB7 alone, dir (+0.93 -0.00 -0.37)",
+   "h_cm": 39.5,
+   "fail": "moment_i",
+   "where": "S6-T7"
+  },
+  "t3": {
+   "euler": {
+    "value": 14.171,
+    "member": "RC-T0"
+   },
+   "socket_pullout": {
+    "value": 2.392,
+    "member": "B4-T5"
+   },
+   "socket_side": {
+    "value": 0.022,
+    "member": "KM+-CA1"
+   },
+   "socket_moment": {
+    "value": 0.498,
+    "member": "P1-B2"
+   },
+   "stress": {
+    "value": 0.724,
+    "member": "P1-CA1"
+   },
+   "clearance": {
+    "value": 0.184,
+    "member": "prop 3"
+   },
+   "spring": {
+    "value": 0.362,
+    "member": "velcro pack: up the two "
+   }
+  },
+  "t4": {
+   "impact dir (+1.00 +0.00 +0.00) on NA-XB0-XB7": {
+    "v": 1.39,
+    "first": "NA-S0"
+   },
+   "impact dir (-1.00 +0.00 +0.00) on XB3-T3-RB-T4": {
+    "v": 1.946,
+    "first": "CMB-RB"
+   },
+   "impact dir (+0.00 +1.00 +0.00) on T1-T2-XB1": {
+    "v": 2.241,
+    "first": "T0-T1"
+   },
+   "impact dir (+0.00 -1.00 +0.00) on T6-T5-XB5": {
+    "v": 2.241,
+    "first": "T6-T7"
+   },
+   "impact dir (+0.00 +0.00 +1.00) on T0-T1-T2-T3-T4-T5-T6-T7-RC-RB": {
+    "v": 0.372,
+    "first": "velcro pack: up the two strap bars' feet, sideways the guides (E about 300 N each off the wall's end), forward the claws' returns (about 600 N each), back the bonded rear stop (two posts, about 260 N each), down the two straps (about 400 N each: 2 legs x 200 N, 20 x 100 mm of hook-and-loop overlap). The model takes 450 N, under the rear stop's pair, the weakest, as the capacity in every direction (conservative)"
+   },
+   "impact dir (+0.00 +0.00 -1.00) on XB3-XB6-XB0-XB1-XB5-XB7-XB4-XB2": {
+    "v": 2.365,
+    "first": "P1-B2"
+   }
+  },
+  "t5_sensors": {
+   "FC": 1203.6,
+   "L2 (head)": 103.9,
+   "camera left": 216.7,
+   "camera right": 216.7,
+   "camera rear": 1744.3
+  },
+  "t5_pods_no_rotor": {
+   "motor 1": 434.0,
+   "motor 2": 50.6,
+   "motor 3": 50.6,
+   "motor 4": 434.0
+  },
+  "t5_held": [
+   50.6,
+   59.7,
+   103.9,
+   107.1,
+   159.3,
+   161.3
+  ],
+  "t6": {
+   "summary": "System: overseer_duet, cage first 7.9 mm (E) at -X (camera rear), shell 61 rods closed, h/w 0.24, fit 0.0 mm\u00b3 (E), bbox 76.6 L (E), extents 669 x 598 x 191 mm (E), mass 2314 g (E), CG 2.5 mm off thrust axis (E) [+2.5, +0.2, -56.4], 32.1 mm without swap parts (reported, L exception)",
+   "pass_": true,
+   "cage_first": {
+    "value": 7.91,
+    "tag": "E"
+   }
+  },
+  "solid_fails": [],
+  "solid_n": 37
+ },
+ "after": {
+  "pods_rotor_hz": {
+   "motor 1": 259.3,
+   "motor 2": 50.1,
+   "motor 3": 50.1,
+   "motor 4": 259.3
+  },
+  "held_rotor_hz": [
+   50.1,
+   56.2,
+   104.7,
+   109.6,
+   144.1,
+   157.2
+  ],
+  "tube": {
+   "members": {
+    "P0-CQF+": {
+     "section": "tube64tL",
+     "d_out": 6.0,
+     "band_clear_mm": 45.59,
+     "band_ok": true,
+     "swap_clear_mm": 99.7,
+     "length_mm": 106.7,
+     "carbon_g": 2.68,
+     "sockets": {
+      "core": {
+       "bore": 6.2,
+       "depth": 18.0,
+       "wall": 3.0,
+       "wall_filled": 1.0
+      },
+      "pod": {
+       "bore": 6.2,
+       "depth": 18.0,
+       "wall": 3.0,
+       "wall_filled": 1.0
+      }
+     }
+    },
+    "P3-CQF-": {
+     "section": "tube64tL",
+     "d_out": 6.0,
+     "band_clear_mm": 45.59,
+     "band_ok": true,
+     "swap_clear_mm": 99.7,
+     "length_mm": 106.7,
+     "carbon_g": 2.68,
+     "sockets": {
+      "core": {
+       "bore": 6.2,
+       "depth": 18.0,
+       "wall": 3.0,
+       "wall_filled": 1.0
+      },
+      "pod": {
+       "bore": 6.2,
+       "depth": 18.0,
+       "wall": 3.0,
+       "wall_filled": 1.0
+      }
+     }
+    }
+   },
+   "rods_min": [
+    [
+     12.22,
+     "B6-T7"
+    ],
+    [
+     12.22,
+     "T0-B0"
+    ],
+    [
+     12.52,
+     "S0-T0"
+    ]
+   ],
+   "core_bed_mm": [
+    89.3,
+    127.9,
+    165.1
+   ],
+   "core_bed_ok": true,
+   "core_swap_overlap_mm3": 0.0,
+   "self_checks": {
+    "cg_pack_in_mm": 2.84,
+    "cg_pack_out_mm": 32.49,
+    "rod_clearance_min_mm": 12.22,
+    "cage_first_hull_margin_mm": {
+     "mm": 0.3,
+     "part": "camera rear",
+     "note": "inside the hull of the domes and cage nodes by this much"
+    },
+    "printed_over_180": {},
+    "printed_largest_extent_mm": [
+     164.0,
+     "core"
+    ]
+   },
+   "mass_total_g": 2321.0
+  },
+  "mass_g": 2320.6,
+  "cg_mm": 2.71,
+  "hover_min": 8.85,
+  "landing": {
+   "flat on XB3-XB6-XB0-XB1-XB5-XB7-XB4-XB2": 92.7,
+   "tilt20 az0 on XB3-XB6-XB0-XB1-XB5-XB7-XB4-XB2": 90.7,
+   "tilt20 az45 on XB3-XB6-XB0-XB1-XB5-XB7-XB4-XB2": 98.5,
+   "tilt20 az90 on XB3-XB6-XB0-XB1-XB5-XB7-XB4-XB2": 80.2,
+   "tilt20 az135 on XB3-XB6-XB0-XB1-XB5-XB7-XB4-XB2": 74.1,
+   "tilt20 az180 on XB3-XB6-XB0-XB1-XB5-XB7-XB4-XB2": 66.0,
+   "tilt20 az225 on XB3-XB6-XB0-XB1-XB5-XB7-XB4-XB2": 76.2,
+   "tilt20 az270 on XB3-XB6-XB0-XB1-XB5-XB7-XB4-XB2": 100.3,
+   "tilt20 az315 on XB3-XB6-XB0-XB1-XB5-XB7-XB4-XB2": 90.9,
+   "corner hit 35 g on XB7 alone, dir (+0.93 -0.00 -0.37)": 38.1,
+   "one foot XB0 tilt 30": 71.4,
+   "one foot XB1 tilt 30": 41.1,
+   "one foot XB2 tilt 30": 104.5,
+   "one foot XB3 tilt 30": 45.3,
+   "one foot XB4 tilt 30": 104.5,
+   "one foot XB5 tilt 30": 41.2,
+   "one foot XB6 tilt 30": 59.1,
+   "one foot XB7 tilt 30": 53.4
+  },
+  "landing_worst": {
+   "case": "corner hit 35 g on XB7 alone, dir (+0.93 -0.00 -0.37)",
+   "h_cm": 38.1,
+   "fail": "moment_i",
+   "where": "S6-T7"
+  },
+  "t3": {
+   "euler": {
+    "value": 14.174,
+    "member": "RC-T0"
+   },
+   "socket_pullout": {
+    "value": 2.398,
+    "member": "B4-T5"
+   },
+   "socket_side": {
+    "value": 0.021,
+    "member": "KM+-CA1"
+   },
+   "socket_moment": {
+    "value": 0.499,
+    "member": "P2-B4"
+   },
+   "stress": {
+    "value": 0.724,
+    "member": "P1-CA1"
+   },
+   "clearance": {
+    "value": 0.183,
+    "member": "prop 3"
+   },
+   "spring": {
+    "value": 0.362,
+    "member": "velcro pack: up the two "
+   }
+  },
+  "t4": {
+   "impact dir (+1.00 +0.00 +0.00) on NA-XB0-XB7": {
+    "v": 1.387,
+    "first": "NA-S0"
+   },
+   "impact dir (-1.00 +0.00 +0.00) on XB3-T3-RB-T4": {
+    "v": 1.944,
+    "first": "CMB-RB"
+   },
+   "impact dir (+0.00 +1.00 +0.00) on T1-T2-XB1": {
+    "v": 2.237,
+    "first": "T0-T1"
+   },
+   "impact dir (+0.00 -1.00 +0.00) on T6-T5-XB5": {
+    "v": 2.237,
+    "first": "T6-T7"
+   },
+   "impact dir (+0.00 +0.00 +1.00) on T0-T1-T2-T3-T4-T5-T6-T7-RC-RB": {
+    "v": 0.35,
+    "first": "velcro pack: up the two strap bars' feet, sideways the guides (E about 300 N each off the wall's end), forward the claws' returns (about 600 N each), back the bonded rear stop (two posts, about 260 N each), down the two straps (about 400 N each: 2 legs x 200 N, 20 x 100 mm of hook-and-loop overlap). The model takes 450 N, under the rear stop's pair, the weakest, as the capacity in every direction (conservative)"
+   },
+   "impact dir (+0.00 +0.00 -1.00) on XB3-XB6-XB0-XB1-XB5-XB7-XB4-XB2": {
+    "v": 2.364,
+    "first": "P1-B2"
+   }
+  },
+  "t5_sensors": {
+   "FC": 1232.6,
+   "L2 (head)": 103.9,
+   "camera left": 217.0,
+   "camera right": 217.0,
+   "camera rear": 1744.4
+  },
+  "t5_pods_no_rotor": {
+   "motor 1": 472.3,
+   "motor 2": 50.8,
+   "motor 3": 50.8,
+   "motor 4": 472.3
+  },
+  "t5_held": [
+   50.8,
+   59.7,
+   103.9,
+   109.7,
+   161.0,
+   170.8
+  ],
+  "t6": {
+   "summary": "System: overseer_duet, cage first 7.9 mm (E) at -X (camera rear), shell 61 rods closed, h/w 0.24, fit 0.0 mm\u00b3 (E), bbox 76.6 L (E), extents 669 x 598 x 191 mm (E), mass 2321 g (E), CG 2.7 mm off thrust axis (E) [+2.7, +0.2, -56.4], 32.3 mm without swap parts (reported, L exception)",
+   "pass_": true,
+   "cage_first": {
+    "value": 7.91,
+    "tag": "E"
+   }
+  },
+  "solid_fails": [],
+  "solid_n": 37
+ },
+ "compare": {
+  "pods_rotor_hz": {
+   "motor 1": [
+    224.0,
+    259.3
+   ],
+   "motor 2": [
+    49.9,
+    50.1
+   ],
+   "motor 3": [
+    49.9,
+    50.1
+   ],
+   "motor 4": [
+    224.0,
+    259.3
+   ]
+  },
+  "sensors_hz": {
+   "FC": [
+    1203.6,
+    1232.6
+   ],
+   "L2 (head)": [
+    103.9,
+    103.9
+   ],
+   "camera left": [
+    216.7,
+    217.0
+   ],
+   "camera right": [
+    216.7,
+    217.0
+   ],
+   "camera rear": [
+    1744.3,
+    1744.4
+   ]
+  },
+  "landing_worse": [
+   [
+    "tilt20 az0 on XB3-XB6-XB0-XB1-XB5-XB7-XB4-XB2",
+    90.9,
+    90.7
+   ],
+   [
+    "tilt20 az45 on XB3-XB6-XB0-XB1-XB5-XB7-XB4-XB2",
+    98.7,
+    98.5
+   ],
+   [
+    "tilt20 az90 on XB3-XB6-XB0-XB1-XB5-XB7-XB4-XB2",
+    80.4,
+    80.2
+   ],
+   [
+    "tilt20 az180 on XB3-XB6-XB0-XB1-XB5-XB7-XB4-XB2",
+    66.1,
+    66.0
+   ],
+   [
+    "tilt20 az270 on XB3-XB6-XB0-XB1-XB5-XB7-XB4-XB2",
+    100.5,
+    100.3
+   ],
+   [
+    "tilt20 az315 on XB3-XB6-XB0-XB1-XB5-XB7-XB4-XB2",
+    91.2,
+    90.9
+   ],
+   [
+    "corner hit 35 g on XB7 alone, dir (+0.93 -0.00 -0.37)",
+    39.5,
+    38.1
+   ],
+   [
+    "one foot XB0 tilt 30",
+    71.6,
+    71.4
+   ],
+   [
+    "one foot XB1 tilt 30",
+    41.3,
+    41.1
+   ],
+   [
+    "one foot XB2 tilt 30",
+    104.8,
+    104.5
+   ],
+   [
+    "one foot XB3 tilt 30",
+    45.4,
+    45.3
+   ],
+   [
+    "one foot XB4 tilt 30",
+    104.8,
+    104.5
+   ],
+   [
+    "one foot XB5 tilt 30",
+    41.3,
+    41.2
+   ],
+   [
+    "one foot XB6 tilt 30",
+    59.3,
+    59.1
+   ],
+   [
+    "one foot XB7 tilt 30",
+    53.9,
+    53.4
+   ]
+  ],
+  "landing_better": [
+   [
+    "tilt20 az225 on XB3-XB6-XB0-XB1-XB5-XB7-XB4-XB2",
+    75.5,
+    76.2
+   ]
+  ],
+  "landing_worst": [
+   {
+    "case": "corner hit 35 g on XB7 alone, dir (+0.93 -0.00 -0.37)",
+    "h_cm": 39.5,
+    "fail": "moment_i",
+    "where": "S6-T7"
+   },
+   {
+    "case": "corner hit 35 g on XB7 alone, dir (+0.93 -0.00 -0.37)",
+    "h_cm": 38.1,
+    "fail": "moment_i",
+    "where": "S6-T7"
+   }
+  ],
+  "t3_worse": {
+   "euler": [
+    {
+     "value": 14.171,
+     "member": "RC-T0"
+    },
+    {
+     "value": 14.174,
+     "member": "RC-T0"
+    }
+   ],
+   "socket_pullout": [
+    {
+     "value": 2.392,
+     "member": "B4-T5"
+    },
+    {
+     "value": 2.398,
+     "member": "B4-T5"
+    }
+   ]
+  },
+  "t4_worse": {
+   "impact dir (+1.00 +0.00 +0.00) on NA-XB0-XB7": [
+    1.39,
+    1.387
+   ],
+   "impact dir (-1.00 +0.00 +0.00) on XB3-T3-RB-T4": [
+    1.946,
+    1.944
+   ],
+   "impact dir (+0.00 +1.00 +0.00) on T1-T2-XB1": [
+    2.241,
+    2.237
+   ],
+   "impact dir (+0.00 -1.00 +0.00) on T6-T5-XB5": [
+    2.241,
+    2.237
+   ],
+   "impact dir (+0.00 +0.00 +1.00) on T0-T1-T2-T3-T4-T5-T6-T7-RC-RB": [
+    0.372,
+    0.35
+   ],
+   "impact dir (+0.00 +0.00 -1.00) on XB3-XB6-XB0-XB1-XB5-XB7-XB4-XB2": [
+    2.365,
+    2.364
+   ]
+  },
+  "t4": {
+   "impact dir (+1.00 +0.00 +0.00) on NA-XB0-XB7": [
+    1.39,
+    1.387
+   ],
+   "impact dir (-1.00 +0.00 +0.00) on XB3-T3-RB-T4": [
+    1.946,
+    1.944
+   ],
+   "impact dir (+0.00 +1.00 +0.00) on T1-T2-XB1": [
+    2.241,
+    2.237
+   ],
+   "impact dir (+0.00 -1.00 +0.00) on T6-T5-XB5": [
+    2.241,
+    2.237
+   ],
+   "impact dir (+0.00 +0.00 +1.00) on T0-T1-T2-T3-T4-T5-T6-T7-RC-RB": [
+    0.372,
+    0.35
+   ],
+   "impact dir (+0.00 +0.00 -1.00) on XB3-XB6-XB0-XB1-XB5-XB7-XB4-XB2": [
+    2.365,
+    2.364
+   ]
+  },
+  "cage_first": [
+   {
+    "value": 7.91,
+    "tag": "E"
+   },
+   {
+    "value": 7.91,
+    "tag": "E"
+   }
+  ],
+  "mass_drawn_g": [
+   2314.6,
+   2321.0
+  ],
+  "mass_topo_g": [
+   2314.1,
+   2320.6
+  ],
+  "parts_g": {
+   "motor pod 1": [
+    20.06,
+    21.03
+   ],
+   "motor pod 4": [
+    20.06,
+    21.03
+   ],
+   "core": [
+    154.33,
+    155.53
+   ],
+   "carbon tubes 3 x 1.5: arm (6)": [
+    null,
+    6.54
+   ],
+   "carbon tubes 6 x 4: arm (8)": [
+    null,
+    22.46
+   ]
+  },
+  "cg_mm": [
+   2.48,
+   2.71
+  ]
+ }
+}

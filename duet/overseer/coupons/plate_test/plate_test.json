@@ -1,0 +1,292 @@
+{
+ "source": "duet/overseer/plate_test.py (Spark 6 Dec: motor plate crack test)",
+ "branch": "claude/duet-version-u2vinb",
+ "v2_plate_today": {
+  "design_pick": "duet/overseer/topo_runs/plate1/pass5/plate1_print.stl",
+  "assembly_mesh": "duet/overseer/meshes_topo/plate1_topo.stl",
+  "print_folder": "duet/overseer/print/motor_plate_1.stl (drawn 3.0, print set of 4 Dec)"
+ },
+ "thread_depth_spec": 2.8,
+ "engagement_C": 2.2,
+ "label": {
+  "h": 2.8,
+  "w": 2.0,
+  "gap": 0.9,
+  "stroke": 0.7,
+  "depth": 0.4,
+  "r": 12.25
+ },
+ "label_clearance_C": {
+  "box_mm": [
+   5.6,
+   3.5
+  ],
+  "to_washer": 0.94,
+  "to_rim": 1.22,
+  "to_bore": 5.5
+ },
+ "mount": {
+  "side": 68.0,
+  "floor": 10.0,
+  "r_corner": 4.0,
+  "window": 29.0,
+  "bench_r": 27.0,
+  "bench_d": 5.5
+ },
+ "adapter": {
+  "side": 50.0,
+  "base": 9.0,
+  "r_corner": 3.0,
+  "bore": 10.0,
+  "back_r": 10.0
+ },
+ "gap_under_plate": 7.0,
+ "hole_deep": 10.5,
+ "assembly_picture": "duet/overseer/coupons/plate_test/pics/_assembly.png",
+ "files": [
+  {
+   "file": "duet/overseer/coupons/plate_test/plate_3S.stl",
+   "material": "PCTG-CF",
+   "material_key": "pctg_cf",
+   "grams_M": 4.18,
+   "size_mm_M": [
+    41.7,
+    41.7,
+    3.0
+   ],
+   "time_min_E": 20.0,
+   "watertight": true,
+   "solid": "PASS",
+   "solid_line": "PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [1241.6], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 4, 'ok': True}",
+   "orient": {
+    "bed_mm2": 1068.6,
+    "best_other_mm2": 1091.7,
+    "overhang_mm2": 23.1,
+    "thin_island_run_mm": 0.3,
+    "ok": true,
+    "why": "underside down: its recessed labels read from below and stay off the motor's seat (the top face has the labels' 23 mm2 more)"
+   },
+   "kind": "plate",
+   "code": "3S",
+   "t": 3.0,
+   "motor_screw": "M3 x 6",
+   "motor_washers": 1,
+   "motor_thread_in": 2.2,
+   "pod_screw_drone": "M3 x 8",
+   "pod_thread_in_drone": 4.2,
+   "pod_screw_one_set": "M3 x 12",
+   "pod_thread_in_one_set": 5.7,
+   "label": [
+    "3S",
+    "x6"
+   ],
+   "picture": "duet/overseer/coupons/plate_test/pics/plate_3S.png"
+  },
+  {
+   "file": "duet/overseer/coupons/plate_test/plate_4S.stl",
+   "material": "PCTG-CF",
+   "material_key": "pctg_cf",
+   "grams_M": 5.58,
+   "size_mm_M": [
+    41.7,
+    41.7,
+    4.0
+   ],
+   "time_min_E": 24.0,
+   "watertight": true,
+   "solid": "PASS",
+   "solid_line": "PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [2087.5], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 4, 'ok': True}",
+   "orient": {
+    "bed_mm2": 1072.9,
+    "best_other_mm2": 1091.7,
+    "overhang_mm2": 18.8,
+    "thin_island_run_mm": 0.0,
+    "ok": true,
+    "why": "underside down: its recessed labels read from below and stay off the motor's seat (the top face has the labels' 23 mm2 more)"
+   },
+   "kind": "plate",
+   "code": "4S",
+   "t": 4.0,
+   "motor_screw": "M3 x 7",
+   "motor_washers": 1,
+   "motor_thread_in": 2.2,
+   "pod_screw_drone": "M3 x 10",
+   "pod_thread_in_drone": 5.2,
+   "pod_screw_one_set": "M3 x 12",
+   "pod_thread_in_one_set": 5.7,
+   "label": [
+    "4S",
+    "x7"
+   ],
+   "picture": "duet/overseer/coupons/plate_test/pics/plate_4S.png"
+  },
+  {
+   "file": "duet/overseer/coupons/plate_test/plate_5S.stl",
+   "material": "PCTG-CF",
+   "material_key": "pctg_cf",
+   "grams_M": 6.97,
+   "size_mm_M": [
+    41.7,
+    41.7,
+    5.0
+   ],
+   "time_min_E": 29.0,
+   "watertight": true,
+   "solid": "PASS",
+   "solid_line": "PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [2928.8], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 4, 'ok': True}",
+   "orient": {
+    "bed_mm2": 1067.7,
+    "best_other_mm2": 1091.7,
+    "overhang_mm2": 24.0,
+    "thin_island_run_mm": 0.3,
+    "ok": true,
+    "why": "underside down: its recessed labels read from below and stay off the motor's seat (the top face has the labels' 23 mm2 more)"
+   },
+   "kind": "plate",
+   "code": "5S",
+   "t": 5.0,
+   "motor_screw": "M3 x 8",
+   "motor_washers": 1,
+   "motor_thread_in": 2.2,
+   "pod_screw_drone": "M3 x 10",
+   "pod_thread_in_drone": 4.2,
+   "pod_screw_one_set": "M3 x 12",
+   "pod_thread_in_one_set": 5.7,
+   "label": [
+    "5S",
+    "x8"
+   ],
+   "picture": "duet/overseer/coupons/plate_test/pics/plate_5S.png"
+  },
+  {
+   "file": "duet/overseer/coupons/plate_test/plate_6S.stl",
+   "material": "PCTG-CF",
+   "material_key": "pctg_cf",
+   "grams_M": 8.37,
+   "size_mm_M": [
+    41.7,
+    41.7,
+    6.0
+   ],
+   "time_min_E": 33.0,
+   "watertight": true,
+   "solid": "PASS",
+   "solid_line": "PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [3772.6], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 4, 'ok': True}",
+   "orient": {
+    "bed_mm2": 1067.7,
+    "best_other_mm2": 1091.7,
+    "overhang_mm2": 24.0,
+    "thin_island_run_mm": 0.3,
+    "ok": true,
+    "why": "underside down: its recessed labels read from below and stay off the motor's seat (the top face has the labels' 23 mm2 more)"
+   },
+   "kind": "plate",
+   "code": "6S",
+   "t": 6.0,
+   "motor_screw": "M3 x 9",
+   "motor_washers": 1,
+   "motor_thread_in": 2.2,
+   "pod_screw_drone": "M3 x 12",
+   "pod_thread_in_drone": 5.2,
+   "pod_screw_one_set": "M3 x 12",
+   "pod_thread_in_one_set": 5.2,
+   "label": [
+    "6S",
+    "x9"
+   ],
+   "picture": "duet/overseer/coupons/plate_test/pics/plate_6S.png"
+  },
+  {
+   "file": "duet/overseer/coupons/plate_test/plate_3G.stl",
+   "material": "PCTG-CF",
+   "material_key": "pctg_cf",
+   "grams_M": 3.67,
+   "size_mm_M": [
+    41.6,
+    41.6,
+    3.3
+   ],
+   "time_min_E": 18.0,
+   "watertight": true,
+   "solid": "PASS",
+   "solid_line": "PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [965.2], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 2, 'ok': True}",
+   "orient": {
+    "bed_mm2": 648.4,
+    "best_other_mm2": 5.6,
+    "overhang_mm2": 429.7,
+    "thin_island_run_mm": 0.0,
+    "ok": true
+   },
+   "kind": "plate",
+   "code": "3G",
+   "t": 3.0,
+   "motor_screw": "M3 x 6",
+   "motor_washers": 1,
+   "motor_thread_in": 2.2,
+   "pod_screw_drone": "M3 x 8",
+   "pod_thread_in_drone": 4.2,
+   "pod_screw_one_set": "M3 x 12",
+   "pod_thread_in_one_set": 5.7,
+   "label": null,
+   "source": "duet/overseer/topo_runs/plate1/pass5/plate1_print.stl",
+   "trim": {
+    "z_seat_in_print_file_M": 0.58,
+    "angle_e1_deg": -126.19,
+    "bumps_mm3_M": 5.1
+   },
+   "picture": "duet/overseer/coupons/plate_test/pics/plate_3G.png"
+  },
+  {
+   "file": "duet/overseer/coupons/plate_test/mount.stl",
+   "material": "PCTG",
+   "material_key": "pctg",
+   "grams_M": 50.19,
+   "size_mm_M": [
+    68.0,
+    68.0,
+    17.0
+   ],
+   "time_min_E": 179.0,
+   "watertight": true,
+   "solid": "PASS",
+   "solid_line": "PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [31784.5], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 0, 'ok': True}",
+   "orient": {
+    "bed_mm2": 3855.5,
+    "best_other_mm2": 615.7,
+    "overhang_mm2": 0.0,
+    "thin_island_run_mm": 0.0,
+    "ok": true
+   },
+   "kind": "mount",
+   "plate_underside_z": 17.0,
+   "picture": "duet/overseer/coupons/plate_test/pics/mount.png"
+  },
+  {
+   "file": "duet/overseer/coupons/plate_test/stand_adapter.stl",
+   "material": "PCTG",
+   "material_key": "pctg",
+   "grams_M": 29.43,
+   "size_mm_M": [
+    50.0,
+    50.0,
+    16.0
+   ],
+   "time_min_E": 108.0,
+   "watertight": true,
+   "solid": "PASS",
+   "solid_line": "PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [18008.6], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 0, 'ok': True}",
+   "orient": {
+    "bed_mm2": 2363.8,
+    "best_other_mm2": 406.6,
+    "overhang_mm2": 49.9,
+    "thin_island_run_mm": 0.0,
+    "ok": true
+   },
+   "kind": "adapter",
+   "plate_underside_z": 16.0,
+   "stand_screw": "M3 x 8",
+   "stand_thread_in": 4.2,
+   "picture": "duet/overseer/coupons/plate_test/pics/stand_adapter.png"
+  }
+ ]
+}

@@ -388,6 +388,43 @@ th,td{padding:6px 4px}
 (function () {
   "use strict";
   var $ = function (s) { return document.getElementById(s); };
+  /* camera moves for every 3D view (Spark 6 Dec: zoom and pan crawled after zooming in). The wheel zooms toward the
+     cursor; close in it flies on at a steady step and carries the pivot along, so a wheel step and a right-drag never
+     shrink to nothing. A double-click puts the view back. */
+  function nav(controls, cam, canvas, radius, home) {
+    var box = canvas.parentNode || canvas, ray = new THREE.Vector3(), fwd = new THREE.Vector3(), piv = new THREE.Vector3();
+    var floorD = function () { return Math.max(radius() * 0.12, 1); };
+    controls.minDistance = 0;
+    if (controls.addEventListener) controls.addEventListener("start", function () { controls.minDistance = floorD(); });   // a pinch stops at the floor too
+    function kick(t) { if (controls.dispatchEvent) controls.dispatchEvent({type: t}); }
+    box.addEventListener("wheel", function (e) {
+      if (controls.enabled === false) return;
+      if (e.preventDefault) e.preventDefault();
+      if (e.stopPropagation) e.stopPropagation();
+      var dy = e.deltaY || 0;
+      if (e.deltaMode === 1) dy *= 33; else if (e.deltaMode === 2) dy *= 400;
+      dy = Math.max(-240, Math.min(240, dy)); if (!dy) return;
+      var R = radius(), lo = floorD(), hi = R * 30, d = cam.position.distanceTo(controls.target);
+      var f = Math.exp(dy * 0.0012 * (controls.zoomSpeed || 1));          // under 1 zooms in
+      var rc = canvas.getBoundingClientRect();
+      ray.set((e.clientX - rc.left) / rc.width * 2 - 1, -(e.clientY - rc.top) / rc.height * 2 + 1, 0.5).unproject(cam).sub(cam.position).normalize();
+      cam.getWorldDirection(fwd);
+      kick("start");
+      if (f < 1 && d <= lo * 1.001) {
+        var s = lo * (1 - f);                                            // at the floor: fly on toward the cursor, pivot and all
+        cam.position.addScaledVector(ray, s); controls.target.addScaledVector(ray, s);
+      } else {
+        if (f < 1 && d * f < lo) f = lo / d;
+        if (d * f > hi) f = hi / d;
+        piv.copy(cam.position).addScaledVector(ray, d / Math.max(0.2, ray.dot(fwd)));   // the point under the cursor at the pivot's depth stays put
+        cam.position.sub(piv).multiplyScalar(f).add(piv); controls.target.sub(piv).multiplyScalar(f).add(piv);
+      }
+      var nd = cam.position.distanceTo(controls.target);
+      cam.near = Math.min(Math.max(nd / 60, R * 0.002), R * 0.08); cam.updateProjectionMatrix();
+      controls.update(); kick("change"); kick("end");
+    }, {passive: false, capture: true});
+    canvas.addEventListener("dblclick", function (e) { if (e && e.preventDefault) e.preventDefault(); home(); });
+  }
   var cfg = {drones: [], groups: []};
   try { cfg = JSON.parse($("cfg").textContent); } catch (e) {}
   var stage = $("stage"), loadEl = $("load"), lbar = $("lbar"), ltxt = $("ltxt"), card = $("card");
@@ -939,6 +976,7 @@ th,td{padding:6px 4px}
     var dirty = true, onscreen = true, fly = null;
     controls.addEventListener("change", function () { dirty = true; });
     controls.addEventListener("start", function () { fly = null; });
+    nav(controls, cam, r2.domElement, function () { return cur ? Math.max(cur.data.r, cur.data.top * 0.75) : 30; }, function () { fly = null; frame(); });
     var hemi = new THREE.HemisphereLight(0xdff1ff, 0x0a2540, 0.8); hemi.position.set(0, 0, 1); scene.add(hemi);
     var key = new THREE.DirectionalLight(0xffffff, 1.1); key.position.set(0.7, -0.9, 1.3); scene.add(key);
     var rim = new THREE.DirectionalLight(0x8fd3ff, 0.6); rim.position.set(-1.0, 0.8, 0.35); scene.add(rim);
@@ -1113,9 +1151,10 @@ th,td{padding:6px 4px}
     var controls = new THREE.OrbitControls(cam, renderer.domElement);
     controls.enableDamping = true; controls.dampingFactor = 0.14; controls.screenSpacePanning = true;
     controls.rotateSpeed = 0.8; controls.zoomSpeed = 0.9;
-    var dirty = true, onscreen = true, touched = false;
+    var dirty = true, onscreen = true, touched = false, navR = 300;
     controls.addEventListener("change", function () { dirty = true; });
     controls.addEventListener("start", function () { touched = true; });
+    nav(controls, cam, renderer.domElement, function () { return navR; }, function () { fit(); dirty = true; });
 
     var hemi = new THREE.HemisphereLight(0xdff1ff, 0x0a2540, 0.75); hemi.position.set(0, 0, 1); scene.add(hemi);
     var key = new THREE.DirectionalLight(0xffffff, 1.15); key.position.set(0.7, -0.9, 1.3); scene.add(key);
@@ -1305,6 +1344,7 @@ th,td{padding:6px 4px}
       if (!any || box.isEmpty()) return;
       fitted[state.drone] = true; touched = false;
       var sph = box.getBoundingSphere(new THREE.Sphere()), R = Math.max(sph.radius, 50);
+      navR = R;
       var dist = R / Math.sin(THREE.MathUtils.degToRad(cam.fov / 2)) * (cam.aspect < 1 ? 1.25 / Math.max(cam.aspect, 0.55) : 1.0);
       var dir = new THREE.Vector3(1, -1.1, 0.72).normalize();
       controls.target.copy(sph.center);
@@ -1597,6 +1637,7 @@ th,td{padding:6px 4px}
       }
       var fitBox = null, touched = false, VIEW = new THREE.Vector3(0.35, 1, 0.45).normalize();
       controls.addEventListener("start", function () { touched = true; });
+      nav(controls, cam, rr.domElement, function () { return fitBox ? fitBox.getSize(new THREE.Vector3()).length() / 2 : 50; }, function () { touched = false; frame(); });
       function frame() {
         if (!fitBox) return;
         var c = fitBox.getCenter(new THREE.Vector3()), r = fitBox.getSize(new THREE.Vector3()).length() / 2;
@@ -1696,6 +1737,7 @@ th,td{padding:6px 4px}
       /* fit the two nodes and their rods in the stage, whichever of its width or height is tighter */
       var fitBox = null, touched = false, VIEW = new THREE.Vector3(0.25, -1, 0.55).normalize();
       controls.addEventListener("start", function () { touched = true; });
+      nav(controls, cam, rr.domElement, function () { return fitBox ? fitBox.getSize(new THREE.Vector3()).length() / 2 : 50; }, function () { touched = false; frame(); });
       function frame() {
         if (!fitBox) return;
         var c = fitBox.getCenter(new THREE.Vector3()), r = fitBox.getSize(new THREE.Vector3()).length() / 2;

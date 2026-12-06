@@ -1,0 +1,835 @@
+{
+ "name": "carrier",
+ "engine": "duet/topo v2",
+ "solid_ok": true,
+ "solid": {
+  "bodies_plain": 1,
+  "specks_plain": 0,
+  "bodies_eroded": 1,
+  "eroded_volumes_mm3": [
+   36133.3
+  ],
+  "sealed_voids": [],
+  "inner_shells": [],
+  "necks": [],
+  "drawn_not_in_main": [],
+  "thin_walls": [],
+  "thin_allowed": [],
+  "acute_edges": 3,
+  "ok": true
+ },
+ "function_check": {
+  "skin_mm3": 15317.7,
+  "skin_missing_mm3": 0.0,
+  "in_cuts_mm3": -0.0,
+  "outside_env_mm3": 0.0,
+  "ok": true
+ },
+ "strength": {
+  "rows": [
+   {
+    "case": "landing tilt30 az0 on XB7 [x2, limit 0.5]",
+    "cls": "crash",
+    "inlayer": 0.773,
+    "across": 0.964,
+    "at": [
+     -138.7,
+     -58.2,
+     -36.8
+    ]
+   },
+   {
+    "case": "landing flat on XB3-XB6-XB0-XB1-XB5-XB7-XB4-XB2 [x2, limit 0.5]",
+    "cls": "crash",
+    "inlayer": 0.524,
+    "across": 0.825,
+    "at": [
+     -138.7,
+     -58.2,
+     -36.8
+    ]
+   },
+   {
+    "case": "landing tilt30 az180 on XB3 [x2, limit 0.5]",
+    "cls": "crash",
+    "inlayer": 0.466,
+    "across": 0.385,
+    "at": [
+     -143.1,
+     -60.4,
+     25.9
+    ]
+   },
+   {
+    "case": "landing tilt15 az0 on XB7 [x2, limit 0.5]",
+    "cls": "crash",
+    "inlayer": 0.453,
+    "across": 0.744,
+    "at": [
+     -138.7,
+     -58.2,
+     -36.8
+    ]
+   },
+   {
+    "case": "landing tilt30 az315 on XB6 [x2, limit 0.5]",
+    "cls": "crash",
+    "inlayer": 0.863,
+    "across": 0.739,
+    "at": [
+     -80.4,
+     -43.9,
+     20.4
+    ]
+   },
+   {
+    "case": "landing tilt30 az45 on XB0 [x2, limit 0.5]",
+    "cls": "crash",
+    "inlayer": 1.062,
+    "across": 0.715,
+    "at": [
+     -79.3,
+     -46.1,
+     -21.4
+    ]
+   },
+   {
+    "case": "landing tilt15 az180 on XB3 [x2, limit 0.5]",
+    "cls": "crash",
+    "inlayer": 0.357,
+    "across": 0.487,
+    "at": [
+     -138.7,
+     -58.2,
+     -36.8
+    ]
+   },
+   {
+    "case": "landing tilt15 az315 on XB6 [x2, limit 0.5]",
+    "cls": "crash",
+    "inlayer": 0.536,
+    "across": 0.678,
+    "at": [
+     -138.7,
+     -58.2,
+     -36.8
+    ]
+   },
+   {
+    "case": "hit wall +y on T1-T2-XB1 [x1, limit 1]",
+    "cls": "crash",
+    "inlayer": 0.512,
+    "across": 0.235,
+    "at": [
+     -79.3,
+     -46.1,
+     -21.4
+    ]
+   },
+   {
+    "case": "hit wall -y on T6-T5-XB5 [x1, limit 1]",
+    "cls": "crash",
+    "inlayer": 0.512,
+    "across": 0.223,
+    "at": [
+     -79.3,
+     -46.1,
+     -21.4
+    ]
+   },
+   {
+    "case": "hit wall -x on XB3-T3-RB-T4 [x1, limit 1]",
+    "cls": "crash",
+    "inlayer": 0.293,
+    "across": 0.194,
+    "at": [
+     -79.3,
+     -46.1,
+     -21.4
+    ]
+   },
+   {
+    "case": "handling 50 N at the middle of KL+-CKT+ along its +z [x1, limit 1]",
+    "cls": "misuse",
+    "inlayer": 0.362,
+    "across": 0.407,
+    "at": [
+     -128.8,
+     -52.7,
+     -36.8
+    ]
+   },
+   {
+    "case": "handling 50 N at the middle of KL+-CKT+ along its -z [x1, limit 1]",
+    "cls": "misuse",
+    "inlayer": 0.362,
+    "across": 0.38,
+    "at": [
+     -128.8,
+     -52.7,
+     -36.8
+    ]
+   },
+   {
+    "case": "handling 50 N at the middle of KL--CKT- along its +z [x1, limit 1]",
+    "cls": "misuse",
+    "inlayer": 0.36,
+    "across": 0.401,
+    "at": [
+     -128.8,
+     -52.7,
+     36.9
+    ]
+   }
+  ],
+  "worst": 1.062,
+  "worst_case": "landing tilt30 az45 on XB0 [x2, limit 0.5]",
+  "worst_at": [
+   -79.3,
+   -46.1,
+   -21.4
+  ],
+  "ok": true,
+  "measure": "vm:1.54",
+  "element": "im"
+ },
+ "mass_g": 69.01,
+ "watertight": true,
+ "export": {
+  "faces_in": 237988,
+  "degenerate": 0,
+  "folded": 0,
+  "caps_split": 1,
+  "pinch_vertices": 0,
+  "caps_left": 0,
+  "dropped_shells": [],
+  "n_dropped_shells": 0,
+  "bodies": 1,
+  "open_kept": [],
+  "faces": 237988,
+  "boundary_edges": 0,
+  "nonmanifold_edges": 0,
+  "watertight": true,
+  "simplified": true,
+  "first_pass": {
+   "degenerate": 420,
+   "folded": 72,
+   "caps_split": 83,
+   "caps_left": 8,
+   "watertight": true,
+   "faces": 393032,
+   "n_dropped_shells": 0,
+   "dropped_shells": []
+  },
+  "volume_mm3": 56107.8,
+  "exact_mm3": 56107.6
+ },
+ "bodies": {
+  "bodies_raw": 1,
+  "dropped_specks_mm3": [],
+  "cavities_mm3": [],
+  "bodies": 1
+ },
+ "volume_mm3": 56107.6,
+ "drawn_g": 45.72,
+ "export_cleanup": {
+  "pitch": 0.25,
+  "erode_mm": 0.9,
+  "core_limit_mm3": 10.0,
+  "specks_mm3": [
+   0.016
+  ],
+  "slivers": [],
+  "kept_walls": [],
+  "removed_mm3": 0.02,
+  "specks": 1
+ },
+ "memory_build": [
+  {
+   "estimate_gb": 3.78,
+   "parts": {
+    "held": 0.98,
+    "gate": 1.81,
+    "mesh": 2.8
+   },
+   "limit_gb": 14.0,
+   "gate_cells": 43165744,
+   "bounds_mm": [
+    115.6,
+    53.4,
+    104.8
+   ],
+   "faces": 501684,
+   "when": "before the export cleanup",
+   "cleanup_gb": 2.22,
+   "measured_gb": 2.39
+  },
+  {
+   "estimate_gb": 2.86,
+   "parts": {
+    "held": 1.05,
+    "gate": 1.81,
+    "mesh": 0.0
+   },
+   "limit_gb": 14.0,
+   "gate_cells": 43165744,
+   "bounds_mm": [
+    115.6,
+    53.4,
+    104.8
+   ],
+   "faces": 0,
+   "when": "before the solid check",
+   "measured_gb": 2.89
+  }
+ ],
+ "stl": "carrier.stl",
+ "view_stl": "carrier_view.stl",
+ "view_faces": 237988,
+ "preview": null,
+ "layout": {
+  "settings": {
+   "min_member_mm": 6.25,
+   "eta": [
+    0.75,
+    0.5,
+    0.25
+   ],
+   "betas": [
+    1,
+    2,
+    4,
+    8,
+    16,
+    32
+   ],
+   "penal": 3.0,
+   "emin": 1e-06,
+   "pmean": 6.0,
+   "tie_weight": 0.5,
+   "conn_ratio": 20.0,
+   "robust_gamma": 0.0,
+   "local_w": 0.0,
+   "smooth_cells": 0.6,
+   "tie_moments": true,
+   "tie_min_cells": 4,
+   "body_conn": 6,
+   "move": 0.1,
+   "min_stage": 8,
+   "max_stage": 20,
+   "grey_stop": 0.02,
+   "vol_gain": 0.3,
+   "geometric": false,
+   "geo_margin": 0.05,
+   "geo_beta": 16.0,
+   "geo_eps": 0.0,
+   "erosion": "masked",
+   "gate_ties": true,
+   "gate_thin_mm": 2.0,
+   "case_norm": "solid",
+   "held_ties": true,
+   "gate_member": true,
+   "collar_mm": 0.0,
+   "finish": "organic",
+   "skin_mm": 2.5,
+   "fillet_mm": 2.5,
+   "skin_round_mm": 1.0,
+   "reach_check": "raise",
+   "audit": "warn",
+   "auto_sym": true,
+   "near_sym": false,
+   "backend": "direct",
+   "early_beta": 4,
+   "early_k": 3.0,
+   "nominal_hold": true,
+   "hold_beta": 4.0,
+   "hold_proj_beta": 32.0,
+   "hold_tol": 0.05,
+   "hold_p": 8.0,
+   "hold_q": 3.0,
+   "hold_damp": 0.5,
+   "hold_floor": 0.5,
+   "hold_stiff": true,
+   "hold_eroded": true,
+   "hold_stage": 20,
+   "no_cavity": true,
+   "cavity_ratio": 5.0,
+   "cavity_ks": 0.0001,
+   "cavity_p": 8.0,
+   "cavity_on": 0.5,
+   "mg_tol": 1e-05,
+   "strength_measure": "vm:1.54",
+   "strength_element": "im",
+   "strength_sub": 2,
+   "time_limit_s": 9000.0,
+   "mem_limit_gb": 14.0,
+   "build_pitch": 0.0,
+   "checkpoint_every": 10,
+   "export_pose": ""
+  },
+  "R_mm": 6.44256687412536,
+  "R_cells": 2.9284394882387996,
+  "calibration": {
+   "rod": 0.9701102250255644,
+   "plate": 0.8809289894691206,
+   "erode": 0.26588526507976606,
+   "dilate": 0.2668852650798993,
+   "rod_input": 1.2608727148268373,
+   "plate_input": 0.8849130530977847
+  },
+  "volfrac": 0.10388611114420024,
+  "nd": 24661,
+  "sym_axes": [],
+  "n_real": 14,
+  "n_ties": 0,
+  "backend": "direct",
+  "iterations": 76,
+  "stopped": "grey",
+  "checks": [],
+  "hold": null,
+  "cavity": {
+   "last": 1.0402209505350495,
+   "ratio": 5.0,
+   "T0": 52.45665471895043,
+   "row": false
+  },
+  "formulation": "v2: real loads + connectivity row",
+  "conn_ratio": 20.0,
+  "conn_last": 12.541707617935812,
+  "conn_bodies": 10,
+  "conn_hub": 3,
+  "robust_gamma": null,
+  "robust_last": null,
+  "robust_cases": 0
+ },
+ "grid": {
+  "name": "carrier",
+  "h": 2.2,
+  "shape": [
+   72,
+   40,
+   64
+  ],
+  "origin": [
+   -192.0472,
+   -109.3692,
+   -70.3112
+  ],
+  "cells": 184320,
+  "design": 23709,
+  "drawn": 3609,
+  "cases": [
+   "landing tilt30 az0 on XB7 [x2, limit 0.5]",
+   "landing flat on XB3-XB6-XB0-XB1-XB5-XB7-XB4-XB2 [x2, limit 0.5]",
+   "landing tilt30 az180 on XB3 [x2, limit 0.5]",
+   "landing tilt15 az0 on XB7 [x2, limit 0.5]",
+   "landing tilt30 az315 on XB6 [x2, limit 0.5]",
+   "landing tilt30 az45 on XB0 [x2, limit 0.5]",
+   "landing tilt15 az180 on XB3 [x2, limit 0.5]",
+   "landing tilt15 az315 on XB6 [x2, limit 0.5]",
+   "hit wall +y on T1-T2-XB1 [x1, limit 1]",
+   "hit wall -y on T6-T5-XB5 [x1, limit 1]",
+   "hit wall -x on XB3-T3-RB-T4 [x1, limit 1]",
+   "handling 50 N at the middle of KL+-CKT+ along its +z [x1, limit 1]",
+   "handling 50 N at the middle of KL+-CKT+ along its -z [x1, limit 1]",
+   "handling 50 N at the middle of KL--CKT- along its +z [x1, limit 1]"
+  ],
+  "supports": [
+   "default"
+  ]
+ },
+ "build_s": 255.5,
+ "layout_s": 456,
+ "peak_gb": 2.017064,
+ "memory": {
+  "estimate_gb": 2.79,
+  "parts": {
+   "held": 0.84,
+   "factor": 0.89,
+   "assembly": 0.27,
+   "block": 0.68,
+   "energies": 0.11
+  },
+  "limit_gb": 14.0,
+  "cases": 14,
+  "active_dofs": 107964,
+  "backend": "direct",
+  "block": 57,
+  "build": {
+   "estimate_gb": 4.69,
+   "parts": {
+    "held": 0.84,
+    "gate": 3.85,
+    "mesh": 0.0
+   },
+   "limit_gb": 14.0,
+   "gate_cells": 91776234,
+   "bounds_mm": [
+    139.2,
+    77.3,
+    129.2
+   ],
+   "faces": 0,
+   "when": "from the envelope"
+  },
+  "peak_it1_gb": 1.92
+ },
+ "early": null,
+ "field": null,
+ "gen_cm3": 17.1,
+ "h": 2.2,
+ "audit": {
+  "solid_ok": [],
+  "drawn_share": 0.132,
+  "load_room": [],
+  "bodies": [
+   {
+    "id": 1,
+    "cells": 1444,
+    "inscribed_mm": 5.4,
+    "touches_cut": true,
+    "touches_support": false,
+    "loaded": true,
+    "room": 0.85,
+    "room_depth_mm": 94.6,
+    "at": [
+     -157.4,
+     -67.6,
+     0.1
+    ],
+    "core_mm": 4.0,
+    "free_cells": 1444,
+    "share_of_drawn": 0.4,
+    "room_faces": [
+     "+x",
+     "-x",
+     "+y",
+     "-y",
+     "+z",
+     "-z"
+    ]
+   },
+   {
+    "id": 2,
+    "cells": 96,
+    "inscribed_mm": 2.2,
+    "touches_cut": true,
+    "touches_support": false,
+    "loaded": true,
+    "room": 0.83,
+    "room_depth_mm": 103.4,
+    "at": [
+     -133.6,
+     -52.4,
+     -45.2
+    ],
+    "core_mm": 2.2,
+    "free_cells": 96,
+    "room_faces": [
+     "+x",
+     "-x",
+     "+y",
+     "-y",
+     "+z",
+     "-z"
+    ]
+   },
+   {
+    "id": 3,
+    "cells": 97,
+    "inscribed_mm": 2.2,
+    "touches_cut": true,
+    "touches_support": false,
+    "loaded": true,
+    "room": 0.81,
+    "room_depth_mm": 105.6,
+    "at": [
+     -133.7,
+     -52.4,
+     45.3
+    ],
+    "core_mm": 2.2,
+    "free_cells": 97,
+    "room_faces": [
+     "+x",
+     "-x",
+     "+y",
+     "-y",
+     "+z",
+     "-z"
+    ]
+   },
+   {
+    "id": 4,
+    "cells": 1404,
+    "inscribed_mm": 5.4,
+    "touches_cut": true,
+    "touches_support": true,
+    "loaded": true,
+    "room": 0.86,
+    "room_depth_mm": 81.4,
+    "at": [
+     -123.5,
+     -67.6,
+     0.1
+    ],
+    "core_mm": 4.0,
+    "free_cells": 1404
+   },
+   {
+    "id": 5,
+    "cells": 191,
+    "inscribed_mm": 2.2,
+    "touches_cut": true,
+    "touches_support": false,
+    "loaded": true,
+    "room": 0.84,
+    "room_depth_mm": 85.8,
+    "at": [
+     -88.5,
+     -53.7,
+     18.6
+    ],
+    "core_mm": 2.2,
+    "free_cells": 191,
+    "room_faces": [
+     "+x",
+     "-x",
+     "+y",
+     "-y",
+     "+z",
+     "-z"
+    ]
+   },
+   {
+    "id": 6,
+    "cells": 184,
+    "inscribed_mm": 2.2,
+    "touches_cut": true,
+    "touches_support": false,
+    "loaded": true,
+    "room": 0.83,
+    "room_depth_mm": 83.6,
+    "at": [
+     -88.7,
+     -53.7,
+     -18.6
+    ],
+    "core_mm": 2.2,
+    "free_cells": 184,
+    "room_faces": [
+     "+x",
+     "-x",
+     "+y",
+     "-y",
+     "+z",
+     "-z"
+    ]
+   },
+   {
+    "id": 7,
+    "cells": 96,
+    "inscribed_mm": 2.2,
+    "touches_cut": true,
+    "touches_support": false,
+    "loaded": true,
+    "room": 0.74,
+    "room_depth_mm": 50.6,
+    "at": [
+     -63.1,
+     -48.3,
+     -18.9
+    ],
+    "core_mm": 2.2,
+    "free_cells": 96,
+    "room_faces": [
+     "+x",
+     "-x",
+     "+y",
+     "-y",
+     "+z",
+     "-z"
+    ]
+   },
+   {
+    "id": 8,
+    "cells": 97,
+    "inscribed_mm": 2.2,
+    "touches_cut": true,
+    "touches_support": false,
+    "loaded": true,
+    "room": 0.74,
+    "room_depth_mm": 107.8,
+    "at": [
+     -63.1,
+     -48.2,
+     18.9
+    ],
+    "core_mm": 2.2,
+    "free_cells": 97,
+    "room_faces": [
+     "+x",
+     "-x",
+     "+y",
+     "-y",
+     "+z",
+     "-z"
+    ]
+   }
+  ],
+  "lone_posts": [],
+  "envelope_waste": 0.0,
+  "plate": {
+   "L_mm": 144.9,
+   "W_mm": 74.3,
+   "H_mm": 127.6,
+   "fits": true
+  },
+  "drawn_thin": [],
+  "drawn_walls": [],
+  "bed": {
+   "build": "+z",
+   "drawn_mm2": 0.0,
+   "room_mm2": 0.0,
+   "min_mm2": null
+  },
+  "parity": [],
+  "paths": [],
+  "path_riders": [],
+  "neighbours": [],
+  "fit_sizes": {
+   "recorded": false,
+   "declared": [],
+   "refused": []
+  },
+  "held_load": [],
+  "interface_case": [],
+  "cell_thick": [
+   {
+    "axis": "z",
+    "at": [
+     -157.0,
+     -78.4,
+     -37.3
+    ],
+    "cells_mm": 4.4,
+    "drawn_mm": 4.0,
+    "over": 0.1,
+    "reads": 0.83,
+    "area_mm2": 581.0
+   },
+   {
+    "axis": "z",
+    "at": [
+     -156.8,
+     -79.9,
+     37.5
+    ],
+    "cells_mm": 4.4,
+    "drawn_mm": 4.0,
+    "over": 0.1,
+    "reads": 0.83,
+    "area_mm2": 518.0
+   },
+   {
+    "axis": "z",
+    "at": [
+     -123.3,
+     -79.0,
+     -37.3
+    ],
+    "cells_mm": 4.4,
+    "drawn_mm": 4.0,
+    "over": 0.1,
+    "reads": 0.83,
+    "area_mm2": 552.0
+   },
+   {
+    "axis": "z",
+    "at": [
+     -123.9,
+     -79.9,
+     37.5
+    ],
+    "cells_mm": 4.4,
+    "drawn_mm": 4.0,
+    "over": 0.1,
+    "reads": 0.83,
+    "area_mm2": 518.0
+   },
+   {
+    "axis": "y",
+    "at": [
+     -155.7,
+     -46.7,
+     13.3
+    ],
+    "cells_mm": 11.0,
+    "drawn_mm": 10.4,
+    "over": 0.058,
+    "reads": 0.89,
+    "area_mm2": 474.0
+   },
+   {
+    "axis": "y",
+    "at": [
+     -124.8,
+     -46.7,
+     13.0
+    ],
+    "cells_mm": 11.0,
+    "drawn_mm": 10.4,
+    "over": 0.058,
+    "reads": 0.89,
+    "area_mm2": 465.0
+   }
+  ],
+  "cases": 14,
+  "supports": 1,
+  "fails": [
+   "cell_thick: 6 flat plates or walls are thicker in the grid than drawn, the worst 4.0 mm along z at [-157.0, -78.4, -37.3] as 4.4 mm of cells over 581 mm2: the run reads 0.83 of the print's bending stress there. Draw it a whole number of cells thick (4.4 at this h) or move the grid so its cells round down; the model is never thicker than the print. 4.0 -> 4.4 along z at [-156.8, -79.9, 37.5]; 4.0 -> 4.4 along z at [-123.3, -79.0, -37.3]; 4.0 -> 4.4 along z at [-123.9, -79.9, 37.5]; 10.4 -> 11.0 along y at [-155.7, -46.7, 13.3]; 10.4 -> 11.0 along y at [-124.8, -46.7, 13.0]"
+  ],
+  "room_full": {
+   "worst": 0.232,
+   "worst_case": "landing tilt30 az0 on XB7 [x2, limit 0.5]",
+   "worst_at": [
+    -99.1,
+    -67.0,
+    -23.6
+   ],
+   "budget_share": 0.104,
+   "thinned": 2.23,
+   "max_worst": 1.0,
+   "fin_cells": 1593,
+   "worst_in_fin": false
+  }
+ },
+ "fmm_path": "skfmm",
+ "factor": "pardiso",
+ "setup_hash": "dd13303fe113",
+ "pass_": "pass9",
+ "print_build_axis": "+z (print frame)",
+ "print_down_drone": [
+  0.0,
+  1.0,
+  0.0
+ ],
+ "R_drone_to_print": [
+  [
+   1.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   1.0
+  ],
+  [
+   0.0,
+   -1.0,
+   0.0
+  ]
+ ],
+ "total_s": 711
+}

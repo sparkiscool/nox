@@ -240,7 +240,7 @@ class Design:
     # ---------------- write
     def write(self, thrust_centre, propulsion, sensors, cage_open=None, openings=None, frame_extra=None, cg_tol=3.0):
         os.makedirs(os.path.join(self.outdir, "meshes"), exist_ok=True)
-        rows, written, keys = [], [], {}
+        rows, written, keys, taken = [], [], {}, set()
         MIR = np.diag([1.0, -1.0, 1.0, 1.0])
         for r in self.parts:
             r = dict(r)
@@ -260,6 +260,10 @@ class Design:
                         r["pose"] = MIR.tolist()
                 else:
                     fn = "meshes/" + "".join(c if c.isalnum() else "_" for c in r["name"].lower()).strip("_")[:60] + ".stl"
+                    if fn in taken:                       # two names that differ only in a sign (node KB+ / KB-, not mirrors to
+                        nm_ = r["name"].replace("+", " p").replace("-", " m")   # 0.02): the second keeps its sign, never overwrites
+                        fn = "meshes/" + "".join(c if c.isalnum() else "_" for c in nm_.lower()).strip("_")[:60] + ".stl"
+                    taken.add(fn)
                     t.export(os.path.join(self.outdir, fn))
                     r["mesh"] = os.path.abspath(os.path.join(self.outdir, fn))
                     if r.get("printed"):

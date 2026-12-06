@@ -3,89 +3,98 @@
   "test": "T7 downwash",
   "applies": true,
   "manifest": {
-   "manifest": "/home/user/nox/.claude/worktrees/agent-a48e6d52963615620/duet/overseer/overseer_duet_topo.assembly.json",
+   "manifest": "/home/user/nox/.claude/worktrees/carrier-sys/duet/overseer/overseer_duet_topo.assembly.json",
    "overlay": null,
    "overlay_note": null
   },
   "loss_pct": {
-   "value": 4.883,
+   "value": 4.973,
    "tag": "E",
    "note": "hover thrust lost to parts in the slipstream (actuator disc, Cd E)"
   },
   "hover_power_increase_pct": {
-   "value": 7.32,
+   "value": 7.46,
    "tag": "E"
   },
   "detail": {
-   "loss_pct": 4.883,
-   "loss_below_pct": 4.344,
+   "loss_pct": 4.973,
+   "loss_below_pct": 4.433,
    "loss_above_pct": 0.54,
-   "drag_mN": 1096.4,
-   "hover_T_per_prop_N": 5.6129,
-   "hover_power_increase_pct": 7.32,
-   "mass_g": 2288.63,
+   "drag_mN": 1155.0,
+   "hover_T_per_prop_N": 5.8064,
+   "hover_power_increase_pct": 7.46,
+   "mass_g": 2367.53,
    "rows": [
     {
      "item": "rod",
      "where": "below",
-     "area_mm2": 7070.1,
-     "mean_depth_mm": 59.4,
-     "v_ms": 9.58,
-     "drag_mN": 423.18,
-     "pct_hover": 1.885
-    },
-    {
-     "item": "pack carrier",
-     "where": "below",
-     "area_mm2": 2522.9,
-     "mean_depth_mm": 51.1,
-     "v_ms": 9.32,
-     "drag_mN": 171.15,
-     "pct_hover": 0.762
+     "area_mm2": 6899.5,
+     "mean_depth_mm": 59.2,
+     "v_ms": 9.73,
+     "drag_mN": 427.48,
+     "pct_hover": 1.841
     },
     {
      "item": "rod",
      "where": "above",
      "area_mm2": 6927.3,
      "mean_depth_mm": -36.3,
-     "v_ms": 4.93,
-     "drag_mN": 121.13,
+     "v_ms": 5.01,
+     "drag_mN": 125.3,
      "pct_hover": 0.54
+    },
+    {
+     "item": "node",
+     "where": "below",
+     "area_mm2": 2106.1,
+     "mean_depth_mm": 46.5,
+     "v_ms": 9.27,
+     "drag_mN": 108.69,
+     "pct_hover": 0.468
     },
     {
      "item": "core",
      "where": "below",
-     "area_mm2": 1361.9,
-     "mean_depth_mm": 23.3,
-     "v_ms": 8.02,
-     "drag_mN": 68.36,
-     "pct_hover": 0.305
+     "area_mm2": 1950.9,
+     "mean_depth_mm": 24.8,
+     "v_ms": 8.23,
+     "drag_mN": 103.12,
+     "pct_hover": 0.444
     },
     {
-     "item": "motor pod 1",
+     "item": "pack carrier",
      "where": "below",
-     "area_mm2": 638.0,
-     "mean_depth_mm": 44.4,
-     "v_ms": 9.03,
-     "drag_mN": 40.61,
-     "pct_hover": 0.181
+     "area_mm2": 808.3,
+     "mean_depth_mm": 50.9,
+     "v_ms": 9.48,
+     "drag_mN": 56.64,
+     "pct_hover": 0.244
     },
     {
      "item": "motor pod 4",
      "where": "below",
-     "area_mm2": 633.9,
-     "mean_depth_mm": 44.4,
-     "v_ms": 9.03,
-     "drag_mN": 40.36,
-     "pct_hover": 0.18
+     "area_mm2": 647.8,
+     "mean_depth_mm": 44.6,
+     "v_ms": 9.19,
+     "drag_mN": 42.72,
+     "pct_hover": 0.184
+    },
+    {
+     "item": "motor pod 1",
+     "where": "below",
+     "area_mm2": 647.4,
+     "mean_depth_mm": 44.6,
+     "v_ms": 9.19,
+     "drag_mN": 42.7,
+     "pct_hover": 0.184
     },
     {
      "item": "motor plate 3",
      "where": "below",
      "area_mm2": 591.1,
      "mean_depth_mm": 37.6,
-     "v_ms": 8.72,
-     "drag_mN": 35.09,
+     "v_ms": 8.87,
+     "drag_mN": 36.3,
      "pct_hover": 0.156
     },
     {
@@ -93,17 +102,35 @@
      "where": "below",
      "area_mm2": 591.1,
      "mean_depth_mm": 37.6,
-     "v_ms": 8.72,
-     "drag_mN": 35.09,
+     "v_ms": 8.87,
+     "drag_mN": 36.3,
      "pct_hover": 0.156
+    },
+    {
+     "item": "motor pod 3",
+     "where": "below",
+     "area_mm2": 544.7,
+     "mean_depth_mm": 41.6,
+     "v_ms": 9.06,
+     "drag_mN": 34.88,
+     "pct_hover": 0.15
+    },
+    {
+     "item": "motor pod 2",
+     "where": "below",
+     "area_mm2": 541.9,
+     "mean_depth_mm": 41.6,
+     "v_ms": 9.06,
+     "drag_mN": 34.71,
+     "pct_hover": 0.149
     },
     {
      "item": "motor plate 4",
      "where": "below",
      "area_mm2": 551.4,
      "mean_depth_mm": 37.6,
-     "v_ms": 8.72,
-     "drag_mN": 32.73,
+     "v_ms": 8.87,
+     "drag_mN": 33.86,
      "pct_hover": 0.146
     },
     {
@@ -111,93 +138,75 @@
      "where": "below",
      "area_mm2": 549.0,
      "mean_depth_mm": 37.6,
-     "v_ms": 8.72,
-     "drag_mN": 32.59,
+     "v_ms": 8.87,
+     "drag_mN": 33.71,
      "pct_hover": 0.145
-    },
-    {
-     "item": "motor pod 3",
-     "where": "below",
-     "area_mm2": 472.3,
-     "mean_depth_mm": 41.4,
-     "v_ms": 8.9,
-     "drag_mN": 29.17,
-     "pct_hover": 0.13
-    },
-    {
-     "item": "motor pod 2",
-     "where": "below",
-     "area_mm2": 472.2,
-     "mean_depth_mm": 41.4,
-     "v_ms": 8.9,
-     "drag_mN": 29.16,
-     "pct_hover": 0.13
     },
     {
      "item": "head mount",
      "where": "below",
      "area_mm2": 367.0,
      "mean_depth_mm": 48.0,
-     "v_ms": 9.19,
-     "drag_mN": 24.2,
+     "v_ms": 9.35,
+     "drag_mN": 25.03,
      "pct_hover": 0.108
     },
     {
      "item": "velcro strap fore",
      "where": "below",
-     "area_mm2": 132.8,
+     "area_mm2": 139.2,
      "mean_depth_mm": 52.5,
-     "v_ms": 9.39,
-     "drag_mN": 9.13,
-     "pct_hover": 0.041
+     "v_ms": 9.55,
+     "drag_mN": 9.9,
+     "pct_hover": 0.043
     },
     {
      "item": "velcro strap aft",
      "where": "below",
-     "area_mm2": 60.6,
+     "area_mm2": 51.0,
      "mean_depth_mm": 52.5,
-     "v_ms": 9.39,
-     "drag_mN": 4.17,
-     "pct_hover": 0.019
+     "v_ms": 9.55,
+     "drag_mN": 3.63,
+     "pct_hover": 0.016
     },
     {
      "item": "node",
-     "where": "below",
-     "area_mm2": 3.1,
-     "mean_depth_mm": 119.5,
-     "v_ms": 11.45,
-     "drag_mN": 0.24,
-     "pct_hover": 0.001
+     "where": "above",
+     "area_mm2": 0.5,
+     "mean_depth_mm": -37.9,
+     "v_ms": 4.93,
+     "drag_mN": 0.01,
+     "pct_hover": 0.0
     }
    ],
    "per_prop": [
     {
      "prop": 1,
-     "drag_mN": 296.1,
-     "loss_pct": 5.275,
-     "v_h": 6.794
+     "drag_mN": 306.8,
+     "loss_pct": 5.284,
+     "v_h": 6.91
     },
     {
      "prop": 2,
-     "drag_mN": 251.7,
-     "loss_pct": 4.484,
-     "v_h": 6.794
+     "drag_mN": 270.2,
+     "loss_pct": 4.653,
+     "v_h": 6.91
     },
     {
      "prop": 3,
-     "drag_mN": 252.2,
-     "loss_pct": 4.493,
-     "v_h": 6.794
+     "drag_mN": 270.6,
+     "loss_pct": 4.66,
+     "v_h": 6.91
     },
     {
      "prop": 4,
-     "drag_mN": 296.4,
-     "loss_pct": 5.281,
-     "v_h": 6.794
+     "drag_mN": 307.4,
+     "loss_pct": 5.295,
+     "v_h": 6.91
     }
    ]
   },
-  "items": 176,
+  "items": 190,
   "rods": "frame",
   "props": [
    {
@@ -257,6 +266,6 @@
     "hub_r_mm": 13.85
    }
   ],
-  "seconds": 6.4
+  "seconds": 5.8
  }
 }

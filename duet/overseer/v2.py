@@ -20,6 +20,7 @@ read only) built on row 27, with the electronics on Spark's mounts (duet/oversee
 Every number is C (drawn), E (estimate) or M (measured) as tagged; the frame model's are F.
 """
 import math
+import os
 import numpy as np
 
 from duet.lib import geom as G
@@ -710,11 +711,35 @@ NOSE_ADD = (("NA", "T0", "rod3d", "cage"), ("NA", "T7", "rod3d", "cage"), ("NA",
 # its ties up to RB; KR's own print and four rods gone. Alternative: KR as built (v2p), the T3 and landing numbers within 1 cm
 KR_DROP = ("KR+-RB", "KR--RB", "KL+-KR+", "KL--KR-", "CMB-KR+", "CMB-KR-")
 KR_ADD = (("CMB", "KL+", "tube64", "tie"), ("CMB", "KL-", "tube64", "tie"))
+# the carrier's system pass (DEFAULT, 5 Dec; pass5, pass6 and pass8 failed, the last 50 to 126 x its limit): the carrier was a frame
+# member, B3's and CMB's ties ran into it and its core ties out (frame model, F: 767 N into it from the cage and 7.6 N m at its sockets,
+# against 361 N of its own load). KB comes off the carrier as its own printed lug node (KB_SEP), each on B3-KB, CMB-KB (moved from KL)
+# and two 6 x 4 into the core's outer rear corners (KB-CA1 / CA2 up, KB-CKD down), 27 deep at the lug, 22 at the core (KB_SOCK,
+# tube64c: 27 there stood the core out to 208.9, over the A1 mini's 180; 22 holds the lug's 9.1 N m at 47 % of its 19.4, x2
+# landings, F). The carrier's ties regrouped so no two cross and no two sockets at a core hub stand within 25 deg (KL-CA beside
+# KB-CA: 9 deg, both sockets 59 out; KL-CKT beside KF-CKT: 18 deg, the core's boss into the carrier, 111 mm3): KL up to CKT
+# (inboard of KB-CA), KF's top ties to the core's top centre CTR (CARRIER_KB). The carrier keeps 8 core ties and only holds the pack
+# (F: 280 N, 0.18 N m). Frame (F): landing worst 41.6 cm, the hits as before; L2 97.7 Hz with the pack held (413 with the core held,
+# 103.9 before: the carrier no longer stiffens the rear cage). Alternatives (duet/overseer/NOTES.md, round 9, carrier): the rear
+# cage tied to the core on its own (C1c, C1f: its nodes to 53 N m), tubes from B3 and CMB straight to the core past the carrier (C9:
+# 2.7 mm off the pack's rear top edge, through the rear stop), compliant ties (C2: 865 N), KL to CTR (7.7 mm off KF-CKT, axes)
+CARRIER_KB = (("KL+", "CKT+", "tube64t", "tie"), ("KL-", "CKT-", "tube64t", "tie"),
+              ("KF+", "CTR", "tube64t", "tie"), ("KF-", "CTR", "tube64t", "tie"))
+CARRIER_KB_DROP = ("KF+-CKT+", "KF--CKT-")
+KB_SOCK = {"CA1:KB+": "tube64c", "CA2:KB-": "tube64c", "CKD+:KB+": "tube64c", "CKD-:KB-": "tube64c"}
+KB_ADD = (("CMB", "KB+", "tube64", "tie"), ("CMB", "KB-", "tube64", "tie"),
+          ("KB+", "CA1", "tube64k", "tie"), ("KB-", "CA2", "tube64k", "tie"),
+          ("KB+", "CKD+", "tube64k", "tie"), ("KB-", "CKD-", "tube64k", "tie"))
 # the corner hit on XB7 and the one-foot cases (DEFAULT, 4 Dec, scratch var_land k1 .. k7 on the vC frame, landing.py's model): the
 # side cameras' middle rods to 3 mm with the landing path's 22.5 sockets (with 6 x 4 and 18: 38.0 cm, 4.2 g more), the front top
 # ring's T0-T1 / T6-T7 sockets 9 to 13.5 (their moment at T7 limited the corner at 21.1), the front arms' chords to the core's floor
 # (P0-CQF+, P3-CQF-) 13.5 to 22.5 (their pull-out next). Worst 18.6 -> 39.6 cm with NA-B7
-LAND_SEC = {"CML-B1": "rod3", "CMR-B5": "rod3", "T0-T1": "rod3dL", "T6-T7": "rod3dL", "P0-CQF+": "rod3", "P3-CQF-": "rod3"}
+# the front pods' lower arm (P0-CQF+, P3-CQF-) a 6 x 4 tube (DEFAULT, 5 Dec, the motor pod vibration study, duet/overseer/NOTES.md
+# "Front arm tube"; duet/overseer/pod_vib.py): pods 1 and 4's first mode with the rotor (F) leaves the hover blade-pass band (205 to
+# 250 Hz, E), 224 to about 259; 6.2 sockets at P0 / P3 and the core's CQF+- (tube64t: on the landing path 18 deep, wall 3.0).
+# Alternative: the 3 x 1.5 rod in 22.5 sockets as before, DUET_FRONT_CHORD=rod3 (the build and every tool that imports this)
+FRONT_CHORD = os.environ.get("DUET_FRONT_CHORD", "tube64t")
+LAND_SEC = {"CML-B1": "rod3", "CMR-B5": "rod3", "T0-T1": "rod3dL", "T6-T7": "rod3dL", "P0-CQF+": FRONT_CHORD, "P3-CQF-": FRONT_CHORD}
 # B7's rim sockets 30 deep (DEFAULT, 5 Dec, the requirement's 30 cm landing, duet/tools/landing30.py on the bare build): the
 # front foot's worst is the pull-out of B7-B0 / B6-B7 at B7 (tilt 15, az 135): u 1.636 printed as drawn, 1.001 printed x down
 # (duet/overseer/topo/rq_full26_b7x/landing30_B7.json). Pull-out capacity goes as the socket's depth (pi d L tau, frame.py), so
@@ -763,19 +788,21 @@ ROW29 = dict(
     # the build reads CG x +2.59 (C; the carrier and band move with the pack), 2.83 mm with the picks (E). Alternative: the
     # electronics 10 aft in the core (0.43 mm)
     XP=-112.45,
-    ADD=NOSE_SPLIT_ADD + HEAD_ADD + CARRIER_ADD + KR_ADD, **CARRIER_V2,
-    DROP=HEAD_DROP + KR_DROP, KR_DX=KR_DX_V2, KR_SEP=True, KL_DX=KL_DX_V2,
+    ADD=NOSE_SPLIT_ADD + HEAD_ADD + CARRIER_KB + KB_ADD, **CARRIER_V2,
+    DROP=HEAD_DROP + KR_DROP + CARRIER_KB_DROP, KR_DX=KR_DX_V2, KR_SEP=True, KL_DX=KL_DX_V2, KB_SEP=True,
     MSEC={"HL+-B7": "tube64t", "HL--B7": "tube64t", "HL+-B0": "tube64t", "HL--B6": "tube64t",
           "CML-B0": "rod3d", "CMR-B6": "rod3d", "CML-B2": "rod3d", "CMR-B4": "rod3d", **LAND_SEC, **RIM_SEC,
           # T7-T0 (the 428 mm front top rod) 22.5 deep at both ends, wall 3 (5 Dec, GitHub run 47519624293, Bx.cf.L_T7_T0): T0's
           # handling 1.011 -> 0.710 grown (x 1.3 picked, 6.86 g); the drone +7.9 g (M) over the PCTG-CF frame, landing v1 39.5 cm,
           # NA's hit 1.034, the L2's field 6.93 %
           "T7-T0": "rod3L", "T0-T7": "rod3L"},
-    CARBON=dict(rod3x=dict(od=3.0, id_=1.5, strength_MPa=1000.0, depth_mm=20.0, wall=2.0)),   # RIM_SEC's rod (20 x 1.5 = 30 deep)
+    CARBON=dict(rod3x=dict(od=3.0, id_=1.5, strength_MPa=1000.0, depth_mm=20.0, wall=2.0),   # RIM_SEC's rod (20 x 1.5 = 30 deep)
+                tube64k=dict(od=6.0, id_=4.0, strength_MPa=600.0, depth_mm=27.0, wall=3.0),    # KB_ADD's lug ties (27 deep at the lug)
+                tube64c=dict(od=6.0, id_=4.0, strength_MPa=600.0, depth_mm=22.0, wall=3.0)),   # their core ends (KB_SOCK, 22 deep)
     # S0 / S6's own sockets to NA and B0 / B6 22.5 deep, wall 3 (5 Dec, GitHub run 47509601071, nose_layout Bx.s0e): S0's handling
     # 1.18 -> 0.85 (NA-S0's middle), the only S0 fix that passed (15 deep 1.70, full collars 1.16); NA and B0 keep their sockets;
     # +3.5 g (M), the L2's field 6.78 -> 6.93 % blocked
-    SOCK_AT={"S0:NA": "rod3L", "S0:B0": "rod3L", "S6:NA": "rod3L", "S6:B6": "rod3L"},
+    SOCK_AT={"S0:NA": "rod3L", "S0:B0": "rod3L", "S6:NA": "rod3L", "S6:B6": "rod3L", **KB_SOCK},
     # the nodes that failed handling at a long rod's middle, and their twins, in PCTG-CF (5 Dec, GitHub run 47514961577, nose_layout
     # Bx.cf): the arm path's material, 1.64 x PCTG's in-layer and 1.81 x its across-layer strength (E); B1 then passes as drawn, T3
     # grown x 1.0; T0 1.011, T2 2.12, RB (2.0 wall) and RC 2.09 still fail (nodes5). The drone +4.8 g (M), landing v1 37.0 -> 39.6 cm,
