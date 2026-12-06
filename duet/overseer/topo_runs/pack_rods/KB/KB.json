@@ -1,0 +1,430 @@
+{
+ "label": "KB",
+ "s": 10.5,
+ "landing_worst_cm": 36.1,
+ "landing_worst": "landing tilt15 az135 on XB2",
+ "landing_worst_fail": "moment_i: HL+-B0",
+ "landings_under_30": 0,
+ "landing_g_max": 58.2,
+ "hits": {
+  "hit wall +x on NA-XB0-XB7": {
+   "v_first_fail": 1.389,
+   "first_fail": "moment_i: NA-S6",
+   "g": 15.4
+  },
+  "hit wall -x on XB3-T3-RB-T4": {
+   "v_first_fail": 2.105,
+   "first_fail": "moment_i: CMB-RB",
+   "g": 28.8
+  },
+  "hit wall +y on T1-T2-XB1": {
+   "v_first_fail": 2.247,
+   "first_fail": "moment_j: T0-T1",
+   "g": 19.0
+  },
+  "hit wall -y on T6-T5-XB5": {
+   "v_first_fail": 2.247,
+   "first_fail": "moment_i: T6-T7",
+   "g": 19.0
+  }
+ },
+ "sensors_hz": {
+  "FC": 533.7,
+  "L2 (head)": 13.8,
+  "camera left": 205.7,
+  "camera right": 205.7,
+  "camera rear": 1819.7
+ },
+ "mass_g": 2561.3,
+ "cg_pack_in_mm": 2.53,
+ "cg_pack_out_mm": 33.46,
+ "cg_in": [
+  2.52,
+  0.23,
+  -59.62
+ ],
+ "cg_out": [
+  33.46,
+  0.29,
+  -48.83
+ ],
+ "peaks": {
+  "rod+ CKB+-S1+ @CKB+": {
+   "N": 570.5,
+   "Nm": 2.61,
+   "case": "landing tilt30 az270 on XB5"
+  },
+  "rod+ CKB+-S1+ @S1+": {
+   "N": 570.5,
+   "Nm": 4.54,
+   "case": "landing tilt30 az180 on XB3"
+  },
+  "rod+ S1+-S2+ @S1+": {
+   "N": 630.1,
+   "Nm": 0.95,
+   "case": "landing tilt30 az180 on XB3"
+  },
+  "rod+ S1+-S2+ @S2+": {
+   "N": 630.1,
+   "Nm": 0.82,
+   "case": "landing tilt30 az0 on XB7"
+  },
+  "rod+ S2+-RS+ @S2+": {
+   "N": 335.2,
+   "Nm": 4.05,
+   "case": "landing tilt30 az315 on XB6"
+  },
+  "rod+ S2+-RS+ @RS+": {
+   "N": 335.2,
+   "Nm": 3.97,
+   "case": "landing tilt15 az270 on XB5"
+  },
+  "rod- CKB--S1- @CKB-": {
+   "N": 568.1,
+   "Nm": 2.63,
+   "case": "landing tilt30 az90 on XB1"
+  },
+  "rod- CKB--S1- @S1-": {
+   "N": 568.1,
+   "Nm": 4.55,
+   "case": "landing tilt30 az180 on XB3"
+  },
+  "rod- S1--S2- @S1-": {
+   "N": 628.9,
+   "Nm": 0.95,
+   "case": "landing tilt30 az180 on XB3"
+  },
+  "rod- S1--S2- @S2-": {
+   "N": 628.9,
+   "Nm": 0.83,
+   "case": "landing tilt15 az270 on XB5"
+  },
+  "rod- S2--RS- @S2-": {
+   "N": 333.1,
+   "Nm": 4.05,
+   "case": "landing tilt30 az45 on XB0"
+  },
+  "rod- S2--RS- @RS-": {
+   "N": 333.1,
+   "Nm": 3.97,
+   "case": "landing tilt15 az90 on XB1"
+  },
+  "RS+-KB+ @RS+": {
+   "N": 479.4,
+   "Nm": 4.15,
+   "case": "landing tilt30 az0 on XB7"
+  },
+  "RS+-KB+ @KB+": {
+   "N": 479.4,
+   "Nm": 9.65,
+   "case": "landing flat on XB3-XB6-XB0-XB1-XB5-XB7-XB4-XB2"
+  },
+  "RS--KB- @RS-": {
+   "N": 478.4,
+   "Nm": 4.13,
+   "case": "landing tilt30 az0 on XB7"
+  },
+  "RS--KB- @KB-": {
+   "N": 478.4,
+   "Nm": 9.65,
+   "case": "landing flat on XB3-XB6-XB0-XB1-XB5-XB7-XB4-XB2"
+  }
+ },
+ "hold_max": {
+  "strap_front_N": 297.4,
+  "strap_rear_N": 294.2,
+  "saddles_front_N": 17.3,
+  "saddles_rear_N": 32.4,
+  "front_stop_N": 268.8,
+  "rear_stop_N": 271.7,
+  "claws_side_N": 73.8,
+  "cheeks_side_N": 70.2
+ },
+ "hold_case": {
+  "strap_front_N": "landing tilt30 az180 on XB3",
+  "strap_rear_N": "landing tilt30 az0 on XB7",
+  "saddles_front_N": "hit wall +x on NA-XB0-XB7",
+  "saddles_rear_N": "hit wall -x on XB3-T3-RB-T4",
+  "front_stop_N": "landing tilt30 az0 on XB7",
+  "rear_stop_N": "landing tilt30 az180 on XB3",
+  "claws_side_N": "landing tilt30 az90 on XB1",
+  "cheeks_side_N": "landing tilt30 az90 on XB1"
+ },
+ "hold": [
+  {
+   "name": "landing flat on XB3-XB6-XB0-XB1-XB5-XB7-XB4-XB2",
+   "g": 58.2,
+   "fac": 2.0,
+   "strap_front_N": 285.8,
+   "strap_rear_N": 285.8,
+   "saddles_front_N": 0.0,
+   "saddles_rear_N": 0.0,
+   "front_stop_N": 0.0,
+   "rear_stop_N": -0.0,
+   "claws_side_N": 0.0,
+   "cheeks_side_N": 0.0
+  },
+  {
+   "name": "landing tilt15 az0 on XB7",
+   "g": 45.3,
+   "fac": 2.0,
+   "strap_front_N": 188.5,
+   "strap_rear_N": 241.1,
+   "saddles_front_N": 0.0,
+   "saddles_rear_N": 0.0,
+   "front_stop_N": 115.1,
+   "rear_stop_N": 0.0,
+   "claws_side_N": 0.0,
+   "cheeks_side_N": 0.0
+  },
+  {
+   "name": "landing tilt15 az45 on XB0",
+   "g": 37.4,
+   "fac": 2.0,
+   "strap_front_N": 162.0,
+   "strap_rear_N": 192.7,
+   "saddles_front_N": 0.0,
+   "saddles_rear_N": 0.0,
+   "front_stop_N": 67.2,
+   "rear_stop_N": 0.0,
+   "claws_side_N": 34.4,
+   "cheeks_side_N": 32.8
+  },
+  {
+   "name": "landing tilt15 az90 on XB1",
+   "g": 28.1,
+   "fac": 2.0,
+   "strap_front_N": 133.2,
+   "strap_rear_N": 133.2,
+   "saddles_front_N": 0.0,
+   "saddles_rear_N": 0.0,
+   "front_stop_N": 0.0,
+   "rear_stop_N": 0.0,
+   "claws_side_N": 36.6,
+   "cheeks_side_N": 34.8
+  },
+  {
+   "name": "landing tilt15 az135 on XB2",
+   "g": 20.8,
+   "fac": 2.0,
+   "strap_front_N": 107.2,
+   "strap_rear_N": 90.1,
+   "saddles_front_N": 0.0,
+   "saddles_rear_N": 0.0,
+   "front_stop_N": 0.0,
+   "rear_stop_N": 37.4,
+   "claws_side_N": 19.2,
+   "cheeks_side_N": 18.2
+  },
+  {
+   "name": "landing tilt15 az180 on XB3",
+   "g": 42.8,
+   "fac": 2.0,
+   "strap_front_N": 228.3,
+   "strap_rear_N": 178.5,
+   "saddles_front_N": 0.0,
+   "saddles_rear_N": 0.0,
+   "front_stop_N": 0.0,
+   "rear_stop_N": 109.0,
+   "claws_side_N": 0.0,
+   "cheeks_side_N": 0.0
+  },
+  {
+   "name": "landing tilt15 az225 on XB4",
+   "g": 29.3,
+   "fac": 2.0,
+   "strap_front_N": 150.9,
+   "strap_rear_N": 126.8,
+   "saddles_front_N": 0.0,
+   "saddles_rear_N": 0.0,
+   "front_stop_N": 0.0,
+   "rear_stop_N": 52.6,
+   "claws_side_N": 27.0,
+   "cheeks_side_N": 25.7
+  },
+  {
+   "name": "landing tilt15 az270 on XB5",
+   "g": 28.0,
+   "fac": 2.0,
+   "strap_front_N": 133.0,
+   "strap_rear_N": 133.0,
+   "saddles_front_N": 0.0,
+   "saddles_rear_N": 0.0,
+   "front_stop_N": 0.0,
+   "rear_stop_N": 0.0,
+   "claws_side_N": 36.5,
+   "cheeks_side_N": 34.7
+  },
+  {
+   "name": "landing tilt15 az315 on XB6",
+   "g": 37.4,
+   "fac": 2.0,
+   "strap_front_N": 162.0,
+   "strap_rear_N": 192.7,
+   "saddles_front_N": 0.0,
+   "saddles_rear_N": 0.0,
+   "front_stop_N": 67.2,
+   "rear_stop_N": 0.0,
+   "claws_side_N": 34.4,
+   "cheeks_side_N": 32.8
+  },
+  {
+   "name": "landing tilt30 az0 on XB7",
+   "g": 54.7,
+   "fac": 2.0,
+   "strap_front_N": 171.4,
+   "strap_rear_N": 294.2,
+   "saddles_front_N": 0.0,
+   "saddles_rear_N": 0.0,
+   "front_stop_N": 268.8,
+   "rear_stop_N": 0.0,
+   "claws_side_N": 0.0,
+   "cheeks_side_N": 0.0
+  },
+  {
+   "name": "landing tilt30 az45 on XB0",
+   "g": 36.2,
+   "fac": 2.0,
+   "strap_front_N": 125.3,
+   "strap_rear_N": 182.7,
+   "saddles_front_N": 0.0,
+   "saddles_rear_N": 0.0,
+   "front_stop_N": 125.7,
+   "rear_stop_N": 0.0,
+   "claws_side_N": 64.4,
+   "cheeks_side_N": 61.3
+  },
+  {
+   "name": "landing tilt30 az90 on XB1",
+   "g": 29.3,
+   "fac": 2.0,
+   "strap_front_N": 124.7,
+   "strap_rear_N": 124.7,
+   "saddles_front_N": 0.0,
+   "saddles_rear_N": 0.0,
+   "front_stop_N": 0.0,
+   "rear_stop_N": 0.0,
+   "claws_side_N": 73.8,
+   "cheeks_side_N": 70.2
+  },
+  {
+   "name": "landing tilt30 az135 on XB2",
+   "g": 2.9,
+   "fac": 2.0,
+   "strap_front_N": 14.4,
+   "strap_rear_N": 9.9,
+   "saddles_front_N": 0.0,
+   "saddles_rear_N": 0.0,
+   "front_stop_N": 0.0,
+   "rear_stop_N": 9.9,
+   "claws_side_N": 5.1,
+   "cheeks_side_N": 4.8
+  },
+  {
+   "name": "landing tilt30 az180 on XB3",
+   "g": 55.3,
+   "fac": 2.0,
+   "strap_front_N": 297.4,
+   "strap_rear_N": 173.2,
+   "saddles_front_N": 0.0,
+   "saddles_rear_N": 0.0,
+   "front_stop_N": 0.0,
+   "rear_stop_N": 271.7,
+   "claws_side_N": 0.0,
+   "cheeks_side_N": 0.0
+  },
+  {
+   "name": "landing tilt30 az225 on XB4",
+   "g": 2.8,
+   "fac": 2.0,
+   "strap_front_N": 14.4,
+   "strap_rear_N": 9.9,
+   "saddles_front_N": 0.0,
+   "saddles_rear_N": 0.0,
+   "front_stop_N": 0.0,
+   "rear_stop_N": 9.9,
+   "claws_side_N": 5.1,
+   "cheeks_side_N": 4.8
+  },
+  {
+   "name": "landing tilt30 az270 on XB5",
+   "g": 29.2,
+   "fac": 2.0,
+   "strap_front_N": 124.5,
+   "strap_rear_N": 124.5,
+   "saddles_front_N": 0.0,
+   "saddles_rear_N": 0.0,
+   "front_stop_N": 0.0,
+   "rear_stop_N": 0.0,
+   "claws_side_N": 73.6,
+   "cheeks_side_N": 70.1
+  },
+  {
+   "name": "landing tilt30 az315 on XB6",
+   "g": 36.2,
+   "fac": 2.0,
+   "strap_front_N": 125.3,
+   "strap_rear_N": 182.8,
+   "saddles_front_N": 0.0,
+   "saddles_rear_N": 0.0,
+   "front_stop_N": 125.8,
+   "rear_stop_N": 0.0,
+   "claws_side_N": 64.4,
+   "cheeks_side_N": 61.3
+  },
+  {
+   "name": "hit wall +x on NA-XB0-XB7",
+   "g": 15.4,
+   "fac": 1.0,
+   "strap_front_N": 0.0,
+   "strap_rear_N": 17.3,
+   "saddles_front_N": 17.3,
+   "saddles_rear_N": 0.0,
+   "front_stop_N": 75.6,
+   "rear_stop_N": 0.0,
+   "claws_side_N": 0.0,
+   "cheeks_side_N": 0.0
+  },
+  {
+   "name": "hit wall -x on XB3-T3-RB-T4",
+   "g": 28.8,
+   "fac": 1.0,
+   "strap_front_N": 32.4,
+   "strap_rear_N": 0.0,
+   "saddles_front_N": 0.0,
+   "saddles_rear_N": 32.4,
+   "front_stop_N": 0.0,
+   "rear_stop_N": 141.6,
+   "claws_side_N": 0.0,
+   "cheeks_side_N": 0.0
+  },
+  {
+   "name": "hit wall +y on T1-T2-XB1",
+   "g": 19.0,
+   "fac": 1.0,
+   "strap_front_N": -0.0,
+   "strap_rear_N": 0.0,
+   "saddles_front_N": 0.0,
+   "saddles_rear_N": -0.0,
+   "front_stop_N": 0.0,
+   "rear_stop_N": -0.0,
+   "claws_side_N": 47.9,
+   "cheeks_side_N": 45.6
+  },
+  {
+   "name": "hit wall -y on T6-T5-XB5",
+   "g": 19.0,
+   "fac": 1.0,
+   "strap_front_N": -0.0,
+   "strap_rear_N": 0.0,
+   "saddles_front_N": 0.0,
+   "saddles_rear_N": -0.0,
+   "front_stop_N": 0.0,
+   "rear_stop_N": -0.0,
+   "claws_side_N": 47.9,
+   "cheeks_side_N": 45.6
+  }
+ ],
+ "xp": -124.71,
+ "doc": "KB lugs kept; the rear stop tied out to them (RS-KB, 6 x 4)"
+}
