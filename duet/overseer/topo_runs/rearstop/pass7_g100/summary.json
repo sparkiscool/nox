@@ -1,0 +1,60 @@
+{
+ "part": "rearstop",
+ "name": "pack rear stop",
+ "pas": "pass7",
+ "tag": "g100",
+ "gen_scale": 1.0,
+ "smoke": false,
+ "h": 1.0,
+ "backend": "direct",
+ "caps": {
+  "min_stage": 6,
+  "max_stage": 15,
+  "hold_stage": 20
+ },
+ "time_limit_s": 9000.0,
+ "gen_cm3": 7.03,
+ "setup_hash": "605e94747e5e",
+ "fmm_path": "skfmm",
+ "factor": "pardiso",
+ "print_down_drone": [
+  0.0,
+  1.0,
+  0.0
+ ],
+ "status": null,
+ "fail": null,
+ "engine_solid_ok": true,
+ "mass_drawn_g": 9.22,
+ "mass_engine_g": 9.39,
+ "worst_topo": 0.882,
+ "worst_topo_case": "landing tilt30 az180 on XB3 [x2, limit 0.5]",
+ "worst_drawn": 2.883,
+ "worst_drawn_case": "landing tilt30 az180 on XB3 [x2, limit 0.5]",
+ "total_s": 692,
+ "peak_gb": 1.919692,
+ "peak_rss_gb": 1.07,
+ "iterations": 0,
+ "layout_stop": "max_stage",
+ "layout_s": 638,
+ "hurried": false,
+ "gate": {
+  "gate": {
+   "ok": true,
+   "line": "/home/runner/work/nox/nox/duet/overseer/topo_runs/rearstop/pass7_g100/rearstop.stl PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [5305.8], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 0, 'ok': True}"
+  },
+  "wall2": {
+   "ok": true,
+   "line": "/home/runner/work/nox/nox/duet/overseer/topo_runs/rearstop/pass7_g100/rearstop.stl PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [4979.3], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 0, 'ok': True}"
+  }
+ },
+ "print_extent_mm": [
+  25.5,
+  26.2,
+  47.6
+ ],
+ "mass_topo_g": 9.23,
+ "accepted": true,
+ "max_worst": 1.0,
+ "rule": "requirement: worst <= 1.0 on the x 1 / limit loads (the fine-grid rate, topo_rate.py, is the final word)"
+}
