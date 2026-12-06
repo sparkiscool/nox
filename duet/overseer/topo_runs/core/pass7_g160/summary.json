@@ -1,0 +1,60 @@
+{
+ "part": "core",
+ "name": "core",
+ "pas": "pass7",
+ "tag": "g160",
+ "gen_scale": 1.6,
+ "smoke": false,
+ "h": 2.3,
+ "backend": "direct",
+ "caps": {
+  "min_stage": 10,
+  "max_stage": 25,
+  "hold_stage": 25
+ },
+ "time_limit_s": 8000.0,
+ "gen_cm3": 102.45,
+ "setup_hash": "a9cca3ff009c",
+ "fmm_path": "skfmm",
+ "factor": "pardiso",
+ "print_down_drone": [
+  0.0,
+  0.0,
+  -1.0
+ ],
+ "status": null,
+ "fail": null,
+ "engine_solid_ok": true,
+ "mass_drawn_g": 154.33,
+ "mass_engine_g": 204.36,
+ "worst_topo": 2.127,
+ "worst_topo_case": "landing tilt15 az90 on XB1 [x2, limit 0.5]",
+ "worst_drawn": 15.297,
+ "worst_drawn_case": "landing tilt30 az225 on XB4 [x2, limit 0.5]",
+ "total_s": 2586,
+ "peak_gb": 4.607336,
+ "peak_rss_gb": 7.35,
+ "iterations": 0,
+ "layout_stop": "grey",
+ "layout_s": 1121,
+ "hurried": false,
+ "gate": {
+  "gate": {
+   "ok": true,
+   "line": "/home/runner/work/nox/nox/duet/overseer/topo_runs/core/pass7_g160/core.stl PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [116349.5], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 5, 'ok': True}"
+  },
+  "wall2": {
+   "ok": false,
+   "line": "/home/runner/work/nox/nox/duet/overseer/topo_runs/core/pass7_g160/core.stl FAIL {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [107763.4], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [{'kind': 'wall', 'thick_mm': 1.12, 'core_mm3': 5.91, 'at': [-40.3, 22.1, -35.3], 'span': [2.4, 0.9, 0.3]}], 'acute_edges': 12, 'ok': False}"
+  }
+ },
+ "print_extent_mm": [
+  165.2,
+  128.1,
+  85.4
+ ],
+ "mass_topo_g": 201.04,
+ "accepted": false,
+ "max_worst": 1.0,
+ "rule": "requirement: worst <= 1.0 on the x 1 / limit loads (the fine-grid rate, topo_rate.py, is the final word)"
+}
