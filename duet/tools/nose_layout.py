@@ -70,13 +70,8 @@ def _fix(R, tok):
             if TWIN.get(nd):
                 pdw[f"node {TWIN[nd]}"] = (dn[0], -dn[1], dn[2])
         R["PRINT_DOWN"] = dict(R.get("PRINT_DOWN", {}), **pdw)
-    elif tok == "cf":                               # the failing nodes (and twins) in PCTG-CF
-        mats = {}
-        for nd in FAILING:
-            mats[nd] = "pctg_cf"
-            if TWIN.get(nd):
-                mats[TWIN[nd]] = "pctg_cf"
-        R["NODE_MAT"] = dict(R.get("NODE_MAT", {}), **mats)
+    elif tok == "cf" or tok.startswith("cf_"):      # dropped (Spark 6 Dec: every node PCTG; RANKI CF at 44 gives no strength)
+        raise SystemExit(f"layout token {tok}: every node is PCTG now (Spark 6 Dec, commit e03db8d6c); the cf tokens are gone")
     elif tok.startswith("L_") and tok.count("_") == 2:   # that rod and its mirror 22.5 deep at both ends, wall 3 (rod3L)
         a, b = tok.split("_")[1:]
         ma, mb = TWIN.get(a, a), TWIN.get(b, b)
@@ -97,9 +92,6 @@ def _fix(R, tok):
         if TWIN.get(nd, nd) != nd or TWIN.get(ot, ot) != ot:
             keys[f"{TWIN.get(nd, nd)}:{TWIN.get(ot, ot)}"] = sec
         R["SOCK_AT"] = dict(R.get("SOCK_AT", {}), **keys)
-    elif tok.startswith("cf_") and tok.count("_") == 1:  # one node (and its twin) in PCTG-CF (nodes12: NA, S0 / S6)
-        nd = tok[3:]
-        R["NODE_MAT"] = dict(R.get("NODE_MAT", {}), **{nd: "pctg_cf"}, **({TWIN[nd]: "pctg_cf"} if TWIN.get(nd) else {}))
     elif tok.startswith("U_") and tok.count("_") == 2:   # that rod and its mirror a 6 x 4 tube (tube64t; nodes5, RC's spokes)
         a, b = tok.split("_")[1:]
         ma, mb = TWIN.get(a, a), TWIN.get(b, b)

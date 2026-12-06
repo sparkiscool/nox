@@ -1,0 +1,124 @@
+{
+ "runs": [
+  {
+   "name": "RC-full26-Bx-a400h100p14-vm",
+   "minutes": 335,
+   "out": "duet/overseer/topo_runs/RC/rq_full26_Bx_a400h100p14",
+   "cmd": "NOX_STRENGTH_MEASURE=vm:1.54 NOX_STRENGTH_ELEMENT=im python3 duet/gh_runs/node_job.py --minutes 335 --all-cases --h-abs 1.0 --part RC --pass rq_full26_Bx --scale 4.0 --layout Bx --sfx p14"
+  },
+  {
+   "name": "RC-full26-Bx-a900h100p14-vm",
+   "minutes": 335,
+   "out": "duet/overseer/topo_runs/RC/rq_full26_Bx_a900h100p14",
+   "cmd": "NOX_STRENGTH_MEASURE=vm:1.54 NOX_STRENGTH_ELEMENT=im python3 duet/gh_runs/node_job.py --minutes 335 --all-cases --h-abs 1.0 --part RC --pass rq_full26_Bx --scale 9.0 --layout Bx --sfx p14"
+  },
+  {
+   "name": "RC-full26-Bx.p_RC_xn-a400h100p14-vm",
+   "minutes": 335,
+   "out": "duet/overseer/topo_runs/RC/rq_full26_Bx.p_RC_xn_a400h100p14",
+   "cmd": "NOX_STRENGTH_MEASURE=vm:1.54 NOX_STRENGTH_ELEMENT=im python3 duet/gh_runs/node_job.py --minutes 335 --all-cases --h-abs 1.0 --part RC --pass rq_full26_Bx.p_RC_xn --scale 4.0 --layout Bx.p_RC_xn --sfx p14"
+  },
+  {
+   "name": "RC-full26-Bx.p_RC_xn-a900h100p14-vm",
+   "minutes": 335,
+   "out": "duet/overseer/topo_runs/RC/rq_full26_Bx.p_RC_xn_a900h100p14",
+   "cmd": "NOX_STRENGTH_MEASURE=vm:1.54 NOX_STRENGTH_ELEMENT=im python3 duet/gh_runs/node_job.py --minutes 335 --all-cases --h-abs 1.0 --part RC --pass rq_full26_Bx.p_RC_xn --scale 9.0 --layout Bx.p_RC_xn --sfx p14"
+  },
+  {
+   "name": "RC-full26-Bx.p_RC_xn-a400h100fdp14-vm",
+   "minutes": 335,
+   "out": "duet/overseer/topo_runs/RC/rq_full26_Bx.p_RC_xn_a400h100fdp14",
+   "cmd": "NOX_STRENGTH_MEASURE=vm:1.54 NOX_STRENGTH_ELEMENT=im python3 duet/gh_runs/node_job.py --minutes 335 --all-cases --h-abs 1.0 --part RC --pass rq_full26_Bx.p_RC_xn --scale 4.0 --layout Bx.p_RC_xn --set finish=drawn --sfx p14"
+  },
+  {
+   "name": "RC-full26-Bx.e_RC.p_RC_xn-a400h100p14-vm",
+   "minutes": 335,
+   "out": "duet/overseer/topo_runs/RC/rq_full26_Bx.e_RC.p_RC_xn_a400h100p14",
+   "cmd": "NOX_STRENGTH_MEASURE=vm:1.54 NOX_STRENGTH_ELEMENT=im python3 duet/gh_runs/node_job.py --minutes 335 --all-cases --h-abs 1.0 --part RC --pass rq_full26_Bx.e_RC.p_RC_xn --scale 4.0 --layout Bx.e_RC.p_RC_xn --sfx p14"
+  },
+  {
+   "name": "RC-full26-Bx.e_RC-a900h100p14-vm",
+   "minutes": 335,
+   "out": "duet/overseer/topo_runs/RC/rq_full26_Bx.e_RC_a900h100p14",
+   "cmd": "NOX_STRENGTH_MEASURE=vm:1.54 NOX_STRENGTH_ELEMENT=im python3 duet/gh_runs/node_job.py --minutes 335 --all-cases --h-abs 1.0 --part RC --pass rq_full26_Bx.e_RC --scale 9.0 --layout Bx.e_RC --sfx p14"
+  },
+  {
+   "name": "B1-full26-Bx-a400h100p14-vm",
+   "minutes": 335,
+   "out": "duet/overseer/topo_runs/B1/rq_full26_Bx_a400h100p14",
+   "cmd": "NOX_STRENGTH_MEASURE=vm:1.54 NOX_STRENGTH_ELEMENT=im python3 duet/gh_runs/node_job.py --minutes 335 --all-cases --h-abs 1.0 --part B1 --pass rq_full26_Bx --scale 4.0 --layout Bx --sfx p14"
+  },
+  {
+   "name": "B1-full26-Bx-a900h100p14-vm",
+   "minutes": 335,
+   "out": "duet/overseer/topo_runs/B1/rq_full26_Bx_a900h100p14",
+   "cmd": "NOX_STRENGTH_MEASURE=vm:1.54 NOX_STRENGTH_ELEMENT=im python3 duet/gh_runs/node_job.py --minutes 335 --all-cases --h-abs 1.0 --part B1 --pass rq_full26_Bx --scale 9.0 --layout Bx --sfx p14"
+  },
+  {
+   "name": "B1-full26-Bx-a1600h100p14-vm",
+   "minutes": 335,
+   "out": "duet/overseer/topo_runs/B1/rq_full26_Bx_a1600h100p14",
+   "cmd": "NOX_STRENGTH_MEASURE=vm:1.54 NOX_STRENGTH_ELEMENT=im python3 duet/gh_runs/node_job.py --minutes 335 --all-cases --h-abs 1.0 --part B1 --pass rq_full26_Bx --scale 16.0 --layout Bx --sfx p14"
+  },
+  {
+   "name": "B1-full26-Bx-a900h100fdp14-vm",
+   "minutes": 335,
+   "out": "duet/overseer/topo_runs/B1/rq_full26_Bx_a900h100fdp14",
+   "cmd": "NOX_STRENGTH_MEASURE=vm:1.54 NOX_STRENGTH_ELEMENT=im python3 duet/gh_runs/node_job.py --minutes 335 --all-cases --h-abs 1.0 --part B1 --pass rq_full26_Bx --scale 9.0 --layout Bx --set finish=drawn --sfx p14"
+  },
+  {
+   "name": "B1-full26-Bx.e_B1-a400h100p14-vm",
+   "minutes": 335,
+   "out": "duet/overseer/topo_runs/B1/rq_full26_Bx.e_B1_a400h100p14",
+   "cmd": "NOX_STRENGTH_MEASURE=vm:1.54 NOX_STRENGTH_ELEMENT=im python3 duet/gh_runs/node_job.py --minutes 335 --all-cases --h-abs 1.0 --part B1 --pass rq_full26_Bx.e_B1 --scale 4.0 --layout Bx.e_B1 --sfx p14"
+  },
+  {
+   "name": "B1-full26-Bx.p_B1_zp-a900h100p14-vm",
+   "minutes": 335,
+   "out": "duet/overseer/topo_runs/B1/rq_full26_Bx.p_B1_zp_a900h100p14",
+   "cmd": "NOX_STRENGTH_MEASURE=vm:1.54 NOX_STRENGTH_ELEMENT=im python3 duet/gh_runs/node_job.py --minutes 335 --all-cases --h-abs 1.0 --part B1 --pass rq_full26_Bx.p_B1_zp --scale 9.0 --layout Bx.p_B1_zp --sfx p14"
+  },
+  {
+   "name": "RB-full26-Bx-a250h100p14-vm",
+   "minutes": 335,
+   "out": "duet/overseer/topo_runs/RB/rq_full26_Bx_a250h100p14",
+   "cmd": "NOX_STRENGTH_MEASURE=vm:1.54 NOX_STRENGTH_ELEMENT=im python3 duet/gh_runs/node_job.py --minutes 335 --all-cases --h-abs 1.0 --part RB --pass rq_full26_Bx --scale 2.5 --layout Bx --sfx p14"
+  },
+  {
+   "name": "RB-full26-Bx-a400h100p14-vm",
+   "minutes": 335,
+   "out": "duet/overseer/topo_runs/RB/rq_full26_Bx_a400h100p14",
+   "cmd": "NOX_STRENGTH_MEASURE=vm:1.54 NOX_STRENGTH_ELEMENT=im python3 duet/gh_runs/node_job.py --minutes 335 --all-cases --h-abs 1.0 --part RB --pass rq_full26_Bx --scale 4.0 --layout Bx --sfx p14"
+  },
+  {
+   "name": "RB-full26-Bx-a900h100p14-vm",
+   "minutes": 335,
+   "out": "duet/overseer/topo_runs/RB/rq_full26_Bx_a900h100p14",
+   "cmd": "NOX_STRENGTH_MEASURE=vm:1.54 NOX_STRENGTH_ELEMENT=im python3 duet/gh_runs/node_job.py --minutes 335 --all-cases --h-abs 1.0 --part RB --pass rq_full26_Bx --scale 9.0 --layout Bx --sfx p14"
+  },
+  {
+   "name": "RB-full26-Bx-a400h100fdp14-vm",
+   "minutes": 335,
+   "out": "duet/overseer/topo_runs/RB/rq_full26_Bx_a400h100fdp14",
+   "cmd": "NOX_STRENGTH_MEASURE=vm:1.54 NOX_STRENGTH_ELEMENT=im python3 duet/gh_runs/node_job.py --minutes 335 --all-cases --h-abs 1.0 --part RB --pass rq_full26_Bx --scale 4.0 --layout Bx --set finish=drawn --sfx p14"
+  },
+  {
+   "name": "RB-full26-Bx.e_RB-a250h100p14-vm",
+   "minutes": 335,
+   "out": "duet/overseer/topo_runs/RB/rq_full26_Bx.e_RB_a250h100p14",
+   "cmd": "NOX_STRENGTH_MEASURE=vm:1.54 NOX_STRENGTH_ELEMENT=im python3 duet/gh_runs/node_job.py --minutes 335 --all-cases --h-abs 1.0 --part RB --pass rq_full26_Bx.e_RB --scale 2.5 --layout Bx.e_RB --sfx p14"
+  },
+  {
+   "name": "RB-full26-Bx.e_RB-a400h100p14-vm",
+   "minutes": 335,
+   "out": "duet/overseer/topo_runs/RB/rq_full26_Bx.e_RB_a400h100p14",
+   "cmd": "NOX_STRENGTH_MEASURE=vm:1.54 NOX_STRENGTH_ELEMENT=im python3 duet/gh_runs/node_job.py --minutes 335 --all-cases --h-abs 1.0 --part RB --pass rq_full26_Bx.e_RB --scale 4.0 --layout Bx.e_RB --sfx p14"
+  },
+  {
+   "name": "RB-full26-Bx.e_RB-a900h100p14-vm",
+   "minutes": 335,
+   "out": "duet/overseer/topo_runs/RB/rq_full26_Bx.e_RB_a900h100p14",
+   "cmd": "NOX_STRENGTH_MEASURE=vm:1.54 NOX_STRENGTH_ELEMENT=im python3 duet/gh_runs/node_job.py --minutes 335 --all-cases --h-abs 1.0 --part RB --pass rq_full26_Bx.e_RB --scale 9.0 --layout Bx.e_RB --sfx p14"
+  }
+ ]
+}

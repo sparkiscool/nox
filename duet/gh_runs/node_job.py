@@ -237,8 +237,30 @@ def post(part, pas, d, work, s, h_check=None):
         row["l30"] = {k: L2.get(k) for k in ("worst_u", "passes", "worst_fail", "worst_case", "node_k_need", "node_k_socket", "node_passes")}
         if not L2:
             row["l30_err"] = txt[-600:]
+    # the print-face rule (Spark 6 Dec, duet/tools/print_face.py): an organic node may print on supports, but none on, landing in or
+    # through a socket bore, insert, screw hole or seat; on a fail it tries 26 directions (a 180 deg turn keeps the layer planes, so
+    # the rating stands: it passes; any other direction needs its own setup)
+    pf = os.path.join(d, "print_face.json")
+    rc, txt = run([sys.executable, "-c", "import sys, json; sys.path.insert(0, 'duet/tools'); import print_face as P; "
+                   "A, F = json.load(open(P.ASM)), json.load(open(P.FRAME)); "
+                   "r = P.run_one(dict(part=sys.argv[1], file=sys.argv[2], drone=sys.argv[3], source='node_job', copies=[]), A, F, "
+                   "orient=True, pics=False); json.dump(r, open(sys.argv[4], 'w'), indent=1, "
+                   "default=lambda o: o.tolist() if hasattr(o, 'tolist') else str(o))",
+                   f"node {part}", os.path.join(ROOT, pr), os.path.join(ROOT, drone), os.path.join(ROOT, pf)])
+    if os.path.exists(os.path.join(ROOT, pf)):
+        P_ = json.load(open(os.path.join(ROOT, pf)))
+        ors = P_.get("orientations") or []
+        flip = next((o for o in ors if o["ok"] and o["same_layers"]), None)
+        row["print_face"] = dict(passes=bool(P_.get("pass")), error=P_.get("error"),
+                                 hits=sum(h.get("cells", 0) for h in P_.get("support_hits", [])),
+                                 flip_clear=flip["down_in_file"] if flip else None,
+                                 best=[(o["down_in_file"], o["ok"], o["same_layers"], o["hits"]) for o in ors[:4]])
+        row["print_face_ok"] = bool(P_.get("pass") or flip)
+    else:
+        row["print_face_ok"] = False
+        row["print_face_err"] = txt[-600:]
     row["ok"] = bool(all(row["solid"].values()) and row["req_pass"] and row.get("fields_grown_mm3", 1) == 0 and row.get("land_v1_rc") == 0
-                     and (row.get("land_v1_node_cm") is None or row["land_v1_node_cm"] >= 30.0))
+                     and (row.get("land_v1_node_cm") is None or row["land_v1_node_cm"] >= 30.0) and row["print_face_ok"])
     return row
 
 
