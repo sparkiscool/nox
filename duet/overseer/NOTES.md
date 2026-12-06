@@ -1080,7 +1080,7 @@ bigger P0 socket, not traced further), drawn 11792.7 mm³ (11464.3), 15 cases, h
 cases, held at CA0-P0. The drawn pod 1 alone passes nox/solid_check.py plain and at erode 1.0, print and mirror (M); the drawn
 core is the build's core.stl, which passed in the topo check above (M), and its drawn job gates it again.
 
-The runs (GitHub Actions, list `duet/gh_runs/overseer_arm_tube.json`, run RUN_ID), each as pass8: `arm_tube.py job`
+The runs (GitHub Actions, list `duet/gh_runs/overseer_arm_tube.json`, run 47591141216, 8 jobs), each as pass8: `arm_tube.py job`
 (gh_job.sh, GH_PASS=pass8t), strength vm:1.54 on the im element at h 1.0, PCTG / PCTG-CF knockdown 0.85, SF 1.1, the 0.585
 layer rule, gate nox/solid_check.py plain and at erode 1.0 on the print file and its x-mirror (pod 1 also the screw probe).
 Pod 1: drawn (rated and gated, Drawn first) and x1.0 / x1.3 / x1.6 on an h 1.2 grid, finish=drawn
