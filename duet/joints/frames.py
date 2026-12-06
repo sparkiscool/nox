@@ -26,7 +26,7 @@ import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
-RHO_PCTG = 1.27e-3            # g/mm3, PCTG (Essentium / Bambu data sheets 1.23 to 1.27; research print_materials.md) E
+RHO_PCTG = 1.23e-3            # g/mm3, PCTG (Spark's spool, 3D-Fuel Pro PCTG TDS 1.23, research print_materials.md; was 1.27) spec
 FRAMES = {"scout": ("duet/scout/scout_duet.frame.json", "duet/scout/scout_duet.assembly.json"),
           "overseer": ("duet/overseer/overseer_duet_topo.frame.json", "duet/overseer/overseer_duet_topo.assembly.json")}
 BORE = {3.0: 3.2, 6.0: 6.2}   # the bores (Spark 27 Oct: OD + 0.2, the coupons)

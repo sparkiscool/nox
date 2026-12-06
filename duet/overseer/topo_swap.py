@@ -34,7 +34,7 @@ from duet.scout.topo_prep import rot_to                          # noqa: E402
 ASM = os.path.join(HERE, "overseer_duet.assembly.json")
 FRAME = os.path.join(HERE, "overseer_duet.frame.json")
 RUNS = os.path.join(HERE, "topo_runs")
-RHO = 1.21e-3                                                   # g / mm3, PCTG
+from duet.lib import materials as MATS                          # noqa: E402  (each part's own density, Spark's spools 6 Dec)
 ENV = dict(os.environ, OMP_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1", MKL_NUM_THREADS="1")
 
 
@@ -150,7 +150,7 @@ def main():
             continue
         c = chosen[nm]
         t = trimesh.load(c["mesh"], force="mesh")
-        m_new = round(float(t.volume) * RHO, 2)
+        m_new = round(float(t.volume) * MATS.rho(r.get("material") or "pctg"), 2)   # g / mm3 of its material (was PCTG 1.21 for all)
         r["mesh_drawn"], r["mass_drawn_g"], r["cg_drawn"], r["pose_drawn"] = r.get("mesh"), r.get("mass_g"), r.get("cg"), r.get("pose")
         r["mesh"], r["mass_g"], r["pose"], r["tag"] = c["mesh"], m_new, np.round(c["P"], 9).tolist(), "M"
         r["cg"] = np.round(t.center_mass, 2).tolist()      # (the manifest keeps cg in the mesh's own frame; the tools apply pose)
