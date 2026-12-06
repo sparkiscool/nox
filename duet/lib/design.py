@@ -12,8 +12,8 @@ from . import geom as G
 from . import materials as MATS
 
 CARBON_RHO = 1.6e-3                    # g/mm3 (pultruded / roll-wrapped, E; research may refine)
-# printed densities per material (duet/lib/materials.py, Spark 2 Dec: PCTG-CF arms and mounts, PCTG cage, foaming TPU domes,
-# foaming PLA covers); PCTG 1.21 (Push Plastic TDS), was 1.23
+# printed densities per material (duet/lib/materials.py; Spark's spools 6 Dec: PCTG 3D-Fuel Pro PCTG 1.23, PCTG-CF RANKI CF PCTG 1.28
+# est; foaming TPU domes, foaming PLA covers); PCTG was 1.21 (Push Plastic TDS)
 PCTG_RHO, TPU_RHO = MATS.rho("pctg"), MATS.rho("tpu")
 EPOXY_G = 0.08                         # per socket joint (E)
 

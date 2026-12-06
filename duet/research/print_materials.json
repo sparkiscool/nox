@@ -1,16 +1,20 @@
 {
   "materials": {
     "pctg": {
-      "density_g_cm3": 1.21, "E_xy_MPa": 1722, "strength_xy_MPa": 35.9, "strength_z_MPa": 21,
-      "elongation_pct": 4.8, "hdt_c": 70,
-      "tag": "density, strength_xy, elongation spec; E is flexural modulus (tensile not found); strength_z est (0.6 x XY); hdt est (sheet says 108, doubtful)",
-      "source": "[1] Push Plastic PCTG TDS"
+      "density_g_cm3": 1.23, "E_xy_MPa": 1810, "strength_xy_MPa": 44.0, "strength_z_MPa": 25.7,
+      "elongation_pct": 3.9, "hdt_c": 64,
+      "spool": "3D-Fuel Pro PCTG (Amazon: Tough Pro PCTG), translucent black, 1.75 mm",
+      "tag": "density, hdt spec (TDS, ASTM D792, 1.82 MPa); E_xy, strength_xy spec printed XY (ISO 527-2); elongation spec printed ZX (XY 130); strength_z est 0.585 x XY (maker printed ZX 45.0 not taken, DEFAULT, until a Z coupon from the spool)",
+      "was": "Push Plastic PCTG: 1.21, 1722 (flexural), 35.9, 21 est, 4.8, 70 est",
+      "source": "[17] 3D-Fuel PCTG page; [18] 3D-Fuel Pro PCTG TDS; [19] 3D-Fuel product page"
     },
     "pctg_cf": {
-      "density_g_cm3": 1.28, "E_xy_MPa": 2460, "strength_xy_MPa": 59, "strength_z_MPa": 38,
-      "elongation_pct": 5, "hdt_c": 64,
-      "tag": "density, elongation, hdt spec (Fiberlogy PCTG+CF); E, strength_xy, strength_z are PETG-CF spec used as proxy (no PCTG-CF modulus or Z found)",
-      "source": "[2][3] Fiberlogy / Spectrum PCTG-CF; [6] Bambu PETG-CF"
+      "density_g_cm3": 1.28, "E_xy_MPa": 2460, "strength_xy_MPa": 44.0, "strength_z_MPa": 25.7,
+      "elongation_pct": 4.0, "hdt_c": 64,
+      "spool": "RANKI Carbon Fiber PCTG, black, 1.75 mm",
+      "tag": "est, every value: RANKI publishes nothing. density CF10 PCTG sheets (1.27 to 1.28); E Bambu PETG-CF printed XY; strength_xy no fibre credit (the plain Pro PCTG printed XY); strength_z 0.585 x XY; elongation 3D-Fuel CF10; hdt the plain Pro PCTG",
+      "was": "Fiberlogy / Spectrum PCTG+CF with the Bambu PETG-CF proxy: 1.28, 2460, 59, 38, 5, 64",
+      "source": "[20] RANKI listing (title only); estimates from [2][3][6][17][18][21][22]"
     },
     "tpu_foam": {
       "density_g_cm3": 0.55, "E_xy_MPa": null, "strength_xy_MPa": null, "strength_z_MPa": null,
@@ -56,6 +60,12 @@
     {"n": 13, "title": "colorFabb LW-PLA-HT TDS", "url": "https://colorfabb.com/media/datasheets/tds/colorfabb/TDS_E%20ColorFabb%20LW-PLA-HT.pdf"},
     {"n": 14, "title": "Bambu PLA Aero TDS", "url": "https://cdn.shopify.com/s/files/1/0574/3116/2995/files/Bambu_PLA_Aero_Technical_Data_Sheet.pdf"},
     {"n": 15, "title": "Bambu TPU 95A TDS", "url": "https://cdn.shopify.com/s/files/1/0645/5876/0155/files/Bambu_TPU_95A_Technical_Data_Sheet.pdf"},
-    {"n": 16, "title": "Miele et al., Materials & Design 2026, CO2 foaming of TPU", "url": "https://iris.unina.it/retrieve/e5d0136f-d2bc-46eb-a36f-27b0432032f3/1-s2.0-S0264127526004259-main.pdf"}
+    {"n": 16, "title": "Miele et al., Materials & Design 2026, CO2 foaming of TPU", "url": "https://iris.unina.it/retrieve/e5d0136f-d2bc-46eb-a36f-27b0432032f3/1-s2.0-S0264127526004259-main.pdf"},
+    {"n": 17, "title": "3D-Fuel PCTG page, printed specimens by orientation", "url": "https://3dfuel.com/pages/pctg"},
+    {"n": 18, "title": "3D-Fuel Pro PCTG TDS (9-2-25, preliminary)", "url": "https://cdn.shopify.com/s/files/1/0027/5339/6848/files/3D-Fuel_Pro_PCTG_TDS_9-2-25.pdf"},
+    {"n": 19, "title": "3D-Fuel Pro PCTG translucent black, product page", "url": "https://www.3dfuel.com/products/pro-pctg-translucent-black-1-75mm"},
+    {"n": 20, "title": "RANKI Carbon Fiber PCTG, Amazon listing (fetch refused; title only)", "url": "https://www.amazon.com/dp/B0FQSZ2H3Z"},
+    {"n": 21, "title": "3D-Fuel Pro PCTG-CF10 TDS (20260825)", "url": "https://cdn.shopify.com/s/files/1/0027/5339/6848/files/3D-Fuel_-_Pro_PCTG-CF10_-_Technical_Data_Sheet_-_20260825.pdf"},
+    {"n": 22, "title": "Fabbaloo: printed PETG vs PETG-CF tests (charts only)", "url": "https://fabbaloo.com/news/are-carbon-fiber-filaments-really-stronger-new-testing-reveals-surprising-results"}
   ]
 }
