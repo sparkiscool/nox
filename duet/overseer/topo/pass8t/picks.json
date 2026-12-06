@@ -1,6 +1,6 @@
 {
- "_why": "The front arm tube (5 Dec, DEFAULT, duet/overseer/NOTES.md 'Front arm tube'): pods 1 and 4's lower arm P0-CQF+ / P3-CQF- is a 6 x 4 tube with 6.2 sockets, so motor pod 1's pick pass5_g100h12 (grown round a 3.2 socket) no longer fits: pods 1 and 4 go back to drawn (the new 6.2 socket) until a pass8t run passes. Every other pick as topo/pass5/picks.json (motor plate x4 pass5, motor pod 2 and 3 pass5_g70, node CMB pass5_g100h12). Used by topo_swap.py --picks.",
- "pod2": "duet/overseer/topo_runs/pod2/pass5_g70",
+ "_why": "The front arm tube (5 Dec, DEFAULT, duet/overseer/NOTES.md 'Front arm tube'): pods 1 and 4's lower arm P0-CQF+ / P3-CQF- is a 6 x 4 tube with 6.2 sockets, so motor pod 1's pick pass5_g100h12 (grown round a 3.2 socket) no longer fits: pods 1 and 4 go back to drawn (the new 6.2 socket) until a pass8t run passes. Motor pod 2 (and 3) pass5h_g100, the pick that keeps the motor screw heads clear (NOTES 'Motor plate thickness'; the coordinator, 5 Dec); motor plate x4 pass5 and node CMB pass5_g100h12 as topo/pass5/picks.json. Used by topo_swap.py --picks.",
+ "pod2": "duet/overseer/topo_runs/pod2/pass5h_g100",
  "plate1": "duet/overseer/topo_runs/plate1/pass5",
  "CMB": "duet/overseer/topo_runs/CMB/pass5_g100h12"
 }

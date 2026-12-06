@@ -10,10 +10,11 @@ the core's CQF+- (v2.py FRONT_CHORD; DUET_FRONT_CHORD=rod3 builds the old rod, t
   python3 duet/overseer/arm_tube.py prep [--build /tmp/arm_tube_prep]
       topo/pass8t: pod1 on pass5h's options (pass5's prep, then the motor screw heads and washers cut, pod_heads.cut_heads) and the
       core on pass7's (room 16 / 10), both on the new frame.
-  python3 duet/overseer/arm_tube.py job <part> <tag> <gen> [--h 1.2] [--tl 9000]
+  python3 duet/overseer/arm_tube.py job <part> <tag> <gen> [--h 1.2] [--tl 9000] [--set finish=drawn]
       one GitHub job (duet/gh_runs/overseer_arm_tube.json): tag "drawn" rates the drawn part on its setup (Drawn first); any other
       tag runs gh_job.sh on pass8t (engine, h 1.0 rating vm:1.54 on im), then the gate (nox/solid_check.py plain and at erode 1.0 on
-      the print file and its x-mirror) and, for pod1, the screw probe. Summary <out>/arm_tube.json.
+      the print file and its x-mirror) and, for pod1, the screw probe. Summary <out>/arm_tube.json. --set goes on to topo_run
+      (finish=drawn: every drawn body kept whole, so no socket collar is trimmed to its 2.5 skin; pod 1 pass5h's 1.12 wall).
 
 Numbers: F frame model, M mesh, C CAD, E estimate. Run from the repo root.
 """
@@ -199,18 +200,18 @@ def prep(build):
 
 
 # ------------------------------------------------------------------------------------------------------------------ job
-def job(part, tag, gen, h=None, tl=9000):
+def job(part, tag, gen, h=None, tl=9000, sets=()):
     from duet.overseer.plate_t import gate, sh
     if part == "pod1" and tag != "drawn":                   # the pod's job as pass5h's (engine, rating, gate, screw probe)
         from duet.overseer import pod_heads as PH
-        return PH.job(part, tag, gen, h, tl, pas=PAS)
+        return PH.job(part, tag, gen, h, tl, pas=PAS, sets=sets)
     od = os.path.join(HERE, "topo_runs", part, f"{PAS}_{tag}")
     os.makedirs(od, exist_ok=True)
     logf = open(os.path.join(od, "arm_tube.log"), "a"); t0 = time.time()
 
     def log(s):
         print(s, flush=True); logf.write(s + "\n"); logf.flush()
-    res = dict(part=part, tag=tag, gen=gen, h=h, pas=PAS)
+    res = dict(part=part, tag=tag, gen=gen, h=h, pas=PAS, sets=list(sets))
     if tag == "drawn":                                      # Drawn first: the drawn part rated on its setup and gated
         r = sh(f"{STRENGTH_ENV} {sys.executable} -u duet/overseer/topo_rate.py {part} --pass {PAS} --h 1.0 --tag {PAS}_drawn "
                f"--mem-gb 12 --copy-to {od}/rate.json", log)
@@ -218,7 +219,8 @@ def job(part, tag, gen, h=None, tl=9000):
         pf = os.path.join(od, f"{part}_drawn_print.stl")
         shutil.copy(os.path.join(HERE, "topo", PAS, part, "orig.stl"), pf)
     else:
-        r = sh(f"{STRENGTH_ENV} GH_PASS={PAS} bash duet/overseer/gh_job.sh {part} {tag} {gen} {tl}" + (f" --h {h}" if h else ""), log)
+        r = sh(f"{STRENGTH_ENV} GH_PASS={PAS} bash duet/overseer/gh_job.sh {part} {tag} {gen} {tl}" + (f" --h {h}" if h else "")
+               + "".join(f" --set {x}" for x in sets), log)
         res["engine_rc"] = r.returncode
         sp = os.path.join(od, "summary.json")
         if os.path.exists(sp):
@@ -248,13 +250,14 @@ def main():
     a2 = sub.add_parser("prep"); a2.add_argument("--build", default=os.path.join("/tmp", "arm_tube_prep"))
     a3 = sub.add_parser("job"); a3.add_argument("part"); a3.add_argument("tag"); a3.add_argument("gen")
     a3.add_argument("--h"); a3.add_argument("--tl", type=int, default=9000)
+    a3.add_argument("--set", dest="sets", action="append", default=[], help="KEY=VALUE, an engine setting (topo_run --set)")
     a = ap.parse_args()
     if a.cmd == "system":
         system(a.before, a.after, a.out)
     elif a.cmd == "prep":
         prep(a.build)
     else:
-        sys.exit(job(a.part, a.tag, a.gen, a.h, a.tl))
+        sys.exit(job(a.part, a.tag, a.gen, a.h, a.tl, a.sets))
 
 
 if __name__ == "__main__":

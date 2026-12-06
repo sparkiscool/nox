@@ -143,8 +143,9 @@ def probe(part, od, opts=(("t3 one washer", "M3 x 6", 1), ("t4 two washers", "M3
     return out
 
 
-def job(part, tag, gen, h=None, tl=9000, pas=PAS):
-    """one GitHub job on topo/<pas>/<part> (pas: pass5h, or another pass whose pod setups carry the same keep-outs, e.g. pass8t)"""
+def job(part, tag, gen, h=None, tl=9000, pas=PAS, sets=()):
+    """one GitHub job on topo/<pas>/<part> (pas: pass5h, or another pass whose pod setups carry the same keep-outs, e.g. pass8t);
+    sets: engine Settings overrides passed on to topo_run (arm_tube.py: finish=drawn, the drawn collars kept whole)"""
     from duet.overseer.plate_t import gate
     od = os.path.join(HERE, "topo_runs", part, f"{pas}_{tag}")
     os.makedirs(od, exist_ok=True)
@@ -153,11 +154,11 @@ def job(part, tag, gen, h=None, tl=9000, pas=PAS):
     def log(s):
         print(s, flush=True); logf.write(s + "\n"); logf.flush()
     env = f"NOX_STRENGTH_MEASURE=vm:1.54 NOX_STRENGTH_ELEMENT=im GH_PASS={pas}"
-    cmd = f"{env} bash duet/overseer/gh_job.sh {part} {tag} {gen} {tl}" + (f" --h {h}" if h else "")
+    cmd = f"{env} bash duet/overseer/gh_job.sh {part} {tag} {gen} {tl}" + (f" --h {h}" if h else "") + "".join(f" --set {x}" for x in sets)
     log(f"$ {cmd}")
     rc = subprocess.run(cmd, shell=True, cwd=ROOT).returncode
     log(f"gh_job rc {rc} {time.time() - t0:.0f} s")
-    res = dict(part=part, tag=tag, gen=gen, h=h, engine_rc=rc)
+    res = dict(part=part, tag=tag, gen=gen, h=h, sets=list(sets), engine_rc=rc)
     sp = os.path.join(od, "summary.json")
     if os.path.exists(sp):
         s_ = json.load(open(sp))
@@ -191,12 +192,13 @@ def main():
     sub.add_parser("prep")
     a2 = sub.add_parser("job"); a2.add_argument("part"); a2.add_argument("tag"); a2.add_argument("gen")
     a2.add_argument("--h"); a2.add_argument("--tl", type=int, default=9000); a2.add_argument("--pass", dest="pas", default=PAS)
+    a2.add_argument("--set", dest="sets", action="append", default=[], help="KEY=VALUE, an engine setting (topo_run --set)")
     a3 = sub.add_parser("probe"); a3.add_argument("part"); a3.add_argument("od")
     a = ap.parse_args()
     if a.cmd == "prep":
         prep()
     elif a.cmd == "job":
-        sys.exit(job(a.part, a.tag, a.gen, a.h, a.tl, a.pas))
+        sys.exit(job(a.part, a.tag, a.gen, a.h, a.tl, a.pas, a.sets))
     else:
         print(json.dumps(probe(a.part, a.od), indent=1))
 
