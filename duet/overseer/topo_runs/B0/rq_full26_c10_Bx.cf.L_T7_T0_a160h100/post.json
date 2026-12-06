@@ -1,0 +1,44 @@
+{
+ "node": "B0",
+ "run": "rq_full26_c10_Bx.cf.L_T7_T0_a160h100",
+ "mass_g": 20.2,
+ "drawn_g": 17.78,
+ "worst_drawn": 1.468,
+ "worst_topo": 0.964,
+ "accepted": true,
+ "solid": {
+  "solid_check_print": true,
+  "wall2_print": true,
+  "solid_check_mirror": true,
+  "wall2_mirror": true
+ },
+ "solid_lines": {
+  "solid_check_print": "duet/overseer/topo_runs/B0/rq_full26_c10_Bx.cf.L_T7_T0_a160h100/B0_print.stl PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [10883.5], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 0, 'ok': True}",
+  "wall2_print": "duet/overseer/topo_runs/B0/rq_full26_c10_Bx.cf.L_T7_T0_a160h100/B0_print.stl PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [9900.6], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 1, 'ok': True}",
+  "solid_check_mirror": "/home/runner/work/nox/nox/duet/gh_runs/work/B0_rq_full26_c10_Bx.cf.L_T7_T0_a160h100/B0_print_mirror.stl PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [10883.9], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 0, 'ok': True}",
+  "wall2_mirror": "/home/runner/work/nox/nox/duet/gh_runs/work/B0_rq_full26_c10_Bx.cf.L_T7_T0_a160h100/B0_print_mirror.stl PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [9900.2], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 1, 'ok': True}"
+ },
+ "req": {
+  "landing": 0.26,
+  "hit": 0.078,
+  "handling": 0.964,
+  "thrust": 0.009
+ },
+ "req_pass": true,
+ "pullout": 0.378,
+ "fields_grown_mm3": 0.0,
+ "fields_room_mm3": 0.0,
+ "landing_spec": "a160h100=duet/overseer/topo_runs/B0/rq_full26_c10_Bx.cf.L_T7_T0_a160h100@B1:0.981,B7:0.992,CML:0.981,HL+:0.986,P0:0.981,S0:0.981,T0:0.981,T1:0.981",
+ "land_v1_cm": 39.3,
+ "land_v1_fail": "moment_i: S6-T7",
+ "land_v1_node_cm": null,
+ "land_v1_rc": 0,
+ "ok": true,
+ "h": 1.0,
+ "gen_cm3": 4.86,
+ "scale": 1.6,
+ "layout": "Bx.cf.L_T7_T0",
+ "sets": null,
+ "run_cases": 62,
+ "job_s": 3705
+}
