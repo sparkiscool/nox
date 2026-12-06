@@ -188,7 +188,7 @@ def pi_side_jacks(z_board=EL.Z_PI):
 
 
 def power_board():
-    """V1's 55A 4-in-1 on V2's studs (30.5 square, the stack's centre at x 0), its underside on the 3.0 standoff nuts (Z_PB), with
+    """V1's 55A 4-in-1 on V2's studs (30.5 square, the stack's centre at x 0), its underside on the shelf's 3.0 insert bosses (Z_PB), with
     V1's four posts up to the FC (V2's 10 standoffs and grommets: 11.0 tall, V1's 7.9); the posts go with the 4-in-1 so the two rows
     do not overlap (V1's one stack part holds both; its posts run 28 mm3 into the 4-in-1's FETs)"""
     z0, z1 = EL.Z_PB, EL.Z_FC
@@ -266,8 +266,8 @@ MOUNTS = [
      "header on the -y edge and the USB-C and micro HDMI on +y (V1 the other way round)"),
     ("Pi 5 Active Cooler (fins and fan)", "with the Pi (V1's place on the board, 47 from the ports edge; V2's envelope had it 2 past "
      "the SoC end)"),
-    ("power board (V1: the 55A 4-in-1 of the FC stack)", "square on V2's studs (V1 turned 45 deg), its underside on 3.0 nylon "
-     "standoff nuts on the shelf (V1 on the hub deck); V2 keeps its 60 x 60 x 10 keep-out (the board not on hand) as a ghost"),
+    ("power board (V1: the 55A 4-in-1 of the FC stack)", "square on V2's studs (V1 turned 45 deg), its underside on the shelf's "
+     "3.0 insert bosses (V1 on the hub deck); V2 keeps its 60 x 60 x 10 keep-out (the board not on hand) as a ghost"),
     ("FC MicoAir743-Lite", "square (V1 45 deg), 11.0 over the 4-in-1's top on 10 standoffs and grommets (V1 7.9 posts)"),
     ("ESC cap", "along y on the shelf behind the power board (V1 along x on the top plate behind the ESC)"),
     ("UBEC 5 V", "crosswise in the shelf's front bay (V1 along x in its bay ahead of the Pi on the hub deck)"),
