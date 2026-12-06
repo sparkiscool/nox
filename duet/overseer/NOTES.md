@@ -760,7 +760,7 @@ if none passes, the L2's load path goes back to the system pass (Hard rule: a br
 - To know: topo_rate's FE is node based too, so an edge contact still carries in the rating; the split check (by faces) is what
   reads a carrier that did not build the link.
 
-**Round 9, carrier: back to its system pass** (5 Dec, DEFAULT; branch `carrier-sys`; three failed versions in a row, pass5, pass6,
+**Round 9, carrier: back to its system pass** (5 Dec, DEFAULT; branch `carrier-sys`, GitHub run 47592638206; three failed versions in a row, pass5, pass6,
 pass8: pass8 one body (split share 0) but its rating 54.1 / 50.2 / 126 at g100 / g130 / g160, necks 2.4 to 3.0 mm):
 - Cause (frame model on the pass8 build, F): the carrier was a frame member. The rear cage's ties ran into it (KB+-B3 / KB--B3 on
   its rear lugs, CMB-KL+ / CMB-KL- to the rear camera's node) and its 8 core ties ran out, so the rear cage reached the core through
@@ -819,7 +819,7 @@ pass8: pass8 one body (split share 0) but its rating 54.1 / 50.2 / 126 at g100 /
   pass9_drawn.json`). Not saved as drawn: the run starts.
 - Runs: `duet/gh_runs/overseer_topo_carrier9.json`, x 1.0 / 1.3 / 1.6 (g100 / g130 / g160) with `--set body_conn=6`, 9000 s,
   through `gh_job_verdict.sh` (rate.json, the split check, the gate plain and at erode 1.0 on the print file and its x-mirror,
-  verdict.json, as round 8); out `duet/overseer/topo_runs/carrier/pass9_g100` .. `pass9_g160`. GitHub run: RUN_ID.
+  verdict.json, as round 8); out `duet/overseer/topo_runs/carrier/pass9_g100` .. `pass9_g160`. GitHub run 47592638206.
 
 #### Round 6a: motor pod 1 and node CMB on their pass5 setups (GitHub run 47512940859, `duet/gh_runs/overseer_topo6a.json`)
 
