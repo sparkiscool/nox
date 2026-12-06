@@ -206,6 +206,14 @@ const btn = (box, attr, val) => get(box).querySelectorAll("button").find(b => b.
   const tap = (el, x, y) => { el.fire("pointerdown", {clientX: x, clientY: y}); el.fire("pointerup", {clientX: x, clientY: y}); };
   tap(canv, 400, 300);
   ok(get("card").hidden === false && get("cname").textContent.length > 0, "parts view: a tap opens a part card (" + get("cname").textContent + ")");
+  // zoom and pan (Spark 6 Dec: they crawled after zooming in): 80 wheel steps in toward the cursor keep a steady step, a double-click puts the view back
+  { const st = get("stage"), cam = () => canv.__r.cam; frames(1);
+    const home = cam().position.clone(), steps = [];
+    for (let i = 0; i < 80; i++) { const p0 = cam().position.clone(); st.fire("wheel", {deltaY: -100, deltaMode: 0, clientX: 430, clientY: 280, stopPropagation() {}}); frames(1); steps.push(cam().position.distanceTo(p0)); }
+    const last = steps.slice(-10), lo = Math.min(...last), hi = Math.max(...last);
+    ok(lo > 0 && lo / hi > 0.95 && steps.every(x => x > 0), "zoom: 80 wheel steps in, the last ten steady (" + lo.toFixed(2) + " to " + hi.toFixed(2) + " mm a step)");
+    canv.fire("dblclick", {}); frames(2);
+    ok(cam().position.distanceTo(home) < 1, "zoom: a double-click puts the view back (" + cam().position.distanceTo(home).toFixed(2) + " mm off)"); }
   // Load view
   get("segView").fire("click", {target: btn("segView", "data-m", "load")});
   frames(2);
