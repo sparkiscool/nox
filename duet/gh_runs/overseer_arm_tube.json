@@ -1,0 +1,61 @@
+{
+ "_why": "The front arm tube (5 Dec, DEFAULT, duet/overseer/NOTES.md 'Front arm tube'): pods 1 and 4's lower arm to the core a 6 x 4 tube with 6.2 sockets at P0, P3 and CQF+-, so motor pod 1 (pod 4 its y-mirror) and the core rerun on the rebuilt frame (topo/pass8t, duet/overseer/arm_tube.py prep): pod 1 on pass5h's options with the motor screw heads and washers kept out, the core on round 7's. Every grown job with --set finish=drawn, so no socket collar is trimmed to its 2.5 mm skin. Each job: duet/overseer/arm_tube.py job (gh_job.sh with GH_PASS=pass8t: engine, the h 1.0 rating; the gate on the print file and its x-mirror; pod 1 also the screw probe); summary <out>/arm_tube.json (pod 1 grown: <out>/pod_heads.json). The drawn part of each rated too (Drawn first).",
+ "runs": [
+  {
+   "name": "pod1-pass8t-drawn",
+   "cmd": "python3 -u duet/overseer/arm_tube.py job pod1 drawn 0",
+   "out": "duet/overseer/topo_runs/pod1/pass8t_drawn",
+   "minutes": 90,
+   "note": "front arm tube (5 Dec, DEFAULT): P0-CQF+ / P3-CQF- a 6 x 4 tube, 6.2 sockets; pass8t setups on the rebuilt frame; finish=drawn (drawn collars kept whole: pod 1 pass5h's 1.12 wall was the organic finish trimming P0-B0's collar to its skin); verdict as pass8: vm:1.54 on im at h 1.0, PCTG(-CF) knockdown 0.85, SF 1.1, layer rule 0.585; gate nox/solid_check.py plain and at erode 1.0 on the print file and its x-mirror; the drawn pod 1 rated and gated (Drawn first)"
+  },
+  {
+   "name": "pod1-pass8t-g100h12",
+   "cmd": "python3 -u duet/overseer/arm_tube.py job pod1 g100h12 1.0 --h 1.2 --set finish=drawn",
+   "out": "duet/overseer/topo_runs/pod1/pass8t_g100h12",
+   "minutes": 200,
+   "note": "front arm tube (5 Dec, DEFAULT): P0-CQF+ / P3-CQF- a 6 x 4 tube, 6.2 sockets; pass8t setups on the rebuilt frame; finish=drawn (drawn collars kept whole: pod 1 pass5h's 1.12 wall was the organic finish trimming P0-B0's collar to its skin); verdict as pass8: vm:1.54 on im at h 1.0, PCTG(-CF) knockdown 0.85, SF 1.1, layer rule 0.585; gate nox/solid_check.py plain and at erode 1.0 on the print file and its x-mirror; pod 1 x1.0 on an h 1.2 grid (pass5h's pick setting), the screw probe as pods 1 and 4"
+  },
+  {
+   "name": "pod1-pass8t-g130h12",
+   "cmd": "python3 -u duet/overseer/arm_tube.py job pod1 g130h12 1.3 --h 1.2 --set finish=drawn",
+   "out": "duet/overseer/topo_runs/pod1/pass8t_g130h12",
+   "minutes": 200,
+   "note": "front arm tube (5 Dec, DEFAULT): P0-CQF+ / P3-CQF- a 6 x 4 tube, 6.2 sockets; pass8t setups on the rebuilt frame; finish=drawn (drawn collars kept whole: pod 1 pass5h's 1.12 wall was the organic finish trimming P0-B0's collar to its skin); verdict as pass8: vm:1.54 on im at h 1.0, PCTG(-CF) knockdown 0.85, SF 1.1, layer rule 0.585; gate nox/solid_check.py plain and at erode 1.0 on the print file and its x-mirror; pod 1 x1.3 on an h 1.2 grid (pass5h's pick setting), the screw probe as pods 1 and 4"
+  },
+  {
+   "name": "pod1-pass8t-g160h12",
+   "cmd": "python3 -u duet/overseer/arm_tube.py job pod1 g160h12 1.6 --h 1.2 --set finish=drawn",
+   "out": "duet/overseer/topo_runs/pod1/pass8t_g160h12",
+   "minutes": 200,
+   "note": "front arm tube (5 Dec, DEFAULT): P0-CQF+ / P3-CQF- a 6 x 4 tube, 6.2 sockets; pass8t setups on the rebuilt frame; finish=drawn (drawn collars kept whole: pod 1 pass5h's 1.12 wall was the organic finish trimming P0-B0's collar to its skin); verdict as pass8: vm:1.54 on im at h 1.0, PCTG(-CF) knockdown 0.85, SF 1.1, layer rule 0.585; gate nox/solid_check.py plain and at erode 1.0 on the print file and its x-mirror; pod 1 x1.6 on an h 1.2 grid (pass5h's pick setting), the screw probe as pods 1 and 4"
+  },
+  {
+   "name": "core-pass8t-drawn",
+   "cmd": "python3 -u duet/overseer/arm_tube.py job core drawn 0",
+   "out": "duet/overseer/topo_runs/core/pass8t_drawn",
+   "minutes": 340,
+   "note": "front arm tube (5 Dec, DEFAULT): P0-CQF+ / P3-CQF- a 6 x 4 tube, 6.2 sockets; pass8t setups on the rebuilt frame; finish=drawn (drawn collars kept whole: pod 1 pass5h's 1.12 wall was the organic finish trimming P0-B0's collar to its skin); verdict as pass8: vm:1.54 on im at h 1.0, PCTG(-CF) knockdown 0.85, SF 1.1, layer rule 0.585; gate nox/solid_check.py plain and at erode 1.0 on the print file and its x-mirror; the drawn core rated and gated (Drawn first)"
+  },
+  {
+   "name": "core-pass8t-g160",
+   "cmd": "python3 -u duet/overseer/arm_tube.py job core g160 1.6 --tl 8000 --set finish=drawn",
+   "out": "duet/overseer/topo_runs/core/pass8t_g160",
+   "minutes": 340,
+   "note": "front arm tube (5 Dec, DEFAULT): P0-CQF+ / P3-CQF- a 6 x 4 tube, 6.2 sockets; pass8t setups on the rebuilt frame; finish=drawn (drawn collars kept whole: pod 1 pass5h's 1.12 wall was the organic finish trimming P0-B0's collar to its skin); verdict as pass8: vm:1.54 on im at h 1.0, PCTG(-CF) knockdown 0.85, SF 1.1, layer rule 0.585; gate nox/solid_check.py plain and at erode 1.0 on the print file and its x-mirror; core x1.6, room 16 / 10 and lining 0.5 as round 7 (pass7)"
+  },
+  {
+   "name": "core-pass8t-g200",
+   "cmd": "python3 -u duet/overseer/arm_tube.py job core g200 2.0 --tl 8000 --set finish=drawn",
+   "out": "duet/overseer/topo_runs/core/pass8t_g200",
+   "minutes": 340,
+   "note": "front arm tube (5 Dec, DEFAULT): P0-CQF+ / P3-CQF- a 6 x 4 tube, 6.2 sockets; pass8t setups on the rebuilt frame; finish=drawn (drawn collars kept whole: pod 1 pass5h's 1.12 wall was the organic finish trimming P0-B0's collar to its skin); verdict as pass8: vm:1.54 on im at h 1.0, PCTG(-CF) knockdown 0.85, SF 1.1, layer rule 0.585; gate nox/solid_check.py plain and at erode 1.0 on the print file and its x-mirror; core x2.0, room 16 / 10 and lining 0.5 as round 7 (pass7)"
+  },
+  {
+   "name": "core-pass8t-g240",
+   "cmd": "python3 -u duet/overseer/arm_tube.py job core g240 2.4 --tl 8000 --set finish=drawn",
+   "out": "duet/overseer/topo_runs/core/pass8t_g240",
+   "minutes": 340,
+   "note": "front arm tube (5 Dec, DEFAULT): P0-CQF+ / P3-CQF- a 6 x 4 tube, 6.2 sockets; pass8t setups on the rebuilt frame; finish=drawn (drawn collars kept whole: pod 1 pass5h's 1.12 wall was the organic finish trimming P0-B0's collar to its skin); verdict as pass8: vm:1.54 on im at h 1.0, PCTG(-CF) knockdown 0.85, SF 1.1, layer rule 0.585; gate nox/solid_check.py plain and at erode 1.0 on the print file and its x-mirror; core x2.4, room 16 / 10 and lining 0.5 as round 7 (pass7)"
+  }
+ ]
+}
