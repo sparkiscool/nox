@@ -20,12 +20,43 @@ OUT = os.path.join(HERE, "print")
 _readme = PS.readme
 
 
+from duet.lib import materials as MATS                         # noqa: E402
+# each material's spool (Spark, 6 Dec: "make sure the rest of our material is based off the right spools") and how to print it
+SPOOL = {
+    "PCTG": (MATS.MAT["pctg"].get("spool", "3D-Fuel Pro PCTG") + ", 1.75 mm",
+             "dry 70 C for 6 to 8 h; nozzle 250 to 280 C, bed 80 C on textured PEI, slow (3D-Fuel's page)"),
+    "PCTG-CF": (MATS.MAT["pctg_cf"].get("spool", "RANKI Carbon Fiber PCTG") + ", black, 1.75 mm",
+                "hardened nozzle; RANKI gives no print settings: start at the PCTG's 250 to 280 C, bed 80 C, dried the same (E)"),
+    "TPU": ("TPU 95A, spool not named here (the feet study owns it)", ""),
+    "foaming TPU": ("foaming TPU, the feet study's spool", ""),
+}
+
+
+def spools(s):
+    """the README's material cell names its spool; each slicing prompt says which spool to load"""
+    out = []
+    for ln in s.split("\n"):
+        if ln.startswith("| `"):
+            c = ln.split(" | ")
+            if c[3] in SPOOL:
+                c[3] = f"{c[3]}: {SPOOL[c[3]][0]}"
+            ln = " | ".join(c)
+        elif ln.startswith("| File |"):
+            ln = ln.replace("| Material |", "| Material: spool |")
+        out.append(ln)
+        if ln.startswith("Part: Duet Overseer, "):
+            mat = ln[len("Part: Duet Overseer, "):].split(" files in ")[0]
+            if mat in SPOOL:
+                out.append(f"Spool: {SPOOL[mat][0]}" + (f"; {SPOOL[mat][1]}." if SPOOL[mat][1] else "."))
+    return "\n".join(out)
+
+
 def readme(o):
     _readme(o)                                     # the Scout's README, written into OUT (patched below), then named for the Overseer
     f = os.path.join(OUT, "README.md")
     s = open(f).read().replace("# Scout print files", "# Overseer print files").replace("Duet Scout", "Duet Overseer")
     s = s.replace("duet/scout/print", "duet/overseer/print")
-    open(f, "w").write(s)
+    open(f, "w").write(spools(s))
 
 
 def sheet(out, cols=6, px=240):
