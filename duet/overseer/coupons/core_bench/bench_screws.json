@@ -1,0 +1,416 @@
+{
+ "check": "screw install (Spark 3 Dec)",
+ "assembly": "duet/overseer/coupons/core_bench/bench_assembly.json",
+ "tool": {
+  "d": 5.0,
+  "L": 60.0
+ },
+ "rule": "head + washer room and a straight \u00d85 x 60 tool path on the axis, with the parts fitted before it in place (or on the bench), and head room in the finished drone; props off. Where the straight path is blocked (not on the motor screws) the path tilted up to 25 deg passes as a ball-end key",
+ "tag": "M (built meshes in pose); screw, washer and part envelopes E where design.py says so",
+ "passed": "14 of 14",
+ "ball_end": [],
+ "by_group": {
+  "stack pads": "4 of 4",
+  "stack deck 1": "4 of 4",
+  "FC stack": "4 of 4",
+  "flow": "2 of 2"
+ },
+ "motor_screws": "0 of 0",
+ "meshes": {
+  "core bench": "duet/overseer/coupons/core_bench/core_bench.stl",
+  "stack deck 0": "duet/overseer/coupons/core_bench/stack_deck0.stl",
+  "stack deck 1": "duet/overseer/coupons/core_bench/stack_deck1.stl",
+  "Pi 5 + Active Cooler": "duet/overseer/meshes/pi_5___active_cooler.stl",
+  "Pi 5 Active Cooler (fins and fan)": "duet/overseer/meshes/pi_5_active_cooler__fins_and_fan.stl",
+  "power board": "duet/overseer/meshes/power_board.stl",
+  "FC MicoAir743-Lite": "duet/overseer/meshes/fc_micoair743_lite.stl",
+  "UBEC 5 V": "duet/overseer/meshes/ubec_5_v.stl",
+  "ESC cap": "duet/overseer/meshes/esc_cap.stl",
+  "RX XR2": "duet/overseer/meshes/rx_xr2.stl",
+  "light switch": "duet/overseer/meshes/light_switch.stl",
+  "buck 12 V": "duet/overseer/meshes/buck_12_v.stl",
+  "flow MTF-02P": "duet/overseer/meshes/flow_mtf_02p.stl",
+  "flow clip": "duet/overseer/meshes/flow_clip.stl"
+ },
+ "slides": [],
+ "screws": [
+  {
+   "name": "pad bolt M3 x 8 1",
+   "group": "stack pads",
+   "size": "M3 x 8",
+   "stage": 1,
+   "mode": "stage 1",
+   "into": "Ruthex M3 in pad rear +y",
+   "seat": [
+    -48.5,
+    7.0,
+    -66.0
+   ],
+   "out": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "washer": "none",
+   "head_room": "pass",
+   "head_blocked_by": {},
+   "tool_path": "pass",
+   "tool_blocked_by": {},
+   "ball_end": null,
+   "final_head_room": "pass",
+   "final_blocked_by": {},
+   "result": "pass"
+  },
+  {
+   "name": "pad bolt M3 x 8 2",
+   "group": "stack pads",
+   "size": "M3 x 8",
+   "stage": 1,
+   "mode": "stage 1",
+   "into": "Ruthex M3 in pad rear -y",
+   "seat": [
+    -48.5,
+    -7.0,
+    -66.0
+   ],
+   "out": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "washer": "none",
+   "head_room": "pass",
+   "head_blocked_by": {},
+   "tool_path": "pass",
+   "tool_blocked_by": {},
+   "ball_end": null,
+   "final_head_room": "pass",
+   "final_blocked_by": {},
+   "result": "pass"
+  },
+  {
+   "name": "pad bolt M3 x 8 3",
+   "group": "stack pads",
+   "size": "M3 x 8",
+   "stage": 1,
+   "mode": "stage 1",
+   "into": "Ruthex M3 in pad front +y",
+   "seat": [
+    45.0,
+    22.0,
+    -66.0
+   ],
+   "out": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "washer": "none",
+   "head_room": "pass",
+   "head_blocked_by": {},
+   "tool_path": "pass",
+   "tool_blocked_by": {},
+   "ball_end": null,
+   "final_head_room": "pass",
+   "final_blocked_by": {},
+   "result": "pass"
+  },
+  {
+   "name": "pad bolt M3 x 8 4",
+   "group": "stack pads",
+   "size": "M3 x 8",
+   "stage": 1,
+   "mode": "stage 1",
+   "into": "Ruthex M3 in pad front -y",
+   "seat": [
+    45.0,
+    -22.0,
+    -66.0
+   ],
+   "out": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "washer": "none",
+   "head_room": "pass",
+   "head_blocked_by": {},
+   "tool_path": "pass",
+   "tool_blocked_by": {},
+   "ball_end": null,
+   "final_head_room": "pass",
+   "final_blocked_by": {},
+   "result": "pass"
+  },
+  {
+   "name": "deck 1 M2.5 x 6 1",
+   "group": "stack deck 1",
+   "size": "M2.5 x 6",
+   "stage": 3,
+   "mode": "stage 3",
+   "into": "standoff 1",
+   "seat": [
+    16.5,
+    24.5,
+    -38.9
+   ],
+   "out": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "washer": "none",
+   "head_room": "pass",
+   "head_blocked_by": {},
+   "tool_path": "pass",
+   "tool_blocked_by": {},
+   "ball_end": null,
+   "final_head_room": "pass",
+   "final_blocked_by": {},
+   "result": "pass"
+  },
+  {
+   "name": "deck 1 M2.5 x 6 2",
+   "group": "stack deck 1",
+   "size": "M2.5 x 6",
+   "stage": 3,
+   "mode": "stage 3",
+   "into": "standoff 2",
+   "seat": [
+    16.5,
+    -24.5,
+    -38.9
+   ],
+   "out": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "washer": "none",
+   "head_room": "pass",
+   "head_blocked_by": {},
+   "tool_path": "pass",
+   "tool_blocked_by": {},
+   "ball_end": null,
+   "final_head_room": "pass",
+   "final_blocked_by": {},
+   "result": "pass"
+  },
+  {
+   "name": "deck 1 M2.5 x 6 3",
+   "group": "stack deck 1",
+   "size": "M2.5 x 6",
+   "stage": 3,
+   "mode": "stage 3",
+   "into": "standoff 3",
+   "seat": [
+    -41.5,
+    24.5,
+    -38.9
+   ],
+   "out": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "washer": "none",
+   "head_room": "pass",
+   "head_blocked_by": {},
+   "tool_path": "pass",
+   "tool_blocked_by": {},
+   "ball_end": null,
+   "final_head_room": "pass",
+   "final_blocked_by": {},
+   "result": "pass"
+  },
+  {
+   "name": "deck 1 M2.5 x 6 4",
+   "group": "stack deck 1",
+   "size": "M2.5 x 6",
+   "stage": 3,
+   "mode": "stage 3",
+   "into": "standoff 4",
+   "seat": [
+    -41.5,
+    -24.5,
+    -38.9
+   ],
+   "out": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "washer": "none",
+   "head_room": "pass",
+   "head_blocked_by": {},
+   "tool_path": "pass",
+   "tool_blocked_by": {},
+   "ball_end": null,
+   "final_head_room": "pass",
+   "final_blocked_by": {},
+   "result": "pass"
+  },
+  {
+   "name": "FC stack M3 x 20 1",
+   "group": "FC stack",
+   "size": "M3 x 20",
+   "stage": 4,
+   "mode": "stage 4",
+   "into": "Ruthex M3 in deck 1",
+   "seat": [
+    15.25,
+    15.25,
+    -20.7
+   ],
+   "out": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "washer": "none",
+   "head_room": "pass",
+   "head_blocked_by": {},
+   "tool_path": "pass",
+   "tool_blocked_by": {},
+   "ball_end": null,
+   "final_head_room": "pass",
+   "final_blocked_by": {},
+   "result": "pass"
+  },
+  {
+   "name": "FC stack M3 x 20 2",
+   "group": "FC stack",
+   "size": "M3 x 20",
+   "stage": 4,
+   "mode": "stage 4",
+   "into": "Ruthex M3 in deck 1",
+   "seat": [
+    15.25,
+    -15.25,
+    -20.7
+   ],
+   "out": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "washer": "none",
+   "head_room": "pass",
+   "head_blocked_by": {},
+   "tool_path": "pass",
+   "tool_blocked_by": {},
+   "ball_end": null,
+   "final_head_room": "pass",
+   "final_blocked_by": {},
+   "result": "pass"
+  },
+  {
+   "name": "FC stack M3 x 20 3",
+   "group": "FC stack",
+   "size": "M3 x 20",
+   "stage": 4,
+   "mode": "stage 4",
+   "into": "Ruthex M3 in deck 1",
+   "seat": [
+    -15.25,
+    15.25,
+    -20.7
+   ],
+   "out": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "washer": "none",
+   "head_room": "pass",
+   "head_blocked_by": {},
+   "tool_path": "pass",
+   "tool_blocked_by": {},
+   "ball_end": null,
+   "final_head_room": "pass",
+   "final_blocked_by": {},
+   "result": "pass"
+  },
+  {
+   "name": "FC stack M3 x 20 4",
+   "group": "FC stack",
+   "size": "M3 x 20",
+   "stage": 4,
+   "mode": "stage 4",
+   "into": "Ruthex M3 in deck 1",
+   "seat": [
+    -15.25,
+    -15.25,
+    -20.7
+   ],
+   "out": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "washer": "none",
+   "head_room": "pass",
+   "head_blocked_by": {},
+   "tool_path": "pass",
+   "tool_blocked_by": {},
+   "ball_end": null,
+   "final_head_room": "pass",
+   "final_blocked_by": {},
+   "result": "pass"
+  },
+  {
+   "name": "flow M3 x 10 1",
+   "group": "flow",
+   "size": "M3 x 10",
+   "stage": 1,
+   "mode": "bench",
+   "into": "Ruthex M3 insert in the floor boss",
+   "seat": [
+    25.0,
+    17.0,
+    -79.0
+   ],
+   "out": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "washer": "9 x 0.8",
+   "head_room": "pass",
+   "head_blocked_by": {},
+   "tool_path": "pass",
+   "tool_blocked_by": {},
+   "ball_end": null,
+   "final_head_room": "pass",
+   "final_blocked_by": {},
+   "result": "pass"
+  },
+  {
+   "name": "flow M3 x 10 2",
+   "group": "flow",
+   "size": "M3 x 10",
+   "stage": 1,
+   "mode": "bench",
+   "into": "Ruthex M3 insert in the floor boss",
+   "seat": [
+    25.0,
+    -17.0,
+    -79.0
+   ],
+   "out": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "washer": "9 x 0.8",
+   "head_room": "pass",
+   "head_blocked_by": {},
+   "tool_path": "pass",
+   "tool_blocked_by": {},
+   "ball_end": null,
+   "final_head_room": "pass",
+   "final_blocked_by": {},
+   "result": "pass"
+  }
+ ]
+}

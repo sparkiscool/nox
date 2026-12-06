@@ -1,0 +1,2692 @@
+{
+ "name": "Overseer V2 core bench (core_bench.py)",
+ "frame": "claude/duet-version-u2vinb merged frame (front arm tube, KB lugs), design XP -112.45",
+ "interface": "duet/overseer/elec_stack_interface.json",
+ "pads": [
+  {
+   "name": "pad rear +y",
+   "centre": [
+    -48.5,
+    7.0,
+    -69.0
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "top_face_z": -69.0,
+   "d_min_mm": 12.0,
+   "height_mm": 7.0,
+   "web_min_mm": 2.0,
+   "boss_wall_mm": 4.0,
+   "contact": "deck 0's ear plate, \u00d812 face",
+   "clear_round_mm": 1.0,
+   "tag": "C"
+  },
+  {
+   "name": "pad rear -y",
+   "centre": [
+    -48.5,
+    -7.0,
+    -69.0
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "top_face_z": -69.0,
+   "d_min_mm": 12.0,
+   "height_mm": 7.0,
+   "web_min_mm": 2.0,
+   "boss_wall_mm": 4.0,
+   "contact": "deck 0's ear plate, \u00d812 face",
+   "clear_round_mm": 1.0,
+   "tag": "C"
+  },
+  {
+   "name": "pad front +y",
+   "centre": [
+    45.0,
+    22.0,
+    -69.0
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "top_face_z": -69.0,
+   "d_min_mm": 12.0,
+   "height_mm": 7.0,
+   "web_min_mm": 2.0,
+   "boss_wall_mm": 4.0,
+   "contact": "deck 0's ear plate, \u00d812 face",
+   "clear_round_mm": 1.0,
+   "tag": "C"
+  },
+  {
+   "name": "pad front -y",
+   "centre": [
+    45.0,
+    -22.0,
+    -69.0
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "top_face_z": -69.0,
+   "d_min_mm": 12.0,
+   "height_mm": 7.0,
+   "web_min_mm": 2.0,
+   "boss_wall_mm": 4.0,
+   "contact": "deck 0's ear plate, \u00d812 face",
+   "clear_round_mm": 1.0,
+   "tag": "C"
+  }
+ ],
+ "pad_loads": {
+  "pad rear +y": {
+   "tension": 20.72,
+   "compression": 45.53,
+   "shear": 22.13
+  },
+  "pad rear -y": {
+   "tension": 21.01,
+   "compression": 46.03,
+   "shear": 22.16
+  },
+  "pad front +y": {
+   "tension": 52.28,
+   "compression": 63.42,
+   "shear": 23.3
+  },
+  "pad front -y": {
+   "tension": 52.25,
+   "compression": 65.0,
+   "shear": 23.3
+  }
+ },
+ "stack": {
+  "mass_g": 258.0,
+  "cg": [
+   1.0,
+   -0.2,
+   -56.1
+  ],
+  "by_layer": {
+   "deck 0": 158.6,
+   "under deck 0": 6.5,
+   "deck 1": 69.5,
+   "hardware": 23.4
+  }
+ },
+ "meshes_vs_assembly": {
+  "Pi 5 + Active Cooler": "same",
+  "Pi 5 Active Cooler (fins and fan)": "same",
+  "power board": "same (1.6 up)",
+  "FC MicoAir743-Lite": "same (1.6 up)",
+  "UBEC 5 V": "same (1.6 up)",
+  "ESC cap": "same (1.6 up)",
+  "RX XR2": "same (1.6 up)",
+  "light switch": "same (1.6 up)",
+  "buck 12 V": "same",
+  "flow MTF-02P": "same (33 back)",
+  "flow clip": "same (33 back)"
+ },
+ "styles": [
+  {
+   "style": "A pads only (pick)",
+   "what": "the four pads on \u00d812 columns, bars on the bed under the stack, out of every room",
+   "g": 9.8,
+   "truth": "exact: the stack meets the core only at the pads"
+  },
+  {
+   "style": "B pads + the old core's walls",
+   "what": "A plus the old core's front and +y walls as bounding walls",
+   "g": 42.0,
+   "truth": "false: the core is being rebuilt round the pads (its walls are not known yet); the stack's envelope in the interface is the bound instead"
+  },
+  {
+   "style": "C one plate",
+   "what": "the four pads on a 3.0 plate under the whole stack (120 x 60)",
+   "g": 24.0,
+   "truth": "exact at the pads, but the plate fills the room under deck 0 that the buck's ties and the flow clip need"
+  }
+ ],
+ "print": {
+  "core_bench": {
+   "file": "duet/overseer/coupons/core_bench/core_bench.stl",
+   "pose": [
+    [
+     1.0,
+     -0.0,
+     0.0,
+     57.5
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     31.0
+    ],
+    [
+     -0.0,
+     -0.0,
+     1.0,
+     88.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "material": "pctg",
+   "solid": "PASS",
+   "solid_line": "PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [9247.0], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 21, 'ok': True}",
+   "g": 18.8,
+   "g_print": 9.8,
+   "walls": 4,
+   "infill": 0.15,
+   "size": [
+    111.5,
+    62.0,
+    19.0
+   ],
+   "bed_mm2": 1966.0,
+   "support_g": 0.3,
+   "minutes": 72.0,
+   "fits": true,
+   "material_label": "PCTG (3D-Fuel Tough Pro)"
+  },
+  "stack_deck0": {
+   "file": "duet/overseer/coupons/core_bench/stack_deck0.stl",
+   "pose": [
+    [
+     -1.0,
+     -0.0,
+     0.0,
+     51.200001
+    ],
+    [
+     0.0,
+     -1.0,
+     0.0,
+     28.5
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     76.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "material": "pctg_cf",
+   "solid": "PASS",
+   "solid_line": "PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [5686.4], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 2, 'ok': True}",
+   "g": 17.6,
+   "g_print": 13.5,
+   "walls": 4,
+   "infill": 0.4,
+   "size": [
+    105.7,
+    57.0,
+    12.5
+   ],
+   "bed_mm2": 2311.0,
+   "support_g": 0.9,
+   "minutes": 66.0,
+   "fits": true,
+   "material_label": "PCTG-CF (RANKI CF PCTG)"
+  },
+  "stack_deck1": {
+   "file": "duet/overseer/coupons/core_bench/stack_deck1.stl",
+   "pose": [
+    [
+     -1.0,
+     -0.0,
+     0.0,
+     56.0
+    ],
+    [
+     0.0,
+     -1.0,
+     -0.0,
+     29.5
+    ],
+    [
+     0.0,
+     -0.0,
+     1.0,
+     41.900002
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "material": "pctg_cf",
+   "solid": "PASS",
+   "solid_line": "PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [7035.5], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 0, 'ok': True}",
+   "g": 20.5,
+   "g_print": 15.2,
+   "walls": 4,
+   "infill": 0.4,
+   "size": [
+    102.5,
+    63.0,
+    6.0
+   ],
+   "bed_mm2": 4292.0,
+   "support_g": 0.0,
+   "minutes": 73.0,
+   "fits": true,
+   "material_label": "PCTG-CF (RANKI CF PCTG)"
+  }
+ },
+ "prompt": "Print and slicing session (opus, medium, computer control on the laptop). In the nox clone: git fetch, check out claude/duet-version-u2vinb (the Duet branch).\nParts: Overseer V2 core bench (the core's four pads) and the electronics stack's two decks (the real parts), folder duet/overseer/coupons/core_bench:\n  core_bench.stl: PCTG (3D-Fuel Tough Pro), 111.5 x 62.0 x 19.0 mm, 4 walls, 15 % gyroid, about 9.8 g, support about 0.3 g (E)\n  stack_deck0.stl: PCTG-CF (RANKI CF PCTG), 105.7 x 57.0 x 12.5 mm, 4 walls, 40 % gyroid, about 13.5 g, support about 0.9 g (E)\n  stack_deck1.stl: PCTG-CF, 102.5 x 63.0 x 6.0 mm, 4 walls, 40 % gyroid, about 15.2 g, support about 0.0 g (E)\nAll three read solid_check PASS on these exact files.\nBambu Studio, A1 mini, hardened 0.4 nozzle, 0.20 mm layers, 5 top and 5 bottom layers. Import each file as saved (flat side down, do not re-orient). Tree(auto) supports 30 deg global, kept out of every hole. Two plates: the bench in PCTG, the two decks together in PCTG-CF.\nCtrl+R slice each plate; report time, filament g and support g per plate (the estimate is about 1.2 g of support in all; if a plate's support is over 25 % of its parts' mass, stop and tell Spark). Check these holes stay free of support: the bench's four \u00d84.0 insert holes; deck 0's four \u00d83.6 post bores, two \u00d84.0 flow-boss holes and four \u00d83.4 ear holes; deck 1's four \u00d84.0 boss holes, four \u00d82.9 standoff holes and every zip-tie slot.\nSend to the A1 mini only after Spark says go.",
+ "install": {
+  "order": [
+   "pad insert 1",
+   "pad insert 2",
+   "pad insert 3",
+   "pad insert 4",
+   "post insert 1",
+   "post insert 2",
+   "post insert 3",
+   "post insert 4",
+   "flow insert 1",
+   "flow insert 2",
+   "flow clip",
+   "flow screw 1",
+   "flow screw 2",
+   "deck 0",
+   "pad bolt 1",
+   "pad bolt 1 head",
+   "pad bolt 2",
+   "pad bolt 2 head",
+   "pad bolt 3",
+   "pad bolt 3 head",
+   "pad bolt 4",
+   "pad bolt 4 head",
+   "buck",
+   "buck tie 1",
+   "buck tie 2",
+   "Pi",
+   "standoff 1",
+   "standoff 1 turn",
+   "standoff 2",
+   "standoff 2 turn",
+   "standoff 3",
+   "standoff 3 turn",
+   "standoff 4",
+   "standoff 4 turn",
+   "deck 1 insert 1",
+   "deck 1 insert 2",
+   "deck 1 insert 3",
+   "deck 1 insert 4",
+   "deck 1",
+   "deck 1 screw 1",
+   "deck 1 screw 1 head",
+   "deck 1 screw 2",
+   "deck 1 screw 2 head",
+   "deck 1 screw 3",
+   "deck 1 screw 3 head",
+   "deck 1 screw 4",
+   "deck 1 screw 4 head",
+   "UBEC 5 V",
+   "UBEC 5 V tie 1",
+   "UBEC 5 V tie 2",
+   "RX XR2",
+   "RX XR2 tie 1",
+   "light switch",
+   "light switch tie 1",
+   "ESC cap",
+   "ESC cap tie 1",
+   "power board",
+   "FC",
+   "FC screw 1",
+   "FC screw 1 head",
+   "FC screw 2",
+   "FC screw 2 head",
+   "FC screw 3",
+   "FC screw 3 head",
+   "FC screw 4",
+   "FC screw 4 head"
+  ],
+  "ways": {
+   "flow clip": "up under deck 0's bosses",
+   "deck 0": "down from above",
+   "buck": "down from above",
+   "Pi": "down from above",
+   "standoff 1": "down through the Pi's hole",
+   "standoff 2": "down through the Pi's hole",
+   "standoff 3": "down through the Pi's hole",
+   "standoff 4": "down through the Pi's hole",
+   "deck 1": "down from above",
+   "UBEC 5 V": "down from above",
+   "RX XR2": "down from above",
+   "light switch": "down from above",
+   "ESC cap": "down from above",
+   "power board": "down from above",
+   "FC": "down from above"
+  },
+  "fixed_order": [
+   {
+    "first": "pad insert 1",
+    "then": "deck 0",
+    "because": "deck 0 in place blocks pad insert 1 (31.48 mm3)"
+   },
+   {
+    "first": "pad insert 1",
+    "then": "deck 1",
+    "because": "deck 1 in place blocks pad insert 1 (54.75 mm3)"
+   },
+   {
+    "first": "pad insert 2",
+    "then": "deck 0",
+    "because": "deck 0 in place blocks pad insert 2 (31.48 mm3)"
+   },
+   {
+    "first": "pad insert 2",
+    "then": "deck 1",
+    "because": "deck 1 in place blocks pad insert 2 (54.75 mm3)"
+   },
+   {
+    "first": "pad insert 3",
+    "then": "deck 0",
+    "because": "deck 0 in place blocks pad insert 3 (31.48 mm3)"
+   },
+   {
+    "first": "pad insert 3",
+    "then": "Pi",
+    "because": "Pi in place blocks pad insert 3 (112.24 mm3)"
+   },
+   {
+    "first": "pad insert 3",
+    "then": "deck 1",
+    "because": "deck 1 in place blocks pad insert 3 (194.44 mm3)"
+   },
+   {
+    "first": "pad insert 3",
+    "then": "UBEC 5 V",
+    "because": "UBEC 5 V in place blocks pad insert 3 (427.7 mm3)"
+   },
+   {
+    "first": "pad insert 4",
+    "then": "deck 0",
+    "because": "deck 0 in place blocks pad insert 4 (31.48 mm3)"
+   },
+   {
+    "first": "pad insert 4",
+    "then": "Pi",
+    "because": "Pi in place blocks pad insert 4 (151.98 mm3)"
+   },
+   {
+    "first": "pad insert 4",
+    "then": "deck 1",
+    "because": "deck 1 in place blocks pad insert 4 (230.26 mm3)"
+   },
+   {
+    "first": "pad insert 4",
+    "then": "UBEC 5 V",
+    "because": "UBEC 5 V in place blocks pad insert 4 (432.74 mm3)"
+   },
+   {
+    "first": "pad insert 4",
+    "then": "RX XR2",
+    "because": "RX XR2 in place blocks pad insert 4 (47.39 mm3)"
+   },
+   {
+    "first": "post insert 1",
+    "then": "Pi",
+    "because": "Pi in place blocks post insert 1 (47.22 mm3)"
+   },
+   {
+    "first": "post insert 1",
+    "then": "standoff 1",
+    "because": "standoff 1 in place blocks post insert 1 (411.78 mm3)"
+   },
+   {
+    "first": "post insert 1",
+    "then": "deck 1",
+    "because": "deck 1 in place blocks post insert 1 (217.23 mm3)"
+   },
+   {
+    "first": "post insert 1",
+    "then": "power board",
+    "because": "power board in place blocks post insert 1 (20.84 mm3)"
+   },
+   {
+    "first": "post insert 2",
+    "then": "Pi",
+    "because": "Pi in place blocks post insert 2 (23.2 mm3)"
+   },
+   {
+    "first": "post insert 2",
+    "then": "standoff 2",
+    "because": "standoff 2 in place blocks post insert 2 (411.78 mm3)"
+   },
+   {
+    "first": "post insert 2",
+    "then": "deck 1",
+    "because": "deck 1 in place blocks post insert 2 (217.23 mm3)"
+   },
+   {
+    "first": "post insert 2",
+    "then": "power board",
+    "because": "power board in place blocks post insert 2 (20.84 mm3)"
+   },
+   {
+    "first": "post insert 3",
+    "then": "Pi",
+    "because": "Pi in place blocks post insert 3 (22.02 mm3)"
+   },
+   {
+    "first": "post insert 3",
+    "then": "standoff 3",
+    "because": "standoff 3 in place blocks post insert 3 (411.78 mm3)"
+   },
+   {
+    "first": "post insert 3",
+    "then": "deck 1",
+    "because": "deck 1 in place blocks post insert 3 (211.96 mm3)"
+   },
+   {
+    "first": "post insert 3",
+    "then": "ESC cap",
+    "because": "ESC cap in place blocks post insert 3 (31.91 mm3)"
+   },
+   {
+    "first": "post insert 4",
+    "then": "Pi",
+    "because": "Pi in place blocks post insert 4 (22.02 mm3)"
+   },
+   {
+    "first": "post insert 4",
+    "then": "standoff 4",
+    "because": "standoff 4 in place blocks post insert 4 (411.78 mm3)"
+   },
+   {
+    "first": "post insert 4",
+    "then": "deck 1",
+    "because": "deck 1 in place blocks post insert 4 (211.96 mm3)"
+   },
+   {
+    "first": "post insert 4",
+    "then": "light switch",
+    "because": "light switch in place blocks post insert 4 (43.46 mm3)"
+   },
+   {
+    "first": "flow insert 1",
+    "then": "flow clip",
+    "because": "flow clip in place blocks flow insert 1 (31.48 mm3)"
+   },
+   {
+    "first": "flow insert 1",
+    "then": "deck 0",
+    "because": "deck 0 in place blocks flow insert 1 (105.47 mm3)"
+   },
+   {
+    "first": "flow insert 2",
+    "then": "flow clip",
+    "because": "flow clip in place blocks flow insert 2 (31.48 mm3)"
+   },
+   {
+    "first": "flow insert 2",
+    "then": "deck 0",
+    "because": "deck 0 in place blocks flow insert 2 (105.47 mm3)"
+   },
+   {
+    "first": "deck 0",
+    "then": "buck",
+    "because": "buck in place blocks deck 0 (at 1.0 mm, 309.12 mm3)"
+   },
+   {
+    "first": "deck 0",
+    "then": "Pi",
+    "because": "Pi in place blocks deck 0 (at 1.0 mm, 152.33 mm3)"
+   },
+   {
+    "first": "deck 0",
+    "then": "standoff 1",
+    "because": "standoff 1 in place blocks deck 0 (at 2.0 mm, 4.65 mm3)"
+   },
+   {
+    "first": "deck 0",
+    "then": "standoff 2",
+    "because": "standoff 2 in place blocks deck 0 (at 2.0 mm, 4.65 mm3)"
+   },
+   {
+    "first": "deck 0",
+    "then": "standoff 3",
+    "because": "standoff 3 in place blocks deck 0 (at 2.0 mm, 4.65 mm3)"
+   },
+   {
+    "first": "deck 0",
+    "then": "standoff 4",
+    "because": "standoff 4 in place blocks deck 0 (at 2.0 mm, 4.65 mm3)"
+   },
+   {
+    "first": "deck 0",
+    "then": "deck 1",
+    "because": "deck 1 in place blocks deck 0 (at 22.0 mm, 63.99 mm3)"
+   },
+   {
+    "first": "deck 0",
+    "then": "light switch",
+    "because": "light switch in place blocks deck 0 (at 25.0 mm, 0.35 mm3)"
+   },
+   {
+    "first": "deck 0",
+    "then": "ESC cap",
+    "because": "ESC cap in place blocks deck 0 (at 27.0 mm, 2.73 mm3)"
+   },
+   {
+    "first": "deck 0",
+    "then": "UBEC 5 V",
+    "because": "UBEC 5 V in place blocks deck 0 (at 28.0 mm, 183.48 mm3)"
+   },
+   {
+    "first": "deck 0",
+    "then": "RX XR2",
+    "because": "RX XR2 in place blocks deck 0 (at 28.0 mm, 6.97 mm3)"
+   },
+   {
+    "first": "deck 0",
+    "then": "power board",
+    "because": "power board in place blocks deck 0 (at 28.0 mm, 3.97 mm3)"
+   },
+   {
+    "first": "deck 0",
+    "then": "FC",
+    "because": "FC in place blocks deck 0 (at 50.0 mm, 117.03 mm3)"
+   },
+   {
+    "first": "pad bolt 1",
+    "then": "deck 1",
+    "because": "deck 1 in place blocks pad bolt 1 (2.04 mm3)"
+   },
+   {
+    "first": "pad bolt 2",
+    "then": "deck 1",
+    "because": "deck 1 in place blocks pad bolt 2 (2.04 mm3)"
+   },
+   {
+    "first": "pad bolt 3",
+    "then": "Pi",
+    "because": "Pi in place blocks pad bolt 3 (13.33 mm3)"
+   },
+   {
+    "first": "pad bolt 3",
+    "then": "deck 1",
+    "because": "deck 1 in place blocks pad bolt 3 (58.34 mm3)"
+   },
+   {
+    "first": "pad bolt 3",
+    "then": "UBEC 5 V",
+    "because": "UBEC 5 V in place blocks pad bolt 3 (130.37 mm3)"
+   },
+   {
+    "first": "pad bolt 4",
+    "then": "Pi",
+    "because": "Pi in place blocks pad bolt 4 (15.4 mm3)"
+   },
+   {
+    "first": "pad bolt 4",
+    "then": "deck 1",
+    "because": "deck 1 in place blocks pad bolt 4 (58.34 mm3)"
+   },
+   {
+    "first": "pad bolt 4",
+    "then": "UBEC 5 V",
+    "because": "UBEC 5 V in place blocks pad bolt 4 (130.98 mm3)"
+   },
+   {
+    "first": "buck",
+    "then": "Pi",
+    "because": "Pi in place blocks buck (at 4.0 mm, 10.29 mm3)"
+   },
+   {
+    "first": "buck",
+    "then": "deck 1",
+    "because": "deck 1 in place blocks buck (at 25.0 mm, 5.82 mm3)"
+   },
+   {
+    "first": "buck",
+    "then": "UBEC 5 V",
+    "because": "UBEC 5 V in place blocks buck (at 28.0 mm, 6.27 mm3)"
+   },
+   {
+    "first": "Pi",
+    "then": "standoff 1",
+    "because": "standoff 1 in place blocks Pi (at 1.0 mm, 42.29 mm3)"
+   },
+   {
+    "first": "Pi",
+    "then": "standoff 2",
+    "because": "standoff 2 in place blocks Pi (at 1.0 mm, 15.99 mm3)"
+   },
+   {
+    "first": "Pi",
+    "then": "standoff 3",
+    "because": "standoff 3 in place blocks Pi (at 1.0 mm, 15.99 mm3)"
+   },
+   {
+    "first": "Pi",
+    "then": "standoff 4",
+    "because": "standoff 4 in place blocks Pi (at 1.0 mm, 15.99 mm3)"
+   },
+   {
+    "first": "Pi",
+    "then": "deck 1",
+    "because": "deck 1 in place blocks Pi (at 5.0 mm, 227.66 mm3)"
+   },
+   {
+    "first": "Pi",
+    "then": "UBEC 5 V",
+    "because": "UBEC 5 V in place blocks Pi (at 8.0 mm, 122.31 mm3)"
+   },
+   {
+    "first": "Pi",
+    "then": "light switch",
+    "because": "light switch in place blocks Pi (at 10.0 mm, 55.76 mm3)"
+   },
+   {
+    "first": "Pi",
+    "then": "ESC cap",
+    "because": "ESC cap in place blocks Pi (at 10.0 mm, 27.98 mm3)"
+   },
+   {
+    "first": "Pi",
+    "then": "power board",
+    "because": "power board in place blocks Pi (at 13.0 mm, 498.62 mm3)"
+   },
+   {
+    "first": "Pi",
+    "then": "RX XR2",
+    "because": "RX XR2 in place blocks Pi (at 24.0 mm, 7.0 mm3)"
+   },
+   {
+    "first": "Pi",
+    "then": "FC",
+    "because": "FC in place blocks Pi (at 25.0 mm, 55.47 mm3)"
+   },
+   {
+    "first": "standoff 1",
+    "then": "deck 1",
+    "because": "deck 1 in place blocks standoff 1 (at 1.0 mm, 15.2 mm3)"
+   },
+   {
+    "first": "standoff 1 turn",
+    "then": "deck 1",
+    "because": "deck 1 in place blocks standoff 1 turn (130.04 mm3)"
+   },
+   {
+    "first": "standoff 1 turn",
+    "then": "power board",
+    "because": "power board in place blocks standoff 1 turn (7.85 mm3)"
+   },
+   {
+    "first": "standoff 2",
+    "then": "deck 1",
+    "because": "deck 1 in place blocks standoff 2 (at 1.0 mm, 15.2 mm3)"
+   },
+   {
+    "first": "standoff 2 turn",
+    "then": "deck 1",
+    "because": "deck 1 in place blocks standoff 2 turn (130.04 mm3)"
+   },
+   {
+    "first": "standoff 2 turn",
+    "then": "power board",
+    "because": "power board in place blocks standoff 2 turn (7.85 mm3)"
+   },
+   {
+    "first": "standoff 3",
+    "then": "deck 1",
+    "because": "deck 1 in place blocks standoff 3 (at 1.0 mm, 15.2 mm3)"
+   },
+   {
+    "first": "standoff 3",
+    "then": "ESC cap",
+    "because": "ESC cap in place blocks standoff 3 (at 5.0 mm, 0.1 mm3)"
+   },
+   {
+    "first": "standoff 3 turn",
+    "then": "deck 1",
+    "because": "deck 1 in place blocks standoff 3 turn (130.04 mm3)"
+   },
+   {
+    "first": "standoff 3 turn",
+    "then": "ESC cap",
+    "because": "ESC cap in place blocks standoff 3 turn (6.96 mm3)"
+   },
+   {
+    "first": "standoff 4",
+    "then": "deck 1",
+    "because": "deck 1 in place blocks standoff 4 (at 1.0 mm, 15.2 mm3)"
+   },
+   {
+    "first": "standoff 4 turn",
+    "then": "deck 1",
+    "because": "deck 1 in place blocks standoff 4 turn (130.04 mm3)"
+   },
+   {
+    "first": "standoff 4 turn",
+    "then": "light switch",
+    "because": "light switch in place blocks standoff 4 turn (8.58 mm3)"
+   },
+   {
+    "first": "deck 1 insert 1",
+    "then": "power board",
+    "because": "power board in place blocks deck 1 insert 1 (81.06 mm3)"
+   },
+   {
+    "first": "deck 1 insert 1",
+    "then": "FC",
+    "because": "FC in place blocks deck 1 insert 1 (11.1 mm3)"
+   },
+   {
+    "first": "deck 1 insert 2",
+    "then": "power board",
+    "because": "power board in place blocks deck 1 insert 2 (81.06 mm3)"
+   },
+   {
+    "first": "deck 1 insert 2",
+    "then": "FC",
+    "because": "FC in place blocks deck 1 insert 2 (105.1 mm3)"
+   },
+   {
+    "first": "deck 1 insert 3",
+    "then": "power board",
+    "because": "power board in place blocks deck 1 insert 3 (81.06 mm3)"
+   },
+   {
+    "first": "deck 1 insert 3",
+    "then": "FC",
+    "because": "FC in place blocks deck 1 insert 3 (11.1 mm3)"
+   },
+   {
+    "first": "deck 1 insert 4",
+    "then": "power board",
+    "because": "power board in place blocks deck 1 insert 4 (81.06 mm3)"
+   },
+   {
+    "first": "deck 1 insert 4",
+    "then": "FC",
+    "because": "FC in place blocks deck 1 insert 4 (11.1 mm3)"
+   },
+   {
+    "first": "deck 1",
+    "then": "UBEC 5 V",
+    "because": "UBEC 5 V in place blocks deck 1 (at 1.0 mm, 771.52 mm3)"
+   },
+   {
+    "first": "deck 1",
+    "then": "RX XR2",
+    "because": "RX XR2 in place blocks deck 1 (at 1.0 mm, 16.0 mm3)"
+   },
+   {
+    "first": "deck 1",
+    "then": "light switch",
+    "because": "light switch in place blocks deck 1 (at 1.0 mm, 200.0 mm3)"
+   },
+   {
+    "first": "deck 1",
+    "then": "ESC cap",
+    "because": "ESC cap in place blocks deck 1 (at 1.0 mm, 80.82 mm3)"
+   },
+   {
+    "first": "deck 1",
+    "then": "power board",
+    "because": "power board in place blocks deck 1 (at 1.0 mm, 262.75 mm3)"
+   },
+   {
+    "first": "deck 1",
+    "then": "FC",
+    "because": "FC in place blocks deck 1 (at 13.0 mm, 64.91 mm3)"
+   },
+   {
+    "first": "power board",
+    "then": "FC",
+    "because": "FC in place blocks power board (at 1.0 mm, 28.47 mm3)"
+   }
+  ],
+  "problems": [],
+  "steps": {
+   "pad insert 1": {
+    "kind": "tool",
+    "tool": "insert iron: \u00d85 x 15 tip on a \u00d810 x 45 barrel (E)",
+    "bench": {},
+    "before": {
+     "deck 0": 31.48,
+     "pad bolt 1 head": 58.41,
+     "deck 1": 54.75
+    },
+    "tilt": null,
+    "off": false
+   },
+   "pad insert 2": {
+    "kind": "tool",
+    "tool": "insert iron: \u00d85 x 15 tip on a \u00d810 x 45 barrel (E)",
+    "bench": {},
+    "before": {
+     "deck 0": 31.48,
+     "pad bolt 2 head": 58.41,
+     "deck 1": 54.75
+    },
+    "tilt": null,
+    "off": false
+   },
+   "pad insert 3": {
+    "kind": "tool",
+    "tool": "insert iron: \u00d85 x 15 tip on a \u00d810 x 45 barrel (E)",
+    "bench": {},
+    "before": {
+     "deck 0": 31.48,
+     "pad bolt 3 head": 58.41,
+     "Pi": 112.24,
+     "deck 1": 194.44,
+     "UBEC 5 V": 427.7
+    },
+    "tilt": null,
+    "off": false
+   },
+   "pad insert 4": {
+    "kind": "tool",
+    "tool": "insert iron: \u00d85 x 15 tip on a \u00d810 x 45 barrel (E)",
+    "bench": {},
+    "before": {
+     "deck 0": 31.48,
+     "pad bolt 4 head": 58.41,
+     "Pi": 151.98,
+     "deck 1": 230.26,
+     "UBEC 5 V": 432.74,
+     "RX XR2": 47.39
+    },
+    "tilt": null,
+    "off": false
+   },
+   "post insert 1": {
+    "kind": "tool",
+    "tool": "insert iron: \u00d85 x 15 tip on a \u00d810 x 45 barrel (E)",
+    "bench": {},
+    "before": {
+     "Pi": 47.22,
+     "standoff 1": 411.78,
+     "deck 1": 217.23,
+     "deck 1 screw 1 head": 43.01,
+     "power board": 20.84
+    },
+    "tilt": null,
+    "off": false
+   },
+   "post insert 2": {
+    "kind": "tool",
+    "tool": "insert iron: \u00d85 x 15 tip on a \u00d810 x 45 barrel (E)",
+    "bench": {},
+    "before": {
+     "Pi": 23.2,
+     "standoff 2": 411.78,
+     "deck 1": 217.23,
+     "deck 1 screw 2 head": 43.01,
+     "power board": 20.84
+    },
+    "tilt": null,
+    "off": false
+   },
+   "post insert 3": {
+    "kind": "tool",
+    "tool": "insert iron: \u00d85 x 15 tip on a \u00d810 x 45 barrel (E)",
+    "bench": {},
+    "before": {
+     "Pi": 22.02,
+     "standoff 3": 411.78,
+     "deck 1": 211.96,
+     "deck 1 screw 3 head": 43.01,
+     "ESC cap": 31.91
+    },
+    "tilt": null,
+    "off": false
+   },
+   "post insert 4": {
+    "kind": "tool",
+    "tool": "insert iron: \u00d85 x 15 tip on a \u00d810 x 45 barrel (E)",
+    "bench": {},
+    "before": {
+     "Pi": 22.02,
+     "standoff 4": 411.78,
+     "deck 1": 211.96,
+     "deck 1 screw 4 head": 43.01,
+     "light switch": 43.46
+    },
+    "tilt": null,
+    "off": false
+   },
+   "flow insert 1": {
+    "kind": "tool",
+    "tool": "insert iron: \u00d85 x 15 tip on a \u00d810 x 45 barrel (E)",
+    "bench": {},
+    "before": {
+     "flow clip": 31.48,
+     "deck 0": 105.47
+    },
+    "tilt": null,
+    "off": true
+   },
+   "flow insert 2": {
+    "kind": "tool",
+    "tool": "insert iron: \u00d85 x 15 tip on a \u00d810 x 45 barrel (E)",
+    "bench": {},
+    "before": {
+     "flow clip": 31.48,
+     "deck 0": 105.47
+    },
+    "tilt": null,
+    "off": true
+   },
+   "flow clip": {
+    "kind": "part",
+    "ways": [
+     {
+      "way": "up under deck 0's bosses",
+      "path": [
+       [
+        0,
+        0,
+        -30.0
+       ]
+      ],
+      "bench": {},
+      "before": {}
+     }
+    ],
+    "pose_overlap": {
+     "deck 0": 4789.25
+    }
+   },
+   "flow screw 1": {
+    "kind": "tool",
+    "tool": "hex key / driver \u00d85 x 60 (screws.py TOOL)",
+    "bench": {},
+    "before": {},
+    "tilt": null,
+    "off": true
+   },
+   "flow screw 2": {
+    "kind": "tool",
+    "tool": "hex key / driver \u00d85 x 60 (screws.py TOOL)",
+    "bench": {},
+    "before": {},
+    "tilt": null,
+    "off": true
+   },
+   "deck 0": {
+    "kind": "part",
+    "ways": [
+     {
+      "way": "down from above",
+      "path": [
+       [
+        0,
+        0,
+        90.0
+       ]
+      ],
+      "bench": {},
+      "before": {
+       "pad bolt 1 head": [
+        1.0,
+        16.33
+       ],
+       "pad bolt 2 head": [
+        1.0,
+        16.33
+       ],
+       "pad bolt 3 head": [
+        1.0,
+        16.33
+       ],
+       "pad bolt 4 head": [
+        1.0,
+        16.33
+       ],
+       "buck": [
+        1.0,
+        309.12
+       ],
+       "Pi": [
+        1.0,
+        152.33
+       ],
+       "standoff 1": [
+        2.0,
+        4.65
+       ],
+       "standoff 2": [
+        2.0,
+        4.65
+       ],
+       "standoff 3": [
+        2.0,
+        4.65
+       ],
+       "standoff 4": [
+        2.0,
+        4.65
+       ],
+       "deck 1": [
+        22.0,
+        63.99
+       ],
+       "deck 1 screw 1 head": [
+        25.0,
+        2.86
+       ],
+       "deck 1 screw 2 head": [
+        25.0,
+        2.86
+       ],
+       "deck 1 screw 3 head": [
+        25.0,
+        2.86
+       ],
+       "deck 1 screw 4 head": [
+        25.0,
+        2.86
+       ],
+       "light switch": [
+        25.0,
+        0.35
+       ],
+       "ESC cap": [
+        27.0,
+        2.73
+       ],
+       "UBEC 5 V": [
+        28.0,
+        183.48
+       ],
+       "RX XR2": [
+        28.0,
+        6.97
+       ],
+       "power board": [
+        28.0,
+        3.97
+       ],
+       "FC": [
+        50.0,
+        117.03
+       ],
+       "FC screw 1 head": [
+        53.0,
+        17.19
+       ],
+       "FC screw 2 head": [
+        53.0,
+        17.19
+       ]
+      }
+     },
+     {
+      "way": "in from -y over the pads",
+      "path": [
+       [
+        0,
+        0,
+        8.0
+       ],
+       [
+        0,
+        -95.0,
+        8.0
+       ]
+      ],
+      "bench": {},
+      "before": {
+       "pad bolt 1 head": [
+        1.0,
+        16.33
+       ],
+       "pad bolt 2 head": [
+        1.0,
+        16.33
+       ],
+       "pad bolt 3 head": [
+        1.0,
+        16.33
+       ],
+       "pad bolt 4 head": [
+        1.0,
+        16.33
+       ],
+       "buck": [
+        1.0,
+        309.12
+       ],
+       "Pi": [
+        1.0,
+        152.33
+       ],
+       "standoff 1": [
+        2.0,
+        4.65
+       ],
+       "standoff 2": [
+        2.0,
+        4.65
+       ],
+       "standoff 3": [
+        2.0,
+        4.65
+       ],
+       "standoff 4": [
+        2.0,
+        4.65
+       ]
+      }
+     }
+    ],
+    "pose_overlap": {
+     "flow clip": 4789.25
+    }
+   },
+   "pad bolt 1": {
+    "kind": "tool",
+    "tool": "hex key / driver \u00d85 x 60 (screws.py TOOL)",
+    "bench": {},
+    "before": {
+     "deck 1": 2.04
+    },
+    "tilt": null,
+    "off": false
+   },
+   "pad bolt 1 head": {
+    "kind": "hw",
+    "bench": {},
+    "before": {}
+   },
+   "pad bolt 2": {
+    "kind": "tool",
+    "tool": "hex key / driver \u00d85 x 60 (screws.py TOOL)",
+    "bench": {},
+    "before": {
+     "deck 1": 2.04
+    },
+    "tilt": null,
+    "off": false
+   },
+   "pad bolt 2 head": {
+    "kind": "hw",
+    "bench": {},
+    "before": {}
+   },
+   "pad bolt 3": {
+    "kind": "tool",
+    "tool": "hex key / driver \u00d85 x 60 (screws.py TOOL)",
+    "bench": {},
+    "before": {
+     "Pi": 13.33,
+     "deck 1": 58.34,
+     "UBEC 5 V": 130.37
+    },
+    "tilt": null,
+    "off": false
+   },
+   "pad bolt 3 head": {
+    "kind": "hw",
+    "bench": {},
+    "before": {}
+   },
+   "pad bolt 4": {
+    "kind": "tool",
+    "tool": "hex key / driver \u00d85 x 60 (screws.py TOOL)",
+    "bench": {},
+    "before": {
+     "Pi": 15.4,
+     "deck 1": 58.34,
+     "UBEC 5 V": 130.98
+    },
+    "tilt": null,
+    "off": false
+   },
+   "pad bolt 4 head": {
+    "kind": "hw",
+    "bench": {},
+    "before": {}
+   },
+   "buck": {
+    "kind": "part",
+    "ways": [
+     {
+      "way": "down from above",
+      "path": [
+       [
+        0,
+        0,
+        90.0
+       ]
+      ],
+      "bench": {},
+      "before": {
+       "Pi": [
+        4.0,
+        10.29
+       ],
+       "deck 1": [
+        25.0,
+        5.82
+       ],
+       "UBEC 5 V": [
+        28.0,
+        6.27
+       ]
+      }
+     },
+     {
+      "way": "in from -y, over its rail",
+      "path": [
+       [
+        0,
+        0,
+        6.0
+       ],
+       [
+        0,
+        -80.0,
+        6.0
+       ]
+      ],
+      "bench": {},
+      "before": {
+       "Pi": [
+        4.0,
+        10.29
+       ],
+       "deck 0": [
+        9.0,
+        8.43
+       ],
+       "pad bolt 4 head": [
+        16.0,
+        4.11
+       ]
+      }
+     }
+    ],
+    "pose_overlap": {}
+   },
+   "buck tie 1": {
+    "kind": "tie",
+    "bench": {},
+    "before": {}
+   },
+   "buck tie 2": {
+    "kind": "tie",
+    "bench": {},
+    "before": {}
+   },
+   "Pi": {
+    "kind": "part",
+    "ways": [
+     {
+      "way": "down from above",
+      "path": [
+       [
+        0,
+        0,
+        90.0
+       ]
+      ],
+      "bench": {},
+      "before": {
+       "standoff 1": [
+        1.0,
+        42.29
+       ],
+       "standoff 2": [
+        1.0,
+        15.99
+       ],
+       "standoff 3": [
+        1.0,
+        15.99
+       ],
+       "standoff 4": [
+        1.0,
+        15.99
+       ],
+       "deck 1": [
+        5.0,
+        227.66
+       ],
+       "UBEC 5 V": [
+        8.0,
+        122.31
+       ],
+       "light switch": [
+        10.0,
+        55.76
+       ],
+       "ESC cap": [
+        10.0,
+        27.98
+       ],
+       "power board": [
+        13.0,
+        498.62
+       ],
+       "deck 1 screw 1 head": [
+        20.0,
+        1.51
+       ],
+       "deck 1 screw 2 head": [
+        24.0,
+        11.49
+       ],
+       "deck 1 screw 3 head": [
+        24.0,
+        11.49
+       ],
+       "deck 1 screw 4 head": [
+        24.0,
+        11.49
+       ],
+       "RX XR2": [
+        24.0,
+        7.0
+       ],
+       "FC": [
+        25.0,
+        55.47
+       ],
+       "FC screw 1 head": [
+        28.0,
+        4.93
+       ],
+       "FC screw 2 head": [
+        28.0,
+        4.93
+       ],
+       "FC screw 3 head": [
+        28.0,
+        8.81
+       ],
+       "FC screw 4 head": [
+        28.0,
+        8.81
+       ]
+      }
+     },
+     {
+      "way": "in from -y over the posts",
+      "path": [
+       [
+        0,
+        0,
+        1.0
+       ],
+       [
+        0,
+        -95.0,
+        1.0
+       ]
+      ],
+      "bench": {},
+      "before": {
+       "standoff 1": [
+        1.0,
+        42.29
+       ],
+       "standoff 2": [
+        1.0,
+        15.99
+       ],
+       "standoff 3": [
+        1.0,
+        15.99
+       ],
+       "standoff 4": [
+        1.0,
+        15.99
+       ]
+      }
+     }
+    ],
+    "pose_overlap": {
+     "standoff 1": 26.3
+    }
+   },
+   "standoff 1": {
+    "kind": "part",
+    "ways": [
+     {
+      "way": "down through the Pi's hole",
+      "path": [
+       [
+        0,
+        0,
+        40.0
+       ]
+      ],
+      "bench": {},
+      "before": {
+       "deck 1": [
+        1.0,
+        15.2
+       ],
+       "deck 1 screw 1 head": [
+        4.0,
+        17.2
+       ]
+      }
+     }
+    ],
+    "pose_overlap": {
+     "Pi": 26.3
+    }
+   },
+   "standoff 1 turn": {
+    "kind": "tool",
+    "tool": "5 mm hex socket \u00d88 x 40 for the standoffs (E; fingers do it too)",
+    "bench": {},
+    "before": {
+     "deck 1": 130.04,
+     "deck 1 screw 1 head": 43.01,
+     "power board": 7.85
+    },
+    "tilt": null,
+    "off": false
+   },
+   "standoff 2": {
+    "kind": "part",
+    "ways": [
+     {
+      "way": "down through the Pi's hole",
+      "path": [
+       [
+        0,
+        0,
+        40.0
+       ]
+      ],
+      "bench": {},
+      "before": {
+       "deck 1": [
+        1.0,
+        15.2
+       ],
+       "deck 1 screw 2 head": [
+        4.0,
+        17.2
+       ]
+      }
+     }
+    ],
+    "pose_overlap": {}
+   },
+   "standoff 2 turn": {
+    "kind": "tool",
+    "tool": "5 mm hex socket \u00d88 x 40 for the standoffs (E; fingers do it too)",
+    "bench": {},
+    "before": {
+     "deck 1": 130.04,
+     "deck 1 screw 2 head": 43.01,
+     "power board": 7.85
+    },
+    "tilt": null,
+    "off": false
+   },
+   "standoff 3": {
+    "kind": "part",
+    "ways": [
+     {
+      "way": "down through the Pi's hole",
+      "path": [
+       [
+        0,
+        0,
+        40.0
+       ]
+      ],
+      "bench": {},
+      "before": {
+       "deck 1": [
+        1.0,
+        15.2
+       ],
+       "deck 1 screw 3 head": [
+        4.0,
+        17.2
+       ],
+       "ESC cap": [
+        5.0,
+        0.1
+       ]
+      }
+     }
+    ],
+    "pose_overlap": {}
+   },
+   "standoff 3 turn": {
+    "kind": "tool",
+    "tool": "5 mm hex socket \u00d88 x 40 for the standoffs (E; fingers do it too)",
+    "bench": {},
+    "before": {
+     "deck 1": 130.04,
+     "deck 1 screw 3 head": 43.01,
+     "ESC cap": 6.96
+    },
+    "tilt": null,
+    "off": false
+   },
+   "standoff 4": {
+    "kind": "part",
+    "ways": [
+     {
+      "way": "down through the Pi's hole",
+      "path": [
+       [
+        0,
+        0,
+        40.0
+       ]
+      ],
+      "bench": {},
+      "before": {
+       "deck 1": [
+        1.0,
+        15.2
+       ],
+       "deck 1 screw 4 head": [
+        4.0,
+        17.2
+       ]
+      }
+     }
+    ],
+    "pose_overlap": {}
+   },
+   "standoff 4 turn": {
+    "kind": "tool",
+    "tool": "5 mm hex socket \u00d88 x 40 for the standoffs (E; fingers do it too)",
+    "bench": {},
+    "before": {
+     "deck 1": 130.04,
+     "deck 1 screw 4 head": 43.01,
+     "light switch": 8.58
+    },
+    "tilt": null,
+    "off": false
+   },
+   "deck 1 insert 1": {
+    "kind": "tool",
+    "tool": "insert iron: \u00d85 x 15 tip on a \u00d810 x 45 barrel (E)",
+    "bench": {},
+    "before": {
+     "power board": 81.06,
+     "FC": 11.1,
+     "FC screw 1 head": 75.91
+    },
+    "tilt": null,
+    "off": false
+   },
+   "deck 1 insert 2": {
+    "kind": "tool",
+    "tool": "insert iron: \u00d85 x 15 tip on a \u00d810 x 45 barrel (E)",
+    "bench": {},
+    "before": {
+     "power board": 81.06,
+     "FC": 105.1,
+     "FC screw 2 head": 75.91
+    },
+    "tilt": null,
+    "off": false
+   },
+   "deck 1 insert 3": {
+    "kind": "tool",
+    "tool": "insert iron: \u00d85 x 15 tip on a \u00d810 x 45 barrel (E)",
+    "bench": {},
+    "before": {
+     "power board": 81.06,
+     "FC": 11.1,
+     "FC screw 3 head": 75.91
+    },
+    "tilt": null,
+    "off": false
+   },
+   "deck 1 insert 4": {
+    "kind": "tool",
+    "tool": "insert iron: \u00d85 x 15 tip on a \u00d810 x 45 barrel (E)",
+    "bench": {},
+    "before": {
+     "power board": 81.06,
+     "FC": 11.1,
+     "FC screw 4 head": 75.91
+    },
+    "tilt": null,
+    "off": false
+   },
+   "deck 1": {
+    "kind": "part",
+    "ways": [
+     {
+      "way": "down from above",
+      "path": [
+       [
+        0,
+        0,
+        90.0
+       ]
+      ],
+      "bench": {},
+      "before": {
+       "deck 1 screw 1 head": [
+        1.0,
+        10.71
+       ],
+       "deck 1 screw 2 head": [
+        1.0,
+        10.71
+       ],
+       "deck 1 screw 3 head": [
+        1.0,
+        10.71
+       ],
+       "deck 1 screw 4 head": [
+        1.0,
+        10.71
+       ],
+       "UBEC 5 V": [
+        1.0,
+        771.52
+       ],
+       "RX XR2": [
+        1.0,
+        16.0
+       ],
+       "light switch": [
+        1.0,
+        200.0
+       ],
+       "ESC cap": [
+        1.0,
+        80.82
+       ],
+       "power board": [
+        1.0,
+        262.75
+       ],
+       "FC": [
+        13.0,
+        64.91
+       ],
+       "FC screw 1 head": [
+        16.0,
+        10.3
+       ],
+       "FC screw 2 head": [
+        16.0,
+        10.3
+       ],
+       "FC screw 3 head": [
+        16.0,
+        10.3
+       ],
+       "FC screw 4 head": [
+        16.0,
+        10.3
+       ]
+      }
+     },
+     {
+      "way": "in from -y over the standoffs",
+      "path": [
+       [
+        0,
+        0,
+        1.0
+       ],
+       [
+        0,
+        -95.0,
+        1.0
+       ]
+      ],
+      "bench": {},
+      "before": {
+       "deck 1 screw 1 head": [
+        1.0,
+        10.71
+       ],
+       "deck 1 screw 2 head": [
+        1.0,
+        10.71
+       ],
+       "deck 1 screw 3 head": [
+        1.0,
+        10.71
+       ],
+       "deck 1 screw 4 head": [
+        1.0,
+        10.71
+       ],
+       "UBEC 5 V": [
+        1.0,
+        771.52
+       ],
+       "RX XR2": [
+        1.0,
+        16.0
+       ],
+       "light switch": [
+        1.0,
+        200.0
+       ],
+       "ESC cap": [
+        1.0,
+        80.82
+       ],
+       "power board": [
+        1.0,
+        262.75
+       ]
+      }
+     }
+    ],
+    "pose_overlap": {}
+   },
+   "deck 1 screw 1": {
+    "kind": "tool",
+    "tool": "hex key / driver \u00d85 x 60 (screws.py TOOL)",
+    "bench": {},
+    "before": {},
+    "tilt": null,
+    "off": false
+   },
+   "deck 1 screw 1 head": {
+    "kind": "hw",
+    "bench": {},
+    "before": {}
+   },
+   "deck 1 screw 2": {
+    "kind": "tool",
+    "tool": "hex key / driver \u00d85 x 60 (screws.py TOOL)",
+    "bench": {},
+    "before": {},
+    "tilt": null,
+    "off": false
+   },
+   "deck 1 screw 2 head": {
+    "kind": "hw",
+    "bench": {},
+    "before": {}
+   },
+   "deck 1 screw 3": {
+    "kind": "tool",
+    "tool": "hex key / driver \u00d85 x 60 (screws.py TOOL)",
+    "bench": {},
+    "before": {},
+    "tilt": null,
+    "off": false
+   },
+   "deck 1 screw 3 head": {
+    "kind": "hw",
+    "bench": {},
+    "before": {}
+   },
+   "deck 1 screw 4": {
+    "kind": "tool",
+    "tool": "hex key / driver \u00d85 x 60 (screws.py TOOL)",
+    "bench": {},
+    "before": {},
+    "tilt": null,
+    "off": false
+   },
+   "deck 1 screw 4 head": {
+    "kind": "hw",
+    "bench": {},
+    "before": {}
+   },
+   "UBEC 5 V": {
+    "kind": "part",
+    "ways": [
+     {
+      "way": "down from above",
+      "path": [
+       [
+        0,
+        0,
+        90.0
+       ]
+      ],
+      "bench": {},
+      "before": {}
+     },
+     {
+      "way": "in from -y",
+      "path": [
+       [
+        0,
+        0,
+        1.0
+       ],
+       [
+        0,
+        -80.0,
+        1.0
+       ]
+      ],
+      "bench": {},
+      "before": {
+       "RX XR2": [
+        2.0,
+        4.86
+       ]
+      }
+     }
+    ],
+    "pose_overlap": {}
+   },
+   "UBEC 5 V tie 1": {
+    "kind": "tie",
+    "bench": {},
+    "before": {}
+   },
+   "UBEC 5 V tie 2": {
+    "kind": "tie",
+    "bench": {},
+    "before": {}
+   },
+   "RX XR2": {
+    "kind": "part",
+    "ways": [
+     {
+      "way": "down from above",
+      "path": [
+       [
+        0,
+        0,
+        90.0
+       ]
+      ],
+      "bench": {},
+      "before": {}
+     },
+     {
+      "way": "in from -y",
+      "path": [
+       [
+        0,
+        0,
+        1.0
+       ],
+       [
+        0,
+        -80.0,
+        1.0
+       ]
+      ],
+      "bench": {},
+      "before": {}
+     }
+    ],
+    "pose_overlap": {}
+   },
+   "RX XR2 tie 1": {
+    "kind": "tie",
+    "bench": {},
+    "before": {}
+   },
+   "light switch": {
+    "kind": "part",
+    "ways": [
+     {
+      "way": "down from above",
+      "path": [
+       [
+        0,
+        0,
+        90.0
+       ]
+      ],
+      "bench": {},
+      "before": {}
+     },
+     {
+      "way": "in from -y",
+      "path": [
+       [
+        0,
+        0,
+        1.0
+       ],
+       [
+        0,
+        -80.0,
+        1.0
+       ]
+      ],
+      "bench": {},
+      "before": {
+       "deck 1 screw 4 head": [
+        3.0,
+        2.19
+       ]
+      }
+     }
+    ],
+    "pose_overlap": {}
+   },
+   "light switch tie 1": {
+    "kind": "tie",
+    "bench": {},
+    "before": {}
+   },
+   "ESC cap": {
+    "kind": "part",
+    "ways": [
+     {
+      "way": "down from above",
+      "path": [
+       [
+        0,
+        0,
+        90.0
+       ]
+      ],
+      "bench": {},
+      "before": {}
+     },
+     {
+      "way": "in from -y",
+      "path": [
+       [
+        0,
+        0,
+        1.0
+       ],
+       [
+        0,
+        -80.0,
+        1.0
+       ]
+      ],
+      "bench": {},
+      "before": {
+       "light switch": [
+        4.0,
+        74.27
+       ],
+       "deck 1 screw 4 head": [
+        25.0,
+        0.09
+       ]
+      }
+     }
+    ],
+    "pose_overlap": {}
+   },
+   "ESC cap tie 1": {
+    "kind": "tie",
+    "bench": {},
+    "before": {}
+   },
+   "power board": {
+    "kind": "part",
+    "ways": [
+     {
+      "way": "down from above",
+      "path": [
+       [
+        0,
+        0,
+        90.0
+       ]
+      ],
+      "bench": {},
+      "before": {
+       "FC": [
+        1.0,
+        28.47
+       ],
+       "FC screw 1 head": [
+        3.0,
+        2.85
+       ],
+       "FC screw 2 head": [
+        3.0,
+        2.85
+       ],
+       "FC screw 3 head": [
+        3.0,
+        2.85
+       ],
+       "FC screw 4 head": [
+        3.0,
+        2.85
+       ]
+      }
+     },
+     {
+      "way": "in from -y",
+      "path": [
+       [
+        0,
+        0,
+        1.0
+       ],
+       [
+        0,
+        -95.0,
+        1.0
+       ]
+      ],
+      "bench": {},
+      "before": {
+       "FC": [
+        1.0,
+        28.47
+       ]
+      }
+     }
+    ],
+    "pose_overlap": {}
+   },
+   "FC": {
+    "kind": "part",
+    "ways": [
+     {
+      "way": "down from above",
+      "path": [
+       [
+        0,
+        0,
+        90.0
+       ]
+      ],
+      "bench": {},
+      "before": {
+       "FC screw 2 head": [
+        1.0,
+        38.18
+       ],
+       "FC screw 1 head": [
+        2.0,
+        12.61
+       ],
+       "FC screw 3 head": [
+        2.0,
+        12.61
+       ],
+       "FC screw 4 head": [
+        2.0,
+        12.61
+       ]
+      }
+     },
+     {
+      "way": "in from -y",
+      "path": [
+       [
+        0,
+        0,
+        1.0
+       ],
+       [
+        0,
+        -95.0,
+        1.0
+       ]
+      ],
+      "bench": {},
+      "before": {
+       "FC screw 2 head": [
+        1.0,
+        38.18
+       ],
+       "FC screw 4 head": [
+        5.0,
+        3.33
+       ]
+      }
+     }
+    ],
+    "pose_overlap": {
+     "FC screw 2 head": 34.04
+    }
+   },
+   "FC screw 1": {
+    "kind": "tool",
+    "tool": "hex key / driver \u00d85 x 60 (screws.py TOOL)",
+    "bench": {},
+    "before": {},
+    "tilt": null,
+    "off": false
+   },
+   "FC screw 1 head": {
+    "kind": "hw",
+    "bench": {},
+    "before": {}
+   },
+   "FC screw 2": {
+    "kind": "tool",
+    "tool": "hex key / driver \u00d85 x 60 (screws.py TOOL)",
+    "bench": {},
+    "before": {},
+    "tilt": null,
+    "off": false
+   },
+   "FC screw 2 head": {
+    "kind": "hw",
+    "bench": {},
+    "before": {}
+   },
+   "FC screw 3": {
+    "kind": "tool",
+    "tool": "hex key / driver \u00d85 x 60 (screws.py TOOL)",
+    "bench": {},
+    "before": {},
+    "tilt": null,
+    "off": false
+   },
+   "FC screw 3 head": {
+    "kind": "hw",
+    "bench": {},
+    "before": {}
+   },
+   "FC screw 4": {
+    "kind": "tool",
+    "tool": "hex key / driver \u00d85 x 60 (screws.py TOOL)",
+    "bench": {},
+    "before": {},
+    "tilt": null,
+    "off": false
+   },
+   "FC screw 4 head": {
+    "kind": "hw",
+    "bench": {},
+    "before": {}
+   }
+  },
+  "service": {
+   "flow clip": {
+    "out_first": [
+     "deck 0",
+     "buck",
+     "Pi",
+     "standoff 1",
+     "standoff 2",
+     "standoff 3",
+     "standoff 4",
+     "deck 1",
+     "UBEC 5 V",
+     "RX XR2",
+     "light switch",
+     "ESC cap",
+     "power board",
+     "FC"
+    ],
+    "way": null,
+    "also_out": [
+     "bench"
+    ],
+    "ways": [
+     {
+      "way": "up under deck 0's bosses",
+      "blocked_by": {
+       "bench": [
+        6.0,
+        113.49
+       ]
+      }
+     }
+    ]
+   },
+   "deck 0": {
+    "out_first": [
+     "buck",
+     "Pi",
+     "standoff 1",
+     "standoff 2",
+     "standoff 3",
+     "standoff 4",
+     "deck 1",
+     "UBEC 5 V",
+     "RX XR2",
+     "light switch",
+     "ESC cap",
+     "power board",
+     "FC"
+    ],
+    "way": "down from above",
+    "also_out": [],
+    "ways": null
+   },
+   "buck": {
+    "out_first": [],
+    "way": null,
+    "also_out": [
+     "Pi",
+     "UBEC 5 V",
+     "deck 0",
+     "deck 1",
+     "pad bolt 4 head"
+    ],
+    "ways": [
+     {
+      "way": "down from above",
+      "blocked_by": {
+       "Pi": [
+        4.0,
+        10.29
+       ],
+       "deck 1": [
+        25.0,
+        5.82
+       ],
+       "UBEC 5 V": [
+        28.0,
+        6.27
+       ]
+      }
+     },
+     {
+      "way": "in from -y, over its rail",
+      "blocked_by": {
+       "Pi": [
+        4.0,
+        10.29
+       ],
+       "deck 0": [
+        9.0,
+        8.43
+       ],
+       "pad bolt 4 head": [
+        16.0,
+        4.11
+       ]
+      }
+     }
+    ]
+   },
+   "Pi": {
+    "out_first": [
+     "standoff 1",
+     "standoff 2",
+     "standoff 3",
+     "standoff 4",
+     "deck 1",
+     "UBEC 5 V",
+     "RX XR2",
+     "light switch",
+     "ESC cap",
+     "power board",
+     "FC"
+    ],
+    "way": "down from above",
+    "also_out": [],
+    "ways": null
+   },
+   "standoff 1": {
+    "out_first": [
+     "deck 1",
+     "UBEC 5 V",
+     "RX XR2",
+     "light switch",
+     "ESC cap",
+     "power board",
+     "FC"
+    ],
+    "way": "down through the Pi's hole",
+    "also_out": [],
+    "ways": null
+   },
+   "standoff 2": {
+    "out_first": [
+     "deck 1",
+     "UBEC 5 V",
+     "RX XR2",
+     "light switch",
+     "ESC cap",
+     "power board",
+     "FC"
+    ],
+    "way": "down through the Pi's hole",
+    "also_out": [],
+    "ways": null
+   },
+   "standoff 3": {
+    "out_first": [
+     "deck 1",
+     "UBEC 5 V",
+     "RX XR2",
+     "light switch",
+     "ESC cap",
+     "power board",
+     "FC"
+    ],
+    "way": "down through the Pi's hole",
+    "also_out": [],
+    "ways": null
+   },
+   "standoff 4": {
+    "out_first": [
+     "deck 1",
+     "UBEC 5 V",
+     "RX XR2",
+     "light switch",
+     "ESC cap",
+     "power board",
+     "FC"
+    ],
+    "way": "down through the Pi's hole",
+    "also_out": [],
+    "ways": null
+   },
+   "deck 1": {
+    "out_first": [
+     "UBEC 5 V",
+     "RX XR2",
+     "light switch",
+     "ESC cap",
+     "power board",
+     "FC"
+    ],
+    "way": "down from above",
+    "also_out": [],
+    "ways": null
+   },
+   "UBEC 5 V": {
+    "out_first": [],
+    "way": "down from above",
+    "also_out": [],
+    "ways": null
+   },
+   "RX XR2": {
+    "out_first": [],
+    "way": "down from above",
+    "also_out": [],
+    "ways": null
+   },
+   "light switch": {
+    "out_first": [],
+    "way": "down from above",
+    "also_out": [],
+    "ways": null
+   },
+   "ESC cap": {
+    "out_first": [],
+    "way": "down from above",
+    "also_out": [],
+    "ways": null
+   },
+   "power board": {
+    "out_first": [
+     "FC"
+    ],
+    "way": "down from above",
+    "also_out": [],
+    "ways": null
+   },
+   "FC": {
+    "out_first": [],
+    "way": "down from above",
+    "also_out": [],
+    "ways": null
+   }
+  },
+  "rule": "each part along its way in (1 mm steps, real meshes) and each tool along a straight line from outside, against the bench and the parts and hardware already in; contact in the pose (pose_overlap) is allowed; a cut over 0.05 mm3 blocks",
+  "seconds": 2.8,
+  "what": {
+   "pad insert 1": "Ruthex M3 x 5.7 into pad rear +y from above (iron; the core's step)",
+   "pad insert 2": "Ruthex M3 x 5.7 into pad rear -y from above (iron; the core's step)",
+   "pad insert 3": "Ruthex M3 x 5.7 into pad front +y from above (iron; the core's step)",
+   "pad insert 4": "Ruthex M3 x 5.7 into pad front -y from above (iron; the core's step)",
+   "post insert 1": "Ruthex M2.5 x 5.7 into deck 0's post 1 from above (iron)",
+   "post insert 2": "Ruthex M2.5 x 5.7 into deck 0's post 2 from above (iron)",
+   "post insert 3": "Ruthex M2.5 x 5.7 into deck 0's post 3 from above (iron)",
+   "post insert 4": "Ruthex M2.5 x 5.7 into deck 0's post 4 from above (iron)",
+   "flow insert 1": "Ruthex M3 x 5.7 into deck 0's flow boss 1 from below (iron; deck 0 in hand, upside down)",
+   "flow insert 2": "Ruthex M3 x 5.7 into deck 0's flow boss 2 from below (iron; deck 0 in hand, upside down)",
+   "flow clip": "flow MTF-02P in his clip, the clip onto deck 0's bosses (deck 0 in hand)",
+   "flow screw 1": "flow M3 x 10 1 up through the clip's flange into the insert (hex key from below; deck 0 in hand)",
+   "flow screw 2": "flow M3 x 10 2 up through the clip's flange into the insert (hex key from below; deck 0 in hand)",
+   "deck 0": "deck 0 with the flow clip on it down onto the four pads",
+   "pad bolt 1": "M3 x 8 ISO 4762 down through deck 0's ear into pad rear +y (2.5 hex key from above)",
+   "pad bolt 1 head": "pad bolt 1's head in place",
+   "pad bolt 2": "M3 x 8 ISO 4762 down through deck 0's ear into pad rear -y (2.5 hex key from above)",
+   "pad bolt 2 head": "pad bolt 2's head in place",
+   "pad bolt 3": "M3 x 8 ISO 4762 down through deck 0's ear into pad front +y (2.5 hex key from above)",
+   "pad bolt 3 head": "pad bolt 3's head in place",
+   "pad bolt 4": "M3 x 8 ISO 4762 down through deck 0's ear into pad front -y (2.5 hex key from above)",
+   "pad bolt 4 head": "pad bolt 4's head in place",
+   "buck": "buck 12 V into deck 0's pocket between the rails",
+   "buck tie 1": "buck 12 V: zip tie 1 down one slot, under deck 0, up the other",
+   "buck tie 2": "buck 12 V: zip tie 2 down one slot, under deck 0, up the other",
+   "Pi": "Pi 5 with its Active Cooler onto deck 0's posts",
+   "standoff 1": "standoff 1 (M2.5 x 20 + 6 M-F) through the Pi's hole into the post's insert",
+   "standoff 1 turn": "standoff 1 turned home (5 mm socket from above, or fingers)",
+   "standoff 2": "standoff 2 (M2.5 x 20 + 6 M-F) through the Pi's hole into the post's insert",
+   "standoff 2 turn": "standoff 2 turned home (5 mm socket from above, or fingers)",
+   "standoff 3": "standoff 3 (M2.5 x 20 + 6 M-F) through the Pi's hole into the post's insert",
+   "standoff 3 turn": "standoff 3 turned home (5 mm socket from above, or fingers)",
+   "standoff 4": "standoff 4 (M2.5 x 20 + 6 M-F) through the Pi's hole into the post's insert",
+   "standoff 4 turn": "standoff 4 turned home (5 mm socket from above, or fingers)",
+   "deck 1 insert 1": "Ruthex M3 x 5.7 into deck 1's boss 1 from above (iron)",
+   "deck 1 insert 2": "Ruthex M3 x 5.7 into deck 1's boss 2 from above (iron)",
+   "deck 1 insert 3": "Ruthex M3 x 5.7 into deck 1's boss 3 from above (iron)",
+   "deck 1 insert 4": "Ruthex M3 x 5.7 into deck 1's boss 4 from above (iron)",
+   "deck 1": "deck 1 down onto the standoffs",
+   "deck 1 screw 1": "M2.5 x 6 down through deck 1 into standoff 1 (2.0 hex key from above)",
+   "deck 1 screw 1 head": "deck 1 screw 1's head in place",
+   "deck 1 screw 2": "M2.5 x 6 down through deck 1 into standoff 2 (2.0 hex key from above)",
+   "deck 1 screw 2 head": "deck 1 screw 2's head in place",
+   "deck 1 screw 3": "M2.5 x 6 down through deck 1 into standoff 3 (2.0 hex key from above)",
+   "deck 1 screw 3 head": "deck 1 screw 3's head in place",
+   "deck 1 screw 4": "M2.5 x 6 down through deck 1 into standoff 4 (2.0 hex key from above)",
+   "deck 1 screw 4 head": "deck 1 screw 4's head in place",
+   "UBEC 5 V": "UBEC 5 V onto deck 1 (VHB)",
+   "UBEC 5 V tie 1": "UBEC 5 V: zip tie 1 down one slot, under deck 1, up the other",
+   "UBEC 5 V tie 2": "UBEC 5 V: zip tie 2 down one slot, under deck 1, up the other",
+   "RX XR2": "RX XR2 onto deck 1 (VHB)",
+   "RX XR2 tie 1": "RX XR2: zip tie 1 down one slot, under deck 1, up the other",
+   "light switch": "light switch onto deck 1 (VHB)",
+   "light switch tie 1": "light switch: zip tie 1 down one slot, under deck 1, up the other",
+   "ESC cap": "ESC cap onto deck 1 (VHB)",
+   "ESC cap tie 1": "ESC cap: zip tie 1 down one slot, under deck 1, up the other",
+   "power board": "power board (V1's 55A 4-in-1 model with its 10 spacers) onto deck 1's insert bosses",
+   "FC": "FC MicoAir743-Lite on its soft rubber grommets over the spacers",
+   "FC screw 1": "FC stack M3 x 20 1 down through FC, grommets, spacer and power board into deck 1's insert (2.5 hex key from above)",
+   "FC screw 1 head": "FC screw 1's head in place",
+   "FC screw 2": "FC stack M3 x 20 2 down through FC, grommets, spacer and power board into deck 1's insert (2.5 hex key from above)",
+   "FC screw 2 head": "FC screw 2's head in place",
+   "FC screw 3": "FC stack M3 x 20 3 down through FC, grommets, spacer and power board into deck 1's insert (2.5 hex key from above)",
+   "FC screw 3 head": "FC screw 3's head in place",
+   "FC screw 4": "FC stack M3 x 20 4 down through FC, grommets, spacer and power board into deck 1's insert (2.5 hex key from above)",
+   "FC screw 4 head": "FC screw 4's head in place"
+  },
+  "notes": [
+   "standoff 1 turn: the 5 mm socket (\u00d88, E) reaches it straight from above while deck 1 is off; once they are in, deck 1, deck 1 screw 1 head, power board block it (so the order turns it before deck 1 goes on)",
+   "standoff 2 turn: the 5 mm socket (\u00d88, E) reaches it straight from above while deck 1 is off; once they are in, deck 1, deck 1 screw 2 head, power board block it (so the order turns it before deck 1 goes on)",
+   "standoff 3 turn: the 5 mm socket (\u00d88, E) reaches it straight from above while deck 1 is off; once they are in, deck 1, deck 1 screw 3 head, ESC cap block it (so the order turns it before deck 1 goes on)",
+   "standoff 4 turn: the 5 mm socket (\u00d88, E) reaches it straight from above while deck 1 is off; once they are in, deck 1, deck 1 screw 4 head, light switch block it (so the order turns it before deck 1 goes on)"
+  ]
+ },
+ "screw_probe": {
+  "passed": "14 of 14",
+  "by_group": {
+   "stack pads": "4 of 4",
+   "stack deck 1": "4 of 4",
+   "FC stack": "4 of 4",
+   "flow": "2 of 2"
+  },
+  "ball_end": [],
+  "fails": []
+ },
+ "core_hubs": {
+  "rule": "every stack piece in pose >= 1 mm off every core hub and tube as built on this frame (DS.bn, the members' lines at their tube diameters; M, Manifold.min_gap)",
+  "clear": true,
+  "under_clearance": [],
+  "min_per_piece": {
+   "deck 0": 1.15,
+   "deck 1": ">= 3",
+   "flow clip": ">= 3",
+   "flow MTF-02P": ">= 3",
+   "flow screw heads": ">= 3",
+   "Pi 5 + Active Cooler": ">= 3",
+   "Pi 5 Active Cooler (fins and fan)": ">= 3",
+   "power board": ">= 3",
+   "FC MicoAir743-Lite": ">= 3",
+   "UBEC 5 V": ">= 3",
+   "ESC cap": ">= 3",
+   "RX XR2": ">= 3",
+   "light switch": ">= 3",
+   "buck 12 V": ">= 3",
+   "standoff 1": ">= 3",
+   "standoff 2": ">= 3",
+   "standoff 3": ">= 3",
+   "standoff 4": ">= 3"
+  },
+  "pairs_under_3mm": [
+   {
+    "piece": "deck 0",
+    "core": "hub CKD+",
+    "gap_mm": 1.15,
+    "overlap_mm3": 0.0
+   },
+   {
+    "piece": "deck 0",
+    "core": "hub CKD-",
+    "gap_mm": 1.15,
+    "overlap_mm3": 0.0
+   },
+   {
+    "piece": "deck 0",
+    "core": "hub CS+",
+    "gap_mm": 1.18,
+    "overlap_mm3": 0.0
+   },
+   {
+    "piece": "deck 0",
+    "core": "hub CS-",
+    "gap_mm": 1.18,
+    "overlap_mm3": 0.0
+   },
+   {
+    "piece": "deck 0",
+    "core": "hub CKB+",
+    "gap_mm": 1.2,
+    "overlap_mm3": 0.0
+   },
+   {
+    "piece": "deck 0",
+    "core": "hub CKB-",
+    "gap_mm": 1.2,
+    "overlap_mm3": 0.0
+   },
+   {
+    "piece": "deck 0",
+    "core": "hub CH+",
+    "gap_mm": 1.6,
+    "overlap_mm3": 0.0
+   },
+   {
+    "piece": "deck 0",
+    "core": "hub CH-",
+    "gap_mm": 1.6,
+    "overlap_mm3": 0.0
+   }
+  ],
+  "hubs": 18,
+  "tubes": 28
+ },
+ "inventory": {
+  "on": [
+   {
+    "part": "Pi 5 + Active Cooler",
+    "how": "deck 0's four \u00d88 posts (Ruthex M2.5 x 5.7), 4 brass M2.5 x 20 + 6 M-F standoffs turned down through its holes from above; plugs forward, GPIO plug up under deck 1"
+   },
+   {
+    "part": "buck 12 V",
+    "how": "deck 0's 0.5 pocket between 2.0 rails under the Pi's front, two zip ties through deck 0"
+   },
+   {
+    "part": "flow MTF-02P in his clip v1",
+    "how": "under deck 0 at x 23 (33 back off the core's floor hubs CH+-): two \u00d812 x 6.5 bosses, Ruthex M3 from below, 2 x M3 x 10 up through the clip's flange (deck 0 in hand, before it goes on the pads)"
+   },
+   {
+    "part": "power board (55A 4-in-1)",
+    "how": "deck 1's four \u00d810 x 3 bosses, Ruthex M3 x 5.7 from above; its 60 x 60 x 10 keep-out (E) clear"
+   },
+   {
+    "part": "FC MicoAir743-Lite",
+    "how": "over the board on 10 nylon spacers and soft rubber grommets, 4 x M3 x 20 from above into deck 1's inserts"
+   },
+   {
+    "part": "UBEC 5 V",
+    "how": "deck 1's front bay between 2.0 rails, two zip ties through deck 1"
+   },
+   {
+    "part": "RX XR2, ESC cap, light switch",
+    "how": "on deck 1, each on a zip tie through its slot pair"
+   },
+   {
+    "part": "deck 0 (the stack's base)",
+    "how": "the core's four pads: 4 x M3 x 8 from above into Ruthex M3 inserts in the pads"
+   },
+   {
+    "part": "deck 1",
+    "how": "the four standoffs' tops, 4 x M2.5 x 6 from above"
+   }
+  ],
+  "elsewhere": [
+   [
+    "camera left / right / rear",
+    "cage nodes CML / CMR / CMB (their \u00d812 x 8 insert bosses)",
+    "coupon 03"
+   ],
+   [
+    "Unitree L2",
+    "the head mount at the nose (\u00d816 bosses, M3 from behind)",
+    "coupon 04"
+   ],
+   [
+    "LED strips",
+    "taped on the B0-T1 / B6-T6 rods; only their switch is in the stack",
+    "none (tape)"
+   ],
+   [
+    "motors",
+    "motor plates on the pods",
+    "coupon 07"
+   ],
+   [
+    "pack and its XT60W-M",
+    "two rods with a front and a rear stop (round 9c), not the core and not the stack: the drone-side XT60W-M goes with the pack's front stop",
+    "none yet (round 9c)"
+   ],
+   [
+    "frame tubes and the core's hubs",
+    "the core (its own structure; the stack only meets its four pads)",
+    "coupon 09 (sockets)"
+   ]
+  ]
+ },
+ "seconds": 64.0
+}

@@ -1,5 +1,7 @@
 # Overseer fit-test coupons (Spark's mounts)
 
+**Superseded for the core (6 Dec): print the core bench and the electronics stack's two decks, `core_bench/` (`python3 duet/overseer/core_bench.py`).** Spark: "it should be just like the final core if it all fits then the final core should fit as well"; then the electronics became a stack of PCTG-CF decks on four core pads (`duet/overseer/elec_stack.py`). The bench is the core's pads; the decks are the real parts. Together they test what 01, 02, 05b, 06 and 08 tested. 01 is out of date: the FC stack sits on deck 1's insert bosses with M3 x 20 from above. 03 (camera bosses), 04 (the L2's head mount), 05 (the flow clip, its own part), 07 (motor plate) and 09 (sockets) test parts the stack does not hold and stay as they are.
+
 Spark 4 Dec 6:42 PM: "let's lay out the electronics first, because I also want to print a coupon to test fit and let's do the geometry after that". Each coupon is one mount from the layout (`duet/results/overseer_elec_layout.json`, picture `overseer_elec_layout.png`), drawn the way his own Overseer mounts that part (nox/overseer/core_v4.py, core_coupons_v1.py, head_mount.py), the least material that still tests the holes, the height and the room round the part. Built by `python3 -m duet.overseer.elec_coupons`. Every file reads PASS on `python3 nox/solid_check.py` as written and fits the 180 bed, largest flat face down. Grams are the mesh volume x the material's density; minutes are E.
 
 | # | File | Coupon | Tests | g | min (E) | Material | Solid check |
