@@ -1,0 +1,97 @@
+{
+ "node": "RB",
+ "run": "rq_full26_Bx.e_RB_a250h100p14",
+ "mass_g": 9.31,
+ "drawn_g": 7.13,
+ "worst_drawn": 2.934,
+ "worst_topo": 2.229,
+ "accepted": false,
+ "solid": {
+  "solid_check_print": true,
+  "wall2_print": false,
+  "solid_check_mirror": true,
+  "wall2_mirror": false
+ },
+ "solid_lines": {
+  "solid_check_print": "duet/overseer/topo_runs/RB/rq_full26_Bx.e_RB_a250h100p14/RB_print.stl PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [4402.5], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 0, 'ok': True}",
+  "wall2_print": "duet/overseer/topo_runs/RB/rq_full26_Bx.e_RB_a250h100p14/RB_print.stl FAIL {'bodies_plain': 1, 'bodies_eroded': 2, 'eroded_volumes_mm3': [3753.1, 68.7], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 0, 'ok': False}",
+  "solid_check_mirror": "/home/runner/work/nox/nox/duet/gh_runs/work/RB_rq_full26_Bx.e_RB_a250h100p14/RB_print_mirror.stl PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [4408.1], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 0, 'ok': True}",
+  "wall2_mirror": "/home/runner/work/nox/nox/duet/gh_runs/work/RB_rq_full26_Bx.e_RB_a250h100p14/RB_print_mirror.stl FAIL {'bodies_plain': 1, 'bodies_eroded': 2, 'eroded_volumes_mm3': [3761.0, 68.9], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 0, 'ok': False}"
+ },
+ "req": {
+  "landing": 0.581,
+  "hit": 0.085,
+  "handling": 2.229,
+  "thrust": 0.003
+ },
+ "req_pass": false,
+ "pullout": 0.197,
+ "fields_grown_mm3": 0.0,
+ "fields_room_mm3": 0.0,
+ "landing_spec": "a250h100p14=duet/overseer/topo_runs/RB/rq_full26_Bx.e_RB_a250h100p14@CMB:0.667,RC:0.400,T3:0.400,T4:0.400",
+ "land_v1_cm": 34.8,
+ "land_v1_fail": "moment_j: RC-T7",
+ "land_v1_node_cm": null,
+ "land_v1_rc": 0,
+ "print_face": {
+  "passes": true,
+  "error": null,
+  "hits": 0,
+  "flip_clear": [
+   0.0,
+   0.0,
+   1.0
+  ],
+  "best": [
+   [
+    [
+     0.0,
+     0.0,
+     1.0
+    ],
+    true,
+    true,
+    0
+   ],
+   [
+    [
+     -1.0,
+     0.0,
+     0.0
+    ],
+    true,
+    false,
+    0
+   ],
+   [
+    [
+     0.707,
+     0.0,
+     -0.707
+    ],
+    true,
+    false,
+    0
+   ],
+   [
+    [
+     1.0,
+     0.0,
+     0.0
+    ],
+    true,
+    false,
+    0
+   ]
+  ]
+ },
+ "print_face_ok": true,
+ "ok": false,
+ "h": 1.0,
+ "gen_cm3": 2.07,
+ "scale": 2.5,
+ "layout": "Bx.e_RB",
+ "sets": null,
+ "run_cases": 62,
+ "job_s": 2296
+}
