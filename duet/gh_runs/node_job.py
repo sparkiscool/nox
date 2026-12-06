@@ -194,7 +194,12 @@ def post(part, pas, d, work, s, h_check=None):
                    "--out", fj])
     if os.path.exists(os.path.join(ROOT, fj)):
         F = json.load(open(os.path.join(ROOT, fj)))["fields"]
-        row["fields_grown_mm3"] = round(sum(float(x) for f in F.values() for k, x in f.items() if k.endswith(".stl")), 2)
+        if any("less its shadow" in nm for nm in F):      # full26_l2s (nodes12): the shadow of main()'s 75 deg L2 cone is the node's
+            F = {nm: f for nm, f in F.items() if not nm.startswith("L2 field (75")}   # room; the L2 is judged on its field less the
+        # shadow. Growth = the mesh in a field beyond what was fixed there (NA / S0 sit in the L2's field as drawn)
+        row["fields_grown_mm3"] = round(sum(max(0.0, float(x) - float(f.get("fixed_in_field_mm3", 0.0))
+                                                - (1.0 if float(f.get("fixed_in_field_mm3", 0.0)) > 0 else 0.0))
+                                            for f in F.values() for k, x in f.items() if k.endswith(".stl")), 2)
         row["fields_room_mm3"] = round(sum(float(f.get("room_in_field_mm3", 0.0)) for f in F.values()), 2)
     else:
         row["fields_err"] = txt[-600:]
