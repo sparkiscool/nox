@@ -1,0 +1,1598 @@
+{
+ "source": "duet/overseer/tpu2_soft_print.py from duet/results/tpu2/soft/summary.json (6 Dec)",
+ "rule": {
+  "hard_frac": 0.85,
+  "jump": 1.5,
+  "jump_mm": 2.0,
+  "safe_min_cm": 45.0,
+  "tie": 0.03,
+  "no_hard": "fallback DEFAULT: past 85 % of the stroke only (no variant, Y01 included, passed the strict rule; the jumps are the honeycomb's densification knee and Y01's stop, reported as knee_hits)"
+ },
+ "baseline": "Y01",
+ "options": [
+  {
+   "kind": "pick",
+   "id": "S05",
+   "label": "all feet 15 %",
+   "family": "one rate",
+   "node_u30": 0.639,
+   "node_case": "flat",
+   "node_where": "CMB-T4",
+   "margin_vs_y01": 1.241,
+   "h_nodes_cm": 51.3,
+   "h_case": "tilt30 az45",
+   "h_flat_cm": 124.5,
+   "strap_u30": 0.754,
+   "bounce_cm": 9.46,
+   "mass_g": 2280.2,
+   "v_side": 2.48,
+   "v_skid": 2.58,
+   "ride_mm_vs_y01": 0.0,
+   "durability": "plateau",
+   "gates": {
+    "no_hard": true,
+    "holds_30": true,
+    "side": true,
+    "skid": true,
+    "durability": true,
+    "safe": true,
+    "ok": true,
+    "no_hard_strict": false
+   },
+   "sets": [
+    {
+     "files": [
+      {
+       "file": "duet/overseer/print/tpu_soft/s05_foot_tpu.stl",
+       "what": "body",
+       "infill": 0.15,
+       "gate": "PASS",
+       "gate_line": "/home/user/nox/.claude/worktrees/tpu-soft/duet/overseer/print/tpu_soft/s05_foot_tpu.stl PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [12268.5], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 2, 'ok': True}"
+      },
+      {
+       "file": "duet/overseer/print/tpu_soft/s05_foot_tpu_solid_modifier.stl",
+       "what": "solid",
+       "infill": 1.0,
+       "gate": "PASS",
+       "gate_line": "/home/user/nox/.claude/worktrees/tpu-soft/duet/overseer/print/tpu_soft/s05_foot_tpu_solid_modifier.stl PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [179.1], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 2, 'ok': True}"
+      }
+     ],
+     "spec": {
+      "kind": "column",
+      "a": 14.0,
+      "H": 33.0,
+      "pattern": "honeycomb",
+      "layers": [
+       [
+        0,
+        0.15
+       ]
+      ],
+      "role": "B"
+     },
+     "mirror": {
+      "self_mirror": true,
+      "dev_mm_M": 0.0,
+      "file": null,
+      "gate": "PASS",
+      "gate_line": "/tmp/tpu2_mirror_wwa33z3z/s05_foot_tpu_mirror.stl PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [12268.5], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 2, 'ok': True}"
+     },
+     "tpu_g_E": 5.379,
+     "part_g_E": 7.713,
+     "crown_over_floor_C": 32.97,
+     "stroke_mm_E": 21.564,
+     "size_mm_M": [
+      28.0,
+      28.0,
+      33.0
+     ],
+     "drop_E": [
+      [
+       5,
+       3.4,
+       174.0
+      ],
+      [
+       10,
+       6.2,
+       174.0
+      ],
+      [
+       15,
+       9.0,
+       174.0
+      ],
+      [
+       20,
+       11.8,
+       174.0
+      ],
+      [
+       25,
+       14.6,
+       174.0
+      ],
+      [
+       30,
+       17.4,
+       174.0
+      ],
+      [
+       40,
+       21.4,
+       675.0
+      ],
+      [
+       50,
+       22.3,
+       1792.0
+      ]
+     ],
+     "law_E": [
+      [
+       0.042,
+       6.4
+      ],
+      [
+       1.922,
+       174.1
+      ],
+      [
+       3.487,
+       174.6
+      ],
+      [
+       5.039,
+       175.1
+      ],
+      [
+       6.591,
+       175.6
+      ],
+      [
+       8.143,
+       176.1
+      ],
+      [
+       9.695,
+       176.6
+      ],
+      [
+       11.246,
+       177.1
+      ],
+      [
+       12.798,
+       177.6
+      ],
+      [
+       14.35,
+       178.1
+      ],
+      [
+       15.902,
+       178.6
+      ],
+      [
+       17.736,
+       473.4
+      ],
+      [
+       19.65,
+       4195.3
+      ],
+      [
+       21.564,
+       43615.9
+      ],
+      [
+       21.864,
+       174463.8
+      ]
+     ],
+     "tag": "foot",
+     "nodes": [
+      "B0",
+      "B1",
+      "B2",
+      "B3",
+      "B4",
+      "B5",
+      "B6",
+      "B7"
+     ],
+     "infill": 0.15,
+     "tip_g_E": 8.317,
+     "picture": "duet/overseer/print/tpu_soft/pics/s05_foot_tpu.png"
+    }
+   ],
+   "stance": {
+    "today": {
+     "ground_z": -148.3,
+     "lowest_other": "node B7",
+     "gap_under_mm": 17.9,
+     "lowest_middle": "velcro strap aft",
+     "gap_under_middle_mm": 18.7,
+     "cg_over_ground_mm": 91.9,
+     "tip_deg": 65.7,
+     "swap": {
+      "pack_gap_mm": 20.3,
+      "receiver_gap_mm": 56.3,
+      "drop_to_clear_guides_mm": 12.0,
+      "opening_box_mm": [
+       198.0,
+       107.0
+      ],
+      "opening_to_foot_mm": 64.2
+     }
+    },
+    "pick": {
+     "ground_z": -159.9,
+     "lowest_other": "node B7",
+     "gap_under_mm": 29.5,
+     "lowest_middle": "velcro strap aft",
+     "gap_under_middle_mm": 30.3,
+     "cg_over_ground_mm": 103.5,
+     "tip_deg": 63.4,
+     "swap": {
+      "pack_gap_mm": 31.9,
+      "receiver_gap_mm": 67.9,
+      "drop_to_clear_guides_mm": 12.0,
+      "opening_box_mm": [
+       198.0,
+       107.0
+      ],
+      "opening_to_foot_mm": 64.2
+     }
+    },
+    "rise_mm": 11.6,
+    "tag": "C (drawn V2, columns stretched along their axes)"
+   }
+  },
+  {
+   "kind": "runner-up",
+   "id": "S07",
+   "label": "15 / 15 / 17 %",
+   "family": "per node",
+   "node_u30": 0.658,
+   "node_case": "tilt10 az270",
+   "node_where": "P2-CKD-",
+   "margin_vs_y01": 1.205,
+   "h_nodes_cm": 51.0,
+   "h_case": "tilt30 az45",
+   "h_flat_cm": 126.5,
+   "strap_u30": 0.8,
+   "bounce_cm": 8.16,
+   "mass_g": 2280.9,
+   "v_side": 2.45,
+   "v_skid": 2.44,
+   "ride_mm_vs_y01": 0.0,
+   "durability": "plateau",
+   "gates": {
+    "no_hard": true,
+    "holds_30": true,
+    "side": true,
+    "skid": true,
+    "durability": true,
+    "safe": true,
+    "ok": true,
+    "no_hard_strict": false
+   },
+   "sets": [
+    {
+     "files": [
+      {
+       "file": "duet/overseer/print/tpu_soft/s07_foot_tpu.stl",
+       "what": "body",
+       "infill": 0.15,
+       "gate": "PASS",
+       "gate_line": "/home/user/nox/.claude/worktrees/tpu-soft/duet/overseer/print/tpu_soft/s07_foot_tpu.stl PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [12268.5], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 2, 'ok': True}"
+      },
+      {
+       "file": "duet/overseer/print/tpu_soft/s07_foot_tpu_solid_modifier.stl",
+       "what": "solid",
+       "infill": 1.0,
+       "gate": "PASS",
+       "gate_line": "/home/user/nox/.claude/worktrees/tpu-soft/duet/overseer/print/tpu_soft/s07_foot_tpu_solid_modifier.stl PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [179.1], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 2, 'ok': True}"
+      }
+     ],
+     "spec": {
+      "kind": "column",
+      "a": 14.0,
+      "H": 33.0,
+      "pattern": "honeycomb",
+      "layers": [
+       [
+        0,
+        0.15
+       ]
+      ],
+      "role": "B"
+     },
+     "mirror": {
+      "self_mirror": true,
+      "dev_mm_M": 0.0,
+      "file": null,
+      "gate": "PASS",
+      "gate_line": "/tmp/tpu2_mirror_7xmilsjx/s07_foot_tpu_mirror.stl PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [12268.5], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 2, 'ok': True}"
+     },
+     "tpu_g_E": 5.379,
+     "part_g_E": 7.713,
+     "crown_over_floor_C": 32.97,
+     "stroke_mm_E": 21.564,
+     "size_mm_M": [
+      28.0,
+      28.0,
+      33.0
+     ],
+     "drop_E": [
+      [
+       5,
+       3.4,
+       174.0
+      ],
+      [
+       10,
+       6.2,
+       174.0
+      ],
+      [
+       15,
+       9.0,
+       174.0
+      ],
+      [
+       20,
+       11.8,
+       174.0
+      ],
+      [
+       25,
+       14.6,
+       174.0
+      ],
+      [
+       30,
+       17.4,
+       174.0
+      ],
+      [
+       40,
+       21.4,
+       675.0
+      ],
+      [
+       50,
+       22.3,
+       1792.0
+      ]
+     ],
+     "law_E": [
+      [
+       0.042,
+       6.4
+      ],
+      [
+       1.922,
+       174.1
+      ],
+      [
+       3.487,
+       174.6
+      ],
+      [
+       5.039,
+       175.1
+      ],
+      [
+       6.591,
+       175.6
+      ],
+      [
+       8.143,
+       176.1
+      ],
+      [
+       9.695,
+       176.6
+      ],
+      [
+       11.246,
+       177.1
+      ],
+      [
+       12.798,
+       177.6
+      ],
+      [
+       14.35,
+       178.1
+      ],
+      [
+       15.902,
+       178.6
+      ],
+      [
+       17.736,
+       473.4
+      ],
+      [
+       19.65,
+       4195.3
+      ],
+      [
+       21.564,
+       43615.9
+      ],
+      [
+       21.864,
+       174463.8
+      ]
+     ],
+     "tag": "foot",
+     "nodes": [
+      "B0",
+      "B2",
+      "B3",
+      "B4",
+      "B6",
+      "B7"
+     ],
+     "infill": 0.15,
+     "tip_g_E": 8.317,
+     "picture": "duet/overseer/print/tpu_soft/pics/s07_foot_tpu.png"
+    },
+    {
+     "files": [
+      {
+       "file": "duet/overseer/print/tpu_soft/s07_foot_b1_b5_tpu.stl",
+       "what": "body",
+       "infill": 0.17,
+       "gate": "PASS",
+       "gate_line": "/home/user/nox/.claude/worktrees/tpu-soft/duet/overseer/print/tpu_soft/s07_foot_b1_b5_tpu.stl PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [12268.5], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 2, 'ok': True}"
+      },
+      {
+       "file": "duet/overseer/print/tpu_soft/s07_foot_b1_b5_tpu_solid_modifier.stl",
+       "what": "solid",
+       "infill": 1.0,
+       "gate": "PASS",
+       "gate_line": "/home/user/nox/.claude/worktrees/tpu-soft/duet/overseer/print/tpu_soft/s07_foot_b1_b5_tpu_solid_modifier.stl PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [179.1], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 2, 'ok': True}"
+      }
+     ],
+     "spec": {
+      "kind": "column",
+      "a": 14.0,
+      "H": 33.0,
+      "pattern": "honeycomb",
+      "layers": [
+       [
+        0,
+        0.17
+       ]
+      ],
+      "role": "B"
+     },
+     "mirror": {
+      "self_mirror": true,
+      "dev_mm_M": 0.0,
+      "file": null,
+      "gate": "PASS",
+      "gate_line": "/tmp/tpu2_mirror_a35pc_2g/s07_foot_b1_b5_tpu_mirror.stl PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [12268.5], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 2, 'ok': True}"
+     },
+     "tpu_g_E": 5.713,
+     "part_g_E": 8.047,
+     "crown_over_floor_C": 32.97,
+     "stroke_mm_E": 21.587,
+     "size_mm_M": [
+      28.0,
+      28.0,
+      33.0
+     ],
+     "drop_E": [
+      [
+       5,
+       2.7,
+       224.0
+      ],
+      [
+       10,
+       4.9,
+       224.0
+      ],
+      [
+       15,
+       7.1,
+       224.0
+      ],
+      [
+       20,
+       9.3,
+       224.0
+      ],
+      [
+       25,
+       11.5,
+       224.0
+      ],
+      [
+       30,
+       13.7,
+       224.0
+      ],
+      [
+       40,
+       18.1,
+       224.0
+      ],
+      [
+       50,
+       21.2,
+       742.0
+      ]
+     ],
+     "law_E": [
+      [
+       0.042,
+       8.2
+      ],
+      [
+       1.922,
+       223.6
+      ],
+      [
+       3.487,
+       224.1
+      ],
+      [
+       5.039,
+       224.6
+      ],
+      [
+       6.591,
+       225.1
+      ],
+      [
+       8.143,
+       225.6
+      ],
+      [
+       9.695,
+       226.1
+      ],
+      [
+       11.246,
+       226.6
+      ],
+      [
+       12.798,
+       227.1
+      ],
+      [
+       14.35,
+       227.6
+      ],
+      [
+       15.903,
+       228.1
+      ],
+      [
+       17.759,
+       666.9
+      ],
+      [
+       19.673,
+       5774.2
+      ],
+      [
+       21.587,
+       57382.0
+      ],
+      [
+       21.887,
+       229527.9
+      ]
+     ],
+     "tag": "foot_b1_b5",
+     "nodes": [
+      "B1",
+      "B5"
+     ],
+     "infill": 0.17,
+     "tip_g_E": 8.651,
+     "picture": "duet/overseer/print/tpu_soft/pics/s07_foot_b1_b5_tpu.png"
+    }
+   ],
+   "stance": {
+    "today": {
+     "ground_z": -148.3,
+     "lowest_other": "node B7",
+     "gap_under_mm": 17.9,
+     "lowest_middle": "velcro strap aft",
+     "gap_under_middle_mm": 18.7,
+     "cg_over_ground_mm": 91.9,
+     "tip_deg": 65.7,
+     "swap": {
+      "pack_gap_mm": 20.3,
+      "receiver_gap_mm": 56.3,
+      "drop_to_clear_guides_mm": 12.0,
+      "opening_box_mm": [
+       198.0,
+       107.0
+      ],
+      "opening_to_foot_mm": 64.2
+     }
+    },
+    "pick": {
+     "ground_z": -159.9,
+     "lowest_other": "node B7",
+     "gap_under_mm": 29.5,
+     "lowest_middle": "velcro strap aft",
+     "gap_under_middle_mm": 30.3,
+     "cg_over_ground_mm": 103.5,
+     "tip_deg": 63.4,
+     "swap": {
+      "pack_gap_mm": 31.9,
+      "receiver_gap_mm": 67.9,
+      "drop_to_clear_guides_mm": 12.0,
+      "opening_box_mm": [
+       198.0,
+       107.0
+      ],
+      "opening_to_foot_mm": 64.2
+     }
+    },
+    "rise_mm": 11.6,
+    "tag": "C (drawn V2, columns stretched along their axes)"
+   }
+  },
+  {
+   "kind": "runner-up",
+   "id": "S12",
+   "label": "crown 37, 12 / 12 / 15 %",
+   "family": "crown",
+   "node_u30": 0.619,
+   "node_case": "tilt10 az315",
+   "node_where": "CMB-T3",
+   "margin_vs_y01": 1.281,
+   "h_nodes_cm": 37.6,
+   "h_case": "one foot XB0 tilt 30",
+   "h_flat_cm": 47.0,
+   "strap_u30": 0.574,
+   "bounce_cm": 11.64,
+   "mass_g": 2281.8,
+   "v_side": 2.53,
+   "v_skid": 2.81,
+   "ride_mm_vs_y01": 3.9,
+   "durability": "densifying",
+   "gates": {
+    "no_hard": true,
+    "holds_30": true,
+    "side": true,
+    "skid": true,
+    "durability": true,
+    "safe": false,
+    "ok": false,
+    "no_hard_strict": false
+   },
+   "sets": [
+    {
+     "files": [
+      {
+       "file": "duet/overseer/print/tpu_soft/s12_foot_tpu.stl",
+       "what": "body",
+       "infill": 0.12,
+       "gate": "PASS",
+       "gate_line": "/home/user/nox/.claude/worktrees/tpu-soft/duet/overseer/print/tpu_soft/s12_foot_tpu.stl PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [14010.5], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 2, 'ok': True}"
+      },
+      {
+       "file": "duet/overseer/print/tpu_soft/s12_foot_tpu_solid_modifier.stl",
+       "what": "solid",
+       "infill": 1.0,
+       "gate": "PASS",
+       "gate_line": "/home/user/nox/.claude/worktrees/tpu-soft/duet/overseer/print/tpu_soft/s12_foot_tpu_solid_modifier.stl PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [179.1], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 2, 'ok': True}"
+      }
+     ],
+     "spec": {
+      "kind": "column",
+      "a": 14.0,
+      "H": 37.0,
+      "pattern": "honeycomb",
+      "layers": [
+       [
+        0,
+        0.12
+       ]
+      ],
+      "role": "B"
+     },
+     "mirror": {
+      "self_mirror": true,
+      "dev_mm_M": 0.0,
+      "file": null,
+      "gate": "PASS",
+      "gate_line": "/tmp/tpu2_mirror_d5h9dyyo/s12_foot_tpu_mirror.stl PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [14010.5], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 2, 'ok': True}"
+     },
+     "tpu_g_E": 5.439,
+     "part_g_E": 7.773,
+     "crown_over_floor_C": 36.95,
+     "stroke_mm_E": 24.707,
+     "size_mm_M": [
+      28.0,
+      28.0,
+      37.0
+     ],
+     "drop_E": [
+      [
+       5,
+       4.9,
+       113.0
+      ],
+      [
+       10,
+       9.3,
+       113.0
+      ],
+      [
+       15,
+       13.6,
+       113.0
+      ],
+      [
+       20,
+       17.9,
+       113.0
+      ],
+      [
+       25,
+       22.2,
+       113.0
+      ],
+      [
+       30,
+       24.7,
+       437.0
+      ],
+      [
+       40,
+       25.9,
+       1423.0
+      ],
+      [
+       50,
+       26.4,
+       2440.0
+      ]
+     ],
+     "law_E": [
+      [
+       0.048,
+       4.3
+      ],
+      [
+       2.218,
+       113.5
+      ],
+      [
+       4.0,
+       114.0
+      ],
+      [
+       5.765,
+       114.5
+      ],
+      [
+       7.53,
+       115.0
+      ],
+      [
+       9.296,
+       115.5
+      ],
+      [
+       11.061,
+       116.0
+      ],
+      [
+       12.827,
+       116.5
+      ],
+      [
+       14.592,
+       117.0
+      ],
+      [
+       16.357,
+       117.5
+      ],
+      [
+       18.124,
+       118.0
+      ],
+      [
+       20.268,
+       350.1
+      ],
+      [
+       22.488,
+       3293.7
+      ],
+      [
+       24.707,
+       34868.6
+      ],
+      [
+       25.007,
+       139474.2
+      ]
+     ],
+     "tag": "foot",
+     "nodes": [
+      "B0",
+      "B2",
+      "B3",
+      "B4",
+      "B6",
+      "B7"
+     ],
+     "infill": 0.12,
+     "tip_g_E": 8.377,
+     "picture": "duet/overseer/print/tpu_soft/pics/s12_foot_tpu.png"
+    },
+    {
+     "files": [
+      {
+       "file": "duet/overseer/print/tpu_soft/s12_foot_b1_b5_tpu.stl",
+       "what": "body",
+       "infill": 0.15,
+       "gate": "PASS",
+       "gate_line": "/home/user/nox/.claude/worktrees/tpu-soft/duet/overseer/print/tpu_soft/s12_foot_b1_b5_tpu.stl PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [14010.5], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 2, 'ok': True}"
+      },
+      {
+       "file": "duet/overseer/print/tpu_soft/s12_foot_b1_b5_tpu_solid_modifier.stl",
+       "what": "solid",
+       "infill": 1.0,
+       "gate": "PASS",
+       "gate_line": "/home/user/nox/.claude/worktrees/tpu-soft/duet/overseer/print/tpu_soft/s12_foot_b1_b5_tpu_solid_modifier.stl PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [179.1], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 2, 'ok': True}"
+      }
+     ],
+     "spec": {
+      "kind": "column",
+      "a": 14.0,
+      "H": 37.0,
+      "pattern": "honeycomb",
+      "layers": [
+       [
+        0,
+        0.15
+       ]
+      ],
+      "role": "B"
+     },
+     "mirror": {
+      "self_mirror": true,
+      "dev_mm_M": 0.0,
+      "file": null,
+      "gate": "PASS",
+      "gate_line": "/tmp/tpu2_mirror_ttaidnpt/s12_foot_b1_b5_tpu_mirror.stl PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [14010.5], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 2, 'ok': True}"
+     },
+     "tpu_g_E": 6.009,
+     "part_g_E": 8.343,
+     "crown_over_floor_C": 36.95,
+     "stroke_mm_E": 24.707,
+     "size_mm_M": [
+      28.0,
+      28.0,
+      37.0
+     ],
+     "drop_E": [
+      [
+       5,
+       3.4,
+       177.0
+      ],
+      [
+       10,
+       6.2,
+       177.0
+      ],
+      [
+       15,
+       8.9,
+       177.0
+      ],
+      [
+       20,
+       11.7,
+       177.0
+      ],
+      [
+       25,
+       14.5,
+       177.0
+      ],
+      [
+       30,
+       17.2,
+       177.0
+      ],
+      [
+       40,
+       22.8,
+       178.0
+      ],
+      [
+       50,
+       25.1,
+       980.0
+      ]
+     ],
+     "law_E": [
+      [
+       0.048,
+       6.7
+      ],
+      [
+       2.218,
+       177.3
+      ],
+      [
+       4.0,
+       177.8
+      ],
+      [
+       5.765,
+       178.3
+      ],
+      [
+       7.53,
+       178.8
+      ],
+      [
+       9.296,
+       179.3
+      ],
+      [
+       11.061,
+       179.8
+      ],
+      [
+       12.827,
+       180.3
+      ],
+      [
+       14.592,
+       180.8
+      ],
+      [
+       16.357,
+       181.3
+      ],
+      [
+       18.124,
+       181.8
+      ],
+      [
+       20.268,
+       547.1
+      ],
+      [
+       22.488,
+       5146.4
+      ],
+      [
+       24.707,
+       54482.1
+      ],
+      [
+       25.007,
+       217928.4
+      ]
+     ],
+     "tag": "foot_b1_b5",
+     "nodes": [
+      "B1",
+      "B5"
+     ],
+     "infill": 0.15,
+     "tip_g_E": 8.947,
+     "picture": "duet/overseer/print/tpu_soft/pics/s12_foot_b1_b5_tpu.png"
+    }
+   ],
+   "stance": {
+    "today": {
+     "ground_z": -148.3,
+     "lowest_other": "node B7",
+     "gap_under_mm": 17.9,
+     "lowest_middle": "velcro strap aft",
+     "gap_under_middle_mm": 18.7,
+     "cg_over_ground_mm": 91.9,
+     "tip_deg": 65.7,
+     "swap": {
+      "pack_gap_mm": 20.3,
+      "receiver_gap_mm": 56.3,
+      "drop_to_clear_guides_mm": 12.0,
+      "opening_box_mm": [
+       198.0,
+       107.0
+      ],
+      "opening_to_foot_mm": 64.2
+     }
+    },
+    "pick": {
+     "ground_z": -163.8,
+     "lowest_other": "node B7",
+     "gap_under_mm": 33.3,
+     "lowest_middle": "velcro strap aft",
+     "gap_under_middle_mm": 34.2,
+     "cg_over_ground_mm": 107.4,
+     "tip_deg": 62.7,
+     "swap": {
+      "pack_gap_mm": 35.8,
+      "receiver_gap_mm": 71.8,
+      "drop_to_clear_guides_mm": 12.0,
+      "opening_box_mm": [
+       198.0,
+       107.0
+      ],
+      "opening_to_foot_mm": 64.2
+     }
+    },
+    "rise_mm": 15.5,
+    "tag": "C (drawn V2, columns stretched along their axes)"
+   }
+  },
+  {
+   "kind": "runner-up",
+   "id": "S11",
+   "label": "12 / 15 / 17 %",
+   "family": "per node",
+   "node_u30": 0.622,
+   "node_case": "tilt20 az315",
+   "node_where": "CMB-T3",
+   "margin_vs_y01": 1.275,
+   "h_nodes_cm": 43.2,
+   "h_case": "tilt30 az225",
+   "h_flat_cm": 54.2,
+   "strap_u30": 0.711,
+   "bounce_cm": 10.02,
+   "mass_g": 2278.8,
+   "v_side": 2.45,
+   "v_skid": 2.44,
+   "ride_mm_vs_y01": 0.0,
+   "durability": "plateau",
+   "gates": {
+    "no_hard": true,
+    "holds_30": true,
+    "side": true,
+    "skid": true,
+    "durability": true,
+    "safe": false,
+    "ok": false,
+    "no_hard_strict": false
+   },
+   "sets": [
+    {
+     "files": [
+      {
+       "file": "duet/overseer/print/tpu_soft/s11_foot_tpu.stl",
+       "what": "body",
+       "infill": 0.12,
+       "gate": "PASS",
+       "gate_line": "/home/user/nox/.claude/worktrees/tpu-soft/duet/overseer/print/tpu_soft/s11_foot_tpu.stl PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [12268.5], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 2, 'ok': True}"
+      },
+      {
+       "file": "duet/overseer/print/tpu_soft/s11_foot_tpu_solid_modifier.stl",
+       "what": "solid",
+       "infill": 1.0,
+       "gate": "PASS",
+       "gate_line": "/home/user/nox/.claude/worktrees/tpu-soft/duet/overseer/print/tpu_soft/s11_foot_tpu_solid_modifier.stl PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [179.1], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 2, 'ok': True}"
+      }
+     ],
+     "spec": {
+      "kind": "column",
+      "a": 14.0,
+      "H": 33.0,
+      "pattern": "honeycomb",
+      "layers": [
+       [
+        0,
+        0.12
+       ]
+      ],
+      "role": "B"
+     },
+     "mirror": {
+      "self_mirror": true,
+      "dev_mm_M": 0.0,
+      "file": null,
+      "gate": "PASS",
+      "gate_line": "/tmp/tpu2_mirror_5gwdni6b/s11_foot_tpu_mirror.stl PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [12268.5], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 2, 'ok': True}"
+     },
+     "tpu_g_E": 4.878,
+     "part_g_E": 7.212,
+     "crown_over_floor_C": 32.97,
+     "stroke_mm_E": 21.564,
+     "size_mm_M": [
+      28.0,
+      28.0,
+      33.0
+     ],
+     "drop_E": [
+      [
+       5,
+       4.9,
+       111.0
+      ],
+      [
+       10,
+       9.3,
+       111.0
+      ],
+      [
+       15,
+       13.7,
+       111.0
+      ],
+      [
+       20,
+       18.1,
+       111.0
+      ],
+      [
+       25,
+       21.3,
+       371.0
+      ],
+      [
+       30,
+       22.1,
+       917.0
+      ],
+      [
+       40,
+       22.8,
+       2080.0
+      ],
+      [
+       50,
+       23.2,
+       3260.0
+      ]
+     ],
+     "law_E": [
+      [
+       0.042,
+       4.1
+      ],
+      [
+       1.922,
+       111.4
+      ],
+      [
+       3.487,
+       111.9
+      ],
+      [
+       5.039,
+       112.4
+      ],
+      [
+       6.591,
+       112.9
+      ],
+      [
+       8.143,
+       113.4
+      ],
+      [
+       9.695,
+       113.9
+      ],
+      [
+       11.246,
+       114.4
+      ],
+      [
+       12.798,
+       114.9
+      ],
+      [
+       14.35,
+       115.4
+      ],
+      [
+       15.902,
+       115.9
+      ],
+      [
+       17.736,
+       303.0
+      ],
+      [
+       19.65,
+       2685.0
+      ],
+      [
+       21.564,
+       27914.2
+      ],
+      [
+       21.864,
+       111656.8
+      ]
+     ],
+     "tag": "foot",
+     "nodes": [
+      "B2",
+      "B3",
+      "B4",
+      "B7"
+     ],
+     "infill": 0.12,
+     "tip_g_E": 7.816,
+     "picture": "duet/overseer/print/tpu_soft/pics/s11_foot_tpu.png"
+    },
+    {
+     "files": [
+      {
+       "file": "duet/overseer/print/tpu_soft/s11_foot_b0_b6_tpu.stl",
+       "what": "body",
+       "infill": 0.15,
+       "gate": "PASS",
+       "gate_line": "/home/user/nox/.claude/worktrees/tpu-soft/duet/overseer/print/tpu_soft/s11_foot_b0_b6_tpu.stl PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [12268.5], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 2, 'ok': True}"
+      },
+      {
+       "file": "duet/overseer/print/tpu_soft/s11_foot_b0_b6_tpu_solid_modifier.stl",
+       "what": "solid",
+       "infill": 1.0,
+       "gate": "PASS",
+       "gate_line": "/home/user/nox/.claude/worktrees/tpu-soft/duet/overseer/print/tpu_soft/s11_foot_b0_b6_tpu_solid_modifier.stl PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [179.1], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 2, 'ok': True}"
+      }
+     ],
+     "spec": {
+      "kind": "column",
+      "a": 14.0,
+      "H": 33.0,
+      "pattern": "honeycomb",
+      "layers": [
+       [
+        0,
+        0.15
+       ]
+      ],
+      "role": "B"
+     },
+     "mirror": {
+      "self_mirror": true,
+      "dev_mm_M": 0.0,
+      "file": null,
+      "gate": "PASS",
+      "gate_line": "/tmp/tpu2_mirror_qmph3h7o/s11_foot_b0_b6_tpu_mirror.stl PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [12268.5], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 2, 'ok': True}"
+     },
+     "tpu_g_E": 5.379,
+     "part_g_E": 7.713,
+     "crown_over_floor_C": 32.97,
+     "stroke_mm_E": 21.564,
+     "size_mm_M": [
+      28.0,
+      28.0,
+      33.0
+     ],
+     "drop_E": [
+      [
+       5,
+       3.4,
+       174.0
+      ],
+      [
+       10,
+       6.2,
+       174.0
+      ],
+      [
+       15,
+       9.0,
+       174.0
+      ],
+      [
+       20,
+       11.8,
+       174.0
+      ],
+      [
+       25,
+       14.6,
+       174.0
+      ],
+      [
+       30,
+       17.4,
+       174.0
+      ],
+      [
+       40,
+       21.4,
+       675.0
+      ],
+      [
+       50,
+       22.3,
+       1792.0
+      ]
+     ],
+     "law_E": [
+      [
+       0.042,
+       6.4
+      ],
+      [
+       1.922,
+       174.1
+      ],
+      [
+       3.487,
+       174.6
+      ],
+      [
+       5.039,
+       175.1
+      ],
+      [
+       6.591,
+       175.6
+      ],
+      [
+       8.143,
+       176.1
+      ],
+      [
+       9.695,
+       176.6
+      ],
+      [
+       11.246,
+       177.1
+      ],
+      [
+       12.798,
+       177.6
+      ],
+      [
+       14.35,
+       178.1
+      ],
+      [
+       15.902,
+       178.6
+      ],
+      [
+       17.736,
+       473.4
+      ],
+      [
+       19.65,
+       4195.3
+      ],
+      [
+       21.564,
+       43615.9
+      ],
+      [
+       21.864,
+       174463.8
+      ]
+     ],
+     "tag": "foot_b0_b6",
+     "nodes": [
+      "B0",
+      "B6"
+     ],
+     "infill": 0.15,
+     "tip_g_E": 8.317,
+     "picture": "duet/overseer/print/tpu_soft/pics/s11_foot_b0_b6_tpu.png"
+    },
+    {
+     "files": [
+      {
+       "file": "duet/overseer/print/tpu_soft/s11_foot_b1_b5_tpu.stl",
+       "what": "body",
+       "infill": 0.17,
+       "gate": "PASS",
+       "gate_line": "/home/user/nox/.claude/worktrees/tpu-soft/duet/overseer/print/tpu_soft/s11_foot_b1_b5_tpu.stl PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [12268.5], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 2, 'ok': True}"
+      },
+      {
+       "file": "duet/overseer/print/tpu_soft/s11_foot_b1_b5_tpu_solid_modifier.stl",
+       "what": "solid",
+       "infill": 1.0,
+       "gate": "PASS",
+       "gate_line": "/home/user/nox/.claude/worktrees/tpu-soft/duet/overseer/print/tpu_soft/s11_foot_b1_b5_tpu_solid_modifier.stl PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [179.1], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 2, 'ok': True}"
+      }
+     ],
+     "spec": {
+      "kind": "column",
+      "a": 14.0,
+      "H": 33.0,
+      "pattern": "honeycomb",
+      "layers": [
+       [
+        0,
+        0.17
+       ]
+      ],
+      "role": "B"
+     },
+     "mirror": {
+      "self_mirror": true,
+      "dev_mm_M": 0.0,
+      "file": null,
+      "gate": "PASS",
+      "gate_line": "/tmp/tpu2_mirror_xxtj8bpc/s11_foot_b1_b5_tpu_mirror.stl PASS {'bodies_plain': 1, 'bodies_eroded': 1, 'eroded_volumes_mm3': [12268.5], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 2, 'ok': True}"
+     },
+     "tpu_g_E": 5.713,
+     "part_g_E": 8.047,
+     "crown_over_floor_C": 32.97,
+     "stroke_mm_E": 21.587,
+     "size_mm_M": [
+      28.0,
+      28.0,
+      33.0
+     ],
+     "drop_E": [
+      [
+       5,
+       2.7,
+       224.0
+      ],
+      [
+       10,
+       4.9,
+       224.0
+      ],
+      [
+       15,
+       7.1,
+       224.0
+      ],
+      [
+       20,
+       9.3,
+       224.0
+      ],
+      [
+       25,
+       11.5,
+       224.0
+      ],
+      [
+       30,
+       13.7,
+       224.0
+      ],
+      [
+       40,
+       18.1,
+       224.0
+      ],
+      [
+       50,
+       21.2,
+       742.0
+      ]
+     ],
+     "law_E": [
+      [
+       0.042,
+       8.2
+      ],
+      [
+       1.922,
+       223.6
+      ],
+      [
+       3.487,
+       224.1
+      ],
+      [
+       5.039,
+       224.6
+      ],
+      [
+       6.591,
+       225.1
+      ],
+      [
+       8.143,
+       225.6
+      ],
+      [
+       9.695,
+       226.1
+      ],
+      [
+       11.246,
+       226.6
+      ],
+      [
+       12.798,
+       227.1
+      ],
+      [
+       14.35,
+       227.6
+      ],
+      [
+       15.903,
+       228.1
+      ],
+      [
+       17.759,
+       666.9
+      ],
+      [
+       19.673,
+       5774.2
+      ],
+      [
+       21.587,
+       57382.0
+      ],
+      [
+       21.887,
+       229527.9
+      ]
+     ],
+     "tag": "foot_b1_b5",
+     "nodes": [
+      "B1",
+      "B5"
+     ],
+     "infill": 0.17,
+     "tip_g_E": 8.651,
+     "picture": "duet/overseer/print/tpu_soft/pics/s11_foot_b1_b5_tpu.png"
+    }
+   ],
+   "stance": {
+    "today": {
+     "ground_z": -148.3,
+     "lowest_other": "node B7",
+     "gap_under_mm": 17.9,
+     "lowest_middle": "velcro strap aft",
+     "gap_under_middle_mm": 18.7,
+     "cg_over_ground_mm": 91.9,
+     "tip_deg": 65.7,
+     "swap": {
+      "pack_gap_mm": 20.3,
+      "receiver_gap_mm": 56.3,
+      "drop_to_clear_guides_mm": 12.0,
+      "opening_box_mm": [
+       198.0,
+       107.0
+      ],
+      "opening_to_foot_mm": 64.2
+     }
+    },
+    "pick": {
+     "ground_z": -159.9,
+     "lowest_other": "node B7",
+     "gap_under_mm": 29.5,
+     "lowest_middle": "velcro strap aft",
+     "gap_under_middle_mm": 30.3,
+     "cg_over_ground_mm": 103.5,
+     "tip_deg": 63.4,
+     "swap": {
+      "pack_gap_mm": 31.9,
+      "receiver_gap_mm": 67.9,
+      "drop_to_clear_guides_mm": 12.0,
+      "opening_box_mm": [
+       198.0,
+       107.0
+      ],
+      "opening_to_foot_mm": 64.2
+     }
+    },
+    "rise_mm": 11.6,
+    "tag": "C (drawn V2, columns stretched along their axes)"
+   }
+  }
+ ]
+}
