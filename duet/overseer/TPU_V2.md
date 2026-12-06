@@ -370,7 +370,7 @@ pinned, F).**
   within 3 % the higher nodes' safe height, then the lighter. Runners-up: the best of two or three other families.
 
 **Where it runs.** On GitHub Actions: `duet/gh_runs/overseer_tpu_soft.json`, 11 jobs of three variants (`tpu2_soft.py gh 3 ...`),
-RUN_ID_PENDING. Results land on this branch as `duet/results/tpu2/gh/soft-<a..k>/soft/<id>.json` (logs in `.../log/soft1_<id>.log`,
+workflow run 47588343860 (started 6 Dec 00:33 UTC from commit 89d255d49). Results land on this branch as `duet/results/tpu2/gh/soft-<a..k>/soft/<id>.json` (logs in `.../log/soft1_<id>.log`,
 `gh_state.json` per job). The cheap screen above ran here (`tpu2_soft.py laws`: `duet/results/tpu2/soft/laws.json`).
 
 **Collect.** `git pull` on `tpu-soft` (or `python3 duet/gh_runs/pull.py --branch tpu-soft`), then
