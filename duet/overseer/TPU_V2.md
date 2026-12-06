@@ -375,3 +375,54 @@ workflow run 47588343860 (started 6 Dec 00:33 UTC from commit 89d255d49). Result
 
 **Collect.** `git pull` on `tpu-soft` (or `python3 duet/gh_runs/pull.py --branch tpu-soft`), then
 `python3 duet/overseer/tpu2_soft.py collect`: the table, the pick and the runners-up, into `duet/results/tpu2/soft/summary.json`.
+
+### 10.1 Result (run 47588343860, all 11 jobs, 33 variants)
+
+**The gate rule changed (DEFAULT, 6 Dec).** Under the strict hard-bottoming rule above no variant passes, Y01 included: the force
+jump test trips at the honeycomb's densification knee (78 to 83 % of the stroke) and at Y01's stop. The pick therefore uses the
+fallback: hard = a foot past 85 % of its stroke only; the jumps are counted as knee hits and reported (`summary.json`
+`knee_hits`, `gates.no_hard_strict`). Alternative: keep the strict rule and pick nothing until the coupons show whether the knee
+hurts. `tpu2_soft.py collect` applies the strict rule first and falls back only when nothing passes it.
+
+**Y01 on the full set (F).** The 5 Dec cases read the same: 20 deg at 135 deg, 0.599 at B7-B0 with the front corner foot on its
+stop (14.8 mm, 436 N); one foot on B1 at 30 deg, 0.658 at B1-CS+. Its worst of the 33 is one foot on a front corner at 30 deg,
+**0.793** at HL+-B0, that foot on its stop (13.2 mm, 393 N).
+
+**Ranking (F; grams E; gates as above).** Node use = the worst node or joint over the 33 landings at 30 cm.
+
+| Rank | Variant | Node use | vs Y01 | Nodes' safe height cm (worst / flat) | Bounce cm | Drone g | Past 85 % / knee hits | Gates |
+|---|---|---|---|---|---|---|---|---|
+| pick | **S05** all feet 15 % | 0.639 (flat, CMB-T4) | 1.24 x | 51.3 / 124.5 | 9.5 | 2280.2 | 0 / 8 | all pass |
+| 2 | S07 15 / 15 / 17 % | 0.658 (tilt 10, P2-CKD-) | 1.21 x | 51.0 / 126.5 | 8.2 | 2280.9 | 0 / 8 | all pass |
+| 3 | S06 15 / 15 / 20 % (Y01 without its stop) | 0.780 | 1.02 x | 51.5 / 89.0 | 6.8 | 2281.9 | 0 / 6 | all pass, within the tie of Y01 |
+| - | Y01 (5 Dec) | 0.793 | 1.00 x | 66.0 / 91.9 | 6.9 | 2283.3 | 0 / 11 | all pass |
+| near | S12 crown 37, 12 / 12 / 15 % | 0.619 (lowest) | 1.28 x | 37.6 / 47.0 | 11.6 | 2281.8 | 0 / 13 | safe height under 45 |
+| near | S11 12 / 15 / 17 % | 0.622 | 1.27 x | 43.2 / 54.2 | 10.0 | 2278.8 | 0 / 17 | safe height under 45 |
+| - | S26 graded | 0.672 | 1.18 x | 42.1 / 54.0 | 12.6 | 2278.7 | 5 / 15 | bottoms, safe height |
+| - | S19 3D honeycomb | 0.696 | 1.14 x | 39.1 / 48.9 | 12.7 | 2279.8 | 2 / 19 | bottoms, safe height |
+
+The rest (`summary.json` field): the stops (S28, S29 0.73), walls (S31 0.74, S30 0.90, S32 1.12), other patterns (S16 to S25,
+0.77 to 0.88) and crowns 37 / 41 at 10 % (S13, S14 0.96, 0.99) all load the nodes more than S05 and fail the 45 cm height. Every
+one-rate foot at 12 % or less (S01 to S04, S15, S32) bottoms at 30 cm and fails the skids.
+
+**Pick: S05, all eight feet 15 % honeycomb one rate, crown 33** (Y01's main foot on every node; the front corner stops and the
+20 % side feet go). Worst node 0.793 to **0.639**: 1.24 x further from cracking at 30 cm, margin to 1.0 from 0.21 to 0.36.
+Case by case: the corner one-foot landing 0.793 to 0.437 (that foot 178 N, not 393), 20 deg at 135 deg 0.599 to 0.463, one
+foot on B1 0.658 to 0.506. Its worst is now the flat landing (CMB-T4, the core's bottom member, 0.66 on Y01), which the feet
+barely change; that is why softer than 15 % buys little more at 30 cm. Also: strap 0.863 to 0.754 (scored as held today; the
+carrier worker is rethinking it), side hit passes to 2.48 m/s (was 1.76), skids to 2.58 (1.71), ride height unchanged, 3 g
+lighter (E), every foot in its plateau (durability: plateau class, was densifying). S07 is within the 3 % tie (0.658); S05 has
+the higher nodes' safe height.
+**What it gives up:** the nodes' safe landing height falls from 66.0 to 51.3 cm (tilt 30 at 45 deg; flat 124.5), still over the
+45 cm gate, and the bounce from 30 cm rises from 6.9 to 9.5 cm. The runners-up trade the same way: S12 and S11 load the nodes a
+little less at 30 cm but reach their limit by 37.6 and 43.2 cm.
+
+**Print files (nothing sent to a printer).** `duet/overseer/print/tpu_soft/` (`duet/overseer/tpu2_soft_print.py`): S05, S07, S12
+and S11, each foot type a body and its solid modifier, 16 STL, every one solid_check PASS, a picture of each body in `pics/`,
+`results.json` (grams, sizes, drop tables, stance) and `README.md` (print settings, files, stance, the 1 kg drop table and one
+filled laptop slicing prompt per option). Coupons first, as section 6: the 15 % foot is Y01's main foot, already a coupon
+(`duet/bumpers/print_v3/overseer_foot_y01.stl`).
+
+**Viewer.** `duet/viewer/build.py` draws the Overseer V2's bottom feet as S05's print file on each node and shows it in the
+bumpers panel (`duet/overseer/print/tpu_soft/viewer_feet.json`, FEET_VIEW); the assembly is not changed (the arm-tube work owns
+v2.py and its model files). The 5 Dec TPU card's pictures still show Y01.

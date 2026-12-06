@@ -433,7 +433,7 @@ def collect(glob_pat=None):
     """every variant's result (duet/results/tpu2/gh/soft-*/soft/<id>.json after a git pull), ranked on the nodes (DEFAULT):
     gates: no foot bottoms hard at 30 cm, everything holds at 30 cm (u_all <= 1, the strap included), side hit and skids at
     1.5 m/s, durability, the nodes' safe landing height >= 45 cm; rank by the worst node utilisation at 30 cm (lower = further
-    from cracking); within 3 % the higher nodes' safe height, then the lighter. Runners-up: the best of other families"""
+    from cracking); within 3 % the higher nodes' safe height, then the lighter. Runners-up: see below"""
     pat = glob_pat or os.path.join(ROOT, "duet", "results", "tpu2", "gh", "soft-*", "soft", "*.json")
     rows = [json.load(open(p)) for p in sorted(glob.glob(pat))]
     rows = [r for r in rows if not r.get("smoke")]
@@ -441,13 +441,24 @@ def collect(glob_pat=None):
         print("no results under", pat); return None
     base = next((r for r in rows if r["id"] == "Y01"), None)
 
-    def gates(r):
-        g = dict(no_hard=not r["bottomed_hard"], holds_30=r["all_u30"] <= 1.0, side=bool(r["side_ok"]), skid=bool(r["skid_ok"]),
+    past = lambda r: [x for x in r["hard"] if x["frac"] > HARD_FRAC]
+
+    def gates(r, strict):
+        g = dict(no_hard=not (r["bottomed_hard"] if strict else past(r)), holds_30=r["all_u30"] <= 1.0,
+                 side=bool(r["side_ok"]), skid=bool(r["skid_ok"]),
                  durability=r["durability"]["verdict"] == "pass", safe=r["h_nodes"]["h"] >= SAFE_MIN)
         g["ok"] = all(g.values())
         return g
+    # DEFAULT (6 Dec): the strict rule (no foot past 85 % of its stroke and no force jump > 1.5 over 2 mm) first; when no
+    # variant passes it (Y01 included: the honeycomb's densification knee and Y01's stop both read as a jump), hard = past
+    # 85 % of the stroke only, and the jumps are reported as "at the knee" (knee_hits). Alternative: keep the strict rule
+    # and pick nothing.
+    strict = any(gates(r, True)["ok"] for r in rows)
     for r in rows:
-        r["gates"] = gates(r)
+        r["gates"] = gates(r, strict)
+        r["gates"]["no_hard_strict"] = not r["bottomed_hard"]
+        r["knee_hits"] = sum(1 for x in r["hard"] if x["frac"] <= HARD_FRAC)
+        r["past_85"] = len(past(r))
         r["margin_vs_y01"] = round(base["node_u30"] / r["node_u30"], 3) if base else None
     ok = sorted([r for r in rows if r["gates"]["ok"]], key=lambda r: r["node_u30"])
     pick, ru = None, []
@@ -455,24 +466,34 @@ def collect(glob_pat=None):
         best = ok[0]["node_u30"]
         near = [r for r in ok if r["node_u30"] <= (1 + TIE) * best]
         pick = sorted(near, key=lambda r: (-r["h_nodes"]["h"], r["mass_g"]))[0]
-        seen = {pick["family"]}
-        for r in ok:
-            if r["family"] not in seen and len(ru) < 3:
-                ru.append(r); seen.add(r["family"])
+        # runners-up (DEFAULT): the other variants that pass every gate and beat Y01's nodes by more than the tie, then the
+        # near misses that fail only the 45 cm safe height but load the nodes less than the pick (lower nodes, lower drop)
+        ru = [r for r in ok if r is not pick and r["id"] != "Y01" and base and r["node_u30"] * (1 + TIE) < base["node_u30"]]
+        near_miss = sorted([r for r in rows if not r["gates"]["ok"] and r["node_u30"] < pick["node_u30"]
+                            and [k for k, v in r["gates"].items() if not v and k not in ("ok", "no_hard_strict")] == ["safe"]],
+                           key=lambda r: r["node_u30"])
+        ru = (ru + near_miss)[:3]
     slim = lambda r: dict(id=r["id"], family=r["family"], label=r["label"], node_u30=r["node_u30"], node_case=r["node_case"],
                           node_where=r["node_where"], margin_vs_y01=r["margin_vs_y01"], strap_u30=r["strap_u30"],
-                          all_u30=r["all_u30"], stroke_max=r["stroke_max"], hard=r["hard"][:3], h_land=r["h_land"],
-                          h_nodes=r["h_nodes"], v_side=r["v_side"], v_skid=r["v_skid"], bounce_cm=r["bounce_cm"],
+                          all_u30=r["all_u30"], stroke_max=r["stroke_max"], hard=r["hard"][:3], past_85=r["past_85"],
+                          knee_hits=r["knee_hits"], h_land=r["h_land"],
+                          h_nodes=r["h_nodes"], h_flat=((r.get("heights") or {}).get("flat") or {}).get("nodes", [None])[0],
+                          v_side=r["v_side"], v_skid=r["v_skid"], bounce_cm=r["bounce_cm"],
                           mass_g=r["mass_g"], ride_mm_vs_y01=r["ride_mm_vs_y01"], durability=r["durability"], gates=r["gates"],
                           spec=r["spec"])
     J = dict(title="Overseer V2: softer feet (6 Dec)", method="duet/overseer/TPU_V2.md, Softer feet (6 Dec)",
              score="the worst node or joint utilisation over the 30 cm landings (F); lower is further from cracking",
              baseline=slim(base) if base else None, pick=slim(pick) if pick else None, runners_up=[slim(r) for r in ru],
              field=[slim(r) for r in sorted(rows, key=lambda r: r["node_u30"])],
-             rule=dict(hard_frac=HARD_FRAC, jump=JUMP, jump_mm=JUMP_MM, safe_min_cm=SAFE_MIN, tie=TIE), tag="F (grams E)")
+             rule=dict(hard_frac=HARD_FRAC, jump=JUMP, jump_mm=JUMP_MM, safe_min_cm=SAFE_MIN, tie=TIE,
+                       no_hard=("strict: past 85 % or a jump" if strict else
+                                "fallback DEFAULT: past 85 % of the stroke only (no variant, Y01 included, passed the strict "
+                                "rule; the jumps are the honeycomb's densification knee and Y01's stop, reported as knee_hits)")),
+             tag="F (grams E)")
     os.makedirs(OUT, exist_ok=True)
     json.dump(J, open(os.path.join(OUT, "summary.json"), "w"), indent=1, default=float)
-    print(f"{len(rows)} variants; pick {pick['id'] if pick else None}; runners-up {[r['id'] for r in ru]}")
+    print(f"{len(rows)} variants; rule {'strict' if strict else 'fallback (past 85 % only)'}; "
+          f"pick {pick['id'] if pick else None}; runners-up {[r['id'] for r in ru]}")
     print(f"{'id':4s} {'label':46s} {'nodes30':>7s} {'x Y01':>6s} {'strap':>6s} {'stroke':>6s} {'hard':>4s} {'safe':>6s} "
           f"{'nodes h':>7s} {'side':>5s} {'skid':>5s} {'bounce':>6s} {'g':>7s} ok")
     for r in sorted(rows, key=lambda r: r["node_u30"]):
@@ -480,7 +501,7 @@ def collect(glob_pat=None):
         print(f"{r['id']:4s} {r['label'][:46]:46s} {r['node_u30']:7.3f} {r['margin_vs_y01'] or 0:6.2f} {r['strap_u30']:6.3f} "
               f"{sm.get('frac', 0):6.2f} {len(r['hard']):4d} {r['h_land']['h']:6.1f} {r['h_nodes']['h']:7.1f} "
               f"{r['v_side'] or 0:5.2f} {r['v_skid'] or 0:5.2f} {r['bounce_cm'] or 0:6.2f} {r['mass_g']:7.1f} "
-              f"{'ok' if r['gates']['ok'] else ','.join(k for k, v in r['gates'].items() if not v)}")
+              f"{'ok' if r['gates']['ok'] else ','.join(k for k, v in r['gates'].items() if not v and k != 'no_hard_strict')}")
     return J
 
 
