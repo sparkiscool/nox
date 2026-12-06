@@ -999,7 +999,7 @@ Alternative: 4 mm (+4.2 g, two washers on the motor screws), if a stiffer motor 
 as today: M3 x 6 with one 9 x 0.8 washer motor to plate (2.2 in the motor), M3 x 8 plate to pod (4.2 in the insert). The fix for the
 vibration is the arm (table above), not the plate.
 
-#### Front arm tube (5 Dec): the system pass, stopped (a check got worse)
+#### Front arm tube (5 Dec, DEFAULT): accepted, the pass8t runs
 
 What changed (DEFAULT, the controller's pick above): pods 1 and 4's lower arm, P0-CQF+ and P3-CQF-, from the 3 x 1.5 rod in 3.2
 sockets 22.5 deep (rod3L) to a 6 x 4 tube in 6.2 sockets 18 deep with 3.0 walls (tube64t, on the landing path tube64tL), at P0, P3
@@ -1042,11 +1042,22 @@ frame model's estimate was +4.23 g (F/E); the bigger sockets cost about 2 g more
 Drawn added: the 6.2 x 18 sockets with 3.0 walls at P0, P3 (pods 1 and 4) and CQF+, CQF- (core), in place of the 3.2 x 22.5 sockets
 (+0.97 g a pod, +1.2 g the core, M); a frame change from the vibration study, not a fix for a failed run.
 
-Stopped here, as the brief asks when a check gets worse: the landing worst is 1.4 cm lower (still over the 30 cm requirement),
-the top wall hit 0.022 m/s lower, and T3 / T4 move by a few thousandths. Nothing patched, no pass8t setups built, no runs
-started; the committed model files are not rebuilt (v2.py's default is the tube, so the next build makes it). The tooling is
-ready for a go: `arm_tube.py prep` (pod 1 on pass5h's options with the head keep-outs, the core on round 7's), `arm_tube.py job`,
-and `topo_swap.py --asm/--frame/--out` for scratch comparisons.
+The two small drops, accepted (the controller's go, DEFAULT). The landing worst falls 1.4 cm, 39.5 to 38.1 cm (F), and is still
+over the 30 cm requirement (F), so the landing requirement holds. The +z top wall hit falls 0.022 m/s, 0.372 to 0.350 m/s (F),
+and Spark has dropped the +z hit as a requirement, so it is reported, not held. T3 and T4 move by a few thousandths (F), inside
+their margins. Against them the tube takes pods 1 and 4 out of the 205 to 250 Hz band (224.0 to 259.3 Hz, F, rotor E), which is
+what it is for. Alternative: `DUET_FRONT_CHORD=rod3` (the rod) keeps 39.5 cm and 0.372 m/s with pods 1 and 4 in the band.
+
+The model rebuilt in place (its own commit, so a conflict in `overseer_duet*` or `overseer_duet_topo*` is settled by rebuilding:
+`python3 -c "from duet.overseer import design as D; D.main()"`, then `python3 duet/overseer/topo_swap.py --picks
+duet/overseer/topo/pass8t/picks.json`). `topo/pass8t/picks.json` now takes pod 2 (and pod 3, its y-mirror) from pass5h_g100
+(rate 0.277, gate ok, screw probe 16 of 16, 18.01 g, M), not pass5_g70; pods 1 and 4 and the core stay drawn until the pass8t
+runs come back. On the rebuilt topo model (pass8t picks): 2325.2 g (E; drawn 2321.0 g, C/M), CG 2.45 mm off the thrust axis
+(E), hover 8.82 min (E), landing worst 38.0 cm (F, corner hit on XB7, S6-T7), T3 euler 14.196 RC-T0 / pull-out 2.397 B4-T5 (F),
+T4 +z 0.351 m/s (F), pods 1 and 4 259.3 Hz, pods 2 and 3 50.1 Hz (F, rotor E), L2 mount 103.9 Hz (F), T6 cage first 7.9 mm
+(E), nox/solid_check.py 37 printed files 0 fail (M). One overlap: CMB's grown body (pass5_g100h12) into the tie tube (16),
+3.17 mm³ (M), the same in both system pass builds (rod and tube), so it comes from the row's frame, not the tube; CMB's next
+setup should take it.
 
 Pod 1's pass5h thin wall (GitHub run 47579092896, both masses, nox/solid_check.py FAIL, 1.12 mm at print [138.8, 139.2, 19.9],
 drone [138.8, 139.2, -53.1]), read on the result meshes (M): it is not at the head keep-outs (their floor is at z -44.9, over 5 mm
@@ -1054,10 +1065,28 @@ above). The thin core sits 99 % inside the drawn collar of socket P0-B0, round i
 socket's floor (0.7 to 1.2 mm off the vent's axis, 1.5 to 2.1 mm along it). The organic finish keeps a drawn body only as its
 2.5 mm functional skins round the cuts; in pass5_g100h12 (which passed) generated material sat on the collar there, in pass5h
 the layout (stopped at 0 iterations, so the same at both masses) routed round the new head pockets and left that side bare, and
-the finish trimmed the collar to its skin (401 voxels of collar solid in pass5's result are empty in pass5h's). The fix belongs
-in the pod's next setup (pass8t has a different P0 hub, the 6.2 tube socket): keep the room or the finish from opening that
-collar (for example `--set finish=drawn` on pod 1, which keeps drawn bodies whole), and read the gate on its result; the drawn
-pod 1 alone passes nox/solid_check.py (pass5h orig.stl PASS, M), so the drawn check cannot see this.
+the finish trimmed the collar to its skin (401 voxels of collar solid in pass5's result are empty in pass5h's). The drawn pod 1
+alone passes nox/solid_check.py (pass5h orig.stl PASS, M), so the drawn check cannot see this. The fix, in the setup and not on
+the mesh: every grown pass8t job of pod 1 and the core runs `--set finish=drawn` (the engine's finish `(generated + drawn) ^ env
+- cuts`, duet/topo), so a drawn body stays whole and no socket collar, pod 1's P0-B0 nor the new 6.2 sockets at P0 and CQF+-,
+can be trimmed to its 2.5 mm skin whatever the layout leaves bare. The room stays pass5h's (pod 1) and round 7's (core): the
+trim came from the finish, not the room, so no room change was run.
+
+The pass8t setups (`python3 duet/overseer/arm_tube.py prep`, `topo/pass8t`, on the rebuilt frame and its 603 requirement
+cases; C): pod 1 on pass5's options (`--req --plates --slide-first --body-room 8 --room-grow 3`) plus the motor screw heads and
+washers kept out (1868.3 mm³, none of it in the drawn pod), room 116494.9 mm³ (pass5h 100289.9: the rebuilt frame and the
+bigger P0 socket, not traced further), drawn 11792.7 mm³ (11464.3), 15 cases, held at P0-CA0; the core on round 7's (room 16 /
+10, h 2.3, clip 7, lining 0.5, patch fit, hold depth 3), room 1131042.2 mm³ (pass7 1129678.8), drawn 62288.9 (61491.4), 14
+cases, held at CA0-P0. The drawn pod 1 alone passes nox/solid_check.py plain and at erode 1.0, print and mirror (M); the drawn
+core is the build's core.stl, which passed in the topo check above (M), and its drawn job gates it again.
+
+The runs (GitHub Actions, list `duet/gh_runs/overseer_arm_tube.json`, run RUN_ID), each as pass8: `arm_tube.py job`
+(gh_job.sh, GH_PASS=pass8t), strength vm:1.54 on the im element at h 1.0, PCTG / PCTG-CF knockdown 0.85, SF 1.1, the 0.585
+layer rule, gate nox/solid_check.py plain and at erode 1.0 on the print file and its x-mirror (pod 1 also the screw probe).
+Pod 1: drawn (rated and gated, Drawn first) and x1.0 / x1.3 / x1.6 on an h 1.2 grid, finish=drawn
+(`topo_runs/pod1/pass8t_drawn`, `pass8t_g100h12`, `pass8t_g130h12`, `pass8t_g160h12`); pod 4 is its y-mirror. Core: drawn and
+x1.6 / x2.0 / x2.4, finish=drawn (`topo_runs/core/pass8t_drawn`, `pass8t_g160`, `pass8t_g200`, `pass8t_g240`). Next: pick each
+by the gate and the rating, put the picks in `topo/pass8t/picks.json`, swap (`topo_swap.py --picks`) and recheck.
 
 ### Nodes not run (DEFAULT)
 
