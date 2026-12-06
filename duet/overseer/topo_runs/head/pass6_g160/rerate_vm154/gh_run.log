@@ -22,3 +22,12 @@ Traceback (most recent call last):
   File "/home/runner/work/nox/nox/duet/topo/layout.py", line 710, in _reach
     raise ReachabilityError(msg)
 topo.layout.ReachabilityError: layout: these drawn bodies cannot be joined to the rest by a member of 3.2 mm (the design space next to them is narrower, or a cut separates them): body 2 at [177.8, -32.6, -44.9] (1854 cells, reaches [5, 6, 8, 9, 11, 12, 15, 16, 18, 19, 22, 25, 26, 27]). Fix the setup: open the design space there, shrink the cut, or draw the link.
+== attempt 1 (prev none) 2026-12-05T21:59:27Z
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/trimesh/triangles.py:550: RuntimeWarning: divide by zero encountered in divide
+  inverse_denominator = 1.0 / (dot00 * dot11 - dot01 * dot01)
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/trimesh/triangles.py:555: RuntimeWarning: invalid value encountered in subtract
+  barycentric[:, 0] = 1 - barycentric[:, 1] - barycentric[:, 2]
+head: grid (80, 128, 128) h 1.0 = 1,310,720 cells; design 15,629 (15.6 cm3), drawn 27,467, void 1,267,624
+  support default: 422 cells, 1115 nodes
+strength: worst index 9.20 in 'landing tilt15 az90 on XB1 [x2, limit 0.5]' at [221.6, -46.0, 15.6] (vm:1.54, im)
+RATE head pass6_g160_vm154 h 1.0: worst reading 9.203 (FAIL) in landing tilt15 az90 on XB1 [x2, limit 0.5]; landing as-built 4.601 (limit 0.5); hit as-built 0.811 (limit 1); handling as-built 3.28 (limit 1); loads and supports out; 123.4 s, 3.94 GB

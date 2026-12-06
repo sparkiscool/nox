@@ -1,0 +1,87 @@
+<title>Softer feet options</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0a0d18);--ink:light-dark(#0b0d12,#e9ecf5);--mut:light-dark(#5b6170,#9aa2b8);--zone:light-dark(#eef2ff,#141a2e);--blue:light-dark(#1240e0,#5b7cff);--red:light-dark(#e4002b,#ff5470);--grn:light-dark(#0a8f4e,#3ed68a);--rule:light-dark(#d5dae6,#28304a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;margin:0;overflow-x:clip}
+.band{padding-block:clamp(22px,3.5vw,44px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.strip{background:var(--blue);color:#fff;padding-block:22px}
+h1{font:600 clamp(28px,4.2vw,44px)/1.05 "Space Grotesk",sans-serif;letter-spacing:-.02em;margin:0}
+.strip p{margin:.4em 0 0;font-size:17px;opacity:.92}
+h2{font:600 22px/1.15 "Space Grotesk",sans-serif;margin:0 0 4px}
+.sub{color:var(--mut);margin:0 0 14px;font-size:15px}
+.wrap{max-width:1240px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);max-width:1240px}
+.panel{background:var(--zone);border:1px solid var(--rule);border-radius:6px;padding:18px}
+.fig{position:relative;min-height:230px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:14px Inter,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--zone);stroke-width:4px}
+svg .m{fill:var(--mut)}svg .b{font-weight:600}
+.opt{margin-top:26px}
+.opt h2 span{font:500 14px Inter,sans-serif;color:var(--mut);margin-left:8px}
+.pics{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:14px}
+.pics img{width:100%;height:auto;display:block;border-radius:4px;border:1px solid var(--rule);background:#fff}
+.tag{display:inline-block;background:var(--grn);color:#fff;font:600 13px Inter,sans-serif;padding:2px 8px;border-radius:3px;vertical-align:middle;margin-left:8px}
+@media(max-width:760px){.grid2{grid-template-columns:minmax(0,1fr)}}
+</style>
+
+<div class="band strip">
+  <div class="wrap">
+    <h1>Softer feet: print S05 first</h1>
+    <p>All eight feet the same, 15 % honeycomb. Nothing sent to the printer.</p>
+  </div>
+</div>
+
+<div class="band">
+  <div class="grid2">
+    <div class="panel">
+      <h2>Worst node load, 30 cm landing</h2>
+      <p class="sub">1.0 is a crack. Lower is safer.</p>
+      <div class="fig" id="load"></div>
+    </div>
+    <div class="panel">
+      <h2>Highest safe drop</h2>
+      <p class="sub">Dashed line: the 45 cm floor.</p>
+      <div class="fig" id="safe"></div>
+    </div>
+  </div>
+</div>
+
+<div class="band" style="padding-top:0">
+  <div class="wrap">
+    <div class="opt">
+      <h2>S05 <span class="tag">pick</span><span>all feet 15 %</span></h2>
+      <div class="pics"><img src="pics/s05_foot_tpu.png" alt="S05 foot, all eight nodes"></div>
+    </div>
+    <div class="opt">
+      <h2>S07<span>15 % with 17 % on B1, B5</span></h2>
+      <div class="pics"><img src="pics/s07_foot_tpu.png" alt="S07 main foot"><img src="pics/s07_foot_b1_b5_tpu.png" alt="S07 foot for B1 and B5"></div>
+    </div>
+    <div class="opt">
+      <h2>S12<span>softer, taller crown</span></h2>
+      <div class="pics"><img src="pics/s12_foot_tpu.png" alt="S12 main foot"><img src="pics/s12_foot_b1_b5_tpu.png" alt="S12 foot for B1 and B5"></div>
+    </div>
+    <div class="opt">
+      <h2>S11<span>softest at the front corners</span></h2>
+      <div class="pics"><img src="pics/s11_foot_tpu.png" alt="S11 main foot"><img src="pics/s11_foot_b0_b6_tpu.png" alt="S11 foot for B0 and B6"><img src="pics/s11_foot_b1_b5_tpu.png" alt="S11 foot for B1 and B5"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+{
+const rows=[{n:"today",l:0.793,s:66,c:"var(--mut)"},{n:"S05",l:0.639,s:51.3,c:"var(--grn)"},{n:"S07",l:0.658,s:51.0,c:"var(--blue)"},{n:"S12",l:0.619,s:37.6,c:"var(--blue)"},{n:"S11",l:0.622,s:43.2,c:"var(--blue)"}];
+const bars=(el,key,max,line,lineLab)=>{const W=el.clientWidth,H=el.clientHeight,ml=58,mr=56,row=(H-16)/rows.length,X=v=>ml+v/max*(W-ml-mr);
+ el.innerHTML=`<svg>${rows.map((r,i)=>{const y=8+i*row,h=Math.min(26,row*0.62),v=r[key],bad=key==="s"&&v<line;
+  return `<text x="${ml-10}" y="${y+row/2+5}" text-anchor="end" class="${r.n==="S05"?"b":""}">${r.n}</text>
+  <rect x="${ml}" y="${y+row/2-h/2}" width="${X(v)-ml}" height="${h}" rx="2" fill="${bad?"var(--red)":r.c}" opacity="${r.n==="today"?.55:1}"/>
+  <text x="${X(v)+8}" y="${y+row/2+5}" class="${r.n==="S05"?"b":"m"}">${key==="l"?v.toFixed(2):Math.round(v)+" cm"}</text>`}).join("")}
+  <line x1="${X(line)}" x2="${X(line)}" y1="4" y2="${H-4}" stroke="${key==="l"?"var(--red)":"var(--ink)"}" stroke-dasharray="4 4"/>
+  </svg>`};
+const L=document.getElementById("load"),S=document.getElementById("safe");
+const all=()=>{bars(L,"l",1.08,1.0);bars(S,"s",72,45)};
+const ro=new ResizeObserver(all);[L,S].forEach(e=>ro.observe(e));
+}
+</script>

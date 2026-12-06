@@ -77,12 +77,12 @@ Each foot's own law: a 1.0 kg flat striker on the foot, crush mm and force N per
 
 ## Slicing prompts
 
-One prompt per option, for the print and slicing session on the laptop (docs/generative.md, Save and print). The files are on the `tpu-soft` branch until it is merged.
+One prompt per option, for the print and slicing session on the laptop (docs/generative.md, Save and print). The files are on the `claude/duet-version-u2vinb` branch.
 
 ### S05 (pick): all feet 15 %
 
 ```
-Print and slicing session (opus, medium, computer control on the laptop). In the nox clone: git pull on main, then git fetch origin tpu-soft && git checkout FETCH_HEAD -- duet/overseer/print/tpu_soft duet/bumpers/print_v2/overseer (the files only; stay on main).
+Print and slicing session (opus, medium, computer control on the laptop). In the nox clone: git pull on main, then git fetch origin claude/duet-version-u2vinb && git checkout FETCH_HEAD -- duet/overseer/print/tpu_soft duet/bumpers/print_v2/overseer (the files only; stay on main).
 Part: Overseer V2 soft feet S05, files duet/overseer/print/tpu_soft/ (43.0 g TPU 95A for 8 feet, each 28.0 x 28.0 x 33.0 mm, solid_check PASS): s05_foot_tpu.stl x 8 (nodes B0, B1, B2, B3, B4, B5, B6, B7), honeycomb 15 %, its s05_foot_tpu_solid_modifier.stl at 100 %. Plus 8 x duet/bumpers/print_v2/overseer/overseer_plate_pctg.stl (PCTG).
 Bambu Studio, A1 mini, TPU 95A dried 70 C 8 h: import each file as saved (floor down, crown up, do not re-orient), no supports, 0.2 mm layers, 1 wall, 3 top / 2 bottom, 20-30 mm/s, fan low, about 230 C nozzle, 35 C bed; each _modifier.stl loaded on its part (same origin) at 100 %; a pause at the layer whose top is 6.6 mm (plate drop-in, bosses down). PCTG plates: 100 %, top face down, 0.16 mm, separate plate.
 Ctrl+R slice; report time, filament g per foot against the README TPU grams (within 10 %), support g (should be 0), and that the pause sits at 6.6 mm with the pocket open. Check the honeycomb density matches each file's row.
@@ -92,7 +92,7 @@ Send to the A1 mini only after Spark says go. Then one row at the top of nox/pri
 ### S07 (runner-up): 15 / 15 / 17 %
 
 ```
-Print and slicing session (opus, medium, computer control on the laptop). In the nox clone: git pull on main, then git fetch origin tpu-soft && git checkout FETCH_HEAD -- duet/overseer/print/tpu_soft duet/bumpers/print_v2/overseer (the files only; stay on main).
+Print and slicing session (opus, medium, computer control on the laptop). In the nox clone: git pull on main, then git fetch origin claude/duet-version-u2vinb && git checkout FETCH_HEAD -- duet/overseer/print/tpu_soft duet/bumpers/print_v2/overseer (the files only; stay on main).
 Part: Overseer V2 soft feet S07, files duet/overseer/print/tpu_soft/ (43.7 g TPU 95A for 8 feet, each 28.0 x 28.0 x 33.0 mm, solid_check PASS): s07_foot_tpu.stl x 6 (nodes B0, B2, B3, B4, B6, B7), honeycomb 15 %, its s07_foot_tpu_solid_modifier.stl at 100 %; s07_foot_b1_b5_tpu.stl x 2 (nodes B1, B5), honeycomb 17 %, its s07_foot_b1_b5_tpu_solid_modifier.stl at 100 %. Plus 8 x duet/bumpers/print_v2/overseer/overseer_plate_pctg.stl (PCTG).
 Bambu Studio, A1 mini, TPU 95A dried 70 C 8 h: import each file as saved (floor down, crown up, do not re-orient), no supports, 0.2 mm layers, 1 wall, 3 top / 2 bottom, 20-30 mm/s, fan low, about 230 C nozzle, 35 C bed; each _modifier.stl loaded on its part (same origin) at 100 %; a pause at the layer whose top is 6.6 mm (plate drop-in, bosses down). PCTG plates: 100 %, top face down, 0.16 mm, separate plate.
 Ctrl+R slice; report time, filament g per foot against the README TPU grams (within 10 %), support g (should be 0), and that the pause sits at 6.6 mm with the pocket open. Check the honeycomb density matches each file's row.
@@ -102,7 +102,7 @@ Send to the A1 mini only after Spark says go. Then one row at the top of nox/pri
 ### S12 (runner-up): crown 37, 12 / 12 / 15 %
 
 ```
-Print and slicing session (opus, medium, computer control on the laptop). In the nox clone: git pull on main, then git fetch origin tpu-soft && git checkout FETCH_HEAD -- duet/overseer/print/tpu_soft duet/bumpers/print_v2/overseer (the files only; stay on main).
+Print and slicing session (opus, medium, computer control on the laptop). In the nox clone: git pull on main, then git fetch origin claude/duet-version-u2vinb && git checkout FETCH_HEAD -- duet/overseer/print/tpu_soft duet/bumpers/print_v2/overseer (the files only; stay on main).
 Part: Overseer V2 soft feet S12, files duet/overseer/print/tpu_soft/ (44.7 g TPU 95A for 8 feet, each 28.0 x 28.0 x 37.0 mm, solid_check PASS): s12_foot_tpu.stl x 6 (nodes B0, B2, B3, B4, B6, B7), honeycomb 12 %, its s12_foot_tpu_solid_modifier.stl at 100 %; s12_foot_b1_b5_tpu.stl x 2 (nodes B1, B5), honeycomb 15 %, its s12_foot_b1_b5_tpu_solid_modifier.stl at 100 %. Plus 8 x duet/bumpers/print_v2/overseer/overseer_plate_pctg.stl (PCTG).
 Bambu Studio, A1 mini, TPU 95A dried 70 C 8 h: import each file as saved (floor down, crown up, do not re-orient), no supports, 0.2 mm layers, 1 wall, 3 top / 2 bottom, 20-30 mm/s, fan low, about 230 C nozzle, 35 C bed; each _modifier.stl loaded on its part (same origin) at 100 %; a pause at the layer whose top is 6.6 mm (plate drop-in, bosses down). PCTG plates: 100 %, top face down, 0.16 mm, separate plate.
 Ctrl+R slice; report time, filament g per foot against the README TPU grams (within 10 %), support g (should be 0), and that the pause sits at 6.6 mm with the pocket open. Check the honeycomb density matches each file's row.
@@ -112,7 +112,7 @@ Send to the A1 mini only after Spark says go. Then one row at the top of nox/pri
 ### S11 (runner-up): 12 / 15 / 17 %
 
 ```
-Print and slicing session (opus, medium, computer control on the laptop). In the nox clone: git pull on main, then git fetch origin tpu-soft && git checkout FETCH_HEAD -- duet/overseer/print/tpu_soft duet/bumpers/print_v2/overseer (the files only; stay on main).
+Print and slicing session (opus, medium, computer control on the laptop). In the nox clone: git pull on main, then git fetch origin claude/duet-version-u2vinb && git checkout FETCH_HEAD -- duet/overseer/print/tpu_soft duet/bumpers/print_v2/overseer (the files only; stay on main).
 Part: Overseer V2 soft feet S11, files duet/overseer/print/tpu_soft/ (41.7 g TPU 95A for 8 feet, each 28.0 x 28.0 x 33.0 mm, solid_check PASS): s11_foot_tpu.stl x 4 (nodes B2, B3, B4, B7), honeycomb 12 %, its s11_foot_tpu_solid_modifier.stl at 100 %; s11_foot_b0_b6_tpu.stl x 2 (nodes B0, B6), honeycomb 15 %, its s11_foot_b0_b6_tpu_solid_modifier.stl at 100 %; s11_foot_b1_b5_tpu.stl x 2 (nodes B1, B5), honeycomb 17 %, its s11_foot_b1_b5_tpu_solid_modifier.stl at 100 %. Plus 8 x duet/bumpers/print_v2/overseer/overseer_plate_pctg.stl (PCTG).
 Bambu Studio, A1 mini, TPU 95A dried 70 C 8 h: import each file as saved (floor down, crown up, do not re-orient), no supports, 0.2 mm layers, 1 wall, 3 top / 2 bottom, 20-30 mm/s, fan low, about 230 C nozzle, 35 C bed; each _modifier.stl loaded on its part (same origin) at 100 %; a pause at the layer whose top is 6.6 mm (plate drop-in, bosses down). PCTG plates: 100 %, top face down, 0.16 mm, separate plate.
 Ctrl+R slice; report time, filament g per foot against the README TPU grams (within 10 %), support g (should be 0), and that the pause sits at 6.6 mm with the pocket open. Check the honeycomb density matches each file's row.
