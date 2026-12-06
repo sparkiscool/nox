@@ -1,0 +1,46 @@
+{
+ "node": "T2",
+ "run": "rq_full26_nd_Bx.cf.L_T7_T0_a400h100fd",
+ "mass_g": 7.45,
+ "drawn_g": 4.89,
+ "worst_drawn": 1.974,
+ "worst_topo": 0.788,
+ "accepted": false,
+ "solid": {
+  "solid_check_print": false,
+  "wall2_print": false,
+  "solid_check_mirror": false,
+  "wall2_mirror": false
+ },
+ "solid_lines": {
+  "solid_check_print": "duet/overseer/topo_runs/T2/rq_full26_nd_Bx.cf.L_T7_T0_a400h100fd/T2_print.stl FAIL {'bodies_plain': 2, 'bodies_eroded': 1, 'eroded_volumes_mm3': [3392.6], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 8, 'ok': False}",
+  "wall2_print": "duet/overseer/topo_runs/T2/rq_full26_nd_Bx.cf.L_T7_T0_a400h100fd/T2_print.stl FAIL {'bodies_plain': 2, 'bodies_eroded': 1, 'eroded_volumes_mm3': [3020.8], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [{'kind': 'wall', 'thick_mm': 1.5, 'core_mm3': 6.0, 'at': [-193.9, 271.6, 14.1], 'span': [2.5, 0.8, 0.4]}], 'acute_edges': 13, 'ok': False}",
+  "solid_check_mirror": "/home/runner/work/nox/nox/duet/gh_runs/work/T2_rq_full26_nd_Bx.cf.L_T7_T0_a400h100fd/T2_print_mirror.stl FAIL {'bodies_plain': 2, 'bodies_eroded': 1, 'eroded_volumes_mm3': [3458.6], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [{'kind': 'wall', 'thick_mm': 1.41, 'core_mm3': 3.95, 'at': [173.6, 278.5, 4.0], 'span': [1.4, 0.9, 0.3]}, {'kind': 'wall', 'thick_mm': 1.12, 'core_mm3': 3.31, 'at': ",
+  "wall2_mirror": "/home/runner/work/nox/nox/duet/gh_runs/work/T2_rq_full26_nd_Bx.cf.L_T7_T0_a400h100fd/T2_print_mirror.stl FAIL {'bodies_plain': 2, 'bodies_eroded': 1, 'eroded_volumes_mm3': [3102.1], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [{'kind': 'wall', 'thick_mm': 1.41, 'core_mm3': 5.56, 'at': [173.6, 278.5, 4.0], 'span': [1.5, 1.0, 0.3]}], 'acute_edges': 15, 'ok': False}"
+ },
+ "req": {
+  "landing": 0.084,
+  "hit": 0.06,
+  "handling": 0.788,
+  "thrust": 0.001
+ },
+ "req_pass": true,
+ "pullout": 0.194,
+ "fields_grown_mm3": 0.0,
+ "fields_room_mm3": 0.0,
+ "landing_spec": "a400h100fd=duet/overseer/topo_runs/T2/rq_full26_nd_Bx.cf.L_T7_T0_a400h100fd@B1:0.000,B2:0.000,RC:0.000,T1:0.000,T3:0.000",
+ "land_v1_cm": 0.0,
+ "land_v1_fail": "side_i: T2-T3",
+ "land_v1_node_cm": 0.0,
+ "land_v1_rc": 0,
+ "ok": false,
+ "h": 1.0,
+ "gen_cm3": 2.28,
+ "scale": 4.0,
+ "layout": "Bx.cf.L_T7_T0",
+ "sets": [
+  "finish=drawn"
+ ],
+ "run_cases": 62,
+ "job_s": 854
+}

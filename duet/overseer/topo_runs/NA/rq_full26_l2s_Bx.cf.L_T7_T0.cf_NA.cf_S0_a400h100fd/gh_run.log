@@ -1,0 +1,201 @@
+== attempt 1 (prev none) 2026-12-06T01:37:07Z
+[node_job       0 s] NA rq_full26_l2s_Bx.cf.L_T7_T0.cf_NA.cf_S0 a400h100fd on 4 cores; layout Bx.cf.L_T7_T0.cf_NA.cf_S0
+[node_job       1 s] pypardiso here
+[node_job       1 s] /opt/hostedtoolcache/Python/3.13.18/x64/bin/python3 duet/tools/nose_layout.py Bx.cf.L_T7_T0.cf_NA.cf_S0 --parts NA --plan full26_l2s=NA --build /home/runner/work/nox/nox/duet/gh_runs/work/NA_rq_full26_l2s_Bx.cf.L_T7_T0.cf_NA.cf_S0_a400h100fd --out /home/runner/work/nox/nox/duet/gh_runs/work/NA_rq_full26_l2s_Bx.cf.L_T7_T0.cf_NA.cf_S0_a400h100fd/layout --no-drawn --no-field
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/trimesh/triangles.py:302: RuntimeWarning: invalid value encountered in divide
+  center_mass = integrated[1:4] / volume
+all-up 2315.6 g (baseline 2907.8)  CG [  2.71   0.26 -56.44]  pack x -112.45
+printed 703.8 g (TPU 1.7)  carbon 205.7 g  members 103  cage nodes 24  crushers 8
+bodies: {'head': (296.2, [251.9, 0.0, -29.5]), 'core': (415.4, [3.0, 1.4, -50.8]), 'pack': (475.0, [-112.4, 0.0, -104.0])}
+  cg_pack_in_mm: 2.73
+  cg_pack_out_mm: 32.44
+  rod_clearance_min_mm: 12.22
+  cage_first_hull_margin_mm: {'mm': 0.3, 'part': 'camera rear', 'note': 'inside the hull of the domes and cage nodes by this much'}
+  l2_field_intruders: ['NA-B7', 'NA-S0', 'NA-S6', 'NA-T0', 'NA-T7', 'S0-B0', 'S0-B7', 'S0-T0', 'S6-B6', 'S6-B7', 'S6-T7', 'node NA', 'node S0', 'node S6']
+  camera_fields: {'camera left': {'clear_half_angle_deg': 46.4, 'first_in_view': 'carbon tubes 3 x 1.5: cage (61)', 'in_frame_89x73': ['carbon tubes 3 x 1.5: cage (61)']}, 'camera right': {'clear_half_angle_deg': 46.4, 'first_in_view': 'carbon tubes 3 x 1.5: cage (61)', 'in_frame_89x73': ['carbon tubes 3 x 1.5: cage (61)']}, 'camera rear': {'clear_half_angle_deg': 76.5, 'first_in_view': 'dome B3', 'in_frame_89x73': []}}
+  printed_over_180: {}
+  printed_largest_extent_mm: (163.8, 'core')
+    475.0  battery Zeee 4S 5200
+    230.0  Unitree L2
+    154.3  core
+    102.6  carbon tubes 3 x 1.5: cage (61)
+     81.0  motor 1
+     81.0  motor 2
+     81.0  motor 3
+     81.0  motor 4
+     80.0  wires and plugs
+     79.9  pack carrier
+     55.0  Pi 5 + Active Cooler
+     42.4  head mount
+     38.8  carbon tubes 6 x 4: tie (16)
+     38.5  carbon tubes 6 x 4: boom (12)
+system: Overseer built in 182 s, 2315.6 g
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/trimesh/triangles.py:550: RuntimeWarning: divide by zero encountered in divide
+  inverse_denominator = 1.0 / (dot00 * dot11 - dot01 * dot01)
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/trimesh/triangles.py:555: RuntimeWarning: invalid value encountered in subtract
+  barycentric[:, 0] = 1 - barycentric[:, 1] - barycentric[:, 2]
+  landing flat on XB3-XB6-XB0-XB1-XB5-XB7-XB4-XB2: 62.0 g (1 of 17)
+  landing tilt15 az0 on XB7: 50.9 g (2 of 17)
+  landing tilt15 az45 on XB0: 40.5 g (3 of 17)
+  landing tilt15 az90 on XB1: 28.0 g (4 of 17)
+  landing tilt15 az135 on XB2: 20.9 g (5 of 17)
+  landing tilt15 az180 on XB3: 42.9 g (6 of 17)
+  landing tilt15 az225 on XB4: 20.9 g (7 of 17)
+  landing tilt15 az270 on XB5: 28.0 g (8 of 17)
+  landing tilt15 az315 on XB6: 40.5 g (9 of 17)
+  landing tilt30 az0 on XB7: 60.3 g (10 of 17)
+  landing tilt30 az45 on XB0: 39.2 g (11 of 17)
+  landing tilt30 az90 on XB1: 29.3 g (12 of 17)
+  landing tilt30 az135 on XB2: 2.9 g (13 of 17)
+  landing tilt30 az180 on XB3: 57.0 g (14 of 17)
+  landing tilt30 az225 on XB4: 2.9 g (15 of 17)
+  landing tilt30 az270 on XB5: 29.2 g (16 of 17)
+  landing tilt30 az315 on XB6: 39.2 g (17 of 17)
+landing: 17 cases at 30 cm (2.43 m/s), decel 2.9 to 62.0 g; drawn frame gives first under 30 cm in 0 (32 s)
+  hit wall +x on NA-XB0-XB7: 15.3 g (1 of 6)
+  hit wall -x on XB3-T3-RB-T4: 30.4 g (2 of 6)
+  hit wall +y on T1-T2-XB1: 19.0 g (3 of 6)
+  hit wall -y on T6-T5-XB5: 19.0 g (4 of 6)
+  hit wall +z on T0-T1-T2-T3-T4-T5-T6-T7-RC-RB: 319.5 g (5 of 6)
+  hit wall -z on XB3-XB6-XB0-XB1-XB5-XB7-XB4-XB2: 47.6 g (6 of 6)
+hit: 6 cases at 1.5 m/s, decel 15.3 to 319.5 g (4 s)
+handling: 580 cases (50 N, feet held on the flat landing's supports)
+  record only, not gating: hit wall +z on T0-T1-T2-T3-T4-T5-T6-T7-RC-RB 319.5 g, drawn frame first fail 0.372 m/s
+  record only, not gating: hit wall -z on XB3-XB6-XB0-XB1-XB5-XB7-XB4-XB2 47.6 g, drawn frame first fail 4.263 m/s
+thrust: 4 pods x 13 N against the drone's inertia (2316 g, 2.29 g)
+motor plate 1 holds: {'motor 1': ('motor plate 1', 81.0)}
+holders: {'Unitree L2': 'head mount', 'Pi 5 + Active Cooler': 'core', 'UBEC 5 V': 'core', 'ESC cap': 'core', 'RX XR2': 'core', 'light switch': 'core', 'buck 12 V': 'core', 'wires and plugs': 'core', 'camera left': 'node CML', 'camera right': 'node CMR', 'camera rear': 'node CMB', 'XT60W-M (drone side)': 'core', 'battery Zeee 4S 5200': 'pack carrier', 'velcro strap aft': 'pack carrier', 'velcro strap fore': 'pack carrier', 'motor plate 1': 'motor pod 1', 'motor plate 2': 'motor pod 2', 'motor plate 3': 'motor pod 3', 'motor plate 4': 'motor pod 4', 'flow clip': 'core'}
+rod room NA: {"part": "node NA", "key": "NA", "variant": "full26_l2s", "fields": [{"field": "L2 field (75 deg)", "room_in_field_mm3": 9451.136, "fixed_in_field_mm3": 3900.1, "env_in_field_mm3": 38234.8}, {"field": "camera left field (55 deg)", "room_in_field_mm3": 0.0, "fixed_in_field_mm3": 0.0, "env_in_field_mm3": 0.0}, {"field": "camera right field (55 deg)", "room_in_field_mm3": 0.0, "fixed_in_field_mm3": 0.0, "env_in_field_mm3": 0.0}, {"field": "camera rear field (55 deg)", "room_in_field_mm3": 0.0, "fixed_in_field_mm3": 0.0, "env_in_field_mm3": 0.0}, {"field": "flow MTF-02P field (40 deg)", "room_in_field_mm3": 0.0, "fixed_in_field_mm3": 0.0, "env_in_field_mm3": 0.0}, {"field": "L2 field (93 deg half-space, less its shadow)", "room_in_field_mm3": 0.0, "fixed_in_field_mm3": 1007.52, "env_in_field_mm3": 25177.2}, {"field": "L2 whole field (report only: its shadow is room)", "room_in_field_mm3": 9451.136, "fixed_in_field_mm3": 3900.1, "env_in_field_mm3": 38234.8, "shadow_mm3": 22826.8, "casters": [{"caster": "skin sock NA-T0", "used": true, "r_mm": 3.75, "from_mm": 0.0, "to_mm": 9.0, "depth_mm": 9.0, "unfilled_share": 0.0065, "shadow_in_box_mm3": 3008.4}, {"caster": "skin sock NA-T7", "used": true, "r_mm": 3.75, "from_mm": 0.0, "to_mm": 9.0, "depth_mm": 9.0, "unfilled_share": 0.0065, "shadow_in_box_mm3": 3008.4}, {"caster": "skin sock NA-B7", "used": true, "r_mm": 3.75, "from_mm": -2.1, "to_mm": 22.5, "depth_mm": 22.5, "unfilled_share": 0.0015, "shadow_in_box_mm3": 8800.1}, {"caster": "skin sock NA-S0", "used": true, "r_mm": 3.75, "from_mm": 0.0, "to_mm": 9.0, "depth_mm": 9.0, "unfilled_share": 0.0065, "shadow_in_box_mm3": 3236.2}, {"caster": "skin sock NA-S6", "used": true, "r_mm": 3.75, "from_mm": 0.0, "to_mm": 9.0, "depth_mm": 9.0, "unfilled_share": 0.0065, "shadow_in_box_mm3": 3236.2}, {"caster": "carbon tubes 3 x 1.5: cage (61) [0]", "used": true, "r_mm": 1.0, "length_mm": 83.1, "shadow_in_box_mm3": 0.0}, {"caster": "carbon tubes 3 x 1.5: cage (61) [1]", "used": true, "r_mm": 1.0, "length_mm": 360.0, "shadow_in_box_mm3": 0.0}, {"caster": "carbon tubes 3 x 1.5: cage (61) [2]", "used": true, "r_mm": 1.0, "length_mm": 126.5, "shadow_in_box_mm3": 0.0}, {"caster": "carbon tubes 3 x 1.5: cage (61) [3]", "used": true, "r_mm": 1.0, "length_mm": 163.2, "shadow_in_box_mm3": 0.0}, {"caster": "carbon tubes 3 x 1.5: cage (61) [4]", "used": true, "r_mm": 1.0, "length_mm": 163.2, "shadow_in_box_mm3": 0.0}, {"caster": "carbon tubes 3 x 1.5: cage (61) [5]", "used": true, "r_mm": 1.0, "length_mm": 126.5, "shadow_in_box_mm3": 0.0}, {"caster": "carbon tubes 3 x 1.5: cage (61) [6]", "used": true, "r_mm": 1.0, "length_mm": 360.0, "shadow_in_box_mm3": 0.0}, {"caster": "carbon tubes 3 x 1.5: cage (61) [7]", "used": true, "r_mm": 1.0, "length_mm": 83.1, "shadow_in_box_mm3": 0.0}, {"caster": "carbon tubes 3 x 1.5: cage (61) [8]", "used": true, "r_mm": 1.0, "length_mm": 307.8, "shadow_in_box_mm3": 0.0}, {"caster": "carbon tubes 3 x 1.5: cage (61) [9]", "used": true, "r_mm": 1.0, "length_mm": 311.8, "shadow_in_box_mm3": 0.0}, {"caster": "carbon tubes 3 x 1.5: cage (61) [10]", "used": true, "r_mm": 1.0, "length_mm": 317.6, "shadow_in_box_mm3": 0.0}, {"caster": "carbon tubes 3 x 1.5: cage (61) [11]", "used": true, "r_mm": 1.0, "length_mm": 319.2, "shadow_in_box_mm3": 0.0}, {"caster": "carbon tubes 3 x 1.5: cage (61) [12]", "used": true, "r_mm": 1.0, "length_mm": 319.2, "shadow_in_box_mm3": 0.0}, {"caster": "carbon tubes 3 x 1.5: cage (61) [13]", "used": true, "r_mm": 1.0, "length_mm": 317.6, "shadow_in_box_mm3": 0.0}, {"caster": "carbon tubes 3 x 1.5: cage (61) [14]", "used": true, "r_mm": 1.0, "length_mm": 311.8, "shadow_in_box_mm3": 0.0}, {"caster": "carbon tubes 3 x 1.5: cage (61) [15]", "used": true, "r_mm": 1.0, "length_mm": 307.8, "shadow_in_box_mm3": 0.0}, {"caster": "carbon tubes 3 x 1.5: cage (61) [16]", "used": true, "r_mm": 1.0, "length_mm": 270.4, "shadow_in_box_mm3": 0.0}, {"caster": "carbon tubes 3 x 1.5: cage (61) [17]", "used": true, "r_mm": 1.0, "length_mm": 407.5, "shadow_in_box_mm3": 0.0}, {"caster": "carbon tubes 3 x 1.5: cage (61) [18]", "used": true, "r_mm": 1.0, "length_mm": 150.3, "shadow_in_box_mm3": 0.0}, {"caster": "carbon tubes 3 x 1.5: cage (61) [19]", "used": true, "r_mm": 1.0, "length_mm": 148.8, "shadow_in_box_mm3": 0.0}, {"caster": "carbon tubes 3 x 1.5: cage (61) [20]", "used": true, "r_mm": 1.0, "length_mm": 193.9, "shadow_in_box_mm3": 0.0}, {"caster": "carbon tubes 3 x 1.5: cage (61) [21]", "used": true, "r_mm": 1.0, "length_mm": 225.9, "shadow_in_box_mm3": 0.0}, {"caster": "carbon tubes 3 x 1.5: cage (61) [22]", "used": true, "r_mm": 1.0, "length_mm": 227.9, "shadow_in_box_mm3": 0.0}, {"caster": "carbon tubes 3 x 1.5: cage (61) [23]", "used": true, "r_mm": 1.0, "length_mm": 215.7, "shadow_in_box_mm3": 0.0}, {"caster": "carbon tubes 3 x 1.5: cage (61) [24]", "used": true, "r_mm": 1.0, "length_mm": 159.1, "shadow_in_box_mm3": 0.0}, {"caster": "carbon tubes 3 x 1.5: cage (61) [25]", "used": true, "r_mm": 1.0, "length_mm": 155.6, "shadow_in_box_mm3": 0.0}, {"caster": "carbon tubes 3 x 1.5: cage (61) [26]", "used": true, "r_mm": 1.0, "length_mm": 222.0, "shadow_in_box_mm3": 0.0}, {"caster": "carbon tubes 3 x 1.5: cage (61) [27]", "used": true, "r_mm": 1.0, "length_mm": 219.4, "shadow_in_box_mm3": 0.0}, {"caster": "carbon tubes 3 x 1.5: cage (61) [28]", "used": true, "r_mm": 1.0, "length_mm": 219.4, "shadow_in_box_mm3": 0.0}, {"caster": "carbon tubes 3 x 1.5: cage (61) [29]", "used": true, "r_mm": 1.0, "length_mm": 222.0, "shadow_in_box_mm3": 0.0}, {"caster": "carbon tubes 3 x 1.5: cage (61) [30]", "used": true, "r_mm": 1.0, "length_mm": 155.6, "shadow_in_box_mm3": 0.0}, {"caster": "carbon tubes 3 x 1.5: cage (61) [31]", "used": true, "r_mm": 1.0, "length_mm": 159.1, "shadow_in_box_mm3": 0.0}, {"caster": "carbon tubes 3 x 1.5: cage (61) [32]", "used": true, "r_mm": 1.0, "length_mm": 215.7, "shadow_in_box_mm3": 0.0}, {"caster": "carbon tubes 3 x 1.5: cage (61) [33]", "used": true, "r_mm": 1.0, "length_mm": 227.9, "shadow_in_box_mm3": 0.0}, {"caster": "carbon tubes 3 x 1.5: cage (61) [34]", "used": true, "r_mm": 1.0, "length_mm": 225.9, "shadow_in_box_mm3": 0.0}, {"caster": "carbon tubes 3 x 1.5: cage (61) [35]", "used": true, "r_mm": 1.0, "length_mm": 193.9, "shadow_in_box_mm3": 0.0}, {"caster": "carbon tubes 3 x 1.5: cage (61) [36]", "used": true, "r_mm": 1.0, "length_mm": 148.8, "shadow_in_box_mm3": 0.0}, {"caster": "carbon tubes 3 x 1.5: cage (61) [37]", "used": true, "r_mm": 1.0, "length_mm": 150.3, "shadow_in_box_mm3": 0.0}, {"caster": "carbon tubes 3 x 1.5: cage (61) [38]", "used": true, "r_mm": 1.0, "length_mm": 207.7, "shadow_in_box_mm3": 0.0}, {"caster": "carbon tubes 3 x 1.5: cage (61) [39]", "used": true, "r_mm": 1.0, "length_mm": 207.7, "shadow_in_box_mm3": 0.0}, {"caster": "carbon tubes 3 x 1.5: cage (61) [40]", "used": true, "r_mm": 1.0, "length_mm": 191.7, "shadow_in_box_mm3": 0.0}, {"caster": "carbon tubes 3 x 1.5: cage (61) [41]", "used": true, "r_mm": 1.0, "length_mm": 76.8, "shadow_in_box_mm3": 0.0}, {"caster": "carbon tubes 3 x 1.5: cage (61) [42]", "used": true, "r_mm": 1.0, "length_mm": 246.4, "shadow_in_box_mm3": 0.0}, {"caster": "carbon tubes 3 x 1.5: cage (61) [43]", "used": true, "r_mm": 1.0, "length_mm": 191.7, "shadow_in_box_mm3": 0.0}, {"caster": "carbon tubes 3 x 1.5: cage (61) [44]", "used": true, "r_mm": 1.0, "length_mm": 76.8, "shadow_in_box_mm3": 0.0}, {"caster": "carbon tubes 3 x 1.5: cage (61) [45]", "used": true, "r_mm": 1.0, "length_mm": 246.4, "shadow_in_box_mm3": 0.0}, {"caster": "carbon tubes 3 x 1.5: cage (61) [46]", "used": true, "r_mm": 1.0, "length_mm": 171.7, "shadow_in_box_mm3": 0.0}, {"caster": "carbon tubes 3 x 1.5: cage (61) [47]", "used": true, "r_mm": 1.0, "length_mm": 171.7, "shadow_in_box_mm3": 0.0}, {"caster": "carbon tubes 3 x 1.5: cage (61) [48]", "used": true, "r_mm": 1.0, "length_mm": 80.7, "shadow_in_box_mm3": 0.0}, {"caster": "carbon tubes 3 x 1.5: cage (61) [49]", "used": true, "r_mm": 1.0, "length_mm": 55.4, "shadow_in_box_mm3": 0.0}, {"caster": "carbon tubes 3 x 1.5: cage (61) [50]", "used": true, "r_mm": 1.0, "length_mm": 229.0, "shadow_in_box_mm3": 1006.1}, {"caster": "carbon tubes 3 x 1.5: cage (61) [51]", "used": true, "r_mm": 1.0, "length_mm": 229.0, "shadow_in_box_mm3": 1006.1}, {"caster": "carbon tubes 3 x 1.5: cage (61) [52]", "used": true, "r_mm": 1.0, "length_mm": 160.8, "shadow_in_box_mm3": 2223.4}, {"caster": "carbon tubes 3 x 1.5: cage (61) [53]", "used": true, "r_mm": 1.0, "length_mm": 133.1, "shadow_in_box_mm3": 1145.7}, {"caster": "carbon tubes 3 x 1.5: cage (61) [54]", "used": true, "r_mm": 1.0, "length_mm": 129.3, "shadow_in_box_mm3": 0.0}, {"caster": "carbon tubes 3 x 1.5: cage (61) [55]", "used": true, "r_mm": 1.0, "length_mm": 136.0, "shadow_in_box_mm3": 0.0}, {"caster": "carbon tubes 3 x 1.5: cage (61) [56]", "used": true, "r_mm": 1.0, "length_mm": 133.8, "shadow_in_box_mm3": 0.0}, {"caster": "carbon tubes 3 x 1.5: cage (61) [57]", "used": true, "r_mm": 1.0, "length_mm": 133.1, "shadow_in_box_mm3": 1145.7}, {"caster": "carbon tubes 3 x 1.5: cage (61) [58]", "used": true, "r_mm": 1.0, "length_mm": 129.3, "shadow_in_box_mm3": 0.0}, {"caster": "carbon tubes 3 x 1.5: cage (61) [59]", "used": true, "r_mm": 1.0, "length_mm": 136.0, "shadow_in_box_mm3": 0.0}, {"caster": "carbon tubes 3 x 1.5: cage (61) [60]", "used": true, "r_mm": 1.0, "length_mm": 133.8, "shadow_in_box_mm3": 0.0}, {"caster": "carbon tubes 3 x 1.5: arm (8) [0]", "used": true, "r_mm": 1.0, "length_mm": 132.2, "shadow_in_box_mm3": 0.0}, {"caster": "carbon tubes 3 x 1.5: arm (8) [1]", "used": true, "r_mm": 1.0, "length_mm": 110.7, "shadow_in_box_mm3": 0.0}, {"caster": "carbon tubes 3 x 1.5: arm (8) [2]", "used": true, "r_mm": 1.0, "length_mm": 141.2, "shadow_in_box_mm3": 0.0}, {"caster": "carbon tubes 3 x 1.5: arm (8) [3]", "used": true, "r_mm": 1.0, "length_mm": 112.5, "shadow_in_box_mm3": 0.0}, {"caster": "carbon tubes 3 x 1.5: arm (8) [4]", "used": true, "r_mm": 1.0, "length_mm": 141.2, "shadow_in_box_mm3": 0.0}, {"caster": "carbon tubes 3 x 1.5: arm (8) [5]", "used": true, "r_mm": 1.0, "length_mm": 112.5, "shadow_in_box_mm3": 0.0}, {"caster": "carbon tubes 3 x 1.5: arm (8) [6]", "used": true, "r_mm": 1.0, "length_mm": 132.2, "shadow_in_box_mm3": 0.0}, {"caster": "carbon tubes 3 x 1.5: arm (8) [7]", "used": true, "r_mm": 1.0, "length_mm": 110.7, "shadow_in_box_mm3": 0.0}, {"caster": "carbon tubes 6 x 4: arm (6) [0]", "used": true, "r_mm": 2.5, "length_mm": 104.8, "shadow_in_box_mm3": 0.0}, {"caster": "carbon tubes 6 x 4: arm (6) [1]", "used": true, "r_mm": 2.5, "length_mm": 104.1, "shadow_in_box_mm3": 0.0}, {"caster": "carbon tubes 6 x 4: arm (6) [2]", "used": true, "r_mm": 2.5, "length_mm": 104.1, "shadow_in_box_mm3": 0.0}, {"caster": "carbon tubes 6 x 4: arm (6) [3]", "used": true, "r_mm": 2.5, "length_mm": 104.8, "shadow_in_box_mm3": 0.0}, {"caster": "carbon tubes 6 x 4: arm (6) [4]", "used": true, "r_mm": 2.5, "length_mm": 135.5, "shadow_in_box_mm3": 0.0}, {"caster": "carbon tubes 6 x 4: arm (6) [5]", "used": true, "r_mm": 2.5, "length_mm": 135.5, "shadow_in_box_mm3": 0.0}, {"caster": "carbon tubes 6 x 4: tie (16) [0]", "used": true, "r_mm": 2.5, "length_mm": 67.4, "shadow_in_box_mm3": 0.0}, {"caster": "carbon tubes 6 x 4: tie (16) [1]", "used": true, "r_mm": 2.5, "length_mm": 67.1, "shadow_in_box_mm3": 0.0}, {"caster": "carbon tubes 6 x 4: tie (16) [2]", "used": true, "r_mm": 2.5, "length_mm": 240.4, "shadow_in_box_mm3": 0.0}, {"caster": "carbon tubes 6 x 4: tie (16) [3]", "used": true, "r_mm": 2.5, "length_mm": 240.4, "shadow_in_box_mm3": 0.0}, {"caster": "carbon tubes 6 x 4: tie (16) [4]", "used": true, "r_mm": 2.5, "length_mm": 46.1, "shadow_in_box_mm3": 0.0}, {"caster": "carbon tubes 6 x 4: tie (16) [5]", "used": true, "r_mm": 2.5, "length_mm": 39.5, "shadow_in_box_mm3": 0.0}, {"caster": "carbon tubes 6 x 4: tie (16) [6]", "used": true, "r_mm": 2.5, "length_mm": 24.8, "shadow_in_box_mm3": 0.0}, {"caster": "carbon tubes 6 x 4: tie (16) [7]", "used": true, "r_mm": 2.5, "length_mm": 155.4, "shadow_in_box_mm3": 0.0}, {"caster": "carbon tubes 6 x 4: tie (16) [8]", "used": true, "r_mm": 2.5, "length_mm": 46.1, "shadow_in_box_mm3": 0.0}, {"caster": "carbon tubes 6 x 4: tie (16) [9]", "used": true, "r_mm": 2.5, "length_mm": 39.5, "shadow_in_box_mm3": 0.0}, {"caster": "carbon tubes 6 x 4: tie (16) [10]", "used": true, "r_mm": 2.5, "length_mm": 24.8, "shadow_in_box_mm3": 0.0}, {"caster": "carbon tubes 6 x 4: tie (16) [11]", "used": true, "r_mm": 2.5, "length_mm": 155.4, "shadow_in_box_mm3": 0.0}, {"caster": "carbon tubes 6 x 4: tie (16) [12]", "used": true, "r_mm": 2.5, "length_mm": 78.0, "shadow_in_box_mm3": 0.0}, {"caster": "carbon tubes 6 x 4: tie (16) [13]", "used": true, "r_mm": 2.5, "length_mm": 78.0, "shadow_in_box_mm3": 0.0}, {"caster": "carbon tubes 6 x 4: tie (16) [14]", "used": true, "r_mm": 2.5, "length_mm": 121.2, "shadow_in_box_mm3": 0.0}, {"caster": "carbon tubes 6 x 4: tie (16) [15]", "used": true, "r_mm": 2.5, "length_mm": 121.2, "shadow_in_box_mm3": 0.0}, {"caster": "carbon tubes 6 x 4: boom (12) [0]", "used": true, "r_mm": 2.5, "length_mm": 186.2, "shadow_in_box_mm3": 0.0}, {"caster": "carbon tubes 6 x 4: boom (12) [1]", "used": true, "r_mm": 2.5, "length_mm": 56.5, "shadow_in_box_mm3": 0.0}, {"caster": "carbon tubes 6 x 4: boom (12) [2]", "used": true, "r_mm": 2.5, "length_mm": 123.6, "shadow_in_box_mm3": 0.0}, {"caster": "carbon tubes 6 x 4: boom (12) [3]", "used": true, "r_mm": 2.5, "length_mm": 188.2, "shadow_in_box_mm3": 0.0}, {"caster": "carbon tubes 6 x 4: boom (12) [4]", "used": true, "r_mm": 2.5, "length_mm": 186.2, "shadow_in_box_mm3": 0.0}, {"caster": "carbon tubes 6 x 4: boom (12) [5]", "used": true, "r_mm": 2.5, "length_mm": 56.5, "shadow_in_box_mm3": 0.0}, {"caster": "carbon tubes 6 x 4: boom (12) [6]", "used": true, "r_mm": 2.5, "length_mm": 123.6, "shadow_in_box_mm3": 0.0}, {"caster": "carbon tubes 6 x 4: boom (12) [7]", "used": true, "r_mm": 2.5, "length_mm": 188.2, "shadow_in_box_mm3": 0.0}, {"caster": "carbon tubes 6 x 4: boom (12) [8]", "used": true, "r_mm": 2.5, "length_mm": 95.3, "shadow_in_box_mm3": 0.0}, {"caster": "carbon tubes 6 x 4: boom (12) [9]", "used": true, "r_mm": 2.5, "length_mm": 95.3, "shadow_in_box_mm3": 0.0}, {"caster": "carbon tubes 6 x 4: boom (12) [10]", "used": true, "r_mm": 2.5, "length_mm": 116.9, "shadow_in_box_mm3": 0.0}, {"caster": "carbon tubes 6 x 4: boom (12) [11]", "used": true, "r_mm": 2.5, "length_mm": 116.9, "shadow_in_box_mm3": 0.0}]}], "rest_in_cuts_mm3": 0.0, "rest_in_bores_mm3": 0.0, "fixed_mm3": 3900.1, "lining_mm3": 3396.8, "room_mm3": 9451.1}
+NA {'name': 'node NA', 'cases': 15, 'support': 'sock NA-S6', 'drawn_mm3': 3906.0, 'env_mm3': 38234.8, 'orig_mm3': 4186.2, 's': 7.5}
+pass rq_full26_l2s_Bx.cf.L_T7_T0.cf_NA.cf_S0 (NA): 230 s
+{"layout": "Bx.cf.L_T7_T0.cf_NA.cf_S0", "mass_g": 2315.6, "l2_field_blocked_pct": null, "prep_s": 230}
+[node_job     232 s] all cases: 62 (governing 15)
+[node_job     232 s] h 1.0, gen 0.59 cm3 x 4.0 = 2.36, time limit 17168 s
+[node_job     232 s] /opt/hostedtoolcache/Python/3.13.18/x64/bin/python3 duet/overseer/topo_run.py NA --pass rq_full26_l2s_Bx.cf.L_T7_T0.cf_NA.cf_S0 --h 1.0 --tag a400h100fd --gen-scale 4.0 --time-limit 17168 --max-worst 1.0 --set min_stage=3 --set max_stage=5 --set hold_stage=6 --set finish=drawn --gen 2.36
+duet overseer topo: NA pass rq_full26_l2s_Bx.cf.L_T7_T0.cf_NA.cf_S0 h 1.0 gen 2.36 cm3 fmm skfmm factor pardiso setup cde87d79d2ed
+NA: grid (56, 48, 48) h 1.0 = 129,024 cells; design 8,903 (8.9 cm3), drawn 3,916, void 116,205
+  support default: 121 cells, 354 nodes
+strength: worst index 1.55 in 'handling 50 N at the middle of NA-T7 along its +z [x1, limit 1]' at [353.3, -12.8, -34.0] (vm:1.54, im)
+drawn part on the same grid and cases: worst 1.547 in handling 50 N at the middle of NA-T7 along its +z [x1, limit 1] (ok)
+max worst 1.0 (the requirement, outright; the drawn part's 1.547 is not the bar)
+=== NA: h 1.0, generated 2.36 cm3, min member 3.2 mm, cores 4
+NA: grid (56, 48, 48) h 1.0 = 129,024 cells; design 8,903 (8.9 cm3), drawn 3,916, void 116,205
+  support default: 121 cells, 354 nodes
+layout: min member 3.20 -> 6.25 mm so members survive the solid gate's 2.0 mm erosion round the drawn bodies
+audit: FAIL drawn_share: drawn solid is 31% of the part volume (limit 30 %). Attachments only: pads, collars, seats. Remove the drawn blocks and let the engine grow the body.
+audit: FAIL room: loaded drawn body 1 at [351.6, 0.0, -37.1] has design room on only 25% of its surface (need 35 %): boxed in by cuts or the envelope. Open the envelope round it.
+NA: grid (32, 24, 24) h 2.0 = 18,432 cells; design 1,098 (8.8 cm3), drawn 463, void 16,871
+  support default: 16 cells, 74 nodes
+layout: min member 6.25 mm (rods), plates 5.68 mm, filter radius 6.44 mm = 3.22 cells, erosion depth 1.71 mm; volfrac 0.269 of 1,098 design cells
+layout: WARNING nearly mirrored in x (6.8% of passive cells differ): no symmetry
+layout: WARNING nearly mirrored in y (0.3% of passive cells differ): no symmetry
+layout: WARNING nearly mirrored in z (6.9% of passive cells differ): no symmetry
+layout: 1 drawn bodies; anchored cores 34 cells, skins 429 cells (eroded with the design); eroded filter: masked
+layout: 62 load cases + 0 tie cases (0 bodies tied, 1 held by support 'default') + 0 gate ties + 0 held ties
+layout: 0 tie cases dropped; 0 drawn bodies held to body 1 by the connectivity row instead (limit 20.0 x the all-solid measure)
+fem: grid (32, 24, 24) = 18,432 elements, 7,944 active dofs; backend direct (direct estimate 0.0 GB, budget 11.7 GB)
+audit: memory: estimated peak 0.8 GB (held 0.61, factor 0.03, assembly 0.02, block 0.07, energies 0.04) for 62 cases on 7,944 active dofs (direct), limit 14 GB
+audit: memory: build from the envelope: estimated peak 0.9 GB (held 0.61, gate 0.26, mesh 0.0) for a 49.5 x 41.9 x 43.0 mm part (6 M gate cells at 0.25 mm; held + the larger of gate and mesh, one after the other), limit 14 GB
+cavity: no-sealed-void constraint on 1,564 cells (638 free nodes), T0 4.468; 3 fixed-void cells no outside reaches (drawn chamber)
+memory: peak 1.3 GB after the first iteration (estimate 0.77 GB, limit 14 GB)
+it   1 beta    1 J  10.0000 vol 0.1937 (dil 0.2296 g -0.279) grey 90.2% ch 0.100 worst handling 50 N at the middle  8.89 cav 1.01 (off) 0.3s
+it   2 beta    1 J   9.3773 vol 0.2473 (dil 0.2896 g -0.091) grey 96.6% ch 0.100 worst handling 50 N at the middle  8.19 cav 2.03 (off) 0.3s
+layout: no-cavity row on at it 3 (measure 3.28, limit 5.0)
+it   3 beta    1 J   8.7868 vol 0.2655 (dil 0.3084 g -0.032) grey 93.1% ch 0.100 worst handling 50 N at the middle  7.52 cav 3.28 0.4s
+it   4 beta    1 J   8.2421 vol 0.2674 (dil 0.3082 g -0.033) grey 86.3% ch 0.100 worst handling 50 N at the middle  6.91 cav 6.05 0.4s
+it   5 beta    1 J   7.7417 vol 0.2715 (dil 0.3096 g -0.028) grey 76.0% ch 0.100 worst handling 50 N at the middle  6.49 cav 5.13 0.4s
+it   6 beta    1 J   7.2816 vol 0.2762 (dil 0.3109 g -0.012) grey 66.6% ch 0.100 worst handling 50 N at the middle  6.11 cav 6.05 0.4s
+it   7 beta    1 J   6.8691 vol 0.2779 (dil 0.3096 g -0.017) grey 62.7% ch 0.100 worst handling 50 N at the middle  5.75 cav 5.78 0.4s
+it   8 beta    1 J   6.5008 vol 0.2816 (dil 0.3114 g -0.011) grey 61.2% ch 0.100 worst handling 50 N at the middle  5.43 cav 5.51 0.3s
+it   9 beta    1 J   6.3862 vol 0.2844 (dil 0.3135 g -0.004) grey 60.5% ch 0.100 worst handling 50 N at the middle  5.33 cav 4.68 0.4s
+it  10 beta    1 J   6.3822 vol 0.2850 (dil 0.3140 g -0.003) grey 60.1% ch 0.100 worst handling 50 N at the middle  5.32 cav 5.31 0.4s
+it  11 beta    1 J   6.3802 vol 0.2855 (dil 0.3144 g +0.017) grey 59.7% ch 0.100 worst handling 50 N at the middle  5.32 cav 4.93 0.4s
+it  12 beta    1 J   6.3836 vol 0.2799 (dil 0.3085 g -0.002) grey 59.2% ch 0.100 worst handling 50 N at the middle  5.33 cav 5.02 0.4s
+layout: beta 1 done: eroded design 5 bodies, main 98.1%; drawn bodies outside the main body: 0
+it  13 beta    2 J  10.2203 vol 0.2749 (dil 0.3604 g +0.023) grey 54.5% ch 0.100 worst handling 50 N at node NA alo 8.57 cav 5.02 0.3s
+it  14 beta    2 J  10.2364 vol 0.2662 (dil 0.3508 g -0.004) grey 53.9% ch 0.097 worst handling 50 N at node NA alo 8.58 cav 4.88 0.3s
+it  15 beta    2 J  10.2310 vol 0.2674 (dil 0.3518 g -0.001) grey 53.8% ch 0.098 worst handling 50 N at node NA alo 8.58 cav 4.79 0.4s
+it  16 beta    2 J  10.2291 vol 0.2677 (dil 0.3520 g -0.002) grey 53.8% ch 0.100 worst handling 50 N at node NA alo 8.58 cav 4.85 0.3s
+layout: beta 2 done: eroded design 1 bodies, main 100.0%; drawn bodies outside the main body: 0
+it  17 beta    4 J  30.0286 vol 0.2572 (dil 0.4217 g -0.043) grey 38.2% ch 0.100 worst handling 50 N at node NA alo 28.7 cav 4.98 0.3s
+it  18 beta    4 J  29.9716 vol 0.2680 (dil 0.4369 g -0.008) grey 40.1% ch 0.100 worst handling 50 N at node NA alo 28.6 cav 4.76 0.3s
+it  19 beta    4 J  29.9372 vol 0.2705 (dil 0.4388 g -0.004) grey 40.1% ch 0.100 worst handling 50 N at node NA alo 28.6 cav 4.96 0.3s
+it  20 beta    4 J  29.9128 vol 0.2717 (dil 0.4394 g -0.003) grey 40.3% ch 0.100 worst handling 50 N at node NA alo 28.6 cav 4.57 0.3s
+layout: stopped (beta_stop) at it 20, beta 4, 7 s
+layout: beta 4 done: eroded design 5 bodies, main 38.1%; drawn bodies outside the main body: 2
+coarse stage done: 20 iterations, 61 s, peak 1.413444 GB
+NA: grid (56, 48, 48) h 1.0 = 129,024 cells; design 8,903 (8.9 cm3), drawn 3,916, void 116,205
+  support default: 121 cells, 354 nodes
+layout: min member 6.25 mm (rods), plates 5.68 mm, filter radius 6.44 mm = 6.44 cells, erosion depth 1.71 mm; volfrac 0.265 of 8,903 design cells
+layout: WARNING nearly mirrored in y (0.3% of passive cells differ): no symmetry
+layout: 1 drawn bodies; anchored cores 170 cells, skins 3,746 cells (eroded with the design); eroded filter: masked
+layout: 62 load cases + 0 tie cases (0 bodies tied, 1 held by support 'default') + 0 gate ties + 0 held ties
+layout: 0 tie cases dropped; 0 drawn bodies held to body 1 by the connectivity row instead (limit 20.0 x the all-solid measure)
+layout: reachability OK: every drawn body can be joined by members of 6.25 mm
+fem: grid (56, 48, 48) = 129,024 elements, 52,011 active dofs; backend direct (direct estimate 0.3 GB, budget 11.7 GB)
+audit: memory: estimated peak 2.0 GB (held 0.74, factor 0.34, assembly 0.13, block 0.49, energies 0.28) for 62 cases on 52,011 active dofs (direct), limit 14 GB
+audit: memory: build from the envelope: estimated peak 1.0 GB (held 0.74, gate 0.26, mesh 0.0) for a 49.5 x 41.9 x 43.0 mm part (6 M gate cells at 0.25 mm; held + the larger of gate and mesh, one after the other), limit 14 GB
+cavity: no-sealed-void constraint on 12,819 cells (8,535 free nodes), T0 5.211
+audit: FAIL room_full: the room filled solid reads 1.35 in 'handling 50 N at the middle of NA-T7 along its +z [x1, limit 1]' at [352.8, -12.8, -34.0] (max_worst 1.0): no layout in this room can pass. Open the room along that load's path (deeper behind the socket or pad, wider at the root), move a support nearer the load, or shorten the lever.
+layout: warm start from a (32, 24, 24) grid (h 2.0): mean x 0.363
+layout: no-cavity row on at it 1 (measure 3.13, limit 5.0)
+memory: peak 1.8 GB after the first iteration (estimate 1.98 GB, limit 14 GB)
+it   1 beta    4 J  10.0000 vol 0.2459 (dil 0.4205 g -0.072) grey 40.8% ch 0.100 worst handling 50 N at the middle  14.6 cav 3.13 2.8s
+it   2 beta    4 J   9.9460 vol 0.2549 (dil 0.4336 g -0.043) grey 41.6% ch 0.100 worst handling 50 N at the middle  14.5 cav 2.93 2.8s
+it   3 beta    4 J   9.8935 vol 0.2639 (dil 0.4466 g -0.015) grey 42.6% ch 0.100 worst handling 50 N at the middle  14.4 cav 2.87 3.0s
+it   4 beta    4 J   9.8414 vol 0.2682 (dil 0.4513 g -0.004) grey 43.0% ch 0.100 worst handling 50 N at the middle  14.3 cav 2.99 2.8s
+it   5 beta    4 J   9.7899 vol 0.2687 (dil 0.4514 g -0.004) grey 42.8% ch 0.100 worst handling 50 N at the middle  14.2 cav 2.96 2.9s
+layout: built hold from it 5 (beta 4, index 1.45): each of 62 real cases keeps its strength index on the design as built within 1.05 x its own here (at least 0.5 x the worst, 2.16), and its compliance as built and gate-eroded within that of its own
+layout: beta 4 done: eroded design 1 bodies, main 100.0%; drawn bodies outside the main body: 0
+early check: index 1.45 after beta 4 (limit 3.00): the run goes on
+it   6 beta    8 J  22.4208 vol 0.2582 (dil 0.4850 g -0.026) grey 23.1% ch 0.100 worst handling 50 N at the middle  36 hold s 1.007 c 1.007 e 0.993 cav 2.76 11.5s
+it   7 beta    8 J  22.1822 vol 0.2670 (dil 0.4956 g -0.005) grey 23.4% ch 0.100 worst handling 50 N at the middle  35.6 hold s 1.006 c 1.006 e 0.985 cav 2.72 11.8s
+it   8 beta    8 J  21.9471 vol 0.2685 (dil 0.4959 g -0.004) grey 23.2% ch 0.100 worst handling 50 N at the middle  35.3 hold s 1.012 c 1.011 e 0.978 cav 2.79 12.1s
+it   9 beta    8 J  21.7156 vol 0.2701 (dil 0.4962 g -0.004) grey 23.2% ch 0.100 worst handling 50 N at the middle  34.9 hold s 1.018 c 1.017 e 0.972 cav 2.80 11.6s
+it  10 beta    8 J  21.4874 vol 0.2718 (dil 0.4963 g -0.003) grey 22.7% ch 0.100 worst handling 50 N at the middle  34.5 hold s 1.025 c 1.025 e 0.965 cav 2.84 11.4s
+layout: beta 8 done: eroded design 1 bodies, main 100.0%; drawn bodies outside the main body: 0
+it  11 beta   16 J  37.5604 vol 0.2712 (dil 0.4970 g +0.023) grey 11.5% ch 0.100 worst handling 50 N at the middle  62.5 hold s 1.034 c 1.036 e 0.959 cav 2.71 11.9s
+it  12 beta   16 J  37.5608 vol 0.2607 (dil 0.4836 g -0.005) grey 11.0% ch 0.100 worst handling 50 N at the middle  62.5 hold s 1.045 c 1.049 e 0.959 cav 2.77 12.2s
+it  13 beta   16 J  37.5605 vol 0.2627 (dil 0.4854 g -0.001) grey 11.0% ch 0.075 worst handling 50 N at the middle  62.5 hold s 1.046 c 1.050 e 0.959 cav 2.69 11.8s
+it  14 beta   16 J  37.5604 vol 0.2633 (dil 0.4857 g -0.000) grey 11.0% ch 0.089 worst handling 50 N at the middle  62.5 hold s 1.047 c 1.050 e 0.959 cav 2.67 11.7s
+layout: beta 16 done: eroded design 1 bodies, main 100.0%; drawn bodies outside the main body: 0
+it  15 beta   32 J  49.6473 vol 0.2629 (dil 0.4846 g -0.008) grey  5.7% ch 0.100 worst handling 50 N at the middle  82.9 hold s 1.047 c 1.050 e 0.959 cav 2.67 11.4s
+it  16 beta   32 J  49.6472 vol 0.2653 (dil 0.4882 g -0.001) grey  5.8% ch 0.100 worst handling 50 N at the middle  82.9 hold s 1.047 c 1.049 e 0.959 cav 2.66 12.0s
+it  17 beta   32 J  49.6471 vol 0.2658 (dil 0.4885 g -0.000) grey  5.8% ch 0.100 worst handling 50 N at the middle  82.9 hold s 1.048 c 1.050 e 0.959 cav 2.67 11.6s
+it  18 beta   32 J  49.6471 vol 0.2661 (dil 0.4886 g -0.000) grey  5.7% ch 0.100 worst handling 50 N at the middle  82.9 hold s 1.048 c 1.050 e 0.959 cav 2.67 11.3s
+it  19 beta   32 J  49.6470 vol 0.2663 (dil 0.4886 g -0.000) grey  5.8% ch 0.100 worst handling 50 N at the middle  82.9 hold s 1.048 c 1.050 e 0.959 cav 2.68 12.1s
+it  20 beta   32 J  49.6470 vol 0.2666 (dil 0.4886 g -0.000) grey  5.7% ch 0.100 worst handling 50 N at the middle  82.9 hold s 1.049 c 1.050 e 0.959 cav 2.68 11.8s
+layout: stopped (max_stage) at it 20, beta 32, 227 s
+layout: beta 32 done: eroded design 1 bodies, main 100.0%; drawn bodies outside the main body: 0
+layout done: 349 s, peak 1.915816 GB
+build: surface at pitch 0.333 mm (x3), generated field 4.57 cm3, mesh 79,682 faces, 5 s
+build: 2 shells, volumes [6168.4, 0.0] mm3; dropped specks [0.0]; sealed cavities filled [] mm3
+audit: memory: build before the export cleanup: estimated peak 1.1 GB (held 0.65, gate 0.1, mesh 0.45) for a 35.5 x 35.3 x 27.8 mm part (2 M gate cells at 0.25 mm, 79,682 faces; held + the larger of gate and mesh, one after the other), limit 14 GB
+build: export cleanup: nothing to remove (4 s)
+build: export: 39,886 -> 39,886 faces, 0 degenerate + 0 folded faces dropped, 1 caps split (0 left), 0 shell(s) dropped [], 1 body(ies), first pass {'degenerate': 4872, 'folded': 418, 'caps_split': 667, 'caps_left': 131, 'watertight': True, 'faces': 126840, 'n_dropped_shells': 4, 'dropped_shells': [{'faces': 4, 'mm3': 0.0, 'closed': True}, {'faces': 4, 'mm3': 0.0, 'closed': True}, {'faces': 4, 'mm3': 0.0, 'closed': True}]}, simplified 0.005 mm, watertight
+audit: memory: build before the export cleanup: measured peak 1.19 GB (estimate 1.09 GB)
+audit: memory: build before the solid check: estimated peak 0.8 GB (held 0.68, gate 0.1, mesh 0.0) for a 35.5 x 35.3 x 27.8 mm part (2 M gate cells at 0.25 mm; held + the larger of gate and mesh, one after the other), limit 14 GB
+audit: memory: build before the solid check: measured peak 1.07 GB (estimate 0.79 GB)
+solid check: PASS {"bodies_plain": 1, "specks_plain": 1, "bodies_eroded": 1, "eroded_volumes_mm3": [3136.8], "sealed_voids": [], "inner_shells": [], "necks": [], "drawn_not_in_main": [], "thin_walls": [], "thin_allowed": [], "acute_edges": 1, "ok": true}
+function check: {'drawn_missing_mm3': 0.0, 'in_cuts_mm3': 0.0, 'outside_env_mm3': 0.0, 'ok': True}
+strength: worst index 1.50 in 'handling 50 N at the middle of NA-T7 along its +z [x1, limit 1]' at [352.8, -12.8, -34.0] (vm:1.54, im)
+render failed: No module named 'matplotlib'
+RESULT {"name": "NA", "solid_ok": true, "mass_g": 7.9, "worst": 1.504, "function_ok": true, "bodies": 1}
+early check vs final: 1.45 after beta 4 -> 1.50 built (ratio 0.97)
+final field vs built: 1.44 on the layout's field -> 1.50 built (built / field 1.04)
+SUMMARY {"part": "NA", "name": "node NA", "pas": "rq_full26_l2s_Bx.cf.L_T7_T0.cf_NA.cf_S0", "tag": "a400h100fd", "gen_scale": 4.0, "smoke": false, "h": 1.0, "backend": "direct", "caps": {"min_stage": 3, "max_stage": 5, "hold_stage": 6}, "time_limit_s": 17168.0, "gen_cm3": 2.36, "setup_hash": "cde87d79d2ed", "fmm_path": "skfmm", "factor": "pardiso", "print_down_drone": [0.0, 0.0, -1.0], "status": null, "fail": null, "engine_solid_ok": true, "mass_drawn_g": 5.07, "mass_engine_g": 7.9, "worst_topo": 1.504, "worst_topo_case": "handling 50 N at the middle of NA-T7 along its +z [x1, limit 1]", "worst_drawn": 1.547, "worst_drawn_case": "handling 50 N at the middle of NA-T7 along its +z [x1, limit 1]", "total_s": 390, "peak_gb": 1.915816, "peak_rss_gb": 1.86, "iterations": 0, "layout_stop": "max_stage", "layout_s": 227, "hurried": false, "gate": {"gate": {"ok": false, "line": "/home/runner/work/nox/nox/duet/overseer/topo_runs/NA/rq_full26_l2s_Bx.cf.L_T7_T0.cf_NA.cf_S0_a400h100fd/NA.stl FAIL {'bodies_plain': 2, 'bodies_eroded': 1, 'eroded_volumes_mm3': [3136.8], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 1, 'ok': False}"}, "wall2": {"ok": false, "line": "/home/runner/work/nox/nox/duet/overseer/topo_runs/NA/rq_full26_l2s_Bx.cf.L_T7_T0.cf_NA.cf_S0_a400h100fd/NA.stl FAIL {'bodies_plain': 2, 'bodies_eroded': 1, 'eroded_volumes_mm3': [2710.6], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 2, 'ok': False}"}}, "print_extent_mm": [35.5, 35.3, 27.8], "mass_topo_g": 7.46, "accepted": false, "max_worst": 1.0, "rule": "requirement: worst <= 1.0 on the x 1 / limit loads (the fine-grid rate, topo_rate.py, is the final word)"}
+[node_job     676 s] topo_run rc 0
+[node_job     676 s] run: mass 5.07 -> 7.46 g, worst 1.547 -> 1.504, accepted False
+[node_job     676 s] /opt/hostedtoolcache/Python/3.13.18/x64/bin/python3 nox/solid_check.py duet/overseer/topo_runs/NA/rq_full26_l2s_Bx.cf.L_T7_T0.cf_NA.cf_S0_a400h100fd/NA_print.stl
+[node_job     680 s] rc 1: duet/overseer/topo_runs/NA/rq_full26_l2s_Bx.cf.L_T7_T0.cf_NA.cf_S0_a400h100fd/NA_print.stl FAIL {'bodies_plain': 2, 'bodies_eroded': 1, 'eroded_volumes_mm3': [3136.8], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 1, 'ok': False}
+
+[node_job     680 s] /opt/hostedtoolcache/Python/3.13.18/x64/bin/python3 nox/solid_check.py duet/overseer/topo_runs/NA/rq_full26_l2s_Bx.cf.L_T7_T0.cf_NA.cf_S0_a400h100fd/NA_print.stl --erode 1.0
+[node_job     684 s] rc 1: duet/overseer/topo_runs/NA/rq_full26_l2s_Bx.cf.L_T7_T0.cf_NA.cf_S0_a400h100fd/NA_print.stl FAIL {'bodies_plain': 2, 'bodies_eroded': 1, 'eroded_volumes_mm3': [2710.6], 'necks': [], 'drawn_not_in_main': [], 'thin_walls': [], 'acute_edges': 2, 'ok': False}
+
+[node_job     684 s] /opt/hostedtoolcache/Python/3.13.18/x64/bin/python3 nox/solid_check.py /home/runner/work/nox/nox/duet/gh_runs/work/NA_rq_full26_l2s_Bx.cf.L_T7_T0.cf_NA.cf_S0_a400h100fd/NA_print_mirror.stl
+[node_job     688 s] /opt/hostedtoolcache/Python/3.13.18/x64/bin/python3 nox/solid_check.py /home/runner/work/nox/nox/duet/gh_runs/work/NA_rq_full26_l2s_Bx.cf.L_T7_T0.cf_NA.cf_S0_a400h100fd/NA_print_mirror.stl --erode 1.0
+[node_job     692 s] /opt/hostedtoolcache/Python/3.13.18/x64/bin/python3 duet/tools/node_req_check.py duet/overseer/topo/rq_full26_l2s_Bx.cf.L_T7_T0.cf_NA.cf_S0/NA --drone duet/overseer/topo_runs/NA/rq_full26_l2s_Bx.cf.L_T7_T0.cf_NA.cf_S0_a400h100fd/NA_drone.stl --out duet/overseer/topo_runs/NA/rq_full26_l2s_Bx.cf.L_T7_T0.cf_NA.cf_S0_a400h100fd/req_check.json --h 1.0
+[node_job     741 s] /opt/hostedtoolcache/Python/3.13.18/x64/bin/python3 duet/tools/node_room_fields.py overseer NA --pass rq_full26_l2s_Bx.cf.L_T7_T0.cf_NA.cf_S0 --build /home/runner/work/nox/nox/duet/gh_runs/work/NA_rq_full26_l2s_Bx.cf.L_T7_T0.cf_NA.cf_S0_a400h100fd --mesh duet/overseer/topo_runs/NA/rq_full26_l2s_Bx.cf.L_T7_T0.cf_NA.cf_S0_a400h100fd/NA_drone.stl --out duet/overseer/topo_runs/NA/rq_full26_l2s_Bx.cf.L_T7_T0.cf_NA.cf_S0_a400h100fd/fields.json
+[node_job     972 s] /opt/hostedtoolcache/Python/3.13.18/x64/bin/python3 duet/tools/node_skin_check.py duet/overseer/topo/rq_full26_l2s_Bx.cf.L_T7_T0.cf_NA.cf_S0/NA duet/overseer/topo_runs/NA/rq_full26_l2s_Bx.cf.L_T7_T0.cf_NA.cf_S0_a400h100fd/NA_drone.stl --out duet/overseer/topo_runs/NA/rq_full26_l2s_Bx.cf.L_T7_T0.cf_NA.cf_S0_a400h100fd/skin_check.json
+[node_job     974 s] /opt/hostedtoolcache/Python/3.13.18/x64/bin/python3 duet/tools/node_landing.py overseer NA --models v1 --out duet/overseer/topo_runs/NA/rq_full26_l2s_Bx.cf.L_T7_T0.cf_NA.cf_S0_a400h100fd/landing_v1.json --run a400h100fd=duet/overseer/topo_runs/NA/rq_full26_l2s_Bx.cf.L_T7_T0.cf_NA.cf_S0_a400h100fd@B7:0.989,S0:0.972,S6:0.972,T0:0.972,T7:0.972 --base /home/runner/work/nox/nox/duet/gh_runs/work/NA_rq_full26_l2s_Bx.cf.L_T7_T0.cf_NA.cf_S0_a400h100fd
+[node_job    1010 s] POST {"node": "NA", "run": "rq_full26_l2s_Bx.cf.L_T7_T0.cf_NA.cf_S0_a400h100fd", "ok": false, "mass_g": 7.46, "drawn_g": 5.07, "req": {"landing": 0.3, "hit": 1.039, "handling": 1.504, "thrust": 0.005}, "req_pass": false, "solid": {"solid_check_print": false, "wall2_print": false, "solid_check_mirror": true, "wall2_mirror": true}, "fields_grown_mm3": 7175.82, "land_v1_node_cm": null, "l30": null}

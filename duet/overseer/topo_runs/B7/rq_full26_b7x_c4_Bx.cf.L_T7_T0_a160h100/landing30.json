@@ -1,0 +1,47 @@
+{
+ "drone": "overseer",
+ "part": "B7",
+ "rows": [
+  {
+   "label": "a160h100",
+   "node": "node B7",
+   "twin": null,
+   "run": "duet/overseer/topo_runs/B7/rq_full26_b7x_c4_Bx.cf.L_T7_T0_a160h100",
+   "mass_change_g": 0.93,
+   "mass_topo_g": 23.44,
+   "print_down": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "worst_index": 1.917,
+   "worst_index_drawn": 1.54,
+   "print_down_test": true,
+   "sock_k_rod": null,
+   "sock_k_tube": null,
+   "sock_depths": [
+    "B6-B7:29.76",
+    "B7-B0:29.76",
+    "HL+-B7:17.75",
+    "HL--B7:18.0",
+    "NA-B7:22.25",
+    "P0-B7:17.75",
+    "P3-B7:17.75",
+    "S0-B7:13.24",
+    "S6-B7:13.24"
+   ],
+   "model": "l30",
+   "rc": 0,
+   "s": 244,
+   "worst_u": 0.785,
+   "worst_case": "tilt15 az135 on XB3-XB6-XB0-XB1-XB5-XB7-XB4-XB2",
+   "worst_fail": "pullout_i: P2-CKD-",
+   "passes": true,
+   "mass_g": 2315.5,
+   "node_k_need": 0.752,
+   "node_k_socket": "B6-B7@B7 (tilt15 az225 on XB3-XB6-XB0-XB1-XB5-XB7-XB4-XB2)",
+   "node_passes": true
+  }
+ ],
+ "note": "landing.py (F) on the drone with the node and its twin at each run's mass and print direction; v1 today's model, v2 the pick (duet/LANDING_MODEL.md). node_min_cm: the lowest case whose failure names the node or its twin; node_min_req_cm the same without the corner hits"
+}
