@@ -1,0 +1,38 @@
+{
+ "name": "RC",
+ "status": "refused",
+ "fail": "SetupError: RC: 405,504 cells at h 1.0 (limit 300,000): coarsen h (cells scale with 1/h^3) or trim the envelope (the audit's envelope_waste says where); the multigrid fallback does not converge on grids this size.",
+ "solid_ok": false,
+ "mass_g": null,
+ "strength": {
+  "worst": null
+ },
+ "fmm_path": "skfmm",
+ "factor": "pardiso",
+ "setup_hash": "717e018d36c2",
+ "pass_": "rq_full26_Bx.e_RC",
+ "print_build_axis": "+z (print frame)",
+ "print_down_drone": [
+  0.0,
+  0.0,
+  -1.0
+ ],
+ "R_drone_to_print": [
+  [
+   1.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   1.0,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   1.0
+  ]
+ ],
+ "engine": "duet/topo v2"
+}
